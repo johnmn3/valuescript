@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--send--4
 source src/vs/core.vs
 span sha256:71d692063ebdcb0b704d3a599dbe015afc27fd7dbd29456aecf22d90db75d605 60
-module fn fn.wasm sha256:503b5a9b8b8266441fff7721c66f72a55809e6e1511dba9a481983dcc61ead1b 368 kind=1
-leaf fn 0 "vs.core/prog-h-agent-send"
+module fn fn.wasm sha256:7065fa6f8798eb9558152fc0d02d02cd9e9b7505ccd139cd6cc92cb7230e3de1 390 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/prog-h-agent-send"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

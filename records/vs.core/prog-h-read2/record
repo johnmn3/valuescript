@@ -3,7 +3,7 @@ name vs.core/prog-h-read2
 source src/vs/core.vs
 span sha256:873ff60908e517f910be6488daf4853217271e8d106a7a728f539388b541d798 929
 module fn fn.wasm sha256:d8f98beea975f34b2a5010ad5f52fbe7fcf6ce2f29742d0ef35c0626762f8ae1 2288 kind=1
-module clo-6077b3cbd8fa0788 clo-6077b3cbd8fa0788.wasm sha256:56b8a357ff3a4e24893adde8cd741e6be3e345223e067a204ff75bd88417483a 1000 kind=1 cid=clo-6077b3cbd8fa0788 capc=1 argc=0
+module clo-6077b3cbd8fa0788 clo-6077b3cbd8fa0788.wasm sha256:29d7c5f9bbce62707ad7c3b9a07b96cec067f465a26420b3fe9fda957c071bec 1022 kind=1 cid=clo-6077b3cbd8fa0788 capc=1 argc=0
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/rt-stream-kind"
 leaf fn 2 "values-equal"
@@ -35,10 +35,11 @@ leaf clo-6077b3cbd8fa0788 7 "vs.core/rt-nil"
 leaf clo-6077b3cbd8fa0788 8 "vs.core/prog-h-rd-forms"
 leaf clo-6077b3cbd8fa0788 9 "vs.core/rt-fc"
 leaf clo-6077b3cbd8fa0788 10 "values-equal"
-leaf clo-6077b3cbd8fa0788 11 "vs.core/rt-fnth"
-leaf clo-6077b3cbd8fa0788 12 "vs.core/prog-h-rd-value"
+leaf clo-6077b3cbd8fa0788 11 "vs.core/rt-vec-lit"
+leaf clo-6077b3cbd8fa0788 12 "vs.core/rt-fnth"
+leaf clo-6077b3cbd8fa0788 13 "vs.core/prog-h-rd-value"
 inline vs.core/prog-h-rd-pos
 inline vs.core/prog-h-read-text
 inline vs.core/prog-h-reader
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

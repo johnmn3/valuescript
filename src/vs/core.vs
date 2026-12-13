@@ -3378,27 +3378,21 @@
         res))))
 
 ;; the constructors at the arities the corpus uses: `(vector)` / `(vector k v)`
-;; / `(hash-map)` / `(hash-set)`. Same bodies as the variadic publics with the
-;; items array built explicitly.
-(defn -c2-vector0 []
-  (let [items (js/Array.)
-        res (vs.core/conj-slab-arm [] items)]
-    (if (nil? res) (coll-vector-nonstorable items) res)))
+;; / `(hash-map)` / `(hash-set)`, each its LITERAL, as -c2-hash-map0's {} below.
+;; Building them over (js/Array.) / (js/Array.of a b), as the variadic publics do, crosses a JS `new`, the
+;; unarmed host.construct-0 in a hostless build, so member code calling (vector) or (hash-set) walled.
+;; MEASURED 2026-12-12 6:19 AM ET (unit 5, in/u5.md: the planner's stage rows, a (hash-set) on the member path,
+;; tripped `X 2 0 <pages> host.construct-0` rc 75 on its probe pair f7bd4353).
+(defn -c2-vector0 [] [])
 
-(defn -c2-vector2 [a b]
-  (let [items (js/Array.of a b)
-        res (vs.core/conj-slab-arm [] items)]
-    (if (nil? res) (coll-vector-nonstorable items) res)))
+(defn -c2-vector2 [a b] [a b])
 
 ;; the empty map is the LITERAL `{}`, which lowers to hm_create in a frame that carries the coll ABI. Building it
 ;; as `(__vs-eveHashMapRawArr (js/Array.))` would cross a JS `new` (a trap stub in a hostless build) — and
 ;; `reset!` reaches this member through `-atom-meta`, so every atom write would wall.
 (defn -c2-hash-map0 [] {})
 
-(defn -c2-hash-set0 []
-  (let [items (js/Array.)
-        res (vs.core/conj-slab-arm #{} items)]
-    (if (nil? res) (coll-hash-set-nonstorable items) res)))
+(defn -c2-hash-set0 [] #{})
 ;; ── atom / volatile helpers ─────────────────────────────────────────────
 ;; The helpers of the ATOM family (atom / deref / reset! / swap! / the
 ;; watches). Every kernel or runtime export is reached as

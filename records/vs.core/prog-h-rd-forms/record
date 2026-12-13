@@ -2,27 +2,15 @@ vs-record 1
 name vs.core/prog-h-rd-forms
 source src/vs/core.vs
 span sha256:a3e597390a5532713d764882aa36e959ac12b6b78e9536075f2b479fac14bff6 229
-module fn fn.wasm sha256:275dbbbf866befece2715dee31367aa0f610b2e06929a520e2e5e87c3bf42c0c 671 kind=1
-module clo-4249c6c3aa76cde6 clo-4249c6c3aa76cde6.wasm sha256:eb0a8962ecb9137e2b7df2b35df2f6fdcb7f8915e73f356eeb31faab5b0edb2e 405 kind=1 cid=clo-4249c6c3aa76cde6 capc=1 argc=0
-module clo-6ce51bc2ec384b92 clo-6ce51bc2ec384b92.wasm sha256:b8944261b22c91301ab21798cf36911c2f62102b7101d77484665c1b9074a12c 489 kind=1 cid=clo-6ce51bc2ec384b92 capc=0 argc=0
-leaf fn 0 "vs.reader/rc-mode"
-leaf fn 1 "lookup-value"
-leaf fn 2 "reset!"
-leaf fn 3 "vs.reader/rc-features"
-leaf fn 4 "vs.reader/rc-suppress"
-leaf fn 5 "vs.core/rt-drop-own"
-leaf fn 6 "clo-4249c6c3aa76cde6"
-leaf fn 7 "vs.core/rt-nil"
-leaf fn 8 "clo-6ce51bc2ec384b92"
-leaf fn 9 "vs.core/prog--try-runtime"
-leaf clo-4249c6c3aa76cde6 0 "vs.reader/make-reader-all"
-leaf clo-4249c6c3aa76cde6 1 "vs.reader/vs-read-all"
-leaf clo-6ce51bc2ec384b92 0 "vs.reader/rc-mode"
-leaf clo-6ce51bc2ec384b92 1 "lookup-value"
-leaf clo-6ce51bc2ec384b92 2 "reset!"
-leaf clo-6ce51bc2ec384b92 3 "vs.reader/rc-features"
-leaf clo-6ce51bc2ec384b92 4 "vs.reader/rc-suppress"
-inline vs.reader/read-string-all
-inline vs.reader/set-read-mode!
+module fn fn.wasm sha256:b02a6731a65cc93c0ea3259542bb33fe283e656278400bedb8555ac0cf67fa24 528 kind=1
+module clo-4249c6c3aa76cde6 clo-4249c6c3aa76cde6.wasm sha256:0bc0f45b49e0c04dd7ac4b4b250ebf76b106f7c239f84f2acfed9f718f2554a0 374 kind=1 cid=clo-4249c6c3aa76cde6 capc=1 argc=0
+module clo-6ce51bc2ec384b92 clo-6ce51bc2ec384b92.wasm sha256:9f95328a8bd54d48869a2c315d887844441a2f1a33a7bd0576cff746e197c270 375 kind=1 cid=clo-6ce51bc2ec384b92 capc=0 argc=0
+leaf fn 0 "vs.reader/set-read-mode!"
+leaf fn 1 "clo-4249c6c3aa76cde6"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "clo-6ce51bc2ec384b92"
+leaf fn 4 "vs.core/prog--try-runtime"
+leaf clo-4249c6c3aa76cde6 0 "vs.reader/read-string-all"
+leaf clo-6ce51bc2ec384b92 0 "vs.reader/set-read-mode!"
 layout none
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

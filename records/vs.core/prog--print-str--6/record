@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--print-str--6
 source src/vs/core.vs
 span sha256:4f05de325e0c73d86152292c6be2835c90031b07952ff748a37d1bd6a6c25c06 75
-module fn fn.wasm sha256:fdf862247f5bd1ce00c08d063d243505d708e26acfcf57af58dff70260a9df74 395 kind=1
-leaf fn 0 "vs.core/prog-h-pr-join"
+module fn fn.wasm sha256:504048b4b152bbe5d9a3af170ed0bb831dcbf94c16a0f716ed01a8b570ae5ec7 409 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/prog-h-pr-join"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
