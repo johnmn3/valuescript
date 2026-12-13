@@ -99,3 +99,16 @@ Starting G4 + G5 on new branch `release/g4-caps`, cut from origin/main 329833581
 Checkout /workspace/cohost-release-g4/vs (a local clone of rel-fresh's objects, own engine copy and own caches; VS_AOT_JOBS=1; not touching /workspace/bigjob.lock).
 Baseline: `VS_RELEASE_PULL=0 bin/vs release check` → RELEASE-CHECK: OK 0.9.5.65 · chain 65 · caps libraries 175 (first run prepared the REPL, 282 s at load1 6.4).
 Plan: (1) re-run the records census at this tree and review each namespace's reach; (2) group the 175 namespace files into libraries under release/caps/<group>/<lib>.caps.edn with a per-cap reason; (3) G5: keep :dynamic only where a record really names a runtime-string Var reach; (4) the caps move pinned in RELEASE.edn with :cap-changes rows (tool-written); (5) vs-baseline (vs-lib.vs:81-84); (6) tests. Next check-in at the first milestone.
+
+## 12:00 PM ET · ts-effects · G9 on ts/release-g9 @ 60795eeeec (pushed, no change)
+
+- **Moved:** no new commits. Verification only.
+- **.vs before/after (VS_ENGINE=wasmtime, VS_TEST_TIMEOUT=400, VS_AOT_JOBS=1, VS_AOT_MAX_COMPILE=8, no lock):**
+  - host_check_world_test.vs: main 3298335813 + the new test **28 passed, 4 failed**; branch **32/0**.
+  - loader_caps_table_test.vs: on main it's WALLED (no vs.toolchain.cap-table); branch **26/0**.
+  - release_test.vs on the branch: **44/0** (release.vs now reads cap-table). A scratch probe also showed release/host-names = cap-table/host-names and direct-caps of a System/getenv record = #{wasi:cli/environment}, 5/0.
+- **C:** vs-embed.c builds against the pinned 45.0.1 c-api (`src/term/hosts/c/build <scratch c-api>`), and `cc -fsyntax-only vs-boot.c` is clean. Not verified end to end: a real image load through vs-embed, vs-boot or vs-load-node with a narrowed VS_GRANT. That needs an engine pack with this source.
+- **Running:** a regression pass over host_roots, w6_convergence, build_dispatch, host_bridge and lpy_w6_enforcer on the branch (wasmtime engine).
+- **Next:** read those results, then the final report.
+- **Blocker:** none.
+
