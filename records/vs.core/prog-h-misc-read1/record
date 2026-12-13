@@ -2,19 +2,17 @@ vs-record 1
 name vs.core/prog-h-misc-read1
 source src/vs/core.vs
 span sha256:0992073d52a65fbceb11140de56b1e306b45a072906863685102628558b77c69 151
-module fn fn.wasm sha256:a75b87b3c54c166129d8731df3fbf271edab810e5a26e5ff591634478fa2676b 959 kind=1
-leaf fn 0 "vs.reader/make-reader-all"
-leaf fn 1 "vs.reader/vs-read-all"
-leaf fn 2 "vs.core/rt-fc"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/rt-fnth"
-leaf fn 6 "vs.core/prog-h-misc-form-val0"
-leaf fn 7 "vs.core/rt-raw?"
-leaf fn 8 "vs.core/rt-reader-meta-form"
-leaf fn 9 "vs.core/rt-nil?"
-leaf fn 10 "vs.core/prog--with-meta--2"
+module fn fn.wasm sha256:4418d457565fd00a1623e7d2a58e54a6a4bf4d652e985d6dc3c3b1f9a0b65017 928 kind=1
+leaf fn 0 "vs.reader/read-string-all"
+leaf fn 1 "vs.core/rt-fc"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-fnth"
+leaf fn 5 "vs.core/prog-h-misc-form-val0"
+leaf fn 6 "vs.core/rt-raw?"
+leaf fn 7 "vs.core/rt-reader-meta-form"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/prog--with-meta--2"
 inline vs.core/prog-h-misc-form-val
-inline vs.reader/read-string-all
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -8,24 +8,24 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of disp-1207/c-hydrate 5e1d0195a2f (key 16b48fbb319ef17d), the same sources as linux-x86_64's,
- * CROSS-BUILT ON LINUX — no Mac and no CI (John 2026-12-08: build the Mac engine from the wasm toolchain). The programs by
- * build.c's cross mode (the engine unchanged), the 36 modules and 2498 tier-up objects by `vs-aot --cross-pack` over the
- * Linux pack's module C, compiled by clang.wasm AArch64 (r8-artifacts/llvm-wasm) through cc-wasm-boot and linked by
- * ld64.lld (ad-hoc signed) against the macOS headers and libSystem stubs zig ships, used as files only (John 2026-12-08:
- * "Yes"). Every module.so and .o is Mach-O arm64; every module key equals the Linux pack's. GAPS: not yet run on a Mac;
- * inspect not packed. johnmn3/valuescript r8-artifacts/engine-native 7e9f4ee907d. No .zst: the .gz is three parts, its
- * joined digest re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "7e9f4ee907d3853dbd889e5e743aae0c577f73f1"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/7e9f4ee907d3853dbd889e5e743aae0c577f73f1"
+/* darwin-aarch64: the pack of 553096dc791 (the re-stamp landing: pair 3d8cfced6b2864da; key cfadd924e871e41d), the
+ * same sources as linux-x86_64's, CROSS-BUILT ON LINUX — no Mac and no CI (John 2026-12-08: build the Mac engine from
+ * the wasm toolchain). The programs by build.c's cross mode, the modules and tier-up objects by `vs-aot --cross-pack`
+ * over the Linux pack's module C, compiled by clang.wasm AArch64 (r8-artifacts/llvm-wasm) through cc-wasm-boot and
+ * linked by ld64.lld (ad-hoc signed) against the macOS headers and libSystem stubs zig ships, used as files only.
+ * GAPS: not yet run on a Mac (no fresh-clone gate on this host); inspect not packed. johnmn3/valuescript
+ * r8-artifacts/engine-native 03588a32842. No .zst: the .gz is in parts, its joined digest re-read from GitHub after the
+ * push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "03588a32842e0f00e457410b78bfeec81214738d"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/03588a32842e0f00e457410b78bfeec81214738d"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "9b274917a1ae20ee5a9c8ede1fbb82a8b43c2fdd6e5cb9976a9bdf6c01bbd9ef"
+#define ENGINE_PREBUILT_GZ_SHA256 "5b363f1213ad6c9c38975f1b9b045a8de870039f8c8cbb1966485762560a3827"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "c2af8fe8a1c2cdcb21ec040f46ac80054221e83f38be213e5648d400886e72f9" /* raw tar 967,178,240 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "16b48fbb319ef17d"
+#define ENGINE_PREBUILT_SHA256 "7883352d82bf8403a89389f513ea237afe79d36ebaf1835dfe9c4fe795ef2d20" /* raw tar 965,908,480 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "cfadd924e871e41d"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -60,21 +60,20 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of disp-1207/c-hydrate 5e1d0195a2f (key 16b48fbb319ef17d) — the release tool of the fast
- * no-change hydrate (toolchain/release.pin 4c54820257557a8d). build-and-pack.sh on the lane box, 1081 s. Fresh-clone gate:
- * the same rows as the previous pack (detranspile exit 69, not ported; inspect skipped); snap -e 19-29 ms, compiled=no.
- * johnmn3/valuescript r8-artifacts/engine-native 5d68275b841. No .zst: the .gz is three parts, its joined digest re-read
- * from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "5d68275b8412ece451c05cb2998465ea49dc1d4d"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/5d68275b8412ece451c05cb2998465ea49dc1d4d"
+/* linux-x86_64: the pack of 553096dc791 (the re-stamp landing: pair 3d8cfced6b2864da with THE LITERAL WITHOUT A
+ * LEAF, core 1788badfbb34934e, kernel 9a8f580b; key cfadd924e871e41d), built by build-and-pack.sh on the lane box
+ * 2026-12-12 (4436 s, empty object cache). johnmn3/valuescript r8-artifacts/engine-native fbb3b3a21a9; the .gz is
+ * three parts, its joined digest re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "fbb3b3a21a9c780dc7a669097a2729d3eaa206ae"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/fbb3b3a21a9c780dc7a669097a2729d3eaa206ae"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "7b159a0f8a0858f2584e2805ae204082fa21d8658b3dd69651f92cb048e5d1d6"
+#define ENGINE_PREBUILT_GZ_SHA256 "6aec5d9b09ad2768b0a440cc0e7ff862ed9422e64853236104f5b0a96b96fc31"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "08e0683a65aecfcb0d844a36258bea771c4615e8b279fd59b056281741a20745" /* raw tar 1,029,703,680 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "16b48fbb319ef17d"
+#define ENGINE_PREBUILT_SHA256 "970fef294d6622b6d04909eb6fcc721553ae00c37c07e360ced369e4859e7114" /* raw tar 1,029,283,840 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "cfadd924e871e41d"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""

@@ -2,25 +2,26 @@ vs-record 1
 name vs.core/prog-h-clf-run
 source src/vs/core.vs
 span sha256:e41b836929effdec85bc5c5660708f0b319d40e29776b98f2b9e50938f9b4bb8 1247
-module fn fn.wasm sha256:105493ae2053b08ab013db6fe3482ac2a12dd8cadf60bbc975215847d2991d73 2861 kind=1
-leaf fn 0 "~"
-leaf fn 1 "vs.core/rt-str-find"
-leaf fn 2 "vs.core/rt-nil?"
-leaf fn 3 "greater-than"
-leaf fn 4 "vs.core/rt-ssub"
-leaf fn 5 "vs.core/rt-scat"
-leaf fn 6 "vs.core/prog-h-clf-dir"
-leaf fn 7 "vs.core/rt-seqat"
-leaf fn 8 "("
-leaf fn 9 "values-equal"
-leaf fn 10 "["
-leaf fn 11 "{"
-leaf fn 12 "<"
-leaf fn 13 "vs.core/prog-h-clf-group"
-leaf fn 14 "vs.core/prog-h-clf-1"
-leaf fn 15 "\x0a"
-leaf fn 16 "vs.core/rt-strlen-gt?"
-leaf fn 17 "vs.core/rt-str-byte?"
-leaf fn 18 "identity"
+module fn fn.wasm sha256:e967ad57bbd86460394ab2f1872a39c5e70d6d4a9021d5042de91e16732a65f6 2877 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "~"
+leaf fn 2 "vs.core/rt-str-find"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.core/rt-ssub"
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 "vs.core/prog-h-clf-dir"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "("
+leaf fn 10 "values-equal"
+leaf fn 11 "["
+leaf fn 12 "{"
+leaf fn 13 "<"
+leaf fn 14 "vs.core/prog-h-clf-group"
+leaf fn 15 "vs.core/prog-h-clf-1"
+leaf fn 16 "\x0a"
+leaf fn 17 "vs.core/rt-strlen-gt?"
+leaf fn 18 "vs.core/rt-str-byte?"
+leaf fn 19 "identity"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -1,16 +1,17 @@
 vs-record 1
 name vs.ir/vs-emit-meta-val
 source src/vs/ir.vs
-span sha256:7f8b909fadc70549229e0fc3b1893f0742053958407305c0ede2c471b11dfb16 1165
-module fn fn.wasm sha256:f7073e3e37c8c6af330810bb3532995dabcb6ae5b89bb3efbd431459644e8e14 1257 kind=1
+span sha256:66ad9af1b15eb4e470163fa6020e905531a32fc245082319d2b98171973a10e4 1280
+module fn fn.wasm sha256:77feb45f539f47fea8f438f2ed31feee179840dd2d244c0d6576fe57c18b2b1f 1071 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.ir/__vs-irLitTrue"
 leaf fn 2 "vs.ir/__vs-irLitFalse"
 leaf fn 3 "vs.ir/__vs-isInt"
 leaf fn 4 "vs.ir/__vs-irLitInt"
-leaf fn 5 "vs.ir/__vs-toJsForm"
-leaf fn 6 "vs.ir/vs-encode-quoted-form"
-leaf fn 7 "vs.ir/__vs-irQuoteFromEncoded"
-leaf fn 8 "vs.ir/__vs-metaStrNode"
+leaf fn 5 "quote-array?"
+leaf fn 6 "vs.ir/__vs-toJsForm"
+leaf fn 7 "vs.ir/vs-encode-quoted-form"
+leaf fn 8 "vs.ir/__vs-irQuoteFromEncoded"
+leaf fn 9 "vs.ir/__vs-metaStrNode"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter f4717ea8c7e38ecb7bb31e70822ab8ac706ca26cfbd14d0884bb96c8c6995429

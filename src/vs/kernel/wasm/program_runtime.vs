@@ -6895,7 +6895,7 @@
            (wasm/return (mkcallv (mklit (wasm/i64-const "0x7473696c2d2d7376") 118 9) l2)))   ;; "vs--listv"
          (wasm/when (wasm/= tag 108)   ;; 'l' -> IRCall [IRSymRef list, items]
            (wasm/set! l2 (mkblk 1314085197 1))
-           (wasm/i32-store (wasm/+ l2 24) (intern_leaf (mklit 1953720684 0 4)))   ;; "list"
+           (wasm/i32-store (wasm/+ l2 24) (lx_intern 1953720684 0 4))   ;; "list"
            (wasm/set! f (mkblk 1313030476 2))
            (wasm/i32-store (wasm/+ f 24) l2)
            (wasm/i32-store (wasm/+ f 28) l)
@@ -7153,8 +7153,8 @@
          (wasm/when (wasm/zero? (kernel/string_is_string field)) (wasm/unreachable))
          (wasm/set! tk (wasm/i32-load node))
          (wasm/when (wasm/= tk 0x4e4c4954)   ;; 'IRLiteral'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x65756c6176") 0 5)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x646e696b") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 28))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x65756c6176") 0 5) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x646e696b") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 28))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e4c4f43)   ;; 'IRLocal'
            (wasm/unreachable))
@@ -7165,16 +7165,16 @@
          (wasm/when (wasm/= tk 0x4e4e5320)   ;; 'IRNs'
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e43414c)   ;; 'IRCall'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x6e66") 0 2)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x6e66") 0 2) (wasm/return (wasm/i32-load (wasm/+ node 24))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e494620)   ;; 'IRIf'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x74736574") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x6e656874") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 28))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x74736574") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x6e656874") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 28))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e444f20)   ;; 'IRDo'
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e4d4150)   ;; 'IRMap'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x7379656b") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x7379656b") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 24))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e564543)   ;; 'IRVector'
            (wasm/unreachable))
@@ -7183,33 +7183,33 @@
          (wasm/when (wasm/= tk 0x4e515420)   ;; 'IRQuote'
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e534221)   ;; 'IRSetBang'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x746567726174") 0 6)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x746567726174") 0 6) (wasm/return (wasm/i32-load (wasm/+ node 24))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e434154)   ;; 'IRCatch'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x746f6c53646e6962") 0 8)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x746f6c53646e6962") 0 8) (wasm/return (wasm/i32-load (wasm/+ node 24))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e4a5320)   ;; 'IRJsStar'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x6574616c706d6574") 0 8)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x6574616c706d6574") 0 8) (wasm/return (wasm/i32-load (wasm/+ node 24))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e444546)   ;; 'IRDef'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x6449656d616e") 0 6)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x74696e69") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 28))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x6449656d616e") 0 6) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x74696e69") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 28))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e464e20)   ;; 'IRFn'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x736d61726170") 0 6)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x79646f62") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 28))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x6174656d") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 32))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x746f6c53666c6573") 0 8)) (wasm/return (wasm/i32-load (wasm/+ node 36))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x736d61726170") 0 6) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x79646f62") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 28))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x6174656d") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 32))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x746f6c53666c6573") 0 8) (wasm/return (wasm/i32-load (wasm/+ node 36))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e4c4554)   ;; 'IRLet'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x73676e69646e6962") 0 8)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x73676e69646e6962") 0 8) (wasm/return (wasm/i32-load (wasm/+ node 24))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e4c5020)   ;; 'IRLoop'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x73676e69646e6962") 0 8)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x79646f62") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 28))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x73676e69646e6962") 0 8) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x79646f62") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 28))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e4c464e)   ;; 'IRLetfn'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x73676e69646e6962") 0 8)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x73676e69646e6962") 0 8) (wasm/return (wasm/i32-load (wasm/+ node 24))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e524543)   ;; 'IRRecur'
            (wasm/unreachable))
@@ -7218,16 +7218,16 @@
          (wasm/when (wasm/= tk 0x4e415754)   ;; 'IRJsAwait'
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e545259)   ;; 'IRTry'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x79646f62") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x73656863746163") 0 7)) (wasm/return (wasm/i32-load (wasm/+ node 28))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x79646f62") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x73656863746163") 0 7) (wasm/return (wasm/i32-load (wasm/+ node 28))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e494e54)   ;; 'IRInterop'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x646e696b") 0 4)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x746567726174") 0 6)) (wasm/return (wasm/i32-load (wasm/+ node 28))))
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x6449656d616e") 0 6)) (wasm/return (wasm/i32-load (wasm/+ node 32))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x646e696b") 0 4) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x746567726174") 0 6) (wasm/return (wasm/i32-load (wasm/+ node 28))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x6449656d616e") 0 6) (wasm/return (wasm/i32-load (wasm/+ node 32))))
            (wasm/unreachable))
          (wasm/when (wasm/= tk 0x4e4e4557)   ;; 'IRNew'
-           (wasm/when (str_content_eq field (mklit (wasm/i64-const "0x64497373616c63") 0 7)) (wasm/return (wasm/i32-load (wasm/+ node 24))))
+           (wasm/when (lit_ceq field (wasm/i64-const "0x64497373616c63") 0 7) (wasm/return (wasm/i32-load (wasm/+ node 24))))
            (wasm/unreachable))
          (wasm/unreachable)))
      ;; ── END GENERATED: the NODE type-descriptor family
@@ -9022,7 +9022,7 @@
      ;; program loads vs.interop — a deftype with a Java block does), else the refusal naming its type, as before
      (wasm/defn- cnt_iface [x]
        (wasm/let [h 0 r 0]
-         (wasm/set! h (vars/vr-find-str (mklit (wasm/i64-const "0x756f636a2d737620") (wasm/i64-const "0x746e") 10)))   ;; " vs-jcount"
+         (wasm/set! h (vars/vr-find-str (lx_intern (wasm/i64-const "0x756f636a2d737620") (wasm/i64-const "0x746e") 10)))   ;; " vs-jcount"
          (wasm/when (wasm/zero? (nilp h))
            (wasm/set! r (pcall1 h x))
            (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
@@ -12787,8 +12787,8 @@
            (wasm/set! f (ppblk 1314085197 1))
            ;; "make-fn-value"
            (wasm/i32-store (wasm/+ f 24)
-             (wasm/if c (intern_leaf (mklit (wasm/i64-const "0x2d6e662d656b616d") 435761734006 13))
-               (intern_leaf (mklit (wasm/i64-const "0x762d70756b6f6f6c") 1702194273 12))))   ;; "lookup-value"
+             (wasm/if c (lx_intern (wasm/i64-const "0x2d6e662d656b616d") 435761734006 13)
+               (lx_intern (wasm/i64-const "0x762d70756b6f6f6c") 1702194273 12)))   ;; "lookup-value"
            (wasm/set! l (ppblk 1818850164 1))
            (wasm/i32-store (wasm/+ l 24) (irlit (wasm/i32-load (wasm/+ v 24)) 4 0))
            (wasm/set! c (ppblk 1313030476 2))
@@ -13356,7 +13356,7 @@
          (wasm/when (str_is8 nm 1063740782 4) (wasm/set! lo (wasm/i64-const "0x6e2d7265626d756e"))
            (wasm/set! hi (wasm/i64-const "0x3f65766974616765")) (wasm/set! tn 16))   ;; neg?  -> number-negative?
          (wasm/when (wasm/zero? tn) (wasm/return))
-         (wasm/i32-store (wasm/+ sym 24) (intern_leaf (mklit lo hi tn)))))
+         (wasm/i32-store (wasm/+ sym 24) (lx_intern lo hi tn))))
      ;; an `if` TEST: a comparison call keeps its inline name (its operands are walked as usual). Every other
      ;; rewrite $sv_walk gives a call by name is the test's too — the wide associative call nested ($sv_nest), the rest
      ;; of a rest-param fn packed ($va_call), a multimethod's callee fixed ($sv_fix): MEASURED before (BASE 05abbc8c2,
@@ -13429,7 +13429,7 @@
          (wasm/when (wasm/bit-and (wasm/= (kernel/string_length nm) 1)
                       (wasm/= (pg_string_byte_at nm 0) 61))
            (wasm/i32-store (wasm/+ sym 24)
-             (intern_leaf (mklit (wasm/i64-const "0x652d7365756c6176") 1818326385 12)))   ;; "values-equal"
+             (lx_intern (wasm/i64-const "0x652d7365756c6176") 1818326385 12))   ;; "values-equal"
            (wasm/return))
          (wasm/when (wasm/bit-and (wasm/= (kernel/string_length nm) 4)   ;; "not="
                       (wasm/bit-and (wasm/= (pg_string_byte_at nm 0) 110)
@@ -13976,7 +13976,7 @@
                (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load v) 1313685840)
                             (wasm/= (wasm/i32-load v) 1314080084))
                  (wasm/set! f (ppblk 1314085197 1))
-                 (wasm/i32-store (wasm/+ f 24) (intern_leaf (mklit (wasm/i64-const "0x797469746e656469") 0 8)))   ;; "identity"
+                 (wasm/i32-store (wasm/+ f 24) (lx_intern (wasm/i64-const "0x797469746e656469") 0 8))   ;; "identity"
                  (wasm/set! l (ppblk 1818850164 1))
                  (wasm/i32-store (wasm/+ l 24) v)
                  (wasm/set! c (ppblk 1313030476 2))
@@ -13991,7 +13991,7 @@
      ;; call whose callee is a marked name takes the value-position rewrite for its callee — `((lookup-value
      ;; "k") …)`, a call on a value the fn-object legs dispatch ('mfn ', $mfn_call).
      (wasm/defn- mf_key [nm]
-       (scat (mklit 979791105 0 4) nm))
+       (key_intern 979791105 nm))
      ;; any VALUE def — an IRDef whose init is not an IRFn: `(def f (comp inc inc))`,
      ;; `(def j (juxt inc dec))`, `(def g inc)` — is a value the same way (key 01 "vd:" name): a call of its name is a
      ;; call on its value, so the fn object or closure the var holds is applied by the fn-object legs. MEASURED: `(def j
@@ -14000,7 +14000,7 @@
      ;; it sent jit_wasm.vs's `(w13-expr-mt node env-vec)` to the declared nil, `leg!not-callable`, and the corpus calls
      ;; 147 declared names); and a name the unit also defines as a fn is called by that name ($fn_has).
      (wasm/defn- vd_key [nm]
-       (scat (mklit 979662337 0 4) nm))
+       (key_intern 979662337 nm))
      (wasm/defn- vd_mark {:return :none} [d]
        (wasm/let [nm 0 c 0]
          (wasm/set! nm (wasm/i32-load (wasm/+ d 24)))
@@ -14029,7 +14029,7 @@
      ;; the name (key 01 "rd:" name) and a by-name call of a marked name is a call on its value ($sv_walk's IRCall arm, as
      ;; vd: does for a value def) — fn: (which $fn_mark sets for the same IRDef) does not unmark it, unlike vd:.
      (wasm/defn- rd_key [nm]
-       (scat (mklit 979661313 0 4) nm))
+       (key_intern 979661313 nm))
      (wasm/defn- rd_mark {:return :none} [d]
        (wasm/let [nm 0]
          (wasm/set! nm (wasm/i32-load (wasm/+ d 24)))
@@ -14057,9 +14057,9 @@
      ;; Not lifted, so keeping the first-def resolution: a def with a fixed arm of eight or more params (its call through the var has no
      ;; frame: `NCAL` at eight arguments) and a name one unit defines as a fn and as a value. Keys are per process, as every mark here.
      (wasm/defn- rs_key [nm]
-       (scat (mklit 980644353 0 4) nm))
+       (key_intern 980644353 nm))
      (wasm/defn- rp_key [nm]
-       (scat (mklit 980447745 0 4) nm))
+       (key_intern 980447745 nm))
      ;; THE UNIT STAMP of the rs: / rp: marks ($rp_count, $dfcount): a mark holds the stamp of the unit that set it, and
      ;; only a mark of the current unit counts. A compile never moves the stamp (1 while its key is absent: every mark as
      ;; before); THE SESSION (boot.vs) moves it once per request ($unitnext), so a request that defines again a name an
@@ -14069,7 +14069,7 @@
      ;; request gapped none. 01 "us:"
      (wasm/defn- us_now []
        (wasm/let [v 0]
-         (wasm/set! v (vars/vr-find-str (mklit 980645121 0 4)))
+         (wasm/set! v (vars/vr-find-str (lx_intern 980645121 0 4)))
          (wasm/if v (runtime/runtime_unbox_i32 v) 1)))
      ;; a mark's value v (0: no mark): set by the current unit
      (wasm/defn- us_is [v]
@@ -14165,7 +14165,7 @@
          (wasm/when (wasm/not= (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ c 24)) 16)) 1) (wasm/return))
          (wasm/when (ctruthy (wasm/i32-load (wasm/+ c 40))) (wasm/return))
          (wasm/i32-store (wasm/+ f 24)
-           (intern_leaf (mklit (wasm/i64-const "0x6d6665642d2d7376") 212222635125 13)))))   ;; "vs--defmulti1"
+           (lx_intern (wasm/i64-const "0x6d6665642d2d7376") 212222635125 13))))   ;; "vs--defmulti1"
      ;; a DEFN's value by name skips the var — `(declare f)` expands to `(def f)`, which
      ;; binds the var to nil, and a defn is linked by name, never stored in its var; so a later `(mapv f
      ;; xs)` read the declared nil (MEASURED: parse.vs `(declare body-form->vs)` … `(mapv body-form->vs
@@ -14173,7 +14173,7 @@
      ;; registry 01 "fn:" name); a value-position ref to a marked name is `(make-fn-value "<name>")` — the fn
      ;; value by name ($clo_mk0, the var-miss answer of $var_or_fnval) — instead of `(lookup-value …)`.
      (wasm/defn- fn_key [nm]
-       (scat (mklit 980313601 0 4) nm))
+       (key_intern 980313601 nm))
      (wasm/defn- fn_mark {:return :none} [d]
        (wasm/let [nm 0 c 0]
          (wasm/set! nm (wasm/i32-load (wasm/+ d 24)))
@@ -14298,22 +14298,22 @@
      ;; args and the rest as a list — `(cons x_c (cons … nil))`, nil when none; `p` as a VALUE is a 'vfn '
      ;; fn object [the fn by name, c-1] that packs a call's trailing args the same way ($vfn_acc).
      (wasm/defn- va_key [nm]
-       (scat (mklit 979465729 0 4) nm))
+       (key_intern 979465729 nm))
      ;; C2 arity dispatch: registry keys for the fixed-arity set (fa:), the rest arm's
      ;; private leaf (vn:), and wide fixed arms (fw:). The va: key (above) is the rest
      ;; arm's full parameter count; fa: is a bitmask over fixed counts 0..30.
      (wasm/defn- fa_key [nm]
-       (scat (mklit 979461633 0 4) nm))
+       (key_intern 979461633 nm))
      (wasm/defn- vn_key [nm]
-       (scat (mklit 980317697 0 4) nm))
+       (key_intern 980317697 nm))
      (wasm/defn- fw_key [nm]
-       (scat (mklit 980903425 0 4) nm))
+       (key_intern 980903425 nm))
      ;; a WIDE rest arm's mark (fix-wave-d item 2): $masplit reframes a rest arm of nine or
      ;; more params at seven ($wide_rest_def) and registers vw:+name -> its true param count.
      ;; va:+name keeps the true count (the arity rule's too-few check reads it); $va_call packs
      ;; a call of a vw: name to seven, the reframed arm's own count.
      (wasm/defn- vw_key [nm]
-       (scat (mklit 980907521 0 4) nm))
+       (key_intern 980907521 nm))
      ;; the rest arm's PRIVATE leaf: 0x01 + "va" + name -- no program can spell it.
      (wasm/defn- va_leaf [nm]
        (scat (mklit 6387201 0 3) nm))
@@ -14870,7 +14870,7 @@
      ;; string content equality against an mklit literal (both string-layout blocks)
      (wasm/defn- dfs_eq [a :- :i32 p0 :- :i64 p1 :- :i64 n :- :i32]
        (wasm/when (wasm/zero? a) (wasm/return 0))
-       (runtime/runtime_str_eq_p a (mklit p0 p1 n)))
+       (lit_req a p0 p1 n))
      ;; one fn arm's liftability: fixed params plus the rest param stay under 8
      (wasm/defn- dfs_arm_lift [params]
        (wasm/let [n 0 i 0 fixed 0 e 0]
@@ -15252,7 +15252,7 @@
          0))
      ;; THE SESSION's request boundary: the next unit stamp ($us_now)
      (wasm/defn unitnext []
-       (wasm/drop (vars/vr-set (intern_leaf (mklit 980645121 0 4)) (cbox_i32 (wasm/+ (us_now) 1))))
+       (wasm/drop (vars/vr-set (lx_intern 980645121 0 4) (cbox_i32 (wasm/+ (us_now) 1))))
        0)
      ;; THE WHOLE FILE's name marks before stage 4 emits any root (boot.wat, the compile
      ;; arm under `link`): every top-level IRDef — inside a top-level IRDo too — takes $fn_mark / $va_mark /
@@ -15584,7 +15584,7 @@
      (wasm/defn- cb_sym [lo :- :i64 len :- :i32]
        (wasm/let [f 0]
          (wasm/set! f (ppblk 1314085197 1))
-         (wasm/i32-store (wasm/+ f 24) (intern_leaf (mklit lo 0 len)))
+         (wasm/i32-store (wasm/+ f 24) (lx_intern lo 0 len))
          f))
      ;; $cb_setrewrite: (set! (local S) v) -> (reset! (local S) v) for S in cells.
      ;; Retags the IRSetBang node in place as an IRCall; falls through to the
@@ -15976,7 +15976,7 @@
      ;; already inlined). A windowed compile sees only the templates of its own window's earlier forms.
      ;; 01 "il:" <name>
      (wasm/defn- il_key [nm]
-       (scat (mklit 980183297 0 4) nm))
+       (key_intern 980183297 nm))
      ;; THE TEMPLATE EDGE (model-migration Act 3, U3.2): which templates a form's records inlined is order-dependent (a
      ;; template is visible only to the forms after its own: THE FORM ORDER below), so the record says it. Each inlined
      ;; callee's name is pushed on the accumulator THE SESSION arms over a form's stage 4 (the source-location state's +44,
@@ -16016,7 +16016,7 @@
      ;; vs.analyzer/wit-type, wit-kind, … (forms after them) eagerly and inlined their bodies lazily — 4,207,498 vs
      ;; 4,209,759 B linked. Absent "ilf" (no boot root set it) nothing is checked
      (wasm/defn ilform {:return :none} [f]
-       (wasm/drop (vars/vr-set (intern_leaf (mklit 1718380801 0 4)) (cbox_i32 (wasm/+ f 1)))))
+       (wasm/drop (vars/vr-set (lx_intern 1718380801 0 4) (cbox_i32 (wasm/+ f 1)))))
      (wasm/defn- il_fkey [nm]
        (scat (mklit 979789057 0 4) nm))
      ;; 01 "iu:" <name>: the unit stamp of the request that stored name $nm's template (THE UNIT STAMP, $il_root)
@@ -16025,7 +16025,7 @@
      ;; is name $nm's template from a form after the root's?
      (wasm/defn- il_late [nm]
        (wasm/let [c 0 t 0]
-         (wasm/set! c (vars/vr-find-str (mklit 1718380801 0 4)))
+         (wasm/set! c (vars/vr-find-str (lx_intern 1718380801 0 4)))
          (wasm/when (wasm/zero? c) (wasm/return 0))
          (wasm/set! t (vars/vr-find-str (il_fkey nm)))
          (wasm/when (wasm/zero? t) (wasm/return 0))
@@ -16569,7 +16569,7 @@
          ;; name's stable slot, which a redefinition overwrites (boot.vs THE REDEFINITION). MEASURED (the redef probe, before):
          ;; `(defn g [x] (count x)) (defn f [] (let [v [1 2 3]] (g v) v)) (f) (defn g [x] (reset! a x) 0) (f) @a` -> nil,
          ;; g's first body inlined into f
-         (wasm/when (vars/vr-find-str (mklit 1936484609 0 4)) (wasm/return))
+         (wasm/when (vars/vr-find-str (lx_intern 1936484609 0 4)) (wasm/return))
          (wasm/set! key (il_key nm))
          ;; the first def keeps it — of its UNIT (THE UNIT STAMP, $us_is): a compile never moves the stamp, so the first def
          ;; of the file keeps it as before; THE SESSION moves it per request, so a definition a later request compiles again
@@ -16584,7 +16584,7 @@
          (wasm/drop (vars/vr-set (intern_leaf key) t))
          (wasm/drop (vars/vr-set (intern_leaf (il_ukey nm)) (cbox_i32 (us_now))))   ;; its unit
          ;; its form (THE FORM ORDER, $il_late)
-         (wasm/set! t (vars/vr-find-str (mklit 1718380801 0 4)))
+         (wasm/set! t (vars/vr-find-str (lx_intern 1718380801 0 4)))
          (wasm/when t (wasm/drop (vars/vr-set (intern_leaf (il_fkey nm)) t)))))
      ;; THE TEMPLATE INPUT (model-migration U2.2, FAST PATH step 4 (b)): a definition THE SESSION answers from its cache (an
      ;; installed record, boot.vs ses_unit's C row) never reaches stage 4, so THE INLINER never stored its template and a
@@ -16595,7 +16595,7 @@
      ;; emit. The root's IR is the session's analysis of the entry's own source, so the template is the mint's
      (wasm/defn iltmpl [root form]
        (wasm/drop
-         (vars/vr-set (intern_leaf (mklit 1819503873 0 4))
+         (vars/vr-set (lx_intern 1819503873 0 4)
            (cbox_i32 (wasm/+ (maxslot root) 1))))
        (ilform form)
        (il_root root)
@@ -16859,7 +16859,7 @@
 (wasm/defn- sr_name [nm :- :i32 lo :- :i64 hi :- :i64 len :- :i32]
   (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
   (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
-  (wasm/= nm (intern_leaf (mklit lo hi len))))
+  (wasm/= nm (lx_intern lo hi len)))
 ;; The words spell nth, get (3 bytes) and rt-supersede (12) little-endian (fixed 2026-12-04: they read "hti", "log"
 ;; and "rt-supersude" — check-packed-literals D1). The pass has no entry yet (sr_walk is called only by itself), and
 ;; still PROBE-PENDING before it is declared:
@@ -17347,7 +17347,7 @@
 (wasm/defn- bw_name [nm :- :i32 lo :- :i64 hi :- :i64 len :- :i32]
   (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
   (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
-  (wasm/= nm (intern_leaf (mklit lo hi len))))
+  (wasm/= nm (lx_intern lo hi len)))
 (wasm/defn- bw_local [slot]
   (wasm/let [b 0]
     (wasm/set! b (ppblk 1313623875 1))
@@ -17391,7 +17391,7 @@
 (wasm/defn- bw_name4 [nm :- :i32 p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 len :- :i32]
   (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
   (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
-  (wasm/= nm (intern_leaf (bw_lit4 p0 p1 p2 p3 len))))
+  (wasm/= nm (lx_intern4 p0 p1 p2 p3 len)))
 ;; callee-name predicates over the name leaf nm (bw_callname's answer)
 (wasm/defn- bw_is_subs [nm]
   (wasm/bit-or
@@ -17467,13 +17467,13 @@
     b))
 ;; a call of the vs.core name packed in (p0 p1 p2 p3 n)
 (wasm/defn- bw_ncall1 [p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n :- :i32 a1 :- :i32]
-  (bw_call (intern_leaf (bw_lit4 p0 p1 p2 p3 n)) (bw_args1 a1)))
+  (bw_call (lx_intern4 p0 p1 p2 p3 n) (bw_args1 a1)))
 (wasm/defn- bw_ncall2 [p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n :- :i32 a1 :- :i32 a2 :- :i32]
-  (bw_call (intern_leaf (bw_lit4 p0 p1 p2 p3 n)) (bw_args2 a1 a2)))
+  (bw_call (lx_intern4 p0 p1 p2 p3 n) (bw_args2 a1 a2)))
 (wasm/defn- bw_ncall3 [p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n :- :i32 a1 :- :i32 a2 :- :i32 a3 :- :i32]
-  (bw_call (intern_leaf (bw_lit4 p0 p1 p2 p3 n)) (bw_args3 a1 a2 a3)))
+  (bw_call (lx_intern4 p0 p1 p2 p3 n) (bw_args3 a1 a2 a3)))
 (wasm/defn- bw_ncall4 [p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n :- :i32 a1 :- :i32 a2 :- :i32 a3 :- :i32 a4 :- :i32]
-  (bw_call (intern_leaf (bw_lit4 p0 p1 p2 p3 n)) (bw_args4 a1 a2 a3 a4)))
+  (bw_call (lx_intern4 p0 p1 p2 p3 n) (bw_args4 a1 a2 a3 a4)))
 (wasm/defn- bw_plus [a b]
   (bw_ncall2 (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x2b") 0 0 9 a b))
 (wasm/defn- bw_minus [a b]
@@ -18644,7 +18644,7 @@
               (wasm/i32-store (wasm/+ args 36) (irlit C 0 0))
               (wasm/set! fn (ppblk 1314085197 1))
               (wasm/i32-store (wasm/+ fn 24)
-                (intern_leaf (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x646e6966772d7472") 16)))
+                (lx_intern (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x646e6966772d7472") 16))
               (wasm/set! call (ppblk 1313030476 2))
               (wasm/i32-store (wasm/+ call 24) fn)
               (wasm/i32-store (wasm/+ call 28) args)
@@ -18871,11 +18871,10 @@
     (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
     (wasm/set! n (kernel/string_length nm))
     (wasm/when (wasm/= n 20)
-      (wasm/when (wasm/zero? (str_content_eq nm (scat (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x70616d766b2d7472") 16)
-                                                      (mklit (wasm/i64-const "0x6e776f2d") (wasm/i64-const "0x0") 4))))
+      (wasm/when (wasm/zero? (lit_ceq4 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x70616d766b2d7472") (wasm/i64-const "0x6e776f2d") (wasm/i64-const "0x0") 20))
         (wasm/return 0)))
     (wasm/when (wasm/= n 12)
-      (wasm/when (wasm/zero? (str_content_eq nm (mklit (wasm/i64-const "0x70616d766b2d7472") (wasm/i64-const "0x6e776f2d") 12)))
+      (wasm/when (wasm/zero? (lit_ceq nm (wasm/i64-const "0x70616d766b2d7472") (wasm/i64-const "0x6e776f2d") 12))
         (wasm/return 0)))
     (wasm/when (wasm/bit-and (wasm/not= n 20) (wasm/not= n 12)) (wasm/return 0))
     (wasm/set! as (wasm/i32-load (wasm/+ x 28)))
@@ -18910,11 +18909,10 @@
     (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
     (wasm/set! n (kernel/string_length nm))
     (wasm/when (wasm/= n 18)   ;; vs.core/rt-typed-t
-      (wasm/when (wasm/zero? (str_content_eq nm (scat (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x64657079742d7472") 16)
-                                                      (mklit (wasm/i64-const "0x742d") (wasm/i64-const "0x0") 2))))
+      (wasm/when (wasm/zero? (lit_ceq4 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x64657079742d7472") (wasm/i64-const "0x742d") (wasm/i64-const "0x0") 18))
         (wasm/return 0)))
     (wasm/when (wasm/= n 10)   ;; rt-typed-t
-      (wasm/when (wasm/zero? (str_content_eq nm (mklit (wasm/i64-const "0x64657079742d7472") (wasm/i64-const "0x742d") 10)))
+      (wasm/when (wasm/zero? (lit_ceq nm (wasm/i64-const "0x64657079742d7472") (wasm/i64-const "0x742d") 10))
         (wasm/return 0)))
     (wasm/when (wasm/bit-and (wasm/not= n 18) (wasm/not= n 10)) (wasm/return 0))
     (wasm/set! as (wasm/i32-load (wasm/+ x 28)))
@@ -19022,30 +19020,28 @@
     (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
     (wasm/set! n (kernel/string_length nm))
     (wasm/when (wasm/= n 3)
-      (wasm/when (str_content_eq nm (mklit (wasm/i64-const "0x68746e") (wasm/i64-const "0x0") 3)) (wasm/return 1))
-      (wasm/return (wasm/* (str_content_eq nm (mklit (wasm/i64-const "0x746567") (wasm/i64-const "0x0") 3)) 3)))
+      (wasm/when (lit_ceq nm (wasm/i64-const "0x68746e") (wasm/i64-const "0x0") 3) (wasm/return 1))
+      (wasm/return (wasm/* (lit_ceq nm (wasm/i64-const "0x746567") (wasm/i64-const "0x0") 3) 3)))
     (wasm/when (wasm/= n 16)
-      (wasm/when (str_content_eq nm (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x68746e2f65726f63") 16))
+      (wasm/when (lit_ceq nm (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x68746e2f65726f63") 16)
         (wasm/return 1))
       (wasm/return
-        (wasm/* (str_content_eq nm (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7465672f65726f63") 16)) 3)))
+        (wasm/* (lit_ceq nm (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7465672f65726f63") 16) 3)))
     (wasm/when (wasm/= n 5)
-      (wasm/return (wasm/shl (str_content_eq nm (mklit (wasm/i64-const "0x746e756f63") (wasm/i64-const "0x0") 5)) 1)))
+      (wasm/return (wasm/shl (lit_ceq nm (wasm/i64-const "0x746e756f63") (wasm/i64-const "0x0") 5) 1)))
     ;; 11: vs.core/nth, vs.core/get — the core's own names, as a lowered read may carry them (MEASURED, pair
     ;; d58d46948b66abf1: a keyword read of the known-callee map in `km` reached the module as vs.core/prog--get--2)
     (wasm/when (wasm/= n 11)
-      (wasm/when (str_content_eq nm (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x68746e") 11)) (wasm/return 1))
-      (wasm/return (wasm/* (str_content_eq nm (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x746567") 11)) 3)))
+      (wasm/when (lit_ceq nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x68746e") 11) (wasm/return 1))
+      (wasm/return (wasm/* (lit_ceq nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x746567") 11) 3)))
     ;; 18: clojure.core/count, or vs.core/char-count — the name a user namespace's `count` is routed to (analyzer.vs
     ;; text-core-name). MEASURED (pair 95ad4592, bench/perfc/p4b_direct_shapes.clj): without it `(count [i i])` in a
     ;; user namespace was never served
     (wasm/when (wasm/= n 18)
-      (wasm/when (str_content_eq nm (scat (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x756f632d72616863") 16)
-                                          (mklit (wasm/i64-const "0x746e") (wasm/i64-const "0x0") 2)))
+      (wasm/when (lit_ceq4 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x756f632d72616863") (wasm/i64-const "0x746e") (wasm/i64-const "0x0") 18)
         (wasm/return 2))
       (wasm/return
-        (wasm/shl (str_content_eq nm (scat (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x756f632f65726f63") 16)
-                                           (mklit (wasm/i64-const "0x746e") (wasm/i64-const "0x0") 2))) 1)))
+        (wasm/shl (lit_ceq4 nm (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x756f632f65726f63") (wasm/i64-const "0x746e") (wasm/i64-const "0x0") 18) 1)))
     0))
 ;; THE DROP (perf-C 2026-12-01): is $nm the analyzer's last-use drop, vs.core/rt-drop-own (analyzer.vs lu-let-form's A1,
 ;; lu-stmt-form's C2), bare or qualified? The analyzer writes it for exactly the let bindings whose every later use is a
@@ -19060,10 +19056,9 @@
     (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
     (wasm/set! n (kernel/string_length nm))
     (wasm/when (wasm/= n 11)
-      (wasm/return (str_content_eq nm (mklit (wasm/i64-const "0x2d706f72642d7472") (wasm/i64-const "0x6e776f") 11))))
+      (wasm/return (lit_ceq nm (wasm/i64-const "0x2d706f72642d7472") (wasm/i64-const "0x6e776f") 11)))
     (wasm/when (wasm/= n 19)
-      (wasm/return (str_content_eq nm (scat (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x2d706f72642d7472") 16)
-                                            (mklit (wasm/i64-const "0x6e776f") (wasm/i64-const "0x0") 3)))))
+      (wasm/return (lit_ceq4 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x2d706f72642d7472") (wasm/i64-const "0x6e776f") (wasm/i64-const "0x0") 19)))
     0))
 ;; is $x an IRLocal of slot $s
 (wasm/defn- dvw_isloc [x s]
@@ -19082,10 +19077,9 @@
     (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
     (wasm/set! n (kernel/string_length nm))
     (wasm/when (wasm/= n 4)
-      (wasm/return (str_content_eq nm (mklit (wasm/i64-const "0x3f716573") (wasm/i64-const "0x0") 4))))
+      (wasm/return (lit_ceq nm (wasm/i64-const "0x3f716573") (wasm/i64-const "0x0") 4)))
     (wasm/when (wasm/= n 17)
-      (wasm/return (str_content_eq nm (scat (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7165732f65726f63") 16)
-                                            (mklit (wasm/i64-const "0x3f") (wasm/i64-const "0x0") 1)))))
+      (wasm/return (lit_ceq4 nm (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7165732f65726f63") (wasm/i64-const "0x3f") (wasm/i64-const "0x0") 17)))
     0))
 ;; THE RENAME (perf-C 2026-12-01): is the init $y the local of slot $s under another name? The local itself —
 ;; `(let [r y] (:a r))`, what a beta-reduced fn-literal stage of a fused loop is (macros.vs -f1-apply's
@@ -19527,7 +19521,7 @@
          (wasm/i32-store (wasm/+ hold 24) root)
          ;; $sv_fresh's counter: above every slot the root holds (a hoisted literal item's local)
          (wasm/drop
-           (vars/vr-set (intern_leaf (mklit 1819503873 0 4))
+           (vars/vr-set (lx_intern 1819503873 0 4)
              (cbox_i32 (wasm/+ (maxslot root) 1))))
          ;; THE INLINER (above): a def root's calls to earlier small defns of its namespace become their bodies, before
          ;; any other rewrite here; the root, when small, becomes a template for the roots after it
@@ -23707,7 +23701,7 @@
            (wasm/when (wasm/bit-and (wasm/zero? (typed_kind c)) (wasm/zero? (sortedp c)))
              (wasm/set! sk (k7_hmget c (kw_of_text (mklit (wasm/i64-const "0x657079742d73763a") 0 8)) 0))   ;; ":vs-type"
              (wasm/when (wasm/zero? (nilp sk))
-               (wasm/set! sk (vars/vr-find-str (mklit (wasm/i64-const "0x6569766a2d737620") (wasm/i64-const "0x77") 9)))   ;; " vs-jview"
+               (wasm/set! sk (vars/vr-find-str (lx_intern (wasm/i64-const "0x6569766a2d737620") (wasm/i64-const "0x77") 9)))   ;; " vs-jview"
                (wasm/when (wasm/zero? (nilp sk))
                  (wasm/set! sk (pcall1 sk c))
                  (wasm/when (wasm/not= sk c) (wasm/return (pitems sk))))))
@@ -25996,7 +25990,7 @@
     (wasm/set! a (leaf_addr s))
     (wasm/when (wasm/zero? a) (wasm/return (cbox_i32 t)))
     (wasm/when (wasm/< f 0) (wasm/set! f 0))
-    (wasm/set! nb (intern_leaf (mklit (wasm/i64-extend-i32-u (uzp c)) 0 1)))
+    (wasm/set! nb (lx_intern (wasm/i64-extend-i32-u (uzp c)) 0 1))
     (wasm/set! g (pm_enter))
     (wasm/set! i (lf_find a t (wasm/+ nb 24) 1 f))
     (pm_unpin g)
@@ -29153,8 +29147,8 @@
      ;; holds the loader's published row closure, $lr_publish, which takes the packed rest)
      (wasm/defn- ses_flavor []
        (wasm/let [e 0]
-         (wasm/when (vars/vr-find-str (mklit 1936484609 0 4)) (wasm/return 1))
-         (wasm/set! e (vars/vr-find-str (mklit 1836606721 0 4)))
+         (wasm/when (vars/vr-find-str (lx_intern 1936484609 0 4)) (wasm/return 1))
+         (wasm/set! e (vars/vr-find-str (lx_intern 1836606721 0 4)))
          (wasm/bit-and (wasm/not= e 0) (wasm/= (runtime/runtime_unbox_i32 e) 1))))
      ;; THE MEMBER BY NAME (model-migration U2.3 producers 5 and 7; ABI §3): the function the running image's symbol table
      ;; (root cell 65508, a generation's own: vs/docs/abi.md) names for string $name's text S at $n args, in THE LINK's own
@@ -92073,7 +92067,7 @@
                (mklit 23842 0 2))))
      (wasm/defn f1314 {:export "prog:vs.core/rt-ns-cur"} [s]
        (wasm/let [k 0]
-         (wasm/set! k (intern_leaf (mklit 712207914 0 4)))   ;; "*ns*"
+         (wasm/set! k (lx_intern 712207914 0 4))   ;; "*ns*"
          (wasm/when (bslot k) (wasm/return (var_lookup k)))
          (ns_of s)))
      ;; ── UP1 A5 DYNAMIC VARS ── end
@@ -92126,7 +92120,7 @@
        (wasm/let [k 0 w 0]
          (wasm/set! k (wasm/atomic-load :i32 588))
          (wasm/when (wasm/zero? k)
-           (wasm/set! k (intern_leaf (mklit (wasm/i64-const "0x2a74756f2a") 0 5)))   ;; "*out*"
+           (wasm/set! k (lx_intern (wasm/i64-const "0x2a74756f2a") 0 5))   ;; "*out*"
            (wasm/drop (wasm/atomic-rmw-cas :i32 588 0 k)))
          (wasm/set! w (vars/vr-find-str k))
          (wasm/if (strmp w) w 0)))
@@ -96525,6 +96519,95 @@
          (wasm/set! r (slot_fast (wasm/i32-load b)))
          (wasm/if r r -1)))
      ;; ── THE OPEN READ ── end
+     ;; ── THE LITERAL WITHOUT A LEAF (C, 2026-12-12) ── appended, so no function index moves.
+     ;; A compile-time name test or key lookup made a STRING_LEAF of its literal ($mklit, $bw_lit4) or of its key ($scat
+     ;; of a prefix and the name) only to compare it, intern it or look it up, and nothing ever freed it: the session
+     ;; compiles outside every unit, so each call kept its leaves for the run. MEASURED (2026-12-12, the eve mint's
+     ;; group g0, its first 1,000 requests, a slab census of the dev image of pair 95a011ef at request 1,000): 1,738,725
+     ;; string leaves, 86.5 MB of the 290 MB in use, only 47,753 distinct texts — 134 texts made 1,383,128 of them
+     ;; (`vs.core/char-subs` 48,883 times, bw_is_subs's five literals each call; `quote` / `syntax-quote` / `comment` /
+     ;; `with-redefs` dfs_redefs's; `\x01rd:` and the other key prefixes 337,249, their joined keys 306,355); the group
+     ;; ran the 2 GiB slab out (32,337 pages at its last request). These four answer exactly what the leaf did, with no
+     ;; leaf: the bytes compared in place, or interned from a call temporary freed before the answer (rule 12: the
+     ;; temporary holds no value, nothing reads it after, it is fully written before the intern reads it).
+     ;; byte i (0..15) of the two-word literal p0 · p1, as $mklit stores it (little-endian)
+     (wasm/defn- lit_byte [p0 :- :i64 p1 :- :i64 i :- :i32]
+       (wasm/i32-wrap-i64
+         (wasm/bit-and (wasm/shr-u (wasm/select p0 p1 (wasm/< i 8)) (wasm/i64-extend-i32-u (wasm/shl (wasm/bit-and i 7) 3)))
+                       (wasm/i64-const "0xff"))))
+     ;; for (str_content_eq a <the leaf of mklit p0 p1 n>): its length and its bytes read as $str_content_eq reads them
+     (wasm/defn- lit_ceq [a :- :i32 p0 :- :i64 p1 :- :i64 n :- :i32]
+       (wasm/let [i 0]
+         (wasm/when (wasm/not= (kernel/string_length a) n) (wasm/return 0))
+         (wasm/block done
+           (wasm/loop L
+             (wasm/br-if done (wasm/>= i n))
+             (wasm/when (wasm/not= (pg_string_byte_at a i) (lit_byte p0 p1 i)) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         1))
+     ;; for (str_content_eq a <the leaf of the 16-byte literal p0 p1 joined to the k-byte literal p2 p3>), n = 16 + k:
+     ;; the same over a literal of up to 32 bytes
+     (wasm/defn- lit_ceq4 [a :- :i32 p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n :- :i32]
+       (wasm/let [i 0]
+         (wasm/when (wasm/not= (kernel/string_length a) n) (wasm/return 0))
+         (wasm/block done
+           (wasm/loop L
+             (wasm/br-if done (wasm/>= i n))
+             (wasm/when (wasm/not= (pg_string_byte_at a i)
+                                   (wasm/if (wasm/< i 16) (lit_byte p0 p1 i) (lit_byte p2 p3 (wasm/- i 16))))
+               (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         1))
+     ;; for (runtime_str_eq_p a <the leaf of mklit p0 p1 n>), a nonzero: its raw length word and bytes, as that reads them
+     (wasm/defn- lit_req [a :- :i32 p0 :- :i64 p1 :- :i64 n :- :i32]
+       (wasm/let [i 0]
+         (wasm/when (wasm/not= (wasm/i32-load (wasm/+ a 16)) n) (wasm/return 0))
+         (wasm/block done
+           (wasm/loop L
+             (wasm/br-if done (wasm/>=u i n))
+             (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ (wasm/+ a 24) i)) (lit_byte p0 p1 i)) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         1))
+     ;; for (intern_leaf <the leaf of mklit p0 p1 n>): the intern of the literal's n bytes, staged in a call temporary
+     (wasm/defn- lx_intern [p0 :- :i64 p1 :- :i64 n :- :i32]
+       (wasm/let [b 0 r 0]
+         (wasm/set! b (alloc_sized 17))
+         (wasm/i64-store b p0)
+         (wasm/i64-store (wasm/+ b 8) p1)
+         (wasm/set! r (pg_string_intern b n))
+         (free_sized b 17)
+         (wasm/when (wasm/<= r 0) (wasm/unreachable))
+         r))
+     ;; for (intern_leaf <the leaf of bw_lit4 p0 p1 p2 p3 n>), the same for a literal up to 32 bytes
+     (wasm/defn- lx_intern4 [p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n :- :i32]
+       (wasm/let [b 0 r 0]
+         (wasm/set! b (alloc_sized 33))
+         (wasm/i64-store b p0)
+         (wasm/i64-store (wasm/+ b 8) p1)
+         (wasm/i64-store (wasm/+ b 16) p2)
+         (wasm/i64-store (wasm/+ b 24) p3)
+         (wasm/set! r (pg_string_intern b n))
+         (free_sized b 33)
+         (wasm/when (wasm/<= r 0) (wasm/unreachable))
+         r))
+     ;; for (scat <the leaf of mklit pw 0 4> nm), interned: the four-byte prefix word pw then nm's text ($scat's coerce_str), staged
+     ;; in a call temporary. Every caller hands the key to intern_leaf or vars/vr-find-str (a content-keyed lookup), so
+     ;; the interned key answers both as the leaf did
+     (wasm/defn- key_intern [pw nm]
+       (wasm/let [s 0 n 0 b 0 r 0]
+         (wasm/set! s (coerce_str nm))
+         (wasm/set! n (kernel/string_length s))
+         (wasm/set! b (alloc_sized (wasm/+ n 5)))
+         (wasm/i32-store b pw)
+         (copy_str_bytes (wasm/+ b 4) s 0 n)
+         (wasm/set! r (pg_string_intern b (wasm/+ n 4)))
+         (free_sized b (wasm/+ n 5))
+         (wasm/when (wasm/<= r 0) (wasm/unreachable))
+         r))
+     ;; ── THE LITERAL WITHOUT A LEAF ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
