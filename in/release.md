@@ -92,3 +92,10 @@ Branch tip 0abefb85dba (on main 3298335813a; main hasn't moved, so nothing was r
 - **Side item:** 69560fabf is pushed on ts/unit-6 (its tip); it's the vs-aot classes-dir publish fix with test emit-cls.c. 3c353acde is local only on ts/unit-3 (the vreset! fix); origin/ts/unit-3 is cc27e92d91. Both are intact.
 - **Blocker:** none.
 
+
+## 11:42 AM ET · release/g4-caps @ 3298335813a, pushed · G4/G5 caps (cohost-release, start)
+
+Starting G4 + G5 on new branch `release/g4-caps`, cut from origin/main 3298335813a (pushed, ls-remote verified; no commits on it yet).
+Checkout /workspace/cohost-release-g4/vs (a local clone of rel-fresh's objects, own engine copy and own caches; VS_AOT_JOBS=1; not touching /workspace/bigjob.lock).
+Baseline: `VS_RELEASE_PULL=0 bin/vs release check` → RELEASE-CHECK: OK 0.9.5.65 · chain 65 · caps libraries 175 (first run prepared the REPL, 282 s at load1 6.4).
+Plan: (1) re-run the records census at this tree and review each namespace's reach; (2) group the 175 namespace files into libraries under release/caps/<group>/<lib>.caps.edn with a per-cap reason; (3) G5: keep :dynamic only where a record really names a runtime-string Var reach; (4) the caps move pinned in RELEASE.edn with :cap-changes rows (tool-written); (5) vs-baseline (vs-lib.vs:81-84); (6) tests. Next check-in at the first milestone.
