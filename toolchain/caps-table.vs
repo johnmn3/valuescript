@@ -12,6 +12,8 @@
                     src/vs/toolchain/caps.vs with the derivation's result (written only when it differs), then
                     print what `check` would still report: a problem the block cannot fix (a declared list gone
                     stale, a new host-prefixed export with no label) is an edit of caps.vs by hand, with its reason
+                    It also writes (and `check` checks) analyzer.vs's CAPS-LABELS block, the compile's copy of the
+                    table (U4 §3.2), from vs.toolchain.caps/compile-label-text
      bin/vs run toolchain/caps-table.vs print
                     the derived block on stdout, nothing written
 
@@ -57,10 +59,34 @@
         (do (spit table-file out) (println (str "CAPS-TABLE: wrote " table-file))))
       (report (block-problems d)))))
 
+;; the compile's copy (U4 §3.2): analyzer.vs's CAPS-LABELS block, the same tables in the compile's dialect
+(def compile-file "src/vs/analyzer.vs")
+(def compile-begin ";; BEGIN CAPS-LABELS")
+(def compile-end ";; END CAPS-LABELS")
+
+(defn- compile-block-at [src]
+  (let [a (str/index-of src compile-begin) b (str/index-of src compile-end)]
+    (when (or (nil? a) (nil? b) (< b a))
+      (throw (ex-info (str compile-file " has no " compile-begin " … " compile-end " block") {})))
+    [(inc (str/index-of src "\n" a)) b]))
+
+(defn- compile-problems []
+  (let [src (slurp compile-file) [x y] (compile-block-at src)]
+    (if (= (subs src x y) (caps/compile-label-text))
+      []
+      [(str compile-file "'s CAPS-LABELS block is stale against vs.toolchain.caps (regenerate it: bin/vs run toolchain/caps-table.vs write)")])))
+
+(defn- write-compile! []
+  (let [src (slurp compile-file) [x y] (compile-block-at src)
+        out (str (subs src 0 x) (caps/compile-label-text) (subs src y))]
+    (if (= out src)
+      (println "CAPS-TABLE: the compile block is current")
+      (do (spit compile-file out) (println (str "CAPS-TABLE: wrote " compile-file))))))
+
 (defn- run [a]
   (let [v (first a)]
-    (cond (and (= v "check") (= 1 (count a))) (report (caps/table-problems (derive-tree)))
-          (and (= v "write") (= 1 (count a))) (write!)
+    (cond (and (= v "check") (= 1 (count a))) (report (into (caps/table-problems (derive-tree)) (compile-problems)))
+          (and (= v "write") (= 1 (count a))) (do (write-compile!) (write!))
           (and (= v "print") (= 1 (count a))) (do (print (caps/table-text (derive-tree))) 0)
           :else (do (println "usage: caps-table check|write|print, from the tree's root (see the ns doc)") 2))))
 

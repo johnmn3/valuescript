@@ -732,6 +732,19 @@ The list:
 receipt runs them (their counts must not move), and `u4_labels_test.vs` with the new block check. `rows-are-in-records`
 stays red until unit 1's record channel exists.
 
+
+**Status (2026-12-13, 1:35 AM ET): WRITTEN, NOT RUN IN THE COMPILE.** The list above is built as frozen, with these differences.
+- The compile's copy of the table is the generated CAPS-LABELS block (analyzer.vs requires nothing). `toolchain/caps-table.vs
+  write` fills it, and `check` and the deftest `the-compile-label-block-is-the-table` (u4_labels 400/0, 1:33 AM ET, bin/vs test)
+  hold it to `vs.toolchain.caps/compile-label-text`. The block's rows are sorted, and a constraint keyword is written as text.
+- The 9th entry field (`eo-capv`) is set where `eo-frame-run` builds an entry. Entries built by `eo-top-entry` (the fuel-out path)
+  and `eo-form-entry` carry no 9th field, so a caller reading them gets no caps from them.
+- The section's new maps use `vs.core/rt-passoc` and a `(keyword "alloc")`, the member-code trap's cure, as U3's change did.
+- A core callee (println, slurp as a core fn) gets no caps from its summary until unit 1's corpus table exists; the direct
+  host-named leaf does. The deftype `-equiv` / `-hash` charge and the comparator charge (sorted-map-by) are NOT written.
+- Not tested: nothing here has run in the compile. The test is the probe pair over unit 3's records (the coordinator's 12:08 AM
+  ET ruling), which waits on unit 3's records commit. The u4_labels xfail rows `slurp-and-thread-sleep-are-reach`,
+  `a-string-constant-is-not-a-reach` and `a-protocol-method-and-a-frame-op-carry-their-labels` stay in xfail until it runs.
 ### 3.1 The eval-store unit (assigned by the coordinator, 2026-12-12 8:07 AM ET)
 
 The coordinator's words (`ts/mailbox` out/u4.md): "The eval-store defect is yours, as a unit: in eval, (var ns/f) of

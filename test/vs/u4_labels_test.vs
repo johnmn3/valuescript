@@ -235,3 +235,15 @@
 (deftest a-record-without-a-caps-line-is-stale
   (let [old (merge honest (rec-ents "fixture.pure/g" [] [] ""))]
     (is (has-sub (thrown-msg #(caps/check-rows! (rel/image-records old) bundle)) "fixture.pure/g has no caps line"))))
+
+(deftest the-compile-label-block-is-the-table
+  (testing "analyzer.vs's CAPS-LABELS block is exactly what vs.toolchain.caps writes (bin/vs run toolchain/caps-table.vs write)"
+    (let [src (slurp-try "src/vs/analyzer.vs")
+          a (str/index-of src ";; BEGIN CAPS-LABELS")
+          b (str/index-of src ";; END CAPS-LABELS")]
+      (is (and (some? a) (some? b) (< a b)))
+      (is (= (subs src (inc (str/index-of src "\n" a)) b) (caps/compile-label-text)))))
+  (testing "a host name the table labels is in the compile's rows, with the same labels"
+    (let [src (slurp-try "src/vs/analyzer.vs")]
+      (is (has-sub src "[\"System/getenv\" \"wasi:cli/environment\"]"))
+      (is (has-sub src "[\"Thread/sleep\" \"wasi:clocks/monotonic-clock,wasi:io/poll\"]")))))
