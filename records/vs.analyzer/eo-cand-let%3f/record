@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/eo-cand-let?
+source src/vs/analyzer.vs
+span sha256:51ecf8b4e86928799476a9478453c0b31d86ee150dad439522fdd93259a7e1fc 839
+module fn fn.wasm sha256:21b3531b14615f4b6a57919d9467ada07cd9d3325ee4d2ead2e4e460dfb663f5 2875 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "quote"
+leaf fn 3 "values-equal"
+leaf fn 4 "let"
+leaf fn 5 "let*"
+leaf fn 6 "vs.analyzer/eo-cand-init?"
+leaf fn 7 "vs.analyzer/eo-cand-let?"
+inline vs.analyzer/eo-bare-sym-name
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

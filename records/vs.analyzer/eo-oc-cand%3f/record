@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/eo-oc-cand?
+source src/vs/analyzer.vs
+span sha256:a23aa34e474c1ab06be7a69ae9fa6a65bd878b1e56ff6cc244c9ecabca5f50bd 314
+module fn fn.wasm sha256:d62f64574f02bfd827b1460816f79b0a8a873696f7456d7dec248542dab5d921 2046 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "clojure.core"
+leaf fn 4 "volatile!"
+leaf fn 5 "vs.analyzer/form-set?"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/zh-fresh-call?"
+inline vs.analyzer/eo-core-hn
+inline vs.analyzer/f1-locals0
+inline vs.analyzer/zh-empty-lit?
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

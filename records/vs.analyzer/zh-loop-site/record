@@ -1,38 +1,31 @@
 vs-record 1
 name vs.analyzer/zh-loop-site
 source src/vs/analyzer.vs
-span sha256:14557c45dc273d10972c48beecc2cf013ac5314c566c8a8661664162cfe1c2db 2488
-module fn fn.wasm sha256:4290e30af65e45ba3d046a30f65ee925f69261b324e7b9d3dbb80f934433baa3 6116 kind=1
+span sha256:f71cd44b16deb879b595d0e6e28903a59a1d24fd2ef1577cd26697b144a838be 1155
+module fn fn.wasm sha256:9bcd46cf5b908dc31b50993b935fa66c2c6d034d1dcd6e372aecf421e7a7c746 2936 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.macros/add-binding-locals"
-leaf fn 4 "vs.analyzer/zh-init-ok?"
-leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/zh-read-ok?"
-leaf fn 8 "identity"
-leaf fn 9 "vs.analyzer/zh-site-vars"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "reset!"
-leaf fn 13 "vs.analyzer/zh-tail-body"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "transient"
-leaf fn 16 "clojure.core"
-leaf fn 17 "vs.reader-host/sym"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf fn 19 "vs.analyzer/make-list"
-leaf fn 20 "vs.analyzer/zh-guard"
-leaf fn 21 "vs.analyzer/form-set?"
-leaf fn 22 "if"
-leaf fn 23 "vs.analyzer/zh-seed-test"
-leaf fn 24 "vs.analyzer/accumulator-4"
-inline vs.analyzer/zh-binds?
-inline vs.analyzer/zh-empty-lit?
-inline vs.analyzer/zh-half
+leaf fn 2 "less-than"
+leaf fn 3 "vs.analyzer/zh-fresh-call?"
+leaf fn 4 "vs.analyzer/zh-n"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "reset!"
+leaf fn 8 "zh__seed"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/accumulator-2"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "vs.macros/add-binding-locals"
+leaf fn 18 "vs.analyzer/zh-loop-site-at"
+leaf fn 19 "let"
+leaf fn 20 "vs.analyzer/accumulator-3"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
-inline vs.analyzer/zh-sym
+inline vs.analyzer/zh-seed-sym
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/lu-fresh-callee?
+source src/vs/analyzer.vs
+span sha256:e981d55208cc4c641b91862404015526c2734d01eec582d6b0232b79dcace633 105
+module fn fn.wasm sha256:a302ef080f1c71696c24ed7818ae6c503c6493fea96f1dd8e43312176cffc111 1325 kind=1
+leaf fn 0 "vs.analyzer/lu-fresh"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "!"
+leaf fn 4 "str"
+leaf fn 5 "js-length"
+leaf fn 6 "js-nth"
+leaf fn 7 "values-equal"
+leaf fn 8 "identity"
+leaf fn 9 "vs."
+leaf fn 10 "vs.analyzer/starts-with"
+leaf fn 11 "vs.analyzer/eo-fresh-result?"
+inline vs.analyzer/lu-fresh-name?
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

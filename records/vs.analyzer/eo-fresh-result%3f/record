@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/eo-fresh-result?
+source src/vs/analyzer.vs
+span sha256:25868a7211116ed6df559cc23934110ee246abf8adc18dd02feeadd80dab0b7a 287
+module fn fn.wasm sha256:8e260a27c507e6af8aba4b8d1ff437b26ff02b9b87b4269a1acdc28ea394e11f 1459 kind=1
+leaf fn 0 "vs.analyzer/eo-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/eo-kind-find"
+leaf fn 9 "vs.analyzer/eo-entries-of"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "fresh"
+inline vs.analyzer/eo-on?
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

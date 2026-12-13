@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/eo-walk-kids
+source src/vs/analyzer.vs
+span sha256:5eb9db8e25a3cdd1b6bec7468394c4cf1110b084f27e132f3c6cf9b8b56d6b0c 324
+module fn fn.wasm sha256:1d07d25be54a5555cb1aed608eb8c041ac15bdc7c84bbf84eb32a85fe35b28b7 1157 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/eo-walk-form"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.core/rt-vec-lit"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/eo-oc-body
+source src/vs/analyzer.vs
+span sha256:e929ce51b07ec88d54837e989a2d1901aa1a95d9b3980d299802cc35115b95c8 266
+module fn fn.wasm sha256:58c35cfae13a9432c22b1e9d03a3beb9b8df511768f0f6d281e3459be1171f49 881 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/eo-oc-check"
+leaf fn 3 "vs.core/rt-drop-own"
+inline vs.analyzer/eo-oc-kids
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

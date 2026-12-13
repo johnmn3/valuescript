@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/eo-walk-sym
+source src/vs/analyzer.vs
+span sha256:87084190e0beb936c4752d86fcb046069871a0c539ebe223dc0f040e63d7dc3e 117
+module fn fn.wasm sha256:3ffca365fbd72f0f23e444ab93da2fdf97dea2db87a29978b7652bcf05780baa 616 kind=1
+leaf fn 0 "vs.analyzer/eo-walk-n"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "eo__p"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

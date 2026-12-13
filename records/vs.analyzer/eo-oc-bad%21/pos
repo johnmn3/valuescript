@@ -1,0 +1,7 @@
+== fn
+vs-pos 1 relative
+b0+11 2 1 22 1 70
+b0+17 2 1 49 1 66
+b0+27 2 1 40 1 69 vs.analyzer/eo-vadd
+b0+358 2 1 22 1 70
+b0+362 0 0 0 0 0

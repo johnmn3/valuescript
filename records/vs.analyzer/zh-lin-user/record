@@ -1,0 +1,61 @@
+vs-record 1
+name vs.analyzer/zh-lin-user
+source src/vs/analyzer.vs
+span sha256:c7269646a5d2813422625032784bbc17a93dcb816749f6182026a63ce98b0864 2342
+module fn fn.wasm sha256:b5b20b9928ec45a339c833ab31346370d00c97bbcfafed725665add33672258c 9515 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/zh-user-depth"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "/"
+leaf fn 8 "str"
+leaf fn 9 "values-equal"
+leaf fn 10 "--vs-redef/"
+leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 12 "vs.analyzer/zh-read-ok?"
+leaf fn 13 "vs.analyzer/eo-mode"
+leaf fn 14 "VS_OWN"
+leaf fn 15 "System/getenv"
+leaf fn 16 "0"
+leaf fn 17 "reset!"
+leaf fn 18 "vs.analyzer/eo-kind-find"
+leaf fn 19 "vs.analyzer/eo-sum-find"
+leaf fn 20 "nth"
+leaf fn 21 "reuse:"
+leaf fn 22 "vs.analyzer/agg-defs"
+leaf fn 23 "identity"
+leaf fn 24 "\x02:dynamic"
+leaf fn 25 "\x02:macro"
+leaf fn 26 "\x02:twice-defined"
+leaf fn 27 "vs.analyzer/f6-row-defn-parts"
+leaf fn 28 "vs.analyzer/zh-param-at"
+leaf fn 29 "__zhr"
+leaf fn 30 "vs.analyzer/zh-helpers"
+leaf fn 31 "vs.analyzer/reader-accum-new"
+leaf fn 32 "vs.analyzer/make-vector"
+leaf fn 33 "vs.macros/add-binding-locals"
+leaf fn 34 "vs.analyzer/zh-lin"
+leaf fn 35 "vs.reader-host/sym"
+leaf fn 36 "vs.analyzer/zh-push-var!"
+leaf fn 37 "defn"
+leaf fn 38 "vs.analyzer/accumulator-4"
+leaf fn 39 "vs.analyzer/make-list"
+leaf fn 40 "vs.analyzer/reader-accum-push"
+leaf fn 41 "vs.analyzer/agg-note-def!"
+leaf fn 42 "vs.analyzer/f1-note-def!"
+leaf fn 43 "vs.analyzer/accumulator-1"
+inline vs.analyzer/eo-reuse-at?
+inline vs.analyzer/f1-local?
+inline vs.analyzer/f1-locals0
+inline vs.analyzer/f6-direct-def-ent
+inline vs.analyzer/f6-direct-flag?
+inline vs.analyzer/zh-helper-has?
+inline vs.analyzer/zh-is?
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-onto
+inline vs.analyzer/zh-push-helper!
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

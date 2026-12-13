@@ -1,0 +1,72 @@
+vs-record 1
+name vs.analyzer/eo-oc-check
+source src/vs/analyzer.vs
+span sha256:5e36db61689c54753935aa8a171cd3569abdb613819050d83a9e2a58fdf431b2 3198
+module fn fn.wasm sha256:aae8b079325044cc96419918cb97ef958d8b45379a7a5da93b108cb975f63cda 21752 kind=1
+leaf fn 0 "vs.analyzer/zh-mentions?"
+leaf fn 1 "vs.analyzer/eo-oc-bad"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "count"
+leaf fn 5 "nth"
+leaf fn 6 "*"
+leaf fn 7 "values-equal"
+leaf fn 8 "conj"
+leaf fn 9 "reset!"
+leaf fn 10 "form-count"
+leaf fn 11 "js-nth"
+leaf fn 12 "vs.analyzer/eo-oc-check"
+leaf fn 13 "clojure.core"
+leaf fn 14 "vs.analyzer/eo-oc-key-of"
+leaf fn 15 "quote"
+leaf fn 16 "vswap!"
+leaf fn 17 "less-than"
+leaf fn 18 "conj!"
+leaf fn 19 "pop"
+leaf fn 20 "pop!"
+leaf fn 21 "assoc"
+leaf fn 22 "assoc!"
+leaf fn 23 "dissoc"
+leaf fn 24 "dissoc!"
+leaf fn 25 "disj"
+leaf fn 26 "disj!"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "get"
+leaf fn 29 "peek"
+leaf fn 30 "do"
+leaf fn 31 "when"
+leaf fn 32 "when-not"
+leaf fn 33 "if"
+leaf fn 34 "if-not"
+leaf fn 35 "cond"
+leaf fn 36 "let"
+leaf fn 37 "let*"
+leaf fn 38 "loop"
+leaf fn 39 "loop*"
+leaf fn 40 "dotimes"
+leaf fn 41 "vs.analyzer/reader-accum-new"
+leaf fn 42 "vs.analyzer/make-vector"
+leaf fn 43 "vs.macros/add-binding-locals"
+leaf fn 44 "recur"
+leaf fn 45 "and"
+leaf fn 46 "or"
+leaf fn 47 "vs.macros/builtin-macro-name?"
+leaf fn 48 "vs.analyzer/mx-macro-for-head"
+leaf fn 49 "syntax-quote"
+leaf fn 50 "vs.analyzer/eo-oc-helper"
+inline vs.analyzer/eo-bare-sym-name
+inline vs.analyzer/eo-core-hn
+inline vs.analyzer/eo-oc-bad!
+inline vs.analyzer/eo-oc-binds-p?
+inline vs.analyzer/eo-oc-body
+inline vs.analyzer/eo-oc-deref-of
+inline vs.analyzer/eo-oc-kids
+inline vs.analyzer/eo-oc-lin-op
+inline vs.analyzer/eo-oc-others
+inline vs.analyzer/eo-oc-p-at
+inline vs.analyzer/eo-oc-read-hn?
+inline vs.analyzer/eo-vhas?
+inline vs.analyzer/special-form-name?
+inline vs.analyzer/zh-kids-mention?
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

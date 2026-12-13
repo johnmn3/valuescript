@@ -7,6 +7,8 @@ vs.analyzer/agg-has?
 vs.analyzer/agg-walk-top
 vs.analyzer/auto-walk-busy
 vs.analyzer/auto-walk-has?
+vs.analyzer/eo-on?
+vs.analyzer/eo-walk-top
 vs.analyzer/f1-has?
 vs.analyzer/f1-on?
 vs.analyzer/f1-premark-redefs!

@@ -1,0 +1,41 @@
+vs-record 1
+name vs.analyzer/eo-oc-instance
+source src/vs/analyzer.vs
+span sha256:21aa6df8445d734ff2c6af755ac8bd8d0d55bef967644f9b99c45695470ad39a 858
+module fn fn.wasm sha256:f6580a3a183fbecbb0c149d233d9a7cd90d35d8d6a70d0a0245c76046a4e6a50 4108 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "__own"
+leaf fn 2 "str"
+leaf fn 3 "count"
+leaf fn 4 "_"
+leaf fn 5 "nth"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.analyzer/eo-oc-made"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "values-equal"
+leaf fn 11 "form-count"
+leaf fn 12 "vs.analyzer/eo-oc-parts"
+leaf fn 13 "conj"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/eo-oc-vars"
+leaf fn 16 "vs.analyzer/zh-helpers"
+leaf fn 17 "declare"
+leaf fn 18 "vs.analyzer/accumulator-2"
+leaf fn 19 "vs.analyzer/make-list"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.analyzer/reader-accum-push"
+leaf fn 22 "vs.analyzer/make-vector"
+leaf fn 23 "defn"
+leaf fn 24 "vs.analyzer/eo-oc-rw"
+leaf fn 25 "vs.analyzer/accumulator-4"
+leaf fn 26 "vs.analyzer/agg-note-def!"
+leaf fn 27 "vs.analyzer/accumulator-1"
+inline vs.analyzer/eo-oc-name
+inline vs.analyzer/eo-oc-rw-from
+inline vs.analyzer/eo-vhas?
+inline vs.analyzer/zh-helper-has?
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-push-helper!
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

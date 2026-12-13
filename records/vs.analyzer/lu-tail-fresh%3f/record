@@ -1,43 +1,37 @@
 vs-record 1
 name vs.analyzer/lu-tail-fresh?
 source src/vs/analyzer.vs
-span sha256:6b6f706da30109cb1398227a771acc2c6d1e30f4b066f66111b8265122f254bd 1591
-module fn fn.wasm sha256:11af04d8e98cbd41b9410a18d09fd195db4417efedf4aea76bbc7bb6b2427412 8703 kind=1
+span sha256:ee5db52603d4d9eeb4ab033240aae4fc265f38c70341f9d072016099cc8f20d8 1595
+module fn fn.wasm sha256:6f68bbe505ec7585fade67acd67146a60e32d98c637a95d89343cda31fe2a9bd 7497 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
 leaf fn 2 "values-equal"
 leaf fn 3 "js-nth"
 leaf fn 4 "greater-than"
 leaf fn 5 "vs.analyzer/lu-qname"
-leaf fn 6 "vs.analyzer/lu-fresh"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "!"
-leaf fn 10 "str"
-leaf fn 11 "js-length"
-leaf fn 12 "do"
-leaf fn 13 "vs.analyzer/lu-tail-fresh?"
-leaf fn 14 "let"
-leaf fn 15 "let*"
-leaf fn 16 "loop"
-leaf fn 17 "loop*"
-leaf fn 18 "when"
-leaf fn 19 "when-not"
-leaf fn 20 "when-let"
-leaf fn 21 "when-some"
-leaf fn 22 "if"
-leaf fn 23 "if-not"
-leaf fn 24 "if-let"
-leaf fn 25 "if-some"
-leaf fn 26 "cond"
-leaf fn 27 "case"
-leaf fn 28 "recur"
-leaf fn 29 "vs.analyzer-scope/sc-lookup"
+leaf fn 6 "vs.analyzer/lu-fresh-callee?"
+leaf fn 7 "do"
+leaf fn 8 "vs.analyzer/lu-tail-fresh?"
+leaf fn 9 "let"
+leaf fn 10 "let*"
+leaf fn 11 "loop"
+leaf fn 12 "loop*"
+leaf fn 13 "when"
+leaf fn 14 "when-not"
+leaf fn 15 "when-let"
+leaf fn 16 "when-some"
+leaf fn 17 "if"
+leaf fn 18 "if-not"
+leaf fn 19 "if-let"
+leaf fn 20 "if-some"
+leaf fn 21 "cond"
+leaf fn 22 "case"
+leaf fn 23 "recur"
+leaf fn 24 "vs.analyzer-scope/sc-lookup"
 inline vs.analyzer/local-head?
 inline vs.analyzer/lu-coll?
-inline vs.analyzer/lu-fresh-name?
 inline vs.analyzer/lu-hn
 inline vs.analyzer/lu-last-fresh?
 inline vs.analyzer/lu-live-lit?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
