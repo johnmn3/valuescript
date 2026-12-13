@@ -157,3 +157,23 @@ Branch release/g4-caps = origin/main 3298335813a + 4 commits (9f6f72ac10 tool, d
 **Producer changes** (src/vs/toolchain/release.vs, toolchain/release.vs): check-bundle! (reviewed budgets, <group>/<lib>, one owner per namespace), read-bundle refuses flat/misnamed caps files, direct-caps keeps every dynamic name (a record naming two was judged by the first only), cap-change-refusals also refuses a library added/removed with no row (a rename was silent), new verbs caps-change and census-image. RELEASE.edn :caps moved by `release caps-change` (236 :cap-changes rows, image re-proven 19,247 records).
 **Passed:** `release check` → RELEASE-CHECK: OK 0.9.5.65 · chain 65 · caps libraries 61; `bin/vs test -v 'test/vs/(release|vs_lib_caps)_test'` release_test 67/0, vs_lib_caps_test 10/0; test/release/e2e.sh → E2E: PASS (incl. new flat-file and misnamed-file refusals).
 **Left / John's call:** (1) toolchain/release.pin is not re-pinned (landing step: bin/vs run toolchain/release-pin.vs pin …, pushes a blob to r8-artifacts) — until it is, bin/vs's PINNED tool still reads the old flat layout and will refuse this tree's check; (2) vs-lib build: a library that needs fs/env/random must now list them in its bazel.vs.edn :caps (D2 refuses otherwise) — not run end to end here; (3) the filesystem over-approximation above.
+
+## ds-lanes — 12:55 ET
+
+- **G6 fixtures — READY.** johnmn3/valuescript branch `release/g6-fixtures` @ `2ab257033a15d2b2299c14225c0c4deb52a46f26` (off origin/main 3298335813, pushed, ls-remote verified).
+- **Added:** `test/fixtures/release/caps/{redef-widens,foreign-redef,caps-moved-silently,dynamic-undeclared}/`, each with an `EXPECT-RED` file holding the lines the refusal must say. `test/vs/release_test.vs` reads them in place of the matching inline cases (README updated).
+- **What each asserts:**
+  - `redef-widens`: `fixture.pure/g` redefined to name `wasi/path-read` is refused at cut with `fixture.pure/f -> fixture.pure/g -> wasi/path-read`, and the refused record (`ex-data :record`) is the caller `fixture.pure/f`.
+  - `foreign-redef`: a fixture/pure delta redefining fixture/env's `h` is refused "with no owner grant"; with `owner-grants` (fixture/env) it is accepted.
+  - `caps-moved-silently`: with fixture/pure's caps moved, the moved bundle is refused at hydrate ("caps bundle sha …"), and at upgrade "caps of fixture/pure changed with no :cap-changes row"; with `cap-change-row.edn` (:from and :to filled in) it is accepted.
+  - `dynamic-undeclared`: a record naming `resolve` in the :dynamic false library fixture/pure is refused ("a dynamic Var reach, and fixture/pure is not :dynamic"); the same record in the :dynamic fixture/dyn is accepted.
+- **Counts:** release_test **44/0** on main, **45/0** on the branch (compile + wasmtime under timeout 175, VS_AOT_JOBS=1, nice). I touched no other release test.
+- **Red proof (each check disabled in `src/vs/toolchain/release.vs`, one at a time, then restored with `git checkout`; the file is unchanged in the commit):**
+  - `reverse-closure` walks no callers: **42 passed, 3 failed** (the redef-widens verdict lines, the refused record is g not f, and a verdict count).
+  - owner-grant test in `delta-touches` off: **44 passed, 1 failed** (foreign-redef says nothing).
+  - `cap-change-refusals` off: **44 passed, 1 failed** (caps-moved-silently upgrade accepted).
+  - the :dynamic test in `verdict` off: **44 passed, 1 failed** (dynamic-undeclared accepted).
+  - Restored tree: 45/0 again.
+- **Lint:** `bb lint` output on the branch is identical to main's (kondo stops with errors 20, warnings 37, pre-existing).
+- **Provenance:** origin/main 3298335813ad3d8ceb6524cd839b9f01b18a0003. Tools: wasmtime 45.0.1, babashka 1.13.226, clj-kondo 2026.10.26, cljfmt 0.16.6, OpenJDK 21.0.13. Fresh result: the fixtures drive the release tool to the verdicts above, as the red proof shows.
+- **Blocker:** none.
