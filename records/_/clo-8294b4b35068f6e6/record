@@ -10,4 +10,4 @@ leaf clo-8294b4b35068f6e6 3 "clo-82bcf60d0bafd9a8"
 leaf clo-8294b4b35068f6e6 4 "swap!"
 leaf clo-8294b4b35068f6e6 5 "eve.atom/slot-pin!"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

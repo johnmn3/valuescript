@@ -6,4 +6,4 @@ module clo-b3f1968ef2f00e98 clo-b3f1968ef2f00e98.wasm sha256:c29f768b83a99b5a8cb
 leaf clo-b3f1968ef2f00e98 0 "-pool-descriptor"
 leaf clo-b3f1968ef2f00e98 1 "eve.thread.pool/IPoolDescriptor--vs-fn"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

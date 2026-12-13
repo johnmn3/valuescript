@@ -5,4 +5,4 @@ span sha256:c8f412efc02cae6ae2e1a15d960e982ae83aca0445a260148c8a8cbca0d90f43 52
 module fn fn.wasm sha256:dbbdf58fe89bb5862bcff71faf9499ffa320b55519c6d04fef3e78d644b82ec0 339 kind=1
 leaf fn 0 "vs.core/DeferredText"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

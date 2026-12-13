@@ -5,4 +5,4 @@ span sha256:7293b4ad21b644f047a18fd730ea52f22d499d8e215b14ac6972f3d5a08433b7 104
 module fn fn.wasm sha256:051cdd05cbceddfa06d02f7fd8ba4baaa12eaa6b55dd91497d78b6d721a0521d 616 kind=1
 leaf fn 0 "_wbSlab"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

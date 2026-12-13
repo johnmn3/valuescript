@@ -6,4 +6,4 @@ module fn fn.wasm sha256:c0dc8525be097bc56a6a1bd467c3e0d897898758216bf25417d3f74
 leaf fn 0 "vs.core/prog-h-tbox-drop!"
 leaf fn 1 "vs.core/rt-bind-pop"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

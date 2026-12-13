@@ -5,4 +5,4 @@ span sha256:2b0ae8098a90ca24dad6e8818e56af1c62bd2d697fb61e70cce40583e86d34ea 57
 module fn fn.wasm sha256:c52a5e7391abe4d592d42feeaf4b036d22719fe558c84aae202246df88b1bd49 356 kind=1
 leaf fn 0 "clojure.string/upper-case"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

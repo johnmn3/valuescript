@@ -7,4 +7,4 @@ leaf fn 0 "\x02:align"
 leaf fn 1 "vs.wasm.encode/mem-opt"
 leaf fn 2 "vs.wasm.encode/mem-align"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

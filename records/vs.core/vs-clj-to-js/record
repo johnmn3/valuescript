@@ -5,4 +5,4 @@ span sha256:723d95f5f3d13b4befe8b4c2c1785816a835b0fb4c7bd6c0b8579db11dae74de 351
 module fn fn.wasm sha256:4b03df230bfb6db4f94cf3197b8d9049287945e41fe08412858cf5b5f105e43b 348 kind=1
 leaf fn 0 "vs.core/clj-to-js"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -4,4 +4,4 @@ source src/vs/ir.vs
 span sha256:b5f095edd9e2218e0bd0f38b9ce61b2ace442547bdaac826fdc21854cfd6acac 53
 module fn fn.wasm sha256:be65cac98360b8e725d4adfc17418eb25dcfc70c2a75b56e51d5b2d1de913558 460 kind=1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

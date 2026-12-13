@@ -5,4 +5,4 @@ span sha256:5b80f1eebd734b7e07716291b78f3c5d4363c0ddd3eb3ef213987404129168c2 70
 module fn fn.wasm sha256:bfc2b009aa473c63f8195216f9ce3d5a6e8b2b8d04ee00aaec8c1de3ef26ef40 362 kind=1
 leaf fn 0 "vs.core/rt-kstat-unit-scan-visits"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

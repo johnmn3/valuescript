@@ -5,4 +5,4 @@ span sha256:b5bb476a80c1b54ecaf1fa07f24c3a05b5317b057edb93793486e0a98d66ef83 59
 module fn fn.wasm sha256:f9718e7acd727eec5089d187db06a2ff82bf8da5c3b57687bbfe5afc44865078 351 kind=1
 leaf fn 0 "vs.core/rt-epoch-end"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

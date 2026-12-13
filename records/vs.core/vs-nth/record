@@ -7,4 +7,4 @@ module fn.1 fn.1.wasm sha256:d765d88de452aa7826c3e1ad38b227be1adb3dda5bd8beea47f
 leaf fn 0 "vs.core/-c2-nth2"
 leaf fn.1 0 "vs.core/-c2-nth3"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

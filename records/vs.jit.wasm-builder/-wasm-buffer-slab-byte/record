@@ -5,4 +5,4 @@ span sha256:b247398e9a36fbb8807c74c565e05a9dfba14a20c2cf1595613a2e3f161f7857 680
 module fn fn.wasm sha256:29464777a032ed51e1641be4d656ba310280d68946cee53b849e8f20a3b1259a 1091 kind=1
 leaf fn 0 "vs.jit.wasm-builder/-wasm-buffer-slab-chunk"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -5,4 +5,4 @@ span sha256:75068430fb8ddf846ff83c873795e1199bfb283ee4463e2b77e59cf6ca928ae5 57
 module fn fn.wasm sha256:c5d5de567064d4334aaef65b87f34e8a5ad2fdbc25ce8c8e012afd4087917762 353 kind=1
 leaf fn 0 "vs.reader/form-list-of"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

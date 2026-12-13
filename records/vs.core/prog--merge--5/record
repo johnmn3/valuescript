@@ -6,4 +6,4 @@ module fn fn.wasm sha256:15a948dc1f78ba7ae77a5659e600aadf19eb3379e6858e8e6d0e45b
 leaf fn 0 "vs.core/prog--merge--2"
 inline vs.core/prog--merge--4
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

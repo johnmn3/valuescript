@@ -23,4 +23,4 @@ leaf clo-3b0ea022b3f2bad3 16 "clo-e6b3e31c51ccbeae"
 leaf clo-3b0ea022b3f2bad3 17 "clo-0af01ba06d7be801"
 leaf clo-3b0ea022b3f2bad3 18 "try-runtime"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

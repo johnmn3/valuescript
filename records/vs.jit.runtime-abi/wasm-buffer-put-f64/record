@@ -5,4 +5,4 @@ span sha256:52719b33ca831e9aca81b7bcb6c3ab3302eb60599b678711018d4e8c95a41982 84
 module fn fn.wasm sha256:c5c40b015bc74af143925f7bb839540a996b7fe4dd8c3087d5b3c689a123358f 372 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-f64"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

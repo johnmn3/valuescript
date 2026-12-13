@@ -5,4 +5,4 @@ span sha256:d5629a71bc058dfefa0b539a1f01cb558d858998c1350eaf992c095ecc5954cd 47
 module fn fn.wasm sha256:5c572244f38a2183f5f03126feae76069681adcf84667ae62aa9fa1a1b7ae8c3 350 kind=1
 leaf fn 0 "vs.reader/make-list"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

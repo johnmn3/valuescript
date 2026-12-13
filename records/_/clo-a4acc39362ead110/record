@@ -39,4 +39,4 @@ leaf clo-a4acc39362ead110 32 "clo-b8f7c250a6adef39"
 leaf clo-a4acc39362ead110 33 "\x02:kind"
 leaf clo-a4acc39362ead110 34 "zipmap"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

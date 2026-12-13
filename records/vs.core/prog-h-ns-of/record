@@ -6,4 +6,4 @@ module fn fn.wasm sha256:0968ea6787d254a6e76c9bd8aec563b57bf431ef5cd191221ece2f4
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -5,4 +5,4 @@ span sha256:2844a079140eb351647a98c8cef504fcc71d57ea83f7802b27bd3826bf3f9264 84
 module fn fn.wasm sha256:b2b4e241c4a53034b6df85e3980e7d16d92bfc4118db6309359ce5b57be2f3a2 381 kind=1
 leaf fn 0 "vs.macros/-leg-field-impls-l"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

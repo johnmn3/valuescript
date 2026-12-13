@@ -5,4 +5,4 @@ span sha256:9cf43a3e396e40ea3c989c21b0f064645cb479c6aba682632cdb4cd983d0d2dd 27
 module fn fn.wasm sha256:6f9a6a4cca20fdacfa278dd2adf460d46076910d884435287810900f606e9d26 356 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

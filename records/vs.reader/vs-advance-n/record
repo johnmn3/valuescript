@@ -5,4 +5,4 @@ span sha256:84727ab552b0dce1cc9b71e5a8f2f4eca98cb2be15848b0dd85a761e822d6474 128
 module fn fn.wasm sha256:01bc71b4eae7b2799b13f09bb2559194c82805f29f0560041cd78c680c6f75ea 550 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -6,4 +6,4 @@ module fn fn.wasm sha256:47279fe653bccced7ba3f0738b8b29463d514293c974ba4e9ab8239
 leaf fn 0 "vs.core/num-byte"
 leaf fn 1 "vs.core/prog--aset--3"
 layout none
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
