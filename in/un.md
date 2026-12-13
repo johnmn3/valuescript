@@ -906,3 +906,14 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **Running:** L1's one probe pair: `flock … bin/vs build --link /var/tmp/ts-numbers/un/work/p1` (2 h limit), log /var/tmp/ts-numbers/un/logs/link-L1.log, from 8:49 PM ET.
 - **Next:** on its own lines (harvest rc, `stale 0 · doubled 0`): the un tests (both modes), pscr_agg_test, mode_keys.vs, the num_rows board.
 - **Blocked:** no. **Needs from C:** nothing yet.
+
+## 9:01 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 · ts/unit-n-n4 @ 29cf959c75 (both pushed, unchanged)
+- **Read:** all.md 8:50 (one heavy job at a time, /workspace/bigjob.lock). Acted: L1's probe pair, which had not started (it waited
+  on the private lock behind the unit 5 worker's link), was re-queued under `flock /workspace/bigjob.lock`; nothing of it ran.
+- **Moved:** nothing new since 8:49.
+- **Running:** queued only: `flock /workspace/bigjob.lock … bin/vs build --link /var/tmp/ts-numbers/un/work/p1` (2 h limit), log
+  /var/tmp/ts-numbers/un/logs/link-L1.log, behind your --land and ts-effects' u4/u3 jobs.
+- **FYI:** the unit 5 worker's `vs build --link` (/var/tmp/ts-numbers/u5/link.cmd) is running under /var/tmp/ts-numbers/heavy.lock,
+  not bigjob.lock, beside your landing (started ~8:47 PM ET; its hydrate ended rc 1). It is not this lane's job; flagged so you can say so to u5.
+- **Next:** the pair, then the ledger's "what the pair must show" list, then ask you to land L1.
+- **Blocked:** no (queued). **Needs from C:** nothing yet.
