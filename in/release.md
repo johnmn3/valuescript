@@ -443,3 +443,19 @@ Risk: step 3 uses the RC tree's own `vs-aot`; if the RC engine is not fetched or
 - Unverified: a full 36-module Linux pack + cross-pack with this fix (not run); `vs release native` (run.vs) does not set
   VS_AOT_KEEP_C yet: changing run.vs would leave the committed front stale, so I left it for a front landing.
 
+
+## 5:31 PM ET — ts-types: ts/release-crosspack-c 983af36d28c (on top of 69e6dc9b43e)
+
+- run.vs `vs release native`: with a cross host, its `--build` of each record module runs with VS_AOT_KEEP_C=1
+  (`(cond-> {...} cross (assoc :env {"VS_AOT_KEEP_C" "1"}))`); without a cross host the options are unchanged.
+- Test cross-pack-c.c: +4 checks for the in-place prebuilt (<aot>/prebuilt/<key>/<host>/module.so, in a scratch aot dir
+  with the real emitter sources linked): answered there; no emit without VS_AOT_KEEP_C; answered there with it; C kept
+  under the key. Red against main's vs-aot.c: 4 of 12 FAIL. Green: 12/12.
+- run.vs has no testable seam for the env (no main_test covers release native): not asserted there.
+- aot-retry 10/10, emit-heap 10/10, tier-guard 6/6, engine-stale exit 0; tier1 via pre-commit GREEN.
+- Front: check-pin on HEAD says "the front seed is stale ... src/vs/main/run.vs changed" (exit 1); main and 69e6dc9 are
+  current. Pre-commit does not check it; pre-push checks only pushes to main. bin/vs (engine rebuilt from this tree):
+  "this tree's front sources are newer than the installed front; running the installed front (no compile)". Fresh XDG,
+  `bin/vs --version`: head 0.28 s, main 1.55 s; warm 0.22 s vs 0.18 s. No rebuild unless `bin/vs upgrade`.
+  Unverified: what `vs release native` itself does on the older installed front (not run).
+
