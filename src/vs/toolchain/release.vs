@@ -28,6 +28,7 @@
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
+            [vs.toolchain.cap-table :as ct]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.wasm :as wasm]
             [vs.cap :as cap]))
@@ -249,45 +250,24 @@
 
 ;; ── the capability table for host-bound names (PLAN §11.3)───────────────────────────────────────────────────────────
 
-(def fs #{"wasi:filesystem/types" "wasi:filesystem/preopens"})
+;; the table itself is vs.toolchain.cap-table (src/vs/toolchain/cap_table.vs): the record proof here and the record
+;; loaders (vs-embed-native.c / vs-boot.c, vs-embed.c, vs-load-node.mjs; gate G9) read the one table.
+(def fs ct/fs)
 
 (def host-names
-  "a host-bound Var name a record may name -> the registry capabilities it reaches. A name under a host prefix
-   (System/ wasi/ js/) that is not a key here is UNKNOWN and refused, never passed."
-  {"System/getenv" #{"wasi:cli/environment"}
-   "System/getProperty" #{"wasi:cli/environment"}
-   "System/currentTimeMillis" #{"wasi:clocks/wall-clock"}
-   "System/nanoTime" #{"wasi:clocks/monotonic-clock"}
-   "System/exit" #{"wasi:cli/exit"}
-   "wasi/path-read" fs "wasi/path-write" fs "wasi/path-filestat" fs "wasi/path-readdir" fs
-   "wasi/path-create-directory" fs "wasi/path-remove" fs "wasi/path-rename" fs "wasi/open" fs "wasi/close" fs
-   "wasi/file-size" fs "wasi/fd-filetype" fs "wasi/fd-filestat" fs
-   "wasi/fd-read" (conj fs "wasi:io/streams" "wasi:cli/stdin")
-   "wasi/fd-write" (conj fs "wasi:io/streams" "wasi:cli/stdout" "wasi:cli/stderr")
-   "wasi/path-unlink-file" fs "wasi/path-remove-directory" fs "wasi/pread" fs "wasi/ensure-dir" fs
-   "wasi/walk-entries" fs "wasi/update-tree" fs})
+  "a host-bound Var name a record may name -> the registry capabilities it reaches (vs.toolchain.cap-table/host-names)"
+  ct/host-names)
 
-(def host-prefixes ["System/" "wasi/"])
+(def host-prefixes ct/host-prefixes)
 
 (def js-effects
-  "js/ names (by prefix) that reach a capability. Every other js/ name is a runtime-served pure arm: the analyzer
-   refuses a js/ name outside its JS-ARMS roster (src/vs/analyzer_scope.vs; scripts/check-js-roster, tier 1), so the
-   record proof takes the roster's gate as given and maps only the effectful arms here (census 2026-12-06: the 127
-   js/ names the records spell are Array/typed-array/Number/Math/Error arms, kr.* runtime rows and js/Date)."
-  [["js/Date" #{"wasi:clocks/wall-clock"}]
-   ["js/performance" #{"wasi:clocks/monotonic-clock"}]
-   ["js/setTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/setInterval" #{"wasi:clocks/monotonic-clock"}]
-   ["js/clearTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/clearInterval" #{"wasi:clocks/monotonic-clock"}]
-   ["js/queueMicrotask" #{"wasi:io/poll"}]
-   ["js/process.exit" #{"wasi:cli/exit"}] ["js/process.env" #{"wasi:cli/environment"}]
-   ["js/Math.random" #{"wasi:random/random"}] ["js/crypto" #{"wasi:random/random"}]
-   ["js/console" #{"wasi:cli/stdout" "wasi:cli/stderr"}]
-   ["js/fetch" #{"wasi:http/outgoing-handler" "wasi:http/types"}]])
+  "js/ names (by prefix) that reach a capability (vs.toolchain.cap-table/js-effects)"
+  ct/js-effects)
 
 (defn js-caps
   "the caps a js/ name reaches (#{} for a pure arm)"
   [n]
-  (or (some (fn [[p cs]] (when (str/starts-with? n p) cs)) js-effects) #{}))
+  (ct/js-caps n))
 
 (def dynamic-names
   "names that reach any Var by a runtime string (G5): a record naming one must belong to a :dynamic library"

@@ -1,3 +1,10 @@
+;; vs-test-timeout: 300
+;; Why (MEASURED 2026-12-13 ET, VS_AOT_JOBS=1): the seven deftests below run in 19 ms in-process. The time is the file's build (the
+;; namespaces it pulls in: vs.host, vs.host.roots, the carriers, vs.cap, the json codec): 104 s compile + native object on an
+;; empty VS_AOT_CACHE under `vs run`, 4.7 s warm. With the pinned native engine `vs test` passes it at the default bound, cold
+;; (66 s wall). On a box with no engine pack (no token: the fetch 404s and the runner falls back to the interpreter tier) it read
+;; FAIL(timeout 60s) twice (11:22, 11:25 AM ET). The marker raises this file's run bound only; the global stays 60 s and no
+;; assertion changed.
 (ns host-check-world-test
   "Phase 1 W1: vs.host/check-world! is fed by VS_HOST_OPS and takes the
    instantiation grant as an explicit argument so W4-D can call it
@@ -49,6 +56,36 @@
     (let [r (roots/roots-from-grant {:clock :system} :wasi)
           have (host/check-world! #{:timer} r #{:timer})]
       (is (contains? have "wasi:clocks/wall-clock")))))
+
+(deftest g9-the-world-check-is-not-opt-in
+  ;; release gate G9 (docs/release-model-PLAN.md §11.2): the program never calls startup! or check-world! here; its op
+  ;; families are checked against the bound Roots at the op (require-family!, the one door every op passes).
+  ;; Before (main 3298335813): require-family! read the announcement only, so :fetch passed an announced-but-ungranted run.
+  (try
+    (testing "Roots bound, no startup!: an announced family the grant does not hold is refused at its first op"
+      (roots/bind-roots! (roots/roots-from-grant {:clock :system} :wasi))
+      (reset! host/-served #{:fetch :timer})
+      (let [d (thrown-data (fn [] (host/require-family! :fetch)))]
+        (is (= "missing-grant" (:code d)))
+        (is (= "wasi:http/types" (:capability d))))
+      (is (re-find #"program requires :fetch \(wasi:http/types\)" (str (thrown-msg (fn [] (host/require-family! :fetch)))))))
+    (testing "a family the grant holds passes"
+      (is (nil? (host/require-family! :timer))))
+    (testing "a new grant is checked anew (the per-grant memo is keyed by the Roots bound)"
+      (roots/bind-roots! (roots/roots-from-grant {:http {:outgoing true}} :wasi))
+      (is (nil? (host/require-family! :fetch)))
+      (roots/bind-roots! (roots/roots-from-grant {:clock :system} :wasi))
+      (is (= "missing-grant" (:code (thrown-data (fn [] (host/require-family! :fetch)))))))
+    (testing "vs.cap/*roots* before any bind holds its docstring (a String, MEASURED 2026-12-13): not a grant, the announcement decides"
+      (roots/bind-roots! "not a roots record")
+      (is (nil? (host/require-family! :fetch))))
+    (testing "no Roots bound: the announcement decides, as before"
+      (roots/bind-roots! nil)
+      (is (nil? (host/require-family! :fetch)))
+      (is (= "not-served" (:code (thrown-data (fn [] (host/require-family! :kv)))))))
+    (finally
+      (roots/bind-roots! nil)
+      (reset! host/-served nil))))
 
 (deftest check-world-fails-when-the-grant-is-missing-a-capability
   (roots/bind-roots! nil)
