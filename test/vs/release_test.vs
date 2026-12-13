@@ -268,3 +268,63 @@
     (testing "verdict, which refuses at the first finding, still refuses with the first of them"
       (is (has-sub (ex-message (thrown #(rel/verdict bundle (rel/image-records ents) ["fixture.pure/f" "fixture.pure/g"])))
                    "CAP REFUSED: record fixture.pure/f (library fixture/pure) reaches wasi:cli/environment")))))
+
+;; ── the record proof's cache (release check --caps): keyed by definition + records content + caps bundle ────────────────
+
+(deftest records-proof-cache
+  (let [store (atom {})
+        runs (atom 0)
+        get-k (fn [k] (get @store k))
+        put! (fn [k v] (swap! runs inc) (swap! store assoc k v))
+        ents (dissoc base-ents "META-INF/vs/image.manifest")
+        run (fn [def-d b e] (rel/records-findings-cached get-k put! def-d b e))]
+    (testing "a cold tree is proven and its clean verdict stored"
+      (let [f (run "def-1" bundle ents)]
+        (is (= false (:hit f))) (is (= [] (:red f))) (is (= 3 (:checked f))) (is (= 1 @runs))))
+    (testing "an unchanged tree hits the cache: not re-proven"
+      (let [f (run "def-1" bundle ents)]
+        (is (= true (:hit f))) (is (= 3 (:checked f))) (is (= 1 @runs))))
+    (testing "a changed record forces a re-proof (a new key)"
+      (let [e2 (assoc ents "records/fixture.pure/g/deps" "fixture.pure/f\n")
+            f (run "def-1" bundle e2)]
+        (is (= false (:hit f))) (is (= 2 @runs))
+        (is (not= (rel/caps-verdict-key "def-1" ents bundle) (rel/caps-verdict-key "def-1" e2 bundle)))))
+    (testing "a changed caps file forces a re-proof"
+      (let [b2 (assoc-in bundle ["fixture/pure" :caps] #{"wasi:cli/stdout"})
+            f (run "def-1" b2 ents)]
+        (is (= false (:hit f))) (is (= 3 @runs))))
+    (testing "a changed proof definition forces a re-proof"
+      (is (= false (:hit (run "def-2" bundle ents)))) (is (= 4 @runs)))
+    (testing "a red tree is never stored: it is re-proven every time"
+      (let [red (merge ents (rec-ents "fixture.pure/g" ["System/getenv"] ["System/getenv"]))]
+        (is (seq (:red (run "def-1" bundle red))))
+        (is (= false (:hit (run "def-1" bundle red))))
+        (is (= 4 @runs))))))
+
+(deftest caps-restamp-at-cut
+  (let [m (manifest [])
+        lib {:library "fixture/new" :namespaces #{"fixture.new"} :caps #{"wasi:cli/environment"} :dynamic false
+             :by "a reviewer" :why "records of fixture.new landed with no caps file"}
+        b2 (assoc bundle "fixture/new" lib)]
+    (testing "unmoved caps: the manifest as it was"
+      (is (= m (rel/restamp-caps m bundle "0.9.4.1"))))
+    (testing "a new library: :caps re-stamped and one :cap-changes row naming it, :from nil, :added its caps"
+      (let [m2 (rel/restamp-caps m b2 "0.9.4.1")]
+        (is (= (rel/bundle-sha b2) (get-in m2 [:caps :bundle])))
+        (is (= (rel/lib-shas b2) (get-in m2 [:caps :libs])))
+        (is (= [{:at "0.9.4.1" :library "fixture/new" :from nil :to (get (rel/lib-shas b2) "fixture/new")
+                 :by "a reviewer" :why "records of fixture.new landed with no caps file" :added #{"wasi:cli/environment"}}]
+               (:cap-changes m2)))
+        (testing "and hydrate's silent-move rule accepts it"
+          (is (= [] (rel/cap-change-refusals m m2))))))
+    (testing "a moved library with the row: accepted by the silent-move rule; without the row: refused"
+      (let [b3 (assoc bundle "fixture/pure" (assoc (get bundle "fixture/pure") :caps #{"wasi:cli/stdout"} :by "r" :why "w"))
+            m3 (rel/restamp-caps m b3 "0.9.4.1")]
+        (is (= [] (rel/cap-change-refusals m m3)))
+        (is (= ["fixture/pure"] (rel/cap-change-refusals m (assoc m3 :cap-changes []))))))
+    (testing "a caps move with no :by / :why is refused (a reviewed edit)"
+      (is (has-sub (ex-message (thrown #(rel/restamp-caps m (assoc bundle "fixture/new" (dissoc lib :why)) "0.9.4.1")))
+                   "names no :by and :why")))
+    (testing "a library dropped from the bundle is refused"
+      (is (has-sub (ex-message (thrown #(rel/restamp-caps m (dissoc bundle "fixture/env") "0.9.4.1")))
+                   "dropped fixture/env")))))

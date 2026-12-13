@@ -450,6 +450,57 @@
      :red (vec (concat (sort @refused)
                        (mapcat (fn [n] (map first (record-findings bundle rs n))) (sort (keys ok)))))}))
 
+(defn records-digest
+  "the content digest of a records tree's entry map {entry bytes}: sha256 over its sorted `<entry> <sha256 of the bytes>`
+   lines (a renamed, added, removed or edited file moves it)"
+  [ents]
+  (sha/hex (str/join "\n" (map (fn [k] (str k " " (sha/hex (get ents k)))) (sort (keys ents))))))
+
+(defn caps-verdict-key
+  "the cache key of a record proof: sha256 over the proof's DEFINITION digest (its sources' content, the caller's),
+   the records' content digest and the caps bundle's sha. Keyed by definition and content, never by expression text"
+  [def-digest ents bundle]
+  (sha/hex (str "vs-caps-verdict 1\n" def-digest "\n" (records-digest ents) "\n" (bundle-sha bundle) "\n")))
+
+(defn records-findings-cached
+  "records-findings behind a cache: (cache-get key) answers the stored result or nil, (cache-put! key result) stores
+   one; only a clean result (no finding) is stored, so a red tree is re-proven every time. Returns the result with
+   :key and :hit (true when the proof was not re-run)"
+  [cache-get cache-put! def-digest bundle ents]
+  (let [k (caps-verdict-key def-digest ents bundle)
+        hit (cache-get k)]
+    (if hit
+      (assoc hit :key k :hit true)
+      (let [f (records-findings bundle ents)]
+        (when (empty? (:red f)) (cache-put! k {:checked (:checked f) :red []}))
+        (assoc f :key k :hit false)))))
+
+(defn restamp-caps
+  "the manifest m moved to the caps bundle at a cut: :caps re-stamped ({:bundle :libs}) and one :cap-changes row per
+   library whose caps entry is new or moved, :at the version `at` (PLAN §11.3: a caps.edn never moves silently). A
+   moved library's caps file must name :by and :why (a caps change is a reviewed edit); a library dropped from the
+   bundle is refused. A new library's row carries :added, its caps. Unmoved caps: m as it was."
+  [m bundle at]
+  (let [old (get-in m [:caps :libs] {})
+        new (lib-shas bundle)
+        moved (sort (filter (fn [lib] (not= (get old lib) (get new lib))) (keys new)))
+        gone (sort (remove (fn [lib] (contains? new lib)) (keys old)))]
+    (when (seq gone)
+      (fail :release/caps-file (str "REFUSED: release/caps dropped " (str/join ", " gone) " (a library's caps are narrowed, never removed)") {:libraries gone}))
+    (if (empty? moved)
+      m
+      (let [rows (mapv (fn [lib]
+                         (let [c (get bundle lib)]
+                           (when-not (and (string? (:by c)) (seq (:by c)) (string? (:why c)) (seq (:why c)))
+                             (fail :release/caps-file (str "REFUSED: release/caps " lib " moved and its caps file names no :by and :why"
+                                                           " (a caps change is a reviewed edit)") {:library lib}))
+                           (merge {:at at :library lib :from (get old lib) :to (get new lib) :by (:by c) :why (:why c)}
+                                  (if (contains? old lib) {} {:added (:caps c)}))))
+                       moved)]
+        (-> m
+            (assoc :caps {:bundle (bundle-sha bundle) :libs new})
+            (update :cap-changes (fn [v] (into (or v []) rows))))))))
+
 ;; ── deltas, the chain, overlay and refreeze ──────────────────────────────────────────────────────────────────────────
 
 (defn delta-rows [text] (vec (map (fn [l] (str/split l #" ")) (lines text))))

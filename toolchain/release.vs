@@ -9,7 +9,12 @@
      check <tree> [--caps]            <tree>/release/RELEASE.edn's rules (no fetch) and the caps bundle
                                       (<tree>/release/caps/*.caps.edn) against its :caps shas; prints RELEASE-CHECK: OK.
                                       --caps adds the record proof over <tree>/records/** (every record's reach against
-                                      its library's caps, every finding listed; PLAN §11.3 Layer 2R) — scripts/check-tier1
+                                      its library's caps, every finding listed; PLAN §11.3 Layer 2R) — scripts/check-tier1.
+                                      A clean verdict is kept in <tree>/build/release-caps/<key>.edn (gitignored), the key
+                                      sha256(the proof's sources · the records' content digest · the caps bundle sha):
+                                      an unchanged tree reads its records and digests them, and does not re-prove
+     caps-change <tree>               release/caps moved with no records to cut: RELEASE.edn :caps re-stamped, a
+                                      :cap-changes row per moved library (its caps file's :by/:why) at the pinned version
      put <store> <file>               the file into the blob store (file backend: <store>/sha256/<hex>); prints its sha256
      base <tree> <version> <store>    the first base: <tree>/records/** packed as one ZIP64 image jar, re-proven whole
                                       against the caps bundle, put, and RELEASE.edn written (refused when one exists)
@@ -190,6 +195,16 @@
                   " · read " (- t1 t0) " ms · direct " (- t2 t1) " ms · reach " (- t3 t2) " ms"))
     0))
 
+(def ^:private proof-sources
+  "the record proof's DEFINITION: the sources whose code decides a verdict (the cache key's first part)"
+  ["toolchain/release.vs" "src/vs/toolchain/release.vs" "src/vs/toolchain/build_proof.vs" "src/vs/toolchain/wasm.vs"
+   "src/vs/cap.vs"])
+
+(defn- proof-definition
+  "sha256 over the proof's sources in <tree> (path, NUL, bytes, each), so an edit to the proof re-runs it"
+  [tree]
+  (sha/hex (apply str (map (fn [p] (str p "\u0000" (or (read-bytes (str tree "/" p)) "") "\u0000")) proof-sources))))
+
 (defn- check! [tree caps?]
   (let [m (read-manifest tree) bundle (rel/check-bundle! (read-bundle tree))]
     (when (nil? m) (throw (ex-info (str "REFUSED: no " (manifest-path tree)) {})))
@@ -202,15 +217,36 @@
       0
       (let [t0 (now)
             ents (tree-entries tree "records")
-            f (when (seq ents) (rel/records-findings bundle ents))]
+            dir (str tree "/build/release-caps")
+            f (when (seq ents)
+                (rel/records-findings-cached
+                 (fn [k] (when-let [t (read-bytes (str dir "/" k ".edn"))] (read-string t)))
+                 (fn [k v] (mkdirs! (atom #{}) dir) (write-bytes! (str dir "/" k ".edn") (str (pr-str v) "
+")))
+                 (proof-definition tree) bundle ents))
+            how (str (if (:hit f) "cached" "proven") " · " (- (now) t0) " ms")]
         (cond
           (nil? f) (do (println "RELEASE-CHECK-CAPS: SKIPPED no records/ in this tree (a sparse checkout proves nothing here)") 0)
           (seq (:red f)) (do (doseq [l (:red f)] (println l))
-                             (println (str "RELEASE-CHECK-CAPS: FAILED " (count (:red f)) " finding(s) over " (:checked f) " records"))
+                             (println (str "RELEASE-CHECK-CAPS: FAILED " (count (:red f)) " finding(s) over " (:checked f) " records · " how))
                              1)
           :else (do (println (str "RELEASE-CHECK-CAPS: OK " (:checked f) " records within their libraries' caps (" (count bundle)
-                                  " libraries) · " (- (now) t0) " ms"))
+                                  " libraries) · " how " · key " (subs (:key f) 0 16)))
                     0))))))
+
+(defn- caps-change!
+  "release/caps moved with no records to cut (a caps file added or edited, its :by and :why naming the review): RELEASE.edn
+   :caps re-stamped and one :cap-changes row per moved library, :at the pinned version (rel/restamp-caps; a cut does the
+   same on its first delta). Refused when nothing moved; `check --caps` then proves the tree's records against it"
+  [tree]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        bundle (rel/check-bundle! (read-bundle tree))
+        m2 (rel/restamp-caps m bundle (:version m))
+        rows (drop (count (:cap-changes m)) (:cap-changes m2))]
+    (when (empty? rows) (throw (ex-info "REFUSED: release/caps matches RELEASE.edn :caps (no caps change)" {})))
+    (write-manifest! tree (rel/check-manifest m2))
+    (println (str "RELEASE caps-change " (:version m2) ": " (count rows) " :cap-changes row(s) · " (str/join ", " (map :library rows))))
+    0))
 
 (defn- base! [tree version store]
   (when (read-manifest tree) (throw (ex-info "REFUSED: RELEASE.edn exists; a new base is a refreeze" {})))
@@ -314,7 +350,8 @@
         n (inc (count (:chain m)))
         m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library library :bytes (count bs)
                                       :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
-               (assoc :version (str (get-in m [:base :version]) "." n)))]
+               (assoc :version (str (get-in m [:base :version]) "." n)))
+        m2 (rel/restamp-caps m2 bundle (:version m2))]
     (write-manifest! tree (rel/check-manifest m2))
     (println (str "RELEASE delta " (:version m2) ": " (rel/sha16 h) " · " (count bs) " bytes · records " (count (:touches (:im d)))
                   " · caps checked " (get-in d [:im :cap-verdict :checked])))
@@ -349,7 +386,9 @@
                      n (inc (count (:chain m)))
                      m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library lib :bytes (count bs)
                                                    :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
-                            (assoc :version (str (get-in m [:base :version]) "." n)))]
+                            (assoc :version (str (get-in m [:base :version]) "." n)))
+                     ;; a caps change rides the cut's first delta: :caps re-stamped, a :cap-changes row per moved library
+                     m2 (rel/restamp-caps m2 bundle (:version m2))]
                  (write-manifest! tree (rel/check-manifest m2))
                  (println (str "RELEASE delta " (:version m2) " (" lib "): " (rel/sha16 h) " · " (count bs) " bytes · records "
                                (count (:touches (:im d))) " · caps checked " (get-in d [:im :cap-verdict :checked])))
@@ -618,6 +657,7 @@
       (and (= v "bootstrap-caps") (= 1 (count r))) (census! (r 0) ":bootstrap")
       (and (= v "check") (= 1 (count r))) (check! (r 0) false)
       (and (= v "check") (= 2 (count r)) (= (r 1) "--caps")) (check! (r 0) true)
+      (and (= v "caps-change") (= 1 (count r))) (caps-change! (r 0))
       (and (= v "put") (= 2 (count r))) (do (println (store-put! (r 0) (must-read (r 1)))) 0)
       (and (= v "base") (= 3 (count r))) (apply base! r)
       (and (= v "delta") (>= (count r) 6) (even? (count r))) (delta! (r 0) (r 1) (r 2) (r 3) (drop 4 r))
