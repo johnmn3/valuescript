@@ -1513,6 +1513,45 @@
           (into (if (wasmtime?) [] ["--aot" (str tree "/src/engine/aot/out/vs-aot")]))
           (into ["harvest"]) (into specs)))))
 
+(defn- restamp!
+  "THE RE-STAMP (docs/procedure.md §1 step 5): after a landing installs its pair, the pair re-mints every record it can
+   — the universe (vs build mint … --into-existing universe) and eve's closure (vs build eve-mint, on the dev image the
+   landing just linked) — into the tree's records, so a byte-equal record gains cutoff=<pair>, a record the pair emits
+   differently is re-minted as the pair's own (diverged=), and the pair is the tree's builder of record.
+   -> true when the records check then reads stale 0 · doubled 0 with the installed pair as its builder of record.
+   MEASURED before (2026-12-12 11:24 PM ET, origin/main after the landing of pair 3d8cfced6b2864da): the step was a
+   manual one (a landing whose pair changes how code is emitted re-mints …) and that landing skipped it. Its harvest
+   had stamped records with the builder it ran on (95a011ef, the pair before), no record named 3d8cfced, the builder of
+   record stayed fcd4192b, and 3d8cfced emits the literals differently (THE LITERAL WITHOUT A LEAF), so every later
+   harvest by the installed pair read its own output diverged from the tree's builder of record: ts-numbers' L1 probe
+   link read stale 212 (vs.jit-wasm 82, vs.wasm.backend 70, vs.core 33, vs.analyzer 16, vs.macros 11), and no landing
+   could pass its records check."
+  [tree w jobs]
+  (let [pair (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
+        vs (str tree "/bin/vs")
+        recs (str tree "/records")
+        t0 (System/currentTimeMillis)
+        rc1 (run-log! [vs "build" "mint" tree tree (str w "/restamp-mint") recs "--into-existing" "--jobs" (str jobs) "universe"]
+                      {:cwd tree} (str w "/restamp-mint.log"))]
+    (say "re-stamp: the universe minted by the installed pair " (.slice pair 0 16) " (rc " rc1 ", "
+         (quot (- (System/currentTimeMillis) t0) 1000) " s)")
+    (if (not= rc1 0)
+      (do (say "re-stamp FAILED: the universe mint (" w "/restamp-mint.log)") false)
+      (let [t1 (System/currentTimeMillis)
+            rc2 (run-log! [vs "build" "eve-mint" tree (str tree "/toolchain/eve-closure.txt") recs (str w "/restamp-eve")]
+                          {:cwd tree} (str w "/restamp-eve.log"))
+            _ (say "re-stamp: eve's closure minted by " (.slice pair 0 16) " (rc " rc2 ", "
+                   (quot (- (System/currentTimeMillis) t1) 1000) " s)")
+            chk (with-out-str (records/check tree recs nil))
+            _ (file/write-file (str w "/restamp-check.log") chk)
+            cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")
+            ok (and (contains-text? chk "stale 0 · doubled 0") (contains-text? cl (str " · minter " (.slice pair 0 16) " ")))]
+        (say "re-stamp: " (.slice cl 0 (min 160 (.-length cl))))
+        (when (not ok)
+          (say "re-stamp FAILED: the records check after the re-stamp is not stale 0 · doubled 0 with builder of record "
+               (.slice pair 0 16) " (" w "/restamp-check.log)"))
+        ok))))
+
 (defn- dev-image!
   "THE MACRO IMAGE beside the installed pair (procedure.md §1 step 1; scripts/vs-wasm-leg macro_image_link, whose key
    it writes): a :redef link of the landing's own stream (<link>/stream) into <link>/dev, shipped as
@@ -1705,6 +1744,8 @@
           (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
           (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
           (when (not (dev-image! tree root w link k)) (System/exit 1))
+          ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
+          (when (not (restamp! tree w jobs)) (System/exit 1))
           (when (nil? tests) (System/exit 0))
           (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
                     {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
