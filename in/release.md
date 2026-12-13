@@ -56,3 +56,24 @@ u6's 43 s ("2/2 vs REPL start … 34 s") has the same shape without the fetch an
 **Blocked:**
 - `VS_TEST_DIR=test/vs VS_AOT_NO_COMPILE=1 VS_AOT_MAX_COMPILE=0 bin/vs test -v release_test` hit the 150 s timeout (exit 124). The name matched several *release_test files, and it started javac ×5 / java ×10. That was my mistake (MAX_COMPILE=0 lifts the cap), so I stopped it and left nothing running. release_test.vs (the G2/G5/G6 proofs) still needs a run under bigjob.lock once main moves.
 - First-run repeats and the settle under the lock are waiting for main to move.
+
+## 11:28 AM ET · 1brc-release-prep @ 0abefb85dba, pushed · first-run fixes
+
+Branch tip 0abefb85dba (on main 3298335813a; main hasn't moved, so nothing was rebased or merged). Nothing is on main. Receipts are in notes/release-prep/fixes/.
+
+| commit | fixes |
+|---|---|
+| 5b458ad7781 | vs.c `prepare_once` prepares only what the launched command runs on. The REPL's first launch prepares the REPL (`out/prepared-repl`); any other command prepares the -e evaluator (`out/prepared`). `vs upgrade` still prepares both. New guard `src/engine/aot/test/prepare-lazy.c`. |
+| 640a0ac84d7 | The fresh-install notice: when nothing is installed (no installed.edn), it now says "no records release is installed yet; `vs hydrate` installs the one this tree pins". An older installed release still gets the `vs upgrade` notice. |
+| 2c22f968865 | pack.sh: no zstd means no pack. Old .zst/.gz files and parts for this host leave the dest dir first, and `PIN-<host>.txt` always carries `ZST_SHA256`/`ZST_PARTS`. PIN.md says to copy both into pin.h. |
+| 0abefb85dba | receipts |
+
+**Verification:**
+- **First `vs -e` from an unpacked pack, no download, fresh caches** (rel-fresh, 11:26 AM ET, load1 6.7): after **3.1 s** (only the evaluator step, "1/1 … done (3 s)"); before **26.1 s** (evaluator 1 s + REPL start 25 s), same machine, same minute. Repeats are 19–24 ms both ways. With the fetch at 19.8 s and the gz unpack at 13.8 s, a first run with the download would be about 36.7 s now (estimate: 3.1 s + 33.6 s). Measured this morning, it was 70.0 s.
+- **prepare-lazy-test:** 9/9 PASS with the new vs.c. Main's pack vs fails 5 (it bakes the REPL on -e and gives no hydrate hint).
+- **pack.sh dry run** on a fake aot: PIN has `ZST_SHA256=165070e8…` / `ZST_PARTS=2`, a stale p1of2.zst in the dest dir was replaced, and with no zstd it exits 1 with a message. fetch.sh on that PIN took `kind=zst`.
+- **Fresh-clone notice now:** "vs: no records release is installed yet; `vs hydrate` installs the one this tree pins (fetch + verify, no compile)".
+
+**Not done:**
+- The current linux pin can't move to zst. The .zst parts at fbb3b3a21a9 are an earlier pack's: the raw sha256 is 61fb128e…, while the pin says 970fef29… (I fetched and decoded them). The next pack's PIN supplies the digest; with it, the fetch measured 7.6 s for 109 MB of zst against 19.8 s for the gz, and zstd decodes in 1.1 s against gzip's 6.7 s.
+- The vs.c changes reach users only through the next engine pack. bin/vs, release/vs and vs-wasm-leg are untouched.
