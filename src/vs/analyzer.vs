@@ -208,7 +208,12 @@
       ;; namespace's var, as Clojure resolves an alias (L09 C15)
       (and (= sNs "v") (v-array-name? nm) (nil? (vs.analyzer-scope/nsc-resolve-alias ns "v")))
         (vs-analyze (vs.reader-host/sym (str "vs-v-" nm) "vs.core") scope ns opts)
-      (and sNs (unknown-alias? sNs ns))
+      ;; …except a program-runtime arm (JAVA-ARMS: System/getenv, System/currentTimeMillis, System/nanoTime, System/exit,
+      ;; Thread/sleep), which java-static-name keeps as spelled: Clojure imports java.lang in every namespace, so these
+      ;; are never an unknown alias. MEASURED before (type-system unit N, pair 95a011ef, the corpus unmarked, one file a
+      ;; session): every corpus call of one stopped at "No such namespace: System", as a vs.* library's did on
+      ;; 2026-11-23 (front.vs's header)
+      (and sNs (unknown-alias? sNs ns) (not (vs.analyzer-scope/java-arm? (string-concat-3 sNs "/" nm))))
         (if (cljs-scope-in-fn? scope)
           (vs-compile-error! (str "No such namespace: " sNs))
           (vs-analyze (ns-op-throw "java.lang.RuntimeException" (str "No such namespace: " sNs)) scope ns opts))

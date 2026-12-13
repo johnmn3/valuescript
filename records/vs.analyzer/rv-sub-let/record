@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer/rv-sub-let
 source src/vs/analyzer.vs
 span sha256:551c70ba8f8cfffbc2e9045a73fc2f48c5088b259adf2fe0901b3e2097fba7b0 877
-module fn fn.wasm sha256:9bf2cd83807ca27d82d37a501786dc95a8f1129a4134facbec94155c64b21263 1859 kind=1
+module fn fn.wasm sha256:ab3a8d937926bbc455c95e704e03a66589f1e8206e35125075b5ed854325bb56 1881 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
 leaf fn 3 "vs.analyzer/reader-accum-push"
 leaf fn 4 "vs.analyzer/rv-sub"
 leaf fn 5 "vs.analyzer/form-mentions?"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/make-list"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/make-list"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

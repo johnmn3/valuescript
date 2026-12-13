@@ -2,15 +2,16 @@ vs-record 1
 name vs.core/prog--vary-meta--6
 source src/vs/core.vs
 span sha256:3d96c93e884cef472176c127a5a2f152b0e9bfe0bf739284101c25b789981a16 118
-module fn fn.wasm sha256:b62ef2a888ceda96b4b38c4adf5522143dd572d7924697d2550da399dac5598f 897 kind=1
+module fn fn.wasm sha256:cd1a6c3b7587027f8cbec40c8e456e0e6a156c8b2a9a638c092159255fafe58f 915 kind=1
 leaf fn 0 "vs.core/prog--meta--1"
-leaf fn 1 "vs.core/rt-var?"
-leaf fn 2 "vs.core/rt-var-get"
-leaf fn 3 "vs.core/rt-lazy?"
-leaf fn 4 "vs.core/prog--cons"
-leaf fn 5 "vs.core/prog-h-hof-lzapply"
-leaf fn 6 "vs.core/prog-h-hof-apply-eager"
-leaf fn 7 "vs.core/prog--with-meta--2"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.core/rt-var?"
+leaf fn 3 "vs.core/rt-var-get"
+leaf fn 4 "vs.core/rt-lazy?"
+leaf fn 5 "vs.core/prog--cons"
+leaf fn 6 "vs.core/prog-h-hof-lzapply"
+leaf fn 7 "vs.core/prog-h-hof-apply-eager"
+leaf fn 8 "vs.core/prog--with-meta--2"
 inline vs.core/prog-h-hof-apply
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

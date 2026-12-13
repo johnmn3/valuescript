@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-swap-loop!
 source src/vs/core.vs
 span sha256:6d47e63725c7830a8f7fba350af75b92704867bd0555180a034e40a8fcbdf41c 2130
-module fn fn.wasm sha256:bfb6ef97add0f2c5c4b4976a0bbb1233098cd6f19adba1d2000d5ce54b8d8728 2046 kind=1
+module fn fn.wasm sha256:b41bb22de1012014fa0378432d2e337aafc26a59c33fb48fdba647a622db213f 2068 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-nil"
@@ -23,12 +23,13 @@ leaf fn 16 "vs.core/rt-atom-cas-id!"
 leaf fn 17 "values-equal"
 leaf fn 18 "vs.core/rt-atom-retire!"
 leaf fn 19 "vs.core/prog-h-state-tail"
-leaf fn 20 "java.lang.IllegalStateException"
-leaf fn 21 "swap!: CAS retry cap (1000) exhausted"
-leaf fn 22 "vs.core/prog-h-throwable"
-leaf fn 23 "throw-error"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "java.lang.IllegalStateException"
+leaf fn 22 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 23 "vs.core/prog-h-throwable"
+leaf fn 24 "throw-error"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-pinned-apply
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

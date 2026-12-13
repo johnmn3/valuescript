@@ -669,6 +669,14 @@
                            {:exit 0 :out (help-block usage-text "  vs bench ")}
                            bad bad
                            :else {:do :bench :verb "bench" :args args}))
+      ;; VsM's theorems (vs.main.run prove-run, recheck-run; docs/type-system/U6-vsm-model.md §2.5, §2.7): `prove` checks
+      ;; them with the .vs kernel, `recheck` hands the same terms to Lean 4's kernel, the one foreign step
+      (= verb "prove") (if (some (fn [a] (contains? #{"-h" "--help" "-?"} a)) args)
+                         {:exit 0 :out (help-block usage-text "  vs prove")}
+                         {:do :prove :verb "prove" :args args})
+      (= verb "recheck") (if (some (fn [a] (contains? #{"-h" "--help" "-?"} a)) args)
+                           {:exit 0 :out (help-block usage-text "  vs recheck ")}
+                           {:do :recheck :verb "recheck" :args args})
       ;; the records release (vs.main.run release-run, hydrate-run): bin/vs's bash until 2026-12-08
       (= verb "release") {:do :release :verb "release" :args args}
       (= verb "hydrate") {:do :hydrate :verb "hydrate"}

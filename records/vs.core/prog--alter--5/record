@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--alter--5
 source src/vs/core.vs
 span sha256:c137b71c6cc213efa77ae3b029586f474369bdda7be83742b922ebbad35c7ee9 60
-module fn fn.wasm sha256:b0b15f3a887e3c011dce191be8890867f072786c06298550e4e57b714bd5e1e9 367 kind=1
-leaf fn 0 "vs.core/prog-h-alter"
+module fn fn.wasm sha256:7d597c13a21da440f28462da347a723847e828d1d459e0670191db576fd12a58 387 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/prog-h-alter"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

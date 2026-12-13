@@ -2,22 +2,23 @@ vs-record 1
 name vs.core/prog-h-type-note!
 source src/vs/core.vs
 span sha256:92c6c164399cbcb8322647fb61341e64fdfd1c8cdfb9e47bc3460dbc463e0e00 264
-module fn fn.wasm sha256:da37ab563fffb6a05e7008a71c2112ce2fadb83af04c7d8d8fa10556889bc4d0 985 kind=1
+module fn fn.wasm sha256:093e68b48728ff67b8231a86d243e38c01ce1053e532b90579e884e70c03cbc9 1007 kind=1
 module clo-bcd4e725bcbc2fa5 clo-bcd4e725bcbc2fa5.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-bcd4e725bcbc2fa5 capc=2 argc=1
 leaf fn 0 " vs-struct-types"
 leaf fn 1 "vs.core/rt-var-find"
-leaf fn 2 "identity"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-map0"
-leaf fn 5 "vs.core/rt-passoc"
-leaf fn 6 "vs.core/rt-atom-new"
-leaf fn 7 "vs.core/rt-var-set!"
-leaf fn 8 "clo-bcd4e725bcbc2fa5"
-leaf fn 9 "vs.core/rt-known-swap-fn?"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "vs.core/prog-h-state-commit-loop!"
-leaf fn 12 "vs.core/prog-h-state-swap-loop!"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-map0"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "vs.core/rt-atom-new"
+leaf fn 8 "vs.core/rt-var-set!"
+leaf fn 9 "clo-bcd4e725bcbc2fa5"
+leaf fn 10 "vs.core/rt-known-swap-fn?"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/prog-h-state-commit-loop!"
+leaf fn 13 "vs.core/prog-h-state-swap-loop!"
 leaf clo-bcd4e725bcbc2fa5 0 "vs.core/rt-passoc"
 inline vs.core/prog--swap!--2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
