@@ -77,3 +77,18 @@ Branch tip 0abefb85dba (on main 3298335813a; main hasn't moved, so nothing was r
 **Not done:**
 - The current linux pin can't move to zst. The .zst parts at fbb3b3a21a9 are an earlier pack's: the raw sha256 is 61fb128e…, while the pin says 970fef29… (I fetched and decoded them). The next pack's PIN supplies the digest; with it, the fetch measured 7.6 s for 109 MB of zst against 19.8 s for the gz, and zstd decodes in 1.1 s against gzip's 6.7 s.
 - The vs.c changes reach users only through the next engine pack. bin/vs, release/vs and vs-wasm-leg are untouched.
+
+## 11:40 AM ET · ts-effects · G9 (§11.2) on ts/release-g9 @ 60795eeeec, pushed
+
+- **Moved:** new branch ts/release-g9 off main 3298335813 (2 commits).
+  - 8f479aabc1, part 1, loader refusal: new `vs.toolchain.cap-table` (src/vs/toolchain/cap_table.vs) holds the host-name table that release.vs used to hold (release.vs now aliases it, so there's one table). The loaders carry a rendered copy, checked byte for byte: `src/engine/aot/vs-caps.h` (used by vs-embed-native.c rec_bind, so vs-boot.c too, and by vs-embed.c rec_instantiate) and `src/term/hosts/node/vs-caps.mjs` (used by vs-load-node.mjs load). An `l.<name>` leaf that names a host-bound name is refused before any binding unless the grant holds its caps. An unmapped System/ or wasi/ name is always refused. The grant is the loader's VS_GRANT; unset, it's the 12-name runtime baseline, so the check always runs.
+  - 60795eeeec, part 2, check-world! is no longer opt-in: `vs.host/require-family!`, which every op goes through, now runs `vs.host.roots/check-world!` for the op's family against the bound Roots, once per grant. It refuses an announced but ungranted family with missing-grant even if startup! was never called. With no Roots bound, the announcement decides as before.
+- **Tests, before/after:**
+  - `cc … test/loader-caps.c -lsqlite3`: main 3298335813 fails 5 of 9 (UNRESOLVED!, not CAP REFUSED); the branch passes 9/9.
+  - `node --test src/term/hosts/node/vs-caps.test.mjs`: main errors with ERR_MODULE_NOT_FOUND; the branch passes 8/8.
+- **Running:** `VS_ENGINE=wasmtime` `bin/vs test` on host_check_world_test.vs and loader_caps_table_test.vs. This is light: VS_AOT_JOBS=1, VS_AOT_MAX_COMPILE=8, no bigjob.lock. Note that host_check_world_test times out at the default 60 s on main too (`FAIL(timeout 60s)` twice at 11:22 and 11:25), so I'm running with VS_TEST_TIMEOUT=400.
+- **Landing note for C:** vs-embed-native.c and engine-sources.h changed, so on this branch `bin/vs` marks the engine STALE and refetches the pack (the fetch got a 404 without GH_TOKEN). The loader change reaches users only through the next engine pack, the same as 1brc's vs.c change.
+- **Next:** .vs test results, then a before-run of the new host test on main.
+- **Side item:** 69560fabf is pushed on ts/unit-6 (its tip); it's the vs-aot classes-dir publish fix with test emit-cls.c. 3c353acde is local only on ts/unit-3 (the vreset! fix); origin/ts/unit-3 is cc27e92d91. Both are intact.
+- **Blocker:** none.
+
