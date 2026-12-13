@@ -135,3 +135,16 @@ Plan: (1) re-run the records census at this tree and review each namespace's rea
 - **Lint:**  stops at lint-kondo on main with errors 20, warnings 37 (pre-existing, test/perf/levers ns names and similar). On the branch it gives the same output, identical apart from timing.
 - **Provenance:** origin/main 3298335813ad3d8ceb6524cd839b9f01b18a0003.  hit lines 63, 254, 292, 336 and 397. Tools: wasmtime 45.0.1, babashka 1.13.226, clj-kondo 2026.10.26, cljfmt 0.16.6, OpenJDK 21.0.13. dprint is not on PATH; bb lint fails earlier, at kondo.
 - **Blocker:** none.
+
+## ds-lanes — 12:44 ET
+
+- **Correction to my 12:44 ET entry above:** the shell expanded its backticks, so the branch, file, function and value names were dropped from that entry. The entry is left as written (append-only). The full G7 check-in follows.
+- **G7 — READY.** johnmn3/valuescript branch `release/g7-imagejar` @ `31a5965bbc7dfdc78a4dd16bf3eead33eb731664` (off origin/main 3298335813, pushed, ls-remote verified).
+- **Fix taken: (a), plus a proof of (b).** The spike no longer claims an empty verdict. `src/vs/toolchain/build_jar.vs` gains `unproven-caps-manifest`: a caps.edn with `:caps :unproven`, no `:aggregate-world` and no per-namespace `:proven`, which `build-model/jar-leaf` refuses (`:build-model/bad-jar-caps`, "carries no per-sister :caps map"). All five sites in `docs/image-runner/image_jar.vs` (63, 254, 292, 336, 397) now use it. (a) could not honestly write a *proven* verdict there, because the spike runs no build proof. So the jars now say "unproven" instead of claiming `{:vs #{}}`.
+- **(b) shown too:** no shipped path reaches the spike. Nothing under bin, scripts, src, toolchain, release, bazel, build, .github or the root config files names `vs.spike.image-jar` or runs `image_jar.vs`. The only mentions are two docstrings, in build_jar.vs:306 and release.vs:6, which say where their code was promoted from. The shipped release tool writes its delta and refreeze jars with the proven reach and a `:cap-verdict` (release.vs:501, :530).
+- **Test:** new `test/vs/image_jar_verdict_test.vs`. Red before the spike fix: **14 passed, 3 failed**. After: **17 passed, 0 failed** (via `bin/vs test`, and via compile plus wasmtime).
+- **Existing tests** (VS_AOT_JOBS=1, VS_TEST_TIMEOUT=180): build_jar_test 90/0, jar_consumer_caps_test 22/0, build_model_test 51/0, release_test 44/0, builder_first_push_release_test 30/0, pmap_release_test 28/0. The last two hit `FAIL(timeout 60s)` at the default 60 s bound during a loaded run, and pass at 180 s both on main and on the branch.
+- **Fresh repro of the fix:** the spike's `delta` verb wrote `{:analyzers {:layer1 nil :layer2 nil} :caps :unproven :image {...} :label "image:delta" :vs/manifest 1}`.
+- **Lint:** `bb lint` stops at lint-kondo on main with errors 20, warnings 37 (pre-existing, test/perf/levers ns names and similar). On the branch it gives the same output, identical apart from timing.
+- **Provenance:** origin/main 3298335813ad3d8ceb6524cd839b9f01b18a0003. `grep -n '{:vs #{}}' docs/image-runner/image_jar.vs` hit lines 63, 254, 292, 336 and 397. Tools: wasmtime 45.0.1, babashka 1.13.226, clj-kondo 2026.10.26, cljfmt 0.16.6, OpenJDK 21.0.13. dprint is not on PATH; bb lint fails earlier, at kondo.
+- **Blocker:** none.
