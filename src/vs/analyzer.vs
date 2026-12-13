@@ -9832,6 +9832,13 @@
           (loop [i 0] (if (< i (count es)) (if (= (nth (nth es i) 7) "fresh") (recur (+ i 1)) false) true))))
       false)
     false))
+;; ZH as a client (step 7): does q's summary for argc arguments answer [:reuse i] (parameter i updated into the result)
+(defn eo-reuse-at? [q argc i]
+  (if (eo-on?)
+    (if (nil? (eo-kind-find q))
+      (let [e (eo-sum-find q argc)] (if (nil? e) false (= (nth e 7) (str "reuse:" i))))
+      false)
+    false))
 (defn eo-qverdict [q]
   (if (eo-on?)
     (let [k (eo-kind-find q)
@@ -14903,7 +14910,7 @@
       (zh-kids-read-ok? x 2 a locals ns)
     (zh-capture-head? x ns) false
     :else (zh-kids-read-ok? x 0 a locals ns)))
-(declare zh-lin zh-step)
+(declare zh-lin zh-step zh-lin-user zh-fresh-call?)
 (defn zh-push-helper! [h]
   (let [cur (deref zh-helpers)]
     (reset! zh-helpers (make-vector (reader-accum-push (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur))) h)))))
@@ -15164,7 +15171,7 @@
           (zh-core? x "cond" locals ns) (zh-lin-cond x a locals ns)
           (zh-core? x "reduce" locals ns) (zh-lin-reduce x a false locals ns)
           (zh-core? x "reduce-kv" locals ns) (zh-lin-reduce x a true locals ns)
-          :else nil))))
+          :else (zh-lin-user x a locals ns)))))
 ;; params p of arity n whose first is a plain name no other param binds: that name, else nil
 (defn zh-acc-param [ps n]
   (if (if (form-vector? ps) (= (form-count ps) n) false)
@@ -15224,6 +15231,99 @@
                 (f1-note-def! hdef ns)
                 hs)))))
     :else nil))
+;; ── U3 step 7, ZH as a client. (h … a …) is a linear update when h is a bare unit defn of this namespace (agg-defs,
+;; defined once, not dynamic / macro / --vs-redef) whose summary answers [:reuse i] with the accumulator a at its
+;; parameter i, and the other arguments only read a: the call becomes one of h's copy NAME__zhr<i>, whose parameter i
+;; is updated in place (zh-lin over h's body, as zh-step copies a step as NAME__zh), emitted once per namespace and
+;; guarded on h's var (zh-push-var!). A copy's own callees get theirs the same way, four deep at most; a recursive h is
+;; refused there, and the site stays as written.
+(def zh-user-depth (atom 0))
+(defn zh-param-at [ps n i]   ;; parameter i of the fixed params ps (n of them, no &), a plain name no other binds; else nil
+  (if (if (form-vector? ps) (= (form-count ps) n) false)
+    (let [p (form-nth ps i)]
+      (if (if (reader-symbol? p) (nil? (reader-symbol-ns p)) false)
+        (let [nm (reader-symbol-name p)]
+          (if (= nm "&")
+            nil
+            (if (loop [k 0]
+                  (if (< k n)
+                    (if (= k i)
+                      (recur (+ k 1))
+                      (if (or (zh-is? (form-nth ps k) "&") (zh-binds? (form-nth ps k) nm)) false (recur (+ k 1))))
+                    true))
+              nm
+              nil)))
+        nil))
+    nil))
+(defn zh-lin-user [x a locals ns]
+  (let [g (form-nth x 0)
+        n (- (form-count x) 1)]
+    (if (if (reader-symbol? g) (if (nil? (reader-symbol-ns g)) (< (deref zh-user-depth) 4) false) false)
+      (let [nm (reader-symbol-name g)
+            q (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+            i (loop [k 1] (if (< n k) -1 (if (zh-is? (form-nth x k) a) (- k 1) (recur (+ k 1)))))
+            ok (cond
+                 (< i 0) false
+                 (f1-local? locals nm) false
+                 (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)) false
+                 (loop [k 1]
+                   (if (< n k)
+                     true
+                     (if (= k (+ i 1)) (recur (+ k 1)) (if (zh-read-ok? (form-nth x k) a locals ns) (recur (+ k 1)) false))))
+                   (eo-reuse-at? q n i)
+                 :else false)
+            d (deref agg-defs)
+            e (if (if ok (not (nil? d)) false) (f6-direct-def-ent d q) nil)
+            parts (if (nil? e)
+                    nil
+                    (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+                            (f6-direct-flag? (form-nth e 2) :twice-defined))
+                      nil
+                      (f6-row-defn-parts (form-nth e 1))))
+            ps (if (nil? parts) nil (form-nth parts 0))
+            pa (if (nil? ps) nil (zh-param-at ps n i))
+            hn (str nm "__zhr" i)
+            had (if (nil? pa) false (zh-helper-has? hn))
+            body (cond
+                   (nil? pa) nil
+                   had nil
+                   :else (do (reset! zh-user-depth (+ (deref zh-user-depth) 1))
+                             (let [b (zh-lin (form-nth parts 1) pa (vs.macros/add-binding-locals ps (f1-locals0)) ns)]
+                               (reset! zh-user-depth (- (deref zh-user-depth) 1))
+                               b)))]
+        (if (if had true (not (nil? body)))
+          (let [hs (vs.reader-host/sym hn nil)]
+            (zh-push-var! g)
+            (if had
+              nil
+              (let [hdef (zh-l (accumulator-4 (vs.reader-host/sym "defn" nil) hs ps body))]
+                (zh-push-helper! hdef)
+                (agg-note-def! hdef ns)
+                (f1-note-def! hdef ns)))
+            (zh-l (zh-onto (accumulator-1 hs) x 1)))
+          nil))
+      nil)))
+;; a seed that is a call whose summary answers a fresh value (U3 step 7): THE OWNED LOOP ACCUMULATOR's and the reduce
+;; seed's. The seed is bound once, in front of the site, and the site reads it as P9 reads a local seed: in place only
+;; when it holds a vector or a plain map at run time ((transient v) copies v's items either way), else as written
+(defn zh-fresh-call? [x locals ns]
+  (if (eo-on?)
+    (if (form-list? x)
+      (if (< 0 (form-count x))
+        (let [h (form-nth x 0)]
+          (if (reader-symbol? h)
+            (if (if (nil? (reader-symbol-ns h))
+                  (or (f1-local? locals (reader-symbol-name h))
+                      (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name h))))
+                  false)
+              false
+              (let [q (f1-qname h ns)] (if (nil? q) false (eo-fresh-result? q))))
+            false))
+        false)
+      false)
+    false))
+(defn zh-seed-sym []
+  (let [k (+ (deref zh-n) 1)] (reset! zh-n k) (vs.reader-host/sym (str "zh__seed" k) nil)))
 ;; half of an even n, counted (compiler code calls no core quot)
 (defn zh-half [n] (loop [i 0 h 0] (if (< i n) (recur (+ i 2) (+ h 1)) h)))
 ;; ── THE OWNED LOOP ACCUMULATOR: (loop [… a INIT …] body), INIT an empty collection literal, is the same ownership as
@@ -15319,7 +15419,26 @@
     (zh-core? x "cond" locals ns) (zh-tail-cond x a j nb locals ns)
     :else (zh-exit x a)))
 ;; the loop f with its first owned accumulator in place, nil when it has none that qualifies
+(declare zh-loop-site-at)
 (defn zh-loop-site [f locals ns]
+  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
+    ;; U3 step 7: the first binding's seed a fresh call — bound once in front of the loop (it is evaluated first either
+    ;; way), the loop read with that local as its seed; else the loop as it stands
+    (if (if (if (nil? bv) false (if (form-vector? bv) (< 1 (form-count bv)) false))
+          (if (reader-symbol? (form-nth bv 0)) (zh-fresh-call? (form-nth bv 1) locals ns) false)
+          false)
+      (let [ss (zh-seed-sym)
+            bv2 (make-vector (loop [q 0 acc (reader-accum-new)]
+                               (if (< q (form-count bv))
+                                 (recur (+ q 1) (reader-accum-push acc (if (= q 1) ss (form-nth bv q))))
+                                 acc)))
+            f2 (zh-l (zh-onto (accumulator-2 (form-nth f 0) bv2) f 2))
+            r (zh-loop-site-at f2 (vs.macros/add-binding-locals ss locals) ns)]
+        (if (nil? r)
+          (zh-loop-site-at f locals ns)
+          (zh-l (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector (accumulator-2 ss (form-nth bv 1))) r))))
+      (zh-loop-site-at f locals ns))))
+(defn zh-loop-site-at [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
     (if (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
       (let [nv (form-count bv)
@@ -15377,8 +15496,14 @@
   (if (= (form-count f) 4)
     (let [h (form-nth f 0)
           kv (f1-core-head? h "reduce-kv" locals ns)]
-      (if (if (or kv (f1-core-head? h "reduce" locals ns)) (zh-empty-lit? (form-nth f 2)) false)
-        (let [prev-vars (deref zh-site-vars)
+      (if (if (or kv (f1-core-head? h "reduce" locals ns))
+            (if (zh-empty-lit? (form-nth f 2)) true (zh-fresh-call? (form-nth f 2) locals ns))
+            false)
+        (let [seed (form-nth f 2)
+              call? (not (zh-empty-lit? seed))
+              ss (if call? (zh-seed-sym) seed)
+              f (if call? (zh-l (accumulator-4 h (form-nth f 1) ss (form-nth f 3))) f)
+              prev-vars (deref zh-site-vars)
               _ (reset! zh-site-vars nil)
               g (zh-step (form-nth f 1) (if kv 3 2) locals ns)
               svars (deref zh-site-vars)
@@ -15390,10 +15515,14 @@
                   c2 (if (nil? cw) c cw)
                   fast (zh-l (accumulator-2 (zh-sym "persistent!")
                                             (zh-l (accumulator-4 h g (zh-l (accumulator-2 (zh-sym "transient") (form-nth f 2)))
-                                                                 c2))))]
-              (if (nil? svars)
-                fast
-                (zh-guard svars fast (zh-fallback-reduce f c2) ns)))))
+                                                                 c2))))
+                  site (if (nil? svars) fast (zh-guard svars fast (zh-fallback-reduce f c2) ns))]
+              ;; a fresh-call seed (U3 step 7): bound once, in place only when it holds a vector or a plain map
+              (if call?
+                (zh-l (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector (accumulator-2 ss seed))
+                                     (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-seed-test ss) site
+                                                          (zh-l (accumulator-4 h (form-nth f 1) ss c2))))))
+                site))))
         nil))
     nil))
 ;; ── THE LAZY SPINE (zh-sp): the linearity treatment on a singly-consumed lazy pipeline. Where a terminal walk
@@ -25729,8 +25858,9 @@
                 (= e nq) false
                 :else (recur (- i 1))))))))))
 ;; a callee whose call answers a fresh value: L21's own bit (lu-fresh-name?), or unit 3's summary result :fresh (U3
-;; step 6). lu-note-def! reads the bit alone
-(defn lu-fresh-callee? [q] (or (lu-fresh-name? q) (eo-fresh-result? q)))
+;; step 6) — a corpus callee's only (vs.*), as C4 reads: a session redefines user defs and never re-frames an installed
+;; dependent (U3 §7 Q2). lu-note-def! reads the bit alone
+(defn lu-fresh-callee? [q] (or (lu-fresh-name? q) (if (starts-with q "vs.") (eo-fresh-result? q) false)))
 (defn lu-add-fresh! [s]
   (if (nil? @lu-fresh) (reset! lu-fresh (reader-accum-new)) nil)
   (reader-accum-push @lu-fresh s)
