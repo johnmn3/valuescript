@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/eo-apply-sum
+source src/vs/analyzer.vs
+span sha256:90a4457c35283ae4eb19c24ea9c918a67cda52d16efdc86a3a7f8f302f32c75f 991
+module fn fn.wasm sha256:dca280a8c5845749262f21fd401aa074dd102382765fc7e24fe5309af7c3a3f4 3774 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "fn"
+leaf fn 5 "vs.analyzer/eo-core?"
+leaf fn 6 "fn*"
+leaf fn 7 "vs.analyzer/eo-none"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.analyzer/eo-walk"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 "count"
+leaf fn 13 "vs.analyzer/eo-join"
+leaf fn 14 "?"
+leaf fn 15 "vs.analyzer/eo-ext"
+leaf fn 16 "vs.analyzer/eo-lab"
+leaf fn 17 "deref"
+leaf fn 18 "reset!"
+leaf fn 19 "vs.core/rt-drop-own"
+leaf fn 20 "vs.analyzer/lu-mentions?"
+leaf fn 21 "vs.analyzer/eo-fate!"
+leaf fn 22 "vs.analyzer/eo-inline-fn"
+leaf fn 23 "vs.analyzer/eo-fncall!"
+leaf fn 24 "vs.analyzer/eo-apply-vals"
+inline vs.analyzer/eo-all-of
+inline vs.analyzer/eo-captures!
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-fn-lit?
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-lat?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

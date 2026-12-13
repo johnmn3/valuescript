@@ -1,0 +1,12 @@
+conj
+deref
+reset!
+vs.analyzer/eo-body
+vs.analyzer/eo-captures!
+vs.analyzer/eo-escape!
+vs.analyzer/eo-label!
+vs.analyzer/eo-loops
+vs.analyzer/eo-of
+vs.analyzer/eo-site-root!
+vs.core/rt-drop-own
+vs.macros/defn-core

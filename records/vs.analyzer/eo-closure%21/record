@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/eo-closure!
+source src/vs/analyzer.vs
+span sha256:00c3218d737cfffae012ed40fc3fcfd7b22330f47a046dfd72c2d0f45aa298a5 155
+module fn fn.wasm sha256:8ec98c822ffc6b28c5d73bc7b4eaa33564197d102b127ece217ee244e6a385e8 1341 kind=1
+leaf fn 0 "vs.analyzer/eo-lab"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/lu-mentions?"
+leaf fn 8 "vs.analyzer/eo-fate!"
+leaf fn 9 "vs.analyzer/eo-site"
+leaf fn 10 "vs.analyzer/eo-sites"
+leaf fn 11 "vs.analyzer/eo-root-make!"
+leaf fn 12 "conj"
+leaf fn 13 "vs.analyzer/eo-inline-fn"
+leaf fn 14 ""
+leaf fn 15 "vs.core/rt-vec-lit"
+inline vs.analyzer/eo-captures!
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-of
+inline vs.analyzer/eo-site-root!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -1,0 +1,5 @@
+get
+hash-map
+vs.analyzer/eo-ent-summary
+vs.analyzer/eo-parse-entry
+vs.macros/defn-core

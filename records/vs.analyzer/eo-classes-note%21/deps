@@ -1,0 +1,13 @@
++
+<
+=
+conj
+count
+deref
+nth
+reset!
+vs.analyzer/eo-binds
+vs.analyzer/eo-class-of
+vs.analyzer/eo-vset
+vs.analyzer/eo-watch-out
+vs.macros/defn-core

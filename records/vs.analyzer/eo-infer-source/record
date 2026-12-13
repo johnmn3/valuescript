@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/eo-infer-source
+source src/vs/analyzer.vs
+span sha256:fe0eaa6ed3505af65ac8ce65cb22c11f97fe2be318a43ef6d416a43506101bfb 865
+module fn fn.wasm sha256:729c9f208c416f0a0bf1300932bfc39eb89f770d3ac817cd6b012f3f491b7220 1082 kind=1
+leaf fn 0 "vs.analyzer/eo-table"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/eo-source-run!"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "count"
+leaf fn 7 "nth"
+leaf fn 8 "vs.analyzer/eo-entries-of"
+leaf fn 9 "vs.analyzer/eo-ent-summary"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 "vs.core/rt-passoc"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/eo-source-run!
+source src/vs/analyzer.vs
+span sha256:0042272697c50b868a51bb8e969f5ca05f90ea340e030a307a096b0fba9b2227 639
+module fn fn.wasm sha256:7e1cc353d30eafffaa86041919dffe287b2142765d4b5f4eae4c2b8c1aec4325 2593 kind=1
+leaf fn 0 "vs.reader/read-string-all"
+leaf fn 1 "js-length"
+leaf fn 2 "vs.analyzer-scope/nsc-new"
+leaf fn 3 "js-nth"
+leaf fn 4 "form-count"
+leaf fn 5 "ns"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer-scope/sc-new"
+leaf fn 8 "vs.analyzer/vs-analyze"
+leaf fn 9 "vs.analyzer/eo-note-top!"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "conj"
+inline vs.analyzer/eo-ns-form-name
+inline vs.analyzer/eo-vadd
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

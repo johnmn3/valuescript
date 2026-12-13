@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/eo-effect-of-form
+source src/vs/analyzer.vs
+span sha256:7f174f515f16a1980721ba13318dae04961afb406fa9204bd7720cff7dc35548 173
+module fn fn.wasm sha256:49464260075e1e7a5ddec27ec99f1ed9acfadbbf41c67eace7619695c99bf0d4 445 kind=1
+leaf fn 0 "vs.analyzer/eo-form-entry"
+leaf fn 1 "vs.analyzer/eo-ent-summary"
+leaf fn 2 "\x02:effect"
+leaf fn 3 "get"
+layout none
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

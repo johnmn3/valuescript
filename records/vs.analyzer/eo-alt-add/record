@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/eo-alt-add
+source src/vs/analyzer.vs
+span sha256:d4efb9b8c02ef28113051ebcdea73b525f71a80a6ae83a0b0a58a661a68888ee 72
+module fn fn.wasm sha256:4c1b63f81bf84d60181ce90ada1d72fa3ef800c83d9ed0cc09d8f7da5b69d28d 970 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "conj"
+inline vs.analyzer/eo-alt-in?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

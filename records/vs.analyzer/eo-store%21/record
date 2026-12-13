@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/eo-store!
+source src/vs/analyzer.vs
+span sha256:5d55716f34aaa633ec7ce11c5302aa2e0bb2840eb273ef415b0781e32c19fc42 335
+module fn fn.wasm sha256:2d71263f774914eebd9eb96ab77795b9a277c37d3a164f1460e3ddbc2e096f3a 1754 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "conj"
+leaf fn 4 "identity"
+leaf fn 5 ""
+leaf fn 6 "vs.analyzer/eo-rk"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.analyzer/eo-hold!"
+leaf fn 10 "vs.analyzer/eo-fate!"
+leaf fn 11 "vs.analyzer/eo-rehome!"
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-frame-cell?
+inline vs.analyzer/eo-minus-root
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

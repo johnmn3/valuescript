@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/eo-vhas?
+source src/vs/analyzer.vs
+span sha256:98f9734f493241b325eb2bcd5311eab3eca6d717192d4b5bd7f618857cdcbf57 117
+module fn fn.wasm sha256:dc25a7aa10c4578014fac5a866a6d5da0dfbe43888054cef59f4375954a0fb3f 610 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

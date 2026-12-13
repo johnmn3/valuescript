@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/eo-form-in-env
+source src/vs/analyzer.vs
+span sha256:44c76e782537121e185f9013fa337d956b378fcb912f079da2acdacabdf7bc8f 414
+module fn fn.wasm sha256:548eb2c5cbe830f9cd53cc7c5dfd5d99d28caa00fae0b97566e2ef75f8ebb967 1557 kind=1
+leaf fn 0 "vs.analyzer/eo-env-frame!"
+leaf fn 1 "\x02:ns"
+leaf fn 2 "get"
+leaf fn 3 "vs.analyzer/eo-fuel"
+leaf fn 4 "lookup-value"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.analyzer/eo-ns"
+leaf fn 7 "vs.analyzer-scope/nsc-new"
+leaf fn 8 "vs.analyzer/eo-self"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "fn"
+leaf fn 12 "vs.analyzer/eo-core?"
+leaf fn 13 "fn*"
+leaf fn 14 "vs.analyzer/eo-lab"
+leaf fn 15 "deref"
+leaf fn 16 "vs.core/rt-drop-own"
+leaf fn 17 "vs.analyzer/eo-inline-fn"
+leaf fn 18 "vs.analyzer/eo-walk"
+leaf fn 19 "vs.analyzer/eo-settle!"
+inline vs.analyzer/eo-fn-lit?
+inline vs.analyzer/eo-label!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

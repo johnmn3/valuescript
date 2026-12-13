@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/eo-vadd
+source src/vs/analyzer.vs
+span sha256:cc4b223424a4452c0ad82801e994661076b81982a44d8b4b4d17cb21f06abaa2 53
+module fn fn.wasm sha256:0a90bff845daa877e5e591a23841866c38b85c5219ccf6e4f4830ef724f8e8a6 714 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "conj"
+inline vs.analyzer/eo-vhas?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

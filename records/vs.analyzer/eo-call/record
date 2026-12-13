@@ -1,0 +1,49 @@
+vs-record 1
+name vs.analyzer/eo-call
+source src/vs/analyzer.vs
+span sha256:e2838543bd4e70100d93afc2e3ff9857168b0f82d24527dfc75a6015a16f3592 1395
+module fn fn.wasm sha256:95eb0d666978422f7be20cab3668d7819e1f03e05c70496b7d592f1399805750 5175 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/eo-ns"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "count"
+leaf fn 5 "nth"
+leaf fn 6 "values-equal"
+leaf fn 7 "identity"
+leaf fn 8 "vs.analyzer/eo-local-call!"
+leaf fn 9 "form-count"
+leaf fn 10 "vs.analyzer/eo-walk"
+leaf fn 11 "vs.analyzer/eo-fate!"
+leaf fn 12 "vs.core/rt-drop-own"
+leaf fn 13 "vs.analyzer/eo-unknown"
+leaf fn 14 "vs.analyzer/eo-struct?"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "vs.analyzer/f1-core-head?"
+leaf fn 18 "vs.analyzer/eo-struct"
+leaf fn 19 "--vs-redef/"
+leaf fn 20 "str"
+leaf fn 21 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 22 "vs.analyzer/eo-lab"
+leaf fn 23 "reset!"
+leaf fn 24 "vs.analyzer/mx-macro-for-head"
+leaf fn 25 "vs.analyzer/lu-mentions?"
+leaf fn 26 "vs.analyzer/f1-qname"
+leaf fn 27 "js"
+leaf fn 28 "js/"
+leaf fn 29 "vs.analyzer/eo-intrinsic-class"
+leaf fn 30 "vs.analyzer/eo-class-call"
+leaf fn 31 "clojure.core/"
+leaf fn 32 "vs.analyzer/eo-core-class"
+leaf fn 33 "vs.analyzer-scope/nsc-name"
+leaf fn 34 "/"
+leaf fn 35 "vs.analyzer/eo-user-call"
+inline vs.analyzer/eo-args-escape
+inline vs.analyzer/eo-core-call
+inline vs.analyzer/eo-env-get
+inline vs.analyzer/eo-opaque
+inline vs.analyzer/eo-unknown-call
+inline vs.analyzer/f1-locals0
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

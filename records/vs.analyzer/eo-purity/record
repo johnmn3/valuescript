@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/eo-purity
+source src/vs/analyzer.vs
+span sha256:237b5ccd22f03ebaade0ef0cd809d874e1b9c3d9f94662915ddea9c44cd3e238 561
+module fn fn.wasm sha256:278b71a7bbf1f92f0a3e6eb254b15b813b20b9a3b5dcb155aebfab86a0797dea 2637 kind=1
+leaf fn 0 "\x02:labels"
+leaf fn 1 "get"
+leaf fn 2 "values-equal"
+leaf fn 3 "alloc"
+leaf fn 4 "read-cell"
+leaf fn 5 "write-cell"
+leaf fn 6 "throw"
+leaf fn 7 "io"
+leaf fn 8 "spawn"
+leaf fn 9 "any"
+leaf fn 10 "keyword"
+leaf fn 11 "contains?"
+leaf fn 12 "unknown"
+leaf fn 13 "count"
+leaf fn 14 "impure"
+leaf fn 15 "\x02:write-cell"
+leaf fn 16 "\x02:throw"
+leaf fn 17 "\x02:io"
+leaf fn 18 "\x02:spawn"
+leaf fn 19 "\x02:any"
+leaf fn 20 "\x02:read-cell"
+leaf fn 21 "\x02:latent"
+leaf fn 22 "pure"
+inline vs.analyzer/eo-label-name
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

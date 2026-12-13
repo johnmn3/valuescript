@@ -1,0 +1,43 @@
+vs-record 1
+name vs.analyzer/eo-summary-entry
+source src/vs/analyzer.vs
+span sha256:683156906729510e93870ce5f53972ee66b289c96f62746b73638b1cd7aba454 966
+module fn fn.wasm sha256:e83f685a56bb4385cbdecb90c88adf5c2c4e12960a9e5eef0986533ac51adb6c 3815 kind=1
+leaf fn 0 "\x02:effect"
+leaf fn 1 "get"
+leaf fn 2 "\x02:own"
+leaf fn 3 "\x02:labels"
+leaf fn 4 "\x02:cells"
+leaf fn 5 "vec"
+leaf fn 6 "\x02:latent"
+leaf fn 7 "\x02:params"
+leaf fn 8 "\x02:arity"
+leaf fn 9 "identity"
+leaf fn 10 "\x02:rest"
+leaf fn 11 "values-equal"
+leaf fn 12 "alloc"
+leaf fn 13 "read-cell"
+leaf fn 14 "write-cell"
+leaf fn 15 "throw"
+leaf fn 16 "io"
+leaf fn 17 "spawn"
+leaf fn 18 "any"
+leaf fn 19 "keyword"
+leaf fn 20 "contains?"
+leaf fn 21 "count"
+leaf fn 22 "nth"
+leaf fn 23 "name"
+leaf fn 24 ":"
+leaf fn 25 "vs.analyzer/eo-target-text"
+leaf fn 26 "str"
+leaf fn 27 "vs.analyzer/eo-sorted-add"
+leaf fn 28 "borrowed"
+leaf fn 29 "consumed"
+leaf fn 30 "conj"
+leaf fn 31 "vs.core/rt-supersede"
+leaf fn 32 "\x02:result"
+leaf fn 33 "vs.analyzer/eo-result-text-of"
+inline vs.analyzer/eo-label-bit
+inline vs.analyzer/eo-label-name
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

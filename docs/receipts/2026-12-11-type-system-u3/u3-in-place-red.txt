@@ -1,0 +1,9 @@
+Fri Dec 11 14:57:48 EST 2026
+ 19:57:48 up 38 min,  0 user,  load average: 0.86, 1.06, 1.20
+build 10000 allocs 40603 against the transient floor 6250
+  form: (<= n (+ n0 4))
+build3 10002 allocs 33941 against the transient floor 346
+  form: (<= n (+ n0 4))
+12 passed, 2 failed
+rc=0
+Fri Dec 11 14:58:24 EST 2026

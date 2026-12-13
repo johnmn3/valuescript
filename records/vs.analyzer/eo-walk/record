@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/eo-walk
+source src/vs/analyzer.vs
+span sha256:670db3e2d72ca69386aaba19c6fee727f45905ebc36b7da9501d018dfb67712b 405
+module fn fn.wasm sha256:b3491ef8b93c26598bc4d21ad563bcf7f20e114bcadbbe9f9bbbb0e220bae52d 2142 kind=1
+leaf fn 0 "vs.analyzer/eo-fuel"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.analyzer/eo-unknown"
+leaf fn 6 "vs.analyzer/eo-scalar"
+leaf fn 7 "vs.analyzer/eo-sym"
+leaf fn 8 "vs.analyzer/form-set?"
+leaf fn 9 "vs.analyzer/eo-coll-lit"
+leaf fn 10 "form-count"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.analyzer/eo-list"
+inline vs.analyzer/eo-step!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

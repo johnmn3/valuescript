@@ -1,0 +1,14 @@
++
+<
+=
+count
+nth
+str
+vs.analyzer/eo-effect-line
+vs.analyzer/eo-infer-arities
+vs.analyzer/eo-own-line
+vs.analyzer/eo-table-push!
+vs.analyzer/eo-trace!
+vs.analyzer/eo-trace?
+vs.analyzer/eo-vset
+vs.macros/defn-core

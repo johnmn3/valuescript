@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/eo-inline-fn
+source src/vs/analyzer.vs
+span sha256:008a77651f46c22a2bf8709dfd90e71146fdc3acdcef96b29116c8465cd6387c 2148
+module fn fn.wasm sha256:a7f5258304426567668e3e26d724553e395500086b5822ce1c6d823282781fd3 5434 kind=1
+leaf fn 0 "vs.analyzer/eo-depth"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/eo-arities-at"
+leaf fn 6 "conj"
+leaf fn 7 "vs.analyzer/eo-unknown"
+leaf fn 8 "vs.analyzer/eo-loops"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.analyzer/eo-none"
+leaf fn 12 "count"
+leaf fn 13 "nth"
+leaf fn 14 "&"
+leaf fn 15 "values-equal"
+leaf fn 16 "less-than"
+leaf fn 17 "vs.analyzer/eo-bind"
+leaf fn 18 "vs.analyzer/eo-fate!"
+leaf fn 19 "vs.analyzer/eo-scalar"
+leaf fn 20 "vs.analyzer/eo-walk"
+leaf fn 21 "vs.analyzer/eo-join"
+leaf fn 22 "vs.analyzer/eo-lab"
+leaf fn 23 "vs.core/rt-drop-own"
+inline vs.analyzer/eo-amp
+inline vs.analyzer/eo-arities
+inline vs.analyzer/eo-body
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-label!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

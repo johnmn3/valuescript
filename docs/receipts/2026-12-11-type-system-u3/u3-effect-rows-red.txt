@@ -1,0 +1,11 @@
+# 2026-12-11 4:55:30-4:56:10 PM ET, the shipped pair (builder 53e611a8919c290b), tree ts/unit-3 = 33b8180c6 + this commit.
+$ VS_TEST_DIR=test/xfail/type-system/u3 bin/vs test -v u3_effect_rows
+  WALLED(run: form 196 vs.analyzer/eo-infer-source) u3_effect_rows_test.vs
+unresolved callees: 158 in 1 file(s) (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)
+VS-TEST: files=1 pass=0 fail=0 walled=1
+rc=1 wall=40s 16:56:10 ET
+
+# the README's own example form does not select a file under test/xfail (4:55:09 PM ET):
+$ bin/vs test test/xfail/type-system/u3/u3_effect_rows_test.vs
+VS-TEST: files=0 pass=0 fail=0 walled=0 (no .vs test file matched under /home/user/valuescript/test)
+rc=1 wall=0s 16:55:09 ET

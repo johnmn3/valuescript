@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/eo-settle!
+source src/vs/analyzer.vs
+span sha256:0539eed2b978df691912d1b7456d5d74dc40db804a9633f6165a4f48cad6978a 1085
+module fn fn.wasm sha256:94c027579e9b68decf49f92e7eeacbe3334a7fccac7d479ab869c9d2d14ef515 3716 kind=1
+leaf fn 0 "vs.analyzer/eo-rk"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "vs.analyzer/eo-settle-round!"
+leaf fn 5 "less-than"
+leaf fn 6 "nth"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.analyzer/eo-rm"
+leaf fn 9 "vs.analyzer/eo-rf"
+leaf fn 10 "r"
+leaf fn 11 "vs.analyzer/eo-lab"
+leaf fn 12 "reset!"
+leaf fn 13 "w"
+leaf fn 14 "vs.analyzer/eo-rch"
+inline vs.analyzer/eo-cell-unt!
+inline vs.analyzer/eo-flag?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
