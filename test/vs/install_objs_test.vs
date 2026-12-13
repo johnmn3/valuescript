@@ -53,3 +53,16 @@
   (testing "a row moved to another host's directory than it names"
     (is (has-sub (first (objs/prebuilt-problems (assoc row :host "darwin-aarch64") k-plain (reader {(:path row) "OBJ"})))
                  "not at the launcher's lookup path"))))
+
+(deftest first-run-matches-the-native-prebuilt-row
+  (let [prow (objs/prebuilt-row k-plain "linux-x86_64" "OBJ")]
+    (testing "with a shipped prebuilt object: the prebuilt tier, no cc"
+      (is (= "on this host and toolchain: the launcher's in-place prebuilt, no cc" (objs/first-run prow)))
+      (is (not= "tier 2: the host's cc" (objs/first-run prow))))
+    (testing "without one: tier 2, the host's cc"
+      (is (= "tier 2: the host's cc" (objs/first-run nil))))
+    (testing "the manifest text vs-install writes: :native :first-run is pr-str of the same decision as :prebuilt"
+      (let [m (read-string (str "{:native {:first-run " (pr-str (objs/first-run prow)) " :prebuilt " (pr-str prow) "}}"))
+            n (read-string (str "{:native {:first-run " (pr-str (objs/first-run nil)) "}}"))]
+        (is (= (objs/first-run (get-in m [:native :prebuilt])) (get-in m [:native :first-run])))
+        (is (= (objs/first-run (get-in n [:native :prebuilt])) (get-in n [:native :first-run])))))))

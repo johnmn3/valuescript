@@ -168,11 +168,11 @@
                    "            :loader \"bin/vs-load\" :sources \"toolchain/aot\" :cache \"cache\"}\n"
                    " :toolchain-id " (pr-str tid) "\n"
                    " :key " (pr-str key) "\n"
-                   " :native {:shipped \"cache/<key>/c (the universal C)\" :first-run \"tier 2: the host's cc\"\n"
+                   " :native {:shipped \"cache/<key>/c (the universal C)\" :first-run " (pr-str (objs/first-run prow)) "\n"
                    "          :later-runs \"tier 1: cache/<key>/<host>.<recipe8>/module.so\"\n"
                    "          :prebuilt {:host " (pr-str (:host prow)) " :path " (pr-str (:path prow))
                    " :sha256 " (pr-str (:sha256 prow)) " :bytes " (:bytes prow) "\n"
-                   "                     :first-run \"on this host and toolchain: the launcher's in-place prebuilt, no cc\"}}}\n"))
+                   "                     :first-run " (pr-str (objs/first-run prow)) "}}}\n"))
       (run! "tar" ["tar" "-czf" (str out ".tar.gz") "-C" (parent out) name] {})
       (println (str "vs-install: BUILT " out " · app/" name ".wasm " (count wb) " B sha256 " (sha/hex wb)
                     " · key " (subs key 0 12) " · caps " (count proven) " · libs " (count lrows) " · " out ".tar.gz · " (secs t-all)))

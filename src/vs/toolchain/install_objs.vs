@@ -56,3 +56,17 @@
                   (not= (sha/hex bs) (:sha256 row)) [(str (:path row) " sha256 is not INSTALL.edn's")]
                   (not= (count bs) (:bytes row)) [(str (:path row) " size is not INSTALL.edn's")]
                   :else nil))))))
+
+(def prebuilt-first-run
+  "INSTALL.edn :native :first-run when the installer ships its native object"
+  "on this host and toolchain: the launcher's in-place prebuilt, no cc")
+
+(def cc-first-run
+  "INSTALL.edn :native :first-run when the installer ships only the universal C"
+  "tier 2: the host's cc")
+
+(defn first-run
+  "INSTALL.edn :native :first-run, decided by the :prebuilt row the same manifest writes: a shipped object (prow)
+   is the launcher's in-place prebuilt; no row (nil) is tier 2, the host's cc"
+  [prow]
+  (if prow prebuilt-first-run cc-first-run))
