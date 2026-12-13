@@ -634,3 +634,28 @@
         (throw (ex-info (str "vs.cost: " qualified " does not prove its claim " (name (first cl)) ": " (name w))
                         {:vs.cost/refused {:def qualified :claim (if (= 1 (count cl)) (first cl) cl) :why w :node n}}))))
     text))
+
+;; ── the analyzer's entry (§2.2): vs.analyzer/cost-def-cert calls this for a definition whose name, defn meta form
+;; or ns attr map carries a cost key; the texts are those metadata FORMS as written (unevaluated, a bound still quoted)
+(def ^:private session-sigs (atom {}))   ;; qualified -> its sig-of: the callees of the session's later definitions
+(defn- meta-map [f]   ;; a metadata form as read: a map, a keyword, or a defn's (clojure.core/merge m …) of maps
+  (cond (map? f) f
+        (keyword? f) {f true}
+        (seq? f) (reduce (fn [a x] (if (map? x) (merge a x) a)) {} (rest f))
+        :else {}))
+(defn analyzer-certificate
+  "the certificate of a definition the analyzer is compiling (core: its typed core, nil for a shape cir-of does not
+   take), or nil when it declares no claim and its ns does not ask for certificates; throws the refusal (§2.2)"
+  [qualified core name-meta-text defn-meta-text ns-meta-text]
+  (let [rd (fn [t] (when t (read-string t)))
+        nm (meta-map (rd ns-meta-text))
+        ns-claims (into {} (map (fn [k] [k true]) (filter keyword? (get nm :vs.cost/claims))))
+        m (merge ns-claims (meta-map (rd name-meta-text)) (meta-map (rd defn-meta-text)))
+        cls (claims nil m)]
+    (when (or (seq cls) (true? (get nm :vs.cost/certs)))
+      (let [cir (if core (cir-of core) [0 :defn qualified [] [1 :any "no typed core"]])
+            text (def-certificate! qualified cir cls @session-sigs)
+            sg (sig-of text)]
+        (when sg (swap! session-sigs assoc qualified sg))
+        text))))
+
