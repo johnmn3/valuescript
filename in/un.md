@@ -929,3 +929,6 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **Running:** still queued, the same job (pid 4030982): `flock /workspace/bigjob.lock` -> `bin/vs build --jobs 4 --link /var/tmp/ts-numbers/un/work/p1`
   (`--jobs 4` added to its driver before it started; 2 h limit), log /var/tmp/ts-numbers/un/logs/link-L1.log. Load now ~4.
 - **Next:** the pair when the lock frees, then the ledger's list. **Blocked:** no. **Needs from C:** nothing.
+- **10:28 PM ET addendum:** L1's job checked again at 10:28 PM ET: alive (pid 4030982, nohup, queued on bigjob.lock). The unit 5 worker's link was gone
+  (lost in the hang); re-queued right after mine, as asked: in /var/tmp/ts-numbers/ts-u5, XDG_CACHE_HOME=/var/tmp/ts-numbers/u5/xdg,
+  waits for pid 4030982 to end, then `flock /workspace/bigjob.lock bin/vs build --link /var/tmp/ts-numbers/u5/work`, log /var/tmp/ts-numbers/u5/link2.log (nohup).
