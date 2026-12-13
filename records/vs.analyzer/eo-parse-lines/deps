@@ -1,5 +1,6 @@
 get
-hash-map
 vs.analyzer/eo-ent-summary
 vs.analyzer/eo-parse-entry
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
 vs.macros/defn-core

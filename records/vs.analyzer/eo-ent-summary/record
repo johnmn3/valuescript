@@ -1,35 +1,38 @@
 vs-record 1
 name vs.analyzer/eo-ent-summary
 source src/vs/analyzer.vs
-span sha256:8985348bf109373bb29820508873fe99307bf553cd4f6d72ef142765d8fe47ea 611
-module fn fn.wasm sha256:5caae5aa974997df0329505d815b658886b740527d8100645d4747669dbd5c50 2095 kind=1
+span sha256:208d1735142a7999449a34248ada9abff3a9645b2aef81a38ef80b7767b40487 584
+module fn fn.wasm sha256:c9cf12c831676e787ba44915d12cea992baf215c8066040259bdc15ad3521e7b 2196 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:arity"
 leaf fn 2 "\x02:rest"
 leaf fn 3 "\x02:effect"
-leaf fn 4 "\x02:labels"
-leaf fn 5 "vs.analyzer/eo-labels-set"
-leaf fn 6 "\x02:cells"
-leaf fn 7 "hash-set"
-leaf fn 8 "count"
-leaf fn 9 "r:"
-leaf fn 10 "\x02:r"
-leaf fn 11 "\x02:w"
-leaf fn 12 "vs.analyzer/eo-target-data"
-leaf fn 13 "vector"
-leaf fn 14 "conj"
-leaf fn 15 "\x02:latent"
-leaf fn 16 "values-equal"
-leaf fn 17 "hash-map"
-leaf fn 18 "\x02:own"
-leaf fn 19 "\x02:params"
-leaf fn 20 "\x02:borrowed"
-leaf fn 21 "\x02:consumed"
-leaf fn 22 "\x02:shared"
-leaf fn 23 "vs.core/rt-supersede"
-leaf fn 24 "\x02:result"
-leaf fn 25 "vs.analyzer/eo-result-data"
+leaf fn 4 "vs.analyzer/eo-labels-set"
+leaf fn 5 "identity"
+leaf fn 6 "hash-set"
+leaf fn 7 "count"
+leaf fn 8 "r:"
+leaf fn 9 "\x02:r"
+leaf fn 10 "\x02:w"
+leaf fn 11 "vs.analyzer/eo-target-data"
+leaf fn 12 "vector"
+leaf fn 13 "vs.core/rt-set-assoc"
+leaf fn 14 "values-equal"
+leaf fn 15 "\x02:labels"
+leaf fn 16 "\x02:cells"
+leaf fn 17 "\x02:latent"
+leaf fn 18 "vs.core/rt-vec-lit"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "\x02:own"
+leaf fn 21 "\x02:borrowed"
+leaf fn 22 "\x02:consumed"
+leaf fn 23 "\x02:shared"
+leaf fn 24 "conj"
+leaf fn 25 "vs.core/rt-supersede"
+leaf fn 26 "\x02:params"
+leaf fn 27 "\x02:result"
+leaf fn 28 "vs.analyzer/eo-result-data"
 inline vs.analyzer/eo-cells-set
 inline vs.analyzer/eo-latent-set
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
