@@ -742,9 +742,13 @@ stays red until unit 1's record channel exists.
 - The section's new maps use `vs.core/rt-passoc` and a `(keyword "alloc")`, the member-code trap's cure, as U3's change did.
 - A core callee (println, slurp as a core fn) gets no caps from its summary until unit 1's corpus table exists; the direct
   host-named leaf does. The deftype `-equiv` / `-hash` charge and the comparator charge (sorted-map-by) are NOT written.
-- Not tested: nothing here has run in the compile. The test is the probe pair over unit 3's records (the coordinator's 12:08 AM
-  ET ruling), which waits on unit 3's records commit. The u4_labels xfail rows `slurp-and-thread-sleep-are-reach`,
-  `a-string-constant-is-not-a-reach` and `a-protocol-method-and-a-frame-op-carry-their-labels` stay in xfail until it runs.
+- Tested so far, 2026-12-13 (probe pair byform.wasm 11577c2b3b9f, linked 3:51 AM ET from bd607737c + records acf7cebad, under bigjob.lock):
+  the analyzer.vs with these edits HARVESTED with 0 E rows and RECORDS-CHECK stale 0; the pair starts as a session builder (fresh 2831,
+  stale 0) and compiled u4_labels' and unit 3's test forms with E=0 (session-start exec: it compiles, it does not run). NOT MEASURED:
+  any answer. The rows (u4_labels' three xfail deftests, a-comparator-is-a-reach) and unit 3's three files' counts have not run, because
+  a form can run only in the exec-load session (procedure.md section 1 step 2), which needs the :redef dev image: on the :direct pair the loader answers
+  E rows for core names (vs.core/rt-var-of, prog-h-ns-load!) at the first ns form. A private redef link is the decommissioned per-change relink.
+  The xfail rows stay in xfail; nothing is claimed beyond compile.
 ### 3.1 The eval-store unit (assigned by the coordinator, 2026-12-12 8:07 AM ET)
 
 The coordinator's words (`ts/mailbox` out/u4.md): "The eval-store defect is yours, as a unit: in eval, (var ns/f) of
