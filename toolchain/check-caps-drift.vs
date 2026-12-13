@@ -3,11 +3,19 @@
    the tree has a proven set on file, and proven ⊆ inferred holds on every leg of every target.
 
      check-caps-drift <tree-root>
-         TREE MODE. (1) Every .wasm under the tree (records/, .git/, node_modules/ not descended; dirs
-         carrying an EXPECT-RED marker — the negative fixtures — skipped) has a proven set on file: it is
-         a key of <tree-root>/build/proof.edn (the tree's Layer-2 census, build-proof --tree) or the module
-         of a leg in a caps root's caps.proof.edn. (2) Every CAPS ROOT (a dir carrying caps.modules.edn)
-         passes the drift check below.
+         TREE MODE. (1) Every .wasm under the tree (.git/, node_modules/ not descended; dirs carrying an
+         EXPECT-RED marker — the negative fixtures — skipped) has a proven set on file: it is a key of
+         <tree-root>/build/proof.edn (the tree's Layer-2 census, build-proof --tree) or the module of a leg
+         in a caps root's caps.proof.edn. The tree's own records/ (the compiled corpus, ~21,000 modules) are
+         not census rows: they are proven in RECORDS MODE below. (2) Every CAPS ROOT (a dir carrying
+         caps.modules.edn) passes the drift check below.
+     check-caps-drift --records <tree-root>
+         RECORDS MODE (docs/release-model-PLAN.md §11.2 G1, §11.3): the record proof over <tree-root>/records
+         against the caps bundle <tree-root>/release/caps/*.caps.edn — every record's module imports through
+         build-proof's classify-import (an unknown import is red), its host-bound names through the host-name
+         table (an unknown one is red), and its reach over the callee closure within its library's caps
+         (vs.toolchain.release/records-findings). Every finding is listed. TREE MODE runs it when
+         <tree-root>/records exists.
      check-caps-drift --root <dir>
          ONE caps root, EXPECT-RED or not (how a negative fixture is run).
 
@@ -26,6 +34,7 @@
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
+            [vs.toolchain.release :as rel]
             [vs.toolchain.sha256 :as sha]))
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))
@@ -56,19 +65,24 @@
                                 (recur (+ k 24 nl) (if (or (= nm ".") (= nm "..")) acc (conj acc nm)) (u64-at r k)))))))]
           (if (or (< n 16384) (nil? c)) acc (recur c acc)))))))
 
-(def ^:private skip-dirs #{"records" ".git" "node_modules"})
+(def ^:private skip-dirs #{".git" "node_modules"})
 
 (defn- walk
-  "{:wasm [rel …] :caps-roots [rel …] :red-roots [rel …]} under root; EXPECT-RED dirs are not descended
-   (listed in :red-roots)"
+  "{:wasm [rel …] :caps-roots [rel …] :red-roots [rel …] :records [rel …]} under root; EXPECT-RED dirs are not descended
+   (listed in :red-roots); a records/ dir — the tree's own, or any dir's with a release/ beside it — is not walked here:
+   RECORDS MODE proves it (:records lists the dirs that hold one, \"\" the tree itself)"
   [root rel acc]
   (let [dir (if (= rel "") root (str root "/" rel))
         names (or (list-dir dir) [])]
-    (if (and (not= rel "") (some (fn [n] (= n "EXPECT-RED")) names))
+    (cond
+      (and (not= rel "") (some (fn [n] (= n "EXPECT-RED")) names))
       (update acc :red-roots conj rel)
-      (let [acc (if (some (fn [n] (= n "caps.modules.edn")) names) (update acc :caps-roots conj rel) acc)]
+      :else
+      (let [acc (if (some (fn [n] (= n "caps.modules.edn")) names) (update acc :caps-roots conj rel) acc)
+            records? (and (some (fn [n] (= n "records")) names) (or (= rel "") (some (fn [n] (= n "release")) names)))
+            acc (if records? (update acc :records conj rel) acc)]
         (reduce (fn [acc nm]
-                  (if (contains? skip-dirs nm)
+                  (if (or (contains? skip-dirs nm) (and records? (= nm "records")))
                     acc
                     (let [r (if (= rel "") nm (str rel "/" nm))
                           t (stat-type (str root "/" r))]
@@ -186,16 +200,50 @@
     (do (println (str "check-caps-drift: GREEN " label)) 0)
     (do (println (str "check-caps-drift: RED " label " (" (count red) " finding(s))")) 1)))
 
+(defn- tree-entries
+  "{rel bytes} of every file under <root>/<rel> (recursively): the records tree, read whole for rel/records-findings"
+  [root rel]
+  (reduce (fn [acc nm]
+            (let [r (str rel "/" nm) t (stat-type (str root "/" r))]
+              (cond (= t 3) (merge acc (tree-entries root r))
+                    (= t 4) (assoc acc r (or (read-bytes (str root "/" r)) (throw (ex-info (str "cannot read " root "/" r) {}))))
+                    :else acc)))
+          {} (or (list-dir (str root "/" rel)) [])))
+
+(defn- read-bundle
+  "{lib caps-map} from <tree>/release/caps/*.caps.edn (each file one library's map), {} when there is none"
+  [tree]
+  (let [dir (str tree "/release/caps")]
+    (into {} (keep (fn [nm] (when (str/ends-with? nm ".caps.edn")
+                              (let [m (read-edn (str dir "/" nm))] [(:library m) m])))
+                   (or (list-dir dir) [])))))
+
+(defn records-mode
+  "RECORDS MODE over <tree>/records -> {:red [line …] :checked n :libraries n}: the record proof (rel/records-findings)
+   against the tree's caps bundle; a tree with records and no bundle is red (nothing to prove them against). `label`
+   names the records dir in a line (records, or <dir>/records)"
+  [tree label]
+  (let [bundle (read-bundle tree)]
+    (if (empty? bundle)
+      {:red [(str "RED " label ": " tree "/records has records and " tree "/release/caps has no *.caps.edn bundle to prove them against")]
+       :checked 0 :libraries 0}
+      (let [f (try (let [b (rel/check-bundle! bundle)] (rel/records-findings b (tree-entries tree "records")))
+                   (catch Exception e {:checked 0 :red [(ex-message e)]}))]
+        {:red (mapv (fn [l] (str "RED " label ": " l)) (:red f)) :checked (:checked f) :libraries (count bundle)}))))
+
 (defn- tree-mode [tree]
-  (let [{:keys [wasm caps-roots red-roots]} (walk tree "" {:wasm [] :caps-roots [] :red-roots []})
+  (let [{:keys [wasm caps-roots red-roots records]} (walk tree "" {:wasm [] :caps-roots [] :red-roots [] :records []})
         census (or (read-edn (str tree "/build/proof.edn")) {})
         checks (mapv (fn [r] (check-root tree r)) caps-roots)
         on-file (reduce into (set (keys census)) (map :on-file checks))
         missing (vec (sort (filter (fn [w] (not (contains? on-file w))) wasm)))
+        rrs (mapv (fn [r] (records-mode (if (= r "") tree (str tree "/" r)) (if (= r "") "records" (str r "/records")))) records)
         red (vec (concat (mapcat :red checks)
-                         (map (fn [w] (str "RED " w ": wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)")) missing)))]
+                         (map (fn [w] (str "RED " w ": wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)")) missing)
+                         (mapcat :red rrs)))]
     (report (str tree ": " (count wasm) " wasm artifacts" (if (empty? red) ", all with a proven set on file" "") " · "
                  (count caps-roots) " caps roots, " (reduce + 0 (map :legs checks)) " legs (" (reduce + 0 (map :manifest-only checks)) " manifest-only)" (if (empty? red) ", drift holds" "") " · "
+                 (if (seq records) (str (reduce + 0 (map :checked rrs)) " records proven in " (count records) " records tree(s)") "no records/") " · "
                  (count red-roots) " EXPECT-RED fixture dirs skipped")
             red 0)))
 
@@ -204,8 +252,11 @@
     (and (= (count a) 2) (= (get a 0) "--root"))
     (let [r (check-root (abs-path (get a 1)) "")]
       (report (str (get a 1) ": " (:legs r) " legs (" (:manifest-only r) " manifest-only)" (if (empty? (:red r)) ", drift holds, every proven set on file" "")) (:red r) (:legs r)))
+    (and (= (count a) 2) (= (get a 0) "--records"))
+    (let [r (records-mode (abs-path (get a 1)) "records")]
+      (report (str (get a 1) ": " (:checked r) " records proven against " (:libraries r) " libraries") (:red r) 0))
     (= (count a) 1) (tree-mode (abs-path (get a 0)))
-    :else (do (println "usage: check-caps-drift <tree-root> · check-caps-drift --root <caps-root>") 2)))
+    :else (do (println "usage: check-caps-drift <tree-root> · check-caps-drift --root <caps-root> · check-caps-drift --records <tree-root>") 2)))
 
 (System/exit
  (try (run (vec *command-line-args*))

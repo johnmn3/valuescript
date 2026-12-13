@@ -247,24 +247,21 @@
     "vs.core/resolve" "vs.core/ns-resolve" "vs.core/requiring-resolve" "vs.core/find-var" "vs.core/intern"
     "vs.core/eval" "vs.core/load-string" "vs.core/alter-var-root"})
 
-(def leaf-modules #{"l" "u" "r" "h" "k" "env"})
-
 (defn- module-caps
-  "caps a record module's import section proves: imports of the record ABI's own modules (l u r h k env) prove nothing;
-   any other import goes through build-proof's classify-import (a wasi or vs.host import is proven, an unknown refused)"
+  "caps a record module's import section proves, every import through build-proof's classify-import: the record ABI's
+   own modules (l u r h k env, build-proof's link-modules) prove nothing; a wasi or vs.host import is proven; an unknown
+   one is refused"
   [rec-name file bs]
   (let [m (wasm/parse-imports bs)]
     (reduce (fn [acc imp]
               (let [s (:bytes m)
                     module (subs s (first (:module imp)) (second (:module imp)))
                     name (subs s (first (:name imp)) (second (:name imp)))]
-                (if (contains? leaf-modules module)
-                  acc
-                  (let [c (proof/classify-import module name (:kind imp))]
-                    (when (= :unknown (:class c))
-                      (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " (" file ") imports " module "/" name
-                                                      ", which no capability table names") {:record rec-name :import (str module "/" name)}))
-                    (into acc (:caps c))))))
+                (let [c (proof/classify-import module name (:kind imp))]
+                  (when (= :unknown (:class c))
+                    (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " (" file ") imports " module "/" name
+                                                    ", which no capability table names") {:record rec-name :import (str module "/" name)}))
+                  (into acc (:caps c)))))
             #{} (:imports m))))
 
 (defn direct-caps
@@ -379,27 +376,59 @@
           (let [n (peek todo) up (remove seen (get rdeps n))]
             (recur (into (pop todo) up) (into seen up)))))))
 
+(defn- record-findings
+  "[[message data] …] of record n judged against its library's caps in bundle, given rs (reach's answer over the image):
+   the first is what verdict refuses with. Empty when the record's reach is within its library's caps."
+  [bundle rs n]
+  (let [lib (library-of bundle (record-ns n))
+        m (get bundle lib)
+        r (get rs n)]
+    (cond
+      (nil? lib)
+      [[(str "CAP REFUSED: record " n ": its namespace " (record-ns n) " is owned by no library in the caps set") {:record n}]]
+      :else
+      (vec (concat
+            (when (and (:dynamic? r) (not (:dynamic m)))
+              [[(str "CAP REFUSED: record " n " (library " lib ") names " (:dynamic-name r)
+                     ", a dynamic Var reach, and " lib " is not :dynamic")
+                {:record n :library lib}]])
+            (keep (fn [c]
+                    (when-not (contains? (:caps m) c)
+                      [(str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
+                            (str/join " -> " (get-in r [:path c])))
+                       {:record n :library lib :capability c :path (get-in r [:path c])}]))
+                  (sort (:caps r))))))))
+
 (defn verdict
   "check every record in `names` against its library's caps in bundle; returns {:ok true :checked n :reach {rec caps}}
    or throws :release/cap-refused naming the record, the library, the capability and the call path"
   ([bundle recs names] (verdict bundle recs names (atom {})))
   ([bundle recs names direct]
-  (let [rs (reach recs names direct)]
-    (doseq [n (sort names)]
-      (let [lib (library-of bundle (record-ns n))
-            m (get bundle lib)
-            r (get rs n)]
-        (when (nil? lib)
-          (fail :release/cap-refused (str "CAP REFUSED: record " n ": its namespace " (record-ns n) " is owned by no library in the caps set") {:record n}))
-        (when (and (:dynamic? r) (not (:dynamic m)))
-          (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") names " (:dynamic-name r)
-                                          ", a dynamic Var reach, and " lib " is not :dynamic") {:record n :library lib}))
-        (doseq [c (sort (:caps r))]
-          (when-not (contains? (:caps m) c)
-            (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
-                                            (str/join " -> " (get-in r [:path c])))
-                  {:record n :library lib :capability c :path (get-in r [:path c])})))))
-    {:ok true :checked (count names) :reach (into {} (map (fn [n] [n (into #{} (:caps (get rs n)))]) names))})))
+   (let [rs (reach recs names direct)]
+     (doseq [n (sort names)]
+       (when-let [[msg data] (first (record-findings bundle rs n))]
+         (fail :release/cap-refused msg data)))
+     {:ok true :checked (count names) :reach (into {} (map (fn [n] [n (into #{} (:caps (get rs n)))]) names))})))
+
+(defn records-findings
+  "THE RECORD PROOF over a tree's records (the tree gates' records mode; `release check --caps`): `ents` is the
+   {entry bytes} map of <tree>/records/** (entries named records/<ns>/<def>/<file>), `bundle` the caps set. Every
+   finding, not the first only: {:checked n :red [line …]}. A record whose own reading is refused (an import no
+   capability table names, a host-bound name the host-name table does not map) is a finding and is left out of the
+   reach; every other record is judged by `verdict`'s rules (library owns its namespace, :dynamic, reach ⊆ caps),
+   its reach taken over the records that read."
+  [bundle ents]
+  (let [recs (image-records ents)
+        direct (atom {})
+        refused (atom [])
+        ok (into {} (keep (fn [[n r]]
+                            (try (swap! direct assoc n (direct-caps n r)) [n r]
+                                 (catch Exception e (swap! refused conj (ex-message e)) nil)))
+                          recs))
+        rs (reach ok (keys ok) direct)]
+    {:checked (count recs)
+     :red (vec (concat (sort @refused)
+                       (mapcat (fn [n] (map first (record-findings bundle rs n))) (sort (keys ok)))))}))
 
 ;; ── deltas, the chain, overlay and refreeze ──────────────────────────────────────────────────────────────────────────
 
