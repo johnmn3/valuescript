@@ -8,3 +8,7 @@ print-method	(do (deftype Zq [a]) (defmethod print-method Zq [v w] (.write w "ZQ
 declare-def	(do (declare zz) (def zz 3) zz)	3
 java-static	Integer/MAX_VALUE	2147483647
 binary	(binary? (binary [1 2]))	true
+# a syntax-quoted (defmethod print-method ~t …) built in another namespace: print-method is clojure.core's (analyzer.vs
+# sq-core? must count the core values). FAILS until a core carries that fix: MEASURED 2026-12-13, eve.dataset's
+# (edt/deftype Dataset …) stopped Unable to resolve symbol: eve.deftype-proto.sio/print-method
+sq-print-method	(do (ns sqpm.a) (defn pm-form [t] `(defmethod print-method ~t [v# w#] (.write w# "PM"))) (ns sqpm.b) (deftype Zr [a]) (eval (sqpm.a/pm-form (quote Zr))) (pr-str (Zr. 1)))	PM
