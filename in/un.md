@@ -897,3 +897,12 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   That install predates main's records release (bin/vs said so), so I re-run after hydrate on a private cache; not a defect report yet.
 - **Next:** L1's one probe pair (`bin/vs build --link`, background, 2 h limit, log), then the ledger's "what the pair must show" list.
 - **Blocked:** no. **Needs from C:** nothing yet.
+
+## 8:49 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 · ts/unit-n-n4 @ 29cf959c75 (both pushed, unchanged)
+- **Moved:** hydrate on the private cache: none -> 0.9.5.65, 44,648 records re-verified, rc 0 (8:23–8:37 PM ET, verify 765 s).
+  `bin/vs build --plan` on b9472235d0: `VS-BUILD stale set: 112 records in 7 files` (analyzer 7, core 26, jit_wasm 38, macros 3,
+  backend 17; boot 3, program_runtime 18), rc 0 — exactly the ledger's frozen list, the main merge added none. L1's change list is frozen at b9472235d0.
+  First `bin/vs -e '(+ 1 2)'` after hydrate: 0.45 s while the fast evaluator built in the background, then 0.16 s and 0.22 s (box load ~10). Re-measured after the build. Not L1's gate yet; FYI.
+- **Running:** L1's one probe pair: `flock … bin/vs build --link /var/tmp/ts-numbers/un/work/p1` (2 h limit), log /var/tmp/ts-numbers/un/logs/link-L1.log, from 8:49 PM ET.
+- **Next:** on its own lines (harvest rc, `stale 0 · doubled 0`): the un tests (both modes), pscr_agg_test, mode_keys.vs, the num_rows board.
+- **Blocked:** no. **Needs from C:** nothing yet.
