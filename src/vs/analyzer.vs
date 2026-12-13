@@ -19152,9 +19152,9 @@
       (if (< k n)
         (if (= (eo-bare-sym-name (form-nth x k)) P) (if (< at 0) (recur (+ k 1) (- k 1)) -2) (recur (+ k 1) at))
         at))))
+(declare eo-oc-check)
 (defn eo-oc-others [x at P K ns depth]   ;; the call's other arguments checked, as values
   (loop [k 1] (if (< k (form-count x)) (do (if (= k (+ at 1)) nil (eo-oc-check (form-nth x k) P false K ns depth)) (recur (+ k 1))) nil)))
-(declare eo-oc-check)
 (defn eo-oc-kids [x from to P stmt K ns depth]   ;; x's forms [from, to) checked
   (loop [i from] (if (< i to) (do (eo-oc-check (form-nth x i) P stmt K ns depth) (recur (+ i 1))) nil)))
 (defn eo-oc-body [x from P stmt K ns depth]   ;; a body: every form but the last a statement, the last as stmt
