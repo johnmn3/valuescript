@@ -1,0 +1,11 @@
+vs-record 1
+name eve.net.sha256/__form5
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
+module meta meta.wasm sha256:f32899343cf7e21eeeb6d795b838a651bd81cc80cbbec6a8539421e862cf41dd 507 kind=0
+leaf meta 0 "eve.net.sha256/add"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

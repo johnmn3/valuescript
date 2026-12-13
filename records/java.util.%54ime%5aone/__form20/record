@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.TimeZone/__form20
+source src/java/util/TimeZone.vs
+span sha256:386149f63cb6ddbe034c82a2db31b63bf80825d202084c208bf3cec544c18276 263
+module meta meta.wasm sha256:a1b4c0c1bd75529bc98ec5e10ba779334ea4f2e6293f98e0924b65d8d3b6bb12 488 kind=0
+leaf meta 0 "java.util.TimeZone/-offset-id"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

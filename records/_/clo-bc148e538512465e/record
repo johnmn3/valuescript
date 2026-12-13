@@ -1,0 +1,31 @@
+vs-record 1
+name clo-bc148e538512465e
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
+module clo-bc148e538512465e clo-bc148e538512465e.wasm sha256:7725f3ba60cb0e393ed0eef147782dcfb0aed7035fa5eff19dd54412443c427c 1731 kind=1 cid=clo-bc148e538512465e capc=3 argc=1 arity=68
+leaf clo-bc148e538512465e 0 "assoc"
+leaf clo-bc148e538512465e 1 "lookup-value"
+leaf clo-bc148e538512465e 2 "deref"
+leaf clo-bc148e538512465e 3 "seq?"
+leaf clo-bc148e538512465e 4 "seq-to-map-for-destructuring"
+leaf clo-bc148e538512465e 5 "\x02:futs"
+leaf clo-bc148e538512465e 6 "vs.core/rt-get-door"
+leaf clo-bc148e538512465e 7 "vs.core/prog--get--2"
+leaf clo-bc148e538512465e 8 "\x02:more"
+leaf clo-bc148e538512465e 9 "vs.core/char-count"
+leaf clo-bc148e538512465e 10 "vs.core/num-le"
+leaf clo-bc148e538512465e 11 "some?"
+leaf clo-bc148e538512465e 12 "seq"
+leaf clo-bc148e538512465e 13 "first"
+leaf clo-bc148e538512465e 14 "nth"
+leaf clo-bc148e538512465e 15 "identity"
+leaf clo-bc148e538512465e 16 "clo-215e8af0151b1931"
+leaf clo-bc148e538512465e 17 "eve.thread.fold/with-call-bindings"
+leaf clo-bc148e538512465e 18 "conj"
+leaf clo-bc148e538512465e 19 "rest"
+leaf clo-bc148e538512465e 20 "vs.core/rt-kvmap-own"
+leaf clo-bc148e538512465e 21 "vs.core/rt-reset-door"
+leaf clo-bc148e538512465e 22 "vs.core/prog--reset!--2"
+leaf clo-bc148e538512465e 23 "swap!"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

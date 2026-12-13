@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.sha512/__form9
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:716434914d310ca9c24c12016596de5cbea261baff05f3d4ba0eaf3484710fa5 612
+module meta meta.wasm sha256:97933c19cc39ac0fa82427baca41be81ce9f5a143ad26126feee97407d9140e9 482 kind=0
+leaf meta 0 "eve.net.sha512/compress"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

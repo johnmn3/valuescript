@@ -2,7 +2,6 @@ vs-record 1
 name java.lang.Class/interface?
 source src/java/lang/Class.vs
 span sha256:0f494df69aacca0771aafa874a7acc0f851f2d2ed6117c5686a45c7db5f40dad 154
-order 1000000
 module fn fn.wasm sha256:5b631e4099af7cce9af36c763b2bb8b8800208d423ebc3664fee71d029c8ba6d 1257 kind=1 arity=65
 leaf fn 0 "java.lang.Class/interface-names"
 leaf fn 1 "lookup-value"
@@ -17,4 +16,4 @@ leaf fn 9 "merge"
 leaf fn 10 "\x02:interface"
 leaf fn 11 "true?"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

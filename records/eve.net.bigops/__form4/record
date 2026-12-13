@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.bigops/__form4
+source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
+span sha256:38ed30f55159e6ba751f446460d2288cca8b0748779f0fb551f0db65b0a34253 159
+module meta meta.wasm sha256:cb9b9d9af79998e27245790a00b1724a43f80d1ae6e058c13c6aa49e7c12c38a 486 kind=0
+leaf meta 0 "eve.net.bigops/modpow-bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

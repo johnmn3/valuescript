@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/sync-sio!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:cd3644edcb78721957157c9f1a9145fbafc1ab3e766e9607d896f44630c1d73b 571
-module meta meta.wasm sha256:5ee1a543bacef58c657b740c11d9a6eb4db78d5031c6284c3199a28fde4b6c6c 1240 kind=0
-module fn fn.wasm sha256:c288af51d45f282af8e6f185d59128ab21d60797e06a79b5228b189e1d36c431 764 kind=1 arity=65
+module meta meta.wasm sha256:c0df2a92e69fd64aee489ab4c273fe148a20667cda91b8304c9907a01a78d11d 1254 kind=0
+module fn fn.wasm sha256:2ebb51631c4414c83880342522a04f21a73d6a1cfe889dc0593ef3fc146e0592 853 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/sync-sio!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,17 +16,19 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Force every file-backed region a domain's slab I/O holds to durable\x0a   storage: the host slab's :sync-domain-sio! when it registers one (the\x0a   Node module slabs), else the slab ctx's slab, bitmap and descriptor\x0a   regions (sync-jvm-slab-regions!) \xe2\x80\x94 the same unconditional fallback\x0a   refresh! takes: every non-CLJS host's ctx is that ctx, and a region\x0a   that cannot force answers nil (eve.mem/sync-region!), so a heap\x0a   domain is a no-op."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/host-slab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:sync-domain-sio!"
-leaf fn 4 "get"
-leaf fn 5 "eve.deftype-proto.alloc/sio-root"
-leaf fn 6 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "eve.deftype-proto.alloc/sio-root"
+leaf fn 7 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
 inline eve.deftype-proto.alloc/host-op
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

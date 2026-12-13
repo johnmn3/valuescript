@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Long/__form31
+source src/java/lang/Long.vs
+span sha256:45bf5165f2e67868e8525effdd38f7d04eed788fcb9e9cf045626ae72019ffc9 37
+module meta meta.wasm sha256:43fbdadf30a8267d03a6c20d9eae138a987f5c29d31a54fc587e14d6df4ce9ee 477 kind=0
+leaf meta 0 "java.lang.Long/abs"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

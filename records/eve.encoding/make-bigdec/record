@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/make-bigdec
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:ee57723d0ccfae682b7c8e183e721cf3c4f7a4181254f6c7c71fe3d70519006c 122
-module meta meta.wasm sha256:a01e0c24e11b0f580292887826ec9146145956b304b2a1c8baf61c97932af03b 837 kind=0
+module meta meta.wasm sha256:a73266ae9a14edb6390dcd80ee2cac5ce1162023c3811a2ce7ebd15a019cb59a 846 kind=0
 module fn fn.wasm sha256:0246ae1196cd6d95a36f82766b80c619fb8c16d5b99666e03835aa5042c8963a 1230 kind=1 arity=66
 leaf meta 0 "eve.encoding/make-bigdec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,10 +17,11 @@ leaf meta 9 "The decimal unscaled x 10^-scale."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01unscaled"
 leaf meta 12 "\x01scale"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bigdec"
 leaf fn 1 "vs.core/num-bigint"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -30,4 +31,4 @@ leaf fn 5 "vs.core/num-div"
 leaf fn 6 "vs.core/num-lt"
 inline eve.encoding/pow10
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

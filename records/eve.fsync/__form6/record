@@ -1,0 +1,10 @@
+vs-record 1
+name eve.fsync/__form6
+source vendor/eve/src/eve/fsync.cljc
+span sha256:6acd164690c0ebc43647a378a5a818bffaae92f82ddd734dc89e89599d6d5a12 53
+module meta meta.wasm sha256:83824a2131c6f2adf9f10d88b123d2967991a787a9edc9654715de4a1bf73f3e 482 kind=0
+leaf meta 0 "eve.fsync/file-syscalls"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

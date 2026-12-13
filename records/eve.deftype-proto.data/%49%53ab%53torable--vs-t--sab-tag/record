@@ -7,17 +7,17 @@ module value value.wasm sha256:331081392a873b171c4061a23cdaaf1dfe48e18eae3e208dc
 module meta meta.wasm sha256:cc701d5937db3414d8df10fd42cfb9099d2a19d52d8581f0258a5014c18a3308 515 kind=0
 module meta.1 meta.1.wasm sha256:d4bd646600ea6ca2dd90ed9ffa83823b39289ac7ca0aed740c5386a7ed1d141a 612 kind=0
 module meta.2 meta.2.wasm sha256:fb320b241ed56babc72ff823c5355cbf1dcf9dbb48e9f3db6aa3f3009d4de35b 574 kind=0
-module meta.3 meta.3.wasm sha256:4ee61dc11664b7605c64cb9c5239a3ca8970bb39f78aed9aa3c0933298798000 740 kind=0
+module meta.3 meta.3.wasm sha256:4f08620f08394699f805dd7f4a581a8272ad2f5a7b3ddcade329f9e8d80d4cad 757 kind=0
 module value.1 value.1.wasm sha256:77a8714c59f41b3bea156e5520b3098f9bc0ee312048aa7ba6c5bba1d423e500 514 kind=2 fname=eve.deftype-proto.data%2f%49%53ab%53torable--vs-t--sab-encode
 module meta.4 meta.4.wasm sha256:bf33dab0766607d2f6af4f76a17320b5d7c11cb130fad08e41c32633a4d66ed5 518 kind=0
 module meta.5 meta.5.wasm sha256:a06bf98178423a32600a9f15acbc935759af7a1245b7194c64c6bff839458008 615 kind=0
 module meta.6 meta.6.wasm sha256:ba7479cb9029d28ce1593af39c9aba128732cf5e73c94f3c119f9c162ca4d289 580 kind=0
-module meta.7 meta.7.wasm sha256:789cd4f2a3b969481b2492b9858aac1824f00ffdf0a9dbdd678175fd6405a4c0 765 kind=0
+module meta.7 meta.7.wasm sha256:52e6fed5d8ce9b0d46641d88f5a1c749ef9c93e69ffd48605024695be33cb6c7 779 kind=0
 module value.2 value.2.wasm sha256:b887efec60fae3b4b787e3615d49e0eab34dc2511af39de7e27b7f2afc69cdf5 515 kind=2 fname=eve.deftype-proto.data%2f%49%53ab%53torable--vs-t--sab-dispose
 module meta.8 meta.8.wasm sha256:ef88825328fc6e5026558f0eaf775d1561539a7f283f870537ff28caa0d58d18 519 kind=0
 module meta.9 meta.9.wasm sha256:03de73846361874a1c890f2141f43cdb5908196816b43aeedfe7fcb26b001724 616 kind=0
 module meta.10 meta.10.wasm sha256:a6957b0bf67ffe26ed097477d8bb655062f6c79e4688876c63a3b74382cc1677 582 kind=0
-module meta.11 meta.11.wasm sha256:6c2a9682840dd3037b57bfde5026a7c6c755e88a13833bad11f9e93396f1a430 767 kind=0
+module meta.11 meta.11.wasm sha256:b4369f7d8f481df4d551ca320dc487d4b14f4762b3ccf65118bd93fc850b861a 781 kind=0
 leaf value 0 "eve.deftype-proto.data/ISabStorable--vs-t--sab-tag"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -43,9 +43,10 @@ leaf meta.3 6 "\x01-sab-tag"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.deftype-proto.data/ISabStorable--vs-t--sab-encode"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -72,9 +73,10 @@ leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
 leaf meta.7 10 "\x01a1__"
-leaf meta.7 11 "list"
-leaf meta.7 12 "merge"
-leaf meta.7 13 "vs.core/prog-h-def-meta!"
+leaf meta.7 11 "vs.core/rt-vec-lit"
+leaf meta.7 12 "list"
+leaf meta.7 13 "merge"
+leaf meta.7 14 "vs.core/prog-h-def-meta!"
 leaf value.2 0 "eve.deftype-proto.data/ISabStorable--vs-t--sab-dispose"
 leaf value.2 1 "object-array"
 leaf value.2 2 "vs.core/rt-def-set!"
@@ -101,8 +103,9 @@ leaf meta.11 7 "vs.core/rt-kvmap-own"
 leaf meta.11 8 "\x02:arglists"
 leaf meta.11 9 "\x01this"
 leaf meta.11 10 "\x01a1__"
-leaf meta.11 11 "list"
-leaf meta.11 12 "merge"
-leaf meta.11 13 "vs.core/prog-h-def-meta!"
+leaf meta.11 11 "vs.core/rt-vec-lit"
+leaf meta.11 12 "list"
+leaf meta.11 13 "merge"
+leaf meta.11 14 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

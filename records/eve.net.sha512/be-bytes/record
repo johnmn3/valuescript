@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.sha512/be-bytes
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:117344393b719bc04edb68f4e5698b3393d9d537f12f2db9565be680a66a8942 148
-module meta meta.wasm sha256:993f8581122563f30501153652bb6a26987a692990bd7e0627b517fbbbec7157 805 kind=0
+module meta meta.wasm sha256:7cbf7857eabbdd477df7b79f972e0bafd770a15dd878ac0c481468e72d4f7b68 818 kind=0
 module fn fn.wasm sha256:333204498c94a270afaa090c39755aa5a3aa11b866b56b46d5dd8ed0fa25cfac 790 kind=1 arity=65
 leaf meta 0 "eve.net.sha512/be-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,15 +15,16 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
 leaf meta 10 "\x01l"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "clo-f449eb1797833c11"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-mod"
 leaf fn 4 "into"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

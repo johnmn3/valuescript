@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/cas-ptr!
 source vendor/eve/src/eve/digest.cljc
 span sha256:1db56b2fc3db4c6ce50bcca98c00a35642e093715a85341be242a52c0313aa7f 121
-module meta meta.wasm sha256:80fd0c1d62b7937fb13919c715fef4de93146aa27f916944dbb5300f008df6b7 820 kind=0
-module fn fn.wasm sha256:6577cabed83e42226cc457d584d9c7e9df322f49416ab6a6eb59321ad6899a89 1187 kind=1 arity=67
+module meta meta.wasm sha256:081b3d8d4a29b52f2557472881f4add2ab77d2ece04624f30276cf11cc018b6e 829 kind=0
+module fn fn.wasm sha256:affd02c289f315a0980a457cbde61afd88b4a2068cad764a400a5f6bccd4cf49 1981 kind=1 arity=67
 leaf meta 0 "eve.digest/cas-ptr!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,18 +16,20 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01row"
 leaf meta 10 "\x01expected"
 leaf meta 11 "\x01desired"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "nth"
-leaf fn 1 "number?"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "mmap/cas-i32!"
-leaf fn 5 "eve.mem/-cas-i32!"
-leaf fn 6 "vs.core/num-uint"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/cas-i32!"
+leaf fn 6 "eve.mem/-cas-i32!"
+leaf fn 7 "vs.core/num-uint"
 inline eve.slab-io/region-cas-i32!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

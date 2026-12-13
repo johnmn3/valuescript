@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/elem-value
 source vendor/eve/src/eve/array.cljc
 span sha256:ce9ca6588b8f2362e5a8f83cc8dfee60a12390baba9606c935b96c40489cb895 299
-module meta meta.wasm sha256:02ff6e51456dff82fa5a10e19cde93bcc1e642122026fa162d0d3db6dc875765 962 kind=0
+module meta meta.wasm sha256:55a09c5b80a83eb67ea08b3907fa37bbd801e8d14ab875f966959c21deec5d39 972 kind=0
 module fn fn.wasm sha256:a329010d45fae1ab6cd1a7931047100ac3edd4b3700ca8f3a997fb687132e2d0 3016 kind=1 arity=66
 leaf meta 0 "eve.array/elem-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "An integer element's value from its bits: x is the masked byte / u1
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01subtype"
 leaf meta 12 "\x01x"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-int"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -30,4 +31,4 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "vs.core/num-neg?"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

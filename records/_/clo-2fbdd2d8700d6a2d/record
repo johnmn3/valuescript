@@ -1,0 +1,12 @@
+vs-record 1
+name clo-2fbdd2d8700d6a2d
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-2fbdd2d8700d6a2d clo-2fbdd2d8700d6a2d.wasm sha256:923f93d34a4d4b3e50326e8309a5245e2da8bb690bf7ce42f98d9a07607a9d4a 584 kind=1 cid=clo-2fbdd2d8700d6a2d capc=0 argc=1 arity=65
+leaf clo-2fbdd2d8700d6a2d 0 "eve.region/sizes"
+leaf clo-2fbdd2d8700d6a2d 1 "lookup-value"
+leaf clo-2fbdd2d8700d6a2d 2 "deref"
+leaf clo-2fbdd2d8700d6a2d 3 "vs.core/rt-get-door"
+leaf clo-2fbdd2d8700d6a2d 4 "vs.core/prog--get--2"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/cache-block
 source vendor/eve/src/eve/digest.cljc
 span sha256:7f4d17636cb0b9b40e55290ade62c976686bd4f79823cb542f07029ab2deb649 214
-module meta meta.wasm sha256:9ea68d47ab54383447e5809414636250401e8cdf89e127c2d36694134f2ebbe8 860 kind=0
-module fn fn.wasm sha256:fdfdc55674356c11b0605cc8de646d00397a9bc7ce07c8c477e7031fc8012659 15366 kind=1 arity=66
+module meta meta.wasm sha256:96656982e2c789b9087ea17e03cb748f1c78ff19f70c6d42f67f5df9d14aea5a 869 kind=0
+module fn fn.wasm sha256:6b12e0f727de3137b87d56c7d638b1656feae2d67b1304edc06c9658f1e4a868 17892 kind=1 arity=66
 leaf meta 0 "eve.digest/cache-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "The validated cache-block offset of the root header at hdr, or nil.
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01hdr"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/sio-root"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -67,25 +68,26 @@ leaf fn 42 "vs.core/rt-ptc-call1"
 leaf fn 43 "eve.slab-io/domains"
 leaf fn 44 "vs.core/num-add"
 leaf fn 45 "mmap/i32"
-leaf fn 46 "nth"
-leaf fn 47 "eve.deftype-proto.alloc/ctx-desc-of"
-leaf fn 48 "\x02:desc-of"
-leaf fn 49 "eve.deftype-proto.alloc/host-op"
-leaf fn 50 "vs.core/num-bnot"
-leaf fn 51 "mmap/load-i32"
-leaf fn 52 "eve.mem/-load-i32"
-leaf fn 53 "vs.core/num-zero?"
-leaf fn 54 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 55 "=="
-leaf fn 56 "eve.deftype-proto.alloc/allocated?"
-leaf fn 57 "eve.digest/MAGIC"
-leaf fn 58 "eve.digest/F_MAGIC"
-leaf fn 59 "vs.core/rt-lng-bits"
-leaf fn 60 "vs.core/num-mul"
-leaf fn 61 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 62 "eve.digest/F_BACKPTR"
+leaf fn 46 "vs.core/rt-lng-bits"
+leaf fn 47 "vs.core/rt-nth-door"
+leaf fn 48 "vs.core/prog--nth--2"
+leaf fn 49 "eve.deftype-proto.alloc/ctx-desc-of"
+leaf fn 50 "\x02:desc-of"
+leaf fn 51 "eve.deftype-proto.alloc/host-op"
+leaf fn 52 "vs.core/num-bnot"
+leaf fn 53 "mmap/load-i32"
+leaf fn 54 "eve.mem/-load-i32"
+leaf fn 55 "vs.core/num-zero?"
+leaf fn 56 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 57 "=="
+leaf fn 58 "eve.deftype-proto.alloc/allocated?"
+leaf fn 59 "eve.digest/MAGIC"
+leaf fn 60 "eve.digest/F_MAGIC"
+leaf fn 61 "vs.core/num-mul"
+leaf fn 62 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 63 "eve.digest/F_BACKPTR"
 inline eve.deftype-proto.alloc/desc-of
 inline eve.digest/ptr-word
 inline eve.digest/valid-block?
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

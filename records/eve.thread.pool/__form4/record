@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.pool/__form4
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:d54eeffa81958aa4e4bc0147144173ad63ebb0d0d26448a0a3309b0a1b21bdfa 128
+module meta meta.wasm sha256:af1bbf7c5d3e60932cd7b7161c3fd1a4e7db5c4e77c4e80f2faf0abb9c83f2b0 492 kind=0
+leaf meta 0 "eve.thread.pool/await-termination"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

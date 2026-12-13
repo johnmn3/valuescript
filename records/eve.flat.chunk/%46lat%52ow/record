@@ -4,9 +4,9 @@ source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module value value.wasm sha256:bb4cb915fb186b93fe4e40a4d488334d24042483ebe5216b4a2db5f924eef824 492 kind=2
 module meta meta.wasm sha256:84d5b123bd147977a3d10472e3c01928a0b3c2f36c76ca99219fd5eaa77b8a5e 487 kind=0
-module meta.1 meta.1.wasm sha256:d52101bd4a69ceeedbfa05cc6ad9f702416da5e6583583679ccc2b62a173a925 825 kind=0
-module meta.2 meta.2.wasm sha256:6c4f4d103cdbaf25d1b3a359bb956082f9074c8828ad15eab53311c613fa7d75 813 kind=0
-module meta.3 meta.3.wasm sha256:23127f727f66d24f8d62acd851df1f0bf4e7a872deae329a215afae99449d1c4 4300 kind=0
+module meta.1 meta.1.wasm sha256:763e4ad961605f6ae3b47f5caff998d657a60db32c23dbfba864f1ed64fe2735 822 kind=0
+module meta.2 meta.2.wasm sha256:3a13788508fe9d5dc1a057a18ab59cb86769bc788c7b67177aba88acf2739c89 810 kind=0
+module meta.3 meta.3.wasm sha256:856abb42a56ede5ceace673237573bc5a114ace02f1cb9db089426e0ed8f8ed0 4300 kind=0
 leaf value 0 "eve.flat.chunk/FlatRow"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -28,9 +28,10 @@ leaf meta.1 11 "\x01row"
 leaf meta.1 12 "\x01mm"
 leaf meta.1 13 "\x01_h"
 leaf meta.1 14 "\x01_d"
-leaf meta.1 15 "list"
-leaf meta.1 16 "merge"
-leaf meta.1 17 "vs.core/prog-h-def-meta!"
+leaf meta.1 15 "vs.core/rt-vec-lit"
+leaf meta.1 16 "list"
+leaf meta.1 17 "merge"
+leaf meta.1 18 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.flat.chunk/->FlatRow"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -46,9 +47,10 @@ leaf meta.2 11 "\x01row"
 leaf meta.2 12 "\x01mm"
 leaf meta.2 13 "\x01_h"
 leaf meta.2 14 "\x01_d"
-leaf meta.2 15 "list"
-leaf meta.2 16 "merge"
-leaf meta.2 17 "vs.core/prog-h-def-meta!"
+leaf meta.2 15 "vs.core/rt-vec-lit"
+leaf meta.2 16 "list"
+leaf meta.2 17 "merge"
+leaf meta.2 18 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.flat.chunk.FlatRow"
 leaf meta.3 1 "\x02:super"
 leaf meta.3 2 "\x02:interfaces"
@@ -77,13 +79,13 @@ leaf meta.3 24 "clo-700357fba448baf0"
 leaf meta.3 25 "hashCode"
 leaf meta.3 26 "clo-f657c498b4110377"
 leaf meta.3 27 "toString"
-leaf meta.3 28 "clo-e1d5437fad2e2f99"
+leaf meta.3 28 "clo-1e99349c94209077"
 leaf meta.3 29 "hasheq"
 leaf meta.3 30 "clo-e083104e1317d733"
 leaf meta.3 31 "meta"
 leaf meta.3 32 "clo-b4942011a7cab3a9"
 leaf meta.3 33 "withMeta"
-leaf meta.3 34 "clo-2b48ac617e6fc7c5"
+leaf meta.3 34 "clo-1c89855a00193581"
 leaf meta.3 35 "-attach-meta"
 leaf meta.3 36 "-hmeta"
 leaf meta.3 37 "-rep"
@@ -123,7 +125,7 @@ leaf meta.3 70 "clo-d95050169be299b2"
 leaf meta.3 71 "count"
 leaf meta.3 72 "clo-4507b6881ed4f1cd"
 leaf meta.3 73 "cons"
-leaf meta.3 74 "clo-bf424efd2e92d79d"
+leaf meta.3 74 "clo-65675dbc3c1c536f"
 leaf meta.3 75 "empty"
 leaf meta.3 76 "clo-f4e0600457dc527c"
 leaf meta.3 77 "equiv"
@@ -132,7 +134,7 @@ leaf meta.3 79 "clo-bbf54ee98956c5e0"
 leaf meta.3 80 "clo-39168207cbba46f5"
 leaf meta.3 81 "make-arity-fn"
 leaf meta.3 82 "seq"
-leaf meta.3 83 "clo-990cbce9c5e88bf2"
+leaf meta.3 83 "clo-f28790ca47026886"
 leaf meta.3 84 "invoke"
 leaf meta.3 85 "reduce"
 leaf meta.3 86 "clo-9487cf45a8fcb745"
@@ -141,7 +143,7 @@ leaf meta.3 88 "size"
 leaf meta.3 89 "isEmpty"
 leaf meta.3 90 "clo-2de74a81fde9b019"
 leaf meta.3 91 "containsValue"
-leaf meta.3 92 "clo-a2189540343a6258"
+leaf meta.3 92 "clo-e8a30409b99b9c2a"
 leaf meta.3 93 "get"
 leaf meta.3 94 "put"
 leaf meta.3 95 "clo-3c710ef01905c634"
@@ -151,15 +153,14 @@ leaf meta.3 98 "putAll"
 leaf meta.3 99 "clear"
 leaf meta.3 100 "clo-db70b1d198f51c65"
 leaf meta.3 101 "keySet"
-leaf meta.3 102 "clo-f681117f044ee371"
+leaf meta.3 102 "clo-30482e90c526a357"
 leaf meta.3 103 "values"
-leaf meta.3 104 "clo-591ef5fb8b274f62"
+leaf meta.3 104 "clo-6766253abbda197a"
 leaf meta.3 105 "entrySet"
-leaf meta.3 106 "clo-f410dba8e3e22413"
+leaf meta.3 106 "clo-b10ba1ffdfc6d349"
 leaf meta.3 107 "vs.core/rt-kvmap-own"
 leaf meta.3 108 "zipmap"
 leaf meta.3 109 "vs.interop/register-class!"
-inline eve.flat.chunk/->FlatRow
 inline eve.flat.chunk/-assoc-entry
 inline eve.flat.chunk/-dissoc-entry
 inline eve.flat.chunk/-lookup
@@ -169,6 +170,5 @@ inline eve.flat.chunk/MetaVal--vs-new
 inline eve.flat.chunk/entries-hasheq
 inline eve.flat.chunk/map-equiv-of
 inline eve.flat.chunk/map-rep-of
-inline eve.flat.chunk/row-lookup
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

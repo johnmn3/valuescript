@@ -1,0 +1,7 @@
+count
+java.util.AbstractCollection/-fn1
+java.util.Arrays/-writable!
+java.util.Arrays/-write!
+map
+range
+vs.macros/defn-core

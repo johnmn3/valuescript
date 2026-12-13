@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/mailbox-of
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:bbd018bac23fa709065da87dc3a5eef28af98c2f8c0de7f6c8d96135b160c0d4 46
-module meta meta.wasm sha256:9858724ffcdb2b64b85f45facacc9545544cdfb8e941158b4c991a572542501e 789 kind=0
-module fn fn.wasm sha256:cdb20838698f132bf329cb180547bf12126e6eed9ee091cce2b0ef16944c5f4c 501 kind=1 arity=65
+module meta meta.wasm sha256:a66e41ec883478cc4358a2b24eb4c79c56b2c061ef448a156bb489d6e309e972 807 kind=0
+module fn fn.wasm sha256:cfcbcb400cee090588f9b9666745c63bd65c57f9d7766ac1b4a774b1b6601642 592 kind=1 arity=65
 leaf meta 0 "eve.thread-host/mailbox-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,14 +14,16 @@ leaf meta 6 "\x01mailbox-of"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01addr"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread-host/registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "get"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

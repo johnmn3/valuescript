@@ -3,9 +3,10 @@ name eve.mem/-cas-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
 order 1000000
-module fn fn.wasm sha256:54d027ee55d6f38a215f8050be75f096d43dbc27922216071027f4ae55b0d78d 657 kind=1 arity=68
+module fn fn.wasm sha256:fce507098c9c92eec553c132805e4c4ab77d81cf138ba10f54f24e6efa7283f4 675 kind=1 arity=68
 leaf fn 0 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf fn 1 "vs.core/rt-ptc-fn"
-leaf fn 2 "apply"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "apply"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

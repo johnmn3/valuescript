@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Map/__form5
+source src/java/util/Map.vs
+span sha256:67cd8e3279e4d09d7c31bffc5a1275ce9280afc5f19ce3b90780aab0188980ba 194
+module meta meta.wasm sha256:a1c3086fdcd0ef23413a70efc5415a83f5fbbf715508f2a518f4d9bb14424b20 479 kind=0
+leaf meta 0 "java.util.Map/copyOf"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

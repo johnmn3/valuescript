@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Character/__form53
+source src/java/lang/Character.vs
+span sha256:45acc24a6f76f9e5e2bf4f052783bc0cc484ca82f55686df77b321a9ad0d13aa 46
+module meta meta.wasm sha256:1d9c2270c9fc43012b95a37ac051b02dbc19e4c535a7470995f074c6eaba97f1 490 kind=0
+leaf meta 0 "java.lang.Character/isLowerCase"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.jlog/__form32
+source vendor/eve/src/eve/jlog.cljc
+span sha256:0a978c7ef4160216b1d4e6e01eccd732cb6b2f013ce8da2244796c3217bf85be 1993
+module meta meta.wasm sha256:abc3253eee9298e92c41c48d96e23142062c0f383ff020030f336ab1dbbdb619 475 kind=0
+leaf meta 0 "eve.jlog/create!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

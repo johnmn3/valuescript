@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/read-f32
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:662f3c761686a4e54b8eb06077ef191cdf1633e4e1230252605231f831867463 226
-module meta meta.wasm sha256:ce9266c72d794e9bb759cc494557fafbef4f900dc10a29710a2e0bd6d9becb1c 819 kind=0
-module fn fn.wasm sha256:20e337b410b9a815af953e1b31a014f4b3c71ad095b5421f9188a5e6770fc3aa 7542 kind=1 arity=67
+module meta meta.wasm sha256:9969156d70e9e13e13d148bc7eae110e2cb757d5fd4014a0ec19c8cb3bbfbb34 828 kind=0
+module fn fn.wasm sha256:9c6d49bacd4afd9dd9041bb0d89143f62bfb5e2bab48ad8fb0345a22d195e729 7644 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-f32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01sio"
 leaf meta 10 "\x01off"
 leaf meta 11 "\x01o"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -41,17 +42,18 @@ leaf fn 16 "lookup-value"
 leaf fn 17 "deref"
 leaf fn 18 "eve.encoding/CELL_BYTES"
 leaf fn 19 "mmap/reserve!"
-leaf fn 20 "reset!"
-leaf fn 21 "vs.core/rt-scope-open-mark"
-leaf fn 22 "vs.core/num-double"
-leaf fn 23 "aget"
-leaf fn 24 "vs.core/num-bnot"
-leaf fn 25 "mmap/u8!"
-leaf fn 26 "mmap/f32"
-leaf fn 27 "float"
-leaf fn 28 "mmap/i32"
+leaf fn 20 "vs.core/rt-reset-door"
+leaf fn 21 "vs.core/prog--reset!--2"
+leaf fn 22 "vs.core/rt-scope-open-mark"
+leaf fn 23 "vs.core/num-double"
+leaf fn 24 "aget"
+leaf fn 25 "vs.core/num-bnot"
+leaf fn 26 "mmap/u8!"
+leaf fn 27 "mmap/f32"
+leaf fn 28 "float"
+leaf fn 29 "mmap/i32"
 inline eve.flat-io/chunk
 inline eve.flat-io/f32
 inline eve.slab-io/read-bytes
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

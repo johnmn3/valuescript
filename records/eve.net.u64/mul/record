@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.u64/mul
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:cba11a59f063001d70ac2da752f22a59208fda0aa6fd610037740bdd2375955b 158
-module meta meta.wasm sha256:f02074149a209099986c3dc797d6ad6df8c031c560c3523c865dec38ae64fe9b 842 kind=0
+module meta meta.wasm sha256:f0c5853d8873f6ed50cbd6bdf73a269a4a0cffc372c89f39a6b121c915bed995 844 kind=0
 module fn fn.wasm sha256:ee3aaea6c8443cb6823757cf06afee11010ef6df37760eda081fb4cb46073823 1348 kind=1 arity=66
 leaf meta 0 "eve.net.u64/mul"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,12 +17,13 @@ leaf meta 9 "a \xc2\xb7 b mod 2^64"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ah"
 leaf meta 12 "\x01al"
-leaf meta 13 "\x01bh"
-leaf meta 14 "\x01bl"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01bh"
+leaf meta 15 "\x01bl"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.net.u64/TWO16"
 leaf fn 2 "lookup-value"
@@ -35,4 +36,4 @@ leaf fn 8 "second"
 inline eve.net.u64/mul32
 inline eve.net.u64/u32
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

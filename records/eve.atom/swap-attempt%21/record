@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/swap-attempt!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ce711e4705797c5b91bb34af9f89d2f2d65dffa9497509b6eba0f02f4cafa3ed 1148
-module meta meta.wasm sha256:7f186bc3de3d0357c786754c70864f2f2faf1584f7a9fcc321fb431485817f20 1915 kind=0
+module meta meta.wasm sha256:edbada6222a79dc61a1af440124155e30b5af7826e28853fa9c4f8229cebf5ae 1909 kind=0
 module fn fn.wasm sha256:3cbb2ed1c355505825bdf462cb21ad8f458c001bf9b787b3d37822c16c85e98e 727 kind=1 arity=70
 leaf meta 0 "eve.atom/swap-attempt!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -21,13 +21,14 @@ leaf meta 13 "\x01atom-slot-idx"
 leaf meta 14 "\x01f"
 leaf meta 15 "\x01args"
 leaf meta 16 "\x01exclusive?"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x02:private"
+leaf meta 19 "zipmap"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/swap-attempt-vals!"
 leaf fn 1 "lookup-value"
 leaf fn 2 "apply"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

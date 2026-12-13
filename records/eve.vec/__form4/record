@@ -1,0 +1,10 @@
+vs-record 1
+name eve.vec/__form4
+source vendor/eve/src/eve/vec.cljc
+span sha256:8ea712774bdd5f6c4ddb32bda6f32c89ab41951ef68692dd196d13fb9065f3ab 66
+module meta meta.wasm sha256:06b240eb5540d907182edb59f2f50b7fe5433f167508b876822b73da9cbd4289 478 kind=0
+leaf meta 0 "eve.vec/other-count"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

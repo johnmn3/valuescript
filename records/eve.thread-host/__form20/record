@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread-host/__form20
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:1849b468822c68437018d3a869a5e07eddc71c5d71a3be733710d303367db000 81
+module meta meta.wasm sha256:24a05dba54b8e31940f0f8d4c210a496aadbe5faaf554bd8cb75d4b9d20b23b8 488 kind=0
+leaf meta 0 "eve.thread-host/stop-threads!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

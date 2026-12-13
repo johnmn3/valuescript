@@ -1,0 +1,10 @@
+vs-record 1
+name eve.encoding/__form28
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:682f1c72f5c46c8df02ceae17bfb53f9e17e7b6ebc6d9cb7318775b46bb08d04 230
+module meta meta.wasm sha256:74ec2c33131c3405641319a17e65c44dc47121245b47ccad9594b0b68797cc35 480 kind=0
+leaf meta 0 "eve.encoding/ms->date"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,13 +2,14 @@ vs-record 1
 name vs.core/prog--rand-nth--1
 source src/vs/core.vs
 span sha256:03c28d5cac591c7ac514ca2ec2e5bad4c1e6b965bbe9ca9463f2db97c0343433 80
-module fn fn.wasm sha256:f012a3d0f8a316ea578c548f1c36fffe9c3627423a0e53d0c199e31845321ddd 611 kind=1
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-rand"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-int"
-leaf fn 5 "vs.core/prog--nth--2"
+module fn fn.wasm sha256:c5c7e127fa8beda130cbddb185bd23dc63bdcb206fd95a4461ae9a10d1c42231 659 kind=1
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-rand"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-int"
+leaf fn 6 "vs.core/prog--nth--2"
 inline vs.core/prog--rand-int--1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

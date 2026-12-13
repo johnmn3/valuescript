@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/col-at-run
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:283d78227782bb0081081f41b13e6af5de499f3223f976634073443e8e11e62b 817
-module meta meta.wasm sha256:d0fa4c84f71d5b066b23389e35c08651138a9a53264c61d19fbc63d237b24b81 1348 kind=0
-module fn fn.wasm sha256:30736e09016ccd3fb6f6b5f28e87dffc7eb46cded9911f81eb420a7968b8030c 6687 kind=1 arity=67
+module meta meta.wasm sha256:2977d961d3ee5f24a47af584596698e2c537eeddf6b144c461a101b749231393 1362 kind=0
+module fn fn.wasm sha256:8f4075797af374c8aa64bf7298a86a93b74bd8ae1eb6c5ea8c4b36d63ee48256 7342 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/col-at-run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,30 +23,33 @@ leaf meta 15 "with-meta"
 leaf meta 16 "\x01col"
 leaf meta 17 "\x01i"
 leaf meta 18 "\x01long"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-vec-lit"
+leaf meta 20 "\x02:private"
+leaf meta 21 "list"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
 leaf fn 3 "\x02:b"
 leaf fn 4 "vs.core/rt-field"
 leaf fn 5 "\x02:ends"
-leaf fn 6 "get"
-leaf fn 7 "vs.core/num-long"
-leaf fn 8 "\x02:runs"
-leaf fn 9 "vs.core/num-dec"
-leaf fn 10 "=="
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-quot"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "binary-ubyte"
-leaf fn 15 "vs.core/num-bnot"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "eve.flat.chunk/col-at"
-leaf fn 18 "lookup-value"
-leaf fn 19 "\x02:values-col"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/rt-same?"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "vs.core/num-long"
+leaf fn 10 "\x02:runs"
+leaf fn 11 "vs.core/num-dec"
+leaf fn 12 "=="
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-quot"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "binary-ubyte"
+leaf fn 17 "vs.core/num-bnot"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "eve.flat.chunk/col-at"
+leaf fn 20 "lookup-value"
+leaf fn 21 "\x02:values-col"
 inline eve.flat-io/u32
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

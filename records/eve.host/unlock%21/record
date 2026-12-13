@@ -2,7 +2,7 @@ vs-record 1
 name eve.host/unlock!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:07b22c742abb27a91a0d7209abb3e04b4ff2ceb0687ecfa5d3c9f29d4cf41b96 250
-module meta meta.wasm sha256:c5ca5e7c15ad21af70758dc9b24ddd7403c3c3e50dec2bb647c040c19fddfff7 830 kind=0
+module meta meta.wasm sha256:0436a28742ada2c9850a07f9f51766ebfdc796456da465e92e8be524f752b45a 844 kind=0
 module fn fn.wasm sha256:47f95c6f307c2c70e50d9fbd30151e0827bf34aa9e8c0ce936703e2027c86ba0 1516 kind=1 arity=65
 leaf meta 0 "eve.host/unlock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The lock lock! took released once: free when every taking is released."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01s"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "mmap/notify!"
@@ -27,4 +28,4 @@ leaf fn 3 "mmap/i32"
 leaf fn 4 "mmap/i32!"
 leaf fn 5 "mmap/store-i32!"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,18 @@
+vs-record 1
+name clo-24404e83ceb13965
+source vendor/eve/src/eve/atom.cljc
+span sha256:30f77dffd37d752ff285c2c256e72f753d7c568fcc07e83d59f821879ba13e8a 879
+module clo-24404e83ceb13965 clo-24404e83ceb13965.wasm sha256:6070ac8a28885984d9c17d58c6f9de62214ab73c8f93ec7207a96e952a8b8936 995 kind=1 cid=clo-24404e83ceb13965 capc=2 argc=1 arity=67
+leaf clo-24404e83ceb13965 0 "\x02:r"
+leaf clo-24404e83ceb13965 1 "vs.core/rt-get-door"
+leaf clo-24404e83ceb13965 2 "vs.core/prog--get--2"
+leaf clo-24404e83ceb13965 3 "eve.jlog/H_ANCHOR"
+leaf clo-24404e83ceb13965 4 "lookup-value"
+leaf clo-24404e83ceb13965 5 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-24404e83ceb13965 6 "vs.core/rt-ptc-call2"
+leaf clo-24404e83ceb13965 7 "vs.core/num-sub"
+leaf clo-24404e83ceb13965 8 "vs.core/num-uint"
+leaf clo-24404e83ceb13965 9 "vs.core/num-long"
+leaf clo-24404e83ceb13965 10 "vs.core/num-lt"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

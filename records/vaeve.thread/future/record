@@ -3,7 +3,7 @@ name vaeve.thread/future
 source vendor/eve/src/eve/thread.cljc
 span sha256:83eb7dd69799078a24eeab42ffa2c72c341af976a11a664e9f90afed1ee76ff9 228
 module meta meta.wasm sha256:2b67ac30ec58d58dd08dd26bc5663aae6f1153b9a5384d6649770c542d8360f6 541 kind=0
-module meta.1 meta.1.wasm sha256:5d002b5af8931179aaec3dda295e69b6cf92c1d6d56551fbb230abeef55176f2 937 kind=0
+module meta.1 meta.1.wasm sha256:6917d0b6fd4ff59a5cf04e5469ce278a1fe36d0767119d60548de5311294cf84 959 kind=0
 module meta.2 meta.2.wasm sha256:2b67ac30ec58d58dd08dd26bc5663aae6f1153b9a5384d6649770c542d8360f6 541 kind=0
 module meta.3 meta.3.wasm sha256:f29327c86716ce6532db6465d43e48a23e1e2e387866edc19f5331b87c37b779 452 kind=0
 leaf meta 0 "\x01vaeve.thread/future"
@@ -22,13 +22,14 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01&"
 leaf meta.1 10 "\x01body"
-leaf meta.1 11 "list"
-leaf meta.1 12 "\x02:doc"
-leaf meta.1 13 "body on *pool* (else the :io pool): a closure where the pool's threads share this heap, a form with the locals it\x0a   uses where they do not."
-leaf meta.1 14 "zipmap"
-leaf meta.1 15 "merge"
-leaf meta.1 16 "\x02:macro"
-leaf meta.1 17 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "\x02:doc"
+leaf meta.1 14 "body on *pool* (else the :io pool): a closure where the pool's threads share this heap, a form with the locals it\x0a   uses where they do not."
+leaf meta.1 15 "zipmap"
+leaf meta.1 16 "merge"
+leaf meta.1 17 "\x02:macro"
+leaf meta.1 18 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "\x01vaeve.thread/future"
 leaf meta.2 1 "make-fn-value"
 leaf meta.2 2 "make-variadic-fn"
@@ -37,4 +38,4 @@ leaf meta.2 4 "make-arity-fn"
 leaf meta.3 0 "eve.thread/future"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

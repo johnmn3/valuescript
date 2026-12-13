@@ -1,0 +1,32 @@
+vs-record 1
+name clo-a3fd226973f5732f
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:761112e05a46e10ac9cb5d5b2e96ebf2233ab78641d01e57ccef99e4e725ec68 557
+module clo-a3fd226973f5732f clo-a3fd226973f5732f.wasm sha256:3a4b53392e9ec4e7fb7a53b98c8b9095283a7f22339e9f4674efd5a5f3c1ca03 12714 kind=1 cid=clo-a3fd226973f5732f capc=1 argc=1 arity=66
+leaf clo-a3fd226973f5732f 0 "nth"
+leaf clo-a3fd226973f5732f 1 "vs.core/num-mul"
+leaf clo-a3fd226973f5732f 2 "vs.core/num-add"
+leaf clo-a3fd226973f5732f 3 "vs.core/num-long"
+leaf clo-a3fd226973f5732f 4 "vs.core/rt-lng-bits"
+leaf clo-a3fd226973f5732f 5 "binary-ubyte"
+leaf clo-a3fd226973f5732f 6 "vs.core/num-bnot"
+leaf clo-a3fd226973f5732f 7 "vs.core/num-inc"
+leaf clo-a3fd226973f5732f 8 "vs.core/num-ulong"
+leaf clo-a3fd226973f5732f 9 "vs.core/num-lt"
+leaf clo-a3fd226973f5732f 10 "transient"
+leaf clo-a3fd226973f5732f 11 "=="
+leaf clo-a3fd226973f5732f 12 "persistent!"
+leaf clo-a3fd226973f5732f 13 "\x02:t"
+leaf clo-a3fd226973f5732f 14 "vs.core/num-pos?"
+leaf clo-a3fd226973f5732f 15 "vs.core/num-dec"
+leaf clo-a3fd226973f5732f 16 "\x02:ks"
+leaf clo-a3fd226973f5732f 17 "\x02:codes"
+leaf clo-a3fd226973f5732f 18 "vs.core/rt-kvmap-own"
+leaf clo-a3fd226973f5732f 19 "vs.core/rt-nth-door"
+leaf clo-a3fd226973f5732f 20 "vs.core/rt-same?"
+leaf clo-a3fd226973f5732f 21 "vs.core/prog--nth--2"
+leaf clo-a3fd226973f5732f 22 "vs.core/rt-conj-door"
+leaf clo-a3fd226973f5732f 23 "vs.core/prog--conj!--2"
+leaf clo-a3fd226973f5732f 24 "conj"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

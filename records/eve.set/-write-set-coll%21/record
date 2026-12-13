@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/-write-set-coll!
 source vendor/eve/src/eve/set.cljc
 span sha256:b28481d69c170ef220b4abae56e9540ff454ebde3313e07ef85996cde8494e9c 1198
-module meta meta.wasm sha256:dff08fae26854ebe7a5ad0921c0b339a8d04834834cdd19eef8b45da35efa46e 987 kind=0
-module fn fn.wasm sha256:f146462ea09afba1e4ab1713dbac9d02a7c5b0d0f83330c8594f451a9f8d31eb 924 kind=1 arity=67
+module meta meta.wasm sha256:ab9156e0e72582479a58144c612822e858f53a523cca601647867778ecba2847 993 kind=0
+module fn fn.wasm sha256:4beccd0ee927fd5f18c5d10fad571d8e8b5806d3d6224d091d49e22c7201c10d 924 kind=1 arity=67
 leaf meta 0 "eve.set/-write-set-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,19 +18,20 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01_serialize-elem"
 leaf meta 13 "\x01coll"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-ee2cfc9e2e16a6c7"
 leaf fn 1 "mapv"
 leaf fn 2 "empty?"
 leaf fn 3 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 4 "lookup-value"
 leaf fn 5 "eve.set/write-set-header!"
-leaf fn 6 "clo-3b4f2df0a60abac9"
+leaf fn 6 "clo-39997bdab0a66d20"
 leaf fn 7 "reduce"
 leaf fn 8 "vs.core/char-count"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

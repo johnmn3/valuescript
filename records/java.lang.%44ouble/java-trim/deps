@@ -1,0 +1,17 @@
++
+-
+<
+<=
+=
+>
+apply
+char
+count
+int
+map
+mapv
+nth
+str
+subvec
+vs.macros/and-core
+vs.macros/defn-core

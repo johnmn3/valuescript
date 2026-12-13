@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Math/__form47
+source src/java/lang/Math.vs
+span sha256:9a58afda58119c64e837b377913e8ce1517099efaf950f8041cd85b640e47deb 41
+module meta meta.wasm sha256:7184f7435f28bbc0dd16c5437786e7687bb2a882a4c659b093dc1b23c2e55565 485 kind=0
+leaf meta 0 "java.lang.Math/negateExact"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

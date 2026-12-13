@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/below-l?
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:af31de932daa5b4031caaca87f41a2335fc49f015c578964ae40332835d3467d 214
-module meta meta.wasm sha256:ed8ddf6febf8e2f98cf4ac56812f9d581041605190a9b95e9e076f7c5c25cd4b 815 kind=0
-module fn fn.wasm sha256:3f809184e30b38dd62f68366b7e250f0a57f7e14d7a8dffb2c30f9156ce77ef7 1049 kind=1 arity=65
+module meta meta.wasm sha256:b65368b1c195b2c83263c4e7c909d74bc7ff6b1f0e0d0c34b26afc4e16f1f35a 829 kind=0
+module fn fn.wasm sha256:d52c0a8a2f4468e37c91e97abc3906cf3dc38922be0d0705715ddbe8d7cd11d7 1505 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/below-l?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,16 +16,19 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "is the 32-byte little-endian scalar < L"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01s"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "nth"
-leaf fn 2 "eve.net.ed25519/L"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-gt"
-leaf fn 6 "vs.core/num-dec"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "eve.net.ed25519/L"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-same?"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-dec"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

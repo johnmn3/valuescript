@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.System/__form15
+source src/java/lang/System.vs
+span sha256:5600f139aaa134eb2aed7b5c9c8bfcedc2ff8a38a9431695e6d77ac65807815c 16
+module meta meta.wasm sha256:2e75190a1360497cdbad446ac1a1c0a05fb5a9df0d42a779aaf66e5beaa5b669 478 kind=0
+leaf meta 0 "java.lang.System/gc"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

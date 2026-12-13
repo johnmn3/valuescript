@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form201
+source vendor/eve/src/eve/atom.cljc
+span sha256:8765b7bd37382c64b37657e2c58738b0c8a4ee857cf78be36720784492bf1f04 71
+module meta meta.wasm sha256:e26086eb0f890feef748852afb385415bbd1944421dcb69c1b082f2b1d899e4b 488 kind=0
+leaf meta 0 "eve.atom/get-min-active-epoch"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

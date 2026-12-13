@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form81
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
+module meta meta.wasm sha256:e16b3ef7a1fb22c1ac8d906ad6fcd2a9f2f37d1916e80cb7a88ce58e0251f3e0 487 kind=0
+leaf meta 0 "eve.flat.chunk/write-column!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

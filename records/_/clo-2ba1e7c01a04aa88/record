@@ -2,9 +2,10 @@ vs-record 1
 name clo-2ba1e7c01a04aa88
 source src/vs/interop.vs
 span sha256:34f0be7bada7ba67fa578a4a2a0d412a2a93e858bb4e2f7c8e4bb2a21b44a5aa 101
-module clo-2ba1e7c01a04aa88 clo-2ba1e7c01a04aa88.wasm sha256:ec9030ff5854ba132bb2ec893e1a1a242a8a79959bbda1d40f9d5a2e5068a4e2 612 kind=1 cid=clo-2ba1e7c01a04aa88 capc=0 argc=2 arity=66
+module clo-2ba1e7c01a04aa88 clo-2ba1e7c01a04aa88.wasm sha256:a5b81ab2f5d9454b9821e808eed55354cc73810f9237755b0ffcba9760b6be6a 636 kind=1 cid=clo-2ba1e7c01a04aa88 capc=0 argc=2 arity=66
 leaf clo-2ba1e7c01a04aa88 0 "vs.core/rt-tuple?"
 leaf clo-2ba1e7c01a04aa88 1 "nth"
-leaf clo-2ba1e7c01a04aa88 2 "vs.interop/-jinvoke"
+leaf clo-2ba1e7c01a04aa88 2 "vs.core/rt-vec-lit"
+leaf clo-2ba1e7c01a04aa88 3 "vs.interop/-jinvoke"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,17 +2,25 @@ vs-record 1
 name clo-9435693a2678a34e
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:8f9aa630d044cffd800d2a9a441f5469623e1f970cffadf5c4f1367ef0487a1c 409
-module clo-9435693a2678a34e clo-9435693a2678a34e.wasm sha256:9f1d2239ff731d7522649946afa8261a878dc12cb8df1c17bfc89d640e4a14a9 1760 kind=1 cid=clo-9435693a2678a34e capc=0 argc=2 arity=66
-leaf clo-9435693a2678a34e 0 "clo-f0da83953856d3a6"
-leaf clo-9435693a2678a34e 1 "vs.core/num-mod"
-leaf clo-9435693a2678a34e 2 "lookup-value"
-leaf clo-9435693a2678a34e 3 "vs.core/num-quot"
-leaf clo-9435693a2678a34e 4 "clo-345e07f5ade080d9"
-leaf clo-9435693a2678a34e 5 "vs.core/rt-lng-bits"
-leaf clo-9435693a2678a34e 6 "vs.core/num-dec"
-leaf clo-9435693a2678a34e 7 "repeat"
-leaf clo-9435693a2678a34e 8 "vec"
-leaf clo-9435693a2678a34e 9 "assoc"
-leaf clo-9435693a2678a34e 10 "vs.core/num-neg?"
+module clo-9435693a2678a34e clo-9435693a2678a34e.wasm sha256:c6dff2aca42f5664ab58b93c139b7772f8f4a36dbabfd770793b18feb3142543 2325 kind=1 cid=clo-9435693a2678a34e capc=0 argc=2 arity=66
+leaf clo-9435693a2678a34e 0 "\x02:int"
+leaf clo-9435693a2678a34e 1 "clo-f0da83953856d3a6"
+leaf clo-9435693a2678a34e 2 "\x02:mod"
+leaf clo-9435693a2678a34e 3 "vs.core/num-mod"
+leaf clo-9435693a2678a34e 4 "lookup-value"
+leaf clo-9435693a2678a34e 5 "\x02:quot"
+leaf clo-9435693a2678a34e 6 "vs.core/num-quot"
+leaf clo-9435693a2678a34e 7 "vs.core/rt-kvmap-own"
+leaf clo-9435693a2678a34e 8 "clo-345e07f5ade080d9"
+leaf clo-9435693a2678a34e 9 "seq?"
+leaf clo-9435693a2678a34e 10 "seq-to-map-for-destructuring"
+leaf clo-9435693a2678a34e 11 "vs.core/rt-get-door"
+leaf clo-9435693a2678a34e 12 "vs.core/prog--get--2"
+leaf clo-9435693a2678a34e 13 "vs.core/rt-lng-bits"
+leaf clo-9435693a2678a34e 14 "vs.core/num-dec"
+leaf clo-9435693a2678a34e 15 "repeat"
+leaf clo-9435693a2678a34e 16 "vec"
+leaf clo-9435693a2678a34e 17 "assoc"
+leaf clo-9435693a2678a34e 18 "vs.core/num-neg?"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

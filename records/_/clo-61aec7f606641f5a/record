@@ -2,7 +2,7 @@ vs-record 1
 name clo-61aec7f606641f5a
 source vendor/eve/src/eve/atom.cljc
 span sha256:e41354b252d020a4aa0ceec5c71ad642b434bbe59f319c76b352f43cf613a75b 1766
-module clo-61aec7f606641f5a clo-61aec7f606641f5a.wasm sha256:85f7bc7bb37894bf9d22a3fa07bb7604147aae9a5bdf7806625961da38b32477 6841 kind=1 cid=clo-61aec7f606641f5a capc=4 argc=0 arity=68
+module clo-61aec7f606641f5a clo-61aec7f606641f5a.wasm sha256:30994d33377efab19feaf2051efbcd62389a128dbf001bbbe1f6ad4529aa7272 5150 kind=1 cid=clo-61aec7f606641f5a capc=4 argc=0 arity=68
 leaf clo-61aec7f606641f5a 0 "vs.core/prog-h-vs-type"
 leaf clo-61aec7f606641f5a 1 "map?"
 leaf clo-61aec7f606641f5a 2 "map"
@@ -63,36 +63,6 @@ leaf clo-61aec7f606641f5a 56 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf clo-61aec7f606641f5a 57 "vs.core/num-gt"
 leaf clo-61aec7f606641f5a 58 "vs.core/num-inc"
 leaf clo-61aec7f606641f5a 59 "\x02:eve.atom/live"
-leaf clo-61aec7f606641f5a 60 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
-leaf clo-61aec7f606641f5a 61 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf clo-61aec7f606641f5a 62 "vs.core/rt-ptc-call3"
-leaf clo-61aec7f606641f5a 63 ".jlog"
-leaf clo-61aec7f606641f5a 64 "str"
-leaf clo-61aec7f606641f5a 65 ".journal"
-leaf clo-61aec7f606641f5a 66 "wasi/path-filestat"
-leaf clo-61aec7f606641f5a 67 "eve.region/open-mmap-region"
-leaf clo-61aec7f606641f5a 68 "eve.jlog/H_MAGIC"
-leaf clo-61aec7f606641f5a 69 "vs.core/num-zero?"
-leaf clo-61aec7f606641f5a 70 "\x02:lustre?"
-leaf clo-61aec7f606641f5a 71 "get"
-leaf clo-61aec7f606641f5a 72 "vs.core/rt-kvmap-own"
-leaf clo-61aec7f606641f5a 73 "eve.jlog/open"
-leaf clo-61aec7f606641f5a 74 "eve.atom/legacy-install!"
-leaf clo-61aec7f606641f5a 75 "\x02:jlog-slots"
-leaf clo-61aec7f606641f5a 76 "eve.jlog/DEFAULT_SLOTS"
-leaf clo-61aec7f606641f5a 77 "identity"
-leaf clo-61aec7f606641f5a 78 "\x02:slots"
-leaf clo-61aec7f606641f5a 79 "\x02:region"
-leaf clo-61aec7f606641f5a 80 "eve.jlog/create!"
-leaf clo-61aec7f606641f5a 81 "eve.atom/jlog-replay!"
-leaf clo-61aec7f606641f5a 82 ".migrated"
-leaf clo-61aec7f606641f5a 83 "eve.process: rename-file! is not on this host"
-leaf clo-61aec7f606641f5a 84 "\x02:from"
-leaf clo-61aec7f606641f5a 85 "\x02:to"
-leaf clo-61aec7f606641f5a 86 "ex-info"
-leaf clo-61aec7f606641f5a 87 "throw-error"
-leaf clo-61aec7f606641f5a 88 "\x02:log"
-leaf clo-61aec7f606641f5a 89 "\x02:slot-idx"
-leaf clo-61aec7f606641f5a 90 "eve.atom/claim-live-slot!"
+leaf clo-61aec7f606641f5a 60 "eve.atom/jlog-recover!"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

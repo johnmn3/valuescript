@@ -1,0 +1,11 @@
+vs-record 1
+name clo-cf5c88b92c049fe2
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
+module clo-cf5c88b92c049fe2 clo-cf5c88b92c049fe2.wasm sha256:c7db11e4f2f2fa10563e553ab2058b4aa1c6bb0cf8e25a39ab2e3aeff569f7d1 694 kind=1 cid=clo-cf5c88b92c049fe2 capc=0 argc=2 arity=66
+leaf clo-cf5c88b92c049fe2 0 "vs.core/num-quot"
+leaf clo-cf5c88b92c049fe2 1 "vs.core/rt-nth-door"
+leaf clo-cf5c88b92c049fe2 2 "vs.core/prog--nth--2"
+leaf clo-cf5c88b92c049fe2 3 "vs.core/num-mod"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

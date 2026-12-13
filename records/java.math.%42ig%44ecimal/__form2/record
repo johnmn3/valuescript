@@ -1,0 +1,10 @@
+vs-record 1
+name java.math.BigDecimal/__form2
+source src/java/math/BigDecimal.vs
+span sha256:bfd3a0fe9b1d224baf72a3071839db829dcb8c9cb1ba935b6e2b549b7ce4c7f9 37
+module meta meta.wasm sha256:7d38d62d8e3d08df50af5e36f1768c6b0ecf1c934cfdd9ef26c5001c0ad34aea 486 kind=0
+leaf meta 0 "java.math.BigDecimal/signum"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Iterator/__form2
+source src/java/util/Iterator.vs
+span sha256:138fc93e79565baddd8880566dc68a264399ecee33c0bbfe46bb139acb9a8081 270
+module meta meta.wasm sha256:ecd451eb2caa9a132775b5d23eace6cf54bafd0fd2321afc9fca9e6ed83697de 483 kind=0
+leaf meta 0 "java.util.Iterator/-next"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

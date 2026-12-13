@@ -1,0 +1,10 @@
+vs-record 1
+name eve.tally/__form50
+source vendor/eve/src/eve/tally.cljc
+span sha256:7862d9109b10ec0d722a91a75b891dff908bd0056a9dc341f43df645a23a6166 1183
+module meta meta.wasm sha256:dbf13a41338f3728ef432e194903f8b5bd6f932c7107506c8dbc30c519f00b23 485 kind=0
+leaf meta 0 "eve.tally/register-placed!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

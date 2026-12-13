@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form31
+source vendor/eve/src/eve/set.cljc
+span sha256:8a774ce8e09a6d19b2308becdb3806ba85d32ef7d310b0e1e28b75768bcd6ea9 9830
+module meta meta.wasm sha256:5cb241bd89364821ac093a662c9ea6229c363d5db6e8995897675181048f4e0c 476 kind=0
+leaf meta 0 "eve.set/hamt-conj"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

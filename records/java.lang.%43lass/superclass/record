@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Class/superclass
 source src/java/lang/Class.vs
 span sha256:b357feb51393388a9afc5f48a65bb2ec1609800f0de4c346693ff621503291a9 290
-order 1000000
-module fn fn.wasm sha256:dd9657bb2b6d0fb9ff0a24fcb074ff10cdf3e045c9c7d82515db51854f30988e 2234 kind=1 arity=65
+module fn fn.wasm sha256:177b7912a59847807691cc44dcb315ece727a116e51ad1c13b73b00ed7be517a 2224 kind=1 arity=65
 leaf fn 0 "java.lang.Object"
 leaf fn 1 "values-equal"
 leaf fn 2 "java.lang.Class/interface-names"
@@ -24,4 +23,4 @@ leaf fn 16 "java.lang.Class"
 leaf fn 17 "\x02:name"
 leaf fn 18 "vs.core/rt-kvmap-own"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

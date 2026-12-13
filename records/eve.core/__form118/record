@@ -1,0 +1,10 @@
+vs-record 1
+name eve.core/__form118
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:ceddd17c91729863c98eafc55e37b59796bf9a475c9c5fa6affc030f203299b6 1008
+module meta meta.wasm sha256:19569c0973ba0837c20e60f38e62983c387d1980c2c6a6c67cb4e524352fc4d7 488 kind=0
+leaf meta 0 "eve.core/mix-collection-hash*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

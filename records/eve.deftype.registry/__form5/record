@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype.registry/__form5
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:1bcd388bd60d3929ea878b907f9c37483e9943548b718a836537fd199c9146cc 167
+module meta meta.wasm sha256:86c368867875bac337392acce72514c678aa054473b17548d2b0fa8e376b0243 490 kind=0
+leaf meta 0 "eve.deftype.registry/type-id-of"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

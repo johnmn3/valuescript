@@ -2,8 +2,8 @@ vs-record 1
 name eve.mem/cas-i64!
 source vendor/eve/src/eve/mem.cljc
 span sha256:cd85a623c1c4a3165be5fa19bc0cf289619b39f0e91f1495ed076e1426370efa 81
-module meta meta.wasm sha256:9f1e97249942d117db49bce2ca81b5a42a7d90ed80825564286cd481e8ecf976 766 kind=0
-module fn fn.wasm sha256:10034d20aa8384db2f90ec12c18b38fe141004c7da59accaa7ca7a32a978a0c6 657 kind=1 arity=68
+module meta meta.wasm sha256:31ce6c9e9ff11fd14a7e31d5649a0f84704a546765dfb645af1cb26b120bcf80 772 kind=0
+module fn fn.wasm sha256:bf5c2e90c8ec883ce08eaea79ca220a5aa8a05881f20c854eebe1bf6169c5167 675 kind=1 arity=68
 leaf meta 0 "eve.mem/cas-i64!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,12 +17,14 @@ leaf meta 9 "\x01r"
 leaf meta 10 "\x01byte-off"
 leaf meta 11 "\x01exp"
 leaf meta 12 "\x01des"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--cas-i64!"
 leaf fn 1 "vs.core/rt-ptc-fn"
-leaf fn 2 "apply"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "apply"
 inline eve.mem/-cas-i64!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,37 @@
+vs-record 1
+name clo-e8018e5a5d8c4aeb
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-e8018e5a5d8c4aeb clo-e8018e5a5d8c4aeb.wasm sha256:ed25e0296bb9fb7641013759807a373b47d8bf12ddbdef16bee6698d0e853fd7 1958 kind=1 cid=clo-e8018e5a5d8c4aeb capc=0 argc=2 arity=66
+leaf clo-e8018e5a5d8c4aeb 0 "vs.core/rt-win-open"
+leaf clo-e8018e5a5d8c4aeb 1 "vs.core/rt-win-q1"
+leaf clo-e8018e5a5d8c4aeb 2 "vs.core/rt-win-q2"
+leaf clo-e8018e5a5d8c4aeb 3 "\x02:queue"
+leaf clo-e8018e5a5d8c4aeb 4 "vs.core/rt-get-door"
+leaf clo-e8018e5a5d8c4aeb 5 "vs.core/prog--get--2"
+leaf clo-e8018e5a5d8c4aeb 6 "eve.thread.cell/push-q"
+leaf clo-e8018e5a5d8c4aeb 7 "make-fn-value"
+leaf clo-e8018e5a5d8c4aeb 8 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-e8018e5a5d8c4aeb 9 "\x02:idle"
+leaf clo-e8018e5a5d8c4aeb 10 "clo-d7b7edb7385320ff"
+leaf clo-e8018e5a5d8c4aeb 11 "deref"
+leaf clo-e8018e5a5d8c4aeb 12 "compare-and-set!"
+leaf clo-e8018e5a5d8c4aeb 13 "vs.core/rt-vec-lit"
+leaf clo-e8018e5a5d8c4aeb 14 "nth"
+leaf clo-e8018e5a5d8c4aeb 15 "peek"
+leaf clo-e8018e5a5d8c4aeb 16 "\x02:eve.thread/op"
+leaf clo-e8018e5a5d8c4aeb 17 "\x02:work"
+leaf clo-e8018e5a5d8c4aeb 18 "zipmap"
+leaf clo-e8018e5a5d8c4aeb 19 "identity"
+leaf clo-e8018e5a5d8c4aeb 20 "eve.thread-host/registry"
+leaf clo-e8018e5a5d8c4aeb 21 "lookup-value"
+leaf clo-e8018e5a5d8c4aeb 22 "conj"
+leaf clo-e8018e5a5d8c4aeb 23 "eve.thread-host/window"
+leaf clo-e8018e5a5d8c4aeb 24 "vs.core/num-mul"
+leaf clo-e8018e5a5d8c4aeb 25 "vs.core/num-add"
+leaf clo-e8018e5a5d8c4aeb 26 "mmap/add-i32!"
+leaf clo-e8018e5a5d8c4aeb 27 "mmap/notify!"
+leaf clo-e8018e5a5d8c4aeb 28 "vs.core/rt-drop-own"
+leaf clo-e8018e5a5d8c4aeb 29 "some?"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

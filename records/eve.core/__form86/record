@@ -1,0 +1,10 @@
+vs-record 1
+name eve.core/__form86
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:766af0eed6a7bc761085ee5b547d38172f54ab42b7678137e00bc791c7b8d8f2 81
+module meta meta.wasm sha256:f03ece2262f83e6ed4a665f32b2c3ccf2e70fd2db4eeb16e220ba2402c46b9a8 477 kind=0
+leaf meta 0 "eve.core/contains?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,27 +2,7 @@ vs-record 1
 name clo-b76c2dfce9e44d66
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:094e708e9fdd5fa1a404751582a6594b99ef11d35f380c8a627206a7b868e105 241
-module clo-b76c2dfce9e44d66 clo-b76c2dfce9e44d66.wasm sha256:72740ce83e65df5b7bcbb791b0c2f59e0a9fba04ddabc275335a151dd0c466a1 5689 kind=1 cid=clo-b76c2dfce9e44d66 capc=2 argc=0 arity=66
-leaf clo-b76c2dfce9e44d66 0 "\x02:p"
-leaf clo-b76c2dfce9e44d66 1 "get"
-leaf clo-b76c2dfce9e44d66 2 "deref"
-leaf clo-b76c2dfce9e44d66 3 "vs.core/num-inc"
-leaf clo-b76c2dfce9e44d66 4 "\x02:b"
-leaf clo-b76c2dfce9e44d66 5 "alength"
-leaf clo-b76c2dfce9e44d66 6 "vs.core/num-gt"
-leaf clo-b76c2dfce9e44d66 7 "vs.core/num-mul"
-leaf clo-b76c2dfce9e44d66 8 "vs.core/num-max"
-leaf clo-b76c2dfce9e44d66 9 "byte-array"
-leaf clo-b76c2dfce9e44d66 10 "vs.core/rt-scope-open-mark"
-leaf clo-b76c2dfce9e44d66 11 "vs.core/rt-lng-bits"
-leaf clo-b76c2dfce9e44d66 12 "vs.core/num-lt"
-leaf clo-b76c2dfce9e44d66 13 "vs.core/num-add"
-leaf clo-b76c2dfce9e44d66 14 "vs.core/num-double"
-leaf clo-b76c2dfce9e44d66 15 "aget"
-leaf clo-b76c2dfce9e44d66 16 "aset"
-leaf clo-b76c2dfce9e44d66 17 "vs.core/rt-drop-own"
-leaf clo-b76c2dfce9e44d66 18 "reset!"
-leaf clo-b76c2dfce9e44d66 19 "vs.core/num-ubyte"
-leaf clo-b76c2dfce9e44d66 20 "vs.core/num-bnot"
+module clo-b76c2dfce9e44d66 clo-b76c2dfce9e44d66.wasm sha256:7e63a64a8cbe0faf754ae491852f195c53108cbcf513ae7ebc6b45c1a2cc9e2b 480 kind=1 cid=clo-b76c2dfce9e44d66 capc=2 argc=0 arity=66
+leaf clo-b76c2dfce9e44d66 0 "eve.flat-io/buf-varint"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

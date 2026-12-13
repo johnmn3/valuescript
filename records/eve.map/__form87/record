@@ -1,0 +1,10 @@
+vs-record 1
+name eve.map/__form87
+source vendor/eve/src/eve/map.cljc
+span sha256:f4cc4ae0d09b1db9908a6746eb8b1d339b06503eb453c58a38ebb98b1af30928 2131
+module meta meta.wasm sha256:c5927b1cb76359634b881f59bd91e769a6deb9d340a6b655cc124c7e356ddbb3 491 kind=0
+leaf meta 0 "eve.map/scan-node-value-sab-ptrs"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

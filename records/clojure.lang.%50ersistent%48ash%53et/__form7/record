@@ -2,14 +2,15 @@ vs-record 1
 name clojure.lang.PersistentHashSet/__form7
 source src/clojure/lang/PersistentHashSet.vs
 span sha256:d02850127d2cd2b4d9a97f185d0a41c9065114a1da07ebb4648b8aaee269400b 165
-module meta meta.wasm sha256:343076b8a3c6f35032878a4cd66457051458c08b4008f8934aa8d1224de39371 640 kind=0
+module meta meta.wasm sha256:ac76bfa170e8f367ea4edc22b20c14b365f3832d12257d7909f68f7dc6da8d4e 662 kind=0
 leaf meta 0 "clojure.lang.PersistentHashSet"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
 leaf meta 3 "clojure.lang.APersistentSet"
 leaf meta 4 "clojure.lang.IObj"
 leaf meta 5 "clojure.lang.IEditableCollection"
-leaf meta 6 "zipmap"
-leaf meta 7 "vs.interop/register-class!"
+leaf meta 6 "vs.core/rt-vec-lit"
+leaf meta 7 "zipmap"
+leaf meta 8 "vs.interop/register-class!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

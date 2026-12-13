@@ -1,0 +1,10 @@
+vs-record 1
+name eve.obj/__form22
+source vendor/eve/src/eve/obj.cljc
+span sha256:154052974e4c48952a593ecafcbc6e87b539adf62466c67e1d1c4d5bd35387da 60
+module meta meta.wasm sha256:bc882f267bcd41020b78908ec1c9dc3f8b58c3739c93cc53fb324487ec29dcb7 478 kind=0
+leaf meta 0 "eve.obj/column-map!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.sha256/__form10
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:0557838bdbead4cc40b313d9599823b426da0d4dfddca436d3d99b2a7ab42362 306
+module meta meta.wasm sha256:8296c26e1d24529f513622e0027706fd622555f374d5d45e1af5a6a1e910d9dc 477 kind=0
+leaf meta 0 "eve.net.sha256/pad"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

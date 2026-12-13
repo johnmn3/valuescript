@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/buf-patch-u32
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:fd988d1cdaf76b0a98b7727461cb33e8b9a6bfa923b4215c1324d6c41e321270 321
-module meta meta.wasm sha256:ca62546af255b916e3bae973d4b08b3de0ed214e320aaa6707b04ce0691f8e4b 857 kind=0
-module fn fn.wasm sha256:e2de431ff7d22bcc8cc7856ad9c1dbf72ff698476a7afc20e143eac5e8575136 1591 kind=1 arity=67
+module meta meta.wasm sha256:5a78394549a36a93800104bc988354dae5c72588f35f26f190a077252e8b554c 862 kind=0
+module fn fn.wasm sha256:9c19a48bea48f493dd69d0da410325aebe300788b76b62f83d7b3bb952333ed8 1672 kind=1 arity=67
 leaf meta 0 "eve.flat-io/buf-patch-u32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,19 +18,21 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01w"
 leaf meta 12 "\x01at"
 leaf meta 13 "\x01v"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:b"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "vs.core/num-ubyte"
-leaf fn 4 "vs.core/rt-store!"
-leaf fn 5 "vs.core/rt-acc-set"
-leaf fn 6 "aset"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-ubyte"
+leaf fn 5 "vs.core/rt-store!"
+leaf fn 6 "vs.core/rt-acc-set"
+leaf fn 7 "aset"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/rt-lng-bits"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

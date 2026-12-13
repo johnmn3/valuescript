@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.descriptor/__form10
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:7a688f94a63d98161822b2acc7a17b8f0d06460da9872b22721efe96a96e8c9b 211
+module meta meta.wasm sha256:5c506b3ba8796107d27861b350c41a23ba4b70028da8198a70e2111ebd4e137c 486 kind=0
+leaf meta 0 "eve.thread.descriptor/block"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

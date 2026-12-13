@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/twos->integer
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:d145b4a56823a80c338212cb2c8df105bf8095eda43a3caaf8f57eacf58f53dd 330
-module meta meta.wasm sha256:b1956794fcaa5c14f22f3a52b48b5bff56ad681bcb545e156a4336d48d3cb9ee 872 kind=0
+module meta meta.wasm sha256:4c7be9336fca242ffdf324da41df1d14f51d92b2616090589db4b38d461f9c6c 886 kind=0
 module fn fn.wasm sha256:f8a169cfccdcf268a23e45ad828f68a7c976a5680edd29f0e509c63c3303ea27 915 kind=1 arity=65
 leaf meta 0 "eve.encoding/twos->integer"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The integer whose minimal two's-complement big-endian bytes are bs (0..255 each): a BigInt."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-a221aa9823d09213"
 leaf fn 1 "vs.core/num-bigint"
 leaf fn 2 "reduce"
@@ -29,4 +30,4 @@ leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "clo-19abaeeb26be1dd3"
 leaf fn 7 "vs.core/num-subp"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/mix-collection-hash*
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ceddd17c91729863c98eafc55e37b59796bf9a475c9c5fa6affc030f203299b6 1008
-module meta meta.wasm sha256:bfb9c388bbd41073c063965f2a1d411fb04b7e5a658c8253f1b89c3a31d78b00 936 kind=0
+module meta meta.wasm sha256:c525841042c8067086b26ccefd143ace925881f271c8ec233973b4a455dc1e8d 946 kind=0
 module fn fn.wasm sha256:0e8bab5cf5dc778afcd7724b88e0a0e3129ae1f9d3aa0f4aca1e127086d35965 3315 kind=1 arity=66
 leaf meta 0 "eve.core/mix-collection-hash*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "Murmur3's mixCollHash in int32 arithmetic (bb has no\x0a   mix-coll
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01hash-basis"
 leaf meta 12 "\x01n"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-11b3d5e5b0b410f3"
 leaf fn 1 "clo-53a4fd84b7e29663"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -31,4 +32,4 @@ leaf fn 5 "vs.core/num-uadd-int"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/num-uint"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

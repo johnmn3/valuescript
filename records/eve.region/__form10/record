@@ -1,0 +1,10 @@
+vs-record 1
+name eve.region/__form10
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:42964c4a10ded9f7b3dff78c21e4886b6faf9442c31e847b0255c0ba8415f943 429
+module meta meta.wasm sha256:0483768f0b9a3e2eaa36c5de1fd0c954c87cccafb2d060ca888f51f55a24f928 486 kind=0
+leaf meta 0 "eve.region/make-heap-region"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/into
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:16d6e7a2aeecd1a6b3d98e8a232a25a446644d8add8e20cf83f266726636fec1 757
-module meta meta.wasm sha256:e3fc1ec6515a4c40952fa7b0d2abde2745a05c2ae88b2f79f382602aa95892d7 994 kind=0
+module meta meta.wasm sha256:52a69b10d326fdb4ee2e8177b20fe0593d1d11d2d08628b7efff7d1f22895099 990 kind=0
 module value value.wasm sha256:b2072128dcdc5fbbd326358dc1dc8f93540c2193b5e7ec90d425505c03342a38 505 kind=2
 module meta.1 meta.1.wasm sha256:5236121a445223dc35fd83b32f0ab71ea8ad6ab933bd72ef154bbb770d9d4fc2 675 kind=0
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
@@ -21,12 +21,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "clojure.core's into for a host collection; for an EVE type,\x0a   ClojureScript's: through a transient when it has one, keeping to's\x0a   meta, else -conj by -conj."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01to"
-leaf meta 12 "\x01from"
-leaf meta 13 "\x01xform"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01from"
+leaf meta 14 "\x01xform"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/into"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "vs.core/rt-var-root"
@@ -79,4 +80,4 @@ inline eve.core/meta
 inline eve.core/seq
 inline eve.core/with-meta
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

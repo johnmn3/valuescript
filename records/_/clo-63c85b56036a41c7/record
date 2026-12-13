@@ -2,36 +2,7 @@ vs-record 1
 name clo-63c85b56036a41c7
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
-module clo-63c85b56036a41c7 clo-63c85b56036a41c7.wasm sha256:007c26d1b6a6361a556216e40da8ec4a1895f27abc0ae07fec7fa1d6b48ef659 1921 kind=1 cid=clo-63c85b56036a41c7 capc=0 argc=4 arity=68
-leaf clo-63c85b56036a41c7 0 "\x02:running"
-leaf clo-63c85b56036a41c7 1 "\x02:state"
-leaf clo-63c85b56036a41c7 2 "get"
-leaf clo-63c85b56036a41c7 3 "deref"
-leaf clo-63c85b56036a41c7 4 "identical?"
-leaf clo-63c85b56036a41c7 5 "eve.thread: pool "
-leaf clo-63c85b56036a41c7 6 "\x02:name"
-leaf clo-63c85b56036a41c7 7 " is shut down: submission refused"
-leaf clo-63c85b56036a41c7 8 "str"
-leaf clo-63c85b56036a41c7 9 "\x02:eve.thread/refused"
-leaf clo-63c85b56036a41c7 10 "\x02:shutdown"
-leaf clo-63c85b56036a41c7 11 "\x02:pool"
-leaf clo-63c85b56036a41c7 12 "vs.core/rt-kvmap-own"
-leaf clo-63c85b56036a41c7 13 "ex-info"
-leaf clo-63c85b56036a41c7 14 "throw-error"
-leaf clo-63c85b56036a41c7 15 "eve.thread.pool/work-of"
-leaf clo-63c85b56036a41c7 16 "eve.thread.pool/new-entry"
-leaf clo-63c85b56036a41c7 17 "\x02:routed"
-leaf clo-63c85b56036a41c7 18 "\x02:mode"
-leaf clo-63c85b56036a41c7 19 "eve.thread.pool/route-next!"
-leaf clo-63c85b56036a41c7 20 "\x02:cell"
-leaf clo-63c85b56036a41c7 21 "eve.thread.cell/ICell--vs-t--submit!"
-leaf clo-63c85b56036a41c7 22 "vs.core/rt-ptc-call2"
-leaf clo-63c85b56036a41c7 23 "\x02:door"
-leaf clo-63c85b56036a41c7 24 "eve.thread.pool/grow!"
-leaf clo-63c85b56036a41c7 25 "eve.thread.future/Future--vs-shape"
-leaf clo-63c85b56036a41c7 26 "lookup-value"
-leaf clo-63c85b56036a41c7 27 "\x02:vs-lay--1479808203"
-leaf clo-63c85b56036a41c7 28 "vs.core/rt-struct-alloc-t"
-leaf clo-63c85b56036a41c7 29 "vs.core/rt-struct-set-mut"
+module clo-63c85b56036a41c7 clo-63c85b56036a41c7.wasm sha256:3bfbc69abf1ffe69835d641dc129540c7ef89bfcc0a03ec58f09a6950c18f736 594 kind=1 cid=clo-63c85b56036a41c7 capc=0 argc=4 arity=68
+leaf clo-63c85b56036a41c7 0 "eve.thread.pool/submit*"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

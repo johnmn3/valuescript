@@ -2,7 +2,7 @@ vs-record 1
 name clo-8de0cbc107876cea
 source src/java/util/TimeZone.vs
 span sha256:13f1154a5cd518adfa7c8768f71f9147b114c4d89b4dda07b6dd9d7170865f44 2206
-module clo-8de0cbc107876cea clo-8de0cbc107876cea.wasm sha256:e92009f9459cd1544b2c5018e6bac993a5f70e434ff60d5d6aeaeba3754cd10d 1199 kind=1 cid=clo-8de0cbc107876cea capc=0 argc=1 arity=65
+module clo-8de0cbc107876cea clo-8de0cbc107876cea.wasm sha256:b1b9c2e47b90b543548c4cd0fecdee4f4875f260227389112e62a9f1d3e7581b 1217 kind=1 cid=clo-8de0cbc107876cea capc=0 argc=1 arity=65
 leaf clo-8de0cbc107876cea 0 "string?"
 leaf clo-8de0cbc107876cea 1 "\x02:id"
 leaf clo-8de0cbc107876cea 2 "get"
@@ -15,6 +15,7 @@ leaf clo-8de0cbc107876cea 8 "\x02:raw"
 leaf clo-8de0cbc107876cea 9 "\x02:dst"
 leaf clo-8de0cbc107876cea 10 "\x02:rule"
 leaf clo-8de0cbc107876cea 11 "\x02:names"
-leaf clo-8de0cbc107876cea 12 "vs.core/rt-kvmap-own"
+leaf clo-8de0cbc107876cea 12 "vs.core/rt-vec-lit"
+leaf clo-8de0cbc107876cea 13 "vs.core/rt-kvmap-own"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

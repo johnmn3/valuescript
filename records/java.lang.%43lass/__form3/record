@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Class/__form3
+source src/java/lang/Class.vs
+span sha256:0f494df69aacca0771aafa874a7acc0f851f2d2ed6117c5686a45c7db5f40dad 154
+module meta meta.wasm sha256:367180a406d41da1f5e0128d8f6eef7f03650c745d99218db9350238eb4f7ef2 485 kind=0
+leaf meta 0 "java.lang.Class/interface?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

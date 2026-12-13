@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.BufferedReader/__form8
+source src/java/io/BufferedReader.vs
+span sha256:39821bc6e911d9c525487f713bd95100dc222d7520202ee350c7fc9689dc6c0f 396
+module meta meta.wasm sha256:2ba1b13d1dd2ba9692402efbfd30bcc555385e62fa661276dcdf51f6ef4475c7 487 kind=0
+leaf meta 0 "java.io.BufferedReader/spill"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

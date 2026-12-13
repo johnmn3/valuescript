@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form26
+source vendor/eve/src/eve/set.cljc
+span sha256:93f7b31888efc91da8033970b8f775dbcc8cd3677c8174c540263a7411cd9971 576
+module meta meta.wasm sha256:8f8a1d8692994c8f922dbb70988aed38f5c77aa866ac195414094af614c2d62f 487 kind=0
+leaf meta 0 "eve.set/make-collision-node!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/__form89
+source src/java/lang/StrictMath.vs
+span sha256:f026c6b88efc3ef8dc07879b3ef5e8c44ec4ad6f9d10c0dca2fc9d1be1aafde4 61
+module meta meta.wasm sha256:dfaec85a77e41bfbae7805038d587b841b4a6ed5dd97bc615078d1d8c6ce72cc 492 kind=0
+leaf meta 0 "java.lang.StrictMath/multiplyFull"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

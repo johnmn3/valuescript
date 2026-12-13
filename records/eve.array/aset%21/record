@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/aset!
 source vendor/eve/src/eve/array.cljc
 span sha256:d3af51ebfbdd9beb47c029e3aabe91c5b65ac40b193032b9531cc1dd0c895329 271
-module meta meta.wasm sha256:75c82f12e84547dbf570d9551e90c4ab59ff51555e3751ca343e29598b2e9da4 847 kind=0
+module meta meta.wasm sha256:e878aa3cdf3e7ef3473febe41face3a2f3070c76a1b4dc720907c4878b6d50df 852 kind=0
 module value value.wasm sha256:2ba65805a13687c4963f9fa78855e0968c4d1fe1469bc3dcab0f5f8c58560b23 510 kind=2
 module meta.1 meta.1.wasm sha256:0e8510074dc2b18af19b41acacea3fdc845eaa49bc19d614a84e85b8cd2a8a9e 682 kind=0
 module fn fn.wasm sha256:8e4bc4a8f45dd3a958a9791fc47e68c66ac759086be75fd5b36de04924e40f87 1091 kind=1 arity=67
@@ -20,10 +20,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01arr"
 leaf meta 12 "\x01idx"
 leaf meta 13 "\x01val"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.array/aset!"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -58,4 +59,4 @@ inline eve.array/-aset!
 inline eve.core/count
 inline eve.encoding/index-out-of-bounds
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

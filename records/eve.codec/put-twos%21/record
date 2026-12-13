@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/put-twos!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:7b1ef3fbce18d69b352fb3b680e3755960c6e9b40347c2ef7ee3860d014e4308 221
-module meta meta.wasm sha256:fb7c1c36eb4b73b69ff607d8e700a6f669503493555c1c6af1ac161bfb3f9367 1000 kind=0
-module fn fn.wasm sha256:c434273fced67a94ed5038ff588e55b8aa5679a536a38c7caef6814db2c0b4de 3139 kind=1 arity=67
+module meta meta.wasm sha256:43e40a875166cf99e790fbb077bd55967d379a4ef14def1d624df12ff239ff70 1014 kind=0
+module fn fn.wasm sha256:cdad410fd136c6260d8438b4d7e2c7a9d7ee87826cfe5dfd4fe8c01a593a11e5 3209 kind=1 arity=67
 leaf meta 0 "eve.codec/put-twos!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,20 +22,22 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01pos"
 leaf meta 17 "\x01bs"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-ubyte"
-leaf fn 3 "aset"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "clo-8132d254e78d164b"
-leaf fn 6 "reduce"
-leaf fn 7 "vs.core/num-long"
-leaf fn 8 "vs.core/rt-store!"
-leaf fn 9 "vs.core/rt-acc-set"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-ubyte"
+leaf fn 4 "aset"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "clo-8132d254e78d164b"
+leaf fn 7 "reduce"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/rt-store!"
+leaf fn 10 "vs.core/rt-acc-set"
 inline eve.codec/put-i32-le!
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

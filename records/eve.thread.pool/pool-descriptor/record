@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/pool-descriptor
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:64700836ed9f189ae76fae53da86d6d7903a263c680d5f3253859dc8664fe244 248
-module meta meta.wasm sha256:4c1d7bfb8f54716492c25dc29d9f466be2402c4605ccd50f41240875709f205c 983 kind=0
+module meta meta.wasm sha256:ad0996684264ffaf0caa7195135f06c373c589e8ec0c5e8d2967be1a2a78b2cf 997 kind=0
 module fn fn.wasm sha256:1369dd45b3b85c19917e5673ff3c7ca3afeee53ebf98b69b902ad27c90d32ed6 511 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/pool-descriptor"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,12 +16,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The pool as data (P\xc2\xa75.4's pool descriptor): what a member isolate binds as *pool*; a domain pool's is its entry of\x0a   the meta-atom's :pools, as this runtime last read it (eve.thread.domain)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
 leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.thread.pool/-pool-descriptor
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

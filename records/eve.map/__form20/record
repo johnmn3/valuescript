@@ -1,0 +1,10 @@
+vs-record 1
+name eve.map/__form20
+source vendor/eve/src/eve/map.cljc
+span sha256:2954966f87007ac33c9401d7891aa1e7057e2c8921351954c40daff71cb8aa78 159
+module meta meta.wasm sha256:e75878385054859267fe359d67b66f542a1604bb0dfa39cc1e50e75e9653940c 490 kind=0
+leaf meta 0 "eve.map/deserialize-value-bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

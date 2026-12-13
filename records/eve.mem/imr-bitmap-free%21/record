@@ -2,8 +2,8 @@ vs-record 1
 name eve.mem/imr-bitmap-free!
 source vendor/eve/src/eve/mem.cljc
 span sha256:a9012617b7c423148b06bcc51a0ecd5e97d1bdceca9e1c0846f16bd9432fd7ea 799
-module meta meta.wasm sha256:381bdaeb48d5a23d6bddcb5680b9e7948d581b793b5ba6783ee562ff3019a5e9 985 kind=0
-module fn fn.wasm sha256:f0d3b643853ecaaff67e32fa40e00c45c0f7ccbc1e30c4391d8731a88ca86980 2946 kind=1 arity=67
+module meta meta.wasm sha256:9080fd6bb22b8c6491a0a0ce0e140aa3f42b1718694d02cb7e1df4f83f3e1569 990 kind=0
+module fn fn.wasm sha256:65c8a6f12cff4da46dffbe0c87422ce9581ffe8d44db646b7f2cc4654b167cdd 2958 kind=1 arity=67
 leaf meta 0 "eve.mem/imr-bitmap-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01region"
 leaf meta 12 "\x01bm-byte-offset"
 leaf meta 13 "\x01bit-idx"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-add"
@@ -30,9 +31,10 @@ leaf fn 4 "vs.core/rt-ptc-call2"
 leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf fn 7 "vs.core/rt-ptc-fn"
-leaf fn 8 "apply"
-leaf fn 9 "=="
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "apply"
+leaf fn 10 "=="
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

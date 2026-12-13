@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/validate-slab-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:83b0c7b1fa3315e7c82712ee2c69a14ed633d8d03f4a97fdfbd4ba65de0a41eb 555
-module meta meta.wasm sha256:a1e9143d8b23e6dbf84a1b2bb9f7df15867d628b66011449fd7d76edcaaee638 906 kind=0
+module meta meta.wasm sha256:abbb99b86884a17899619ad190b90b2bf2edc911e291ce7b947ab15c1894b5bb 920 kind=0
 module fn fn.wasm sha256:1ae07935baf4ea97b7c87515fdae8fa0151f9e867a9742dffe62cea87594c7ce 3554 kind=1 arity=65
 leaf meta 0 "eve.map/validate-slab-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Check if a slab-qualified offset looks valid. Returns nil if valid."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01slab-off"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
@@ -42,4 +43,4 @@ leaf fn 17 "vs.core/num-long"
 inline eve.deftype-proto.alloc/decode-block-idx
 inline eve.deftype-proto.alloc/decode-class-idx
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

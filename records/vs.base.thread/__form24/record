@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.thread/__form24
+source src/vs/base/thread.vs
+span sha256:7563fa7cdc3f7a3713d3bc5e17d5210d80a722a39ff3bab9f79547bcc7c2aa53 45
+module meta meta.wasm sha256:95584b297c4d2f5573ba569103fe4cf61fe158ba7facc5a9e2d07cd2580e9ecc 485 kind=0
+leaf meta 0 "vs.base.thread/mesh-result"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

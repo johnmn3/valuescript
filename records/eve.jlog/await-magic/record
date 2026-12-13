@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/await-magic
 source vendor/eve/src/eve/jlog.cljc
 span sha256:af183fb094bb478f6adf91d91f53a29b42f1b2545b0ad40992ce2e05dd1147d5 673
-module meta meta.wasm sha256:264c1143ffcdc3b720a4bb2356a41b381562007580dfca427735fded9cb2ee01 1014 kind=0
-module fn fn.wasm sha256:bc400aa8294234a848743b28a2e105a000afd1f27babe1a78c8f3dd551c0cafe 2306 kind=1 arity=67
+module meta meta.wasm sha256:7fa6d5e768a4c61f4efabbf7e29cd3e7420509d512a15033e7d14055d2148574 1020 kind=0
+module fn fn.wasm sha256:24ec5f253fb8673143fcb163196330fe335f270b131769f7cb5c3c8c779c3330 2274 kind=1 arity=67
 leaf meta 0 "eve.jlog/await-magic"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01r"
 leaf meta 12 "\x01path"
 leaf meta 13 "\x01timeout-ms"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "eve.jlog/H_MAGIC"
 leaf fn 2 "lookup-value"
@@ -50,4 +51,4 @@ inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

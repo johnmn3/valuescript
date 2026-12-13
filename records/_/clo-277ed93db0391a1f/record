@@ -2,16 +2,17 @@ vs-record 1
 name clo-277ed93db0391a1f
 source vendor/eve/src/eve/atom.cljc
 span sha256:da527c61bed1aea15ed4e48be6a6ebb0a0cb111812502fcde23dfc7e5030cd7b 152
-module clo-277ed93db0391a1f clo-277ed93db0391a1f.wasm sha256:497af43bb0178e17b9f86a3cf2a59d1ef04b3dc6101003e710b464ed829e90e5 960 kind=1 cid=clo-277ed93db0391a1f capc=2 argc=0 arity=66
+module clo-277ed93db0391a1f clo-277ed93db0391a1f.wasm sha256:d9f4cdd6e939c4cee584bf87610fdf98d9ef982c9ddec1a7cec1a9dc4ccad32a 1066 kind=1 cid=clo-277ed93db0391a1f capc=2 argc=0 arity=66
 leaf clo-277ed93db0391a1f 0 "\x02:root-r"
-leaf clo-277ed93db0391a1f 1 "get"
-leaf clo-277ed93db0391a1f 2 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
-leaf clo-277ed93db0391a1f 3 "lookup-value"
-leaf clo-277ed93db0391a1f 4 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf clo-277ed93db0391a1f 5 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf clo-277ed93db0391a1f 6 "vs.core/num-mul"
-leaf clo-277ed93db0391a1f 7 "vs.core/num-add"
-leaf clo-277ed93db0391a1f 8 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf clo-277ed93db0391a1f 9 "vs.core/rt-ptc-call3"
+leaf clo-277ed93db0391a1f 1 "vs.core/rt-get-door"
+leaf clo-277ed93db0391a1f 2 "vs.core/prog--get--2"
+leaf clo-277ed93db0391a1f 3 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf clo-277ed93db0391a1f 4 "lookup-value"
+leaf clo-277ed93db0391a1f 5 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-277ed93db0391a1f 6 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-277ed93db0391a1f 7 "vs.core/num-mul"
+leaf clo-277ed93db0391a1f 8 "vs.core/num-add"
+leaf clo-277ed93db0391a1f 9 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf clo-277ed93db0391a1f 10 "vs.core/rt-ptc-call3"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

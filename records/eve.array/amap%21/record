@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/amap!
 source vendor/eve/src/eve/array.cljc
 span sha256:1727d0d33b96da8a81978ea8f6c859e944d7fd8faa942a9ffc065477d27c30fe 246
-module meta meta.wasm sha256:09feda06b06a026588dedc425ce08a97a65924783ed6ce1a3dd620cc627b81f7 970 kind=0
+module meta meta.wasm sha256:1b6b4005ff759f9ced312134dac746f6a73e2a79d277afd417c705f3b5da5ab7 984 kind=0
 module fn fn.wasm sha256:2666c98ea9d015403e1abeee954367cd8d9fbd6d8baf1396d185ff453ee43b22 1772 kind=1 arity=66
 leaf meta 0 "eve.array/amap!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -21,9 +21,10 @@ leaf meta 13 "\x01EveArray"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01f"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -46,4 +47,4 @@ inline eve.array/aget
 inline eve.array/aset!
 inline eve.core/count
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

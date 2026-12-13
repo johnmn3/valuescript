@@ -2,29 +2,30 @@ vs-record 1
 name java.lang.Character/__form64
 source src/java/lang/Character.vs
 span sha256:6ab24f6a233168925ce272c64c7f64a3f128e35d486f06c5a30a4fdd91cbde38 415
-module meta meta.wasm sha256:a5ca9414fb92a4d6b886af38d8497bdc6e36d1523b599c1f138508931c0b4943 1071 kind=0
+module meta meta.wasm sha256:ee6773dc90aafd9bc9246fc32e9be8da564853d3866768e1c29fc101d738e87f 1093 kind=0
 leaf meta 0 "java.lang.Character"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
 leaf meta 3 "\x02:interfaces"
 leaf meta 4 "java.io.Serializable"
 leaf meta 5 "java.lang.Comparable"
-leaf meta 6 "\x02:ctor"
-leaf meta 7 "clo-3ef319f67bfac53d"
-leaf meta 8 "\x02:methods"
-leaf meta 9 "charValue"
-leaf meta 10 "compareTo"
-leaf meta 11 "clo-2d947e286b2fa435"
-leaf meta 12 "equals"
-leaf meta 13 "clo-ace59c53e86c727e"
-leaf meta 14 "hashCode"
-leaf meta 15 "clo-c148eceaf774cbfc"
-leaf meta 16 "toString"
-leaf meta 17 "clo-96115d9396fc6af5"
-leaf meta 18 "vs.core/rt-kvmap-own"
-leaf meta 19 "vs.interop/register-class!"
+leaf meta 6 "vs.core/rt-vec-lit"
+leaf meta 7 "\x02:ctor"
+leaf meta 8 "clo-3ef319f67bfac53d"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "charValue"
+leaf meta 11 "compareTo"
+leaf meta 12 "clo-2d947e286b2fa435"
+leaf meta 13 "equals"
+leaf meta 14 "clo-ace59c53e86c727e"
+leaf meta 15 "hashCode"
+leaf meta 16 "clo-c148eceaf774cbfc"
+leaf meta 17 "toString"
+leaf meta 18 "clo-96115d9396fc6af5"
+leaf meta 19 "vs.core/rt-kvmap-own"
+leaf meta 20 "vs.interop/register-class!"
 inline java.lang.Character/compare-chars
 inline java.lang.Character/hashCode
 inline java.lang.Character/toString
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-a0c8d46d1a648381
+source vendor/eve/src/eve/tally.cljc
+span sha256:3b701192d1f78f16b5eaf9945db95ade759e04d75ee28084d7b50b994c57716d 488
+module clo-a0c8d46d1a648381 clo-a0c8d46d1a648381.wasm sha256:c73088fac2da37aec541cac33d423c3c1d97c6d5794350588d9f7a7b00ddf7f0 906 kind=1 cid=clo-a0c8d46d1a648381 capc=2 argc=0 arity=66
+leaf clo-a0c8d46d1a648381 0 "eve.tally/placed-registrations"
+leaf clo-a0c8d46d1a648381 1 "lookup-value"
+leaf clo-a0c8d46d1a648381 2 "deref"
+leaf clo-a0c8d46d1a648381 3 "clo-43c989a2cc035ace"
+leaf clo-a0c8d46d1a648381 4 "some"
+leaf clo-a0c8d46d1a648381 5 "clo-135cf98b2a816a6e"
+leaf clo-a0c8d46d1a648381 6 "filterv"
+leaf clo-a0c8d46d1a648381 7 "vs.core/rt-reset-door"
+leaf clo-a0c8d46d1a648381 8 "vs.core/prog--reset!--2"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

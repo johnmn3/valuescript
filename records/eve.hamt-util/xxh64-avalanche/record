@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh64-avalanche
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:07cfee1e5304fec910b569473d42f9ff614e35fbc57cfa0fcd675394681132a3 194
-module meta meta.wasm sha256:e5cb51fbd6178d948b4dbb0291c16bc9135e45273715504365bc27b923ae6d2c 792 kind=0
-module fn fn.wasm sha256:372df44a74be48a168a9517ca1b712695d8abe47c420b192fc9b59aadb8e8f3d 4259 kind=1 arity=65
+module meta meta.wasm sha256:40fbaf282b76427bbbb05fbaa433d89ee4cf94975744d89f49f0df143756fad3 810 kind=0
+module fn fn.wasm sha256:1ebf43b83bb85fa235bbb6cb162135cbd081fe7db8f8e876db3cddb845134dc5 5562 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh64-avalanche"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,27 +14,32 @@ leaf meta 6 "\x01xxh64-avalanche"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.hamt-util/pow2-table"
 leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-quot"
-leaf fn 5 "vs.core/num-mod"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "identity"
-leaf fn 10 "eve.hamt-util/prime64-2"
-leaf fn 11 "eve.hamt-util/mul128"
-leaf fn 12 "second"
-leaf fn 13 "eve.hamt-util/prime64-3"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/rt-same?"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "vs.core/num-mod"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "eve.hamt-util/prime64-2"
+leaf fn 15 "eve.hamt-util/mul128"
+leaf fn 16 "second"
+leaf fn 17 "eve.hamt-util/prime64-3"
 inline eve.hamt-util/mul64
 inline eve.hamt-util/shr64
 inline eve.hamt-util/xor64
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.fold/__form47
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:cff625412e803b356b5d12457eae3ba6c4513eaeb904202c187d6d70571395ef 303
+module meta meta.wasm sha256:79f150039630786190c6ded34dc83248697c3d44fa72d0d579289f9c8826eb99 479 kind=0
+leaf meta 0 "eve.thread.fold/flat"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

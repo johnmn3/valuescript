@@ -1,0 +1,9 @@
+vs-record 1
+name clo-eefe16dca5062877
+source src/vs/base/bin.vs
+span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
+module clo-eefe16dca5062877 clo-eefe16dca5062877.wasm sha256:6270785e54de9e357fb6dcab2d85aefe269ec10086588382fbf4c385746b4463 570 kind=1 cid=clo-eefe16dca5062877 capc=1 argc=1 arity=66
+leaf clo-eefe16dca5062877 0 "clo-d505d74c987f76a1"
+leaf clo-eefe16dca5062877 1 "lazy-seq*"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

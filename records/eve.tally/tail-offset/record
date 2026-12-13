@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/tail-offset
 source vendor/eve/src/eve/tally.cljc
 span sha256:b23637c35a81796a54b57fdd4010dca334fa34410c48e7778ab1adfc528cf2be 197
-module meta meta.wasm sha256:937e579a2865ae062c4d66c5c206c03dda571be2109b54fe527d0ec55ec9bebd 907 kind=0
+module meta meta.wasm sha256:65b39bb2eead8342f8d6a405b61320cfd9a995f2e50e02feedbafc974de7ce5c 921 kind=0
 module fn fn.wasm sha256:45b67d93f59f04547ff017833dd841302d5fde9c790a06c4ceb505b2163c3f70 1068 kind=1 arity=65
 leaf meta 0 "eve.tally/tail-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,14 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "How many elements a vector of cnt elements keeps in its trie (the rest are its tail's)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01cnt"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-dec"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

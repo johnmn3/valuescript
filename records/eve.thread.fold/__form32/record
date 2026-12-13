@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.fold/__form32
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:26b8d44ad5e10b1b1cf9bb5c533d7e505303044902812da93241b82a9bb7c073 215
+module meta meta.wasm sha256:1ab3cbe4e3f4996f45d33ffa6e5c18a88b1b7597c9f6b7fd940d4a0d046c53d8 487 kind=0
+leaf meta 0 "eve.thread.fold/reduce-chunk"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

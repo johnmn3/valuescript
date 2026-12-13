@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/or*
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:9bd3ec76bd55caccc5542eec523ff776a8fdd9a154d148f0ceabcb2a43b1258d 72
-module meta meta.wasm sha256:6fd6bd1ed02052046c668752849bec4c24d0882cadfd7edfefbbc9376232d930 774 kind=0
-module fn fn.wasm sha256:c0a8d5d0bafd06d0708f0a558a862751ce5fb8d3afb2a3f6eb16b9315ebe0f2b 1504 kind=1 arity=66
+module meta meta.wasm sha256:9e67037f9f001f67ac7a5ff57bc23d859a426777f8efb2452a5afce49e55d446 779 kind=0
+module fn fn.wasm sha256:0f5d87ace3927f20ae6f512e35cdcbf2d5aaa1a9a35815c3d21e59fefbe199fc 1526 kind=1 arity=66
 leaf meta 0 "eve.net.u64/or*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,11 +15,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ah"
 leaf meta 10 "\x01al"
-leaf meta 11 "\x01bh"
-leaf meta 12 "\x01bl"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01bh"
+leaf meta 13 "\x01bl"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -27,6 +28,7 @@ leaf fn 3 "eve.net.u64/TWO32"
 leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/num-mod"
 leaf fn 6 "identity"
+leaf fn 7 "vs.core/rt-vec-lit"
 inline eve.net.u64/u32
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

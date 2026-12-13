@@ -1,0 +1,10 @@
+vs-record 1
+name eve.map/__form43
+source vendor/eve/src/eve/map.cljc
+span sha256:b3fd77ee57298de80c792aeb3ae4584b541511e493b420ae081329fefbebeb54 2380
+module meta meta.wasm sha256:2cc280968c7de39b51730bc99536baf0d55cd29cf23b45fef3d75260c48138c6 488 kind=0
+leaf meta 0 "eve.map/copy-node-replace-kv!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/bytes-range
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:edb68f1e079e9d37a75ffc4244b2094e4a220162536d30f04f32a2fd339cede1 177
-module meta meta.wasm sha256:dfcfed891047b43912357ed039e484aac25ae1cdc430cd006c4ee9905f1e5735 909 kind=0
+module meta meta.wasm sha256:477c9708d5732fcf1ff254d2fa82e97b71c2fbd34fe873a6e8c2808023166bef 915 kind=0
 module fn fn.wasm sha256:39127d0a5cd5d85cabe4ec133fdb3f88d2af20504e46405f0a245e2657c8b772 2641 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/bytes-range"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "\x01start"
 leaf meta 13 "\x01end"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "byte-array"
@@ -37,4 +38,4 @@ leaf fn 10 "vs.core/num-lt"
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

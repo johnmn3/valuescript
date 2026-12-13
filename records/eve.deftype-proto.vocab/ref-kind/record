@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/ref-kind
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:bf59548454a96346c75e147bda6410665268aa295c4fae75a6b50582d62a02d6 495
-module meta meta.wasm sha256:d82435d1094a0b22aeca5619bfa2e8fcf5fe39a3b273e3871c3d0d2154c687af 1124 kind=0
-module fn fn.wasm sha256:df2e51ad64e6dcbd295ebba0e3f452ddac448b84146f0b3a928718d89c6f1f91 1813 kind=1 arity=65
+module meta meta.wasm sha256:ada31f5a3c5b4f44452e544c8e0de542ea7bc0324fb452256fa985230147dc50 1138 kind=0
+module fn fn.wasm sha256:b7194fb63d56f6b0f70dbfa64d39507cf92c2144d27bbe6169d9237951b9262f 1930 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/ref-kind"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,19 +16,21 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The kind of what a field references, for eve.tally: :deftype for a ^:MyEveType field or an ^:int32 field\x0a   marked as holding an instance's offset (^:ref, or ^:eve/pointer \xe2\x80\x94 the two spellings eve's types carry),\x0a   :vval for a serialized one (the offset of its [len][EVE bytes] block), nil for a field that references\x0a   nothing."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01f"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:type-class"
-leaf fn 1 "get"
-leaf fn 2 "\x02:eve-type"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "\x02:deftype"
-leaf fn 5 "\x02:serialized"
-leaf fn 6 "\x02:vval"
-leaf fn 7 "\x02:primitive"
-leaf fn 8 "\x02:ref?"
-leaf fn 9 "\x02:pointer?"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:eve-type"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:deftype"
+leaf fn 6 "\x02:serialized"
+leaf fn 7 "\x02:vval"
+leaf fn 8 "\x02:primitive"
+leaf fn 9 "\x02:ref?"
+leaf fn 10 "\x02:pointer?"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

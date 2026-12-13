@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form53
+source vendor/eve/src/eve/set.cljc
+span sha256:c08d59c5fd935f05cf556a4e8c4c68ccbb7bcb3a401ad09fe3720e3c31f5fdac 1747
+module meta meta.wasm sha256:ff16f6577e465d2f34aa47208103483854fcebad7fbed7c6ce496da22da47e86 492 kind=0
+leaf meta 0 "eve.set/collect-hamt-diff-offsets"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

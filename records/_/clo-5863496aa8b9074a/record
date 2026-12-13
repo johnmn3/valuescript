@@ -1,0 +1,11 @@
+vs-record 1
+name clo-5863496aa8b9074a
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-5863496aa8b9074a clo-5863496aa8b9074a.wasm sha256:61a1dfb062861493b5b7e094a9f2a34467701bde5bcba166c00021d862a2a3fb 626 kind=1 cid=clo-5863496aa8b9074a capc=2 argc=1 arity=67
+leaf clo-5863496aa8b9074a 0 "-empty"
+leaf clo-5863496aa8b9074a 1 "vs.core/rt-get-door"
+leaf clo-5863496aa8b9074a 2 "vs.core/prog--get--2"
+leaf clo-5863496aa8b9074a 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

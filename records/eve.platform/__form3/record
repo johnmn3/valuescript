@@ -1,0 +1,10 @@
+vs-record 1
+name eve.platform/__form3
+source vendor/eve/src/eve/platform.cljc
+span sha256:f99d452f8e184f442d7b7f9e00e91f472a23ee646648f53f0975a206eaed3b67 371
+module meta meta.wasm sha256:10ace6a285af42e96f292a1392ea6214fdb52eb80b7e27c68502d9e518cda2be 484 kind=0
+leaf meta 0 "eve.platform/hash-ordered"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

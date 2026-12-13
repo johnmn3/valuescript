@@ -1,0 +1,11 @@
+vs-record 1
+name clo-d83f9a75c253471c
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c10f07543a5151b2ba4f95adf58651d11f4b7db6a5563bd6fa88da162d31d531 87
+module clo-d83f9a75c253471c clo-d83f9a75c253471c.wasm sha256:808c60394e804d9e7ba5ad68b660edb94748eb12016acb228b053c3351545e0d 636 kind=1 cid=clo-d83f9a75c253471c capc=2 argc=1 arity=67
+leaf clo-d83f9a75c253471c 0 "-pool-descriptor"
+leaf clo-d83f9a75c253471c 1 "vs.core/rt-get-door"
+leaf clo-d83f9a75c253471c 2 "vs.core/prog--get--2"
+leaf clo-d83f9a75c253471c 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/thaw-instance
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:64757f79debbde3a690e936f8e4ec4f97cc8b9d1b0bcc27cf64b2473f7bab496 248
-module meta meta.wasm sha256:ae78fe2bd82ce0d6c9d896eaabad9394c68f3426914c312960ce4b8fc463baff 896 kind=0
-module fn fn.wasm sha256:012b1030b52dc77ab275284ef04b844a41efc9787bbda0f78e2388ebb6c04520 751 kind=1 arity=65
+module meta meta.wasm sha256:5cd0c9c7335f51fe6e18ba8d786ddbd703c809ec78f21cf5a265981b1c843fdb 910 kind=0
+module fn fn.wasm sha256:37277c77e07757c79132311618d23b4deb9b12838ac27eea2f2434f45704b34b 745 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/thaw-instance"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The generated -thaw body: a flat value's persistent form\x0a   through eve.flat.freeze's registered materializer."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.sister/thaw-hook"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -29,4 +30,4 @@ leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "ex-info"
 leaf fn 7 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

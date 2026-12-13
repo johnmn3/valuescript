@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/retire!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:ed1fd01cb4644f4741ce262dde188e3c936baa831fe49d47d48783c1ce66910d 241
-module meta meta.wasm sha256:070b2f2fdfdd7f1970a758603e11e17c440bff07d6021cfd20ab7ae3aba391a1 909 kind=0
-module fn fn.wasm sha256:5bfa171bba26da5f147b3416f94e3b177f31d44606c5e8012449afcd9c09ef0a 1077 kind=1 arity=65
+module meta meta.wasm sha256:0580da822e05264a6a3b9bd66924029ab9f04c8d99f28e70825278867eb1026e 923 kind=0
+module fn fn.wasm sha256:1540f53550fa927d076cf688c60701efb5d1eda0d5ce880ae371dedb97555309 1220 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/retire!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,20 +16,23 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A cached thread's keep-alive expired: it may end while the pool keeps its warm minimum."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:opts"
-leaf fn 1 "get"
-leaf fn 2 "\x02:core"
-leaf fn 3 "identity"
-leaf fn 4 "\x02:state"
-leaf fn 5 "clo-68e2386d8dfa2fb5"
-leaf fn 6 "deref"
-leaf fn 7 "compare-and-set!"
-leaf fn 8 "some?"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:core"
+leaf fn 4 "identity"
+leaf fn 5 "\x02:state"
+leaf fn 6 "clo-8a08f42067367587"
+leaf fn 7 "deref"
+leaf fn 8 "compare-and-set!"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "some?"
 inline eve.thread.cell/cas!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

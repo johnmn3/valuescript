@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/bytes-header-tag
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:857912312e92cf72bdf613dcd47f740c07ee21d516fbed50049c2d3ddb04ff80 283
-module meta meta.wasm sha256:83d4940c0520e3cd4186897a36d7e590c0c3aeb4e3e5e37579fd5617dc745092 988 kind=0
+module meta meta.wasm sha256:81bec176f64760d301beada02ae7a2f59f6f064b4d81298a1fdb0c90d9841add 1002 kind=0
 module fn fn.wasm sha256:0bd6e8fda2cb04932b12400a40658de809a67b48fff20344f58e1bf9d7709754 595 kind=1 arity=65
 leaf meta 0 "eve.codec/bytes-header-tag"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Create a 3-byte prefix [0xEE 0xDB tag]. Only used for variable-size types\x0a   that need a fresh array. Fixed-size types use cached constants or put-* helpers."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01tag"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "byte-array"
 leaf fn 1 "eve.codec/MAGIC-0"
 leaf fn 2 "lookup-value"
@@ -28,4 +29,4 @@ leaf fn 3 "aset"
 leaf fn 4 "eve.codec/MAGIC-1"
 leaf fn 5 "vs.core/num-ubyte"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/body-slot
 source vendor/eve/src/eve/jlog.cljc
 span sha256:6cfa39bbbca70b32ed7a5769796c4c42f3d914c19e06e90ef5c1921b932f151d 252
-module meta meta.wasm sha256:f0acdc9a0cfff626c62e2a2e891f7e1dcafd52c6170a18351313cf71f4ebfcf9 1046 kind=0
+module meta meta.wasm sha256:3da709054c4a43b7a8551932924286f9d2ff097379cf8fc2d7c55e2ab590c414 1060 kind=0
 module fn fn.wasm sha256:50a7a0197444b7ff8d280161cfba974758b89e9df140da2b6283b48790860fad 2574 kind=1 arity=65
 leaf meta 0 "eve.jlog/body-slot"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,9 +20,10 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01bytes"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "aget"
 leaf fn 2 "vs.core/rt-long-of"
@@ -32,4 +33,4 @@ leaf fn 5 "vs.core/num-long"
 leaf fn 6 "vs.core/num-bnot"
 inline eve.jlog/get-i32
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

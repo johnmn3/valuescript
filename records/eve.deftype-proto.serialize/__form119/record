@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.serialize/__form119
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:34b93dfe3a794f89d87eae6141434e4c9e22f3ca04017b8ffb70e98bd9ea707e 137
+module meta meta.wasm sha256:7ecfd4c87ec6590dcb5effd557d4e02c5284fbc0e71fc71da44b4c0606f728de 503 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/read-value-block"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

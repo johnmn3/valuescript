@@ -2,22 +2,9 @@ vs-record 1
 name eve.flat.chunk/__form67
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6099c2bf06cd87db5a06752768fa668178e88e6d4a5060fcc87d73263c282a2c 1135
-module meta meta.wasm sha256:a6f4572f6756da3d02d2859478296cf6dc7bb8c8d727bf3e4ca9b28989dd6fee 792 kind=0
+module meta meta.wasm sha256:698c9be941dfbc1fc472d23c6487d95497fa12cc97cc412270b44bb9b26c05ae 488 kind=0
 leaf meta 0 "eve.flat.chunk/plain-integer?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01plain-integer?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-inline vs.interop/instance-of?
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

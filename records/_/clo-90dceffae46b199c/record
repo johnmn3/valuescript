@@ -1,0 +1,11 @@
+vs-record 1
+name clo-90dceffae46b199c
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-90dceffae46b199c clo-90dceffae46b199c.wasm sha256:ab42b0871ed6828345f0813626a95c52d946e8922bb29d8fc3b169db0b6d45c7 625 kind=1 cid=clo-90dceffae46b199c capc=2 argc=1 arity=67
+leaf clo-90dceffae46b199c 0 "-rest"
+leaf clo-90dceffae46b199c 1 "vs.core/rt-get-door"
+leaf clo-90dceffae46b199c 2 "vs.core/prog--get--2"
+leaf clo-90dceffae46b199c 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,23 +2,27 @@ vs-record 1
 name eve.flat.chunk/scan-map!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-order 1000000
-module fn fn.wasm sha256:fe18d094a859b487c3fb2d9cfc8f74d5ecc8d962da2a5e23279f552633b9b70b 2169 kind=1 arity=68
+order 1
+module fn fn.wasm sha256:4daae6603265b129be04af525889a08ed55153cac14a271cd10e5d06d675ac97 2346 kind=1 arity=68
 leaf fn 0 "vs.core/rt-kvec?"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "seq"
-leaf fn 3 "first"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "nth"
-leaf fn 6 "eve.flat.chunk/scan!"
-leaf fn 7 "lookup-value"
-leaf fn 8 "apply"
-leaf fn 9 "next"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "eve.flat.chunk/shaped-keys"
-leaf fn 12 "containsKey"
-leaf fn 13 "vs.interop/invoke"
-leaf fn 14 "put"
-leaf fn 15 "size"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "seq"
+leaf fn 4 "first"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "nth"
+leaf fn 9 "eve.flat.chunk/scan!"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "apply"
+leaf fn 13 "next"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "eve.flat.chunk/shaped-keys"
+leaf fn 16 "containsKey"
+leaf fn 17 "vs.interop/invoke"
+leaf fn 18 "put"
+leaf fn 19 "size"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

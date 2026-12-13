@@ -1,0 +1,12 @@
+vs-record 1
+name clo-6bfa3000007cd2ea
+source vendor/eve/src/eve/type_readers.cljc
+span sha256:79656c36ae93da113dfe3efff27f7e240707d849d20d61b1ad68e350bbbcd8ce 499
+module clo-6bfa3000007cd2ea clo-6bfa3000007cd2ea.wasm sha256:fd889270c7022dd2816605841c6d7cc953411abaf8b421c3b64210b5c6518b2e 589 kind=1 cid=clo-6bfa3000007cd2ea capc=1 argc=1 arity=66
+leaf clo-6bfa3000007cd2ea 0 "pr-str"
+leaf clo-6bfa3000007cd2ea 1 " "
+leaf clo-6bfa3000007cd2ea 2 "vs.core/rt-get-door"
+leaf clo-6bfa3000007cd2ea 3 "vs.core/prog--get--2"
+leaf clo-6bfa3000007cd2ea 4 "str"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

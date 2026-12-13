@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.task/__form11
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:fe48b9f6c052d7ac717694c48f173382a5f7438cccb4fc5e00ac2dac6bdb318c 676
+module meta meta.wasm sha256:f121ca30db6da662322441685e6732de2c314806f3194c4c67019d8ab5176591 482 kind=0
+leaf meta 0 "eve.thread.task/task-fn"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

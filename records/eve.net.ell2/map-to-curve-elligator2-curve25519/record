@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/map-to-curve-elligator2-curve25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:8f247faec6f9aee1d59a010d727c4d6ce41bdd17fee9abc5d42b5cc67ec9f263 1207
-module meta meta.wasm sha256:42d2c9a81d6b2903d74dacbc1b67d5349267c3c5f3f24dc722a6543b3f0df8bf 887 kind=0
-module fn fn.wasm sha256:4460c4baa03fc429a4c38b3eafc749cd5a8c2f329f6d49c5eba1777c5e85bb37 1928 kind=1 arity=66
+module meta meta.wasm sha256:ba29b14fa14f018db6d6aff3acd63306fe928dd82109ff05487e2ed6f26fa26f 896 kind=0
+module fn fn.wasm sha256:f69bfb27f0877397fe0d3980016f63e0dc96fc23d6beef4602e66270787a3eae 2089 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/map-to-curve-elligator2-curve25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "Appendix G.2.1: (xn xd yn yd) on curve25519"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01modpow"
 leaf meta 12 "\x01u"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/fmul"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "lookup-value"
@@ -37,11 +38,13 @@ leaf fn 12 "eve.net.ed25519/unpack25519"
 leaf fn 13 "eve.net.ed25519/SQRTM1"
 leaf fn 14 "vs.core/num-equals"
 leaf fn 15 "eve.net.ell2/C2"
-leaf fn 16 "nth"
-leaf fn 17 "vs.core/num-mod"
-leaf fn 18 "eve.net.ed25519/gf0"
-leaf fn 19 "vs.core/num-sub"
-leaf fn 20 "vs.core/num-not-equals"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 18 "vs.core/prog--nth--2"
+leaf fn 19 "vs.core/num-mod"
+leaf fn 20 "eve.net.ed25519/gf0"
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "vs.core/num-not-equals"
 inline eve.net.ed25519/fadd
 inline eve.net.ed25519/fsq
 inline eve.net.ell2/cmov
@@ -50,4 +53,4 @@ inline eve.net.ell2/fneg
 inline eve.net.ell2/fpow2523
 inline eve.net.ell2/sgn0
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/tail-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9ebd4175f0e25420b27ae784e682ac130be7b7f407beceb5f84d76b23c1d7109 56
-module meta meta.wasm sha256:ace9fff14eae43c21293b53f91b08653263539d3b6ae9bcfd7a4c66284f3c1d7 768 kind=0
+module meta meta.wasm sha256:85b90a9181e31f0f61f3e47415a3ef00d2a1b470268a6a06e3a075b411e5982b 786 kind=0
 module fn fn.wasm sha256:f698451e64b2864a0996ce603e56f4c6f4aa3f112d07634f8d4b3436430fb1df 561 kind=1 arity=65
 leaf meta 0 "eve.jlog/tail-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,15 +14,16 @@ leaf meta 6 "\x01tail-off"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01k"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/STRIPE_BASE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.jlog/STRIPE_STRIDE"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

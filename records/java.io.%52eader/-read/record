@@ -2,10 +2,9 @@ vs-record 1
 name java.io.Reader/-read
 source src/java/io/Reader.vs
 span sha256:206800cd3266c2d151718f6843f58c61190fc2560780ec8efbd1140c3073959d 360
-order 1000000
 module fn fn.wasm sha256:6847e15bbb75f23b3261b397b3b8f2b6efed03b74ddb98047e29ef43862605ed 650 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:d4cd0d323436ce7531eb19b106ae87b0338192305521b7d597d84a19d5738775 508 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:f92938a6c30432d74888a3211c0fac4ac019e20e2963a1df859de5a5148cd9c9 2119 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:bcae0c65fad1e481ce150e68d73a5a61b2233f1700b755d0a55c0c8c202d244d 2091 kind=1 arity=68
 leaf fn 0 "-readChars"
 leaf fn 1 "vs.interop/invoke"
 leaf fn 2 "first"
@@ -36,4 +35,4 @@ leaf fn.2 20 "nth"
 leaf fn.2 21 "char"
 leaf fn.2 22 "aset"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

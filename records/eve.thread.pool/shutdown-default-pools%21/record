@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/shutdown-default-pools!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:363a961c754888d7f6716feeb545fbc402234c3b6fd86883487f7ba84f3cfad4 293
-module meta meta.wasm sha256:a3ddae2f52bf666fc3609c54aca37b58764cc7987743182722f2111e7ee9f94f 903 kind=0
-module fn fn.wasm sha256:28d89aa2ec84fc90e42c2fa441941ac5e99300488d8d191601a9c9d937806eff 2176 kind=1 arity=64
+module meta meta.wasm sha256:af8d9599677c6867f830e1f51c20df9c6ed6dd8ca8af5d0adcc440051f642466 917 kind=0
+module fn fn.wasm sha256:0d78b312e47e5c8f0e0eee805906eacc3d13d26388f65621158e30c8d95a754f 2371 kind=1 arity=64
 leaf meta 0 "eve.thread.pool/shutdown-default-pools!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,30 +15,35 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
 leaf meta 9 "Shut the default pools down (as shutdown-agents does for Clojure's): an isolate's workers keep its process alive."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "list"
-leaf meta 12 "zipmap"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/defaults"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-793b5e033830fedf"
 leaf fn 3 "deref"
 leaf fn 4 "compare-and-set!"
-leaf fn 5 "nth"
-leaf fn 6 "vals"
-leaf fn 7 "vs.core/rt-kvec?"
-leaf fn 8 "vs.core/char-count"
-leaf fn 9 "seq"
-leaf fn 10 "first"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "eve.thread.pool/IExecutor--vs-t--shutdown!"
-leaf fn 13 "vs.core/rt-ptc-call1"
-leaf fn 14 "eve.thread.pool/IExecutor--vs-t--await-termination"
-leaf fn 15 "vs.core/rt-ptc-call2"
-leaf fn 16 "next"
-leaf fn 17 "vs.core/num-add"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "nth"
+leaf fn 7 "vals"
+leaf fn 8 "vs.core/rt-kvec?"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "seq"
+leaf fn 12 "first"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/rt-nth-door"
+leaf fn 15 "vs.core/prog--nth--2"
+leaf fn 16 "eve.thread.pool/IExecutor--vs-t--shutdown!"
+leaf fn 17 "vs.core/rt-ptc-call1"
+leaf fn 18 "eve.thread.pool/IExecutor--vs-t--await-termination"
+leaf fn 19 "vs.core/rt-ptc-call2"
+leaf fn 20 "next"
+leaf fn 21 "vs.core/num-add"
 inline eve.thread.cell/cas!
 inline eve.thread.pool/await-termination
 inline eve.thread.pool/shutdown!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

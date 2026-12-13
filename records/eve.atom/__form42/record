@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form42
+source vendor/eve/src/eve/atom.cljc
+span sha256:b98181caa838da39c4c5bfb8f9c5b29ddd314a3ef8a71baf2e79b1386c6e82df 362
+module meta meta.wasm sha256:8a2e188b231d8a71fa0c9d4b925234748c05ff1787d59f700a3881de60c188e1 474 kind=0
+leaf meta 0 "eve.atom/now-ms"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

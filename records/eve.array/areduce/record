@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/areduce
 source vendor/eve/src/eve/array.cljc
 span sha256:812f440d5637ddaf243d03bac192747840e3d27dffcf8f7e27bece2d72d7383b 386
-module meta meta.wasm sha256:1ce242e1971af34ae1b96062901f0fdbda6ab5fe3d7602998206469ae7b9c2ff 991 kind=0
+module meta meta.wasm sha256:7e98db965483bb3c8da6dee2d01334c690251e0c609b3c9fa2e36da191ca10c0 1005 kind=0
 module fn fn.wasm sha256:1c0b33bd8088922e4fad79beb067d64b9e7ea7a8b61621357efcdabb013e25de 2444 kind=1 arity=67
 leaf meta 0 "eve.array/areduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -22,9 +22,10 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01init"
 leaf meta 17 "\x01f"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -46,4 +47,4 @@ leaf fn 17 "vs.core/num-inc"
 inline eve.array/aget
 inline eve.core/count
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

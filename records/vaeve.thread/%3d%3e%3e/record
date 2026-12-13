@@ -3,7 +3,7 @@ name vaeve.thread/=>>
 source vendor/eve/src/eve/thread.cljc
 span sha256:4b34afd54d1d82791ca30f2f3088b7f6966b2f085fb0f9371cdd57361e97255f 832
 module meta meta.wasm sha256:51cfcdb4c9b0213f72fe8ba06e9a7a1a7cf3aead48f3ed6a9b149f1af42899f8 538 kind=0
-module meta.1 meta.1.wasm sha256:9aedf6bcc719f77f2af851717d2caa803fd3df8a8298ab7155a561d90ccb9f76 1494 kind=0
+module meta.1 meta.1.wasm sha256:783442fb4cad1794cb1a58a30a95785fb5a6795a7bb66a9f4b02684b5d00b903 1514 kind=0
 module meta.2 meta.2.wasm sha256:51cfcdb4c9b0213f72fe8ba06e9a7a1a7cf3aead48f3ed6a9b149f1af42899f8 538 kind=0
 module meta.3 meta.3.wasm sha256:706072985768b8c101c26d8cc82c14ffd7e48c134758f0d42b8d09ebdce58ee7 449 kind=0
 leaf meta 0 "\x01vaeve.thread/=>>"
@@ -23,13 +23,14 @@ leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01x"
 leaf meta.1 10 "\x01&"
 leaf meta.1 11 "\x01forms"
-leaf meta.1 12 "list"
-leaf meta.1 13 "\x02:doc"
-leaf meta.1 14 "->> whose runs of registered transducers are composed (injest's x>>): each run of chunk-separable ones (map filter\x0a   remove keep mapcat cat replace) folded over *pool* (else the :compute pool), read at the call, in chunks sized from\x0a   measurement, lazily; the others \xe2\x80\x94 dedupe, take-while, halt-when and random-sample (injest's parallel set had them:\x0a   they are not chunk-separable, P\xc2\xa71.5), drop-while, take, drop, take-nth, partition-all, partition-by, distinct,\x0a   interpose, map-indexed, keep-indexed \xe2\x80\x94 stepped here, in order; every other form a ->> step. Equal to ->> (as\x0a   eve.thread.fold/xf-seq where ->> has no meaning: cat, halt-when). The call's bindings reach every chunk."
-leaf meta.1 15 "zipmap"
-leaf meta.1 16 "merge"
-leaf meta.1 17 "\x02:macro"
-leaf meta.1 18 "vs.core/prog-h-def-meta!"
+leaf meta.1 12 "vs.core/rt-vec-lit"
+leaf meta.1 13 "list"
+leaf meta.1 14 "\x02:doc"
+leaf meta.1 15 "->> whose runs of registered transducers are composed (injest's x>>): each run of chunk-separable ones (map filter\x0a   remove keep mapcat cat replace) folded over *pool* (else the :compute pool), read at the call, in chunks sized from\x0a   measurement, lazily; the others \xe2\x80\x94 dedupe, take-while, halt-when and random-sample (injest's parallel set had them:\x0a   they are not chunk-separable, P\xc2\xa71.5), drop-while, take, drop, take-nth, partition-all, partition-by, distinct,\x0a   interpose, map-indexed, keep-indexed \xe2\x80\x94 stepped here, in order; every other form a ->> step. Equal to ->> (as\x0a   eve.thread.fold/xf-seq where ->> has no meaning: cat, halt-when). The call's bindings reach every chunk."
+leaf meta.1 16 "zipmap"
+leaf meta.1 17 "merge"
+leaf meta.1 18 "\x02:macro"
+leaf meta.1 19 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "\x01vaeve.thread/=>>"
 leaf meta.2 1 "make-fn-value"
 leaf meta.2 2 "make-variadic-fn"
@@ -38,4 +39,4 @@ leaf meta.2 4 "make-arity-fn"
 leaf meta.3 0 "eve.thread/=>>"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

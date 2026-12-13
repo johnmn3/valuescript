@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.cell/__form18
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:0cea5e9bb6c72ff2eebcc1db0bf1bd66d17a23c2dbbd51fa0fa2a7ed58455b40 166
+module meta meta.wasm sha256:b0e6a05c39b2e4ced7888e7a21c1da136702418993f54fd25f3a9eaf6a7d17f4 485 kind=0
+leaf meta 0 "eve.thread.cell/loop-state"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

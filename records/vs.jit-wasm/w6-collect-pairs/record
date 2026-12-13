@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-collect-pairs
 source src/vs/jit_wasm.vs
 span sha256:258b004b9714d34ca8aa923dc2c9adea546b6a61d0fcfd8f7cc8d8253ffb0933 1030
-module fn fn.wasm sha256:02cb4d32eea04c13ddd297da40d693f52c0aa428c960af8e88af09d9882171af 3802 kind=1
+module fn fn.wasm sha256:213c2f01c2a0bbe3628789f0d114d22d9daf1f5e9be680b687791ce62639d020 3824 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "body"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -15,13 +15,14 @@ leaf fn 8 "forms"
 leaf fn 9 "vs.jit-wasm/w5-value-mt"
 leaf fn 10 "bindSlot"
 leaf fn 11 "vs.jit-wasm/w5-env-put"
-leaf fn 12 "vs.jit-wasm/-ACCB-TK"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.jit-wasm/-acc-append"
-leaf fn 15 "vs.jit-wasm/frame-create"
-leaf fn 16 "conj"
-leaf fn 17 "vs.jit-wasm/w5-collect-pairs"
-leaf fn 18 "vs.jit-wasm/w6-collect-pairs"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.jit-wasm/-ACCB-TK"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.jit-wasm/-acc-append"
+leaf fn 16 "vs.jit-wasm/frame-create"
+leaf fn 17 "conj"
+leaf fn 18 "vs.jit-wasm/w5-collect-pairs"
+leaf fn 19 "vs.jit-wasm/w6-collect-pairs"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/catch-body
 inline vs.jit-wasm/catch-count
@@ -33,4 +34,4 @@ inline vs.jit-wasm/try-catches
 inline vs.jit-wasm/try-finally
 inline vs.jit-wasm/w6-tail-throw-expr
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

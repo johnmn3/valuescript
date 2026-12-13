@@ -1,0 +1,28 @@
+vs-record 1
+name clo-f80ab273ba58e22f
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:765c5e20d986b5b230a313f831ce11ec86bdb78de9d4df1f5b1773079d2d6691 1211
+module clo-f80ab273ba58e22f clo-f80ab273ba58e22f.wasm sha256:cf0d398923c35c951101eb809ab9e92fc2cfd0e769ec7d7ccbc60e58a42359fa 2288 kind=1 cid=clo-f80ab273ba58e22f capc=0 argc=1 arity=65
+leaf clo-f80ab273ba58e22f 0 "deref"
+leaf clo-f80ab273ba58e22f 1 "\x02:queued"
+leaf clo-f80ab273ba58e22f 2 "\x02:state"
+leaf clo-f80ab273ba58e22f 3 "vs.core/rt-get-door"
+leaf clo-f80ab273ba58e22f 4 "vs.core/prog--get--2"
+leaf clo-f80ab273ba58e22f 5 "identical?"
+leaf clo-f80ab273ba58e22f 6 "\x02:pool"
+leaf clo-f80ab273ba58e22f 7 "eve.thread.cell/pools"
+leaf clo-f80ab273ba58e22f 8 "lookup-value"
+leaf clo-f80ab273ba58e22f 9 "some?"
+leaf clo-f80ab273ba58e22f 10 "eve.thread.cell/IPoolEngine--vs-t--threadless?"
+leaf clo-f80ab273ba58e22f 11 "vs.core/rt-ptc-call1"
+leaf clo-f80ab273ba58e22f 12 "\x02:not-before"
+leaf clo-f80ab273ba58e22f 13 "System/currentTimeMillis"
+leaf clo-f80ab273ba58e22f 14 "vs.core/num-ge"
+leaf clo-f80ab273ba58e22f 15 "\x02:any"
+leaf clo-f80ab273ba58e22f 16 "eve.thread.cell/IPoolEngine--vs-t--help"
+leaf clo-f80ab273ba58e22f 17 "eve.thread.cell/*loop*"
+leaf clo-f80ab273ba58e22f 18 "\x02:member"
+leaf clo-f80ab273ba58e22f 19 "vs.core/rt-same?"
+leaf clo-f80ab273ba58e22f 20 "vs.core/num-equals"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

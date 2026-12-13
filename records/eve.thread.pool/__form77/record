@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.pool/__form77
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:28c9834a4e9a5b917a9d45610377eb8bb331c01467c1bf7a389c688e1bba3e1d 987
+module meta meta.wasm sha256:716ee5bf37c710a181bab38e76b6c21591a877e66dde87727df0103d7b19f0ff 489 kind=0
+leaf meta 0 "eve.thread.pool/scheduled-pool"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

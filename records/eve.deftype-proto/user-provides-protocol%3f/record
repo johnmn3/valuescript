@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto/user-provides-protocol?
 source vendor/eve/src/eve/deftype_proto.cljc
 span sha256:c9ea825652cf2705e54ec3f0a2069747fdecc9397c960b77f80c78e30f157818 108
-module meta meta.wasm sha256:306ee380c7c4c3b98a952f9036aa4927965e886759267eadc0cc938010595a0c 793 kind=0
-module fn fn.wasm sha256:9237ef9e0404e12b439317fd077e72356c0299d824e376ec35b3b6a56c2973e7 565 kind=1 arity=66
+module meta meta.wasm sha256:57ff4dd9c97cbe4b1298f18690823353e983429593734370428320a33f397413 807 kind=0
+module fn fn.wasm sha256:6d528cc8fa1a0fcfdac0824f55ccde283b6f9b43bb7ba0fdef3c57402cb0ec42 565 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto/user-provides-protocol?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,10 +15,11 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01parsed-protos"
 leaf meta 10 "\x01proto-sym"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-d3f0f48f424d2dc2"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-47ac160b186f2bc8"
 leaf fn 1 "some"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

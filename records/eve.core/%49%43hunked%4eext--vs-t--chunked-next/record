@@ -7,7 +7,7 @@ module value value.wasm sha256:19203fbdcbb17a4578c13ee15e49c402620eb2e5c66ce0e4a
 module meta meta.wasm sha256:5769118be4ec6eebd26a89748361a624c370c1087c9edb558041c0378b62060d 506 kind=0
 module meta.1 meta.1.wasm sha256:7dbd30a0fa8af24099e8e5468d0e145ab0a95dce8c02f4b6f78261a14fb13aa0 603 kind=0
 module meta.2 meta.2.wasm sha256:b99fde05f71692e4ae8bf4ef53a0420745fb22989c1d92b5744dd426ce0191b6 556 kind=0
-module meta.3 meta.3.wasm sha256:9e9ece25aa04a18ae2e3a6d84bb979fadc02b981440b1d504798db59d937230b 722 kind=0
+module meta.3 meta.3.wasm sha256:1615b6eeaaccab9e88b0718cf1b8884c207c1bf1588f28bc7b949fd9a9808fff 739 kind=0
 leaf value 0 "eve.core/IChunkedNext--vs-t--chunked-next"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -33,8 +33,9 @@ leaf meta.3 6 "\x01-chunked-next"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

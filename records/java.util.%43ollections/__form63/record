@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Collections/__form63
+source src/java/util/Collections.vs
+span sha256:981a819f2eae999c92bba01d838b771c30612c495f0dfc70a4844a14602a8573 200
+module meta meta.wasm sha256:177977e7c4d4c754d07aab71036b31fd5872e1df26487998ee1fb9bb1c2f80fd 495 kind=0
+leaf meta 0 "java.util.Collections/indexOfSubList"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

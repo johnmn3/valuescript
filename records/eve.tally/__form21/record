@@ -1,0 +1,10 @@
+vs-record 1
+name eve.tally/__form21
+source vendor/eve/src/eve/tally.cljc
+span sha256:902a42944e95e963031f5a9364caba57f7bfb34535ff3ca065b72ee791fef5f3 488
+module meta meta.wasm sha256:86d0903503536c96f8b98aa0369cbc4d26ea4f7e6c144807f1621e8a3e1ea0d8 478 kind=0
+leaf meta 0 "eve.tally/hamt-refs"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

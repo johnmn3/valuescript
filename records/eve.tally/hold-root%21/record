@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/hold-root!
 source vendor/eve/src/eve/tally.cljc
 span sha256:f7076d5873106f22c5a73b4491d70324df9e09345251b7c0ab27788c8ad8f6c7 859
-module meta meta.wasm sha256:6183f3211446e3394048e87e51cfda94a128f0171e634c2126a7adc00d55f9c5 1425 kind=0
-module fn fn.wasm sha256:1c9d4e49c782f9e2a91be6adebecb1a946257ef882b5484885b3a1188453f0cb 12765 kind=1 arity=66
+module meta meta.wasm sha256:27bbc3c6735b93539b4b0bc6b70797e095fb448a7beaff52e2a8cf9af689af50 1434 kind=0
+module fn fn.wasm sha256:7f98a66f4f44245cbdc98e7a2acb49c1439c8faf529ba6af1f0e56399ab1d130 15255 kind=1 arity=66
 leaf meta 0 "eve.tally/hold-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "An atom slot's hold of root value ptr, taken BEFORE the CAS that pu
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01ptr"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
@@ -50,10 +51,22 @@ leaf fn 25 "vs.core/num-ge"
 leaf fn 26 "vs.core/num-le"
 leaf fn 27 "\x02:deftype"
 leaf fn 28 "\x02:opaque"
-leaf fn 29 "eve.tally/hold!"
-leaf fn 30 "vs.core/num-long"
-leaf fn 31 "mmap/i32"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "seq"
+leaf fn 31 "peek"
+leaf fn 32 "nth"
+leaf fn 33 "pop"
+leaf fn 34 "eve.tally/readable?"
+leaf fn 35 "eve.tally/hold-one!"
+leaf fn 36 "\x02:new"
+leaf fn 37 "identical?"
+leaf fn 38 "\x02:norow"
+leaf fn 39 "eve.tally/refs"
+leaf fn 40 "into"
+leaf fn 41 "vs.core/num-long"
+leaf fn 42 "mmap/i32"
+inline eve.tally/hold!
 inline eve.tally/live?
 inline eve.tally/root-kind
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -3,7 +3,6 @@ clojure.core/first
 clojure.core/list
 clojure.core/merge
 clojure.core/next
-clojure.core/nth
 clojure.core/seq
 clojure.core/with-meta
 eve.flat-io/buf
@@ -24,7 +23,6 @@ eve.flat.chunk/write-shapetab!
 eve.flat.chunk/write-symtab!
 eve.flat.chunk/write-typetab!
 eve.host/try-any
-get
 seq
 vs.core/char-count
 vs.core/num-add
@@ -36,11 +34,16 @@ vs.core/num-inc
 vs.core/num-int
 vs.core/num-lt
 vs.core/num-pos?
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/prog-h-catch?
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

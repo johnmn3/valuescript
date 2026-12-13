@@ -1,0 +1,10 @@
+vs-record 1
+name eve.obj/__form23
+source vendor/eve/src/eve/obj.cljc
+span sha256:685b5a802daf31aa835e0df028a24506b0e97f583adf39806bae120ea6ba7ccf 224
+module meta meta.wasm sha256:918551fdf8cc2d893f9f39dddee17ed1554e671e01b35186e6f7e7fe57e93654 477 kind=0
+leaf meta 0 "eve.obj/get-schema"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

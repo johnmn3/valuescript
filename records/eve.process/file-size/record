@@ -2,8 +2,8 @@ vs-record 1
 name eve.process/file-size
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:647be9b252beb31f18c9d670d2d19db8d857f5e9885bc3077e8317e171ea4a83 297
-module meta meta.wasm sha256:8d524b6cfe49f0261e12936d3bb7a33a21239b8a62c03ae6aee7f7c6822e7b6a 963 kind=0
-module fn fn.wasm sha256:c4b1a5485d960c7703a8d8ec68101bc7791438b584870ba4b7ac9b4b1fa12c03 557 kind=1 arity=65
+module meta meta.wasm sha256:f99dc7b83da923902b7ca311a176ad5ce35e198a90f50663bcabb49ae3ed6792 977 kind=0
+module fn fn.wasm sha256:c7f99c565371b0e94feb623d225985b1659ae357b3d734a16eb048d3a7fea42d 551 kind=1 arity=65
 leaf meta 0 "eve.process/file-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,14 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The size in bytes of the file at path, or nil when there is none. Not on this host yet: a legacy journal\x0a   migration (eve.jlog, eve-mmap-journal-plan \xc2\xa74.7) refuses here rather than guess."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01path"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.process: file-size is not on this host"
 leaf fn 1 "\x02:path"
 leaf fn 2 "vs.core/rt-kvmap-own"
 leaf fn 3 "ex-info"
 leaf fn 4 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

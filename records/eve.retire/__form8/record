@@ -1,0 +1,10 @@
+vs-record 1
+name eve.retire/__form8
+source vendor/eve/src/eve/retire.cljc
+span sha256:cb6a15428cc8e6254117aa66f41d5d550117211ba2fade936b90a335b807472e 269
+module meta meta.wasm sha256:5c0d9aedc8b6fe8c9ae1f0c04ea71a5722d1390445905964468604d959855fd5 475 kind=0
+leaf meta 0 "eve.retire/slots"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

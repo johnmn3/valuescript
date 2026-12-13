@@ -2,7 +2,7 @@ vs-record 1
 name eve.guard/check!
 source vendor/eve/src/eve/guard.clj
 span sha256:fb58daa2feffade9f6a10dcf30781193f11f9b1de7fe970fb68d2f5612864379 206
-module meta meta.wasm sha256:0fa2b4db7b6bd2e0722903cf2d8a9b5a99f282faca9e1f380dd2be23949ae841 707 kind=0
+module meta meta.wasm sha256:be86e6ed2bd9b76ab1700a83d50b840e3a4467a438e81224b058a1111b6539e0 724 kind=0
 module fn fn.wasm sha256:9a35b42c2460bb88a9412f264b2f2e8677396d8cc5cba6d67e921704f38c3a51 1573 kind=1 arity=65
 leaf meta 0 "eve.guard/check!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,9 +14,10 @@ leaf meta 6 "\x01check!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01c"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay--536323654"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:open?"
@@ -30,4 +31,4 @@ leaf fn 9 "ex-info"
 leaf fn 10 "throw-error"
 inline eve.guard/valid?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/readable?
 source vendor/eve/src/eve/tally.cljc
 span sha256:a90fdcf87df6335cd6aac72288cbec949c1096028ac0bd5e8d8fe8d049fe9f16 253
-module meta meta.wasm sha256:ba27c5b3c7ca41996f17e2b16cd2fd163710ff3397e6fa988ef0161ec232689f 984 kind=0
-module fn fn.wasm sha256:291af7b5676870cabc9c49e6dba14023909d7ec10b9c9f0493b630dd2a471a08 12388 kind=1 arity=67
+module meta meta.wasm sha256:02d5a54d94ac225bfb2438a0eac0e018e5682b211978c8668a0eb415c9a42f00 990 kind=0
+module fn fn.wasm sha256:ce58c946df0e2aa3ebfa6f544f9f52b0a1720972ce37e776eca995285549b0b1 12562 kind=1 arity=67
 leaf meta 0 "eve.tally/readable?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
 leaf meta 13 "\x01kind"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:opaque"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "\x02:deftype"
@@ -38,9 +39,10 @@ leaf fn 11 "eve.deftype-proto.serialize/type-refs-registry"
 leaf fn 12 "lookup-value"
 leaf fn 13 "deref"
 leaf fn 14 "vs.core/num-int"
-leaf fn 15 "get"
-leaf fn 16 "some?"
-leaf fn 17 "mmap/i32"
+leaf fn 15 "vs.core/rt-get-door"
+leaf fn 16 "vs.core/prog--get--2"
+leaf fn 17 "some?"
+leaf fn 18 "mmap/i32"
 inline eve.tally/type-layout
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

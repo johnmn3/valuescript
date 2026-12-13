@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--juxt--2
 source src/vs/core.vs
 span sha256:bc79bebcd94fa6372cb01b107c07494fc2986c44823383b0b2f92df61e9e3027 46
-module fn fn.wasm sha256:cc586951eca82d09523ffca2a0c2fdab5514e032b4c5e89aecd351e9609f0326 358 kind=1
-leaf fn 0 "vs.core/rt-fobj-jxt"
+module fn fn.wasm sha256:2a5c856557d53bbc94761710784ab3002953f2ba650ad1f29dd6be446700328a 380 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/rt-fobj-jxt"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

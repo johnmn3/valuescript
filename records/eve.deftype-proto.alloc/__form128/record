@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.alloc/__form128
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:b6d229c1bbaeac46585bc6bce708b0a5b7e08aaaa82dbfe3725be1ec99ae500d 417
+module meta meta.wasm sha256:5150a7ad398c207129b9cd49306c1f1631d2c909ae7a09372d0938cba9770d7b 495 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/plumbing-sio"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

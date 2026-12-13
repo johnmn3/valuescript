@@ -1,0 +1,10 @@
+vs-record 1
+name eve.process/__form5
+source vendor/eve/adapters/process/vs/src/eve/process.vs
+span sha256:81d991d3241de19e4ee9e1edba0ca34b69f68b626b8d183ecd047b15cb41747e 26
+module meta meta.wasm sha256:e2a68b98e63779ce8c449cef9ea3438442e29a5ace96a8867389397dddecb782 482 kind=0
+leaf meta 0 "eve.process/stop-timer!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

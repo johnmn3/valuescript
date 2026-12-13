@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Math/negateExact
 source src/java/lang/Math.vs
 span sha256:9a58afda58119c64e837b377913e8ce1517099efaf950f8041cd85b640e47deb 41
-order 1000000
-module fn fn.wasm sha256:fd9359a99c47ae16bee85dbda9824032a1e72bea643967d899d2a2d7679c9625 845 kind=1 arity=65
+module fn fn.wasm sha256:bee2190d5e4b806077e8a4e1c05f99cf7ca2cbb0746ba8d36b1afab065615a01 831 kind=1 arity=65
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "No matching method "
 leaf fn 2 "negateExact"
@@ -18,4 +17,4 @@ leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "vs.core/num-negx"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

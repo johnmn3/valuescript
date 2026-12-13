@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wu-d1
 source src/vs/jit/runtime_abi.vs
 span sha256:9dee8341b36fff55b50c6104217e8bdb215958ae1b1c51ceb050ed2ad688b6cf 27
-module fn fn.wasm sha256:6f0a4074aab3130b09961d22a3efe9cdeb4e2a633a8a3a096278718d52bf60e1 334 kind=1
+module fn fn.wasm sha256:d81d330d73a32ec733c5165311ee88b7a772683fc80ae84a7944ec2f87aba978 356 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

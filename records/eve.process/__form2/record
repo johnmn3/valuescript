@@ -1,0 +1,10 @@
+vs-record 1
+name eve.process/__form2
+source vendor/eve/adapters/process/vs/src/eve/process.vs
+span sha256:fca0bb0701f443a89dda229f7ed6472679ab95ccb99748816ec555e9937ac6b1 40
+module meta meta.wasm sha256:860f09e627ef45bcc002550de7e73c4474e5109efaf3fe0c24203b778b4552e5 480 kind=0
+leaf meta 0 "eve.process/thread-id"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

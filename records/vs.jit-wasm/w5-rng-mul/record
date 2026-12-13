@@ -2,13 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-rng-mul
 source src/vs/jit_wasm.vs
 span sha256:9a6d3738d009d6666e4ab08f4b071916f01dbbff605c3d12eb11b14a6b373aac 344
-module fn fn.wasm sha256:1671af1665e907fff0b64cbcf631d9df46de32808a6e0563fee13fe13dbfa71e 2453 kind=1
+module fn fn.wasm sha256:196bc83d259d6ebc722c8612fc4589ae964396047ca65e2a85fe5dc4aa9c17d7 2475 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "less-or-equal"
+leaf fn 3 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/w5-rng-max
 inline vs.jit-wasm/w5-rng-min
 inline vs.jit-wasm/w5-rng-mk
 inline vs.jit-wasm/w5-rng-within?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

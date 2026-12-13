@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.TimeZone/__form6
+source src/java/util/TimeZone.vs
+span sha256:80fef8986c31f53a9cdfcdc6f06f2dabd2d521efeb3aed9a67cc627f72342e98 93
+module meta meta.wasm sha256:f40756f49e0c512753f17ab9bd381de0acf41a4c939b2e545b858f97c369f4d8 489 kind=0
+leaf meta 0 "java.util.TimeZone/-leap-year?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

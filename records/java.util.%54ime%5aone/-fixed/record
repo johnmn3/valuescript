@@ -2,7 +2,7 @@ vs-record 1
 name java.util.TimeZone/-fixed
 source src/java/util/TimeZone.vs
 span sha256:5fc2d045262ba25ac40531195e5ca946ee36496b7b454cb6cfb39d779ac0ad17 359
-module value value.wasm sha256:66fba1c35bf967b254a46f8f54423053f49eb70ab2d79b3f99244d879e0de78a 1171 kind=2
+module value value.wasm sha256:ee136e6dac0d905ac38bd7cd4065732f714ff43f962c5aa1812c242ae1534b69 1177 kind=2
 leaf value 0 "java.util.TimeZone/-fixed"
 leaf value 1 "EST"
 leaf value 2 "MST"
@@ -14,10 +14,11 @@ leaf value 7 "\x02:dst"
 leaf value 8 "\x02:rule"
 leaf value 9 "\x02:names"
 leaf value 10 "Eastern Standard Time"
-leaf value 11 "vs.core/rt-kvmap-own"
-leaf value 12 "Mountain Standard Time"
-leaf value 13 "Hawaii Standard Time"
-leaf value 14 "zipmap"
-leaf value 15 "vs.core/rt-def-set!"
+leaf value 11 "vs.core/rt-vec-lit"
+leaf value 12 "vs.core/rt-kvmap-own"
+leaf value 13 "Mountain Standard Time"
+leaf value 14 "Hawaii Standard Time"
+leaf value 15 "zipmap"
+leaf value 16 "vs.core/rt-def-set!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

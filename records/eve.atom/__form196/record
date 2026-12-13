@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form196
+source vendor/eve/src/eve/atom.cljc
+span sha256:351e762589d7c691a8cf24f51d691c6b14c8ef7de9aafc8bf8b069973a10e515 82
+module meta meta.wasm sha256:0c2961d4407bb0efca32a1ef376836c727bd4d03b1258e4f37b3a1968e67be12 485 kind=0
+leaf meta 0 "eve.atom/get-current-epoch"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

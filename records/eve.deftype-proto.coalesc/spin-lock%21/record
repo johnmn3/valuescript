@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/spin-lock!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:15c24b88247ab7d67613c0660758c0dea31ec63a7b0d55966fc6b2d4fd451f4a 270
-module meta meta.wasm sha256:a74bc26a31e887bfdc4e0cd3c25301c9686b10121469d2cdc345e43c27949a84 1010 kind=0
+module meta meta.wasm sha256:af1f949e15e1081dd4f32cfa6c7c487584216d41f9b9c2908793b5f91d259c8b 1008 kind=0
 module fn fn.wasm sha256:3043e64be276f9d7b7f7a06ec35fa38104734ac0047b02453babc62f6fcd7d5d 9741 kind=1 arity=69
 leaf meta 0 "eve.deftype-proto.coalesc/spin-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,11 +20,12 @@ leaf meta 12 "\x01dt-off"
 leaf meta 13 "\x01max-desc"
 leaf meta 14 "\x01idx"
 leaf meta 15 "\x01max-retries"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.coalesc/DESC_STATUS"
@@ -50,4 +51,4 @@ leaf fn 21 "vs.core/num-inc"
 leaf fn 22 "vs.core/num-ge"
 inline eve.deftype-proto.coalesc/try-lock!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

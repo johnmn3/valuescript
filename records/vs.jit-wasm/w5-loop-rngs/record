@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-loop-rngs
 source src/vs/jit_wasm.vs
 span sha256:4c1efbb340814b659f0428f6190ce7579279f8535b8e406df516a27c195c2bfa 1712
-module fn fn.wasm sha256:e99ca4d186ff03de61bd51ffb2bc867736a0920df9957cbb2185efe12b0b3e0f 5731 kind=1
+module fn fn.wasm sha256:48e8dec8e135d8e50d8e469edaac17890038287163cde575ea34eed2931079d1 5747 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -23,14 +23,15 @@ leaf fn 16 "vs.jit-wasm/w5-rngs-env"
 leaf fn 17 "vs.jit-wasm/w5-collect-recur-rngs"
 leaf fn 18 "vs.jit-wasm/w5-rngs-join"
 leaf fn 19 "vs.jit-wasm/w5-rngs-same?"
-leaf fn 20 "nth"
-leaf fn 21 "vs.jit-wasm/w5-rngs-widen"
-leaf fn 22 "vs.jit-wasm/-ACCB-TK"
-leaf fn 23 "greater-or-equal"
-leaf fn 24 "vs.jit-wasm/emit-gap"
-leaf fn 25 "less-or-equal"
-leaf fn 26 "identity"
-leaf fn 27 "vs.jit-wasm/w5-rngs-rescue"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "nth"
+leaf fn 22 "vs.jit-wasm/w5-rngs-widen"
+leaf fn 23 "vs.jit-wasm/-ACCB-TK"
+leaf fn 24 "greater-or-equal"
+leaf fn 25 "vs.jit-wasm/emit-gap"
+leaf fn 26 "less-or-equal"
+leaf fn 27 "identity"
+leaf fn 28 "vs.jit-wasm/w5-rngs-rescue"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
@@ -39,4 +40,4 @@ inline vs.jit-wasm/w5-f3r?
 inline vs.jit-wasm/w5-rng-subset?
 inline vs.jit-wasm/w5-rngs-fill
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

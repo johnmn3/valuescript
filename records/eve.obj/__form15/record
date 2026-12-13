@@ -1,0 +1,10 @@
+vs-record 1
+name eve.obj/__form15
+source vendor/eve/src/eve/obj.cljc
+span sha256:dcbbddd614799ecca01c6689791c8e966db3c997b68f57679ad2aae72530e014 130
+module meta meta.wasm sha256:771b94da4c836c2fdc41feb07478753f057ebfdf3c1519e2d9726596aeb4f836 476 kind=0
+leaf meta 0 "eve.obj/assoc-in!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

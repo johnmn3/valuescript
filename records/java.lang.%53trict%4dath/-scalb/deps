@@ -1,0 +1,13 @@
+*
++
+-
+<
+=
+>
+NaN?
+java.lang.StrictMath/-neg
+java.lang.StrictMath/-pow2
+rem
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

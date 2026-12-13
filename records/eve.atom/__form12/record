@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form12
+source vendor/eve/src/eve/atom.cljc
+span sha256:8022f6fb13d9ab9cf53f0a2b4c147c54c1a3ff61214a9934408c8ff57b7bd4c6 316
+module meta meta.wasm sha256:cfe5c78d52ae0885be18b0e3a7d75bd0ef72a9c511a5cd02ded5e1cb173a961e 480 kind=0
+leaf meta 0 "eve.atom/cas-backoff!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

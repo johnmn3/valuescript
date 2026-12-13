@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.region/__form45
+source src/vs/base/region.vs
+span sha256:4a81b56f737c68f3337e7b93ed57bdc6a4c20bdfd00c5a8e2e479dd2219c1cf4 151
+module meta meta.wasm sha256:07550fd63788686715cf925a9a999e850f525bfb4f26bc1e57d0d9945d094d58 483 kind=0
+leaf meta 0 "vs.base.region/resident?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

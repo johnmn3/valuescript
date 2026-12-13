@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/ctx-info
 source src/vs/wasm/encode.vs
 span sha256:f7e3bac15adfa23153ccbbe218c0903912bbc2a97951d92e2dc051420c286e9a 525
-module fn fn.wasm sha256:31015a115b237f2c47d87b0dad39b33c3543b1080f824e87dbc43fc490930869 1843 kind=1
+module fn fn.wasm sha256:d4488359abe0781b2ce21d27d84ee66c29cba2eb91244608b43f85a459054510 1857 kind=1
 leaf fn 0 "\x02:fimp"
 leaf fn 1 "vs.wasm.encode/items-of"
 leaf fn 2 "\x02:mimp"
@@ -18,8 +18,9 @@ leaf fn 11 "values-equal"
 leaf fn 12 "conj"
 leaf fn 13 "vs.core/rt-supersede"
 leaf fn 14 "identity"
+leaf fn 15 "vs.core/rt-vec-lit"
 inline vs.wasm.encode/conj-all
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/import-sym
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

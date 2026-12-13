@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/region-load-i64
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:37e5e2ecb0a8d57e006b734b799cacdcd0fd84d185270b09c6df9d5ec83d9556 161
-module meta meta.wasm sha256:b8e34d0c7b28001a2f644bf92eada287bdb8b3452f202a5d4c43f8cf3a9593a9 747 kind=0
+module meta meta.wasm sha256:6e3128dbe6e46e5ea151f1704d976ea1b11d52a0bfba152f77800e92357eb858 761 kind=0
 module fn fn.wasm sha256:8d01623e274d03ef432a05419ffd85e18825613cad02d40836814fb63075c8b0 1375 kind=1 arity=66
 leaf meta 0 "eve.slab-io/region-load-i64"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,9 +15,10 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01r"
 leaf meta 10 "\x01off"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-add"
@@ -26,4 +27,4 @@ leaf fn 4 "mmap/i64"
 leaf fn 5 "eve.mem/-load-i64"
 leaf fn 6 "vs.core/num-bnot"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

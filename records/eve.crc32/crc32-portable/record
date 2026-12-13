@@ -2,8 +2,8 @@ vs-record 1
 name eve.crc32/crc32-portable
 source vendor/eve/src/eve/crc32.cljc
 span sha256:7ba8368767ab292b0cb2d00c6bdb35b2c7d5df0ade99b12f9c0ce2c39fbdfffb 433
-module meta meta.wasm sha256:3c98b18994203c413f46d8eeb9974240b74d09f059303a1866e64a586cc89efb 992 kind=0
-module fn fn.wasm sha256:ea4ac6ae54fc5f3c3f214ab8c493c9649feb3c106f165837fd4d13e94fcc0638 2826 kind=1 arity=67
+module meta meta.wasm sha256:c23bad4be7b29ae2544160ae31bad7b9d13084fb714b7f815383d189d01cbe59 1006 kind=0
+module fn fn.wasm sha256:05238c63973ac4b559b08ce487d7db3b3346a6b3724bd78326c4af1b8c851b71 2992 kind=1 arity=67
 leaf meta 0 "eve.crc32/crc32-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,9 +22,10 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01off"
 leaf meta 17 "\x01len"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/rt-scope-open-mark"
@@ -32,11 +33,12 @@ leaf fn 3 "eve.crc32/table"
 leaf fn 4 "lookup-value"
 leaf fn 5 "aget"
 leaf fn 6 "vs.core/rt-long-of"
-leaf fn 7 "nth"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "vs.core/num-lt"
-leaf fn 11 "vs.core/num-double"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-double"
 inline eve.int32/i32
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

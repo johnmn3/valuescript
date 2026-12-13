@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Math/acos
 source src/java/lang/Math.vs
 span sha256:79524edd1f1a4dce57981d21cdd59b2560da450f7e4671ac4ae61af6fd0f500d 27
-order 1000000
-module fn fn.wasm sha256:2e5f05371d90149e3de0c1fcccf31ba1f8ff8a62d0fa9c85566a58c44d48a502 1498 kind=1 arity=65
+module fn fn.wasm sha256:917addc0ae8e0eae15bb48c29d6f21936aca11cd6d67f680b54c9e8b6de378b5 1470 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -24,4 +23,4 @@ leaf fn 16 "java.lang.ClassCastException"
 leaf fn 17 "java.lang.StrictMath/-acos"
 leaf fn 18 "vs.core/rt-dbl"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

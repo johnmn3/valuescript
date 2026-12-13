@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.pool/__form93
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:5e775180730e50e90a881249a7a601e4299928699d9c23e6c486a04b234241c1 188
+module meta meta.wasm sha256:84d3bbd3bd3ac69fff08547f4514b4c18b1a60f65d7ae31a8fd31375239f5698 482 kind=0
+leaf meta 0 "eve.thread.pool/attempt"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

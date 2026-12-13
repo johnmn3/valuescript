@@ -6,7 +6,7 @@ module value value.wasm sha256:e1a1441bd263226abbdd2fb015ec06f027f277a3d84a334d0
 module meta meta.wasm sha256:45341f78a5e044040033e6c8cf19b2003af308654485aa7076943c4ca9140a3a 488 kind=0
 module value.1 value.1.wasm sha256:07a60bf38e9fca8ebade6b5f18fa2154443518ccabf91187ff18d110bd2fa35f 507 kind=2 fname=eve.jlog%2fzhcap_c_map
 module meta.1 meta.1.wasm sha256:1460d27646f3138c255076b33fc15a44818e956094ebf03f21f566abe3789bde 485 kind=0
-module meta.2 meta.2.wasm sha256:6d635ce63cb2b966dbfcb9c2cc254ef29d06b3f89f42700463b76c0afd88f8cf 882 kind=0
+module meta.2 meta.2.wasm sha256:5973927c879c12d050cc91c4d24d113614c9b7e9e04fb3ebcfc4779b7c7d7108 891 kind=0
 leaf value 0 "eve.jlog/zhcap_c_reduce"
 leaf value 1 "reduce"
 leaf value 2 "vs.core/rt-var-of"
@@ -36,9 +36,10 @@ leaf meta.2 9 "The bytes a COMMIT body takes for BLOCKS ([{:off :bytes}]) and PI
 leaf meta.2 10 "\x02:arglists"
 leaf meta.2 11 "\x01blocks"
 leaf meta.2 12 "\x01pins"
-leaf meta.2 13 "list"
-leaf meta.2 14 "zipmap"
-leaf meta.2 15 "merge"
-leaf meta.2 16 "vs.core/prog-h-def-meta!"
+leaf meta.2 13 "vs.core/rt-vec-lit"
+leaf meta.2 14 "list"
+leaf meta.2 15 "zipmap"
+leaf meta.2 16 "merge"
+leaf meta.2 17 "vs.core/prog-h-def-meta!"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

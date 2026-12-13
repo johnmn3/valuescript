@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/cons-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eefdfa2d66031b863d6beb0954c2b381134eb95d8f3ad4e896a71e0d2cb2b8ea 2897
-module meta meta.wasm sha256:6d0adf831c224cae2d0fd00c6be20b5f8369c5d59d1fd2ccb2d8ddf935f57233 739 kind=0
+module meta meta.wasm sha256:d24d9b8083a908261117df524837d972e3aa9587e41d3d2156ba660f4ee995e3 753 kind=0
 module value value.wasm sha256:eb5a0a3653e7646b374b27c14aebf6bd6296deeefd3b4c6e2ac480ba9a13b122 519 kind=2
 module meta.1 meta.1.wasm sha256:aedac1ae8f6cf58b2aff1a184bf67d9a6e27a5b90910245e0024db5bbab709b6 700 kind=0
-module fn fn.wasm sha256:2e0fccbbb30911dc9b8ed267bf1736e897b35bb9d8d322c9ae09be83fde186a2 7668 kind=1 arity=66
+module fn fn.wasm sha256:f824a4f1d6c0bbd87ac756a53323fbd6dd578036a17943e288d06857369501fb 7690 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/cons-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,9 +17,10 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
 leaf meta 10 "\x01v"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/cons-flat"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -66,17 +67,18 @@ leaf fn 26 "vs.core/num-bnot"
 leaf fn 27 "vs.core/num-add"
 leaf fn 28 "nth"
 leaf fn 29 "\x02:wide?"
-leaf fn 30 "second"
-leaf fn 31 "clo-5ce095e6be0a273f"
-leaf fn 32 "eve.flat.chunk/set-elements"
-leaf fn 33 "some"
-leaf fn 34 "boolean"
-leaf fn 35 "clo-a415e950a3ca7f5d"
-leaf fn 36 "clo-540e9b90c793d392"
+leaf fn 30 "vs.core/rt-vec-lit"
+leaf fn 31 "second"
+leaf fn 32 "clo-5ce095e6be0a273f"
+leaf fn 33 "eve.flat.chunk/set-elements"
+leaf fn 34 "some"
+leaf fn 35 "boolean"
+leaf fn 36 "clo-83118fa4498fb9f5"
+leaf fn 37 "clo-540e9b90c793d392"
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/repack
 inline eve.flat.chunk/set-parts
 inline eve.flat.chunk/tag-at
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

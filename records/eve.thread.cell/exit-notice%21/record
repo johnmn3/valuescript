@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/exit-notice!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:d4e113f2f4b347854eafbb13f12c2140d859158eae1e3df2134380e86deaca3a 129
-module meta meta.wasm sha256:b851dd3e200ca91d7872282f8656bd9fec097de9b85f4bf091869dffcad77af7 790 kind=0
-module fn fn.wasm sha256:e15d1e7cafe47cefb90cc486cb8719325b58b1e957c12256b9e1b9ae3e07404c 897 kind=1 arity=65
+module meta meta.wasm sha256:9cfeef96910aa16a4ae8833023785eb16bfa48ba9a4c27013d04dbe524f30819 808 kind=0
+module fn fn.wasm sha256:b331ca7bc0b9820b16c5d2db3b72b721374e2e99525fc1f6f111d3327be329ea 1168 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/exit-notice!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,27 +14,30 @@ leaf meta 6 "\x01exit-notice!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01m"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/thread-pools"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:eve.thread/exit"
-leaf fn 4 "get"
-leaf fn 5 "eve.thread.cell/pools"
-leaf fn 6 "eve.thread.cell/IPoolEngine--vs-t--on-exit!"
-leaf fn 7 "vs.core/rt-ptc-call2"
-leaf fn 8 "eve.thread.cell/*loop*"
-leaf fn 9 "\x02:st"
-leaf fn 10 "update"
-leaf fn 11 "\x02:foreign"
-leaf fn 12 "conj"
-leaf fn 13 "swap!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "eve.thread.cell/pools"
+leaf fn 7 "eve.thread.cell/IPoolEngine--vs-t--on-exit!"
+leaf fn 8 "vs.core/rt-ptc-call2"
+leaf fn 9 "eve.thread.cell/*loop*"
+leaf fn 10 "\x02:st"
+leaf fn 11 "vs.core/rt-same?"
+leaf fn 12 "update"
+leaf fn 13 "\x02:foreign"
+leaf fn 14 "conj"
+leaf fn 15 "swap!"
 inline eve.thread.cell/-on-exit!
 inline eve.thread.cell/find-pool
 inline eve.thread.cell/foreign!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

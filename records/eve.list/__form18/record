@@ -1,0 +1,10 @@
+vs-record 1
+name eve.list/__form18
+source vendor/eve/src/eve/list.cljc
+span sha256:a1df1f3ab2a185cd2bd4f69fe15a0aabcf6b19b281f0b594b171a026cb30d550 198
+module meta meta.wasm sha256:aa0e20b02c7369edec3908e852b91635e96ba88cc0cc07a0a788e8039f810b06 484 kind=0
+leaf meta 0 "eve.list/read-list-header"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

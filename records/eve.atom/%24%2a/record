@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/$*
 source vendor/eve/src/eve/atom.cljc
 span sha256:6b2fe7a42a7036d607b59b006078cf6b6d9588a17a90278dc2cfe58810ff244e 374
-module meta meta.wasm sha256:17dda5dd2d18f5434b514fcbd7e5aaebc664eb52464f6a95336a83dba9562114 1037 kind=0
+module meta meta.wasm sha256:9f2089d5cccab66b425eb96166a772db00cd3073f7c1aa23a3769738ca2a3905 1051 kind=0
 module fn fn.wasm sha256:cb6459caa2ce8fd7855fba6037406e3c7c18bf6f712c7e36f3851582bb23e23a 696 kind=1 arity=65
 leaf meta 0 "eve.atom/$*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "`$`'s region (eve.alpha/$ expands to it): (f) with every eve atom deref'd inside answering its lazy, slab-backed\x0a   value under a pin held until the outermost region exits; f's result materialized (d/eve->clj, lazy seqs\x0a   realized) before the pins go. A region inside another joins it."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01f"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/region-off"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -28,4 +29,4 @@ leaf fn 4 "make-fn-value"
 leaf fn 5 "eve.read-region/run"
 inline eve.atom/region-off?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

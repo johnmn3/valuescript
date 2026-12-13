@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.task/__form6
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:5a63805be012c8e6aa7a094ee3aec8827345f60f522c28148c97367ed70c2832 293
+module meta meta.wasm sha256:fc1f11feb2c84c9699295c8c0107c5f0330676e0558d7b167db1ebaf486d5499 481 kind=0
+leaf meta 0 "eve.thread.task/rename"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

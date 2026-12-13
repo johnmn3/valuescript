@@ -1,0 +1,10 @@
+vs-record 1
+name eve.hamt-util/__form20
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:935a390b4c31c4deb2d743362e6e19ee441c0d8fe2e199a8c619877d2cdd423e 152
+module meta meta.wasm sha256:39b09d93d4c35e998bf2a9eee0f8c75aea661cde553b0071fc303af0a865a887 483 kind=0
+leaf meta 0 "eve.hamt-util/read-u32be"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

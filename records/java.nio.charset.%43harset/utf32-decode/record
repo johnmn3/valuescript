@@ -2,22 +2,22 @@ vs-record 1
 name java.nio.charset.Charset/utf32-decode
 source src/java/nio/charset/Charset.vs
 span sha256:f288b036c13182351770182e523f2cbb4585381bf39868701650bad0293cfee9 899
-order 1000000
-module fn fn.wasm sha256:d66a30b35c2d0e8ee334c2b0c09b3933d33d83e262f08e9c26f207b018db4914 3912 kind=1 arity=67
+module fn fn.wasm sha256:3ff7f1e329b88fc5a59e04a99b0b4c73d53aa76cfde7954c108d72fac6fdc60f 3932 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "clo-5ef66ced1357cae0"
 leaf fn 2 "\x02:bom"
 leaf fn 3 "values-equal"
 leaf fn 4 "greater-or-equal"
-leaf fn 5 "\x02:le"
-leaf fn 6 "values-not-equal"
-leaf fn 7 "nth"
-leaf fn 8 "transient"
-leaf fn 9 "persistent!"
-leaf fn 10 "java.nio.charset.Charset/-from-code-points"
-leaf fn 11 "conj"
-leaf fn 12 "greater-than"
-leaf fn 13 "less-or-equal"
-leaf fn 14 "conj!"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "\x02:le"
+leaf fn 7 "values-not-equal"
+leaf fn 8 "nth"
+leaf fn 9 "transient"
+leaf fn 10 "persistent!"
+leaf fn 11 "java.nio.charset.Charset/-from-code-points"
+leaf fn 12 "conj"
+leaf fn 13 "greater-than"
+leaf fn 14 "less-or-equal"
+leaf fn 15 "conj!"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

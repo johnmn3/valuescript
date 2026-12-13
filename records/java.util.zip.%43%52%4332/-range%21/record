@@ -2,8 +2,7 @@ vs-record 1
 name java.util.zip.CRC32/-range!
 source src/java/util/zip/CRC32.vs
 span sha256:41bc32a5c6ebc8d2f62958b3d047b6d17b1c4605b33d14abdbf3c8777094bd07 284
-order 1000000
-module fn fn.wasm sha256:0449368e383af2cf0a3c70cefc2b9702f91d80f1c6ff9a864dc95b85c50f024e 1443 kind=1 arity=68
+module fn fn.wasm sha256:ff0290f99c5a0487fc4cc3c55721cb29cdb1844f8c841261409f3c2ffb74e200 1429 kind=1 arity=68
 leaf fn 0 "less-than"
 leaf fn 1 "alength"
 leaf fn 2 "greater-than"
@@ -21,4 +20,4 @@ leaf fn 13 "get"
 leaf fn 14 "clo-e5cacc7a9f55ca39"
 leaf fn 15 "vs.core/prog-h-state-swap-stmt2"
 layout value collection
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

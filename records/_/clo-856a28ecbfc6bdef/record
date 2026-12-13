@@ -2,7 +2,7 @@ vs-record 1
 name clo-856a28ecbfc6bdef
 source vendor/eve/src/eve/atom.cljc
 span sha256:35991b79488d35dd3dc9929a1cd44044b7df057b84988807848e5a1b7685fcd4 346
-module clo-856a28ecbfc6bdef clo-856a28ecbfc6bdef.wasm sha256:0c1e317b9018e63eee97f174dbd98e29d9ebeec57451fa3f11581f36d51d1bbc 1082 kind=1 cid=clo-856a28ecbfc6bdef capc=1 argc=0 arity=65
+module clo-856a28ecbfc6bdef clo-856a28ecbfc6bdef.wasm sha256:848a3b567649f2b4e270581794c77534bf5a432d42c6445aa90de9372ffb4f86 1096 kind=1 cid=clo-856a28ecbfc6bdef capc=1 argc=0 arity=65
 leaf clo-856a28ecbfc6bdef 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf clo-856a28ecbfc6bdef 1 "lookup-value"
 leaf clo-856a28ecbfc6bdef 2 "eve.mem/IMemRegion--vs-t--sub-i32!"
@@ -17,8 +17,9 @@ leaf clo-856a28ecbfc6bdef 10 "\x02:op"
 leaf clo-856a28ecbfc6bdef 11 "\x02:leave"
 leaf clo-856a28ecbfc6bdef 12 "\x02:inflight-before"
 leaf clo-856a28ecbfc6bdef 13 "\x02:hold"
-leaf clo-856a28ecbfc6bdef 14 "vs.core/rt-kvmap-own"
-leaf clo-856a28ecbfc6bdef 15 "ex-info"
-leaf clo-856a28ecbfc6bdef 16 "throw-error"
+leaf clo-856a28ecbfc6bdef 14 "vs.core/rt-vec-lit"
+leaf clo-856a28ecbfc6bdef 15 "vs.core/rt-kvmap-own"
+leaf clo-856a28ecbfc6bdef 16 "ex-info"
+leaf clo-856a28ecbfc6bdef 17 "throw-error"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

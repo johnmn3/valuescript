@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.bigops/__form8
+source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
+span sha256:89672b989f8d476c00986033ea614dcfcfb514804370d9512e1335db90f207e7 354
+module meta meta.wasm sha256:ccbec09cd32a4d27fa14e50c1c1ae604d2efcf04993ba24b2bd3802324a2b04f 482 kind=0
+leaf meta 0 "eve.net.bigops/to-be-by"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

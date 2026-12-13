@@ -1,0 +1,18 @@
+vs-record 1
+name clo-08c9ffa8b57e02de
+source vendor/eve/src/eve/tally.cljc
+span sha256:b8aa9762f1dbeec75fd7328265dcf2fdfb135992c010b0cb011261cf08839938 5771
+module clo-08c9ffa8b57e02de clo-08c9ffa8b57e02de.wasm sha256:c8e25c088d376b3f4b991b94fe99bac39f01d01519060aa7c4ce797f28c5b9f1 1169 kind=1 cid=clo-08c9ffa8b57e02de capc=4 argc=2 arity=70
+leaf clo-08c9ffa8b57e02de 0 "seq?"
+leaf clo-08c9ffa8b57e02de 1 "seq-to-map-for-destructuring"
+leaf clo-08c9ffa8b57e02de 2 "\x02:off"
+leaf clo-08c9ffa8b57e02de 3 "vs.core/rt-get-door"
+leaf clo-08c9ffa8b57e02de 4 "vs.core/prog--get--2"
+leaf clo-08c9ffa8b57e02de 5 "\x02:kind"
+leaf clo-08c9ffa8b57e02de 6 "\x02:epoch"
+leaf clo-08c9ffa8b57e02de 7 "vector"
+leaf clo-08c9ffa8b57e02de 8 "conj"
+leaf clo-08c9ffa8b57e02de 9 "identity"
+leaf clo-08c9ffa8b57e02de 10 "clo-a834ab54c1cbf4e3"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

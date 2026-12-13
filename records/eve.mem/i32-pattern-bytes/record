@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/i32-pattern-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:7a901be634703567f56845629d65918597eb37be5f0aca1120ad81c566d23743 2736
-module meta meta.wasm sha256:f53a3ded3a58165078b8c627b9d6bcc190049231bba36a20c87b03ac08ca3bc7 912 kind=0
+module meta meta.wasm sha256:bf24a1cc81fa6afe7cadb1b84450fd9d2e5a62109e26e3b3d4807c0359aa29ba 922 kind=0
 module fn fn.wasm sha256:9cc29c0c00495dd169fbec9d8c21ec091a3b79572e8e6d4ef3cead4efcd0e34f 5088 kind=1 arity=66
 leaf meta 0 "eve.mem/i32-pattern-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "A byte array of SLOTS i32 slots, each holding VAL little-endian."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01slots"
 leaf meta 12 "\x01val"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "byte-array"
@@ -34,4 +35,4 @@ leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.core/num-inc"
 leaf fn 10 "vs.core/num-lt"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

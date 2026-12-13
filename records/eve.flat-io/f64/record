@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/f64
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:bb559fedb5854ef2cd1b9054e57e2607a132bfd055659acf25f6ca62905c85d7 50
-module meta meta.wasm sha256:8539df96da753ec4a673f7002080a3d2d9f37c5d2283e355d7c6e887bd5156a8 721 kind=0
-module fn fn.wasm sha256:a8a78d14d548e992754fafb09c04b6f54a55d60374a532f72e84b2feff4e2e10 5902 kind=1 arity=66
+module meta meta.wasm sha256:b8d5a1070fed7ae760e680d79260f202d706371d90ca46064ba9912b379351bd 735 kind=0
+module fn fn.wasm sha256:a4acb34f4f95f70950d4519e2eac1e3c7537e6cf1e1441f08d57f2e532f8dd2a 6004 kind=1 arity=66
 leaf meta 0 "eve.flat-io/f64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,9 +15,10 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01c"
 leaf meta 10 "\x01i"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "binary-ubyte"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -28,10 +29,11 @@ leaf fn 6 "lookup-value"
 leaf fn 7 "deref"
 leaf fn 8 "eve.encoding/CELL_BYTES"
 leaf fn 9 "mmap/reserve!"
-leaf fn 10 "reset!"
-leaf fn 11 "mmap/i64!"
-leaf fn 12 "mmap/f64"
+leaf fn 10 "vs.core/rt-reset-door"
+leaf fn 11 "vs.core/prog--reset!--2"
+leaf fn 12 "mmap/i64!"
+leaf fn 13 "mmap/f64"
 inline eve.encoding/long-bits->double
 inline eve.flat-io/i64
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

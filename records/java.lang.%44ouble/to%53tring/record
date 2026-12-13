@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Double/toString
 source src/java/lang/Double.vs
 span sha256:70951a795efffdc814c21b47fbd46e599290f955323883ef4394e48f557f77fa 510
-order 1000000
-module fn fn.wasm sha256:db4ae474076e4f53211094404b8be7947a6c36fc0d1daf6e12f6937b9db2bab6 6614 kind=1 arity=65
+module fn fn.wasm sha256:55bec1f47e787f530bc3972be886eba8ad5d8ec0e49d201b459aba240164441f 6618 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -36,16 +35,17 @@ leaf fn 28 "count"
 leaf fn 29 "0"
 leaf fn 30 "greater-than"
 leaf fn 31 "clojure.string/ends-with?"
-leaf fn 32 "nth"
-leaf fn 33 "quot"
-leaf fn 34 "1"
-leaf fn 35 "identity"
-leaf fn 36 "greater-or-equal"
-leaf fn 37 "lookup-value"
-leaf fn 38 "repeat"
-leaf fn 39 "apply"
-leaf fn 40 ".0"
-leaf fn 41 "0."
-leaf fn 42 "-"
+leaf fn 32 "vs.core/rt-vec-lit"
+leaf fn 33 "nth"
+leaf fn 34 "quot"
+leaf fn 35 "1"
+leaf fn 36 "identity"
+leaf fn 37 "greater-or-equal"
+leaf fn 38 "lookup-value"
+leaf fn 39 "repeat"
+leaf fn 40 "apply"
+leaf fn 41 ".0"
+leaf fn 42 "0."
+leaf fn 43 "-"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

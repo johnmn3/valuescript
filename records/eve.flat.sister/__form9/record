@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.sister/__form9
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:b70d89e3d5b76293a54fed38ec4b3b4acad70b6bb474acf5d5b6bf027f7c0afa 334
+module meta meta.wasm sha256:f9b0a7c36d73f7380cfa5315200e2ab5b46eddd75fc18752c0183361d62f9836 486 kind=0
+leaf meta 0 "eve.flat.sister/deregister!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

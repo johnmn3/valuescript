@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto-io/view
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:524996b5f3befab08f50c90d644d11185f4b9c6fbbd545aba0142b61dbe02a39 549
-module meta meta.wasm sha256:26d8cf843e0832a53e9b89bf7d97aca9836de3d427715ed5befae2e6cf983b79 1121 kind=0
-module fn fn.wasm sha256:0441e3efef1a2da94b083c452dcc3fef22c65ab1f4830c4f6a77cda68267b9b2 926 kind=1 arity=65
+module meta meta.wasm sha256:6c8c7dd1a8b3b7f9bdc6f0a9cc8301f3d4c35b80a1b55c13c37198730fd1e8a0 1135 kind=0
+module fn fn.wasm sha256:5bf988ee0a20bb93641b22c6eff1f402f20fe2d30e279696e0db2563cd210345 993 kind=1 arity=65
 leaf meta 0 "eve.crypto-io/view"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,9 +20,10 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01bytes"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 2 "lookup-value"
@@ -34,7 +35,8 @@ leaf fn 7 "zipmap"
 leaf fn 8 "ex-info"
 leaf fn 9 "throw-error"
 leaf fn 10 "\x02:view-bytes"
-leaf fn 11 "get"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
 inline eve.deftype-proto.serialize/bin-view
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

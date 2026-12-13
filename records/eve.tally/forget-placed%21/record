@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/forget-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
-module meta meta.wasm sha256:8d899b7476d136f0cbe973b4b62db390598a98e7c68120fa0ce457ea4f452e32 946 kind=0
-module fn fn.wasm sha256:4e37247f0582bb955c610d8c9d65f3d85192b9c5a67472a0286e05078407d521 6530 kind=1 arity=66
+module meta meta.wasm sha256:c84ca8835f23e20c3c6b4fded1ee031ba0886aac3f542a7245b51eef2400284a 955 kind=0
+module fn fn.wasm sha256:66416a0473b2e5feceb0ee9e1cf5ddb262a31549c53929c7e44d30819b089543 6530 kind=1 arity=66
 leaf meta 0 "eve.tally/forget-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "Drop any registration for root-off in sio's domain without using it
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01root-off"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/sio-root"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -88,10 +89,10 @@ leaf fn 63 "mmap/i32"
 leaf fn 64 "mmap/i32!"
 leaf fn 65 "vs.core/num-zero?"
 leaf fn 66 "mmap/wait-i32"
-leaf fn 67 "clo-e80856970e40a7ec"
+leaf fn 67 "clo-73b99b7f9a656323"
 leaf fn 68 "clo-bc30b6322f0d979a"
 leaf fn 69 "try-runtime"
 inline eve.deftype-proto.alloc/domain-root
 inline eve.host/lock!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

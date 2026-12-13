@@ -1,0 +1,27 @@
+vs-record 1
+name clo-df40358c257f1559
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:716434914d310ca9c24c12016596de5cbea261baff05f3d4ba0eaf3484710fa5 612
+module clo-df40358c257f1559 clo-df40358c257f1559.wasm sha256:c97dcc637bf0ff51feddbb78f21a0b8158aea84ca647174b620d94a7366e4e7f 13562 kind=1 cid=clo-df40358c257f1559 capc=1 argc=2 arity=67
+leaf clo-df40358c257f1559 0 "nth"
+leaf clo-df40358c257f1559 1 "eve.net.sha512/rotr"
+leaf clo-df40358c257f1559 2 "vs.core/num-bnot"
+leaf clo-df40358c257f1559 3 "vs.core/rt-lng-bits"
+leaf clo-df40358c257f1559 4 "eve.net.u64/TWO32"
+leaf clo-df40358c257f1559 5 "lookup-value"
+leaf clo-df40358c257f1559 6 "vs.core/num-mod"
+leaf clo-df40358c257f1559 7 "identity"
+leaf clo-df40358c257f1559 8 "vs.core/rt-vec-lit"
+leaf clo-df40358c257f1559 9 "vs.core/num-dec"
+leaf clo-df40358c257f1559 10 "vs.core/num-sub"
+leaf clo-df40358c257f1559 11 "eve.net.sha512/K"
+leaf clo-df40358c257f1559 12 "vs.core/rt-nth-door"
+leaf clo-df40358c257f1559 13 "vs.core/rt-same?"
+leaf clo-df40358c257f1559 14 "vs.core/prog--nth--2"
+leaf clo-df40358c257f1559 15 "cons"
+leaf clo-df40358c257f1559 16 "seq-rest"
+leaf clo-df40358c257f1559 17 "eve.net.sha512/add"
+leaf clo-df40358c257f1559 18 "vs.core/num-add"
+leaf clo-df40358c257f1559 19 "vs.core/num-ge"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form235
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:6e709cfc2ce512188f798bd1cc15ffebbf78aec2f012f58e14d6cb1e73b82465 202
+module meta meta.wasm sha256:07b687629fb1afb3711be136e0fb9c3437a88b6440c7629b9a75328643dbf3ad 489 kind=0
+leaf meta 0 "eve.flat.chunk/append-vec-node"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

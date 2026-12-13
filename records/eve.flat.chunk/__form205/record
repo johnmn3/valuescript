@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form205
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d9f5fbfcbe8be2d1e49e6dd172145e11f66c20ac9cc7b7719cca61e0f2a056cf 215
+module meta meta.wasm sha256:8fa729d91bf06e9ee4b8c7813b7d3b41d64399b8b6e2ed30b8956273e438b004 488 kind=0
+leaf meta 0 "eve.flat.chunk/pg-entries-seq"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

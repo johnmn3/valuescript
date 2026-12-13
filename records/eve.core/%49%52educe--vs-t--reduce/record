@@ -7,7 +7,7 @@ module value value.wasm sha256:120a6b2245bfc22d1dd388deeab65a790bc79557985cc5962
 module meta meta.wasm sha256:b4119423fe2384b9b82778faf7334e2fc99aa633972b390caf29eb39a688bc62 495 kind=0
 module meta.1 meta.1.wasm sha256:9c3118b4197cdafaddfbdf16027bfa96daa6025cce6bc5c98f4eb29e22db6fe8 716 kind=0
 module meta.2 meta.2.wasm sha256:783b8861de140418a4882692f10503ed7f4a21e8760e13e47361af6d90610dc5 534 kind=0
-module meta.3 meta.3.wasm sha256:ea2c178b52c234d99a0eedbc96cda113773d901725f14a0c1d0def5739fb33eb 771 kind=0
+module meta.3 meta.3.wasm sha256:4d4398de0ad8bc0aafc6fb3216535cc2579fcf5234a6460b4fe20101b6726d4e 774 kind=0
 leaf value 0 "eve.core/IReduce--vs-t--reduce"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -37,9 +37,10 @@ leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
-leaf meta.3 11 "\x01a2__"
-leaf meta.3 12 "list"
-leaf meta.3 13 "merge"
-leaf meta.3 14 "vs.core/prog-h-def-meta!"
+leaf meta.3 11 "vs.core/rt-vec-lit"
+leaf meta.3 12 "\x01a2__"
+leaf meta.3 13 "list"
+leaf meta.3 14 "merge"
+leaf meta.3 15 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

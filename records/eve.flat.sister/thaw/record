@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/thaw
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:3bfb46ab97bd31dbda27b4b7ae5f590c48fa1fd6e6fe831dca3e4ccfea93110e 242
-module meta meta.wasm sha256:202cb9ffb39ea248b5bb65b2ebf3c50ce23e7dc73dd25edfe5d240cf5b63297c 919 kind=0
-module fn fn.wasm sha256:ad60d07d3b2d7f5b1296acb4090c7e3960e41c972b09acd7076e052016e5bc8b 3344 kind=1 arity=65
+module meta meta.wasm sha256:c15a71b19f8da3a3d4d90357f58f6eb2d2a37dab4153496aa898352ad04ede67 933 kind=0
+module fn fn.wasm sha256:893fa112edc7b3e4d20cc549daeeadafa36b540791dc5bf35825352a999f6499 3338 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/thaw"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The thaw method as a function: a flat value's persistent\x0a   form \xe2\x80\x94 a sister's generated -thaw where it has one, else\x0a   the generic materialization."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -69,4 +70,4 @@ inline eve.flat.sister/-thaw
 inline eve.flat.sister/IFreezeThaw--vs-sat?
 inline eve.flat.sister/thaw-instance
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

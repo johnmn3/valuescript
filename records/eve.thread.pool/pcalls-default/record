@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/pcalls-default
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:66a22c7ecaea2eb3dc65677dc8b632f753f2888ad7617bdcc7e74044653b9279 141
-module meta meta.wasm sha256:84792d15b201cc568e5c2117268fb0aac3afb3acf579ab45a09792d74fdda500 876 kind=0
-module fn fn.wasm sha256:9ec69974865724e089f12f4e9e024d420b85b58d6d130a4fcca196413a82aa56 839 kind=1 arity=65 rest=1
+module meta meta.wasm sha256:134bbf30aa71a4cc85609f3c5395b052430ea1d5ce972502a7bcae37085ab711 885 kind=0
+module fn fn.wasm sha256:cd7aa2451d9525271754f94c455641100558faaafd3c30204c93bd97762b06e9 910 kind=1 arity=65 rest=1
 leaf meta 0 "eve.thread.pool/pcalls-default"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,18 +17,20 @@ leaf meta 9 "Each fn on *pool*, else the :compute pool; their values, semi-lazil
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01&"
 leaf meta 12 "\x01fns"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/hooks"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:current"
-leaf fn 4 "get"
-leaf fn 5 "\x02:compute"
-leaf fn 6 "eve.thread.pool/default-pool"
-leaf fn 7 "eve.thread.pool/pcalls*"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "\x02:compute"
+leaf fn 7 "eve.thread.pool/default-pool"
+leaf fn 8 "eve.thread.pool/pcalls*"
 inline eve.thread.pool/pool-for
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

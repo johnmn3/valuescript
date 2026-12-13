@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/xor32
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:fa7981adc62709312d95f7c6a14c15f8c59ed2b63ef418b4f2edfb89ca66df09 48
-module meta meta.wasm sha256:5c3ff9545667175d88913eb4fd973c55edd636fcf533082566e61ec9cec302b2 789 kind=0
+module meta meta.wasm sha256:cc1bf1f32bde187206d80be9eed598b0004f805e9fb0b3ac69c31a5a13385865 802 kind=0
 module fn fn.wasm sha256:498ae465231e9585bc5a84610854281ba52b7bd436ff8e6686a37fdeefe106a5 1132 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xor32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,13 +15,14 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01a"
 leaf meta 10 "\x01b"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-bnot"
 inline eve.int32/ushr
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

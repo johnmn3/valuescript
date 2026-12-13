@@ -1,0 +1,14 @@
+vs-record 1
+name clo-35dd99117898dc5b
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-35dd99117898dc5b clo-35dd99117898dc5b.wasm sha256:9cbeeaa5354cb3fdb3f6c53702cf556f6e2f002758d7d3029e3c218887915805 614 kind=1 cid=clo-35dd99117898dc5b capc=0 argc=1 arity=65
+leaf clo-35dd99117898dc5b 0 "\x01Object"
+leaf clo-35dd99117898dc5b 1 "\x01java.lang.Object"
+leaf clo-35dd99117898dc5b 2 "hash-set"
+leaf clo-35dd99117898dc5b 3 "\x02:protocol"
+leaf clo-35dd99117898dc5b 4 "vs.core/rt-get-door"
+leaf clo-35dd99117898dc5b 5 "vs.core/prog--get--2"
+leaf clo-35dd99117898dc5b 6 "contains?"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

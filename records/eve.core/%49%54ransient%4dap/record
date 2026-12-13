@@ -4,8 +4,8 @@ source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c4d3ed11f23b1650d08ea1b04dc63eb09dc77ceba11fa73885648d1300cc2d56 50
 module value value.wasm sha256:6a36c30c97d6ba2f810e66196b9a1b7349f5cdb111ec829cc4975fe4091c9a3b 488 kind=2
 module meta meta.wasm sha256:e813090f79e3b6aed13fdf794e6606855f2412097508d40298419e9c42253ae1 487 kind=0
-module meta.1 meta.1.wasm sha256:7365c0301b1c8b1d9cb72303e825bbcfb1345dc02e206c8ced9869913cbc9e51 754 kind=0
-module meta.2 meta.2.wasm sha256:233055d878fcd33377cf0d7430882aaee35a449017f3f68b5cf6321ee9348ab6 740 kind=0
+module meta.1 meta.1.wasm sha256:d00f31e8660f4523657b5ea0b820064114cc8c63c0801a16c82ef41f3f64b51e 768 kind=0
+module meta.2 meta.2.wasm sha256:0e342afe319abbf305132a497c3272a83105c243c1c5c83fea4e8f9d2ec6ceed 757 kind=0
 leaf value 0 "eve.core/ITransientMap"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -24,9 +24,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01m__"
 leaf meta.1 10 "\x01this"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.core/ITransientMap--vs-sat?"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -37,9 +38,10 @@ leaf meta.2 6 "\x01ITransientMap--vs-sat?"
 leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01this"
-leaf meta.2 10 "list"
-leaf meta.2 11 "merge"
-leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf meta.2 10 "vs.core/rt-vec-lit"
+leaf meta.2 11 "list"
+leaf meta.2 12 "merge"
+leaf meta.2 13 "vs.core/prog-h-def-meta!"
 inline eve.core/ITransientMap--vs-fn
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -7,12 +7,12 @@ module value value.wasm sha256:9bccee244523e40ed7184041db81fcdf1a1b8b46701dc6fca
 module meta meta.wasm sha256:9b28aa554fdfa6a2ff5ce271d17c1eee455d2c409b4f24d6c0fd33567ec4effe 508 kind=0
 module meta.1 meta.1.wasm sha256:6d618f953ae0fce51a9f88d446970afaedfe88e5edb88279e1bea8af4dcf1582 605 kind=0
 module meta.2 meta.2.wasm sha256:e3dd7bab9bc10e43832dddf10e92905460f406585df443dcd6beb471a8c5d526 560 kind=0
-module meta.3 meta.3.wasm sha256:492df8a8a86330834349d8bec1bce60581dfbf9f91ceddbddc19588c088e03af 766 kind=0
+module meta.3 meta.3.wasm sha256:5a79f889d6c6ef05c34e36b68763bc9cdeba872403a4982b1e433a7cf4cae8e8 776 kind=0
 module value.1 value.1.wasm sha256:b445fb3b18e7c43e34f8aaa61c684d223eafb9ac92a4a96ddfec2dcb988578dd 503 kind=2 fname=eve.mem%2f%49%50lain%53tore--vs-t--plain-store-u8%21
 module meta.4 meta.4.wasm sha256:a7e69867bef01045ab07f0088cfd9cfb69ee031be618db62a1b95891dbb56b08 507 kind=0
 module meta.5 meta.5.wasm sha256:d887b7a25d229d9a4eba27f37f379089b21eb217af93510d61dd021ff6e1f1e8 604 kind=0
 module meta.6 meta.6.wasm sha256:94a6b778eb8ff2aaf4a71d231da3ebef94cb42ef73f8aadad021df2877210b62 558 kind=0
-module meta.7 meta.7.wasm sha256:6f9ede0ba9a0f9ac4e254e022410e4c62e8be51d9f3bc9857ab0859c907e99f7 764 kind=0
+module meta.7 meta.7.wasm sha256:dbe9bd9728735717655fb23f72e4d9a769a6f2035e2aa51fd6122c0e9ae01822 774 kind=0
 leaf value 0 "eve.mem/IPlainStore--vs-t--plain-store-i32!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -40,9 +40,10 @@ leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "\x01a2__"
-leaf meta.3 12 "list"
-leaf meta.3 13 "merge"
-leaf meta.3 14 "vs.core/prog-h-def-meta!"
+leaf meta.3 12 "vs.core/rt-vec-lit"
+leaf meta.3 13 "list"
+leaf meta.3 14 "merge"
+leaf meta.3 15 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.mem/IPlainStore--vs-t--plain-store-u8!"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -70,8 +71,9 @@ leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
 leaf meta.7 10 "\x01a1__"
 leaf meta.7 11 "\x01a2__"
-leaf meta.7 12 "list"
-leaf meta.7 13 "merge"
-leaf meta.7 14 "vs.core/prog-h-def-meta!"
+leaf meta.7 12 "vs.core/rt-vec-lit"
+leaf meta.7 13 "list"
+leaf meta.7 14 "merge"
+leaf meta.7 15 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

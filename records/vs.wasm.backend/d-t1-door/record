@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-t1-door
 source src/vs/wasm/backend.vs
 span sha256:b108aaca4b82f0c2d30687ed66defedd242d682d9cd0cd1ea0a7761d352ca82f 1418
-module fn fn.wasm sha256:01692d17fd81c7669d8ceb3f166a9f9cf61eb86aa6704eee9c380206376162df 3009 kind=1
+module fn fn.wasm sha256:5db19934a7eff4ede7ac65310d04f227e9d5a7e97860c45d0004803b9c6d6ae8 2956 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.jit-wasm/w5-t1-off"
@@ -35,28 +35,25 @@ leaf fn 28 "\x01wasm\x00do"
 leaf fn 29 "\x01wasm\x00set!"
 leaf fn 30 "vs.jit-wasm/w5-t1-slot"
 leaf fn 31 "vs.jit-wasm/w5-t1-x-idx"
-leaf fn 32 "args"
-leaf fn 33 "vs.jit-wasm/ir-get"
-leaf fn 34 "vs.wasm.backend/host-type"
-leaf fn 35 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 36 "vs.compiler-utils/pair-form"
-leaf fn 37 "vs.compiler-utils/dsl-list3"
-leaf fn 38 "\x01wasm\x00if"
-leaf fn 39 "\x02:-"
-leaf fn 40 "\x02:i64"
-leaf fn 41 "vs.wasm.backend/d-guard-test-one"
-leaf fn 42 "\x01wasm\x00<u"
-leaf fn 43 "greater-or-equal"
-leaf fn 44 "less-than"
-leaf fn 45 "\x01wasm\x00bit-xor"
-leaf fn 46 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 47 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 48 "\x01wasm\x00i32-load"
-leaf fn 49 "\x02:offset"
-leaf fn 50 "vs.compiler-utils/dsl-list4"
-leaf fn 51 "vs.compiler-utils/dsl-list6"
-leaf fn 52 "vs.wasm.backend/d-long-checked"
-inline vs.jit-wasm/call-arg
+leaf fn 32 "vs.wasm.backend/host-type"
+leaf fn 33 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 34 "vs.compiler-utils/pair-form"
+leaf fn 35 "vs.compiler-utils/dsl-list3"
+leaf fn 36 "\x01wasm\x00if"
+leaf fn 37 "\x02:-"
+leaf fn 38 "\x02:i64"
+leaf fn 39 "vs.wasm.backend/d-guard-test-one"
+leaf fn 40 "\x01wasm\x00<u"
+leaf fn 41 "greater-or-equal"
+leaf fn 42 "less-than"
+leaf fn 43 "\x01wasm\x00bit-xor"
+leaf fn 44 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 45 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 46 "\x01wasm\x00i32-load"
+leaf fn 47 "\x02:offset"
+leaf fn 48 "vs.compiler-utils/dsl-list4"
+leaf fn 49 "vs.compiler-utils/dsl-list6"
+leaf fn 50 "vs.wasm.backend/d-long-checked"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/d-unbox-q
@@ -64,4 +61,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

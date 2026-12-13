@@ -2,7 +2,7 @@ vs-record 1
 name eve.process-slab/init!
 source vendor/eve/adapters/slab/heap/src/eve/process_slab.cljc
 span sha256:47123bf48d800f39c5cc0910a4f789c9131eecf55b1c55153a5b812a7f376398 177
-module meta meta.wasm sha256:092083b19e610252636ad6e516cdb83b2ca05eda2ae4bf304dcf31b507b2b84e 936 kind=0
+module meta meta.wasm sha256:bc06383da8ed3abff8715254d11cc4c6d54539411db55867c3c4e655d462b431 945 kind=0
 module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 arity=65 rest=1
 leaf meta 0 "eve.process-slab/init!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,9 +17,10 @@ leaf meta 9 "Ready this process's slab: alloc's heap domain needs nothing (the m
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01&"
 leaf meta 12 "\x01_opts"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

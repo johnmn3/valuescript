@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Character/__form34
+source src/java/lang/Character.vs
+span sha256:461ee7436c6b3ca7862b839316fb3887e28a9e9c9d4d5f75b71beca09efed2aa 83
+module meta meta.wasm sha256:a17b1185e6f9b6ddd734ae280bde6cbbce18397ddbd9317f70bcdbbda07bf784 491 kind=0
+leaf meta 0 "java.lang.Character/isISOControl"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

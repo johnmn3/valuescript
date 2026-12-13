@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/convert-nominal-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:66b9dca78a599a24a9937c5d202597686e205d9684599162f27c9cb9c7726c3a 145
-module meta meta.wasm sha256:52f1d0854298dfce5f182a77f3d45e45ad2bbcf1d8ae18b564cfe7eae1e08696 903 kind=0
+module meta meta.wasm sha256:02e73db86bb35cfa72a120582b1b55cdc9d9bb24352bf94afe2d24838f4ed249 917 kind=0
 module fn fn.wasm sha256:189605f5501f6cd1e41413a903db9f2c2a830663fa10d5f90bea9ca9ffd55314 632 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/convert-nominal-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,15 +16,16 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The first registered nominal converter's rep for v, or nil."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01v"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-311a7d05b1a58334"
 leaf fn 1 "eve.flat.chunk/nominal-rep-converters"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "some"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

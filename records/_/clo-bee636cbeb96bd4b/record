@@ -1,0 +1,27 @@
+vs-record 1
+name clo-bee636cbeb96bd4b
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:f2ed57f4d49c532bc7617930f334efdabe2474e4738e8aff4175616c636ec9b5 425
+module clo-bee636cbeb96bd4b clo-bee636cbeb96bd4b.wasm sha256:38c21eccdad3a3101002035890cf782450bc3054982bab9be1d18eb5826a6106 1391 kind=1 cid=clo-bee636cbeb96bd4b capc=0 argc=1 arity=65
+leaf clo-bee636cbeb96bd4b 0 "eve.region/file-backed"
+leaf clo-bee636cbeb96bd4b 1 "lookup-value"
+leaf clo-bee636cbeb96bd4b 2 "deref"
+leaf clo-bee636cbeb96bd4b 3 "contains?"
+leaf clo-bee636cbeb96bd4b 4 "eve.region/sizes"
+leaf clo-bee636cbeb96bd4b 5 "vs.core/rt-get-door"
+leaf clo-bee636cbeb96bd4b 6 "vs.core/prog--get--2"
+leaf clo-bee636cbeb96bd4b 7 "vs.base.region/OP_SYNC"
+leaf clo-bee636cbeb96bd4b 8 "vs.base.region/request!"
+leaf clo-bee636cbeb96bd4b 9 "number?"
+leaf clo-bee636cbeb96bd4b 10 "less-than"
+leaf clo-bee636cbeb96bd4b 11 "vs.mmap: "
+leaf clo-bee636cbeb96bd4b 12 "cannot sync "
+leaf clo-bee636cbeb96bd4b 13 ": errno "
+leaf clo-bee636cbeb96bd4b 14 "str"
+leaf clo-bee636cbeb96bd4b 15 "\x02:errno"
+leaf clo-bee636cbeb96bd4b 16 "\x02:path"
+leaf clo-bee636cbeb96bd4b 17 "vs.core/rt-kvmap-own"
+leaf clo-bee636cbeb96bd4b 18 "ex-info"
+leaf clo-bee636cbeb96bd4b 19 "throw-error"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

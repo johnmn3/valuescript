@@ -1,0 +1,10 @@
+vs-record 1
+name eve.jlog/__form60
+source vendor/eve/src/eve/jlog.cljc
+span sha256:14f2c852d2f75ef7cec1a26595463351872a77bca96f90ae51799ef0dd23b41d 346
+module meta meta.wasm sha256:cc29e2e6fc8fe2625fa78831b83d56184e1ea70b8e84afadc7dbce1e7669e3fe 479 kind=0
+leaf meta 0 "eve.jlog/claim-seal!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

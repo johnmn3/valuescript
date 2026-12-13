@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Collections/__form27
+source src/java/util/Collections.vs
+span sha256:dad4a7a1fc4002b0af00ba34e2e91d4681c43b862db75fe09726617331d903bd 26
+module meta meta.wasm sha256:71a518d49c7ca7355d1d4677a2ada260cb5f944a247ea5879a38d80502288117 492 kind=0
+leaf meta 0 "java.util.Collections/checkedList"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.coalesc/__form31
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:9cbc01e79d16ea18d2a343cedbefa2b6c5585909b138f55d4cf05b2762cbab4e 154
+module meta meta.wasm sha256:6e037bab61a3cc34d1095c8808abf735074c9d77e4388c4e86827c19eeb3e8bb 503 kind=0
+leaf meta 0 "eve.deftype-proto.coalesc/data-region-offset"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

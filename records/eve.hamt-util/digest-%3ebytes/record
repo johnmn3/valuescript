@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/digest->bytes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:66d64f5d210a787fa7d80621776df97c20a84b89da006c46e41028984f150745 480
-module meta meta.wasm sha256:9aa71736df4d1809427bb40fbc42ecae800861c94f60f0944ce72b1953056142 915 kind=0
-module fn fn.wasm sha256:4877e2917e43e8087c247d2ad604ffa7c959a9dd002443cbba7417bfb86d9592 2139 kind=1 arity=65
+module meta meta.wasm sha256:63e3e3330d7ae9ddcf225e1c856608a11de8e7608639619a50ac8f83ccd4c9b0 925 kind=0
+module fn fn.wasm sha256:bc63e3c555c615a062e86ca5397a2755dbc4501fa0d64babbfe6df35c860d731 2242 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/digest->bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,25 +17,28 @@ leaf meta 9 "Write a [hi lo] u64 pair as 16 big-endian bytes (hi first)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01hi"
 leaf meta 12 "\x01lo"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "byte-array"
 leaf fn 2 "first"
 leaf fn 3 "second"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-quot"
-leaf fn 7 "vs.core/num-mod"
-leaf fn 8 "vs.core/num-int"
-leaf fn 9 "vs.core/num-ubyte"
-leaf fn 10 "aset"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-inc"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-quot"
+leaf fn 9 "vs.core/num-mod"
+leaf fn 10 "vs.core/num-int"
+leaf fn 11 "vs.core/num-ubyte"
+leaf fn 12 "aset"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-inc"
 inline eve.hamt-util/new-bytes
 inline eve.hamt-util/put-byte!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

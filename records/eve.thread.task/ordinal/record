@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.task/ordinal
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:6aa4441dde294d607f556e4ffa863a3567188147a0981785975300cd6bd323b2 438
-module meta meta.wasm sha256:d8dd74b0bc99dbad572beda81a1a18dbc5af8cc477d444db560420f8f7860526 1008 kind=0
-module fn fn.wasm sha256:19bf7b558bb477dc3f65007a35581d7a54aff2a6ad3e50c71025e84545cb2aa9 2358 kind=1 arity=66
+module meta meta.wasm sha256:cf032cf548c47297f31dbd41ff23d91e2b9a508e80f7fde54c2b75fd2be07e31 1018 kind=0
+module fn fn.wasm sha256:12cf3365674960e549ce3350acce3dae77fb0cdb916f2da21f675ff0564f6c67 2559 kind=1 arity=66
 leaf meta 0 "eve.thread.task/ordinal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "Strings compared by their UTF-16 units (a host's own string order i
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01b"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq"
 leaf fn 1 "transient"
 leaf fn 2 "first"
@@ -31,11 +32,12 @@ leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "vs.core/num-quot"
 leaf fn 8 "vs.core/num-add"
-leaf fn 9 "conj!"
-leaf fn 10 "vs.core/num-mod"
-leaf fn 11 "persistent!"
-leaf fn 12 "compare"
-leaf fn 13 "vs.core/num-zero?"
+leaf fn 9 "vs.core/rt-conj-door"
+leaf fn 10 "vs.core/prog--conj!--2"
+leaf fn 11 "vs.core/num-mod"
+leaf fn 12 "persistent!"
+leaf fn 13 "compare"
+leaf fn 14 "vs.core/num-zero?"
 inline eve.encoding/utf16-units
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

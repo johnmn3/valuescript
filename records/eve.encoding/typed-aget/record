@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/typed-aget
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:c082eb1d2b89335cfb64003c8dd3cb4e8e4e70b70e0af859b7275a750ef41274 51
-module meta meta.wasm sha256:19a977c4c6a2461133c3e33a324a9fe46418f00552d44ddfdc901986455b9b3e 759 kind=0
+module meta meta.wasm sha256:e08de529414b7dff6a54a58c1a5d6ba97b89d6ef8a0e65e7a5299a8948eb41af 769 kind=0
 module fn fn.wasm sha256:f8ae086b5b6ab08964974973e5cfd302bf7e149bed18d861a3844660d0fbbac4 613 kind=1 arity=67
 leaf meta 0 "eve.encoding/typed-aget"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,9 +16,10 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01a"
 leaf meta 10 "\x01subtype"
 leaf meta 11 "\x01i"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "Unsupported operation"
 leaf fn 1 "\x02:eve/unsupported"
 leaf fn 2 "zipmap"
@@ -26,4 +27,4 @@ leaf fn 3 "ex-info"
 leaf fn 4 "throw-error"
 inline eve.encoding/throw-unsupported
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

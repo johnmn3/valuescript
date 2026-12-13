@@ -1,0 +1,13 @@
+vs-record 1
+name clo-3445797ae44961ce
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:b6dfab3614b3499683b4a81ddfe7beaa6de3d107f8496ccf43918c14414c0781 488
+module clo-3445797ae44961ce clo-3445797ae44961ce.wasm sha256:42c284b0e6df9f36b195d9c333f14b278a22296d658f575aa74e4c20468859a9 1064 kind=1 cid=clo-3445797ae44961ce capc=1 argc=1 arity=66
+leaf clo-3445797ae44961ce 0 "nth"
+leaf clo-3445797ae44961ce 1 "\x02:host-type"
+leaf clo-3445797ae44961ce 2 "vs.core/rt-get-door"
+leaf clo-3445797ae44961ce 3 "vs.core/prog--get--2"
+leaf clo-3445797ae44961ce 4 "vs.core/num-equals"
+leaf clo-3445797ae44961ce 5 "\x02:type-key"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

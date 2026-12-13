@@ -1,0 +1,42 @@
+vs-record 1
+name clo-a4acc39362ead110
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
+module clo-a4acc39362ead110 clo-a4acc39362ead110.wasm sha256:ef48b9bafa1d267b89f01dc9c52f4f0322dcf2aaa0ddf7eacf2320b0c320f5db 3553 kind=1 cid=clo-a4acc39362ead110 capc=3 argc=1 arity=68
+leaf clo-a4acc39362ead110 0 "clo-9351f687d24638a8"
+leaf clo-a4acc39362ead110 1 "mapv"
+leaf clo-a4acc39362ead110 2 "eve.flat.chunk/columnable-map-rows?"
+leaf clo-a4acc39362ead110 3 "eve.flat.chunk/column-plan"
+leaf clo-a4acc39362ead110 4 "eve.flat.chunk/write-batch!"
+leaf clo-a4acc39362ead110 5 "\x02:p"
+leaf clo-a4acc39362ead110 6 "vs.core/rt-get-door"
+leaf clo-a4acc39362ead110 7 "vs.core/prog--get--2"
+leaf clo-a4acc39362ead110 8 "deref"
+leaf clo-a4acc39362ead110 9 "vs.core/num-inc"
+leaf clo-a4acc39362ead110 10 "\x02:b"
+leaf clo-a4acc39362ead110 11 "alength"
+leaf clo-a4acc39362ead110 12 "vs.core/num-gt"
+leaf clo-a4acc39362ead110 13 "vs.core/num-mul"
+leaf clo-a4acc39362ead110 14 "vs.core/num-max"
+leaf clo-a4acc39362ead110 15 "byte-array"
+leaf clo-a4acc39362ead110 16 "vs.core/rt-scope-open-mark"
+leaf clo-a4acc39362ead110 17 "vs.core/rt-lng-bits"
+leaf clo-a4acc39362ead110 18 "vs.core/num-lt"
+leaf clo-a4acc39362ead110 19 "vs.core/num-add"
+leaf clo-a4acc39362ead110 20 "vs.core/num-double"
+leaf clo-a4acc39362ead110 21 "aget"
+leaf clo-a4acc39362ead110 22 "aset"
+leaf clo-a4acc39362ead110 23 "vs.core/rt-drop-own"
+leaf clo-a4acc39362ead110 24 "vs.core/rt-reset-door"
+leaf clo-a4acc39362ead110 25 "vs.core/prog--reset!--2"
+leaf clo-a4acc39362ead110 26 "vs.core/num-ubyte"
+leaf clo-a4acc39362ead110 27 "\x02:width"
+leaf clo-a4acc39362ead110 28 "=="
+leaf clo-a4acc39362ead110 29 "eve.flat-io/buf-u16"
+leaf clo-a4acc39362ead110 30 "vs.core/num-bnot"
+leaf clo-a4acc39362ead110 31 "eve.flat.chunk/write-column!"
+leaf clo-a4acc39362ead110 32 "clo-b8f7c250a6adef39"
+leaf clo-a4acc39362ead110 33 "\x02:kind"
+leaf clo-a4acc39362ead110 34 "zipmap"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

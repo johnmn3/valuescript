@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/vt-kw
 source src/vs/wasm/backend.vs
 span sha256:4f193c9a15919415cbb63c8f1d49bf7c971eeb88b01ed86046d356e34b7e813e 164
-module fn fn.wasm sha256:5e696c8273c8f45a780840fc29f0f8712e22d4b1ead26065fb8cd6e8900a8f01 1261 kind=1
+module fn fn.wasm sha256:e6e9e0f2c9d1fd649417518aea05fca313d555046c184f42f5b99fe9beefda82 1255 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x02:i32"
 leaf fn 2 "\x02:f64"
@@ -22,4 +22,4 @@ leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "throw-error"
 inline vs.wasm.backend/gap!
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

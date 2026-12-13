@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.Murmur3/__form14
+source src/clojure/lang/Murmur3.vs
+span sha256:fdd1eed47294ae10b7df149244477acedc727130aa847b223a167dd50cce1bf1 238
+module meta meta.wasm sha256:bad5d36cc173f3377bbe4464d834a084bb0ddd0a24a633824319291873cecc59 492 kind=0
+leaf meta 0 "clojure.lang.Murmur3/hash-combine"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

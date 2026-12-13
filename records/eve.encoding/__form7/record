@@ -1,0 +1,10 @@
+vs-record 1
+name eve.encoding/__form7
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:217a058e564818549b68991780a943da9f05712e0d5c26068140712a3216eb97 36
+module meta meta.wasm sha256:48d60e290544f258cc8cf8f6d7a2c1eebaa2ed88c6f42a9e189db858553c3595 481 kind=0
+leaf meta 0 "eve.encoding/map-entry"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

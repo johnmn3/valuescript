@@ -1,0 +1,14 @@
+vs-record 1
+name clo-6c2c661ee057edd0
+source vendor/eve/src/eve/jlog.cljc
+span sha256:dcf856b57797d9aaefe9d91f5c2cab6abe92d54c3def26b4507a17bbb76511ef 227
+module clo-6c2c661ee057edd0 clo-6c2c661ee057edd0.wasm sha256:f2444e657c42bae5218fd55ac9b1b4a0bac8644edc9227581e344c3ea2e70da8 1060 kind=1 cid=clo-6c2c661ee057edd0 capc=0 argc=2 arity=66
+leaf clo-6c2c661ee057edd0 0 "\x02:seq"
+leaf clo-6c2c661ee057edd0 1 "vs.core/rt-get-door"
+leaf clo-6c2c661ee057edd0 2 "vs.core/prog--get--2"
+leaf clo-6c2c661ee057edd0 3 "vs.core/num-sub"
+leaf clo-6c2c661ee057edd0 4 "vs.core/num-uint"
+leaf clo-6c2c661ee057edd0 5 "vs.core/num-long"
+leaf clo-6c2c661ee057edd0 6 "vs.core/num-pos?"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

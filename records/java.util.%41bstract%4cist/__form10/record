@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.AbstractList/__form10
+source src/java/util/AbstractList.vs
+span sha256:69725835b9fa5a65d3e87fd77cb4c4b12e52a54b1b773144b6682fa198e37658 138
+module meta meta.wasm sha256:81ed652aa188f26c52eb602fdd859d6c25a47de28272c488deb01d7372c07e22 498 kind=0
+leaf meta 0 "java.util.AbstractList/-remove-element!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

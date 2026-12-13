@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/slots
 source vendor/eve/src/eve/retire.cljc
 span sha256:cb6a15428cc8e6254117aa66f41d5d550117211ba2fade936b90a335b807472e 269
-module meta meta.wasm sha256:333a193d3980a20e3bad9c5139a7b8d68c2a1034f67ca94a455d7fa25455f6c2 930 kind=0
-module fn fn.wasm sha256:c70b50b7949830a5ad6a975078d10bd8812f1b796bc7c70f09c532a6051b152a 4980 kind=1 arity=68
+module meta meta.wasm sha256:c91f5e6bd9112aa471f187812179353c5878595dd989aa65b74b948c76b09299 932 kind=0
+module fn fn.wasm sha256:139b348dd8dc4721de185597bda6660500e078f27d3f556d3d1b23bb5d539db0 5081 kind=1 arity=68
 leaf meta 0 "eve.retire/slots"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,11 +19,12 @@ leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
 leaf meta 13 "\x01n"
 leaf meta 14 "\x01f"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "transient"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "=="
@@ -37,8 +38,9 @@ leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 10 "vs.core/num-inc"
 leaf fn 11 "eve.retire/NIL"
 leaf fn 12 "lookup-value"
-leaf fn 13 "conj!"
-leaf fn 14 "vs.core/num-bnot"
+leaf fn 13 "vs.core/rt-conj-door"
+leaf fn 14 "vs.core/prog--conj!--2"
+leaf fn 15 "vs.core/num-bnot"
 inline eve.slab-io/read-i32
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

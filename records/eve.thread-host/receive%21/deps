@@ -7,7 +7,6 @@ eve.thread-host/now-ms
 eve.thread-host/pop-queue!
 eve.thread-host/self
 ex-info
-get
 list
 mmap/load-i32
 mmap/wait-i32
@@ -19,9 +18,12 @@ vs.core/num-lt
 vs.core/num-max
 vs.core/num-sub
 vs.core/num-zero?
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core

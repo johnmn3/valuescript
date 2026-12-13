@@ -2,7 +2,7 @@ vs-record 1
 name clo-ffdfdd348e852d1e
 source vendor/eve/src/eve/vec.cljc
 span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
-module clo-ffdfdd348e852d1e clo-ffdfdd348e852d1e.wasm sha256:736ff4836510fc40d923c0ed1346397e0f924734389286b8d76f0e527a609320 3043 kind=1 cid=clo-ffdfdd348e852d1e capc=0 argc=2 arity=66
+module clo-ffdfdd348e852d1e clo-ffdfdd348e852d1e.wasm sha256:1302f94c60ecc459fd808f3e5355cae8af6fabf2f2fff83f29c1a89b9c5d044d 3114 kind=1 cid=clo-ffdfdd348e852d1e capc=0 argc=2 arity=66
 leaf clo-ffdfdd348e852d1e 0 "\x02:vs-lay--163166450"
 leaf clo-ffdfdd348e852d1e 1 "vs.core/rt-slot-ref"
 leaf clo-ffdfdd348e852d1e 2 "\x02:sio__"
@@ -15,18 +15,19 @@ leaf clo-ffdfdd348e852d1e 8 "eve.deftype-proto.data/ISabStorable--vs-t--sab-tag"
 leaf clo-ffdfdd348e852d1e 9 "eve.deftype-proto.serialize/sab-tag->fast-tag*"
 leaf clo-ffdfdd348e852d1e 10 "lookup-value"
 leaf clo-ffdfdd348e852d1e 11 "deref"
-leaf clo-ffdfdd348e852d1e 12 "get"
-leaf clo-ffdfdd348e852d1e 13 "encode-eve-pointer: no pointer tag registered for -sab-tag"
-leaf clo-ffdfdd348e852d1e 14 "\x02:sab-tag"
-leaf clo-ffdfdd348e852d1e 15 "vs.core/rt-kvmap-own"
-leaf clo-ffdfdd348e852d1e 16 "ex-info"
-leaf clo-ffdfdd348e852d1e 17 "throw-error"
-leaf clo-ffdfdd348e852d1e 18 "byte-array"
-leaf clo-ffdfdd348e852d1e 19 "vs.core/num-long"
-leaf clo-ffdfdd348e852d1e 20 "vs.core/num-ubyte"
-leaf clo-ffdfdd348e852d1e 21 "vs.core/rt-store!"
-leaf clo-ffdfdd348e852d1e 22 "vs.core/rt-acc-set"
-leaf clo-ffdfdd348e852d1e 23 "aset"
-leaf clo-ffdfdd348e852d1e 24 "vs.core/rt-lng-bits"
+leaf clo-ffdfdd348e852d1e 12 "vs.core/rt-get-door"
+leaf clo-ffdfdd348e852d1e 13 "vs.core/prog--get--2"
+leaf clo-ffdfdd348e852d1e 14 "encode-eve-pointer: no pointer tag registered for -sab-tag"
+leaf clo-ffdfdd348e852d1e 15 "\x02:sab-tag"
+leaf clo-ffdfdd348e852d1e 16 "vs.core/rt-kvmap-own"
+leaf clo-ffdfdd348e852d1e 17 "ex-info"
+leaf clo-ffdfdd348e852d1e 18 "throw-error"
+leaf clo-ffdfdd348e852d1e 19 "byte-array"
+leaf clo-ffdfdd348e852d1e 20 "vs.core/num-long"
+leaf clo-ffdfdd348e852d1e 21 "vs.core/num-ubyte"
+leaf clo-ffdfdd348e852d1e 22 "vs.core/rt-store!"
+leaf clo-ffdfdd348e852d1e 23 "vs.core/rt-acc-set"
+leaf clo-ffdfdd348e852d1e 24 "aset"
+leaf clo-ffdfdd348e852d1e 25 "vs.core/rt-lng-bits"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

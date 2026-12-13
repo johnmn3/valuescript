@@ -2,17 +2,19 @@ vs-record 1
 name eve.flat.sister/layout-fingerprint
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:8d88bc6233a8c864fc008a49a13344f51579d52625da62a67b7ab3127bf39b88 4316
-order 1000000
-module fn fn.wasm sha256:4c9ddb12fefbd81861fd3875099eb33e9fe10d8f7197fe4a7bdb99e1039088ca 2128 kind=1 arity=66
+order 1
+module fn fn.wasm sha256:ff5243c324e0bcb94d05dcff19d84dfe5dfcf3c994644538ca0a0a13d38e7610 2350 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "clo-440f54ca58dd5fe5"
+leaf fn 1 "clo-a4a698ef60b26530"
 leaf fn 2 "mapv"
 leaf fn 3 "pr-str"
-leaf fn 4 "vs.core/char-count"
-leaf fn 5 "vs.core/num-inc"
-leaf fn 6 "nth"
-leaf fn 7 "vs.core/num-int"
-leaf fn 8 "vs.core/num-long"
-leaf fn 9 "vs.core/num-ulong"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "vs.core/num-int"
+leaf fn 10 "vs.core/num-long"
+leaf fn 11 "vs.core/num-ulong"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

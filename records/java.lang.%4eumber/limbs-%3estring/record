@@ -2,7 +2,6 @@ vs-record 1
 name java.lang.Number/limbs->string
 source src/java/lang/Number.vs
 span sha256:7bb82b2d0c71e708819b770d56ea6ec84efd72ebfcee2ebce98925a0ffcf2f31 549
-order 1000000
 module fn fn.wasm sha256:cd4dc4c1e3e4994271412dee8beb84bdd41660dc957cc5de9beac750abec0165 1431 kind=1 arity=67
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
@@ -15,4 +14,4 @@ leaf fn 7 "cons"
 leaf fn 8 "values-equal"
 leaf fn 9 "apply"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

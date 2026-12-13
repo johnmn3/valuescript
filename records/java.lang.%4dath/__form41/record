@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Math/__form41
+source src/java/lang/Math.vs
+span sha256:a56df8678a39fc6ffa3fdbffec1f953f15da44bec319222faabe6562d2a88409 33
+module meta meta.wasm sha256:a0de127141b4e30d373b1943a5ba4d00563d30739e7b9b2153c58dceec3d82b5 479 kind=0
+leaf meta 0 "java.lang.Math/scalb"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

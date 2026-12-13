@@ -1,0 +1,14 @@
+vs-record 1
+name clo-497791b9f8ec448e
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-497791b9f8ec448e clo-497791b9f8ec448e.wasm sha256:a356c2eb978836ff9b4d39b7093da05d0c2c85f82850cb3d7b09d26c1e92d88c 692 kind=1 cid=clo-497791b9f8ec448e capc=0 argc=1 arity=65
+leaf clo-497791b9f8ec448e 0 "\x02:schema"
+leaf clo-497791b9f8ec448e 1 "vs.core/prog-h-raw-get"
+leaf clo-497791b9f8ec448e 2 "clo-eb80082369675a20"
+leaf clo-497791b9f8ec448e 3 "\x02:field-keys"
+leaf clo-497791b9f8ec448e 4 "vs.core/rt-get-door"
+leaf clo-497791b9f8ec448e 5 "vs.core/prog--get--2"
+leaf clo-497791b9f8ec448e 6 "map"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

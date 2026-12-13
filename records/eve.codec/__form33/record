@@ -1,0 +1,10 @@
+vs-record 1
+name eve.codec/__form33
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:383c700a08eb1ccb64b57891a83efb457a62c70c8e41d46b5269c5da8e1ee3d7 363
+module meta meta.wasm sha256:172a227931b162a6b467f80cc5e7c124eeec42d0b98a0b24073890be3e5a40cc 480 kind=0
+leaf meta 0 "eve.codec/read-u32-le"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

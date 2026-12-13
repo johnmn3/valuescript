@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vfuture-resolve--2
 source src/vs/core.vs
 span sha256:3c6b6e08e6229cc83f1104bf01f182a08ffcc8be3ed1d43fe71c9dca8171db68 527
-module fn fn.wasm sha256:e9a1a49bef9b0aefb6c77d897c2adc1fe2a15f8bc7c92b043bee04cf4f3e77c7 1235 kind=1
+module fn fn.wasm sha256:08cd8917f9223c6772574b818515641e0b02d60c58de885331cd0500a7053460 1257 kind=1
 leaf fn 0 "vs.core/prog-h-future-check"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-sorted?"
@@ -15,10 +15,11 @@ leaf fn 8 "\x02:slot"
 leaf fn 9 "vs.core/rt-nil?"
 leaf fn 10 "vs.core/prog-h-vfuture-status"
 leaf fn 11 "\x02:cell"
-leaf fn 12 "vs.core/rt-atom-write!"
-leaf fn 13 "vs.core/prog-h-vfuture-slot-resolve"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-atom-write!"
+leaf fn 14 "vs.core/prog-h-vfuture-slot-resolve"
 inline vs.core/prog-h-vfuture-settle!
 inline vs.core/prog-h-vfuture-slot
 inline vs.core/prog-h-vfuture?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

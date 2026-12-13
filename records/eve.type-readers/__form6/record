@@ -1,0 +1,10 @@
+vs-record 1
+name eve.type-readers/__form6
+source vendor/eve/src/eve/type_readers.cljc
+span sha256:6a230f074a333ecb3cc893216e0e09f55ad2b8eabc41f1ccb7f7cbe953d6fe33 2182
+module meta meta.wasm sha256:a39b75eb3a8c3b2e17fde65f95162ecd6601437de4066de7d8f84235d2aa84d4 485 kind=0
+leaf meta 0 "eve.type-readers/register!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

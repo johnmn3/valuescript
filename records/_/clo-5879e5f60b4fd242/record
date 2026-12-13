@@ -2,7 +2,7 @@ vs-record 1
 name clo-5879e5f60b4fd242
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
-module clo-5879e5f60b4fd242 clo-5879e5f60b4fd242.wasm sha256:657ecdb2ee50341a9d3e1e3b5c35f5b507cb13f68b5e5d3fb4a1b496d218c3be 1356 kind=1 cid=clo-5879e5f60b4fd242 capc=0 argc=1 arity=65
+module clo-5879e5f60b4fd242 clo-5879e5f60b4fd242.wasm sha256:51427a4c1edb754576e8960a8c9fdaa6aa9d50ea6640f4140c7de509c90b7d64 1430 kind=1 cid=clo-5879e5f60b4fd242 capc=0 argc=1 arity=65
 leaf clo-5879e5f60b4fd242 0 "\x02:s"
 leaf clo-5879e5f60b4fd242 1 "vs.core/prog-h-raw-get"
 leaf clo-5879e5f60b4fd242 2 "\x02:sio"
@@ -21,7 +21,8 @@ leaf clo-5879e5f60b4fd242 14 "\x02:vs-lay--1679067756"
 leaf clo-5879e5f60b4fd242 15 "vs.core/rt-slot-ref"
 leaf clo-5879e5f60b4fd242 16 "\x02:log"
 leaf clo-5879e5f60b4fd242 17 "vs.core/rt-field"
-leaf clo-5879e5f60b4fd242 18 "reset!"
-leaf clo-5879e5f60b4fd242 19 "vs.core/rt-drop-own"
+leaf clo-5879e5f60b4fd242 18 "vs.core/rt-reset-door"
+leaf clo-5879e5f60b4fd242 19 "vs.core/prog--reset!--2"
+leaf clo-5879e5f60b4fd242 20 "vs.core/rt-drop-own"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -5,12 +5,12 @@ span sha256:4ad6b2c611cb25e399a41a96ed3618c436ef99ee86afb6b8f242a5cbd4778771 54
 order 1
 module value value.wasm sha256:30443c4a578492fc2c5770a255c8b9bb14f017b76387dc73e83e05cff95b5ed5 732 kind=2
 module meta meta.wasm sha256:24a498d9c1707207bf8a2d5516cf8d6ef0502e5ecd842e56d30904be32b94776 495 kind=0
-module meta.1 meta.1.wasm sha256:66fae335249d8df6b96cc37f0837d217866e8b14e17631c3d049fc818b5a1a49 850 kind=0
-module meta.2 meta.2.wasm sha256:bfa7906ff93769769f6c6ef7817d3cbf6921027fa9087f71ad83713d3814d30b 838 kind=0
-module meta.3 meta.3.wasm sha256:121d65b952ace05dcafee586e78f2a8f3dc10f509a9b95c9ed856a0eb24da7c9 904 kind=0
+module meta.1 meta.1.wasm sha256:e50d282ed1d1342c8014a99f4423fcfddee30fb3e73ede585d159b990a51ef1e 868 kind=0
+module meta.2 meta.2.wasm sha256:4a952ed054505ca74a8e3248b564a570e960b9fc6f2c6215a964331e8f1fb63a 856 kind=0
+module meta.3 meta.3.wasm sha256:e73bf1cd2198782fdea620bf0bce6ac44e2aaaef04a6337dfc507ef8fb7a251a 922 kind=0
 module meta.4 meta.4.wasm sha256:a2b42515c8cf24a44b1a54e6653c84d54fc8dc5516c387047c7aa6c442791442 668 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:d24ecb694fa15fd25ca13eaa4c29595e3d07280d5dde01577f3dd0e32988139e 728 kind=0
+module meta.6 meta.6.wasm sha256:00c262e7db31bf2bdc1781907ab42039f5c44af3d870d2f433c9dfa70cfd090c 745 kind=0
 leaf value 0 "eve.thread.pool/Pool--vs-shape"
 leaf value 1 "eve.thread.pool/Pool"
 leaf value 2 "name"
@@ -43,9 +43,10 @@ leaf meta.1 12 "\x01size"
 leaf meta.1 13 "\x01cell"
 leaf meta.1 14 "\x01state"
 leaf meta.1 15 "\x01opts"
-leaf meta.1 16 "list"
-leaf meta.1 17 "merge"
-leaf meta.1 18 "vs.core/prog-h-def-meta!"
+leaf meta.1 16 "vs.core/rt-vec-lit"
+leaf meta.1 17 "list"
+leaf meta.1 18 "merge"
+leaf meta.1 19 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.thread.pool/->Pool"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -62,9 +63,10 @@ leaf meta.2 12 "\x01size"
 leaf meta.2 13 "\x01cell"
 leaf meta.2 14 "\x01state"
 leaf meta.2 15 "\x01opts"
-leaf meta.2 16 "list"
-leaf meta.2 17 "merge"
-leaf meta.2 18 "vs.core/prog-h-def-meta!"
+leaf meta.2 16 "vs.core/rt-vec-lit"
+leaf meta.2 17 "list"
+leaf meta.2 18 "merge"
+leaf meta.2 19 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.thread.pool/Pool--vs-new-ext"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf meta.3 2 "\x02:ns"
@@ -83,9 +85,10 @@ leaf meta.3 14 "\x01state"
 leaf meta.3 15 "\x01opts"
 leaf meta.3 16 "\x01m__vsrec"
 leaf meta.3 17 "\x01e__vsrec"
-leaf meta.3 18 "list"
-leaf meta.3 19 "merge"
-leaf meta.3 20 "vs.core/prog-h-def-meta!"
+leaf meta.3 18 "vs.core/rt-vec-lit"
+leaf meta.3 19 "list"
+leaf meta.3 20 "merge"
+leaf meta.3 21 "vs.core/prog-h-def-meta!"
 leaf meta.4 0 " vs-record "
 leaf meta.4 1 "eve.thread.pool/Pool"
 leaf meta.4 2 "lookup-value"
@@ -110,8 +113,9 @@ leaf meta.6 6 "\x01map->Pool"
 leaf meta.6 7 "vs.core/rt-kvmap-own"
 leaf meta.6 8 "\x02:arglists"
 leaf meta.6 9 "\x01m__0"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
+leaf meta.6 10 "vs.core/rt-vec-lit"
+leaf meta.6 11 "list"
+leaf meta.6 12 "merge"
+leaf meta.6 13 "vs.core/prog-h-def-meta!"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

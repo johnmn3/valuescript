@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/jlog-applied-seq
 source vendor/eve/src/eve/atom.cljc
 span sha256:2cf850729656512e2b9398c106372340d91eee461c8cd1596cea64aaa528c4ad 586
-module meta meta.wasm sha256:3225a5a374e5a7d30c83436b7b7bf1f778d08582d3fdf3b38fa66ebf6de2966c 1146 kind=0
-module fn fn.wasm sha256:ca80542e85eae92bc2f3fef53253b398149f1133dcb3d981b77045495b62b31b 1242 kind=1 arity=66
+module meta meta.wasm sha256:2be01b86900908b974bb0a8c72a373a035173c2e4e02418f746e7691dcba04e2 1156 kind=0
+module fn fn.wasm sha256:c356b4d746dbc41567835c2d3b7e2c8038d949acae9599e2e4703cf5c2103b18 1466 kind=1 arity=66
 leaf meta 0 "eve.atom/jlog-applied-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,25 +17,28 @@ leaf meta 9 "The highest seq of CLIENT's requests the journaled domain DS applie
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ds"
 leaf meta 12 "\x01client"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:journal"
-leaf fn 1 "get"
-leaf fn 2 "seq?"
-leaf fn 3 "seq-to-map-for-destructuring"
-leaf fn 4 "\x02:rids"
-leaf fn 5 "\x02:log"
-leaf fn 6 "deref"
-leaf fn 7 "eve.jlog/recovery-prefix"
-leaf fn 8 "seq"
-leaf fn 9 "first"
-leaf fn 10 "next"
-leaf fn 11 "eve.jlog/logical"
-leaf fn 12 "eve.jlog/fold-rids"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "reset!"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "seq?"
+leaf fn 4 "seq-to-map-for-destructuring"
+leaf fn 5 "\x02:rids"
+leaf fn 6 "\x02:log"
+leaf fn 7 "deref"
+leaf fn 8 "eve.jlog/recovery-prefix"
+leaf fn 9 "seq"
+leaf fn 10 "first"
+leaf fn 11 "next"
+leaf fn 12 "eve.jlog/logical"
+leaf fn 13 "eve.jlog/fold-rids"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "vs.core/rt-reset-door"
+leaf fn 16 "vs.core/prog--reset!--2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

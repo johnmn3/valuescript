@@ -1,0 +1,10 @@
+vs-record 1
+name eve.retire/__form3
+source vendor/eve/src/eve/retire.cljc
+span sha256:258334ac87acb59436c27ae50304a37286c9a8b8a9c845408af5c74c94bfc83c 281
+module meta meta.wasm sha256:7f3eeb0076ebdef3ac25e03867cad25d789fc93573e07a9ef09b0f57c64d5268 482 kind=0
+leaf meta 0 "eve.retire/pointer-tag?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

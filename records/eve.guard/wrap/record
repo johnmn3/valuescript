@@ -2,7 +2,7 @@ vs-record 1
 name eve.guard/wrap
 source vendor/eve/src/eve/guard.clj
 span sha256:c8104966244caf5c8bad618133f7a65f7686364087aed2b3918de314f73c7fac 369
-module meta meta.wasm sha256:408bd1467bf2f43f066992bf52f5e67958f7335cdb966a9436c36ef92c0c65db 889 kind=0
+module meta meta.wasm sha256:330bf855deaadc1276ee5ff7b3b7206110c46afbcbcd4caa9a900627329f5272 898 kind=0
 module value value.wasm sha256:4260315e872b1d31ce74801ea9dfc8a0e748335de8658a6f2a4b06ac86229e4b 509 kind=2
 module meta.1 meta.1.wasm sha256:ae5ebb3cad1a274dafc93376130467d91c09d51da64964a9bef7a4240ef3d24a 680 kind=0
 module fn fn.wasm sha256:00ef0acc7eba0e7b1a516da753d05a4ac855f45cdaed1fcd82dadf4fb1adeec0 3300 kind=1 arity=66
@@ -19,10 +19,11 @@ leaf meta 9 "x as the extent's lazy value: an eve collection proxied under cell;
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
 leaf meta 12 "\x01cell"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.guard/wrap"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -68,4 +69,4 @@ inline eve.guard/LazyColl--vs-new
 inline eve.guard/LazyMap--vs-new
 inline vs.interop/instance-of?
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

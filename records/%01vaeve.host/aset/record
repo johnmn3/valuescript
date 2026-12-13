@@ -3,7 +3,7 @@ name vaeve.host/aset
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
 module meta meta.wasm sha256:5c5e8886038c4b92780c1fbe1703f6c1c5158390313b89d1c4c143cd7b09cbee 537 kind=0
-module meta.1 meta.1.wasm sha256:cc6a921514d505625649865b62f198a59cb348b2cf3911028d8ef314146a69c3 752 kind=0
+module meta.1 meta.1.wasm sha256:2e86e21f74a71ae04296c6db59cbc851526f99e2512648b2dd0d71803d879c0b 774 kind=0
 module meta.2 meta.2.wasm sha256:5c5e8886038c4b92780c1fbe1703f6c1c5158390313b89d1c4c143cd7b09cbee 537 kind=0
 module meta.3 meta.3.wasm sha256:a98a102955856f7309275d5244292e102e994921cb0bd301f499689c8f76b63c 445 kind=0
 module fn fn.wasm sha256:0e12d0c764811e871db18d61a9f301cf2d31b45abbd109c53ec397b84ea57649 521 kind=1 arity=67
@@ -23,11 +23,12 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01&"
 leaf meta.1 10 "\x01args"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "\x02:macro"
-leaf meta.1 14 "zipmap"
-leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "\x02:macro"
+leaf meta.1 15 "zipmap"
+leaf meta.1 16 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "\x01vaeve.host/aset"
 leaf meta.2 1 "make-fn-value"
 leaf meta.2 2 "make-variadic-fn"
@@ -38,4 +39,4 @@ leaf meta.3 1 "vs.core/rt-var-of"
 leaf fn 0 "\x01clojure.core\x00aset"
 leaf fn 1 "cons"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

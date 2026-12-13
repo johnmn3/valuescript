@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/sowner-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:eca774a0e840be6fb9f3dde6556de44e2b944d9d779c43241c6ba6287912c219 83
-module meta meta.wasm sha256:e0e10d5a972f515b88bc240cdd4ae880dafd05bb64203b5d3ccc1e8d20f5a30a 869 kind=0
-module fn fn.wasm sha256:8b8ccee1f87477bcc90df0c5dff37d48209659c030dbf1ff2638fa575e1ca9a3 814 kind=1 arity=67
+module meta meta.wasm sha256:76012837a64c739bb8c1311c863e836b003009300f351bc51085073cfaa6f01d 875 kind=0
+module fn fn.wasm sha256:2d8a8585b28e81ee869587a0a14f3839d84c58d253d861ce114429a411413242 920 kind=1 arity=67
 leaf meta 0 "eve.jlog/sowner-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,21 +16,23 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x02:keys"
 leaf meta 10 "\x01n"
 leaf meta 11 "\x01s"
-leaf meta 12 "zipmap"
-leaf meta 13 "\x01k"
-leaf meta 14 "\x01i"
-leaf meta 15 "\x02:private"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "zipmap"
+leaf meta 14 "\x01k"
+leaf meta 15 "\x01i"
+leaf meta 16 "\x02:private"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:n"
-leaf fn 3 "get"
-leaf fn 4 "\x02:s"
-leaf fn 5 "eve.jlog/STATE_BASE"
-leaf fn 6 "lookup-value"
-leaf fn 7 "vs.core/num-mul"
-leaf fn 8 "vs.core/num-add"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "\x02:s"
+leaf fn 6 "eve.jlog/STATE_BASE"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

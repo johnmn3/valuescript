@@ -1,0 +1,7 @@
+deref
+java.util.TimeZone/-default
+java.util.TimeZone/-env-default
+java.util.TimeZone/-zone
+nil?
+reset!
+vs.macros/defn-core

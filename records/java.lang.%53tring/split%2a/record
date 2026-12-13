@@ -2,9 +2,8 @@ vs-record 1
 name java.lang.String/split*
 source src/java/lang/String.vs
 span sha256:b7245186f347fae721095f35ff9524d93da433f22c7328c4dbadabb550556cb1 153
-order 1000000
-module fn fn.wasm sha256:16fb5356e20132b21780b15e709fa1d31e2748611c242de3dd05bb334dfaf5d1 887 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:1ad5a80eb0f0e7e89cc928d48c3b6beef2f9d68a1e5588c279a62eec0cbedd35 923 kind=1 arity=67
+module fn fn.wasm sha256:e6bb17fca8b510c057bd9c8d28f41531deff035486c55055a5d1743b6186b69e 873 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:6f9c2e1a0d281b2b08f15e59beac0417a9dd23b999e4d4e6798419b1f98de8cc 909 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -26,4 +25,4 @@ leaf fn.1 7 "re-pattern"
 leaf fn.1 8 "clojure.string/split"
 leaf fn.1 9 "vec"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,12 +2,11 @@ vs-record 1
 name java.util.Date/-date
 source src/java/util/Date.vs
 span sha256:808e705256d9b615f208a964c2753da2299a7811e6e96a05332823ecc93ee03d 91
-order 1000000
-module fn fn.wasm sha256:46aaa690d08a08f68f41964dee4ca826823fcb73ea6a7040b5d7e0c30db5d130 531 kind=1 arity=65
+module fn fn.wasm sha256:a7ed87fb0c4a6365899c9a7ebdf39b91d95c8b467b137787dceb4350b4a58866 525 kind=1 arity=65
 leaf fn 0 "\x02:millis"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "java.util.Date"
 leaf fn 4 "assoc"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

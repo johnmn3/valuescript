@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.descriptor/cancelled?
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:89123645a8013628a63ba2fdd297dc5131e9ac1e97cc379bd36228a05e5aad52 191
-module meta meta.wasm sha256:25e1e0027127e974dffc786424ded312d6548c66caac6f98ae8390a8d7165090 892 kind=0
-module fn fn.wasm sha256:f6044c369af2c6d167fbcf8e9325436ec3d0e2434ff9197f87b0092f88bc4987 627 kind=1 arity=65
+module meta meta.wasm sha256:94ec85b75441599c0226cd5114cb64f484f2cee455dc0efd3d0a3d760fa477a7 906 kind=0
+module fn fn.wasm sha256:08d17cf6321f7020f39f26fcc0f20af8380918392efed2bc5ed9a92425d1bf02 733 kind=1 arity=65
 leaf meta 0 "eve.thread.descriptor/cancelled?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,15 +16,17 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Does the future of d answer cancelled: d cancelled while queued, or a cancel requested while it ran."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01d"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cancelled"
 leaf fn 1 "\x02:state"
-leaf fn 2 "get"
-leaf fn 3 "identical?"
-leaf fn 4 "\x02:cancel-requested"
-leaf fn 5 "true?"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "identical?"
+leaf fn 5 "\x02:cancel-requested"
+leaf fn 6 "true?"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

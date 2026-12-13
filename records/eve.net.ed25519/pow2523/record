@@ -2,23 +2,27 @@ vs-record 1
 name eve.net.ed25519/pow2523
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:ae6d84d17a4a96114097c9b592e29e09021ff0059d3deda27de636d0e167d76d 113
-order 1000000
-module fn fn.wasm sha256:31156d031ff8fd320d2ccf974becc3058da10614e54ed3bf5875758041a02508 1627 kind=1 arity=65
-leaf fn 0 "eve.net.ed25519/down"
-leaf fn 1 "vs.core/rt-var-of-fn"
-leaf fn 2 "deref"
-leaf fn 3 "eve.net.ed25519/down__zhcap"
-leaf fn 4 "lookup-value"
-leaf fn 5 "identical?"
-leaf fn 6 "reduce"
-leaf fn 7 "vs.core/rt-var-of"
-leaf fn 8 "eve.net.ed25519/reduce__zhcap"
-leaf fn 9 "clo-53044babaecb00cb"
-leaf fn 10 "seq"
-leaf fn 11 "first"
-leaf fn 12 "rest"
-leaf fn 13 "vs.core/lazy-seq?"
-leaf fn 14 "reset!"
-leaf fn 15 "reduced?"
+module meta meta.wasm sha256:7270fc1c6eed0b67d160753c9bbdf07e1dc2b7150272f6a0b2cee62df5c7633e 801 kind=0
+module fn fn.wasm sha256:220820d1727dce88fcf3bb09c4fb1c66822b2b81747d0cfc5fed200ff40a6554 575 kind=1 arity=65
+leaf meta 0 "eve.net.ed25519/pow2523"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pow2523"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a^((p\xe2\x88\x925)/8)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-53044babaecb00cb"
+leaf fn 1 "eve.net.ed25519/down"
+leaf fn 2 "reduce"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

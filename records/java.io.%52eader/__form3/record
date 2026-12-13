@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.Reader/__form3
+source src/java/io/Reader.vs
+span sha256:f6258a1c748c154017ba1e5101dda340132fd170dcbf51b7dd77f0c182aa3dc9 130
+module meta meta.wasm sha256:21390c410b855c56e5b065098a74d3b6669dec6b65d8c8c9fd8c0391971e67f3 485 kind=0
+leaf meta 0 "java.io.Reader/-read-chars"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

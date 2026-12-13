@@ -3,22 +3,23 @@ name eve.flat.chunk/RowSource--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
 order 1
-module value value.wasm sha256:459a4165f08ccfa1d682fc25af112b591e0b77e9435d42c793907f5bb6af11eb 618 kind=2
+module value value.wasm sha256:103799cb111ecd520f87800bf4434bd0b56bee1ecfad795564dc4a2cc61f2ab7 630 kind=2
 module meta meta.wasm sha256:55cb556981efaa37537e2db4128b91081593201a5157a4d7d7b54010831765a6 499 kind=0
-module meta.1 meta.1.wasm sha256:991fa50a6907a54c22dff74a2839c3c788fe67f38cca354ab9a502993fd04bce 797 kind=0
-module meta.2 meta.2.wasm sha256:ec2668ecb8f42c2f202c19add9356afeeb2896f664f16fbdde1c09923c8bfdb2 785 kind=0
+module meta.1 meta.1.wasm sha256:455e7ff1b0760d3921c78b40757dd59a2a0a48972626d1b5dbe5fe70a24bbc16 803 kind=0
+module meta.2 meta.2.wasm sha256:86fa4223c1210975c11db307df24e62a369b8f24d7d4cea10bae339455f297b1 791 kind=0
 module meta.3 meta.3.wasm sha256:456c45899070d7776ea3bc6d2ec1e88608e827cca70d678d3fd9b0fb8e036128 578 kind=0
-module meta.4 meta.4.wasm sha256:f83c8d20458a017fa0a05165203b67a5a8749bdc361a622148381299eb43d998 891 kind=0
-module meta.5 meta.5.wasm sha256:102a53501e68512722bb8f4885c4e9f3edd7248d5551d08b891689c8f03bff7b 909 kind=0
-module meta.6 meta.6.wasm sha256:5cf21d89ab260f57baba03a89ae19916a64a7304bc8bb13360e548292951f4b0 884 kind=0
+module meta.4 meta.4.wasm sha256:6f93f38ec5819aab56fe721a885995b7b1ff0f794c484615f2dc447ac307b91d 891 kind=0
+module meta.5 meta.5.wasm sha256:4fecfade14cb863ae8f2373fec7cf2bb72f7c2a5c46eb6afcedc0c14f9c5cf26 923 kind=0
+module meta.6 meta.6.wasm sha256:e119b34e696275115ab90b5b6efad82dbe0ef1f1b06b33d16f982b2480681074 898 kind=0
 leaf value 0 "eve.flat.chunk/RowSource--vs-shape"
 leaf value 1 "eve.flat.chunk/RowSource"
 leaf value 2 "ctx"
 leaf value 3 "off"
 leaf value 4 "row"
 leaf value 5 "fcols"
-leaf value 6 "vs.core/prog-h-type-shape!"
-leaf value 7 "vs.core/rt-def-set!"
+leaf value 6 "vs.core/rt-vec-lit"
+leaf value 7 "vs.core/prog-h-type-shape!"
+leaf value 8 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/RowSource--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -35,9 +36,10 @@ leaf meta.1 9 "\x01ctx"
 leaf meta.1 10 "\x01off"
 leaf meta.1 11 "\x01row"
 leaf meta.1 12 "\x01fcols"
-leaf meta.1 13 "list"
-leaf meta.1 14 "merge"
-leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.1 13 "vs.core/rt-vec-lit"
+leaf meta.1 14 "list"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.flat.chunk/->RowSource"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -51,9 +53,10 @@ leaf meta.2 9 "\x01ctx"
 leaf meta.2 10 "\x01off"
 leaf meta.2 11 "\x01row"
 leaf meta.2 12 "\x01fcols"
-leaf meta.2 13 "list"
-leaf meta.2 14 "merge"
-leaf meta.2 15 "vs.core/prog-h-def-meta!"
+leaf meta.2 13 "vs.core/rt-vec-lit"
+leaf meta.2 14 "list"
+leaf meta.2 15 "merge"
+leaf meta.2 16 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.flat.source/IFieldSource"
 leaf meta.3 1 "lookup-value"
 leaf meta.3 2 "eve.flat.chunk/RowSource"
@@ -63,12 +66,12 @@ leaf meta.4 0 "eve.flat.chunk/RowSource"
 leaf meta.4 1 "lookup-value"
 leaf meta.4 2 "vs.core/prog-h-type-key"
 leaf meta.4 3 "identity"
-leaf meta.4 4 "clo-271e0bb902a8ed09"
+leaf meta.4 4 "clo-04537c820bb0ceea"
 leaf meta.4 5 "vs.core/rt-win-open"
 leaf meta.4 6 "vs.core/rt-win-q1"
 leaf meta.4 7 "vs.core/rt-win-q2"
 leaf meta.4 8 "eve.flat.source/IFieldSource"
-leaf meta.4 9 "clo-2a86f7d8bb03a185"
+leaf meta.4 9 "clo-7a38dfb23a68d0dc"
 leaf meta.4 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.4 11 "-field"
 leaf meta.4 12 "vs.core/prog-h-ptab-put!"
@@ -81,7 +84,7 @@ leaf meta.5 5 "vs.core/rt-win-open"
 leaf meta.5 6 "vs.core/rt-win-q1"
 leaf meta.5 7 "vs.core/rt-win-q2"
 leaf meta.5 8 "eve.flat.source/IFieldSource"
-leaf meta.5 9 "clo-83f150098e03dc71"
+leaf meta.5 9 "clo-d6b3c554de0599a6"
 leaf meta.5 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.5 11 "-field-map"
 leaf meta.5 12 "vs.core/prog-h-ptab-put!"
@@ -94,9 +97,9 @@ leaf meta.6 5 "vs.core/rt-win-open"
 leaf meta.6 6 "vs.core/rt-win-q1"
 leaf meta.6 7 "vs.core/rt-win-q2"
 leaf meta.6 8 "eve.flat.source/IFieldSource"
-leaf meta.6 9 "clo-083b9aeb6dcd2f1f"
+leaf meta.6 9 "clo-dd8bbe6d638f7a2c"
 leaf meta.6 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.6 11 "-source-bytes"
 leaf meta.6 12 "vs.core/prog-h-ptab-put!"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

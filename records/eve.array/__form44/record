@@ -1,0 +1,10 @@
+vs-record 1
+name eve.array/__form44
+source vendor/eve/src/eve/array.cljc
+span sha256:bc7391079d550e1eff5942b0f04ef382d0529728c756b3dde9cee1e74aa82f92 429
+module meta meta.wasm sha256:f3a7c3b6af65a6c56d374881254d9f5cc77de6e57a99440023b17d3a314542f1 474 kind=0
+leaf meta 0 "eve.array/wait!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

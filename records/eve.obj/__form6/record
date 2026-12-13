@@ -1,0 +1,10 @@
+vs-record 1
+name eve.obj/__form6
+source vendor/eve/src/eve/obj.cljc
+span sha256:8d525c5f34c7fdf3c6cf9fca535c78a17daad61413856874678308dbcfbc79cc 80
+module meta meta.wasm sha256:793342b3988bbb028169b83d41c5ba7061baa4af943c0ce9b5b836fbd7c5ba68 470 kind=0
+leaf meta 0 "eve.obj/get"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

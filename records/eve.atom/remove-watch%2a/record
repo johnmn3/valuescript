@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/remove-watch*
 source vendor/eve/src/eve/atom.cljc
 span sha256:143471a0443974215806dacf53ad925c562543f8ee5152c73074088579b24343 322
-module meta meta.wasm sha256:90bc4f7fb45a3907260c2b8143a1ec7c9ffc3a064c48f82fcb7d7829f9ae6bb3 855 kind=0
-module fn fn.wasm sha256:34da6c1f47ee54f1eeb46da4af91e5a9ad7bbb701dd80fa6aed2b07a52e84851 846 kind=1 arity=66
+module meta meta.wasm sha256:859e9d7bce92e57fd5602e5d859dbaaa3e731bb7117813a2a14170af2ed65b48 864 kind=0
+module fn fn.wasm sha256:307fa46a19840ace886eb653b0510161c2ba78ef345ee76b63a6b491d937c8bb 931 kind=1 arity=66
 leaf meta 0 "eve.atom/remove-watch*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "Remove the watcher under key k from an Eve atom. Returns the atom."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01k"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -29,10 +30,11 @@ leaf fn 4 "vs.core/rt-win-q1"
 leaf fn 5 "vs.core/rt-win-q2"
 leaf fn 6 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 7 "\x02:watches"
-leaf fn 8 "get"
-leaf fn 9 "clo-5b6f8d027c908301"
-leaf fn 10 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--2"
+leaf fn 10 "clo-5478a2b76bd05602"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt2"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

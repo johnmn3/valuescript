@@ -1,0 +1,10 @@
+vs-record 1
+name eve.slab-io/__form24
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:066b8c1757ef964a53b1e72e6755c1653fbd4b28c21e8cdf03c6c058a6f5fb45 92
+module meta meta.wasm sha256:26cd3a5f70115dc77da70cd586aa279460298034175971b40a2746d54c1f4fd2 481 kind=0
+leaf meta 0 "eve.slab-io/mem-region"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/hamt-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:6fcac58a9eebb8bbc6302b347dec906d291d0d021d7356c0f32e0d5648cdb5d1 1996
-module meta meta.wasm sha256:5dca8528c1de61af06b65613f77798edd904d8d544ef67a8a5c050c77ba3d29a 1083 kind=0
-module fn fn.wasm sha256:d4e21845290671e3bc2a4dbfd80830fb3619787d2d3b7b59103a6b251a470755 73274 kind=1 arity=67
+module meta meta.wasm sha256:970dc07b0e4ad9769e45adce92d3112ec327492f2682472613582faba57552af 1089 kind=0
+module fn fn.wasm sha256:023f29afdd55320f68691147200f04a2ebfe58af23ff3d312981ed045237e7ae 74303 kind=1 arity=67
 leaf meta 0 "eve.retire/hamt-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
 leaf meta 13 "\x01map?"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -47,10 +48,14 @@ leaf fn 20 "lookup-value"
 leaf fn 21 "identity"
 leaf fn 22 "\x02:map-node"
 leaf fn 23 "\x02:set-node"
-leaf fn 24 "conj!"
-leaf fn 25 "vector?"
-leaf fn 26 "\x02:val"
-leaf fn 27 "conj"
+leaf fn 24 "vs.core/rt-conj-door"
+leaf fn 25 "vs.core/prog--conj!--2"
+leaf fn 26 "vector?"
+leaf fn 27 "map?"
+leaf fn 28 "record?"
+leaf fn 29 "meta"
+leaf fn 30 "\x02:val"
+leaf fn 31 "conj"
 inline eve.hamt-util/popcount32
 inline eve.retire/bit-pos
 inline eve.retire/inline-pointer
@@ -58,4 +63,4 @@ inline eve.retire/u32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

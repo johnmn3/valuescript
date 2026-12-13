@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha512/rotr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:b9ab4492aa84fcd43b71ab10562d68c2e84182c1840cf6b9c2e9e5f70dc56f18 57
-module meta meta.wasm sha256:db5523dbd4be0f9bb3cd0e966bcc55bfaece191766cc2e82d2c186a95a605277 789 kind=0
-module fn fn.wasm sha256:a4902606934cfec089a58c378a67ccda86d861965a23431461207aadc9fb9402 5249 kind=1 arity=66
+module meta meta.wasm sha256:279dfb6b07a50114322759ce14711e36efc1cd1ecbf024f1537a49487c68667b 802 kind=0
+module fn fn.wasm sha256:00f9f7066437a91e4850622c22ec3be8ee09f84ddd4b4624bbdb3f724b259d8b 7330 kind=1 arity=66
 leaf meta 0 "eve.net.sha512/rotr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,27 +15,32 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
 leaf meta 10 "\x01n"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
-leaf fn 1 "eve.net.u64/POW2"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/num-quot"
-leaf fn 4 "identity"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-sub"
-leaf fn 7 "vs.core/num-mod"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "eve.net.u64/TWO32"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "vs.core/num-zero?"
-leaf fn 13 "vs.core/num-lt"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "eve.net.u64/POW2"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/rt-same?"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "identity"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-mod"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "eve.net.u64/TWO32"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "vs.core/num-zero?"
+leaf fn 17 "vs.core/num-lt"
 inline eve.net.u64/or*
 inline eve.net.u64/shl
 inline eve.net.u64/shr
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

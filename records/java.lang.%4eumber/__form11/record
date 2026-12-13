@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Number/__form11
+source src/java/lang/Number.vs
+span sha256:5f1b5cd634e61028fe16fffd49936e19f0b360e0a26827bb26342584a3252b0b 677
+module meta meta.wasm sha256:7e9e0702ce82eb4099cc8859774f6f7e467e259c4088cca3bdea7e405bc0087c 483 kind=0
+leaf meta 0 "java.lang.Number/split64"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

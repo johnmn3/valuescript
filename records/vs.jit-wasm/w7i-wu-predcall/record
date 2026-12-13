@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-wu-predcall
 source src/vs/jit_wasm.vs
 span sha256:5c76c271e6dc04a250ed7885e768dcc44fb4c3489579e32b36b60a51e8649c15 2651
-module fn fn.wasm sha256:45809c446f96f3d7726b4e0c4d260324f75a6658cf346dc55f90025a6144d342 4005 kind=1
+module fn fn.wasm sha256:433be7fbd54d61e2399abd137b29ba89b318f3a853f71cd6d684feb7979b3dfc 4027 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "fn"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -18,8 +18,9 @@ leaf fn 11 "target"
 leaf fn 12 "vs.jit-wasm/-w6noff"
 leaf fn 13 "vs.jit-wasm/w7i-refs-slot?"
 leaf fn 14 "vs.jit-wasm/w7i-pure-cap?"
+leaf fn 15 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/ir-interop-kind
 inline vs.jit-wasm/w7i-is-el?
 inline vs.jit-wasm/w7i-sole-param-slot
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

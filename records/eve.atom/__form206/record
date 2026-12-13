@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form206
+source vendor/eve/src/eve/atom.cljc
+span sha256:a4ac1c7ef83a4d460cc0a441f266af59b65988e51df6a1602a9310def844a417 401
+module meta meta.wasm sha256:5a50bd26f40c20c7514043e77b496c3ab90d88f017b14f6fb7e1e2ce48d3eb11 487 kind=0
+leaf meta 0 "eve.atom/mark-stale-workers!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

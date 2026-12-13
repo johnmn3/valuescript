@@ -5,17 +5,19 @@ span sha256:985cb8309cea22b64cd80cb45bceae79392b94703fcb177da7ef401660978cc5 65
 order 1000000
 module fn fn.wasm sha256:3bf5a0815b9bae9a8fba945e288f4fad12b98c6c869931d8e48823172df02d1d 542 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:eb94d41ad50c6f1f58ae30899b4e87a211476ffa0597033ac88832f88ab10c37 579 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:d7bed7973de708f038f8318d87c85b415cb893ac84c4afd3ba4b0d495c284817 650 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:924426461aa33570862f9257aac997eb8b5b2b1d65b363edb85ccbc7aa8ac4ed 679 kind=1 arity=69
+module fn.2 fn.2.wasm sha256:7ef797db2f701f4fae9d0592af6c52085693a84871a6f939cae6c525b19f0fc8 668 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:00f5a044a46e330250c39422459d9c64e69b2ebcd42726e03c6b328ca65529af 695 kind=1 arity=69
 leaf fn 0 "eve.core/ISwap--vs-t--swap!"
 leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn.1 0 "eve.core/ISwap--vs-t--swap!"
 leaf fn.1 1 "vs.core/rt-ptc-fn"
 leaf fn.2 0 "eve.core/ISwap--vs-t--swap!"
 leaf fn.2 1 "vs.core/rt-ptc-fn"
-leaf fn.2 2 "apply"
+leaf fn.2 2 "vs.core/rt-vec-lit"
+leaf fn.2 3 "apply"
 leaf fn.3 0 "eve.core/ISwap--vs-t--swap!"
 leaf fn.3 1 "vs.core/rt-ptc-fn"
-leaf fn.3 2 "apply"
+leaf fn.3 2 "vs.core/rt-vec-lit"
+leaf fn.3 3 "apply"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

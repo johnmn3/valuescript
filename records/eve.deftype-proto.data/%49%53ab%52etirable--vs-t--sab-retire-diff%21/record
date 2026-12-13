@@ -7,7 +7,7 @@ module value value.wasm sha256:75ad5b0c1870abf816a5f8886f303af2103abce9464792c0a
 module meta meta.wasm sha256:bf14074df21ab5b18ecf121af7277eb6bc2ed9a14301f9c3266cc90ff2efd293 525 kind=0
 module meta.1 meta.1.wasm sha256:4d27ea8d02e8f9e5a59a6b461acc49e3added1f3cca41e3f37a51158c2e29423 594 kind=0
 module meta.2 meta.2.wasm sha256:310f267a4de6d190e18d510cb3c6a6ac48e45a44cb49481f7fee127f9c61e451 594 kind=0
-module meta.3 meta.3.wasm sha256:1db9643a99777edd89f3d2596987d2d784f4bb403daed1893feafa54f64ced44 815 kind=0
+module meta.3 meta.3.wasm sha256:84de28d99b719f13b2b9c62df378ede1e42479004a3a5e8d7b5c905382224629 821 kind=0
 leaf value 0 "eve.deftype-proto.data/ISabRetirable--vs-t--sab-retire-diff!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,8 +36,9 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "\x01a2__"
 leaf meta.3 12 "\x01a3__"
-leaf meta.3 13 "list"
-leaf meta.3 14 "merge"
-leaf meta.3 15 "vs.core/prog-h-def-meta!"
+leaf meta.3 13 "vs.core/rt-vec-lit"
+leaf meta.3 14 "list"
+leaf meta.3 15 "merge"
+leaf meta.3 16 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

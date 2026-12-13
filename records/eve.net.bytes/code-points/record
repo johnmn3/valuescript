@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/code-points
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:509789713c8fa7f5a624a9573f363d7d645bbdd4e4ab000ea4ba0f7f69bf6abc 549
-module meta meta.wasm sha256:fabbbcc24f84f7d75d6cb75265933f33f1a0e1f5dedbbd74032aee0d97c4f7c1 890 kind=0
-module fn fn.wasm sha256:d8bb281d78cc173c4539836ae33f9472517bdbd9e1a4a910f8f8173bdb03c0ad 1882 kind=1 arity=65
+module meta meta.wasm sha256:c80e64026df2b68eb2be7e8c59e39471aace976a036a2aedcef90a02741ea5f4 904 kind=0
+module fn fn.wasm sha256:44ce8dba6ee81c4fd95b849d4e0fdcba91175f053d72810b410b7cb10a5d6ffe 2084 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/code-points"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,22 +16,25 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "the Unicode code points of UTF-16 units (a surrogate pair is one code point; a lone surrogate stands as itself)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01us"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "transient"
-leaf fn 3 "persistent!"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "nth"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-ge"
-leaf fn 8 "vs.core/num-le"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "vs.core/num-sub"
-leaf fn 11 "vs.core/num-mul"
-leaf fn 12 "conj!"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "transient"
+leaf fn 4 "persistent!"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.core/num-le"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "conj!"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

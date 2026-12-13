@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/make-single-child-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:2150244b2e69ee6fff413061d3c9933def529d57042ce1c67adcee8306527eb7 474
-module meta meta.wasm sha256:10226c5a7441f3d62661c7a09b01fe545496d4edfd22ed2bd05577e22fe034c4 1054 kind=0
-module fn fn.wasm sha256:48ee2098abeed1427c9abd6e15149957b93ee32c31320111d5b22faa1ce71c1d 19567 kind=1 arity=67
+module meta meta.wasm sha256:4348c814162bcbe5af678d2bf4705ae0f53415f24c35c99943c4ca8e1af48394 1068 kind=0
+module fn fn.wasm sha256:778c48a6d776a9e83a617889e0c850adf0b24b31d3c2e660d70b8dd4f701abf9 22087 kind=1 arity=67
 leaf meta 0 "eve.map/make-single-child-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,11 @@ leaf meta 14 "\x01long"
 leaf meta 15 "zipmap"
 leaf meta 16 "with-meta"
 leaf meta 17 "\x01child-off"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-add"
@@ -33,8 +34,8 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "number?"
 leaf fn 5 "eve.slab-io/domains"
 leaf fn 6 "deref"
-leaf fn 7 "mmap/i32"
-leaf fn 8 "nth"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
 leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 11 "eve.map/NODE_TYPE_BITMAP"
@@ -43,14 +44,15 @@ leaf fn 13 "vs.core/num-mul"
 leaf fn 14 "eve.deftype-proto.alloc/-sio-write-u8!"
 leaf fn 15 "eve.deftype-proto.alloc/-sio-write-u16!"
 leaf fn 16 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 17 "mmap/store-i32!"
-leaf fn 18 "mmap/i32!"
-leaf fn 19 "vs.core/num-long"
-leaf fn 20 "mmap/u8!"
-leaf fn 21 "mmap/u16!"
+leaf fn 17 "mmap/i32"
+leaf fn 18 "mmap/store-i32!"
+leaf fn 19 "mmap/i32!"
+leaf fn 20 "vs.core/num-long"
+leaf fn 21 "mmap/u8!"
+leaf fn 22 "mmap/u16!"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

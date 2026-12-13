@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/__form18
 source src/java/util/AbstractCollection.vs
 span sha256:99e4a4e7787e56ec92fecd9abe4d7b183df90c92af2bdba9e60dfd2dca94ed0a 638
-module meta meta.wasm sha256:ec85af8f3818866b1ae05db39f41cf7050c6ce85e21f6103e964ee5817e39cf3 1199 kind=0
+module meta meta.wasm sha256:2133b8da2fb08a73facb35803e0ec91d4db31d68a42998ac639c9bda08a41498 1221 kind=0
 leaf meta 0 "java.util.AbstractCollection"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -10,26 +10,27 @@ leaf meta 3 "\x02:methods"
 leaf meta 4 "java.lang.Object"
 leaf meta 5 "java.util.Collection"
 leaf meta 6 "java.lang.Iterable"
-leaf meta 7 "isEmpty"
-leaf meta 8 "clo-2ac30866ea93a753"
-leaf meta 9 "size"
-leaf meta 10 "clo-447b8d645454368e"
-leaf meta 11 "contains"
-leaf meta 12 "clo-7d17190c6bc7a32f"
-leaf meta 13 "containsAll"
-leaf meta 14 "clo-d153fe10e30ad68c"
-leaf meta 15 "iterator"
-leaf meta 16 "clo-9c0b0fdefaa55179"
-leaf meta 17 "forEach"
-leaf meta 18 "clo-db0b7efc66b7c65b"
-leaf meta 19 "toString"
-leaf meta 20 "clo-f1b25657f878f24c"
-leaf meta 21 "vs.core/rt-kvmap-own"
-leaf meta 22 "zipmap"
-leaf meta 23 "vs.interop/register-class!"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "isEmpty"
+leaf meta 9 "clo-2ac30866ea93a753"
+leaf meta 10 "size"
+leaf meta 11 "clo-447b8d645454368e"
+leaf meta 12 "contains"
+leaf meta 13 "clo-7d17190c6bc7a32f"
+leaf meta 14 "containsAll"
+leaf meta 15 "clo-d153fe10e30ad68c"
+leaf meta 16 "iterator"
+leaf meta 17 "clo-9c0b0fdefaa55179"
+leaf meta 18 "forEach"
+leaf meta 19 "clo-db0b7efc66b7c65b"
+leaf meta 20 "toString"
+leaf meta 21 "clo-f1b25657f878f24c"
+leaf meta 22 "vs.core/rt-kvmap-own"
+leaf meta 23 "zipmap"
+leaf meta 24 "vs.interop/register-class!"
 inline java.util.AbstractCollection/-contains?
 inline java.util.AbstractCollection/-fn1
 inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

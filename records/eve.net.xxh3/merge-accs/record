@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/merge-accs
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:601fc6a644d34b46c19a4256dcf1e00419a9e2ad9a92d1e8c7ea0e1c2e74c892 275
-module meta meta.wasm sha256:3a289a010ac690fc14f0aba84d7863ceba7a352441655f223934b76e9afdbe13 820 kind=0
-module fn fn.wasm sha256:004f9895b55221b6eba987e444e59a4728d15ea8c62ca6ac4ada5d9138982271 641 kind=1 arity=67
+module meta meta.wasm sha256:e2a0ebd2902f0a65ceea0668aa721dd6080c202bf5b3b61ba127fd98d51e35e0 829 kind=0
+module fn fn.wasm sha256:93a2a2d815cd5a4fa6b322184270aba755d0e1c56e020788004ff72ca5d50251 641 kind=1 arity=67
 leaf meta 0 "eve.net.xxh3/merge-accs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,14 +16,15 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01acc"
 leaf meta 10 "\x01so"
 leaf meta 11 "\x01start"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-5786cd34d3df6faa"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-b2e44132394d4122"
 leaf fn 1 "range"
 leaf fn 2 "reduce"
 leaf fn 3 "eve.net.xxh3/avalanche"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

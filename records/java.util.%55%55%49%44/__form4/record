@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.UUID/__form4
+source src/java/util/UUID.vs
+span sha256:045f4cd640d48d27812a56d4d92c717284017303305af8fec11c161d40225d12 1816
+module meta meta.wasm sha256:bd25fa1d104c843dff569c4c79cf8b7aa51b05e28d56c12db947f5e6bebd77be 486 kind=0
+leaf meta 0 "java.util.UUID/-parse-field"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

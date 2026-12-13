@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.sister/__form20
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:be6181f6685d368176d43431f6187be74d467a41b9250fcd94b2b6e6e0e86480 854
+module meta meta.wasm sha256:6b25a5bdd968fa2c6d7c4014d7e25a15a39ab236e91838eca9732aaa700d62a9 489 kind=0
+leaf meta 0 "eve.flat.sister/read-primitive"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

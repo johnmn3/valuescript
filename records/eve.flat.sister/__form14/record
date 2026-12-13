@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.sister/__form14
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:44d0919ca9122493b3546365fb8e757dfd9332eb51e80d00def98b06c42da7a2 266
+module meta meta.wasm sha256:ae03d3c32c5615b7fd50824afaea942b229893c782a6fed44374d2624e0a7c2a 490 kind=0
+leaf meta 0 "eve.flat.sister/freeze-instance"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

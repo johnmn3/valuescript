@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.thread/__form19
+source src/vs/base/thread.vs
+span sha256:ebc6ddf39421a396696a3183e7546a1205a05644c7aac808bfc4410a3974b212 257
+module meta meta.wasm sha256:47ad8ad5c8992e237647daf8898246fe00f074f93d31a0c320ef816cd1ffdd6f 493 kind=0
+leaf meta 0 "vs.base.thread/thread-pmap-chunked"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

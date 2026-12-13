@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha256/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
-order 1000000
-module fn fn.wasm sha256:31728b9f1a1db1d0c4ee9d6e890c0350916d747fc46003bc90e19a1e9a890f6e 7083 kind=1 arity=65 rest=1
+order 1
+module fn fn.wasm sha256:a6606b6fba7f358caa9f9398733aabc182dd0ed8bef8296b52298403ef200e0b 7672 kind=1 arity=65 rest=1
 leaf fn 0 "reduce"
 leaf fn 1 "vs.core/rt-var-of"
 leaf fn 2 "deref"
@@ -18,24 +18,27 @@ leaf fn 10 "clo-d5c22928fb911473"
 leaf fn 11 "vs.core/prog-h-c9-site-e"
 leaf fn 12 "vs.core/prog-h-c9-loop-src?"
 leaf fn 13 "vs.core/rt-indexed?"
-leaf fn 14 "vs.core/char-count"
-leaf fn 15 "nth"
-leaf fn 16 "vs.core/num-int?"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "vs.core/num-inc"
-leaf fn 19 "identity"
-leaf fn 20 "vs.core/rt-range-parts"
-leaf fn 21 "vs.core/num-mul"
-leaf fn 22 "vector?"
-leaf fn 23 "vs.core/rt-kroot?"
-leaf fn 24 "vs.core/rt-klist?"
-leaf fn 25 "vs.core/rt-lix"
-leaf fn 26 "vs.core/rt-seqkind"
-leaf fn 27 "vs.core/rt-seqat"
-leaf fn 28 "seq"
-leaf fn 29 "first"
-leaf fn 30 "next"
-leaf fn 31 "eve.net.u64/TWO32"
-leaf fn 32 "vs.core/num-mod"
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "vs.core/rt-nth-door"
+leaf fn 17 "vs.core/prog--nth--2"
+leaf fn 18 "vs.core/num-int?"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/num-inc"
+leaf fn 21 "identity"
+leaf fn 22 "vs.core/rt-range-parts"
+leaf fn 23 "vs.core/num-mul"
+leaf fn 24 "vector?"
+leaf fn 25 "nth"
+leaf fn 26 "vs.core/rt-kroot?"
+leaf fn 27 "vs.core/rt-klist?"
+leaf fn 28 "vs.core/rt-lix"
+leaf fn 29 "vs.core/rt-seqkind"
+leaf fn 30 "vs.core/rt-seqat"
+leaf fn 31 "seq"
+leaf fn 32 "first"
+leaf fn 33 "next"
+leaf fn 34 "eve.net.u64/TWO32"
+leaf fn 35 "vs.core/num-mod"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

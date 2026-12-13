@@ -1,0 +1,10 @@
+vs-record 1
+name eve.array/__form65
+source vendor/eve/src/eve/array.cljc
+span sha256:d0777c9a970351dd2458e754ee75331c2c8e99c589174339408772ccf51a12ae 304
+module meta meta.wasm sha256:cfd1e1689a304f52c4b4c69468842a1567d1d5f0ea19394217a5b73620903cbc 483 kind=0
+leaf meta 0 "eve.array/from-int-array"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-fd2f20e92652b26c
+source vendor/eve/src/eve/tally.cljc
+span sha256:e59ce2cb084be68368857e3ec1e11f07b53fa674a3f066b43de2af91c718a37b 1001
+module clo-fd2f20e92652b26c clo-fd2f20e92652b26c.wasm sha256:465ecd5cafd8d0efa2833746a3e17e73746b0861ae72bc87e0c9a2e212b67382 780 kind=1 cid=clo-fd2f20e92652b26c capc=0 argc=2 arity=66
+leaf clo-fd2f20e92652b26c 0 "nth"
+leaf clo-fd2f20e92652b26c 1 "conj"
+leaf clo-fd2f20e92652b26c 2 "lookup-value"
+leaf clo-fd2f20e92652b26c 3 "fnil"
+leaf clo-fd2f20e92652b26c 4 "vs.core/rt-get-door"
+leaf clo-fd2f20e92652b26c 5 "vs.core/prog--get--2"
+leaf clo-fd2f20e92652b26c 6 "vs.core/rt-assoc-door"
+leaf clo-fd2f20e92652b26c 7 "vs.core/prog--assoc!--3"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

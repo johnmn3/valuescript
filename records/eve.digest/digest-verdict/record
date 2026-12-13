@@ -2,7 +2,7 @@ vs-record 1
 name eve.digest/digest-verdict
 source vendor/eve/src/eve/digest.cljc
 span sha256:1f2ca289003a606933fcc22579306d65571e78dd3b80352bdf10ba0bf77e4950 571
-module meta meta.wasm sha256:be80a9ec5cc2cf682e741543519b49bc369411916d6725ca48e4e985d3e42dc1 1215 kind=0
+module meta meta.wasm sha256:b0d8c17802e3718e4d32b4971f027ea90ec8203fbc9f5362f8d31dde6d5dca54 1209 kind=0
 module fn fn.wasm sha256:d13a4f969ad4c9addf3128244f24bec2950ecbe4cd4b3aa3d9d0290ad395d100 1130 kind=1 arity=70
 leaf meta 0 "eve.digest/digest-verdict"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -21,14 +21,15 @@ leaf meta 13 "\x01a"
 leaf meta 14 "\x01sio-b"
 leaf meta 15 "\x01hdr-b"
 leaf meta 16 "\x01b"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.digest/root-digest"
 leaf fn 1 "\x02:walk"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "\x02:equal"
 leaf fn 4 "\x02:unequal"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

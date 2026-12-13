@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/retire!
 source vendor/eve/src/eve/obj.cljc
 span sha256:4ec67745df20a22567b6c658893175229275c4527fb3e3232785fab8399fd1d7 163
-module meta meta.wasm sha256:9699e785797fbee90f649b9adfae58490300c3e3ebed62f9c7e6b6a042a39b83 819 kind=0
-module fn fn.wasm sha256:24f24cbee6027a7bc38d17d75f558ecf3d09cd6cb920b3d045e2d5926568e265 984 kind=1 arity=65
+module meta meta.wasm sha256:6def25014c88750a86204e2b728047461234586842cb17d08aa1a6d0150e2a60 833 kind=0
+module fn fn.wasm sha256:32bbda4b0a88725ece71857c1101ff545b917cf3eb8e18a00ca37d622d785d7c 1330 kind=1 arity=65
 leaf meta 0 "eve.obj/retire!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Free the object's block. Call when nothing reads it any more."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01o"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "nth"
@@ -29,9 +30,12 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "mmap/i32"
-leaf fn 9 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 11 "vs.core/prog--nth--2"
+leaf fn 12 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.obj.impl/-obj-parts
 inline eve.slab-io/free!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

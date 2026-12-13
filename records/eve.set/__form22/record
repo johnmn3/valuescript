@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form22
+source vendor/eve/src/eve/set.cljc
+span sha256:dc2cff520a32fe944849678fffbd9b07e756075035e9bdd8a2aefe6197b170d0 449
+module meta meta.wasm sha256:5d9701b52979c07d661630e95862eef2976e28169add20167f57cd57b68cd894 490 kind=0
+leaf meta 0 "eve.set/make-single-value-node!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

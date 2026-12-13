@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/create-schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:cd3d6d0e98ec6a5636df81cf11a957a21abd1bd8b855e0eec169b2268e4efc7a 389
-module meta meta.wasm sha256:1f7f7039ee44bbb975f1bea8cf85258ffd388786db20b25139e97701cde4d996 973 kind=0
-module fn fn.wasm sha256:49e028c5f68e0c8a644121f78da0bb3f3cbd08bade10e4c3b4844272c37234a3 658 kind=1 arity=65
+module meta meta.wasm sha256:30c9f4a5032a606da7c7962b37e8fc9c6a929d383842a457d11b4bc153c91751 987 kind=0
+module fn fn.wasm sha256:d9ad8b1c112e57fe23694e53944b2c9163c90984190e11b0c8f90fea8cded0dc 828 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/create-schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,19 +16,22 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Create a schema from a map of {field-key type-keyword}.\x0a   Schema is immutable and can be reused for many objects.\x0a\x0a   Example: (create-schema {:key :int32 :left :int32 :right :int32})"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01field-map"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/compute-layout"
-leaf fn 1 "\x02:field-map"
-leaf fn 2 "\x02:layout"
-leaf fn 3 "\x02:fields"
-leaf fn 4 "get"
-leaf fn 5 "\x02:size"
-leaf fn 6 "\x02:total-size"
-leaf fn 7 "\x02:field-keys"
-leaf fn 8 "\x02:order"
-leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 1 "\x02:fields"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "identity"
+leaf fn 5 "\x02:total-size"
+leaf fn 6 "\x02:order"
+leaf fn 7 "\x02:field-map"
+leaf fn 8 "\x02:layout"
+leaf fn 9 "\x02:size"
+leaf fn 10 "\x02:field-keys"
+leaf fn 11 "vs.core/rt-kvmap-own"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

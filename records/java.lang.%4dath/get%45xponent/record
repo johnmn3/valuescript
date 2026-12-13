@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Math/getExponent
 source src/java/lang/Math.vs
 span sha256:dbd3cf885edef1149d314621899b4280800fb864bec14b44d883e13aa4565ed6 41
-order 1000000
-module fn fn.wasm sha256:4cfa74674c3913989ead8906172781b748a237c70a031396e1c741331d9f305c 1458 kind=1 arity=65
+module fn fn.wasm sha256:e159332154beccbc820965940935e3645dd1c1c18b26b4b67635d35b3ba7d24b 1444 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "No matching method "
 leaf fn 2 "getExponent"
@@ -21,4 +20,4 @@ leaf fn 13 "values-equal"
 leaf fn 14 "java.lang.StrictMath/-bexp"
 leaf fn 15 "nth"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

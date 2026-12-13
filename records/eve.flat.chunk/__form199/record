@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form199
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d7ca507b0351ab54ee1955f515274a14976c3c4da5376efeb418d1f78807734d 485
+module meta meta.wasm sha256:54fb77d58f8c969c70e2dd617c12aab63a9b1d5c52c6d8ac9402147309766e19 490 kind=0
+leaf meta 0 "eve.flat.chunk/batch-field-cols"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

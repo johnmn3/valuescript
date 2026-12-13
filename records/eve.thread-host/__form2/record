@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread-host/__form2
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:4593f86186d18002c01b232638e26e357ff7988c46d953c71659deaf7f8273c2 47
+module meta meta.wasm sha256:cb8d708b014057bb62c05a673bbc731b7ca7a2c556d83d947e794e48631ec7e9 483 kind=0
+leaf meta 0 "eve.thread-host/futex-of"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

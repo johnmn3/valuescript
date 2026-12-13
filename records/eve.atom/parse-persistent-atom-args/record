@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/parse-persistent-atom-args
 source vendor/eve/src/eve/atom.cljc
 span sha256:d1dab0a94b22bc345b4660a53c9069f93e6221456c0cbb4f0fa5467870e0c235 506
-module meta meta.wasm sha256:80fdd86754fbe71afa794afe32ebf08d02bcf58e47fae8f344b569eae34a6ce7 983 kind=0
-module fn fn.wasm sha256:87788617ff728795c946f0bcaac486021655dc7956ef6222f9a6617625948b29 1265 kind=1 arity=65
+module meta meta.wasm sha256:5a28b3d6b670f74fa62d012a2ca425e6f6de49bf1fea69139844b242677214af 997 kind=0
+module fn fn.wasm sha256:9ad2d6d3307cf10aec3e93a688b93e579d6f8a323e2580650741c395c7d71137 1249 kind=1 arity=65
 leaf meta 0 "eve.atom/parse-persistent-atom-args"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "(persistent-atom value) \xc2\xb7 (persistent-atom ::ns/kw value) \xc2\xb7\x0a   (persistent-atom {:id ::ns/kw} value) \xc2\xb7 (persistent-atom nil value)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01args"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
 leaf fn 1 "=="
 leaf fn 2 "\x02:value"
@@ -33,4 +34,4 @@ leaf fn 8 "namespace"
 leaf fn 9 "\x02:id"
 leaf fn 10 "map?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

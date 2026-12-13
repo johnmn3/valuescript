@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/varr-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:4e0e8f2b947efa6b0121377115a307b5c805d47901b05a86edc9047a548c9582 570
-module meta meta.wasm sha256:fee2689a39e622a106081efe2095e8b33299a21364fb5d11ee2c99dd39b3f2f5 928 kind=0
-module fn fn.wasm sha256:34170f87f4d291701c212e7d22f17eefd8bd39a9c386c0eb9eab045a9508b75d 14024 kind=1 arity=66
+module meta meta.wasm sha256:94f56036c639d792f19a0515ca73ec359a0ddfb1f1f39af2548f51be8aa19131 938 kind=0
+module fn fn.wasm sha256:745220fe6e080677c951d29d620c0ebfa7e2bc7cb34c3295fc7f2c0169684147 14191 kind=1 arity=66
 leaf meta 0 "eve.retire/varr-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "An eve value array's slots that point at a value (kind 2) or a valu
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -38,9 +39,11 @@ leaf fn 12 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 13 "vs.core/num-inc"
 leaf fn 14 "identity"
 leaf fn 15 "\x02:val"
-leaf fn 16 "conj!"
-leaf fn 17 "\x02:vblock"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.core/rt-conj-door"
+leaf fn 18 "vs.core/prog--conj!--2"
+leaf fn 19 "\x02:vblock"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name clo-4a26195c484c4de7
 source vendor/eve/src/eve/map.cljc
 span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
-module clo-4a26195c484c4de7 clo-4a26195c484c4de7.wasm sha256:ce50423bec2cfe5f93860785d3af6f7b869cf02a5466642fe332cee076ce5e5b 3827 kind=1 cid=clo-4a26195c484c4de7 capc=0 argc=2 arity=66
+module clo-4a26195c484c4de7 clo-4a26195c484c4de7.wasm sha256:eac279b946ec8a3f166619bab5771bda96d8968241d2720073cec346d72b385b 4261 kind=1 cid=clo-4a26195c484c4de7 capc=0 argc=2 arity=66
 leaf clo-4a26195c484c4de7 0 "\x02:m"
 leaf clo-4a26195c484c4de7 1 "vs.core/prog-h-raw-get"
 leaf clo-4a26195c484c4de7 2 "\x02:sio"
@@ -28,19 +28,21 @@ leaf clo-4a26195c484c4de7 21 "vs.core/rt-field"
 leaf clo-4a26195c484c4de7 22 "deref"
 leaf clo-4a26195c484c4de7 23 "\x02:log"
 leaf clo-4a26195c484c4de7 24 "vs.core/rt-kvec?"
-leaf clo-4a26195c484c4de7 25 "vs.core/char-count"
-leaf clo-4a26195c484c4de7 26 "seq"
-leaf clo-4a26195c484c4de7 27 "first"
-leaf clo-4a26195c484c4de7 28 "vs.core/rt-lng-bits"
-leaf clo-4a26195c484c4de7 29 "nth"
-leaf clo-4a26195c484c4de7 30 "vs.core/num-long"
-leaf clo-4a26195c484c4de7 31 "contains?"
-leaf clo-4a26195c484c4de7 32 "number?"
-leaf clo-4a26195c484c4de7 33 "eve.slab-io/domains"
-leaf clo-4a26195c484c4de7 34 "vs.core/num-add"
-leaf clo-4a26195c484c4de7 35 "mmap/i32"
-leaf clo-4a26195c484c4de7 36 "eve.deftype-proto.alloc/ctx-free!"
-leaf clo-4a26195c484c4de7 37 "eve.deftype-proto.alloc/-sio-free!"
-leaf clo-4a26195c484c4de7 38 "next"
+leaf clo-4a26195c484c4de7 25 "vs.core/rt-count-raw"
+leaf clo-4a26195c484c4de7 26 "vs.core/char-count"
+leaf clo-4a26195c484c4de7 27 "seq"
+leaf clo-4a26195c484c4de7 28 "first"
+leaf clo-4a26195c484c4de7 29 "vs.core/rt-lng-bits"
+leaf clo-4a26195c484c4de7 30 "vs.core/rt-nth-door"
+leaf clo-4a26195c484c4de7 31 "vs.core/prog--nth--2"
+leaf clo-4a26195c484c4de7 32 "vs.core/num-long"
+leaf clo-4a26195c484c4de7 33 "contains?"
+leaf clo-4a26195c484c4de7 34 "number?"
+leaf clo-4a26195c484c4de7 35 "eve.slab-io/domains"
+leaf clo-4a26195c484c4de7 36 "vs.core/num-add"
+leaf clo-4a26195c484c4de7 37 "mmap/i32"
+leaf clo-4a26195c484c4de7 38 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-4a26195c484c4de7 39 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-4a26195c484c4de7 40 "next"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

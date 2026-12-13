@@ -1,0 +1,20 @@
+vs-record 1
+name clo-aedcc46baa6bd9c6
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:35d6ba97536e39f2a00820c2f2c1e664f7ca89d237c9259aa98e26bf9baf76e9 978
+module clo-aedcc46baa6bd9c6 clo-aedcc46baa6bd9c6.wasm sha256:8847205d59127a94f2c2fc53e241bddb92743aea4c6407af3ab7a68c4c99d62a 1158 kind=1 cid=clo-aedcc46baa6bd9c6 capc=2 argc=1 arity=67
+leaf clo-aedcc46baa6bd9c6 0 "nth"
+leaf clo-aedcc46baa6bd9c6 1 "\x02:methods"
+leaf clo-aedcc46baa6bd9c6 2 "mapcat"
+leaf clo-aedcc46baa6bd9c6 3 "clo-82f28f51ad5fbeab"
+leaf clo-aedcc46baa6bd9c6 4 "some"
+leaf clo-aedcc46baa6bd9c6 5 "\x01java.lang.Object"
+leaf clo-aedcc46baa6bd9c6 6 "vs.core/num-equals"
+leaf clo-aedcc46baa6bd9c6 7 "\x01Object"
+leaf clo-aedcc46baa6bd9c6 8 "empty?"
+leaf clo-aedcc46baa6bd9c6 9 "vs.core/rt-vec-lit"
+leaf clo-aedcc46baa6bd9c6 10 "clo-6e159d92213d3544"
+leaf clo-aedcc46baa6bd9c6 11 "map"
+leaf clo-aedcc46baa6bd9c6 12 "cons"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

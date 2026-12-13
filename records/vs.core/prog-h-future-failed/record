@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-future-failed
 source src/vs/core.vs
 span sha256:b8f8c87c0acbd8039fcd2e89e1876ecfa061f888ad3551866f8bb3fc1f8e5a11 427
-module fn fn.wasm sha256:1b75cbb35319adfba77224029c7c830ae054958378633c4ae37ceafc68f7eb68 1328 kind=1
+module fn fn.wasm sha256:9d18f32e2e0949d5f33101cea2b770d03e3bed4445c56b703eeb2d3503f41688 1350 kind=1
 module clo-8e848403f841c772 clo-8e848403f841c772.wasm sha256:5979c56ee4afd906c4317ad8526c23fe12e4ffe1f979bdab91b1220fd2bb633b 334 kind=1 cid=clo-8e848403f841c772 capc=1 argc=0
 leaf fn 0 "java.util.concurrent.ExecutionException"
 leaf fn 1 "vs.core/prog-h-throwable?"
@@ -27,9 +27,10 @@ leaf fn 19 "vs.core/rt-try0"
 leaf fn 20 "vs.core/rt-map0"
 leaf fn 21 "clojure.core/Delay"
 leaf fn 22 "\x02:cell"
-leaf fn 23 "vs.core/rt-volatile-new"
-leaf fn 24 "\x02:vs-future"
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 "vs.core/rt-volatile-new"
+leaf fn 25 "\x02:vs-future"
 leaf clo-8e848403f841c772 0 "throw-error"
 inline vs.core/prog-h-exc-tostring
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

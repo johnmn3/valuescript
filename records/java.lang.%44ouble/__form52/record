@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/__form52
+source src/java/lang/Double.vs
+span sha256:9ad32b55f876830dc51ea4a2109f4d0c1652aba843cdb7a7d3e40827a7905079 201
+module meta meta.wasm sha256:8637ced581c525e090524c6f73d3d18ffa052bae761f9fbcadf8e98414f2ed4a 483 kind=0
+leaf meta 0 "java.lang.Double/equals?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

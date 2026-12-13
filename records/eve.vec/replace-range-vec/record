@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/replace-range-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:826f62bdb3b14a5851dd9409ca75c634ea7d40b31c03b05de44586a86d1d3d79 496
-module meta meta.wasm sha256:62b1e9bb12e0a67c34ba8dd0d210ec79ebf461900fb5c8734b38ca05c4ef4456 1040 kind=0
+module meta meta.wasm sha256:7cc2717c92ba34ecd5a1991eb8ab4c89d7ad14a4e360ef85dd8e50b437e9afc2 1038 kind=0
 module fn fn.wasm sha256:bbbb18f47334b99660f97fd5013ae22fc6888515c531dc340b8e37f3bb886797 923 kind=1 arity=69
 leaf meta 0 "eve.vec/replace-range-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,10 +20,11 @@ leaf meta 12 "\x01to-start"
 leaf meta 13 "\x01from"
 leaf meta 14 "\x01from-start"
 leaf meta 15 "\x01from-end"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/elem-block-offsets"
 leaf fn 1 "subvec"
 leaf fn 2 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
@@ -37,4 +38,4 @@ leaf fn 9 "eve.vec/vec-from-header"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.vec/build-vec
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/sym-entry-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0ab54e6ada96b46e18df55b75907522d049137ebde16e7591d40f08fb94c7f89 403
-module meta meta.wasm sha256:d41158bc2af125454bd99c28edcd4a798b021224823a3f6e88ded8ad6ba98bf3 982 kind=0
+module meta meta.wasm sha256:5f9a14b05d60922aaa979d600603281d4eabd3e7d7121a08fcf871eab9b65724 996 kind=0
 module value value.wasm sha256:e844661d5fc759083a8e6c0cbfcfa63b250262f3e281b1b790b27ae84c628956 525 kind=2
 module meta.1 meta.1.wasm sha256:e1b6dc945ec29adeaa4b02bc92f28c2a929fdd0835e3648fb1b5b7d4d2df104d 712 kind=0
 module fn fn.wasm sha256:b5bf407a86204813771fb31f678d2b6b5ebd2b1d6f948d69b8103e8f24b91ef5 18653 kind=1 arity=66
@@ -23,10 +23,11 @@ leaf meta 13 "\x01Ctx"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01c"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/sym-entry-bytes"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -73,4 +74,4 @@ inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/off-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

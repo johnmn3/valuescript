@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.descriptor/complete
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:9af124c0b7cbb5e556ae439cb987e18faee039ffc85a39cfcd30763ec158b415 540
-module meta meta.wasm sha256:30ac37b40599eb6fecb8a201a341f8899776c79cb94789664986bbe6fa47d1af 1124 kind=0
-module fn fn.wasm sha256:66602831ec957c4d05d304179b6c6393c266db097db1e965a70b42c9ed668d6f 1239 kind=1 arity=69
+module meta meta.wasm sha256:14712e18a2d8c5a91d707473e1a19e67bb68bd501becf2dd986b72f699605a83 1122 kind=0
+module fn fn.wasm sha256:68cc7a6b27b1d5d8ac213f549575bc948cbe2a261a47cc74c6f634afed5f865c 1356 kind=1 arity=69
 leaf meta 0 "eve.thread.descriptor/complete"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,22 +20,24 @@ leaf meta 12 "\x01token"
 leaf meta 13 "\x01ok?"
 leaf meta 14 "\x01v"
 leaf meta 15 "\x01now"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:claim"
-leaf fn 1 "get"
-leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "\x02:running"
-leaf fn 4 "\x02:state"
-leaf fn 5 "identical?"
-leaf fn 6 "\x02:blocked"
-leaf fn 7 "\x02:done"
-leaf fn 8 "\x02:value"
-leaf fn 9 "assoc"
-leaf fn 10 "\x02:blocked-on"
-leaf fn 11 "\x02:failed"
-leaf fn 12 "\x02:error"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "\x02:running"
+leaf fn 5 "\x02:state"
+leaf fn 6 "identical?"
+leaf fn 7 "\x02:blocked"
+leaf fn 8 "\x02:done"
+leaf fn 9 "\x02:value"
+leaf fn 10 "assoc"
+leaf fn 11 "\x02:blocked-on"
+leaf fn 12 "\x02:failed"
+leaf fn 13 "\x02:error"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,7 @@ vs-record 1
 name java.io.BufferedReader/-ready
 source src/java/io/BufferedReader.vs
 span sha256:06b5f6a336d262f9e0e5256f7425fdabbdb05a6f43dfa1acbee555aa99f36e12 469
-order 1000000
-module fn fn.wasm sha256:9d054d687d1879b3298e0e81d92a8de6c790ecc4b86f9d83c433c866fea1191d 3788 kind=1 arity=65
+module fn fn.wasm sha256:1d44d6675d7d0f56c8ffdada74c37821f9b0c481b83431d78e8f022d57425b20 3794 kind=1 arity=65
 leaf fn 0 "\x02:st"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -38,13 +37,14 @@ leaf fn 30 "\x02:in"
 leaf fn 31 "ready"
 leaf fn 32 "vs.interop/invoke"
 leaf fn 33 "\x02:mk"
-leaf fn 34 "\x02:lim"
-leaf fn 35 "subvec"
-leaf fn 36 "\x02:cap"
-leaf fn 37 "nth"
-leaf fn 38 "-readChars"
-leaf fn 39 "into"
-leaf fn 40 "values-equal"
-leaf fn 41 "less-than"
+leaf fn 34 "vs.core/rt-vec-lit"
+leaf fn 35 "\x02:lim"
+leaf fn 36 "subvec"
+leaf fn 37 "\x02:cap"
+leaf fn 38 "nth"
+leaf fn 39 "-readChars"
+leaf fn 40 "into"
+leaf fn 41 "values-equal"
+leaf fn 42 "less-than"
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

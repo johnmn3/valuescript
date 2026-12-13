@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.cell/__form22
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:0495b7432934849506da8ab0e01f6c16858f77bb0892fcffbc2871c226febdfd 39
+module meta meta.wasm sha256:e982d7a563b7fdc8ec1fb8e4f15abc6f9de38a97448aeee1aaeabb4309c712bd 490 kind=0
+leaf meta 0 "eve.thread.cell/stop-requested?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,22 +2,26 @@ vs-record 1
 name eve.fast-proto/remembered
 source vendor/eve/src/eve/fast_proto.cljc
 span sha256:acda56c02703fdb462805c0188fa1f840706a7b1e3185d06b8b0c61d2a6047f7 560
-order 1000000
-module fn fn.wasm sha256:7d62882b9820e8d9978cb89c1174dbf3721ee18bbf616dc3d72041f282217d19 1317 kind=1 arity=66
+order 1
+module fn fn.wasm sha256:fc65559461258db19d501712368192c9d66e6b04569b7afeb6134933eed6b721 1683 kind=1 arity=66
 leaf fn 0 "\x02:impls"
-leaf fn 1 "get"
-leaf fn 2 "eve.fast-proto/answers"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "vs.core/rt-var?"
-leaf fn 7 "vs.interop/invoke"
-leaf fn 8 "coll?"
-leaf fn 9 "aget"
-leaf fn 10 "identical?"
-leaf fn 11 "java.util.concurrent.ConcurrentHashMap"
-leaf fn 12 "vs.interop/construct"
-leaf fn 13 "put"
-leaf fn 14 "object-array"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "eve.fast-proto/answers"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-map?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "vs.core/rt-same?"
+leaf fn 8 "vs.core/rt-var?"
+leaf fn 9 "get"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "coll?"
+leaf fn 12 "aget"
+leaf fn 13 "identical?"
+leaf fn 14 "java.util.concurrent.ConcurrentHashMap"
+leaf fn 15 "vs.interop/construct"
+leaf fn 16 "put"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "object-array"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

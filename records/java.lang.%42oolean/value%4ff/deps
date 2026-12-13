@@ -1,0 +1,3 @@
+boolean?
+java.lang.Boolean/parseBoolean
+vs.macros/defn-core

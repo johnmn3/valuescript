@@ -2,7 +2,7 @@ vs-record 1
 name clo-f0743d57fd3061c8
 source vendor/eve/src/eve/atom.cljc
 span sha256:54d8d570bc41c22f44ad161c219129adc4ccd10ecb96e79659d88c02bdc95db9 919
-module clo-f0743d57fd3061c8 clo-f0743d57fd3061c8.wasm sha256:b8713e9ebfbae12dbec1ae3c910a5bb720481de5d5572c411625b86f60f5d7a6 1441 kind=1 cid=clo-f0743d57fd3061c8 capc=2 argc=0 arity=66
+module clo-f0743d57fd3061c8 clo-f0743d57fd3061c8.wasm sha256:5eedbb298b5f17fab8c3922383e3184123489f2f6a6972220f7be47e53018bd4 1455 kind=1 cid=clo-f0743d57fd3061c8 capc=2 argc=0 arity=66
 leaf clo-f0743d57fd3061c8 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf clo-f0743d57fd3061c8 1 "lookup-value"
 leaf clo-f0743d57fd3061c8 2 "eve.mem/IMemRegion--vs-t--load-i32"
@@ -14,12 +14,13 @@ leaf clo-f0743d57fd3061c8 7 "identity"
 leaf clo-f0743d57fd3061c8 8 "\x02:op"
 leaf clo-f0743d57fd3061c8 9 "\x02:hold"
 leaf clo-f0743d57fd3061c8 10 "\x02:inflight-before"
-leaf clo-f0743d57fd3061c8 11 "vs.core/rt-kvmap-own"
-leaf clo-f0743d57fd3061c8 12 "ex-info"
-leaf clo-f0743d57fd3061c8 13 "throw-error"
-leaf clo-f0743d57fd3061c8 14 "vs.core/num-zero?"
-leaf clo-f0743d57fd3061c8 15 "Thread/sleep"
-leaf clo-f0743d57fd3061c8 16 "vs.core/rt-lng-bits"
-leaf clo-f0743d57fd3061c8 17 "vs.core/num-inc"
+leaf clo-f0743d57fd3061c8 11 "vs.core/rt-vec-lit"
+leaf clo-f0743d57fd3061c8 12 "vs.core/rt-kvmap-own"
+leaf clo-f0743d57fd3061c8 13 "ex-info"
+leaf clo-f0743d57fd3061c8 14 "throw-error"
+leaf clo-f0743d57fd3061c8 15 "vs.core/num-zero?"
+leaf clo-f0743d57fd3061c8 16 "Thread/sleep"
+leaf clo-f0743d57fd3061c8 17 "vs.core/rt-lng-bits"
+leaf clo-f0743d57fd3061c8 18 "vs.core/num-inc"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

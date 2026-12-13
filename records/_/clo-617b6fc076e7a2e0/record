@@ -2,9 +2,10 @@ vs-record 1
 name clo-617b6fc076e7a2e0
 source vendor/eve/src/eve/atom.cljc
 span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
-module clo-617b6fc076e7a2e0 clo-617b6fc076e7a2e0.wasm sha256:972f1f0c301d386b623c91f3149ccf0e5506525b8262d27438f24a9efab2048e 582 kind=1 cid=clo-617b6fc076e7a2e0 capc=0 argc=3 arity=67
+module clo-617b6fc076e7a2e0 clo-617b6fc076e7a2e0.wasm sha256:baf96ae30e20f59cc3eae1f985e8015df8f93248c58f7a329e0a8cd0486b07e0 606 kind=1 cid=clo-617b6fc076e7a2e0 capc=0 argc=3 arity=67
 leaf clo-617b6fc076e7a2e0 0 "\x02:domain-state"
 leaf clo-617b6fc076e7a2e0 1 "vs.core/prog-h-raw-get"
-leaf clo-617b6fc076e7a2e0 2 "eve.atom/mmap-swap!"
+leaf clo-617b6fc076e7a2e0 2 "vs.core/rt-vec-lit"
+leaf clo-617b6fc076e7a2e0 3 "eve.atom/mmap-swap!"
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

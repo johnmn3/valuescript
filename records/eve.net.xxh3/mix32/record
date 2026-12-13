@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/mix32
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:1014eda0ebe5eb409dda0c908d598d8b22195d9f3ca7a63d732450a5b0b33772 286
-module meta meta.wasm sha256:2456c5008f22f2b4ca7a5f3dfa6cd6062ba46e0c29c02a0ab037a71a8c9dee11 935 kind=0
-module fn fn.wasm sha256:556d1991c600c246805941d5ebd3babf1576d9cd722977e637e9ea240d9054e0 12860 kind=1 arity=69
+module meta meta.wasm sha256:0db86efe5dc5960dc67f0dcea2c42258db77ab3176859a13c9548a59f0bc7b88 929 kind=0
+module fn fn.wasm sha256:ff863e1cbe6e86b925ef8c29f9bc23acbefd413823d969c2dc9f421a6d3979ae 16175 kind=1 arity=69
 leaf meta 0 "eve.net.xxh3/mix32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,15 +17,16 @@ leaf meta 9 "[lo hi] after one 32-byte mix"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01lo"
 leaf meta 12 "\x01hi"
-leaf meta 13 "\x01bs"
-leaf meta 14 "\x01i1"
-leaf meta 15 "\x01i2"
-leaf meta 16 "\x01so"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01bs"
+leaf meta 15 "\x01i1"
+leaf meta 16 "\x01i2"
+leaf meta 17 "\x01so"
+leaf meta 18 "\x02:private"
+leaf meta 19 "zipmap"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.net.xxh3/mix16"
 leaf fn 2 "vs.core/num-add"
@@ -34,12 +35,15 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.core/num-mod"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "identity"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "identity"
+leaf fn 14 "vs.core/rt-vec-lit"
 inline eve.net.u64/add
 inline eve.net.u64/xor
 inline eve.net.xxh3/r64
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

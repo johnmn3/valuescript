@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Math/incrementExact
 source src/java/lang/Math.vs
 span sha256:e166c38feb8d939c79bf61b5b5184f325fce17e753b6ed127801954a4c79eb1b 47
-order 1000000
-module fn fn.wasm sha256:0bf2c02d559d9e8c717846ed3a2a9b7ce9adbba5bbaa7bd2b68eb26be72cf827 852 kind=1 arity=65
+module fn fn.wasm sha256:388df30e329cf8fffd8ee56ecd9dfab0bf6cc6eb695c0c622e400ab6db68930b 838 kind=1 arity=65
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "No matching method "
 leaf fn 2 "incrementExact"
@@ -18,4 +17,4 @@ leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "vs.core/num-addx"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

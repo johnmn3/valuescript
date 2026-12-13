@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c3749d11f7c9c572
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:b4e88ffe5234c5fb1dc2311231c653befaa028c17e247ffc0d360a4455afc312 861
+module clo-c3749d11f7c9c572 clo-c3749d11f7c9c572.wasm sha256:86765afd6804aa6627785817dd6ae7fd1c06385e19da395721d49e0c130791fe 683 kind=1 cid=clo-c3749d11f7c9c572 capc=3 argc=1 arity=68
+leaf clo-c3749d11f7c9c572 0 "clo-885230294463966b"
+leaf clo-c3749d11f7c9c572 1 "lazy-seq*"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

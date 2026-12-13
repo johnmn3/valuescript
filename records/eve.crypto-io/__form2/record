@@ -1,0 +1,10 @@
+vs-record 1
+name eve.crypto-io/__form2
+source vendor/eve/src/eve/crypto_io.cljc
+span sha256:d6536515c10f2ba6a02f1b7ada02d9d1fe5f754dac1b3be88b6cb1d78dc542ee 249
+module meta meta.wasm sha256:bb43013a541e94010f345ee53135fa54f7e5bb6e4634504fb0bab5698750b930 484 kind=0
+leaf meta 0 "eve.crypto-io/host-bytes?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

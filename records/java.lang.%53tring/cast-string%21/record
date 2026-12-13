@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.String/cast-string!
 source src/java/lang/String.vs
 span sha256:d775da085e61f40a8a1f973069d4ad45961f7702613cf4e53bd134dab9212b03 160
-order 1000000
-module fn fn.wasm sha256:b4afb9a357a39286229fd1c631aacc9bcbb18e4b7ecf22a3c6c36fdb1b2f54eb 703 kind=1 arity=65
+module fn fn.wasm sha256:dbb3b2bdd3128d7ccda3da138d6bc3d52e540476d327d55c5fd7030e12beccaf 689 kind=1 arity=65
 leaf fn 0 "class "
 leaf fn 1 "vs.interop/class-name-of"
 leaf fn 2 " cannot be cast to class java.lang.String"
@@ -15,4 +14,4 @@ leaf fn 7 "\x02:cause"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

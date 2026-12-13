@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.sha256/__form3
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:bd4dda8c4ca05a847f3a54b3d20735f533386322a823395eea1142b849fba67c 40
+module meta meta.wasm sha256:1e155d68f329133455cc60d0004c49c7f6972843d7a4c142bbd96fc76001aff1 478 kind=0
+leaf meta 0 "eve.net.sha256/rotr"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

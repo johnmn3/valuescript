@@ -1,0 +1,8 @@
+=
+clojure.core/nth
+clojure.lang.Murmur3/fmix
+clojure.lang.Murmur3/int32
+clojure.lang.Murmur3/mix-h1
+clojure.lang.Murmur3/mix-k1
+java.lang.Number/split64
+vs.macros/defn-core

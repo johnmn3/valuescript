@@ -1,0 +1,10 @@
+vs-record 1
+name eve.hamt-util/__form2
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:93a1ff485ae4e807fa27e65eee1c8aa58f370a0230a30464b4e3c3c3a3c410c9 2938
+module meta meta.wasm sha256:4bbdab34d9b60bfea1bb2afc71e4c4269b594c087efbe45ac02e5e5ccf411977 492 kind=0
+leaf meta 0 "eve.hamt-util/portable-hash-bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

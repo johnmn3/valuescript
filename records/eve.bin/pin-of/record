@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/pin-of
 source vendor/eve/src/eve/bin.cljc
 span sha256:d306f63db45c0ec8c4a17389eec94cf213521bee4b3d86aeec3b0fc17d6a109e 77
-module meta meta.wasm sha256:0e8c761eba440b82a94c5fd8502e3ab2acae9cfc908ab879719f3a803bdf7eaf 865 kind=0
+module meta meta.wasm sha256:51097e7621886c01966fdf1f453d6b8db7cd28c8927f69a9730292e8211b8ea7 879 kind=0
 module fn fn.wasm sha256:2de568272dbc65c570e6a972c52775f3c08d62a710f02cc9350249933475d30d 633 kind=1 arity=65
 leaf meta 0 "eve.bin/pin-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,12 +20,13 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01Bin"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:pin"
 leaf fn 3 "vs.core/rt-field"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

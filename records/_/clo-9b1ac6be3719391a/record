@@ -1,0 +1,23 @@
+vs-record 1
+name clo-9b1ac6be3719391a
+source src/clojure/lang/Murmur3.vs
+span sha256:47210c205d28cd6f8a8331f59d5d59a955296e582ad180ee7d695d0e24e5ce6a 315
+module clo-9b1ac6be3719391a clo-9b1ac6be3719391a.wasm sha256:5be2edec3717d58a29d1ff71ad1d63bd746712c0d85ee6893ec0d54db5885ecd 2233 kind=1 cid=clo-9b1ac6be3719391a capc=0 argc=1 arity=65
+leaf clo-9b1ac6be3719391a 0 "transient"
+leaf clo-9b1ac6be3719391a 1 "vs.core/rt-indexed?"
+leaf clo-9b1ac6be3719391a 2 "count"
+leaf clo-9b1ac6be3719391a 3 "nth"
+leaf clo-9b1ac6be3719391a 4 "int"
+leaf clo-9b1ac6be3719391a 5 "conj!"
+leaf clo-9b1ac6be3719391a 6 "reduced?"
+leaf clo-9b1ac6be3719391a 7 "unreduced"
+leaf clo-9b1ac6be3719391a 8 "vs.core/rt-range-parts"
+leaf clo-9b1ac6be3719391a 9 "long"
+leaf clo-9b1ac6be3719391a 10 "less-than"
+leaf clo-9b1ac6be3719391a 11 "greater-than"
+leaf clo-9b1ac6be3719391a 12 "seq"
+leaf clo-9b1ac6be3719391a 13 "first"
+leaf clo-9b1ac6be3719391a 14 "next"
+leaf clo-9b1ac6be3719391a 15 "persistent!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

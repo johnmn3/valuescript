@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form132
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:0beeafe27a5b0cebe2fb7fd10b76ff653adc841c9d262b4a0ee30c60a968806f 420
+module meta meta.wasm sha256:85c6153fb5ad6c236d3e5a97f1fc90a8e52860893ae36555ca7d6d65b7b6b420 481 kind=0
+leaf meta 0 "eve.flat.chunk/sym-cmp"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

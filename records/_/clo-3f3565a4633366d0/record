@@ -1,0 +1,11 @@
+vs-record 1
+name clo-3f3565a4633366d0
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:cf60de7043d9d836f3c2729ae09fb57277e067a4c09531f94a3dc5498288e8a1 107
+module clo-3f3565a4633366d0 clo-3f3565a4633366d0.wasm sha256:7ef8031ecae58b999f3d60416ecd3442b70f3dd8256022d13bf4cf8110e8cdf8 629 kind=1 cid=clo-3f3565a4633366d0 capc=2 argc=1 arity=67
+leaf clo-3f3565a4633366d0 0 "-schedule"
+leaf clo-3f3565a4633366d0 1 "vs.core/rt-get-door"
+leaf clo-3f3565a4633366d0 2 "vs.core/prog--get--2"
+leaf clo-3f3565a4633366d0 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

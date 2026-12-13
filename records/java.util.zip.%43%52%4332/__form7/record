@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.zip.CRC32/__form7
+source src/java/util/zip/CRC32.vs
+span sha256:41bc32a5c6ebc8d2f62958b3d047b6d17b1c4605b33d14abdbf3c8777094bd07 284
+module meta meta.wasm sha256:41ac708cdf4aa9278b106797000aa030123de4b9f53ad0f8b20d2be19f9e0ee6 486 kind=0
+leaf meta 0 "java.util.zip.CRC32/-range!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

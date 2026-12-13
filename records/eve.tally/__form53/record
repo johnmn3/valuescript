@@ -1,0 +1,10 @@
+vs-record 1
+name eve.tally/__form53
+source vendor/eve/src/eve/tally.cljc
+span sha256:12af7e93752c82b71680102cc767fcf2c80660ce35cf8e1f4f3582eb9927f923 548
+module meta meta.wasm sha256:0500601625e841dac5a0faa2b9029aed77d8a9e5f40f82a54beda11442031e26 488 kind=0
+leaf meta 0 "eve.tally/fresh-placed-block?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

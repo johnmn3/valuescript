@@ -1,0 +1,16 @@
+vs-record 1
+name clo-dd66cd9302ab0fa7
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:6c065afb430dedabecc1a4f378a75c7e3c0bc707cd6506458b0015c8bcbcf516 530
+module clo-dd66cd9302ab0fa7 clo-dd66cd9302ab0fa7.wasm sha256:ce4d962c9aee9c5c74ad80a10af690df3f8a463b84916c45b0d37dba0e1f4917 877 kind=1 cid=clo-dd66cd9302ab0fa7 capc=0 argc=1 arity=65
+leaf clo-dd66cd9302ab0fa7 0 "java.lang.Throwable"
+leaf clo-dd66cd9302ab0fa7 1 "vs.core/prog-h-catch?"
+leaf clo-dd66cd9302ab0fa7 2 "\x02:eve.flat.chunk/append-overflow"
+leaf clo-dd66cd9302ab0fa7 3 "ex-data"
+leaf clo-dd66cd9302ab0fa7 4 "\x02:type"
+leaf clo-dd66cd9302ab0fa7 5 "vs.core/rt-get-door"
+leaf clo-dd66cd9302ab0fa7 6 "vs.core/prog--get--2"
+leaf clo-dd66cd9302ab0fa7 7 "identical?"
+leaf clo-dd66cd9302ab0fa7 8 "throw-error"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

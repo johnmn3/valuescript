@@ -2,9 +2,9 @@ vs-record 1
 name eve.list/retire-replaced-chain!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-order 1000000
+order 1
 module fn fn.wasm sha256:884966ef1121d78b018714883768ecf88094b7f3512ada7cb8805816d0e73433 540 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:b0b9d2a867f65244d64cf308e49d50fc702ecf262b574143d686b787ac067131 5444 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:969eb0f40ed4a2bd6350e4cb0d4b687a22f80f7510a5c2e00b1d79e5c9bac623 5827 kind=1 arity=68
 leaf fn 0 "\x02:free"
 leaf fn 1 "eve.list/retire-replaced-chain!"
 leaf fn.1 0 "eve.deftype-proto.alloc/NIL_OFFSET"
@@ -21,8 +21,9 @@ leaf fn.1 10 "mmap/load-i32"
 leaf fn.1 11 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn.1 12 "eve.slab-io/domains"
 leaf fn.1 13 "deref"
-leaf fn.1 14 "nth"
-leaf fn.1 15 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn.1 16 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn.1 14 "vs.core/rt-nth-door"
+leaf fn.1 15 "vs.core/prog--nth--2"
+leaf fn.1 16 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn.1 17 "eve.deftype-proto.alloc/-sio-free!"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

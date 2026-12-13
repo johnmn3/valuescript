@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/plain-tag?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f43e0fdde2293050f7db37122b94e7694021987cb0bdc139523fc820d89a6ff3 194
-module meta meta.wasm sha256:dc7d39b5290453605e40f7721414ce8634a911344b8362c7b5613779c8bec27e 1014 kind=0
+module meta meta.wasm sha256:08f45d056ddaca6ca113e0280b4a5323828dcd4d00a237bf95876c1927f4e693 1028 kind=0
 module fn fn.wasm sha256:f2b0f91288c749ed713c6548e8b0bc3efb11b98ca21550a3629ca26726a4e5d6 1220 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/plain-tag?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,12 +20,13 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01long"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "=="
 leaf fn 2 "vs.core/num-long"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

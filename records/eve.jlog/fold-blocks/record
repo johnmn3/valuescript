@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/fold-blocks
 source vendor/eve/src/eve/jlog.cljc
 span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
-module meta meta.wasm sha256:b2b38348a705fa2f95a607d529233f310f552b02709125b5c91028c20279f81f 1014 kind=0
-module fn fn.wasm sha256:d0fe02e8c818d258d15081e68c4315d372aa53643e91eb4a9fc31d27ad12aaa2 931 kind=1 arity=66
+module meta meta.wasm sha256:8e375da0d09a438f91e1743f1df276ce7ffa112e78383ded07e4036a476b2ec9 1023 kind=0
+module fn fn.wasm sha256:c93f0a13c3bb2018079bd1a3606ce991232351c20a25c83165f82783d207b96f 931 kind=1 arity=66
 leaf meta 0 "eve.jlog/fold-blocks"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,19 +17,20 @@ leaf meta 9 "{loc [root hash]}: ANCHOR's block statements with RECS' (logical re
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01anchor"
 leaf meta 12 "\x01recs"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "clo-29eeed5866b79e60"
 leaf fn 2 "map"
 leaf fn 3 "eve.jlog/anchor-blocks"
 leaf fn 4 "into"
 leaf fn 5 "vs.core/prog-h-lin-asis?"
-leaf fn 6 "clo-2d5d93d19f0055c1"
+leaf fn 6 "clo-a753253237fa96f1"
 leaf fn 7 "reduce"
-leaf fn 8 "clo-9eace3b1f8f59930"
+leaf fn 8 "clo-a58b46b5a779376d"
 leaf fn 9 "vs.core/prog-h-lin-seal"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

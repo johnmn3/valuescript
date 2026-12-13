@@ -2,8 +2,7 @@ vs-record 1
 name vs.base.region/reserve!
 source src/vs/base/region.vs
 span sha256:8d9428f43b86dfe0dfdd60bf9bb2a099ab15d487d8e4a2294987f4eaa0e76560 307
-order 1000000
-module fn fn.wasm sha256:c34b3a273f1f28ef6c878f1f84beb76678baf66eebc549b596e1087fe4b98239 1038 kind=1 arity=65
+module fn fn.wasm sha256:65f01033b7e3473849aeef37d3c151232455fb89f861d0d9d3fa503224dde064 1032 kind=1 arity=65
 leaf fn 0 "vs.base.region/WASM_PAGE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "quot"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.core/rt-kvmap-own"
 leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

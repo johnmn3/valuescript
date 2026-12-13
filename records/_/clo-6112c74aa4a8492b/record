@@ -2,7 +2,7 @@ vs-record 1
 name clo-6112c74aa4a8492b
 source vendor/eve/src/eve/tally.cljc
 span sha256:0e7572d147fec9512ed7d7b79bffe44b0c60bbc384402633e420e96d986cf7cc 1373
-module clo-6112c74aa4a8492b clo-6112c74aa4a8492b.wasm sha256:9fceed0b575db65e7ba4e5136060c590e6aa33f42ccba61251e87f293fee18a3 3108 kind=1 cid=clo-6112c74aa4a8492b capc=1 argc=1 arity=66
+module clo-6112c74aa4a8492b clo-6112c74aa4a8492b.wasm sha256:b726875e1250c9f741584c94ba5f2ea15f159c65262df8c3975f25c8057a5afd 3535 kind=1 cid=clo-6112c74aa4a8492b capc=1 argc=1 arity=66
 leaf clo-6112c74aa4a8492b 0 "nth"
 leaf clo-6112c74aa4a8492b 1 "vs.core/num-long"
 leaf clo-6112c74aa4a8492b 2 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
@@ -14,13 +14,15 @@ leaf clo-6112c74aa4a8492b 7 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
 leaf clo-6112c74aa4a8492b 8 "vs.core/num-lt"
 leaf clo-6112c74aa4a8492b 9 "eve.deftype-proto.alloc/allocated?"
 leaf clo-6112c74aa4a8492b 10 "eve.deftype-proto.alloc/desc-row"
-leaf clo-6112c74aa4a8492b 11 "number?"
-leaf clo-6112c74aa4a8492b 12 "vs.core/num-add"
-leaf clo-6112c74aa4a8492b 13 "mmap/load-i32"
-leaf clo-6112c74aa4a8492b 14 "mmap/i32"
-leaf clo-6112c74aa4a8492b 15 "eve.mem/-load-i32"
-leaf clo-6112c74aa4a8492b 16 "eve.tally/F_PUB"
-leaf clo-6112c74aa4a8492b 17 "vs.core/num-zero?"
-leaf clo-6112c74aa4a8492b 18 "boolean"
+leaf clo-6112c74aa4a8492b 11 "vs.core/rt-nth-door"
+leaf clo-6112c74aa4a8492b 12 "vs.core/prog--nth--2"
+leaf clo-6112c74aa4a8492b 13 "number?"
+leaf clo-6112c74aa4a8492b 14 "vs.core/num-add"
+leaf clo-6112c74aa4a8492b 15 "mmap/load-i32"
+leaf clo-6112c74aa4a8492b 16 "mmap/i32"
+leaf clo-6112c74aa4a8492b 17 "eve.mem/-load-i32"
+leaf clo-6112c74aa4a8492b 18 "eve.tally/F_PUB"
+leaf clo-6112c74aa4a8492b 19 "vs.core/num-zero?"
+leaf clo-6112c74aa4a8492b 20 "boolean"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

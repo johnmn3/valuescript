@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/calc-kv-size
 source vendor/eve/src/eve/map.cljc
 span sha256:33254942a2eecb80d98a52e054828164c280141ded5c6bda3cceb5ddf0025289 118
-module meta meta.wasm sha256:9497cef3e349dbd511fb5739b337d8effb9dc6138e52dad0e8ea42e51efeb3f7 870 kind=0
+module meta meta.wasm sha256:8bf53041bb7ed8a1852a306ddfec1bde4c7d0f0e289c236c9987c44544456d01 880 kind=0
 module fn fn.wasm sha256:caaf5ba37afb021d14d43c275cc56af7e2e8bed20c6279b33aae1609c46d223c 510 kind=1 arity=66
 leaf meta 0 "eve.map/calc-kv-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,13 +17,14 @@ leaf meta 9 "Calculate total bytes for a KV pair."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01kb"
 leaf meta 12 "\x01vb"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-add"
 inline eve.map/bytes-length
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

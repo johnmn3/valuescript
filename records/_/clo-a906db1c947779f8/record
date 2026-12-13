@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a906db1c947779f8
+source vendor/eve/src/eve/guard.clj
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
+module clo-a906db1c947779f8 clo-a906db1c947779f8.wasm sha256:a1282ba13ffca74498b033c0e22c1cd8e33d8d5176306e21becf2fbae6d6ee7e 627 kind=1 cid=clo-a906db1c947779f8 capc=2 argc=1 arity=67
+leaf clo-a906db1c947779f8 0 "-unwrap"
+leaf clo-a906db1c947779f8 1 "vs.core/rt-get-door"
+leaf clo-a906db1c947779f8 2 "vs.core/prog--get--2"
+leaf clo-a906db1c947779f8 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

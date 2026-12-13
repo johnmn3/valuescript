@@ -7,7 +7,7 @@ module value value.wasm sha256:1a7b5b3dc4ed40ef6626ddf0c9c103b1bf5cd658af6ea8005
 module meta meta.wasm sha256:b3299b329ad4894f229e29e7c2e9802df30faa030335e7aeedcbe2e22405b9ee 524 kind=0
 module meta.1 meta.1.wasm sha256:4ed46ef6d090484c64dc7af76d040fde155c6f9d80b6d5d92d04cea4e669f049 621 kind=0
 module meta.2 meta.2.wasm sha256:b6821c3edb71a6ccfb7f73642d61bdaad14b525bb8237b0ec5d41ec821efef1c 592 kind=0
-module meta.3 meta.3.wasm sha256:45db0820f17c44ffa8b51fe3f73af73f036e97b35cb9b2548b1929fb0dde33b4 794 kind=0
+module meta.3 meta.3.wasm sha256:008379d3fce28d8719d85ce574f4cb94e7b96048a63698a0601f6fe811e7d7be 804 kind=0
 leaf value 0 "eve.deftype-proto.alloc/ISlabRunAlloc--vs-t--sio-alloc-run!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -35,8 +35,9 @@ leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "\x01a2__"
-leaf meta.3 12 "list"
-leaf meta.3 13 "merge"
-leaf meta.3 14 "vs.core/prog-h-def-meta!"
+leaf meta.3 12 "vs.core/rt-vec-lit"
+leaf meta.3 13 "list"
+leaf meta.3 14 "merge"
+leaf meta.3 15 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

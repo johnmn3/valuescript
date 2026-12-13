@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/conj!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8ce3dd8440274ee09649418b8cf8917393ed86275d34ac6c1d0114129d4b8b48 39
-module meta meta.wasm sha256:0b0ead6563cf2afb78dc3b8058fd47ffe3fa4f95aec08fe0b1fabb8b29baf57b 720 kind=0
+module meta meta.wasm sha256:8bab336f36f713faad7e1c3222fe2d01640f6eac45bc0bf31ce84d81f8e7e457 734 kind=0
 module value value.wasm sha256:37ff7b3500fcd6895c6e21364af18f5d31afa7d29d7668a6b89c31ccacd16ecb 506 kind=2
 module meta.1 meta.1.wasm sha256:bf2af8f8209671988b28fb983fe30dbcb20c2ba53f89aba9684bc2aee0da68d2 677 kind=0
 module fn fn.wasm sha256:2d790729dbfee3a506c9c5f692579b21fd0525acd12acde845b33c59a75040fb 528 kind=1 arity=66
@@ -17,9 +17,10 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01tcoll"
 leaf meta 10 "\x01x"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/conj!"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "vs.core/rt-var-root"
@@ -40,4 +41,4 @@ leaf fn 0 "eve.core/ITransientCollection--vs-t--conj!"
 leaf fn 1 "vs.core/rt-ptc-call2"
 inline eve.core/-conj!
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

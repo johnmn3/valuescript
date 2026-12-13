@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/worker-slot-offset
 source vendor/eve/src/eve/atom.cljc
 span sha256:e8ea797f310c24e1f50e1bc60a33da9d88af5a97927f054bd126afe3b7e103af 130
-module meta meta.wasm sha256:89db1b7f4f86af68e02698d9db1a3c90e8ef44751a1f5cb30c100232994fb5a1 823 kind=0
+module meta meta.wasm sha256:3422c4a6c7b7611dcf1f611ee45f49717ec5adfcffa0316ec6bf3f5d3e5c3a11 836 kind=0
 module fn fn.wasm sha256:00e0133300b755727ca41d9f533de6afa7e4d7d103e5498128ea2d69123253f3 636 kind=1 arity=66
 leaf meta 0 "eve.atom/worker-slot-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,15 +15,16 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01slot-idx"
 leaf meta 10 "\x01field-offset"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

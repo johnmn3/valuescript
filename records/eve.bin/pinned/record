@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/pinned
 source vendor/eve/src/eve/bin.cljc
 span sha256:755e320094b6fbf65ac9b31437bf255de2ffe5db02728d250ca60f8a4edffa87 240
-module meta meta.wasm sha256:ad100fb3be70a6645e544b3ea1a4d317d7620783f2f6a3c1ffb5332d4c4d772b 964 kind=0
+module meta meta.wasm sha256:11fb3c4a14790a6daeae55c9ae34ee2f02424a0e1869ba873b6d026aa988d8c4 978 kind=0
 module fn fn.wasm sha256:86c0063e345723077113bb921bf21b89584782731c1d60333fc291e0448b2fd9 1820 kind=1 arity=66
 leaf meta 0 "eve.bin/pinned"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -21,9 +21,10 @@ leaf meta 13 "\x01Bin"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01cell"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.bin/Bin"
 leaf fn 2 "lookup-value"
@@ -43,4 +44,4 @@ leaf fn 15 "vs.core/rt-struct-set-mut"
 inline eve.bin/Bin--vs-new
 inline eve.bin/slab-view?
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

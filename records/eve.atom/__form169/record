@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form169
+source vendor/eve/src/eve/atom.cljc
+span sha256:dc230bd4282234f39c9b6cbcaf06ec13d2529c35aad0c692e363f6a8797d1ec6 523
+module meta meta.wasm sha256:967fde5fd26c4a073fe77f5b1b26087fc9c7687cf527443f180f90ff2b347321 495 kind=0
+leaf meta 0 "eve.atom/lookup-or-create-mmap-atom!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

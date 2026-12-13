@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/plumbing-sio
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:b6d229c1bbaeac46585bc6bce708b0a5b7e08aaaa82dbfe3725be1ec99ae500d 417
-module meta meta.wasm sha256:6f4be6299a3eedce44f587d3a43d03702f0c7a3e5424127b4b6ceab560976829 1137 kind=0
-module fn fn.wasm sha256:ae9dfa6e44af90ce684f04b38d2077548d682796a55e00e984ec3ac175df91b8 830 kind=1 arity=64
+module meta meta.wasm sha256:bc7b131606797468316af6c6b9a8987f99be48910d0bdfcd5daf43a6aa1ae5f5 1151 kind=0
+module fn fn.wasm sha256:37b152bc2ec6300a22a15f6d4754977fcc3f05c4e134dafdc671e7f89bf1ddb3 919 kind=1 arity=64
 leaf meta 0 "eve.deftype-proto.alloc/plumbing-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,17 +15,19 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
 leaf meta 9 "Eve's OWN plumbing only: the sio a converter/materializer uses when its\x0a   caller passes none \xe2\x80\x94 deref materialization, codec/read paths, serialize's\x0a   builders. Inside a context, that context's sio; outside, this process's\x0a   own (default-sio). User-level construction must NOT call this: it goes\x0a   through current-sio and throws outside a context."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "list"
-leaf meta 12 "zipmap"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.alloc/host-slab"
 leaf fn 3 "deref"
 leaf fn 4 "\x02:default-sio"
-leaf fn 5 "get"
-leaf fn 6 "eve.deftype-proto.alloc/process-heap-ctx"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "eve.deftype-proto.alloc/process-heap-ctx"
 inline eve.deftype-proto.alloc/default-sio
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.AbstractCollection/__form11
+source src/java/util/AbstractCollection.vs
+span sha256:8475a6b1a99617a4e8ebe59d06432ae5edce4dc0fede4a302097995e1c578b28 432
+module meta meta.wasm sha256:1495ee323dbbd5b0025ae8dc50ea27c20070a9321235426edeebadeb92b2d8f9 494 kind=0
+leaf meta 0 "java.util.AbstractCollection/-items"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

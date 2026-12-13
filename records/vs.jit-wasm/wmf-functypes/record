@@ -2,13 +2,14 @@ vs-record 1
 name vs.jit-wasm/wmf-functypes
 source src/vs/jit_wasm.vs
 span sha256:f9ffcb2c4a67e9b4767df0c0da09de86adc4ddef0ddfb1a049ac1d5281cfff12 287
-module fn fn.wasm sha256:c32ff7d2e63618a6beec46afc5b30058e79e0b3dec7a072426e7eecbe4cd3661 1011 kind=1
+module fn fn.wasm sha256:67575f8d4417dac3234b99fc06e81ebc9c800af4c782dc129c3d44fc977ee8fd 1033 kind=1
 leaf fn 0 "vs.jit-wasm/-vcount"
 leaf fn 1 "vs.jit-wasm/-vnth"
 leaf fn 2 "params"
 leaf fn 3 "vs.jit-wasm/ir-get"
 leaf fn 4 "vs.jit-wasm/ir-count"
 leaf fn 5 "vs.jit-wasm/-vconj"
+leaf fn 6 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/param-count
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

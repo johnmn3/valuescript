@@ -1,0 +1,14 @@
+vs-record 1
+name clo-8a08f42067367587
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:ed1fd01cb4644f4741ce262dde188e3c936baa831fe49d47d48783c1ce66910d 241
+module clo-8a08f42067367587 clo-8a08f42067367587.wasm sha256:35e94e7171348cbdb13144a9b28cb96e231a7b4a39f0cf5ed9d9da0ebe1dcbd1 971 kind=1 cid=clo-8a08f42067367587 capc=1 argc=1 arity=66
+leaf clo-8a08f42067367587 0 "\x02:live"
+leaf clo-8a08f42067367587 1 "vs.core/rt-get-door"
+leaf clo-8a08f42067367587 2 "vs.core/prog--get--2"
+leaf clo-8a08f42067367587 3 "vs.core/num-gt"
+leaf clo-8a08f42067367587 4 "vs.core/num-dec"
+leaf clo-8a08f42067367587 5 "lookup-value"
+leaf clo-8a08f42067367587 6 "update"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

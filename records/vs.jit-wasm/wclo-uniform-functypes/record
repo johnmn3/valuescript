@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/wclo-uniform-functypes
 source src/vs/jit_wasm.vs
 span sha256:5e5e56404774a0c61710fb087b6657966b414fd7b11c19dc4a00046c5546f3ec 144
-module fn fn.wasm sha256:0d9fec96a65fb8058399db328e5b0399f96ee34a22ba2e951a9dff1444aa80d8 605 kind=1
+module fn fn.wasm sha256:e517f5dd1978bb783a220c2e2c2148a8fbdf07893db9d9e56fbe17c011c6f571 629 kind=1
 leaf fn 0 "vs.jit-wasm/w5-vec-fill"
-leaf fn 1 "vs.jit-wasm/-vconj"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.jit-wasm/-vconj"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Class/field
 source src/java/lang/Class.vs
 span sha256:58b6566cfb0c9b2fda7464e86e097990fa75c2bbd30a4d0b9d7f00ccc501c01f 735
-order 1000000
-module fn fn.wasm sha256:d5e6b703bdb1bda832e7359eaddc040264139c1462c02402c27413d7eff8911e 1140 kind=1 arity=66
+module fn fn.wasm sha256:62e3d20d5d659bb6749d130c7899226200bdf9ca979397fa1c8594daacb13cb5 1116 kind=1 arity=66
 leaf fn 0 "TYPE"
 leaf fn 1 "values-equal"
 leaf fn 2 "java.lang.Class/box-types"
@@ -23,4 +22,4 @@ leaf fn 15 "\x02:type"
 leaf fn 16 "java.lang.Class"
 leaf fn 17 "\x02:value"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

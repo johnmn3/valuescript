@@ -1,0 +1,10 @@
+vs-record 1
+name eve.digest/__form15
+source vendor/eve/src/eve/digest.cljc
+span sha256:6a39a1b84abdf93aa7517d37c9616d5ff5451584e90a905ced1104263ec162fb 94
+module meta meta.wasm sha256:644d157c797d7da4de2af4ff921f5ccc9b6b568127528e19ce62cf0ac50e11ea 478 kind=0
+leaf meta 0 "eve.digest/latched?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

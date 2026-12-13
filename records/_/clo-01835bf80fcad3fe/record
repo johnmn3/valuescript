@@ -1,0 +1,25 @@
+vs-record 1
+name clo-01835bf80fcad3fe
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-01835bf80fcad3fe clo-01835bf80fcad3fe.wasm sha256:4a69d60c1e9e4e3ff66ac4a218d7c26dde9b2850cd42f19d8e5d972cdfa52e30 1403 kind=1 cid=clo-01835bf80fcad3fe capc=0 argc=2 arity=66
+leaf clo-01835bf80fcad3fe 0 "\x02:ctx"
+leaf clo-01835bf80fcad3fe 1 "vs.core/prog-h-raw-get"
+leaf clo-01835bf80fcad3fe 2 "\x02:off"
+leaf clo-01835bf80fcad3fe 3 "vs.core/rt-map?"
+leaf clo-01835bf80fcad3fe 4 "\x02:vs-type"
+leaf clo-01835bf80fcad3fe 5 "vs.core/rt-get-door"
+leaf clo-01835bf80fcad3fe 6 "vs.core/prog--get--2"
+leaf clo-01835bf80fcad3fe 7 "count"
+leaf clo-01835bf80fcad3fe 8 "vs.interop/invoke"
+leaf clo-01835bf80fcad3fe 9 "coll?"
+leaf clo-01835bf80fcad3fe 10 "vs.core/char-count"
+leaf clo-01835bf80fcad3fe 11 "vs.core/num-le"
+leaf clo-01835bf80fcad3fe 12 "vs.core/num-lt"
+leaf clo-01835bf80fcad3fe 13 "eve.flat.chunk/row-handle"
+leaf clo-01835bf80fcad3fe 14 "java.lang.IndexOutOfBoundsException"
+leaf clo-01835bf80fcad3fe 15 "str"
+leaf clo-01835bf80fcad3fe 16 "vs.interop/construct"
+leaf clo-01835bf80fcad3fe 17 "throw-error"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

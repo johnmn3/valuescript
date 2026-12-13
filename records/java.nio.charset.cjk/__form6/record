@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.charset.cjk/__form6
+source src/java/nio/charset/cjk.vs
+span sha256:c3899fc7d5365e67a7bc61a69abaa6ac05ef2d3dde74afa220cb8d6aa8ba0956 1061
+module meta meta.wasm sha256:3e587ddfc7c585bc29e6e4466f13a299d2c7b443446c621ba7610b1c51baf7c1 491 kind=0
+leaf meta 0 "java.nio.charset.cjk/sjis-decode"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

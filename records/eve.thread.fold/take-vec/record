@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/take-vec
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:adb73f63cf27856cdb0b1fac3671a7268e879834ac4da0dd65a6185abe403246 224
-module meta meta.wasm sha256:59e344017d3ee611fb2e169113bdf89300991b2357ca0bd4237b97e4fa779131 940 kind=0
-module fn fn.wasm sha256:f7595c0418099422247f5ca881f74256688198f9d52526aa9fb928f6565e52ad 1345 kind=1 arity=66
+module meta meta.wasm sha256:036eef287f417a8f87f029e759a9faaec63bc0e9a3b10386d8837691bae97dc1 950 kind=0
+module fn fn.wasm sha256:9b569a51a0cb7d4c53906c2015e35ab3c533f68b512020902aad146909d23a86 1466 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/take-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,17 +17,20 @@ leaf meta 9 "[the first k items of s as a vector, the rest] \xe2\x80\x94 s a rea
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01s"
 leaf meta 12 "\x01k"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "transient"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "next"
 leaf fn 4 "first"
-leaf fn 5 "conj!"
-leaf fn 6 "persistent!"
+leaf fn 5 "vs.core/rt-conj-door"
+leaf fn 6 "vs.core/prog--conj!--2"
+leaf fn 7 "persistent!"
+leaf fn 8 "vs.core/rt-vec-lit"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

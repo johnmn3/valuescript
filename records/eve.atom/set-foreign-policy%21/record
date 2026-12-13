@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/set-foreign-policy!
 source vendor/eve/src/eve/atom.cljc
 span sha256:98631403dacef9ee05ceffd02777480e45bd8c53385e311c413ae740fbf74e75 405
-module meta meta.wasm sha256:d6250ca52b2e794f40e62a64adf725eabc28317fc68c786a40ca303faca5e391 1069 kind=0
-module fn fn.wasm sha256:e6a8998e925e642645afd5078a8c2348c1d8e05a3a49806d9d72a46da33fa01d 1223 kind=1 arity=66
+module meta meta.wasm sha256:e687a6d3263d7c4456fc8cff50ae0750f7efee1e2e39e91a3c60effafed1ac1d 1078 kind=0
+module fn fn.wasm sha256:071bdccf8eae7588848a4dfe3f8ddc459ae733b2b5093adc8369134e17b7fe3d 1369 kind=1 arity=66
 leaf meta 0 "eve.atom/set-foreign-policy!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "What swap! on a's domain does with a slab-backed value of another d
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01policy"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "*assert*"
 leaf fn 1 "vs.core/rt-dyn"
 leaf fn 2 "\x02:throw"
@@ -40,8 +41,10 @@ leaf fn 15 "throw-error"
 leaf fn 16 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 17 "vs.core/rt-ptc-call1"
 leaf fn 18 "\x02:foreign-policy"
-leaf fn 19 "get"
-leaf fn 20 "reset!"
+leaf fn 19 "vs.core/rt-get-door"
+leaf fn 20 "vs.core/prog--get--2"
+leaf fn 21 "vs.core/rt-reset-door"
+leaf fn 22 "vs.core/prog--reset!--2"
 inline eve.atom/atom-domain-state
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

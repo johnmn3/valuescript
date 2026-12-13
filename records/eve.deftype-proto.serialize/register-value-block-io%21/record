@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.serialize/register-value-block-io!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:89b0ff3f841f7a6f7350c05e07df0fd5d64f2a145998f6cae1b78370a3896ba8 61
-module meta meta.wasm sha256:3fef2a00e507eccb6b6886e7f7115fbf931c402f8b8db9360acac058633ca689 779 kind=0
-module fn fn.wasm sha256:1b6bfac32d29234714f7a3b3560bb68f7410fad315eb68d8911588bd6a104b62 507 kind=1 arity=65
+module meta meta.wasm sha256:6cb196f355a5b11b64fd5f67b7101fe966674fcdf81d5ba67c4ae4dcb4e3da10 796 kind=0
+module fn fn.wasm sha256:71175facbc5472b362f6efee4fdd73cd44429eeb88b3b8141311a8d54a2f4064 689 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/register-value-block-io!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,11 +14,14 @@ leaf meta 6 "\x01register-value-block-io!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01m"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/value-block-io"
 leaf fn 1 "lookup-value"
-leaf fn 2 "reset!"
+leaf fn 2 "vs.core/rt-reset-door"
+leaf fn 3 "vs.core/rt-same?"
+leaf fn 4 "vs.core/prog--reset!--2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

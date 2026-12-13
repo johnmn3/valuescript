@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/register-view-read!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c9ee61d9ea45c8fb2bf77413dcd389c4642add75fe5708fa9204417e397fd905 128
-module meta meta.wasm sha256:4af014e9df13ede2da507cc64f35404672d419077f1f037229b4f8c96ffc0a84 847 kind=0
-module fn fn.wasm sha256:c147f75579b3b4f5c63c7cbfc1d257b888355a0c5ee88f98d35d8e8baa06c7b8 488 kind=1 arity=65
+module meta meta.wasm sha256:55072086247dbbd3a1f0f93ca6b476ccd153334ec032059d9cb5c4799cae7b4b 861 kind=0
+module fn fn.wasm sha256:efdbfc62e58e30ae9d9222f1cf70dda5ae4f197b3899bb2988c489f6e540c5c1 670 kind=1 arity=65
 leaf meta 0 "eve.atom/register-view-read!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,12 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "eve.view's registration of the view a read outside `$` answers."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01f"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/view-read-hook"
 leaf fn 1 "lookup-value"
-leaf fn 2 "reset!"
+leaf fn 2 "vs.core/rt-reset-door"
+leaf fn 3 "vs.core/rt-same?"
+leaf fn 4 "vs.core/prog--reset!--2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

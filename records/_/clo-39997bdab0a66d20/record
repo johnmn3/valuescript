@@ -1,0 +1,30 @@
+vs-record 1
+name clo-39997bdab0a66d20
+source vendor/eve/src/eve/set.cljc
+span sha256:b28481d69c170ef220b4abae56e9540ff454ebde3313e07ef85996cde8494e9c 1198
+module clo-39997bdab0a66d20 clo-39997bdab0a66d20.wasm sha256:f5f91085797e1b2ebe0247448e84e625203bed22a5826cd688e6f50462fc477c 4212 kind=1 cid=clo-39997bdab0a66d20 capc=1 argc=2 arity=67
+leaf clo-39997bdab0a66d20 0 "nth"
+leaf clo-39997bdab0a66d20 1 "eve.set/hamt-conj"
+leaf clo-39997bdab0a66d20 2 "transient"
+leaf clo-39997bdab0a66d20 3 "volatile!"
+leaf clo-39997bdab0a66d20 4 "eve.set/collect-hamt-diff-offsets"
+leaf clo-39997bdab0a66d20 5 "deref"
+leaf clo-39997bdab0a66d20 6 "persistent!"
+leaf clo-39997bdab0a66d20 7 "vs.core/rt-kvec?"
+leaf clo-39997bdab0a66d20 8 "vs.core/rt-count-raw"
+leaf clo-39997bdab0a66d20 9 "vs.core/char-count"
+leaf clo-39997bdab0a66d20 10 "seq"
+leaf clo-39997bdab0a66d20 11 "first"
+leaf clo-39997bdab0a66d20 12 "vs.core/rt-lng-bits"
+leaf clo-39997bdab0a66d20 13 "vs.core/rt-nth-door"
+leaf clo-39997bdab0a66d20 14 "vs.core/prog--nth--2"
+leaf clo-39997bdab0a66d20 15 "number?"
+leaf clo-39997bdab0a66d20 16 "eve.slab-io/domains"
+leaf clo-39997bdab0a66d20 17 "lookup-value"
+leaf clo-39997bdab0a66d20 18 "vs.core/num-add"
+leaf clo-39997bdab0a66d20 19 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-39997bdab0a66d20 20 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-39997bdab0a66d20 21 "next"
+leaf clo-39997bdab0a66d20 22 "mmap/i32"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

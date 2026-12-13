@@ -2,7 +2,7 @@ vs-record 1
 name eve.types/slab-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:cc268bde6a59eb184da628ee1785a911ca0f384aad953575adfb7a91d0b56aa8 104
-module meta meta.wasm sha256:97b2374986632df31692b5de8fe722b606d22ad492cc31432fbcbf515d0e6f34 821 kind=0
+module meta meta.wasm sha256:4acffde695c5d9acec81bea60c1edf25d4841c10f1dafb74d170d639ea0f741e 835 kind=0
 module fn fn.wasm sha256:4bb5a4d4cc04e403eb1c902d53b6499e333efef946985036541626bc2c906b38 485 kind=1 arity=65
 leaf meta 0 "eve.types/slab-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "An eve/deftype type (eve.deftype-proto.macros/deftype)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01m"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.types/hooks"
 leaf fn 1 "eve.deftype-proto.sio/slab-type"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/long-bits->double
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:65408349d9a253eeb837a00e3ccad4d03a2ebb73704046c66855f8616481ef58 76
-module meta meta.wasm sha256:6b7622bd332cf69b95b280a978d1adb3ccb94f28912e8ed023536c3e4773f6b8 735 kind=0
-module fn fn.wasm sha256:e282c086ea4aa57374728da6269c113bae3e66de92ae2de58b4e215d13f6631e 700 kind=1 arity=65
+module meta meta.wasm sha256:b206df94710a8583998d31a7c433d0917e04768072969c59f3905c1b4c197b14 752 kind=0
+module fn fn.wasm sha256:7c880231a1d440cad8fa14ccec4963ec547065e25efcbd265f9838ceb633dc7a 773 kind=1 arity=65
 leaf meta 0 "eve.encoding/long-bits->double"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,17 +14,19 @@ leaf meta 6 "\x01long-bits->double"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "eve.encoding/CELL_BYTES"
 leaf fn 4 "mmap/reserve!"
-leaf fn 5 "reset!"
-leaf fn 6 "mmap/i64!"
-leaf fn 7 "mmap/f64"
+leaf fn 5 "vs.core/rt-reset-door"
+leaf fn 6 "vs.core/prog--reset!--2"
+leaf fn 7 "mmap/i64!"
+leaf fn 8 "mmap/f64"
 inline eve.encoding/cell
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

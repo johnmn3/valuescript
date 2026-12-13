@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/jlog-plan
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
-order 1000000
-module fn fn.wasm sha256:f2514629402d14150d058dfa93ba8e3b13457784bc12148986b07e4f3c0ca8c2 2732 kind=1 arity=69
+order 1
+module fn fn.wasm sha256:5dd966186a8a6d574737f813674d67f75bca97d82a575e2dc5ac25c90e9c2c20 2833 kind=1 arity=69
 leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "eve.atom/u32"
 leaf fn 2 "make-fn-value"
@@ -14,7 +14,7 @@ leaf fn 6 "clo-635f133364649e57"
 leaf fn 7 "some"
 leaf fn 8 "clo-a4a8c98c772aa839"
 leaf fn 9 "\x02:fallback"
-leaf fn 10 "clo-c5d0db085af358c0"
+leaf fn 10 "clo-0d7f7601a86f2ffa"
 leaf fn 11 "filterv"
 leaf fn 12 "clo-b82aa6e4fc772c3c"
 leaf fn 13 "distinct"
@@ -29,20 +29,22 @@ leaf fn 21 "identical?"
 leaf fn 22 "eve.atom/zhcap_c_map"
 leaf fn 23 "vs.core/rt-lng-bits"
 leaf fn 24 "vs.core/prog-h-reduce-vmap"
-leaf fn 25 "vs.core/char-count"
-leaf fn 26 "vs.core/num-mul"
-leaf fn 27 "eve.atom/*request-id*"
-leaf fn 28 "eve.jlog/RID_BYTES"
-leaf fn 29 "eve.jlog/REC_MAX_BODY"
-leaf fn 30 "vs.core/num-dec"
-leaf fn 31 "vs.core/num-quot"
-leaf fn 32 "vs.core/num-max"
-leaf fn 33 "\x02:n"
-leaf fn 34 "get"
-leaf fn 35 "vs.core/num-gt"
-leaf fn 36 "\x02:cnt"
-leaf fn 37 "\x02:kept"
-leaf fn 38 "\x02:pins"
-leaf fn 39 "vs.core/rt-kvmap-own"
+leaf fn 25 "vs.core/rt-count-raw"
+leaf fn 26 "vs.core/char-count"
+leaf fn 27 "vs.core/num-mul"
+leaf fn 28 "eve.atom/*request-id*"
+leaf fn 29 "eve.jlog/RID_BYTES"
+leaf fn 30 "eve.jlog/REC_MAX_BODY"
+leaf fn 31 "vs.core/num-dec"
+leaf fn 32 "vs.core/num-quot"
+leaf fn 33 "vs.core/num-max"
+leaf fn 34 "\x02:n"
+leaf fn 35 "vs.core/rt-get-door"
+leaf fn 36 "vs.core/prog--get--2"
+leaf fn 37 "vs.core/num-gt"
+leaf fn 38 "\x02:cnt"
+leaf fn 39 "\x02:kept"
+leaf fn 40 "\x02:pins"
+leaf fn 41 "vs.core/rt-kvmap-own"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

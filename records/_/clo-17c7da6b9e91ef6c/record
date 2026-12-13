@@ -1,0 +1,12 @@
+vs-record 1
+name clo-17c7da6b9e91ef6c
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:f64dd32763c4b3ed81ab5d944fba859116a2e93facba81770247e64a64ac0e05 426
+module clo-17c7da6b9e91ef6c clo-17c7da6b9e91ef6c.wasm sha256:b5cc6d220cf751225cc4f4ac4a15eec501d159a29bcb38b74d302c9f4df1ffa8 718 kind=1 cid=clo-17c7da6b9e91ef6c capc=3 argc=0 arity=67
+leaf clo-17c7da6b9e91ef6c 0 "\x02:work"
+leaf clo-17c7da6b9e91ef6c 1 "vs.core/rt-get-door"
+leaf clo-17c7da6b9e91ef6c 2 "vs.core/prog--get--2"
+leaf clo-17c7da6b9e91ef6c 3 "clo-6f673fc00c2f1fc3"
+leaf clo-17c7da6b9e91ef6c 4 "eve.thread.task/run-work"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

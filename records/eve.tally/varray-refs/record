@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/varray-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:981404c898bcf5d88ff8c58a5c4312e4b2905ce11a25565196d2c8e37e846fdc 763
-module meta meta.wasm sha256:63024d985c6c6527acf85fdb27ab2be046e94a53af13c6c616c96817377fdeed 1070 kind=0
-module fn fn.wasm sha256:da51d8bd524b6de0463e7b2d3568fc639e004b286182086467350559640d10e4 16532 kind=1 arity=66
+module meta meta.wasm sha256:b732b9518797afed8c43257dec56bf943482d904a258da1893f5be597e8871eb 1080 kind=0
+module fn fn.wasm sha256:93971cb836da8331e26bcc46638b013ceef14ce0aae27768f6aa52ea87805f31 16633 kind=1 arity=66
 leaf meta 0 "eve.tally/varray-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "An eve value array (eve.deftype.array: [0x1F][pad 3][n][kind:u8 x n
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -46,18 +47,20 @@ leaf fn 20 "\x02:varray"
 leaf fn 21 "\x02:frozen"
 leaf fn 22 "\x02:atom"
 leaf fn 23 "\x02:deftype"
-leaf fn 24 "\x02:vval"
-leaf fn 25 "vs.core/num-inc"
-leaf fn 26 "vs.core/num-long"
-leaf fn 27 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 28 "lookup-value"
-leaf fn 29 "vs.core/num-ulong"
-leaf fn 30 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 31 "vs.core/num-lt"
-leaf fn 32 "conj!"
+leaf fn 24 "vs.core/rt-vec-lit"
+leaf fn 25 "\x02:vval"
+leaf fn 26 "vs.core/num-inc"
+leaf fn 27 "vs.core/num-long"
+leaf fn 28 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 29 "lookup-value"
+leaf fn 30 "vs.core/num-ulong"
+leaf fn 31 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 32 "vs.core/num-lt"
+leaf fn 33 "vs.core/rt-conj-door"
+leaf fn 34 "vs.core/prog--conj!--2"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/live?
 inline eve.tally/tag-kind
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

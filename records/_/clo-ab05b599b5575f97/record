@@ -2,7 +2,39 @@ vs-record 1
 name clo-ab05b599b5575f97
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:1c588a34f2234056490242d1f6afd7626da4b71c3b1c7f976f02bb71f7ac29a3 49
-module clo-ab05b599b5575f97 clo-ab05b599b5575f97.wasm sha256:70d38de701ea887d40f0669593ea3d067471b36838d717f8d42952ea65c0f9b1 485 kind=1 cid=clo-ab05b599b5575f97 capc=1 argc=1 arity=66
-leaf clo-ab05b599b5575f97 0 "eve.thread.pool/route-next!"
+module clo-ab05b599b5575f97 clo-ab05b599b5575f97.wasm sha256:a1771a62cb93bcf3c98a472e841479bed70e18bd3cdbd39b8934ab66348c18f4 1681 kind=1 cid=clo-ab05b599b5575f97 capc=1 argc=1 arity=66
+leaf clo-ab05b599b5575f97 0 "\x02:state"
+leaf clo-ab05b599b5575f97 1 "vs.core/rt-get-door"
+leaf clo-ab05b599b5575f97 2 "vs.core/prog--get--2"
+leaf clo-ab05b599b5575f97 3 "update"
+leaf clo-ab05b599b5575f97 4 "lookup-value"
+leaf clo-ab05b599b5575f97 5 "\x02:rr"
+leaf clo-ab05b599b5575f97 6 "vs.core/num-inc"
+leaf clo-ab05b599b5575f97 7 "swap!"
+leaf clo-ab05b599b5575f97 8 "\x02:members"
+leaf clo-ab05b599b5575f97 9 "empty?"
+leaf clo-ab05b599b5575f97 10 "eve.thread: pool "
+leaf clo-ab05b599b5575f97 11 "\x02:name"
+leaf clo-ab05b599b5575f97 12 " has no thread to run on"
+leaf clo-ab05b599b5575f97 13 "str"
+leaf clo-ab05b599b5575f97 14 "\x02:eve.thread/refused"
+leaf clo-ab05b599b5575f97 15 "\x02:no-threads"
+leaf clo-ab05b599b5575f97 16 "zipmap"
+leaf clo-ab05b599b5575f97 17 "ex-info"
+leaf clo-ab05b599b5575f97 18 "throw-error"
+leaf clo-ab05b599b5575f97 19 "vs.core/char-count"
+leaf clo-ab05b599b5575f97 20 "vs.core/num-mod"
+leaf clo-ab05b599b5575f97 21 "vs.core/rt-nth-door"
+leaf clo-ab05b599b5575f97 22 "vs.core/prog--nth--2"
+leaf clo-ab05b599b5575f97 23 "deref"
+leaf clo-ab05b599b5575f97 24 "\x02:told"
+leaf clo-ab05b599b5575f97 25 "contains?"
+leaf clo-ab05b599b5575f97 26 "vs.core/rt-kvmap-own"
+leaf clo-ab05b599b5575f97 27 "conj"
+leaf clo-ab05b599b5575f97 28 "vs.core/rt-setof-own"
+leaf clo-ab05b599b5575f97 29 "fnil"
+leaf clo-ab05b599b5575f97 30 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
+leaf clo-ab05b599b5575f97 31 "vs.core/rt-ptc-call1"
+leaf clo-ab05b599b5575f97 32 "eve.thread.cell/route!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

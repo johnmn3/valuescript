@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread/free-locals
 source vendor/eve/src/eve/thread.cljc
 span sha256:96698275b51175273cd364025247289a79ca1355e69a5ba0f97648f519fd08e7 712
-module meta meta.wasm sha256:02aec893f17c32952b7d7da827a9fd9f399ccaa944e7951623a08404a47c1695 1371 kind=0
+module meta meta.wasm sha256:d6a2c6de563433eae3abd65cdd36daab7e3515c620ff226e1b3823ac3375c1ce 1381 kind=0
 module fn fn.wasm sha256:1cf46819d6eb8fd29218a6417da262cb3a4a5012b690b116adca01a01987b754 836 kind=1 arity=66
 leaf meta 0 "eve.thread/free-locals"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "The locals of a macro's env the body names (cljs-thread's leaf-symb
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01env"
 leaf meta 12 "\x01body"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "symbol?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "coll?"
@@ -36,4 +37,4 @@ leaf fn 10 "keys"
 leaf fn 11 "vec"
 inline eve.thread/body-symbols
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

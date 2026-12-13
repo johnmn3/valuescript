@@ -2,9 +2,8 @@ vs-record 1
 name java.util.List/of
 source src/java/util/List.vs
 span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
-order 1000000
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:58cef65dab938c8e4a2fd06cd8668d4e549e7b81e704cf6b655ee933a29a1e49 2818 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:9a33c41f04d011c5ebd980bf2ed7b10e4d318e005a2b716c53bbc35966f219a8 2814 kind=1 arity=65
 leaf fn.1 0 "map?"
 leaf fn.1 1 "vector?"
 leaf fn.1 2 "seq?"
@@ -23,5 +22,6 @@ leaf fn.1 14 "vs.core/rt-kvmap-own"
 leaf fn.1 15 "throw-error"
 leaf fn.1 16 "next"
 leaf fn.1 17 "vec"
+leaf fn.1 18 "vs.core/rt-vec-lit"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,15 @@
+=
+get
+not
+vs.base.region/ENOENT
+vs.base.region/OP_MAP
+vs.base.region/check!
+vs.base.region/errno
+vs.base.region/failed?
+vs.base.region/request!
+vs.base.region/reserve!
+vs.base.region/round-up
+vs.core/rt-kvmap-own
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

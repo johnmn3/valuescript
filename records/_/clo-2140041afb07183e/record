@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2140041afb07183e
+source vendor/eve/src/eve/mem.cljc
+span sha256:1bc9d17a54ecf1d565cd7a037085d33b11160efac65d130e7135fbb4ace6eb99 642
+module clo-2140041afb07183e clo-2140041afb07183e.wasm sha256:f19007af20bebda8d7b203026d2149a598e81a6c5d73d21d136bb1e02e185477 630 kind=1 cid=clo-2140041afb07183e capc=2 argc=1 arity=67
+leaf clo-2140041afb07183e 0 "-fill-i32!"
+leaf clo-2140041afb07183e 1 "vs.core/rt-get-door"
+leaf clo-2140041afb07183e 2 "vs.core/prog--get--2"
+leaf clo-2140041afb07183e 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

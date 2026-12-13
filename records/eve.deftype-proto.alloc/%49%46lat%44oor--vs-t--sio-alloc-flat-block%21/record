@@ -7,7 +7,7 @@ module value value.wasm sha256:ed0984030fdc7732b41f655a37f48d3870148a37e5db469eb
 module meta meta.wasm sha256:7e646021be09ca9b171dee4e0820d0b139b137fedaf74072412dd428f2b96d95 527 kind=0
 module meta.1 meta.1.wasm sha256:7e5e381d6eff225d15db39f0328b2be122f146bb1296f70cb4b52aaa3618ced5 624 kind=0
 module meta.2 meta.2.wasm sha256:2b96956a3c8cd854e273479ca57e6f775e77ff5866ec1b71efb729ed32d53245 598 kind=0
-module meta.3 meta.3.wasm sha256:d6547d9239c02c1fd1a9e010eb92cef9cdf25db26918595abffdb9a532000c20 789 kind=0
+module meta.3 meta.3.wasm sha256:3828e0a33ca4336504b2bb15c6e1b8833548b20c854443c8de57303dd94be1bc 803 kind=0
 leaf value 0 "eve.deftype-proto.alloc/IFlatDoor--vs-t--sio-alloc-flat-block!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -34,8 +34,9 @@ leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
-leaf meta.3 11 "list"
-leaf meta.3 12 "merge"
-leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf meta.3 11 "vs.core/rt-vec-lit"
+leaf meta.3 12 "list"
+leaf meta.3 13 "merge"
+leaf meta.3 14 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

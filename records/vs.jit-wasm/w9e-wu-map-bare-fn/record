@@ -2,17 +2,18 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map-bare-fn
 source src/vs/jit_wasm.vs
 span sha256:7432179881aad140045f2ffe6cd74cf217bccdefa20c8dfa23fc4e101e095827 479
-module fn fn.wasm sha256:f58defa4b805534133e233d8f6a4883f5bc72f6b0611640d0246f2ccf8616c42 1617 kind=1
+module fn fn.wasm sha256:34f2a8dc243f2059e53dc1c655b00b2c902ea027c2f044b99412b554281745a9 1625 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
 leaf fn 3 "vs.jit-wasm/-u5-symref-name-slab"
 leaf fn 4 ""
-leaf fn 5 "slot"
-leaf fn 6 "vs.jit-wasm/ir-get"
-leaf fn 7 "less-than"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "slot"
+leaf fn 7 "vs.jit-wasm/ir-get"
+leaf fn 8 "less-than"
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9e-wu-map-obj
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

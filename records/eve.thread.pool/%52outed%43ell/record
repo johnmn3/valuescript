@@ -4,7 +4,7 @@ source vendor/eve/src/eve/thread/pool.cljc
 span sha256:542f919d4bb907e25f603c24d5ba5ae1100d552782463b1bad5965d2a8fba63a 25
 module value value.wasm sha256:3a79e8808e6ad3e717a58f461dce75609e6ba0fd77ad5a2d935367ba9a714c32 496 kind=2
 module meta meta.wasm sha256:aa29f0d26bb406dc93de28d677072ff6e8fb21b50c260f20a17b29faabeb5885 491 kind=0
-module meta.1 meta.1.wasm sha256:b49eb91c396a2a9feaf56452543d68f7861b9cfcd03c357bbb3ceff4dacc984e 750 kind=0
+module meta.1 meta.1.wasm sha256:4e13cf059dcf2c1a036b08cac4d9c1abcccefbc9d3a7a715f212105a52c7efda 767 kind=0
 leaf value 0 "eve.thread.pool/RoutedCell"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -21,9 +21,10 @@ leaf meta.1 6 "\x01RoutedCell--vs-mat"
 leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01s__vsrec"
-leaf meta.1 10 "list"
-leaf meta.1 11 "merge"
-leaf meta.1 12 "vs.core/prog-h-def-meta!"
+leaf meta.1 10 "vs.core/rt-vec-lit"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
 inline eve.thread.pool/RoutedCell--vs-new
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,13 @@
+assoc
+concat
+conj
+contains?
+first
+get
+java.util.AbstractMap/-bsearch
+nth
+second
+subvec
+true?
+vec
+vs.macros/defn-core

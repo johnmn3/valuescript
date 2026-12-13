@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.data/__form123
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:23ce26a0842851af1d83531b70fcc791eaa4dbd7c72b1b5644a77645cc86af7c 212
+module meta meta.wasm sha256:3de3eaeb19ebb85ea96620c9b53eff2a0a40e356d8aad567f622611e1129e2d1 498 kind=0
+leaf meta 0 "eve.deftype-proto.data/register-shared!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

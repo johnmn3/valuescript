@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/ed25519-mul-add
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:478f4e637a2e0e09c3b57cca97b792b1b2d318c187d59fa8e7e42ed30dc9f01a 340
-module meta meta.wasm sha256:7e3fffc57392145d8704f4f0ffea8b0503f605d6b62719bab05d8ded2e319468 904 kind=0
-module fn fn.wasm sha256:e01d64d55989c5c96ff713e07ceecbeddef81f7cb3375956fbfd914db0bae7ad 1521 kind=1 arity=68
+module meta meta.wasm sha256:4f1642db01765d5d47d7651efb8bd4dd499b9d16d7d80fd3be4569f58d4ad57f 906 kind=0
+module fn fn.wasm sha256:fdcf40db0914b174e5c05315317086cbbb8329a2c1c436f751e81bb04591a1e4 1606 kind=1 arity=68
 leaf meta 0 "eve.crypto/ed25519-mul-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,28 +19,31 @@ leaf meta 11 "\x01a"
 leaf meta 12 "\x01p"
 leaf meta 13 "\x01b"
 leaf meta 14 "\x01q"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "ed25519-mul-add"
 leaf fn 1 "eve.crypto/b1"
 leaf fn 2 "clo-a73aadc60c44b627"
-leaf fn 3 "every?"
-leaf fn 4 "vs.core/rt-crypto-ed25519-mul-add"
-leaf fn 5 "some?"
-leaf fn 6 "vs.core/char-count"
-leaf fn 7 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn 11 "\x02:type"
-leaf fn 12 "\x02:eve/no-bin"
-leaf fn 13 "zipmap"
-leaf fn 14 "ex-info"
-leaf fn 15 "throw-error"
-leaf fn 16 "\x02:view-bytes"
-leaf fn 17 "get"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "every?"
+leaf fn 5 "vs.core/rt-crypto-ed25519-mul-add"
+leaf fn 6 "some?"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 12 "\x02:type"
+leaf fn 13 "\x02:eve/no-bin"
+leaf fn 14 "zipmap"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "\x02:view-bytes"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
 inline eve.crypto/out
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

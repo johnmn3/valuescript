@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.charset.Charset/__form10
+source src/java/nio/charset/Charset.vs
+span sha256:401337f326514d587e636f4b25f4da4eff52bcb759a4bd38baaaf1eb2a7fc62c 94
+module meta meta.wasm sha256:1e6309aa3c38ca510b0b205d267c2cdbf592b15a7fb7679c7ec92cb572d2db65 496 kind=0
+leaf meta 0 "java.nio.charset.Charset/-code-points"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/i32s->bytes-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:5d93fcfd1735d09ca85e1727844420551a2b54ea7c0cf5200fd41adf9e561ed0 235
-module meta meta.wasm sha256:ae846371095fb91c5429f775816f0c64499628816a2cdd8a44c1c65e53b02c9e 730 kind=0
+module meta meta.wasm sha256:985a8786ba925d7fa0e61e4542922683b624dc10ed1a14d5968699753de850a8 747 kind=0
 module fn fn.wasm sha256:4c3cb01c3d3e8e451f58829d9b2f1ba264acfe8e21ab63e4a3a756540b0c6dc8 2046 kind=1 arity=65
 leaf meta 0 "eve.encoding/i32s->bytes-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,9 +14,10 @@ leaf meta 6 "\x01i32s->bytes-le"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ia"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "byte-array"
@@ -31,4 +32,4 @@ leaf fn 10 "vs.core/num-ubyte"
 leaf fn 11 "aset"
 leaf fn 12 "vs.core/num-inc"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

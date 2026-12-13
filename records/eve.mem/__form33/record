@@ -1,0 +1,10 @@
+vs-record 1
+name eve.mem/__form33
+source vendor/eve/src/eve/mem.cljc
+span sha256:62cf4fa0dd2ae8b86f19f07390504474d93ebbac6f834d3834ac0748dbfbda8f 77
+module meta meta.wasm sha256:2c0e9eb3fafdc1fafb2b996a74f4c44a08237de3b447629024376fef0f2054c4 479 kind=0
+leaf meta 0 "eve.mem/write-bytes!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

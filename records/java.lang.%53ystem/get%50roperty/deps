@@ -1,0 +1,4 @@
+java.lang.System/key!
+java.lang.System/property
+nil?
+vs.macros/defn-core

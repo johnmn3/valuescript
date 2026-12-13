@@ -1,0 +1,11 @@
+=
+count
+deref
+java.io.BufferedReader/-read-chars
+java.io.BufferedReader/-read1
+java.io.BufferedReader/ensure-open
+java.io.Reader/-check-range
+java.io.Reader/-fill-array!
+java.io.Reader/-st
+nil?
+vs.macros/defn-core

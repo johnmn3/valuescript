@@ -1,0 +1,21 @@
+vs-record 1
+name clo-e1f53dc6dc7d0bf3
+source vendor/eve/src/eve/jlog.cljc
+span sha256:24ca1caf98b77829697c092a889b3af4c53b31d848b15116b21f19fec83745e7 1120
+module clo-e1f53dc6dc7d0bf3 clo-e1f53dc6dc7d0bf3.wasm sha256:a121737416c42f0d02028dd349a2431a63ca7a684344686575604bfbec249da0 2886 kind=1 cid=clo-e1f53dc6dc7d0bf3 capc=3 argc=1 arity=68
+leaf clo-e1f53dc6dc7d0bf3 0 "vs.core/rt-nth-door"
+leaf clo-e1f53dc6dc7d0bf3 1 "vs.core/prog--nth--2"
+leaf clo-e1f53dc6dc7d0bf3 2 "\x02:part"
+leaf clo-e1f53dc6dc7d0bf3 3 "vs.core/rt-get-door"
+leaf clo-e1f53dc6dc7d0bf3 4 "vs.core/prog--get--2"
+leaf clo-e1f53dc6dc7d0bf3 5 "vs.core/num-bnot"
+leaf clo-e1f53dc6dc7d0bf3 6 "vs.core/rt-lng-bits"
+leaf clo-e1f53dc6dc7d0bf3 7 "=="
+leaf clo-e1f53dc6dc7d0bf3 8 "\x02:kind"
+leaf clo-e1f53dc6dc7d0bf3 9 "eve.jlog/K_ANCHOR"
+leaf clo-e1f53dc6dc7d0bf3 10 "lookup-value"
+leaf clo-e1f53dc6dc7d0bf3 11 "\x02:writer"
+leaf clo-e1f53dc6dc7d0bf3 12 "\x02:label"
+leaf clo-e1f53dc6dc7d0bf3 13 "vs.core/num-le"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

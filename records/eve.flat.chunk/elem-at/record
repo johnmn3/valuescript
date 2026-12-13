@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/elem-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9d310ec71cefc6ba05c9fc881c39bb097acb4c002d59235ee41274759dd37507 455
-module meta meta.wasm sha256:bbcba4dee224e752c4f03a4a8b54779a00d16f1f0e67ec13d957e49c0752256e 1087 kind=0
-module fn fn.wasm sha256:bc23b8c3e9bca4d69515289e843c2257ae3c3a113043e014d92943a688348655 15315 kind=1 arity=67
+module meta meta.wasm sha256:a23740c94563560dcbe4dc9d40dc676ce686f8e3b7c273595360b18c7e921b70 1101 kind=0
+module fn fn.wasm sha256:06124aa1c7f203bad7a1895f352098766e854119cd94adae2c88fa70bb009ed4 15315 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/elem-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,10 +23,11 @@ leaf meta 15 "with-meta"
 leaf meta 16 "\x01off"
 leaf meta 17 "\x01long"
 leaf meta 18 "\x01i"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-vec-lit"
+leaf meta 20 "\x02:private"
+leaf meta 21 "list"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -43,20 +44,21 @@ leaf fn 12 "nth"
 leaf fn 13 "\x02:wide?"
 leaf fn 14 "eve.flat.chunk/parse-column"
 leaf fn 15 "eve.flat.chunk/col-at"
-leaf fn 16 "eve.flat.chunk/read-value"
-leaf fn 17 "lookup-value"
-leaf fn 18 "vs.core/num-mul"
-leaf fn 19 "vs.core/num-long"
-leaf fn 20 "flat chunk: not a sequential node"
-leaf fn 21 "\x02:tag"
-leaf fn 22 "\x02:offset"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "ex-info"
-leaf fn 25 "throw-error"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "eve.flat.chunk/read-value"
+leaf fn 18 "lookup-value"
+leaf fn 19 "vs.core/num-mul"
+leaf fn 20 "vs.core/num-long"
+leaf fn 21 "flat chunk: not a sequential node"
+leaf fn 22 "\x02:tag"
+leaf fn 23 "\x02:offset"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "ex-info"
+leaf fn 26 "throw-error"
 inline eve.flat.chunk/col-parts
 inline eve.flat.chunk/off-at
 inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

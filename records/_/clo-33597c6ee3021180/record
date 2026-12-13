@@ -1,0 +1,12 @@
+vs-record 1
+name clo-33597c6ee3021180
+source vendor/eve/src/eve/atom.cljc
+span sha256:209fad762246ea996616213e5a3a8e7f348461853855cde3a62e35205e1f6025 1151
+module clo-33597c6ee3021180 clo-33597c6ee3021180.wasm sha256:2a457df8d6c6ae68ce2d539e7277e33c4355cb6fad4fc1993ddd8da25b6ed3d5 632 kind=1 cid=clo-33597c6ee3021180 capc=2 argc=0 arity=66
+leaf clo-33597c6ee3021180 0 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf clo-33597c6ee3021180 1 "lookup-value"
+leaf clo-33597c6ee3021180 2 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-33597c6ee3021180 3 "vs.core/rt-ptc-call2"
+leaf clo-33597c6ee3021180 4 "eve.atom/pin-epoch!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

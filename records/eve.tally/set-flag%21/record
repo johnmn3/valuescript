@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/set-flag!
 source vendor/eve/src/eve/tally.cljc
 span sha256:08521ad520a7a6d233c86363a99d461c003ce24c38de6ae16e6e7aa0ec46cbb5 343
-module meta meta.wasm sha256:f4ce63908e68b0a83d2899ff748a80926b95620e9b060c595c45bf900b4d980d 983 kind=0
-module fn fn.wasm sha256:370a5b799ecc0ec4f41168e7d54ffbea6a4bd768df48b0534d7d22c3f0c10636 3549 kind=1 arity=66
+module meta meta.wasm sha256:20bc98e49f799c88382d035060b11213b5b6eade6dc9eb26a29df9a6c776206c 993 kind=0
+module fn fn.wasm sha256:91a1f2ca55371510a8f68c75e0f2e4dcaf29e1ee542f1afd5fa6fc6da41a7ce9 4343 kind=1 arity=66
 leaf meta 0 "eve.tally/set-flag!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,24 +17,26 @@ leaf meta 9 "f set on the row's flags (the word's other bits, the coalescer's lo
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01row"
 leaf meta 12 "\x01f"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "nth"
-leaf fn 1 "number?"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "mmap/load-i32"
-leaf fn 5 "mmap/i32"
-leaf fn 6 "eve.mem/-load-i32"
-leaf fn 7 "vs.core/num-uint"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "mmap/cas-i32!"
-leaf fn 10 "eve.mem/-cas-i32!"
-leaf fn 11 "=="
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "mmap/load-i32"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "eve.mem/-load-i32"
+leaf fn 9 "vs.core/num-uint"
+leaf fn 10 "mmap/cas-i32!"
+leaf fn 11 "eve.mem/-cas-i32!"
+leaf fn 12 "=="
 inline eve.tally/fcas
 inline eve.tally/flags
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

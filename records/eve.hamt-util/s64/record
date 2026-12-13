@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/s64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:46ac10e91ab281fd1c4b9ef058c6ea753a8fb449fb4cae8545225b4edbbaac75 48
-module meta meta.wasm sha256:002d2bdcfdd851acdf736a030048b375a92042fc3d593c7f154e56992e5b6e7f 770 kind=0
+module meta meta.wasm sha256:9462c2c3a2a0af5845ffe4000e1d5be4fae8ba3651144f52363422546c06ebcc 788 kind=0
 module fn fn.wasm sha256:5e2e9d47bfc15aa345c053c5ce3ce91162999987b49839bb560c7fc850e134b7 13768 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/s64"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,11 +14,12 @@ leaf meta 6 "\x01s64"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01off"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.hamt-util/xxh3-secret"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -32,4 +33,4 @@ leaf fn 9 "identity"
 leaf fn 10 "vs.core/num-long"
 inline eve.hamt-util/read-u64le
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.PersistentHashMap/__form2
+source src/clojure/lang/PersistentHashMap.vs
+span sha256:70a54a0c7ee26dfd69e1a4af005dc474da06593b4f79d0bce99436765e5eed75 117
+module meta meta.wasm sha256:bce94b35993af0a75caa1c94b80b7079c54f92bfc5720d10932bf884d5637924 496 kind=0
+leaf meta 0 "clojure.lang.PersistentHashMap/create"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

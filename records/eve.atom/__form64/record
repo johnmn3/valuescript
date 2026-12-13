@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form64
+source vendor/eve/src/eve/atom.cljc
+span sha256:6060fb48a652e75b596ca8cbc7fb926175986e0f78598015cad963981d2bfa30 396
+module meta meta.wasm sha256:3d4f337da7e3dc77610e3452d51600ca4c71b0d8b5c7dd83ced440e9ffd4f473 480 kind=0
+leaf meta 0 "eve.atom/domain-live?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

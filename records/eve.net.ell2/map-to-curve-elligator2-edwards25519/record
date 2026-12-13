@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/map-to-curve-elligator2-edwards25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:b420c92dc78b2e3a4633d2a016c6046e1bac22a5a58347a85dba0a4a453b6743 459
-module meta meta.wasm sha256:34627d009930162b21f2c84b1e5cb0f84cbb06c3bd4dbc67e71c019d311b455a 893 kind=0
-module fn fn.wasm sha256:3c723aa04e8fc4a76fe581d7af666c590e72c66079bd3927ce1e4d95f8fc7304 2518 kind=1 arity=66
+module meta meta.wasm sha256:7fc0d6a28c5ce1db71610d961eaeb22e4c7b7d603a44725a90368b54cb29d647 902 kind=0
+module fn fn.wasm sha256:4b7de6462b919601b02f3f77405b7d2d24801612da7107a94fb4b2f7674b4ca4 1399 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/map-to-curve-elligator2-edwards25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,37 +17,28 @@ leaf meta 9 "Appendix G.2.2: (xn xd yn yd) on edwards25519"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01modpow"
 leaf meta 12 "\x01u"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.net.ed25519/fmul"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "lookup-value"
-leaf fn 3 "mapv"
-leaf fn 4 "eve.net.ed25519/gf1"
-leaf fn 5 "eve.net.ell2/NEG-J"
-leaf fn 6 "eve.net.ell2/J"
-leaf fn 7 "eve.net.ell2/P58-BE"
-leaf fn 8 "eve.net.ed25519/pack25519"
-leaf fn 9 "rseq"
-leaf fn 10 "vec"
-leaf fn 11 "eve.net.ell2/P-BE"
-leaf fn 12 "eve.net.ed25519/unpack25519"
-leaf fn 13 "eve.net.ed25519/SQRTM1"
-leaf fn 14 "vs.core/num-equals"
-leaf fn 15 "eve.net.ell2/C2"
-leaf fn 16 "nth"
-leaf fn 17 "vs.core/num-mod"
-leaf fn 18 "eve.net.ed25519/gf0"
-leaf fn 19 "vs.core/num-sub"
-leaf fn 20 "vs.core/num-not-equals"
-leaf fn 21 "eve.net.ell2/C1-ED"
-leaf fn 22 "identity"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ell2/map-to-curve-elligator2-curve25519"
+leaf fn 1 "nth"
+leaf fn 2 "eve.net.ed25519/fmul"
+leaf fn 3 "eve.net.ell2/C1-ED"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "mapv"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "eve.net.ed25519/gf0"
+leaf fn 9 "eve.net.ed25519/pack25519"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "identity"
+leaf fn 12 "eve.net.ed25519/gf1"
+leaf fn 13 "vs.core/rt-vec-lit"
 inline eve.net.ed25519/fadd
 inline eve.net.ed25519/fsub
 inline eve.net.ell2/cmov
 inline eve.net.ell2/fe=
-inline eve.net.ell2/map-to-curve-elligator2-curve25519
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

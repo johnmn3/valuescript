@@ -1,0 +1,14 @@
+-
+<
+count
+deref
+get
+into
+java.io.BufferedReader/ensure-open
+java.io.BufferedReader/in-ready?
+java.io.BufferedReader/read1
+java.io.BufferedReader/spill!
+java.io.Reader/-st
+nil?
+vs.macros/and-core
+vs.macros/defn-core

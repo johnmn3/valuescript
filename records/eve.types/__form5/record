@@ -1,0 +1,10 @@
+vs-record 1
+name eve.types/__form5
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:ae1938b5a2d74ea01036f34a557a944c1941f98fab01a0627b4723b090ff7736 477
+module meta meta.wasm sha256:a04db15045628946b1d2cac99b930cd782b614e93635419492e0f3fddca54a16 479 kind=0
+leaf meta 0 "eve.types/bind-names"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

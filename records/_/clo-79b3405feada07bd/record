@@ -2,16 +2,17 @@ vs-record 1
 name clo-79b3405feada07bd
 source vendor/eve/src/eve/thread.cljc
 span sha256:116ea30f4c20f7d85ca59286a03a3cc0ac04ab847bc06cfc9aac0ec09f925c51 712
-module clo-79b3405feada07bd clo-79b3405feada07bd.wasm sha256:2b435649b40aea76aa6c8a78ebecc89def4e8944125006c0044d96e675566c57 1221 kind=1 cid=clo-79b3405feada07bd capc=2 argc=1 arity=67
+module clo-79b3405feada07bd clo-79b3405feada07bd.wasm sha256:088af9441994a83f82638443c1b0d9bddb959ac15fa7ddc39d09413ccf014458 1313 kind=1 cid=clo-79b3405feada07bd capc=2 argc=1 arity=67
 leaf clo-79b3405feada07bd 0 "symbol?"
 leaf clo-79b3405feada07bd 1 "resolve"
 leaf clo-79b3405feada07bd 2 "var?"
 leaf clo-79b3405feada07bd 3 "meta"
 leaf clo-79b3405feada07bd 4 "\x02:ns"
-leaf clo-79b3405feada07bd 5 "get"
-leaf clo-79b3405feada07bd 6 "ns-name"
-leaf clo-79b3405feada07bd 7 "str"
-leaf clo-79b3405feada07bd 8 "\x02:name"
-leaf clo-79b3405feada07bd 9 "symbol"
+leaf clo-79b3405feada07bd 5 "vs.core/rt-get-door"
+leaf clo-79b3405feada07bd 6 "vs.core/prog--get--2"
+leaf clo-79b3405feada07bd 7 "ns-name"
+leaf clo-79b3405feada07bd 8 "str"
+leaf clo-79b3405feada07bd 9 "\x02:name"
+leaf clo-79b3405feada07bd 10 "symbol"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/ptr-word
 source vendor/eve/src/eve/digest.cljc
 span sha256:7be418c06085c5104db0cea21c306119f3e9245ce3ae9ff94d9b3c55dd12d20a 87
-module meta meta.wasm sha256:be4f997de1046bd433c5c70800c445997a095167ded32e1948e5f0615d5de0c5 774 kind=0
-module fn fn.wasm sha256:d6f4cc620570f1eb60aec035095e4f1744e1941be2d87a60d5c9ca9e0dced167 1080 kind=1 arity=65
+module meta meta.wasm sha256:94e8ac3379601f455a22b0f6455c71026ef1ccb061d2c1adec3b13c9907576e6 792 kind=0
+module fn fn.wasm sha256:bd0684f1e8d7231b42dde6afa7bb75d5c2c2cea3eccadc028a0f79ded9974fa8 1523 kind=1 arity=65
 leaf meta 0 "eve.digest/ptr-word"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,18 +14,21 @@ leaf meta 6 "\x01ptr-word"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01row"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-leaf fn 0 "nth"
-leaf fn 1 "number?"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "mmap/load-i32"
-leaf fn 5 "mmap/i32"
-leaf fn 6 "eve.mem/-load-i32"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "mmap/load-i32"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "eve.mem/-load-i32"
 inline eve.slab-io/region-load-i32
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

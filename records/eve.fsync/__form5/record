@@ -1,0 +1,10 @@
+vs-record 1
+name eve.fsync/__form5
+source vendor/eve/src/eve/fsync.cljc
+span sha256:9a3bdfbc3e2a57221759715198ac9dee08ad8518c92855c9b88ae5f0b17f6d54 547
+module meta meta.wasm sha256:da0e1925bd88294dd328a6312278e25988cd32395eb71092e6335423d9dfb0cb 478 kind=0
+leaf meta 0 "eve.fsync/register!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

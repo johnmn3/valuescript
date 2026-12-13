@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/set-equiv?
 source vendor/eve/src/eve/set.cljc
 span sha256:1d1a98906a5eeb5b67b73a1bcec934b028d52a9f640c230c8a49935fe5c4a2fc 507
-module meta meta.wasm sha256:cd38948308272935481628676b5ee4926509e32f31709a049b34eb58f954168f 975 kind=0
+module meta meta.wasm sha256:dd19f693aa76f3d96e0ca30398d27f2571e731be0028b57e2e3bff18a25c664d 977 kind=0
 module fn fn.wasm sha256:7c80f8023770cbb3456445ffaf1c3f2cad8f5a043fc64ca9e750d508acc63be2 1293 kind=1 arity=68
 leaf meta 0 "eve.set/set-equiv?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,11 +19,12 @@ leaf meta 11 "\x01sio"
 leaf meta 12 "\x01root-off"
 leaf meta 13 "\x01cnt"
 leaf meta 14 "\x01other"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.set/eve-set?"
 leaf fn 1 "eve.core/ICounted--vs-t--count"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -36,4 +37,4 @@ leaf fn 8 "every?"
 inline eve.core/count
 inline eve.core/seq
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

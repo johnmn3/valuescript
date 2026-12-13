@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/watched?
 source vendor/eve/src/eve/atom.cljc
 span sha256:0c3f0cfe248129072aac935e7a17abe0a350f489a95b549088a86a5e6e6901f5 282
-module meta meta.wasm sha256:bfc8c9ec590f9bc109cdcf4dd7052ea8b2b51a8f7721628ea65e6224db1e2045 980 kind=0
-module fn fn.wasm sha256:4fc7494bfeb34d9c95cbed0842fafb759426b442c9907c272f76f392745c7039 806 kind=1 arity=66
+module meta meta.wasm sha256:4f87b6dd782e53ccf50cf0ff97e2b717f1a98136bdfdc66813bc212d2b8348f9 990 kind=0
+module fn fn.wasm sha256:5284375a2ad86ffcc019cade06d3bccc9f00f25cd406701290fc5a5ade096c32 906 kind=1 arity=66
 leaf meta 0 "eve.atom/watched?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,18 +17,20 @@ leaf meta 9 "True when a successful swap of this atom must compute delivered old
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ds"
 leaf meta 12 "\x01atom-slot-idx"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:watches"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "seq"
-leaf fn 4 "boolean"
-leaf fn 5 "eve.atom/watch-notify-listeners"
-leaf fn 6 "lookup-value"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq"
+leaf fn 5 "boolean"
+leaf fn 6 "eve.atom/watch-notify-listeners"
+leaf fn 7 "lookup-value"
 inline eve.atom/watches-for
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

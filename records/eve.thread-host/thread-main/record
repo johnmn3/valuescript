@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread-host/thread-main
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
-module meta meta.wasm sha256:ad9df5676cda4bee2a3702834f70cc2d75ae0983f850052e28e8b61305fb7865 873 kind=0
+module meta meta.wasm sha256:de2edeb0b428e5f4db325763a30ac23bad69d55e88c6dbe6724c8c50aa1edf6a 875 kind=0
 module fn fn.wasm sha256:4702aeecee1547f58ac71bd6f1614055e35698a0393ecbed89183f4049e52c6d 743 kind=1 arity=69
 leaf meta 0 "eve.thread-host/thread-main"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,12 +18,13 @@ leaf meta 10 "\x01boot"
 leaf meta 11 "\x01starter"
 leaf meta 12 "\x01addr"
 leaf meta 13 "\x01frame"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-c8c3279e5d8b1233"
 leaf fn 1 "with-bindings*"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

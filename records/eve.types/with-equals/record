@@ -2,8 +2,8 @@ vs-record 1
 name eve.types/with-equals
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:c237f65d2d45fb109a91857960371f24384979e2c2f26604c0d3924d4b7b94e0 945
-module meta meta.wasm sha256:ea8f3a64a7ce541cc9dfdf0fa4ae364cbdbc64a56c91ab73184497145b2e5273 1359 kind=0
-module fn fn.wasm sha256:c8e905f0d81d226cb5c41e3c523ba711236158604508d36ac1f25db64eafc16b 860 kind=1 arity=66
+module meta meta.wasm sha256:5d6dab827f3ca633f1738c618403733d2e5e25e781730e870a9df40c33458993 1369 kind=0
+module fn fn.wasm sha256:ca8067021308673d8ef95b20265ce70764ba32c92c91daaf5170cf9706b5392d 860 kind=1 arity=66
 leaf meta 0 "eve.types/with-equals"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,19 +17,20 @@ leaf meta 9 "vs-impls with the type's own Object equals (from parsed, the impls 
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01vs-impls"
 leaf meta 12 "\x01parsed"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-d24842535f8784e6"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e613b5e36936bf2f"
 leaf fn 1 "\x02:methods"
-leaf fn 2 "clo-a1ad3008ba42c736"
+leaf fn 2 "clo-5d38d3ffc928421c"
 leaf fn 3 "filter"
 leaf fn 4 "mapcat"
 leaf fn 5 "identity"
 leaf fn 6 "empty?"
-leaf fn 7 "clo-5096849ec9fe55bf"
+leaf fn 7 "clo-06f30bfcc9bc2217"
 leaf fn 8 "mapv"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

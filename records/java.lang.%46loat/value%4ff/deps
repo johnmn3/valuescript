@@ -1,0 +1,5 @@
+java.lang.Float/float-cast!
+java.lang.Float/parseFloat
+java.lang.Float/round-float
+number?
+vs.macros/defn-core

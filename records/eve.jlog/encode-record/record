@@ -2,9 +2,9 @@ vs-record 1
 name eve.jlog/encode-record
 source vendor/eve/src/eve/jlog.cljc
 span sha256:a9be2ec1f6f3c2765c51b48e7b7a7eb1351d9aca69f539055cf5737837174928 882
-module meta meta.wasm sha256:ca956440cd593db211ef4b0d013b650e48871cd1dd78d76fdf48c1916609715c 1173 kind=0
+module meta meta.wasm sha256:39794482e015851e2a7f6b511e751fd4199c067b38a22b144f5dd02d72bf4589 1165 kind=0
 module fn fn.wasm sha256:9cc6a7faf05546745ed6285d1426863a7fdab707aaaca90d9e6479e94fefadea 690 kind=1 arity=70
-module fn.1 fn.1.wasm sha256:3661acc52e9b2535a287a41b5dada876d181eae9afb036ff4670a181bce175ba 13169 kind=1 arity=71
+module fn.1 fn.1.wasm sha256:dc2868ac8cd78b071f2be8c5531cc29eb2e1a51ba86e6e274ece102601359b28 13163 kind=1 arity=71
 leaf meta 0 "eve.jlog/encode-record"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,14 +22,15 @@ leaf meta 13 "\x01label"
 leaf meta 14 "\x01nonce"
 leaf meta 15 "\x01writer"
 leaf meta 16 "\x01body"
-leaf meta 17 "\x02:tag"
-leaf meta 18 "\x01bytes"
-leaf meta 19 "zipmap"
-leaf meta 20 "with-meta"
-leaf meta 21 "\x01part"
-leaf meta 22 "list"
-leaf meta 23 "merge"
-leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x02:tag"
+leaf meta 19 "\x01bytes"
+leaf meta 20 "zipmap"
+leaf meta 21 "with-meta"
+leaf meta 22 "\x01part"
+leaf meta 23 "list"
+leaf meta 24 "merge"
+leaf meta 25 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/encode-record"
 leaf fn.1 0 "alength"
 leaf fn.1 1 "eve.jlog/REC_MAX_BODY"
@@ -69,4 +70,4 @@ inline eve.crc32/crc32
 inline eve.encoding/arraycopy
 inline eve.jlog/put-u32!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

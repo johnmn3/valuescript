@@ -1,0 +1,10 @@
+vs-record 1
+name eve.read-region/__form4
+source vendor/eve/src/eve/read_region.cljc
+span sha256:cd8d349a4d963154b7c0ba982f4b25b2e3736fbdd75135407b364dfb587ead62 231
+module meta meta.wasm sha256:b772075939324d608af11e6a64675f695b3ad0feaccf1f96c12b2ffd07d2f663 483 kind=0
+leaf meta 0 "eve.read-region/on-exit!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

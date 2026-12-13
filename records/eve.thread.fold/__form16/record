@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.fold/__form16
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:6df298c87895c0b75016409ba6eca44966b638d3f891e595bad4dd17974782e0 46
+module meta meta.wasm sha256:9aca02b5d524e9636b33ce65f71e470a5d8063ccc437efda953e9eb2641e8b5f 484 kind=0
+leaf meta 0 "eve.thread.fold/ceil-quot"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

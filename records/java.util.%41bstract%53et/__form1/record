@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.AbstractSet/__form1
+source src/java/util/AbstractSet.vs
+span sha256:6b0cc1218802658427311bf4edebdf3c6283b58e3a88b6840bbab8c6ed933731 43
+module meta meta.wasm sha256:d826074a5a2da620d26a33bda70e7b361bf6a1ac7215b61f985e252ed7a66112 484 kind=0
+leaf meta 0 "java.util.AbstractSet/-st"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

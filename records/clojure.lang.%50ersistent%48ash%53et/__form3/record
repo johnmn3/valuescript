@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.PersistentHashSet/__form3
+source src/clojure/lang/PersistentHashSet.vs
+span sha256:dfbdd53cdd044c92616d343c225a236ee5e949ac9ac3822adf977710e064330b 315
+module meta meta.wasm sha256:cbf8cd39b0baa71200b74cddb3dfdc4379e6162f7a24a5b2d2e5669f605bc9cf 505 kind=0
+leaf meta 0 "clojure.lang.PersistentHashSet/createWithCheck"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

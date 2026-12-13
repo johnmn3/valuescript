@@ -2,8 +2,8 @@ vs-record 1
 name eve.fsync/register!
 source vendor/eve/src/eve/fsync.cljc
 span sha256:9a3bdfbc3e2a57221759715198ac9dee08ad8518c92855c9b88ae5f0b17f6d54 547
-module meta meta.wasm sha256:921e8e69c735e0bc476ecff4fb3a084db445484c9f97081d9b9c962a033db205 1259 kind=0
-module fn fn.wasm sha256:72a7359ca36cc9484bc0cf932be512111b2e94e9c8c5c3625b2f7e3329941ba0 502 kind=1 arity=65
+module meta meta.wasm sha256:b82ce72d8c9d2332c81235c13f27a583f9a6c462bf614d2d11530e46b7198afe 1273 kind=0
+module fn fn.wasm sha256:ff9d3a3414615ce607d14a5e1b2d5c15522aa522ef9eab0e979d6bbcbea802ec 685 kind=1 arity=65
 leaf meta 0 "eve.fsync/register!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,12 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The host's file syscalls: F, a fn of no arguments answering {:open-ro (fn [path] fd, negative when it cannot\x0a   open) :fstat (fn [fd] [inode size]) :seek-hole (fn [fd] the offset of the first hole) :fs-type (fn [fd] statfs\x0a   f_type) :sync-range (fn [fd] sync_file_range of the whole file, WAIT_BEFORE|WRITE|WAIT_AFTER) :fdatasync (fn [fd])\x0a   :close (fn [fd])} \xe2\x80\x94 or nil when they are not available here. Errors throw (a force must never report success over a\x0a   write that did not happen)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01f"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.fsync/provider"
 leaf fn 1 "lookup-value"
-leaf fn 2 "reset!"
+leaf fn 2 "vs.core/rt-reset-door"
+leaf fn 3 "vs.core/rt-same?"
+leaf fn 4 "vs.core/prog--reset!--2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

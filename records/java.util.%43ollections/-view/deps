@@ -1,0 +1,7 @@
+java.util.AbstractCollection/-shim?
+nil?
+vs.core/rt-kvmap-own
+vs.interop/new-object
+vs.interop/throw!
+vs.macros/cond-core
+vs.macros/defn-core

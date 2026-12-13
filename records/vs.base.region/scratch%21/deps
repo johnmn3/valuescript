@@ -1,0 +1,4 @@
+vs.base.region/reserve!
+vs.base.region/round-up
+vs.core/rt-kvmap-own
+vs.macros/defn-core

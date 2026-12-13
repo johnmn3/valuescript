@@ -1,0 +1,14 @@
+vs-record 1
+name clo-b46328729f591f8a
+source vendor/eve/src/eve/atom.cljc
+span sha256:f79b165505f6ecc71b24b83044356264d0eab9ad05fe7d996150c8e4645e1cb4 12739
+module clo-b46328729f591f8a clo-b46328729f591f8a.wasm sha256:6ec280d55322a85c8a0f8b57bfd5f4cbf89f4a6d1b2f2330daee9f9c2bd5a30c 942 kind=1 cid=clo-b46328729f591f8a capc=3 argc=0 arity=67
+leaf clo-b46328729f591f8a 0 "nth"
+leaf clo-b46328729f591f8a 1 "\x02:foreign-policy"
+leaf clo-b46328729f591f8a 2 "vs.core/rt-get-door"
+leaf clo-b46328729f591f8a 3 "vs.core/rt-same?"
+leaf clo-b46328729f591f8a 4 "vs.core/prog--get--2"
+leaf clo-b46328729f591f8a 5 "deref"
+leaf clo-b46328729f591f8a 6 "eve.atom/resolve-new-ptr"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

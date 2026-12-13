@@ -1,5 +1,4 @@
 assoc
-clojure.core/get
 clojure.core/merge
 clojure.core/nth
 clojure.core/seq-to-map-for-destructuring
@@ -10,15 +9,17 @@ eve.host/lock!
 eve.host/locking
 eve.host/unlock!
 eve.process/thread-id
-get
 list
 not
 swap!
 vs.core/num-dec
 vs.core/num-gt
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-by-name

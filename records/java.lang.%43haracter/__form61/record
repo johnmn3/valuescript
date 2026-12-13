@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Character/__form61
+source src/java/lang/Character.vs
+span sha256:4b09fcf6c84159ff1c9aa2d9db002d230409848c2b84def4ad768e6ce5ace68a 296
+module meta meta.wasm sha256:fcd268ac89233277342801920ca42772cf7e0bd374a2a89d14726a788c51e1bf 486 kind=0
+leaf meta 0 "java.lang.Character/toChars"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

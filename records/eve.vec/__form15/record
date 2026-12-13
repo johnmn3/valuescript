@@ -1,0 +1,10 @@
+vs-record 1
+name eve.vec/__form15
+source vendor/eve/src/eve/vec.cljc
+span sha256:8b3f0ab22070f5aac81d0829e1702a016f2248648037aafe95d30d97f111cddb 82
+module meta meta.wasm sha256:a9a7e0e6276cde747838701d93f526126ebfc39790767a7499d8e6a78afd72c3 492 kind=0
+leaf meta 0 "eve.vec/deserialize-element-bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

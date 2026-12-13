@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/fresh-placed-block?
 source vendor/eve/src/eve/tally.cljc
 span sha256:12af7e93752c82b71680102cc767fcf2c80660ce35cf8e1f4f3582eb9927f923 548
-module meta meta.wasm sha256:99015f55afdb6f62786f03e625d5e996453bbec2d10fd70b3d5cc4cc8d98b30c 1153 kind=0
-module fn fn.wasm sha256:f9fed7876b92ee139938369c7d9847ff9ed4fed35fca33ac378731def0552ab1 5093 kind=1 arity=66
+module meta meta.wasm sha256:693e1b343a2d529b5fab8b6ab3ab6d742b199efb3adef32da97c3bfb4495db50 1163 kind=0
+module fn fn.wasm sha256:a7e9043455f9cd6c2db36aa285f57076a347a556b8be4780afe8148c93126b17 5887 kind=1 arity=66
 leaf meta 0 "eve.tally/fresh-placed-block?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "The block at off is as a placement leaves it: allocated, rowed, and
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
@@ -31,18 +32,19 @@ leaf fn 5 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "eve.deftype-proto.alloc/allocated?"
 leaf fn 8 "eve.deftype-proto.alloc/desc-row"
-leaf fn 9 "nth"
-leaf fn 10 "number?"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "mmap/i32"
-leaf fn 14 "eve.mem/-load-i32"
-leaf fn 15 "eve.tally/F_PUB"
-leaf fn 16 "vs.core/num-zero?"
-leaf fn 17 "boolean"
-leaf fn 18 "vs.core/num-long"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "number?"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "mmap/load-i32"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "eve.mem/-load-i32"
+leaf fn 16 "eve.tally/F_PUB"
+leaf fn 17 "vs.core/num-zero?"
+leaf fn 18 "boolean"
+leaf fn 19 "vs.core/num-long"
 inline eve.tally/cnt
 inline eve.tally/flags
 inline eve.tally/live?
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

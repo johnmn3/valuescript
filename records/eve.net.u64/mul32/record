@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.u64/mul32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:16e2a84ed2d14005ab2e4ae4c74ab6b9678abcfb177c8a38033beffa819e1277 481
-module meta meta.wasm sha256:05639c56fe3dfad2a8f6863cca71ecd70e7e515c842a87c22826a1816d90235d 873 kind=0
+module meta meta.wasm sha256:e8890376bdc24cfc54bc5b24be7283281e99678305afe7a4c6818e199caae1e5 882 kind=0
 module fn fn.wasm sha256:91721122d8447c5d3c9cecf2efe16a688d8f59c1432fb7b38b896e54e98f05e2 803 kind=1 arity=66
 leaf meta 0 "eve.net.u64/mul32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,10 +17,11 @@ leaf meta 9 "the full product of two u32s as [hi lo] \xe2\x80\x94 in 16-bit piec
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01b"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.u64/TWO16"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-quot"
@@ -30,4 +31,4 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "eve.net.u64/TWO32"
 inline eve.net.u64/u32
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

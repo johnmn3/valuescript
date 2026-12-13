@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/release-mask!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:6f23ef126d40f03b0aaff91c59aa435720ba992e33a57c3d9cae0f442cc3218d 452
-module meta meta.wasm sha256:d5c4eeec52e169d30bfe34f7c1a97c876fc5fcf3296a4ba2c1b948de08626f76 1094 kind=0
-module fn fn.wasm sha256:909c60d35ea8009592073f9c67beaa42b4596c2ac20749d99c17d032c0cc6908 1878 kind=1 arity=67
+module meta meta.wasm sha256:ffabf86a9c32784c87b4c9cccfe61a10efb5cc9350e5b053058591e94fd7303f 1100 kind=0
+module fn fn.wasm sha256:27cce59fa4b3cd8aaaad166e9bcfac7e6c640e730fbafc9ce05a77552e8b7200 1890 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/release-mask!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,20 +18,22 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bm-rgn"
 leaf meta 12 "\x01woff"
 leaf meta 13 "\x01mask"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 1 "vs.core/rt-ptc-call2"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf fn 4 "vs.core/rt-ptc-fn"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "apply"
-leaf fn 7 "=="
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "apply"
+leaf fn 8 "=="
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

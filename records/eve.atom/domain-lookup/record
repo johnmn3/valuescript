@@ -2,9 +2,9 @@ vs-record 1
 name eve.atom/domain-lookup
 source vendor/eve/src/eve/atom.cljc
 span sha256:e695f15a71cf26452d31a139a237d05e40aaeccc3a1403b2bbeeb3177f031547 336
-module meta meta.wasm sha256:ec331f65fe2018df76908c8f1957d223698ec696b7ba7e0ca5e7721d2331299f 879 kind=0
+module meta meta.wasm sha256:c5b7c51344accd2a12a71cfd20a77dfde3e17877686c24395f1ab6c2ded6b1a8 879 kind=0
 module fn fn.wasm sha256:dc7a3cc74556b4a9b972548d3055be9fda2774520fb09da8f22b27ced7b13963 498 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:d99120b87f17c77aab26ebe3f49bbf2ad29df6b258eaf53134749b49c58b1604 1072 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:bd072c31b69d68b4b3c7ec3f80b96a023e2491f05375b2bc02eeca0fcd43435d 1147 kind=1 arity=67
 leaf meta 0 "eve.atom/domain-lookup"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 9 "Look up an atom in a domain by keyword."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01domain"
 leaf meta 12 "\x01k"
-leaf meta 13 "\x01not-found"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01not-found"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/domain-lookup"
 leaf fn.1 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
 leaf fn.1 1 "vs.core/rt-ptc-call1"
@@ -33,15 +34,16 @@ leaf fn.1 5 "name"
 leaf fn.1 6 "cons"
 leaf fn.1 7 "seq-rest"
 leaf fn.1 8 "vs.interop/java-str"
-leaf fn.1 9 "get"
-leaf fn.1 10 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn.1 11 "eve.atom/MmapAtom--vs-shape"
-leaf fn.1 12 "lookup-value"
-leaf fn.1 13 "\x02:vs-lay--1739884453"
-leaf fn.1 14 "vs.core/rt-struct-alloc-t"
-leaf fn.1 15 "vs.core/rt-struct-set-mut"
+leaf fn.1 9 "vs.core/rt-get-door"
+leaf fn.1 10 "vs.core/prog--get--2"
+leaf fn.1 11 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn.1 12 "eve.atom/MmapAtom--vs-shape"
+leaf fn.1 13 "lookup-value"
+leaf fn.1 14 "\x02:vs-lay--1739884453"
+leaf fn.1 15 "vs.core/rt-struct-alloc-t"
+leaf fn.1 16 "vs.core/rt-struct-set-mut"
 inline eve.atom/-registry-cache
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

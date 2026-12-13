@@ -1,0 +1,10 @@
+vs-record 1
+name eve.crypto/__form16
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:bc27b07ef85181fed349147356ad2dd1ab6bcb128258a9361ad28c1ffdb9ddbc 323
+module meta meta.wasm sha256:947dc146a128e3567f7df97a49df653dfd98e21c8b0fe7904977233f8808abdd 488 kind=0
+leaf meta 0 "eve.crypto/ed25519-scalarmult"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

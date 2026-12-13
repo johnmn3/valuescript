@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/collect-key-path-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:b0079f4f4d7a7b9c569cc95a81c17e86f8e2520170b69995bd94de1a66473f9a 1480
-module meta meta.wasm sha256:9356823c2f3afcfdda420fed861cdf0af3f1e0510cd0ded4f3610025fe85bf94 1319 kind=0
+module meta meta.wasm sha256:78fc94352681195b002bf30416498338225f3001150955105bb3c4217197d796 1324 kind=0
 module fn fn.wasm sha256:9675dbd261541d2588535e9b47f34a20ac8118eda7a10659dae7933412020da9 2557 kind=1 arity=67
 leaf meta 0 "eve.map/collect-key-path-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01old-map"
 leaf meta 12 "\x01new-map"
 leaf meta 13 "\x01kb"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -50,4 +51,4 @@ leaf fn 24 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

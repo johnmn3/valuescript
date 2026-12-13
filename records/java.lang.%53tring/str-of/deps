@@ -1,0 +1,12 @@
+get
+map?
+nil?
+number?
+some?
+str
+string?
+vs.interop/invoke
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

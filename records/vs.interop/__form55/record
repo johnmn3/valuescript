@@ -1,0 +1,14 @@
+vs-record 1
+name vs.interop/__form55
+source src/vs/interop.vs
+span sha256:61a8eeaed6810ade8953e77de21ddaaddef82a5dd8463d5f06f339291ab1d49b 660
+module meta meta.wasm sha256:b57a9ce4dd6a9015c40c3d51057dd2760a6282a17b59cf3821ca54d846b15363 687 kind=0
+leaf meta 0 "vs.interop/invoke"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "\x01vavs.interop/invoke"
+leaf meta 3 "make-variadic-fn"
+leaf meta 4 "cons"
+leaf meta 5 "make-arity-fn"
+leaf meta 6 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

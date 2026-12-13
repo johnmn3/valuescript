@@ -21,7 +21,6 @@ eve.thread.fold/slicer
 eve.thread.fold/swap-cost
 eve.thread.pool/pool-name-of
 first
-get
 list
 map
 merge
@@ -35,9 +34,14 @@ vs.core/char-count
 vs.core/num-inc
 vs.core/num-lt
 vs.core/num-zero?
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-thread-chain

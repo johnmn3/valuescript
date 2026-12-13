@@ -1,0 +1,20 @@
+vs-record 1
+name clo-029dbe052aeb9205
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:7aa0630a95fd136c462b46f029e4ba4d8cbbc417b4f89450bfa0c4235153568f 1831
+module clo-029dbe052aeb9205 clo-029dbe052aeb9205.wasm sha256:c57c88b045dcc324a7ec14abdabef732adab84e5e4d04deabf4c1440e1c3221e 1639 kind=1 cid=clo-029dbe052aeb9205 capc=1 argc=1 arity=66
+leaf clo-029dbe052aeb9205 0 "seq?"
+leaf clo-029dbe052aeb9205 1 "seq-to-map-for-destructuring"
+leaf clo-029dbe052aeb9205 2 "\x02:name"
+leaf clo-029dbe052aeb9205 3 "vs.core/rt-get-door"
+leaf clo-029dbe052aeb9205 4 "vs.core/prog--get--2"
+leaf clo-029dbe052aeb9205 5 "eve.deftype-proto.proto-map/jvm->cljs"
+leaf clo-029dbe052aeb9205 6 "lookup-value"
+leaf clo-029dbe052aeb9205 7 "vs.core/rt-same?"
+leaf clo-029dbe052aeb9205 8 "\x02:methods"
+leaf clo-029dbe052aeb9205 9 "\x02:cljs-name"
+leaf clo-029dbe052aeb9205 10 "\x02:cljs-proto-override"
+leaf clo-029dbe052aeb9205 11 "\x02:cljs-proto"
+leaf clo-029dbe052aeb9205 12 "assoc"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

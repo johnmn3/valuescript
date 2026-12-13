@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/pack-words
 source vendor/eve/src/eve/digest.cljc
 span sha256:81d90dd56504c45fe41dcc32f54987a4136587a6bd7ba0c3601297aec4899fce 772
-module meta meta.wasm sha256:61e4956dfca21af13183969ce57af19b389275339ee7c483422928ca4d03c52b 1259 kind=0
-module fn fn.wasm sha256:84d2ecd99a73326b0bcb34726cf39fadebe46698a9071139bc51cb65c89f048f 541 kind=1 arity=65
+module meta meta.wasm sha256:380d4f00b98ac17106c7df4195228d753d551ab357f5173377b49078f2ecaea2 1273 kind=0
+module fn fn.wasm sha256:a8e1336e8fa78163036a36e8e6696efc1358831db071448fb0f5067aaff928b6 541 kind=1 arity=65
 leaf meta 0 "eve.digest/pack-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,13 +16,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "32 digest bytes (unsigned, in order) as 8 i32 words, little-endian.\x0a   Each word is wrapped to a signed i32 (eve.int32/i32): the computed\x0a   digest and the latched read-back must be the SAME values \xe2\x80\x94 a word\x0a   left as an unsigned long never equals its i32 read-back, and a\x0a   digest served from the block would then differ from the digest\x0a   computed in the process that stamped it (the persist probe caught\x0a   exactly that, 2026-10-25)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-82bb2127ee2f9014"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-d978de6b0e4e9690"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/lookup-type
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:22907548f06e585790279e2a8e23bf11bf5881b3fc17b5b92fe8abfd195f7893 130
-module meta meta.wasm sha256:11801f52e8721c131e905b1a064b018d39267e357291d1663898e297dcf51d91 865 kind=0
-module fn fn.wasm sha256:6e946ec96134eb8d5bb623d4b6e19ceedf56f109cd430a4a1dbabced8c7e4301 506 kind=1 arity=65
+module meta meta.wasm sha256:8b2978db3d6c3a2ec1bcbb6383578fdd03dac7e1f0fa357954769691932078b5 879 kind=0
+module fn fn.wasm sha256:66c00ee7d4a401aae613ca17e31fa8d679c3bddb3f0b3ca6f6fc05f0dccad23e 597 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/lookup-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,13 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Look up a type by name in the registry. Returns nil if not found."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01type-name"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype.registry/registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "get"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

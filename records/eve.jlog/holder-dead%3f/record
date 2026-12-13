@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/holder-dead?
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9fcab8f9c667f7d8c70458c6c1b3e2dfb1557db4a945944a866cb8e22a443328 648
-module meta meta.wasm sha256:8aef19b2a862de57c97430448cad2c35bfaea6135192f30b343fcdb6a34e5201 1244 kind=0
-module fn fn.wasm sha256:4b039142e0553a676fdd36d347ad4a70be6cc381b5b1711d6d1f7dfff97d2130 3177 kind=1 arity=71
+module meta meta.wasm sha256:be99de77284adeab8d4a49735de637712149b18de355c0986e34cab018bd480e 1258 kind=0
+module fn fn.wasm sha256:7921a1e65cdc70b94be7581aa8218245c240c14e326c9aa44fac422265e15347 3369 kind=1 arity=71
 leaf meta 0 "eve.jlog/holder-dead?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,31 +22,33 @@ leaf meta 14 "\x01st"
 leaf meta 15 "\x01stale?"
 leaf meta 16 "\x01stale-ms"
 leaf meta 17 "\x01first-seen"
-leaf meta 18 "\x02:private"
-leaf meta 19 "zipmap"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "zipmap"
+leaf meta 21 "list"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
-leaf fn 1 "get"
-leaf fn 2 "seq?"
-leaf fn 3 "seq-to-map-for-destructuring"
-leaf fn 4 "\x02:n"
-leaf fn 5 "\x02:s"
-leaf fn 6 "eve.jlog/STATE_BASE"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 11 "vs.core/rt-ptc-call2"
-leaf fn 12 "vs.core/num-bnot"
-leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "=="
-leaf fn 15 "System/currentTimeMillis"
-leaf fn 16 "vs.core/num-sub"
-leaf fn 17 "vs.core/num-gt"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "seq?"
+leaf fn 4 "seq-to-map-for-destructuring"
+leaf fn 5 "\x02:n"
+leaf fn 6 "\x02:s"
+leaf fn 7 "eve.jlog/STATE_BASE"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 12 "vs.core/rt-ptc-call2"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "=="
+leaf fn 16 "System/currentTimeMillis"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/num-gt"
 inline eve.jlog/sowner-off
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

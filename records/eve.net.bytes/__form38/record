@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.bytes/__form38
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:6ad4d9abfc516e9e52e287bb15a2840c1e9cd075d6222a76e64052b611dc3b07 195
+module meta meta.wasm sha256:468da7d789b9f597d6fc06b924c29413ddc2ff2f07034ed0db1ef8025679bbb4 479 kind=0
+leaf meta 0 "eve.net.bytes/to-b64"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

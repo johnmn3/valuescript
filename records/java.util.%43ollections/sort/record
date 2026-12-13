@@ -2,9 +2,8 @@ vs-record 1
 name java.util.Collections/sort
 source src/java/util/Collections.vs
 span sha256:26f1669bbc2f8ac4e82e44d4da1dd4a00f92476e1db222d281b859c8679705d0 157
-order 1000000
-module fn fn.wasm sha256:e1500cbd63b92d58dd0851bac1de6a3a4b417eeb5fc94792f29685348cf15afb 1890 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e55b4dad2e2ca67a5bef38a1004d09087a848577195b1e7221cb151e00a3f8ab 1915 kind=1 arity=66
+module fn fn.wasm sha256:2937b70a191feca1ce4ca67755564570623b27cbb57a1f5032a1ab176b5663ba 1862 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:bcfa7b849b4c13f4df9f9a8abacdad33bdd3a072bf595fb941fdf1c62e7ba7e0 1887 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -58,4 +57,4 @@ leaf fn.1 23 "java.lang.UnsupportedOperationException"
 leaf fn.1 24 "sort"
 leaf fn.1 25 "vs.interop/invoke"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

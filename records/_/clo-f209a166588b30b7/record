@@ -1,8 +1,0 @@
-vs-record 1
-name clo-f209a166588b30b7
-source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
-span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
-module clo-f209a166588b30b7 clo-f209a166588b30b7.wasm sha256:cf687f7d41dcf52ab9e316fd207940fae31cf35f662e356aae4217c2f37e1047 1009 kind=1 cid=clo-f209a166588b30b7 capc=1 argc=2 arity=67
-leaf clo-f209a166588b30b7 0 "nth"
-layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

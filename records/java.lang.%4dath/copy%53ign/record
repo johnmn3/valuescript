@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Math/copySign
 source src/java/lang/Math.vs
 span sha256:83acb8bdf2442809c60e6b7a0e0401e50b3f6bd29cba0b2f3ef9e40cdda07d65 61
-order 1000000
-module fn fn.wasm sha256:63d30fb28c1c382cd222c893a44e11be01b2cb1c822651a5ac15d7709c98221b 2473 kind=1 arity=66
+module fn fn.wasm sha256:714af74dc64f051890232c0ec8630c295d3aeff3e5ee07b52a413dd797a7dd19 2445 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "No matching method "
 leaf fn 2 "copySign"
@@ -23,4 +22,4 @@ leaf fn 15 "java.lang.StrictMath/-nz"
 leaf fn 16 "lookup-value"
 leaf fn 17 "vs.core/rt-dbl"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

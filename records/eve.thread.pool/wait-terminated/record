@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/wait-terminated
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:29c91f762b9ba56ee7fe36056cdd44c6d6364b4ef187a4e028a3d9dff7598395 644
-module meta meta.wasm sha256:82e2fc7e96431aed143d9de70deef6a933212a0ee17f4b758563296309bd3de2 814 kind=0
-module fn fn.wasm sha256:ae998e026ebd50a585a06941df592ceb48f70a9db9798744c12644dd82f9304f 593 kind=1 arity=66
+module meta meta.wasm sha256:1bcc73e640cebacb679fe6dc7264e3f547e4cad0da23c7825e40bb00e09db79a 827 kind=0
+module fn fn.wasm sha256:b1e84b9f9d9428e47164c165e1e42f33c860dd6c5c18e1475b28f947073c9fde 593 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/wait-terminated"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,12 +15,13 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01p"
 leaf meta 10 "\x01ms"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-180b86db40009d60"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-80ab4a34bdb914b5"
 leaf fn 1 "eve.thread.cell/call-in-loop"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

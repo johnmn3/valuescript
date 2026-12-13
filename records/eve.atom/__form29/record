@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form29
+source vendor/eve/src/eve/atom.cljc
+span sha256:f4af8535cd599d3f491bd7ca4eebee18e827d3ba8f23962fc58adee400473717 1069
+module meta meta.wasm sha256:803d6b7169bfee365bb2146b25a8b0a7eec59dc2048b5ff2331c0556a239d86c 484 kind=0
+leaf meta 0 "eve.atom/with-held-write*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/bounds-check!
 source vendor/eve/src/eve/array.cljc
 span sha256:f2d4edbb821306be2c3c8cc5fe654f4e9f4d401e84a0475a8618e84be9669f7b 213
-module meta meta.wasm sha256:4ded33d08ebcc58fb77d25d9fb114c677b6487bbd7e732b8fb184c0f7adcba30 818 kind=0
+module meta meta.wasm sha256:c406b41047f6bc1081a1b25e3e5f91bbba7ae5e9f4d0e363aeb02d84e1519f57 827 kind=0
 module fn fn.wasm sha256:816c8ea078d02c736fc0c596cb64612bfdac0929f564e46ff6f7b136de7e79ac 1053 kind=1 arity=67
 leaf meta 0 "eve.array/bounds-check!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01arr"
 leaf meta 10 "\x01idx"
 leaf meta 11 "\x01op"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-lt"
@@ -37,4 +38,4 @@ leaf fn 12 "throw-error"
 inline eve.core/count
 inline eve.encoding/index-out-of-bounds
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

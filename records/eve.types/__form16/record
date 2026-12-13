@@ -1,0 +1,10 @@
+vs-record 1
+name eve.types/__form16
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:cc268bde6a59eb184da628ee1785a911ca0f384aad953575adfb7a91d0b56aa8 104
+module meta meta.wasm sha256:827facf72b6b2b18cd9d723d0d215cd90f9ce640cf72b53c2119ec19299ab404 478 kind=0
+leaf meta 0 "eve.types/slab-type"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

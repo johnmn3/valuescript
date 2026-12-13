@@ -1,0 +1,10 @@
+vs-record 1
+name eve.slab-io/__form18
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:9909725e11d72c247c28bccdb763c8f6fafea52103b014ce5f6875d64cac2ede 246
+module meta meta.wasm sha256:880fd1ec7a78c67b3eba74e8c18cd3d853439ec00777c08f58efee6531b89f14 481 kind=0
+leaf meta 0 "eve.slab-io/write-i32!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

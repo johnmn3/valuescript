@@ -1,0 +1,11 @@
+vs-record 1
+name clo-056471585703a241
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:765c5e20d986b5b230a313f831ce11ec86bdb78de9d4df1f5b1773079d2d6691 1211
+module clo-056471585703a241 clo-056471585703a241.wasm sha256:99cf48309ccbc845208c8795d52c0cb6494d55df16e64de5a85644b3ea3d8b7d 546 kind=1 cid=clo-056471585703a241 capc=0 argc=1 arity=65
+leaf clo-056471585703a241 0 "deref"
+leaf clo-056471585703a241 1 "\x02:id"
+leaf clo-056471585703a241 2 "vs.core/rt-get-door"
+leaf clo-056471585703a241 3 "vs.core/prog--get--2"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

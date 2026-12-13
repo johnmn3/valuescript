@@ -1,0 +1,5 @@
+clojure.core/nth
+java.lang.Double/double-limbs
+java.lang.Number/join64
+java.lang.Number/number-arg!
+vs.macros/defn-core

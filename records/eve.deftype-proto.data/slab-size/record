@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.data/slab-size
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:c965456c5fb821c4b4738554102b091b8b4f5685202a7fbb3aa2bebe3a5117fb 162
-module meta meta.wasm sha256:6238b6987359f389ace68df03f3efd6974e56ad757d3e8a02e1269c4cde09ec0 859 kind=0
-module fn fn.wasm sha256:0f6eed7457feafa7fb50b7e0401c1a34f3732073f14fb99dcda41ad81d25a403 2239 kind=1 arity=65
+module meta meta.wasm sha256:b1da2ec36972a32a5be84f060f7269d42ba7a1c203143500f63b31aab8b393d8 873 kind=0
+module fn fn.wasm sha256:463c6b6bddf34febbdb2a453d05c3f0cd496f73ba49f271a5f128d1e0d39365b 2311 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/slab-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,16 +16,18 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The block size of slab class class-idx (SLAB_SIZES' entry)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01class-idx"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-int"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "java.lang.IllegalArgumentException"
 leaf fn 3 "No matching clause: "
-leaf fn 4 "str"
-leaf fn 5 "vs.core/prog-h-throwable"
-leaf fn 6 "throw-error"
+leaf fn 4 "vs.core/rt-str2-door"
+leaf fn 5 "vs.core/prog--str--2"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

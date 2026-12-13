@@ -1,0 +1,15 @@
+*
++
+-
+System/getenv
+inc
+mapv
+nil?
+parse-long
+range
+vs.base.region/REGION
+vs.base.region/WASM_PAGE
+vs.base.region/reserve!
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/some-chain

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-8cfbb89b6c52a749
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:e989e05ce2f72ef4d57cf24dca8da909b0fdf94b1bc42e6e2fa9f664eedda8ff 444
+module clo-8cfbb89b6c52a749 clo-8cfbb89b6c52a749.wasm sha256:dae774bdfb220f5f4e4e87a6a5bb28ed4faac9ec3115ac96f32c46a208b1e493 664 kind=1 cid=clo-8cfbb89b6c52a749 capc=2 argc=1 arity=67
+leaf clo-8cfbb89b6c52a749 0 "\x02:keyword"
+leaf clo-8cfbb89b6c52a749 1 "vs.core/rt-get-door"
+leaf clo-8cfbb89b6c52a749 2 "vs.core/prog--get--2"
+leaf clo-8cfbb89b6c52a749 3 "identity"
+leaf clo-8cfbb89b6c52a749 4 "eve.flat.sister/read-field"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/peek
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:9f7183862a904953a4668d0b08b5899bdf9e17a7251265dc45cafac7060bf4e3 31
-module meta meta.wasm sha256:948eba9d36c9e44dc25566e4e37735e8d37920038cacf29126030ee15647efd3 701 kind=0
+module meta meta.wasm sha256:261f0bea9dad8e36b962ea19d997ed3ac76762cd2307ca49c77e77ad518303ed 718 kind=0
 module value value.wasm sha256:bcd4e04939c62a082ed3dcc0c2cf61abc1ddd6a657f52f5c125a99ecead01944 505 kind=2
 module meta.1 meta.1.wasm sha256:2dc8dc8a865a9a845e889700f3ec77356d758ae9ba805438824bce231eb46d7e 675 kind=0
 module fn fn.wasm sha256:e3f043ba4d9a48dc741a44095d4228c33dde8fe03d9aae7b3359d2d99cefdb3d 484 kind=1 arity=65
@@ -16,9 +16,10 @@ leaf meta 6 "\x01peek"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01coll"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/peek"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "vs.core/rt-var-root"
@@ -39,4 +40,4 @@ leaf fn 0 "eve.core/IStack--vs-t--peek"
 leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.core/-peek
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

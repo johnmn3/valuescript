@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form35
+source vendor/eve/src/eve/atom.cljc
+span sha256:617866177770f5a087cf58a1d07e2871b2b4734c708d7dd69327c4db312200a3 293
+module meta meta.wasm sha256:fd062a81265a4fa63ab8807a6cc2e0969ba0f33caee9f679282861771691b54c 475 kind=0
+leaf meta 0 "eve.atom/park-fn"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

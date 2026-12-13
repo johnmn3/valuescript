@@ -1,0 +1,26 @@
+vs-record 1
+name clo-85eef06c88539086
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-85eef06c88539086 clo-85eef06c88539086.wasm sha256:49c7ff3d1f0608f90c70c84fbac8e03b5f86c6799581de573376a680af140374 1226 kind=1 cid=clo-85eef06c88539086 capc=1 argc=1 arity=66
+leaf clo-85eef06c88539086 0 "map?"
+leaf clo-85eef06c88539086 1 "Eve tagged type expects a field map"
+leaf clo-85eef06c88539086 2 "\x02:tag"
+leaf clo-85eef06c88539086 3 "\x01eve.bin\x00Bin"
+leaf clo-85eef06c88539086 4 "\x02:value"
+leaf clo-85eef06c88539086 5 "vs.core/rt-kvmap-own"
+leaf clo-85eef06c88539086 6 "ex-info"
+leaf clo-85eef06c88539086 7 "throw-error"
+leaf clo-85eef06c88539086 8 "\x02:c"
+leaf clo-85eef06c88539086 9 "vs.core/rt-get-door"
+leaf clo-85eef06c88539086 10 "vs.core/prog--get--2"
+leaf clo-85eef06c88539086 11 "identity"
+leaf clo-85eef06c88539086 12 "\x02:sio"
+leaf clo-85eef06c88539086 13 "\x02:blk"
+leaf clo-85eef06c88539086 14 "\x02:off"
+leaf clo-85eef06c88539086 15 "\x02:n"
+leaf clo-85eef06c88539086 16 "\x02:pin"
+leaf clo-85eef06c88539086 17 "vs.core/rt-vec-lit"
+leaf clo-85eef06c88539086 18 "apply"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

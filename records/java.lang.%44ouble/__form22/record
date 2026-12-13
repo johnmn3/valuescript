@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/__form22
+source src/java/lang/Double.vs
+span sha256:9320d8425a4ab703b3ca6aff60c90e2f097995b382a191bab924d98601ffa3d6 1100
+module meta meta.wasm sha256:98cedeeeba428bd0a051946dd9a751d79cd2d8cc7f1df3467ceb0743d8df3764 491 kind=0
+leaf meta 0 "java.lang.Double/shortest-digits"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

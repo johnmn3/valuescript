@@ -1,0 +1,21 @@
+vs-record 1
+name clo-5d2a1fecb222ceac
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-5d2a1fecb222ceac clo-5d2a1fecb222ceac.wasm sha256:aa50842d7a5e927e12ce236c6a05300141cc50f055056beebc3ab03227250629 2538 kind=1 cid=clo-5d2a1fecb222ceac capc=0 argc=3 arity=67
+leaf clo-5d2a1fecb222ceac 0 "vs.core/num-integer?"
+leaf clo-5d2a1fecb222ceac 1 "vs.core/rt-lng-bits"
+leaf clo-5d2a1fecb222ceac 2 "vs.core/rt-map?"
+leaf clo-5d2a1fecb222ceac 3 "\x02:vs-type"
+leaf clo-5d2a1fecb222ceac 4 "vs.core/rt-get-door"
+leaf clo-5d2a1fecb222ceac 5 "vs.core/prog--get--2"
+leaf clo-5d2a1fecb222ceac 6 "count"
+leaf clo-5d2a1fecb222ceac 7 "vs.interop/invoke"
+leaf clo-5d2a1fecb222ceac 8 "coll?"
+leaf clo-5d2a1fecb222ceac 9 "vs.core/char-count"
+leaf clo-5d2a1fecb222ceac 10 "vs.core/num-lt"
+leaf clo-5d2a1fecb222ceac 11 "vs.core/rt-nth-door"
+leaf clo-5d2a1fecb222ceac 12 "vs.core/prog--nth--2"
+leaf clo-5d2a1fecb222ceac 13 "vs.core/num-long"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

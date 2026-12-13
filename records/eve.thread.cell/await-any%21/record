@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/await-any!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:883b858d1e6af62ad649910a397bf7cb0eccc6caec4adfc9b3ac5be801eb1418 323
-module meta meta.wasm sha256:c72aa7d603d281f453c5273be15c7da2744e042a71e4f8fd51cf129e89476844 998 kind=0
+module meta meta.wasm sha256:888bf945c2c051ea2a59226d0cad32a9965a437cd531e3735cc27b1ee9cf5b8b 1012 kind=0
 module fn fn.wasm sha256:d2716aed5927f7cb6fe428672bb6d1ed26dce41781fbadb970922ec9bcde2bb1 711 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/await-any!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Wait until one of entries es is done; that entry. Untimed: it runs a queued one it may help with first; each\x0a   registration is consumed by its wake or undone. Entries of which any is remote are read in turn instead."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01es"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/remote?"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "some"
@@ -27,4 +28,4 @@ leaf fn 3 "eve.thread.cell/await-any-remote!"
 leaf fn 4 "eve.thread.cell/await-any-local!"
 leaf fn 5 "lookup-value"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

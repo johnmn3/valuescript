@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/retire-block!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2e04856cf01c4bbf95109b6302df2a61fc6461dd50cc25a521cade6159161934 244
-module meta meta.wasm sha256:ebeac32233d45e7bbf04ea21703bfcd1ee8c13d6e4979252f218ffd1e843f3b1 750 kind=0
-module fn fn.wasm sha256:f1f2e65ee255cb322e3f328ae4bb0c8294091ebaee7e19ca410d61f2c7bd52fd 1000 kind=1 arity=66
+module meta meta.wasm sha256:c757a37dfd39420814268b1c3eff3bf114317c9ad62fc9d81bb61261389be230 764 kind=0
+module fn fn.wasm sha256:7c0bdd85efaa87accf4e7f3ce505656f44f8c25b58128ba736e874b7c1ea6690 1170 kind=1 arity=66
 leaf meta 0 "eve.atom/retire-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,26 +15,30 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01env"
 leaf meta 10 "\x01descriptor-idx"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
-leaf fn 1 "get"
-leaf fn 2 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
-leaf fn 3 "lookup-value"
-leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 5 "vs.core/rt-ptc-call2"
-leaf fn 6 "vs.core/rt-win-open"
-leaf fn 7 "vs.core/rt-win-q1"
-leaf fn 8 "vs.core/rt-win-q2"
-leaf fn 9 "eve.atom/retired-blocks-registry"
-leaf fn 10 "assoc"
-leaf fn 11 "\x02:epoch"
-leaf fn 12 "\x02:slab-offset"
-leaf fn 13 "deref"
-leaf fn 14 "\x02:offset"
-leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 4 "lookup-value"
+leaf fn 5 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 6 "vs.core/rt-ptc-call2"
+leaf fn 7 "vs.core/rt-win-open"
+leaf fn 8 "vs.core/rt-win-q1"
+leaf fn 9 "vs.core/rt-win-q2"
+leaf fn 10 "eve.atom/retired-blocks-registry"
+leaf fn 11 "assoc"
+leaf fn 12 "deref"
+leaf fn 13 "\x02:offset"
+leaf fn 14 "identity"
+leaf fn 15 "\x02:epoch"
+leaf fn 16 "\x02:slab-offset"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
 inline eve.atom/get-current-epoch
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

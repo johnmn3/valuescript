@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form91
+source vendor/eve/src/eve/atom.cljc
+span sha256:403206f69374cf503aa28e0fff7bc0ed41a2c1d807e97e01771c3cf0079ead66 1304
+module meta meta.wasm sha256:02f4bccc30641a07b04554d5ac8e2065207ad78541658d19631935e81f904ee1 483 kind=0
+leaf meta 0 "eve.atom/read-root-value"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

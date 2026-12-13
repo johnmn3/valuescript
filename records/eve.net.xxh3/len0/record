@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/len0
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:c1bc8ca1461ec6566c74353c8a6fb246ee762e5f1a5c4222ea1e99caa4c4a302 97
-module meta meta.wasm sha256:a96fe71c334ddb50d55f7ad5478a526a34a60da012d46ccebd09c61d05d6d751 752 kind=0
-module fn fn.wasm sha256:3852ff0b3135d19d2f30d01d3ed63f22d89d64da4bdb09f453fce4759e74a363 5263 kind=1 arity=64
+module meta meta.wasm sha256:c8c4b521c291078eaef69305f26ace5be4b2eb48d164a7d5e0fbc35a2b63d04b 770 kind=0
+module fn fn.wasm sha256:2fd77693ceae70b32a20dcfaaee4fa3d0c9c2fca1ff74aa77fada25862b5f1b0 7486 kind=1 arity=64
 leaf meta 0 "eve.net.xxh3/len0"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,24 +13,27 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01len0"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x02:private"
-leaf meta 10 "zipmap"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.xxh3/SECRET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "nth"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "eve.net.u64/TWO32"
-leaf fn 9 "vs.core/num-mod"
-leaf fn 10 "identity"
-leaf fn 11 "eve.net.xxh3/avalanche64"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "eve.net.u64/TWO32"
+leaf fn 10 "vs.core/num-mod"
+leaf fn 11 "identity"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "eve.net.xxh3/avalanche64"
 inline eve.net.u64/xor
 inline eve.net.xxh3/s64
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

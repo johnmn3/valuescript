@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/w6k-ra-tkn
 source src/vs/jit/runtime_abi.vs
 span sha256:46e7c810eec3266a523babcae3bac98f1a22342acfac0fd122f64ea17d2ec05c 37
-module fn fn.wasm sha256:ebdd739bd76969f173ea69759f8d6256332780bfb39ce7082b6189909fc4cd08 342 kind=1
+module fn fn.wasm sha256:9b65420395cda519481d933d2f6c18be9740d43f69d94e19c2e1f493e1e28760 362 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

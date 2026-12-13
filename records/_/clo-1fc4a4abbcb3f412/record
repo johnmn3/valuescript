@@ -2,7 +2,7 @@ vs-record 1
 name clo-1fc4a4abbcb3f412
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:6aad54fdb0cfc7ff678ad5ec1f8f1b82c646776cc7f161e5a1cca7a0c8beb9b3 892
-module clo-1fc4a4abbcb3f412 clo-1fc4a4abbcb3f412.wasm sha256:4e0945f8ebddacd5396bf8e9b44d6ef1547b811efffe1f395aca2aef3a0a3574 1497 kind=1 cid=clo-1fc4a4abbcb3f412 capc=0 argc=5 arity=69
+module clo-1fc4a4abbcb3f412 clo-1fc4a4abbcb3f412.wasm sha256:655b2388698ceb127dac20a01e742d9f25dd1bea1b99ba621708e4c7274071b2 1519 kind=1 cid=clo-1fc4a4abbcb3f412 capc=0 argc=5 arity=69
 leaf clo-1fc4a4abbcb3f412 0 "eve.types/translate-protos"
 leaf clo-1fc4a4abbcb3f412 1 "\x01deftype"
 leaf clo-1fc4a4abbcb3f412 2 "list"
@@ -23,5 +23,6 @@ leaf clo-1fc4a4abbcb3f412 16 "apply"
 leaf clo-1fc4a4abbcb3f412 17 "\x01print-dup"
 leaf clo-1fc4a4abbcb3f412 18 "resolve"
 leaf clo-1fc4a4abbcb3f412 19 "\x01defmethod"
+leaf clo-1fc4a4abbcb3f412 20 "vs.core/rt-vec-lit"
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

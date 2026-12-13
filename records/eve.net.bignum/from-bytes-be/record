@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/from-bytes-be
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:034066d41cd87618212e92ab8b3272e56e0ce9c7fd98a680e4bae79544e2fd4b 267
-module meta meta.wasm sha256:76b175775a7cadede646bfbe27ac97beb89ff7e62b017387d45b0adbe045be79 815 kind=0
-module fn fn.wasm sha256:ea0752e6fb4c5cc13b475a7d78e30c93065eca1736763f192d000e1b8b1f8571 1118 kind=1 arity=65
+module meta meta.wasm sha256:203caff8438ebcd936c806f24a712b04c706b93d9a9534507bc25af8d60baef8 829 kind=0
+module fn fn.wasm sha256:dd96142b651453316d915fe0134c8595ddf68605f25c4ec35c9cf503a7f4d1a1 1118 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/from-bytes-be"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,14 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "the number of big-endian bytes"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/char-count"
-leaf fn 3 "clo-f62b06088c61f565"
+leaf fn 3 "clo-54e1a4f640b37dab"
 leaf fn 4 "range"
 leaf fn 5 "vector?"
 leaf fn 6 "into"
@@ -33,4 +34,4 @@ leaf fn 9 "vs.core/num-zero?"
 leaf fn 10 "pop"
 inline eve.net.bignum/norm
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

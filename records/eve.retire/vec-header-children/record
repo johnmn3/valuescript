@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/vec-header-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:caa9df132addb33a01a4ca07b4275a4ff084d9807e4a09c463c32127851f508e 557
-module meta meta.wasm sha256:508db2d31867a3ad22a52bf1adbd33468835368960b7f79c51c9b6d7ee5c744e 944 kind=0
-module fn fn.wasm sha256:21c362dbe51b002b5b37a24ddbbebc40acbd711bb62bfea965d64c663100eb74 15236 kind=1 arity=66
+module meta meta.wasm sha256:1474610c324cc9cf8cd96b8620b597cd0154f3e0c16c92215c099fa97e90063f 954 kind=0
+module fn fn.wasm sha256:7731c27d5a1a4f12a6f3e00dcd591bd91eaa6ce6d548627aa3094146cecc935f 15228 kind=1 arity=66
 leaf meta 0 "eve.retire/vec-header-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "A vector header's trie (what its count says it holds \xe2\x80\x94 n
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -36,8 +37,9 @@ leaf fn 10 "eve.retire/NIL"
 leaf fn 11 "lookup-value"
 leaf fn 12 "vs.core/num-not-equals"
 leaf fn 13 "\x02:vec"
-leaf fn 14 "conj"
-leaf fn 15 "\x02:leaf"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "conj"
+leaf fn 16 "\x02:leaf"
 inline eve.slab-io/read-i32
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

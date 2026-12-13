@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.Util/__form4
+source src/clojure/lang/Util.vs
+span sha256:952c07a56726a04851ac300a6448fad878ed3839577fa28ac82a65db20bdf897 26
+module meta meta.wasm sha256:82eb33b8b51c783ecdca6f4a84354ef8ee0b02b1ffb8c2336ecd35a986f3337c 482 kind=0
+leaf meta 0 "clojure.lang.Util/equiv"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

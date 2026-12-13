@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-delay-force
 source src/vs/core.vs
 span sha256:44548b189b2c6938269495004d9b6114aebf03e137ccb9c62a781136b8274214 483
-module fn fn.wasm sha256:539f861d427c355cd41736fe6b8197c22892865fed86aa7e8137b8c8f633f6f5 1227 kind=1
+module fn fn.wasm sha256:c976f1b714bc7b2ef0859f0445ebbb077b7bb221af171e94923d80e4a1ade4c5 1247 kind=1
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -15,7 +15,8 @@ leaf fn 8 "values-equal"
 leaf fn 9 "vs.core/rt-rethrow"
 leaf fn 10 "vs.core/rt-try0"
 leaf fn 11 "vs.core/rt-thrown?"
-leaf fn 12 "vs.core/rt-atom-write!"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-atom-write!"
 inline vs.core/-atom-or-volatile?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

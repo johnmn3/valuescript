@@ -1,0 +1,10 @@
+vs-record 1
+name eve.jlog/__form52
+source vendor/eve/src/eve/jlog.cljc
+span sha256:a9be2ec1f6f3c2765c51b48e7b7a7eb1351d9aca69f539055cf5737837174928 882
+module meta meta.wasm sha256:c23afb4b935f1bf059c082489a5156e97602cf751bbbcc333818753346b846d7 481 kind=0
+leaf meta 0 "eve.jlog/encode-record"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

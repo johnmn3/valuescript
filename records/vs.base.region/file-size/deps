@@ -1,0 +1,5 @@
+get
+vs.base.region/OP_SIZE
+vs.base.region/check!
+vs.base.region/request!
+vs.macros/defn-core

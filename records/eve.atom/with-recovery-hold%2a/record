@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/with-recovery-hold*
 source vendor/eve/src/eve/atom.cljc
 span sha256:0c2fc12da320e24b4715f73277d82284fe205065fdc245fa771ecc772df8f8b4 1402
-module meta meta.wasm sha256:fcb2aa30133740f11f09415432ff88d80682ceae7f9f3e6d74efa387c6a81b83 1313 kind=0
-module fn fn.wasm sha256:0c573ddd797e201e9cc3ef5cd71a3fe543d7c36f713b96b4feebfc605ec005c1 2930 kind=1 arity=66
+module meta meta.wasm sha256:e70b8bc527e6ffaaaeb6b38a6fd3f646b3026d589987080b9c3e6a2360ebf81e 1323 kind=0
+module fn fn.wasm sha256:d1c97ac1cc7f5f0c6823d6841ed67e355b9c63204ff0b229d4063732a06d261b 2942 kind=1 arity=66
 leaf meta 0 "eve.atom/with-recovery-hold*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "Run (f) holding the domain's recovery hold, ROOT_HOLD = HOLD_RECOVE
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
 leaf meta 12 "\x01f"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
@@ -50,15 +51,16 @@ leaf fn 24 "vs.core/num-neg?"
 leaf fn 25 "vs.core/rt-lng-bits"
 leaf fn 26 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf fn 27 "vs.core/rt-ptc-fn"
-leaf fn 28 "apply"
-leaf fn 29 "Thread/sleep"
-leaf fn 30 "vs.core/num-inc"
-leaf fn 31 "clo-3f3a4828d11b8eab"
-leaf fn 32 "clo-3f9d2ddfc92dd254"
-leaf fn 33 "try-runtime"
+leaf fn 28 "vs.core/rt-vec-lit"
+leaf fn 29 "apply"
+leaf fn 30 "Thread/sleep"
+leaf fn 31 "vs.core/num-inc"
+leaf fn 32 "clo-3f3a4828d11b8eab"
+leaf fn 33 "clo-3f9d2ddfc92dd254"
+leaf fn 34 "try-runtime"
 inline eve.atom/wait-hold-clear!
 inline eve.mem/-atomic-rmw?
 inline eve.mem/-cas-i32!
 inline eve.mem/-with-file-lock
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

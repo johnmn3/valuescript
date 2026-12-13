@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Math/__form18
+source src/java/lang/Math.vs
+span sha256:6d68d86f69075479b695a5c7f214185fc806733532c9e9abecb2943367d4afbc 29
+module meta meta.wasm sha256:47ef6249c024575a6da309d506579f49c2477dd6f25e8c64e7489131412d8741 479 kind=0
+leaf meta 0 "java.lang.Math/log1p"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

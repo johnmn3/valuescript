@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/segments
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:9a9e689bd6c2ba5a5501453f7d94730101e04f9b0171120624e348809af80325 633
-module meta meta.wasm sha256:588ab1729c0bf13ebd71db95afe8dcd93105ade4a629f83f4dc7e07fdb95925a 994 kind=0
-module fn fn.wasm sha256:9fe3d5687701e1490117eb93dcb58b050fcba6c03cd94f447715a5123e9cb1aa 540 kind=1 arity=65
+module meta meta.wasm sha256:b47881c67bd026c384f98bbda94f34b0b6d4a8e84609e9546f78f9e91c6de631 1008 kind=0
+module fn fn.wasm sha256:614331eb52dc6996d2cf728c3162524834b528561c1c2059cf55ddf080dbb23c 540 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/segments"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "=>>'s plan of a thread: each [form qhead] classified, the consecutive registered transducers grouped into runs\x0a   ({:kind :par} chunk-separable, {:kind :seq} not), every other form a {:kind :step} of its own."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01form-heads"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-798e5a7cb0b907da"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-8e2fd588658e422f"
 leaf fn 1 "reduce"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

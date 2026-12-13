@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/pop-queue!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:676c5fa0674aea32606cd69d3e533ca8403d6fdc0af6412c0aaf5ba6a1f04d85 309
-module meta meta.wasm sha256:27ab1fa72f138d7ea65c64ae66af7c81b56996f20222dc56f6b268459b2fc3f5 990 kind=0
-module fn fn.wasm sha256:83b630f185976f6208f6d9b13dde61cac86aa12f586db798a144a7a1df588c2f 706 kind=1 arity=65
+module meta meta.wasm sha256:e21946bd0e08c6d28a6c357a402c250cdc8b074245d4649316c145dcd89e7557 1004 kind=0
+module fn fn.wasm sha256:02c11a61b4c434fb2ec5608028855ac9f33ba6b295ee8df132d15f4245c61f58 706 kind=1 arity=65
 leaf meta 0 "eve.thread-host/pop-queue!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,18 +16,19 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The head of queue-atom, or nil. The owner is the only consumer and senders only append, so the head a\x0a   swap! retry sees is the head the committed swap removes."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01q"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "atom"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/rt-win-open"
 leaf fn 3 "vs.core/rt-win-q1"
 leaf fn 4 "vs.core/rt-win-q2"
-leaf fn 5 "clo-2d932b7595bd93eb"
+leaf fn 5 "clo-8c386ba42e4f4d1a"
 leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
 leaf fn 7 "deref"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

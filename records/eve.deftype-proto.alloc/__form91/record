@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.alloc/__form91
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:b3ce744302749b9c8dbbaefd67ce4d1ff81ab20b54e4e04fb1ad67d98fd1a99a 498
+module meta meta.wasm sha256:420d564ef1d7f5644beef32ae63d25fee6d0e76dee20cf1c8a0e5af97e326143 498 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/mark-allocated!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

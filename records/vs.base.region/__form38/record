@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.region/__form38
+source src/vs/base/region.vs
+span sha256:ed855b3e582628b35877e589346508830b32050406ef551647770817f12c924e 367
+module meta meta.wasm sha256:bcd22d64ac832d86358aff2f253becffb670288907826d5a2bfc51c62ba52324 483 kind=0
+leaf meta 0 "vs.base.region/truncate!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

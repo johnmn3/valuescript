@@ -1,0 +1,11 @@
+vs-record 1
+name clo-27aee09606aa5e46
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-27aee09606aa5e46 clo-27aee09606aa5e46.wasm sha256:a6e37da2e47dfe50138eaa137ebdbe3bd5bc8c91645db5e12412ac7852638cf8 624 kind=1 cid=clo-27aee09606aa5e46 capc=2 argc=1 arity=67
+leaf clo-27aee09606aa5e46 0 "-rep"
+leaf clo-27aee09606aa5e46 1 "vs.core/rt-get-door"
+leaf clo-27aee09606aa5e46 2 "vs.core/prog--get--2"
+leaf clo-27aee09606aa5e46 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

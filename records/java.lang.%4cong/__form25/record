@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Long/__form25
+source src/java/lang/Long.vs
+span sha256:77474701c5ecb6fd6f2098412538cf9cacea100588f96da1031edf0661fd14fe 397
+module meta meta.wasm sha256:6bacdc6bcf3df7f2fe70fdf8b390bbadf84b075c6da82afd19c23ec98520fa76 495 kind=0
+leaf meta 0 "java.lang.Long/numberOfTrailingZeros"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.fast-proto/__form3
+source vendor/eve/src/eve/fast_proto.cljc
+span sha256:9c03a6fbb55f7eb3bc85cff63d8617d415cc47bdfe61de47d205e465b90754cd 1037
+module meta meta.wasm sha256:6667ec5d7198b4c884d1c0a11fd9dd261c08a7c269602e5fdb79ac78d708f39a 494 kind=0
+leaf meta 0 "eve.fast-proto/fast-satisfies?-impl"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

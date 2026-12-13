@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/byte-array?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:6eb90bf1f9a856b252ea36f173c8ccc776b7809be384018e688b01677b05a89e 183
-module meta meta.wasm sha256:4a6b2c5e8eb5b99f397f9d337f4c1c50d051e8bb9a6b02eb829bf48567cb4d51 893 kind=0
+module meta meta.wasm sha256:5e50addd4422a11c89797b85733c90689313ecf368c56e94e226baf68e82833d 907 kind=0
 module fn fn.wasm sha256:95c21bd352e7841dac24b3800fc3553cf86eded63c8d4c9bbfb1ec1969397d92 1393 kind=1 arity=65
 leaf meta 0 "eve.encoding/byte-array?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "x is a host byte array: what the flat writer and reader take as chunk bytes wherever a value itself might be\x0a   them."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "[B"
 leaf fn 1 "vs.interop/for-name"
 leaf fn 2 "map?"
@@ -35,4 +36,4 @@ leaf fn 11 "first"
 leaf fn 12 "rest"
 inline vs.interop/instance-of?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

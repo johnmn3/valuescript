@@ -1,0 +1,16 @@
+vs-record 1
+name clo-d88f1ea257c200e5
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-d88f1ea257c200e5 clo-d88f1ea257c200e5.wasm sha256:33b2aa46691fd1257431a3f4c1eb0a829cfe1b2645e8c88384571a1a4ef0f2ac 859 kind=1 cid=clo-d88f1ea257c200e5 capc=0 argc=1 arity=65
+leaf clo-d88f1ea257c200e5 0 "\x02:vs-lay--96311099"
+leaf clo-d88f1ea257c200e5 1 "vs.core/rt-slot-ref"
+leaf clo-d88f1ea257c200e5 2 "\x02:schema"
+leaf clo-d88f1ea257c200e5 3 "vs.core/rt-field"
+leaf clo-d88f1ea257c200e5 4 "clo-6b1c9ee48cc0dda3"
+leaf clo-d88f1ea257c200e5 5 "\x02:field-keys"
+leaf clo-d88f1ea257c200e5 6 "vs.core/rt-get-door"
+leaf clo-d88f1ea257c200e5 7 "vs.core/prog--get--2"
+leaf clo-d88f1ea257c200e5 8 "map"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-5886100efebcea84
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-5886100efebcea84 clo-5886100efebcea84.wasm sha256:00b71023b4a6f660450955cadc93e8018386d211ea43ccdd861af9eab6de27de 631 kind=1 cid=clo-5886100efebcea84 capc=2 argc=1 arity=67
+leaf clo-5886100efebcea84 0 "-store-i32!"
+leaf clo-5886100efebcea84 1 "vs.core/rt-get-door"
+leaf clo-5886100efebcea84 2 "vs.core/prog--get--2"
+leaf clo-5886100efebcea84 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,24 @@
+vs-record 1
+name clo-1540af5a0c7eb759
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:50008a95430c32aa195746fe7898352d0823b1ce1b79edbcacafa982c82e9e17 1123
+module clo-1540af5a0c7eb759 clo-1540af5a0c7eb759.wasm sha256:ceccc9392886dfb910d40d78ca1b933acd118a54ec607bee0621a52e87b30ec6 1462 kind=1 cid=clo-1540af5a0c7eb759 capc=2 argc=1 arity=67
+leaf clo-1540af5a0c7eb759 0 "\x02:type-io"
+leaf clo-1540af5a0c7eb759 1 "vs.core/rt-get-door"
+leaf clo-1540af5a0c7eb759 2 "vs.core/prog--get--2"
+leaf clo-1540af5a0c7eb759 3 "identity"
+leaf clo-1540af5a0c7eb759 4 "vs.core/rt-kvmap-own"
+leaf clo-1540af5a0c7eb759 5 "vs.core/prog-h-lin-asis?"
+leaf clo-1540af5a0c7eb759 6 "clo-7c92f45bacb8e710"
+leaf clo-1540af5a0c7eb759 7 "reduce-kv"
+leaf clo-1540af5a0c7eb759 8 "clo-f3bcc5a659309bf2"
+leaf clo-1540af5a0c7eb759 9 "vs.core/prog-h-lin-seal"
+leaf clo-1540af5a0c7eb759 10 "\x02:reader-active?"
+leaf clo-1540af5a0c7eb759 11 "vs.core/rt-vec-lit"
+leaf clo-1540af5a0c7eb759 12 "assoc-in"
+leaf clo-1540af5a0c7eb759 13 "merge"
+leaf clo-1540af5a0c7eb759 14 "lookup-value"
+leaf clo-1540af5a0c7eb759 15 "update"
+leaf clo-1540af5a0c7eb759 16 "\x02:type-key"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

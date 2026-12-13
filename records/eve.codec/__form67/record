@@ -1,0 +1,10 @@
+vs-record 1
+name eve.codec/__form67
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:fb4238285ffe5d6f95cd49e663bd50a7fccaa9bb419ba083c635f89c2bc57483 802
+module meta meta.wasm sha256:c148e967486f1a97de4ac70993af28b9c665771eb241d3fa149ef42727b19f31 488 kind=0
+leaf meta 0 "eve.codec/flat-map->eve-bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

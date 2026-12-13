@@ -2,7 +2,7 @@ vs-record 1
 name clo-9d4964f991c224ea
 source vendor/eve/src/eve/vec.cljc
 span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
-module clo-9d4964f991c224ea clo-9d4964f991c224ea.wasm sha256:f18011269a93209ec5c7bdbbaa75dd6fa63d4971d7363fe2614c80c41eb54a9b 5848 kind=1 cid=clo-9d4964f991c224ea capc=0 argc=2 arity=66
+module clo-9d4964f991c224ea clo-9d4964f991c224ea.wasm sha256:705f734f58371229acde2942fd7483c21c53a564fb491860871eed9dd8c5461b 5942 kind=1 cid=clo-9d4964f991c224ea capc=0 argc=2 arity=66
 leaf clo-9d4964f991c224ea 0 "\x02:vs-lay--163166450"
 leaf clo-9d4964f991c224ea 1 "vs.core/rt-slot-ref"
 leaf clo-9d4964f991c224ea 2 "\x02:sio__"
@@ -62,7 +62,8 @@ leaf clo-9d4964f991c224ea 55 "identical?"
 leaf clo-9d4964f991c224ea 56 "vs.core/rt-lng-bits"
 leaf clo-9d4964f991c224ea 57 "vs.core/num-ge"
 leaf clo-9d4964f991c224ea 58 "eve.vec/nth-impl"
-leaf clo-9d4964f991c224ea 59 "nth"
-leaf clo-9d4964f991c224ea 60 "vs.core/num-inc"
+leaf clo-9d4964f991c224ea 59 "vs.core/rt-nth-door"
+leaf clo-9d4964f991c224ea 60 "vs.core/prog--nth--2"
+leaf clo-9d4964f991c224ea 61 "vs.core/num-inc"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

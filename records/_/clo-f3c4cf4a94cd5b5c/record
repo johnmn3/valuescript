@@ -1,0 +1,10 @@
+vs-record 1
+name clo-f3c4cf4a94cd5b5c
+source vendor/eve/src/eve/tally.cljc
+span sha256:b8aa9762f1dbeec75fd7328265dcf2fdfb135992c010b0cb011261cf08839938 5771
+module clo-f3c4cf4a94cd5b5c clo-f3c4cf4a94cd5b5c.wasm sha256:d00c76d571bb2454d3f7957cca6cf0b14cee607430a37e299f515986c840fc6a 540 kind=1 cid=clo-f3c4cf4a94cd5b5c capc=2 argc=1 arity=67
+leaf clo-f3c4cf4a94cd5b5c 0 "deref"
+leaf clo-f3c4cf4a94cd5b5c 1 "concat"
+leaf clo-f3c4cf4a94cd5b5c 2 "into"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.portable-crypto/sha384
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:cacef7bd7cfe1da77d04643398589c409752618c6e0826447d5d0fd28538cfbe 72
-module meta meta.wasm sha256:021ad97cdc867c0438585b24d4f7cc932e1c906e1ef1910d58ca1e915d153984 815 kind=0
+module meta meta.wasm sha256:8b0a3382b7494b3d3e1bf6733d5ee808acf319cc615f5db61d4d7aa5d2e8f7f9 829 kind=0
 module fn fn.wasm sha256:2460cf9694593245165b9273c3984ec415aa9b350457db40f22b50f04a59a8dd 544 kind=1 arity=65
 leaf meta 0 "eve.net.portable-crypto/sha384"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "the 48-byte SHA-384 digest"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "eve.net.sha512/H0-384"
 leaf fn 2 "lookup-value"
@@ -27,4 +28,4 @@ leaf fn 3 "eve.net.sha512/digest"
 leaf fn 4 "subvec"
 inline eve.net.sha512/sha384
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

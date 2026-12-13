@@ -1,0 +1,14 @@
+vs-record 1
+name clo-a4a698ef60b26530
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:8d88bc6233a8c864fc008a49a13344f51579d52625da62a67b7ab3127bf39b88 4316
+module clo-a4a698ef60b26530 clo-a4a698ef60b26530.wasm sha256:cc32223fd6fec4c0e5d180d89a6faa1161666208c223444b89d0255134e109db 698 kind=1 cid=clo-a4a698ef60b26530 capc=0 argc=1 arity=65
+leaf clo-a4a698ef60b26530 0 "\x02:name"
+leaf clo-a4a698ef60b26530 1 "vs.core/rt-get-door"
+leaf clo-a4a698ef60b26530 2 "vs.core/prog--get--2"
+leaf clo-a4a698ef60b26530 3 "identity"
+leaf clo-a4a698ef60b26530 4 "\x02:type-class"
+leaf clo-a4a698ef60b26530 5 "\x02:type-hint"
+leaf clo-a4a698ef60b26530 6 "vs.core/rt-vec-lit"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

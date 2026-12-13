@@ -6,7 +6,7 @@ module value value.wasm sha256:f06fb4707e07e629b58f754beccc55d4372370ae44bec55f1
 module meta meta.wasm sha256:36296f4443158c217375ff5f5cb351fdc250283ef2b473fcf3e2364db85f6720 492 kind=0
 module value.1 value.1.wasm sha256:680fe1f136be5dea184a96d3f54b145d824ece995c63a8b7414dc12de5f8e529 511 kind=2 fname=eve.obj.impl%2fzhcap_c_map
 module meta.1 meta.1.wasm sha256:49571d98a0ff91a1838af2aa9987e0e1d534dde075b0f99ddc1d50df481af07e 489 kind=0
-module meta.2 meta.2.wasm sha256:a1d5ea6cc492691b417fbdaa967878b270158473d964416c221686022b82c008 921 kind=0
+module meta.2 meta.2.wasm sha256:5e08183bcc82f6bbeacb47602fe7f968274cce860393a16fed7d61059579028b 935 kind=0
 leaf value 0 "eve.obj.impl/zhcap_c_reduce"
 leaf value 1 "reduce"
 leaf value 2 "vs.core/rt-var-of"
@@ -35,13 +35,14 @@ leaf meta.2 8 "\x02:doc"
 leaf meta.2 9 "The schema bytes of field-map, padded so 4 + their length is a multiple of 8."
 leaf meta.2 10 "\x02:arglists"
 leaf meta.2 11 "\x01field-map"
-leaf meta.2 12 "\x02:private"
-leaf meta.2 13 "zipmap"
-leaf meta.2 14 "list"
-leaf meta.2 15 "merge"
-leaf meta.2 16 "vs.core/prog-h-def-meta!"
+leaf meta.2 12 "vs.core/rt-vec-lit"
+leaf meta.2 13 "\x02:private"
+leaf meta.2 14 "zipmap"
+leaf meta.2 15 "list"
+leaf meta.2 16 "merge"
+leaf meta.2 17 "vs.core/prog-h-def-meta!"
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 inline eve.obj.impl/align-offset
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

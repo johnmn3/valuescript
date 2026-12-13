@@ -2,19 +2,20 @@ vs-record 1
 name eve.flat.sister/chunk-var
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:1e4380e99ff56780996d537629aac49095311e666a02ac2fa9263843e1d4c96b 2270
-order 1000000
-module fn fn.wasm sha256:6617641323a6ce3a7c35aa700805ae9d4ed59dd91c985f741925a7d57f9e50b2 1064 kind=1 arity=65
+order 1
+module fn fn.wasm sha256:c87cffa33f1d7411d6ed75ba3a6d338f261ac456885a49d7b804a125afa12f66 1139 kind=1 arity=65
 leaf fn 0 "eve.flat.sister/chunk-vars"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "get"
-leaf fn 4 "clo-b346ae60be637d56"
-leaf fn 5 "clo-6edcb9c3156eb1b6"
-leaf fn 6 "try-runtime"
-leaf fn 7 "vs.core/rt-win-open"
-leaf fn 8 "vs.core/rt-win-q1"
-leaf fn 9 "vs.core/rt-win-q2"
-leaf fn 10 "assoc"
-leaf fn 11 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "clo-b346ae60be637d56"
+leaf fn 6 "clo-08ddaa6fcba25d63"
+leaf fn 7 "try-runtime"
+leaf fn 8 "vs.core/rt-win-open"
+leaf fn 9 "vs.core/rt-win-q1"
+leaf fn 10 "vs.core/rt-win-q2"
+leaf fn 11 "assoc"
+leaf fn 12 "vs.core/prog-h-state-swap-stmt4"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

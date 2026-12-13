@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Random/__form13
+source src/java/util/Random.vs
+span sha256:72ad7d072420d452781fcd29836e17315405951616185fa03583d415d3aa8fc4 170
+module meta meta.wasm sha256:2dad930d7f9475593496dd55e684f0bc1289ca1f85cd032f966eb68b635254f5 481 kind=0
+leaf meta 0 "java.util.Random/-pow2"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

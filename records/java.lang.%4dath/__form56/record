@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Math/__form56
+source src/java/lang/Math.vs
+span sha256:53cdf717c614a4a234584f9729386d8811320104947d6681c69bae3545e24b65 45
+module meta meta.wasm sha256:abcf2d5c53d6268112b9830bcd6681b5efd60efe26c4683e606c7f9a7c97a9e7 485 kind=0
+leaf meta 0 "java.lang.Math/divideExact"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.TimeZone/__form23
+source src/java/util/TimeZone.vs
+span sha256:2e4a46afa11d29b72ae1d790f368fdb0c1a46f98b125585c934ca1cfcc360d3e 183
+module meta meta.wasm sha256:4e928c6082c6754f449552de947cf9a9f6b851913ed69a09f8738af105107990 490 kind=0
+leaf meta 0 "java.util.TimeZone/-last-sunday"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

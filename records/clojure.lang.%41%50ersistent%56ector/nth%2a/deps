@@ -1,0 +1,8 @@
+<
+>=
+clojure.lang.APersistentVector/ioobe!
+count
+nth
+vs.core/num-integer?
+vs.macros/and-core
+vs.macros/defn-core

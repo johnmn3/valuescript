@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/int32-array-from
 source vendor/eve/src/eve/array.cljc
 span sha256:41276ea59fff8964eea408869dc9cd68c4eff8f6aac9ad6bca78df60002a5b21 138
-module meta meta.wasm sha256:52e7ae401593a18985b50e178a81888bf2ea997b0da99e810d83c2e5170cab93 858 kind=0
+module meta meta.wasm sha256:c842cc0dd6caa1306f28cd45b56c5d6611cef90dc433d51da4dd03040225c3ad 872 kind=0
 module fn fn.wasm sha256:55e7e1146533a7747e3de46811e4091528999c486990ab1bd1dc369f2bb9a03a 463 kind=1 arity=65
 leaf meta 0 "eve.array/int32-array-from"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Create an int32 array from a collection. Alias for (eve-array :int32 coll)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01coll"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:int32"
 leaf fn 1 "eve.array/eve-array"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

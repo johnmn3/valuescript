@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/-write
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:436a8b8a029581517962b12de8c6993d57b842b413df824d511719bcc397d5be 36
-module meta meta.wasm sha256:13bc937f8deb64d64f71aa92f3da78f9d33a1f25010dba1938bc6c6c491cb550 721 kind=0
+module meta meta.wasm sha256:1ac0b01cdd658e62eebe99a162c16b76d4a2888f4fc6715ec85b1e83f7f89694 735 kind=0
 module fn fn.wasm sha256:a00fd6604b9a6cc63af446bcf72ccb8ed61fb11fe441b8418466128697b37a32 501 kind=1 arity=66
 leaf meta 0 "eve.core/-write"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,12 +15,13 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01w"
 leaf meta 10 "\x01s"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "write"
 leaf fn 1 "str"
 leaf fn 2 "vs.interop/invoke"
 inline eve.encoding/write!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

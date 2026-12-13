@@ -1,0 +1,16 @@
+vs-record 1
+name clo-986f1e5cb1c09ea6
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
+module clo-986f1e5cb1c09ea6 clo-986f1e5cb1c09ea6.wasm sha256:21e216d85bf35fdeb722a9b67fac010a455d03bf57afb1a1707cbcb234b611f5 729 kind=1 cid=clo-986f1e5cb1c09ea6 capc=0 argc=1 arity=65
+leaf clo-986f1e5cb1c09ea6 0 "\x02:running"
+leaf clo-986f1e5cb1c09ea6 1 "\x02:shutdown"
+leaf clo-986f1e5cb1c09ea6 2 "set"
+leaf clo-986f1e5cb1c09ea6 3 "\x02:state"
+leaf clo-986f1e5cb1c09ea6 4 "vs.core/rt-get-door"
+leaf clo-986f1e5cb1c09ea6 5 "vs.core/prog--get--2"
+leaf clo-986f1e5cb1c09ea6 6 "contains?"
+leaf clo-986f1e5cb1c09ea6 7 "\x02:stopped"
+leaf clo-986f1e5cb1c09ea6 8 "assoc"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

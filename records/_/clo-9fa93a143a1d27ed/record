@@ -1,0 +1,20 @@
+vs-record 1
+name clo-9fa93a143a1d27ed
+source vendor/eve/src/eve/jlog.cljc
+span sha256:a93213a3dff13ef92d3b0948a46da1e1b39bea140e17a3f06ff790c7f241f518 443
+module clo-9fa93a143a1d27ed clo-9fa93a143a1d27ed.wasm sha256:49c3d3c13c515c7e91ecdc842ffa97a8142051ef531178364ffae3c10856536d 1181 kind=1 cid=clo-9fa93a143a1d27ed capc=0 argc=2 arity=66
+leaf clo-9fa93a143a1d27ed 0 "eve.jlog/K_COMMIT"
+leaf clo-9fa93a143a1d27ed 1 "lookup-value"
+leaf clo-9fa93a143a1d27ed 2 "\x02:kind"
+leaf clo-9fa93a143a1d27ed 3 "vs.core/rt-get-door"
+leaf clo-9fa93a143a1d27ed 4 "vs.core/prog--get--2"
+leaf clo-9fa93a143a1d27ed 5 "=="
+leaf clo-9fa93a143a1d27ed 6 "eve.jlog/K_NOREDO"
+leaf clo-9fa93a143a1d27ed 7 "\x02:body"
+leaf clo-9fa93a143a1d27ed 8 "eve.jlog/body-rid"
+leaf clo-9fa93a143a1d27ed 9 "nth"
+leaf clo-9fa93a143a1d27ed 10 "vs.core/prog--get--3"
+leaf clo-9fa93a143a1d27ed 11 "vs.core/num-max"
+leaf clo-9fa93a143a1d27ed 12 "assoc"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

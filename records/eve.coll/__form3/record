@@ -1,0 +1,10 @@
+vs-record 1
+name eve.coll/__form3
+source vendor/eve/src/eve/coll.cljc
+span sha256:72bbaf32ca04e9e81c21ccb356c1ee3b62ef7246ab570b0fcd196837e93fc208 411
+module meta meta.wasm sha256:488bac1fca8fbc404548d96cc2cdf53a2a16b0d99c2c612d8a7b73d0cef3bff7 483 kind=0
+leaf meta 0 "eve.coll/compare-indexed"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -29,11 +29,14 @@ vs.core/num-mul
 vs.core/num-not-equals
 vs.core/num-sub
 vs.core/num-zero?
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

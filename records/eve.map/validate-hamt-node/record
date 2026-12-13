@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/validate-hamt-node
 source vendor/eve/src/eve/map.cljc
 span sha256:8d5d762aa6cc945e9ddd34f51c110c328a2bba6a40cdcf3807a7bd99329bd354 1537
-module meta meta.wasm sha256:027f40aa387726297bcf192b699745412b68791c44affee8d9e23a1721342254 948 kind=0
-module fn fn.wasm sha256:24d80530178a0d36612d3018d6fe5976afee6429dfb22de193cec5b8f0b5ae07 13441 kind=1 arity=69
+module meta meta.wasm sha256:4f920e6cae839cc6077562acaa788a4f363a182e1f884bd10b9642d55a6329a2 946 kind=0
+module fn fn.wasm sha256:a98bcfe01790852f65309fb6a403239eef0edc38e8eb3ed9272a39016c72085e 13357 kind=1 arity=69
 leaf meta 0 "eve.map/validate-hamt-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,11 +20,12 @@ leaf meta 12 "\x01slab-off"
 leaf meta 13 "\x01depth"
 leaf meta 14 "\x01visited"
 leaf meta 15 "\x01errors-acc"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "=="
@@ -81,4 +82,4 @@ inline eve.map/validate-slab-offset
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

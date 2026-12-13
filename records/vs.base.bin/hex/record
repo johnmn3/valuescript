@@ -2,7 +2,6 @@ vs-record 1
 name vs.base.bin/hex
 source src/vs/base/bin.vs
 span sha256:9233145fa8590e9146144fe1ec686bf647cb7d91dd89d7bea3eacbb805c63be7 86
-order 1000000
 module fn fn.wasm sha256:81ef8dc5602e4fa206bebf9af2591399dc10367a79e57f17ed096ca8eada8279 844 kind=1 arity=65
 leaf fn 0 "vs.base.bin/bin"
 leaf fn 1 "count"
@@ -16,4 +15,4 @@ leaf fn 8 "str"
 leaf fn 9 "persistent!"
 leaf fn 10 "apply"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

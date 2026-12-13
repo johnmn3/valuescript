@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.cell/__form30
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:e7eaeacb84f5bb1dbbdc52a99732c3111cb97f7f824b53b2b4e5a9bdf37c3847 60
+module meta meta.wasm sha256:c55b92514cb1f5a5abdcba5d0e9229307d801e7abccb0ebb7ee402465b3104ae 486 kind=0
+leaf meta 0 "eve.thread.cell/running-top"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

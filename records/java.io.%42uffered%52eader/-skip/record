@@ -2,8 +2,7 @@ vs-record 1
 name java.io.BufferedReader/-skip
 source src/java/io/BufferedReader.vs
 span sha256:d6d10d72f079a14b2ddf040a69c6f799aa57521cf2857c0fa86a80b9dfdee6a9 798
-order 1000000
-module fn fn.wasm sha256:2136dd1cc8bc4fd55e3504ecb317ae5f4b4baa242dd8e339a175db70605770d9 4000 kind=1 arity=66
+module fn fn.wasm sha256:a20e14d0dd8b6f7d8ab0f62069f3ecc452c884e9349de10493d6291c94e38019 3992 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "\x02:message"
@@ -35,15 +34,16 @@ leaf fn 27 "\x02:closed"
 leaf fn 28 "java.io.IOException"
 leaf fn 29 "Stream closed"
 leaf fn 30 "\x02:mk"
-leaf fn 31 "\x02:lim"
-leaf fn 32 "subvec"
-leaf fn 33 "\x02:cap"
-leaf fn 34 "nth"
-leaf fn 35 "\x02:in"
-leaf fn 36 "-readChars"
-leaf fn 37 "vs.interop/invoke"
-leaf fn 38 "into"
-leaf fn 39 "\x02:slf"
-leaf fn 40 "values-equal"
+leaf fn 31 "vs.core/rt-vec-lit"
+leaf fn 32 "\x02:lim"
+leaf fn 33 "subvec"
+leaf fn 34 "\x02:cap"
+leaf fn 35 "nth"
+leaf fn 36 "\x02:in"
+leaf fn 37 "-readChars"
+leaf fn 38 "vs.interop/invoke"
+leaf fn 39 "into"
+leaf fn 40 "\x02:slf"
+leaf fn 41 "values-equal"
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

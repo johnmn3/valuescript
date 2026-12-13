@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/type-layout
 source vendor/eve/src/eve/tally.cljc
 span sha256:5cc6d6e13f85e1b4cbbcdf1d96d6684537fde2488c4bd4c166c212e9c3f7aef1 462
-module meta meta.wasm sha256:2757b51909f95a3eac0009b6b7314c56ff812973bad8a6aa5e450ffb4454d06d 1032 kind=0
-module fn fn.wasm sha256:62c3f7da2d64039f7fe11397a7f4b648388e05bee81a39d762c3f51e84633cb1 10926 kind=1 arity=66
+module meta meta.wasm sha256:944b92c1b84448e9f60a7fd018c6a82d223e4cf05efbdb4c9cdda723cee23228 1042 kind=0
+module fn fn.wasm sha256:9279ae7a7d0debe144b3d960ed55e77b099b5796ab20c4a287b833aae29bb1bc 11100 kind=1 arity=66
 leaf meta 0 "eve.tally/type-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "The reference fields [[field-offset kind] \xe2\x80\xa6] of the eve-
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -34,9 +35,10 @@ leaf fn 8 "eve.deftype-proto.serialize/type-refs-registry"
 leaf fn 9 "lookup-value"
 leaf fn 10 "deref"
 leaf fn 11 "vs.core/num-int"
-leaf fn 12 "get"
-leaf fn 13 "mmap/i32"
+leaf fn 12 "vs.core/rt-get-door"
+leaf fn 13 "vs.core/prog--get--2"
+leaf fn 14 "mmap/i32"
 inline eve.deftype-proto.serialize/type-refs
 inline eve.slab-io/read-u8
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

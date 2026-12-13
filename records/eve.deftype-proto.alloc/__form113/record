@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.alloc/__form113
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:23a1bcb83e3df7f0515c816825674ba468a348ff92eabe1d278d20a417ce75b7 191
+module meta meta.wasm sha256:197a288093e30bd4c447e852c20893d6311d9ba63b268be791e1601c261d911d 502 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/release-domain-sio!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

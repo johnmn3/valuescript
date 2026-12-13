@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.region/__form31
+source src/vs/base/region.vs
+span sha256:4762cbd591a8efdd6182cc3b243450a6ffd8106cd80448594861ef1911546203 421
+module meta meta.wasm sha256:03d50c721408c0e06ea986f13335d6830ac2ca41aa4c8fb918f660c0e0618a9f 487 kind=0
+leaf meta 0 "vs.base.region/try-map-file!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

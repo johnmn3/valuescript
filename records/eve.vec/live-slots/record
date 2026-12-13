@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/live-slots
 source vendor/eve/src/eve/vec.cljc
 span sha256:f625ad7c2313a2f5ca41950fe0f885a3cc7c3d015c01e411317fbda42c392f72 303
-module meta meta.wasm sha256:587bec3b5148d89bfb5f51ac26ddf9a28c8b44cdeb061beeb47a1e1f78b7ae37 977 kind=0
+module meta meta.wasm sha256:7565c920679a921f86a5e34ec1cdbbeb072510c6527d75f6c9e1ce9ad62dea05 983 kind=0
 module fn fn.wasm sha256:9a2247213d654eb2bb26ce8502b80ed209a9e34d20cc5bd383cc1e9a2d910ceb 1882 kind=1 arity=67
 leaf meta 0 "eve.vec/live-slots"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01toff"
 leaf meta 12 "\x01base"
 leaf meta 13 "\x01sh"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "eve.vec/NODE_SIZE"
@@ -34,4 +35,4 @@ leaf fn 7 "vs.core/num-min"
 leaf fn 8 "vs.core/num-le"
 leaf fn 9 "vs.core/num-bnot"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

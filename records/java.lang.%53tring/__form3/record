@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.String/__form3
+source src/java/lang/String.vs
+span sha256:1f123bf5eac0e5335be33e3152b79c3c15bf18a791be8933615461230b03a56d 109
+module meta meta.wasm sha256:c36d4306ffb5b9e0537cfc3c40c3f2899237b9823d504b13fcaed21b756c92dc 486 kind=0
+leaf meta 0 "java.lang.String/from-units"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

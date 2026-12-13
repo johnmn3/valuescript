@@ -1,0 +1,10 @@
+vs-record 1
+name eve.hamt-util/__form18
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:28466e752196d39266f3dce914b37aec22a04c3a76759b8055531a4cc51aab6d 152
+module meta meta.wasm sha256:9a65e52e20b8a10d0027474b8356fdb46745d6d8b94487df600bfc8561a70560 483 kind=0
+leaf meta 0 "eve.hamt-util/read-u32le"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

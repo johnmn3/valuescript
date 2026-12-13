@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat-io/__form36
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:6580f550905f79c23802d68452b19eb6cc9876404bac0456a1015b4431731942 134
+module meta meta.wasm sha256:c9f25c587c89c12c1de6d9fb5dbc5e01cbde91df2f01ea642f0bd45d23010d29 480 kind=0
+leaf meta 0 "eve.flat-io/buf-align"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

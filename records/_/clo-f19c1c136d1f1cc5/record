@@ -1,9 +1,0 @@
-vs-record 1
-name clo-f19c1c136d1f1cc5
-source src/vs/base/bin.vs
-span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
-module clo-f19c1c136d1f1cc5 clo-f19c1c136d1f1cc5.wasm sha256:346b45fc78c52d8bbf19b9bed4c5ca38e4eb3f65acd3218e5b3e37d1465583b6 570 kind=1 cid=clo-f19c1c136d1f1cc5 capc=1 argc=1 arity=66
-leaf clo-f19c1c136d1f1cc5 0 "clo-9122bdc3206ca43b"
-leaf clo-f19c1c136d1f1cc5 1 "lazy-seq*"
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.int32/__form3
+source vendor/eve/adapters/int32/vs/src/eve/int32.vs
+span sha256:64fef9567a18b88a3985d6f1a51cc9d4abe1776de1feef771628c53dc429b393 217
+module meta meta.wasm sha256:8207db0b3b6b759a277b8299e7e4688d0a6b2189416533ba24afcf1d11503517 473 kind=0
+leaf meta 0 "eve.int32/rotl"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

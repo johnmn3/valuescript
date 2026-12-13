@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/held-anywhere?
 source vendor/eve/src/eve/guard.clj
 span sha256:666b59f3fac9fcacc4b9288305f3616a8a8db8ee579769afb642eb666904d84e 174
-module meta meta.wasm sha256:1efc04c3d3231f3bee4849548e84b0048cc28b93fdb94cc897988bd81fe57182 801 kind=0
-module fn fn.wasm sha256:5665363537fdfaccee0dd3d16005aded3b33d5468e0eef947220e47f1c48160d 950 kind=1 arity=66
+module meta meta.wasm sha256:e3d29d222f8cd91f5449e2b060dd8de31b3b14ac49248622a0ff031f68c779a4 814 kind=0
+module fn fn.wasm sha256:bb5cff864e8090263fdeee525e98eb3bbf94a848867716cbf63932d1dcbf994d 1042 kind=1 arity=66
 leaf meta 0 "eve.guard/held-anywhere?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,16 +15,18 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ext"
 leaf meta 10 "\x01k"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-3bd1aec5f7159b6b"
 leaf fn 1 "\x02:held"
-leaf fn 2 "get"
-leaf fn 3 "deref"
-leaf fn 4 "some"
-leaf fn 5 "\x02:parent"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "deref"
+leaf fn 5 "some"
+leaf fn 6 "\x02:parent"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

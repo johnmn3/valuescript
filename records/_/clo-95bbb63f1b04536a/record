@@ -1,0 +1,11 @@
+vs-record 1
+name clo-95bbb63f1b04536a
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-95bbb63f1b04536a clo-95bbb63f1b04536a.wasm sha256:23495cc65436f695a663e8624a664af28c1de41e02b41b9ce4c38b4182b1ada4 632 kind=1 cid=clo-95bbb63f1b04536a capc=2 argc=1 arity=67
+leaf clo-95bbb63f1b04536a 0 "-byte-length"
+leaf clo-95bbb63f1b04536a 1 "vs.core/rt-get-door"
+leaf clo-95bbb63f1b04536a 2 "vs.core/prog--get--2"
+leaf clo-95bbb63f1b04536a 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

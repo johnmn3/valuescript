@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/root-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b43aaf081c2912f46bd48d90b43cbf4f8843093f163096bdcfcbc6ba55466bf3 1108
-module meta meta.wasm sha256:a9c7ebbc4fb3eef95941776f1d27b5f15673f940b534b718d3743ab586c4bfec 895 kind=0
+module meta meta.wasm sha256:ab6ceb18abdc234bf0a1c81667ba1eb32f71d5e909161ac264b6c7d7e9b8d835 909 kind=0
 module fn fn.wasm sha256:911bfa55c7ef02c1dde3bcd93577d0e64cd8b766a9d702dfd17b623894ddcf31 6117 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/root-handle?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "h reads its chunk's root (its chunk's bytes are its value's), not a node\x0a   nested inside a larger value's chunk."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01h"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -84,4 +85,4 @@ inline eve.flat.chunk/IHandlePos--vs-sat?
 inline eve.flat.chunk/IRowHandle--vs-sat?
 inline eve.flat.source/-sister-source
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

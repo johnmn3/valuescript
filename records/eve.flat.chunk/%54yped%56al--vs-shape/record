@@ -3,17 +3,18 @@ name eve.flat.chunk/TypedVal--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5506761282da26ae1c2043cc43d5707c24e53c15245513b4e7921943b6c8c401 35
 order 1
-module value value.wasm sha256:748d5a18faa59b0703f74867a468194ef1ec9b73ce7babc8cfdd298c36e76b19 598 kind=2
+module value value.wasm sha256:eb654480cc08c38a278317b2b1571a7bddccc59bd971a3dd4715be904e2a0062 614 kind=2
 module meta meta.wasm sha256:2a6d9f57ee7a21b49a7efc83bc3ffab18bfb73402a0badd33eca800eaa846a43 498 kind=0
-module meta.1 meta.1.wasm sha256:026a62df7118df6f330ebe74ec8413345a51edb46e40fb2ac1bf7ac9f37355c5 778 kind=0
-module meta.2 meta.2.wasm sha256:7d4b9fd2f0733b42c2d0521c89b2f7791de2a8661c13c5fe9583d1c43f2220ea 766 kind=0
+module meta.1 meta.1.wasm sha256:d61c75f01cbf7153c8f5c867abb755929b5ef77098348d264fa96be37f2f81ba 788 kind=0
+module meta.2 meta.2.wasm sha256:3c0db26cfb669b525580637df3abf5ab8f09bada99c3827cbe95c14b7f68c675 776 kind=0
 leaf value 0 "eve.flat.chunk/TypedVal--vs-shape"
 leaf value 1 "eve.flat.chunk/TypedVal"
 leaf value 2 "tkey"
 leaf value 3 "fp"
 leaf value 4 "fields"
-leaf value 5 "vs.core/prog-h-type-shape!"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 5 "vs.core/rt-vec-lit"
+leaf value 6 "vs.core/prog-h-type-shape!"
+leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/TypedVal--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -29,9 +30,10 @@ leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01tkey"
 leaf meta.1 10 "\x01fp"
 leaf meta.1 11 "\x01fields"
-leaf meta.1 12 "list"
-leaf meta.1 13 "merge"
-leaf meta.1 14 "vs.core/prog-h-def-meta!"
+leaf meta.1 12 "vs.core/rt-vec-lit"
+leaf meta.1 13 "list"
+leaf meta.1 14 "merge"
+leaf meta.1 15 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.flat.chunk/->TypedVal"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -44,8 +46,9 @@ leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01tkey"
 leaf meta.2 10 "\x01fp"
 leaf meta.2 11 "\x01fields"
-leaf meta.2 12 "list"
-leaf meta.2 13 "merge"
-leaf meta.2 14 "vs.core/prog-h-def-meta!"
+leaf meta.2 12 "vs.core/rt-vec-lit"
+leaf meta.2 13 "list"
+leaf meta.2 14 "merge"
+leaf meta.2 15 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

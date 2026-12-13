@@ -2,8 +2,8 @@ vs-record 1
 name eve.types/rewrite-method
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:ef641b47da6e3a436e36f5510c690fe15351b1520c3928ebb226d1189b452f19 165
-module meta meta.wasm sha256:2d23880b2d32adf4e1d48b692cfff212ba071617c2907572f64b84be4037bd5b 887 kind=0
-module fn fn.wasm sha256:c5a8f19323942f68edc4a9f68120a2c887ce0a54e545b32fb2b36c49460574dc 826 kind=1 arity=65
+module meta meta.wasm sha256:3f1f21541e5c21665e52c0ddf4aabea5c3111f3227980904946bcc8fd015ace0 901 kind=0
+module fn fn.wasm sha256:d9f995bf649da905e125255f02b92eef02b287e2cf4d4433ddd339db6fdefdb4 932 kind=1 arity=65
 leaf meta 0 "eve.types/rewrite-method"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,22 +17,24 @@ leaf meta 9 "\x02:keys"
 leaf meta 10 "\x02:as"
 leaf meta 11 "\x01args"
 leaf meta 12 "\x01body"
-leaf meta 13 "\x01m"
-leaf meta 14 "zipmap"
-leaf meta 15 "\x02:private"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01m"
+leaf meta 15 "zipmap"
+leaf meta 16 "\x02:private"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:args"
-leaf fn 3 "get"
-leaf fn 4 "identity"
-leaf fn 5 "\x02:body"
-leaf fn 6 "cons"
-leaf fn 7 "eve.types/bound-names"
-leaf fn 8 "clo-091866dc34a97348"
-leaf fn 9 "map"
-leaf fn 10 "assoc"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:body"
+leaf fn 7 "cons"
+leaf fn 8 "eve.types/bound-names"
+leaf fn 9 "clo-b1c5e297fba7c2c2"
+leaf fn 10 "map"
+leaf fn 11 "assoc"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

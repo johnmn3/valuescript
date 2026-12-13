@@ -5,4 +5,4 @@ span sha256:3bdc06a7f0f2da892352fcff824073e9a0c314781831412c67d42378785df6d7 71
 module fn fn.wasm sha256:c45bec4de4d15c13cd242fb544d9e6a6f069360fbad52c60b6d745bd9c14f631 355 kind=1
 leaf fn 0 "vs.core/num-addp"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-865244d92504dd03
+source vendor/eve/src/eve/hamt_batch.cljc
+span sha256:ac53c5e991cfae8637ab43051d35cdf7d75321da4142acc647768b582ba31636 713
+module clo-865244d92504dd03 clo-865244d92504dd03.wasm sha256:a09c269ed5deeada0732ce5b1f848c412ca945518a67f40063f2ba3659aed771 723 kind=1 cid=clo-865244d92504dd03 capc=0 argc=2 arity=66
+leaf clo-865244d92504dd03 0 "clo-532aaf86198d98be"
+leaf clo-865244d92504dd03 1 "keep-indexed"
+leaf clo-865244d92504dd03 2 "first"
+leaf clo-865244d92504dd03 3 "assoc"
+leaf clo-865244d92504dd03 4 "conj"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

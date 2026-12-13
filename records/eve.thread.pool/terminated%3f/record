@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/terminated?
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:52d4c9a94a5a18045a863832607017e531984a36dcefdab66f5d0e2dff0546fe 39
-module meta meta.wasm sha256:b75b97371a8152b9865bdeb14db463b88a5d9f512e757ba7b03c3ca4b33f95b3 729 kind=0
+module meta meta.wasm sha256:d10b511456256923be130a86ff337c7b8f9f36c3e248c0cb1ec5d322be0ff7aa 746 kind=0
 module fn fn.wasm sha256:40c2efd3506ae10d8cef75c32b6a10f25226b69d818362fa33d3fa4748388d94 501 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/terminated?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,11 +14,12 @@ leaf meta 6 "\x01terminated?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01p"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/IExecutor--vs-t--terminated?"
 leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.thread.pool/-terminated?
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

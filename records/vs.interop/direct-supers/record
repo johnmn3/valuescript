@@ -2,8 +2,7 @@ vs-record 1
 name vs.interop/direct-supers
 source src/vs/interop.vs
 span sha256:e6fda2f8003cc8620ed118d31ad5c9148a596a913fa79ec7eb4d4341fc235cd5 390
-order 1000000
-module fn fn.wasm sha256:bf9c1c79b3d10efd086cfa4d79f79329a537d010092b4aed250523eef842fdfc 1581 kind=1 arity=65
+module fn fn.wasm sha256:910de2205c856482e722f520ee983953689943b16e945ea3929fdd2d154b26e5 1605 kind=1 arity=65
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -14,9 +13,10 @@ leaf fn 6 "vs.interop/registry"
 leaf fn 7 "merge"
 leaf fn 8 "java.lang.Object"
 leaf fn 9 "values-equal"
-leaf fn 10 "\x02:super"
-leaf fn 11 "\x02:interfaces"
-leaf fn 12 "vec"
-leaf fn 13 "cons"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "\x02:super"
+leaf fn 12 "\x02:interfaces"
+leaf fn 13 "vec"
+leaf fn 14 "cons"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

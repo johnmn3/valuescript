@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/hash-map
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
-order 1000000
-module fn fn.wasm sha256:56909b41ef22b0b445d008898dac5e1e133315a36d810386338aac268b0973b8 2060 kind=1 arity=65 rest=1
+order 1
+module fn fn.wasm sha256:a7c0e7c89e04e6407b4e864e11a0d70500c7ee50c1eacb114168a51f46c8c5db 2082 kind=1 arity=65 rest=1
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"
 leaf fn 2 "lookup-value"
@@ -18,18 +18,19 @@ leaf fn 10 "zipmap"
 leaf fn 11 "ex-info"
 leaf fn 12 "throw-error"
 leaf fn 13 "identity"
-leaf fn 14 "nth"
-leaf fn 15 "eve.map/build-batch-map"
-leaf fn 16 "clo-799ec86ecd316c62"
-leaf fn 17 "partition"
-leaf fn 18 "mapv"
-leaf fn 19 "eve.map/NIL_OFFSET"
-leaf fn 20 "vs.core/num-long"
-leaf fn 21 "vs.core/rt-lng-bits"
-leaf fn 22 "eve.map/write-map-header!"
-leaf fn 23 "eve.map/EveHashMap--vs-shape"
-leaf fn 24 "\x02:vs-lay-184380227"
-leaf fn 25 "vs.core/rt-struct-alloc-t"
-leaf fn 26 "vs.core/rt-struct-set-mut"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "nth"
+leaf fn 16 "eve.map/build-batch-map"
+leaf fn 17 "clo-799ec86ecd316c62"
+leaf fn 18 "partition"
+leaf fn 19 "mapv"
+leaf fn 20 "eve.map/NIL_OFFSET"
+leaf fn 21 "vs.core/num-long"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "eve.map/write-map-header!"
+leaf fn 24 "eve.map/EveHashMap--vs-shape"
+leaf fn 25 "\x02:vs-lay-184380227"
+leaf fn 26 "vs.core/rt-struct-alloc-t"
+leaf fn 27 "vs.core/rt-struct-set-mut"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

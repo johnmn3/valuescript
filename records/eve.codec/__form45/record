@@ -1,0 +1,10 @@
+vs-record 1
+name eve.codec/__form45
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:5bdf79bce21484f89d4f6139807e0e5d8b6543a3f0be2b32f36936eebe3530ea 249
+module meta meta.wasm sha256:86a92e2dc12da9ae3b6e939cce28a4552bb872a1e265f9ec5c92c99e788682d3 478 kind=0
+leaf meta 0 "eve.codec/read-twos"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

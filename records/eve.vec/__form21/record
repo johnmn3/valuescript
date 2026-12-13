@@ -1,0 +1,10 @@
+vs-record 1
+name eve.vec/__form21
+source vendor/eve/src/eve/vec.cljc
+span sha256:3db24d2037a9a7d9ef71f5582aeda5e5e73efbf735a13123f874c39fb0e25248 94
+module meta meta.wasm sha256:9e1e46844f001a126f00f112c64f8bfa7d78908f4954f715d165dc448fe47a8b 476 kind=0
+leaf meta 0 "eve.vec/node-set!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

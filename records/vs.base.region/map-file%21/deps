@@ -1,0 +1,9 @@
+get
+vs.base.region/OP_MAP
+vs.base.region/check!
+vs.base.region/request!
+vs.base.region/reserve!
+vs.base.region/round-up
+vs.core/rt-kvmap-own
+vs.macros/defn-core
+vs.macros/or-core

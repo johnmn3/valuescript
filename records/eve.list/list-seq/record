@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/list-seq
 source vendor/eve/src/eve/list.cljc
 span sha256:61799815771d1b6e1816f2efd739d4cb043d80a7e55fff7aad8159d81ecb82fb 704
-module meta meta.wasm sha256:612eaa9bfb9e0847b1a959949578842223438c0c491ea27b92cd0a417768a3d0 1342 kind=0
+module meta meta.wasm sha256:ba140da6267992b1fe57b2a8dd8e26f14d210fa525fd45de03a356656cd6549d 1348 kind=0
 module fn fn.wasm sha256:8e0b251f86502259f9945403134684c0efe86259a0265e3c7a1fd267f98d3574 922 kind=1 arity=67
 leaf meta 0 "eve.list/list-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
 leaf meta 13 "\x01remaining"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-pos?"
 leaf fn 1 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 2 "lookup-value"
@@ -30,4 +31,4 @@ leaf fn 3 "vs.core/num-not-equals"
 leaf fn 4 "clo-c363b26e44f4412e"
 leaf fn 5 "lazy-seq*"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

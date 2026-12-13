@@ -1,0 +1,4 @@
+java.lang.Double/parseDouble
+java.lang.Number/->double
+number?
+vs.macros/defn-core

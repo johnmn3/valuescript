@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/bytes-cmp
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:cb2a6998e1246c9e9ced37723e4a7ccaaa91dac571aef6cbd843eabca7f93b6d 416
-module meta meta.wasm sha256:66012c5f11537fa1b978fa8e011330902d88198814db1c185045d3200730d6dc 1002 kind=0
+module meta meta.wasm sha256:bac6ede227e241aa12b7f189f305b4e8adb0322400cce5c2c79dd300de662c6b 996 kind=0
 module fn fn.wasm sha256:193fd996587bb87d1def8003f23a3db3341545e3476c2bac58f800beee5b1c65 3918 kind=1 arity=70
 leaf meta 0 "eve.flat-io/bytes-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -21,10 +21,11 @@ leaf meta 13 "\x01n"
 leaf meta 14 "\x01bs"
 leaf meta 15 "\x01boff"
 leaf meta 16 "\x01bn"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-add"
@@ -40,4 +41,4 @@ leaf fn 11 "vs.core/num-bnot"
 inline eve.flat-io/hb
 inline eve.flat-io/u8
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

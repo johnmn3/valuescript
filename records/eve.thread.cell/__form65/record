@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.cell/__form65
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:a0e3c4ca1758e514af52a01f71c5d32afbc9e96d9e2cf8a2ccdc3fb6898d1a1a 128
+module meta meta.wasm sha256:d821ac1235a2e52b17c44af7256e48274bd58fe7c59f02cbeda15f17b8541507 491 kind=0
+leaf meta 0 "eve.thread.cell/unblock-running!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

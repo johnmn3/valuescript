@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Integer/__form20
+source src/java/lang/Integer.vs
+span sha256:937868b80b7bb13a9e58fbc7a650c0d15807923f00f5e182a7609b295229cf88 34
+module meta meta.wasm sha256:87ca8550794e2dd4cb6e62247694203bd7cb23592692296df9f691c9c651e09f 480 kind=0
+leaf meta 0 "java.lang.Integer/max"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

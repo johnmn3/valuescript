@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/unblock-running!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:a0e3c4ca1758e514af52a01f71c5d32afbc9e96d9e2cf8a2ccdc3fb6898d1a1a 128
-module meta meta.wasm sha256:939ffcd0f76c7cdf5cf4d2461e0dca51c06db4ecab6f78520e687fb8816ad9b7 782 kind=0
-module fn fn.wasm sha256:3300a45e78163a829032b6838de007f12fa4d2fe1f24855730750488a2b176de 1203 kind=1 arity=64
+module meta meta.wasm sha256:4282671e5215079c12e6492dc714ede4b079bedb47b6c305f6229c347c0627ad 800 kind=0
+module fn fn.wasm sha256:70da96aa6c2eeee47acb0656217e269c1b1583e2578c1ef5c99466d2bb6da1f5 1434 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/unblock-running!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,22 +13,26 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01unblock-running!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x02:private"
-leaf meta 10 "zipmap"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/*loop*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:st"
-leaf fn 3 "get"
-leaf fn 4 "deref"
-leaf fn 5 "\x02:running"
-leaf fn 6 "peek"
-leaf fn 7 "nth"
-leaf fn 8 "clo-3d6d8c5328f12f51"
-leaf fn 9 "compare-and-set!"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/rt-same?"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "deref"
+leaf fn 7 "\x02:running"
+leaf fn 8 "peek"
+leaf fn 9 "nth"
+leaf fn 10 "clo-e35f92437deb67dc"
+leaf fn 11 "compare-and-set!"
+leaf fn 12 "vs.core/rt-vec-lit"
 inline eve.thread.cell/cas!
 inline eve.thread.cell/running-top
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form150
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:a8d40ee6fc901e4775e15fd3d898da15d586c54606a52a6c4065e0d57779c33d 228
+module meta meta.wasm sha256:fdc604bf558e627e1898820c4d3112dff187ccd1516656942d9b69e36bc36609 484 kind=0
+leaf meta 0 "eve.flat.chunk/emit-i32le"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

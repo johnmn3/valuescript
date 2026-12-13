@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.pool/__form90
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:908b5b9e060ce619f56e821e8b127c3b5d8efd7d51ff5491a0d95505354fd3d2 204
+module meta meta.wasm sha256:12ebdb31b081859a70da3b8faacf06f4795d6a4d89bb3c05cc0f565aa87a0e15 517 kind=0
+leaf meta 0 "eve.thread.pool/pmap-default"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.vec/__form51
+source vendor/eve/src/eve/vec.cljc
+span sha256:d738c927ae45df3f67b59f11003141f972cf9ecadd18ead7c3ed2df7a3e1addd 1364
+module meta meta.wasm sha256:ddbd2bca2ee596445c1ea7982b8fce8b5725017cb403385ceaa374b711054b3e 493 kind=0
+leaf meta 0 "eve.vec/retire-replaced-trie-path!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

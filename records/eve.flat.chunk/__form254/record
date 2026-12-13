@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form254
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 1803
+module meta meta.wasm sha256:53b40b87b120fbb96d312c1d49b5778228faf9e6418d847c014999c9caf28e5b 485 kind=0
+leaf meta 0 "eve.flat.chunk/materialize"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

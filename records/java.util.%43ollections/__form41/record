@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Collections/__form41
+source src/java/util/Collections.vs
+span sha256:756a63056cb5245ed232f415d1d70faeb8f8503ef84f526b69298bd5022dbbbb 28
+module meta meta.wasm sha256:aa3a01220e591033f6d190b6579a12fd0424f529eb0e8027c57c5c99fee3d6a5 494 kind=0
+leaf meta 0 "java.util.Collections/singletonList"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

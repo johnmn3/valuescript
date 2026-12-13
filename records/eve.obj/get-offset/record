@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/get-offset
 source vendor/eve/src/eve/obj.cljc
 span sha256:162e29f84645fcf522f88541827c1e839af50c3e85c52895a0dd4c5008bcda91 131
-module meta meta.wasm sha256:01a82da26b6599bf98ab068a5b382dc022012548794474e8aa4e24cb00d24720 837 kind=0
-module fn fn.wasm sha256:75211b70dbf249edaaa1aa1254ce0ff2501a975c492b3f9eba4c242c9d1f398c 511 kind=1 arity=65
+module meta meta.wasm sha256:52ba6e9878e2c995b7e8d8a2b059f9509d0481c42086d593ed55c60c7d73b411 851 kind=0
+module fn fn.wasm sha256:3f2ab3db4e1a9fb9be5bd68809862142877b7fa7b436d553593b7bd9de4cad99 586 kind=1 arity=65
 leaf meta 0 "eve.obj/get-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,13 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The object's block (its slab-qualified offset): what an :obj field holds."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01o"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf fn 1 "vs.core/rt-ptc-call1"
-leaf fn 2 "nth"
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
 inline eve.obj.impl/-obj-parts
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

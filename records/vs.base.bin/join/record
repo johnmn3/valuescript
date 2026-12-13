@@ -2,7 +2,6 @@ vs-record 1
 name vs.base.bin/join
 source src/vs/base/bin.vs
 span sha256:747e2f929593513425c69723407917488dcfe5f0bc440a89fbdc8cd65287ba57 742
-order 1000000
 module fn fn.wasm sha256:4b7f8896dfd4540509edc7a1dd83c3c38e54f2df06236db8e3c8b6e84ef9f733 896 kind=1 arity=65
 leaf fn 0 "empty?"
 leaf fn 1 "binary"
@@ -17,4 +16,4 @@ leaf fn 9 "clo-dc141804c30ae274"
 leaf fn 10 "vs.core/rt-strleaf-done"
 leaf fn 11 "vs.core/rt-bin-of"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

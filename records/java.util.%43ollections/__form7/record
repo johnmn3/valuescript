@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Collections/__form7
+source src/java/util/Collections.vs
+span sha256:c371da257b12fe679fbb51d617d6892b122c965a670a24bfdf31ab463e5d4dff 158
+module meta meta.wasm sha256:726e7b181bbd9f82a1f708cb22acab58d73406920f749253e13166b8fb8342db 486 kind=0
+leaf meta 0 "java.util.Collections/-view"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

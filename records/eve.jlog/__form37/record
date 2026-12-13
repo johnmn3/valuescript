@@ -1,0 +1,10 @@
+vs-record 1
+name eve.jlog/__form37
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9fcab8f9c667f7d8c70458c6c1b3e2dfb1557db4a945944a866cb8e22a443328 648
+module meta meta.wasm sha256:29b3be897019aeb35ada13dfcf88285a61558c97aa88627d97d7d7f4fa223e46 480 kind=0
+leaf meta 0 "eve.jlog/holder-dead?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

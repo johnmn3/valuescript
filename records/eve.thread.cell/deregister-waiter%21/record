@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/deregister-waiter!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:d8be72e7294f01e6ec90c0f80bee538cc6ba40b1051e6d8afc249ea7fe11a574 133
-module meta meta.wasm sha256:31db0860c957495358305934237f6375b5789d70ffd96f86140f62e24bb24a13 822 kind=0
-module fn fn.wasm sha256:b58a88e97ee19e39a5988be2f4a8d8249a9f1b1065dbd9067b498c507d9e7295 920 kind=1 arity=66
+module meta meta.wasm sha256:2c5a59bac5708ddcae89b10a46fb8c7620a776e5dbbfcddd73cebe3e632cf2cc 835 kind=0
+module fn fn.wasm sha256:b93d4de8edd388925c8879e3e8d244a1512a6d853254df23922c198aab5130bc 942 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/deregister-waiter!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,15 +15,17 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01e"
 leaf meta 10 "\x01addr"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-b3a15fadd4d21a37"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e3372ae9baa7c706"
 leaf fn 1 "deref"
 leaf fn 2 "compare-and-set!"
-leaf fn 3 "some?"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "some?"
 inline eve.thread.cell/cas!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

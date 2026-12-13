@@ -1,0 +1,10 @@
+vs-record 1
+name eve.jlog/__form66
+source vendor/eve/src/eve/jlog.cljc
+span sha256:d4bf41cda78b1485bdf8fac0fb861de031819998fd747f4503f439fee588c480 711
+module meta meta.wasm sha256:3af409514eeaf3bd94ed29e6e7e302024c54e37ad9c654c56c2871ef73f7277d 481 kind=0
+leaf meta 0 "eve.jlog/resolve-void!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

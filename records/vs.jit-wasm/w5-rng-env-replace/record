@@ -24,4 +24,4 @@ inline vs.jit-wasm/w5-rng-has-key
 inline vs.jit-wasm/w5-rng-hi-key
 inline vs.jit-wasm/w5-rng-lo-key
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

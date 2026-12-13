@@ -1,5 +1,4 @@
 apply
-clojure.core/get
 clojure.core/merge
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -8,10 +7,12 @@ eve.atom/lookup-or-create-mmap-atom!
 eve.atom/parse-persistent-atom-args
 eve.atom/persistent-atom
 eve.atom/resolve-heap-domain
-get
 list
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of
 vs.macros/defn-core

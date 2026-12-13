@@ -1,0 +1,11 @@
+vs-record 1
+name eve.atom/__form181
+source vendor/eve/src/eve/atom.cljc
+span sha256:0deaae8b4969de6b97f756bd0167a0d238106dbfc635a57a101ae947c9f46d8d 431
+module meta meta.wasm sha256:b1fbf7e2f3bf54c99ac3a9b372248ae24b0363ef379ea6fc88e254464a5e5e7d 513 kind=0
+leaf meta 0 "eve.atom/persistent-atom"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

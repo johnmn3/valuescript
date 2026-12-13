@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/utf16-units
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:a06952a7693af3fe4ea763002a7ba56b5f4e79ff987984ac64e01dfda002f934 438
-module meta meta.wasm sha256:02ec087e193a9406e3f420d9d0eebc13a17ed1951b6f7da4898c8e3ee5caf3b4 871 kind=0
-module fn fn.wasm sha256:360fe9e1989ffee4a9e94cda1dcd3ededae4abd5a20ea1eb45ab7f12866b4d44 1046 kind=1 arity=65
+module meta meta.wasm sha256:784d11a7ef795875344bd77c437e9ee71b6da1d53d5726280f0d0c78cc026a8c 885 kind=0
+module fn fn.wasm sha256:96386e5c92e844517fc0a1c445ab953acf08d38b594e6f735e4a026a5abb9885 1168 kind=1 arity=65
 leaf meta 0 "eve.encoding/utf16-units"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The UTF-16 code units of string s, as integers: a code point past U+FFFF as its surrogate pair."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01s"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq"
 leaf fn 1 "transient"
 leaf fn 2 "first"
@@ -29,8 +30,9 @@ leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "vs.core/num-quot"
 leaf fn 8 "vs.core/num-add"
-leaf fn 9 "conj!"
-leaf fn 10 "vs.core/num-mod"
-leaf fn 11 "persistent!"
+leaf fn 9 "vs.core/rt-conj-door"
+leaf fn 10 "vs.core/prog--conj!--2"
+leaf fn 11 "vs.core/num-mod"
+leaf fn 12 "persistent!"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

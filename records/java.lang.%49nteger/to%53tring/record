@@ -2,9 +2,8 @@ vs-record 1
 name java.lang.Integer/toString
 source src/java/lang/Integer.vs
 span sha256:236fb4a0a972e018ea58fdf4aabff7cdb3a06037f8f77a58a6abe3d24dc2da8a 165
-order 1000000
-module fn fn.wasm sha256:5fa8a5ad68ccd52f1f70b1c3dd68d66c7c1ed1da630db15c1ebff09948e1fbc5 865 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:742fb34e0f601a98e417446e6078b1b4827b700a2df3693907769a1c6c51c2cd 890 kind=1 arity=66
+module fn fn.wasm sha256:581ceebb9a89d99fa9bf3e8344f77040c3ff196a63f3392dd6509b1b0772885c 851 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:5c04862834ea608b94a78910728d45106b2a9d0a103f40973c13b2e52b9c9590 876 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -32,4 +31,4 @@ leaf fn.1 10 "vs.core/rt-kvmap-own"
 leaf fn.1 11 "throw-error"
 leaf fn.1 12 "java.lang.Number/integral->string"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

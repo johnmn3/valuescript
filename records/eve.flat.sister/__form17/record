@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.sister/__form17
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:3bfb46ab97bd31dbda27b4b7ae5f590c48fa1fd6e6fe831dca3e4ccfea93110e 242
+module meta meta.wasm sha256:ddb2c1fa60b4bf187c4cf7757011bc03fc3fe65aa6b4480729e335a6ba3e6e01 479 kind=0
+leaf meta 0 "eve.flat.sister/thaw"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

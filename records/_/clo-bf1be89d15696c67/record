@@ -1,0 +1,9 @@
+vs-record 1
+name clo-bf1be89d15696c67
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:c8068410eccc8135ffc5ec3d225a17bc67ff2e7ae1a1af33f90b1813e8e58603 259
+module clo-bf1be89d15696c67 clo-bf1be89d15696c67.wasm sha256:dd38b62fa826edfd1cf3316c62e7cd1acfbb8933c638b2d9f88b2b79eb2d59a7 648 kind=1 cid=clo-bf1be89d15696c67 capc=1 argc=2 arity=67
+leaf clo-bf1be89d15696c67 0 "vs.core/rt-nth-door"
+leaf clo-bf1be89d15696c67 1 "vs.core/prog--nth--2"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

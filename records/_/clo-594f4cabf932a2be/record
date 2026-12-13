@@ -2,11 +2,12 @@ vs-record 1
 name clo-594f4cabf932a2be
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
-module clo-594f4cabf932a2be clo-594f4cabf932a2be.wasm sha256:911fbd47f39d734ec18b09572e7530b085b93afe978e49eba7eb39ecb1c14674 656 kind=1 cid=clo-594f4cabf932a2be capc=0 argc=3 arity=67
+module clo-594f4cabf932a2be clo-594f4cabf932a2be.wasm sha256:5b454ffc1f9d9505e2c07b098b8afbd9e47354a33b6151a1b55014ed48c0eadf 680 kind=1 cid=clo-594f4cabf932a2be capc=0 argc=3 arity=67
 leaf clo-594f4cabf932a2be 0 "\x01eve.thread.future\x00Future"
 leaf clo-594f4cabf932a2be 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
 leaf clo-594f4cabf932a2be 2 "vs.core/rt-ptc-call1"
 leaf clo-594f4cabf932a2be 3 "\x02:e"
-leaf clo-594f4cabf932a2be 4 "eve.type-readers/write-tagged!"
+leaf clo-594f4cabf932a2be 4 "vs.core/rt-vec-lit"
+leaf clo-594f4cabf932a2be 5 "eve.type-readers/write-tagged!"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-b1c7804a38269de4
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-b1c7804a38269de4 clo-b1c7804a38269de4.wasm sha256:ca22c0097af4c8914ee2efde5b9c0a86a533c3954f7e6fda1c3c8e5deb9b4528 625 kind=1 cid=clo-b1c7804a38269de4 capc=2 argc=1 arity=67
+leaf clo-b1c7804a38269de4 0 "-hctx"
+leaf clo-b1c7804a38269de4 1 "vs.core/rt-get-door"
+leaf clo-b1c7804a38269de4 2 "vs.core/prog--get--2"
+leaf clo-b1c7804a38269de4 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

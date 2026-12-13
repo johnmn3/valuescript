@@ -1,0 +1,10 @@
+vs-record 1
+name eve.digest/__form11
+source vendor/eve/src/eve/digest.cljc
+span sha256:1db56b2fc3db4c6ce50bcca98c00a35642e093715a85341be242a52c0313aa7f 121
+module meta meta.wasm sha256:80d62369eca2aa7c79f6d8abbff696ce6ba14c6b05201425635828bf11e3cc65 478 kind=0
+leaf meta 0 "eve.digest/cas-ptr!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

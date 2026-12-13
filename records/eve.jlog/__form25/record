@@ -1,0 +1,10 @@
+vs-record 1
+name eve.jlog/__form25
+source vendor/eve/src/eve/jlog.cljc
+span sha256:423ec3eb2d8be031420fc6222e8b2b5ad01043bcac4aad2ee98c24a0593c1a6f 85
+module meta meta.wasm sha256:5c7a2c7a084bf58924ae53857babbc05a43784e1dc36a1b6186bd9d19d5f9e1c 476 kind=0
+leaf meta 0 "eve.jlog/slot-off"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

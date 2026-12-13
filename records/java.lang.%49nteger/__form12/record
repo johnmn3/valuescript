@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Integer/__form12
+source src/java/lang/Integer.vs
+span sha256:6627d5f434bdc9205fe29330783ea5cae3f4a3770f7b81dfe964121b63455c63 67
+module meta meta.wasm sha256:918db9502247caaa0b5e896ef8c3461d2a8af440ca75ab0f82768b67d5e3d13c 488 kind=0
+leaf meta 0 "java.lang.Integer/toHexString"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

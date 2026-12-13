@@ -2,8 +2,8 @@ vs-record 1
 name eve.region/file-lock!
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:5474e7d347bb0038d02fde52e1a9ab2226c7cdf3ef76e26c8a5c903c5a98ded4 435
-module meta meta.wasm sha256:7211c7f8bb4880605161d21498c9c481de778d64efa1922b4ee768e44bd8b42a 992 kind=0
-module fn fn.wasm sha256:fe0b97edfdd0a7232fa7039f24c2c1a42a2231793ea90ad56a47d17bacacc0b5 1040 kind=1 arity=66
+module meta meta.wasm sha256:ddb04ae848db0aaf4eb42d1fc9021cfc17ada46d4c8aee810e05843d2af57485 1002 kind=0
+module fn fn.wasm sha256:fd43b20f353e2ce79c48d5330c4ab6b200aa09a8bcaf8053f8c49c1dc351c1cc 1030 kind=1 arity=66
 leaf meta 0 "eve.region/file-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "Spin (5 ms naps, 30 s bound \xe2\x80\x94 the Node journal lock's sh
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01r"
 leaf meta 12 "\x01byte-off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.base.region/flock!"
 leaf fn 1 "eve.region: file lock timeout"
 leaf fn 2 "\x02:region"
@@ -36,4 +37,4 @@ leaf fn 10 "mmap/wait-i32"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.core/num-inc"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

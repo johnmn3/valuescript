@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.future/descriptor-of
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:fcfcb9ffa9f8f34ca60ea0d83be026fc4ce270469dccfc212badb7f3cc46d5a9 36
-module meta meta.wasm sha256:8303df25aaf8d406650e5b71dcc1ab747a17f0f940765b10c45bcc7d1affa632 737 kind=0
+module meta meta.wasm sha256:54aa91f7fa6b1663c94f61bb7764adcc6f83b346b15992e11ec8471acaef01b9 754 kind=0
 module fn fn.wasm sha256:beb0e6fe2c981f08d9cb43929abdd9d138c8aedcc76fa8637c6e7e823f6a4c90 510 kind=1 arity=65
 leaf meta 0 "eve.thread.future/descriptor-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,12 +14,13 @@ leaf meta 6 "\x01descriptor-of"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01f"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.future/IFuture--vs-t--entry"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "deref"
 inline eve.thread.future/-entry
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

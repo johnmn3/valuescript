@@ -1,0 +1,11 @@
+vs-record 1
+name eve.process-slab/__form1
+source vendor/eve/adapters/slab/heap/src/eve/process_slab.cljc
+span sha256:47123bf48d800f39c5cc0910a4f789c9131eecf55b1c55153a5b812a7f376398 177
+module meta meta.wasm sha256:7d00ea883926839f43f0c4da82814c61e6547822248ab54ce9963b8acc2ac064 511 kind=0
+leaf meta 0 "eve.process-slab/init!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

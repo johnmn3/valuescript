@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/__form124
+source src/java/lang/StrictMath.vs
+span sha256:9831009798236d067260501d295e34f99ed4284713e6c71f9d70b1655766214a 160
+module meta meta.wasm sha256:01049545d09e2b773411790e7958c36a55875a5df0aadb11c2ad31592d5c9406 489 kind=0
+leaf meta 0 "java.lang.StrictMath/toDegrees"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

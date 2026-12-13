@@ -1,0 +1,10 @@
+vs-record 1
+name eve.tally/__form18
+source vendor/eve/src/eve/tally.cljc
+span sha256:981404c898bcf5d88ff8c58a5c4312e4b2905ce11a25565196d2c8e37e846fdc 763
+module meta meta.wasm sha256:756a6f8b502ad36bff24a5851e2524a2883bac12a17b5f96adc899fe98f9c758 480 kind=0
+leaf meta 0 "eve.tally/varray-refs"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

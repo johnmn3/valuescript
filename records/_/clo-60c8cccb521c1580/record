@@ -2,7 +2,7 @@ vs-record 1
 name clo-60c8cccb521c1580
 source src/java/io/BufferedReader.vs
 span sha256:b9eae7fd26edb4402e92d2b722816eeb4526a5c144672306b2b11ae63abeb73c 68
-module clo-60c8cccb521c1580 clo-60c8cccb521c1580.wasm sha256:8f91deb55bf2017f49d7b343bb3fdffdff6b6a26b942b7070b0e9aaa5f000d5e 2230 kind=1 cid=clo-60c8cccb521c1580 capc=1 argc=2 arity=67
+module clo-60c8cccb521c1580 clo-60c8cccb521c1580.wasm sha256:e522629c1b4c54e222ccdfc1a847f9f96c6be78e40136e15d09cdf071d93edc4 2216 kind=1 cid=clo-60c8cccb521c1580 capc=1 argc=2 arity=67
 leaf clo-60c8cccb521c1580 0 "\x02:st"
 leaf clo-60c8cccb521c1580 1 "get"
 leaf clo-60c8cccb521c1580 2 "deref"
@@ -53,4 +53,4 @@ leaf clo-60c8cccb521c1580 46 "\x02:lcr"
 leaf clo-60c8cccb521c1580 47 "reset!"
 leaf clo-60c8cccb521c1580 48 "apply"
 layout value collection
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

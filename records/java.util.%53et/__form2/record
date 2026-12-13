@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.Set/__form2
+source src/java/util/Set.vs
+span sha256:edb6c3ab560719d53876e3272ffd0fde6732a9a315182235f3d0caee3f91f782 282
+module meta meta.wasm sha256:965b899afe712064312f7851138a1d945da378e9d5c8d06d46caea9b8308cfc1 629 kind=0
+leaf meta 0 "java.util.Set/of"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "\x01vajava.util.Set/of"
+leaf meta 3 "make-variadic-fn"
+leaf meta 4 "cons"
+leaf meta 5 "make-arity-fn"
+leaf meta 6 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

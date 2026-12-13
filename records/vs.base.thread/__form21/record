@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.thread/__form21
+source src/vs/base/thread.vs
+span sha256:b1cd76dd9aabf961942353b981862d8fc8be246b4ea820999c5ba10d8fac411d 42
+module meta meta.wasm sha256:e2ed21fe9784f518da75b8ca232aa04fc4e58b9bce79f2279b69155c72d9b451 488 kind=0
+leaf meta 0 "vs.base.thread/mesh-pool-size"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -3,10 +3,10 @@ name eve.core/Subvec--vs-shape
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
 order 1
-module value value.wasm sha256:e008c3c883b7125dba7462e5cd35df5257938594881bf32c92bc618a4f451030 599 kind=2
+module value value.wasm sha256:522a4b8c37aa3901bc901d484b84ff4a5051d693d245978a7b8a6b1d768c7e14 611 kind=2
 module meta meta.wasm sha256:050d6af0e8128f6b3489132f1b60264c7f2a9c5d2a28e992b726de6d36ad2a3a 490 kind=0
-module meta.1 meta.1.wasm sha256:68d61933af52adffd6e52d1e0d4abf6c3f50205503afbde4f8f557c24979f703 778 kind=0
-module meta.2 meta.2.wasm sha256:756e234d2d4271bfebc59155af6f913b922e1f3dafebea8b54aaaf313442eda4 766 kind=0
+module meta.1 meta.1.wasm sha256:6c6fc2ac04f9d28283da6a9dba8d9e8a7433d89e392b7f26e1da6572fb55861e 784 kind=0
+module meta.2 meta.2.wasm sha256:a203716542fb42b37c6ab0ec364d23d1bf95bc04a9a2f25a8550b2c176f16567 772 kind=0
 module meta.3 meta.3.wasm sha256:7636725c43299253b976819e8fba7fd4a135bbc55018de1310c05281a2527937 558 kind=0
 module meta.4 meta.4.wasm sha256:c851b7041f0453bef83b60220f56e3682556d155e4cd7e1f89d9f8a4585d0573 857 kind=0
 module meta.5 meta.5.wasm sha256:841062e2c863c2b7294d8a13c73478da12a8ef04db13e6ea4cbd6a0ebdcd9044 558 kind=0
@@ -26,8 +26,9 @@ leaf value 2 "v"
 leaf value 3 "start"
 leaf value 4 "end"
 leaf value 5 "meta"
-leaf value 6 "vs.core/prog-h-type-shape!"
-leaf value 7 "vs.core/rt-def-set!"
+leaf value 6 "vs.core/rt-vec-lit"
+leaf value 7 "vs.core/prog-h-type-shape!"
+leaf value 8 "vs.core/rt-def-set!"
 leaf meta 0 "eve.core/Subvec--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -44,9 +45,10 @@ leaf meta.1 9 "\x01v"
 leaf meta.1 10 "\x01start"
 leaf meta.1 11 "\x01end"
 leaf meta.1 12 "\x01meta"
-leaf meta.1 13 "list"
-leaf meta.1 14 "merge"
-leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.1 13 "vs.core/rt-vec-lit"
+leaf meta.1 14 "list"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.core/->Subvec"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -60,9 +62,10 @@ leaf meta.2 9 "\x01v"
 leaf meta.2 10 "\x01start"
 leaf meta.2 11 "\x01end"
 leaf meta.2 12 "\x01meta"
-leaf meta.2 13 "list"
-leaf meta.2 14 "merge"
-leaf meta.2 15 "vs.core/prog-h-def-meta!"
+leaf meta.2 13 "vs.core/rt-vec-lit"
+leaf meta.2 14 "list"
+leaf meta.2 15 "merge"
+leaf meta.2 16 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.core/ICounted"
 leaf meta.3 1 "lookup-value"
 leaf meta.3 2 "eve.core/Subvec"
@@ -180,4 +183,4 @@ leaf meta.15 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.15 11 "-with-meta"
 leaf meta.15 12 "vs.core/prog-h-ptab-put!"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

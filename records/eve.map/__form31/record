@@ -1,0 +1,10 @@
+vs-record 1
+name eve.map/__form31
+source vendor/eve/src/eve/map.cljc
+span sha256:699a5d52c6b10f9dfef6a3143c48bac46a930e32568f5c92cdfed7f08b6992d5 495
+module meta meta.wasm sha256:72fe9bf4f7837ed313300a4dca0e374b3e1e0acd02ac6a846e2e97e0d506d9ac 476 kind=0
+leaf meta 0 "eve.map/write-kv!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.coalesc/__form48
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:0bac0adf2c47557e9dedb1b476cd6f63f4040aa269f7a71174217e630f787922 474
+module meta meta.wasm sha256:134c234729386650f00661f186e6265d5258223c3edad30d7a6b47a5523dbf20 500 kind=0
+leaf meta 0 "eve.deftype-proto.coalesc/desc-rung-field"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

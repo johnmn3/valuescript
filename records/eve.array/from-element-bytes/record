@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/from-element-bytes
 source vendor/eve/src/eve/array.cljc
 span sha256:5295c6ee7d3f21863954acbfc3dab3a5dff75a78882273f151430721e21663fa 195
-module meta meta.wasm sha256:01952f70a12aa47bf750283bf78df8db78726215409a0862e1fd7b6d4161e191 830 kind=0
+module meta meta.wasm sha256:211a55b4812f8c8035baa3e55b1675b631b1963d60b6a24d900354abb6d703ac 839 kind=0
 module fn fn.wasm sha256:991c103024dd05f198cf99de1863eb0b69240dfc1925e190708ad5416bce0169 5469 kind=1 arity=67
 leaf meta 0 "eve.array/from-element-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01type-kw"
 leaf meta 10 "\x01n"
 leaf meta 11 "\x01bs"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/eve-array-uninit"
 leaf fn 1 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -47,4 +48,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/write-bytes!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

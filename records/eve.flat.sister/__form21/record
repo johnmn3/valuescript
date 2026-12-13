@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.sister/__form21
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:7d391d767e6c4a2bb0a2e2c245f232ee8810e53058f3d21e723814306244d16e 931
+module meta meta.wasm sha256:3a452f097e38bf5800dd0f0f1bdae0984278eae791a3249a5301737e9a1778f6 486 kind=0
+leaf meta 0 "eve.flat.sister/read-nested"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

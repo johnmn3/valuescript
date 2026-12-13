@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Boolean/__form7
+source src/java/lang/Boolean.vs
+span sha256:06ff840cbb0f2b2f783c2677729b9e465dfb721371c6a0951d077d732e1f4593 36
+module meta meta.wasm sha256:b53e3bc85ac6504a0b9d9f1c5a5d68b12acd663e936aca7464f69e29c112c469 485 kind=0
+leaf meta 0 "java.lang.Boolean/hashCode"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

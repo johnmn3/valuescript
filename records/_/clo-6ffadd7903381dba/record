@@ -1,0 +1,25 @@
+vs-record 1
+name clo-6ffadd7903381dba
+source vendor/eve/src/eve/guard.clj
+span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
+module clo-6ffadd7903381dba clo-6ffadd7903381dba.wasm sha256:c8bd6e4ecffd17785f9dc4a866228e4c32b46c2e84d6d4d82e601b9f25959d63 1826 kind=1 cid=clo-6ffadd7903381dba capc=0 argc=2 arity=66
+leaf clo-6ffadd7903381dba 0 "\x02:v"
+leaf clo-6ffadd7903381dba 1 "vs.core/prog-h-raw-get"
+leaf clo-6ffadd7903381dba 2 "\x02:cell"
+leaf clo-6ffadd7903381dba 3 "\x02:vs-lay--536323654"
+leaf clo-6ffadd7903381dba 4 "vs.core/rt-slot-ref"
+leaf clo-6ffadd7903381dba 5 "\x02:open?"
+leaf clo-6ffadd7903381dba 6 "vs.core/rt-field"
+leaf clo-6ffadd7903381dba 7 "deref"
+leaf clo-6ffadd7903381dba 8 "\x02:parent"
+leaf clo-6ffadd7903381dba 9 "eve.guard: lazy eve value used after its guard extent closed (materialize it inside the extent)"
+leaf clo-6ffadd7903381dba 10 "\x02:eve.guard/closed"
+leaf clo-6ffadd7903381dba 11 "zipmap"
+leaf clo-6ffadd7903381dba 12 "ex-info"
+leaf clo-6ffadd7903381dba 13 "throw-error"
+leaf clo-6ffadd7903381dba 14 "eve.guard/wrap"
+leaf clo-6ffadd7903381dba 15 "lookup-value"
+leaf clo-6ffadd7903381dba 16 "vs.core/rt-get-door"
+leaf clo-6ffadd7903381dba 17 "vs.core/prog--get--2"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

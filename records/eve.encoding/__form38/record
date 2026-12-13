@@ -1,0 +1,10 @@
+vs-record 1
+name eve.encoding/__form38
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:a067fe5531c8d9cdd6f700b69ee7dc7010336aafc65e4980ad511a7b5ca4c0c0 28
+module meta meta.wasm sha256:1a3fb3ad6d739d35f71d2f2fd1baeaeecf07cedfe4d2dba4d5d0079b52e81917 483 kind=0
+leaf meta 0 "eve.encoding/host-array?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

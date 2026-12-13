@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/of-bytes
 source vendor/eve/src/eve/bin.cljc
 span sha256:8b0356ecee9ec23b97a117c2acb868f14b5c3f61fb6331d9379f5625b9918262 199
-module meta meta.wasm sha256:b55e068a2d040cf3495521ad4ca299f9dd486e11d389f75d098767a46f8e0567 941 kind=0
+module meta meta.wasm sha256:497b7153f74632c898e12e8a6139bbf01f8ccb06f5fc7d9da92e6e78346a544e 955 kind=0
 module fn fn.wasm sha256:f13ff240e2d549fa729df90a67b96dfb50ae5208563c8d10e358283d27429afb 1840 kind=1 arity=65
 leaf meta 0 "eve.bin/of-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,9 +20,10 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01bytes"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "byte-array"
 leaf fn 2 "vs.core/rt-scope-open-mark"
@@ -44,4 +45,4 @@ leaf fn 17 "vs.core/rt-struct-set-mut"
 inline eve.bin/copy-run
 inline eve.bin/view-bytes
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

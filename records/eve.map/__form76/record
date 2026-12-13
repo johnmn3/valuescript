@@ -1,0 +1,10 @@
+vs-record 1
+name eve.map/__form76
+source vendor/eve/src/eve/map.cljc
+span sha256:f35c84af3ff0b814768f700e771213b9005fa2ac70beb4747bd332c2d6e2ebfc 126
+module meta meta.wasm sha256:525eb2761b978619db5ff0e2f40207babb4963a74ab707fa49567e73cb49337d 488 kind=0
+leaf meta 0 "eve.map/untrack-debug-offset!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

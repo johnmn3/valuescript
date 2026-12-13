@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Arrays/__form28
+source src/java/util/Arrays.vs
+span sha256:9456238ab95091781726f4ba54849a9e91f3d5451535f4e378321c923559c4e6 256
+module meta meta.wasm sha256:92937f34f8c71bc621c3c4cff46ba6e44fd829c507c04dc5a12ce7d54454d0de 488 kind=0
+leaf meta 0 "java.util.Arrays/-index-check"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

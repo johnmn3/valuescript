@@ -1,0 +1,19 @@
+vs-record 1
+name clo-f438ffd1aee02622
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:ebc26f4836aa47d46175528471fd3664591be62c5f89ab262fbf852f9a6791d6 302
+module clo-f438ffd1aee02622 clo-f438ffd1aee02622.wasm sha256:849f1b352e83217c81dec42f07d8e83e78de83e4df9961190208c1d6a8224a31 993 kind=1 cid=clo-f438ffd1aee02622 capc=1 argc=1 arity=66
+leaf clo-f438ffd1aee02622 0 "map?"
+leaf clo-f438ffd1aee02622 1 "Eve tagged type expects a field map"
+leaf clo-f438ffd1aee02622 2 "\x02:tag"
+leaf clo-f438ffd1aee02622 3 "\x01eve.thread.future\x00Promise"
+leaf clo-f438ffd1aee02622 4 "\x02:value"
+leaf clo-f438ffd1aee02622 5 "vs.core/rt-kvmap-own"
+leaf clo-f438ffd1aee02622 6 "ex-info"
+leaf clo-f438ffd1aee02622 7 "throw-error"
+leaf clo-f438ffd1aee02622 8 "\x02:e"
+leaf clo-f438ffd1aee02622 9 "vs.core/rt-get-door"
+leaf clo-f438ffd1aee02622 10 "vs.core/prog--get--2"
+leaf clo-f438ffd1aee02622 11 "\x02:token"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

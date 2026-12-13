@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.sha256/__form8
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:388aafa63f199fdf08020eb1a56063fe53fa1e42eeacc2cb34df154c1fe5315c 330
+module meta meta.wasm sha256:99e401af64134b94d7dafa4f959324b75b9f95446dc13cd72f730d5248817ba8 482 kind=0
+leaf meta 0 "eve.net.sha256/schedule"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

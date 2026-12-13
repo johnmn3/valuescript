@@ -2,7 +2,7 @@ vs-record 1
 name eve.types/bound-names
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:da3aa04a40a3409d63669fdaf41e2d9b8650644d2eb64a157e506099d9fa4c33 1194
-module meta meta.wasm sha256:9cad94e3d71b7bac25b6d2ea75d8dd598f4804756ca222eea9c01ab7a41e967a 1021 kind=0
+module meta meta.wasm sha256:630721f5709428e9e30322083d7b70ab4e759e0dca71287f6a448571a2ad0430 1035 kind=0
 module fn fn.wasm sha256:920e32d46f5b1c597cff0178212c28321fdab508229893c1b287c44598b815f7 627 kind=1 arity=65
 leaf meta 0 "eve.types/bound-names"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Every symbol a form binds anywhere (fn and method params, let / loop / letfn bindings, destructuring), as names \xe2\x80\x94\x0a   written in the forms VS's macro evaluator runs (no volatile, no clojure.string)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01form"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-c58ba8e03ec99b3b"
 leaf fn 1 "coll?"
 leaf fn 2 "lookup-value"
@@ -29,4 +30,4 @@ leaf fn 4 "tree-seq"
 leaf fn 5 "mapcat"
 leaf fn 6 "set"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

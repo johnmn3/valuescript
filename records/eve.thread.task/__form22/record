@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.task/__form22
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:17839d73c76be1e4b199c148a0733fff3e5c372ddd83e267fc024fa562dd349d 225
+module meta meta.wasm sha256:fd1a06b82f6c7b5ee3c174e0e77dfff09e97b5435fb9f27086f2760769bf6f55 489 kind=0
+leaf meta 0 "eve.thread.task/refuse-closure"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

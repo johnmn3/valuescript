@@ -2,7 +2,7 @@ vs-record 1
 name eve.platform/hash-unordered
 source vendor/eve/src/eve/platform.cljc
 span sha256:7eec67fa02c438ce823e67a000e6c8f5274d9ed290a13b87c025b48bfb023ac6 188
-module meta meta.wasm sha256:e40ca395c43fc8098fbb8210c34bc36402c2dc555e18f02ec770ead1353e26a0 900 kind=0
+module meta meta.wasm sha256:95e4393350ea58c6f1396cbe95a8eb4a0cdc8ae1a5728e051fd2731df139b982 914 kind=0
 module fn fn.wasm sha256:958e4b1b706ab0e642cc50d9867cdc42cbfaa3b45f619dac8f56408ca6133480 456 kind=1 arity=65
 leaf meta 0 "eve.platform/hash-unordered"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Hash an unordered collection (map, set): Murmur3's unordered hash, as\x0a   eve.core's hash-unordered-coll answers it."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01coll"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/seq-hash-unordered"
 inline eve.core/hash-unordered-coll
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

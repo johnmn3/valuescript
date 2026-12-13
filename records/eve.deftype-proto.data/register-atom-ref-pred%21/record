@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.data/register-atom-ref-pred!
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:4e14763d7422305baeb6d4b90f7e8b078a23d645be97ffd8a599a82f12d4fcdf 137
-module meta meta.wasm sha256:3607cdbf826ff619caa5b7a826af1bee24b8873ea0f98a7caecee417e745cbd4 886 kind=0
-module fn fn.wasm sha256:403c857cb034799e0bf3c3c780c55db6f36da36b0754c9ebcde4e0e9f77d136a 501 kind=1 arity=65
+module meta meta.wasm sha256:117d0078df9113ef0aa0a87d11ad79f611a4514c7217756e55b122b6cbb9787a 900 kind=0
+module fn fn.wasm sha256:862682dc64031e124e919c191ffc88a3ceb19ff987e2b4f90aa3592c50343224 683 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/register-atom-ref-pred!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,12 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "eve.atom's registration of (pred x): x is an eve atom's handle."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01pred"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/atom-ref-pred"
 leaf fn 1 "lookup-value"
-leaf fn 2 "reset!"
+leaf fn 2 "vs.core/rt-reset-door"
+leaf fn 3 "vs.core/rt-same?"
+leaf fn 4 "vs.core/prog--reset!--2"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

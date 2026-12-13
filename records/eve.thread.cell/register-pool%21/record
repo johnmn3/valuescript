@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/register-pool!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:c7411a75ec9d84f08b0c8dc3ee2dadbe6ea9a8f1132f938844dc2468c63d2600 64
-module meta meta.wasm sha256:8c620f96d211da11608a2f12be29fc2e032d149534eb1bf5c61c7b1f88ee458e 735 kind=0
+module meta meta.wasm sha256:3a890b59b783ed8296d0bb32fc7d7b29209f2a8efcebf3bad10fb453a5695170 752 kind=0
 module fn fn.wasm sha256:77153d965b26061e2af3090da4fc5ca8136fab4b43f5556e0650c843fb5ca9b2 737 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/register-pool!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,9 +14,10 @@ leaf meta 6 "\x01register-pool!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01p"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"
 leaf fn 2 "vs.core/rt-win-q2"
@@ -28,4 +29,4 @@ leaf fn 7 "vs.core/rt-ptc-call1"
 leaf fn 8 "vs.core/prog-h-state-swap-stmt4"
 inline eve.thread.cell/-pool-name
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.pool/__form36
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:6a291b03fdfb03bab96fe0eb187436ab3d4869a02426c71f23348953e9d501d2 131
+module meta meta.wasm sha256:7aab5857f9faf0a9d2a719fb886d791ff85de0063f77fe122f46606dd31e88de 486 kind=0
+leaf meta 0 "eve.thread.pool/local-entry"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

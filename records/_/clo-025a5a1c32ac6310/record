@@ -1,0 +1,15 @@
+vs-record 1
+name clo-025a5a1c32ac6310
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
+module clo-025a5a1c32ac6310 clo-025a5a1c32ac6310.wasm sha256:46ef868b41fdea9942f4a3855e914e562a486c3dd35331fef7a92295f455f785 840 kind=1 cid=clo-025a5a1c32ac6310 capc=1 argc=2 arity=67
+leaf clo-025a5a1c32ac6310 0 "vs.core/rt-nth-door"
+leaf clo-025a5a1c32ac6310 1 "vs.core/prog--nth--2"
+leaf clo-025a5a1c32ac6310 2 "eve.net.ed25519/L"
+leaf clo-025a5a1c32ac6310 3 "lookup-value"
+leaf clo-025a5a1c32ac6310 4 "vs.core/rt-same?"
+leaf clo-025a5a1c32ac6310 5 "vs.core/num-mul"
+leaf clo-025a5a1c32ac6310 6 "vs.core/num-sub"
+leaf clo-025a5a1c32ac6310 7 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

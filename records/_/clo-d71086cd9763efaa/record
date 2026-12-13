@@ -1,0 +1,16 @@
+vs-record 1
+name clo-d71086cd9763efaa
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:fe64ce742826a98d84397f9d616497ad70a51124863b4526fcb54e914aaa5dba 421
+module clo-d71086cd9763efaa clo-d71086cd9763efaa.wasm sha256:c92528b96ccd65f0aeb8ab41beba6293d54d718541a7f4d3b19bf5daf536a501 4850 kind=1 cid=clo-d71086cd9763efaa capc=2 argc=1 arity=67
+leaf clo-d71086cd9763efaa 0 "vs.core/rt-lng-bits"
+leaf clo-d71086cd9763efaa 1 "vs.core/num-inc"
+leaf clo-d71086cd9763efaa 2 "vs.core/rt-nth-door"
+leaf clo-d71086cd9763efaa 3 "vs.core/prog--nth--2"
+leaf clo-d71086cd9763efaa 4 "vs.core/num-sub"
+leaf clo-d71086cd9763efaa 5 "vs.core/num-mul"
+leaf clo-d71086cd9763efaa 6 "vs.core/num-add"
+leaf clo-d71086cd9763efaa 7 "vs.core/num-le"
+leaf clo-d71086cd9763efaa 8 "vs.core/num-lt"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

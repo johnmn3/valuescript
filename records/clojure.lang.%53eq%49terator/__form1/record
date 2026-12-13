@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.SeqIterator/__form1
+source src/clojure/lang/SeqIterator.vs
+span sha256:0a33d1d16f4880c367cb4276e77b5ad95a401a35c80de4dfda985ac37aa7a3f7 93
+module meta meta.wasm sha256:36c8aa737de8dfe36844c5bd4c8110242464f1bd05686ef32ce286fa23c0bfc1 495 kind=0
+leaf meta 0 "clojure.lang.SeqIterator/iterator-of"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name clo-f77a11699d33963b
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
-module clo-f77a11699d33963b clo-f77a11699d33963b.wasm sha256:e73702f6a0c94a3d48573859f3222b4e2b0abb2be82594d041560ea24e53ab8a 1062 kind=1 cid=clo-f77a11699d33963b capc=0 argc=1 arity=65
+module clo-f77a11699d33963b clo-f77a11699d33963b.wasm sha256:acf06daa3fa41c09aff55e7f2a2402506441c5f8c6aa2768bd650db4fac5c561 1136 kind=1 cid=clo-f77a11699d33963b capc=0 argc=1 arity=65
 leaf clo-f77a11699d33963b 0 "\x02:v"
 leaf clo-f77a11699d33963b 1 "vs.core/prog-h-raw-get"
 leaf clo-f77a11699d33963b 2 "\x02:sio"
@@ -15,8 +15,9 @@ leaf clo-f77a11699d33963b 8 "\x02:vs-lay--1679067756"
 leaf clo-f77a11699d33963b 9 "vs.core/rt-slot-ref"
 leaf clo-f77a11699d33963b 10 "\x02:log"
 leaf clo-f77a11699d33963b 11 "vs.core/rt-field"
-leaf clo-f77a11699d33963b 12 "reset!"
-leaf clo-f77a11699d33963b 13 "vs.core/rt-drop-own"
-leaf clo-f77a11699d33963b 14 "vs.core/prog-h-cell-get"
+leaf clo-f77a11699d33963b 12 "vs.core/rt-reset-door"
+leaf clo-f77a11699d33963b 13 "vs.core/prog--reset!--2"
+leaf clo-f77a11699d33963b 14 "vs.core/rt-drop-own"
+leaf clo-f77a11699d33963b 15 "vs.core/prog-h-cell-get"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

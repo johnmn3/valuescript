@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form21
+source vendor/eve/src/eve/atom.cljc
+span sha256:837a49ebd535f4b6943fb54ae15a08dcac19b65c2dc4c69518a11c2d22f93f5e 1059
+module meta meta.wasm sha256:750347eaf9fe8a189386bb687d878476e71042e616d592f0ea2485a2f6955ea6 487 kind=0
+leaf meta 0 "eve.atom/mmap-min-safe-epoch"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

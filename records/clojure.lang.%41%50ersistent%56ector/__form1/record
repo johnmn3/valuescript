@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.APersistentVector/__form1
+source src/clojure/lang/APersistentVector.vs
+span sha256:65ede6aa344576cf537082d64048f58f786d58d3e112c7207a75724478cc403d 116
+module meta meta.wasm sha256:ddaa2dd9316af46459919482d6c1327b85d3d08647c3a7eccd442061f1c3bf21 496 kind=0
+leaf meta 0 "clojure.lang.APersistentVector/ioobe!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

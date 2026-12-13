@@ -1,0 +1,14 @@
+vs-record 1
+name clo-6da606d051025be2
+source vendor/eve/src/eve/atom.cljc
+span sha256:66bac4362cd3afb407d9de87566887306e0e9bfab77ad79fc5dfba9f72196b0f 390
+module clo-6da606d051025be2 clo-6da606d051025be2.wasm sha256:9ed3d86817dc6aa4381b8bebfd01f1f7a3503cf8edad69efff9f8a20656c69ea 933 kind=1 cid=clo-6da606d051025be2 capc=1 argc=1 arity=66
+leaf clo-6da606d051025be2 0 "nth"
+leaf clo-6da606d051025be2 1 "seq?"
+leaf clo-6da606d051025be2 2 "seq-to-map-for-destructuring"
+leaf clo-6da606d051025be2 3 "\x02:epoch"
+leaf clo-6da606d051025be2 4 "vs.core/rt-get-door"
+leaf clo-6da606d051025be2 5 "vs.core/prog--get--2"
+leaf clo-6da606d051025be2 6 "vs.core/num-gt"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

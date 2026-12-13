@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype.registry/string-hash
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:2770e4203e67eb2dcaca2bbc4bb79635c091f43fe4d856f152b47acea7e688e7 407
-module meta meta.wasm sha256:4bfa8776c2e793beb132c9c51973a0e7a3148a79e2e90110255d3b54c9dd53be 1109 kind=0
+module meta meta.wasm sha256:c13756798bcb0e71706187bd97750707e86b4fba9d45dcc814a9084de6420942 1123 kind=0
 module fn fn.wasm sha256:40ca315e15a383f230a2670a59c00bf639429a11b0a8b6a4010da6fe2c3fd5e4 746 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/string-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "eve's hash of the string s, on every host: the int32 fold\x0a   (eve.hamt-util/fold-hash-int) of the xxh3-128 of s's canonical key\x0a   bytes (eve.codec/encode-key) \xe2\x80\x94 the scalar hash of Merkle \xc2\xa71b. Not\x0a   any host's `hash`, and not the retired Murmur3/String.hashCode\x0a   derivation (see the declared-break note above)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01s"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value->eve-bytes"
 leaf fn 1 "eve.hamt-util/xxh3-128-native-impl"
 leaf fn 2 "lookup-value"
@@ -29,4 +30,4 @@ leaf fn 5 "eve.hamt-util/fold-hash-int"
 inline eve.codec/encode-key
 inline eve.hamt-util/xxh3-128-bytes
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

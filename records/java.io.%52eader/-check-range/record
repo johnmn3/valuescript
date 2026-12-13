@@ -2,8 +2,7 @@ vs-record 1
 name java.io.Reader/-check-range
 source src/java/io/Reader.vs
 span sha256:9b1940dfd6ca3f365d60f1bd6dd4a71d7896c0334a976cfb52b8f889375bbf02 340
-order 1000000
-module fn fn.wasm sha256:ef692aff5a5e8ebd21071e477db806524ddee1417709efab9422b4316a4bb007 1227 kind=1 arity=67
+module fn fn.wasm sha256:041641a956e1b8baa55ed9f2a81962c5f93f9ea1541e134e43fb0a2b412c566d 1213 kind=1 arity=67
 leaf fn 0 "less-than"
 leaf fn 1 "greater-than"
 leaf fn 2 "Range ["
@@ -18,4 +17,4 @@ leaf fn 10 "\x02:cause"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "throw-error"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

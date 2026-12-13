@@ -21,6 +21,7 @@ vs.core/num-lt
 vs.core/num-mul
 vs.core/num-shl
 vs.core/num-sub
+vs.core/prog--nth--2
 vs.core/prog-h-c9-loop-src?
 vs.core/prog-h-c9-site-e
 vs.core/prog-h-c9-vsum
@@ -33,7 +34,9 @@ vs.core/rt-kroot?
 vs.core/rt-kvmap-own
 vs.core/rt-lix
 vs.core/rt-ns-of
+vs.core/rt-nth-door
 vs.core/rt-range-parts
+vs.core/rt-same?
 vs.core/rt-seqat
 vs.core/rt-seqkind
 vs.core/rt-var-of

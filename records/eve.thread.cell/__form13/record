@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.cell/__form13
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:9704228d2c838e6bf6250698b96cd3a70fbfb6d20ae8b7c7b3eafb077bd8403b 67
+module meta meta.wasm sha256:743f728a60f70aefa5596557bae4736ddaf7925b739bf991095f1600cf29bf2a 491 kind=0
+leaf meta 0 "eve.thread.cell/unregister-pool!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

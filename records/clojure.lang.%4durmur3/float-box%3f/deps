@@ -1,0 +1,4 @@
+number?
+vs.core/num-float?
+vs.macros/and-core
+vs.macros/defn-core

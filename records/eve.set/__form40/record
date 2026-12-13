@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form40
+source vendor/eve/src/eve/set.cljc
+span sha256:beaadda73d5d81c6a8f6f8a44482d2ef132816fc751377bf7a8498b481f4d727 1621
+module meta meta.wasm sha256:08482b8f110c22a233a378a1167a6f4c68a2ad6660b0d215b80fbda8aa15f1e3 488 kind=0
+leaf meta 0 "eve.set/retire-replaced-path!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

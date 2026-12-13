@@ -2,17 +2,17 @@ vs-record 1
 name java.io.BufferedReader/-scan-batch
 source src/java/io/BufferedReader.vs
 span sha256:c1dd880190661ec9218615663415fed9bf3e9c8afff474384e757349834518f0 1347
-order 1000000
-module fn fn.wasm sha256:a48b589c31fa3c7b02ed80515289743a427c821b8126862fb46bda7262675336 2093 kind=1 arity=66
+module fn fn.wasm sha256:598bf41eeb860130a5025a75498d00077edb92ff44fa121b9294b18f0f283976 2109 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "\x0a"
 leaf fn 2 "vs.core/rt-str-find"
 leaf fn 3 "\x0d"
 leaf fn 4 "min"
 leaf fn 5 "empty?"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-str-byte-at"
-leaf fn 8 "vs.core/rt-ssub"
-leaf fn 9 "conj"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/rt-str-byte-at"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "conj"
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,12 +2,13 @@ vs-record 1
 name clo-ded9eccd2016404d
 source vendor/eve/src/eve/atom.cljc
 span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
-module clo-ded9eccd2016404d clo-ded9eccd2016404d.wasm sha256:541af734a62d9792ba77dfb68655e3cce824824dc65a4118b0fd93fd958bde1e 692 kind=1 cid=clo-ded9eccd2016404d capc=0 argc=3 arity=67
+module clo-ded9eccd2016404d clo-ded9eccd2016404d.wasm sha256:4c817c4e9c72364263a8e6923f879d9dc6bb2a8bf54ddfc2b9f1b11e868dd74e 714 kind=1 cid=clo-ded9eccd2016404d capc=0 argc=3 arity=67
 leaf clo-ded9eccd2016404d 0 "\x01eve.atom\x00MmapAtomDomain"
 leaf clo-ded9eccd2016404d 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
 leaf clo-ded9eccd2016404d 2 "vs.core/rt-ptc-call1"
 leaf clo-ded9eccd2016404d 3 "\x02:domain-state"
 leaf clo-ded9eccd2016404d 4 "\x02:registry-cache"
-leaf clo-ded9eccd2016404d 5 "eve.type-readers/write-tagged!"
+leaf clo-ded9eccd2016404d 5 "vs.core/rt-vec-lit"
+leaf clo-ded9eccd2016404d 6 "eve.type-readers/write-tagged!"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

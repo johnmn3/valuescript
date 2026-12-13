@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/notify-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:85d9467f10aa0a87001d1ac2c94cf12ba21b438e21d58e3b1df524a47d90eeb8 75
-module meta meta.wasm sha256:b84c4475fca85794154834ccc31c63ae4cc7d16a5aa7b6e85192ec3718138ec5 752 kind=0
+module meta meta.wasm sha256:c7c9f22dd5943bdd36f5fef593aa0cd5a54cd92522fb0b33fdabdb8ec3c9147f 762 kind=0
 module fn fn.wasm sha256:7420762cf8df567962cb1b2c08baf8ae16ec1053b569d8e003224d665d074d8a 560 kind=1 arity=67
 leaf meta 0 "eve.mem/notify-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01r"
 leaf meta 10 "\x01byte-off"
 leaf meta 11 "\x01n"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--notify-i32!"
 leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.mem/-notify-i32!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,40 @@
+vs-record 1
+name clo-8e2fd588658e422f
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:9a9e689bd6c2ba5a5501453f7d94730101e04f9b0171120624e348809af80325 633
+module clo-8e2fd588658e422f clo-8e2fd588658e422f.wasm sha256:a7b42188825a4e689527906152db77225575ca83461eea447f998aed3cbb3020 2600 kind=1 cid=clo-8e2fd588658e422f capc=0 argc=2 arity=66
+leaf clo-8e2fd588658e422f 0 "nth"
+leaf clo-8e2fd588658e422f 1 "symbol?"
+leaf clo-8e2fd588658e422f 2 "eve.thread.fold/core-namespaces"
+leaf clo-8e2fd588658e422f 3 "lookup-value"
+leaf clo-8e2fd588658e422f 4 "namespace"
+leaf clo-8e2fd588658e422f 5 "contains?"
+leaf clo-8e2fd588658e422f 6 "name"
+leaf clo-8e2fd588658e422f 7 "keyword"
+leaf clo-8e2fd588658e422f 8 "eve.thread.fold/transducers"
+leaf clo-8e2fd588658e422f 9 "vs.core/rt-get-door"
+leaf clo-8e2fd588658e422f 10 "vs.core/rt-same?"
+leaf clo-8e2fd588658e422f 11 "vs.core/prog--get--2"
+leaf clo-8e2fd588658e422f 12 "\x02:arities"
+leaf clo-8e2fd588658e422f 13 "\x02:bare"
+leaf clo-8e2fd588658e422f 14 "seq?"
+leaf clo-8e2fd588658e422f 15 "rest"
+leaf clo-8e2fd588658e422f 16 "vs.core/char-count"
+leaf clo-8e2fd588658e422f 17 "\x02:parallel"
+leaf clo-8e2fd588658e422f 18 "true?"
+leaf clo-8e2fd588658e422f 19 "\x02:par"
+leaf clo-8e2fd588658e422f 20 "\x02:seq"
+leaf clo-8e2fd588658e422f 21 "\x02:step"
+leaf clo-8e2fd588658e422f 22 "vs.core/rt-vec-lit"
+leaf clo-8e2fd588658e422f 23 "peek"
+leaf clo-8e2fd588658e422f 24 "identical?"
+leaf clo-8e2fd588658e422f 25 "\x02:kind"
+leaf clo-8e2fd588658e422f 26 "vs.core/num-equals"
+leaf clo-8e2fd588658e422f 27 "pop"
+leaf clo-8e2fd588658e422f 28 "\x02:forms"
+leaf clo-8e2fd588658e422f 29 "conj"
+leaf clo-8e2fd588658e422f 30 "update"
+leaf clo-8e2fd588658e422f 31 "\x02:keys"
+leaf clo-8e2fd588658e422f 32 "vs.core/rt-kvmap-own"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

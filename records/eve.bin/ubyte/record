@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/ubyte
 source vendor/eve/src/eve/bin.cljc
 span sha256:29ab047d5662a655a74038d96cd9866fd17c04f99856cc7eb9ae4b34a1a8eaa9 299
-module meta meta.wasm sha256:757953d860be77e096e37cb6d7c3ae4ba174c60d5a3a928607fb9e7f6d44563c 920 kind=0
+module meta meta.wasm sha256:b48f89f6df2463e7461e3704c7ab65d0a3d1ba8caa4aa57d5fd0f0ddf98783f1 934 kind=0
 module value value.wasm sha256:67be967e4129abe7d3bdd4339f7e8262cd0508c63d9354ed336839883d068e60 508 kind=2
 module meta.1 meta.1.wasm sha256:4a5d37bb4a720b148e278bdf820b0b0772ecd6c4aeda83af246f0ebfe4b03f65 678 kind=0
 module fn fn.wasm sha256:28f99292ffdb03536ea5a2a63bf816f424140a379892333fac88b57b03165c48 3444 kind=1 arity=66
@@ -23,9 +23,10 @@ leaf meta 13 "\x01Bin"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01i"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.bin/ubyte"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -70,4 +71,4 @@ leaf fn 24 "vs.core/num-le"
 inline eve.bin/run-u8
 inline eve.encoding/throw-index-out-of-bounds
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

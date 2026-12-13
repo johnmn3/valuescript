@@ -2,10 +2,10 @@ vs-record 1
 name eve.bin/bin-hash
 source vendor/eve/src/eve/bin.cljc
 span sha256:70ba76b9618b924c6364babb5a28bcaba0429fa5bf00becc93269bb2fd2aed4b 51
-module meta meta.wasm sha256:f9a061103a6885ed9b07ee0f961fae4cf1c7fc02be637017d8847e51fefd2cbc 766 kind=0
+module meta meta.wasm sha256:54d2e970d6516c9bff1f2d2013a59321ee441624e4e388eec718a3e0f1b86925 784 kind=0
 module value value.wasm sha256:85af99ee62521d93bb3221c7c09af0769f6e7c59cb27950af1acc0e867aedc85 511 kind=2
 module meta.1 meta.1.wasm sha256:6d5fdf987a11dd523fb2bae6c3189e74e6a57e193a5395be5cf5a0ee87ac8709 684 kind=0
-module fn fn.wasm sha256:b2b6f073571ac2e5b6c9118a8341fd111180aee4f6a901979170a6d3e7ac8eff 5005 kind=1 arity=65
+module fn fn.wasm sha256:4a060e2b6f97198c1c767ba16d2722827527fc1383d804df57d11da5211a744b 5235 kind=1 arity=65
 leaf meta 0 "eve.bin/bin-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 6 "\x01bin-hash"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01b"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.bin/bin-hash"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -59,16 +60,17 @@ leaf fn 18 "vs.core/num-ubyte"
 leaf fn 19 "vs.core/rt-store!"
 leaf fn 20 "vs.core/rt-acc-set"
 leaf fn 21 "aset"
-leaf fn 22 "nth"
-leaf fn 23 "vs.core/rt-scope-open-mark"
-leaf fn 24 "vs.core/num-double"
-leaf fn 25 "aget"
-leaf fn 26 "vs.core/rt-drop-own"
-leaf fn 27 "eve.hamt-util/xxh3-128-native-impl"
-leaf fn 28 "deref"
-leaf fn 29 "eve.hamt-util/xxh3-128-portable"
-leaf fn 30 "eve.hamt-util/fold-hash-int"
+leaf fn 22 "vs.core/rt-nth-door"
+leaf fn 23 "vs.core/prog--nth--2"
+leaf fn 24 "vs.core/rt-scope-open-mark"
+leaf fn 25 "vs.core/num-double"
+leaf fn 26 "aget"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "eve.hamt-util/xxh3-128-native-impl"
+leaf fn 29 "deref"
+leaf fn 30 "eve.hamt-util/xxh3-128-portable"
+leaf fn 31 "eve.hamt-util/fold-hash-int"
 inline eve.bin/scalar-bytes
 inline eve.hamt-util/key-hash
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

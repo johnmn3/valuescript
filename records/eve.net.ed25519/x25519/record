@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/x25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:dccabfedad3e545601808c6972841ddffe9414aa2732581c5e3f022a06a6c780 973
-module meta meta.wasm sha256:18fc98da28f8ffa2147e39446a29c13f5cb112a81e647ec1ffe59e2045dc1ecf 1074 kind=0
-module fn fn.wasm sha256:fb0ae1cc36b370a2a1f53e238791bd1f13bc90e42e99c1de6be77081eb36c9be 2099 kind=1 arity=66
+module meta meta.wasm sha256:a5ed1af08b944bb8f69cd69faca6ae3504cc0f949c0a4b4aaa6394ad53e280f7 1083 kind=0
+module fn fn.wasm sha256:8e33aedaeb40fa6ffb1d0a6382c28c493903affcf82aa69491ee3f503ba428aa 2558 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/x25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,35 +17,37 @@ leaf meta 9 "X25519(k, u): the 32-byte little-endian scalar and u-coordinate in 
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01k"
 leaf meta 12 "\x01u"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
-leaf fn 1 "nth"
-leaf fn 2 "vs.core/num-mod"
-leaf fn 3 "vs.core/num-sub"
-leaf fn 4 "assoc"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "eve.net.ed25519/unpack25519"
-leaf fn 7 "clo-2b2fa7a4eabdb460"
-leaf fn 8 "eve.net.ed25519/gf1"
-leaf fn 9 "lookup-value"
-leaf fn 10 "eve.net.ed25519/gf0"
-leaf fn 11 "eve.net.ed25519/inv"
-leaf fn 12 "eve.net.ed25519/fmul"
-leaf fn 13 "eve.net.ed25519/pack25519"
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-quot"
-leaf fn 16 "eve.net.u64/POW2"
-leaf fn 17 "eve.net.ed25519/select"
-leaf fn 18 "mapv"
-leaf fn 19 "eve.net.ed25519/A24"
-leaf fn 20 "vs.core/num-dec"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "assoc"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "eve.net.ed25519/unpack25519"
+leaf fn 9 "clo-2b2fa7a4eabdb460"
+leaf fn 10 "eve.net.ed25519/gf1"
+leaf fn 11 "lookup-value"
+leaf fn 12 "eve.net.ed25519/gf0"
+leaf fn 13 "eve.net.ed25519/inv"
+leaf fn 14 "eve.net.ed25519/fmul"
+leaf fn 15 "eve.net.ed25519/pack25519"
+leaf fn 16 "vs.core/num-quot"
+leaf fn 17 "eve.net.u64/POW2"
+leaf fn 18 "eve.net.ed25519/select"
+leaf fn 19 "mapv"
+leaf fn 20 "eve.net.ed25519/A24"
+leaf fn 21 "vs.core/num-dec"
 inline eve.net.ed25519/bit
 inline eve.net.ed25519/clamp25519
 inline eve.net.ed25519/fadd
 inline eve.net.ed25519/fsq
 inline eve.net.ed25519/fsub
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.ell2/__form12
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:0dce04109d5b882e3eefa7e36b642c36150723f2de8dacd94373fd11448e9809 34
+module meta meta.wasm sha256:6161de3f63e85d5c62c714ec8303cad3b2c635b3835322337cb3ecaeb5ff5003 476 kind=0
+leaf meta 0 "eve.net.ell2/fneg"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

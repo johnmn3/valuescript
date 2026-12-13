@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.Symbol/__form2
+source src/clojure/lang/Symbol.vs
+span sha256:3d41160253c8bb004812af0defcdbfcd0dd62a49058787f5feeb0b3b1561b694 143
+module meta meta.wasm sha256:e5c79d8c649e2c62774e10cb91421af5e7e30885739360ce8f07dde51c69526f 485 kind=0
+leaf meta 0 "clojure.lang.Symbol/intern"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Arrays/__form26
+source src/java/util/Arrays.vs
+span sha256:e190eb3e6e050be5494f9acd8436b1b7bc072c29228026b18bf6712a3f36a47c 185
+module meta meta.wasm sha256:f99bdb188b4f52619d3d800099205562e0c09bd62afda4bd9ffaace77fc482a4 483 kind=0
+leaf meta 0 "java.util.Arrays/compare"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

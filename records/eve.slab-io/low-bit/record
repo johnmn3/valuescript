@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/low-bit
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:72520c19f59247ef7909b0e34f8284554ace45848462053985fbbd59a19a474d 494
-module meta meta.wasm sha256:0dde4120d5b2039d8beaeb0fb432bbc5e33bd990b3a3fc0cd3bbb9ee6f6fdaac 876 kind=0
+module meta meta.wasm sha256:087cca46993971c12c5e143427350ecafca00eb75bfc4b08cdb578f1c4256a0d 890 kind=0
 module fn fn.wasm sha256:5ee1582b955ead880fceef5f4d822472e49ac08d3883da785ddad889741e2e0e 3781 kind=1 arity=65
 leaf meta 0 "eve.slab-io/low-bit"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,14 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "the index of the lowest set bit of m, a nonzero 32-bit pattern"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01m"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/num-inc"
 leaf fn 3 "vs.core/num-bnot"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

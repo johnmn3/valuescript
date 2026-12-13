@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/global-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:a33aaea9591e63b9894c844d5be738aa449ef2604f4c72f642ba56b74d4eb3a1 196
-module meta meta.wasm sha256:a89b5d909ec08f206fc9383e90a358082c5ddb5b89e232f9f23974e199a72fc0 874 kind=0
+module meta meta.wasm sha256:f4aa302807ba142b78a53f5b22f615fa2bb6e3178530b3495a914bc177cb1eff 888 kind=0
 module fn fn.wasm sha256:a6c53c3602cc9d2d078a31c6857c72e14cca8ded049b07b325b0f6b23cc43f07 603 kind=1 arity=64
 leaf meta 0 "eve.atom/global-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,13 +15,14 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
 leaf meta 9 "The global atom domain: *global-atom-instance* where bound, else the\x0a   domain atom-domain made last (nil before one)."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "list"
-leaf meta 12 "zipmap"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/*global-atom-instance*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.atom/last-atom-domain"
 leaf fn 3 "deref"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

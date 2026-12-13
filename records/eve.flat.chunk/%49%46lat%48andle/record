@@ -4,8 +4,8 @@ source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d20ad0016ae35981840ab4f94c983d2cb2335c05d4a89b6a4435774bf36f89ae 152
 module value value.wasm sha256:037c1b5aac40493501132be052377684cf7ec2c2a9cd332774e7aecd445b15d4 492 kind=2
 module meta meta.wasm sha256:0bce6b015ea0b612923197d53f694d68974cfe76239abf1bcffdabb07a4bfeea 491 kind=0
-module meta.1 meta.1.wasm sha256:6011f2474a9cf668a4345ecc33b66e1585770ab3b7859e96bd275ef92954dd70 762 kind=0
-module meta.2 meta.2.wasm sha256:903baab02f63d86fb22ca7ad4880197c1b41695be285114c9298afb266c9613e 748 kind=0
+module meta.1 meta.1.wasm sha256:3aa773c76b7829989476b86ffae4d5934dd6f03a959ef9e34c9c826280ab5514 776 kind=0
+module meta.2 meta.2.wasm sha256:10d9e129255d0560db1dae671d54ac775508e484434682f368c92fef7a902b1e 765 kind=0
 leaf value 0 "eve.flat.chunk/IFlatHandle"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -24,9 +24,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01m__"
 leaf meta.1 10 "\x01this"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.flat.chunk/IFlatHandle--vs-sat?"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -37,9 +38,9 @@ leaf meta.2 6 "\x01IFlatHandle--vs-sat?"
 leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01this"
-leaf meta.2 10 "list"
-leaf meta.2 11 "merge"
-leaf meta.2 12 "vs.core/prog-h-def-meta!"
-inline eve.flat.chunk/IFlatHandle--vs-fn
+leaf meta.2 10 "vs.core/rt-vec-lit"
+leaf meta.2 11 "list"
+leaf meta.2 12 "merge"
+leaf meta.2 13 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

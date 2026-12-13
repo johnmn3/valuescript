@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.u64/__form9
+source vendor/eve/src/eve/net/u64.cljc
+span sha256:e2983070ae513d639b13c291ef4603ea8719b122c700dad3115e425ae873796f 74
+module meta meta.wasm sha256:35735aa1360887cefe8345c994baedcc96eac57c8c7e541e2b7df4c1fbef1d71 474 kind=0
+leaf meta 0 "eve.net.u64/xor"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

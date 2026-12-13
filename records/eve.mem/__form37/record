@@ -1,0 +1,10 @@
+vs-record 1
+name eve.mem/__form37
+source vendor/eve/src/eve/mem.cljc
+span sha256:d565630fb862155dece3d3b21d58e4425fab85502e48784b1cf917ef77e1c50e 761
+module meta meta.wasm sha256:5389eaa6456cd2214719b09073a24d72dbeeffaf0abda30d6783c326f426a9f3 487 kind=0
+leaf meta 0 "eve.mem/imr-bitmap-find-free"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

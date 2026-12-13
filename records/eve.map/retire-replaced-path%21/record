@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/retire-replaced-path!
 source vendor/eve/src/eve/map.cljc
 span sha256:f2c1490ee0fd80b57085f1bd2d274bca232a74df857c9d871a39cfef224f7638 1927
-module meta meta.wasm sha256:1baedd4cbf2cbf00d164b5f473de58379aafa2abb7a0a587e4fbb38a2642adce 1049 kind=0
-module fn fn.wasm sha256:9f64cd86c9c34d98f1658005d6d5d5ae5bb16750bbf637885091c970b00b1b5c 46539 kind=1 arity=68
+module meta meta.wasm sha256:9bcd891045b006e75560d2f872bab1fcab858c534dedc4bf5ded4b141bb9ef71 1051 kind=0
+module fn fn.wasm sha256:f8e51b405c270d6e6225fd9a4aab3cbfda0d2d26805252f145212a44b796e0a8 46998 kind=1 arity=68
 leaf meta 0 "eve.map/retire-replaced-path!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,10 +19,11 @@ leaf meta 11 "\x01sio"
 leaf meta 12 "\x01old-root"
 leaf meta 13 "\x01new-root"
 leaf meta 14 "\x01kh"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
@@ -48,8 +49,10 @@ leaf fn 21 "eve.map/SHIFT_STEP"
 leaf fn 22 "nth"
 leaf fn 23 "eve.slab-io/domains"
 leaf fn 24 "deref"
-leaf fn 25 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 26 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 25 "vs.core/rt-nth-door"
+leaf fn 26 "vs.core/prog--nth--2"
+leaf fn 27 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
 inline eve.hamt-util/node-bit
@@ -57,4 +60,4 @@ inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,25 @@
+vs-record 1
+name clo-7658c69c2fd413f1
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-7658c69c2fd413f1 clo-7658c69c2fd413f1.wasm sha256:0f8f5469893645da31bc3ceed11a0e71afc71e9a794bb2ddd72a18aed9a98a8e 1493 kind=1 cid=clo-7658c69c2fd413f1 capc=0 argc=1 arity=65
+leaf clo-7658c69c2fd413f1 0 "transient"
+leaf clo-7658c69c2fd413f1 1 "\x02:queue"
+leaf clo-7658c69c2fd413f1 2 "vs.core/rt-get-door"
+leaf clo-7658c69c2fd413f1 3 "vs.core/prog--get--2"
+leaf clo-7658c69c2fd413f1 4 "deref"
+leaf clo-7658c69c2fd413f1 5 "seq?"
+leaf clo-7658c69c2fd413f1 6 "seq-to-map-for-destructuring"
+leaf clo-7658c69c2fd413f1 7 "\x02:h"
+leaf clo-7658c69c2fd413f1 8 "\x02:t"
+leaf clo-7658c69c2fd413f1 9 "\x02:q"
+leaf clo-7658c69c2fd413f1 10 "vs.core/num-lt"
+leaf clo-7658c69c2fd413f1 11 "vs.core/num-inc"
+leaf clo-7658c69c2fd413f1 12 "dissoc"
+leaf clo-7658c69c2fd413f1 13 "assoc"
+leaf clo-7658c69c2fd413f1 14 "compare-and-set!"
+leaf clo-7658c69c2fd413f1 15 "vs.core/rt-conj-door"
+leaf clo-7658c69c2fd413f1 16 "vs.core/prog--conj!--2"
+leaf clo-7658c69c2fd413f1 17 "persistent!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/jlog-redo
 source vendor/eve/src/eve/atom.cljc
 span sha256:6c8e9e4d4f903b6b49cfab1ffaded26ee48ef6e32fe7846ce63c24825b5e6e82 664
-module meta meta.wasm sha256:59d59076bfa043908e85f48d0547d659ca1a9871f43f488070e6b1f41494c9ea 1093 kind=0
-module fn fn.wasm sha256:c10213720ca50c267db5a636f634ed17d3a2d6e08d75f4cc790ff61a9a6d8117 646 kind=1 arity=67
+module meta meta.wasm sha256:3e5ab3fdf2147abd92e52966ccb38a8fcf8d2074a44d1c712342593828fbe9e2 1099 kind=0
+module fn fn.wasm sha256:e5918a128a7288ce78047423b88b40f29178bbb168e0c496cfd13cdb44068709 646 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-redo"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,13 +18,14 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01kept"
 leaf meta 13 "\x01pins"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-96b719f772e652ea"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-1560ae5098df6576"
 leaf fn 1 "mapv"
 leaf fn 2 "clo-2bcc1161f8cfc403"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

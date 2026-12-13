@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form110
+source vendor/eve/src/eve/atom.cljc
+span sha256:a1519bd7b84751ebfc2ddd75ff5bf83ff938a6a04ae5c5f42f72bec8225f8c84 98
+module meta meta.wasm sha256:8209298aaffcccc4aa20e08d93372ae7cc9af85d95bb3d9cdecc2fe7998ff4e2 479 kind=0
+leaf meta 0 "eve.atom/watches-for"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

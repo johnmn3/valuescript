@@ -2,9 +2,8 @@ vs-record 1
 name java.lang.StrictMath/-longs!
 source src/java/lang/StrictMath.vs
 span sha256:4b9b8ee93f86ce072e7b23b78ef17e8d180d07084878b0ca6dff26729f4f061d 233
-order 1000000
-module fn fn.wasm sha256:dcb9ead03d6dd6876c6f640fd46eb66ce3172d9a78f8b01abad9de188d6b1ec4 825 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:0d7a075857bf8d39df80ea8945ad009370576b83d1d791d03d3176ec41e3b6f7 955 kind=1 arity=67
+module fn fn.wasm sha256:bf8e2ea7fcaa7a0fd7b29414578b86e5485a2a4b92b51e4d1ed9286d5d9ca976 811 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:d57c6cb29bf17a9f3bea0f83e65bb42576ea36fc4c1055c383abf4d9d182e4ce 941 kind=1 arity=67
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "No matching method "
 leaf fn 2 " found taking "
@@ -28,4 +27,4 @@ leaf fn.1 8 "\x02:cause"
 leaf fn.1 9 "vs.core/rt-kvmap-own"
 leaf fn.1 10 "throw-error"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

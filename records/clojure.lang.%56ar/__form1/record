@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.Var/__form1
+source src/clojure/lang/Var.vs
+span sha256:1690aa5face9938b45dc5c77605b7a896454300f087b37c81f22f407384572bb 150
+module meta meta.wasm sha256:03823624b85d28d765839c5bfc2dbe789480e9f158224d2af426ffe9cee64d14 480 kind=0
+leaf meta 0 "clojure.lang.Var/find"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

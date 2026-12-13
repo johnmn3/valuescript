@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.bin/__form10
+source src/vs/base/bin.vs
+span sha256:747e2f929593513425c69723407917488dcfe5f0bc440a89fbdc8cd65287ba57 742
+module meta meta.wasm sha256:b474a7eb7cdec0d0153122abd2b5e38a76dc9fdfd66ed72a3e3d3eef67983772 475 kind=0
+leaf meta 0 "vs.base.bin/join"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

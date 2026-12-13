@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form155
+source vendor/eve/src/eve/atom.cljc
+span sha256:9f1a5aaa443af43839eeeb3d1cbf2e57a6f92544746645319a1fd5aecf23abfe 331
+module meta meta.wasm sha256:6d70c6e5c085aa0b55b0a795adefb8f241ff86b08b22e8028b5926579bbef303 487 kind=0
+leaf meta 0 "eve.atom/applied-request-seq"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name clo-1387e450bbd9af0b
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:53b67f40bbe92535517962c9aa277c21f8ef977591fef9c1186a0a229380e409 662
-module clo-1387e450bbd9af0b clo-1387e450bbd9af0b.wasm sha256:7f32f76bc4ee0c29f9116221a0f5252caf2ca41b79b6816377704e35d11bfa8f 1783 kind=1 cid=clo-1387e450bbd9af0b capc=2 argc=0 arity=66
+module clo-1387e450bbd9af0b clo-1387e450bbd9af0b.wasm sha256:f4cb7495d1da6e7d170d259891d506ca935e6a87eaf3fc64f2e76a3c80d1706e 1875 kind=1 cid=clo-1387e450bbd9af0b capc=2 argc=0 arity=66
 leaf clo-1387e450bbd9af0b 0 "\x02:b"
 leaf clo-1387e450bbd9af0b 1 "byte-array"
 leaf clo-1387e450bbd9af0b 2 "atom"
@@ -12,17 +12,18 @@ leaf clo-1387e450bbd9af0b 5 "vs.core/rt-kvmap-own"
 leaf clo-1387e450bbd9af0b 6 "eve.flat.chunk/flat-emit!"
 leaf clo-1387e450bbd9af0b 7 "eve.flat.chunk/sha-vec"
 leaf clo-1387e450bbd9af0b 8 "lookup-value"
-leaf clo-1387e450bbd9af0b 9 "get"
-leaf clo-1387e450bbd9af0b 10 "deref"
-leaf clo-1387e450bbd9af0b 11 "vs.core/rt-scope-open-mark"
-leaf clo-1387e450bbd9af0b 12 "vs.core/rt-lng-bits"
-leaf clo-1387e450bbd9af0b 13 "vs.core/num-lt"
-leaf clo-1387e450bbd9af0b 14 "vs.core/num-add"
-leaf clo-1387e450bbd9af0b 15 "vs.core/num-double"
-leaf clo-1387e450bbd9af0b 16 "aget"
-leaf clo-1387e450bbd9af0b 17 "aset"
-leaf clo-1387e450bbd9af0b 18 "vs.core/num-inc"
-leaf clo-1387e450bbd9af0b 19 "vs.core/rt-drop-own"
-leaf clo-1387e450bbd9af0b 20 "binary"
+leaf clo-1387e450bbd9af0b 9 "vs.core/rt-get-door"
+leaf clo-1387e450bbd9af0b 10 "vs.core/prog--get--2"
+leaf clo-1387e450bbd9af0b 11 "deref"
+leaf clo-1387e450bbd9af0b 12 "vs.core/rt-scope-open-mark"
+leaf clo-1387e450bbd9af0b 13 "vs.core/rt-lng-bits"
+leaf clo-1387e450bbd9af0b 14 "vs.core/num-lt"
+leaf clo-1387e450bbd9af0b 15 "vs.core/num-add"
+leaf clo-1387e450bbd9af0b 16 "vs.core/num-double"
+leaf clo-1387e450bbd9af0b 17 "aget"
+leaf clo-1387e450bbd9af0b 18 "aset"
+leaf clo-1387e450bbd9af0b 19 "vs.core/num-inc"
+leaf clo-1387e450bbd9af0b 20 "vs.core/rt-drop-own"
+leaf clo-1387e450bbd9af0b 21 "binary"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat-io/__form24
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:48ae192b576686e2a1ed59fe952c837b50aa39998d48b2c9e197ce0db29f61f4 104
+module meta meta.wasm sha256:5198659beacab1b800eab5f4615b6764846cf3fb44653e9ad2d10d237b20bcd5 478 kind=0
+leaf meta 0 "eve.flat-io/buf-raw"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

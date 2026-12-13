@@ -5,4 +5,4 @@ span sha256:c2b69fe734cda0a8c5b4943afa756a6860c6e1e33dcffcd1f5cc00b36f79dc1f 138
 module fn fn.wasm sha256:d7fbe2a29916d6ae1ad5b51834c5c609b5424b629a9939c36e71bf1ffbf653e9 417 kind=1
 leaf fn 0 "vs.core/num-sub"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

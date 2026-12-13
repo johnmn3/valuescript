@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.alloc/__form51
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:48446f6337abf258f2556ce7fcb139ff4250726fd7c2da47235326e18b8a7c9f 942
+module meta meta.wasm sha256:c5a2eaa4f9c58b7270dea9edaee010e5100442b0eec8fd9da67364578fffe22c 497 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/ctx-file-paths"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
