@@ -3,7 +3,8 @@
   "the records-image release model (docs/release-model-PLAN.md §5, §10 steps 1–2b, §11): ZIP64 image jars, the
    delta chain (OK, broken, collision, rebase), refreeze byte-identity and its a.b.(c+1) bump, the manifest rules, and
    THE CAP GATE — a delta reaching an unauthorized capability refused at cut and, forged past the cut, at hydrate
-   (negative fixture test/fixtures/release/caps/delta-unauth-cap, EXPECT-RED)."
+   (negative fixtures test/fixtures/release/caps/{delta-unauth-cap,redef-widens,foreign-redef,caps-moved-silently,
+   dynamic-undeclared}, EXPECT-RED: each fixture's EXPECT-RED file holds the verdict lines the release tool must give)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.toolchain.release :as rel]
@@ -16,6 +17,16 @@
 
 (def fx "test/fixtures/release/caps/")
 (def bundle (read-string (slurp-try (str fx "bundle.edn"))))
+
+;; the negative fixtures (docs/release-model-PLAN.md §11.3 Tests): a directory holds the records of the delta (or the
+;; caps files) and an EXPECT-RED file whose lines are what the release tool's refusal must say
+(defn- fx-ents
+  "the delta entries of fixture dir: the record and deps files of each named record under dir[/sub]/records"
+  [dir & names]
+  (into {} (mapcat (fn [nm] (map (fn [f] [(str "records/" nm "/" f) (slurp-try (str fx dir "/records/" nm "/" f))]) ["record" "deps"])) names)))
+(defn- fx-expect [dir] (vec (remove str/blank? (str/split-lines (slurp-try (str fx dir "/EXPECT-RED"))))))
+(defn- fx-edn [dir f] (read-string (slurp-try (str fx dir "/" f))))
+(defn- says-all? [msg dir] (every? (fn [s] (has-sub msg s)) (fx-expect dir)))
 
 (defn- rec-text [nm leaves] (str "vs-record 1\nname " nm "\n" (str/join (map-indexed (fn [i l] (str "leaf fn " i " \"" l "\"\n")) leaves))))
 (defn- rec-ents [nm leaves deps]
@@ -90,19 +101,24 @@
     (let [m (ex-message (thrown #(cut base-sha [] "fixture/pure" unauth-ents [(row "fixture.pure/f" "base")])))]
       (is (has-sub m "CAP REFUSED: record fixture.pure/f (library fixture/pure) reaches wasi:cli/environment"))
       (is (has-sub m "path fixture.pure/f -> System/getenv"))))
-  (testing "a redef of g that names wasi/path-read widens its caller f: refused, naming the caller's path"
-    (let [m (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["wasi/path-read"] ["wasi/path-read"])
-                                      [(row "fixture.pure/g" "base")])))]
-      (is (has-sub m "CAP REFUSED"))
-      (is (has-sub m "fixture.pure/f -> fixture.pure/g -> wasi/path-read"))))
-  (testing "a delta redefining another library's Var with no owner grant is refused"
-    (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.env/h" [] []) [(row "fixture.env/h" "base")])))
-                 "with no owner grant")))
-  (testing "with the owner grant, and within caps, it is accepted"
-    (is (string? (cut base-sha [] "fixture/pure" (rec-ents "fixture.env/h" [] []) [(row "fixture.env/h" "base")] #{"fixture/env"}))))
-  (testing "a record naming resolve in a library that is not :dynamic is refused"
-    (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["resolve"] ["resolve"]) [(row "fixture.pure/g" "base")])))
-                 "a dynamic Var reach")))
+  (testing "NEGATIVE FIXTURE redef-widens: g redefined to name wasi/path-read widens its caller f: refused, naming the caller's path"
+    (let [e (thrown #(cut base-sha [] "fixture/pure" (fx-ents "redef-widens" "fixture.pure/g") [(row "fixture.pure/g" "base")]))]
+      (is (says-all? (ex-message e) "redef-widens"))
+      (is (= "fixture.pure/f" (:record (ex-data e))))))
+  (testing "NEGATIVE FIXTURE foreign-redef: a delta redefining another library's Var with no owner grant is refused"
+    (let [ents (fx-ents "foreign-redef" "fixture.env/h")
+          rows [(row "fixture.env/h" "base")]]
+      (is (says-all? (ex-message (thrown #(cut base-sha [] "fixture/pure" ents rows))) "foreign-redef"))
+      (testing "with the owner grant, and within caps, it is accepted"
+        (is (string? (cut base-sha [] "fixture/pure" ents rows (set (remove str/blank? (str/split-lines (slurp-try (str fx "foreign-redef/owner-grants")))))))))))
+  (testing "NEGATIVE FIXTURE dynamic-undeclared: a record naming resolve in a library that is not :dynamic is refused"
+    (is (says-all? (ex-message (thrown #(cut base-sha [] "fixture/pure" (fx-ents "dynamic-undeclared" "fixture.pure/g") [(row "fixture.pure/g" "base")])))
+                   "dynamic-undeclared"))
+    (testing "the same record in a :dynamic library is accepted"
+      (let [b2 (merge bundle (fx-edn "dynamic-undeclared" "dynamic-lib.edn"))]
+        (is (string? (rel/cut-delta {:base base-sha :parent base-sha :library "fixture/dyn" :owner-grants #{} :base-ents base-ents
+                                     :prior [] :bundle b2 :ents (fx-ents "dynamic-undeclared" "fixture.dyn/g")
+                                     :rows [(row "fixture.dyn/g" "base")]}))))))
   (testing "an unmapped host-bound name is refused, never passed"
     (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["System/loadLibrary"] []) [(row "fixture.pure/g" "base")])))
                  "does not map (unknown = refused)")))
@@ -143,19 +159,19 @@
   (testing "a delta jar whose bytes are not the pinned sha is refused"
     (is (has-sub (ex-message (thrown #(rel/verify-release {:manifest (manifest [d1m]) :base-bytes base-bytes :delta-bytes [d2] :bundle bundle})))
                  "is not the pinned")))
-  (testing "a caps bundle that differs from the manifest's is refused"
-    (let [b2 (assoc-in bundle ["fixture/pure" :caps] #{"wasi:cli/environment"})]
+  (testing "NEGATIVE FIXTURE caps-moved-silently, hydrate: a caps bundle that differs from the manifest's is refused"
+    (let [b2 (fx-edn "caps-moved-silently" "bundle-moved.edn")]
       (is (has-sub (ex-message (thrown #(rel/verify-release {:manifest (manifest []) :base-bytes base-bytes :delta-bytes [] :bundle b2})))
                    "caps bundle sha"))))
-  (testing "upgrade: a library's caps moved with no :cap-changes row is refused; with the row it is accepted"
-    (let [b2 (assoc-in bundle ["fixture/pure" :caps] #{"wasi:cli/environment"})
+  (testing "NEGATIVE FIXTURE caps-moved-silently, upgrade: a library's caps moved with no :cap-changes row is refused; with the row it is accepted"
+    (let [b2 (fx-edn "caps-moved-silently" "bundle-moved.edn")
           old (manifest [])
           new (assoc (manifest []) :caps {:bundle (rel/bundle-sha b2) :libs (rel/lib-shas b2)})
-          row {:at "0.9.4" :library "fixture/pure" :from (get (rel/lib-shas bundle) "fixture/pure") :to (get (rel/lib-shas b2) "fixture/pure")
-               :added #{"wasi:cli/environment"} :removed #{} :by "test" :why "fixture"}]
-      (is (has-sub (ex-message (thrown #(rel/verify-release {:manifest new :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2})))
-                   "caps of fixture/pure changed with no :cap-changes row"))
-      (is (map? (rel/verify-release {:manifest (assoc new :cap-changes [row]) :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2}))))))
+          chg (assoc (fx-edn "caps-moved-silently" "cap-change-row.edn")
+                     :from (get (rel/lib-shas bundle) "fixture/pure") :to (get (rel/lib-shas b2) "fixture/pure"))]
+      (is (says-all? (ex-message (thrown #(rel/verify-release {:manifest new :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2})))
+                     "caps-moved-silently"))
+      (is (map? (rel/verify-release {:manifest (assoc new :cap-changes [chg]) :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2}))))))
 
 (deftest manifest-rules
   (testing "a :version that the base and chain do not spell is refused"

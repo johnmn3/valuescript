@@ -1,0 +1,3 @@
+{"fixture/env" {:caps #{"wasi:cli/environment"} :dynamic false :library "fixture/env" :namespaces #{"fixture.env"}}
+ "fixture/pure" {:caps #{"wasi:cli/environment"} :dynamic false :library "fixture/pure" :namespaces #{"fixture.pure"}}
+ "vs/core" {:caps #{} :dynamic false :library "vs/core" :namespaces #{"vs.core"}}}
