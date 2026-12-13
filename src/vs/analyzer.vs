@@ -25553,11 +25553,11 @@
 ;; ── U2 step 2 (tt/slot-type, U1 §6): the emitter's read of a frame's slot facts, installed into vs.jit-wasm (which cannot
 ;; require this namespace). Bit p is set when slot p of (ty-slot-types name arity) is a long (ty-long? of its ty-id); 0 when
 ;; the frame has no facts (nil reads as Any). Only the first 8 slots: THE PARAMETER EDGE's mask width
-(defn ty-long-slot-mask [name arity]
+(defn ty-long-slot-mask [name arity]   ;; params only: a frame's slots are its params, then its locals (a loop's, a let's)
   (let [ts (ty-slot-types name arity)]
     (if (nil? ts)
       0
-      (let [k (count ts)]
+      (let [k (if (< arity 0) 0 (if (< arity (count ts)) arity (count ts)))]
         (loop [p 0 m 0 b 1]
           (if (if (< p k) (< p 8) false)
             (recur (inc p) (let [t (nth ts p)] (if (if (nil? t) false (ty-long? (ty-id t))) (+ m b) m)) (* b 2))

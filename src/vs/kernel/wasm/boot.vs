@@ -16122,7 +16122,13 @@
                      (ses_span_ins sb nsp pfi)
                      (wasm/set! nsp (wasm/+ nsp 1)))
                    (wasm/set! nsp -1))
-                 (wasm/when (wasm/zero? udo)
+                 ;; … and THE DEFN'S VAR is no new text either: its qualified defn is the reader form's own def, which the
+                 ;; request's defindex counted already, so re-indexing it counts the name a second time — rp:, DEFINED TWICE —
+                 ;; and lifts the def through $hb_lift. In ns user the re-index's default ns ("user") spells the same key, so
+                 ;; every user fn read defined twice. MEASURED before (pair 3d8cfced6b2864da, teavm-driver, out/u2.md
+                 ;; 2026-12-12 9:06 PM ET): (defn qqzzx-one [] 1) (println (qqzzx-one)) under bin/vs run tripped
+                 ;; "Attempting to call unbound fn: #'user/qqzzx-one", its record fname=%01hbuser%2fqqzzx-one#…; in ns zz it ran
+                 (wasm/when (wasm/zero? (wasm/bit-or udo (wasm/bit-and (wasm/= sk 1) (ses_bare_defn_p pf))))
                    (wasm/set! sl (program/accnew))
                    (wasm/set! sj pfi)
                    (wasm/block sd
