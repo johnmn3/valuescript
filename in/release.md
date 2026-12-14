@@ -511,3 +511,10 @@ Risk: step 3 uses the RC tree's own `vs-aot`; if the RC engine is not fetched or
 - Tests (local tool d279b203): release check OK (63 libs); check --caps OK 22436 records; release_test 163 passed, 0 failed; vs_lib_caps_test 10 passed, 0 failed; e2e.sh PASS; vs_lib_env_gate.sh PASS (refused with wasi:cli/environment, filesystem/preopens+types, random named; passes with those declared). Hook: TIER1 GREEN, 22/22 PASS including release-check-caps on the merged tree.
 - Suspected over-reach (kept as flagged static reach per the g1g3 ruling, NOT excluded; for teavm-driver/ts-numbers to route to the producer if it should be cut): (1) deref -> prog-h-var-get-forced -> materialise-text! -> ... -> prog-h-read-line -> prog-h-stdin-more -> wasi/fd-read, hit by vs.base.region/doorbell (18 records), java.io.BufferedReader/* , vs.interop/class-info and -find-method-k, vs.base.thread/*: dereferencing a Var does not read stdin or files unless the Var holds a deferred text; (2) deref -> prog-h-future-deref -> vfuture-force -> task-loop! -> System/currentTimeMillis from the same records; (3) clojure.lang.Murmur3/char-units and java.lang.Object/string-hash -> vs.core/split -> file-slices -> wasi/path-read: string hashing/splitting reaching a file read through lazy-text realization. Real reach, not suspect: vs.base.region/request! -> System/getenv (eve/* region users), BufferedReader/read-line* -> prog-h-read-line -> stdin.
 - Blocker: none.
+
+## 9:32 PM ET
+- ts/release-collate fast-forwarded dde1d81 -> 5a06529 (= release/g4-caps-collate; ancestry checked, no merge commit, no force). ls-remote confirms 5a06529.
+- Staged red g4 merge dropped (merge --abort).
+- Running: nothing. Holding heavy jobs off bigjob.lock until C posts the pack build from 5a06529 is done.
+- Next: TT-1 merge-main when main moves.
+- Blocker: none.
