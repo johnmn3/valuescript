@@ -199,7 +199,7 @@
   "THE LINK's compiler namespaces but vs.reader (the script's header, NAMES)"
   ["vs.analyzer" "vs.analyzer-scope" "vs.ir" "vs.macros" "vs.jit-wasm" "vs.jit.runtime-abi" "vs.jit.wasm-builder"
    "vs.jit.wasm-numtype" "vs.compiler-utils" "vs.wasm.backend" "vs.wasm.encode"
-   "vs.toolchain.sha256" "vs.meter.schedule" "vs.cost.axioms" "vs.cost.infer"])   ;; toolchain/core-modules.vs's list
+   "vs.toolchain.sha256" "vs.meter.schedule" "vs.cost.axioms" "vs.cost.infer" "vs.toolchain.meter"])   ;; toolchain/core-modules.vs's list
 
 (def ^:private usage "usage: check-core-minimal <dir> [--stream <stream-dir>] [--receipts <core.err>] [--no-link]")
 

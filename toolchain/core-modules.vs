@@ -58,8 +58,8 @@
     ;; program's. MEASURED 2026-12-14 (697bfb3208f's landing): without them every function of the four was a template
     ;; root, so the core kept all of vs.cost.infer (109), vs.meter.schedule (21), vs.cost.axioms (9) and the sha256 they
     ;; reach; a 3-line program grew 2,075,888 -> 2,821,940 B and the source map's tool ran out of slab (the speed gate's
-    ;; UNMEASURED).
-    "vs.toolchain.sha256" "vs.meter.schedule" "vs.cost.axioms" "vs.cost.infer"})
+    ;; UNMEASURED). vs.toolchain.meter, unit 7's σ injector, is the fifth (ts/unit-7, the same reading).
+    "vs.toolchain.sha256" "vs.meter.schedule" "vs.cost.axioms" "vs.cost.infer" "vs.toolchain.meter"})
 
 (defn- compiler-member? "is the named function a member of one of the compiler's namespaces" [nm]
   (if (nil? nm)

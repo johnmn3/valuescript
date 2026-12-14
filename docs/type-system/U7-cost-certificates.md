@@ -658,7 +658,36 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
      word had never been assembled.
 
    Attempt 3 keeps attempt 2's harvested records (the provenance rule holds them valid), so its stale set is the
-   changed kernel port.
+   changed kernel port. The kernel-rebuild check passed: `scripts/kernel-rebuild` rc 0 (1,895 bodies, 48 windows), then
+   wat2wasm 1.0.39 with `--enable-threads --enable-exceptions --enable-multi-memory` rc 0, kernel.wasm 425,709 B,
+   exporting `thw_meter` and `thw_meter_set`.
+
+   **Attempt 3 stopped, 2:23:28 to 2:34 PM ET, 11 min lost** (rule 22: two changes arrived while it ran, so it was
+   restarted carrying them, one build instead of two). C, out/all.md 2:30 and 2:33 PM ET:
+   - base 908b1c030de. Its 0e4bd3b0c5e names the corpus's four new files in core-modules' `compiler-namespaces`. A pair
+     without it keeps every function of the four in its core, which C measured on landing 4: a 3-line program grew
+     2,075,888 to 2,821,940 B. So no size or speed number on attempt 3 would have counted. The base's other commit calls
+     jit_wasm's three hook installs qualified.
+   - unit 7's own init forms. An init form is a root of the core, so a function it calls stays in every program:
+     `instructions` and `s1-v1` called `op-key`, `wasi-v1` called `wasi`, `host-v1` called `host`, and axioms' `rows`
+     called `raw`, which calls `pin`. (`infer.vs`'s `zero` was already a literal.)
+
+   Attempt 4 runs over ts/unit-7 merged with 908b1c030de. On top of the list above it carries:
+   - schedule.vs: `instructions` and `s1-v1` write `op-key` out as its own definition, `(+ (* prefix 65536) sub)`, or
+     the bare opcode. `wasi-v1` and `host-v1` write each row out as the map `wasi` or `host` returns. Both fns stay for
+     their callers.
+   - axioms.vs: `rows` writes each `raw` row out, with its `:pin` the text `pin` makes. That supersedes the qualified
+     calls of the P2 list above.
+   - `vs.toolchain.meter`, unit 7's σ injector, as the fifth new name in both copies of `compiler-namespaces`
+     (toolchain/core-modules.vs and toolchain/core-minimal.vs).
+   Checked before it, statically:
+   - each written-out row is its function's body over the call's own arguments (read row by row in the diff);
+   - no value def of schedule.vs, axioms.vs, infer.vs, meter.vs or sha256.vs calls a function of a unit 7 namespace,
+     bare or qualified (a scan of every `(def …)` body);
+   - the change's only new string constants are the 14 `:pin` texts, and none of them is a row of P1's symtab.
+   The run check failed on P1 itself: a program printing schedule-id and axioms-id from either source died
+   `out of memory: no memory left in the slab, building a vector`, at P1's coarse fallback (`E 992 15509 33687841 0`).
+   On the pair, the tables are held by `meter_schedule_test`, `u7_axiom_pins_test` and `u7_check_rules_test`.
 
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 

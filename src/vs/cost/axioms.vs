@@ -101,8 +101,8 @@
   "src/vs/analyzer.vs:12318 ZH/P9: a loop accumulator seeded by an empty collection literal, or by a local bound outside the loop, is rewritten to its transient twin behind a (vector? v) test. core.vs:14618 prog--transient--1 -> program_runtime.vs:20759 accnew: a 32-B handle (class 3) and a data block of 10 slots (class 4); each push writes in place, else one doubling copy (program_runtime.vs:20733 acc_append, :20684 acc_cap_for), which the conj row's blocks cover; at the exit core.vs:14633 persistent! -> program_runtime.vs:23786 accvec -> vec.vs:1713 vec_from_offs builds the vector: of an empty builder its root alone. transient and persistent! answer through scopes that keep their values (S1, one half each)")
 
 ;; A program that requires this namespace reads its value defs alone, in front of it (vs.main.compose/carried-data: the
-;; pair carries the fns, not the values). So a value def's init calls core and this namespace's fns by their qualified
-;; names only: MEASURED (pair P1 of ts/unit-7, 2026-12-14) `(pin …)` here refused `Unable to resolve symbol: pin`.
+;; pair carries the fns, not the values), and an init form is a root of the core (C, 2:30 PM ET 2026-12-14: a callee
+;; it names stays in every program). So `rows` calls no fn of this file: each `raw` row is written out.
 (def rows
   {["vector" []] {:sigma 0 :blocks 1 :c15 0 :kept 1 :fresh true :pin "u7_axiom_pins_test/vector-empty"
                   :why "src/vs/kernel/wasm/vec.vs:137 vec_create: one root block (alloc_vec_root, vec.vs:131, class 7)"}
@@ -114,20 +114,20 @@
                       :why "src/vs/kernel/wasm/vec.vs:712 vec_count: the root's count field, read"}
    ["fn" []] {:sigma 0 :blocks 1 :kept 1 :pin "u7_axiom_pins_test/fn-closure"
               :why "src/vs/kernel/wasm/closures.vs:438 clo_new: one block of 24 + 4 B a capture (alloc_sized, closures.vs:427)"}
-   ["<" ["raw" "raw"]] (vs.cost.axioms/raw "lt-raw" "boolean" compare-why)
-   [">" ["raw" "raw"]] (vs.cost.axioms/raw "gt-raw" "boolean" compare-why)
-   ["<=" ["raw" "raw"]] (vs.cost.axioms/raw "le-raw" "boolean" compare-why)
-   [">=" ["raw" "raw"]] (vs.cost.axioms/raw "ge-raw" "boolean" compare-why)
-   ["+" ["raw" "raw"]] (vs.cost.axioms/raw "add-raw" "number" arith-why)
-   ["-" ["raw" "raw"]] (vs.cost.axioms/raw "sub-raw" "number" arith-why)
-   ["*" ["raw" "raw"]] (vs.cost.axioms/raw "mul-raw" "number" arith-why)
-   ["inc" ["raw"]] (vs.cost.axioms/raw "inc-raw" "number" step-why)
-   ["dec" ["raw"]] (vs.cost.axioms/raw "dec-raw" "number" step-why)
-   ["quot" ["raw" "raw"]] (vs.cost.axioms/raw "quot-raw" "number" divmod-why)
-   ["rem" ["raw" "raw"]] (vs.cost.axioms/raw "rem-raw" "number" divmod-why)
-   ["bit-and" ["raw" "raw"]] (vs.cost.axioms/raw "bit-and-raw" "number" bit-why)
-   ["bit-or" ["raw" "raw"]] (vs.cost.axioms/raw "bit-or-raw" "number" bit-why)
-   ["bit-xor" ["raw" "raw"]] (vs.cost.axioms/raw "bit-xor-raw" "number" bit-why)
+   ["<" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/lt-raw" :why compare-why}
+   [">" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/gt-raw" :why compare-why}
+   ["<=" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/le-raw" :why compare-why}
+   [">=" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/ge-raw" :why compare-why}
+   ["+" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/add-raw" :why arith-why}
+   ["-" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/sub-raw" :why arith-why}
+   ["*" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/mul-raw" :why arith-why}
+   ["inc" ["raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/inc-raw" :why step-why}
+   ["dec" ["raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/dec-raw" :why step-why}
+   ["quot" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/quot-raw" :why divmod-why}
+   ["rem" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/rem-raw" :why divmod-why}
+   ["bit-and" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/bit-and-raw" :why bit-why}
+   ["bit-or" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/bit-or-raw" :why bit-why}
+   ["bit-xor" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/bit-xor-raw" :why bit-why}
    ;; S1-S6 (U7 §2.4b)
    ["scope/keep" []] {:sigma 0 :blocks [1 2] :c15 0 :pin "u7_axiom_pins_test/scope-keep"
                       :why "src/vs/kernel/wasm/tally.vs:4126 tally_scope_close keeps a closing scope's heap value into the open scope (:4206 -> :3624 tl_keep_in_owned): the first in the frame's inline word, the second a class-5 keep block of 26 slots (:3640 -> :3154 tl_keep_block, :328-329), a full block a chained class-14 block of 2,553 more (:3655); so k values kept into one scope make 0 blocks at k = 1 and 1 + ceil((k - 26) / 2553) past it, at most k/2. Freed at the scope's toss (:3964)"}
