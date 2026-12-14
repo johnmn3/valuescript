@@ -1,6 +1,0 @@
-;; release/caps/java.util.zip.CRC32.caps.edn — library java.util.zip.CRC32's capability constraint (docs/release-model-PLAN.md §11).
-;; Added at a cut (not bootstrapped): its records (source src/java/util/zip/CRC32.vs) landed after base 0.9.4's census, and the record proof
-;; (release check --caps) found them owned by no library. :caps is the namespace's census reach over main 3298335813's
-;; records (the closure they share with vs.core); the cut records it as a :cap-changes row.
-{:by "ts-numbers (release G1, ts/release-g1g3)" :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"} :dynamic false :library "java.util.zip.CRC32" :namespaces #{"java.util.zip.CRC32"}
- :why "records of src/java/util/zip/CRC32.vs landed after the 0.9.4 census with no caps file; one library per namespace, as the bootstrap"}

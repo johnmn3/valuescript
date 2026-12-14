@@ -1,17 +1,20 @@
 ;; release/caps/vs/core.caps.edn — library vs/core's capability budget (docs/release-model-PLAN.md §11.3).
-;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
 ;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "vs/core"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: vs/core regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
  :namespaces #{"vs.core"}
  :caps #{"wasi:cli/environment" "wasi:cli/stdin" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
  :review {"wasi:cli/environment" "clo-3601ce1ac2f3ee51 -> System/getenv (1 hops)"
-           "wasi:cli/stdin" "vs.core/add-watch -> vs.core/prog--add-watch--3 -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (26 hops)"
+           "wasi:cli/stdin" "vs.core/async-iter-next -> vs.core/prog-h-vfuture-then -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"
            "wasi:clocks/monotonic-clock" "clo-9200a1a9cf0ed2e2 -> System/nanoTime (1 hops)"
            "wasi:clocks/wall-clock" "clo-0c5e9c8619fe65ec -> System/currentTimeMillis (1 hops)"
            "wasi:filesystem/preopens" "clo-61aec7f606641f5a -> wasi/path-filestat (1 hops)"
            "wasi:filesystem/types" "clo-61aec7f606641f5a -> wasi/path-filestat (1 hops)"
-           "wasi:io/streams" "vs.core/add-watch -> vs.core/prog--add-watch--3 -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (26 hops)"}
+           "wasi:io/streams" "vs.core/async-iter-next -> vs.core/prog-h-vfuture-then -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"}
  :dynamic true
  :dynamic-why "vs.core implements eval and load-string (prog--eval--1, prog--load-string--1) and its anonymous closures (records clo-<hash>, named by content, so no fixed list) carry requiring-resolve/resolve for every library that makes them"
  :dynamic-records :all}

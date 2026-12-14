@@ -211,22 +211,46 @@
           {} (or (list-dir (str root "/" rel)) [])))
 
 (defn- read-bundle
-  "{lib caps-map} from <tree>/release/caps/*.caps.edn (each file one library's map), {} when there is none"
+  "{lib caps-map} from <tree>/release/caps/<group>/<lib>.caps.edn (PLAN 11.3's layout, G4 2026-12-13; the same layout
+   toolchain/release.vs reads): each file one library's map, its :library exactly <group>/<lib>, {} when there is none.
+   A flat release/caps/<ns>.caps.edn (the census bootstrap's), a deeper directory or a misnamed file is refused (thrown,
+   so records-mode reports it red), not skipped"
   [tree]
   (let [dir (str tree "/release/caps")]
-    (into {} (keep (fn [nm] (when (str/ends-with? nm ".caps.edn")
-                              (let [m (read-edn (str dir "/" nm))] [(:library m) m])))
-                   (or (list-dir dir) [])))))
+    (into {} (mapcat (fn [g]
+                       (let [gd (str dir "/" g)]
+                         (cond
+                           (= 3 (stat-type gd))
+                           (keep (fn [nm]
+                                   (let [p (str gd "/" nm)]
+                                     (cond
+                                       (= 3 (stat-type p))
+                                       (throw (ex-info (str "REFUSED: release/caps/" g "/" nm " is a directory (the layout is release/caps/<group>/<lib>.caps.edn)") {}))
+                                       (str/ends-with? nm ".caps.edn")
+                                       (let [m (read-edn p) want (str g "/" (subs nm 0 (- (count nm) 9)))]
+                                         (when-not (= (:library m) want)
+                                           (throw (ex-info (str "REFUSED: release/caps/" g "/" nm " names library " (pr-str (:library m)) ", not " want) {})))
+                                         [want m])
+                                       :else nil)))
+                                 (sort (or (list-dir gd) [])))
+                           (str/ends-with? g ".caps.edn")
+                           (throw (ex-info (str "REFUSED: release/caps/" g " is a flat caps file (the layout is release/caps/<group>/<lib>.caps.edn)") {}))
+                           :else [])))
+                     (sort (or (list-dir dir) []))))))
 
 (defn records-mode
   "RECORDS MODE over <tree>/records -> {:red [line …] :checked n :libraries n}: the record proof (rel/records-findings)
    against the tree's caps bundle; a tree with records and no bundle is red (nothing to prove them against). `label`
    names the records dir in a line (records, or <dir>/records)"
   [tree label]
-  (let [bundle (read-bundle tree)]
-    (if (empty? bundle)
-      {:red [(str "RED " label ": " tree "/records has records and " tree "/release/caps has no *.caps.edn bundle to prove them against")]
+  (let [bundle (try (read-bundle tree) (catch Exception e {::refused (ex-message e)}))]
+    (cond
+      (::refused bundle)
+      {:red [(str "RED " label ": " (::refused bundle))] :checked 0 :libraries 0}
+      (empty? bundle)
+      {:red [(str "RED " label ": " tree "/records has records and " tree "/release/caps has no <group>/<lib>.caps.edn bundle to prove them against")]
        :checked 0 :libraries 0}
+      :else
       (let [f (try (let [b (rel/check-bundle! bundle)] (rel/records-findings b (tree-entries tree "records")))
                    (catch Exception e {:checked 0 :red [(ex-message e)]}))]
         {:red (mapv (fn [l] (str "RED " label ": " l)) (:red f)) :checked (:checked f) :libraries (count bundle)}))))

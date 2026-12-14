@@ -1,13 +1,16 @@
 ;; release/caps/eve/read-region.caps.edn — library eve/read-region's capability budget (docs/release-model-PLAN.md §11.3).
-;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
 ;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "eve/read-region"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: eve/read-region regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
  :namespaces #{"eve.read-region"}
  :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
- :review {"wasi:cli/stdin" "eve.read-region/*region* -> vs.core/prog-h-def-meta! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (26 hops)"
-           "wasi:clocks/wall-clock" "eve.read-region/*region* -> vs.core/prog-h-def-meta! -> … -> vs.core/task-loop! -> System/currentTimeMillis (12 hops)"
-           "wasi:filesystem/preopens" "eve.read-region/*region* -> vs.core/prog-h-def-meta! -> … -> vs.core/fr-materialise-text -> wasi/path-read (10 hops)"
-           "wasi:filesystem/types" "eve.read-region/*region* -> vs.core/prog-h-def-meta! -> … -> vs.core/fr-materialise-text -> wasi/path-read (10 hops)"
-           "wasi:io/streams" "eve.read-region/*region* -> vs.core/prog-h-def-meta! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (26 hops)"}
+ :review {"wasi:cli/stdin" "eve.read-region/hold! -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"
+           "wasi:clocks/wall-clock" "eve.read-region/hold! -> vs.core/deref -> … -> vs.core/task-loop! -> System/currentTimeMillis (5 hops)"
+           "wasi:filesystem/preopens" "eve.read-region/hold! -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:filesystem/types" "eve.read-region/hold! -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:io/streams" "eve.read-region/hold! -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"}
  :dynamic false}

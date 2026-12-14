@@ -1,14 +1,17 @@
 ;; release/caps/eve/deftype.caps.edn — library eve/deftype's capability budget (docs/release-model-PLAN.md §11.3).
-;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
 ;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "eve/deftype"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: eve/deftype regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
  :namespaces #{"eve.deftype" "eve.deftype.macros" "eve.deftype.registry" "eve.deftype.slab-runtime" "vaeve.deftype"}
  :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
- :review {"wasi:cli/stdin" "eve.deftype.macros/eve-deftype* -> eve.deftype.registry/claim-type-id! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (27 hops)"
-           "wasi:clocks/wall-clock" "eve.deftype.macros/eve-deftype* -> eve.deftype.registry/claim-type-id! -> … -> vs.core/task-loop! -> System/currentTimeMillis (13 hops)"
-           "wasi:filesystem/preopens" "eve.deftype.macros/eve-deftype* -> eve.deftype.registry/claim-type-id! -> … -> vs.core/fr-materialise-text -> wasi/path-read (11 hops)"
-           "wasi:filesystem/types" "eve.deftype.macros/eve-deftype* -> eve.deftype.registry/claim-type-id! -> … -> vs.core/fr-materialise-text -> wasi/path-read (11 hops)"
-           "wasi:io/streams" "eve.deftype.macros/eve-deftype* -> eve.deftype.registry/claim-type-id! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (27 hops)"}
+ :review {"wasi:cli/stdin" "eve.deftype.macros/eve-deftype* -> eve.types/eve-type -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (28 hops)"
+           "wasi:clocks/wall-clock" "eve.deftype.macros/eve-deftype* -> eve.types/eve-type -> … -> vs.core/task-loop! -> System/currentTimeMillis (15 hops)"
+           "wasi:filesystem/preopens" "eve.deftype.macros/eve-deftype* -> eve.types/eve-type -> … -> vs.core/fr-materialise-text -> wasi/path-read (15 hops)"
+           "wasi:filesystem/types" "eve.deftype.macros/eve-deftype* -> eve.types/eve-type -> … -> vs.core/fr-materialise-text -> wasi/path-read (15 hops)"
+           "wasi:io/streams" "eve.deftype.macros/eve-deftype* -> eve.types/eve-type -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (28 hops)"}
  :dynamic false
  :static-reach {"eve.deftype.macros/eve-deftype*" {:names #{"resolve"} :targets #{"print-dup"} :why "eve.deftype-proto.sio/print-method-form's (resolve 'print-dup), inlined: a constant symbol, a macro-time presence check (sio.cljc:173)"}}}

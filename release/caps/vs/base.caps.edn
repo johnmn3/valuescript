@@ -1,9 +1,12 @@
 ;; release/caps/vs/base.caps.edn — library vs/base's capability budget (docs/release-model-PLAN.md §11.3).
-;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
 ;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "vs/base"
- :namespaces #{"vs.base.net.bytes" "vs.base.region" "vs.base.thread"}
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: vs/base regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :namespaces #{"vs.base.bin" "vs.base.net.bytes" "vs.base.region" "vs.base.thread"}
  :caps #{"wasi:cli/environment"}
  :review {"wasi:cli/environment" "vs.base.region/-doorbell! -> System/getenv (1 hops)"}
  :dynamic false}

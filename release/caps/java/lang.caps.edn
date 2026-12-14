@@ -1,17 +1,20 @@
 ;; release/caps/java/lang.caps.edn — library java/lang's capability budget (docs/release-model-PLAN.md §11.3).
-;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
 ;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "java/lang"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: java/lang regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
  :namespaces #{"java.lang.Boolean" "java.lang.Character" "java.lang.Class" "java.lang.Double" "java.lang.Float" "java.lang.Integer" "java.lang.Long" "java.lang.Math" "java.lang.Number" "java.lang.Object" "java.lang.StrictMath" "java.lang.String" "java.lang.System" "java.lang.Throwable"}
  :caps #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stdin" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
  :review {"wasi:cli/environment" "java.lang.System/getenv -> System/getenv (1 hops)"
            "wasi:cli/exit" "java.lang.System/exit -> System/exit (1 hops)"
-           "wasi:cli/stdin" "java.lang.Math/random -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (33 hops)"
+           "wasi:cli/stdin" "java.lang.Math/random -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"
            "wasi:clocks/monotonic-clock" "java.lang.System/nanoTime -> System/nanoTime (1 hops)"
            "wasi:clocks/wall-clock" "java.lang.Math/random -> vs.core/deref -> … -> vs.core/task-loop! -> System/currentTimeMillis (5 hops)"
            "wasi:filesystem/preopens" "java.lang.Math/random -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
            "wasi:filesystem/types" "java.lang.Math/random -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
-           "wasi:io/streams" "java.lang.Math/random -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (33 hops)"}
+           "wasi:io/streams" "java.lang.Math/random -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"}
  :dynamic false
  :static-reach {"java.lang.String/units" {:names #{"intern"} :targets #{} :why "\"intern\" is a key of String's method table (src/java/lang/String.vs:369), a string, not a Var"}}}

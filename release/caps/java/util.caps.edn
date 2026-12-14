@@ -1,14 +1,17 @@
 ;; release/caps/java/util.caps.edn — library java/util's capability budget (docs/release-model-PLAN.md §11.3).
-;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
 ;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "java/util"
- :namespaces #{"java.util.AbstractCollection" "java.util.AbstractList" "java.util.AbstractMap" "java.util.AbstractSet" "java.util.ArrayList" "java.util.Arrays" "java.util.Collection" "java.util.Collections" "java.util.Date" "java.util.Enumeration" "java.util.HashMap" "java.util.HashSet" "java.util.Iterator" "java.util.List" "java.util.Map" "java.util.Map$Entry" "java.util.NoSuchElementException" "java.util.Random" "java.util.Set" "java.util.TimeZone" "java.util.UUID" "java.util.concurrent.Callable" "java.util.concurrent.ConcurrentHashMap" "vajava.util.List" "vajava.util.Set"}
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: java/util regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :namespaces #{"java.util.AbstractCollection" "java.util.AbstractList" "java.util.AbstractMap" "java.util.AbstractSet" "java.util.ArrayList" "java.util.Arrays" "java.util.Collection" "java.util.Collections" "java.util.Date" "java.util.Enumeration" "java.util.HashMap" "java.util.HashSet" "java.util.Iterator" "java.util.List" "java.util.Map" "java.util.Map$Entry" "java.util.NoSuchElementException" "java.util.Random" "java.util.Set" "java.util.TimeZone" "java.util.UUID" "java.util.concurrent.Callable" "java.util.concurrent.ConcurrentHashMap" "java.util.zip.CRC32" "vajava.util.List" "vajava.util.Set"}
  :caps #{"wasi:cli/environment" "wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
  :review {"wasi:cli/environment" "java.util.Date/-local-fields -> System/getenv (1 hops)"
-           "wasi:cli/stdin" "java.util.AbstractSet/-methods -> vs.core/prog-h-state-swap-stmt2 -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (29 hops)"
-           "wasi:clocks/wall-clock" "java.util.AbstractSet/-methods -> vs.core/prog-h-state-swap-stmt2 -> … -> vs.core/task-loop! -> System/currentTimeMillis (15 hops)"
-           "wasi:filesystem/preopens" "java.util.AbstractSet/-methods -> vs.core/prog-h-state-swap-stmt2 -> … -> vs.core/fr-materialise-text -> wasi/path-read (13 hops)"
-           "wasi:filesystem/types" "java.util.AbstractSet/-methods -> vs.core/prog-h-state-swap-stmt2 -> … -> vs.core/fr-materialise-text -> wasi/path-read (13 hops)"
-           "wasi:io/streams" "java.util.AbstractSet/-methods -> vs.core/prog-h-state-swap-stmt2 -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (29 hops)"}
+           "wasi:cli/stdin" "java.util.Iterator/-next -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"
+           "wasi:clocks/wall-clock" "java.util.Iterator/-next -> vs.core/deref -> … -> vs.core/task-loop! -> System/currentTimeMillis (5 hops)"
+           "wasi:filesystem/preopens" "java.util.Iterator/-next -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:filesystem/types" "java.util.Iterator/-next -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:io/streams" "java.util.Iterator/-next -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"}
  :dynamic false}
