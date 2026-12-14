@@ -1,0 +1,15 @@
+;; release/caps/vs/cost.caps.edn — library vs/cost's capability budget (docs/release-model-PLAN.md §11.3).
+;; The four namespaces unit 7 step 5 put in the corpus (b06e200c127, f04372b02cb): the cost axioms, the cost inference,
+;; the meter schedule and the sha256 they hash certificates with. :caps is the records' proven reach (release check --caps
+;; over the landing tree of claude/brave-babbage-fnyrq0), each capability with the first call path that reaches it.
+{:library "vs/cost"
+ :by "C (release) for John Newman"
+ :why "U7 step 5 added vs.cost.axioms, vs.cost.infer, vs.meter.schedule and vs.toolchain.sha256 to the corpus with no library owning them: release check --caps refused 123 records (unit 4, ts/mailbox 2026-12-14 12:21 PM ET)."
+ :namespaces #{"vs.cost.axioms" "vs.cost.infer" "vs.meter.schedule" "vs.toolchain.sha256"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"
+           "wasi:clocks/wall-clock" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/task-loop! -> System/currentTimeMillis (5 hops)"
+           "wasi:filesystem/preopens" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:filesystem/types" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:io/streams" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"}
+ :dynamic false}
