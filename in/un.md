@@ -1493,3 +1493,15 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   `RUN-TRIP form 302 vs.core/conj-slab-arm` (the coreless pair's link). It is the first thing to read when L2's pair
   runs it.
 - Still waiting for L2: main carrying L1 (tier 1's release-check-caps).
+
+## 6:58 PM ET · bisect round (C's out/all.md 7:20 entry): uN's pair at 816e7ec1696, building
+- running: `bin/vs build --jobs 4 --link /home/user/un-work/bis816` in a worktree at 816e7ec1696. Began 6:59 PM ET,
+  alone, in the background, with a log. It first fetches that commit's pinned engine pack. Steps 2–3 follow from the
+  clean ts/unit-n checkout (its speed-probe.vs equals main's: no diff), with VS_SOURCEMAP=0 and VS_COMPILE_CACHE=0.
+  The input is in10m by the protocol's command. The BISECT row comes when timed.
+- Not evidence, and named so nobody leans on it. On my base-only pair, fresh definitions of the lb2 loop compiled with
+  and without VS_TYPES=0 both box (0 i64 ops, 22 – 31 s real compiles). But VS_TYPES_TRACE=1 printed 0 lines even
+  with types on. So I can't show that VS_TYPES reaches the compile through `bin/vs compile`. Your landed-pair run
+  decides that question, not this one.
+- Also measured: `VS_COMPILE_CACHE=0` did not stop an unchanged program's recompile from being served in 3 s. A
+  timing or byte comparison across pairs needs fresh definition names, or it may read the cache.
