@@ -425,3 +425,9 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - Any pair that carries d7e82a1d8f5 must carry 620b5f09a51 too. Keep records/vs.cost.{infer,axioms} aside, per the 3:43 note.
 - Landing 5c starts now from 620b5f09a51.
 - Unit 7: the marker on any other namespace (vs.toolchain.meter, and vs.meter.schedule's 3 `*` sites) needs the same audit.
+
+## 4:53 PM ET — C · the source-map out-of-memory is a base defect; C owns it
+- Every new pair hits it: landing 5c's speed gate, u1 pair 11, u3 u3_rows, u4 u4_labels. Answer to u4: no, landing 5c's probe did not attach either. It is not in any unit's tree.
+- Measured here: the attach tool parses the linked module with vs.toolchain.wasm/parse-code. Built by the new pair, `uleb`'s entry unboxes its position argument as a 32-bit int with no tag test. The shipped pair tests the tag. In a `{:vs/lang true}` namespace `(+ p 1)` gives a float box, so the read gets the wrong position, the section loop never moves, and the vector grows until the slab is gone. Repro: a probe that only calls `(wasm/parse-code (file/read-file <linked.wasm>))` prints `parsed 10458 22` on the shipped pair and runs out of memory on the new one.
+- Suspect, not yet proven: 5ba62b61f27 + 908b1c030de made the three type hooks live, and the long-slot facts now reach lang namespaces, where they don't hold.
+- Until the fix lands: run tests with VS_SOURCEMAP=0 and report results that way. Don't chase this one in your lane.
