@@ -655,7 +655,7 @@
 (defn- slurp-or-nil [path] (try (slurp (in-tree path)) (catch :default _ nil)))
 
 (defn- read-record
-  "{:source path :sha hex :len n} of the record of ns/nm, or nil"
+  "{:source path :sha hex :len n :link text} of the record of ns/nm, or nil"
   [ns nm]
   (let [text (slurp-or-nil (str "records/" ns "/" (record-dir-name nm) "/record"))]
     (when (some? text)
@@ -667,7 +667,8 @@
           (let [sha (subs span 0 cut)]
             {:source (field "source")
              :sha (if (str/starts-with? sha "sha256:") (subs sha 7) sha)
-             :len (parse-long (subs span (inc cut)))}))))))
+             :len (parse-long (subs span (inc cut)))
+             :link (field "link")}))))))
 
 (defn- form-end
   "the position just past the form that opens at p of `codes` (a vector of character codes), or nil when it does not
@@ -752,9 +753,15 @@
   "{:form the definition's form :source path :aliases {…}} of ns/nm, or nil when it has no record. A record whose span
    is not in its source is refused :stale-record: the source changed after the record was minted (MEASURED
    2026-12-14 at the base 9fdefce30cc: 136 of vs.wasm.backend's 295 records, written by the 12-12 landing 5764db2f2
-   before unit 2's backend.vs edits, read as no record before this reason)"
+   before unit 2's backend.vs edits, read as no record before this reason). A kernel port defn (its record's `link
+   kernel`: WAT in the DSL, placed by the bake in its port module) is no VS function, so it is refused :kernel-port
+   before its span is sought. Its form is indented in its module's one top-level form, and the span search, which
+   steps back to a `(` that opens a line, read every one as stale. MEASURED 2026-12-14 at 4e31917fe: one boot.vs
+   record read :stale-record in 10 s, and a part of 128 ran past 12 minutes at 1.2 GB"
   [ns nm]
   (let [r (read-record ns nm)
+        _ (when (and (some? r) (some? (:link r)) (str/starts-with? (:link r) "kernel"))
+            (refuse! :kernel-port (symbol ns nm)))
         src (when (some? r) (source-of (:source r)))
         span (when (some? src) (span-text src nm (:sha r) (:len r)))]
     (when (and (some? r) (nil? span)) (refuse! :stale-record (symbol ns nm)))

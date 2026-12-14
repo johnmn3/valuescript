@@ -662,7 +662,13 @@ claim about `eval` at fuel n uses the claim at n − 1.
   which prints `VSM-CENSUS-PART: <counts>`). A compiled program frees only what an atom's write replaces, and
   `translate-def` translates a definition with every definition it calls, so one process over `records/` ran out of
   slab (2026-12-14, 11:35-11:38 AM ET, rc 134). A part whose process gives no line is split in two, and one definition
-  that still gives none is counted refused `no-answer`.
+  that still gives none is counted refused `no-answer`. Each namespace's line (`census: <ns> defs <n> translated <t>
+  <reason> <k> …, <ms> ms`, on stderr) carries its refusals, so a run stopped part-way keeps them: the first run over
+  `records/` (2026-12-14, 5:27-6:50 PM ET) printed them only in its last line and was stopped at 176 of 188 namespace
+  directories. A kernel port's defn (its record's `link kernel`: WAT in the DSL, placed in its port module by the
+  bake) is refused `kernel-port` before its span is sought. Its form is indented in its module's one top-level form,
+  so the span search, which steps back to a `(` that opens a line, read every one `stale-record`, and scanned the whole
+  module once per occurrence of a common name: one part of 128 `boot.vs` records ran past 12 minutes at 1.2 GB.
 
 ### 2.7 The one foreign step: `vs recheck`
 
@@ -923,10 +929,14 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
 
      The extra class-5 block is that carry's keep block (§2.3). `VS_RUNG=why` names no line for the frame (no RUNG-OFF,
      SCOPE-OPEN or T1-OFF: the frame scan found no `num-*` op), and `VS_T1=0` changes nothing. By elimination over the
-     three pairs the cause is in unit N's L1 (`72b1ce67a` `433bd7cf3` `97df4962e` `515e062ac` `9f7892f39`): the bound
-     edge and the hook fix are not in pair 1, which boxes too, and these rows agreed on `9fdefce30cc` (12-14). Not
-     proven by a pair without L1. Reported to the coordinator and unit N (mailbox, 5:09 PM ET); the model is not
-     changed to follow it.
+     three pairs this unit first named unit N's L1 (`72b1ce67a` `433bd7cf3` `97df4962e` `515e062ac` `9f7892f39`): the
+     bound edge and the hook fix are not in pair 1, which boxes too. **That attribution is withdrawn** (5:31 PM ET).
+     The elimination had no pair built from `9fdefce30cc` without L1: the rows' agreement on `9fdefce30cc` was read
+     with the installed front (`bin/vs test`, 4:00-4:15 PM ET), not on a pair of that tree. And the coordinator's
+     landing pair, which has no L1, shows the same symptom: a definition without its own frame
+     (`vs.toolchain.wasm/uleb`). The coordinator found the base defect (5:50 PM ET, `c57b3a62ceb`): a required
+     `{:vs/lang true}` namespace's function read a number argument through `runtime.unbox-i32`, which took a float
+     box's low word. The loop rows are re-measured on a pair with that fix. The model is not changed to follow it.
    - `--long-overflow throw` reached nothing on this path: the differential compiled with it is byte-identical (`cmp`)
      to the compile without it, on pair 4. Reported.
    - The differential's own compile is still coarse on pair 4: `E 1034 16295 1 0`, no `O` or `P` line (field 3 = 1:
@@ -952,6 +962,19 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    hypothesis of the theorems, so a stronger one is added in the commit that adds a rule needing it. Group 2's
    vocabulary (`TallyInv`, `NoFreeWhileHeld`, `Balanced`, `Rule`, `RuleApplies`, `applyRule`, `Equiv`), group 5's
    (`RowWithin`, `TraceWithin`) and group 4's (`Q`, `Lin`, `Bound`, `HasCost`, `sizes`, `Within`) come with their groups.
+
+   **Unit 1's rules read (2026-12-14).** Unit 1 hands its inference rules over as data: `vs.analyzer/ty-rules`, 31
+   rows `[id premises conclusion]` (U1 §2.7, §6 row 1 here). `vs.vsm.typing/unit1-rules` classes each, in the
+   analyzer's order, against `VsM.HasType`: `:mirrored` (HasType's constructors type every form the rule types),
+   `:partial` (some; the row names the rest), `:gap` (VsM has the form and HasType no rule for it), `:unmodelled` (the
+   translator refuses the form by name) or `:algorithmic` (a step of inference, not a rule of the declarative
+   judgment: unification, splitting, an instance lookup, generalization; `ground-call` and `gen-ambiguous` are this
+   unit's obligations by U1 §2.7). Today: mirrored 2 (`do`, `let`), partial 3 (`lit`: no nil, string or regex literal;
+   `if`: no join and no narrowing; `call-arity`: only the long comparisons, by `prim2`), gap 13, unmodelled 4,
+   algorithmic 9. `coverage` carries the counts, and `VSM-COVERAGE` ends `unit1 mirrored <m> partial <p> gap <g>
+   unmodelled <u> algorithmic <a> of <n>`. `test/vs/vsm_typing_test.vs` holds the table's ids equal to the
+   analyzer's, in order, and every constructor it names to a rule of HasType, so a rule unit 1 adds is red there until
+   it is classed. The 13 gaps are step 7's remaining work, each a HasType rule with its case of theorem 1.
 8. **The proofs**, one group at a time, each its own commit: theorem 1, then 2, then 5, then 3 rule by rule, then 4
    once unit 7 fixes `VsM.Bound`. Green: `vsm_theorems_test.vs`, one deftest per group (TS-U6.3 … TS-U6.7).
    **Group 1 done 2026-12-11** on `ts/unit-6`, over HasType as it stands (step 7's note): `VsM.type_sound` is accepted
@@ -1166,7 +1189,7 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
 
     `vsm_node_test.vs` (`test/xfail/type-system/u6/`) on pair 4: 28 passed, 1 failed at `9f181843a` (20 / 1 at
     `f0c35d4d2`, 12 / 9 before it). The one failure is `the-check-agrees-on-the-node`'s `cost-bug 0`, all 20 on the loop
-    row of §3 step 6's finding (the rung off under L1), not the node's. A `defn`'s self-call under `translate-form` is
+    row of §3 step 6's finding (the rung off on the new pairs, re-measured on a pair with `c57b3a62ceb`), not the node's. A `defn`'s self-call under `translate-form` is
     refused (no namespace), as the source path refuses it.
 
 ## 4. The tests (`test/xfail/type-system/u6/`, all `.vs`, red-first)
@@ -1179,10 +1202,11 @@ marker.
 | `vsm_kernel_test.vs` | TS-U6.12 | `the-prelude-is-checked` (Nat, List, Eq …, no axioms); `identity-has-its-pi-type`; `beta-delta-iota-are-definitional`; `nat-literals-reduce`; `the-nat-recursor-is-generated`; `a-proof-of-1-plus-1-is-2-by-rfl`; `admit-is-reported-as-sorryax`; NEGATIVE `an-ill-typed-application-is-refused`, `a-non-positive-inductive-is-refused`, `a-nested-inductive-is-refused`, `a-theorem-whose-proof-has-another-type-is-refused`, `large-elimination-from-prop-is-refused`, `a-universe-inconsistency-is-refused` | step 1 |
 | `vsm_vendor_test.vs` | TS-U6.11 | NEGATIVE, nothing of L3 is vendored or foreign: `ansatz-is-not-vendored` (`vendor/ansatz` absent, no ansatz entry in `deps.edn`); `no-clj-or-jvm-source-in-vsm` (`src/vs/vsm/` holds only `.vs`; `src/vsm/` absent); `no-vsm-file-carries-the-marker`; `no-bash-or-python-for-vsm` (a file in `scripts/`, `toolchain/` or `bin/` named for vsm, prove or recheck is `.vs` or `.pin`); `only-the-recheck-spawns` (no file in `src/vs/vsm/` but `recheck.vs` names `proc-run` or `proc-spawn`) | step 2 |
 | `vsm_model_test.vs` | TS-U6.1 | `the-universe-is-checked` (constants, 8 slot and 16 block constructors, `E`/`Es` mutual); `a-small-long-add-allocates-nothing`; `a-long-past-the-box-range-is-charged-one-box`; `overflow-wraps` (2^63 − 1 plus 1 is −2^63, `done`, nothing thrown); `quot-by-zero-throws` (`ArithmeticException`, the `i64.div_s` trap); `long-division-is-a-ratio`; `promoting-add-is-a-bigint` (`+'`); `shifts-take-the-count-mod-64`; `double-to-long-saturates`; `equality-across-categories-is-false`; `there-is-no-mode` (`VsM.Prog` has no mode field); `a-dropped-literal-is-freed-at-its-scopes-toss`; `a-returned-literal-survives-the-toss`; `a-type-error-is-stuck-not-done`; NEGATIVE `unmodelled-is-noclaim-never-done` (the spawn op), `out-of-fuel-is-timeout`; `a-host-call-is-a-trace-event`; `the-kernel-agrees-with-the-runner` (a closed evaluation stated as an `Eq` of kernel terms, proved by `rfl` and accepted by the checker) | steps 3–4 |
-| `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate`; `eval-translates-to-evalf`; `try-translates`; `a-def-translates-from-its-record` (`eve.bin/varint-len`, `bin.cljc:172`); `a-term-is-a-kernel-term-of-type-E` (the checker infers `VsM.E`); `a-marked-def-carries-no-tag` (`vs.core/smoke-c`, core.vs:385: a term with no mode and no marker tag); NEGATIVE `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` | step 5 |
+| `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `a-kernel-port-defn-is-refused-by-name` (2026-12-14); `loop-recur-translates`; `atoms-and-swap-translate`; `eval-translates-to-evalf`; `try-translates`; `a-def-translates-from-its-record` (`eve.bin/varint-len`, `bin.cljc:172`); `a-term-is-a-kernel-term-of-type-E` (the checker infers `VsM.E`); `a-marked-def-carries-no-tag` (`vs.core/smoke-c`, core.vs:385: a term with no mode and no marker tag); NEGATIVE `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` | step 5 |
 | `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class` (`quot` by zero); `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-wraps-on-both-sides` (`:agree`, never `:throws`); `the-verdict-line-is-printed` | step 6; `the-check-agrees-on-the-seed-rows` and `overflow-wraps-on-both-sides` after unit N (today's compiler throws on long overflow) |
 | `vsm_theorems_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (reads the `VSM-RECHECK:` line `bin/vs recheck` wrote to `build/vsm/recheck.log`; its `export <sha256>` must be the export's the tree writes now) | step 9 (pin test: step 2) |
+| `vsm_typing_test.vs` (in `test/vs/`, green when written, 2026-12-14) | TS-U6.3 | `every-rule-of-unit-1-is-classed-in-its-order` (`vs.vsm.typing/unit1-rules`' ids = `vs.analyzer/ty-rules`', in order); `a-class-is-one-of-five-and-its-constructors-agree-with-it`; `every-constructor-named-is-a-rule-of-hastype`; `the-counts` (mirrored 2, partial 3, gap 13, unmodelled 4, algorithmic 9 of 31, and `coverage` carries them) | step 7 |
 | `vsm_node_test.vs` | TS-U6.2, TS-U6.9 | `a-macro-is-expanded-by-the-analyzer`; `a-name-is-resolved-by-the-analyzer`; `a-long-past-i32-is-its-literal`; `a-defs-self-call-is-its-var`; `the-node-translates`; `the-str-door-and-the-literal-rows-are-their-forms`; NEGATIVE `a-node-with-no-form-is-refused-by-name` (`try`, `letfn`); `the-check-agrees-on-the-node` (vs.vsm.check's rows with `:model-form`, the node's translation); NEGATIVE `a-mutant-model-of-the-node-is-caught` | step 10a; `the-check-agrees-on-the-node` once the rung takes the loop row again (§3 step 6, L1) |
 
 Three notes. The op keywords in `vsm_model_test.vs` were placeholders until step 0 fixed the `VsM.Op` list (§2.3, "The

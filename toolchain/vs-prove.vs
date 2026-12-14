@@ -8,6 +8,8 @@
                          Exit 0 iff every group is proved: each theorem stated, accepted, resting on no axiom.
                          Before it, what the typing judgment the theorems quantify over has a rule for:
                            VSM-COVERAGE: hastype-rules <n> e-forms <k>/<E's constructors> ops <m>/<VsM.Op's>
+                             rules-applying <r>/<VsM.Rule's> hascost-rules <c> unit1 mirrored <m> partial <p> gap <g>
+                             unmodelled <u> algorithmic <a> of <unit 1's rules>
                          A theorem over HasType is exactly as strong as HasType's rules.
      vs prove --diff <rows.edn>
                          the differential check (§2.6) over the rows in the file (a vector of row maps, read as data:
@@ -167,8 +169,10 @@
                             cn (reduce (fn [a from] (census-merge a (census-run-part root nd from (min part-size (- k from)))))
                                        {:defs 0 :translated 0 :refused {}}
                                        (range 0 k part-size))]
-                        (errln "census: " nd " defs " (:defs cn) " translated " (:translated cn) ", "
-                               (- (System/currentTimeMillis) t1) " ms")
+                        (errln "census: " nd " defs " (:defs cn) " translated " (:translated cn)
+                               (apply str (map (fn [kv] (str " " (name (key kv)) " " (val kv)))
+                                               (sort-by (fn [kv] (name (key kv))) (:refused cn))))
+                               ", " (- (System/currentTimeMillis) t1) " ms")
                         (census-merge acc cn)))
                     {:defs 0 :translated 0 :refused {}}
                     dirs)]

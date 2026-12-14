@@ -27,7 +27,10 @@
    decls     the declarations, in order
    env       vs.vsm.model's environment with decls (built once)
    coverage  {:rules n :forms [E constructors with a rule] :e n :ops [ops with a rule] :op n
-              :rules-applying [VsM.Rule constructors with an instance] :rule n :cost-rules n}"
+              :rules-applying [VsM.Rule constructors with an instance] :rule n :cost-rules n
+              :unit1 (unit1-counts)}
+   unit1-rules   unit 1's inference rules (vs.analyzer/ty-rules), each classed against HasType: [id class [ctors] why]
+   unit1-counts  {:rules n :mirrored m :partial p :gap g :unmodelled u :algorithmic a}"
   (:require [vs.vsm.kernel :as k]
             [vs.vsm.model :as m]
             [vs.vsm.surface :as surf]))
@@ -491,6 +494,60 @@
         f (k/app-fn a)]
     (when (= :const (nth f 0)) (nth f 1))))
 
+;; ── unit 1's rules, read against HasType (U6 §6 row 1, step 7) ──────────────────────────────────────────────────────
+
+(def unit1-rules
+  "unit 1's inference rules — vs.analyzer/ty-rules, U1 §2.7, handed to this unit as data (U6 §6 row 1) — in its order,
+   each [id class [HasType constructors] why]. A rule unit 1 uses with no HasType constructor is a gap theorem 1 does not
+   cover, so every one is classed here:
+     :mirrored     HasType's constructors type every form the rule types
+     :partial      they type some of them; why names the rest
+     :gap          VsM has the form and HasType has no rule for it: theorem 1 says nothing of it yet
+     :unmodelled   the translator refuses the form by name (§2.3 'Outside the model'), so no term of VsM is one
+     :algorithmic  a step of inference (unification, splitting, an instance lookup, generalization), not a rule of the
+                   declarative judgment: no constructor mirrors it, by design. ground-call and gen-ambiguous name
+                   soundness obligations of this unit (U1 §2.7)
+   vsm_typing_test holds the ids equal to the analyzer's, in order, so a rule unit 1 adds is red there until it is
+   classed here"
+  [["lit"           :partial     ["VsM.HasType.lit"]   "VsM.LitTy types long, double, boolean, char and keyword literals; nil, string and regex literals have no LitTy constructor"]
+   ["var-mono"      :gap         []                    "a var is VsM.E.glob, which has no rule"]
+   ["var-inst"      :gap         []                    "a var is VsM.E.glob, which has no rule"]
+   ["var-dynamic"   :gap         []                    "a var is VsM.E.glob, which has no rule (binding and set! of one are refused :dynamic-var)"]
+   ["var-unknown"   :gap         []                    "a var is VsM.E.glob, which has no rule"]
+   ["if"            :partial     ["VsM.HasType.if1"]   "if1 types both arms at one type: no join of two arm types, and no narrowing of the test's locals"]
+   ["do"            :mirrored    ["VsM.HasType.seq2"]  "a do of n forms is nested seq2s"]
+   ["let"           :mirrored    ["VsM.HasType.let1"]  "a let of n bindings is n nested let1s"]
+   ["loop"          :gap         []                    "loop1 has no rule"]
+   ["recur-throw"   :gap         []                    "recur1 and throw1 have no rule"]
+   ["fn"            :gap         []                    "lam has no rule"]
+   ["call-arity"    :partial     ["VsM.HasType.prim2"] "a call of a fn value is app, which has no rule; prim2 types a core call of the long comparisons < <= > >= == (VsM.OpTy2) only"]
+   ["call-var-head" :gap         []                    "app has no rule"]
+   ["call-any-head" :gap         []                    "app has no rule"]
+   ["get"           :gap         []                    "the op get has no VsM.OpTy2 rule"]
+   ["eval"          :gap         []                    "evalf has no rule"]
+   ["apply"         :gap         []                    "the op apply has no rule"]
+   ["with-redefs"   :unmodelled  []                    "refused :dynamic-var"]
+   ["protocol"      :unmodelled  []                    "refused :dispatch"]
+   ["multimethod"   :unmodelled  []                    "refused :dispatch"]
+   ["macro"         :unmodelled  []                    "a macro is taken apart before translation (macroexpand-1); its own definition is no term of VsM"]
+   ["occ-nil"       :gap         []                    "HasType has no narrowing"]
+   ["occ-split"     :algorithmic []                    "splits a type variable tested for nil"]
+   ["unify-any"     :algorithmic []                    "unification"]
+   ["unify-occurs"  :algorithmic []                    "unification"]
+   ["unify-nil-or"  :algorithmic []                    "unification"]
+   ["pred-fire"     :algorithmic []                    "an instance lookup"]
+   ["none-in"       :algorithmic []                    "an instance lookup"]
+   ["ground-call"   :algorithmic []                    "an obligation of this unit: a scheme variable no argument determined is typed :none"]
+   ["gen-quantify"  :algorithmic []                    "generalization"]
+   ["gen-ambiguous" :algorithmic []                    "an obligation of this unit: an ambiguous predicate's output is [:any :ambiguous]"]])
+
+(defn unit1-counts
+  "how many of unit 1's rules are in each class: {:rules n :mirrored m :partial p :gap g :unmodelled u :algorithmic a}"
+  []
+  (reduce (fn [acc [_ cls]] (update acc cls (fnil inc 0)))
+          {:rules (count unit1-rules) :mirrored 0 :partial 0 :gap 0 :unmodelled 0 :algorithmic 0}
+          unit1-rules))
+
 (defn coverage
   "what the judgments have rules for: HasType's E constructors (out of VsM.E's) and ops (out of VsM.Op's), the
    rules of VsM.Rule with an instance in VsM.RuleApplies, and HasCost's rules. A theorem over a judgment with no
@@ -504,11 +561,15 @@
      {:rules (count rules) :forms forms :e (count (k/ctors env "VsM.E"))
       :ops ops :op (count (k/ctors env "VsM.Op"))
       :rules-applying applies :rule (count (k/ctors env "VsM.Rule"))
-      :cost-rules (count (k/ctors env "VsM.HasCost"))})))
+      :cost-rules (count (k/ctors env "VsM.HasCost"))
+      :unit1 (unit1-counts)})))
 
 (defn coverage-line
   [c]
   (str "VSM-COVERAGE: hastype-rules " (:rules c) " e-forms " (count (:forms c)) "/" (:e c)
        " ops " (count (:ops c)) "/" (:op c)
        " rules-applying " (count (:rules-applying c)) "/" (:rule c)
-       " hascost-rules " (:cost-rules c)))
+       " hascost-rules " (:cost-rules c)
+       (let [u (:unit1 c)]
+         (str " unit1 mirrored " (:mirrored u) " partial " (:partial u) " gap " (:gap u)
+              " unmodelled " (:unmodelled u) " algorithmic " (:algorithmic u) " of " (:rules u)))))
