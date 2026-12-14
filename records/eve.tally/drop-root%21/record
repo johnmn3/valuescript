@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/drop-root!
 source vendor/eve/src/eve/tally.cljc
 span sha256:e7212bcba551bf58e6090594c0b1570bd5656c7f7cd54c4ae06ee5eb11e6ed13 249
-module meta meta.wasm sha256:2e6e585dc3aa45d49f1c92086228b7ea4f877ad8b651a7693d3c5f405c144dd0 922 kind=0
+module meta meta.wasm sha256:054de31ba14863120b23970a0e5cc3a994437f0a470ca386228ab4b81d38d46c 927 kind=0
 module fn fn.wasm sha256:eb7d8f9708cb85041ccf4f07c15b98dfdf7c5f5fcaff78e92a17111ad3b65d93 12931 kind=1 arity=67
 leaf meta 0 "eve.tally/drop-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01ptr"
 leaf meta 13 "\x01park!"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
@@ -56,4 +57,4 @@ inline eve.tally/drop!
 inline eve.tally/live?
 inline eve.tally/root-kind
 layout value collection
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

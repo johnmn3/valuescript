@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/write-plain-collection!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c20974d8c7876ba35462418c5065d19e96304066194348f910332fe59529cea8 860
-module meta meta.wasm sha256:cd6a03cb1f31edcb845aa1c9a57e279da5bcdc7580d80b11c1f6274ad5c36a74 1067 kind=0
-module fn fn.wasm sha256:11f3ff8dba80657aff0f48f624f049996cf5748d956451db14f7abded6a8d35d 2512 kind=1 arity=66
+module meta meta.wasm sha256:a9a911a887aa2547527539d077057a3ef0561d64cbd4c02b1d0c47cdc7a0523b 1077 kind=0
+module fn fn.wasm sha256:bb55133c929ed57b800b3801fe98897d4594ba46f62fe93fa580abcc53d90df2 2837 kind=1 arity=66
 leaf meta 0 "eve.atom/write-plain-collection!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,35 +17,40 @@ leaf meta 9 "A plain collection as a slab value in sio: the host's direct writer
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01v"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "map?"
 leaf fn 1 "eve.deftype-proto.serialize/coll-writers"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "\x02:map"
-leaf fn 5 "get"
-leaf fn 6 "set?"
-leaf fn 7 "\x02:set"
-leaf fn 8 "vector?"
-leaf fn 9 "\x02:vec"
-leaf fn 10 "list?"
-leaf fn 11 "seq?"
-leaf fn 12 "\x02:list"
-leaf fn 13 "eve.atom/scalar-leaf?"
-leaf fn 14 "eve.deftype-proto.serialize/builders"
-leaf fn 15 "vs.core/char-count"
-leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "nth"
-leaf fn 18 "eve.deftype-proto.serialize/default-sio-fn"
-leaf fn 19 "vs.core/num-inc"
-leaf fn 20 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 21 "vs.core/rt-ptc-call1"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "set?"
+leaf fn 8 "\x02:set"
+leaf fn 9 "vector?"
+leaf fn 10 "\x02:vec"
+leaf fn 11 "list?"
+leaf fn 12 "seq?"
+leaf fn 13 "\x02:list"
+leaf fn 14 "eve.atom/scalar-leaf?"
+leaf fn 15 "eve.deftype-proto.serialize/builders"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/rt-nth-door"
+leaf fn 20 "vs.core/prog--nth--2"
+leaf fn 21 "nth"
+leaf fn 22 "eve.deftype-proto.serialize/default-sio-fn"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 25 "vs.core/rt-ptc-call1"
 inline eve.deftype-proto.data/-root-header-off
 inline eve.deftype-proto.serialize/convert-to-eve
 inline eve.deftype-proto.serialize/get-coll-writer
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

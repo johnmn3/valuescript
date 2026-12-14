@@ -1,5 +1,4 @@
 clojure.core/aget
-clojure.core/assoc!
 clojure.core/list
 clojure.core/merge
 clojure.core/persistent!
@@ -15,8 +14,11 @@ vs.core/num-band
 vs.core/num-inc
 vs.core/num-long
 vs.core/num-lt
+vs.core/prog--assoc!--3
 vs.core/prog-h-def-meta!
+vs.core/rt-assoc-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core

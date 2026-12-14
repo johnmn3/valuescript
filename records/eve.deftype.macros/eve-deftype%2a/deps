@@ -1,5 +1,4 @@
 apply
-clojure.core/get
 clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
@@ -34,7 +33,6 @@ eve.types/eve-type
 eve.types/rename-fields
 filter
 filterv
-get
 into
 keep
 keyword
@@ -43,15 +41,19 @@ map
 mapv
 name
 some
-str
 symbol
 vec
 vs.core/num-band
 vs.core/num-equals
 vs.core/num-shr
+vs.core/prog--get--2
+vs.core/prog--str--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.core/rt-var-of-fn
 vs.macros/case-core
 vs.macros/cond-thread-chain

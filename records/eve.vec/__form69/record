@@ -2,25 +2,9 @@ vs-record 1
 name eve.vec/__form69
 source vendor/eve/src/eve/vec.cljc
 span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
-module meta meta.wasm sha256:7c694fa673c06be56d1bb8436ad95b955bf46f5696aacd10103d00fb58c28c0d 989 kind=0
+module meta meta.wasm sha256:38442eed221758f1d7ff292124fcc1755c0eac10250f03d19b836c39b3ffc3ce 489 kind=0
 leaf meta 0 "eve.vec/jvm-sabvec-from-offset"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jvm-sabvec-from-offset"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Reconstruct an EveVector from a header offset.\x0a        Backward-compat alias. coll-factory arg is ignored (registry-based)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01header-off"
-leaf meta 13 "\x01_coll-factory"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline eve.vec/vec-from-header
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

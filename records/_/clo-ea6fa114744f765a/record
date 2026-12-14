@@ -2,7 +2,7 @@ vs-record 1
 name clo-ea6fa114744f765a
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
-module clo-ea6fa114744f765a clo-ea6fa114744f765a.wasm sha256:f359daa8dbc3d83bc0298273e0a693f5548aeefaaf8274f0f7eeefc00b40784b 2689 kind=1 cid=clo-ea6fa114744f765a capc=0 argc=3 arity=67
+module clo-ea6fa114744f765a clo-ea6fa114744f765a.wasm sha256:e9a2b9f65d441a29855995d4c358b3495037bee688ac772c751172fdcef5dbff 2695 kind=1 cid=clo-ea6fa114744f765a capc=0 argc=3 arity=67
 leaf clo-ea6fa114744f765a 0 "\x02:state"
 leaf clo-ea6fa114744f765a 1 "get"
 leaf clo-ea6fa114744f765a 2 "deref"
@@ -17,16 +17,17 @@ leaf clo-ea6fa114744f765a 10 "\x02:cause"
 leaf clo-ea6fa114744f765a 11 "vs.core/rt-kvmap-own"
 leaf clo-ea6fa114744f765a 12 "throw-error"
 leaf clo-ea6fa114744f765a 13 "count"
-leaf clo-ea6fa114744f765a 14 "quot"
-leaf clo-ea6fa114744f765a 15 "nth"
-leaf clo-ea6fa114744f765a 16 "first"
-leaf clo-ea6fa114744f765a 17 "compare"
-leaf clo-ea6fa114744f765a 18 "fn?"
-leaf clo-ea6fa114744f765a 19 "false?"
-leaf clo-ea6fa114744f765a 20 "vs.interop/invoke"
-leaf clo-ea6fa114744f765a 21 "second"
-leaf clo-ea6fa114744f765a 22 "\x02:m"
-leaf clo-ea6fa114744f765a 23 "contains?"
-leaf clo-ea6fa114744f765a 24 "java.util.AbstractMap/-put!"
+leaf clo-ea6fa114744f765a 14 "vs.core/rt-vec-lit"
+leaf clo-ea6fa114744f765a 15 "quot"
+leaf clo-ea6fa114744f765a 16 "nth"
+leaf clo-ea6fa114744f765a 17 "first"
+leaf clo-ea6fa114744f765a 18 "compare"
+leaf clo-ea6fa114744f765a 19 "fn?"
+leaf clo-ea6fa114744f765a 20 "false?"
+leaf clo-ea6fa114744f765a 21 "vs.interop/invoke"
+leaf clo-ea6fa114744f765a 22 "second"
+leaf clo-ea6fa114744f765a 23 "\x02:m"
+leaf clo-ea6fa114744f765a 24 "contains?"
+leaf clo-ea6fa114744f765a 25 "java.util.AbstractMap/-put!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

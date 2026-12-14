@@ -16,7 +16,6 @@ eve.map/HAMT_MAX_NODES
 eve.map/NIL_OFFSET
 eve.map/validate-hamt-node
 first
-get
 list
 not
 reduce
@@ -29,10 +28,15 @@ vs.core/num-inc
 vs.core/num-lt
 vs.core/num-max
 vs.core/num-not-equals
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-setof-own
 vs.core/rt-var-of-fn
 vs.interop/java-str

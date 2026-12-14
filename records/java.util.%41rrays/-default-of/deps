@@ -1,0 +1,9 @@
+boolean?
+empty?
+every?
+filter
+nil?
+not
+number?
+vs.macros/cond-core
+vs.macros/defn-core

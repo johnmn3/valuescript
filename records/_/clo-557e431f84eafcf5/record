@@ -1,0 +1,14 @@
+vs-record 1
+name clo-557e431f84eafcf5
+source vendor/eve/src/eve/atom.cljc
+span sha256:aecbc5133e47b3761136d59475193758d5ba4b1d632372e1e2ca300da77ffe28 805
+module clo-557e431f84eafcf5 clo-557e431f84eafcf5.wasm sha256:eb077ee2d2c35a490a7913cce1e4dd4991e214a9b9b1fcf5f09d861f9345c64d 844 kind=1 cid=clo-557e431f84eafcf5 capc=2 argc=1 arity=67
+leaf clo-557e431f84eafcf5 0 "vs.core/rt-get-door"
+leaf clo-557e431f84eafcf5 1 "vs.core/prog--get--2"
+leaf clo-557e431f84eafcf5 2 "nth"
+leaf clo-557e431f84eafcf5 3 "vs.core/num-min"
+leaf clo-557e431f84eafcf5 4 "vs.core/num-inc"
+leaf clo-557e431f84eafcf5 5 "assoc"
+leaf clo-557e431f84eafcf5 6 "vs.core/rt-vec-lit"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

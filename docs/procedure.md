@@ -79,10 +79,12 @@ a call of the new body, is [price:t-edit] (`toolchain/fast-loop` is its receipt)
      detected, not an honour-system violation. A recompiled record whose output digest
      is unchanged stops the propagation: it keeps its bytes and its minter, gains a `cutoff=` naming the new builder,
      and moves no dependent's stamp (provenance lines are outside the digest a stamp names). After a landing replaces
-     the pair, the next harvest uses the new pair; the tree reads clean without a second mint. A landing whose pair
-     changes how code is emitted re-mints the records that pair emits differently — the universe when that is not
-     known, the records of one layout family (`toolchain/records.vs family <root> <value|collection>`) when the change
-     is that family's.
+     the pair, the next harvest uses the new pair; the tree reads clean without a second mint. A landing re-stamps the tree with its pair (THE RE-STAMP, `vs build --land`'s
+     `restamp!` after the dev image): the installed pair re-mints the universe and eve's closure into `records/`
+     (`--into-existing`), so every record names it (minter or `cutoff=`) and a record it emits differently is
+     re-minted as its own; the landing refuses unless the check then reads `stale 0 · doubled 0` with the installed
+     pair as builder of record, and those records go in the landing commit. Without it (the landing of pair
+     3d8cfced, 2026-12-12) every later harvest by the installed pair read its own output diverged.
    - A builder's records are sound only if the four witnesses read as expected on a pair linked from them
      (`atom.broker@399c0d854:docs/build-system/09-build-recipes.md`, Recipe B); a clean records check says the tree is one lineage by
      rule, not that the lineage's builder emits sound code — that is the witnesses' question.
@@ -121,8 +123,9 @@ run by `toolchain/release.vs`. Blobs live in the store mirrored to `r8-artifacts
    `a.b.(c+1)`. The folded image is re-proven whole and is refused unless two refreezes are byte-identical and equal
    to base + chain. Push it, commit the manifest, and announce it; everyone else merges and hydrates. A minor update
    is a delta; a larger one is a refreeze.
-7. **Upgrade is explicit.** A launch only prints a once-per-manifest notice of a newer pinned release. `bin/vs upgrade`
-   (the engine pack, then the records release) or `bin/vs hydrate` moves. A refused hydrate moves nothing: wrong
+7. **Upgrade is explicit.** A launch only prints a once-per-manifest notice: `bin/vs hydrate` installs the pinned release
+   on a tree with nothing installed (a fresh clone), and `bin/vs upgrade` (the engine pack, then the records release)
+   moves a tree that has an older release installed. A refused hydrate moves nothing: wrong
    sha, broken chain, caps bundle or lib sha mismatch, a recomputed verdict red, or a caps move without a
    `:cap-changes` row.
 8. **Caps changes** are reviewed edits to `release/caps/<lib>.caps.edn`, recorded as a `:cap-changes` row at the next
@@ -226,7 +229,7 @@ D9-20). A red from (a) or (b) is diagnosed and fixed at its producer, then the c
 link "to be sure".
 
 **Not procedure, and never on a landing's path without the operator's word:** a second link, a universe records mint
-[price:mint-universe], a re-run to "confirm", an experiment from a research doc's open-question list. A full build
+[price:mint-universe] other than THE RE-STAMP (§1 step 5), a re-run to "confirm", an experiment from a research doc's open-question list. A full build
 from source is never a debugging tool: find and fix in the per-form loop.
 
 ## 4. Independent checks of a landing

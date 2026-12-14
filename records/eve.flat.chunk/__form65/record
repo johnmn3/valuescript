@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form65
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:db032d778f414ed45f5eceb85c2c47bb70dbb1b6190ee7fd8ed58f8954a07e00 100
+module meta meta.wasm sha256:24a668bff1ccae52c64da0e7334138326a81d31b7bae9d2a8ff84a0b20424c7d 485 kind=0
+leaf meta 0 "eve.flat.chunk/typed-index"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/running-pop!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:742d061fbd640a52a848d2be7cd0c385959d5f5c5845af5f129e5b1011aaa58f 98
-module meta meta.wasm sha256:669a484a431f45e9be45be66eaed9cfcebf3ba80bf3e7249c71b03a5ecfee83b 774 kind=0
-module fn fn.wasm sha256:c549462e770e6901a90d701ca6f3284c0bb5623fb1adcb815524ee8078aa2d60 723 kind=1 arity=64
+module meta meta.wasm sha256:3b585be056debe5b66b10d207828c94918eead6eb51b82c0daef6d7f140e91f8 792 kind=0
+module fn fn.wasm sha256:e958a67bc7086a7375c67bb75d2ff709e7135f25cbb48530720a0108163f799e 905 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/running-pop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,19 +13,22 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01running-pop!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x02:private"
-leaf meta 10 "zipmap"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/*loop*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:st"
-leaf fn 3 "get"
-leaf fn 4 "update"
-leaf fn 5 "\x02:running"
-leaf fn 6 "clo-4db41eede57246cb"
-leaf fn 7 "swap!"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/rt-same?"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "update"
+leaf fn 7 "\x02:running"
+leaf fn 8 "clo-4db41eede57246cb"
+leaf fn 9 "swap!"
 inline eve.thread.cell/st
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

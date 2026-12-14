@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/loop-form
 source src/vs/wasm/backend.vs
 span sha256:59c654c92ccc3d0e7daa782792aa63a37f5b8217c78c6fa8ad801b621d10e6f7 334
-module fn fn.wasm sha256:d1d80b7447fc9f2a06cb26518fd013b22f511675503d37b237d39e0c7f254b87 1367 kind=1
+module fn fn.wasm sha256:2393c0a952a08d6b313503e9d523c74d1a3b70d640185fc1c7dca443963a2ae6 1361 kind=1
 leaf fn 0 "\x01wasm\x00loop"
 leaf fn 1 "\x02:-"
 leaf fn 2 "vs.jit-wasm/w6-valtype"
@@ -26,4 +26,4 @@ leaf fn 19 "throw-error"
 leaf fn 20 "vs.compiler-utils/dsl-list5"
 inline vs.wasm.backend/vt-kw
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

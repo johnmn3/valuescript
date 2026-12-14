@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/sha256
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:de3e3e543a43f10746c2620303c540b26cfd78a4ea8c4d084a744bbfb54fd273 108
-module meta meta.wasm sha256:c03d9c5947abc21a217d0932dbb70bd656d9933eb9c0f211d52340613de49b31 800 kind=0
-module fn fn.wasm sha256:db043a79018020f7351d402198aad59b61a3ee16a8ff03ab81154282d5fd09f9 1117 kind=1 arity=65
+module meta meta.wasm sha256:09d0dc850971e7096d27579465970007a434b93fbf6d3f6d08bc5fc5441d6400 814 kind=0
+module fn fn.wasm sha256:996af06915ad0b633c433325a862a81503389fae2b9f861fb88f4df74fe061af 1184 kind=1 arity=65
 leaf meta 0 "eve.crypto/sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "the 32-byte digest (the kernel's row)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "sha256"
 leaf fn 1 "eve.crypto/b1"
 leaf fn 2 "vs.core/rt-crypto-sha256"
@@ -35,7 +36,8 @@ leaf fn 11 "zipmap"
 leaf fn 12 "ex-info"
 leaf fn 13 "throw-error"
 leaf fn 14 "\x02:view-bytes"
-leaf fn 15 "get"
+leaf fn 15 "vs.core/rt-get-door"
+leaf fn 16 "vs.core/prog--get--2"
 inline eve.crypto/out
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread-host/__form27
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:edf3f3968545c92590369e5780be1489f254c9a3f4828139d5c9437a9c5af2a9 174
+module meta meta.wasm sha256:fa62bf3d57a36153e83639f1e328ba16131b749c0fe96dd0a2380adf77f83615 484 kind=0
+leaf meta 0 "eve.thread-host/eval-form"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

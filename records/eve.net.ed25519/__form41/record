@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.ed25519/__form41
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:3094719aa7176c681690f861653415cbfe8597662007169d2970246a5a739de1 156
+module meta meta.wasm sha256:58341a6a3c0a39b736d8df321fec769698b2d257b5b5913bbe75b99c2bac7a65 492 kind=0
+leaf meta 0 "eve.net.ed25519/scalarmult-packed"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread-host/parallelism
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:f44536c435631ccf429f30bab3f00d789220ae835b06ab88b54df5b235cf4a59 64
-module meta meta.wasm sha256:f9c020c332af27ebd9e32ca6ad2591f3961967adc83388c662fefea05c15cfcf 712 kind=0
+module meta meta.wasm sha256:68466071d3ee85f7c7bf72141ebf4784b60ca6b19d1eeb3e21449f83d561bfa6 730 kind=0
 module fn fn.wasm sha256:4c21415f92bf2ba5dae6706ba826d99ede6d0701b1f97309f7d448a4fc922914 704 kind=1 arity=64
 leaf meta 0 "eve.thread-host/parallelism"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -13,13 +13,14 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01parallelism"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "list"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.base.thread/mesh-active?*"
 leaf fn 1 "vs.base.thread/mesh-pool-size*"
 leaf fn 2 "vs.core/num-inc"
 inline eve.thread-host/mesh?
 inline vs.base.thread/mesh-pool-size
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

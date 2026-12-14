@@ -1,0 +1,5 @@
+clojure.lang.Murmur3/hash-combine
+clojure.lang.Murmur3/hashUnencodedChars
+java.lang.Object/string-hash
+nil?
+vs.macros/defn-core

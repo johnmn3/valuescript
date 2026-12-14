@@ -1,4 +1,3 @@
-clojure.core/get
 clojure.core/merge
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -18,11 +17,13 @@ eve.jlog/reserve!
 eve.jlog/write-slot!
 eve.mem/-load-i32
 eve.mem/-read-bytes
-get
 list
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core

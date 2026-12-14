@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.portable-crypto/ed25519-map-to-point
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:4ee289d4873328e26b09b0657b454199520f2467f1b31e85a077c30a9f2be565 478
-module meta meta.wasm sha256:8f99b36e6eed5a549a9411831dc7787673b86733f29a119bcbb44ce1e9f98d01 1228 kind=0
+module meta meta.wasm sha256:48b5a7cc67b42565a6c26f0b9a8d6216f7f11bacac6b5acd5859498267ef1ba2 1228 kind=0
 module fn fn.wasm sha256:2f616041f5ec7fd9cc8759a123b22c712a15d176c15c086817e842e9622d6e18 544 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:805387a71c91d94bad7324dda7a0591dce2805f013eb9445756d199a4acfd2da 520 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/ed25519-map-to-point"
@@ -18,14 +18,15 @@ leaf meta 9 "the 32-byte encoding of clear_cofactor(map_to_curve(u0) + map_to_cu
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01u0"
 leaf meta 12 "\x01u1"
-leaf meta 13 "\x01modpow"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01modpow"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.portable-crypto/modpow"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "eve.net.ell2/map-to-point"
 leaf fn.1 0 "eve.net.ell2/map-to-point"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.interop/__form79
+source src/vs/interop.vs
+span sha256:5cb1a4b835d387e6656f5baa2b141195610dcfa0de88cd19a61c2f1e2c0768c4 74
+module meta meta.wasm sha256:6e696300c91959df65ddad7ac3cb03cf7483066ac1975585e00b3b404e6e5ba0 482 kind=0
+leaf meta 0 "vs.interop/register-io!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

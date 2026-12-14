@@ -1,0 +1,8 @@
+vs-record 1
+name clo-64189b35db4334f7
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
+module clo-64189b35db4334f7 clo-64189b35db4334f7.wasm sha256:cf687f7d41dcf52ab9e316fd207940fae31cf35f662e356aae4217c2f37e1047 1009 kind=1 cid=clo-64189b35db4334f7 capc=1 argc=2 arity=67
+leaf clo-64189b35db4334f7 0 "nth"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

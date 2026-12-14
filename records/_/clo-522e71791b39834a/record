@@ -2,10 +2,11 @@ vs-record 1
 name clo-522e71791b39834a
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:b1f690be9a60bda38c148fba5c33010ec27e5d7ba57263b3a8f8762504c56da3 94
-module clo-522e71791b39834a clo-522e71791b39834a.wasm sha256:027c02d78f6cb363d4fe4bb9b3b2755926bec30550680e868271fef3ee1b8814 969 kind=1 cid=clo-522e71791b39834a capc=3 argc=1 arity=68
-leaf clo-522e71791b39834a 0 "vs.core/char-count"
-leaf clo-522e71791b39834a 1 "vs.core/rt-kvmap-own"
-leaf clo-522e71791b39834a 2 "assoc"
-leaf clo-522e71791b39834a 3 "vs.core/num-gt"
+module clo-522e71791b39834a clo-522e71791b39834a.wasm sha256:14272281b994cac5da4343ccf1fd74ec76c29ec6a4b0e870e9f054357397787d 1017 kind=1 cid=clo-522e71791b39834a capc=3 argc=1 arity=68
+leaf clo-522e71791b39834a 0 "vs.core/rt-count-raw"
+leaf clo-522e71791b39834a 1 "vs.core/char-count"
+leaf clo-522e71791b39834a 2 "vs.core/rt-kvmap-own"
+leaf clo-522e71791b39834a 3 "assoc"
+leaf clo-522e71791b39834a 4 "vs.core/num-gt"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

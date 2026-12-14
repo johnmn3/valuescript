@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/may-help?
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:d2778b99ce6baa2d7004cc439a92543031672f9796f0164d4c7ce67a3526bfe8 562
-module meta meta.wasm sha256:9e67dc93a281a33a36f0693debc3a226b1f881c07a99a08d6ae26bfcc3cec6c1 1107 kind=0
-module fn fn.wasm sha256:26635db3f62b1a7973c80e5171bbad35734be02805ae4fe1de1d0e07d152f2ca 1861 kind=1 arity=66
+module meta meta.wasm sha256:7a27077032c63336b072e2935df27b12bf2995acc72be8e36412d1a77cf7560b 1117 kind=0
+module fn fn.wasm sha256:8292cd945f49a624a0eb5795e85fe4e07c00bfc9c8f4834a9053cafe5e65a504 2149 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/may-help?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,32 +17,35 @@ leaf meta 9 "May this thread run the queued descriptor dd it waits for? Not befo
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01dd"
 leaf meta 12 "\x01timed?"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:pool"
-leaf fn 1 "get"
-leaf fn 2 "eve.thread.cell/pools"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "some?"
-leaf fn 6 "eve.thread.cell/IPoolEngine--vs-t--threadless?"
-leaf fn 7 "vs.core/rt-ptc-call1"
-leaf fn 8 "\x02:not-before"
-leaf fn 9 "System/currentTimeMillis"
-leaf fn 10 "vs.core/num-ge"
-leaf fn 11 "\x02:any"
-leaf fn 12 "eve.thread.cell/IPoolEngine--vs-t--help"
-leaf fn 13 "identical?"
-leaf fn 14 "eve.thread.cell/*loop*"
-leaf fn 15 "\x02:member"
-leaf fn 16 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "eve.thread.cell/pools"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "some?"
+leaf fn 7 "eve.thread.cell/IPoolEngine--vs-t--threadless?"
+leaf fn 8 "vs.core/rt-ptc-call1"
+leaf fn 9 "\x02:not-before"
+leaf fn 10 "System/currentTimeMillis"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "\x02:any"
+leaf fn 13 "eve.thread.cell/IPoolEngine--vs-t--help"
+leaf fn 14 "identical?"
+leaf fn 15 "eve.thread.cell/*loop*"
+leaf fn 16 "\x02:member"
+leaf fn 17 "vs.core/rt-same?"
+leaf fn 18 "vs.core/num-equals"
 inline eve.thread.cell/-help
 inline eve.thread.cell/-threadless?
 inline eve.thread.cell/find-pool
 inline eve.thread.cell/member-pool
 inline eve.thread.cell/now
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

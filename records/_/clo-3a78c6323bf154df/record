@@ -1,0 +1,16 @@
+vs-record 1
+name clo-3a78c6323bf154df
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-3a78c6323bf154df clo-3a78c6323bf154df.wasm sha256:c2bfb8f1fb781bd5f54d3fb70d824dc19379b1dcc64289026a2b775fdd8a889d 827 kind=1 cid=clo-3a78c6323bf154df capc=0 argc=1 arity=65
+leaf clo-3a78c6323bf154df 0 "\x02:vs-lay--96311099"
+leaf clo-3a78c6323bf154df 1 "vs.core/rt-slot-ref"
+leaf clo-3a78c6323bf154df 2 "\x02:schema"
+leaf clo-3a78c6323bf154df 3 "vs.core/rt-field"
+leaf clo-3a78c6323bf154df 4 "\x02:field-keys"
+leaf clo-3a78c6323bf154df 5 "vs.core/rt-get-door"
+leaf clo-3a78c6323bf154df 6 "vs.core/prog--get--2"
+leaf clo-3a78c6323bf154df 7 "eve.core/ICounted--vs-t--count"
+leaf clo-3a78c6323bf154df 8 "vs.core/rt-ptc-call1"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

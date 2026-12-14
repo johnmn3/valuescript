@@ -1,0 +1,16 @@
++
+-
+<
+<=
+>
+>=
+apply
+clojure.core/nth
+count
+java.lang.Double/shortest-digits
+repeat
+str
+subs
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

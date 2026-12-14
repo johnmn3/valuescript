@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/obj-from-offset
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:6a78f4625f833f197fdcdc3c2741431e13b25843d7706e627d213bc69b12d73b 271
-module meta meta.wasm sha256:59f49bdc55b4ec97ffb05a44950ac022869fb3571232716a4515151f76165971 855 kind=0
-module fn fn.wasm sha256:2eb28096df79f42c5096a4386c55706987e0d0a9588e6e0801ff1f162522498d 7061 kind=1 arity=66
+module meta meta.wasm sha256:5e48b5ab2e6ec01be275366a0b2761b7f0a4982513e82a670467f394d1eb92cc 864 kind=0
+module fn fn.wasm sha256:79c3af33507535e16f30ca141bd66fd6b71ae1d34a3073c386f4dd65d80dc05c 7315 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/obj-from-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "The object at the 0x1E block slab-off in sio."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01slab-off"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -38,25 +39,27 @@ leaf fn 13 "vs.core/num-inc"
 leaf fn 14 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf fn 15 "eve.obj.impl/decode-obj-schema"
 leaf fn 16 "eve.obj.impl/compute-layout"
-leaf fn 17 "\x02:field-map"
-leaf fn 18 "\x02:layout"
-leaf fn 19 "\x02:fields"
-leaf fn 20 "get"
-leaf fn 21 "\x02:size"
-leaf fn 22 "\x02:total-size"
-leaf fn 23 "\x02:field-keys"
-leaf fn 24 "\x02:order"
-leaf fn 25 "vs.core/rt-kvmap-own"
-leaf fn 26 "eve.obj.impl/Obj--vs-shape"
-leaf fn 27 "lookup-value"
-leaf fn 28 "\x02:vs-lay--96311099"
-leaf fn 29 "vs.core/rt-struct-alloc-t"
-leaf fn 30 "vs.core/rt-struct-set-mut"
-leaf fn 31 "vs.core/num-bnot"
-leaf fn 32 "mmap/i32"
+leaf fn 17 "\x02:fields"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "identity"
+leaf fn 21 "\x02:total-size"
+leaf fn 22 "\x02:order"
+leaf fn 23 "\x02:field-map"
+leaf fn 24 "\x02:layout"
+leaf fn 25 "\x02:size"
+leaf fn 26 "\x02:field-keys"
+leaf fn 27 "vs.core/rt-kvmap-own"
+leaf fn 28 "eve.obj.impl/Obj--vs-shape"
+leaf fn 29 "lookup-value"
+leaf fn 30 "\x02:vs-lay--96311099"
+leaf fn 31 "vs.core/rt-struct-alloc-t"
+leaf fn 32 "vs.core/rt-struct-set-mut"
+leaf fn 33 "vs.core/num-bnot"
+leaf fn 34 "mmap/i32"
 inline eve.obj.impl/->Obj
 inline eve.obj.impl/create-schema
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-u16
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

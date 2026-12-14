@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form89
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9858e533e9eadba1e07e6eeaf2b8cc0fabb5ad572f3b9bdb5a52d3a73ec629b6 689
+module meta meta.wasm sha256:4866b95498575bd98fea2fa7b1b72e81512154542c543c849a0f94d341ecd97a 489 kind=0
+leaf meta 0 "eve.flat.chunk/write-shapetab!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

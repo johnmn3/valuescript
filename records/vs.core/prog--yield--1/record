@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--yield--1
 source src/vs/core.vs
 span sha256:2f8c2d2e5a3911815e8abf496e6777d09d55500ca58bc7de2126809f7a24ff8c 794
-module fn fn.wasm sha256:e21721f1a951da87d1d2513cbfe759c1125a0fcc9b9a678af85c4d65ac563f84 930 kind=1
+module fn fn.wasm sha256:9ff1e4f599eb4eb8578e9519dd6e01594f981910a80d82aa745906c9fbdf3863 952 kind=1
 leaf fn 0 "vs.core/prog-h-mesh-active?"
 leaf fn 1 "vs.core/prog-h-mesh-yield"
 leaf fn 2 " vs-yield-scope"
@@ -13,8 +13,9 @@ leaf fn 6 "values-equal"
 leaf fn 7 "\x02:cell"
 leaf fn 8 "vs.core/rt-nil"
 leaf fn 9 "vs.core/-c2-get3"
-leaf fn 10 "vs.core/rt-atom-write!"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/rt-atom-write!"
 inline vs.core/prog-h-vfuture-settle!
 inline vs.core/prog-h-yield-scope
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

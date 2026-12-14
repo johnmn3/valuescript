@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Float/__form16
+source src/java/lang/Float.vs
+span sha256:2bede3d2cd60cf08059d88c00935d49c8daa9f27463966425e74922be7a1b152 141
+module meta meta.wasm sha256:8ad564897bef10bd2da04cc80ef2673f5a773dd835c616c57f4f6db3d40f5e72 485 kind=0
+leaf meta 0 "java.lang.Float/parseFloat"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

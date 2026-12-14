@@ -1,0 +1,11 @@
+vs-record 1
+name clo-66f6b0255a9dd2ac
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b48047a5863b5a39e3e97d5ddc622298936ff0573b399da6a54baf85009e703f 357
+module clo-66f6b0255a9dd2ac clo-66f6b0255a9dd2ac.wasm sha256:1a284fa349e2b9617b63258bc3a72f4081f5523178b361f35b7ea9b44013a592 636 kind=1 cid=clo-66f6b0255a9dd2ac capc=2 argc=1 arity=67
+leaf clo-66f6b0255a9dd2ac 0 "-root-header-off"
+leaf clo-66f6b0255a9dd2ac 1 "vs.core/rt-get-door"
+leaf clo-66f6b0255a9dd2ac 2 "vs.core/prog--get--2"
+leaf clo-66f6b0255a9dd2ac 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/ra-memory
 source src/vs/jit/runtime_abi.vs
 span sha256:2047efaa3b0d0f21b477f8d612a3c4f3dffd537950018105967d94a2d04585a2 51
-module fn fn.wasm sha256:88cf2b9b2152a4d61db57c930d9bf619f6ba5fc0fa7ae0f9b2ea98c308cf740b 363 kind=1
+module fn fn.wasm sha256:ff4832d0b0d700b0f3b6cfb140b6a440aa29c33c2b137dfddfb0a9989c2830ac 377 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

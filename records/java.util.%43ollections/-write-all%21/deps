@@ -1,0 +1,17 @@
+clojure.core/+
+clojure.core/<
+clojure.core/count
+clojure.core/first
+clojure.core/next
+clojure.core/nth
+clojure.core/seq
+first
+java.util.Collections/-writable!
+map-indexed
+second
+vector
+vs.core/rt-kvec?
+vs.interop/invoke
+vs.macros/defn-core
+vs.macros/doseq-core
+vs.macros/when-core

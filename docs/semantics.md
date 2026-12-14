@@ -44,14 +44,34 @@ earlier one for every call that RUNS after it, a call defined before the redefin
 fn value read before it stays the old fn (`(def pa-fn pa)` holds the first). JVM Clojure 1.12.0 (measured 2026-10-14): `(defn pf [] 1)
 (println (pf)) (defn pf [] 2) (println (pf))` prints `1` then `2`; a multi-arity def redefined as another arity set drops the old arities
 (`(pm 1)` is an ArityException). Before round 6 THE LINK resolved a call to a name by its FIRST def at that arity and the inliner keyed
-a body by the first def, so the committed builder printed `1 1`. The producer is program_runtime.vs `$rp_count` / `$rp_dup` (a pass of
-`$premark` over the unit before any root is emitted marks every name two fn defs of the unit define) and `$lf_top` (each such def's body
+a body by the first def, so the committed builder printed `1 1`. The producer is program_runtime.vs `$defindex` / `$rp_dup` (the first
+pass of the def-index over the unit's reader forms, before any root is emitted, marks every name two fn defs of the unit define; the
+whole-file `$premark` and its `$rp_count` did this before per-form compilation, Branch A, and are uncalled) and `$lf_top` (each such def's body
 is lifted under a private per-site name, `$hb_lift`, and the def at its place binds the var when its form runs); every call of the name
 goes through the var (`$rd_mark`), so no direct call binds to a def and no body of the name is inlined. A name defined once keeps the
 direct call and the inliner. Two shapes keep the old first-def resolution, named: a def with a fixed arm of eight or more params (its call
 through the var has no frame) and a name a unit defines as a fn and as a value. A redefinition across `eval` / `load-string` units is the
 second unit's own (marks are per process). `test/xfail/jit-backend/redef_test.vs` and `redef_shapes_test.vs` hold the rows (JVM-measured);
 they move to `test/vs/` once a builder carrying the port change lands.
+
+A name the unit REDEFINES WITHOUT A SECOND DEF takes the same path. Clojure's `with-redefs` and `alter-var-root` set the var's root, and
+every caller reads it, a caller compiled before included. So the def-index's first pass (THE REDEF SCAN, program_runtime.vs `$dfs_redefs`)
+counts once more each name the unit hands to one of them, anywhere in the unit (inside a defn body or a deftest, before or after its def):
+- a `with-redefs` binding vector's name;
+- a `with-redefs-fn` map's `(var f)` key;
+- `(alter-var-root #'f …)` or `(alter-var-root (var f) …)` (`#'f` reads as the same 2-list).
+
+Its fn def then reads as defined twice: its body is lifted, and every call and value reference of the name goes through the var. A name
+no def, with-redefs or alter-var-root of the unit redefines keeps the direct call. The scan's limits, named as the redefinition rule's:
+- an alter-var-root or with-redefs in another `eval` / `load-string` unit is that unit's (marks are per process, under the unit stamp),
+  so a caller an earlier unit compiled keeps its direct call;
+- only the literal spellings of an unqualified name count: a var held in a local, `#'ns/f`, or a var `resolve` answers does not;
+- the analyzer's own `(def a v)` → `alter-var-root` rewrite (a def whose init reads a local) is made after reading and is not counted.
+
+MEASURED before the alter-var-root arm (2026-12-12, pair 95a011effe3a3f6b): `test/xfail/type-system/u2/u2_redef_test.vs`
+alter-var-root-reaches-the-caller read 5050, a Long, where Clojure reads 2475.0, and `u2_typed_door_test.vs` read 1 passed, 7 failed. Both
+stay in `test/xfail/` until a pair carrying the arm lands (a kernel port edit; the landing after L1). The with-redefs rows were measured in
+lane D4 (2026-11-23, pair 9556c54e, JVM Clojure 1.12.0 beside it); u2_redef_test.vs with-redefs-reaches-a-redef-callee passes on 95a011ef.
 
 A float literal — a decimal point or an exponent — is a Double whatever its integral value: `1e20` and `100000000000000000000.0` read as
 the Double 1.0E20 (`(class 1e20)` is Double, `(println 1e20)` prints `1.0E20`), and an INTEGER literal past the long range is a BigInt

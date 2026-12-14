@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.bignum/__form3
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:034066d41cd87618212e92ab8b3272e56e0ce9c7fd98a680e4bae79544e2fd4b 267
+module meta meta.wasm sha256:9f2dd0aafd63f7b55e71f49927373966bedd5a520e1600a55c6eaea7049174b1 487 kind=0
+leaf meta 0 "eve.net.bignum/from-bytes-be"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

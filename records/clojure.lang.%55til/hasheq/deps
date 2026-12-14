@@ -1,0 +1,2 @@
+clojure.lang.Murmur3/hasheq*
+vs.macros/defn-core

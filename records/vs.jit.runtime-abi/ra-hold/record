@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/ra-hold
 source src/vs/jit/runtime_abi.vs
 span sha256:9c08509a58dce0246f5fa64e87298a6592931ec5a7ef9d31d5638f3412e41442 24
-module fn fn.wasm sha256:1e0da0130c628f6ddb649367d52305dcf2c70670c6224f98db1c3bc9e2c6af22 328 kind=1
+module fn fn.wasm sha256:e1315847e468d84b3cb33a05608f91ca76bcac7a678ec0eb02ed4c8266f8c561 352 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -63,6 +63,7 @@ cc_library(
         "vs-bridge-net.h",
         "vs-bridge-sql.h",
         "vs-term.h",
+        "vs-caps.h",
         "vs-load.c",
         "vs-interp.c",
         "vs-embed-native.c",
@@ -245,7 +246,10 @@ cc_binary(
         "vs-embed.c",
         "bench.c",
         "mesh.c",
-    ]],
+    ]] + [
+        # THE LOADER RULE (release gate G9): vs-embed.c includes it by its tree path, ../../../engine/aot/vs-caps.h
+        "@vs//:tree/src/engine/aot/vs-caps.h",
+    ],
     copts = [
         "-O2",
         "-Wall",

@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/bin-at
 source vendor/eve/src/eve/map.cljc
 span sha256:3abd5ba1a0d799e634dd6671e672464e79e76a31814149cda4cdec60cd1058f0 496
-module meta meta.wasm sha256:f1b00fb848e99e87f1b21ccb2ef666a70028a5f6ea7256df7d51185bad9bad3a 824 kind=0
+module meta meta.wasm sha256:9b1d3c8f701a8ed54f0c7297cf1eec7ba65c7f06375fa805b3b2695f46358acf 829 kind=0
 module fn fn.wasm sha256:394cc8d1de58fe3eaf3a727cb8ffd67122508e8aff0d6b23ba287282cac29025 3701 kind=1 arity=68
 leaf meta 0 "eve.map/bin-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "\x01sio"
 leaf meta 10 "\x01off"
 leaf meta 11 "\x01field-off"
 leaf meta 12 "\x01vl"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-ge"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-add"
@@ -37,4 +38,4 @@ leaf fn 11 "vs.core/rt-struct-alloc-t"
 leaf fn 12 "vs.core/rt-struct-set-mut"
 inline eve.bin/slab-view
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

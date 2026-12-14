@@ -1,0 +1,10 @@
+vs-record 1
+name eve.vec/__form30
+source vendor/eve/src/eve/vec.cljc
+span sha256:87ae657c1b0b60aaa8bbdf290d6afb20103c36c50fb773e3f6a1f440b7e83f6f 1132
+module meta meta.wasm sha256:7a25d70649ab47a12590a2aaaada1404f58e100850c58249689c7cdef360048f 475 kind=0
+leaf meta 0 "eve.vec/pop-tail"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

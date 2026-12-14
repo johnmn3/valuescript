@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Arrays/__form20
+source src/java/util/Arrays.vs
+span sha256:9bb97f368eebdf5405a58defbf839bdcb1314c5656cb966935bef36d669bd06a 267
+module meta meta.wasm sha256:408ccf6c6b4c5c82530e6c6cbf29d0effb16d4a281a2032576ffe9a52bd53040 486 kind=0
+leaf meta 0 "java.util.Arrays/deepEquals"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

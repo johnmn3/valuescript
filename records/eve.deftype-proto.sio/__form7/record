@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.sio/__form7
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
+module meta meta.wasm sha256:8f0a3b7577ec1ae0ab52deca06757dfe9665556bd95acac6bd1e797ef19eae67 489 kind=0
+leaf meta 0 "eve.deftype-proto.sio/eve-type"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

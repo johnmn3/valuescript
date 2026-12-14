@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/with-read-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:da527c61bed1aea15ed4e48be6a6ebb0a0cb111812502fcde23dfc7e5030cd7b 152
-module meta meta.wasm sha256:2e1d115b6394056f4041382fa711a1b92caea10d7806b6ea0343ba7607944821 764 kind=0
-module fn fn.wasm sha256:4a76f89081e3c8bf8f980788c8a2c498c7cc1cd7f03f6864ff3a6b7ab95f3958 1446 kind=1 arity=67
+module meta meta.wasm sha256:4f82e353076fdff5a5a9722b51ac2c2926cc6996804be124300fc12d44e5dd53 774 kind=0
+module fn fn.wasm sha256:815cfdde26f88f5b8b183aeebde650ea8dd7a738b759e0615bc710bb2855942d 1538 kind=1 arity=67
 leaf meta 0 "eve.atom/with-read-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,26 +16,28 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01env"
 leaf meta 10 "\x01slot-idx"
 leaf meta 11 "\x01f"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
-leaf fn 1 "get"
-leaf fn 2 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
-leaf fn 3 "lookup-value"
-leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 5 "vs.core/rt-ptc-call2"
-leaf fn 6 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
-leaf fn 7 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf fn 8 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 12 "vs.core/rt-ptc-call3"
-leaf fn 13 "identity"
-leaf fn 14 "clo-a701a136886ab523"
-leaf fn 15 "clo-277ed93db0391a1f"
-leaf fn 16 "try-runtime"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 4 "lookup-value"
+leaf fn 5 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 6 "vs.core/rt-ptc-call2"
+leaf fn 7 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 8 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 9 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 13 "vs.core/rt-ptc-call3"
+leaf fn 14 "identity"
+leaf fn 15 "clo-a701a136886ab523"
+leaf fn 16 "clo-277ed93db0391a1f"
+leaf fn 17 "try-runtime"
 inline eve.atom/begin-read!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

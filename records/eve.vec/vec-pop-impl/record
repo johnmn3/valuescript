@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/vec-pop-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
-order 1000000
-module fn fn.wasm sha256:9b095227f6ef67e1e7482a403061b6b3d129ad2c49e2b842e6be0f46e78cff49 22030 kind=1 arity=70
+order 1
+module fn fn.wasm sha256:d888e2279f894a74c62e1e124fc637e4c67c956c3f10cc44a0e21cc8af55e1c4 23239 kind=1 arity=70
 leaf fn 0 "=="
 leaf fn 1 "eve.vec/NODE_SIZE"
 leaf fn 2 "lookup-value"
@@ -13,8 +13,8 @@ leaf fn 5 "eve.slab-io/domains"
 leaf fn 6 "deref"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-add"
-leaf fn 9 "mmap/i32"
-leaf fn 10 "nth"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
 leaf fn 11 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 12 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 13 "vs.core/num-lt"
@@ -37,5 +37,8 @@ leaf fn 29 "eve.vec/pop-tail"
 leaf fn 30 "vs.core/num-gt"
 leaf fn 31 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 32 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 33 "vs.core/rt-vec-lit"
+leaf fn 34 "nth"
+leaf fn 35 "mmap/i32"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

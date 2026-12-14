@@ -1,0 +1,10 @@
+vs-record 1
+name eve.vec/__form25
+source vendor/eve/src/eve/vec.cljc
+span sha256:102cc07292c9586ac7f969d5b16b29175efe1aa617077211dff455e6598bb12b 141
+module meta meta.wasm sha256:113e7332698e1f7705e3f8f3aeee5f13d1998dac969cb550468eea6f1a839362 483 kind=0
+leaf meta 0 "eve.vec/tail-offset-calc"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

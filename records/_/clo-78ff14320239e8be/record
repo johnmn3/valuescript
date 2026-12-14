@@ -1,0 +1,19 @@
+vs-record 1
+name clo-78ff14320239e8be
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-78ff14320239e8be clo-78ff14320239e8be.wasm sha256:b0d55635fa28e4c8ebd80229f18f8bad8775ad92087979f55a5dae8f2cbe1f0a 777 kind=1 cid=clo-78ff14320239e8be capc=0 argc=2 arity=66
+leaf clo-78ff14320239e8be 0 "\x02:ctx"
+leaf clo-78ff14320239e8be 1 "vs.core/prog-h-raw-get"
+leaf clo-78ff14320239e8be 2 "\x02:off"
+leaf clo-78ff14320239e8be 3 "\x02:_h"
+leaf clo-78ff14320239e8be 4 "\x02:_d"
+leaf clo-78ff14320239e8be 5 "\x02:tkey"
+leaf clo-78ff14320239e8be 6 "\x02:fp"
+leaf clo-78ff14320239e8be 7 "->"
+leaf clo-78ff14320239e8be 8 "eve.flat.chunk/FlatTagged"
+leaf clo-78ff14320239e8be 9 "lookup-value"
+leaf clo-78ff14320239e8be 10 "vs.core/prog-h-cell-get"
+leaf clo-78ff14320239e8be 11 "apply"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

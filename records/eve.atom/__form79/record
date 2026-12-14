@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form79
+source vendor/eve/src/eve/atom.cljc
+span sha256:aec0ee1a92e423ccf3030e7337d5f1b95ed67c6e3dc52e175d4bd0883b601695 704
+module meta meta.wasm sha256:4251ffc4f30e1186004f1d4747046e7b803eace4d3b220c821a1d15580e5aec5 480 kind=0
+leaf meta 0 "eve.atom/unpin-epoch!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

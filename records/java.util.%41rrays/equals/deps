@@ -1,0 +1,11 @@
+=
+count
+every?
+java.util.AbstractCollection/-java-equals
+map
+nil?
+true?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

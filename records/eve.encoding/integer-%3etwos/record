@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/integer->twos
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:420181ae105387179bcfb9c06e580fb441c4cbcd4765a9dce1ec435d8813d480 330
-module meta meta.wasm sha256:8c9517aeec7d326ecc9366fc663e5ef9ae85de0b175727581a7d7e1fc17e6f18 858 kind=0
+module meta meta.wasm sha256:ee0490d0d886fa98201e99c246646544774aab0d91d9a6e6a276b8a5907d7741 872 kind=0
 module fn fn.wasm sha256:e535ad21bd95f3c36b4d1f0e6b512ed5b71db08ce1c1be84cefa026d35ed18df 1485 kind=1 arity=65
 leaf meta 0 "eve.encoding/integer->twos"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Integer n's minimal two's-complement bytes, big-endian, as a vector of 0..255."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01n"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bigint"
 leaf fn 1 "list"
 leaf fn 2 "vs.core/num-mod"
@@ -32,4 +33,4 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "cons"
 leaf fn 10 "vec"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

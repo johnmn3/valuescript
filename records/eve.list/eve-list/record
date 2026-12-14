@@ -4,7 +4,7 @@ source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
 order 1
 module fn fn.wasm sha256:6e60bad2992e781cd5161689ee4037fbd2194d45698bc5c7bebb8380bde5cc51 806 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:15eb635eca31789428b239fa3d6c9be35834a5fb2a3f442551e76760ff8080c1 724 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:73db1a6124e0a90b5915cafed2030676a183738094715b092bb1911a915daab0 980 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -20,8 +20,14 @@ leaf fn.1 2 "\x01vaeve.core/conj"
 leaf fn.1 3 "make-variadic-fn"
 leaf fn.1 4 "cons"
 leaf fn.1 5 "make-arity-fn"
-leaf fn.1 6 "eve.list/empty-list"
-leaf fn.1 7 "reverse"
-leaf fn.1 8 "reduce"
+leaf fn.1 6 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn.1 7 "lookup-value"
+leaf fn.1 8 "eve.list/write-list-header!"
+leaf fn.1 9 "eve.list/EveList--vs-shape"
+leaf fn.1 10 "\x02:vs-lay-466857137"
+leaf fn.1 11 "vs.core/rt-struct-alloc-t"
+leaf fn.1 12 "vs.core/rt-struct-set-mut"
+leaf fn.1 13 "reverse"
+leaf fn.1 14 "reduce"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

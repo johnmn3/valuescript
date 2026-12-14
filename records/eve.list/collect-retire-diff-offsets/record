@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/collect-retire-diff-offsets
 source vendor/eve/src/eve/list.cljc
 span sha256:4074968de5410fa11bc52a53bfc05f2cef67a3d4010957471ed6b19115ff9c2b 1696
-module meta meta.wasm sha256:a203fae063909c73080301c9d3f32a3c9340a76ec23a91214149fcb89fca4210 1450 kind=0
-module fn fn.wasm sha256:974cc43a37ffe120725a4711cca3ac83da6778dcf3ad26aa74da65e5db1a30a9 11781 kind=1 arity=66
+module meta meta.wasm sha256:6509ca5dc9b9306a4675f6ca5bcc7362ccdd6f79c6109285d60401a6cfce57c4 1459 kind=0
+module fn fn.wasm sha256:6926fa40fd9c64340b5a6220b2eec1573f0a5cccaf675a7ba26d6514d556cde7 11803 kind=1 arity=66
 leaf meta 0 "eve.list/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "The blocks old-list holds that new-value does not: its header, and 
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01old-list"
 leaf meta 12 "\x01new-value"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -37,21 +38,22 @@ leaf fn 12 "mmap/load-i32"
 leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 14 "eve.list/LIST_HEAD_OFFSET"
 leaf fn 15 "eve.list/eve-list?"
-leaf fn 16 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 17 "nth"
-leaf fn 18 "clo-8f8e47b925ca7ace"
-leaf fn 19 "vs.core/num-sub"
-leaf fn 20 "transient"
-leaf fn 21 "vs.core/num-pos?"
-leaf fn 22 "eve.list/NODE_NEXT_OFFSET"
-leaf fn 23 "vs.core/num-dec"
-leaf fn 24 "conj!"
-leaf fn 25 "=="
-leaf fn 26 "vs.core/num-not-equals"
-leaf fn 27 "persistent!"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 18 "nth"
+leaf fn 19 "clo-8f8e47b925ca7ace"
+leaf fn 20 "vs.core/num-sub"
+leaf fn 21 "transient"
+leaf fn 22 "vs.core/num-pos?"
+leaf fn 23 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 24 "vs.core/num-dec"
+leaf fn 25 "conj!"
+leaf fn 26 "=="
+leaf fn 27 "vs.core/num-not-equals"
+leaf fn 28 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.list/read-list-header
 inline eve.list/read-node-next
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

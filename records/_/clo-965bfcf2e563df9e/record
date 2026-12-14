@@ -1,0 +1,17 @@
+vs-record 1
+name clo-965bfcf2e563df9e
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:2c26652787851ca541ac7346bde6a3050c0e56b01d34c03ddaaeb801630774ad 277
+module clo-965bfcf2e563df9e clo-965bfcf2e563df9e.wasm sha256:ffc8132be10d08f37cd33e92e26be0e984eb5b973324bbecfd77af5c45908896 1139 kind=1 cid=clo-965bfcf2e563df9e capc=0 argc=2 arity=66
+leaf clo-965bfcf2e563df9e 0 "nth"
+leaf clo-965bfcf2e563df9e 1 "eve.thread.task/conveyed"
+leaf clo-965bfcf2e563df9e 2 "lookup-value"
+leaf clo-965bfcf2e563df9e 3 "deref"
+leaf clo-965bfcf2e563df9e 4 "vs.core/rt-get-door"
+leaf clo-965bfcf2e563df9e 5 "vs.core/prog--get--2"
+leaf clo-965bfcf2e563df9e 6 "seq?"
+leaf clo-965bfcf2e563df9e 7 "seq-to-map-for-destructuring"
+leaf clo-965bfcf2e563df9e 8 "\x02:bind"
+leaf clo-965bfcf2e563df9e 9 "eve.thread.task/bind-one"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

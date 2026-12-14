@@ -20,4 +20,4 @@ leaf fn 13 "vs.core/rt-vec-lit"
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/view-type-fields
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

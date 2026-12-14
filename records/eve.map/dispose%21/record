@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/dispose!
 source vendor/eve/src/eve/map.cljc
 span sha256:2a5555c0e1b4c95f569b34e801a6d6ef302e551f5f6b268baefca67cfd289dfc 408
-module meta meta.wasm sha256:6688c2efe279aaddcbfd9be59b5d2e76b068d1c5cf6e253534e0a06291764691 835 kind=0
-module fn fn.wasm sha256:de22c55d09a192de090aa14392440017bade67e56615e9385d0eab7f5df8f019 2827 kind=1 arity=65
+module meta meta.wasm sha256:4c027a30749a3ee25a6999a56a6746dc237c7c723817d4f3c7928bf7dd32d500 849 kind=0
+module fn fn.wasm sha256:ba942fe04486672efdf5a9ecbad5c9c8e4139bba4709271a238246ab4697149b 3139 kind=1 arity=65
 leaf meta 0 "eve.map/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Dispose an EveHashMap, freeing its entire HAMT tree and header block."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01eve-map"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
@@ -38,12 +39,13 @@ leaf fn 14 "vs.core/num-not-equals"
 leaf fn 15 "eve.map/free-hamt-node!"
 leaf fn 16 "eve.slab-io/domains"
 leaf fn 17 "deref"
-leaf fn 18 "nth"
-leaf fn 19 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 18 "vs.core/rt-nth-door"
+leaf fn 19 "vs.core/prog--nth--2"
+leaf fn 20 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-60d91e5f1c1a0a25
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:6c1ec3396fec8d56736cb2d476472dca2e464d758cb4920285195a55286b0f66 373
+module clo-60d91e5f1c1a0a25 clo-60d91e5f1c1a0a25.wasm sha256:d4c7a631858a3838e67e1315853476cdd2d45ee5c3d6b00f4eda771b58c75530 1125 kind=1 cid=clo-60d91e5f1c1a0a25 capc=0 argc=1 arity=65
+leaf clo-60d91e5f1c1a0a25 0 "vs.core/num-ge"
+leaf clo-60d91e5f1c1a0a25 1 "vs.core/num-le"
+leaf clo-60d91e5f1c1a0a25 2 "vs.core/num-sub"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/type-key-of
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:b6dfab3614b3499683b4a81ddfe7beaa6de3d107f8496ccf43918c14414c0781 488
-module meta meta.wasm sha256:fbe995411fc2d2db6a2a769908b73ae2671d14cc334246bee37bd671e100c47a 1010 kind=0
-module fn fn.wasm sha256:95ce13bf700bdf3a8e773789cbb2573d8203b312d842a1b89fd9b9db83c5e844 1057 kind=1 arity=65
+module meta meta.wasm sha256:6b719d401063990e009b4516316097e50e23074d1d2a38e48773759a1d0fcc8f 1024 kind=0
+module fn fn.wasm sha256:0019040edb65035256cf01271ddd1e441f47ca8c2e76657dade62507882a129e 1057 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/type-key-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,19 +16,20 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Registered qualified name for an instance; no host class-name heuristics.\x0a   The host realization is stored on the existing per-type entry, not in a\x0a   second identity index. Unregistered native values return nil."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01value"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "some?"
 leaf fn 1 "eve.deftype-proto.serialize/presentation-backing"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "vs.interop/type-of"
 leaf fn 5 "identity"
-leaf fn 6 "clo-9e532a7e62e057df"
+leaf fn 6 "clo-3445797ae44961ce"
 leaf fn 7 "eve.deftype.registry/registry"
 leaf fn 8 "some"
 inline eve.deftype-proto.serialize/presented-backing
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

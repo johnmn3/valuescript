@@ -8,7 +8,6 @@ eve.host/transient
 eve.net.bignum/BASE
 eve.net.bignum/norm
 list
-nth
 vs.core/char-count
 vs.core/num-add
 vs.core/num-inc
@@ -17,8 +16,11 @@ vs.core/num-max
 vs.core/num-mod
 vs.core/num-pos?
 vs.core/num-quot
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,0 +1,8 @@
+*
++
+-
+java.util.Random/-p32
+java.util.Random/-pow2
+mod
+quot
+vs.macros/defn-core

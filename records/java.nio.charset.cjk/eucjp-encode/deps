@@ -1,0 +1,17 @@
++
+-
+<
+<=
+>=
+apply
+byte
+bytes
+first
+java.nio.charset.cjk/code-points
+java.nio.charset.cjk/cp->jis
+map
+nil?
+second
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

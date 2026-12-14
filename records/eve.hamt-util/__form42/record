@@ -1,0 +1,10 @@
+vs-record 1
+name eve.hamt-util/__form42
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:48f1b091dcd5482250c17044e613bfdd6a2ed0d0fc031c38836a7a33e32418a1 116
+module meta meta.wasm sha256:9ffdb5436f41d1b06896bd75dfba45b77f52fa4dd3046b7377198e51f6d47f10 483 kind=0
+leaf meta 0 "eve.hamt-util/xxh3-len-0"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

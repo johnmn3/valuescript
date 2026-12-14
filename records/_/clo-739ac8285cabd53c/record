@@ -1,0 +1,9 @@
+vs-record 1
+name clo-739ac8285cabd53c
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:90f12e5890cebd8138039f0c4855472aad6e26a2c964ce9e3e09e752787f67b8 1576
+module clo-739ac8285cabd53c clo-739ac8285cabd53c.wasm sha256:e788c5b2724d3fb75c827dfd9610b979360f019d6999b8b30510fbc13827253c 509 kind=1 cid=clo-739ac8285cabd53c capc=1 argc=1 arity=66
+leaf clo-739ac8285cabd53c 0 "vec"
+leaf clo-739ac8285cabd53c 1 "rseq"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

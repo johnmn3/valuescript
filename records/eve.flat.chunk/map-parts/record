@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/map-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8c286efa94f99115d9979add1743e59c51fae6428eb103c08f8b9e7368711e32 162
-module meta meta.wasm sha256:f6c81120d9e8e8c4a196a1b33f1631a386522d9a6717d2d6ae98cc8527f070c1 1033 kind=0
-module fn fn.wasm sha256:39b5a0ef5b39ae5e923ab1ae2d6d5c6d711a21441dbf34f442765d7920a84477 3444 kind=1 arity=66
+module meta meta.wasm sha256:cf0571506b9c991abd34a1e0911c77774c11646366f8adc326f4ef3ebb9898ff 1047 kind=0
+module fn fn.wasm sha256:32e9960031500d4abc47f06b6400d06e94e597566007203000f504976ceb1c5e 3464 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/map-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,11 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01off"
 leaf meta 17 "\x01long"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -37,7 +38,8 @@ leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-bnot"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "nth"
-leaf fn 11 "vs.core/num-long"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/num-long"
 inline eve.flat-io/varint
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

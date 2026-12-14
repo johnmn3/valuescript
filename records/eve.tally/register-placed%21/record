@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/register-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:7862d9109b10ec0d722a91a75b891dff908bd0056a9dc341f43df645a23a6166 1183
-module meta meta.wasm sha256:47fefe00fd4fa3a33f46a2f7406cdcfbef960d44bc2660e7092994cb656a7d93 1664 kind=0
+module meta meta.wasm sha256:23d2324304ecc691fa4dcfe67a9eb897bc3f6a9998116312070c4d28a50a53e7 1666 kind=0
 module fn fn.wasm sha256:bc40da74791c830b040ae6c537cb7b98306f105a5edc42323ba256874369c235 3954 kind=1 arity=68
 leaf meta 0 "eve.tally/register-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,10 +19,11 @@ leaf meta 11 "\x01sio"
 leaf meta 12 "\x01root-off"
 leaf meta 13 "\x01blocks"
 leaf meta 14 "\x01edges"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.tally/*count-at-place*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.alloc/sio-root"
@@ -76,4 +77,4 @@ leaf fn 49 "clo-f71affa6c6a6e7c2"
 leaf fn 50 "vs.core/prog-h-state-swap-stmt2"
 inline eve.deftype-proto.alloc/domain-root
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

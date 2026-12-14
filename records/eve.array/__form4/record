@@ -1,0 +1,10 @@
+vs-record 1
+name eve.array/__form4
+source vendor/eve/src/eve/array.cljc
+span sha256:95747e40cca400556a84444b0a80cc3fa1ce2ddb51cb5190e132aa8890cfc6a0 122
+module meta meta.wasm sha256:1be8c3866a27cf047e9e766f96191d8d0ccf01969691293078dd281e1c1ea161 487 kind=0
+leaf meta 0 "eve.array/subtype->elem-size"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

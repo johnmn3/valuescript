@@ -1,0 +1,2 @@
+clojure.lang.Keyword/keyword-of
+vs.macros/defn-core

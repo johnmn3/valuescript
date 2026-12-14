@@ -6,4 +6,4 @@ module fn fn.wasm sha256:5912614b594e239bb6a9d3ac21a9ef58e41f0a104617ce3f6cf225e
 leaf fn 0 "bit-and"
 leaf fn 1 "vs.core/prog-h-bit-arity"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

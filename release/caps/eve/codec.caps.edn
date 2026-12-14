@@ -1,0 +1,17 @@
+;; release/caps/eve/codec.caps.edn — library eve/codec's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "eve/codec"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: eve/codec regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :namespaces #{"eve.codec"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "eve.codec/decode -> eve.codec/eve-bytes->value -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"
+           "wasi:clocks/wall-clock" "eve.codec/decode -> eve.codec/eve-bytes->value -> … -> vs.core/task-loop! -> System/currentTimeMillis (8 hops)"
+           "wasi:filesystem/preopens" "eve.codec/decode -> eve.codec/eve-bytes->value -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
+           "wasi:filesystem/types" "eve.codec/decode -> eve.codec/eve-bytes->value -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
+           "wasi:io/streams" "eve.codec/decode -> eve.codec/eve-bytes->value -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"}
+ :dynamic false
+ :static-reach {"eve.codec/frozen-ctor" {:names #{"requiring-resolve"} :targets #{"eve.flat.freeze/frozen-value"} :why "(requiring-resolve 'eve.flat.freeze/frozen-value), a constant symbol (codec.cljc:231)"}}}

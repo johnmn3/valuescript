@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/domain-live?
 source vendor/eve/src/eve/atom.cljc
 span sha256:6060fb48a652e75b596ca8cbc7fb926175986e0f78598015cad963981d2bfa30 396
-module meta meta.wasm sha256:c4b1a5aa5b689216d199a5c59ea999bc7ff154c563d5d2a32c87e40ee7a5b0dc 916 kind=0
+module meta meta.wasm sha256:52cf530b9247293ad95839a94e47dc20907d93ba6a8d612ff73d1a949c468ad0 930 kind=0
 module fn fn.wasm sha256:91cc96c5fb34353583794be03ba89c075962ce425e2d6397e98a68ed83689462 2015 kind=1 arity=65
 leaf meta 0 "eve.atom/domain-live?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Any worker slot ACTIVE with a fresh heartbeat: a process holds this\x0a   domain open right now."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.deftype-proto.data/MAX_WORKERS"
 leaf fn 2 "lookup-value"
@@ -46,4 +47,4 @@ inline eve.atom/heartbeat-stale?
 inline eve.atom/worker-slot-offset
 inline eve.mem/-load-i32
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

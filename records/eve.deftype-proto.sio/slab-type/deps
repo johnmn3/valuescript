@@ -1,6 +1,5 @@
 assoc
 clojure.core/concat
-clojure.core/get
 clojure.core/identical?
 clojure.core/list
 clojure.core/merge
@@ -14,7 +13,6 @@ eve.deftype-proto.vocab/clj-emit-protocols
 eve.deftype-proto.vocab/strip-cljs-core
 filter
 first
-get
 identical?
 into
 list
@@ -25,12 +23,16 @@ meta
 name
 remove
 some
-str
 symbol
 vs.core/num-equals
+vs.core/prog--get--2
+vs.core/prog--str--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.core/rt-var-of-fn
 vs.macros/case-core
 vs.macros/defn-core

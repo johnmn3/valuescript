@@ -35,6 +35,7 @@
           (cond (< e 0) (fail (str "bad tag " t " in " d "/p.rec at " p))
                 (= t 0) (recur e kept i bad k)
                 (= t 2) (recur e (conj kept [p e]) i bad k)
+                (= t 12) (recur e (conj kept [p e]) i bad k)   ;; a definition's typed lines (vs.toolchain.stream): no module
                 :else (let [src (try (slurp (str d "/m" i ".wasm")) (catch Exception x ""))
                             ok (and (> (count src) 0) (validate/valid? src))]
                         (spit (str out "/m" k ".wasm") (if ok src ""))

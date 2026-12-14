@@ -1,0 +1,16 @@
+*
++
+deref
+java.util.UUID/-hex
+java.util.UUID/-of-text
+java.util.UUID/-rng
+mod
+neg?
+nil?
+quot
+reset!
+str
+vs.interop/construct
+vs.interop/invoke
+vs.macros/defn-core
+vs.macros/when-core

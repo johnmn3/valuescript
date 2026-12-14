@@ -7,9 +7,7 @@ eve.flat.chunk/in-place-key?
 eve.flat.chunk/key-bytes
 eve.flat.chunk/key-equiv
 eve.flat.chunk/sym-cmp
-get
 not
-nth
 string?
 vs.core/char-count
 vs.core/num-add
@@ -21,9 +19,14 @@ vs.core/num-neg?
 vs.core/num-pos?
 vs.core/num-quot
 vs.core/num-ulong
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

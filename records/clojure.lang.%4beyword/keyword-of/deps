@@ -1,0 +1,7 @@
+clojure.core/nth
+clojure.lang.Symbol/split-name
+keyword
+name
+namespace
+symbol?
+vs.macros/defn-core

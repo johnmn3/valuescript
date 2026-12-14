@@ -2,14 +2,15 @@ vs-record 1
 name vs.core/prog-h-var-split
 source src/vs/core.vs
 span sha256:082359a2c73b79c2b731d8e742c042942e095128bb1d3beaed8cc4985aea329f 230
-module fn fn.wasm sha256:e7fce380b39e3f8f7ddcb293e5090d539b593640e613dd39ecddf14a89d792a9 818 kind=1
+module fn fn.wasm sha256:7134b6f6cc4ce10e2c55387e11c1a9505eefdd91ed5acc01d848e6d735bef7ac 838 kind=1
 leaf fn 0 "vs.core/rt-var-name"
 leaf fn 1 "/"
 leaf fn 2 "vs.core/rt-str-find"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "clojure.core"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/rt-ssub"
-leaf fn 7 "vs.core/rt-strlen"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/rt-ssub"
+leaf fn 8 "vs.core/rt-strlen"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -29,7 +29,6 @@ first
 list
 nil?
 some?
-str
 vs.core/num-add
 vs.core/num-ge
 vs.core/num-gt
@@ -40,10 +39,13 @@ vs.core/num-lt
 vs.core/num-mul
 vs.core/num-pos?
 vs.core/num-sub
+vs.core/prog--str--2
 vs.core/prog-h-def-meta!
 vs.core/rt-field
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/cond-thread-chain

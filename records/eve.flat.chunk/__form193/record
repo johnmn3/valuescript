@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form193
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c231a0b38460280c49f7e660da5a8000b30b7a98078e03bcdee7f988d4da6b3d 223
+module meta meta.wasm sha256:0375104dced3378802a9178d61aa10c785081c0540eb582822bbd0d51f7f4593 491 kind=0
+leaf meta 0 "eve.flat.chunk/entries-hasheq-of"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

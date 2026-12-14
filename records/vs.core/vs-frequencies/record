@@ -5,4 +5,4 @@ span sha256:27fd8d8d937f78d1a00b952cc8d2d3b8499570367a96edcc6e8267d73ad081f4 138
 module fn fn.wasm sha256:506e08ea1cf56d3a7137d75631f4cda6d8a5531276633d043e5be60b4cb6bbdc 359 kind=1
 leaf fn 0 "vs.core/prog--frequencies--1"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

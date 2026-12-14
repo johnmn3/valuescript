@@ -1,7 +1,2 @@
-=
-nil?
-type-byte
-vs.core/am-assoc-arm
-vs.core/assoc-fallback
-vs.core/assoc-slab-arm
+vs.core/prog--assoc--3
 vs.macros/defn-core

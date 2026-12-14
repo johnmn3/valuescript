@@ -1,0 +1,8 @@
+=
+cons
+get
+nil?
+vec
+vs.interop/class-info
+vs.macros/cond-core
+vs.macros/defn-core

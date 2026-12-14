@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.future/__form12
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:c5c8dd06ba5637df983743813c9ea55256689f1aeb05de6aaffa99dd02f93270 51
+module meta meta.wasm sha256:e553871b75c4c078713c944586bf8185553aa9a9eec5a835275c7ef86ef7d3b6 489 kind=0
+leaf meta 0 "eve.thread.future/future-done?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

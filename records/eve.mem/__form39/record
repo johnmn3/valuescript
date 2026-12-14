@@ -1,0 +1,10 @@
+vs-record 1
+name eve.mem/__form39
+source vendor/eve/src/eve/mem.cljc
+span sha256:1d6bb5ea6a24e0c41d8d12beca1991649be7631fc24a92fd49e24f189a554d05 678
+module meta meta.wasm sha256:5c97f11bd4dff03cfb41ae384c6381112d9207c04b5668f6bf5165509b224db4 488 kind=0
+leaf meta 0 "eve.mem/imr-bitmap-alloc-cas!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

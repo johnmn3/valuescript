@@ -3,7 +3,7 @@ name vaeve.deftype/eve-extend-type
 source vendor/eve/src/eve/deftype.cljc
 span sha256:196cec200f1e75750c413795d020f4c13102c2d5f94078e5ad1b05201918361b 180
 module meta meta.wasm sha256:e00920b0c93704ba04f666d24c1af6536c372225bd870fc9dada3a616f177d33 551 kind=0
-module meta.1 meta.1.wasm sha256:9ae0373e2f3883e43d188251c1ee32c7d3f25e123de4900ff865882b18f275c6 921 kind=0
+module meta.1 meta.1.wasm sha256:a8c3108dfbd86a0485400383dc1294ab2adea1b7343f41b217bbaa596375c72e 941 kind=0
 module meta.2 meta.2.wasm sha256:e00920b0c93704ba04f666d24c1af6536c372225bd870fc9dada3a616f177d33 551 kind=0
 module meta.3 meta.3.wasm sha256:cc1ee21bacb225e39fbd03994ac1c7394f730ae41d0d97fb775aa5ff0303ea67 462 kind=0
 leaf meta 0 "\x01vaeve.deftype/eve-extend-type"
@@ -23,13 +23,14 @@ leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01type-name"
 leaf meta.1 10 "\x01&"
 leaf meta.1 11 "\x01body"
-leaf meta.1 12 "list"
-leaf meta.1 13 "\x02:doc"
-leaf meta.1 14 "Extend protocols to an existing eve type. See\x0a   eve.deftype.macros/eve-extend-type*."
-leaf meta.1 15 "zipmap"
-leaf meta.1 16 "merge"
-leaf meta.1 17 "\x02:macro"
-leaf meta.1 18 "vs.core/prog-h-def-meta!"
+leaf meta.1 12 "vs.core/rt-vec-lit"
+leaf meta.1 13 "list"
+leaf meta.1 14 "\x02:doc"
+leaf meta.1 15 "Extend protocols to an existing eve type. See\x0a   eve.deftype.macros/eve-extend-type*."
+leaf meta.1 16 "zipmap"
+leaf meta.1 17 "merge"
+leaf meta.1 18 "\x02:macro"
+leaf meta.1 19 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "\x01vaeve.deftype/eve-extend-type"
 leaf meta.2 1 "make-fn-value"
 leaf meta.2 2 "make-variadic-fn"
@@ -38,4 +39,4 @@ leaf meta.2 4 "make-arity-fn"
 leaf meta.3 0 "eve.deftype/eve-extend-type"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

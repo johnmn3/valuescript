@@ -6,4 +6,4 @@ module fn fn.wasm sha256:3b650db61d905ed66c87ec39004e9f9170d65f64a37ab2eba51c559
 leaf fn 0 "vs.core/num-rand"
 leaf fn 1 "vs.core/num-mul"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

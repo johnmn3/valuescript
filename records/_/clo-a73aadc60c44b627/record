@@ -2,7 +2,8 @@ vs-record 1
 name clo-a73aadc60c44b627
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:478f4e637a2e0e09c3b57cca97b792b1b2d318c187d59fa8e7e42ed30dc9f01a 340
-module clo-a73aadc60c44b627 clo-a73aadc60c44b627.wasm sha256:e0b3791cc6c1a6eb4eca88a4efe5e6999508132cc52b416fa150a1bbbe623ed7 558 kind=1 cid=clo-a73aadc60c44b627 capc=0 argc=1 arity=65
-leaf clo-a73aadc60c44b627 0 "vs.core/char-count"
+module clo-a73aadc60c44b627 clo-a73aadc60c44b627.wasm sha256:047498160e9face70103c20c04554bc9124ff277e23c1cfd12940336058fa55a 607 kind=1 cid=clo-a73aadc60c44b627 capc=0 argc=1 arity=65
+leaf clo-a73aadc60c44b627 0 "vs.core/rt-count-raw"
+leaf clo-a73aadc60c44b627 1 "vs.core/char-count"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

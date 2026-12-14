@@ -1,0 +1,10 @@
+vs-record 1
+name eve.core/__form109
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:365afeb8a60bb03732103aecfe7a969a6c542c5761ed9ec2756bcc590cde9224 55
+module meta meta.wasm sha256:43cbab0204e3fbfc61f4c3a3b809d35c661ad17a0017c07935223f1a40053882 485 kind=0
+leaf meta 0 "eve.core/hash-ordered-coll"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

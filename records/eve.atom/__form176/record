@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form176
+source vendor/eve/src/eve/atom.cljc
+span sha256:d1dab0a94b22bc345b4660a53c9069f93e6221456c0cbb4f0fa5467870e0c235 506
+module meta meta.wasm sha256:3691b9fd07f1b34543187359539698d826fdd0a24885e0eb79786be4b541f52f 494 kind=0
+leaf meta 0 "eve.atom/parse-persistent-atom-args"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.gcm/shift-right-1
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:b2aae630c5fd1fe1a94ea02c4ec7c52f15c78841cc6a2c9bac37c39351a30f18 197
-module meta meta.wasm sha256:28156a0762e209b0344b6057fca75094b66e70b1b56ddbb9f74510f15f57ba83 894 kind=0
-module fn fn.wasm sha256:ee03360fb09d9ef750cde506cfdc30fd6dd29c0f5c15bf4a7520235913ee3190 555 kind=1 arity=65
+module meta meta.wasm sha256:25ca923bbaf5a69c5d2708f12cf3140fd082441dab88ea689ea99411e9d1fe30 908 kind=0
+module fn fn.wasm sha256:ef183533a5fc63375533c5965ba8505a679633c6239fd10e98de13a2c5a98b27 555 kind=1 arity=65
 leaf meta 0 "eve.net.gcm/shift-right-1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,13 +16,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "a 16-byte block as a 128-bit big-endian value, shifted right one bit"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01v"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-5dc323e05d146288"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-82fdc153b0cbab30"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form27
+source vendor/eve/src/eve/atom.cljc
+span sha256:54d8d570bc41c22f44ad161c219129adc4ccd10ecb96e79659d88c02bdc95db9 919
+module meta meta.wasm sha256:02eb95445c1ea45745cbceec806f055a4b711ecd6592582440fb34d47fad4ec5 488 kind=0
+leaf meta 0 "eve.atom/with-exclusive-hold*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

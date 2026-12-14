@@ -1,0 +1,10 @@
+vs-record 1
+name eve.core/__form92
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:94a7b07d3c9b2047c6b422a68ce01b34a2b9bd8b908394c698e08990d98b4090 224
+module meta meta.wasm sha256:063ac82c98a84c69068448aba3f8b45e91242e64dcade84112c60f3dd7dc3cd9 478 kind=0
+leaf meta 0 "eve.core/host-coll?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

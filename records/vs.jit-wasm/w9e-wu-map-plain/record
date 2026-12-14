@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map-plain
 source src/vs/jit_wasm.vs
 span sha256:b37cc2fe4c21fc0249f8c852605e5e9b7e59870ba2d3093c3acb83ad898ff7a9 1085
-module fn fn.wasm sha256:1b9c364cc11c2338ae888e00759596a15a39cfd27efa9613f99c96bd421d266a 5273 kind=1
+module fn fn.wasm sha256:d9e55a43fdc3fca4e76154d1285f2cf8265124bcbd0788ce4a070d6792595028 5281 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -14,14 +14,15 @@ leaf fn 7 "args"
 leaf fn 8 ""
 leaf fn 9 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 10 "slot"
-leaf fn 11 "kind"
-leaf fn 12 "target"
-leaf fn 13 "nameId"
-leaf fn 14 "vs.ir/vs-lookup-string"
-leaf fn 15 "subs"
-leaf fn 16 ".-"
-leaf fn 17 "."
-leaf fn 18 "vs.jit-wasm/wasm-intern-str"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "kind"
+leaf fn 13 "target"
+leaf fn 14 "nameId"
+leaf fn 15 "vs.ir/vs-lookup-string"
+leaf fn 16 "subs"
+leaf fn 17 ".-"
+leaf fn 18 "."
+leaf fn 19 "vs.jit-wasm/wasm-intern-str"
 inline vs.jit-wasm/-w6noff
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-count
@@ -31,4 +32,4 @@ inline vs.jit-wasm/w7i-is-el?
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-wu-map-obj
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

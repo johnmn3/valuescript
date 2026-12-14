@@ -2,8 +2,7 @@ vs-record 1
 name clojure.lang.RT/loadClassForName
 source src/clojure/lang/RT.vs
 span sha256:73852f57008fb447ecc75ece4d97181781434f509de92b07ae5e2757326e8b75 240
-order 1000000
-module fn fn.wasm sha256:1d616a63b7c22b6af8ffe50d727643814ff23b26eb24f59f4042744e5d14bf56 2942 kind=1 arity=65
+module fn fn.wasm sha256:aed49535c7e70eb624f60ed3221e10f665b426976b1f5d9107b02f2edb4bab98 2904 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "vs.interop/-builtin"
 leaf fn 2 "lookup-value"
@@ -29,4 +28,4 @@ leaf fn 21 "\x02:name"
 leaf fn 22 "str"
 leaf fn 23 "java.lang.ClassNotFoundException"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

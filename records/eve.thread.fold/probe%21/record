@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/probe!
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:dce6c55cf240cd66b2b8487bca2713a6ac3f5a60c06d4b0373320a1f6be546c5 712
-module meta meta.wasm sha256:15399be0e388b574ec52a922b3c286864ba824f17abcc0eabd90ab2f5788ee4e 1108 kind=0
-module fn fn.wasm sha256:49ea53ffcb40a7987c1b702cb8ce19134a772438ad033d34f5a69aff2436bf42 2686 kind=1 arity=67
+module meta meta.wasm sha256:c7a3e2f44959b8db0dc3a5c23f0e3f5da702f0e70670cbb0e986a5f89ba5a3db 1114 kind=0
+module fn fn.wasm sha256:845813b9521488abc834ed13bca751ff30e8bee7a11d1a5bc11a5a84417a7f9f 2800 kind=1 arity=67
 leaf meta 0 "eve.thread.fold/probe!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,26 +18,28 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01next-slice!"
 leaf meta 12 "\x01run!"
 leaf meta 13 "\x01acc0"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/char-count"
-leaf fn 3 "seq"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-sub"
-leaf fn 6 "eve.thread.fold/probe-ms"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-ge"
-leaf fn 9 "\x02:acc"
-leaf fn 10 "\x02:elements"
-leaf fn 11 "\x02:us"
-leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "\x02:exhausted"
-leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "seq"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "eve.thread.fold/probe-ms"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "\x02:acc"
+leaf fn 11 "\x02:elements"
+leaf fn 12 "\x02:us"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "\x02:exhausted"
+leaf fn 15 "vs.core/rt-kvmap-own"
 inline eve.thread.fold/now
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

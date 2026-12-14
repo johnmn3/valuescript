@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/inflight-corrupt!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2389e4f43b5e8ae323a6195cbfaea09b2b24c366768a76488ee6f0a3819e9ec2 234
-module meta meta.wasm sha256:4f6529824b96909fd8d77b29a7d64911c26bc1be24440c9a8b439ccfd84f98fa 827 kind=0
-module fn fn.wasm sha256:a873ac414114e29f8eb087f3a08904adbbd353f4378ba6eb14e20d55e7c673f9 850 kind=1 arity=67
+module meta meta.wasm sha256:61068e570f67065fcf67b4953df75ce29bf6ebf7b72b4285a525aea879e4d797 836 kind=0
+module fn fn.wasm sha256:4e275058f83f648aff30320b095622ede642b4158e9142ef4c78f3132a2c0305 864 kind=1 arity=67
 leaf meta 0 "eve.atom/inflight-corrupt!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01root-r"
 leaf meta 10 "\x01op"
 leaf meta 11 "\x01old"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "exclusive-hold protocol: ROOT_INFLIGHT count is corrupt"
 leaf fn 1 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
 leaf fn 2 "lookup-value"
@@ -30,9 +31,10 @@ leaf fn 5 "identity"
 leaf fn 6 "\x02:op"
 leaf fn 7 "\x02:inflight-before"
 leaf fn 8 "\x02:hold"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
 inline eve.mem/-load-i32
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

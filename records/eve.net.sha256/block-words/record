@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha256/block-words
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:e3e0f1b6d804941ab432be2aeec13bad55f9a9b303543260ef58d9dc9960f431 282
-module meta meta.wasm sha256:a622d60b6fc7d92d4016ac185f59c28a3546fa3d37a011793db47fef3793eeff 922 kind=0
-module fn fn.wasm sha256:db467a620ee7e7d356fad29dfb0161aca6a3dd61280cb2f74d3ebdb15fd03e85 570 kind=1 arity=66
+module meta meta.wasm sha256:af901310440bf3de1877a64c2702f56dbca4805538590c7d96e4890aa3d6add5 932 kind=0
+module fn fn.wasm sha256:9da7d68c38ce8f18eef298457f8a8af57b3cb568ca779aa33aebf0f1e59f8a1f 570 kind=1 arity=66
 leaf meta 0 "eve.net.sha256/block-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,13 +17,14 @@ leaf meta 9 "the 16 big-endian words of the 64-byte block at offset o of the pad
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01m"
 leaf meta 12 "\x01o"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-a352628ffee57b54"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-f47cc6425f3f45be"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

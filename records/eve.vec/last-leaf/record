@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/last-leaf
 source vendor/eve/src/eve/vec.cljc
 span sha256:8c5146f44e20fcd58cf3b506b49b4f09569edab916f69f0f4ac2fc8112be92e2 414
-module meta meta.wasm sha256:8c826e5fb2d3d796da6b4711ce19674aa68e3163d8996eb3541489303c3a7e43 1013 kind=0
+module meta meta.wasm sha256:caf5fce9e505140fabeca82174823f455413a876ac44f8dba289875d56a4d4f2 1015 kind=0
 module fn fn.wasm sha256:a087e26d641fbe599150a680eee8897566887058982c9c4dc0c8c3d7094fcc93 3033 kind=1 arity=68
 leaf meta 0 "eve.vec/last-leaf"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,11 +19,12 @@ leaf meta 11 "\x01sio"
 leaf meta 12 "\x01root"
 leaf meta 13 "\x01shift"
 leaf meta 14 "\x01toff"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-zero?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-dec"
@@ -38,4 +39,4 @@ leaf fn 10 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 11 "vs.core/num-pos?"
 inline eve.vec/node-get
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

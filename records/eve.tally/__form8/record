@@ -1,0 +1,10 @@
+vs-record 1
+name eve.tally/__form8
+source vendor/eve/src/eve/tally.cljc
+span sha256:17042d207561f2bb072c46b23132d5981036f3384f5fe28388fb71eebfac4767 64
+module meta meta.wasm sha256:90e772d84bf3ec0327790700957e977a4113f8e5fdc19605e0bd7ee546da4965 472 kind=0
+leaf meta 0 "eve.tally/cnt"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

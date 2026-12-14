@@ -2,12 +2,13 @@ vs-record 1
 name eve.net.u64/ZERO
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:5cdb6e0da63e65f77d62f9b629597e4b56c2398b760106844c35d699dbf902da 16
-module value value.wasm sha256:0fcf86811655a1c648783eb2af5a4b23622997d4e18725f905afe9042b82807a 464 kind=2
+module value value.wasm sha256:d101916d635e74db754ee262290fbada493c18b3345b9a3903423a4e027d3283 486 kind=2
 module meta meta.wasm sha256:30210d41f5b832d692cc9f12cbd5e1f5a44f40f73058944e3bdb405289f0664e 481 kind=0
 leaf value 0 "eve.net.u64/ZERO"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-vec-lit"
+leaf value 2 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.u64/ZERO"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

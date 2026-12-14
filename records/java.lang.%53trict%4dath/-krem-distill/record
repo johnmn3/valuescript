@@ -2,12 +2,12 @@ vs-record 1
 name java.lang.StrictMath/-krem-distill
 source src/java/lang/StrictMath.vs
 span sha256:60a3cef108c66e24dc82e5ccc6f1f9f5f6a5222ecd2eface98848cf2f139fb44 348
-order 1000000
-module fn fn.wasm sha256:271fc7494b1c4fb5049fbd1fe01b064a83278c8d93806fdd1323c68dd4124c95 1135 kind=1 arity=66
+module fn fn.wasm sha256:76c40a4e2528eda0ee7d4d3c14c4f487fbc2083548d19e6b79aa5d7f2de338d7 1157 kind=1 arity=66
 leaf fn 0 "nth"
 leaf fn 1 "transient"
 leaf fn 2 "quot"
 leaf fn 3 "conj!"
 leaf fn 4 "persistent!"
+leaf fn 5 "vs.core/rt-vec-lit"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

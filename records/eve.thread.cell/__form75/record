@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.cell/__form75
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:53307b4620fff15d9bfd19c1516444f644f6a0ce7411f634a0bec7545f683124 615
+module meta meta.wasm sha256:f155c8894ab64696a56ca856d5e685ff5f3277d8aa23652278a06728fcf80b96 487 kind=0
+leaf meta 0 "eve.thread.cell/pump-routed!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
