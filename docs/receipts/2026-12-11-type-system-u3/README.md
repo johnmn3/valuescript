@@ -2434,3 +2434,33 @@ Before `bin/vs build`, `records/vs.cost.infer` and `records/vs.cost.axioms` were
   - The attribution was the coordinator's 3:05 PM ET finding for a different program (the landing's speed gate),
     carried over without a measurement of u3_rows itself. Next: compile u3_rows.vs on the pair with vs-aot and run it
     outside `bin/vs run`'s mesh, to see which step traps.
+
+### 46a. u3_rows outside `bin/vs run`'s mesh: every group runs
+
+2026-12-14, 4:43–4:46 PM ET, pair 7 (`24a6f9417efb2d0d`):
+- u3_rows.vs compiled with vs-aot (`compile link byform.wasm r.vs`): `E 10702 414363 0 0`, 2,789,561 B.
+- It ran under vs-aot one group at a time (`vs-aot --names r.names --dir <d>::/ r.wasm <group>`). Every group ran to
+  `U3ROWS done <group>` with rc 0 and no trap: 58 rows, in `rows-p7-direct.txt`.
+- So the program is sound, and the failure of the last four pairs is in `bin/vs run`'s path, at its mesh link's
+  source map. Not measured: why that path runs out of slab. The coordinator's 3:57 PM ET note says a `--link` pair
+  has no core, so a program links over the builder. That fits, but it is not shown.
+
+The allocation rows against step 1's on the shipped pair (`rows-all.txt`; allocations do not depend on load):
+
+| row | shipped pair | pair 7 | the hand gate / floor (pair 7) |
+| --- | --- | --- | --- |
+| modi-shape(constructor) | 88,424 | 19,310 | H6-owned-cell 13,044 · H1-floor 3,023 |
+| modi-literal | 87,646 | 13,104 | H7-owned-cell-literal 13,040 |
+| build3(fbip-helper) | 34,402 | 346 | build3-hand 344 |
+| supersede-user | 77,833 | 10,083 | supersede-core 10,081 |
+| drop-user | 20,007 | 20,009 | drop-core 30,009 |
+| q-vol | 8 | 15,772 | — |
+| q-cellmap | 12 | 9,651 | — |
+| mb7(cell-map,helper) | 345 | 514 | — |
+
+- The first four rows are unit 3's.
+  - modi's constructor shape drops 78% and sits 6,266 blocks above its hand gate.
+  - The literal shape is at its hand gate.
+  - The FBIP helper and the user supersede are at their floors.
+- q-vol, q-cellmap and mb7 regress against the shipped pair. These are the loops that lost the rung (pairs 3–7: no
+  loop frame carries an i64 op), not a U3 row. cell_map's two red assertions are q-vol and q-cellmap.
