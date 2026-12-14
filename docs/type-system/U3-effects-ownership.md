@@ -746,6 +746,50 @@ against that count. a-redefined-helper-runs-as-written is green, so step 9's gua
   the bound edge fixed. effect_rows 244/0, in_place 14/0 and ownership 47/0 are unchanged (no `eo-oc-*` row is in
   their summaries).
 
+**Amended 2026-12-14, 1:45 PM ET, before the source edit** (step 8, THE OWNED CELL; source). Pair 4
+(`c4419bcbe4001629`, tree `7be88e29f`, T1 on, the bound edge fixed) measured cell_map 50/6 with the same six numbers as
+pair 3 under `VS_T1=0`, so the 12:34 delta did not happen. `eo-defn-parts` was needed but not enough. Two corrections:
+- The 12:34 note was wrong that q-vol and q-cellmap fail only because of `VS_T1=0`. On pair 4, with T1 on, they read
+  9,865 and 9,651 again. They are a boxing defect in pair 4's builder, outside U3's switches.
+  - A plain `(loop [i 0 v 0] (if (< i n) (recur (inc i) (+ v i)) v))` allocates 9,647 per 10,000 iterations on pair 4.
+    It allocates 9 on the shipped pair (`4be8653ef7c`).
+  - The pair-4 count is about the same under `VS_OWN=0`, `VS_TYPES=0`, `VS_T1=0`, and with all of VS_TYPES, VS_OWN,
+    VS_ZH, VS_F5 and VS_T1 off (9,642).
+  - Its function body has no i64 op. Each iteration it calls num-lt/2, num-inc/1, num-add/2, runtime.box-i32 and
+    r.so / r.sc.
+  - Pair 4 also takes the base's coarse fallback in every program link (`E 874 13614 33687841 0`), which the
+    coordinator traced to a bare `"vs.core/rt-var-of-fn"` in U1's ty-redef-name. This defect is re-derived on a pair
+    without it.
+- modi's producer, measured with a probe program on pair 4. The probe runs the modi source through vs.analyzer
+  (`eo-source-run!`, then `agg-note-def!` per defn), calls `eo-oc-check` on each piece, and reads `eo-oc-bad`.
+  - `(grew F)` refuses `"*"`, and so do `push*` and `step` through it.
+  - `ssize`, `spop`, `emit` and the let's final vector pass, and every helper's parts read (`eo-defn-parts`).
+  - The refusal is grew's test `(> (ssize F) @(:depth F))`. `>` is a builtin macro name (the comparison family,
+    vs.macros `-cmp-name?`), and `eo-oc-check` refuses every key at any builtin macro head. But a two-operand
+    comparison is not an expansion: `vs.macros/builtin-macro-form?` answers false ("the two-operand form is the legs'
+    own and is NOT an expansion"), and the analyzer reads it as a call.
+- The fix: `eo-oc-check`'s macro clause refuses a builtin macro head only when `builtin-macro-form?` says the form
+  expands.
+  - A two-operand comparison falls to the call clause. F bare as an operand refuses every key, since `>` has no parts.
+    Any other operand is checked as a value.
+  - The rewrite is unchanged: `eo-oc-rw` already rewrites a macro-headed form's kids, which is the call clause's
+    rewrite when F is not bare.
+  - step's `(when (> (ssize F) 0) (spop F))` is the same shape.
+- Expected on the next pair, which carries this fix and the base's ty-redef-name cut:
+  - The modi shape's "owned cell F [sk code]" trace line.
+  - the-modi-shape-leaves-the-heap green, with modi-shape under half of captured's ~87,600 allocations, and the three
+    shared-state-keeps-its-cells assertions green.
+  - So cell_map reads 54/2, the two being q-vol and q-cellmap, until the boxing defect above is fixed at its producer.
+  - effect_rows, in_place and ownership are unchanged.
+- The same commit applies the coordinator's 1:36 PM ET rule to U3's own code: in builder code, never write a string
+  literal equal to the name of a row that mints a fn from its argument.
+  - U3's intrinsic table (`eo-intrinsic-class`, analyzer.vs :8660, :8663, :8697) wrote `(= nm "vs.core/rt-xf-new")`,
+    `"vs.core/rt-vfn"`, `"vs.core/rt-xf-new-n"` and `"vs.core/rt-mfn-new"`, the shape ty-redef-name's
+    `"vs.core/rt-var-of-fn"` has.
+  - Each is cut as `(subs "<name> " 0 <length>)`: the same string at run time, and no bare leaf in the record.
+  - Pair 4 cannot show whether these keyed an arm: its walk stops at the first cause, rt-var-of-fn.
+  - Expected on the next pair: a 3-line program reads `E … 0 0`, as the base will once its cut lands.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,

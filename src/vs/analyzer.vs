@@ -8657,10 +8657,10 @@
         (= nm "vs.core/rt-blob-off") (= nm "vs.core/vector-count")) 1
     (or (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3") (= nm "vs.core/hash-map-get-arm")
         (= nm "vs.core/rt-clo-name") (= nm "vs.core/rt-aget1")) 2
-    (or (= nm "vs.core/rt-xf-new") (= nm "vs.core/rt-vfn") (= nm "vs.core/rt-setof") (= nm "vs.core/rt-vslice")) 3
+    (or (= nm (subs "vs.core/rt-xf-new " 0 17)) (= nm (subs "vs.core/rt-vfn " 0 14)) (= nm "vs.core/rt-setof") (= nm "vs.core/rt-vslice")) 3
     (or (= nm "vs.core/rt-map-assoc") (= nm "vs.core/rt-map-dissoc") (= nm "vs.core/rt-set-assoc")
         (= nm "vs.core/rt-vconj-lin") (= nm "vs.core/rt-lconj") (= nm "vs.core/rt-transient")) 4
-    (or (= nm "vs.core/rt-xf-new-n") (= nm "vs.core/rt-cs-split") (= nm "vs.core/rt-byte")
+    (or (= nm (subs "vs.core/rt-xf-new-n " 0 19)) (= nm "vs.core/rt-cs-split") (= nm "vs.core/rt-byte")
         (= nm "vs.core/rt-acc-sized")) 6
     (= nm "vs.core/rt-atom-write!") 13
     (= nm "vs.core/rt-stream-set!") 29
@@ -8694,7 +8694,7 @@
     (or (= nm "vs.core/list-count") (= nm "vs.core/rt-form-tag?") (= nm "vs.core/rt-form-in?")) 1
     (= nm "vs.core/vector-nth2") 2
     (or (= nm "vs.core/__vs-hmValsArm") (= nm "vs.core/rt-seq-from-raw")) 3
-    (= nm "vs.core/rt-mfn-new") 5
+    (= nm (subs "vs.core/rt-mfn-new " 0 18)) 5
     (or (= nm "vs.core/rt-kw-str") (= nm "vs.core/rt-text-subs2") (= nm "vs.core/rt-strleaf")) 6
     (= nm "vs.core/rt-thread-id") 7
     (or (= nm "vs.core/hash-map-count") (= nm "vs.core/__vs-amCount") (= nm "vs.core/hash-map-has-arm")
@@ -19483,8 +19483,11 @@
                 (do (loop [i 1] (if (< i (form-count bv)) (do (eo-oc-check (form-nth bv i) P false K ns depth) (recur (+ i 2))) nil))
                     (eo-oc-body x 2 P (if (= hn "dotimes") true stmt) K ns depth))))
           (or (= hn "recur") (= hn "and") (= hn "or")) (eo-oc-kids x 1 n P false K ns depth)
+          ;; a builtin macro head refuses only a form that expands: a two-operand compare, grew's (> (ssize F) @(:depth F)),
+          ;; is the legs' own call (vs.macros builtin-macro-form?) and is read by the call clause below
           (if (reader-symbol? h)
-            (or (vs.macros/builtin-macro-name? (reader-symbol-name h)) (not (nil? (mx-macro-for-head h ns))) (special-form-name? (reader-symbol-name h)))
+            (or (if (vs.macros/builtin-macro-name? (reader-symbol-name h)) (vs.macros/builtin-macro-form? (reader-symbol-name h) x) false)
+                (not (nil? (mx-macro-for-head h ns))) (special-form-name? (reader-symbol-name h)))
             true)
             (eo-oc-bad! "*")
           :else
