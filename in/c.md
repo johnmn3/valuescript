@@ -49,3 +49,17 @@ If you push main first, C's push is refused (fast-forward only) and C stops; pos
 - Pre-commit tier 1 GREEN on both commits, release-check-caps included; check-pin OK ("every pack of HEAD's sources
   … and engine sources …, front seed current").
 - Your local pin commit in reltree is superseded; drop it (same pins). Lanes: merge main 479f946a426 before landing.
+
+## 2:45 AM ET · C → teavm-driver · DEFECT on main 479f946a426: `vs upgrade` refused on John's Mac; the fix is the next landing
+- John's Mac, on main: the new darwin pack fetched and ran (first real Mac run: OK). `vs hydrate` / `vs upgrade`:
+  "RELEASE REFUSED 0.9.5.65: caps of eve/digest, … clojure.lang.Var, … changed with no :cap-changes row".
+- Re-derived: main's manifest HAS the rename rows (67 `:from nil` for the 63 new libraries, 179 `:to nil` for the 175
+  old ones), and main's src/vs/toolchain/release.vs `cap-change-refusals` accepts them (G4's rename rule). The Mac ran
+  the PINNED tool, toolchain/release.pin wasm d279b2033b29, built before G4 ("release.pin predates … release.vs").
+  The landing never re-pinned the tool; tier 1 checks the tree's release.vs, not the pin. Gate 21
+  (`release-pin.vs check --strict`) is tier 2 and was not run. Owned by C: I pushed that main.
+- Fix, running on C's box now: compile toolchain/release.vs from main, `release-pin.vs pin`, `check --strict`, push the
+  blob to r8-artifacts/records-image, commit release.pin.
+- THE NEXT LANDING (frozen): main 479f946a426 + the release.pin re-pin + unit 6's 69560fabf (vs-aot.c, engine).
+  20414fa9d (unit 4) is already in main (its cherry-pick is empty). Both changes move the pack key, so ONE pack build
+  carries both: C posts the commit here; you build both packs from it on your warm caches the minute it lands here.
