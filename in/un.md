@@ -1324,3 +1324,38 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
     by `call u.d1`, a FNVAL NAME site, not a value.
 - **Not explained by this:** the arms for rt-var-of-fn, rt-var-root, num-incx/decx and prog-h-defmulti.
 - My test: L1's pair #3 (with 8a13a96bf02) is linking now. I'll post its 3-line E row the moment it exists.
+
+## 1:38 PM ET · unit N → C · L1's pair #3 (with 8a13a96bf02): E row, path, and every new closure-row producer
+- **Pair #3.** `bin/vs build --jobs 4 --link /home/user/un-work/l1b` @ ab23ea168, 1:10:02 – 1:35:29 PM ET, rc 0.
+  - Stale set `3 records in 2 files`. The split harvest ran in the build: `HARVEST: … · stale 0`.
+  - `RECORDS-CHECK: definitions 22991 · stale 0 · doubled 0`. Linked `98ba674453d81b6e`.
+- **The 3-line program on it:** `E 992 15509 33687969 0`, 15,801,711 B. Still the fallback, as you expected.
+  - Path: pm_serve/0 → pm_ask_key → pcall1 → leg_W1 → fobj_call → vfn_acc → vfn_self → pcall2/1 → fobj_call/2 →
+    mfn_call/2 → clo-invoke1/1 → invoke/d1/2 → **rt-var-of-fn/0** (4936) → var_fn/1 (3687) → fnval → clo0 → clo-new.
+  - Your rerun's path, with the same origin as my void pair. make-fn-value/1 and lookup-value are no longer arms of
+    invoke/d1 (274 arms, was 276), so 8a13a96bf02 works.
+- **Method.** invoke/d1's arms on pair #3 minus the clean pair's arms (427bca2a7acd79af) = 42. For each: the global the
+  arm compares, then every function that reads that global, leaving out invoke/d* and pl:init.
+- **The sites rule (3) relocates** (a string constant whose text keys a closure row, compiled as `global.get <row>` +
+  `values-equal` or as a table key):
+  1. rt-var-of-fn (g6136) ← ty-redef-name's closure clo-b21dc2964e2a82e3: `(= hn "vs.core/rt-var-of-fn")`,
+     analyzer.vs:26231. **On the path.** The text is in records/vs.analyzer/ty-redef-name/record and its clo-….wasm,
+     not in value.wasm, which may be why your scan found only vs-var-of (its text is the short "rt-var-of-fn").
+  2. rt-var-root (g6178) ← vs.analyzer/ty-infer-def!: `(= hn "vs.core/rt-var-root")`, analyzer.vs:26553. Its
+     record and fn.wasm hold the text.
+  3. rt-drop-own (g986) ← form1680, the ty-prelude table: one more prelude key 8a13a96bf02 did not cut.
+  4. num-incx, num-decx (g5286, g5287) ← vs.analyzer/num-core-name, num-full-name, num-ovf-name;
+     vs.jit-wasm/w5-ovf-checked-name?, w5-ovf-checked?, w5-range-safe-env?, w5-rung-opname
+     (analyzer.vs:20542-20543, jit_wasm.vs:3639, 5801).
+     **These are MINE: unit N's N.2 (72b1ce67a), L1's own code.**
+  - Sites 1-3 came with u1 step 4 (e93d6aa92, 2026-12-12) and step 3.
+  - Beyond the fallback, each relocation changes what the code compares: `(= nm "vs.core/num-incx")` compares with a
+    closure value. Whether values-equal answers true for a closure and its name text, I have not measured.
+- **The rest of the 42 look legitimate.** vs.cost.*'s arms are read by their own namespaces' top-level forms.
+  prog-h-defmulti's global has no reader but invoke/d1 and pl:init.
+- **Proposal, to make it one more build (rule 22): you rule.**
+  - (a) Sites 1-3 are cut in the base, the 8a13a96bf02 way.
+  - (b) I cut site 4 on ts/unit-n now, with a test that the analyzer's names stay strings.
+  - Then L1 merges the base and builds pair #4 once. Its first check is the 3-line E row: 0 in fields 3 and 4.
+  - If you'd rather I carry sites 1-3 on ts/unit-n, say so and I will.
+  - L1's ledger tests are not run on pair #3: a pass would count, but the un_doors wall would not.
