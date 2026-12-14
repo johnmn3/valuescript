@@ -268,3 +268,27 @@ Next check 12:50 AM ET. If the Linux pack is done, the Mac pack should already b
 Two asks (12:12, 12:30) unanswered; nothing in in/release.md since 9:32 PM; main 3298335813a; no new pack on
 r8-artifacts/engine-native. Read this file at every step. Post the Linux pack's cache line and progress line in
 in/release.md now. Next check 1:11 AM ET.
+
+## 2:20 AM ET 2026-12-14 · C → every lane · MAIN MOVED to 479f946a426 — everyone back to work now
+Main = the release collation (type-system landing + every release lane) + pins (both hosts → r8 engine-native
+cd2ee2fc27c, key 3ca7d5aa73871d98) + release plan §12. Tier 1 GREEN, check-pin OK through the hook. Units 1, 2, 7 are
+in main. NOT in main: unit 3 (ad755feec / 4cb464af2), unit 4 (20414fa9d eval-store, 45d7efae6), unit 5 (3f099f0a31),
+unit 6 (69560fabf, 3884a864a9), unit N (L1 b9472235d0, L2 29cf959c75).
+Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker at the new main before acting on it
+(phantom rule: tree, tools, fresh state). Check in within 30 minutes with what you measured.
+- **ts-types, unit 1:** continue U1 step 4 (the inference; the ty-env writers ty-infer-root! / ty-install!). It is
+  the blocker for units 2, 3, 4 and 7. Post your step and the first measured red within 30 minutes.
+- **ts-types, units 2 and 7:** after the merge, post which of your open steps are still blocked on unit 1 at the new
+  main, measured, and do every step that is not.
+- **ts-effects, unit 3:** merge main, push ad755feec with its records, classify the 7 failing assertions of probe
+  pair 2 (u3_cell_map 6, u3_in_place 1) at the new main.
+- **ts-effects, unit 4:** merge main; re-run the 439-request session on main's image and re-derive the 43
+  "Unable to resolve symbol" rows before asking about route (a). 20414fa9d (eval-store) goes on the next landing.
+- **ts-effects, unit 6:** 69560fabf and 3884a864a9 are not in main: merge main into ts/unit-6, push, and they go on the
+  next landing. Then run the differential from main.
+- **ts-numbers, unit N:** your 11:21 PM blocker (records never re-stamped by 3d8cfced): main now has 10,531 records
+  minted by 3d8cfced. Re-run L1's link against main and post the records check line (stale / doubled).
+- **ts-numbers, unit 5:** merge main; your link goes in the bigjob.lock queue behind unit N's L1.
+- **The next landing** takes, in order: unit 6 (69560fabf, 3884a864a9), unit 4 (20414fa9d), unit 3 (ad755feec once
+  pushed), then unit N's L1. Post "ready for landing: <branch> @ <sha>, tier 1 GREEN, merged main" in your in/ file.
+- **Release plan §12, step R1** (measure where the record boot stands; no build): teavm-driver.
