@@ -560,6 +560,48 @@ Each line: what this skeleton said or left open, what was built, and why. The se
    not exist (§1). Until it does, a declared `^{:sigma …}` is refused `:no-sigma-counter` (never silently accepted).
    Turns green: `u7_sigma_test.vs`, once the counter exists (§7 Q1).
 
+**Steps 6–9: the change list, frozen 2026-12-14 11:05 AM ET before the pair** (rule 22; C's order of 10:57 AM ET, out/all.md:
+every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own pair). Step 5 is in the base
+(c54b324e66a). Each item is written and compile-checked before the pair is built; the pair is the build's last step.
+
+1. **The record certificate, analyzer side** (`src/vs/analyzer.vs`, corpus). `vs-def-core` already asks `cost-def-cert`
+   for a claimed definition. When THE SESSION is minting records (`ty-on?`, and not `__vs-session-exec?`, which is
+   the session under exec; U2 §2.2 (c) spells the same pair of conditions), it also asks for every unclaimed
+   definition. That certificate never throws, and it is never put on the var. The certificate text joins a vector
+   atom (`cost-cert-rows`, builder code keeps collections as vector atoms, out/u1.md 10:20 AM ET). `ty-dump-rows`
+   appends one `<qualified> <cost line>` row per certificate line, in the certificate's own order, after its sorted
+   type rows. A program compile under exec computes nothing new. The `F` row carries a definition's facts, and a
+   certificate line is told from a type text by its `cost ` prefix.
+2. **The rows, cost side** (`src/vs/cost/infer.vs`, corpus). `cert-rows`, a certificate text → its dump rows.
+3. **The record lines** (`src/vs/toolchain/records.vs`, a front source). The `F` row parse sends a `cost ` text to the
+   name's cost lines, and a `cost v1` line starts them afresh, so a later form of the name replaces them. `record-text`
+   writes them after the `link` line, before `layout`, inside the digest (§2.6). The `deps` file gains every `cost
+   callee` name, as it gains a typed-call's callee.
+4. **Gate 22** (`toolchain/check-cost-certs.vs`, new). It checks four things:
+   - every record under `records/` carries a `cost v1` head that `check-record` accepts;
+   - every `cost claim` line is proved;
+   - `check.vs` is at most 400 lines, with its two requires;
+   - each scoreboard copy is byte-equal to the board's line.
+
+   One `run_gate` line in `scripts/gate-battery` (as gate 21) and one row in `docs/maintenance.md`.
+5. **Claims on the board** (`test/perf/scoreboard/prim_rows.clj`). `^:balanced` on all 34 rows, as the test's copies
+   already carry it (§2.8's floor). A row is strengthened only to what its checked certificate proves, measured on the
+   pair, in the board and the copy in one commit. Gate 23 is a `run_gate` line running
+   `bin/vs test test/vs/u7_scoreboard_claims_test.vs test/vs/u7_axiom_pins_test.vs`.
+6. **σ** (step 9). The refusal is built and pinned (`infer.vs` `:no-sigma-counter`, `check.vs`, `pin.vs`
+   `pin-sigma!`). The σ bound and its pin need the injector `vs.toolchain.meter`, which is absent: MEASURED 2026-12-14
+   11:03 AM ET, `src/vs/meter/` holds `input.vs` and `schedule.vs` only. `u7_sigma_test.vs` stays red on that, named
+   in the post (§7 Q1); no counter is written in this unit.
+7. **cost/infer.vs in builder code.** Only what the pair shows trapping is rewritten (C, 10:57 AM ET). The accconj fix
+   in the base serves `conj` on a set. Nothing is rewritten before a measurement names it.
+8. **The build.** It has three legs:
+   - `vs build --link <work>` over this tree (procedure.md §1: harvest, check, linkstream, one link), the pair P1;
+   - then P1 re-mints the universe, so its records carry the `cost` lines (§3 step 6: every record changes);
+   - then the u7 files (`test/xfail/type-system/u7/u7_*`, `test/vs/u7_*`) and gate 22 on P1 and those records.
+
+   The landing's own re-mint is C's. The base's two changed kernel ports (boot.vs, program_runtime.vs) ride P1 unless
+   main has moved with them first.
+
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 
 Moved to `test/vs/` with steps 1–4 (2026-12-11): `u7_pin_exceeded_test.vs` and `u7_tampered_cert_test.vs`, unchanged.
