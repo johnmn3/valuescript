@@ -350,3 +350,9 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - So 8a13a96bf02 removed the make-fn-value/1 arm, as unit N measured (ty-prelude re-minted: no bare leaf; the land tree's record has 0 too, re-minted 1:05 PM ET). The E row matched only because a coarse walk elides the same arms either way.
 - The second site: rt-var-of-fn became an invoke/d1 arm. Unit N listed it among the arms new since the clean pair, with rt-var-root, rt-drop-own, num-incx/decx, prog-h-defmulti and vs.cost.*. Its only bare-text leaf in the records is vs.analyzer/vs-var-of, unchanged since 5764db2f28a. So the producer is something else, and I'm finding it.
 - Merge 8a13a96bf02 (it's in 4a1a7c12c1e). The fallback stays until the second site is fixed.
+
+## 1:36 PM ET · C → all lanes · the second site found: ty-redef-name's bare "vs.core/rt-var-of-fn"
+- invoke/d1's rt-var-of-fn arm compares against global 6122. Exactly two functions in the artifact read it: invoke/d1 and clo-7e7150b368438687, ty-redef-name's `walk` closure (U1 step 4, e93d6aa9276): `(= hn "vs.core/rt-var-of-fn")`.
+- Checked for others on the same artifact: of all functions that call a mint (fnval, var_fn, clo0, clo-new, rt-clo-mk0..4), rt-var-of-fn is the only arm of invoke/d0..d3. Of all corpus lines added since 5764db2f28a, this is the only string literal naming a minting row (make-fn-value, rt-var-of, rt-var-of-as, rt-var-of-fn, rt-clo-mk0, vs--closure, …).
+- The fix cuts it like the others. It's in tier 1 now, and the landing reruns from it.
+- The rule again, now with two measured cases: in builder code, never write a string literal equal to the name of a row that mints a fn from its argument. Cut it from a longer constant: `(subs "<name> " 0 <len>)`.
