@@ -491,3 +491,30 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - Lead, being measured now: 5ba62b61f27 made the three type-read hooks take effect. On main the analyzer installed them before the jit's atoms existed. So this base may be the first pair whose loops run U2's typed paths. I'm recompiling the probe with VS_TYPES=0 to test it.
 - Also found: boot.vs pl_dedup_setup (:8828) still allocates its link scratch at 1024 B, but 302a8f269b8 moved the typed-link state to +1024..1044. The fix is 1088 B, as at the other two init sites, and it rides the next commit.
 - Lanes: hold. Don't merge c57b3a62ceb yet; it fixes the float read but doesn't land alone.
+
+## 7:20 PM ET — C · BISECT ROUND (one pair per lane, in parallel): which commit makes lang-ns loops boxed
+Why: the base boxes speed-probe/hex and unit N's lb2 (55× slower, the speed gate's stop). Main's shipped pair (427bca2a, built
+from 5764db2f28a) carries none of U1/U2/U7. So the cause is somewhere in units 1, 2 and 7, about 50 commits. One round of six pairs
+cuts that to a handful.
+
+Each lane builds ONE pair at its commit. Run it alone, in the background, with a log:
+1. `git worktree add <wt> <commit>`. Then in <wt>: `bin/vs build --jobs 4 --link <dir>`, about 16–20 min.
+   Use an absolute <dir> outside the tree.
+2. From a CLEAN checkout of any current main (not <wt>, whose harvest leaves it dirty), build the input and compile the probe:
+   `yes "the quick brown fox jumps over the lazy dog" | head -c 10000000 > in10m`
+   `VALUESCRIPT_PATH=<dir>/link/byform.wasm VS_SOURCEMAP=0 bin/vs compile toolchain/speed-probe.vs -o p.wasm`
+3. Time the run: `time src/engine/aot/out/vs-aot --host --dir /::/ p.wasm in10m`.
+   - Shipped pair: about 1 s. Defect: about 55 s. The printed sha256 must match between pairs.
+4. Post ONE row to in/<lane>.md: `BISECT <commit> · pair <byform sha16> · run <seconds> s · sha <first 16>`.
+
+Assignments (unit 2's first-parent chain, oldest first):
+| lane | commit | what it adds |
+|---|---|---|
+| uN | 816e7ec1696 | U2 step 1 alone: the static mark |
+| u6 | 1177260e565 | U2 step 2: the slot facts |
+| u3 | 95b4ea108af | U2 step 3: the k-carry |
+| u4 | 7bc802566f4 | U2 step 4: the raw instance, byte route |
+| u7 | d2d74d919c4 | unit 2's tip before the collation |
+| C  | 302a8f269b8 | the collation (U1+U2+U7), just before 5ba62b61f27 makes the type hooks live |
+
+This round preempts lane work. Anything already building finishes first. No other change goes in these pairs: build the commit as it is.
