@@ -2290,3 +2290,70 @@ RECORDS-CHECK read definitions 23224, stale 0, doubled 0.
   stale set is 556 records in 12 files. At pair 3's rate (873 records in 59:28) that is about 38 minutes of harvest,
   plus the link. It started at 2:16:21 PM ET; log `/var/tmp/u3/pipeb.log`. It reads q-plain, the 3-line E row,
   u2_loop_bound_test and escape_analysis_test on the base.
+
+## 45. Probe pair 6: modi's owned cell, cell_map at the boxing, and a wrong size cause corrected
+
+2026-12-14, 2:52–3:21 PM ET. The tree is `2d929505850`, carrying:
+- `373b31d85`: a one-arity defn's expansion is read through its `(do …)` (agg-defn-expansion?);
+- `95661a5e9`: `(hash-set)` → `#{}` in the three set builders;
+- the base `908b1c030de`;
+- `2d9295058`: the class-table literal cut.
+
+Builder `8b55842160b76355`, 23,776,993 B, linked 3:12:27 PM ET. Its stale set was 14 records in 2 files, and
+RECORDS-CHECK read definitions 23227, stale 0, doubled 0. The records of this tree are committed with this section.
+
+- **The 3-line check passes:** `E 10543 418852 0 0`, and the program is 4,064,676 B. No `eo-` record's deps names
+  `hash-set` or `hash-map` (`grep -lE '^(hash-set|hash-map)$' records/vs.analyzer/eo-*/deps`: 0).
+- **modi engages.** The compile of `m.vs` under `VS_OWN_TRACE=1` prints `owned cell F ["sk" "code"]` and then
+  `constructor seen in modi-shape`. The producer was F5's def noting: push*'s entry read
+  `["u3.cm/push*" nil [:twice-defined] "unknown"]` (U3 doc amendment 2:25 PM ET).
+- **The unit's files and the pins** (`VS_TEST_DIR=<dir> VALUESCRIPT_PATH=/var/tmp/u3/work6/link/byform.wasm bin/vs test -v <name>`):
+
+  | file | pair 6 | pair 5 |
+  | --- | --- | --- |
+  | u3_effect_rows_test | 244/0 PASS | 244/0 PASS |
+  | u3_ownership_test | 47/0 PASS | 47/0 PASS |
+  | u3_in_place_test | 14/0 PASS | 14/0 PASS |
+  | u3_cell_map_test | 54/2 FAIL | 50/6 FAIL |
+  | u2_bound_edge_fn_frame_test | 9/0 PASS | 9/0 PASS |
+  | agg_defn_expansion_test | 15/0 PASS | — |
+  | escape_analysis_test | 83/8 FAIL | 83/8 FAIL |
+  | u2_loop_bound_test | 5/3 FAIL | 5/3 FAIL |
+  | u3_rows.vs | slab OOM (the source map's tool) | slab OOM |
+
+  - cell_map's two, run directly: q-vol 10,000 allocations 9,865, and q-cellmap 9,651. Both are `(< n 100)`.
+  - escape_analysis's eight are allocation bounds of the same shape: q-cond 6,257, q-exit-let 9,648,
+    q-param-named-cell 9,656, q-read-thru 9,648, …
+  - u2_loop_bound's three are its own `grown` bounds (TS-U2.8).
+- **The boxing: no switch of this unit's moves it.**
+  - q-plain allocates 9,647 per 10,000 iterations, and q-vol 15,773, on both pairs 5 and 6.
+  - On pair 5: `VS_OWN=0` (every U3 rewrite off) 9,647; `VS_ZH=0` 9,647; `VS_F1=0` 9,650.
+  - On pair 6: `VS_T1=0`, `VS_TYPES=0` and `VS_RUNG=0` each give 9,647.
+  - Under `VS_RUNG=why`, the shipped pair prints `T1-OFF fn/1 no-acc mts=242,242` for q-plain's frame. Pairs 5 and 6
+    print no line for it at all: no RUNG-OFF, no SCOPE-OPEN, no T1-OFF.
+  - U3 changes only `analyzer.vs` over the base. The rung's frame entry (`wuni-param-env`, `w5-body-rung-frame?`,
+    `w5-guard-install` with THE SLOT FACTS' mask) changed in the base since the shipped pair's source `4be8653ef`
+    (unit 2's `1177260e5`, `816e7ec16`, `c57c56acc`, `0d0df8a48`). So the producer points to the base. That is unproven
+    until a base-only pair's q-plain count; the coordinator has it in hand.
+- **CORRECTION: the size.** At 2:50 PM ET (mailbox) and in the U3 doc amendment of 2:55 PM ET, I named the
+  `"vs.core/rt-re-pattern"` literal in `eo-intrinsic-class` as the root of the regex engine every program carried. The
+  engine is 364 unnamed functions, 1,060,550 B, between `program/rx:study` and `program/rx:stepat`. Pair 6 carries the
+  cut and still carries the run (`rx:` rows 18 / 6,857 B).
+  - The call graph of the q program (`wasm-objdump -d`, walked from the rx functions up to the first named callers)
+    reads: rx ← `prog:vs.core/rt-re-matches` and `prog:clojure.string/split`(/3) ← `vs.cost.infer/lf-of` and
+    `vs.cost.infer/claim-of`.
+  - That is the cost code which boot.vs `lk_compiler_key` roots. The coordinator measured this at 3:05 PM ET and
+    fixed it in the base at `cb8901739ac`.
+  - The step I skipped was tracing the callers. I attributed the run to the literal only because the literal is not
+    in the base.
+  - The cut itself is size-neutral on the same program: code section 3,770,472 → 3,770,356 B; invoke 32,053 →
+    31,921 B; ROW 877 functions / 11,199 B on both. By the coordinator's 2:15 PM ET rule, it is reverted (U3 doc
+    amendment 3:25 PM ET).
+- **u3_rows** stops where the coordinator's landing speed gate stopped, at 3:21 PM ET: "the source map was not attached:
+  out of memory: no memory left in the slab, building a vector". The coordinator traced that at 3:05 PM ET to the
+  same `lk_compiler_key` roots (the tool built over the new core runs out of slab), so it waits on `cb8901739ac`.
+- **Next pair's change list:** the cut's revert and the base `cb8901739ac`. Expected:
+  - the rx run and the cost code leave the q program;
+  - u3_rows runs to its rows;
+  - the four files read as on pair 6;
+  - cell_map stays 54/2 until the boxing's producer is fixed.

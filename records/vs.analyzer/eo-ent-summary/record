@@ -2,14 +2,14 @@ vs-record 1
 name vs.analyzer/eo-ent-summary
 source src/vs/analyzer.vs
 span sha256:208d1735142a7999449a34248ada9abff3a9645b2aef81a38ef80b7767b40487 584
-module fn fn.wasm sha256:c9cf12c831676e787ba44915d12cea992baf215c8066040259bdc15ad3521e7b 2196 kind=1
+module fn fn.wasm sha256:cebe8f98ec90b838e5a18fbd8653af91564d664cff0fb1e24a119ba9baf4b96d 2216 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:arity"
 leaf fn 2 "\x02:rest"
 leaf fn 3 "\x02:effect"
 leaf fn 4 "vs.analyzer/eo-labels-set"
 leaf fn 5 "identity"
-leaf fn 6 "hash-set"
+leaf fn 6 "vs.core/rt-setof-own"
 leaf fn 7 "count"
 leaf fn 8 "r:"
 leaf fn 9 "\x02:r"
@@ -35,4 +35,4 @@ leaf fn 28 "vs.analyzer/eo-result-data"
 inline vs.analyzer/eo-cells-set
 inline vs.analyzer/eo-latent-set
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

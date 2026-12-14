@@ -1,7 +1,7 @@
 vs-record 1
 name vs.jit-wasm/w5-unboxed-hook
 source src/vs/jit_wasm.vs
-span sha256:a1f7cfd239c1ffb4d350fe0fb3e717bd1d25c31e892aa88fee16c34a65b17171 67
+span sha256:770d8d8f19df79f24007826b5d9516cdd308bde7f28d8be65c98a4548f7811bc 79
 module value value.wasm sha256:8ef93e40b9c837c896fcc0c434d49b84d30b61d87ff15226678b6790626e1f8d 463 kind=2
 leaf value 0 "vs.jit-wasm/w5-unboxed-fn"
 leaf value 1 "lookup-value"

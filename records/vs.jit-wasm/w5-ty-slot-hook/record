@@ -1,7 +1,7 @@
 vs-record 1
 name vs.jit-wasm/w5-ty-slot-hook
 source src/vs/jit_wasm.vs
-span sha256:9d63fc3bb35b1ad42aae0fe18119d94a4011018b5a3b4bf1441a26f5b3a2c031 73
+span sha256:6145b5c42ec805bb6576f8f28d952741931b517c804a13218f8b65eced4ced1c 85
 module value value.wasm sha256:b6bfac5b0506968b9423d8c110d620ca9e727b516239083e79f93c7ae3ecff08 475 kind=2
 leaf value 0 "vs.analyzer/ty-long-slot-mask"
 leaf value 1 "make-fn-value"

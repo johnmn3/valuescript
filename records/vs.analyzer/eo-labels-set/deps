@@ -1,9 +1,9 @@
 +
 <
-hash-set
 keyword
 vs.analyzer/eo-has?
 vs.analyzer/eo-label-bit
 vs.analyzer/eo-label-name
 vs.core/rt-set-assoc
+vs.core/rt-setof-own
 vs.macros/defn-core

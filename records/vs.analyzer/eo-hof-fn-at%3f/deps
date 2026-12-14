@@ -1,6 +1,7 @@
 -
 <
 =
+subs
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

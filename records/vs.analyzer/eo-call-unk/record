@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-call-unk
 source src/vs/analyzer.vs
 span sha256:61d273703a1110db2808ba92ad2e7e75e3c73b75da6c4af93da10e5408d39592 1644
-module fn fn.wasm sha256:d51b0f278d3bb3ed96b393bbe3774728dfd6d2bb53ca6b7a91e373606f9fb575 4021 kind=1
+module fn fn.wasm sha256:905ba9383a2a54da0ed24c14bf333dbc1dd5e5f8d9ea2da6b3bed7ad091b2679 4043 kind=1
 leaf fn 0 "vs.analyzer/eo-ns"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -32,24 +32,26 @@ leaf fn 25 "vs.analyzer/eo-apply-all"
 leaf fn 26 "vs.analyzer/eo-kind-find"
 leaf fn 27 "vs.analyzer/eo-entries-of"
 leaf fn 28 "count"
-leaf fn 29 "vs.analyzer/eo-intrinsic-class"
-leaf fn 30 "vs.analyzer/eo-class-call"
-leaf fn 31 "clojure.string/"
-leaf fn 32 "vs.core/"
-leaf fn 33 "vs.analyzer/f1-qverdict"
-leaf fn 34 "unknown"
-leaf fn 35 "pure"
-leaf fn 36 "vs.analyzer/eo-site"
-leaf fn 37 "vs.analyzer/eo-sites"
-leaf fn 38 "nth"
-leaf fn 39 "vs.analyzer/eo-root-make!"
-leaf fn 40 "vs.analyzer/eo-hold!"
-leaf fn 41 ""
-leaf fn 42 "vs.core/rt-vec-lit"
+leaf fn 29 " "
+leaf fn 30 "vs.analyzer/eo-intrinsic-class-sp"
+leaf fn 31 "vs.analyzer/eo-class-call"
+leaf fn 32 "clojure.string/"
+leaf fn 33 "vs.core/"
+leaf fn 34 "vs.analyzer/f1-qverdict"
+leaf fn 35 "unknown"
+leaf fn 36 "pure"
+leaf fn 37 "vs.analyzer/eo-site"
+leaf fn 38 "vs.analyzer/eo-sites"
+leaf fn 39 "nth"
+leaf fn 40 "vs.analyzer/eo-root-make!"
+leaf fn 41 "vs.analyzer/eo-hold!"
+leaf fn 42 ""
+leaf fn 43 "vs.core/rt-vec-lit"
 inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-intrinsic-class
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-site-root!
 inline vs.analyzer/eo-var-verdict
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

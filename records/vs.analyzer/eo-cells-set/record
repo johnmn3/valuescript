@@ -1,9 +1,9 @@
 vs-record 1
 name vs.analyzer/eo-cells-set
 source src/vs/analyzer.vs
-span sha256:a613bf328644f94f59130065b05cac06a296a1c8cff42c5f6aa0d532bd60949a 258
-module fn fn.wasm sha256:4e595980da9458e888abb59950ff29cad7e3527d59e60f9982df3d1a965c7a57 835 kind=1
-leaf fn 0 "hash-set"
+span sha256:04f91ef321a229ff1e1abaece09f2b016d22152b1182fd6b7d2601960c1e24eb 251
+module fn fn.wasm sha256:2eead72fd5c0ad041c6d807eac22fdef04776fdea58c52b51da7ebba98323cd8 851 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "count"
 leaf fn 2 "nth"
 leaf fn 3 "r:"
@@ -13,4 +13,4 @@ leaf fn 6 "vs.analyzer/eo-target-data"
 leaf fn 7 "vector"
 leaf fn 8 "vs.core/rt-set-assoc"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

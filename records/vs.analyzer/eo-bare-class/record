@@ -2,15 +2,17 @@ vs-record 1
 name vs.analyzer/eo-bare-class
 source src/vs/analyzer.vs
 span sha256:b3641e49c5ba7a13ff4e4cfda3762e54c73ebf9e9d71b11c38891123655dafa4 66
-module fn fn.wasm sha256:14b49bc88afa4810cfe58473c3d1dba7125459b7701451553a4580f471287232 868 kind=1
+module fn fn.wasm sha256:e3a2f87f0906bc20e833d5f82e7c48cc80da749a4391e47475148e93dd58a28a 900 kind=1
 leaf fn 0 "vs.analyzer/eo-ns"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.analyzer/eo-intrinsic-class"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer-scope/nsc-name"
-leaf fn 6 "/"
-leaf fn 7 "str"
+leaf fn 3 " "
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/eo-intrinsic-class-sp"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer-scope/nsc-name"
+leaf fn 8 "/"
 inline vs.analyzer/eo-bare-name
+inline vs.analyzer/eo-intrinsic-class
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

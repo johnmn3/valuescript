@@ -1,11 +1,11 @@
 vs-record 1
 name vs.analyzer/eo-latent-set
 source src/vs/analyzer.vs
-span sha256:764cfde11053fbe5dc742cf66c9ed039621c6970e641870b5faeccb87b67af7c 138
-module fn fn.wasm sha256:ed39eb747571077fdfa5e8bbb15854b60928f15f06fda0e99913ba4309f836fa 827 kind=1
-leaf fn 0 "hash-set"
+span sha256:310aaa5fdd6fd845de2102849b6bb418b455d4bcf61b403d7b9ddd235d915307 131
+module fn fn.wasm sha256:f683905c8fc8bd3f9e53c68f837180178bfaa266bc90e7169013e42ff7f7b57c 843 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-set-assoc"
 inline vs.analyzer/eo-lat?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
