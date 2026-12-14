@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/pl-source-head
+source src/vs/analyzer.vs
+span sha256:266d88d0bceebffa78915fb0bb666a7ae818510724812e28cd0ab6ee93c37b26 121
+module fn fn.wasm sha256:a8a292889011640ac242a25d40bf49065c2c7ae09f7e0b7827f9a4b1e7e1c626 2193 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 4 "vs.analyzer-scope/nsc-name"
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/ty-summary"
+leaf fn 8 "vs.analyzer/ty-read"
+leaf fn 9 "vector?"
+leaf fn 10 "nth"
+leaf fn 11 ":all"
+inline vs.analyzer/pl-type-head
+inline vs.analyzer/pl-var-name
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

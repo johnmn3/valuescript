@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/pl-stage-rows
+source src/vs/analyzer.vs
+span sha256:abc115ca7f88f9335dded9642314baa5ae56cf166f23c637b573678a5b305363 300
+module fn fn.wasm sha256:c0d1d94ab9d460ceccf2cf15f82bbeefe58a869dc0929f56f9aae47db9405089 1543 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "take"
+leaf fn 3 "values-equal"
+leaf fn 4 "take-nth"
+leaf fn 5 "map-indexed"
+leaf fn 6 "keep-indexed"
+leaf fn 7 "vs.analyzer/pl-call-row"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
+inline vs.analyzer/pl-kind-name
+inline vs.analyzer/pl-row-asked?
+inline vs.analyzer/pl-stage-arity
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,37 @@
+vs-record 1
+name vs.macros/-f1-tag-tail
+source src/vs/macros.vs
+span sha256:910e37142ecf9d0a6e9223013657d3b9b3124f88da3155dc0b432675a1b88669 1660
+module fn fn.wasm sha256:48863f5c5bb5f9173ae2e8bbfc41a2883d5df45b5b7b547501332afed1f45892 7198 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "reduced"
+leaf fn 3 "vs.macros/-f1-head-named?"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.macros/-f1-reduced-in?"
+leaf fn 7 "vs.macros/-f1-plain-val?"
+leaf fn 8 "if"
+leaf fn 9 "if-not"
+leaf fn 10 "vs.macros/-f1-tag-tail"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.kernel-collections/reader_accum_new"
+leaf fn 13 "vs.kernel-collections/reader_accum_push"
+leaf fn 14 "vs.form-runtime/isVector"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "when"
+leaf fn 17 "when-not"
+leaf fn 18 "greater-than"
+leaf fn 19 "vs.macros/-f1-tag-seq"
+leaf fn 20 "do"
+leaf fn 21 "let"
+leaf fn 22 "vs.macros/-f1-bound+"
+leaf fn 23 "cond"
+leaf fn 24 "vs.macros/-strict-eq"
+leaf fn 25 "vs.macros/-f1-tag-cond"
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

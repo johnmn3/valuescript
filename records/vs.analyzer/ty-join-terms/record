@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-join-terms
+source src/vs/analyzer.vs
+span sha256:9611bf513bcb85fceef13aaf24ab01a8ef9081757fe10ef24f8045569e48c2f2 200
+module fn fn.wasm sha256:f4d5719b85efdae76505ee46654d3f1c63e7f589bad35238535b49a0fc36a7c1 907 kind=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 ":none"
+leaf fn 3 "vs.analyzer/ty-ground?"
+leaf fn 4 "make-fn-value"
+leaf fn 5 "every?"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/ty-join-t"
+leaf fn 8 "vs.analyzer/ty-mk-or"
+inline vs.analyzer/ty-join-all
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

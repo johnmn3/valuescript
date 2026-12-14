@@ -1,0 +1,16 @@
+vs-record 1
+name vs.macros/-f1-mentions-sym?
+source src/vs/macros.vs
+span sha256:ea4626ef956542daf3252dd2273c4f8715d44903c72a39f79b3e702ed5654431 263
+module fn fn.wasm sha256:84783b2d67deadde42d2c5f456e701d91354183a3350656acfab9fc80ff37d62 1972 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "vs.reader-host/isSet"
+leaf fn 4 "vs.form-runtime/formCount"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.macros/-f1-mentions-sym?"
+inline vs.macros/-coll-form?
+inline vs.macros/-f1-sym-is?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

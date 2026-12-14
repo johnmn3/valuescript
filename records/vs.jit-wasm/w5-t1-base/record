@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-base
+source src/vs/jit_wasm.vs
+span sha256:b9efe159bea3b9eecbbb84c3a602337d7cdf7e56ac096d255b50939ce2ef2512 76
+module fn fn.wasm sha256:efde3e148a888afe1fc0d5b86e18476d7807c16b4cba38bcdd0d3118ff78e65e 604 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.jit-wasm/w5-env-get"
+inline vs.jit-wasm/w5-t1-off
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

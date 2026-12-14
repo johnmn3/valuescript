@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-shape-catches
+source src/vs/analyzer.vs
+span sha256:8563aac365399be05aebf11b2c49a968d0e30b5f24ab14d599a706b38591c5ab 286
+module fn fn.wasm sha256:d0b5cd0cea664b94dfcee9d9487fd44c13591b785b219f230cf397a5cc76eeff 1059 kind=1
+leaf fn 0 ""
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/js-number?"
+leaf fn 5 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 6 " "
+leaf fn 7 "body"
+leaf fn 8 "vs.analyzer/ty-anode-shape"
+leaf fn 9 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/pl-k
+source src/vs/analyzer.vs
+span sha256:fc60bff0c1e7724f6fb5875f4a7276c46b94ec1fbbe815a804b6aff6ad361886 48
+module fn fn.wasm sha256:1f9fc2102e8c1ab551ec8afbceecac44ed96286e585f29b6465f64575536860c 371 kind=1
+leaf fn 0 "vs.reader-host/keyword"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

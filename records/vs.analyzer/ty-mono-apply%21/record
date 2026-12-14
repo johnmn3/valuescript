@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-mono-apply!
+source src/vs/analyzer.vs
+span sha256:e7838ccfad35486083f72e64aa4836c21c88316bcaddc31b06a7addf6a1de7fc 140
+module fn fn.wasm sha256:57db3aa09c0b518f686f909a7b8b66a3184454661b664810650901a87faa7ccf 369 kind=1
+leaf fn 0 "self"
+leaf fn 1 "vs.analyzer/ty-apply-fn!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-table-push!
 source src/vs/analyzer.vs
-span sha256:5d3e6f7a851f76f967378d1ad38211c5e9f447018aa199357d425d697234148f 235
-module fn fn.wasm sha256:dc7f838f556490a49bd2091fb9c718d9580517e247946881a870e6123af1723f 859 kind=1
+span sha256:0cdc062dbe8eae0cd6ff342ff121c128891926853cac7224f530e098946584c3 237
+module fn fn.wasm sha256:207a4276a4eac5c70ba0d64a7ea5823a607d89a14f483b257d74f30d80284e85 1219 kind=1
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,8 +10,10 @@ leaf fn 3 "conj"
 leaf fn 4 "vs.core/rt-supersede"
 leaf fn 5 "identity"
 leaf fn 6 "nth"
-leaf fn 7 "assoc"
-leaf fn 8 "reset!"
+leaf fn 7 "count"
+leaf fn 8 "values-equal"
+leaf fn 9 "reset!"
 inline vs.analyzer/eo-bucket
+inline vs.analyzer/eo-vset
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

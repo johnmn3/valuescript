@@ -1,0 +1,13 @@
+vs-record 1
+name vs.toolchain.sha256/hex-pairs
+source src/vs/toolchain/sha256.vs
+span sha256:aadb6e8449c4cfc0f7b624ab18bfe619758bd979bf9ce7526e7cf28c561568d4 466
+module value value.wasm sha256:401c47583aff5945d636b49d10cb5eb6d49e830c023dc2dea67f0889c7aa5760 728 kind=2
+leaf value 0 "make-array"
+leaf value 1 "vs.toolchain.sha256/hex-digits"
+leaf value 2 "lookup-value"
+leaf value 3 "subs"
+leaf value 4 "str"
+leaf value 5 "aset"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

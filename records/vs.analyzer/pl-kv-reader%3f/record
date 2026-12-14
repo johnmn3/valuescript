@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/pl-kv-reader?
+source src/vs/analyzer.vs
+span sha256:9382225fae51a5c50aac3c9f38164995bb444c7af9308ece9650e0af842e26f9 387
+module fn fn.wasm sha256:0c1362e0792c0be2d588ed732c7b5d9f6ac37741c2db0885e01edfffc26015fb 1167 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "key"
+leaf fn 2 "vs.analyzer/f1-core-head?"
+leaf fn 3 "val"
+leaf fn 4 "first"
+leaf fn 5 "second"
+leaf fn 6 "vs.analyzer/f1-fn-lit-form?"
+leaf fn 7 "vs.analyzer/param-use"
+leaf fn 8 "\x02:borrowed-read"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

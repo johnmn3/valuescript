@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/pl-let-last
+source src/vs/analyzer.vs
+span sha256:46a3e3668e5977b71281fa198b607ab933e10c003a64be11fe43ed54f1561b1b 577
+module fn fn.wasm sha256:00b2a70e75a11b05c05f49e99b8f095681e66b6b2d35c77bed50b321f93ce932 2475 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "let"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/mx-macro-for-head"
+leaf fn 5 "mod"
+leaf fn 6 "&"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-vector"
+inline vs.analyzer/pl-sym-named?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

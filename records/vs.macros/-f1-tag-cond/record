@@ -1,0 +1,21 @@
+vs-record 1
+name vs.macros/-f1-tag-cond
+source src/vs/macros.vs
+span sha256:c39e9951d0eb45e8dac8fe8d355dc366252fffbd75105c7557fb858214789b71 484
+module fn fn.wasm sha256:071c2ccd31069d0c160fdbf158884dfcfc3c43daf692518c792ba3222f5ba9e8 2015 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-f1-reduced-in?"
+leaf fn 3 "vs.macros/-f1-tag-tail"
+leaf fn 4 "vs.macros/-f1-tag-cond"
+leaf fn 5 "if"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/makeList"
+inline vs.macros/-list4
+inline vs.macros/-sym
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

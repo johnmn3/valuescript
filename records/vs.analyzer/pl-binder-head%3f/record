@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/pl-binder-head?
+source src/vs/analyzer.vs
+span sha256:1e585677de5cab96b4b698b06e6b8080c62fba8e94f464333d6bbe9cb6084563 368
+module fn fn.wasm sha256:969dfeb73a3c4bfac61becb200171201534166acdcaea18c6799ac91aec69eb5 2447 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "values-equal"
+leaf fn 2 "fn*"
+leaf fn 3 "let"
+leaf fn 4 "let*"
+leaf fn 5 "loop"
+leaf fn 6 "loop*"
+leaf fn 7 "letfn"
+leaf fn 8 "binding"
+leaf fn 9 "for"
+leaf fn 10 "doseq"
+leaf fn 11 "dotimes"
+leaf fn 12 "if-let"
+leaf fn 13 "when-let"
+leaf fn 14 "if-some"
+leaf fn 15 "when-some"
+leaf fn 16 "when-first"
+leaf fn 17 "with-open"
+leaf fn 18 "delay"
+leaf fn 19 "lazy-seq"
+leaf fn 20 "future"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

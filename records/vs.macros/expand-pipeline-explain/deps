@@ -1,0 +1,8 @@
+vs.macros/-kw
+vs.macros/-list2
+vs.macros/-make-map
+vs.macros/-sym
+vs.macros/-vec1
+vs.macros/-vec4
+vs.macros/defn-core
+vs.reader-host/keyword

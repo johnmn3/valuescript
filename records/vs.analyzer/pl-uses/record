@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/pl-uses
+source src/vs/analyzer.vs
+span sha256:8c5764a100c16aaa376ca3323f6321afccceb05886300311e0baf4a6d2cdab1c 605
+module fn fn.wasm sha256:0dfbf8ef940168b2cf88d450802a69fb99bc851e476fd513161ab9093a46324b 2724 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 ""
+leaf fn 5 "quote"
+leaf fn 6 "vs.analyzer/pl-uses"
+leaf fn 7 "identity"
+leaf fn 8 "vs.analyzer/pl-binder-head?"
+leaf fn 9 "greater-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

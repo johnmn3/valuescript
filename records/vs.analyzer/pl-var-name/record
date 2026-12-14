@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/pl-var-name
+source src/vs/analyzer.vs
+span sha256:619871b12b44082e1abc59de11a6c57ffba80ca12e24367b77062c0e76f209a2 306
+module fn fn.wasm sha256:007e71ad02d8c9b907ff3512e8044c14cec19141f632978026c83ec91cb8c086 1339 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 4 "vs.analyzer-scope/nsc-name"
+leaf fn 5 "/"
+leaf fn 6 "str"
+inline vs.analyzer/f1-local?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

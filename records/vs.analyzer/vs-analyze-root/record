@@ -1,0 +1,41 @@
+vs-record 1
+name vs.analyzer/vs-analyze-root
+source src/vs/analyzer.vs
+span sha256:008147151a2df1878c76db4710ff713a63a7da70754bfb71824243b134275dfc 1666
+module fn fn.wasm sha256:72e81970160a643352b0b1214d65d3143f7319bb15e154e2768dff9d3fe7c6e0 7326 kind=1
+leaf fn 0 "vs.analyzer/lit-meta-wrap"
+leaf fn 1 "vs.analyzer/vs-analyze-literal"
+leaf fn 2 "vs.analyzer/vs-analyze"
+leaf fn 3 "vs.analyzer/rd-hook?"
+leaf fn 4 "defer"
+leaf fn 5 "vs.analyzer/pass-fire!"
+leaf fn 6 "vs.analyzer/rd-analyze"
+leaf fn 7 "vs.analyzer/auto-walk-eligible?"
+leaf fn 8 "vs.analyzer/auto-walk-analyze"
+leaf fn 9 "vs.analyzer/rt-loc-link"
+leaf fn 10 "vs.analyzer/opt-struct-path"
+leaf fn 11 "structPath"
+leaf fn 12 "vs.analyzer/set-property"
+leaf fn 13 "vs.analyzer/opt-def-name"
+leaf fn 14 "defName"
+leaf fn 15 "vs.analyzer/vs-analyze-symbol"
+leaf fn 16 "vs-analyze: unsupported form "
+leaf fn 17 "js-nth"
+leaf fn 18 "?"
+leaf fn 19 " (the analyzer has no rule for this form yet)"
+leaf fn 20 "str"
+leaf fn 21 "vs.analyzer/host-throw-error"
+leaf fn 22 "vs.analyzer/vs-analyze-list"
+leaf fn 23 "vs.analyzer/__vs-extractLoc"
+leaf fn 24 "vs.analyzer/vs-analyze-vector"
+leaf fn 25 "vs.analyzer/literal-dup-node"
+leaf fn 26 "vs.analyzer/lu-literal-form"
+leaf fn 27 "vs.analyzer/vs-analyze-map0"
+leaf fn 28 "vs.analyzer/form-set?"
+leaf fn 29 "vs.analyzer/vs-analyze-set0"
+inline vs.analyzer/vs-analyze-map
+inline vs.analyzer/vs-analyze-set
+inline vs.analyzer/vs-unported-throw
+inline vs.analyzer/vs-with-loc
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

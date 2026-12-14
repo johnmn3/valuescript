@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/pl-nored?
+source src/vs/analyzer.vs
+span sha256:6c89bd721a7a65654589e092acd55e1b5166e44afd0cdcac93a46f43f870be75 279
+module fn fn.wasm sha256:23d9169ac8f24303d187a318e6e774bf0daf5917c03a60c1643c57c7959e310b 1453 kind=1
+leaf fn 0 "clojure.core"
+leaf fn 1 "values-equal"
+leaf fn 2 "+"
+leaf fn 3 "*"
+leaf fn 4 "-"
+leaf fn 5 "max"
+leaf fn 6 "min"
+leaf fn 7 "bit-and"
+leaf fn 8 "bit-or"
+leaf fn 9 "bit-xor"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

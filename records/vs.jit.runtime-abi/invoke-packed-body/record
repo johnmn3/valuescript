@@ -2,10 +2,12 @@ vs-record 1
 name vs.jit.runtime-abi/invoke-packed-body
 source src/vs/jit/runtime_abi.vs
 span sha256:0a90078625b5f46c68aa7cb8d5ef6b23700274d6fdb6f7ef52f5da7cc61fa3ad 2207
-module fn fn.wasm sha256:7819e863ef50910f5a08bb2b7b2bd28a8ee4975fadf7335bd977c2e9cfe3e97a 1333 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 2 "vs.core/rt-vec-lit"
-leaf fn 3 "\x02:ok"
+module fn fn.wasm sha256:f1f7a2763247b96d3e8bd72185cc5f607893f055773a06b01e0a0f01007fddda 1430 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "\x02:ok"
+inline vs.jit.wasm-builder/wasm-buffer-byte
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

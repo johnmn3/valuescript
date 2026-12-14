@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/pl-subst-arg
+source src/vs/analyzer.vs
+span sha256:b3639b7113dcde5d9a70809c014b1354fc951f70c62735a9cf01854133006025 287
+module fn fn.wasm sha256:d2f102d44100a0fa84f9b5aefefaec495b288b2481116b5ef6b8903cbcaefeeb 1232 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/make-list"
+inline vs.analyzer/pl-sym-named?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

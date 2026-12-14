@@ -1,0 +1,10 @@
+vs-record 1
+name vs.macros/xf-chain-gate!
+source src/vs/macros.vs
+span sha256:2114c0748521b9695cd7cef6d00cdf4ece7981cd9bcba9e9f105032dda0ba11d 49
+module fn fn.wasm sha256:288bb6f889fbbc524edcaf01ee8666f8cc5f5fdf6224d580514a3d74c520e143 389 kind=1
+leaf fn 0 "vs.macros/-xf-chain-ok"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/auto-walk-skip-head?
 source src/vs/analyzer.vs
-span sha256:35dae01712a18f86344b560d23d18cd10c3e5519aa07b612e79f4a6319f70335 1504
-module fn fn.wasm sha256:b712e9db27f9d2d2ae63a8619f434d2e384a7519b1a7321f2c0b3d8556a9038f 2883 kind=1
+span sha256:a0ae68345285c2da565bc11502bf3e80b4231653f7151ebe89bb515f920994f7 1755
+module fn fn.wasm sha256:358f82dcd3dcf56f986da2d9c01d7ed0f89ad0dffd54a8ed420261f4ec742efc 3003 kind=1
 leaf fn 0 "ns"
 leaf fn 1 "values-equal"
 leaf fn 2 "in-ns"
@@ -17,16 +17,17 @@ leaf fn 10 "quote"
 leaf fn 11 "syntax-quote"
 leaf fn 12 "no-fuse"
 leaf fn 13 "auto-explain"
-leaf fn 14 "x>>"
-leaf fn 15 "x>"
-leaf fn 16 "=>>"
-leaf fn 17 "=>"
-leaf fn 18 "->"
-leaf fn 19 "some->"
-leaf fn 20 "some->>"
-leaf fn 21 "cond->"
-leaf fn 22 "cond->>"
-leaf fn 23 "as->"
-leaf fn 24 "doto"
+leaf fn 14 "pipeline-explain"
+leaf fn 15 "x>>"
+leaf fn 16 "x>"
+leaf fn 17 "=>>"
+leaf fn 18 "=>"
+leaf fn 19 "->"
+leaf fn 20 "some->"
+leaf fn 21 "some->>"
+leaf fn 22 "cond->"
+leaf fn 23 "cond->>"
+leaf fn 24 "as->"
+leaf fn 25 "doto"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

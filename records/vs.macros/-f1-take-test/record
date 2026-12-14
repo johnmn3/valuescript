@@ -1,0 +1,27 @@
+vs-record 1
+name vs.macros/-f1-take-test
+source src/vs/macros.vs
+span sha256:bd28184ef92349289b5dd5d066aee97eb9c61fb9f9d075f1d9c75dd5061dc70b 508
+module fn fn.wasm sha256:b676f00cc50b5a894193f89ffd8f73973059947e08b66b13d0feda800746e0fe 3396 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "take"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "number?"
+leaf fn 5 "if"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "clojure.core"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/isList"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "<"
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

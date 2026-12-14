@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit.runtime-abi/invoke-export-section-own
+source src/vs/jit/runtime_abi.vs
+span sha256:ebfeef99df8625bc0662b84d808d9da7f7c09eaff879339e7f84c9241e5353e6 1025
+module fn fn.wasm sha256:3cb8b681e972e2b539288be602e023acb7fea4515d707e1f685cd87532920a9c 1070 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 4 "\x02:ok"
+leaf fn 5 "vs.jit.wasm-builder/export-func-at"
+inline vs.jit.wasm-builder/wasm-buffer-byte
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

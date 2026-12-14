@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/-f1-kv-sub
+source src/vs/macros.vs
+span sha256:0aea40a7cc1511394525a13b14be5f7bed66d0b7c99c7666c8d442b8f249837a 608
+module fn fn.wasm sha256:60946b69934dab377729916458eea7cf760c38c1f7aa12c62aad1cd0a7505a8a 3095 kind=1
+leaf fn 0 "vs.macros/-f1-mentions-sym?"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vs.macros/-f1-kv-read"
+leaf fn 3 "k"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "v"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.macros/-f1-kv-sub"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/isVector"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "vs.form-runtime/makeVector"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-make-list
+inline vs.macros/-make-vector
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

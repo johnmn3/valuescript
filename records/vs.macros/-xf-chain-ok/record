@@ -1,0 +1,8 @@
+vs-record 1
+name vs.macros/-xf-chain-ok
+source src/vs/macros.vs
+span sha256:b90dc60a67c6321798b5cbc573eabbe497ced7c24f8a683fede1e14b0af327f4 29
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

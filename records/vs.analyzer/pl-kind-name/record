@@ -1,0 +1,7 @@
+vs-record 1
+name vs.analyzer/pl-kind-name
+source src/vs/analyzer.vs
+span sha256:2cb5507d6de3a267b3f7fbfb38c8561da45f811b1ba339e8ee195fbb2dd399ea 72
+module fn fn.wasm sha256:ccbcd602cc25252fb8ff7c0c516748cadceb931c4ee21a17e4c99a335c192d1d 523 kind=1
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

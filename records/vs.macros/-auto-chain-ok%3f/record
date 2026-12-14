@@ -1,0 +1,10 @@
+vs-record 1
+name vs.macros/-auto-chain-ok?
+source src/vs/macros.vs
+span sha256:c9823fd030c18febd8a15e20195a4dcfe318d12a1ca721efbae5b2e1ef0b6e4e 109
+module fn fn.wasm sha256:4b352a691854beab55b4d69798459ce07ba574dc57c883dec9c51b89f402ff14 677 kind=1
+leaf fn 0 "vs.macros/-xf-chain-ok"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

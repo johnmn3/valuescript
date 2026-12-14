@@ -1,0 +1,8 @@
+vs-record 1
+name vs.macros/f1-beta?
+source src/vs/macros.vs
+span sha256:77f05423675f5b76ee269ddb00f62dc569a50d46f803d8b1671cd42f0d63ff68 57
+module fn fn.wasm sha256:e610aeb61f4a3e05aef39d59c9ee0703eab411083b61b8b01c338c7169f72f0a 503 kind=1
+leaf fn 0 "vs.macros/-f1-beta"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

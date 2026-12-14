@@ -1,0 +1,11 @@
+nil?
+vs.macros/-acc0
+vs.macros/-f1-beta
+vs.macros/-f1-bound+
+vs.macros/-f1-pairs
+vs.macros/-f1-tag-seq
+vs.macros/-list3
+vs.macros/-make-vector
+vs.macros/-sym
+vs.macros/-vec2
+vs.macros/defn-core

@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-dbl-key
+source src/vs/jit_wasm.vs
+span sha256:890f3268d8e3fb8a3df66418ecd9517fc45c398536e2c5619d4082dca07d3045 29
+module fn fn.wasm sha256:c843af75176518bca8ffdf7c89ae3c2d815b6e30ab2750e1d5901864a8f8e0aa 316 kind=1
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

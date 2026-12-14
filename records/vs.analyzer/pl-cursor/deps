@@ -1,0 +1,7 @@
+nil?
+not
+vs.analyzer/pl-gen-parts
+vs.analyzer/pl-has-kind?
+vs.analyzer/pl-on?
+vs.analyzer/pl-range-parts
+vs.macros/defn-core

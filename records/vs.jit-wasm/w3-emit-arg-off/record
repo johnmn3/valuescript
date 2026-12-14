@@ -2,28 +2,30 @@ vs-record 1
 name vs.jit-wasm/w3-emit-arg-off
 source src/vs/jit_wasm.vs
 span sha256:25295e8f54f4baef794cf65a86166417b0a6225c6c5024c180722f2403e8ca2b 1690
-module fn fn.wasm sha256:32770cf8e844a742ab7099bc63403b85da6e7c631fef0dfceba33275cffc4fdc 2799 kind=1
+module fn fn.wasm sha256:9a7535a990162c6fc5e80f903bcc72935c1576173f505069c64e9d940c6d247a 3468 kind=1
 leaf fn 0 "vs.jit-wasm/coll-base"
 leaf fn 1 "vs.jit-wasm/w5-emit-typed"
 leaf fn 2 "vs.jit-wasm/w6-mt-host"
 leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 5 "vs.jit-wasm/emit-gap"
-leaf fn 6 "vs.jit-wasm/emit-ir-node"
-leaf fn 7 "kind"
-leaf fn 8 "vs.jit-wasm/ir-get"
-leaf fn 9 "vs.jit-wasm/-u5-core-name"
-leaf fn 10 "args"
-leaf fn 11 "vs.jit-wasm/ir-count"
-leaf fn 12 "vs.jit-wasm/w3-coreop-funcidx"
-leaf fn 13 "greater-or-equal"
-leaf fn 14 "vs.jit-wasm/w3-emit-coreop"
-leaf fn 15 "vs.jit-wasm/w5-env-empty"
-leaf fn 16 "vs.jit-wasm/w13-expr-mt"
-leaf fn 17 "\x02:ok"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "vs.jit-wasm/emit-gap"
+leaf fn 7 "vs.jit-wasm/emit-ir-node"
+leaf fn 8 "kind"
+leaf fn 9 "vs.jit-wasm/ir-get"
+leaf fn 10 "vs.jit-wasm/-u5-core-name"
+leaf fn 11 "args"
+leaf fn 12 "vs.jit-wasm/ir-count"
+leaf fn 13 "vs.jit-wasm/w3-coreop-funcidx"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "vs.jit-wasm/w3-emit-coreop"
+leaf fn 16 "vs.jit-wasm/w5-env-empty"
+leaf fn 17 "vs.jit-wasm/w13-expr-mt"
+leaf fn 18 "\x02:ok"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w2-str-lit?
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

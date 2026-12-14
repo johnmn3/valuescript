@@ -1,0 +1,11 @@
++
+<
+nil?
+reader-keyword?
+vs.form-runtime/formCount
+vs.macros/-f1-reduced-in?
+vs.macros/-f1-tag-tail
+vs.macros/-fnth
+vs.macros/-list4
+vs.macros/-sym
+vs.macros/defn-core

@@ -3,6 +3,7 @@
 deref
 form-count
 form-nth
+nil?
 not
 number?
 reader-symbol-name
@@ -36,6 +37,10 @@ vs.analyzer/par-slices
 vs.analyzer/par-t
 vs.analyzer/par-trace!
 vs.analyzer/par-v
+vs.analyzer/pl-on?
+vs.analyzer/pl-par-counted
+vs.analyzer/pl-par-pre
+vs.analyzer/pl-range-parts
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.macros/defn-core

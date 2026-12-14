@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/pl-long-lit?
+source src/vs/analyzer.vs
+span sha256:b631a669ab8a7adb97c7c888b1c2ba7c17373bcf729370a8709d424aa17181fa 83
+module fn fn.wasm sha256:430f8def37959b266161d5a0c11e1977ae27497b22b500aa01ccfa6968e4a0b3 516 kind=1
+leaf fn 0 "vs.analyzer/__vs-isNumberForm"
+leaf fn 1 "vs.core/rt-nkind"
+leaf fn 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

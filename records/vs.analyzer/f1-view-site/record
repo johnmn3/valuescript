@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-view-site
 source src/vs/analyzer.vs
-span sha256:5a5c4186eb2329cccd146801ddab309390519ab1516bbd00c3799b95974f4c3e 1685
-module fn fn.wasm sha256:242c51330df39e20f4755b285ecdaa9f9e35850e5a40a51f7340545252bbc632 5133 kind=1
+span sha256:4a87b53ddb0795ab625f1e6e2093c2d6285f20e5bbd41a46f3b0a3298e09910d 2718
+module fn fn.wasm sha256:c1004eb84a89df6321a18d0e00739bcea80432d0c33b70962ea20921682645ff 9433 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "sequence"
@@ -18,26 +18,47 @@ leaf fn 11 "vs.analyzer/f1-core-head?"
 leaf fn 12 "head"
 leaf fn 13 "vs.analyzer/f1-why-off!"
 leaf fn 14 "vs.analyzer/f1-why-step-off!"
-leaf fn 15 "fn"
-leaf fn 16 "fn*"
-leaf fn 17 "vs.analyzer/f1-purity"
-leaf fn 18 "pure"
-leaf fn 19 "vs.analyzer/f1-arg-purity"
-leaf fn 20 "identity"
-leaf fn 21 "reduce"
-leaf fn 22 "vs.analyzer/f1-nored-f"
-leaf fn 23 "vs.analyzer/accumulator-6"
-leaf fn 24 "vs.analyzer/f1-walk-q"
-leaf fn 25 "lookup-value"
-leaf fn 26 "deref"
-leaf fn 27 "F1-OFF"
-leaf fn 28 "?"
-leaf fn 29 "purity"
-leaf fn 30 "println"
+leaf fn 15 "vs.analyzer/pl-explaining"
+leaf fn 16 "lookup-value"
+leaf fn 17 "deref"
+leaf fn 18 "vs.analyzer/pl-rows"
+leaf fn 19 "vs.analyzer/pl-off"
+leaf fn 20 "unknown-step"
+leaf fn 21 "reset!"
+leaf fn 22 "vs.analyzer/pl-mode"
+leaf fn 23 "VS_PIPE"
+leaf fn 24 "System/getenv"
+leaf fn 25 "0"
+leaf fn 26 "vs.analyzer/pl-legal"
+leaf fn 27 "nth"
+leaf fn 28 "fn"
+leaf fn 29 "fn*"
+leaf fn 30 "vs.analyzer/f1-purity"
+leaf fn 31 "pure"
+leaf fn 32 "vs.analyzer/f1-arg-purity"
+leaf fn 33 "identity"
+leaf fn 34 "take"
+leaf fn 35 "vs.analyzer/__vs-isNumberForm"
+leaf fn 36 "less-than"
+leaf fn 37 "take-count"
+leaf fn 38 "reduce"
+leaf fn 39 "vs.analyzer/f1-nored-f"
+leaf fn 40 "vs.analyzer/accumulator-6"
+leaf fn 41 "vs.analyzer/f1-walk-q"
+leaf fn 42 "F1-OFF"
+leaf fn 43 "?"
+leaf fn 44 "purity"
+leaf fn 45 "println"
+leaf fn 46 "impure-stage"
+leaf fn 47 "vs.analyzer/accumulator-3"
 inline vs.analyzer/f1-acc-into
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/f1-why-off!
 inline vs.analyzer/f1-why-xs-off!
+inline vs.analyzer/pl-off!
+inline vs.analyzer/pl-off-row!
+inline vs.analyzer/pl-on?
+inline vs.analyzer/pl-take-open
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

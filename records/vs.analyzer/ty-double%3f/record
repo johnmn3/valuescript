@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/ty-double?
+source src/vs/analyzer.vs
+span sha256:e633f6c3c9e8cc0e7e45e69af9aabe2ac2af4b49285050187bcae0efa35e6961 34
+module fn fn.wasm sha256:9bd5e0acb19fa27c4edffe4a8961366217c66335c40b4fc7c75093ff2eb69d56 348 kind=1
+leaf fn 0 "values-equal"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

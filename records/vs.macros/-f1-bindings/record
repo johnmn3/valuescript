@@ -1,11 +1,11 @@
 vs-record 1
 name vs.macros/-f1-bindings
 source src/vs/macros.vs
-span sha256:8f1cf6a1c09eadce61594bb186262b1837c74ca2e3c60025587060c6137971df 776
-module fn fn.wasm sha256:92c8d29aedad01dd3f7f2388f0dae13c43a3cbd0e97fb285a2d821c62f8a550a 2719 kind=1
-module clo-109b347aa4477c33 clo-109b347aa4477c33.wasm sha256:6ebbc3e6959b753bbdb0391934749e409d2aab91808be2ef4e0dc0a753c1b0f2 490 kind=1 cid=clo-109b347aa4477c33 capc=2 argc=1
+span sha256:9de6d25881790f44a193257195d370030744caf56eec120b2a95b278615c9cef 746
+module fn fn.wasm sha256:0a7e8ae931ecb79f2b5bdf805961efefc79bb327980018f0f638b09421819a21 3107 kind=1
+module clo-417718fe1ddbf288 clo-417718fe1ddbf288.wasm sha256:6ebbc3e6959b753bbdb0391934749e409d2aab91808be2ef4e0dc0a753c1b0f2 490 kind=1 cid=clo-417718fe1ddbf288 capc=2 argc=1
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "clo-109b347aa4477c33"
+leaf fn 1 "clo-417718fe1ddbf288"
 leaf fn 2 "transduce"
 leaf fn 3 "vs.macros/-strict-eq"
 leaf fn 4 "vs.kernel-collections/reader_accum_new"
@@ -14,10 +14,12 @@ leaf fn 6 "vs.form-runtime/isVector"
 leaf fn 7 "vs.kernel-collections/reader_accum_push"
 leaf fn 8 "number?"
 leaf fn 9 "vs.macros/-acc-push"
-leaf fn 10 "vs.form-runtime/isList"
-leaf fn 11 "vs.form-runtime/makeVector"
-leaf clo-109b347aa4477c33 0 "number?"
-leaf clo-109b347aa4477c33 1 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "identity"
+leaf fn 11 "vs.form-runtime/isList"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf clo-417718fe1ddbf288 0 "number?"
+leaf clo-417718fe1ddbf288 1 "vs.kernel-collections/reader_accum_push"
+inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-f1-put

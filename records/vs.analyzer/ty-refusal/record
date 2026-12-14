@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-refusal
+source src/vs/analyzer.vs
+span sha256:bf09a9ae34b03dbcfb90d0759381aa6233c286cf6824fa8ee189b76c8d3dad35 111
+module fn fn.wasm sha256:a5e6a94d081a96cc67c4ecec1b14bf38ce4eeb9625b8ae99f29494049e9c8b26 561 kind=1
+leaf fn 0 "str"
+leaf fn 1 "count"
+leaf fn 2 "subs"
+leaf fn 3 "identity"
+leaf fn 4 ":refused"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 ":any"
+leaf fn 7 "vs.analyzer/ty-print"
+inline vs.analyzer/ty-any
+inline vs.analyzer/ty-text
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

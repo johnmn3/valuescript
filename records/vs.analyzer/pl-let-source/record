@@ -1,0 +1,51 @@
+vs-record 1
+name vs.analyzer/pl-let-source
+source src/vs/analyzer.vs
+span sha256:61710230d8de4b38bb7c52d7fcd27886fb99f9be348dc9b0591055a1f739f0c5 1988
+module fn fn.wasm sha256:4eb52b06a73cf6b44a2c9c989fa30a7b0034c54ae01ec0fff4791b45b0972544 6693 kind=1
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PIPE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/pl-let-last"
+leaf fn 9 "js-nth"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.analyzer/f1-form-locals"
+leaf fn 12 "greater-than"
+leaf fn 13 "->>"
+leaf fn 14 "vs.analyzer/f1-core-head?"
+leaf fn 15 "vs.analyzer/f1-xthread-form?"
+leaf fn 16 "vs.analyzer/f1-thread-last-expand"
+leaf fn 17 "vs.analyzer/f1-step-kind-x"
+leaf fn 18 "vs.analyzer/pl-chain-plain?"
+leaf fn 19 "vs.analyzer/pl-uses"
+leaf fn 20 "vs.analyzer/pl-site-with?"
+leaf fn 21 "\x02:locals"
+leaf fn 22 "\x02:ns"
+leaf fn 23 "\x02:classes"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "vs.analyzer/own-of"
+leaf fn 26 "\x02:owned"
+leaf fn 27 "vs.analyzer/reader-accum-new"
+leaf fn 28 "vs.analyzer/reader-accum-push"
+leaf fn 29 "vs.analyzer/make-vector"
+leaf fn 30 "vs.analyzer/make-list"
+leaf fn 31 "vs.analyzer/pl-explaining"
+leaf fn 32 "vs.analyzer/pl-rows"
+leaf fn 33 "vs.analyzer/pl-off"
+leaf fn 34 "shared-source"
+leaf fn 35 "vs.analyzer/accumulator-2"
+leaf fn 36 "vs.analyzer/pl-site-read?"
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/f1-chain-arg?
+inline vs.analyzer/pl-env
+inline vs.analyzer/pl-noting?
+inline vs.analyzer/pl-off!
+inline vs.analyzer/pl-on?
+inline vs.analyzer/pl-subst-arg
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

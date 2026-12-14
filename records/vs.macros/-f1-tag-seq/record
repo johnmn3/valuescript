@@ -1,0 +1,23 @@
+vs-record 1
+name vs.macros/-f1-tag-seq
+source src/vs/macros.vs
+span sha256:7e5dbaabac24cd42288a30214d3565e603d3010a980d1e6eb05f068e5a5ae45e 532
+module fn fn.wasm sha256:5fbbc4eab64ed19ca21c40b94fa6200d8e665abde731c5378476d9042eac1630 2253 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-f1-reduced-in?"
+leaf fn 3 "vs.macros/-f1-tag-tail"
+leaf fn 4 "values-equal"
+leaf fn 5 "do"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/makeList"
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-make-list
+inline vs.macros/-sym
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

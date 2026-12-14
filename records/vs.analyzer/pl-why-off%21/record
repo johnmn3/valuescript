@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/pl-why-off!
+source src/vs/analyzer.vs
+span sha256:06cd9dd679a0342726d6281546873e2cf417bb1c2d0417c7f68b7e80ea011e18 152
+module fn fn.wasm sha256:b44080e10a8233005b41fbeb79fb0867c65d623d8dc3e67ac5509a298a8ba1c3 1017 kind=1
+leaf fn 0 "vs.analyzer/f1-why-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_RUNG"
+leaf fn 5 "System/getenv"
+leaf fn 6 "why"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/f1-walk-q"
+leaf fn 9 "PIPE-OFF"
+leaf fn 10 "?"
+leaf fn 11 "println"
+inline vs.analyzer/f1-why?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

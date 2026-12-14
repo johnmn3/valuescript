@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-id
+source src/vs/analyzer.vs
+span sha256:614f53354953112bec6b357826d1a845ee0eda8f053cf3a75ded6819bb25ba8c 68
+module fn fn.wasm sha256:bb014fef99ad81a3167d7e3e4e3beb3dbffc9aed737c5a0fa8fada1d47be624a 546 kind=1
+leaf fn 0 "vs.analyzer/ty-read"
+leaf fn 1 "vs.analyzer/ty-id-t"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

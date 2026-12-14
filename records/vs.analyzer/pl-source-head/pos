@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+b0+15 2 2 11 2 36 vs.analyzer/pl-var-name
+b0+851 2 2 3 2 86
+b0+853 2 2 42 2 50
+b0+990 2 2 38 2 85
+b0+997 2 2 69 2 83
+b0+1003 2 2 55 2 84 vs.analyzer/pl-type-head
+b0+1615 2 2 38 2 85
+b0+1616 0 0 0 0 0

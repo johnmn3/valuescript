@@ -17,6 +17,7 @@ vs.analyzer/loop-destructure-form
 vs.analyzer/lu-loop-form
 vs.analyzer/make-form-vector
 vs.analyzer/make-loop-node
+vs.analyzer/pass-fire!
 vs.analyzer/reader-accum-new
 vs.analyzer/recur-arity
 vs.analyzer/rtail

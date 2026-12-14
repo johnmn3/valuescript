@@ -1,0 +1,39 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 8 2 26
+b0+62 2 2 3 6 109 and
+b0+148 2 2 33 2 53
+b0+171 2 2 27 2 54
+b0+226 2 2 3 6 109 and
+b0+312 2 3 17 3 39
+b0+335 2 3 8 6 108
+b0+337 2 4 14 4 31 vs.macros/-val-eq
+b0+635 2 4 10 6 107 or
+b0+724 2 4 32 4 50 vs.macros/-val-eq
+b0+1022 2 4 10 6 107 or
+b0+1111 2 4 51 4 69 vs.macros/-val-eq
+b0+1409 2 4 10 6 107 or
+b0+1498 2 4 70 4 89 vs.macros/-val-eq
+b0+1796 2 4 10 6 107 or
+b0+1885 2 4 90 4 110 vs.macros/-val-eq
+b0+2183 2 4 10 6 107 or
+b0+2272 2 5 14 5 36 vs.macros/-val-eq
+b0+2570 2 4 10 6 107 or
+b0+2659 2 5 37 5 55 vs.macros/-val-eq
+b0+2957 2 4 10 6 107 or
+b0+3046 2 5 56 5 76 vs.macros/-val-eq
+b0+3344 2 4 10 6 107 or
+b0+3433 2 5 77 5 99 vs.macros/-val-eq
+b0+3731 2 4 10 6 107 or
+b0+3820 2 5 100 5 121 vs.macros/-val-eq
+b0+4118 2 4 10 6 107 or
+b0+4207 2 6 14 6 37 vs.macros/-val-eq
+b0+4505 2 4 10 6 107 or
+b0+4594 2 6 38 6 60 vs.macros/-val-eq
+b0+4892 2 4 10 6 107 or
+b0+4981 2 6 61 6 85 vs.macros/-val-eq
+b0+5279 2 4 10 6 107 or
+b0+5368 2 6 86 6 106 vs.macros/-val-eq
+b0+5666 2 4 10 6 107 or
+b0+5679 2 2 3 6 109 and
+b0+5687 0 0 0 0 0

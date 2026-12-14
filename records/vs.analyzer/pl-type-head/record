@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/pl-type-head
+source src/vs/analyzer.vs
+span sha256:28d7f8350cfa36c57eafe7aad57e46419c2d67cce58431a5c55335a577b96992 241
+module fn fn.wasm sha256:1873a83ba483c8d7db72c61f361d73faa0602b60836606c2cccecb78af5248e5 1022 kind=1
+leaf fn 0 "vs.analyzer/ty-read"
+leaf fn 1 "vector?"
+leaf fn 2 "nth"
+leaf fn 3 ":all"
+leaf fn 4 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

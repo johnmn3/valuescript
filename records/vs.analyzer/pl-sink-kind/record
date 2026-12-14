@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/pl-sink-kind
+source src/vs/analyzer.vs
+span sha256:0ec61b8a6cf0381c9f58b55e0bbfbfbf8d7ed2b66c3c5e0a16438fa6345db3ab 304
+module fn fn.wasm sha256:f4f6861fcdc93a35e830755ccb61162c436612ee7adc1f75d7c92bbc46d79ed4 1969 kind=1
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PIPE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "js-nth"
+leaf fn 9 "transduce"
+leaf fn 10 "vs.analyzer/pl-into-target"
+leaf fn 11 "vector"
+leaf fn 12 "form-count"
+leaf fn 13 "map"
+leaf fn 14 "map-indexed"
+leaf fn 15 "vector-sized"
+inline vs.analyzer/pl-keeps-count?
+inline vs.analyzer/pl-on?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

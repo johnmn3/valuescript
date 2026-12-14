@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-long-slot-mask
+source src/vs/analyzer.vs
+span sha256:c36a3cb8bbbd4fd73d74596d569a5eb424f1804965b0032281f3ad6306d3e7fb 466
+module fn fn.wasm sha256:103b68c918b1f568235575b1b492ebf4e94bf39a910c6af9776aa1475d956c03 1562 kind=1
+leaf fn 0 "vs.analyzer/ty-frames"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "count"
+leaf fn 5 "less-than"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/ty-read"
+leaf fn 8 "vs.analyzer/ty-id-t"
+leaf fn 9 "values-equal"
+inline vs.analyzer/ty-id
+inline vs.analyzer/ty-long?
+inline vs.analyzer/ty-slot-types
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

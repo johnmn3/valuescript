@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ty-var-name
+source src/vs/analyzer.vs
+span sha256:ab13318e8061c51ed1b4df6bdd7eee44066cb61865f9335f2bf83f45d02d47da 61
+module fn fn.wasm sha256:dfeffe0124b87a7fc8aab21d2e3d3b149b4f34f36bcc438944366f57b94c8ca6 518 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "op"
+leaf fn 2 "var"
+leaf fn 3 "values-equal"
+leaf fn 4 "name"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,4 +1,5 @@
 +
+-
 <
 =
 >
@@ -7,6 +8,7 @@ form-list?
 form-nth
 nil?
 not
+nth
 reader-symbol-name
 reader-symbol?
 vs.analyzer/accumulator-1
@@ -29,6 +31,13 @@ vs.analyzer/f1-why-step-off!
 vs.analyzer/f1-why-xs-off!
 vs.analyzer/f1-why?
 vs.analyzer/make-vector
+vs.analyzer/pl-legal
+vs.analyzer/pl-off!
+vs.analyzer/pl-off-row!
+vs.analyzer/pl-on?
+vs.analyzer/pl-stepless-kv?
+vs.analyzer/pl-stepless?
+vs.analyzer/pl-take-never
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.macros/cond-core

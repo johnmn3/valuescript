@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/pl-chain-plain?
+source src/vs/analyzer.vs
+span sha256:5fccad8dcd8dc93eb743ea1297a2fc4c8010d1c57b66c9677fa3c7fde139dc95 543
+module fn fn.wasm sha256:fff30da1fd0737038d3684941b8a1369bbba100674222d028835b8eb3b2eaffa 2266 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "->>"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "vs.analyzer/f1-xthread-form?"
+leaf fn 6 "vs.analyzer/f1-thread-last-expand"
+leaf fn 7 "vs.analyzer/f1-step-kind-x"
+leaf fn 8 "vs.analyzer/pl-plain-leaf?"
+leaf fn 9 "range"
+inline vs.analyzer/f1-any-thread-form?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

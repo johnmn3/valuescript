@@ -55,6 +55,7 @@ vs.macros/expand-defonce
 vs.macros/expand-for
 vs.macros/expand-is
 vs.macros/expand-no-fuse
+vs.macros/expand-pipeline-explain
 vs.macros/expand-pmap
 vs.macros/expand-pmap-sync
 vs.macros/expand-time

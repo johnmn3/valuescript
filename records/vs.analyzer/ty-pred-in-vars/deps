@@ -1,0 +1,12 @@
+=
+count
+into
+nil?
+not
+nth
+range
+reduce
+vs.analyzer/ty-out-ix
+vs.analyzer/ty-vars
+vs.macros/cond-core
+vs.macros/defn-core

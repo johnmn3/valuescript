@@ -1,0 +1,23 @@
+vs-record 1
+name vs.macros/-f1-kv-read
+source src/vs/macros.vs
+span sha256:bc6ecb5460a735a35d94b18e469810b99ac7c0fcf05da881940d1f9acf879afb 658
+module fn fn.wasm sha256:a3fa7fca0b618244e9a23551028c09bb5a650efe890b04c67f7174d5d89d07fe 5229 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "greater-than"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "values-equal"
+leaf fn 7 "key"
+leaf fn 8 "first"
+leaf fn 9 "k"
+leaf fn 10 "val"
+leaf fn 11 "second"
+leaf fn 12 "v"
+leaf fn 13 "nth"
+inline vs.macros/-f1-sym-is?
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

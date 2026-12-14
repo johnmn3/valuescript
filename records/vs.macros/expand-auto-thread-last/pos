@@ -1,5 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+15 2 2 18 2 50
-b0+25 2 2 3 2 56 vs.macros/path-thread
-b0+228 0 0 0 0 0
+b0+15 2 2 22 2 45 vs.macros/-auto-chain-ok?
+b0+350 2 2 18 2 85
+b0+352 2 2 46 2 78
+b0+362 2 2 18 2 85
+b0+366 2 2 3 2 91 vs.macros/path-thread
+b0+569 0 0 0 0 0

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/pl-map2
+source src/vs/analyzer.vs
+span sha256:23d9764bb48554c7b534a0442bea58c358b7ef4bb403d4e821233b9a336240cb 83
+module fn fn.wasm sha256:86654e16c767c29cd8ea2158c8dfaea25a42324750e5610d358a734e99de89f3 452 kind=1
+leaf fn 0 "vs.reader-host/keyword"
+leaf fn 1 "vs.analyzer/accumulator-4"
+leaf fn 2 "vs.analyzer/reader-map"
+inline vs.analyzer/pl-k
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/pl-call-row
+source src/vs/analyzer.vs
+span sha256:258601ebf4f96d3295abb12a253664333e37346bc8e3592ae011b36e0824aef2 131
+module fn fn.wasm sha256:d19974c3f5e304314ce7726300717ccfe1b6c3f7debd090572ebb6f280a244b4 1900 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "vs.analyzer/f1-core-head?"
+leaf fn 4 "fn*"
+leaf fn 5 "pl__e0"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "pl__e1"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 10 "vs.analyzer/accumulator-1"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "vs.analyzer/accumulator-3"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "\x02:locals"
+leaf fn 15 "\x02:ns"
+leaf fn 16 "\x02:classes"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "vs.analyzer/eo-form-in-env"
+leaf fn 19 "vs.analyzer/eo-lab"
+leaf fn 20 "lookup-value"
+leaf fn 21 "deref"
+leaf fn 22 "vs.analyzer/eo-lat"
+leaf fn 23 "vs.analyzer/eo-fuel"
+leaf fn 24 "less-than"
+inline vs.analyzer/f1-fn-literal?
+inline vs.analyzer/pl-call-lit
+inline vs.analyzer/pl-env
+inline vs.analyzer/pl-row-bits
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

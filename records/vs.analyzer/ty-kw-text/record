@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-kw-text
+source src/vs/analyzer.vs
+span sha256:bcf3596100042b4ca9442743ab88d387e3158e746256a78d2e03007bb63c756b 292
+module fn fn.wasm sha256:35e295e3a4f38e2f37f24b28e69a216ba18d2a4a181a7c5abdbc3f8b82253657 897 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "op"
+leaf fn 2 "literal"
+leaf fn 3 "values-equal"
+leaf fn 4 "value"
+leaf fn 5 "vs.ir/__vs-litKind"
+leaf fn 6 "kw"
+leaf fn 7 "vs.reader/keyword-ns"
+leaf fn 8 ":"
+leaf fn 9 ""
+leaf fn 10 "/"
+leaf fn 11 "str"
+leaf fn 12 "name"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

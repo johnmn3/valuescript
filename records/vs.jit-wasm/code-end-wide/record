@@ -2,17 +2,19 @@ vs-record 1
 name vs.jit-wasm/code-end-wide
 source src/vs/jit_wasm.vs
 span sha256:cbc0464a2698e1b0648560ec04f60fabc58defddd2468393429abb8d0e1ed911 552
-module fn fn.wasm sha256:9612f582ef99c716f9b406aa33317fd8f9899b141ef0de7544168d16b6c960e8 4200 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 1 "vs.jit-wasm/wasm-buffer-length"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/-ACCB-TK"
-leaf fn 4 "lookup-value"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "vs.jit-wasm/emit-gap"
-leaf fn 7 "nth"
-leaf fn 8 "vs.jit.wasm-builder/patch-uleb5"
-leaf fn 9 "\x02:ok"
+module fn fn.wasm sha256:a5bfd6eef90c09baf41a74a9352707f4444c41d61f62d32ad0597d354b7b401b 4233 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.jit-wasm/wasm-buffer-length"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/-ACCB-TK"
+leaf fn 5 "lookup-value"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "vs.jit-wasm/emit-gap"
+leaf fn 8 "nth"
+leaf fn 9 "vs.jit.wasm-builder/patch-uleb5"
+leaf fn 10 "\x02:ok"
 inline vs.jit-wasm/-vnth
+inline vs.jit.wasm-builder/wasm-buffer-byte
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

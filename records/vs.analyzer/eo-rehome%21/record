@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-rehome!
 source src/vs/analyzer.vs
 span sha256:fc3ce823415f0f1c2500e5f976dbfa51a25d2761496ed12aae96016250e20a3b 721
-module fn fn.wasm sha256:c99e35a5362c7bfaf467f4303b7953f95ea70486ef183904b2144940ce8a5a6c 4811 kind=1
+module fn fn.wasm sha256:49feae1fe1f150ed977eb326e1643ebdc34ad741636389451ae5ea342e8ca8e8 4331 kind=1
 leaf fn 0 "vs.analyzer/eo-rk"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,17 +12,17 @@ leaf fn 5 "nth"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.analyzer/eo-rph"
 leaf fn 8 ""
-leaf fn 9 "conj"
-leaf fn 10 "assoc"
-leaf fn 11 "reset!"
-leaf fn 12 "vs.analyzer/eo-rm"
-leaf fn 13 "vs.analyzer/eo-rp"
+leaf fn 9 "vs.analyzer/eo-rh-add!"
+leaf fn 10 "vs.analyzer/eo-rph-add!"
+leaf fn 11 "vs.analyzer/eo-rm"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/eo-rp"
 inline vs.analyzer/eo-cv-root?
 inline vs.analyzer/eo-frame-cell?
 inline vs.analyzer/eo-m!
 inline vs.analyzer/eo-p!
-inline vs.analyzer/eo-rh-add!
-inline vs.analyzer/eo-rph-add!
 inline vs.analyzer/eo-vhas?
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

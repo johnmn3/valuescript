@@ -4,6 +4,7 @@
 >
 number?
 vs.form-runtime/formCount
+vs.macros/-acc-into
 vs.macros/-acc-push
 vs.macros/-acc0
 vs.macros/-f1-put

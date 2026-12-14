@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/ty-flatten-or
+source src/vs/analyzer.vs
+span sha256:a2263e5e23ce5d267830f4c50c076a3b973846cfa319390c0aee7e217530488f 812
+module fn fn.wasm sha256:f68a89af9cf5b623267a364a034c937c386f71dcccb177119b9973a704993fbf 2386 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vector?"
+leaf fn 3 "$bad"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 ":or"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "into"
+leaf fn 10 ":none"
+leaf fn 11 ":any"
+inline vs.analyzer/ty-bad
+inline vs.analyzer/ty-bad?
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-in?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

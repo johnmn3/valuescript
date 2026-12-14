@@ -1,5 +1,6 @@
 =
 >
+deref
 form-count
 form-list?
 form-nth
@@ -9,6 +10,7 @@ not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+reset!
 vs.analyzer/auto-walk-skip-head?
 vs.analyzer/f1-emit-names-culprit
 vs.analyzer/f1-emit-names-ok?
@@ -28,6 +30,20 @@ vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/mx-macro-for-head
 vs.analyzer/par-or-emit
+vs.analyzer/pl-explain
+vs.analyzer/pl-explain-form?
+vs.analyzer/pl-explaining
+vs.analyzer/pl-let-source
+vs.analyzer/pl-note!
+vs.analyzer/pl-note-off!
+vs.analyzer/pl-noting?
+vs.analyzer/pl-off
+vs.analyzer/pl-off!
+vs.analyzer/pl-r2-walk
+vs.analyzer/pl-row-emit
+vs.analyzer/pl-rows
+vs.analyzer/pl-sink-source
+vs.analyzer/pl-thread-walk
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

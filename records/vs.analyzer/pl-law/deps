@@ -1,0 +1,4 @@
+vs.analyzer/accumulator-2
+vs.analyzer/make-vector
+vs.macros/defn-core
+vs.reader-host/keyword

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.macros/-f1-kv-shadows?
+source src/vs/macros.vs
+span sha256:399061bb94e72a4419836c8a7bbcd3fcdb2d5ce6b3995739ab53c94d0aa267b2 370
+module fn fn.wasm sha256:2b630616fccfc18f230889f98fbe6382479f39fc493d700c0d2a3b5f3ea29108 1662 kind=1
+module clo-603f1d8c7683019a clo-603f1d8c7683019a.wasm sha256:f877a13f7b20aff40acdac4aeb18810983d25696459597e96056e701ee12d6f6 806 kind=1 cid=clo-603f1d8c7683019a capc=0 argc=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "clo-603f1d8c7683019a"
+leaf fn 2 "key"
+leaf fn 3 "vs.macros/-f1-mentions-sym?"
+leaf fn 4 "val"
+leaf fn 5 "first"
+leaf fn 6 "second"
+leaf fn 7 "nth"
+leaf fn 8 "vs.macros/-fnth"
+leaf clo-603f1d8c7683019a 0 "key"
+leaf clo-603f1d8c7683019a 1 "vs.macros/-f1-mentions-sym?"
+leaf clo-603f1d8c7683019a 2 "val"
+leaf clo-603f1d8c7683019a 3 "first"
+leaf clo-603f1d8c7683019a 4 "second"
+leaf clo-603f1d8c7683019a 5 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

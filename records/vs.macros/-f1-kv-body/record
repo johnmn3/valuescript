@@ -1,0 +1,53 @@
+vs-record 1
+name vs.macros/-f1-kv-body
+source src/vs/macros.vs
+span sha256:aa271b5becdfae17a3549e432cb9081d0c07f1d480d21ce742a4d77f13c71cd9 2025
+module fn fn.wasm sha256:7ed44b82d55066393bf074abace43069e20260d54b28075c6a6f951d17ffcc56 14415 kind=1
+module clo-974fefcd91adc5c0 clo-974fefcd91adc5c0.wasm sha256:a06346672c5a508f6c05482dda4f4624219203b89e715f9a4d71ed6c3529a421 437 kind=1 cid=clo-974fefcd91adc5c0 capc=2 argc=2
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-f1-kv-apply"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/makeVector"
+leaf fn 8 "vs.macros/-f1-apply"
+leaf fn 9 "ky"
+leaf fn 10 "__f"
+leaf fn 11 "_"
+leaf fn 12 "str"
+leaf fn 13 "vs.reader-host/sym"
+leaf fn 14 "clo-974fefcd91adc5c0"
+leaf fn 15 "map"
+leaf fn 16 "vs.macros/-strict-eq"
+leaf fn 17 "vs.macros/-f1-kv-body"
+leaf fn 18 "let"
+leaf fn 19 "vs.form-runtime/makeList"
+leaf fn 20 "keep"
+leaf fn 21 "if"
+leaf fn 22 "nil?"
+leaf fn 23 "clojure.core"
+leaf fn 24 "filter"
+leaf fn 25 "remove"
+leaf fn 26 "take-while"
+leaf fn 27 "reduced"
+leaf fn 28 "vs.macros/-f1-beta"
+leaf fn 29 "vs.macros/-f1-kv-call"
+leaf fn 30 "push"
+leaf fn 31 "rt-accpush"
+leaf fn 32 "vs.core"
+leaf fn 33 "sink"
+leaf fn 34 "tag"
+leaf clo-974fefcd91adc5c0 0 "vs.macros/-f1-kv-body"
+inline vs.macros/-core-sym
+inline vs.macros/-f1-tj
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec1
+inline vs.macros/-vec2
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

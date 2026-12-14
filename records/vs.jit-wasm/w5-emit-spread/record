@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-spread
 source src/vs/jit_wasm.vs
 span sha256:6f37c8af9826e186824733e3b050da4665c8fd1ea2a93197d530aee3c79df98a 706
-module fn fn.wasm sha256:8b274f29b017d742bf661a600c186bb41d23b7b451ca80fe4c77a022c44a9784 1161 kind=1
+module fn fn.wasm sha256:d9124691aa61980faa26ac79a0a93114a5b479c20c96ae3ed95ee3ab1ccd51fa 2290 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -13,14 +13,16 @@ leaf fn 6 " &"
 leaf fn 7 "str"
 leaf fn 8 "vs.jit-wasm/wasm-intern-str"
 leaf fn 9 "vs.jit-wasm/emit-gap"
-leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 11 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 12 "vs.jit.wasm-builder/i32-const"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 11 "vs.core/rt-drop-own"
+leaf fn 12 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-sleb"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-emit-dcall
 inline vs.jit-wasm/w5-spread-off
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/pl-holds?
+source src/vs/analyzer.vs
+span sha256:487e9b316cefbdf2a87b7fa732e9ad857640f6f1031482a127a4c7359a8419dd 219
+module fn fn.wasm sha256:129d5db228b0d5de5a8f27a86c50d083a2676c5db59ce2e93fbbc9bb5c19363a 1303 kind=1
+leaf fn 0 "identical?"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/pl-holds?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

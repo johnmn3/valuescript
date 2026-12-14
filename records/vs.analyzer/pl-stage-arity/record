@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/pl-stage-arity
+source src/vs/analyzer.vs
+span sha256:a9efad7332a24a82b27f6dc5f13e584683abb3bd501f7c3ab17e1f87ce1fe2a9 89
+module fn fn.wasm sha256:dfa576150416ce04b5ec67a6a860bc6d26f672b370f0127a6d0ea1349f9bf396 572 kind=1
+leaf fn 0 "map-indexed"
+leaf fn 1 "values-equal"
+leaf fn 2 "keep-indexed"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

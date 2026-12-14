@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/pl-par-counted
+source src/vs/analyzer.vs
+span sha256:582b7c321c7f095f3e2268d9692668b943ce31d32c7e6047e9ff0df950aeacad 152
+module fn fn.wasm sha256:04cf613280abb1ca53dd9ac88e8932be8e379ab8b1ee1601347cf1bf7ad3c4d2 668 kind=1
+leaf fn 0 "if"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "prog-h-fold-counted?"
+leaf fn 3 "vs.core"
+leaf fn 4 "vs.analyzer/accumulator-2"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "<"
+leaf fn 7 "count"
+leaf fn 8 "clojure.core"
+leaf fn 9 "vs.analyzer/accumulator-3"
+leaf fn 10 "vs.analyzer/accumulator-4"
+inline vs.analyzer/par-c
+inline vs.analyzer/par-l2
+inline vs.analyzer/par-l3
+inline vs.analyzer/par-l4
+inline vs.analyzer/par-s
+inline vs.analyzer/par-v
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

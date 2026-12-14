@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/pl-sink-f?
+source src/vs/analyzer.vs
+span sha256:51465dd4c3f5ec278b14e6ae35ef7077a2927bd86eea406eb56421c0fa236e30 520
+module fn fn.wasm sha256:fb739c1b6cfca194184866f75f28f87aca568c4d3b238617963d2113aac54523 2793 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "values-equal"
+leaf fn 4 "fn*"
+leaf fn 5 "a__vs-f1s"
+inline vs.analyzer/f1-fn-lit-form?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

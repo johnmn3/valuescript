@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/pl-chain-threaded?
+source src/vs/analyzer.vs
+span sha256:444394d9e6b127e5215f9d38b8c74459cfdb67d9b809346c29326315bc6df248 186
+module fn fn.wasm sha256:3b7afc0a594a4f5255eafd3400d3290280e9e842b435da94f53e4cc0e9f78ad5 1301 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "->>"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "vs.analyzer/f1-xthread-form?"
+leaf fn 6 "vs.analyzer/f1-step-kind-x"
+inline vs.analyzer/f1-any-thread-form?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

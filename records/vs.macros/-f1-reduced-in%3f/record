@@ -1,0 +1,18 @@
+vs-record 1
+name vs.macros/-f1-reduced-in?
+source src/vs/macros.vs
+span sha256:d876d142e4c198459deb6abb2672030f709cbb0ea237ad7e79194587f122f373 378
+module fn fn.wasm sha256:6023e917b173172d3ccfc0f0f673f829c40387ce97c87af60f2b914edbfa3a9f 2246 kind=1
+leaf fn 0 "reduced"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "clojure.core"
+leaf fn 3 "vs.form-runtime/isList"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.reader-host/isSet"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.macros/-fnth"
+leaf fn 8 "vs.macros/-f1-reduced-in?"
+inline vs.macros/-coll-form?
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

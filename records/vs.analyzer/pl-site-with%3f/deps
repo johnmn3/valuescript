@@ -1,0 +1,9 @@
+deref
+reset!
+vs.analyzer/f1-any-thread-form?
+vs.analyzer/f1-thread-last-expand
+vs.analyzer/pl-arg-of?
+vs.analyzer/pl-off
+vs.analyzer/pl-subst-arg
+vs.analyzer/pl-top-site?
+vs.macros/defn-core

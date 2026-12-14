@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/rung-trace-take!
+source src/vs/jit_wasm.vs
+span sha256:4937efe6243041776736c26de86ae585a8bbf177fec844c0ee0b70eeff09334e 88
+module fn fn.wasm sha256:46aee283ccb425f971c1d0a0e71ccf68aa1e8a35e3efed39e3d186a8693d21ce 421 kind=1
+leaf fn 0 "vs.jit-wasm/rung-trace-rec"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

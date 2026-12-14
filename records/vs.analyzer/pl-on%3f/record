@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/pl-on?
+source src/vs/analyzer.vs
+span sha256:2f5f8bcb7be48964bbbf9af8f42839ab33774ef595f948e307982861c87a103a 177
+module fn fn.wasm sha256:88da9b23936dbfd944adc2cd7c77a2d07ba920b19c178df4729bcd7c2afdbe61 776 kind=1
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PIPE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

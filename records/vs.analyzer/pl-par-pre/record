@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/pl-par-pre
+source src/vs/analyzer.vs
+span sha256:3b55cfd13520a511238c6d29895b040a4ab8df059aa671f30e646621aa7231b2 811
+module fn fn.wasm sha256:dbcb8d7082741e2c9442b7ce7bf0190a670a3046e28e1e82acf0005ac2bfc7bc 1315 kind=1
+leaf fn 0 "if"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "<"
+leaf fn 3 "vs.analyzer/accumulator-3"
+leaf fn 4 "vs.analyzer/make-list"
+leaf fn 5 "+"
+leaf fn 6 "vs.analyzer/accumulator-4"
+leaf fn 7 "int?"
+leaf fn 8 "clojure.core"
+leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 10 "prog-h-worker?"
+leaf fn 11 "vs.core"
+leaf fn 12 "vs.analyzer/accumulator-1"
+leaf fn 13 "prog--available-processors--0"
+inline vs.analyzer/par-c
+inline vs.analyzer/par-l2
+inline vs.analyzer/par-l3
+inline vs.analyzer/par-l4
+inline vs.analyzer/par-s
+inline vs.analyzer/par-v
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

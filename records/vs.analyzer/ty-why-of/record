@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/ty-why-of
+source src/vs/analyzer.vs
+span sha256:bec5265d5ed450f4d23dd909b30f5600ae89257d956d7ae231d67c1315000289 1123
+module fn fn.wasm sha256:2134abdc411f035e2b3f60f0bf110e9301ba94054c0dbade94a1ec3db7a7d548 3473 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "vs.analyzer/ty-why-words"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "$bad"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "vector?"
+leaf fn 9 ":with-redefs"
+leaf fn 10 ":dynamic"
+leaf fn 11 ":no-summary"
+leaf fn 12 ":interop"
+leaf fn 13 ":open-protocol"
+leaf fn 14 ":refused"
+leaf fn 15 "$str"
+leaf fn 16 ":arity"
+leaf fn 17 "vs.analyzer/ty-int-atom?"
+leaf fn 18 ":no-instance"
+leaf fn 19 "subs"
+leaf fn 20 ":"
+inline vs.analyzer/ty-bad
+inline vs.analyzer/ty-in?
+inline vs.analyzer/ty-keyword?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/pl-call-lit
+source src/vs/analyzer.vs
+span sha256:0acd429922c99030335ca97de66b093e4f71b5125d25df25ade929f0d092dcb7 388
+module fn fn.wasm sha256:7d65f4e1576ef1be663244f3f0fd5a6f00251cdb193fad3498a9d23aa2e3ef42 830 kind=1
+leaf fn 0 "pl__e0"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "pl__e1"
+leaf fn 3 "fn"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/accumulator-1"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/accumulator-3"
+leaf fn 9 "vs.analyzer/make-list"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

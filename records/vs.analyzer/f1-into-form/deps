@@ -1,5 +1,6 @@
 =
 form-count
+form-map?
 form-nth
 form-vector?
 nil?
@@ -9,7 +10,9 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-5
 vs.analyzer/f1-core-head?
 vs.analyzer/f1-xf-steps
+vs.analyzer/form-set?
 vs.analyzer/make-list
-vs.analyzer/reader-form-meta-form
+vs.analyzer/pl-empty-target?
 vs.macros/defn-core
+vs.macros/or-core
 vs.reader-host/sym

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-rph-add!
 source src/vs/analyzer.vs
-span sha256:62c94a252cc5f6bbe27f15e65bf190f65780fe73d617193a3168a1b95fcf1e41 206
-module fn fn.wasm sha256:842ad725dbe10c4b533bddbaf4119660b5e9f5bb1fa82f9d8c6e341c979cc1ff 946 kind=1
+span sha256:8fa177c0bf66fda011f42dabe3cf0b719a1347cd69513ce422faf8131a345df4 208
+module fn fn.wasm sha256:d97e2029a0400d7181521d93fd265ef399b07c27ea4d04b9a3fc483958a95ab0 1311 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/eo-rph"
 leaf fn 2 "lookup-value"
@@ -10,8 +10,9 @@ leaf fn 3 "deref"
 leaf fn 4 "nth"
 leaf fn 5 "count"
 leaf fn 6 "conj"
-leaf fn 7 "assoc"
+leaf fn 7 "vs.core/rt-supersede"
 leaf fn 8 "reset!"
 inline vs.analyzer/eo-vhas?
+inline vs.analyzer/eo-vset
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

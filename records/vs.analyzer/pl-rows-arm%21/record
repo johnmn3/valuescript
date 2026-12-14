@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/pl-rows-arm!
+source src/vs/analyzer.vs
+span sha256:05c133f93e3e45b0f6dc2bba599cc7113ef80a1999bfd778b183e7daa87b2873 83
+module fn fn.wasm sha256:fc0cbade1569db30856382ef3420cd9a87335ef968fb965d28169b34bc9db47c 483 kind=1
+leaf fn 0 "vs.analyzer/pl-rows"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/pl-rows-n"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

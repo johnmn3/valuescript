@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/pl-kv-reads-core?
+source src/vs/analyzer.vs
+span sha256:f7267f098399e3a77bc972397ab5cdfac70f26df1733f75886fdc5209640cf63 338
+module fn fn.wasm sha256:8890e4af3319ce909b4805f0410c701a3dce39423a897ea15c71debdf8f88ae3 875 kind=1
+leaf fn 0 "key"
+leaf fn 1 "vs.analyzer/reader-symbol"
+leaf fn 2 "vs.analyzer/f1-core-head?"
+leaf fn 3 "val"
+leaf fn 4 "first"
+leaf fn 5 "second"
+leaf fn 6 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

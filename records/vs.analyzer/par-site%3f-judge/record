@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/par-site?-judge
+source src/vs/analyzer.vs
+span sha256:96ab4aacbed3bf6d9e0c720620f50bfd2e600a68a296e3866899fcfff2d8e93f 578
+module fn fn.wasm sha256:6a6decc84eb41dab22fb44abbb79914f8494ead7420dc311673bf329981c4273 3041 kind=1
+leaf fn 0 "vs.analyzer/par-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PAR"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/par-inner"
+leaf fn 9 "js-nth"
+leaf fn 10 "form-count"
+leaf fn 11 "take-while"
+leaf fn 12 "take"
+leaf fn 13 "take-nth"
+leaf fn 14 "map-indexed"
+leaf fn 15 "vs.analyzer/pl-par-refuses?"
+leaf fn 16 "vs.analyzer/par-wide"
+leaf fn 17 "fn"
+leaf fn 18 "vs.analyzer/f1-core-head?"
+leaf fn 19 "fn*"
+leaf fn 20 "vs.analyzer/f1-purity"
+leaf fn 21 "pure"
+leaf fn 22 "vs.analyzer/f1-arg-purity"
+inline vs.analyzer/f1-step-pure?
+inline vs.analyzer/par-kinds-split?
+inline vs.analyzer/par-on?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

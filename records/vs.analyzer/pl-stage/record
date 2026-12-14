@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/pl-stage
+source src/vs/analyzer.vs
+span sha256:136552cc588df39e1c161f572f584a232103462bb95d71ca5d98bcb1f0a972e9 636
+module fn fn.wasm sha256:44352a948b5a3cf6444509c40940b9e0af9853aaa63bc7ce70d2059b6967fa6a 1467 kind=1
+leaf fn 0 "map"
+leaf fn 1 "values-equal"
+leaf fn 2 "map-indexed"
+leaf fn 3 "take"
+leaf fn 4 "take-nth"
+leaf fn 5 "kind"
+leaf fn 6 "vs.reader-host/keyword"
+leaf fn 7 "n"
+leaf fn 8 "keeps-count"
+leaf fn 9 "vs.analyzer/accumulator-6"
+leaf fn 10 "guard"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "positive"
+leaf fn 13 "vs.analyzer/reader-map"
+leaf fn 14 "fn"
+leaf fn 15 "vs.analyzer/pl-fn-form"
+leaf fn 16 "row"
+leaf fn 17 "keep-indexed"
+leaf fn 18 "vs.analyzer/pl-call-row"
+leaf fn 19 "vs.analyzer/pl-row-form"
+inline vs.analyzer/pl-k
+inline vs.analyzer/pl-stage-arity
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

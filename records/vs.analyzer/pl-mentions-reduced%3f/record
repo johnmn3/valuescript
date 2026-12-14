@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/pl-mentions-reduced?
+source src/vs/analyzer.vs
+span sha256:fb37c04c9b84bba40d3463a6c79e06c698de7a10eede30dcfe560a0589cb0215 389
+module fn fn.wasm sha256:ac28c00c40c63badfbd24d80458842f03773ad25605daef63f97a65a6b80b4c7 1702 kind=1
+leaf fn 0 "reduced"
+leaf fn 1 "values-equal"
+leaf fn 2 "clojure.core"
+leaf fn 3 "cljs.core"
+leaf fn 4 "cohost.core"
+leaf fn 5 "form-count"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/pl-mentions-reduced?"
+inline vs.analyzer/f1-core-ns-name?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

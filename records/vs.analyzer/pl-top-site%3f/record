@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/pl-top-site?
+source src/vs/analyzer.vs
+span sha256:47a1db6b32ddb78092ec53ac0b9ea9c059dcadc5d77f9d46aaba41d8ea916283 386
+module fn fn.wasm sha256:8d78d8f5484dfea72c8f6005542013a86149ca2e7c7ee2482471f4b01db0cdda 1532 kind=1
+leaf fn 0 "vs.analyzer/f1-site"
+leaf fn 1 "vs.analyzer/f1-reduce2"
+leaf fn 2 "vs.analyzer/f1-transduce3"
+leaf fn 3 "vs.analyzer/f1-into2"
+leaf fn 4 "vs.analyzer/f1-sink"
+leaf fn 5 "vs.analyzer/f1-into-form"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

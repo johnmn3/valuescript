@@ -1,0 +1,24 @@
+vs-record 1
+name vs.macros/-f1-kv-apply
+source src/vs/macros.vs
+span sha256:f50b6f572308b1c4ff376c48e9df6579f13e21c087a0e6d348ac98482cb95082 426
+module fn fn.wasm sha256:a3858261259fee379de7738f9e64ff48fad56eab205322fd4e5013e6b9021111 3580 kind=1
+leaf fn 0 "clojure.core"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "key"
+leaf fn 3 "first"
+leaf fn 4 "val"
+leaf fn 5 "second"
+leaf fn 6 "vs.macros/-f1-beta"
+leaf fn 7 "vs.macros/-fnth"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.form-runtime/makeVector"
+leaf fn 14 "vs.macros/-f1-kv-call"
+inline vs.macros/-val-eq
+inline vs.macros/-vec0
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

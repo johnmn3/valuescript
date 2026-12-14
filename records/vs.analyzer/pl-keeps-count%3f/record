@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/pl-keeps-count?
+source src/vs/analyzer.vs
+span sha256:e65b1c616003471a9d46348cdf7f3a6f6ab3be6a5ed73e29876d8336beed5a46 180
+module fn fn.wasm sha256:2e66f0b26628a97930b09b9133189b872062b648f926cc8135d1d4d247216adb 824 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "map"
+leaf fn 3 "values-equal"
+leaf fn 4 "map-indexed"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+=
+vs.analyzer/accumulator-6
+vs.analyzer/pl-call-row
+vs.analyzer/pl-fn-form
+vs.analyzer/pl-k
+vs.analyzer/pl-row-form
+vs.analyzer/pl-stage-arity
+vs.analyzer/reader-accum-push
+vs.analyzer/reader-map
+vs.macros/defn-core
+vs.macros/or-core

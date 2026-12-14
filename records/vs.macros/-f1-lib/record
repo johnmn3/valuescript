@@ -1,0 +1,24 @@
+vs-record 1
+name vs.macros/-f1-lib
+source src/vs/macros.vs
+span sha256:d7b75ce28f49423c7009a94634d48e2438945145832e842e41e2340edaa747e1 403
+module fn fn.wasm sha256:e4769eb0f8cf725a34614bdb76f7d5b96b46fdf8d8bf69c334d772b29ccea7be 2206 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "comp"
+leaf fn 2 "clojure.core"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 10 "transduce"
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-acc5
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-make-list
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

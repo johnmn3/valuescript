@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-into2
 source src/vs/analyzer.vs
-span sha256:c95c0a8b3938e49310a074097f8f82edbd9ceb13624e488f5103c30b07b257a0 1585
-module fn fn.wasm sha256:2c7a1f2a13269000fe3931a677c4543f5e22e9873f50cf3448d8920a87c8c8a3 4777 kind=1
+span sha256:5dc27608086242c3c882ea3ddd345ca70c1b0748f19c32699370d5f807d0f36a 2356
+module fn fn.wasm sha256:61edf5de6dcb8c9d0cce02c87fe52a85be0ba44d1b9971ddf3469ec9b10cc5f1 8763 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -12,25 +12,44 @@ leaf fn 5 "->>"
 leaf fn 6 "vs.analyzer/f1-core-head?"
 leaf fn 7 "vs.analyzer/f1-xthread-form?"
 leaf fn 8 "vs.analyzer/f1-thread-last-expand"
-leaf fn 9 "vs.analyzer/reader-form-meta-form"
-leaf fn 10 "vs.analyzer/reader-accum-new"
-leaf fn 11 "vs.analyzer/f1-step-kind-x"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "vs.analyzer/accumulator-4"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "fn"
-leaf fn 16 "fn*"
-leaf fn 17 "vs.analyzer/f1-purity"
-leaf fn 18 "pure"
-leaf fn 19 "vs.analyzer/f1-arg-purity"
-leaf fn 20 "comp"
-leaf fn 21 "clojure.core"
-leaf fn 22 "vs.reader-host/sym"
-leaf fn 23 "vs.analyzer/accumulator-1"
-leaf fn 24 "vs.analyzer/accumulator-2"
-leaf fn 25 "vs.analyzer/make-list"
-leaf fn 26 "vs.analyzer/f1-into-form"
+leaf fn 9 "vs.analyzer/form-set?"
+leaf fn 10 "vs.analyzer/pl-empty-target?"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/f1-step-kind-x"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/accumulator-4"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/pl-mode"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "VS_PIPE"
+leaf fn 20 "System/getenv"
+leaf fn 21 "0"
+leaf fn 22 "reset!"
+leaf fn 23 "vs.analyzer/pl-legal"
+leaf fn 24 "nth"
+leaf fn 25 "fn"
+leaf fn 26 "fn*"
+leaf fn 27 "vs.analyzer/f1-purity"
+leaf fn 28 "pure"
+leaf fn 29 "vs.analyzer/f1-arg-purity"
+leaf fn 30 "comp"
+leaf fn 31 "clojure.core"
+leaf fn 32 "vs.reader-host/sym"
+leaf fn 33 "vs.analyzer/accumulator-1"
+leaf fn 34 "vs.analyzer/accumulator-2"
+leaf fn 35 "vs.analyzer/make-list"
+leaf fn 36 "vs.analyzer/f1-into-form"
+leaf fn 37 "vs.analyzer/pl-explaining"
+leaf fn 38 "vs.analyzer/pl-rows"
+leaf fn 39 "vs.analyzer/pl-off"
+leaf fn 40 "impure-stage"
+leaf fn 41 "vs.analyzer/accumulator-3"
 inline vs.analyzer/f1-any-thread-form?
+inline vs.analyzer/f1-rev
 inline vs.analyzer/f1-step-pure?
+inline vs.analyzer/pl-off!
+inline vs.analyzer/pl-off-row!
+inline vs.analyzer/pl-on?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

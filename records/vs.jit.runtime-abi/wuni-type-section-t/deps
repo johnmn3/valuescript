@@ -1,0 +1,12 @@
++
+<=
+count
+inc
+vs.jit.runtime-abi/-wuni-ft-i32n
+vs.jit.runtime-abi/typed-call-ft!
+vs.jit.runtime-abi/typed-call-ft-size
+vs.jit.runtime-abi/typed-ft!
+vs.jit.runtime-abi/typed-ft-size
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.macros/defn-core
+vs.macros/when-core

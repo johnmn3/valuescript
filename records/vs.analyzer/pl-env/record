@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/pl-env
+source src/vs/analyzer.vs
+span sha256:d2f7fafe7614b832682123e823b8f8d9e72e83e2a3923c63dba4b067fc8e9e25 62
+module fn fn.wasm sha256:10ecc420f8d648ac524ac4893c1cede8a8192876145f5586bab978b108e192e1 416 kind=1
+leaf fn 0 "\x02:locals"
+leaf fn 1 "\x02:ns"
+leaf fn 2 "\x02:classes"
+leaf fn 3 "vs.core/rt-kvmap-own"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

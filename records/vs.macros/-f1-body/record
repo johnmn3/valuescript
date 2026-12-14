@@ -1,9 +1,10 @@
 vs-record 1
 name vs.macros/-f1-body
 source src/vs/macros.vs
-span sha256:7c3c1539e355d90223e47c31af86a741bd37c85581e8faf29bd254153dbd3fc1 4369
-module fn fn.wasm sha256:c954a41beecfaae7afa5a95709971d0f059d119419a29cdead47b766fd223537 22950 kind=1
+span sha256:30e32c0e04caaa4174d810a4406624ebdf6079eab9583b911dfa5662c0032c77 5118
+module fn fn.wasm sha256:3b540d42a501247a6a4c35cb5a0764eae2d680f1b61d4da4fcfa26232a6b83fa 23829 kind=1
 module clo-41bc68605228fc2b clo-41bc68605228fc2b.wasm sha256:06ead97899f5a41008d537787275b5097eced0801f147818593af7d7293652d7 462 kind=1 cid=clo-41bc68605228fc2b capc=3 argc=1
+module clo-400332285c62d8da clo-400332285c62d8da.wasm sha256:a599086a6fdda55b8baa6d16caba3d11e5001c0afe0caedaaf42b92e6081eb4c 2877 kind=1 cid=clo-400332285c62d8da capc=2 argc=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-f1-flag"
@@ -57,15 +58,34 @@ leaf fn 49 "map-indexed"
 leaf fn 50 "nil?"
 leaf fn 51 "a"
 leaf fn 52 "clo-41bc68605228fc2b"
-leaf fn 53 "vs.macros/-f1-nored?"
-leaf fn 54 "reduced?"
-leaf fn 55 "vs.macros/-core-sym"
-leaf fn 56 "vs.macros/-list2"
-leaf fn 57 "unreduced"
-leaf fn 58 "vs.macros/-list4"
-leaf fn 59 "vs.macros/-list3"
-leaf fn 60 "vs.macros/-sym"
+leaf fn 53 "clo-400332285c62d8da"
+leaf fn 54 "vs.macros/-f1-nored?"
+leaf fn 55 "push"
+leaf fn 56 "rt-accpush"
+leaf fn 57 "vs.core"
+leaf fn 58 "sink"
+leaf fn 59 "vs.macros/-vec2"
+leaf fn 60 "tag"
+leaf fn 61 "vs.macros/-val-eq"
+leaf fn 62 "vs.macros/-f1-tag-step"
+leaf fn 63 "vs.macros/-sym"
+leaf fn 64 "vs.macros/-list3"
+leaf fn 65 "vs.macros/-list4"
 leaf clo-41bc68605228fc2b 0 "vs.macros/-f1-recur"
+leaf clo-400332285c62d8da 0 "let"
+leaf clo-400332285c62d8da 1 "vs.reader-host/sym"
+leaf clo-400332285c62d8da 2 "vs.kernel-collections/reader_accum_new"
+leaf clo-400332285c62d8da 3 "vs.kernel-collections/reader_accum_push"
+leaf clo-400332285c62d8da 4 "vs.form-runtime/isVector"
+leaf clo-400332285c62d8da 5 "vs.form-runtime/isList"
+leaf clo-400332285c62d8da 6 "vs.form-runtime/formCount"
+leaf clo-400332285c62d8da 7 "vs.macros/-fnth"
+leaf clo-400332285c62d8da 8 "vs.form-runtime/makeVector"
+leaf clo-400332285c62d8da 9 "if"
+leaf clo-400332285c62d8da 10 "reduced?"
+leaf clo-400332285c62d8da 11 "clojure.core"
+leaf clo-400332285c62d8da 12 "vs.form-runtime/makeList"
+leaf clo-400332285c62d8da 13 "unreduced"
 inline vs.macros/-core-sym
 inline vs.macros/-f1-mc-last?
 inline vs.macros/-f1-mc-lit

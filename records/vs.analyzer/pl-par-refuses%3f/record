@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/pl-par-refuses?
+source src/vs/analyzer.vs
+span sha256:e32e70d7ad26aa8c63a1d5cbae2eabc19771ae70fa8213e001bcf0a69cfa3a63 320
+module fn fn.wasm sha256:76cc58f8a68b50fa6f9a75a01ea14a852f03190c9082cb56fd19a95ccf43aef8 2250 kind=1
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PIPE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "js-nth"
+leaf fn 9 "form-count"
+leaf fn 10 "fn"
+leaf fn 11 "fn*"
+leaf fn 12 "vs.analyzer/pl-mentions-reduced?"
+leaf fn 13 "vs.analyzer/pl-range-parts"
+leaf fn 14 "vs.analyzer/pl-cursor"
+leaf fn 15 "gen"
+leaf fn 16 "inf"
+inline vs.analyzer/pl-on?
+inline vs.analyzer/pl-stops-early?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

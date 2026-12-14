@@ -1,0 +1,5 @@
+vs.analyzer/f1-fn-literal?
+vs.analyzer/pl-call-lit
+vs.analyzer/pl-env
+vs.analyzer/pl-row-bits
+vs.macros/defn-core

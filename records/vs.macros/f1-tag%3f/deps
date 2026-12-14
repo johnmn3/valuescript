@@ -1,0 +1,6 @@
+nil?
+not
+vs.macros/-f1-tag-step
+vs.macros/-sym
+vs.macros/-vec1
+vs.macros/defn-core

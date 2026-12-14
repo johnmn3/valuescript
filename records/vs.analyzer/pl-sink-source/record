@@ -1,0 +1,53 @@
+vs-record 1
+name vs.analyzer/pl-sink-source
+source src/vs/analyzer.vs
+span sha256:9a5d2d8f7893f3b484dec8dbc59f997285c432b111977ef4ecd528444b1b8c91 3135
+module fn fn.wasm sha256:045b0073d22aa8c7daa31cc7cf943333d992d03d4679538dd3d8e5af06a4ebd1 8955 kind=1
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PIPE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "form-count"
+leaf fn 9 "greater-than"
+leaf fn 10 "js-nth"
+leaf fn 11 "count"
+leaf fn 12 "vs.analyzer/f1-core-head?"
+leaf fn 13 "into"
+leaf fn 14 "vs.analyzer/pl-empty-target?"
+leaf fn 15 "vs.analyzer/f1-xf-steps"
+leaf fn 16 "reduce"
+leaf fn 17 "clojure.core"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "fn"
+leaf fn 20 "vs.analyzer/reader-symbol"
+leaf fn 21 "a__vs-f1s"
+leaf fn 22 "x__vs-f1s"
+leaf fn 23 "vs.analyzer/accumulator-2"
+leaf fn 24 "vs.analyzer/make-vector"
+leaf fn 25 "inc"
+leaf fn 26 "vs.analyzer/make-list"
+leaf fn 27 "vs.analyzer/accumulator-3"
+leaf fn 28 "eduction"
+leaf fn 29 "vs.analyzer/accumulator-4"
+leaf fn 30 "vs.analyzer/f1-emit-names-culprit"
+leaf fn 31 "vs.analyzer/f1-site"
+leaf fn 32 "mapv"
+leaf fn 33 "map"
+leaf fn 34 "filterv"
+leaf fn 35 "filter"
+leaf fn 36 "fn*"
+leaf fn 37 "vs.analyzer/pl-call-row"
+leaf fn 38 "vs.analyzer/reader-accum-new"
+leaf fn 39 "comp"
+leaf fn 40 "vs.analyzer/f1-into-form"
+inline vs.analyzer/f1-emit-names-ok?
+inline vs.analyzer/pl-on?
+inline vs.analyzer/pl-plain-fn?
+inline vs.analyzer/pl-silent?
+inline vs.analyzer/pl-vec-hof
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

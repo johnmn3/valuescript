@@ -1,0 +1,5 @@
+vs.analyzer/cost-anode
+vs.analyzer/cost-core
+vs.analyzer/cost-list
+vs.analyzer/cost-ty
+vs.macros/defn-core

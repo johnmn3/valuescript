@@ -2,26 +2,43 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-int-long
 source src/vs/jit_wasm.vs
 span sha256:8eb701545e6ebbf3c65c945cbc2566f761cf6baf1034f0919fbf583162f87dd7 1240
-module fn fn.wasm sha256:2f87d0745c39fb60a7c792a9d156a2ab4f01858db9b1cc38aa309240067b7ae6 2100 kind=1
+module fn fn.wasm sha256:1793d5882357b9f9c208cafbd3aab328570ce238c9263348367a31cdbdebe6d0 3873 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung"
 leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 5 "vs.jit-wasm/numbox-scratch"
-leaf fn 6 "vs.jit-wasm/-wcoff"
-leaf fn 7 "vs.jit-wasm/emit-gap"
-leaf fn 8 "vs.jit.wasm-builder/local-set"
-leaf fn 9 "vs.jit.wasm-builder/local-get"
-leaf fn 10 "vs.jit.wasm-builder/if-result"
-leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 12 "vs.jit-wasm/w5-emit-box-local"
-leaf fn 13 "vs.jit-wasm/wu-fi-d2"
-leaf fn 14 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "\x02:ok"
+leaf fn 7 "vs.jit-wasm/numbox-scratch"
+leaf fn 8 "vs.jit-wasm/-wcoff"
+leaf fn 9 "vs.jit-wasm/emit-gap"
+leaf fn 10 "w5-emit-box-local (double)"
+leaf fn 11 "w5-emit-box-local (long)"
+leaf fn 12 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "some?"
+leaf fn 16 "^:unboxed "
+leaf fn 17 ": a scalar is boxed at "
+leaf fn 18 "str"
+leaf fn 19 "\x02:def"
+leaf fn 20 "\x02:at"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "ex-info"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 25 "vs.jit-wasm/wu-fi-d2"
+leaf fn 26 "vs.jit-wasm/w5-emit-dcall"
 inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
+inline vs.jit.wasm-builder/if-result
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-set
+inline vs.jit.wasm-builder/wasm-buffer-drop
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

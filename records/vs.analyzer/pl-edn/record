@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/pl-edn
+source src/vs/analyzer.vs
+span sha256:2957c80f4bd627096dcfc411c58ff2fb2ded336aaaf5b8c6f06edd61a5cf2759 588
+module fn fn.wasm sha256:e342076bf70183869ddde602e6dd36b6e97ca5e3c17ee1fb3f1cd9ec7c6b2f01 2147 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "nil"
+leaf fn 2 "/"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader/keyword-ns"
+leaf fn 5 ":"
+leaf fn 6 "name"
+leaf fn 7 "vs.core/rt-char?"
+leaf fn 8 "vs.core/rt-ch-pr"
+leaf fn 9 "vs.analyzer/pl-edn-str"
+leaf fn 10 "("
+leaf fn 11 "vs.analyzer/pl-edn-all"
+leaf fn 12 ")"
+leaf fn 13 "["
+leaf fn 14 "]"
+leaf fn 15 "{"
+leaf fn 16 "}"
+leaf fn 17 "vs.analyzer/form-set?"
+leaf fn 18 "#{"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

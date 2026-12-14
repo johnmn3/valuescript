@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/pl-explain-form?
+source src/vs/analyzer.vs
+span sha256:c0986b407ea2f4be2b3520daa014750933bdfa49df00b9d9297e2dea27d41a96 418
+module fn fn.wasm sha256:6ff84d20a3c90f9f68323b930f8d3cb1eb94edb12619c1a2ec9d76707713d53a 2277 kind=1
+leaf fn 0 "pipeline-explain"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/pl-mode"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "VS_PIPE"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 12 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 13 "vs.analyzer/mx-macro-for-head"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/pl-on?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

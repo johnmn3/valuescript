@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/pl-into-target
+source src/vs/analyzer.vs
+span sha256:765465187f9b376771c6e1919025885785191789c8a28b65d716f9ad8eeffc5d 581
+module fn fn.wasm sha256:74ae0498e30177674997483c67db3c088588129f1af42cdec9d4f456444ba519 2194 kind=1
+leaf fn 0 "conj!"
+leaf fn 1 "values-equal"
+leaf fn 2 "clojure.core"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "transient"
+leaf fn 6 "vector"
+leaf fn 7 "vs.analyzer/form-set?"
+leaf fn 8 "set"
+leaf fn 9 "map"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

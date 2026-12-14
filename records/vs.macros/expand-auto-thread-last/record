@@ -1,12 +1,16 @@
 vs-record 1
 name vs.macros/expand-auto-thread-last
 source src/vs/macros.vs
-span sha256:f4040bf4c426d77a221ff6be5b7ff326302184fa43e15a738920b9576603d254 96
-module fn fn.wasm sha256:51436d413d2a52d4de5856a68393627ec9de771bddece4b3679c499446c6deeb 665 kind=1
-leaf fn 0 "vs.macros/transducify-thread"
-leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "vs.macros/path-step"
+span sha256:5c856be399a885e3f25b13b8160d98e136623ea17915d9958f90d9fce78d882b 131
+module fn fn.wasm sha256:d8e353e2eeec1f84ff00248a32378bbaff23dec2e7ebddb37f9c6a299cb44c3b 1091 kind=1
+leaf fn 0 "vs.macros/-xf-chain-ok"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.macros/transducify-thread"
+leaf fn 4 "vs.form-runtime/formCount"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.macros/path-step"
+inline vs.macros/-auto-chain-ok?
 inline vs.macros/path-thread
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

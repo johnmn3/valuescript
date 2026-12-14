@@ -5,6 +5,8 @@
 form-count
 form-nth
 nil?
+not
+nth
 reader-symbol-name
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-6
@@ -16,5 +18,10 @@ vs.analyzer/f1-why-off!
 vs.analyzer/f1-why-xs-off!
 vs.analyzer/f1-xf-steps
 vs.analyzer/make-vector
+vs.analyzer/pl-legal
+vs.analyzer/pl-off!
+vs.analyzer/pl-off-row!
+vs.analyzer/pl-on?
+vs.analyzer/pl-take-open
 vs.analyzer/reader-accum-new
 vs.macros/defn-core

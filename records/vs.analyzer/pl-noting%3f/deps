@@ -1,0 +1,6 @@
+deref
+nil?
+not
+vs.analyzer/pl-explaining
+vs.analyzer/pl-rows
+vs.macros/defn-core

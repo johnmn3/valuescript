@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/pl-fn-form
+source src/vs/analyzer.vs
+span sha256:003b74eb0ede9d06aa793a6598120cd2862b52ae24fdfa568c187ee2b96526a2 498
+module fn fn.wasm sha256:f89f2950ccf50a49a52628a4662a5fbe62c96c0c0e1f19c0fa1d8392bd977cf8 1734 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "local"
+leaf fn 4 "vs.reader-host/keyword"
+leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 9 "vs.analyzer-scope/nsc-core-referred?"
+leaf fn 10 "clojure.core"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/pl-k
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

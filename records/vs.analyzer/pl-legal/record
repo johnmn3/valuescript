@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/pl-legal
+source src/vs/analyzer.vs
+span sha256:77803b23aaa55e910842b1c9e5918f64c788c100b2fb381fef68b34b696a238f 637
+module fn fn.wasm sha256:ef3c972d56bc113a37734324c02b8adcb4691638520bbab94f1eeb93ea509277 2058 kind=1
+leaf fn 0 "vs.analyzer/pl-stage-rows"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "silent-stages"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.analyzer/pl-call-row"
+leaf fn 7 "throwing-stages-silent-rf"
+inline vs.analyzer/pl-row-within?
+inline vs.analyzer/pl-silent?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

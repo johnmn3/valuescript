@@ -1,11 +1,11 @@
 +
 <
 =
-assoc
 conj
 count
 deref
 nth
 reset!
 vs.analyzer/eo-rch
+vs.analyzer/eo-vset
 vs.macros/defn-core

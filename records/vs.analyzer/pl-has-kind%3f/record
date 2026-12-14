@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/pl-has-kind?
+source src/vs/analyzer.vs
+span sha256:15cc0f953e1ca74f39d4fce25f464ff1fd29e36d6f91d6704fde79f0cda60a82 124
+module fn fn.wasm sha256:fb6865315ca40b434824efe7b9901624dd5f61fec656920cb8e1f154d2c27f1f 692 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,28 @@
+vs-record 1
+name vs.macros/expand-pipeline-explain
+source src/vs/macros.vs
+span sha256:7bda1865e2a23fd5466538d338f45198af9d1330d2afa2370e9a88b79830b361 176
+module fn fn.wasm sha256:23542ab515345ea8ec3c9859d33b14fc916eb462f4bf4d55a55a3b0ff34ea070 2050 kind=1
+leaf fn 0 "quote"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "pipeline"
+leaf fn 3 "vs"
+leaf fn 4 "vs.reader-host/keyword"
+leaf fn 5 "refused"
+leaf fn 6 "not-walked"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.macros/-fnth"
+leaf fn 13 "vs.form-runtime/makeVector"
+leaf fn 14 "vs.macros/-make-map"
+leaf fn 15 "vs.form-runtime/makeList"
+inline vs.macros/-kw
+inline vs.macros/-list2
+inline vs.macros/-sym
+inline vs.macros/-vec1
+inline vs.macros/-vec4
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

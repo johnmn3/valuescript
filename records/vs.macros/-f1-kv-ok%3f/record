@@ -1,0 +1,20 @@
+vs-record 1
+name vs.macros/-f1-kv-ok?
+source src/vs/macros.vs
+span sha256:11afbed35e218c7a726afc31463f9f8e00d6b5fdf2c3fe3e78b5a97660677d5e 644
+module fn fn.wasm sha256:6c393fe50f9ad471d70758065ead47c3189cab656ab38b7f0920ca70201d2075 3098 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vs.macros/-f1-kv-read"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.macros/-f1-binder-head?"
+leaf fn 7 "vs.macros/-f1-mentions-sym?"
+leaf fn 8 "vs.macros/-f1-kv-ok?"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.reader-host/isSet"
+inline vs.macros/-coll-form?
+inline vs.macros/-f1-sym-is?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/pl-stops-early?
+source src/vs/analyzer.vs
+span sha256:8971d4c610860768193080d6bccffacbe1381196abdadd1681d05765d331f691 82
+module fn fn.wasm sha256:b87e0e8c1155c9a2e5da2531e5b40f622a9c56612d59eb44af2228ed5bee84b9 1269 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "values-equal"
+leaf fn 4 "fn*"
+leaf fn 5 "vs.analyzer/pl-mentions-reduced?"
+inline vs.analyzer/f1-fn-lit-form?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

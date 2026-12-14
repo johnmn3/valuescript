@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/pl-take-open
+source src/vs/analyzer.vs
+span sha256:29e653580126f6e26718da9e9737f61860f6ca33b907cd411476a4074521397a 292
+module fn fn.wasm sha256:e27cdf4ded04346222a3643ee534a10d8d87e009b08fb3a61662486c8889906c 1160 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "take"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/__vs-isNumberForm"
+leaf fn 5 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

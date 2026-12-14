@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/-f1-plain-val?
+source src/vs/macros.vs
+span sha256:59a165ecd65076c4f001b6d65f289ec4a08070576a5726e10645743409bd324e 561
+module fn fn.wasm sha256:ca39433d7d42b2c36eabc7a239491037d4be4bfe219df55a0e382797925fd0af 3706 kind=1
+leaf fn 0 "number?"
+leaf fn 1 "vs.form-runtime/isVector"
+leaf fn 2 "vs.form-runtime/isList"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.macros/-strict-eq"
+leaf fn 8 "vs.macros/-f1-plain-head?"
+leaf fn 9 "&destructure"
+inline vs.macros/-f1-in?
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

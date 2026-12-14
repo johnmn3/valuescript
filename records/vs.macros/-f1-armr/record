@@ -1,0 +1,54 @@
+vs-record 1
+name vs.macros/-f1-armr
+source src/vs/macros.vs
+span sha256:b28973b08a56d9da31fad9f42e97fc8cbfa1cc85f1a5314bebd35f8836247728 1663
+module fn fn.wasm sha256:caefc6eaad29710dc49ca15c6c292cbd2c43eaaf74d1bae08b7ae2ca4b2010fc 13297 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "lo"
+leaf fn 2 "__f"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "en"
+leaf fn 6 "i"
+leaf fn 7 "acc"
+leaf fn 8 "inf"
+leaf fn 9 "vs.macros/-strict-eq"
+leaf fn 10 "lit"
+leaf fn 11 "up"
+leaf fn 12 "+"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "vs.form-runtime/isVector"
+leaf fn 16 "vs.form-runtime/isList"
+leaf fn 17 "vs.form-runtime/formCount"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf fn 19 "down"
+leaf fn 20 "inc"
+leaf fn 21 "vs.macros/-f1-body"
+leaf fn 22 "vs.macros/-f1-exit"
+leaf fn 23 "vs.macros/-f1-head"
+leaf fn 24 "loop"
+leaf fn 25 "vs.macros/-f1-lb"
+leaf fn 26 "if"
+leaf fn 27 ">"
+leaf fn 28 "<"
+leaf fn 29 "long"
+leaf fn 30 "vs.form-runtime/makeVector"
+leaf fn 31 "int?"
+leaf fn 32 "clojure.core"
+leaf fn 33 "1"
+leaf fn 34 "range"
+leaf fn 35 "let"
+leaf fn 36 "vs.macros/-f1-arm3"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-core-sym
+inline vs.macros/-f1-t
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

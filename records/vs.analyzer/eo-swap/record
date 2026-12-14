@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-swap
 source src/vs/analyzer.vs
 span sha256:68f3cf73ae1a7f79e9ef1dae24d5d5e70a790f1ee6e4b29cced00238be9f0c17 812
-module fn fn.wasm sha256:4d63aeac9858b3c6d56b4b5ab203ad82bf68d3170bec1829967c07d3f5ff0575 2818 kind=1
+module fn fn.wasm sha256:58f4921863ba740bc2551733ab65307f3bac2ef53f835511fb9f61852d9d7419 2335 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/eo-lab"
 leaf fn 2 "lookup-value"
@@ -27,17 +27,15 @@ leaf fn 20 "vs.analyzer/make-list"
 leaf fn 21 "w"
 leaf fn 22 "vs.analyzer/eo-cell!"
 leaf fn 23 "values-equal"
-leaf fn 24 "vs.analyzer/eo-rph"
-leaf fn 25 "assoc"
-leaf fn 26 ""
-leaf fn 27 "vs.core/rt-vec-lit"
-leaf fn 28 "vs.analyzer/eo-store!"
-leaf fn 29 "@"
-leaf fn 30 "vs.analyzer/eo-ext"
+leaf fn 24 "vs.analyzer/eo-rph-add!"
+leaf fn 25 ""
+leaf fn 26 "vs.core/rt-vec-lit"
+leaf fn 27 "vs.analyzer/eo-store!"
+leaf fn 28 "@"
+leaf fn 29 "vs.analyzer/eo-ext"
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-rooted?
-inline vs.analyzer/eo-rph-add!
 inline vs.analyzer/eo-site-root!
 inline vs.analyzer/eo-unknown-call
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

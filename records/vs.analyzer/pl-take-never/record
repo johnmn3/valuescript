@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/pl-take-never
+source src/vs/analyzer.vs
+span sha256:3cbedd8430c0f3a02b74a9ef51d3c707eef4d8ec1d18a245a9057f49f843e56e 294
+module fn fn.wasm sha256:39cd92b996008c512a28486bf1a659d5c0465a67868b97b0cb1ad0b55f2b1bbd 1160 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "take"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/__vs-isNumberForm"
+leaf fn 5 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

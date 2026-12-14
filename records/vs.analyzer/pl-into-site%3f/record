@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/pl-into-site?
+source src/vs/analyzer.vs
+span sha256:f674fa7007b7904fb09096dc20a4a4883d1a094f75d2d5340f6d79a8d74563b8 66
+module fn fn.wasm sha256:40611c31205dd5082661f4b3083568301c04c2c50b84728edbe670992a5c7749 511 kind=1
+leaf fn 0 "vs.analyzer/pl-into-target"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

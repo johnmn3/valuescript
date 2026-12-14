@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/pl-rows
+source src/vs/analyzer.vs
+span sha256:b4b1bdfc4bc5869e026eccdb7ab6ea58807b2b77e3ba621a1cc724d7a062885d 24
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

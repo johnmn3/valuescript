@@ -1,0 +1,9 @@
+vs-record 1
+name vs.macros/-f1-sym-is?
+source src/vs/macros.vs
+span sha256:6994d993611dd6d0dc3946be107aed8dcaa2a5ba94c191369c8d26a797ccae1a 113
+module fn fn.wasm sha256:884a0aaa198bffe8cb7338bc6ee913fe51c7bfa4ec622eff25a39fb1a50cd803 1023 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

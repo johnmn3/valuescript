@@ -1,0 +1,7 @@
+=
+nil?
+nth
+vector?
+vs.analyzer/ty-read
+vs.macros/cond-core
+vs.macros/defn-core

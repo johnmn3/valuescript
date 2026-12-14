@@ -1,0 +1,5 @@
+reset!
+vs.analyzer/pl-rows
+vs.analyzer/pl-rows-n
+vs.analyzer/reader-accum-new
+vs.macros/defn-core

@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/-f1-kv-call
+source src/vs/macros.vs
+span sha256:6fa1deb7edc44b023a790b3abda9b77eca56968bb8fd705c8c55e424bd2b0458 848
+module fn fn.wasm sha256:f6cefac6165dc0f335a93cfecf6b1eab184526ba53c2d0b8a78e7e95b51ead01 5904 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.form-runtime/isVector"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "&"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "let"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "vs.macros/-f1-kv-shadows?"
+leaf fn 14 "vs.macros/-f1-kv-ok?"
+leaf fn 15 "vs.macros/-f1-kv-sub"
+inline vs.macros/-acc-into
+inline vs.macros/-acc-onto
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc2
+inline vs.macros/-f1-plain-sym?
+inline vs.macros/-make-list
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

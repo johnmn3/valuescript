@@ -1,0 +1,5 @@
+nil?
+vs.analyzer/pl-type-head
+vs.analyzer/pl-var-name
+vs.analyzer/ty-summary
+vs.macros/defn-core

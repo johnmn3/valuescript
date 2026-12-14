@@ -1,0 +1,8 @@
+=
+reader-symbol?
+vs.analyzer/f1-core-head?
+vs.analyzer/f1-fn-lit-form?
+vs.analyzer/param-use
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,11 @@
++
+<
+conj
+form-count
+form-nth
+vs.analyzer/pl-call-row
+vs.analyzer/pl-kind-name
+vs.analyzer/pl-row-asked?
+vs.analyzer/pl-stage-arity
+vs.core/rt-supersede
+vs.macros/defn-core

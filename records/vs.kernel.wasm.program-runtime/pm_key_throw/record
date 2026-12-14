@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_key_throw
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0afdd9ce60ad597d0b64ee7b666f6ef1e1a14a4e35208db73bc2538200060710 170
-module kbody k1.body sha256:e089d1f8ec0574f6f6e418cf6675bfcf13e4d3a6ae84b6182b241329226cd5a4 24 mode=k1
+module kbody k1.body sha256:3e336c13d3455b41abae14ad41e13d2b0f1741ec1759f937d37c03f0f8fc4d3b 24 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

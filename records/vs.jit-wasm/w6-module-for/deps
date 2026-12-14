@@ -1,4 +1,5 @@
 =
+vs.core/rt-drop-own
 vs.jit-wasm/emit-gap
 vs.jit-wasm/ir-type-key
 vs.jit-wasm/w5-code-begin

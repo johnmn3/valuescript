@@ -1,0 +1,19 @@
+vs-record 1
+name vs.meter.schedule/host
+source src/vs/meter/schedule.vs
+span sha256:fdf993174f8471efbed508fd5f3bcbad637182fbbd681c28e75bb0be2a83d363 160
+module fn fn.wasm sha256:abacbcdbc50f6737d05ce6dd6caef64e02096a183ed7af999068bad50ccab3b9 675 kind=1
+leaf fn 0 "\x02:verbs"
+leaf fn 1 "\x02:unit"
+leaf fn 2 "\x02:byte"
+leaf fn 3 "\x02:measure"
+leaf fn 4 "\x02:frame"
+leaf fn 5 "\x02:answer"
+leaf fn 6 "\x02:event"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "\x02:charge"
+leaf fn 9 "\x02:status"
+leaf fn 10 "\x02:uncalibrated"
+leaf fn 11 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/pl-sym-named?
+source src/vs/analyzer.vs
+span sha256:7b44858e42ae7341ee926ae9d8fafddc3f16b880d8718de51c548b5f7ff8e1f2 128
+module fn fn.wasm sha256:104f1a411c32cfbfd2898a82aa7602b7ada788d63c15bd94948e54c9c79b6a57 715 kind=1
+leaf fn 0 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

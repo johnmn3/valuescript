@@ -1,0 +1,10 @@
+=
+>
+form-count
+form-list?
+form-nth
+form-vector?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/f1-fn-lit-form?
+vs.macros/defn-core

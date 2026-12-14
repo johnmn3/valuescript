@@ -1,0 +1,29 @@
+vs-record 1
+name vs.macros/-f1-range-form
+source src/vs/macros.vs
+span sha256:71be47614a734fa1026e671451e6f3b2d5abef14e3f6430e8e79d708d431a22d 443
+module fn fn.wasm sha256:d7317ae6e6c97ead2aeee61519812e9c4c004e75a1d42d845a6774de2ebf2a33 4381 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "lit"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "0"
+leaf fn 4 "range"
+leaf fn 5 "clojure.core"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "1"
+leaf fn 14 "2"
+inline vs.macros/-acc1
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-make-list
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

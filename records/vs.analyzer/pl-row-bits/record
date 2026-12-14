@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/pl-row-bits
+source src/vs/analyzer.vs
+span sha256:b617fc6faf48cbb1f9c9721971924ffe8f2d960539337132bbbe3c047da4f62e 193
+module fn fn.wasm sha256:4d008ef0d4bcd4c6eb8de8b9bfb13e61f76cb1916cb51393fdac38ad8b4d220c 814 kind=1
+leaf fn 0 "vs.analyzer/eo-form-in-env"
+leaf fn 1 "vs.analyzer/eo-lab"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.analyzer/eo-lat"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/eo-fuel"
+leaf fn 7 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

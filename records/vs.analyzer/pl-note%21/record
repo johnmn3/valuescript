@@ -1,0 +1,39 @@
+vs-record 1
+name vs.analyzer/pl-note!
+source src/vs/analyzer.vs
+span sha256:5e46c94dc4b487ddfa47f93f1bfaa2381db90c212f4b07440bfcc9a126e14a35 1218
+module fn fn.wasm sha256:6840af0bb9ecb405456640443417cf59fb6ba53431be880dd8d1c40129cf9839 4017 kind=1
+leaf fn 0 "vs.analyzer/pl-thread"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/pl-chunk"
+leaf fn 4 "vs.analyzer/pl-srcsink"
+leaf fn 5 "reset!"
+leaf fn 6 "js-nth"
+leaf fn 7 "form-count"
+leaf fn 8 "vs.analyzer/f1-walk"
+leaf fn 9 "first--mark"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.f1"
+leaf fn 12 "vs.analyzer/f1-sites"
+leaf fn 13 "reduce"
+leaf fn 14 "greater-than"
+leaf fn 15 "->>"
+leaf fn 16 "vs.analyzer/f1-core-head?"
+leaf fn 17 "vs.analyzer/f1-xthread-form?"
+leaf fn 18 "vs.analyzer/f1-step-kind-x"
+leaf fn 19 "identity"
+leaf fn 20 "vs.analyzer/pl-off"
+leaf fn 21 "vs.analyzer/pl-letsrc"
+leaf fn 22 "vs.analyzer/pl-holds?"
+leaf fn 23 "vs.analyzer/accumulator-2"
+leaf fn 24 "vs.analyzer/make-vector"
+leaf fn 25 "vs.analyzer/pl-ir"
+leaf fn 26 "vs.analyzer/pl-out"
+leaf fn 27 "vs.analyzer/reader-accum-new"
+leaf fn 28 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/f1-first-mark?
+inline vs.analyzer/pl-chain-threaded?
+inline vs.analyzer/pl-push!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

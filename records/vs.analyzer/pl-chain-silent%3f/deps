@@ -1,0 +1,12 @@
++
+<
+form-count
+form-list?
+form-nth
+not
+vs.analyzer/pl-kind-name
+vs.analyzer/pl-silent?
+vs.analyzer/pl-step-row
+vs.analyzer/pl-why-off!
+vs.macros/defn-core
+vs.macros/is-transducible?

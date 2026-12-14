@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/pl-law0
+source src/vs/analyzer.vs
+span sha256:9b665e671aa5702ca3b1e1d7dcb10db5122222af308154bddf97746001aed265 63
+module fn fn.wasm sha256:8dcfe17dd6f6b21cc1efb43e362645bb2bca65080b1a31928fa4416779e4f3b8 508 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "vs.analyzer/reader-map"
+leaf fn 2 "law"
+leaf fn 3 "vs.reader-host/keyword"
+leaf fn 4 "vs.analyzer/accumulator-2"
+leaf fn 5 "vs.analyzer/make-vector"
+inline vs.analyzer/pl-law
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

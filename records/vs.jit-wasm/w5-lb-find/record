@@ -1,0 +1,23 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-find
+source src/vs/jit_wasm.vs
+span sha256:5b9236aaeb74c0e3fb0028919ea6c820479e0e22c79fbffd8de29da4ceb0215a 731
+module fn fn.wasm sha256:3ce72a7e3fb61eb0fb036160f2667cd2a905900f4297cf4c7e21b9f4589d3a97 2035 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "test"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-lb-cmp-local"
+leaf fn 4 "then"
+leaf fn 5 "vs.jit-wasm/w5-lb-find"
+leaf fn 6 "else"
+leaf fn 7 "forms"
+leaf fn 8 "vs.jit-wasm/ir-count"
+leaf fn 9 "body"
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

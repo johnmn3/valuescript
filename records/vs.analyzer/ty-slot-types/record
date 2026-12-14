@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ty-slot-types
+source src/vs/analyzer.vs
+span sha256:3e3700f267ca209ee5579b95f77d320305b781b51b11465cf2da93f0b6e75817 210
+module fn fn.wasm sha256:5eff0a8573cccda49517980405e11870d9b64f7760aaa5cc20d2d856a51734b1 406 kind=1
+leaf fn 0 "vs.analyzer/ty-frames"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

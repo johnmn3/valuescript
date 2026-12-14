@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/pl-empty-target?
+source src/vs/analyzer.vs
+span sha256:e07f112ad4b418a3cf74a0467fbadc54e566aabdc02db362ba6d341771bf72cd 193
+module fn fn.wasm sha256:efab566574f6c75f2bee2070b09d9fe96f32d1cabf2e7ba2c83cf7700c923e51 1577 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/reader-form-meta-form"
+leaf fn 3 "vs.analyzer/pl-mode"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "VS_PIPE"
+leaf fn 7 "System/getenv"
+leaf fn 8 "0"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.analyzer/form-set?"
+inline vs.analyzer/pl-on?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

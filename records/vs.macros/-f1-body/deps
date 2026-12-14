@@ -1,6 +1,7 @@
 +
 <
 >
+nil?
 vs.form-runtime/formCount
 vs.macros/-core-sym
 vs.macros/-f1-apply
@@ -17,6 +18,7 @@ vs.macros/-f1-st-pos
 vs.macros/-f1-sv-set
 vs.macros/-f1-svs
 vs.macros/-f1-t
+vs.macros/-f1-tag-step
 vs.macros/-f1-tj
 vs.macros/-fnth
 vs.macros/-list2
@@ -29,3 +31,4 @@ vs.macros/-vec2
 vs.macros/-vec4
 vs.macros/cond-core
 vs.macros/defn-core
+vs.reader-host/sym

@@ -1,0 +1,33 @@
+vs-record 1
+name vs.macros/-f1-kv-arm
+source src/vs/macros.vs
+span sha256:f2f84150eb0af107510fc2d0da15a511bed1f4e09f50fa87b2ad44235b546726 805
+module fn fn.wasm sha256:8503c3ed9b9d5efff29dc76f862da6db16741f51f26f23792918cc4dc313e684 2781 kind=1
+leaf fn 0 "kacc"
+leaf fn 1 "__f"
+leaf fn 2 "str"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "kk"
+leaf fn 5 "kv"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/formCount"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "vs.macros/-f1-kv-body"
+leaf fn 14 "rt-map-reduce-kv"
+leaf fn 15 "vs.core"
+leaf fn 16 "fn"
+leaf fn 17 "vs.form-runtime/makeList"
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-f1-t
+inline vs.macros/-list3
+inline vs.macros/-make-list
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-vec3
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

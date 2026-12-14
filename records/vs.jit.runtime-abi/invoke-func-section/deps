@@ -1,2 +1,3 @@
+vs.jit.runtime-abi/typed-fidx
 vs.jit.wasm-builder/func-section-many
 vs.macros/defn-core

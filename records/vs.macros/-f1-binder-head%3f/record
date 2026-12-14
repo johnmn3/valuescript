@@ -1,0 +1,23 @@
+vs-record 1
+name vs.macros/-f1-binder-head?
+source src/vs/macros.vs
+span sha256:e0c78a3fc570151e6e0b44036fc2ca83b6d78cc5b17a948217845e9fd53936ea 462
+module fn fn.wasm sha256:4522091d946d36cacae040c0ebd3334cca54ece03bfbec8489ed46c20cb8b31b 6225 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "fn*"
+leaf fn 3 "let"
+leaf fn 4 "loop"
+leaf fn 5 "letfn"
+leaf fn 6 "binding"
+leaf fn 7 "for"
+leaf fn 8 "doseq"
+leaf fn 9 "dotimes"
+leaf fn 10 "if-let"
+leaf fn 11 "when-let"
+leaf fn 12 "if-some"
+leaf fn 13 "when-some"
+leaf fn 14 "quote"
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

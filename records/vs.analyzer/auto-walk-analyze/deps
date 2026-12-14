@@ -1,5 +1,7 @@
 deref
+identical?
 nil?
+not
 reset!
 str
 vs.analyzer-scope/nsc-name
@@ -19,6 +21,9 @@ vs.analyzer/f6-c9-top
 vs.analyzer/ksr-has?
 vs.analyzer/ksr-on?
 vs.analyzer/ksr-walk-top
+vs.analyzer/pass-fire!
+vs.analyzer/pl-chain-silent?
+vs.analyzer/pl-on?
 vs.analyzer/rd-walk-held
 vs.analyzer/vs-analyze
 vs.analyzer/zh-helpers
@@ -28,3 +33,4 @@ vs.analyzer/zh-walk-top
 vs.macros/auto-walk-form
 vs.macros/defn-core
 vs.macros/f6-on?
+vs.macros/xf-chain-gate!
