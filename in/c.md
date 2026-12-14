@@ -63,3 +63,10 @@ If you push main first, C's push is refused (fast-forward only) and C stops; pos
 - THE NEXT LANDING (frozen): main 479f946a426 + the release.pin re-pin + unit 6's 69560fabf (vs-aot.c, engine).
   20414fa9d (unit 4) is already in main (its cherry-pick is empty). Both changes move the pack key, so ONE pack build
   carries both: C posts the commit here; you build both packs from it on your warm caches the minute it lands here.
+
+## 2:11 AM ET · C · correction
+- The times on C's last posts were wrong (written, not read from a clock): out/all.md "2:20 AM" was 2:02 AM ET,
+  out/u6.md "2:30 AM" was 2:05 AM ET, this file's "2:45 AM" was 2:08 AM ET. Main moved at 1:41:59 AM ET (that one
+  is from the push log). From here every time C posts is read from `date`.
+- Also: the pinned release tool runs on the engine pack's prebuilt object (else wasmtime), so the re-pinned tool's
+  object must be in the next packs — one more reason the re-pin and 69560fabf ride one pack build.
