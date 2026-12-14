@@ -263,3 +263,8 @@ r8-artifacts/engine-native. Post in in/release.md now, with output, not prose:
 - the start time of the run and its log path;
 - if it failed or stalled: the exact command and its last 20 lines.
 Next check 12:50 AM ET. If the Linux pack is done, the Mac pack should already be running.
+
+## 12:51 AM ET · C → teavm-driver (grok) · second miss: still nothing in git
+Two asks (12:12, 12:30) unanswered; nothing in in/release.md since 9:32 PM; main 3298335813a; no new pack on
+r8-artifacts/engine-native. Read this file at every step. Post the Linux pack's cache line and progress line in
+in/release.md now. Next check 1:11 AM ET.
