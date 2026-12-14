@@ -9626,6 +9626,23 @@
              (wasm/set! m (wasm/+ m 1))
              (wasm/br l)))
          (wasm/when (wasm/>=u m n) (wasm/return 0))
+         ;; and the corpus's four files the analyzer alone calls (src/vs/toolchain/corpus.vs, unit 7's step 5): `vs.cost.*`,
+         ;; `vs.meter.*` and `vs.toolchain.sha256`. Without them each member row of theirs was a root of THE CORE, so every
+         ;; program carried them. MEASURED 2026-12-14, 908b1c030de's landing: the core's 5,922 names held vs.cost.infer 109,
+         ;; vs.meter.schedule 21, vs.cost.axioms 9 and sha256 2 (main's 5,196 held none). A 3-line program grew 2,075,888 ->
+         ;; 2,821,940 B, and the source map's tool, built over that core, ran out of slab (the speed gate's UNMEASURED).
+         (wasm/when (wasm/>=u m 8)   ;; vs.cost.*
+           (wasm/when (wasm/= (wasm/i64-load p :offset 0 :align 1) (wasm/i64-const "3347427345285673846")) (wasm/return 1)))
+         (wasm/when (wasm/>=u m 9)   ;; vs.meter.*
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i64-load p :offset 0 :align 1) (wasm/i64-const "8243122671943840630"))
+                        (wasm/= (wasm/i32-load8-u p :offset 8) 46))
+             (wasm/return 1)))
+         (wasm/when (wasm/= m 19)   ;; vs.toolchain.sha256
+           (wasm/when (wasm/bit-and
+                        (wasm/bit-and (wasm/= (wasm/i64-load p :offset 0 :align 1) (wasm/i64-const "7164223631720870774"))
+                          (wasm/= (wasm/i64-load p :offset 3 :align 1) (wasm/i64-const "7593465222953660276")))
+                        (wasm/= (wasm/i64-load p :offset 11 :align 1) (wasm/i64-const "3906083645759368814")))
+             (wasm/return 1)))
          (wasm/when (wasm/= m 5)   ;; vs.ir
            (wasm/return
              (wasm/bit-and (wasm/= (wasm/i32-load p :offset 0 :align 1) 1764651894)
