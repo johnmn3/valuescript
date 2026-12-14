@@ -512,12 +512,13 @@
 (def kernel-prefix-name-labels
   {"js/process.env." #{"wasi:cli/environment"}})
 (def kernel-by-name-rows
-  #{"lookup-value"
-    "lookup-value/L"
-    "vs.core/rt-ptc-call1"
-    "vs.core/rt-ptc-call2"
-    "vs.core/rt-ptc-call3"
-    "vs.core/rt-ptc-fn"})
+  ;; each name cut from a longer constant (`cut-text`): never the bare text of a by-name row
+  #{(subs "lookup-value " 0 12)
+    (subs "lookup-value/L " 0 14)
+    (subs "vs.core/rt-ptc-call1 " 0 20)
+    (subs "vs.core/rt-ptc-call2 " 0 20)
+    (subs "vs.core/rt-ptc-call3 " 0 20)
+    (subs "vs.core/rt-ptc-fn " 0 17)})
 ;; END KERNEL-TABLE
 
 (defn- label-text [l] (pr-str l))
@@ -527,13 +528,23 @@
        (str/join "\n   " (map (fn [k] (str (pr-str k) " " (set-text (get m k)))) (sort (keys m))))
        "})\n"))
 
+(defn- cut-text
+  "a by-name row's name as source text, cut from the name and one space: `(subs \"<name> \" 0 <length>)`. A bare
+   constant equal to a by-name row's name is that row's closure cid in THE LINK (rule (3), boot.vs $lk_dsite), and the
+   core walk of every program that requires this namespace takes the coarse fallback. MEASURED on pair u4pair3
+   (2563b95a84b4c148), a program requiring only this namespace: E 896 14156 33687841 0 with the bare names"
+  [nm]
+  (str "(subs " (pr-str (str nm " ")) " 0 " (count nm) ")"))
+
 (defn table-text
   "the KERNEL-TABLE block of this file for a `derive-kernel` result"
   [d]
   (str (map-text "kernel-labels" (:labels d))
        (map-text "kernel-name-labels" (:names d))
        (map-text "kernel-prefix-name-labels" (:prefixes d))
-       "(def kernel-by-name-rows\n  #{" (str/join "\n    " (map pr-str (sort (:by-name-rows d)))) "})\n"))
+       "(def kernel-by-name-rows\n"
+       "  ;; each name cut from a longer constant (`cut-text`): never the bare text of a by-name row\n"
+       "  #{" (str/join "\n    " (map cut-text (sort (:by-name-rows d)))) "})\n"))
 
 ;; ── the one table ────────────────────────────────────────────────────────────────────────────────────────────────────
 

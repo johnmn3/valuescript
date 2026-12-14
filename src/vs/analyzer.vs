@@ -10285,7 +10285,7 @@
         out))))
 ;; ── unit 4's compile-side surface (U4 3.2): a definition's row from its arities' ninth field ──
 (defn caps-row-of [es]   ;; {:caps #{} :direct {cap host} :path {cap [q … host]} :cons #{}} over entries es
-  (loop [k 0 caps (hash-set) path {} direct {} cons (hash-set)]
+  (loop [k 0 caps #{} path {} direct {} cons #{}]
     (if (< k (count es))
       (let [e (nth es k)
             cs (if (< (count e) 9) [] (nth e 8))
@@ -10293,14 +10293,14 @@
                 (if (< i (count cs))
                   (let [c (nth cs i) cap (nth c 0) p (nth c 1)]
                     (if (string-starts-with? cap ":")
-                      (recur (+ i 1) caps path direct (conj cons (keyword (substring-from cap 1))))
-                      (recur (+ i 1) (conj caps cap)
+                      (recur (+ i 1) caps path direct (vs.core/rt-set-assoc cons (keyword (substring-from cap 1))))
+                      (recur (+ i 1) (vs.core/rt-set-assoc caps cap)
                              (if (contains? path cap) path (vs.core/rt-passoc path cap p))
                              (if (if (= (count p) 2) (not (contains? direct cap)) false) (vs.core/rt-passoc direct cap (nth p 1)) direct)
                              cons)))
-                  [caps path direct (if (eo-has? (nth e 3) 1) (conj cons (keyword "alloc")) cons)]))]
+                  [caps path direct (if (eo-has? (nth e 3) 1) (vs.core/rt-set-assoc cons (keyword "alloc")) cons)]))]
         (recur (+ k 1) (nth r 0) (nth r 1) (nth r 2) (nth r 3)))
-      (hash-map :caps caps :direct direct :path path :cons cons))))
+      {:caps caps :direct direct :path path :cons cons})))
 (defn caps-row [nsc qname] (caps-row-of (eo-entries-of qname)))   ;; this compile's row of qname (nsc: unit 1's, unread)
 (defn caps-compile-check [src opts]   ;; {:rows {qname row}} of every definition of src, in a fresh compile
   (let [saved (deref eo-table)]
@@ -10311,7 +10311,7 @@
                    (let [q (nth qs i)] (recur (+ i 1) (vs.core/rt-passoc m q (caps-row-of (eo-entries-of q)))))
                    m))]
       (reset! eo-table saved)
-      (hash-map :rows rows))))
+      {:rows rows})))
 (defn eo-infer-source [src]   ;; {qname [summary …]}, a summary an arity. A fresh compile: its table is its own
   (let [saved (deref eo-table)]
     (reset! eo-table nil)

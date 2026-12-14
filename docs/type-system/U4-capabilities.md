@@ -785,6 +785,35 @@ the pair as builder in its own `VS_AOT_CACHE`: u4_labels' three xfail rows and `
 `test/vs/u4_labels_test.vs`, unit 3's three files, and the 43 E rows re-derived on it.
 
   The xfail rows stay in xfail; nothing is claimed beyond compile.
+
+**The third probe pair (u4pair3, `byform VALID 23719550 B sha 2563b95a84b4c148`, over `697bfb3208f`; built 1:43:45 to
+2:03:12 PM ET 2026-12-14, 1167 s) and its two producers, both unit 4's.**
+- **Measured on it:** the 3-line program reads `E 10740 418532 0 0`. Every unit 4 test walled. In the xfail u4_labels,
+  the compile ran out of slab at `E 896 14156 33687841 0`. test/vs/u4_labels read `compile rc 75: X 2 0 5121
+  vs.core/__vs-eveHashMapRawArr`.
+- **Producer 1: the core walk's coarse fallback (THE LINK's rule (3), boot.vs `$lk_dsite`).**
+  - The KERNEL-TABLE block's `kernel-by-name-rows` held the bare names of the by-name rows: `lookup-value`,
+    `lookup-value/L` and `vs.core/rt-ptc-call1`…`fn`.
+  - A constant whose text keys a closure row becomes that row's cid. So every program requiring vs.toolchain.caps
+    took the fallback: … `prog:vs.core/rt-ptc-call1` → `prog:lookup-value` → `host.var-or-fn-value` → `clo0`.
+  - The one-require bisection on the pair:
+    - vs.analyzer `E 12631 495291 0 0`
+    - vs.cap `E 11443 453758 0 0`
+    - vs.toolchain.records `E 11679 461598 0 0`
+    - vs.toolchain.caps `E 896 14156 33687841 0`: 17,318,173 B, 252 s
+    - vs.toolchain.release `E 896 14156 33687841 0`, through caps
+  - The fix: `table-text` writes each name cut from the name and one space (`cut-text`: `(subs "<name> " 0 <len>)`),
+    and the block is regenerated to match.
+  - The same probe with the cut, on the same pair: `E 12563 506063 0 0`, 4,662,557 B, 92 s.
+- **Producer 2: the unserved bridge.**
+  - `caps-row-of` and `caps-compile-check` built their sets with `(hash-set)` and their maps with `(hash-map …)`.
+  - In builder code those are the bare leaves "hash-set" and "hash-map", which reach `vs.core/__vs-eveHashMapRawArr`.
+    The builder does not serve it (jit_wasm.vs).
+  - `caps-row-of` also `conj`ed onto a set. Unit 3 measured that this traps in member code (`8ff3f7acf2e`).
+  - The fix uses the base's idioms: `#{}` and map literals (`vs.core/rt-setof-own`, `vs.core/rt-kvmap-own`), with
+    elements added by `vs.core/rt-set-assoc`.
+  - Unit 3's five sites of the same kind are unit 3's (ts/unit-3 `95661a5e91c`, `8ff3f7acf2e`). The fourth pair takes
+    them by merging ts/unit-3, as this branch did three times before (`0819694601c`, `2019c6b9306`, `b7c293e16be`).
 ### 3.1 The eval-store unit (assigned by the coordinator, 2026-12-12 8:07 AM ET)
 
 The coordinator's words (`ts/mailbox` out/u4.md): "The eval-store defect is yours, as a unit: in eval, (var ns/f) of
