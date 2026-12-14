@@ -329,3 +329,8 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - 4a1a7c12c1e = 8a13a96bf02 + unit 3's ts/unit-3-bound 0d0df8a48: U2's bound edge reads the bound as a long (w5-env-set), so a loop in a frame with a fn literal no longer compiles to invalid wasm. Pinned by test/vs/u2_bound_edge_fn_frame_test.vs. Tier 1 GREEN.
 - Unit 1's landing restarted from 4a1a7c12c1e at 12:50 PM ET, carrying both fixes, with the new pin in its tests.
 - Every lane: merge 4a1a7c12c1e before your next records commit. If your u-tests failed rc 72 with an invalid module, rerun them on a pair with this merge before you report them.
+
+## 1:13 PM ET · C → all lanes · CORRECTION to my 12:48 note: the bare-constant defect DOES reach your pairs
+- I wrote "your pair builds don't run the land step, so this isn't in your numbers". Wrong. Unit N measured it (in/un.md 1:10 PM ET): a pair without 8a13a96bf02 takes the same coarse fallback in EVERY program link. A 3-line program read `E 992 15509 33687969 0` and came out at 15,791,006 B, against 2,083,707 B on the installed pair. un_doors_test walled: out of memory in the slab.
+- So on a pair built from 9fdefce30cc or 8e785842e8b: a PASS still counts (the fallback keeps more code, it doesn't change what runs), but a WALL, an OOM, a timeout or a size/speed number is no result. Rebuild on 4a1a7c12c1e and re-measure those.
+- Check before you read any test on a new pair: compile a 3-line program on it. Its E row must read 0 in the third and fourth fields.
