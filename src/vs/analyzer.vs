@@ -3705,7 +3705,7 @@
     (swap! ty-unboxed-names disj qn))
   nil)
 (defn ty-unboxed? [qn] (contains? (deref ty-unboxed-names) qn))
-(def ty-unboxed-hook (vs.jit-wasm/w5-unboxed-install! ty-unboxed?))
+;; the emitter's read of this is installed by vs.jit-wasm (w5-unboxed-hook: corpus order runs this file BEFORE vs.jit-wasm's forms, so an install form here reset! an atom not yet defined: RUN-TRIP form 227)
 (declare lu-macro?)
 (def view-types (atom nil))
 (defn view-type-add! [nsn tname names]
@@ -25548,7 +25548,7 @@
                 uses (or (contains? nv r) (loop [i 0] (if (< i (count ps)) (if (contains? nv (nth ps i)) true (recur (+ i 1))) false)))
                 sigs (if uses [(inst "long") (inst "double")] [(inst nil)])]
             (reduce (fn [acc s] (if (ty-typed-any-scalar? s) (conj acc s) acc)) [] sigs)))))))
-(def ty-typed-hook (vs.jit-wasm/w5-typed-sigs-install! ty-typed-sigs))
+;; installed by vs.jit-wasm (w5-typed-sigs-hook), for the same reason as ty-unboxed?
 ;; THE TYPED ROWS for THE LINK's driver (boot.vs: armed before a form's stage 2, taken after its emit, the X rows)
 (defn ty-typed-rows-arm! [] (vs.jit-wasm/w5-typed-rows-arm!))
 (defn ty-typed-rows-take [] (vs.jit-wasm/w5-typed-rows-take))
@@ -25567,7 +25567,7 @@
           (if (if (< p k) (< p 8) false)
             (recur (inc p) (let [t (nth ts p)] (if (if (nil? t) false (ty-long? (ty-id t))) (+ m b) m)) (* b 2))
             m))))))
-(def ty-slot-hook (vs.jit-wasm/w5-ty-slot-install! ty-long-slot-mask))
+;; installed by vs.jit-wasm (w5-ty-slot-hook), for the same reason as ty-unboxed?
 ;; ── Step 4: the inference (U1 §2.3, §2.7) ──
 ;; HM over the analyzed node, with qualified types (the predicates of §2.1 solved from ty-instances),
 ;; occurrence typing for nil tests, keyword-map rows through :Get/:Assoc/:Dissoc, small unions and
