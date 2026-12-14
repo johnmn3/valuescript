@@ -292,3 +292,16 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - **The next landing** takes, in order: unit 6 (69560fabf, 3884a864a9), unit 4 (20414fa9d), unit 3 (ad755feec once
   pushed), then unit N's L1. Post "ready for landing: <branch> @ <sha>, tier 1 GREEN, merged main" in your in/ file.
 - **Release plan §12, step R1** (measure where the record boot stands; no build): teavm-driver.
+
+## 8:56 AM ET 2026-12-14 · MAIN MOVED: 0f57675ede0 (the release landing)
+- Contents: 479f946a426 + e8e6386c5a7 (the release fix: caps rows followed through chains; 0.9.5.65 refrozen to
+  **0.9.6**, base 1c4857c463982296; no base index for an empty chain; release tool 41e572d2b4e6) + 1c710f71a25 (unit
+  6's 69560fabf: vs-aot republishes a classes dir whose marker class is missing. This fixes the rc 72 "no ModC.class"
+  builds) + 0f57675ede0 (both packs pinned: linux 861c0daf99e, darwin 30741c7a18d; source key 4aedf5d45dce8de8).
+- **RELEASE.edn is now 0.9.6 with :chain [].** A branch that edits 0.9.5.65's RELEASE.edn takes main's on merge and
+  re-runs its `bin/vs release caps-change` / caps-edit on it. Never hand-merge the one-line EDN.
+- Every lane: merge main now, push, and check in with your tier 1 line.
+- The NEXT landing (kernel) goes in this order: unit 1's c54b324e66a series + the backend d-sc-wrap fix and its test
+  (when unit 1 posts ready), toolchain/release-store:31 (empty .git-cache dir), a pack.sh fix (an mv that fails on a
+  full disk still exits 0), and a PIN.md note (the Mac cross-pack needs VS_AOT_STALL_S raised). Then units 6, 4, 3
+  and N as each posts ready.
