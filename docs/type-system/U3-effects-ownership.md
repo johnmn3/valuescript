@@ -857,6 +857,38 @@ when they read U3's summaries as data (u4_labels `X 2 0 5121`).
 - **The literal cut stays held.** The coordinator's 2:15 PM ET ruling holds it until the base-only pair's 3-line row is
   posted. If made, it binds `(let [k (str nm " ")] …)` once per call.
 
+**Amended 2026-12-14, 2:55 PM ET, before the source edit** (the class tables, §2.1; source). The coordinator's
+2:15 PM ET ruling held the literal cut until a 3-line size showed the arms were the doubling.
+That size is now measured, so the cut is made.
+- **Measured on pair 5 against the shipped pair.** I compiled the q-plain 3-line program on both and summed code
+  bytes per function, using the names file and `wasm-objdump -x -j Code`.
+  - Code section: shipped 1,846,352 B; pair 5 3,648,355 B.
+  - 1,060,550 B is one run of 364 functions between `program/rx:study` and `program/rx:stepat`: the regex engine. On
+    the shipped pair its 18 `rx:` rows are stubs (54 B in all); on pair 5 they are 6,857 B, plus that run.
+  - invoke grew from 11,057 to 29,913 B, and ROW from 4,320 to 10,923 B. U3's eo- functions are stubs (1,332 B).
+- **The producer is U3's.** `(= nm "vs.core/rt-re-pattern")` in `eo-intrinsic-class` has the text of rt-re-pattern's
+  row. THE LINK turns a constant whose text keys a closure row into the row, so every program keeps that row and the
+  regex compiler it reaches. The literal is not in the base (`git grep` at 697bfb3208f: 0).
+  - The same holds, at smaller cost, for every row-named literal U3 added: 332 qualified names. 331 are in
+    `eo-intrinsic-class`, 5 in `eo-class-call` and 1 in `eo-hof-fn-at?` (some texts repeat).
+- **The cut, in the form the coordinator gave (1:36 and 2:15 PM ET).**
+  - `eo-intrinsic-class` and `eo-core-class` become `<name>-sp`, called once a call by a one-line `<name>` with
+    `(str nm " ")`. Every compare in them reads `(= nm "<name> ")`, and the four `(subs "<name> " 0 n)` cuts read the
+    same way.
+  - In `eo-class-call`'s default arm, the key is built once (`(let [k (str nm " ")] …)`) and compared against
+    `"<name> "`.
+  - `eo-hof-fn-at?`'s one compare becomes `(subs "vs.core/rt-fobj-cst " 0 19)`.
+  - The answer is the same for every string nm: `(= (str nm " ") "X ")` holds exactly when nm is "X", and no literal is
+    empty. Every caller passes a string (`reader-symbol-name`, `eo-bare-name`, the q of `eo-qual`).
+- **Expected on pair 6:**
+  - The q-plain 3-line program has no regex engine run, and its code section shrinks by about 1.06 MB.
+  - No analyzer literal of U3's equals a row's name. Measured by grepping the added lines for `(= <sym> "<ns>/<name>")`.
+  - effect_rows reads 244/0, ownership 47/0 and in_place 14/0, unchanged: the classes are the same.
+  - The 3-line E row reads 0 in fields 3 and 4.
+- **The boxing is not changed by this cut.** q-plain on pair 5 allocates 9,647 under VS_OWN=0, VS_ZH=0 and VS_F1=0
+  alike. VS_RUNG=why prints no rung line on pair 5, where the shipped pair prints `T1-OFF fn/1 no-acc`. It waits on the
+  coordinator's base-only count.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
