@@ -145,7 +145,7 @@
       (imp+ "u" "d3" 5) (imp+ "u" "d4" 6) (imp+ "u" "tr" 1) (imp+ "u" "d5" 7) (imp+ "u" "d6" 8) (imp+ "k" "vc" 0)
       (imp+ "k" "vj" 3) (imp+ "u" "m1" 3) (imp+ "u" "mp" 4)))
 
-(declare d-emit-as d-emit-tail d-guarded-body d-guarded-parts d-guarded-if d-typed-raw d-sc-open d-sc-close-all d-cx-keep-ps d-door-x)
+(declare d-emit-as d-emit-tail d-guarded-body d-guarded-parts d-guarded-if d-typed-raw d-sc-wrap d-sc-open d-sc-close-all d-cx-keep-ps d-door-x)
 
 (defn- loop-form
   "w5-loop-open … end over a tail-walked body: `(wasm/loop L :- T body)` — the emitter writes `loop (result T)` for
@@ -380,29 +380,31 @@
                     ;; THE PARAMETER EDGE (L12 C4-1b): a frame whose env carries a guard mask is the tag test over the rung body and the boxed body
                     (some? gp) (d-guarded-if env gp)
                     :else (cu/pair-form (d-emit-as cx (jw/ir-body irfn) env host-type)))
-            ;; the scope wrapper of a body b0 of type rmt — $entry's, and each raw instance's (THE RAW INSTANCE); nil when a raw
-            ;; value has no park to wait in around the closes (d-sc-close-all would close nothing)
-            wrap (fn [b0 rmt]
-                   (if sc
-                     (if (and (jw/w5-sc-raw-mt? rmt) (< (jw/w5-sc-raw-park mb env rmt) 0))
-                       nil
-                       (cu/dsl-list* 'wasm/do
-                                     (cu/form-conj (d-cx-keep-ps cx env0 (jw/w5-sc-base mb env0) pslots (if cxf ps (jw/-vempty))
-                                                                 (cu/dsl-list1 (d-sc-open cx env0 (jw/w5-sc-base mb env0) (jw/ir-body irfn))))
-                                                   (d-sc-close-all cx env 1 0 b0 rmt))))
-                     b0))
-            body (wrap body0 host-type)
+            ;; the scope wrapper (d-sc-wrap) of $entry's body, and below of each raw instance's (THE RAW INSTANCE). A call, not a
+            ;; closure: a member's closure captures at most four values (d-mmap-vals-raw); a nine-capture one here was packed
+            ;; through vs-vector, whose host leg is the declared INTRINSIC stub in the linked builder — MEASURED: every form's
+            ;; stage 4 stopped `X 4 0 769 vs.core/conj-slab-arm` (a trap backtrace: uni-module -> DIRECT/shape-6 -> vs-vector)
+            ;; d-sc-wrap's frame facts, one list (six operands at most: a seventh is packed through the rest ABI, whose
+            ;; cons is a HOST stub in the linked builder — MEASURED, pair 6: X 4 0 769 vs.core/cons-cell)
+            sk (cu/dsl-list3 env0 pslots (if cxf ps (jw/-vempty)))
+            ibody (jw/ir-body irfn)
+            body (if sc (d-sc-wrap cx ibody sk env body0 host-type) body0)
             ;; [l<arity+i> :- <type> 0 …] — the let's zero-initialized locals; [l<i> :- :i32 …] — the params: vector forms
             locals (cu/acc-vec (loop [i 0 v (cu/acc)]
                                  (if (< i nl) (recur (inc i) (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ v (lsym (+ arity i))) :-) (vt-kw (nth lb i))) 0)) v)))
             params (cu/acc-vec (loop [i 0 v (cu/acc)]
                                  (if (< i arity) (recur (inc i) (cu/acc+ (cu/acc+ (cu/acc+ v (lsym i)) :-) :i32)) v)))
             ;; THE RAW INSTANCE: per signature its [body tag], or 0 for the boxing adapter
+            ;; (d-typed-raw answers the unwrapped parts; the wrap and $entry's let are put on here, as a loop, not a closure)
             raws (loop [k 0 v []]
                    (if (< k (count ts))
-                     (let [r (d-typed-raw cx irfn env gp rs (nth ts k) wrap
-                                          (fn [b] (if (> nl 0) (cu/dsl-list3 'wasm/let locals b) b)))]
-                       (recur (inc k) (conj v (if (nil? r) 0 r))))
+                     (let [r (d-typed-raw cx irfn env gp rs (nth ts k))
+                           rb (if (nil? r) nil (if (nil? (nth r 0)) nil (if sc (d-sc-wrap cx ibody sk env (nth r 0) 0xF2) (nth r 0))))
+                           fb (if (nil? r) nil (if (some? rb) nil (if sc (d-sc-wrap cx ibody sk env (nth r 1) host-type) (nth r 1))))
+                           x (cond (nil? r) 0
+                                   (some? rb) [(if (> nl 0) (cu/dsl-list3 'wasm/let locals rb) rb) 0]
+                                   :else [(if (> nl 0) (cu/dsl-list3 'wasm/let locals fb) fb) 1])]
+                       (recur (inc k) (conj v x)))
                      v))
             _ (jw/w5-typed-calls-set! nil 0 [] nil)   ;; the body and the raws walked: no other frame reads the table
             n (cu/form-count imps)
@@ -2115,10 +2117,11 @@
 ;; which writes each instance's entry and rewinds a 0xF2 walk the watch noted (this route drops its forms).
 
 (defn d-typed-raw
-  "sig's raw instance, [body tag] — body the instance's function body form ($entry's let over it when it has locals), tag
-   0 (the payload a raw long) or 1 (a host offset) — or nil for the boxing adapter. gp: $entry's d-guarded-parts (nil
-   when the frame is not guarded), walked under the watch of slots; wrap: the scope wrapper (fn [body0 rmt] → body)"
-  [cx irfn env gp slots sig wrap lets]
+  "sig's raw instance, unwrapped: [raw boxed] — raw the raw-long body form (tag 0 once wrapped; nil when the rung walk
+   noted a slot or the signature is not a long's), boxed the guarded body over a host offset (tag 1) — or nil for the
+   boxing adapter. uni-module puts the scope wrapper (d-sc-wrap) and $entry's let on each, raw first and boxed when raw
+   wraps to nil (no park). gp: $entry's d-guarded-parts (nil when the frame is not guarded), walked under the watch of slots"
+  [cx irfn env gp slots sig]
   (if (or (nil? gp) (nil? slots) (nth gp 3) (not (= (jw/w5-typed-raw-slots env sig) slots)))
     nil
     (let [mb (cx-mb cx) mask (jw/w5-guard-mask env) nb (jw/numbox-scratch mb) genv (jw/w5-guard-on env)
@@ -2136,11 +2139,23 @@
                   (jw/w5-typed-raw-watch! nil)
                   (jw/w5-guard-remap-off mb)
                   (if noted nil f))
-                nil)
-          rb (if (some? raw) (wrap (cu/dsl-list* 'wasm/do (cu/form-conj sets raw)) 0xF2) nil)]   ;; nil: no park
-      (if (some? rb)
-        [(lets rb) 0]
-        [(lets (wrap (cu/dsl-list* 'wasm/do (cu/form-conj sets (nth gp 1))) host-type)) 1]))))
+                nil)]
+      [(if (some? raw) (cu/dsl-list* 'wasm/do (cu/form-conj sets raw)) nil)
+       (cu/dsl-list* 'wasm/do (cu/form-conj sets (nth gp 1)))])))
+
+(defn d-sc-wrap
+  "the scope wrapper of a frame's body b0 of type rmt (L24 THE SCOPE PER FORM) — $entry's and each raw instance's: the
+   kept params and the body's scope opened, then b0 under d-sc-close-all; nil when a raw value has no park to wait in
+   around the closes. ibody: the fn's IR body; sk: (env0 pslots kp) — the frame's env before the scope, its param slots,
+   the kept cx positions (or empty). uni-module calls it only when the frame has a scope (sc)"
+  [cx ibody sk env b0 rmt]
+  (let [mb (cx-mb cx) env0 (cu/form-nth sk 0) pslots (cu/form-nth sk 1) kp (cu/form-nth sk 2)]
+    (if (and (jw/w5-sc-raw-mt? rmt) (< (jw/w5-sc-raw-park mb env rmt) 0))
+      nil
+      (cu/dsl-list* 'wasm/do
+                    (cu/form-conj (d-cx-keep-ps cx env0 (jw/w5-sc-base mb env0) pslots kp
+                                                (cu/dsl-list1 (d-sc-open cx env0 (jw/w5-sc-base mb env0) ibody)))
+                                  (d-sc-close-all cx env 1 0 b0 rmt))))))
 
 (defn d-emit-if-value
   "w5-emit-if-value"

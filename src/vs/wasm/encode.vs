@@ -1248,10 +1248,13 @@
 (defn- typed-bodies!
   "THE INSTANCES' code entries after the frame's own nown (runtime_abi.vs typed-bodies): per signature THE RAW INSTANCE when
    raws has its [body tag] (typed-raw-body!, the instance's local types its params' valtypes then $entry's declared dt), else
-   the boxing adapter over $entry (funcidx efi); each noted as the record's typed row, then the section closed"
-  [st dt arity positions efi nown ts raws]
-  (when (> (count ts) 0)
-    (let [mb (cu/form-nth st 0)
+   the boxing adapter over $entry (funcidx efi); each noted as the record's typed row, then the section closed. tp: (nown ts
+   raws), one list — six operands at most (a seventh is packed through the rest ABI, whose cons is a HOST stub in the
+   linked builder: MEASURED, pair 6, every form's stage 4 stopped X 4 0 769 vs.core/cons-cell)"
+  [st dt arity positions efi tp]
+  (when (> (count (cu/form-nth tp 1)) 0)
+    (let [nown (cu/form-nth tp 0) ts (cu/form-nth tp 1) raws (cu/form-nth tp 2)
+          mb (cu/form-nth st 0)
           lbytes (cu/form-range (cu/form-count dt) (fn [i] (vt-byte (cu/form-nth dt i))))]
       (loop [k 0]
         (when (< k (count ts))
@@ -1347,7 +1350,7 @@
         (enc! st body0 nil (cu/dsl-list0)))
       (jw/wuni-code-end mb positions)
       (when inv (invoke-bodies! mb positions efi arity))
-      (typed-bodies! st dt arity positions efi (if inv 5 1) ts raws))   ;; THE INSTANCES' bodies (none: nothing)
+      (typed-bodies! st dt arity positions efi (cu/dsl-list3 (if inv 5 1) ts raws)))   ;; THE INSTANCES' bodies (none: nothing)
     :emitted))
 
 ;; ══ REGION a kernel port's defn (U4.4-S1, THE FOLD) ══════════════════════════════════════════════════════════════════
