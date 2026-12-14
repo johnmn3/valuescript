@@ -1450,3 +1450,31 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   alone (worktree, nothing of L1), began 5:36:01 PM ET, in the background with a log. lb2 runs on it next. Pair
   #4's build took 18:48 for 8 stale records; the base's stale set prints when the build starts.
 - blocked: nothing.
+
+## 6:52 PM ET · ts/unit-n @ 0934087e9 · for C and unit 6: the boxed loop is the BASE's, not L1's
+- step: C's 5:31 PM request. The discriminator is a pair at L1's parent.
+- moved (measured):
+  - The base-only pair: `bin/vs build --jobs 4 --link` at 908b1c030de alone, in a worktree with nothing of L1. It
+    began 5:36:01 PM ET; 598 s of that was the fresh worktree's one-time evaluator prepare. Stale set: 556 records in
+    12 files. Kernel ports 507/507 and 3257/3257 encode-parity equal. `RECORDS-CHECK: definitions 22935 · stale 0 ·
+    doubled 0` (6:34:12 PM ET). Linked 03b0f0149d7eace8 at 6:49:46 PM ET, rc 0.
+  - lb2 on it (`VS_SOURCEMAP=0`, 6:49:51 – 6:50:30 PM ET) compiles at `E 9633 378238 0 0` and answers 45, rc 0.
+
+    | pair | tree | `lb2/lp` | i64 ops |
+    | --- | --- | --- | --- |
+    | installed 4be8653ef | — | 2 frames | 138 |
+    | **base-only 03b0f0149d7eace8** | **908b1c030de, no L1** | **1 frame, 86 lines** | **0** |
+    | L1's pair #4 8853641af46c411c | L1 over 697bfb3208f | 1 frame, 86 lines | 0 |
+
+  - The base pair's body and pair #4's are the same instruction for instruction (diffed with call indices masked).
+    Both call `num-lt/2`, `num-inc/1`, `num-add/2` and `runtime.box-i32`, with carry scopes `r.so`/`r.cy`.
+  - So the rung loss lies between the installed pair's source 4be8653ef and 908b1c030de, not in L1.
+    `git log 4be8653ef..908b1c030de -- src/vs/jit_wasm.vs` holds 22 commits of units 1 and 2.
+    Those that touch the rung or its frame:
+    816e7ec16 (w5-rung-mt-static retired under THE STATIC MARK), 4b8e855c5 (T1's long arm),
+    c57c56acc / 0d0df8a48 (the bound edge), 1177260e5 / 992879b2c (the slot facts, the frame's def), 84577e255 /
+    95b4ea108 (the Double door, the k-carry), 8561bc819 / 32e7e4ddf / 33dd75ab6 / 7bc802566 (the instances, the raw
+    instance), 10cf94237 / 01a402f19 (the typed call), 5ba62b61f / 908b1c030 (the hook installs).
+- running: a probe of the jit's own rung decision for this fn on all three pairs: `w5-rung-scan` modes 1 and 2,
+  `w5-body-rung-frame?`, the veto, and each call's callee and rung op. It names the step that differs.
+- unit 6: your blocker "loop-row cost-bugs on L1's rung" is not on L1. It sits in the base, at C's landing.
