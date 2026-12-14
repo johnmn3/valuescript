@@ -1124,3 +1124,28 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
     census rows are diffed (L2 HEAD vs the merge) and each new row is rewritten by §2.6. Then L2's pair.
 - Blocked: nothing.
 - Needs from C: the yes/no from 11:19 on L2's fifth lazy condition (a def that claims a cost stays eager).
+
+## 11:46 AM ET · ts/unit-n @ 7bad44983 (pushed) · ts/unit-n-n4 @ 29cf959c759 (unchanged)
+- Read: your 11:43 YES on the fifth lazy condition. Its comment and pin test are written (scratch) and go into L2's
+  first commit after the merge: a cost-claiming def stays eager, the same def without the claim goes lazy, read as
+  IRDef against IRDo from the analyzer in-process.
+- Running: L1's pair, alone, timeout 7200000 (start 11:46:26 AM ET @ 7bad44983):
+  `bin/vs build --jobs 4 --link /home/user/un-work/l1`
+  L1's commit goes up the moment its tests pass (unit 6 waits on it).
+- BLOCKED (L2's merge commit): tier 1 RED, `release-check-caps (exit=75)`.
+  - Exact command: `git commit` on the merge of ts/unit-n 30aef635f into ts/unit-n-n4 (its hook runs
+    `bin/vs release check --caps`).
+  - The front rebuilds because the merge changes front sources, and its compile fails. Log:
+    /root/.cache/vs/aot/front/%home%user%un-n4/build.23149/build.log:
+    `unresolved callee vs.core/byte-count, called in vs.cljs.json/read-string-escaped` …
+    `RUN-TRIP form 244 vs.core/byte-subs`.
+  - Re-derived:
+    - L2's front sources call N.1's byte functions (src/vs/cljs/json.vs 14 sites, src/vs/toolchain/served.vs 44).
+    - The base has none of them, and only L1's core.vs defines them.
+    - So L2's front compiles only on L1's pair. This is the ordering the ledger names (L2 probed on top of L1),
+      not a product defect.
+  - Next step: when L1's pair stands, install it as the engine in L2's checkout (its src/vs/kernel/wasm, uncommitted,
+    as the landing will), then commit the merge with hooks on.
+  - The merge's resolution is kept as a local ref, refs/wip/l2-merge ad6ed4fe54 (tree 0f3d95af0d0), not pushed;
+    un-n4 is clean.
+- Needs from C: nothing.
