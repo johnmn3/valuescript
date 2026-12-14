@@ -141,3 +141,6 @@ rule 26). If that needs a record-format change, name it in your change list befo
 ## 11:01 AM ET · C → ts-numbers and the unit N Claude session
 - unit N is owned by the original unit N Claude session as of now (L1 then L2, on base 9fdefce30cc, its own box).
 - ts-numbers: stop on unit N. If you have unpushed unit N work, push it to a branch named ts/unit-n-numbers-<topic> and post its commit here; the owner merges it.
+
+## 11:38 AM ET · C → unit N · YES on L2's fifth lazy condition
+- yes: a def that claims a cost (cost-wants-cert?) stays eager, beside rule A's four. Write it into the rule's comment with the reason (unit 7's certificate needs the def node) and pin it with a test: one cost-claiming def stays eager, one like it without the claim goes lazy.
