@@ -790,6 +790,54 @@ pair 3 under `VS_T1=0`, so the 12:34 delta did not happen. `eo-defn-parts` was n
   - Pair 4 cannot show whether these keyed an arm: its walk stops at the first cause, rt-var-of-fn.
   - Expected on the next pair: a 3-line program reads `E … 0 0`, as the base will once its cut lands.
 
+**Amended 2026-12-14, 2:25 PM ET, before the source edit** (step 8, THE OWNED CELL; a producer in F5's def noting,
+outside U3's own code). Pair 5 (`539ea10656b49b46`, tree `c9c9ddf6c7c`) has a precise walk: the 3-line program reads
+`E 10539 408162 0 0`. It measured cell_map 50/6 with pair 4's six numbers again, so the 1:45 delta missed a second
+time.
+- **Why the 1:45 fix was not enough.** A probe program on pair 5 (`/var/tmp/u3/probe5/pr.vs`) shows the 1:45 fix
+  working:
+  - every helper's check reads `[]` (pair 4 read `[*]`);
+  - `eo-oc-let` answers owned;
+  - `eo-walk-top` writes `ssize__own0_sk_code` and `step__own0_sk_code`.
+
+  But compiling `m.vs` still reads "constructor seen" and no owned cell, with `VS_F5=0`, `VS_KSR=0` or both. The probe
+  noted only each helper's SOURCE form. A compile notes each defn twice, as THE DEFN'S OWN EXPANSION says: once as the
+  defn, then as the `(def name (fn name …))` its expansion analyzes at the root scope. A second probe notes both
+  (`/var/tmp/u3/probe7/p7.vs`, pair 5): push*'s entry reads `["u3.cm/push*" nil [:twice-defined] "unknown"]`, while
+  ssize, grew and step keep their forms. The shipped pair reads the same, so the gap is old.
+- **The producer is `agg-defn-expansion?`.** It wants the fn's tail to equal the defn's arity tail exactly. But
+  expand-defn writes a one-arity body of other than one form as one `(do …)` (`/var/tmp/u3/probe7/p8.vs`, pair 5):
+  - `(defn- f1 [a] (inc a) a)` expands to `(def f1 (fn f1 [a] (do (inc a) a)))`;
+  - `(defn f4 [a])` expands to `(fn f4 [a] (do))`;
+  - a pre/post map's assert joins that do;
+  - multi-arity bodies are left as written.
+
+  So in every compile, every one-arity defn whose body has two or more forms, or none, is marked `:twice-defined` and
+  its form is dropped. The 2026-11-09 measurement behind that comment covered one-form bodies only.
+  - modi's push* is such a defn. eo-oc-parts refuses it, and that refuses the whole state.
+  - ESC's cap rule and inline refuse it too (`inline push*: cap none … entry none`).
+- **The fix.** `agg-defn-expansion?` also accepts the fn tail `" <params> (do<body tail>)"` when the defn is one-arity
+  (its params a vector) and its body is not one form.
+  - The match stays exact: the same name, the same params, the same body forms in order, inside the do the expander
+    writes. A real redefinition is still refused, and so is a pre/post map's assert.
+  - `agg-census-expansion?` reads the same function.
+  - What changes for other readers:
+    - Readers that need a defn's parts read `f6-row-defn-parts`, which stays single-form, so they still refuse such a
+      defn at its parts: F6 direct at :15442, :15507 and :15814, ESC's inline, and the splices.
+    - F1's site check (:10877, `f1-defn-shape-ok?`) and F6U's merge check (:11030) read the form itself. A multi-form
+      one-arity defn can now pass them, which is the 2026-11-09 design: a defn is noted once.
+  - It is not U3's code. It goes as one commit on `ts/unit-3-defn` off the base `697bfb3208f`, merged into ts/unit-3,
+    for the coordinator to take into the base as with the bound edge.
+- **Pin:** `test/vs/agg_defn_expansion_test.vs`.
+  - Accepted: the expansion of a two-form, a zero-form and a one-form body.
+  - Refused: a changed body form, a changed name, changed params, and a do that wraps a different body.
+- **Expected on the next pair:**
+  - modi's trace reads "owned cell F [sk code]", and the-modi-shape-leaves-the-heap and the three
+    shared-state-keeps-its-cells assertions go green. cell_map reads 54/2; the two are q-vol and q-cellmap, the boxing
+    (§44 of the receipts; a base pair discriminates it).
+  - ESC's trace reads `inline push*: cap made … entry found, parts none`.
+  - effect_rows, in_place and ownership are unchanged.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
