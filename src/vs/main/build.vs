@@ -548,9 +548,7 @@
          libs (tr "alias + default" (dedupe-into libs (c/memo ctx [:default-libs file ek] (fn [] (c/default-libs ctx file)))))
          libs (tr "stream filter" (if (env ctx "VS_EVE_STREAM_USE") (vec (remove (fn [l] (c/eve-stream-has-file? ctx l)) libs)) libs))
          data (c/carried-data ctx file)
-         carried (vec (keep (fn [ns] (let [p (str v "/src/" (c/ns-rel ns) ".vs")]
-                                        (when (and (c/file? ctx p) (c/art-has-ns? ctx ns)) p)))
-                            (c/requires-of ctx file)))
+         carried (mapv (fn [e] (nth e 1)) (c/carried-chain ctx file))
          ;; a host-root source (VS_HOST_ROOTS, or cohost's vendored roots: compose read-dialect) reads as "vs"
          host-dial (and (cljs-supported? ctx)
                         (some (fn [l] (and (c/file? ctx l) (= "vs" (c/read-dialect ctx l)))) (conj libs file)))

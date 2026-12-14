@@ -870,8 +870,26 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
        operator outside σ v1" {:op 65 :at 24}`. The same program, also requiring vs.meter.schedule, answers 50 bytes.
      - The same defect waits behind conj-slab-arm in u7_scope_bookkeeping and u7_tampered_cert: they require infer
        and check, not axioms or schedule.
-     - Reported to C at about 5:08 PM ET. compose.vs is front source and C's. A ruling is asked for: C's fix, or the
-       tests' transitive requires as a workaround.
+     - Reported to C at about 5:08 PM ET. C ruled at 5:21 PM ET: fix it at the producer, with the tests unchanged.
+       So the fix is in vs.main.compose, in its own commit on ts/unit-7:
+       - `carried-chain` walks the requires transitively over carried namespaces, dependencies first and each once,
+         as lib-chain does.
+       - `carried-data` and build.vs's `carried` list (the :sources print-sources gives) both read it.
+       - The commit also fixes the multi-arity trap below. C carries compose.vs into the landing, with a re-minted front
+         seed and packs.
+       - It is pinned by test/vs/carried_chain_test.vs, which is r04's shape: it requires vs.toolchain.meter and not
+         vs.meter.schedule.
+     - **A multi-arity defn of a carried namespace binds its trap stub.**
+       - Measured on P3: a program requiring vs.macros, calling `(m/expand-if-not 'a 'b)`, gives
+         `RUN-TRIP form 17 vs.macros/expand-if-not`.
+       - P3's symtab has that name as a template row, with a TRIP twin and the two bodies as rows of their own. A variadic
+         member answers: `(m/expand-thread-first 'x '(f a))` reached its body.
+       - The fix: `multi-arity-carry` puts a copy of each multi-arity defn of a carried language namespace in the
+         program, after `(declare …)` of the namespace's other defns that its bodies name.
+       - Measured on P3 (probe12): the copy with `(declare -if-not2 -if-not3)` answers `[(if (not a) b) (if (not a) b c)]`.
+         Without the declare, the program's compile refuses `Unable to resolve symbol: -if-not2`.
+       - The corpus's carried multi-arity defns, by source scan: vs.macros' expand-if-not, expand-if-let and
+         expand-if-some, and vs.core's fold-cache-arm!. No program requires vs.core.
    - **meter_schedule's `+`.** schedule's own `(reduce + 0 …)` runs in member code: `(s/frame-bytes [:i32] 0)` is 68.
      The trip is P3 stage 2's `WALLED(run: form 46 +)`. The prelude has 31 forms, so form 46 is about the test's form
      15, `s1-the-variable-operators`.
