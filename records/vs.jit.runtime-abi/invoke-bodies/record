@@ -2,16 +2,18 @@ vs-record 1
 name vs.jit.runtime-abi/invoke-bodies
 source src/vs/jit/runtime_abi.vs
 span sha256:e3ae4383cee4975f238c7446aa7e91092741f41ab75e36629e0b1754b9e3abd9 2784
-module fn fn.wasm sha256:cac9f425226f18d39605f8a01df11595a08da6e0772bfc80b193917994f27d24 2265 kind=1
+module fn fn.wasm sha256:61ee76e3ffaf6282673b8ff59a8e27ee10f15477904d686a412911820df01fee 2427 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "values-equal"
 leaf fn 2 "greater-than"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 4 "vs.jit.runtime-abi/invoke-packed-body"
-leaf fn 5 "vs.jit-wasm/-vnth"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 5 "vs.jit.runtime-abi/invoke-packed-body"
+leaf fn 6 "vs.jit-wasm/-vnth"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
 leaf fn 8 "vs.jit.wasm-builder/patch-uleb5"
 leaf fn 9 "\x02:ok"
+inline vs.jit.wasm-builder/wasm-buffer-byte
+inline vs.jit.wasm-builder/wasm-buffer-length
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

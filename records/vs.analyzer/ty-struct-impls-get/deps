@@ -1,0 +1,9 @@
+-
+<
+=
+deref
+form-count
+form-nth
+nil?
+vs.analyzer/ty-struct-impls
+vs.macros/defn-core

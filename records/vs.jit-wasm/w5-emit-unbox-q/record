@@ -2,15 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-emit-unbox-q
 source src/vs/jit_wasm.vs
 span sha256:e6525640d3afab73168e5259979463bab3da5357b44e1b0ad612db1bc68ffeb1 425
-module fn fn.wasm sha256:1fb10bc608e8487e61b67d6cb652e6f2f721c7f31d8a5b7aff5210d4002b240d 737 kind=1
-leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 2 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 3 "vs.jit.wasm-builder/if-result"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 6 "vs.jit.wasm-builder/i32-load"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
+module fn fn.wasm sha256:6722df7090fb3e5866ae155b1b8716ce11e46ce7c7a5df501ef10835f5a2979d 1741 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 4 "vs.jit.wasm-builder/i32-load"
+leaf fn 5 "\x02:ok"
 inline vs.jit-wasm/w5-op
-layout none
+inline vs.jit.wasm-builder/i32-lt-u
+inline vs.jit.wasm-builder/if-result
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
+layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit.runtime-abi/typed-call-imports!
+source src/vs/jit/runtime_abi.vs
+span sha256:aef7424002edbe0e4dc0ccd22cde37e828dc5960b9839ea3685ced55dc1b0895 374
+module fn fn.wasm sha256:9f2a42688d0e9de8974f0af407b50d41bde4a26dd454209e528869983e4abcc1 707 kind=1
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "nth"
+leaf fn 3 "vs.jit-wasm/w5-typed-call-field"
+leaf fn 4 "vs.jit.wasm-builder/import-func"
+leaf fn 5 "\x02:ok"
+inline vs.jit.runtime-abi/ra-u
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

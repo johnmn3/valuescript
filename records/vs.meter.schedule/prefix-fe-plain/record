@@ -1,0 +1,26 @@
+vs-record 1
+name vs.meter.schedule/prefix-fe-plain
+source src/vs/meter/schedule.vs
+span sha256:fd976b0dfd390a8310aa6db1b0ddd8662d3e8560b28a26e863b667610f24d68d 626
+module value value.wasm sha256:a5b1c6e2caee73745e590a1fde6f35a7d46fd770790206bf7005f7ab18f5b77f 986 kind=2
+leaf value 0 "memory.atomic.notify"
+leaf value 1 "vs.core/rt-vec-lit"
+leaf value 2 "memory.atomic.wait32"
+leaf value 3 "memory.atomic.wait64"
+leaf value 4 "atomic.fence"
+leaf value 5 "i32.atomic.load"
+leaf value 6 "i64.atomic.load"
+leaf value 7 "i32.atomic.load8_u"
+leaf value 8 "i32.atomic.load16_u"
+leaf value 9 "i64.atomic.load8_u"
+leaf value 10 "i64.atomic.load16_u"
+leaf value 11 "i64.atomic.load32_u"
+leaf value 12 "i32.atomic.store"
+leaf value 13 "i64.atomic.store"
+leaf value 14 "i32.atomic.store8"
+leaf value 15 "i32.atomic.store16"
+leaf value 16 "i64.atomic.store8"
+leaf value 17 "i64.atomic.store16"
+leaf value 18 "i64.atomic.store32"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,9 +2,9 @@ vs-record 1
 name vs.jit-wasm/wuni-code-end
 source src/vs/jit_wasm.vs
 span sha256:7e58c06167a64d257c638d80d12e01f6c891e3a127936ae1aa2372692231620b 418
-module fn fn.wasm sha256:cdb1e4bddb9bac7c576b3ab382fa7f2db844009992612879e0c89d8e99b9aad2 4203 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-length"
+module fn fn.wasm sha256:7b429c28af4b1bd4f2daf2dd88aa1356cddb63b66d55cdd4b7ebb33f8e8e5c24 4204 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.jit-wasm/-ACCB-TK"
 leaf fn 4 "lookup-value"
@@ -15,5 +15,6 @@ leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-patch5"
 leaf fn 9 "\x02:ok"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/wasm-buffer-length
+inline vs.jit.wasm-builder/wasm-buffer-byte
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

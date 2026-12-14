@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-raw-slots-of
+source src/vs/jit_wasm.vs
+span sha256:1364251e574e4b923e8097f27c72e40409d06e219c1d781a3f67d34bf9e51637 173
+module fn fn.wasm sha256:d03a9720618be6803ea133468b6f313cdb0390e294bf128c5552c4b71e9af78d 651 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.jit-wasm/w5-typed-raw-slots"
+leaf fn 3 "some?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

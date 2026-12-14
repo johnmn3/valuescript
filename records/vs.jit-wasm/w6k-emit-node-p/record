@@ -2,16 +2,21 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-node-p
 source src/vs/jit_wasm.vs
 span sha256:253404ee9a90d82e32fc3718205d39957071573d8a3dc5f8a27a5c5b1b3de4fa 469
-module fn fn.wasm sha256:de39e44426afcf0c06105fca97fbf81661c2b5579cdaa68a2141ab75196ed2e6 950 kind=1
+module fn fn.wasm sha256:39f6c670ab6f6e9293ed5739b308367c209d6d2a6b9a9fe60aa917517b59587f 1417 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit.wasm-builder/local-get"
-leaf fn 2 "vs.jit.wasm-builder/i32-load"
-leaf fn 3 "vs.jit.wasm-builder/i32-const"
-leaf fn 4 "vs.jit.wasm-builder/i32-shr-u"
-leaf fn 5 "vs.jit.wasm-builder/local-tee"
-leaf fn 6 "vs.jit.wasm-builder/i32-eq"
-leaf fn 7 "vs.jit.wasm-builder/i32-or"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit.wasm-builder/i32-load"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 6 "\x02:ok"
 inline vs.jit-wasm/w6k-emit-lo
 inline vs.jit-wasm/w6k-scratch
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-eq
+inline vs.jit.wasm-builder/i32-or
+inline vs.jit.wasm-builder/i32-shr-u
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-tee
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

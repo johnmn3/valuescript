@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/cost-binds
+source src/vs/analyzer.vs
+span sha256:10836e40dd70b7c115fc4c0eb626aff1f61cd5d749dc96c4e557c5025a06bc70 138
+module fn fn.wasm sha256:13c1aee40cc360be5f7c20acd45e93156a1b28b2fe4fef1d31a3df4107465c28 1090 kind=1
+module clo-a969717318db9f1f clo-a969717318db9f1f.wasm sha256:856ed79de32a1878cbb7b01022998fcf8c86487e3ed810977dc408e4bde713d2 926 kind=1 cid=clo-a969717318db9f1f capc=1 argc=1
+leaf fn 0 "clo-a969717318db9f1f"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/js-number?"
+leaf fn 4 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+leaf clo-a969717318db9f1f 0 "slot"
+leaf clo-a969717318db9f1f 1 "identity"
+leaf clo-a969717318db9f1f 2 "name"
+leaf clo-a969717318db9f1f 3 "some?"
+leaf clo-a969717318db9f1f 4 "count"
+leaf clo-a969717318db9f1f 5 "less-than"
+leaf clo-a969717318db9f1f 6 "nth"
+leaf clo-a969717318db9f1f 7 "init"
+leaf clo-a969717318db9f1f 8 "vs.analyzer/js-number?"
+leaf clo-a969717318db9f1f 9 "vs.analyzer/__vs-anodeViewOf"
+leaf clo-a969717318db9f1f 10 "vs.analyzer/cost-core"
+inline vs.analyzer/cost-anode
+inline vs.analyzer/cost-list
+inline vs.analyzer/cost-ty
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

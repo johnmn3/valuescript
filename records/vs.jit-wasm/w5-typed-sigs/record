@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-sigs
+source src/vs/jit_wasm.vs
+span sha256:6c077ea3de93f2b042905c67109b7f9a0436b231e93632264094f3f693a92716 105
+module fn fn.wasm sha256:5d584570a3b8a3d50c61750f8826506e2e07777d3536fb59443662ed96c84c6b 736 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-sigs-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

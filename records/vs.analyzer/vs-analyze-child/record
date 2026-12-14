@@ -2,8 +2,18 @@ vs-record 1
 name vs.analyzer/vs-analyze-child
 source src/vs/analyzer.vs
 span sha256:e52b818bf73d3b178e965072fbc8f98ca2f5badcedf1a9fd3b48982707ce7b58 98
-module fn fn.wasm sha256:cef96c170081cc74f69466f3c102bc7275f80b76ed4a82475b6acad024a42536 396 kind=1
+module fn fn.wasm sha256:d64a9565c3cf45bb55ba4af4b7377aafc43f4019914785f9bf81fcf1303dbc05 1237 kind=1
 leaf fn 0 "vs.analyzer/vs-child-opts"
-leaf fn 1 "vs.analyzer/vs-analyze"
-layout none
+leaf fn 1 "vs.analyzer/f1-walk-q"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.analyzer-scope/sc-parent"
+leaf fn 5 "vs.analyzer/f1-top-name"
+leaf fn 6 "vs.analyzer/vs-analyze-root"
+leaf fn 7 "vs.analyzer-scope/nsc-name"
+leaf fn 8 "/"
+leaf fn 9 "str"
+leaf fn 10 "reset!"
+inline vs.analyzer/vs-analyze
+layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ty-join-all
+source src/vs/analyzer.vs
+span sha256:b376dcc7ee13b2c5a3185f9941db758ef5cdb27be4ef3811a0a94594474cd643 169
+module fn fn.wasm sha256:a82bd46508b52565fc01d3726055217bc23b0c2102dd1adee7d8ea305e48d5e7 589 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "vs.analyzer/ty-join-t"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

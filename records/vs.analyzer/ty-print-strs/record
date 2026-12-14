@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ty-print-strs
+source src/vs/analyzer.vs
+span sha256:0f249510640af6ddcfb35f085b87afb2753fa6ab251885aff7b1d3b0170ca6fd 152
+module fn fn.wasm sha256:d2bfd416cba526a5aaa850ceb7272c301c8769d3cb11a26fc1f4e0c8d072faf2 414 kind=1
+module clo-a5c57adf145450d8 clo-a5c57adf145450d8.wasm sha256:2a0f489316f63793d3c9f7112b8a8a7433c0914c17cfd70814807b1c324c1778 379 kind=1 cid=clo-a5c57adf145450d8 capc=2 argc=2
+leaf fn 0 "clo-a5c57adf145450d8"
+leaf fn 1 ""
+leaf fn 2 "reduce"
+leaf clo-a5c57adf145450d8 0 " "
+leaf clo-a5c57adf145450d8 1 "vs.analyzer/ty-print"
+leaf clo-a5c57adf145450d8 2 "str"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

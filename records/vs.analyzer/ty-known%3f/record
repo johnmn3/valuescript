@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ty-known?
+source src/vs/analyzer.vs
+span sha256:f7033254c57fca61e6ef5817112315a8f33ecd3c54ba82b5b42b30617540899f 277
+module fn fn.wasm sha256:eba8a373a77005cb8b8e8c3e158c42d323550de24276fe2f0f2f684cfa47241b 1069 kind=1
+module clo-b98cb8ae6f564fea clo-b98cb8ae6f564fea.wasm sha256:25f923c3f04f8cb749c45f2cd056b6de9500318fb569186a3c79edeaa7fcba70 445 kind=1 cid=clo-b98cb8ae6f564fea capc=0 argc=1
+leaf fn 0 "vs.analyzer/ty-zonk"
+leaf fn 1 "vs.analyzer/ty-var?"
+leaf fn 2 "vector?"
+leaf fn 3 "nth"
+leaf fn 4 ":or"
+leaf fn 5 "values-equal"
+leaf fn 6 "clo-b98cb8ae6f564fea"
+leaf fn 7 "count"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "every?"
+leaf clo-b98cb8ae6f564fea 0 "vs.analyzer/ty-var?"
+inline vs.analyzer/ty-drop
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

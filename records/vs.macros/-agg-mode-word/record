@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/-agg-mode-word
+source src/vs/macros.vs
+span sha256:9d06e2941cabf86698e9593cb03760c48dee4ab3b8e6e648d3198b6494ad2416 395
+module fn fn.wasm sha256:e5e76fee5fda9ec7e81552935321319da08ffd6c955f563c05dc2f73619395f2 2589 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.macros/-agg-wrap-ops"
+leaf fn 2 "vs.macros/-agg-pack"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "if"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "="
+leaf fn 7 "clojure.core"
+leaf fn 8 "long-overflow-mode"
+leaf fn 9 "vs.core"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/isVector"
+leaf fn 13 "vs.form-runtime/isList"
+leaf fn 14 "vs.form-runtime/formCount"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "throw"
+leaf fn 17 "vs.reader-host/keyword"
+inline vs.macros/-core-sym
+inline vs.macros/-kw
+inline vs.macros/-list1
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

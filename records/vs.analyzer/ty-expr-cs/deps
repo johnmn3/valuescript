@@ -1,0 +1,10 @@
+deref
+reset!
+vs.analyzer/ty-gen
+vs.analyzer/ty-preds
+vs.analyzer/ty-solve!
+vs.analyzer/ty-vmap
+vs.analyzer/ty-zonk
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.macros/defn-core

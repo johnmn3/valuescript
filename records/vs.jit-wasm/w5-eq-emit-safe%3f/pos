@@ -1,6 +1,4 @@
 == fn
 vs-pos 1 relative
-b0+105 2 4 3 4 34
-b0+111 0 0 0 0 0
-b0+160 2 6 3 6 34
-b0+166 0 0 0 0 0
+b0+196 2 6 3 6 34 vs.jit.wasm-builder/i32-or
+b0+214 0 0 0 0 0

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-door-vt
+source src/vs/jit_wasm.vs
+span sha256:2fc1a5f0f646a2f2e80b131d65a893d3cd0faa4244a3310a80cb0df36c4103bf 78
+module fn fn.wasm sha256:a953ed8d2d50d9513dc53198728795ac7a979381b4f3f66e121b7379bff8cebd 573 kind=1
+leaf fn 0 "vs.jit-wasm/w5-door-typed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,16 +2,14 @@ vs-record 1
 name vs.analyzer/java-call-node
 source src/vs/analyzer.vs
 span sha256:7495581fbe0a9ad63d0d748037ff08a1d20299f7531aa4fbb88447af4a13b928 362
-module fn fn.wasm sha256:953b7cb3019e928781539a905e8b3138ec53165d7c3bd43db44e1e595dde6225 1112 kind=1
+module fn fn.wasm sha256:13b72bc74aaf173f3cd9ff9637dccec24d48e24b0614362c3c2949b262301de0 1079 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/reader-accum-push"
 leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/vs-child-opts"
-leaf fn 5 "vs.analyzer/vs-analyze"
-leaf fn 6 "vs.analyzer/__vs-internId"
-leaf fn 7 "vs.analyzer-scope/form-vec-from-acc"
+leaf fn 4 "vs.analyzer/vs-analyze-child"
+leaf fn 5 "vs.analyzer/__vs-internId"
+leaf fn 6 "vs.analyzer-scope/form-vec-from-acc"
 inline vs.analyzer/form-vec
-inline vs.analyzer/vs-analyze-child
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

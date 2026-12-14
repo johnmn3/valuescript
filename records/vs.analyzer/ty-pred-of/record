@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/ty-pred-of
+source src/vs/analyzer.vs
+span sha256:4ff5eb21a7f246ce92ac1a789837f66ce929eece271ca459de661df9c8ea2600 1924
+module fn fn.wasm sha256:d7cbd5c48a3cc6499a978de9bfebe93b29d45a84a338dc2f6b5a121ce76c20db 10562 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 ":Num"
+leaf fn 4 "values-equal"
+leaf fn 5 ":Counted"
+leaf fn 6 "vs.analyzer/ty-term-of"
+leaf fn 7 "$bad"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 ":Seqable"
+leaf fn 10 ":Reducible"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "into"
+leaf fn 14 ":Associative"
+leaf fn 15 ":Join"
+leaf fn 16 ":Conj"
+leaf fn 17 ":Arith"
+leaf fn 18 "vs.analyzer/ty-ops"
+leaf fn 19 "lookup-value"
+leaf fn 20 ":Get"
+leaf fn 21 ":Dissoc"
+leaf fn 22 ":key"
+leaf fn 23 "string?"
+leaf fn 24 "subs"
+leaf fn 25 ":"
+leaf fn 26 ":Assoc"
+leaf fn 27 ":Call"
+leaf fn 28 "$str"
+inline vs.analyzer/ty-bad
+inline vs.analyzer/ty-bad?
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-in?
+inline vs.analyzer/ty-key-of
+inline vs.analyzer/ty-terms-of
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

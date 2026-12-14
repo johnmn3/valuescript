@@ -2,16 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mul-fits
 source src/vs/jit_wasm.vs
 span sha256:17d613c94cb05be37ec6cf7b60d9f0c8473e052dd806829e2bfc7caa520c3ffd 437
-module fn fn.wasm sha256:2ab4548adf7e031b6e06a0b8bb18a07cff6ac52d1399d3d7c767674a309055d6 1589 kind=1
-leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit.wasm-builder/i32-const"
-leaf fn 5 "vs.jit-wasm/w5-emit-fits"
-inline vs.jit-wasm/w5-emit-pow2
+module fn fn.wasm sha256:4723f9ca2cc25e711ddd10cf88ab8adafcfc276655159e394bf73bce2d6f03e0 1942 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/w5-emit-pow2"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 5 "\x02:ok"
+leaf fn 6 "vs.jit-wasm/w5-emit-fits"
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-mul-window
 inline vs.jit-wasm/w5-op
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/local-get
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,13 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-emit-lng-lit
 source src/vs/jit_wasm.vs
 span sha256:2dee889962b099fddeb87bdfdcbf8a3d785bee0389d2dd584f0a9c223fa522d7 265
-module fn fn.wasm sha256:bc58a762f2ceb382d08fef51ec948974a5a5478f4dd0833eace458dfbb848075 685 kind=1
+module fn fn.wasm sha256:6c7e9d018608d5249757a998abaf6fe57a33f0fb25d4c58c0a6e8348b4b97200 747 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "value"
 leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 7 "\x02:ok"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-i64-const

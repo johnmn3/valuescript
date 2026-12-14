@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ty-ns-form?
+source src/vs/analyzer.vs
+span sha256:8207ff5b8036945a74b078f3286193d7e8867f873f4db0c18e0e69815e92249a 185
+module fn fn.wasm sha256:a002289c35ee572adfd35a8a511836e1895f2d483214cc153194d0772937eabc 863 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "ns"
+leaf fn 2 "values-equal"
+leaf fn 3 "in-ns"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

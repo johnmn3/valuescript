@@ -1,0 +1,10 @@
+=
+every?
+not
+nth
+vector?
+vs.analyzer/ty-drop
+vs.analyzer/ty-var?
+vs.analyzer/ty-zonk
+vs.macros/cond-core
+vs.macros/defn-core

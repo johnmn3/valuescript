@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/ty-split-nil
+source src/vs/analyzer.vs
+span sha256:2a763956b9e91415dd12aeb16d662d8315f012344ff8f3698d2d07ea2dffb0d1 228
+module fn fn.wasm sha256:a24be00ad409a8c0d8654878570b22114b1b27cd0a755cbd76ec59729972f42e 1251 kind=1
+leaf fn 0 "vs.analyzer/ty-walk"
+leaf fn 1 "vs.analyzer/ty-var?"
+leaf fn 2 "vs.analyzer/ty-fresh"
+leaf fn 3 ":or"
+leaf fn 4 ":nil"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.analyzer/ty-zonk"
+leaf fn 7 "vs.analyzer/ty-vars-walk"
+leaf fn 8 "count"
+leaf fn 9 "nth"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.analyzer/ty-sub"
+leaf fn 12 "lookup-value"
+leaf fn 13 "assoc"
+leaf fn 14 ":any"
+leaf fn 15 ":recursive-type"
+leaf fn 16 "swap!"
+inline vs.analyzer/ty-bind!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

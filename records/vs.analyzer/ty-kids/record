@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ty-kids
+source src/vs/analyzer.vs
+span sha256:c40d4421fce363052b690153c4297db3d6a7ce6ba6dfa15edf457385f0cdd610 210
+module fn fn.wasm sha256:2324aca46c0d52d3ea0f1344ac5ae635dfbaeb99fb25cca421e8f4b3be44b0ba 987 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/js-number?"
+leaf fn 3 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+inline vs.analyzer/ty-node
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

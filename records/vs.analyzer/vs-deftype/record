@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/vs-deftype
 source src/vs/analyzer.vs
-span sha256:8a01c131188884157efe896a96a5ee94978c945cfbb670a030af61ae0dedb618 4926
-module fn fn.wasm sha256:ee0cf576ea4bae71f169741417a8afab126d8bd86df5583335f66f51e7f71ac6 6168 kind=1
+span sha256:826be171ffdf9a193b67b38fd50556d2ca5e85bf75221b2e04d7d509d46cdc6e 5056
+module fn fn.wasm sha256:358de8b5329248e9eaf72f6e09c548770b4d11a60bdef82ddbeb83783e89e44a 6697 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "--vs-field/"
@@ -18,33 +18,41 @@ leaf fn 11 "vs.analyzer/reader-accum-new"
 leaf fn 12 "vs.analyzer/make-vector"
 leaf fn 13 "--vs-nativemut/"
 leaf fn 14 "vs.analyzer-scope/nsc-name"
-leaf fn 15 "vs.analyzer/view-type-ok?"
-leaf fn 16 "vs.analyzer/reader-accum-push"
-leaf fn 17 "identity"
-leaf fn 18 "vs.analyzer/view-types"
-leaf fn 19 "lookup-value"
-leaf fn 20 "deref"
-leaf fn 21 "vs.analyzer/mx-acc-from"
-leaf fn 22 "vs.analyzer/accumulator-3"
-leaf fn 23 "vs.analyzer/make-list"
-leaf fn 24 "reset!"
-leaf fn 25 "vs.core/rt-drop-own"
-leaf fn 26 "vs.analyzer/cljs-lowering?"
-leaf fn 27 "vs.analyzer/cljs-type-form?"
-leaf fn 28 "vs.analyzer/cljs-mutable-fields"
-leaf fn 29 "vs.analyzer/cljs-deftype-form"
-leaf fn 30 "vs.analyzer/vs-analyze"
-leaf fn 31 "vs.analyzer/java-type-part"
-leaf fn 32 "--vs-java"
-leaf fn 33 "vs.analyzer/leg-fields-add!"
-leaf fn 34 "vs.analyzer/java-deftype-form"
-leaf fn 35 "vs.analyzer/native-field-hints"
-leaf fn 36 "vs.macros/expand-deftype-leg-kh"
-leaf fn 37 "vs.analyzer/view-methods"
-leaf fn 38 "vs.analyzer/rvm-type-methods"
+leaf fn 15 "vs.analyzer/ty-struct-impls"
+leaf fn 16 "lookup-value"
+leaf fn 17 "deref"
+leaf fn 18 "vs.analyzer/mx-acc-from"
+leaf fn 19 "vs.analyzer/ty-impl-triples"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf fn 21 "vs.analyzer/make-list"
+leaf fn 22 "vs.analyzer/reader-accum-push"
+leaf fn 23 "reset!"
+leaf fn 24 "vs.core/rt-drop-own"
+leaf fn 25 "vs.analyzer/view-type-ok?"
+leaf fn 26 "identity"
+leaf fn 27 "vs.analyzer/view-types"
+leaf fn 28 "vs.analyzer/accumulator-3"
+leaf fn 29 "vs.analyzer/cljs-lowering?"
+leaf fn 30 "vs.analyzer/cljs-type-form?"
+leaf fn 31 "vs.analyzer/cljs-mutable-fields"
+leaf fn 32 "vs.analyzer/cljs-deftype-form"
+leaf fn 33 "vs.analyzer/vs-analyze"
+leaf fn 34 "vs.analyzer/java-type-part"
+leaf fn 35 "--vs-java"
+leaf fn 36 "vs.analyzer/leg-fields-add!"
+leaf fn 37 "vs.analyzer/java-deftype-form"
+leaf fn 38 "vs.analyzer/native-field-hints"
+leaf fn 39 "prog-h-field-cell"
+leaf fn 40 "vs.core"
+leaf fn 41 "vs.reader-host/sym"
+leaf fn 42 "vs.macros/expand-deftype-leg-kh*"
+leaf fn 43 "vs.analyzer/view-methods"
+leaf fn 44 "vs.analyzer/rvm-type-methods"
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/leg-field-names
 inline vs.analyzer/rvm-note!
+inline vs.analyzer/ty-struct-impls-note!
 inline vs.analyzer/view-type-add!
+inline vs.macros/expand-deftype-leg-kh
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+assoc
+get
+nth
+reduce
+some?
+vs.analyzer/ty-cs-vars
+vs.analyzer/ty-fresh
+vs.analyzer/ty-subst
+vs.analyzer/ty-vmap
+vs.core/rt-kvmap-own
+vs.macros/defn-core

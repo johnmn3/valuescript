@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-scan
 source src/vs/jit_wasm.vs
 span sha256:3d46d9282e31853f0f6600c57c35b27e3fc0a16c49bfa542ccf564b0ec03ece2 2614
-module fn fn.wasm sha256:804f8b4a3e5034576e90428a1a678bcba3b197ba46fb8bca137d0150da01666a 6737 kind=1
+module fn fn.wasm sha256:b55c6e74407e9f6d5f75d3b87633a4a5126fa93ac1847730e0c3e72526729c57 6246 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -11,11 +11,11 @@ leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.jit-wasm/ir-count"
 leaf fn 6 "greater-or-equal"
 leaf fn 7 "less-or-equal"
-leaf fn 8 "greater-than"
-leaf fn 9 "less-than"
-leaf fn 10 "fn"
-leaf fn 11 "vs.jit-wasm/w5-guard-scan"
-leaf fn 12 "slot"
+leaf fn 8 "vs.jit-wasm/w5-rung-num-op?"
+leaf fn 9 "fn"
+leaf fn 10 "vs.jit-wasm/w5-guard-scan"
+leaf fn 11 "slot"
+leaf fn 12 "less-than"
 leaf fn 13 "else"
 leaf fn 14 "then"
 leaf fn 15 "test"
@@ -41,7 +41,6 @@ inline vs.jit-wasm/recur-arg
 inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/w5-guard-bit
 inline vs.jit-wasm/w5-guard-param-local?
-inline vs.jit-wasm/w5-rung-num-op?
 inline vs.jit-wasm/w5-rung-op
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-raw-noted?
+source src/vs/jit_wasm.vs
+span sha256:a99e139f406baa23d7ddc828dc1661346b28c955a4e9e4dddac871306e4aaa70 96
+module fn fn.wasm sha256:a76484e5aca4658644a90eec05c812d0b512a6c76ab8e862700d9dda8ea275c2 578 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-raw-watch"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

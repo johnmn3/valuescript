@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/byte-index-of
+source src/vs/core.vs
+span sha256:e2c0e310d068138c4b1355f1ffee452bbc80d29b50dc0e9373ccc98f2944f811 63
+module fn fn.wasm sha256:c6a3cf4678c61bc9f1ac2344085bfe552376657e8de398084b28e245c2945dbc 739 kind=1
+leaf fn 0 "vs.core/rt-str?"
+leaf fn 1 "vs.core/rt-str-find"
+leaf fn 2 "vs.core/rt-char?"
+leaf fn 3 "str"
+leaf fn 4 "vs.core/prog-h-cast-error"
+inline vs.core/prog--clojure-string--index-of
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

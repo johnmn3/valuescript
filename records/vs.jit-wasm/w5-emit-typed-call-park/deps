@@ -1,0 +1,14 @@
++
+<
+=
+count
+nth
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w5-emit-rung
+vs.jit-wasm/w5-typed-park
+vs.jit-wasm/w6-emit-host-operand
+vs.jit.wasm-builder/local-set
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-core

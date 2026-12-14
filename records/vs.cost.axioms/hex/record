@@ -1,0 +1,21 @@
+vs-record 1
+name vs.cost.axioms/hex
+source src/vs/cost/axioms.vs
+span sha256:48ea74bd63aa7aeb0c43b48f41d283178483d13c20b8d236847d6a483ab3d56c 38
+module value value.wasm sha256:50818f1b45a93f68413fb1d67d3e72b6e692da26457ed7d16c7d42910457fecc 335 kind=2
+module meta meta.wasm sha256:317a4f8905f515d7677dc661154e7d35b782d414756249b2964d021891f9dda6 609 kind=0
+leaf value 0 "0123456789abcdef"
+leaf meta 0 "vs.cost.axioms/hex"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hex"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

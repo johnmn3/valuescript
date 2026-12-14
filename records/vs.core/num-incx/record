@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/num-incx
+source src/vs/core.vs
+span sha256:115eeb2287b071063cedc9c336fca7d640ae8c475644361678d14be1c1904440 34
+module fn fn.wasm sha256:2d473c617dc628f54aa54416e3414ac920ce4860cb2db271c4759f4dcc56f604 351 kind=1
+leaf fn 0 "vs.core/num-addx"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

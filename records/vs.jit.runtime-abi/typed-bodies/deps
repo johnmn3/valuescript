@@ -1,0 +1,13 @@
+<
+>
+count
+inc
+nth
+str
+vs.core/rt-drop-own
+vs.jit-wasm/w5-emit-typed-instance
+vs.jit-wasm/w5-typed-def-qn
+vs.jit-wasm/w5-typed-note!
+vs.jit.runtime-abi/typed-bodies-close
+vs.macros/defn-core
+vs.macros/when-core

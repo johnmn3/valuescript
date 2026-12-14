@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/kbody!
 source src/vs/wasm/encode.vs
 span sha256:a66dfc4788bb7d9823bff641dad071b8dfcde3b603206ea5367587c9f827794c 615
-module fn fn.wasm sha256:21191bda472f97d8ba2fc89d9940eeb4b2f748b2c07c29604cc89ae2fb0a574d 1673 kind=1
+module fn fn.wasm sha256:a021134871da81246abdb6f2d628d91c1c9837fc8fba67ed165f3e375038cff4 1710 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "values-equal"
@@ -11,7 +11,8 @@ leaf fn 4 "vs.jit-wasm/rt-pos-enter"
 leaf fn 5 "vs.wasm.encode/enc-form!"
 leaf fn 6 "vs.jit-wasm/rt-pos-leave"
 leaf fn 7 "vs.wasm.encode/void?"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 9 "vs.core/rt-drop-own"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/enc!
 layout value

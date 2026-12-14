@@ -1,0 +1,46 @@
+vs-record 1
+name vs.analyzer/ty-vars-walk
+source src/vs/analyzer.vs
+span sha256:a6d7df52132963adbff62c40f2ea3f0beea9e815e6a085983071fd6519ec3321 1641
+module fn fn.wasm sha256:844152b75f7e6837478ed3f23e127cc55bf8b73a7512b6c4d9bbe4d0d950d7fc 3203 kind=1
+module clo-619d689605985df9 clo-619d689605985df9.wasm sha256:70b46e1574e354aafd611ce5cf9c429d0790673da8f8f6eefe9f397a05193899 357 kind=1 cid=clo-619d689605985df9 capc=0 argc=2
+module clo-fae364cb6248d625 clo-fae364cb6248d625.wasm sha256:5db277d4f614a6bc7a95655fc291abdda483023db49b464a16cf1483f03e9c19 1050 kind=1 cid=clo-fae364cb6248d625 capc=0 argc=2
+module clo-a078f6380b1a2cbf clo-a078f6380b1a2cbf.wasm sha256:12624fc89b6d8d111dc4d286d8a3c37dd4e5feb50d41aab930351b814f3befbd 374 kind=1 cid=clo-a078f6380b1a2cbf capc=0 argc=2
+module clo-27a6b0364df7b955 clo-27a6b0364df7b955.wasm sha256:70b46e1574e354aafd611ce5cf9c429d0790673da8f8f6eefe9f397a05193899 357 kind=1 cid=clo-27a6b0364df7b955 capc=0 argc=2
+leaf fn 0 "string?"
+leaf fn 1 "vs.analyzer/ty-var?"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "values-equal"
+leaf fn 5 "conj"
+leaf fn 6 "vector?"
+leaf fn 7 ":or"
+leaf fn 8 "clo-619d689605985df9"
+leaf fn 9 "clo-fae364cb6248d625"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "reduce"
+leaf fn 12 ":named"
+leaf fn 13 "clo-a078f6380b1a2cbf"
+leaf fn 14 ":fn"
+leaf fn 15 "clo-27a6b0364df7b955"
+leaf fn 16 "vs.analyzer/ty-vars-walk"
+leaf fn 17 ":any"
+leaf fn 18 ":struct"
+leaf fn 19 ":key"
+leaf fn 20 ":Call"
+leaf fn 21 ":Arith"
+leaf clo-619d689605985df9 0 "vs.analyzer/ty-vars-walk"
+leaf clo-fae364cb6248d625 0 "count"
+leaf clo-fae364cb6248d625 1 "vs.analyzer/ty-print"
+leaf clo-fae364cb6248d625 2 "nth"
+leaf clo-fae364cb6248d625 3 "vs.analyzer/ty-str-lt"
+leaf clo-fae364cb6248d625 4 "conj"
+leaf clo-fae364cb6248d625 5 "vs.core/rt-supersede"
+leaf clo-fae364cb6248d625 6 "into"
+leaf clo-a078f6380b1a2cbf 0 "nth"
+leaf clo-a078f6380b1a2cbf 1 "vs.analyzer/ty-vars-walk"
+leaf clo-27a6b0364df7b955 0 "vs.analyzer/ty-vars-walk"
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-in?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

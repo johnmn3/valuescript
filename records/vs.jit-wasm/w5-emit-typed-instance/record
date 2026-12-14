@@ -1,0 +1,28 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-typed-instance
+source src/vs/jit_wasm.vs
+span sha256:9b355fb8f5a425e580b54efb1a5a61321a65d6ddeffe7e78aa5f70c3935183c7 1013
+module fn fn.wasm sha256:e8e506f2f7379c22c1459c9def0c7fefe5f97fafe42f79f03e3474ed84227ecb 2297 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 5 "long"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 8 "double"
+leaf fn 9 "any"
+leaf fn 10 "values-not-equal"
+leaf fn 11 "vs.jit.wasm-builder/patch-uleb5"
+leaf fn 12 "\x02:ok"
+inline vs.jit-wasm/w5-op
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/wasm-buffer-byte
+inline vs.jit.wasm-builder/wasm-buffer-call
+inline vs.jit.wasm-builder/wasm-buffer-end
+inline vs.jit.wasm-builder/wasm-buffer-length
+inline vs.jit.wasm-builder/wasm-buffer-uleb5-ph
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

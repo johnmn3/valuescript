@@ -1,0 +1,32 @@
+vs-record 1
+name vs.cost.infer/scalar
+source src/vs/cost/infer.vs
+span sha256:74ce6cf591ff078ced76286fbf47830a943264ad8cacb1d6f349860a39a86571 184
+module fn fn.wasm sha256:2fd12aa70e7a2f3c5725d6227ef68814f9b46c32e83f59edaa2bc6867094c31a 407 kind=1
+module meta meta.wasm sha256:21951005159d8caa64c41fe5d3be74ae837e55b7de393077bfa66ac92b0280b6 884 kind=0
+leaf fn 0 "\x02:axioms"
+leaf fn 1 "get"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "\x02:answers"
+leaf meta 0 "vs.cost.infer/scalar"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scalar"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "what the table says an op answers: \"number\", \"boolean\", or nil for a heap value (or an op with no row)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01op"
+leaf meta 13 "\x01reps"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

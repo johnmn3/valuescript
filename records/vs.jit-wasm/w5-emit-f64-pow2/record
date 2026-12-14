@@ -2,15 +2,19 @@ vs-record 1
 name vs.jit-wasm/w5-emit-f64-pow2
 source src/vs/jit_wasm.vs
 span sha256:15d243dde883a4811bb578a7a66a19bb68952e386094b99399c6d6caaa838ed1 2964
-module fn fn.wasm sha256:c0be0a99924fb98ee4fd37b8fd3102baf07d4eaa58bd50292249bc5c29e2b97c 1465 kind=1
+module fn fn.wasm sha256:507e8857fd0d2137adf388627ce26d701b25c6684d560235fc9591d0f03943a1 2262 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit.wasm-builder/local-tee"
-leaf fn 2 "vs.jit.wasm-builder/i32-const"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 6 "vs.jit.wasm-builder/local-get"
-leaf fn 7 "vs.jit.wasm-builder/i32-add"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-bytes"
+inline vs.jit.wasm-builder/i32-add
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-tee
+inline vs.jit.wasm-builder/wasm-buffer-byte
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

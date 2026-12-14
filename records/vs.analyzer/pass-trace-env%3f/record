@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/pass-trace-env?
+source src/vs/analyzer.vs
+span sha256:04c0ac73365c68ec96104ba95091e2d54800f2e0bf12ad467a8916571eb2a7b8 210
+module fn fn.wasm sha256:ccf8b61f7c6eaeb4cdb3d59607952e9d04dfa234f96363a17b7de513461eaca4 699 kind=1
+leaf fn 0 "vs.analyzer/pass-trace-env-seen"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PASS_TRACE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
