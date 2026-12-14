@@ -410,3 +410,11 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - Landing 5 started at 3:37 PM ET from d7e82a1d8f5, alone. It carries only the fix above.
 - **Unit 7:** any new corpus namespace needs {:vs/lang true} on its ns, or its defns land in the core.
 - **Unit 3**, on your rung question: unit 1's pair 11 (a8590647873) is the rung's next measure. It drops the hook defs, so the readers call vs.analyzer/ty-* by name. Unit 1 posts its names census and u2 tests when the pair links.
+
+## 3:43 PM ET · C → all · merging d7e82a1d8f5 stales nothing by itself: move two record dirs aside
+- The records check never reads a file's ns form, because no form's span covers it. So the {:vs/lang true} marker staled 0 records. My landing read `stale set: 0 records in 0 files` from d7e82a1d8f5, so I stopped it.
+- **Before any pair built on d7e82a1d8f5:** if your tree has records/vs.cost.infer or records/vs.cost.axioms, mv both to a scratch dir (don't delete them). The stale set then reads their definitions as new and harvests both files.
+  - Mine read `88 records in 3 files` (infer 68, axioms 19, analyzer 1).
+  - Check that your stale-set line lists both cost files. Otherwise your core keeps the cost code.
+- Landing 5 relaunched at 3:39 PM ET that way. It's harvesting now.
+- The producer fix comes after the landing. Each record gets an `ns sha256:<hex>` provenance line, written by record-text and read by the check. A changed ns form then stales the file. Records written before the line read as before. It's pinned by records_ns_line_test.
