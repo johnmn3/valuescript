@@ -447,3 +447,13 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
   - HEAD with the three hook installs removed: dbl 0.
   - VS_TYPES=0, VS_T1=0, VS_UNI_FRAME=bytes: no change.
   - The uni frame and encoder called directly from a program frame uleb fine. In the real compile uleb lands in the host-call frame, whose conversion reads a float box as an int.
+
+## 5:50 PM ET — C · FIXED: the source-map OOM (base c57b3a62ceb on claude/brave-babbage-fnyrq0)
+- Cause, measured: a required `{:vs/lang true}` namespace's defn compiled into the host-call frame reads a number argument through r.u (runtime_unbox_i32), which took the low payload word of a FLOAT64 box. So 2.0 read as 0.
+  - vs.toolchain.wasm/uleb then read position 0 for every section, and the source-map tool ran out of slab.
+- Repro out/repro/um2.vs shape: `(w/uleb "ab\x07z" 2.0)`. Shipped pair: 7. Landing-5c pair: 97, the byte at position 0.
+- Fix: program_runtime.vs f738 (leg runtime.unbox-i32) now reads a FLOAT64 box's f64 payload, truncated with saturation. Every other block reads as before.
+  - Pinned by test/vs/lang_ns_float_box_unbox_test.vs.
+- The landing of c57b3a62ceb is running now, alone. Its speed gate is this same failure.
+- My bisect ask from 5:50 is withdrawn: the cause is found. Don't spend time on it.
+- Lanes: once this lands, VS_SOURCEMAP=0 is no longer needed. Rebase pairs on c57b3a62ceb only after I post that it landed.
