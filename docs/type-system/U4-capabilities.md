@@ -822,6 +822,26 @@ the pair as builder in its own `VS_AOT_CACHE`: u4_labels' three xfail rows and `
     elements added by `vs.core/rt-set-assoc`.
   - Unit 3's five sites of the same kind are unit 3's (ts/unit-3 `95661a5e91c`, `8ff3f7acf2e`). The fourth pair takes
     them by merging ts/unit-3, as this branch did three times before (`0819694601c`, `2019c6b9306`, `b7c293e16be`).
+
+**Probe pair 6, unit 4's landing candidate (`byform.wasm 5552e69461f3f559`, 23,628,511 B; linked from `cb9a88638a9`
+5:13 to 5:31:17 PM ET 2026-12-14, 1074 s, on a clean tree).** Its change list over pair 5 (`132b1695e106da80`,
+built from `791b0f88498`), frozen before the build: `602f5f31315` (the label-block test reads a row keyed as the
+readers look it up), `4072c740b93` (unit 3's `eo-source-run!` threads the ns form's parsed context), `cb9a88638a9`
+(item 5's comparator charge). Records: `7b35ca2a46f`.
+- The build: stale set 5 records in 1 file (`src/vs/analyzer.vs`); HARVEST minter `427bca2a7acd79af`, stale 0, 0 E
+  rows; RECORDS-CHECK definitions 23222, stale 0, doubled 0.
+- The 3-line program: `E 10786 416157 0 0`, `L 2482711 13 5 16`, rc 0, 54 s.
+- With `VS_SOURCEMAP=0` (the coordinator's ruling of 4:53 PM ET: the source map's out-of-memory on every new pair is a
+  base defect, the coordinator's):
+  - the xfail `u4_labels_test.vs`: 20 passed, 0 failed, 188 s; its compile `E 14373 600287 0 0`, `L 13969151 4585 6
+    4366`.
+  - `test/vs/u4_labels_test.vs`: 400 passed, 0 failed, 245 s; its compile `E 14325 587997 0 0`, `L 5004485 6298 6
+    4429`.
+- So the xfail file's five deftests (`slurp-and-thread-sleep-are-reach`, `a-string-constant-is-not-a-reach`,
+  `a-protocol-method-and-a-frame-op-carry-their-labels`, `a-comparator-is-a-reach`, `rows-are-in-records`) move to
+  `test/vs/u4_labels_test.vs`, as step 1's did, and `test/xfail/type-system/u4/u4_labels_test.vs` is deleted: TS-U4.2
+  is closed.
+
 ### 3.1 The eval-store unit (assigned by the coordinator, 2026-12-12 8:07 AM ET)
 
 The coordinator's words (`ts/mailbox` out/u4.md): "The eval-store defect is yours, as a unit: in eval, (var ns/f) of

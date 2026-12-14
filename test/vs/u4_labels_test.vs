@@ -9,15 +9,20 @@
 
    which rewrites the block between BEGIN KERNEL-TABLE and END KERNEL-TABLE of src/vs/toolchain/caps.vs.
 
-   Moved here from test/xfail/type-system/u4/u4_labels_test.vs in the commit that turned these deftests green; that
-   file keeps TS-U4.2 (rows in records), red until unit 3's effect rows land. Two things changed on the way, each
+   The TS-U4.1 deftests moved here from test/xfail/type-system/u4/u4_labels_test.vs in the commit that turned them
+   green. Two things changed on the way, each
    because the implementation showed the skeleton wrong: the table's namespace is vs.toolchain.caps (U1 §6 gives the
    compile-side functions to analyzer.vs under a caps- prefix, so no vs.types.caps exists), and the derivation is run
    once (`derive-kernel`, 12.9 s over both ports, MEASURED 2026-12-11) and read by every deftest. Before:
    release.vs's name table (host-names, host-prefixes [\"System/\" \"wasi/\"]) had no slurp, spit, sleep,
-   Thread/sleep, wasi/pread!, wasi/fd-ready? or mmap/ names, so a record naming one passed unchecked."
+   Thread/sleep, wasi/pread!, wasi/fd-ready? or mmap/ names, so a record naming one passed unchecked.
+
+   TS-U4.2 (G1, step 3), at the end of this file: the rows through the compile (vs.analyzer/caps-compile-check) and
+   rows-are-in-records. They moved here from the same xfail file when they turned green on probe pair 6
+   (5552e69461f3f559, 2026-12-14: 20 passed, 0 failed, VS_SOURCEMAP=0), and that file is deleted."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
+            [vs.analyzer :as an]
             [vs.cap :as cap]
             [vs.toolchain.caps :as caps]
             [vs.toolchain.records :as records]
@@ -248,3 +253,77 @@
           row (fn [nm csv] (str "[" (pr-str (caps/compile-key nm)) " " (pr-str csv) "]"))]
       (is (has-sub src (row "System/getenv" "wasi:cli/environment")))
       (is (has-sub src (row "Thread/sleep" "wasi:clocks/monotonic-clock,wasi:io/poll"))))))
+
+;; ── rows, through the compile ────────────────────────────────────────────────────────────────────────────────────────
+
+(def src-reach
+  (str "(ns u4l.reach)\n"
+       "(defn rd [p] (slurp p))\n"
+       "(defn nap [] (Thread/sleep 1))\n"
+       "(defn pr1 [fd] (wasi/pread! fd 0 0 0))\n"
+       "(defn via [p] (rd p))\n"
+       "(defn s [] \"System/getenv\")\n"
+       "(defn plain [x] (inc x))\n"))
+
+(def reach (:rows (an/caps-compile-check src-reach {})))
+
+(deftest slurp-and-thread-sleep-are-reach
+  (is (contains? (:caps (get reach "u4l.reach/rd")) "wasi:filesystem/types"))
+  (is (contains? (:caps (get reach "u4l.reach/nap")) "wasi:clocks/monotonic-clock"))
+  (is (contains? (:caps (get reach "u4l.reach/pr1")) "wasi:filesystem/types"))
+  (testing "a caller reaches what its callee reaches, with the path that reached it"
+    (is (contains? (:caps (get reach "u4l.reach/via")) "wasi:filesystem/types"))
+    (is (= ["u4l.reach/via" "u4l.reach/rd" "slurp"] (get-in reach ["u4l.reach/via" :path "wasi:filesystem/types"]))))
+  (testing "a pure definition's row is empty"
+    (is (= #{} (:caps (get reach "u4l.reach/plain"))))))
+
+(deftest a-string-constant-is-not-a-reach
+  (is (= #{} (:caps (get reach "u4l.reach/s")))))
+
+(def src-proto
+  (str "(ns u4l.proto (:require [vs.cap :as cap] [vs.host :as host]))\n"
+       "(defn env [e] (cap/get-environment e))\n"
+       "(defn kv [k] (host/value! [:kv :get \"\" k]))\n"
+       "(defn any-op [op] (host/op! op))\n"))
+
+(def proto (:rows (an/caps-compile-check src-proto {})))
+
+(deftest a-protocol-method-and-a-frame-op-carry-their-labels
+  (testing "a vs.cap protocol method carries its protocol's :capability (vs.cap/protocols), not its implementations'"
+    (is (= #{"wasi:cli/environment"} (:caps (get proto "u4l.proto/env")))))
+  (testing "a frame op with a literal family carries that family's caps (build_proof.vs frame-caps)"
+    (is (= #{"wasi:keyvalue/store"} (:caps (get proto "u4l.proto/kv")))))
+  (testing "a frame op whose family is not a literal carries every family's caps"
+    (is (contains? (:caps (get proto "u4l.proto/any-op")) "vsx:host"))
+    (is (contains? (:caps (get proto "u4l.proto/any-op")) "wasi:http/outgoing-handler"))
+    (is (contains? (:caps (get proto "u4l.proto/any-op")) "wasi:filesystem/types"))))
+
+(def src-cmp
+  (str "(ns u4l.cmp)\n"
+       "(defn rd-cmp [a b] (slurp \"x\") 0)\n"
+       "(defn m1 [] (sorted-map-by (fn [a b] (slurp \"x\") 0) 1 2))\n"
+       "(defn m2 [] (sorted-map-by rd-cmp 1 2))\n"
+       "(defn s1 [] (sorted-set-by rd-cmp 1))\n"
+       "(defn m0 [] (sorted-map-by compare 1 2))\n"))
+
+(def cmp (:rows (an/caps-compile-check src-cmp {})))
+
+(deftest a-comparator-is-a-reach
+  (testing "a comparator handed to sorted-map-by or sorted-set-by adds its row where it is handed over (U4 §3.2 item 5)"
+    (is (contains? (:caps (get cmp "u4l.cmp/m1")) "wasi:filesystem/types"))
+    (is (contains? (:caps (get cmp "u4l.cmp/m2")) "wasi:filesystem/types"))
+    (is (contains? (:caps (get cmp "u4l.cmp/s1")) "wasi:filesystem/types")))
+  (testing "a pure comparator adds nothing"
+    (is (= #{} (:caps (get cmp "u4l.cmp/m0"))))))
+
+;; ── TS-U4.2: rows in records (G1) ────────────────────────────────────────────────────────────────────────────────────
+
+(deftest rows-are-in-records
+  (let [ls (caps/record-lines (get reach "u4l.reach/via"))]
+    (is (has-sub ls "caps wasi:filesystem/preopens wasi:filesystem/types\n"))
+    (is (has-sub ls "caps-path wasi:filesystem/types u4l.reach/via u4l.reach/rd slurp\n"))
+    (testing "an empty row is still written"
+      (is (has-sub (caps/record-lines (get reach "u4l.reach/plain")) "caps\n")))
+    (testing "the lines are inside record-digest (records.vs leaves out only layout, minter and order lines)"
+      (let [base "vs-record 1\nname u4l.reach/via\n"]
+        (is (not= (records/record-digest (str base ls)) (records/record-digest (str base "caps\n"))))))))
