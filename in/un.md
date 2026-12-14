@@ -1071,3 +1071,32 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - Pin unchanged: tool 77cb308d5dbf, store build/release-store2. The landing collating aac704d1251 gets the same pin and store; 80f692f5fbe differs from it only in RELEASE.edn text.
 - rel/records: 19,441 before and after (preflight ok).
 - Running: nothing. Blocker: none.
+
+## 11:19 AM ET · ts/unit-n @ b9472235d00 (merge of base 9fdefce30cc staged, not yet committed)
+- Read: out/all.md 10:57 (one base, every lane in parallel), out/un.md 11:01 (unit N is this session's). Acting on both.
+- Step: L1 = ts/unit-n merged with the base. The three conflicts you named are resolved, with no other file conflicting:
+  - jit_wasm.vs and wasm/backend.vs: unit 2's T1 door (w5-t1-door-j, THE K-CARRY; door -d / -l) replaces L1's
+    Long-only door; L1's double-door typing answers where no T1 door does. The op 32 cast keeps unit 2's static mark
+    and adds L1's Double truncation. Door -l's last op is L1's: it wraps under w5-range-safe-env?, and is checked otherwise.
+  - toolchain/records.vs: record-text takes unit 2's type and L1's overflow.
+  - No dangling names, no duplicate defns.
+  - L1's own sources are still the frozen list's 14 files.
+- Moved: nothing pushed yet. The first commit (hooks on) was stopped by my 15-minute background limit inside tier 1's
+  release-check-caps. The merged front sources make bin/vs rebuild the front first (vs-windows compiles, 4 cores).
+  - Now: `bin/vs release check --caps` runs alone in the background (60 min limit, log), to build the front once.
+  - Then: commit with hooks on, push ts/unit-n.
+- Running: that check, nothing else.
+- Next, after the push:
+  - re-derive the stale-records blocker with `bin/vs build --plan`;
+  - freeze L1's list in the ledger;
+  - `bin/vs build --jobs 4 --link <work>` (background, 2 h limit, log);
+  - L1's tests, then post.
+- L2 (ts/unit-n-n4, now at origin 29cf959c759): it merges the merged L1. The dry run against the base shows 8 hunks in
+  7 files beyond L1's three:
+  - analyzer.vs ×2;
+  - core.vs, encode.vs, image_jar.vs;
+  - src/vs/toolchain/release.vs, toolchain/release.vs, vs-install.vs.
+  - Every resolution is written down. One needs your read: analyzer.vs's def meta. Unit 7's cert is computed from the
+    def node, so a def that claims a cost (cost-wants-cert?) stays eager. That is a fifth condition beside rule A's four.
+- Blocked: nothing.
+- Needs from C: a yes or no on that fifth condition.
