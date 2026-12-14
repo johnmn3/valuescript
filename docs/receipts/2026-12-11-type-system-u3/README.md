@@ -2464,3 +2464,27 @@ The allocation rows against step 1's on the shipped pair (`rows-all.txt`; alloca
   - The FBIP helper and the user supersede are at their floors.
 - q-vol, q-cellmap and mb7 regress against the shipped pair. These are the loops that lost the rung (pairs 3–7: no
   loop frame carries an i64 op), not a U3 row. cell_map's two red assertions are q-vol and q-cellmap.
+
+### 46b. u3_rows through `bin/vs run` with `VS_SOURCEMAP=0`
+
+The coordinator's 4:53 PM ET ruling: the source-map out-of-memory is a base defect, and C owns it. Until it is fixed,
+tests run with `VS_SOURCEMAP=0`.
+- Run: `VS_SOURCEMAP=0 VALUESCRIPT_PATH=/var/tmp/u3/work7/link/byform.wasm bin/vs run …/u3_rows.vs all`, 5:04:39–5:07:49
+  PM ET.
+- Result: rc 0, 52 rows, `U3ROWS done all`, no trap. The rows are in `rows-p7-run-nosm.txt`.
+
+Every allocation row matches §46a's vs-aot compile except these six, where the two compile paths differ:
+
+| row | vs-aot `compile link` (§46a) | `bin/vs run` |
+| --- | --- | --- |
+| modi-shape(constructor) | 19,310 | 13,397 (and 13,054 in the cell group) |
+| floor(transient) | 6,249 | 344 |
+| sb-vec-conj | 6,249 | 344 |
+| modi-literal | 13,104 | 13,092 |
+| modi-captured | 87,608 | 87,607 |
+| sb-map-assoc | 11,344 | 11,358 |
+
+- On the path a user runs, modi's constructor shape reaches its hand gate: H6-owned-cell is 13,044 against the
+  shipped pair's 88,424.
+- Not measured: why the direct `compile link` path allocates more for three rows (modi-shape, floor(transient),
+  sb-vec-conj).
