@@ -807,6 +807,83 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    - The fix belongs at the producer: compose.vs `lib-chain`, or the rows THE LINK writes for such a function. Who
      takes it is open. C takes it after the landing unless unit 7 does first.
 
+   **P3, measured (b4c8f46b6; byform.wasm ea0091253572c53d, linked at 4:35:34 PM ET).**
+   - The build: stale set 159 records in 7 files; harvest stale 0; records check 23002 definitions, stale 0, doubled 0;
+     kernel boot 507/507 equal. Every function of the seven has one arity in the symtab, with no trap stub.
+   - Stage 1: E row `E 9713 377617 0 0`. KERNEL-PARITY NOT RUN, as on P2: the census session exits 75 at
+     `vs.jit.runtime-abi/wuni-type-section-t`, since the installed pair has no row for unit 2's form. C (4:59 PM ET):
+     noted, not a blocker; it clears once a landing installs that form.
+   - The source map does not attach on P3: `vs run three.vs` gives rc 1, "out of memory … building a vector". **The
+     base's defect, not this unit's (C, 4:53 and 4:59 PM ET).** The new base compiles vs.toolchain.wasm/uleb so that it
+     misreads a float-boxed position, and the parse loop never ends. C owns the fix. Stages 2 and 3 run with
+     `VS_SOURCEMAP=0`.
+   - Stage 2 (VS_SOURCEMAP=0, 4:39–4:50 PM ET):
+     - the u7 xfails: `files=6 pass=0 fail=1 walled=5`;
+     - test/vs u7_*: `files=8 pass=2 fail=1 walled=5`;
+     - corpus_lists_agree: 24/0;
+     - meter_inject and meter_schedule: walled.
+     - fin_u7_arrays (timeout 60 s) matched the glob but is UP1's unit 7, not this unit's.
+
+   A CORRECTION of the CORRECTION above: the sets were not the whole cause. P3 makes no set, and its walls remain:
+   `X 2 0 <n> vs.core/conj-slab-arm` in five xfail compiles and u7_axiom_pins, and RUN-TRIP conj-slab-arm in u7_check_rules,
+   u7_pin, u7_scope_bookkeeping and u7_tampered_cert. What P3's walls are, measured by single calls from a program
+   (`VALUESCRIPT_PATH=<P3>/link/byform.wasm VS_SOURCEMAP=0 bin/vs run <probe>`, 5:00–5:15 PM ET):
+   - **conj-slab-arm, in vs.cost.infer's member code.**
+     - `(i/constraints <cir> nil nil)` and `(i/solve …)` over a CIR of one var, and constraints over one op, each give
+       `RUN-TRIP form 32 vs.core/conj-slab-arm`.
+     - A trip names no caller, so the site is read from the source, not measured. conj-slab-arm is served natively only
+       for a vector onto a vector (jit_wasm.vs w5-emit-conjslab-arm). Every other shape takes the host leg u.d2, which
+       the pair has no row for.
+     - Reaching it: conj passed as a value (infer's `(update … conj …)` and `(reductions conj …)`), which hands it a
+       host array (core.vs -c2-conj2); and `(into v xs)` with a lazy xs. The one-var CIR's only such site is
+       constraints' `(into ["blocks"] (map …))`.
+     - A direct `(conj v x)` is the u.f2 GROUND row accconj: a vector or a set, a trap on nil.
+     - In program code the same shapes run. `(reduce conj [] …)`, `(update {} :a conj 1)`, `(reductions conj [] …)`,
+       `[c & ts]`, `(apply distinct? …)` and `(reduce disj #{…} …)` all answered as Clojure does. So vs.cost.check and
+       vs.cost.pin, which a program compiles, are not changed.
+   - **cons-cell, in member code.** `(i/lf-of "3")` gives `RUN-TRIP vs.core/cons-cell`. lf-of's `[c & ts]` is the
+     only rest destructure on that path.
+   - **A wrong read in infer's `claims`.**
+     - `(i/claims {:no-alloc true} nil)` gives `[]`.
+     - `(i/claims :no-alloc nil)` gave `[]` once, and once threw "page … is not resident and no tier serves it".
+     - `(i/claims nil {:no-alloc true})` threw that every time.
+     - Program keywords cross correctly: `(i/holds? [:sink-only] 1)` is true, and `(s/canonical {:a 1})` is `"{:a 1}"`.
+       So does a get on a parameter: `(i/lf-text <program map>)` is right.
+     - The cause is not measured. It is the class C suspects for the base's uleb (4:53 PM ET): long-slot facts in a
+       language namespace. claims' one-let form has local closures over a map that a `cond` chose.
+   - **meter_inject's `{:op 65}`: a front defect, vs.main.compose `carried-data`.**
+     - Explained by measurement. carried-data compiles the value defs of only the namespaces a file requires
+       directly. So a program that requires vs.toolchain.meter alone runs the injector with vs.meter.schedule/sigma-v1
+       unset.
+     - The repro is `(ns r04 (:require [vs.toolchain.meter :as m]))` + `(m/inject add3)`: `RUN-TRIP form 6 throw … "an
+       operator outside σ v1" {:op 65 :at 24}`. The same program, also requiring vs.meter.schedule, answers 50 bytes.
+     - The same defect waits behind conj-slab-arm in u7_scope_bookkeeping and u7_tampered_cert: they require infer
+       and check, not axioms or schedule.
+     - Reported to C at about 5:08 PM ET. compose.vs is front source and C's. A ruling is asked for: C's fix, or the
+       tests' transitive requires as a workaround.
+   - **meter_schedule's `+`.** schedule's own `(reduce + 0 …)` runs in member code: `(s/frame-bytes [:i32] 0)` is 68.
+     The test's program writes `(+ 64 4 8 8 16)`, a `+` of five arguments, and that is the measure that names it (probe
+     w08, below).
+   - Working, measured: s/cost, s/cost-under, op-key, block-at, profile, frame-bytes, variable-charge (S1 key and not),
+     lf-text, canonical, holds?. `m/inject add3` answers 50 bytes when schedule's defs are set.
+
+   **P4's change list**, frozen 2026-12-14 at 5:15 PM ET, in vs.cost.infer only, the member code that P3 measured
+   wrong:
+   - no core fn as a value. `(update m k conj x)` becomes `conj-at` (assoc of a direct conj onto `(get m k [])`), at
+     raw-result?'s add, walk's :self and :rows, and parse-certificate's :claims. `(reductions conj sh names)` becomes
+     `scopes`, a loop of direct conjes. `(apply distinct? …)` becomes `all-distinct?`, a loop of `=`. `second`,
+     `vector?` and `keyword?` as values become closures that call them by name. `(swap! a assoc k v)` becomes
+     `(swap! a (fn [m] (assoc m k v)))`.
+   - no conj onto nil: every conj-at seeds `[]`.
+   - every `(into <vector> <lazy>)` puts the lazy source through `vec` (the u.f1 GROUND row vecof). These are
+     counted's inner, walk's loop scope, scope-terms' loop terms, kept's loop scope, and constraints' :resources, :vars
+     and :rows.
+   - lf-of reads its words by first and rest, with no `[c & ts]`.
+   - claims becomes top-level parts that take the claim map as an argument: claim-map, claim-flag, claim-bound and
+     claims-of. Nothing is a local closure over a map that a `cond` chose.
+   - not changed: axioms, schedule, vs.toolchain.meter, check and pin. Each of their measured paths runs.
+   - the records: none is moved aside. Every edit is inside a form, so the stale set reads it.
+
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 
 Moved to `test/vs/` with steps 1–4 (2026-12-11): `u7_pin_exceeded_test.vs` and `u7_tampered_cert_test.vs`, unchanged.
