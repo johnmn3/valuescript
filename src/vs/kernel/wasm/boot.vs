@@ -870,6 +870,9 @@
      ;; · +400/+404 template data range · +408 non-leaf heap constants · +412 nTglobals · +416 nTdata
      ;; · +420 nReloc · +500..+596 THE SYMBOL TABLE's context (its ledger with its reader, below)
      ;; · +956 the body $lk_dpatch is resolving, plus one (0 outside its resolve loop): THE MEMBER SHADOW's self test
+     ;; · +1024..+1044 THE TYPED LINK (U2 step 4: the typed-entry and signature tables and their counts). Above +1006 on purpose:
+     ;; a row print ($print_x4 with stg L+700) writes its text at L+956 … L+1006; at +964…+984 it overwrote the counts and
+     ;; $st_succ asked for a 2.8 GB table (exit 110). The block is 1088 bytes, the arena starts at L+1088
      (wasm/defn- lk_alloc {:raw-memory true} [L n]
        (wasm/let [p 0]
          (wasm/set! p (wasm/bit-and (wasm/+ (wasm/i32-load L) 7) -8))
@@ -1972,7 +1975,7 @@
          (wasm/set! cr (wasm/i32-load stg :offset 4032))
          (wasm/set! nc (wasm/if cr (wasm/i32-load cr) 0))
          ;; 1. the new rows (32-byte records: key ptr · key len · kind · n · params · sig · fi @12 · ti @16 · flags @20 · extra @24)
-         (wasm/set! recs (lk_alloc L (wasm/+ (wasm/shl (wasm/+ nd (wasm/i32-load L :offset 980)) 5) 32)))
+         (wasm/set! recs (lk_alloc L (wasm/+ (wasm/shl (wasm/+ nd (wasm/i32-load L :offset 1040)) 5) 32)))
          (wasm/block dd
            (wasm/loop dl
              (wasm/br-if dd (wasm/>=u j nd))
@@ -2030,8 +2033,8 @@
          (wasm/set! j 0)
          (wasm/block ud
            (wasm/loop ul
-             (wasm/br-if ud (wasm/>=u j (wasm/i32-load L :offset 980)))
-             (wasm/set! e (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl j 4)))
+             (wasm/br-if ud (wasm/>=u j (wasm/i32-load L :offset 1040)))
+             (wasm/set! e (wasm/+ (wasm/i32-load L :offset 1036) (wasm/shl j 4)))
              (wasm/when (wasm/i32-load e :offset 12)
                (wasm/set! a (lk_alloc L (wasm/+ (wasm/i32-load e :offset 4) 8)))
                (wasm/i32-store a 980692597)   ;; "u.t:"
@@ -5341,12 +5344,12 @@
      ;; (p0 … pn-1, i32) -> (i32 tag, payload): tag 0, the payload is the scalar; tag 1, its low word an `any` handle. THE
      ;; LINK ties a typed call to its callee's instance by the callee's NAME and the SIGNATURE, never by the callee's
      ;; instance number:
-     ;;   the signature table (L+976, its count L+980; 16 B a row: the compact signature's bytes · their length · the
+     ;;   the signature table (L+1036, its count L+1040; 16 B a row: the compact signature's bytes · their length · the
      ;;     import's linked type + 1 · the member's funcidx + 1): row k is u.t<k>, one per distinct signature a typed-call
      ;;     import names or an instance's typed line names ($lk_tsigrow; C, out/u2.md 2026-12-12 5:14 AM ET);
-     ;;   the instance table (L+968, its count L+972; 16 B a row: the def's leaf · the line's signature, compact ($lk_tl2c:
+     ;;   the instance table (L+1028, its count L+1032; 16 B a row: the def's leaf · the line's signature, compact ($lk_tl2c:
      ;;     [length · bytes]) · the instance's funcidx · its Var adapter's funcidx + 1): one per function export that a
-     ;;     `typed <i> <sig> fn$t<i>` line of the module's record names (PMOD +48, at L+964 while $lk_prog reads the module;
+     ;;     `typed <i> <sig> fn$t<i>` line of the module's record names (PMOD +48, at L+1024 while $lk_prog reads the module;
      ;;     $lk_tinst).
      ;; A typed-call site is a direct-call site of arity 256 + k ($lk_prog marks the import -(258 + k); $lk_dsite); $lk_dpatch
      ;; resolves it by $lk_tres. Exits: 84 a typed call whose callee has no typed line of its signature — a defect, never a
@@ -5446,25 +5449,25 @@
      (wasm/defn- lk_tsig {:raw-memory true} [L p l t tl lt]
        (wasm/let [i 0 a 0 n 0]
          (lk_tsigty p l t tl)
-         (wasm/when (wasm/zero? (wasm/i32-load L :offset 976))
-           (wasm/i32-store L (lk_alloc L 65536) :offset 976)
-           (wasm/i32-store L 0 :offset 980))
-         (wasm/set! n (wasm/i32-load L :offset 980))
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 1036))
+           (wasm/i32-store L (lk_alloc L 65536) :offset 1036)
+           (wasm/i32-store L 0 :offset 1040))
+         (wasm/set! n (wasm/i32-load L :offset 1040))
          (wasm/block d
            (wasm/loop lp
              (wasm/br-if d (wasm/>=u i n))
-             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl i 4)))
+             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1036) (wasm/shl i 4)))
              (wasm/when (wasm/= (wasm/i32-load a :offset 4) l)
                (wasm/when (memeq (wasm/i32-load a) p l) (wasm/return i)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br lp)))
          (wasm/when (wasm/>=u n 4096) (die 86))
-         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl n 4)))
+         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1036) (wasm/shl n 4)))
          (wasm/i32-store a (lk_dup L p l))
          (wasm/i32-store a l :offset 4)
          (wasm/i32-store a (wasm/+ lt 1) :offset 8)
          (wasm/i32-store a 0 :offset 12)
-         (wasm/i32-store L (wasm/+ n 1) :offset 980)
+         (wasm/i32-store L (wasm/+ n 1) :offset 1040)
          n))
      ;; THE MEMBERS' SIGNATURES (C, out/u2.md 2026-12-12 5:14 AM ET): every instance's signature has its row, whether or
      ;; not a typed-call import of this link names it, so a record loaded later (a delta, a session's load) finds its
@@ -5475,14 +5478,14 @@
        (wasm/let [p 0 l 0 i 0 a 0 n 0 t 0]
          (wasm/set! p (wasm/+ c 4))
          (wasm/set! l (wasm/i32-load c))
-         (wasm/when (wasm/zero? (wasm/i32-load L :offset 976))
-           (wasm/i32-store L (lk_alloc L 65536) :offset 976)
-           (wasm/i32-store L 0 :offset 980))
-         (wasm/set! n (wasm/i32-load L :offset 980))
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 1036))
+           (wasm/i32-store L (lk_alloc L 65536) :offset 1036)
+           (wasm/i32-store L 0 :offset 1040))
+         (wasm/set! n (wasm/i32-load L :offset 1040))
          (wasm/block d
            (wasm/loop lp
              (wasm/br-if d (wasm/>=u i n))
-             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl i 4)))
+             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1036) (wasm/shl i 4)))
              (wasm/when (wasm/= (wasm/i32-load a :offset 4) l)
                (wasm/when (memeq (wasm/i32-load a) p l) (wasm/return i)))
              (wasm/set! i (wasm/+ i 1))
@@ -5506,21 +5509,21 @@
          (wasm/i32-store8 (wasm/+ t i) (lk_tcv (wasm/i32-load8-u (wasm/+ p (wasm/+ i 1)))) :offset 5)
          (lk_tsigty p l t (wasm/+ i 6))   ;; every letter a valtype, checked as an import's type is
          (wasm/when (wasm/>=u n 4096) (die 86))
-         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl n 4)))
+         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1036) (wasm/shl n 4)))
          (wasm/i32-store a p)
          (wasm/i32-store a l :offset 4)
          (wasm/i32-store a (wasm/+ (lk_typeidx L t (wasm/+ i 6)) 1) :offset 8)
          (wasm/i32-store a 0 :offset 12)
-         (wasm/i32-store L (wasm/+ n 1) :offset 980)
+         (wasm/i32-store L (wasm/+ n 1) :offset 1040)
          n))
      ;; a function export named [$p, $p+$l) (`fn$t…`) of def $def's module, linked as $fi: an instance when a typed line of
-     ;; the module's record names that export (L+964: [n · (k · signature leaf · export leaf) x n]) — its instance-table row,
+     ;; the module's record names that export (L+1024: [n · (k · signature leaf · export leaf) x n]) — its instance-table row,
      ;; keyed by the def and the line's signature, and the signature's row in the signature table ($lk_tsigrow: its member
      ;; is made whether or not an import of this link names it). An export no typed line names is no instance: a typed
      ;; call of it is refused ($lk_tres, exit 84)
      (wasm/defn- lk_tinst {:return :none :raw-memory true} [L def p l fi]
        (wasm/let [tl 0 i 0 a 0 x 0 sg 0 n 0 c 0]
-         (wasm/set! tl (wasm/i32-load L :offset 964))
+         (wasm/set! tl (wasm/i32-load L :offset 1024))
          (wasm/when (wasm/bit-or (wasm/zero? tl) (wasm/zero? def)) (wasm/return))
          (wasm/block d
            (wasm/loop lp
@@ -5534,18 +5537,18 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br lp)))
          (wasm/when (wasm/zero? sg) (wasm/return))
-         (wasm/when (wasm/zero? (wasm/i32-load L :offset 968))
-           (wasm/i32-store L (lk_alloc L 262144) :offset 968)
-           (wasm/i32-store L 0 :offset 972))
-         (wasm/set! n (wasm/i32-load L :offset 972))
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 1028))
+           (wasm/i32-store L (lk_alloc L 262144) :offset 1028)
+           (wasm/i32-store L 0 :offset 1032))
+         (wasm/set! n (wasm/i32-load L :offset 1032))
          (wasm/when (wasm/>=u n 16384) (die 86))
-         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 968) (wasm/shl n 4)))
+         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1028) (wasm/shl n 4)))
          (wasm/set! c (lk_tl2c L sg))   ;; the line's signature, compact: [length · bytes]
          (wasm/i32-store a def)
          (wasm/i32-store a c :offset 4)
          (wasm/i32-store a fi :offset 8)
          (wasm/i32-store a 0 :offset 12)
-         (wasm/i32-store L (wasm/+ n 1) :offset 972)
+         (wasm/i32-store L (wasm/+ n 1) :offset 1032)
          (wasm/drop (lk_tsigrow L c))))
      ;; THE TYPED CALL REFUSED, exit 84: `X 5 0 0 <callee>: cannot link: typed-call <sig> in <caller>: no typed line of that
      ;; signature` on stderr — leaf $k (0: none), signature row $sg, the site's body $b (its caller as $lk_unres_row finds
@@ -5624,13 +5627,13 @@
      (wasm/defn- lk_tres {:raw-memory true} [L k s b]
        (wasm/let [sg 0 i 0 n 0 a 0 r 0 x 0 e 0]
          (wasm/i32-store L 0 :offset 852)
-         (wasm/set! sg (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl s 4)))
+         (wasm/set! sg (wasm/+ (wasm/i32-load L :offset 1036) (wasm/shl s 4)))
          (wasm/when (wasm/bit-and (wasm/not= k 0) (wasm/zero? (wasm/i32-load L :offset 624)))
-           (wasm/set! n (wasm/i32-load L :offset 972))
+           (wasm/set! n (wasm/i32-load L :offset 1032))
            (wasm/block d
              (wasm/loop lp
                (wasm/br-if d (wasm/>=u i n))
-               (wasm/set! a (wasm/+ (wasm/i32-load L :offset 968) (wasm/shl i 4)))
+               (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1028) (wasm/shl i 4)))
                (wasm/set! x (wasm/i32-load a :offset 4))
                (wasm/when (wasm/= (wasm/i32-load x) (wasm/i32-load sg :offset 4))
                  (wasm/when (memeq (wasm/+ x 4) (wasm/i32-load sg) (wasm/i32-load sg :offset 4))
@@ -5736,11 +5739,11 @@
          (wasm/i32-store L (wasm/select keep 1 (wasm/= keep 2)) :offset 852)
          fi))
      ;; THE TYPED CALLS' BOXERS: THE FOREIGN MODULES' helpers ($lk_fhelpers; box-i64 at +60, a Long exactly) over a block of
-     ;; the typed calls' own (L+984), so a link with no foreign module makes no foreign state (L+108): +28 r.bi · +32 r.bd (a
+     ;; the typed calls' own (L+1044), so a link with no foreign module makes no foreign state (L+108): +28 r.bi · +32 r.bd (a
      ;; Double, DBL-marked) · +36 r.bn · +40 … +60 the helpers ($lk_fhelpers writes them; +48 0 until it has) · +56 their label
      (wasm/defn- lk_tboxers {:raw-memory true} [L]
        (wasm/let [F 0 b 0]
-         (wasm/set! F (wasm/i32-load L :offset 984))
+         (wasm/set! F (wasm/i32-load L :offset 1044))
          (wasm/when F (wasm/return F))
          (wasm/set! F (lk_alloc L 64))
          (wasm/i32-store F 0 :offset 48)
@@ -5757,7 +5760,7 @@
                       (wasm/bit-or (wasm/< (wasm/i32-load F :offset 32) 0) (wasm/< (wasm/i32-load F :offset 36) 0)))
            (die 79))
          (lk_fhelpers L F)
-         (wasm/i32-store L F :offset 984)
+         (wasm/i32-store L F :offset 1044)
          F))
      ;; THE TYPED VAR ROUTE: the adapter of instance row $r (signature row $sg), made once (+12) -> its funcidx, or -1 when
      ;; the template has no Var route's legs (redef-var; u.W<n>, past 3 u.W1 and redef-pack). Typed as the site's import,
@@ -5867,7 +5870,7 @@
      ;; `TYPED/member`
      (wasm/defn- lk_tmember {:raw-memory true} [L s]
        (wasm/let [sg 0 t 0 tp 0 n 0 vr 0 rv 0 w 0 pk -1 k 0 lq 0 F 0 b 0 d 0 j 0 v 0 i 0 a 0 x 0 na 0 f 0 lab 0 fi 0]
-         (wasm/set! sg (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl s 4)))
+         (wasm/set! sg (wasm/+ (wasm/i32-load L :offset 1036) (wasm/shl s 4)))
          (wasm/when (wasm/i32-load sg :offset 12) (wasm/return (wasm/- (wasm/i32-load sg :offset 12) 1)))
          (wasm/set! t (wasm/- (wasm/i32-load sg :offset 8) 1))
          (wasm/set! tp (lk_tptr L t))
@@ -5891,8 +5894,8 @@
          (wasm/when (wasm/>= lq 0)
            (wasm/block cd
              (wasm/loop cl
-               (wasm/br-if cd (wasm/>=u i (wasm/i32-load L :offset 972)))
-               (wasm/set! a (wasm/+ (wasm/i32-load L :offset 968) (wasm/shl i 4)))
+               (wasm/br-if cd (wasm/>=u i (wasm/i32-load L :offset 1032)))
+               (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1028) (wasm/shl i 4)))
                (wasm/set! x (wasm/i32-load a :offset 4))
                (wasm/when (wasm/= (wasm/i32-load x) (wasm/i32-load sg :offset 4))
                  (wasm/when (memeq (wasm/+ x 4) (wasm/i32-load sg) (wasm/i32-load sg :offset 4))
@@ -5959,8 +5962,8 @@
          (wasm/when (wasm/bit-and (wasm/>= lq 0) (wasm/not= na 0))
            (wasm/block id
              (wasm/loop il
-               (wasm/br-if id (wasm/>=u i (wasm/i32-load L :offset 972)))
-               (wasm/set! a (wasm/+ (wasm/i32-load L :offset 968) (wasm/shl i 4)))
+               (wasm/br-if id (wasm/>=u i (wasm/i32-load L :offset 1032)))
+               (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1028) (wasm/shl i 4)))
                (wasm/set! x (wasm/i32-load a :offset 4))
                (wasm/when (wasm/= (wasm/i32-load x) (wasm/i32-load sg :offset 4))
                  (wasm/when (memeq (wasm/+ x 4) (wasm/i32-load sg) (wasm/i32-load sg :offset 4))
@@ -6023,8 +6026,8 @@
        (wasm/let [i 0 a 0]
          (wasm/block d
            (wasm/loop lp
-             (wasm/br-if d (wasm/>=u i (wasm/i32-load L :offset 980)))
-             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl i 4)))
+             (wasm/br-if d (wasm/>=u i (wasm/i32-load L :offset 1040)))
+             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1036) (wasm/shl i 4)))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a :offset 4) l) (wasm/not= (wasm/i32-load a :offset 12) 0))
                (wasm/when (memeq (wasm/i32-load a) p l) (wasm/return (wasm/- (wasm/i32-load a :offset 12) 1))))
              (wasm/set! i (wasm/+ i 1))
@@ -8542,8 +8545,8 @@
          (wasm/when (wasm/<u pages 512) (die 120))
          (wasm/when (wasm/< (wasm/memory-grow pages) 0) (die 121))
          (wasm/set! L snap)
-         (wasm/memory-fill L 0 1024)
-         (wasm/i32-store L (wasm/+ L 1024))
+         (wasm/memory-fill L 0 1088)
+         (wasm/i32-store L (wasm/+ L 1088))
          (wasm/i32-store L (wasm/+ snap (wasm/shl pages 16)) :offset 4)
          (wasm/i32-store L snap :offset 8)   ;; the heap bound: every leaf lies below it
          (wasm/i32-store L 1 :offset 960)   ;; THE STREAM'S LITERALS: a canonical keyword / char constant is a leaf too ($lk_note)
@@ -13999,8 +14002,8 @@
            (die 124))
          (wasm/when (wasm/< (wasm/memory-grow pages) 0) (die 125))
          (wasm/set! L snap)
-         (wasm/memory-fill L 0 1024)
-         (wasm/i32-store L (wasm/+ L 1024))
+         (wasm/memory-fill L 0 1088)
+         (wasm/i32-store L (wasm/+ L 1088))
          (wasm/i32-store L (wasm/+ snap (wasm/shl pages 16)) :offset 4)
          (wasm/i32-store L snap :offset 8)
          (wasm/i32-store L tlen :offset 16)
@@ -14077,14 +14080,14 @@
              (wasm/i32-store L
                (wasm/if (wasm/= (wasm/i32-load mb) 1146047824) (wasm/bit-and (wasm/i32-load mb :offset 44) 1) 0)   ;; 'PMOD'
                :offset 288)
-             ;; THE TYPED CALLS: the module's typed lines (PMOD +48, $pairlink's tag 12) — L+964 while its exports are read
+             ;; THE TYPED CALLS: the module's typed lines (PMOD +48, $pairlink's tag 12) — L+1024 while its exports are read
              (wasm/i32-store L
                (wasm/if (wasm/= (wasm/i32-load mb) 1146047824) (wasm/i32-load mb :offset 48) 0)   ;; 'PMOD'
-               :offset 964)
+               :offset 1024)
              (lk_prog L m len (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
                (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8)
                (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 12))
-             (wasm/i32-store L 0 :offset 964)
+             (wasm/i32-store L 0 :offset 1024)
              (wasm/i32-store L 0 :offset 288)
              (wasm/set! i (wasm/+ i 1))
              (wasm/br pl)))
@@ -14122,7 +14125,7 @@
            (wasm/set! i 0)
            (wasm/block tmd
              (wasm/loop tml
-               (wasm/br-if tmd (wasm/>=u i (wasm/i32-load L :offset 980)))
+               (wasm/br-if tmd (wasm/>=u i (wasm/i32-load L :offset 1040)))
                (wasm/drop (lk_tmember L i))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br tml))))
