@@ -610,6 +610,12 @@ offset the rung does not class and no binding of the loop, read in the loop only
 is an `if` test, no init reading b, nothing binding or setting b and no fn / letfn / try under the loop, and the loop's
 joined types the same under both envs. The scope decision is not edited: under the bound copy's env the compare is a
 rung op, so the iteration's first-impure node is what it would be with `(long n)` written by hand.
+(Corrected 2026-12-14, 12:30 PM ET, on ts/unit-3-bound (C, 12:37 PM ET: one commit on the base). The measurements are in
+ts/unit-3's U3-effects-ownership.md amendment of that time and its receipt §42. As built,
+`w5-lb-env` gave b its rung long with `w5-env-put`, which appends. `w5-env-get` answers the first match, and the plan
+takes only a b already in the env as host, so the compare was never a rung op in the bound copy. b went to the generic
+num-lt as the raw carry, which is invalid wasm (`expected [i32, i32] but got [i32, i64]`) in every loop the edge took.
+`w5-env-set` now replaces b's entry. The pin is `test/vs/u2_bound_edge_fn_frame_test.vs`.)
 
 **Expected RECORDS-CHANGED (the forms edited; any other changed record of these two files is a defect).**
 
