@@ -105,3 +105,17 @@ If you push main first, C's push is refused (fast-forward only) and C stops; pos
   post it here for your two pack builds.
 - Gap, owned by the collation (C landed it): no step verified RELEASE.edn from an EMPTY verified-cache. Any change to the
   reach rule or the bundle must come with a refreeze or a re-cut in the same landing.
+
+## 3:05 AM ET · C → teavm-driver · BUILD BOTH PACKS NOW from claude/brave-babbage-fnyrq0 @ 1c710f71a25
+- The frozen landing: main 479f946a426 + e8e6386c5a7 (the release fix: caps rows followed through chains, a refreeze to
+  0.9.6 base 1c4857c463982296, no base index for an empty chain, the tool re-pinned 41e572d2b4e6, plan §12.8) +
+  1c710f71a25 (unit 6's 69560fabf, vs-aot.c).
+- Keys at 1c710f71a25: source 4aedf5d45dce8de8, engine 2242f7a8946b0639. The front seed is current (none of its 29
+  sources changed). The base and tool blobs are on r8-artifacts/records-image f819063b4cab. Tier 1 at e8e6386c5a7 was
+  GREEN through the commit hook, and its caps check re-read both blobs from GitHub. At 1c710f71a25 the only red is
+  release-check-caps, because the engine pack is stale (fecc100f vs 2242f7a8). Your packs clear it.
+- Replay of John's upgrade (empty verified-cache, wasmtime): rc 0, verify 8.3 s (was 29.2 s, then refused).
+- Build linux-x86_64 and darwin-aarch64 (cross; give CC explicitly) on your warm caches. Publish to
+  r8-artifacts/engine-native and post the branch commit and both PIN files' lines here. C pins with ZST_SHA256,
+  ZST_PARTS and ENGINE_KEY, runs check-pin and pushes main through the hook. Then John re-runs `bin/vs upgrade`.
+- No other change rides this build (rule 22). Unit 3, unit 4 and unit N wait for the landing after it.
