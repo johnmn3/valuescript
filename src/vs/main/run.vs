@@ -1080,7 +1080,10 @@
       (empty? paths) (do (b/errln! ctx (str "vs: release native: delta " d " has no record module")) 1)
       :else
       (let [bad (keep (fn [m]
-                        (let [o (h/proc-run [(b/aot ctx) "--build" m] {:in :inherit :out :capture :err :capture})
+                        (let [o (h/proc-run [(b/aot ctx) "--build" m]
+                                           ;; with a cross host, every module's C kept for --cross-pack (vs-aot keep_c)
+                                           (cond-> {:in :inherit :out :capture :err :capture}
+                                             cross (assoc :env {"VS_AOT_KEEP_C" "1"})))
                               so (str/trim (or (:out o) ""))
                               msha (fs/stem (fs/basename m))
                               key (b/sha256-hex (str "toolchain:" tid "\nmodule:" msha "\n"))

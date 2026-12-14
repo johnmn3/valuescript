@@ -92,7 +92,9 @@ machine's … from our wasm tool chain"; no Mac and no CI is needed). The progra
 (`VS_BUILD_HOST_OUT` names a host `vs-aot`; `VS_AOT_CROSS_DARWIN_AARCH64` makes `vs-aot.c` target `darwin-aarch64`).
 The modules and tier-up objects come from `vs-aot --cross-pack <linux pack prebuilt> <out prebuilt>`, which recompiles
 the C the Linux pack's modules were made from. That C is in the `vs-aot` cache under each module key, and every key
-is host-independent. The compiler is clang.wasm AArch64 (`r8-artifacts/llvm-wasm`) through `cc-wasm-boot`, linked by
+is host-independent. The pack's `--build` keeps it for every module it packs, one whose object it reused (an
+in-place prebuilt, an older pack's, the cache's own) too: `VS_AOT_KEEP_C=1` (`vs-aot.c` `keep_c`,
+`src/engine/aot/test/cross-pack-c.c`); before, the cross-pack of main `3298335813` lacked it for 15 of 36 modules. The compiler is clang.wasm AArch64 (`r8-artifacts/llvm-wasm`) through `cc-wasm-boot`, linked by
 `ld64.lld` (ad-hoc signed) against the macOS headers and `libSystem` stubs zig ships, used as files only and never
 zig itself (John, 2026-12-08). The wasm pieces (`eval-any`, `tools`, `vs-edit`, `vs-src`, `vs-tools`) are the Linux
 pack's. The first pack built this way is `r8-artifacts/engine-native` `2a0b67d80f5` (source key `8e958f2e8ecf252f`;

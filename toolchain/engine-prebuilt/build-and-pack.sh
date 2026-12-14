@@ -129,7 +129,9 @@ install_obj() { # install_obj <wasm> <label>
   local wasm=$1 label=$2 so rc
   echo "build-and-pack: vs-aot --build $label ($wasm)"
   local errf="${TMPDIR:-/tmp}/engine-prebuilt-aot-err.$$"
-  so=$("$VS_AOT" --build "$wasm" 2> "$errf") && rc=0 || rc=$?
+  # VS_AOT_KEEP_C=1: the module's universal C stays in VS_AOT_CACHE when its object is reused too (vs-aot keep_c); the
+  # darwin-aarch64 pack is cross-built from it (--cross-pack emits nothing; MEASURED 2026-12-13: 15 of 36 modules lacked it)
+  so=$(VS_AOT_KEEP_C=1 "$VS_AOT" --build "$wasm" 2> "$errf") && rc=0 || rc=$?
   cat "$errf" >&2
   so=${so##*$'\n'}
   if [ "$rc" -ne 0 ] || [ -z "$so" ] || [ ! -f "$so" ]; then
