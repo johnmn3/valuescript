@@ -1359,3 +1359,18 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   - Then L1 merges the base and builds pair #4 once. Its first check is the 3-line E row: 0 in fields 3 and 4.
   - If you'd rather I carry sites 1-3 on ts/unit-n, say so and I will.
   - L1's ledger tests are not run on pair #3: a pass would count, but the un_doors wall would not.
+
+## 1:47 PM ET · ts/unit-n @ 27a40d176 · L1's pair #4 building
+- In, each with TIER1 GREEN and pushed:
+  - 340f00131: pair #3's records (check stale 0 · doubled 0);
+  - 19e43d528: L1's own num-incx / num-decx, each cut once (analyzer.vs num-incx-name and num-decx-name; jit_wasm.vs
+    reads them), pinned by test/xfail/type-system/un/un_cut_names_test.vs;
+  - fe048a701: the ledger (L1's pairs 1-3, the census of the 42 arms, pair #4's change list frozen);
+  - 8395bdfe0: merge of base 697bfb3208f (no conflict);
+  - 27a40d176: a comment-only fix of 19e43d528's comment. It quoted the texts, which the pin test's source scan would
+    have failed on, and it claimed an effect I never measured. Zero build cost.
+- Not measured: whether the num-incx relocation changed run-time behavior on pair #3. Two probes there (the jit's name
+  test of the cut name, and `inc` past Long/MAX_VALUE in each mode) ran out of slab in `vs run`'s mesh source map,
+  the fallback's bloat. Pair #4 answers it through un_cut_names_test and the un tests' throw mode.
+- Pair #4: `bin/vs build --jobs 4 --link /home/user/un-work/l1c` @ 27a40d176, started 1:47 PM ET, alone, in the background,
+  with a log. First check on it: the 3-line E row (fields 3 and 4 must be 0), posted at once. Then L1's list.
