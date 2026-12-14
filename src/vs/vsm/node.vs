@@ -22,7 +22,12 @@
    The analyzer writes three literals of a user namespace as calls (analyzer.vs num-literal-node, long-string-node): a
    long past i32 as (vs.core/rt-lng-bits hi lo), a double as (vs.core/rt-dbl-bits hi lo), each value's bits as two int
    literals, and a long string as a tree of (vs.core/rt-scat a b). Each stands for its literal, and node-form writes
-   the literal."
+   the literal.
+
+   What the analyzer routes or wraps is written back as the core form it stands for: a core name's row (vs.core/num-add
+   → +, the routes table), a last use's drops and its lu__ret wrapper (left out: the model drops at its own frame
+   points), a defn's var-meta init (its def), the str door (str a b), and a map or set literal's row (hash-map /
+   hash-set over its items)."
   (:require [clojure.string :as str]
             [vs.analyzer :as an]
             [vs.analyzer-scope :as sc]
@@ -66,13 +71,31 @@
   (let [fs (remove drop-form? fs)]
     (if (= 1 (count fs)) (first fs) (cons 'do fs))))
 
+(defn- named? [x prefix] (and (symbol? x) (str/starts-with? (str x) prefix)))
+
+(defn- str-door
+  "(str a b) as a program namespace's analyzer writes it (analyzer.vs sd-str-form, THE STR DOOR AT THE CALL): (let*
+   [r__sdK (vs.core/rt-str2-door a b)] (if (vs.core/rt-same? r__sdK a) (vs.core/prog--str--2 a b) r__sdK)), with a and
+   b first bound to a__sdK and b__sdK unless both are symbols. Both of the door's answers are str's answer, so the let
+   is (str a b) — the outer let once its body is that; nil for any other let"
+  [bv body]
+  (cond
+    (and (= 2 (count bv)) (named? (nth bv 0) "r__sd") (var-call? (nth bv 1) "vs.core/rt-str2-door")
+         (= 3 (count (nth bv 1))))
+    (cons 'clojure.core/str (rest (nth bv 1)))
+    (and (= 4 (count bv)) (named? (nth bv 0) "a__sd") (named? (nth bv 2) "b__sd")
+         (var-call? body "clojure.core/str") (= (vec (rest body)) [(nth bv 0) (nth bv 2)]))
+    (list 'clojure.core/str (nth bv 1) (nth bv 3))
+    :else nil))
+
 (defn- let-form
   "a let node's form. The analyzer's last-use result, (let* [lu__retK v] … lu__retK) once its drops are left out
-   (analyzer.vs lu-after), is v"
+   (analyzer.vs lu-after), is v; its str door is (str a b) (str-door)"
   [bv body]
-  (if (and (= 2 (count bv)) (symbol? (first bv)) (str/starts-with? (str (first bv)) "lu__ret") (= body (first bv)))
-    (second bv)
-    (list 'let* bv body)))
+  (let [s (str-door bv body)]
+    (cond (some? s) s
+          (and (= 2 (count bv)) (named? (first bv) "lu__ret") (= body (first bv))) (second bv)
+          :else (list 'let* bv body))))
 
 (defn- forms [arr] (an/cost-list arr (fn [x] (node-form x))))
 
@@ -89,6 +112,16 @@
         (and (= f "vs.core/rt-scat") (= 2 (count args)) (every? string? args))
         (str (first args) (second args))
         :else nil))
+
+(defn- row-form
+  "the collection a literal's row call builds (analyzer.vs lu-literal-form: a map or set literal is (vs.core/rt-kvmap-own
+   [k0 v0 …]) or (vs.core/rt-setof-own [e0 …]), whose row owns the items), written as the call the translator reads, or
+   nil"
+  [f args]
+  (when (and (= 1 (count args)) (vector? (first args)))
+    (cond (= f "vs.core/rt-kvmap-own") (cons 'hash-map (first args))
+          (= f "vs.core/rt-setof-own") (cons 'hash-set (first args))
+          :else nil)))
 
 (defn- refused [reason op] (list 'vs.vsm.node/refused reason op))
 
@@ -131,7 +164,7 @@
           (= op "recur") (cons 'recur (forms (.-args n)))
           (= op "call") (let [f (node-form (.-fn n))
                               args (forms (.-args n))
-                              l (when (symbol? f) (literal-call (str f) args))]
+                              l (when (symbol? f) (or (literal-call (str f) args) (row-form (str f) args)))]
                           (if (some? l) l (cons f args)))
           (= op "vector") (vec (forms (.-items n)))
           (= op "set") (cons 'hash-set (forms (.-items n)))
