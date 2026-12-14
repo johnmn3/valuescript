@@ -1,6 +1,0 @@
-;; release/caps/eve.xxh3.caps.edn — library eve.xxh3's capability constraint (docs/release-model-PLAN.md §11).
-;; Added at a cut (not bootstrapped): its records (source vendor/eve/adapters/xxh3/portable/src/eve/xxh3.cljc) landed after base 0.9.4's census, and the record proof
-;; (release check --caps) found them owned by no library. :caps is the namespace's census reach over main 3298335813's
-;; records (the closure they share with vs.core); the cut records it as a :cap-changes row.
-{:by "ts-numbers (release G1, ts/release-g1g3)" :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"} :dynamic false :library "eve.xxh3" :namespaces #{"eve.xxh3"}
- :why "records of vendor/eve/adapters/xxh3/portable/src/eve/xxh3.cljc landed after the 0.9.4 census with no caps file; one library per namespace, as the bootstrap"}

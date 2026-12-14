@@ -1,0 +1,10 @@
+;; release/caps/eve/xxh3.caps.edn — library eve/xxh3's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): folded from g1g3's flat release/caps/eve.xxh3.caps.edn (ts-numbers,
+;; release G1); :caps re-derived as below.
+{:library "eve/xxh3"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4 fold: g1g3 (ts-numbers) added eve.xxh3 as a flat per-namespace file; the <group>/<lib> layout wins, so it is the library eve/xxh3"
+ :namespaces #{"eve.xxh3"}
+ :caps #{}
+ :review {}
+ :dynamic false}

@@ -1,0 +1,27 @@
+;; release/caps/vs/analyzer.caps.edn — library vs/analyzer's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "vs/analyzer"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: vs/analyzer regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :namespaces #{"vs.analyzer"}
+ :caps #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stdin" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/environment" "vs.analyzer/agg-trace! -> System/getenv (1 hops)"
+           "wasi:cli/exit" "vs.analyzer/analyze-tail -> vs.analyzer/vs-analyze -> … -> vs.analyzer-scope/java-arm? -> System/exit (4 hops)"
+           "wasi:cli/stdin" "vs.analyzer/agg-census-expansion? -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"
+           "wasi:clocks/monotonic-clock" "vs.analyzer/analyze-tail -> vs.analyzer/vs-analyze -> … -> vs.analyzer-scope/java-arm? -> System/nanoTime (4 hops)"
+           "wasi:clocks/wall-clock" "vs.analyzer/agg-census-expansion? -> vs.core/deref -> … -> vs.core/task-loop! -> System/currentTimeMillis (5 hops)"
+           "wasi:filesystem/preopens" "vs.analyzer/agg-census-expansion? -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:filesystem/types" "vs.analyzer/agg-census-expansion? -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:io/streams" "vs.analyzer/agg-census-expansion? -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"}
+ :dynamic false
+ :static-reach {"vs.analyzer/agg-census-shift-like?" {:names #{"alter-var-root" "intern"} :targets #{} :why "the names are string literals the analyzer compares form heads with (src/vs/analyzer.vs), no Var is named"}
+                "vs.analyzer/def-local-form" {:names #{"alter-var-root"} :targets #{} :why "builds the form (alter-var-root v …) as data (reader-symbol \"alter-var-root\"), it does not call it (src/vs/analyzer.vs:1855)"}
+                "vs.analyzer/h8-refused-head?" {:names #{"alter-var-root" "eval" "intern" "load-string"} :targets #{} :why "the names are string literals the analyzer compares form heads with (src/vs/analyzer.vs), no Var is named"}
+                "vs.analyzer/rd-dyn-name?" {:names #{"eval" "find-var" "intern" "load-string" "ns-resolve" "requiring-resolve" "resolve"} :targets #{} :why "the names are string literals the analyzer compares form heads with (src/vs/analyzer.vs), no Var is named"}
+                "vs.analyzer/rd-force-form" {:names #{"alter-var-root"} :targets #{} :why "builds the form (alter-var-root …) as data (f6-direct-sym \"alter-var-root\"), it does not call it (src/vs/analyzer.vs:10715)"}
+                "vs.analyzer/rv-head?" {:names #{"find-var" "ns-resolve" "resolve"} :targets #{} :why "the names are string literals the analyzer compares form heads with (src/vs/analyzer.vs), no Var is named"}
+                "vs.analyzer/vs-analyze-list-tail" {:names #{"find-var" "ns-resolve" "resolve"} :targets #{} :why "the names are string literals the analyzer compares form heads with (src/vs/analyzer.vs), no Var is named"}
+                "vs.analyzer/vs-def" {:names #{"alter-var-root"} :targets #{} :why "its (def x <local>) arm builds the form (alter-var-root (var x) …) as data through def-local-form and analyzes it (src/vs/analyzer.vs:1855, 1879); the call is the program's, not the analyzer's"}}}

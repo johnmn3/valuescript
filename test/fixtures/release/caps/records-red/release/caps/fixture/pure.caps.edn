@@ -1,0 +1,2 @@
+;; fixture/pure: the fixture caps bundle (test/fixtures/release/caps/README.md)
+{:caps #{} :review {} :dynamic false :library "fixture/pure" :namespaces #{"fixture.pure"}}

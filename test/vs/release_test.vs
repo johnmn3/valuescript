@@ -133,6 +133,11 @@
   (testing "a delta within its caps is accepted and carries its verdict"
     (is (= {:ok true :checked 2 :against (rel/bundle-sha bundle)} (get-in d1m [:im :cap-verdict])))))
 
+(defn- widen
+  "bundle with lib's budget widened by cap, its review reason given (a budget without a reason is refused)"
+  [b lib cap]
+  (-> b (update-in [lib :caps] conj cap) (assoc-in [lib :review cap] "fixture: widened by the test")))
+
 (defn- manifest [ds]
   {:version (if (seq ds) (str "0.9.4." (count ds)) "0.9.4")
    :base {:version "0.9.4" :sha256 base-sha}
@@ -638,3 +643,72 @@
   (testing "the readers themselves"
     (is (contains? (g4-caps "vs.core/prog-h-read-line") stdin-cap))
     (is (contains? (g4-caps "vs.core/task-loop!") clock-cap))))
+;; ── G4 / G5 (release/g4-caps, 2026-12-13): the reviewed budget, the layout, dynamic reach, the silent-move rule ─────────
+
+(defn- bundle-with [lib m] (assoc bundle lib (merge {:library lib :dynamic false :review {}} m)))
+
+(deftest reviewed-budget-is-checked
+  (testing "the fixture bundle is a reviewed bundle"
+    (is (= bundle (rel/check-bundle! bundle))))
+  (testing "a census-grandfathered entry (:bootstrapped) is not a budget"
+    (is (has-sub (ex-message (thrown #(rel/check-bundle! (bundle-with "fixture/g" {:namespaces #{"fixture.g"} :caps #{} :bootstrapped "census at base 0.9.4"}))))
+                 "census-grandfathered")))
+  (testing "a capability with no reason is refused; so is a reason for a capability the budget lacks"
+    (is (has-sub (ex-message (thrown #(rel/check-bundle! (bundle-with "fixture/g" {:namespaces #{"fixture.g"} :caps #{"wasi:cli/environment"}}))))
+                 ":review does not give a reason"))
+    (is (has-sub (ex-message (thrown #(rel/check-bundle! (bundle-with "fixture/g" {:namespaces #{"fixture.g"} :caps #{} :review {"wasi:random/random" "why"}}))))
+                 ":review does not give a reason"))
+    (is (has-sub (ex-message (thrown #(rel/check-bundle! (bundle-with "fixture/g" {:namespaces #{"fixture.g"} :caps #{"wasi:cli/environment"} :review {"wasi:cli/environment" ""}}))))
+                 ":review does not give a reason")))
+  (testing "a library name must be <group>/<lib> and its own :library"
+    (is (has-sub (ex-message (thrown #(rel/check-bundle! {"flat" {:library "flat" :namespaces #{"flat"} :caps #{} :dynamic false :review {}}})))
+                 "<group>/<lib>")))
+  (testing "a namespace owned by two libraries is refused"
+    (is (has-sub (ex-message (thrown #(rel/check-bundle! (bundle-with "fixture/dup" {:namespaces #{"fixture.pure"} :caps #{}}))))
+                 "is owned by"))))
+
+(deftest dynamic-reach-is-reviewed
+  (testing ":dynamic true needs a reason and the records it covers"
+    (is (has-sub (ex-message (thrown #(rel/check-bundle! (bundle-with "fixture/d" {:namespaces #{"fixture.d"} :caps #{} :dynamic true :dynamic-records :all}))))
+                 "no :dynamic-why"))
+    (is (has-sub (ex-message (thrown #(rel/check-bundle! (bundle-with "fixture/d" {:namespaces #{"fixture.d"} :caps #{} :dynamic true :dynamic-why "r"}))))
+                 ":dynamic-records"))
+    (is (has-sub (ex-message (thrown #(rel/check-bundle! (bundle-with "fixture/d" {:namespaces #{"fixture.d"} :caps #{} :dynamic-records :all}))))
+                 "not :dynamic")))
+  (let [b (bundle-with "fixture/d" {:namespaces #{"fixture.d"} :caps #{} :dynamic true :dynamic-why "resolves a caller's symbol"
+                                    :dynamic-records {"fixture.d/go" "(resolve sym), sym the caller's"}})
+        recs {"fixture.d/go" {:record (rec-text "fixture.d/go" ["resolve"]) :deps ["resolve"] :modules {}}
+              "fixture.d/other" {:record (rec-text "fixture.d/other" ["resolve"]) :deps ["resolve"] :modules {}}}]
+    (testing "a dynamic library's listed record may name resolve"
+      (is (:ok (rel/verdict b recs ["fixture.d/go"]))))
+    (testing "a record of a dynamic library that is NOT listed is refused"
+      (is (has-sub (ex-message (thrown #(rel/verdict b recs ["fixture.d/other"]))) "is not one of fixture/d's :dynamic-records")))
+    (testing "the same record in a library with no :dynamic and no :static-reach is refused"
+      (is (has-sub (ex-message (thrown #(rel/verdict (bundle-with "fixture/s" {:namespaces #{"fixture.d"} :caps #{}}) recs ["fixture.d/go"])))
+                   "a dynamic Var reach"))))
+  (testing ":static-reach lets a non-dynamic library keep a constant resolve, only for the names it lists, and holds its targets to the budget"
+    (let [recs {"fixture.s/go" {:record (rec-text "fixture.s/go" ["resolve"]) :deps ["resolve"] :modules {}}
+                "fixture.s/two" {:record (rec-text "fixture.s/two" ["resolve" "eval"]) :deps ["resolve" "eval"] :modules {}}
+                "fixture.s/t" {:record (rec-text "fixture.s/t" ["System/getenv"]) :deps ["System/getenv"] :modules {}}}
+          mk (fn [targets caps review] (bundle-with "fixture/s" {:namespaces #{"fixture.s"} :caps caps :review review
+                                                                  :static-reach {"fixture.s/go" {:names #{"resolve"} :targets targets :why "(resolve 'fixture.s/t), a constant"}
+                                                                                 "fixture.s/two" {:names #{"resolve"} :targets #{} :why "w"}}}))]
+      (is (rel/check-bundle! (mk #{} #{} {})))
+      (is (:ok (rel/verdict (mk #{} #{} {}) recs ["fixture.s/go"])))
+      (is (has-sub (ex-message (thrown #(rel/verdict (mk #{} #{} {}) recs ["fixture.s/two"]))) "names eval"))
+      (is (has-sub (ex-message (thrown #(rel/verdict (mk #{"fixture.s/t"} #{} {}) recs ["fixture.s/go"]))) "reaches wasi:cli/environment"))
+      (is (:ok (rel/verdict (mk #{"fixture.s/t"} #{"wasi:cli/environment"} {"wasi:cli/environment" "the target reads the environment"}) recs ["fixture.s/go"]))))))
+
+(deftest caps-moves-are-never-silent
+  (let [old (manifest [])
+        add (bundle-with "fixture/new" {:namespaces #{"fixture.new"} :caps #{}})
+        nm (fn [b rows] (assoc (manifest []) :caps {:bundle (rel/bundle-sha b) :libs (rel/lib-shas b)} :cap-changes rows))]
+    (testing "a library ADDED since the installed release needs a row (:from nil)"
+      (is (= ["fixture/new"] (rel/cap-change-refusals old (nm add []))))
+      (is (= [] (rel/cap-change-refusals old (nm add [{:library "fixture/new" :from nil :to (get (rel/lib-shas add) "fixture/new")}])))))
+    (testing "a library REMOVED needs a row (:to nil): a rename is a removal and an addition"
+      (let [gone (dissoc bundle "fixture/env")]
+        (is (= ["fixture/env"] (rel/cap-change-refusals old (nm gone []))))
+        (is (= [] (rel/cap-change-refusals old (nm gone [{:library "fixture/env" :from (get (rel/lib-shas bundle) "fixture/env") :to nil}]))))))
+    (testing "a first install (no libraries known) is not a move"
+      (is (= [] (rel/cap-change-refusals {:caps {:libs {}}} (nm bundle [])))))))
