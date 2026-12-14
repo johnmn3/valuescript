@@ -995,7 +995,8 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
          lf-text;
        - axioms-id, id-of (and its refusal), canonical, schedule-id-under, frame-bytes and hex.
      - It answered `[:compared 664 :differ 0 :canary [[:canary] 1 2] :out []]`. The canary is a planted difference,
-       reported. The program ran 162 s.
+       reported. The program ran 162 s. The receipt, with its program, is
+       `docs/receipts/2026-12-14-u7-builder-equivalence/`.
      - The session says nothing about traps on a pair: the dev image serves every core body (§ above), so P5 is the
        measure of that.
    - The base c57b3a62ceb (C's float-box fix), merged rather than rebased once C posts that it landed. P5 is linked
