@@ -2,10 +2,8 @@ vs-record 1
 name vs.jit-wasm/w5-i64-const
 source src/vs/jit_wasm.vs
 span sha256:d8cf44f877d16a8b67e26bbd4c92760e9750dbf77dc724fd12fafb5870768d50 117
-module fn fn.wasm sha256:be450c93f3a6437b42d8d54d82bbb4e1f0d822f7ea86cf487a046e905a15e1da 456 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-sleb"
-inline vs.jit.wasm-builder/wasm-buffer-byte
+module fn fn.wasm sha256:57f53a2a4e7c8561152e05c13f988d05f36b1a4978ec4355b95915e88b21b990 423 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-sleb"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

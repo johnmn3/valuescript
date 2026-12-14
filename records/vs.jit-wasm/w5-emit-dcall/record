@@ -2,13 +2,8 @@ vs-record 1
 name vs.jit-wasm/w5-emit-dcall
 source src/vs/jit_wasm.vs
 span sha256:91165e7c817cc5bfec3b9109284b4f810a776a97d0fa3aeb2866b2da5da2e742 122
-module fn fn.wasm sha256:ed21e2217d025c2fb7ba4291382f3fe3f56829723347c4f48870c7b381da95f6 859 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 3 "values-equal"
-leaf fn 4 "\x02:ok"
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/wasm-buffer-call
-layout value
+module fn fn.wasm sha256:6bf5c76e6b1d5e10fbaa4f4963c3c4cfb1cd38b5f7a2d46b3d6a8d85230fe6bd 413 kind=1
+leaf fn 0 "vs.jit.wasm-builder/i32-const"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-call"
+layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

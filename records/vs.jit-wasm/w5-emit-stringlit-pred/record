@@ -2,29 +2,25 @@ vs-record 1
 name vs.jit-wasm/w5-emit-stringlit-pred
 source src/vs/jit_wasm.vs
 span sha256:1d960fbd6f53acef280761b0ea0f8c6faa29cf93fb6375446781895b35be2d07 1917
-module fn fn.wasm sha256:17a3ac2279cd927c1817147ef9e1fd8e1d89eb5d9ac5f72a124cab2b37d02cf8 1563 kind=1
+module fn fn.wasm sha256:739aaa7439ef87340af537d2fb9a929c2f053b7524141a8c91b76fd0022f7b8e 1301 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 2 "vs.core/rt-drop-own"
-leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 5 "vs.jit.wasm-builder/i32-load"
-leaf fn 6 "vs.jit.wasm-builder/i32-load8-u"
-leaf fn 7 "vs.jit-wasm/boxbool-fi"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/w6-mt-host"
-inline vs.jit.wasm-builder/i32-and
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/i32-eq
-inline vs.jit.wasm-builder/i32-eqz
-inline vs.jit.wasm-builder/i32-ge-u
-inline vs.jit.wasm-builder/i32-gt-s
-inline vs.jit.wasm-builder/i32-mul
-inline vs.jit.wasm-builder/i32-ne
-inline vs.jit.wasm-builder/if-result-i32
-inline vs.jit.wasm-builder/memory-size
-inline vs.jit.wasm-builder/wasm-buffer-call
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
-layout value
+leaf fn 1 "vs.jit.wasm-builder/memory-size"
+leaf fn 2 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 3 "vs.jit.wasm-builder/i32-mul"
+leaf fn 4 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 5 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 6 "vs.jit.wasm-builder/i32-const"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 8 "vs.jit.wasm-builder/i32-load"
+leaf fn 9 "vs.jit.wasm-builder/i32-eq"
+leaf fn 10 "vs.jit.wasm-builder/i32-gt-s"
+leaf fn 11 "vs.jit.wasm-builder/i32-load8-u"
+leaf fn 12 "vs.jit.wasm-builder/i32-and"
+leaf fn 13 "vs.jit.wasm-builder/i32-ne"
+leaf fn 14 "vs.jit.wasm-builder/i32-eqz"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 16 "vs.jit-wasm/boxbool-fi"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 18 "vs.jit-wasm/w6-mt-host"
+layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

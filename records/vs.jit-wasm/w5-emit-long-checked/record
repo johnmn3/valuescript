@@ -2,41 +2,39 @@ vs-record 1
 name vs.jit-wasm/w5-emit-long-checked
 source src/vs/jit_wasm.vs
 span sha256:349f5660269829c437f9ed1215cdc4c6a48ca9548554b33a6a7f40be88360ce9 1216
-module fn fn.wasm sha256:4ac24162f0cad20210a1c3e58c1dc4b89434630a7ed2ca1ea8cab9aee1bcfcd1 3932 kind=1
+module fn fn.wasm sha256:944752ca2a0a2c1e9230ed822c5382cd4d18197b3e227f46a96bb94e5005d78b 3235 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/-wcoff"
 leaf fn 2 "vs.jit-wasm/emit-gap"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 3 "vs.jit.wasm-builder/local-set"
+leaf fn 4 "vs.jit.wasm-builder/local-get"
 leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit-wasm/w5-emit-ovf-flag"
-leaf fn 7 "w5-emit-box-local (double)"
-leaf fn 8 "w5-emit-box-local (long)"
-leaf fn 9 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "some?"
-leaf fn 13 "^:unboxed "
-leaf fn 14 ": a scalar is boxed at "
-leaf fn 15 "str"
-leaf fn 16 "\x02:def"
-leaf fn 17 "\x02:at"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "ex-info"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 22 "vs.jit-wasm/wu-fi-d1"
-leaf fn 23 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 24 "vs.jit-wasm/wu-fi-d2"
-leaf fn 25 "\x02:ok"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 7 "vs.jit-wasm/w5-emit-ovf-flag"
+leaf fn 8 "vs.jit.wasm-builder/if-result"
+leaf fn 9 "w5-emit-box-local (double)"
+leaf fn 10 "w5-emit-box-local (long)"
+leaf fn 11 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "some?"
+leaf fn 15 "^:unboxed "
+leaf fn 16 ": a scalar is boxed at "
+leaf fn 17 "str"
+leaf fn 18 "\x02:def"
+leaf fn 19 "\x02:at"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "ex-info"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 24 "vs.jit-wasm/wu-fi-d1"
+leaf fn 25 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 26 "vs.jit-wasm/wu-fi-d2"
+leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 28 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
-inline vs.jit.wasm-builder/if-result
-inline vs.jit.wasm-builder/local-get
-inline vs.jit.wasm-builder/local-set
-inline vs.jit.wasm-builder/wasm-buffer-drop
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

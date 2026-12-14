@@ -1,4 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+409 2 1 97 1 110 vs.jit-wasm/w5-op
-b0+426 0 0 0 0 0
+b0+9 2 1 31 1 67
+b0+17 0 0 0 0 0
+b0+18 2 1 68 1 83 vs.jit-wasm/w5-op
+b0+28 0 0 0 0 0
+b0+29 2 1 84 1 96 vs.jit-wasm/w5-op
+b0+39 0 0 0 0 0
+b0+40 2 1 97 1 110 vs.jit-wasm/w5-op
+b0+50 0 0 0 0 0

@@ -2,18 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-emit-fold-step
 source src/vs/jit_wasm.vs
 span sha256:3d0af24a4f85897a55ee6de1412f79f18a4348c4cfe482808b074afdb44d9320 905
-module fn fn.wasm sha256:3bcd905c9e90f6991a1e20c9a84e0db1ee0aee2ef68a3b2b363ef810a7c4c4de 2672 kind=1
+module fn fn.wasm sha256:d1ef2b2d772b5014d9fa892987a6fe53b04e8629edf18e6d68f85688775cf118 2615 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-rung-dbl-door"
 leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 3 "vs.core/rt-drop-own"
-leaf fn 4 "vs.jit-wasm/w5-mul-k-side"
-leaf fn 5 "vs.jit-wasm/w5-emit-rung"
-leaf fn 6 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 7 "args"
-leaf fn 8 "vs.jit-wasm/ir-get"
-leaf fn 9 "value"
-leaf fn 10 "vs.jit-wasm/w5-emit-long-checked"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 3 "vs.jit-wasm/w5-mul-k-side"
+leaf fn 4 "vs.jit-wasm/w5-emit-rung"
+leaf fn 5 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 6 "args"
+leaf fn 7 "vs.jit-wasm/ir-get"
+leaf fn 8 "value"
+leaf fn 9 "vs.jit-wasm/w5-emit-long-checked"
 inline vs.jit-wasm/w5-emit-dbl-op
 inline vs.jit-wasm/w5-mul-k
 inline vs.jit-wasm/w5-op

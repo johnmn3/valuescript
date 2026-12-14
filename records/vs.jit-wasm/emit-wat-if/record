@@ -2,20 +2,18 @@ vs-record 1
 name vs.jit-wasm/emit-wat-if
 source src/vs/jit_wasm.vs
 span sha256:b91adb9fc14c217543af5760a78b18827b0b7bb9e61efbc389d8f501c2ed7374 285
-module fn fn.wasm sha256:de8f7551e7da089e8e2f73013e573561f3360d632014f90bf9bd069b796c3ad5 597 kind=1
+module fn fn.wasm sha256:19c9d46a0e8ab07bd70e73b52a851c425da14ea429e3b49ecdbd59ee263cf9ec 608 kind=1
 leaf fn 0 "test"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/emit-ir-node"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 4 "vs.core/rt-drop-own"
-leaf fn 5 "then"
+leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 4 "then"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 6 "else"
-leaf fn 7 "\x02:emitted"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 8 "\x02:emitted"
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
-inline vs.jit.wasm-builder/if-result-i32
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-length
 source src/vs/jit_wasm.vs
 span sha256:586f57d75b3e7e42ebb1cbde0926cb55ccea9f845dcde485d68cfa6504747be5 1235
-module fn fn.wasm sha256:01f02391544db5bdb6419bde00b25787df4352eca7bf9690cd09d8b16e7228a4 2846 kind=1
+module fn fn.wasm sha256:4708c6f09a636e897aaf0d49b352d9aaa32ff11d38b4317751318ecbf6137564 2003 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/-wcoff"
 leaf fn 2 "vs.jit-wasm/uni-callee-name"
@@ -17,22 +17,20 @@ leaf fn 10 "vs.jit-wasm/w6-mt-host"
 leaf fn 11 "vs.jit-wasm/w5-emit-as-boxed"
 leaf fn 12 "vs.jit-wasm/wu-fi-d1"
 leaf fn 13 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 15 "vs.core/rt-drop-own"
-leaf fn 16 "vs.jit-wasm/w5-emit-lng-of"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 18 "\x02:ok"
+leaf fn 14 "vs.jit.wasm-builder/local-set"
+leaf fn 15 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 16 "vs.jit.wasm-builder/local-get"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 18 "vs.jit.wasm-builder/local-tee"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 20 "vs.jit.wasm-builder/if-result"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-length-raw-off
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
-inline vs.jit.wasm-builder/if-result
-inline vs.jit.wasm-builder/local-get
-inline vs.jit.wasm-builder/local-set
-inline vs.jit.wasm-builder/local-tee
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
