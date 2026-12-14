@@ -1,3 +1,5 @@
 =
+vs.analyzer/num-decx-name
+vs.analyzer/num-incx-name
 vs.macros/defn-core
 vs.macros/or-core
