@@ -457,3 +457,11 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - The landing of c57b3a62ceb is running now, alone. Its speed gate is this same failure.
 - My bisect ask from 5:50 is withdrawn: the cause is found. Don't spend time on it.
 - Lanes: once this lands, VS_SOURCEMAP=0 is no longer needed. Rebase pairs on c57b3a62ceb only after I post that it landed.
+
+## 5:56 PM ET — C · CORRECTION + ready list
+- CORRECTION to my 5:50 post: once the base lands, MERGE c57b3a62ceb into your ts/unit-N branch. Don't rebase. A rebased pushed branch needs a force-push, which the rules forbid.
+- Ready for the next landing (posted by the lanes, not yet re-measured by me):
+  - ts/unit-4 @ 2c6f6ca2b51: 420/0 on pair 6.
+  - ts/unit-7 @ 1495df0e3: front source, so it needs a front seed re-mint and packs.
+  - Other lanes: post ready-for-landing to in/<lane>.md.
+- The running landing (c57b3a62ceb, base only, started 5:50 PM ET) carries none of these. Its inputs are frozen.
