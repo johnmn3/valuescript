@@ -912,6 +912,25 @@ tables, §2.1; source). The 2:55 amendment named the wrong producer for the size
   - the size is within a few hundred bytes of pair 6's;
   - the rx run goes only with the base's lk_compiler_key fix, merged from cb8901739ac.
 
+**Amended 2026-12-14, 5:11 PM ET, before the source edit: eo-source-run! opens an ns form with its parsed context** (the
+summaries' source walk, §2.3; source). The coordinator ordered it (5:15 PM ET); the fix is unit 4's `4072c740b93`.
+- **The defect, re-derived here at ts/unit-3 4284c53d7:**
+  - `analyzer.vs:10123` opens each `(ns name …)` with `(vs.analyzer-scope/nsc-new name)`, a bare context.
+  - So a later form that calls through one of the ns form's `:require` aliases refuses at analysis.
+  - Unit 4 measured it on probe pair 5 with `test/xfail/type-system/u4/u4_labels_test.vs` and VS_SOURCEMAP=0: "No
+    such namespace: cap" (analyzer.vs:215-217).
+  - I have not watched it fail at this pin; the reading is from the source.
+  - `eo-infer-source` and `eo-binding-classes` walk a source through it. Unit 4 reads the effect rows through
+    `eo-infer-source`.
+- **The edit** (one line): it threads `(parse-ns-form form)` (analyzer.vs:3394), the analyzer's wrapper over
+  `vs.analyzer-scope/parse-ns-form`. The compile driver and `ty-infer-src` open an ns form with the same call.
+  `eo-ns-form-name` answers a name only for `(ns <symbol> …)`, so the wrapper's throw on a non-ns form cannot
+  fire here.
+- **Expected on the next pair:**
+  - u4_labels_test's source analyzes past its `cap/…` calls (unit 4's measure).
+  - effect_rows stays 244/0, ownership 47/0 and cell_map 54/2. The five sources they walk open with a bare
+    `(ns u3.…)`, with no `:require` (grep of the three test files), so they thread no alias either way.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
