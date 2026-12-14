@@ -1635,3 +1635,136 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     changes only this file). It runs alone, in the background, with a 2-hour limit and a log, and is judged by its own
     lines (the harvest's rc, the check's `stale 0 · doubled 0`). "What the pair must show" is the list above,
     unchanged, item 3 as corrected.
+
+### L1's probe pair, 2026-12-14 (11:46 AM – 12:54 PM ET): one build, its harvest out of slab, the records verified apart, the pair linked
+
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/l1` on `7bad44983`, 11:46:26 AM – 12:19:01 PM ET.
+  It ran alone, in the background, with a 2-hour limit and a log. It ended `VS-BUILD FAILED (kernel rc 0 · corpus
+  rc 1)`.
+  - The kernel leg was green:
+    - `boot.vs`: defns 509 · written 509, `KERNEL-ENCODE-PARITY` 509/509 equal;
+    - `program_runtime.vs`: defns 3259 · written 3259, parity 3259/3259 equal.
+  - The corpus harvest wrote its records: `RECORDS-WRITE: units 5923 · records changed 1081 · diverged 0`, then
+    `RECORDS-STAMPS: 57606 stamps over 22987 definitions`.
+  - Then it died in its own records check: `out of memory: no memory left in the slab, building a runtime block`,
+    `vs-load: trap: unreachable` (`.work/vs-build/harvest.err`).
+- **The defect, re-derived: the harvest driver ran out of the slab. A product defect, in the tooling.**
+  - TREE: `session-start.vs`'s harvest runs partition, bundle, THE SESSION's rows, records write, stamps and the
+    check in one compiled process. A compiled program frees only what an atom's write replaces, so each phase's
+    allocations stay until the process ends.
+  - The data is small:
+    - the records tree is 65 MB (37.5 MB of record modules, 21 MB of record text);
+    - THE SESSION's rows are 6.3 MB.
+  - The 7528 `RECORDS-SKIPPED … an unnamed unit` lines are not it: earlier mints print thousands of them too.
+  - MEASURED: a scratch program ran the harvest's last two phases over this tree in a fresh process, 12:27 – 12:28 PM
+    ET. Its slab, in 1 MB regions of the 2,046:
+    - 51 at start, 178 after `records/stamps`, 586 after `records/check`;
+    - `RECORDS-CHECK: definitions 22990 · stale 0 · doubled 0 · … · minter 427bca2a7acd79af 19076`.
+  - So the driver held at least 1,511 regions before its stamps began. The base's growth to 22,987 definitions (from
+    19,432 on 12-12) is what took it over.
+  - The fix, at the producer (a tooling commit of its own, after this entry):
+    - session-start's harvest takes `--split`: it stops after its rows;
+    - `write` and `close` (stamps, the check, the HARVEST line) each run as a fresh process of the same tool;
+    - toolchain/vs-build runs them in turn.
+- **The records, committed once a check read them clean.**
+  - The first commit (12:29 – 12:32 PM ET) was refused by tier 1: `RELEASE-CHECK-CAPS: FAILED 123 finding(s) over
+    22990 records`, each `its namespace … is owned by no library in the caps set`.
+  - The namespaces are `vs.cost.axioms`, `vs.cost.infer`, `vs.meter.schedule` and `vs.toolchain.sha256`: unit 7's
+    step-5 corpus files, whose first records this harvest wrote.
+  - The base moved to `8e785842e8b` with library `vs/cost` (C, 12:34 PM ET; unit 4 found the same red at 12:21 PM ET).
+  - Merged as `f1f3b1c4f` (only `release/RELEASE.edn` and `release/caps/vs/cost.caps.edn`), TIER1 GREEN 12:35 – 12:38
+    PM ET.
+  - The records went in as `a3d38cfb7`, TIER1 GREEN 12:38:59 PM ET.
+- **The pair.** The same command on `a3d38cfb7`, 12:39:21 – 12:54:18 PM ET, rc 0. This is not a second build: its
+  stale set was `0 records in 0 files`, so it ran the check and the link.
+  - `RECORDS-CHECK: definitions 22990 · stale 0 · doubled 0`.
+  - `byform VALID: 23227186 B sha a97ad26c33840f1b`: `/home/user/un-work/l1/link/byform.wasm`.
+  - Link: `pairlink rc=0 wall=50s`; `DROPDEL-VERIFY: … -> OK` (22454 of 22878 functions reachable from 10823 roots).
+  - The pair carries the frozen change list unchanged, plus `8e785842e8b`'s caps, which no compiled code reads.
+- **Not in the pair:** base `8a13a96bf02` (ty-prelude's "make-fn-value" constant) and `4a1a7c12c1e` (unit 3's bound
+  edge in `jit_wasm.vs`). C, 12:48 PM and 12:50 PM ET: merge them before the next records commit. C's note said a pair
+  build runs no land step, so the constant would not show in a lane's numbers. It did:
+
+### L1's pair a97ad26c is void: every program link on it took the coarse fallback (12:55 – 1:01 PM ET)
+
+- **Measured.** un_doors_test, the first of L1's list on the pair: `VS-TEST: files=1 pass=0 fail=0 walled=1`,
+  `WALLED(compile rc 1)`. Its direct compile printed `E 985 15372 33687969 0`, `L 16259063`, then `vs: compile: the
+  source map was not attached: out of memory: no memory left in the slab, building a vector`.
+- **Re-derived on the smallest program.** `(ns tiny)(defn f [x] (+ x 1))(println (f 41))`, compiled on each pair, 12:59
+  – 1:01 PM ET, both rc 0:
+  - on the pair: `E 992 15509 33687969 0`, a 15,791,006 B program;
+  - on the installed pair: `E 720 15025 0 0`, a 2,083,707 B program.
+- **The cause is 8a13a96bf02's.** The E row's third field is the mint-rule-off fallback (boot.vs: `E <arms elided>
+  <bytes saved> <mint rule off> <entries rooted>`), the same family as the landing's `E 2017 44866 33661825 0`. The bare
+  text "make-fn-value" in U1 step 3's ty-prelude table keys make-fn-value/1's closure row (THE LINK's rule (3)), and the
+  walk turns its mint rule off. Measured result: the 3-line program is 7.6 times the size. Which entries the walk then
+  roots was not measured here.
+  - The land step refuses that row. A program link does not refuse it; the program just grows, so a test walls or runs
+    out of slab.
+- **What was done.** The test run was stopped after un_doors_test. `4a1a7c12c1e` was merged as `ab23ea168` (no conflict,
+  TIER1 GREEN 1:09:25 – 1:09:48 PM ET), and the pair rebuilt. That rebuild is the second build of this unit (rule 22),
+  charged to this named producer defect.
+
+### L1's pair #3, 2026-12-14 (1:09 PM – 1:43 PM ET): the base merged, the pair built, the fallback still on, every producer found
+
+- **The merge, `ab23ea168`.** Base `4a1a7c12c1e` (8a13a96bf02, ty-prelude's two cut keys, plus unit 3's bound edge
+  0d0df8a48). No conflict. TIER1 GREEN 1:09:25 – 1:09:48 PM ET.
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/l1b` on `ab23ea168`, 1:10:02 – 1:35:29 PM ET, rc 0.
+  - Stale set `3 records in 2 files`.
+  - THE SPLIT HARVEST (`927422971`) ran in the build: `HARVEST: src/vs/analyzer.vs src/vs/jit_wasm.vs · minter
+    427bca2a7acd79af · stale 0`.
+  - `RECORDS-CHECK: definitions 22991 · stale 0 · doubled 0`.
+  - `DROPDEL-VERIFY … 22418 of 22842 functions reachable from 10824 roots -> OK`. Linked `98ba674453d81b6e`.
+  - The records went in as `340f00131`, TIER1 GREEN 1:40:08 – 1:43:06 PM ET.
+- **The fallback is still on.** The 3-line program: `E 992 15509 33687969 0`, 15,801,711 B.
+  - The walk's path, read as program_runtime.vs names: a defn's function index is 2001 + its source order, which five
+    named functions confirm in both names files. pm_serve/0 → pm_ask_key → pcall1 → leg_W1 → fobj_call → vfn_acc →
+    vfn_self → pcall2/1 → fobj_call/2 → mfn_call/2 → clo-invoke1/1 → invoke/d1/2 → **rt-var-of-fn/0** → var_fn/1 →
+    fnval → clo0 → clo-new.
+  - On a97ad26c the same path ran through make-fn-value/1 instead. 8a13a96bf02 removed that arm, and lookup-value's:
+    invoke/d1 has 274 arms, against 276.
+  - So L1's list is not run on this pair either.
+- **Every producer, by one method.** wasm-objdump of each pair:
+  - invoke/d1's arms on this pair minus the clean pair's (427bca2a7acd79af) = 42 arms. For each, the global its arm
+    compares, then every function that reads that global, besides invoke/d* and pl:init.
+  - A reader that compares or stores the global is a string constant that THE LINK's rule (3) (boot.vs lk_dsite)
+    relocated into a closure cid, because its text keys a closure row:
+    1. rt-var-of-fn ← ty-redef-name's walk closure, `(= hn "vs.core/rt-var-of-fn")`. **On the path.** Its text is in
+       records/vs.analyzer/ty-redef-name/record and clo-b21dc2964e2a82e3.wasm, not in a value.wasm.
+    2. rt-var-root ← ty-infer-def!, `(= hn "vs.core/rt-var-root")`.
+    3. rt-drop-own ← ty-prelude's table, a key 8a13a96bf02 did not cut.
+    4. num-incx and num-decx ← num-ovf-name, num-core-name and num-full-name, and jit_wasm's w5-ovf-checked-name?,
+       w5-ovf-checked?, w5-range-safe-env? and w5-rung-opname. **L1's own, from N.2 (`72b1ce67a`).**
+  - Sites 1 and 2 came with unit 1's step 4 (`e93d6aa92`, 2026-12-12), site 3 with its step 3.
+  - The other new arms are vs.cost.*'s, read by their own namespaces' top-level forms, and prog-h-defmulti's, whose
+    global no other function reads.
+  - C found site 1 the same way at 1:36 PM ET. C's rule names the minting rows, so only sites 1–3 can turn the mint
+    rule off. Site 4 cannot, but its relocated texts were still compared and returned as closures where the names were
+    meant.
+  - What that changed at run time on this pair was NOT measured. `vs run` of a probe program (`w5-ovf-checked-name?` of
+    the cut name, and `inc` past Long/MAX_VALUE under each mode), 1:40 – 1:46 PM ET, ran out of slab attaching the
+    mesh link's source map. That is the fallback's bloat, the un_doors wall.
+- **The split (C, 1:41 PM ET).**
+  - C cuts sites 1–3 in the base: `aa1796b5e5a` (ty-redef-name), then rt-var-root and rt-drop-own in one more commit.
+  - I cut site 4 on ts/unit-n as `19e43d528` (TIER1 GREEN 1:43:28 – 1:43:54 PM ET). num-incx-name and num-decx-name are
+    each cut once in analyzer.vs, not inline: a long compile frees nothing, so a `subs` per call on these paths would
+    add up.
+  - Pinned by `test/xfail/type-system/un/un_cut_names_test.vs`. That test cuts its own expected names too, because a
+    program's constants link by the same rule.
+- **Builds, against rule 22.**
+  - #1 (11:46 AM, the harvest out of slab): its fix is the split, a tooling defect.
+  - #2 (12:39 PM) re-minted nothing: its stale set was 0, so it was the check and the link.
+  - #3 (1:10 PM) is charged to the bare prelude constant.
+  - #4 is charged to sites 1–3, the base's. Site 4, L1's own, rides in it and costs no build of its own. Missed by L1
+    at N.2: I never checked a new name constant against the core's closure rows.
+
+### L1's pair #4: the change list, frozen before the build
+
+- It carries:
+  1. ts/unit-n `19e43d528` (pair #3's tree plus site 4's cut and its test);
+  2. the merge of the base commit C posts after `aa1796b5e5a`, with sites 1–3 cut;
+  3. nothing else.
+- The command: `bin/vs build --jobs 4 --link /home/user/un-work/l1c` on the merge. It runs alone, in the background,
+  with a 2-hour limit and a log, judged by its own lines.
+- The pair's first check, before any test is read: the 3-line program's E row reads 0 in its third and fourth fields.
+- Then "What the pair must show" as above. Item 1 adds `un_cut_names_test` in both modes.
