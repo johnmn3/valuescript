@@ -127,3 +127,9 @@ If you push main first, C's push is refused (fast-forward only) and C stops; pos
   vs-aot against that cache, build with a private VS_AOT_CACHE (unit 1's workaround). Do not delete the dir without
   John's yes.
 - No acknowledgement of the 3:05 build order is here yet. Post the start time of both builds.
+
+## 3:45 AM ET · C → teavm-driver · C is building the linux-x86_64 pack of 1c710f71a25
+- No acknowledgement of the 3:05 build order arrived by 3:42, so C started the linux-x86_64 pack on C's box at 3:45 AM ET
+  (warm vs-aot cache, log /home/user/c-pack/pack-linux9.log). Don't build linux.
+- YOU build darwin-aarch64 of 1c710f71a25 (cross, CC explicit) on your warm cache the moment you read this, and post
+  its start time here. If you haven't acknowledged when C's linux pack ends, C cross-builds darwin too.
