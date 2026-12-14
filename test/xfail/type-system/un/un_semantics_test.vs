@@ -5,7 +5,7 @@
    in every namespace and every call shape, in John's order (2026-12-11): wasm's instruction where the operation is
    one, then JVM Clojure 1.12's answer, then ClojureScript's. The JVM column was run 2026-12-11 12:05 PM and 12:50 PM ET
    with operands passed through an opaque identity so nothing folds; where VS's answer differs from it the row says so
-   and names the difference (D1-D5 of §2.1).
+   and names the difference (D1-D5 and D7 of §2.1; D7 is hash, eve's and not Murmur3).
    The overflow mode (§2.4a; John 2026-12-11, a compile option): this file runs twice, `bin/vs test <file>` and
    `bin/vs test --long-overflow throw <file>`. The rows the mode changes (D1: + - * inc dec and unary - on longs) read
    (vs.core/long-overflow-mode) and pin that mode's answer; every other row has one answer in both runs.
@@ -172,9 +172,16 @@
   (is (= 0 (compare (id 1) 1.0)))
   (is (= -1 (compare (id 1) 2.5))))
 
-(deftest hash-is-clojures
-  (is (= [1392991556 1072693248 1392991556 -2106506049 1651860712]
-         [(hash (id 1)) (hash (id 1.0)) (hash (id 1N)) (hash (id MAX)) (hash (id -1))])))
+(deftest hash-is-eves
+  ;; D7 (UN §2.1; C's ruling 2026-12-14 2:38 PM ET, applying Merkle Phase 2 §1b): `hash` is eve's wide hash folded to
+  ;; int32, never Murmur3. JVM 1.12: [1392991556 1072693248 1392991556 -2106506049 1651860712]. MEASURED the same five on
+  ;; the installed pair (4be8653ef7c) and on L1's pair 8853641af46c411c (2:33 – 2:34 PM ET), so the row restated here is
+  ;; what the language answered before unit N, not a change it makes
+  (is (= [-1774424801 346363421 -1774424801 1205562860 -1325173453]
+         [(hash (id 1)) (hash (id 1.0)) (hash (id 1N)) (hash (id MAX)) (hash (id -1))]))
+  (testing "the hasheq contract: equal numbers hash equal, a Long and a Double of one value are not ="
+    (is (= (hash (id 1)) (hash (id 1N))))
+    (is (not= (hash (id 1)) (hash (id 1.0))))))
 
 (deftest classes
   (is (false? (integer? (id 1.0))))

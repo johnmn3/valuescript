@@ -12,8 +12,8 @@ categories, `count` and `subs` in bytes), and every other namespace gets Clojure
 the shims and the apps are written in the first; user programs run in the second. Unit N replaces both with one model,
 in every namespace, decided op by op in John's order: **wasm's instruction where the operation is one, then Clojure's
 (JVM 1.12), then ClojureScript's**. So `+ - * inc dec` on longs wrap (`i64.add/sub/mul`) and throw nothing; overflow
-checking is asked for by name (`clojure.math/add-exact`, `Math/addExact`), or for a whole program by the compile option `--long-overflow throw` (§2.4a); `/` keeps Clojure's Ratio; `=`, `hash` and
-printing are Clojure's; strings count chars. A long is an `i64` and a double an `f64` wherever its type is known, and a
+checking is asked for by name (`clojure.math/add-exact`, `Math/addExact`), or for a whole program by the compile option `--long-overflow throw` (§2.4a); `/` keeps Clojure's Ratio; `=` and
+printing are Clojure's, `hash` is eve's (D7); strings count chars. A long is an `i64` and a double an `f64` wherever its type is known, and a
 block is built only where a number is stored (B9). After nativization (vs-aot: wasm → C → native) a wrapping add, sub
 or mul is one machine instruction with no branch (§2.2a). Then the unit moves all marked files onto that model, file by
 file, in dependency order, and deletes the marker and the second model from the compiler.
@@ -143,7 +143,7 @@ is not an answer (a trap ends the instance; nothing in wasm catches it), so wher
 is Clojure's. The table holds in every namespace and every call shape (direct, fn value, `apply`, `reduce`, a typed loop,
 the boxed row). "JVM 1.12" was run this session (12:05 PM and 12:50 PM ET; `java -cp clojure-1.12.0.jar:spec.alpha:
 core.specs.alpha clojure.main`, operands through `(defn id [x] x)` so nothing folds); the column is filled only where it
-differs, and each difference is named D1–D6 below.
+differs, and each difference is named D1–D7 below.
 
 **Layer: wasm.**
 
@@ -182,7 +182,7 @@ differs, and each difference is named D1–D6 below.
 | bits of a double | `(bit-or 1.0 0)` | IllegalArgumentException "bit operation not supported for: class java.lang.Double" | no i64 op over an f64 |
 | `=` `==` | `(= 1 1.0)` `(== 1 1.0)` `(= 1 1N)` `(= 1/2 0.5)` `(== 1/2 0.5)` `(= ##NaN ##NaN)` `(= 0.0 -0.0)` | false · true · true · false · true · false · true | categories |
 | compare | `(compare 1 1.0)` · `(compare 1 2.5)` | 0 · -1 | |
-| hash | `(hash 1)` `(hash 1.0)` `(hash 1N)` `(hash Long/MAX_VALUE)` `(hash -1)` | 1392991556 · 1072693248 · 1392991556 · -2106506049 · 1651860712 | Murmur3 is a sequence |
+| hash | `(hash 1)` `(hash 1.0)` `(hash 1N)` `(hash Long/MAX_VALUE)` `(hash -1)` | -1774424801 · 346363421 · -1774424801 · 1205562860 · -1325173453; NOT the JVM's (D7): its Murmur3 answers 1392991556 · 1072693248 · 1392991556 · -2106506049 · 1651860712 | no instruction; the language's `hash` is eve's wide hash folded to int32 (Merkle Phase 2 §1b). Restated 2026-12-14 (C's ruling, 2:38 PM ET): the row read Murmur3, an answer no pair gave |
 | classes | `(integer? 1.0)` · `(float? 1.0)` | false · true | |
 | printing | `(str 1.0)` `(str 5000000.0)` `(str 1e21)` `(str 1.0E-5)` `(str 0.1)` `(pr-str 1/3)` `(str 9223372036854775807)` | "1.0" · "5000000.0" · "1.0E21" · "1.0E-5" · "0.1" · "1/3" · "9223372036854775807" | |
 | strings (chars) | `(count "héllo")` `(subs "héllo" 1 3)` `(count "𝄞")` `(nth "héllo" 1)` | 5 · "él" · 2 · \é | |
@@ -209,6 +209,13 @@ NOT VERIFIED which of them VS serves today, and no oracle was run for them here 
   cast.
 - **D6** the old checked `+` throw, as VS's kernel raised it, said "integer overflow" (`nr_ovf`); it is gone with D1.
   The named checked functions say "long overflow", as the JVM's `*Exact` do (`nr_lovf`).
+- **D7** `hash` is eve's wide hash folded to int32 (program_runtime.vs, "Merkle Phase 2: eve's hash scheme, plan §1b —
+  Murmur3 retired from program values"); the JVM's is Murmur3. `(hash 1)` is -1774424801 where the JVM answers
+  1392991556. The hasheq contract holds: numbers that are `=` hash equal (`(hash 1)` = `(hash 1N)`), and a Long and a
+  Double of one value, which are not `=`, hash apart. Content addressing and every HAMT's layout ride on eve's hash, so
+  this is the standing ruling applied, not a new decision (C, 2026-12-14 2:38 PM ET). A `--vs-java` namespace gets
+  Java's hash for a Java object (vs.interop/java-hash). Before 2026-12-14 the row here read Murmur3, an answer no pair
+  gave (§9, "L1's pair #4", the correction).
 
 Code that wants bytes calls a byte function by name (§2.3). Nothing else in the language reads bytes from `count`,
 `subs`, `nth`, `clojure.string/index-of` or the JDK String methods.
@@ -246,7 +253,7 @@ does not return, so a call of one is followed by `unreachable`.
 | `(short a)` `(byte a)` | `i64.extend16_s` · `i64.extend8_s` | the row | new arms |
 | `(abs a)` | `a  i64.const 0 a i64.sub  a i64.const 0 i64.ge_s  select` | the row | new arm |
 | `max` `min` | longs `select`; doubles `f64.max` / `f64.min` (NaN and ±0 as `Math.max`, §2.1) | ops 65/66 longs only | the double arm |
-| `(hash a)` | Murmur3 `hashLong` inline | the row | §7 Q6 |
+| `(hash a)` | none: `hash` is eve's wide hash (D7), no instruction sequence to inline | the row | §7 Q6 (moot by D7) |
 
 **Untyped operands.** Where `w5-rung-mt` answers `-1` for an operand of an arithmetic op, the op today calls the row
 (B3). The change is the guarded unbox, the same edge T1's door and THE PARAMETER EDGE already write: test the handle
@@ -644,7 +651,7 @@ No file carries the marker; the text is built at run time where a test must name
 
 | file | gap | deftests | green at |
 | --- | --- | --- | --- |
-| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-clojures` · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins) |
+| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-eves` (D7, restated 2026-12-14) · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins), but for `hash`, which held on no pair (CORRECTION 2026-12-14, §9 "L1's pair #4"; restated as D7) |
 | `un_no_marker_test.vs` | TS-UN.2 | `the-index-is-readable` (version 2) · `no-source-file-carries-the-marker` (every tracked `.vs .clj .cljc .cljs .edn .py .sh`, and every tracked file without an extension under `scripts/ toolchain/ bin/ test/`, `records/` skipped; the list read from `.git/index`) · `docs-outside-the-plan-do-not-name-it` · `the-front-seed-does-not-carry-it` · `the-ns-marker-tests-are-retired` | N.6 |
 | `un_one_path_test.vs` | TS-UN.3 | `a-keyed-ns-routes-numbers-as-a-plain-one` (`num-core-name`, `num-full-name`) · `…-routes-strings-as-a-plain-one` (`text-core-name`, `subs-call-name`) · `a-keyed-ns-reads-literals-as-a-plain-one` (`quote-num-kind`, `num-literal-node`'s kind) · `…-checks-arities-and-keeps-def-meta` · `the-marker-readers-are-gone` (source text of analyzer.vs / analyzer_scope.vs) · `semantics-md-has-one-model` | N.6 |
 | `un_alloc_test.vs` | TS-UN.4, TS-UN.5, TS-UN.8 | `typed-arithmetic-in-a-loop-allocates-nothing` (+ * quot rem bits = past 2^32) · `checked-functions-in-a-loop-allocate-nothing` · `double-ops-and-casts-allocate-nothing` · `untyped-operands-allocate-nothing-past-the-read` (TS-UN.4) · `a-typed-call-and-return-allocate-nothing` (TS-UN.5, unit 2's typed entries) · `each-mode-on-the-fast-path` (the wrapped long, or the throw, from a typed loop) · `a-stored-number-answers-clojures-equality` (TS-UN.8) | N.2; TS-UN.5 with unit 2 |
@@ -731,7 +738,8 @@ docs/semantics.md §Strings), and fails by name on another index version rather 
    as "no wasm answer" (a cast is not arithmetic), the rows flip to Clojure's throws and N.2's change list loses the
    saturating arms; ask once, at N.2's freeze.
 6. **Hash of a long inline** (§2.2 last row). **Recommend:** only if `map-get-int` (×6.4, receipt §3) shows the row
-   call as its cost; otherwise not in L1's change list.
+   call as its cost; otherwise not in L1's change list. MOOT (2026-12-14): `hash` is eve's wide hash (D7), not Murmur3, so
+   there is no `hashLong` sequence to inline.
 
 7. **The mode's reach into the shipped library** (§2.4a "Its reach"). Under `throw`, arithmetic inside a core function
    a program calls still wraps, where the JVM's `clojure.core` throws (its own `+` is checked). **Recommend:** keep the
@@ -1768,3 +1776,69 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   with a 2-hour limit and a log, judged by its own lines.
 - The pair's first check, before any test is read: the 3-line program's E row reads 0 in its third and fourth fields.
 - Then "What the pair must show" as above. Item 1 adds `un_cut_names_test` in both modes.
+
+### L1's pair #4, 2026-12-14 (1:47 PM – 2:40 PM ET): the fallback gone, the list run, three causes found
+
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/l1c` at `27a40d176` (pair #4's frozen list above, plus a
+  comment fix of zero build cost), 1:47:45 – 2:06:33 PM ET, rc 0. Stale set 8 records in 2 files (analyzer 6, jit_wasm 2);
+  `HARVEST: … stale 0`; `RECORDS-CHECK: definitions 22993 · stale 0 · doubled 0` (2:00:16 PM ET). The pair is
+  8853641af46c411c; its records are `683b6835b` (71 files, TIER1 GREEN 2:10:46 – 2:14:05 PM ET).
+- **The first check.** The 3-line program reads `E 9686 380094 0 0`, no O/P lines, rc 0, 4,063,128 B (pair #3 read
+  `E 992 15509 33687969 0` and 15,801,711 B). The fallback is gone.
+- **The list, as first run** (2:09 – 2:18:25 PM ET, `bin/vs test` per file, both modes):
+
+  | test | wrap | throw |
+  | --- | --- | --- |
+  | un_doors_test | WALLED(compile rc 1) | WALLED(compile rc 1) |
+  | un_table_mode_test | PASS | PASS |
+  | un_semantics_test | 115 passed, 1 failed | 115 passed, 1 failed |
+  | un_mode_test | WALLED(compile rc 75: X 2 0 1169 Unable to resolve symbol: w5-ty-slot-install! in this context) | the same |
+  | un_cut_names_test | the same at 929 pages | the same |
+  | pscr_agg_test | PASS | |
+
+- **Cause 1: the base's hook installs (fixed in the base).** A program that requires vs.jit-wasm on a pair that carries
+  it compiles that namespace's top-level defs, and a language namespace's declares, in front of itself, but never its
+  defns (compose.vs carried-data). U2's `5ba62b61f` made the three hook installs `(def w5-ty-slot-hook
+  (w5-ty-slot-install! …))`, with the defn named bare, so the carried def resolved to nothing. The fix calls them
+  `vs.jit-wasm/w5-…-install!`. The carry is read from the source tree at compile time, so the fix was measured on pair
+  #4 itself: un_cut_names_test PASS wrap 2:26:38 and throw 2:27:12, un_mode_test PASS wrap 2:28:45 and throw
+  2:29:47 PM ET. It was committed here as `167aa5b8d`, then reverted as `4ad7ac231` at C's request (2:33 PM ET), and C
+  took the same edit into the base as `908b1c030de`.
+- **Cause 2: un_doors' wall is pre-existing, and the size is the coreless probe pair's.** The direct compile prints
+  `O 25127 0 2 0` · `P 3875 0 0 0` (program/leg:utility.closure-0) · `P 5266` (closures/clo0) · `P 5263` (clo-new),
+  `E 1035 16306 34358497 0`, `L 16268070`. Then the source map's attach fails: `out of memory: no memory left in the
+  slab, building a vector`.
+  - 25127 is form292. Its closures pass their cid as `(if (< cid 65536) cid (i32.load +20 (host.var-or-fn-value cid)))`,
+    the session's mint site (backend.vs w5-emit-mkclo, THE SESSION'S CLOSURES, 2026-10-31). The walk does not fold the
+    `if`, so the else arm's load makes the mint's cid unknown.
+  - The installed pair takes the same path: `O 13031 0 2 0` → `P 2855` → `P 4224` → `P 4221`, `E 575 9501 33971425 0`.
+    It links over its core, so the program is 4,392,984 B and the map attaches. Pair #4 has no core beside it, so the
+    program links over the whole builder: 16,268,070 B.
+  - The source map's tool compiled for pair #4 is 4,492,398 B (`~/.cache/vs-tools/attach-sourcemap-73a8f1bab15c6e1a`,
+    2:09 PM ET); for the installed pair it is about 2.86 MB.
+  - With the map off (`VS_SOURCEMAP=0`): `un_doors_test.vs (770 passed, 0 failed)` in wrap (2:31:41 PM ET) and in throw
+    (2:32:01 PM ET).
+  - Why the session's flavor reaches form292 in a program compile (ses_flavor: the `ils` or `exm` Var) is not known.
+    That fallback is not unit N's; it is named here for the coordinator.
+- **Cause 3: un_semantics' red is `hash-is-clojures`, and it was never green.** The native run (2:31:20 PM ET) prints
+  `FAIL: (= [1392991556 1072693248 1392991556 -2106506049 1651860712] [-1774424801 346363421 -1774424801 1205562860
+  -1325173453])`. A 5-line program of the same five hashes answers the same on the installed pair (4be8653ef7c, 2:33:45
+  PM ET) and on pair #4 (2:34:04 PM ET). The language's `hash` is eve's wide hash folded to int32: program_runtime.vs
+  "Merkle Phase 2: eve's hash scheme, plan §1b — Murmur3 retired from program values". The analyzer gives Java's hash
+  only in a `--vs-java` namespace.
+  - CORRECTION: §2.1's hash row (Clojure's Murmur3) was written from the older UP1 A2 slice 4 comment. "The
+    Clojure-layer rows hold today in a user namespace (pins)" was wrong for this row. It held on no pair.
+    The discriminator: the installed pair and pair #4 answer the same five values, so nothing unit N changed made the
+    row red.
+  - The ruling (C, 2:38 PM ET): "Merkle Phase 2 §1b already decided this … a standing ruling to apply, not a new
+    decision." §2.1's row is restated as a named difference, D7 (D6 is the old "integer overflow" message, so the label
+    is the next free one). The test is now `hash-is-eves`. It pins eve's five values and the hasheq contract they
+    already hold: (hash 1) = (hash 1N), and (hash 1.0) ≠ (hash 1). §2.2's `(hash a)` row and §7 Q6 are moot by D7. The
+    test-table cell "the Clojure-layer rows hold today … (pins)" now names the exception.
+- **The counts on pair #4** (`-v`): un_table_mode_test 8 passed, 0 failed in both modes (2:32:27, 2:32:55 PM ET).
+- **mode_keys (ledger item 2): not a result on this pair.** With the source map on, its compile ran out of slab in the
+  attach (`E 11585 474983 0 0`, 5,359,290 B, 764 forms with vs.host's library stream). With it off, rc 0 (2:35:18 PM
+  ET). The run (`vs-aot --host --inherit-env --dir /::/ mode_keys.wasm <vsroot> <scratch>`) stopped 7 s in, before
+  its first row: `out of memory: no memory left in the slab, building a vector`, rc 134. It has run on no pair yet
+  (§9, 12-11: "The program has not been run"). On coreless pair #4 it links over the whole builder
+  (`LINK-TEMPLATE byform.wasm`). Its first run is the landing's pair.
