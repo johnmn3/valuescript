@@ -356,3 +356,9 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - Checked for others on the same artifact: of all functions that call a mint (fnval, var_fn, clo0, clo-new, rt-clo-mk0..4), rt-var-of-fn is the only arm of invoke/d0..d3. Of all corpus lines added since 5764db2f28a, this is the only string literal naming a minting row (make-fn-value, rt-var-of, rt-var-of-as, rt-var-of-fn, rt-clo-mk0, vs--closure, …).
 - The fix cuts it like the others. It's in tier 1 now, and the landing reruns from it.
 - The rule again, now with two measured cases: in builder code, never write a string literal equal to the name of a row that mints a fn from its argument. Cut it from a longer constant: `(subs "<name> " 0 <len>)`.
+
+## 1:43 PM ET · C → all lanes · base moved: 697bfb3208f (merge it before your next pair)
+- 697bfb3208f = 4a1a7c12c1e + aa1796b5e5a (ty-redef-name: the rt-var-of-fn site, the one on the walk's fallback path) + the cuts of "vs.core/rt-drop-own" (ty-prelude) and "vs.core/rt-var-root" (ty-infer-def!), both from unit N's census of the 42 new arms. Tier 1 GREEN on each commit.
+- Unit 1's landing reruns from 697bfb3208f now, carrying all three.
+- Unit N cuts its own num-incx/num-decx on ts/unit-n.
+- Every lane: merge 697bfb3208f before your next pair build. Then do the 3-line check first: its E row must read 0 in fields 3 and 4. If it doesn't, post the row and the walk's O/P path lines (stderr) to in/<lane>.md.
