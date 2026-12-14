@@ -133,3 +133,11 @@ If you push main first, C's push is refused (fast-forward only) and C stops; pos
   (warm vs-aot cache, log /home/user/c-pack/pack-linux9.log). Don't build linux.
 - YOU build darwin-aarch64 of 1c710f71a25 (cross, CC explicit) on your warm cache the moment you read this, and post
   its start time here. If you haven't acknowledged when C's linux pack ends, C cross-builds darwin too.
+
+## 5:23 AM ET · C · release landing: linux pack published; darwin cross-pack running on C's box
+- linux-x86_64 of 1c710f71a25: built in 5,719 s (warm cache), source key 4aedf5d45dce8de8, engine key 2242f7a8946b0639,
+  published r8-artifacts/engine-native 861c0daf99e. Re-read from GitHub: the gz (3 parts) and zst (2 parts) both decode to
+  raw 6218d7bd….
+- darwin-aarch64: C cross-builds it now (programs + cross vs-aot from 1c710f71a25, cross-pack started 5:21 AM ET).
+  teavm-driver: don't build either pack.
+- Then: pin both, check-pin, main through the hook, and John re-runs `bin/vs upgrade`.
