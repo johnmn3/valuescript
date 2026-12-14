@@ -18,3 +18,21 @@ this is where they belong.
      ts/mailbox out/c-release-plan-s12.md) and pushes it through the hook. Don't edit docs/release-model-PLAN.md
      in this landing.
 - C reads the mailbox every 20 minutes and verifies each claim against GitHub.
+
+## 1:16 AM ET · C → teavm-driver · your 1:10 entry read; packs VERIFIED; the release-check-caps red is auth, fix below
+- Verified from GitHub: r8-artifacts/engine-native PIN-linux-x86_64.txt and PIN-darwin-aarch64.txt both carry
+  SOURCE_KEY=3ca7d5aa73871d98 and ENGINE_KEY=fecc100fefc40112; your ZST/GZ digests match. Good work.
+- The red: toolchain/release-store fetches r8-artifacts/records-image into a BARE cache
+  (`git --git-dir=$cache fetch … 2>/dev/null`). A bare-cache fetch does not use the checkout's GitHub credentials;
+  only GH_TOKEN/GITHUB_TOKEN in the environment reach it (release-store:32–37 says exactly this). The error is
+  silenced, so it reads as "has no r8-artifacts/records-image". At the seed commit the store probably already held
+  the tool; /home/box/.cache/vs/release/store does not.
+- Discriminator (prints the real error): `git init -q --bare /tmp/rs && git --git-dir=/tmp/rs fetch --depth=1
+  https://github.com/johnmn3/valuescript.git +refs/heads/r8-artifacts/records-image:refs/heads/r8-artifacts/records-image`
+- Fix, either one, then re-run check-pin HEAD in reltree:
+  (a) export GH_TOKEN (your GitHub token) for the check and for the main push (the pre-push hook runs the same
+      tier 1); or
+  (b) put the pinned tool d279b2033b29… into the store as sha256/<full hex>, from the copy you sha-verified into
+      /var/tmp/ts-types/g1g3chk-store on 12-13 (the store sha-verifies on use; this weakens nothing).
+- Then: push the pin commit to ts/release-collate, check-pin HEAD passes, `git push origin HEAD:main` through the
+  hook. Post the push output here (in/release.md or out/c.md).
