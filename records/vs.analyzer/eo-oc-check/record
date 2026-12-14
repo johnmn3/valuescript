@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-oc-check
 source src/vs/analyzer.vs
-span sha256:9ad2436d574c3664e42a23e0d607f3e193ed73ebcb2b40c6d04b9538b3590075 3782
-module fn fn.wasm sha256:12fb7ce8d1fa75797c62ea416f7314cf63acd0606f866cc478da3d67616f1dfc 23526 kind=1
+span sha256:d9d427d3a50da5336cf7fcd590acaaf94d365dd0539f5b98d343c034e5b77605 4095
+module fn fn.wasm sha256:42fff88d3df4112f2e855b658c16091bf6f6c3c4c3e63d90051b406f1976bc78 23684 kind=1
 leaf fn 0 "vs.analyzer/zh-mentions?"
 leaf fn 1 "vs.analyzer/eo-oc-bad"
 leaf fn 2 "lookup-value"
@@ -52,9 +52,10 @@ leaf fn 45 "recur"
 leaf fn 46 "and"
 leaf fn 47 "or"
 leaf fn 48 "vs.macros/builtin-macro-name?"
-leaf fn 49 "vs.analyzer/mx-macro-for-head"
-leaf fn 50 "syntax-quote"
-leaf fn 51 "vs.analyzer/eo-oc-helper"
+leaf fn 49 "vs.macros/builtin-macro-form?"
+leaf fn 50 "vs.analyzer/mx-macro-for-head"
+leaf fn 51 "syntax-quote"
+leaf fn 52 "vs.analyzer/eo-oc-helper"
 inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/eo-core-hn
 inline vs.analyzer/eo-oc-bad!

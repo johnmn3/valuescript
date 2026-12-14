@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-infer-def!
 source src/vs/analyzer.vs
-span sha256:11eadf8a262f839e8d0330d716fa4d6dfb0322580a1b2e764ce10084947727ae 1347
-module fn fn.wasm sha256:ab5ef38219ea8208f1088df0d86cc5d336405375eac4ca0ffbd7bdab5960316c 6133 kind=1
+span sha256:45a7db20b9edec7a004fd179f7a000ad41dfc9ea4a7f400b3a2d8b8dadd75d02 1360
+module fn fn.wasm sha256:02a9589d9443aec0207238d978279bdbbdc385531aae945126a0fc1d6c4cee59 6146 kind=1
 module clo-61b6fae35e7c2bf0 clo-61b6fae35e7c2bf0.wasm sha256:2608d1be2cf39817fe0292e2c39365662b5cc148ce5e5dc91bf471784f88eb70 400 kind=1 cid=clo-61b6fae35e7c2bf0 capc=0 argc=2
 leaf fn 0 "name"
 leaf fn 1 "/"
@@ -21,7 +21,7 @@ leaf fn 13 "op"
 leaf fn 14 "call"
 leaf fn 15 "fn"
 leaf fn 16 "vs.analyzer/ty-var-name"
-leaf fn 17 "vs.core/rt-var-root"
+leaf fn 17 "vs.core/rt-var-root "
 leaf fn 18 "nth"
 leaf fn 19 ":macro"
 leaf fn 20 ":any"

@@ -2236,3 +2236,57 @@ definitions 23224 · stale 0 · doubled 0. Its records are commit `e4a44d79e`.
 - **A phantom, banked.** The first base pair (1:37 to 1:41 PM ET) ran a symlinked launcher, which set VSROOT to the
   ts/unit-3 checkout, so it was building that tree. It was stopped, and nothing was written. Its records count matched
   ts/unit-3's (23224), which gave it away.
+
+## 44. Probe pair 5: the walk precise, modi and the boxing unmoved
+
+2026-12-14, 1:46–2:14 PM ET. Tree `c9c9ddf6c7c`: `8e0123146` (THE OWNED CELL reads a two-operand compare as a call;
+U3's four fn-maker name cuts) and the base `697bfb3208f` (C's cuts of rt-var-of-fn, rt-drop-own and rt-var-root).
+Builder `539ea10656b49b46`, 23,730,143 B, linked 2:04:41 PM ET. Its stale set was 5 records in `analyzer.vs`, and
+RECORDS-CHECK read definitions 23224, stale 0, doubled 0.
+
+- **The 3-line check passes.** `(defn f [x] (+ x 1))` and a main printing `(f 41)` compile to `E 10539 408162 0 0`:
+  fields 3 and 4 read 0, so the core walk is precise. The program is 4,060,518 B. The shipped pair gives
+  `E 8486 320707 0 0` and 2,198,489 B.
+- **The unit's files and the pins** (`VS_TEST_DIR=<dir> VALUESCRIPT_PATH=/var/tmp/u3/work5/link/byform.wasm bin/vs test -v <name>`):
+
+  | file | pair 5 | pair 4 |
+  | --- | --- | --- |
+  | u3_effect_rows_test | 244/0 PASS | 244/0 PASS |
+  | u3_ownership_test | 47/0 PASS | 47/0 PASS |
+  | u3_in_place_test | 14/0 PASS | 14/0 PASS |
+  | u3_cell_map_test | 50/6 FAIL | 50/6 FAIL |
+  | u2_bound_edge_fn_frame_test | 9/0 PASS | 9/0 PASS |
+  | escape_analysis_test | 83/8 FAIL | 83/8 FAIL |
+  | u2_loop_bound_test | 5/3 FAIL | 5/3 FAIL |
+  | u3_rows.vs | slab OOM | slab OOM |
+
+  cell_map's six, run directly, are the same numbers as pair 4: modi-shape 93,515 allocations (87,608 captured), q-vol
+  9,865, q-cellmap 9,651, and three `(> n n0)`.
+- **The boxing is not the fallback.** q-plain still allocates 9,647 per 10,000 iterations (q-vol 15,773) with the
+  walk precise. §43's reading, that it came with the fallback, is withdrawn.
+- **modi: my fix works in the analyzer, but the compile still refuses.** A program that calls the analyzer on pair 5
+  (`/var/tmp/u3/probe5/pr.vs`, with `agg-note-def!` per form) shows every helper's check clean:
+  - grew, push*, step and the loop read `[]`; on pair 4 they read `[*]`.
+  - `eo-oc-let` answers owned.
+  - `eo-walk-top` rewrites modi-shape with `ssize__own0_sk_code` and `step__own0_sk_code`.
+
+  So `8e0123146` fixed a real refusal. But the compile of `m.vs` (`VS_OWN_TRACE=1`) still prints "constructor seen in
+  modi-shape" and no "owned cell": `eo-oc-let` runs there and refuses.
+  - It is not F5 or KSR: `VS_F5=0`, `VS_KSR=0` and both give the same trace.
+  - The probe cannot replay the compile's own entry, because a program cannot build the analyzer's `allowUnresolved`
+    options (`src/vs/repl/session.vs` 662).
+  - The 1:45 PM ET expected delta (an owned cell; cell_map 54/2) missed a second time.
+  - ESC's trace on the same compile reads `inline push*: cap none … entry none`. That is ESC's own cap rule (no cap,
+    no entry), not U3's check.
+- **C's literal check (1:43 PM ET message): no U3 literal names a minting row.** No line `git diff 697bfb3208f HEAD`
+  adds names make-fn-value, rt-clo-mk*, rt-var-of, rt-var-of-as, rt-var-of-fn, prog--vs--closure--* or lookup-value.
+  U3 adds 865 `(= <sym> "<name>")` compares across 46 eo-* defns: 374 in eo-intrinsic-class and 252 in eo-core-class.
+- **No switch makes the shipped pair's i64 loop.** On the shipped pair `4be8653ef7c`, q-plain allocates 9 with
+  `VS_T1=0`, with `VS_TYPES=0` and with `VS_RUNG=0`, and 4 with `VS_F5=0` (2:15 PM ET,
+  `/tmp/claude-0/s/700752574573/scratchpad/qship.sh`). The path that unboxes it is one no switch controls. Pairs 3, 4
+  and 5 lose it under every switch, so the producer lies in the source changes since the shipped pair: the base or
+  unit 3.
+- **The discriminator:** a base pair at `697bfb3208f` (worktree `/var/tmp/u3/basetree`, with its own launcher). The
+  stale set is 556 records in 12 files. At pair 3's rate (873 records in 59:28) that is about 38 minutes of harvest,
+  plus the link. It started at 2:16:21 PM ET; log `/var/tmp/u3/pipeb.log`. It reads q-plain, the 3-line E row,
+  u2_loop_bound_test and escape_analysis_test on the base.
