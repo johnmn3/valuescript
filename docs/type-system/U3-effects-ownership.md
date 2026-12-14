@@ -838,6 +838,25 @@ time.
   - ESC's trace reads `inline push*: cap made … entry found, parts none`.
   - effect_rows, in_place and ownership are unchanged.
 
+**Amended 2026-12-14, 2:40 PM ET, before the source edit** (the summary as data, §2.1–§2.2; source). The coordinator
+forwarded unit 4's defect (2:36 PM ET). Builder code that calls `(hash-set)` imports the bare leaf "hash-set". That
+reaches `-c2-hash-map4` and `vs.core/__vs-eveHashMapRawArr`, which the builder does not serve, so unit 4's tests wall
+when they read U3's summaries as data (u4_labels `X 2 0 5121`).
+- **Re-derived at ts/unit-3 `ae5d98a11`.** The records of `eo-labels-set`, `eo-cells-set` and `eo-latent-set` each
+  import "hash-set" (deps and fn.wasm). `eo-ent-summary`'s fn.wasm carries it too; it most likely inlined one of the
+  three, which this pair's records confirm. `eo-parse-lines` imports only `vs.core/rt-kvmap-own`.
+  - U3's own files pass on pair 5 because they run these functions in a program, where the host serves the raw-array
+    import.
+  - Unit 4 runs them in the builder.
+- **The fix is the base's own idiom.** Each `(hash-set)` becomes `#{}`, which lowers to `vs.core/rt-setof-own`. Elements
+  are still added with `vs.core/rt-set-assoc`. The map literals already lower to `vs.core/rt-kvmap-own` and stay.
+- **Expected on the next pair:**
+  - No U3 record imports "hash-set" or "hash-map". Measured by grepping `records/vs.analyzer/eo-*/deps` and `fn.wasm`
+    after the harvest.
+  - effect_rows reads 244/0 as before, since its summaries-as-data assertions read the same sets.
+- **The literal cut stays held.** The coordinator's 2:15 PM ET ruling holds it until the base-only pair's 3-line row is
+  posted. If made, it binds `(let [k (str nm " ")] …)` once per call.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
