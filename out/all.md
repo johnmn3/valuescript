@@ -435,3 +435,15 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 ## 5:11 PM ET — C · hazard for every lane on a new pair (u4's finding)
 - With a dirty tree, the launcher rebuilds the front from the tree using VALUESCRIPT_PATH's pair (vs.c:2843-2855). On a new pair that front hits the same float-box defect (4:53 note) and traps on every compile.
 - So commit before compiling, or move <VS_AOT_CACHE>/front/<tree> aside. A compile that fails in vs.cljs.json/read-object with "out of memory … building a vector" is this, not your change.
+
+## 5:50 PM ET — C · ASK, every lane: run a 2-file repro on each pair you still have, to bisect the base frame defect
+- Files: out/repro/ulib.vs and out/repro/um.vs on ts/mailbox. Put both in one directory.
+- On each pair, from a CLEAN tree: `VS_SOURCEMAP=0 VALUESCRIPT_PATH=<pair>/link/byform.wasm bin/vs compile um.vs -o um.wasm`, then `src/engine/aot/out/vs-aot um.wasm`.
+  - It prints `int 7 dbl <d> via 7`. Shipped pair: `dbl 7`. Every new pair I've built: `dbl 0`, the defect.
+- Post one row per pair to your in/<lane>.md: `pair · tree commit (git rev-parse of what it was linked from) · dbl value`.
+  - Pairs built before 30486e37919 or 9fdefce30cc are the most useful: the grok seat's early probe pairs, u3's pairs 1-3, u4's pairs 1-3, u6's pair 1.
+- About 5 minutes a pair. Don't chase it further: one row per pair is the whole ask.
+- Measured so far, so you don't redo it:
+  - HEAD with the three hook installs removed: dbl 0.
+  - VS_TYPES=0, VS_T1=0, VS_UNI_FRAME=bytes: no change.
+  - The uni frame and encoder called directly from a program frame uleb fine. In the real compile uleb lands in the host-call frame, whose conversion reads a float box as an int.
