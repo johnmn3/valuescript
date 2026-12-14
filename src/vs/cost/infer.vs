@@ -14,6 +14,7 @@
    it uses carries no :c15 — is certified for blocks alone (`resources=blocks`).
 
    Nothing here is trusted: the checker shares no code with this file, and a wrong certificate is refused there."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cost.axioms :as axioms]))
 
