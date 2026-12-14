@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/qprint
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6c2af0b8546a721123084b505d45640fe789ede0b957f1338140251e35ad67e3 3537
-module kbody k1.body sha256:6a3b7196aae67f42e10834567e5822e90e81ce6dca006a2f45b7255a2a519a2d 883 mode=k1
+module kbody k1.body sha256:4fc7e5d54bc38e1bc5748df30c48f044c80bda2fb3883a3e5b44f6f57c544659 883 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

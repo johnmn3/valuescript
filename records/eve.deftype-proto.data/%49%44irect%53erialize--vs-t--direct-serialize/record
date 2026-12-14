@@ -7,7 +7,7 @@ module value value.wasm sha256:31a8dfbc123a328d2275fbd6d778669870c9a22dc51fad534
 module meta meta.wasm sha256:798f939084bd6e2aa85766858d207bada50d8f6135f65324bbe1de8939270b44 528 kind=0
 module meta.1 meta.1.wasm sha256:3a8bd0b64f2d22b540b6c78641eac667bebf62425d53286583c1a159461c2b2f 625 kind=0
 module meta.2 meta.2.wasm sha256:786bffde71e8a679ff470f4e5195bb4ae8095c7ca376f4c700cb0b730707f683 600 kind=0
-module meta.3 meta.3.wasm sha256:9ddc20c8fc3158452fae4957850858fa47b960b1a25eb82eaf1ed705cad32ef7 758 kind=0
+module meta.3 meta.3.wasm sha256:b617adb05bfcb2cdcbeabfcaeeff6003be06164c97ddbe3d2375f2759c286463 775 kind=0
 leaf value 0 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -33,8 +33,9 @@ leaf meta.3 6 "\x01-direct-serialize"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

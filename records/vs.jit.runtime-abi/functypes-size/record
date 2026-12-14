@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit.runtime-abi/functypes-size
+source src/vs/jit/runtime_abi.vs
+span sha256:1a85bc52aa47d9281ee102950c2d6bb3ce19bb878e692ea54bc43c96664d7f81 307
+module fn fn.wasm sha256:02e99fbf8a73958c809669b560e38721b4dc050ec6d2d2192a59405ce6744ee1 657 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

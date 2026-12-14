@@ -1,0 +1,15 @@
+*
++
+-
+/
+<
+=
+>
+NaN?
+bit-and
+bit-or
+java.lang.StrictMath/-bexp
+nth
+quot
+vs.macros/cond-core
+vs.macros/defn-core

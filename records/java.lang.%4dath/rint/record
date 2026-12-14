@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Math/rint
 source src/java/lang/Math.vs
 span sha256:816bdf5c6391f976dcf02aa726bc16e777909c57e5e42665b5279462facecfcb 27
-order 1000000
-module fn fn.wasm sha256:58c655a97a266f73a6633160c912150c0c903e19043b7a3d88a4e2e4d52ae773 2722 kind=1 arity=65
+module fn fn.wasm sha256:f9397f136f0c494b669cf04781f47250e40f342c9e6904b9818cb8bbdc27211a 2694 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -28,4 +27,4 @@ leaf fn 20 "java.lang.StrictMath/-nz"
 leaf fn 21 "lookup-value"
 leaf fn 22 "vs.core/rt-dbl"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

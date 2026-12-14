@@ -2,10 +2,10 @@ vs-record 1
 name eve.obj.impl/obj-hash
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:4eeea032a02b92ae73a08049d9c07fbc93091ec986c58e28a7c6f1404007de5a 153
-module meta meta.wasm sha256:62bc4e7328a43cb4c135a06f16bf9ff9cebf8f0fd7b82e996a9d540b2efc8912 776 kind=0
+module meta meta.wasm sha256:a2e40e374b717f652e94de3f3f9965b87dc897d6c4dc2e0973874985f0eee7e8 794 kind=0
 module value value.wasm sha256:bba370da977dab51c053f78fd88472043aa4d8320974b4dc3403357bf5860e71 516 kind=2
 module meta.1 meta.1.wasm sha256:bcf3b880483164e95866ff3c551bb20f5dc92ca9890cd635b15c114e4093e332 694 kind=0
-module fn fn.wasm sha256:e8c3cd4a182bc9637f4fa66037f1b5cb3fd681a90a685769a0533a4cafe5439a 667 kind=1 arity=65
+module fn fn.wasm sha256:ae005906689607cf2dc71304bbe05b42eb11d4de0b1b42e8719c7d7656de344b 741 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/obj-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 6 "\x01obj-hash"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01o"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.obj.impl/obj-hash"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -42,8 +43,9 @@ leaf fn 1 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf fn 2 "vs.core/rt-ptc-call1"
 leaf fn 3 "first"
 leaf fn 4 "\x02:field-keys"
-leaf fn 5 "get"
-leaf fn 6 "reduce"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "reduce"
 inline eve.obj.impl/-obj-parts
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

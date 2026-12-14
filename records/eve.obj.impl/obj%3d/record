@@ -2,10 +2,10 @@ vs-record 1
 name eve.obj.impl/obj=
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:908b2fae458bee9a0afcfda83b97ece6f4df2f889530a24d15c66201eae7cd86 318
-module meta meta.wasm sha256:e0baab90a5d0cbf0c6fa62ac41c85aad2d3a7c2571de90d3db338888462b6adc 789 kind=0
+module meta meta.wasm sha256:5bf8b0b9737676a725d600eaff835f2666d64ef1585a1a1f3a26a50f2881f48e 802 kind=0
 module value value.wasm sha256:98d58c0aa96a9889198d6d65a691e5861c0f121cafdc80523014d119b5368b93 512 kind=2
 module meta.1 meta.1.wasm sha256:fcf1ed2c7ab41f86e3de9716914af8cbd2a4127cf2c49299fbb22f8d091652a7 686 kind=0
-module fn fn.wasm sha256:6b2e5b060e48b381b62be3d3cb7d1d9c8e540c55862b0eb9a50b92799a0516e9 3795 kind=1 arity=66
+module fn fn.wasm sha256:b927d76ef40307263fc769a76e2214390d53a16b6a7e20f44a71dfc503e33287 3895 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/obj="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01o"
 leaf meta 10 "\x01other"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.obj.impl/obj="
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -79,11 +80,12 @@ leaf fn 37 "rest"
 leaf fn 38 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf fn 39 "vs.core/rt-ptc-call1"
 leaf fn 40 "\x02:field-keys"
-leaf fn 41 "get"
-leaf fn 42 "vs.core/num-equals"
-leaf fn 43 "clo-0c5c5e5bbd89d67d"
-leaf fn 44 "every?"
+leaf fn 41 "vs.core/rt-get-door"
+leaf fn 42 "vs.core/prog--get--2"
+leaf fn 43 "vs.core/num-equals"
+leaf fn 44 "clo-0c5c5e5bbd89d67d"
+leaf fn 45 "every?"
 inline eve.obj.impl/-obj-parts
 inline eve.obj.impl/IEveObj--vs-sat?
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

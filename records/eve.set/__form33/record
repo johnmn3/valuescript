@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form33
+source vendor/eve/src/eve/set.cljc
+span sha256:d87654562d616113494b9586a97f3e07160bdfbab7aa1f4db299070e1b9bfb95 1598
+module meta meta.wasm sha256:1409a9418ad55789a1e4ee43faee8105efd7c2607e263b58f6a18e4d4e627f3a 482 kind=0
+leaf meta 0 "eve.set/hamt-val-reduce"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

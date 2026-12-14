@@ -2,22 +2,23 @@ vs-record 1
 name clo-676ec863935baf77
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
-module clo-676ec863935baf77 clo-676ec863935baf77.wasm sha256:2708c9964a4765bfa7ae12d5ea5000e3b8071b1b9cda81e7c7a392ba0975736a 700 kind=1 cid=clo-676ec863935baf77 capc=0 argc=0 arity=64
+module clo-676ec863935baf77 clo-676ec863935baf77.wasm sha256:b46dfc45afc8454f398be7748d7407615928ff832069bf8bdd9a2b094325699e 724 kind=1 cid=clo-676ec863935baf77 capc=0 argc=0 arity=64
 leaf clo-676ec863935baf77 0 "\x01count"
 leaf clo-676ec863935baf77 1 "\x01this"
-leaf clo-676ec863935baf77 2 "\x01loop"
-leaf clo-676ec863935baf77 3 "\x01s"
-leaf clo-676ec863935baf77 4 "\x01.seq"
-leaf clo-676ec863935baf77 5 "list"
-leaf clo-676ec863935baf77 6 "\x01i"
-leaf clo-676ec863935baf77 7 "\x01int"
-leaf clo-676ec863935baf77 8 "\x01if"
-leaf clo-676ec863935baf77 9 "\x01recur"
-leaf clo-676ec863935baf77 10 "\x01.next"
-leaf clo-676ec863935baf77 11 "\x02:tag"
-leaf clo-676ec863935baf77 12 "\x01clojure.lang.ISeq"
-leaf clo-676ec863935baf77 13 "zipmap"
-leaf clo-676ec863935baf77 14 "with-meta"
-leaf clo-676ec863935baf77 15 "\x01unchecked-inc-int"
+leaf clo-676ec863935baf77 2 "vs.core/rt-vec-lit"
+leaf clo-676ec863935baf77 3 "\x01loop"
+leaf clo-676ec863935baf77 4 "\x01s"
+leaf clo-676ec863935baf77 5 "\x01.seq"
+leaf clo-676ec863935baf77 6 "list"
+leaf clo-676ec863935baf77 7 "\x01i"
+leaf clo-676ec863935baf77 8 "\x01int"
+leaf clo-676ec863935baf77 9 "\x01if"
+leaf clo-676ec863935baf77 10 "\x01recur"
+leaf clo-676ec863935baf77 11 "\x01.next"
+leaf clo-676ec863935baf77 12 "\x02:tag"
+leaf clo-676ec863935baf77 13 "\x01clojure.lang.ISeq"
+leaf clo-676ec863935baf77 14 "zipmap"
+leaf clo-676ec863935baf77 15 "with-meta"
+leaf clo-676ec863935baf77 16 "\x01unchecked-inc-int"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

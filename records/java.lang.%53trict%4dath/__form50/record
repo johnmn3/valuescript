@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/__form50
+source src/java/lang/StrictMath.vs
+span sha256:d3c18492a9a892b92be978eb4833d9f3fe867c4fe713650e9f25b0973348de55 3045
+module meta meta.wasm sha256:a4a06ca218da433b19ca4db4e8eaef5a65c9af51f67c4e5a665ea5c9f2a67d6c 490 kind=0
+leaf meta 0 "java.lang.StrictMath/-krem-pio2"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

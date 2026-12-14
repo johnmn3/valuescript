@@ -45,6 +45,7 @@
 #define VSRT_NO_MAIN
 #define vs_trap vsrt_trap_base
 #include "vs-load.c"
+#include "vs-caps.h"                      /* THE LOADER RULE (release gate G9): rec_bind refuses an ungranted leaf */
 #ifndef VS_PATH_LIST_SEP
 #define VS_PATH_LIST_SEP ':'            /* PATH's separator (win32/vs_platform.h: ';') */
 #endif
@@ -1263,6 +1264,9 @@ static int rec_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *
   char full[600];
   snprintf(full, sizeof full, "%s.%s", im->module, im->name);
   if (im->kind == VSMOD_MEMORY && !strcmp(full, "env.memory")) { I->memories[kidx] = img_mem; if (kidx == 0) I->memory = img_mem; return 1; }
+  /* THE LOADER RULE (vs-caps.h; release gate G9): a leaf naming a host-bound name binds only under a grant that holds its
+   * capabilities — checked before any binding, so no image export of the same name and no worker thread passes it */
+  if (!strcmp(im->module, "l") && vs_caps_refuse(im->name, strlen(im->name), why)) return 0;
   if (c->th->has_image) {
     const char *look = !strcmp(im->module, "c") ? im->name : full;
     const vsmod_export *x = img_find(look);

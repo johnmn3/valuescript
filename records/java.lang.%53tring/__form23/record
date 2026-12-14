@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.String/__form23
+source src/java/lang/String.vs
+span sha256:2240f4a6c0dc8468490f71022159d42827c605c2e1a4772fd4a416268467f0b2 38
+module meta meta.wasm sha256:bb4dcc9233c0d6643665800c1f663608b1ee75f353c6eb068711cbcd18de63b6 493 kind=0
+leaf meta 0 "java.lang.String/control-or-space?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

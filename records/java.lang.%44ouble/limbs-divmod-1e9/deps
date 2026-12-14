@@ -1,0 +1,14 @@
+*
++
+-
+/
+<
+>=
+assoc
+clojure.core/nth
+count
+java.lang.Number/floor-num
+nth
+vec
+vs.macros/cond-core
+vs.macros/defn-core

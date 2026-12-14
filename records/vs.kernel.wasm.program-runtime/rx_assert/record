@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_assert
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:06e0fcff404e9fd6944c03f5aa6a212b99f0bc987129a93148b49587c5f7df40 2367
-module kbody k1.body sha256:3a1dbc196cffedef2ece6a70b26a32a507a2f6c2fb076b6d320f9f5157ee5683 435 mode=k1
+module kbody k1.body sha256:e71d9654e910d195a52ba3c55cb7fa870065c6190d81eeba8255d44f243fb3e6 435 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "rx:assert"
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

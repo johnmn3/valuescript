@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.pool/__form75
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:92e3bd5831286b41ff5feebc882af77c3bc5443a235f6fb0c9ac552344661cdc 434
+module meta meta.wasm sha256:c5bb447179602adcf0a2f795dc34804af7c7000c465b1475f8c36dcd58e21f76 498 kind=0
+leaf meta 0 "eve.thread.pool/schedule-at-fixed-rate!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

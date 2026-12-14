@@ -1,0 +1,12 @@
+vs-record 1
+name clo-5478a2b76bd05602
+source vendor/eve/src/eve/atom.cljc
+span sha256:143471a0443974215806dacf53ad925c562543f8ee5152c73074088579b24343 322
+module clo-5478a2b76bd05602 clo-5478a2b76bd05602.wasm sha256:047800d73ff4a4fe47323a31568f3b8e1c406fb13b93def72068bb0887c95b20 735 kind=1 cid=clo-5478a2b76bd05602 capc=2 argc=1 arity=67
+leaf clo-5478a2b76bd05602 0 "vs.core/rt-get-door"
+leaf clo-5478a2b76bd05602 1 "vs.core/prog--get--2"
+leaf clo-5478a2b76bd05602 2 "dissoc"
+leaf clo-5478a2b76bd05602 3 "empty?"
+leaf clo-5478a2b76bd05602 4 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

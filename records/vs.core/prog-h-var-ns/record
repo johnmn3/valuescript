@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-ns
 source src/vs/core.vs
 span sha256:d92b8eb37e3892f3d6b4114c53e4055ae81eacf267b70c99613c8da3c9301251 107
-module fn fn.wasm sha256:d9aadade2bd7c762d027d8d1aae6ef614dcde4d73ffafd60750f1ba86fe419ee 1159 kind=1
+module fn fn.wasm sha256:e6d12b5d39f4b059e2b0451c64d1ac9e4a76daf2101d602f337a367281007329 1179 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
 leaf fn 2 "values-equal"
@@ -12,11 +12,12 @@ leaf fn 5 "/"
 leaf fn 6 "vs.core/rt-str-find"
 leaf fn 7 "vs.core/rt-nil?"
 leaf fn 8 "clojure.core"
-leaf fn 9 "vs.core/rt-ssub"
-leaf fn 10 "vs.core/rt-strlen"
-leaf fn 11 "vs.core/rt-seqat"
-leaf fn 12 "vs.core/rt-ns-of"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/rt-ssub"
+leaf fn 11 "vs.core/rt-strlen"
+leaf fn 12 "vs.core/rt-seqat"
+leaf fn 13 "vs.core/rt-ns-of"
 inline vs.core/prog-h-var-local?
 inline vs.core/prog-h-var-split
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

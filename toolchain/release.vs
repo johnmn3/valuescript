@@ -4,10 +4,21 @@
 
      census <tree> <out.edn>          every record under <tree>/records: its reach (PLAN §11.3), summed per namespace
                                       -> {ns {:caps #{…} :dynamic bool :records n}} plus :refused rows; prints counts
+     census-image <tree> <store> <out.edn>   the same census over the pinned release's post-chain image (base + chain
+                                      from the store): what ships, the set the caps review is held to
      bootstrap-caps <tree>            the census written as <tree>/release/caps/<ns>.caps.edn, one library per namespace
                                       (refused when any record names an unknown host function); before the first base
-     check <tree>                     <tree>/release/RELEASE.edn's rules (no fetch) and the caps bundle
-                                      (<tree>/release/caps/*.caps.edn) against its :caps shas; prints RELEASE-CHECK: OK
+     check <tree> [--caps]            <tree>/release/RELEASE.edn's rules (no fetch) and the caps bundle
+                                      (<tree>/release/caps/<group>/<lib>.caps.edn) against its :caps shas; prints RELEASE-CHECK: OK.
+                                      --caps adds the record proof over <tree>/records/** (every record's reach against
+                                      its library's caps, every finding listed; PLAN §11.3 Layer 2R) — scripts/check-tier1.
+                                      A clean verdict is kept in <tree>/build/release-caps/<key>.edn (gitignored), the key
+                                      sha256(the proof's sources · the records' content digest · the caps bundle sha):
+                                      an unchanged tree reads its records and digests them, and does not re-prove
+     caps-change <tree>               release/caps moved with no records to cut: RELEASE.edn :caps re-stamped, a
+                                      :cap-changes row per moved library (its caps file's :by/:why) at the pinned version
+     caps-change <tree> <store>       the same, after the pinned release's post-chain image is re-proven whole against
+                                      release/caps/<group>/<lib>.caps.edn (each a reviewed budget: check-bundle!)
      put <store> <file>               the file into the blob store (file backend: <store>/sha256/<hex>); prints its sha256
      base <tree> <version> <store>    the first base: <tree>/records/** packed as one ZIP64 image jar, re-proven whole
                                       against the caps bundle, put, and RELEASE.edn written (refused when one exists)
@@ -15,6 +26,11 @@
                                       cut delta d+1 over the manifest's head (cap gate at cut), put, chain row appended
      cut <tree> <store> <library>     the delta the tree implies: every records/** entry that differs from base + chain,
                                       each row's basis the delta that last touched its record (the swarm's verb)
+     cut-each <tree> <store>          one delta per library, in library order, in this one process (a small landing)
+     cut-plan <tree> <store>          a cut's phase 1: <tree>/build/release-cut-plan/ (groups, rows, entry shas);
+                                      prints RELEASE cut-plan <groups> …
+     cut-group <tree> <store> <i>     phase 2: group i alone over the chain as it stands (bin/vs release cut --each runs
+                                      cut-plan, then one cut-group process per group: one delta's image each)
      refreeze <tree> <store>          base + chain folded, re-proven, put; RELEASE.edn moves to a.b.(c+1) with an empty
                                       chain and its :refrozen row (the three phases below, in one process)
      refreeze-put <tree> <store>      phase 1: the refrozen jar put; prints RELEASE refreeze-put <sha> <bytes> <checked>
@@ -138,20 +154,40 @@
                      (rel/render m))))
 
 (defn- read-bundle
-  "{lib caps-map} from <tree>/release/caps/*.caps.edn (each file one library's map)"
+  "{lib caps-map} from <tree>/release/caps/<group>/<lib>.caps.edn (PLAN §11.3's layout, G4 2026-12-13): each file one
+   library's map, its :library exactly <group>/<lib>. A caps file anywhere else — the flat release/caps/<ns>.caps.edn
+   of the census bootstrap, or a deeper one — is refused, not skipped"
   [tree]
   (let [dir (str tree "/release/caps")]
-    (into {} (keep (fn [nm] (when (str/ends-with? nm ".caps.edn")
-                              (let [m (read-string (must-read (str dir "/" nm)))] [(:library m) m])))
-                   (or (list-dir dir) [])))))
+    (into {} (mapcat (fn [g]
+                       (let [gd (str dir "/" g) t (stat-type gd)]
+                         (cond
+                           (= t 3)
+                           (keep (fn [nm]
+                                   (let [p (str gd "/" nm)]
+                                     (cond
+                                       (= 3 (stat-type p))
+                                       (throw (ex-info (str "REFUSED: release/caps/" g "/" nm " is a directory (the layout is release/caps/<group>/<lib>.caps.edn)") {}))
+                                       (str/ends-with? nm ".caps.edn")
+                                       (let [m (read-string (must-read p))
+                                             want (str g "/" (subs nm 0 (- (count nm) 9)))]
+                                         (when-not (= (:library m) want)
+                                           (throw (ex-info (str "REFUSED: release/caps/" g "/" nm " names library " (pr-str (:library m)) ", not " want) {})))
+                                         [want m])
+                                       :else nil)))
+                                 (sort (or (list-dir gd) [])))
+                           (str/ends-with? g ".caps.edn")
+                           (throw (ex-info (str "REFUSED: release/caps/" g " is a flat caps file (the layout is release/caps/<group>/<lib>.caps.edn)") {}))
+                           :else [])))
+                     (sort (or (list-dir dir) []))))))
 
 (defn- with-caps [m bundle] (assoc m :caps {:bundle (rel/bundle-sha bundle) :libs (rel/lib-shas bundle)}))
 
 ;; ── verbs ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-(defn- census! [tree out]
+(defn- census! [tree out & [ents0]]
   (let [t0 (now)
-        ents (tree-entries tree "records")
+        ents (or ents0 (tree-entries tree "records"))
         t1 (now)
         recs (rel/image-records ents)
         refused (atom [])
@@ -167,7 +203,17 @@
                                 (fn [x] (let [x (or x {:caps #{} :dynamic false :records 0})]
                                           (-> x (update :caps into (:caps r)) (update :records inc)
                                               (assoc :dynamic (or (:dynamic x) (true? (:dynamic? r)))))))))
-                      {} rs)]
+                      {} rs)
+        ;; the review evidence (G4/G5): per namespace, each cap's first path (records in name order) and every record
+        ;; that names a dynamic Var reach with the name it names
+        evidence (reduce (fn [m n]
+                           (let [r (get rs n) ns (rel/record-ns n)
+                                 m (reduce (fn [m c] (if (get-in m [ns :via c]) m (assoc-in m [ns :via c] (get-in r [:path c]))))
+                                           m (sort (:caps r)))]
+                             (if (:dynamic? r) (update-in m [ns :dynamic-via] (fnil conj []) [n (vec (sort (:dynamic-names r)))]) m)))
+                         {} (sort (keys rs)))
+        by-ns (if (= out ":bootstrap") by-ns
+                  (into {} (map (fn [[ns x]] [ns (merge x (get evidence ns))]) by-ns)))]
     (if (= out ":bootstrap")
       (let [dir (str tree "/release/caps")]
         (when (seq @refused)
@@ -187,7 +233,17 @@
                   " · read " (- t1 t0) " ms · direct " (- t2 t1) " ms · reach " (- t3 t2) " ms"))
     0))
 
-(defn- check! [tree]
+(def ^:private proof-sources
+  "the record proof's DEFINITION: the sources whose code decides a verdict (the cache key's first part)"
+  ["toolchain/release.vs" "src/vs/toolchain/release.vs" "src/vs/toolchain/build_proof.vs" "src/vs/toolchain/wasm.vs"
+   "src/vs/cap.vs"])
+
+(defn- proof-definition
+  "sha256 over the proof's sources in <tree> (path, NUL, bytes, each), so an edit to the proof re-runs it"
+  [tree]
+  (sha/hex (apply str (map (fn [p] (str p "\u0000" (or (read-bytes (str tree "/" p)) "") "\u0000")) proof-sources))))
+
+(defn- check! [tree caps?]
   (let [m (read-manifest tree) bundle (rel/check-bundle! (read-bundle tree))]
     (when (nil? m) (throw (ex-info (str "REFUSED: no " (manifest-path tree)) {})))
     (rel/check-manifest m)
@@ -195,6 +251,37 @@
       (throw (ex-info "REFUSED: release/caps/ does not match RELEASE.edn :caps (a caps change needs a cut with a :cap-changes row)" {})))
     (println (str "RELEASE-CHECK: OK " (:version m) " · base " (rel/sha16 (get-in m [:base :sha256])) " · chain "
                   (count (:chain m)) " · caps libraries " (count bundle)))
+    (if-not caps?
+      0
+      (let [t0 (now)
+            ents (tree-entries tree "records")
+            dir (str tree "/build/release-caps")
+            f (when (seq ents)
+                (rel/records-findings-cached
+                 (fn [k] (when-let [t (read-bytes (str dir "/" k ".edn"))] (read-string t)))
+                 (fn [k v] (mkdirs! (atom #{}) dir) (write-bytes! (str dir "/" k ".edn") (str (pr-str v) "
+")))
+                 (proof-definition tree) bundle ents))
+            how (str (if (:hit f) "cached" "proven") " · " (- (now) t0) " ms")]
+        (cond
+          (nil? f) (do (println "RELEASE-CHECK-CAPS: SKIPPED no records/ in this tree (a sparse checkout proves nothing here)") 0)
+          (seq (:red f)) (do (doseq [l (:red f)] (println l))
+                             (println (str "RELEASE-CHECK-CAPS: FAILED " (count (:red f)) " finding(s) over " (:checked f) " records · " how))
+                             1)
+          :else (do (println (str "RELEASE-CHECK-CAPS: OK " (:checked f) " records within their libraries' caps (" (count bundle)
+                                  " libraries) · " how " · key " (subs (:key f) 0 16)))
+                    0))))))
+
+(defn- caps-change!
+  "release/caps moved with no records to cut (a caps file added or edited, its :by and :why naming the review): RELEASE.edn
+   :caps re-stamped and one :cap-changes row per moved library, :at the pinned version (rel/restamp-caps; a cut does the
+   same on its first delta). Refused when nothing moved; `check --caps` then proves the tree's records against it"
+  [tree]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        bundle (rel/check-bundle! (read-bundle tree))
+        {m2 :manifest rows :rows} (rel/caps-change m bundle)]
+    (write-manifest! tree (rel/check-manifest m2))
+    (println (str "RELEASE caps-change " (:version m2) ": " (count rows) " :cap-changes row(s) · " (str/join ", " (map :library rows))))
     0))
 
 (defn- base! [tree version store]
@@ -268,11 +355,13 @@
                 (throw (ex-info (str "REFUSED: " k " in this tree is the version before delta " (rel/sha16 (:sha d))
                                      " — the tree is behind the release; merge and rebuild, then cut") {})))))
         ;; … and a deletion of an entry a delta wrote is refused when the tree shows none of that delta's writes (it never
-        ;; had the entry: it is behind, not deleting)
+        ;; had the entry: it is behind, not deleting) — unless the entry is a built/ stamp the tree renamed forward
+        ;; (rel/stamp-renamed?: a one-stamp delta has nothing else for a re-stamped tree to show)
         saw? (fn [d] (some (fn [[e bs]] (and (not (str/starts-with? e "META-INF/")) (= (get mine e) bs))) (:ents d)))
+        seen? (fn [e] (or (contains? base-ents e) (some (fn [d] (contains? (:ents d) e)) prior)))
         _ (doseq [k gone]
             (let [w (last (filter (fn [d] (contains? (:ents d) k)) prior))]
-              (when (and w (not (saw? w)))
+              (when (and w (not (saw? w)) (not (rel/stamp-renamed? k (keys mine) seen?)))
                 (throw (ex-info (str "REFUSED: " k " was written by delta " (rel/sha16 (:sha w)) " and this tree has none of"
                                      " that delta's records — the tree is behind the release; merge and rebuild, then cut") {})))))
         name-of (fn [d] (or (rel/record-name (or (get mine (str d "/record")) (get cur (str d "/record")) ""))
@@ -299,47 +388,126 @@
         n (inc (count (:chain m)))
         m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library library :bytes (vs.core/byte-count bs)
                                       :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
-               (assoc :version (str (get-in m [:base :version]) "." n)))]
+               (assoc :version (str (get-in m [:base :version]) "." n)))
+        m2 (rel/restamp-caps m2 bundle (:version m2))]
     (write-manifest! tree (rel/check-manifest m2))
     (println (str "RELEASE delta " (:version m2) ": " (rel/sha16 h) " · " (vs.core/byte-count bs) " bytes · records " (count (:touches (:im d)))
                   " · caps checked " (get-in d [:im :cap-verdict :checked])))
     0))
 
-(defn- cut-each!
-  "a landing's records over the pinned release, one delta per library: the tree's delta (delta-from-tree) partitioned by
-   the library owning each record's namespace, cut in library order, each over the one before it — so every delta
-   redefines only its own library's Vars, as cut-delta requires (`cut <library>` takes the whole tree's delta for one
-   library and refuses a landing that touches several). A record no library owns is refused, naming it."
+(defn- cut-inputs
+  "what a cut reads: the manifest, the caps bundle, the base's entries and the chain's deltas"
   [tree store]
   (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn (cut a base first)" {}))))
-        bundle (rel/check-bundle! (read-bundle tree))
-        base (get-in m [:base :sha256])
-        base-ents (rel/entries (store-fetch store base))
-        prior (chain-of store m)
-        ft (delta-from-tree tree base base-ents prior)
+        base (get-in m [:base :sha256])]
+    {:m m :bundle (rel/check-bundle! (read-bundle tree)) :base base :base-ents (rel/entries (store-fetch store base))
+     :prior (chain-of store m)}))
+
+(defn- cut-groups
+  "the tree's delta (delta-from-tree) partitioned by the library owning each record's namespace, in library order:
+   {:ents <the changed entries' bytes> :groups [[library rows] …]}. A record no library owns is refused, naming it."
+  [tree {:keys [bundle base base-ents prior]}]
+  (let [ft (delta-from-tree tree base base-ents prior)
         lib-of (fn [nm] (or (rel/library-of bundle (rel/record-ns nm))
                             (throw (ex-info (str "REFUSED: record " nm " (namespace " (rel/record-ns nm) ") has no library in release/caps") {}))))
         groups (group-by (fn [[_ _ nm _]] (lib-of nm)) (:rows ft))]
-    (rel/cut-chain
-     {:base base :base-ents base-ents :prior prior :bundle bundle
-      :groups (map (fn [lib]
-                     (let [rows (vec (get groups lib))]
-                       [lib (into {} (keep (fn [[e _ _ _]] (when-let [b (get (:ents ft) e)] [e b])) rows)) rows])) ; a "del" row carries no bytes
-                   (sort (keys groups)))
-      :emit! (fn [lib bs]
-               (let [m (rel/check-manifest (read-manifest tree))
-                     parent (if (seq (:chain m)) (:sha256 (last (:chain m))) base)
-                     d (rel/load-delta bs)
-                     h (store-put! store bs)
-                     n (inc (count (:chain m)))
-                     m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library lib :bytes (vs.core/byte-count bs)
-                                                   :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
-                            (assoc :version (str (get-in m [:base :version]) "." n)))]
-                 (write-manifest! tree (rel/check-manifest m2))
-                 (println (str "RELEASE delta " (:version m2) " (" lib "): " (rel/sha16 h) " · " (vs.core/byte-count bs) " bytes · records "
-                               (count (:touches (:im d))) " · caps checked " (get-in d [:im :cap-verdict :checked])))
-                 (flush)
-                 h))})
+    {:ents (:ents ft) :groups (mapv (fn [lib] [lib (vec (get groups lib))]) (sort (keys groups)))}))
+
+(defn- cut-emit
+  "a cut's emit!: the delta jar put, its chain row appended to RELEASE.edn (the caps re-stamp rides the first delta of a
+   cut: :caps re-stamped, a :cap-changes row per moved library), one line printed; returns its sha256"
+  [tree store base bundle]
+  (fn [lib bs]
+    (let [m (rel/check-manifest (read-manifest tree))
+          parent (if (seq (:chain m)) (:sha256 (last (:chain m))) base)
+          d (rel/load-delta bs)
+          h (store-put! store bs)
+          n (inc (count (:chain m)))
+          m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library lib :bytes (vs.core/byte-count bs)
+                                        :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
+                 (assoc :version (str (get-in m [:base :version]) "." n)))
+          m2 (rel/restamp-caps m2 bundle (:version m2))]
+      (write-manifest! tree (rel/check-manifest m2))
+      (println (str "RELEASE delta " (:version m2) " (" lib "): " (rel/sha16 h) " · " (vs.core/byte-count bs) " bytes · records "
+                    (count (:touches (:im d))) " · caps checked " (get-in d [:im :cap-verdict :checked])))
+      (flush)
+      h)))
+
+(defn- group-ents [ents rows] (into {} (keep (fn [[e _ _ _]] (when-let [b (get ents e)] [e b])) rows))) ; a "del" row carries no bytes
+
+(defn- cut-each!
+  "a landing's records over the pinned release, one delta per library, IN ONE PROCESS: the tree's delta partitioned by
+   library (cut-groups), cut in library order, each over the one before it — so every delta redefines only its own
+   library's Vars, as cut-delta requires (`cut <library>` takes the whole tree's delta for one library and refuses a
+   landing that touches several). For a small landing; bin/vs release cut --each runs cut-plan + cut-group instead
+   (one process per delta: this verb's one slab ran out after one delta over main's 19,441 records, 2026-12-13)."
+  [tree store]
+  (let [in (cut-inputs tree store)
+        {:keys [ents groups]} (cut-groups tree in)]
+    (rel/cut-chain (assoc (select-keys in [:base :base-ents :prior :bundle])
+                          :groups (map (fn [[lib rows]] [lib (group-ents ents rows) rows]) groups)
+                          :emit! (cut-emit tree store (:base in) (:bundle in))))
+    0))
+
+;; THE CUT IN ONE PROCESS PER DELTA (2026-12-13): cut-each over main 3298335813's records — 156 libraries, 27,092
+;; entries changed and 18,812 gone over 0.9.5.65 — put its first delta and died, rc 134 "no memory left in the slab"
+;; (RSS 2,106,804 kB, 8.5 min, twice): one process held the tree's delta, the base image, the chain and every delta's
+;; verdict garbage at once, and a compiled program frees only what an atom's write replaces. So the cut is phases, each
+;; its own process (its own slab), as the refreeze is: cut-plan reads the tree once and writes the plan — the groups'
+;; rows and each changed entry's sha256, over the chain head it was taken at — and cut-group <i> cuts group i alone over
+;; the chain as RELEASE.edn now has it, reading only its own entries' bytes from the tree. A group's peak is the base
+;; image, the chain and its own library's delta, the same for any number of groups. The deltas are cut-each's, byte for
+;; byte (release_test cut-one-process-per-delta).
+
+(defn- plan-dir [tree] (str tree "/build/release-cut-plan"))
+
+(defn- cut-plan!
+  "phase 1 of a cut: the plan written to <tree>/build/release-cut-plan/ — plan.edn (the chain head it is over, the
+   groups' libraries) and group-<i>.edn per group (its rows, its entries' sha256s), so a group's process reads its own
+   file only; prints RELEASE cut-plan <groups> …"
+  [tree store]
+  (let [in (cut-inputs tree store)
+        {:keys [m base]} in
+        {:keys [ents groups]} (cut-groups tree in)
+        head (if (seq (:chain m)) (:sha256 (last (:chain m))) base)
+        dir (plan-dir tree)]
+    (mkdirs! (atom #{}) dir)
+    (doseq [[i [lib rows]] (map-indexed vector groups)]
+      (write-bytes! (str dir "/group-" i ".edn")
+                    (pr-str {:library lib :rows rows
+                             :shas (into {} (keep (fn [[e _ _ _]] (when-let [bs (get ents e)] [e (sha/hex bs)])) rows))})))
+    (write-bytes! (str dir "/plan.edn") (pr-str {:vs/cut-plan 1 :over head :chain (count (:chain m)) :libraries (mapv first groups)}))
+    (println (str "RELEASE cut-plan " (count groups) " · over " (rel/sha16 head) " (chain " (count (:chain m)) ") · rows "
+                  (reduce + 0 (map (fn [[_ rows]] (count rows)) groups))))
+    0))
+
+(defn- cut-group!
+  "phase 2 of a cut, group <i> of the plan: refused unless RELEASE.edn's chain is the plan's head plus groups 0…i-1 (a
+   cut moved under it, or a group skipped) and unless each entry's bytes in the tree are the plan's"
+  [tree store i-text]
+  (let [plan (read-string (or (read-bytes (str (plan-dir tree) "/plan.edn")) (throw (ex-info "REFUSED: no cut plan (run cut-plan first)" {}))))
+        i (if (re-matches #"[0-9]+" i-text) (parse-long i-text) (throw (ex-info (str "REFUSED: group " i-text " is not a number") {})))
+        _ (when-not (< i (count (:libraries plan))) (throw (ex-info (str "REFUSED: the plan has " (count (:libraries plan)) " groups, not " (inc i)) {})))
+        g (read-string (must-read (str (plan-dir tree) "/group-" i ".edn")))
+        _ (when-not (= (:library g) (nth (:libraries plan) i)) (throw (ex-info (str "REFUSED: group-" i ".edn is not the plan's group " i) {})))
+        in (cut-inputs tree store)
+        {:keys [m base]} in
+        ch (:chain m)
+        at (if (pos? (:chain plan)) (:sha256 (nth ch (dec (:chain plan)) nil)) base)
+        _ (when-not (and (= (count ch) (+ (:chain plan) i)) (= at (:over plan)))
+            (throw (ex-info (str "REFUSED: RELEASE.edn's chain has " (count ch) " deltas; group " i " of the plan over "
+                                 (rel/sha16 (:over plan)) " expects " (+ (:chain plan) i) " (cut-plan again)") {})))
+        lib (:library g)
+        rows (:rows g)
+        ents (into {} (keep (fn [[e kind _ _]]
+                              (when (= kind "fn")
+                                (let [bs (must-read (str tree "/" e))]
+                                  (when-not (= (sha/hex bs) (get (:shas g) e))
+                                    (throw (ex-info (str "REFUSED: " e " changed since cut-plan (cut-plan again)") {})))
+                                  [e bs])))
+                            rows))]
+    (rel/cut-chain (assoc (select-keys in [:base :base-ents :prior :bundle])
+                          :groups [[lib ents rows]] :emit! (cut-emit tree store base (:bundle in))))
     0))
 
 ;; THE REFREEZE IN THREE PHASES, each holding one image (MEASURED 2026-12-06, the 0.9.4 + 0.9.4.1 refreeze of 19,096
@@ -596,17 +764,55 @@
     (println (str "RELEASE pair " (subs pair 0 16) " · through delta " n " (" (:version m) ")"))
     0))
 
+(defn- caps-change-proved!
+  "caps-change, with the post-chain image (base + every delta, from the store) re-proven WHOLE against the new bundle
+   first: a reviewed regroup or narrowing is recorded only when the release it pins still proves (G4, 2026-12-13). The
+   rows are rel/caps-change's (each moved library's caps file names :by and :why; a library folded into the
+   <group>/<lib> layout gets a :to nil row naming its new owner). The base and chain are untouched; the version does not move."
+  [tree store]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        bundle (rel/check-bundle! (read-bundle tree))
+        {m2 :manifest rows :rows} (rel/caps-change m bundle)
+        base (get-in m [:base :sha256])
+        t0 (now)
+        ds (chain-of store m)
+        _ (rel/check-chain base ds)
+        recs (rel/image-records (rel/fold (rel/entries (store-fetch store base)) ds))
+        v (rel/verdict bundle recs (keys recs))]
+    (when (seq (rel/cap-change-refusals m m2))
+      (throw (ex-info (str "REFUSED: rows missing for " (str/join ", " (rel/cap-change-refusals m m2))) {})))
+    (write-manifest! tree (rel/check-manifest m2))
+    (println (str "RELEASE caps-change " (:version m2) ": bundle " (rel/sha16 (get-in m2 [:caps :bundle])) " · libraries " (count bundle)
+                  " · rows " (count rows) " · image re-proven " (:checked v) " records · " (- (now) t0) " ms"))
+    0))
+
+(defn- census-image!
+  "the census of the release the tree pins — base + chain folded from the store, the image that ships — not of the
+   tree's records/ (a tree may lead or trail its release); the caps review reads this one"
+  [tree store out]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        base (get-in m [:base :sha256])
+        ds (chain-of store m)]
+    (rel/check-chain base ds)
+    (census! tree out (rel/fold (rel/entries (store-fetch store base)) ds))))
+
 (defn- run [a]
   (let [v (first a) r (vec (rest a))]
     (cond
       (and (= v "census") (= 2 (count r))) (apply census! r)
+      (and (= v "census-image") (= 3 (count r))) (apply census-image! r)
       (and (= v "bootstrap-caps") (= 1 (count r))) (census! (r 0) ":bootstrap")
-      (and (= v "check") (= 1 (count r))) (check! (r 0))
+      (and (= v "check") (= 1 (count r))) (check! (r 0) false)
+      (and (= v "check") (= 2 (count r)) (= (r 1) "--caps")) (check! (r 0) true)
+      (and (= v "caps-change") (= 1 (count r))) (caps-change! (r 0))
+      (and (= v "caps-change") (= 2 (count r))) (apply caps-change-proved! r)
       (and (= v "put") (= 2 (count r))) (do (println (store-put! (r 0) (must-read (r 1)))) 0)
       (and (= v "base") (= 3 (count r))) (apply base! r)
       (and (= v "delta") (>= (count r) 6) (even? (count r))) (delta! (r 0) (r 1) (r 2) (r 3) (drop 4 r))
       (and (= v "cut") (= 3 (count r))) (delta! (r 0) (r 1) (r 2) nil [])
       (and (= v "cut-each") (= 2 (count r))) (apply cut-each! r)
+      (and (= v "cut-plan") (= 2 (count r))) (apply cut-plan! r)
+      (and (= v "cut-group") (= 3 (count r))) (apply cut-group! r)
       (and (= v "refreeze") (= 2 (count r))) (apply refreeze! r)
       (and (= v "refreeze-put") (= 2 (count r))) (do (apply refreeze-put! r) 0)
       (and (= v "refreeze-again") (= 3 (count r))) (apply refreeze-again! r)
@@ -616,7 +822,7 @@
       (and (= v "delta-modules") (= 4 (count r))) (apply delta-modules! r)
       (and (= v "status") (= 2 (count r))) (apply status! r)
       (and (= v "pair") (= 2 (count r))) (apply pair! r)
-      :else (do (println "usage: release census|check|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))
+      :else (do (println "usage: release census|check [--caps]|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))
 
 (System/exit (try (run (vec *command-line-args*))
                   (catch Exception e (println (str "RELEASE FAIL: " (ex-message e))) 1)))

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.jit.runtime-abi/wext-frame-open-ex
 source src/vs/jit/runtime_abi.vs
-span sha256:41b94683a358ec23f6fc9b748ab13ba63d0236ff1d28651e5e75d75cebbba183 165
-module fn fn.wasm sha256:de7111b76b9bcd8c44ab6104c8b8797a067f43a3e2a2aae1098d02999ecaefb9 395 kind=1
-leaf fn 0 "vs.jit.runtime-abi/wext-frame-open-x"
+span sha256:1d72eb60fe84ce6dac31072844b3d3528316f783e314624073a9a5592a16d4d5 175
+module fn fn.wasm sha256:cccc16397dd40f2292474755f2d2dca0fb890c37457e4635aa06df42b54c29e6 431 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.jit.runtime-abi/wext-frame-open-x"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

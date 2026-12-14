@@ -1,0 +1,10 @@
+-
+<
+>
+java.lang.Double/toString
+java.lang.Float/MAX_VALUE
+java.lang.Number/number-arg!
+str
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/or-core

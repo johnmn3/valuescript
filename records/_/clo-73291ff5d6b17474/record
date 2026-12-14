@@ -1,0 +1,11 @@
+vs-record 1
+name clo-73291ff5d6b17474
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-73291ff5d6b17474 clo-73291ff5d6b17474.wasm sha256:1885d47f239adf708bdf15691346266e5cbcb4310b6d811c3ec83e2e7ca59ed5 629 kind=1 cid=clo-73291ff5d6b17474 capc=2 argc=1 arity=67
+leaf clo-73291ff5d6b17474 0 "-assoc-n!"
+leaf clo-73291ff5d6b17474 1 "vs.core/rt-get-door"
+leaf clo-73291ff5d6b17474 2 "vs.core/prog--get--2"
+leaf clo-73291ff5d6b17474 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

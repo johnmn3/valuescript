@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/sync-record!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:8535f8a35134459f058e94468d08ced2ee0da0c64ae9fcf844a81c696d447de0 391
-module meta meta.wasm sha256:a26399b71c94e8c6866a58ab6a714c01c66b90c0faec994f49236e30a90df32d 903 kind=0
+module meta meta.wasm sha256:9e49dd531a35747eb91bab7e37f6238ee0e623f1ca2d669b34742558685cb629 913 kind=0
 module fn fn.wasm sha256:aff942551e695cbfcfe232183b36c0848d77f3af527257e3126c7244ad054593 5128 kind=1 arity=66
 leaf meta 0 "eve.slab-io/sync-record!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "the record h from ctx's regions, data offsets and block sizes"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
 leaf meta 12 "\x01h"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "regions"
 leaf fn 2 "vs.core/prog-h-var-field-miss!"
@@ -43,4 +44,4 @@ leaf fn 17 "vs.core/num-add"
 leaf fn 18 "mmap/i32!"
 leaf fn 19 "vs.core/num-inc"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-8c386ba42e4f4d1a
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:676c5fa0674aea32606cd69d3e533ca8403d6fdc0af6412c0aaf5ba6a1f04d85 309
+module clo-8c386ba42e4f4d1a clo-8c386ba42e4f4d1a.wasm sha256:ce989454c61d5b389a16c54814abf8ca9d5542cdd52c9d0fd4ac38247789b1ba 756 kind=1 cid=clo-8c386ba42e4f4d1a capc=1 argc=1 arity=66
+leaf clo-8c386ba42e4f4d1a 0 "seq"
+leaf clo-8c386ba42e4f4d1a 1 "vs.core/rt-nth-door"
+leaf clo-8c386ba42e4f4d1a 2 "vs.core/prog--nth--2"
+leaf clo-8c386ba42e4f4d1a 3 "vs.core/rt-reset-door"
+leaf clo-8c386ba42e4f4d1a 4 "vs.core/prog--reset!--2"
+leaf clo-8c386ba42e4f4d1a 5 "subvec"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

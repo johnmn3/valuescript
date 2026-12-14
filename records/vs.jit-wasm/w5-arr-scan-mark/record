@@ -2,25 +2,27 @@ vs-record 1
 name vs.jit-wasm/w5-arr-scan-mark
 source src/vs/jit_wasm.vs
 span sha256:c0ca4ec885f2adbdab0283009524ce58bf0bf5e90c3cc65b4e8d6bbc950f07d6 638
-module fn fn.wasm sha256:71883348319a0a713598345318387102747b4f70435c1b1b052a71c2e0c3e108 2715 kind=1
+module fn fn.wasm sha256:14548c50b6c0302cef8c9c7f2afa4501b4851d8bdc13a4b7da30ba046470e992 2940 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
 leaf fn 4 "vs.jit-wasm/uni-callee-name"
 leaf fn 5 "vs.jit-wasm/w5-rung-opname"
-leaf fn 6 "vs.jit-wasm/w5-arr-num-op?"
-leaf fn 7 "vs.jit-wasm/w5-arr-get-param"
-leaf fn 8 "slot"
-leaf fn 9 "vs.jit-wasm/w5-aset-name?"
-leaf fn 10 "greater-or-equal"
-leaf fn 11 "less-than"
-leaf fn 12 "vs.jit-wasm/w5-arr-num-node?"
+leaf fn 6 "vs.jit-wasm/w5-rung-num-op?"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "less-or-equal"
+leaf fn 9 "vs.jit-wasm/w5-arr-get-param"
+leaf fn 10 "slot"
+leaf fn 11 "vs.jit-wasm/w5-aset-name?"
+leaf fn 12 "less-than"
+leaf fn 13 "vs.jit-wasm/w5-arr-num-node?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-arr-num-op?
 inline vs.jit-wasm/w5-guard-bit
 inline vs.jit-wasm/w5-guard-param-local?
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

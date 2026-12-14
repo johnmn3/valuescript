@@ -1,0 +1,9 @@
+=
+keyword?
+nil?
+number?
+string?
+symbol?
+vs.core/rt-litkind
+vs.macros/cond-core
+vs.macros/defn-core

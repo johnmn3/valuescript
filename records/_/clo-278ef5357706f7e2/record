@@ -1,0 +1,39 @@
+vs-record 1
+name clo-278ef5357706f7e2
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
+module clo-278ef5357706f7e2 clo-278ef5357706f7e2.wasm sha256:2689c36755b590b55c15447d70218a90f0fa681da57b7e899d2ad460b5c9920f 2680 kind=1 cid=clo-278ef5357706f7e2 capc=0 argc=1 arity=65
+leaf clo-278ef5357706f7e2 0 "\x02:name"
+leaf clo-278ef5357706f7e2 1 "vs.core/rt-get-door"
+leaf clo-278ef5357706f7e2 2 "vs.core/prog--get--2"
+leaf clo-278ef5357706f7e2 3 "symbol"
+leaf clo-278ef5357706f7e2 4 "\x02:type-class"
+leaf clo-278ef5357706f7e2 5 "\x02:primitive"
+leaf clo-278ef5357706f7e2 6 "vs.core/num-equals"
+leaf clo-278ef5357706f7e2 7 "\x02:mutability"
+leaf clo-278ef5357706f7e2 8 "\x02:volatile-mutable"
+leaf clo-278ef5357706f7e2 9 "identical?"
+leaf clo-278ef5357706f7e2 10 "\x02:mutable"
+leaf clo-278ef5357706f7e2 11 "assoc"
+leaf clo-278ef5357706f7e2 12 "\x01slab-off__"
+leaf clo-278ef5357706f7e2 13 "\x02:offset"
+leaf clo-278ef5357706f7e2 14 "eve.deftype-proto/jvm-write-fn-for-type"
+leaf clo-278ef5357706f7e2 15 "\x02:eve-type"
+leaf clo-278ef5357706f7e2 16 "\x01let"
+leaf clo-278ef5357706f7e2 17 "\x01v__eve"
+leaf clo-278ef5357706f7e2 18 "vs.core/rt-vec-lit"
+leaf clo-278ef5357706f7e2 19 "\x01if"
+leaf clo-278ef5357706f7e2 20 "\x01nil?"
+leaf clo-278ef5357706f7e2 21 "list"
+leaf clo-278ef5357706f7e2 22 "\x01eve.deftype-proto.data\x00-root-header-off"
+leaf clo-278ef5357706f7e2 23 "\x02:serialized"
+leaf clo-278ef5357706f7e2 24 "\x01eve.deftype.slab-runtime\x00slab-write-serialized!"
+leaf clo-278ef5357706f7e2 25 "\x01sio__"
+leaf clo-278ef5357706f7e2 26 "java.lang.IllegalArgumentException"
+leaf clo-278ef5357706f7e2 27 "No matching clause: "
+leaf clo-278ef5357706f7e2 28 "vs.core/rt-str2-door"
+leaf clo-278ef5357706f7e2 29 "vs.core/prog--str--2"
+leaf clo-278ef5357706f7e2 30 "vs.core/prog-h-throwable"
+leaf clo-278ef5357706f7e2 31 "throw-error"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

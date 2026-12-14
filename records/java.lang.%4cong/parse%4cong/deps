@@ -1,0 +1,6 @@
+java.lang.Long/neg-hi
+java.lang.Long/neg-lo
+java.lang.Long/pos-hi
+java.lang.Long/pos-lo
+java.lang.Number/parse-integral!
+vs.macros/defn-core

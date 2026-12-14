@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/xxh3-128-words
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:eb232dc5ffb96c7e1c59d3e83eef56ad2758168642ab7646942945e605e06032 339
-module meta meta.wasm sha256:ff8c51b7237e773f3adc41f39860aedcb4da6ddbbcb3e1f617027986118b346e 822 kind=0
-module fn fn.wasm sha256:2d3ecfdb96a217ce9b35eb6ecc406cb3aa1b2c1f1631bcdc28759d6852b62541 1068 kind=1 arity=65
+module meta meta.wasm sha256:544f95fba093b499b0085370bd5f82f0daa425cfcefdf91c8e7051f382eac3ad 836 kind=0
+module fn fn.wasm sha256:67afc848c0c66a6fe64d3b81d275515945221fa2a15fe6aefda73ea67752fc0f 1116 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/xxh3-128-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,18 +16,20 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "[hi lo] (each [hi32 lo32]) of the bytes"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "eve.net.xxh3/len0"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "eve.net.xxh3/len1to3"
-leaf fn 4 "eve.net.xxh3/len4to8"
-leaf fn 5 "eve.net.xxh3/len9to16"
-leaf fn 6 "eve.net.xxh3/len17to128"
-leaf fn 7 "eve.net.xxh3/len129to240"
-leaf fn 8 "eve.net.xxh3/hash-long"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "eve.net.xxh3/len0"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "eve.net.xxh3/len1to3"
+leaf fn 5 "eve.net.xxh3/len4to8"
+leaf fn 6 "eve.net.xxh3/len9to16"
+leaf fn 7 "eve.net.xxh3/len17to128"
+leaf fn 8 "eve.net.xxh3/len129to240"
+leaf fn 9 "eve.net.xxh3/hash-long"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

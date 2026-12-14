@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.sio/plain-renames
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:cb0ab82f3da10299f28fa6d2ede6d2b75c4c0d3e7eb726dad376c903bd64a296 1044
-module meta meta.wasm sha256:acdd8cbd99266166aace9e9a2d15ea976ebf44fe9298364fd66db7b8ea25bd8b 1100 kind=0
-module fn fn.wasm sha256:6ce662f29a3e72f41e1cb809af305f2ff280a406503c48f571b9536d9e625ffc 950 kind=1 arity=67
+module meta meta.wasm sha256:db0c45795dd0eafd1f1dce21e462efa3ea18a4765213ac1e0e859eb8a3c3e0e4 1105 kind=0
+module fn fn.wasm sha256:d8bb3f3846630caf991a5217b59bba4a20c606b6d4a7271fad90ac7539fa94d3 972 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.sio/plain-renames"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,19 +18,21 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01fields"
 leaf meta 12 "\x01parsed"
 leaf meta 13 "\x01extra"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.vocab/jvm-field-renames"
 leaf fn 1 "lookup-value"
 leaf fn 2 "select-keys"
 leaf fn 3 "identity"
-leaf fn 4 "clo-a24b31ba75965e09"
+leaf fn 4 "clo-20a999462a29e3d7"
 leaf fn 5 "mapv"
 leaf fn 6 "eve.deftype-proto.vocab/rename-syms"
 leaf fn 7 "seq"
 leaf fn 8 "clo-cf371eb61b080a60"
 leaf fn 9 "map"
+leaf fn 10 "vs.core/rt-vec-lit"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

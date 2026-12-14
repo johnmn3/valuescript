@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ty-bare
+source src/vs/analyzer.vs
+span sha256:5cfd7b8dd350ce39319327b68c503a7379d9bbe0b17a7d909ad3e80c97b5d27e 132
+module fn fn.wasm sha256:8ed28beb3811b44775c934e18bb2dc60d575ef95f564fea68d80bf7c29bb3728 699 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "clojure.core/"
+leaf fn 2 "count"
+leaf fn 3 "subs"
+leaf fn 4 "values-equal"
+inline vs.analyzer/ty-starts?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.meter.schedule/variable-charge
+source src/vs/meter/schedule.vs
+span sha256:b686cbc327080a30370d38b8009f0b234da140f7d7e7037cff07ec8cffe562f7 313
+module fn fn.wasm sha256:d2165511b2ecdb3b7fb969961506fab68c1a96d1d75ef1bdf7f81c74f9c5240c 422 kind=1
+module fn.1 fn.1.wasm sha256:38d3ee4fb355fa3d8e8ed8d442e51ba4332f826315d18c3f20f43fb161508f37 634 kind=1
+leaf fn 0 "vs.meter.schedule/sigma-v1"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.meter.schedule/variable-charge"
+leaf fn.1 0 "\x02:s1"
+leaf fn.1 1 "get"
+leaf fn.1 2 "\x02:s0"
+leaf fn.1 3 "\x02:per-unit"
+inline vs.meter.schedule/cost
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

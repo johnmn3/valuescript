@@ -7,14 +7,12 @@ chunk-rest
 chunked-seq?
 clojure.core/first
 clojure.core/merge
-clojure.core/nth
 clojure.core/rest
 clojure.core/seq
 cons
 eve.net.bignum/norm
 lazy-seq*
 list
-nth
 range
 vec
 vs.core/char-count
@@ -23,9 +21,12 @@ vs.core/num-lt
 vs.core/num-mul
 vs.core/num-neg?
 vs.core/num-sub
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-for

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/arrpush2
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c4f9b6c60046e936a913b281a6caac181a239ab3350db4e2789a343afc590438 47
-module kbody k1.body sha256:ad948d2697372be30d0f01ac8ce88ab502c7a850d39b9bf8dc3a6efec58c2d44 9 mode=k1
+module kbody k1.body sha256:8687a2e9c3f0eb816179a02fdc22c1048f8db0a58b2b46b3847a7ec0c2bb6b50 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

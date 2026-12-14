@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/ty-unboxed-note!
+source src/vs/analyzer.vs
+span sha256:5241a0e7d4751d9eaa0a0aef506dedec052e9e3c409db198cd714f380188a0be 548
+module fn fn.wasm sha256:9c12d8afc5df492af22faedacd1d42bef9d042b851b887a21db02b064d42a2b9 2786 kind=1
+leaf fn 0 "vs.analyzer/ty-def-seen"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/ty-def-multi"
+leaf fn 7 "conj"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/f1-meta-rebind?"
+leaf fn 10 "vs.analyzer/ty-rebind-names"
+leaf fn 11 "vs.analyzer/ty-meta-unboxed?"
+leaf fn 12 "vs.analyzer/ty-unboxed-names"
+inline vs.analyzer/ty-name-add
+inline vs.analyzer/ty-name-drop
+inline vs.analyzer/ty-name-in?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

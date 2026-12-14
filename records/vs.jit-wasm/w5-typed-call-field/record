@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-call-field
+source src/vs/jit_wasm.vs
+span sha256:7746934c7dcd170c8f440123921b9fde7a332e7f2a80752d0d0fe9e9926ccf75 227
+module fn fn.wasm sha256:e38f053bca034539e2d8d0dfda0803d8703310611e710d6c5f86a99b549dfbf6 1073 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "count"
+leaf fn 3 "long"
+leaf fn 4 "values-equal"
+leaf fn 5 "double"
+leaf fn 6 "conj"
+inline vs.jit-wasm/w5-typed-letter
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

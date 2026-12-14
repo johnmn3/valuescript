@@ -74,13 +74,22 @@
 
 (defn- label-ns [label] (let [i (str/last-index-of label ":")] (subs label (inc i))))
 
-;; The VS leg's capability baseline: every `vs compile` module links the same runtime and so imports the same
-;; preview-1 functions; this is the set build-proof proves them to (test/fixtures/build/mini caps.proof.edn,
-;; mini.core / mini.app / mini.unused). It is the Layer-1 set until a VS analyzer tagger is on integration.
-(def ^:private vs-baseline
+;; The VS leg has two sets, and G4 (docs/release-model-PLAN.md §11.2, release/g4-caps 2026-12-13) keeps them apart.
+;; vs-runtime-link: every `vs compile` module links the same runtime and so imports the same preview-1 functions; this is
+;; the set build-proof proves a module to (test/fixtures/build/mini caps.proof.edn: mini.core / mini.app / mini.unused all
+;; prove these 12). It is the Layer-1 set until a VS analyzer tagger is on integration, so it is the DRIFT ceiling
+;; (proven ⊆ inferred) — what the runtime can reach, not what a library is granted.
+(def ^:private vs-runtime-link
   #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
     "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"
     "wasi:io/poll" "wasi:io/streams" "wasi:random/random"})
+
+;; vs-baseline: what a new library's :caps budget starts from. Environment, filesystem and random are NOT in it: a library
+;; that needs one declares it in its own bazel.vs.edn :caps (D2 then refuses a library whose proven set passes its budget),
+;; as the records-image libraries do in release/caps/<group>/<lib>.caps.edn.
+(def ^:private vs-baseline
+  #{"wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+    "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:io/poll" "wasi:io/streams"})
 
 ;; ── new ──────────────────────────────────────────────────────────────────────────────────────────
 
@@ -111,9 +120,9 @@
                  "            :caps {:vs " (edn-set-lines vs-baseline "                       ") "}}]}\n"))
     (write! "caps.inferred.edn"
             (str ";; caps.inferred.edn — Layer-1 inferred sets {label {sister #{…}}}. :vs is the VS runtime's import\n"
-                 ";; baseline (every `vs compile` module imports it), as test/fixtures/build/mini states it, until a VS\n"
+                 ";; runtime link set (every `vs compile` module imports it), as test/fixtures/build/mini states it, until a VS\n"
                  ";; analyzer tagger is on integration. build holds the proven set to it (drift: proven ⊆ inferred).\n"
-                 (model/render-edn {label {:vs vs-baseline}}) "\n"))
+                 (model/render-edn {label {:vs vs-runtime-link}}) "\n"))
     (write! "caps.modules.edn"
             (str ";; caps.modules.edn — the built leg modules {label {sister \"path\"}}: `vs compile` writes them,\n"
                  ";; vs-lib build proves them. out/ is not committed; the jar carries the module.\n"

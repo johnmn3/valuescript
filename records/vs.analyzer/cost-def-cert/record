@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/cost-def-cert
+source src/vs/analyzer.vs
+span sha256:2f4eb1683c161f2189397f3941dba074feaec00c4c51cbadc2e49a7186c3cd1e 611
+module fn fn.wasm sha256:1b4e556e854efd9c11bc43689d18e5ffa6bc55d80c2f355a01450a105daf0a91 1334 kind=1
+leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 1 "vs.analyzer/cost-form-claims?"
+leaf fn 2 "vs.analyzer-scope/nsc-meta"
+leaf fn 3 "vs.analyzer/cost-typed-core"
+leaf fn 4 "vs.analyzer/vs-form-to-string"
+leaf fn 5 "vs.cost.infer/analyzer-certificate"
+inline vs.analyzer/cost-wants-cert?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

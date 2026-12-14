@@ -1,0 +1,11 @@
+vs-record 1
+name clo-96a3e3ea1aa9e594
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-96a3e3ea1aa9e594 clo-96a3e3ea1aa9e594.wasm sha256:146e90f8eacf7bf7cb72d4b58d7b5e4065b34fb2beab21fc7e9088ce77f6155d 631 kind=1 cid=clo-96a3e3ea1aa9e594 capc=2 argc=1 arity=67
+leaf clo-96a3e3ea1aa9e594 0 "-claimable?"
+leaf clo-96a3e3ea1aa9e594 1 "vs.core/rt-get-door"
+leaf clo-96a3e3ea1aa9e594 2 "vs.core/prog--get--2"
+leaf clo-96a3e3ea1aa9e594 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,10 +2,10 @@ vs-record 1
 name eve.deftype-proto.coalesc/coalesce-adjacent!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:b46ba3348c14b5d93ae73970ddd4e064c910136d8e69f5c837a8f3c9af07c560 4842
-module meta meta.wasm sha256:a45689dfd5823bcc8c32e6e0e9837101b84ef5110188266337eb3e3759d69224 1083 kind=0
+module meta meta.wasm sha256:9d7d4be35e8a7ed7a12e305c8224264b2c5567bc54922c29361c02246257f2e9 1085 kind=0
 module value value.wasm sha256:0e3700fb4ced557c78416da620643103af015f5df5ac7ce49d7629aaa5e09170 539 kind=2
 module meta.1 meta.1.wasm sha256:3dfa3dda1b4cbd0921331335affe61ead3f75a1a9c38948e67b58f86d97d9009 740 kind=0
-module fn fn.wasm sha256:94cec8c693aa437525ceb1bac69ff5c8963c03732db53d013b0520db19780c66 164943 kind=1 arity=68
+module fn fn.wasm sha256:b1ff6d967e1502f37b6b2ad4151b9dd8ca69278cd023d7af29441dc9c2d6f4be 164919 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/coalesce-adjacent!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +21,12 @@ leaf meta 11 "\x01region"
 leaf meta 12 "\x01dt-off"
 leaf meta 13 "\x01max-desc"
 leaf meta 14 "\x01idx"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.deftype-proto.coalesc/coalesce-adjacent!"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -77,14 +78,15 @@ leaf fn 31 "mmap/i32!"
 leaf fn 32 "eve.mem/-store-i32!"
 leaf fn 33 "eve.deftype-proto.coalesc/STATUS_ZEROED_UNUSED"
 leaf fn 34 "eve.deftype-proto.coalesc/LOCK_UNLOCKED"
-leaf fn 35 "vs.core/rt-drop-own"
-leaf fn 36 "nth"
-leaf fn 37 "vs.core/num-not-equals"
-leaf fn 38 "vs.core/num-ge"
+leaf fn 35 "vs.core/rt-vec-lit"
+leaf fn 36 "vs.core/rt-drop-own"
+leaf fn 37 "nth"
+leaf fn 38 "vs.core/num-not-equals"
+leaf fn 39 "vs.core/num-ge"
 inline eve.deftype-proto.coalesc/desc-load
 inline eve.deftype-proto.coalesc/desc-rung-field
 inline eve.deftype-proto.coalesc/desc-store!
 inline eve.deftype-proto.coalesc/spin-lock!
 inline eve.deftype-proto.coalesc/unlock!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

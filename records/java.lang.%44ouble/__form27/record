@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/__form27
+source src/java/lang/Double.vs
+span sha256:e848698421d1e252f495f4ad1fb02166e8c460168577e9f8af46f101e445b697 361
+module meta meta.wasm sha256:6985517e66c56e778ee44fc0bf394e4571b6467bd9cfcd230596c5ed0fb80a79 491 kind=0
+leaf meta 0 "java.lang.Double/limbs-mul-small"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,37 @@
+vs-record 1
+name vs.analyzer/ty-join-t
+source src/vs/analyzer.vs
+span sha256:f53892df35a8398012f7ad4e825c35c26136346cfdac2697e9e206391bb862ab 2154
+module fn fn.wasm sha256:020ee69398a1ebb8fb34ae166f19537b13a5ca6baf86fac1a91bfaeb23b9a4f7 7024 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 ":none"
+leaf fn 2 "vector?"
+leaf fn 3 "nth"
+leaf fn 4 ":any"
+leaf fn 5 ":tuple"
+leaf fn 6 ":vec"
+leaf fn 7 "count"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "into"
+leaf fn 11 "vs.analyzer/ty-join-t"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "vs.analyzer/ty-union-of"
+leaf fn 15 ":list"
+leaf fn 16 ":seq"
+leaf fn 17 ":lazy"
+leaf fn 18 ":range"
+leaf fn 19 ":set"
+leaf fn 20 ":sorted-set"
+leaf fn 21 ":atom"
+leaf fn 22 ":volatile"
+leaf fn 23 ":array"
+leaf fn 24 ":map"
+leaf fn 25 ":sorted-map"
+leaf fn 26 ":named"
+leaf fn 27 ":keyword"
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-join-all
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

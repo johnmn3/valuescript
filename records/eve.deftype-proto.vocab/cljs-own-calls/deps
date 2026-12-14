@@ -1,5 +1,4 @@
 apply
-clojure.core/get
 clojure.core/merge
 clojure.core/nth
 clojure.core/seq-to-map-for-destructuring
@@ -8,7 +7,6 @@ conj
 eve.deftype-proto.vocab/cljs-protocol-fn
 first
 fnil
-get
 into
 keep
 list
@@ -28,9 +26,12 @@ vector?
 vs.core/char-count
 vs.core/char-starts-with?
 vs.core/num-equals
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-setof-own
 vs.core/rt-text-subs2
 vs.core/rt-var-of-fn

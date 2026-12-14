@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/units->str
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:903ebe330df2f0c3b02c107e7e9a4ce0d5e64e4acd2810c92a66a95b616e3864 436
-module meta meta.wasm sha256:8ff37b945e2209b9974f0c385b61083b006b5ce8de27cb46e7d4c36d6848dd86 875 kind=0
-module fn fn.wasm sha256:5800132b4f5718bce3ceca0c6c9841260fb662a734c8f1761ba41cff5e25c2d1 2115 kind=1 arity=65
+module meta meta.wasm sha256:45859642cf467c750033d66444bd7f6478646169a94d24fabcd76a1458102ef7 889 kind=0
+module fn fn.wasm sha256:e4f96ec3f5d3fb32a49343238895e083dac1dddc55ff9415eb9dac4ecb072d1d 2317 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/units->str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,26 +16,29 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "the string of UTF-16 units (eve.encoding/code-points->string: a host's characters differ in width)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01us"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-caf35881ca1965f1"
 leaf fn 1 "some"
 leaf fn 2 "vec"
-leaf fn 3 "vs.core/char-count"
-leaf fn 4 "transient"
-leaf fn 5 "persistent!"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "nth"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "vs.core/num-ge"
-leaf fn 10 "vs.core/num-le"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "conj!"
-leaf fn 15 "eve.encoding/code-points->string"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "transient"
+leaf fn 6 "persistent!"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "vs.core/num-le"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "conj!"
+leaf fn 17 "eve.encoding/code-points->string"
 inline eve.net.bytes/code-points
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

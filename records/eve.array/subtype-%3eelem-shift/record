@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/subtype->elem-shift
 source vendor/eve/src/eve/array.cljc
 span sha256:3a38731221d6dd72a1875c694beca6f2f916b2f2444cc1f1a29b7ac41b719749 240
-module meta meta.wasm sha256:9dab485f81c6ac1771e213542f239afbb45dcbd668a1b45a986296b50b6782c6 830 kind=0
-module fn fn.wasm sha256:0b72b67d57663e7735286755789007c6fcedd757e1931696fca9baa0925a13ef 1680 kind=1 arity=65
+module meta meta.wasm sha256:11635d7f3ac9d9165033c5d8c9719aacaee7280c500eee4c807863e8abfc300a 844 kind=0
+module fn fn.wasm sha256:f1f870c763dfdf744dfb4e05944b38a56cd1c8b94983ca938e65a1b0ae570c34 1752 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->elem-shift"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,16 +16,18 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Subtype code \xe2\x86\x92 log2(bytes-per-element)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01code"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-int"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "java.lang.IllegalArgumentException"
 leaf fn 3 "No matching clause: "
-leaf fn 4 "str"
-leaf fn 5 "vs.core/prog-h-throwable"
-leaf fn 6 "throw-error"
+leaf fn 4 "vs.core/rt-str2-door"
+leaf fn 5 "vs.core/prog--str--2"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

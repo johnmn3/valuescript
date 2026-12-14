@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form62
+source vendor/eve/src/eve/atom.cljc
+span sha256:b49a2a1a3d0058715d4572f1f672b0b6ed86431e367568b043426a0702ada242 871
+module meta meta.wasm sha256:2373ce9d86265caade958a1456d18eca95bf296ced4df664fafa938fcf666209 486 kind=0
+leaf meta 0 "eve.atom/jlog-anchor-fresh!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

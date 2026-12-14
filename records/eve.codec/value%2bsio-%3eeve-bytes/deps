@@ -29,7 +29,6 @@ eve.encoding/ratio?
 eve.fast-proto/fast-satisfies?
 eve.fast-proto/fast-satisfies?-impl
 ex-info
-get
 keyword?
 list
 list?
@@ -49,9 +48,12 @@ vs.core/num-equals
 vs.core/num-float?
 vs.core/num-int
 vs.core/num-integer?
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.interop/type-of
 vs.macros/and-core

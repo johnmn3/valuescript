@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/write!
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:c6f523b5021bc00220366051a3d2b9bb1e53c76027f9bfa430387970c18dd7e5 93
-module meta meta.wasm sha256:23b398144b5b4cc8f5df029fed5e8dc31369e047da9a9bdb11463dcb321780a7 829 kind=0
+module meta meta.wasm sha256:dcffc67685f0dcf09f4d116a88d636e4b6f24ab8e7cb69b667e377839dbd8395 838 kind=0
 module fn fn.wasm sha256:a00fd6604b9a6cc63af446bcf72ccb8ed61fb11fe441b8418466128697b37a32 501 kind=1 arity=66
 leaf meta 0 "eve.encoding/write!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,12 +17,13 @@ leaf meta 9 "Write s (str of it) to the printer's writer w."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01w"
 leaf meta 12 "\x01s"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "write"
 leaf fn 1 "str"
 leaf fn 2 "vs.interop/invoke"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

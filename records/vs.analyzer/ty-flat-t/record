@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/ty-flat-t
+source src/vs/analyzer.vs
+span sha256:abfbc3794d20bf22b9ca2885effd38d0ce57aa7a7495487f0009347190212230 2114
+module fn fn.wasm sha256:ff74329e13b981b98ed00a400b320084a1e9f20252692f837f5a947e674023d6 4664 kind=1
+leaf fn 0 ":long"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 ":double"
+leaf fn 4 ":boolean"
+leaf fn 5 ":char"
+leaf fn 6 ":keyword"
+leaf fn 7 ":string"
+leaf fn 8 "addr"
+leaf fn 9 "len"
+leaf fn 10 "vector?"
+leaf fn 11 "nth"
+leaf fn 12 ":or"
+leaf fn 13 "count"
+leaf fn 14 ":nil"
+leaf fn 15 "vs.analyzer/ty-flat-t"
+leaf fn 16 "tag"
+leaf fn 17 "conj"
+leaf fn 18 "vs.core/rt-supersede"
+leaf fn 19 "into"
+leaf fn 20 "vs.analyzer/ty-print"
+leaf fn 21 ":tuple"
+leaf fn 22 ":named"
+leaf fn 23 "handle"
+inline vs.analyzer/ty-flat-span
+inline vs.analyzer/ty-text
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

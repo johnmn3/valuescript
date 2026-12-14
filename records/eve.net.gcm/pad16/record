@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.gcm/pad16
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:07747cce11ae06eae9c3e457741d0d1691653711752973f0747172d7a7140b44 108
-module meta meta.wasm sha256:8ac23d110f3dba428f53f84a7128bcda1789a991e53853d066bfb8ace1943438 769 kind=0
-module fn fn.wasm sha256:8607aaae1161461cfc9487af6eccbd29737d865478c61a8a91fbe95fb5af47c6 948 kind=1 arity=65
+module meta meta.wasm sha256:6c78e2d2db2fdf78e23cfa44b15b1e14fe056313b40f0282f96447c90de5890b 787 kind=0
+module fn fn.wasm sha256:bfba675c765684a28b2b99a5eeb5ccf810a0582833c1a88aa193f338960f1629 996 kind=1 arity=65
 leaf meta 0 "eve.net.gcm/pad16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,17 +14,19 @@ leaf meta 6 "\x01pad16"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01bs"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mod"
-leaf fn 3 "vec"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "repeat"
-leaf fn 6 "into"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "vec"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "repeat"
+leaf fn 7 "into"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

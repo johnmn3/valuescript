@@ -10,6 +10,7 @@
 // instantiates, spawns Workers and moves bytes; it decides nothing a program means.
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 import fs from 'node:fs';
+import { capRefusal } from './vs-caps.mjs';   // THE LOADER RULE (release gate G9): load refuses an ungranted leaf
 
 const now = () => process.hrtime.bigint();
 const us = (a, b) => Number((b - a) / 1000n);
@@ -79,6 +80,7 @@ function makeThread(tid, memory, exportsOf, post, legs = new Map()) {
       const full = `${im.module}.${im.name}`;
       (io[im.module] ||= {});
       if (im.kind === 'memory' && full === 'env.memory') { io.env.memory = memory; continue; }
+      if (im.module === 'l') { const no = capRefusal(im.name); if (no) { refused = no; break; } }   // before any binding
       let got = exportsOf ? exportsOf[im.module === 'c' ? im.name : full] : undefined;
       if (got === undefined && exportsOf && legs.has(full)) got = exportsOf[`f${legs.get(full)}`];
       if (got !== undefined) { io[im.module][im.name] = got; continue; }

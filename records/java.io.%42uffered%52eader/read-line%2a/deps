@@ -1,0 +1,7 @@
+deref
+first
+java.io.BufferedReader/-read-line
+java.io.Reader/-st
+vs.core/prog-h-read-line
+vs.core/rt-stream?
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.codec/__form56
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:7b1ef3fbce18d69b352fb3b680e3755960c6e9b40347c2ef7ee3860d014e4308 221
+module meta meta.wasm sha256:35ba4bf45bd8baa9e376a10fbab92f7b944b6eaf57c14c37934eb30eb6a56ca0 478 kind=0
+leaf meta 0 "eve.codec/put-twos!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

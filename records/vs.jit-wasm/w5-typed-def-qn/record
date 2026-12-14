@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-def-qn
+source src/vs/jit_wasm.vs
+span sha256:5fbf366aa76d62197862ab8f0cb55fc92c39559781be15f1c25455394af8cd18 84
+module fn fn.wasm sha256:30b535718a287fa1db73305a5c55c65d8527b9dbf3f0ddc699a0a17ccd75b305 572 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-def"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

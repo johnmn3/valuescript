@@ -1,0 +1,10 @@
+vs-record 1
+name vs.interop/__form22
+source src/vs/interop.vs
+span sha256:34ef99af0981a78d5529b71ed9581d1dc80147b2d218ccd1fcfb54f2a05769fa 621
+module meta meta.wasm sha256:b421ea647db2fd12699c7cc1aaac291dc85bc4854139df6646bde8b3e4d49243 487 kind=0
+leaf meta 0 "vs.interop/array-descriptor?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

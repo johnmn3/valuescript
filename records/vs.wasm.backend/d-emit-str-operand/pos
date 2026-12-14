@@ -3,8 +3,8 @@ vs-pos 1 relative
 b0+11 2 4 7 4 28 vs.jit-wasm/w2-str-lit?
 b0+463 2 4 3 4 91
 b0+465 2 4 29 4 46 vs.wasm.backend/d-interned
-b0+840 2 4 3 4 91
-b0+841 2 4 61 4 89 vs.wasm.backend/d-emit-as
-b0+973 2 4 47 4 90
-b0+977 2 4 3 4 91
-b0+978 0 0 0 0 0
+b0+834 2 4 3 4 91
+b0+835 2 4 61 4 89 vs.wasm.backend/d-emit-as
+b0+967 2 4 47 4 90
+b0+971 2 4 3 4 91
+b0+972 0 0 0 0 0

@@ -2,10 +2,10 @@ vs-record 1
 name eve.thread.fold/fold
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:b79a613862c3afc8f9b3c4e527eb4ce03b65435156fc2193a0137a18c2790536 499
-module meta meta.wasm sha256:48e758bb2d6cb5e848fc8ac7ea1db2f950afc5dcfb16036fdbc2a4cf7df08a4c 1156 kind=0
+module meta meta.wasm sha256:b98fb3f2b421eedf8b715c597fed788c1487c0b95c9ae4f0075e9092a2da2371 1142 kind=0
 module fn fn.wasm sha256:62574c1bcc6aed1a994c894f7208c58371a8cb47050f6c62c92c92986d4faff1 480 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:6967728cc646c40fac512aaf46568573ad762218e967d4481d6dbbd09bdfcc9f 533 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:538fb1b27169690d0bd2d2e14ea5ebcc0a15a60bdb4b5b71bb4bdd90025aee70 1105 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:da14f24915c21ac7b922fe6573d535b33a793e6c638ca4ad4894c95701ef3f3d 1176 kind=1 arity=68
 leaf meta 0 "eve.thread.fold/fold"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -19,23 +19,25 @@ leaf meta 9 "clojure.core.reducers/fold on *pool* (read here, at the call), else
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01reducef"
 leaf meta 12 "\x01coll"
-leaf meta 13 "\x01combinef"
-leaf meta 14 "\x01n"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01combinef"
+leaf meta 15 "\x01n"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.fold/fold"
 leaf fn.1 0 "eve.thread.fold/fold"
 leaf fn.2 0 "eve.thread.cell/hooks"
 leaf fn.2 1 "lookup-value"
 leaf fn.2 2 "deref"
 leaf fn.2 3 "\x02:current"
-leaf fn.2 4 "get"
-leaf fn.2 5 "\x02:compute"
-leaf fn.2 6 "eve.thread.pool/default-pool"
-leaf fn.2 7 "eve.thread.fold/*chunk*"
-leaf fn.2 8 "eve.thread.fold/fold-in"
+leaf fn.2 4 "vs.core/rt-get-door"
+leaf fn.2 5 "vs.core/prog--get--2"
+leaf fn.2 6 "\x02:compute"
+leaf fn.2 7 "eve.thread.pool/default-pool"
+leaf fn.2 8 "eve.thread.fold/*chunk*"
+leaf fn.2 9 "eve.thread.fold/fold-in"
 inline eve.thread.pool/pool-for
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

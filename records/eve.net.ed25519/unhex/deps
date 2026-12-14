@@ -1,9 +1,7 @@
 clojure.core/merge
 eve.net.ed25519/HEXV
-get
 list
 mapv
-nth
 range
 str
 vs.core/char-count
@@ -11,8 +9,13 @@ vs.core/num-add
 vs.core/num-inc
 vs.core/num-mul
 vs.core/num-quot
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core

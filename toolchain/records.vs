@@ -15,7 +15,9 @@
      records stamps <root>                              every definition's built/ stamps
      records family <root> <value|collection|none>     the records a change to that layout family re-emits
      records evestream <root> <out-dir> [<sources-file>]  eve's vendored records as one run (a subset: the file's)
-     records bundle <root> <out.bundle> <name>… | @<names-file> [--templates] [--keep-order] [--keep-drophc]
+     records types <root> [--corpus]                   TYPES AS FACTS' coverage: RECORDS-TYPES and its -WHY lines;
+                                                         exit 1 when a corpus definition has no type line
+     records bundle <root> <out.bundle> <name>… | @<names-file> [--templates] [--types] [--keep-order] [--keep-drophc]
                                                          THE INSTALL's input (--keep-drophc: records.py's keyword
                                                          keep_drophc, eve's bundle in toolchain/served-stream)
    A relative path is read against $PWD, and a record's `source` against $VS_DIR, else $PWD (records.py's VSDIR is the
@@ -69,9 +71,11 @@
       (and (= verb "evestream") (or (= (count a) 3) (= (count a) 4)))
       (records/evestream vs-dir (abs-path (get a 1)) (abs-path (get a 2)) (get a 2)
                          (when (= (count a) 4) (records/name-lines (slurp (abs-path (get a 3))))))
+      (and (= verb "types") (or (= (count a) 2) (and (= (count a) 3) (= (get a 2) "--corpus"))))
+      (records/types-census vs-dir (abs-path (get a 1)) (= (count a) 3))
       (and (= verb "bundle") (>= (count a) 3))
-      (let [flags #{"--templates" "--keep-order" "--keep-drophc"}
-            opts {:templates (some #{"--templates"} a) :keep-order (some #{"--keep-order"} a) :keep-drophc (some #{"--keep-drophc"} a)}
+      (let [flags #{"--templates" "--types" "--keep-order" "--keep-drophc"}
+            opts {:templates (some #{"--templates"} a) :types (some #{"--types"} a) :keep-order (some #{"--keep-order"} a) :keep-drophc (some #{"--keep-drophc"} a)}
             a (filterv (fn [x] (not (contains? flags x))) a)
             names (cond (< (count a) 4) []
                         (= (.charCodeAt (get a 3) 0) 64) (records/name-lines (slurp (abs-path (subs (get a 3) 1))))

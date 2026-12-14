@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mm_copy
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4c93fddc11dbcb783f5cfbc074c9614e8fcbeeae5a66b7fa3c527bbb2cd00950 119
-module kbody k1.body sha256:997b30f98289c1492db9a8848f5a695d0fefb5ca7f64717ddf85f17a53fdec4f 21 mode=k1
+module kbody k1.body sha256:79766533a8730f170426048fa81491a51278308b0622d9408c64b47afcf7736f 21 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:mmap/copy!/3"
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

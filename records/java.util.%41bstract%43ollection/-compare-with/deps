@@ -1,0 +1,8 @@
+compare
+false?
+fn?
+nil?
+true?
+vs.interop/invoke
+vs.macros/cond-core
+vs.macros/defn-core

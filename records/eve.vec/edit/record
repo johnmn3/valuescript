@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/edit
 source vendor/eve/src/eve/vec.cljc
 span sha256:bee35ae859f6769d22405ab460b753cf72a3ec4b4ba7be6bfc65cca80924740e 503
-module meta meta.wasm sha256:99d111a3b974bf8e6ff274636128019a4121bdc1815d6d6cd038d5d6759436db 1074 kind=0
-module fn fn.wasm sha256:16a1afe14a0aadf552d3f73721a012d8523411178e271d657d2c5e8425261f1c 5805 kind=1 arity=67
+module meta meta.wasm sha256:ee790b0e1e4b1800b7bd4e4338b66c6039d5bf199c139ed8fd7d8b2a3edbe0d6 1080 kind=0
+module fn fn.wasm sha256:d996c9ed01a51d8b6ea28fa43441682395a4c0be85eb0871bae1620baef570fa 6406 kind=1 arity=67
 leaf meta 0 "eve.vec/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01v"
 leaf meta 13 "\x01f"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "=="
@@ -39,21 +40,23 @@ leaf fn 12 "vs.core/rt-field"
 leaf fn 13 "deref"
 leaf fn 14 "\x02:log"
 leaf fn 15 "vs.core/rt-kvec?"
-leaf fn 16 "vs.core/char-count"
-leaf fn 17 "seq"
-leaf fn 18 "first"
-leaf fn 19 "vs.core/rt-lng-bits"
-leaf fn 20 "nth"
-leaf fn 21 "vs.core/num-long"
-leaf fn 22 "contains?"
-leaf fn 23 "number?"
-leaf fn 24 "eve.slab-io/domains"
-leaf fn 25 "vs.core/num-add"
-leaf fn 26 "mmap/i32"
-leaf fn 27 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 28 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 29 "next"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "seq"
+leaf fn 19 "first"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/rt-nth-door"
+leaf fn 22 "vs.core/prog--nth--2"
+leaf fn 23 "vs.core/num-long"
+leaf fn 24 "contains?"
+leaf fn 25 "number?"
+leaf fn 26 "eve.slab-io/domains"
+leaf fn 27 "vs.core/num-add"
+leaf fn 28 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 29 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 30 "next"
+leaf fn 31 "mmap/i32"
 inline eve.deftype-proto.alloc/free-owned!
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

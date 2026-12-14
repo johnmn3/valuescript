@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/encode-key
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:c9625b1cb31b48ca76c1691dc71e4278f5558cb6abb55535b4a2ca746e0f11b7 186
-module meta meta.wasm sha256:78c6bf3c4fac24c0d50b483d67540370232c4846c4d51f37f1dd7fb743bbfe59 903 kind=0
+module meta meta.wasm sha256:c122a5352596c61434b33755b826fe6e5809e83237a51dbeeaebc9d31aebaa66 917 kind=0
 module fn fn.wasm sha256:04f7de6547e886fca9dd7624f071d47c88b6b96a2112a6fc45de14aabfed250f 455 kind=1 arity=65
 leaf meta 0 "eve.codec/encode-key"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "k's EVE bytes as a key: a pure function of k's value (a collection flat, in\x0a   canonical order \xe2\x80\x94 what the HAMT hashes and compares)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01k"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value->eve-bytes"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

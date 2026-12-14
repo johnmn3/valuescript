@@ -53,7 +53,13 @@
   "THE LINK's compiler namespaces but vs.reader (vs.core's own read path reaches it) — vs/toolchain/core-minimal.vs's list:
    not template roots, so what only they reach of lib is no reason to keep it"
   #{"vs.analyzer" "vs.analyzer-scope" "vs.ir" "vs.macros" "vs.jit-wasm" "vs.jit.runtime-abi" "vs.jit.wasm-builder"
-    "vs.jit.wasm-numtype" "vs.compiler-utils" "vs.wasm.backend" "vs.wasm.encode"})
+    "vs.jit.wasm-numtype" "vs.compiler-utils" "vs.wasm.backend" "vs.wasm.encode"
+    ;; the corpus's other files (src/vs/toolchain/corpus.vs): what the analyzer calls them for is the compiler's, never a
+    ;; program's. MEASURED 2026-12-14 (697bfb3208f's landing): without them every function of the four was a template
+    ;; root, so the core kept all of vs.cost.infer (109), vs.meter.schedule (21), vs.cost.axioms (9) and the sha256 they
+    ;; reach; a 3-line program grew 2,075,888 -> 2,821,940 B and the source map's tool ran out of slab (the speed gate's
+    ;; UNMEASURED).
+    "vs.toolchain.sha256" "vs.meter.schedule" "vs.cost.axioms" "vs.cost.infer"})
 
 (defn- compiler-member? "is the named function a member of one of the compiler's namespaces" [nm]
   (if (nil? nm)

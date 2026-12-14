@@ -1,0 +1,12 @@
+=
+>=
+count
+get
+inc
+nil?
+some?
+vs.core/rt-str-byte-at
+vs.core/rt-str-find
+vs.core/rt-str-find-last
+vs.macros/defn-core
+vs.macros/or-core

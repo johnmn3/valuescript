@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/own
 source vendor/eve/src/eve/bin.cljc
 span sha256:2934a99e7d5f8e7a8d0c8c53f5faf4f03e546ded12e3b14849e1688832c86328 194
-module meta meta.wasm sha256:fe4c7945285317be233ad4044b2a36a8e4f75093cdc3079a476af71d57f97853 932 kind=0
+module meta meta.wasm sha256:033228453cc55c3f6109c5ecc8478b65cdea0f9264d9c093affce298e2679707 946 kind=0
 module fn fn.wasm sha256:c02a80d2acdc5c16f0fc034cd0dd776aed6440f63148d3e9022887aff8d3d349 1521 kind=1 arity=65
 leaf meta 0 "eve.bin/own"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,9 +20,10 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01Bin"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.bin/Bin"
 leaf fn 2 "lookup-value"
@@ -42,4 +43,4 @@ leaf fn 15 "vs.core/rt-struct-set-mut"
 inline eve.bin/slab-view?
 inline eve.bin/view-bytes
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

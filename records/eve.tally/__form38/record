@@ -1,0 +1,10 @@
+vs-record 1
+name eve.tally/__form38
+source vendor/eve/src/eve/tally.cljc
+span sha256:570e75e756a75a07a2db7762d97a6077f74d30e294f3ea36e7729f0ea317821d 789
+module meta meta.wasm sha256:b7a1f7207cf0536e9bde416eb1cd1d858d4090bcb099cb1785c24175f5eabed6 478 kind=0
+leaf meta 0 "eve.tally/drop-one!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

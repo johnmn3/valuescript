@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread/body-symbols
 source vendor/eve/src/eve/thread.cljc
 span sha256:8670a110fcff85f316dad80db5db9b0b6a3e9f51c79478b2a7ff81a39a6edd27 76
-module meta meta.wasm sha256:661cfbd65921557a31ed7ee17c07cbd48bf78055a8fa7dd3ef14aee5127ece76 783 kind=0
+module meta meta.wasm sha256:4f170b03bcee640e26750c28d46b7faf8bd01fbd4ae1a96f05ca14e636862dfb 801 kind=0
 module fn fn.wasm sha256:e12f1373e9fb014cb3c29dd1e054ccc50eb96d7710c7b07aa61c2a1fc5acc5de 543 kind=1 arity=65
 leaf meta 0 "eve.thread/body-symbols"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,11 +14,12 @@ leaf meta 6 "\x01body-symbols"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01body"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "symbol?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "coll?"
@@ -27,4 +28,4 @@ leaf fn 4 "tree-seq"
 leaf fn 5 "filter"
 leaf fn 6 "set"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

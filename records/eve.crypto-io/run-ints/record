@@ -2,7 +2,7 @@ vs-record 1
 name eve.crypto-io/run-ints
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:8da3dcf7d71d48b5647c566198df98b8302ca00cbcee21ed4c8e57f44bb1f54a 265
-module meta meta.wasm sha256:8364ca9120496e02ce8350d0707dae647525e674b04815c6799db165c5125bdc 952 kind=0
+module meta meta.wasm sha256:0283b7fd3c7bc72026e824159ff03db924baa2f5a0adc98fc2f25d43b3eeb54e 966 kind=0
 module fn fn.wasm sha256:cd41d95d169a3ecbcaa01e2fd06e047762969f829cee6b27946f6e45e7d551ae 2821 kind=1 arity=67
 leaf meta 0 "eve.crypto-io/run-ints"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -22,9 +22,10 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01off"
 leaf meta 17 "\x01n"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "transient"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -37,4 +38,4 @@ leaf fn 8 "conj!"
 leaf fn 9 "persistent!"
 leaf fn 10 "vs.core/num-lt"
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

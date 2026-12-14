@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/eve-hash-set?
 source vendor/eve/src/eve/set.cljc
 span sha256:c04107ecae55ca601adf84548d35fd571fcb8d0b6f065e70db580af3acd8785c 209
-module meta meta.wasm sha256:e790288a9088fecd58e653fae20b9249843931819dcfd76537f763441e09adb2 922 kind=0
+module meta meta.wasm sha256:dc674b5c221b9cdf0d3a52c799cd2ea7aa90a27ba554fc5e6378d77e2588eb69 936 kind=0
 module value value.wasm sha256:b0f2238ee96ee7f764aa5c98a608db4bb11a3fefad604c3504bf08dd90090b7e 516 kind=2
 module meta.1 meta.1.wasm sha256:8f197044d419135987558361b24637b70006c66485afd01eb54647fa957bb5ef 694 kind=0
 module fn fn.wasm sha256:c5c7cfa7130d9a821f55244a6a77154d3b082e24c69236c6f94d0ce6409ec5f7 582 kind=1 arity=65
@@ -18,10 +18,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "True for a slab-backed EveHashSet. On babashka a set read from eve memory is\x0a   the host's own set (eve.types/reader-of), so one read there is not one."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.set/eve-hash-set?"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -44,4 +45,4 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

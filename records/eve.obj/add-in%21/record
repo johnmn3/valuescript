@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/add-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:ab777f45ccc3deed731cbc5ffbf52638f2add2d2ec1ec5a7858999f70da7971f 73
-module meta meta.wasm sha256:2702cf0fe8a242b821d4ca040f9be42817fd8e5c99f693c6b42bda6af6ed3046 770 kind=0
-module fn fn.wasm sha256:10bd9c614f6973a18d2845050acd29fdd7e9d2a18070116ce642a2c55f021473 908 kind=1 arity=67
+module meta meta.wasm sha256:079aa9d9cd42e25e538e4422993830b6e1d752b76ff2f24a8e4788a3b4f61b32 775 kind=0
+module fn fn.wasm sha256:cce41729c82f245d6e8e8f195c044631bf18ee91b486ce9e9d237f28528dfdce 1137 kind=1 arity=67
 leaf meta 0 "eve.obj/add-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,21 +16,26 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01arr"
 leaf meta 10 "\x01idx"
 leaf meta 11 "\x01k"
-leaf meta 12 "\x01delta"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01delta"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf fn 2 "vs.core/rt-ptc-call1"
-leaf fn 3 "get"
-leaf fn 4 "Unknown field: "
-leaf fn 5 "str"
-leaf fn 6 "\x02:eve/illegal-argument"
-leaf fn 7 "zipmap"
-leaf fn 8 "ex-info"
-leaf fn 9 "throw-error"
-leaf fn 10 "eve.array/add!"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "Unknown field: "
+leaf fn 8 "vs.core/rt-str2-door"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "\x02:eve/illegal-argument"
+leaf fn 11 "zipmap"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "eve.array/add!"
 inline eve.obj/column!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,67 +1,11 @@
 vs-record 1
 name vs.wasm.backend/d-t1-door
 source src/vs/wasm/backend.vs
-span sha256:b108aaca4b82f0c2d30687ed66defedd242d682d9cd0cd1ea0a7761d352ca82f 1418
-module fn fn.wasm sha256:01692d17fd81c7669d8ceb3f166a9f9cf61eb86aa6704eee9c380206376162df 3009 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "vs.jit-wasm/w5-t1-off"
-leaf fn 3 "l"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "vs.jit-wasm/w5-mmap-scratch"
-leaf fn 7 "vs.jit-wasm/-wcoff"
-leaf fn 8 "vs.wasm.backend/gap-mode"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 13 "UNI-GAP"
-leaf fn 14 "w5-emit-t1-door: the callee leaf"
-leaf fn 15 "println"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "\x02:dsl-gap"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "throw-error"
-leaf fn 20 "vs.wasm.backend/d-box-local"
-leaf fn 21 "vs.compiler-utils/dsl-list2"
-leaf fn 22 "vs.jit-wasm/wu-fi-d2"
-leaf fn 23 "vs.compiler-utils/form-conj"
-leaf fn 24 "vs.wasm.backend/callee"
-leaf fn 25 "vs.compiler-utils/dsl-list*"
-leaf fn 26 "vs.jit-wasm/w5-hold-fi"
-leaf fn 27 "vs.compiler-utils/dsl-list1"
-leaf fn 28 "\x01wasm\x00do"
-leaf fn 29 "\x01wasm\x00set!"
-leaf fn 30 "vs.jit-wasm/w5-t1-slot"
-leaf fn 31 "vs.jit-wasm/w5-t1-x-idx"
-leaf fn 32 "args"
-leaf fn 33 "vs.jit-wasm/ir-get"
-leaf fn 34 "vs.wasm.backend/host-type"
-leaf fn 35 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 36 "vs.compiler-utils/pair-form"
-leaf fn 37 "vs.compiler-utils/dsl-list3"
-leaf fn 38 "\x01wasm\x00if"
-leaf fn 39 "\x02:-"
-leaf fn 40 "\x02:i64"
-leaf fn 41 "vs.wasm.backend/d-guard-test-one"
-leaf fn 42 "\x01wasm\x00<u"
-leaf fn 43 "greater-or-equal"
-leaf fn 44 "less-than"
-leaf fn 45 "\x01wasm\x00bit-xor"
-leaf fn 46 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 47 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 48 "\x01wasm\x00i32-load"
-leaf fn 49 "\x02:offset"
-leaf fn 50 "vs.compiler-utils/dsl-list4"
-leaf fn 51 "vs.compiler-utils/dsl-list6"
-leaf fn 52 "vs.wasm.backend/d-long-checked"
-inline vs.jit-wasm/call-arg
-inline vs.wasm.backend/cx-mb
-inline vs.wasm.backend/d-hold-form
-inline vs.wasm.backend/d-unbox-q
-inline vs.wasm.backend/dcall-form
-inline vs.wasm.backend/gap!
-inline vs.wasm.backend/lsym
+span sha256:e25e9f2f893c03e80588db7db205506318ef7aed82f08f2a1d250763a563e150 274
+module fn fn.wasm sha256:f7bc7a18b767847035e9af78bcefb9bda391a772be6c8b6ed1302b33cee099b8 579 kind=1
+leaf fn 0 "vs.jit-wasm/w5-t1-door-j"
+leaf fn 1 "vs.jit-wasm/w5-t1-dbl-j?"
+leaf fn 2 "vs.wasm.backend/d-t1-door-d"
+leaf fn 3 "vs.wasm.backend/d-t1-door-l"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

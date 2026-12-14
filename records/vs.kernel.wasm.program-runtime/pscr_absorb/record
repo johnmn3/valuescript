@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pscr_absorb
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:cf2ddb305419aea5a011fed811127223ffd560c75f7bad9adbd4edccc76eabf0 3181
-module kbody k1.body sha256:13313c23b820cb0c165dc6a0b276a82a89c8ee0a7abbff683834c31005dd154e 622 mode=k1
+module kbody k1.body sha256:40b27948c2e22aefe8cb6530e90ba2b27ecceebd7991af8225b0c13b6936ceb7 622 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.ThreadUnsafePscr/absorb!"
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

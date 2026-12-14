@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.task/fn-literal
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:53db15fc2faa6656e40ffbd28c96fd0c88f6371a79055e752a25e2dbc0ab9292 381
-module meta meta.wasm sha256:f2d2a00c723c1857d77466f86f6088f74aea9011067fd8496fc6c1c7fa48618c 1034 kind=0
-module fn fn.wasm sha256:8606bb8a0f866b01db15cbd3cd4a6de4ecb9a7bfb45278a32fdfe53c25a2c1e1 691 kind=1 arity=65
+module meta meta.wasm sha256:2dde1ad7454bbecd518a9790c7f1c85c992177fa58a51363a3d260b203f1b993 1048 kind=0
+module fn fn.wasm sha256:eb03dede6513514ad20c2f48747f729b10a8ee6b83ad92abd2815153f66a2e76 691 kind=1 arity=65
 leaf meta 0 "eve.thread.task/fn-literal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,13 +16,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "#(...) as a reader writes it \xe2\x80\x94 (fn* [params] body) \xe2\x80\x94 with its params renamed by position: each reader names them its\x0a   own way (p1__7820# on one host, arg-1 on another; a counter in the name on some)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "clo-8c53a0936435f820"
+leaf fn 1 "clo-ebee80560dafab9e"
 leaf fn 2 "vector"
 leaf fn 3 "lookup-value"
 leaf fn 4 "second"
@@ -31,4 +32,4 @@ leaf fn 6 "keep"
 leaf fn 7 "into"
 leaf fn 8 "eve.thread.task/rename"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

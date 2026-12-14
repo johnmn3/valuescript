@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_reader_units
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:955a83e5a59e66beebc8e2d45a7829914fae01cd40384ddf4b3b898ccfb0eb52 90
-module kbody k1.body sha256:a073527beac8f231b5ccbb3f1de6b046e3a472bce9f4fc2c8789a74f82a69618 7 mode=k1
+module kbody k1.body sha256:8e4f0405a298b99ed800a8a7bf0652b7d1bfd8e93c8c5d03296f190e8f045600 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-reader-units"
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+b0+9 2 1 26 1 78
+b0+21 2 1 48 1 70
+b0+27 2 1 43 1 77
+b0+33 2 1 26 1 78
+b0+37 0 0 0 0 0
+== clo-0e1f95b6404b2754
+vs-pos 1 relative
+b0+19 2 1 56 1 69 vs.cost.infer/value
+b0+1134 0 0 0 0 0

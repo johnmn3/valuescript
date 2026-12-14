@@ -1,9 +1,0 @@
-vs-record 1
-name clo-ad3ccb1056dacbad
-source vendor/eve/src/eve/thread/fold.cljc
-span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
-module clo-ad3ccb1056dacbad clo-ad3ccb1056dacbad.wasm sha256:8884730461c6ea72227d0402aa614a7f0be6bbda6db48dd3c2346a398737a478 529 kind=1 cid=clo-ad3ccb1056dacbad capc=3 argc=0 arity=67
-leaf clo-ad3ccb1056dacbad 0 "rest"
-leaf clo-ad3ccb1056dacbad 1 "clo-0b3c47844d61d578"
-layout value collection
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

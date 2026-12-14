@@ -1,0 +1,60 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-typed-call
+source src/vs/jit_wasm.vs
+span sha256:d5d81c851e2c86705634862da3f3d1df7a478d40d14570f1b6d7129e7718a7a3 1575
+module fn fn.wasm sha256:f31d45a5f42b966193e4fb22fccddf6d484cce2ef3e1b720e9b8c9b8cf647632 3401 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.jit-wasm/w5-door-typed"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "some?"
+leaf fn 5 "identical?"
+leaf fn 6 "long"
+leaf fn 7 "values-equal"
+leaf fn 8 "double"
+leaf fn 9 "vs.jit-wasm/w5-emit-typed-call-park"
+leaf fn 10 "vs.jit.wasm-builder/if-result"
+leaf fn 11 "vs.jit.wasm-builder/local-get"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 17 "w5-emit-box-local (double)"
+leaf fn 18 "w5-emit-box-local (long)"
+leaf fn 19 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 20 "^:unboxed "
+leaf fn 21 ": a scalar is boxed at "
+leaf fn 22 "str"
+leaf fn 23 "\x02:def"
+leaf fn 24 "\x02:at"
+leaf fn 25 "vs.core/rt-kvmap-own"
+leaf fn 26 "ex-info"
+leaf fn 27 "throw-error"
+leaf fn 28 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 31 "vs.jit-wasm/w5-typed-calls"
+leaf fn 32 "vs.jit-wasm/uni-callee-name"
+leaf fn 33 "vs.jit-wasm/w5-typed-rows"
+leaf fn 34 "vs.core/rt-win-open"
+leaf fn 35 "vs.core/rt-win-q1"
+leaf fn 36 "vs.core/rt-win-q2"
+leaf fn 37 "conj"
+leaf fn 38 " typed-call "
+leaf fn 39 " "
+leaf fn 40 "vs.jit-wasm/w5-typed-sig-text"
+leaf fn 41 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 42 "vs.core/rt-drop-own"
+leaf fn 43 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/w5-door-site!
+inline vs.jit-wasm/w5-door-typed-fits?
+inline vs.jit-wasm/w5-door-vt
+inline vs.jit-wasm/w5-emit-box-local
+inline vs.jit-wasm/w5-op
+inline vs.jit-wasm/w5-typed-call-note!
+inline vs.jit-wasm/w5-typed-calls-of
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

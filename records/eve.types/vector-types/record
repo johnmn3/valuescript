@@ -2,8 +2,8 @@ vs-record 1
 name eve.types/vector-types
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:8512c7f530c3aa30d3b8e1ee43d9d3a2555ae1445de17007fc9504a564d5dfe4 125
-module meta meta.wasm sha256:68ee53ca6aed0efbc977c414080621b11dc4b925ff0a41db507cbeda1d810d11 831 kind=0
-module fn fn.wasm sha256:4f94537a2d1c42a7e532e83eabd93b7035a62bb6b61b09b5a84087662080c98d 460 kind=1 arity=65
+module meta meta.wasm sha256:07acfa8193d247a6b1aba61a14d41fb6b846314a3951b45e80dcb2cdb68fba7f 845 kind=0
+module fn fn.wasm sha256:4655a966ffc43e88dbede5561b1a800a866935c00fc89525345b7197e7362c83 484 kind=1 arity=65
 leaf meta 0 "eve.types/vector-types"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "VS's own vector types: IPersistentVector's implementors."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01_env"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.IPersistentVector"
+leaf fn 1 "vs.core/rt-vec-lit"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

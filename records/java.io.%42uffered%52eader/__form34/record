@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.BufferedReader/__form34
+source src/java/io/BufferedReader.vs
+span sha256:fa9d38b123c94adb3fef4b214ede7c69bc11c44d93af9b1cac8ca311a27509e7 147
+module meta meta.wasm sha256:8a5d9cb38a91f20ebd9c6d7dc608d120f18f063f5c56f1c4243eb22e974a7e14 492 kind=0
+leaf meta 0 "java.io.BufferedReader/read-line*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/seq-hash-unordered
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:fcdda0aa1d223490e4b45c194ac2cc1ff66d5d9d94b40ad8c2e814d663316f35 336
-module meta meta.wasm sha256:ee73376bab8b55649764698502ab513e12dd92ee4f676fa275fd45e56e8a15b0 914 kind=0
+module meta meta.wasm sha256:bf98da2046336f65399b4ceac9bb528326c00b3e26233f0a0ca613bb08e01de5 928 kind=0
 module value value.wasm sha256:ba8ee532245d3f9e235902a173c53cb10e6b0da5e95223b55518b58a47230e11 522 kind=2
 module meta.1 meta.1.wasm sha256:c23458b6680aff9e1db6464846dc1f9039eec7b07d67a46bc01eb1b64c77c5dd 706 kind=0
 module fn fn.wasm sha256:ad11191d2f3989eed1b14e9aa6637f0e264bb10b6428d347ccf56eaf992b8b5c 1857 kind=1 arity=65
@@ -18,10 +18,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "hash-unordered-coll by walking coll's seq (Murmur3's unordered hash: the\x0a   elements' hashes summed, then mixed with the count)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01coll"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/seq-hash-unordered"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -56,4 +57,4 @@ inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

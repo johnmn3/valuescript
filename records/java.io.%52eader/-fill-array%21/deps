@@ -1,0 +1,10 @@
++
+<
+aset
+char
+count
+inc
+nth
+vector?
+vs.interop/throw!
+vs.macros/defn-core

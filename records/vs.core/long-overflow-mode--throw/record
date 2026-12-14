@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/long-overflow-mode--throw
+source src/vs/core.vs
+span sha256:b24e7ce4b9b1ad61444a3208931465bfbcd84a8ed9eb71f79f37a9b7012e4082 42
+module fn fn.wasm sha256:f8fb7300fb781098a7798c02161a0d9edde42fdbd73c2fdaf79ff3d3a6b97f05 326 kind=1
+leaf fn 0 "\x02:throw"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

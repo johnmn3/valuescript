@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/reduce
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:6e62d20f0af14489947ff29552edfc1438df2d4def10082d2cdc315f7d2235de 79
-module meta meta.wasm sha256:c22bcafd4f73aefa7ac02189f9f5b3c70392dc07b8a302570c967f8a586534bd 763 kind=0
+module meta meta.wasm sha256:c86bc5991f584c70c9ff87afc239fb11a610e6400199d7fb05a77c5477228efa 766 kind=0
 module value value.wasm sha256:b60c7b34469e3c141af1352f179f35d1bc5db226c0a9ae8e23f2563d205d8f97 507 kind=2
 module meta.1 meta.1.wasm sha256:74546a9cd81e2405b0033f51274f5c14ad42aade2bd502654106e476975ee970 679 kind=0
 module fn fn.wasm sha256:cbb3e233c4f9cfb59be8514204622654f2b26c395abdcd0c9b55b8f1f2599a67 545 kind=1 arity=66
@@ -18,10 +18,11 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01f"
 leaf meta 10 "\x01coll"
-leaf meta 11 "\x01init"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01init"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/reduce"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "vs.core/rt-var-root"
@@ -43,4 +44,4 @@ leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn.1 0 "eve.core/-reduce"
 inline eve.core/-reduce
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

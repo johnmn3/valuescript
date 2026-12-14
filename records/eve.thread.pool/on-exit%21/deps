@@ -1,6 +1,5 @@
 assoc
 clojure.core/first
-clojure.core/get
 clojure.core/identical?
 clojure.core/merge
 clojure.core/next
@@ -22,7 +21,6 @@ eve.thread.pool/left!
 eve.thread.pool/reroute-fn
 eve.thread.pool/start-threads!
 eve.thread.pool/terminate-if-done!
-get
 get-in
 list
 remove
@@ -33,12 +31,17 @@ vs.core/char-count
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-lt
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt4
 vs.core/rt-drop-own
+vs.core/rt-get-door
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.core/rt-win-open
 vs.core/rt-win-q1

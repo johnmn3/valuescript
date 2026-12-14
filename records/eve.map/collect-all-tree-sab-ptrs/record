@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/collect-all-tree-sab-ptrs
 source vendor/eve/src/eve/map.cljc
 span sha256:f1d196470416543425bae40fe4223b0fa6e2cf5a1ae631eedf631efca016bdb2 897
-module meta meta.wasm sha256:a878b3356bd846e25dbee1d2894c5c7b6325a8051ffc226627038e14b9b86139 1016 kind=0
-module fn fn.wasm sha256:f070ad9a5f09602e2a61a05a8f9cddcb8ae77a704987af798a010dd226b6b90b 1636 kind=1 arity=66
+module meta meta.wasm sha256:bafcac32bd5a9d44019e5bd516afabed1f67bc3f8b976d76f9e3abe19afd600e 1030 kind=0
+module fn fn.wasm sha256:c5d532dbac0f8f1a9244d134f1c3f09160fd4de363a9c7c10ec0428857d71615 1636 kind=1 arity=66
 leaf meta 0 "eve.map/collect-all-tree-sab-ptrs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +21,10 @@ leaf meta 13 "\x02:tag"
 leaf meta 14 "\x01long"
 leaf meta 15 "zipmap"
 leaf meta 16 "with-meta"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "identity"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "eve.map/NIL_OFFSET"
@@ -32,9 +33,9 @@ leaf fn 4 "=="
 leaf fn 5 "vs.core/rt-setof-own"
 leaf fn 6 "transient"
 leaf fn 7 "volatile!"
-leaf fn 8 "clo-1151ab3af6047af9"
+leaf fn 8 "clo-9d7675799b6a977d"
 leaf fn 9 "deref"
 leaf fn 10 "persistent!"
 leaf fn 11 "vs.core/num-long"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

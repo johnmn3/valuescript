@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-letter
+source src/vs/jit_wasm.vs
+span sha256:1fe95bbc9c00a477a0cbe77525135176de7edfddaed190e86153e587413a3baf 85
+module fn fn.wasm sha256:9eb2e39a752276bfb052c50d3d9ff35ae50a114e1aab067b02fd10dd6556950c 556 kind=1
+leaf fn 0 "long"
+leaf fn 1 "values-equal"
+leaf fn 2 "double"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

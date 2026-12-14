@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.bignum/__form28
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:6a011f263503e78aaa757bcb8721935333d7d7bc2db3b1b1801bfd154147a395 31
+module meta meta.wasm sha256:85c80e6b8b68ac491e2eacb9c53c1e7997c7b0c77250cf170ceaf3f682137195 483 kind=0
+leaf meta 0 "eve.net.bignum/bytes-len"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

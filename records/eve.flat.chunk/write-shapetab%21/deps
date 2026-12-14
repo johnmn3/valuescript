@@ -1,8 +1,6 @@
 clojure.core/first
-clojure.core/get
 clojure.core/merge
 clojure.core/next
-clojure.core/nth
 clojure.core/seq
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -10,10 +8,8 @@ eve.flat-io/buf-off
 eve.flat-io/buf-pos
 eve.flat-io/buf-seek
 eve.flat-io/buf-varint
-get
 list
 nil?
-nth
 vs.core/char-count
 vs.core/num-add
 vs.core/num-inc
@@ -21,10 +17,15 @@ vs.core/num-long
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-sub
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/doseq-core

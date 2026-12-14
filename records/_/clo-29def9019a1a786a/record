@@ -1,0 +1,11 @@
+vs-record 1
+name clo-29def9019a1a786a
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-29def9019a1a786a clo-29def9019a1a786a.wasm sha256:f6f59cc4d52284c3d5094baa2c26bee08b1836b832d4b71c62129f2927d28d17 626 kind=1 cid=clo-29def9019a1a786a capc=2 argc=1 arity=67
+leaf clo-29def9019a1a786a 0 "-idle!"
+leaf clo-29def9019a1a786a 1 "vs.core/rt-get-door"
+leaf clo-29def9019a1a786a 2 "vs.core/prog--get--2"
+leaf clo-29def9019a1a786a 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

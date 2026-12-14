@@ -1,0 +1,16 @@
+<
+<=
+=
+>
+inc
+some?
+vs.jit-wasm/-vconj
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vempty
+vs.jit-wasm/-vnth
+vs.jit-wasm/w5-rung-type?
+vs.jit-wasm/w5-t1-k-max
+vs.jit-wasm/w6-mt-host
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

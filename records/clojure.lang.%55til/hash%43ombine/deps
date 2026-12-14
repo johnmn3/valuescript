@@ -1,0 +1,2 @@
+clojure.lang.Murmur3/hash-combine
+vs.macros/defn-core

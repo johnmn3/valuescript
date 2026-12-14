@@ -2,7 +2,7 @@ vs-record 1
 name eve.platform/hash-ordered
 source vendor/eve/src/eve/platform.cljc
 span sha256:f99d452f8e184f442d7b7f9e00e91f472a23ee646648f53f0975a206eaed3b67 371
-module meta meta.wasm sha256:4ed01a68b8d7b650d5fb38fa0be54ff7c608f5c5d9bf91f5e66de5ee650137e3 1084 kind=0
+module meta meta.wasm sha256:9003168d137ac1bd2daf665ec1ef8538ff08786a28c1dbdd387632375f6fb6e7 1098 kind=0
 module fn fn.wasm sha256:225262b60a6a24e6959e12849257a6a95ded208761cca6ba60cbd5562556a4a8 454 kind=1 arity=65
 leaf meta 0 "eve.platform/hash-ordered"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Hash an ordered collection (vec, list, seq): Murmur3's ordered hash, as\x0a   eve.core's hash-ordered-coll answers it (clojure.core's needs an Iterable,\x0a   which an eve type on babashka or ValueScript is not: it threw on bb and\x0a   hashed VS's own representation of the type on VS \xe2\x80\x94 measured 2026-10-19)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01coll"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/seq-hash-ordered"
 inline eve.core/hash-ordered-coll
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

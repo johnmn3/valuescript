@@ -12,8 +12,8 @@ categories, `count` and `subs` in bytes), and every other namespace gets Clojure
 the shims and the apps are written in the first; user programs run in the second. Unit N replaces both with one model,
 in every namespace, decided op by op in John's order: **wasm's instruction where the operation is one, then Clojure's
 (JVM 1.12), then ClojureScript's**. So `+ - * inc dec` on longs wrap (`i64.add/sub/mul`) and throw nothing; overflow
-checking is asked for by name (`clojure.math/add-exact`, `Math/addExact`), or for a whole program by the compile option `--long-overflow throw` (§2.4a); `/` keeps Clojure's Ratio; `=`, `hash` and
-printing are Clojure's; strings count chars. A long is an `i64` and a double an `f64` wherever its type is known, and a
+checking is asked for by name (`clojure.math/add-exact`, `Math/addExact`), or for a whole program by the compile option `--long-overflow throw` (§2.4a); `/` keeps Clojure's Ratio; `=` and
+printing are Clojure's, `hash` is eve's (D7); strings count chars. A long is an `i64` and a double an `f64` wherever its type is known, and a
 block is built only where a number is stored (B9). After nativization (vs-aot: wasm → C → native) a wrapping add, sub
 or mul is one machine instruction with no branch (§2.2a). Then the unit moves all marked files onto that model, file by
 file, in dependency order, and deletes the marker and the second model from the compiler.
@@ -182,7 +182,7 @@ differs, and each difference is named D1–D7 below.
 | bits of a double | `(bit-or 1.0 0)` | IllegalArgumentException "bit operation not supported for: class java.lang.Double" | no i64 op over an f64 |
 | `=` `==` | `(= 1 1.0)` `(== 1 1.0)` `(= 1 1N)` `(= 1/2 0.5)` `(== 1/2 0.5)` `(= ##NaN ##NaN)` `(= 0.0 -0.0)` | false · true · true · false · true · false · true | categories |
 | compare | `(compare 1 1.0)` · `(compare 1 2.5)` | 0 · -1 | |
-| hash | `(hash 1)` `(hash 1.0)` `(hash 1N)` `(hash Long/MAX_VALUE)` `(hash -1)` | -1774424801 · 346363421 · -1774424801 · 1205562860 · -1325173453 (eve's scheme, D7) | a hash is a sequence of instructions |
+| hash | `(hash 1)` `(hash 1.0)` `(hash 1N)` `(hash Long/MAX_VALUE)` `(hash -1)` | -1774424801 · 346363421 · -1774424801 · 1205562860 · -1325173453 (eve's scheme, D7); NOT the JVM's: its Murmur3 answers 1392991556 · 1072693248 · 1392991556 · -2106506049 · 1651860712 | no instruction; the language's `hash` is eve's wide hash folded to int32 (Merkle Phase 2 §1b). Restated by the coordinator 2026-12-12 4:28 AM ET (L2) and 2026-12-14 2:38 PM ET (L1): the row read Murmur3, an answer no pair gave |
 | classes | `(integer? 1.0)` · `(float? 1.0)` | false · true | |
 | printing | `(str 1.0)` `(str 5000000.0)` `(str 1e21)` `(str 1.0E-5)` `(str 0.1)` `(pr-str 1/3)` `(str 9223372036854775807)` | "1.0" · "5000000.0" · "1.0E21" · "1.0E-5" · "0.1" · "1/3" · "9223372036854775807" | |
 | strings (chars) | `(count "héllo")` `(subs "héllo" 1 3)` `(count "𝄞")` `(nth "héllo" 1)` | 5 · "él" · 2 · \é | |
@@ -209,10 +209,15 @@ NOT VERIFIED which of them VS serves today, and no oracle was run for them here 
   cast.
 - **D6** the old checked `+` throw, as VS's kernel raised it, said "integer overflow" (`nr_ovf`); it is gone with D1.
   The named checked functions say "long overflow", as the JVM's `*Exact` do (`nr_lovf`).
-- **D7** `hash` is eve's scheme, not the JVM's Murmur3: xxh3-128 of the value's canonical eve.codec bytes, folded to 32
-  bits (`program_runtime.vs` `$hash_raw`). It stands by the standing ruling `core.vs` cites ("Yes, eve hashes", stream 8,
-  2026-11-23), applied to this table by the coordinator (2026-12-12, 4:28 AM ET). `(hash 1)` is -1774424801 where the
-  JVM's is 1392991556. Both schemes agree with `=`: `(hash 1)` equals `(hash 1N)`, and `(hash 1.0)` differs.
+- **D7** `hash` is eve's wide hash, not the JVM's Murmur3: xxh3-128 of the value's canonical eve.codec bytes, folded to
+  32 bits (`program_runtime.vs` `$hash_raw`, "Merkle Phase 2: eve's hash scheme, plan §1b — Murmur3 retired from
+  program values"). It stands by the standing ruling `core.vs` cites ("Yes, eve hashes", stream 8, 2026-11-23), applied
+  to this table by the coordinator on L2 (2026-12-12, 4:28 AM ET) and again on L1 (2026-12-14, 2:38 PM ET; L1 asked a
+  question the ruling and L2 already answered, §9 "L1's pair #4"). `(hash 1)` is -1774424801 where the JVM's is
+  1392991556. The hasheq contract holds: numbers that are `=` hash equal (`(hash 1)` = `(hash 1N)`), and a Long and a
+  Double of one value, which are not `=`, hash apart. Content addressing and every HAMT's layout ride on eve's hash. A
+  `--vs-java` namespace gets Java's hash for a Java object (vs.interop/java-hash). Before 2026-12-12 the row here read
+  Murmur3, an answer no pair gave (§9: N.5's finding, and "L1's pair #4", the correction).
 
 Code that wants bytes calls a byte function by name (§2.3). Nothing else in the language reads bytes from `count`,
 `subs`, `nth`, `clojure.string/index-of` or the JDK String methods.
@@ -250,7 +255,7 @@ does not return, so a call of one is followed by `unreachable`.
 | `(short a)` `(byte a)` | `i64.extend16_s` · `i64.extend8_s` | the row | new arms |
 | `(abs a)` | `a  i64.const 0 a i64.sub  a i64.const 0 i64.ge_s  select` | the row | new arm |
 | `max` `min` | longs `select`; doubles `f64.max` / `f64.min` (NaN and ±0 as `Math.max`, §2.1) | ops 65/66 longs only | the double arm |
-| `(hash a)` | eve's scheme (D7) inline | the row | §7 Q6 |
+| `(hash a)` | none: `hash` is eve's wide hash (D7), no instruction sequence to inline | the row | §7 Q6 (moot by D7) |
 
 **Untyped operands.** Where `w5-rung-mt` answers `-1` for an operand of an arithmetic op, the op today calls the row
 (B3). The change is the guarded unbox, the same edge T1's door and THE PARAMETER EDGE already write: test the handle
@@ -648,12 +653,13 @@ No file carries the marker; the text is built at run time where a test must name
 
 | file | gap | deftests | green at |
 | --- | --- | --- | --- |
-| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-eves-scheme` (D7) · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins) |
+| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-eves` (D7, restated 2026-12-12 on L2 and 2026-12-14 on L1) · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins), but for `hash`, which held on no pair (§9: N.5's finding, 2026-12-12; the CORRECTION of 2026-12-14, "L1's pair #4"; restated as D7) |
 | `un_no_marker_test.vs` | TS-UN.2 | `the-index-is-readable` (version 2) · `no-source-file-carries-the-marker` (every tracked `.vs .clj .cljc .cljs .edn .py .sh`, and every tracked file without an extension under `scripts/ toolchain/ bin/ test/`, `records/` skipped; the list read from `.git/index`) · `docs-outside-the-plan-do-not-name-it` · `the-front-seed-does-not-carry-it` · `the-ns-marker-tests-are-retired` | N.6 |
 | `un_one_path_test.vs` | TS-UN.3 | `a-keyed-ns-routes-numbers-as-a-plain-one` (`num-core-name`, `num-full-name`) · `…-routes-strings-as-a-plain-one` (`text-core-name`, `subs-call-name`) · `a-keyed-ns-reads-literals-as-a-plain-one` (`quote-num-kind`, `num-literal-node`'s kind) · `…-checks-arities-and-keeps-def-meta` · `the-marker-readers-are-gone` (source text of analyzer.vs / analyzer_scope.vs) · `semantics-md-has-one-model` | N.6 |
 | `un_alloc_test.vs` | TS-UN.4, TS-UN.5, TS-UN.8 | `typed-arithmetic-in-a-loop-allocates-nothing` (+ * quot rem bits = past 2^32) · `checked-functions-in-a-loop-allocate-nothing` · `double-ops-and-casts-allocate-nothing` · `untyped-operands-allocate-nothing-past-the-read` (TS-UN.4) · `a-typed-call-and-return-allocate-nothing` (TS-UN.5, unit 2's typed entries) · `each-mode-on-the-fast-path` (the wrapped long, or the throw, from a typed loop) · `a-stored-number-answers-clojures-equality` (TS-UN.8) | N.2; TS-UN.5 with unit 2 |
 | `un_rows_test.vs` | TS-UN.7 | `the-row-file-names-every-operation` (§2.7's 17 names in `num_rows.clj`) · `the-row-file-prints-its-mode` · `bench-and-test-take-the-mode` (the `--long-overflow` spec on `compile`, `test`, `run`, `-e`, `bench` in `src/vs/main.vs` and `help.vs`) | N.0 |
 | `un_mode_test.vs` | TS-UN.9 | `the-mode-is-a-compile-option-not-a-switch` (no `VS_*` overflow name in `guest-env-args` / `guest-switches`; the spec in `src/vs/main.vs`) · `the-compile-key-carries-the-mode` (`compile-cache-key`'s flags) · `the-library-stream-key-carries-it` · `the-incremental-run-key-carries-it` · `a-throw-record-differs-in-its-digest` (two record texts, the same but for `overflow throw`, give two `vs.toolchain.session/record-digest`s; the line is not in `provenance`) · `a-record-of-the-other-mode-is-stale` (`partition-set` source) · `the-e-entry-never-serves-an-option` (vs.c `eval_slot` accepts only `-q` after the form) · `the-session-word-exists` (boot.vs `ovfthrow`) | N.2 |
+| `un_lazy_cost_test.vs` | none (L2's lazy def root, its fifth condition: the coordinator, 2026-12-14 11:38 AM ET) | `a-def-without-a-claim-goes-lazy` · `the-same-def-claiming-a-cost-stays-eager` (the claim on the name, in the attribute map, and a pin without it) · `the-rule-says-why` (analyzer.vs's rule carries the condition and its reason) | L2 |
 
 **Both modes.** `un_semantics_test.vs` and `un_alloc_test.vs` run twice: `bin/vs test <file>` and `bin/vs test
 --long-overflow throw <file>`; each row that the mode changes reads `(vs.core/long-overflow-mode)` and pins that mode's
@@ -744,7 +750,8 @@ docs/semantics.md §Strings), and fails by name on another index version rather 
    as "no wasm answer" (a cast is not arithmetic), the rows flip to Clojure's throws and N.2's change list loses the
    saturating arms; ask once, at N.2's freeze.
 6. **Hash of a long inline** (§2.2 last row). **Recommend:** only if `map-get-int` (×6.4, receipt §3) shows the row
-   call as its cost; otherwise not in L1's change list.
+   call as its cost; otherwise not in L1's change list. MOOT (2026-12-14): `hash` is eve's wide hash (D7), not Murmur3, so
+   there is no `hashLong` sequence to inline.
 
 7. **The mode's reach into the shipped library** (§2.4a "Its reach"). Under `throw`, arithmetic inside a core function
    a program calls still wraps, where the JVM's `clojure.core` throws (its own `+` is checked). **Recommend:** keep the
@@ -2607,3 +2614,310 @@ So, in this ledger from here on:
   compares L2's records with L1's pair's.
 - Earlier entries that say "for L1" of Q-N1 (0c6c7df05) meant unit N's L1; C carried it in the re-stamp landing
   instead (7:02 AM ET).
+
+### L1 on the one base, 2026-12-14 (about 10:59 AM – 11:35 AM ET): the merge, the blocker re-derived, the change list frozen again
+
+- **The order.** C, 10:57 AM ET (out/all.md, and in a message to this session). out/un.md 11:01 AM ET: unit N is this
+  session's. The order: merge `claude/brave-babbage-fnyrq0` `9fdefce30cc` into L1, build L1's pair on this box, run
+  this entry's tests, post ready. The base is main `0f57675ede0` + ts/unit-1 `30486e37919` (units 1, 2, 7) + the
+  accconj fix: eleven commits over main, none yet built on a pair.
+- **The merge, `30aef635f`** (ts/unit-n `b9472235d` + the base), pushed. Three files conflicted, the three C named:
+  - `jit_wasm.vs`: unit 2's T1 door (THE K-CARRY's `w5-t1-door-j`, a Long or a Double carry) replaces L1's
+    `w5-t1-door?`, which admitted a Long carry only. L1's THE DOUBLE DOOR typing answers where no T1 door does
+    (`w5-rung-fold-mt`).
+    - The op 32 cast keeps unit 2's static mark (`w5-static?`, which retired `w5-rung-mt-static`) and adds L1's
+      truncation of a rung Double.
+    - The door is unit 2's pair, `-d` and `-l`. The last op of `-l` is L1's: it wraps (i64.add / i64.sub) under
+      `w5-range-safe-env?` and is `w5-emit-long-checked` otherwise.
+    - Unit 2's long test (`w5-emit-long-test`, a Long in any representation) subsumes L1's pair 2 read of a Long
+      past i32 in the door.
+  - `wasm/backend.vs`: the DSL twins, resolved the same way.
+  - `toolchain/records.vs`: `record-text` takes unit 2's `type` and L1's `overflow`; its one caller passes both.
+  - No name is left dangling and no definition is doubled. L1's own sources are still the frozen list's fourteen
+    (`git diff --name-only` of the merge base against `b9472235d`).
+- **Tier 1 GREEN on the merge: 22/22, 11:24:53 – 11:25:35 AM ET.**
+  - Its `release-check-caps` was the one slow check, run first on its own at 11:19:44 – 11:24:48 AM ET:
+    `RELEASE-CHECK-CAPS: OK 22436 records within their libraries' caps (63 libraries) · proven · 302253 ms`.
+  - The first commit attempt was stopped at 11:19 AM ET by this session's 15-minute limit on a background command,
+    which I set. It stopped inside that check, while the merged front sources rebuilt the front. That is a miss,
+    charged here; it lost nothing (the merge stayed staged, the front was cached).
+- **The 11:21 PM (12-12) blocker, re-derived at this pin: GONE.**
+  - The blocker: 212 records stale for their minter alone, minted by `3d8cfced…`, which diverged from the tree's
+    builder of record `fcd4192b…`.
+  - The run: `bin/vs build --plan` on `30aef635f`, 11:25:47 – 11:34:54 AM ET, rc 0.
+  - Its re-stamp set (`.work/vs-build/restamp`, the names the check faults for their minter alone) is empty, 0
+    bytes. The discriminator is main `479f946a426`'s re-mint.
+  - The stale set is the sources' own: **658 records in 14 files**.
+    - corpus `analyzer.vs` 236, `core.vs` 26, `cost/axioms.vs` 19, `cost/infer.vs` 68, `jit/runtime_abi.vs` 28,
+      `jit/wasm_builder.vs` 1, `jit_wasm.vs` 164, `macros.vs` 3, `meter/schedule.vs` 33, `toolchain/sha256.vs` 3,
+      `wasm/backend.vs` 38, `wasm/encode.vs` 6;
+    - kernel `boot.vs` 12, `program_runtime.vs` 21.
+  - L1's seven files are among them. The other seven are the base's units, which the pair builds too.
+- **THE ONE PROBE PAIR (rule 22), its change list frozen again.** It carries:
+  - "THE ONE PROBE PAIR" above (pair 1, item 4, items 5–6, pair 2, the correction), unchanged;
+  - the base's eleven commits `0f57675ede0..9fdefce30cc`;
+  - the merge's resolution above.
+  - Nothing else. Kernel ports: `boot.vs`, `program_runtime.vs`.
+  - The command: `bin/vs build --jobs 4 --link /home/user/un-work/l1` on `30aef635f` (or this entry's commit, which
+    changes only this file). It runs alone, in the background, with a 2-hour limit and a log, and is judged by its own
+    lines (the harvest's rc, the check's `stale 0 · doubled 0`). "What the pair must show" is the list above,
+    unchanged, item 3 as corrected.
+
+### L1's probe pair, 2026-12-14 (11:46 AM – 12:54 PM ET): one build, its harvest out of slab, the records verified apart, the pair linked
+
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/l1` on `7bad44983`, 11:46:26 AM – 12:19:01 PM ET.
+  It ran alone, in the background, with a 2-hour limit and a log. It ended `VS-BUILD FAILED (kernel rc 0 · corpus
+  rc 1)`.
+  - The kernel leg was green:
+    - `boot.vs`: defns 509 · written 509, `KERNEL-ENCODE-PARITY` 509/509 equal;
+    - `program_runtime.vs`: defns 3259 · written 3259, parity 3259/3259 equal.
+  - The corpus harvest wrote its records: `RECORDS-WRITE: units 5923 · records changed 1081 · diverged 0`, then
+    `RECORDS-STAMPS: 57606 stamps over 22987 definitions`.
+  - Then it died in its own records check: `out of memory: no memory left in the slab, building a runtime block`,
+    `vs-load: trap: unreachable` (`.work/vs-build/harvest.err`).
+- **The defect, re-derived: the harvest driver ran out of the slab. A product defect, in the tooling.**
+  - TREE: `session-start.vs`'s harvest runs partition, bundle, THE SESSION's rows, records write, stamps and the
+    check in one compiled process. A compiled program frees only what an atom's write replaces, so each phase's
+    allocations stay until the process ends.
+  - The data is small:
+    - the records tree is 65 MB (37.5 MB of record modules, 21 MB of record text);
+    - THE SESSION's rows are 6.3 MB.
+  - The 7528 `RECORDS-SKIPPED … an unnamed unit` lines are not it: earlier mints print thousands of them too.
+  - MEASURED: a scratch program ran the harvest's last two phases over this tree in a fresh process, 12:27 – 12:28 PM
+    ET. Its slab, in 1 MB regions of the 2,046:
+    - 51 at start, 178 after `records/stamps`, 586 after `records/check`;
+    - `RECORDS-CHECK: definitions 22990 · stale 0 · doubled 0 · … · minter 427bca2a7acd79af 19076`.
+  - So the driver held at least 1,511 regions before its stamps began. The base's growth to 22,987 definitions (from
+    19,432 on 12-12) is what took it over.
+  - The fix, at the producer (a tooling commit of its own, after this entry):
+    - session-start's harvest takes `--split`: it stops after its rows;
+    - `write` and `close` (stamps, the check, the HARVEST line) each run as a fresh process of the same tool;
+    - toolchain/vs-build runs them in turn.
+- **The records, committed once a check read them clean.**
+  - The first commit (12:29 – 12:32 PM ET) was refused by tier 1: `RELEASE-CHECK-CAPS: FAILED 123 finding(s) over
+    22990 records`, each `its namespace … is owned by no library in the caps set`.
+  - The namespaces are `vs.cost.axioms`, `vs.cost.infer`, `vs.meter.schedule` and `vs.toolchain.sha256`: unit 7's
+    step-5 corpus files, whose first records this harvest wrote.
+  - The base moved to `8e785842e8b` with library `vs/cost` (C, 12:34 PM ET; unit 4 found the same red at 12:21 PM ET).
+  - Merged as `f1f3b1c4f` (only `release/RELEASE.edn` and `release/caps/vs/cost.caps.edn`), TIER1 GREEN 12:35 – 12:38
+    PM ET.
+  - The records went in as `a3d38cfb7`, TIER1 GREEN 12:38:59 PM ET.
+- **The pair.** The same command on `a3d38cfb7`, 12:39:21 – 12:54:18 PM ET, rc 0. This is not a second build: its
+  stale set was `0 records in 0 files`, so it ran the check and the link.
+  - `RECORDS-CHECK: definitions 22990 · stale 0 · doubled 0`.
+  - `byform VALID: 23227186 B sha a97ad26c33840f1b`: `/home/user/un-work/l1/link/byform.wasm`.
+  - Link: `pairlink rc=0 wall=50s`; `DROPDEL-VERIFY: … -> OK` (22454 of 22878 functions reachable from 10823 roots).
+  - The pair carries the frozen change list unchanged, plus `8e785842e8b`'s caps, which no compiled code reads.
+- **Not in the pair:** base `8a13a96bf02` (ty-prelude's "make-fn-value" constant) and `4a1a7c12c1e` (unit 3's bound
+  edge in `jit_wasm.vs`). C, 12:48 PM and 12:50 PM ET: merge them before the next records commit. C's note said a pair
+  build runs no land step, so the constant would not show in a lane's numbers. It did:
+
+### L1's pair a97ad26c is void: every program link on it took the coarse fallback (12:55 – 1:01 PM ET)
+
+- **Measured.** un_doors_test, the first of L1's list on the pair: `VS-TEST: files=1 pass=0 fail=0 walled=1`,
+  `WALLED(compile rc 1)`. Its direct compile printed `E 985 15372 33687969 0`, `L 16259063`, then `vs: compile: the
+  source map was not attached: out of memory: no memory left in the slab, building a vector`.
+- **Re-derived on the smallest program.** `(ns tiny)(defn f [x] (+ x 1))(println (f 41))`, compiled on each pair, 12:59
+  – 1:01 PM ET, both rc 0:
+  - on the pair: `E 992 15509 33687969 0`, a 15,791,006 B program;
+  - on the installed pair: `E 720 15025 0 0`, a 2,083,707 B program.
+- **The cause is 8a13a96bf02's.** The E row's third field is the mint-rule-off fallback (boot.vs: `E <arms elided>
+  <bytes saved> <mint rule off> <entries rooted>`), the same family as the landing's `E 2017 44866 33661825 0`. The bare
+  text "make-fn-value" in U1 step 3's ty-prelude table keys make-fn-value/1's closure row (THE LINK's rule (3)), and the
+  walk turns its mint rule off. Measured result: the 3-line program is 7.6 times the size. Which entries the walk then
+  roots was not measured here.
+  - The land step refuses that row. A program link does not refuse it; the program just grows, so a test walls or runs
+    out of slab.
+- **What was done.** The test run was stopped after un_doors_test. `4a1a7c12c1e` was merged as `ab23ea168` (no conflict,
+  TIER1 GREEN 1:09:25 – 1:09:48 PM ET), and the pair rebuilt. That rebuild is the second build of this unit (rule 22),
+  charged to this named producer defect.
+
+### L1's pair #3, 2026-12-14 (1:09 PM – 1:43 PM ET): the base merged, the pair built, the fallback still on, every producer found
+
+- **The merge, `ab23ea168`.** Base `4a1a7c12c1e` (8a13a96bf02, ty-prelude's two cut keys, plus unit 3's bound edge
+  0d0df8a48). No conflict. TIER1 GREEN 1:09:25 – 1:09:48 PM ET.
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/l1b` on `ab23ea168`, 1:10:02 – 1:35:29 PM ET, rc 0.
+  - Stale set `3 records in 2 files`.
+  - THE SPLIT HARVEST (`927422971`) ran in the build: `HARVEST: src/vs/analyzer.vs src/vs/jit_wasm.vs · minter
+    427bca2a7acd79af · stale 0`.
+  - `RECORDS-CHECK: definitions 22991 · stale 0 · doubled 0`.
+  - `DROPDEL-VERIFY … 22418 of 22842 functions reachable from 10824 roots -> OK`. Linked `98ba674453d81b6e`.
+  - The records went in as `340f00131`, TIER1 GREEN 1:40:08 – 1:43:06 PM ET.
+- **The fallback is still on.** The 3-line program: `E 992 15509 33687969 0`, 15,801,711 B.
+  - The walk's path, read as program_runtime.vs names: a defn's function index is 2001 + its source order, which five
+    named functions confirm in both names files. pm_serve/0 → pm_ask_key → pcall1 → leg_W1 → fobj_call → vfn_acc →
+    vfn_self → pcall2/1 → fobj_call/2 → mfn_call/2 → clo-invoke1/1 → invoke/d1/2 → **rt-var-of-fn/0** → var_fn/1 →
+    fnval → clo0 → clo-new.
+  - On a97ad26c the same path ran through make-fn-value/1 instead. 8a13a96bf02 removed that arm, and lookup-value's:
+    invoke/d1 has 274 arms, against 276.
+  - So L1's list is not run on this pair either.
+- **Every producer, by one method.** wasm-objdump of each pair:
+  - invoke/d1's arms on this pair minus the clean pair's (427bca2a7acd79af) = 42 arms. For each, the global its arm
+    compares, then every function that reads that global, besides invoke/d* and pl:init.
+  - A reader that compares or stores the global is a string constant that THE LINK's rule (3) (boot.vs lk_dsite)
+    relocated into a closure cid, because its text keys a closure row:
+    1. rt-var-of-fn ← ty-redef-name's walk closure, `(= hn "vs.core/rt-var-of-fn")`. **On the path.** Its text is in
+       records/vs.analyzer/ty-redef-name/record and clo-b21dc2964e2a82e3.wasm, not in a value.wasm.
+    2. rt-var-root ← ty-infer-def!, `(= hn "vs.core/rt-var-root")`.
+    3. rt-drop-own ← ty-prelude's table, a key 8a13a96bf02 did not cut.
+    4. num-incx and num-decx ← num-ovf-name, num-core-name and num-full-name, and jit_wasm's w5-ovf-checked-name?,
+       w5-ovf-checked?, w5-range-safe-env? and w5-rung-opname. **L1's own, from N.2 (`72b1ce67a`).**
+  - Sites 1 and 2 came with unit 1's step 4 (`e93d6aa92`, 2026-12-12), site 3 with its step 3.
+  - The other new arms are vs.cost.*'s, read by their own namespaces' top-level forms, and prog-h-defmulti's, whose
+    global no other function reads.
+  - C found site 1 the same way at 1:36 PM ET. C's rule names the minting rows, so only sites 1–3 can turn the mint
+    rule off. Site 4 cannot, but its relocated texts were still compared and returned as closures where the names were
+    meant.
+  - What that changed at run time on this pair was NOT measured. `vs run` of a probe program (`w5-ovf-checked-name?` of
+    the cut name, and `inc` past Long/MAX_VALUE under each mode), 1:40 – 1:46 PM ET, ran out of slab attaching the
+    mesh link's source map. That is the fallback's bloat, the un_doors wall.
+- **The split (C, 1:41 PM ET).**
+  - C cuts sites 1–3 in the base: `aa1796b5e5a` (ty-redef-name), then rt-var-root and rt-drop-own in one more commit.
+  - I cut site 4 on ts/unit-n as `19e43d528` (TIER1 GREEN 1:43:28 – 1:43:54 PM ET). num-incx-name and num-decx-name are
+    each cut once in analyzer.vs, not inline: a long compile frees nothing, so a `subs` per call on these paths would
+    add up.
+  - Pinned by `test/xfail/type-system/un/un_cut_names_test.vs`. That test cuts its own expected names too, because a
+    program's constants link by the same rule.
+- **Builds, against rule 22.**
+  - #1 (11:46 AM, the harvest out of slab): its fix is the split, a tooling defect.
+  - #2 (12:39 PM) re-minted nothing: its stale set was 0, so it was the check and the link.
+  - #3 (1:10 PM) is charged to the bare prelude constant.
+  - #4 is charged to sites 1–3, the base's. Site 4, L1's own, rides in it and costs no build of its own. Missed by L1
+    at N.2: I never checked a new name constant against the core's closure rows.
+
+### L1's pair #4: the change list, frozen before the build
+
+- It carries:
+  1. ts/unit-n `19e43d528` (pair #3's tree plus site 4's cut and its test);
+  2. the merge of the base commit C posts after `aa1796b5e5a`, with sites 1–3 cut;
+  3. nothing else.
+- The command: `bin/vs build --jobs 4 --link /home/user/un-work/l1c` on the merge. It runs alone, in the background,
+  with a 2-hour limit and a log, judged by its own lines.
+- The pair's first check, before any test is read: the 3-line program's E row reads 0 in its third and fourth fields.
+- Then "What the pair must show" as above. Item 1 adds `un_cut_names_test` in both modes.
+
+### L1's pair #4, 2026-12-14 (1:47 PM – 2:40 PM ET): the fallback gone, the list run, three causes found
+
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/l1c` at `27a40d176` (pair #4's frozen list above, plus a
+  comment fix of zero build cost), 1:47:45 – 2:06:33 PM ET, rc 0. Stale set 8 records in 2 files (analyzer 6, jit_wasm 2);
+  `HARVEST: … stale 0`; `RECORDS-CHECK: definitions 22993 · stale 0 · doubled 0` (2:00:16 PM ET). The pair is
+  8853641af46c411c; its records are `683b6835b` (71 files, TIER1 GREEN 2:10:46 – 2:14:05 PM ET).
+- **The first check.** The 3-line program reads `E 9686 380094 0 0`, no O/P lines, rc 0, 4,063,128 B (pair #3 read
+  `E 992 15509 33687969 0` and 15,801,711 B). The fallback is gone.
+- **The list, as first run** (2:09 – 2:18:25 PM ET, `bin/vs test` per file, both modes):
+
+  | test | wrap | throw |
+  | --- | --- | --- |
+  | un_doors_test | WALLED(compile rc 1) | WALLED(compile rc 1) |
+  | un_table_mode_test | PASS | PASS |
+  | un_semantics_test | 115 passed, 1 failed | 115 passed, 1 failed |
+  | un_mode_test | WALLED(compile rc 75: X 2 0 1169 Unable to resolve symbol: w5-ty-slot-install! in this context) | the same |
+  | un_cut_names_test | the same at 929 pages | the same |
+  | pscr_agg_test | PASS | |
+
+- **Cause 1: the base's hook installs (fixed in the base).** A program that requires vs.jit-wasm on a pair that carries
+  it compiles that namespace's top-level defs, and a language namespace's declares, in front of itself, but never its
+  defns (compose.vs carried-data). U2's `5ba62b61f` made the three hook installs `(def w5-ty-slot-hook
+  (w5-ty-slot-install! …))`, with the defn named bare, so the carried def resolved to nothing. The fix calls them
+  `vs.jit-wasm/w5-…-install!`. The carry is read from the source tree at compile time, so the fix was measured on pair
+  #4 itself: un_cut_names_test PASS wrap 2:26:38 and throw 2:27:12, un_mode_test PASS wrap 2:28:45 and throw
+  2:29:47 PM ET. It was committed here as `167aa5b8d`, then reverted as `4ad7ac231` at C's request (2:33 PM ET), and C
+  took the same edit into the base as `908b1c030de`.
+- **Cause 2: un_doors' wall is pre-existing, and the size is the coreless probe pair's.** The direct compile prints
+  `O 25127 0 2 0` · `P 3875 0 0 0` (program/leg:utility.closure-0) · `P 5266` (closures/clo0) · `P 5263` (clo-new),
+  `E 1035 16306 34358497 0`, `L 16268070`. Then the source map's attach fails: `out of memory: no memory left in the
+  slab, building a vector`.
+  - 25127 is form292. Its closures pass their cid as `(if (< cid 65536) cid (i32.load +20 (host.var-or-fn-value cid)))`,
+    the session's mint site (backend.vs w5-emit-mkclo, THE SESSION'S CLOSURES, 2026-10-31). The walk does not fold the
+    `if`, so the else arm's load makes the mint's cid unknown.
+  - The installed pair takes the same path: `O 13031 0 2 0` → `P 2855` → `P 4224` → `P 4221`, `E 575 9501 33971425 0`.
+    It links over its core, so the program is 4,392,984 B and the map attaches. Pair #4 has no core beside it, so the
+    program links over the whole builder: 16,268,070 B.
+  - The source map's tool compiled for pair #4 is 4,492,398 B (`~/.cache/vs-tools/attach-sourcemap-73a8f1bab15c6e1a`,
+    2:09 PM ET); for the installed pair it is about 2.86 MB.
+  - With the map off (`VS_SOURCEMAP=0`): `un_doors_test.vs (770 passed, 0 failed)` in wrap (2:31:41 PM ET) and in throw
+    (2:32:01 PM ET).
+  - Why the session's flavor reaches form292 in a program compile (ses_flavor: the `ils` or `exm` Var) is not known.
+    That fallback is not unit N's; it is named here for the coordinator.
+- **Cause 3: un_semantics' red is `hash-is-clojures`, and it was never green.** The native run (2:31:20 PM ET) prints
+  `FAIL: (= [1392991556 1072693248 1392991556 -2106506049 1651860712] [-1774424801 346363421 -1774424801 1205562860
+  -1325173453])`. A 5-line program of the same five hashes answers the same on the installed pair (4be8653ef7c, 2:33:45
+  PM ET) and on pair #4 (2:34:04 PM ET). The language's `hash` is eve's wide hash folded to int32: program_runtime.vs
+  "Merkle Phase 2: eve's hash scheme, plan §1b — Murmur3 retired from program values". The analyzer gives Java's hash
+  only in a `--vs-java` namespace.
+  - CORRECTION: §2.1's hash row (Clojure's Murmur3) was written from the older UP1 A2 slice 4 comment. "The
+    Clojure-layer rows hold today in a user namespace (pins)" was wrong for this row. It held on no pair.
+    The discriminator: the installed pair and pair #4 answer the same five values, so nothing unit N changed made the
+    row red.
+  - The ruling (C, 2:38 PM ET): "Merkle Phase 2 §1b already decided this … a standing ruling to apply, not a new
+    decision." §2.1's row is restated as a named difference, D7 (D6 is the old "integer overflow" message. The label
+    was not free: L2 had named eve's hash D7 on 2026-12-12, see "L2 merged with L1's head" below). The test is now
+    `hash-is-eves`. It pins eve's five values and the hasheq contract they already hold: (hash 1) = (hash 1N), and
+    (hash 1.0) ≠ (hash 1). §2.2's `(hash a)` row and §7 Q6 are moot by D7. The test-table cell
+    "the Clojure-layer rows hold today … (pins)" now names the exception.
+- **The counts on pair #4** (`-v`): un_table_mode_test 8 passed, 0 failed in both modes (2:32:27, 2:32:55 PM ET).
+- **mode_keys (ledger item 2): not a result on this pair.** With the source map on, its compile ran out of slab in the
+  attach (`E 11585 474983 0 0`, 5,359,290 B, 764 forms with vs.host's library stream). With it off, rc 0 (2:35:18 PM
+  ET). The run (`vs-aot --host --inherit-env --dir /::/ mode_keys.wasm <vsroot> <scratch>`) stopped 7 s in, before
+  its first row: `out of memory: no memory left in the slab, building a vector`, rc 134. It has run on no pair yet
+  (§9, 12-11: "The program has not been run"). On coreless pair #4 it links over the whole builder
+  (`LINK-TEMPLATE byform.wasm`). Its first run is the landing's pair.
+- **The restated un_semantics on pair #4** (`1b8782967`'s file, `-v`): `un_semantics_test.vs (118 passed, 0 failed)` in
+  wrap (2:40:07 PM ET) and in throw (2:41:46 PM ET). The two added rows are the hasheq contract.
+- **The num_rows board (ledger item 3): not a result on this pair.** `bin/vs bench --prog test/perf/scoreboard/num_rows.clj
+  --ns perfc.num-rows`, 2:35:25 – 2:38:04 PM ET, rc 134: `out of memory: no memory left in the slab, building a vector`,
+  before any row printed. The scoreboard tool, compiled on the pair, is 5,910,474 B. Three programs of 4.5 MB and more,
+  each linked over the whole builder on this coreless pair, ran out of slab: the source map's tool, mode_keys and this one.
+  The un tests (4.6 MB for un_semantics) ran. The core is made by the land step, the coordinator's, so the board and
+  mode_keys are measured first on the landing's pair. N.0's board (×18.9 geomean) is the comparison then.
+- **The base merged**: `908b1c030de` as `469799fc7` (no conflict, TIER1 GREEN 2:42:18 PM ET). It carries the qualified
+  hook installs (cause 1) and core-modules' four compiler namespaces (C, 2:30 PM ET). The three hook defs' records are
+  stale on the base too; the landing's harvest re-mints them.
+- **L1's list on pair #4, in sum.** un_doors 770/770, un_table_mode 8/8, un_semantics 118/118 (as restated), un_mode
+  PASS, un_cut_names PASS, each in both modes; pscr_agg PASS. un_doors ran with the source map off. un_mode and
+  un_cut_names ran with the hook installs qualified, which the carry reads from source. mode_keys and the board wait for
+  the landing's core.
+
+### L2 merged with L1's head, 2026-12-14 (2:44 PM – 2:50 PM ET): the merge resolved, its commit waits for L1's landing
+
+- **The merge**: `ts/unit-n-n4` (`29cf959c7`) with `ts/unit-n` at `0934087e9` (L1, posted ready for landing at 2:43 PM
+  ET; it carries base `908b1c030de`). Two files conflicted:
+  - `un_semantics_test.vs`: L2's `hash-is-eves-scheme` (2026-12-12) and L1's `hash-is-eves` (2026-12-14) pin the same
+    five values and the same contract. The name kept is `hash-is-eves`; its comment cites both applications.
+  - this file: §2.1's hash row and D7, §2.2's `(hash a)` row (moot by D7, as L1 has it), §4's row. Each now cites
+    "Yes, eve hashes" (stream 8, 2026-11-23), the coordinator's application on L2 (2026-12-12 4:28 AM ET) and on L1
+    (2026-12-14 2:38 PM ET).
+- **The merge's own lines**, beyond both parents. They come from the scratch merges of L2 with L1 at `a3d38cfb7` and
+  `ab23ea168` (never pushed):
+  - `vs.analyzer/…` spelled qualified at 14 lines of analyzer.vs, where L1's and the base's new code calls a name
+    whose declare L2's Q2 deleted;
+  - `vs.jit-wasm/emit-gap` at one jit_wasm.vs site, for the same reason;
+  - `vs.core/byte-count` at four sites in toolchain/release.vs and src/vs/toolchain/install_objs.vs. Base code counted
+    a file's bytes with `count`, which counts chars once the marker is gone (§2.3);
+  - the fifth lazy condition and its `cost-wants-cert?` declare, where unit 7's cost certificate meets L2's lazy root.
+    The coordinator's yes (2026-12-14 11:38 AM ET): "a def that claims a cost (cost-wants-cert?) stays eager, beside
+    rule A's four … pin it with a test: one cost-claiming def stays eager, one like it without the claim goes lazy."
+    The rule's comment now gives the reason, and `un_lazy_cost_test.vs` pins it (§4).
+- **The records**: no definition is stamped twice by name (`git ls-files records`, the `built/` stamps with their
+  `@hash` cut, `uniq -d`: 0). The full records check runs with L2's harvest, which re-mints every form L2 changed.
+- **Blocked: tier 1 is RED on the merge** (`scripts/check-tier1`, 2:46:59 – 2:47:43 PM ET: `FAIL release-check-caps
+  (exit=75)`). `bin/vs release check --caps` first rebuilds the front, because L2 changes its sources (N.4.7), and the
+  front's compile against the committed pair answers `unresolved callee vs.core/byte-count` and `… vs.core/byte-subs`
+  (`LINK-TEMPLATE valuescript.wasm (the core does not carry 2 name(s) this program names: U 2)`). Those are N.1's byte
+  functions. L1 carries them (`0934087e9`, core.vs `(defn byte-count …)`), and the committed pair gets them only when
+  L1 lands. The check entered tier 1 after L2's last head (`c29927678`, not an ancestor of `29cf959c7`). So the merge
+  commits once main carries L1, as the coordinator ordered on 2026-12-12 at 8:29 AM ET ("probed on top of L1 once
+  main carries L1"). The resolved tree is kept locally until then. It is never committed with the hook off.
+- **A rule-24 defect, owned.** On 2026-12-14 at 2:36 PM ET L1 put the hash question to the coordinator as new. A
+  standing ruling had already answered it ("Yes, eve hashes", stream 8, 2026-11-23, which `core.vs` cites). L2 had
+  applied it on 2026-12-12 (N.5's finding at 3:54 AM ET; "The hash ruling, applied" at 4:28 AM ET, above). The
+  question cost the coordinator a ruling it had already given, and L1's entry gave D7 as "the next free" label when L2
+  held it already (corrected in place above). The check that was skipped: read L2's ledger for the row before asking.
+- **The pin test's shapes, corrected (6:52 PM ET).** As first written, `un_lazy_cost_test.vs` compared what
+  `vs-analyze` answers with the IR's keys (IRDef 0x4e444546, IRDo 0x4e444f20). `vs-analyze` answers the analyzer's
+  AST nodes, the 0x41 family; the IR is made later. MEASURED on L1's pair #4 (a probe program calling the artifact's
+  `vs.analyzer/vs-analyze`): an eager `defn` and an eager `def` in a named namespace both answer 0x41444f20 ("ADO ").
+  The test now reads "ADEF" 0x41444546 as lazy and "ADO " 0x41444f20 as eager. The same probe, analyzing
+  `(defn ^:no-alloc f [x] x)`, stopped with `RUN-TRIP form 302 vs.core/conj-slab-arm`: the cost claim's certificate
+  path reaches a name the probe's link did not serve on that coreless pair. It is the risk to read first when this
+  test runs on L2's pair.

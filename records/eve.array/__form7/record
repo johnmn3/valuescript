@@ -1,0 +1,10 @@
+vs-record 1
+name eve.array/__form7
+source vendor/eve/src/eve/array.cljc
+span sha256:3fd20fc5b1386ffa15d90a56cb546d7423b4b93e7195d277c4245cfc4eadfdac 232
+module meta meta.wasm sha256:af12b501a00813af7e830110e05bfbcbf17627382f0d437fbca8299f39dbf72d 485 kind=0
+leaf meta 0 "eve.array/subtype->type-kw"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

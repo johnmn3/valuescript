@@ -1,0 +1,9 @@
+*
+-
+/
+=
+conj
+empty?
+java.lang.Number/floor-num
+vs.core/rt-supersede
+vs.macros/defn-core

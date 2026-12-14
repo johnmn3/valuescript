@@ -2,10 +2,10 @@ vs-record 1
 name eve.map/batch-map-entry
 source vendor/eve/src/eve/map.cljc
 span sha256:1fea4ce2fc3f67ffd707b1ff5976dcbcf5fd8bf52e47e59fab553b790c5e0381 110
-module meta meta.wasm sha256:9a82c66ddc5d444ac026b863fb15ae619ed2deb1f5b8d1c8078ca765d58132ac 815 kind=0
+module meta meta.wasm sha256:e1f9675097e1b1bbb618ce6dd2a03e579b7f90a16bda2ea5f47bf123964a6b0e 824 kind=0
 module value value.wasm sha256:72e79a3cecaed37f4190e6807760d157d1d74990b0db301163d2715059fcd60e 518 kind=2
 module meta.1 meta.1.wasm sha256:e0a13cd69ac41f95da1678a90b38a79348c6908daf977a37722d9e300b59b931 698 kind=0
-module fn fn.wasm sha256:86700a69a0157e3b8965c36d079d6a51ca5010182deb09dc14f98da264da9563 1962 kind=1 arity=67
+module fn fn.wasm sha256:f3679972a5ad2dc417eda2a4cdf7b60a98e851d6b4041d7d9124d0d7bdfc578c 2037 kind=1 arity=67
 leaf meta 0 "eve.map/batch-map-entry"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01sio"
 leaf meta 10 "\x01k"
 leaf meta 11 "\x01v"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.map/batch-map-entry"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -43,23 +44,24 @@ leaf fn 0 "keyword?"
 leaf fn 1 "eve.map/key-memo"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
-leaf fn 4 "get"
-leaf fn 5 "eve.codec/value->eve-bytes"
-leaf fn 6 "eve.hamt-util/portable-hash-bytes"
-leaf fn 7 "eve.map/KEY-MEMO-MAX"
-leaf fn 8 "eve.encoding/cache-put!"
-leaf fn 9 "vs.core/num-integer?"
-leaf fn 10 "number?"
-leaf fn 11 "vs.core/num-neg?"
-leaf fn 12 "eve.map/INT-KEY-MEMO-N"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "eve.map/int-key-memo"
-leaf fn 15 "vs.core/num-int"
-leaf fn 16 "aget"
-leaf fn 17 "aset"
-leaf fn 18 "nth"
-leaf fn 19 "eve.codec/value+sio->eve-bytes"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "eve.codec/value->eve-bytes"
+leaf fn 7 "eve.hamt-util/portable-hash-bytes"
+leaf fn 8 "eve.map/KEY-MEMO-MAX"
+leaf fn 9 "eve.encoding/cache-put!"
+leaf fn 10 "vs.core/num-integer?"
+leaf fn 11 "number?"
+leaf fn 12 "vs.core/num-neg?"
+leaf fn 13 "eve.map/INT-KEY-MEMO-N"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "eve.map/int-key-memo"
+leaf fn 16 "vs.core/num-int"
+leaf fn 17 "aget"
+leaf fn 18 "aset"
+leaf fn 19 "nth"
+leaf fn 20 "eve.codec/value+sio->eve-bytes"
 inline eve.map/key-bytes+hash
 inline eve.map/serialize-val-bytes
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

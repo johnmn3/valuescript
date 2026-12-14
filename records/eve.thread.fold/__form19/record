@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.fold/__form19
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:daef356ded048ed5b35f7a3934a94bcbfeed9db1b40437104a7552331ea7cd97 22
+module meta meta.wasm sha256:a61a5218ee56fd56d1ed60dd6a92cba4d3dde3ae60ab407019f70f16f331eb42 509 kind=0
+leaf meta 0 "eve.thread.fold/noop"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

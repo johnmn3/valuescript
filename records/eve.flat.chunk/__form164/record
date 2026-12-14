@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form164
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f43e0fdde2293050f7db37122b94e7694021987cb0bdc139523fc820d89a6ff3 194
+module meta meta.wasm sha256:eca9531e6ea02480c2bdf2d14707c3ff4e2d15182f801f585ae701a1dfbdb500 484 kind=0
+leaf meta 0 "eve.flat.chunk/plain-tag?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

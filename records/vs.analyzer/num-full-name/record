@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/num-full-name
 source src/vs/analyzer.vs
-span sha256:7f3f46ac1390ac151ed0fc83a2bd130b5985d1968a947545b74b6c92fdb8aa36 465
-module fn fn.wasm sha256:d7c277259066cda9ccffcff87fd2e2fc058e1a63ea88651ec5a49b7dc6e0675a 4505 kind=1
+span sha256:791cb9e41239a9ad1c3f4f7d6a25fa0faaacaccef88f610f382b6661c0d4c7e0 768
+module fn fn.wasm sha256:08d1cf7a791fc9afcd8220f53b1924b933533d07ffa6c40cd8e941f00b0a8efc 6132 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-lang?"
 leaf fn 1 "vs.analyzer/cljs-lowering?"
 leaf fn 2 "clojure.core/"
@@ -27,9 +27,28 @@ leaf fn 20 "vs.core/num-read-string"
 leaf fn 21 "parse-double"
 leaf fn 22 "vs.core/num-parse-double"
 leaf fn 23 "vs.analyzer/num-arith-name"
-leaf fn 24 "vs.core/"
+leaf fn 24 "vs.analyzer-scope/nsc-name"
+leaf fn 25 "vs."
+leaf fn 26 "vs.analyzer/__vs-long-overflow-throw?"
+leaf fn 27 "true?"
+leaf fn 28 "vs.core/num-add"
+leaf fn 29 "vs.core/num-addx"
+leaf fn 30 "vs.core/num-sub"
+leaf fn 31 "vs.core/num-subx"
+leaf fn 32 "vs.core/num-mul"
+leaf fn 33 "vs.core/num-mulx"
+leaf fn 34 "vs.core/num-inc"
+leaf fn 35 "vs.analyzer/num-incx-name"
+leaf fn 36 "lookup-value"
+leaf fn 37 "vs.core/num-dec"
+leaf fn 38 "vs.analyzer/num-decx-name"
+leaf fn 39 "vs.core/"
+leaf fn 40 "long-overflow-mode"
+leaf fn 41 "vs.core/long-overflow-mode--throw"
 inline vs.analyzer/num-name
 inline vs.analyzer/num-ns?
+inline vs.analyzer/num-ovf-name
 inline vs.analyzer/num-predicate-name
+inline vs.analyzer/ovf-throw?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

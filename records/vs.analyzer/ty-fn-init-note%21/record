@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-fn-init-note!
+source src/vs/analyzer.vs
+span sha256:f498c50e9f051c8be222bb0635d5989f1ea085ee03f039a5d2b1e22560fc980f 160
+module fn fn.wasm sha256:3ff43789c9566a7f8e0038f5f4532d8a419e5cea5365df881091150b84d4cd7f 1262 kind=1
+leaf fn 0 "vs.analyzer/ty-fn-init-names"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "conj"
+leaf fn 7 "reset!"
+inline vs.analyzer/ty-name-add
+inline vs.analyzer/ty-name-drop
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

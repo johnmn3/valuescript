@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/future-call*
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:eab893620a05159fba47765fb5cb9f0fd75da8f44ff4e5661c506841b2634a7a 135
-module meta meta.wasm sha256:6bf423b4b2d6b899ba4b4d1d5e40c709e53730d9f2b8b0f480e627c239fe503d 854 kind=0
-module fn fn.wasm sha256:555ea8f4a134c9799fed193ad39e1038cc5b42cdf4a890dca8c269ed7625a283 839 kind=1 arity=65
+module meta meta.wasm sha256:c9132ce8da759c14c7e756355cc468ba05fb839177c733dcfae1bacad2811417 868 kind=0
+module fn fn.wasm sha256:5f042a5e9273b71f82a8da92f454c939a22f5ae21bb580567f323377faa9f74f 910 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/future-call*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,18 +16,20 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "f (a fn, a tfn or a task name) on *pool*, else the :io pool; a future."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01f"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/hooks"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:current"
-leaf fn 4 "get"
-leaf fn 5 "\x02:io"
-leaf fn 6 "eve.thread.pool/default-pool"
-leaf fn 7 "eve.thread.pool/submit"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "\x02:io"
+leaf fn 7 "eve.thread.pool/default-pool"
+leaf fn 8 "eve.thread.pool/submit"
 inline eve.thread.pool/pool-for
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

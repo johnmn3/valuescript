@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-rows-take
+source src/vs/jit_wasm.vs
+span sha256:d5fa541803cc48a39cfa06bc16497627a19d27a9b6fc3e49ca3f8606c4faf183 116
+module fn fn.wasm sha256:4e6fc251377f63c5f72099c01f26cd4e47be041cad00d238ba78b0735d85b255 581 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-rows"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

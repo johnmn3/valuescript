@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/date?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:19f829d562aee31781b0898e199a678ad72998e9c61860ff24d1165e7a436c40 115
-module meta meta.wasm sha256:68c9a8f05d189f2ce405f775d31b22d7e8ece583baceccdbb69e51cbf2f9df28 850 kind=0
+module meta meta.wasm sha256:bae78d3add100788ec6b8ba1fd2b58603a408e99bde032f602b9ddce228ebdee 864 kind=0
 module fn fn.wasm sha256:1597755c87847569fd1c5a132a41c0423307780f9a5bfdf38553805cdb282b45 434 kind=1 arity=65
 leaf meta 0 "eve.encoding/date?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "VS's instant (a java.util.Date, as #inst reads): the one eve's DATE tag reads back as."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01v"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "inst?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

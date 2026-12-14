@@ -1,0 +1,11 @@
+vs-record 1
+name clo-936b38f677f1a372
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-936b38f677f1a372 clo-936b38f677f1a372.wasm sha256:8c9f345d035b9d31d7c479bbbe00bc7cfda99f976963504aa1389c5292adf1f2 632 kind=1 cid=clo-936b38f677f1a372 capc=2 argc=1 arity=67
+leaf clo-936b38f677f1a372 0 "-claim-next!"
+leaf clo-936b38f677f1a372 1 "vs.core/rt-get-door"
+leaf clo-936b38f677f1a372 2 "vs.core/prog--get--2"
+leaf clo-936b38f677f1a372 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

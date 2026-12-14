@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/ty-unify-any-fn!
+source src/vs/analyzer.vs
+span sha256:542729402793805aa10ebddd2bb59f023be4ed3b61dcae019723a90beeb475d0 265
+module fn fn.wasm sha256:e0553fd5c4d0b083186ac655ac0740b220f80e37a5c93eef5827e7a33c813dc0 731 kind=1
+leaf fn 0 "nth"
+leaf fn 1 ":multimethod"
+leaf fn 2 "values-equal"
+leaf fn 3 ":any"
+leaf fn 4 ":call-any"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "count"
+leaf fn 7 "vs.analyzer/ty-unify!"
+inline vs.analyzer/ty-any
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

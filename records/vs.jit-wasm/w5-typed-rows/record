@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-rows
+source src/vs/jit_wasm.vs
+span sha256:b3d16c5cf5388da11c94d9c92a17cbad07596004e455167b2f6574656dc39c5c 30
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

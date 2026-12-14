@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit-wasm/w5-fr
+source src/vs/jit_wasm.vs
+span sha256:a50724b1fde4c5f444fa4dbf363bb282addf8bd843228370f24e4d7ddcd3f623 70
+module fn fn.wasm sha256:c19d52a0ecb2d5ddb87816035c6c81349cf06a99aa63ca8f927f38e1f1cc2a10 369 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

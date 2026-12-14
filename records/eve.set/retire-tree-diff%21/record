@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/retire-tree-diff!
 source vendor/eve/src/eve/set.cljc
 span sha256:5af8c4ea1c277154a6731156d6b76f6b60c1b7f5a0ba8ffffc921e7fb72cd14d 1785
-module meta meta.wasm sha256:1ddc3d6540a9cb260e91c6f87ada900d73cb678d8505603a8baad3e69c02b8a4 939 kind=0
-module fn fn.wasm sha256:f0b9beabcc0c4e76f6d8029bbd7e5b2a4f98cf266051b4a760573e838ba9f9ee 917 kind=1 arity=67
+module meta meta.wasm sha256:ed38402e0e48eb36ed1042bac658d5d30e33cff2f56f08f5ab74691dcd4f98b0 944 kind=0
+module fn fn.wasm sha256:8aed294287cf41782109d16f22f8ef008f49785a2e68b5926843415416bab583 917 kind=1 arity=67
 leaf meta 0 "eve.set/retire-tree-diff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,13 +18,14 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01old-root"
 leaf meta 13 "\x01new-root"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "clo-e697b9fa631372e7"
+leaf fn 3 "clo-ae7529a25aca6d4b"
 layout value collection
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

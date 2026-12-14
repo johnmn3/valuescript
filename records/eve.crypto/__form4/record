@@ -1,0 +1,10 @@
+vs-record 1
+name eve.crypto/__form4
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:fec5c2e93eae31c38fd08b861cf34bcdd396f90c2c844eb1e7f0d3fd970ac108 119
+module meta meta.wasm sha256:96c0894cb27886381136d5584612a4db611d50cf2e568b94a39c206c25e2ffe6 475 kind=0
+leaf meta 0 "eve.crypto/vints"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

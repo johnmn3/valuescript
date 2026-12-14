@@ -2,16 +2,25 @@ vs-record 1
 name vs.analyzer/class-value-node
 source src/vs/analyzer.vs
 span sha256:1aa58c7a37b3e9a569d7ab37ac18e6df5a0aa7694f08377fc5a80fb870f1a400 387
-module fn fn.wasm sha256:da9039092aec3c8acaf35df837173286629b5f0db688e1d9266c920cd3e381f0 1011 kind=1
+module fn fn.wasm sha256:9a4321ec2a2fbcd109c00fb83b58a55a5e64d397b42ae3029234dfa356a7b1fb 1823 kind=1
 leaf fn 0 "vs.analyzer-scope/-last-dot"
 leaf fn 1 "subs"
 leaf fn 2 "/"
 leaf fn 3 "vs.core/prog-h-type-object"
 leaf fn 4 "vs.analyzer/__vs-internId"
 leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/vs-analyze"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer-scope/form-vec-from-acc"
+leaf fn 6 "vs.analyzer/f1-walk-q"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.analyzer-scope/sc-parent"
+leaf fn 10 "vs.analyzer/f1-top-name"
+leaf fn 11 "vs.analyzer/vs-analyze-root"
+leaf fn 12 "vs.analyzer-scope/nsc-name"
+leaf fn 13 "str"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer-scope/form-vec-from-acc"
 inline vs.analyzer/form-vec
+inline vs.analyzer/vs-analyze
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

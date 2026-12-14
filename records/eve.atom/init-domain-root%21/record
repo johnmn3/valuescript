@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/init-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:cfde44ec45f3073a1aa600dfd95fdc39c2ae744e5a5ca18ed8da4e2ced2b8623 1815
-module meta meta.wasm sha256:2c32d58ecd963e78d3b0325d3096d45cb80c6cf40e2c53e22257da247b4ee5f8 1392 kind=0
+module meta meta.wasm sha256:fd302e13bcca1b831f9fb308219a69d1d9e14c0969f5b15c1bd0478b7300492d 1400 kind=0
 module fn fn.wasm sha256:4c5a05e98099c0a36e8555233f909ff00c0bfe0a5ebd6aeb72ca5309879fee93 459 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:ec2f9cccb43f15b531d3b42ba0a318eee00e27a6b8160969daa19d086ee21aa8 2644 kind=1 arity=66
 leaf meta 0 "eve.atom/init-domain-root!"
@@ -17,11 +17,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Write the V2 domain root header into root-r (any IMemRegion): epoch,\x0a   worker registry, atom table, the hold words, and the magic last \xe2\x80\x94 a\x0a   process joining a domain while its creator writes it reads the root once\x0a   the magic is there (await-domain-root!). Slab allocation is the caller's\x0a   job. HOLD (default 0) is the hold word's first value: a jlog domain's\x0a   creator writes HOLD_RECOVERING, so no joiner recovers the log or claims a\x0a   slot before the creator has laid the log down and holds its own slot\x0a   (eve-mmap-journal-plan \xc2\xa74.4 step 5). Returns root-r."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01hold"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01hold"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/init-domain-root!"
 leaf fn.1 0 "eve.deftype-proto.data/ROOT_ATOM_PTR_OFFSET"
 leaf fn.1 1 "lookup-value"
@@ -55,4 +56,4 @@ leaf fn.1 28 "eve.deftype-proto.data/ROOT_MAGIC_V2"
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-store-i32!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

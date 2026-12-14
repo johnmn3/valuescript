@@ -1,20 +1,23 @@
 vs-record 1
 name vs.jit-wasm/w5-sc-numeric-call?
 source src/vs/jit_wasm.vs
-span sha256:3b60e56f5e79f47bf726c3711c0497ed3469674d069d89b51c92cbe2931f0cd7 155
-module fn fn.wasm sha256:ba33adc80dbbcbd257b7092f09a409250a2f81c4ff8d0b887443b7aae4d364de 1911 kind=1
+span sha256:e4e93bfd45fca5cf98331817281e80622c91d652482ca3b4193f23ac45248b6d 214
+module fn fn.wasm sha256:5aeab4e00781ecc17dd9f57e3fe416c6eccd9d73e6c3eb3012b85b1f1eeb04ab 2461 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
-leaf fn 3 "greater-than"
-leaf fn 4 "less-than"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "less-or-equal"
-leaf fn 7 "vs.jit-wasm/w5-ah-numeric-callee?"
-leaf fn 8 "vs.jit-wasm/w5-dbl-lit?"
-leaf fn 9 "vs.jit-wasm/w5-sc-div-const-call?"
-inline vs.jit-wasm/w5-rung-num-op?
+leaf fn 3 "vs.jit-wasm/w5-rung-num-op?"
+leaf fn 4 "vs.jit-wasm/w5-ah-numeric-callee?"
+leaf fn 5 "vs.jit-wasm/w5-dbl-lit?"
+leaf fn 6 "vs.jit-wasm/w5-sc-div-const-call?"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "less-or-equal"
+leaf fn 9 "args"
+leaf fn 10 "vs.jit-wasm/ir-get"
+leaf fn 11 "vs.jit-wasm/ir-count"
 inline vs.jit-wasm/w5-rung-op
+inline vs.jit-wasm/w5-sc-dbl-edge-call?
+inline vs.jit-wasm/w5-sc-div-call?
 inline vs.jit-wasm/w5-sc-lit-call?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

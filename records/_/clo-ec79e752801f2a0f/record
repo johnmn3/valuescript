@@ -1,0 +1,14 @@
+vs-record 1
+name clo-ec79e752801f2a0f
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3fc32893d5494962fd37efdc120606194e4f24948b31e739e7a34012bcde26f2 114
+module clo-ec79e752801f2a0f clo-ec79e752801f2a0f.wasm sha256:2c923de50961b60165ea07feb1416c64d03a9a0a39a08b3ff1131d54e0c205e5 724 kind=1 cid=clo-ec79e752801f2a0f capc=1 argc=1 arity=66
+leaf clo-ec79e752801f2a0f 0 "\x02:woken"
+leaf clo-ec79e752801f2a0f 1 "vs.core/rt-get-door"
+leaf clo-ec79e752801f2a0f 2 "vs.core/prog--get--2"
+leaf clo-ec79e752801f2a0f 3 "contains?"
+leaf clo-ec79e752801f2a0f 4 "disj"
+leaf clo-ec79e752801f2a0f 5 "lookup-value"
+leaf clo-ec79e752801f2a0f 6 "update"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

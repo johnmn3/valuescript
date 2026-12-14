@@ -1,0 +1,8 @@
+nil?
+vs.analyzer-scope/nsc-meta
+vs.analyzer/cost-typed-core
+vs.analyzer/cost-wants-cert?
+vs.analyzer/reader-symbol-meta-form
+vs.analyzer/vs-form-to-string
+vs.cost.infer/analyzer-certificate
+vs.macros/defn-core

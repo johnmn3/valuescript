@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/ty-lit-kind
+source src/vs/analyzer.vs
+span sha256:787169a54a16f48c17e61d03449ab6e0e6ef1eaa0525d6af3e462d774b405c04 505
+module fn fn.wasm sha256:32917e62ffd6375e8b90dd1418c809b89694b0b83596f366e4e71a763a44429f 1557 kind=1
+leaf fn 0 "nil"
+leaf fn 1 "values-equal"
+leaf fn 2 "true"
+leaf fn 3 "false"
+leaf fn 4 "number?"
+leaf fn 5 "vs.core/rt-litkind"
+leaf fn 6 "double"
+leaf fn 7 "long"
+leaf fn 8 "bigint"
+leaf fn 9 "number"
+leaf fn 10 "string?"
+leaf fn 11 "string"
+leaf fn 12 "keyword?"
+leaf fn 13 "keyword"
+leaf fn 14 "symbol?"
+leaf fn 15 "symbol"
+leaf fn 16 "other"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

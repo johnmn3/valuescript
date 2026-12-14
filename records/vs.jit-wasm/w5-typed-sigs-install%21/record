@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-sigs-install!
+source src/vs/jit_wasm.vs
+span sha256:23a9c26a6dfba1ed473e74587ee69a8e671da2f4071a2cb6927e20ea67a68dd5 66
+module fn fn.wasm sha256:d243644609f054457dd531255a2ecf6b61f8adee0a2a12cf41065fad42f5ae22 414 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-sigs-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

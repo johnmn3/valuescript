@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.gcm/ghash
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:55bfdb0a2098c6e2572bd91df0177b71a3571f902d9ee4e0348dffc1e51fc221 156
-module meta meta.wasm sha256:4bfea8edfa63b50c5e9b22130d298a5fafed17103c1848777c8fedd9d264944c 788 kind=0
-module fn fn.wasm sha256:78edb352ff78dbf375521d7c42a9db97c9ee6d912d9c1c7e7e9d75e8d10b5740 3866 kind=1 arity=66
+module meta meta.wasm sha256:838af890a8ee2cd932c2523689b9201a5b88c41c9db6b59468084ec13e8ccb61 801 kind=0
+module fn fn.wasm sha256:adcbd292ec8a50bee83488fe98cbd168fcafa9a77b2b204897cb19caba91a250 4406 kind=1 arity=66
 leaf meta 0 "eve.net.gcm/ghash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,28 +15,31 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
 leaf meta 10 "\x01data"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.gcm/ZERO-BLOCK"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/char-count"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "subvec"
-leaf fn 6 "vs.core/num-bxor"
-leaf fn 7 "mapv"
-leaf fn 8 "vs.core/num-quot"
-leaf fn 9 "nth"
-leaf fn 10 "vs.core/num-mod"
-leaf fn 11 "vs.core/num-equals"
-leaf fn 12 "vs.core/num-odd?"
-leaf fn 13 "eve.net.gcm/shift-right-1"
-leaf fn 14 "eve.net.gcm/R-BLOCK"
-leaf fn 15 "vs.core/num-inc"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "subvec"
+leaf fn 7 "vs.core/num-bxor"
+leaf fn 8 "mapv"
+leaf fn 9 "vs.core/num-quot"
+leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 11 "vs.core/prog--nth--2"
+leaf fn 12 "vs.core/num-mod"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.core/num-odd?"
+leaf fn 15 "eve.net.gcm/shift-right-1"
+leaf fn 16 "eve.net.gcm/R-BLOCK"
+leaf fn 17 "vs.core/num-inc"
 inline eve.net.gcm/gf-mul
 inline eve.net.gcm/xor-bytes
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

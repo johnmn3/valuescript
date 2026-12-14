@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/fnv-fold
 source vendor/eve/src/eve/atom.cljc
 span sha256:77f8697998451561d02ef76007eea86dbb806bd014b78028719d43dc1078931d 68
-module meta meta.wasm sha256:65b85f8c39e6208053491e2fe889010c80e0504419867e68547ab40196eb9ca9 785 kind=0
+module meta meta.wasm sha256:05cab9931c974fc11d0aa6b8c9da9eb4ca0a2d443734d368e57fef3a6ecc3cd6 798 kind=0
 module fn fn.wasm sha256:0a593ca2746669e41da89cafbc80d77351ac66e2dcf74126474a32d1a5f46831 1415 kind=1 arity=66
 leaf meta 0 "eve.atom/fnv-fold"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,11 +15,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
 leaf meta 10 "\x01x"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-umul-int"
 leaf fn 2 "vs.core/num-bnot"
@@ -28,4 +29,4 @@ leaf fn 4 "vs.core/num-long"
 inline eve.int32/i32
 inline eve.int32/imul
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

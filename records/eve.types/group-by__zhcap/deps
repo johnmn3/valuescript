@@ -1,6 +1,5 @@
 assoc
 clojure.core/deref
-clojure.core/get
 clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
@@ -18,7 +17,6 @@ eve.types/group-by__zhcap
 eve.types/rewrite-method
 eve.types/vs-core-interfaces
 filter
-get
 group-by
 keep
 list
@@ -28,16 +26,20 @@ name
 remove
 sequence
 some
-str
 symbol
 update
 vec
 vs.core/num-equals
+vs.core/prog--get--2
+vs.core/prog--str--2
 vs.core/prog-h-c9-site
 vs.core/prog-h-def-meta!
 vs.core/prog-h-def-var!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.core/rt-var-of
 vs.core/rt-var-of-fn
 vs.macros/cond-core

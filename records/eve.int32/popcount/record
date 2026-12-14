@@ -2,7 +2,7 @@ vs-record 1
 name eve.int32/popcount
 source vendor/eve/adapters/int32/vs/src/eve/int32.vs
 span sha256:60a3b574eff2ad79da8d2cbcf53e88c29be10f1213c3edb4b8d4a528423ed6b4 397
-module meta meta.wasm sha256:7b05b4788e1f30c0a46239e3a76ddb087f4e973ea94192bdc86e77a788032465 809 kind=0
+module meta meta.wasm sha256:42cc9ad3481968397e398337d89d6f3d637e1f38363a044f9e344cc0b2ea5813 823 kind=0
 module fn fn.wasm sha256:2fdc79f0f5dd27d041c72a738bd0bb21a3bf1ab46aa626688ed9ed463e864227 1746 kind=1 arity=65
 leaf meta 0 "eve.int32/popcount"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,14 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The number of bits set in x's 32-bit pattern."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-bnot"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,9 +2,12 @@ vs-record 1
 name vs.wasm.encode/invoke-packed-body!
 source src/vs/wasm/encode.vs
 span sha256:b3a3ea219eaba5b5fb5a55a9d0b4ab6311d0c73bd6aef73d50e47e54edf2f56f 3363
-module fn fn.wasm sha256:a4e5b3c52e4147707f79dc0437fb6e1c52b766fd17ac4c66bf77b3f7c533605d 1343 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 2 "\x02:ok"
+module fn fn.wasm sha256:f1f7a2763247b96d3e8bd72185cc5f607893f055773a06b01e0a0f01007fddda 1430 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "\x02:ok"
+inline vs.jit.wasm-builder/wasm-buffer-byte
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

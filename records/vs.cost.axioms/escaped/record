@@ -1,0 +1,38 @@
+vs-record 1
+name vs.cost.axioms/escaped
+source src/vs/cost/axioms.vs
+span sha256:c9a5be97b71809bd65e5368f08e964c3f0ba669be750f5c82673304b7d904081 175
+module fn fn.wasm sha256:f7191f64a0bd159a3ab259a28d8e61f139431716bf6ec07b9ee42ff50e01749d 870 kind=1
+module clo-b5958bdf88db4e64 clo-b5958bdf88db4e64.wasm sha256:34f560a6ee897be6d4a76bd72d5166675f525648bdabf7fa4dcd9a53102b1bc5 426 kind=1 cid=clo-b5958bdf88db4e64 capc=0 argc=1
+module meta meta.wasm sha256:cc74f14505459c345dbfeb6ed193c71f2f3aac1d27c55b3774ceaa472660e253 717 kind=0
+leaf fn 0 "string?"
+leaf fn 1 "vs.cost.axioms/esc"
+leaf fn 2 "map?"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "clo-b5958bdf88db4e64"
+leaf fn 5 "map"
+leaf fn 6 "into"
+leaf fn 7 "vector?"
+leaf fn 8 "vs.cost.axioms/escaped"
+leaf fn 9 "make-fn-value"
+leaf fn 10 "mapv"
+leaf clo-b5958bdf88db4e64 0 "nth"
+leaf clo-b5958bdf88db4e64 1 "vs.cost.axioms/escaped"
+leaf meta 0 "vs.cost.axioms/escaped"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01escaped"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

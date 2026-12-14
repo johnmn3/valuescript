@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/ty-id-t
+source src/vs/analyzer.vs
+span sha256:62cb135d3c1400db85788f486a93cabf34de14965967883636372c744b20f877 523
+module fn fn.wasm sha256:9a10210a8fd0d73d361109b308d16bf85279c31c7dd2ed0f1dde6648f7a417bc 1891 kind=1
+leaf fn 0 ":long"
+leaf fn 1 "values-equal"
+leaf fn 2 ":double"
+leaf fn 3 ":boolean"
+leaf fn 4 ":char"
+leaf fn 5 ":keyword"
+leaf fn 6 ":string"
+leaf fn 7 "vector?"
+leaf fn 8 "nth"
+leaf fn 9 ":or"
+leaf fn 10 "count"
+leaf fn 11 ":nil"
+leaf fn 12 ":tuple"
+leaf fn 13 ":named"
+leaf fn 14 ":struct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

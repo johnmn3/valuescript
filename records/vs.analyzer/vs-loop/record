@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/vs-loop
 source src/vs/analyzer.vs
-span sha256:b4680c3c9db4fc64b0fd62d6f5f61f93b0d9a3114b73cbe24bc2885630430cb6 1731
-module fn fn.wasm sha256:216cb6751cdc829e59f3449e5ba719e4f22664327a4022d3189329a50372a958 3260 kind=1
+span sha256:73166ab66388937776030f0f4490a7ff6eca46849ebbe3553c6fb0fee74e7a60 1755
+module fn fn.wasm sha256:90495cdec9810350b1105d2a4126947c9b0a2416dcb48abbd73d71f4d9f4536f 3304 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/simple-bindings"
 leaf fn 2 "vs.analyzer/cvw-loop-form"
@@ -19,14 +19,16 @@ leaf fn 12 "vs.analyzer/make-form-vector"
 leaf fn 13 "vs.analyzer/recur-arity"
 leaf fn 14 "vs.analyzer/accumulator-count"
 leaf fn 15 "vs.analyzer/lu-loop-form"
-leaf fn 16 "js-length"
-leaf fn 17 "values-equal"
-leaf fn 18 "vs.analyzer/vs-child-opts"
-leaf fn 19 "vs.analyzer/vs-analyze-stmts"
-leaf fn 20 "vs.analyzer/loop-budget"
-leaf fn 21 "vs.analyzer/sbv-loop-form"
-leaf fn 22 "vs.analyzer/loop-destructure-form"
+leaf fn 16 "l21"
+leaf fn 17 "vs.analyzer/pass-fire!"
+leaf fn 18 "js-length"
+leaf fn 19 "values-equal"
+leaf fn 20 "vs.analyzer/vs-child-opts"
+leaf fn 21 "vs.analyzer/vs-analyze-stmts"
+leaf fn 22 "vs.analyzer/loop-budget"
+leaf fn 23 "vs.analyzer/sbv-loop-form"
+leaf fn 24 "vs.analyzer/loop-destructure-form"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

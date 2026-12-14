@@ -1,0 +1,29 @@
+vs-record 1
+name clo-1df0306946dd8712
+source vendor/eve/src/eve/fsync.cljc
+span sha256:64438c35657206e35d46fbe58ec1cb21359b7d257c402be28c2a6cacff4c095e 1487
+module clo-1df0306946dd8712 clo-1df0306946dd8712.wasm sha256:7e8647e374e8908c3a95f5fd618d4102e5481fceec9f8f08830d8b5097368ab6 1957 kind=1 cid=clo-1df0306946dd8712 capc=1 argc=2 arity=67
+leaf clo-1df0306946dd8712 0 "nth"
+leaf clo-1df0306946dd8712 1 "eve.fsync/EXT4_SUPER_MAGIC"
+leaf clo-1df0306946dd8712 2 "lookup-value"
+leaf clo-1df0306946dd8712 3 "eve.fsync/XFS_SUPER_MAGIC"
+leaf clo-1df0306946dd8712 4 "vs.core/rt-setof-own"
+leaf clo-1df0306946dd8712 5 "contains?"
+leaf clo-1df0306946dd8712 6 "=="
+leaf clo-1df0306946dd8712 7 "vs.core/rt-vec-lit"
+leaf clo-1df0306946dd8712 8 "eve.fsync/trusted"
+leaf clo-1df0306946dd8712 9 "deref"
+leaf clo-1df0306946dd8712 10 "vs.core/rt-get-door"
+leaf clo-1df0306946dd8712 11 "vs.core/prog--get--2"
+leaf clo-1df0306946dd8712 12 "vs.core/num-equals"
+leaf clo-1df0306946dd8712 13 "conj"
+leaf clo-1df0306946dd8712 14 "vs.core/rt-win-open"
+leaf clo-1df0306946dd8712 15 "vs.core/rt-win-q1"
+leaf clo-1df0306946dd8712 16 "vs.core/rt-win-q2"
+leaf clo-1df0306946dd8712 17 "assoc"
+leaf clo-1df0306946dd8712 18 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-1df0306946dd8712 19 "dissoc"
+leaf clo-1df0306946dd8712 20 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-1df0306946dd8712 21 "vs.core/num-inc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

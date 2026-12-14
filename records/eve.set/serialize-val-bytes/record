@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/serialize-val-bytes
 source vendor/eve/src/eve/set.cljc
 span sha256:ca30a2d0b1eb2bebc9918089177c3d4884de4f48eb51e85e803b42676d83264c 280
-module meta meta.wasm sha256:f95ba5b660fed984a1957d507018478715a8d01cfd7caad08ca6760269713541 1064 kind=0
+module meta meta.wasm sha256:9363dc687287abe7c6a1d72b7b22049b98287cab181ca975a980f7a42bfe541d 1074 kind=0
 module fn fn.wasm sha256:93b17cbe5b1d23820bb1483e14433b5535fdc21e0ee1bbcff8c3cfe7afc3ddfb 482 kind=1 arity=66
 leaf meta 0 "eve.set/serialize-val-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,12 +17,13 @@ leaf meta 9 "A set's elements are keys: the set hashes and compares their bytes,
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01_sio"
 leaf meta 12 "\x01v"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value->eve-bytes"
 inline eve.codec/encode-key
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

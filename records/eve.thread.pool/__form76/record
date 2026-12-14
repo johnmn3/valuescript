@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.pool/__form76
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:24312136c0ac5a4ac06ff2ba4f706ab7d6fa58f03405be05e7b6f459522295a2 296
+module meta meta.wasm sha256:a406e187ce6183a76386f4fb613f0b7138b3d77feaa56ee822396a44ea51efc3 501 kind=0
+leaf meta 0 "eve.thread.pool/schedule-with-fixed-delay!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

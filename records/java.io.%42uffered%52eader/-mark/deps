@@ -1,0 +1,9 @@
+<
+assoc
+get
+java.io.BufferedReader/ensure-open
+java.io.BufferedReader/spill!
+java.io.Reader/-st
+reset!
+vs.interop/throw!
+vs.macros/defn-core

@@ -1,0 +1,37 @@
+vs-record 1
+name vs.cost.infer/lf*
+source src/vs/cost/infer.vs
+span sha256:0f2bde66d7338a44060e01f31a3458a79924bdfe287c8ed949bdaa07d74de1f7 92
+module fn fn.wasm sha256:f31d3435e5aed396bcfcf1202fae184f2c6c582092ac3832546f9b30f95f5408 573 kind=1
+module clo-815f39bd6fa94d68 clo-815f39bd6fa94d68.wasm sha256:6ad32cb4a759f11d0e25c28c742e94dcf7c72c1af0d0604c4377c40b596dedb2 418 kind=1 cid=clo-815f39bd6fa94d68 capc=1 argc=1
+module meta meta.wasm sha256:7bf148ebf9477e49218b4315947adb093e7797a30cf3f0fe2df9cb2d14a09041 719 kind=0
+leaf fn 0 "\x02:const"
+leaf fn 1 "get"
+leaf fn 2 "vs.cost.infer/r*"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "clo-815f39bd6fa94d68"
+leaf fn 5 "\x02:coef"
+leaf fn 6 "map"
+leaf fn 7 "into"
+leaf fn 8 "vs.cost.infer/lf"
+leaf clo-815f39bd6fa94d68 0 "nth"
+leaf clo-815f39bd6fa94d68 1 "vs.cost.infer/r*"
+leaf meta 0 "vs.cost.infer/lf*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lf*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

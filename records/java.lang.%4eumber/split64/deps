@@ -1,0 +1,12 @@
+*
++
+-
+/
+<
+=
+java.lang.Number/floor-num
+java.lang.Number/two32
+vs.core/rt-litbits-hi
+vs.core/rt-litbits-lo
+vs.core/rt-litkind
+vs.macros/defn-core

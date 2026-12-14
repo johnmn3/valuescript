@@ -6,4 +6,4 @@ module fn fn.wasm sha256:bc0ac2a7b9a0a4d4801bd3dcf4648dfae21dfaa34e7d3f7fddfbb3f
 leaf fn 0 "bit-xor"
 leaf fn 1 "vs.core/prog-h-bit-arity"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,10 +2,10 @@ vs-record 1
 name eve.map/collect-retire-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:35d09f1ca8509b1da0ea2f4aebdbd781d2c7b498216794915e8a87940ee2a2b5 1819
-module meta meta.wasm sha256:b77b1d70244cc2cc6fd29daf3ec92387b6ea84d996def0b420c5684c457fd805 1014 kind=0
+module meta meta.wasm sha256:c99bd3d416c77e9952da5717b1343005aa037b8b345f4704412432540194a046 1023 kind=0
 module value value.wasm sha256:127963a4b29fb4ea4c43b8181564a3ea51b7d36b210d22d81d4dcce73c750675 530 kind=2
 module meta.1 meta.1.wasm sha256:41b9e003982c3f8e284c36fa09b6b73920eb492e8a5b3021fd57fad713e569b8 722 kind=0
-module fn fn.wasm sha256:72c71a49fe70cc2de5fe1fac90e02cefc4beae4f8ea82cbf95a6d37b15c6c7e7 4616 kind=1 arity=66
+module fn fn.wasm sha256:b44086af7b455c48f42e054837363145382349931301e28dc84567c74e9a921d 4616 kind=1 arity=66
 leaf meta 0 "eve.map/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,10 +19,11 @@ leaf meta 9 "Collect all slab offsets that would be freed by -sab-retire-diff!.\
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01old-map"
 leaf meta 12 "\x01new-value"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.map/collect-retire-diff-offsets"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -64,7 +65,7 @@ leaf fn 21 "vs.core/num-not-equals"
 leaf fn 22 "conj"
 leaf fn 23 "transient"
 leaf fn 24 "volatile!"
-leaf fn 25 "clo-f82067d86069580d"
+leaf fn 25 "clo-7d3b3936480bd19e"
 leaf fn 26 "deref"
 leaf fn 27 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
@@ -72,4 +73,4 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.map/eve-hash-map?
 inline eve.slab-io/read-i32
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

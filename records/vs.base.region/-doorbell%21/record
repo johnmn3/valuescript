@@ -2,8 +2,7 @@ vs-record 1
 name vs.base.region/-doorbell!
 source src/vs/base/region.vs
 span sha256:61619f451fc2c983308be9a406578495be9148a21af719ffed191c57eabe8f79 423
-order 1000000
-module fn fn.wasm sha256:01907aa03a36fba6b4059286b9a15bcdb487ca7db91047be0a0e59c299dc8389 1218 kind=1 arity=64
+module fn fn.wasm sha256:d7b785441d76eb937285c0d3374454000e02cef21c960694d2f5e8f104b256f9 1212 kind=1 arity=64
 leaf fn 0 "VS_EVE_DOORBELL"
 leaf fn 1 "System/getenv"
 leaf fn 2 "vs.mmap: no embedder serves the doorbell \xe2\x80\x94 run the program under vs-eve-host (vs/hosts/eve-mmap)"
@@ -16,4 +15,4 @@ leaf fn 8 "values-not-equal"
 leaf fn 9 "vs.mmap: the doorbell is not served (version word is not 1)"
 leaf fn 10 "\x02:doorbell"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -20,7 +20,6 @@ eve.thread.cell/routed
 eve.thread.cell/unblock-running!
 eve.thread.cell/wait-wake!
 eve.thread.descriptor/done?
-get
 list
 not
 vs.core/num-add
@@ -28,10 +27,13 @@ vs.core/num-le
 vs.core/num-min
 vs.core/num-neg?
 vs.core/num-sub
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core

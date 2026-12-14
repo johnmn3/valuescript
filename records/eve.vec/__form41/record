@@ -1,0 +1,10 @@
+vs-record 1
+name eve.vec/__form41
+source vendor/eve/src/eve/vec.cljc
+span sha256:8c5146f44e20fcd58cf3b506b49b4f09569edab916f69f0f4ac2fc8112be92e2 414
+module meta meta.wasm sha256:ece9a1b5799a618a775f6e2cbf5f416574edb4271c677eb1ac341c0937879ea8 476 kind=0
+leaf meta 0 "eve.vec/last-leaf"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ty-any?
+source src/vs/analyzer.vs
+span sha256:620aa5791473c364f8e21a3f4bcdd5e4eb5b677b85244dbc306a8a36edcb263a 62
+module fn fn.wasm sha256:7bfef72a26b21fc402231dc8d682cbf75f643c051c61e29f1fc212dd444101b3 493 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "nth"
+leaf fn 2 ":any"
+leaf fn 3 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

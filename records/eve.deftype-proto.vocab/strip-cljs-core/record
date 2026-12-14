@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/strip-cljs-core
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:51b85f3bf00c3f67d6145be8f1a21b67f6b3da6cc7d956eef095dbf9f73ff810 207
-module meta meta.wasm sha256:9de877f5aea5bc1f37f1aeb3771a9ea7bf038c480c310691f5ae2b00de2f91ce 897 kind=0
+module meta meta.wasm sha256:b0a001260adb1f7024c9168e9bb6ee1ee6484022cb481f0a8ef48f42085c99a9 911 kind=0
 module fn fn.wasm sha256:dde26669a27a44403fe28083b507ac20c6ecd16bafbb9dfd82a91ca207b71fc6 736 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/strip-cljs-core"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "cljs.core/ICounted \xe2\x86\x92 ICounted (a body may name ClojureScript's protocols\x0a   qualified)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sym"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "symbol?"
 leaf fn 1 "cljs.core"
 leaf fn 2 "namespace"
@@ -27,4 +28,4 @@ leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "name"
 leaf fn 5 "symbol"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
