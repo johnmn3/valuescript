@@ -10038,7 +10038,7 @@
 
 ;; ── the summary as data (§2.1, §2.2): what the test surface and the other units read ──
 (defn eo-labels-set [bits]
-  (loop [i 0 s (hash-set)]
+  (loop [i 0 s #{}]
     (if (< i 7) (recur (+ i 1) (if (eo-has? bits (eo-label-bit i)) (vs.core/rt-set-assoc s (keyword (eo-label-name i))) s)) s)))
 (defn eo-target-data [t]   ;; "p0.code" → [:p 0 :code] · "g:ns/x" → [:g "ns/x"] · "f:a" → [:free "a"]
   (cond
@@ -10048,13 +10048,13 @@
             (loop [i 1 out (vector :p (eo-int (nth s 0)))]
               (if (< i (count s)) (recur (+ i 1) (conj out (keyword (nth s i)))) out)))))
 (defn eo-cells-set [cells]
-  (loop [i 0 s (hash-set)]
+  (loop [i 0 s #{}]
     (if (< i (count cells))
       (let [c (nth cells i)]
         (recur (+ i 1) (vs.core/rt-set-assoc s (vector (if (string-starts-with? c "r:") :r :w) (eo-target-data (substring-from c 2))))))
       s)))
 (defn eo-latent-set [bits]
-  (loop [i 0 s (hash-set)] (if (< i 30) (recur (+ i 1) (if (eo-lat? bits i) (vs.core/rt-set-assoc s i) s)) s)))
+  (loop [i 0 s #{}] (if (< i 30) (recur (+ i 1) (if (eo-lat? bits i) (vs.core/rt-set-assoc s i) s)) s)))
 (defn eo-result-data [r]
   (cond
     (= r "fresh") :fresh
