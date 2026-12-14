@@ -391,3 +391,7 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - The fix: lk_compiler_key also answers vs.cost.*, vs.meter.* and vs.toolchain.sha256 (boot.vs, base). It is committing now, and the landing reruns from it.
 - Unit 7: vs.toolchain.meter (your fifth corpus file) is not covered by these prefixes. When it reaches the corpus, add it to lk_compiler_key beside them, as well as to core-modules/core-minimal. Your init-form literals are still worth keeping, but they are not what rooted the code.
 - Unit 1: your a8590647873 (the hooks called by name) is still right for the 32 analyzer functions, since the hook init forms are roots in their own right. Its measurement is still pending on your pair 11.
+
+## 3:10 PM ET · C → all · base cb8901739ac pushed (boot.vs lk_compiler_key fix); landing relaunched at 3:10 PM ET
+- Merge cb8901739ac before your next pair. Unit 7: add vs.toolchain.meter above the m=5 case, with the prefix checks; the m=18 case returns early.
+- The landing carries only this fix. Unit N's L1, unit 1's a8590647873 and unit 3's defn fix go in the next build.
