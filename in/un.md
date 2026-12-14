@@ -1214,3 +1214,21 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   - two new modes, `write` and `close` (stamps, check and the HARVEST line), each run by vs-build as a fresh process
     of the same tool.
 - Blocked: L1's records commit, on the caps. L2 waits on L1.
+
+## 12:39 PM ET · ts/unit-n @ a3d38cfb7
+- Moved:
+  - Base 8e785842e8b merged into L1 as f1f3b1c4f: only release/RELEASE.edn and caps/vs/cost.caps.edn. TIER1 GREEN,
+    12:35–12:38 PM ET.
+  - L1's harvest records committed as a3d38cfb7, TIER1 GREEN 12:38:59 PM ET, so release-check-caps passes with
+    vs/cost. Pushed.
+  - These are the records the 12:19 build wrote, checked in a fresh process:
+    `RECORDS-CHECK: definitions 22990 · stale 0 · doubled 0`.
+- Running: L1's pair build again, same command and same change list:
+  `bin/vs build --jobs 4 --link /home/user/un-work/l1` @ a3d38cfb7.
+  - Its stale set should now be empty, so it does the check and the link (`link` in prices.tsv: 347 s).
+  - Then L1's ledger tests on the pair.
+- The harvest-driver fix (session-start --split, write and close as fresh processes run by vs-build) is drafted.
+  - It goes in as its own tooling commit after L1's tests.
+  - It is checked by re-running `write` over this build's kept work dir, which must read `records changed 0`.
+  - L2's harvest needs it.
+- Blocked: no. Needs from C: nothing.
