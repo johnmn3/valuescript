@@ -26185,7 +26185,12 @@
                         (when (if (nil? (deref found)) (some? m) false)
                           (cond (= (.-op m) "call")
                                 (let [hn (ty-var-name (ty-node (.-fn m))) as (ty-kids (.-args m))]
-                                  (if (if (= hn "vs.core/rt-var-of-fn") (< 0 (count as)) false)
+                                  ;; never the bare text (ty-prelude's note): a bare "vs.core/rt-var-of-fn" here keyed
+                                  ;; rt-var-of-fn's closure row, made it an invoke.d1 arm, and the core's walk took the
+                                  ;; coarse fallback (the landing of 4a1a7c12c1e, 2026-12-14: E 2017 44866 33661825 0,
+                                  ;; path … invoke/d1 -> rt-var-of-fn -> var_fn -> fnval -> clo0 -> clo-new; global 6122,
+                                  ;; read by this closure and invoke/d1 only)
+                                  (if (if (= hn (subs "vs.core/rt-var-of-fn " 0 20)) (< 0 (count as)) false)
                                     (reset! found (ty-str-lit (nth as 0)))
                                     (doseq [a as] (walk a))))
                                 (= (.-op m) "map") (doseq [k (ty-kids (.-keys m))] (walk k))))))]
