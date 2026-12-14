@@ -6506,7 +6506,7 @@
 ;;   callee that does not qualify leaves F shared, and the let is analyzed as written. Calls link directly
 ;;   (lu-fresh's note: a with-redefs does not reach a compiled caller), so the copy holds at run time as ZH's NAME__zh does.
 (declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts esc-syms-in ua-let-form1 zh-half
-         zh-on? zh-loop-site zh-helpers zh-caps-emitted zh-n zh-site-vars zh-hoist-lets)
+         zh-on? zh-loop-site zh-helpers zh-caps-emitted zh-n zh-site-vars zh-hoist-lets zh-var-check)
 (defn esc-l [acc] (make-list acc))
 (defn esc-sym-is? [x nm] (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) nm) false) false))
 ;; every symbol name in a binding position of x (let / loop / fn params / doseq … vectors, destructuring included), onto acc
@@ -6549,11 +6549,22 @@
     :else x))
 (def esc-n (atom 0))
 (defn esc-fresh [stem] (do (reset! esc-n (+ (deref esc-n) 1)) (ua-sym (str stem "--vs-esc" (deref esc-n)))))
+;; U3 step 9 · THE SEEN CALLEE GUARDED (C's ruling (a), 2026-12-13, out/u3.md). An inlined helper is a copy of its body,
+;; so the site is guarded on the helper's var as ZH's copies are (zh-guard): a redefined helper runs the let as written.
+;; The caps are made before the root form's splice (esc-cap-top, below auto-walk's walks); a callee with no cap is
+;; not inlined. esc-inl-heads: the callees one candidate's rewrite inlined (bare names)
+(def esc-inl-heads (atom []))
+(defn esc-name-in? [v s] (loop [i 0] (if (< i (count v)) (if (= (nth v i) s) true (recur (+ i 1))) false)))
+(defn esc-capped? [hn ns]   ;; zh-cap!'s name for the bare h of this namespace, made
+  (let [seen (deref zh-caps-emitted)
+        cn (str (vs.analyzer-scope/nsc-name ns) "/" hn "__zhcap")]
+    (if (nil? seen) false (loop [i 0] (if (< i (form-count seen)) (if (= (form-nth seen i) cn) true (recur (+ i 1))) false)))))
 ;; THE SEEN CALLEE: the call x = (h a…) inlined, or nil. lets: the enclosing let form (its binders the call site's locals)
 (defn esc-inline-call [x hn c lets scope ns]
   (let [d (deref agg-defs)
         e (if (or (nil? d) (local-head? hn scope) (ua-names-has? (esc-binders lets (reader-accum-new)) hn)
-                  (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn)))
+                  (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn))
+                  (not (esc-capped? hn ns)))   ;; U3 step 9: no cap, no guard, no copy
             nil
             (f6-direct-def-ent d (str (vs.analyzer-scope/nsc-name ns) "/" hn)))
         parts (if (nil? e)
@@ -6566,7 +6577,7 @@
         body (if (nil? parts) nil (form-nth parts 1))
         np (if (nil? ps) -1 (form-count ps))
         _ (if (esc-trace?)
-            (esc-trace! (str "inline " hn ": defs " (if (nil? d) "none" "kept") ", entry " (if (nil? e) "none" "found")
+            (esc-trace! (str "inline " hn ": cap " (if (esc-capped? hn ns) "made" "none") ", defs " (if (nil? d) "none" "kept") ", entry " (if (nil? e) "none" "found")
                              ", parts " (if (nil? parts) "none" "read") ", params " np " for " (- (form-count x) 1)))
             nil)]
     (if (if (= np (- (form-count x) 1))
@@ -6595,8 +6606,11 @@
                                (if (if (local-head? f scope) true (ua-names-has? site f)) false (recur (+ j 1)))))
                            true))))]
         (if hyg
-          ;; every param renamed to a fresh name first, so a substituted argument (c) never meets a later param's name
-          (loop [j 0 b body gs (reader-accum-new)]
+          ;; every param renamed to a fresh name first, so a substituted argument (c) never meets a later param's name;
+          ;; hn joins the candidate's inlined callees (esc-sra-let guards the let on their vars)
+          (do
+           (reset! esc-inl-heads (let [v (deref esc-inl-heads)] (if (esc-name-in? v hn) v (conj v hn))))
+           (loop [j 0 b body gs (reader-accum-new)]
             (if (< j np)
               (let [g (esc-fresh (js-nth pnames j))]
                 (recur (+ j 1) (esc-subst b (js-nth pnames j) g) (reader-accum-push gs g)))
@@ -6606,7 +6620,7 @@
                     (if (esc-sym-is? a c)
                       (recur (+ j 1) (esc-subst b (reader-symbol-name g) a) binds)
                       (recur (+ j 1) b (reader-accum-push (reader-accum-push binds g) a))))
-                  (if (= (js-length binds) 0) b (esc-l (accumulator-3 (reader-symbol "let") (make-vector binds) b)))))))
+                  (if (= (js-length binds) 0) b (esc-l (accumulator-3 (reader-symbol "let") (make-vector binds) b))))))))
           (do (if (esc-trace?) (esc-trace! (str "inline " hn ": not hygienic")) nil) nil)))
       nil)))
 ;; x with every seen-callee call that receives the candidate c bare inlined (depth-bounded); quoted forms left alone
@@ -6673,6 +6687,42 @@
     (form-vector? x) (let [n (form-count x)] (make-vector (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-sra-rw (form-nth x j) c m locs))) a))))
     (or (form-map? x) (form-set? x)) (do (if (form-mentions? x c) (ua-refuse! "r12") nil) x)
     :else x))
+;; the let's guard: the callees every accepted candidate's rewrite inlined, and those candidates' binding indexes
+(def esc-guard-heads (atom []))
+(def esc-guard-ixs (atom []))
+(defn esc-guard-note! [i]   ;; the candidate at binding index i is taken: its inlined callees join the let's guard
+  (let [hs (deref esc-inl-heads)]
+    (if (< 0 (count hs))
+      (do (reset! esc-guard-ixs (conj (deref esc-guard-ixs) i))
+          (reset! esc-guard-heads
+                  (loop [k 0 g (deref esc-guard-heads)]
+                    (if (< k (count hs)) (recur (+ k 1) (if (esc-name-in? g (nth hs k)) g (conj g (nth hs k)))) g))))
+      nil)))
+;; the let as written, each guarded candidate's init as (do init): not a map literal, so ESC never takes it again
+(defn esc-fallback [form ixs]
+  (let [bv (form-nth form 1)
+        nb (form-count bv)
+        bv2 (make-vector (loop [j 0 a (reader-accum-new)]
+                           (if (< j nb)
+                             (recur (+ j 1) (reader-accum-push a (if (if (= 1 (bit-and j 1)) (esc-name-in? ixs (- j 1)) false)
+                                                                   (esc-l (accumulator-2 (reader-symbol "do") (form-nth bv j)))
+                                                                   (form-nth bv j))))
+                             a)))]
+    (esc-l (mx-acc-onto (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth form 0)) bv2) form 2 (form-count form)))))
+;; zh-guard's shape over caps esc-cap-top made: (if (and <each callee's var holds its cap>) rewritten as-written)
+(defn esc-guard [heads fast slow]
+  (let [n (count heads)
+        tst (loop [i (- n 2) t (zh-var-check (vs.reader-host/sym (nth heads (- n 1)) nil))]
+              (if (>= i 0)
+                (recur (- i 1) (esc-l (accumulator-4 (reader-symbol "if") (zh-var-check (vs.reader-host/sym (nth heads i) nil)) t false)))
+                t))]
+    (esc-l (accumulator-4 (reader-symbol "if") tst fast slow))))
+(defn esc-guarded [form cur]   ;; the rewritten let cur, under the guard when a taken candidate inlined a callee
+  (let [hs (deref esc-guard-heads)]
+    (if (< 0 (count hs))
+      (do (if (esc-trace?) (esc-trace! (str "inline guarded on " (count hs) " var(s)")) nil)
+          (esc-guard hs cur (esc-fallback form (deref esc-guard-ixs))))
+      cur)))
 ;; THE CELL MAP over the let `form`: the rewritten let, or nil when no binding qualifies
 (defn esc-sra-let [form uname scope ns]
   (if (if (= uname "let") (if (java-lowering? ns) (ls-core-name? "get" scope ns) false) false)
@@ -6680,8 +6730,8 @@
           bv (if (> n 2) (form-nth form 1) nil)
           nb (if (if (nil? bv) false (form-vector? bv)) (form-count bv) 0)]
       (if (if (> nb 0) (esc-even? nb) false)
-        ;; st: [bindings-accum body-accum], one candidate at a time
-        (loop [i 0 off 0 cur form hit false]
+        ;; st: [bindings-accum body-accum], one candidate at a time; the let's guard starts empty (U3 step 9)
+        (loop [i 0 off 0 cur form hit (do (reset! esc-guard-heads []) (reset! esc-guard-ixs []) false)]
           (if (< i nb)
             (let [cbv (form-nth cur 1)
                   cnb (form-count cbv)
@@ -6702,6 +6752,7 @@
                   later (if (>= ci 0) (loop [j (+ ci 2)] (if (< j cnb) (if (esc-sym-is? (form-nth cbv j) c) true (recur (+ j 2))) false)) true)]
               (if (if (>= ci 0) (not later) false)
                 (let [_ (reset! ua-bad false)
+                      _h (reset! esc-inl-heads [])
                       m v
                       ne (zh-half (form-count m))
                       locs (make-vector (loop [j 0 a (reader-accum-new)] (if (< j ne) (recur (+ j 1) (reader-accum-push a (esc-fresh c))) a)))
@@ -6718,9 +6769,10 @@
                              (if (< j cn) (recur (+ j 1) (reader-accum-push a (esc-sra-rw (esc-inline (form-nth cur j) c cur scope ns 0) c m locs))) a))]
                   (if (deref ua-bad)
                     (recur (+ i 2) off cur hit)
-                    (recur (+ i 2) (+ off (- (+ ne ne) 2)) (esc-l body) true)))
+                    (do (esc-guard-note! i)
+                        (recur (+ i 2) (+ off (- (+ ne ne) 2)) (esc-l body) true))))
                 (recur (+ i 2) off cur hit)))
-            (do (reset! ua-bad false) (if hit cur nil))))
+            (do (reset! ua-bad false) (if hit (esc-guarded form cur) nil))))
         nil))
     nil))
 ;; the let's value form: a loop carries the cells, anything else is a READ
@@ -19381,6 +19433,14 @@
                 (not (eo-vhas? K k)) (eo-oc-kids x 2 n P false K ns depth)
                 (if stmt (if (nil? (eo-oc-lin-op (form-nth x 2))) false (not (zh-kids-mention? x 3 P))) false) nil
                 :else (do (eo-oc-bad! k) (eo-oc-kids x 2 n P false K ns depth))))
+          ;; (vreset! (:k F) v): k not a candidate is F read by key and v a value; a candidate's cell replaced whole is
+          ;; no rule here, so that key alone is refused (vreset! is a builtin macro: the macro rule below refused every key)
+          (if (= hn "vreset!") (< 2 n) false)
+            (let [k (eo-oc-key-of (form-nth x 1) P)]
+              (cond
+                (nil? k) (eo-oc-kids x 1 n P false K ns depth)
+                (not (eo-vhas? K k)) (eo-oc-kids x 2 n P false K ns depth)
+                :else (do (eo-oc-bad! k) (eo-oc-kids x 2 n P false K ns depth))))
           (if (if (nil? hn) false (eo-oc-read-hn? hn)) (if (< 1 n) (not (nil? (eo-oc-deref-of (form-nth x 1) P))) false) false)
             (eo-oc-kids x 2 n P false K ns depth)
           (if (= hn "deref") (if (= n 2) (not (nil? (eo-oc-key-of (form-nth x 1) P))) false) false)
@@ -19613,6 +19673,86 @@
         form
         (do (if (eo-trace?) (eo-trace! (str "constructor seen in " (f1-top-name form))) nil) w)))
     form))
+;; U3 step 9 · THE SEEN CALLEE's caps (C's ruling (a), 2026-12-13). ESC inlines a unit defn's body where it analyzes the
+;; let, after this root form's helpers are spliced, so the guard's caps are made here, before the splice: every call
+;; (h … c …) of the root form whose argument c is a bare name one of its lets binds to a keyword-keyed map literal, h a
+;; unit defn of this namespace esc-inline-call could take (agg-defs; not dynamic / macro / twice defined / --vs-redef;
+;; not the root form's own def, whose var the cap would read before it is defined), gets h's cap (zh-cap!), and so do
+;; the calls in h's body that hand on one of h's params, four deep (esc-inline's depth). esc-inline-call inlines only a
+;; callee whose cap is made; a cap ESC does not use is one def of the var's value, read by nothing.
+(def esc-cap-seen (atom []))
+(defn esc-bare-name [x] (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (reader-symbol-name x) nil) nil))
+(defn esc-kw-map? [v]   ;; a map literal with at least one key, every key a keyword
+  (if (form-map? v)
+    (if (< 0 (form-count v))
+      (loop [j 0] (if (< j (form-count v)) (if (reader-keyword? (form-nth v j)) (recur (+ j 2)) false) true))
+      false)
+    false))
+(defn esc-map-names [x acc]   ;; every name a let in x binds to such a literal, onto the vector acc
+  (if (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+    (let [n (form-count x)
+          acc (if (if (= (ua-hn x) "let") (if (< 2 n) (form-vector? (form-nth x 1)) false) false)
+                (let [bv (form-nth x 1)]
+                  (loop [j 0 a acc]
+                    (if (< (+ j 1) (form-count bv))
+                      (recur (+ j 2) (let [s (esc-bare-name (form-nth bv j))]
+                                       (if (if (nil? s) false (esc-kw-map? (form-nth bv (+ j 1)))) (conj a s) a)))
+                      a)))
+                acc)]
+      (loop [j 0 a acc] (if (< j n) (recur (+ j 1) (esc-map-names (form-nth x j) a)) a)))
+    acc))
+(declare esc-cap-calls)
+(defn esc-cap-callee! [hn ns depth]   ;; hn's cap, then the calls in its body that hand on one of its params
+  (let [d (deref agg-defs)
+        q (str (vs.analyzer-scope/nsc-name ns) "/" hn)
+        mk (str q "@" depth)
+        e (if (or (nil? d) (= q (deref f1-walk-q)) (esc-name-in? (deref esc-cap-seen) mk)
+                  (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn)))
+            nil
+            (f6-direct-def-ent d q))
+        parts (if (nil? e)
+                nil
+                (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+                        (f6-direct-flag? (form-nth e 2) :twice-defined))
+                  nil
+                  (f6-row-defn-parts (form-nth e 1))))]
+    (if (nil? parts)
+      nil
+      (let [ps (form-nth parts 0)
+            pn (loop [j 0 a []]
+                 (if (< j (form-count ps))
+                   (recur (+ j 1) (let [p (esc-bare-name (form-nth ps j))] (if (if (nil? p) true (= p "&")) a (conj a p))))
+                   a))]
+        (reset! esc-cap-seen (conj (deref esc-cap-seen) mk))
+        (zh-cap! (vs.reader-host/sym hn nil) ns)
+        (if (if (< (+ depth 1) 4) (< 0 (count pn)) false) (esc-cap-calls (form-nth parts 1) pn ns (+ depth 1)) nil)))))
+(defn esc-cap-calls [x cs ns depth]   ;; each call in x that hands a name of cs on bare (quoted forms left alone)
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            hs (if (< 0 n) (form-nth x 0) nil)
+            hn (if (reader-symbol? hs)
+                 (if (nil? (reader-symbol-ns hs))
+                   (reader-symbol-name hs)
+                   (if (= (reader-symbol-ns hs) (vs.analyzer-scope/nsc-name ns)) (reader-symbol-name hs) nil))
+                 nil)]
+        (if (if (= hn "quote") true (= hn "syntax-quote"))
+          nil
+          (do (if (if (nil? hn)
+                    false
+                    (loop [j 1]
+                      (if (< j n)
+                        (let [a (esc-bare-name (form-nth x j))] (if (if (nil? a) false (esc-name-in? cs a)) true (recur (+ j 1))))
+                        false)))
+                (esc-cap-callee! hn ns depth)
+                nil)
+              (loop [j 0] (if (< j n) (do (esc-cap-calls (form-nth x j) cs ns depth) (recur (+ j 1))) nil)))))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)] (loop [j 0] (if (< j n) (do (esc-cap-calls (form-nth x j) cs ns depth) (recur (+ j 1))) nil)))
+    :else nil))
+(defn esc-cap-top [form ns]
+  (let [cs (esc-map-names form [])]
+    (if (< 0 (count cs)) (do (reset! esc-cap-seen []) (esc-cap-calls form cs ns 0)) nil)))
 (defn auto-walk-analyze [form scope ns opts]
   (let [_eo (eo-note-source-def! form ns)
         _ (reset! auto-walk-busy true)
@@ -19639,6 +19779,8 @@
         ;; ZH (zero-heap): an owned accumulator updated in place, after F5, before F1; its NAME__zh copies and hoisted
         ;; fns go before what F1 makes of the form
         zh (if (zh-on?) (zh-walk-top ow ns) ow)
+        ;; U3 step 9: THE SEEN CALLEE's caps, before the splice (ESC inlines at analysis, after it; java-lowering? is ESC's gate)
+        _esc (if (java-lowering? ns) (esc-cap-top zh ns) nil)
         zhh (deref zh-helpers)
         _ (reset! zh-helpers nil)
         f1z (if (if (f1-on?) (f1-has? zh) false) (f1-walk-top zh ns) zh)

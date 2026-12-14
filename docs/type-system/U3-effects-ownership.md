@@ -669,6 +669,37 @@ own member code, measured only on a linked pair. What is in the source, and wher
   the copied defn's var by `zh-guard`.
 - Pins added: `f1-reads-the-projection` (u3_effect_rows_test), `l21-reads-the-summaries` (u3_ownership_test).
 
+**Amended 2026-12-14, 11:09 AM ET, before the source edit** (steps 8 and 9; source; `ts/unit-3` after the merge of the base
+`9fdefce30cc`, C's 10:57 AM ET note): two producer fixes for probe pair 3's change list (rule 22), each a red that pair
+2's successor measured (`98f2144d`, in/u3.md 9:15 AM ET 2026-12-13: cell_map 51 passed / 5 failed):
+- Step 8, THE OWNED CELL: `eo-oc-check` reads `(vreset! (:k F) v)`. When k is not a candidate key, the form reads F by
+  key and v is checked as a value. When k is a candidate, its cell is replaced whole, which no rule here takes, so k
+  alone is refused and the other keys stay owned. Before, `vreset!` (a builtin macro) reached the macro rule and refused
+  every key, so modi's `grew`, `(vreset! (:depth F) …)`, kept every cell of the state. This is `3c353acde`, written on
+  the other box on 2026-12-13 and never pushed, re-applied from its description. Expected on the pair: an "owned cell"
+  trace line for the modi shape; `the-modi-shape-leaves-the-heap` green (93,521 allocations against its captured twin's
+  87,606 on `98f2144d`; the pin is under half); and the three `shared-state-keeps-its-cells` assertions, which compare
+  against the modi shape's count, green with it.
+- Step 9, THE SEEN CALLEE guarded (ESC), C's ruling (a) of 2026-12-13 (out/u3.md). ESC inlines a helper where it
+  analyzes the let, which is after the root form's helpers are spliced, so the guard's caps cannot be made there. They
+  are made before the splice: `esc-cap-top` (in `auto-walk-analyze`, after ZH, under `java-lowering?` as ESC is) gives
+  each call `(h … c …)` of the root form its cap (`zh-cap!`), where c is a bare name that one of the form's lets binds
+  to a keyword-keyed map literal and h is a unit defn of this namespace (`agg-defs`, not dynamic / macro / twice defined
+  / `--vs-redef`). It does the same for the calls in h's body that hand on one of h's parameters, four deep.
+  `esc-inline-call` then inlines only a callee whose cap is made. `esc-sra-let` puts a candidate whose rewrite inlined a
+  callee under `zh-guard`'s test, on each inlined callee's var. The fallback is the let as written, with the
+  candidate's init written `(do init)` so that ESC does not read the fallback again. Expected:
+  `a-redefined-helper-runs-as-written` green (`uses-tag-op` answers `[0 10 20]` under the redef, as `r-uses-tag-op`
+  does, and `[0 1 2]` without it). The cell map pins (`the-frame-local-rows-hold`, escape_analysis_test's `< 100`) are
+  unchanged: the guard runs once each time the let is entered, outside its loops. A cap that ESC does not use is one def
+  of the var's value, read by nothing. The root form's own def gets no cap (its var is read before it is defined),
+  and a form auto-walk does not walk (one `opt-allow-unresolved` does not mark, a `vs.` namespace, where ESC is off
+  anyway by `java-lowering?`) gets none, so ESC inlines nothing there: a lost rewrite, never a wrong answer.
+Expected on probe pair 3: cell_map 56 passed / 0 failed; effect_rows, in_place and ownership pass as on `98f2144d`
+(244, 14, 47) plus any pin the merge added. Step 10's `VS_OWN=0` leg cannot run through the front: `guest-env-args`
+(src/vs/main/build.vs) still forwards no `VS_OWN` (in/u3.md 5:58 AM ET 2026-12-13; the base unchanged there), so that
+leg runs the builder under wasmtime with `--env VS_OWN=0`, as the 12-13 repro did.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
