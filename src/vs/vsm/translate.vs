@@ -738,12 +738,15 @@
               (recur (inc q) (if (some? p) p tried)))))))))
 
 (defn- def-form
-  "{:form the definition's form :source path :aliases {…}} of ns/nm, or nil when it has no record or its span is not
-   found in its source"
+  "{:form the definition's form :source path :aliases {…}} of ns/nm, or nil when it has no record. A record whose span
+   is not in its source is refused :stale-record: the source changed after the record was minted (MEASURED
+   2026-12-14 at the base 9fdefce30cc: 136 of vs.wasm.backend's 295 records, written by the 12-12 landing 5764db2f2
+   before unit 2's backend.vs edits, read as no record before this reason)"
   [ns nm]
   (let [r (read-record ns nm)
         src (when (some? r) (source-of (:source r)))
         span (when (some? src) (span-text src nm (:sha r) (:len r)))]
+    (when (and (some? r) (nil? span)) (refuse! :stale-record (symbol ns nm)))
     (when (some? span)
       {:form (try (read-string span) (catch :default _ (refuse! :unreadable (symbol ns nm))))
        :source (:source r) :aliases (:aliases src)})))

@@ -802,7 +802,8 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    span's (`eve.bin/varint-len` is a 95-character span of `vendor/eve/src/eve/bin.cljc`). A definition it reaches by
    name is translated once into the program's `vars`; a fn's value is compile data (`bfn`). Refused by name: `:interop`,
    `:spawn`, `:letfn`, `:dynamic-var`, `:dispatch`, `:regex`, `:multi-arity`, `:catch-class`, `:nested-def`,
-   `:unmodelled-fn`, `:unmodelled-form`, `:no-record`, `:unreadable`. Observed: a probe program that required
+   `:unmodelled-fn`, `:unmodelled-form`, `:no-record`, `:stale-record` (a record whose span is not in its source: the
+   source changed after the record was minted; before 2026-12-14 these read as `:no-record`), `:unreadable`. Observed: a probe program that required
    `vs.crypto` printed nothing in 7 minutes (`timeout 420 bin/vs run <probe>`, exit 124, twice); with
    `vs.toolchain.sha256` in its place the same probe answered in 1 min 47 s with the compile.
    **Correction, 2026-12-12: not a hang.** Re-derived at `61cf47e78`, each run alone. A program of `(ns probe1
@@ -833,6 +834,16 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    The model's key hash was checked first, 2:24-2:26 AM ET, against the kernel's own `rt-xxh3-128!` over the same
    canonical bytes: 18 keys of 3 to 16 bytes, equal byte for byte. `vsm_model_test`'s `a-keys-hash-is-the-kernels`
    pins it.
+   **The one probe pair (rule 22), its change list frozen 2026-12-14 before the build.** The base
+   `claude/brave-babbage-fnyrq0` `9fdefce30cc` (C, 10:57 AM ET: every lane on it), merged into `ts/unit-6`
+   (`c8ac63fc6a1`), and unit N's L1 on that base (`ts/unit-n` `7bad44983`: its merge `30aef635f` and two ledger
+   commits), which makes user code's long overflow wrap (PLAN §3a). Unit 6 adds nothing to the corpus here: its
+   commits on this pair are the census fix (`vs.vsm.translate`, `toolchain/vs-prove.vs`) and this document, none of
+   them a corpus file, so the pair is the base and L1. Step 10 (§3) is not on it: its consumer, unit 5's certificate
+   (§6 row 5), is not on this base. The build: `bin/vs build --jobs 4 --link <work>`, alone, in the background, with a
+   log, judged by its own lines (the harvest, the check's `stale 0 · doubled 0`, `linked …`). On the pair, each test
+   alone with `VALUESCRIPT_PATH=<work>/link/byform.wasm`: `vsm_differential_test` (the three wrap assertions must pass),
+   then `vsm_kernel_test`, `vsm_model_test`, `vsm_translate_test`, `vsm_theorems_test`, `vsm_recheck_test`.
 7. **The judgments.** `vs.vsm.typing` (§2.4), with the vocabularies units 1, 3, 4, 5 and 7 hand over (§6). No test turns
    green on this step alone. **Begun 2026-12-11** on `ts/unit-6`: `vs.vsm.typing` declares §2.4's vocabulary for
    group 1 (`VsM.Own`, `VsM.Row`, the `VsM.Ty`/`VsM.Tys` mutual block with P3 §5.2's names and PLAN §4's collections,
