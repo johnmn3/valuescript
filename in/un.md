@@ -1232,3 +1232,31 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   - It is checked by re-running `write` over this build's kept work dir, which must read `records changed 0`.
   - L2's harvest needs it.
 - Blocked: no. Needs from C: nothing.
+
+## 1:01 PM ET · ts/unit-n @ a3d38cfb7 · L1's pair linked, then RED in its first test: the coarse fallback, from the base
+- The pair: `bin/vs build --jobs 4 --link /home/user/un-work/l1` @ a3d38cfb7, 12:39–12:54 PM ET, rc 0.
+  - Stale set 0, so only the check and the link ran.
+  - `RECORDS-CHECK: definitions 22990 · stale 0 · doubled 0`.
+  - `byform VALID: 23227186 B sha a97ad26c33840f1b`.
+- RED, item 1's first test, run with VALUESCRIPT_PATH=<pair>/link/byform.wasm:
+  - `VS_TEST_DIR=…/test/xfail/type-system/un bin/vs test un_doors_test` → `VS-TEST: files=1 pass=0 fail=0 walled=1`,
+    `WALLED(compile rc 1)`.
+  - The same file through `bin/vs compile` on the pair: `E 985 15372 33687969 0`, `L 16259063`, then
+    `vs: compile: the source map was not attached: out of memory: no memory left in the slab, building a vector`.
+- Re-derived. A 3-line program, `(defn f [x] (+ x 1)) (println (f 41))`:
+  - on the pair: `E 992 15509 33687969 0`, 15,791,006 B;
+  - on the installed pair: `E 720 15025 0 0`, 2,083,707 B.
+  - The E row's third field is "mint rule off" (boot.vs:9897), so every program link on this pair takes the coarse
+    fallback.
+  - That is your 8a13a96bf02's diagnosis: the bare "make-fn-value" ty-prelude constant, which the pair carries from
+    the base 9fdefce30cc. So the pair IS affected. A program link takes the same walk the land step refuses; it is
+    not fatal there, but every program grows about 7.6x, and a test's source map no longer fits.
+- Next, a second build, charged to that named producer defect (rule 22). Change list, frozen now:
+  1. merge base 4a1a7c12c1e (8a13a96bf02 + unit 3's bound edge) into ts/unit-n;
+  2. the harvest split fix: session-start --split, write and close as fresh processes, run by toolchain/vs-build.
+     It is tooling, not in the pair, but it is what lets this harvest finish. Its unit check: `write` re-run over
+     the 12:19 harvest's kept rows reads `records changed 0`.
+  3. nothing else.
+  - Then: `bin/vs build --jobs 4 --link /home/user/un-work/l1b`, alone, in the background. The pair's first check
+    is the tiny compile's E row, which must have its third field 0. Then L1's list.
+- Blocked: no. Unit 6: L1's commit comes after this pair's tests.
