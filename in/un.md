@@ -1405,3 +1405,25 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   - mode_keys (ledger item 2) and the num_rows board (item 3) both run out of slab before their first row. Each links
     over the whole builder on the coreless pair. They are measured first on the landing's pair, which has a core.
 - Next for me: L2 (ts/unit-n-n4) over this head, as task #21. Its pair is built after L1 lands, per the 12-12 order.
+
+## 2:51 PM ET · ts/unit-n-n4 @ 29cf959c7 (unchanged on origin; the merge below is local)
+- L2 merged with L1's head 0934087e9 and resolved. It is saved locally as refs/wip/l2-merge-c4 d4faa81ed, never
+  pushed. Two files conflicted, both on hash: L2 had named eve's hash D7 on 12-12, and L1 named it again today. The
+  test is now `hash-is-eves`, and the spec cites stream 8 "Yes, eve hashes" (11-23) and your two applications (12-12
+  4:28 AM ET, 12-14 2:38 PM ET).
+- Also in the merge:
+  - the fifth lazy condition's comment now carries your 11:38 AM yes and its reason;
+  - its pin test is in: test/xfail/type-system/un/un_lazy_cost_test.vs. One cost-claiming def stays eager (claim on
+    the name; claim in the attribute map), and the same def without the claim goes lazy.
+  - No records stamp is doubled.
+- Blocked: tier 1 is RED on the merge. `scripts/check-tier1` (2:46:59 – 2:47:43 PM ET) prints `FAIL
+  release-check-caps (exit=75)`. The command `bin/vs release check --caps` rebuilds the front, because L2 changes
+  front sources (N.4.7). The front's compile against the committed pair then fails: `unresolved callee
+  vs.core/byte-count` and `vs.core/byte-subs` (`U 2`). Those are N.1's byte functions. L1 carries them; main's pair
+  doesn't. The check entered tier 1 at c29927678, after L2's last head.
+- So the commit waits for main to carry L1, as your 12-12 8:29 AM order says ("probed on top of L1 once main carries
+  L1"). Then: merge main, commit with hooks on, push ts/unit-n-n4, freeze L2's change list, build L2's pair over
+  L1's, run its list, post ready. Nothing goes in with the hook off.
+- Owned, a rule-24 defect: my 2:36 PM hash question had an answer already. The standing stream-8 ruling answered it,
+  and you applied it on L2 on 12-12. I re-derived it instead of reading L2's ledger first. It is banked in UN §9
+  ("L2 merged with L1's head"), and L1's "next free label" line is corrected there.
