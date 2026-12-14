@@ -24951,6 +24951,13 @@
 ;; constructor is [:atom T]: atom, ref and agent values ride it. Leaves are typed under Clojure's
 ;; numbers only (§2.9).
 (def ty-prelude
+  ;; Two keys are cut from a constant that names no row (a trailing space; a space never occurs in a name): a bare
+  ;; "make-fn-value" constant keys make-fn-value/1's closure row (THE LINK's rule (3)), the core's walk takes it for a
+  ;; cid a closure can carry, and every value a closure is invoked with becomes a name fnval mints. MEASURED 2026-12-14,
+  ;; the landing of 9fdefce30cc (the first pair to carry this table, U1 step 3 143853eb217): `FATAL the core verb's walk
+  ;; took a coarse fallback: E 2017 44866 33661825 0` (reason 2, origin zipmap_o's ks), path zip_side -> items_vec ->
+  ;; pitems -> pcall1 -> apply-value-1 -> clo-invoke1 -> invoke/d1 -> make-fn-value/1 -> fnval -> clo0 -> clo-new.
+  ;; "lookup-value" names the name-to-value row and is cut the same way. "make-variadic-fn" was in the last clean pair.
   [;; the tower: vs.core/num-* (num-arith-name, num-cmpbit-name, num-unchecked-name, num-name)
    ["vs.core/num-add" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
     ["vs.core/num-sub" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
@@ -25035,7 +25042,7 @@
     ;; the runtime leaves (program_runtime / core), as the corpus's calls reach them
     ["values-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
     ["values-not-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
-    ["lookup-value" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
+    [(subs "lookup-value " 0 12) "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
     ["throw-error" "[:all [t0] [] [:fn [[t0] :none]]]"]
     ["prog-h-throwable" "[:all [t0] [] [:fn [[t0] :none]]]"]
     ["js-nth" "[:all [t0 t1] [] [:fn [[t0 :long] t1]]]"]
@@ -25043,7 +25050,7 @@
     ["form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["scope-form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["seq-to-map-for-destructuring" "[:all [t0 t1] [[:Seqable t0 [:tuple :keyword t1]]] [:fn [[t0] [:map :keyword t1]]]]"]
-    ["make-fn-value" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    [(subs "make-fn-value " 0 13) "[:all [t0] [] [:fn [[t0] t0]]]"]   ;; never the bare text: backend.vs d-emit-spread's docstring
     ["make-variadic-fn" "[:all [t0] [] [:fn [[t0] t0]]]"]
     ["try-runtime" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
     ["seq-rest" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]

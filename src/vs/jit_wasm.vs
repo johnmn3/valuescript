@@ -2119,6 +2119,16 @@
       (if (< i n)
         (if (= (-vnth env i) slot) (-vnth env (+ i 1)) (recur (+ i 2)))
         0x7f))))                         ;; default i32 (a slot not in scope)
+;; env with slot's machine type REPLACED (appended only when the slot is absent): w5-env-put appends and w5-env-get
+;; answers the FIRST match, so a put over a slot already in the env is never read (THE BOUND EDGE's b, w5-lb-env)
+(defn w5-env-set [env slot byte]
+  (let [n (-vcount env)]
+    (loop [i 0 out (-vempty) hit false]
+      (if (< i n)
+        (if (= (-vnth env i) slot)
+          (recur (+ i 2) (-vconj (-vconj out slot) byte) true)
+          (recur (+ i 2) (-vconj (-vconj out (-vnth env i)) (-vnth env (+ i 1))) hit))
+        (if hit out (w5-env-put out slot byte))))))
 (defn w5-env-vec [env] env)              ;; already the flat shape the bridge wants
 
 ;; vs-in-vs uni-frame marker. wuni-module-for seeds the body env with this
@@ -13907,7 +13917,7 @@
                               (loop [j 0] (if (>= j k) true (if (w5-lb-reads-ok? (ir-nth c j) b) (recur (inc j)) false)))))]
                     (if h (recur (inc i)) false)))))
             false))))))
-(defn w5-lb-env [env b] (w5-env-put (w5-env-put env b 0xF2) (w5-t1-frame-key) 0x7f))   ;; b a rung long; the T1 carry taken
+(defn w5-lb-env [env b] (w5-env-put (w5-env-set env b 0xF2) (w5-t1-frame-key) 0x7f))   ;; b a rung long (set: b is in env as host); the T1 carry taken
 (defn w5-lb-plan [mb node env rt]             ;; the bound's slot when the edge takes the loop, else -1
   (if (and (w5-rung-frame? env) (>= (w5-t1-off env) 0) (< (w5-t1-slot env) 0) (.-_wbSlab mb) (>= (numbox-scratch mb) 0))
     (let [e2 (w5-rng-loop-env node env)
