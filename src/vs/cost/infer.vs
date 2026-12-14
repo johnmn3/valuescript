@@ -15,8 +15,7 @@
 
    Nothing here is trusted: the checker shares no code with this file, and a wrong certificate is refused there."
   {:vs/lang true}
-  (:require [clojure.string :as str]
-            [vs.cost.axioms :as axioms]))
+  (:require [vs.cost.axioms :as axioms]))
 
 ;; ── exact arithmetic: non-negative rationals [num den], lowest terms, parts at most 2^31 - 1 ────────────────────
 (def ^:private cap 2147483647)
@@ -30,37 +29,144 @@
 (defn- r<= [[a b] [c d]] (vs.core/num-le (vs.core/num-mul a d) (vs.core/num-mul c b)))
 (defn- q [x] (cond (nil? x) [0 1] (integer? x) (rat x 1) :else (rat (first x) (second x))))
 
-(defn- lf [c m] {:const c :coef (into {} (remove (fn [[_ v]] (= 0 (first v))) m))})
+;; ── the builder kit: how this file walks a collection ─────────────────────────────────────────────────────────────
+;; This file is member code: vs.analyzer/cost-def-cert calls it in every compile, so the pair carries it, and THE
+;; LINK's pair rules bind each bare core name it calls to what the pair serves under that name — a kernel GROUND row
+;; (count conj str = subs vec second …), the program family's prog-- member (reduce map filter sort …), or core's VSv1
+;; vs- member, whose bodies reach host stubs the pair has no row for. MEASURED on pair P4 of ts/unit-7 (2026-12-14
+;; ~6:20 PM ET, each call alone in a program, `VALUESCRIPT_PATH=<P4> VS_SOURCEMAP=0 bin/vs run`): vs-rest, vs-seq,
+;; vs-next, vs-cons and vs-every? over a vector stop `RUN-TRIP vs.core/cons-cell`; vs-seq and vs-rest over a lazy
+;; seq `vs.core/seq-chain`; vs-empty? `vs.core/is-empty`; vs-conj onto a vector, a set or nil
+;; `vs.core/conj-slab-arm`; vs-get and vs-nth are not in the pair (each trips on its own name); vs-merge of {:a 1} and
+;; {:b 2} answers {}. vs-first, vs-count, vs-str, vs-keys, vs-merge-with, vs-apply, vs-contains?, vs-pop and
+;; vs-assoc-in answer right.
+;; Those are base defects (C's, U7 §3); here every walk is a reduce into a vector with a direct conj (the GROUND row
+;; accconj), count and nth over a vector, get and assoc on a map, loop/recur, and no core fn is passed as a value.
+;; A lazy seq never reaches a core fn: the kit answers vectors.
+(defn- v-of "the items of a reducible coll (vector, list, a map's entries, a seq; nil: none) as a vector" [c]
+  (reduce (fn [acc x] (conj acc x)) [] c))
+(defn- v-from "the items of vector v from index k on" [v k]
+  (let [n (count v)] (loop [i k out []] (if (< i n) (recur (inc i) (conj out (nth v i))) out))))
+(defn- v-take "the first k items of vector v" [v k]
+  (loop [i 0 out []] (if (< i k) (recur (inc i) (conj out (nth v i))) out)))
+(defn- v-map [f c] (reduce (fn [acc x] (conj acc (f x))) [] c))
+(defn- v-map2 "(map f a b) over two vectors, to the shorter" [f a b]
+  (let [n (if (< (count a) (count b)) (count a) (count b))]
+    (loop [i 0 out []] (if (< i n) (recur (inc i) (conj out (f (nth a i) (nth b i)))) out))))
+(defn- v-filter [f c] (reduce (fn [acc x] (if (f x) (conj acc x) acc)) [] c))
+(defn- v-remove [f c] (reduce (fn [acc x] (if (f x) acc (conj acc x))) [] c))
+(defn- v-keep [f c] (reduce (fn [acc x] (let [y (f x)] (if (nil? y) acc (conj acc y)))) [] c))
+(defn- v-cat [a b] (reduce (fn [acc x] (conj acc x)) (v-of a) b))
+(defn- v-mapcat [f c] (reduce (fn [acc x] (reduce (fn [a2 y] (conj a2 y)) acc (f x))) [] c))
+(defn- v-some "the first truthy (f x) over c, else nil" [f c] (reduce (fn [hit x] (if hit hit (f x))) nil c))
+(defn- v-every? [f c] (reduce (fn [ok x] (if ok (if (f x) true false) false)) true c))
+(defn- v-range
+  "[0 1 … n-1], each the numeric tower's (vs.core/num-add by name): the items escape, and a language namespace's raw
+   `+` escapes as a float box (C, mailbox 3:56 and 5:50 PM ET 2026-12-14)"
+  [n]
+  (loop [i 0 out []] (if (< i n) (recur (vs.core/num-add i 1) (conj out i)) out)))
+(defn- v-fill "n copies of x" [n x] (loop [i 0 out []] (if (< i n) (recur (inc i) (conj out x)) out)))
+(defn- v-distinct [c] (reduce (fn [acc x] (if (v-some (fn [y] (= x y)) acc) acc (conj acc x))) [] c))
+(defn- m-of "a map from [k v] pairs, in order" [ps] (reduce (fn [m [k v]] (assoc m k v)) {} ps))
+(defn- m-keys [m] (reduce (fn [acc [k _]] (conj acc k)) [] m))
+(defn- m-has? [m k] (not= ::absent (get m k ::absent)))
+(defn- m-merge "b's entries over a's" [a b] (reduce (fn [m [k v]] (assoc m k v)) (if (nil? a) {} a) b))
+(defn- m-merge-with [f a b] (reduce (fn [m [k v]] (assoc m k (if (m-has? m k) (f (get m k) v) v))) (if (nil? a) {} a) b))
+(defn- v-join "the items' str, sep between" [sep c]
+  (let [v (v-of c) n (count v)]
+    (loop [i 0 s ""] (if (< i n) (recur (inc i) (if (= 0 i) (str (nth v i)) (str s sep (nth v i)))) s))))
+;; strings by subs and count (GROUND rows): no regex, no clojure.string
+(defn- s-index "the index of the one-character string ch in s at or after from, or nil" [s ch from]
+  (let [n (count s)] (loop [i from] (cond (>= i n) nil (= ch (subs s i (inc i))) i :else (recur (inc i))))))
+(defn- s-last-index [s ch] (loop [i (dec (count s))] (cond (< i 0) nil (= ch (subs s i (inc i))) i :else (recur (dec i)))))
+(defn- s-starts? [s p] (and (<= (count p) (count s)) (= p (subs s 0 (count p)))))
+(defn- s-split
+  "s cut at each one-character ch, as clojure.string/split cuts at a one-character pattern: at most `limit` parts
+   when limit > 0; limit 0, every part, trailing empty parts dropped; no ch in s, [s]"
+  [s ch limit]
+  (if (nil? (s-index s ch 0))
+    [s]
+    (let [n (count s)
+          parts (loop [i 0 start 0 out []]
+                  (cond (and (< 0 limit) (= (count out) (dec limit))) (conj out (subs s start))
+                        (>= i n) (conj out (subs s start))
+                        (= ch (subs s i (inc i))) (recur (inc i) (inc i) (conj out (subs s start i)))
+                        :else (recur (inc i) start out)))]
+      (if (< 0 limit)
+        parts
+        (v-take parts (loop [k (count parts)] (if (and (< 0 k) (= "" (nth parts (dec k)))) (recur (dec k)) k)))))))
+(defn- s-blank? [s]
+  (let [n (count s)] (loop [i 0] (cond (>= i n) true (s-index " \t\r\n" (subs s i (inc i)) 0) (recur (inc i)) :else false))))
+(defn- s-code
+  "the code of s's character at i: vs.core/char-code-at-0 of a local, which the emitter answers inline for an ASCII
+   lead byte (backend.vs d-emit-charcode0) and else calls by name, the u.f1 GROUND row cc0"
+  [s i]
+  (let [c (subs s i (inc i))] (vs.core/char-code-at-0 c)))
+(defn- s-before?
+  "does string a sort before string b, as compare orders strings: code by code, a prefix first. Not compare by name:
+   the pair's bare sort is prog--sort, a lazy seq (core.vs prog--sort--1), and core's seq of a lazy seq trips
+   seq-chain (MEASURED, pair P4 of ts/unit-7, 2026-12-14, from a program: `(vs.core/vs-seq (map (fn [x] x) [1 2]))`
+   RUN-TRIP vs.core/seq-chain; that member code reducing prog--sort's answer reaches it is read, not run)"
+  [a b]
+  (let [na (count a) nb (count b)]
+    (loop [i 0]
+      (cond (>= i na) (< na nb)
+            (>= i nb) false
+            :else (let [x (s-code a i) y (s-code b i)] (cond (< x y) true (< y x) false :else (recur (inc i))))))))
+(defn- v-sort-by
+  "c's items as a vector ordered by (kf x) under s-before?, stable (sort-by's order: equal keys keep c's order)"
+  [kf c]
+  (reduce (fn [acc x]
+            (let [kx (kf x) n (count acc)
+                  j (loop [j 0] (cond (>= j n) n (s-before? kx (kf (nth acc j))) j :else (recur (inc j))))]
+              (v-cat (conj (v-take acc j) x) (v-from acc j))))
+          [] c))
+(defn- v-sort "strings c, sorted" [c] (v-sort-by (fn [x] x) c))
+(defn- s-long
+  "parse-long of decimal digits with an optional leading -, else nil. The value is the numeric tower's (vs.core/num-*
+   by name, as rat's): it escapes into the certificate's rationals"
+  [s]
+  (let [n (count s) neg (and (< 0 n) (= "-" (subs s 0 1))) i0 (if neg 1 0)]
+    (if (>= i0 n)
+      nil
+      (loop [i i0 acc 0]
+        (if (< i n)
+          (let [c (s-code s i)]
+            (if (and (<= 48 c) (<= c 57))
+              (recur (inc i) (vs.core/num-add (vs.core/num-mul acc 10) (vs.core/num-sub c 48)))
+              nil))
+          (if neg (vs.core/num-sub 0 acc) acc))))))
+
+(defn- lf [c m] {:const c :coef (m-of (v-remove (fn [[_ v]] (= 0 (first v))) m))})
 ;; a value def is read alone in front of a program that requires this namespace (vs.main.compose/carried-data), so
 ;; it calls no fn of this file: MEASURED (pair P1 of ts/unit-7, 2026-12-14) `(lf [0 1] {})` here refused there
 (def ^:private zero {:const [0 1] :coef {}})
-(defn- lf+ [x y] (lf (r+ (:const x) (:const y)) (merge-with r+ (:coef x) (:coef y))))
-(defn- lf* [r x] (lf (r* r (:const x)) (into {} (map (fn [[k v]] [k (r* r v)]) (:coef x)))))
+(defn- lf+ [x y] (lf (r+ (:const x) (:const y)) (m-merge-with (fn [a b] (r+ a b)) (:coef x) (:coef y))))
+(defn- lf* [r x] (lf (r* r (:const x)) (m-of (v-map (fn [[k v]] [k (r* r v)]) (:coef x)))))
 (defn- lf<= [x y]
-  (and (r<= (:const x) (:const y)) (every? (fn [[k v]] (r<= v (get (:coef y) k [0 1]))) (:coef x))))
+  (and (r<= (:const x) (:const y)) (v-every? (fn [[k v]] (r<= v (get (:coef y) k [0 1]))) (:coef x))))
 (defn- lf-max [x y]
-  (let [mx (fn [a b] (if (r<= a b) b a))] (lf (mx (:const x) (:const y)) (merge-with mx (:coef x) (:coef y)))))
+  (let [mx (fn [a b] (if (r<= a b) b a))] (lf (mx (:const x) (:const y)) (m-merge-with mx (:coef x) (:coef y)))))
 (defn- lf-zero? [x] (and (some? x) (lf<= x zero)))
 
 ;; ── the text of a linear form (§2.6): the constant, then name:coefficient terms sorted by name ─────────────────
 (defn- rat-text [[n d]] (if (= 1 d) (str n) (str n "/" d)))
 
 (defn lf-text [x]
-  (str/join " " (cons (rat-text (:const x))
-                      (map (fn [k] (str k ":" (rat-text (get (:coef x) k)))) (sort (keys (:coef x)))))))
+  (v-join " " (v-cat [(rat-text (:const x))]
+                     (v-map (fn [k] (str k ":" (rat-text (get (:coef x) k)))) (v-sort (m-keys (:coef x)))))))
 
 (defn- rat-of [s]
-  (let [i (str/index-of s "/")]
-    (if (nil? i) (rat (parse-long s) 1) (rat (parse-long (subs s 0 i)) (parse-long (subs s (inc i)))))))
+  (let [i (s-index s "/" 0)]
+    (if (nil? i) (rat (s-long s) 1) (rat (s-long (subs s 0 i)) (s-long (subs s (inc i)))))))
 
 (defn lf-of
-  "a linear form's text -> the form. Its words by first and rest, no `[c & ts]`: in builder code (the pair's member code)
-   a rest destructure calls vs.core/cons-cell, which the pair serves no row for. MEASURED (pair P3 of ts/unit-7,
-   2026-12-14, `(i/lf-of \"3\")` from a program): RUN-TRIP vs.core/cons-cell"
+  "a linear form's text -> the form. Its words by index, the kit's (MEASURED, pair P3 of ts/unit-7, 2026-12-14,
+   `(i/lf-of \"3\")` from a program, when they were (rest ws): RUN-TRIP vs.core/cons-cell)"
   [s]
-  (let [ws (str/split s #" ")]
-    (lf (rat-of (first ws))
-        (into {} (map (fn [t] (let [i (str/last-index-of t ":")] [(subs t 0 i) (rat-of (subs t (inc i)))])) (rest ws))))))
+  (let [ws (s-split s " " 0)]
+    (lf (rat-of (nth ws 0))
+        (m-of (v-map (fn [t] (let [i (s-last-index t ":")] [(subs t 0 i) (rat-of (subs t (inc i)))])) (v-from ws 1))))))
 
 ;; ── claims (§2.1) ───────────────────────────────────────────────────────────────────────────────────────────────
 (defn- bad-claim [f] (throw (ex-info (str "vs.cost: a claim out of syntax: " (pr-str f)) {:vs.cost/claim-syntax {:form f}})))
@@ -75,12 +181,13 @@
                           :else nil))]
     (cond (symbol? f) (lf [0 1] {(name f) [1 1]})
           (num f) (lf (num f) {})
-          (and (seq? f) (= 3 (count f)) (= '* (first f)))
-          (let [[_ a b] f]
+          (and (seq? f) (= 3 (count (v-of f))) (= '* (nth (v-of f) 0)))
+          (let [[_ a b] (v-of f)]
             (cond (and (num a) (symbol? b)) (lf [0 1] {(name b) (num a)})
                   (and (num b) (symbol? a)) (lf [0 1] {(name a) (num b)})
                   :else (bad-claim f)))
-          (and (seq? f) (= '+ (first f))) (reduce lf+ zero (map claim-lf (rest f)))
+          (and (seq? f) (< 0 (count (v-of f))) (= '+ (nth (v-of f) 0)))
+          (reduce (fn [acc x] (lf+ acc (claim-lf x))) zero (v-from (v-of f) 1))
           :else (bad-claim f))))
 
 ;; claims, in top-level parts that take the claim map as an argument: no local closure over a map a `cond` chose.
@@ -96,19 +203,20 @@
         (keyword? meta-form) (assoc {} meta-form true)
         :else {}))
 
-(defn- claim-unq [f] (if (and (seq? f) (= 2 (count f)) (= 'quote (first f))) (second f) f))
+(defn- claim-unq [f] (if (and (seq? f) (= 2 (count (v-of f))) (= 'quote (nth (v-of f) 0))) (nth (v-of f) 1) f))
 
 (defn- claim-flag [m k]
   (let [v (get m k)] (cond (true? v) [[k]] (or (nil? v) (false? v)) nil :else (bad-claim {k v}))))
 
 (defn- claim-bound [m k]
-  (when (contains? m k)
+  (when (m-has? m k)
     (let [f (claim-unq (get m k))]
-      (if (and (seq? f) (= 2 (count f)) (= '<= (first f))) [[k (claim-lf (second f))]] (bad-claim {k f})))))
+      (if (and (seq? f) (= 2 (count (v-of f))) (= '<= (nth (v-of f) 0))) [[k (claim-lf (nth (v-of f) 1))]] (bad-claim {k f})))))
 
 (defn- claims-of [m]
-  (vec (concat (claim-flag m :no-alloc) (claim-bound m :alloc) (claim-flag m :sink-only) (claim-flag m :unboxed)
-               (claim-flag m :balanced) (claim-bound m :sigma))))
+  (reduce (fn [acc x] (v-cat acc x)) []
+          [(claim-flag m :no-alloc) (claim-bound m :alloc) (claim-flag m :sink-only) (claim-flag m :unboxed)
+           (claim-flag m :balanced) (claim-bound m :sigma)]))
 
 (defn claims
   "the claims declared on a definition's name, from its metadata as written (meta-form: a keyword or a map, a bound
@@ -135,11 +243,12 @@
 (defn- kids [n]
   (let [[_ k a b c] n]
     (case k
-      :let [b c] :if [a b c] :op (drop 4 n) :call (drop 3 n) :recur (drop 2 n)
-      :loop (concat (map (fn [p] (second p)) a) [b])
+      :let [b c] :if [a b c] :op (v-from n 4) :call (v-from n 3) :recur (v-from n 2)
+      :loop (conj (v-map (fn [p] (second p)) a) b)
       nil)))
 
-(defn- all-nodes [body] (tree-seq (fn [n] (seq (kids n))) kids body))
+(defn- nodes-into [acc n] (reduce (fn [a m] (nodes-into a m)) (conj acc n) (kids n)))
+(defn- all-nodes "body's nodes, depth first, each before its kids (tree-seq's order)" [body] (nodes-into [] body))
 
 (defn- in?
   "is x an item of xs. Builder code reads this file (the analyzer's certificate hook, vs.analyzer/cost-def-cert), so its
@@ -148,7 +257,7 @@
    every certificate the analyzer asked for stopped `X 2 0 1217 vs.core/conj-slab-arm`. A set called as a function takes
    __vs-setGetArm, which is a trap stub in that pair too (read from its names, not run)"
   [xs x]
-  (boolean (some (fn [y] (= x y)) xs)))
+  (if (v-some (fn [y] (= x y)) xs) true false))
 
 ;; Builder code (this file is the pair's member code) passes no core fn as a value, conjes onto no nil, and intos onto a
 ;; vector only from a vector. MEASURED (pair P3 of ts/unit-7, 2026-12-14, from a program): `(i/constraints …)` and
@@ -177,10 +286,11 @@
 (defn- scopes
   "[sh, sh+n1, sh+n1+n2, …]: (reductions conj sh names), without conj as a value"
   [sh names]
-  (loop [out [sh] cur sh ns (seq names)]
-    (if ns
-      (let [nx (conj cur (first ns))] (recur (conj out nx) nx (next ns)))
-      out)))
+  (let [v (v-of names) n (count v)]
+    (loop [i 0 out [sh] cur sh]
+      (if (< i n)
+        (let [nx (conj cur (nth v i))] (recur (inc i) (conj out nx) nx))
+        out))))
 
 (defn- sized
   "|x| of an argument: a parameter's size, a non-negative integer constant's value; nil for anything else"
@@ -189,15 +299,19 @@
         (and (= :const k) (integer? a)) (if (> a cap) (none! :overflow 1) (lf [(if (< a 0) 0 a) 1] {}))
         :else nil))
 
+(defn- recurs-into [acc m]
+  (let [acc (if (= :recur (second m)) (conj acc m) acc)]
+    (if (= :loop (second m)) acc (reduce (fn [a x] (recurs-into a x)) acc (kids m)))))
 (defn- recurs
-  "the :recur nodes under n that belong to the loop n is the body of"
+  "the :recur nodes under n that belong to the loop n is the body of: n and its nodes depth first, an inner loop's
+   kids not walked"
   [n]
-  (filter (fn [m] (= :recur (second m))) (tree-seq (fn [m] (and (not= :loop (second m)) (seq (kids m)))) kids n)))
+  (recurs-into [] n))
 
 (defn- tails [nm n]
   (let [[_ k a b c] n]
     (case k
-      :if (let [x (tails nm b) y (tails nm c)] (when (and x y) (concat x y)))
+      :if (let [x (tails nm b) y (tails nm c)] (when (and x y) (v-cat x y)))
       :let (when (not= a nm) (tails nm c))
       [n])))
 
@@ -206,16 +320,16 @@
   [params sh [_ _ binds body]]
   (let [[nm init] (first binds)
         [_ bk g x] body
-        inner (into sh (vec (map first binds)))
+        inner (v-cat sh (v-map (fn [b] (first b)) binds))
         par (fn [sh [_ k a]] (when (and (= :var k) (in? params a) (not (in? sh a))) a))
         op? (fn [n o argc] (and (= :op (second n)) (= o (nth n 2)) (= (+ 4 argc) (count n))))
         me? (fn [[_ k a]] (and (= :var k) (= a nm)))
         steps? (fn [o]
                  (let [ts (tails nm x)]
-                   (and ts (every? (fn [r] (and (some (fn [t] (= (first t) (first r))) ts)
-                                                (< 2 (count r)) (op? (nth r 2) o 1) (me? (nth (nth r 2) 4))))
-                                   (recurs body)))))]
-    (when (and nm (= :if bk) (all-distinct? (map first binds)))
+                   (and ts (v-every? (fn [r] (and (v-some (fn [t] (= (first t) (first r))) ts)
+                                                  (< 2 (count r)) (op? (nth r 2) o 1) (me? (nth (nth r 2) 4))))
+                                     (recurs body)))))]
+    (when (and nm (= :if bk) (all-distinct? (v-map (fn [b] (first b)) binds)))
       (cond
         (and (= :const (second init)) (integer? (nth init 2)) (<= 0 (nth init 2))
              (op? g "<" 2) (me? (nth g 4)) (steps? "inc"))
@@ -241,28 +355,28 @@
     :lf a
     :mul (lf* (:const (get sol a zero)) b)))
 
-(defn- total [sol terms] (reduce lf+ zero (map (fn [t] (value sol t)) terms)))
+(defn- total [sol terms] (reduce (fn [acc t] (lf+ acc (value sol t))) zero terms))
 
 (defn- raise [sol lhs rhs]
   (let [x (total sol rhs) o (get sol lhs)] (assoc sol lhs (if o (lf-max o x) x))))
 
 (defn- add [st rule node lhs rhs]
-  (assoc st :rows (conj (:rows st) {:rule rule :node node :lhs lhs :rhs (vec rhs)}) :sol (raise (:sol st) lhs rhs)))
+  (assoc st :rows (conj (:rows st) {:rule rule :node node :lhs lhs :rhs (v-of rhs)}) :sol (raise (:sol st) lhs rhs)))
 
 (defn- weigh [node ws sizes]
   (reduce (fn [acc [w s]] (cond (= 0 (first w)) acc (nil? s) (none! :size node) :else (lf+ acc (lf* w s))))
-          zero (map (fn [w s] [w s]) ws sizes)))
+          zero (v-map2 (fn [w s] [w s]) (v-of ws) (v-of sizes))))
 
 (defn- axiom [ctx node op reps sizes]
   (let [r (get (:axioms ctx) [op reps]) res (:res ctx)]
     (if (or (nil? r) (nil? (get r (:A res))))
       (none! :no-axiom node)
-      (lf+ (lf (q (get r (:A res))) {}) (weigh node (map q (get r (:B res))) sizes)))))
+      (lf+ (lf (q (get r (:A res))) {}) (weigh node (v-map (fn [x] (q x)) (get r (:B res))) sizes)))))
 
 (defn- callee [node f sizes]
-  (let [names (map (fn [j] (str "$" j)) (range (count sizes)))]
-    (when (or (nil? f) (not (every? (fn [nm] (in? names nm)) (keys (:coef f))))) (none! :callee node))
-    (lf+ (lf (:const f) {}) (weigh node (map (fn [nm] (get (:coef f) nm [0 1])) names) sizes))))
+  (let [names (v-map (fn [j] (str "$" j)) (v-range (count (v-of sizes))))]
+    (when (or (nil? f) (not (v-every? (fn [nm] (in? names nm)) (m-keys (:coef f))))) (none! :callee node))
+    (lf+ (lf (:const f) {}) (weigh node (v-map (fn [nm] (get (:coef f) nm [0 1])) names) sizes))))
 
 ;; ── what the runtime allocates for a call (§2.4b): S1-S6 ────────────────────────────────────────────────────────
 (defn- results
@@ -270,7 +384,7 @@
   [n]
   (let [[_ k _ b c] n]
     (case k
-      :if (concat (results b) (results c))
+      :if (v-cat (results b) (results c))
       :let (results c)
       :loop (results b)
       :recur []
@@ -300,6 +414,17 @@
         (= :call k) (not= a (:self ctx))
         :else true))
 
+(defn- fresh-src?
+  "raw-result?'s test of one node: is it a number made in raw flight, a local judged by its sources in src (seen: the
+   locals on the way, a cycle through them adds nothing)"
+  [ctx src seen [_ k a b]]
+  (case k
+    :const (integer? a)
+    :op (= "number" (scalar ctx a b))
+    :var (or (in? seen a)
+             (and (m-has? src a) (v-every? (fn [x] (fresh-src? ctx src (conj seen a) x)) (get src a))))
+    false))
+
 (defn- raw-result?
   "whether every value the definition answers is a number made in raw flight: an integer constant, an op whose row
    answers a number, a local all of whose sources are (a let's init; a loop's init and its recurs' args). A local bound
@@ -315,34 +440,27 @@
                       (case k
                         :let (add m [a b])
                         :loop (reduce add (reduce add m a)
-                                      (mapcat (fn [r] (map (fn [[nm] x] [nm x]) a (drop 2 r))) (recurs b)))
+                                      (v-mapcat (fn [r] (v-map2 (fn [[nm] x] [nm x]) a (v-from r 2))) (recurs b)))
                         m))
                     {} ns)
-        fresh? (fn f [seen [_ k a b]]
-                 (case k
-                   :const (integer? a)
-                   :op (= "number" (scalar ctx a b))
-                   :var (or (in? seen a)
-                            (and (contains? src a) (every? (fn [x] (f (conj seen a) x)) (get src a))))
-                   false))
-        ls (remove (fn [[_ k a]] (and (= :call k) (= a (:self ctx)))) (results body))]
-    (boolean (and (seq ls) (every? (fn [n] (fresh? [] n)) ls)))))
+        ls (v-remove (fn [[_ k a]] (and (= :call k) (= a (:self ctx)))) (results body))]
+    (and (< 0 (count ls)) (v-every? (fn [n] (fresh-src? ctx src [] n)) ls))))
 
 (defn- with-facts
   "ctx with what S1-S6 read: :held (the parameters and every name an op takes as \"any\" or \"box\"), :raws (the names
    some op takes as \"raw\", less those held), :boxed (unless raw-result?, the results that may answer a raw number:
    S6, their box made in the body) and :heap"
   [ctx body]
-  (let [ops (filter (fn [n] (= :op (second n))) (all-nodes body))
-        named (fn [want] (vec (mapcat (fn [n] (keep (fn [[rep x]] (when (and (in? want rep) (= :var (second x))) (nth x 2)))
-                                                    (map (fn [r x] [r x]) (nth n 3) (drop 4 n))))
-                                      ops)))
-        held (into (named ["any" "box"]) (:params ctx))
-        c (assoc ctx :held held :raws (vec (remove (fn [nm] (in? held nm)) (named ["raw"]))))
+  (let [ops (v-filter (fn [n] (= :op (second n))) (all-nodes body))
+        named (fn [want] (v-mapcat (fn [n] (v-keep (fn [[rep x]] (when (and (in? want rep) (= :var (second x))) (nth x 2)))
+                                                   (v-map2 (fn [r x] [r x]) (v-of (nth n 3)) (v-from n 4))))
+                                   ops))
+        held (v-cat (named ["any" "box"]) (:params ctx))
+        c (assoc ctx :held held :raws (v-remove (fn [nm] (in? held nm)) (named ["raw"])))
         rs (results body)]
     (assoc c
-           :boxed (if (raw-result? c body) [] (vec (map first (filter (fn [n] (raw-number? c n)) rs))))
-           :heap (boolean (some (fn [n] (heap-value? c n)) rs)))))
+           :boxed (if (raw-result? c body) [] (v-map (fn [n] (first n)) (v-filter (fn [n] (raw-number? c n)) rs)))
+           :heap (if (v-some (fn [n] (heap-value? c n)) rs) true false))))
 
 (defn- scope-terms
   "the S-rule terms node n's rows carry, each [:lf form] at this resource: S6 a boxed result of a definition that does
@@ -354,67 +472,68 @@
   (let [ax (fn [op reps sizes] [:lf (axiom ctx i op reps sizes)])
         op-row (fn [x] (when (= :op (second x)) (get (:axioms ctx) [(nth x 2) (nth x 3)])))
         held? (fn [nm] (not (in? (:raws ctx) nm)))
-        out (into (if (= 1 i) [(ax "sigma/node" [] []) (ax "sigma/entry" [] [])] [(ax "sigma/node" [] [])])
-                  (if (in? (:boxed ctx) i) [(ax "scope/box" [] [])] []))]
-    (into out
-          (cond
-            (= :op k) (if (:holds (get (:axioms ctx) [a b])) [(ax "scope/keep" [] [])] [])
-            (= :call k) (if (or (not= a (:self ctx)) (:heap ctx)) [(ax "scope/keep" [] [])] [])
-            (= :let k) (if (or (= :call (second b)) (:fresh (op-row b))) [(ax "scope/drop" [] [])] [])
-            (= :recur k) (vec (keep (fn [x] (when (:holds (op-row x)) (ax "scope/supersede" [] []))) (drop 2 n)))
-            (= :loop k)
-            (vec (concat
-              (if (some (fn [[nm]] (held? nm)) a) [(ax "scope/carry" [] [])] [])
-              (keep (fn [[nm x]]
-                      (when (held? nm)
-                        (cond (= :var (second x)) (ax "scope/builder" ["any"] [(sized (:params ctx) sh x)])
-                              (and (= :op (second x)) (= "vector" (nth x 2)) (= [] (nth x 3))) (ax "scope/builder" [] [])
-                              :else nil)))
-                    a)
-              (if (some (fn [m] (heap-value? ctx m)) (results b)) [(ax "scope/keep" [] [])] [])))
-            :else []))))
+        out (v-cat (if (= 1 i) [(ax "sigma/node" [] []) (ax "sigma/entry" [] [])] [(ax "sigma/node" [] [])])
+                   (if (in? (:boxed ctx) i) [(ax "scope/box" [] [])] []))]
+    (v-cat out
+           (cond
+             (= :op k) (if (:holds (get (:axioms ctx) [a b])) [(ax "scope/keep" [] [])] [])
+             (= :call k) (if (or (not= a (:self ctx)) (:heap ctx)) [(ax "scope/keep" [] [])] [])
+             (= :let k) (if (or (= :call (second b)) (:fresh (op-row b))) [(ax "scope/drop" [] [])] [])
+             (= :recur k) (v-keep (fn [x] (when (:holds (op-row x)) (ax "scope/supersede" [] []))) (v-from n 2))
+             (= :loop k)
+             (v-cat
+               (v-cat
+                 (if (v-some (fn [[nm]] (held? nm)) a) [(ax "scope/carry" [] [])] [])
+                 (v-keep (fn [[nm x]]
+                           (when (held? nm)
+                             (cond (= :var (second x)) (ax "scope/builder" ["any"] [(sized (:params ctx) sh x)])
+                                   (and (= :op (second x)) (= "vector" (nth x 2)) (= [] (nth x 3))) (ax "scope/builder" [] [])
+                                   :else nil)))
+                         a))
+               (if (v-some (fn [m] (heap-value? ctx m)) (results b)) [(ax "scope/keep" [] [])] []))
+             :else []))))
 
 (defn- walk [ctx st sh n]
   (let [[i k a b c] n
         res (:res ctx)
         params (:params ctx)
         cv (fn [m] (str (:c res) (first m)))
-        vars (fn [xs] (mapv (fn [x] [:var (cv x)]) xs))
+        vars (fn [xs] (v-map (fn [x] [:var (cv x)]) xs))
         down (fn [st sh xs] (reduce (fn [st x] (walk ctx st sh x)) st xs))
-        row (fn [st rule rhs] (add st rule i (cv n) (into (vec rhs) (scope-terms ctx sh n))))
-        sizes (fn [xs] (map (fn [x] (sized params sh x)) xs))]
+        row (fn [st rule rhs] (add st rule i (cv n) (v-cat rhs (scope-terms ctx sh n))))
+        sizes (fn [xs] (v-map (fn [x] (sized params sh x)) xs))]
     (case k
       (:var :const) (row st :R1 [])                                                      ;; R1, S6, σ
       :any (none! :any i)                                                                 ;; R11
       :fn (row st :R10 [[:lf (axiom ctx i "fn" [] [])]])
       :let (row (walk ctx (walk ctx st sh b) (conj sh a) c) :R3 (vars [b c]))
       :if (let [st (down st sh [a b c])] (row (row st :R4 (vars [a b])) :R4 (vars [a c])))
-      :recur (let [xs (drop 2 n)] (row (down st sh xs) :R6 (vars xs)))
-      :op (let [xs (drop 4 n)]
-            (row (down st sh xs) :R2 (into [[:lf (axiom ctx i a b (sizes xs))]] (vars xs))))
-      :call (let [xs (drop 3 n)
+      :recur (let [xs (v-from n 2)] (row (down st sh xs) :R6 (vars xs)))
+      :op (let [xs (v-from n 4)]
+            (row (down st sh xs) :R2 (v-cat [[:lf (axiom ctx i a b (sizes xs))]] (vars xs))))
+      :call (let [xs (v-from n 3)
                   st (down st sh xs)]
               (if (= a (:self ctx))                                                       ;; R12: solved at zero
-                (row (conj-at st :self i) :R12 (into [[:lf zero]] (vars xs)))
-                (row st :R5 (into [[:lf (callee i (get (get (:callees ctx) a) (:name res)) (sizes xs))]] (vars xs)))))
-      :loop (let [names (map first a)
-                  inits (map (fn [p] (second p)) a)
-                  st (reduce (fn [st [x s]] (walk ctx st s x)) st (map (fn [x s] [x s]) inits (scopes sh names)))
-                  st (walk ctx st (into sh (vec names)) b)
+                (row (conj-at st :self i) :R12 (v-cat [[:lf zero]] (vars xs)))
+                (row st :R5 (v-cat [[:lf (callee i (get (get (:callees ctx) a) (:name res)) (sizes xs))]] (vars xs)))))
+      :loop (let [names (v-map (fn [p] (first p)) a)
+                  inits (v-map (fn [p] (second p)) a)
+                  st (reduce (fn [st [x s]] (walk ctx st s x)) st (v-map2 (fn [x s] [x s]) inits (scopes sh names)))
+                  st (walk ctx st (v-cat sh names) b)
                   [_ bk g x y] b
                   t (counted params sh n)
                   [z e] (cond (not= :if bk) [[b] nil]
-                              (empty? (recurs y)) [[g x] y]
-                              (empty? (recurs x)) [[g y] x]
+                              (= 0 (count (recurs y))) [[g x] y]
+                              (= 0 (count (recurs x))) [[g y] x]
                               :else [[b] nil])]
               (if t
                 (let [p (str (:p res) i)
                       st (add st (first t) i p (conj (vars [g x]) [:lf (axiom ctx i "sigma/node" [] [])]))]   ;; σ: a trip's own
-                  (when (seq (:coef (get (:sol st) p))) (none! :loop i))                  ;; a potential is a constant
-                  (row st (first t) (into [[:mul p (second t)]] (vars (concat [g y] inits)))))
+                  (when (< 0 (count (:coef (get (:sol st) p)))) (none! :loop i))          ;; a potential is a constant
+                  (row st (first t) (v-cat [[:mul p (second t)]] (vars (v-cat [g y] inits)))))
                 (do (when-not (lf-zero? (total (:sol st) (vars z))) (none! :loop i))      ;; R9, or no bound
                     (row (conj-at st :rows {:rule :R9 :node i :zero (vars z)})
-                         :R9 (vars (concat (when e [e]) inits)))))))))
+                         :R9 (vars (v-cat (if e [e] []) inits)))))))))
 
 (defn- pass
   "one resource's constraints over the definition, solved: {:rows :sol :vars} or {:none reason :node n}"
@@ -424,11 +543,11 @@
       (let [st (walk (with-facts {:res res :params (vec ps) :self self :axioms table :callees callees} body)
                      {:rows [] :sol {} :self []} [] body)
             ns (all-nodes body)]
-        (when (and (seq (:self st)) (not (lf-zero? (get (:sol st) (str (:c res) 1)))))
+        (when (and (< 0 (count (:self st))) (not (lf-zero? (get (:sol st) (str (:c res) 1)))))
           (none! :recursion (first (:self st))))
         {:rows (:rows st)
-         :vars (vec (concat (map (fn [n] (str (:c res) (first n))) ns)
-                            (keep (fn [n] (let [p (str (:p res) (first n))] (when (contains? (:sol st) p) p))) ns)))})
+         :vars (v-cat (v-map (fn [n] (str (:c res) (first n))) ns)
+                      (v-keep (fn [n] (let [p (str (:p res) (first n))] (when (m-has? (:sol st) p) p))) ns))})
       (catch :default e
         (if-let [x (::none (ex-data e))] {:none (first x) :node (second x)} (throw e))))))
 
@@ -443,19 +562,20 @@
    (let [table (or table axioms/rows)
          callees (or callees {})
          bl (pass (nth resources 0) cir table callees)
-         more (when-not (:none bl)
-                (keep (fn [res] (let [x (pass res cir table callees)] (when-not (:none x) (assoc x :name (:name res)))))
-                      (rest resources)))]
+         more (if (:none bl)
+                []
+                (v-keep (fn [res] (let [x (pass res cir table callees)] (when-not (:none x) (assoc x :name (:name res)))))
+                        (v-from resources 1)))]
      (if (:none bl)
        bl
-       {:resources (into ["blocks"] (vec (map (fn [x] (:name x)) more)))
-        :vars (into (:vars bl) (vec (mapcat (fn [x] (:vars x)) more))) :rows (into (:rows bl) (vec (mapcat (fn [x] (:rows x)) more)))})))
+       {:resources (v-cat ["blocks"] (v-map (fn [x] (:name x)) more))
+        :vars (v-cat (:vars bl) (v-mapcat (fn [x] (:vars x)) more)) :rows (v-cat (:rows bl) (v-mapcat (fn [x] (:rows x)) more))})))
 
 (defn solve
   "the least solution of a program `constraints` answered: {var form}"
   [lp]
   (reduce (fn [sol r] (if (:lhs r) (raise sol (:lhs r) (:rhs r)) sol))
-          (zipmap (:vars lp) (repeat zero))
+          (m-of (v-map (fn [v] [v zero]) (:vars lp)))
           (:rows lp)))
 
 ;; ── what the result may keep: the tail rule (§2.4a) ─────────────────────────────────────────────────────────────
@@ -468,29 +588,29 @@
                  (capped s all)))]
     (case k
       (:const :recur) zero
-      :var (cond (contains? sh a) (get sh a) (in? (:params ctx) a) zero :else all)
+      :var (cond (m-has? sh a) (get sh a) (in? (:params ctx) a) zero :else all)
       :let (kept ctx (assoc sh a (kept ctx sh all b)) all c)
-      :loop (kept ctx (into sh (vec (map (fn [[nm]] [nm (if (in? (:raws ctx) nm) zero all)]) a))) all b)   ;; a raw local holds nothing
+      :loop (kept ctx (reduce (fn [m [nm]] (assoc m nm (if (in? (:raws ctx) nm) zero all))) sh a) all b)   ;; a raw local holds nothing
       :if (let [x (kept ctx sh all b) y (kept ctx sh all c)] (when (and x y) (lf-max x y)))
       :op (let [r (get (:axioms ctx) [a b])]
             (cond (or (nil? r) (nil? (:kept r))) all
-                  (:holds r) (with (lf (q (:kept r)) {}) (drop 4 n))
+                  (:holds r) (with (lf (q (:kept r)) {}) (v-from n 4))
                   :else (lf (q (:kept r)) {})))
       :call (let [f (when (not= a (:self ctx)) (get (get (:callees ctx) a) "kept"))
-                  xs (drop 3 n)]
+                  xs (v-from n 3)]
               (if f
-                (with (callee (first n) f (map (fn [x] (sized (:params ctx) sh x)) xs)) xs)
+                (with (callee (first n) f (v-map (fn [x] (sized (:params ctx) sh x)) xs)) xs)
                 all))
       all)))
 
 (defn- pure? [ctx ns]
-  (every? (fn [[_ k a b]]
-            (case k
-              :any false
-              :op (some? (get (:axioms ctx) [a b]))
-              :call (or (= a (:self ctx)) (some? (get (get (:callees ctx) a) "kept")))
-              true))
-          ns))
+  (v-every? (fn [[_ k a b]]
+              (case k
+                :any false
+                :op (some? (get (:axioms ctx) [a b]))
+                :call (or (= a (:self ctx)) (some? (get (get (:callees ctx) a) "kept")))
+                true))
+            ns))
 
 ;; ── the certificate (§2.6) ──────────────────────────────────────────────────────────────────────────────────────
 (defn- claim-text [[k x]]
@@ -510,72 +630,113 @@
    (let [table (or (:axioms opts) axioms/rows)
          callees (or (:callees opts) {})
          lp (constraints cir table callees)
-         head (fn [rs] (str "cost v1 resources=" (str/join "," rs) " axioms="
+         head (fn [rs] (str "cost v1 resources=" (v-join "," rs) " axioms="
                             (if (:axioms opts) (axioms/id-of table) (axioms/axioms-id))))
          cir-line (str "cost cir " (pr-str cir))
-         claim-lines (map claim-text (:claims opts))]
-     (str/join
+         claim-lines (v-map (fn [c] (claim-text c)) (:claims opts))]
+     (v-join
        "\n"
        (if (:none lp)
-         (concat [(head ["blocks"]) cir-line (str "cost none " (:none lp) " " (:node lp))] claim-lines)
+         (v-cat [(head ["blocks"]) cir-line (str "cost none " (:none lp) " " (:node lp))] claim-lines)
          (let [sol (solve lp)
                [_ _ self ps body] cir
                ns (all-nodes body)
                ctx (with-facts {:params (vec ps) :self self :axioms table :callees callees} body)
-               called (sort (distinct (keep (fn [[_ k a]] (when (and (= :call k) (not= a self)) a)) ns)))
+               called (v-sort (v-distinct (v-keep (fn [[_ k a]] (when (and (= :call k) (not= a self)) a)) ns)))
                k (when (pure? ctx ns)            ;; and the result's own box (S6)
-                   (try (some-> (kept ctx {} (get sol "c.1") body) (lf+ (if (seq (:boxed ctx)) (lf [1 1] {}) zero))
+                   (try (some-> (kept ctx {} (get sol "c.1") body) (lf+ (if (< 0 (count (:boxed ctx))) (lf [1 1] {}) zero))
                                 (capped (get sol "c.1")))
-                        (catch :default _ nil)))]
-           (concat [(head (:resources lp)) cir-line]
-                   (for [f called r ["blocks" "c15" "sigma" "kept"] :let [x (get (get callees f) r)] :when x]
-                     (str "cost callee " f " " r " " (lf-text x)))
-                   (map (fn [v] (str "cost lp " v " " (lf-text (get sol v)))) (:vars lp))
-                   [(str "cost bound blocks " (lf-text (get sol "c.1")))]
-                   (when (in? (:resources lp) "c15") [(str "cost bound c15 " (lf-text (get sol "b.1")))])
-                   (when (in? (:resources lp) "sigma") [(str "cost bound sigma " (lf-text (get sol "s.1")))])
-                   (when k [(str "cost kept blocks " (lf-text k))])
-                   claim-lines))))))
+                        (catch :default _ nil)))
+               out [(head (:resources lp)) cir-line]
+               out (v-cat out (v-mapcat (fn [f] (v-keep (fn [r] (let [x (get (get callees f) r)]
+                                                                   (when x (str "cost callee " f " " r " " (lf-text x)))))
+                                                         ["blocks" "c15" "sigma" "kept"]))
+                                        called))
+               out (v-cat out (v-map (fn [v] (str "cost lp " v " " (lf-text (get sol v)))) (:vars lp)))
+               out (conj out (str "cost bound blocks " (lf-text (get sol "c.1"))))
+               out (if (in? (:resources lp) "c15") (conj out (str "cost bound c15 " (lf-text (get sol "b.1")))) out)
+               out (if (in? (:resources lp) "sigma") (conj out (str "cost bound sigma " (lf-text (get sol "s.1")))) out)
+               out (if k (conj out (str "cost kept blocks " (lf-text k))) out)]
+           (v-cat out claim-lines))))))
+
+(def ^:private claim-kws   ;; a word of a certificate line -> its keyword, without keyword by name
+  {"alloc" :alloc "sigma" :sigma "sink-only" :sink-only "no-alloc" :no-alloc "balanced" :balanced "unboxed" :unboxed
+   "c15" :c15 "any" :any "recursion" :recursion "no-axiom" :no-axiom "loop" :loop "size" :size "callee" :callee
+   "overflow" :overflow})
+(defn- kw-of [s] (let [k (get claim-kws s)] (if (nil? k) (keyword s) k)))
 
 (defn- claim-of [s]
-  (let [[k r] (str/split s #" " 2)]
-    (cond (or (= "alloc" k) (= "sigma" k)) [(keyword k) (lf-of r)]
-          (= "sink-only" k) [:sink-only (parse-long r)]
-          :else [(keyword k)])))
+  (let [ws (s-split s " " 2) k (nth ws 0) r (if (< 1 (count ws)) (nth ws 1) nil)]
+    (cond (or (= "alloc" k) (= "sigma" k)) [(kw-of k) (lf-of r)]
+          (= "sink-only" k) [:sink-only (s-long r)]
+          :else [(kw-of k)])))
+
+(defn- cert-line
+  "[k r] of a certificate line `cost <k> <r>` (k lowercase letters and digits, r not empty), else nil"
+  [line]
+  (when (s-starts? line "cost ")
+    (let [n (count line)
+          i (loop [i 5] (cond (>= i n) nil
+                              (= " " (subs line i (inc i))) i
+                              (let [c (s-code line i)] (or (and (<= 97 c) (<= c 122)) (and (<= 48 c) (<= c 57)))) (recur (inc i))
+                              :else nil))]
+      (when (and i (< 5 i) (< (inc i) n)) [(subs line 5 i) (subs line (inc i))]))))
+
+(defn- cert-lines "text's lines (split-lines: \\n or \\r\\n), the blank ones dropped" [text]
+  (v-remove (fn [l] (s-blank? l))
+            (v-map (fn [l] (if (and (< 0 (count l)) (= "\r" (subs l (dec (count l))))) (subs l 0 (dec (count l))) l))
+                   (s-split text "\n" 0))))
+
+(defn- parse-cert
+  "parse-certificate's work; cir, when not nil, is the certificate's own CIR, taken for its `cost cir` line in place of
+   reading the line back (the analyzer's path: it holds the CIR it wrote)"
+  [text cir]
+  (reduce
+    (fn [c line]
+      (let [kr (cert-line line)
+            k (when kr (nth kr 0))
+            r (when kr (nth kr 1))
+            ws (if r (s-split r " " 3) [])
+            a (when (< 0 (count ws)) (nth ws 0))
+            b (when (< 1 (count ws)) (nth ws 1))
+            d (when (< 2 (count ws)) (nth ws 2))
+            after (fn [] (subs r (inc (count a))))]
+        (case k
+          "v1" (let [i (s-index r " " 0)
+                     rs (when (and i (s-starts? r "resources=")) (subs r 10 i))
+                     ax (when (and rs (s-starts? (subs r (inc i)) "axioms=")) (subs r (+ i 8)))]
+                 (assoc c :resources (when rs (s-split rs "," 0)) :axioms ax))
+          "cir" (assoc c :cir (if (nil? cir) (read-string r) cir))
+          "lp" (assoc c :lp (assoc (:lp c) a (lf-of (after))))
+          "bound" (assoc c (if (= "blocks" a) :bound (kw-of a)) (lf-of (after)))
+          "kept" (assoc c :kept (lf-of (after)))
+          "callee" (assoc c :callees (assoc (:callees c) a (assoc (get (:callees c) a {}) b (lf-of d))))
+          "claim" (conj-at c :claims (claim-of r))
+          "none" (assoc c :none [(kw-of (subs a 1)) (s-long b)])
+          c)))
+    {:lp {} :callees {} :claims []}
+    (cert-lines text)))
 
 (defn parse-certificate
   "a certificate's lines as data: {:resources […] :axioms id :cir :lp {\"c.1\" lf …} :bound lf :c15 lf :kept lf
    :callees {name {resource lf}} :claims […] :none [reason node]} — the keys its lines give"
   [text]
-  (reduce
-    (fn [c line]
-      (let [[_ k r] (re-matches #"cost ([a-z0-9]+) (.+)" line)
-            [a b d] (when r (str/split r #" " 3))
-            after (fn [] (subs r (inc (count a))))]
-        (case k
-          "v1" (let [[_ rs ax] (re-matches #"resources=([a-z0-9,]+) axioms=(\S+)" r)]
-                 (assoc c :resources (str/split rs #",") :axioms ax))
-          "cir" (assoc c :cir (read-string r))
-          "lp" (assoc-in c [:lp a] (lf-of (after)))
-          "bound" (assoc c (if (= "blocks" a) :bound (keyword a)) (lf-of (after)))
-          "kept" (assoc c :kept (lf-of (after)))
-          "callee" (assoc-in c [:callees a b] (lf-of d))
-          "claim" (conj-at c :claims (claim-of r))
-          "none" (assoc c :none [(keyword (subs a 1)) (parse-long b)])
-          c)))
-    {:lp {} :callees {} :claims []}
-    (remove str/blank? (str/split-lines text))))
+  (parse-cert text nil))
+
+(defn- sig-of-cert [c]
+  (let [ps (v-of (nth (:cir c) 3))
+        pos (m-of (v-map2 (fn [p j] [p (str "$" j)]) ps (v-range (count ps))))
+        by-pos (fn [x] (when x (lf (:const x) (m-of (v-map (fn [[k v]] [(get pos k) v]) (:coef x))))))]
+    (when (:bound c)
+      (m-of (v-remove (fn [[_ v]] (nil? v))
+                      [["blocks" (by-pos (:bound c))] ["c15" (by-pos (:c15 c))] ["sigma" (by-pos (:sigma c))]
+                       ["kept" (by-pos (:kept c))]])))))
 
 (defn sig-of
   "a certificate as a callee's entry in `callees`: its bounds and kept form with each parameter renamed to its
    position ($0 $1 …), or nil for a certificate with no blocks bound"
   [text]
-  (let [c (parse-certificate text)
-        pos (zipmap (nth (:cir c) 3) (map (fn [j] (str "$" j)) (range)))
-        by-pos (fn [x] (when x (lf (:const x) (into {} (map (fn [[k v]] [(get pos k) v]) (:coef x))))))]
-    (when (:bound c)
-      (into {} (remove (fn [[_ v]] (nil? v))
-                       {"blocks" (by-pos (:bound c)) "c15" (by-pos (:c15 c)) "sigma" (by-pos (:sigma c)) "kept" (by-pos (:kept c))})))))
+  (sig-of-cert (parse-certificate text)))
 
 ;; ── a declared claim is proved or refused (§2.2) ────────────────────────────────────────────────────────────────
 (defn- unproved
@@ -585,8 +746,8 @@
         lost (fn [] (let [[r n] (:none c)] [(if (or (= :recursion r) (= :any r)) r :no-bound) n]))]
     (case k
       :sigma (cond (nil? b) (lost) (nil? (:sigma c)) [:no-bound 1] (not (lf<= (:sigma c) x)) [:exceeds 1])
-      :unboxed (some (fn [n] (when (and (= :op (second n)) (in? (nth n 3) "box")) [:exceeds (first n)]))
-                     (all-nodes (nth (:cir c) 4)))
+      :unboxed (v-some (fn [n] (when (and (= :op (second n)) (in? (nth n 3) "box")) [:exceeds (first n)]))
+                       (all-nodes (nth (:cir c) 4)))
       :balanced (when-not (:kept c) (if b [:no-bound 1] (lost)))
       :sink-only (cond (nil? x) [:no-bound 1] (nil? b) (lost) :else nil)   ;; the per-node proof is the checker's
       :no-alloc (cond (nil? b) (lost) (not (and (lf-zero? b) (lf-zero? (:c15 c)))) [:exceeds 1])
@@ -610,9 +771,9 @@
    "vs.core/num-quot" "quot" "vs.core/num-rem" "rem" "vs.core/num-lt" "<" "vs.core/num-lte" "<=" "vs.core/num-gt" ">"
    "vs.core/num-gte" ">=" "vs.core/num-band" "bit-and" "vs.core/num-bor" "bit-or" "vs.core/num-bxor" "bit-xor"})
 
-(defn- vec-type? [t] (and (string? t) (or (str/starts-with? t "[:vec ") (str/starts-with? t "[:tuple"))))
+(defn- vec-type? [t] (and (string? t) (or (s-starts? t "[:vec ") (s-starts? t "[:tuple"))))
 (defn- num-type? [t] (or (= ":long" t) (= ":double" t)))
-(defn- non-num-type? [t] (and (string? t) (not (num-type? t)) (not (str/starts-with? t "t")) (not (str/starts-with? t "[:any"))))
+(defn- non-num-type? [t] (and (string? t) (not (num-type? t)) (not (s-starts? t "t")) (not (s-starts? t "[:any"))))
 
 (defn- cir-walk
   "[cir-node next-index] for core node n at index i; raw?: the position is consumed; env: slot -> {:name :type :raw}"
@@ -622,27 +783,27 @@
         args (fn [xs j raw2?] (reduce (fn [[out j] x] (let [[c j2] (cir-walk st env x j raw2?)] [(conj out c) j2])) [[] j] xs))
         vecish? (fn [x] (case (first x)
                           :local (vec-type? (:type (get env (second x))))
-                          :vector (empty? (second x))
+                          :vector (= 0 (count (second x)))
                           :call (or (= (second x) "conj") (= (second x) (subs "vs.core/rt-supersede " 0 20)))
                           false))
         rep-of (fn [x] (case (first x)
                          :local (let [e (get env (second x))]
                                   (cond (non-num-type? (:type e)) "any" (:raw e) "raw" (num-type? (:type e)) "box" :else "any"))
                          :lit (if (= "int" (second x)) "box" "any")
-                         :call (if (contains? num-ops (second x)) "box" "any")
+                         :call (if (m-has? num-ops (second x)) "box" "any")
                          "any"))]
     (case k
       :local (let [e (get env (second n))] (leaf [i :var (:name e)]))
       :lit (leaf [i :const (cond (= "int" (second n)) (nth n 2) (= "null" (second n)) nil :else :other)])
       :let (let [bs (second n)]
-             (if (empty? bs)
+             (if (= 0 (count bs))
                (cir-walk st env (nth n 2) i raw?)
                (let [[slot nm ty init] (first bs)
                      [ci j] (cir-walk st env init (inc i) true)
                      raw (or (= :op (second ci)) (and (= :const (second ci)) (integer? (nth ci 2)))
-                             (and (= :var (second ci)) (:raw (some (fn [[_ e]] (when (= (:name e) (nth ci 2)) e)) env))))
+                             (and (= :var (second ci)) (:raw (v-some (fn [[_ e]] (when (= (:name e) (nth ci 2)) e)) env))))
                      env2 (assoc env slot {:name (get @st slot) :type ty :raw (and raw (not (non-num-type? ty)))})
-                     [cb j2] (cir-walk st env2 [:let (vec (rest bs)) (nth n 2)] j raw?)]
+                     [cb j2] (cir-walk st env2 [:let (v-from (v-of bs) 1) (nth n 2)] j raw?)]
                  [[i :let (get @st slot) ci cb] j2])))
       :loop (let [[pairs env2 j] (reduce (fn [[ps e j] [slot nm ty init]]
                                            (let [[ci j2] (cir-walk st e init j true)
@@ -655,10 +816,10 @@
                 [c1 j2] (cir-walk st env (nth n 2) j raw?)
                 [c2 j3] (cir-walk st env (nth n 3) j2 raw?)]
             [[i :if ct c1 c2] j3])
-      :recur (let [[cs j] (args (second n) (inc i) true)] [(into [i :recur] cs) j])
-      :self (let [[cs j] (args (second n) (inc i) false)] [(into [i :call (::self-name @st)] cs) j])
-      :vector (if (empty? (second n)) (leaf [i :op "vector" []]) (leaf [i :any "vector-items"]))
-      :fn (leaf [i :fn (vec (second n))])
+      :recur (let [[cs j] (args (second n) (inc i) true)] [(v-cat [i :recur] cs) j])
+      :self (let [[cs j] (args (second n) (inc i) false)] [(v-cat [i :call (::self-name @st)] cs) j])
+      :vector (if (= 0 (count (second n))) (leaf [i :op "vector" []]) (leaf [i :any "vector-items"]))
+      :fn (leaf [i :fn (v-of (second n))])
       :other (leaf [i :any (str "op " (second n))])
       :call (let [f (second n) xs (nth n 2) op (get num-ops f)]
               ;; never the bare "vs.core/rt-supersede": an override row's name as a constant keys its closure row in the
@@ -666,37 +827,65 @@
               (cond
                 (= f (subs "vs.core/rt-supersede " 0 20)) (if (= 2 (count xs)) (cir-walk st env (second xs) i raw?) (leaf [i :any "supersede"]))
                 (some? op)
-                (if (some (fn [x] (and (= :local (first x)) (non-num-type? (:type (get env (second x)))))) xs)
+                (if (v-some (fn [x] (and (= :local (first x)) (non-num-type? (:type (get env (second x)))))) xs)
                   (leaf [i :any (str "op " op " on a non-number")])
                   (let [[cs j] (args xs (inc i) raw?)]
-                    [(into [i :op op (vec (repeat (count xs) (if raw? "raw" "box")))] cs) j]))
+                    [(v-cat [i :op op (v-fill (count xs) (if raw? "raw" "box"))] cs) j]))
                 (and (= f "conj") (= 2 (count xs)))
                 (if (vecish? (first xs))
-                  (let [[cs j] (args xs (inc i) false)] [(into [i :op "conj" ["any" (rep-of (second xs))]] cs) j])
+                  (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "conj" ["any" (rep-of (second xs))]] cs) j])
                   (leaf [i :any "conj-receiver"]))
                 (and (= f "vs.core/char-count") (= 1 (count xs)))
                 (if (vecish? (first xs))
-                  (let [[cs j] (args xs (inc i) false)] [(into [i :op "count" ["any"]] cs) j])
+                  (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "count" ["any"]] cs) j])
                   (leaf [i :any "count-receiver"]))
-                (and (str/includes? f "/") (not (str/starts-with? f "vs.core/")) (not (str/starts-with? f "clojure.core/")))
-                (let [[cs j] (args xs (inc i) false)] [(into [i :call f] cs) j])
+                (and (some? (s-index f "/" 0)) (not (s-starts? f "vs.core/")) (not (s-starts? f "clojure.core/")))
+                (let [[cs j] (args xs (inc i) false)] [(v-cat [i :call f] cs) j])
                 :else (leaf [i :any (str "no-axiom " f)])))
       (leaf [i :any (str "core " k)]))))
+
+(defn- binders-of
+  "the [slot name] pairs a typed core node binds, its own (a let's, a loop's) and its kids', depth first"
+  [n]
+  (v-cat (if (or (= :let (first n)) (= :loop (first n))) (v-map (fn [[s nm]] [s nm]) (second n)) [])
+         (if (vector? n)
+           (v-mapcat (fn [x] (if (vector? x)
+                               (if (keyword? (first x))
+                                 (binders-of x)
+                                 (v-mapcat (fn [y] (binders-of y)) (v-filter (fn [y] (vector? y)) x)))
+                               []))
+                     (v-from n 1))
+           [])))
 
 (defn cir-of
   "the CIR (§2.3) of a typed core (above), its binders renamed apart: a name bound twice gets a '<k> suffix"
   [core]
   (let [[_ q params body] core
-        binders (fn binders [n] (concat (when (or (= :let (first n)) (= :loop (first n))) (map (fn [[s nm]] [s nm]) (second n)))
-                                       (when (vector? n) (mapcat (fn [x] (when (vector? x) (if (keyword? (first x)) (binders x) (mapcat binders (filter (fn [y] (vector? y)) x))))) (rest n)))))
         names (reduce (fn [[m seen] [s nm]]
-                        (if (contains? m s) [m seen]
+                        (if (m-has? m s) [m seen]
                             (let [k (get seen nm 0)] [(assoc m s (if (= 0 k) nm (str nm "'" k))) (assoc seen nm (inc k))])))
-                      [{} {}] (concat (map (fn [[s nm]] [s nm]) params) (binders body)))
+                      [{} {}] (v-cat (v-map (fn [[s nm]] [s nm]) params) (binders-of body)))
         st (atom (assoc (first names) ::self-name q))
-        env (into {} (map (fn [[s nm ty]] [s {:name (get @st s) :type ty :raw false}]) params))
+        env (m-of (v-map (fn [[s nm ty]] [s {:name (get @st s) :type ty :raw false}]) params))
         [cb _] (cir-walk st env body 1 true)]   ;; the result position is consumed: the caller takes it raw where its rep is (§2.10 row 22)
-    [0 :defn q (mapv (fn [[s]] (get @st s)) params) cb]))
+    [0 :defn q (v-map (fn [[s]] (get @st s)) params) cb]))
+
+(defn- def-cert
+  "def-certificate!'s work: [text c], c the certificate parsed (parse-cert, with the CIR it was written from)"
+  [qualified cir claims callee-sigs]
+  (let [text (certificate cir {:callees callee-sigs :claims claims})
+        c (parse-cert text cir)
+        cls (v-of claims)
+        n (count cls)]
+    (loop [i 0]
+      (when (< i n)
+        (let [cl (nth cls i) u (unproved c cl)]
+          (when u
+            (let [w (nth u 0) nd (nth u 1)]
+              (throw (ex-info (str "vs.cost: " qualified " does not prove its claim " (name (first cl)) ": " (name w))
+                              {:vs.cost/refused {:def qualified :claim (if (= 1 (count cl)) (first cl) cl) :why w :node nd}}))))
+          (recur (inc i)))))
+    [text c]))
 
 (defn def-certificate!
   "the certificate of the definition `qualified` (its CIR, the claims its name declares, its callees' bounds).
@@ -704,13 +893,7 @@
    the certificate does not prove throws {:vs.cost/refused {:def q :claim c :why w :node n}}, w one of :no-bound
    :exceeds :recursion :any, c the claim's keyword (a claim with a form: [keyword form])"
   [qualified cir claims callee-sigs]
-  (let [text (certificate cir {:callees callee-sigs :claims claims})
-        c (parse-certificate text)]
-    (doseq [cl claims]
-      (when-let [[w n] (unproved c cl)]
-        (throw (ex-info (str "vs.cost: " qualified " does not prove its claim " (name (first cl)) ": " (name w))
-                        {:vs.cost/refused {:def qualified :claim (if (= 1 (count cl)) (first cl) cl) :why w :node n}}))))
-    text))
+  (nth (def-cert qualified cir claims callee-sigs) 0))
 
 ;; ── the analyzer's entry (§2.2): vs.analyzer/cost-def-cert calls this for a definition whose name, defn meta form
 ;; or ns attr map carries a cost key; the texts are those metadata FORMS as written (unevaluated, a bound still quoted)
@@ -718,7 +901,7 @@
 (defn- meta-map [f]   ;; a metadata form as read: a map, a keyword, or a defn's (clojure.core/merge m …) of maps
   (cond (map? f) f
         (keyword? f) {f true}
-        (seq? f) (reduce (fn [a x] (if (map? x) (merge a x) a)) {} (rest f))
+        (seq? f) (reduce (fn [a x] (if (map? x) (m-merge a x) a)) {} (v-from (v-of f) 1))
         :else {}))
 (defn analyzer-certificate
   "the certificate of a definition the analyzer is compiling (core: its typed core, nil for a shape cir-of does not
@@ -726,15 +909,15 @@
   [qualified core name-meta-text defn-meta-text ns-meta-text]
   (let [rd (fn [t] (when t (read-string t)))
         nm (meta-map (rd ns-meta-text))
-        ns-claims (into {} (map (fn [k] [k true]) (filter (fn [k] (keyword? k)) (get nm :vs.cost/claims))))
-        m (merge ns-claims (meta-map (rd name-meta-text)) (meta-map (rd defn-meta-text)))
+        ns-claims (m-of (v-map (fn [k] [k true]) (v-filter (fn [k] (keyword? k)) (get nm :vs.cost/claims))))
+        m (m-merge (m-merge ns-claims (meta-map (rd name-meta-text))) (meta-map (rd defn-meta-text)))
         cls (claims nil m)]
-    (when (or (seq cls) (true? (get nm :vs.cost/certs)))
+    (when (or (< 0 (count cls)) (true? (get nm :vs.cost/certs)))
       (let [cir (if core (cir-of core) [0 :defn qualified [] [1 :any "no typed core"]])
-            text (def-certificate! qualified cir cls @session-sigs)
-            sg (sig-of text)]
+            tc (def-cert qualified cir cls @session-sigs)
+            sg (sig-of-cert (nth tc 1))]
         (when sg (swap! session-sigs (fn [m] (assoc m qualified sg))))
-        text))))
+        (nth tc 0)))))
 
 (defn record-certificate
   "§3 step 6: the certificate a record carries — every definition the minting session compiles, claimed or not, with
@@ -744,24 +927,25 @@
   [qualified core]
   (try
     (let [cir (if core (cir-of core) [0 :defn qualified [] [1 :any "no typed core"]])
-          text (def-certificate! qualified cir [] @session-sigs)
-          sg (sig-of text)]
+          tc (def-cert qualified cir [] @session-sigs)
+          sg (sig-of-cert (nth tc 1))]
       (when sg (swap! session-sigs (fn [m] (assoc m qualified sg))))
-      text)
+      (nth tc 0))
     (catch Throwable e nil)))
 
 (defn cert-rows
   "§3 step 6: a certificate's text -> the minting session's dump rows, `<qualified> <cost line>`, in the certificate's
    own line order (records.vs reads them back by their `cost ` prefix)"
   [qualified text]
-  (mapv (fn [l] (str qualified " " l)) (str/split-lines text)))
+  (v-map (fn [l] (str qualified " " l))
+         (v-map (fn [l] (if (and (< 0 (count l)) (= "\r" (subs l (dec (count l))))) (subs l 0 (dec (count l))) l))
+                (s-split text "\n" 0))))
 
 (defn sigma-bound?
   "§3 step 9: true when a certificate's text bounds σ (it has a `cost bound sigma` line), so its definition's module
    is metered where it is emitted (vs.analyzer/cost-sigma-note!, vs.jit-wasm/def-meter!)"
   [text]
-  (let [ls (str/split-lines text)]
+  (let [ls (s-split text "\n" 0)]
     (loop [i 0] (cond (>= i (count ls)) false
-                      (str/starts-with? (nth ls i) "cost bound sigma ") true
+                      (s-starts? (nth ls i) "cost bound sigma ") true
                       :else (recur (+ i 1))))))
-

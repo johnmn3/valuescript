@@ -55,8 +55,7 @@
      calls its parameter, or `apply`, allocates 4 blocks of class 3 around the call (not read). vs.cost.pin calls
      (f a …) from a closure that holds f, which reads only the box: that call is what a bound is of, less its box."
   {:vs/lang true}
-  (:require [clojure.string :as str]
-            [vs.meter.schedule :as sched]
+  (:require [vs.meter.schedule :as sched]
             [vs.toolchain.sha256 :as sha256]))
 
 (defn- pin [nm] (str "u7_axiom_pins_test/" nm))
@@ -162,23 +161,30 @@
 (def ^:private ascii " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~")
 (def ^:private hex "0123456789abcdef")
 
+(defn- index-in "the index of the one-character string ch in s, or nil" [s ch]
+  (let [n (count s)] (loop [i 0] (cond (>= i n) nil (= ch (subs s i (inc i))) i :else (recur (inc i))))))
+
+;; esc and escaped are builder code (vs.cost.infer's kit header says why): a loop over the string's indices, a reduce
+;; into the map or the vector, no core fn as a value, no lazy seq, no clojure.string
 (defn- esc [s]
-  (apply str
-         (map (fn [i]
-                (let [ch (subs s i (inc i))]
-                  (if (some? (str/index-of plain ch))
-                    ch
-                    (let [j (str/index-of ascii ch)]
-                      (when (nil? j)
-                        (throw (ex-info (str "vs.cost.axioms: a character outside printable ASCII in " (pr-str s)) {:in s})))
-                      (str "_" (subs hex (quot (+ 32 j) 16) (inc (quot (+ 32 j) 16)))
-                           (subs hex (rem (+ 32 j) 16) (inc (rem (+ 32 j) 16))))))))
-              (range (count s)))))
+  (let [n (count s)]
+    (loop [i 0 out ""]
+      (if (< i n)
+        (let [ch (subs s i (inc i))]
+          (recur (inc i)
+                 (if (some? (index-in plain ch))
+                   (str out ch)
+                   (let [j (index-in ascii ch)]
+                     (when (nil? j)
+                       (throw (ex-info (str "vs.cost.axioms: a character outside printable ASCII in " (pr-str s)) {:in s})))
+                     (let [c (+ 32 j) hi (vs.core/num-quot c 16) lo (vs.core/num-rem c 16)]
+                       (str out "_" (subs hex hi (inc hi)) (subs hex lo (inc lo))))))))
+        out))))
 
 (defn- escaped [x]
   (cond (string? x) (esc x)
-        (map? x) (into {} (map (fn [[k v]] [(escaped k) (escaped v)]) x))
-        (vector? x) (mapv escaped x)
+        (map? x) (reduce (fn [m [k v]] (assoc m (escaped k) (escaped v))) {} x)
+        (vector? x) (reduce (fn [acc y] (conj acc (escaped y))) [] x)
         :else x))
 
 (defn id-of

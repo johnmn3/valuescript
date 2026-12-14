@@ -922,6 +922,89 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    - not changed: axioms, schedule, vs.toolchain.meter, check and pin. Each of their measured paths runs.
    - the records: none is moved aside. Every edit is inside a form, so the stale set reads it.
 
+   **P4, measured.** The pair was linked from 56870ce02. Stage 2 ran with VS_SOURCEMAP=0 on 2026-12-14, evening ET.
+   - The u7 xfails: `files=6 pass=0 fail=1 walled=5`.
+     - Five compiles walled `X 2 0 <n> vs.core/conj-slab-arm`: conj_loop_bound 1249, no_alloc 1201,
+       no_claim_never_refused 1105, scoreboard_claims 1313, sigma 1201.
+     - record_cert: 1 passed, 4 failed.
+   - test/vs u7_*: `files=8 pass=2 fail=1 walled=5`.
+     - pin_exceeded passed, 96/0.
+     - axiom_pins walled at compile, `X 2 0 1441 vs.core/conj-slab-arm`.
+     - check_rules, pin, scope_bookkeeping and tampered_cert stopped at run, `vs.core/conj-slab-arm` at forms 112, 164,
+       158 and 105.
+     - UP1's fin_u7_cljs_arrays (8/0) and fin_u7_arrays (a 60 s timeout) match the glob. They are not this unit's.
+   - The meter group passed carried_chain 4/0, carried_ns_value_defs 2/0, corpus_lists_agree 24/0, meter_inject 11/0 and
+     backend_uni_module 32/0.
+     - meter_schedule walled `WALLED(run: form 49 +)`. The cause is schedule's own `(reduce + …)` in frame-bytes-under:
+       member code that passes `+` as a value.
+   - So P4's direct calls stepped around the sites P3 measured, and the walls moved into core's own bodies. Member code
+     that calls a core fn whose VSv1 body (vs.core/vs-*) reaches a host stub with no row in the pair trips there.
+
+   **Base defects owned by C: NOT FIXED.** Each was measured on P4 by one call from a program:
+   `VALUESCRIPT_PATH=<P4>/link/byform.wasm VS_SOURCEMAP=0 bin/vs run rN.vs`, where rN.vs is `(ns rN)` followed by
+   `(println "ok" (pr-str <expr>))`.
+   - `RUN-TRIP form 1 vs.core/cons-cell`:
+     - `(vs.core/vs-rest [1 2 3])`, `(vs.core/vs-seq [1 2])`, `(vs.core/vs-next [1 2])` and `(vs.core/vs-cons 1 [2])`;
+     - `(vs.core/vs-every? (fn [x] (= x 1)) [1 1])` and `(vs.core/vs-some (fn [x] (= x 2)) [1 2])`.
+   - `RUN-TRIP form 1 vs.core/seq-chain`: `(vs.core/vs-seq (map (fn [x] x) [1 2]))`, and vs-rest of the same lazy seq.
+   - `RUN-TRIP form 1 vs.core/is-empty`: `(vs.core/vs-empty? [1 2])` and `(vs.core/vs-empty? [])`.
+   - `RUN-TRIP form 1 vs.core/conj-slab-arm`: `(vs.core/vs-conj [] 2)`, `(vs.core/vs-conj nil 1)` and
+     `(vs.core/vs-conj #{1} 2)`.
+   - Not in the pair: `(vs.core/vs-get {:a 1} :a)` and `(vs.core/vs-nth [1 2] 1)` each stop `RUN-TRIP form 1` on their
+     own name.
+   - A wrong answer: `(vs.core/vs-merge {:a 1} {:b 2})` answers `{}`.
+   - These answer right: vs-first, vs-count (of a vector and of a list), vs-str, vs-pr-str, vs-keys, vs-merge-with,
+     vs-apply, vs-contains?, vs-pop, vs-assoc-in, `(vs.core/vs-cons 1 (map (fn [x] x) [2]))` and
+     `(vs.core/vs-conj {} [:a 1])`.
+   - From a program requiring infer and schedule:
+     - `(vs.cost.infer/cir-walk (atom {}) {} [:lit "int" 0] 1 true)` answers `[[1 :const 0] 2]`.
+     - `(vs.cost.infer/in? ["a"] "a")` answers true.
+     - `(vs.cost.infer/lf-text (vs.cost.infer/lf-of "3"))` stops `RUN-TRIP form 47 vs.core/cons-cell` (lf-of's `rest`).
+
+   **P5's change list**, frozen 2026-12-14 at 6:41 PM ET. Member code in builder style, so that it reaches none of those
+   bodies:
+   - vs.cost.infer: every walk goes through the builder kit at the top of the file:
+     - a reduce into a vector with a direct conj (the GROUND row accconj);
+     - count and nth over a vector, assoc and get on a map, and loop/recur;
+     - a string read by subs and count (an index, a split, a prefix test), and its codes by vs.core/char-code-at-0 (the
+       GROUND row cc0);
+     - a stable insertion sort of strings in compare's order;
+     - parse-long's digits through vs.core/num-* by name.
+     - No lazy seq, no regex, no clojure.string, no sort (the pair's is prog--sort, a lazy seq), and no core fn passed
+       as a value.
+     - parse-certificate's `cir` line is read back only from a program: def-certificate!, analyzer-certificate and
+       record-certificate pass the CIR they wrote (parse-cert, def-cert, sig-of-cert).
+     - The public fns and their arities are unchanged.
+   - vs.cost.axioms: esc becomes a loop over the string's indices, and escaped becomes a reduce into the map or the
+     vector.
+   - vs.meter.schedule:
+     - canonical sorts by an insertion and joins by a loop: no sort-by, interpose or apply;
+     - frame-bytes-under's sum becomes a loop through vs.core/num-add, as variable-charge-under's is (the `+` of P4's
+       wall).
+   - vs.toolchain.sha256/hex joins its 32 digit pairs by a loop, not `(apply str …)`.
+   - vs.toolchain.sha256 is a front source (src/vs/main/front.sources), as compose.vs is: the landing re-mints the
+     front seed for both.
+   - Equivalence, MEASURED on THE SESSION (2026-12-14, 6:37–6:41 PM ET). The run used vs-embed, `session exec lazy`, on
+     the landing's dev image src/vs/kernel/wasm/valuescript-dev.wasm, with each file sent as one eval.
+     - HEAD's sha256, schedule, axioms and infer were loaded, then the new four renamed eqv.*, side by side.
+     - Then one program compared old and new with `=` on the u7 tests' 25 CIRs and 10 typed cores:
+       - certificate (bare, with claims, with callees, with a table);
+       - constraints, solve, parse-certificate, sig-of, def-certificate! (each claim), cert-rows and sigma-bound?
+         (with \r\n and blank lines);
+       - cir-of, analyzer-certificate (8 metadata shapes), record-certificate, claims (10 maps), holds?, lf-of and
+         lf-text;
+       - axioms-id, id-of (and its refusal), canonical, schedule-id-under, frame-bytes and hex.
+     - It answered `[:compared 664 :differ 0 :canary [[:canary] 1 2] :out []]`. The canary is a planted difference,
+       reported. The program ran 162 s.
+     - The session says nothing about traps on a pair: the dev image serves every core body (§ above), so P5 is the
+       measure of that.
+   - The base c57b3a62ceb (C's float-box fix), merged rather than rebased once C posts that it landed. P5 is linked
+     from that merge, and VS_SOURCEMAP=0 is dropped there.
+   - The records: none is moved aside. Every edit is a form, or a new form the stale set reads as new. The ns forms of
+     infer and axioms lose their unused clojure.string require.
+   - Expected on P5: the walls above leave conj-slab-arm, cons-cell, seq-chain and is-empty, and meter_schedule passes.
+     Each red left is named here with its failing command.
+
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 
 Moved to `test/vs/` with steps 1–4 (2026-12-11): `u7_pin_exceeded_test.vs` and `u7_tampered_cert_test.vs`, unchanged.

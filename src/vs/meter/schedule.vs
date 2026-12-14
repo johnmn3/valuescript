@@ -276,10 +276,12 @@
   "a callee's frame on the logical stack under σ sigma: the activation's bytes + the bytes of its params and locals
    (value types, :i32 :i64 :f32 :f64 :v128 :ref) + its maximum operand stack's bytes"
   [sigma local-types max-operand-bytes]
-  (let [f (:frame (:s2 sigma))]
-    (+ (:activation-bytes f)
-       (reduce + 0 (map (fn [t] (get (:value-bytes f) t)) local-types))
-       max-operand-bytes)))
+  ;; the sum is a loop, never (reduce + …): member code that passes `+` as a value trips on its name (MEASURED on pair
+  ;; P4 of ts/unit-7, 2026-12-14: meter_schedule_test's s2 → `WALLED(run: form 49 +)`). The sum escapes, so it is the
+  ;; numeric tower's, vs.core/num-add by name, as variable-charge-under's is
+  (let [f (:frame (:s2 sigma)) vb (:value-bytes f) ts (vec local-types) n (count ts)]
+    (loop [i 0 acc (vs.core/num-add (:activation-bytes f) max-operand-bytes)]
+      (if (< i n) (recur (inc i) (vs.core/num-add acc (get vb (nth ts i)))) acc))))
 
 (defn frame-bytes
   "frame-bytes-under σ v1"
@@ -302,6 +304,29 @@
       (recur (inc i))))
   s)
 
+;; canonical is builder code (σ's id is written where a certificate is, in the pair's member code: vs.cost.infer's kit
+;; header says why): a reduce into a vector, an insertion that keeps it sorted, a loop that joins it — no sort (the
+;; pair's is a lazy seq), no interpose, no fn of core passed as a value
+(defn- text-before?
+  "does string a sort before string b, as compare orders strings: code by code, a prefix first"
+  [a b]
+  (let [na (count a) nb (count b)]
+    (loop [i 0]
+      (cond (>= i na) (< na nb)
+            (>= i nb) false
+            :else (let [x (.charCodeAt a i) y (.charCodeAt b i)] (cond (< x y) true (< y x) false :else (recur (inc i))))))))
+
+(defn- insert-by
+  "v, ordered by (kf item) under text-before?, with x put after every item whose key does not sort after x's"
+  [kf v x]
+  (let [kx (kf x) n (count v)
+        j (loop [j 0] (cond (>= j n) n (text-before? kx (kf (nth v j))) j :else (recur (inc j))))
+        head (loop [i 0 out []] (if (< i j) (recur (inc i) (conj out (nth v i))) out))]
+    (loop [i j out (conj head x)] (if (< i n) (recur (inc i) (conj out (nth v i))) out))))
+
+(defn- join-sp "the strings of vector v, one space between" [v]
+  (let [n (count v)] (loop [i 0 s ""] (if (< i n) (recur (inc i) (if (= 0 i) (nth v i) (str s " " (nth v i)))) s))))
+
 (defn canonical
   "the canonical text of a σ value: nil true false · an integer in decimal · a keyword :ns/name · a string \"…\" ·
    a vector [a b …] in order · a set #{…} and a map {k v …} with their entries sorted by their canonical text — one
@@ -316,11 +341,12 @@
     (string? x) (str "\"" (canon-word x) "\"")
     (integer? x) (str x)
     (number? x) (throw (ex-info (str "vs.meter.schedule: σ holds integers only, not " x) {:in x}))
-    (map? x) (str "{" (apply str (interpose " " (map (fn [[k v]] (str k " " v))
-                                                      (sort-by first (map (fn [[k v]] [(canonical k) (canonical v)]) x)))))
+    (map? x) (str "{" (join-sp (reduce (fn [acc p] (conj acc (str (nth p 0) " " (nth p 1)))) []
+                                       (reduce (fn [v [k e]] (insert-by (fn [p] (nth p 0)) v [(canonical k) (canonical e)]))
+                                               [] x)))
                   "}")
-    (set? x) (str "#{" (apply str (interpose " " (sort (map canonical x)))) "}")
-    (vector? x) (str "[" (apply str (interpose " " (map canonical x))) "]")
+    (set? x) (str "#{" (join-sp (reduce (fn [v e] (insert-by (fn [t] t) v (canonical e))) [] x)) "}")
+    (vector? x) (str "[" (join-sp (reduce (fn [acc e] (conj acc (canonical e))) [] x)) "]")
     :else (throw (ex-info (str "vs.meter.schedule: no canonical text for " (pr-str x)) {:in x}))))
 
 (defn schedule-id-under
