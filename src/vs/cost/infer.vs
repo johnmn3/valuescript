@@ -14,6 +14,7 @@
    it uses carries no :c15 — is certified for blocks alone (`resources=blocks`).
 
    Nothing here is trusted: the checker shares no code with this file, and a wrong certificate is refused there."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cost.axioms :as axioms]))
 
@@ -21,12 +22,12 @@
 (def ^:private cap 2147483647)
 
 (defn- none! [reason node] (throw (ex-info (str "vs.cost.infer: no bound: " (name reason)) {::none [reason node]})))
-(defn- gcd [a b] (if (= 0 b) a (recur b (rem a b))))
+(defn- gcd [a b] (if (vs.core/num-equals 0 b) a (recur b (vs.core/num-rem a b))))
 (defn- rat [n d]
-  (let [g (gcd n d) n (quot n g) d (quot d g)] (if (or (> n cap) (> d cap)) (none! :overflow 1) [n d])))
-(defn- r+ [[a b] [c d]] (rat (+ (* a d) (* c b)) (* b d)))
-(defn- r* [[a b] [c d]] (rat (* a c) (* b d)))
-(defn- r<= [[a b] [c d]] (<= (* a d) (* c b)))
+  (let [g (gcd n d) n (vs.core/num-quot n g) d (vs.core/num-quot d g)] (if (or (vs.core/num-gt n cap) (vs.core/num-gt d cap)) (none! :overflow 1) [n d])))
+(defn- r+ [[a b] [c d]] (rat (vs.core/num-add (vs.core/num-mul a d) (vs.core/num-mul c b)) (vs.core/num-mul b d)))
+(defn- r* [[a b] [c d]] (rat (vs.core/num-mul a c) (vs.core/num-mul b d)))
+(defn- r<= [[a b] [c d]] (vs.core/num-le (vs.core/num-mul a d) (vs.core/num-mul c b)))
 (defn- q [x] (cond (nil? x) [0 1] (integer? x) (rat x 1) :else (rat (first x) (second x))))
 
 (defn- lf [c m] {:const c :coef (into {} (remove (fn [[_ v]] (= 0 (first v))) m))})
@@ -61,10 +62,10 @@
 (defn- claim-lf
   "a claim's linear form: n · k · (* k n) · (+ …) of those, k a non-negative integer or ratio, n a parameter's name"
   [f]
-  (let [num (fn [k] (cond (and (integer? k) (<= 0 k cap)) [k 1]
+  (let [num (fn [k] (cond (and (integer? k) (vs.core/num-le 0 k) (vs.core/num-le k cap)) [k 1]
                           (and (number? k) (not (integer? k)))
-                          (let [r (try [(numerator k) (denominator k)] (catch :default _ nil))]
-                            (if (and r (<= 0 (first r) cap) (<= 1 (second r) cap)) r (bad-claim f)))
+                          (let [r (try [(vs.core/num-numerator k) (vs.core/num-denominator k)] (catch :default _ nil))]
+                            (if (and r (vs.core/num-le 0 (first r)) (vs.core/num-le (first r) cap) (vs.core/num-le 1 (second r)) (vs.core/num-le (second r) cap)) r (bad-claim f)))
                           :else nil))]
     (cond (symbol? f) (lf [0 1] {(name f) [1 1]})
           (num f) (lf (num f) {})
