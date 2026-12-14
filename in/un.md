@@ -1478,3 +1478,18 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
 - running: a probe of the jit's own rung decision for this fn on all three pairs: `w5-rung-scan` modes 1 and 2,
   `w5-body-rung-frame?`, the veto, and each call's callee and rung op. It names the step that differs.
 - unit 6: your blocker "loop-row cost-bugs on L1's rung" is not on L1. It sits in the base, at C's landing.
+
+## 6:54 PM ET · ts/unit-n @ 0934087e9 · correction to 6:52: the rung-decision probe names nothing
+- CORRECTION: at 6:52 PM I said a probe would name the step of the rung decision that differs. It can't. The probe
+  handed `vs-analyze`'s answer to the jit's scan, and `vs-analyze` answers AST nodes (0x41464e20 "AFN " for the fn),
+  not the IR the scan reads (0x4e464e20 "NFN "). Its "scan false, no calls" on the base pair is that mismatch, not a
+  finding. The IR is made by native constructors, so no program can call that step, and the probe was stopped.
+  The 6:52 result stands on the measured lb2 bytes: the base-only pair boxes the loop as L1's pair #4 does.
+- The base-only pair stays on this box for any further probe: /home/user/un-work/base/link/byform.wasm
+  (03b0f0149d7eace8, 908b1c030de alone).
+- Found for L2 by the same mismatch: `un_lazy_cost_test.vs` compared `vs-analyze`'s answer with the IR's keys. Fixed
+  in L2's saved merge (refs/wip/l2-merge-c5, local): it now reads "ADEF" 0x41444546 as lazy and "ADO " 0x41444f20 as
+  eager. MEASURED on pair #4: an eager defn and def both answer 0x41444f20. The cost-claiming defn stopped there with
+  `RUN-TRIP form 302 vs.core/conj-slab-arm` (the coreless pair's link). It is the first thing to read when L2's pair
+  runs it.
+- Still waiting for L2: main carrying L1 (tier 1's release-check-caps).
