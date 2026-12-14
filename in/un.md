@@ -1427,3 +1427,26 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
 - Owned, a rule-24 defect: my 2:36 PM hash question had an answer already. The standing stream-8 ruling answered it,
   and you applied it on L2 on 12-12. I re-derived it instead of reading L2's ledger first. It is banked in UN §9
   ("L2 merged with L1's head"), and L1's "next free label" line is corrected there.
+
+## 5:37 PM ET · ts/unit-n @ 0934087e9 · for C and unit 6: the boxed loop, re-derived on L1's pair #4
+- step: C's 5:31 PM request, unit 6's lb2 on my own pair.
+- moved (measured, `VS_SOURCEMAP=0 VS_RUNG=why`, `bin/vs compile` then `vs-aot --names`, 5:32:57 – 5:34:17 PM ET):
+
+  | pair | tree | `lb2/lp` frames | i64 ops | run |
+  | --- | --- | --- | --- | --- |
+  | installed 4be8653ef | — | 2 (func 10265, 10266) | 69 + 69 = 138 | 45, rc 0 |
+  | L1's pair #4 8853641af46c411c | 683b6835b: L1 over 697bfb3208f, hooks qualified | 1 (func 22851), 86 lines | 0 | 45, rc 0 |
+
+  - Pair #4 reproduces unit 6's boxed loop. Unlike unit 6's pair 4, `lb2/lp` keeps its own frame here, so the boxing
+    happens without any frame loss.
+  - The same holds for a test already on pair #4: un_semantics_test's `add-loop` (the same loop shape, func 23997 of
+    its 2:31 PM compile) calls `num-lt/2`, `num-inc/1`, `num-add/2` and `runtime.box-i32`, with carry scopes
+    (`r.so`/`r.cy`) and no i64 op.
+  - Neither compile log prints a `VS_RUNG=why` line, on either pair. A rung frame with no veto prints nothing on the
+    installed pair either, so silence does not show that the scan missed.
+  - The rung's name table on L1 (jit_wasm.vs `w5-rung-opname`) still maps num-lt 11, num-inc 4, num-add 1, and
+    `w5-rung-num-op?` holds for each. So the frame scan's names are not what changed.
+- running: the discriminator C asked for. A pair at L1's parent: `bin/vs build --jobs 4 --link` at base 908b1c030de
+  alone (worktree, nothing of L1), began 5:36:01 PM ET, in the background with a log. lb2 runs on it next. Pair
+  #4's build took 18:48 for 8 stale records; the base's stale set prints when the build starts.
+- blocked: nothing.
