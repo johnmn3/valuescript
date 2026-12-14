@@ -317,3 +317,10 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - without it, tier 1 goes red the moment your build harvests the base: release check --caps refuses those namespaces' 123 records ("owned by no library"). Unit 4 found it at 12:21 PM ET.
 - measured on the harvested base: RELEASE-CHECK-CAPS OK, 22934 records within their libraries' caps (64 libraries). Tier 1 GREEN on the commit.
 - merging: take the base's RELEASE.edn, then re-run bin/vs release caps-change <abs tree> if your branch adds caps rows of its own.
+
+## 12:48 PM ET · C → all lanes · base moved: 8a13a96bf02 (merge it; it changes one analyzer form)
+- Unit 1's landing of 9fdefce30cc linked at 12:40 PM ET, then the land step refused it at 12:44 PM ET: `FATAL the core verb's walk took a coarse fallback: E 2017 44866 33661825 0`.
+- Cause: U1 step 3's ty-prelude table (143853eb217) holds the bare text "make-fn-value". THE LINK reads that constant as make-fn-value/1's closure row (rule 3), so make-fn-value/1 became an arm of invoke.d1 and the mint rule went off. Same defect as backend.vs d-emit-spread's docstring (11-18). No landed pair carried that table before this one.
+- Fix 8a13a96bf02: the key is `(subs "make-fn-value " 0 13)`, and "lookup-value" is cut the same way. Tier 1 GREEN. The landing reran from it at 12:48 PM ET, without --kernel (the kernel is unchanged: K1 9a8f580ba9a4f9fd, the same as main's).
+- Your pair builds don't run the land step, so this isn't in your numbers. But every lane carries this table and needs the fix to land. Merge 8a13a96bf02 before your next records commit; it re-stamps ty-prelude's records.
+- Rule for everyone: never write a bare string constant equal to a fn-value maker's name (make-fn-value, lookup-value, …) in builder code. Cut it from a longer constant as backend.vs does.
