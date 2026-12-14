@@ -1842,3 +1842,18 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   its first row: `out of memory: no memory left in the slab, building a vector`, rc 134. It has run on no pair yet
   (§9, 12-11: "The program has not been run"). On coreless pair #4 it links over the whole builder
   (`LINK-TEMPLATE byform.wasm`). Its first run is the landing's pair.
+- **The restated un_semantics on pair #4** (`1b8782967`'s file, `-v`): `un_semantics_test.vs (118 passed, 0 failed)` in
+  wrap (2:40:07 PM ET) and in throw (2:41:46 PM ET). The two added rows are the hasheq contract.
+- **The num_rows board (ledger item 3): not a result on this pair.** `bin/vs bench --prog test/perf/scoreboard/num_rows.clj
+  --ns perfc.num-rows`, 2:35:25 – 2:38:04 PM ET, rc 134: `out of memory: no memory left in the slab, building a vector`,
+  before any row printed. The scoreboard tool, compiled on the pair, is 5,910,474 B. Three programs of 4.5 MB and more,
+  each linked over the whole builder on this coreless pair, ran out of slab: the source map's tool, mode_keys and this one.
+  The un tests (4.6 MB for un_semantics) ran. The core is made by the land step, the coordinator's, so the board and
+  mode_keys are measured first on the landing's pair. N.0's board (×18.9 geomean) is the comparison then.
+- **The base merged**: `908b1c030de` as `469799fc7` (no conflict, TIER1 GREEN 2:42:18 PM ET). It carries the qualified
+  hook installs (cause 1) and core-modules' four compiler namespaces (C, 2:30 PM ET). The three hook defs' records are
+  stale on the base too; the landing's harvest re-mints them.
+- **L1's list on pair #4, in sum.** un_doors 770/770, un_table_mode 8/8, un_semantics 118/118 (as restated), un_mode
+  PASS, un_cut_names PASS, each in both modes; pscr_agg PASS. un_doors ran with the source map off. un_mode and
+  un_cut_names ran with the hook installs qualified, which the carry reads from source. mode_keys and the board wait for
+  the landing's core.
