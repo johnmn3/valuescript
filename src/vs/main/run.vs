@@ -913,6 +913,13 @@
    the tree, then the words as written. The tool's exit code."
   [ctx args]
   (b/check-env* ctx)
+  ;; THE BENCH TOOL SHIPS WITH DIST (C, 12:37 PM ET 2026-12-14, option b): dist is the verb that makes what ships, and the
+  ;; engine pack already runs `bin/vs dist`, so the board test/perf/scoreboard/scoreboard.vs is built here through
+  ;; vs-tool-src into <cache>/vs-tools, which build-and-pack.sh harvests (harvest_dir vs-tools, with its AOT object); a
+  ;; tree whose pack carries it copies it instead (vs-tool-src). MEASURED before (John's Mac, 0f57675ede0, the first
+  ;; bin/vs bench): "vs-aot: building module scoreboard-0001a028df2e3eff.building.wasm … 167 to compile", 49 s. The
+  ;; board's compile failing does not fail dist (bench reports it).
+  (b/vs-tool-src ctx "scoreboard" (str (:vsroot ctx) "/test/perf/scoreboard/scoreboard.vs"))
   (let [tool (or (b/vs-tool ctx "dist") (die "dist: the tool toolchain/dist.vs did not compile" 1))]
     (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool (:vsroot ctx)] args)
                        {:in :inherit :out :inherit :err :inherit}))))
