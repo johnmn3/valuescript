@@ -19,7 +19,8 @@
    translate-form  a form: (fn [x] …), (defn f [x] …), or any expression
    translate-def   'ns/name: the definition its record names (records/<ns>/<name>/record: `source`, and the text whose
                    sha256 and length are its `span`)
-   set-tree!       the directory records/ and the sources are read under (nil, the default: the caller's directory)"
+   set-tree!       the directory records/ and the sources are read under (nil, the default: the caller's directory)
+   core-names      every core name it reads as an op (vs.vsm.node inverts the analyzer's routing over them)"
   (:require [clojure.string :as str]
             [vs.toolchain.sha256 :as sha]
             [vs.vsm.model :as m]))
@@ -88,6 +89,12 @@
     "odd?" (fn [x] (if (== (rem x 2) 0) false true))
     "min" (fn [a b] (if (< a b) a b))
     "max" (fn [a b] (if (> a b) a b))})
+
+(defn core-names
+  "every core name the translator reads as an op, a fold, a chain or a core definition, `-` and `/` with them: what
+   vs.vsm.node writes back where the analyzer routed a core name to its row (§3 step 10a)"
+  []
+  (concat (keys ops) (keys folds) (keys chains) (keys core-defs) ["-" "/"]))
 
 (def ^:private refused-heads
   "a call refused by its head's name"

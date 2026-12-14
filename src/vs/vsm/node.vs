@@ -27,9 +27,52 @@
             [vs.analyzer :as an]
             [vs.analyzer-scope :as sc]
             [vs.jit-wasm :as jw]
-            [vs.reader :as rd]))
+            [vs.reader :as rd]
+            [vs.vsm.translate :as tr]))
 
 (declare node-form)
+
+(def ^:private routes
+  "the analyzer's row of a core name the translator reads → that core name (clojure.core/<name>): the inverse of the
+   analyzer's own routing in a user namespace (analyzer.vs num-name, text-full-name), so `+`, which the node calls as
+   vs.core/num-add, reads as `+` again. Only the names the translator reads are inverted (tr/core-names), each from
+   the analyzer's function, never from a table copied here. A row no such name routes to keeps its own name, and the
+   translator refuses it by name (:unmodelled-fn)"
+  (let [nsc (sc/nsc-new "vs.vsm.node.routes")]
+    (into {} (keep (fn [nm]
+                     (let [full (str "clojure.core/" nm)
+                           r (or (an/num-name nm) (an/text-full-name nsc full))]
+                       (when (and (string? r) (not= r nm) (not= r full)) [r (symbol "clojure.core" nm)])))
+                   (tr/core-names)))))
+
+(defn- var-call? [x nm] (and (seq? x) (= (symbol nm) (first x))))
+
+(defn- literal-value
+  "a literal node's value as the translator reads it: a keyword literal's value is the READER's keyword (analyzer.vs
+   gd-lit?: reader-keyword? or nil), written as the keyword it reads as"
+  [v]
+  (if (and (some? v) (an/gd-lit? v)) (keyword (rd/keyword-ns v) (an/vs-kw-text v)) v))
+
+(defn- drop-form?
+  "a last-use drop the analyzer places (analyzer.vs lu-drops-onto: (vs.core/rt-drop-own x)). The model drops what a
+   scope lets go where its own frame does (vs.vsm.model VsM.closeScopeL, VsM.freeCell), so the node's placement of the
+   same drops is left out: no value and no allocation depends on it, and the check judges allocations"
+  [x]
+  (var-call? x "vs.core/rt-drop-own"))
+
+(defn- do-form
+  "a do node's forms, the analyzer's last-use drops left out (drop-form?): one form left is that form"
+  [fs]
+  (let [fs (remove drop-form? fs)]
+    (if (= 1 (count fs)) (first fs) (cons 'do fs))))
+
+(defn- let-form
+  "a let node's form. The analyzer's last-use result, (let* [lu__retK v] … lu__retK) once its drops are left out
+   (analyzer.vs lu-after), is v"
+  [bv body]
+  (if (and (= 2 (count bv)) (symbol? (first bv)) (str/starts-with? (str (first bv)) "lu__ret") (= body (first bv)))
+    (second bv)
+    (list 'let* bv body)))
 
 (defn- forms [arr] (an/cost-list arr (fn [x] (node-form x))))
 
@@ -55,14 +98,22 @@
     (list ps (node-form (.-body a)))))
 
 (defn- fn-form
-  "a fn node's form; its name is written unless it is drop"
-  [n drop]
+  "a fn node's form; its name is written unless own? (a def's own fn: its self-calls read as the def's var, and its
+   name field reads `col`, not the def's name — MEASURED 2026-12-14 on pair 998eb162ad9b1897, `(defn fact …)`)"
+  [n own?]
   (let [nm (.-name n)
-        head (if (and (some? nm) (not= nm drop)) ['fn* (symbol nm)] ['fn*])
+        head (if (and (some? nm) (not own?)) ['fn* (symbol nm)] ['fn*])
         arities (if (.-multi n) (an/cost-list (.-arities n) (fn [a] (arity-form a))) [(arity-form n)])]
     (apply list (concat head arities))))
 
-(defn- bare-name [q] (let [i (str/last-index-of q "/")] (if (nil? i) q (subs q (inc i)))))
+(defn- def-or-do
+  "a do node's form. A def in a user namespace is (do (def …) (vs.core/prog-h-def-meta! …)): the def and its var's
+   metadata (analyzer.vs user-def-meta?), which no answer of the def's value reads — that do is its def"
+  [fs]
+  (if (and (seq? (first fs)) (= 'def (first (first fs))) (seq (rest fs))
+           (every? (fn [x] (var-call? x "vs.core/prog-h-def-meta!")) (rest fs)))
+    (first fs)
+    (do-form fs)))
 
 (defn node-form [n0]
   (let [n (an/cost-anode n0)]
@@ -71,11 +122,11 @@
       (let [op (.-op n)]
         (cond
           (= op "local") (symbol (.-name n))
-          (= op "literal") (.-value n)
-          (= op "var") (symbol (.-name n))
+          (= op "literal") (literal-value (.-value n))
+          (= op "var") (let [q (.-name n)] (or (get routes q) (symbol q)))
           (= op "if") (list 'if (node-form (.-test n)) (node-form (.-then n)) (node-form (.-else n)))
-          (= op "do") (cons 'do (forms (.-forms n)))
-          (= op "let") (list 'let* (binding-vec (.-bindings n)) (node-form (.-body n)))
+          (= op "do") (def-or-do (forms (.-forms n)))
+          (= op "let") (let-form (binding-vec (.-bindings n)) (node-form (.-body n)))
           (= op "loop") (list 'loop* (binding-vec (.-bindings n)) (node-form (.-body n)))
           (= op "recur") (cons 'recur (forms (.-args n)))
           (= op "call") (let [f (node-form (.-fn n))
@@ -87,11 +138,11 @@
           (= op "map") (cons 'hash-map (interleave (forms (.-keys n)) (forms (.-vals n))))
           (= op "throw") (list 'throw (node-form (.-expr n)))
           (= op "quote") (list 'quote (.-form n))
-          (= op "fn") (fn-form n nil)
+          (= op "fn") (fn-form n false)
           (= op "def") (let [q (.-name n)
                              init (an/cost-anode (.-init n))]
                          (list 'def (symbol q)
-                               (if (and (some? init) (= (.-op init) "fn")) (fn-form init (bare-name q)) (node-form init))))
+                               (if (and (some? init) (= (.-op init) "fn")) (fn-form init true) (node-form init))))
           (= op "try") (refused :catch-class op)
           (= op "letfn") (refused :letfn op)
           :else (refused :interop op))))))
