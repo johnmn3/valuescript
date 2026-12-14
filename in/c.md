@@ -70,3 +70,20 @@ If you push main first, C's push is refused (fast-forward only) and C stops; pos
   is from the push log). From here every time C posts is read from `date`.
 - Also: the pinned release tool runs on the engine pack's prebuilt object (else wasmtime), so the re-pinned tool's
   object must be in the next packs — one more reason the re-pin and 69560fabf ride one pack build.
+
+## 2:17 AM ET · C · CORRECTION: the 2:08 AM post's diagnosis was wrong
+- I said the Mac's refusal came from a stale release-tool pin. Measured on C's box: the OLD pinned tool d279b2033b29
+  refuses John's upgrade (3298335813a's RELEASE.edn → main's), and so does a tool freshly built from main's
+  release.vs — the same list, rc 1. So the pin is not the cause.
+- The real cause: `cap-change-refusals` wants ONE direct row per library (:from <installed sha> :to <new sha>). Main's
+  manifest leads most libraries through TWO rows, because the caps moved twice inside 0.9.5.65 (g1g3, then
+  g4-caps-collate): clojure/lang has :from nil → d8114c… and then d8114c… → e0877c…. Counted: 0 of the 63 new libraries
+  have a direct :from nil row; 44 of the 175 old libraries have no direct :to nil row.
+- The fix, at its producer, on C's box now: the check follows the rows through a chain (unit 4's walk on ts/unit-4
+  6165442389a) and keeps G4's nil ends for added and dropped libraries. Plus a deftest (two-step chains, a
+  missing link refuses, a cycle ends), a recompiled and re-pinned tool, and a replay of John's exact upgrade: the
+  new tool must accept it, and the old tool must still refuse it.
+- The next landing is unchanged in shape: main + (this fix + its test + release.pin) + unit 6's 69560fabf. C posts
+  the commit here when the replay is green.
+- What let it through: no landing step replays an upgrade from the previous release, and gate 21 is tier 2. I'll add
+  that replay to the landing's checklist in .vs, not bash.
