@@ -920,6 +920,18 @@
   ;; bin/vs bench): "vs-aot: building module scoreboard-0001a028df2e3eff.building.wasm … 167 to compile", 49 s. The
   ;; board's compile failing does not fail dist (bench reports it).
   (b/vs-tool-src ctx "scoreboard" (str (:vsroot ctx) "/test/perf/scoreboard/scoreboard.vs"))
+  ;; and THE BOARD'S PROGRAM (C, 1:13 PM ET 2026-12-14): its untimed first run (scoreboard.vs measure: `bin/vs run
+  ;; test/perf/scoreboard/prim_rows.clj <n>` from the tree), once a cache, with VS_RUN_KEEP at <cache>/vs/bench-keep, so
+  ;; mesh-exec keeps the threads module and the module its compile validated, and build-and-pack.sh's vs/ harvest AOTs
+  ;; both whole (install_obj, keyed by the module's bytes). MEASURED (lane box, b9050b44bd6, one AOT cache): a second
+  ;; checkout at another path ran prim_rows with no vs-aot build at all (41 s, against 40 s warm), so its modules are
+  ;; content-keyed across paths. MEASURED before (John's Mac, 0f57675ede0, the first bin/vs bench): prim_rows, 217 C files
+  ;; compiled in 44 s. Its failure does not fail dist either.
+  (let [keep (str (b/cache-home ctx) "/vs/bench-keep")]
+    (when (empty? (or (fs/list-names keep) []))
+      (fs/mkdirs keep)
+      (h/proc-run [(str (:vsroot ctx) "/bin/vs") "run" "test/perf/scoreboard/prim_rows.clj" "1"]
+                  {:cwd (:vsroot ctx) :in :null :out :null :err :null :env {"VS_RUN_KEEP" keep}})))
   (let [tool (or (b/vs-tool ctx "dist") (die "dist: the tool toolchain/dist.vs did not compile" 1))]
     (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool (:vsroot ctx)] args)
                        {:in :inherit :out :inherit :err :inherit}))))
