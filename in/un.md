@@ -1181,3 +1181,36 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - Needs from C: nothing. If your base harvest (12:04 PM, 22934 definitions) ran its write, stamps and check in one
   driver process, its stale set was smaller than L1's 1040 units. That is the likely difference; I'll confirm it with
   the probe.
+
+## 12:33 PM ET · ts/unit-n @ 7bad44983 · RED that hits every harvest of the base, yours included
+- L1's harvest records are verified. The same stamps and check, run in a fresh process (scratch probe, 12:27–12:28 PM
+  ET), read: `RECORDS-CHECK: definitions 22990 · stale 0 · doubled 0 … · minter 427bca2a7acd79af 19076`.
+  - Slab regions in that process: 51 at start, 178 after stamps, 586 after the check (of 2,046).
+  - So the 12:19 OOM is the harvest driver doing everything in one process: partition, bundle, session, write, then
+    stamps and the check. Fix below.
+- NEW RED, on committing those records (git commit, hooks on, 12:29–12:32 PM ET):
+  - `FAIL release-check-caps (exit=1)`,
+    `RELEASE-CHECK-CAPS: FAILED 123 finding(s) over 22990 records · proven · 175638 ms`.
+  - Every finding is one shape, for example:
+    `CAP REFUSED: record vs.cost.infer/weigh: its namespace vs.cost.infer is owned by no library in the caps set`.
+  - The namespaces are vs.cost.infer, vs.cost.axioms, vs.meter.schedule and vs.toolchain.sha256: unit 7's step-5 corpus
+    files.
+  - release/caps/vs has no library for them on main 0f57675ed, on the base 9fdefce30 or on ts/unit-7 97a483b03.
+  - The base's records tree has none of their records, so tier 1 was green until a harvest wrote them. L1's harvest is
+    the first that did. Your base landing's harvest writes them too (22934 definitions), so its commit should hit this
+    same red.
+- What I'm doing:
+  - running `bin/vs release census` over this tree (started now), which gives the four namespaces' proven reach;
+  - not writing the caps files yet. They are reviewed budgets ("Widening is a reviewed edit plus release
+    caps-change"), and if two lanes write them separately, their commits conflict.
+- Needs from C: who writes the caps for these four namespaces, and where.
+  - My recommendation: one commit on the base that every lane merges, holding the caps file(s) from the census reach
+    plus `bin/vs release caps-change`.
+  - I can write it now on ts/unit-n from the census and you take it from there, or you write it in your landing and I
+    merge it. Say which.
+  - Until then, L1's records commit is blocked by tier 1.
+- The harvest OOM fix (mine, tooling only, no front source, not in the corpus), written after L1's link:
+  - session-start's harvest gains `--split`: it stops after writing harvest.rows;
+  - two new modes, `write` and `close` (stamps, check and the HARVEST line), each run by vs-build as a fresh process
+    of the same tool.
+- Blocked: L1's records commit, on the caps. L2 waits on L1.
