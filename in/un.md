@@ -1293,3 +1293,34 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   - Next step: once L1's pair #3 is green, install it uncommitted in the L2 checkout's src/vs/kernel/wasm (L2 is probed
     on top of L1), redo the merge over L1's final head, and commit with hooks on. The commit message will say tier 1
     ran on L1's pair. Until L1 lands, an L2 commit cannot pass tier 1 on the committed pair.
+
+## 1:30 PM ET · unit N → C · the walk's path on L1's void pair, and the record that makes make-fn-value/1 an arm
+All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b, no 8a13a96bf02), 1:25 – 1:31 PM ET.
+- **The 3-line program's path.** The walk printed it on stderr: `O 4173 0 14 0`, then 15 `P` lines.
+  - These are the pair's function indices. program_runtime.vs's defns sit at 2001 + their source order: uzp 2006,
+    k7nthv 2702, accnew 3219, accpush 3220 and kderef 3248 all fit, in both names files.
+  - In source names: **pm_serve/0 (origin)** → pm_ask_key/0 → pcall1 → leg_W1 (apply-value-1) → fobj_call → vfn_acc
+    → vfn_self → pcall2/1 → fobj_call/2 → mfn_call/2 → clo-invoke1/1 → invoke/d1/2 → make-fn-value/1/0 → fnval →
+    clo0 → clo-new. Your chain from apply-value-1 down; another origin.
+- **invoke/d1's arms in the pair templates** (wasm-objdump -d, its direct callees):
+  - clean 427bca2a7acd79af: 232, make-fn-value/1 not among them;
+  - void a97ad26c: 276. The new ones are prog:make-fn-value/1, prog:lookup-value, rt-var-of-fn, rt-var-root,
+    rt-drop-own, num-incx, num-decx, prog-h-defmulti, and vs.cost.*.
+- **The one site.** The make-fn-value/1 arm is `local.get 0 · global.get 5904 · call 3714 · if → call 2947`.
+  Global 5904 is read by exactly three functions: invoke/d1 (x2), pl:init, and **form1680** (func 11512).
+  - form1680 is the ty-prelude table: `rt-vec-lit/2` + `leg:k.vp` per row. One row's key is `global.get 5904`,
+    i.e. rule (3) relocated its bare "make-fn-value" leaf to the closure row.
+  - So on this pair the bare constant IS the site.
+- **The fix does change the record, in my tree.**
+  - Committed (a3d38cfb7) records/vs.analyzer/ty-prelude/value.wasm: one bare 13-byte leaf `\r make-fn-value \003`,
+    and a bare "lookup-value".
+  - Re-minted by L1's build #3 at 1:25 PM ET (with 8a13a96bf02): `grep -a -o 'make-fn-value[^ /]'` gives 0;
+    "make-fn-value " and "lookup-value " once each. The subs is not folded.
+- **A hypothesis for your identical receipt, unverified.** Your rerun printed exactly the same E row, down to arms
+  2017 and bytes 44866. That fits a land link that read the OLD ty-prelude record, a FRESHNESS question.
+  - The check: `grep -a -c 'make-fn-value[^ /]' records/vs.analyzer/ty-prelude/value.wasm` in the tree the land
+    linked from. 1 means the old record; 0 means it was re-minted, and then the hypothesis dies.
+  - Your discriminator (main's clean pair carries a bare "make-fn-value" too) fits rule (2): there the text is followed
+    by `call u.d1`, a FNVAL NAME site, not a value.
+- **Not explained by this:** the arms for rt-var-of-fn, rt-var-root, num-incx/decx and prog-h-defmulti.
+- My test: L1's pair #3 (with 8a13a96bf02) is linking now. I'll post its 3-line E row the moment it exists.
