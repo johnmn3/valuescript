@@ -2,13 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-eq-emit-finish
 source src/vs/jit_wasm.vs
 span sha256:62ee4fbcca4f0541c2b225cda24cf5fcd347c6996b4e78f8c05c1aa43788a5d1 223
-module fn fn.wasm sha256:91471c9b6fdd424cbed39bcdb1711b9f7b61e20020a231ba99e6a08fc2d6d20a 1115 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "vs.jit-wasm/boxbool-fi"
-leaf fn 3 "values-equal"
-leaf fn 4 "\x02:ok"
-inline vs.jit.wasm-builder/i32-eqz
-inline vs.jit.wasm-builder/wasm-buffer-call
+module fn fn.wasm sha256:646e0570da00cd8959d3d457a7447837ccf62c6a68b0a3f337afcfc3aee93109 714 kind=1
+leaf fn 0 "vs.jit.wasm-builder/i32-eqz"
+leaf fn 1 "vs.jit-wasm/boxbool-fi"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-call"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

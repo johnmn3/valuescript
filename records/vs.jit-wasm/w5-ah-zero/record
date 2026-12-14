@@ -2,20 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-ah-zero
 source src/vs/jit_wasm.vs
 span sha256:6ebfda4aab96edb8d7311706881cf63dfadffde30a9e9f9f5b90c7c170b3ee57 219
-module fn fn.wasm sha256:34bc11ea3505cbc89b6cf1886df24781b4b9d84299a9e0fdb5db2d2cf3f15518 2481 kind=1
+module fn fn.wasm sha256:58a742b8ac34f4a7147625cdc5fe19dee91763e6cc92ffb8f0029c2c3e369572 2055 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
 leaf fn 2 "lookup-value"
 leaf fn 3 "count"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 5 "vs.core/rt-drop-own"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "vs.jit-wasm/emit-gap"
-leaf fn 9 "nth"
+leaf fn 4 "vs.jit.wasm-builder/i32-const"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "vs.jit-wasm/emit-gap"
+leaf fn 7 "nth"
+leaf fn 8 "vs.jit.wasm-builder/local-set"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/local-set
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

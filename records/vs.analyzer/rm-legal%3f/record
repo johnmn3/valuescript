@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/rm-legal?
+source src/vs/analyzer.vs
+span sha256:187b18087ba7c2dbdef3593087b17f81b01912dfb51860f1647e33fac787346c 168
+module fn fn.wasm sha256:6c06f98f53d8785b46a6d1cc2ac11568563ce5309899fa4d027c653648915f52 1021 kind=1
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PIPE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "map"
+leaf fn 9 "vs.analyzer/accumulator-1"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.analyzer/pl-legal"
+leaf fn 12 "nth"
+leaf fn 13 "some?"
+inline vs.analyzer/pl-on?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

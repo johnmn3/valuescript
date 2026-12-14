@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/pl-let-source
 source src/vs/analyzer.vs
 span sha256:61710230d8de4b38bb7c52d7fcd27886fb99f9be348dc9b0591055a1f739f0c5 1988
-module fn fn.wasm sha256:4eb52b06a73cf6b44a2c9c989fa30a7b0034c54ae01ec0fff4791b45b0972544 6693 kind=1
+module fn fn.wasm sha256:37d233b020e8e5562000c07b22f582df03626cf5d6208b7fae2965fd548fb236 6694 kind=1
 leaf fn 0 "vs.analyzer/pl-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -38,7 +38,7 @@ leaf fn 31 "vs.analyzer/pl-explaining"
 leaf fn 32 "vs.analyzer/pl-rows"
 leaf fn 33 "vs.analyzer/pl-off"
 leaf fn 34 "shared-source"
-leaf fn 35 "vs.analyzer/accumulator-2"
+leaf fn 35 "vs.core/rt-vec-lit"
 leaf fn 36 "vs.analyzer/pl-site-read?"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-chain-arg?

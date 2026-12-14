@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-into2
 source src/vs/analyzer.vs
 span sha256:5dc27608086242c3c882ea3ddd345ca70c1b0748f19c32699370d5f807d0f36a 2356
-module fn fn.wasm sha256:61edf5de6dcb8c9d0cce02c87fe52a85be0ba44d1b9971ddf3469ec9b10cc5f1 8763 kind=1
+module fn fn.wasm sha256:1f77f2d4cf6a486b794edc7c2f8c145f6c618d55b36a17e28bc442dab10d2b4a 8760 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -44,7 +44,7 @@ leaf fn 37 "vs.analyzer/pl-explaining"
 leaf fn 38 "vs.analyzer/pl-rows"
 leaf fn 39 "vs.analyzer/pl-off"
 leaf fn 40 "impure-stage"
-leaf fn 41 "vs.analyzer/accumulator-3"
+leaf fn 41 "vs.core/rt-vec-lit"
 inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/f1-rev
 inline vs.analyzer/f1-step-pure?

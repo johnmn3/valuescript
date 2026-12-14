@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-arr-aget
 source src/vs/jit_wasm.vs
 span sha256:45fcb10bdefb52872cbfb3282a8f1ccc668d8ea4724d63969b4cea4a11c70b85 1723
-module fn fn.wasm sha256:16fb39d36062faa951f3b4d5914e2125b32f9dfad6c507f09f4d745a597d8cc1 5462 kind=1
+module fn fn.wasm sha256:c4ede5bb335e063308505ba62113c076a3b2289089b5fc695de69421e655756e 3564 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/local-windex"
@@ -16,32 +16,39 @@ leaf fn 9 "vs.core/rt-long-of"
 leaf fn 10 "vs.jit-wasm/wasm-intern-str"
 leaf fn 11 "vs.jit-wasm/emit-gap"
 leaf fn 12 "vs.jit-wasm/w5-emit-rung"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 14 "vs.core/rt-drop-own"
+leaf fn 13 "vs.jit.wasm-builder/local-set"
+leaf fn 14 "vs.jit.wasm-builder/local-get"
 leaf fn 15 "vs.jit.wasm-builder/i32-load"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 17 "w5-emit-box-local (double)"
-leaf fn 18 "w5-emit-box-local (long)"
-leaf fn 19 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 20 "lookup-value"
-leaf fn 21 "deref"
-leaf fn 22 "some?"
-leaf fn 23 "^:unboxed "
-leaf fn 24 ": a scalar is boxed at "
-leaf fn 25 "str"
-leaf fn 26 "\x02:def"
-leaf fn 27 "\x02:at"
-leaf fn 28 "vs.core/rt-kvmap-own"
-leaf fn 29 "ex-info"
-leaf fn 30 "throw-error"
-leaf fn 31 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 32 "vs.jit-wasm/-wcoff"
-leaf fn 33 "vs.jit-wasm/wu-fi-d2"
-leaf fn 34 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 35 "vs.jit-wasm/wu-fi-d1"
-leaf fn 36 "vs.jit-wasm/w5-uni-unbox-f64"
-leaf fn 37 "vs.jit-wasm/w5-emit-lng-of"
-leaf fn 38 "\x02:ok"
+leaf fn 16 "vs.jit.wasm-builder/i32-const"
+leaf fn 17 "vs.jit.wasm-builder/i32-eq"
+leaf fn 18 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 22 "vs.jit.wasm-builder/if-result"
+leaf fn 23 "vs.jit.wasm-builder/i32-shl"
+leaf fn 24 "vs.jit.wasm-builder/i32-add"
+leaf fn 25 "w5-emit-box-local (double)"
+leaf fn 26 "w5-emit-box-local (long)"
+leaf fn 27 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 28 "lookup-value"
+leaf fn 29 "deref"
+leaf fn 30 "some?"
+leaf fn 31 "^:unboxed "
+leaf fn 32 ": a scalar is boxed at "
+leaf fn 33 "str"
+leaf fn 34 "\x02:def"
+leaf fn 35 "\x02:at"
+leaf fn 36 "vs.core/rt-kvmap-own"
+leaf fn 37 "ex-info"
+leaf fn 38 "throw-error"
+leaf fn 39 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 40 "vs.jit-wasm/-wcoff"
+leaf fn 41 "vs.jit-wasm/wu-fi-d2"
+leaf fn 42 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 43 "vs.jit-wasm/wu-fi-d1"
+leaf fn 44 "vs.jit-wasm/w5-uni-unbox-f64"
+leaf fn 45 "vs.jit-wasm/w5-emit-lng-of"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-arr-param-mt
 inline vs.jit-wasm/w5-emit-box-local
@@ -49,15 +56,5 @@ inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-raw-mem
 inline vs.jit-wasm/w5-rung-s
-inline vs.jit.wasm-builder/i32-add
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/i32-eq
-inline vs.jit.wasm-builder/i32-shl
-inline vs.jit.wasm-builder/if-result
-inline vs.jit.wasm-builder/if-result-i32
-inline vs.jit.wasm-builder/local-get
-inline vs.jit.wasm-builder/local-set
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/pl-row-off!
 source src/vs/analyzer.vs
-span sha256:91e8f53a647e08be65a3f244bd176d509b6e2cd38c889e1fca6f990557a92999 723
-module fn fn.wasm sha256:d395ad0657d688ac2b6eef8fa1407a65a0b0ebe4f2783f717419308846fb90b5 1754 kind=1
+span sha256:f26e5750af4a1ce6c07e536acabdaccd050089facde7766649f8ebd517e194c0 735
+module fn fn.wasm sha256:a20328df9ebcbd8de1ed5f06202d291a8e948c65eead744200df4e6821264895 1733 kind=1
 leaf fn 0 "vs.analyzer/pl-off"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,7 +12,7 @@ leaf fn 5 "vs.reader-host/keyword"
 leaf fn 6 "site"
 leaf fn 7 "vs.analyzer/pl-rows-n"
 leaf fn 8 "refused"
-leaf fn 9 "js-nth"
+leaf fn 9 "nth"
 leaf fn 10 "vs.analyzer/accumulator-6"
 leaf fn 11 "form"
 leaf fn 12 "vs.analyzer/reader-accum-push"
@@ -20,15 +20,17 @@ leaf fn 13 "reset!"
 leaf fn 14 "vs.analyzer/pl-thread"
 leaf fn 15 "vs.analyzer/pl-chunk"
 leaf fn 16 "stage"
-leaf fn 17 "form-count"
-leaf fn 18 "row"
-leaf fn 19 "vs.analyzer/pl-row-form"
-leaf fn 20 "vs.analyzer/reader-map"
-leaf fn 21 "vs.analyzer/pl-rows"
-leaf fn 22 " "
-leaf fn 23 "vs.analyzer/pl-edn"
-leaf fn 24 "str"
+leaf fn 17 "row"
+leaf fn 18 "vs.analyzer/pl-row-form"
+leaf fn 19 "vs.analyzer/reader-map"
+leaf fn 20 "vs.analyzer/pl-rows"
+leaf fn 21 " "
+leaf fn 22 "vs.analyzer/pl-edn"
+leaf fn 23 "str"
 inline vs.analyzer/pl-k
+inline vs.analyzer/pl-off-reason
+inline vs.analyzer/pl-off-row
+inline vs.analyzer/pl-off-stage
 inline vs.analyzer/pl-row-push!
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

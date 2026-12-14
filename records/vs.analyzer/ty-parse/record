@@ -2,22 +2,22 @@ vs-record 1
 name vs.analyzer/ty-parse
 source src/vs/analyzer.vs
 span sha256:8940480365fd8d71e14b49388d37cf864b45087e52c1fdda341aafcfc5fc67f0 1306
-module fn fn.wasm sha256:a081689e4c313c78382f67e6f73b1763a75326e7b70fa698d60802b7f7ab8161 769 kind=1
-module clo-0c2b245304934989 clo-0c2b245304934989.wasm sha256:06714e72ce7117b975a779afbcbe4c130aebfa421b3c99473db2119a9675b39a 2409 kind=1 cid=clo-0c2b245304934989 capc=2 argc=1
+module fn fn.wasm sha256:013e2e4d2982674d1b29ec285b06afccc6d2698a653e17c16cbb46a889f5e634 769 kind=1
+module clo-758e71d5043ca9ed clo-758e71d5043ca9ed.wasm sha256:33656bbefa815e8b18a19ca80380bd42e45a217535985518c129df4989591b55 2409 kind=1 cid=clo-758e71d5043ca9ed capc=2 argc=1
 leaf fn 0 "count"
 leaf fn 1 "identity"
-leaf fn 2 "clo-0c2b245304934989"
+leaf fn 2 "clo-758e71d5043ca9ed"
 leaf fn 3 "nth"
 leaf fn 4 "values-equal"
-leaf clo-0c2b245304934989 0 "nth"
-leaf clo-0c2b245304934989 1 "["
-leaf clo-0c2b245304934989 2 "values-equal"
-leaf clo-0c2b245304934989 3 "]"
-leaf clo-0c2b245304934989 4 "clo-0c2b245304934989"
-leaf clo-0c2b245304934989 5 "conj"
-leaf clo-0c2b245304934989 6 "{"
-leaf clo-0c2b245304934989 7 "}"
-leaf clo-0c2b245304934989 8 "$map"
-leaf clo-0c2b245304934989 9 "vs.core/rt-vec-lit"
+leaf clo-758e71d5043ca9ed 0 "nth"
+leaf clo-758e71d5043ca9ed 1 "["
+leaf clo-758e71d5043ca9ed 2 "values-equal"
+leaf clo-758e71d5043ca9ed 3 "]"
+leaf clo-758e71d5043ca9ed 4 "clo-758e71d5043ca9ed"
+leaf clo-758e71d5043ca9ed 5 "conj"
+leaf clo-758e71d5043ca9ed 6 "{"
+leaf clo-758e71d5043ca9ed 7 "}"
+leaf clo-758e71d5043ca9ed 8 "$map"
+leaf clo-758e71d5043ca9ed 9 "vs.core/rt-vec-lit"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

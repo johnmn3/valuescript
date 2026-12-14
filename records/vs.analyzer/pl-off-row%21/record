@@ -1,16 +1,15 @@
 vs-record 1
 name vs.analyzer/pl-off-row!
 source src/vs/analyzer.vs
-span sha256:91baf2da65209905fec0964a85efff39172f0b032a8c98824b7226ca95f49a69 124
-module fn fn.wasm sha256:576197f13c5cb49f912841ca9b8e34817c3a1434b1d946627c1bf5baf98fe29e 872 kind=1
+span sha256:1622c2c20aad6d280140e608b4c566c8f5cacfe89517ec045cca583e7fa9f1ed 98
+module fn fn.wasm sha256:cf87fce1158ab05aaf77e89101786f5bd2cea730683925fc32387dd094837367 836 kind=1
 leaf fn 0 "vs.analyzer/pl-explaining"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/pl-rows"
 leaf fn 4 "vs.analyzer/pl-off"
-leaf fn 5 "vs.analyzer/accumulator-3"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "reset!"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "reset!"
 inline vs.analyzer/pl-noting?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

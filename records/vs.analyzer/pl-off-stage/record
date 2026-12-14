@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/pl-off-stage
+source src/vs/analyzer.vs
+span sha256:45738f0aadedcdbf7c892da9056ecdcae324c5f6a63a02f74e54e29cee8e07fc 41
+module fn fn.wasm sha256:82d299d5edda511c9a534ef7ce181a0122fbd82a6dcd819c42a6651b135cd592 346 kind=1
+leaf fn 0 "nth"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

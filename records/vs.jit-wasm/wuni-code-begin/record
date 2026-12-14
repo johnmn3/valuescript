@@ -2,13 +2,12 @@ vs-record 1
 name vs.jit-wasm/wuni-code-begin
 source src/vs/jit_wasm.vs
 span sha256:19d67a4e0d9355596e56327dabfc4ca833a01ea68812f84950bac03cf36a7433 690
-module fn fn.wasm sha256:efc898a358f701372d9c3dfa818dab1c70244cc9a0a38a221229e2891c5fd999 960 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
+module fn fn.wasm sha256:f92d449fe57da5ea6a007dd4836691e404452da29d1503d548f478fe165cab8f 655 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-length"
 leaf fn 2 "vs.jit-wasm/w5-emit-local-decls"
 leaf fn 3 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/wasm-buffer-length
 inline vs.jit-wasm/wuni-reserve5
-inline vs.jit.wasm-builder/wasm-buffer-byte
-layout value
+layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

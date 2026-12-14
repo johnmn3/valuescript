@@ -2,19 +2,15 @@ vs-record 1
 name vs.jit-wasm/emit-wat-set
 source src/vs/jit_wasm.vs
 span sha256:3ac4bcac3f0493294ccf33e3546d43289a418f8fe64d0c3f01fdc4abd1590a23 575
-module fn fn.wasm sha256:04d08840302bf31bcd790dea62d8618e73c98a8be86a62a98116ca0506f1cf35 1306 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "values-equal"
-leaf fn 3 "items"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "vs.jit-wasm/ir-count"
-leaf fn 6 "vs.jit-wasm/w2-emit-key"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 8 "\x02:emitted"
+module fn fn.wasm sha256:757d93e0e73393e27ccbcedf74df7833835f379cd8a722411ff8a740288a4133 713 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 1 "items"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/w2-emit-key"
+leaf fn 5 "vs.jit.wasm-builder/i32-const"
+leaf fn 6 "\x02:emitted"
 inline vs.jit-wasm/ir-set-count
 inline vs.jit-wasm/set-item
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

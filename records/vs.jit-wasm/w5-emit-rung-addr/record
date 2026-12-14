@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-addr
 source src/vs/jit_wasm.vs
 span sha256:7e1e5a241d436aec728a58bac79bf5edfda5485938cf8e8be93e841d33435a99 329
-module fn fn.wasm sha256:4351e31c844e29c237327aa1ed965d029b57b0cea563deca46071fb3e584ffac 1108 kind=1
+module fn fn.wasm sha256:f1a8e7d9bd09517452076cd3b88743e47e1c4a2247fcb223b91cab120e40a163 915 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/-wcoff"
 leaf fn 2 "vs.jit-wasm/emit-gap"
@@ -12,12 +12,9 @@ leaf fn 5 "vs.jit-wasm/w6-mt-host"
 leaf fn 6 "vs.jit-wasm/w5-emit-as-boxed"
 leaf fn 7 "vs.jit-wasm/wu-fi-d1"
 leaf fn 8 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 10 "vs.core/rt-drop-own"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 9 "vs.jit.wasm-builder/local-set"
+leaf fn 10 "vs.jit-wasm/w5-emit-lng-of"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-mmap-scratch
-inline vs.jit.wasm-builder/local-set
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

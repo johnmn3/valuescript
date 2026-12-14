@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-door-x
 source src/vs/jit_wasm.vs
 span sha256:67c21620260f15cd7b9700a020659645e8ee97b8ae04bb90dac01a53b755b0b9 182
-module fn fn.wasm sha256:3c4be2f5d192fb32762441d94d8fa3e368969da56f59ea7e6216aa026c9fdaab 1195 kind=1
+module fn fn.wasm sha256:f1aeba079ab60d9cc6faff3f2496130bf50f90aae7bab0631fad1d7a2b92d874 782 kind=1
 leaf fn 0 "vs.jit-wasm/w5-door-typed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,12 +10,9 @@ leaf fn 3 "vs.core/rt-vec-lit"
 leaf fn 4 "reset!"
 leaf fn 5 "vs.jit-wasm/w6-mt-host"
 leaf fn 6 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 8 "vs.core/rt-drop-own"
-leaf fn 9 "values-equal"
-leaf fn 10 "nth"
+leaf fn 7 "vs.jit.wasm-builder/local-set"
+leaf fn 8 "nth"
 inline vs.jit-wasm/w5-door-begin!
 inline vs.jit-wasm/w5-door-end!
-inline vs.jit.wasm-builder/local-set
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

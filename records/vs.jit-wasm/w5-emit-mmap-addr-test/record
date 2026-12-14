@@ -2,23 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-addr-test
 source src/vs/jit_wasm.vs
 span sha256:3fd3ded176cb7efe94e9a33066181aa18338bba247e396994be8563974765b9c 906
-module fn fn.wasm sha256:826c8de8968b49b73860b5e5dda1407d3f456e730f3c90d54517aaf5be88ad15 2375 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 5 "vs.jit.wasm-builder/i32-load"
-leaf fn 6 "\x02:ok"
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/i32-eq
-inline vs.jit.wasm-builder/i32-lt-u
-inline vs.jit.wasm-builder/i32-mul
-inline vs.jit.wasm-builder/i32-ne
-inline vs.jit.wasm-builder/if-result-i32
-inline vs.jit.wasm-builder/local-get
-inline vs.jit.wasm-builder/memory-size
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
-layout value
+module fn fn.wasm sha256:30178adc4676061b94948b62a368f20d648dd6b43d8aa175991018651434af74 957 kind=1
+leaf fn 0 "vs.jit.wasm-builder/local-get"
+leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 2 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 4 "vs.jit.wasm-builder/i32-const"
+leaf fn 5 "vs.jit.wasm-builder/i32-ne"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 7 "vs.jit.wasm-builder/memory-size"
+leaf fn 8 "vs.jit.wasm-builder/i32-mul"
+leaf fn 9 "vs.jit.wasm-builder/i32-load"
+leaf fn 10 "vs.jit.wasm-builder/i32-eq"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-end"
+layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

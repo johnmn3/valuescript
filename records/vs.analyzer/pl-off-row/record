@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/pl-off-row
+source src/vs/analyzer.vs
+span sha256:a385b055d6d931064a39fb656eb821c6f4c84baf835f10218f4b1742033eab88 31
+module fn fn.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1
+leaf fn 0 "nth"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,7 +1,6 @@
 =
 form-count
 form-nth
-not
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-4
 vs.analyzer/f1-core-head?
@@ -9,6 +8,7 @@ vs.analyzer/f1-step-pure?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-push
 vs.analyzer/rm-by-var
+vs.analyzer/rm-legal?
 vs.analyzer/zh-core?
 vs.analyzer/zh-guard
 vs.analyzer/zh-sp-l3

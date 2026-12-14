@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rm-site
 source src/vs/analyzer.vs
-span sha256:3614fa5a9f24fffe49173b4dab269e29acee610051927a7234a4e84294d214bc 1770
-module fn fn.wasm sha256:06a634cf71fd633cdbca20ffbcd6316014055dfb195612c5e557edcb2872dc64 2988 kind=1
+span sha256:f454471e4e849d211ba8c25dd9419d49d5a0ef3a152cd4c63cab2af159a3d72a 1855
+module fn fn.wasm sha256:252091e6882a073e7e7ac21595f7fbbeaacfc7e79d96d3a32e1879965ad3e03d 3680 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -14,26 +14,37 @@ leaf fn 7 "fn*"
 leaf fn 8 "vs.analyzer/f1-purity"
 leaf fn 9 "pure"
 leaf fn 10 "vs.analyzer/f1-arg-purity"
-leaf fn 11 "rf__rm"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "ri__rm"
-leaf fn 14 "rm__rm"
-leaf fn 15 "rv__rm"
-leaf fn 16 "prog-h-reduce-vmap"
-leaf fn 17 "vs.core"
-leaf fn 18 "vs.analyzer/accumulator-4"
-leaf fn 19 "vs.analyzer/reader-accum-push"
-leaf fn 20 "vs.analyzer/make-list"
-leaf fn 21 "deref"
-leaf fn 22 "clojure.core"
-leaf fn 23 "var"
-leaf fn 24 "vs.analyzer/accumulator-2"
-leaf fn 25 "vs.analyzer/accumulator-3"
-leaf fn 26 "vs.analyzer/make-vector"
-leaf fn 27 "vs.analyzer/zh-guard"
-leaf fn 28 "let"
+leaf fn 11 "vs.analyzer/pl-mode"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "VS_PIPE"
+leaf fn 15 "System/getenv"
+leaf fn 16 "0"
+leaf fn 17 "reset!"
+leaf fn 18 "vs.analyzer/accumulator-1"
+leaf fn 19 "vs.analyzer/make-vector"
+leaf fn 20 "vs.analyzer/pl-legal"
+leaf fn 21 "nth"
+leaf fn 22 "some?"
+leaf fn 23 "rf__rm"
+leaf fn 24 "vs.reader-host/sym"
+leaf fn 25 "ri__rm"
+leaf fn 26 "rm__rm"
+leaf fn 27 "rv__rm"
+leaf fn 28 "prog-h-reduce-vmap"
+leaf fn 29 "vs.core"
+leaf fn 30 "vs.analyzer/accumulator-4"
+leaf fn 31 "vs.analyzer/reader-accum-push"
+leaf fn 32 "vs.analyzer/make-list"
+leaf fn 33 "clojure.core"
+leaf fn 34 "var"
+leaf fn 35 "vs.analyzer/accumulator-2"
+leaf fn 36 "vs.analyzer/accumulator-3"
+leaf fn 37 "vs.analyzer/zh-guard"
+leaf fn 38 "let"
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/rm-by-var
+inline vs.analyzer/rm-legal?
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sp-l4
