@@ -841,8 +841,19 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
      - In program code the same shapes run. `(reduce conj [] …)`, `(update {} :a conj 1)`, `(reductions conj [] …)`,
        `[c & ts]`, `(apply distinct? …)` and `(reduce disj #{…} …)` all answered as Clojure does. So vs.cost.check and
        vs.cost.pin, which a program compiles, are not changed.
+     - **A base defect, owned by C (C's ruling, 5:21 PM ET): NOT FIXED.** P4's direct calls in infer's member code
+       (below) step around it; the base still has no row for conj-slab-arm's host leg u.d2. The failing command, on
+       P3 (b4c8f46b6): `VALUESCRIPT_PATH=<P3>/link/byform.wasm VS_SOURCEMAP=0 bin/vs run q01.vs`, where q01.vs is
+       `(ns q01 (:require [vs.cost.infer :as i] [vs.meter.schedule :as s]))` and
+       `(println (pr-str (i/constraints [0 :defn "t/f" ["a"] [1 :var "a"]] nil nil)))`. It gives
+       `RUN-TRIP form 32 vs.core/conj-slab-arm`.
    - **cons-cell, in member code.** `(i/lf-of "3")` gives `RUN-TRIP vs.core/cons-cell`. lf-of's `[c & ts]` is the
      only rest destructure on that path.
+     - **A base defect, owned by C (C's ruling, 5:21 PM ET): NOT FIXED.** P4's lf-of reads by first and rest and steps
+       around it. The failing command, on P3 (b4c8f46b6): `VALUESCRIPT_PATH=<P3>/link/byform.wasm VS_SOURCEMAP=0 bin/vs
+       run attr.vs`, where attr.vs requires vs.cost.axioms and vs.cost.infer and calls `(i/lf-of "3")` after two
+       ax/row calls. It gives `RUN-TRIP form 23 vs.core/cons-cell`. A rest destructure in a language namespace's member
+       code, alone, is not yet measured.
    - **A wrong read in infer's `claims`.**
      - `(i/claims {:no-alloc true} nil)` gives `[]`.
      - `(i/claims :no-alloc nil)` gave `[]` once, and once threw "page … is not resident and no tier serves it".
@@ -862,8 +873,17 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
      - Reported to C at about 5:08 PM ET. compose.vs is front source and C's. A ruling is asked for: C's fix, or the
        tests' transitive requires as a workaround.
    - **meter_schedule's `+`.** schedule's own `(reduce + 0 …)` runs in member code: `(s/frame-bytes [:i32] 0)` is 68.
-     The test's program writes `(+ 64 4 8 8 16)`, a `+` of five arguments, and that is the measure that names it (probe
-     w08, below).
+     The trip is P3 stage 2's `WALLED(run: form 46 +)`. The prelude has 31 forms, so form 46 is about the test's form
+     15, `s1-the-variable-operators`.
+     - A CORRECTION of what this bullet said before: it named the test's five-argument `(+ 64 4 8 8 16)` as the trip,
+       citing probe w08. The measure says the opposite. w08 runs that `+` from a program, and it answers 100 on P3 and
+       on the shipped pair.
+     - Each of the test's schedule calls also answers alone on P3 (probe11, 5:17–5:21 PM ET):
+       - `(s/variable-charge-under …)` with a `:per-unit 2` row gives 2049;
+       - the variable-charge values give `[1 1 1]`;
+       - the s1 rows' check gives `[8 true]`;
+       - num-mul and num-add, called directly, give `[2048 2049]`.
+     - So the site is not found. It is measured again on P4 before anything is changed.
    - Working, measured: s/cost, s/cost-under, op-key, block-at, profile, frame-bytes, variable-charge (S1 key and not),
      lf-text, canonical, holds?. `m/inject add3` answers 50 bytes when schedule's defs are set.
 
