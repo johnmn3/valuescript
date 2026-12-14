@@ -483,3 +483,29 @@ Each step has its test and its measured delta. Old §10 steps 5–8 map onto the
   records change ships as a delta; linkstream, link and land remain only for kernel releases.
 - **R8 — the protected kernel landing** (old step 8, §9 D3): `ses_wrec` and the pair. After it, the pair is derived
   from the base (§8), and a refreeze is the landing's output.
+
+### 12.8 0.9.5.65 refused on John's Mac; refrozen to 0.9.6 (2026-12-14)
+
+- **What John saw** (main `479f946a426`, his Mac, `bin/vs hydrate` and `bin/vs upgrade`): "RELEASE REFUSED 0.9.5.65:
+  caps of eve/digest, … changed with no :cap-changes row". Replayed on C's box with installed = `3298335813a`'s
+  RELEASE.edn: the pinned tool `d279b2033b29` refuses, and so does a tool built from main's release.vs.
+- **Defect 1, `cap-change-refusals`:** it required ONE row per library, straight from the installed sha to the new
+  one. The caps moved twice inside 0.9.5.65 (g1g3, then g4-caps-collate), so main led most libraries by two-row chains.
+  Counted: 0 of the 63 new libraries had a direct `:from nil` row, and 44 of the 175 old libraries had no direct
+  `:to nil` row. Fix: the rows are followed through the chain (unit 4's walk on `6165442389a`), keeping G4's nil ends
+  for added and dropped libraries. Test: `caps-moves-are-never-silent`, chains part.
+- **Defect 2, stale delta verdicts:** past the first fix, "delta 3's recorded cap verdict {:against 7e6f0482…
+  :checked 6231} does not recompute (4439 checked)". `26e61ba701c` (12-13) narrowed the reach rule, but the 65 deltas
+  were cut on 12-09 under the old rule and bundle. So every machine verifying 0.9.5.65 from an empty verified-cache was
+  refused; the lane boxes passed only because their caches already held "verified before". It was also slow: 43 s and
+  119 s for deltas 1-2 on this box. Fix, by §5's rule for a larger update: a **refreeze**, 0.9.5.65 → **0.9.6**, base
+  `1c4857c463982296` (87,510,999 B, 19,247 records proven under bundle `31047acc…`, byte-identical to base + 65 deltas,
+  reproducible; 14 min on C's box).
+- **Defect 3, waste:** a chain of 0 deltas still built the base's record index, 27 s of a 29 s verify that checked
+  nothing. Fix: `(zero? nd)` recomputes nothing. Test: `hydrate-reverifies`, no-deltas part.
+- **Measured after the fixes** (C's box, wasmtime, tool `41e572d2b4e6`, installed = `3298335813a`'s RELEASE.edn, empty
+  verified-cache): upgrade to 0.9.6 rc 0, fetch 2.8 s, verify 8.3 s (was 29.2 s), layout 9.4 s; a no-change hydrate
+  after it verifies in 1.5 s (was 28.5 s).
+- **The landing rule this adds:** a change to the reach rule or to the caps bundle lands with a refreeze, or with the
+  chain re-cut, in the SAME landing. A landing replays an upgrade from the previous main's RELEASE.edn with an empty
+  verified-cache before main moves. Until R6's gate carries that, the replay is the coordinator's step at landing.

@@ -180,7 +180,12 @@
                      :from (get (rel/lib-shas bundle) "fixture/pure") :to (get (rel/lib-shas b2) "fixture/pure"))]
       (is (says-all? (ex-message (thrown #(rel/verify-release {:manifest new :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2})))
                      "caps-moved-silently"))
-      (is (map? (rel/verify-release {:manifest (assoc new :cap-changes [chg]) :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2}))))))
+      (is (map? (rel/verify-release {:manifest (assoc new :cap-changes [chg]) :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2})))))
+  (testing "a chain of no deltas (a fresh refreeze) recomputes nothing: the base is never parsed (2026-12-14: 27 s of 29)"
+    (let [r (rel/verify-release {:manifest (manifest []) :base-bytes (byte-array 3) :delta-bytes [] :bundle bundle
+                                 :fetched? true :image? false})]
+      (is (= 0 (:checked r)))
+      (is (nil? (:image r))))))
 
 (deftest manifest-rules
   (testing "a :version that the base and chain do not spell is refused"
@@ -711,4 +716,20 @@
         (is (= ["fixture/env"] (rel/cap-change-refusals old (nm gone []))))
         (is (= [] (rel/cap-change-refusals old (nm gone [{:library "fixture/env" :from (get (rel/lib-shas bundle) "fixture/env") :to nil}]))))))
     (testing "a first install (no libraries known) is not a move"
-      (is (= [] (rel/cap-change-refusals {:caps {:libs {}}} (nm bundle [])))))))
+      (is (= [] (rel/cap-change-refusals {:caps {:libs {}}} (nm bundle []))))))
+  (testing "rows are followed through a chain: caps that moved twice inside one release (2026-12-14, John's Mac)"
+    (let [o {:caps {:libs {"l/kept" "k0" "l/old" "o0"}}}
+          n (fn [rows] {:caps {:libs {"l/kept" "k2" "l/new" "n2"}} :cap-changes rows})
+          full [{:library "l/kept" :from "k0" :to "k1"} {:library "l/kept" :from "k1" :to "k2"}
+                {:library "l/new" :from nil :to "n1"} {:library "l/new" :from "n1" :to "n2"}
+                {:library "l/old" :from "o0" :to "o1"} {:library "l/old" :from "o1" :to nil}]]
+      (is (= [] (rel/cap-change-refusals o (n full))))
+      (testing "a missing link still refuses each library it breaks"
+        (is (= ["l/kept"] (rel/cap-change-refusals o (n (remove #(= "k1" (:from %)) full)))))
+        (is (= ["l/new"] (rel/cap-change-refusals o (n (remove #(and (nil? (:from %)) (= "l/new" (:library %))) full)))))
+        (is (= ["l/old"] (rel/cap-change-refusals o (n (remove #(nil? (:to %)) full))))))
+      (testing "a cycle of rows ends the walk"
+        (is (= ["l/kept"] (rel/cap-change-refusals {:caps {:libs {"l/kept" "k0"}}}
+                                                    {:caps {:libs {"l/kept" "k9"}}
+                                                     :cap-changes [{:library "l/kept" :from "k0" :to "k1"}
+                                                                   {:library "l/kept" :from "k1" :to "k0"}]})))))))
