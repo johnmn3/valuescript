@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_trampfill
 source src/vs/kernel/wasm/boot.vs
 span sha256:f2bc0468a2bf5480f18ace7daa967a67c86ef16c516f475b9cb2424543bad933 11833
-module kbody k1.body sha256:8e9b74ba1eb841fdbbdbc0fa78c61665800fdda6f31edfd5b716e45634e703ff 1173 mode=k1
+module kbody k1.body sha256:5c11c0d4dd6865d43a044253585c2d58e8c8bab4bc2fb91a28b50981a93e9a61 1173 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

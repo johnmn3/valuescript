@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/pl_canon
 source src/vs/kernel/wasm/boot.vs
 span sha256:d2fb65306b45c84c2a801bb1214a61c522492d063522258fc95902840f2d1a44 4138
-module kbody k1.body sha256:100e86005bab1c86cafa978d2f091ece510db79eb64c1fdb5512cb1d69abcbff 1010 mode=k1
+module kbody k1.body sha256:d5f10578ff71fecc1d95153b1248bf7973f246f8677c39f6279f2d0e3c551367 1010 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,13 +1,12 @@
 vs-record 1
 name vs.jit-wasm/w5-typed-sigs-hook
 source src/vs/jit_wasm.vs
-span sha256:afe9e37d1c8b722074bc1da8b85b5f2b21ae1d170f26eb45786c27f8cc2c08f1 75
-module value value.wasm sha256:9c9e5841e52f25622ec4afc6295794ce592ff4f81982c1f648f8d7ba9c6c8c51 474 kind=2
+span sha256:8870642a81d74b4030051e4fae20b9766b62677d9d992afe92066149827bd0d9 87
+module value value.wasm sha256:fc056c28cad94d1fc81c9cccc263f3b36a585835e0d0374bd4e94c3f5d782a68 455 kind=2
 leaf value 0 "vs.analyzer/ty-typed-sigs"
-leaf value 1 "make-fn-value"
+leaf value 1 "lookup-value"
 leaf value 2 "vs.jit-wasm/w5-typed-sigs-fn"
-leaf value 3 "lookup-value"
-leaf value 4 "reset!"
+leaf value 3 "reset!"
 inline vs.jit-wasm/w5-typed-sigs-install!
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

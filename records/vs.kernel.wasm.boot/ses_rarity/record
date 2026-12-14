@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/ses_rarity
 source src/vs/kernel/wasm/boot.vs
 span sha256:2e62259e0b1f90181857c4f112802a7bded1d2ba0c6ae4a925fd9acb4a043da6 385
-module kbody k1.body sha256:c7149789051b3ed70b444e50ed66802304be85135550224d533f2352e6784f55 134 mode=k1
+module kbody k1.body sha256:cce3b441db55fc2f9be1f685cc4b9e1ecd4646417a61b9a99ee799d05e54623c 134 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

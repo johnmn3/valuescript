@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_tsigrow
 source src/vs/kernel/wasm/boot.vs
 span sha256:91d226a1ba086c7399bb37ba030e4f227e9b9ebf1aec15da132755dac4e04780 2247
-module kbody k1.body sha256:5b4bb78967d75dffcb8b48bd4f46fda0cbadb99551505fc01c427a9a5ff2750d 392 mode=k1
+module kbody k1.body sha256:af03bdf2a86f74b2fff0d1eb2d95a23d3df3bacb51d441c2c59a9fea48e4d913 392 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
