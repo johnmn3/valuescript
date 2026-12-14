@@ -2480,9 +2480,12 @@
    block's cid is its row R and clo-invoke<k> reaches the row's invoke.d<k> (invoke-defns above: captures first). A cid no
    load published (a lifted def with no row: arity past 3) reads h.V's miss, the name's own fn value — whose cid is the
    content cid, as before. A session module is loaded — and, since THE MACRO LOAD, also dumped and linked into the program:
-   there THE LINK rewrites every constant whose text keys a closure row to the row (boot.vs $lk_dsite, rule (3)), h.V's
-   argument included, so the site is `(if (< cid 65536) cid (clo-cid (h.V cid)))` — the row as it stands in a linked
-   program (what a program's own mint passes), the loader's fn value in the session, where the cid is its name leaf.
+   there THE LINK rewrites every constant whose text keys a closure row to the row (boot.vs $lk_dsite, rule (3)), so the
+   site is `(if (< cid 65536) cid (clo-cid (h.V cid)))` — the row as it stands in a linked program (what a program's own
+   mint passes), the loader's fn value in the session, where the cid is its name leaf. In a link the row decides the
+   `if`, and rule (3) writes the whole operand as `i32.const <the row>` (boot.vs $lk_sesscid): left in, the core walk
+   read the `if` as an unknown cid and took the coarse fallback for every program the Java stream serves (unit 6,
+   2026-12-14).
    MEASURED before (the macro lane, image 24f2bb5a): a loaded value def holding closures — java.util.AbstractMap's
    -methods, which a program's (java.util.HashMap.) composes — linked `i32.const 439 · call var-or-fn-value · i32.load +20`,
    and the program trapped out of bounds (`(let [m (java.util.HashMap.)] … (.clear m) …)` with a defmacro beside it;

@@ -4761,6 +4761,42 @@
      ;; A site whose name const is no leaf keeps the const verbatim and takes the trampoline tail's decision ($lk_dres): no
      ;; arm could match a name with no K-list entry, so its by-name call reached only the tail — never a link refusal.
      ;; -> the output's new end, the input's at L+856; 0 when none applies (the caller goes on as before)
+     ;; Rule (3)'s SESSION CID: a closure minted under THE SESSION's exec (vs.wasm.backend d-emit-mkclo) passes its mint the
+     ;; operand `i32.const C · i32.const 65536 · i32.lt_u · if (result i32) · i32.const C · else · i32.const C · call <h.V> ·
+     ;; i32.load offset=20 · end` — the row as a linked program has it, the loader's fn value in the session. In a link C
+     ;; keys a closure row R below 65536, so the `if` always takes its then-arm, and rule (3) writes `i32.const R` for the
+     ;; whole operand. Left in, the walk's stack interpreter ($lk_ai) read the `if` as unknown, so the mint's cid was unknown
+     ;; and the mint rule went off (reason 2: a coarse walk, every program link's whole template). MEASURED before (unit 6,
+     ;; pair 14e2264a5fa24046, 2026-12-14 2:33 PM ET): `(ns uq)` `(println (count (str '(java.util.UUID/randomUUID))))`,
+     ;; served by the Java stream, whose UUID.vs `register-class!` holds its methods as closures minted in THE SESSION, read
+     ;; `O 25234 0 2 0` (the register-class! form) → leg:utility.closure-0 → clo0 → clo-new, `E 1035 16306 34361921 0`,
+     ;; 16,175,726 B; the installed pair took the same path, `E 574 9490 33974913 0`.
+     ;; $q: the input after the first `i32.const C` -> the input after the operand's `end`, or 0 when it is not that shape
+     (wasm/defn- lk_sesscid {:raw-memory true} [L q kc]
+       (wasm/let [p 0]
+         (wasm/when (wasm/not= (wasm/i32-load8-u q) 65) (wasm/return 0))
+         (wasm/when (wasm/not= (lk_rds L (wasm/+ q 1)) 65536) (wasm/return 0))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 73) (wasm/return 0))   ;; i32.lt_u
+         (wasm/when (wasm/not= (wasm/i32-load16-u p :offset 1) 32516) (wasm/return 0))   ;; if (result i32): 04 7f
+         (wasm/set! p (wasm/+ p 3))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 65) (wasm/return 0))
+         (wasm/when (wasm/not= (lk_vmap L (lk_rds L (wasm/+ p 1))) kc) (wasm/return 0))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 5) (wasm/return 0))   ;; else
+         (wasm/set! p (wasm/+ p 1))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 65) (wasm/return 0))
+         (wasm/when (wasm/not= (lk_vmap L (lk_rds L (wasm/+ p 1))) kc) (wasm/return 0))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 16) (wasm/return 0))   ;; call <h.V>
+         (wasm/drop (lk_rdu L (wasm/+ p 1)))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 40) (wasm/return 0))   ;; i32.load, align 2, offset 20 (LEBs of any width)
+         (wasm/when (wasm/not= (lk_rdu L (wasm/+ p 1)) 2) (wasm/return 0))
+         (wasm/when (wasm/not= (lk_rdu L (wasm/i32-load L :offset 88)) 20) (wasm/return 0))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 11) (wasm/return 0))   ;; end
+         (wasm/+ p 1)))
      (wasm/defn- lk_dsite {:raw-memory true} [L kc q o fmap]
        (wasm/let [x 0 q2 0 y 0 kcc 0 a 0 n 0 p0 0 g 0 lf 0]
          (wasm/set! lf (lk_leafp L kc))
@@ -4840,7 +4876,9 @@
          (wasm/when a
            (wasm/when (wasm/= (wasm/i32-load a) 1)
              (wasm/set! o (put_s o (lk_rowno L a)))
-             (wasm/i32-store L q :offset 856)
+             ;; … for a SESSION CID's whole operand ($lk_sesscid), whose `if` the row decides
+             (wasm/set! y (lk_sesscid L q kc))
+             (wasm/i32-store L (wasm/select y q y) :offset 856)
              (wasm/return o)))
          0))
      ;; THE ARITY ERROR (F18). A program fn called at an arity it does not have throws Clojure's arity error as a PROGRAM
