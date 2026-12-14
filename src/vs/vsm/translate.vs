@@ -16,7 +16,8 @@
 
    translate-form  a form: (fn [x] …), (defn f [x] …), or any expression
    translate-def   'ns/name: the definition its record names (records/<ns>/<name>/record: `source`, and the text whose
-                   sha256 and length are its `span`)"
+                   sha256 and length are its `span`)
+   set-tree!       the directory records/ and the sources are read under (nil, the default: the caller's directory)"
   (:require [clojure.string :as str]
             [vs.toolchain.sha256 :as sha]
             [vs.vsm.model :as m]))
@@ -620,7 +621,27 @@
                     (str "%" (hex2 c)))))
               nm)))
 
-(defn- slurp-or-nil [path] (try (slurp path) (catch :default _ nil)))
+(def ^:private sources
+  "path → {:text :aliases {alias ns}}: each source file read once"
+  (atom {}))
+
+(def ^:private tree
+  "the directory records/ and the sources its records name are read under: nil for the caller's directory (`vs test`
+   runs from the tree, which it opens), else the tree `vs prove` names as its first word. `vs prove` runs on the native
+   launcher, which opens only `/`, so a relative path there reads under `/` (MEASURED 2026-12-14: `vs prove --census`
+   listed 0 namespaces of records/'s 184)"
+  (atom nil))
+
+(defn set-tree!
+  "read records/ and the sources under dir from now on (nil: the caller's directory)"
+  [dir]
+  (reset! tree dir)
+  (reset! sources {})
+  nil)
+
+(defn- in-tree [path] (if (nil? @tree) path (str @tree "/" path)))
+
+(defn- slurp-or-nil [path] (try (slurp (in-tree path)) (catch :default _ nil)))
 
 (defn- read-record
   "{:source path :sha hex :len n} of the record of ns/nm, or nil"
@@ -686,10 +707,6 @@
                 {} (rest form))
         {}))
     (catch :default _ {})))
-
-(def ^:private sources
-  "path → {:text :aliases {alias ns}}: each source file read once"
-  (atom {}))
 
 (defn- source-of
   "the source file at path with its ns form's aliases, or nil"

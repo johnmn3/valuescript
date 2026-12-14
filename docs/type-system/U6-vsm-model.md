@@ -655,7 +655,14 @@ claim about `eval` at fuel n uses the claim at n − 1.
   the front links `eve.*` only into a program under `src/`, `test/` or eve's own tree (`compose.vs`
   `eve-internal-requirer?`; measured: a program in the scratchpad requiring eve.bin exits 75, "no source for namespace
   eve.bin"), so such a row belongs in a test. `vs prove --census [<ns> …]` runs the translator over the recorded
-  definitions of the namespaces named (every namespace under `records/` when none is), from the tree.
+  definitions of the namespaces named (every namespace under `records/` when none is). It reads `records/` and the
+  sources they name under the tree, its first word (`vs.vsm.translate/set-tree!`): the native launcher opens only
+  `/`, so a relative path read under `/`, and on 2026-12-14 the census listed 0 of `records/`'s 184 namespaces. It
+  reads each namespace in parts of 256 record directories, a process a part (`--census-part <ns-dir> <from> <n>`,
+  which prints `VSM-CENSUS-PART: <counts>`). A compiled program frees only what an atom's write replaces, and
+  `translate-def` translates a definition with every definition it calls, so one process over `records/` ran out of
+  slab (2026-12-14, 11:35-11:38 AM ET, rc 134). A part whose process gives no line is split in two, and one definition
+  that still gives none is counted refused `no-answer`.
 
 ### 2.7 The one foreign step: `vs recheck`
 

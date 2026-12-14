@@ -24,7 +24,12 @@
                          what the translator does with the recorded definitions of the namespaces named (every
                          namespace under records/ when none is): one line,
                            VSM-CENSUS: ops <VsM.Op's> ruled <with a rule> defs <n> translated <t> refused <r> <reason> <k> …
-                         Run from the tree: the translator reads records/ and the sources they name relative to it.
+                         records/ and the sources its records name are read under the tree (the first word). Each
+                         namespace is read in parts of 256 record directories, each part in a process of its own,
+                         `vs prove --census-part <ns-dir> <from> <n>`, which prints `VSM-CENSUS-PART: <its counts>`:
+                         a compiled program frees only what an atom's write replaces, and one process over records/
+                         runs out of slab. A part that gives no line is split in two; one definition that still gives
+                         none is counted refused `no-answer`.
    Run by the front (`vs prove …`) on the native launcher, the bridge on: its first word the tree, then the words above.
    Exit 0 proved (--diff: the check passes; --census: the census ran) · 1 not every group is proved, the environment
    was refused (named), the check failed, or the census could not read records/ · 2 usage."
@@ -34,6 +39,7 @@
             [vs.main.fs :as fs]
             [vs.vsm.check :as chk]
             [vs.vsm.theorems :as thms]
+            [vs.vsm.translate :as tr]
             [vs.vsm.typing :as typing]))
 
 (defn- usage! []
@@ -97,25 +103,78 @@
                   nm)))
 
 (defn- record-names
-  "the names (\"ns/name\") of the records of the namespace directories nss under records/"
-  [nss]
-  (vec (for [nd nss
-             dd (sort (or (fs/list-names (str "records/" nd)) []))
-             :let [t (fs/read-text (str "records/" nd "/" dd "/record"))
+  "the names (\"ns/name\") of the records in the directories dds of the namespace directory nd under rd"
+  [rd nd dds]
+  (vec (for [dd dds
+             :let [t (fs/read-text (str rd "/" nd "/" dd "/record"))
                    l (when (some? t) (some (fn [l] (when (str/starts-with? l "name ") l)) (str/split-lines t)))]
              :when (some? l)]
          (subs l 5))))
 
-(defn- census [nss]
-  (when-not (fs/directory? (absolute "records"))
-    (throw (ex-info "no records/ here: run `vs prove --census` from the tree" {})))
-  (let [t0 (System/currentTimeMillis)
-        dirs (if (empty? nss) (vec (sort (fs/list-names "records"))) (mapv dir-name nss))
-        names (record-names dirs)
-        c (chk/census names)]
-    (println (chk/census-line c))
-    (errln "census: " (count dirs) " namespaces, " (- (System/currentTimeMillis) t0) " ms")
+(defn- record-dirs
+  "the record directories of the namespace directory nd under rd, sorted"
+  [rd nd]
+  (vec (sort (or (fs/list-names (str rd "/" nd)) []))))
+
+(defn- census-part
+  "`--census-part <ns-dir> <from> <n>`: the census of record directories [from, from + n) of one namespace directory,
+   as one line `VSM-CENSUS-PART: {:defs … :translated … :refused {…}}`. The parent runs it in a process of its own: a
+   compiled program frees only what an atom's write replaces, and translate-def translates a definition with every
+   definition it calls, so one process over records/ runs out of slab (MEASURED 2026-12-14, 11:35-11:38 AM ET: \"out
+   of memory: no memory left in the slab\", rc 134)"
+  [root nd from n]
+  (let [rd (str root "/records")
+        dds (record-dirs rd nd)
+        from (min from (count dds))]
+    (tr/set-tree! root)
+    (println (str "VSM-CENSUS-PART: " (pr-str (chk/census (record-names rd nd (subvec dds from (min (count dds) (+ from n))))))))
     0))
+
+(defn- census-merge [a b]
+  {:defs (+ (:defs a) (:defs b)) :translated (+ (:translated a) (:translated b))
+   :refused (merge-with + (:refused a) (:refused b))})
+
+(def ^:private part-size
+  "record directories a part process takes (a part that dies is split in two and run again)"
+  256)
+
+(defn- census-run-part
+  "the census of the part, from a process of its own; a part whose process gives no line is split in two, and one
+   definition that still gives none is counted refused :no-answer (its exit and last line of stderr on this stderr)"
+  [root nd from n]
+  (let [r (h/proc-run [(str root "/bin/vs") "prove" "--census-part" nd (str from) (str n)]
+                      {:in :null :out :capture :err :capture})
+        l (some (fn [l] (when (str/starts-with? l "VSM-CENSUS-PART: ") l)) (str/split-lines (or (:out r) "")))]
+    (cond (and (= 0 (:exit r)) (some? l)) (read-string (subs l 17))
+          (> n 1) (let [h (quot n 2)]
+                    (census-merge (census-run-part root nd from h) (census-run-part root nd (+ from h) (- n h))))
+          :else (do (errln "census: " nd " record " from ": its process exited " (:exit r) ", "
+                           (last (str/split-lines (or (:err r) ""))))
+                    {:defs 1 :translated 0 :refused {:no-answer 1}}))))
+
+(defn- census
+  "`--census`: records/ and the sources its records name read under the tree (this launcher opens only `/`, so a
+   relative path would read under `/`), each namespace in parts of part-size record directories, a process a part"
+  [root nss]
+  (let [rd (str root "/records")]
+    (when-not (fs/directory? rd)
+      (throw (ex-info (str "no records/ in the tree " root) {})))
+    (let [t0 (System/currentTimeMillis)
+          dirs (if (empty? nss) (vec (sort (fs/list-names rd))) (mapv dir-name nss))
+          c (reduce (fn [acc nd]
+                      (let [k (count (record-dirs rd nd))
+                            t1 (System/currentTimeMillis)
+                            cn (reduce (fn [a from] (census-merge a (census-run-part root nd from (min part-size (- k from)))))
+                                       {:defs 0 :translated 0 :refused {}}
+                                       (range 0 k part-size))]
+                        (errln "census: " nd " defs " (:defs cn) " translated " (:translated cn) ", "
+                               (- (System/currentTimeMillis) t1) " ms")
+                        (census-merge acc cn)))
+                    {:defs 0 :translated 0 :refused {}}
+                    dirs)]
+      (println (chk/census-line c))
+      (errln "census: " (count dirs) " namespaces, " (- (System/currentTimeMillis) t0) " ms")
+      0)))
 
 (defn- run [args]
   (let [[root & words] args
@@ -123,7 +182,9 @@
     (cond
       (empty? words) (go prove)
       (and (= "--diff" (first words)) (= 2 (count words))) (go (fn [] (diff root (second words))))
-      (= "--census" (first words)) (go (fn [] (census (vec (rest words)))))
+      (= "--census" (first words)) (go (fn [] (census root (vec (rest words)))))
+      (and (= "--census-part" (first words)) (= 4 (count words)))
+      (go (fn [] (census-part root (nth words 1) (parse-long (nth words 2)) (parse-long (nth words 3)))))
       :else (usage!))))
 
 (System/exit (run (vec *command-line-args*)))
