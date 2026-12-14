@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/ty-var?
+source src/vs/analyzer.vs
+span sha256:b2cfe761a54d274299718d38d87227a62aa9c8b05d207cf60d2694b5d8df6a83 311
+module fn fn.wasm sha256:26d53af8b443e93c11d1b47c651de661a525928cd4c35f49d4f0defd4f23e0ed 998 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "count"
+leaf fn 2 "subs"
+leaf fn 3 "t"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "charCodeAt"
+leaf fn 7 "less-or-equal"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

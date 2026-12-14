@@ -1,0 +1,12 @@
++
+<
+conj
+count
+deref
+nth
+reset!
+vs.analyzer/esc-guard-heads
+vs.analyzer/esc-guard-ixs
+vs.analyzer/esc-inl-heads
+vs.analyzer/esc-name-in?
+vs.macros/defn-core

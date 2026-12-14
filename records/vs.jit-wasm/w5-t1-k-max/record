@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-k-max
+source src/vs/jit_wasm.vs
+span sha256:2ee69a654389e8e2277c3a6461f0c11a5222581d6b308fecb529d98558c07059 23
+module fn fn.wasm sha256:f4424376e16de41b67b416b1b2567355dab0f99c1f3c78a352ed766bef397efe 315 kind=1
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

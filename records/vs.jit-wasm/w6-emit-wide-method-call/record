@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-wide-method-call
 source src/vs/jit_wasm.vs
 span sha256:472da1268bd74c7657f0210b355f1695069da18aeed8d4fb647639d621ba138e 1231
-module fn fn.wasm sha256:b0dc06b589574209d7ae451df2ba47dd7ffa493af7392c0a74040ac87a75a5e1 3981 kind=1
+module fn fn.wasm sha256:18d606e412105fdc2243306ec4745a512973e79f93cf021b0ba0b1a5f9611688 4075 kind=1
 leaf fn 0 "vs.jit-wasm/uni-flag"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/wu-fi-d5"
@@ -15,21 +15,24 @@ leaf fn 8 "vs.jit-wasm/emit-gap"
 leaf fn 9 "target"
 leaf fn 10 "vs.jit-wasm/ir-get"
 leaf fn 11 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 12 "vs.jit.wasm-builder/i32-const"
-leaf fn 13 "vs.jit-wasm/-ir-node-block?"
-leaf fn 14 "args"
-leaf fn 15 "vs.jit-wasm/-ir-slab-get"
-leaf fn 16 "vs.core/-host-method-call-3"
-leaf fn 17 "vs.core/-host-method-call-4"
-leaf fn 18 "vs.core/-host-method-call-5"
-leaf fn 19 "vs.core/-host-method-call-6"
-leaf fn 20 "vs.jit-wasm/wasm-intern-str"
-leaf fn 21 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 15 "vs.jit-wasm/-ir-node-block?"
+leaf fn 16 "args"
+leaf fn 17 "vs.jit-wasm/-ir-slab-get"
+leaf fn 18 "vs.core/-host-method-call-3"
+leaf fn 19 "vs.core/-host-method-call-4"
+leaf fn 20 "vs.core/-host-method-call-5"
+leaf fn 21 "vs.core/-host-method-call-6"
+leaf fn 22 "vs.jit-wasm/wasm-intern-str"
+leaf fn 23 "vs.jit-wasm/w5-emit-dcall"
 inline vs.jit-wasm/interop-arg
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w5-wide-fi-d
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wext-d-funcidx
+inline vs.jit.wasm-builder/i32-const
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

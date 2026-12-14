@@ -2,19 +2,21 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field-slow
 source src/vs/jit_wasm.vs
 span sha256:63cc422e654bce456a048133edaef0cfa46468281dc2e7a8eb0feb1e6c4764ea 305
-module fn fn.wasm sha256:935dd7750dd211e5361fccf085f36ba9ee530946d0d338e352ee1b4a29ba03bf 1204 kind=1
-leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.jit-wasm/w6-mt-host"
-leaf fn 5 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 6 "vs.jit-wasm/-wcoff"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.jit-wasm/wu-fi-d4"
-leaf fn 9 "vs.jit-wasm/wu-fi-d6"
-leaf fn 10 "vs.jit-wasm/w5-emit-dcall"
+module fn fn.wasm sha256:acc5a3a8be87734a84660beac2524217e4a7eb7a92970d040d51535beb416a9e 1599 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.jit-wasm/w6-mt-host"
+leaf fn 7 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 8 "vs.jit-wasm/-wcoff"
+leaf fn 9 "vs.jit-wasm/wu-fi-d4"
+leaf fn 10 "vs.jit-wasm/wu-fi-d6"
+leaf fn 11 "vs.jit-wasm/w5-emit-dcall"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
+inline vs.jit.wasm-builder/local-get
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

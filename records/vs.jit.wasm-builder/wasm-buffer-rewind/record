@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit.wasm-builder/wasm-buffer-rewind
+source src/vs/jit/wasm_builder.vs
+span sha256:e53f1b107dfaa83f9c19ddfd8e2567937ee9b0f9b3dfd0b6f3a2d9b8389d7b9a 101
+module fn fn.wasm sha256:61f95fc3d7c09e1eac89932970cc5d73590fcc4076790c576324375732a95901 593 kind=1
+leaf fn 0 "_wbSlab"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

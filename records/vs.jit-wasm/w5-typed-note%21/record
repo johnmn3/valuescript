@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-note!
+source src/vs/jit_wasm.vs
+span sha256:109562d389b879ead4bda128b9005ba1f4f6bbc6e2c2e69d9725e9aa4533845a 217
+module fn fn.wasm sha256:ab1d0e3e35ca80aa0f485ac30fa42f3ff6e7655fc0c525b9e92b5cdb6d7d446f 780 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-rows"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+leaf fn 4 "vs.core/rt-win-open"
+leaf fn 5 "vs.core/rt-win-q1"
+leaf fn 6 "vs.core/rt-win-q2"
+leaf fn 7 "conj"
+leaf fn 8 " typed "
+leaf fn 9 " "
+leaf fn 10 "vs.jit-wasm/w5-typed-sig-text"
+leaf fn 11 "str"
+leaf fn 12 "vs.core/prog-h-state-swap-stmt3"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

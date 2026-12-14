@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_long_of
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:d3d8c9150a5cba537478b4227936e530a3c3e9c19f751f9e9a31a835ec61ede6 230
-module kbody k1.body sha256:0b9d0550b6a85910b57ba4990beb8ae3de2a88cbc48cf8c25d0c6c31a5cc63e3 39 mode=k1
+module kbody k1.body sha256:42238d8a4c25cf97bc3c948b93ce176622716f4080ad53c50ddc90ae5883c808 39 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-long-of"
 layout kernel
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

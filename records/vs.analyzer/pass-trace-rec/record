@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/pass-trace-rec
+source src/vs/analyzer.vs
+span sha256:42537c546a8f748f172c09ebda893d9180a7f0d521cb0fc834e435bb02fadf81 30
+module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+leaf value 0 "atom"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

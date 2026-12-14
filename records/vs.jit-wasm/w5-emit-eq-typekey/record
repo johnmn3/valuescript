@@ -2,36 +2,33 @@ vs-record 1
 name vs.jit-wasm/w5-emit-eq-typekey
 source src/vs/jit_wasm.vs
 span sha256:63ea402836dc5ba732f81713ed770204065f18e2b5d4f2efcde5dba3d08e1ff3 2430
-module fn fn.wasm sha256:909becafcd7795581e6604a82a6676f95e4613bc97c7c4a289846bb1d4379592 3632 kind=1
+module fn fn.wasm sha256:09ee6d8b0e4d7547675913e7780a48654b2ae0dfecc5e6f2a678aacb0b02ced0 2824 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand"
-leaf fn 3 "vs.jit.wasm-builder/i32-eqz"
-leaf fn 4 "vs.jit.wasm-builder/memory-size"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 4 "vs.core/rt-drop-own"
 leaf fn 5 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 6 "vs.jit.wasm-builder/i32-mul"
-leaf fn 7 "vs.jit.wasm-builder/i32-ge-u"
-leaf fn 8 "vs.jit.wasm-builder/i32-or"
-leaf fn 9 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 10 "vs.jit-wasm/wu-fi-d2"
-leaf fn 11 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 12 "vs.jit.wasm-builder/i32-load"
-leaf fn 13 "vs.jit.wasm-builder/i32-const"
-leaf fn 14 "vs.jit.wasm-builder/i32-ne"
-leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 16 "vs.jit.wasm-builder/i32-eq"
-leaf fn 17 "vs.jit.wasm-builder/i32-and"
-leaf fn 18 "vs.jit-wasm/boxbool-fi"
-leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 20 "vs.jit-wasm/w5-env-get"
-leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 22 "vs.jit-wasm/w6-mt-host"
+leaf fn 6 "vs.jit-wasm/wu-fi-d2"
+leaf fn 7 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 8 "vs.jit.wasm-builder/i32-load"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 10 "vs.jit-wasm/w5-eq-emit-finish"
+leaf fn 11 "vs.jit-wasm/w5-env-get"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.jit-wasm/w5-eq-emit-safe?"
+leaf fn 14 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-eq-arm-fi
 inline vs.jit-wasm/w5-eq-emit-bad?
-inline vs.jit-wasm/w5-eq-emit-finish
 inline vs.jit-wasm/w5-eq-emit-host-leg
-inline vs.jit-wasm/w5-eq-emit-safe?
 inline vs.jit-wasm/w5-eq-emit-word-eq
+inline vs.jit.wasm-builder/i32-and
+inline vs.jit.wasm-builder/i32-eq
+inline vs.jit.wasm-builder/i32-or
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/wasm-buffer-call
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

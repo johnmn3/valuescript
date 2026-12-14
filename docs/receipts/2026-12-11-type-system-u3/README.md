@@ -2130,3 +2130,42 @@ There is one definition more than at `6fc9adf12` (19,647): `eo-vset`. 23 `fn.was
 `eo-vset`'s new one. The rest of the changed records under `records/vs.analyzer/` are callers' stamps.
 
 **The records to land with unit 3's probe pair** are `20dd5200c` on ts/unit-3. They replace `6fc9adf12`.
+
+## 42. Probe pair 3, over the base: two reds and their producers
+
+**The pair.** `bin/vs build --link /var/tmp/u3/work3` ran alone, in the background, with a log, 11:11:32 AM–12:11:00 PM
+ET 2026-12-14, rc 0, on ts/unit-3 `f8ea299d286`. That tree is the merge of the base `9fdefce30cc` (C, 10:57 AM ET) plus
+the 11:09 AM ET amendment's two fixes (step 8's vreset! clause, step 9's ESC guard).
+- The stale set was 873 records in 12 files. Kernel boot read 507/507 and program_runtime 3257/3257 KERNEL-ENCODE-PARITY
+  equal.
+- `VS-BUILD RECORDS-CHECK: definitions 23222 · stale 0 · doubled 0 · layout value 17231 c` (11:55:00 AM ET).
+- It linked `byform.wasm` `0d074b4530809dab`, 24,155,268 B.
+
+**On the pair** (`VS_TEST_DIR=test/xfail/type-system/u3 VALUESCRIPT_PATH=<pair> bin/vs test -v <file>`):
+u3_effect_rows 244/0 PASS and u3_in_place 14/0 PASS. u3_ownership and u3_cell_map read `FAIL(rc 72)`.
+
+**Red 1, the base's bound edge.** Each of the two test modules is invalid wasm. The engine's ModC log reads `type
+mismatch: instruction requires [i32] but stack has [i64]`. `wasm-validate --enable-all` (wabt 1.0.39) reads `type
+mismatch in call, expected [i32, i32] but got [i32, i64]` at a call to `vs.core/num-lt/2`.
+- The smallest repro is `(defn f [n] (let [g (fn [] 1)] (dotimes [i n] (println i)) (g)))`. Without the fn literal it is
+  valid. With `(long n)` as the bound it is valid.
+- The module is byte-identical (md5 `a33e85a5…`) with `VS_OWN=0`, `VS_OWN=0 VS_ZH=0`, `… VS_F5=0` and `VS_TYPES=0`.
+  `VS_OWN_TRACE` and `VS_ESC_TRACE` show the switches reach the guest.
+- `VS_RUNG=why` reads `LB-ON fn/1 slot=2`, then `SCOPE-OPEN fn/1 loop first-impure=call:vs.core/num-lt` twice.
+- The disassembly of `rep.d/f`: the long copy boxes `i` from its i64 local, then passes `local.get 16`, the T1 carry,
+  raw to `num-lt`.
+- The producer is `w5-lb-env`. It appended b's 0xF2 with `w5-env-put`, but `w5-env-get` answers the first match, and
+  `w5-lb-cmp-local` picks only a b already in the env as host (0xF0). So the long copy never saw b as a long, while
+  `w5-t1-remap-on` read b's local from the carry. It is fixed by `w5-env-set` (amendment 12:30 PM ET; U2 §5.1 notes it).
+
+**Red 2, step 8's own.** With `VS_T1=0` (no T1 carry, so no bound edge) the same pair reads ownership 47/0 and cell_map
+50/6. The cell_map module, compiled by `bin/vs compile` and run by `vs-aot`, names the six:
+- q-vol (9,865 allocations) and q-cellmap (9,651) fail `< 100`. `VS_T1=0` also boxes their accumulator; both passed on
+  `98f2144d`.
+- the-modi-shape-leaves-the-heap: modi-shape 93,515 allocations against captured's 87,608, as on `98f2144d`.
+- The three shared-state-keeps-its-cells assertions compare against that count.
+
+a-redefined-helper-runs-as-written passes, so step 9's guard holds. The modi source under `VS_OWN_TRACE` reads
+"constructor seen in modi-shape" and no owned-cell line. The producer is `eo-oc-parts`, through `f6-row-defn-parts`,
+which takes only a one-form defn body. `push*`'s two forms made its parts nil, and the check refused every key before
+the vreset! clause was reached. It is fixed by `eo-defn-parts` (amendment 12:34 PM ET).

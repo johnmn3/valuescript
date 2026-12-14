@@ -1,6 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 3 2 61
-b0+13 2 2 44 2 60 vs.jit-wasm/w5-hold-fi
-b0+101 2 2 3 2 61
-b0+152 0 0 0 0 0
+b0+19 2 2 44 2 60 vs.jit-wasm/w5-hold-fi
+b0+107 2 2 3 2 61 vs.jit.wasm-builder/wasm-buffer-call
+b0+302 0 0 0 0 0

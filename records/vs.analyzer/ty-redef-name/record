@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/ty-redef-name
+source src/vs/analyzer.vs
+span sha256:7403bb36ec6cc491aff44bff0927c78acbd8d75d400b4db672ad50ee58a2efc9 739
+module fn fn.wasm sha256:17151a0dda183913c8de2e206cba40a9cfe9bc0f6c1d4ec68d658159dff5932f 494 kind=1
+module clo-2a6b0ec74e882372 clo-2a6b0ec74e882372.wasm sha256:7e15a989e790fef847e791c9648a73f3f158042365df72758f4ff865c9d66b86 4000 kind=1 cid=clo-2a6b0ec74e882372 capc=1 argc=1
+leaf fn 0 "atom"
+leaf fn 1 "identity"
+leaf fn 2 "clo-2a6b0ec74e882372"
+leaf fn 3 "deref"
+leaf clo-2a6b0ec74e882372 0 "vs.analyzer/js-number?"
+leaf clo-2a6b0ec74e882372 1 "vs.analyzer/__vs-anodeViewOf"
+leaf clo-2a6b0ec74e882372 2 "deref"
+leaf clo-2a6b0ec74e882372 3 "some?"
+leaf clo-2a6b0ec74e882372 4 "op"
+leaf clo-2a6b0ec74e882372 5 "call"
+leaf clo-2a6b0ec74e882372 6 "values-equal"
+leaf clo-2a6b0ec74e882372 7 "fn"
+leaf clo-2a6b0ec74e882372 8 "vs.analyzer/ty-var-name"
+leaf clo-2a6b0ec74e882372 9 "args"
+leaf clo-2a6b0ec74e882372 10 "form-count"
+leaf clo-2a6b0ec74e882372 11 "js-nth"
+leaf clo-2a6b0ec74e882372 12 "conj"
+leaf clo-2a6b0ec74e882372 13 "vs.core/rt-supersede"
+leaf clo-2a6b0ec74e882372 14 "identity"
+leaf clo-2a6b0ec74e882372 15 "vs.core/rt-var-of-fn"
+leaf clo-2a6b0ec74e882372 16 "count"
+leaf clo-2a6b0ec74e882372 17 "less-than"
+leaf clo-2a6b0ec74e882372 18 "nth"
+leaf clo-2a6b0ec74e882372 19 "vs.analyzer/ty-str-lit"
+leaf clo-2a6b0ec74e882372 20 "reset!"
+leaf clo-2a6b0ec74e882372 21 "vs.core/rt-kvec?"
+leaf clo-2a6b0ec74e882372 22 "seq"
+leaf clo-2a6b0ec74e882372 23 "first"
+leaf clo-2a6b0ec74e882372 24 "clo-2a6b0ec74e882372"
+leaf clo-2a6b0ec74e882372 25 "next"
+leaf clo-2a6b0ec74e882372 26 "map"
+leaf clo-2a6b0ec74e882372 27 "keys"
+inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-node
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

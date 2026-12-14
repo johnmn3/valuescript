@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_legfi
 source src/vs/kernel/wasm/boot.vs
 span sha256:3a804fe93373ac5834fa7c77fa186154cd4c919d104fd0c3e89d39d21fd6764a 210
-module kbody k1.body sha256:849a24a4fd00cca99fb11e8d81cf451672249e1d0bae29c9f796358e291bcfbf 33 mode=k1
+module kbody k1.body sha256:09cc055fdb0d3fef883a70f6c93d8df3b34a11971615e8179a6ef7d81b92358d 33 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter f4717ea8c7e38ecb7bb31e70822ab8ac706ca26cfbd14d0884bb96c8c6995429
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

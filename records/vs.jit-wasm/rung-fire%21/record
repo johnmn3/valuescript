@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/rung-fire!
+source src/vs/jit_wasm.vs
+span sha256:f9382ec01a9e2df4e99af8b73d465d75743724f3b66ab86fba99a855d5084f87 115
+module fn fn.wasm sha256:7e7c04d9726f324be4efccf06186e215c7b7a55d85efc60d7c037446ed6fb4c8 586 kind=1
+leaf fn 0 "vs.jit-wasm/rung-trace-armed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.jit-wasm/rung-trace-rec"
+leaf fn 4 "rung"
+leaf fn 5 "conj"
+leaf fn 6 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

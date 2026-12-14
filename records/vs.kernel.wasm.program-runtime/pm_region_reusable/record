@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_region_reusable
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a536a13ca32a05b10d354558e34761b8014a5aac78b3ef017e885622c497f7be 136
-module kbody k1.body sha256:e41e86c01bfc91181dae74e52f636bb34f17c0a7ccfaac77e267f490d64e131d 12 mode=k1
+module kbody k1.body sha256:e2143bc541501adaed6dcd9ab33a6779db4e5d35f185315c2598e615ec598daa 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-region-reusable?"
 layout kernel
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

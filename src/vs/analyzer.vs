@@ -19370,6 +19370,25 @@
     (cond (= nm "conj") "conj!" (= nm "pop") "pop!" (= nm "assoc") "assoc!" (= nm "dissoc") "dissoc!" (= nm "disj") "disj!"
           :else nil)))
 (defn eo-oc-read-hn? [nm] (or (= nm "count") (= nm "nth") (= nm "get") (= nm "peek")))
+;; a defn's [params body]: f6-row-defn-parts's, else, for a body of more than one form, [params (do body…)] (a defn's body is
+;; an implicit do). f6-row-defn-parts answers nil there and stays as F1, ZH and ESC read it; THE OWNED CELL reads helpers
+;; such as modi's push*, `(vswap! (:sk F) conj k) (grew F)`, whose nil parts refused the whole state
+(defn eo-defn-parts [form]
+  (let [p (f6-row-defn-parts form)]
+    (if (not (nil? p))
+      p
+      (if (if (form-list? form) (let [hn (f6-row-hn form)] (or (= hn "defn") (= hn "defn-"))) false)
+        (let [n (form-count form)
+              i (loop [k 2]
+                  (if (< k n)
+                    (let [a (form-nth form k)]
+                      (if (or (form-map? a) (if (js-string? a) (not (reader-symbol? a)) false)) (recur (+ k 1)) k))
+                    k))]
+          (if (if (< (+ i 2) n) (form-vector? (form-nth form i)) false)
+            (make-vector (accumulator-2 (form-nth form i)
+                                        (zh-l (zh-onto (accumulator-1 (vs.reader-host/sym "do" nil)) form (+ i 1)))))
+            nil))
+        nil))))
 ;; the defn h's [params body] when F may be handed to it at position i of argc arguments; nil when not
 (defn eo-oc-parts [h i argc ns]
   (let [nm (eo-bare-sym-name h)
@@ -19383,7 +19402,7 @@
                 (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
                         (f6-direct-flag? (form-nth e 2) :twice-defined))
                   nil
-                  (f6-row-defn-parts (form-nth e 1))))
+                  (eo-defn-parts (form-nth e 1))))
         pa (if (nil? parts) nil (zh-param-at (form-nth parts 0) argc i))]
     (if (nil? pa) nil [(form-nth parts 0) (form-nth parts 1) pa])))
 (defn eo-oc-p-at [x P]   ;; the one argument position of the call x that is P bare, -1 for none, -2 for two

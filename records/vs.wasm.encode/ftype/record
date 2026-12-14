@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.encode/ftype
 source src/vs/wasm/encode.vs
-span sha256:a0c70a9841f1e31fa25a949a45d7fe97f68d439f3e996e4d7af7b30c6aafca1b 2526
-module fn fn.wasm sha256:99c545278e3323d52b9314b825b773a084c28caddd94eb668085821950a12342 12159 kind=1
+span sha256:7ad0b1c61dbff2a6fec757844feddf85a6c24d8dd040d152fee53530d684df52 2635
+module fn fn.wasm sha256:1b2b6bc40ea480532a1bca8dda3b5fe131f5e1dc68e21c8918356d0b850b19c7 12275 kind=1
 leaf fn 0 "symbol?"
 leaf fn 1 "vs.wasm.encode/local-type"
 leaf fn 2 "vs.compiler-utils/dsl-form?"
@@ -62,21 +62,22 @@ leaf fn 55 "\x02:-"
 leaf fn 56 "\x02:none"
 leaf fn 57 "\x01wasm\x00call-indirect"
 leaf fn 58 "type"
-leaf fn 59 "\x01wasm\x00select"
-leaf fn 60 "\x01wasm\x00memory-fill"
-leaf fn 61 "\x01wasm\x00memory-copy"
-leaf fn 62 "\x01wasm\x00atomic-fence"
-leaf fn 63 "\x01wasm\x00local-tee"
-leaf fn 64 "\x01wasm\x00if"
-leaf fn 65 "vs.wasm.encode/if-type"
-leaf fn 66 "\x01wasm\x00when"
-leaf fn 67 "\x01wasm\x00block"
-leaf fn 68 "\x01wasm\x00loop"
-leaf fn 69 "vs.compiler-utils/form-count"
-leaf fn 70 "\x01wasm\x00do"
-leaf fn 71 "\x01wasm\x00let"
-leaf fn 72 "vs.compiler-utils/form-index-of"
-leaf fn 73 "head "
+leaf fn 59 "\x01wasm\x00typed-call"
+leaf fn 60 "\x01wasm\x00select"
+leaf fn 61 "\x01wasm\x00memory-fill"
+leaf fn 62 "\x01wasm\x00memory-copy"
+leaf fn 63 "\x01wasm\x00atomic-fence"
+leaf fn 64 "\x01wasm\x00local-tee"
+leaf fn 65 "\x01wasm\x00if"
+leaf fn 66 "vs.wasm.encode/if-type"
+leaf fn 67 "\x01wasm\x00when"
+leaf fn 68 "\x01wasm\x00block"
+leaf fn 69 "\x01wasm\x00loop"
+leaf fn 70 "vs.compiler-utils/form-count"
+leaf fn 71 "\x01wasm\x00do"
+leaf fn 72 "\x01wasm\x00let"
+leaf fn 73 "vs.compiler-utils/form-index-of"
+leaf fn 74 "head "
 inline vs.wasm.encode/fall-through-type
 inline vs.wasm.encode/float-binop
 inline vs.wasm.encode/fn-row

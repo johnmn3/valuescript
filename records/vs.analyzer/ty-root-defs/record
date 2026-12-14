@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/ty-root-defs
+source src/vs/analyzer.vs
+span sha256:a1a65d7b3a712e2b7f911218b0d4de91cc822c17a81e8dba05daa313b5dc3773 232
+module fn fn.wasm sha256:7b4c5dbc6a19a5f8bd32a54410fdf17ed473b9fba848405a44f2fdff752b5886 1579 kind=1
+module clo-32c6715a3d4ff10e clo-32c6715a3d4ff10e.wasm sha256:2d60e2cf05b0e58ffef57dc9e97def9369def896621685aa9441df84cf06330a 357 kind=1 cid=clo-32c6715a3d4ff10e capc=0 argc=2
+leaf fn 0 "vs.analyzer/js-number?"
+leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 2 "op"
+leaf fn 3 "def"
+leaf fn 4 "values-equal"
+leaf fn 5 "conj"
+leaf fn 6 "do"
+leaf fn 7 "clo-32c6715a3d4ff10e"
+leaf fn 8 "forms"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 "reduce"
+leaf clo-32c6715a3d4ff10e 0 "vs.analyzer/ty-root-defs"
+inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-node
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

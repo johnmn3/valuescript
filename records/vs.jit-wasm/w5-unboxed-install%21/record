@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-unboxed-install!
+source src/vs/jit_wasm.vs
+span sha256:636fee8af7374f2d63085e55aab94acbf89aba85db1def459da8e4f3898a7faa 60
+module fn fn.wasm sha256:086b4100c43f2e2d7b14150f12deaa947963aa62a2d35b773b5a5b981aae0a0a 411 kind=1
+leaf fn 0 "vs.jit-wasm/w5-unboxed-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

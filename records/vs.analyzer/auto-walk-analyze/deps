@@ -1,5 +1,7 @@
 deref
+identical?
 nil?
+not
 reset!
 str
 vs.analyzer-scope/nsc-name
@@ -10,6 +12,7 @@ vs.analyzer/auto-walk-has?
 vs.analyzer/eo-note-source-def!
 vs.analyzer/eo-on?
 vs.analyzer/eo-walk-top
+vs.analyzer/esc-cap-top
 vs.analyzer/f1-has?
 vs.analyzer/f1-on?
 vs.analyzer/f1-premark-redefs!
@@ -19,9 +22,11 @@ vs.analyzer/f1-walk-top
 vs.analyzer/f5-on?
 vs.analyzer/f6-c9-has?
 vs.analyzer/f6-c9-top
+vs.analyzer/java-lowering?
 vs.analyzer/ksr-has?
 vs.analyzer/ksr-on?
 vs.analyzer/ksr-walk-top
+vs.analyzer/pass-fire!
 vs.analyzer/rd-walk-held
 vs.analyzer/vs-analyze
 vs.analyzer/zh-helpers

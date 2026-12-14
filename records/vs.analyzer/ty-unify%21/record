@@ -1,0 +1,53 @@
+vs-record 1
+name vs.analyzer/ty-unify!
+source src/vs/analyzer.vs
+span sha256:09ee6386beac3af1083d4a8e28dd67220344d38b5c86b156dbebbdb373b86e64 1789
+module fn fn.wasm sha256:e9a4aa46f04eea541378bea3d92edb1cbdd8b8bca33e339393c3af9f00ecbec5 9754 kind=1
+module clo-ebc16078800f8c04 clo-ebc16078800f8c04.wasm sha256:383c85c4af84fad5a708e8c4f10395dae8992a2b2b769c9b5aeb92b770bf4c93 382 kind=1 cid=clo-ebc16078800f8c04 capc=2 argc=1
+module clo-18e0bdddd626c2c5 clo-18e0bdddd626c2c5.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1 cid=clo-18e0bdddd626c2c5 capc=0 argc=1
+leaf fn 0 "vs.analyzer/ty-walk"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/ty-var?"
+leaf fn 3 "vs.analyzer/ty-zonk"
+leaf fn 4 "vs.analyzer/ty-vars-walk"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/ty-sub"
+leaf fn 8 "lookup-value"
+leaf fn 9 "assoc"
+leaf fn 10 ":any"
+leaf fn 11 ":recursive-type"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "swap!"
+leaf fn 14 "vector?"
+leaf fn 15 ":fn"
+leaf fn 16 ":multimethod"
+leaf fn 17 ":call-any"
+leaf fn 18 "vs.analyzer/ty-unify!"
+leaf fn 19 ":or"
+leaf fn 20 ":nil"
+leaf fn 21 "vs.core/rt-drop-own"
+leaf fn 22 "some?"
+leaf fn 23 ":named"
+leaf fn 24 "identity"
+leaf fn 25 "clo-ebc16078800f8c04"
+leaf fn 26 "range"
+leaf fn 27 "every?"
+leaf fn 28 "clo-18e0bdddd626c2c5"
+leaf fn 29 "conj"
+leaf fn 30 "vs.core/rt-supersede"
+leaf fn 31 ":struct"
+leaf fn 32 ":key"
+leaf clo-ebc16078800f8c04 0 "nth"
+leaf clo-ebc16078800f8c04 1 "values-equal"
+leaf clo-18e0bdddd626c2c5 0 "nth"
+inline vs.analyzer/ty-any?
+inline vs.analyzer/ty-bind!
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-nil-or-other
+inline vs.analyzer/ty-nil-or?
+inline vs.analyzer/ty-unify-all!
+inline vs.analyzer/ty-unify-any-fn!
+inline vs.analyzer/ty-vmap
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

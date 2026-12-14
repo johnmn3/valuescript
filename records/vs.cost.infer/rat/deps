@@ -1,0 +1,13 @@
+clojure.core/merge
+list
+vs.core/num-gt
+vs.core/num-quot
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.cost.infer/cap
+vs.cost.infer/gcd
+vs.cost.infer/none!
+vs.macros/defn-core
+vs.macros/or-core

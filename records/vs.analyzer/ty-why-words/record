@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-why-words
+source src/vs/analyzer.vs
+span sha256:31f665dad5ad55056055e1e24f6b5a86f24926e817d34cfada548b0a0aa8e1df 154
+module value value.wasm sha256:9f98b0295ef6b3c32ffc4cca40fca83527b66abb94ae3563dcc9f1be891d2396 520 kind=2
+leaf value 0 ":eval"
+leaf value 1 ":apply-unknown"
+leaf value 2 ":multimethod"
+leaf value 3 ":macro"
+leaf value 4 ":set!"
+leaf value 5 ":call-any"
+leaf value 6 ":union-width"
+leaf value 7 ":loop-widen"
+leaf value 8 ":recursive-type"
+leaf value 9 ":ambiguous"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

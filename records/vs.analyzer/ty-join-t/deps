@@ -1,0 +1,16 @@
++
+<
+=
+conj
+count
+into
+not
+nth
+vector?
+vs.analyzer/ty-drop
+vs.analyzer/ty-join-all
+vs.analyzer/ty-union-of
+vs.core/rt-supersede
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

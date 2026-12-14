@@ -18,6 +18,8 @@ vs.analyzer/__vs-internId
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/cljs-spelled
+vs.analyzer/cost-def-cert
+vs.analyzer/cost-meta-with-cert
 vs.analyzer/def-init-fn
 vs.analyzer/def-meta-form
 vs.analyzer/def-meta-kind
@@ -39,6 +41,8 @@ vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol
 vs.analyzer/reader-symbol-meta
 vs.analyzer/reader-symbol-meta-form
+vs.analyzer/ty-fn-init-note!
+vs.analyzer/ty-unboxed-note!
 vs.analyzer/user-def-meta?
 vs.analyzer/vs-analyze
 vs.analyzer/vs-child-opts

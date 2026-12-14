@@ -1,40 +1,13 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-t1-door
 source src/vs/jit_wasm.vs
-span sha256:83b02c68282357740e04e6206d2c89c7fab17b4c36d8fd901c0aa079a1002488 960
-module fn fn.wasm sha256:a744bb4dc4b7b788287c3466f9d8b39c0d5edf88404469e8db8422e09cf42fa4 2582 kind=1
-leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit-wasm/w5-env-get"
-leaf fn 2 "vs.jit-wasm/-wcoff"
-leaf fn 3 "vs.jit-wasm/emit-gap"
-leaf fn 4 "vs.jit.wasm-builder/local-get"
-leaf fn 5 "vs.jit-wasm/w5-t1-x-idx"
-leaf fn 6 "args"
-leaf fn 7 "vs.jit-wasm/ir-get"
-leaf fn 8 "vs.jit-wasm/w6-mt-host"
-leaf fn 9 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 10 "vs.jit.wasm-builder/local-set"
-leaf fn 11 "vs.jit-wasm/w5-emit-guard-test-one"
-leaf fn 12 "vs.jit.wasm-builder/if-result"
-leaf fn 13 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 14 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 17 "vs.jit.wasm-builder/i32-load"
-leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 19 "vs.jit-wasm/w5-emit-box-local"
-leaf fn 20 "vs.jit-wasm/wu-fi-d2"
-leaf fn 21 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 24 "vs.jit-wasm/w5-emit-long-checked"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/w5-emit-hold
-inline vs.jit-wasm/w5-emit-unbox-q
-inline vs.jit-wasm/w5-hold-fi
-inline vs.jit-wasm/w5-i64-const
-inline vs.jit-wasm/w5-mmap-scratch
-inline vs.jit-wasm/w5-t1-off
-inline vs.jit-wasm/w5-t1-slot
+span sha256:0e0945fd5e7660b101fb6ccd874145de00b3b67ab9580c4daeccaf4144812bb5 179
+module fn fn.wasm sha256:2d364ae40d22acfcc614477a4d1392d8c02cb30f5ab97f922cc8782450712851 707 kind=1
+leaf fn 0 "vs.jit-wasm/w5-t1-door-j"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/w5-env-get"
+leaf fn 3 "vs.jit-wasm/w5-emit-t1-door-d"
+leaf fn 4 "vs.jit-wasm/w5-emit-t1-door-l"
+inline vs.jit-wasm/w5-t1-dbl-j?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

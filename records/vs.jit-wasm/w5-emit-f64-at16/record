@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-f64-at16
+source src/vs/jit_wasm.vs
+span sha256:21d1ba5f6f3af8fc888da8e3568392d1efed7fb67b67b252106742e4b98fd629 110
+module fn fn.wasm sha256:195af084123c7ef57dc0b195515a407a8b142bc97bba6b6589bccaa1a1bf6000 837 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:ok"
+inline vs.jit-wasm/w5-op
+inline vs.jit.wasm-builder/local-get
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

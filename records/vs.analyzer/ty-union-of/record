@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-union-of
+source src/vs/analyzer.vs
+span sha256:07a0c1c1ec828956943eb3fc350d38a486b5d4153acba5344db43e7b0028803a 728
+module fn fn.wasm sha256:b58bd9630299e27b49d1f30e5204f2dc7a4eb525bff541b3504e0ed3c2e90679 2155 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "conj"
+leaf fn 4 "vs.core/rt-supersede"
+leaf fn 5 "vector?"
+leaf fn 6 ":or"
+leaf fn 7 "values-equal"
+leaf fn 8 ":any"
+leaf fn 9 ":union-width"
+leaf fn 10 "into"
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-in?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

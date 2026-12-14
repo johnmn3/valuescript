@@ -1,26 +1,25 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-box-local
 source src/vs/jit_wasm.vs
-span sha256:9c16643125117163ea6db90a4963e8f2a27be598706cadb418b4eb625ed8b34e 1209
-module fn fn.wasm sha256:7858e1bcbd6c3effe20e4a67bf9d570192d4b939567f419560855884a6420d97 1336 kind=1
+span sha256:8dffa73bd18497dbb079b7c7461abf30583889cb722e332caae9ddb14fb2fd3d 186
+module fn fn.wasm sha256:e68fdb586fbac60e6c59f27c03d8a113d6b1dfdc44e23c4f91abefffa4fe74ee 905 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/num-double"
-leaf fn 2 "vs.jit-wasm/wasm-intern-str"
-leaf fn 3 "vs.jit-wasm/emit-gap"
-leaf fn 4 "vs.jit.wasm-builder/local-get"
-leaf fn 5 "vs.jit-wasm/wh-fi-box-f64"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 7 "vs.jit-wasm/wu-fi-d1"
-leaf fn 8 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 11 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 12 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 15 "vs.jit-wasm/wu-fi-d2"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
-inline vs.jit-wasm/w5-i64-const
-inline vs.jit-wasm/w5-op
+leaf fn 1 "w5-emit-box-local (double)"
+leaf fn 2 "w5-emit-box-local (long)"
+leaf fn 3 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "some?"
+leaf fn 7 "^:unboxed "
+leaf fn 8 ": a scalar is boxed at "
+leaf fn 9 "str"
+leaf fn 10 "\x02:def"
+leaf fn 11 "\x02:at"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.jit-wasm/w5-emit-box-local-raw"
+inline vs.jit-wasm/w5-unboxed-refuse!
+inline vs.jit-wasm/w6-mt-dbl
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

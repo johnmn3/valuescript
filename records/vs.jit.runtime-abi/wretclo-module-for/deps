@@ -2,6 +2,7 @@
 >
 >=
 not
+vs.core/rt-drop-own
 vs.jit-wasm/closed-at
 vs.jit-wasm/closed-count
 vs.jit-wasm/emit-gap

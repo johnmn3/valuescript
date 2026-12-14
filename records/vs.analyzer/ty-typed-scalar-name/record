@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ty-typed-scalar-name
+source src/vs/analyzer.vs
+span sha256:4fb1c96f8b5f646535c71875663bc480c9f674371e876af1805dbd85099c29b8 94
+module fn fn.wasm sha256:2f78943277db26fbb25b4a0b54c868ccc264dce4069ac9a74ba227fe4e3b583c 591 kind=1
+leaf fn 0 ":long"
+leaf fn 1 "values-equal"
+leaf fn 2 "long"
+leaf fn 3 ":double"
+leaf fn 4 "double"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

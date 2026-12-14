@@ -1,0 +1,8 @@
+vs-record 1
+name vs.toolchain.sha256/hex-digits
+source src/vs/toolchain/sha256.vs
+span sha256:d575f8c9375cd04b143d1d999b82a32a5d639d33ed50f914e2dada593c2186f9 45
+module value value.wasm sha256:50818f1b45a93f68413fb1d67d3e72b6e692da26457ed7d16c7d42910457fecc 335 kind=2
+leaf value 0 "0123456789abcdef"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,39 @@
+vs-record 1
+name vs.analyzer/esc-cap-callee!
+source src/vs/analyzer.vs
+span sha256:38977503039dbf7d11afcc29a441d89c1c231084286f877c17a491e1f8be2e91 1263
+module fn fn.wasm sha256:08d645d7d465311b87c7236f7457f4c3ecabcedccaa404cf63e1ed0f221fe1b6 4775 kind=1
+leaf fn 0 "vs.analyzer/agg-defs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "/"
+leaf fn 5 "str"
+leaf fn 6 "@"
+leaf fn 7 "vs.analyzer/f1-walk-q"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/esc-cap-seen"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "--vs-redef/"
+leaf fn 13 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 14 "form-count"
+leaf fn 15 "js-nth"
+leaf fn 16 "identity"
+leaf fn 17 "\x02:dynamic"
+leaf fn 18 "\x02:macro"
+leaf fn 19 "\x02:twice-defined"
+leaf fn 20 "vs.analyzer/f6-row-defn-parts"
+leaf fn 21 "&"
+leaf fn 22 "conj"
+leaf fn 23 "reset!"
+leaf fn 24 "vs.reader-host/sym"
+leaf fn 25 "vs.analyzer/zh-cap!"
+leaf fn 26 "less-than"
+leaf fn 27 "vs.analyzer/esc-cap-calls"
+inline vs.analyzer/esc-bare-name
+inline vs.analyzer/esc-name-in?
+inline vs.analyzer/f6-direct-def-ent
+inline vs.analyzer/f6-direct-flag?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

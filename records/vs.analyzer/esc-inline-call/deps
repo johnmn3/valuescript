@@ -2,6 +2,7 @@
 -
 <
 =
+conj
 deref
 form-count
 form-nth
@@ -12,14 +13,18 @@ not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+reset!
 str
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer-scope/nsc-name
 vs.analyzer/accumulator-3
 vs.analyzer/agg-defs
 vs.analyzer/esc-binders
+vs.analyzer/esc-capped?
 vs.analyzer/esc-fresh
+vs.analyzer/esc-inl-heads
 vs.analyzer/esc-l
+vs.analyzer/esc-name-in?
 vs.analyzer/esc-subst
 vs.analyzer/esc-sym-is?
 vs.analyzer/esc-syms-in

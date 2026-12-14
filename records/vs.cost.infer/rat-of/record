@@ -1,0 +1,45 @@
+vs-record 1
+name vs.cost.infer/rat-of
+source src/vs/cost/infer.vs
+span sha256:4f15dbc9571f5a3eaad237cba176f866bbba8d3b0c41caf64b49ec94e2fa48fb 154
+module fn fn.wasm sha256:0041d99e29838440071f76f4fa1ac70ca31e7afaacab1559717065ce503df493 1493 kind=1
+module meta meta.wasm sha256:e99daddb216d254369409dcb8ba42eac51765c60879cb5f377e49e61113b0028 713 kind=0
+leaf fn 0 "/"
+leaf fn 1 "vs.core/char-index-of"
+leaf fn 2 "parse-long"
+leaf fn 3 "vs.cost.infer/gcd"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.cost.infer/cap"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.cost.infer: no bound: "
+leaf fn 9 "\x02:overflow"
+leaf fn 10 "name"
+leaf fn 11 "str"
+leaf fn 12 "\x02:vs.cost.infer/none"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "zipmap"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "vs.core/rt-text-subs3"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "vs.core/rt-text-subs2"
+leaf meta 0 "vs.cost.infer/rat-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rat-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.cost.infer/rat
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

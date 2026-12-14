@@ -1,23 +1,30 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-test-shape?
 source src/vs/jit_wasm.vs
-span sha256:8dcaabc2096ecf7634e4c7376ce105af250bfe02b28796e999ce1c680394a7ff 1175
-module fn fn.wasm sha256:d0fc5cff4457ec07fcf23d8a4639c754232e94824ada624252f511e82aef5e94 3290 kind=1
+span sha256:500b2c19b66b4df01133000cfbecd3d9f1f1a6f5963705ae0142d82479433ba4 1162
+module fn fn.wasm sha256:3ba238668d00a34a423325f604764473ae73438bdadf4789187a6d434ac40549 3948 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
 leaf fn 3 "args"
 leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.jit-wasm/ir-count"
-leaf fn 6 "greater-or-equal"
-leaf fn 7 "less-or-equal"
-leaf fn 8 "vs.jit-wasm/w5-rung-mt-static"
-leaf fn 9 "vs.jit-wasm/-u5-core-name"
-leaf fn 10 "="
-leaf fn 11 "not="
+leaf fn 6 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 9 "vs.jit-wasm/frame-create"
+leaf fn 10 "vs.jit-wasm/-ACCB-TK"
+leaf fn 11 "vs.jit-wasm/w5-env-put"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "less-or-equal"
+leaf fn 14 "vs.jit-wasm/w5-rung-mt"
+leaf fn 15 "vs.jit-wasm/-u5-core-name"
+leaf fn 16 "="
+leaf fn 17 "not="
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-op
+inline vs.jit-wasm/w5-static-env
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,57 @@
+vs-record 1
+name vs.wasm.backend/d-emit-lb-loop
+source src/vs/wasm/backend.vs
+span sha256:1c97e4158b364f11eaf8b681e595f9060e4cc43f2266035c32d45f5d72adc1ac 1402
+module fn fn.wasm sha256:250c58a8e93b408599965c57b1e7dd1868eccaf4b302e919a0fc8cda2881d4f3 2409 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w5-lb-rmt"
+leaf fn 2 "vs.jit-wasm/numbox-scratch"
+leaf fn 3 "vs.jit-wasm/w5-t1-off"
+leaf fn 4 "vs.jit-wasm/windex"
+leaf fn 5 "l"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "B"
+leaf fn 9 "vs.compiler-utils/fresh-label"
+leaf fn 10 "S"
+leaf fn 11 "vs.jit-wasm/w5-t1-remap-on"
+leaf fn 12 "vs.jit-wasm/w5-lb-env"
+leaf fn 13 "vs.wasm.backend/d-emit-loop-at2"
+leaf fn 14 "vs.compiler-utils/pair-form"
+leaf fn 15 "vs.jit-wasm/w5-t1-remap-off"
+leaf fn 16 "\x01wasm\x00block"
+leaf fn 17 "\x02:-"
+leaf fn 18 "vs.jit-wasm/w6-valtype"
+leaf fn 19 "values-equal"
+leaf fn 20 "\x02:i32"
+leaf fn 21 "\x02:f64"
+leaf fn 22 "\x02:i64"
+leaf fn 23 "\x02:f32"
+leaf fn 24 "valtype "
+leaf fn 25 "vs.wasm.backend/gap-mode"
+leaf fn 26 "lookup-value"
+leaf fn 27 "deref"
+leaf fn 28 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 29 "UNI-GAP"
+leaf fn 30 "println"
+leaf fn 31 "vs.jit-wasm/emit-gap"
+leaf fn 32 "\x02:dsl-gap"
+leaf fn 33 "vs.core/rt-kvmap-own"
+leaf fn 34 "throw-error"
+leaf fn 35 "\x01wasm\x00br-if"
+leaf fn 36 "\x01wasm\x00zero?"
+leaf fn 37 "vs.wasm.backend/d-long-test"
+leaf fn 38 "vs.compiler-utils/dsl-list2"
+leaf fn 39 "vs.compiler-utils/dsl-list3"
+leaf fn 40 "\x01wasm\x00set!"
+leaf fn 41 "vs.wasm.backend/d-lng-of"
+leaf fn 42 "\x01wasm\x00br"
+leaf fn 43 "vs.compiler-utils/dsl-list6"
+leaf fn 44 "vs.compiler-utils/pair"
+leaf fn 45 "vs.core/rt-drop-own"
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-emit-loop-at1
+inline vs.wasm.backend/lsym
+inline vs.wasm.backend/vt-kw
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

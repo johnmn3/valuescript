@@ -29,6 +29,7 @@ vs.analyzer/native-mutable-fields
 vs.analyzer/reader-accum-new
 vs.analyzer/rvm-note!
 vs.analyzer/rvm-type-methods
+vs.analyzer/ty-struct-impls-note!
 vs.analyzer/view-methods
 vs.analyzer/view-type-add!
 vs.analyzer/view-type-ok?

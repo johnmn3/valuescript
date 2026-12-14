@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/esc-sra-let
 source src/vs/analyzer.vs
-span sha256:b02ee3bdb586b2dbf098912c5ef37ef30cb684c6c4272b659ed06d6ed903b077 3270
-module fn fn.wasm sha256:8b86d2a7140a359b94b595fba0d1f35d24f047b0819baf862059ed433c39541e 6889 kind=1
+span sha256:ce310f79497963c2c38b71a94e99bd9445c35df7ec8e62e3eae1f1f8155d31e8 3490
+module fn fn.wasm sha256:e61d8c0a49b6956253fe914e2f52cf4e79ee2b9f1e5e3a476fde2b0dc75d766a 7146 kind=1
 leaf fn 0 "let"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/java-lowering?"
@@ -12,23 +12,28 @@ leaf fn 5 "vs.analyzer-scope/nsc-resolve"
 leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 7 "form-count"
 leaf fn 8 "js-nth"
-leaf fn 9 "vs.analyzer/esc-simple?"
-leaf fn 10 "identity"
-leaf fn 11 "vs.analyzer/ua-bad"
-leaf fn 12 "lookup-value"
-leaf fn 13 "reset!"
-leaf fn 14 "vs.analyzer/zh-half"
-leaf fn 15 "vs.analyzer/reader-accum-new"
-leaf fn 16 "vs.analyzer/esc-n"
-leaf fn 17 "deref"
-leaf fn 18 "--vs-esc"
-leaf fn 19 "str"
-leaf fn 20 "vs.reader-host/sym"
-leaf fn 21 "vs.analyzer/reader-accum-push"
-leaf fn 22 "vs.analyzer/make-vector"
-leaf fn 23 "vs.analyzer/esc-inline"
-leaf fn 24 "vs.analyzer/esc-sra-rw"
-leaf fn 25 "vs.analyzer/make-list"
+leaf fn 9 "vs.analyzer/esc-guard-heads"
+leaf fn 10 "lookup-value"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.analyzer/esc-guard-ixs"
+leaf fn 13 "vs.analyzer/esc-simple?"
+leaf fn 14 "identity"
+leaf fn 15 "vs.analyzer/ua-bad"
+leaf fn 16 "vs.analyzer/esc-inl-heads"
+leaf fn 17 "vs.analyzer/zh-half"
+leaf fn 18 "vs.analyzer/reader-accum-new"
+leaf fn 19 "vs.analyzer/esc-n"
+leaf fn 20 "deref"
+leaf fn 21 "--vs-esc"
+leaf fn 22 "str"
+leaf fn 23 "vs.reader-host/sym"
+leaf fn 24 "vs.analyzer/reader-accum-push"
+leaf fn 25 "vs.analyzer/make-vector"
+leaf fn 26 "vs.analyzer/esc-inline"
+leaf fn 27 "vs.analyzer/esc-sra-rw"
+leaf fn 28 "vs.analyzer/esc-guard-note!"
+leaf fn 29 "vs.analyzer/make-list"
+leaf fn 30 "vs.analyzer/esc-guarded"
 inline vs.analyzer/esc-even?
 inline vs.analyzer/esc-fresh
 inline vs.analyzer/esc-l

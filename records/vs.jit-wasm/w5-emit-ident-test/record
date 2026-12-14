@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-ident-test
 source src/vs/jit_wasm.vs
 span sha256:889d639eb7b957d1cad147e13600a6529fbed4cd8dcef6fa1847bad36f40e18e 1646
-module fn fn.wasm sha256:42afd10d3aaa207ba60763400daaee8a8d76375c09d8c093c054c00a61bf0a83 1750 kind=1
+module fn fn.wasm sha256:4ba46ad134d27d1394e9473011eb9143cc9d2afe382c1537b585e713a636f4fb 2168 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,22 +10,27 @@ leaf fn 3 "vs.jit-wasm/rt-pos-enter"
 leaf fn 4 "vs.jit-wasm/w5-emit-typed-node"
 leaf fn 5 "vs.jit-wasm/w5-ah-hook"
 leaf fn 6 "vs.jit-wasm/rt-pos-leave"
-leaf fn 7 "vs.jit.wasm-builder/i32-eq"
-leaf fn 8 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 9 "vs.jit.wasm-builder/local-tee"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "values-equal"
 leaf fn 10 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 11 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 12 "vs.jit.wasm-builder/i32-const"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 14 "vs.jit.wasm-builder/local-get"
-leaf fn 15 "vs.jit.wasm-builder/memory-size"
-leaf fn 16 "vs.jit.wasm-builder/i32-mul"
-leaf fn 17 "vs.jit.wasm-builder/i32-sub"
-leaf fn 18 "vs.jit.wasm-builder/i32-load"
-leaf fn 19 "vs.jit.wasm-builder/i32-ne"
-leaf fn 20 "vs.jit-wasm/w5-emit-test-generic"
-leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 12 "vs.jit.wasm-builder/i32-load"
+leaf fn 13 "vs.jit-wasm/w5-emit-test-generic"
+leaf fn 14 "\x02:ok"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-typed
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-eq
+inline vs.jit.wasm-builder/i32-lt-u
+inline vs.jit.wasm-builder/i32-mul
+inline vs.jit.wasm-builder/i32-ne
+inline vs.jit.wasm-builder/i32-sub
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-tee
+inline vs.jit.wasm-builder/memory-size
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

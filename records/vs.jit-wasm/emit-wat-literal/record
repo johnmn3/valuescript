@@ -2,19 +2,23 @@ vs-record 1
 name vs.jit-wasm/emit-wat-literal
 source src/vs/jit_wasm.vs
 span sha256:a2d61b39587512a5da9a54a79b06f7f40b290a304bdff85f27b1b3e5d6282942 1018
-module fn fn.wasm sha256:858942b6f634b42691c6bd38753a16afd9fa84b646411230a1cfc8754e694abe 1454 kind=1
+module fn fn.wasm sha256:62033fdcad4fcc0a9b14f063e28d4f5291640e8cc5debe158f43d479c3702a4b 1614 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
 leaf fn 3 "value"
 leaf fn 4 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 5 "vs.jit.wasm-builder/i32-const"
-leaf fn 6 "vs.jit-wasm/w1-emit-interned"
-leaf fn 7 "vs.jit-wasm/lit-float"
-leaf fn 8 "vs.jit.wasm-builder/f64-const"
-leaf fn 9 "vs.jit-wasm/emit-gap"
-leaf fn 10 "\x02:emitted"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 8 "vs.jit-wasm/w1-emit-interned"
+leaf fn 9 "vs.jit-wasm/lit-float"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-put-f64"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "\x02:emitted"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/ir-lit-kind
+inline vs.jit.wasm-builder/f64-const
+inline vs.jit.wasm-builder/i32-const
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

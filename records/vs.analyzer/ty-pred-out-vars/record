@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/ty-pred-out-vars
+source src/vs/analyzer.vs
+span sha256:ac3746c34695bdb3840161f9c9db8b8bf184f4ac76d1734cce01f0df692213b2 105
+module fn fn.wasm sha256:82cbf96af864b583cca2b7a12896829b2783dadab1ff3a79f4933a3f38d68691 1690 kind=1
+leaf fn 0 "nth"
+leaf fn 1 ":Arith"
+leaf fn 2 "values-equal"
+leaf fn 3 ":Join"
+leaf fn 4 ":Get"
+leaf fn 5 ":Assoc"
+leaf fn 6 ":Dissoc"
+leaf fn 7 ":Conj"
+leaf fn 8 ":Seqable"
+leaf fn 9 ":Reducible"
+leaf fn 10 ":Associative"
+leaf fn 11 ":Call"
+leaf fn 12 "vs.analyzer/ty-zonk"
+leaf fn 13 "vs.analyzer/ty-vars-walk"
+inline vs.analyzer/ty-out-ix
+inline vs.analyzer/ty-vars
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -700,6 +700,52 @@ Expected on probe pair 3: cell_map 56 passed / 0 failed; effect_rows, in_place a
 (src/vs/main/build.vs) still forwards no `VS_OWN` (in/u3.md 5:58 AM ET 2026-12-13; the base unchanged there), so that
 leg runs the builder under wasmtime with `--env VS_OWN=0`, as the 12-13 repro did.
 
+**Amended 2026-12-14, 12:30 PM ET, before the source edit** (a producer fix in the base, outside U3's own code; C's 10:57
+AM ET order, "fix each red at its producer"). Probe pair 3 (`0d074b4530809dab`, tree `f8ea299d286`): effect_rows 244/0
+and in_place 14/0 pass; ownership and cell_map exit 72 because the test module each compiles is invalid wasm.
+wasm-validate reads `type mismatch in call, expected [i32, i32] but got [i32, i64]` at a call to `vs.core/num-lt/2`.
+The smallest repro is `(defn f [n] (let [g (fn [] 1)] (dotimes [i n] (println i)) (g)))`. The module is byte-identical
+with `VS_OWN=0`, `VS_ZH=0`, `VS_F5=0` and `VS_TYPES=0`; ts/unit-3 differs from the base only in `analyzer.vs`. So the
+defect is not U3's. `VS_RUNG=why` reads `LB-ON fn/1 slot=2`, then `SCOPE-OPEN fn/1 loop first-impure=call:vs.core/num-lt`
+for both copies of the loop.
+- The producer is U2's THE BOUND EDGE (`jit_wasm.vs`, U2 §5.1 above), and both routes are affected: `d-emit-lb-loop`
+  calls the same `w5-lb-env`. `w5-lb-env` gives the bound b its rung long with `w5-env-put`, which appends.
+  `w5-env-get` answers the first match, and `w5-lb-cmp-local` takes only a b already in the env as host (0xF0). So the
+  appended 0xF2 is never read. In the bound copy the compare stays the generic num-lt and b is emitted as a host local,
+  but `w5-t1-remap-on` has moved b's local to the T1 carry. The call is then passed the raw i64. `w5-rng-env-replace`'s
+  note ("narrowing must replace, not append — w5-env-get answers FIRST") is the same rule.
+- The fix: `w5-env-set` (new), which replaces a slot's entry and appends it only when the slot is absent. `w5-lb-env`
+  sets b through it. Nothing else changes. `w5-lb-plan` already compares the loop's joined types under both envs, and
+  now reads b's real type there, so a loop whose types would move under the bound copy goes back to the plain loop.
+- Pin: `test/vs/u2_bound_edge_fn_frame_test.vs`, with the repro's shapes (a let-bound bound and a parameter bound, each
+  in a frame with a fn literal, the bound a Long, a Double and a negative long). The file compiles to a valid module
+  and answers each sum. U2's `u2_loop_bound_test` runs on the same pair.
+- Expected on probe pair 4 (the RECORDS-CHANGED set is `w5-env-set`, `w5-lb-env` and every record whose code an LB-ON
+  loop changes). The repro compiles to a valid module, and `VS_RUNG=why` reads LB-ON with one SCOPE-OPEN at most (the
+  boxed copy), the bound copy's compare being a rung op. ownership and cell_map compile and run. Their counts are what
+  the `VS_T1=0` runs on pair 3 measure (no T1 carry, so no bound edge), and cell_map 56/0 stays the expectation.
+
+**Amended 2026-12-14, 12:34 PM ET, before the source edit** (step 8, THE OWNED CELL; source). The `VS_T1=0` runs on
+pair 3 measured ownership 47/0 and cell_map 50/6. Running the cell_map module directly names the 6. q-vol (9,865
+allocations) and q-cellmap (9,651) fail `< 100` only because `VS_T1=0` also turns off the raw accumulator carry; both
+passed on `98f2144d`. The other four are a U3 red: the-modi-shape-leaves-the-heap (modi-shape 93,515 allocations
+against captured's 87,608, as on `98f2144d`) and the three shared-state-keeps-its-cells assertions that compare
+against that count. a-redefined-helper-runs-as-written is green, so step 9's guard holds.
+- The producer is `eo-oc-parts`. It reads a helper's `[params body]` with `f6-row-defn-parts`, which takes a defn with
+  exactly one body form. modi's `push*`, `(defn- push* [F k] (vswap! (:sk F) conj k) (grew F))`, has two, so its parts
+  are nil and the check refuses the whole state (`eo-oc-bad! "*"`). The vreset! clause in `grew` is never reached.
+  `VS_OWN_TRACE` / `VS_ESC_TRACE` on the modi source (pair 3) read "constructor seen in modi-shape" and no owned-cell
+  line; ESC's trace has "inline push*: cap none … parts none".
+- The fix: `eo-defn-parts` (new) answers `f6-row-defn-parts`'s parts, else, for a defn whose body has more than one
+  form, `[params (do body…)]`, since a defn's body is an implicit do. `eo-oc-parts` reads it. The owned cell's check
+  reads `do` as a body (`eo-oc-body`), and its rewrite walks `do`'s kids, so an instance of `push*`
+  (`eo-oc-instance`) is a defn whose one body form is that `do`, rewritten. `f6-row-defn-parts` stays as F1, ZH and ESC read it. ESC's own inline is
+  single-form by design (THE SEEN CALLEE), so `esc-cap-callee!` is unchanged: a helper ESC cannot inline needs no cap.
+- Expected on probe pair 4: the modi shape's "owned cell" trace line; the-modi-shape-leaves-the-heap green (modi-shape
+  under half of captured's ~87,600 allocations); shared-state-keeps-its-cells green. So cell_map is 56/0, with T1 on and
+  the bound edge fixed. effect_rows 244/0, in_place 14/0 and ownership 47/0 are unchanged (no `eo-oc-*` row is in
+  their summaries).
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,

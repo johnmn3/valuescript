@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/esc-map-names
+source src/vs/analyzer.vs
+span sha256:c0da8d26e33240690ba74ea7113e0e899fb0d211fb7020288ae744c74bb9df09 766
+module fn fn.wasm sha256:d29b4b08e6a70e314afbadf8f8532079acccc11846b64a734bb5abd7b25028b5 4191 kind=1
+leaf fn 0 "vs.analyzer/form-set?"
+leaf fn 1 "form-count"
+leaf fn 2 "greater-than"
+leaf fn 3 "js-nth"
+leaf fn 4 "clojure.core"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core"
+leaf fn 7 "cljs.core"
+leaf fn 8 "let"
+leaf fn 9 "conj"
+leaf fn 10 "identity"
+leaf fn 11 "vs.analyzer/esc-map-names"
+inline vs.analyzer/esc-bare-name
+inline vs.analyzer/esc-kw-map?
+inline vs.analyzer/ua-hn
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

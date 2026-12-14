@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/ty-typed-rows-take
+source src/vs/analyzer.vs
+span sha256:db2e3860911d8e4f8ffb23ca68a9bb66a84444e91451ad6d90e20022e029b0f3 61
+module fn fn.wasm sha256:e9044b8de47b518d2f7375409f0651a5dcc247a9796a8dd32851b3550a557ff7 359 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-rows-take"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

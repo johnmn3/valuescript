@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/ty-tok
+source src/vs/analyzer.vs
+span sha256:f9f6888a3af610fac9d948453184138d62bfc882c8b60a251c87e91924f40d7a 1803
+module fn fn.wasm sha256:f348c0d31d667c79fef607d516beb837972c1d6f6d8d75d791118c27cb0841ac 4396 kind=1
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "charCodeAt"
+leaf fn 3 "values-equal"
+leaf fn 4 "["
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+leaf fn 7 "]"
+leaf fn 8 "{"
+leaf fn 9 "}"
+leaf fn 10 ""
+leaf fn 11 "\""
+leaf fn 12 "str"
+leaf fn 13 "\\"
+leaf fn 14 "subs"
+leaf fn 15 "\x02:bad"
+leaf fn 16 "nth"
+leaf fn 17 "$str"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

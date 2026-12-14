@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-carry-j
+source src/vs/jit_wasm.vs
+span sha256:4ff5d0f374dc0648ce0d1fae5b6906d7268838cc293ca192688156f2eec3b806 87
+module fn fn.wasm sha256:90b74b049dc82473c4420a9ed5f6c74a470efd12713975399e5a4d9e4351b26f 828 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.jit-wasm/w5-env-get"
+leaf fn 2 "values-equal"
+inline vs.jit-wasm/w5-t1-base
+inline vs.jit-wasm/w5-t1-dbl-j?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/w5-door-typed-fits?
+source src/vs/jit_wasm.vs
+span sha256:b8427abe14a7f7edc539528c6d67b455516fd541f83213e811516fb3db6e68be 222
+module fn fn.wasm sha256:a569ca058ea8e743fd5a84efe0829b2a96aafdb48f95a20ed91748d80e3ef53e 912 kind=1
+leaf fn 0 "vs.jit-wasm/w5-door-typed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+leaf fn 4 "nth"
+leaf fn 5 "identical?"
+leaf fn 6 "long"
+leaf fn 7 "values-equal"
+leaf fn 8 "double"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

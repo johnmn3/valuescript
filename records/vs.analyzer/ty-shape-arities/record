@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/ty-shape-arities
+source src/vs/analyzer.vs
+span sha256:e4a46949111add57adb0e685e2300d2755bfc3ad91837e4f3afbeec1cbc391ca 498
+module fn fn.wasm sha256:474234b59e8e3c6ff76c2d530830df155c6b8fa2690ccf51a24ebf887ca479b4 1298 kind=1
+leaf fn 0 ""
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/js-number?"
+leaf fn 5 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 6 " arity["
+leaf fn 7 "params"
+leaf fn 8 "vs.analyzer/ty-shape-bindings"
+leaf fn 9 "variadic"
+leaf fn 10 " &"
+leaf fn 11 " => "
+leaf fn 12 "body"
+leaf fn 13 "vs.analyzer/ty-anode-shape"
+leaf fn 14 "]"
+leaf fn 15 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,6 @@
+deref
+get
+nil?
+vs.analyzer/ty-sub
+vs.analyzer/ty-var?
+vs.macros/defn-core

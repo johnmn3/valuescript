@@ -2,13 +2,17 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-handle-p
 source src/vs/jit_wasm.vs
 span sha256:88042c61d637c04da4f3c6aff2dd6cbe23ceca428daeba6c5a0e99a95ee20899 240
-module fn fn.wasm sha256:a1dce519d89c41d83411f11057774891c33ae49de4761f127008b4ad7d512170 661 kind=1
+module fn fn.wasm sha256:fe80c785bcc6e8740820ec555f77ccf2e55d97e7e6223eb80d60fdd5e9b9167d 814 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit.wasm-builder/local-get"
-leaf fn 2 "vs.jit.wasm-builder/memory-size"
-leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 4 "vs.jit.wasm-builder/i32-mul"
-leaf fn 5 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 5 "\x02:ok"
 inline vs.jit-wasm/w6k-scratch
+inline vs.jit.wasm-builder/i32-ge-u
+inline vs.jit.wasm-builder/i32-mul
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/memory-size
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

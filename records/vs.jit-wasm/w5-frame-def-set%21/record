@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-frame-def-set!
+source src/vs/jit_wasm.vs
+span sha256:849409294fd9fb0271b5f315a7f8f87363c40ecceeb5351d81edb6cce300c346 192
+module fn fn.wasm sha256:3c1b033c0efea109d25e41cb7be4b178c7776a77dcd4396d6b0a237060b8e2de 1655 kind=1
+leaf fn 0 "some?"
+leaf fn 1 "greater-than"
+leaf fn 2 "vs.jit-wasm/w5-ty-def-nid"
+leaf fn 3 "lookup-value"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "vs.jit-wasm/w5-unboxed-fn"
+leaf fn 7 "deref"
+leaf fn 8 "vs.jit-wasm/-u5-strget"
+leaf fn 9 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 10 "vs.jit-wasm/w5-typed-calls-set!"
+leaf fn 11 "vs.jit-wasm/w5-typed-def-set!"
+inline vs.jit-wasm/w5-ty-def-set!
+inline vs.jit-wasm/w5-unboxed-set!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

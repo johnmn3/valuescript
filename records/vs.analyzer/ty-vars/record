@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-vars
+source src/vs/analyzer.vs
+span sha256:ae78e5ccfa76b7941b22415a8703f56bc806bf485c71d091089b7337cb865931 48
+module fn fn.wasm sha256:7992b1e4dcadeb4ba4bccb39f7e88ab4390b061db6704fd2b01fddda8a72256c 386 kind=1
+leaf fn 0 "vs.analyzer/ty-zonk"
+leaf fn 1 "vs.analyzer/ty-vars-walk"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

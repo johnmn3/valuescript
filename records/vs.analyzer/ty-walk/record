@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ty-walk
+source src/vs/analyzer.vs
+span sha256:a5a4ce2c2c60d620a1fc9bf3da684e35ef67ddf0155ab4514de09e57a3fa11b9 108
+module fn fn.wasm sha256:da641fa1f2141855678e61ceefcd2f7f732767773500db1ef2b9f8b2c418cfda 708 kind=1
+leaf fn 0 "vs.analyzer/ty-var?"
+leaf fn 1 "vs.analyzer/ty-sub"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "get"
+leaf fn 5 "vs.analyzer/ty-walk"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

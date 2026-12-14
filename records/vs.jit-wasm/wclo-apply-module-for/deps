@@ -4,6 +4,7 @@
 =
 inc
 not
+vs.core/rt-drop-own
 vs.jit-wasm/-vconj
 vs.jit-wasm/body-uses-self-slot
 vs.jit-wasm/call-arg

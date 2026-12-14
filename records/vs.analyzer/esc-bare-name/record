@@ -1,0 +1,7 @@
+vs-record 1
+name vs.analyzer/esc-bare-name
+source src/vs/analyzer.vs
+span sha256:bdeef108653d10020440f47f4726ef7d0b75ad9857650d1ef8ff5bee19172ee6 112
+module fn fn.wasm sha256:35e2c9ef8a5ac1403284dea534d463fb53f3394da56a0bccfeb0e31b3a833e5b 691 kind=1
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
++
+-
+<
+=
+count
+nth
+vector?
+vs.analyzer/ty-bad
+vs.analyzer/ty-bad?
+vs.analyzer/ty-take
+vs.analyzer/ty-term-of
+vs.analyzer/ty-terms-of
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

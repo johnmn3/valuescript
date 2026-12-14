@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-static?
+source src/vs/jit_wasm.vs
+span sha256:a970dbb9f1504b5e884f3e608ac180312589bc22e492293bc92fc2c3fffe91cd 62
+module fn fn.wasm sha256:97e4abce362f7941915862d1a2ce220878c3f31c919a1fca0feda3b712b4a830 384 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "values-equal"
+inline vs.jit-wasm/w5-static-key
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

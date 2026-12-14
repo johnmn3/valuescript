@@ -2,42 +2,46 @@ vs-record 1
 name vs.jit-wasm/w5-emit-test-generic
 source src/vs/jit_wasm.vs
 span sha256:ed58f11bbb902ed08b845407bf58b3700cb2cfcdf8866d3fd36b4db5ab76e62e 5653
-module fn fn.wasm sha256:dc478d6a8c10ae7c52020cf75f5244533bbebaa67c32e5461764e7090f8536f7 3086 kind=1
+module fn fn.wasm sha256:7f3e192f303032c15616bca54f9db7b20aba1aab76b054f1bd708f71283e477f 4549 kind=1
 leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/w5-emit-typed-node"
 leaf fn 2 "vs.jit-wasm/w5-ah-hook"
 leaf fn 3 "vs.jit-wasm/rt-pos-leave"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.jit-wasm/w5-num-node?"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 7 "vs.jit.wasm-builder/i32-const"
-leaf fn 8 "vs.jit.wasm-builder/f64-const"
-leaf fn 9 "vs.jit.wasm-builder/f64-ne"
-leaf fn 10 "vs.jit-wasm/w6-mt-host"
-leaf fn 11 "vs.jit-wasm/w6-mt-host-f64"
-leaf fn 12 "vs.jit-wasm/w5-env-get"
-leaf fn 13 "vs.jit-wasm/numbox-scratch"
-leaf fn 14 "vs.jit.wasm-builder/local-tee"
-leaf fn 15 "vs.jit.wasm-builder/i32-eqz"
-leaf fn 16 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 18 "vs.jit.wasm-builder/local-get"
-leaf fn 19 "vs.jit.wasm-builder/memory-size"
-leaf fn 20 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 21 "vs.jit.wasm-builder/i32-mul"
-leaf fn 22 "vs.jit.wasm-builder/i32-ge-u"
-leaf fn 23 "vs.jit.wasm-builder/i32-load"
-leaf fn 24 "vs.jit.wasm-builder/i32-eq"
-leaf fn 25 "vs.jit.wasm-builder/i32-and"
-leaf fn 26 "vs.jit.wasm-builder/i32-or"
-leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 28 "\x02:ok"
-leaf fn 29 "vs.jit-wasm/wu-fi-tr"
-leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 31 "vs.jit-wasm/host-call-abi"
-leaf fn 32 "vs.jit-wasm/wext-fi-truthy"
-leaf fn 33 "vs.jit-wasm/emit-gap"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 9 "\x02:ok"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-put-f64"
+leaf fn 11 "vs.jit-wasm/w6-mt-host"
+leaf fn 12 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 13 "vs.jit-wasm/w5-env-get"
+leaf fn 14 "vs.jit-wasm/numbox-scratch"
+leaf fn 15 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 16 "vs.jit.wasm-builder/i32-load"
+leaf fn 17 "vs.jit-wasm/wu-fi-tr"
+leaf fn 18 "vs.jit-wasm/host-call-abi"
+leaf fn 19 "vs.jit-wasm/wext-fi-truthy"
+leaf fn 20 "vs.jit-wasm/emit-gap"
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w5-uni-env?
+inline vs.jit.wasm-builder/f64-const
+inline vs.jit.wasm-builder/f64-ne
+inline vs.jit.wasm-builder/i32-and
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-eq
+inline vs.jit.wasm-builder/i32-eqz
+inline vs.jit.wasm-builder/i32-ge-u
+inline vs.jit.wasm-builder/i32-mul
+inline vs.jit.wasm-builder/i32-or
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-tee
+inline vs.jit.wasm-builder/memory-size
+inline vs.jit.wasm-builder/wasm-buffer-call
+inline vs.jit.wasm-builder/wasm-buffer-drop
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

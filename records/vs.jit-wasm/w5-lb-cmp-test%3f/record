@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-cmp-test?
+source src/vs/jit_wasm.vs
+span sha256:e81a86df4347cdc1ae4fbb45b5d5f9af9dc50bd1458948ba4e1279e32468432b 142
+module fn fn.wasm sha256:418b43749ea99d9b15bd48d1805c44f102c353e89a24fb3de0641322642ad61c 1204 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "vs.jit-wasm/w5-rung-opname"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "less-or-equal"
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

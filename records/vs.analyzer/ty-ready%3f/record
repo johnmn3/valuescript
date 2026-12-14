@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/ty-ready?
+source src/vs/analyzer.vs
+span sha256:6686c5ec10368ab89f8992507bbee12dcdbd751644114c8ba442ce9ace4ecb47 399
+module fn fn.wasm sha256:5f23c1710c5c7371709be6c17d3e7f4eb7239814e61690ab1bf41dab4dbe7254 1505 kind=1
+module clo-e63b610c0045074f clo-e63b610c0045074f.wasm sha256:3cbb07617ea0b9d332372a509619fcccb04aa77df29f2accf0e3aab7d7bb47a9 367 kind=1 cid=clo-e63b610c0045074f capc=1 argc=1
+leaf fn 0 "nth"
+leaf fn 1 ":Call"
+leaf fn 2 "values-equal"
+leaf fn 3 ":Arith"
+leaf fn 4 "vs.analyzer/ty-zonk"
+leaf fn 5 "vs.analyzer/ty-vars-walk"
+leaf fn 6 "count"
+leaf fn 7 ":Join"
+leaf fn 8 ":none"
+leaf fn 9 "clo-e63b610c0045074f"
+leaf fn 10 "vs.analyzer/ty-in-ixs"
+leaf fn 11 "every?"
+leaf clo-e63b610c0045074f 0 "nth"
+leaf clo-e63b610c0045074f 1 "vs.analyzer/ty-known?"
+inline vs.analyzer/ty-ground?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

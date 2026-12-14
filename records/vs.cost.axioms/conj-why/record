@@ -1,0 +1,21 @@
+vs-record 1
+name vs.cost.axioms/conj-why
+source src/vs/cost/axioms.vs
+span sha256:93d4cdf4da1918dfc6bf2dd34c922323c57d49fba4f86cf33b709c82967bf5fd 227
+module value value.wasm sha256:4f311b1258813e058a01aabb391d6905ec37333b9698b005b2dba29123f5ab56 518 kind=2
+module meta meta.wasm sha256:5244e412023bbd31b67733108f862af41864f4069dd3736326ae0134abc0f73b 619 kind=0
+leaf value 0 "src/vs/kernel/wasm/vec.vs:863 vec_conj_off: 1 staging slot, freed at :870; vec.vs:711 vec_conj: 1 tail leaf, at most 6 trie nodes (push_tail :456, or a grown level :791 with new_path), 1 root (:498)"
+leaf meta 0 "vs.cost.axioms/conj-why"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conj-why"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

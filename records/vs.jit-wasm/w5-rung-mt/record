@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-mt
 source src/vs/jit_wasm.vs
-span sha256:e1da2e17a3ba6a6a5845ba0ab837143793bb79e603127f0a836dd1d9efdaec0f 854
-module fn fn.wasm sha256:6a89385c76620596c95fc808431f549499bf2794d1a170ca720204a7a3116df1 2643 kind=1
+span sha256:402fa3750633065881454a4db0bc65737dcc814e0c11e9cac2fcbc3446266fa1 1558
+module fn fn.wasm sha256:4bc1e1a13662f83eb9dd0a9f1b81883ae26a25462f9e8dfef911f7d650ea68d3 4564 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "values-equal"
 leaf fn 2 "kind"
@@ -11,16 +11,27 @@ leaf fn 4 "value"
 leaf fn 5 "greater-or-equal"
 leaf fn 6 "less-or-equal"
 leaf fn 7 "slot"
-leaf fn 8 "vs.jit-wasm/w5-guard-param?"
-leaf fn 9 "vs.jit-wasm/w5-rung-call-mt"
-leaf fn 10 "vs.jit-wasm/w5-charcode-dispatch-str?"
-leaf fn 11 "vs.jit-wasm/w5-rung-if-mt"
-leaf fn 12 "vs.jit-wasm/w5-rung-let-mt"
-leaf fn 13 "vs.jit-wasm/w5-char-code-at?"
-leaf fn 14 "vs.jit-wasm/w5-loop-rung-mt"
+leaf fn 8 "less-than"
+leaf fn 9 "vs.jit-wasm/w5-guard-param?"
+leaf fn 10 "vs.jit-wasm/w5-dbl-lit?"
+leaf fn 11 "vs.jit-wasm/w5-rung-call-mt"
+leaf fn 12 "else"
+leaf fn 13 "then"
+leaf fn 14 "vs.jit-wasm/w5-rung-mt"
+leaf fn 15 "vs.jit-wasm/w5-charcode-dispatch-str?"
+leaf fn 16 "vs.jit-wasm/w5-rung-if-mt"
+leaf fn 17 "vs.jit-wasm/w5-rung-let-mt"
+leaf fn 18 "vs.jit-wasm/w5-char-code-at?"
+leaf fn 19 "vs.jit-wasm/w5-loop-rung-mt"
+leaf fn 20 "body"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-lit-i32?
 inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-type?
+inline vs.jit-wasm/w5-static?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
