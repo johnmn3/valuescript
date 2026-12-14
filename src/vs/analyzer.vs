@@ -25078,7 +25078,7 @@
     ["count" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]
     ["vs.core/char-count" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]   ;; (count x) in a user namespace compiles to this name
     ["vs.core/rt-supersede" "[:all [t0 t1] [] [:fn [[t0 t1] t1]]]"]   ;; the analyzer's last-use free around a recur argument: answers new
-    ["vs.core/rt-drop-own" "[:all [t0] [] [:fn [[t0] :nil]]]"]   ;; the analyzer's last-use free of a collection local: answers nil
+    [(subs "vs.core/rt-drop-own " 0 19) "[:all [t0] [] [:fn [[t0] :nil]]]"]   ;; the analyzer's last-use free of a collection local: answers nil
     ["cons" "[:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:seq [:or t0 t2]]]]]"]
     ["conj" "[:all [t0 t1 t2] [[:Conj t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
     ["assoc" "[:all [t0 t1 t2 t3] [[:Assoc t0 t1 t2 t3]] [:fn [[t0 t1 t2] t3]]]"]
@@ -26228,7 +26228,12 @@
                         (when (if (nil? (deref found)) (some? m) false)
                           (cond (= (.-op m) "call")
                                 (let [hn (ty-var-name (ty-node (.-fn m))) as (ty-kids (.-args m))]
-                                  (if (if (= hn "vs.core/rt-var-of-fn") (< 0 (count as)) false)
+                                  ;; never the bare text (ty-prelude's note): a bare "vs.core/rt-var-of-fn" here keyed
+                                  ;; rt-var-of-fn's closure row, made it an invoke.d1 arm, and the core's walk took the
+                                  ;; coarse fallback (the landing of 4a1a7c12c1e, 2026-12-14: E 2017 44866 33661825 0,
+                                  ;; path … invoke/d1 -> rt-var-of-fn -> var_fn -> fnval -> clo0 -> clo-new; global 6122,
+                                  ;; read by this closure and invoke/d1 only)
+                                  (if (if (= hn (subs "vs.core/rt-var-of-fn " 0 20)) (< 0 (count as)) false)
                                     (reset! found (ty-str-lit (nth as 0)))
                                     (doseq [a as] (walk a))))
                                 (= (.-op m) "map") (doseq [k (ty-kids (.-keys m))] (walk k))))))]
@@ -26550,7 +26555,7 @@
         fl (let [f (get flags name)] (if (nil? f) (let [f2 (get flags (ty-short name))] (if (nil? f2) [] f2)) f))
         hn (if (if (some? init) (= (.-op init) "call") false) (ty-var-name (ty-node (.-fn init))) nil)]
     (cond
-      (= hn "vs.core/rt-var-root") 0     ;; a declare: the defn that follows defines the name
+      (= hn (subs "vs.core/rt-var-root " 0 19)) 0     ;; a declare: the defn that follows defines the name
       (ty-in? fl ":macro") (do (ty-put! name {:text (ty-text (ty-any ":macro")) :cs nil :src :session}) 1)
       (if (some? hn) (ty-starts? hn "vs.core/prog-h-defmulti") false)
       (do (ty-put! name {:text (ty-text (ty-any ":multimethod")) :cs nil :src :session}) 1)
