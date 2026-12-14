@@ -1,8 +1,0 @@
-vs-record 1
-name clo-e77d45daacc2ccbe
-source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:773787880a6e938314fc717c56d49f0c2a067d697da0531ae3c4082703730ce3 3433
-module clo-e77d45daacc2ccbe clo-e77d45daacc2ccbe.wasm sha256:dd30f31c77ddaedf97b8cdd317a59c44a5a0c52850ab02edf5f771d6813c9245 442 kind=1 cid=clo-e77d45daacc2ccbe capc=0 argc=1 arity=65
-leaf clo-e77d45daacc2ccbe 0 "nth"
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

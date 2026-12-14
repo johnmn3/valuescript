@@ -1,0 +1,10 @@
+vs-record 1
+name eve.encoding/__form13
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:d5c44cea5e4bf6a0a9028dea9e6af44f0c7e23fe79c0e90c5449eedfe8ab2de9 76
+module meta meta.wasm sha256:336ff00981e5157846fc1f29c817ddca18d0bf0ccb4efa543f920a566eca6775 489 kind=0
+leaf meta 0 "eve.encoding/double->long-bits"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

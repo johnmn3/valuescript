@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.AbstractMap/__form14
+source src/java/util/AbstractMap.vs
+span sha256:e7d9b0127575438ed816e4be954ae8a483d8acef4556da191ed029807bac402a 240
+module meta meta.wasm sha256:c360f23fc2657554caae027489cf4095c579cbcdf3934205177700eb97356b73 488 kind=0
+leaf meta 0 "java.util.AbstractMap/-lookup"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

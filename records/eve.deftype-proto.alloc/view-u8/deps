@@ -6,13 +6,15 @@ eve.host/aget
 eve.host/long
 eve.mem/-plain-load-u8
 nil?
-nth
 vs.core/num-add
 vs.core/num-band
 vs.core/num-int
 vs.core/num-long
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,0 +1,4 @@
+bit-xor
+clojure.core/nth
+java.lang.Number/split64
+vs.macros/defn-core

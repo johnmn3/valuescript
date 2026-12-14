@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.emission/sister-fields
 source vendor/eve/src/eve/deftype_proto/emission.cljc
 span sha256:3b927039adfecaae8abcff7c7c860c9e5295826e953f43ad619f453e1b91d6c1 806
-module meta meta.wasm sha256:70b7dec72fe0a7e5324bb951468515f7ff67467ab17a7becf3624d887eec0d4c 1303 kind=0
-module fn fn.wasm sha256:37c7b32e7fa4db7958980228916156de33b4dac1b16b7be97dce423e240d1d33 536 kind=1 arity=65
+module meta meta.wasm sha256:d80548853a54a1d44a81f9fa9bc07e5e318d9b7367cd6f258c748732278a43a0 1317 kind=0
+module fn fn.wasm sha256:3b51df5ea6907d14d7731581aeea5ae0e6b6f6c321b2782b00aa4690e6db7f49 536 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.emission/sister-fields"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A type's sister field descriptors: its written slab fields as data,\x0a   in declaration order \xe2\x80\x94 {:name :keyword :type-class :type-hint\x0a   :mutability :offset} per field, the shape eve.flat.sister/\x0a   register-sister! registers (the fields that are not written are not\x0a   among them \xe2\x80\x94 ^:host fields on the public side, ^:cached fields on\x0a   the proto side; the caller filters its own layout's field list\x0a   before calling, so which fields are written stays each engine's\x0a   layout truth)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01fields"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-ba2136b9d82e210f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-598b60fc4bdd8629"
 leaf fn 1 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

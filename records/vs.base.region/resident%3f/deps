@@ -1,0 +1,8 @@
+bit-and
+bit-shift-left
+get
+not=
+nth
+quot
+rem
+vs.macros/defn-core

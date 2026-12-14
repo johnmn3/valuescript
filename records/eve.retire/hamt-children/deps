@@ -1,7 +1,10 @@
 ==
-clojure.core/conj!
+clojure.core/map?
 clojure.core/merge
+clojure.core/meta
+clojure.core/nil?
 clojure.core/persistent!
+clojure.core/record?
 clojure.core/transient
 clojure.core/vector?
 conj
@@ -20,9 +23,12 @@ vs.core/num-inc
 vs.core/num-mul
 vs.core/num-sub
 vs.core/num-zero?
+vs.core/prog--conj!--2
 vs.core/prog-h-def-meta!
+vs.core/rt-conj-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core

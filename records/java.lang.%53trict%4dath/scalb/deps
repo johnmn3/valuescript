@@ -1,0 +1,6 @@
+java.lang.StrictMath/-dbl
+java.lang.StrictMath/-nomatch!
+java.lang.StrictMath/-num!
+java.lang.StrictMath/-scalb
+vs.core/num-integer?
+vs.macros/defn-core

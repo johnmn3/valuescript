@@ -1,0 +1,8 @@
+*
++
+java.util.AbstractCollection/-int32
+java.util.AbstractCollection/-java-hash
+java.util.Arrays/-arr?
+nil?
+reduce
+vs.macros/defn-core

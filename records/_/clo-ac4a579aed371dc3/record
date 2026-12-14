@@ -1,0 +1,21 @@
+vs-record 1
+name clo-ac4a579aed371dc3
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-ac4a579aed371dc3 clo-ac4a579aed371dc3.wasm sha256:2d33d93125d9a8db97d0d9e1f91daf14064478e049b9a22c8c3a1b5161a0f3d5 1160 kind=1 cid=clo-ac4a579aed371dc3 capc=0 argc=1 arity=65
+leaf clo-ac4a579aed371dc3 0 "\x02:ctx"
+leaf clo-ac4a579aed371dc3 1 "vs.core/prog-h-raw-get"
+leaf clo-ac4a579aed371dc3 2 "\x02:off"
+leaf clo-ac4a579aed371dc3 3 "vs.core/rt-map?"
+leaf clo-ac4a579aed371dc3 4 "\x02:vs-type"
+leaf clo-ac4a579aed371dc3 5 "vs.core/rt-get-door"
+leaf clo-ac4a579aed371dc3 6 "vs.core/prog--get--2"
+leaf clo-ac4a579aed371dc3 7 "count"
+leaf clo-ac4a579aed371dc3 8 "vs.interop/invoke"
+leaf clo-ac4a579aed371dc3 9 "coll?"
+leaf clo-ac4a579aed371dc3 10 "vs.core/char-count"
+leaf clo-ac4a579aed371dc3 11 "vs.core/num-pos?"
+leaf clo-ac4a579aed371dc3 12 "eve.flat.chunk/set-elements"
+leaf clo-ac4a579aed371dc3 13 "seq"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

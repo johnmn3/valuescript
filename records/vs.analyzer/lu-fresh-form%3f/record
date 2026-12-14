@@ -1,16 +1,22 @@
 vs-record 1
 name vs.analyzer/lu-fresh-form?
 source src/vs/analyzer.vs
-span sha256:d243000c30dd12be664b3ea8c94cc01d857c6aa697bc77abbee34568fbfde964 263
-module fn fn.wasm sha256:33ed3fd8a2ae6baca16cb80ecccedbe0540e58fe0b165afdb585a8e0317ed39b 2215 kind=1
+span sha256:39f6d226230203b6a901137d4027ad105b3f3e514aa5b57d7422beb4a704a6e1 261
+module fn fn.wasm sha256:4739eea50aa89a5d1bf492b630c5ba03ebb7269aa551828ac78703785628b84b 2844 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
 leaf fn 2 "values-equal"
 leaf fn 3 "js-nth"
 leaf fn 4 "greater-than"
 leaf fn 5 "vs.analyzer/lu-qname"
-leaf fn 6 "vs.analyzer/lu-fresh-callee?"
+leaf fn 6 "vs.analyzer/lu-fresh"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "!"
+leaf fn 10 "str"
+leaf fn 11 "js-length"
 inline vs.analyzer/lu-coll?
+inline vs.analyzer/lu-fresh-name?
 inline vs.analyzer/lu-live-lit?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

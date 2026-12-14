@@ -1,0 +1,26 @@
+vs-record 1
+name clo-81eec392293a3a25
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:a691f5cab511af977e7afee811a3023b19d186ae21444bda770f85d962bb95b6 705
+module clo-81eec392293a3a25 clo-81eec392293a3a25.wasm sha256:1945e8e2fd4f1a43968870e54f4d5e1ce489a2fa88b6171ea41e82ead50be8f0 8549 kind=1 cid=clo-81eec392293a3a25 capc=4 argc=3 arity=71
+leaf clo-81eec392293a3a25 0 "vec"
+leaf clo-81eec392293a3a25 1 "vs.core/num-equals"
+leaf clo-81eec392293a3a25 2 "eve.net.bignum/from-bytes-be"
+leaf clo-81eec392293a3a25 3 "vs.core/rt-count-raw"
+leaf clo-81eec392293a3a25 4 "vs.core/char-count"
+leaf clo-81eec392293a3a25 5 "vs.core/rt-lng-bits"
+leaf clo-81eec392293a3a25 6 "vs.core/num-dec"
+leaf clo-81eec392293a3a25 7 "vs.core/rt-nth-door"
+leaf clo-81eec392293a3a25 8 "vs.core/prog--nth--2"
+leaf clo-81eec392293a3a25 9 "vs.core/num-lt"
+leaf clo-81eec392293a3a25 10 "vs.core/num-gt"
+leaf clo-81eec392293a3a25 11 "eve.net.bignum/divmod"
+leaf clo-81eec392293a3a25 12 "second"
+leaf clo-81eec392293a3a25 13 "eve.net.bignum/modmul-limbs"
+leaf clo-81eec392293a3a25 14 "eve.net.bignum/to-bytes-be"
+leaf clo-81eec392293a3a25 15 "eve.net.bignum/mont-ctx"
+leaf clo-81eec392293a3a25 16 "\x02:n"
+leaf clo-81eec392293a3a25 17 "vs.core/rt-get-door"
+leaf clo-81eec392293a3a25 18 "vs.core/prog--get--2"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

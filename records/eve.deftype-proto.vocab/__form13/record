@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.vocab/__form13
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
+module meta meta.wasm sha256:d20ba60885d5e5a73ca93a83d181638c6bd3a06f495e81f8ed10713070b8eb11 497 kind=0
+leaf meta 0 "eve.deftype-proto.vocab/cljs-own-calls"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

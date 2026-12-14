@@ -1,0 +1,16 @@
+-
+<
+>=
+clojure.core/nth
+concat
+count
+int
+java.lang.Double/digit-inc
+java.lang.Double/digits-str
+mapv
+nth
+repeat
+take
+vec
+vs.macros/and-core
+vs.macros/defn-core

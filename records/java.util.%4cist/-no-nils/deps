@@ -1,0 +1,14 @@
+clojure.core/+
+clojure.core/<
+clojure.core/count
+clojure.core/first
+clojure.core/next
+clojure.core/nth
+clojure.core/seq
+nil?
+vec
+vs.core/rt-kvec?
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/doseq-core
+vs.macros/when-core

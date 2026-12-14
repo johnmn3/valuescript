@@ -1,0 +1,10 @@
+vs-record 1
+name eve.crypto/__form6
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:a97e61da201ac7468c4e193230be19e74f570b84ddde8ae1abdd77dc91ab5512 116
+module meta meta.wasm sha256:fbf1101d87eaba2e35bd7b7fff661b026ee62e74a8d236f384799d891a945e04 476 kind=0
+leaf meta 0 "eve.crypto/sha512"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

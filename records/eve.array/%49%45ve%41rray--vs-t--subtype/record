@@ -7,22 +7,22 @@ module value value.wasm sha256:6d2196fe8bb124f69191fdddcf6af78b99adc28d4280eebbe
 module meta meta.wasm sha256:34f48b34708f7f1de9a4f139cbbf75b444095afd24cec0ec255dd0ee4d2a9b96 499 kind=0
 module meta.1 meta.1.wasm sha256:c0403b86683e002afcd67623227999440c6e829f7ddb27c86a37629233183769 596 kind=0
 module meta.2 meta.2.wasm sha256:38475c26cf6b3bfd38c8f5bd58e12b0df240c0a946fbea09a7cc9e41f0d0dc4e 542 kind=0
-module meta.3 meta.3.wasm sha256:a29445c336708697969a26599b1ba04f7abbb890bc580df6f7dbe48843287f75 714 kind=0
+module meta.3 meta.3.wasm sha256:dcf8a3bf18520be4ad4ad554ac512f06c36341f26db8f0a1f2080b2ff71ef627 731 kind=0
 module value.1 value.1.wasm sha256:29465c4e0e8301b862cd4bf2c1dd71e1b360001d9127ebec8db807a4154e876a 492 kind=2 fname=eve.array%2f%49%45ve%41rray--vs-t--aget
 module meta.4 meta.4.wasm sha256:76897ea63770e6deda93446cda2f1ee5689e3374c974a64e3b11c1cd9c749597 496 kind=0
 module meta.5 meta.5.wasm sha256:a2b842106919d2a2f4a306ae73547a2feabb27697d8d9b2a6976b867d129eaed 593 kind=0
 module meta.6 meta.6.wasm sha256:c691b92c49553a06d383b840131f1c3e522ae48420eac1d0ad069b92b2bf4d73 536 kind=0
-module meta.7 meta.7.wasm sha256:0b181c22f8cef5e7b9bb9e18a75a0a7bfe78ba9ca8ede0323fd356e7c504c480 727 kind=0
+module meta.7 meta.7.wasm sha256:83b4894af9acfa0415ddd56f794e388b87e6a2b7e77331afc1e2144806ebf83b 741 kind=0
 module value.2 value.2.wasm sha256:2153af9eaec1584e2a20c741c66c27483d0ba821de0da50565bf8e9a6d54e8f7 493 kind=2 fname=eve.array%2f%49%45ve%41rray--vs-t--aset%21
 module meta.8 meta.8.wasm sha256:399cf86a981e89c599d373e341ec8743acf9b8b3e945286f36c9f1d2e8206988 497 kind=0
 module meta.9 meta.9.wasm sha256:65794b99ef5a219764be76ce37fd3476ed2a250dc4d4b3a1e487e717f9893b7a 594 kind=0
 module meta.10 meta.10.wasm sha256:5d8c23bf75633e7e91cb8a1cc338beb9cc220b49e0de0c9caed057af29361d90 538 kind=0
-module meta.11 meta.11.wasm sha256:f45b0180ac002fc767f4f27eb5dea065f5ffe87fb6dc9f2e0de5f23e5a8a9692 748 kind=0
+module meta.11 meta.11.wasm sha256:65c61144f56d8615df3538d3016761453ef2f847bba2a3c49a801b965225b323 758 kind=0
 module value.3 value.3.wasm sha256:8baab7d90f01858dceacfd005003de3905356318a1e22ae02c53cddb308da2ee 500 kind=2 fname=eve.array%2f%49%45ve%41rray--vs-t--update-elem%21
 module meta.12 meta.12.wasm sha256:4f4d0d045395a693e92fa3c09bd472019a6dfef0f5c6194600b2a7f8e0643940 504 kind=0
 module meta.13 meta.13.wasm sha256:c930311f0629adb60138c27a5e6aa6dc44459d4520b1607cf0440010d7dc9055 601 kind=0
 module meta.14 meta.14.wasm sha256:66cd415a541fd12f1d00c0abdda47287a66c9818d16a4639d9d6336ccd09a37c 552 kind=0
-module meta.15 meta.15.wasm sha256:c8c4efcaaf09befea7287e7b0041b4b610b4f0b6b1ade835a80be36b7a54663e 762 kind=0
+module meta.15 meta.15.wasm sha256:9819b2050994825db0c8dc56cf0816042e9a36c44a92be24f5a56e9f7f79972c 772 kind=0
 leaf value 0 "eve.array/IEveArray--vs-t--subtype"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -48,9 +48,10 @@ leaf meta.3 6 "\x01-subtype"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.array/IEveArray--vs-t--aget"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -77,9 +78,10 @@ leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
 leaf meta.7 10 "\x01a1__"
-leaf meta.7 11 "list"
-leaf meta.7 12 "merge"
-leaf meta.7 13 "vs.core/prog-h-def-meta!"
+leaf meta.7 11 "vs.core/rt-vec-lit"
+leaf meta.7 12 "list"
+leaf meta.7 13 "merge"
+leaf meta.7 14 "vs.core/prog-h-def-meta!"
 leaf value.2 0 "eve.array/IEveArray--vs-t--aset!"
 leaf value.2 1 "object-array"
 leaf value.2 2 "vs.core/rt-def-set!"
@@ -107,9 +109,10 @@ leaf meta.11 8 "\x02:arglists"
 leaf meta.11 9 "\x01this"
 leaf meta.11 10 "\x01a1__"
 leaf meta.11 11 "\x01a2__"
-leaf meta.11 12 "list"
-leaf meta.11 13 "merge"
-leaf meta.11 14 "vs.core/prog-h-def-meta!"
+leaf meta.11 12 "vs.core/rt-vec-lit"
+leaf meta.11 13 "list"
+leaf meta.11 14 "merge"
+leaf meta.11 15 "vs.core/prog-h-def-meta!"
 leaf value.3 0 "eve.array/IEveArray--vs-t--update-elem!"
 leaf value.3 1 "object-array"
 leaf value.3 2 "vs.core/rt-def-set!"
@@ -137,8 +140,9 @@ leaf meta.15 8 "\x02:arglists"
 leaf meta.15 9 "\x01this"
 leaf meta.15 10 "\x01a1__"
 leaf meta.15 11 "\x01a2__"
-leaf meta.15 12 "list"
-leaf meta.15 13 "merge"
-leaf meta.15 14 "vs.core/prog-h-def-meta!"
+leaf meta.15 12 "vs.core/rt-vec-lit"
+leaf meta.15 13 "list"
+leaf meta.15 14 "merge"
+leaf meta.15 15 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

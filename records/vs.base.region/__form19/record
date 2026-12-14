@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.region/__form19
+source src/vs/base/region.vs
+span sha256:b7859c6eef3ae6e0835d3346f21eabb12f66749f7916f864aa4453d9906f603b 139
+module meta meta.wasm sha256:5f05cf7efcede5a49f715954da16e9b1600553480a4c004e9d431373e6cc48e2 480 kind=0
+leaf meta 0 "vs.base.region/claim!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

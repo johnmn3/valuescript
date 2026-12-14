@@ -1,0 +1,10 @@
+vs-record 1
+name eve.codec/__form78
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:e8b2abc5257380106ac15bc900ea8fc5e8a5e6b1e5388297237929cfabd89561 272
+module meta meta.wasm sha256:7128da0144444f9adede22b0b6485d8f0a8c280f89b25073799c4a60d0967ca2 489 kind=0
+leaf meta 0 "eve.codec/encode-fresh-pointer"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

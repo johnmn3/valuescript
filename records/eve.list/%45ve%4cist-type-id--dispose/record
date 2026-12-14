@@ -2,37 +2,13 @@ vs-record 1
 name eve.list/EveList-type-id--dispose
 source vendor/eve/src/eve/list.cljc
 span sha256:3f4c7cd7fd50a713902e5db96b88b9bb17a7d41fe2330fc858a248a6d5e6bab2 376
-order 1000000
-module fn fn.wasm sha256:a519b06ad7b55661c98c4adfd4dd2804a116a1d0942e9dea171be40dc191a4ec 5459 kind=1 arity=66
+order 1
+module fn fn.wasm sha256:d3e7a7d415e998ac6d9143a5917cf0b6603ea5ee77d8eb7a4d042937f6feb08b 663 kind=1 arity=66
 leaf fn 0 "eve.list/EveList--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-466857137"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-leaf fn 5 "vs.core/prog-h-vs-type"
-leaf fn 6 "eve.list/EveList"
-leaf fn 7 "vs.core/prog-h-type-key"
-leaf fn 8 "vs.core/num-equals"
-leaf fn 9 "vs.core/rt-slot-ref"
-leaf fn 10 "\x02:sio__"
-leaf fn 11 "vs.core/rt-field"
-leaf fn 12 "\x02:offset__"
-leaf fn 13 "eve.list/LIST_HEAD_OFFSET"
-leaf fn 14 "number?"
-leaf fn 15 "vs.core/num-bnot"
-leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-mul"
-leaf fn 18 "vs.core/num-add"
-leaf fn 19 "mmap/i32"
-leaf fn 20 "mmap/load-i32"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 22 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 23 "vs.core/num-not-equals"
-leaf fn 24 "eve.list/NODE_NEXT_OFFSET"
-leaf fn 25 "eve.slab-io/domains"
-leaf fn 26 "deref"
-leaf fn 27 "nth"
-leaf fn 28 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 29 "eve.deftype-proto.alloc/-sio-free!"
-layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+leaf fn 5 "eve.list/dispose!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

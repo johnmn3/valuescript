@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/bitmap-alloc-cas!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:020c1770bbdc6817bcc6f99418e21efec3410533863eb7adb94b29f2063d6804 501
-module meta meta.wasm sha256:c667696c234563b44c8ede4cb340625c04895ff7e20893093af3f0666301212a 881 kind=0
+module meta meta.wasm sha256:517a9e66c005082924e5e8f6e1dae3e320f9abb96e553e215f0541508fae67ae 886 kind=0
 module fn fn.wasm sha256:46d6afbc6dde64e18793cca8539102a3a7803acc9848c44decf4b69a5ac78ab8 2624 kind=1 arity=67
 leaf meta 0 "eve.slab-io/bitmap-alloc-cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01r"
 leaf meta 12 "\x01bm-off"
 leaf meta 13 "\x01bit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-add"
@@ -31,4 +32,4 @@ leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "mmap/load-i32"
 leaf fn 7 "mmap/cas-i32!"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,15 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-emit-objmodel-arm
 source src/vs/wasm/backend.vs
 span sha256:f5925395f820746af400d3c588eeba57c8e51c4fc373da7e72526b46e3ef5e53 2852
-module fn fn.wasm sha256:780b281a7770d42e7b44d8509c55f1c4e0da0365dabba3b37b0f63190e87022c 5654 kind=1
-module clo-bd6aa53fab67a4b6 clo-bd6aa53fab67a4b6.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-bd6aa53fab67a4b6 capc=3 argc=1
+module fn fn.wasm sha256:d421443224d92c45762e54758eddaf2e51fc6ec318460639595ffae5e2d93705 5445 kind=1
+module clo-bd6aa53fab67a4b6 clo-bd6aa53fab67a4b6.wasm sha256:df818bb1979644ec7e4c1804dcbb66a6baeeef9fd8350fc987014983d046de24 491 kind=1 cid=clo-bd6aa53fab67a4b6 capc=3 argc=1
 module clo-81dd2b8e141d8395 clo-81dd2b8e141d8395.wasm sha256:88bec3613664202687998410517274b3c60770f8ffe115ca9f15d56cb4e2cccd 402 kind=1 cid=clo-81dd2b8e141d8395 capc=0 argc=3
-module clo-ddf58eeb8ae85915 clo-ddf58eeb8ae85915.wasm sha256:c62fa8894ceaad31acbf3267499d1f23c7b803d80701e86f947a78e83d229564 739 kind=1 cid=clo-ddf58eeb8ae85915 capc=3 argc=0
-module clo-aac30c56bb5d4776 clo-aac30c56bb5d4776.wasm sha256:453a64c101066cf0a3d5389ce6124d677c48de116ef0fdce0963a1a0efdd212b 532 kind=1 cid=clo-aac30c56bb5d4776 capc=3 argc=0
+module clo-ddf58eeb8ae85915 clo-ddf58eeb8ae85915.wasm sha256:4bbf9e281ec7e0b67e91695c3103e99b1c18425875405fc1299ef789d9a7eeca 695 kind=1 cid=clo-ddf58eeb8ae85915 capc=3 argc=0
+module clo-aac30c56bb5d4776 clo-aac30c56bb5d4776.wasm sha256:09281adf0a267ce64e334c305f44b57d235c980f0ce106ec4463f61ac1448607 489 kind=1 cid=clo-aac30c56bb5d4776 capc=3 argc=0
 module clo-d0376cdab0fe73b7 clo-d0376cdab0fe73b7.wasm sha256:488e85da8ba3fa5205ec9e87124365e9237066095dd8557101537ffb7dc7848a 408 kind=1 cid=clo-d0376cdab0fe73b7 capc=1 argc=0
 module clo-17e4ec8c2e4e4028 clo-17e4ec8c2e4e4028.wasm sha256:6798d00eee8f96eea41e7f89e62f346b1b5a33b91c2115ae6f097871c0e4d364 616 kind=1 cid=clo-17e4ec8c2e4e4028 capc=3 argc=0
-module clo-0d9f0722c4b7b0fc clo-0d9f0722c4b7b0fc.wasm sha256:0cdc9d82fbbf57cfcca88c74f453af93c62e8ab8654c5312fb32dad0dad309f6 446 kind=1 cid=clo-0d9f0722c4b7b0fc capc=3 argc=0
-module clo-8132fa60b0ff5179 clo-8132fa60b0ff5179.wasm sha256:10446223a49a9bc939f50a9adf1df6e8a962207be04c335d9a416fa5d5ac5d69 449 kind=1 cid=clo-8132fa60b0ff5179 capc=3 argc=0
+module clo-0d9f0722c4b7b0fc clo-0d9f0722c4b7b0fc.wasm sha256:badbb8b853829be48718f44909517ded17ddf4de0fdd735d3159006a3d38efd5 403 kind=1 cid=clo-0d9f0722c4b7b0fc capc=3 argc=0
+module clo-8132fa60b0ff5179 clo-8132fa60b0ff5179.wasm sha256:019f3390252a9977524aae0c259f6c4b4a37241c58243afdbdc03d2e21123d90 406 kind=1 cid=clo-8132fa60b0ff5179 capc=3 argc=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/-wcoff"
 leaf fn 2 "clo-bd6aa53fab67a4b6"
@@ -51,61 +51,45 @@ leaf fn 36 "hash-map-get-arm"
 leaf fn 37 "vs.jit-wasm/wu-fi-tr"
 leaf fn 38 "vs.jit-wasm/wu-fi-d3"
 leaf fn 39 "vector-nth-arm"
-leaf fn 40 "args"
-leaf fn 41 "vs.jit-wasm/ir-get"
-leaf fn 42 "vs.jit-wasm/ir-count"
-leaf fn 43 "clo-0d9f0722c4b7b0fc"
-leaf fn 44 "\x01wasm\x00<u"
-leaf fn 45 "vs.wasm.backend/d-objmodel-emit-int-off"
-leaf fn 46 "vs.wasm.backend/unbox-int-form"
-leaf fn 47 "vs.wasm.backend/call-fi"
-leaf fn 48 "\x01wasm\x00unreachable"
-leaf fn 49 "vector-get-arm"
-leaf fn 50 "clo-8132fa60b0ff5179"
-leaf fn 51 "vs.wasm.backend/d-objmodel-emit-veckey-int-off"
-leaf fn 52 "vs.wasm.backend/dcall-form"
-leaf fn 53 "w5-emit-objmodel-arm: "
-leaf fn 54 " (the current frame gaps)"
-leaf fn 55 "str"
-leaf fn 56 "vs.wasm.backend/gap!"
-leaf clo-bd6aa53fab67a4b6 0 "args"
-leaf clo-bd6aa53fab67a4b6 1 "vs.jit-wasm/ir-get"
-leaf clo-bd6aa53fab67a4b6 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 40 "clo-0d9f0722c4b7b0fc"
+leaf fn 41 "\x01wasm\x00<u"
+leaf fn 42 "vs.wasm.backend/d-objmodel-emit-int-off"
+leaf fn 43 "vs.wasm.backend/unbox-int-form"
+leaf fn 44 "vs.wasm.backend/call-fi"
+leaf fn 45 "\x01wasm\x00unreachable"
+leaf fn 46 "vector-get-arm"
+leaf fn 47 "clo-8132fa60b0ff5179"
+leaf fn 48 "vs.wasm.backend/d-objmodel-emit-veckey-int-off"
+leaf fn 49 "w5-emit-objmodel-arm: "
+leaf fn 50 " (the current frame gaps)"
+leaf fn 51 "str"
+leaf fn 52 "vs.wasm.backend/gap!"
+leaf clo-bd6aa53fab67a4b6 0 "vs.wasm.backend/d-host-operand-c"
 leaf clo-81dd2b8e141d8395 0 "\x01wasm\x00if"
 leaf clo-81dd2b8e141d8395 1 "\x02:-"
 leaf clo-81dd2b8e141d8395 2 "\x02:i32"
 leaf clo-81dd2b8e141d8395 3 "vs.compiler-utils/dsl-list6"
-leaf clo-ddf58eeb8ae85915 0 "args"
-leaf clo-ddf58eeb8ae85915 1 "vs.jit-wasm/ir-get"
-leaf clo-ddf58eeb8ae85915 2 "\x01wasm\x00do"
-leaf clo-ddf58eeb8ae85915 3 "\x01wasm\x00set!"
-leaf clo-ddf58eeb8ae85915 4 "vs.compiler-utils/form-nth"
-leaf clo-ddf58eeb8ae85915 5 "vs.jit-wasm/w6k-scratch"
-leaf clo-ddf58eeb8ae85915 6 "l"
-leaf clo-ddf58eeb8ae85915 7 "str"
-leaf clo-ddf58eeb8ae85915 8 "vs.reader-host/sym"
-leaf clo-ddf58eeb8ae85915 9 "vs.wasm.backend/d-host-operand-c"
-leaf clo-ddf58eeb8ae85915 10 "vs.compiler-utils/dsl-list3"
-leaf clo-ddf58eeb8ae85915 11 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
-leaf clo-aac30c56bb5d4776 0 "args"
-leaf clo-aac30c56bb5d4776 1 "vs.jit-wasm/ir-get"
-leaf clo-aac30c56bb5d4776 2 "vs.compiler-utils/form-nth"
-leaf clo-aac30c56bb5d4776 3 "vs.jit-wasm/objmodel-arm-fi"
-leaf clo-aac30c56bb5d4776 4 "vs.wasm.backend/d-w6k-emit-key-off"
+leaf clo-ddf58eeb8ae85915 0 "\x01wasm\x00do"
+leaf clo-ddf58eeb8ae85915 1 "\x01wasm\x00set!"
+leaf clo-ddf58eeb8ae85915 2 "vs.compiler-utils/form-nth"
+leaf clo-ddf58eeb8ae85915 3 "vs.jit-wasm/w6k-scratch"
+leaf clo-ddf58eeb8ae85915 4 "l"
+leaf clo-ddf58eeb8ae85915 5 "str"
+leaf clo-ddf58eeb8ae85915 6 "vs.reader-host/sym"
+leaf clo-ddf58eeb8ae85915 7 "vs.wasm.backend/d-host-operand-c"
+leaf clo-ddf58eeb8ae85915 8 "vs.compiler-utils/dsl-list3"
+leaf clo-ddf58eeb8ae85915 9 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
+leaf clo-aac30c56bb5d4776 0 "vs.compiler-utils/form-nth"
+leaf clo-aac30c56bb5d4776 1 "vs.jit-wasm/objmodel-arm-fi"
+leaf clo-aac30c56bb5d4776 2 "vs.wasm.backend/d-w6k-emit-key-off"
 leaf clo-d0376cdab0fe73b7 0 "\x01wasm\x00>="
 leaf clo-d0376cdab0fe73b7 1 "vs.compiler-utils/dsl-list3"
 leaf clo-17e4ec8c2e4e4028 0 "vs.compiler-utils/dsl-list1"
 leaf clo-17e4ec8c2e4e4028 1 "vs.wasm.backend/callee"
 leaf clo-17e4ec8c2e4e4028 2 "vs.compiler-utils/dsl-list*"
 leaf clo-17e4ec8c2e4e4028 3 "vs.wasm.backend/unbox-int-form"
-leaf clo-0d9f0722c4b7b0fc 0 "args"
-leaf clo-0d9f0722c4b7b0fc 1 "vs.jit-wasm/ir-get"
-leaf clo-0d9f0722c4b7b0fc 2 "vs.wasm.backend/d-w6k-emit-int-off"
-leaf clo-8132fa60b0ff5179 0 "args"
-leaf clo-8132fa60b0ff5179 1 "vs.jit-wasm/ir-get"
-leaf clo-8132fa60b0ff5179 2 "vs.wasm.backend/d-w6k-emit-veckey-int"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+leaf clo-0d9f0722c4b7b0fc 0 "vs.wasm.backend/d-w6k-emit-int-off"
+leaf clo-8132fa60b0ff5179 0 "vs.wasm.backend/d-w6k-emit-veckey-int"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
@@ -115,4 +99,4 @@ inline vs.wasm.backend/d-objmodel-emit-key-off
 inline vs.wasm.backend/d-objmodel-emit-veckey-int-off
 inline vs.wasm.backend/dcall-form
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

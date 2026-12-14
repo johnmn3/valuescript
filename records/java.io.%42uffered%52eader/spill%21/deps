@@ -1,0 +1,6 @@
+deref
+get
+java.io.BufferedReader/spill
+nil?
+reset!
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form38
+source vendor/eve/src/eve/set.cljc
+span sha256:50b928b9ea67fa4fb1b6479ab0d3c7251cf54e629bf27f5a66daa18239fdbb74 722
+module meta meta.wasm sha256:888ee8db2a95988c6c43b8af8cd38f41524ce3c58538a55ede2c3df92489b5c5 482 kind=0
+leaf meta 0 "eve.set/free-hamt-node!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

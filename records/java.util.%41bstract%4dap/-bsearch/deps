@@ -1,0 +1,15 @@
++
+-
+<
+>
+count
+first
+java.util.AbstractCollection/-compare-with
+nil?
+nth
+quot
+vs.interop/throw!
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-core

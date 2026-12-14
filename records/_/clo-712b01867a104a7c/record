@@ -2,7 +2,7 @@ vs-record 1
 name clo-712b01867a104a7c
 source src/java/util/AbstractSet.vs
 span sha256:eb9a02e3901436d7611175768ca720bdb739506c06b8bd4d7faef91f45c23538 115
-module clo-712b01867a104a7c clo-712b01867a104a7c.wasm sha256:afb9597f7ebd04b1b352523097267fc1e26c42953ad04717f25ea7cdb1486179 2615 kind=1 cid=clo-712b01867a104a7c capc=1 argc=1 arity=66
+module clo-712b01867a104a7c clo-712b01867a104a7c.wasm sha256:701c65e75e29a4d83eef6222bb808fe61cd35d77434b3a0e6afa462819fd2ea7 2619 kind=1 cid=clo-712b01867a104a7c capc=1 argc=1 arity=66
 leaf clo-712b01867a104a7c 0 "\x02:sorted"
 leaf clo-712b01867a104a7c 1 "get"
 leaf clo-712b01867a104a7c 2 "true?"
@@ -15,21 +15,22 @@ leaf clo-712b01867a104a7c 8 "\x02:cause"
 leaf clo-712b01867a104a7c 9 "vs.core/rt-kvmap-own"
 leaf clo-712b01867a104a7c 10 "throw-error"
 leaf clo-712b01867a104a7c 11 "count"
-leaf clo-712b01867a104a7c 12 "quot"
-leaf clo-712b01867a104a7c 13 "nth"
-leaf clo-712b01867a104a7c 14 "first"
-leaf clo-712b01867a104a7c 15 "compare"
-leaf clo-712b01867a104a7c 16 "fn?"
-leaf clo-712b01867a104a7c 17 "false?"
-leaf clo-712b01867a104a7c 18 "vs.interop/invoke"
-leaf clo-712b01867a104a7c 19 "second"
-leaf clo-712b01867a104a7c 20 "assoc"
-leaf clo-712b01867a104a7c 21 "subvec"
-leaf clo-712b01867a104a7c 22 "concat"
-leaf clo-712b01867a104a7c 23 "vec"
-leaf clo-712b01867a104a7c 24 "\x02:m"
-leaf clo-712b01867a104a7c 25 "contains?"
-leaf clo-712b01867a104a7c 26 "\x02:ks"
-leaf clo-712b01867a104a7c 27 "conj"
+leaf clo-712b01867a104a7c 12 "vs.core/rt-vec-lit"
+leaf clo-712b01867a104a7c 13 "quot"
+leaf clo-712b01867a104a7c 14 "nth"
+leaf clo-712b01867a104a7c 15 "first"
+leaf clo-712b01867a104a7c 16 "compare"
+leaf clo-712b01867a104a7c 17 "fn?"
+leaf clo-712b01867a104a7c 18 "false?"
+leaf clo-712b01867a104a7c 19 "vs.interop/invoke"
+leaf clo-712b01867a104a7c 20 "second"
+leaf clo-712b01867a104a7c 21 "assoc"
+leaf clo-712b01867a104a7c 22 "subvec"
+leaf clo-712b01867a104a7c 23 "concat"
+leaf clo-712b01867a104a7c 24 "vec"
+leaf clo-712b01867a104a7c 25 "\x02:m"
+leaf clo-712b01867a104a7c 26 "contains?"
+leaf clo-712b01867a104a7c 27 "\x02:ks"
+leaf clo-712b01867a104a7c 28 "conj"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

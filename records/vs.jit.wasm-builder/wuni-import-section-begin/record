@@ -2,12 +2,13 @@ vs-record 1
 name vs.jit.wasm-builder/wuni-import-section-begin
 source src/vs/jit/wasm_builder.vs
 span sha256:18c989e39310b41143745b60422249df6318d3c4836adf1c12b7ceab7e8a1319 426
-module fn fn.wasm sha256:7041a9ced1579d1f912faa03c95db0f2e194b3dace37914e8f66b8d4f64144fe 1017 kind=1
+module fn fn.wasm sha256:11dc0c86a793ceb72acea32252d6fab9632c937b50913f7aff8cc5cc44c5a211 1039 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-vec-lit"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-length
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype.registry/__form15
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:8147f8befb387a66a12b1f5738851ad7ec02b9fe986aad505f7d3612593acdc0 319
+module meta meta.wasm sha256:04e11df3c1930f1409f2d1efe92b33d4ac37e5f22e752d70e66498a1a5933731 497 kind=0
+leaf meta 0 "eve.deftype.registry/registration-form"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

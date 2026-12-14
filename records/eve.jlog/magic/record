@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/magic
 source vendor/eve/src/eve/jlog.cljc
 span sha256:4ce67e6c0a00ebd94f9d202362a12f7e8fbeb0e53a43e0df395e89a7264c245b 220
-module meta meta.wasm sha256:60744b7310f86541dd5a868f9ad0ef5c831ec2d5e3a40dfc9c7187ca5d6fe722 892 kind=0
+module meta meta.wasm sha256:e0bbbb462bdd832131e694d685d0c7c49688fcdfe99b279d4813713326f5100f 906 kind=0
 module fn fn.wasm sha256:e8819dbb73582789bd649ca1a15e79202413743e2cdd116dc76d72002ffb33d2 589 kind=1 arity=65
 leaf meta 0 "eve.jlog/magic"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The magic word of the log at PATH as it stands (0 for a log not yet\x0a   created, or a file shorter than its header), without waiting."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01path"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.region/open-mmap-region"
 leaf fn 1 "eve.jlog/H_MAGIC"
 leaf fn 2 "lookup-value"
@@ -27,4 +28,4 @@ leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 4 "vs.core/rt-ptc-call2"
 inline eve.mem/-load-i32
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

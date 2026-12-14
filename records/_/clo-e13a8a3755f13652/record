@@ -1,0 +1,11 @@
+vs-record 1
+name clo-e13a8a3755f13652
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-e13a8a3755f13652 clo-e13a8a3755f13652.wasm sha256:960edaaa21bd64f62c63866372feee4cfdf527fbf8292b78e4837828dfdc50d7 624 kind=1 cid=clo-e13a8a3755f13652 capc=2 argc=1 arity=67
+leaf clo-e13a8a3755f13652 0 "-pop"
+leaf clo-e13a8a3755f13652 1 "vs.core/rt-get-door"
+leaf clo-e13a8a3755f13652 2 "vs.core/prog--get--2"
+leaf clo-e13a8a3755f13652 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

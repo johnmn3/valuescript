@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.pool/__form2
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:cfab344b7c219c75a08b9da1ce6e0f6300b6cb346df387b95fa01bc4ba2d2c99 102
+module meta meta.wasm sha256:14ae23c9a42cda49c7c42e8da031678e8850d49d3e2bf0b45c4abe62fa953be2 484 kind=0
+leaf meta 0 "eve.thread.pool/shutdown!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

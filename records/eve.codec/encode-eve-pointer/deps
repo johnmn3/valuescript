@@ -5,12 +5,14 @@ eve.deftype-proto.data/-direct-serialize
 eve.deftype-proto.data/-sab-tag
 eve.deftype-proto.serialize/sab-tag->fast-tag*
 ex-info
-get
 list
 not
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-not-core

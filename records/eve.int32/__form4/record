@@ -1,0 +1,10 @@
+vs-record 1
+name eve.int32/__form4
+source vendor/eve/adapters/int32/vs/src/eve/int32.vs
+span sha256:5f887de47f170ed03548b9104379b0ff82e52d56f9cd17451609833781ab7938 145
+module meta meta.wasm sha256:a891a9e562b58bc788c8218e0152504ec2f03e1f352bdb35433219301ecb0d00 473 kind=0
+leaf meta 0 "eve.int32/ushr"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

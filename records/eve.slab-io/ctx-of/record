@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/ctx-of
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:2c16e2f083140daed5cb21fc27033743d533b2f52d58f012b1a342dd51a2a369 61
-module meta meta.wasm sha256:acac873d78b7f83a54b52b73776c3c6cd5765eb10a2d885de0cb6242a5d09099 770 kind=0
-module fn fn.wasm sha256:68254dfc81117020193abb211d18ac6cfd9a1818a37c719d678bab1a876d707c 1008 kind=1 arity=65
+module meta meta.wasm sha256:d58e88d1746028fb2b1b07401e3a42ef8e2f8681be6d325062bec37d237ffddd 788 kind=0
+module fn fn.wasm sha256:aff73aca937631f15f6acf0b95eff3a014f4f56a542733625ff748aadeb269c0 1393 kind=1 arity=65
 leaf meta 0 "eve.slab-io/ctx-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,17 +14,19 @@ leaf meta 6 "\x01ctx-of"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.slab-io/domains"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-add"
-leaf fn 5 "mmap/i32"
-leaf fn 6 "nth"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "mmap/i32"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

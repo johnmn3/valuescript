@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread/__form5
+source vendor/eve/src/eve/thread.cljc
+span sha256:96698275b51175273cd364025247289a79ca1355e69a5ba0f97648f519fd08e7 712
+module meta meta.wasm sha256:aca077e24b95e1e2c5f86ba426025f349b98502a457391c0e7dce6d49e3393ea 481 kind=0
+leaf meta 0 "eve.thread/free-locals"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

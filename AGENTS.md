@@ -33,7 +33,7 @@ runs.
 
 A records change ships as a **delta** over the pinned records release (base **0.9.5**; deltas 0.9.5.1, 0.9.5.2, …). The flow is: merge → `bin/vs hydrate` → edit
 and harvest → `bin/vs release cut <library>` → `bin/vs release push` → TIER1 → commit `release/RELEASE.edn` with the
-records → push. Upgrades are explicit (`bin/vs upgrade`). A cut refused for caps, or because the tree is behind
+records → push. A fresh clone with nothing installed starts with `bin/vs hydrate` (fetch + verify the pinned release; no engine replacement); `bin/vs upgrade` (the engine pack, then hydrate) is for a tree that already has an older release installed. Both are explicit. A cut refused for caps, or because the tree is behind
 another delta, is fixed at its cause (merge and rebuild, or a reviewed caps edit), never worked around. Refreezes are
 coordinated, one at a time. See `docs/release/RELEASE-MODEL.md` (AGENTS quickstart) and `docs/procedure.md` §1a.
 

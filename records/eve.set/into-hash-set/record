@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/into-hash-set
 source vendor/eve/src/eve/set.cljc
 span sha256:b9d6ca4f2c72c9f9b1a42c98759c67e14e1f7aae62123f3f0d850d1b1769cefb 181
-module meta meta.wasm sha256:6c5baafc79ee80d0cf2204f3d1814ce3f4bc143e23535e57cb2020eb98db6c52 892 kind=0
+module meta meta.wasm sha256:d791ab75545c7cd6ca7336ec7b3b81a5be8681be413872d350f1025ae026c8b7 900 kind=0
 module fn fn.wasm sha256:755b417aa4b3708faa9ee5dec80448218e810ddda35cd29e5e3408b2ffd6e8c5 810 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:267b14658ddb99eff9474233cf9a3eb6fc41f2d62b47eeb98f3ca25abb4a7c6d 710 kind=1 arity=66
 leaf meta 0 "eve.set/into-hash-set"
@@ -17,12 +17,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Build an EveHashSet from a Clojure set."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01coll"
-leaf meta 12 "\x01sio"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01sio"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -42,4 +43,4 @@ leaf fn.1 6 "eve.set/empty-hash-set"
 leaf fn.1 7 "reduce"
 inline eve.set/default-sio
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

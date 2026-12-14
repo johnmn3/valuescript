@@ -2,8 +2,7 @@ vs-record 1
 name vs.base.region/scratch!
 source src/vs/base/region.vs
 span sha256:a786d7d46765e1ae8a70994fbcc2fd3d4298818e9917652650346be63a30c545 58
-order 1000000
-module fn fn.wasm sha256:00cdc10002fc925ad118a6c7f706dc2da565840165d40b9b127dcea075be4a8a 1349 kind=1 arity=65
+module fn fn.wasm sha256:9fecdcd27f77eaefa9d5d1e3c5dd7249d469ce8f7e4adedb001e689280bc093f 1343 kind=1 arity=65
 leaf fn 0 "vs.base.region/WASM_PAGE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "quot"
@@ -17,4 +16,4 @@ leaf fn 9 "identity"
 leaf fn 10 "\x02:addr"
 leaf fn 11 "\x02:len"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

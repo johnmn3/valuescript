@@ -1,0 +1,9 @@
+vs-record 1
+name clo-134c110ab4f3d9db
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
+module clo-134c110ab4f3d9db clo-134c110ab4f3d9db.wasm sha256:54b7f664e5fd61267abcde2c20f0f696fe2c040a5b5338ad991a198c71b97575 565 kind=1 cid=clo-134c110ab4f3d9db capc=1 argc=1 arity=66
+leaf clo-134c110ab4f3d9db 0 "clo-f17019762d53eebe"
+leaf clo-134c110ab4f3d9db 1 "some"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

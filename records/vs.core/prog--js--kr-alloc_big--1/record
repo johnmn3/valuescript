@@ -5,4 +5,4 @@ span sha256:ee4bb5b13082a47408c4ec387ed645fbf7df37da409fd3c7b6984ed5b9b41f0f 59
 module fn fn.wasm sha256:4e495361bf37ed27a11e5dafd5318d0e1c27537a7cd6dbb0c15ee38be5cf8335 351 kind=1
 leaf fn 0 "vs.core/rt-alloc-big"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

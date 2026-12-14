@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form21
+source vendor/eve/src/eve/set.cljc
+span sha256:f2f0cdb0b5eab1ce47c495510be0f353b8cdbeac29a9b901ef33be7c219da563 242
+module meta meta.wasm sha256:a1131b2836ce4655007ee1898a91d5cd028e8228f0273c572b231646603da0da 481 kind=0
+leaf meta 0 "eve.set/value-matches?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.u64/add
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:46f5bf46e74010b9f7c79865291adb72eafe492d282a71c9526347459d4ad483 123
-module meta meta.wasm sha256:624c7a43541a6c3c394f5393345ec7b97c7a1ca1c722dd54e0b06fa8dc78190a 841 kind=0
+module meta meta.wasm sha256:56acf1718c466d6a96b781f0d9d4acefda69ec0bb64a4b7689799bd49c75aa34 843 kind=0
 module fn fn.wasm sha256:9b11536b806ffcbd0a737c1de7851b5c60bcac70f6164828e5a2575f690f7add 828 kind=1 arity=66
 leaf meta 0 "eve.net.u64/add"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,12 +17,13 @@ leaf meta 9 "a + b mod 2^64"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ah"
 leaf meta 12 "\x01al"
-leaf meta 13 "\x01bh"
-leaf meta 14 "\x01bl"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01bh"
+leaf meta 15 "\x01bl"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "eve.net.u64/TWO32"
@@ -32,4 +33,4 @@ leaf fn 5 "vs.core/num-mod"
 leaf fn 6 "identity"
 inline eve.net.u64/u32
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

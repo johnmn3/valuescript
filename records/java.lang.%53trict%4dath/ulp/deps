@@ -1,0 +1,4 @@
+java.lang.StrictMath/-dbl
+java.lang.StrictMath/-num!
+java.lang.StrictMath/-ulp
+vs.macros/defn-core

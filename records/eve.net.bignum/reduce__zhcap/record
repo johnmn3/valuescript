@@ -4,7 +4,7 @@ source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:276d9631413d590d9a9bb0a8856053b24378af1da0749c47bdaff5288463b48e 581
 module value value.wasm sha256:18df7b7565ec4fbaee3bc7f75061f77fd32fcc2349e61ca1f121fba111fe6465 518 kind=2
 module meta meta.wasm sha256:987051fba0911bedd50b043f5d70e808ec18f72da528d3944e831a44df59675a 493 kind=0
-module meta.1 meta.1.wasm sha256:52a8e2a6142a62904ea0d2ab16c11ad8bf69f750c1060127800875973cca006d 842 kind=0
+module meta.1 meta.1.wasm sha256:953cc30c27681c0c910627afd1f13466a673fb08a4a4a8894b82d994db604535 856 kind=0
 leaf value 0 "eve.net.bignum/reduce__zhcap"
 leaf value 1 "reduce"
 leaf value 2 "vs.core/rt-var-of"
@@ -25,14 +25,15 @@ leaf meta.1 8 "\x02:doc"
 leaf meta.1 9 "the Montgomery context of an odd modulus (bytes big-endian or limbs)"
 leaf meta.1 10 "\x02:arglists"
 leaf meta.1 11 "\x01n"
-leaf meta.1 12 "list"
-leaf meta.1 13 "zipmap"
-leaf meta.1 14 "merge"
-leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.1 12 "vs.core/rt-vec-lit"
+leaf meta.1 13 "list"
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "vs.core/prog-h-def-meta!"
 inline eve.net.bignum/cmp
 inline eve.net.bignum/inv16
 inline eve.net.bignum/odd?*
 inline eve.net.bignum/shl1
 inline eve.net.bignum/sub
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

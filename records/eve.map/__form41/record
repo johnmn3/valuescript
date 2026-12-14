@@ -1,0 +1,10 @@
+vs-record 1
+name eve.map/__form41
+source vendor/eve/src/eve/map.cljc
+span sha256:f95bc66d99774bc62c650306cb232f097ecf75cc5b44a16aad659f997857d6f3 414
+module meta meta.wasm sha256:aeb97fc563ad6cb2e324817d6970ce55e08cf32af9ae39a005f332a9e9b8eb1e 489 kind=0
+leaf meta 0 "eve.map/copy-node-patch-child!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

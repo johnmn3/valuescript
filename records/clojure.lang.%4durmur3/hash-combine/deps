@@ -1,0 +1,6 @@
++
+bit-shift-left
+bit-shift-right
+bit-xor
+clojure.lang.Murmur3/int32
+vs.macros/defn-core

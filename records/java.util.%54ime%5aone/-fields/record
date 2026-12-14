@@ -2,7 +2,6 @@ vs-record 1
 name java.util.TimeZone/-fields
 source src/java/util/TimeZone.vs
 span sha256:82c504819a53f022cf3db918248614ef1ddf4ccef8b22c1137d95aec4f9a8544 650
-order 1000000
 module fn fn.wasm sha256:7d22dc95e8bff014609b1ee2e03875e4fae5ebee2768e809f5b247eb8e81168f 5019 kind=1 arity=66
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"
@@ -22,4 +21,4 @@ leaf fn 14 "\x02:doy"
 leaf fn 15 "\x02:days"
 leaf fn 16 "vs.core/rt-kvmap-own"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

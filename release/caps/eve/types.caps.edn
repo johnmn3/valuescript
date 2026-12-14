@@ -1,0 +1,19 @@
+;; release/caps/eve/types.caps.edn — library eve/types's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "eve/types"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: eve/types regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :namespaces #{"eve.types"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "eve.types/eve-type -> eve.deftype-proto.sio/eve-type -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (27 hops)"
+           "wasi:clocks/wall-clock" "eve.types/eve-type -> eve.deftype-proto.sio/eve-type -> … -> vs.core/task-loop! -> System/currentTimeMillis (14 hops)"
+           "wasi:filesystem/preopens" "eve.types/eve-type -> eve.deftype-proto.sio/eve-type -> … -> vs.core/fr-materialise-text -> wasi/path-read (14 hops)"
+           "wasi:filesystem/types" "eve.types/eve-type -> eve.deftype-proto.sio/eve-type -> … -> vs.core/fr-materialise-text -> wasi/path-read (14 hops)"
+           "wasi:io/streams" "eve.types/eve-type -> eve.deftype-proto.sio/eve-type -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (27 hops)"}
+ :dynamic true
+ :dynamic-why "eve.types/existing-def is (resolve sym) on a macro's symbol (adapters/types/vs/src/eve/types.vs:222)"
+ :dynamic-records {"eve.types/existing-def" "(resolve sym), sym the macro's"
+                   "eve.types/plain-type" "print-method-form's (resolve 'print-dup), inlined (constant)"}}

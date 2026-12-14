@@ -1,0 +1,11 @@
+>=
+java.lang.StrictMath/-dbl
+java.lang.StrictMath/-dmax
+java.lang.StrictMath/-nomatch!
+not
+number?
+vs.core/num-float?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

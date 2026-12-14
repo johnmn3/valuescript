@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Number/__form13
+source src/java/lang/Number.vs
+span sha256:a915be6956a5df54dfc464a6a5d9a7125ee6986316f06b56563bf6a858471580 120
+module meta meta.wasm sha256:50a1e66d00a6b03a05c1da8d31fcb9f5025e20975ceb1a89c2bcb1b8b8ec21b9 485 kind=0
+leaf meta 0 "java.lang.Number/neg-limbs"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

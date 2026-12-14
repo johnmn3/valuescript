@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/unchunked-map
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:9659afa4266ebe3bc377fdc39675a6f2e884723624894bb299b835574e0fa0ef 297
-module meta meta.wasm sha256:a354f42ffdf17ce51c3c8242242337e337972933a19aad86da9959ca5c2247a4 1030 kind=0
+module meta meta.wasm sha256:85b3b4466ddea2576cc1664e40b9bfa32daa064d7bd3f71f0cd2b8af8ca1f04f 1040 kind=0
 module fn fn.wasm sha256:b5260fb3805b98dc3fd6be845cdc4ab148d851ac2003f72628aae103dd900249 598 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/unchunked-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,12 +17,13 @@ leaf meta 9 "(map f s), realized one element at a time whatever s's chunking (th
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01f"
 leaf meta 12 "\x01s"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-37c5de0044b46e01"
 leaf fn 1 "lazy-seq*"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

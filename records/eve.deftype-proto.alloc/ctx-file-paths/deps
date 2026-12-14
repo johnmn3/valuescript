@@ -12,12 +12,14 @@ into
 mapcat
 not
 some?
-str
 vs.core/num-lt
+vs.core/prog--str--2
 vs.core/prog-h-def-meta!
 vs.core/rt-field
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

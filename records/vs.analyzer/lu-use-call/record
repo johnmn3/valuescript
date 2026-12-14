@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/lu-use-call
 source src/vs/analyzer.vs
-span sha256:bcbbb0544a2dc51a652e6dc6f27a7ad8179a0506d5e57fcd4755c4dd434b8454 1028
-module fn fn.wasm sha256:11960dbbffabcddcf28cc3514ec05ba2f1b89af925fa67c8c03c36cbb325bc77 3612 kind=1
+span sha256:c82c3d706ee4372749c1ccce4d7183264c4625265abba3ac5cb7108ba77c4c02 987
+module fn fn.wasm sha256:9959f9d95fdd180455ff9b6fc03b8eeedd01b66d54e8dea43050b31eed9998f8 3331 kind=1
 leaf fn 0 "vs.analyzer/lu-encl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -19,11 +19,9 @@ leaf fn 12 "#"
 leaf fn 13 "str"
 leaf fn 14 "!"
 leaf fn 15 "js-length"
-leaf fn 16 "identity"
-leaf fn 17 "vs.analyzer/eo-borrowed-at?"
 inline vs.analyzer/lu-max
 inline vs.analyzer/lu-noret?
 inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.jlog/__form85
+source vendor/eve/src/eve/jlog.cljc
+span sha256:46ee224b94ef3d36cdb2399ba4bbe15622eeb7c8a2aa50bafc33ede1bd9af434 606
+module meta meta.wasm sha256:25850df198589a73811f7a8e7ec561cf2c08c92b0e0536054831972d44492eab 478 kind=0
+leaf meta 0 "eve.jlog/split-body"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

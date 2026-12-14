@@ -2,9 +2,9 @@ vs-record 1
 name eve.thread.pool/schedule-with-fixed-delay!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:24312136c0ac5a4ac06ff2ba4f706ab7d6fa58f03405be05e7b6f459522295a2 296
-module meta meta.wasm sha256:e03cf6f348e78a95dd43d3e4bdcf5f2271dc25f4465a4df0154da133260e084e 1011 kind=0
+module meta meta.wasm sha256:55a8c42d0aefeb8163f20e21be9e25c5a94765cc7dceaab9f2191315bca9a93c 995 kind=0
 module fn fn.wasm sha256:9105987ab1957548c37b0354131c81a9c78cf29a79416372715b8438f4ffd595 615 kind=1 arity=68
-module fn.1 fn.1.wasm sha256:fb6c18d84c0a3c1d9b18f068f2b2dc47ba7fed59e015b48b902b7c49e9c3b25d 920 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:e42cc8898bd83d55ac16862248397e733d215000ad0c9d45135e11da195e2f76 924 kind=1 arity=69
 leaf meta 0 "eve.thread.pool/schedule-with-fixed-delay!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,19 +20,21 @@ leaf meta 11 "\x01p"
 leaf meta 12 "\x01f"
 leaf meta 13 "\x01initial-ms"
 leaf meta 14 "\x01delay-ms"
-leaf meta 15 "\x01args"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x01args"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/schedule-with-fixed-delay!"
 leaf fn.1 0 "System/currentTimeMillis"
 leaf fn.1 1 "vs.core/num-add"
 leaf fn.1 2 "eve.thread.pool/IScheduled--vs-t--schedule"
 leaf fn.1 3 "vs.core/rt-ptc-fn"
 leaf fn.1 4 "\x02:delay"
-leaf fn.1 5 "apply"
+leaf fn.1 5 "vs.core/rt-vec-lit"
+leaf fn.1 6 "apply"
 inline eve.thread.cell/now
 inline eve.thread.pool/-schedule
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

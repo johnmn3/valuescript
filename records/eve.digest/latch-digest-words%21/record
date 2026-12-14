@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/latch-digest-words!
 source vendor/eve/src/eve/digest.cljc
 span sha256:0681cd1fa3cfb24d4a0fcc92d41e1a5675a48fa90cae7bf15ff5b1e45cee2b84 855
-module meta meta.wasm sha256:b19d2bf63b73a6e5956b792efeea8f0912c5561d294e32b4cc61f93d628c31d1 1285 kind=0
-module fn fn.wasm sha256:b14a3eba48634110d556f2b2e54aa3ac9dfce3784c372e4ebf298576aec44a96 11632 kind=1 arity=67
+module meta meta.wasm sha256:d38b9a4fbf02fe6b1b611d143ba134aa942b25b736c2e1159825d09cfb3dd28d 1290 kind=0
+module fn fn.wasm sha256:c3f0ae12a43859595afa5945e6a1312088baa720ef7757bd9c445031da54ed80 11632 kind=1 arity=67
 leaf meta 0 "eve.digest/latch-digest-words!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01hdr"
 leaf meta 13 "\x01words"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.digest/ensure-block!"
 leaf fn 1 "identity"
 leaf fn 2 "eve.digest/FLAG_DIGEST"
@@ -39,7 +40,7 @@ leaf fn 13 "clo-7a21cfb87180c1ac"
 leaf fn 14 "range"
 leaf fn 15 "mapv"
 leaf fn 16 "vs.core/num-equals"
-leaf fn 17 "clo-ddcd055dd387383d"
+leaf fn 17 "clo-8821e042ce73582f"
 leaf fn 18 "vs.core/num-uint"
 leaf fn 19 "mmap/cas-i32!"
 leaf fn 20 "eve.deftype-proto.alloc/-sio-cas-i32!"
@@ -47,4 +48,4 @@ leaf fn 21 "=="
 inline eve.digest/latch!
 inline eve.digest/latched?
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

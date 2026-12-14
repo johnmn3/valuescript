@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Class/__form7
+source src/java/lang/Class.vs
+span sha256:b357feb51393388a9afc5f48a65bb2ec1609800f0de4c346693ff621503291a9 290
+module meta meta.wasm sha256:f4d3aeb37a5d14b9dae9c5391072ab2b56288fcd3c79fea70295c83e15802584 485 kind=0
+leaf meta 0 "java.lang.Class/superclass"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

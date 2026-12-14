@@ -1,0 +1,15 @@
+*
++
+-
+/
+<=
+=
+>
+>=
+java.util.Random/-exponent
+java.util.Random/-pow2
+java.util.Random/-sq-residual
+mod
+quot
+vs.macros/cond-core
+vs.macros/defn-core

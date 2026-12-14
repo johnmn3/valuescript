@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/next
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:aa5dcafae06e1ad4f7fca7a3ad3043edcdce5b0e1550901b8777c55b520d3c6e 49
-module meta meta.wasm sha256:acf70c1eeaa97e1f3b8bc21b5f7f550595c658dee038491e9f8dbdeb307e2985 701 kind=0
+module meta meta.wasm sha256:347a0a9c3f707b972646c9750213e545804f245d3a73311494caa8e755880b50 718 kind=0
 module value value.wasm sha256:49911161e0fc5f51dcd365ccc95418b0390ee55986ffc41fa95296174e5fe5c2 505 kind=2
 module meta.1 meta.1.wasm sha256:25b32bc81a3ab4e0ab54aac30b6a54b05aeafe43af540c783f24decc4ba13bff 675 kind=0
 module fn fn.wasm sha256:62af376fed1e40cd67cf212098a446e52d1e170215b4862833408f31f8e99f53 797 kind=1 arity=65
@@ -16,9 +16,10 @@ leaf meta 6 "\x01next"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01coll"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/next"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "vs.core/rt-var-root"
@@ -42,4 +43,4 @@ leaf fn 3 "eve.core/host-seq"
 leaf fn 4 "next"
 inline eve.core/seq
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

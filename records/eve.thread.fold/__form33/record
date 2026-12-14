@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.fold/__form33
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:d913a7aa12775c2b8ddc2aefec4043a8c97a10c57edc8477cb392ab40767cfae 116
+module meta meta.wasm sha256:f76d8d97cc5312ec3a98db617a6b233bf9ed901337fdb31164b03621e1e8c48c 485 kind=0
+leaf meta 0 "eve.thread.fold/into-chunk"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

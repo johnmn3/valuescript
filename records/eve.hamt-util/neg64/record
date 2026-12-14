@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/neg64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:ff96c5a4115a8ffd68c38827a38657e44727f32226c2753ee61a0317a15a651a 179
-module meta meta.wasm sha256:9ee050d43c8d24542fc97133f027e6c8fa74e24e9cce6c29e0777cdb25b9a11a 888 kind=0
+module meta meta.wasm sha256:361ecb1876cc6047c9f023bc21b725fd6cdaaf4c9ebf4d9161774e321c9b458c 898 kind=0
 module fn fn.wasm sha256:171ca31f105f28716fc7140ef2b6fdf45d01b9a838362e8aeb0b318a33327f25 756 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/neg64"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "Two's complement negation of a u64 [hi lo] pair."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01hi"
 leaf meta 12 "\x01lo"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-zero?"
 leaf fn 2 "eve.hamt-util/u32-range"
@@ -29,4 +30,4 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-mod"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -7,12 +7,12 @@ module value value.wasm sha256:118d69ec27742a8a062c12167d4d7a486aeaf4068cbc88a26
 module meta meta.wasm sha256:7b3ddd51be2bfcff48fa0830accb31b5591fdb56d80759ed72de061489904f1f 506 kind=0
 module meta.1 meta.1.wasm sha256:0d6378e88c43a6ecff50ba989d0b9027c9f292444e92a9d00c12c2ab77d0a67d 603 kind=0
 module meta.2 meta.2.wasm sha256:fae85c13ae7d4a530bb7fee4e199071deebaae837e5f95e142fa1ffcadc5ddd2 556 kind=0
-module meta.3 meta.3.wasm sha256:0f30ef52bc884fa153f88bd60bd62a286719fb7152c2cdaf310d9fa2677ea6f5 743 kind=0
+module meta.3 meta.3.wasm sha256:d9aaf9f39a52adcdf80e23348dbe8c35c35320f890a9ca0712253ca4e38db860 757 kind=0
 module value.1 value.1.wasm sha256:1d68059d33b2f9e12ab9c1dfe2d3462d407aa82f6845fb13a7eee99c25287aa5 500 kind=2 fname=eve.flat.sister%2f%49%46reeze%54haw--vs-t--thaw
 module meta.4 meta.4.wasm sha256:818e9cde7a29275c0ae7432aacecea6c283bdb0506d8b456f4d67b152a67dde1 504 kind=0
 module meta.5 meta.5.wasm sha256:2002e90e25488264602d6355b0a65ef932f9d514d4e73ce0e1f0219d3a425134 601 kind=0
 module meta.6 meta.6.wasm sha256:4e815c407d68cb2c39827e8e417b17a9826854b5272071dbe2607597309b7730 552 kind=0
-module meta.7 meta.7.wasm sha256:e9e9f00e27f2d17c7208cf70c54e07d200afaff5c67c52e721c222aefc6a38b8 720 kind=0
+module meta.7 meta.7.wasm sha256:102c31a1feffa88dbe2bf902599b38351564a1d67eb85140d1c7e621dcce8c36 737 kind=0
 leaf value 0 "eve.flat.sister/IFreezeThaw--vs-t--freeze"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -39,9 +39,10 @@ leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
-leaf meta.3 11 "list"
-leaf meta.3 12 "merge"
-leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf meta.3 11 "vs.core/rt-vec-lit"
+leaf meta.3 12 "list"
+leaf meta.3 13 "merge"
+leaf meta.3 14 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.flat.sister/IFreezeThaw--vs-t--thaw"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -67,8 +68,9 @@ leaf meta.7 6 "\x01-thaw"
 leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
-leaf meta.7 10 "list"
-leaf meta.7 11 "merge"
-leaf meta.7 12 "vs.core/prog-h-def-meta!"
+leaf meta.7 10 "vs.core/rt-vec-lit"
+leaf meta.7 11 "list"
+leaf meta.7 12 "merge"
+leaf meta.7 13 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

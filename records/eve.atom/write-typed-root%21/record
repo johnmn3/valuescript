@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/write-typed-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:3cb357db6ef841a9d3277f7c979239890b4dafabdd258ecbae1c9fa19a79a97d 400
-module meta meta.wasm sha256:6099be4b30e3d146ed4cc5a2c2ac8d5457b08c957b0372f9d361e1a47bed234d 994 kind=0
-module fn fn.wasm sha256:cb4643ecbf63902607403d7effc77624fa3ff9c4ef068cb1d2f3f7baddb3b14e 10450 kind=1 arity=66
+module meta meta.wasm sha256:7764b7e793401355481cc4377d9118242a78adb6420fce6d76b365f381d392fb 1004 kind=0
+module fn fn.wasm sha256:be78ab9a0f8e5bf2436ed79a2db0387950e3b2ac726401862f3ff5f317f4de21 10551 kind=1 arity=66
 leaf meta 0 "eve.atom/write-typed-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "A host typed array (or an IBackingArray value, its backing array) a
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01v"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/write-host-array!"
 leaf fn 1 "eve.atom/scalar-leaf?"
 leaf fn 2 "eve.deftype-proto.data/IBackingArray"
@@ -45,28 +46,29 @@ leaf fn 19 "vs.core/num-int"
 leaf fn 20 "vs.core/num-equals"
 leaf fn 21 "java.lang.IllegalArgumentException"
 leaf fn 22 "No matching clause: "
-leaf fn 23 "str"
-leaf fn 24 "vs.core/prog-h-throwable"
-leaf fn 25 "vs.core/num-bnot"
-leaf fn 26 "vs.core/rt-lng-bits"
-leaf fn 27 "vs.core/num-quot"
-leaf fn 28 "eve.array/alloc-eve-region"
-leaf fn 29 "vs.core/num-pos?"
-leaf fn 30 "eve.array/HEADER_SIZE"
-leaf fn 31 "number?"
-leaf fn 32 "vs.core/num-mul"
-leaf fn 33 "vs.core/num-add"
-leaf fn 34 "mmap/i32"
-leaf fn 35 "vs.core/rt-scope-open-mark"
-leaf fn 36 "vs.core/num-lt"
-leaf fn 37 "vs.core/num-double"
-leaf fn 38 "aget"
-leaf fn 39 "mmap/u8!"
-leaf fn 40 "vs.core/num-inc"
-leaf fn 41 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 23 "vs.core/rt-str2-door"
+leaf fn 24 "vs.core/prog--str--2"
+leaf fn 25 "vs.core/prog-h-throwable"
+leaf fn 26 "vs.core/num-bnot"
+leaf fn 27 "vs.core/rt-lng-bits"
+leaf fn 28 "vs.core/num-quot"
+leaf fn 29 "eve.array/alloc-eve-region"
+leaf fn 30 "vs.core/num-pos?"
+leaf fn 31 "eve.array/HEADER_SIZE"
+leaf fn 32 "number?"
+leaf fn 33 "vs.core/num-mul"
+leaf fn 34 "vs.core/num-add"
+leaf fn 35 "mmap/i32"
+leaf fn 36 "vs.core/rt-scope-open-mark"
+leaf fn 37 "vs.core/num-lt"
+leaf fn 38 "vs.core/num-double"
+leaf fn 39 "aget"
+leaf fn 40 "mmap/u8!"
+leaf fn 41 "vs.core/num-inc"
+leaf fn 42 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.array/write-host-array!
 inline eve.deftype-proto.data/-backing-array
 inline eve.deftype-proto.data/-backing-subtype
 inline eve.encoding/host-array?
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/with-domain-write
 source vendor/eve/src/eve/atom.cljc
 span sha256:05b9fe34678f21cc0a21750f21ded17738ecc1d25edadc8307e6e1d8389eba6b 790
-module meta meta.wasm sha256:fa9228858d3ca4d2d7534c37fafbb087da0e724057c40c947acd331b47638a77 1134 kind=0
-module fn fn.wasm sha256:f9dd9877b7d9e8e8e5c7cf2efa03cf7948be72e9df2982bc50885995e911a675 1326 kind=1 arity=67
+module meta meta.wasm sha256:595ac413db43b5fefb4fd110c749df05ede37706cf907a5adf1e0edc75645da8 1140 kind=0
+module fn fn.wasm sha256:034184a64757a26c133f84074a072aa30477fa5adb7d70ff44b299029078a5af 1468 kind=1 arity=67
 leaf meta 0 "eve.atom/with-domain-write"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,26 +18,28 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ds"
 leaf meta 12 "\x01hold?"
 leaf meta 13 "\x01f"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
-leaf fn 1 "get"
-leaf fn 2 "\x02:lock-only?"
-leaf fn 3 "\x02:slot-idx"
-leaf fn 4 "\x02:holder"
-leaf fn 5 "identity"
-leaf fn 6 "vs.base.thread/worker-id*"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "clo-679447e8cf2d025c"
-leaf fn 9 "deref"
-leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "eve.atom/with-exclusive-hold*"
-leaf fn 12 "eve.atom/with-held-write*"
-leaf fn 13 "clo-98efb1e2cebc5499"
-leaf fn 14 "eve.atom/with-root-write*"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:lock-only?"
+leaf fn 4 "\x02:slot-idx"
+leaf fn 5 "\x02:holder"
+leaf fn 6 "identity"
+leaf fn 7 "vs.base.thread/worker-id*"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "clo-1be033ead6f22752"
+leaf fn 10 "deref"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "eve.atom/with-exclusive-hold*"
+leaf fn 13 "eve.atom/with-held-write*"
+leaf fn 14 "clo-98efb1e2cebc5499"
+leaf fn 15 "eve.atom/with-root-write*"
 inline eve.process/thread-id
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

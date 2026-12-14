@@ -2,22 +2,25 @@ vs-record 1
 name java.lang.StrictMath/-krem-ih
 source src/java/lang/StrictMath.vs
 span sha256:36ead15463a2e2f813a41723023e7453cfad9c10d46fc270cbfadd98f7ac7044 1364
-order 1000000
-module fn fn.wasm sha256:9ecc69423588cd730a0e1458b46398e3f2ff5afe123068e04206545d26840269 6397 kind=1 arity=69
+module fn fn.wasm sha256:d475de23a33750d1f6ec8461f1a003ad43918f40f4aec08b465dba27073df072 6773 kind=1 arity=69
 leaf fn 0 "nth"
 leaf fn 1 "assoc"
 leaf fn 2 "values-equal"
-leaf fn 3 "vector?"
-leaf fn 4 "transient"
-leaf fn 5 "persistent!"
-leaf fn 6 "values-not-equal"
-leaf fn 7 "assoc!"
-leaf fn 8 "identity"
-leaf fn 9 "NaN?"
-leaf fn 10 "rem"
-leaf fn 11 "less-than"
-leaf fn 12 "java.lang.StrictMath/-pow2"
-leaf fn 13 "java.lang.StrictMath/-nz"
-leaf fn 14 "lookup-value"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vector?"
+leaf fn 5 "map?"
+leaf fn 6 "record?"
+leaf fn 7 "meta"
+leaf fn 8 "transient"
+leaf fn 9 "persistent!"
+leaf fn 10 "values-not-equal"
+leaf fn 11 "assoc!"
+leaf fn 12 "identity"
+leaf fn 13 "NaN?"
+leaf fn 14 "rem"
+leaf fn 15 "less-than"
+leaf fn 16 "java.lang.StrictMath/-pow2"
+leaf fn 17 "java.lang.StrictMath/-nz"
+leaf fn 18 "lookup-value"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

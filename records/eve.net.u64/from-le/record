@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/from-le
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:92caa402d175b83e7982ae8ce1254a93c72403c3ed5267e46ebf2df4b4b2332b 129
-module meta meta.wasm sha256:015c112548358157d45fcaad0372e9ff39fe19203e3e387eb0a86d2ff7f53a89 847 kind=0
-module fn fn.wasm sha256:d86586a0230991de0f060c57d4269721e62ffd625d0bf0d7c2c13cd2beef1295 2974 kind=1 arity=66
+module meta meta.wasm sha256:9ffb1cf5435d68a96d9b69eb18ef13abd05f1856c486d4d5d081924cb3db76eb 856 kind=0
+module fn fn.wasm sha256:6682150017bc4d414c87c13aa6417bb918212db8a69a1a29623c122f8d6dd7d6 3152 kind=1 arity=66
 leaf meta 0 "eve.net.u64/from-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "[hi lo] of the 8 little-endian bytes of binary `bs` at offset i"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "\x01i"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "eve.deftype-proto.serialize/bin-impl"
@@ -33,10 +34,12 @@ leaf fn 8 "zipmap"
 leaf fn 9 "ex-info"
 leaf fn 10 "throw-error"
 leaf fn 11 "\x02:ubyte"
-leaf fn 12 "get"
-leaf fn 13 "vs.core/num-inc"
-leaf fn 14 "vs.core/num-mul"
-leaf fn 15 "identity"
+leaf fn 12 "vs.core/rt-get-door"
+leaf fn 13 "vs.core/prog--get--2"
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "identity"
+leaf fn 17 "vs.core/rt-vec-lit"
 inline eve.net.u64/u32-le
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

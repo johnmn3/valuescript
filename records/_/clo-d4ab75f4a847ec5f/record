@@ -1,0 +1,19 @@
+vs-record 1
+name clo-d4ab75f4a847ec5f
+source vendor/eve/src/eve/atom.cljc
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
+module clo-d4ab75f4a847ec5f clo-d4ab75f4a847ec5f.wasm sha256:d2e6d055a5416ffd0b1d64aa3dbaddc1a8646b42ddf555c3bc711d9f1c81afcb 1004 kind=1 cid=clo-d4ab75f4a847ec5f capc=1 argc=1 arity=66
+leaf clo-d4ab75f4a847ec5f 0 "map?"
+leaf clo-d4ab75f4a847ec5f 1 "Eve tagged type expects a field map"
+leaf clo-d4ab75f4a847ec5f 2 "\x02:tag"
+leaf clo-d4ab75f4a847ec5f 3 "\x01eve.atom\x00MmapAtom"
+leaf clo-d4ab75f4a847ec5f 4 "\x02:value"
+leaf clo-d4ab75f4a847ec5f 5 "vs.core/rt-kvmap-own"
+leaf clo-d4ab75f4a847ec5f 6 "ex-info"
+leaf clo-d4ab75f4a847ec5f 7 "throw-error"
+leaf clo-d4ab75f4a847ec5f 8 "\x02:domain-state"
+leaf clo-d4ab75f4a847ec5f 9 "vs.core/rt-get-door"
+leaf clo-d4ab75f4a847ec5f 10 "vs.core/prog--get--2"
+leaf clo-d4ab75f4a847ec5f 11 "\x02:atom-slot-idx"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

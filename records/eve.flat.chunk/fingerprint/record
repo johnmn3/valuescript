@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/fingerprint
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
-order 1000000
-module fn fn.wasm sha256:4ca296ae586a11bafa031b27d96b8601c595a731f153dc7c6ab0165551a653a9 2216 kind=1 arity=66
+order 1
+module fn fn.wasm sha256:7d39aa3dc17a53959102a1a0686e7e4d655aedc40f515ff664ac5a2ab74f6a93 2368 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "clo-c4d55100bcad9472"
 leaf fn 2 "mapv"
@@ -13,8 +13,9 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "eve.flat.chunk/utf8-bytes"
 leaf fn 7 "=="
 leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "nth"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "vs.core/num-ulong"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "vs.core/num-ulong"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

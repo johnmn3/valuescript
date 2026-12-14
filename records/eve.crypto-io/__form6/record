@@ -1,0 +1,10 @@
+vs-record 1
+name eve.crypto-io/__form6
+source vendor/eve/src/eve/crypto_io.cljc
+span sha256:61e0ee9f451e88f7f31ade7ee2f124bf8b7248172d007993e5bbe6cc6feb8917 442
+module meta meta.wasm sha256:e911ba0e1489124625d7040d90bc3607146e8a9b9a4e79c40e3db5832f6ffbdb 478 kind=0
+leaf meta 0 "eve.crypto-io/whole"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

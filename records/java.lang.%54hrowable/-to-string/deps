@@ -1,0 +1,5 @@
+nil?
+str
+vs.interop/class-name-of
+vs.interop/invoke
+vs.macros/defn-core

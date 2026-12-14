@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-deref-slot
 source src/vs/core.vs
 span sha256:5445325ddaad993ac5e6fe561ccc48a779b2d9cc7f91aecf0568178db2b7779c 1905
-module fn fn.wasm sha256:382736696f78e4536565e089c8ba1fd59ce0b86635873dd379e457402cad54be 2068 kind=1
+module fn fn.wasm sha256:755f57df60c322330088ae2fdca580e52e6eefa323ea037557c8834ac76ac36e 2086 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture-status"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-vfuture-read"
@@ -12,18 +12,19 @@ leaf fn 5 "vs.core/prog-h-vfuture-slot-claim"
 leaf fn 6 "\x02:cell"
 leaf fn 7 "vs.core/rt-nil"
 leaf fn 8 "vs.core/-c2-get3"
-leaf fn 9 "vs.core/rt-atom-write!"
-leaf fn 10 "java.util.concurrent.ExecutionException"
-leaf fn 11 "vs.core/prog-h-exc-tostring"
-leaf fn 12 "vs.core/prog-h-throwable"
-leaf fn 13 "\x02:cause"
-leaf fn 14 "vs.core/rt-passoc"
-leaf fn 15 "throw-error"
-leaf fn 16 "java.util.concurrent.CancellationException"
-leaf fn 17 "future was cancelled"
-leaf fn 18 "vs.core/prog-h-vfuture-slot-await"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/rt-atom-write!"
+leaf fn 11 "java.util.concurrent.ExecutionException"
+leaf fn 12 "vs.core/prog-h-exc-tostring"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "\x02:cause"
+leaf fn 15 "vs.core/rt-passoc"
+leaf fn 16 "throw-error"
+leaf fn 17 "java.util.concurrent.CancellationException"
+leaf fn 18 "future was cancelled"
+leaf fn 19 "vs.core/prog-h-vfuture-slot-await"
 inline vs.core/prog-h-future-execution-exception
 inline vs.core/prog-h-slot-settled?
 inline vs.core/prog-h-vfuture-cell
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

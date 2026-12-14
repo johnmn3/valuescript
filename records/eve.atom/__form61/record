@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form61
+source vendor/eve/src/eve/atom.cljc
+span sha256:69798664dc5fe6928dae3d85e1d6fb894c8dc8de260329c040baa73c6ea73ae9 1150
+module meta meta.wasm sha256:2507b191bfa496e6faf9a8c4c752ca1a92ad42b6aa019c6f47a8d2b0a2e948fb 484 kind=0
+leaf meta 0 "eve.atom/jlog-checkpoint!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

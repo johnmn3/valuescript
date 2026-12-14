@@ -2,24 +2,27 @@ vs-record 1
 name vs.core/prog-h-jindex-of
 source src/vs/core.vs
 span sha256:cdd10fa7725f089831f7af6f636d5e40993d4bd82792bf589cfa1de68ae46c84 647
-module fn fn.wasm sha256:9716629de1d70913fafd1e88520ad27e0295e37cf6608e864961b81ec775cf93 1926 kind=1
+module fn fn.wasm sha256:847a54eda046fb932370cb4b3e3227a168f67ba00fc45549a51c664378baf6da 2251 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
 leaf fn 5 "vs.core/rt-str?"
-leaf fn 6 "vs.core/prog-h-jindex-needle"
-leaf fn 7 "vs.core/rt-text-count"
-leaf fn 8 ""
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.core/rt-text-subs2"
-leaf fn 11 "vs.core/rt-str-find"
-leaf fn 12 "vs.core/rt-char?"
-leaf fn 13 "str"
-leaf fn 14 "vs.core/prog-h-cast-error"
-leaf fn 15 "vs.core/rt-str-cidx"
+leaf fn 6 "vs.core/rt-char?"
+leaf fn 7 "str"
+leaf fn 8 "vs.core/rt-num?"
+leaf fn 9 "vs.core/rt-char-of-code"
+leaf fn 10 "vs.core/rt-str1"
+leaf fn 11 "vs.core/prog-h-cast-error"
+leaf fn 12 "vs.core/rt-text-count"
+leaf fn 13 ""
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.core/rt-text-subs2"
+leaf fn 16 "vs.core/rt-str-find"
+leaf fn 17 "vs.core/rt-str-cidx"
 inline vs.core/prog--clojure-string--index-of
 inline vs.core/prog-h-cs-cidx
+inline vs.core/prog-h-jindex-needle
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 diverged=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

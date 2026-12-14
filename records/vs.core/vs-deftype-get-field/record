@@ -5,4 +5,4 @@ span sha256:5b6601bc22211c93fdf0d66ab54be52b9a273afe3cfa205fb7e17b52997d21c6 338
 module fn fn.wasm sha256:403b0acbd816df5bc3378d995001f8b9827de8713ac62aadb13a4866bab8c02d 363 kind=1
 leaf fn 0 "vs.core/host-deftype-get-field"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

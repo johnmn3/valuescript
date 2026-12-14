@@ -1,0 +1,31 @@
+vs-record 1
+name clo-e2268a7f94e9f0ab
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:e348a26ec91b7205e80695ae0eff56e74aa4a69dfbc798ff4af90246394ae72a 1260
+module clo-e2268a7f94e9f0ab clo-e2268a7f94e9f0ab.wasm sha256:15d4b16f4e3ac712d35f976e77c3d4961516792434fa174e444c6e562ec12201 3121 kind=1 cid=clo-e2268a7f94e9f0ab capc=1 argc=0 arity=65
+leaf clo-e2268a7f94e9f0ab 0 "nth"
+leaf clo-e2268a7f94e9f0ab 1 "eve.thread.cell/*loop*"
+leaf clo-e2268a7f94e9f0ab 2 "lookup-value"
+leaf clo-e2268a7f94e9f0ab 3 "eve.thread.cell/IPoolEngine--vs-t--cell"
+leaf clo-e2268a7f94e9f0ab 4 "vs.core/rt-ptc-call1"
+leaf clo-e2268a7f94e9f0ab 5 "\x02:st"
+leaf clo-e2268a7f94e9f0ab 6 "vs.core/rt-get-door"
+leaf clo-e2268a7f94e9f0ab 7 "vs.core/rt-same?"
+leaf clo-e2268a7f94e9f0ab 8 "vs.core/prog--get--2"
+leaf clo-e2268a7f94e9f0ab 9 "deref"
+leaf clo-e2268a7f94e9f0ab 10 "\x02:stop"
+leaf clo-e2268a7f94e9f0ab 11 "\x02:stopped"
+leaf clo-e2268a7f94e9f0ab 12 "eve.thread.cell/ICell--vs-t--claim-next!"
+leaf clo-e2268a7f94e9f0ab 13 "\x02:done"
+leaf clo-e2268a7f94e9f0ab 14 "eve.thread.cell/ICell--vs-t--idle!"
+leaf clo-e2268a7f94e9f0ab 15 "vs.core/rt-ptc-call2"
+leaf clo-e2268a7f94e9f0ab 16 "eve.thread.cell/ICell--vs-t--claimable?"
+leaf clo-e2268a7f94e9f0ab 17 "eve.thread.cell/ICell--vs-t--unidle!"
+leaf clo-e2268a7f94e9f0ab 18 "eve.thread-host/receive!"
+leaf clo-e2268a7f94e9f0ab 19 "\x02:eve.thread/timeout"
+leaf clo-e2268a7f94e9f0ab 20 "identical?"
+leaf clo-e2268a7f94e9f0ab 21 "\x02:retired"
+leaf clo-e2268a7f94e9f0ab 22 "\x02:eve.thread/stop"
+leaf clo-e2268a7f94e9f0ab 23 "eve.thread.cell/handle!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

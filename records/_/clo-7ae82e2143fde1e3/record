@@ -1,0 +1,28 @@
+vs-record 1
+name clo-7ae82e2143fde1e3
+source vendor/eve/src/eve/atom.cljc
+span sha256:cd1d1f41f7a2b5433ab9e21635f406ba9cde368a25c5f590cec121e3cbb4c740 1181
+module clo-7ae82e2143fde1e3 clo-7ae82e2143fde1e3.wasm sha256:16bf1f96a1fb7a6171f73e5dedcbc3d1e9a21059ffba6a9caa6ad1a2b35315ea 3422 kind=1 cid=clo-7ae82e2143fde1e3 capc=2 argc=1 arity=67
+leaf clo-7ae82e2143fde1e3 0 "\x02:mask"
+leaf clo-7ae82e2143fde1e3 1 "vs.core/rt-get-door"
+leaf clo-7ae82e2143fde1e3 2 "vs.core/prog--get--2"
+leaf clo-7ae82e2143fde1e3 3 "vs.core/num-bnot"
+leaf clo-7ae82e2143fde1e3 4 "seq?"
+leaf clo-7ae82e2143fde1e3 5 "seq-to-map-for-destructuring"
+leaf clo-7ae82e2143fde1e3 6 "\x02:n"
+leaf clo-7ae82e2143fde1e3 7 "\x02:s"
+leaf clo-7ae82e2143fde1e3 8 "eve.jlog/STATE_BASE"
+leaf clo-7ae82e2143fde1e3 9 "lookup-value"
+leaf clo-7ae82e2143fde1e3 10 "vs.core/num-mul"
+leaf clo-7ae82e2143fde1e3 11 "vs.core/rt-lng-bits"
+leaf clo-7ae82e2143fde1e3 12 "vs.core/num-add"
+leaf clo-7ae82e2143fde1e3 13 "vs.core/num-inc"
+leaf clo-7ae82e2143fde1e3 14 "\x02:r"
+leaf clo-7ae82e2143fde1e3 15 "eve.jlog/OWNER_SEALING"
+leaf clo-7ae82e2143fde1e3 16 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf clo-7ae82e2143fde1e3 17 "vs.core/rt-ptc-fn"
+leaf clo-7ae82e2143fde1e3 18 "vs.core/rt-vec-lit"
+leaf clo-7ae82e2143fde1e3 19 "apply"
+leaf clo-7ae82e2143fde1e3 20 "=="
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

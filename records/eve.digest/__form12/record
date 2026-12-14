@@ -1,0 +1,10 @@
+vs-record 1
+name eve.digest/__form12
+source vendor/eve/src/eve/digest.cljc
+span sha256:0bfb80ba58aa82285af174767afddd6ed2661d7c91a3f84a1a73fac4f209e1ab 394
+module meta meta.wasm sha256:8017b712e794c00a6dcb299d2df94a61a2232ed22d23c62772f3110155fa9714 482 kind=0
+leaf meta 0 "eve.digest/valid-block?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

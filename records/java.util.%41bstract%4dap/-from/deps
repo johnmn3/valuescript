@@ -1,0 +1,13 @@
+atom
+first
+java.util.AbstractMap/-as-entries
+java.util.AbstractMap/-empty-state
+java.util.AbstractMap/-put
+nil?
+reduce
+second
+vs.core/rt-kvmap-own
+vs.interop/new-object
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/when-core

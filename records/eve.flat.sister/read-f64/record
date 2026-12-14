@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/read-f64
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:d438379a3ec7a8d16c50c76eb330297624e3b2ac05f12a7a371ae27527861d38 87
-module meta meta.wasm sha256:9600df71b8e93e97bd4a308e561edbff574bdb0bc547f7024dfe7c1483054c20 819 kind=0
-module fn fn.wasm sha256:b12987cdbf38f64e4e34c4d6b3b54073b614ee0bbbf51227ba10d18ba42c35de 8836 kind=1 arity=67
+module meta meta.wasm sha256:583eceaf6a893890ccd7aa6254bdb53e0c0bef95b2b0e4a4b07cf0f4a728406e 828 kind=0
+module fn fn.wasm sha256:40a90be71848c680b340f7b1620136e65cf5c551d5000510124120a6f55ab39e 8938 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-f64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01sio"
 leaf meta 10 "\x01off"
 leaf meta 11 "\x01o"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -42,12 +43,13 @@ leaf fn 17 "lookup-value"
 leaf fn 18 "deref"
 leaf fn 19 "eve.encoding/CELL_BYTES"
 leaf fn 20 "mmap/reserve!"
-leaf fn 21 "reset!"
-leaf fn 22 "mmap/i64!"
-leaf fn 23 "mmap/f64"
-leaf fn 24 "mmap/i32"
+leaf fn 21 "vs.core/rt-reset-door"
+leaf fn 22 "vs.core/prog--reset!--2"
+leaf fn 23 "mmap/i64!"
+leaf fn 24 "mmap/f64"
+leaf fn 25 "mmap/i32"
 inline eve.flat-io/chunk
 inline eve.flat-io/f64
 inline eve.slab-io/read-bytes
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

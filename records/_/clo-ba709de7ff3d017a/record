@@ -2,7 +2,7 @@ vs-record 1
 name clo-ba709de7ff3d017a
 source src/java/util/Random.vs
 span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
-module clo-ba709de7ff3d017a clo-ba709de7ff3d017a.wasm sha256:c71e99ad5dc76d69dc923e7e6852a554f59d62384fcd840a02cf33e0cee8a38c 668 kind=1 cid=clo-ba709de7ff3d017a capc=0 argc=2 arity=66
+module clo-ba709de7ff3d017a clo-ba709de7ff3d017a.wasm sha256:4d0f41950f19ca9cecbd6098c73ea4bb4356f658742a791857e26cc661f389d8 654 kind=1 cid=clo-ba709de7ff3d017a capc=0 argc=2 arity=66
 leaf clo-ba709de7ff3d017a 0 "\x02:vs-type"
 leaf clo-ba709de7ff3d017a 1 "java.lang.UnsupportedOperationException"
 leaf clo-ba709de7ff3d017a 2 "\x02:message"
@@ -11,4 +11,4 @@ leaf clo-ba709de7ff3d017a 4 "\x02:cause"
 leaf clo-ba709de7ff3d017a 5 "vs.core/rt-kvmap-own"
 leaf clo-ba709de7ff3d017a 6 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

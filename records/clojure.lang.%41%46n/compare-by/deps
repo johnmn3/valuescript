@@ -1,0 +1,7 @@
+bit-or
+false?
+nil?
+true?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

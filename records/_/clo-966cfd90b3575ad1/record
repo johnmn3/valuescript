@@ -1,0 +1,15 @@
+vs-record 1
+name clo-966cfd90b3575ad1
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-966cfd90b3575ad1 clo-966cfd90b3575ad1.wasm sha256:0dcc1dface54f554b0f29cdd002fa153d6ab7e815fea3e48c518fdf6053bc468 777 kind=1 cid=clo-966cfd90b3575ad1 capc=0 argc=2 arity=66
+leaf clo-966cfd90b3575ad1 0 "vs.core/rt-win-open"
+leaf clo-966cfd90b3575ad1 1 "vs.core/rt-win-q1"
+leaf clo-966cfd90b3575ad1 2 "vs.core/rt-win-q2"
+leaf clo-966cfd90b3575ad1 3 "\x02:idle"
+leaf clo-966cfd90b3575ad1 4 "vs.core/rt-get-door"
+leaf clo-966cfd90b3575ad1 5 "vs.core/prog--get--2"
+leaf clo-966cfd90b3575ad1 6 "clo-e433ff1feff5140c"
+leaf clo-966cfd90b3575ad1 7 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

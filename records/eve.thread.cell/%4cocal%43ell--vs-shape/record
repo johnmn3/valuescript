@@ -3,22 +3,23 @@ name eve.thread.cell/LocalCell--vs-shape
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:746bd9df3dda9639cfd5a3251d0bdb52a6c483e3ec3868c79a5b625a62176713 34
 order 1
-module value value.wasm sha256:9fc33b053dcac949119eb7875a5f1ec53836b81bf5e77e146ec44b6bed7bcb41 646 kind=2
+module value value.wasm sha256:4ab343a853f09c4263299c958a1c8f4dd81ad13e4a2220ea5a39f1b5f00b3e88 666 kind=2
 module meta meta.wasm sha256:f1989b9542d5e76feab3aec911db2cee5861bfc3208d28b9561fe922bd6740ac 500 kind=0
-module meta.1 meta.1.wasm sha256:0f1be860f840a7b2feb1a2d71afa8effbb0a68a8dd1c47a65cf85e41eeb9f075 764 kind=0
-module meta.2 meta.2.wasm sha256:fe9c0fd7157aa1d3d4090e74c178a21645db249d9ace6f355e183bcc33b070f2 752 kind=0
-module meta.3 meta.3.wasm sha256:dc78bdf3c1c67544c1c176063dd1a7593ddb7fd1478360bb31402dc315d1dd92 818 kind=0
-module meta.4 meta.4.wasm sha256:669ae844dbb21c277afd2e8a14bb2e77cb636186fb9ea0b97d193937f81dcabb 593 kind=0
+module meta.1 meta.1.wasm sha256:adc43bf94d3412a435e8bed9557167e35caa5baa5e2753f95e8fb4f29ecab95a 778 kind=0
+module meta.2 meta.2.wasm sha256:44cf9eb0695b254fa39a4ad44e46164d3076cb23df16eca6153bfed0ba33041a 766 kind=0
+module meta.3 meta.3.wasm sha256:791e3863508e3173f3c23e9edf3759795b35219249214848161bc2994d4b2c74 824 kind=0
+module meta.4 meta.4.wasm sha256:4b1331d347fb7da5d3eef8e34b2da4c8c925b949ed5e6a158589cf6094c7b470 615 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:b69ed4a592ed9c0afdd5c12b15c0c144f23730732bf5397fed9d4c080036367d 738 kind=0
+module meta.6 meta.6.wasm sha256:a329050ef67808fecfbedcbbbe504b0d341fdc8eaac68a7b277fe315dbf0bf86 755 kind=0
 leaf value 0 "eve.thread.cell/LocalCell--vs-shape"
 leaf value 1 "eve.thread.cell/LocalCell"
 leaf value 2 "queue"
 leaf value 3 "idle"
-leaf value 4 "eve.thread.cell/LocalCell--vs-mat"
-leaf value 5 "make-fn-value"
-leaf value 6 "vs.core/prog-h-rec-shape!"
-leaf value 7 "vs.core/rt-def-set!"
+leaf value 4 "vs.core/rt-vec-lit"
+leaf value 5 "eve.thread.cell/LocalCell--vs-mat"
+leaf value 6 "make-fn-value"
+leaf value 7 "vs.core/prog-h-rec-shape!"
+leaf value 8 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.cell/LocalCell--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -33,9 +34,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01queue"
 leaf meta.1 10 "\x01idle"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.thread.cell/->LocalCell"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -47,9 +49,10 @@ leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01queue"
 leaf meta.2 10 "\x01idle"
-leaf meta.2 11 "list"
-leaf meta.2 12 "merge"
-leaf meta.2 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 11 "vs.core/rt-vec-lit"
+leaf meta.2 12 "list"
+leaf meta.2 13 "merge"
+leaf meta.2 14 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.thread.cell/LocalCell--vs-new-ext"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf meta.3 2 "\x02:ns"
@@ -63,9 +66,10 @@ leaf meta.3 9 "\x01queue"
 leaf meta.3 10 "\x01idle"
 leaf meta.3 11 "\x01m__vsrec"
 leaf meta.3 12 "\x01e__vsrec"
-leaf meta.3 13 "list"
-leaf meta.3 14 "merge"
-leaf meta.3 15 "vs.core/prog-h-def-meta!"
+leaf meta.3 13 "vs.core/rt-vec-lit"
+leaf meta.3 14 "list"
+leaf meta.3 15 "merge"
+leaf meta.3 16 "vs.core/prog-h-def-meta!"
 leaf meta.4 0 " vs-record "
 leaf meta.4 1 "eve.thread.cell/LocalCell"
 leaf meta.4 2 "lookup-value"
@@ -73,7 +77,8 @@ leaf meta.4 3 "vs.core/prog-h-type-key"
 leaf meta.4 4 "vs.core/rt-scat"
 leaf meta.4 5 "\x02:queue"
 leaf meta.4 6 "\x02:idle"
-leaf meta.4 7 "vs.core/rt-var-set!"
+leaf meta.4 7 "vs.core/rt-vec-lit"
+leaf meta.4 8 "vs.core/rt-var-set!"
 leaf meta.5 0 "vs.core/prog-h-pr-install!"
 leaf meta.6 0 "eve.thread.cell/map->LocalCell"
 leaf meta.6 1 "vs.core/rt-var-of-fn"
@@ -85,8 +90,9 @@ leaf meta.6 6 "\x01map->LocalCell"
 leaf meta.6 7 "vs.core/rt-kvmap-own"
 leaf meta.6 8 "\x02:arglists"
 leaf meta.6 9 "\x01m__0"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
+leaf meta.6 10 "vs.core/rt-vec-lit"
+leaf meta.6 11 "list"
+leaf meta.6 12 "merge"
+leaf meta.6 13 "vs.core/prog-h-def-meta!"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,4 @@
+nil?
+vs.interop/class-name-of
+vs.interop/find-method
+vs.macros/defn-core

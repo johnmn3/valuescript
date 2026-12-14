@@ -2,7 +2,7 @@ vs-record 1
 name eve.coll/seq-reduce
 source vendor/eve/src/eve/coll.cljc
 span sha256:211e0da1c52f6e94a34e45efc4eaca32a78bdd2851b692e689cca0d4e8ed10e8 408
-module meta meta.wasm sha256:23e9aea8b60448dff8f506d9326001dc0e80eb202f3b54957a2422f4a67ac3d5 920 kind=0
+module meta meta.wasm sha256:9e22a3757a0c997092d5529e9d627ac8f8d48822e99396b8fe28b238f89d7e5d 920 kind=0
 module fn fn.wasm sha256:8dcf2494f35e21a905c3930b440583400535deecc66dd20fc225aeb0ea0881a1 1504 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:f5af52ea84645741a5b72c7975af87cbd7588f3ba773a132265c5cccd93c7dec 1749 kind=1 arity=67
 leaf meta 0 "eve.coll/seq-reduce"
@@ -18,11 +18,12 @@ leaf meta 9 "Reduces a seq element by element (a seq type's IReduce, without goi
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01f"
 leaf meta 12 "\x01coll"
-leaf meta 13 "\x01val"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01val"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ISeqable--vs-t--seq"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "seq?"
@@ -42,4 +43,4 @@ inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
