@@ -11770,6 +11770,25 @@
     (if (< i (form-count form))
       (recur (+ i 1) (str acc " " (str (form-nth form i))))
       acc)))
+;; One arity: expand-defn writes a body of other than one form as one (do …) — `(defn f [a] x y)` → `(def f (fn f [a]
+;; (do x y)))`, `(defn f [a])` → `(fn f [a] (do))`; a multi-arity defn's bodies are left as written (MEASURED 2026-12-14
+;; on pair 539ea10656b49b46 and the shipped pair, vs.macros/expand-by-name over defn and defn-). The plain tail missed
+;; it, so every one-arity defn of two or more body forms, or none, was noted :twice-defined in every compile and its
+;; form dropped: modi's push* had no entry, and THE OWNED CELL, ESC and F5 refused it. This is that tail, or nil when
+;; the defn has more than one arity or its body is one form (the plain tail is then the expansion's). The do is built
+;; as a list and printed whole, as the expansion's is: agg-tail-str prints a root-level bare symbol with its reader
+;; tag and a list's kids without it (MEASURED on the same pair: " (do" + the body's tail + ")" missed
+;; `(defn f [a] (inc a) a)` at its last `a`).
+(defn agg-defn-do-tail [oldf from]
+  (let [n (form-count oldf)]
+    (if (if (< from n) (form-vector? (form-nth oldf from)) false)
+      (if (= (- n from) 2)
+        nil
+        (str " " (str (form-nth oldf from)) " "
+             (str (make-list (loop [i (+ from 1)
+                                    a (reader-accum-push (reader-accum-new) (vs.reader-host/sym "do" nil))]
+                               (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth oldf i))) a))))))
+      nil)))
 (defn agg-defn-expansion? [oldf form]
   (if (if (form-list? oldf) (form-list? form) false)
     (let [oh (form-nth oldf 0)
@@ -11785,7 +11804,11 @@
                   fnm (form-nth fx 1)]
               (if (if (reader-symbol? fh) (= (reader-symbol-name fh) "fn") false)
                 (if (if (reader-symbol? fnm) (= (reader-symbol-name fnm) (reader-symbol-name (form-nth oldf 1))) false)
-                  (= (agg-tail-str fx 2) (agg-tail-str oldf (agg-defn-tail-from oldf)))
+                  (let [ft (agg-tail-str fx 2)
+                        from (agg-defn-tail-from oldf)]
+                    (if (= ft (agg-tail-str oldf from))
+                      true
+                      (let [dt (agg-defn-do-tail oldf from)] (if (nil? dt) false (= ft dt)))))
                   false)
                 false))
             false))
