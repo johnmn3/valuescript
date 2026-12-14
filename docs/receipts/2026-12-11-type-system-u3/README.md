@@ -2169,3 +2169,70 @@ a-redefined-helper-runs-as-written passes, so step 9's guard holds. The modi sou
 "constructor seen in modi-shape" and no owned-cell line. The producer is `eo-oc-parts`, through `f6-row-defn-parts`,
 which takes only a one-form defn body. `push*`'s two forms made its parts nil, and the check refused every key before
 the vreset! clause was reached. It is fixed by `eo-defn-parts` (amendment 12:34 PM ET).
+
+## 43. Probe pair 4: the bound edge green, modi's real refusal, and two base defects
+
+Pair 4 is `c4419bcbe4001629` (23,729,672 B), built 12:49:16 to 1:13:48 PM ET from tree `7be88e29f`: `8fffc788f44` plus
+the base `4a1a7c12c1e`, whose merge left the tree unchanged. VS-BUILD stale set: 5 records in 2 files. RECORDS-CHECK:
+definitions 23224 · stale 0 · doubled 0. Its records are commit `e4a44d79e`.
+
+- **The bound edge.** Every repro validates: c, d, e, f, g, a (`wasm-validate --enable-all`, rc 0). For d, VS_RUNG=why
+  reads LB-ON slot=2, then SCOPE-OPEN println in the bound copy and num-lt in the boxed copy. The pin
+  `u2_bound_edge_fn_frame_test` is 9/0.
+- **Tests on pair 4.**
+
+  | file | result |
+  | --- | --- |
+  | effect_rows | 244/0 |
+  | ownership | 47/0 |
+  | in_place | 14/0 |
+  | cell_map | 50/6 |
+  | escape_analysis_test | 83/8 (it passes on the shipped pair) |
+  | u2_loop_bound_test (xfail) | 5/3 |
+  | u3_rows.vs | slab out of memory |
+
+  cell_map's six are the same numbers as pair 3 under `VS_T1=0`: modi-shape 93,515 against captured 87,608, q-vol
+  9,865, q-cellmap 9,651, and three `(> n n0)`.
+- **The base's coarse fallback.** A 3-line program reads `E 874 13614 33687841 0` at 16,618,095 B. On the shipped pair
+  it reads `E 8486 320707 0 0` at 2,198,489 B. Fields 3 and 4 must read 0: that is the coordinator's check. The walk's path in p.err runs
+  `O 4169 p0 → … apply-value-1 → … clo-invoke1 → invoke/d1 → prog:vs.core/rt-var-of-fn → … → clo0 → clo-new`.
+  That named rt-var-of-fn. U1's ty-redef-name held a bare `"vs.core/rt-var-of-fn"` (e93d6aa92), which the coordinator
+  confirmed at 1:36 PM ET and cut in the base (697bfb3208f).
+- **modi's refusal.** The probe program is `/var/tmp/u3/probe/pr.vs` on pair 4. It runs the modi source through
+  `eo-source-run!` and `agg-note-def!` per defn, then calls `eo-oc-check` on each piece and reads `eo-oc-bad`:
+
+  | piece | refused |
+  | --- | --- |
+  | `(ssize F)` | none |
+  | `(grew F)` | `*` |
+  | `(push* F c)` | `*` |
+  | `(spop F)` | none |
+  | `(emit F c)` | none |
+  | `(step F k)` | `*` |
+  | the loop | `*` |
+  | the final vector | none |
+
+  Every helper is borrowed at 0 and its parts read. The refusal is grew's `(> (ssize F) @(:depth F))`: `>` is a
+  builtin macro name, and a two-operand compare is no expansion (`builtin-macro-form?`). Fixed in `8e0123146`
+  (amendment 1:45 PM ET).
+- **A boxing defect.** It is outside U3's switches. q-plain is `(loop [i 0 v 0] (if (< i n) (recur (inc i) (+ v i)) v))`;
+  the table counts its allocations for n = 10,000:
+
+  | pair and switches | q-plain allocations |
+  | --- | --- |
+  | pair 4 | 9,647 |
+  | pair 4, `VS_OWN=0` | 9,647 |
+  | pair 4, `VS_TYPES=0` | 9,647 |
+  | pair 4, `VS_T1=0` | 9,647 |
+  | pair 4, all of VS_TYPES, VS_OWN, VS_ZH, VS_F5 and VS_T1 off | 9,642 |
+  | pair 3 (before the `w5-env-set` fix), 1:47 PM ET | 9,647, and the same E row `E 874 13614 33687841 0` |
+  | the shipped pair `4be8653ef7c` | 9 |
+
+  Pair 3 rules out the bound-edge fix as the cause: the boxing came in with the fallback, not with `0d0df8a48`.
+
+  Pair 4's q-plain is one function with no i64 op. Each iteration it calls num-lt/2, num-inc/1, num-add/2,
+  runtime.box-i32 and r.so / r.sc / r.cy, and VS_RUNG=why prints no line for it. The shipped pair has two q-plain
+  functions, each an i64 loop. This is re-derived on pair 5, which has no fallback.
+- **A phantom, banked.** The first base pair (1:37 to 1:41 PM ET) ran a symlinked launcher, which set VSROOT to the
+  ts/unit-3 checkout, so it was building that tree. It was stopped, and nothing was written. Its records count matched
+  ts/unit-3's (23224), which gave it away.
