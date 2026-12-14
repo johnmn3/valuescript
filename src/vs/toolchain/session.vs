@@ -626,9 +626,13 @@
 
 (defn bundle-key
   "the install bundle's key: sha256 over `session-start 1`, records.py's sha256 (hex) and, per fresh name,
-   `<name>\\0<record-sha>\\n`"
-  [records-tool-sha infos fresh]
-  (sha (b/join-bytes (concat [format-tag records-tool-sha] (mapcat (fn [n] [n (byte1 0) (:record-sha (get infos n)) "\n"]) fresh)))))
+   `<name>\\0<record-sha>\\n`; types?: also THE TYPE TABLE (U1 §2.6), `<name>\\0<text>\\n` per typed record by name"
+  ([records-tool-sha infos fresh] (bundle-key records-tool-sha infos fresh false))
+  ([records-tool-sha infos fresh types?]
+   (sha (b/join-bytes (concat [format-tag records-tool-sha] (mapcat (fn [n] [n (byte1 0) (:record-sha (get infos n)) "\n"]) fresh)
+                              (when types?
+                                (mapcat (fn [n] (let [t (:type (:record (get infos n)))] (when (some? t) [n (byte1 0) t "\n"])))
+                                        (sort-bytes (vec (keys infos))))))))))
 
 (defn builder-templates?
   "does the builder's boot read the bundle's tag 9? its .names sidecar (the builder's path with its extension
@@ -644,10 +648,25 @@
            (or (>= (find-str t (str k "\n") 0) 0)
                (and (>= (count t) (count k)) (= (subs t (- (count t) (count k))) k)))))))
 
+(defn builder-types?
+  "does the builder's boot read the bundle's tag 11 (THE TYPE TABLE, U1 §2.6)? its .names sidecar lists the function
+   vs.analyzer/ty-install! (the sidecar spells a corpus function `<ns>/<name>`, as `vs.analyzer/ses-load-now?`)"
+  [builder]
+  (let [slash (last-index-of builder 47)
+        dot (last-index-of builder 46)
+        stem (if (and (> dot slash) (> dot (inc slash))) (subs builder 0 dot) builder)
+        names (str stem ".names")]
+    (and (exists? names)
+         (let [t (slurp names) k "\tvs.analyzer/ty-install!"]
+           (or (>= (find-str t (str k "\n") 0) 0)
+               (and (>= (count t) (count k)) (= (subs t (- (count t) (count k))) k)))))))
+
 (defn bundle-path
-  "<cache>/bundle-<key>[-t].vsrb: the install bundle for exactly the fresh set (-t: it carries tag 9)"
-  [cache key templates?]
-  (join cache (str "bundle-" key (if templates? "-t" "") ".vsrb")))
+  "<cache>/bundle-<key>[-t][-y].vsrb: the install bundle for exactly the fresh set (-t: it carries tag 9; -y: tag 11,
+   the type table — a builder whose boot does not read tag 11 gets none, as ses_install refuses an unknown tag)"
+  ([cache key templates?] (bundle-path cache key templates? false))
+  ([cache key templates? types?]
+   (join cache (str "bundle-" key (if templates? "-t" "") (if types? "-y" "") ".vsrb"))))
 
 ;; ── the harvest's request stream ─────────────────────────────────────────────────────────────────────────────────
 

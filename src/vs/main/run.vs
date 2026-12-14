@@ -84,7 +84,7 @@
     (fs/rm-rf w)
     (fs/mkdirs w)
     (try
-      (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img)}))
+      (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img) :types (ses/builder-types? img)}))
       (fs/copy-file (str lay "/" logical) (str w "/" logical))
       (let [[stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
             r (inc-session! ctx img w ["macros" "library"] stream)
@@ -135,12 +135,12 @@
             need? (or (seq (:stale p0)) (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) forms))
             p (if (and need? (inc-harvest! ctx img key lay rec logical nsf p0)) (part) p0)
             defs (inc-defs p)
-            bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs)
+            bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs (ses/builder-types? img))
             bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
             _ (when (and (seq defs) (not (fs/file? bundle)))
                 (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
                 (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
-                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img)}))
+                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img)}))
                   (fs/rename tmp bundle)))
             stem (fs/stem logical)]
         (with-scratch ctx "vs-run"

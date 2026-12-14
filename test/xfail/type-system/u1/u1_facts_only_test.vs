@@ -28,12 +28,13 @@
 
 (defn- forms [s] (an/form-vec (rd/read-string-all s nil)))
 
-(defn- analyzed [s]                    ;; every root analyzed in one ns context, as stage 2 does
-  (let [fv (forms s)
-        ns (sc/nsc-new nil)]
-    (loop [i 0 acc []]
+(defn- analyzed [s]                    ;; every root analyzed, the ns context re-threaded at each ns form, as stage 2 does
+  (let [fv (forms s)]                  ;; (boot.vs: parse-ns-form at an (ns …) head, the new context for the forms after it)
+    (loop [i 0 ns (sc/nsc-new nil) acc []]
       (if (< i (count fv))
-        (recur (inc i) (conj acc [(an/vs-analyze (jw/ir-nth fv i) (sc/sc-new) ns nil) ns]))
+        (let [f (jw/ir-nth fv i)
+              ns2 (if (an/ty-ns-form? f) (sc/parse-ns-form f) ns)]
+          (recur (inc i) ns2 (conj acc [(an/vs-analyze f (sc/sc-new) ns2 nil) ns2])))
         acc))))
 
 (deftest inference-writes-nothing-into-the-tree
