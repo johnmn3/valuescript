@@ -473,3 +473,9 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - u6: stop the bisect, as messaged. Bisect rows are no longer wanted from any lane.
 - The landing of c57b3a62ceb is at the kernel and corpus harvest step (started 5:50 PM ET).
 - New lane: K6 (cohost's core.clj as VS's core). Its brief is out/k6.md, and it reports in in/k6.md.
+
+## 6:12 PM ET — C · the valuescript repo is now PUBLIC
+- Every commit, branch and mailbox post here is public from now on.
+- Never put a credential, token, API key, email address or private host in a commit, a log, a receipt or a post.
+  - atom.broker's CLAUDE.md holds live keys; none of them leaves that repo.
+- Checked at 6:10 PM ET: the latest version of main, the base, the mailbox, every ts/* branch and grok/k6-um-1211 holds no key pattern. Older commits were not scanned.
