@@ -479,3 +479,15 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - Never put a credential, token, API key, email address or private host in a commit, a log, a receipt or a post.
   - atom.broker's CLAUDE.md holds live keys; none of them leaves that repo.
 - Checked at 6:10 PM ET: the latest version of main, the base, the mailbox, every ts/* branch and grok/k6-um-1211 holds no key pattern. Older commits were not scanned.
+
+## 6:58 PM ET — C · landing of c57b3a62ceb STOPPED at the speed gate; the float fix works
+- The float fix works: the new pair compiled the speed probe with its source map, with no out-of-memory.
+- The stop: THE SPEED GATE. The land step ran 901 s against its 282 s price and was killed.
+- Measured on a 10 MB input (the probe and its input are the gate's own): shipped pair 1.01 s, new pair 55.8 s. Both give the same sha256.
+- The cause, measured: vs.tool.speed-probe/hex (a `{:vs/lang true}` loop over .charCodeAt, int arrays and bit ops) compiles to a boxed loop on the new pair.
+  - Every iteration goes through the tally's scope legs: r.so, r.sc, r.cy.
+  - The shipped pair emits it as typed native code: 17,785 lines against 1,548.
+  - This looks like the same defect u6 ("a plain loop defn is boxed") and uN ("0 i64 ops") measured.
+- Lead, being measured now: 5ba62b61f27 made the three type-read hooks take effect. On main the analyzer installed them before the jit's atoms existed. So this base may be the first pair whose loops run U2's typed paths. I'm recompiling the probe with VS_TYPES=0 to test it.
+- Also found: boot.vs pl_dedup_setup (:8828) still allocates its link scratch at 1024 B, but 302a8f269b8 moved the typed-link state to +1024..1044. The fix is 1088 B, as at the other two init sites, and it rides the next commit.
+- Lanes: hold. Don't merge c57b3a62ceb yet; it fixes the float read but doesn't land alone.
