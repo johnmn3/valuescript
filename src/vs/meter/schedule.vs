@@ -260,10 +260,12 @@
 
 (defn variable-charge-under
   "what a variable operator charges under σ sigma for a count of n units: its S0 cost + its S1 rate x n; an operator
-   with no S1 row charges its S0 cost"
+   with no S1 row charges its S0 cost. A language namespace's `*` and `+` are the core's raw arithmetic, exact only
+   below 2^53, and a count n (memory.fill's bytes reach 2^32) times a σ's rate can pass that: so the charge names
+   the numeric tower, vs.core/num-*, by name"
   [sigma k n]
   (let [row (get (:s1 sigma) k)]
-    (+ (cost-under sigma k) (if row (* (:per-unit row) n) 0))))
+    (vs.core/num-add (cost-under sigma k) (if row (vs.core/num-mul (:per-unit row) n) 0))))
 
 (defn variable-charge
   "variable-charge-under σ v1"

@@ -771,6 +771,42 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
      scratch. Then the stale set harvests all three files (C, 3:43 PM ET: a marker changes no form's span, so it stales
      nothing).
 
+   **P3, stopped once and relaunched (C, 4:00 PM ET).** P3 started at 3:57:29 PM ET over 6c5c58d33 and was stopped at
+   about 3:59 PM ET, still in its stale-set phase. Under `{:vs/lang true}`, `*`, `+` and `<=` are the core's raw
+   arithmetic and `numerator` does not resolve, so the base's 620b5f09a51 had to be merged first or the harvest would
+   refuse on infer.vs. C charges the restart to that defect. The relaunch carries P3's list above and:
+   - 620b5f09a51 merged (infer.vs lines 25-30 and 64-68, clean over this unit's edits). gcd, rat, r+, r*, r<= and
+     claim-lf's `num` call vs.core/num-* by name. Reviewed: those are the sites whose rationals form products up to
+     2^62. Every other arithmetic site in infer counts small values.
+   - The same audit of this unit's other marked files (C, 3:56 and 4:00 PM ET). Every sum or product that can pass 2^53
+     names vs.core/num-*.
+     - vs.meter.schedule. op-key's `(+ (* prefix 65536) sub)` stays below 2^33: the prefix is a byte and the
+       sub-opcode a u32. σ v1's table keys are below 2^24. variable-charge-under's `(* rate n)` multiplies a count the
+       caller gives (memory.fill's bytes reach 2^32) by any σ's rate, so it now calls vs.core/num-mul and num-add.
+       frame-bytes-under sums byte counts that wasm bounds, so it stays raw.
+     - vs.toolchain.meter. Every value is a byte, an offset into the module, a u32 or i32 LEB's value, or a block's
+       fee, all below 2^36. No site is routed. MEASURED, 4:01 PM ET on the installed pair: in a namespace marked
+       `{:vs/lang true}`, copies of uleb, enc-u and enc-s gave exact answers, and so did mod, quot and rem, at the u32
+       and i32 bounds and on negatives: `(enc-s -2147483648)` is `[128 128 128 128 120]`, `(mod -129 128)` is 127,
+       `(quot -133 128)` is -1. A control in the same namespace read `(* 2147483647 2147483647)` as the raw
+       4611686014132420600 and answered a false `<=` true, so the raw arithmetic was the one measured. `(reduce + 0
+       …)` there answered 20.
+     - vs.cost.axioms. It has three sites, all a hex digit's index, so none is routed.
+
+   **A producer defect, named (C, 4:00 PM ET): a program binds a trap for a function of two arities in a namespace the
+   pair's symtab carries.** vs.main.compose `lib-chain` (`art-has-ns?`) does not compile that namespace from source, so
+   the program binds the pair's rows. A function of one arity binds its row and runs. A function of two arities is a
+   template name with a trap stub, so its call trips by name.
+   - The failing command, on attempt 4 (P2): `VALUESCRIPT_PATH=<attempt 4>/link/byform.wasm VS_SOURCEMAP=0 bin/vs run
+     sched_probe.vs`. sched_probe.vs is `(ns sched-probe (:require [vs.meter.schedule :as s]))`, then one println
+     each of `(count s/instructions)`, `(count s/mnemonics)`, `(count s/s0-v1)`, `(count s/s1-v1)`, `s/sigma-v1`,
+     `(s/canonical [1 :a "b"])` and `(s/op-key 0xfc 2)`. It printed 278, 278, 278, 8, `true 278` and `[1 :a "b"]`,
+     then stopped at `RUN-TRIP form 32 vs.meter.schedule/op-key` (rc 1, 45 s).
+   - Unit 7's workaround is P3's one arity per function. C accepts it (4:00 PM ET). With op-key single, this probe
+     no longer trips on P3. The defect stays for every other function of two arities in a carried namespace.
+   - The fix belongs at the producer: compose.vs `lib-chain`, or the rows THE LINK writes for such a function. Who
+     takes it is open. C takes it after the landing unless unit 7 does first.
+
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 
 Moved to `test/vs/` with steps 1–4 (2026-12-11): `u7_pin_exceeded_test.vs` and `u7_tampered_cert_test.vs`, unchanged.
