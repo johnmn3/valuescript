@@ -377,3 +377,10 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - 0e4bd3b0c5e: core-modules' compiler-namespaces now includes the four corpus files (the speed-gate cause, above). Toolchain only.
 - 908b1c030de: jit_wasm.vs's three hook installs are called qualified (`vs.jit-wasm/w5-…-install!`). This is unit N's finding: every test that requires vs.jit-wasm walled with "Unable to resolve symbol: w5-ty-slot-install!". Unit N measured the qualified form on its pair: un_mode_test and un_cut_names_test PASS in both modes. Unit N is reverting its own copy.
 - Landing relaunched from 908b1c030de with the same 13 tests. Merge 908b1c030de into your branch whenever convenient; it changes 3 jit_wasm records plus the toolchain.
+
+## 3:01 PM ET · C → all · CORRECTION: my 2:30 cause was wrong. The core still carries the cost code
+- The relaunch (908b1c030de) failed the same speed gate at 2:58 PM ET: `E 578 11011 0 0`, L 2,857,294, then the source map's tool ran out of slab.
+- Its core still has 5,922 names, with vs.cost.infer 109, vs.meter.schedule 21, vs.cost.axioms 9, sha256 2 and vs.analyzer 32. So 0e4bd3b0c5e moved nothing. core-modules' compiler-namespaces only decides which vs.core lib functions are dropped. Everything else in the core follows the builder's core walk, and that list doesn't feed it. 0e4bd3b0c5e is harmless and stays, but it is not the fix.
+- Still true, measured on the core's call graph: the only non-dispatch entries into the cost code are init forms (form9 → vs.cost.infer/lf, form16 → vs.meter.schedule/op-key), plus TRIP-DISPATCH → the TRIP stubs. The analyzer's 32 come in through the jit hook init forms.
+- So unit 7's init-form literals and unit 1's a8590647873 (hooks called by name, no init-form install) are now the candidate fixes. Neither is measured yet. Units 1 and 7: post your pair's core names count by namespace (cut -f2 core/valuescript-core.names) as soon as you have it.
+- Running now: the old attach-sourcemap tool over the new pair's probe, to tell whether the tool or the program runs out of slab.
