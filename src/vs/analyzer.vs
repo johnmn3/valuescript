@@ -1866,6 +1866,8 @@
                                                  (make-list (accumulator-2 (reader-symbol "var") nsym)) vm))
                        v)
         (accumulator-3 (reader-symbol "do") avr v)))))
+(declare ty-unboxed-note!)   ;; THE ^:unboxed CLAIM (U2 step 6), defined with the type rows below
+(declare ty-fn-init-note!)   ;; THE TYPED ENTRY's fn-literal fact (U2 step 4), defined with the type rows below
 (defn vs-def [form scope ns opts]
   (if (def-reads-local? form scope)
     (let [nsym (form-nth form 1)
@@ -1910,6 +1912,7 @@
                   (vs.analyzer-scope/nsc-mark-private! ns name)
                   nil)
             _ld (mx-def-loads-now! qualified name-sym dmeta)   ;; a def that makes or unmakes a macro loads before the next form
+            _ub (ty-unboxed-note! qualified (reader-symbol-meta-form name-sym) dmeta)   ;; THE ^:unboxed CLAIM (U2 step 6)
             opts1 opts
             def-opts (__vs-defOpts opts1 qualified)
             ;; the def INIT re-enters via the vs-analyze SIBLING
@@ -1924,6 +1927,7 @@
             ;; flag from the real block.
             _lu (if (> len init-idx) (lu-note-def! qualified (form-nth form init-idx) ns scope) nil)   ;; L21 A3: the fresh bit
             _di (reset! def-init-fn (and (> len init-idx) (fn-form? (form-nth form init-idx))))   ;; a (fn …) init keeps its name
+            _fi (ty-fn-init-note! qualified (and (> len init-idx) (fn-form? (form-nth form init-idx))))   ;; THE TYPED ENTRY (U2 step 4)
             init (if (> len init-idx)
                    (vs-analyze (form-nth form init-idx) scope ns
                                (vs-child-opts def-opts init-idx))
@@ -3621,6 +3625,87 @@
 ;; In a user namespace only (java-lowering?). `(T. …)` and `(new T …)` of a type of this namespace, one argument a field.
 ;; MEASURED before (shipped pair fa6ad04c, one thread, by hand — bench/perfc/view-type): `(:a r)` of a record built in
 ;; the frame, summed, 1,075 ns and 0.87 allocations a read -> 1.4 and none; `(:b (R. i 2))` 12,615 ns and 21 -> 1.2 and none.
+;; ── THE STRUCT ROW'S INLINE IMPLS (type-system U2 §2.2 (d), over U1's struct row 0x108: ty-entry-get's "impls" field) ──
+;; Each deftype / defrecord notes its inline protocol methods here, keyed by "ns/Name", the newest definition last:
+;; the text of an EDN vector of [proto method arity] triples in source order — proto as written ("P" or "ns/P"),
+;; method the method's name, arity its param vector's count (this included) — "[]" when it has none
+(declare ty-esc)
+(def ty-struct-impls (atom nil))
+(defn ty-impl-triples [form]
+  (let [n (form-count form)]
+    (loop [i 3 proto nil s ""]
+      (if (< i n)
+        (let [x (form-nth form i)]
+          (cond
+            (reader-symbol? x)
+            (recur (+ i 1) (if (nil? (reader-symbol-ns x)) (reader-symbol-name x) (str (reader-symbol-ns x) "/" (reader-symbol-name x))) s)
+            (if (form-list? x)
+              (if (nil? proto) false (if (> (form-count x) 1) (if (reader-symbol? (form-nth x 0)) (form-vector? (form-nth x 1)) false) false))
+              false)
+            (recur (+ i 1) proto (str s (if (= s "") "" " ") "[" (ty-esc proto) " " (ty-esc (reader-symbol-name (form-nth x 0))) " "
+                                      (form-count (form-nth x 1)) "]"))
+            :else (recur (+ i 1) proto s)))
+        (str "[" s "]")))))
+(defn ty-struct-impls-note! [qn form]
+  (let [cur (deref ty-struct-impls)
+        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
+    (reset! ty-struct-impls (make-list (reader-accum-push a0 (make-list (accumulator-2 qn (ty-impl-triples form))))))
+    nil))
+(defn ty-struct-impls-get [qn]                 ;; the newest definition's triples text, or nil when no deftype / defrecord named qn
+  (let [cur (deref ty-struct-impls)]
+    (if (nil? cur)
+      nil
+      (loop [i (- (form-count cur) 1)]
+        (if (< i 0)
+          nil
+          (let [e (form-nth cur i)] (if (= (form-nth e 0) qn) (form-nth e 1) (recur (- i 1)))))))))
+;; THE ^:unboxed CLAIM (type-system U2 step 6, §2.2 (e)): the qualified names whose defn carries :unboxed in its var meta
+;; (on the name symbol or the defn's attr map), noted by vs-def-core and read by the emitter through its hook (vs.jit-wasm
+;; w5-unboxed-install!; this namespace requires vs.jit-wasm, so the read is installed, as THE SLOT FACTS' is). A def of the
+;; name without the meta clears it.
+(def ty-unboxed-names (atom #{}))
+(defn ty-meta-unboxed? [mf]
+  (cond
+    (nil? mf) false
+    (form-map? mf)
+      (loop [i 0]
+        (if (< (+ i 1) (form-count mf))
+          (let [k (form-nth mf i)]
+            (if (if (reader-keyword? k) (= (.-name k) "unboxed") false)
+              (let [v (form-nth mf (+ i 1))] (if (nil? v) (recur (+ i 2)) (if (= v false) (recur (+ i 2)) true)))
+              (recur (+ i 2))))
+          false))
+    (form-list? mf)
+      (loop [i 0]
+        (if (< i (form-count mf))
+          (if (ty-meta-unboxed? (form-nth mf i)) true (recur (+ i 1)))
+          false))
+    :else false))
+;; THE TYPED ENTRY (U2 step 4, §2.2 (c)): a definition gets typed entries only when it is defined once in its unit and its
+;; var is not ^:dynamic / ^:redef — counted and marked here, as vs-def-core notes each def
+(def ty-def-counts (atom {}))
+(def ty-rebind-names (atom #{}))
+;; and only when its init is a `(fn …)` form, the fact its frames are chosen by: a fn def's init analyzes to an 'NFN ' node,
+;; which def-module-for frames with its instances and boot.vs's arm (1b) frames as the uni frame over the fn (def_fn_name),
+;; while a def of any other init gets no instance. ty-typed-sigs reads this set, so a callee's instances and a caller's
+;; typed-calls come from one fact (C, ts/mailbox out/u2.md 2026-12-12 5:35 AM ET); a def whose init is not a fn literal and
+;; that has signatures anyway is a defect, trapped by name (vs.jit-wasm/w5-typed-def-set!)
+(def ty-fn-init-names (atom #{}))
+(defn ty-fn-init-note! [qn fn?]
+  (if fn? (swap! ty-fn-init-names conj qn) (swap! ty-fn-init-names disj qn))
+  nil)
+(declare f1-meta-rebind?)
+(defn ty-unboxed-note! [qn smf dmeta]
+  (swap! ty-def-counts assoc qn (+ (get (deref ty-def-counts) qn 0) 1))
+  (if (or (f1-meta-rebind? smf) (f1-meta-rebind? dmeta))
+    (swap! ty-rebind-names conj qn)
+    nil)
+  (if (or (ty-meta-unboxed? smf) (ty-meta-unboxed? dmeta))
+    (swap! ty-unboxed-names conj qn)
+    (swap! ty-unboxed-names disj qn))
+  nil)
+(defn ty-unboxed? [qn] (contains? (deref ty-unboxed-names) qn))
+(def ty-unboxed-hook (vs.jit-wasm/w5-unboxed-install! ty-unboxed?))
 (declare lu-macro?)
 (def view-types (atom nil))
 (defn view-type-add! [nsn tname names]
@@ -4433,6 +4518,7 @@
                   (vs.analyzer-scope/nsc-add-def! ns (str "--vs-nativemut/" (form-nth mut j)))
                   (recur (+ j 1))))
               ;; THE VIEW: the type's fields, for a value of it built in the frame (rv-form); none when the view does not serve it
+              (ty-struct-impls-note! (str (vs.analyzer-scope/nsc-name ns) "/" type-name) form)   ;; the struct row's "impls" (U2)
               (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name
                               (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (make-vector (reader-accum-new))))
               (let [node
@@ -24730,6 +24816,7 @@
                                 :else nil)
         (= field "view") nil
         (= field "eq") nil
+        (= field "impls") (if (if (vector? t) (= (nth t 0) ":struct") false) (ty-struct-impls-get (nth t 1)) nil)   ;; U2: row 0x108's inline impls
         :else nil))))
 
 ;; ── join (§2.2, P3 §5.2's joins as types)
@@ -25425,9 +25512,62 @@
 (def ty-frames (atom {}))   ;; name → {arity → [one text per slot]}: the frame facts of the last root inferred
 (defn ty-summary [name]   ;; §2.3/§6: the env's current text for a qualified name, or nil (units 2 and 4 read this)
   (:text (get @ty-env name)))
+;; ── U2 step 4 (THE TYPED ENTRY, §2.2 (c)): the signatures of a definition's typed instances, from its summary. One fixed
+;; arm of at most 8 params; a param or result :long / :double keeps its scalar, a Num class variable (under :Num or :Arith)
+;; is long in one instance and double in the other, anything else is "any"; an instance with no scalar at all is dropped.
+;; [] when the summary is nil, the scheme is not one fixed arm, or the name is defined twice / rebindable.
+(defn ty-typed-scalar-name [t] (cond (= t ":long") "long" (= t ":double") "double" :else nil))
+(defn ty-typed-num-vars [preds]
+  (reduce (fn [acc p]
+            (if (if (vector? p) (or (= (nth p 0) ":Num") (= (nth p 0) ":Arith")) false)
+              (reduce (fn [a x] (if (if (string? x) (ty-var? x) false) (conj a x) a)) acc (ty-drop p 1))
+              acc))
+          #{} preds))
+(defn ty-typed-any-scalar? [sig]
+  (if (not= (nth sig 1) "any")
+    true
+    (loop [i 0] (if (< i (count (nth sig 0))) (if (not= (nth (nth sig 0) i) "any") true (recur (+ i 1))) false))))
+(defn ty-typed-sigs [qn]
+  (let [t (ty-read (ty-summary qn))
+        sch (if (vector? t) (= (nth t 0) ":all") false)
+        body (if sch (nth t 3) t)
+        nv (if sch (ty-typed-num-vars (nth t 2)) #{})
+        ;; "not compiled in THE SESSION" (U2 §2.2 (c); C, out/u2.md 2026-12-12 1:57 AM ET): the session under exec, ses_open's
+        ;; 01 "ils" Var (boot.vs ses_open), the condition THE INLINER refuses on — not the minting session, not ses_flavor
+        out-of-session (not (vs.wasm.backend/__vs-session-exec?))]
+    (if (or (not out-of-session)
+            (not (contains? (deref ty-fn-init-names) qn))   ;; the init a `(fn …)` form (ty-fn-init-note!)
+            (not (vector? body)) (not= (nth body 0) ":fn") (not= (count body) 2)
+            (> (get (deref ty-def-counts) qn 0) 1) (contains? (deref ty-rebind-names) qn))
+      []
+      (let [arm (nth body 1) ps (nth arm 0) rst (nth arm 1) r (nth arm 2)]
+        (if (or (some? rst) (> (count ps) 8))
+          []
+          (let [inst (fn [v] (let [nm (fn [x] (if (contains? nv x) v (let [s (ty-typed-scalar-name x)] (if (nil? s) "any" s))))]
+                               [(mapv nm ps) (nm r)]))
+                uses (or (contains? nv r) (loop [i 0] (if (< i (count ps)) (if (contains? nv (nth ps i)) true (recur (+ i 1))) false)))
+                sigs (if uses [(inst "long") (inst "double")] [(inst nil)])]
+            (reduce (fn [acc s] (if (ty-typed-any-scalar? s) (conj acc s) acc)) [] sigs)))))))
+(def ty-typed-hook (vs.jit-wasm/w5-typed-sigs-install! ty-typed-sigs))
+;; THE TYPED ROWS for THE LINK's driver (boot.vs: armed before a form's stage 2, taken after its emit, the X rows)
+(defn ty-typed-rows-arm! [] (vs.jit-wasm/w5-typed-rows-arm!))
+(defn ty-typed-rows-take [] (vs.jit-wasm/w5-typed-rows-take))
 (defn ty-slot-types [name arity]   ;; §2.3/§6: one text per slot of that arity's frame, or nil; arity is the param count, -1 for the variadic arm (units 2 and 5 read this)
   (get (get @ty-frames name) arity))
 
+;; ── U2 step 2 (tt/slot-type, U1 §6): the emitter's read of a frame's slot facts, installed into vs.jit-wasm (which cannot
+;; require this namespace). Bit p is set when slot p of (ty-slot-types name arity) is a long (ty-long? of its ty-id); 0 when
+;; the frame has no facts (nil reads as Any). Only the first 8 slots: THE PARAMETER EDGE's mask width
+(defn ty-long-slot-mask [name arity]   ;; params only: a frame's slots are its params, then its locals (a loop's, a let's)
+  (let [ts (ty-slot-types name arity)]
+    (if (nil? ts)
+      0
+      (let [k (if (< arity 0) 0 (if (< arity (count ts)) arity (count ts)))]
+        (loop [p 0 m 0 b 1]
+          (if (if (< p k) (< p 8) false)
+            (recur (inc p) (let [t (nth ts p)] (if (if (nil? t) false (ty-long? (ty-id t))) (+ m b) m)) (* b 2))
+            m))))))
+(def ty-slot-hook (vs.jit-wasm/w5-ty-slot-install! ty-long-slot-mask))
 ;; ── Step 4: the inference (U1 §2.3, §2.7) ──
 ;; HM over the analyzed node, with qualified types (the predicates of §2.1 solved from ty-instances),
 ;; occurrence typing for nil tests, keyword-map rows through :Get/:Assoc/:Dissoc, small unions and

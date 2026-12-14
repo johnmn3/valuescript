@@ -1,0 +1,87 @@
+start Fri Dec 11 17:14:41 EST 2026 load: 4.14 4.77 12.50
+== VS run 1 17:14:41 load 4.14
+GATE vec-nth 49950000 med 29.20741 min 27.66656
+GATE vec-nth-L 49950000 med 29.84653 min 28.64715
+GATE protocol-mono 5000250000 med 0.62681 min 0.50552
+GATE protocol-mono-L 5000250000 med 0.61222 min 0.6039
+GATE protocol-mono-D 5000250000 med 0.50543 min 0.50521
+GATE double-add 150000.0 med 0.50519 min 0.50485
+GATE closure-call 5000650000 med 0.51408 min 0.50851
+GATE closure-call-L 5000650000 med 0.51583 min 0.51477
+GATE multimethod-call 150000 med 121.90583 min 117.15373
+GATE multimethod-call-L 150000 med 156.47897 min 133.43625
+GATE kw-lookup 200000 med 54.18949 min 53.97126
+GATE kw-lookup-L 200000 med 64.42392 min 59.61642
+GATE record-field 1000000 med 30.74961 min 29.8383
+GATE record-field-L 1000000 med 34.57703 min 31.82091
+GATE map-get-int 49950000 med 145.11235 min 130.48915
+GATE map-get-int-L 49950000 med 140.47153 min 132.99174
+== VS run 2 17:14:53 load 3.89
+GATE vec-nth 49950000 med 35.65324 min 30.41808
+GATE vec-nth-L 49950000 med 33.02444 min 29.08592
+GATE protocol-mono 5000250000 med 0.50857 min 0.50502
+GATE protocol-mono-L 5000250000 med 0.50973 min 0.5054
+GATE protocol-mono-D 5000250000 med 0.55015 min 0.52287
+GATE double-add 150000.0 med 0.54907 min 0.54569
+GATE closure-call 5000650000 med 0.571 min 0.55473
+GATE closure-call-L 5000650000 med 0.56973 min 0.55251
+GATE multimethod-call 150000 med 136.9777 min 126.38691
+GATE multimethod-call-L 150000 med 129.44169 min 129.09353
+GATE kw-lookup 200000 med 63.47757 min 59.04833
+GATE kw-lookup-L 200000 med 60.08698 min 58.95935
+GATE record-field 1000000 med 33.79227 min 31.88955
+GATE record-field-L 1000000 med 35.58811 min 31.7766
+GATE map-get-int 49950000 med 133.87954 min 126.58887
+GATE map-get-int-L 49950000 med 125.87842 min 122.37074
+== VS run 3 17:15:04 load 4.22
+GATE vec-nth 49950000 med 29.0877 min 28.7654
+GATE vec-nth-L 49950000 med 28.82342 min 27.96964
+GATE protocol-mono 5000250000 med 0.50764 min 0.50511
+GATE protocol-mono-L 5000250000 med 0.50551 min 0.50499
+GATE protocol-mono-D 5000250000 med 0.50499 min 0.5048
+GATE double-add 150000.0 med 0.50504 min 0.50472
+GATE closure-call 5000650000 med 0.51207 min 0.50824
+GATE closure-call-L 5000650000 med 0.51331 min 0.50859
+GATE multimethod-call 150000 med 122.27357 min 117.94712
+GATE multimethod-call-L 150000 med 125.5942 min 119.75011
+GATE kw-lookup 200000 med 65.73028 min 58.35481
+GATE kw-lookup-L 200000 med 63.46791 min 59.6699
+GATE record-field 1000000 med 34.32659 min 30.1749
+GATE record-field-L 1000000 med 39.58761 min 35.84111
+GATE map-get-int 49950000 med 123.36661 min 122.16263
+GATE map-get-int-L 49950000 med 120.70977 min 118.10953
+== VS alloc 17:15:16
+ALLOC vec-nth blocks/op 0.0 bytes/op 0.0
+ALLOC vec-nth-L blocks/op 0.0 bytes/op 0.0
+ALLOC protocol-mono blocks/op 0.0 bytes/op 0.0
+ALLOC protocol-mono-L blocks/op 0.0 bytes/op 0.0
+ALLOC protocol-mono-D blocks/op 0.0 bytes/op 0.0
+ALLOC double-add blocks/op 0.0 bytes/op 0.0
+ALLOC closure-call blocks/op 0.0 bytes/op 0.0
+ALLOC closure-call-L blocks/op 0.0 bytes/op 0.0
+ALLOC multimethod-call blocks/op -1.0E-5 bytes/op -3.2E-4
+ALLOC multimethod-call-L blocks/op 0.0 bytes/op 0.0
+ALLOC kw-lookup blocks/op 0.0 bytes/op 0.0
+ALLOC kw-lookup-L blocks/op 0.0 bytes/op 0.0
+ALLOC record-field blocks/op 0.0 bytes/op 0.0
+ALLOC record-field-L blocks/op 0.0 bytes/op 0.0
+ALLOC map-get-int blocks/op 0.0 bytes/op 0.0
+ALLOC map-get-int-L blocks/op 0.0 bytes/op 0.0
+== JVM 17:15:28 load 4.77
+GATE vec-nth 499500000 med 6.974346 min 6.456343
+GATE vec-nth-L 499500000 med 7.863634 min 5.076548
+GATE protocol-mono 500002500000 med 14.120625 min 4.446307
+GATE protocol-mono-L 500002500000 med 1.05452 min 1.011379
+GATE protocol-mono-D 500002500000 med 4.393445 min 4.270732
+GATE double-add 1500000.0 med 0.506088 min 0.500056
+GATE closure-call 500006500000 med 13.437258 min 13.234693
+GATE closure-call-L 500006500000 med 4.6957 min 4.657251
+GATE multimethod-call 1500000 med 10.886244 min 10.406821
+GATE multimethod-call-L 1500000 med 10.324473 min 9.784741
+GATE kw-lookup 2000000 med 6.510589 min 6.260595
+GATE kw-lookup-L 2000000 med 4.680915 min 4.52849
+GATE record-field 6000000 med 4.939051 min 4.711651
+GATE record-field-L 6000000 med 2.053332 min 1.948401
+GATE map-get-int 499500000 med 19.992339 min 19.499457
+GATE map-get-int-L 499500000 med 19.696225 min 19.280519
+end Fri Dec 11 17:15:32 EST 2026 load: 4.87 4.84 12.12
