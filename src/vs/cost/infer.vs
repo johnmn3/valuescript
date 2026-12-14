@@ -659,3 +659,23 @@
         (when sg (swap! session-sigs assoc qualified sg))
         text))))
 
+(defn record-certificate
+  "§3 step 6: the certificate a record carries — every definition the minting session compiles, claimed or not, with
+   no claim lines (a record's claims are its source's, read by gate 22 from the `cost claim` lines a claimed definition
+   writes). Never throws: a definition the inference cannot take answers nil, writes no `cost` line, and gate 22 names
+   its record"
+  [qualified core]
+  (try
+    (let [cir (if core (cir-of core) [0 :defn qualified [] [1 :any "no typed core"]])
+          text (def-certificate! qualified cir [] @session-sigs)
+          sg (sig-of text)]
+      (when sg (swap! session-sigs assoc qualified sg))
+      text)
+    (catch Throwable e nil)))
+
+(defn cert-rows
+  "§3 step 6: a certificate's text -> the minting session's dump rows, `<qualified> <cost line>`, in the certificate's
+   own line order (records.vs reads them back by their `cost ` prefix)"
+  [qualified text]
+  (mapv (fn [l] (str qualified " " l)) (str/split-lines text)))
+

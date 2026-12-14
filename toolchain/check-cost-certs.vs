@@ -1,0 +1,98 @@
+(ns vs.tool.check-cost-certs
+  "check-cost-certs — gate 22 (docs/type-system/U7-cost-certificates.md §2.9, §3 step 7; scripts/gate-battery; the
+   tier-2 row of docs/maintenance.md): the certificates the records carry, re-checked from their bytes. RED when
+     · a record under records/ carries no `cost v1` head (§3 step 6: a minting session writes one for every definition
+       it compiles, so a record without one was minted by a builder without the hook, or its inference threw);
+     · vs.cost.check refuses a record's certificate, a `cost claim` line it does not prove included (§2.7);
+     · a `cost callee <q> <resource> <lf>` line names a bound the callee's own record does not carry (§2.6: the checker
+       takes a callee's bound as given; this gate is where it is compared);
+     · src/vs/cost/check.vs is over 400 lines, or requires anything but clojure.string and vs.cost.axioms (§2.7);
+     · a row the board runs (`(row "x"` / `(srow "x"` in test/perf/scoreboard/prim_rows.clj), or a definition the copy
+       u7_scoreboard_claims_test.vs and the board both hold, has a `(defn` line in the copy not byte-equal to the
+       board's (§2.8).
+   Run from the tree root: bin/vs run toolchain/check-cost-certs.vs [records-root]. One line per finding (at most 20 of
+   a kind), then `CHECK-COST-CERTS: …` and `RESULT: GREEN` or `RESULT: RED`; exit 0 or 1."
+  (:require [clojure.string :as str]
+            [vs.cost.check :as check]
+            [vs.toolchain.records :as rec]))
+
+(def board "test/perf/scoreboard/prim_rows.clj")
+(def copies ["test/vs/u7_scoreboard_claims_test.vs" "test/xfail/type-system/u7/u7_scoreboard_claims_test.vs"])
+(def checker "src/vs/cost/check.vs")
+
+(defn- records-of [root]   ;; [[qualified raw] …], namespaces then names in the directory's order
+  (reduce (fn [out ns]
+            (let [nd (str root "/" ns)]
+              (if (or (str/starts-with? ns ".") (not (rec/dir? nd)))
+                out
+                (reduce (fn [out n]
+                          (let [p (str nd "/" n "/record")]
+                            (if (rec/exists? p) (conj out [(str ns "/" n) (slurp p)]) out)))
+                        out (or (rec/list-dir nd) [])))))
+          [] (or (rec/list-dir root) [])))
+
+(defn- cost-lines [raw] (filterv (fn [l] (str/starts-with? l "cost ")) (str/split-lines raw)))
+
+(defn- unarity [l]   ;; `cost bound@2 blocks …` -> `cost bound blocks …` (§2.6: a definition with several arities)
+  (let [[a b & more] (str/split l #" ")]
+    (str/join " " (concat [a (first (str/split b #"@"))] more))))
+
+(defn- callee-misses [by-name ls]   ;; the `cost callee` lines whose bound the callee's record does not carry
+  (keep (fn [l]
+          (when (str/starts-with? l "cost callee ")
+            (let [[_ _ q r & lf] (str/split l #" ")
+                  want (if (= r "kept") (str "cost kept blocks " (str/join " " lf)) (str "cost bound " r " " (str/join " " lf)))
+                  have (set (map unarity (get by-name q)))]
+              (when-not (contains? have want) [q want]))))
+        ls))
+
+(defn- defn-lines [src]   ;; name -> its `(defn` line: the name is the last word before the param vector
+  (into {} (keep (fn [l] (when (str/starts-with? l "(defn ")
+                          (let [i (str/index-of l " [")]
+                            (when i [(last (str/split (subs l 0 i) #" ")) l]))))
+                (str/split-lines src))))
+
+(defn- requires-of [src]   ;; the namespaces an ns form's :require vectors name, in order
+  (let [ns-form (first (read-string (str "[" src "]")))
+        req (some (fn [x] (when (and (seq? x) (= :require (first x))) (rest x))) ns-form)]
+    (mapv (fn [v] (str (if (vector? v) (first v) v))) req)))
+
+(defn run [args]
+  (let [root (or (first args) "records")
+        rs (records-of root)
+        by-name (into {} (map (fn [[q raw]] [q (cost-lines raw)]) rs))
+        absent (filterv (fn [[q _]] (not (some (fn [l] (str/starts-with? l "cost v1 ")) (get by-name q)))) rs)
+        refused (vec (keep (fn [[q raw]]
+                             (when (seq (get by-name q))
+                               (let [r (check/check-record raw)] (when-not (:ok r) [q (:refused r)]))))
+                           rs))
+        misses (vec (mapcat (fn [[q _]] (map (fn [m] (into [q] m)) (callee-misses by-name (get by-name q)))) rs))
+        src (slurp checker)
+        nlines (count (str/split-lines src))
+        reqs (requires-of src)
+        copy (some (fn [p] (when (rec/exists? p) p)) copies)
+        bsrc (slurp board)
+        bd (defn-lines bsrc)
+        cd (if copy (defn-lines (slurp copy)) {})
+        runs (distinct (map second (re-seq #"\(s?row \"([^\"]+)\"" bsrc)))
+        rows (distinct (concat runs (filter (fn [n] (contains? bd n)) (keys cd))))
+        unequal (filterv (fn [n] (or (nil? (get bd n)) (not= (get bd n) (get cd n)))) rows)
+        show (fn [tag xs] (doseq [x (take 20 xs)] (println tag (pr-str x))))
+        red? (or (seq absent) (seq refused) (seq misses) (> nlines 400)
+                 (not= reqs ["clojure.string" "vs.cost.axioms"]) (nil? copy) (seq unequal))]
+    (show "ABSENT" (map first absent))
+    (show "REFUSED" refused)
+    (show "CALLEE" misses)
+    (when (> nlines 400) (println "CHECKER" checker nlines "lines, over 400"))
+    (when (not= reqs ["clojure.string" "vs.cost.axioms"]) (println "CHECKER requires" (pr-str reqs)))
+    (when (nil? copy) (println "BOARD no copy at" (pr-str copies)))
+    (show "BOARD" unequal)
+    (println (str "CHECK-COST-CERTS: records " (count rs) " · certified " (- (count rs) (count absent))
+                  " · absent " (count absent) " · refused " (count refused) " · callee " (count misses)
+                  " · board rows " (- (count rows) (count unequal)) "/" (count rows) " in " (or copy "-")
+                  " · check.vs " nlines " lines"))
+    (println (if red? "RESULT: RED" "RESULT: GREEN"))
+    (if red? 1 0)))
+
+(System/exit (try (run (vec *command-line-args*))
+                  (catch :default e (println "CHECK-COST-CERTS: error" (str e)) (println "RESULT: RED") 1)))

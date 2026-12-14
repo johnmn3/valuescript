@@ -211,7 +211,7 @@
         ;; --prog / --ns: another row file of the same shape (ROW / SROW lines, a -main of n) — the lever benches,
         ;; test/perf/scoreboard/lever_rows.clj (perfc.lever-rows); an absolute --prog is read where it is
         prog (arg args "--prog" "test/perf/scoreboard/prim_rows.clj")
-        pns (arg args "--ns" "perfc.prim-rows")]
+        pns (arg args "--ns" "scoreboard.prim-rows")]
     (when (or (nil? root) (not (str/starts-with? root "/")) (nil? k) (< k 1))
       (throw (ex-info usage {:exit 2})))
     (let [pair (System/getenv "VALUESCRIPT_PATH")

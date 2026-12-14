@@ -35,7 +35,7 @@
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare vs-letfn-hoistable mx-acc-from)
-(declare cost-def-cert cost-meta-with-cert)   ;; U7 §2.2: vs-def-core asks the claim hook (end of file) for a certificate
+(declare cost-def-cert cost-meta-with-cert cost-record-note! cost-dump-onto)   ;; U7 §2.2, §3 step 6: vs-def-core asks the claim hook (end of file) for a certificate
 (declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
 (declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
 
@@ -1950,7 +1950,7 @@
             cert (if (user-def-meta? ns) (cost-def-cert qualified name-sym dmeta ns dnode init) nil)
             vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)]
         (if (not (user-def-meta? ns))
-          dnode
+          (do (cost-record-note! qualified dnode init ns) dnode)   ;; U7 §3 step 6: a minting session's record certificate
           ;; (do <def> (vs.core/prog-h-def-meta! (var name) <meta>)), or (do <def> (vs.core/prog-h-def-var! (var name)))
           ;; for a def with no metadata of its own: the var takes its metadata and the def answers it, as Clojure's does
           ;; wherever it stands (MEASURED before: `(var? (def one 1))` in a deftest body — a top-level form — was false,
@@ -26571,9 +26571,10 @@
   (try (ty-close-now!) (catch Throwable e 0)))
 
 (defn ty-dump-rows []   ;; after ty-close!: "<name> <text>" for every definition inferred in this session, sorted by name
+  ;; then each record certificate's rows, unsorted (U7 §3 step 6, cost-dump-onto)
   (let [env (deref ty-env)]
-    (ty-sort-texts (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (= (:src e) :session) false) (conj a (str nm " " (:text e))) a)))
-                           [] (deref ty-order)))))
+    (cost-dump-onto (ty-sort-texts (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (= (:src e) :session) false) (conj a (str nm " " (:text e))) a)))
+                           [] (deref ty-order))))))
 
 (defn ty-form-name [f ns-name i]   ;; a form's definition name for a refusal entry
   (let [x (if (form-list? f) (if (< 1 (form-count f)) (form-nth f 1) nil) nil)]
@@ -26720,3 +26721,23 @@
                                                           (make-list (accumulator-2 (reader-symbol "var") name-sym))))
                                 vm)
                               (reader-map (accumulator-2 (reader-keyword "cert" "vs.cost") cert))))))
+
+;; ── unit 7 step 6: THE RECORD CERTIFICATE (U7 §2.6, §3 step 6) — every definition a minting session compiles writes
+;; its certificate into its record. Minting: THE SESSION armed (ty-on?, boot.vs ses_open) and not the session under exec
+;; (__vs-session-exec?, the dev image's compile and `vs run`, the pair ty-typed-sigs reads); a program compile asks for
+;; nothing new. The rows ride the `F` dump after the type rows (ty-dump-rows); records.vs tells a certificate line from a
+;; type text by its `cost ` prefix. Builder code keeps the rows in a vector atom (out/u1.md 10:20 AM ET 2026-12-14: conj
+;; and disj on a set, as a value or direct, reached the ground row accconj in builder code).
+(def cost-cert-rows (atom []))
+(defn cost-minting? [] (if (ty-on?) (not (true? (vs.wasm.backend/__vs-session-exec?))) false))
+(defn cost-record-note! [qualified dnode init ns]   ;; -> nil; never throws (record-certificate catches, cost-typed-core too)
+  (when (cost-minting?)
+    (let [t (vs.cost.infer/record-certificate qualified (cost-typed-core qualified dnode init ns))]
+      (when (some? t)
+        (let [rs (vs.cost.infer/cert-rows qualified t)]
+          (loop [i 0 a (deref cost-cert-rows)]
+            (if (< i (count rs)) (recur (+ i 1) (conj a (nth rs i))) (reset! cost-cert-rows a)))))))
+  nil)
+(defn cost-dump-onto [rows]   ;; ty-dump-rows' rows, then every record certificate's, in the order they were noted
+  (let [cr (deref cost-cert-rows)]
+    (loop [i 0 a rows] (if (< i (count cr)) (recur (+ i 1) (conj a (nth cr i))) a))))
