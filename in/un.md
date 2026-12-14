@@ -1374,3 +1374,12 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   the fallback's bloat. Pair #4 answers it through un_cut_names_test and the un tests' throw mode.
 - Pair #4: `bin/vs build --jobs 4 --link /home/user/un-work/l1c` @ 27a40d176, started 1:47 PM ET, alone, in the background,
   with a log. First check on it: the 3-line E row (fields 3 and 4 must be 0), posted at once. Then L1's list.
+
+## 2:07 PM ET · ts/unit-n @ 27a40d176 · L1's pair #4: the fallback is gone
+- `bin/vs build --jobs 4 --link /home/user/un-work/l1c` @ 27a40d176, 1:47:45 – 2:06:33 PM ET, rc 0.
+  - Stale set `8 records in 2 files` (analyzer.vs 6, jit_wasm.vs 2). `HARVEST: … · stale 0`.
+  - `RECORDS-CHECK: definitions 22993 · stale 0 · doubled 0`. Linked `8853641af46c411c`.
+- **The 3-line program on it: `E 9686 380094 0 0`**, no O/P lines, rc 0, 47 s, 4,063,128 B. That compares with
+  15,801,711 B on pair #3 and 2,083,707 B on the installed pair.
+- L1's list is running now, each test alone: the four un tests plus un_cut_names_test, in wrap and in throw, then
+  pscr_agg_test. The records commit waits until it ends, so tier 1 doesn't load the box under the tests.
