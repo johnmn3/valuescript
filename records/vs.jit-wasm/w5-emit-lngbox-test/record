@@ -2,28 +2,25 @@ vs-record 1
 name vs.jit-wasm/w5-emit-lngbox-test
 source src/vs/jit_wasm.vs
 span sha256:a0dbf475ab709360c376d58fadde6e0f5c706a506f737dad51907d27e033be40 2247
-module fn fn.wasm sha256:4771528bb0b021f197e781f225e99092bd73510d080a80a6b40fbfa26d77b9a9 4848 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 4 "vs.jit.wasm-builder/i32-load"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 6 "vs.jit-wasm/w5-emit-pow2"
-leaf fn 7 "\x02:ok"
+module fn fn.wasm sha256:4b0907507587e8678c130c4a619ddc99f6200d9bc14173aed54c0bc701b8fd71 1757 kind=1
+leaf fn 0 "vs.jit.wasm-builder/local-get"
+leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 2 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 4 "vs.jit.wasm-builder/memory-size"
+leaf fn 5 "vs.jit.wasm-builder/i32-mul"
+leaf fn 6 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 7 "vs.jit.wasm-builder/i32-load"
+leaf fn 8 "vs.jit.wasm-builder/i32-const"
+leaf fn 9 "vs.jit.wasm-builder/i32-eq"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 13 "vs.jit.wasm-builder/i32-and"
+leaf fn 14 "vs.jit.wasm-builder/i32-ne"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/w5-emit-pow2
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
-inline vs.jit.wasm-builder/i32-and
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/i32-eq
-inline vs.jit.wasm-builder/i32-ge-u
-inline vs.jit.wasm-builder/i32-lt-u
-inline vs.jit.wasm-builder/i32-mul
-inline vs.jit.wasm-builder/i32-ne
-inline vs.jit.wasm-builder/if-result-i32
-inline vs.jit.wasm-builder/local-get
-inline vs.jit.wasm-builder/memory-size
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
-layout value
+layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

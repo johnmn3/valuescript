@@ -2,13 +2,9 @@ vs-record 1
 name vs.jit-wasm/mb-fn-begin
 source src/vs/jit_wasm.vs
 span sha256:e1f75e95f32ab6c97f7fb65f06a812801d046baeee1a00e1e6d56796c3011d05 211
-module fn fn.wasm sha256:1e6c7f0209ff993ee6db850d4e70f2752d3b299fd519cb7bd2cb82f68156e4c5 1036 kind=1
+module fn fn.wasm sha256:cea5a9e9d188d8c72c35a658982294493ef3027204ce553102e4b67baf83ce4a 754 kind=1
 leaf fn 0 "_wbSlab"
-leaf fn 1 "vs.jit.wasm-builder/-WBMP-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.jit.wasm-builder/frame-create"
-leaf fn 4 "vs.jit.wasm-builder/-WBST-TK"
-inline vs.jit.wasm-builder/-wasm-buffer-map-new
-inline vs.jit.wasm-builder/-wasm-buffer-set-new
+leaf fn 1 "vs.jit.wasm-builder/-wasm-buffer-map-new"
+leaf fn 2 "vs.jit.wasm-builder/-wasm-buffer-set-new"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

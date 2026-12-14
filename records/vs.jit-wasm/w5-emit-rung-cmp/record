@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-cmp
 source src/vs/jit_wasm.vs
 span sha256:7957714a87ceb2a611d1a6ce725693dc0b197e3c81841ff59b23d31113e450ff 774
-module fn fn.wasm sha256:76885aeb7ecf10b9730ad8398b05bb8594bc70ef0d5998421811aacba84044a8 2379 kind=1
+module fn fn.wasm sha256:25c5414feac10263bf80ba4cab644fe1e1e6451a85c11d8c85a1082d852b0cd3 2318 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
@@ -10,9 +10,7 @@ leaf fn 3 "less-than"
 leaf fn 4 "vs.jit-wasm/w5-emit-rung-eq-door"
 leaf fn 5 "values-equal"
 leaf fn 6 "vs.jit-wasm/w5-emit-rung"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 8 "vs.core/rt-drop-own"
-leaf fn 9 "\x02:ok"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-op
 layout value

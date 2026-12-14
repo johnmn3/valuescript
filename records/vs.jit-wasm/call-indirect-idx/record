@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/call-indirect-idx
 source src/vs/jit_wasm.vs
 span sha256:f77425a87970ed02ae66adbc324e606b22ed65eeaf9493255b8d3d39253c13cd 374
-module fn fn.wasm sha256:84179ec42b40d2c026f7661c49184c26a99195a9a48799ccba626b325d476d3e 1480 kind=1
+module fn fn.wasm sha256:2133a65c2eefceebbc1d447e09ede8399e2b8e66c429c0c1b94631f7255a0e7d 860 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -10,6 +10,6 @@ leaf fn 3 "slot"
 leaf fn 4 "_slotFnEnv"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
 leaf fn 6 "_funcrefParamSlots"
-inline vs.jit.wasm-builder/wasm-buffer-set-has
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-set-has"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

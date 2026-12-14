@@ -2,19 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-minmax
 source src/vs/jit_wasm.vs
 span sha256:977b95abbf2c7125fe471822c293a5ddf8b6f7bf33e77e0b5ef0f94fcb338df1 529
-module fn fn.wasm sha256:176cae3ed9b050bb0db7cf23c6df14d878db4461a987657548f18f12148a823d 2035 kind=1
+module fn fn.wasm sha256:b98d49a242d34a41ea15724ec1be515bbf3c27c86f45a5dce8aa0de558258445 1221 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/w5-emit-rung"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 4 "vs.jit.wasm-builder/local-set"
+leaf fn 5 "vs.jit.wasm-builder/local-get"
 leaf fn 6 "values-equal"
-leaf fn 7 "\x02:ok"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
-inline vs.jit.wasm-builder/local-get
-inline vs.jit.wasm-builder/local-set
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

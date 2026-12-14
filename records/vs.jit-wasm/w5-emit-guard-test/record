@@ -2,16 +2,22 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guard-test
 source src/vs/jit_wasm.vs
 span sha256:206004b6b01e3a2401978ff1a10d63954ae15e7ff861245ffb2031d640607e35 615
-module fn fn.wasm sha256:4046d13b32baee4a4811ef6c06dcf8f6cd391f21f7ee35a466ed5240a44db5e7 5470 kind=1
+module fn fn.wasm sha256:55bcfec0197e9bf4114ad4cb20b9be82259b7d29d3e5c73b5b37a50089ccab7e 5909 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.jit-wasm/w5-emit-guard-test-one"
 leaf fn 4 "vs.jit-wasm/w5-emit-guard-test-str"
-leaf fn 5 "vs.jit-wasm/w5-emit-guard-test-arr"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 5 "vs.jit-wasm/w5-emit-acc-test"
+leaf fn 6 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 7 "vs.jit.wasm-builder/local-get"
+leaf fn 8 "vs.jit.wasm-builder/i32-load"
+leaf fn 9 "vs.jit.wasm-builder/i32-const"
+leaf fn 10 "vs.jit.wasm-builder/i32-eq"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 13 "vs.jit.wasm-builder/i32-and"
+inline vs.jit-wasm/w5-emit-guard-test-arr
 inline vs.jit-wasm/w5-guard-has?
-inline vs.jit.wasm-builder/i32-and
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

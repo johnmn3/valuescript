@@ -2,13 +2,10 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-tag
 source src/vs/jit_wasm.vs
 span sha256:64e3ecaa5f64b3ac99900fe27a498224d5dffeb31ed2a93770f02b638bf060be 123
-module fn fn.wasm sha256:7ca6ff0fc8c28bec51f7c4adb259e13af9ef326abb827b143b3b2003488690de 737 kind=1
+module fn fn.wasm sha256:f1192d987b1858665ed6f881a5a69084020b0eaf48d7e1e3abfa5fe868ca7c50 532 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 2 "vs.core/rt-drop-own"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit.wasm-builder/i32-load8-u"
+leaf fn 1 "vs.jit.wasm-builder/local-get"
+leaf fn 2 "vs.jit.wasm-builder/i32-load8-u"
 inline vs.jit-wasm/w6k-scratch
-inline vs.jit.wasm-builder/local-get
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

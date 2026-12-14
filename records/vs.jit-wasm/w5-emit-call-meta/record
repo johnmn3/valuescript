@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-meta
 source src/vs/jit_wasm.vs
 span sha256:ab9b473abc81a9bea7083152c3d27b9f741058e75c6cab8f0a135e28961e0a46 14008
-module fn fn.wasm sha256:4645167716733005b30bd0caccc83cd29432bc4e83af7767e4b3c0f2e49054ff 7514 kind=1
+module fn fn.wasm sha256:602c9febc8d69516d3459271b7fe9313f76a75cd4ccd525f601e79e5992e346c 6795 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -11,41 +11,30 @@ leaf fn 4 "source-map-count"
 leaf fn 5 "vs.jit-wasm/host-call-abi"
 leaf fn 6 "vs.jit-wasm/uni-flag"
 leaf fn 7 "vs.jit-wasm/w6-emit-host-operand"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 9 "vs.core/rt-drop-own"
-leaf fn 10 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 12 "vs.jit.wasm-builder/i32-load"
-leaf fn 13 "source-map-generated-line"
-leaf fn 14 "source-map-generated-column"
-leaf fn 15 "source-map-source-line"
-leaf fn 16 "source-map-source-column"
-leaf fn 17 "vs.jit-wasm/w5-emit-idx"
-leaf fn 18 "source-map-source-file"
-leaf fn 19 "vs.jit-wasm/w6-mt-host"
-leaf fn 20 "deftype-registry-lookup"
-leaf fn 21 "deftype-type-id"
-leaf fn 22 "deftype-field-count"
-leaf fn 23 "vs.jit.wasm-builder/i32-ge-u"
-leaf fn 24 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 25 "vs.jit.wasm-builder/i32-const"
-leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 8 "vs.jit.wasm-builder/memory-size"
+leaf fn 9 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 10 "vs.jit.wasm-builder/i32-mul"
+leaf fn 11 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 12 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 13 "vs.jit.wasm-builder/i32-const"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 15 "vs.jit.wasm-builder/i32-load"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 17 "source-map-generated-line"
+leaf fn 18 "source-map-generated-column"
+leaf fn 19 "source-map-source-line"
+leaf fn 20 "source-map-source-column"
+leaf fn 21 "vs.jit.wasm-builder/i32-add"
+leaf fn 22 "vs.jit-wasm/w5-emit-idx"
+leaf fn 23 "source-map-source-file"
+leaf fn 24 "vs.jit-wasm/w6-mt-host"
+leaf fn 25 "deftype-registry-lookup"
+leaf fn 26 "deftype-type-id"
+leaf fn 27 "deftype-field-count"
 leaf fn 28 "deftype-name"
-leaf fn 29 "vs.jit.wasm-builder/memory-size"
-leaf fn 30 "vs.jit.wasm-builder/i32-mul"
-leaf fn 31 "deftype-field-name"
-leaf fn 32 "vs.jit.wasm-builder/i32-add"
-leaf fn 33 "vs.jit-wasm/w5-emit-call-w6k"
+leaf fn 29 "deftype-field-name"
+leaf fn 30 "vs.jit-wasm/w5-emit-call-w6k"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
-inline vs.jit.wasm-builder/i32-add
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/i32-ge-u
-inline vs.jit.wasm-builder/i32-mul
-inline vs.jit.wasm-builder/if-result-i32
-inline vs.jit.wasm-builder/memory-size
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
