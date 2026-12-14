@@ -857,6 +857,8 @@ when they read U3's summaries as data (u4_labels `X 2 0 5121`).
 - **The literal cut stays held.** The coordinator's 2:15 PM ET ruling holds it until the base-only pair's 3-line row is
   posted. If made, it binds `(let [k (str nm " ")] …)` once per call.
 
+> Corrected at 3:25 PM ET (the next amendment): the producer named here is wrong, and the cut it made is reverted.
+
 **Amended 2026-12-14, 2:55 PM ET, before the source edit** (the class tables, §2.1; source). The coordinator's
 2:15 PM ET ruling held the literal cut until a 3-line size showed the arms were the doubling.
 That size is now measured, so the cut is made.
@@ -888,6 +890,27 @@ That size is now measured, so the cut is made.
 - **The boxing is not changed by this cut.** q-plain on pair 5 allocates 9,647 under VS_OWN=0, VS_ZH=0 and VS_F1=0
   alike. VS_RUNG=why prints no rung line on pair 5, where the shipped pair prints `T1-OFF fn/1 no-acc`. It waits on the
   coordinator's base-only count.
+
+**Amended 2026-12-14, 3:25 PM ET, before the source edit: a CORRECTION of the 2:55 PM ET amendment** (the class
+tables, §2.1; source). The 2:55 amendment named the wrong producer for the size, and the cut it made is reverted.
+- **Measured on pair 6** (8b55842160b76355, built from 2d929505850, which carries the cut). The 364-function rx run is
+  still in the q program, and the `rx:` rows are still 18 functions, 6,857 B. Walking the call graph from the rx
+  functions up to the first named callers gives: rx ← `prog:vs.core/rt-re-matches` and `prog:clojure.string/split`
+  (/3) ← `vs.cost.infer/lf-of` and `vs.cost.infer/claim-of`. That is unit 7's cost code. The coordinator measured,
+  at 3:05 PM ET, that boot.vs `lk_compiler_key` roots it (fixed in the base, cb8901739ac). The 2:55 amendment
+  attributed the run to the `"vs.core/rt-re-pattern"` literal because the literal is only on this branch. It did not
+  trace the callers. That step was skipped, and the error is charged to this unit.
+- **The cut is size-neutral** (the same qv program on pairs 5 and 6):
+  - code section: 3,770,472 B → 3,770,356 B;
+  - invoke: 32,053 B → 31,921 B;
+  - ROW: 877 functions / 11,199 B on both.
+  The coordinator's 2:15 PM ET rule makes the cut only if the 3-line size shows the arms are the doubling. It does not.
+- **The edit:** `eo-intrinsic-class`, `eo-core-class`, `eo-class-call`'s default arm and `eo-hof-fn-at?` return to
+  their form at 3a83be17f. Their answers are the same either way.
+- **Expected on the next pair:**
+  - the class answers are unchanged, so effect_rows stays 244/0;
+  - the size is within a few hundred bytes of pair 6's;
+  - the rx run goes only with the base's lk_compiler_key fix, merged from cb8901739ac.
 
 ## 0. The unit
 

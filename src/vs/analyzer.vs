@@ -8359,65 +8359,61 @@
 ;; reads them · 7 I/O, a scalar out · 8 another thread · 9 calls its fn arguments (eo-hof-call) · 11 builds a fn from
 ;; them · 12 deref · 13 reset! · 14 swap! · 15 identity · 16 a cell · 17 apply · 18 compare-and-set! · 20 I/O, a value
 ;; out · 21 reduce · 22 an update through a fn · 0 not in the roster (vs.macros' purity roster decides, eo-core-call).
-(defn eo-core-class-sp [nm]   ;; nm and a space: no literal of this table is a row's name (THE LINK's rule 3)
+(defn eo-core-class [nm]
   (cond
-    (or (= nm "+ ") (= nm "- ") (= nm "* ") (= nm "/ ") (= nm "inc ") (= nm "dec ") (= nm "= ") (= nm "== ")
-        (= nm "not= ")
-        (= nm "< ") (= nm "> ") (= nm "<= ") (= nm ">= ") (= nm "zero? ") (= nm "pos? ") (= nm "neg? ") (= nm "even? ")
-        (= nm "odd? ") (= nm "not ") (= nm "nil? ") (= nm "some? ") (= nm "true? ") (= nm "false? ") (= nm "count ")
-        (= nm "mod ") (= nm "rem ") (= nm "quot ") (= nm "max ") (= nm "min ") (= nm "abs ") (= nm "empty? ")
-        (= nm "contains? ") (= nm "identical? ") (= nm "compare ") (= nm "hash ")) 1
-    (or (= nm "number? ") (= nm "integer? ") (= nm "int? ") (= nm "pos-int? ") (= nm "neg-int? ") (= nm "nat-int? ")
-        (= nm "float? ") (= nm "double? ") (= nm "string? ") (= nm "keyword? ") (= nm "symbol? ") (= nm "boolean? ")
-        (= nm "char? ") (= nm "map? ") (= nm "vector? ") (= nm "set? ") (= nm "seq? ") (= nm "list? ") (= nm "coll? ")
-        (= nm "sequential? ") (= nm "associative? ") (= nm "counted? ") (= nm "fn? ") (= nm "ifn? ") (= nm "volatile? ")
-        (= nm "bit-and ") (= nm "bit-or ") (= nm "bit-xor ") (= nm "bit-not ") (= nm "bit-shift-left ")
-        (= nm "bit-shift-right ") (= nm "unsigned-bit-shift-right ") (= nm "bit-test ") (= nm "int ") (= nm "long ")
-        (= nm "double ") (= nm "num ") (= nm "char ") (= nm "boolean ") (= nm "keyword ") (= nm "unchecked-add ")
-        (= nm "unchecked-subtract ") (= nm "unchecked-multiply ") (= nm "unchecked-inc ") (= nm "unchecked-dec ")
-        (= nm "unchecked-negate ") (= nm "parse-long ") (= nm "parse-double ") (= nm "parse-boolean ")) 1
-    (or (= nm "first ") (= nm "second ") (= nm "last ") (= nm "peek ") (= nm "nth ") (= nm "get ") (= nm "ffirst ")
-        (= nm "fnext ") (= nm "key ") (= nm "val ") (= nm "get-in ") (= nm "find ") (= nm "ex-data ")
-        (= nm "ex-message ")) 2
-    (or (= nm "seq ") (= nm "rest ") (= nm "next ") (= nm "rseq ") (= nm "butlast ") (= nm "reverse ") (= nm "vals ")
-        (= nm "keys ") (= nm "subvec ") (= nm "take ") (= nm "drop ") (= nm "take-last ") (= nm "drop-last ")
-        (= nm "nthrest ") (= nm "nthnext ") (= nm "take-nth ") (= nm "distinct ") (= nm "dedupe ") (= nm "flatten ")
-        (= nm "interpose ") (= nm "interleave ") (= nm "concat ") (= nm "partition ") (= nm "partition-all ")
-        (= nm "split-at ") (= nm "zipmap ") (= nm "frequencies ") (= nm "select-keys ") (= nm "set ") (= nm "vec ")
-        (= nm "cycle ") (= nm "nnext ")) 3
-    (or (= nm "conj ") (= nm "assoc ") (= nm "dissoc ") (= nm "disj ") (= nm "pop ") (= nm "conj! ") (= nm "assoc! ")
-        (= nm "dissoc! ") (= nm "disj! ") (= nm "pop! ") (= nm "merge ") (= nm "persistent! ") (= nm "transient ")
-        (= nm "assoc-in ")) 4
-    (or (= nm "vector ") (= nm "list ") (= nm "hash-map ") (= nm "array-map ") (= nm "hash-set ") (= nm "sorted-map ")
-        (= nm "sorted-set ") (= nm "cons ") (= nm "repeat ") (= nm "list* ") (= nm "ex-info ")) 5
-    (or (= nm "str ") (= nm "subs ") (= nm "format ") (= nm "pr-str ") (= nm "prn-str ") (= nm "print-str ")
-        (= nm "range ")
-        (= nm "name ") (= nm "namespace ") (= nm "symbol ") (= nm "re-find ") (= nm "re-matches ") (= nm "re-seq ")
-        (= nm "re-pattern ") (= nm "gensym ") (= nm "empty ")) 6
-    (or (= nm "println ") (= nm "prn ") (= nm "print ") (= nm "pr ") (= nm "printf ") (= nm "newline ") (= nm "flush ")
-        (= nm "spit ") (= nm "rand ") (= nm "rand-int ")) 7
-    (or (= nm "slurp ") (= nm "read-line ") (= nm "read-string ") (= nm "rand-nth ") (= nm "shuffle ")
-        (= nm "random-sample ")) 20
-    (or (= nm "pmap ") (= nm "send ") (= nm "send-off ") (= nm "agent ") (= nm "future-call ") (= nm "pcalls ")) 8
-    (or (= nm "reduce ") (= nm "reduce-kv ")) 21
-    (or (= nm "update ") (= nm "update-in ") (= nm "into ") (= nm "merge-with ")) 22
-    (or (= nm "mapv ") (= nm "filterv ") (= nm "run! ") (= nm "some ") (= nm "every? ") (= nm "not-any? ")
-        (= nm "not-every? ") (= nm "group-by ") (= nm "sort-by ") (= nm "sort ") (= nm "max-key ") (= nm "min-key ")
-        (= nm "transduce ") (= nm "map ") (= nm "filter ") (= nm "remove ") (= nm "keep ") (= nm "keep-indexed ")
-        (= nm "map-indexed ") (= nm "mapcat ") (= nm "take-while ") (= nm "drop-while ") (= nm "partition-by ")
-        (= nm "iterate ") (= nm "repeatedly ") (= nm "reductions ") (= nm "sequence ") (= nm "eduction ")
-        (= nm "split-with ")) 9
-    (or (= nm "comp ") (= nm "partial ") (= nm "complement ") (= nm "juxt ") (= nm "fnil ") (= nm "every-pred ")
-        (= nm "some-fn ") (= nm "constantly ") (= nm "memoize ") (= nm "completing ")) 11
-    (= nm "deref ") 12
-    (or (= nm "reset! ") (= nm "vreset! ") (= nm "reset-vals! ")) 13
-    (or (= nm "swap! ") (= nm "vswap! ") (= nm "swap-vals! ")) 14
-    (or (= nm "identity ") (= nm "not-empty ")) 15
-    (or (= nm "atom ") (= nm "volatile! ")) 16
-    (or (= nm "apply ") (= nm "trampoline ")) 17
-    (= nm "compare-and-set! ") 18
+    (or (= nm "+") (= nm "-") (= nm "*") (= nm "/") (= nm "inc") (= nm "dec") (= nm "=") (= nm "==") (= nm "not=")
+        (= nm "<") (= nm ">") (= nm "<=") (= nm ">=") (= nm "zero?") (= nm "pos?") (= nm "neg?") (= nm "even?")
+        (= nm "odd?") (= nm "not") (= nm "nil?") (= nm "some?") (= nm "true?") (= nm "false?") (= nm "count")
+        (= nm "mod") (= nm "rem") (= nm "quot") (= nm "max") (= nm "min") (= nm "abs") (= nm "empty?")
+        (= nm "contains?") (= nm "identical?") (= nm "compare") (= nm "hash")) 1
+    (or (= nm "number?") (= nm "integer?") (= nm "int?") (= nm "pos-int?") (= nm "neg-int?") (= nm "nat-int?")
+        (= nm "float?") (= nm "double?") (= nm "string?") (= nm "keyword?") (= nm "symbol?") (= nm "boolean?")
+        (= nm "char?") (= nm "map?") (= nm "vector?") (= nm "set?") (= nm "seq?") (= nm "list?") (= nm "coll?")
+        (= nm "sequential?") (= nm "associative?") (= nm "counted?") (= nm "fn?") (= nm "ifn?") (= nm "volatile?")
+        (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor") (= nm "bit-not") (= nm "bit-shift-left")
+        (= nm "bit-shift-right") (= nm "unsigned-bit-shift-right") (= nm "bit-test") (= nm "int") (= nm "long")
+        (= nm "double") (= nm "num") (= nm "char") (= nm "boolean") (= nm "keyword") (= nm "unchecked-add")
+        (= nm "unchecked-subtract") (= nm "unchecked-multiply") (= nm "unchecked-inc") (= nm "unchecked-dec")
+        (= nm "unchecked-negate") (= nm "parse-long") (= nm "parse-double") (= nm "parse-boolean")) 1
+    (or (= nm "first") (= nm "second") (= nm "last") (= nm "peek") (= nm "nth") (= nm "get") (= nm "ffirst")
+        (= nm "fnext") (= nm "key") (= nm "val") (= nm "get-in") (= nm "find") (= nm "ex-data") (= nm "ex-message")) 2
+    (or (= nm "seq") (= nm "rest") (= nm "next") (= nm "rseq") (= nm "butlast") (= nm "reverse") (= nm "vals")
+        (= nm "keys") (= nm "subvec") (= nm "take") (= nm "drop") (= nm "take-last") (= nm "drop-last")
+        (= nm "nthrest") (= nm "nthnext") (= nm "take-nth") (= nm "distinct") (= nm "dedupe") (= nm "flatten")
+        (= nm "interpose") (= nm "interleave") (= nm "concat") (= nm "partition") (= nm "partition-all")
+        (= nm "split-at") (= nm "zipmap") (= nm "frequencies") (= nm "select-keys") (= nm "set") (= nm "vec")
+        (= nm "cycle") (= nm "nnext")) 3
+    (or (= nm "conj") (= nm "assoc") (= nm "dissoc") (= nm "disj") (= nm "pop") (= nm "conj!") (= nm "assoc!")
+        (= nm "dissoc!") (= nm "disj!") (= nm "pop!") (= nm "merge") (= nm "persistent!") (= nm "transient")
+        (= nm "assoc-in")) 4
+    (or (= nm "vector") (= nm "list") (= nm "hash-map") (= nm "array-map") (= nm "hash-set") (= nm "sorted-map")
+        (= nm "sorted-set") (= nm "cons") (= nm "repeat") (= nm "list*") (= nm "ex-info")) 5
+    (or (= nm "str") (= nm "subs") (= nm "format") (= nm "pr-str") (= nm "prn-str") (= nm "print-str") (= nm "range")
+        (= nm "name") (= nm "namespace") (= nm "symbol") (= nm "re-find") (= nm "re-matches") (= nm "re-seq")
+        (= nm "re-pattern") (= nm "gensym") (= nm "empty")) 6
+    (or (= nm "println") (= nm "prn") (= nm "print") (= nm "pr") (= nm "printf") (= nm "newline") (= nm "flush")
+        (= nm "spit") (= nm "rand") (= nm "rand-int")) 7
+    (or (= nm "slurp") (= nm "read-line") (= nm "read-string") (= nm "rand-nth") (= nm "shuffle")
+        (= nm "random-sample")) 20
+    (or (= nm "pmap") (= nm "send") (= nm "send-off") (= nm "agent") (= nm "future-call") (= nm "pcalls")) 8
+    (or (= nm "reduce") (= nm "reduce-kv")) 21
+    (or (= nm "update") (= nm "update-in") (= nm "into") (= nm "merge-with")) 22
+    (or (= nm "mapv") (= nm "filterv") (= nm "run!") (= nm "some") (= nm "every?") (= nm "not-any?")
+        (= nm "not-every?") (= nm "group-by") (= nm "sort-by") (= nm "sort") (= nm "max-key") (= nm "min-key")
+        (= nm "transduce") (= nm "map") (= nm "filter") (= nm "remove") (= nm "keep") (= nm "keep-indexed")
+        (= nm "map-indexed") (= nm "mapcat") (= nm "take-while") (= nm "drop-while") (= nm "partition-by")
+        (= nm "iterate") (= nm "repeatedly") (= nm "reductions") (= nm "sequence") (= nm "eduction")
+        (= nm "split-with")) 9
+    (or (= nm "comp") (= nm "partial") (= nm "complement") (= nm "juxt") (= nm "fnil") (= nm "every-pred")
+        (= nm "some-fn") (= nm "constantly") (= nm "memoize") (= nm "completing")) 11
+    (= nm "deref") 12
+    (or (= nm "reset!") (= nm "vreset!") (= nm "reset-vals!")) 13
+    (or (= nm "swap!") (= nm "vswap!") (= nm "swap-vals!")) 14
+    (or (= nm "identity") (= nm "not-empty")) 15
+    (or (= nm "atom") (= nm "volatile!")) 16
+    (or (= nm "apply") (= nm "trampoline")) 17
+    (= nm "compare-and-set!") 18
     :else 0))
-(defn eo-core-class [nm] (eo-core-class-sp (str nm " ")))
 ;; the structural heads: each read by its own rule in eo-struct, never expanded
 (defn eo-struct? [nm]
   (or (= nm "quote") (= nm "comment") (= nm "var") (= nm "if") (= nm "if-not") (= nm "do") (= nm "when")
@@ -8619,165 +8615,155 @@
 ;; reference, `any` by §2.1), make-reader-all ($mkra also empties the reader's symbol-meta table, slot 456: a cell
 ;; this vocabulary cannot name).
 ;; A leaf with no row is unknown (`any`).
-(defn eo-intrinsic-class-sp [nm]   ;; nm and a space: no literal of this table is a row's name (THE LINK's rule 3)
+(defn eo-intrinsic-class [nm]
   (cond
-    (or (= nm "form-count ") (= nm "scope-form-count ") (= nm "js-length ") (= nm "vs.form-runtime/formCount ")
-        (= nm "form-list? ") (= nm "form-vector? ") (= nm "form-map? ") (= nm "reader-symbol? ")
-        (= nm "reader-keyword? ") (= nm "analyzer-string? ") (= nm "string-length ") (= nm "string-starts-with? ")
-        (= nm "vs.reader-host/isList ") (= nm "vs.form-runtime/isList ") (= nm "vs.reader-host/isVector ")
-        (= nm "vs.form-runtime/isVector ") (= nm "vs.reader-host/isSet ") (= nm "vs.analyzer/form-set? ")
-        (= nm "type-byte ") (= nm "frame-count ")) 1
-    (or (= nm "polymorphic-count ") (= nm "js-string? ") (= nm "quote-not-object? ") (= nm "js-array? ")
-        (= nm "quote-array? ") (= nm "reader-array? ") (= nm "object-or-form? ") (= nm "ref-instance? ")
-        (= nm "cons-instance? ") (= nm "lazy-seq-instance? ") (= nm "eof-sentinel? ") (= nm "skip-sentinel? ")
-        (= nm "splice-marker? ") (= nm "string-ends-with? ") (= nm "js-nan? ")) 1
-    (or (= nm "vs.core/rt-nil ") (= nm "vs.core/rt-nil? ") (= nm "vs.core/rt-map? ") (= nm "vs.core/rt-truthy? ")
-        (= nm "vs.core/rt-str-byte? ") (= nm "vs.core/rt-strlen ") (= nm "vs.core/rt-vcount ")
-        (= nm "vs.core/rt-kstat-at ") (= nm "vs.core/num-add ") (= nm "vs.core/num-long ")) 1
-    (or (= nm "vs.core/num-sub ") (= nm "vs.core/num-mul ") (= nm "vs.core/num-lt ") (= nm "vs.core/num-band ")
-        (= nm "vs.core/rt-floor-div ") (= nm "vs.core/rt-num ") (= nm "vs.core/rt-num? ") (= nm "vs.core/rt-str? ")
-        (= nm "vs.core/rt-text? ") (= nm "vs.core/rt-lazy? ") (= nm "vs.core/rt-seqkind ") (= nm "vs.core/rt-seqn ")
-        (= nm "vs.core/rt-hof-len ") (= nm "vs.core/rt-str-find ") (= nm "vs.core/rt-sym? ") (= nm "vs.core/rt-set? ")
-        (= nm "vs.core/rt-kw? ") (= nm "vs.core/num-ge ") (= nm "vs.core/rt-char-of-code ") (= nm "vs.core/rt-var? ")
-        (= nm "vs.core/num-addp ")) 1
-    (or (= nm "vs.core/num-subp ") (= nm "vs.core/num-mulp ") (= nm "vs.core/num-min ") (= nm "vs.core/num-max ")
-        (= nm "vs.core/num-div ") (= nm "vs.core/num-shr ") (= nm "vs.core/rt-sorted? ") (= nm "vs.core/rt-ident? ")
-        (= nm "vs.core/rt-thrown? ") (= nm "vs.core/rt-count ") (= nm "vs.core/rt-raw? ") (= nm "vs.core/rt-char? ")
-        (= nm "vs.core/rt-trunc ") (= nm "vs.core/rt-rec-struct? ") (= nm "vs.core/rt-klist? ")
-        (= nm "vs.core/rt-char-code ") (= nm "vs.core/rt-vec? ") (= nm "vs.core/rt-nkind ") (= nm "vs.core/rt-idx ")
-        (= nm "vs.core/rt-typed-kind ") (= nm "vs.core/rt-strlen-gt? ") (= nm "vs.core/rt-nan? ")
-        (= nm "vs.core/rt-transient? ") (= nm "vs.core/rt-str-byte-at ") (= nm "vs.core/rt-fn? ")
-        (= nm "vs.core/rt-cell? ")
-        (= nm "vs.core/rt-kvec? ") (= nm "vs.core/rt-kroot? ") (= nm "vs.core/rt-bigint? ")
-        (= nm "vs.core/rt-arr-kind ")
-        (= nm "vs.core/rt-text-count ") (= nm "vs.core/rt-acc? ") (= nm "vs.core/rt-struct-shape ")) 1
-    (or (= nm "vs.core/rt-vec-in? ") (= nm "vs.core/rt-finite? ") (= nm "vs.core/rt-bool? ") (= nm "vs.core/rt-float? ")
-        (= nm "vs.core/rt-int32? ") (= nm "vs.core/rt-mfn? ") (= nm "vs.core/rt-regex? ") (= nm "vs.core/rt-ns? ")
-        (= nm "vs.core/rt-xf? ") (= nm "vs.core/rt-seqview? ") (= nm "vs.core/rt-map-entry? ") (= nm "vs.core/rt-bin? ")
-        (= nm "vs.core/rt-long? ") (= nm "vs.core/rt-cons? ") (= nm "vs.core/rt-vfn? ") (= nm "vs.core/rt-tuple? ")
-        (= nm "vs.core/rt-array-map? ") (= nm "vs.core/rt-same? ") (= nm "vs.core/rt-ch-code ")
-        (= nm "vs.core/rt-trunc-div ")
-        (= nm "vs.core/rt-bin-len ") (= nm "vs.core/rt-xf-kind ") (= nm "vs.core/rt-str-find-last ")
-        (= nm "vs.core/rt-isint? ") (= nm "vs.core/rt-fc ") (= nm "vs.core/alength ")) 1
-    (or (= nm "vs.core/num-gt ") (= nm "vs.core/num-le ") (= nm "vs.core/num-bor ") (= nm "vs.core/num-shl ")
-        (= nm "vs.core/rt-addr ") (= nm "vs.core/rt-int ") (= nm "vs.core/rt-state-fcount ")
-        (= nm "vs.core/rt-map-has? ")
-        (= nm "vs.core/rt-blob-off ") (= nm "vs.core/vector-count ")) 1
-    (or (= nm "vs.core/vector-nth-arm ") (= nm "vs.core/rt-hm-get3 ") (= nm "vs.core/hash-map-get-arm ")
-        (= nm "vs.core/rt-clo-name ") (= nm "vs.core/rt-aget1 ")) 2
-    (or (= nm "vs.core/rt-xf-new ") (= nm "vs.core/rt-vfn ") (= nm "vs.core/rt-setof ") (= nm "vs.core/rt-vslice ")) 3
-    (or (= nm "vs.core/rt-map-assoc ") (= nm "vs.core/rt-map-dissoc ") (= nm "vs.core/rt-set-assoc ")
-        (= nm "vs.core/rt-vconj-lin ") (= nm "vs.core/rt-lconj ") (= nm "vs.core/rt-transient ")) 4
-    (or (= nm "vs.core/rt-xf-new-n ") (= nm "vs.core/rt-cs-split ") (= nm "vs.core/rt-byte ")
-        (= nm "vs.core/rt-acc-sized ")) 6
-    (= nm "vs.core/rt-atom-write! ") 13
-    (= nm "vs.core/rt-stream-set! ") 29
-    (or (= nm "js/kr.runtime_atom_p ") (= nm "js/kr.runtime_volatile_p ") (= nm "js/kr.runtime_box_i32 ")
-        (= nm "vs.core/__vs-amContains ")) 1
-    (or (= nm "vs.core/list-peek-arm ") (= nm "vs.core/__vs-amGetArm ")) 2
-    (or (= nm "vs.core/__vs-hmKeysArm ") (= nm "vs.core/__vs-amKeysArm ") (= nm "vs.core/__vs-setSeqArm ")
-        (= nm "vs.core/__vs-listSeqArm ")) 3
-    (= nm "js/kr.runtime_deref ") 12
-    (= nm "vs.core/rt-strput ") 24
-    (or (= nm "vs.core/rt-arr-kind! ") (= nm "vs.core/rt-cons-mark! ")) 28
-    (= nm "vs.core/rt-rethrow ") 30
-    (or (= nm "js/Array.isArray ") (= nm "js/Number.isFinite ") (= nm "js/Number.isNaN ") (= nm "js/Object.is ")
-        (= nm "js/Math.trunc ") (= nm "js/Math.abs ") (= nm "vs.form-runtime/isNumberForm ")) 1
-    (= nm "aget ") 2
-    (= nm "vs.reader-host/keyword ") 6
-    (or (= nm "vs.core/num-cast ") (= nm "vs.core/num-bxor ") (= nm "vs.core/num-bandn ")
-        (= nm "vs.core/rt-extcid-core ") (= nm "vs.core/rt-persisted? ") (= nm "vs.core/char-code-at-0 ")
-        (= nm "vs.core/rt-coll-map-has? ")) 1
-    (or (= nm "vs.core/rt-map-keys ") (= nm "vs.core/rt-array-zipmap ") (= nm "vs.core/rt-hash-zipmap ")
-        (= nm "vs.core/rt-fobj-jxt ")) 3
-    (= nm "vs.core/rt-coll-map-dissoc ") 4
-    (= nm "vs.core/rt-scatn ") 6
-    (= nm "vs.core/rt-nano-time ") 7
-    (= nm "vs.core/rt-calln ") 17
-    (= nm "vs.core/rt-str-hash32 ") 1
-    (= nm "vs.core/rt-thrown-value ") 2
-    (= nm "vs.core/rt-map-vals ") 3
-    (= nm "vs.core/rt-transient-assoc ") 4
-    (= nm "vs.core/rt-stream-ref ") 12
-    (or (= nm "vs.core/list-count ") (= nm "vs.core/rt-form-tag? ") (= nm "vs.core/rt-form-in? ")) 1
-    (= nm "vs.core/vector-nth2 ") 2
-    (or (= nm "vs.core/__vs-hmValsArm ") (= nm "vs.core/rt-seq-from-raw ")) 3
-    (= nm "vs.core/rt-mfn-new ") 5
-    (or (= nm "vs.core/rt-kw-str ") (= nm "vs.core/rt-text-subs2 ") (= nm "vs.core/rt-strleaf ")) 6
-    (= nm "vs.core/rt-thread-id ") 7
-    (or (= nm "vs.core/hash-map-count ") (= nm "vs.core/__vs-amCount ") (= nm "vs.core/hash-map-has-arm ")
-        (= nm "vs.core/set-has-arm ") (= nm "vs.core/num-int ") (= nm "vs.core/num-double ") (= nm "vs.core/num-zero? ")
-        (= nm "vs.core/num-neg? ") (= nm "vs.core/num-quot ") (= nm "vs.core/rt-class-block-size ")
-        (= nm "vs.core/rt-xnum? ") (= nm "vs.core/rt-ratio? ") (= nm "vs.core/rt-bigdec? ")
-        (= nm "vs.core/rt-vecform? ")
-        (= nm "vs.core/rt-state-acc-has? ") (= nm "vs.core/rt-xf-argn ") (= nm "vs.core/rt-kw-of ")
-        (= nm "vs.core/rt-kw-find ")) 1
-    (= nm "vs.core/rt-text-subs3 ") 6
-    (= nm "vs.core/num-rand ") 7
-    (= nm "vs.core/rt-stream-kind ") 12
-    (or (= nm "vs.core/num-equiv ") (= nm "vs.core/num-ushr ") (= nm "vs.core/num-rem ") (= nm "vs.core/set-count ")
-        (= nm "vs.core/vector-has-index-arm ") (= nm "vs.core/rt-struct-index ") (= nm "vs.core/rt-type-word ")
-        (= nm "vs.core/rt-extcid-version ") (= nm "vs.core/rt-extcid-inner-off ")
-        (= nm "vs.core/rt-extcid-version-off ") (= nm "vs.core/rt-extcid-flags-off ")
-        (= nm "vs.core/rt-extcid-f-active ") (= nm "vs.core/rt-mnum? ") (= nm "vs.core/rt-bin-ubyte ")) 1
-    (or (= nm "vs.core/rt-root-meta ") (= nm "vs.core/rt-get-door ")) 2
-    (or (= nm "vs.core/__vs-amValsArm ") (= nm "vs.core/rt-zipmap ")) 3
-    (= nm "vs.core/rt-transient-dissoc ") 4
-    (or (= nm "vs.core/rt-xnum-pr ") (= nm "vs.core/rt-mnum-pr ") (= nm "vs.core/rt-ch-pr ")
-        (= nm "vs.core/rt-re-pattern ")) 6
-    (or (= nm "vs.core/host-type-of ") (= nm "vs.core/rt-int-key? ") (= nm "vs.core/rt-ktag ")
-        (= nm "vs.core/num-pos? ")
-        (= nm "vs.core/num-float ") (= nm "vs.core/rt-range-n ") (= nm "vs.core/rt-compare ")
-        (= nm "vs.core/rt-acc-empty? ") (= nm "vs.core/rt-parse-dbl ")) 1
-    (or (= nm "vs.core/__vs-setGetArm ") (= nm "vs.core/rt-sorted-cmp ")) 2
-    (= nm "vs.core/rt-fobj-cst ") 11
-    (or (= nm "vs.core/num-bigint ") (= nm "vs.core/num-byte ") (= nm "vs.core/num-ubyte ") (= nm "vs.core/num-ushort ")
-        (= nm "vs.core/num-uint ") (= nm "vs.core/num-ulong ") (= nm "vs.core/num-numerator ")
-        (= nm "vs.core/num-denominator ") (= nm "vs.core/num-mod ") (= nm "vs.core/rt-litkind ")
-        (= nm "vs.core/rt-f32 ")
-        (= nm "vs.core/rt-kwblk? ") (= nm "vs.core/rt-form? ") (= nm "vs.core/rt-stream? ")
-        (= nm "vs.core/rt-mix-coll-hash ") (= nm "vs.core/rt-hash-combine ") (= nm "vs.core/rt-sorted-compare ")
-        (= nm "vs.core/rt-sorted-seek ") (= nm "vs.core/rt-kw-text ") (= nm "vs.core/rt-extcid-sha-off ")
-        (= nm "vs.core/rt-xlit ") (= nm "vs.core/rt-pint ")) 1
-    (= nm "vs.core/rt-bigf-bign ") 2
-    (or (= nm "vs.core/rt-bin-str ") (= nm "vs.core/rt-rgxl ")) 6
-    (or (= nm "vs.core/rt-accvec ") (= nm "vs.core/rt-seq-from ") (= nm "vs.core/rt-lix ") (= nm "vs.core/rt-acclist ")
-        (= nm "vs.core/rt-map-entry ")) 3
-    (or (= nm "form-nth ") (= nm "js-nth ") (= nm "polymorphic-nth ") (= nm "vs.form-runtime/formNth ")
-        (= nm "vs.reader/aget-slab ") (= nm "vs.core/rt-seqat ") (= nm "vs.core/rt-hof-at ")
-        (= nm "vs.core/rt-struct-get ") (= nm "vs.core/rt-cell-first ") (= nm "vs.core/rt-cell-rest ")
-        (= nm "vs.core/aget ")
-        (= nm "vs.core/rt-fnth ") (= nm "vs.core/rt-xf-arg ") (= nm "vs.core/rt-ns-name ")) 2
-    (or (= nm "vs.analyzer/reader-accum-push ") (= nm "vs.reader/reader-accum-push ")
-        (= nm "vs.ir/reader-accum-push ") (= nm "vs.kernel-collections/reader_accum_push ")
-        (= nm "vs.analyzer/make-list ") (= nm "vs.reader/make-list ") (= nm "vs.form-runtime/makeList ")
-        (= nm "vs.analyzer/make-vector ") (= nm "vs.reader/make-vector ") (= nm "vs.form-runtime/makeVector ")
-        (= nm "vs.core/rt-accpush ") (= nm "vs.core/rt-vconj ") (= nm "vs.core/rt-passoc ")) 4
-    (or (= nm "vs.analyzer/reader-accum-new ") (= nm "vs.reader/reader-accum-new ") (= nm "vs.ir/reader-accum-new ")
-        (= nm "vs.kernel-collections/reader_accum_new ") (= nm "vs.analyzer/reader-symbol ")
-        (= nm "vs.reader/reader-symbol ") (= nm "vs.reader-host/sym ") (= nm "reader-symbol-name ")
-        (= nm "reader-symbol-ns ") (= nm "substring-from ") (= nm "vs.core/rt-accnew ") (= nm "vs.core/rt-map0 ")
-        (= nm "vs.core/rt-vec0 ") (= nm "vs.core/rt-scat ") (= nm "vs.core/rt-ssub ") (= nm "vs.reader/cursor-slice ")
-        (= nm "vs.core/rt-mksym2 ") (= nm "vs.core/__vs-strConcat ") (= nm "vs.core/rt-list0 ")
-        (= nm "vs.core/js-typeof ") (= nm "vs.core/rt-ssub-r ") (= nm "vs.core/rt-jstype ")
-        (= nm "vs.core/rt-struct-alloc ")
-        (= nm "vs.core/rt-struct-alloc-t ") (= nm "vs.core/rt-sorted-map0 ") (= nm "vs.core/rt-sorted-set0 ")
-        (= nm "frame-create ") (= nm "string-concat-3 ")) 6
-    (or (= nm "vs.core/rt-atom-peek ") (= nm "frame-slot-offset ") (= nm "frame-slot-string ")) 12
-    (or (= nm "vs.core/rt-atom-new ") (= nm "vs.core/rt-volatile-new ")) 16
-    (or (= nm "vs.core/rt-call0 ") (= nm "vs.core/rt-call1 ") (= nm "vs.core/rt-call2 ") (= nm "vs.core/rt-call3 ")) 17
-    (= nm "vs.reader/make-reader ") 16
-    (or (= nm "vs.reader/cursor-pos ") (= nm "vs.reader/cursor-peek-byte ") (= nm "vs.reader/cursor-at-end? ")
-        (= nm "frame-slot-int ")) 23
-    (= nm "vs.reader/cursor-advance-byte ") 24
-    (or (= nm "vs.reader/cursor-peek ") (= nm "vs.reader/cursor-loc ")) 25
-    (= nm "vs.reader/cursor-advance ") 26
-    (or (= nm "vs.reader/reader-error! ") (= nm "vs.reader/eof-error! ") (= nm "vs.reader/eof-error-after-hash! ")) 27
-    (or (= nm "vs.core/rt-struct-set-mut ") (= nm "frame-set-slot-int ") (= nm "frame-set-slot-offset ")
-        (= nm "frame-set-slot-string ")) 28
-    (= nm "vs.core/rt-acc-set ") 29
+    (or (= nm "form-count") (= nm "scope-form-count") (= nm "js-length") (= nm "vs.form-runtime/formCount")
+        (= nm "form-list?") (= nm "form-vector?") (= nm "form-map?") (= nm "reader-symbol?")
+        (= nm "reader-keyword?") (= nm "analyzer-string?") (= nm "string-length") (= nm "string-starts-with?")
+        (= nm "vs.reader-host/isList") (= nm "vs.form-runtime/isList") (= nm "vs.reader-host/isVector")
+        (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")
+        (= nm "type-byte") (= nm "frame-count")) 1
+    (or (= nm "polymorphic-count") (= nm "js-string?") (= nm "quote-not-object?") (= nm "js-array?")
+        (= nm "quote-array?") (= nm "reader-array?") (= nm "object-or-form?") (= nm "ref-instance?")
+        (= nm "cons-instance?") (= nm "lazy-seq-instance?") (= nm "eof-sentinel?") (= nm "skip-sentinel?")
+        (= nm "splice-marker?") (= nm "string-ends-with?") (= nm "js-nan?")) 1
+    (or (= nm "vs.core/rt-nil") (= nm "vs.core/rt-nil?") (= nm "vs.core/rt-map?") (= nm "vs.core/rt-truthy?")
+        (= nm "vs.core/rt-str-byte?") (= nm "vs.core/rt-strlen") (= nm "vs.core/rt-vcount")
+        (= nm "vs.core/rt-kstat-at") (= nm "vs.core/num-add") (= nm "vs.core/num-long")) 1
+    (or (= nm "vs.core/num-sub") (= nm "vs.core/num-mul") (= nm "vs.core/num-lt") (= nm "vs.core/num-band")
+        (= nm "vs.core/rt-floor-div") (= nm "vs.core/rt-num") (= nm "vs.core/rt-num?") (= nm "vs.core/rt-str?")
+        (= nm "vs.core/rt-text?") (= nm "vs.core/rt-lazy?") (= nm "vs.core/rt-seqkind") (= nm "vs.core/rt-seqn")
+        (= nm "vs.core/rt-hof-len") (= nm "vs.core/rt-str-find") (= nm "vs.core/rt-sym?") (= nm "vs.core/rt-set?")
+        (= nm "vs.core/rt-kw?") (= nm "vs.core/num-ge") (= nm "vs.core/rt-char-of-code") (= nm "vs.core/rt-var?")
+        (= nm "vs.core/num-addp")) 1
+    (or (= nm "vs.core/num-subp") (= nm "vs.core/num-mulp") (= nm "vs.core/num-min") (= nm "vs.core/num-max")
+        (= nm "vs.core/num-div") (= nm "vs.core/num-shr") (= nm "vs.core/rt-sorted?") (= nm "vs.core/rt-ident?")
+        (= nm "vs.core/rt-thrown?") (= nm "vs.core/rt-count") (= nm "vs.core/rt-raw?") (= nm "vs.core/rt-char?")
+        (= nm "vs.core/rt-trunc") (= nm "vs.core/rt-rec-struct?") (= nm "vs.core/rt-klist?")
+        (= nm "vs.core/rt-char-code") (= nm "vs.core/rt-vec?") (= nm "vs.core/rt-nkind") (= nm "vs.core/rt-idx")
+        (= nm "vs.core/rt-typed-kind") (= nm "vs.core/rt-strlen-gt?") (= nm "vs.core/rt-nan?")
+        (= nm "vs.core/rt-transient?") (= nm "vs.core/rt-str-byte-at") (= nm "vs.core/rt-fn?") (= nm "vs.core/rt-cell?")
+        (= nm "vs.core/rt-kvec?") (= nm "vs.core/rt-kroot?") (= nm "vs.core/rt-bigint?") (= nm "vs.core/rt-arr-kind")
+        (= nm "vs.core/rt-text-count") (= nm "vs.core/rt-acc?") (= nm "vs.core/rt-struct-shape")) 1
+    (or (= nm "vs.core/rt-vec-in?") (= nm "vs.core/rt-finite?") (= nm "vs.core/rt-bool?") (= nm "vs.core/rt-float?")
+        (= nm "vs.core/rt-int32?") (= nm "vs.core/rt-mfn?") (= nm "vs.core/rt-regex?") (= nm "vs.core/rt-ns?")
+        (= nm "vs.core/rt-xf?") (= nm "vs.core/rt-seqview?") (= nm "vs.core/rt-map-entry?") (= nm "vs.core/rt-bin?")
+        (= nm "vs.core/rt-long?") (= nm "vs.core/rt-cons?") (= nm "vs.core/rt-vfn?") (= nm "vs.core/rt-tuple?")
+        (= nm "vs.core/rt-array-map?") (= nm "vs.core/rt-same?") (= nm "vs.core/rt-ch-code") (= nm "vs.core/rt-trunc-div")
+        (= nm "vs.core/rt-bin-len") (= nm "vs.core/rt-xf-kind") (= nm "vs.core/rt-str-find-last")
+        (= nm "vs.core/rt-isint?") (= nm "vs.core/rt-fc") (= nm "vs.core/alength")) 1
+    (or (= nm "vs.core/num-gt") (= nm "vs.core/num-le") (= nm "vs.core/num-bor") (= nm "vs.core/num-shl")
+        (= nm "vs.core/rt-addr") (= nm "vs.core/rt-int") (= nm "vs.core/rt-state-fcount") (= nm "vs.core/rt-map-has?")
+        (= nm "vs.core/rt-blob-off") (= nm "vs.core/vector-count")) 1
+    (or (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3") (= nm "vs.core/hash-map-get-arm")
+        (= nm "vs.core/rt-clo-name") (= nm "vs.core/rt-aget1")) 2
+    (or (= nm (subs "vs.core/rt-xf-new " 0 17)) (= nm (subs "vs.core/rt-vfn " 0 14)) (= nm "vs.core/rt-setof") (= nm "vs.core/rt-vslice")) 3
+    (or (= nm "vs.core/rt-map-assoc") (= nm "vs.core/rt-map-dissoc") (= nm "vs.core/rt-set-assoc")
+        (= nm "vs.core/rt-vconj-lin") (= nm "vs.core/rt-lconj") (= nm "vs.core/rt-transient")) 4
+    (or (= nm (subs "vs.core/rt-xf-new-n " 0 19)) (= nm "vs.core/rt-cs-split") (= nm "vs.core/rt-byte")
+        (= nm "vs.core/rt-acc-sized")) 6
+    (= nm "vs.core/rt-atom-write!") 13
+    (= nm "vs.core/rt-stream-set!") 29
+    (or (= nm "js/kr.runtime_atom_p") (= nm "js/kr.runtime_volatile_p") (= nm "js/kr.runtime_box_i32")
+        (= nm "vs.core/__vs-amContains")) 1
+    (or (= nm "vs.core/list-peek-arm") (= nm "vs.core/__vs-amGetArm")) 2
+    (or (= nm "vs.core/__vs-hmKeysArm") (= nm "vs.core/__vs-amKeysArm") (= nm "vs.core/__vs-setSeqArm")
+        (= nm "vs.core/__vs-listSeqArm")) 3
+    (= nm "js/kr.runtime_deref") 12
+    (= nm "vs.core/rt-strput") 24
+    (or (= nm "vs.core/rt-arr-kind!") (= nm "vs.core/rt-cons-mark!")) 28
+    (= nm "vs.core/rt-rethrow") 30
+    (or (= nm "js/Array.isArray") (= nm "js/Number.isFinite") (= nm "js/Number.isNaN") (= nm "js/Object.is")
+        (= nm "js/Math.trunc") (= nm "js/Math.abs") (= nm "vs.form-runtime/isNumberForm")) 1
+    (= nm "aget") 2
+    (= nm "vs.reader-host/keyword") 6
+    (or (= nm "vs.core/num-cast") (= nm "vs.core/num-bxor") (= nm "vs.core/num-bandn")
+        (= nm "vs.core/rt-extcid-core") (= nm "vs.core/rt-persisted?") (= nm "vs.core/char-code-at-0")
+        (= nm "vs.core/rt-coll-map-has?")) 1
+    (or (= nm "vs.core/rt-map-keys") (= nm "vs.core/rt-array-zipmap") (= nm "vs.core/rt-hash-zipmap")
+        (= nm "vs.core/rt-fobj-jxt")) 3
+    (= nm "vs.core/rt-coll-map-dissoc") 4
+    (= nm "vs.core/rt-scatn") 6
+    (= nm "vs.core/rt-nano-time") 7
+    (= nm "vs.core/rt-calln") 17
+    (= nm "vs.core/rt-str-hash32") 1
+    (= nm "vs.core/rt-thrown-value") 2
+    (= nm "vs.core/rt-map-vals") 3
+    (= nm "vs.core/rt-transient-assoc") 4
+    (= nm "vs.core/rt-stream-ref") 12
+    (or (= nm "vs.core/list-count") (= nm "vs.core/rt-form-tag?") (= nm "vs.core/rt-form-in?")) 1
+    (= nm "vs.core/vector-nth2") 2
+    (or (= nm "vs.core/__vs-hmValsArm") (= nm "vs.core/rt-seq-from-raw")) 3
+    (= nm (subs "vs.core/rt-mfn-new " 0 18)) 5
+    (or (= nm "vs.core/rt-kw-str") (= nm "vs.core/rt-text-subs2") (= nm "vs.core/rt-strleaf")) 6
+    (= nm "vs.core/rt-thread-id") 7
+    (or (= nm "vs.core/hash-map-count") (= nm "vs.core/__vs-amCount") (= nm "vs.core/hash-map-has-arm")
+        (= nm "vs.core/set-has-arm") (= nm "vs.core/num-int") (= nm "vs.core/num-double") (= nm "vs.core/num-zero?")
+        (= nm "vs.core/num-neg?") (= nm "vs.core/num-quot") (= nm "vs.core/rt-class-block-size")
+        (= nm "vs.core/rt-xnum?") (= nm "vs.core/rt-ratio?") (= nm "vs.core/rt-bigdec?") (= nm "vs.core/rt-vecform?")
+        (= nm "vs.core/rt-state-acc-has?") (= nm "vs.core/rt-xf-argn") (= nm "vs.core/rt-kw-of")
+        (= nm "vs.core/rt-kw-find")) 1
+    (= nm "vs.core/rt-text-subs3") 6
+    (= nm "vs.core/num-rand") 7
+    (= nm "vs.core/rt-stream-kind") 12
+    (or (= nm "vs.core/num-equiv") (= nm "vs.core/num-ushr") (= nm "vs.core/num-rem") (= nm "vs.core/set-count")
+        (= nm "vs.core/vector-has-index-arm") (= nm "vs.core/rt-struct-index") (= nm "vs.core/rt-type-word")
+        (= nm "vs.core/rt-extcid-version") (= nm "vs.core/rt-extcid-inner-off")
+        (= nm "vs.core/rt-extcid-version-off") (= nm "vs.core/rt-extcid-flags-off")
+        (= nm "vs.core/rt-extcid-f-active") (= nm "vs.core/rt-mnum?") (= nm "vs.core/rt-bin-ubyte")) 1
+    (or (= nm "vs.core/rt-root-meta") (= nm "vs.core/rt-get-door")) 2
+    (or (= nm "vs.core/__vs-amValsArm") (= nm "vs.core/rt-zipmap")) 3
+    (= nm "vs.core/rt-transient-dissoc") 4
+    (or (= nm "vs.core/rt-xnum-pr") (= nm "vs.core/rt-mnum-pr") (= nm "vs.core/rt-ch-pr")
+        (= nm "vs.core/rt-re-pattern")) 6
+    (or (= nm "vs.core/host-type-of") (= nm "vs.core/rt-int-key?") (= nm "vs.core/rt-ktag") (= nm "vs.core/num-pos?")
+        (= nm "vs.core/num-float") (= nm "vs.core/rt-range-n") (= nm "vs.core/rt-compare")
+        (= nm "vs.core/rt-acc-empty?") (= nm "vs.core/rt-parse-dbl")) 1
+    (or (= nm "vs.core/__vs-setGetArm") (= nm "vs.core/rt-sorted-cmp")) 2
+    (= nm "vs.core/rt-fobj-cst") 11
+    (or (= nm "vs.core/num-bigint") (= nm "vs.core/num-byte") (= nm "vs.core/num-ubyte") (= nm "vs.core/num-ushort")
+        (= nm "vs.core/num-uint") (= nm "vs.core/num-ulong") (= nm "vs.core/num-numerator")
+        (= nm "vs.core/num-denominator") (= nm "vs.core/num-mod") (= nm "vs.core/rt-litkind") (= nm "vs.core/rt-f32")
+        (= nm "vs.core/rt-kwblk?") (= nm "vs.core/rt-form?") (= nm "vs.core/rt-stream?")
+        (= nm "vs.core/rt-mix-coll-hash") (= nm "vs.core/rt-hash-combine") (= nm "vs.core/rt-sorted-compare")
+        (= nm "vs.core/rt-sorted-seek") (= nm "vs.core/rt-kw-text") (= nm "vs.core/rt-extcid-sha-off")
+        (= nm "vs.core/rt-xlit") (= nm "vs.core/rt-pint")) 1
+    (= nm "vs.core/rt-bigf-bign") 2
+    (or (= nm "vs.core/rt-bin-str") (= nm "vs.core/rt-rgxl")) 6
+    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
+        (= nm "vs.core/rt-map-entry")) 3
+    (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
+        (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
+        (= nm "vs.core/rt-struct-get") (= nm "vs.core/rt-cell-first") (= nm "vs.core/rt-cell-rest") (= nm "vs.core/aget")
+        (= nm "vs.core/rt-fnth") (= nm "vs.core/rt-xf-arg") (= nm "vs.core/rt-ns-name")) 2
+    (or (= nm "vs.analyzer/reader-accum-push") (= nm "vs.reader/reader-accum-push")
+        (= nm "vs.ir/reader-accum-push") (= nm "vs.kernel-collections/reader_accum_push")
+        (= nm "vs.analyzer/make-list") (= nm "vs.reader/make-list") (= nm "vs.form-runtime/makeList")
+        (= nm "vs.analyzer/make-vector") (= nm "vs.reader/make-vector") (= nm "vs.form-runtime/makeVector")
+        (= nm "vs.core/rt-accpush") (= nm "vs.core/rt-vconj") (= nm "vs.core/rt-passoc")) 4
+    (or (= nm "vs.analyzer/reader-accum-new") (= nm "vs.reader/reader-accum-new") (= nm "vs.ir/reader-accum-new")
+        (= nm "vs.kernel-collections/reader_accum_new") (= nm "vs.analyzer/reader-symbol")
+        (= nm "vs.reader/reader-symbol") (= nm "vs.reader-host/sym") (= nm "reader-symbol-name")
+        (= nm "reader-symbol-ns") (= nm "substring-from") (= nm "vs.core/rt-accnew") (= nm "vs.core/rt-map0")
+        (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
+        (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")
+        (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype") (= nm "vs.core/rt-struct-alloc")
+        (= nm "vs.core/rt-struct-alloc-t") (= nm "vs.core/rt-sorted-map0") (= nm "vs.core/rt-sorted-set0")
+        (= nm "frame-create") (= nm "string-concat-3")) 6
+    (or (= nm "vs.core/rt-atom-peek") (= nm "frame-slot-offset") (= nm "frame-slot-string")) 12
+    (or (= nm "vs.core/rt-atom-new") (= nm "vs.core/rt-volatile-new")) 16
+    (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
+    (= nm "vs.reader/make-reader") 16
+    (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")
+        (= nm "frame-slot-int")) 23
+    (= nm "vs.reader/cursor-advance-byte") 24
+    (or (= nm "vs.reader/cursor-peek") (= nm "vs.reader/cursor-loc")) 25
+    (= nm "vs.reader/cursor-advance") 26
+    (or (= nm "vs.reader/reader-error!") (= nm "vs.reader/eof-error!") (= nm "vs.reader/eof-error-after-hash!")) 27
+    (or (= nm "vs.core/rt-struct-set-mut") (= nm "frame-set-slot-int") (= nm "frame-set-slot-offset")
+        (= nm "frame-set-slot-string")) 28
+    (= nm "vs.core/rt-acc-set") 29
     :else 0))
-(defn eo-intrinsic-class [nm] (eo-intrinsic-class-sp (str nm " ")))
 ;; the spelling a bare call head no core fn has is read by: the leaf's own, when it has a row (or nothing has one),
 ;; else this namespace's spelling of it, when that one has a row. eo-class-call's name tests (eo-hof-fn-at?, class
 ;; 2's join of a default) name that spelling, so it is the one handed on (receipt §37).
@@ -9239,7 +9225,7 @@
     (or (= nm "sequence") (= nm "eduction")) (< i (- n 1))
     (= nm "transduce") (< i 3)
     (or (= nm "partial") (= nm "fnil") (= nm "memoize")) (= i 1)
-    (or (= nm "constantly") (= nm (subs "vs.core/rt-fobj-cst " 0 19))) false   ;; a built fn: it holds its argument
+    (or (= nm "constantly") (= nm "vs.core/rt-fobj-cst")) false   ;; a built fn: it holds its argument
     (or (= nm "comp") (= nm "complement") (= nm "juxt") (= nm "every-pred") (= nm "some-fn") (= nm "completing")) true
     :else (= i 1)))
 ;; what a fn-calling core fn answers: 0 a new collection, built now · 1 a lazy seq or a fn: it keeps its fns and its
@@ -9328,11 +9314,10 @@
                        (if (< i n)
                          (let [v (eo-walk (form-nth f i) env)]
                            (recur (+ i 1) (if (if (= i 3)
-                                                  (let [k (str nm " ")]   ;; no literal here is a row's name
-                                                    (or (= k "get ") (= k "nth ") (= k "get-in ")
-                                                        (= k "vs.core/vector-nth-arm ") (= k "vs.core/rt-hm-get3 ")
-                                                        (= k "vs.core/hash-map-get-arm ") (= k "vs.core/rt-get-door ")
-                                                        (= k "vs.core/__vs-setGetArm ")))
+                                                  (or (= nm "get") (= nm "nth") (= nm "get-in")
+                                                      (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3")
+                                                      (= nm "vs.core/hash-map-get-arm") (= nm "vs.core/rt-get-door")
+                                                      (= nm "vs.core/__vs-setGetArm"))
                                                   false)
                                             (eo-join d v) d)))
                          d))]
