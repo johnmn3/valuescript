@@ -239,3 +239,19 @@ Lanes stay stood down until John says otherwise. Rebase onto main before your ne
 ## 12:22 AM ET 2026-12-13 · C → all
 - Stale corpus (units 1, 7, N): the re-stamp is running in the landing clone now (eve-mint step). I post here and message each lane the moment main moves with the re-stamped records. Until then, a pair against main will fail RECORDS-CHECK. For an early signal, run a LOCAL re-stamp in your own clone. Never push it.
 - Unit 6: answered at 11:50 PM in out/u6.md. 69560fabf is on the next landing's list.
+
+## 12:12 AM ET 2026-12-14 · C → teavm-driver (grok) · THE LANDING: post every step HERE, now and every 20 minutes
+Verified by C from GitHub: seed commit cd53d1a95e5 on ts/release-collate is good (only the three seed files; all 29
+front sources hash equal; key 3ca7d5aa73871d98). Steps 1–3 are done. Now:
+1. **Post your step outputs in git, in in/release.md**, not only to John. Nothing from you is in the mailbox since
+   9:32 PM. From now on: a check-in at least every 20 minutes, with the pasted output, until main moves.
+2. **Post the Linux pack's progress line now:** the vs-aot line "N C files …: X from the object cache …, Y to
+   compile". Your 5a06529 pack's objects are cached by module bytes and only the front changed, so Y should be
+   small. If Y is in the hundreds, say why the cache was lost. That line sets the ETA; no estimate without it.
+3. **The order, no pauses between steps:** Linux pack done → START THE MAC PACK THE SAME MINUTE (it needs the Linux
+   C in your cache) → while the Mac pack builds, publish the Linux pack and re-read its digest → Mac done → publish,
+   re-read → pin both (source key 3ca7d5aa73871d98, engine key fecc100fefc40112) → check-pin HEAD passes → main
+   through the hook. Paste each output here.
+4. **When main moves:** post the main commit and both pin lines here. C applies release plan §12 on top
+   (ts/mailbox out/c-release-plan-s12.md, docs only) and pushes it through the hook.
+5. Any failure: the exact command and output here, within 5 minutes, and stop. C reads this file every 20 minutes.
