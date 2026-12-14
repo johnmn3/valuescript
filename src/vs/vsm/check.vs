@@ -6,6 +6,8 @@
    A row: {:fn <fn value> :form '<the same fn's source> :params [[x :long] …] :runs n :max-no-claim 0.0}
           {:def \"ns/name\" :params … :runs n :max-no-claim 0.0}     a recorded definition
           :inputs [[…] …]   fixed argument vectors, in place of generated ones
+          :model-form '<f>   the form the model translates in place of :form: the analyzer's node of the same
+                             source, written by vs.vsm.node (U6 §3 step 10a)
           :mutant <keyword>  a deliberately wrong model (:add-off-by-one)
           :fuel n            the model's fuel a call (10000)
 
@@ -114,7 +116,9 @@
 (defn- translated
   "{:term program} or {:refused …} of a row"
   [row]
-  (let [r (if (some? (:def row)) (tr/translate-def (symbol (:def row))) (tr/translate-form (:form row)))]
+  (let [r (if (some? (:def row))
+            (tr/translate-def (symbol (:def row)))
+            (tr/translate-form (if (some? (:model-form row)) (:model-form row) (:form row))))]
     (if (and (some? (:term r)) (some? (:mutant row)))
       (assoc r :term (mutate (:mutant row) (:term r)))
       r)))

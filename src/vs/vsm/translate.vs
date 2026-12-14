@@ -12,7 +12,9 @@
 
    What it reads is the FORM (VS's reader), taking macros apart with macroexpand-1 — the fallback §2.6 allows until
    step 10 puts the translator in the analyzer and gives it the analyzer's node. A form outside the subset is refused
-   BY NAME: a reason keyword and the form, never translated silently and never dropped.
+   BY NAME: a reason keyword and the form, never translated silently and never dropped. Step 10a: vs.vsm.node writes
+   the analyzer's node as a form of special forms, which this reads as it reads any form; a node it has no form for
+   is (vs.vsm.node/refused <reason> <op>), refused by that reason.
 
    translate-form  a form: (fn [x] …), (defn f [x] …), or any expression
    translate-def   'ns/name: the definition its record names (records/<ns>/<name>/record: `source`, and the text whose
@@ -554,6 +556,8 @@
                      (refuse! :arity form))
       (not (symbol? h)) [:app (tr cx sc h) (tr-args cx sc args)]
       (and (nil? (namespace h)) (some? (lookup sc (name h)))) [:app (tr cx sc h) (tr-args cx sc args)]
+      ;; an analyzer node the model has no form for (vs.vsm.node node-form): refused by the reason it names
+      (= (str h) "vs.vsm.node/refused") (refuse! (first args) form)
       :else
       (case (or (core-name h) "")
         "quote" (lit (const-v cx (first args)))

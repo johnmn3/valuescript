@@ -1113,6 +1113,13 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
    marker. Every corpus file carries it today. **Recommend** landing step 10 after unit N, when no corpus file carries
    it. If step 10 must land first, then NOT VERIFIED: that the builder compiles an unmarked corpus file, and that a
    marked caller calls it correctly. That would be checked on the step-10 probe pair before anything else.
+   **Settled 2026-12-14, by unit 7, measured.** Unit 7 put four unmarked files in the corpus (`b06e200c1`,
+   `f04372b02`, `c54b324e6`: `toolchain/sha256`, `meter/schedule`, `cost/axioms`, `cost/infer`; none carries the
+   marker), and the marked analyzer calls `vs.cost.infer/analyzer-certificate` (`analyzer.vs` `cost-def-cert`). The
+   pair built from them held it: definitions 22927, stale 0, doubled 0, 0 UNRESOLVED (`c54b324e6`). The eleven
+   corpus lists are held by `test/vs/corpus_lists_agree_test.vs`. So step 10 does not wait on unit N for this. It
+   waits on its consumer: unit 5's certificate (§6 row 5), which lands after unit N in the coordinator's order. Step
+   10's input side (§3 step 10a: the analyzer's node as the translator's form) needs neither, and goes first.
 4. **Strings.** VsM's strings are lists of UTF-16 code units. PLAN §3a has `count` count chars, the units the JVM's
    `String.length` counts; the marked model counts bytes (`docs/semantics.md:6-20`). NOT VERIFIED: what an unmarked VS
    namespace's `count` counts today for text outside ASCII. **Recommend** that the differential pin it with string rows
