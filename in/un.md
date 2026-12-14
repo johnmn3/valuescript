@@ -1383,3 +1383,25 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   15,801,711 B on pair #3 and 2,083,707 B on the installed pair.
 - L1's list is running now, each test alone: the four un tests plus un_cut_names_test, in wrap and in throw, then
   pscr_agg_test. The records commit waits until it ends, so tier 1 doesn't load the box under the tests.
+
+## 2:43 PM ET · ts/unit-n @ 0934087e9 · L1 READY FOR LANDING (pair #4 8853641af46c411c, list green)
+- Head: 0934087e9 = pair #4's tree (27a40d176) + its records (683b6835b) + the D7 restatement (1b8782967) + the base
+  908b1c030de merged (469799fc7) + the ledger. Every commit TIER1 GREEN and pushed; the last at 2:42:55 PM ET.
+- Pair #4's first check: the 3-line program `E 9686 380094 0 0`, no O/P lines, 4,063,128 B.
+- L1's list on pair #4, each run alone, in wrap and in throw:
+  - un_doors_test 770 passed, 0 failed (with the source map off; see below);
+  - un_table_mode_test 8/8; un_semantics_test 118/118 (as restated, D7);
+  - un_mode_test PASS; un_cut_names_test PASS (the hook installs qualified, now 908b1c030de);
+  - pscr_agg_test PASS.
+- Found and fixed on the way (details in UN §9 "L1's pair #4"):
+  1. The base's hook installs. Every jit-wasm requirer walled at analyze. Measured on #4, then cut by C in 908b1c030de.
+  2. hash: the §2.1 row was a Murmur3 claim no pair ever met. Restated as D7 by C's ruling (2:38 PM ET), with the
+     correction banked and its discriminator (the installed pair answers the same five values).
+- Not results on #4, named:
+  - un_doors' link takes a pre-existing coarse fallback. The installed pair takes the same path: `E 575 9501 33971425
+    0`, the session's closure-cid site `(if (< cid 65536) cid (h.V cid).+20)` → utility.closure-0 → clo0 →
+    clo-new. Coreless #4 links it at 16,268,070 B, and the source map's tool (4,492,398 B) runs out of slab on it. Not
+    unit N's; named for you.
+  - mode_keys (ledger item 2) and the num_rows board (item 3) both run out of slab before their first row. Each links
+    over the whole builder on the coreless pair. They are measured first on the landing's pair, which has a core.
+- Next for me: L2 (ts/unit-n-n4) over this head, as task #21. Its pair is built after L1 lands, per the 12-12 order.
