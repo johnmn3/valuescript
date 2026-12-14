@@ -2,14 +2,12 @@ vs-record 1
 name vs.jit-wasm/w5-emit-str-eq
 source src/vs/jit_wasm.vs
 span sha256:32e35f0648d71d8a9024c4ba652c68cf4d7682513abecefda990b0a2a1168f63 225
-module fn fn.wasm sha256:789fd4e4a912c7b15ea18087cc99c97b6f5a72d1dbaccf17de9b25517efe3fe4 694 kind=1
+module fn fn.wasm sha256:d86658c9a82dc9e68ae2ff342500613feca110386052f4fede5a5ce7acb57ceb 669 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-emit-str-operand"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 3 "vs.jit.wasm-builder/i32-ne"
+leaf fn 4 "vs.jit.wasm-builder/i32-eq"
 inline vs.jit-wasm/call-arg
-inline vs.jit.wasm-builder/i32-eq
-inline vs.jit.wasm-builder/i32-ne
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,15 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-emit-kvlit
 source src/vs/jit_wasm.vs
 span sha256:3538d6272a323410e0aa27669c91cd302803516bfa3b433e8f8b087dd1277d15 247
-module fn fn.wasm sha256:9c5b472ae21b4154d39fbf081dd2cace58b379b83cf5c9f707154a0746ebe21a 1154 kind=1
+module fn fn.wasm sha256:8a10301d472d45703e2ad2123916e06a871aa2b0837270a625302aa67ee61e25 725 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "items"
 leaf fn 3 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 5 "vs.core/rt-drop-own"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 7 "values-equal"
+leaf fn 4 "vs.jit.wasm-builder/i32-const"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-call"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/vec-item
 inline vs.jit-wasm/w5-emit-dcall

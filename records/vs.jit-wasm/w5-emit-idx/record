@@ -2,15 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-emit-idx
 source src/vs/jit_wasm.vs
 span sha256:bec2a1bacdd79b269df07ea17d39f905ba630a8c1310a9675ce643f94186da1e 385
-module fn fn.wasm sha256:2c81f1d802e17231a5c3435c9d96cdbb24ac227f12a9b29f41fb120491837cd0 1106 kind=1
+module fn fn.wasm sha256:01ffed6e44d931965b5f6faa304faefef7396898de9f40f16950d14d5632694c 1073 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung"
 leaf fn 3 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 5 "vs.core/rt-drop-own"
-leaf fn 6 "\x02:ok"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 5 "\x02:ok"
 inline vs.jit-wasm/w5-emit-as
-inline vs.jit.wasm-builder/wasm-buffer-byte
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

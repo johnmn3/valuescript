@@ -1,4 +1,3 @@
-vs.core/rt-drop-own
 vs.jit-wasm/emit-ir-node
 vs.jit-wasm/w5-code-begin
 vs.jit-wasm/w5-form-result-byte

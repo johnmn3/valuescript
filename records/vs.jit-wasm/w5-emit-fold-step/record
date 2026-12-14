@@ -2,17 +2,16 @@ vs-record 1
 name vs.jit-wasm/w5-emit-fold-step
 source src/vs/jit_wasm.vs
 span sha256:66f356b7e246ec2b1335a824209c33a66e534c184185b162c49ff95fac33a6c2 826
-module fn fn.wasm sha256:e7998fa60541db1c01dd6d20687cf7bafd86a508c0eee39fe83b1211518f2312 2367 kind=1
+module fn fn.wasm sha256:7f8a7f1453442c4558d1f63db07ed9388dcfc220cba8b854cf7f0d6a7bffaaea 2314 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-mul-k-side"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung"
 leaf fn 3 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 5 "vs.core/rt-drop-own"
-leaf fn 6 "args"
-leaf fn 7 "vs.jit-wasm/ir-get"
-leaf fn 8 "value"
-leaf fn 9 "vs.jit-wasm/w5-emit-long-checked"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/ir-get"
+leaf fn 7 "value"
+leaf fn 8 "vs.jit-wasm/w5-emit-long-checked"
 inline vs.jit-wasm/w5-emit-dbl-op
 inline vs.jit-wasm/w5-mul-k
 inline vs.jit-wasm/w5-op

@@ -2,10 +2,8 @@ vs-record 1
 name vs.jit-wasm/w6-unreachable
 source src/vs/jit_wasm.vs
 span sha256:fbc5a0f700748eb756273c73acb6652d8c9b6be61be6ffe27a2160b85d0d7fa3 134
-module fn fn.wasm sha256:d58ed453db712fcc6b7bbd0aa48c0273b623451b10e72dc6470a4ecc1f8cfffd 417 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "\x02:ok"
-inline vs.jit.wasm-builder/wasm-buffer-byte
+module fn fn.wasm sha256:22b2d0b70f5a83b7221bc4fff7461b6e6fa9a8ebf30a83d57ebd372c0a2c50a7 384 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "\x02:ok"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

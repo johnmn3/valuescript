@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-new
 source src/vs/jit_wasm.vs
 span sha256:8e96d061fd40e7be7095de5d365c24df94324de256a3683d2e9162ec3fc5648c 1111
-module fn fn.wasm sha256:49eede6b85a18302e58ea7be979ea28f08b843b158b92ffa0c84b570d10fc75b 1832 kind=1
+module fn fn.wasm sha256:375efd4b51136ebe3efe8320556eae511989b5e1b0e2a64ca76403dfef5a3796 1641 kind=1
 leaf fn 0 "vs.jit-wasm/host-abi"
 leaf fn 1 "vs.jit-wasm/emit-gap"
 leaf fn 2 "vs.jit-wasm/-w6co"
@@ -11,11 +11,11 @@ leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.jit-wasm/ir-count"
 leaf fn 6 "less-than"
 leaf fn 7 "greater-than"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 9 "vs.core/rt-drop-own"
-leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 11 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 12 "values-equal"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 9 "vs.jit.wasm-builder/i32-const"
+leaf fn 10 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-call"
 inline vs.jit-wasm/new-arg
 inline vs.jit-wasm/new-argc
 inline vs.jit-wasm/w6-emit-host-operand
@@ -23,8 +23,5 @@ inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wh-fi-in0
 inline vs.jit-wasm/wh-fi-in1
 inline vs.jit-wasm/wh-fi-in2
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/wasm-buffer-byte
-inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

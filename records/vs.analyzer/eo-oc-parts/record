@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-oc-parts
 source src/vs/analyzer.vs
-span sha256:fda777512ad2a5e557009de8239c7e09758b79683f136ffac52ba850f3fc3f23 805
-module fn fn.wasm sha256:6e8fe79c3110511bd74b5af4d58ee30abb86a6466ff28174e89d2aebd3b360ce 3959 kind=1
+span sha256:71f3d761ae3041f4bdc970ae2b98b3d15666b3f53d0a38087bd651febc530dd4 801
+module fn fn.wasm sha256:7a313fc82a642c350bac1188b51a5ed9d7fca0fbea3615d7f07871df43ca9c8a 3955 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "/"
 leaf fn 2 "str"
@@ -19,10 +19,10 @@ leaf fn 12 "identity"
 leaf fn 13 "\x02:dynamic"
 leaf fn 14 "\x02:macro"
 leaf fn 15 "\x02:twice-defined"
-leaf fn 16 "vs.analyzer/f6-row-defn-parts"
+leaf fn 16 "vs.analyzer/eo-defn-parts"
 leaf fn 17 "vs.analyzer/zh-param-at"
 inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/f6-direct-def-ent
 inline vs.analyzer/f6-direct-flag?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
