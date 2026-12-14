@@ -1,0 +1,2 @@
+CAP REFUSED: the delta for fixture/pure redefines fixture.env/h of library "fixture/env"
+with no owner grant
