@@ -632,6 +632,20 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    `page 0000000a… is not resident and no tier serves it`, and `vs run` of a plain program (no requires) died `out of
    memory: no memory left in the slab, building a vector`. Each is re-derived on P2 before anything is made of it.
 
+   **Restarted 2026-12-14 1:44 PM ET** (rule 22: a change that arrives mid-build stops the build and restarts it
+   carrying the change). The first P2, started 1:16 PM ET on e6c8380ca, was stopped in its harvest, 28 min lost. The
+   cause: C's correction at 1:13 PM ET and then base 697bfb3208f. Every program link on a pair without that base takes
+   the core walk's coarse fallback, so no size, speed or σ-charge number taken on P1, or on that P2, counts. The
+   restart is over the base merged and carries, beyond the list above:
+   - infer.vs: the keyword `::q` becomes `::self-name`. Its text `vs.cost.infer/q` was the key of the fn `q`'s member
+     row in P1's symtab.
+   - infer.vs: `vs.core/rt-supersede` is never bare text (two sites). It is an override row (kind 3), the same kind as
+     `make-fn-value/1`, `lookup-value` and the three names the base cut. It is cut from a longer constant, as backend.vs
+     does it.
+
+   The first check on the pair: a 3-line program's E row reads 0 in fields 3 and 4 (C, 1:13 PM ET). σ's two weights
+   are re-taken from the pair's own profile of long-add's module.
+
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 
 Moved to `test/vs/` with steps 1–4 (2026-12-11): `u7_pin_exceeded_test.vs` and `u7_tampered_cert_test.vs`, unchanged.

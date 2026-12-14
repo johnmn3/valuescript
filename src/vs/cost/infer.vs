@@ -559,7 +559,7 @@
         vecish? (fn [x] (case (first x)
                           :local (vec-type? (:type (get env (second x))))
                           :vector (empty? (second x))
-                          :call (or (= (second x) "conj") (= (second x) "vs.core/rt-supersede"))
+                          :call (or (= (second x) "conj") (= (second x) (subs "vs.core/rt-supersede " 0 20)))
                           false))
         rep-of (fn [x] (case (first x)
                          :local (let [e (get env (second x))]
@@ -592,13 +592,15 @@
                 [c2 j3] (cir-walk st env (nth n 3) j2 raw?)]
             [[i :if ct c1 c2] j3])
       :recur (let [[cs j] (args (second n) (inc i) true)] [(into [i :recur] cs) j])
-      :self (let [[cs j] (args (second n) (inc i) false)] [(into [i :call (::q @st)] cs) j])
+      :self (let [[cs j] (args (second n) (inc i) false)] [(into [i :call (::self-name @st)] cs) j])
       :vector (if (empty? (second n)) (leaf [i :op "vector" []]) (leaf [i :any "vector-items"]))
       :fn (leaf [i :fn (vec (second n))])
       :other (leaf [i :any (str "op " (second n))])
       :call (let [f (second n) xs (nth n 2) op (get num-ops f)]
+              ;; never the bare "vs.core/rt-supersede": an override row's name as a constant keys its closure row in the
+              ;; core's link (analyzer.vs ty-redef-name's note, base 697bfb3208f)
               (cond
-                (= f "vs.core/rt-supersede") (if (= 2 (count xs)) (cir-walk st env (second xs) i raw?) (leaf [i :any "supersede"]))
+                (= f (subs "vs.core/rt-supersede " 0 20)) (if (= 2 (count xs)) (cir-walk st env (second xs) i raw?) (leaf [i :any "supersede"]))
                 (some? op)
                 (if (some (fn [x] (and (= :local (first x)) (non-num-type? (:type (get env (second x)))))) xs)
                   (leaf [i :any (str "op " op " on a non-number")])
@@ -627,7 +629,7 @@
                         (if (contains? m s) [m seen]
                             (let [k (get seen nm 0)] [(assoc m s (if (= 0 k) nm (str nm "'" k))) (assoc seen nm (inc k))])))
                       [{} {}] (concat (map (fn [[s nm]] [s nm]) params) (binders body)))
-        st (atom (assoc (first names) ::q q))
+        st (atom (assoc (first names) ::self-name q))
         env (into {} (map (fn [[s nm ty]] [s {:name (get @st s) :type ty :raw false}]) params))
         [cb _] (cir-walk st env body 1 true)]   ;; the result position is consumed: the caller takes it raw where its rep is (§2.10 row 22)
     [0 :defn q (mapv (fn [[s]] (get @st s)) params) cb]))
