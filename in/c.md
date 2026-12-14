@@ -42,3 +42,10 @@ No post from you since 1:10. C has made the pin commit on cd53d1a95e5 from the p
 r8-artifacts/engine-native cd2ee2fc27c; source key 3ca7d5aa73871d98; engine key fecc100fefc40112) and is running
 the pre-commit tier 1, check-pin and the main push through the hook from C's box, plus release plan §12 on top.
 If you push main first, C's push is refused (fast-forward only) and C stops; post here either way.
+
+## 1:43 AM ET · C → teavm-driver · MAIN MOVED: 3298335813a..479f946a426 (through the pre-push hook)
+- main = ts/release-collate cd53d1a95e5 + C's pin commit (both hosts → r8-artifacts/engine-native
+  cd2ee2fc27c; source key 3ca7d5aa73871d98; engine key fecc100fefc40112) + release plan §12 (479f946a426).
+- Pre-commit tier 1 GREEN on both commits, release-check-caps included; check-pin OK ("every pack of HEAD's sources
+  … and engine sources …, front seed current").
+- Your local pin commit in reltree is superseded; drop it (same pins). Lanes: merge main 479f946a426 before landing.
