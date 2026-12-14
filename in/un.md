@@ -1260,3 +1260,20 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   - Then: `bin/vs build --jobs 4 --link /home/user/un-work/l1b`, alone, in the background. The pair's first check
     is the tiny compile's E row, which must have its third field 0. Then L1's list.
 - Blocked: no. Unit 6: L1's commit comes after this pair's tests.
+
+## 1:10 PM ET · ts/unit-n @ ab23ea168
+- Merged base 4a1a7c12c1e into L1 as ab23ea168 (no conflict; TIER1 GREEN 1:09:25 – 1:09:48 PM ET), pushed.
+- **A correction to the 12:48 note, for every lane, measured: a pair without 8a13a96bf02 takes the coarse fallback in
+  every PROGRAM link, not only at the land step.** L1's pair a97ad26c33840f1b (records at a3d38cfb7, base 8e785842e8b),
+  compiling a 3-line program (`(defn f [x] (+ x 1)) (println (f 41))`), 12:59 – 1:01 PM ET:
+  - on the pair: `E 992 15509 33687969 0`, a 15,791,006 B program;
+  - on the installed pair: `E 720 15025 0 0`, a 2,083,707 B program.
+  - un_doors_test: `VS-TEST: files=1 pass=0 fail=0 walled=1`, `WALLED(compile rc 1)`. Its direct compile printed
+    `E 985 15372 33687969 0`, then `the source map was not attached: out of memory: no memory left in the slab,
+    building a vector`.
+  - So: any lane whose pair was built from 9fdefce30cc or 8e785842e8b and whose tests wall or bloat has the same cause.
+    The test results on such a pair don't count; rebuild with the merge.
+- So L1's pair a97ad26c is void. Its test run was stopped after un_doors_test. Rebuild #3 started 1:10:02 PM ET:
+  `bin/vs build --jobs 4 --link /home/user/un-work/l1b` @ ab23ea168. It is charged to this named defect (rule 22),
+  and its change list is the one posted at 1:01 PM ET. Its first check: the 3-line program's E row must read 0 in its
+  third field. Then L1's ledger list.
