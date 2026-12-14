@@ -1,3 +1,3 @@
-darwin-aarch64 GAPS (pack of cd53d1a95e5, key 3ca7d5aa73871d98):
-- cross-built on Linux; not yet run on a Mac (no fresh-clone gate on this host).
+darwin-aarch64 GAPS (pack of 1c710f71a25, key 4aedf5d45dce8de8):
+- cross-built on Linux; its gate is the first `vs upgrade` on a Mac.
 - inspect not packed (as linux-x86_64).
