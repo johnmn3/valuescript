@@ -1588,7 +1588,7 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   rewrites are checked under L1's table and spelled with N.1's byte functions, which reach a program only through that
   pair, and a source edit committed now would ride into the pair's frozen change list.
 
-### L1 on the one base, 2026-12-14 (11:03 AM – 11:40 AM ET): the merge, the blocker re-derived, the change list frozen again
+### L1 on the one base, 2026-12-14 (about 10:59 AM – 11:35 AM ET): the merge, the blocker re-derived, the change list frozen again
 
 - **The order.** C, 10:57 AM ET (out/all.md, and in a message to this session). out/un.md 11:01 AM ET: unit N is this
   session's. The order: merge `claude/brave-babbage-fnyrq0` `9fdefce30cc` into L1, build L1's pair on this box, run
