@@ -1,11 +1,8 @@
 +
 <
 =
-conj
 contains?
 count
-hash-map
-hash-set
 keyword
 not
 nth
@@ -14,4 +11,6 @@ substring-from
 vs.analyzer/eo-has?
 vs.core/rt-kvmap-own
 vs.core/rt-passoc
+vs.core/rt-set-assoc
+vs.core/rt-setof-own
 vs.macros/defn-core

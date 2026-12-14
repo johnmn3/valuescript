@@ -1,15 +1,15 @@
 vs-record 1
 name vs.analyzer/caps-row-of
 source src/vs/analyzer.vs
-span sha256:bd7dcf593b95d603dcc4c2c6f4829e638c2fb8df5d3357b754b0b8fa458f511f 1151
-module fn fn.wasm sha256:6701bdbfb005c4c011af9ac3766a668da46f02439783d983f97b5e7701cf0365 2292 kind=1
-leaf fn 0 "hash-set"
+span sha256:a1f03bac0e73749bb5971cf59657953ca44fe172f5d9972750a0db7c8aa4d1ee 1176
+module fn fn.wasm sha256:8180d164c63795aac20fe483ca3965ba6f92a2eb7c8631572347109da0ea325a 2293 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "count"
 leaf fn 3 "nth"
 leaf fn 4 ":"
 leaf fn 5 "keyword"
-leaf fn 6 "conj"
+leaf fn 6 "vs.core/rt-set-assoc"
 leaf fn 7 "contains?"
 leaf fn 8 "vs.core/rt-passoc"
 leaf fn 9 "values-equal"
@@ -18,7 +18,6 @@ leaf fn 11 "\x02:caps"
 leaf fn 12 "\x02:direct"
 leaf fn 13 "\x02:path"
 leaf fn 14 "\x02:cons"
-leaf fn 15 "hash-map"
 inline vs.analyzer/eo-has?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

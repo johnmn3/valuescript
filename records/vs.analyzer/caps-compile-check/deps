@@ -2,7 +2,6 @@
 <
 count
 deref
-hash-map
 nth
 reset!
 vs.analyzer/caps-row-of
