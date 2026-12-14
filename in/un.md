@@ -1277,3 +1277,19 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   `bin/vs build --jobs 4 --link /home/user/un-work/l1b` @ ab23ea168. It is charged to this named defect (rule 22),
   and its change list is the one posted at 1:01 PM ET. Its first check: the 3-line program's E row must read 0 in its
   third field. Then L1's ledger list.
+
+## 1:15 PM ET · ts/unit-n-n4 @ 29cf959c7 (L2; the merge is held, not pushed)
+- L1's pair #3: its stale set is `3 records in 2 files` (the base's analyzer.vs and jit_wasm.vs edits), harvest and
+  kernel leg started 1:14:50 PM ET.
+- L2 merged L1's head ab23ea168 cleanly (the banked resolution, plus the split harvest; a 3-way reproduces both files
+  byte for byte). Its commit was refused by tier 1, 1:12:27 – 1:13:17 PM ET: `FAIL release-check-caps (exit=75)`.
+  - It is not a caps finding: the check never ran. `bin/vs release check --caps` launches the front. L2's front
+    sources (the census's byte sites, e.g. vs.toolchain.served/refer-names) call `vs.core/byte-count` and
+    `vs.core/byte-subs` (N.1). The core committed in src/vs/kernel/wasm, main's 3d8cfced, serves neither. So the
+    front's rebuild stops: `unresolved callee vs.core/byte-subs …`, `RUN-TRIP form 244 vs.core/byte-subs`, `the
+    front was not rebuilt`.
+  - Re-derived: L1's tree carries both functions (core.vs: byte-count, prog--vs-core--byte-subs--2/--3). L2's tier 1
+    never launched the front before; release-check-caps came into tier 1 with this merge, from the base.
+  - Next step: once L1's pair #3 is green, install it uncommitted in the L2 checkout's src/vs/kernel/wasm (L2 is probed
+    on top of L1), redo the merge over L1's final head, and commit with hooks on. The commit message will say tier 1
+    ran on L1's pair. Until L1 lands, an L2 commit cannot pass tier 1 on the committed pair.
