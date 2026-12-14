@@ -739,6 +739,12 @@ gates (`f1-step-pure?` is at 10011), and its caller is at 10045, so no `declare`
 - Should turn, on the probe pair (with unit 3): `u5_legality_test.vs` a-threaded-chain-with-an-impure-stage-realizes-
   a-chunk (the `->>` chain stays lazy, and its map runs for one chunk of 32 source items), and keep
   an-impure-stage-keeps-the-chunked-order, an-element-context-interleaves; `u5_certificate_test.vs` impure-stages.
+  - Corrected 2026-12-12 (ET), from a measurement: the "keep" of an-impure-stage-keeps-the-chunked-order was never
+    measured, and it is wrong. The shipped main pair 95a011ef answers it red, with `([:m 0] [:f 0] [:m 1] [:f 1])`
+    (probe s8), as does the variant pair 82ff6974. Clojure logs 32 `:m` first. So it is a red this unit fixes, not a
+    keep. The no-fuse twin keeps the chunked order (s12: `([:m 0] [:m 1] [:m 2] [:m 3])`). The variant's
+    `pipeline-explain` refuses the site (`:impure-stage :stage 0.0 :row [:alloc :write-cell]`, s3), so a pass other
+    than F1 interleaves it; its producer is graded below.
 
 **Step 4, the sinks (§2.6): written 2026-12-11, unbuilt** (the same instruction as step 6's).
 
@@ -1061,3 +1067,76 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
 - **A change found after the build starts** waits for the next build unless the build is stopped and restarted
   carrying it (rule 22).
 
+
+**Consumer 1 on the variant pair, measured 2026-12-12 (ET).** The variant is `u5-probe-variant` 94d752d5d over
+`ts/unit-5` 0aa0a5327; its pair is 82ff6974d57a69eb.
+- The command: `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 VALUESCRIPT_PATH=<work>/link/byform.wasm bin/vs test -v`.
+  It answered `VS-TEST: files=8 pass=1 fail=7 walled=0` in 825 s (6:55–7:08 AM ET): 503 assertions passed and 29
+  failed.
+- Per file, passed/failed: certificate 26/4, early_exit 11/5, legality 120/1, map_entries 8/4, sink_only 19/10,
+  sources_certificate 58/3, sources 222/2, take_count 39/0.
+- The per-assertion detail: `bin/vs run --max-threads 1 <file>`. The test verb runs one thread
+  (`par_light_steps_test.vs`'s header). A `vs run` without the flag runs on the mesh, and the allocation tracker does
+  not count a worker's blocks, so the allocation rows read from a mesh run are not the test's numbers.
+- How the reds graded on the variant. Each is re-derived on the base pair below before any fix is designed (the
+  phantom rule).
+  - The Double `:stage`, 3 reds: certificate:64 `(= 0 0.0)`, sources_certificate:135 and 140 `(= 1 1.0)`.
+    - Every refusal's `:stage` is a Double; every `:stage` inside `:laws` and every `:site` is a Long.
+    - Not the producer, by probe:
+      - a program loop returning its counter answers a Long (s1);
+      - the member `pl-take-never` answers Long 1 (s7b);
+      - program code's makeVector→formNth, a program atom, and the member atom `pl-off` all answer Long (s11).
+    - The mechanism is not localized.
+  - legality an-impure-stage-keeps-the-chunked-order, 1 red: red on main as well (the correction under step 2).
+    - Ruled out, by reading:
+      - C9 (the rf has no RF code);
+      - F6's arm A (it needs `partition-all`);
+      - `f6-lin-site` (it keeps the source as written);
+      - PAR (it judges only F1-accepted sites).
+    - The producer is not found yet.
+  - sources_certificate an-early-stop-is-not-split, `(= :frame :tag)`: step 6 makes the first sink's exit `:tag` (s5:
+    the x-first site `:exit :tag` with `:law/reduced-tag`, 4 = 4 blocks). The step-3 row predates step 6, so the
+    row is stale.
+  - early_exit, 5 reds. s13 replicates the harness:
+    - the chain site allocates one class-3 (32 B) box at 10^8 and none at 10^4, so the site boxes its bound once when
+      it is large;
+    - the xf site boxes once at both sizes.
+  - map_entries, 4 reds.
+    - s13: the `m-kv` reference reads Δ 2005 cold and Δ 2064 warm. The fused sites read Δ 2064, the same class by class
+      (s6). So the reference is measured cold, and the sites are not over it.
+    - m-key-filter (1500) compares against a reference that does not do the same filtered additions.
+  - sink_only, 10 reds, on one thread.
+    - The scalar sinks are flat in n but above the row's ≤4: reduce +20, `->>` 20, transduce 12, count 24.
+    - `some` when not found: 2011/4011, one block per element.
+    - The set sink: fused 66 against 33 per 2000.
+    - d0: map-filter 5, map 13, mapv-filterv 45. The inner vector is built, so the read-once sink is not applied.
+  - sources, 2 reds.
+    - s30 `(reduce + 0 (range n))`: 57 against 74 on one thread.
+    - s41 `(reduce + 0 (take n (iterate inc 0)))`: 250 against 2140, unfused, though the description names it a site.
+
+**The base pair's change list (rule 22), frozen 2026-12-14 (ET) at `ts/unit-5` 04410bbdf (pushed).** On the coordinator's
+10:57 AM ET order: "Merge the base. … Build your pair on the base now. … Then consumer 1, and grade the reds,
+including whether L2's analyzer is the Double-for-integer producer."
+- The merge: base `claude/brave-babbage-fnyrq0` 9fdefce30cc into `ts/unit-5` 3f099f0a31b. The base carries:
+  - main 0f57675ede0;
+  - `ts/unit-1` 30486e37919, with units 1, 2 and 7;
+  - the accconj fix (a builder `conj` on a set goes to the kernel's set conj).
+- The two conflicts, each resolved by keeping both sides:
+  - `src/vs/kernel/wasm/boot.vs`: unit 5's Q rows (`pl-rows-arm!` / `pl-rows-take`) beside unit 2's X rows
+    (`ty-typed-rows-arm!` / `ty-typed-rows-take`), in the imports, the arms and the takes.
+  - `src/vs/toolchain/records.vs`:
+    - the row tags gain Q, X and F;
+    - `units-of` keeps `:qs`, `:xs` and `:tys`;
+    - `record-text` writes the `inline`, `type`, `typed` and `pipeline` lines, in that order. Every reader of these
+      lines matches by prefix, so the order is free (`typed-lines`, `pipeline-lines`, `record-type`, the u2 tests).
+- `release/RELEASE.edn`: main's copy, then `bin/vs release caps-change /home/user/valuescript`, as the order says.
+  The verb takes the tree, and an absolute path: `.` answered `REFUSED: no RELEASE.edn`. It answered "RELEASE
+  caps-change 0.9.6: 1 :cap-changes row(s) · vs/analyzer", and the result is byte-identical to the base's file.
+  Tier 1 passed on the merge commit (`TIER1: GREEN`, 11:14–11:19 AM ET).
+- No unit 5 fix is in this pair. It re-derives the 29 reds above at the new pin before any fix is designed.
+- Unit N is not in the base: L1 b9472235d0 and L2 29cf959c75 are not ancestors of it (`git merge-base
+  --is-ancestor`). So a Double on this pair is not L2's.
+- Charged up front: the fixes are the next build's change list, frozen after the grading. That build is one more
+  link. The re-derivation rule puts a measuring pair before any fix.
+- The build: `flock <scratch>/bigjob.lock bin/vs build --link <work>`, after `bin/vs build --plan`, alone, in the
+  background, with a log. Then consumer 1 above, then the detail with `--max-threads 1`.
