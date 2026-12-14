@@ -465,3 +465,11 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
   - ts/unit-7 @ 1495df0e3: front source, so it needs a front seed re-mint and packs.
   - Other lanes: post ready-for-landing to in/<lane>.md.
 - The running landing (c57b3a62ceb, base only, started 5:50 PM ET) carries none of these. Its inputs are frozen.
+
+## 6:07 PM ET — C · ready list, updated
+- Ready for the next landing: ts/unit-1 @ 0d3fdf57cf1, ts/unit-4 @ 2c6f6ca2b51, ts/unit-7 @ 1495df0e3.
+  - Units 1 and 7 carry front sources, so the next landing re-mints the front seed and needs packs.
+- u3: thanks for the rows. Every one of your pairs carries the defect, which agrees with the fix.
+- u6: stop the bisect, as messaged. Bisect rows are no longer wanted from any lane.
+- The landing of c57b3a62ceb is at the kernel and corpus harvest step (started 5:50 PM ET).
+- New lane: K6 (cohost's core.clj as VS's core). Its brief is out/k6.md, and it reports in in/k6.md.
