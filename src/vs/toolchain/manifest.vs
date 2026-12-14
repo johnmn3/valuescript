@@ -248,12 +248,15 @@
    ["vs.jit.wasm-numtype" "vs/src/vs/jit/wasm_numtype.vs"] ["vs.jit.wasm-builder" "vs/src/vs/jit/wasm_builder.vs"]
    ["vs.jit-wasm" "vs/src/vs/jit_wasm.vs"] ["vs.jit.runtime-abi" "vs/src/vs/jit/runtime_abi.vs"]
    ["vs.compiler-utils" "vs/src/vs/compiler_utils.vs"] ["vs.wasm.backend" "vs/src/vs/wasm/backend.vs"]
-   ["vs.wasm.encode" "vs/src/vs/wasm/encode.vs"]])
+   ["vs.wasm.encode" "vs/src/vs/wasm/encode.vs"]
+   ["vs.toolchain.sha256" "vs/src/vs/toolchain/sha256.vs"] ["vs.meter.schedule" "vs/src/vs/meter/schedule.vs"]
+   ["vs.cost.axioms" "vs/src/vs/cost/axioms.vs"] ["vs.cost.infer" "vs/src/vs/cost/infer.vs"]])   ;; U7 step 5
 
 (def corpus
   ["vs/src/vs/reader.vs" "vs/src/vs/ir.vs" "vs/src/vs/analyzer_scope.vs" "vs/src/vs/macros.vs" "vs/src/vs/analyzer.vs"
    "vs/src/vs/core.vs" "vs/src/vs/jit/wasm_numtype.vs" "vs/src/vs/jit/wasm_builder.vs" "vs/src/vs/jit_wasm.vs"
-   "vs/src/vs/jit/runtime_abi.vs" "vs/src/vs/compiler_utils.vs" "vs/src/vs/wasm/backend.vs" "vs/src/vs/wasm/encode.vs"])
+   "vs/src/vs/jit/runtime_abi.vs" "vs/src/vs/compiler_utils.vs" "vs/src/vs/wasm/backend.vs" "vs/src/vs/wasm/encode.vs"
+   "vs/src/vs/toolchain/sha256.vs" "vs/src/vs/meter/schedule.vs" "vs/src/vs/cost/axioms.vs" "vs/src/vs/cost/infer.vs"])
 
 (defn- corpus-member? [k] (some (fn [e] (starts? k (str (first e) "/"))) ns-file))
 
