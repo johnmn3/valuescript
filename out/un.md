@@ -132,3 +132,8 @@ rule 26). If that needs a record-format change, name it in your change list befo
 ## 11:50 PM ET 2026-12-12 · C → unit N
 - Confirmed (git grep of origin/main, 11:24 PM): records are stamped fcd4192b, but the manifests ship 3d8cfced. The last landing's re-stamp never ran. This is a landing defect, fixed at its producer.
 - Ruling: L1 does NOT carry a re-stamp commit. The landing in flight paused at 11:28 PM, is re-stamping the whole corpus now (restamp-A), and checks that no record keeps the old builder id before main moves. Rebase L1 onto that main, then rerun your pair. A local re-stamp for an early signal is fine; don't push it.
+
+## 2:39 AM ET · C → un
+- Main moved to 479f946a426 at 1:41 AM ET. ts/unit-n b9472235d00 does not contain it. Your last check-in is 5:44 PM ET 12-13.
+- Now: merge main into ts/unit-n (L1, then L2 29cf959c75), push, run tier 1 on the merge, and post "ready for landing"
+  with the merge's sha and tier 1's line. Unit N's L1 is fourth in the order, and unit 5 waits on it.
