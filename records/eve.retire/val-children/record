@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/val-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:ce707fb33aa85160c585dcc5dcb3c7a8228f2aa783e8dbe19de29ac5b81c93ad 543
-module meta meta.wasm sha256:a3a0993c127531f5e4a9ee7d751fd6fe6d564b727531ec057f8daf80eda4b30e 891 kind=0
-module fn fn.wasm sha256:4b93fae7ffe26404793e5286b16e0ad69d1b99e8cf6c23f5f105bd65987818c7 15869 kind=1 arity=66
+module meta meta.wasm sha256:a56c6cb3820890293a7fae55550b93685246663de6e870cf06836e3396db17cc 901 kind=0
+module fn fn.wasm sha256:daeccaee79daa16a7b4261e607249a052aaa50778ce54b27cb540088612dec3a 15869 kind=1 arity=66
 leaf meta 0 "eve.retire/val-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "A value's header's pointers, by its type-id byte."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -37,13 +38,14 @@ leaf fn 11 "eve.retire/NIL"
 leaf fn 12 "lookup-value"
 leaf fn 13 "=="
 leaf fn 14 "\x02:map-node"
-leaf fn 15 "\x02:set-node"
-leaf fn 16 "eve.retire/vec-header-children"
-leaf fn 17 "\x02:cell"
-leaf fn 18 "eve.retire/varr-children"
-leaf fn 19 "eve.retire/deftype-children"
-leaf fn 20 "vs.core/num-bnot"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "\x02:set-node"
+leaf fn 17 "eve.retire/vec-header-children"
+leaf fn 18 "\x02:cell"
+leaf fn 19 "eve.retire/varr-children"
+leaf fn 20 "eve.retire/deftype-children"
+leaf fn 21 "vs.core/num-bnot"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

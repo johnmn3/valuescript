@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/host-field
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:ad001004116db6bc33823d566b2a308da43387d509a4eabb0cdae09ba177c2b5 283
-module meta meta.wasm sha256:7c81637bd0af4f123c4c11700deb7ce9529c42ae2a9ce2e5789490068fb7fc84 911 kind=0
-module fn fn.wasm sha256:8281f6a1dd034861b2224f85aded4db0e71a77d10f8786949dce935bf6f5f66a 681 kind=1 arity=65
+module meta meta.wasm sha256:f337267f5b029a45860e14c7ac814d1da0bdf3de9dc4126e89f3e6764cf7f3b4 925 kind=0
+module fn fn.wasm sha256:54dc0b449f28b8038a70c9758c7cbb9b1dc6642fdf1f67f15d9ee95466a3273f 748 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/host-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,14 +16,16 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A field symbol as the JVM or bb deftype takes it: ClojureScript's\x0a   ^:mutable is ^:unsynchronized-mutable there."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sym"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "meta"
 leaf fn 1 "\x02:mutable"
-leaf fn 2 "get"
-leaf fn 3 "clo-20effe41ed22169e"
-leaf fn 4 "vary-meta"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "clo-20effe41ed22169e"
+leaf fn 5 "vary-meta"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

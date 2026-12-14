@@ -1,0 +1,2 @@
+CAP REFUSED: record fixture.pure/g (library fixture/pure) names resolve
+a dynamic Var reach, and fixture/pure is not :dynamic

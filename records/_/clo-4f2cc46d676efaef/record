@@ -1,8 +1,0 @@
-vs-record 1
-name clo-4f2cc46d676efaef
-source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
-span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
-module clo-4f2cc46d676efaef clo-4f2cc46d676efaef.wasm sha256:be71fb397e892957d1038c7b74a5821e315bcc5003c9a1cfcf4bf5c68de01568 456 kind=1 cid=clo-4f2cc46d676efaef capc=0 argc=1 arity=65
-leaf clo-4f2cc46d676efaef 0 "vs.core/num-sub"
-layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

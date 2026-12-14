@@ -2,7 +2,6 @@ vs-record 1
 name vs.base.bin/slice
 source src/vs/base/bin.vs
 span sha256:85214d530350b1243b83de8de36621c8c59399517f4d10a4d97d757ab0e03969 317
-order 1000000
 module fn fn.wasm sha256:c37a69f0648afe1f4e9b0c1dd4b94d83ebfab6ca2dc0950031c96f1e6fa21b20 673 kind=1 arity=67
 leaf fn 0 "vs.base.bin/bin"
 leaf fn 1 "count"
@@ -10,4 +9,4 @@ leaf fn 2 "min"
 leaf fn 3 "binary"
 leaf fn 4 "vs.core/rt-bin-sub"
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

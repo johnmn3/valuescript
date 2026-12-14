@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/lookup-or-create-mmap-atom!
 source vendor/eve/src/eve/atom.cljc
 span sha256:dc230bd4282234f39c9b6cbcaf06ec13d2529c35aad0c692e363f6a8797d1ec6 523
-module meta meta.wasm sha256:ce5c4852704a54a1a9dbb73efb99a37829850a9f10f9882bb94b980002d90074 923 kind=0
-module fn fn.wasm sha256:d84e367788164282c35cc325745fa1dd00ce1a6d87f4e2720a312fb02a62ba6e 1360 kind=1 arity=67
+module meta meta.wasm sha256:01ef1aef202756a961d22561fef49fcc3a137fc907d624c58e1c032c5463dc36 928 kind=0
+module fn fn.wasm sha256:3c425841773218035435236909c7f9d65dda8ffe071231fec8e02cb4b7a70dbb 1474 kind=1 arity=67
 leaf meta 0 "eve.atom/lookup-or-create-mmap-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,30 +18,32 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01domain"
 leaf meta 12 "\x01kw-str"
 leaf meta 13 "\x01initial-val"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 3 "deref"
-leaf fn 4 "get"
-leaf fn 5 "eve.atom/MmapAtom--vs-shape"
-leaf fn 6 "lookup-value"
-leaf fn 7 "\x02:vs-lay--1739884453"
-leaf fn 8 "vs.core/rt-struct-alloc-t"
-leaf fn 9 "vs.core/rt-struct-set-mut"
-leaf fn 10 "eve.atom/plain-deref"
-leaf fn 11 "vs.core/rt-win-open"
-leaf fn 12 "vs.core/rt-win-q1"
-leaf fn 13 "vs.core/rt-win-q2"
-leaf fn 14 "assoc"
-leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 16 "eve.atom/create-mmap-atom!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "eve.atom/MmapAtom--vs-shape"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:vs-lay--1739884453"
+leaf fn 9 "vs.core/rt-struct-alloc-t"
+leaf fn 10 "vs.core/rt-struct-set-mut"
+leaf fn 11 "eve.atom/plain-deref"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 17 "eve.atom/create-mmap-atom!"
 inline eve.atom/-registry-cache
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
 inline eve.atom/read-registry
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

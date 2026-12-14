@@ -1,0 +1,11 @@
+vs-record 1
+name clo-8e2cb4071362776e
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-8e2cb4071362776e clo-8e2cb4071362776e.wasm sha256:c0623a60825e06426b4e23baefb6f1755085df7a8badd1d4e28d834465ff174b 675 kind=1 cid=clo-8e2cb4071362776e capc=0 argc=2 arity=66
+leaf clo-8e2cb4071362776e 0 "number?"
+leaf clo-8e2cb4071362776e 1 "java.lang.UnsupportedOperationException"
+leaf clo-8e2cb4071362776e 2 "vs.interop/construct"
+leaf clo-8e2cb4071362776e 3 "throw-error"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

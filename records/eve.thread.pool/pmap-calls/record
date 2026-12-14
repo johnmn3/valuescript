@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/pmap-calls
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:b4e88ffe5234c5fb1dc2311231c653befaa028c17e247ffc0d360a4455afc312 861
-module meta meta.wasm sha256:30b0eb0705b2ade384fd03ffcb0d64e19fe33a0eceb868cc6e27d31afe9fe698 1348 kind=0
-module fn fn.wasm sha256:9b230b657e66f46e3855b339a77b21d2154d1dbf525695e8da47d1d527caf1b8 1232 kind=1 arity=66
+module meta meta.wasm sha256:e0930725d9b7c8dd2b0435c602a6e2b928b6c933fe8ab31facfffb3af1622351 1357 kind=0
+module fn fn.wasm sha256:5104533e37e4e9f19339dc66b541de4721d0826f38e5fff9abe6d0abdd7eb29e 1314 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/pmap-calls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,27 +17,29 @@ leaf meta 9 "The values of each [f args] of calls on pool p, semi-lazily: realiz
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
 leaf meta 12 "\x01calls"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cached"
 leaf fn 1 "\x02:per-task"
 leaf fn 2 "set"
 leaf fn 3 "\x02:kind"
-leaf fn 4 "get"
-leaf fn 5 "contains?"
-leaf fn 6 "vs.base.thread/mesh-active?*"
-leaf fn 7 "vs.base.thread/mesh-pool-size*"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "\x02:size"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "identity"
-leaf fn 12 "\x02:futs"
-leaf fn 13 "\x02:more"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "atom"
-leaf fn 16 "clo-e4b3c7dd28f1f781"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "contains?"
+leaf fn 7 "vs.base.thread/mesh-active?*"
+leaf fn 8 "vs.base.thread/mesh-pool-size*"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "\x02:size"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "identity"
+leaf fn 13 "\x02:futs"
+leaf fn 14 "\x02:more"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "atom"
+leaf fn 17 "clo-c3749d11f7c9c572"
 inline eve.thread.pool/lookahead
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

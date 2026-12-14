@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/hb
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:64efeeb30ecfba22e36083afb2fe170048ebb88bf235e70257bcde3850a35d93 180
-module meta meta.wasm sha256:a27b1c6b03ae16cec027991468fc0e477e3c0c9b2153647ed18c92fd688f4a49 911 kind=0
+module meta meta.wasm sha256:d30531ecd59b508644c712686508f4111d82d73f8369b750c0c517bf45bffc25 921 kind=0
 module fn fn.wasm sha256:a2602010a80755f0744d4bc89c416c38ade9934a671fea1c14399a9c996fde10 2247 kind=1 arity=66
 leaf meta 0 "eve.flat-io/hb"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "Byte i of host bytes bs, unsigned: a binary's through binary-ubyte,
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "\x01i"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "binary?"
 leaf fn 2 "binary-ubyte"
@@ -30,4 +31,4 @@ leaf fn 4 "aget"
 leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "vs.core/rt-lng-bits"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

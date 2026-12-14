@@ -4,13 +4,15 @@ eve.flat.sister/chunk-var
 eve.flat.sister/descriptor
 eve.flat.sister/typed-rep-of
 ex-info
-get
 into
 list
 map
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

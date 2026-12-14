@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Class/cast!
 source src/java/lang/Class.vs
 span sha256:1f24fda9cfae2128e5327218aff0c7bbc6a13239b24af1618beb342ed77967e6 262
-order 1000000
-module fn fn.wasm sha256:35cf34df039fc8d13601a14682f45e27c73fe14c5e07de3910e8eff033d4c7a1 1814 kind=1 arity=66
+module fn fn.wasm sha256:db7f67caff1bf2399fbc4df3b28a93eb9201a92f4d331344aac7b499203aa641 1800 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -24,4 +23,4 @@ leaf fn 16 "\x02:cause"
 leaf fn 17 "vs.core/rt-kvmap-own"
 leaf fn 18 "throw-error"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

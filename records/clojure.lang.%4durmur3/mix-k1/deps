@@ -1,0 +1,5 @@
+clojure.lang.Murmur3/C1
+clojure.lang.Murmur3/C2
+clojure.lang.Murmur3/imul
+clojure.lang.Murmur3/rotl
+vs.macros/defn-core

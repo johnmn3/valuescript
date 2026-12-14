@@ -1,0 +1,5 @@
+mmap/cas-i32!
+mmap/wait-i32
+not=
+vs.macros/defn-core
+vs.macros/when-core

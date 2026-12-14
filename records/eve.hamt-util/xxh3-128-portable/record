@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-128-portable
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9f397a181cc290b928ed61ad2aa2d1d5310804874e94f73e697550cbb93e29f3 662
-module meta meta.wasm sha256:c79997c0d4f8d4016681eef6a3a1aa9843f7eb66b548a803d8f89bf795515e82 982 kind=0
-module fn fn.wasm sha256:6a133a9d04b5c2edc5fff536245eac754aa1fe5c0ae7821f1c6527872d42953a 6116 kind=1 arity=65
+module meta meta.wasm sha256:859458dea95d24ea8cc941da2c6e30d0278a0eefd4e4f7038bf75ee8eb2fc274 996 kind=0
+module fn fn.wasm sha256:c1987f23c04c926290c306b03e5480260594afb3854c5a1ecfe1e540b006f481 6235 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh3-128-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Portable XXH3-128 (seed 0, default secret) of a byte array.\x0a   Returns the 16-byte digest as a fresh platform byte array\x0a   (byte[] on JVM, Uint8Array on CLJS), big-endian, high word first."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01buf"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-zero?"
 leaf fn 2 "eve.hamt-util/xxh3-len-0"
@@ -48,20 +49,23 @@ leaf fn 24 "vs.core/num-add"
 leaf fn 25 "eve.hamt-util/accumulate-512"
 leaf fn 26 "eve.hamt-util/scramble-acc"
 leaf fn 27 "vs.core/num-sub"
-leaf fn 28 "eve.hamt-util/mul128"
-leaf fn 29 "second"
-leaf fn 30 "eve.hamt-util/merge-accs"
-leaf fn 31 "nth"
-leaf fn 32 "vs.core/num-bnot"
-leaf fn 33 "identity"
-leaf fn 34 "byte-array"
-leaf fn 35 "first"
-leaf fn 36 "vs.core/num-mod"
-leaf fn 37 "vs.core/num-int"
-leaf fn 38 "vs.core/num-ubyte"
-leaf fn 39 "aset"
+leaf fn 28 "vs.core/rt-vec-lit"
+leaf fn 29 "eve.hamt-util/mul128"
+leaf fn 30 "second"
+leaf fn 31 "eve.hamt-util/merge-accs"
+leaf fn 32 "nth"
+leaf fn 33 "vs.core/num-bnot"
+leaf fn 34 "identity"
+leaf fn 35 "byte-array"
+leaf fn 36 "first"
+leaf fn 37 "vs.core/rt-nth-door"
+leaf fn 38 "vs.core/prog--nth--2"
+leaf fn 39 "vs.core/num-mod"
+leaf fn 40 "vs.core/num-int"
+leaf fn 41 "vs.core/num-ubyte"
+leaf fn 42 "aset"
 inline eve.hamt-util/byte-len
 inline eve.hamt-util/digest->bytes
 inline eve.hamt-util/xxh3-long
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

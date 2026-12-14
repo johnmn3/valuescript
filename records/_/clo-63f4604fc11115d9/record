@@ -2,7 +2,7 @@ vs-record 1
 name clo-63f4604fc11115d9
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
-module clo-63f4604fc11115d9 clo-63f4604fc11115d9.wasm sha256:35f77fae78da1e3f0e0520cdcf6462a106c28eea1041bae1d520c28dfbc2bfe1 1815 kind=1 cid=clo-63f4604fc11115d9 capc=0 argc=2 arity=66
+module clo-63f4604fc11115d9 clo-63f4604fc11115d9.wasm sha256:b01a6d136fa993043dd3f1f8adadbda57e4d677090d4db77bcaa7e0c046faf1b 2145 kind=1 cid=clo-63f4604fc11115d9 capc=0 argc=2 arity=66
 leaf clo-63f4604fc11115d9 0 "\x02:vs-lay--1333778344"
 leaf clo-63f4604fc11115d9 1 "vs.core/rt-slot-ref"
 leaf clo-63f4604fc11115d9 2 "\x02:parent"
@@ -10,20 +10,23 @@ leaf clo-63f4604fc11115d9 3 "vs.core/rt-field"
 leaf clo-63f4604fc11115d9 4 "\x02:idx"
 leaf clo-63f4604fc11115d9 5 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf clo-63f4604fc11115d9 6 "vs.core/rt-ptc-call1"
-leaf clo-63f4604fc11115d9 7 "nth"
-leaf clo-63f4604fc11115d9 8 "get"
-leaf clo-63f4604fc11115d9 9 "vs.core/num-ge"
-leaf clo-63f4604fc11115d9 10 "vs.core/num-lt"
-leaf clo-63f4604fc11115d9 11 "eve.core/ICounted--vs-t--count"
-leaf clo-63f4604fc11115d9 12 "Index out of bounds: "
-leaf clo-63f4604fc11115d9 13 "cons"
-leaf clo-63f4604fc11115d9 14 "seq-rest"
-leaf clo-63f4604fc11115d9 15 "vs.interop/java-str"
-leaf clo-63f4604fc11115d9 16 "\x02:eve/index-out-of-bounds"
-leaf clo-63f4604fc11115d9 17 "zipmap"
-leaf clo-63f4604fc11115d9 18 "ex-info"
-leaf clo-63f4604fc11115d9 19 "throw-error"
-leaf clo-63f4604fc11115d9 20 "eve.array/IEveArray--vs-t--aget"
-leaf clo-63f4604fc11115d9 21 "vs.core/rt-ptc-call2"
+leaf clo-63f4604fc11115d9 7 "vs.core/rt-lng-bits"
+leaf clo-63f4604fc11115d9 8 "vs.core/rt-nth-door"
+leaf clo-63f4604fc11115d9 9 "vs.core/prog--nth--2"
+leaf clo-63f4604fc11115d9 10 "vs.core/rt-get-door"
+leaf clo-63f4604fc11115d9 11 "vs.core/prog--get--2"
+leaf clo-63f4604fc11115d9 12 "vs.core/num-ge"
+leaf clo-63f4604fc11115d9 13 "vs.core/num-lt"
+leaf clo-63f4604fc11115d9 14 "eve.core/ICounted--vs-t--count"
+leaf clo-63f4604fc11115d9 15 "Index out of bounds: "
+leaf clo-63f4604fc11115d9 16 "cons"
+leaf clo-63f4604fc11115d9 17 "seq-rest"
+leaf clo-63f4604fc11115d9 18 "vs.interop/java-str"
+leaf clo-63f4604fc11115d9 19 "\x02:eve/index-out-of-bounds"
+leaf clo-63f4604fc11115d9 20 "zipmap"
+leaf clo-63f4604fc11115d9 21 "ex-info"
+leaf clo-63f4604fc11115d9 22 "throw-error"
+leaf clo-63f4604fc11115d9 23 "eve.array/IEveArray--vs-t--aget"
+leaf clo-63f4604fc11115d9 24 "vs.core/rt-ptc-call2"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

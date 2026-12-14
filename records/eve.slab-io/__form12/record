@@ -1,0 +1,10 @@
+vs-record 1
+name eve.slab-io/__form12
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:eab789e02ad6b6280f61a0f5fd1ed4033c87fb2a437307495985759241234c33 115
+module meta meta.wasm sha256:847e3be2c0a4494ed126dac7b06f10f1a1855ed91718f644726923b8963573c8 478 kind=0
+leaf meta 0 "eve.slab-io/read-u8"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

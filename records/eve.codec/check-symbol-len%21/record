@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/check-symbol-len!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:3994448332ea1959463e26f1f17ac892bf22cecd7182f6c2cd6b9be855912dd5 396
-module meta meta.wasm sha256:2486f51993e73570a7da7294d5bc35931f0d940c2a8f9cad271108699e3c22bf 1044 kind=0
-module fn fn.wasm sha256:a741c5a7718873e7f59203c66326049d5c67aa4e844706759490109e22c079ff 1050 kind=1 arity=66
+module meta meta.wasm sha256:b070e33319186ace6633f25a747c80e36df53645cb62b87d233504ee976bffac 1054 kind=0
+module fn fn.wasm sha256:d855c18e3c05234be67f10cdaf2a91def7269a3f89060a407115f6b6f6ebe1c2 1030 kind=1 arity=66
 leaf meta 0 "eve.codec/check-symbol-len!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "The symbol tags 0x0C/0x0D carry a one-byte length: a name or namesp
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01v"
 leaf meta 12 "\x01n"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve: symbol segment longer than 255 bytes has no encoding"
 leaf fn 1 "\x02:symbol"
 leaf fn 2 "\x02:bytes"
@@ -31,4 +32,4 @@ leaf fn 5 "throw-error"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-long"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

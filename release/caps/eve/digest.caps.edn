@@ -1,0 +1,17 @@
+;; release/caps/eve/digest.caps.edn — library eve/digest's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "eve/digest"
+ :by "cohost-release (release/g4-caps-collate) for John Newman"
+ :why "G4 on land-next (ts/release-collate dde1d81b339): :caps re-derived from this tree's 22,436 records and the 0.9.5.65 image (release census, tool d279b2033b29); widened by cli/environment. HUB NOTE (2026-12-13, coordinator ruling: kept as flagged static reach): cli/environment through request! (vs.base.region) (open-mmap-region -> map-file! -> request! -> getenv). Hubs: request!."
+ :namespaces #{"eve.digest"}
+ :caps #{"wasi:cli/environment" "wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/environment" "eve.digest/digest-verdict -> eve.digest/root-digest -> … -> vs.base.region/request! -> System/getenv (8 hops)"
+           "wasi:cli/stdin" "eve.digest/cache-block -> eve.deftype-proto.alloc/desc-of -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"
+           "wasi:clocks/wall-clock" "eve.digest/cache-block -> eve.deftype-proto.alloc/desc-of -> … -> vs.core/task-loop! -> System/currentTimeMillis (7 hops)"
+           "wasi:filesystem/preopens" "eve.digest/cache-block -> eve.deftype-proto.alloc/desc-of -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+           "wasi:filesystem/types" "eve.digest/cache-block -> eve.deftype-proto.alloc/desc-of -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+           "wasi:io/streams" "eve.digest/cache-block -> eve.deftype-proto.alloc/desc-of -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"}
+ :dynamic false}

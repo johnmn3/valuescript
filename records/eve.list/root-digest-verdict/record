@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/root-digest-verdict
 source vendor/eve/src/eve/list.cljc
 span sha256:3a94e24edaac9cefe651600c829d3c02ad5917334f755438d0de8f255bf68555 1259
-module meta meta.wasm sha256:92113ffdbcc95e57f4d714bdb70b2f2193c223aa4da4dfd0f7379560e774c49e 1910 kind=0
+module meta meta.wasm sha256:d762be0c9d44ad540fb98cc52f271232dc5ddb67a36512841d443ad12186dea7 1920 kind=0
 module fn fn.wasm sha256:a59733e403464b418886a285564348384986e514388d3677f74580a70da5896c 1315 kind=1 arity=66
 leaf meta 0 "eve.list/root-digest-verdict"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "Merkle Phase 4 (\xc2\xa72b) digest seam for equiv \xe2\x80\x94 port
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01b"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.list/eve-list?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
@@ -36,4 +37,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.digest/digest-verdict
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

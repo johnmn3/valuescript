@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/need!
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:82993af47d0b9f328d563d4571dfc9d95a926324f3f6c25f38144f4fb97ce710 374
-module meta meta.wasm sha256:266bb262eef81f3878fc8566604a89f91cc1f96fdcad8c48ab07b0202cd56049 1006 kind=0
-module fn fn.wasm sha256:400b1d5bdc4a00317c39843cc855361a594911acb57ec6b7fce2dea745ab5c76 1042 kind=1 arity=66
+module meta meta.wasm sha256:dfacacec809077367623a8bb4756b369b5cdc7fb55180e2dde409f9a0e254fd6 1016 kind=0
+module fn fn.wasm sha256:c74e18b870061cc79a80b688f8be21c659d1497317cb773f57f02585998bd2ae 1113 kind=1 arity=66
 leaf meta 0 "eve.net.bytes/need!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,29 +17,31 @@ leaf meta 9 "b, when it is a binary; else a thrown ex-info {:type :not-binary} \
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
 leaf meta 12 "\x01where"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "some?"
 leaf fn 4 "\x02:bin?"
-leaf fn 5 "get"
-leaf fn 6 "boolean"
-leaf fn 7 "eve.net.bytes/"
-leaf fn 8 ": not an eve.bin binary (a "
-leaf fn 9 "vs.interop/type-of"
-leaf fn 10 ")"
-leaf fn 11 "str"
-leaf fn 12 "\x02:type"
-leaf fn 13 "\x02:not-binary"
-leaf fn 14 "\x02:where"
-leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "ex-info"
-leaf fn 17 "throw-error"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "boolean"
+leaf fn 8 "eve.net.bytes/"
+leaf fn 9 ": not an eve.bin binary (a "
+leaf fn 10 "vs.interop/type-of"
+leaf fn 11 ")"
+leaf fn 12 "str"
+leaf fn 13 "\x02:type"
+leaf fn 14 "\x02:not-binary"
+leaf fn 15 "\x02:where"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "ex-info"
+leaf fn 18 "throw-error"
 inline eve.deftype-proto.serialize/bin?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/shamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:727222f655bb9a49f56fb48f86a100b9797384b5251b63d53fe5fac3f1043f93 221
-module meta meta.wasm sha256:0314986c201fc02893c7bb8a73435d07567bca609e42ec94469745355ba3c2f6 904 kind=0
-module fn fn.wasm sha256:61eea200b8474f2a9348ea62c60b128b8da8b49e76f14550acf2bbdaf53d070e 17627 kind=1 arity=66
+module meta meta.wasm sha256:928d0518033848e2ba2df016795eaea13644527715fcad4ec7de31ff2a38eb8d 914 kind=0
+module fn fn.wasm sha256:f1bae2b8539cb7269fd17564a6d766abd421779ede072dc4edfb25270875de6d 7354 kind=1 arity=66
 leaf meta 0 "eve.tally/shamt-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "A set's HAMT node: a bitmap node's children (its elements are flat)
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -35,22 +36,11 @@ leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 10 "vs.core/num-long"
 leaf fn 11 "vs.core/num-sub"
 leaf fn 12 "vs.core/num-ulong"
-leaf fn 13 "vector?"
-leaf fn 14 "transient"
-leaf fn 15 "vs.core/num-ge"
-leaf fn 16 "persistent!"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 19 "lookup-value"
-leaf fn 20 "vs.core/num-bnot"
-leaf fn 21 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 22 "vs.core/num-lt"
-leaf fn 23 "\x02:shamt"
-leaf fn 24 "conj!"
-leaf fn 25 "conj"
+leaf fn 13 "\x02:shamt"
+leaf fn 14 "eve.tally/children"
+leaf fn 15 "vs.core/num-bnot"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-inline eve.tally/children
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

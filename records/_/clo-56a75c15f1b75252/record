@@ -1,0 +1,20 @@
+vs-record 1
+name clo-56a75c15f1b75252
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
+module clo-56a75c15f1b75252 clo-56a75c15f1b75252.wasm sha256:60896139bd94352ade22e6b85ed532a8b7b93571bc80ca647641fd20ac366195 1018 kind=1 cid=clo-56a75c15f1b75252 capc=0 argc=1 arity=65
+leaf clo-56a75c15f1b75252 0 "seq?"
+leaf clo-56a75c15f1b75252 1 "seq-to-map-for-destructuring"
+leaf clo-56a75c15f1b75252 2 "\x02:protocol"
+leaf clo-56a75c15f1b75252 3 "vs.core/rt-get-door"
+leaf clo-56a75c15f1b75252 4 "vs.core/prog--get--2"
+leaf clo-56a75c15f1b75252 5 "\x01Object"
+leaf clo-56a75c15f1b75252 6 "\x01java.lang.Object"
+leaf clo-56a75c15f1b75252 7 "vs.core/rt-vec-lit"
+leaf clo-56a75c15f1b75252 8 "vs.core/rt-setof-own"
+leaf clo-56a75c15f1b75252 9 "contains?"
+leaf clo-56a75c15f1b75252 10 "\x02:methods"
+leaf clo-56a75c15f1b75252 11 "clo-72a914b3eda977d3"
+leaf clo-56a75c15f1b75252 12 "update"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

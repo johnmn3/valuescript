@@ -1,0 +1,10 @@
+vs-record 1
+name vs.interop/__form27
+source src/vs/interop.vs
+span sha256:6f07c626afff88caec6d47a6f2b06f8581947021b21d251f159efb51c2dffc85 243
+module meta meta.wasm sha256:c04205683606b20b3d69a7f639c15a146020311da4a87f2b9a6fe9d55e8ce6f4 479 kind=0
+leaf meta 0 "vs.interop/linearize"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

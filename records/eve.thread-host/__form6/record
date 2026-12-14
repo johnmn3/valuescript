@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread-host/__form6
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:8f822613a8526f8ecbec083527c03346ff3b15c66918a620bc6a37153da8a3a1 105
+module meta meta.wasm sha256:006d5cabd8a9a3e12dc61bad00b13cc430ea1d64a7d90ed6e90a9cba32249f08 484 kind=0
+leaf meta 0 "eve.thread-host/register!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

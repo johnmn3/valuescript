@@ -1,0 +1,22 @@
+vs-record 1
+name clo-37872bbb0aca282d
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
+module clo-37872bbb0aca282d clo-37872bbb0aca282d.wasm sha256:4d8a67763e84c66d467db91b7ef055642110724ec14df133e0a9aef2b28fe45f 1175 kind=1 cid=clo-37872bbb0aca282d capc=0 argc=1 arity=65
+leaf clo-37872bbb0aca282d 0 "\x02:parent"
+leaf clo-37872bbb0aca282d 1 "vs.core/prog-h-raw-get"
+leaf clo-37872bbb0aca282d 2 "identity"
+leaf clo-37872bbb0aca282d 3 "\x02:idx"
+leaf clo-37872bbb0aca282d 4 "clo-1030818b4ea47d94"
+leaf clo-37872bbb0aca282d 5 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf clo-37872bbb0aca282d 6 "vs.core/rt-ptc-call1"
+leaf clo-37872bbb0aca282d 7 "eve.core/ISeqable--vs-t--seq"
+leaf clo-37872bbb0aca282d 8 "seq?"
+leaf clo-37872bbb0aca282d 9 "eve.core/host-seq"
+leaf clo-37872bbb0aca282d 10 "first"
+leaf clo-37872bbb0aca282d 11 "\x02:field-keys"
+leaf clo-37872bbb0aca282d 12 "vs.core/rt-get-door"
+leaf clo-37872bbb0aca282d 13 "vs.core/prog--get--2"
+leaf clo-37872bbb0aca282d 14 "map"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

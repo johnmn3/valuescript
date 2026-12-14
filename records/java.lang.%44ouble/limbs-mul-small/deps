@@ -1,0 +1,14 @@
+*
++
+-
+/
+<
+>
+clojure.core/conj!
+clojure.core/persistent!
+clojure.core/transient
+conj
+count
+java.lang.Number/floor-num
+nth
+vs.macros/defn-core

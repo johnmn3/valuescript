@@ -1,0 +1,12 @@
+*
++
+<
+apply
+binary
+conj!
+inc
+persistent!
+quot
+transient
+vs.base.bin/hexval
+vs.macros/defn-core

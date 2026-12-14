@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.ed25519/__form44
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:210134ad725dabf0b1d4e49f4fd4d687c8a71a10c0b50d1a62c5e8c58c6977e7 212
+module meta meta.wasm sha256:2706d6c430566aa5d59c92e0eccda062c636e4779df00d96a80eafcb3abefd78 485 kind=0
+leaf meta 0 "eve.net.ed25519/clamp25519"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

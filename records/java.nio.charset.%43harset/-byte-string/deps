@@ -1,0 +1,9 @@
+apply
+byte
+bytes
+map
+nil?
+string?
+vs.interop/throw!
+vs.macros/cond-core
+vs.macros/defn-core

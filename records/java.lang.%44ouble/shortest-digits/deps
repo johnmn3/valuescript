@@ -1,0 +1,16 @@
++
+-
+<
+=
+>
+clojure.string/ends-with?
+clojure.string/index-of
+clojure.string/starts-with?
+count
+nil?
+parse-long
+str
+subs
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

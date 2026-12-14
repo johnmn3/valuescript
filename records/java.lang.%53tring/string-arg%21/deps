@@ -1,0 +1,6 @@
+java.lang.String/cast-string!
+java.lang.String/npe!
+nil?
+string?
+vs.macros/cond-core
+vs.macros/defn-core

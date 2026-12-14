@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.String/__form20
+source src/java/lang/String.vs
+span sha256:27d5d66440b2ef687b01a4031b3ef15f7b0c24182c21090eb7e2b2c0e8ed7432 278
+module meta meta.wasm sha256:d2b8c3e97284dd1e1ee7bc5ffe482708678ebbf4fbb0c4ba583f6b7630b734ab 487 kind=0
+leaf meta 0 "java.lang.String/upper-case*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

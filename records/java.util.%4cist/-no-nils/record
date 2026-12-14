@@ -2,8 +2,7 @@ vs-record 1
 name java.util.List/-no-nils
 source src/java/util/List.vs
 span sha256:4322708583aab9d374851614bfbe7b5ad9807652467b1fc2d2454d61aee6218c 112
-order 1000000
-module fn fn.wasm sha256:eb9105e25bde6eddee3d1eb32d98b19ce94a4dfe192b749a4258186173846205 1454 kind=1 arity=65
+module fn fn.wasm sha256:97e2cfafee5603169ea9cd25bc5ef3672974f28c2df8b2fc2ea4a2c3f73b4d90 1440 kind=1 arity=65
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "count"
 leaf fn 2 "seq"
@@ -18,4 +17,4 @@ leaf fn 10 "throw-error"
 leaf fn 11 "next"
 leaf fn 12 "vec"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

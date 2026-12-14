@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/__form72
+source src/java/lang/StrictMath.vs
+span sha256:5a94c6cf46a6b2f9091fcc981cadfd0fcb081887eafadc730581fd32c9e92f8b 392
+module meta meta.wasm sha256:61206b20f15887c6befabe50966f1bad02411636004d9d9c1186788d7ef31fb0 495 kind=0
+leaf meta 0 "java.lang.StrictMath/-pow-log2-near1"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,5 @@
+nil?
+var-get
+vs.core/prog-h-var-fn
+vs.interop/class-name-of
+vs.macros/defn-core

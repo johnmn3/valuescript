@@ -1,0 +1,7 @@
+ex-info
+str
+vs.base.region/errno
+vs.base.region/failed?
+vs.core/rt-kvmap-own
+vs.macros/defn-core
+vs.macros/when-core

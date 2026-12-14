@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/modpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:407d6d2631c465c61454ea870956408f2e9952130e5dd3db3c7263a6774fb15d 134
-module meta meta.wasm sha256:7bf05314c1e273bf1c2b133ed9f81dfe73aa8e61dca67688346c513e2bcedc98 890 kind=0
-module fn fn.wasm sha256:26396c8c77874edbc2e1d81b7a5ccf62868885d8824c781ccb6df2ec12d6f9f5 1607 kind=1 arity=67
+module meta meta.wasm sha256:e2c925ba788fd14dbc406b6a82908cd6b581720efa6528a7c2ffc29a1da0dbcb 895 kind=0
+module fn fn.wasm sha256:0b1a26afec4d5c4118aa63d8d7a51ec942c50859d628c11d3608af54816ad79d 1890 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/modpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,25 +18,29 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01base"
 leaf meta 12 "\x01exp"
 leaf meta 13 "\x01n"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "eve.net.bignum/mont-ctx"
 leaf fn 2 "eve.net.bignum/from-bytes-be"
 leaf fn 3 "\x02:n"
-leaf fn 4 "get"
-leaf fn 5 "vs.core/char-count"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-dec"
-leaf fn 8 "nth"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/num-gt"
-leaf fn 11 "eve.net.bignum/divmod"
-leaf fn 12 "second"
-leaf fn 13 "eve.net.bignum/modpow-limbs"
-leaf fn 14 "eve.net.bignum/to-bytes-be"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-dec"
+leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 11 "vs.core/prog--nth--2"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-gt"
+leaf fn 14 "eve.net.bignum/divmod"
+leaf fn 15 "second"
+leaf fn 16 "eve.net.bignum/modpow-limbs"
+leaf fn 17 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/modpow
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,19 @@
+vs-record 1
+name clo-31bd491982510bc8
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
+module clo-31bd491982510bc8 clo-31bd491982510bc8.wasm sha256:be4543a562cc4cac798c956468d45ccc2994551eb122ae9d1a85e310a56a4ec9 995 kind=1 cid=clo-31bd491982510bc8 capc=1 argc=1 arity=66
+leaf clo-31bd491982510bc8 0 "map?"
+leaf clo-31bd491982510bc8 1 "Eve tagged type expects a field map"
+leaf clo-31bd491982510bc8 2 "\x02:tag"
+leaf clo-31bd491982510bc8 3 "\x01eve.obj.impl\x00ObjArrayRow"
+leaf clo-31bd491982510bc8 4 "\x02:value"
+leaf clo-31bd491982510bc8 5 "vs.core/rt-kvmap-own"
+leaf clo-31bd491982510bc8 6 "ex-info"
+leaf clo-31bd491982510bc8 7 "throw-error"
+leaf clo-31bd491982510bc8 8 "\x02:parent"
+leaf clo-31bd491982510bc8 9 "vs.core/rt-get-door"
+leaf clo-31bd491982510bc8 10 "vs.core/prog--get--2"
+leaf clo-31bd491982510bc8 11 "\x02:idx"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

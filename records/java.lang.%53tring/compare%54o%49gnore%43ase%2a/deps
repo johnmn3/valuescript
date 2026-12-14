@@ -1,0 +1,4 @@
+java.lang.String/compare-units
+java.lang.String/fold-case
+java.lang.String/string-arg!
+vs.macros/defn-core

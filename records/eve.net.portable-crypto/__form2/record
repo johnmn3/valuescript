@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.portable-crypto/__form2
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:913068137cb8bc7e27dc973cd9c9ac5d6dc3d1251499b25136d64dc6c7eff412 298
+module meta meta.wasm sha256:bde2e96b4e61045c2124a3ba4fd5c113d3882680fe5b2903721fad1f7113608e 494 kind=0
+leaf meta 0 "eve.net.portable-crypto/hmac-sha256"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

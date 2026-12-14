@@ -1,0 +1,8 @@
+filter
+get
+range
+set
+vs.base.region/resident-bitmap
+vs.base.region/resident?
+vs.core/rt-kvmap-own
+vs.macros/defn-core

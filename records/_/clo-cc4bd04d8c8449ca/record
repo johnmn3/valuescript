@@ -2,7 +2,7 @@ vs-record 1
 name clo-cc4bd04d8c8449ca
 source src/java/util/concurrent/ConcurrentHashMap.vs
 span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
-module clo-cc4bd04d8c8449ca clo-cc4bd04d8c8449ca.wasm sha256:5c5f1778ac5c10670b8acf4dffd64de84d7a99e177a53cd92ca94cffee010d00 1096 kind=1 cid=clo-cc4bd04d8c8449ca capc=0 argc=3 arity=67
+module clo-cc4bd04d8c8449ca clo-cc4bd04d8c8449ca.wasm sha256:3714adde30b228652facdfe34c71d02b2189b90a08d492503ab0fc306929c231 1068 kind=1 cid=clo-cc4bd04d8c8449ca capc=0 argc=3 arity=67
 leaf clo-cc4bd04d8c8449ca 0 "java.util.AbstractMap/-methods"
 leaf clo-cc4bd04d8c8449ca 1 "lookup-value"
 leaf clo-cc4bd04d8c8449ca 2 "put"
@@ -14,4 +14,4 @@ leaf clo-cc4bd04d8c8449ca 7 "\x02:cause"
 leaf clo-cc4bd04d8c8449ca 8 "vs.core/rt-kvmap-own"
 leaf clo-cc4bd04d8c8449ca 9 "throw-error"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

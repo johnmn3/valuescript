@@ -7,7 +7,7 @@ module value value.wasm sha256:0038e765403be1d95b7f802d2f7b4d8487ec1144db3be7364
 module meta meta.wasm sha256:2d713d6e139cb0890fa213d6a150ec4e91a4bb2d72dd1e93136794e47f03650d 507 kind=0
 module meta.1 meta.1.wasm sha256:61daba0e8e949ba6b83584ec628ab6949c8de2b7e58830e35e107e2bd25d7b03 604 kind=0
 module meta.2 meta.2.wasm sha256:783b5b6ac0204d0a5f83c34b24e0512e15b612c969832dc74b57603641028bc8 558 kind=0
-module meta.3 meta.3.wasm sha256:680cc1affe757512a9dc0fc5127ecbef96f648258d7517675df065ba5708deb6 754 kind=0
+module meta.3 meta.3.wasm sha256:d6cbb21a486165b98ef618a59dd1e5f6e6e233ddd3df6a48d677104e717d36dc 764 kind=0
 leaf value 0 "eve.core/IPrintWithWriter--vs-t--pr-writer"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -35,8 +35,9 @@ leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "\x01a2__"
-leaf meta.3 12 "list"
-leaf meta.3 13 "merge"
-leaf meta.3 14 "vs.core/prog-h-def-meta!"
+leaf meta.3 12 "vs.core/rt-vec-lit"
+leaf meta.3 13 "list"
+leaf meta.3 14 "merge"
+leaf meta.3 15 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

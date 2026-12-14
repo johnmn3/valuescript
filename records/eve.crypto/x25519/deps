@@ -2,13 +2,15 @@ clojure.core/merge
 eve.crypto/ED
 eve.crypto/out
 eve.crypto/vints
-get
 list
 some?
 vs.base.bin/of-ints
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-dac42aface4f2156
-source src/java/lang/Object.vs
-span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
-module clo-dac42aface4f2156 clo-dac42aface4f2156.wasm sha256:69184c5e19211edec335486f85f270db24f7839a33dd017039015eb96013a51b 884 kind=1 cid=clo-dac42aface4f2156 capc=0 argc=2 arity=66
-leaf clo-dac42aface4f2156 0 "quot"
-leaf clo-dac42aface4f2156 1 "rem"
-layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

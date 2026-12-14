@@ -1,0 +1,7 @@
+<=
+vs.core/rt-kvmap-own
+vs.interop/-object?
+vs.interop/-own-method
+vs.interop/class-name-of
+vs.interop/throw!
+vs.macros/defn-core

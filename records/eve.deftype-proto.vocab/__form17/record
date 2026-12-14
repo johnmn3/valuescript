@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.vocab/__form17
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
+module meta meta.wasm sha256:57dbe50cff58d62d2288707c657d3d8562a86367c6fb3a9f14ecd3d3c6167398 502 kind=0
+leaf meta 0 "eve.deftype-proto.vocab/jvm-derived-methods"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

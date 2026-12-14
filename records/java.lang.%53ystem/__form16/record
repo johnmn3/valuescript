@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.System/__form16
+source src/java/lang/System.vs
+span sha256:14af64d66ee907f86708fd6d5b1cf64713d8a9a14711affeabe1dfee66b82e46 29
+module meta meta.wasm sha256:77bf3740c5c7f6c2dbe8c267d61d2dc2d41aa1505c56b0f38946724140a4237d 491 kind=0
+leaf meta 0 "java.lang.System/runFinalization"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

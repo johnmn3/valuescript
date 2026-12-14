@@ -2,7 +2,7 @@ vs-record 1
 name clo-27b9259f4afb2e2f
 source vendor/eve/src/eve/array.cljc
 span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
-module clo-27b9259f4afb2e2f clo-27b9259f4afb2e2f.wasm sha256:466f704cdba71dfa2551ae3aa4366487ccdd683d965c8768c07945c6ace8caed 5045 kind=1 cid=clo-27b9259f4afb2e2f capc=0 argc=1 arity=65
+module clo-27b9259f4afb2e2f clo-27b9259f4afb2e2f.wasm sha256:2c5bc9132f59d45ded963f6bbdbd8ded8efacd5f1d3324eea9e191647936c5aa 5118 kind=1 cid=clo-27b9259f4afb2e2f capc=0 argc=1 arity=65
 leaf clo-27b9259f4afb2e2f 0 "\x02:sio__"
 leaf clo-27b9259f4afb2e2f 1 "vs.core/prog-h-raw-get"
 leaf clo-27b9259f4afb2e2f 2 "\x02:offset__"
@@ -31,11 +31,12 @@ leaf clo-27b9259f4afb2e2f 24 "eve.encoding/-cell"
 leaf clo-27b9259f4afb2e2f 25 "deref"
 leaf clo-27b9259f4afb2e2f 26 "eve.encoding/CELL_BYTES"
 leaf clo-27b9259f4afb2e2f 27 "mmap/reserve!"
-leaf clo-27b9259f4afb2e2f 28 "reset!"
-leaf clo-27b9259f4afb2e2f 29 "vs.core/rt-scope-open-mark"
-leaf clo-27b9259f4afb2e2f 30 "vs.core/num-double"
-leaf clo-27b9259f4afb2e2f 31 "aget"
-leaf clo-27b9259f4afb2e2f 32 "mmap/u8!"
-leaf clo-27b9259f4afb2e2f 33 "mmap/f64"
+leaf clo-27b9259f4afb2e2f 28 "vs.core/rt-reset-door"
+leaf clo-27b9259f4afb2e2f 29 "vs.core/prog--reset!--2"
+leaf clo-27b9259f4afb2e2f 30 "vs.core/rt-scope-open-mark"
+leaf clo-27b9259f4afb2e2f 31 "vs.core/num-double"
+leaf clo-27b9259f4afb2e2f 32 "aget"
+leaf clo-27b9259f4afb2e2f 33 "mmap/u8!"
+leaf clo-27b9259f4afb2e2f 34 "mmap/f64"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

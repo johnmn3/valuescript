@@ -2,7 +2,6 @@ vs-record 1
 name vs.base.bin/unhex
 source src/vs/base/bin.vs
 span sha256:9b0af82dae690a133736d1ec4d394adc908b5b9ac742269370548c8c8f111976 306
-order 1000000
 module fn fn.wasm sha256:3a779441ad94d6868394e93e94b5009d333ff286005c357c77e7aeac4e91629f 2380 kind=1 arity=65
 leaf fn 0 "length"
 leaf fn 1 "quot"
@@ -18,4 +17,4 @@ leaf fn 10 "persistent!"
 leaf fn 11 "apply"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

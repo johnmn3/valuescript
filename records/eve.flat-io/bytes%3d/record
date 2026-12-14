@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/bytes=
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:466178efe0318e0e0f43552ba7cd9e622d3e9b39023428a5c1b87bedea8a58da 338
-module meta meta.wasm sha256:463713bd3379133f88ce5f53aebfd60668965484b5f4a280995fd368de07623d 952 kind=0
+module meta meta.wasm sha256:6b3f645c119de91b1ba8f6e6297af99e374492b1e0882991668eda994dea4983 950 kind=0
 module fn fn.wasm sha256:3029c97855a55cac1fb92d4b7ec9b0ed78df659089358ce415a2fd73f37f55f9 3659 kind=1 arity=69
 leaf meta 0 "eve.flat-io/bytes="
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,10 +20,11 @@ leaf meta 12 "\x01off"
 leaf meta 13 "\x01n"
 leaf meta 14 "\x01bs"
 leaf meta 15 "\x01boff"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-add"
 leaf fn 1 "binary?"
 leaf fn 2 "vs.core/char-count"
@@ -42,4 +43,4 @@ inline eve.flat-io/hb
 inline eve.flat-io/hlen
 inline eve.flat-io/u8
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

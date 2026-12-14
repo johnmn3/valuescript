@@ -1,0 +1,11 @@
+vs-record 1
+name clo-5193d0ec69f79bae
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
+module clo-5193d0ec69f79bae clo-5193d0ec69f79bae.wasm sha256:37527508d06dbb36d10dac4437dc6b418b59dacc3e5e0313171cad1a05b1255e 638 kind=1 cid=clo-5193d0ec69f79bae capc=2 argc=1 arity=67
+leaf clo-5193d0ec69f79bae 0 "-await-termination"
+leaf clo-5193d0ec69f79bae 1 "vs.core/rt-get-door"
+leaf clo-5193d0ec69f79bae 2 "vs.core/prog--get--2"
+leaf clo-5193d0ec69f79bae 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

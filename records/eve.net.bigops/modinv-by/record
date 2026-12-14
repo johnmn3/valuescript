@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bigops/modinv-by
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:4077131c86b7002cefc80e530c41bc09f1f0ec07fa6a7d6350a9d50d35271775 348
-module meta meta.wasm sha256:8cbb9cbec42b8f1b83c862c59536fab600962c711889cac79cd5d8c4f1d4162f 852 kind=0
-module fn fn.wasm sha256:9d136055d9eac27bcdf6e98784524bb477cabb02b38390198c14da3883e59a20 1283 kind=1 arity=67
+module meta meta.wasm sha256:3bd52eb704460299589a36395d5c6050a88928ffaafede9345baa56b0cf0b11a 857 kind=0
+module fn fn.wasm sha256:547da47b7b78a00f314bae662f2e743158bdb31f39ebb8ae88c5f110be6fbdfa 1500 kind=1 arity=67
 leaf meta 0 "eve.net.bigops/modinv-by"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,19 +18,21 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ops"
 leaf meta 12 "\x01a"
 leaf meta 13 "\x01m"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:int"
-leaf fn 3 "get"
-leaf fn 4 "\x02:sub"
-leaf fn 5 "\x02:mul"
-leaf fn 6 "\x02:mod"
-leaf fn 7 "\x02:quot"
-leaf fn 8 "\x02:zero?"
-leaf fn 9 "\x02:eq"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "\x02:sub"
+leaf fn 6 "\x02:mul"
+leaf fn 7 "\x02:mod"
+leaf fn 8 "\x02:quot"
+leaf fn 9 "\x02:zero?"
+leaf fn 10 "\x02:eq"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

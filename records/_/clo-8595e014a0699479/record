@@ -1,0 +1,17 @@
+vs-record 1
+name clo-8595e014a0699479
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:ae92b3fa2237c38c17a835ceae6c8a5496fcc6a08f6f45e522475c8610c05aaa 367
+module clo-8595e014a0699479 clo-8595e014a0699479.wasm sha256:9625fe9fb5ecbdfec5bb274a5b872cc169dc1bb0a4470772a2989a8eaac4f95a 2181 kind=1 cid=clo-8595e014a0699479 capc=3 argc=1 arity=68
+leaf clo-8595e014a0699479 0 "vs.core/num-add"
+leaf clo-8595e014a0699479 1 "aget"
+leaf clo-8595e014a0699479 2 "vs.core/num-bnot"
+leaf clo-8595e014a0699479 3 "vs.core/rt-lng-bits"
+leaf clo-8595e014a0699479 4 "vs.core/num-quot"
+leaf clo-8595e014a0699479 5 "vs.core/rt-nth-door"
+leaf clo-8595e014a0699479 6 "vs.core/prog--nth--2"
+leaf clo-8595e014a0699479 7 "vs.core/num-mod"
+leaf clo-8595e014a0699479 8 "vs.core/rt-str2-door"
+leaf clo-8595e014a0699479 9 "vs.core/prog--str--2"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

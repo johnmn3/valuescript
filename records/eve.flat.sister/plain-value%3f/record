@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/plain-value?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:214d10a293f5c18986917f0f9532b66faccf5ac5d13c015ccd2b803058bc2201 370
-module meta meta.wasm sha256:bb516d030a4b99ac4ed69e89a339fb6a8deb92902e2e664ef4734fb1a33ac702 790 kind=0
-module fn fn.wasm sha256:284eb5b8d931188fdeeb882138224223fe15da27e5808e73a5c17c2719d1ea81 3383 kind=1 arity=65
+module meta meta.wasm sha256:276fcfc2466c86a49269502d73e12cb05ae0820aaaed6ae4a29dd8724e80e8f9 808 kind=0
+module fn fn.wasm sha256:48e4d8fcd15d43fd5b58378cd96ea11b1d3ccaed90e47b58c62e03749ef0403c 3449 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/plain-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,11 +14,12 @@ leaf meta 6 "\x01plain-value?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "string?"
 leaf fn 1 "number?"
 leaf fn 2 "keyword?"
@@ -49,10 +50,12 @@ leaf fn 26 "vs.core/rt-kvmap-own"
 leaf fn 27 "getName"
 leaf fn 28 "vs.interop/invoke"
 leaf fn 29 "vs.core/rt-map?"
-leaf fn 30 "startsWith"
-leaf fn 31 "clojure.lang."
+leaf fn 30 "vs.core/rt-get-door"
+leaf fn 31 "vs.core/prog--get--2"
+leaf fn 32 "startsWith"
+leaf fn 33 "clojure.lang."
 inline vs.interop/class-of
 inline vs.interop/instance-of?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

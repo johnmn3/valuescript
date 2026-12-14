@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-params
 source src/vs/core.vs
 span sha256:1d8107f0e536f868c89c3ec09f5bf612ea33cb58fa2b735c83c16369c8c6e8b6 451
-module fn fn.wasm sha256:ed6f84d7fc31f7d5d198cbf3b77520935f548a108a03356cda2ad8705088ddc7 1234 kind=1
+module fn fn.wasm sha256:af83f4db280ccab0c89ec40ba3a94702326a36a87828b8f7e32a9488071e9822 1256 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-vec0"
 leaf fn 2 "vs.core/rt-seqat"
@@ -11,5 +11,6 @@ leaf fn 4 "values-equal"
 leaf fn 5 "vs.core/rt-nil"
 leaf fn 6 "vs.core/rt-vconj"
 leaf fn 7 "\x02:hash"
+leaf fn 8 "vs.core/rt-vec-lit"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

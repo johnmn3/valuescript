@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.pool/__form27
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:3cf92ca1aacb5c43506eb80c9b479e7ca7bffe8f7877648b53f3db24b46a0ee8 38
+module meta meta.wasm sha256:e6815557525789cb0a87e2508d1379a9004be520801a79cade22d7f152f890c0 484 kind=0
+leaf meta 0 "eve.thread.pool/find-pool"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

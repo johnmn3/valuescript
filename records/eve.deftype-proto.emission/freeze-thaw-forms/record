@@ -2,9 +2,9 @@ vs-record 1
 name eve.deftype-proto.emission/freeze-thaw-forms
 source vendor/eve/src/eve/deftype_proto/emission.cljc
 span sha256:c045f11e39c2d71921c9009bfe9ebd2d0386639ffa9a6d4fd1ed17dfbdcf11f7 1608
-module meta meta.wasm sha256:e90c76d1c46241bb66d3fadf0d3f43aacca01d2e09d115a1fa6ee1a8c4f69ad6 1322 kind=0
+module meta meta.wasm sha256:86ea4acda8637df04691ac697f797d37b71ccb5e17998dacda4cd443407834e2 1322 kind=0
 module fn fn.wasm sha256:ba4a86c0fe8680cd1cef3fbf7f2856959a5fde33629ab995f9b74577969cb9ff 520 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:addcb91a9ced3adcd2e59424b367517dd681cb600109b5d2e051ba8962bfe01c 1029 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:eb65c937d62ce595518daa73ad15a5f87556bbaecf86d59d384bd2c99dc6c3c4 1130 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.emission/freeze-thaw-forms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,24 +18,27 @@ leaf meta 9 "The generated freeze/thaw method pairs (eve.flat.sister/\x0a   IFre
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01type-name"
 leaf meta 12 "\x01flat-name"
-leaf meta 13 "\x01env"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01env"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.emission/freeze-thaw-forms"
 leaf fn.1 0 "\x02:ns"
-leaf fn.1 1 "get"
-leaf fn.1 2 "\x01cljs.core\x00extend-type"
-leaf fn.1 3 "\x01extend-type"
-leaf fn.1 4 "\x01eve.flat.sister\x00IFreezeThaw"
-leaf fn.1 5 "\x01-freeze"
-leaf fn.1 6 "\x01x"
-leaf fn.1 7 "\x01sio"
-leaf fn.1 8 "\x01eve.flat.sister\x00freeze-instance"
-leaf fn.1 9 "list"
-leaf fn.1 10 "\x01-thaw"
-leaf fn.1 11 "\x01eve.flat.sister\x00thaw-instance"
-leaf fn.1 12 "conj"
+leaf fn.1 1 "vs.core/rt-get-door"
+leaf fn.1 2 "vs.core/prog--get--2"
+leaf fn.1 3 "\x01cljs.core\x00extend-type"
+leaf fn.1 4 "\x01extend-type"
+leaf fn.1 5 "\x01eve.flat.sister\x00IFreezeThaw"
+leaf fn.1 6 "\x01-freeze"
+leaf fn.1 7 "\x01x"
+leaf fn.1 8 "\x01sio"
+leaf fn.1 9 "vs.core/rt-vec-lit"
+leaf fn.1 10 "\x01eve.flat.sister\x00freeze-instance"
+leaf fn.1 11 "list"
+leaf fn.1 12 "\x01-thaw"
+leaf fn.1 13 "\x01eve.flat.sister\x00thaw-instance"
+leaf fn.1 14 "conj"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,5 @@
+java.lang.String/npe!
+java.nio.charset.Charset/-canonical
+java.nio.charset.Charset/-decode
+nil?
+vs.macros/defn-core

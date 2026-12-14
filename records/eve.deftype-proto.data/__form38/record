@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.data/__form38
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:4eca7305db417245ef9fc6d9942844da1a701ef7d200e89d4afa36e3d3fc862d 548
+module meta meta.wasm sha256:b1e66b0353b5a547e956a69854fbff75d7c60b6eb4f3cd3e93817fe5d3d3dcd0 498 kind=0
+leaf meta 0 "eve.deftype-proto.data/mmap-slab-layout"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

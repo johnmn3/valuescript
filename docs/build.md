@@ -16,8 +16,8 @@ The records tree also ships as a release: a frozen base jar (`0.9.4` first) plus
 
 | verb | what it does |
 |---|---|
-| `bin/vs hydrate` | fetches, re-verifies (shas, chain, caps) and lays out the pinned release |
-| `bin/vs upgrade` | the engine pack, then the records release; explicit only |
+| `bin/vs hydrate` | fetches, re-verifies (shas, chain, caps) and lays out the pinned release; the first step on a fresh clone (VS_RELEASE_PULL=0: the local store only) |
+| `bin/vs upgrade` | the engine pack, then the records release, for a tree with an older release installed; explicit only |
 | `bin/vs release cut <library>` | ships a records change as a delta, behind the caps gate |
 | `bin/vs release refreeze` | folds the chain into base `a.b.(c+1)` |
 

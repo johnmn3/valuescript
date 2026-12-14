@@ -677,7 +677,13 @@ compares `.-name` strings and never calls `__vs-internId`.
   | `tt/summary` | `ty-summary`, which answers the scheme text, not `{:params :result}`: unit 2 reads the arity it needs from the text with `ty-read` |
   | `tt/slot-type` | `ty-slot-types name arity`, keyed by name and arity, not by IRFn: unit 2 maps its IRFn |
 
-  - `tt/struct-impl` is not provided. Unit 2 adds it over unit 1's struct row.
+  - `tt/struct-impl` is not provided. Unit 2 adds it over unit 1's struct row: its commit (ts/unit-2
+    `f26e39e19b`, posted in the mailbox in/u2.md 2026-12-11 10:55 PM ET) adds the field `impls` to row
+    0x108 — the text of an EDN vector of `[proto method arity]` triples in source order (proto as
+    written, `"P"` or `"ns/P"`; method its name; arity its param vector's count, `this` included);
+    `"[]"` for none, nil for an unknown name. It is noted by `vs-deftype` in `ty-struct-impls`; the
+    newest definition wins. Unit 1's `ty-entry-get` answers the field once the row carries it, with no
+    change on this side.
   - The namespace is `vs.analyzer`, not `vs.type-table` (§7 Q1).
   - The table lives in a corpus file, as unit 2 requires. The callee stamp unit 2 asks for already exists (§2.6).
 - **Unit 1 → unit 3:**

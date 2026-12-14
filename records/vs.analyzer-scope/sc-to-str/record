@@ -6,4 +6,4 @@ module fn fn.wasm sha256:8f3d8fd75d8a1650ab9ced1f359d94ed79431244be36eb4debaff28
 leaf fn 0 "null"
 leaf fn 1 "str"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

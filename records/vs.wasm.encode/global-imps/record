@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/global-imps
 source src/vs/wasm/encode.vs
 span sha256:bcfd28799dcf06976cc66458e57f102114600753f2e54c0331d9e887156a561c 496
-module fn fn.wasm sha256:0b5712834ca71bdac736613ee2e11c0785ab5ed2990cf4cd97ab310f6be9b6df 3812 kind=1
+module fn fn.wasm sha256:4d1fe2ecd760b81dcea4699a272f6f6e48c3caee12d44394a01b489bb2a7c23f 3828 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "count"
@@ -37,10 +37,11 @@ leaf fn 30 "kernel-onedefn: value type "
 leaf fn 31 "map?"
 leaf fn 32 "\x02:mut"
 leaf fn 33 "get"
-leaf fn 34 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 35 "vs.wasm.encode/__vs-rt-strput"
-leaf fn 36 "I global g "
-leaf fn 37 "conj"
+leaf fn 34 "vs.core/rt-vec-lit"
+leaf fn 35 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 36 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 37 "I global g "
+leaf fn 38 "conj"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/global-mut?
 inline vs.wasm.encode/global-type
@@ -49,4 +50,4 @@ inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/qual
 inline vs.wasm.encode/vt
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

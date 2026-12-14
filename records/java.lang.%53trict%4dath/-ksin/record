@@ -2,13 +2,13 @@ vs-record 1
 name java.lang.StrictMath/-ksin
 source src/java/lang/StrictMath.vs
 span sha256:0e39cfba6620935df167bda1f6ae806621f0c023f4357f0446d213c02f1c2932 605
-order 1000000
-module fn fn.wasm sha256:84032b66f0a5603d24b84a829e2f87f895bfa1ce8bc4e4d99ea16c943da392a8 3002 kind=1 arity=67
+module fn fn.wasm sha256:2c290f35ad1c83681e1a5e3216249bd4e17711b3067e8f7e21d91161a879bb76 3018 kind=1 arity=67
 leaf fn 0 "NaN?"
-leaf fn 1 "values-equal"
-leaf fn 2 "less-than"
-leaf fn 3 "quot"
-leaf fn 4 "java.lang.StrictMath/-bexp"
-leaf fn 5 "nth"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "values-equal"
+leaf fn 3 "less-than"
+leaf fn 4 "quot"
+leaf fn 5 "java.lang.StrictMath/-bexp"
+leaf fn 6 "nth"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

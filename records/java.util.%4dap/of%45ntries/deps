@@ -1,0 +1,11 @@
+=
+count
+first
+java.util.Map/-map-of
+map?
+not
+seq
+seq?
+vector?
+vs.macros/and-core
+vs.macros/defn-core

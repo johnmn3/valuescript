@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/bytes->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:2802c4d0c6e3289e88166ec40661bd3d4f3ef499963791b53f973ac7c3544194 498
-module meta meta.wasm sha256:629f30efa14b40fc1d60c14e6a5092149c31f1691835becfbee0709c115aabdb 979 kind=0
+module meta meta.wasm sha256:c5225c7b7bde4314b2d1b0c8aa7fa6c4cf2a63ca13b1c2cddb632511eac414d3 993 kind=0
 module fn fn.wasm sha256:843cc1e631fbd13da875af7a1f0f3338170bbab657c2a43e986e665b144126ed 3569 kind=1 arity=65
 leaf meta 0 "eve.codec/bytes->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,10 +20,11 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01bytes"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-long"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -47,4 +48,4 @@ leaf fn 19 "vs.core/rt-drop-own"
 inline eve.codec/varint-len
 inline eve.encoding/arraycopy
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

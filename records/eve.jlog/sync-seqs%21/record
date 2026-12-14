@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/sync-seqs!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:6ae5f6a57a41f3b0136b01f6132f0e1d2309d9e991d4e372c03c96f4ba338b2b 465
-module meta meta.wasm sha256:f7ae4a90b6f31918b2b3e7cea84286445717c54034b954c7ba4b09bf8c4e274c 945 kind=0
-module fn fn.wasm sha256:530c9063d74f4cc91696aadb45a9d8c32ffb94cdcb75cc95818f98af37fb0b51 2752 kind=1 arity=67
+module meta meta.wasm sha256:6caec3af215203cabf850aad8eba05c8d708451302151a975982b4afa381edfc 951 kind=0
+module fn fn.wasm sha256:ac2323fa6e1c07d7d75d44b6ea55cb8d5cf06fa1ff1ca5f9ba4bc01a2c4f821a 3044 kind=1 arity=67
 leaf meta 0 "eve.jlog/sync-seqs!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,32 +18,34 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01log"
 leaf meta 12 "\x01from"
 leaf meta 13 "\x01to"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
-leaf fn 1 "get"
-leaf fn 2 "\x02:n"
-leaf fn 3 "\x02:mask"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "vs.core/num-uint"
-leaf fn 6 "vs.core/num-long"
-leaf fn 7 "vs.core/num-pos?"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-min"
-leaf fn 11 "seq?"
-leaf fn 12 "seq-to-map-for-destructuring"
-leaf fn 13 "\x02:data-off"
-leaf fn 14 "eve.jlog/SLOT_BYTES"
-leaf fn 15 "lookup-value"
-leaf fn 16 "vs.core/num-mul"
-leaf fn 17 "vs.core/num-add"
-leaf fn 18 "eve.mem/sync-region!"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:n"
+leaf fn 4 "\x02:mask"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-uint"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "vs.core/num-pos?"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-min"
+leaf fn 12 "seq?"
+leaf fn 13 "seq-to-map-for-destructuring"
+leaf fn 14 "\x02:data-off"
+leaf fn 15 "eve.jlog/SLOT_BYTES"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "eve.mem/sync-region!"
 inline eve.int32/i32
 inline eve.jlog/serial-
 inline eve.jlog/slot-off
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

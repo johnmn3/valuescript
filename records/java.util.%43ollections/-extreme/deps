@@ -1,0 +1,11 @@
+*
+>
+empty?
+first
+java.util.AbstractCollection/-compare-with
+java.util.AbstractCollection/-items
+reduce
+rest
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/when-core

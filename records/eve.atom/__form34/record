@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form34
+source vendor/eve/src/eve/atom.cljc
+span sha256:b67463a5d4a66f544ea28f4fd4cb93bf0de78fc70bf8be542a8a8d3b6fb9637c 1685
+module meta meta.wasm sha256:6234491929c66af1f9b8f00c1f8111b67c3a2ca25f6ddc5575ccc86f06624dd7 485 kind=0
+leaf meta 0 "eve.atom/make-domain-state"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

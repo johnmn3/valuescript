@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.region/__form20
+source src/vs/base/region.vs
+span sha256:b6f07a87d02ea023c5f484a5bc364ef1e07647b8992a4bba4e925fa51f415951 655
+module meta meta.wasm sha256:bb51d791e05aee0e17b00c01534dc53ca5559232b6a811ea11b045f2c662a34f 487 kind=0
+leaf meta 0 "vs.base.region/await-answer!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-compute-if-absent!
 source src/java/util/AbstractMap.vs
 span sha256:8a7b42974080173e0d0ca82cc10f05664c07ca049ec18e92fb9f8be5f5bededf 195
-order 1000000
-module fn fn.wasm sha256:28744b58ec6b27ff3489d0223731cf29af06883ece54a388a0765ece76cc7b5b 2962 kind=1 arity=67
+module fn fn.wasm sha256:68450e34a11c12dfc24a231b8560750a558ff1a7e214203ac8bfea39ad0f86a5 2968 kind=1 arity=67
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -18,17 +17,18 @@ leaf fn 10 "\x02:cause"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "throw-error"
 leaf fn 13 "count"
-leaf fn 14 "quot"
-leaf fn 15 "nth"
-leaf fn 16 "first"
-leaf fn 17 "compare"
-leaf fn 18 "fn?"
-leaf fn 19 "false?"
-leaf fn 20 "vs.interop/invoke"
-leaf fn 21 "second"
-leaf fn 22 "\x02:m"
-leaf fn 23 "contains?"
-leaf fn 24 "apply"
-leaf fn 25 "java.util.AbstractMap/-put!"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "quot"
+leaf fn 16 "nth"
+leaf fn 17 "first"
+leaf fn 18 "compare"
+leaf fn 19 "fn?"
+leaf fn 20 "false?"
+leaf fn 21 "vs.interop/invoke"
+leaf fn 22 "second"
+leaf fn 23 "\x02:m"
+leaf fn 24 "contains?"
+leaf fn 25 "apply"
+leaf fn 26 "java.util.AbstractMap/-put!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

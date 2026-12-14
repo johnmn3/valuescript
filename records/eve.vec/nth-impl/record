@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/nth-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:7bd816d6b318e9663c9c0a28b1a4f15c77eb9f2d9d134b9fd031af67a5120fc4 510
-module meta meta.wasm sha256:bbcc6410d1d71640c5b13f8f1a293faf2ec4cb7bb296f45bc2c6525e274689b2 802 kind=0
+module meta meta.wasm sha256:00380f94d1c71ab0cfaf03b72a0032215e797dc9517779bb95fc1de1fcca8e63 799 kind=0
 module fn fn.wasm sha256:1a04745e116c65363bcd94ca6604c9d8c6aa3a60111a5511dd29b7b29c99f816 13359 kind=1 arity=70
 leaf meta 0 "eve.vec/nth-impl"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,9 +19,10 @@ leaf meta 11 "\x01shift"
 leaf meta 12 "\x01root"
 leaf meta 13 "\x01tail"
 leaf meta 14 "\x01n"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/NODE_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-lt"
@@ -54,4 +55,4 @@ inline eve.vec/node-get
 inline eve.vec/read-value-block
 inline eve.vec/tail-offset-calc
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

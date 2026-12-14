@@ -1,0 +1,6 @@
+09:10:29.672 vs: fetching the linux-x86_64 prebuilt engine (sha256 6aec5d9b09ad…)
+09:11:03.193 vs: using the pinned linux-x86_64 prebuilt engine
+09:11:03.241 vs: this tree pins a newer records release than the installed one; `vs upgrade` moves up (fetch + verify, no compile)
+09:11:03.241 vs: preparing this install (once per install or upgrade; nothing is compiled)
+09:11:08.105 vs:   1/2 `vs -e` evaluator ... done (5 s)
+09:11:39.625 vs:   2/2 `vs` REPL start ... done (31 s)

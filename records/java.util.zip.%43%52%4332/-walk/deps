@@ -1,0 +1,13 @@
++
+-
+<
+aget
+bit-and
+bit-xor
+inc
+java.util.zip.CRC32/-table
+java.util.zip.CRC32/-xor
+mod
+nth
+quot
+vs.macros/defn-core

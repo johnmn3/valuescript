@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/plain-non-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f3ce97456aad8579bb8f18aa3ed4d31c0cdc4c6d378102fd79182f99ed840411 373
-order 1000000
-module fn fn.wasm sha256:820e7c6fbef09e4d12d7c1e095cd58c0b843b94a62450f6ef9010458f3aebf52 3236 kind=1 arity=65
+order 1
+module fn fn.wasm sha256:53e097a524aae4813c8d1b051bed81fa79439ed618267c80478c6b149e6ee00b 3302 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "number?"
 leaf fn 2 "keyword?"
@@ -34,8 +34,10 @@ leaf fn 26 "vs.core/rt-kvmap-own"
 leaf fn 27 "getName"
 leaf fn 28 "vs.interop/invoke"
 leaf fn 29 "vs.core/rt-map?"
-leaf fn 30 "startsWith"
-leaf fn 31 "clojure.lang."
+leaf fn 30 "vs.core/rt-get-door"
+leaf fn 31 "vs.core/prog--get--2"
+leaf fn 32 "startsWith"
+leaf fn 33 "clojure.lang."
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

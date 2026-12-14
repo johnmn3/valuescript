@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.serialize/issued
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:77345e942ff407729ce17e0324ecb6d308fd56b1aa8d3fd8216c85a135dd0b14 92
-module meta meta.wasm sha256:5819d68211a2966ce173ed265c5a9b94e74459e5a767eb895d056c8fb5efe810 836 kind=0
-module fn fn.wasm sha256:c244dccc3cf15505a9908b1b87d544e4a8df345b726ae30fedddafb444df04e9 635 kind=1 arity=67
+module meta meta.wasm sha256:40d08cf6dee906379e491d5a9de949b2c13cdced8df5218657c80f647263aeb8 845 kind=0
+module fn fn.wasm sha256:56b56f9e98fe4e2495e9152e110b908778f91f092652ef141d099058e3c8d3f7 737 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.serialize/issued"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,14 +16,16 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01t"
 leaf meta 10 "\x01ih"
 leaf meta 11 "\x01v"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-e150f3cf2669f705"
 leaf fn 1 "\x02:by-ref"
-leaf fn 2 "get"
-leaf fn 3 "some"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "some"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

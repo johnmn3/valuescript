@@ -1,0 +1,11 @@
+*
++
+-
+bit-xor
+java.util.Random/-mult-hi
+java.util.Random/-mult-lo
+java.util.Random/-p24
+java.util.Random/-p48
+mod
+quot
+vs.macros/defn-core

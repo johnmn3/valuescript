@@ -1,0 +1,16 @@
+<
+=
+>=
+assoc
+get
+inc
+java.io.BufferedReader/c-at
+java.io.BufferedReader/ensure-open
+java.io.BufferedReader/fill
+java.io.BufferedReader/in-ready?
+java.io.BufferedReader/spill!
+java.io.Reader/-st
+reset!
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

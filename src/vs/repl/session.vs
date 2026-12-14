@@ -500,7 +500,16 @@
                       (if (ev/var-mark? v)
                         (ev/set-var-mark-root! v (ev/invoke f (vec (cons (ev/var-mark-root v) args))))
                         (alter-var-root v (fn [r] (ev/invoke f (vec (cons r args)))))))
-   "with-redefs-fn" (fn [m f] (ev/with-redefs-var-marks m f))
+   ;; a mark's root is the REPL's (with-redefs-var-marks); any other key — the program's own Var, which `(var x)` of a
+   ;; def the program holds answers (vs.repl.eval var-row-value) — has its root replaced by the runtime's
+   ;; with-redefs-fn. A key is never read as a mark by its printed name: that set globals["ns/x"] and put back nil,
+   ;; shadowing the program's def (lookup-key reads globals first; docs/type-system/U4-capabilities.md §3.1)
+   "with-redefs-fn" (fn [m f]
+                      (let [vm (reduce (fn [a e] (if (ev/var-mark? (key e)) a (assoc a (key e) (val e)))) {} m)
+                            mm (reduce (fn [a e] (if (ev/var-mark? (key e)) (assoc a (key e) (val e)) a)) {} m)]
+                        (if (empty? vm)
+                          (ev/with-redefs-var-marks mm f)
+                          (with-redefs-fn vm (fn [] (ev/with-redefs-var-marks mm f))))))
    "get-thread-bindings" (fn [] (ev/var-mark-bindings))
    "with-bindings*" (fn [m f & args] (ev/push-bindings! m) (try (ev/invoke f (vec args)) (finally (ev/pop-bindings!))))
    "System/getProperty" (fn ([k] nil) ([k d] d))

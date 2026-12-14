@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/column
 source vendor/eve/src/eve/obj.cljc
 span sha256:f52578830ea699a504826a9098bd38b94594111db61eb707ff125ad8e25eb10a 44
-module meta meta.wasm sha256:a22c0af0c202d8609753ac8f772769ddfb557b861e25b91c406a4c2ed20fb246 721 kind=0
-module fn fn.wasm sha256:89c4f9e9f0b7dc07b0f5a8d516f7c90ff0852cc4358742eeb2f6ca0388f9a272 564 kind=1 arity=66
+module meta meta.wasm sha256:3d5699617509547f72d8f42340a3f6690aab87ffda3c15a541445295457d0984 735 kind=0
+module fn fn.wasm sha256:472574333f534ae65c933d6f8ca80c1ea060e73cc10deef214ce6f71782ea0d7 729 kind=1 arity=66
 leaf meta 0 "eve.obj/column"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,13 +15,16 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01arr"
 leaf meta 10 "\x01k"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf fn 1 "vs.core/rt-ptc-call1"
-leaf fn 2 "nth"
-leaf fn 3 "get"
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
 inline eve.obj.impl/column-of
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

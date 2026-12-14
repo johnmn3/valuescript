@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-box-local
 source src/vs/wasm/backend.vs
 span sha256:d4c97f412b0391fec84ce8d0e2cd7d826f840dedc25103a5d26765d9edb2465b 1118
-module fn fn.wasm sha256:d10b346dbdf22a18c2aaee9dc48ea96ce971b9ad3b3f66ac546b6841dc2b9bf7 2077 kind=1
+module fn fn.wasm sha256:ddc3c50c43dcd3a2cc4032e191978809160b6401825b33e2b514d0a465095534 2065 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-double"
 leaf fn 2 "vs.jit-wasm/wasm-intern-str"
@@ -42,4 +42,4 @@ inline vs.wasm.backend/d-bi
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

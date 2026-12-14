@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.serialize/__form98
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:0ff6287c82d8766b8f0b41c0712c400e263b60193886c38999e35139d0c51388 649
+module meta meta.wasm sha256:d8bab3ad2c16312c4279a82521baa7bf5b81df52476b121a9ea6e6853a656e1f 511 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/register-deftype-layout!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

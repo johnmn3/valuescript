@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.alloc/__form65
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:dbfb34214a45426ac8542517830431ddc48a0d8ff9f130838014f529a713a3f0 289
+module meta meta.wasm sha256:45de8cc42b4c275b12710ff9227eaee8e933a6dad80bc55eff83c3b940744f19 498 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/node-heap-bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

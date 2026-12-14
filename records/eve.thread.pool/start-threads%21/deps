@@ -2,7 +2,6 @@ clojure.core/first
 clojure.core/identical?
 clojure.core/merge
 clojure.core/next
-clojure.core/nth
 clojure.core/seq
 eve.thread-host/send!
 eve.thread-host/start-threads!
@@ -11,7 +10,6 @@ eve.thread.pool/local-entry-name
 eve.thread.pool/pool-descriptor
 eve.thread.pool/routed-entry-name
 eve.thread.pool/thread-opts
-get
 into
 list
 not
@@ -21,11 +19,16 @@ vs.core/char-count
 vs.core/num-add
 vs.core/num-lt
 vs.core/num-pos?
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-get-door
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/doseq-core

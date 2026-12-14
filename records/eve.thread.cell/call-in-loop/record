@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/call-in-loop
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:9b68916b44129f672708c3997bc2e8ab5b83e8068487c69774d97ee4c28fc1e9 381
-module meta meta.wasm sha256:989fe8aac9f6a53c9a46fd9aaaf5031529885453662a12182aa7972b40875a25 998 kind=0
+module meta meta.wasm sha256:527ae76e64352c9e92de4aba88b5dd1ac9fc561d5bfca541a8217a1c53bc03f0 1007 kind=0
 module fn fn.wasm sha256:40ab8dd023d825d2831b4f56ddf820edd36bf6f9363e0064e578066262f64201 1095 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/call-in-loop"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,10 +17,11 @@ leaf meta 9 "f inside this thread's eve.thread loop state \xe2\x80\x94 the outer
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01member"
 leaf meta 12 "\x01f"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/*loop*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-var-of"
@@ -41,4 +42,4 @@ leaf fn 16 "clo-162e40408396c845"
 leaf fn 17 "try-runtime"
 inline eve.thread.cell/loop-state
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

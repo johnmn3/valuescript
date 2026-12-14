@@ -2,6 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/ra-sf
 source src/vs/jit/runtime_abi.vs
 span sha256:cc66734f13c17b981c86af50c4dedbb75b3f7f2e9866c51dce95cce2aa670fd4 27
-module fn fn.wasm sha256:94a44c301e0ded0cfd4db836b973acf7c15426bcc5bf6feab7c3b72ab39ac5ef 335 kind=1
+module fn fn.wasm sha256:db98a7fc34361033f2c35029dc602d1b1926578b933a330a1a853fc6ae6fd9ce 357 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

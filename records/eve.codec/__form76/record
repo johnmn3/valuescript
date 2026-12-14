@@ -1,0 +1,10 @@
+vs-record 1
+name eve.codec/__form76
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:c9625b1cb31b48ca76c1691dc71e4278f5558cb6abb55535b4a2ca746e0f11b7 186
+module meta meta.wasm sha256:90f2f3357e16ccded89f987c55d9241f4e1310a33383d329e6acaa59fce5f1e2 479 kind=0
+leaf meta 0 "eve.codec/encode-key"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

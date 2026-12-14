@@ -2,13 +2,14 @@ vs-record 1
 name vs.jit.wasm-builder/export-clo-entry
 source src/vs/jit/wasm_builder.vs
 span sha256:7c33db62177b078bf7046e7eda9b4d626c2f0f9ecc8ac5f7ff0dbb939146aa3c 800
-module fn fn.wasm sha256:527b7411c3283940b905081dc364fe1a43ffb179349752cb5ab979e357bb459f 898 kind=1
+module fn fn.wasm sha256:d6961757f5d37e7521002238b82db69006672425d42fc2b6f941efdb7f5a6adc 906 kind=1
 leaf fn 0 "greater-than"
 leaf fn 1 "\x02:overflow"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 3 "vs.core/rt-drop-own"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 5 "\x02:ok"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 6 "\x02:ok"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

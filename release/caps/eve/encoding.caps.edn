@@ -1,0 +1,16 @@
+;; release/caps/eve/encoding.caps.edn — library eve/encoding's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "eve/encoding"
+ :by "cohost-release (release/g4-caps-collate) for John Newman"
+ :why "G4 on land-next (ts/release-collate dde1d81b339): :caps re-derived from this tree's 22,436 records and the 0.9.5.65 image (release census, tool d279b2033b29); :caps unchanged; :review paths (and any :static-reach) re-derived from these records. HUB NOTE (2026-12-13, coordinator ruling: kept as flagged static reach): cli/stdin through materialise-text! (vs.core) (-find-method-k -> deref -> prog-h-var-get-forced -> materialise-text! -> deferred-text-range -> file-range -> file-range-shape -> prog--reduce--3 -> prog-h-reduce-gen -> prog-h-reduce-educ -> prog--sequence--2 -> prog-h-xv-start -> prog-h-xv-pull -> prog-h-xv-pullix -> prog-h-xv-pull-lines -> prog-h-lines-next -> prog-h-read-line -> prog-h-stdin-more -> fd-read); clocks/wall-clock through prog-h-future-deref (vs.core) (-find-method-k -> deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop! -> currentTimeMillis); filesystem/preopens through materialise-text! (vs.core) (-find-method-k -> deref -> prog-h-var-get-forced -> materialise-text! -> fr-materialise-text -> path-read); filesystem/types through materialise-text! (vs.core) (-find-method-k -> deref -> prog-h-var-get-forced -> materialise-text! -> fr-materialise-text -> path-read); io/streams through materialise-text! (vs.core) (-find-method-k -> deref -> prog-h-var-get-forced -> materialise-text! -> deferred-text-range -> file-range -> file-range-shape -> prog--reduce--3 -> prog-h-reduce-gen -> prog-h-reduce-educ -> prog--sequence--2 -> prog-h-xv-start -> prog-h-xv-pull -> prog-h-xv-pullix -> prog-h-xv-pull-lines -> prog-h-lines-next -> prog-h-read-line -> prog-h-stdin-more -> fd-read). Hubs: materialise-text!, prog-h-future-deref."
+ :namespaces #{"eve.encoding"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "eve.encoding/b64->bytes -> vs.interop/invoke -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"
+           "wasi:clocks/wall-clock" "eve.encoding/b64->bytes -> vs.interop/invoke -> … -> vs.core/task-loop! -> System/currentTimeMillis (8 hops)"
+           "wasi:filesystem/preopens" "eve.encoding/b64->bytes -> vs.interop/invoke -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
+           "wasi:filesystem/types" "eve.encoding/b64->bytes -> vs.interop/invoke -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
+           "wasi:io/streams" "eve.encoding/b64->bytes -> vs.interop/invoke -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"}
+ :dynamic false}

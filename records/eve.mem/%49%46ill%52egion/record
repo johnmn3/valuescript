@@ -4,8 +4,8 @@ source vendor/eve/src/eve/mem.cljc
 span sha256:b674e1f7aa7ceefb2230a77a2bf718bbebdc69a290c631e0af2dd0ad54fc34b1 136
 module value value.wasm sha256:020a80f89f90bf25d80a27df1d907ce5bf27c473197a004822a595b270df63f0 485 kind=2
 module meta meta.wasm sha256:4ae5ff45593229f052fd5a5c6a9f9b3057524cd99f6d973eb9b25ce26710b08a 484 kind=0
-module meta.1 meta.1.wasm sha256:7a2a3e652e14b65da88c4799391e6a04695271418c218866112776302c20114f 748 kind=0
-module meta.2 meta.2.wasm sha256:d628eadd3820e376a781ffaf6788ac1c2605f39f6b10f74aa99184350f6eb811 734 kind=0
+module meta.1 meta.1.wasm sha256:bbfc8a5717cb7c5b85a85e9bf28c66f46f3ee8406b5edc57ce48ba1253a2f165 762 kind=0
+module meta.2 meta.2.wasm sha256:f24a25c849d694e44864c6d744426b3e169670253b56aaeb400a3de9af592e45 751 kind=0
 leaf value 0 "eve.mem/IFillRegion"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -24,9 +24,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01m__"
 leaf meta.1 10 "\x01this"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.mem/IFillRegion--vs-sat?"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -37,9 +38,9 @@ leaf meta.2 6 "\x01IFillRegion--vs-sat?"
 leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01this"
-leaf meta.2 10 "list"
-leaf meta.2 11 "merge"
-leaf meta.2 12 "vs.core/prog-h-def-meta!"
-inline eve.mem/IFillRegion--vs-fn
+leaf meta.2 10 "vs.core/rt-vec-lit"
+leaf meta.2 11 "list"
+leaf meta.2 12 "merge"
+leaf meta.2 13 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

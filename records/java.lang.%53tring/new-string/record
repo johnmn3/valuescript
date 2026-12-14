@@ -2,12 +2,11 @@ vs-record 1
 name java.lang.String/new-string
 source src/java/lang/String.vs
 span sha256:32fbf6b559e97b6b22c711cb12e2ee71842881195439ea055e223b8fdbda6970 1126
-order 1000000
 module fn fn.wasm sha256:bb65c7a69ff4479a40c0384721160c61017981d7c0ac21af526842b01d98b698 397 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:0ce24acda5cee280c88fd5eaae28e771a720c57a751b3b721c29abb5cfbb61e6 4635 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:fb75323e02e1e0101d655a95dd25d81963413c7f1eace9c1780bad1a919c301c 1351 kind=1 arity=66
-module fn.3 fn.3.wasm sha256:84513db7a560e83722857e955142143dd81d1e6e533983652713f576ef795225 1945 kind=1 arity=67
-module fn.4 fn.4.wasm sha256:3265027cb655a54c6bb4a4536eb1a3eadb773adbd60d0df441c2562ffaf29a4c 1585 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:9298d07d4c4d471c17b7133cbfe399f902e934a71bea19210ec4cf320ee5641c 4551 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:b1207b62f5e41e11d815ed8d736cac5784db6229e195064215027d5ca770a7f9 1323 kind=1 arity=66
+module fn.3 fn.3.wasm sha256:9f011d0fd9307d5de22f955d6763b1898156355e19873b4e6af0f63f6282249d 1917 kind=1 arity=67
+module fn.4 fn.4.wasm sha256:acaf6cae4af9e596d9e41c0deb0a230c6807e8469b492feef0d77bf59365eab0 1557 kind=1 arity=68
 leaf fn 0 ""
 leaf fn.1 0 "\x02:vs-type"
 leaf fn.1 1 "java.lang.NullPointerException"
@@ -126,4 +125,4 @@ leaf fn.4 17 "apply"
 leaf fn.4 18 "java.nio.charset.Charset/-decode-part"
 leaf fn.4 19 "first"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -7,62 +7,62 @@ module value value.wasm sha256:4a92fb51cdad5b5cdabe2a00d0ba07a79098bdf11372e476c
 module meta meta.wasm sha256:95b6547cd377214b22fe2e58011156ea88c9d6299f3962a133cb08858f5a9dde 515 kind=0
 module meta.1 meta.1.wasm sha256:6246e20d2ddb6b37049c58be9e91b8aeb80102d7dc14b66b6f1216ec151e0bf2 612 kind=0
 module meta.2 meta.2.wasm sha256:99ec6387f3e6413bc222799a9c247cab8674754694ddffe1da56d922ccb8d587 574 kind=0
-module meta.3 meta.3.wasm sha256:f1b9f3e4eb0370678b94203ceeba5d85eb44619810d2c1e826bb72d4a28dcaac 788 kind=0
+module meta.3 meta.3.wasm sha256:30e1a43a46b56c25f32139e2eea120eae69b0d90fa7838abdd05ecab7321528b 798 kind=0
 module value.1 value.1.wasm sha256:2a5d8bd2d7a9324394b3650486470422185c2d8c5f726bc30c8426169ca31826 513 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-write-u8%21
 module meta.4 meta.4.wasm sha256:24c890d98ba46154142446a4fa2e66d423ad1419fb1f9fc286b73013302a7051 517 kind=0
 module meta.5 meta.5.wasm sha256:27002e7def0da2d10dedded32045a2bc746c8ccf73d6492a5c98fffae22b1e3b 586 kind=0
 module meta.6 meta.6.wasm sha256:1b7564e21ee9b9a1a15e457cb40c8c64ee54541b374d597f1a01847922e3feb2 578 kind=0
-module meta.7 meta.7.wasm sha256:986ac3f2dc481e9c492284a21ff5a15f16f264dcf1f02117393e0907072a78ac 811 kind=0
+module meta.7 meta.7.wasm sha256:1ecad0db9471ef2b235d9a390aa20bc71252f0ff19c984bcb683fec8055acb6c 817 kind=0
 module value.2 value.2.wasm sha256:b910316aa7aea21177bb55676590f72d29a6dd63aa24c9919f37dc0341f06c03 512 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-read-u16
 module meta.8 meta.8.wasm sha256:3a5257328678986f33bc366e03b6cc8500ae6c77200d00ccc1e3a062271c6fda 516 kind=0
 module meta.9 meta.9.wasm sha256:53fce8fba20d58af055c819e32a804d23be0ae5f3399c32faffe42c573e0e00c 613 kind=0
 module meta.10 meta.10.wasm sha256:ce3091f8a2597bf966ba5f07519d5658614995bd9d064e3ddcf7933d97f3297d 576 kind=0
-module meta.11 meta.11.wasm sha256:ea6d4cecf2796d8f96160bf06e6ed44367ca598b4bb4f077faadd360d771b456 790 kind=0
+module meta.11 meta.11.wasm sha256:b1c079df924cfe56137a944373b21c46317c86ea77408d7f28cfb9c3e8feed5f 800 kind=0
 module value.3 value.3.wasm sha256:f1fb8bd832b0fdd72f6c3da9ec6b7823b602cdf252a35aabaf1bf4a062d4dbe5 514 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-write-u16%21
 module meta.12 meta.12.wasm sha256:c07d49abc856c774741ccf68a87884c76cb738f5ed232f46fccd1c9a44eb58f7 518 kind=0
 module meta.13 meta.13.wasm sha256:1d08eecfcd93805bf82ca57a390dbb244653c253f9bd744cc90e2b9ae3c705e6 587 kind=0
 module meta.14 meta.14.wasm sha256:0fc65efb01f247b1a94e72a8c6ef65cd8ea71e77076ac6dbe42a7274ece21f66 580 kind=0
-module meta.15 meta.15.wasm sha256:e4ce18077099c377a3db2e0e0374efc8166d18035957e409d6720e8e1051d328 813 kind=0
+module meta.15 meta.15.wasm sha256:9f46db18aef9c12639dc2e7bd45b3ef84a5d3565236383f9e2062bd066bfe3d9 819 kind=0
 module value.4 value.4.wasm sha256:9de7045b3bfa2b1c9fa25eb91eea09248ae36538b6e3c8808d2763e4f8eea040 512 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-read-i32
 module meta.16 meta.16.wasm sha256:ec31f134b4c82e0d612b66479ba40516014df0fe59c36aa228ebad28035f2796 516 kind=0
 module meta.17 meta.17.wasm sha256:631d25f8594a44ef59c6a7c747dfa49a734ec18802b45fae41c1772507a7cf5b 613 kind=0
 module meta.18 meta.18.wasm sha256:59ec794a32866b50dfc77292ab3e4f43fbe5a10d8a7ed1fcb3a46d5da8babc71 576 kind=0
-module meta.19 meta.19.wasm sha256:d5d03f806d0a98cd43b433e78da0c9cba07bd19f53349c0a98ed86cda645e686 790 kind=0
+module meta.19 meta.19.wasm sha256:dc7a5077021c06bfb85e0eb52c083dc97a9588b33dbcf4a23a5de823af3450c5 800 kind=0
 module value.5 value.5.wasm sha256:56320f2d95182b5556e9955a5f1cc44b3a57358de90a9930dde29c83bd39e92c 514 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-write-i32%21
 module meta.20 meta.20.wasm sha256:35e5379c3b474a237418a9dcaafb023c0d55e2cbf98221b260a8d6ffa59a8983 518 kind=0
 module meta.21 meta.21.wasm sha256:069ec4429e2147265b3f70db73734085c2048bfa4b4a434933d76a7a6190786f 587 kind=0
 module meta.22 meta.22.wasm sha256:2474dcf38d46e7108736e6d078c7c83f2b71835110abbaa242e5c0b34a34d6af 580 kind=0
-module meta.23 meta.23.wasm sha256:93600c26238c5e7e56359f05ed8bda92fe8926503f0c66a2188f39fdffc0ae30 813 kind=0
+module meta.23 meta.23.wasm sha256:7ee0fdbb03ac0281b107c8a1cac81f4f093ae2ae1a446f647414956a63169bea 819 kind=0
 module value.6 value.6.wasm sha256:77dcbab72ede37c38764bfda44b3b9ae95b65cd92e25f88b9fa7ec4e71f37161 512 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-cas-i32%21
 module meta.24 meta.24.wasm sha256:fccb1abf649f9a90e6bb2410395e94562b6c8d183538be44662fc356c4bbde54 516 kind=0
 module meta.25 meta.25.wasm sha256:4accfefb47f1894d74c36e480bdc337f3de93e80118cf8759cce1d145c1aa348 585 kind=0
 module meta.26 meta.26.wasm sha256:5adcd2bf26ad3b1a0dbd1b74999fbc068d1c2a94a3d08987be54def6cd132882 576 kind=0
-module meta.27 meta.27.wasm sha256:0850741ead9bc679497638a4fb087d87a75dd4e8fe2da934e5e4d360c6063a63 829 kind=0
+module meta.27 meta.27.wasm sha256:2d901c743ae557acc7a8506b0fadc6b22b2164a73bf6daf5dad26fb21a97b19c 830 kind=0
 module value.7 value.7.wasm sha256:1ff6f35a8d7aab3a5e548256cb79a0b3da7bb45fc65c2dc710693b90dece4ccf 514 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-read-bytes
 module meta.28 meta.28.wasm sha256:149b942173082ed830ecaa3870dce46e896f2ff0416c48e9d12aa66195860473 518 kind=0
 module meta.29 meta.29.wasm sha256:cfc91543d5fa01b597e38659cd2c15345ad335ad93069f88612033d766f9e36f 587 kind=0
 module meta.30 meta.30.wasm sha256:24ce2a4b1411e89fd707abfcbb3239fbc94972cced1a92c9596eb4a194aefc54 580 kind=0
-module meta.31 meta.31.wasm sha256:71cd5ea4472127f4175baacd14f6c976ce5e08fe5fc511773950ec11b40cccd2 813 kind=0
+module meta.31 meta.31.wasm sha256:15d439da71a2f8589a60f7b0bbf36a973697dbf3829c9a4b0f852da7f3a77396 819 kind=0
 module value.8 value.8.wasm sha256:bc70153d4419fca16cd88b9351972e71ea32e6e083cfb6a4262c0fb54873a852 516 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-write-bytes%21
 module meta.32 meta.32.wasm sha256:b2a76057003962a17fadd8c2fdd9f32455669e715fe3647f682085f1bbcba029 520 kind=0
 module meta.33 meta.33.wasm sha256:44f8540ac65052d8d9b261af20adf2ccce66a25895cdcfdf64749c769dbeb5dc 589 kind=0
 module meta.34 meta.34.wasm sha256:f61390cf1a066c51e8d93cdeaf2ffe1231a1dce0327f285c62eaa63684bbdcf5 584 kind=0
-module meta.35 meta.35.wasm sha256:4b26ccc7ed0878071fe13e38ab9b16c297b3b0e0f6af8e59905f00863a53d191 817 kind=0
+module meta.35 meta.35.wasm sha256:14223c8975d19159131c41dcf4f28b2c1f6d6103e2709b32cdc6f479cb62f48f 823 kind=0
 module value.9 value.9.wasm sha256:aa5f536dd46b93f2207a0bf7a4e31d274abbb6c885f4fefda07f6a0f52c6b337 510 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-alloc%21
 module meta.36 meta.36.wasm sha256:77d99fa6620593d32be9c94d9041070836f2a0736d474d8600e2491f3e40ba0c 514 kind=0
 module meta.37 meta.37.wasm sha256:8d841c2da175f0a735f93b3d5a57ed46ab284690a6dd92a670011a60e564cc21 611 kind=0
 module meta.38 meta.38.wasm sha256:1e677521cc1a4bb31df4f6a5c2f4dcdd8b3524d7979dbf7d3b387dda03df0a79 572 kind=0
-module meta.39 meta.39.wasm sha256:27dc1544164a041f6b74ae9d4a3fbc1cf9d745cc5b31af42e7c0e6af8cea179b 767 kind=0
+module meta.39 meta.39.wasm sha256:59a917232d02667e4b18ac7ce14abefb166c178941f486744a03797e9f5c2030 781 kind=0
 module value.10 value.10.wasm sha256:cae2c46490a179fffe1b7725278bd6913a3211a64b66410222a49c42a02530b8 509 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-free%21
 module meta.40 meta.40.wasm sha256:052f1ee6081f520fd6ebfdc39ef01f229c175b79386d3e0e15b84bf44d67acae 513 kind=0
 module meta.41 meta.41.wasm sha256:11a0ff1ac1e0811152f1361f96468e37c4facd1d9f8a5760adb048676c79a393 610 kind=0
 module meta.42 meta.42.wasm sha256:9d7bc31909b8cb3b59c31f644ae9bae8975902e76c115c04dd7ab869d990890f 570 kind=0
-module meta.43 meta.43.wasm sha256:72fce8bb92ffdf16ebe3ef74a05514a0e8c227cb5206c6ea11e3f68132f15d6c 765 kind=0
+module meta.43 meta.43.wasm sha256:5d5a447ed207da594448bdba3902c81c00950a720b527f808ae6fbcaa01495df 779 kind=0
 module value.11 value.11.wasm sha256:4ee1591a8686ce65888e091864927376341e35bd44418ff2ad3f49595dcb85f5 515 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%49%4f--vs-t--sio-copy-block%21
 module meta.44 meta.44.wasm sha256:f5515160fd04b71801e53e64d3fb25376005351059bb62d1424562a86e9fe132 519 kind=0
 module meta.45 meta.45.wasm sha256:99400904a1e16c7ce6b67a75026a09f09c5564e5abd20530d3517f4ee0f437d5 588 kind=0
 module meta.46 meta.46.wasm sha256:d211a595df2dbed80b2898264f26b551ea73cf3875ed5e0036786b0e0a5201e7 582 kind=0
-module meta.47 meta.47.wasm sha256:6ff3709e9ff2fdcf0b6ae11c81f6744cb3563670949ed7aace4f29b22b100e66 854 kind=0
+module meta.47 meta.47.wasm sha256:afd02f8ce52763761227f9f28bdbcdc354555f30ce6511c3791512389b150ec8 851 kind=0
 leaf value 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-u8"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -90,9 +90,10 @@ leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "\x01a2__"
-leaf meta.3 12 "list"
-leaf meta.3 13 "merge"
-leaf meta.3 14 "vs.core/prog-h-def-meta!"
+leaf meta.3 12 "vs.core/rt-vec-lit"
+leaf meta.3 13 "list"
+leaf meta.3 14 "merge"
+leaf meta.3 15 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-write-u8!"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -121,9 +122,10 @@ leaf meta.7 9 "\x01this"
 leaf meta.7 10 "\x01a1__"
 leaf meta.7 11 "\x01a2__"
 leaf meta.7 12 "\x01a3__"
-leaf meta.7 13 "list"
-leaf meta.7 14 "merge"
-leaf meta.7 15 "vs.core/prog-h-def-meta!"
+leaf meta.7 13 "vs.core/rt-vec-lit"
+leaf meta.7 14 "list"
+leaf meta.7 15 "merge"
+leaf meta.7 16 "vs.core/prog-h-def-meta!"
 leaf value.2 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-u16"
 leaf value.2 1 "object-array"
 leaf value.2 2 "vs.core/rt-def-set!"
@@ -151,9 +153,10 @@ leaf meta.11 8 "\x02:arglists"
 leaf meta.11 9 "\x01this"
 leaf meta.11 10 "\x01a1__"
 leaf meta.11 11 "\x01a2__"
-leaf meta.11 12 "list"
-leaf meta.11 13 "merge"
-leaf meta.11 14 "vs.core/prog-h-def-meta!"
+leaf meta.11 12 "vs.core/rt-vec-lit"
+leaf meta.11 13 "list"
+leaf meta.11 14 "merge"
+leaf meta.11 15 "vs.core/prog-h-def-meta!"
 leaf value.3 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-write-u16!"
 leaf value.3 1 "object-array"
 leaf value.3 2 "vs.core/rt-def-set!"
@@ -182,9 +185,10 @@ leaf meta.15 9 "\x01this"
 leaf meta.15 10 "\x01a1__"
 leaf meta.15 11 "\x01a2__"
 leaf meta.15 12 "\x01a3__"
-leaf meta.15 13 "list"
-leaf meta.15 14 "merge"
-leaf meta.15 15 "vs.core/prog-h-def-meta!"
+leaf meta.15 13 "vs.core/rt-vec-lit"
+leaf meta.15 14 "list"
+leaf meta.15 15 "merge"
+leaf meta.15 16 "vs.core/prog-h-def-meta!"
 leaf value.4 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-i32"
 leaf value.4 1 "object-array"
 leaf value.4 2 "vs.core/rt-def-set!"
@@ -212,9 +216,10 @@ leaf meta.19 8 "\x02:arglists"
 leaf meta.19 9 "\x01this"
 leaf meta.19 10 "\x01a1__"
 leaf meta.19 11 "\x01a2__"
-leaf meta.19 12 "list"
-leaf meta.19 13 "merge"
-leaf meta.19 14 "vs.core/prog-h-def-meta!"
+leaf meta.19 12 "vs.core/rt-vec-lit"
+leaf meta.19 13 "list"
+leaf meta.19 14 "merge"
+leaf meta.19 15 "vs.core/prog-h-def-meta!"
 leaf value.5 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-write-i32!"
 leaf value.5 1 "object-array"
 leaf value.5 2 "vs.core/rt-def-set!"
@@ -243,9 +248,10 @@ leaf meta.23 9 "\x01this"
 leaf meta.23 10 "\x01a1__"
 leaf meta.23 11 "\x01a2__"
 leaf meta.23 12 "\x01a3__"
-leaf meta.23 13 "list"
-leaf meta.23 14 "merge"
-leaf meta.23 15 "vs.core/prog-h-def-meta!"
+leaf meta.23 13 "vs.core/rt-vec-lit"
+leaf meta.23 14 "list"
+leaf meta.23 15 "merge"
+leaf meta.23 16 "vs.core/prog-h-def-meta!"
 leaf value.6 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-cas-i32!"
 leaf value.6 1 "object-array"
 leaf value.6 2 "vs.core/rt-def-set!"
@@ -275,9 +281,10 @@ leaf meta.27 10 "\x01a1__"
 leaf meta.27 11 "\x01a2__"
 leaf meta.27 12 "\x01a3__"
 leaf meta.27 13 "\x01a4__"
-leaf meta.27 14 "list"
-leaf meta.27 15 "merge"
-leaf meta.27 16 "vs.core/prog-h-def-meta!"
+leaf meta.27 14 "vs.core/rt-vec-lit"
+leaf meta.27 15 "list"
+leaf meta.27 16 "merge"
+leaf meta.27 17 "vs.core/prog-h-def-meta!"
 leaf value.7 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-bytes"
 leaf value.7 1 "object-array"
 leaf value.7 2 "vs.core/rt-def-set!"
@@ -306,9 +313,10 @@ leaf meta.31 9 "\x01this"
 leaf meta.31 10 "\x01a1__"
 leaf meta.31 11 "\x01a2__"
 leaf meta.31 12 "\x01a3__"
-leaf meta.31 13 "list"
-leaf meta.31 14 "merge"
-leaf meta.31 15 "vs.core/prog-h-def-meta!"
+leaf meta.31 13 "vs.core/rt-vec-lit"
+leaf meta.31 14 "list"
+leaf meta.31 15 "merge"
+leaf meta.31 16 "vs.core/prog-h-def-meta!"
 leaf value.8 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-write-bytes!"
 leaf value.8 1 "object-array"
 leaf value.8 2 "vs.core/rt-def-set!"
@@ -337,9 +345,10 @@ leaf meta.35 9 "\x01this"
 leaf meta.35 10 "\x01a1__"
 leaf meta.35 11 "\x01a2__"
 leaf meta.35 12 "\x01a3__"
-leaf meta.35 13 "list"
-leaf meta.35 14 "merge"
-leaf meta.35 15 "vs.core/prog-h-def-meta!"
+leaf meta.35 13 "vs.core/rt-vec-lit"
+leaf meta.35 14 "list"
+leaf meta.35 15 "merge"
+leaf meta.35 16 "vs.core/prog-h-def-meta!"
 leaf value.9 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-alloc!"
 leaf value.9 1 "object-array"
 leaf value.9 2 "vs.core/rt-def-set!"
@@ -366,9 +375,10 @@ leaf meta.39 7 "vs.core/rt-kvmap-own"
 leaf meta.39 8 "\x02:arglists"
 leaf meta.39 9 "\x01this"
 leaf meta.39 10 "\x01a1__"
-leaf meta.39 11 "list"
-leaf meta.39 12 "merge"
-leaf meta.39 13 "vs.core/prog-h-def-meta!"
+leaf meta.39 11 "vs.core/rt-vec-lit"
+leaf meta.39 12 "list"
+leaf meta.39 13 "merge"
+leaf meta.39 14 "vs.core/prog-h-def-meta!"
 leaf value.10 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-free!"
 leaf value.10 1 "object-array"
 leaf value.10 2 "vs.core/rt-def-set!"
@@ -395,9 +405,10 @@ leaf meta.43 7 "vs.core/rt-kvmap-own"
 leaf meta.43 8 "\x02:arglists"
 leaf meta.43 9 "\x01this"
 leaf meta.43 10 "\x01a1__"
-leaf meta.43 11 "list"
-leaf meta.43 12 "merge"
-leaf meta.43 13 "vs.core/prog-h-def-meta!"
+leaf meta.43 11 "vs.core/rt-vec-lit"
+leaf meta.43 12 "list"
+leaf meta.43 13 "merge"
+leaf meta.43 14 "vs.core/prog-h-def-meta!"
 leaf value.11 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-copy-block!"
 leaf value.11 1 "object-array"
 leaf value.11 2 "vs.core/rt-def-set!"
@@ -428,8 +439,9 @@ leaf meta.47 11 "\x01a2__"
 leaf meta.47 12 "\x01a3__"
 leaf meta.47 13 "\x01a4__"
 leaf meta.47 14 "\x01a5__"
-leaf meta.47 15 "list"
-leaf meta.47 16 "merge"
-leaf meta.47 17 "vs.core/prog-h-def-meta!"
+leaf meta.47 15 "vs.core/rt-vec-lit"
+leaf meta.47 16 "list"
+leaf meta.47 17 "merge"
+leaf meta.47 18 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

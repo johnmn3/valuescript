@@ -1,0 +1,25 @@
+vs-record 1
+name clo-65a9576a39fd68c2
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-65a9576a39fd68c2 clo-65a9576a39fd68c2.wasm sha256:0b52f1c9f178ddee59f7732ac196ab4e278a21587e156b3895b4476982bcc15c 1196 kind=1 cid=clo-65a9576a39fd68c2 capc=1 argc=1 arity=66
+leaf clo-65a9576a39fd68c2 0 "map?"
+leaf clo-65a9576a39fd68c2 1 "Eve tagged type expects a field map"
+leaf clo-65a9576a39fd68c2 2 "\x02:tag"
+leaf clo-65a9576a39fd68c2 3 "\x01eve.obj.impl\x00Obj"
+leaf clo-65a9576a39fd68c2 4 "\x02:value"
+leaf clo-65a9576a39fd68c2 5 "vs.core/rt-kvmap-own"
+leaf clo-65a9576a39fd68c2 6 "ex-info"
+leaf clo-65a9576a39fd68c2 7 "throw-error"
+leaf clo-65a9576a39fd68c2 8 "\x02:schema"
+leaf clo-65a9576a39fd68c2 9 "vs.core/rt-get-door"
+leaf clo-65a9576a39fd68c2 10 "vs.core/prog--get--2"
+leaf clo-65a9576a39fd68c2 11 "identity"
+leaf clo-65a9576a39fd68c2 12 "\x02:sio"
+leaf clo-65a9576a39fd68c2 13 "\x02:slab-off"
+leaf clo-65a9576a39fd68c2 14 "\x02:data-off"
+leaf clo-65a9576a39fd68c2 15 "\x02:mta"
+leaf clo-65a9576a39fd68c2 16 "vs.core/rt-vec-lit"
+leaf clo-65a9576a39fd68c2 17 "apply"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

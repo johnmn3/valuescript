@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/slab-bitmap-path
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:a8c471f21374357519494cc42ec6b4ac49058cd9bf3bd44d9d9e994d50c99e7d 167
-module meta meta.wasm sha256:2e2f7b6a0c97b6fb8de6b82d8fabbde5b19574e157a194aca5254be125bd4066 910 kind=0
+module meta meta.wasm sha256:a31f9a2438eeff4cef0f6552eaa45e5acc979b09b06e07e1550d214ef0250117 919 kind=0
 module fn fn.wasm sha256:de33946d5b7b0d80f5ce8e24924afb764a023e1752d001f0922db40b662aac8c 485 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-bitmap-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,12 +17,13 @@ leaf meta 9 "Return the bitmap file path for a slab class, e.g. \"/tmp/eve.slab0
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01base-path"
 leaf meta 12 "\x01class-idx"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 ".slab"
 leaf fn 1 ".bm"
 leaf fn 2 "str"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/read-i32-le
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:b6ff20076bac45fe02b631820494d6ffb20cc872397ca4fba9439227c07a9e89 202
-module meta meta.wasm sha256:8bd795538c06a6a91ab4149e00b3d35238e1dc7fd3ba298984e5b335224f54e5 922 kind=0
+module meta meta.wasm sha256:fb7ede4464654d65cda06a8e275c7cc24c54f35f72668e13d4929a2350a8e089 940 kind=0
 module fn fn.wasm sha256:fa625651bf77caa04c1e271d16453c4fb780c0c4fb5a5475954a3f3e271860c4 5288 kind=1 arity=66
 leaf meta 0 "eve.codec/read-i32-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,10 +20,11 @@ leaf meta 12 "zipmap"
 leaf meta 13 "with-meta"
 leaf meta 14 "\x01i"
 leaf meta 15 "\x01long"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
@@ -35,4 +36,4 @@ leaf fn 7 "vs.core/num-sub"
 leaf fn 8 "vs.core/num-double"
 inline eve.codec/read-u32-le
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

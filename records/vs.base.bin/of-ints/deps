@@ -1,0 +1,5 @@
+apply
+binary
+bit-and
+map
+vs.macros/defn-core

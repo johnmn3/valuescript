@@ -1,0 +1,9 @@
+<=
+=
+java.lang.StrictMath/-div0!
+java.lang.StrictMath/-long-overflow!
+java.lang.StrictMath/-longs!
+quot
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

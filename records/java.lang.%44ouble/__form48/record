@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/__form48
+source src/java/lang/Double.vs
+span sha256:f629ea92aafb54cebf7fe3c4d01cd78b517f90320d05de92ee8618b565d29a82 161
+module meta meta.wasm sha256:3d1cf2b22c60ece1173ac3aed6ba8e4d68c224e8f9255b8761172f278a57fcc1 484 kind=0
+leaf meta 0 "java.lang.Double/hashCode"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -4,7 +4,10 @@
      0  the end of a window;
      1  a record: form, kind, the name (length, bytes), the leaves (count; each an address, a length and the bytes),
         the length of its module;
-     2  a closure table: count; each a cid (length, bytes) and two LEB128s.
+     2  a closure table: count; each a cid (length, bytes) and two LEB128s;
+     12 a definition's typed instances (THE TYPED ENTRY, docs/type-system/U2-unboxing.md §2.2 (c)): the definition's
+        name (length, bytes), count; each its instance index, its signature (length, bytes: `long,long>long`) and its
+        export (length, bytes: `fn$t0`) — its record's `typed` lines, after the record's own entries.
    Records are numbered in stream order (k), and record k's module is `m<k>.wasm` beside the stream. Every per-record
    and per-leaf field is an int array: a generation's stream holds thousands of records (vs/toolchain/README.md,
    \"Memory\"). A stream is taken as a binary (the core's value) or a byte string; a binary is read through ONE string
@@ -19,8 +22,13 @@
     (let [q (+ (wasm/leb-end b p) (wasm/uleb b p))] (recur b (wasm/leb-end b (wasm/leb-end b q)) (- n 1)))
     p))
 
+(defn- past-bytes "the offset after the length-prefixed bytes at p" [b p] (+ (wasm/leb-end b p) (wasm/uleb b p)))
+
+(defn- skip-typed [b p n]
+  (if (> n 0) (recur b (past-bytes b (past-bytes b (wasm/leb-end b p))) (- n 1)) p))
+
 (defn entry-end
-  "the offset after the entry whose tag is at p, or -1 when the tag is none of 0, 1, 2"
+  "the offset after the entry whose tag is at p, or -1 when the tag is none of 0, 1, 2, 12"
   [b p]
   (let [t (wasm/uleb b p) q (wasm/leb-end b p)]
     (cond (= t 0) q
@@ -28,12 +36,35 @@
                         q (skip-leaves b (wasm/leb-end b q) (wasm/uleb b q))]
                     (wasm/leb-end b q))
           (= t 2) (skip-closures b (wasm/leb-end b q) (wasm/uleb b q))
+          (= t 12) (let [q (past-bytes b q)] (skip-typed b (wasm/leb-end b q) (wasm/uleb b q)))
           :else -1)))
+
+(defn typed-entries
+  "the typed entries (tag 12) of a stream's bytes, in stream order: [[name [[index sig export] …]] …]; nil at the first
+   entry whose tag is none of 0, 1, 2, 12"
+  [b]
+  (let [n (count b)]
+    (loop [p 0 out []]
+      (if (>= p n)
+        out
+        (let [e (entry-end b p)]
+          (cond (< e 0) nil
+                (= 12 (wasm/uleb b p))
+                (let [q (wasm/leb-end b p) nm (subs b (wasm/leb-end b q) (past-bytes b q)) q (past-bytes b q)
+                      k (wasm/uleb b q)
+                      rows (loop [i 0 q (wasm/leb-end b q) rows []]
+                             (if (< i k)
+                               (let [ix (wasm/uleb b q) s (wasm/leb-end b q) x (past-bytes b s)]
+                                 (recur (+ i 1) (past-bytes b x)
+                                        (conj rows [ix (subs b (wasm/leb-end b s) x) (subs b (wasm/leb-end b x) (past-bytes b x))])))
+                               rows))]
+                  (recur e (conj out [nm rows])))
+                :else (recur e out)))))))
 
 (defn read-stream
   "the bytes of a record stream (a binary or a byte string) -> {:bytes (the view) :records n :leaves n :form :kind :name-at :name-end :module-len (per record)
    :leaf-from (record k's leaves are [(aget leaf-from k), (aget leaf-from (+ k 1))) :leaf-addr :leaf-at :leaf-end (per
-   leaf)}, or {:bad-tag t :at p} at the first entry whose tag is none of 0, 1, 2"
+   leaf)}, or {:bad-tag t :at p} at the first entry whose tag is none of 0, 1, 2, 12"
   [x]
   (let [b (if (binary? x) (vs.core/rt-bin-str x) x)
         n (count b)
