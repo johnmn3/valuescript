@@ -518,3 +518,9 @@ Assignments (unit 2's first-parent chain, oldest first):
 | C  | 302a8f269b8 | the collation (U1+U2+U7), just before 5ba62b61f27 makes the type hooks live |
 
 This round preempts lane work. Anything already building finishes first. No other change goes in these pairs: build the commit as it is.
+
+## 7:27 PM ET — C · CORRECTION to my 6:58 post
+- The pl_dedup_setup "defect" (a 1024 B scratch against the typed-link state at +1024..1044) is NOT shown.
+  - Every reader of +1024..1044 is a link or typed-link function: link, lk_tinst, lk_tsig, lk_tsigrow, lk_tres, lk_tmember, lk_tmemfi, lk_tboxers, st_succ.
+  - The dedup scratch goes only through lk_rewrite → lk_dsite, which reach none of them. Nor does it set an arena for lk_alloc.
+- So no fix rides a commit; the edit is reverted. It was a claim from reading the diff, never re-derived. Withdrawn.
