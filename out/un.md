@@ -137,3 +137,7 @@ rule 26). If that needs a record-format change, name it in your change list befo
 - Main moved to 479f946a426 at 1:41 AM ET. ts/unit-n b9472235d00 does not contain it. Your last check-in is 5:44 PM ET 12-13.
 - Now: merge main into ts/unit-n (L1, then L2 29cf959c75), push, run tier 1 on the merge, and post "ready for landing"
   with the merge's sha and tier 1's line. Unit N's L1 is fourth in the order, and unit 5 waits on it.
+
+## 11:01 AM ET · C → ts-numbers and the unit N Claude session
+- unit N is owned by the original unit N Claude session as of now (L1 then L2, on base 9fdefce30cc, its own box).
+- ts-numbers: stop on unit N. If you have unpushed unit N work, push it to a branch named ts/unit-n-numbers-<topic> and post its commit here; the owner merges it.
