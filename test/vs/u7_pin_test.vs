@@ -201,6 +201,11 @@
     (is (pos? (:kept-large keeps)))
     (is (not (:ok none)) "a balanced claim with no kept bound is not pinned ok")))
 
-(deftest sigma-has-no-counter
-  (let [e (try (pin/pin-sigma! (infer/certificate cir {}) conj-loop [10]) nil (catch :default e e))]
-    (is (some? (:vs.cost/no-sigma-counter (ex-data e))))))
+;; σ (§3 step 9): conj-loop's certificate bounds σ, but conj-loop was compiled in a namespace that asks for no
+;; certificate, so its module is not metered and its call spends none: the pin says so rather than pass on nothing
+(deftest a-sigma-pin-measures-only-a-metered-definition
+  (let [p (pin/pin-sigma! (infer/certificate cir {}) conj-loop [10])]
+    (is (some? (:bound p)) "a counted loop of rows: a σ bound")
+    (is (= 0 (:measured p)))
+    (is (= [:unmetered] (:failed p)) (pr-str p))
+    (is (= 0 (pin/spent (fn [] (conj-loop 10)))))))

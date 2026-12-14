@@ -30,7 +30,9 @@
 (defn- q [x] (cond (nil? x) [0 1] (integer? x) (rat x 1) :else (rat (first x) (second x))))
 
 (defn- lf [c m] {:const c :coef (into {} (remove (fn [[_ v]] (= 0 (first v))) m))})
-(def ^:private zero (lf [0 1] {}))
+;; a value def is read alone in front of a program that requires this namespace (vs.main.compose/carried-data), so
+;; it calls no fn of this file: MEASURED (pair P1 of ts/unit-7, 2026-12-14) `(lf [0 1] {})` here refused there
+(def ^:private zero {:const [0 1] :coef {}})
 (defn- lf+ [x y] (lf (r+ (:const x) (:const y)) (merge-with r+ (:coef x) (:coef y))))
 (defn- lf* [r x] (lf (r* r (:const x)) (into {} (map (fn [[k v]] [k (r* r v)]) (:coef x)))))
 (defn- lf<= [x y]
@@ -95,7 +97,8 @@
 (defn holds?
   "true when a blocks bound (nil: none) satisfies the claim: :no-alloc a zero bound, [:alloc lf] a bound under lf term
    by term, :sink-only any bound. :unboxed and :balanced are not statements about the blocks bound (the checker proves
-   them from the CIR and the kept line), so they hold here; a :sigma claim holds of nothing until a σ counter exists"
+   them from the CIR and the kept line), so they hold here; a :sigma claim is a statement about the σ bound, never the
+   blocks bound, so it holds of no blocks bound (`unproved` reads the σ bound)"
   [claim bound]
   (let [[k x] claim]
     (case k
@@ -165,7 +168,8 @@
 ;; instead: the terms that must sum to the zero form. The state is {:rows […] :sol {var form} :self [node …]}.
 (def ^:private resources
   [{:name "blocks" :c "c." :p "p." :A :blocks :B :size}
-   {:name "c15" :c "b." :p "q." :A :c15 :B :c15-size}])
+   {:name "c15" :c "b." :p "q." :A :c15 :B :c15-size}
+   {:name "sigma" :c "s." :p "r." :A :sigma :B :sigma-size}])
 
 (defn- value [sol [k a b]]
   (case k
@@ -281,12 +285,13 @@
    not answer raw (raw-result?); S1 a value a closing scope keeps (½ a keep block) — an op whose row :holds, a call (a self call only when the definition may answer a
    heap value), a loop that may answer one; S2 a loop's carry scope when a local is held; S3 a held local seeded by []
    or by a local, the analyzer's in-place builder; S4 a let of a fresh init (a :fresh op or any call); S5 a recur
-   argument whose op :holds"
+   argument whose op :holds. And σ's (§3 step 9, U7 §7 Q1): every node `sigma/node`, the body's root `sigma/entry`"
   [ctx sh [i k a b :as n]]
   (let [ax (fn [op reps sizes] [:lf (axiom ctx i op reps sizes)])
         op-row (fn [x] (when (= :op (second x)) (get (:axioms ctx) [(nth x 2) (nth x 3)])))
         held? (fn [nm] (not (contains? (:raws ctx) nm)))
-        out (if (contains? (:boxed ctx) i) [(ax "scope/box" [] [])] [])]
+        out (into (if (= 1 i) [(ax "sigma/node" [] []) (ax "sigma/entry" [] [])] [(ax "sigma/node" [] [])])
+                  (if (contains? (:boxed ctx) i) [(ax "scope/box" [] [])] []))]
     (into out
           (cond
             (= :op k) (if (:holds (get (:axioms ctx) [a b])) [(ax "scope/keep" [] [])] [])
@@ -315,7 +320,7 @@
         row (fn [st rule rhs] (add st rule i (cv n) (into (vec rhs) (scope-terms ctx sh n))))
         sizes (fn [xs] (map (fn [x] (sized params sh x)) xs))]
     (case k
-      (:var :const) (if (contains? (:boxed ctx) i) (row st :R1 []) (assoc-in st [:sol (cv n)] zero))   ;; R1, S6
+      (:var :const) (row st :R1 [])                                                      ;; R1, S6, σ
       :any (none! :any i)                                                                 ;; R11
       :fn (row st :R10 [[:lf (axiom ctx i "fn" [] [])]])
       :let (row (walk ctx (walk ctx st sh b) (conj sh a) c) :R3 (vars [b c]))
@@ -340,7 +345,7 @@
                               :else [[b] nil])]
               (if t
                 (let [p (str (:p res) i)
-                      st (add st (first t) i p (vars [g x]))]
+                      st (add st (first t) i p (conj (vars [g x]) [:lf (axiom ctx i "sigma/node" [] [])]))]   ;; σ: a trip's own
                   (when (seq (:coef (get (:sol st) p))) (none! :loop i))                  ;; a potential is a constant
                   (row st (first t) (into [[:mul p (second t)]] (vars (concat [g y] inits)))))
                 (do (when-not (lf-zero? (total (:sol st) (vars z))) (none! :loop i))      ;; R9, or no bound
@@ -367,16 +372,21 @@
   "the linear program of a definition's CIR: {:resources [\"blocks\" …] :vars [\"c.1\" … \"p.1\" …] :rows [{:rule :R7
    :node 1 :lhs \"p.1\" :rhs […]} …]}, or {:none reason :node n} when the rules give no blocks bound — reason one of
    :any :recursion :no-axiom :loop :size :callee :overflow. `table` nil is vs.cost.axioms/rows; `callees` maps a
-   callee's qualified name to {\"blocks\" lf \"c15\" lf \"kept\" lf}, each over $0 $1 …, its parameters by position"
+   callee's qualified name to {\"blocks\" lf \"c15\" lf \"sigma\" lf \"kept\" lf}, each over $0 $1 …, its parameters by
+   position. c15 and sigma are each listed when their pass bounds them: a loop the rules do not count (R9) and a self
+   call bound no σ, since a trip and a call each cost σ"
   ([cir] (constraints cir nil {}))
   ([cir table callees]
    (let [table (or table axioms/rows)
          callees (or callees {})
          bl (pass (nth resources 0) cir table callees)
-         c15 (when-not (:none bl) (pass (nth resources 1) cir table callees))]
-     (cond (:none bl) bl
-           (:none c15) {:resources ["blocks"] :vars (:vars bl) :rows (:rows bl)}
-           :else {:resources ["blocks" "c15"] :vars (into (:vars bl) (:vars c15)) :rows (into (:rows bl) (:rows c15))}))))
+         more (when-not (:none bl)
+                (keep (fn [res] (let [x (pass res cir table callees)] (when-not (:none x) (assoc x :name (:name res)))))
+                      (rest resources)))]
+     (if (:none bl)
+       bl
+       {:resources (into ["blocks"] (map (fn [x] (:name x)) more))
+        :vars (into (:vars bl) (mapcat (fn [x] (:vars x)) more)) :rows (into (:rows bl) (mapcat (fn [x] (:rows x)) more))}))))
 
 (defn solve
   "the least solution of a program `constraints` answered: {var form}"
@@ -453,11 +463,12 @@
                                 (capped (get sol "c.1")))
                         (catch :default _ nil)))]
            (concat [(head (:resources lp)) cir-line]
-                   (for [f called r ["blocks" "c15" "kept"] :let [x (get (get callees f) r)] :when x]
+                   (for [f called r ["blocks" "c15" "sigma" "kept"] :let [x (get (get callees f) r)] :when x]
                      (str "cost callee " f " " r " " (lf-text x)))
                    (map (fn [v] (str "cost lp " v " " (lf-text (get sol v)))) (:vars lp))
                    [(str "cost bound blocks " (lf-text (get sol "c.1")))]
                    (when (some #{"c15"} (:resources lp)) [(str "cost bound c15 " (lf-text (get sol "b.1")))])
+                   (when (some #{"sigma"} (:resources lp)) [(str "cost bound sigma " (lf-text (get sol "s.1")))])
                    (when k [(str "cost kept blocks " (lf-text k))])
                    claim-lines)))))))
 
@@ -499,7 +510,7 @@
         by-pos (fn [x] (when x (lf (:const x) (into {} (map (fn [[k v]] [(get pos k) v]) (:coef x))))))]
     (when (:bound c)
       (into {} (remove (fn [[_ v]] (nil? v))
-                       {"blocks" (by-pos (:bound c)) "c15" (by-pos (:c15 c)) "kept" (by-pos (:kept c))})))))
+                       {"blocks" (by-pos (:bound c)) "c15" (by-pos (:c15 c)) "sigma" (by-pos (:sigma c)) "kept" (by-pos (:kept c))})))))
 
 ;; ── a declared claim is proved or refused (§2.2) ────────────────────────────────────────────────────────────────
 (defn- unproved
@@ -508,7 +519,7 @@
   (let [b (:bound c)
         lost (fn [] (let [[r n] (:none c)] [(if (contains? #{:recursion :any} r) r :no-bound) n]))]
     (case k
-      :sigma [:no-sigma-counter 1]
+      :sigma (cond (nil? b) (lost) (nil? (:sigma c)) [:no-bound 1] (not (lf<= (:sigma c) x)) [:exceeds 1])
       :unboxed (some (fn [n] (when (and (= :op (second n)) (some #{"box"} (nth n 3))) [:exceeds (first n)]))
                      (all-nodes (nth (:cir c) 4)))
       :balanced (when-not (:kept c) (if b [:no-bound 1] (lost)))
@@ -625,7 +636,7 @@
   "the certificate of the definition `qualified` (its CIR, the claims its name declares, its callees' bounds).
    A definition with no claim is never refused: with no bound it gets a `cost none` certificate. A declared claim
    the certificate does not prove throws {:vs.cost/refused {:def q :claim c :why w :node n}}, w one of :no-bound
-   :exceeds :recursion :any :no-sigma-counter, c the claim's keyword (a claim with a form: [keyword form])"
+   :exceeds :recursion :any, c the claim's keyword (a claim with a form: [keyword form])"
   [qualified cir claims callee-sigs]
   (let [text (certificate cir {:callees callee-sigs :claims claims})
         c (parse-certificate text)]
@@ -678,4 +689,13 @@
    own line order (records.vs reads them back by their `cost ` prefix)"
   [qualified text]
   (mapv (fn [l] (str qualified " " l)) (str/split-lines text)))
+
+(defn sigma-bound?
+  "§3 step 9: true when a certificate's text bounds σ (it has a `cost bound sigma` line), so its definition's module
+   is metered where it is emitted (vs.analyzer/cost-sigma-note!, vs.jit-wasm/def-meter!)"
+  [text]
+  (let [ls (str/split-lines text)]
+    (loop [i 0] (cond (>= i (count ls)) false
+                      (str/starts-with? (nth ls i) "cost bound sigma ") true
+                      :else (recur (+ i 1))))))
 

@@ -38,7 +38,7 @@ The plan's row (§8), verbatim:
 | what | where (read this session) | how this unit uses it |
 | --- | --- | --- |
 | σ, the cost schedule, as data | `src/vs/meter/schedule.vs` (304 lines): `cost` :241, `frame-bytes` :254, `canonical` :279, `schedule-id` :300 | `canonical` gives the axiom table its id (§2.5); σ is the unit of the σ resource (§3 step 9) |
-| the σ injector `vs.toolchain.meter` (MW-1) | **absent**: named only at `schedule.vs:41` (`injector-version "vs.toolchain.meter/1"`) and `docs/metering.md:8`; `src/vs/toolchain/` holds no `meter*` file, and `docs/metering/` (which `docs/metering.md:8` cites for the plan) is not in this tree. No fuel reader exists either: `fuel` appears in `src/` only in comments (`program_runtime.vs:1764`, `:16075`, `jit_wasm.vs:7049`), and `src/term/hosts/c/vs-embed.c` has no fuel call | the σ pin has no instrument (§7 Q1) |
+| the σ injector `vs.toolchain.meter` (MW-1) | **written in this unit** (2026-12-14, §7 Q1): `src/vs/toolchain/meter.vs` (`inject`, `profile`), the charge `leg:k.mc` and the host words `vs.core/rt-meter-set!` / `rt-meter-left` (`program_runtime.vs` THE METER), the thread's meter word `ThreadUnsafe_THW_METER` (`thread_word.vs`), the driver hook `vs.jit-wasm/def-meter!` (`boot.vs` `$e4_emit`). Before it: named only at `schedule.vs:41` and `docs/metering.md:8`, and no fuel reader existed (`fuel` only in comments) | the σ pin's instrument (§3 step 9) |
 | a size measure checkable from a commitment | `src/vs/meter/input.vs` `checked-count` :359 (a map or vector argument's count read at @257 of its root block after a re-hash; its ns doc cites "metering plan §4.6 #5: a certificate bounds meter ≤ bound(size(input))") | the settlement-side reader of a bound's `|x|` (§7 Q6); not on this unit's path |
 | the allocation instrument | `src/vs/memstat.vs` `lap!` :126 — 34 entries: allocations of classes 0–15 (`[0,16)`), frees (`[16,32)`), class 15's grown and shrunk BYTES (32, 33). Classes 0–14 are counted by the kernel's tracking; class 15 only as a net byte change from its census (:127–131) | the pin harness (§2.7) |
 | the escape tests' allocation pin | `vs.core/start-alloc-tracking` / `stop-alloc-tracking`, `src/vs/core.vs:1333`, `:1338` (16 rows `{:cls :blockSize :allocs :frees :leaked}`); used by `test/vs/escape_analysis_test.vs:90–92` (`allocs`) and `test/vs/view_carried_test.vs:15–17` | the same counters `lap!` reads; the harness uses `lap!` because it also carries class 15 |
@@ -103,7 +103,7 @@ In `vs-def-core` (`analyzer.vs:1877`), beside `_pv` (:1901), and in `vs-def` (:1
 - No claim: never refused. No bound → the certificate is a `cost none` certificate.
 - A declared claim the certificate does not prove (no bound, or `holds?` false) is a compile error:
   `(ex-info "vs.cost: <qualified> does not prove its claim <claim>: <why>" {:vs.cost/refused {:def q :claim c :why w :node n}})`,
-  `w` ∈ `:no-bound :exceeds :recursion :any :no-sigma-counter`, `n` the CIR node where the bound was lost. The tests
+  `w` ∈ `:no-bound :exceeds :recursion :any`, `n` the CIR node where the bound was lost. The tests
   compile a claimed definition through `eval` and read this ex-data from what it throws; that a compile error under
   `eval` reaches the caller as the thrown ex-info is NOT VERIFIED (the tests also `slurp` repository paths, which
   assumes `vs test` runs from the repository root: NOT VERIFIED).
@@ -555,10 +555,11 @@ Each line: what this skeleton said or left open, what was built, and why. The se
    gate 22 PASS on the landed pair.
 8. **Claims on the board.** Claims on `prim_rows.clj`'s 34 rows; the test's copies; gate 23. Turns green:
    `u7_scoreboard_claims_test.vs` — the done bar.
-9. **σ.** A `sigma` resource: σ fees per metered block from `vs.meter.schedule` over the record's module
-   (`src/vs/toolchain/wasm.vs`), loop counts from the CIR's R7/R8 potentials; its pin needs the σ counter, which does
-   not exist (§1). Until it does, a declared `^{:sigma …}` is refused `:no-sigma-counter` (never silently accepted).
-   Turns green: `u7_sigma_test.vs`, once the counter exists (§7 Q1).
+9. **σ.** A `sigma` resource over the CIR, as `blocks` and `c15` are: two axiom rows (`sigma/node`, `sigma/entry`),
+   loop counts from the CIR's R7/R8 potentials, pinned by the σ counter that `vs.toolchain.meter` injects (§7 Q1 has the
+   choice and its reasons). A definition whose certificate bounds σ is metered where it is emitted; `pin-sigma!` reads
+   the call's σ from the meter. A declared `^{:sigma …}` is proved against the σ bound, or refused `:no-bound` /
+   `:exceeds` (the `:no-sigma-counter` refusal is gone with the counter's absence). Turns green: `u7_sigma_test.vs`.
 
 **Steps 6–9: the change list, frozen 2026-12-14 11:05 AM ET before the pair** (rule 22; C's order of 10:57 AM ET, out/all.md:
 every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own pair). Step 5 is in the base
@@ -588,10 +589,19 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    already carry it (§2.8's floor). A row is strengthened only to what its checked certificate proves, measured on the
    pair, in the board and the copy in one commit. Gate 23 is a `run_gate` line running
    `bin/vs test test/vs/u7_scoreboard_claims_test.vs test/vs/u7_axiom_pins_test.vs`.
-6. **σ** (step 9). The refusal is built and pinned (`infer.vs` `:no-sigma-counter`, `check.vs`, `pin.vs`
-   `pin-sigma!`). The σ bound and its pin need the injector `vs.toolchain.meter`, which is absent: MEASURED 2026-12-14
-   11:03 AM ET, `src/vs/meter/` holds `input.vs` and `schedule.vs` only. `u7_sigma_test.vs` stays red on that, named
-   in the post (§7 Q1); no counter is written in this unit.
+6. **σ** (step 9). As frozen at 11:05 AM ET this item kept the refusal and wrote no counter. C reversed that at
+   11:38 AM ET (out/u7.md: "σ does not stay at the refusal … Write the injector (vs.toolchain.meter, U7 §7 Q1) here …
+   and make u7_sigma_test green"), so the item is, and the pair P2 carries it (§7 Q1 for the choices):
+   - `src/vs/toolchain/meter.vs` (new, corpus): the injector, `inject` and `profile`;
+   - the counter: `thread_word.vs` `ThreadUnsafe_THW_METER` with `thw_meter` / `thw_meter_set` (kernel.wasm, so the
+     pair is built `--kernel`), `program_runtime.vs` THE METER (`leg:k.mc`, `vs.core/rt-meter-left`,
+     `rt-meter-set!`), `core.vs`'s declare of the two;
+   - the hook: `analyzer.vs` `cost-sigma-note!` (a certificate with a `cost bound sigma` line names its definition),
+     `jit_wasm.vs` `def-meter!`, `boot.vs` `$e4_emit`'s call of it once the module is whole;
+   - the resource: `axioms.vs` (`:sigma` on every row, `sigma/node` 8, `sigma/entry` 128), `infer.vs` and `check.vs`
+     (the third pass, the `cost bound sigma` line, `sig-of`, the claim), `pin.vs` (`spent`, `pin-sigma!`);
+   - the tests: two pins in `u7_axiom_pins_test.vs` (`sigma-node`, `sigma-entry`), the σ asserts of
+     `u7_check_rules_test.vs` and `u7_pin_test.vs` re-stated, `u7_sigma_test.vs`.
 7. **cost/infer.vs in builder code.** Only what the pair shows trapping is rewritten (C, 10:57 AM ET). The accconj fix
    in the base serves `conj` on a set. Nothing is rewritten before a measurement names it.
 8. **The build.** It has three legs:
@@ -601,6 +611,26 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
 
    The landing's own re-mint is C's. The base's two changed kernel ports (boot.vs, program_runtime.vs) ride P1 unless
    main has moved with them first.
+9. **P2, frozen 2026-12-14 1:10 PM ET** (rule 22: P1 measured, so the second build carries every change P1 named, and
+   nothing is added after it starts). Over ts/unit-7 merged with the base 4a1a7c12c1e (C, out/all.md 12:34, 12:48 and
+   12:50 PM ET: the vs/cost caps row, ty-prelude's cut key, unit 3's bound edge). `timeout 7200000 bin/vs build --link
+   <work>/p2 --kernel --jobs 4` (`--kernel`: thread_word.vs is kernel.wasm's). It carries:
+   - item 6's σ, whole;
+   - what P1 MEASURED (xfails on P1, 12:34 PM ET: `VS-TEST: files=6 pass=0 fail=0 walled=6`):
+     - a program that requires a corpus namespace reads that namespace's value defs ALONE in front of itself
+       (vs.main.compose/carried-data), so no value def of a non-language corpus namespace calls its own file's fns:
+       `infer.vs` `zero` is a literal (walled `Unable to resolve symbol: lf`), `axioms.vs` `rows` names `pin` and
+       `raw` by their qualified names or as literals (walled `pin`), `schedule.vs`'s value defs call `op-key`,
+       `wasi` and `host` qualified;
+     - `boot.vs` `$pl_progns`: the records of vs.cost.* and vs.toolchain.meter, the corpus's non-language namespaces,
+       bind core names as a program's, as vs.interop's do (walled `vs.core/conj-slab-arm`: vs.cost.infer/bad-claim's
+       bare `pr-str` reached the compiler's own through DIRECT/dispatch-1);
+   - `toolchain/meter.vs` in the eleven corpus lists, and `vs.toolchain.meter` in library vs/cost's caps
+     (`release/caps/vs/cost.caps.edn`, RELEASE.edn re-stamped by `bin/vs release caps-change`);
+   - `test/vs/meter_inject_test.vs`, the injector's own test.
+   Watched on P2, not explained on P1 and so not changed: a bare compile of `{:vs.cost/certs true} (def x 1)` died
+   `page 0000000a… is not resident and no tier serves it`, and `vs run` of a plain program (no requires) died `out of
+   memory: no memory left in the slab, building a vector`. Each is re-derived on P2 before anything is made of it.
 
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 
@@ -647,7 +677,7 @@ Gap ids (each file's `;; gaps:` line):
 | TS-U7.5 | an undeclared definition with no bound compiles, with a `cost none` certificate |
 | TS-U7.6 | every scoreboard row carries a checked claim and its pin agrees (the done bar) |
 | TS-U7.7 | records carry certificates in their digest; gate 22 re-checks every record |
-| TS-U7.8 | the σ resource: a bound and its pin (no counter exists) |
+| TS-U7.8 | the σ resource: a bound and its pin (the counter: `vs.toolchain.meter`, §7 Q1) |
 | TS-U7.9 | a bound covers every block the allocator counts for the call: the values' blocks and what the runtime allocates for them (THE TALLY's scope log and keep block, a carrying loop's entry, a long result's box). Found by the pins of steps 1–4, 2026-12-11 (§2.4b); closed by (a), S1–S6, the same day. (b), the kernel receipt, waits on unit 3 (§7 Q12) |
 
 | file | deftest | asserts | green at |
@@ -807,10 +837,34 @@ by name and answers nil, so no call shape is in the window:
 
 ## 7. Open questions, each with a recommendation
 
-1. **The σ pin has no counter** (§1: the injector and any fuel reader are absent). Recommend: the σ resource and its
-   pin are step 9, built on the injector of `docs/metering.md` (`vs.toolchain.meter`, the name `schedule.vs:41`
-   reserves) once it exists; until then a declared `^{:sigma …}` is refused by name, and the done bar is met with the
-   allocation claims, which PLAN §6's claim table is made of.
+1. **The σ pin's counter — DECIDED 2026-12-14** (C, 11:38 AM ET: write the injector here; "if the spec leaves a design
+   choice open, pick the simplest one that makes the test's assertions hold, and write the choice into U7 §7"). The
+   choices, each the simplest that holds `u7_sigma_test.vs`'s assertions:
+   - **Where σ is counted: the definition's own module.** σ v1 is over a module (`docs/metering.md`); a definition's
+     σ bound covers what its emitted module runs. An op's work in the kernel or in a core fn reached by name is not
+     metered, so every op row's `:sigma` is 0, and a call costs its callee's certificate's `sigma` bound (no bound, no
+     σ bound for the caller).
+   - **What is metered: a definition whose certificate bounds σ** (a `cost bound sigma` line): `vs.analyzer/
+     cost-sigma-note!` names it, `boot.vs` `$e4_emit` calls `vs.jit-wasm/def-meter!` on its module once it is whole,
+     which runs `vs.toolchain.meter/inject`. Certificates are asked for only by a claim or a `{:vs.cost/certs true}`
+     namespace (§2.2), so no other program is metered; builder code never is (its records' certificates are made by
+     `record-certificate`, which names nothing).
+   - **Where meter_left lives: one word a thread.** `ThreadUnsafe_THW_METER` in kernel.wasm (rule 12's per-thread
+     word: never shared, holds no value), holding what is spent below 2^63−1, so its zero start is an unlimited meter.
+     A linked image gives a host no handle on one module's own global, which metering.md's per-module global would
+     need; `vs.core/rt-meter-set!` and `rt-meter-left` are the host's reads.
+   - **The rows: two, `sigma/node` and `sigma/entry`.** Every CIR node is charged `sigma/node` (8), and a counted
+     loop's trip one more (its test and branch back); the body's root `sigma/entry` (128) once a call. One weight a
+     node, not one a kind, because one pin measures it: MEASURED on pair P1 (2026-12-14, `vs.toolchain.meter/profile`
+     of the counted long loop `long-add`'s module) a trip is 29 over its 10 charges, the entry's blocks 36 and the
+     exit's 15 — so `long-add`'s bound, 184 + 80·n, is over its σ, 51 + 29·n, by the margins the rows' :why name. A
+     `:fn` node (one block a capture) and a `:call` node's own instructions are not measured alone; a pin that shows one
+     over 8 corrects the row (§2.5), or splits it by kind.
+   - **What gets no σ bound:** a loop the rules do not count (R9: a trip costs σ, so its repeating part is no longer 0)
+     and self-recursion (R12 solved at 0 only while the bound is 0), as for allocation with a positive trip.
+   - **Claims.** `^{:sigma '(<= …)}` is proved against the σ bound like `:alloc` against blocks (`unproved`,
+     `claim-fails`); `holds?` reads the blocks bound and so holds no σ claim. `:sink-only` is about allocation, and
+     σ terms do not count against it.
 2. **Unquoted bounds.** PLAN §6 writes `^{:alloc (<= (* 2 n))}`. Name metadata is evaluated (`analyzer.vs:1965`; the
    same in Clojure's `def`, NOT VERIFIED here on a JVM), so that form throws at load on both sides of `prim_rows.clj`.
    Recommend the quoted form `^{:alloc '(<= (* 2 n))}` (§2.1), not a special case in the evaluator.

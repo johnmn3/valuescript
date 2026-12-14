@@ -292,7 +292,7 @@
 (declare rt-kw-of rt-kw-str rt-kw-text rt-kw? rt-kwblk? rt-lazy?)
 (declare rt-lconj rt-lconj-carry rt-list0 rt-litkind rt-lix rt-lzv rt-map-assoc)
 (declare rt-map-dissoc rt-map-entry rt-map-entry? rt-map-find rt-map-has? rt-map-keys)
-(declare rt-map-vals rt-map0 rt-map? rt-memory-pages rt-meta-carry rt-meta-idkey)
+(declare rt-map-vals rt-map0 rt-map? rt-memory-pages rt-meta-carry rt-meta-idkey rt-meter-left rt-meter-set!)
 (declare rt-mfn-methods rt-mfn-new rt-mfn? rt-mix-coll-hash rt-mksym2)
 (declare rt-mnum-pr rt-mnum? rt-nan? rt-nano-time rt-nil rt-nil?)
 (declare rt-nkind rt-ns-cur rt-ns-find rt-ns-name rt-ns-of rt-ns-text)

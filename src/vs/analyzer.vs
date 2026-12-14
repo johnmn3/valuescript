@@ -35,7 +35,7 @@
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare vs-letfn-hoistable mx-acc-from)
-(declare cost-def-cert cost-meta-with-cert cost-record-note! cost-dump-onto)   ;; U7 §2.2, §3 step 6: vs-def-core asks the claim hook (end of file) for a certificate
+(declare cost-def-cert cost-meta-with-cert cost-record-note! cost-dump-onto cost-sigma-note!)   ;; U7 §2.2, §3 step 6: vs-def-core asks the claim hook (end of file) for a certificate
 (declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
 (declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
 
@@ -1948,6 +1948,7 @@
             dnode (make-def-node qualified name-id init meta)
             ;; U7 §2.2: a claimed definition's certificate (nil where no claim can be), on its var as :vs.cost/cert
             cert (if (user-def-meta? ns) (cost-def-cert qualified name-sym dmeta ns dnode init) nil)
+            _sg (if (user-def-meta? ns) (cost-sigma-note! qualified cert) nil)   ;; U7 §7 Q1: a σ bound meters the module
             vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)]
         (if (not (user-def-meta? ns))
           (do (cost-record-note! qualified dnode init ns) dnode)   ;; U7 §3 step 6: a minting session's record certificate
@@ -26719,6 +26720,17 @@
                                           (if (nil? dmeta) nil (vs-form-to-string dmeta))
                                           (if (nil? nm) nil (vs-form-to-string nm))))
     nil))
+;; ── unit 7 step 9: THE METERED DEFINITIONS (U7 §7 Q1) — a definition whose certificate bounds σ (a `cost bound sigma`
+;; line) has its module metered where it is emitted (vs.jit-wasm/def-meter!, boot.vs $e4_emit, vs.toolchain.meter): the
+;; qualified names, a vector atom (builder code). A definition defined again without such a certificate leaves it
+(def cost-sigma-names (atom []))
+(defn cost-sigma-note! [qualified cert]
+  (reset! cost-sigma-names (if (and (string? cert) (vs.cost.infer/sigma-bound? cert))
+                             (ty-name-add (deref cost-sigma-names) qualified)
+                             (ty-name-drop (deref cost-sigma-names) qualified)))
+  nil)
+(defn cost-metering? [] (> (count (deref cost-sigma-names)) 0))
+(defn cost-metered? [qn] (ty-name-in? (deref cost-sigma-names) qn))
 (defn cost-meta-with-cert [vm cert name-sym]   ;; the var's metadata form with :vs.cost/cert (§2.6) merged last
   (if (nil? cert)
     vm

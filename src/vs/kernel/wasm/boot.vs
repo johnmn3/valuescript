@@ -174,6 +174,8 @@
      (wasm/import compiler/vs.jit.runtime-abi/wxc-module-for [:i32 :i32])
      ;; the UNI frame (the pair's own leg ABI: u.fN call-by-name, u.mkclo closure mint) — the bundle's last try
      (wasm/import compiler/vs.jit.runtime-abi/wuni-module-for [:i32 :i32])
+     ;; THE METER (type-system unit 7 step 9): a def root's module metered once it is whole (, after )
+     (wasm/import compiler/vs.jit-wasm/def-meter! [:i32 :i32])
      (wasm/import program/irfn0 [:i32])
      (wasm/import program/wblen [:i32])
      ;; the top-level `do` walk reads an IRDo's forms list with f1's IR readers
@@ -736,6 +738,9 @@
            (e4_trip stg why) (sc_unwind s0))
          (wasm/when (wasm/not= why -1) (wasm/return (wasm/- -1 why)))
          (wasm/drop (program/srcflush mb))   ;; the module's position marks, its custom section `vs.pos`
+         ;; THE METER (type-system unit 7 step 9, vs.jit-wasm/def-meter!): a def whose certificate bounds σ has its module
+         ;; metered here, whole and with its marks, before the module is written or recorded
+         (wasm/when (wasm/= (wasm/i32-load nd) 1313097030) (wasm/drop (compiler/vs.jit-wasm/def-meter! mb nd)))
          ;; P2.5 (§5 history-free): in ghost mode (stg+4072) $e4_emit has already
          ;; returned (ghost-lite, above) — this tail runs for real roots only; the
          ;; flag checks stay as a guard so no path can write or record a ghost module
@@ -9016,6 +9021,21 @@
                       (wasm/bit-and (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x7265746e692e7376"))   ;; "vs.inter"
                         (wasm/bit-and (wasm/= (wasm/i32-load16-u p :offset 8 :align 1) 28783)   ;; "op"
                           (wasm/= (wasm/i32-load8-u p :offset 10) 47))))   ;; "/"
+           (wasm/return 1))
+         ;; … or of a corpus namespace that is no LANGUAGE namespace (type-system unit 7: vs.cost.axioms, vs.cost.infer and
+         ;; vs.toolchain.meter carry no `{:vs/lang true}` on their ns forms, so their core names mean a program's; the
+         ;; corpus's other two of unit 7, vs.toolchain.sha256 and vs.meter.schedule, are language namespaces and are read
+         ;; as the rest of the corpus is). MEASURED before (pair P1 of ts/unit-7, 2026-12-14 12:46 PM ET): every certificate
+         ;; the analyzer asked for died `X 2 0 769 vs.core/conj-slab-arm` — vs.cost.infer/bad-claim's bare `pr-str` and
+         ;; `str` through DIRECT/dispatch-1/2 reached the compiler's own. As vs.interop, only in a link that is not `program`
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>=u l 8) (wasm/zero? (wasm/i32-load stg :offset 4064)))
+                      (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x2e74736f632e7376")))   ;; "vs.cost."
+           (wasm/return 1))
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>=u l 19) (wasm/zero? (wasm/i32-load stg :offset 4064)))
+                      (wasm/bit-and (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x636c6f6f742e7376"))   ;; "vs.toolc"
+                        (wasm/bit-and (wasm/= (wasm/i64-load p :offset 8 :align 1) (wasm/i64-const "0x74656d2e6e696168"))   ;; "hain.met"
+                          (wasm/bit-and (wasm/= (wasm/i32-load16-u p :offset 16 :align 1) 29285)   ;; "er"
+                            (wasm/= (wasm/i32-load8-u p :offset 18) 47)))))   ;; "/"
            (wasm/return 1))
          (wasm/when (wasm/bit-and (wasm/>=u l 3) (wasm/= (wasm/bit-and (wasm/i32-load p) 16777215) 3044214))   ;; "vs."
            (wasm/return 0))

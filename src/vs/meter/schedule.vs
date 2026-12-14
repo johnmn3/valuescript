@@ -125,12 +125,15 @@
          (let [[pre suf] (nth rmw-shapes j)]
            [(+ 0x1e (* 7 i) j) (str pre (nth rmw-ops i) suf)]))))
 
+;; A program that requires this namespace reads its value defs alone, in front of it (vs.main.compose/carried-data:
+;; the pair carries the fns, not the values), so a value def's init calls this file's fns by their qualified names
+;; (type-system unit 7, pair P1 of ts/unit-7, 2026-12-14: the bare `op-key`, `wasi`, `host` resolve nowhere there)
 (def instructions
   "every operator σ v1 defines, [key mnemonic] (op-key; the text format's name, `select_t` the typed select)"
   (vec (concat control parametric-variable-table memory numeric reference
-               (map (fn [[s n]] [(op-key 0xfc s) n]) prefix-fc)
-               (map (fn [[s n]] [(op-key 0xfe s) n]) prefix-fe-plain)
-               (map (fn [[s n]] [(op-key 0xfe s) n]) prefix-fe-rmw))))
+               (map (fn [[s n]] [(vs.meter.schedule/op-key 0xfc s) n]) prefix-fc)
+               (map (fn [[s n]] [(vs.meter.schedule/op-key 0xfe s) n]) prefix-fe-plain)
+               (map (fn [[s n]] [(vs.meter.schedule/op-key 0xfe s) n]) prefix-fe-rmw))))
 
 (def mnemonics "op-key -> mnemonic" (into {} instructions))
 
@@ -150,14 +153,14 @@
 ;; every one of these); :unit what one count is; :per-unit the rate (v1: 0, wasmtime 45's flat charge — above)
 (def s1-v1
   "S1 v1: op-key -> {:unit :operand :per-unit}, the variable operators"
-  {(op-key 0x40)      {:unit :page :operand 0 :per-unit 0}          ;; memory.grow   [delta] -> old size
-   (op-key 0xfc 8)    {:unit :byte :operand 0 :per-unit 0}          ;; memory.init   [d s n]
-   (op-key 0xfc 10)   {:unit :byte :operand 0 :per-unit 0}          ;; memory.copy   [d s n]
-   (op-key 0xfc 11)   {:unit :byte :operand 0 :per-unit 0}          ;; memory.fill   [d v n]
-   (op-key 0xfc 12)   {:unit :element :operand 0 :per-unit 0}       ;; table.init    [d s n]
-   (op-key 0xfc 14)   {:unit :element :operand 0 :per-unit 0}       ;; table.copy    [d s n]
-   (op-key 0xfc 15)   {:unit :element :operand 0 :per-unit 0}       ;; table.grow    [v n] -> old size
-   (op-key 0xfc 17)   {:unit :element :operand 0 :per-unit 0}})     ;; table.fill    [i v n]
+  {(vs.meter.schedule/op-key 0x40)      {:unit :page :operand 0 :per-unit 0}          ;; memory.grow   [delta] -> old size
+   (vs.meter.schedule/op-key 0xfc 8)    {:unit :byte :operand 0 :per-unit 0}          ;; memory.init   [d s n]
+   (vs.meter.schedule/op-key 0xfc 10)   {:unit :byte :operand 0 :per-unit 0}          ;; memory.copy   [d s n]
+   (vs.meter.schedule/op-key 0xfc 11)   {:unit :byte :operand 0 :per-unit 0}          ;; memory.fill   [d v n]
+   (vs.meter.schedule/op-key 0xfc 12)   {:unit :element :operand 0 :per-unit 0}       ;; table.init    [d s n]
+   (vs.meter.schedule/op-key 0xfc 14)   {:unit :element :operand 0 :per-unit 0}       ;; table.copy    [d s n]
+   (vs.meter.schedule/op-key 0xfc 15)   {:unit :element :operand 0 :per-unit 0}       ;; table.grow    [v n] -> old size
+   (vs.meter.schedule/op-key 0xfc 17)   {:unit :element :operand 0 :per-unit 0}})     ;; table.fill    [i v n]
 
 ;; ── S2 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -172,54 +175,54 @@
 ;; a WASI row: :sig the import's type as the shipped artifacts declare it ([params] [results]); :unit what a call is
 ;; measured in beyond the call itself (nil: the call only); :measure where the count comes from — [:param i] the
 ;; i-th operand's value, [:u32-at i] the u32 the host wrote at the address in operand i, read when the call returns
-(defn- wasi [params results unit measure]
+(defn wasi [params results unit measure]
   {:sig [params results] :unit unit :measure measure :charge nil :status :uncalibrated})
 
 (def ^:private wasi-v1
-  {"args_sizes_get"        (wasi [:i32 :i32] [:i32] nil [])
-   "args_get"              (wasi [:i32 :i32] [:i32] nil [])          ;; argv is the workload's, recorded in it
-   "environ_sizes_get"     (wasi [:i32 :i32] [:i32] nil [])
-   "environ_get"           (wasi [:i32 :i32] [:i32] nil [])          ;; the environment likewise
-   "fd_prestat_get"        (wasi [:i32 :i32] [:i32] nil [])
-   "path_open"             (wasi [:i32 :i32 :i32 :i32 :i32 :i64 :i64 :i32 :i32] [:i32] :byte [[:param 3]])
-   "fd_read"               (wasi [:i32 :i32 :i32 :i32] [:i32] :byte [[:u32-at 3]])
-   "fd_write"              (wasi [:i32 :i32 :i32 :i32] [:i32] :byte [[:u32-at 3]])
-   "fd_close"              (wasi [:i32] [:i32] nil [])
-   "fd_filestat_get"       (wasi [:i32 :i32] [:i32] nil [])
-   "fd_readdir"            (wasi [:i32 :i32 :i32 :i64 :i32] [:i32] :byte [[:u32-at 4]])
-   "clock_time_get"        (wasi [:i32 :i64 :i32] [:i32] nil [])
-   "poll_oneoff"           (wasi [:i32 :i32 :i32 :i32] [:i32] :subscription [[:param 2]])
-   "proc_exit"             (wasi [:i32] [] nil [])
-   "random_get"            (wasi [:i32 :i32] [:i32] :byte [[:param 1]])
-   "path_filestat_get"     (wasi [:i32 :i32 :i32 :i32 :i32] [:i32] :byte [[:param 3]])
-   "path_create_directory" (wasi [:i32 :i32 :i32] [:i32] :byte [[:param 2]])
-   "path_unlink_file"      (wasi [:i32 :i32 :i32] [:i32] :byte [[:param 2]])
-   "path_remove_directory" (wasi [:i32 :i32 :i32] [:i32] :byte [[:param 2]])
-   "path_rename"           (wasi [:i32 :i32 :i32 :i32 :i32 :i32] [:i32] :byte [[:param 2] [:param 5]])})
+  {"args_sizes_get"        (vs.meter.schedule/wasi [:i32 :i32] [:i32] nil [])
+   "args_get"              (vs.meter.schedule/wasi [:i32 :i32] [:i32] nil [])          ;; argv is the workload's, recorded in it
+   "environ_sizes_get"     (vs.meter.schedule/wasi [:i32 :i32] [:i32] nil [])
+   "environ_get"           (vs.meter.schedule/wasi [:i32 :i32] [:i32] nil [])          ;; the environment likewise
+   "fd_prestat_get"        (vs.meter.schedule/wasi [:i32 :i32] [:i32] nil [])
+   "path_open"             (vs.meter.schedule/wasi [:i32 :i32 :i32 :i32 :i32 :i64 :i64 :i32 :i32] [:i32] :byte [[:param 3]])
+   "fd_read"               (vs.meter.schedule/wasi [:i32 :i32 :i32 :i32] [:i32] :byte [[:u32-at 3]])
+   "fd_write"              (vs.meter.schedule/wasi [:i32 :i32 :i32 :i32] [:i32] :byte [[:u32-at 3]])
+   "fd_close"              (vs.meter.schedule/wasi [:i32] [:i32] nil [])
+   "fd_filestat_get"       (vs.meter.schedule/wasi [:i32 :i32] [:i32] nil [])
+   "fd_readdir"            (vs.meter.schedule/wasi [:i32 :i32 :i32 :i64 :i32] [:i32] :byte [[:u32-at 4]])
+   "clock_time_get"        (vs.meter.schedule/wasi [:i32 :i64 :i32] [:i32] nil [])
+   "poll_oneoff"           (vs.meter.schedule/wasi [:i32 :i32 :i32 :i32] [:i32] :subscription [[:param 2]])
+   "proc_exit"             (vs.meter.schedule/wasi [:i32] [] nil [])
+   "random_get"            (vs.meter.schedule/wasi [:i32 :i32] [:i32] :byte [[:param 1]])
+   "path_filestat_get"     (vs.meter.schedule/wasi [:i32 :i32 :i32 :i32 :i32] [:i32] :byte [[:param 3]])
+   "path_create_directory" (vs.meter.schedule/wasi [:i32 :i32 :i32] [:i32] :byte [[:param 2]])
+   "path_unlink_file"      (vs.meter.schedule/wasi [:i32 :i32 :i32] [:i32] :byte [[:param 2]])
+   "path_remove_directory" (vs.meter.schedule/wasi [:i32 :i32 :i32] [:i32] :byte [[:param 2]])
+   "path_rename"           (vs.meter.schedule/wasi [:i32 :i32 :i32 :i32 :i32 :i32] [:i32] :byte [[:param 2] [:param 5]])})
 
 ;; a vs.host row: the verbs the guest writes (src/vs/host.vs), measured in bytes — the frame on fd 1 and its answer
 ;; line on fd 0, and for the two families a host also pushes to (http's requests, worker's messages) each event line.
 ;; Those bytes cross WASI fd_write / fd_read too: a family row attributes them, it does not add to them (MW-7 prices
 ;; the one or the other, never both)
-(defn- host [verbs events?]
+(defn host [verbs events?]
   {:verbs verbs :unit :byte
    :measure (if events? [:frame :answer :event] [:frame :answer])
    :charge nil :status :uncalibrated})
 
 (def ^:private host-v1
-  {"analytics" (host [:write] false)
-   "binding"   (host [:fetch] false)
-   "do"        (host [:fetch] false)
-   "fetch"     (host [:get] false)
-   "http"      (host [:respond] true)
-   "idb"       (host [:delete :get :keys :put] false)
-   "kv"        (host [:delete :get :list :listx :put] false)
-   "net"       (host [:accept :close :connect :listen :read :write] false)
-   "opfs"      (host [:delete :list :read :write] false)
-   "prove"     (host [:chonk :compile-noir :execute :prove :verify :vk] false)
-   "sql"       (host [:exec] false)
-   "timer"     (host [:count :wait] false)
-   "worker"    (host [:post] true)})
+  {"analytics" (vs.meter.schedule/host [:write] false)
+   "binding"   (vs.meter.schedule/host [:fetch] false)
+   "do"        (vs.meter.schedule/host [:fetch] false)
+   "fetch"     (vs.meter.schedule/host [:get] false)
+   "http"      (vs.meter.schedule/host [:respond] true)
+   "idb"       (vs.meter.schedule/host [:delete :get :keys :put] false)
+   "kv"        (vs.meter.schedule/host [:delete :get :list :listx :put] false)
+   "net"       (vs.meter.schedule/host [:accept :close :connect :listen :read :write] false)
+   "opfs"      (vs.meter.schedule/host [:delete :list :read :write] false)
+   "prove"     (vs.meter.schedule/host [:chonk :compile-noir :execute :prove :verify :vk] false)
+   "sql"       (vs.meter.schedule/host [:exec] false)
+   "timer"     (vs.meter.schedule/host [:count :wait] false)
+   "worker"    (vs.meter.schedule/host [:post] true)})
 
 (def s3-v1
   "S3 v1: the host imports, every row :uncalibrated"
