@@ -1587,3 +1587,51 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   corpus 13 / 2,042 and three `ns_marker_*` tests retired (32). N.4 and N.5 start once L1's pair stands: their
   rewrites are checked under L1's table and spelled with N.1's byte functions, which reach a program only through that
   pair, and a source edit committed now would ride into the pair's frozen change list.
+
+### L1 on the one base, 2026-12-14 (11:03 AM – 11:40 AM ET): the merge, the blocker re-derived, the change list frozen again
+
+- **The order.** C, 10:57 AM ET (out/all.md, and in a message to this session). out/un.md 11:01 AM ET: unit N is this
+  session's. The order: merge `claude/brave-babbage-fnyrq0` `9fdefce30cc` into L1, build L1's pair on this box, run
+  this entry's tests, post ready. The base is main `0f57675ede0` + ts/unit-1 `30486e37919` (units 1, 2, 7) + the
+  accconj fix: eleven commits over main, none yet built on a pair.
+- **The merge, `30aef635f`** (ts/unit-n `b9472235d` + the base), pushed. Three files conflicted, the three C named:
+  - `jit_wasm.vs`: unit 2's T1 door (THE K-CARRY's `w5-t1-door-j`, a Long or a Double carry) replaces L1's
+    `w5-t1-door?`, which admitted a Long carry only. L1's THE DOUBLE DOOR typing answers where no T1 door does
+    (`w5-rung-fold-mt`).
+    - The op 32 cast keeps unit 2's static mark (`w5-static?`, which retired `w5-rung-mt-static`) and adds L1's
+      truncation of a rung Double.
+    - The door is unit 2's pair, `-d` and `-l`. The last op of `-l` is L1's: it wraps (i64.add / i64.sub) under
+      `w5-range-safe-env?` and is `w5-emit-long-checked` otherwise.
+    - Unit 2's long test (`w5-emit-long-test`, a Long in any representation) subsumes L1's pair 2 read of a Long
+      past i32 in the door.
+  - `wasm/backend.vs`: the DSL twins, resolved the same way.
+  - `toolchain/records.vs`: `record-text` takes unit 2's `type` and L1's `overflow`; its one caller passes both.
+  - No name is left dangling and no definition is doubled. L1's own sources are still the frozen list's fourteen
+    (`git diff --name-only` of the merge base against `b9472235d`).
+- **Tier 1 GREEN on the merge: 22/22, 11:24:53 – 11:25:35 AM ET.**
+  - Its `release-check-caps` was the one slow check, run first on its own at 11:19:44 – 11:24:48 AM ET:
+    `RELEASE-CHECK-CAPS: OK 22436 records within their libraries' caps (63 libraries) · proven · 302253 ms`.
+  - The first commit attempt was stopped at 11:19 AM ET by this session's 15-minute limit on a background command,
+    which I set. It stopped inside that check, while the merged front sources rebuilt the front. That is a miss,
+    charged here; it lost nothing (the merge stayed staged, the front was cached).
+- **The 11:21 PM (12-12) blocker, re-derived at this pin: GONE.**
+  - The blocker: 212 records stale for their minter alone, minted by `3d8cfced…`, which diverged from the tree's
+    builder of record `fcd4192b…`.
+  - The run: `bin/vs build --plan` on `30aef635f`, 11:25:47 – 11:34:54 AM ET, rc 0.
+  - Its re-stamp set (`.work/vs-build/restamp`, the names the check faults for their minter alone) is empty, 0
+    bytes. The discriminator is main `479f946a426`'s re-mint.
+  - The stale set is the sources' own: **658 records in 14 files**.
+    - corpus `analyzer.vs` 236, `core.vs` 26, `cost/axioms.vs` 19, `cost/infer.vs` 68, `jit/runtime_abi.vs` 28,
+      `jit/wasm_builder.vs` 1, `jit_wasm.vs` 164, `macros.vs` 3, `meter/schedule.vs` 33, `toolchain/sha256.vs` 3,
+      `wasm/backend.vs` 38, `wasm/encode.vs` 6;
+    - kernel `boot.vs` 12, `program_runtime.vs` 21.
+  - L1's seven files are among them. The other seven are the base's units, which the pair builds too.
+- **THE ONE PROBE PAIR (rule 22), its change list frozen again.** It carries:
+  - "THE ONE PROBE PAIR" above (pair 1, item 4, items 5–6, pair 2, the correction), unchanged;
+  - the base's eleven commits `0f57675ede0..9fdefce30cc`;
+  - the merge's resolution above.
+  - Nothing else. Kernel ports: `boot.vs`, `program_runtime.vs`.
+  - The command: `bin/vs build --jobs 4 --link /home/user/un-work/l1` on `30aef635f` (or this entry's commit, which
+    changes only this file). It runs alone, in the background, with a 2-hour limit and a log, and is judged by its own
+    lines (the harvest's rc, the check's `stale 0 · doubled 0`). "What the pair must show" is the list above,
+    unchanged, item 3 as corrected.
