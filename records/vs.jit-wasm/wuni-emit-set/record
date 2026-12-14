@@ -2,15 +2,17 @@ vs-record 1
 name vs.jit-wasm/wuni-emit-set
 source src/vs/jit_wasm.vs
 span sha256:d1ed4211632c9fc24e61fa7b7135ca114dd13ac80aee135e65da7927d66a182d 526
-module fn fn.wasm sha256:5aa60cab447144e6dc609b96ea2dd6fc96c74dc9cb6d715e1daf4d820d77617b 774 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 1 "items"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 5 "set"
-leaf fn 6 "vs.jit-wasm/wasm-intern-str"
-leaf fn 7 "vs.jit.wasm-builder/i32-const"
+module fn fn.wasm sha256:82d6d7cc5f438af4dd2787219700a4f1a88055d3baf608ef9f8b210956319894 1363 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "items"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 7 "set"
+leaf fn 8 "vs.jit-wasm/wasm-intern-str"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-sleb"
 inline vs.jit-wasm/ir-set-count
 inline vs.jit-wasm/set-item
 inline vs.jit-wasm/uni-set-off
@@ -20,5 +22,6 @@ inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wu-fi-d1
 inline vs.jit-wasm/wu-fi-vc
 inline vs.jit-wasm/wu-fi-vj
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/ty-minus-nil
+source src/vs/analyzer.vs
+span sha256:e773fb21f2f0383ebfb320b9fc1279259e5240c6551676d86442e7503433b6de 240
+module fn fn.wasm sha256:24073925c282cbe211f486b1833025bae520a2d07a4a3de1f4cfb2eaf914894e 1100 kind=1
+module clo-26175adfbb3bd968 clo-26175adfbb3bd968.wasm sha256:895a87a7e2fbc53b8d0bb82fbaea156e1c28d8fca9b77de08d6c0f0c34969865 459 kind=1 cid=clo-26175adfbb3bd968 capc=0 argc=2
+leaf fn 0 "vs.analyzer/ty-split-nil"
+leaf fn 1 ":nil"
+leaf fn 2 "values-equal"
+leaf fn 3 ":none"
+leaf fn 4 "vector?"
+leaf fn 5 "nth"
+leaf fn 6 ":or"
+leaf fn 7 "clo-26175adfbb3bd968"
+leaf fn 8 "count"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "reduce"
+leaf fn 12 "vs.analyzer/ty-mk-or"
+leaf clo-26175adfbb3bd968 0 ":nil"
+leaf clo-26175adfbb3bd968 1 "values-equal"
+leaf clo-26175adfbb3bd968 2 "conj"
+inline vs.analyzer/ty-drop
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

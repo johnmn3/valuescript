@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.Murmur3/__form3
+source src/clojure/lang/Murmur3.vs
+span sha256:f9b6b9d023bfb1b2ead7b85a2fe85c60ceffe8ce10a411a57e53540e3424739f 29
+module meta meta.wasm sha256:2ef3de5cef0579f9bb020e85ed8849e537bdeb21077a3490b10933457c3eb6fc 485 kind=0
+leaf meta 0 "clojure.lang.Murmur3/int32"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

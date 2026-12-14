@@ -1,0 +1,4 @@
+java.lang.Integer/neg-lo
+java.lang.Integer/pos-lo
+java.lang.Number/decode-integral!
+vs.macros/defn-core

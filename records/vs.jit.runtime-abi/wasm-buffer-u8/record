@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit.runtime-abi/wasm-buffer-u8
 source src/vs/jit/runtime_abi.vs
 span sha256:e1dd771f25ff963bef5c91d261017595667103386a26afa70527410e35315fbc 73
-module fn fn.wasm sha256:6500d8d5504481fd19c2bd7bb7cc6f9c5c75b7bf80cca965d31f568c4fb6db53 365 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-u8"
+module fn fn.wasm sha256:0e25b4d7ae0ca721e959f149e233b201d0995d3ce96eb0f02c95d9112e185f65 371 kind=1
+leaf fn 0 "vs.jit.wasm-builder/-wasm-buffer-slab-u8"
+inline vs.jit.wasm-builder/wasm-buffer-u8
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

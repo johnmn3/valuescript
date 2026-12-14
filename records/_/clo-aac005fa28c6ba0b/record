@@ -1,0 +1,19 @@
+vs-record 1
+name clo-aac005fa28c6ba0b
+source vendor/eve/src/eve/atom.cljc
+span sha256:617866177770f5a087cf58a1d07e2871b2b4734c708d7dd69327c4db312200a3 293
+module clo-aac005fa28c6ba0b clo-aac005fa28c6ba0b.wasm sha256:810573c4e06a9d1a6b763fd350009a48942336c3b17829b92a384e05ac36a633 862 kind=1 cid=clo-aac005fa28c6ba0b capc=2 argc=2 arity=68
+leaf clo-aac005fa28c6ba0b 0 "conj"
+leaf clo-aac005fa28c6ba0b 1 "lookup-value"
+leaf clo-aac005fa28c6ba0b 2 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf clo-aac005fa28c6ba0b 3 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-aac005fa28c6ba0b 4 "vs.core/rt-ptc-call2"
+leaf clo-aac005fa28c6ba0b 5 "identity"
+leaf clo-aac005fa28c6ba0b 6 "\x02:off"
+leaf clo-aac005fa28c6ba0b 7 "\x02:kind"
+leaf clo-aac005fa28c6ba0b 8 "\x02:epoch"
+leaf clo-aac005fa28c6ba0b 9 "vs.core/rt-vec-lit"
+leaf clo-aac005fa28c6ba0b 10 "vs.core/rt-kvmap-own"
+leaf clo-aac005fa28c6ba0b 11 "swap!"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

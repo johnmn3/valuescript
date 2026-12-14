@@ -1,0 +1,17 @@
+vs-record 1
+name clo-7c92f45bacb8e710
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:50008a95430c32aa195746fe7898352d0823b1ce1b79edbcacafa982c82e9e17 1123
+module clo-7c92f45bacb8e710 clo-7c92f45bacb8e710.wasm sha256:1a5251e6512239659fde98ee200bf5fe83e2a05133ceb10e6c7dd75911f7f9cb 925 kind=1 cid=clo-7c92f45bacb8e710 capc=1 argc=3 arity=68
+leaf clo-7c92f45bacb8e710 0 "\x02:tag"
+leaf clo-7c92f45bacb8e710 1 "vs.core/rt-get-door"
+leaf clo-7c92f45bacb8e710 2 "vs.core/prog--get--2"
+leaf clo-7c92f45bacb8e710 3 "\x02:type-io"
+leaf clo-7c92f45bacb8e710 4 "vs.core/rt-vec-lit"
+leaf clo-7c92f45bacb8e710 5 "get-in"
+leaf clo-7c92f45bacb8e710 6 "vs.core/num-equals"
+leaf clo-7c92f45bacb8e710 7 "\x02:reader-active?"
+leaf clo-7c92f45bacb8e710 8 "assoc-in"
+leaf clo-7c92f45bacb8e710 9 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

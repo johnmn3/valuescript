@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/leg_W1
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9c9d4bf2a70af9e0ffab9959e03d5f716a6c49e2f156424fc35bb0842a546446 934
-module kbody k1.body sha256:34345f65a220d65fa929eee81005655c279a2c1b8bb23a3dc1a0475f015d91d7 103 mode=k1
+module kbody k1.body sha256:c788e445cbb1601025634bb535e1c1464be98cb440445e85469f480a02004952 103 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:utility.apply-value-1"
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

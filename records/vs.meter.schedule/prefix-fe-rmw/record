@@ -1,0 +1,50 @@
+vs-record 1
+name vs.meter.schedule/prefix-fe-rmw
+source src/vs/meter/schedule.vs
+span sha256:3c20f89b917c29c985dde5b91e82d03747213e977385d10477189d8fdcdfafc7 208
+module value value.wasm sha256:c3bac1a042ae18e624f00bed89123b7108ea35f4ce904d3f125ad04334f88917 526 kind=2
+module clo-5720762761a6f95c clo-5720762761a6f95c.wasm sha256:f4807c3bc5823d5a15287712610675aac543273901da25691920a52b7d67a819 447 kind=1 cid=clo-5720762761a6f95c capc=0 argc=1
+module clo-a6f7345d8c9221e2 clo-a6f7345d8c9221e2.wasm sha256:2f19fc49097a6740b223c2a98b44d1aee5f277b7b1e8442c58a92eecfed37d94 928 kind=1 cid=clo-a6f7345d8c9221e2 capc=1 argc=0
+module clo-86f743e9cb643fc3 clo-86f743e9cb643fc3.wasm sha256:d2b2e4d7a3845faa9f09e1050865ce8fac14278c0770e92594b26fd0a4e4fd84 421 kind=1 cid=clo-86f743e9cb643fc3 capc=1 argc=1
+module clo-938c4af7c594f331 clo-938c4af7c594f331.wasm sha256:50da84199d9f61d26c19b9f2e542d03ab7ebcf2b1ab29c7df1fd9362601df3ec 1583 kind=1 cid=clo-938c4af7c594f331 capc=2 argc=0
+leaf value 0 "clo-5720762761a6f95c"
+leaf value 1 "vs.meter.schedule/rmw-ops"
+leaf value 2 "lookup-value"
+leaf value 3 "count"
+leaf value 4 "range"
+leaf value 5 "vec"
+leaf clo-5720762761a6f95c 0 "clo-a6f7345d8c9221e2"
+leaf clo-5720762761a6f95c 1 "lazy-seq*"
+leaf clo-a6f7345d8c9221e2 0 "seq"
+leaf clo-a6f7345d8c9221e2 1 "first"
+leaf clo-a6f7345d8c9221e2 2 "identity"
+leaf clo-a6f7345d8c9221e2 3 "clo-86f743e9cb643fc3"
+leaf clo-a6f7345d8c9221e2 4 "vs.meter.schedule/rmw-shapes"
+leaf clo-a6f7345d8c9221e2 5 "lookup-value"
+leaf clo-a6f7345d8c9221e2 6 "count"
+leaf clo-a6f7345d8c9221e2 7 "range"
+leaf clo-a6f7345d8c9221e2 8 "rest"
+leaf clo-a6f7345d8c9221e2 9 "clo-5720762761a6f95c"
+leaf clo-a6f7345d8c9221e2 10 "concat"
+leaf clo-86f743e9cb643fc3 0 "clo-938c4af7c594f331"
+leaf clo-86f743e9cb643fc3 1 "lazy-seq*"
+leaf clo-938c4af7c594f331 0 "seq"
+leaf clo-938c4af7c594f331 1 "chunked-seq?"
+leaf clo-938c4af7c594f331 2 "chunk-first"
+leaf clo-938c4af7c594f331 3 "count"
+leaf clo-938c4af7c594f331 4 "chunk-buffer"
+leaf clo-938c4af7c594f331 5 "nth"
+leaf clo-938c4af7c594f331 6 "vs.meter.schedule/rmw-shapes"
+leaf clo-938c4af7c594f331 7 "lookup-value"
+leaf clo-938c4af7c594f331 8 "vs.meter.schedule/rmw-ops"
+leaf clo-938c4af7c594f331 9 "str"
+leaf clo-938c4af7c594f331 10 "chunk-append"
+leaf clo-938c4af7c594f331 11 "chunk"
+leaf clo-938c4af7c594f331 12 "chunk-rest"
+leaf clo-938c4af7c594f331 13 "clo-86f743e9cb643fc3"
+leaf clo-938c4af7c594f331 14 "chunk-cons"
+leaf clo-938c4af7c594f331 15 "first"
+leaf clo-938c4af7c594f331 16 "rest"
+leaf clo-938c4af7c594f331 17 "cons"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

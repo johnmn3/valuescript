@@ -2,8 +2,7 @@ vs-record 1
 name java.util.TimeZone/-utc-of-local
 source src/java/util/TimeZone.vs
 span sha256:1a25f0154a958d3ab656648d95cdb0a75a0514d5c259206f5a5efab75335b7aa 462
-order 1000000
-module fn fn.wasm sha256:ef734f577185dc45cce50453f4c17df86d1018960ba78358f419a639ccc8f2a9 1687 kind=1 arity=66
+module fn fn.wasm sha256:ea2108c534623caa1a6bfff14b07b7c1fdfd1c3382a31a2873af7a9d5c44c32b 1705 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:id"
 leaf fn 2 "get"
@@ -16,8 +15,9 @@ leaf fn 8 "\x02:raw"
 leaf fn 9 "\x02:dst"
 leaf fn 10 "\x02:rule"
 leaf fn 11 "\x02:names"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "greater-than"
-leaf fn 14 "java.util.TimeZone/-in-dst?"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "greater-than"
+leaf fn 15 "java.util.TimeZone/-in-dst?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

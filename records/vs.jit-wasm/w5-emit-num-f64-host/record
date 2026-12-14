@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-num-f64-host
 source src/vs/jit_wasm.vs
 span sha256:45cd7bf8077c44568689ff37dca7625b612b198ab00267e50f5d9b2fee08c0f9 1786
-module fn fn.wasm sha256:26940b64383fc75c28676da9d721dd049d1c3e0622039388d7e160da94dc6171 2182 kind=1
+module fn fn.wasm sha256:ce1e20f25a5b57d01894f0cc1801e5a19f35ff87c2e3c01a92ba24f4918237d7 2573 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "vs.jit-wasm/w6-mt-host"
 leaf fn 2 "values-equal"
@@ -10,20 +10,22 @@ leaf fn 3 "vs.jit-wasm/numbox-scratch"
 leaf fn 4 "greater-or-equal"
 leaf fn 5 "vs.jit-wasm/str-idem-arg?"
 leaf fn 6 "vs.jit-wasm/w6-emit-host-operand"
-leaf fn 7 "vs.jit.wasm-builder/local-tee"
-leaf fn 8 "vs.jit.wasm-builder/i32-load"
-leaf fn 9 "vs.jit.wasm-builder/i32-const"
-leaf fn 10 "vs.jit.wasm-builder/i32-eq"
-leaf fn 11 "vs.jit.wasm-builder/if-result-f64"
-leaf fn 12 "vs.jit.wasm-builder/local-get"
-leaf fn 13 "vs.jit.wasm-builder/i32-add"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 16 "vs.jit.wasm-builder/f64-convert-i32-s"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 18 "vs.jit-wasm/w5-emit-rung"
-leaf fn 19 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "vs.jit.wasm-builder/i32-load"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 11 "\x02:ok"
+leaf fn 12 "vs.jit-wasm/w5-emit-rung"
+leaf fn 13 "vs.jit-wasm/w5-emit-as-boxed"
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-unbox-f64-inline
+inline vs.jit.wasm-builder/f64-convert-i32-s
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-eq
+inline vs.jit.wasm-builder/if-result-f64
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-tee
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

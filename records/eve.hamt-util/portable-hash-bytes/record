@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/portable-hash-bytes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:93a1ff485ae4e807fa27e65eee1c8aa58f370a0230a30464b4e3c3c3a3c410c9 2938
-module meta meta.wasm sha256:3387b0eb351746975b92990ac95dbfc26d0daaacff99770840711d9f80dea802 1156 kind=0
+module meta meta.wasm sha256:8584552526925a145d55709a3bf49016e40efee05d3241b434f28d24ca76949f 1170 kind=0
 module fn fn.wasm sha256:0615bf1af20de5de30b6cbbda756181b54ee2cc13f7eb008c0bfb3d55599ef78 18800 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/portable-hash-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,9 +20,10 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01bytes"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -44,4 +45,4 @@ inline eve.int32/imul
 inline eve.int32/rotl
 inline eve.int32/ushr
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

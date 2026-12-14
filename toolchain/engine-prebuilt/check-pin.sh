@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # check-pin.sh [<rev>]       every host pinned in <rev>'s pin.h has a pack of <rev>'s sources (default HEAD)
 # check-pin.sh --key [<rev>]  print <rev>'s source key and exit
+# check-pin.sh --engine-key [<rev> [work]]  print <rev>'s engine key (below), or the working tree's with 'work', and exit
 # check-pin.sh --install-hook write this clone's pre-push hook: a push to main runs the pushed commit's own check-pin.sh
 #                             on the pushed commit, and goes only when it passes (a commit from before the check has
 #                             none and is not checked). Once per clone; the hook lives in the repository's hooks
@@ -39,6 +40,15 @@
 # test/ AND scripts/ ARE OUT OF THE KEY (John 2026-12-09: "The whole point of this was to stop these 'whole repack's."):
 # no packed artifact is built from them — build-and-pack.sh and pack.sh read neither, and the packed programs name them
 # only as paths they run at runtime (vs test, the gate) — so a test or a script edit needs no pack.
+# THE ENGINE KEY of a commit (release G9 follow-up, 2026-12-13): the source key above leaves src/engine/ out, so a pin could
+# name a pack built from other engine sources than the tree's and pass; vs.c then found the engine stale on every launch
+# (engine_stale) and bin/vs, after fetching the whole pack, stopped with exit 69. The engine key is the engine's own: the
+# sha256 and name of each file of ENGINE_SOURCES (src/engine/aot/engine-sources.h, the list vs.c and aot/build.c check the
+# engine against; the Windows-only names after its #ifdef _WIN32 are not in a Unix pack's manifest), in that list's order,
+# hashed (16 hex): the first and last columns of <out>/engine.sources, so a pack's key is read from the pack too.
+# pin.h carries it per host as ENGINE_PREBUILT_ENGINE_KEY; build-and-pack.sh writes it into PIN-<host>.txt (--engine-key
+# HEAD); fetch.sh compares it to the working tree's before it downloads a pack; a pinned host whose key differs from
+# <rev>'s, or that names none, is refused below.
 set -euo pipefail
 sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
 src_key() {
@@ -48,6 +58,24 @@ src_key() {
   rm -f "${TMPDIR:-/tmp}/check-pin-src.$$"
 }
 
+engine_names() { # the non-Windows names of ENGINE_SOURCES, from engine-sources.h on stdin, in list order
+  awk '/ENGINE_SOURCES\[\] *= *\{/ {on=1; next} on && (/^#ifdef _WIN32/ || /^ *0\}/) {exit} on {while (match($0, /"[^"]+"/)) {print substr($0, RSTART+1, RLENGTH-2); $0=substr($0, RSTART+RLENGTH)}}'
+}
+sha256_of() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -d' ' -f1; }
+engine_key() { # engine_key <rev> [work]: <rev>'s engine key, or the working tree's with 'work'
+  local rev=$1 mode=${2:-} n names
+  if [ "$mode" = work ]; then names=$(engine_names < src/engine/aot/engine-sources.h)
+  else names=$(git show "$rev:src/engine/aot/engine-sources.h" | engine_names); fi
+  for n in $names; do
+    if [ "$mode" = work ]; then echo "$(sha256_of < "src/engine/aot/$n") $n"
+    else echo "$(git show "$rev:src/engine/aot/$n" | sha256_of) $n"; fi
+  done | sha16
+}
+
+if [ "${1:-}" = --engine-key ]; then
+  engine_key "${2:-HEAD}" "${3:-}"
+  exit 0
+fi
 if [ "${1:-}" = --key ]; then
   src_key "${2:-HEAD}"
   exit 0
@@ -84,8 +112,9 @@ pin=toolchain/engine-prebuilt/pin.h
 # git ls-tree -r and git show take paths from the repository's top level; vs/ is that top level.
 pinh=$(git show "$rev:$pin" 2>/dev/null) || { echo "check-pin: $rev has no $pin; nothing pinned"; exit 0; }
 key=$(src_key "$rev")
+ekey=$(engine_key "$rev")
 
-bad=0 n=0 host="" commit="" skey=""
+bad=0 n=0 host="" commit="" skey="" ekey_pin=""
 end_block() {
   if [ -n "$commit" ]; then
     n=$((n + 1))
@@ -93,8 +122,12 @@ end_block() {
       echo "check-pin: ${host:-?} is pinned to a pack of other sources (pack ${skey:-names none}, $rev ${key}): build and publish its pack of $rev, then pin it" >&2
       bad=1
     fi
+    if [ "$ekey_pin" != "$ekey" ]; then
+      echo "check-pin: ${host:-?} is pinned to a pack of other ENGINE sources (pack ${ekey_pin:-names none}, $rev $ekey): the engine sources of $rev (src/engine/aot, the list in engine-sources.h) are not the ones its pack was built from, so bin/vs would fetch the pack and find the engine stale. Cut a new pack: toolchain/engine-prebuilt/build-and-pack.sh (PIN.md), then pin it with its ENGINE_KEY" >&2
+      bad=1
+    fi
   fi
-  host="" commit="" skey=""
+  host="" commit="" skey="" ekey_pin=""
 }
 while read -r x y z _; do
   case "$x" in
@@ -105,6 +138,7 @@ while read -r x y z _; do
         ENGINE_PREBUILT_HOST) host=$z ;;
         ENGINE_PREBUILT_PIN_COMMIT) commit=$z ;;
         ENGINE_PREBUILT_SOURCE_KEY) skey=$z ;;
+        ENGINE_PREBUILT_ENGINE_KEY) ekey_pin=$z ;;
       esac ;;
   esac
 done <<< "$pinh"
@@ -119,5 +153,5 @@ while read -r h p; do
   g=$(git show "$rev:$p" 2>/dev/null | if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -d' ' -f1)
   [ "$g" = "$h" ] || { echo "check-pin: the front seed is stale for $rev: $p changed since it was minted (every user would rebuild the front): re-mint it, then build the packs" >&2; bad=1; }
 done <<< "$fs"
-if [ "$bad" = 0 ]; then echo "check-pin: $n pinned hosts, every pack of $rev's sources ($key), front seed current -> OK"; fi
+if [ "$bad" = 0 ]; then echo "check-pin: $n pinned hosts, every pack of $rev's sources ($key) and engine sources ($ekey), front seed current -> OK"; fi
 exit "$bad"

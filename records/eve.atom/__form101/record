@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form101
+source vendor/eve/src/eve/atom.cljc
+span sha256:182e05e01f469b945c2eb50d4c283616fa58c8ad473a122eb15c7eee9d403500 902
+module meta meta.wasm sha256:4d94d6102f4c5f61c878215ff24671ecb2dbd103ab67245b27e20c646f1f2525 481 kind=0
+leaf meta 0 "eve.atom/deref-deliver"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

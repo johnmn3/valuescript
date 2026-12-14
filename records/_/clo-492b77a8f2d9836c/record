@@ -1,0 +1,16 @@
+vs-record 1
+name clo-492b77a8f2d9836c
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:7aa0630a95fd136c462b46f029e4ba4d8cbbc417b4f89450bfa0c4235153568f 1831
+module clo-492b77a8f2d9836c clo-492b77a8f2d9836c.wasm sha256:b1da7a40538c8999c0ea1966c9141db975df0baa37658f5e62a779734c39668b 684 kind=1 cid=clo-492b77a8f2d9836c capc=0 argc=1 arity=65
+leaf clo-492b77a8f2d9836c 0 "\x02:cljs-proto-override"
+leaf clo-492b77a8f2d9836c 1 "vs.core/rt-get-door"
+leaf clo-492b77a8f2d9836c 2 "vs.core/prog--get--2"
+leaf clo-492b77a8f2d9836c 3 "identity"
+leaf clo-492b77a8f2d9836c 4 "\x02:protocol"
+leaf clo-492b77a8f2d9836c 5 "\x02:methods"
+leaf clo-492b77a8f2d9836c 6 "dissoc"
+leaf clo-492b77a8f2d9836c 7 "vs.core/rt-vec-lit"
+leaf clo-492b77a8f2d9836c 8 "vs.core/rt-kvmap-own"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

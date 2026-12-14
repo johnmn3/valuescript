@@ -2,22 +2,21 @@ vs-record 1
 name vs.jit-wasm/w5-emit-idoor-test
 source src/vs/jit_wasm.vs
 span sha256:a1e12806489de183b7bb757d2629d9cae60784ee80ea1f0c9d81f14d17c17e18 562
-module fn fn.wasm sha256:1784bb86c4dbfcf96de326d521f2b967acf6fcaa3b2c168fa592e224ef76deff 1094 kind=1
+module fn fn.wasm sha256:70d8ef25901eaefd9864df661071c5c1e6c228b167816eef057fa08d5ccb8652 935 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/local-windex"
-leaf fn 3 "vs.jit-wasm/w5-emit-acc-test"
-leaf fn 4 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 5 "vs.jit.wasm-builder/local-get"
-leaf fn 6 "vs.jit.wasm-builder/i32-load"
-leaf fn 7 "vs.jit.wasm-builder/i32-const"
-leaf fn 8 "vs.jit.wasm-builder/i32-sub"
-leaf fn 9 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 12 "vs.jit-wasm/w5-emit-raw-ix-ok"
+leaf fn 3 "vs.jit-wasm/w5-emit-raw-test"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "vs.jit-wasm/w5-emit-raw-ix-ok"
+leaf fn 7 "vs.jit-wasm/w5-emit-raw-kind2"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 9 "\x02:ok"
 inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/w5-emit-raw-kind2
-inline vs.jit-wasm/w5-emit-raw-test
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

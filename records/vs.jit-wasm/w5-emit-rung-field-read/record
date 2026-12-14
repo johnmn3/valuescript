@@ -2,10 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-field-read
 source src/vs/jit_wasm.vs
 span sha256:48d2b676e2802358a97f9bb90810e636b4accdcfa754844afb3223325468df2f 154
-module fn fn.wasm sha256:a29fa067a61f4674afe19a85ceaf03b5e53258406c8a7b5568c29943ad17fb2d 534 kind=1
-leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "vs.jit.wasm-builder/i32-load"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
+module fn fn.wasm sha256:8f5a1c52cb62f67be5792486256732c447516e8dda8c247404ecd2167d567972 926 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit.wasm-builder/i32-load"
+leaf fn 4 "\x02:ok"
 inline vs.jit-wasm/w5-op
+inline vs.jit.wasm-builder/local-get
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

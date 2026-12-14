@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-str2-long
 source src/vs/wasm/backend.vs
 span sha256:6bff3be8107fe34931ed75c91fad1989daccf0fa3980b9cad98741b19782e3dc 1115
-module fn fn.wasm sha256:d1658b4af5716ec0af52f76a3ff3f751fc17a8ed14b96aa2fd28dcf5d5fc223a 1811 kind=1
+module fn fn.wasm sha256:eab7fc6903fb0533fceebb7e88c7ef5f1236d24162b822f3550367be7b17c9df 1805 kind=1
 leaf fn 0 "vs.core/rt-str2-door-l"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 leaf fn 2 "vs.wasm.backend/gap-mode"
@@ -44,4 +44,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/rung-s
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

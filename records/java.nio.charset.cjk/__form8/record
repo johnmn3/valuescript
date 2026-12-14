@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.charset.cjk/__form8
+source src/java/nio/charset/cjk.vs
+span sha256:302c3c485aad46f07b1124ae41688cb73bdd08839dcbd500719813ffb406696f 1030
+module meta meta.wasm sha256:8e57c6f40ab5e462126263312a6ab81eff60b773a817d90e87ae3bbbd76a798f 492 kind=0
+leaf meta 0 "java.nio.charset.cjk/eucjp-decode"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

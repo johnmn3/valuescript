@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wuni-emit-vector
 source src/vs/jit_wasm.vs
 span sha256:c38908c71a097aedfe5aed491a6b5d78ead1f011145e99fd11818f045c34673a 632
-module fn fn.wasm sha256:2de0044fd6ea1a1844d2487db5130b42d420ea827ed20722654404912a85a1eb 2129 kind=1
+module fn fn.wasm sha256:090a3331e9850a6a2f5a5ce714db76e66ee818a140a62568c01673273df4f0bc 2342 kind=1
 leaf fn 0 "items"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -12,12 +12,12 @@ leaf fn 5 "vs.jit-wasm/w5-ah-cand-kind?"
 leaf fn 6 "vs.core/rt-vec-lit"
 leaf fn 7 "vs.jit-wasm/wasm-intern-str"
 leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 10 "vs.jit.wasm-builder/i32-const"
-leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 9 "vs.jit-wasm/w5-emit-vlit"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 11 "vs.core/rt-drop-own"
+leaf fn 12 "vs.jit-wasm/w6-emit-host-operand-c"
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
-inline vs.jit-wasm/w5-emit-vlit
 inline vs.jit-wasm/w5-vlit-n
 inline vs.jit-wasm/w5-vlit-off
 inline vs.jit-wasm/w5-vlit-ufi
@@ -25,5 +25,6 @@ inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wu-fi-vc
 inline vs.jit-wasm/wu-fi-vj
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,3 +1,4 @@
-{"fixture/env" {:caps #{"wasi:cli/environment"} :dynamic false :library "fixture/env" :namespaces #{"fixture.env"}}
- "fixture/pure" {:caps #{} :dynamic false :library "fixture/pure" :namespaces #{"fixture.pure"}}
- "vs/core" {:caps #{} :dynamic false :library "vs/core" :namespaces #{"vs.core"}}}
+{"fixture/env" {:caps #{"wasi:cli/environment"} :dynamic false :library "fixture/env" :namespaces #{"fixture.env"}
+                :review {"wasi:cli/environment" "fixture.env/h names System/getenv"}}
+ "fixture/pure" {:caps #{} :dynamic false :library "fixture/pure" :namespaces #{"fixture.pure"} :review {}}
+ "vs/core" {:caps #{} :dynamic false :library "vs/core" :namespaces #{"vs.core"} :review {}}}

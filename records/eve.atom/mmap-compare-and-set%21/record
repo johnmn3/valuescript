@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/mmap-compare-and-set!
 source vendor/eve/src/eve/atom.cljc
 span sha256:beea57ae46256a2f3336705e1e994f4423baada20bd2bb932cb5013a41983e77 710
-module meta meta.wasm sha256:cd6c31c814b7172bde4758636c543c27f621929aea2d31cad43e96be43b02c95 1042 kind=0
+module meta meta.wasm sha256:58ebe5b4168363a73f9a03045be791e6bb9e9031b9a51635584bf68dc9a50354 1044 kind=0
 module fn fn.wasm sha256:234bf7e589ae11dcf0b8108e2d216053ecc2defd74a8a6fb99b6fa8725994219 760 kind=1 arity=68
 leaf meta 0 "eve.atom/mmap-compare-and-set!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,15 +19,16 @@ leaf meta 11 "\x01ds"
 leaf meta 12 "\x01atom-slot-idx"
 leaf meta 13 "\x01old-val"
 leaf meta 14 "\x01new-val"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "volatile!"
 leaf fn 1 "identity"
 leaf fn 2 "clo-62f4c05560a1296e"
 leaf fn 3 "eve.atom/mmap-swap!"
 leaf fn 4 "deref"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

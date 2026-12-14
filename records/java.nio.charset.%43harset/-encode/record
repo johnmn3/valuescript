@@ -2,8 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/-encode
 source src/java/nio/charset/Charset.vs
 span sha256:a3ad2dd21e6b5aa244ea8326570fcdf2706d881a5bf121ec8a6eeb39b123a202 908
-order 1000000
-module fn fn.wasm sha256:f4017e409a4874aa5182c76e97b9a6fd2bc7b6ed86cfb772f24410e47dc308fb 4667 kind=1 arity=66
+module fn fn.wasm sha256:ba7c91425cd075ce8d60b6ef2958265fe06286d121ed7cb90351faa6aa8cff1f 4667 kind=1 arity=66
 leaf fn 0 "UTF-8"
 leaf fn 1 "values-equal"
 leaf fn 2 "US-ASCII"
@@ -40,17 +39,18 @@ leaf fn 32 "apply"
 leaf fn 33 "first"
 leaf fn 34 "greater-or-equal"
 leaf fn 35 "less-or-equal"
-leaf fn 36 "zipmap"
-leaf fn 37 "get"
-leaf fn 38 "rest"
-leaf fn 39 "conj!"
-leaf fn 40 "second"
-leaf fn 41 "str"
-leaf fn 42 "\x02:vs-type"
-leaf fn 43 "java.nio.charset.UnsupportedCharsetException"
-leaf fn 44 "\x02:message"
-leaf fn 45 "\x02:cause"
-leaf fn 46 "vs.core/rt-kvmap-own"
-leaf fn 47 "throw-error"
+leaf fn 36 "vs.core/rt-vec-lit"
+leaf fn 37 "zipmap"
+leaf fn 38 "get"
+leaf fn 39 "rest"
+leaf fn 40 "conj!"
+leaf fn 41 "second"
+leaf fn 42 "str"
+leaf fn 43 "\x02:vs-type"
+leaf fn 44 "java.nio.charset.UnsupportedCharsetException"
+leaf fn 45 "\x02:message"
+leaf fn 46 "\x02:cause"
+leaf fn 47 "vs.core/rt-kvmap-own"
+leaf fn 48 "throw-error"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

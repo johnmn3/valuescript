@@ -2,9 +2,11 @@ vs-record 1
 name vs.jit-wasm/w5-emit-dbl-op
 source src/vs/jit_wasm.vs
 span sha256:5af0bde99382189328962d5543efcad281fa95d3581a22bf471a164f98b09269 86
-module fn fn.wasm sha256:bd58a3d473609ccda1f9a3614f26b9c7242ea057bc3c01c6f9bcebaae454a6d2 592 kind=1
+module fn fn.wasm sha256:e57f6e457c0ec2d8f07561d8c4e391ccf1bb2b48a31cc8cc7a6a213591dd9ddd 638 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "\x02:ok"
 inline vs.jit-wasm/w5-op
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

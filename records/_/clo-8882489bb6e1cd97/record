@@ -1,0 +1,14 @@
+vs-record 1
+name clo-8882489bb6e1cd97
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:79ba233444a965125c5cad684ecaa809e9787a023faf20f797d709b9dc9b0313 153
+module clo-8882489bb6e1cd97 clo-8882489bb6e1cd97.wasm sha256:4c2dea204092d4295fd80a5933a401305bf20a2db4f8ddff30762434a4ee47c0 692 kind=1 cid=clo-8882489bb6e1cd97 capc=1 argc=1 arity=66
+leaf clo-8882489bb6e1cd97 0 "eve.net.ed25519/HEXV"
+leaf clo-8882489bb6e1cd97 1 "lookup-value"
+leaf clo-8882489bb6e1cd97 2 "vs.core/rt-nth-door"
+leaf clo-8882489bb6e1cd97 3 "vs.core/prog--nth--2"
+leaf clo-8882489bb6e1cd97 4 "str"
+leaf clo-8882489bb6e1cd97 5 "vs.core/rt-get-door"
+leaf clo-8882489bb6e1cd97 6 "vs.core/prog--get--2"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

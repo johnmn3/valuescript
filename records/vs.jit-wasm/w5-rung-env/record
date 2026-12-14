@@ -1,9 +1,17 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-env
 source src/vs/jit_wasm.vs
-span sha256:d45d7b0cb3568ad39d6b559b347450f88d88e4f7a975b311fe51b328cda71059 57
-module fn fn.wasm sha256:83a2d1e4d67e21205096a210b16d22b3167dd661742dc9455b934dabc3911b6e 362 kind=1
-leaf fn 0 "vs.jit-wasm/w5-env-put"
+span sha256:d4be4414df6192b8c141aab5acb0215eadce895b20d1a9f172bb153a5bd813b2 70
+module fn fn.wasm sha256:78ab19914898a238744c2ef820a32cd936b29389e36bc6a42c8403d40d8c4187 626 kind=1
+leaf fn 0 "vs.jit-wasm/rung-trace-armed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.jit-wasm/rung-trace-rec"
+leaf fn 4 "rung"
+leaf fn 5 "conj"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.jit-wasm/w5-env-put"
+inline vs.jit-wasm/rung-fire!
 inline vs.jit-wasm/w5-rung-key
-layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

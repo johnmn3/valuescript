@@ -2,46 +2,14 @@ vs-record 1
 name eve.set/EveHashSet?
 source vendor/eve/src/eve/set.cljc
 span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
-order 1000000
-module fn fn.wasm sha256:831fa00aa9e0898073a92dff2d0833f9b1b70d5c6f69d0c09237c5457363b5a6 4145 kind=1 arity=65
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "eve.set/EveHashSet"
-leaf fn 2 "eve.deftype-proto.data/ISabpType"
-leaf fn 3 "lookup-value"
-leaf fn 4 "\x02:on-interface"
-leaf fn 5 "get"
-leaf fn 6 "isInstance"
-leaf fn 7 "vs.interop/invoke"
-leaf fn 8 "satisfies?"
-leaf fn 9 "boolean"
-leaf fn 10 "\x02:impls"
-leaf fn 11 "eve.fast-proto/answers"
-leaf fn 12 "vs.core/rt-map?"
-leaf fn 13 "\x02:vs-type"
-leaf fn 14 "vs.core/rt-var?"
-leaf fn 15 "coll?"
-leaf fn 16 "vs.core/num-double"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "aget"
-leaf fn 19 "identical?"
-leaf fn 20 "java.util.concurrent.ConcurrentHashMap"
-leaf fn 21 "vs.interop/construct"
-leaf fn 22 "put"
-leaf fn 23 "object-array"
-leaf fn 24 "vs.core/prog-h-vs-type"
-leaf fn 25 "string?"
-leaf fn 26 "/"
-leaf fn 27 "clojure.string/includes?"
-leaf fn 28 "vs.core/rt-typed-kind"
-leaf fn 29 "less-than"
-leaf fn 30 "vs.core/prog-h-struct?"
-leaf fn 31 "vs.core/prog-h-type-object"
-leaf fn 32 "vs.interop/class-name-of"
-leaf fn 33 "java.lang.Class"
-leaf fn 34 "\x02:name"
-leaf fn 35 "vs.core/rt-kvmap-own"
-leaf fn 36 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
-leaf fn 37 "vs.core/rt-ptc-call1"
-leaf fn 38 "vs.core/num-equals"
+order 1
+module fn fn.wasm sha256:a845a6f443a961617e1718192433962f9c67fdc8cfd32d83e3ff2c2f6128b703 785 kind=1 arity=65
+leaf fn 0 "eve.set/EveHashSet"
+leaf fn 1 "eve.deftype-proto.data/ISabpType"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.fast-proto/fast-satisfies?-impl"
+leaf fn 4 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf fn 5 "vs.core/rt-ptc-call1"
+leaf fn 6 "vs.core/num-equals"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

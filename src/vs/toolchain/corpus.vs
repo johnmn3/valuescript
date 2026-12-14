@@ -11,7 +11,9 @@
    ["vs.jit.wasm-numtype" "vs/src/vs/jit/wasm_numtype.vs"] ["vs.jit.wasm-builder" "vs/src/vs/jit/wasm_builder.vs"]
    ["vs.jit-wasm" "vs/src/vs/jit_wasm.vs"] ["vs.jit.runtime-abi" "vs/src/vs/jit/runtime_abi.vs"]
    ["vs.compiler-utils" "vs/src/vs/compiler_utils.vs"] ["vs.wasm.backend" "vs/src/vs/wasm/backend.vs"]
-   ["vs.wasm.encode" "vs/src/vs/wasm/encode.vs"]])
+   ["vs.wasm.encode" "vs/src/vs/wasm/encode.vs"]
+   ["vs.toolchain.sha256" "vs/src/vs/toolchain/sha256.vs"] ["vs.meter.schedule" "vs/src/vs/meter/schedule.vs"]
+   ["vs.cost.axioms" "vs/src/vs/cost/axioms.vs"] ["vs.cost.infer" "vs/src/vs/cost/infer.vs"]])
 
 (defn read-file
   "the bytes of corpus file path under repo, or nil when it cannot be read"

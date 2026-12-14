@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pitems
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:8dd8f66d5930c050d42fa17ce771a7ee9e633cba47692f5cc7f34d5dd224fd41 4240
-module kbody k1.body sha256:0e9ff52d17a0de637fa2e9e6a3b6b6e97bba042fea155b8cf10e2239ae426958 456 mode=k1
+module kbody k1.body sha256:0b2dfc43c8568a7392626869f4da3e6d6cb3dab633cb57fa19fae6c77fa26be2 456 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

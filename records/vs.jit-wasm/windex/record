@@ -1,10 +1,17 @@
 vs-record 1
 name vs.jit-wasm/windex
 source src/vs/jit_wasm.vs
-span sha256:ab76f94c781dee345a1a7b19da05c52a42192874b3f7af4554a9d95abac91277 98
-module fn fn.wasm sha256:3660e019431d166217e5cf68cdfa94b71ed90cded9a30e078f0875518d051728 431 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "_slotRemap"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
-layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+span sha256:b912cda228f148ca1b808b131a432124fc69ef5fd663405a46407102535c8a73 126
+module fn fn.wasm sha256:93e31e07f648736d4e4a50f2ba74ed4d6789dd2c03088dd260418b30048f0cdc 766 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-raw-watch"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+leaf fn 4 "nth"
+leaf fn 5 "contains?"
+leaf fn 6 "reset!"
+leaf fn 7 "_slotRemap"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
+inline vs.jit-wasm/w5-typed-raw-note!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

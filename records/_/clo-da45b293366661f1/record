@@ -2,24 +2,27 @@ vs-record 1
 name clo-da45b293366661f1
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:4d7c7ea0ab167f4f898c29b432494cc986cca82c008132f9bdf402583ea39cec 315
-module clo-da45b293366661f1 clo-da45b293366661f1.wasm sha256:c643b154eb15fc1157a6b6f0d0dcae9ef85c18487c2634866b4880a971fcb303 6559 kind=1 cid=clo-da45b293366661f1 capc=3 argc=2 arity=69
+module clo-da45b293366661f1 clo-da45b293366661f1.wasm sha256:86080fd4832402c6144a1b181bb41052f85dd7a685b4f4da91fa9d96c01790b3 8712 kind=1 cid=clo-da45b293366661f1 capc=3 argc=2 arity=69
 leaf clo-da45b293366661f1 0 "vs.core/rt-lng-bits"
 leaf clo-da45b293366661f1 1 "vs.core/num-mul"
 leaf clo-da45b293366661f1 2 "vs.core/num-add"
-leaf clo-da45b293366661f1 3 "nth"
-leaf clo-da45b293366661f1 4 "vs.core/num-inc"
-leaf clo-da45b293366661f1 5 "identity"
-leaf clo-da45b293366661f1 6 "eve.net.xxh3/SECRET"
-leaf clo-da45b293366661f1 7 "lookup-value"
-leaf clo-da45b293366661f1 8 "vs.core/num-bnot"
-leaf clo-da45b293366661f1 9 "eve.net.u64/TWO32"
-leaf clo-da45b293366661f1 10 "vs.core/num-mod"
-leaf clo-da45b293366661f1 11 "eve.net.u64/add"
-leaf clo-da45b293366661f1 12 "make-fn-value"
-leaf clo-da45b293366661f1 13 "update"
-leaf clo-da45b293366661f1 14 "second"
-leaf clo-da45b293366661f1 15 "first"
-leaf clo-da45b293366661f1 16 "eve.net.u64/mul"
-leaf clo-da45b293366661f1 17 "vs.core/rt-drop-own"
+leaf clo-da45b293366661f1 3 "vs.core/rt-nth-door"
+leaf clo-da45b293366661f1 4 "vs.core/prog--nth--2"
+leaf clo-da45b293366661f1 5 "vs.core/num-inc"
+leaf clo-da45b293366661f1 6 "identity"
+leaf clo-da45b293366661f1 7 "eve.net.xxh3/SECRET"
+leaf clo-da45b293366661f1 8 "lookup-value"
+leaf clo-da45b293366661f1 9 "nth"
+leaf clo-da45b293366661f1 10 "vs.core/num-bnot"
+leaf clo-da45b293366661f1 11 "eve.net.u64/TWO32"
+leaf clo-da45b293366661f1 12 "vs.core/num-mod"
+leaf clo-da45b293366661f1 13 "vs.core/rt-vec-lit"
+leaf clo-da45b293366661f1 14 "eve.net.u64/add"
+leaf clo-da45b293366661f1 15 "make-fn-value"
+leaf clo-da45b293366661f1 16 "update"
+leaf clo-da45b293366661f1 17 "second"
+leaf clo-da45b293366661f1 18 "first"
+leaf clo-da45b293366661f1 19 "eve.net.u64/mul"
+leaf clo-da45b293366661f1 20 "vs.core/rt-drop-own"
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

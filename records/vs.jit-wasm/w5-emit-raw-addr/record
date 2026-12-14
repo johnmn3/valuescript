@@ -2,12 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-addr
 source src/vs/jit_wasm.vs
 span sha256:2828aff83c2bbdea8bce14e943f6bc4e4d839b379b06db6eadbd86e6bc962d44 264
-module fn fn.wasm sha256:eb507c7208df35b66eff42979ce60038a16f544630f9d2bad4018eebb7b80794 585 kind=1
-leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "vs.jit.wasm-builder/i32-load"
-leaf fn 2 "vs.jit-wasm/w5-emit-raw-idx"
-leaf fn 3 "vs.jit.wasm-builder/i32-const"
-leaf fn 4 "vs.jit.wasm-builder/i32-shl"
-leaf fn 5 "vs.jit.wasm-builder/i32-add"
-layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+module fn fn.wasm sha256:12c976e42242cf717c610e194a369c461a582b61281e03514f1f48ed734915b8 990 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit.wasm-builder/i32-load"
+leaf fn 4 "vs.jit-wasm/w5-emit-raw-idx"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 6 "\x02:ok"
+inline vs.jit.wasm-builder/i32-add
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-shl
+inline vs.jit.wasm-builder/local-get
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

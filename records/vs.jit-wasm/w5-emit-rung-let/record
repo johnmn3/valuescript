@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-let
 source src/vs/jit_wasm.vs
 span sha256:451361b588967fa673b78a3c187ba70c006b49f94a3e2a9c190ff822f93f2f23 457
-module fn fn.wasm sha256:59383a54e736baebe1aeb5f988596de23580b581b7a9f2b80d5e16b93d58be82 1393 kind=1
+module fn fn.wasm sha256:98a112fe60b3a60fc828cd50e812b1d826cc4dceb70fb7a87d0053a0400a48fc 1792 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -13,14 +13,16 @@ leaf fn 6 "values-equal"
 leaf fn 7 "vs.jit-wasm/w5-emit-rung"
 leaf fn 8 "vs.jit-wasm/w5-emit-as-boxed"
 leaf fn 9 "vs.jit-wasm/windex"
-leaf fn 10 "vs.jit.wasm-builder/local-set"
-leaf fn 11 "vs.jit-wasm/w5-env-put"
-leaf fn 12 "body"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 11 "vs.core/rt-drop-own"
+leaf fn 12 "vs.jit-wasm/w5-env-put"
+leaf fn 13 "body"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-binding-mt
 inline vs.jit-wasm/w5-emit-as
+inline vs.jit.wasm-builder/local-set
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

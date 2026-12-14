@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/node-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7d905d053fd49ad9b413b8f7b6f7232f105a6229cc4219f3e0f316d148b6c474 552
-module meta meta.wasm sha256:543e279becdb60b9bb586564a9bb31e1297f70079afbf1ca24483d256f5237a9 1157 kind=0
-module fn fn.wasm sha256:e2e74d582da55660934a6b56163cf098022d0d450da17e550142b97c18e84a71 6766 kind=1 arity=68
+module meta meta.wasm sha256:23fc242834b46d0b9add64bdde116fff612e41d28b81291916b492d8203927b4 1171 kind=0
+module fn fn.wasm sha256:44effb8c464de5aba77620fffc87e8686c582314e58c6da2efde80e6adb60597 6778 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.alloc/node-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,10 @@ leaf meta 15 "zipmap"
 leaf meta 16 "with-meta"
 leaf meta 17 "\x01field-off"
 leaf meta 18 "\x01len"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-vec-lit"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -40,25 +41,26 @@ leaf fn 10 "vs.core/rt-field"
 leaf fn 11 "identity"
 leaf fn 12 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-bytes"
 leaf fn 13 "vs.core/rt-ptc-fn"
-leaf fn 14 "apply"
-leaf fn 15 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 16 "vs.core/num-bnot"
-leaf fn 17 "\x02:vs-lay--1267614709"
-leaf fn 18 "\x02:regions"
-leaf fn 19 "vs.core/num-int"
-leaf fn 20 "aget"
-leaf fn 21 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 22 "\x02:data-offsets"
-leaf fn 23 "\x02:block-sizes"
-leaf fn 24 "vs.core/num-mul"
-leaf fn 25 "vs.core/num-add"
-leaf fn 26 "vs.core/num-ulong"
-leaf fn 27 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 28 "vs.core/rt-ptc-call3"
-leaf fn 29 "vs.core/num-long"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "apply"
+leaf fn 16 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 17 "vs.core/num-bnot"
+leaf fn 18 "\x02:vs-lay--1267614709"
+leaf fn 19 "\x02:regions"
+leaf fn 20 "vs.core/num-int"
+leaf fn 21 "aget"
+leaf fn 22 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 23 "\x02:data-offsets"
+leaf fn 24 "\x02:block-sizes"
+leaf fn 25 "vs.core/num-mul"
+leaf fn 26 "vs.core/num-add"
+leaf fn 27 "vs.core/num-ulong"
+leaf fn 28 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 29 "vs.core/rt-ptc-call3"
+leaf fn 30 "vs.core/num-long"
 inline eve.deftype-proto.alloc/-sio-read-bytes
 inline eve.deftype-proto.alloc/node-at
 inline eve.deftype-proto.alloc/node-ctx*
 inline eve.mem/-read-bytes
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

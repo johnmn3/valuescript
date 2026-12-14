@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/xxh3-128
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:1fed091be76c1192f0d75c7f016776b9f7caac2a365926d88b041f62327df771 120
-module meta meta.wasm sha256:16fe5c0151ec4af37a33d7d542d27d606d20b3ab18cbcf7b89694aa7d23509b0 869 kind=0
-module fn fn.wasm sha256:bf4421bb01746dd2fedeb3a55fb4fa8c56948c47180a95656e5df8cf0b99fb68 1183 kind=1 arity=65
+module meta meta.wasm sha256:a1ae48536b77510678852b92a4bee133b6e4d96f28825abd46b0abe4fe351592 883 kind=0
+module fn fn.wasm sha256:d3f698542d175bb936e980a1c5694ac4272336d2d2109ac0e1ce388b3dd59124 1231 kind=1 arity=65
 leaf meta 0 "eve.net.portable-crypto/xxh3-128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,23 +16,25 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "the 16-byte XXH3-128 digest, big-endian hi then lo (as the kernel writes it)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "eve.net.xxh3/len0"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "eve.net.xxh3/len1to3"
-leaf fn 5 "eve.net.xxh3/len4to8"
-leaf fn 6 "eve.net.xxh3/len9to16"
-leaf fn 7 "eve.net.xxh3/len17to128"
-leaf fn 8 "eve.net.xxh3/len129to240"
-leaf fn 9 "eve.net.xxh3/hash-long"
-leaf fn 10 "nth"
-leaf fn 11 "eve.net.xxh3/be-bytes"
-leaf fn 12 "into"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "eve.net.xxh3/len0"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "eve.net.xxh3/len1to3"
+leaf fn 6 "eve.net.xxh3/len4to8"
+leaf fn 7 "eve.net.xxh3/len9to16"
+leaf fn 8 "eve.net.xxh3/len17to128"
+leaf fn 9 "eve.net.xxh3/len129to240"
+leaf fn 10 "eve.net.xxh3/hash-long"
+leaf fn 11 "nth"
+leaf fn 12 "eve.net.xxh3/be-bytes"
+leaf fn 13 "into"
 inline eve.net.xxh3/xxh3-128
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

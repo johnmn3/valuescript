@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ty-term
+source src/vs/analyzer.vs
+span sha256:e320cabca1f2906eb9907c459ba810f6fcfedd2f115b3a7ee24a9e2f94ce1264 233
+module fn fn.wasm sha256:f8cd38983c8f7cae9e094d5f08b575dfc358cb757b14f5da79215239602a113b 843 kind=1
+leaf fn 0 "vs.analyzer/ty-term-cache"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "some?"
+leaf fn 5 "vs.analyzer/ty-read"
+leaf fn 6 "vs.core/rt-win-open"
+leaf fn 7 "vs.core/rt-win-q1"
+leaf fn 8 "vs.core/rt-win-q2"
+leaf fn 9 "assoc"
+leaf fn 10 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

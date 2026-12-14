@@ -2,30 +2,33 @@ vs-record 1
 name vs.jit-wasm/w6-module-for
 source src/vs/jit_wasm.vs
 span sha256:162f7ce4236fe3ac4d422b81baf3717e9874456899c7a191476b2ccf5ede7497 1241
-module fn fn.wasm sha256:683a47649abbc0c42b1e0c134037ad57a49ecb88e795120cc96a63f547317f4d 2691 kind=1
+module fn fn.wasm sha256:4d4c6b972fe9cbfeb806c9f62c6afcf3479f1122eb00376c156cac2504965413 3549 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit.wasm-builder/header"
-leaf fn 2 "vs.jit.wasm-builder/type-section-void"
-leaf fn 3 "vs.jit.wasm-builder/func-section-one"
-leaf fn 4 "vs.jit.wasm-builder/export-section-entry"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 6 "vs.jit-wasm/wasm-buffer-length"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-fixed5"
-leaf fn 8 "vs.jit-wasm/w5-emit-local-decls"
-leaf fn 9 "vs.jit.wasm-builder/code-end"
-leaf fn 10 "\x02:emitted"
-leaf fn 11 "vs.jit-wasm/-ACC-CAP0"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.jit-wasm/-ACC-VEC-TK"
-leaf fn 14 "vs.jit-wasm/frame-create"
-leaf fn 15 "vs.jit-wasm/-ACCB-TK"
-leaf fn 16 "vs.jit-wasm/w6-value-mt"
-leaf fn 17 "vs.jit-wasm/emit-gap"
-leaf fn 18 "vs.jit-wasm/w6-local-bytes"
-leaf fn 19 "vs.jit-wasm/w6-emit-try-value-i32"
-inline vs.jit-wasm/w5-code-begin
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.jit-wasm/w5-code-begin"
+leaf fn 6 "nth"
+leaf fn 7 "vs.jit.wasm-builder/patch-fixed5"
+leaf fn 8 "\x02:ok"
+leaf fn 9 "\x02:emitted"
+leaf fn 10 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 13 "vs.jit-wasm/frame-create"
+leaf fn 14 "vs.jit-wasm/-ACCB-TK"
+leaf fn 15 "vs.jit-wasm/w6-value-mt"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "vs.jit-wasm/w6-local-bytes"
+leaf fn 18 "vs.jit-wasm/w6-emit-try-value-i32"
 inline vs.jit-wasm/w5-env-empty
 inline vs.jit-wasm/w6-emit-try-value
 inline vs.jit-wasm/w6-unreachable
+inline vs.jit.wasm-builder/code-end
+inline vs.jit.wasm-builder/export-section-entry
+inline vs.jit.wasm-builder/func-section-one
+inline vs.jit.wasm-builder/header
+inline vs.jit.wasm-builder/type-section-void
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

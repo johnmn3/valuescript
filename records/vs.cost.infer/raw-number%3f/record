@@ -1,0 +1,47 @@
+vs-record 1
+name vs.cost.infer/raw-number?
+source src/vs/cost/infer.vs
+span sha256:32a48c7b036bdd60a13866630d1b218a681d09b74390b6cf757618560cf7267e 411
+module fn fn.wasm sha256:9647cfcb454ef62900fcfaf9b1422514a1c1b18131447e0d45ff3265db1add58 2002 kind=1
+module meta meta.wasm sha256:0948417e9c3cbeac42395bd6a962be839bbba47193750fcf210d64639cdb969f 1001 kind=0
+leaf fn 0 "nth"
+leaf fn 1 "\x02:const"
+leaf fn 2 "identical?"
+leaf fn 3 "vs.core/num-integer?"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "\x02:var"
+leaf fn 7 "\x02:held"
+leaf fn 8 "get"
+leaf fn 9 "contains?"
+leaf fn 10 "\x02:op"
+leaf fn 11 "number"
+leaf fn 12 "\x02:axioms"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "\x02:answers"
+leaf fn 15 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/raw-number?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01raw-number?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "may node n, a result of the definition, answer a number from raw flight (S6): a constant past the permanent boxes,\x0a   a local nothing holds in a handle, an op that answers a number"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01_"
+leaf meta 13 "\x01k"
+leaf meta 14 "\x01a"
+leaf meta 15 "\x01b"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline vs.cost.infer/scalar
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

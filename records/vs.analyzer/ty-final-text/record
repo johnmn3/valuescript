@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-final-text
+source src/vs/analyzer.vs
+span sha256:85551877d990fcdcc0102866be4483c4b6f28a7c40f14e1866d936c8358dbef1 108
+module fn fn.wasm sha256:661bd4bd86918fd616b38d78cb401f939ee68de573fc8341470d2f64b8d9275a 377 kind=1
+leaf fn 0 "vs.analyzer/ty-print"
+inline vs.analyzer/ty-text
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

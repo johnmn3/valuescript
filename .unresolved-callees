@@ -41,6 +41,7 @@
 ;;
 ;; c-speed U2.1 (2026-11-07): 10 STALE lines off (vs.core/host-chunk vs.core/host-chunk-cons vs.core/host-chunk-first vs.core/host-chunk-rest vs.core/host-chunked-seq? vs.core/host-doall vs.core/host-seq? vs.core/seq-from-iterable vs.core/vec-slice-arm vs.core/vector-peek-arm): their only call sites were in VSv1's families U6 deleted from core.vs; the U2.1 link read them STALE (0 UNRESOLVED).
 ;; C1 (2026-11-09): vs.core/host-lazy-seq off — its one call site, vs-lazy-seq (core.vs), is the native carrier lazy-seq* now and the declare is deleted, so a builder carrying C1 binds no site to it (the line would read STALE there). Read against the pre-C1 builder this file is one name short (LANDING COUPLING above).
+;; U1 landing (2026-12-14 ET): 3 STALE lines off (vs.core/am-assoc-arm vs.core/assoc-fallback vs.core/assoc-slab-arm) — no site binds them any more: -c2-assoc3, the one member that named all three, has no host array arm since 45132b21f3c (member code's assoc with no host array). MEASURED: the gate read them STALE on the probe pairs (sites=1148 names=42 allowed=1148 stale=3) and the installed pair 427bca2a binds no site to any of them (the unresolved tool with no allow file: 42 names, none of the three)
 ;; G6 L1 (2026-12-08 ET): each HOST row's reach, read from the records' call graph (records/*/*/deps, 10,208 records;
 ;; reverse closure of the name). DEAD: no caller chain reaches it from any record, and no emitter or alias table names the
 ;; chain's head — its row goes with its wrapper's deletion (a records landing: deleting a defn removes its record).
@@ -49,11 +50,8 @@
 vs.analyzer/host-map-has                     # HOST  DEAD: its callers purity-cache-name / purity-meta-verdict have no caller in records/
 vs.analyzer/map-set                          # HOST  DEAD: its callers purity-cache-name / purity-meta-verdict have no caller in records/
 vs.analyzer/obj-keys                         # HOST  REACHED at compile time: vs-bind-map-entries <- vs-bind-validate, vs-synthesize-wasm-bindings (76 defs in its reverse closure)
-vs.core/am-assoc-arm                         # HOST  REACHED: -c2-assoc3, a roster member (bake.vs c2-alias-members "assoc"), and its 8 callers (vs-update, assoc-in-at, …)
 vs.core/am-dissoc-arm                        # HOST  DEAD: its caller array-map-dissoc-rest has no caller in records/
 vs.core/am-seq-arm                           # HOST  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question
-vs.core/assoc-fallback                       # HOST  REACHED: -c2-assoc3, a roster member, and its 8 callers
-vs.core/assoc-slab-arm                       # HOST  REACHED AT RUN TIME: test/xfail/post-assoc-arm/swap_assoc_variadic_test.vs (L18-M6) traps `RUN-TRIP form 1 vs.core/assoc-slab-arm` through -c2-assoc3
 vs.core/clj-to-js                            # HOST  DEAD: its one caller vs.core/vs-clj-to-js has no caller in records/ and no emitter or alias table names it
 vs.core/conj-slab-arm                        # INTRINSIC
 vs.core/cons-cell                            # HOST  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question

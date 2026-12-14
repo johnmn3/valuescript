@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-tail
 source src/vs/wasm/backend.vs
 span sha256:380b9439cc5adcd51b17937b48817aed0f51946c093dcae947808878a49a8618 1134
-module fn fn.wasm sha256:a09b26746a9033f4be6938159c39e8bef2d323b820ab041d54f5446a981caa5f 2313 kind=1
+module fn fn.wasm sha256:99472f10e67a5d84f3e1cdc42c22ac9761fd3fa9d00e221bbf077415c940e22f 2295 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -30,4 +30,4 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -854,8 +854,17 @@
 ;; ── the compile's copy of the table (unit 4 step 3; U4-capabilities.md §3.2) ────────────────────────────────────────
 ;; analyzer.vs is {:vs/lang true} and requires nothing, so the compile cannot call this namespace. It carries the
 ;; table as a generated block, between ;; BEGIN CAPS-LABELS and ;; END CAPS-LABELS, that toolchain/caps-table.vs
-;; writes and checks from these tables (the KERNEL-TABLE block's rule): a row is [name "label,label"], sorted, a
-;; constraint label written with its leading colon.
+;; writes and checks from these tables (the KERNEL-TABLE block's rule): a row is ["\nname" "label,label"], sorted, a
+;; constraint label written with its leading colon. Each name is keyed with a leading newline (compile-key), and the
+;; analyzer's readers key the spelling they look up the same way: a string constant of a record is a leaf the record
+;; proof reads as a name (release.vs record-leaves), so a row spelling js/fetch, wasi/fd-ready? or eval bare would
+;; make the analyzer's own records reach, or be refused for, what the row only describes (tier 1 2026-12-14: 735
+;; findings, every one through these rows). No host name, prefix or dynamic name starts with a newline.
+
+(defn compile-key
+  "the spelling a CAPS-LABELS row keys `nm` by, and the analyzer's readers look `nm` up by: a leading newline"
+  [nm]
+  (str "\n" nm))
 
 (defn- labels-csv [ls] (str/join "," (sort (map (fn [l] (if (keyword? l) (str l) l)) ls))))
 
@@ -878,7 +887,7 @@
 
 (defn- rows-def [nm rows]
   (str "(def " nm "\n  ["
-       (str/join "\n   " (map (fn [[k v]] (str "[" (pr-str k) " " (pr-str v) "]")) rows))
+       (str/join "\n   " (map (fn [[k v]] (str "[" (pr-str (compile-key k)) " " (pr-str v) "]")) rows))
        "])\n"))
 
 (defn compile-label-text

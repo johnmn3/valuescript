@@ -2,9 +2,11 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-store-op
 source src/vs/jit_wasm.vs
 span sha256:0aa30e7b72a93b159336e6640bdd79e9eacb2492fee6245e14ca0f2769d5aff4 439
-module fn fn.wasm sha256:ea3a197294262b3dd893cdbe38579b3f1a6887ae82c2dba6d9bbe439deb4298a 1067 kind=1
+module fn fn.wasm sha256:570f03c13cc560a66d061892fff7429e9c492f95e060b04c0ea26ecd294abde6 1204 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "\x02:ok"
 inline vs.jit-wasm/w5-op
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

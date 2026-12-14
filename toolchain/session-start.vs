@@ -135,11 +135,12 @@
   [c p]
   (let [tool-sha (s/sha (slurp (s/join (:vsdir c) "toolchain/records.py")))
         templates? (s/builder-templates? (:builder c))
-        out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p)) templates?)]
+        types? (s/builder-types? (:builder c))   ;; THE TYPE TABLE (U1 §2.6): tag 11 only for a boot that reads it
+        out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p) types?) templates? types?)]
     (if (s/exists? out)
       [out false]
       (let [tmp (str out ".tmp-" (now))]
-        (records/bundle (:vsdir c) (:records c) tmp tmp (:fresh p) {:templates templates?})
+        (records/bundle (:vsdir c) (:records c) tmp tmp (:fresh p) {:templates templates? :types types?})
         (s/rename! tmp out)
         [out true]))))
 

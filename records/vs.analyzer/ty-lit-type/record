@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/ty-lit-type
+source src/vs/analyzer.vs
+span sha256:ad3819f996ec0830aefbf15a220766e4af0c99e4ec768b0b39e9c91032ae35a9 390
+module fn fn.wasm sha256:2126fcf6aedd38ca9ef2560823b52df3d80a5b605e4e64558ea267199fe52dc0 1715 kind=1
+leaf fn 0 "vs.ir/__vs-litKind"
+leaf fn 1 "null"
+leaf fn 2 "values-equal"
+leaf fn 3 ":nil"
+leaf fn 4 "true"
+leaf fn 5 ":boolean"
+leaf fn 6 "false"
+leaf fn 7 "int"
+leaf fn 8 ":long"
+leaf fn 9 "wide-int"
+leaf fn 10 "bigint"
+leaf fn 11 ":bigint"
+leaf fn 12 "float"
+leaf fn 13 ":double"
+leaf fn 14 "string"
+leaf fn 15 ":string"
+leaf fn 16 "kw"
+leaf fn 17 ":keyword"
+leaf fn 18 "char"
+leaf fn 19 ":char"
+leaf fn 20 "regex"
+leaf fn 21 ":regex"
+leaf fn 22 ":refused"
+leaf fn 23 "literal"
+leaf fn 24 "vs.core/rt-vec-lit"
+leaf fn 25 ":any"
+inline vs.analyzer/ty-any
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

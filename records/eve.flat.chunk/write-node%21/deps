@@ -30,12 +30,10 @@ eve.flat.chunk/write-offsets-node!
 eve.host/try-any
 every?
 first
-get
 map?
 mapv
 nil?
 not
-nth
 pr-str
 second
 sequential?
@@ -49,6 +47,8 @@ vs.core/char-count
 vs.core/num-equals
 vs.core/num-long
 vs.core/num-ulong
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/prog-h-catch?
 vs.core/prog-h-def-meta!
 vs.core/prog-h-dot-get
@@ -56,8 +56,11 @@ vs.core/prog-h-fieldable?
 vs.core/prog-h-type-key
 vs.core/prog-h-vs-type
 vs.core/rt-field
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core

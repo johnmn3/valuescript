@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.Util/__form1
+source src/clojure/lang/Util.vs
+span sha256:24d122534423859c5af3b6a1c9a052529589a032c38011ab217df346b18d83ba 51
+module meta meta.wasm sha256:1f06a2ac881c497f8e0150fd0eaddab0a9953cb750321a0c71beb57a622179c0 488 kind=0
+leaf meta 0 "clojure.lang.Util/hashCombine"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

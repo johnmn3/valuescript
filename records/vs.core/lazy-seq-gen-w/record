@@ -2,16 +2,17 @@ vs-record 1
 name vs.core/lazy-seq-gen-w
 source src/vs/core.vs
 span sha256:361f9990b23b8d68ae3fe16060d8ebef0d896da6bfe5586717d23b3b040a141b 804
-module fn fn.wasm sha256:d22853f1f0062facfd5333cd1d3153f2763c67e9d02efc0a11efce99983cc4cb 1947 kind=1
+module fn fn.wasm sha256:9002567acbdc37200b2c39838017f8954506327e07c00cd0ffd9e16e4e5f61ec 1969 kind=1
 module clo-2d75ab0faad7f52f clo-2d75ab0faad7f52f.wasm sha256:aba90a92248d669b7ab4ccb6b4ddfced575f308eee954801977e7a78e45a53da 349 kind=1 cid=clo-2d75ab0faad7f52f capc=2 argc=0
 leaf fn 0 "vs.core/frame-create"
 leaf fn 1 "vs.core/rt-u1-lazy-off"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-atom-new"
-leaf fn 4 "identity"
-leaf fn 5 "clo-2d75ab0faad7f52f"
-leaf fn 6 "vs.core/rt-addr"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/rt-atom-new"
+leaf fn 5 "identity"
+leaf fn 6 "clo-2d75ab0faad7f52f"
+leaf fn 7 "vs.core/rt-addr"
 leaf clo-2d75ab0faad7f52f 0 "vs.core/lazy-force"
 inline vs.core/prog-h-gen-force
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

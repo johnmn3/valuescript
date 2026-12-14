@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form13
+source vendor/eve/src/eve/set.cljc
+span sha256:8537a4e8f296d09b9a640e768248e4877d373d3c71af976b47571f8a49e1325c 195
+module meta meta.wasm sha256:1538ca5c44869c5ecc8264842b98806e58300127b5487db9479b1c9af17a02c5 478 kind=0
+leaf meta 0 "eve.set/default-sio"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

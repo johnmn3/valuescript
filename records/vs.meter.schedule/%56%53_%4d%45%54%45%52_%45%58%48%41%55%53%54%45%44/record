@@ -1,0 +1,7 @@
+vs-record 1
+name vs.meter.schedule/VS_METER_EXHAUSTED
+source src/vs/meter/schedule.vs
+span sha256:0d4f18d627aa580f935b3482413dc854902e77ec656b0d4f260c48066f4e1770 27
+module value value.wasm sha256:996ac214530129a7d3a02d5beb7b37eca096dd354bd8f17f7e725995795f94a6 316 kind=2
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

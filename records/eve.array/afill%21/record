@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/afill!
 source vendor/eve/src/eve/array.cljc
 span sha256:d69df5bc3f6a9b2e355a494647d5f7b243df4bd496b9dd98c6faeb6aaec078d2 423
-module meta meta.wasm sha256:f2a606aef1d3f8358fd39c80eca00d4513c2bc4a3432851b34e89f95d4b535e7 1110 kind=0
+module meta meta.wasm sha256:65b79bc86b594afca2e6dc293f7e2e49a30b4ec9eb2cbc2fbeeb5bdbabc3aeaf 1120 kind=0
 module fn fn.wasm sha256:abce669660b1914994797e9cd714713705903e2dcc4b2ce52c461e1d36ca9a7f 548 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:73fbe67f2edfd911406f94c4c3b84adb48e60ee5a108905b33d3081c091dd58c 581 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:4d5525ca956f03d1664724c4d75c984fefaa215827cc5013fedbb7a1b5a21053 2139 kind=1 arity=68
@@ -25,9 +25,10 @@ leaf meta 15 "with-meta"
 leaf meta 16 "\x01val"
 leaf meta 17 "\x01start"
 leaf meta 18 "\x01end"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-vec-lit"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.array/afill!"
@@ -54,4 +55,4 @@ leaf fn.2 16 "vs.core/num-inc"
 inline eve.array/aset!
 inline eve.core/count
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

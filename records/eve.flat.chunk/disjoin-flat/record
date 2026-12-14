@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/disjoin-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8c6455d0bc6bad83e918cbf5e388b62453f73720f05c35287cebbc372feac003 67
-module meta meta.wasm sha256:639ce141b51d0b0e653ea32079213427bd70a84c7310c7762ac048a0bb60328e 745 kind=0
+module meta meta.wasm sha256:46e0798adcc8c551f6b27944149e88af1f6d6e51b239fb6c424e80dbb06dea4f 759 kind=0
 module value value.wasm sha256:c4e2d423d79f63fc80495ee36636a969c0b402114fb051ae7be21bb839e8dee3 522 kind=2
 module meta.1 meta.1.wasm sha256:7a3177e5e21de322986e04ab758e4f8b271b0754df2e5a09a657372806915942 706 kind=0
 module fn fn.wasm sha256:a69dbf533f9784fc9c5cd1c3b8c311e62b393cfaef7b7fc7e48ee9db66f31cbc 789 kind=1 arity=66
@@ -17,9 +17,10 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
 leaf meta 10 "\x01v"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/disjoin-flat"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -45,4 +46,4 @@ leaf fn 5 "eve.flat.chunk/scan"
 leaf fn 6 "eve.flat.chunk/build-chunk"
 inline eve.flat.chunk/repack
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

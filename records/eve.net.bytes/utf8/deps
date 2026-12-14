@@ -6,7 +6,6 @@ eve.host/aset
 eve.host/unchecked-byte
 eve.net.bytes/fresh
 list
-nth
 vs.core/char-count
 vs.core/num-add
 vs.core/num-ge
@@ -18,9 +17,12 @@ vs.core/num-mul
 vs.core/num-quot
 vs.core/num-sub
 vs.core/num-ubyte
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core

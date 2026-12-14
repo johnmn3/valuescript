@@ -2,20 +2,22 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-coll-abs-scratch
 source src/vs/jit_wasm.vs
 span sha256:b0d3f27dcee10787cf44de2df150fd0fa6667615e4a0f21f426afad47edb441b 737
-module fn fn.wasm sha256:a5174c2777ead9c1c3643c235778fdb18be0c4c291870b0c83e374b63776320b 1187 kind=1
+module fn fn.wasm sha256:cf1751999fde5bb41b109da98af6b7d944381571a5ae27fb3fe41848e7cf3eff 1438 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit.wasm-builder/local-get"
-leaf fn 2 "vs.jit.wasm-builder/i32-eqz"
-leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 4 "vs.jit.wasm-builder/i32-const"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 6 "vs.jit.wasm-builder/memory-size"
-leaf fn 7 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 8 "vs.jit.wasm-builder/i32-mul"
-leaf fn 9 "vs.jit.wasm-builder/i32-ge-u"
-leaf fn 10 "vs.jit-wasm/w6k-emit-coll-root-p"
-leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-end"
-inline vs.jit-wasm/w6k-emit-handle-p
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 5 "vs.jit-wasm/w6k-emit-handle-p"
+leaf fn 6 "vs.jit-wasm/w6k-emit-lo-eq"
+leaf fn 7 "\x02:ok"
+inline vs.jit-wasm/w6k-emit-coll-root-p
 inline vs.jit-wasm/w6k-scratch
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-eqz
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/applied-request-seq
 source vendor/eve/src/eve/atom.cljc
 span sha256:9f1a5aaa443af43839eeeb3d1cbf2e57a6f92544746645319a1fd5aecf23abfe 331
-module meta meta.wasm sha256:37aa17db8ede39c70fc02a300d2b9e133b619b9d7fe6ec0093ccb3a329b5c11e 1026 kind=0
-module fn fn.wasm sha256:c14044f951639d0bd6bb8bcb5e0dc5d4b5bebeded537052ce16314e70629d285 1537 kind=1 arity=66
+module meta meta.wasm sha256:481fb3429f0c7a3c2979dd4871ce678beb241889ecb403742fcdd207b5f94dc4 1035 kind=0
+module fn fn.wasm sha256:688f3c1adde8d5698a0592e3270a8dfa15c2bbfbb3db03b861a01cef82b5ea9a 1761 kind=1 arity=66
 leaf meta 0 "eve.atom/applied-request-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,30 +17,33 @@ leaf meta 9 "The highest seq of CLIENT's requests (*request-id*) the journaled D
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01domain"
 leaf meta 12 "\x01client"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay--965737891"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:vs-lay--1739884453"
 leaf fn 3 "\x02:domain-state"
 leaf fn 4 "vs.core/rt-field2"
 leaf fn 5 "\x02:journal"
-leaf fn 6 "get"
-leaf fn 7 "seq?"
-leaf fn 8 "seq-to-map-for-destructuring"
-leaf fn 9 "\x02:rids"
-leaf fn 10 "\x02:log"
-leaf fn 11 "deref"
-leaf fn 12 "eve.jlog/recovery-prefix"
-leaf fn 13 "seq"
-leaf fn 14 "first"
-leaf fn 15 "next"
-leaf fn 16 "eve.jlog/logical"
-leaf fn 17 "eve.jlog/fold-rids"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "reset!"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "seq?"
+leaf fn 9 "seq-to-map-for-destructuring"
+leaf fn 10 "\x02:rids"
+leaf fn 11 "\x02:log"
+leaf fn 12 "deref"
+leaf fn 13 "eve.jlog/recovery-prefix"
+leaf fn 14 "seq"
+leaf fn 15 "first"
+leaf fn 16 "next"
+leaf fn 17 "eve.jlog/logical"
+leaf fn 18 "eve.jlog/fold-rids"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "vs.core/rt-reset-door"
+leaf fn 21 "vs.core/prog--reset!--2"
 inline eve.atom/jlog-applied-seq
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

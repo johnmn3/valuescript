@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/parse-protocol-impls
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:6fc3a4f86ed31f11f70cb9e72e4a7e712ccbf63d3b52d246e366e6a81663b68e 893
-module meta meta.wasm sha256:03c6f2701b16f0809e7ba42920488249e10533426496761fd79e2423343a54b0 896 kind=0
-module fn fn.wasm sha256:8a61e56a7edad5ce8a2aae5a7b2a27ed90ec32233df24b9482bd1db9ec1524e7 1795 kind=1 arity=65
+module meta meta.wasm sha256:7bc209c6a42e8adb9fa4304ec55074a2dee8b02379e9b638818e748e60f53418 910 kind=0
+module fn fn.wasm sha256:6e0fdb2240bcc2cf473d3ba4218682a55cfc78070aa5e9d4f6e16d834244d60d 1849 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/parse-protocol-impls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Parse body into [{:protocol sym :methods [{:name sym :args vec :body list}]}]"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01body"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "transient"
 leaf fn 1 "empty?"
 leaf fn 2 "persistent!"
@@ -31,13 +32,14 @@ leaf fn 7 "rest"
 leaf fn 8 "\x02:protocol"
 leaf fn 9 "\x02:methods"
 leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "conj!"
-leaf fn 12 "seq?"
-leaf fn 13 "lookup-value"
-leaf fn 14 "\x02:name"
-leaf fn 15 "\x02:args"
-leaf fn 16 "second"
-leaf fn 17 "\x02:body"
-leaf fn 18 "update"
+leaf fn 11 "vs.core/rt-conj-door"
+leaf fn 12 "vs.core/prog--conj!--2"
+leaf fn 13 "seq?"
+leaf fn 14 "lookup-value"
+leaf fn 15 "\x02:name"
+leaf fn 16 "\x02:args"
+leaf fn 17 "second"
+leaf fn 18 "\x02:body"
+leaf fn 19 "update"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

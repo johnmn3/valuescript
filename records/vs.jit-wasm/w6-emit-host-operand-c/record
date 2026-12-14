@@ -2,32 +2,32 @@ vs-record 1
 name vs.jit-wasm/w6-emit-host-operand-c
 source src/vs/jit_wasm.vs
 span sha256:ecf106ecede85829f9e4c5cd054cbace49372eda2874d2808c6fb9d8372d0a58 1394
-module fn fn.wasm sha256:0d7350c2b111359761c06345feb0938ebf7e6e4b93421bd7c54872b8938ea441 2525 kind=1
+module fn fn.wasm sha256:08958c8314c4624c5f2cb31c7b3f8aeaebe820571b572261a51b7f89261852d7 2532 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/-w1istr"
 leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "vs.jit.wasm-builder/i32-const"
-leaf fn 6 "\x02:ok"
-leaf fn 7 "vs.jit-wasm/rt-pos-enter"
-leaf fn 8 "vs.jit-wasm/w5-emit-typed-node"
-leaf fn 9 "vs.jit-wasm/w5-ah-hook"
-leaf fn 10 "vs.jit-wasm/rt-pos-leave"
-leaf fn 11 "vs.jit-wasm/boolbox-abi"
-leaf fn 12 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 13 "vs.jit-wasm/boxnil-fi"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 15 "vs.jit-wasm/boxbool-fi"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 8 "\x02:ok"
+leaf fn 9 "vs.jit-wasm/rt-pos-enter"
+leaf fn 10 "vs.jit-wasm/w5-emit-typed-node"
+leaf fn 11 "vs.jit-wasm/w5-ah-hook"
+leaf fn 12 "vs.jit-wasm/rt-pos-leave"
+leaf fn 13 "vs.jit-wasm/boolbox-abi"
+leaf fn 14 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 15 "vs.jit-wasm/w5-canon-box-kind"
 leaf fn 16 "vs.jit-wasm/uni-flag"
 leaf fn 17 "vs.jit-wasm/w5-emit-box-num-runtime"
 inline vs.jit-wasm/w1-emit-interned
-inline vs.jit-wasm/w5-canon-box-kind
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/w6-mt-host-f64
 inline vs.jit-wasm/w6-string-literal?
 inline vs.jit-wasm/wh-fi-box-f64
 inline vs.jit-wasm/wh-fi-box-i32
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

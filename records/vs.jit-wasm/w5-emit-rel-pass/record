@@ -2,11 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rel-pass
 source src/vs/jit_wasm.vs
 span sha256:f25bec1385634edc7297e7042cb8d61a91d53024fb4c826022c0d2fb0c2e85a8 230
-module fn fn.wasm sha256:e1114038bfb4836ff729d1ebc45d268592e29aff31068bef12ada6fb369f433c 626 kind=1
+module fn fn.wasm sha256:98db7dc6ab1c1c192239a4f1a5bac0f4f0ca610b21f28b02b532a6a6d87b7631 1161 kind=1
 leaf fn 0 "vs.jit-wasm/windex"
-leaf fn 1 "vs.jit.wasm-builder/local-get"
-leaf fn 2 "vs.jit-wasm/w5-env-get"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/w5-env-get"
+leaf fn 5 "\x02:ok"
 inline vs.jit-wasm/w5-hold-fi
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

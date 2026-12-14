@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/buf-raw
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:48ae192b576686e2a1ed59fe952c837b50aa39998d48b2c9e197ce0db29f61f4 104
-module meta meta.wasm sha256:878b8f9dd4be6254aef4b5c91a62fd44e8a974c6f063765172b52d62bf2f48c3 841 kind=0
-module fn fn.wasm sha256:6b9d308abc11d34e3d899595fe16b1908741b045b62b731a630ccbe9ac90fee9 458 kind=1 arity=65
+module meta meta.wasm sha256:0c0abbcdb22b074c5be80147022eab9d801c5c9d15d329b20d45dcb1c53960c8 855 kind=0
+module fn fn.wasm sha256:aa0b68f0533e6dec0bbfb50ed74c2c826f5b5ab06d266d48a441c5ecf1ea074e 541 kind=1 arity=65
 leaf meta 0 "eve.flat-io/buf-raw"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,12 +16,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The writer's host bytes so far (its whole buffer; buf-pos of them written)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01w"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:b"
-leaf fn 1 "get"
-leaf fn 2 "deref"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

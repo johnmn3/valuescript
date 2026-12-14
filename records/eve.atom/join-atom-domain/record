@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/join-atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:8dba670fc500c9d9fc5e9d12a6eff5b174f5560226fa489b1a05b07eee4a62da 153
-module meta meta.wasm sha256:f1900bb6d6599cec82864b7e0adc4642a9200b1cd4194bfbb84ba656aa20e992 860 kind=0
+module meta meta.wasm sha256:1225a24161f20f9e1335cc009dd61eb18ab6e1b5b911dec58d595dc90c6ee33d 874 kind=0
 module fn fn.wasm sha256:6db53c2a0ebc2d7b9458b3f0e70663ca9436a257faeb5df00b171b6863b0fd07 496 kind=1 arity=65
 leaf meta 0 "eve.atom/join-atom-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Join an existing mmap domain at base-path (prefer persistent-atom-domain)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01base-path"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq-rest"
 leaf fn 1 "eve.atom/persistent-atom-domain"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

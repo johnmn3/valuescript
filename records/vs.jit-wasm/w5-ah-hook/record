@@ -2,16 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-ah-hook
 source src/vs/jit_wasm.vs
 span sha256:a3cdcb55321c28850d0f41f1f248ed5fec09d6dd28dbfb001bf56fb5f2524911 302
-module fn fn.wasm sha256:e3fe651ef29460730cb8d447681287f1f9ff19e23a485ee910385e98cb3407e3 1387 kind=1
+module fn fn.wasm sha256:456454b6858566513e5d1eaaffcdc9bc59ca93d1e2fc05e520198251b4faa82d 1675 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-ah-cand-kind?"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 4 "vs.jit-wasm/numbox-scratch"
-leaf fn 5 "vs.jit-wasm/w5-guard-count"
-leaf fn 6 "vs.jit.wasm-builder/local-tee"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 5 "vs.jit-wasm/numbox-scratch"
+leaf fn 6 "vs.jit-wasm/w5-guard-count"
 inline vs.jit-wasm/w5-ah-base
 inline vs.jit-wasm/w5-emit-hold
 inline vs.jit-wasm/w5-hold-mt?
+inline vs.jit.wasm-builder/local-tee
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

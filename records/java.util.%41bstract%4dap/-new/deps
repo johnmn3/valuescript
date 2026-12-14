@@ -1,0 +1,5 @@
+atom
+java.util.AbstractMap/-empty-state
+vs.core/rt-kvmap-own
+vs.interop/new-object
+vs.macros/defn-core

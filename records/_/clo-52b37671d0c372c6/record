@@ -1,0 +1,12 @@
+vs-record 1
+name clo-52b37671d0c372c6
+source vendor/eve/src/eve/array.cljc
+span sha256:15fbdc9b4f454b9badfac5a37629b34229c4d3df71507434a1ab8762baded536 694
+module clo-52b37671d0c372c6 clo-52b37671d0c372c6.wasm sha256:52f94d96a7c8e8380d162b082cbe2f5328c9601690e7f188a5677e7ee047ac1b 641 kind=1 cid=clo-52b37671d0c372c6 capc=0 argc=2 arity=66
+leaf clo-52b37671d0c372c6 0 "\x02:vs-reify"
+leaf clo-52b37671d0c372c6 1 "vs.core/rt-get-door"
+leaf clo-52b37671d0c372c6 2 "vs.core/prog--get--2"
+leaf clo-52b37671d0c372c6 3 "-root-header-off"
+leaf clo-52b37671d0c372c6 4 "apply"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

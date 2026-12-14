@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_hm_get3
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:aa47c2ebaa83b25e0594abbaf4c5ee983370f9a8a4bb88d6e5769eec771bdd8b 1413
-module kbody k1.body sha256:502f631db88f889001100365be2e07defa49e1810a2644e3c1c75ab7d6bce82d 259 mode=k1
+module kbody k1.body sha256:3702f8c83e8fc553b776b030d21e105590b325191b32f7290f8b8cb33f8ffbd5 259 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-hm-get3"
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

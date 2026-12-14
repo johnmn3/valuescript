@@ -1,0 +1,8 @@
+java.util.AbstractCollection/-has-method?
+java.util.AbstractCollection/-shim?
+nil?
+not
+vs.interop/throw!
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

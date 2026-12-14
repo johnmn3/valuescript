@@ -1,0 +1,11 @@
+deref
+into
+java.lang.System/defaults
+java.lang.System/overrides
+java.lang.System/property
+merge
+nil?
+remove
+second
+vs.core/rt-kvmap-own
+vs.macros/defn-core

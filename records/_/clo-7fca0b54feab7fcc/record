@@ -1,0 +1,12 @@
+vs-record 1
+name clo-7fca0b54feab7fcc
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:b84b5c2fdbf65cce932d44c47799d632a500025bb93361c90677093299a8a799 2061
+module clo-7fca0b54feab7fcc clo-7fca0b54feab7fcc.wasm sha256:011412f257ecd3b6a565430e2b5b5af7e703f37c407c9102a0df14a62b1ad8e3 612 kind=1 cid=clo-7fca0b54feab7fcc capc=0 argc=2 arity=66
+leaf clo-7fca0b54feab7fcc 0 "\x02:keyword"
+leaf clo-7fca0b54feab7fcc 1 "vs.core/rt-get-door"
+leaf clo-7fca0b54feab7fcc 2 "vs.core/prog--get--2"
+leaf clo-7fca0b54feab7fcc 3 "identity"
+leaf clo-7fca0b54feab7fcc 4 "vs.core/rt-vec-lit"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

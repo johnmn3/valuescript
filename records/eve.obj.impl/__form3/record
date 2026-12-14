@@ -1,0 +1,10 @@
+vs-record 1
+name eve.obj.impl/__form3
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:f7e71e001b85d1d78e81fedda474e6958e46db1fcc46dabad127c3f98139bcb8 196
+module meta meta.wasm sha256:aa4fb5424a0782d46f00158f3a9e0e4b267ebc450f729ea65da8cc3838ee9136 484 kind=0
+leaf meta 0 "eve.obj.impl/align-offset"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

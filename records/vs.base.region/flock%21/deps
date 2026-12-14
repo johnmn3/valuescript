@@ -1,0 +1,12 @@
+=
+not
+vs.base.region/EACCES
+vs.base.region/EAGAIN
+vs.base.region/OP_FLOCK
+vs.base.region/check!
+vs.base.region/errno
+vs.base.region/failed?
+vs.base.region/request!
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

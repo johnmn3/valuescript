@@ -2,24 +2,25 @@ vs-record 1
 name eve.thread.descriptor/transitions
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:9cdf7037e57b3b9a6d5b756fadcb9d785e493e8036267bbadb7bb0716fcfb755 413
-module value value.wasm sha256:f3f6260dc7f008cdda9f41dd2a58ebce35429ed48aab33566cb3964980c7045e 866 kind=2
+module value value.wasm sha256:e6568773816ff49f179a5bea2ccf22732f1821ac44cc04b27a71b8d7171990f3 868 kind=2
 module meta meta.wasm sha256:9b6395304d46ab53d9270eb9135bf0752bf186521f1a5d52abf0d230b9e71366 760 kind=0
 leaf value 0 "eve.thread.descriptor/transitions"
 leaf value 1 "\x02:queued"
-leaf value 2 "\x02:running"
-leaf value 3 "\x02:cancelled"
-leaf value 4 "\x02:blocked"
-leaf value 5 "\x02:done"
-leaf value 6 "\x02:failed"
-leaf value 7 "\x02:submit"
-leaf value 8 "\x02:claim"
-leaf value 9 "\x02:cancel"
-leaf value 10 "\x02:block"
-leaf value 11 "\x02:unblock"
-leaf value 12 "\x02:complete"
-leaf value 13 "\x02:adopt"
-leaf value 14 "zipmap"
-leaf value 15 "vs.core/rt-def-set!"
+leaf value 2 "vs.core/rt-vec-lit"
+leaf value 3 "\x02:running"
+leaf value 4 "\x02:cancelled"
+leaf value 5 "\x02:blocked"
+leaf value 6 "\x02:done"
+leaf value 7 "\x02:failed"
+leaf value 8 "\x02:submit"
+leaf value 9 "\x02:claim"
+leaf value 10 "\x02:cancel"
+leaf value 11 "\x02:block"
+leaf value 12 "\x02:unblock"
+leaf value 13 "\x02:complete"
+leaf value 14 "\x02:adopt"
+leaf value 15 "zipmap"
+leaf value 16 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.descriptor/transitions"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -34,4 +35,4 @@ leaf meta 10 "zipmap"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

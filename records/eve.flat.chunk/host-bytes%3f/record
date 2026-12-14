@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/host-bytes?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c0c46fb6f1afa3ec26b3fe194261fbf862dbada51e58b4c190db27cad6c03025 338
-module meta meta.wasm sha256:565ed8eb80dadbecadb4b530526d9f9d9f5d09518aaac650c46efda9cb8d27b3 1115 kind=0
+module meta meta.wasm sha256:9dfec6053d5bb60750d1c5fcce4eb355a24ccc1b4702cce6d65d077969afb802 1129 kind=0
 module fn fn.wasm sha256:80b3a69ea07747f8669a7736ae6c62f94067eae7a849bdee4cb99d7203993952 1393 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/host-bytes?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "x is a host byte array: the test the flat writer and reader use wherever a value itself might be chunk bytes\x0a   (eve.encoding/byte-array?, the host's answer: the JVM's [B, a Uint8Array, a CLR byte array, a byte array of\x0a   eve.host on clojerl, the subtype-2 arrays of jank and glojure)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "[B"
 leaf fn 1 "vs.interop/for-name"
 leaf fn 2 "map?"
@@ -36,4 +37,4 @@ leaf fn 11 "first"
 leaf fn 12 "rest"
 inline eve.encoding/byte-array?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

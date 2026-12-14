@@ -2,7 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-emit-f64-toint32
 source src/vs/jit_wasm.vs
 span sha256:78403ae8e17bb9fe55d34c322d6665a711d979d75306235181f99ba1f0acfad2 178
-module fn fn.wasm sha256:ac4cdf31b8065ac19b790e06e8ef2ef15bffae5ad94a8ed218deb98ee6259d64 395 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+module fn fn.wasm sha256:570cee07af8ba523f75f77dc05af68e1ce009cd42ce30821620803a81b2a38e8 449 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "\x02:ok"
+inline vs.jit.wasm-builder/wasm-buffer-byte
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ty-arity-pick
+source src/vs/analyzer.vs
+span sha256:fdcf350fb3098aca526be349c47cbc9f95552d74f39115906d978444c107c5eb 419
+module fn fn.wasm sha256:dc59dfa96eec19292b81d11cc631f7ccb8076fcdb3d6a46e186f21c7040003e3 1337 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "some?"
+leaf fn 4 "less-or-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,13 +2,16 @@ vs-record 1
 name vs.jit-wasm/w5-canon-box
 source src/vs/jit_wasm.vs
 span sha256:4007c077d6e404ffac1daf06137e556dbaecb3d6cb6bc24145489ea1c3bec922 344
-module fn fn.wasm sha256:18fb79e42934ff3518da4d48835d146c251289a671bad87cfddf823eccaf7600 748 kind=1
+module fn fn.wasm sha256:993cd286f5a2462e482d6416dd2e6e099d530f9d41458c5a689c9b81a44aefd0 1519 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/boxnil-fi"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 5 "vs.jit-wasm/boxbool-fi"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "\x02:ok"
+leaf fn 7 "vs.jit-wasm/boxbool-fi"
 inline vs.jit-wasm/w5-nil-literal?
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

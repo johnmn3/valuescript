@@ -1,0 +1,13 @@
+vs-record 1
+name clo-edc0906a8568aa5e
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:b1bc184e8287e8dd605587cf9b2b91770d3c4507c9617ebacc25fb843b9e05e2 454
+module clo-edc0906a8568aa5e clo-edc0906a8568aa5e.wasm sha256:bca85187e53b771fd49410da70e524cfc3be2374a2e0bbf917e95dad42625875 630 kind=1 cid=clo-edc0906a8568aa5e capc=0 argc=1 arity=65
+leaf clo-edc0906a8568aa5e 0 "\x02:key"
+leaf clo-edc0906a8568aa5e 1 "vs.core/rt-get-door"
+leaf clo-edc0906a8568aa5e 2 "vs.core/prog--get--2"
+leaf clo-edc0906a8568aa5e 3 "identity"
+leaf clo-edc0906a8568aa5e 4 "\x02:fp"
+leaf clo-edc0906a8568aa5e 5 "vs.core/rt-vec-lit"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
++
+<
+aset
+bit-and
+inc
+make-array
+str
+subs
+unsigned-bit-shift-right
+vs.macros/dotimes-core
+vs.macros/when-core
+vs.toolchain.sha256/hex-digits

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-7066a969aa35b575
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:2bb69986670411e69c51b6c03832ae052e77ba378e2b2e488f091b991ab98de0 4926
+module clo-7066a969aa35b575 clo-7066a969aa35b575.wasm sha256:f1a0abee51bec06458e97a73322bd6195fe1a6a44df7e95f6b1f8f4eb581465c 606 kind=1 cid=clo-7066a969aa35b575 capc=3 argc=0 arity=67
+leaf clo-7066a969aa35b575 0 "clo-f2e056874fd0d071"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

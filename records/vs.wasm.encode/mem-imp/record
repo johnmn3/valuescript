@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/mem-imp
 source src/vs/wasm/encode.vs
 span sha256:e65d98236912f4acb18d323746106143a501431a4daa88c9d289c54ed4d86b33 187
-module fn fn.wasm sha256:d17cfc32904a614decd2073a7d4b9c529531c29d39c75a6e8717ff560bf01f0c 1237 kind=1
+module fn fn.wasm sha256:eb6a40681eda5e746d5ed98f9f97a119e3d05c273617061aaea22dfda1405bbc 1259 kind=1
 leaf fn 0 "env"
 leaf fn 1 "vs.wasm.encode/name-bytes"
 leaf fn 2 "memory"
@@ -19,8 +19,9 @@ leaf fn 12 "vs.wasm.encode/__vs-rt-strleaf"
 leaf fn 13 "vs.wasm.encode/__vs-rt-strput"
 leaf fn 14 "identity"
 leaf fn 15 "I memory env memory"
+leaf fn 16 "vs.core/rt-vec-lit"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/od-byte-str
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

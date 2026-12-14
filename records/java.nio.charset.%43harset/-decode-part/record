@@ -2,8 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/-decode-part
 source src/java/nio/charset/Charset.vs
 span sha256:85bb4f8c8382e16fa178bd2d549e8574288c424597e4a138babeffd84f4107a8 1197
-order 1000000
-module fn fn.wasm sha256:a835dca006cd2659cc1d53b51f100fcf101e5bf21871035513b39091e79c6c7e 3775 kind=1 arity=67
+module fn fn.wasm sha256:21f1ff4ccc96f9ae2451ccd528b0f708e9a7c6e512f0f7c408ad47f76c930774 3761 kind=1 arity=67
 leaf fn 0 "UTF-8"
 leaf fn 1 "values-equal"
 leaf fn 2 "count"
@@ -48,4 +47,4 @@ leaf fn 40 "\x02:cause"
 leaf fn 41 "vs.core/rt-kvmap-own"
 leaf fn 42 "throw-error"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

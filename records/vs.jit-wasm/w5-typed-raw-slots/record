@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-raw-slots
+source src/vs/jit_wasm.vs
+span sha256:12df30a71077030d6feb7b91315fe09042b89e18487bfa3d133d4c98a38c30d2 487
+module fn fn.wasm sha256:caf2410f9dc077ac5579f8728a7ce6217ccd13f4f4b40e778f83c0ca62b9707d 2744 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "vs.jit-wasm/w5-env-get"
+leaf fn 3 "values-equal"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.core/rt-setof-own"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "less-than"
+leaf fn 8 "double"
+leaf fn 9 "long"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+inline vs.jit-wasm/w5-guard-amask
+inline vs.jit-wasm/w5-guard-dmask
+inline vs.jit-wasm/w5-guard-has?
+inline vs.jit-wasm/w5-guard-mask
+inline vs.jit-wasm/w5-guard-smask
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

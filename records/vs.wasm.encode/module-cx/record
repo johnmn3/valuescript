@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/module-cx
 source src/vs/wasm/encode.vs
 span sha256:c1cfd193efe046b711d5dff53261e16751727bf95b7462e479cc463e8b486672 719
-module fn fn.wasm sha256:d59aa708cc680fbb51498a5f1810a13ef66a7e40ba2978d5247c6b7a23b4941f 4617 kind=1
+module fn fn.wasm sha256:204463d57806595f918c048d9406e05cd89f6aedb082e10deeed36cb50ef32cd 4633 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
 leaf fn 2 "\x01wasm\x00global"
@@ -27,9 +27,10 @@ leaf fn 20 "vs.compiler-utils/acc+"
 leaf fn 21 "vs.compiler-utils/acc-list"
 leaf fn 22 "identity"
 leaf fn 23 "vs.compiler-utils/acc-vec"
+leaf fn 24 "vs.core/rt-vec-lit"
 inline vs.wasm.encode/global-type
 inline vs.wasm.encode/item
 inline vs.wasm.encode/lst
 inline vs.wasm.encode/vform
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

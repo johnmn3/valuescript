@@ -28,7 +28,7 @@ shas=$({ grep -oE ':sha256 "[0-9a-f]{64}"' "$man" | grep -oE '[0-9a-f]{64}' | gr
 # read the first's ref as "the branch already holds it" and published a tree without the jars)
 cache="$store/.git-cache/$(printf '%s' "$remote" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-16)"
 mkdir -p "$store/sha256"
-[ -d "$cache" ] || { mkdir -p "$(dirname "$cache")" && git init -q --bare "$cache"; }
+[ -f "$cache/HEAD" ] || { mkdir -p "$(dirname "$cache")" && git init -q --bare "$cache"; }
 have_branch=0
 # A CI runner's token reaches the bare cache too: actions/checkout keeps its auth header in the checkout's own config,
 # which a --git-dir fetch of a private remote never reads ("has no r8-artifacts/records-image": engine-prebuilt run

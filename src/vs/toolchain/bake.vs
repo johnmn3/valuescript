@@ -1775,7 +1775,8 @@
 
 (def def-literal-sources ["reader.vs" "ir.vs" "analyzer_scope.vs" "macros.vs" "analyzer.vs" "core.vs"
                           "jit/wasm_numtype.vs" "jit/wasm_builder.vs" "jit_wasm.vs" "jit/runtime_abi.vs"
-                          "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"])
+                          "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"
+                          "toolchain/sha256.vs" "meter/schedule.vs" "cost/axioms.vs" "cost/infer.vs"])
 
 (defn def-literal-forms
   "a source's top-level `(def NAME <int>)` forms, then its `(def NAME (atom <int>))` forms, each [ns/NAME value atom?]"

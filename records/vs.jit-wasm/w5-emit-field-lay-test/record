@@ -2,11 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field-lay-test
 source src/vs/jit_wasm.vs
 span sha256:dd66a318ff1ca07ce3cc7d67b0c018ee3a201ef27eb560e8b0e6cf76a3d9bed5 205
-module fn fn.wasm sha256:f41a5c0897a46da8a5881fb79b6ccd56e8e01b5e13c5ca7810a6d4add32099ee 527 kind=1
-leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "vs.jit.wasm-builder/i32-load"
-leaf fn 2 "vs.jit-wasm/w6-mt-host"
-leaf fn 3 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 4 "vs.jit.wasm-builder/i32-eq"
-layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+module fn fn.wasm sha256:d11ac19bd857e53afb9366abde5be25508a7f7c481b3e252dcfa23f02385815a 934 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit.wasm-builder/i32-load"
+leaf fn 4 "vs.jit-wasm/w6-mt-host"
+leaf fn 5 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 6 "\x02:ok"
+inline vs.jit.wasm-builder/i32-eq
+inline vs.jit.wasm-builder/local-get
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,17 +2,20 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-pred
 source src/vs/jit_wasm.vs
 span sha256:3f5d98d40fe2fb8e905e6a2b39af79301090adce157486395771bb8171110311 580
-module fn fn.wasm sha256:89526c825bf584a9244894afdc917f1774f08728b042eddf59ca896ff7395e1b 1536 kind=1
+module fn fn.wasm sha256:b9fa818b2babcf5263631c0631fb17616df19bc0752a4f5c682a44ff389bfd99 1671 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
 leaf fn 3 "vs.jit-wasm/w5-emit-rung"
 leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 7 "vs.jit.wasm-builder/f64-const"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 7 "\x02:ok"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-put-f64"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
+inline vs.jit.wasm-builder/f64-const
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

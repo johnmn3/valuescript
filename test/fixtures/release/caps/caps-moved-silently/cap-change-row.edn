@@ -1,0 +1,1 @@
+{:at "0.9.4" :library "fixture/pure" :added #{"wasi:cli/environment"} :removed #{} :by "fixture" :why "caps-moved-silently: the row that makes the move legitimate (:from and :to are the two caps entry shas, filled in by the test)"}

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.serialize/__form108
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:19d79da5fa42c49fc68db3e98ac2ec2eee3f17c7bf3db38dff2a6fb6ec90d43d 140
+module meta meta.wasm sha256:4ba8eaf82a170ddd672136f6117dd19a5316a9d15883a8180e2ee0d8cf7f53fb 506 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/get-header-disposer"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

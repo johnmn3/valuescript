@@ -2,23 +2,24 @@ vs-record 1
 name clojure.lang.ExceptionInfo/__form1
 source src/clojure/lang/ExceptionInfo.vs
 span sha256:4a156c8f8521ae5cd48a81a02c9f8bee60bfe5c08530e6357dd01decf41fb8bb 402
-module meta meta.wasm sha256:2668fdd1d51fc7403fc1015ac283bd4f1932effc017db614f6cbcaa40cbce976 1009 kind=0
+module meta meta.wasm sha256:cea95505ba8a135fb1bbda241eaf91564c163d565b149d4e8233827c02988765 1023 kind=0
 leaf meta 0 "clojure.lang.ExceptionInfo"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.RuntimeException"
 leaf meta 3 "\x02:interfaces"
 leaf meta 4 "clojure.lang.IExceptionInfo"
-leaf meta 5 "\x02:ctor"
-leaf meta 6 "clo-a182d48061ef8d78"
-leaf meta 7 "clo-bc8a46716ae4805c"
-leaf meta 8 "cons"
-leaf meta 9 "make-arity-fn"
-leaf meta 10 "\x02:methods"
-leaf meta 11 "getData"
-leaf meta 12 "clo-d6e4c18c57a2c8f2"
-leaf meta 13 "toString"
-leaf meta 14 "clo-8663299245886f6f"
-leaf meta 15 "vs.core/rt-kvmap-own"
-leaf meta 16 "vs.interop/register-class!"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-a182d48061ef8d78"
+leaf meta 8 "clo-bc8a46716ae4805c"
+leaf meta 9 "cons"
+leaf meta 10 "make-arity-fn"
+leaf meta 11 "\x02:methods"
+leaf meta 12 "getData"
+leaf meta 13 "clo-d6e4c18c57a2c8f2"
+leaf meta 14 "toString"
+leaf meta 15 "clo-8663299245886f6f"
+leaf meta 16 "vs.core/rt-kvmap-own"
+leaf meta 17 "vs.interop/register-class!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

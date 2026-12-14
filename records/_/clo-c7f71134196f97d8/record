@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c7f71134196f97d8
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module clo-c7f71134196f97d8 clo-c7f71134196f97d8.wasm sha256:f6bb91eeb59665b36d51cbbd9748275fb575ae28dfb9f6c2a01b47aa4186f33a 636 kind=1 cid=clo-c7f71134196f97d8 capc=2 argc=1 arity=67
+leaf clo-c7f71134196f97d8 0 "-obj-array-parts"
+leaf clo-c7f71134196f97d8 1 "vs.core/rt-get-door"
+leaf clo-c7f71134196f97d8 2 "vs.core/prog--get--2"
+leaf clo-c7f71134196f97d8 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

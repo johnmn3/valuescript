@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-load
 source src/vs/jit_wasm.vs
 span sha256:fe35fa6024281042056755ef070521676df236cedec17888389101270eae811f 583
-module fn fn.wasm sha256:675339e6f4b422d9b8593b6cafbcddab0095bd469326b633ed8b1ec051843ca0 2189 kind=1
+module fn fn.wasm sha256:cb21289fafcb7c80df1f4b453e20fdf7591b26084342fae4757dfd908f0e80cd 2060 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/uni-callee-name"
@@ -11,25 +11,23 @@ leaf fn 4 "args"
 leaf fn 5 "vs.jit-wasm/ir-get"
 leaf fn 6 "vs.jit-wasm/w6-mt-host"
 leaf fn 7 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 8 "vs.jit.wasm-builder/local-set"
-leaf fn 9 "vs.jit-wasm/w5-emit-mmap-addr-test"
-leaf fn 10 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 11 "vs.jit.wasm-builder/local-get"
-leaf fn 12 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 13 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 15 "vs.jit.wasm-builder/i32-load"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 18 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 20 "vs.jit-wasm/-wcoff"
-leaf fn 21 "vs.jit-wasm/wu-fi-d1"
-leaf fn 22 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 9 "vs.core/rt-drop-own"
+leaf fn 10 "vs.jit-wasm/w5-emit-mmap-addr-test"
+leaf fn 11 "vs.jit-wasm/w5-emit-mmap-addr"
+leaf fn 12 "vs.jit-wasm/w5-emit-mmap-op-i32"
+leaf fn 13 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 14 "vs.jit-wasm/-wcoff"
+leaf fn 15 "vs.jit-wasm/wu-fi-d1"
+leaf fn 16 "vs.jit-wasm/w5-emit-dcall"
 inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/w5-emit-mmap-addr
-inline vs.jit-wasm/w5-emit-mmap-op-i32
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-rung-op
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-set
+inline vs.jit.wasm-builder/wasm-buffer-call
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

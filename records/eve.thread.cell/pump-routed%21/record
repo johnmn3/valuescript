@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/pump-routed!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:53307b4620fff15d9bfd19c1516444f644f6a0ce7411f634a0bec7545f683124 615
-module meta meta.wasm sha256:6f799d99ff3157ef1f7a82c0fcd97817b738ee18b59f23ce0002b270d98ed896 943 kind=0
+module meta meta.wasm sha256:43e1de041290cd32aeb40f5f42e671c22fa699e3864ad306ce37f19e58dc60a7 957 kind=0
 module fn fn.wasm sha256:d082859bf6f2372d9394f5387dbda2e6142c0875b737331b74fe8d7602649551 601 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/pump-routed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A routed pool's thread (an isolate): run what is routed to it until asked to stop, then what is already waiting \xe2\x80\x94\x0a   its pool bound as *pool* throughout."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01pool"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-37f6741e282a416c"
 leaf fn 1 "eve.thread.cell/call-in-loop"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

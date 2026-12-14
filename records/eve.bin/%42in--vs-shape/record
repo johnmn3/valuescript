@@ -3,20 +3,20 @@ name eve.bin/Bin--vs-shape
 source vendor/eve/src/eve/bin.cljc
 span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
 order 1
-module value value.wasm sha256:443108adafc05433474ed857b509baed1b435b3a7a611a93c772c315a8e42289 624 kind=2
+module value value.wasm sha256:9a72189772a94e89855a5b48554bf7a6a55efcd89952b2f50658d481917bfd2a 628 kind=2
 module meta meta.wasm sha256:99e7e467ec45b8d093e95ab363366d2988410b4e4a31f2f5e871c926fb71850e 486 kind=0
-module meta.1 meta.1.wasm sha256:b1b257eab4b838ea1770edfab58ca244ef2d3f8232c6fe3a926ebc18743d3d49 802 kind=0
-module meta.2 meta.2.wasm sha256:e36d80d4457f69e717459e3d698d2262abe0d812b2ff082be1a17471ac777c72 790 kind=0
+module meta.1 meta.1.wasm sha256:a371f030c8546b813394be958c1ad0754b1df5ee93fe470cf2abf4c7ffe4ab8a 799 kind=0
+module meta.2 meta.2.wasm sha256:941944d59c717fb1ead630d098610fd4e67955c34a0fabb1ba2bbafe0f5be7eb 787 kind=0
 module meta.3 meta.3.wasm sha256:df4764bd053638ed93bf8726d6c204e4d1ccceb895ecd3e6253d1412efc15ed7 554 kind=0
-module meta.4 meta.4.wasm sha256:cb56b92e5f8edf76b4266074ea3f716966420652bed960879b4c84624bd99771 853 kind=0
+module meta.4 meta.4.wasm sha256:709f800cf1033d5b4370d30bf80363add34a4f4b4e5a5e2d8417cee17897fe64 867 kind=0
 module meta.5 meta.5.wasm sha256:b53cf3e95bb740b02694f942b7e0db3c5526a88cb597d017bd55dc670f559fdf 554 kind=0
-module meta.6 meta.6.wasm sha256:abb2fc525a72c50bb23e58398fff16c32b9b22710206324fd4401dddcd68817f 1003 kind=0
+module meta.6 meta.6.wasm sha256:184f137886d6642c2efd3e9fe0f2a0d6aa70943fab388da1d1bf8a1a340d3965 1003 kind=0
 module meta.7 meta.7.wasm sha256:695ed3f21212f96781349de77065133337f121f2eae4a96e57569f34acb5b100 554 kind=0
-module meta.8 meta.8.wasm sha256:354008af3568001fc2e09abce73bf64d07c62c84b8ca3d7cf68100e54e431192 893 kind=0
+module meta.8 meta.8.wasm sha256:efdec35aa25141d85683c18058199dc8453f3b2841dd2dd723e563bf811b3a64 893 kind=0
 module meta.9 meta.9.wasm sha256:2575f711c5de591e71156c3e3945425ddfea573ac35fc1c8664ce83e167374e9 551 kind=0
-module meta.10 meta.10.wasm sha256:f1d4617d6a7dd230621566ab12650d79c78fa5b329d659c6ba2958487b0a658d 877 kind=0
+module meta.10 meta.10.wasm sha256:011302b719f30392c4610647e8f027119b2050373a14d734960387a9e3ee3ae5 891 kind=0
 module meta.11 meta.11.wasm sha256:5eefed0870c962ecefa2b50f88000301290eecd7a2ba713b7841a97714ca421c 562 kind=0
-module meta.12 meta.12.wasm sha256:ec7b5e573758ec2941e11a89f0b6ce305f90e16baf0e64eda7082847de178e96 907 kind=0
+module meta.12 meta.12.wasm sha256:b039cee413fb72cb2f6b7207cbde312dba620e8dcdfa02771ccc9f3be2931fb9 907 kind=0
 module meta.13 meta.13.wasm sha256:6bbb7177f0fd1ce9264b09b3312b29488957c76d69eee09d8c142e7a8424ffd1 1319 kind=0
 leaf value 0 "eve.bin/Bin--vs-shape"
 leaf value 1 "eve.bin/Bin"
@@ -26,8 +26,9 @@ leaf value 4 "blk"
 leaf value 5 "off"
 leaf value 6 "n"
 leaf value 7 "pin"
-leaf value 8 "vs.core/prog-h-type-shape!"
-leaf value 9 "vs.core/rt-def-set!"
+leaf value 8 "vs.core/rt-vec-lit"
+leaf value 9 "vs.core/prog-h-type-shape!"
+leaf value 10 "vs.core/rt-def-set!"
 leaf meta 0 "eve.bin/Bin--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -46,9 +47,10 @@ leaf meta.1 11 "\x01blk"
 leaf meta.1 12 "\x01off"
 leaf meta.1 13 "\x01n"
 leaf meta.1 14 "\x01pin"
-leaf meta.1 15 "list"
-leaf meta.1 16 "merge"
-leaf meta.1 17 "vs.core/prog-h-def-meta!"
+leaf meta.1 15 "vs.core/rt-vec-lit"
+leaf meta.1 16 "list"
+leaf meta.1 17 "merge"
+leaf meta.1 18 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.bin/->Bin"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -64,9 +66,10 @@ leaf meta.2 11 "\x01blk"
 leaf meta.2 12 "\x01off"
 leaf meta.2 13 "\x01n"
 leaf meta.2 14 "\x01pin"
-leaf meta.2 15 "list"
-leaf meta.2 16 "merge"
-leaf meta.2 17 "vs.core/prog-h-def-meta!"
+leaf meta.2 15 "vs.core/rt-vec-lit"
+leaf meta.2 16 "list"
+leaf meta.2 17 "merge"
+leaf meta.2 18 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.core/ICounted"
 leaf meta.3 1 "lookup-value"
 leaf meta.3 2 "eve.bin/Bin"
@@ -81,7 +84,7 @@ leaf meta.4 5 "vs.core/rt-win-open"
 leaf meta.4 6 "vs.core/rt-win-q1"
 leaf meta.4 7 "vs.core/rt-win-q2"
 leaf meta.4 8 "eve.core/ICounted"
-leaf meta.4 9 "clo-a997368bb6b92f01"
+leaf meta.4 9 "clo-05b2e8b3797deb36"
 leaf meta.4 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.4 11 "-count"
 leaf meta.4 12 "vs.core/prog-h-ptab-put!"
@@ -102,7 +105,7 @@ leaf meta.6 8 "vs.core/rt-win-open"
 leaf meta.6 9 "vs.core/rt-win-q1"
 leaf meta.6 10 "vs.core/rt-win-q2"
 leaf meta.6 11 "eve.core/IIndexed"
-leaf meta.6 12 "clo-084c2a116e93d22d"
+leaf meta.6 12 "clo-1eae2ac79f773f90"
 leaf meta.6 13 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.6 14 "-nth"
 leaf meta.6 15 "vs.core/prog-h-ptab-put!"
@@ -120,7 +123,7 @@ leaf meta.8 5 "vs.core/rt-win-open"
 leaf meta.8 6 "vs.core/rt-win-q1"
 leaf meta.8 7 "vs.core/rt-win-q2"
 leaf meta.8 8 "eve.core/ISeqable"
-leaf meta.8 9 "clo-3cd53b8d71488ec1"
+leaf meta.8 9 "clo-395646f3651dc9ee"
 leaf meta.8 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.8 11 "-seq"
 leaf meta.8 12 "vs.core/prog-h-ptab-put!"
@@ -138,7 +141,7 @@ leaf meta.10 5 "vs.core/rt-win-open"
 leaf meta.10 6 "vs.core/rt-win-q1"
 leaf meta.10 7 "vs.core/rt-win-q2"
 leaf meta.10 8 "eve.core/IHash"
-leaf meta.10 9 "clo-5716ace35292ad1d"
+leaf meta.10 9 "clo-0b22cb51cc49408c"
 leaf meta.10 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.10 11 "-hash"
 leaf meta.10 12 "vs.core/prog-h-ptab-put!"
@@ -156,7 +159,7 @@ leaf meta.12 5 "vs.core/rt-win-open"
 leaf meta.12 6 "vs.core/rt-win-q1"
 leaf meta.12 7 "vs.core/rt-win-q2"
 leaf meta.12 8 "eve.core/IPrintWithWriter"
-leaf meta.12 9 "clo-b91b9fd87e6da225"
+leaf meta.12 9 "clo-19612b4c5e566f94"
 leaf meta.12 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.12 11 "-pr-writer"
 leaf meta.12 12 "vs.core/prog-h-ptab-put!"
@@ -188,4 +191,4 @@ leaf meta.13 24 "vs.core/rt-kvmap-own"
 leaf meta.13 25 "zipmap"
 leaf meta.13 26 "vs.interop/register-class!"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

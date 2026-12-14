@@ -1,0 +1,14 @@
+*
++
+-
+=
+apply
+clojure.core/str
+cons
+java.lang.Number/digit-chars
+java.lang.Number/two32
+list
+quot
+subs
+vs.macros/and-core
+vs.macros/defn-core

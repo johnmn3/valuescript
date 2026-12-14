@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-acc-j
+source src/vs/jit_wasm.vs
+span sha256:19204063382104555db7cb7ca7269d5e3dbfe08e32320ce277ef14b677ed738d 107
+module fn fn.wasm sha256:c0bfc00f7d76fbba5d77c74a80a4a9cd181ecc2d5a0cda0b341ebb9967daeeeb 2119 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "nth"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

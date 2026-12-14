@@ -1,5 +1,4 @@
 ==
-clojure.core/conj!
 clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
@@ -9,16 +8,20 @@ eve.flat-io/varint
 eve.flat.chunk/off-at
 list
 mapv
-nth
 range
 vs.core/num-add
 vs.core/num-dec
 vs.core/num-inc
 vs.core/num-mul
 vs.core/num-pos?
+vs.core/prog--conj!--2
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
+vs.core/rt-conj-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

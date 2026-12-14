@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/ty-solve-entry
+source src/vs/analyzer.vs
+span sha256:c9b45167b705603fa8275ef4d695384809adbc1e054ad9d8c5461fb6fbe55210 310
+module fn fn.wasm sha256:79073f9c1e458c80ae02f279f8554a46e0fef122b9a00c809704d52e59b01e0c 720 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-kvmap-own"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/ty-preds"
+leaf fn 5 "vs.analyzer/ty-cs-inst"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/ty-resolve-calls!"
+leaf fn 8 "vs.analyzer/ty-generalize"
+leaf fn 9 "vs.analyzer/ty-print"
+leaf fn 10 "identity"
+inline vs.analyzer/ty-final-text
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

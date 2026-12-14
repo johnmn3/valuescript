@@ -14,7 +14,6 @@ eve.host/double-array
 eve.host/int-array
 eve.slab-io/write-bytes!
 list
-nth
 vec
 vs.core/char-count
 vs.core/num-equals
@@ -22,9 +21,12 @@ vs.core/num-inc
 vs.core/num-int
 vs.core/num-lt
 vs.core/num-zero?
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/case-core
 vs.macros/defn-core

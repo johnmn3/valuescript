@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-idoor
 source src/vs/wasm/backend.vs
 span sha256:98a001e5d702efc4d44264ea7d4ea4d4b57ca164066267660b83077231cf0fb2 1406
-module fn fn.wasm sha256:27fec2abbfbd8e47c263bf62dd998accea175a2835781489989cdcb19035ac0b 2676 kind=1
+module fn fn.wasm sha256:3334b628674e58040b78dcae928841c92189a77a5505a3c94c2155e40500af9e 2670 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-idoor-rmt"
 leaf fn 2 "bindings"
@@ -45,4 +45,4 @@ inline vs.jit-wasm/nbinds
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/vt-kw
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

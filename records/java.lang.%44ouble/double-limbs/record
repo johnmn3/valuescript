@@ -2,17 +2,17 @@ vs-record 1
 name java.lang.Double/double-limbs
 source src/java/lang/Double.vs
 span sha256:d6cf5d9d7ec17b36fa8bc0e15f8af1e2159a2223a3917c5290a97bf5a8dcf0d9 808
-order 1000000
-module fn fn.wasm sha256:a030fbbea4eedebb20e95ad94d8b67e32f17bc967739e0452e1fe1a38f91e212 3656 kind=1 arity=65
+module fn fn.wasm sha256:cdb26e2b297eebe6672d2928dd451d243f1501888317a7a0fd6be8629cc52316 3672 kind=1 arity=65
 leaf fn 0 "NaN?"
-leaf fn 1 "less-than"
-leaf fn 2 "values-equal"
-leaf fn 3 "identity"
-leaf fn 4 "nth"
-leaf fn 5 "java.lang.Number/two32"
-leaf fn 6 "lookup-value"
-leaf fn 7 "quot"
-leaf fn 8 "values-not-equal"
-leaf fn 9 "java.lang.Number/two31"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "less-than"
+leaf fn 3 "values-equal"
+leaf fn 4 "identity"
+leaf fn 5 "nth"
+leaf fn 6 "java.lang.Number/two32"
+leaf fn 7 "lookup-value"
+leaf fn 8 "quot"
+leaf fn 9 "values-not-equal"
+leaf fn 10 "java.lang.Number/two31"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

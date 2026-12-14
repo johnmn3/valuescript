@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-vector
 source src/vs/jit_wasm.vs
 span sha256:0be03b8889d330f557f97f452558499760e5423e277af6d1f3f9094d0a4ff980 1441
-module fn fn.wasm sha256:0cec2034672955a7d1b88e859c779f9e735f53a50ace33ccd90d504a0b11a1c3 1566 kind=1
+module fn fn.wasm sha256:2bb5be9997d7039582c67a29431a13902061a92f7d50fa7d35345723c69e4283 1889 kind=1
 leaf fn 0 "vs.jit-wasm/host-call-abi"
 leaf fn 1 "vs.jit-wasm/coll-base"
 leaf fn 2 "values-equal"
@@ -11,14 +11,16 @@ leaf fn 4 "vs.jit-wasm/w5-vlit-n"
 leaf fn 5 "vs.jit-wasm/wext-d-funcidx"
 leaf fn 6 "vs.jit-wasm/w5-vlit-off"
 leaf fn 7 "vs.jit-wasm/w5-emit-vlit"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 9 "items"
-leaf fn 10 "vs.jit-wasm/ir-get"
-leaf fn 11 "vs.jit-wasm/ir-count"
-leaf fn 12 "vs.jit-wasm/w5-emit-coll-item"
-leaf fn 13 "vs.jit-wasm/w6-mt-host"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 9 "vs.core/rt-drop-own"
+leaf fn 10 "items"
+leaf fn 11 "vs.jit-wasm/ir-get"
+leaf fn 12 "vs.jit-wasm/ir-count"
+leaf fn 13 "vs.jit-wasm/w5-emit-coll-item"
+leaf fn 14 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
 inline vs.jit-wasm/w5-coll-root-mt
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

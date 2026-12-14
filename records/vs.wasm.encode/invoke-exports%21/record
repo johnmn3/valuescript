@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/invoke-exports!
 source src/vs/wasm/encode.vs
 span sha256:f6cf7b9507fd4fa3590a0e70eb67481d7e02e38b2ddac065eff4e4185f9e31fa 1468
-module fn fn.wasm sha256:d0aeafdb3af6fc4e283d6d4bfeaf61ffc459f6ed757db4d87cafadf0032c5e26 1418 kind=1
+module fn fn.wasm sha256:b5a44bcb1921e36e70636fbf46427c27be53bd77670ba8b81400f21b713a7c2c 1559 kind=1
 leaf fn 0 "vs.wasm.backend/gap-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -17,7 +17,9 @@ leaf fn 10 "vs.wasm.encode: "
 leaf fn 11 "str"
 leaf fn 12 "vs.core/rt-kvmap-own"
 leaf fn 13 "throw-error"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 15 "vs.core/rt-drop-own"
+inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.wasm.encode/refuse!
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

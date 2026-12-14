@@ -1,0 +1,9 @@
+>
+some?
+vs.core/rt-drop-own
+vs.jit-wasm/w5-ty-def-set!
+vs.jit-wasm/w5-typed-calls-set!
+vs.jit-wasm/w5-typed-def-set!
+vs.jit-wasm/w5-unboxed-set!
+vs.macros/and-core
+vs.macros/defn-core

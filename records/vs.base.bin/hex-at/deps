@@ -1,0 +1,12 @@
++
+<
+apply
+binary-ubyte
+conj!
+inc
+nth
+persistent!
+str
+transient
+vs.base.bin/HEX2
+vs.macros/defn-core

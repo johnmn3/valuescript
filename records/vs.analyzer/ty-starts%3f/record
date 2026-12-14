@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ty-starts?
+source src/vs/analyzer.vs
+span sha256:18b9183e128774eb33fad6a8a4f2dcc2769a54c9949f3f780f54096766c2e2ae 109
+module fn fn.wasm sha256:31b5ba4f8285a74c56bd8e1f922de717d8becf08a00f77b7df2b8618a787cc33 584 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "count"
+leaf fn 2 "subs"
+leaf fn 3 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

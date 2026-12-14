@@ -748,6 +748,42 @@ stays red until unit 1's record channel exists.
   any answer. The rows (u4_labels' three xfail deftests, a-comparator-is-a-reach) and unit 3's three files' counts have not run, because
   a form can run only in the exec-load session (procedure.md section 1 step 2), which needs the :redef dev image: on the :direct pair the loader answers
   E rows for core names (vs.core/rt-var-of, prog-h-ns-load!) at the first ns form. A private redef link is the decommissioned per-change relink.
+
+**The merge of the base (2026-12-14, C's order of 10:56 AM ET): claude/brave-babbage-fnyrq0 @ `9fdefce30cc`, then `8e785842e8b`.**
+- Conflicts: `records/` took the base's side (C: "records: either side"; the probe pair's harvest re-mints every
+  stale one). `src/vs/toolchain/release.vs` keeps the base's `cap-change-refusals` (the chain-following walk, C's
+  2:39 AM ET 12-13 ruling) and unit 4's table (`vs.toolchain.caps`) in `direct-caps`, with the base's dynamic-name
+  fields. `toolchain/release.vs` is the base's: unit 4's `caps-edit` verb wrote the flat `release/caps/<lib>.caps.edn`
+  layout, which the base's G4/G5 `<group>/<lib>` layout and `check-bundle!` refuse, and `caps-change` replaces it
+  (procedure.md §1a step 8). `release/` is the base's, `RELEASE.edn` included: unit 4 moves no caps file.
+- **Tier 1 was red on the merge, and the producer was this list's item 1.** `bin/vs release check --caps` (the pinned
+  tool, the base's hand table), 11:18:44 AM ET: `RELEASE-CHECK-CAPS: FAILED 735 finding(s) over 22719 records ·
+  proven · 225172 ms`. Every one went through the CAPS-LABELS rows: 732 reaches of library vs/analyzer ending
+  `vs.analyzer/caps-label-prefixes -> js/queueMicrotask | js/fetch | js/console | js/Math.random` (6 caps × 121
+  records, plus the 6 of the record itself, through `eo-call -> caps-call-charge! -> caps-label-of`), one unknown
+  name (`caps-label-rows` names `wasi/fd-ready?`, which the base's table does not map) and two dynamic reaches
+  (`caps-call-charge!` and `caps-frame-rows` name `eval`). A record's string constants are leaves, and the proof
+  reads every leaf as a name (release.vs `record-leaves` → `direct-caps`): a row that spells a host name bare makes
+  the analyzer reach what the row only describes.
+- **The fix, at the producer:** every row's name is keyed with a leading newline (`vs.toolchain.caps/compile-key`,
+  written by `rows-def`), and every reader keys the spelling it looks up the same way (`vs.analyzer/caps-key`, in
+  `caps-label-of`, `caps-frame-csv` and `caps-call-charge!`'s eval comparison). No host name, host prefix or dynamic
+  name begins with a newline, under the base's table or unit 4's. The block is regenerated (`bin/vs run
+  toolchain/caps-table.vs write`), so `the-compile-label-block-is-the-table` holds.
+- **Tier 1 was red a second time, in the merge commit's own hook at `9fdefce30cc`:** `RELEASE-CHECK-CAPS: FAILED 123
+  finding(s) over 23218 records · 228518 ms`. Each one was a namespace owned by no library in the caps set:
+  vs.cost.axioms 19, vs.cost.infer 68, vs.meter.schedule 33, vs.toolchain.sha256 3. The base held no records for
+  them and no caps file owned them. C fixed it on the base, at `8e785842e8b` (library vs/cost, `release/caps/vs/cost.caps.edn`,
+  with its RELEASE.edn row; C's release check --caps: OK, 22934 records). The merge took it, so `release/` is the base's
+  at `8e785842e8b`.
+
+**The probe pair's change list, frozen before the build (2026-12-14):** the corpus edits of this tree over the base
+are `src/vs/analyzer.vs` alone (unit 3's analyzer half, merged at `081969460`, and this list's items 1–6 with the
+keyed block above). `src/vs/cap.vs`, `src/vs/host/roots.vs`, `src/vs/toolchain/*` and `toolchain/*` are not corpus.
+The build: `bin/vs build --plan`, then `bin/vs build --link <work>`, alone, in the background, logged. Its tests, with
+the pair as builder in its own `VS_AOT_CACHE`: u4_labels' three xfail rows and `a-comparator-is-a-reach`,
+`test/vs/u4_labels_test.vs`, unit 3's three files, and the 43 E rows re-derived on it.
+
   The xfail rows stay in xfail; nothing is claimed beyond compile.
 ### 3.1 The eval-store unit (assigned by the coordinator, 2026-12-12 8:07 AM ET)
 

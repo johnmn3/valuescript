@@ -2,7 +2,6 @@ vs-record 1
 name java.util.zip.CRC32/-walk
 source src/java/util/zip/CRC32.vs
 span sha256:b686386cb887c95f92e705fc0791c2dd2bced02db253a88f605948e5801d7dd8 346
-order 1000000
 module fn fn.wasm sha256:74bf37f1f8a8460a3ea38d353fb2fbd0908247f461dfdf42739b7fd8ad81dee7 2266 kind=1 arity=68
 leaf fn 0 "java.util.zip.CRC32/-table"
 leaf fn 1 "lookup-value"
@@ -12,4 +11,4 @@ leaf fn 4 "nth"
 leaf fn 5 "quot"
 leaf fn 6 "java.util.zip.CRC32/-p32"
 layout value collection
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

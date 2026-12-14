@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Arrays/__form23
+source src/java/util/Arrays.vs
+span sha256:5da395e84d1573f9f14a70fda7657af31af54c0983c132a1d87588987fe54899 593
+module meta meta.wasm sha256:5487e3c2e0c091f635c4a6c8bb98a24ebf4f74bb92163da22e04eb66868de8c4 488 kind=0
+leaf meta 0 "java.util.Arrays/binarySearch"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

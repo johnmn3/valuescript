@@ -2,14 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-vals-raw
 source src/vs/jit_wasm.vs
 span sha256:e8476bedfef3c137f7247bd12b75881f5e78124b5f09971da908892320513f96 220
-module fn fn.wasm sha256:4a306407b729a04e5c6260b07b693b2cbdc0ff3f8f3167835cb6f00b0703c99e 1063 kind=1
+module fn fn.wasm sha256:a40ffbcb577cdbad4c5edaf4abbaaabf225653984645278fea7474996d10db43 1096 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "vs.jit-wasm/w5-emit-rung"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 5 "vs.core/rt-drop-own"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-op
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

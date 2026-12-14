@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rngs-widen
 source src/vs/jit_wasm.vs
 span sha256:01733d196bdaf8a17d21d03e1bc460d31a8890819c4adcbffeba393e9d6f36d0 572
-module fn fn.wasm sha256:a8c6dcd88aaa59c8671b170e49b8795e78c7de0c126810dd5888bdcec720e520 3759 kind=1
+module fn fn.wasm sha256:a7058a5bb25462935a46f89fd7aa315b0903e50ee404e69b3d2a0c6b53bb3f80 3781 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
 leaf fn 2 "lookup-value"
@@ -10,10 +10,11 @@ leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.jit-wasm/emit-gap"
 leaf fn 5 "nth"
 leaf fn 6 "less-or-equal"
-leaf fn 7 "conj"
-leaf fn 8 "vs.core/rt-supersede"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-rng-cap
 inline vs.jit-wasm/w5-rng-mk
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

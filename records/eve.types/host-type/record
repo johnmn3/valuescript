@@ -2,7 +2,7 @@ vs-record 1
 name eve.types/host-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:945ec04e981bd4caf5d6d2a600f64930309a639da525f2581505a2531a61230b 260
-module meta meta.wasm sha256:4ae50dc99a0e01177088802037bf234c82b70d09f543dd7183b20279e001b5b2 934 kind=0
+module meta meta.wasm sha256:28fa19026ff3ef74c78f738fd72eabe640ec89ec55fc82eb74bdd1401c9ea851 936 kind=0
 module fn fn.wasm sha256:6feffe6ccb40d3edf8bc31c9f8e5c8acfc801268713c36182625280d68cc1d65 751 kind=1 arity=68
 leaf meta 0 "eve.types/host-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,10 +19,11 @@ leaf meta 11 "\x01_env"
 leaf meta 12 "\x01type-name"
 leaf meta 13 "\x01fields"
 leaf meta 14 "\x01parsed"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01deftype"
 leaf fn 1 "list"
 leaf fn 2 "eve.types/translate-protos"
@@ -31,4 +32,4 @@ leaf fn 4 "eve.deftype-proto.vocab/impls->forms"
 leaf fn 5 "concat"
 leaf fn 6 "seq"
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

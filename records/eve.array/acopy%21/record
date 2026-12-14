@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/acopy!
 source vendor/eve/src/eve/array.cljc
 span sha256:47ab1683d6caea245f7e3f3b25b5d448f3f968cf4cec7559f12f0baa5b0f4cb7 407
-module meta meta.wasm sha256:e29ba3058c9ded9b8f89ea101816ca672063c17a710c355160385829bf0061d0 1055 kind=0
+module meta meta.wasm sha256:a230089617377b473d5c80c381803a42bd7bce1d6e8052cf9cdad25cb36b2fa7 1047 kind=0
 module fn fn.wasm sha256:304aa51c77e47a0a2fd0b8adc2872398271530c3c189d923fc424f9991b77477 594 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:c16eea1290cd70821c80a6ca5cd1e3e9da697dec1802be8a3ffd0e7047976bd6 3107 kind=1 arity=69
 leaf meta 0 "eve.array/acopy!"
@@ -18,13 +18,14 @@ leaf meta 9 "Copy elements from src to dest array.\x0a   Both arrays must be the
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01dest"
 leaf meta 12 "\x01src"
-leaf meta 13 "\x01dest-start"
-leaf meta 14 "\x01src-start"
-leaf meta 15 "\x01len"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01dest-start"
+leaf meta 15 "\x01src-start"
+leaf meta 16 "\x01len"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-min"
@@ -52,4 +53,4 @@ inline eve.array/aget
 inline eve.array/aset!
 inline eve.core/count
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

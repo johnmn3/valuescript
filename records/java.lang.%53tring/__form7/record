@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.String/__form7
+source src/java/lang/String.vs
+span sha256:d775da085e61f40a8a1f973069d4ad45961f7702613cf4e53bd134dab9212b03 160
+module meta meta.wasm sha256:a30c0c0fcd3dcd353bbc28491b10c9171cf3fa6966a23ccf6d8db240f2ad3e3c 488 kind=0
+leaf meta 0 "java.lang.String/cast-string!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

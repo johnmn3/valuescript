@@ -1,0 +1,38 @@
+vs-record 1
+name vs.cost.infer/claim-of
+source src/vs/cost/infer.vs
+span sha256:acb6cf22cf0af95da138d3537492470c45454789a7f54527535ef86db83d1722 211
+module fn fn.wasm sha256:c52e3369900eca973927a0f1d23aff440fded993dcafe66300e8968b18821730 846 kind=1
+module meta meta.wasm sha256:25ffe745323f4b53136ca1742b648830b16f8b720bc073c1066b58bd09c280be 717 kind=0
+leaf fn 0 " "
+leaf fn 1 "vs--regex"
+leaf fn 2 "clojure.string/split"
+leaf fn 3 "nth"
+leaf fn 4 "alloc"
+leaf fn 5 "sigma"
+leaf fn 6 "set"
+leaf fn 7 "contains?"
+leaf fn 8 "keyword"
+leaf fn 9 "vs.cost.infer/lf-of"
+leaf fn 10 "sink-only"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "\x02:sink-only"
+leaf fn 13 "parse-long"
+leaf meta 0 "vs.cost.infer/claim-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

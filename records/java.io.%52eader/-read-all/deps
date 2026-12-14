@@ -1,0 +1,9 @@
+apply
+clojure.core/conj!
+clojure.core/persistent!
+clojure.core/transient
+java.io.Reader/-read-chars
+java.nio.charset.Charset/-from-code-points
+nil?
+str
+vs.macros/defn-core

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_swap_add2
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:50e5bbcdc4c8e92387615b4d1e4201451b8002f055e71d88b5d51cae7d7a26f1 1136
-module kbody k1.body sha256:f7e1bdb5ec62884002059c84fedf9487ba930e55f8b406a7530d32e83451d1cd 256 mode=k1
+module kbody k1.body sha256:7a9d1efb265a28466417a6c5dc1117d7656d9c50edcc0850271e9eb6c7fd2895 256 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-swap-add2"
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

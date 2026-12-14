@@ -2,12 +2,22 @@ vs-record 1
 name vs.analyzer/analyze-tail
 source src/vs/analyzer.vs
 span sha256:1d64e9d0622a69d093c3826e87ca517828db2994093382175041e11df98ea77d 266
-module fn fn.wasm sha256:14396fc89ae3c3e244ac013d3afda684eec4d579fa71678d5c0f334576a491ee 942 kind=1
+module fn fn.wasm sha256:8f473b12788b05bcdf4a7703af254bba011c2ff070dcd8648c714053707c2dae 1765 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/vs-analyze"
-leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 3 "vs.analyzer/f1-walk-q"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.analyzer-scope/sc-parent"
+leaf fn 7 "vs.analyzer/f1-top-name"
+leaf fn 8 "vs.analyzer/vs-analyze-root"
+leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf fn 10 "/"
+leaf fn 11 "str"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/accumulator-count
+inline vs.analyzer/vs-analyze
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

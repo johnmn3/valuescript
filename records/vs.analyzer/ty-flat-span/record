@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-flat-span
+source src/vs/analyzer.vs
+span sha256:33359ea2e19d6beb3fa5cc0aa783342292b811d20c8e44b2678fcd4adfbd932b 171
+module fn fn.wasm sha256:90c9c51eb0ce08afc0d649dc8fa96f811865d92afdf565ac162e2cc4080e8c0f 651 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

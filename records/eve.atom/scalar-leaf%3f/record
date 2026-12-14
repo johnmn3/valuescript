@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/scalar-leaf?
 source vendor/eve/src/eve/atom.cljc
 span sha256:a2089838c43c6a645a8630796cdacfde935fb4fafbb803149981acdfcb3d9f76 1777
-module meta meta.wasm sha256:85445246105261c9c8bc437254cb548cdc2eb688760bca2ee006639fb39559db 2126 kind=0
+module meta meta.wasm sha256:d04a01cc756d63684fc3216d9e4a6315b51f24a27ce8a4e07b854718144761d3 2140 kind=0
 module fn fn.wasm sha256:38c908ea1f696f135d4082e63e3dca1f71752c7bab428c3ebd8dfa3eab1d339a 7521 kind=1 arity=65
 leaf meta 0 "eve.atom/scalar-leaf?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "True when v is a host scalar leaf \xe2\x80\x94 a number, string, keyword, symbol,\x0a   boolean, char, date or UUID: a value no IEveRoot / IBackingArray\x0a   implementor and no serialize builder can claim (convert-to-eve answers\x0a   nil for scalars by construction). The swap! dispatch screens its\x0a   protocol checks with this: for a scalar, each NEGATIVE satisfies?\x0a   re-walks the type hierarchy (find-protocol-impl: supers set + lazy\x0a   impl scan), which priced most of a scalar swap. The screen is by what\x0a   a value cannot be claimed AS, never by class-name prefix: screening\x0a   by namespace was the DS11 JVM defect \xe2\x80\x94 an eve-deftype in a user\x0a   namespace (datascript.db/DB) is an IEveRoot in its own class, and a\x0a   name screen silently published its atom roots through a scalar block,\x0a   so the tally never counted (never held, never freed) the tree beneath\x0a   and seal/reach could not see it. Non-scalars keep the full dispatch;\x0a   non-JVM seats keep it unconditionally (their satisfies? does not\x0a   walk). The :jank arm below is written first on purpose: jank's\x0a   feature set includes :clj, but its analyzer cannot resolve the\x0a   bare java.lang names the :clj arm names (Number, String, Boolean,\x0a   Character), so that arm must never be read on the jank seat \xe2\x80\x94\x0a   jank takes the :default behavior explicitly."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01v"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "java.lang/Number"
 leaf fn 1 "vs.core/prog-h-type-object"
 leaf fn 2 "map?"
@@ -45,4 +46,4 @@ leaf fn 20 "java.util/UUID"
 leaf fn 21 "boolean"
 inline vs.interop/instance-of?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

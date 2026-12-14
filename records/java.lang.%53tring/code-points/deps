@@ -1,0 +1,13 @@
+*
++
+-
+<
+<=
+>=
+clojure.core/conj!
+clojure.core/persistent!
+clojure.core/transient
+count
+nth
+vs.macros/and-core
+vs.macros/defn-core

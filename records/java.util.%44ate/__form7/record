@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Date/__form7
+source src/java/util/Date.vs
+span sha256:e3b78a481dc097a0814633da790f64d786826a9fabd89278cf7fc33d00887654 106
+module meta meta.wasm sha256:bcfe23ff1787000c0843d35662c9830ca5a81cab9b2d8f4cf01c1d47009e668d 482 kind=0
+leaf meta 0 "java.util.Date/-compare"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/fsub
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:daaeedbbaf194575d7aaf77352454e4990855dbea60b2eff02ee89978c3bcc01 30
-module meta meta.wasm sha256:919560902e7fe1f38bff12959a4fe29ce899e487cfa0e89c3b748bb7b4ddf92c 731 kind=0
+module meta meta.wasm sha256:f9a049b9e903b2d1c2612b5d7d69d1b922544df06028623d0256417676467af8 745 kind=0
 module fn fn.wasm sha256:97afeeba427bdae483c91be6f81bac1dda2a0d94b424cff136ee588ff2bf5f78 507 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/fsub"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,11 +15,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01a"
 leaf meta 10 "\x01b"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-key-of
+source src/vs/analyzer.vs
+span sha256:6c7de561991395da74afa1dc7ffd01d837307191cfaca0c5b4ede9dbf47fc295 242
+module fn fn.wasm sha256:33ef8b439687443b7fb87b5e5112b8402607945920128c9b3a19e4d5f840527c 1076 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "nth"
+leaf fn 4 ":key"
+leaf fn 5 "string?"
+leaf fn 6 "subs"
+leaf fn 7 ":"
+leaf fn 8 "$bad"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.analyzer/ty-term-of"
+inline vs.analyzer/ty-bad
+inline vs.analyzer/ty-keyword?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

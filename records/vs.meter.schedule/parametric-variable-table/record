@@ -1,0 +1,18 @@
+vs-record 1
+name vs.meter.schedule/parametric-variable-table
+source src/vs/meter/schedule.vs
+span sha256:e7e4484a15de70a635a32d17b462fbc79133a14bb601b707672ba1d7cd2d5f9e 234
+module value value.wasm sha256:ccfc95e26e9c5a254aebd2c11e43a0f29778a3a908293e5382f73816bc2f0398 610 kind=2
+leaf value 0 "drop"
+leaf value 1 "vs.core/rt-vec-lit"
+leaf value 2 "select"
+leaf value 3 "select_t"
+leaf value 4 "local.get"
+leaf value 5 "local.set"
+leaf value 6 "local.tee"
+leaf value 7 "global.get"
+leaf value 8 "global.set"
+leaf value 9 "table.get"
+leaf value 10 "table.set"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
++
+clojure.core/nth
+clojure.lang.Murmur3/hasheq*
+clojure.lang.Murmur3/imul
+clojure.lang.Murmur3/int32
+clojure.lang.Murmur3/mixCollHash
+first
+reduce
+second
+vs.macros/defn-core

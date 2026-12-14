@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.bin/__form16
+source src/vs/base/bin.vs
+span sha256:b97c4c96687cdb75affc2e3582be40705c0ab669bdac16f2b76999cd0ba2eed5 231
+module meta meta.wasm sha256:91550921d2d5cba02fedb22e8ed4da0532dab8bcf98ab044e1c179163572cfe1 477 kind=0
+leaf meta 0 "vs.base.bin/hex-at"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

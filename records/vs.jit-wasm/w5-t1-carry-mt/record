@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-carry-mt
+source src/vs/jit_wasm.vs
+span sha256:42c88f9a3c222e1acbc09d6c9c65f6433af609b68d5eaf9403baae62e13959e5 52
+module fn fn.wasm sha256:c0547bb6cc4860ea90005a5028aeb19caadcca4cc6751206c2b663ffb5b3ac62 577 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w5-env-get"
+inline vs.jit-wasm/w5-t1-carry-mt-j
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-let
 source src/vs/wasm/backend.vs
 span sha256:0ab0b3cf28eb0c6fc4a5b4e7ea89406ad77ff500e52fbb560a757aa4617d1448 712
-module fn fn.wasm sha256:fc917ff89eed9ba1ac2be23ed29bf2be6d808dc3f9a7505bf3d2558b73972be1 1662 kind=1
+module fn fn.wasm sha256:fd7d0370e6103c32234f1e98ea81278f9a8f95a4f4fa730e75b269e1a8b972b1 1684 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -23,10 +23,11 @@ leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
 leaf fn 17 "vs.compiler-utils/pair-form"
 leaf fn 18 "vs.compiler-utils/dsl-list3"
 leaf fn 19 "vs.compiler-utils/form-conj"
-leaf fn 20 "\x01wasm\x00do"
-leaf fn 21 "nth"
-leaf fn 22 "body"
-leaf fn 23 "vs.compiler-utils/dsl-list*"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "\x01wasm\x00do"
+leaf fn 22 "nth"
+leaf fn 23 "body"
+leaf fn 24 "vs.compiler-utils/dsl-list*"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/ir-body
@@ -35,4 +36,4 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/lsym
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

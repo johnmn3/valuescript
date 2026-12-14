@@ -1,0 +1,15 @@
+QUEUED 21:55:25
+LOCKED 21:55:25
+corpus-emit: posture=pair artifact=src/vs/kernel/wasm/valuescript.wasm sha=f4717ea8c7e38ecb files=1 out=/tmp/corpus-emit._6_gec86 (2026-12-11 09:55:25 PM ET)
+  wasm/backend.vs       310506 B  DIED  forms=298/316 peak=2545 wall=64s heaviest=defn uni-module:+144,defn d-emit-anode-ctor:+64,defn d-emit-call-w6k:+48
+      died in emit at form 1 (declare d-emit-as-boxed, line 63) (rc 0 with 18 forms unreported)
+      rc=0 trap: -
+CORPUS-EMIT: posture=pair artifact=valuescript.wasm sha=f4717ea8c7e38ecb corpus-emit=0/1 forms=298/316 whole=0 gaps=0 wall=0 died=1 x=0 time=0 subset (2026-12-11 09:56:29 PM ET, 64s)
+RC=1 wasm/backend.vs 21:56:29
+corpus-emit: posture=pair artifact=src/vs/kernel/wasm/valuescript.wasm sha=f4717ea8c7e38ecb files=1 out=/tmp/corpus-emit.3rlufbfe (2026-12-11 09:56:29 PM ET)
+  jit_wasm.vs          1304097 B  DIED  forms=1346/1404 peak=5585 wall=137s heaviest=defn w5-emit-loop-at2:+80,defn w5-emit-call-pred:+64,defn w5-intrinsic-callee?:+48
+      died in emit at form 1 (declare w5-rung-simple?, line 38) (rc 0 with 58 forms unreported)
+      rc=0 trap: -
+CORPUS-EMIT: posture=pair artifact=valuescript.wasm sha=f4717ea8c7e38ecb corpus-emit=0/1 forms=1346/1404 whole=0 gaps=0 wall=0 died=1 x=0 time=0 subset (2026-12-11 09:58:46 PM ET, 137s)
+RC=1 jit_wasm.vs 21:58:46
+CE NOT WHOLE: no link

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/mul-add
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:bb465918a2c855c373d234f0c1bf2eccb4b4ff30976394227b10e66181eb6540 222
-module meta meta.wasm sha256:dd118a807c1b9d1cf390216cf1723dc51030bd2812fbf12170a61aa798c39f9f 901 kind=0
-module fn fn.wasm sha256:175f940bdc95d3ffb90abbbead5e0eb1435689a2d05d90a2046e7ac313a91305 1574 kind=1 arity=68
+module meta meta.wasm sha256:571281e56165afa3b71e13e02bad81b20a93fe96e6d79befdf8cf208f39afcd1 903 kind=0
+module fn fn.wasm sha256:bcb7cf488720be7c07a6c4c7174d4483f07f69715720d091e93e5e5b078c61aa 1838 kind=1 arity=68
 leaf meta 0 "eve.net.ed25519/mul-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,10 +19,11 @@ leaf meta 11 "\x01a"
 leaf meta 12 "\x01p"
 leaf meta 13 "\x01b"
 leaf meta 14 "\x01q"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/unpack"
 leaf fn 1 "vec"
 leaf fn 2 "eve.net.ed25519/scalarmult"
@@ -35,10 +36,13 @@ leaf fn 8 "vs.core/num-add"
 leaf fn 9 "eve.net.ed25519/D2"
 leaf fn 10 "eve.net.ed25519/inv"
 leaf fn 11 "eve.net.ed25519/pack25519"
-leaf fn 12 "vs.core/num-mod"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "assoc"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 14 "vs.core/prog--nth--2"
+leaf fn 15 "vs.core/num-mod"
+leaf fn 16 "vs.core/num-mul"
+leaf fn 17 "assoc"
 inline eve.net.ed25519/pack
 inline eve.net.ed25519/padd
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

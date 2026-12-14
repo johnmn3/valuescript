@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-js-symbol
 source src/vs/analyzer.vs
 span sha256:293a73e3a192b2d1747af10e43b48613df36ae53f20e3f7e6eb7412d49dbe49f 194
-module fn fn.wasm sha256:d1aabaf9e9ee3d107f16173749a0c68890371d80e5ff533633a01f8507dc0bb1 1731 kind=1
+module fn fn.wasm sha256:9ab413560abd754099e9d123fcac4376be1b3e613ba430a7f3f80431c033f116 2554 kind=1
 leaf fn 0 "undefined"
 leaf fn 1 "values-equal"
 leaf fn 2 "subs"
@@ -17,8 +17,18 @@ leaf fn 10 "vs.analyzer/reader-accum-new"
 leaf fn 11 "vs.analyzer/reader-accum-push"
 leaf fn 12 "vs.analyzer/make-list"
 leaf fn 13 "get-prop"
-leaf fn 14 "vs.analyzer/vs-analyze"
+leaf fn 14 "vs.analyzer/f1-walk-q"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "vs.analyzer-scope/sc-parent"
+leaf fn 18 "vs.analyzer/f1-top-name"
+leaf fn 19 "vs.analyzer/vs-analyze-root"
+leaf fn 20 "vs.analyzer-scope/nsc-name"
+leaf fn 21 "/"
+leaf fn 22 "str"
+leaf fn 23 "reset!"
 inline vs.analyzer/cljs-dots
 inline vs.analyzer/cljs-path-form
+inline vs.analyzer/vs-analyze
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

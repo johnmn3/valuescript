@@ -10,6 +10,7 @@ substring-from
 vs.analyzer/caps-csv-add!
 vs.analyzer/caps-frame-csv
 vs.analyzer/caps-frame-family
+vs.analyzer/caps-key
 vs.analyzer/caps-label-of
 vs.analyzer/caps-path-to
 vs.analyzer/eo-ns

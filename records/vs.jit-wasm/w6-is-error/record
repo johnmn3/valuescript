@@ -2,10 +2,13 @@ vs-record 1
 name vs.jit-wasm/w6-is-error
 source src/vs/jit_wasm.vs
 span sha256:368dbdb12631d5287c2e6f891933aff80c9a28b8d6361943bf62b0571805b141 180
-module fn fn.wasm sha256:4d56d8862f95586cc8a58c118e744aebfa21f32eab20db8ea7fd9da7a3f6f06b 421 kind=1
-leaf fn 0 "vs.jit.wasm-builder/i32-const"
-leaf fn 1 "vs.jit.wasm-builder/i32-and"
-leaf fn 2 "\x02:ok"
+module fn fn.wasm sha256:114e79bac1d8d8904d1161a336acb075492efd9ef2a9608f28a9fc22dd42344e 491 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 3 "\x02:ok"
 inline vs.jit-wasm/w6-error-tag-bit
+inline vs.jit.wasm-builder/i32-and
+inline vs.jit.wasm-builder/i32-const
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

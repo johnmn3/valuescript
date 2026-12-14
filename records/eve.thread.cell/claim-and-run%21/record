@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/claim-and-run!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:828482349af4032129be0ffa2ca88f061d222cb80e16e93d097128d412f5e1f9 261
-module meta meta.wasm sha256:17d3373a6223e53965952e044eabc7eb6515b502b04b06377ce1eeb49f3aa12d 890 kind=0
-module fn fn.wasm sha256:a9d951f5e9247425be63bbd2e4269a947f8b653b48cae65d8ede7fc336e0da08 1148 kind=1 arity=65
+module meta meta.wasm sha256:c099cce640c8ef3957a145739a7665dfaf9c72587e2b2cf48926dd89b810076e 904 kind=0
+module fn fn.wasm sha256:aef174abd4757aa4d296f8542fcb1fc143719f27d6b4b73be46105ead13bd449 1350 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/claim-and-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,26 +16,30 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Claim e and run it here; true when this thread ran it."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01e"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/claim!"
 leaf fn 1 "identity"
 leaf fn 2 "eve.thread.cell/*loop*"
 leaf fn 3 "lookup-value"
 leaf fn 4 "\x02:st"
-leaf fn 5 "get"
-leaf fn 6 "update"
-leaf fn 7 "\x02:running"
-leaf fn 8 "conj"
-leaf fn 9 "swap!"
-leaf fn 10 "clo-afb22ce685dffc42"
-leaf fn 11 "eve.thread-host/attempt"
-leaf fn 12 "nth"
-leaf fn 13 "eve.thread.cell/running-pop!"
-leaf fn 14 "throw-error"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "update"
+leaf fn 9 "\x02:running"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "swap!"
+leaf fn 13 "clo-afb22ce685dffc42"
+leaf fn 14 "eve.thread-host/attempt"
+leaf fn 15 "nth"
+leaf fn 16 "eve.thread.cell/running-pop!"
+leaf fn 17 "throw-error"
 inline eve.thread.cell/running-push!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

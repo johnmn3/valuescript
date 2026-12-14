@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-served-node
 source src/vs/analyzer.vs
 span sha256:1b0a3359a7a3cc75b73c09b6c831453681ceea6e08000fee89b6326eaa0b077f 6138
-module fn fn.wasm sha256:28835d117c601850bd8065f4b596ef3845958ddb22d9aa8f03279844ff3dccec 8231 kind=1
+module fn fn.wasm sha256:c7118cb32a5ad15832f841351891962f71ee0f8a54f008c2d555115f49cc11cd 10342 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "if"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -17,36 +17,43 @@ leaf fn 10 "clojure.core"
 leaf fn 11 "vs-type"
 leaf fn 12 "values-equal"
 leaf fn 13 "rt-var?"
-leaf fn 14 "vs.analyzer/vs-analyze"
-leaf fn 15 "vs.analyzer/java-invoke-node"
-leaf fn 16 "vs.analyzer-scope/host-coll-method?"
-leaf fn 17 "coll?"
-leaf fn 18 "form-count"
-leaf fn 19 "charAt"
-leaf fn 20 "vs.analyzer-scope/nsc-lang?"
-leaf fn 21 "nth"
-leaf fn 22 "vs.analyzer/__vs-internId"
-leaf fn 23 "vs.analyzer/vs-child-opts"
-leaf fn 24 "vs.analyzer-scope/form-vec-from-acc"
-leaf fn 25 "substring"
-leaf fn 26 "vs.core/char-subs"
-leaf fn 27 "indexOf"
-leaf fn 28 "lastIndexOf"
-leaf fn 29 "prog--string?--1"
-leaf fn 30 "vs.core/prog-h-jindex-of"
-leaf fn 31 "vs.core/prog-h-jlast-index-of"
-leaf fn 32 "js-length"
-leaf fn 33 "vs.analyzer/form-vec"
-leaf fn 34 "let"
-leaf fn 35 "java-o__"
-leaf fn 36 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/f1-walk-q"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "vs.analyzer-scope/sc-parent"
+leaf fn 18 "vs.analyzer/f1-top-name"
+leaf fn 19 "vs.analyzer/vs-analyze-root"
+leaf fn 20 "vs.analyzer-scope/nsc-name"
+leaf fn 21 "/"
+leaf fn 22 "str"
+leaf fn 23 "reset!"
+leaf fn 24 "vs.analyzer/java-invoke-node"
+leaf fn 25 "vs.analyzer-scope/host-coll-method?"
+leaf fn 26 "coll?"
+leaf fn 27 "form-count"
+leaf fn 28 "charAt"
+leaf fn 29 "vs.analyzer-scope/nsc-lang?"
+leaf fn 30 "nth"
+leaf fn 31 "vs.analyzer/__vs-internId"
+leaf fn 32 "vs.analyzer/vs-analyze-child"
+leaf fn 33 "vs.analyzer-scope/form-vec-from-acc"
+leaf fn 34 "substring"
+leaf fn 35 "vs.core/char-subs"
+leaf fn 36 "indexOf"
+leaf fn 37 "lastIndexOf"
+leaf fn 38 "prog--string?--1"
+leaf fn 39 "vs.core/prog-h-jindex-of"
+leaf fn 40 "vs.core/prog-h-jlast-index-of"
+leaf fn 41 "vs.analyzer/vs-analyze-children"
+leaf fn 42 "let"
+leaf fn 43 "java-o__"
+leaf fn 44 "vs.analyzer/make-vector"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/form-slice
 inline vs.analyzer/form-vec
-inline vs.analyzer/vs-analyze-child
-inline vs.analyzer/vs-analyze-children
+inline vs.analyzer/vs-analyze
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,4 @@
+get
+java.util.AbstractMap/-empty-state
+true?
+vs.macros/defn-core

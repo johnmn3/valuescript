@@ -2,8 +2,11 @@ vs-record 1
 name vs.jit-wasm/emit-wat-ns
 source src/vs/jit_wasm.vs
 span sha256:9693fb625a4e68de43024031d31a8b4cd2b73e4252902f66bfd6f12d2ff33bb7 82
-module fn fn.wasm sha256:1e1dd6c21ba46840fcdc706a65b13b2133025f551d9c8aed654406b0d6722104 382 kind=1
-leaf fn 0 "vs.jit.wasm-builder/i32-const"
-leaf fn 1 "\x02:emitted"
+module fn fn.wasm sha256:48ce00352cd56de39b812ec2787b11706755680a41ad03ed3b98df6b87465ac5 476 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 3 "\x02:emitted"
+inline vs.jit.wasm-builder/i32-const
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

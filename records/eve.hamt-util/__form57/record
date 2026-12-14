@@ -1,0 +1,10 @@
+vs-record 1
+name eve.hamt-util/__form57
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:387b95afeecdd9a4496f3fb9f3c9f0ce5acf3957375480073a7e9d31742f9bea 361
+module meta meta.wasm sha256:71be2a63f1336a4603d69d96a11d3921225900a54fe8e475a008f84569a928ba 496 kind=0
+leaf meta 0 "eve.hamt-util/register-xxh3-128-impl!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

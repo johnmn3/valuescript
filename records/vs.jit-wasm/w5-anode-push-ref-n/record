@@ -2,19 +2,23 @@ vs-record 1
 name vs.jit-wasm/w5-anode-push-ref-n
 source src/vs/jit_wasm.vs
 span sha256:ac50395bd7d2bdffcd971e0e6d109766de9c5a29bbf0de43ecfd7e9f11f43959 859
-module fn fn.wasm sha256:73335fcaed23f73a088680c485024a1267fe6700058897d7d6b9c078c08de1ae 1220 kind=1
+module fn fn.wasm sha256:dd42ae26dc0367f487854748be8d19d59a2d408d234846968898819324376b8a 1493 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/refslot-nilnorm"
 leaf fn 2 "less-than"
 leaf fn 3 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 4 "vs.jit.wasm-builder/local-tee"
-leaf fn 5 "vs.jit.wasm-builder/local-get"
-leaf fn 6 "vs.jit.wasm-builder/i32-load"
-leaf fn 7 "vs.jit.wasm-builder/i32-const"
-leaf fn 8 "vs.jit.wasm-builder/i32-ne"
-leaf fn 9 "vs.jit.wasm-builder/i32-mul"
-leaf fn 10 "\x02:ok"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.jit.wasm-builder/i32-load"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 9 "\x02:ok"
 inline vs.jit-wasm/w5-anode-push-field
 inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-mul
+inline vs.jit.wasm-builder/i32-ne
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-tee
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

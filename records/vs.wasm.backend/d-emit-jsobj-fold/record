@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-jsobj-fold
 source src/vs/wasm/backend.vs
 span sha256:758815aaa55bdb13798d1161fbce6c8feeb0c10629cffda7833d589a394bdb41 939
-module fn fn.wasm sha256:b07a732ccf9c93902a52855d70511eeb216e60a2676533776e03641f36a334e1 2449 kind=1
+module fn fn.wasm sha256:98b9533cb2fca44c8aa27fbc73355ab97935d010a45d29811c632e72ac3fdbb5 2443 kind=1
 module clo-97bb78c816d9e92e clo-97bb78c816d9e92e.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-97bb78c816d9e92e capc=3 argc=1
 module clo-cb3cf6284a1c5e19 clo-cb3cf6284a1c5e19.wasm sha256:de5a2d01d4e4da681ff61853aa2143d2a4951f424fed210d29e5282b0d7446ce 408 kind=1 cid=clo-cb3cf6284a1c5e19 capc=1 argc=1
 leaf fn 0 "args"
@@ -46,4 +46,4 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

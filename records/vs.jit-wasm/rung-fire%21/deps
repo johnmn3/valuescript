@@ -1,0 +1,6 @@
+conj
+deref
+reset!
+vs.jit-wasm/rung-trace-armed
+vs.jit-wasm/rung-trace-rec
+vs.macros/defn-core

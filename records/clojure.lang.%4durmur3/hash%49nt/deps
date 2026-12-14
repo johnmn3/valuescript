@@ -1,0 +1,6 @@
+=
+clojure.lang.Murmur3/fmix
+clojure.lang.Murmur3/int32
+clojure.lang.Murmur3/mix-h1
+clojure.lang.Murmur3/mix-k1
+vs.macros/defn-core

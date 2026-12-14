@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mfn_door
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:47a7bbc97e158151d4e343177fe2f8762e059c0068f26393a6443b674879730d 687
-module kbody k1.body sha256:fe63e2bcdcab05e0386f82d99300220088b381952a85959fab0fdc72359841a7 169 mode=k1
+module kbody k1.body sha256:01222dbe62914dc9f3ac8b0501ee7f8074b31e4e518e0fb6e2396087bcc766b6 169 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

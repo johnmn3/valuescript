@@ -1,0 +1,11 @@
+*
++
+-
+=
+apply
+clojure.core/str
+cons
+list
+quot
+subs
+vs.macros/defn-core

@@ -2,8 +2,11 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-len
 source src/vs/jit_wasm.vs
 span sha256:bb4b3bb00f0f34a5f073b6ca0f959584b23afdc8bb81bce242ca9cccb3f7bc5c 106
-module fn fn.wasm sha256:9d8159351a88b6de3835bd66e13761f81de0202af6782efc06a3a9dc8cc431d2 411 kind=1
-leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "vs.jit.wasm-builder/i32-load"
-layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+module fn fn.wasm sha256:c5c167ae7eb6de751d6d52dddd7300207d6634e7fb379a5abb639cb44e008d4c 828 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit.wasm-builder/i32-load"
+inline vs.jit.wasm-builder/local-get
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

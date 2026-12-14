@@ -1,0 +1,11 @@
+vs-record 1
+name vs.meter.schedule/mnemonics
+source src/vs/meter/schedule.vs
+span sha256:12aa33629418082953db3e248226e52d7181b0e34be92008f38734266247bf95 59
+module value value.wasm sha256:f944f4f766a045be61024942aa5134e31fefc558469d156ed3ff2d64bb961df8 441 kind=2
+leaf value 0 "vs.core/rt-kvmap-own"
+leaf value 1 "vs.meter.schedule/instructions"
+leaf value 2 "lookup-value"
+leaf value 3 "into"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

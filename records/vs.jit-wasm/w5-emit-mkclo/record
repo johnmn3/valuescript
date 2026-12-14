@@ -2,25 +2,43 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mkclo
 source src/vs/jit_wasm.vs
 span sha256:2b0d35fef60784107a9629b3289f999782c8fe3960a71ccd5e0c3ebeb0436897 2256
-module fn fn.wasm sha256:3cdcd85b358e1e8dfdb9720253266ba5cc930564d7523a67d4c34ebaafb13cda 2036 kind=1
+module fn fn.wasm sha256:f8e5aa3fe6def40834c6d1ab478eb01b2a91af8bdb17ce5822dc0addcf88b40b 3088 kind=1
 leaf fn 0 "vs.jit-wasm/closed-count"
 leaf fn 1 "vs.jit-wasm/intern-closure-cid"
 leaf fn 2 "less-than"
 leaf fn 3 "greater-than"
 leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "vs.jit.wasm-builder/i32-const"
-leaf fn 6 "vs.jit-wasm/closed-at"
-leaf fn 7 "vs.jit-wasm/uni-self-name-off"
-leaf fn 8 "vs.jit-wasm/uni-self-slot"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.jit-wasm/w5-env-get"
-leaf fn 12 "vs.jit-wasm/windex"
-leaf fn 13 "vs.jit-wasm/w5-emit-box-local"
-leaf fn 14 "vs.jit.wasm-builder/local-get"
-leaf fn 15 "vs.jit-wasm/mkclo-fi"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 17 "vs.jit-wasm/w6-mt-host"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 8 "vs.jit-wasm/closed-at"
+leaf fn 9 "vs.jit-wasm/uni-self-name-off"
+leaf fn 10 "vs.jit-wasm/uni-self-slot"
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.jit-wasm/w5-env-get"
+leaf fn 14 "vs.jit-wasm/windex"
+leaf fn 15 "w5-emit-box-local (double)"
+leaf fn 16 "w5-emit-box-local (long)"
+leaf fn 17 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 18 "lookup-value"
+leaf fn 19 "deref"
+leaf fn 20 "some?"
+leaf fn 21 "^:unboxed "
+leaf fn 22 ": a scalar is boxed at "
+leaf fn 23 "str"
+leaf fn 24 "\x02:def"
+leaf fn 25 "\x02:at"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "ex-info"
+leaf fn 28 "throw-error"
+leaf fn 29 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 30 "vs.jit-wasm/mkclo-fi"
+leaf fn 31 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-rung-type?
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

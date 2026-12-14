@@ -2,15 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-emit-strfn-concat
 source src/vs/jit_wasm.vs
 span sha256:b3616792e7b321f63ee192026d6cef233b5a6cf13638ecfd6b7fc236360d5b00 459
-module fn fn.wasm sha256:e1435c63c0826b38e2852bddf7788b4b4d9274158cd23bf907ca6319f93e24ee 1117 kind=1
+module fn fn.wasm sha256:67b1452c9df3d261f96a4085d011a154c1a69b700943b871e4b7692fbcd2994b 1297 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 3 "values-equal"
 leaf fn 4 "vs.jit-wasm/w5-emit-strfn-concat"
 leaf fn 5 "vs.jit-wasm/str-fi"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 7 "vs.jit-wasm/w6-mt-host"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/call-arg
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/fnv-1a-hash
 source vendor/eve/src/eve/atom.cljc
 span sha256:72b923a45b8fd8b845350c5e7e15177eca494b560329d810629a490bcc85a180 159
-module meta meta.wasm sha256:315d8ccf8b3a8c7d13838e4c677b395ae99c3d60c425f369bd5626bc941e51ff 774 kind=0
-module fn fn.wasm sha256:e16d0aeb17510efd4625f3b844272f749126887331184586d73b960a25ac3ede 1235 kind=1 arity=65
+module meta meta.wasm sha256:5354805cb39c94a9d8e5f6e531c5e9c887f911a111fdd1d514bb1f580a6e7164 792 kind=0
+module fn fn.wasm sha256:81439dd1c0c269fba590b594913bdb4a686cc2085e926b88b7361f53c3d310b0 1357 kind=1 arity=65
 leaf meta 0 "eve.atom/fnv-1a-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,11 +14,12 @@ leaf meta 6 "\x01fnv-1a-hash"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01s"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-bfb61efe1d6d6f71"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "seq"
@@ -30,11 +31,12 @@ leaf fn 7 "vs.core/num-gt"
 leaf fn 8 "vs.core/num-sub"
 leaf fn 9 "vs.core/num-quot"
 leaf fn 10 "vs.core/num-add"
-leaf fn 11 "conj!"
-leaf fn 12 "vs.core/num-mod"
-leaf fn 13 "persistent!"
-leaf fn 14 "reduce"
+leaf fn 11 "vs.core/rt-conj-door"
+leaf fn 12 "vs.core/prog--conj!--2"
+leaf fn 13 "vs.core/num-mod"
+leaf fn 14 "persistent!"
+leaf fn 15 "reduce"
 inline eve.encoding/utf16-units
 inline eve.int32/i32
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

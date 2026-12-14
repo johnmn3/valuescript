@@ -2,13 +2,11 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-coll-root-p
 source src/vs/jit_wasm.vs
 span sha256:b888f9688750e9d1b9e702a8b4c06d88692ccc1523847e8266dc4779111e0447 258
-module fn fn.wasm sha256:a3b2e4b7615cc9d7593bf42a21bbd86db52b08117667627506570be7fa6473d8 1065 kind=1
-leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit.wasm-builder/local-get"
-leaf fn 2 "vs.jit.wasm-builder/i32-load"
-leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 4 "vs.jit.wasm-builder/i32-eq"
-leaf fn 5 "vs.jit.wasm-builder/i32-or"
-inline vs.jit-wasm/w6k-emit-lo-eq
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+module fn fn.wasm sha256:78060b15f1400ba3f028993dd99d01f819fd98ac641afee8a9472dbbac15d6f5 538 kind=1
+leaf fn 0 "vs.jit-wasm/w6k-emit-lo-eq"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "\x02:ok"
+inline vs.jit.wasm-builder/i32-or
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

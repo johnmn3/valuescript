@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-sig-in?
+source src/vs/jit_wasm.vs
+span sha256:227dd67401c1c8213de7060f786630af6895ee74d96d0f4b81edb5a26725b575 169
+module fn fn.wasm sha256:09936c2ef25ef14bb90ab055b98dd0177a3f8045c1370eb8a4ed67cbb890cbe2 655 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-sig-text"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,7 @@
+deref
+identical?
+nth
+some?
+vs.jit-wasm/w5-typed-def
+vs.macros/and-core
+vs.macros/defn-core

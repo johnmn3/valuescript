@@ -2,33 +2,37 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-key-off
 source src/vs/jit_wasm.vs
 span sha256:23a3f3b9389a6962046c9cd64bfae28db930a5d193a49a63720bb8320fb31b5d 5657
-module fn fn.wasm sha256:0a52b7545a0d9378c95d97bf90fddee7fb98bd07b4c3f8772766c81607a988a7 5343 kind=1
+module fn fn.wasm sha256:c6b6bc620a231dd91ac34342b1be3c01057cc9268028dda396110804fed4dcfa 7493 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "vs.jit.wasm-builder/local-set"
-leaf fn 3 "vs.jit.wasm-builder/local-get"
-leaf fn 4 "vs.jit.wasm-builder/i32-eqz"
-leaf fn 5 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 8 "vs.jit.wasm-builder/memory-size"
-leaf fn 9 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 10 "vs.jit.wasm-builder/i32-mul"
-leaf fn 11 "vs.jit.wasm-builder/i32-ge-u"
-leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 13 "vs.jit.wasm-builder/i32-load"
-leaf fn 14 "vs.jit.wasm-builder/i32-eq"
-leaf fn 15 "vs.jit-wasm/w5-uni-unbox-int"
-leaf fn 16 "vs.jit.wasm-builder/f64-convert-i32-s"
-leaf fn 17 "vs.jit.wasm-builder/i32-const"
-leaf fn 18 "vs.jit.wasm-builder/i32-add"
-leaf fn 19 "vs.jit.wasm-builder/i32-or"
-leaf fn 20 "vs.jit-wasm/w6k-emit-coll-root-p"
-leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/w6k-emit-handle-p"
+leaf fn 6 "vs.jit-wasm/w6k-emit-lo-eq"
+leaf fn 7 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 9 "vs.jit.wasm-builder/i32-load"
+leaf fn 10 "vs.jit-wasm/w6k-emit-coll-root-p"
+leaf fn 11 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 12 "vs.jit-wasm/w6k-scratch"
+leaf fn 13 "vs.jit.wasm-builder/local-get"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/w5-uni-unbox-i32
-inline vs.jit-wasm/w6k-emit-handle-p
-inline vs.jit-wasm/w6k-emit-lo-eq
 inline vs.jit-wasm/w6k-emit-operand-to-scratch
 inline vs.jit-wasm/w6k-scratch
+inline vs.jit.wasm-builder/f64-convert-i32-s
+inline vs.jit.wasm-builder/i32-add
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-eqz
+inline vs.jit.wasm-builder/i32-or
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/wasm-buffer-byte
+inline vs.jit.wasm-builder/wasm-buffer-call
+inline vs.jit.wasm-builder/wasm-buffer-else
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

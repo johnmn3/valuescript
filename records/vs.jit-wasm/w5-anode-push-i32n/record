@@ -2,9 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-anode-push-i32n
 source src/vs/jit_wasm.vs
 span sha256:213645f457f5aaa40404ed68a99deb6e139a757dc5aa313cfd24b324ba1e7292 194
-module fn fn.wasm sha256:2814cf7ad4f0c64dd0910175f13ba3b5fc2aa6e5eeedffc69faf30457c43dade 551 kind=1
+module fn fn.wasm sha256:d93c5d98d6810d9eec71050aae1d372da360e28ceb165ea05f47ee42a43eed64 762 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/fn-ctor-fi"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 4 "values-equal"
+leaf fn 5 "\x02:ok"
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

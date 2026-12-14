@@ -1,9 +1,0 @@
-vs-record 1
-name clo-20f945c4d58d4592
-source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
-module clo-20f945c4d58d4592 clo-20f945c4d58d4592.wasm sha256:84e951e6ef116d6beddaf66b9796d75c3b562f66b111053b75a9480d83c3b3a5 554 kind=1 cid=clo-20f945c4d58d4592 capc=1 argc=1 arity=66
-leaf clo-20f945c4d58d4592 0 "nth"
-leaf clo-20f945c4d58d4592 1 "clo-02f7f28f22d0c52b"
-layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

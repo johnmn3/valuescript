@@ -2,10 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-anode-push-bool
 source src/vs/jit_wasm.vs
 span sha256:4cc1a06709f38567fbf336067e150bffe50f763dda1e308ce2791dffdf4f92d2 131
-module fn fn.wasm sha256:409fe42c03889043c9503758ffd71ac2ae02e9d9f15e704ed389fb64e638d2c9 440 kind=1
+module fn fn.wasm sha256:6c0d8445c396af6adcd860f3414726385c9f0cfce4f70ee66a8052bc7612a961 677 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x02:ok"
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/wu-fi-tr
-layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+inline vs.jit.wasm-builder/wasm-buffer-call
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

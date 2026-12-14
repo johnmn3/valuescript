@@ -2,15 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-emit-same-test
 source src/vs/jit_wasm.vs
 span sha256:ffd57548da71e06c6f3b3f7c41b0da12c14520c3097f7981cf040205b048c3ae 154
-module fn fn.wasm sha256:e8c129bab4c59b350353d2bf547d6f3b36bde33349bf083746a987907de6bb6e 701 kind=1
+module fn fn.wasm sha256:092a930e1ea8098efc547710fe759713688c381ef104a21ae9e1e0673c65a4f7 762 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/rt-pos-enter"
 leaf fn 3 "vs.jit-wasm/w5-emit-typed-node"
 leaf fn 4 "vs.jit-wasm/w5-ah-hook"
 leaf fn 5 "vs.jit-wasm/rt-pos-leave"
-leaf fn 6 "vs.jit.wasm-builder/i32-eq"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "\x02:ok"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-typed
+inline vs.jit.wasm-builder/i32-eq
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

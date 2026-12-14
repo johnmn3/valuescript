@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Class/__form8
+source src/java/lang/Class.vs
+span sha256:1f24fda9cfae2128e5327218aff0c7bbc6a13239b24af1618beb342ed77967e6 262
+module meta meta.wasm sha256:c5b6228deffc494d61d6f43300b008dc1a2d02788102c83f1e6bcb74e7fe48fe 480 kind=0
+leaf meta 0 "java.lang.Class/cast!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

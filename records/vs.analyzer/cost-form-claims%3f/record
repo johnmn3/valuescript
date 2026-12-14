@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/cost-form-claims?
+source src/vs/analyzer.vs
+span sha256:5793ab086240a2e177dc78d4cb1d3bb5b46c413f4b0055b8ed8a52d3c4fbd857 327
+module fn fn.wasm sha256:78d306a3fb767953bdecabb4a0b06b844567b5fdf8a01fda7789b27e7d7594c5 1428 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/cost-claim-key?"
+leaf fn 3 "vs.analyzer/cost-form-claims?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,10 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-emit-sc-close-pass
 source src/vs/jit_wasm.vs
 span sha256:2a566e11cc3b7636aade4df4a6edc00d05a982ef86c54487f0d0727869729c61 229
-module fn fn.wasm sha256:62067e35ffb64b98fd36fb65217a944372d043e61aee735cc0ea14c3a909f9fe 596 kind=1
-leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "vs.jit-wasm/w5-env-get"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-call"
+module fn fn.wasm sha256:d4ff088cdaa0d646f278dffe37ca410b9782447edc065193be6cd2c0176c8bb3 1127 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/w5-env-get"
+leaf fn 4 "\x02:ok"
 inline vs.jit-wasm/w5-sc-fi-close
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

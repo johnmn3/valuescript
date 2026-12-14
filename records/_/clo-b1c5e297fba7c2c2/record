@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b1c5e297fba7c2c2
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:ef641b47da6e3a436e36f5510c690fe15351b1520c3928ebb226d1189b452f19 165
+module clo-b1c5e297fba7c2c2 clo-b1c5e297fba7c2c2.wasm sha256:d36db8d0ac2572370991135870c7ce54758c41cbf915c69f76f1373a2d0a5d9e 538 kind=1 cid=clo-b1c5e297fba7c2c2 capc=2 argc=1 arity=67
+leaf clo-b1c5e297fba7c2c2 0 "first"
+leaf clo-b1c5e297fba7c2c2 1 "eve.types/rewrite-body"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

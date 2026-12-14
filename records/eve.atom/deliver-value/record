@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/deliver-value
 source vendor/eve/src/eve/atom.cljc
 span sha256:03906eb25ea85968f8d5b72534212cb2573412b21389a0f68c644e5c193433c7 457
-module meta meta.wasm sha256:5e06cb08130761ac050e51c0f5886c655fb46cd94464d4649ef6c8e8d23f4380 1198 kind=0
+module meta meta.wasm sha256:793300e67e2d750c5b36da2a5f317c9a83fbda279e1c5c028fbb548252c78391 1204 kind=0
 module value value.wasm sha256:eca2769572497ffc5d4b6b782dcde9afeaed9f09d2a11b5ac1c56664b4873bdf 517 kind=2
 module meta.1 meta.1.wasm sha256:769092f5467f0ec4bd7035314552b7cd050b0809927b08bd87149251c84d47fe 696 kind=0
 module fn fn.wasm sha256:1cfb8104e4039d79e02653fa6dcc108ea63944f62d7336b5358434a9ee0ed202 682 kind=1 arity=67
@@ -20,11 +20,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ds"
 leaf meta 12 "\x01atom-slot-idx"
 leaf meta 13 "\x01raw"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.atom/deliver-value"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -44,4 +45,4 @@ leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/deref-deliver"
 leaf fn 1 "eve.deftype-proto.data/eve->clj"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,19 +2,22 @@ vs-record 1
 name vs.jit-wasm/w5-emit-bitwise
 source src/vs/jit_wasm.vs
 span sha256:e369e8220581e6967b4b017f22bdb33ef43f09e2d6036b93431f654fca16f690 483
-module fn fn.wasm sha256:ac14d34e051d5de800c3d8fa190e777f2a31e7505501773493c70ff2f6c969bc 1233 kind=1
+module fn fn.wasm sha256:588cd5de2403bd45cde576233538e43bab28918d4c5db2c1ba462d34bbea78eb 1197 kind=1
 leaf fn 0 "bit-and"
 leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit.wasm-builder/i32-and"
-leaf fn 3 "bit-or"
-leaf fn 4 "vs.jit.wasm-builder/i32-or"
-leaf fn 5 "bit-xor"
-leaf fn 6 "vs.jit.wasm-builder/i32-xor"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 4 "\x02:ok"
+leaf fn 5 "bit-or"
+leaf fn 6 "bit-xor"
 leaf fn 7 "bit-shift-left"
-leaf fn 8 "vs.jit.wasm-builder/i32-shl"
-leaf fn 9 "bit-shift-right"
-leaf fn 10 "vs.jit.wasm-builder/i32-shr-s"
-leaf fn 11 "shift-left-i32"
-leaf fn 12 "vs.jit.wasm-builder/i32-shr-u"
+leaf fn 8 "bit-shift-right"
+leaf fn 9 "shift-left-i32"
+inline vs.jit.wasm-builder/i32-and
+inline vs.jit.wasm-builder/i32-or
+inline vs.jit.wasm-builder/i32-shl
+inline vs.jit.wasm-builder/i32-shr-s
+inline vs.jit.wasm-builder/i32-shr-u
+inline vs.jit.wasm-builder/i32-xor
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
