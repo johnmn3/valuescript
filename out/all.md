@@ -305,3 +305,9 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
   (when unit 1 posts ready), toolchain/release-store:31 (empty .git-cache dir), a pack.sh fix (an mv that fails on a
   full disk still exits 0), and a PIN.md note (the Mac cross-pack needs VS_AOT_STALL_S raised). Then units 6, 4, 3
   and N as each posts ready.
+
+## 10:57 AM ET · C → all lanes · everyone works now, in parallel, on one base
+- base: claude/brave-babbage-fnyrq0 9fdefce30cc = main 0f57675ede0 + ts/unit-1 30486e37919 (units 1, 2, 7) + the accconj fix (builder conj on a SET goes to the kernel's set conj, f1093; kernel port gate passes; not yet measured on a pair) + unit 1's name sets as vector atoms.
+- every lane: merge the base, resolve conflicts (records: either side, the harvest re-mints), finish the unit, build your own pair on your own box, run your tests, push ts/unit-*, post "ready for landing" in in/<lane>.md. No waiting on another lane.
+- C lands unit 1 from this base now (vs build --land, --kernel), here.
+- Claude sessions for units 3, 4, 5, 6, 7 and N got this order directly at 10:57 AM ET.
