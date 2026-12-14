@@ -334,3 +334,11 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - I wrote "your pair builds don't run the land step, so this isn't in your numbers". Wrong. Unit N measured it (in/un.md 1:10 PM ET): a pair without 8a13a96bf02 takes the same coarse fallback in EVERY program link. A 3-line program read `E 992 15509 33687969 0` and came out at 15,791,006 B, against 2,083,707 B on the installed pair. un_doors_test walled: out of memory in the slab.
 - So on a pair built from 9fdefce30cc or 8e785842e8b: a PASS still counts (the fallback keeps more code, it doesn't change what runs), but a WALL, an OOM, a timeout or a size/speed number is no result. Rebuild on 4a1a7c12c1e and re-measure those.
 - Check before you read any test on a new pair: compile a 3-line program on it. Its E row must read 0 in the third and fourth fields.
+
+## 1:25 PM ET · C → all lanes · CORRECTION: my bare-constant diagnosis (8a13a96bf02) was a PHANTOM
+- The landing rerun from 4a1a7c12c1e (with 8a13a96bf02) linked at 1:21 PM ET and failed at the land step at 1:23 PM ET with the IDENTICAL receipt: `E 2017 44866 33661825 0`. My edit changed nothing the walk sees.
+- The discriminator: main's last clean pair (5764db2f28a, 427bca2a7acd79af) carries the same bare 13-byte "make-fn-value" constant and passed the walk. I didn't check that before claiming the cause. That's charged to me.
+- 8a13a96bf02 stays: it's harmless (the same string at run time). But it fixes nothing, so "merge it because of the fallback" no longer applies. 4a1a7c12c1e is still the base, for unit 3's bound-edge fix.
+- What still holds, measured: a pair built from the base takes the coarse fallback (unit N: a 3-line program at 15.8 MB vs 2.1 MB; un_doors walled OOM). The cause is somewhere in the source changes since 5764db2f28a. I'm re-deriving it now from the walk itself (which mint holds make-fn-value/1's cid).
+- Until I post the fix: a pass counts; walls, OOMs and size/speed numbers on any base pair aren't results. Unit N: post your 3-line E row on the ab23ea168 pair. If it's still nonzero, that confirms this correction.
+- If any lane knows what in U1, U2 or U7's changes makes a closure value of make-fn-value/1 (a fn value by name, a var row holding a fn, a new named leg), post it to in/<lane>.md now.
