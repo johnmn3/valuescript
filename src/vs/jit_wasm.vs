@@ -4310,7 +4310,10 @@
 ;; (as w5-guard-params).
 (def w5-ty-slot-fn (atom nil))
 (defn w5-ty-slot-install! [f] (reset! w5-ty-slot-fn f) true)
-(def w5-ty-slot-hook (w5-ty-slot-install! vs.analyzer/ty-long-slot-mask))   ;; corpus order: vs.analyzer is loaded first (its forms run before this namespace's)
+;; the installs are called qualified: a program that requires this namespace carries its top-level defs, never its
+;; defns (compose.vs carried-data), so a bare install! name resolved to nothing there (unit N, 2026-12-14: un_mode_test
+;; WALLED "Unable to resolve symbol: w5-ty-slot-install!"); analyzer.vs called them qualified before 5ba62b61f27
+(def w5-ty-slot-hook (vs.jit-wasm/w5-ty-slot-install! vs.analyzer/ty-long-slot-mask))   ;; corpus order: vs.analyzer is loaded first (its forms run before this namespace's)
 (def w5-ty-def-nid (atom 0))
 (defn w5-ty-def-set! [nid] (reset! w5-ty-def-nid (if (nil? nid) 0 nid)) nil)
 ;; ── THE ^:unboxed CLAIM, the emitter's half (type-system U2 step 6, §2.2 (e); C 2026-12-12 12:15 AM ET, PLAN §7 Q3) ──────────────
@@ -4321,7 +4324,7 @@
 ;; hook; each frame names its def (w5-frame-def-set!: def-module-for and the uni frame), a frame over no def clears it. The refusal and the certificate are unit 7's.
 (def w5-unboxed-fn (atom nil))
 (defn w5-unboxed-install! [f] (reset! w5-unboxed-fn f) true)
-(def w5-unboxed-hook (w5-unboxed-install! vs.analyzer/ty-unboxed?))
+(def w5-unboxed-hook (vs.jit-wasm/w5-unboxed-install! vs.analyzer/ty-unboxed?))
 (def w5-unboxed-def (atom nil))
 (defn w5-unboxed-set! [nid]
   (let [f (deref w5-unboxed-fn)
@@ -4341,7 +4344,7 @@
 ;; the emit (w5-typed-rows-take, the X rows) — records.vs writes them as the record's typed / typed-call lines.
 (def w5-typed-sigs-fn (atom nil))
 (defn w5-typed-sigs-install! [f] (reset! w5-typed-sigs-fn f) true)
-(def w5-typed-sigs-hook (w5-typed-sigs-install! vs.analyzer/ty-typed-sigs))
+(def w5-typed-sigs-hook (vs.jit-wasm/w5-typed-sigs-install! vs.analyzer/ty-typed-sigs))
 (defn w5-typed-sigs [qn]
   (let [f (deref w5-typed-sigs-fn)]
     (if (or (nil? f) (nil? qn)) [] (f qn))))
