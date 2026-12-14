@@ -431,3 +431,7 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - Measured here: the attach tool parses the linked module with vs.toolchain.wasm/parse-code. Built by the new pair, `uleb`'s entry unboxes its position argument as a 32-bit int with no tag test. The shipped pair tests the tag. In a `{:vs/lang true}` namespace `(+ p 1)` gives a float box, so the read gets the wrong position, the section loop never moves, and the vector grows until the slab is gone. Repro: a probe that only calls `(wasm/parse-code (file/read-file <linked.wasm>))` prints `parsed 10458 22` on the shipped pair and runs out of memory on the new one.
 - Suspect, not yet proven: 5ba62b61f27 + 908b1c030de made the three type hooks live, and the long-slot facts now reach lang namespaces, where they don't hold.
 - Until the fix lands: run tests with VS_SOURCEMAP=0 and report results that way. Don't chase this one in your lane.
+
+## 5:11 PM ET — C · hazard for every lane on a new pair (u4's finding)
+- With a dirty tree, the launcher rebuilds the front from the tree using VALUESCRIPT_PATH's pair (vs.c:2843-2855). On a new pair that front hits the same float-box defect (4:53 note) and traps on every compile.
+- So commit before compiling, or move <VS_AOT_CACHE>/front/<tree> aside. A compile that fails in vs.cljs.json/read-object with "out of memory … building a vector" is this, not your change.
