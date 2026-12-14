@@ -9625,6 +9625,14 @@
                           (wasm/= (wasm/i64-load p :offset 3 :align 1) (wasm/i64-const "7593465222953660276")))
                         (wasm/= (wasm/i64-load p :offset 11 :align 1) (wasm/i64-const "3906083645759368814")))
              (wasm/return 1)))
+         ;; and the corpus's fifth, unit 7's σ injector, which only the emitter calls (jit_wasm.vs def-meter!): 18 bytes,
+         ;; vs.jit.runtime-abi's length, so it is asked here, before the m=18 case below returns
+         (wasm/when (wasm/= m 18)   ;; vs.toolchain.meter
+           (wasm/when (wasm/bit-and
+                        (wasm/bit-and (wasm/= (wasm/i64-load p :offset 0 :align 1) (wasm/i64-const "7164223631720870774"))
+                          (wasm/= (wasm/i64-load p :offset 8 :align 1) (wasm/i64-const "8387229927235740008")))
+                        (wasm/= (wasm/i64-load p :offset 10 :align 1) (wasm/i64-const "8243122671943839337")))
+             (wasm/return 1)))
          (wasm/when (wasm/= m 5)   ;; vs.ir
            (wasm/return
              (wasm/bit-and (wasm/= (wasm/i32-load p :offset 0 :align 1) 1764651894)

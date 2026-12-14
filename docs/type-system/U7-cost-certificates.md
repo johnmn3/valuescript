@@ -689,6 +689,32 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    `out of memory: no memory left in the slab, building a vector`, at P1's coarse fallback (`E 992 15509 33687841 0`).
    On the pair, the tables are held by `meter_schedule_test`, `u7_axiom_pins_test` and `u7_check_rules_test`.
 
+   **Attempt 4 linked, 2:39:01 to 3:25:05 PM ET, 46 min, rc 0, on 95c58ebd6**: `byform.wasm` 95a57129a8f748ba,
+   23,001,469 B. The stale set was 12 records in 4 files. The records check read `definitions 22998 · stale 0 ·
+   doubled 0`. ARM-CHECK was clean, with arms 562, the two `vs.analyzer/host-js-obj` arms unserved as on P1. Kernel K1
+   was 425,709 B, the size of the kernel-rebuild check's.
+   - **A named gap, not a red (C, 3:16 PM ET):** `VS-BUILD KERNEL-PARITY NOT RUN: the WAT-free leg did not build`. The
+     census session ran this tree's encoder over the installed pair (source commit 4be8653ef7c). encode.vs:1316 calls
+     `ra/wuni-type-section-t`, which unit 2's commits added after that pair was built, so the emit tripped:
+     `X 4 0 1569 vs.jit.runtime-abi/wuni-type-section-t`, census `failed 1894`. The gap clears at its producer once the
+     base carries a landed pair built after unit 2's commits. P3, on the landed base, runs the parity check.
+   - The 3-line program (`(ns three) (defn f [x] (+ x 1)) (println (f 2))`), bare-compiled on attempt 4, reads
+     `E 9756 384119 0 0`, so fields 3 and 4 are 0 (C, 1:13 PM ET). Its sizes do not count: THE CORE's walk still rooted
+     the cost code. Its `vs run` died in the source map's tool, `out of memory: no memory left in the slab, building a
+     vector`. C measured the same on landing 4: the tool built over that core runs out of slab, and main's tool
+     attaches with rc 0. On attempt 4, with the attach off (`VS_SOURCEMAP=0`, build.vs:870), the same program prints
+     `3` (1 min 3 s): only the tool failed, the program did not. So stage 2's tests run on attempt 4 with
+     `VS_SOURCEMAP=0`, and P3 runs them without it.
+   - long-add's module m2.wasm is byte-equal to P1's, so σ's profile and its two weights stand.
+
+   **The real root (C, 3:05 and 3:10 PM ET):** boot.vs `lk_compiler_key`. THE CORE's walk roots the member, override
+   and ground rows of every namespace but the compiler's twelve. Base cb8901739ac adds vs.cost.*, vs.meter.* and
+   vs.toolchain.sha256 to it. P3 is over that base, and its change list is:
+   - `lk_compiler_key` also answers `vs.toolchain.meter` (18 bytes, the words at 0, 8 and 10). It sits above the m=5
+     case with the prefix checks, because the m=18 case (`vs.jit.runtime-abi`) returns early.
+   - whatever attempt 4's tests name (stage 2: the u7 xfails, `test/vs` `u7_*`, `meter_inject`, `meter_schedule`,
+     `corpus_lists_agree`).
+
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 
 Moved to `test/vs/` with steps 1–4 (2026-12-11): `u7_pin_exceeded_test.vs` and `u7_tampered_cert_test.vs`, unchanged.
