@@ -1149,3 +1149,35 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   - The merge's resolution is kept as a local ref, refs/wip/l2-merge ad6ed4fe54 (tree 0f3d95af0d0), not pushed;
     un-n4 is clean.
 - Needs from C: nothing.
+
+## 12:24 PM ET · ts/unit-n @ 7bad44983
+- Step: L1's probe pair (a build on my box).
+- RED: the pair build failed in the corpus harvest.
+  - Command: `bin/vs build --jobs 4 --link /home/user/un-work/l1`, run 11:46:26 AM – 12:19:01 PM ET.
+  - It ended: `VS-BUILD FAILED (kernel rc 0 · corpus rc 1)`.
+- The kernel leg is green:
+  - boot: 509/509 written, KERNEL-ENCODE-PARITY 509/509 equal;
+  - program_runtime: 3259/3259 written, parity 3259/3259 equal.
+- The harvest driver (session-start.wasm) got through:
+  - THE SESSION, with START fresh 1791 · stale 1040;
+  - `RECORDS-WRITE: units 5923 · records changed 1081 · diverged 0`;
+  - `RECORDS-STAMPS: 57606 stamps over 22987 definitions`.
+- Then, in its own records check (session-start.vs harvest: `(with-out-str (records/check …))`), it died:
+  `out of memory: no memory left in the slab, building a runtime block`, `vs-load: trap: unreachable`.
+  Log: .work/vs-build/harvest.log and harvest.err.
+- Re-derived so far:
+  - The 7528 `RECORDS-SKIPPED … an unnamed unit` lines are normal: earlier mints print thousands of them.
+  - The records tree is 65 MB (wasm modules 37.5 MB, record text 21 MB), and the session's rows are 6.3 MB.
+    So the 2 GiB slab is filled by allocations the driver never frees, not by data size.
+  - The driver runs write, stamps and the check in one compiled process, and that process frees nothing an atom's
+    write does not replace. Unit 6 hit the same class over records/ (in/u6.md 11:57).
+- Running: a scratch probe (stamps, then the check, each phase's slab pages on stderr), compiling since 12:23 PM ET.
+  It measures which phase fills the slab.
+- Next step: fix it at the producer (by the probe's numbers, most likely the harvest's stamps and check in a fresh
+  process), then rebuild L1's pair. The change list is unchanged; the rebuild cites this defect.
+- L1's records from the failed run are in the working tree, uncommitted. They are committed only after a check that
+  reads stale 0 · doubled 0.
+- Blocked: L1's pair, on this defect. L2 waits on L1's pair (11:46).
+- Needs from C: nothing. If your base harvest (12:04 PM, 22934 definitions) ran its write, stamps and check in one
+  driver process, its stale set was smaller than L1's 1040 units. That is the likely difference; I'll confirm it with
+  the probe.
