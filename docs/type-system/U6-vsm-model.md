@@ -844,6 +844,102 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    log, judged by its own lines (the harvest, the check's `stale 0 · doubled 0`, `linked …`). On the pair, each test
    alone with `VALUESCRIPT_PATH=<work>/link/byform.wasm`: `vsm_differential_test` (the three wrap assertions must pass),
    then `vsm_kernel_test`, `vsm_model_test`, `vsm_translate_test`, `vsm_theorems_test`, `vsm_recheck_test`.
+   **The pairs, 2026-12-14.** The one pair became four. Each was rebuilt for a change that arrived after the one
+   before it linked: two base moves (the coordinator's "merge it before your next pair") and the coordinator's
+   2:47 PM ET assignment, the session cid fold below. Each pair was built alone with `bin/vs build --jobs 4 --link
+   <work>`, and its records were committed after it linked:
+   - pair 1 (`e7dd6e140`, from `d8d89bb5a`: the base `9fdefce30cc` and L1): stale set 658 records in 14 files,
+     `RECORDS-CHECK: definitions 22990 · stale 0 · doubled 0`, linked `a97ad26c33840f1b` at 12:58:20 PM ET.
+   - pair 2 (`f36c835d5`, the base `4a1a7c12c1e`): 3 records in 2 files, definitions 22991, stale 0, doubled 0,
+     `98ba674453d81b6e` at 1:36:35 PM ET.
+   - pair 3 (`f7d009820`, the base `697bfb3208f`, the three cut constants): 3 records in 1 file, definitions
+     22991, stale 0, doubled 0, at 1:54:31 PM ET.
+   - pair 4 (`5f74655bb`, from `0b4fa9a46`: the base `cb8901739ac` and the fold): 7 records in 3 files,
+     `KERNEL-ENCODE-PARITY: 510/510 equal`, definitions 22992, stale 0, doubled 0, `998eb162ad9b1897` at
+     3:35:34 PM ET.
+
+   Lost time (rule 22): pair 4 first started at 3:14 PM ET without the base note of 3:10 and was stopped at 3:18. Its
+   half-written kernel records were restored, and it was rebuilt from the merge. About 4 minutes, and foreseeable:
+   the mailbox is read before a long build.
+
+   **The coarse walk every vsm test took, and the fold.**
+   - On pairs 1-3, and on the installed main pair, every `vs.vsm.*` test compiled with THE CORE's walk off its mint
+     rule: E field 3 nonzero, the coarse fallback. The program was linked over the full template, and its source map
+     ran out of slab.
+   - The origin was not in the vsm sources. A per-namespace bisection on pair 3 read all five clean (`(ns bis (:require
+     [vs.vsm.X])) (println 1)`, `E … 0 0`).
+   - The walk's `O` line named one form of the Java prelude's served stream: `java/util/UUID.vs`'s
+     `register-class!`. A test that quotes a Java class name in its data is served that stream.
+   - That form's method fns are closures minted under THE SESSION's exec (`vs.wasm.backend` d-emit-mkclo). Their mint
+     takes the operand `i32.const C · i32.const 65536 · i32.lt_u · if (result i32) · i32.const C · else · i32.const C
+     · call <h.V> · i32.load offset=20 · end`.
+   - THE LINK's rule (3) rewrote each `C` to its row `R`, below 65536. The walk read the `if` as unknown, so the mint's
+     cid was unknown.
+   - The fold (`c38894971`, `boot.vs` `$lk_sesscid`): rule (3) writes that whole operand as `i32.const R`.
+   - `bin/vs compile <f> -o <out>` with `VALUESCRIPT_PATH=<pair>/link/byform.wasm`, each alone:
+
+     | program | pair 3 | pair 4 |
+     | --- | --- | --- |
+     | `(ns uq) (println (count (str '(java.util.UUID/randomUUID))))` | `O 25234 0 2 0` · `E 1035 16306 34361921 0` · L 16,175,726 | `E 10518 406632 0 0` · L 4,433,946 |
+     | `test/vs/vsm_translate_test.vs` | the same `O` · `E 1035 16306 34361921 0` · L 17,283,789 | `E 13137 532628 0 0` · L 5,359,350 |
+
+     The installed pair (fallback on) read uq at `E 574 9490 33974913 0`, 4,211,718 B.
+   - On pair 4 both compiles still end with "the source map was not attached: out of memory", rc 1, even though E
+     field 3 is 0. That is a separate cause: the attach tool on a pair with no core (the coordinator's, 2:26 PM ET).
+     So the tests below ran with `VS_SOURCEMAP=0`.
+
+   **The tests on the pairs**, each alone, `VS_SOURCEMAP=0 VALUESCRIPT_PATH=<pair>/link/byform.wasm VS_TEST_DIR=<dir>
+   bin/vs test -v <name>`:
+
+   | test | pair 3 | pair 4 |
+   | --- | --- | --- |
+   | `vsm_differential_test` (xfail) | FAIL 20 passed, 1 failed | FAIL 20 passed, 1 failed |
+   | `vsm_translate_test` | PASS 41 | PASS 41 |
+   | `vsm_model_test` | PASS 120 | PASS 120 |
+   | `vsm_kernel_test` | PASS 40 | PASS 40 |
+   | `vsm_theorems_test` | PASS 14 | PASS 14 |
+   | `vsm_recheck_test` | WALLED (`run trap: <wasm function 4927>`) | WALLED (`run trap: <wasm function 4928>`) |
+   | `vsm_kernel_lean_test` | PASS 71 | PASS 71 |
+   | `vsm_vendor_test` | PASS 62 | PASS 62 |
+   | `vsm_node_test` (step 10a, new; xfail) | — | FAIL 28 passed, 1 failed at `9f181843a` (20 / 1 at `f0c35d4d2`, 12 / 9 before) |
+
+   **What the reds are** (each read to its assertion: the test compiled, then run natively, as `vs test` runs it on
+   an rc-70 module: `src/engine/aot/out/vs-aot --names <names> --dir "$PWD::/" <module>`):
+   - `vsm_differential_test`'s one failure is `cost-bug 0`: `VSM-DIFF: rows 7 agree 160 throws 0 no-claim 0 model-bug 0
+     cost-bug 40 resource 0`. The 40 are 20 runs each of `(fn [n] (loop [i 0 acc 0] …))` and `(fn [n] (let [a (atom
+     0)] (dotimes [i n] (swap! a + i)) (deref a)))`: one class-5 block measured on every run, which the model does not
+     charge. `vsm_node_test`'s one failure is the same row: `cost-bug 21` at `f0c35d4d2` (its 20 runs, and one run of
+     `(+ x y)` at `[0 -7]` with an extra class-4 block, the check's own defect below), `cost-bug 20` at `9f181843a`,
+     all 20 the loop row.
+   - **The model is right; the rung no longer takes the frame.** The loop alone, `(defn lp [n] (loop [i 0 acc 0] (if (<
+     i n) (recur (inc i) (+ acc i)) acc)))`, as `(def lpf (fn …))` and as a fn in a vector, measured with
+     `vs.memstat/lap!` around `(lp 5)` against a do-nothing call:
+
+     | pair | tree | class 5, row / baseline | the frame's code |
+     | --- | --- | --- | --- |
+     | installed `4be8653ef` | — | 3 / 3 | `lb2/lp` twice (the guard and the rung copy), 138 i64 instructions |
+     | pair 1 | `9fdefce30cc` + unit N's L1 | 4 / 3 | boxed |
+     | pair 4 | `cb8901739ac` + L1 + this unit | 4 / 3 | boxed: `num-lt` `num-inc` `num-add` calls, `i` and `acc` boxes kept by `r.cy` in a carry scope |
+
+     The extra class-5 block is that carry's keep block (§2.3). `VS_RUNG=why` names no line for the frame (no RUNG-OFF,
+     SCOPE-OPEN or T1-OFF: the frame scan found no `num-*` op), and `VS_T1=0` changes nothing. By elimination over the
+     three pairs the cause is in unit N's L1 (`72b1ce67a` `433bd7cf3` `97df4962e` `515e062ac` `9f7892f39`): the bound
+     edge and the hook fix are not in pair 1, which boxes too, and these rows agreed on `9fdefce30cc` (12-14). Not
+     proven by a pair without L1. Reported to the coordinator and unit N (mailbox, 5:09 PM ET); the model is not
+     changed to follow it.
+   - `--long-overflow throw` reached nothing on this path: the differential compiled with it is byte-identical (`cmp`)
+     to the compile without it, on pair 4. Reported.
+   - The differential's own compile is still coarse on pair 4: `E 1034 16295 1 0`, no `O` or `P` line (field 3 = 1:
+     X+0 set with no reason, `boot.vs` 9732 or 9854).
+   - `vsm_recheck_test`'s wall is the pair's, not the test's: on the installed pair it passed, 1072 passed, 0 failed
+     (`bin/vs test -v vsm_recheck_test`, 5:09:59-5:19:48 PM ET). On pair 4 its native run trapped "out of memory …
+     building a vector" under `vs.cljs.json/read-value` ↔ `read-object` (its `read-ndjson` of the export), with the
+     test's own compile clean (`E 13213 555752 0 0`): the signature of the coordinator's base defect of 4:53 PM ET (a
+     language namespace's position arithmetic read as a float box), which the coordinator owns.
+   - One of `vsm_node_test`'s cost-bugs was this unit's check (`9f181843a`): `check-rows` measured its baseline lazily,
+     after the first call, and the first observed call of a process pays the observer's first-use blocks (one class 3,
+     one class 4; a do-nothing call read `[0 0 0 1 6 3 …]` first and `[0 0 0 0 5 3 …]` after, on the installed pair and
+     pairs 1 and 4). The baseline and the scope allowance are now measured before the first row.
 7. **The judgments.** `vs.vsm.typing` (§2.4), with the vocabularies units 1, 3, 4, 5 and 7 hand over (§6). No test turns
    green on this step alone. **Begun 2026-12-11** on `ts/unit-6`: `vs.vsm.typing` declares §2.4's vocabulary for
    group 1 (`VsM.Own`, `VsM.Row`, the `VsM.Ty`/`VsM.Tys` mutual block with P3 §5.2's names and PLAN §4's collections,
@@ -1046,6 +1142,33 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
     checking certificates name (units 5 and 7). Each test moves out of `test/xfail/type-system/u6/` into `test/vs/`
     in the commit that turns it green (`test/xfail/type-system/README.md`).
 
+    **10a. The analyzer's node as the translator's form** (`vs.vsm.node`, outside the corpus: no pair). `(node/form-of
+    src nsname aliases defs)` analyzes the first form of `src` with `vs.analyzer/vs-analyze` in a namespace scope and
+    writes its node back as the form `vs.vsm.translate` reads (`node-form`). What the analyzer writes in a user
+    namespace, and what `node-form` makes of it (measured 2026-12-14 on pair 4, `998eb162ad9b1897`, the node probe's
+    `FORM` lines):
+    - `+ - * inc dec zero? pos? <` … are routed to their rows (`vs.core/num-add`, `num-lt`, …; `analyzer.vs`
+      `num-name`), and `count` to `vs.core/char-count` (`text-full-name`). `node-form` writes each row back as its
+      `clojure.core` name, over the names the translator reads (`translate.vs` `core-names`) and the analyzer's own
+      routing functions: no copied table.
+    - A last use is wrapped: `(let* [lu__retK v] (do (vs.core/rt-drop-own x) … lu__retK))`. The drops and the wrapper
+      are removed: the model drops at its own frame points (`VsM.closeScopeL`, `VsM.freeCell`).
+    - A `defn` is `(do (def q (fn* col …)) (vs.core/prog-h-def-meta! …))`, the var-metadata init form
+      (`user-def-meta?`). The do is read as its def, and the def's own fn is written without its name: the fn node's
+      name field reads `col`, not the def's name, and the self-call reads as the def's var, as on the source path.
+    - A keyword literal's value is a reader keyword; it is written as a keyword.
+    - `(str a b)` is the str door (`sd-str-form`): `(let* [r__sdK (vs.core/rt-str2-door a b)] …)`, bound first to
+      `a__sdK` / `b__sdK` unless both operands are symbols. Both of the door's answers are str's, so it is written
+      `(str a b)`.
+    - A map or set literal is its row's call over the items (`lu-literal-form`: `(vs.core/rt-kvmap-own [k v …])`,
+      `rt-setof-own`), written `(hash-map …)` / `(hash-set …)`.
+    - `try` and `letfn` nodes have no form: refused by name (`:catch-class`, `:letfn`).
+
+    `vsm_node_test.vs` (`test/xfail/type-system/u6/`) on pair 4: 28 passed, 1 failed at `9f181843a` (20 / 1 at
+    `f0c35d4d2`, 12 / 9 before it). The one failure is `the-check-agrees-on-the-node`'s `cost-bug 0`, all 20 on the loop
+    row of §3 step 6's finding (the rung off under L1), not the node's. A `defn`'s self-call under `translate-form` is
+    refused (no namespace), as the source path refuses it.
+
 ## 4. The tests (`test/xfail/type-system/u6/`, all `.vs`, red-first)
 
 Run each with `bin/vs test test/xfail/type-system/u6/<file>` (`test/xfail/type-system/README.md`). None carries the
@@ -1060,6 +1183,7 @@ marker.
 | `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class` (`quot` by zero); `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-wraps-on-both-sides` (`:agree`, never `:throws`); `the-verdict-line-is-printed` | step 6; `the-check-agrees-on-the-seed-rows` and `overflow-wraps-on-both-sides` after unit N (today's compiler throws on long overflow) |
 | `vsm_theorems_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (reads the `VSM-RECHECK:` line `bin/vs recheck` wrote to `build/vsm/recheck.log`; its `export <sha256>` must be the export's the tree writes now) | step 9 (pin test: step 2) |
+| `vsm_node_test.vs` | TS-U6.2, TS-U6.9 | `a-macro-is-expanded-by-the-analyzer`; `a-name-is-resolved-by-the-analyzer`; `a-long-past-i32-is-its-literal`; `a-defs-self-call-is-its-var`; `the-node-translates`; `the-str-door-and-the-literal-rows-are-their-forms`; NEGATIVE `a-node-with-no-form-is-refused-by-name` (`try`, `letfn`); `the-check-agrees-on-the-node` (vs.vsm.check's rows with `:model-form`, the node's translation); NEGATIVE `a-mutant-model-of-the-node-is-caught` | step 10a; `the-check-agrees-on-the-node` once the rung takes the loop row again (§3 step 6, L1) |
 
 Three notes. The op keywords in `vsm_model_test.vs` were placeholders until step 0 fixed the `VsM.Op` list (§2.3, "The
 op list"). Four of them named no op of the list and are rewritten to it: `:shift-left` is `:bit-shift-left` (the
@@ -1120,6 +1244,15 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
    corpus lists are held by `test/vs/corpus_lists_agree_test.vs`. So step 10 does not wait on unit N for this. It
    waits on its consumer: unit 5's certificate (§6 row 5), which lands after unit N in the coordinator's order. Step
    10's input side (§3 step 10a: the analyzer's node as the translator's form) needs neither, and goes first.
+   **Reopened 2026-12-14, 3:37 PM ET (the coordinator's landing 4).** The settlement above held for the builder and the
+   calls, but not for THE CORE. Outside a language namespace the analyzer gives every `defn` a var-metadata init form
+   (`analyzer.vs` `user-def-meta?`), and that form makes the fn value by name; THE CORE keeps every init entry, so it
+   kept every fn of `vs.cost.infer` (109 names) and `vs.cost.axioms` (9) and what they call, and the speed probe ran
+   out of slab. The coordinator marked both files (`d7e82a1d8f5`, with `620b5f09a51` routing infer's exact arithmetic
+   through `vs.core/num-*` by name). VsM files cannot take the marker (`no-vsm-file-carries-the-marker`; PLAN §3a has
+   one semantics), so step 10's two corpus files meet the same keep. Step 10 therefore needs THE CORE to leave an
+   unmarked corpus file's def-meta init entries out of its roots, or the analyzer not to write that form in a
+   corpus file. NOT VERIFIED which; it is settled on step 10's probe pair, before anything else on it.
 4. **Strings.** VsM's strings are lists of UTF-16 code units. PLAN §3a has `count` count chars, the units the JVM's
    `String.length` counts; the marked model counts bytes (`docs/semantics.md:6-20`). NOT VERIFIED: what an unmarked VS
    namespace's `count` counts today for text outside ASCII. **Recommend** that the differential pin it with string rows
