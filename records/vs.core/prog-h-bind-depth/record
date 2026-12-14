@@ -6,4 +6,4 @@ module fn fn.wasm sha256:a9431a755818954db3a3d2fb62d30dd7b9166cec8feed5fd2f3a89e
 leaf fn 0 "vs.core/rt-bind-stack"
 leaf fn 1 "vs.core/rt-seqn"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

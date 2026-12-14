@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/split-body
 source vendor/eve/src/eve/jlog.cljc
 span sha256:46ee224b94ef3d36cdb2399ba4bbe15622eeb7c8a2aa50bafc33ede1bd9af434 606
-module meta meta.wasm sha256:f58dce1901de9697d2dedf0cd4c43b2d090d199a9142a3eb8521b259011daddc 970 kind=0
-module fn fn.wasm sha256:3b1755ff9632de6c680441bd23695676568d2ba6e0b3606eea7c125d4a0af372 1263 kind=1 arity=66
+module meta meta.wasm sha256:e0e6ee07dca3268d8ce7f3f50a43ad2a20caf6a8b16373088297fceb54b6ac56 984 kind=0
+module fn fn.wasm sha256:ca4277218fc1704b46fa52f54c4d43148790c49c1966d88a6bb3aeb20c53da5c 1243 kind=1 arity=66
 leaf meta 0 "eve.jlog/split-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +21,10 @@ leaf meta 13 "\x01bytes"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01cnt"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "identity"
 leaf fn 2 "eve.jlog/REC_MAX_BODY"
@@ -40,4 +41,4 @@ leaf fn 12 "clo-15df1dfecf3c7de6"
 leaf fn 13 "range"
 leaf fn 14 "mapv"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

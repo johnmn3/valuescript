@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.Keyword/__form3
+source src/clojure/lang/Keyword.vs
+span sha256:8dcdb7e5f39254b1606aba496704313f14075801ef4f828fb4beccae934a6cc2 174
+module meta meta.wasm sha256:1ed7b292729c9fdbfde51587ce522a349793ba6f7858eb14d648d50f039c0987 484 kind=0
+leaf meta 0 "clojure.lang.Keyword/find"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

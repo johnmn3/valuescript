@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/transient-scope
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:da224f500b2ccec6e1dbe40352e0f7d9ae0d2cb5d89cf7e6410b224725d505d9 506
-module meta meta.wasm sha256:0d79ae41abd028438aa89e73b6a3fd604d972a9957f169c578097c481a124f0a 1097 kind=0
+module meta meta.wasm sha256:f3ff1c717d9f0ea6a3ab72e6ab4c4823c89512acd09fa5da9fcf19b6c58686a3 1111 kind=0
 module fn fn.wasm sha256:9acac530bbf4f997ec3dec80bccf45048e1ec73259c014840a7deb8798947d16 1279 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/transient-scope"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A transient's scope over a value's own sio: when the caller is in a log over the same domain (a swap attempt's,\x0a   or any binding of d/*domain-sio* over that domain), the scope sits over that log, so what the transient allocates\x0a   is logged there too. Else over the value's sio as it is."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01own"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "some?"
@@ -37,4 +38,4 @@ leaf fn 13 "vs.core/rt-struct-alloc-t"
 leaf fn 14 "vs.core/rt-struct-set-mut"
 inline eve.deftype-proto.alloc/scope-sio
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

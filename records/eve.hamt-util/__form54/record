@@ -1,0 +1,10 @@
+vs-record 1
+name eve.hamt-util/__form54
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:66d64f5d210a787fa7d80621776df97c20a84b89da006c46e41028984f150745 480
+module meta meta.wasm sha256:951803e06049330e6bb87755f5a806c0de1d7108044bd4b37e39832e46b91513 486 kind=0
+leaf meta 0 "eve.hamt-util/digest->bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

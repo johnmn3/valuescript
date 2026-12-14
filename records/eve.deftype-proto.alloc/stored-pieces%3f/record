@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/stored-pieces?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:748400a2f06d1e368530a840ab02b04cc9d8ea43385fe0b74cd546926325fad4 219
-module meta meta.wasm sha256:a394ae6aadfcbde24415d83f007500ae894eb5b8782d01bd9c51f4e8b72292f9 910 kind=0
+module meta meta.wasm sha256:dcde4bcb2d2ab3173c645936b76d4cf5d7987c3270f45b2e676b7b9f0c21d31d 924 kind=0
 module fn fn.wasm sha256:1dddbde179eb287f2614f88403381ad2aa2d3d27a27f0b8ba9e91f9fc1828e67 943 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/stored-pieces?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "True when a write through the logging sio (or a scope under it) stored an existing eve value by pointer."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.deftype-proto.alloc/LoggingSlabIO"
 leaf fn 2 "lookup-value"
@@ -32,4 +33,4 @@ leaf fn 8 "vs.core/rt-field"
 leaf fn 9 "deref"
 leaf fn 10 "boolean"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.cell/__form74
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:e348a26ec91b7205e80695ae0eff56e74aa4a69dfbc798ff4af90246394ae72a 1260
+module meta meta.wasm sha256:070cd5571b2b3519874ce7d0718b50cc455e33b2e505d7e815d6ecc9ea0d620f 486 kind=0
+leaf meta 0 "eve.thread.cell/pump-local!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

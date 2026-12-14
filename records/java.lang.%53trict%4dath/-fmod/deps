@@ -1,0 +1,10 @@
+*
+-
+<
+=
+java.lang.StrictMath/-bexp
+java.lang.StrictMath/-fabs
+java.lang.StrictMath/-pow2
+java.lang.StrictMath/-signed
+nth
+vs.macros/defn-core

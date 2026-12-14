@@ -2497,7 +2497,14 @@ static void launch_notices(const char *root, const char *outd) {
     int same = r && i && rn - (size_t) (d - r) == in && !memcmp(d, i, in);
     free(r);
     free(i);
-    if (!same)
+    /* no installed.edn: nothing was ever hydrated here (a fresh clone or a fresh cache), and `vs hydrate` is the step
+     * that installs the pinned release (fetch + verify, no compile; docs/release/RELEASE-MODEL.md). `vs upgrade` also
+     * replaces the engine pack, which a fresh clone has just fetched (MEASURED 2026-12-13, a fresh clone's first
+     * launch told the user "newer … `vs upgrade` moves up" with nothing installed). */
+    if (!same && !exists(inst))
+      fprintf(stderr, "vs: no records release is installed yet; `vs hydrate` installs the one this tree pins (fetch + "
+                      "verify, no compile)\n");
+    else if (!same)
       fprintf(stderr, "vs: this tree pins a newer records release than the installed one; `vs upgrade` moves up (fetch + "
                       "verify, no compile)\n");
     mkdirs(vc);
@@ -2548,40 +2555,61 @@ static void prepare_step(const char *self, char *const av[], const char *in, con
  * be pre-compiled, other than the expression or file itself, before they try on the first time"; 2026-12-08: "The
  * upgrade should show the progress of the upgrade. When the upgrade is shown to be complete, _all_ fucking `vs ...` calls
  * should be going at full speed."). Once per unpacked pack (out/prepared older than out/pin.unpacked, fetch.sh's
- * stamp) and at the end of `vs upgrade`, in the foreground with a line per step, everything a later launch would
+ * stamp; per command since 2026-12-13, prepare_once below) and at the end of `vs upgrade`, in the foreground with a line per step, everything a later launch would
  * otherwise build behind the user's back: the -e evaluator (snap_kick under VS_E_SNAP_SYNC=1) and the REPL's entry and
  * start image (repl_snap_kick under VS_REPL_SNAP_SYNC=2, twice: the first writes them, the second starts from both, as a
  * user's first start will). Made from the pack's own modules and objects; nothing compiled. bin/vs's vs_prepare (Agent
  * C, disp-1207/c-first-run) until it moved here with the rest of the launcher's work. */
-static void prepare(const char *outd) {
-  char self[PATH_MAX + 16], stamp[PATH_MAX + 32];
+#define PREP_E 1      /* the -e evaluator: stamp out/prepared */
+#define PREP_REPL 2   /* the REPL's entry and start image: stamp out/prepared-repl */
+static void prepare(const char *outd, int what) {
+  char self[PATH_MAX + 16], stamp[PATH_MAX + 32], rstamp[PATH_MAX + 32];
   snprintf(self, sizeof self, "%s/vs", outd);
   snprintf(stamp, sizeof stamp, "%s/prepared", outd);
-  fprintf(stderr, "vs: preparing this install (once per install or upgrade; nothing is compiled)\n");
+  snprintf(rstamp, sizeof rstamp, "%s/prepared-repl", outd);
+  int n = ((what & PREP_E) != 0) + ((what & PREP_REPL) != 0), k = 0;
+  if (what == PREP_REPL) fprintf(stderr, "vs: preparing the REPL (once per install or upgrade; nothing is compiled)\n");
+  else fprintf(stderr, "vs: preparing this install (once per install or upgrade; nothing is compiled)\n");
   const char *es = getenv("VS_E_SNAP");
-  if (!es || strcmp(es, "0") != 0) {
+  if ((what & PREP_E) && (!es || strcmp(es, "0") != 0)) {
     time_t t0 = time(0);
-    fprintf(stderr, "vs:   1/2 `vs -e` evaluator ... ");
+    fprintf(stderr, "vs:   %d/%d `vs -e` evaluator ... ", ++k, n);
     char *av[] = {self, "-e", "(+ 1 2)", 0};
     const char *set[] = {"VS_E_SNAP_SYNC=1", "VS_E_TIER=0", 0};
     prepare_step(self, av, 0, set);
     fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t0));
   }
-  time_t t1 = time(0);
-  fprintf(stderr, "vs:   2/2 `vs` REPL start ... ");
-  char *av[] = {self, 0};
-  const char *set[] = {"VS_REPL_SNAP_SYNC=2", 0};
-  prepare_step(self, av, ":exit\n", set);
-  prepare_step(self, av, ":exit\n", set);
-  fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t1));
-  put_file(stamp, "");
+  if (what & PREP_E) put_file(stamp, "");
+  if (what & PREP_REPL) {
+    time_t t1 = time(0);
+    fprintf(stderr, "vs:   %d/%d `vs` REPL start ... ", ++k, n);
+    char *av[] = {self, 0};
+    const char *set[] = {"VS_REPL_SNAP_SYNC=2", 0};
+    prepare_step(self, av, ":exit\n", set);
+    prepare_step(self, av, ":exit\n", set);
+    fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t1));
+    put_file(rstamp, "");
+  }
 }
 
-static void prepare_once(const char *outd) {   /* a pack unpacked since the last prepare (a fresh clone's first launch) */
+/* is this launch the REPL: `vs` alone, or `vs repl` / -r / --repl (vs.main's spellings) */
+static int repl_launch(int argc, char **argv) {
+  if (argc <= 1) return 1;
+  const char *a = argv[1];
+  return !strcmp(a, "repl") || !strcmp(a, "-r") || !strcmp(a, "--repl");
+}
+
+/* A PACK UNPACKED SINCE THE LAST PREPARE (a fresh clone's first launch) prepares what THIS command runs on, and nothing
+ * else (John via the coordinator, 2026-12-13: the first `vs -e` spent 31.5 s of its 70.0 s baking the REPL's two images,
+ * MEASURED on a fresh clone at 3298335813a): the REPL on the REPL's first launch, the -e evaluator on any other.
+ * `vs upgrade` still prepares both (the upgrade leaves every command hot, John 2026-12-08). The guard is
+ * aot/test/prepare-lazy.c. */
+static void prepare_once(const char *outd, int argc, char **argv) {
   char unp[PATH_MAX + 32], stamp[PATH_MAX + 32];
+  int repl = repl_launch(argc, argv);
   snprintf(unp, sizeof unp, "%s/pin.unpacked", outd);
-  snprintf(stamp, sizeof stamp, "%s/prepared", outd);
-  if (exists(unp) && newer(unp, stamp)) prepare(outd);
+  snprintf(stamp, sizeof stamp, "%s/%s", outd, repl ? "prepared-repl" : "prepared");
+  if (exists(unp) && newer(unp, stamp)) prepare(outd, repl ? PREP_REPL : PREP_E);
 }
 
 /* `vs upgrade [<command…>]` (John, 2026-12-04: the one explicit upgrade): this engine is retired and the stub fetches
@@ -2628,7 +2656,7 @@ static char **upgrade(const char *root, const char *outd, int *argc, char **argv
     if (r == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
     if (r != 0 || !WIFEXITED(st) || WEXITSTATUS(st) != 0) exit(r != 0 ? 71 : WIFEXITED(st) ? WEXITSTATUS(st) : 1);
   }
-  prepare(outd);
+  prepare(outd, PREP_E | PREP_REPL);
   fprintf(stderr, "vs: upgrade complete: every `vs` command is ready\n");
   if (*argc <= 2) exit(0);
   argv[1] = argv[0];
@@ -2679,6 +2707,7 @@ int main(int argc, char **argv) {
       }
       if (getenv("VS_REFETCHED")) {
         fprintf(stderr, "vs: the pinned engine is also stale for this tree (the pin is older than these engine sources); "
+                        "cut a new pack with toolchain/engine-prebuilt/build-and-pack.sh and pin it (toolchain/engine-prebuilt/PIN.md); "
                         "VS_ENGINE=wasmtime runs the interpreter\n");
         return 69;
       }
@@ -2690,7 +2719,7 @@ int main(int argc, char **argv) {
     unsetenv("VS_REFETCHED");
     if (*LAUNCHER) {
       launch_notices(root, outd);
-      if (!getenv("VS_UPGRADE")) prepare_once(outd);
+      if (!getenv("VS_UPGRADE")) prepare_once(outd, argc, argv);
     }
   }
 #ifdef _WIN32

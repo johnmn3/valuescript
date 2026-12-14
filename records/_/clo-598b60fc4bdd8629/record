@@ -1,0 +1,19 @@
+vs-record 1
+name clo-598b60fc4bdd8629
+source vendor/eve/src/eve/deftype_proto/emission.cljc
+span sha256:3b927039adfecaae8abcff7c7c860c9e5295826e953f43ad619f453e1b91d6c1 806
+module clo-598b60fc4bdd8629 clo-598b60fc4bdd8629.wasm sha256:43634efe62cfbd8235780556db2bee1a70e95f2684f1e2593b5f7dc404325d1f 1088 kind=1 cid=clo-598b60fc4bdd8629 capc=0 argc=1 arity=65
+leaf clo-598b60fc4bdd8629 0 "\x02:name"
+leaf clo-598b60fc4bdd8629 1 "vs.core/rt-get-door"
+leaf clo-598b60fc4bdd8629 2 "vs.core/prog--get--2"
+leaf clo-598b60fc4bdd8629 3 "identity"
+leaf clo-598b60fc4bdd8629 4 "keyword"
+leaf clo-598b60fc4bdd8629 5 "\x02:type-class"
+leaf clo-598b60fc4bdd8629 6 "\x02:type-hint"
+leaf clo-598b60fc4bdd8629 7 "name"
+leaf clo-598b60fc4bdd8629 8 "\x02:mutability"
+leaf clo-598b60fc4bdd8629 9 "\x02:offset"
+leaf clo-598b60fc4bdd8629 10 "\x02:keyword"
+leaf clo-598b60fc4bdd8629 11 "vs.core/rt-kvmap-own"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

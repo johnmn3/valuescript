@@ -64,7 +64,10 @@
 
 (def types (delay (into {} (an/ty-infer-src src))))
 (defn- ty [nm] (get @types (str "t/" nm)))
-(defn- result [nm] (an/ty-of-src src (str "t/" nm)))
+(defn- result [nm]   ;; the arity's result read out of the name's scheme (ty-of-src answers the scheme, §2.3; C's ruling 10:50 PM ET 2026-12-11)
+  (let [t (an/ty-read (an/ty-of-src src (str "t/" nm)))
+        body (if (= ":all" (nth t 0)) (nth t 3) t)]
+    (an/ty-text (nth (nth body 1) 2))))
 
 ;; ── arithmetic (TS-U1.4)
 (deftest arithmetic
@@ -123,3 +126,13 @@
 (deftest every-definition-has-a-summary
   (is (= 33 (count @types)))      ;; the declare names ev?, which its defn then defines
   (is (every? (fn [[_ s]] (= s (an/ty-canon s))) @types)))
+
+;; ── the analyzer's own inserts (§2.4 prelude): a recur argument that conj's onto the loop local it rebinds is
+;; wrapped in (vs.core/rt-supersede v (conj v …)), and that answers its second argument, so the loop's vector stays
+;; typed (red at 78c25c5393: [:any [:no-summary "vs.core/rt-supersede"]], found by unit 7's no-alloc check)
+(deftest the-analyzers-inserts-are-typed
+  (let [ts (into {} (an/ty-infer-src (str "(ns t)\n"
+                                          "(defn cl [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v 1)) v)))\n"
+                                          "(defn dl [] (let [v [1 2]] (count v)))\n")))]
+    (is (= "[:all [t0] [] [:fn [[t0] [:vec :long]]]]" (get ts "t/cl")))
+    (is (= "[:fn [[] :long]]" (get ts "t/dl")))))

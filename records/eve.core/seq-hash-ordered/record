@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/seq-hash-ordered
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:5e52f91a5fb7c9fa1b1f51b5372d6a5a04f919cd3635daa55ecf03d20c4b9557 505
-module meta meta.wasm sha256:2ec32708ce729288b5da187fa23f061e72edcc8b4084dd1b363f0c1276cff0e5 989 kind=0
+module meta meta.wasm sha256:dce1372700e3afa83a5e435198822398fb14be8e29e7105afd9aff88df81734b 1003 kind=0
 module value value.wasm sha256:81062385e5b9b5968621dddd19894e908f435c34b80f18e542366ba325b6bede 520 kind=2
 module meta.1 meta.1.wasm sha256:a51db94efed4cce32b97900e8afb36baff401322a7785f31e0cafaeb03166344 702 kind=0
 module fn fn.wasm sha256:0e7a3072bc27a3ba09abd7f2c3348c173d5ed63916c231000e969b3b9ad9e8fb 1895 kind=1 arity=65
@@ -18,10 +18,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "hash-ordered-coll by walking coll's seq (Murmur3's ordered hash): the\x0a   host's needs an Iterable, which a sci type is not; each element hashed\x0a   through -hash, so an eve value nested in it answers its own."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01coll"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/seq-hash-ordered"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -57,4 +58,4 @@ inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

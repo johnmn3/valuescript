@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/wait-hold-clear!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c31cb95a7672bb0b99323f3585d0a88d0f716ccefc78038a1ffebbab6062f9da 481
-module meta meta.wasm sha256:bc4f4254c2a01efe7286874f888b08d68732ccea8bec1c0ad8849079b077df49 903 kind=0
-module fn fn.wasm sha256:11b91750867f78e350cbf77b1edc1a9a98f0d8a787dee550e6bb5ace3eccc752 2158 kind=1 arity=65
+module meta meta.wasm sha256:fcaaa34ae5ad128c0ccee955fd7c051757ee69afd567b447d77c5af894ec9a02 917 kind=0
+module fn fn.wasm sha256:094ec14160bf60112442cf3125bd0aa1a00b7755def4d3f598526a36fe55e56d 2176 kind=1 arity=65
 leaf meta 0 "eve.atom/wait-hold-clear!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Spin, then sleep, until ROOT_HOLD is 0; a dead holder's hold is cleared."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
 leaf fn 2 "lookup-value"
@@ -44,13 +45,14 @@ leaf fn 19 "vs.core/num-neg?"
 leaf fn 20 "vs.core/rt-lng-bits"
 leaf fn 21 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf fn 22 "vs.core/rt-ptc-fn"
-leaf fn 23 "apply"
-leaf fn 24 "Thread/sleep"
-leaf fn 25 "vs.core/num-inc"
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 "apply"
+leaf fn 25 "Thread/sleep"
+leaf fn 26 "vs.core/num-inc"
 inline eve.atom/hold-holder-stale?
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/member-pool
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:74a5ab0a73a252ad8bf9297d12c00fb5667f933b8e6901f19dc7172c9623154b 38
-module meta meta.wasm sha256:ff37d5b617488b8da32033c5096665e0267698855a154816eb696fedb74ae126 712 kind=0
-module fn fn.wasm sha256:9d7aad754214febec48019e9f65fe9615c58318d3e878370cd9ae57bd65e8ed6 478 kind=1 arity=64
+module meta meta.wasm sha256:634b98fa84826d98c7335f10ed40409cf35a39ada3f1781b12cf5de5386661d4 730 kind=0
+module fn fn.wasm sha256:9b7f7cdf664e0d4ad20df0320a0d82f91b762c2e2b022f09a0800feb073ac1d8 676 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/member-pool"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,12 +13,15 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01member-pool"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "list"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/*loop*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:member"
-leaf fn 3 "get"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/rt-same?"
+leaf fn 5 "vs.core/prog--get--2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

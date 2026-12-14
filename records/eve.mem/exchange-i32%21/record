@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/exchange-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:9529cb559809a43f4ca4505bdd13240ed4b24e37c74e346b79ed077821a68d2d 77
-module meta meta.wasm sha256:52563d5965718883109bccd0537b8af4d91de3d5625769f0e2c09f7ed7c32131 758 kind=0
+module meta meta.wasm sha256:55ecee19d9ddfe500e91b364c3165467926225025941bf1c506de67f7c1ca16d 768 kind=0
 module fn fn.wasm sha256:5da485a7a6761771e20f4dd98d0e25fba106b2869fe886e4d476eb4d6ae42bae 562 kind=1 arity=67
 leaf meta 0 "eve.mem/exchange-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01r"
 leaf meta 10 "\x01byte-off"
 leaf meta 11 "\x01val"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--exchange-i32!"
 leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.mem/-exchange-i32!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

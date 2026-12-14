@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.bytes/__form36
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:48a939c1f88fd9d2a46c72a089fc6d7ee9b5e0c0d862055790234fab292afd99 250
+module meta meta.wasm sha256:0f02c4b682b4d4ed73c6209f9060ab48f13ffe31b3ce855895a55a7f9ca133e6 482 kind=0
+leaf meta 0 "eve.net.bytes/utf8->str"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

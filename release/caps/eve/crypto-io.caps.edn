@@ -1,0 +1,14 @@
+;; release/caps/eve/crypto-io.caps.edn — library eve/crypto-io's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): folded from g1g3's flat release/caps/eve.crypto-io.caps.edn (ts-numbers,
+;; release G1); :caps re-derived as below.
+{:library "eve/crypto-io"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4 fold: g1g3 (ts-numbers) added eve.crypto-io as a flat per-namespace file; the <group>/<lib> layout wins, so it is the library eve/crypto-io"
+ :namespaces #{"eve.crypto-io"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:clocks/wall-clock" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
+           "wasi:filesystem/preopens" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:filesystem/types" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:io/streams" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
+ :dynamic false}

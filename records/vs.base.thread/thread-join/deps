@@ -1,0 +1,8 @@
+deref
+ex-cause
+future?
+nil?
+vs.base.thread/join-slot
+vs.core/prog-h-catch?
+vs.core/prog-h-vfuture-slot
+vs.macros/defn-core

@@ -1,7 +1,11 @@
 clojure.core/conj!
+clojure.core/map?
 clojure.core/merge
+clojure.core/meta
+clojure.core/nil?
 clojure.core/nth
 clojure.core/persistent!
+clojure.core/record?
 clojure.core/transient
 clojure.core/vector?
 conj

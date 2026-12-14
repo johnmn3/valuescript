@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/write-slot!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9dac012133f6f92f14b0d50fd393b4b26633b33776e1dab8a2b4d467ceae5622 177
-module meta meta.wasm sha256:ea46f75a9b488df24dbd7c0d7603c7f30c914929596696f6a21fb20873ca53c1 861 kind=0
-module fn fn.wasm sha256:6e4f90bff35a84dd48ee7a4875069ef5155da4ac4fa075dbb4b97c806b99911d 1884 kind=1 arity=67
+module meta meta.wasm sha256:bde59a7a9de500da5cee3325b40c8e10fae69f27d0b9857321d92475a596af75 866 kind=0
+module fn fn.wasm sha256:168e6c0866a530e5228d3fac6f9f77f4271da61f4e8e9c9599043a2a9c069c5d 2126 kind=1 arity=67
 leaf meta 0 "eve.jlog/write-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,26 +18,28 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01log"
 leaf meta 12 "\x01seq"
 leaf meta 13 "\x01rec"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
-leaf fn 1 "get"
-leaf fn 2 "\x02:mask"
-leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "seq?"
-leaf fn 5 "seq-to-map-for-destructuring"
-leaf fn 6 "\x02:n"
-leaf fn 7 "\x02:data-off"
-leaf fn 8 "eve.jlog/SLOT_BYTES"
-leaf fn 9 "lookup-value"
-leaf fn 10 "vs.core/num-mul"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf fn 14 "vs.core/rt-ptc-call3"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:mask"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "seq?"
+leaf fn 6 "seq-to-map-for-destructuring"
+leaf fn 7 "\x02:n"
+leaf fn 8 "\x02:data-off"
+leaf fn 9 "eve.jlog/SLOT_BYTES"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 15 "vs.core/rt-ptc-call3"
 inline eve.jlog/slot-off
 inline eve.mem/-write-bytes!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

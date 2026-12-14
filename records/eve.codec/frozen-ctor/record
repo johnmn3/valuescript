@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/frozen-ctor
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:1a7f22d34b1d224d86848cb740e056053f86bacfad326374f56b6984be1301a6 1093
-module meta meta.wasm sha256:1b7ca81d4031f7c101a02ec101c45a92fe81743d8a3ad015e74628ccc20ea642 1282 kind=0
-module fn fn.wasm sha256:f19b46c4b4a404946d43e81a6e4731b95c06a1f2c5271102600122008285f985 1266 kind=1 arity=64
+module meta meta.wasm sha256:9942601d6e38fc3214395e2ef3cb6a62c0c1d0e0c5372edaa6bac0064d18bbc3 1295 kind=0
+module fn fn.wasm sha256:c5f24b1de412f6583cbd33ddee53db3b0cf5305d9ec6f5f47049ff3cf3ed47bc 1370 kind=1 arity=64
 leaf meta 0 "eve.codec/frozen-ctor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,11 +15,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
 leaf meta 9 "The constructor for a frozen flat subtree (tag 0x20), or nil when\x0a   eve.flat.freeze is not on the classpath. freeze registers the\x0a   constructor at load (ser/register-type-constructor!), but a process\x0a   that has only ever decoded \xe2\x80\x94 the cohost-media demo's bb launcher\x0a   is one \xe2\x80\x94 may never have loaded it, and the registry lookup alone\x0a   then misses a constructor that exists. Reached the way eve.atom\x0a   reaches eve.flat.freeze: requiring-resolve, never a static require."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/frozen-ctor-hook"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -29,6 +30,7 @@ leaf fn 5 "identical?"
 leaf fn 6 "clo-40826392ecb64d5e"
 leaf fn 7 "clo-e05a8dec63968c1f"
 leaf fn 8 "try-runtime"
-leaf fn 9 "reset!"
+leaf fn 9 "vs.core/rt-reset-door"
+leaf fn 10 "vs.core/prog--reset!--2"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

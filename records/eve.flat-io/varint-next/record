@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/varint-next
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:d9dfe2cea4859ab13df2518288bfa0ce9c507951dec8cf477094c0f2181b2f9e 162
-module meta meta.wasm sha256:8c011857faecb8ccd91ff5fb41355082f3f3f104ee68389a6eda0c39a837efbd 861 kind=0
+module meta meta.wasm sha256:8ecf87de052d61d4e3b7b6fedeffb51cb3c4e63245172e4814a073e4eb9095e0 870 kind=0
 module fn fn.wasm sha256:90ac3c3100967f44a0b29007c4569b98cd8b5a2b5348a0dd649ce5bacc6a0c33 1171 kind=1 arity=66
 leaf meta 0 "eve.flat-io/varint-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,14 +17,15 @@ leaf meta 9 "The position after the unsigned LEB128 at i (varint's second elemen
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01c"
 leaf meta 12 "\x01i"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-inc"
 inline eve.flat-io/u8
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

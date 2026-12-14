@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.cell/__form48
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:0223a33108fe6d6613806efb71de1f93ad12401852ed7293e8716d071ba2f300 69
+module meta meta.wasm sha256:1d39f427cddf2992c43bec95297cee5ba8021ed8148f8187f6ac14bcf40292b4 485 kind=0
+leaf meta 0 "eve.thread.cell/local-cell"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

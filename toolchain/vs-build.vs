@@ -152,7 +152,8 @@
 (def corpus
   (mapv (fn [f] (str "src/vs/" f))
         ["reader.vs" "ir.vs" "analyzer_scope.vs" "macros.vs" "analyzer.vs" "core.vs" "jit/wasm_numtype.vs"
-         "jit/wasm_builder.vs" "jit_wasm.vs" "jit/runtime_abi.vs" "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"]))
+         "jit/wasm_builder.vs" "jit_wasm.vs" "jit/runtime_abi.vs" "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"
+         "toolchain/sha256.vs" "meter/schedule.vs" "cost/axioms.vs" "cost/infer.vs"]))
 
 (defn- lines-of
   "the lines of t, each stripped of spaces, tabs and line ends at both ends, the empty ones dropped (Python's
@@ -231,7 +232,8 @@
 (def universe
   ["src/vs/reader.vs" "src/vs/ir.vs" "src/vs/analyzer_scope.vs" "src/vs/macros.vs" "src/vs/analyzer.vs" "src/vs/core.vs"
    "src/vs/jit/wasm_numtype.vs" "src/vs/jit/wasm_builder.vs" "src/vs/jit_wasm.vs" "src/vs/jit/runtime_abi.vs"
-   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"])
+   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"
+   "src/vs/toolchain/sha256.vs" "src/vs/meter/schedule.vs" "src/vs/cost/axioms.vs" "src/vs/cost/infer.vs"])   ;; U7 step 5: the analyzer's claim hook calls vs.cost.infer
 
 (defn normpath
   "Python's os.path.abspath: a relative path taken against cwd, then `.`, `..` and repeated slashes resolved"
@@ -1297,7 +1299,8 @@
               :else [0 (text)])))))))
 
 (def corpus-order ["reader" "ir" "analyzer_scope" "macros" "analyzer" "core" "jit/wasm_numtype" "jit/wasm_builder" "jit_wasm"
-                   "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode"])
+                   "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode" "toolchain/sha256" "meter/schedule" "cost/axioms"
+                   "cost/infer"])   ;; U7 step 5 added the last four to the corpus (the other lists, corpus_lists_agree); this one drives the harvest: without them no record of vs.cost.* was ever minted and the pair held no vs.cost.infer (UNRESOLVED vs.cost.infer/analyzer-certificate)
 
 
 (defn- split-tab "the tab-separated fields of l" [l]
@@ -1513,6 +1516,75 @@
           (into (if (wasmtime?) [] ["--aot" (str tree "/src/engine/aot/out/vs-aot")]))
           (into ["harvest"]) (into specs)))))
 
+(defn- restamp-run!
+  "THE RE-STAMP (docs/procedure.md §1 step 5): after a landing installs its pair, the pair re-mints every record it can
+   — the universe (vs build mint … --into-existing universe) and eve's closure (vs build eve-mint, on the dev image the
+   landing just linked) — into the tree's records, so a byte-equal record gains cutoff=<pair>, a record the pair emits
+   differently is re-minted as the pair's own (diverged=), and the pair is the tree's builder of record.
+   -> true when the records check then reads stale 0 · doubled 0 with the installed pair as its builder of record.
+   MEASURED before (2026-12-12 11:24 PM ET, origin/main after the landing of pair 3d8cfced6b2864da): the step was a
+   manual one (a landing whose pair changes how code is emitted re-mints …) and that landing skipped it. Its harvest
+   had stamped records with the builder it ran on (95a011ef, the pair before), no record named 3d8cfced, the builder of
+   record stayed fcd4192b, and 3d8cfced emits the literals differently (THE LITERAL WITHOUT A LEAF), so every later
+   harvest by the installed pair read its own output diverged from the tree's builder of record: ts-numbers' L1 probe
+   link read stale 212 (vs.jit-wasm 82, vs.wasm.backend 70, vs.core 33, vs.analyzer 16, vs.macros 11), and no landing
+   could pass its records check."
+  [tree w jobs]
+  (let [pair (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
+        vs (str tree "/bin/vs")
+        recs (str tree "/records")
+        t0 (System/currentTimeMillis)
+        rc1 (run-log! [vs "build" "mint" tree tree (str w "/restamp-mint") recs "--into-existing" "--jobs" (str jobs) "universe"]
+                      {:cwd tree} (str w "/restamp-mint.log"))]
+    (say "re-stamp: the universe minted by the installed pair " (.slice pair 0 16) " (rc " rc1 ", "
+         (quot (- (System/currentTimeMillis) t0) 1000) " s)")
+    (if (not= rc1 0)
+      (do (say "re-stamp FAILED: the universe mint (" w "/restamp-mint.log)") false)
+      (let [t1 (System/currentTimeMillis)
+            rc2 (run-log! [vs "build" "eve-mint" tree (str tree "/toolchain/eve-closure.txt") recs (str w "/restamp-eve")]
+                          {:cwd tree} (str w "/restamp-eve.log"))
+            _ (say "re-stamp: eve's closure minted by " (.slice pair 0 16) " (rc " rc2 ", "
+                   (quot (- (System/currentTimeMillis) t1) 1000) " s)")
+            chk (with-out-str (records/check tree recs nil))
+            _ (file/write-file (str w "/restamp-check.log") chk)
+            cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")
+            ok (and (contains-text? chk "stale 0 · doubled 0") (contains-text? cl (str " · minter " (.slice pair 0 16) " ")))]
+        (say "re-stamp: " (.slice cl 0 (min 160 (.-length cl))))
+        (when (not ok)
+          (say "re-stamp FAILED: the records check after the re-stamp is not stale 0 · doubled 0 with builder of record "
+               (.slice pair 0 16) " (" w "/restamp-check.log)"))
+        ok))))
+
+(defn- restamp!
+  "THE RE-STAMP, once (mp/restamp-skip?): when the records check already reads stale 0 · doubled 0 with the installed
+   pair as the builder of record, there is nothing to re-mint and the step is skipped; else restamp-run!.
+   MEASURED before (2026-12-13): the landing of pair 427bca2a7acd79af re-stamped by hand (universe 733 s, eve's closure
+   2.5 h), and the --land that proves it would have re-minted the same records again, unconditionally."
+  [tree w jobs]
+  (let [pair (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
+        chk (with-out-str (records/check tree (str tree "/records") nil))]
+    (file/write-file (str w "/restamp-precheck.log") chk)
+    (if (mp/restamp-skip? chk (.slice pair 0 16))
+      (do (say "re-stamp: SKIPPED — the records already read stale 0 · doubled 0 with builder of record " (.slice pair 0 16)) true)
+      (restamp-run! tree w jobs))))
+
+(defn- land-commit-records!
+  "THE LANDING'S OWN RECORDS (mp/land-records-commit): before the dev image, the records the landing's kernel ports and
+   harvest wrote are committed, so HEAD:records — the dev image's key — names them -> true when the records tree is
+   then clean (git's own log in w/records-commit.log)."
+  [tree w]
+  (let [porc (fn [] (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) ""))
+        plan (mp/land-records-commit tree (porc))]
+    (if (nil? plan)
+      (do (say "records: the landing wrote none (clean)") true)
+      (let [rcs (mapv (fn [[i a]] (run-log! a {:cwd tree} (str w "/records-commit-" i ".log"))) (map-indexed vector (:argvs plan)))
+            left (trimmed (porc))]
+        (if (and (every? zero? rcs) (= left ""))
+          (do (say "records: committed the " (:paths plan) " paths the landing wrote, "
+                   (trimmed (or (:out (host/proc-run ["git" "-C" tree "rev-parse" "--short=11" "HEAD"] {:out :capture :err :null})) "")))
+              true)
+          (do (say "records: commit FAILED (rc " rcs "; " w "/records-commit-*.log)") false))))))
+
 (defn- dev-image!
   "THE MACRO IMAGE beside the installed pair (procedure.md §1 step 1; scripts/vs-wasm-leg macro_image_link, whose key
    it writes): a :redef link of the landing's own stream (<link>/stream) into <link>/dev, shipped as
@@ -1704,7 +1776,11 @@
                " kernel " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (.slice (sha-file (str k "/runtime.wasm")) 0 16))
           (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
           (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
+          ;; THE LANDING'S OWN RECORDS: committed before the dev image, whose key is HEAD:records (land-commit-records!)
+          (when (not (land-commit-records! tree w)) (System/exit 1))
           (when (not (dev-image! tree root w link k)) (System/exit 1))
+          ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
+          (when (not (restamp! tree w jobs)) (System/exit 1))
           (when (nil? tests) (System/exit 0))
           (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
                     {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))

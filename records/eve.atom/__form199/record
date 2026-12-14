@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form199
+source vendor/eve/src/eve/atom.cljc
+span sha256:563f18601a422e497addf32de117fe27862b09291db5f3f340357020abb21e4f 82
+module meta meta.wasm sha256:939057db9a50d2feebaa6569e611fb487a34ce818b3a114e3c63ed4933cf3d64 483 kind=0
+leaf meta 0 "eve.atom/end-read-epoch!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

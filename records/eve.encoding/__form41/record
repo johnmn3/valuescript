@@ -1,0 +1,10 @@
+vs-record 1
+name eve.encoding/__form41
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:b1f690be9a60bda38c148fba5c33010ec27e5d7ba57263b3a8f8762504c56da3 94
+module meta meta.wasm sha256:b19f2a31186d19d75745fa1773c44fe1c42d19dc154bba4ae895fd2abdcafdfe 482 kind=0
+leaf meta 0 "eve.encoding/cache-put!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

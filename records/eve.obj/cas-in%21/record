@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/cas-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:3e4758be8dd16dab69d50f9d1f63aeba04857050c4c7b24fd62ebca0f7856178 95
-module meta meta.wasm sha256:7acc1441ba828830cfa381a51cdc429880716744e99150e7ca51c8b810d9c43f 795 kind=0
-module fn fn.wasm sha256:55c5d5896cb00b16de7dfe099a27774494dad7e49203428d19acd94ecc68f585 984 kind=1 arity=68
+module meta meta.wasm sha256:690bab7903bef55ab646782a8fe4f1ff2fe69aaffcbbd68d71838df8eafbf37b 796 kind=0
+module fn fn.wasm sha256:ac38c332f8eacc634c67242f1c03401f2df1de4b6cd82667a7b50041aa86c8c2 1213 kind=1 arity=68
 leaf meta 0 "eve.obj/cas-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,22 +16,27 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01arr"
 leaf meta 10 "\x01idx"
 leaf meta 11 "\x01k"
-leaf meta 12 "\x01expected"
-leaf meta 13 "\x01new-val"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01expected"
+leaf meta 14 "\x01new-val"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf fn 2 "vs.core/rt-ptc-call1"
-leaf fn 3 "get"
-leaf fn 4 "Unknown field: "
-leaf fn 5 "str"
-leaf fn 6 "\x02:eve/illegal-argument"
-leaf fn 7 "zipmap"
-leaf fn 8 "ex-info"
-leaf fn 9 "throw-error"
-leaf fn 10 "eve.array/cas!"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "Unknown field: "
+leaf fn 8 "vs.core/rt-str2-door"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "\x02:eve/illegal-argument"
+leaf fn 11 "zipmap"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "eve.array/cas!"
 inline eve.obj/column!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

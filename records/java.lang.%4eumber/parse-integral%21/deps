@@ -1,0 +1,7 @@
+java.lang.Number/input-string
+java.lang.Number/nfe!
+java.lang.Number/parse-integral
+java.lang.Number/radix!
+java.lang.Number/string-arg!
+nil?
+vs.macros/defn-core

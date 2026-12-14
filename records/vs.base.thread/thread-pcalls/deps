@@ -1,0 +1,4 @@
+mapv
+vs.base.thread/thread-future
+vs.base.thread/thread-join
+vs.macros/defn-core

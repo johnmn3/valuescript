@@ -1,0 +1,1 @@
+{"fixture/dyn" {:caps #{} :dynamic true :library "fixture/dyn" :namespaces #{"fixture.dyn"}}}

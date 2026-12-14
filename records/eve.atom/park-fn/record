@@ -2,10 +2,10 @@ vs-record 1
 name eve.atom/park-fn
 source vendor/eve/src/eve/atom.cljc
 span sha256:617866177770f5a087cf58a1d07e2871b2b4734c708d7dd69327c4db312200a3 293
-module meta meta.wasm sha256:9a413209455e3f3134e7d6af78c8a0a34d8248c79ef90374b56d4b931f4a1f1e 901 kind=0
+module meta meta.wasm sha256:1020a74688a69665f44627a52ea046a6c2cfcba140307ce96aea813b4efd7861 915 kind=0
 module value value.wasm sha256:8bd5511490842b3665a46aa66d1bb2fefaa8eb97b9961aa79ad27abc2f2ed8f3 511 kind=2
 module meta.1 meta.1.wasm sha256:024281eedf82dd02c55c2b7889b46b64ab1a2285f0aef06caf60a646ca8e3dd2 684 kind=0
-module fn fn.wasm sha256:1382df8724a8bb66af3fab43ebc2f63ff127642389c9f2d245ccab614ea7d8a0 593 kind=1 arity=65
+module fn fn.wasm sha256:9eaee38c123a7bd32cfa86ebcc47d26becd4656784dbfbe63baf8968d5863c4f 700 kind=1 arity=65
 leaf meta 0 "eve.atom/park-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The domain's park!: a block whose count reached 0 queued on the zero queue at the epoch now."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ds"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.atom/park-fn"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -40,9 +41,10 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
-leaf fn 1 "get"
-leaf fn 2 "identity"
-leaf fn 3 "\x02:retire-q"
-leaf fn 4 "clo-61b21bdda7b8cc83"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "identity"
+leaf fn 4 "\x02:retire-q"
+leaf fn 5 "clo-aac005fa28c6ba0b"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

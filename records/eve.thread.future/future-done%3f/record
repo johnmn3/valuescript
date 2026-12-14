@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.future/future-done?
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:c5c8dd06ba5637df983743813c9ea55256689f1aeb05de6aaffa99dd02f93270 51
-module meta meta.wasm sha256:7a9a24a48de0dd639a000e7f040343bce52583e1bf9e2b307cd258a9fbb4b072 732 kind=0
-module fn fn.wasm sha256:154cc8ded4d175e415acf1ba15d940d3220672e307f400633b18349813f25053 768 kind=1 arity=65
+module meta meta.wasm sha256:7a3d33fd3fd8200683492232a48e71b1271e148a78ed5d5719bfc4266ff05ceb 749 kind=0
+module fn fn.wasm sha256:34fecb6b49af9191e7c80d482f5e1fb9ed4eb57f66b9c4da246504af577c814a 874 kind=1 arity=65
 leaf meta 0 "eve.thread.future/future-done?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,20 +14,22 @@ leaf meta 6 "\x01future-done?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01f"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.future/IFuture--vs-t--entry"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "deref"
 leaf fn 3 "eve.thread.descriptor/settled-states"
 leaf fn 4 "lookup-value"
 leaf fn 5 "\x02:state"
-leaf fn 6 "get"
-leaf fn 7 "contains?"
-leaf fn 8 "\x02:cancel-requested"
-leaf fn 9 "true?"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "contains?"
+leaf fn 9 "\x02:cancel-requested"
+leaf fn 10 "true?"
 inline eve.thread.descriptor/done?
 inline eve.thread.future/descriptor-of
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+*
+-
+<=
+>=
+bit-and
+java.lang.StrictMath/-hi
+java.lang.StrictMath/-ktan
+java.lang.StrictMath/-rem-pio2
+nth
+vs.macros/cond-core
+vs.macros/defn-core

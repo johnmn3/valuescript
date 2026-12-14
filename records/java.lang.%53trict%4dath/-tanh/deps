@@ -1,0 +1,15 @@
+*
++
+-
+/
+<
+=
+>=
+NaN?
+bit-and
+java.lang.StrictMath/-expm1
+java.lang.StrictMath/-fabs
+java.lang.StrictMath/-hi
+java.lang.StrictMath/-neg
+vs.macros/cond-core
+vs.macros/defn-core

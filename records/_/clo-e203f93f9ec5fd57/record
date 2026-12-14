@@ -1,0 +1,11 @@
+vs-record 1
+name clo-e203f93f9ec5fd57
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:539855bd635f7b967c6fba969a48c7d9f8026fcb7e6c9aa224c83daae9a25eef 472
+module clo-e203f93f9ec5fd57 clo-e203f93f9ec5fd57.wasm sha256:51787576009f8a9afb0434bc5f32895b1cea5becb0b86bb77099ea5215c291c7 599 kind=1 cid=clo-e203f93f9ec5fd57 capc=1 argc=1 arity=66
+leaf clo-e203f93f9ec5fd57 0 "\x02:addr"
+leaf clo-e203f93f9ec5fd57 1 "vs.core/rt-get-door"
+leaf clo-e203f93f9ec5fd57 2 "vs.core/prog--get--2"
+leaf clo-e203f93f9ec5fd57 3 "vs.core/num-equals"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/register-parker!
 source vendor/eve/src/eve/tally.cljc
 span sha256:fded9e8b7fcd12cd326bd8c58ded49aff91174a52f93831cf903e8db037a330c 324
-module meta meta.wasm sha256:ed17af84f163ebe422a0b1f8b857c91cfeedd484f18d2fb94fadaa60b028aefa 939 kind=0
+module meta meta.wasm sha256:74379fbe3ea5780d5ece46406a124835505f302661e1bd2e30844bfd05105fa7 948 kind=0
 module fn fn.wasm sha256:5507a77419a6b41e2efb74371e109403a9a2a93245a6eb07d64b413d1c57b82c 3703 kind=1 arity=66
 leaf meta 0 "eve.tally/register-parker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,10 +17,11 @@ leaf meta 9 "Domain sio's park!: where a store into one of its blocks queues a b
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01park!"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/sio-root"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -73,4 +74,4 @@ leaf fn 48 "clo-093fe35bf623563c"
 leaf fn 49 "vs.core/prog-h-state-swap-stmt2"
 inline eve.deftype-proto.alloc/domain-root
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,9 +2,8 @@ vs-record 1
 name clojure.lang.RT/classForName
 source src/clojure/lang/RT.vs
 span sha256:04f2414a0e096e4a4ea77398e54322497ebf2386b8398030b073c8a5f5521cf0 171
-order 1000000
-module fn fn.wasm sha256:acfe5dd0684ed50382ccd4d929646a594d63e928c72dfb0bfe73fb1407bbbead 2067 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:8be5d5894cb9257432c4a58a1aea2f651f9c52a00b22711bc6f7579c3231770f 2128 kind=1 arity=67
+module fn fn.wasm sha256:7e1fae2c626079f4bbe4e517883b530902daa9d1485a223e58e1f5a5e3b7e7f1 2029 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:949183e136bea7b8fe7fdd8abcfb92091624d05dcc4fe708224495fdd9026691 2090 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -54,4 +53,4 @@ leaf fn.1 21 "\x02:name"
 leaf fn.1 22 "str"
 leaf fn.1 23 "java.lang.ClassNotFoundException"
 layout value collection
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

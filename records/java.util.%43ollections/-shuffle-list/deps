@@ -1,0 +1,11 @@
+-
+>
+assoc
+count
+java.util.AbstractCollection/-items
+java.util.Collections/-writable!
+java.util.Collections/-write-all!
+nth
+vec
+vs.interop/invoke
+vs.macros/defn-core

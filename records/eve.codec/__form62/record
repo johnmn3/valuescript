@@ -1,0 +1,10 @@
+vs-record 1
+name eve.codec/__form62
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:c66d09a3d87a533300c1af5f116e54f0b8c921564da100f403f81607a3b8c977 305
+module meta meta.wasm sha256:458c137bcdef5b2fea867e262f1b68d11c629acd079490fc9e438f725e035823 483 kind=0
+leaf meta 0 "eve.codec/shared-guarded"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

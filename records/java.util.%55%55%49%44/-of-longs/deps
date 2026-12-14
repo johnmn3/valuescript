@@ -1,0 +1,5 @@
+java.util.UUID/-long->hex16
+java.util.UUID/-of-text
+str
+subs
+vs.macros/defn-core

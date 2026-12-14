@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form136
+source vendor/eve/src/eve/atom.cljc
+span sha256:98631403dacef9ee05ceffd02777480e45bd8c53385e311c413ae740fbf74e75 405
+module meta meta.wasm sha256:9fde1443ab37c6ca0f60039551b4bd5bab7c651a275af7df2522e95f259d898a 487 kind=0
+leaf meta 0 "eve.atom/set-foreign-policy!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

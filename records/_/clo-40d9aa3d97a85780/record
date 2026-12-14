@@ -1,0 +1,21 @@
+vs-record 1
+name clo-40d9aa3d97a85780
+source vendor/eve/src/eve/digest.cljc
+span sha256:79bc32f7405d54c8d33f17c7886c7dfc51475d8bd9d6a4aef36652e1f4218d42 758
+module clo-40d9aa3d97a85780 clo-40d9aa3d97a85780.wasm sha256:3d8343a2cb4843c5e42d60954ac8809f38846eb3669dc3d5ff8763819a8acffc 3947 kind=1 cid=clo-40d9aa3d97a85780 capc=3 argc=0 arity=67
+leaf clo-40d9aa3d97a85780 0 "eve.digest/F_DIGEST"
+leaf clo-40d9aa3d97a85780 1 "lookup-value"
+leaf clo-40d9aa3d97a85780 2 "vs.core/rt-lng-bits"
+leaf clo-40d9aa3d97a85780 3 "vs.core/num-mul"
+leaf clo-40d9aa3d97a85780 4 "vs.core/num-add"
+leaf clo-40d9aa3d97a85780 5 "vs.core/rt-nth-door"
+leaf clo-40d9aa3d97a85780 6 "vs.core/prog--nth--2"
+leaf clo-40d9aa3d97a85780 7 "number?"
+leaf clo-40d9aa3d97a85780 8 "mmap/i32"
+leaf clo-40d9aa3d97a85780 9 "vs.core/num-bnot"
+leaf clo-40d9aa3d97a85780 10 "vs.core/num-uint"
+leaf clo-40d9aa3d97a85780 11 "mmap/store-i32!"
+leaf clo-40d9aa3d97a85780 12 "mmap/i32!"
+leaf clo-40d9aa3d97a85780 13 "eve.deftype-proto.alloc/-sio-write-i32!"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

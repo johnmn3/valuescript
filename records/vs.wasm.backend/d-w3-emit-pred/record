@@ -2,38 +2,34 @@ vs-record 1
 name vs.wasm.backend/d-w3-emit-pred
 source src/vs/wasm/backend.vs
 span sha256:bf754845d92029f36160fcea58b778d4f70e641617f67b22d3ea9d1e6828be94 871
-module fn fn.wasm sha256:1bd59a1be6f4628eab26ce2e6224a8d24c06f44c39ff839033fdddee651cda98 2062 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w13-expr-mt"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.wasm.backend/gap-mode"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 8 "UNI-GAP"
-leaf fn 9 "w3-emit-pred: a non-numeric operand (the current frame gaps)"
-leaf fn 10 "println"
-leaf fn 11 "vs.jit-wasm/emit-gap"
-leaf fn 12 "\x02:dsl-gap"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.jit-wasm/w5-rung-type?"
-leaf fn 16 "vs.wasm.backend/d-emit-rung"
-leaf fn 17 "vs.compiler-utils/pair"
-leaf fn 18 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 19 "vs.compiler-utils/pair-form"
-leaf fn 20 "\x01wasm\x00="
-leaf fn 21 "\x01wasm\x00f64-const"
-leaf fn 22 "0"
-leaf fn 23 "vs.compiler-utils/dsl-list2"
-leaf fn 24 "vs.compiler-utils/dsl-list3"
-leaf fn 25 "\x01wasm\x00zero?"
-leaf fn 26 "\x01wasm\x00>"
-leaf fn 27 "\x01wasm\x00<"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/expr-machine-type
+module fn fn.wasm sha256:1ba662f0ff42da6e0da64df9e946a5d3ef210ba639ffde735e389532ab2a62d3 2019 kind=1
+leaf fn 0 "vs.jit-wasm/expr-machine-type"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.wasm.backend/gap-mode"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 6 "UNI-GAP"
+leaf fn 7 "w3-emit-pred: a non-numeric operand (the current frame gaps)"
+leaf fn 8 "println"
+leaf fn 9 "vs.jit-wasm/emit-gap"
+leaf fn 10 "\x02:dsl-gap"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.jit-wasm/w5-rung-type?"
+leaf fn 14 "vs.wasm.backend/d-emit-rung"
+leaf fn 15 "vs.compiler-utils/pair"
+leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 17 "vs.compiler-utils/pair-form"
+leaf fn 18 "\x01wasm\x00="
+leaf fn 19 "\x01wasm\x00f64-const"
+leaf fn 20 "0"
+leaf fn 21 "vs.compiler-utils/dsl-list2"
+leaf fn 22 "vs.compiler-utils/dsl-list3"
+leaf fn 23 "\x01wasm\x00zero?"
+leaf fn 24 "\x01wasm\x00>"
+leaf fn 25 "\x01wasm\x00<"
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

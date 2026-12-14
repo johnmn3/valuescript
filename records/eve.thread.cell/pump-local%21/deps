@@ -1,4 +1,3 @@
-clojure.core/get
 clojure.core/identical?
 clojure.core/merge
 clojure.core/seq-to-map-for-destructuring
@@ -15,9 +14,12 @@ eve.thread.cell/handle!
 eve.thread.cell/stop-requested?
 list
 not
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core

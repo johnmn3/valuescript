@@ -1,0 +1,7 @@
+ex-info
+mmap/reserve!
+nil?
+vs.base.region/round-up
+vs.core/rt-kvmap-own
+vs.macros/defn-core
+vs.macros/when-core

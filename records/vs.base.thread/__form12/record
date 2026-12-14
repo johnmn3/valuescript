@@ -1,0 +1,11 @@
+vs-record 1
+name vs.base.thread/__form12
+source src/vs/base/thread.vs
+span sha256:dc4e4b46314d21b42ce04916d3b7c8e83ba0a57f1114a936d5f917a3574109c2 135
+module meta meta.wasm sha256:1c0fdd2b6f5bbcf023301e6074875cb0414ae80c9775d38925e484b37a01b231 517 kind=0
+leaf meta 0 "vs.base.thread/thread-pcalls"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

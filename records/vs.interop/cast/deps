@@ -1,0 +1,9 @@
+get
+nil?
+str
+vs.interop/class-name-of
+vs.interop/class?*
+vs.interop/instance-of?
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/or-core

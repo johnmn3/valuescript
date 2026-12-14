@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.pool/__form64
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:3a0a9c9b1f8be28d9c4835139cb1402d166fef815a3b01269b53b3556d178c50 455
+module meta meta.wasm sha256:154639dcfab7a459afe41bd04575ff6b8c8239d1fe27eac738ac281b23912a0f 488 kind=0
+leaf meta 0 "eve.thread.pool/per-task-pool"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

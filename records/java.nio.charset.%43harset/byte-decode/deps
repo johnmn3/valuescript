@@ -1,0 +1,8 @@
+clojure.core/get
+count
+java.nio.charset.Charset/-from-code-points
+map
+range
+vs.core/rt-map?
+vs.interop/invoke
+vs.macros/defn-core

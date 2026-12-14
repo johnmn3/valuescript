@@ -1,0 +1,10 @@
+vs-record 1
+name eve.vec/__form19
+source vendor/eve/src/eve/vec.cljc
+span sha256:a676756c619dc8fe932f23d1e22849ebd13a6f57d1edf25619d1d8acdf10c77e 628
+module meta meta.wasm sha256:155c8e5cbf44fdff22d260d57bef39933c24647c185ec005027b3cb2131ac196 478 kind=0
+leaf meta 0 "eve.vec/write-node!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

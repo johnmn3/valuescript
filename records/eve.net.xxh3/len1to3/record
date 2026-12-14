@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/len1to3
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:7df552de5761ec696754351c4d5d37ebf5789703fa3cf2c3afee97b6e6b9efc1 335
-module meta meta.wasm sha256:f3014fbc0b3db1f8980839d95bba49c4714cea1b90f323b7ac73155ffad07c1e 792 kind=0
-module fn fn.wasm sha256:095abbaf85a1a23d14b932071389534a4554967a2018789e2e71a6e1f74d61b4 9209 kind=1 arity=66
+module meta meta.wasm sha256:2bbb89dff4471c8cb8722ff566f8415a3b892f42f01722e0da81f1dd01c8d9d2 805 kind=0
+module fn fn.wasm sha256:c364e2458d86354843c7a5f1a18f4210d4becc443f0d2937d10a244ca90a4cac 12074 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/len1to3"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,29 +15,33 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01bs"
 leaf meta 10 "\x01n"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "nth"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-quot"
-leaf fn 3 "vs.core/num-dec"
-leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "eve.net.u64/TWO32"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-mod"
-leaf fn 9 "eve.net.u64/POW2"
-leaf fn 10 "eve.net.xxh3/SECRET"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "identity"
-leaf fn 13 "eve.net.xxh3/avalanche64"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "vs.core/num-dec"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "eve.net.u64/TWO32"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-mod"
+leaf fn 10 "eve.net.u64/POW2"
+leaf fn 11 "vs.core/rt-same?"
+leaf fn 12 "eve.net.xxh3/SECRET"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "identity"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "eve.net.xxh3/avalanche64"
 inline eve.net.u64/bswap32
 inline eve.net.u64/rotl32
 inline eve.net.u64/u32
 inline eve.net.u64/xor
 inline eve.net.xxh3/s32
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

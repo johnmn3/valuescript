@@ -2,12 +2,13 @@ vs-record 1
 name vs.jit.wasm-builder/export-func-at
 source src/vs/jit/wasm_builder.vs
 span sha256:69b5859b2f60ece66ded4462edd6f6b22c26ec60b1a376081db607837db5c606 636
-module fn fn.wasm sha256:7f71e42bb21068b1124a14ddac0d88af6b5881060d729ccb6059d27c3066d143 656 kind=1
+module fn fn.wasm sha256:61834eb44ec70c12bb5530e82452b684d65bf0d01b510e240afa462475f78b72 670 kind=1
 leaf fn 0 "\x02:overflow"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 2 "vs.core/rt-drop-own"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 4 "\x02:ok"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 5 "\x02:ok"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

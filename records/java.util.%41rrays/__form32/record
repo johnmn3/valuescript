@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.Arrays/__form32
+source src/java/util/Arrays.vs
+span sha256:0672acf451ad5e1658c5fb09ed691fac4b25cf678e505fc2663fe88dd88ad664 126
+module meta meta.wasm sha256:0e6f50a3eac7d41d7c0f42cf7f0b9f39a40eaaa11c9f464247890c4dbad53824 512 kind=0
+leaf meta 0 "java.util.Arrays/stream"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

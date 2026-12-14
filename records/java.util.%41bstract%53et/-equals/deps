@@ -1,0 +1,12 @@
+=
+count
+every?
+identical?
+java.util.AbstractSet/-elems
+java.util.AbstractSet/-has?
+java.util.AbstractSet/-set-items
+nil?
+not
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

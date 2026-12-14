@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/ed25519-mul-add
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:f7fb454276157ba97af59560632ca065f377083c1d6fc3145d01329c95629728 83
-module meta meta.wasm sha256:386f825ce74bdfeb764c71048434f53088dc889953450fb62b8101bc665719a0 882 kind=0
-module fn fn.wasm sha256:222af383c5e6c1d240d87a74c14f940aeca4c6483712ee13cf1588e241f527f1 1574 kind=1 arity=68
+module meta meta.wasm sha256:b013e2df2992a0764090c8db440bf6500942bded63fa76dc67589a4c3246204f 884 kind=0
+module fn fn.wasm sha256:71b05a5b348794d5019d9518bac24f4f4d2abdfa025bcfecf0c1d2e7a26825d4 594 kind=1 arity=68
 leaf meta 0 "eve.net.portable-crypto/ed25519-mul-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,25 +19,11 @@ leaf meta 11 "\x01a"
 leaf meta 12 "\x01p"
 leaf meta 13 "\x01b"
 leaf meta 14 "\x01q"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.net.ed25519/unpack"
-leaf fn 1 "vec"
-leaf fn 2 "eve.net.ed25519/scalarmult"
-leaf fn 3 "nth"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "lookup-value"
-leaf fn 6 "mapv"
-leaf fn 7 "eve.net.ed25519/fmul"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "eve.net.ed25519/D2"
-leaf fn 10 "eve.net.ed25519/inv"
-leaf fn 11 "eve.net.ed25519/pack25519"
-leaf fn 12 "vs.core/num-mod"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "assoc"
-inline eve.net.ed25519/mul-add
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/mul-add"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

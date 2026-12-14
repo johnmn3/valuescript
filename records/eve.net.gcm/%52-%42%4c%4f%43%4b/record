@@ -2,12 +2,13 @@ vs-record 1
 name eve.net.gcm/R-BLOCK
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:5a40b4f22ccbb42c2c31bf80799ede9d1b4de9f2aa1152599978a5a458e99e24 51
-module value value.wasm sha256:d3090bc570b2b877a8fa1c618b6655d97c03bb09a22b21ed97d84390c101be4a 500 kind=2
+module value value.wasm sha256:d01151d8c308e64e14dd175252a0e76ca5c58e2ab6db94aa7d541f9d48042c73 524 kind=2
 module meta meta.wasm sha256:d749faa517c44bf5846ef029b1165d858968580787e355fe2bf217a71c509c54 686 kind=0
 leaf value 0 "eve.net.gcm/R-BLOCK"
-leaf value 1 "repeat"
-leaf value 2 "into"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-vec-lit"
+leaf value 2 "repeat"
+leaf value 3 "into"
+leaf value 4 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.gcm/R-BLOCK"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -21,4 +22,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

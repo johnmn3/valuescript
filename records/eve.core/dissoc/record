@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/dissoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:f1cba6c1bcc643e5e5c61f364bd7c14abba9ff01f66dd73125440c6f5719bccc 374
-module meta meta.wasm sha256:a7d3dd69351ea0ff5b1a8052f3f4df32574f582b49fe18758c2b960dbb4bd80b 1087 kind=0
+module meta meta.wasm sha256:679e1167e96d4dc412987412d37b6890be38ca8958265b93c99c1dd8fe7209ed 1081 kind=0
 module value value.wasm sha256:fd9d830bbd7bcc592d0d7ced9cf78d2525e9c423d0f67679f7bb59eac8d3fd03 507 kind=2
 module meta.1 meta.1.wasm sha256:4ae894370788aca73b8865704949c3064e9602ca7ae72c4f7bef1ac7efb9213e 679 kind=0
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
@@ -19,13 +19,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "As clojure.core/dissoc: zero or more keys, removed in order.\x0a   The JVM and cljs eve.core alias their host's variadic dissoc; this\x0a   surface must not be narrower \xe2\x80\x94 the same truncation the variadic\x0a   assoc fix removed, one definition down."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01coll"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01&"
-leaf meta 14 "\x01ks"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01k"
+leaf meta 14 "\x01&"
+leaf meta 15 "\x01ks"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/dissoc"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "vs.core/rt-var-root"
@@ -46,4 +47,4 @@ leaf fn.1 0 "eve.core/IMap--vs-t--dissoc"
 leaf fn.1 1 "vs.core/rt-ptc-call2"
 inline eve.core/-dissoc
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

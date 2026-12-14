@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/pump-local!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:e348a26ec91b7205e80695ae0eff56e74aa4a69dfbc798ff4af90246394ae72a 1260
-module meta meta.wasm sha256:5d9243d06746457b0c0b3ed176cc388a1180b3adc472a4097a6266e6db9af429 1380 kind=0
-module fn fn.wasm sha256:517bc86ff14ce57b902c669da233a3a8ccef3e86b7b338b165c170220373c814 967 kind=1 arity=67
+module meta meta.wasm sha256:c7b2f509d28d83e68776b3a8e5d46c888edca6f6a592cfe291775045e5efac2a 1374 kind=0
+module fn fn.wasm sha256:cc3bec2242d2031f5ed0c14fab9106d1253629ae4bfe9238e866fd3b7a352c16 1109 kind=1 arity=67
 leaf meta 0 "eve.thread.cell/pump-local!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,20 +22,22 @@ leaf meta 14 "\x01live?"
 leaf meta 15 "\x01keep-alive-ms"
 leaf meta 16 "\x01retire?"
 leaf meta 17 "\x01on-running"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "zipmap"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:live?"
-leaf fn 3 "get"
-leaf fn 4 "\x02:keep-alive-ms"
-leaf fn 5 "\x02:retire?"
-leaf fn 6 "\x02:on-running"
-leaf fn 7 "vector"
-leaf fn 8 "identity"
-leaf fn 9 "clo-2f72671e0ce0e55b"
-leaf fn 10 "eve.thread.cell/call-in-loop"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "\x02:keep-alive-ms"
+leaf fn 6 "\x02:retire?"
+leaf fn 7 "\x02:on-running"
+leaf fn 8 "vector"
+leaf fn 9 "identity"
+leaf fn 10 "clo-e2268a7f94e9f0ab"
+leaf fn 11 "eve.thread.cell/call-in-loop"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

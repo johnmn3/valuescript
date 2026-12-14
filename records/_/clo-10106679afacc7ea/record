@@ -1,0 +1,12 @@
+vs-record 1
+name clo-10106679afacc7ea
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:3a0240eb76979d08da4f3d622ae95073f9224098757973086d5a8a4655d0c03f 10608
+module clo-10106679afacc7ea clo-10106679afacc7ea.wasm sha256:d0fe5bd2a21f8e7e353a21bbddc2ecf4c1d54746d9ab362ebc99e77679d3b576 579 kind=1 cid=clo-10106679afacc7ea capc=0 argc=1 arity=65
+leaf clo-10106679afacc7ea 0 "\x02:serialized"
+leaf clo-10106679afacc7ea 1 "\x02:type-class"
+leaf clo-10106679afacc7ea 2 "vs.core/rt-get-door"
+leaf clo-10106679afacc7ea 3 "vs.core/prog--get--2"
+leaf clo-10106679afacc7ea 4 "identical?"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

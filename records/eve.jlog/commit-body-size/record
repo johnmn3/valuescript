@@ -2,11 +2,11 @@ vs-record 1
 name eve.jlog/commit-body-size
 source vendor/eve/src/eve/jlog.cljc
 span sha256:e28596454140615d9604026c7d2ecd01105b92bb8b1e84dd3036348fb0376de3 229
-order 1000000
-module fn fn.wasm sha256:12c30da94af4cb2f9712882692950593098e0ffaebc1653b2700ed9eb58234d4 1478 kind=1 arity=66
+order 1
+module fn fn.wasm sha256:b9d5c4170498fcee0b92cf8b216ee599ee41d8885c122e31fa14559ef4d5d4ff 1526 kind=1 arity=66
 leaf fn 0 "vs.core/num-add"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clo-3fc8d361e39f9962"
+leaf fn 2 "clo-3892cff2b61d6167"
 leaf fn 3 "reduce"
 leaf fn 4 "vs.core/rt-var-of"
 leaf fn 5 "deref"
@@ -16,7 +16,8 @@ leaf fn 8 "map"
 leaf fn 9 "eve.jlog/zhcap_c_map"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/prog-h-reduce-vmap"
-leaf fn 12 "vs.core/char-count"
-leaf fn 13 "vs.core/num-mul"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/num-mul"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

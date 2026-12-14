@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/mem-region
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:066b8c1757ef964a53b1e72e6755c1653fbd4b28c21e8cdf03c6c058a6f5fb45 92
-module meta meta.wasm sha256:952d11c9e78ebc655bd9501d55cf8f7b342a177502f48db03eb1e965240d2cae 753 kind=0
-module fn fn.wasm sha256:bf25b60f2c07a4abbf8d95b157deb8a1767774bec84e7b1b0389e7fceabe830a 1327 kind=1 arity=67
+module meta meta.wasm sha256:58077e25dc09dcc8677f9a671d8d3a1b804dbc8e807159a694339be0ea448d5d 763 kind=0
+module fn fn.wasm sha256:c21988db2c7085846f18c296c9f50e59594e3c897f019aea2a53cbc1197f4f40 1712 kind=1 arity=67
 leaf meta 0 "eve.slab-io/mem-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,18 +16,20 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01s"
 leaf meta 10 "\x01off"
 leaf meta 11 "\x01f"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "eve.slab-io/domains"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "nth"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-mem-region"
+leaf fn 9 "mmap/i32"
 inline eve.slab-io/domain-ctx
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

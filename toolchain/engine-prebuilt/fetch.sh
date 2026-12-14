@@ -94,6 +94,19 @@ fi
 # VS_ENGINE_PREBUILT_DIR: a local directory of the tarball (the fresh-clone gate, before the pin is published).
 if [ -z "${ENGINE_PREBUILT_SHA256:-}" ]; then exit 1; fi
 if [ -z "${ENGINE_PREBUILT_PIN_COMMIT:-}" ] && [ -z "${VS_ENGINE_PREBUILT_DIR:-}" ]; then exit 1; fi
+# A DEV TREE (a git checkout that holds the engine sources) checks the pin's ENGINE_PREBUILT_ENGINE_KEY against its own
+# engine sources BEFORE any download: a pack built from other sources is stale for this tree (vs.c's engine_stale would
+# retire it on the first launch), and fetching it first cost the whole pack. A release install (no .git, or no
+# src/engine/aot/engine-sources.h), a pin that names no key, and the gate's local pack (VS_ENGINE_PREBUILT_DIR) skip it.
+# This runs where the pack is fetched or its pin re-read, never on a launch with the engine in place and the pin unchanged.
+if [ -e "$tree/.git" ] && [ -f "$aot/engine-sources.h" ] && [ -n "${ENGINE_PREBUILT_ENGINE_KEY:-}" ] && [ -z "${VS_ENGINE_PREBUILT_DIR:-}" ]; then
+  tkey=$(cd "$tree" && bash toolchain/engine-prebuilt/check-pin.sh --engine-key HEAD work 2>/dev/null) || tkey=
+  if [ -n "$tkey" ] && [ "$tkey" != "$ENGINE_PREBUILT_ENGINE_KEY" ]; then
+    echo "vs: the pinned prebuilt engine for $host is STALE for this tree: the pack was built from engine sources $ENGINE_PREBUILT_ENGINE_KEY, this tree's (src/engine/aot, the list in engine-sources.h) are $tkey. Nothing was downloaded. Cut a new pack: toolchain/engine-prebuilt/build-and-pack.sh $host <tree> <dest>, publish it and pin it (toolchain/engine-prebuilt/PIN.md). VS_ENGINE=wasmtime runs the interpreter meanwhile." >&2
+    if [ "$mode" = check ] && [ -f "$out/pin.unpacked" ]; then touch "$out/pin.unpacked"; fi
+    exit 1
+  fi
+fi
 base="${ENGINE_PREBUILT_PIN_BASE:-https://raw.githubusercontent.com/$ENGINE_PREBUILT_PIN_REPO/$ENGINE_PREBUILT_PIN_COMMIT}"
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/vs/engine-prebuilt/${ENGINE_PREBUILT_PIN_COMMIT:-local}"
 mkdir -p "$cache"

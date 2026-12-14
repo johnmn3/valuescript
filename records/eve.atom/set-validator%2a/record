@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/set-validator*
 source vendor/eve/src/eve/atom.cljc
 span sha256:bbc1bc477bdcb428ae437480e785932af1dc564d04e759eeee5d2a71cb79f793 740
-module meta meta.wasm sha256:4b4540c1102b302b3def1953b01be37a1f2fa159f8f2e151430acf70dbef3674 1356 kind=0
-module fn fn.wasm sha256:5ee67869a025c5403245fb0504e6961f1c0809525d51eb985bd0d90e1254a287 1059 kind=1 arity=66
+module meta meta.wasm sha256:49abc3bc23228bf3961b7ebbf2c7b4fb4ef1be09fa81bce0b85713dbf44a31a7 1365 kind=0
+module fn fn.wasm sha256:fb6afd4696ce1c75adce1f8f5e4b618833e9b684abf0f0302a3547dc42b3ec55 1132 kind=1 arity=66
 leaf meta 0 "eve.atom/set-validator*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "Set an Eve atom's validator (spec clause 6): a fn of the new value,
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01f"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-3001dc13a812a3b1"
 leaf fn 1 "seq-rest"
 leaf fn 2 "eve.atom/read-pinned"
@@ -30,12 +31,13 @@ leaf fn 5 "vs.core/rt-win-q2"
 leaf fn 6 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 7 "vs.core/rt-ptc-call1"
 leaf fn 8 "\x02:validators"
-leaf fn 9 "get"
-leaf fn 10 "assoc"
-leaf fn 11 "lookup-value"
-leaf fn 12 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
-leaf fn 13 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--2"
+leaf fn 11 "assoc"
+leaf fn 12 "lookup-value"
+leaf fn 13 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/compare
 source vendor/eve/src/eve/bin.cljc
 span sha256:5ca82941ed71b76277248e39750f2e35e11998b9119dce8c92b3b9e6aac74e01 600
-module meta meta.wasm sha256:06a2cf92727889df3f3340ee25d3c193f82ff53f77f47350f870b83e92ff2422 990 kind=0
+module meta meta.wasm sha256:b3469de0664be273deb60b990f8aacd388bacaa6b00dcf31e4087b122a987d21 1004 kind=0
 module fn fn.wasm sha256:bf17b306f3db95d613e0c7cede7b86119e6915e16b05d594547da90c6cd36ed8 5525 kind=1 arity=66
 leaf meta 0 "eve.bin/compare"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,9 +21,10 @@ leaf meta 13 "\x01Bin"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01b"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:n"
@@ -50,4 +51,4 @@ inline eve.bin/run-u8
 inline eve.flat-io/bytes-cmp
 inline eve.flat-io/chunk-bytes
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

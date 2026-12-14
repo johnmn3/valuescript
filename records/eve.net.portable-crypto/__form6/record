@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.portable-crypto/__form6
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:5aa54c8eb5dfe7f9fa0c9b3181701a2dcdf1775707be1f4a4810e229e2e60b8f 137
+module meta meta.wasm sha256:afd196bb9ff2c60ed87f5671349ca45ec9c884003de1bd695908cac1a6d25695 495 kind=0
+leaf meta 0 "eve.net.portable-crypto/ed25519-sign"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

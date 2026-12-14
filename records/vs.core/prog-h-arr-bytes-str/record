@@ -2,18 +2,17 @@ vs-record 1
 name vs.core/prog-h-arr-bytes-str
 source src/vs/core.vs
 span sha256:95f9f893313e00d850845c6504f81f36061537c6686a41a0192daec6d6ea3aad 172
-module fn fn.wasm sha256:e3d70c4f905ea2753c026d35fe744c16fa9d38ca904b10bdc40cafac5e3c8868 1280 kind=1
+module fn fn.wasm sha256:8c1b6e0a8a23d4b0997fde743bbc4417e73c073a2fe2e58227fb417b4d3e061d 1175 kind=1
 leaf fn 0 "vs.core/prog--alength--1"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-aget-door"
-leaf fn 3 "vs.core/rt-same?"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "vs.core/rt-nil"
-leaf fn 6 "vs.core/-c2-get3"
-leaf fn 7 "vs.core/rt-aget1"
-leaf fn 8 "vs.core/prog-h-aget-nil"
-leaf fn 9 "vs.core/rt-byte"
-leaf fn 10 "vs.core/rt-bytes"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "vs.core/rt-aget1"
+leaf fn 7 "vs.core/prog-h-aget-nil"
+leaf fn 8 "vs.core/rt-byte"
+leaf fn 9 "vs.core/rt-bytes"
 inline vs.core/prog--aget--2
 layout value
-minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

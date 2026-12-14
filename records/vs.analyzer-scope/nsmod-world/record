@@ -4,4 +4,4 @@ source src/vs/analyzer_scope.vs
 span sha256:8e8fd871ed3647307790e7a500984d4d3cca4ca900c1fdcb5191849f0890bf3b 46
 module fn fn.wasm sha256:2823e0b43d23b1201b90db1259eac7829acc0ee1272ea2c17ad11afb306e5933 391 kind=1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

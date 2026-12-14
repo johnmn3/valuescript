@@ -1,0 +1,11 @@
+*
++
+/
+>=
+clojure.core/nth
+clojure.string/ends-with?
+java.lang.Double/scale2
+quot
+str
+subs
+vs.macros/defn-core

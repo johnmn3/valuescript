@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/arg-ref
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:c32db21b5a086435f2d400c318d1d2545769cf53fd59a00c3625243dc2818b18 96
-module meta meta.wasm sha256:a45f95e09dda327bef5501a9d7fa2c81ee5d7622e673eb6b80b5f0528be88721 780 kind=0
-module fn fn.wasm sha256:73c24259fde14e832f849a7a3a19418281ad06c56caada2ddee5474d2afeb4cc 1181 kind=1 arity=65
+module meta meta.wasm sha256:7fac3b06b9ed15b70251d55d020b6ccc289f7c598a7085cc08c0a7b53b500157 798 kind=0
+module fn fn.wasm sha256:911910444e618faaa0490bb57832825baff047d089ea6044733ef2731be20631 1354 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/arg-ref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,22 +14,26 @@ leaf meta 6 "\x01arg-ref"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "fn?"
 leaf fn 1 "symbol?"
 leaf fn 2 "eve.thread.task/task-names"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
-leaf fn 5 "get"
-leaf fn 6 "eve.thread.task/tasks"
-leaf fn 7 "\x02:eve.thread.fold/task"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "eve.thread.task/tasks"
 leaf fn 8 "\x02:hash"
-leaf fn 9 "eve.thread.fold/value?"
-leaf fn 10 "\x02:eve.thread.fold/value"
+leaf fn 9 "identity"
+leaf fn 10 "\x02:eve.thread.fold/task"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "eve.thread.fold/value?"
+leaf fn 13 "\x02:eve.thread.fold/value"
 inline eve.thread.fold/fn-ref
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

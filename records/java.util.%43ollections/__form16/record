@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Collections/__form16
+source src/java/util/Collections.vs
+span sha256:22dfe8fc00255ad850a217f9e64a4ad15c9a9b70eb6bebd1f572ce346d3494d7 82
+module meta meta.wasm sha256:44babbd71a6a85a7db4c2d331a51b250c260c2a0c5fa23f452c5f59b6a0de860 502 kind=0
+leaf meta 0 "java.util.Collections/unmodifiableSortedMap"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

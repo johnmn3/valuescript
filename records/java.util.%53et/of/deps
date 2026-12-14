@@ -1,0 +1,12 @@
+<
+concat
+java.util.Set/-set-of
+map?
+not
+seq?
+vector?
+vs.core/rt-arr-kind
+vs.core/rt-setof-own
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

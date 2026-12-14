@@ -2,7 +2,7 @@ vs-record 1
 name eve.int32/i32
 source vendor/eve/adapters/int32/vs/src/eve/int32.vs
 span sha256:2671549cd8c6343569c40dc3946d3fedc9d989f146304d1fb989534d29736609 85
-module meta meta.wasm sha256:8cdc4301e6b42c1a7f4f67734ef13a168d0af34a280ee9291fc55a83af2db578 791 kind=0
+module meta meta.wasm sha256:d6d74fb7c361ea04cd53e1e4a8a95f7c1aacb328fe572f944897db60ff521956 805 kind=0
 module fn fn.wasm sha256:9b7881850be0bfc8f85c5a4a605d87d08f6cb1c082d0f5a8059306cf4bf57b55 479 kind=1 arity=65
 leaf meta 0 "eve.int32/i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "x's low 32 bits, as a signed integer."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-uint"
 leaf fn 1 "vs.core/num-long"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

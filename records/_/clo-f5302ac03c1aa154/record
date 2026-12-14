@@ -1,0 +1,14 @@
+vs-record 1
+name clo-f5302ac03c1aa154
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5521adc743d7c62569601e859c6be714b6c4fbd9b65d071d11fd1e8067b166c1 234
+module clo-f5302ac03c1aa154 clo-f5302ac03c1aa154.wasm sha256:ca8ea34fffe4a39ad0aebaa00d3190bddcf6fd2101b4ffcf0d7a1606e9621cf8 867 kind=1 cid=clo-f5302ac03c1aa154 capc=4 argc=1 arity=69
+leaf clo-f5302ac03c1aa154 0 "\x02:ks"
+leaf clo-f5302ac03c1aa154 1 "vs.core/rt-get-door"
+leaf clo-f5302ac03c1aa154 2 "vs.core/prog--get--2"
+leaf clo-f5302ac03c1aa154 3 "vs.core/rt-nth-door"
+leaf clo-f5302ac03c1aa154 4 "vs.core/prog--nth--2"
+leaf clo-f5302ac03c1aa154 5 "identity"
+leaf clo-f5302ac03c1aa154 6 "eve.flat.chunk/col-at"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

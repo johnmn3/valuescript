@@ -3450,16 +3450,17 @@
            (nth-list coll idx not-found)
            (coll-nth-total coll idx not-found))))))))
 
-;; the no-rest assoc: the same three arms as the variadic with an empty `kvs`
-;; (array-map-assoc-rest over zero pairs is identity, and the slab arm's decline
-;; reaches assoc-fallback with no rest args).
+;; the no-rest assoc, MEMBER code's 3-arg `assoc` (bake.vs c2-alias-members): the program's own assoc, with no host
+;; array. A map goes through rt-passoc (the kernel's $passoc); a vector through $passoc's $pvassoc, by Clojure's index
+;; rules (index = count appends, outside 0..count throws IndexOutOfBoundsException); nil becomes {k v}; a deftype's
+;; Associative, a line view, a set's ClassCastException, a record struct and a flat map as prog--assoc--3 serves them
+;; — the route vs-assoc, the variadic member, already folds. MEASURED by C (out/u2.md 2026-12-12 8:29 AM ET) before:
+;; as member code, assoc onto a vector or onto a hash map past eight entries trapped host.construct-0. The VSv1 body
+;; tested (type-byte coll) 22 for am-assoc-arm — an answer $k7tb0 gives no kernel value — and otherwise evaluated
+;; (js/Array.) as assoc-slab-arm's empty rest before the call; the three arms are HOST names with no .vs definition
+;; (.unresolved-callees). Units 3 and 5 worked around it (eo-vset, rt-passoc). U2 §3.1 holds the change list.
 (defn -c2-assoc3 [coll k v]
-  (if (= (type-byte coll) 22)
-    (am-assoc-arm coll k v)
-    (let [res (assoc-slab-arm coll k v (js/Array.))]
-      (if (nil? res)
-        (assoc-fallback coll k v)
-        res))))
+  (prog--assoc--3 coll k v))
 
 ;; the constructors at the arities the corpus uses: `(vector)` / `(vector k v)`
 ;; / `(hash-map)` / `(hash-set)`, each its LITERAL, as -c2-hash-map0's {} below.

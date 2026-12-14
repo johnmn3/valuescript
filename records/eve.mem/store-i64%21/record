@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/store-i64!
 source vendor/eve/src/eve/mem.cljc
 span sha256:48f0928aa4eae1c3733677c0687b051ec6221944a30bbb204703ba881feb0c29 77
-module meta meta.wasm sha256:92479976c7935dd3c2ac7a4b9b644fa16c2e07159bc4baf67e215ede23efff1f 752 kind=0
+module meta meta.wasm sha256:11aff87948484f1601afae4ef5cc958611c09e440bc0fd826b1ae2b076ad4ef4 762 kind=0
 module fn fn.wasm sha256:57e9895d34c740e9952034cc64c4939b7e7b7ac6fd06e23a63e573f5a5d03796 559 kind=1 arity=67
 leaf meta 0 "eve.mem/store-i64!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01r"
 leaf meta 10 "\x01byte-off"
 leaf meta 11 "\x01val"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--store-i64!"
 leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.mem/-store-i64!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

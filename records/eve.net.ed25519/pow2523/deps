@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.net.ed25519/down
+eve.net.ed25519/fmul
+eve.net.ed25519/fsq
+list
+reduce
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

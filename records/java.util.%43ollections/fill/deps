@@ -1,0 +1,5 @@
+count
+java.util.AbstractCollection/-items
+java.util.Collections/-write-all!
+repeat
+vs.macros/defn-core

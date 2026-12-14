@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/write-bytes!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:8c9e46628b6dfb2f9ed5eec8e14900ca173ddbefd4e06a4713c99f700e731429 264
-module meta meta.wasm sha256:b6ae297f2c0a748a9cae9bddec66c28758276583a75bda44e7167aed56232481 775 kind=0
+module meta meta.wasm sha256:a1396a0502aff72c87e8e1d33add08dcccd1ac1ba82137369bcc2d59be5d7f0f 781 kind=0
 module fn fn.wasm sha256:a45670a0ef30c9e7c626998b00ed0388c27eeb65b29df2a719180c781b66fa6f 4808 kind=1 arity=68
 leaf meta 0 "eve.slab-io/write-bytes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,9 +17,10 @@ leaf meta 9 "\x01s"
 leaf meta 10 "\x01off"
 leaf meta 11 "\x01f"
 leaf meta 12 "\x01src"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -37,4 +38,4 @@ leaf fn 13 "vs.core/num-double"
 leaf fn 14 "mmap/u8!"
 inline eve.slab-io/addr
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

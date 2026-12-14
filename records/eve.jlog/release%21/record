@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/release!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:c3c17423cc2638ed6f64fd426e8ced123fb3a07478fd33e6ce75ce8a50ae158f 250
-module meta meta.wasm sha256:70a99a72c147a744d60d22b2dfcf1518893c0bb3d4d51783e0f661bf759cfedd 894 kind=0
-module fn fn.wasm sha256:72945ecc1ea266b4541ef97b42a1b9785bb05d8a86a5ac3968a31853061afe44 1916 kind=1 arity=66
+module meta meta.wasm sha256:4a799076980ba400128bc2b75899ef626c0b8b6652561aa44ac78eb262790419 903 kind=0
+module fn fn.wasm sha256:7c59b6038a1fe9599690c5fa198164e174d896aa7196eb37ae64898073565c8b 2158 kind=1 arity=66
 leaf meta 0 "eve.jlog/release!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,28 +17,30 @@ leaf meta 9 "Mark SEQ's slot ready for its next lap (the anchor gate keeps that 
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01log"
 leaf meta 12 "\x01seq"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
-leaf fn 1 "get"
-leaf fn 2 "\x02:mask"
-leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "seq?"
-leaf fn 5 "seq-to-map-for-destructuring"
-leaf fn 6 "\x02:n"
-leaf fn 7 "eve.jlog/STATE_BASE"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-uint"
-leaf fn 13 "vs.core/num-long"
-leaf fn 14 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 15 "vs.core/rt-ptc-call3"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:mask"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "seq?"
+leaf fn 6 "seq-to-map-for-destructuring"
+leaf fn 7 "\x02:n"
+leaf fn 8 "eve.jlog/STATE_BASE"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-uint"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 16 "vs.core/rt-ptc-call3"
 inline eve.int32/i32
 inline eve.jlog/sstate-off
 inline eve.mem/-store-i32!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

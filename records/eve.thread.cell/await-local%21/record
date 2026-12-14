@@ -2,10 +2,10 @@ vs-record 1
 name eve.thread.cell/await-local!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:cfd3d38adf2f8a6515ec3f101502018b70f6ae9eedebc7ee383fc4c23519a246 1802
-module meta meta.wasm sha256:579dc847e8632fe97edfa3aa8be5c2496e11f5129bbd9f6a1dba5d29cca60dad 808 kind=0
+module meta meta.wasm sha256:1f15a2e4e46fc80921012ccc276bbade0bce4b1f22e5975f9d2fd5965a84ba71 821 kind=0
 module value value.wasm sha256:5ddc27fd9d231192450b9092f8a966c3fa43ccf28df64137f399474f2a3a0247 523 kind=2
 module meta.1 meta.1.wasm sha256:58be90e084d05827b0bc5d3270308251244c663f00c6e18b5dec4f8364f43f61 708 kind=0
-module fn fn.wasm sha256:c33246f4979ef219ba4b8de74651ac499e58783578f34ff12a87263e31611e33 593 kind=1 arity=66
+module fn fn.wasm sha256:e367331b390be866eaad605f9329658247e5daf341f3c5912a6e2a4e06e1cc82 593 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/await-local!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01e"
 leaf meta 10 "\x01ms"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.thread.cell/await-local!"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -38,7 +39,7 @@ leaf meta.1 8 "\x02:declared"
 leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-fcfa8803881dc128"
+leaf fn 0 "clo-827ae13449e1a474"
 leaf fn 1 "eve.thread.cell/call-in-loop"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

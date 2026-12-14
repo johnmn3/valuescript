@@ -1,0 +1,10 @@
+vs-record 1
+name eve.vec/__form58
+source vendor/eve/src/eve/vec.cljc
+span sha256:3e2c5d98dcb1277db92b37ccefe19fdf671a3f58254bf85416b8f0d50873657e 1198
+module meta meta.wasm sha256:4050f79079afdbffd7fdd1574fe32b2fdfaf77af423331e27cf8621affbc071b 480 kind=0
+leaf meta 0 "eve.vec/assemble-vec!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

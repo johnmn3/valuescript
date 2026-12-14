@@ -1,5 +1,3 @@
-clojure.core/assoc!
-clojure.core/get
 clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
@@ -16,9 +14,14 @@ sort-by
 str
 vs.core/num-add
 vs.core/num-sub
+vs.core/prog--assoc!--3
+vs.core/prog--get--3
 vs.core/prog-h-def-meta!
+vs.core/rt-assoc-door
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-by-name

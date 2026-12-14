@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Math/cosh
 source src/java/lang/Math.vs
 span sha256:b470f37d994049b8e1f602d9e5d5d28ea7077f551c36c3972c2115b56f7f1f53 27
-order 1000000
-module fn fn.wasm sha256:182f20fdcb08414e72292da7b05a84089f2a29e704f3284c2093bce4edb1a55a 1498 kind=1 arity=65
+module fn fn.wasm sha256:24cd93d6406a49bcfd3915ddda7e685c7c271018000ee0b2970672e1ddd980e2 1470 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -24,4 +23,4 @@ leaf fn 16 "java.lang.ClassCastException"
 leaf fn 17 "java.lang.StrictMath/-cosh"
 leaf fn 18 "vs.core/rt-dbl"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

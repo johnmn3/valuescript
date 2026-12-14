@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/from-le
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:481d71edba88944a972810adfd9ebb5037bb9ed25e1600355ed627674ad7d54d 58
-module meta meta.wasm sha256:cb51d23526f03fb1b4ae86f5954943fe2d3c5519162bea81c082546d949c76ed 792 kind=0
-module fn fn.wasm sha256:adbf2a2779ff0fb4d75a8640e7abda09fca2f4fa72bdc86ec490ce693493afb1 1943 kind=1 arity=66
+module meta meta.wasm sha256:3683c313ae505be03f7eff091674a8d470b373354869bc92689489638f3d92f1 805 kind=0
+module fn fn.wasm sha256:9fb7e3a8f3dc30696d47dcb93420746b0b5ca82676049625c42c06688eb08b9a 2634 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/from-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,17 +15,19 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01bs"
 leaf meta 10 "\x01i"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"
-leaf fn 2 "nth"
-leaf fn 3 "vs.core/num-inc"
-leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "identity"
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "identity"
 inline eve.net.xxh3/u32-le
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

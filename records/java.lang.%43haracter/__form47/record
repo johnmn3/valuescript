@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Character/__form47
+source src/java/lang/Character.vs
+span sha256:2fb86603817a3bae3798e604565c84ed30d94eb04711deb1c3ca8c48ad3709ea 47
+module meta meta.wasm sha256:396ed06ae6d92ea8f6c436e2592141e613830e91dcc61e04a11212fd293b1ac4 493 kind=0
+leaf meta 0 "java.lang.Character/upper-case-cp?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+conj
+contains?
+java.util.AbstractCollection/-java-str
+nil?
+reduce
+str
+vs.core/rt-setof-own
+vs.interop/throw!
+vs.macros/cond-core
+vs.macros/defn-core

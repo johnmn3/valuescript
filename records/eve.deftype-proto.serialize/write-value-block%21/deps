@@ -1,10 +1,12 @@
 clojure.core/merge
 deref
 eve.deftype-proto.serialize/value-block-io
-get
 list
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,0 +1,14 @@
+=
+count
+every?
+identical?
+java.util.AbstractCollection/-java-equals
+java.util.AbstractList/-sequential-items
+java.util.AbstractList/-v
+map
+nil?
+not
+true?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -2,7 +2,7 @@ vs-record 1
 name eve.types/existing-def
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:d6fba108fd91b139466cefc49baec3960584fde7bea18f11f7378d1ccc07620c 155
-module meta meta.wasm sha256:c62182094610c719ec1f802704217267c6e4de7af91164e188ed1bf377600b47 869 kind=0
+module meta meta.wasm sha256:92dfda309ed21eea0b04bf9dc249e0ee8a83ff2210fdf6cec50ffb2c193a0d71 878 kind=0
 module fn fn.wasm sha256:200ea70bd8919b5394b2caeee216d5b6e79fab9bef23a5d64ae119d0eefa9df9 645 kind=1 arity=66
 leaf meta 0 "eve.types/existing-def"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,13 +17,14 @@ leaf meta 9 "{:value v} when the namespace being compiled already defines sym, e
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01_env"
 leaf meta 12 "\x01sym"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "resolve"
 leaf fn 1 "\x02:value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/rt-kvmap-own"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

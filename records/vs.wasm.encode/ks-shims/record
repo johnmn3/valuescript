@@ -2,24 +2,25 @@ vs-record 1
 name vs.wasm.encode/ks-shims
 source src/vs/wasm/encode.vs
 span sha256:801ace14e636b53b15382033135bad366cc9851a826a3d5dcfe91b59717341e8 432
-module fn fn.wasm sha256:c9d06b447441419c11886cdfb3e566f4a92e3463fd40e09a1cf0c3c2431ea5ce 949 kind=1
+module fn fn.wasm sha256:d2df2f900ac877ac33de12da6f57f1aa49478bde4b60284619468da5a18d8eb0 897 kind=1
 leaf fn 0 "\x01ks_load8"
 leaf fn 1 "\x02:i32"
-leaf fn 2 "\x01ks_load16"
-leaf fn 3 "\x01ks_load32"
-leaf fn 4 "\x01ks_load64"
-leaf fn 5 "\x02:i64"
-leaf fn 6 "\x01ks_load_f64"
-leaf fn 7 "\x02:f64"
-leaf fn 8 "\x01ks_load_f32"
-leaf fn 9 "\x02:f32"
-leaf fn 10 "\x01ks_store8"
-leaf fn 11 "\x01ks_store16"
-leaf fn 12 "\x01ks_store32"
-leaf fn 13 "\x01ks_store64"
-leaf fn 14 "\x01ks_store_f64"
-leaf fn 15 "\x01ks_store_f32"
-leaf fn 16 "\x01ks_copy"
-leaf fn 17 "\x01ks_fill"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "\x01ks_load16"
+leaf fn 4 "\x01ks_load32"
+leaf fn 5 "\x01ks_load64"
+leaf fn 6 "\x02:i64"
+leaf fn 7 "\x01ks_load_f64"
+leaf fn 8 "\x02:f64"
+leaf fn 9 "\x01ks_load_f32"
+leaf fn 10 "\x02:f32"
+leaf fn 11 "\x01ks_store8"
+leaf fn 12 "\x01ks_store16"
+leaf fn 13 "\x01ks_store32"
+leaf fn 14 "\x01ks_store64"
+leaf fn 15 "\x01ks_store_f64"
+leaf fn 16 "\x01ks_store_f32"
+leaf fn 17 "\x01ks_copy"
+leaf fn 18 "\x01ks_fill"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

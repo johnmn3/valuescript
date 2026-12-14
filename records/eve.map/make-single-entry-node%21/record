@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/make-single-entry-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:d076b882d6076c26cd59db583a7aa13c47a645ccb725d83b5c83334bd7f902b5 589
-module meta meta.wasm sha256:d141f8147ec39110167598447dc5973ddb1b4e64423baf93f71e5a57688de6e7 973 kind=0
-module fn fn.wasm sha256:c275c108d1c636f7adbfd5aa01ac0d921e798c79fe605d3eb1a8fd27a7921017 19076 kind=1 arity=69
+module meta meta.wasm sha256:7d19b41f983a90510df226d1133019f8c653a6294e2cc2ceb978374e7dd57707 971 kind=0
+module fn fn.wasm sha256:be67ef6bea516692fcc4c468ecd52951014f578146152783b20f237622c235f2 21574 kind=1 arity=69
 leaf meta 0 "eve.map/make-single-entry-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,11 +20,12 @@ leaf meta 12 "\x01data-bm"
 leaf meta 13 "\x01kh"
 leaf meta 14 "\x01kb"
 leaf meta 15 "\x01vb"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "eve.map/NODE_HEADER_SIZE"
@@ -33,8 +34,8 @@ leaf fn 4 "number?"
 leaf fn 5 "eve.slab-io/domains"
 leaf fn 6 "deref"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "mmap/i32"
-leaf fn 9 "nth"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
 leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 12 "eve.map/NODE_TYPE_BITMAP"
@@ -44,12 +45,13 @@ leaf fn 15 "eve.deftype-proto.alloc/-sio-write-u8!"
 leaf fn 16 "vs.core/num-lt"
 leaf fn 17 "eve.deftype-proto.alloc/-sio-write-u16!"
 leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 19 "mmap/store-i32!"
-leaf fn 20 "mmap/i32!"
-leaf fn 21 "eve.map/write-kv!"
-leaf fn 22 "mmap/u8!"
-leaf fn 23 "mmap/u16!"
-leaf fn 24 "vs.core/num-uint"
+leaf fn 19 "mmap/i32"
+leaf fn 20 "mmap/store-i32!"
+leaf fn 21 "mmap/i32!"
+leaf fn 22 "eve.map/write-kv!"
+leaf fn 23 "mmap/u8!"
+leaf fn 24 "mmap/u16!"
+leaf fn 25 "vs.core/num-uint"
 inline eve.map/calc-kv-size
 inline eve.map/kv-total-cache
 inline eve.slab-io/alloc!
@@ -57,4 +59,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -63,6 +63,7 @@
 #include <wasi.h>
 #include <wasm.h>
 #include <wasmtime.h>
+#include "../../../engine/aot/vs-caps.h"   /* THE LOADER RULE (release gate G9): rec_instantiate refuses an ungranted leaf */
 
 #define WASM_STACK (64u << 20)            /* the CLI's -W max-wasm-stack=67108864 */
 #define THREAD_STACK (512u << 20)         /* wasm runs on the host thread's stack: it must hold WASM_STACK */
@@ -467,6 +468,9 @@ static int rec_instantiate(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t 
       ex[i].of.sharedmemory = shm;
       continue;
     }
+    /* THE LOADER RULE (vs-caps.h; release gate G9): a leaf naming a host-bound name binds only under a grant that holds
+     * its capabilities — checked before any binding, so no image export of the same name passes it */
+    if (mn->size == 1 && mn->data[0] == 'l' && vs_caps_refuse(nn->data, nn->size, why)) { ok = 0; continue; }
     const char *look = (mn->size == 1 && mn->data[0] == 'c') ? full + 2 : full;
     wasmtime_extern_t got;
     if (img_export(th, cx, caller, look, &got)) {

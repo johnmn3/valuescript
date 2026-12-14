@@ -1,0 +1,7 @@
+java.util.AbstractCollection/-fn1
+java.util.AbstractMap/-find
+java.util.AbstractMap/-put!
+java.util.AbstractMap/-st
+nil?
+second
+vs.macros/defn-core

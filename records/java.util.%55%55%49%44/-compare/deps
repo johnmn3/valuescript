@@ -1,0 +1,7 @@
+=
+java.util.UUID/-cmp
+java.util.UUID/-signed32
+java.util.UUID/-words
+not
+nth
+vs.macros/defn-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/functype
 source src/vs/wasm/encode.vs
 span sha256:2c69039525bc095df82044d683de3e25c85abe35f1dab1c6b67d0595946b000a 225
-module fn fn.wasm sha256:febaceb57294cc7e4dbe248caa6176fce79b0093c9fde224e508847a995b3c7d 2067 kind=1
+module fn fn.wasm sha256:e29c79b2efbdf7c16caafeee83bb929495d813cde9aa4b3bbd57d74145263e23 2091 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.wasm.encode/od-byte-state"
 leaf fn 2 "lookup-value"
@@ -23,11 +23,12 @@ leaf fn 16 "kernel-onedefn: value type "
 leaf fn 17 "str"
 leaf fn 18 "throw-error"
 leaf fn 19 "identity"
-leaf fn 20 "count"
-leaf fn 21 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 22 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "count"
+leaf fn 22 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 23 "vs.wasm.encode/__vs-rt-strput"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vt
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

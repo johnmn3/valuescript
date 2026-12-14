@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/coalesc-alloc-growing!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:bbf851a2e352ff16cc10f1e293d8747fde5782f26382f45a3a40b069d7bf39c6 2675
-module meta meta.wasm sha256:e8d7efa6b3f090989ae5c3f44caa7463e53f955b9e8faba74a54eda91ac783f2 1317 kind=0
-module fn fn.wasm sha256:0bf276d077e8f067484641d50164eb6b2d8c60203f630e8f17e8e7509dd7136c 10213 kind=1 arity=66
+module meta meta.wasm sha256:c6089be498a1504a18b85ac9c61fe70bf236580473445e54fa4690f283f43a94 1331 kind=0
+module fn fn.wasm sha256:2603d40553b466719b4f6baddfaa72b1feaa33b405079dfb78618116468e6d00 10191 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/coalesc-alloc-growing!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,11 @@ leaf meta 13 "\x01JvmSlabCtx"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01size-bytes"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay--1267614709"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:regions"
@@ -79,4 +80,4 @@ inline eve.deftype-proto.alloc/budget-allows?
 inline eve.deftype-proto.alloc/encode-slab-offset
 inline eve.deftype-proto.coalesc/descriptors-exhausted?
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

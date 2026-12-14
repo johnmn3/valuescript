@@ -3,7 +3,7 @@ name vaeve.host/extend-default
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:01328e57bd3c197fec2910f71844ff7da42d0591f633f1961dd90bc0c9ef8899 272
 module meta meta.wasm sha256:1a7a01ddb66181565f10ee363e572d4d1f01fd42eee630c3c3a902b28d2ae297 547 kind=0
-module meta.1 meta.1.wasm sha256:1d344f2361126a569ed5b5e7d58ae02700d6e2424c4c8b8c391afe89f0332603 977 kind=0
+module meta.1 meta.1.wasm sha256:d19d088be4845726aa73b6a463bdc4d517f7a77f16485593351522dc4cfe0de9 997 kind=0
 module meta.2 meta.2.wasm sha256:1a7a01ddb66181565f10ee363e572d4d1f01fd42eee630c3c3a902b28d2ae297 547 kind=0
 module meta.3 meta.3.wasm sha256:77ed4ade7aded485e7f5dc65a8d90cf627dca0532d1f1d71c792b0f4771e6926 458 kind=0
 leaf meta 0 "\x01vaeve.host/extend-default"
@@ -23,13 +23,14 @@ leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01proto"
 leaf meta.1 10 "\x01&"
 leaf meta.1 11 "\x01impls"
-leaf meta.1 12 "list"
-leaf meta.1 13 "\x02:doc"
-leaf meta.1 14 "(extend-protocol proto nil impls... Object impls...): proto for every value, nil included (core/clojure's\x0a   extend-default; VS's root type is Object)."
-leaf meta.1 15 "zipmap"
-leaf meta.1 16 "merge"
-leaf meta.1 17 "\x02:macro"
-leaf meta.1 18 "vs.core/prog-h-def-meta!"
+leaf meta.1 12 "vs.core/rt-vec-lit"
+leaf meta.1 13 "list"
+leaf meta.1 14 "\x02:doc"
+leaf meta.1 15 "(extend-protocol proto nil impls... Object impls...): proto for every value, nil included (core/clojure's\x0a   extend-default; VS's root type is Object)."
+leaf meta.1 16 "zipmap"
+leaf meta.1 17 "merge"
+leaf meta.1 18 "\x02:macro"
+leaf meta.1 19 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "\x01vaeve.host/extend-default"
 leaf meta.2 1 "make-fn-value"
 leaf meta.2 2 "make-variadic-fn"
@@ -38,4 +39,4 @@ leaf meta.2 4 "make-arity-fn"
 leaf meta.3 0 "eve.host/extend-default"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

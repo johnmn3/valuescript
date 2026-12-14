@@ -2,7 +2,7 @@ vs-record 1
 name eve.crc32/crc32
 source vendor/eve/src/eve/crc32.cljc
 span sha256:e2c10bb67dde6acc4b5807d60b22a01fcd80c4a6dace69f7faa4d9ff6b2e3bba 547
-module meta meta.wasm sha256:a098955910bb7e2264f767552f6a7d7040c39607feca43b32e328a7f9db2af7c 885 kind=0
+module meta meta.wasm sha256:e67f63d3b66df17ba45dede6e866d7252192f68a7d424065cbd3b85f9e619560 890 kind=0
 module fn fn.wasm sha256:49af393d71a857ba98eb457292b91e67d2b2be6f34b34c68d2439eab48a4ad29 705 kind=1 arity=67
 leaf meta 0 "eve.crc32/crc32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
 leaf meta 12 "\x01off"
 leaf meta 13 "\x01len"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "java.util.zip.CRC32"
 leaf fn 1 "vs.interop/construct"
 leaf fn 2 "update"
@@ -32,4 +33,4 @@ leaf fn 6 "vs.core/num-uint"
 leaf fn 7 "vs.core/num-long"
 inline eve.int32/i32
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

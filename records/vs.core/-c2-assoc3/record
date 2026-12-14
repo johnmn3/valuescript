@@ -1,12 +1,8 @@
 vs-record 1
 name vs.core/-c2-assoc3
 source src/vs/core.vs
-span sha256:8d355408bffea39af2a9cb705bb3b7b54cdb81f4c0ef2b5a1807f933e4b85b81 209
-module fn fn.wasm sha256:02a5feca51dd5a17747511ecdb8d7b093175c7536a97b31bff06ff71aaf58326 895 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/am-assoc-arm"
-leaf fn 2 "Array"
-leaf fn 3 "vs.core/assoc-slab-arm"
-leaf fn 4 "vs.core/assoc-fallback"
-layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+span sha256:e7f6e8edaaa2420169f6935d331d72470d0463c4230f5d3a7d0993b3c75b5eea 56
+module fn fn.wasm sha256:a206296a78b10bfe357a7547397717d3d41e496cae835c61cfda0121ba34a2b5 357 kind=1
+leaf fn 0 "vs.core/prog--assoc--3"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

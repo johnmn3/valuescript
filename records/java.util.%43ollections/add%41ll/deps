@@ -1,0 +1,15 @@
+<
+=
+count
+first
+map?
+not
+reduce
+seq?
+true?
+vector?
+vs.core/rt-arr-kind
+vs.interop/invoke
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

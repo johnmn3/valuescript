@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/serial-
 source vendor/eve/src/eve/jlog.cljc
 span sha256:712d343fc466d164349f47a108c5ac4978bba63bed35823caa862123dd7e14a5 120
-module meta meta.wasm sha256:968600530a1d2ea601bd42a9b439a0e4b09cf14be688b395632ea2645ab12254 896 kind=0
+module meta meta.wasm sha256:036457047022ee46e50e19dbea9bbd7ccba2b02aea5aac2bdfb6fb22f9967bef 906 kind=0
 module fn fn.wasm sha256:a99710773a8423795255fb234ecd6f59543cc9a634eed8d1c40316442ad61bf8 883 kind=1 arity=66
 leaf meta 0 "eve.jlog/serial-"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,15 +17,16 @@ leaf meta 9 "a - b as a signed 32-bit difference (u32 sequence and epoch arithme
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01b"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-uint"
 leaf fn 3 "vs.core/num-long"
 inline eve.int32/i32
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

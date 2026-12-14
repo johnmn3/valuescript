@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype.slab-runtime/__form3
+source vendor/eve/src/eve/deftype/slab_runtime.cljc
+span sha256:a6c4a6b1688449dbb56c2792ac1c7b8dc4ac8f0de1ec39d7dbbac39d95492bfb 220
+module meta meta.wasm sha256:505af7a9f7d9d161ed38cc30d7459a2f5ca230b4064ca9903c2123ebfdd34870 505 kind=0
+leaf meta 0 "eve.deftype.slab-runtime/slab-free-serialized!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

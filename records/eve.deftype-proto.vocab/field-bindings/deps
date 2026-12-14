@@ -1,14 +1,16 @@
 clojure.core/merge
 eve.deftype-proto.vocab/sio-read-expr
-get
 list
 mapcat
 not
 symbol
 vec
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-not-core

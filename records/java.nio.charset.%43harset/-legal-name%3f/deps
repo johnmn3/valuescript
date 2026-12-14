@@ -1,0 +1,12 @@
+=
+>
+clojure.core/get
+count
+inc
+java.nio.charset.Charset/legal-name-char?
+string?
+vs.core/rt-map?
+vs.interop/invoke
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

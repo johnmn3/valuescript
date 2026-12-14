@@ -1,0 +1,7 @@
++
+count
+java.io.Reader/-read-chars
+java.nio.charset.Charset/-from-code-points
+nil?
+vs.interop/invoke
+vs.macros/defn-core

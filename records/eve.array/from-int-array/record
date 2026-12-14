@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/from-int-array
 source vendor/eve/src/eve/array.cljc
 span sha256:d0777c9a970351dd2458e754ee75331c2c8e99c589174339408772ccf51a12ae 304
-module meta meta.wasm sha256:139cf1f164bb68d253608cae88f1ec552590de941f8b61f6ecc70ffaee960fd3 932 kind=0
+module meta meta.wasm sha256:5c765ac976822a0c7bf37f56ee3e43fa748d296fee85661895157b21edf01819 946 kind=0
 module fn fn.wasm sha256:010ece57862223e1b5c3dfd11a22eb66b90842c9b36f5323c40b94665fd2bfe9 5162 kind=1 arity=65
 leaf meta 0 "eve.array/from-int-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,9 +20,10 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01ints"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "alength"
@@ -56,4 +57,4 @@ leaf fn 29 "eve.array/flat-eve-array"
 inline eve.array/from-element-bytes
 inline eve.encoding/i32s->bytes-le
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

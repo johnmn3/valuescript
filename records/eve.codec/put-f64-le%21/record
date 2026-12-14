@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/put-f64-le!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ba2cec9470c0b33f94d2eb5e79f814bcd7a3b81585b80b0f0cfbf24da159e037 98
-module meta meta.wasm sha256:fddcc6e59d19481cf95935482b96e74d069ff1face7b05a32c5014dcf3944686 993 kind=0
-module fn fn.wasm sha256:003a04ad160fdd6a463a0053b2c9e4c9eb2e29693b3e49ee3a88ac2a8d63f42c 5261 kind=1 arity=67
+module meta meta.wasm sha256:6e358531604cf95622771037d4dc8ba784344e2b8fe033a6248657cdb8fbc2bb 1011 kind=0
+module fn fn.wasm sha256:fd5f86d3e25ccd88090dc6b6ba11b31fc4daa2f9176cba0bcbbdf0e4baf62137 5363 kind=1 arity=67
 leaf meta 0 "eve.codec/put-f64-le!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,27 +22,29 @@ leaf meta 14 "\x01off"
 leaf meta 15 "\x01long"
 leaf meta 16 "\x01v"
 leaf meta 17 "\x01double"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "double"
 leaf fn 1 "eve.encoding/-cell"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "eve.encoding/CELL_BYTES"
 leaf fn 5 "mmap/reserve!"
-leaf fn 6 "reset!"
-leaf fn 7 "mmap/f64!"
-leaf fn 8 "mmap/i64"
-leaf fn 9 "vs.core/num-long"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-ubyte"
-leaf fn 12 "aset"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "vs.core/rt-store!"
-leaf fn 15 "vs.core/rt-acc-set"
+leaf fn 6 "vs.core/rt-reset-door"
+leaf fn 7 "vs.core/prog--reset!--2"
+leaf fn 8 "mmap/f64!"
+leaf fn 9 "mmap/i64"
+leaf fn 10 "vs.core/num-long"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-ubyte"
+leaf fn 13 "aset"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/rt-store!"
+leaf fn 16 "vs.core/rt-acc-set"
 inline eve.codec/put-i64-le!
 inline eve.encoding/double->long-bits
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form203
+source vendor/eve/src/eve/atom.cljc
+span sha256:2e04856cf01c4bbf95109b6302df2a61fc6461dd50cc25a521cade6159161934 244
+module meta meta.wasm sha256:89eac7b5b3f07365f7e5809d474e3755842de81bd31d37d798228cff4c33dfcb 481 kind=0
+leaf meta 0 "eve.atom/retire-block!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/domain-ctx
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:d689439e2b0a1b75397a8f8621ce9285d5f187d7250db576288e33e5f2a76d4b 112
-module meta meta.wasm sha256:e9cb557be78ace5ef1ead168811b842d563599c046eff37e843b0e329ae16259 818 kind=0
-module fn fn.wasm sha256:e79cf88225b149e4983789e22a0a7796ed65a25a60bd3110867cb12615e77215 1205 kind=1 arity=65
+module meta meta.wasm sha256:12f402cd94dbec87dace5102135a10ea9810e6c782e9dc1d77f7c2fb13fb9d89 832 kind=0
+module fn fn.wasm sha256:8343e9c83d629e99f9ff0fb730495578335a0307fc08edc1a5622ec783d9518a 1590 kind=1 arity=65
 leaf meta 0 "eve.slab-io/domain-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,18 +16,20 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The slab context behind a domain's slab I/O."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "eve.slab-io/domains"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "nth"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "mmap/i32"
 inline eve.slab-io/ctx-of
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
