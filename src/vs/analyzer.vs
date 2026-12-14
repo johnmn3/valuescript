@@ -25035,7 +25035,7 @@
     ["count" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]
     ["vs.core/char-count" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]   ;; (count x) in a user namespace compiles to this name
     ["vs.core/rt-supersede" "[:all [t0 t1] [] [:fn [[t0 t1] t1]]]"]   ;; the analyzer's last-use free around a recur argument: answers new
-    ["vs.core/rt-drop-own" "[:all [t0] [] [:fn [[t0] :nil]]]"]   ;; the analyzer's last-use free of a collection local: answers nil
+    [(subs "vs.core/rt-drop-own " 0 19) "[:all [t0] [] [:fn [[t0] :nil]]]"]   ;; the analyzer's last-use free of a collection local: answers nil
     ["cons" "[:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:seq [:or t0 t2]]]]]"]
     ["conj" "[:all [t0 t1 t2] [[:Conj t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
     ["assoc" "[:all [t0 t1 t2 t3] [[:Assoc t0 t1 t2 t3]] [:fn [[t0 t1 t2] t3]]]"]
@@ -26512,7 +26512,7 @@
         fl (let [f (get flags name)] (if (nil? f) (let [f2 (get flags (ty-short name))] (if (nil? f2) [] f2)) f))
         hn (if (if (some? init) (= (.-op init) "call") false) (ty-var-name (ty-node (.-fn init))) nil)]
     (cond
-      (= hn "vs.core/rt-var-root") 0     ;; a declare: the defn that follows defines the name
+      (= hn (subs "vs.core/rt-var-root " 0 19)) 0     ;; a declare: the defn that follows defines the name
       (ty-in? fl ":macro") (do (ty-put! name {:text (ty-text (ty-any ":macro")) :cs nil :src :session}) 1)
       (if (some? hn) (ty-starts? hn "vs.core/prog-h-defmulti") false)
       (do (ty-put! name {:text (ty-text (ty-any ":multimethod")) :cs nil :src :session}) 1)
