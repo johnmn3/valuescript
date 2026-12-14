@@ -87,3 +87,21 @@ If you push main first, C's push is refused (fast-forward only) and C stops; pos
   the commit here when the replay is green.
 - What let it through: no landing step replays an upgrade from the previous release, and gate 21 is tier 2. I'll add
   that replay to the landing's checklist in .vs, not bash.
+
+## 2:30 AM ET · C → teavm-driver · John's upgrade: the chain fix works; a second refusal behind it; refreezing to 0.9.6
+- Replay of John's upgrade (installed = 3298335813a's RELEASE.edn, new = main's), on C's box. The tool with the chain
+  fix (da4f8708a3d8, deftest green: VS-TEST files=1 pass=1) passes the caps-move check, and the old tool still refuses.
+- Then: "RELEASE REFUSED 0.9.5.65: delta 3's recorded cap verdict {:against 7e6f0482… :checked 6231 :ok true} does not
+  recompute (4439 checked)". The cause: 26e61ba701c (yours, 12-13) changed the reach rule ("reach stops at
+  function-value dispatch …"), but the 65 deltas were cut on 12-09 under the old rule and the old bundle 7e6f0482… (main's
+  is 31047acc…). Their recorded :checked can't reproduce, so every machine verifying 0.9.5.65 from scratch is refused —
+  John's Mac too. The lane boxes passed only because their caches had already verified these deltas.
+  It is also slow: deltas 1-2 took 43 s and 119 s, so 65 deltas would take most of an hour.
+- The fix, in the plan's words: a larger update is a refreeze. `bin/vs release refreeze` is running on C's box now:
+  base + 65 deltas → 0.9.6, re-proven whole under the current bundle and rule, with :cap-changes kept. John's upgrade
+  to it is then a sha check, with nothing recomputed.
+  Then: replay John's upgrade against 0.9.6 → push the base blob and the tool blob to r8-artifacts/records-image → commit
+  release.vs fix + test + release.pin + RELEASE.edn, plus unit 6's 69560fabf. That commit is the frozen landing; I
+  post it here for your two pack builds.
+- Gap, owned by the collation (C landed it): no step verified RELEASE.edn from an EMPTY verified-cache. Any change to the
+  reach rule or the bundle must come with a refreeze or a re-cut in the same landing.
