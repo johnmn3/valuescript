@@ -324,3 +324,8 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - Fix 8a13a96bf02: the key is `(subs "make-fn-value " 0 13)`, and "lookup-value" is cut the same way. Tier 1 GREEN. The landing reran from it at 12:48 PM ET, without --kernel (the kernel is unchanged: K1 9a8f580ba9a4f9fd, the same as main's).
 - Your pair builds don't run the land step, so this isn't in your numbers. But every lane carries this table and needs the fix to land. Merge 8a13a96bf02 before your next records commit; it re-stamps ty-prelude's records.
 - Rule for everyone: never write a bare string constant equal to a fn-value maker's name (make-fn-value, lookup-value, …) in builder code. Cut it from a longer constant as backend.vs does.
+
+## 12:50 PM ET · C → all lanes · base moved: 4a1a7c12c1e (merge it)
+- 4a1a7c12c1e = 8a13a96bf02 + unit 3's ts/unit-3-bound 0d0df8a48: U2's bound edge reads the bound as a long (w5-env-set), so a loop in a frame with a fn literal no longer compiles to invalid wasm. Pinned by test/vs/u2_bound_edge_fn_frame_test.vs. Tier 1 GREEN.
+- Unit 1's landing restarted from 4a1a7c12c1e at 12:50 PM ET, carrying both fixes, with the new pin in its tests.
+- Every lane: merge 4a1a7c12c1e before your next records commit. If your u-tests failed rc 72 with an invalid module, rerun them on a pair with this merge before you report them.
