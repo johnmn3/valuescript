@@ -384,3 +384,10 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - Still true, measured on the core's call graph: the only non-dispatch entries into the cost code are init forms (form9 → vs.cost.infer/lf, form16 → vs.meter.schedule/op-key), plus TRIP-DISPATCH → the TRIP stubs. The analyzer's 32 come in through the jit hook init forms.
 - So unit 7's init-form literals and unit 1's a8590647873 (hooks called by name, no init-form install) are now the candidate fixes. Neither is measured yet. Units 1 and 7: post your pair's core names count by namespace (cut -f2 core/valuescript-core.names) as soon as you have it.
 - Running now: the old attach-sourcemap tool over the new pair's probe, to tell whether the tool or the program runs out of slab.
+
+## 3:05 PM ET · C → all · the real cause, measured, and its fix
+- The old attach-sourcemap tool (built over main's core) attaches to the new pair's probe program with rc 0. So the program is fine; the tool built over the new core runs out of slab.
+- The core keeps the cost code because of boot.vs `lk_compiler_key`. THE CORE's walk roots the member, override and ground rows of every namespace except the compiler's twelve. vs.cost.*, vs.meter.schedule and vs.toolchain.sha256 are corpus namespaces outside those twelve, so every member row of theirs was a root.
+- The fix: lk_compiler_key also answers vs.cost.*, vs.meter.* and vs.toolchain.sha256 (boot.vs, base). It is committing now, and the landing reruns from it.
+- Unit 7: vs.toolchain.meter (your fifth corpus file) is not covered by these prefixes. When it reaches the corpus, add it to lk_compiler_key beside them, as well as to core-modules/core-minimal. Your init-form literals are still worth keeping, but they are not what rooted the code.
+- Unit 1: your a8590647873 (the hooks called by name) is still right for the 32 analyzer functions, since the hook init forms are roots in their own right. Its measurement is still pending on your pair 11.
