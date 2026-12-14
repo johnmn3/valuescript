@@ -1140,3 +1140,57 @@ including whether L2's analyzer is the Double-for-integer producer."
   link. The re-derivation rule puts a measuring pair before any fix.
 - The build: `flock <scratch>/bigjob.lock bin/vs build --link <work>`, after `bin/vs build --plan`, alone, in the
   background, with a log. Then consumer 1 above, then the detail with `--max-threads 1`.
+
+**Consumer 1 on the base pair, measured 2026-12-14 (ET).** The pair is 5a89a0fd3bf31419, built from the change list
+above plus the merge of 8e785842e8b; its harvested records are 6a60cd137.
+- The command: `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 VALUESCRIPT_PATH=<work>/link/byform.wasm bin/vs test -v`.
+  It answered `VS-TEST: files=8 pass=0 fail=5 walled=3` in 637 s (12:22:33–12:33:10 PM ET).
+- Per file, passed/failed: certificate 26/4, early_exit 10/6, map_entries 8/4, sink_only 18/11, sources_certificate
+  58/3. Walled: legality, sources and take_count.
+- The source map. On this pair every `vs run` of a u5 file, and `bin/vs compile` of legality, fails at the
+  source-map attach: "the source map was not attached: out of memory: no memory left in the slab, building a
+  vector". Shipped 5764db2f2 attaches it for u5_map_entries_test. The detail below is read with `VS_SOURCEMAP=0` and
+  `--max-threads 1`. Its producer is not found (the base or units 3 and 5); the coordinator was asked to run the same
+  file on the unit 1 landing pair.
+- The walls:
+  - legality: the attach above (compile rc 1). Without it: 120 passed, 1 failed. The red is the chunked order of a
+    local M under `(reduce F I (map M V))`. P6's rm-site fused it ahead of unit 5's site and never asked §2.5.
+  - take_count: q11, `(transduce (comp (map inc) (take n)) (fn [a b] (+ a b)) 0 v)`, links a module that does not
+    validate: "type mismatch in call, expected [i32, i32] but got [i32, i64]", num-lt given the bound raw. That is
+    the bound-edge defect the base's 4a1a7c12c1e fixes (unit 3's 0d0df8a48, the same message). q7,
+    `(transduce (comp (map f) (take n)) + 0 v)` with f a parameter, fails at emit (`emit-gap`, rc 77) and compiles
+    on the variant and on shipped; not localized.
+  - sources: form 85 calls `vs.core/frame-slot-offset`, unresolved. z1, `(reduce + 0 (take n (iterate inc 0)))`:
+    the base's `__zhsp-rel` calls it through `u.d2`, where the variant reads the slot inline. Not localized.
+- The reds, graded:
+  - The Double `:stage` (certificate `(= 0 0.0)`, sources_certificate `(= 1 1.0)` twice) is on this pair too. Unit N
+    is not in it, so L2's analyzer is not its producer.
+  - legality's chunked order: the producer is P6's rm-site (above).
+  - early_exit, 6 rows: every row read 9 at 10^4 and 11 at 10^8. Measured (scratchpad ee2, one thread): the
+    difference is n's representation, not the source's size. 10^4 is a raw scalar and 10^8 a box. The harness's
+    literal 10^8 boxes once inside the count, and `(long n)` of a boxed n of 65,536 or more allocates one box
+    (`(let [e (long n)] (< 0 e))`: 0 at 10^4, 1 at 10^5, 1 at 10^8; `(int? n)` alone: 0 at all three). At 10^5
+    against 10^8 the chain, transducer and reduced rows read 11 and 11. The JVM boxes both sizes.
+  - map_entries, 4 rows: the s13 measurement above holds (a cold reference, and a key-filter row compared against
+    an unfiltered reference).
+  - sources_certificate an-early-stop-is-not-split: `(= :frame :tag)`, the row predating step 6 (above).
+  - certificate `:vec`, `:map-kv`, `:source-count`: each source is a local bound to a literal, and the walk reads no
+    local's type (§2.4, THE SOURCE'S TYPE: the walk runs before unit 1 infers the root).
+  - sink_only, 11 rows:
+    - transduce reads 949 allocations at 2,000 elements and 1,757 at 4,000 (the variant: 12 and 12). The site goes
+      to PAR (`:par true`), so the fused loop is the step closures `prog-h-fold-site` runs. On this pair those
+      closures have no rung code: p-xsum's slice closure is 887 lines with 0 i64 ops, against 4,223 lines and 619
+      i64 ops on the variant. The sum is boxed every element. The top-level defns compile alike on both pairs.
+    - The rest are the variant's rows: scalar sinks flat but above 4 (reduce + 20, `->>` 20, count 24); `some` not
+      found 2011/4011; the set sink 66 against 33; d0 5, 13 and 45.
+- Fixed in source for the next pair:
+  - rm-site asks §2.5 first (`rm-legal?`): a site P6 would fuse is fused only when unit 5's legality holds with the
+    same F and M (`pl-legal` over a one-stage map chain). A local M is refused (`:impure-stage`) and runs as written.
+    P6's test keeps its answers; its local-M deftest is renamed, and JVM rows pin map's chunked order (780 and
+    `[[:m 32] [:f 32] [:m 8] [:f 8]]`; a stop at 3 after 32 m calls, at 35 of 100 after 64).
+  - `pl-off` stores plain pairs `[[reason stage] row]`, not a make-vector read back by form-nth. The cause of the
+    Double is inferred (the round trip is the one place the stage passes through a built form); the pair checks it.
+  - early_exit compares 10^5 with 10^8, so n has one representation on both sides; the ratio stays 1000× and 10^5 is
+    under range's eager bound.
+  - sources_certificate's row reads `:tag`.
+  - The merge of 4a1a7c12c1e (6b626abd6).

@@ -5,7 +5,7 @@
    a fused pipeline that stops early reads only what it needs, so its cost does not depend on how large the source is
    — a `(range n)` or `(iterate f x)` written in the site is a counter, never a carrier — and a literal reducing fn's
    tail `(reduced e)` is the loop's exit, no RDCD frame built. Red today: `(range n)` up to 1,048,576 elements is an
-   eager builder under a carrier (core.vs prog-h-coll-range) and a larger one chunk cells, so the 10^4 and 10^8 sources
+   eager builder under a carrier (core.vs prog-h-coll-range) and a larger one chunk cells, so the 10^5 and 10^8 sources
    cost different amounts; `iterate` is a carrier an element; the literal rf builds its reduced frame."
   (:require [clojure.test :refer [deftest is testing]]))
 
@@ -28,10 +28,15 @@
                        ["take-while" e-take-while 45] ["first of a filter" e-first 1001] ["some" e-some 11]
                        ["a literal rf's reduced" e-reduced 820]]]
     (testing nm
-      (let [[r1 a1] (allocs #(p 10000))
+      ;; both sizes past 65,535, so n has one representation on both sides (a boxed integer here, a boxed Long on the
+      ;; JVM) and only the source's size differs, by 1000×; 10^5 is still under range's eager bound (1,048,576).
+      ;; MEASURED 2026-12-14 (pair 5a89a0fd3bf31419, VS_SOURCEMAP=0, scratchpad ee2): with 10^4, a raw scalar, against
+      ;; 10^8 each row read 9 against 11 — one box for the literal 10^8 in the closure and one for the site's (long n)
+      ;; of a boxed n, magnitude, not source size; 10^5 against 10^8 read 11 and 11 on e-take-chain, e-take-xf, e-reduced
+      (let [[r1 a1] (allocs #(p 100000))
             [r2 a2] (allocs #(p 100000000))]
         (is (= want r1 r2))
-        (is (= a1 a2) (str nm ": " a1 " allocations over 10^4, " a2 " over 10^8")))))
+        (is (= a1 a2) (str nm ": " a1 " allocations over 10^5, " a2 " over 10^8")))))
   (testing "iterate written in the site is a counter: 5 elements cost what 50 do"
     (let [[r1 a1] (allocs #(e-iterate 5))
           [r2 a2] (allocs #(e-iterate 50))]

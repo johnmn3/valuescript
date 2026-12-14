@@ -10244,11 +10244,20 @@
 (def pl-rows-n (atom 0))
 ;; does the walk keep the notes a description reads: in explain mode, or while the session takes the form's rows
 (defn pl-noting? [] (if (deref pl-explaining) true (not (nil? (deref pl-rows)))))
+;; The note is plain pairs, [[reason stage] row-or-nil], read with nth, never a form: a description's :stage came out a
+;; Double through the form vector — MEASURED (pairs 82ff6974 and 5a89a0fd, u5_certificate / u5_sources_certificate):
+;; every refusal's :stage read (= 0 0.0) / (= 1 1.0) while the :site beside it, pushed straight into the description,
+;; read a Long; the index each gate hands in is a Long (pl-take-never answers Long 1, probe s7b). Pairs only: member
+;; code's literal of two is -c2-vector2's, and core has no -c2-vector3 (a wider literal is vs-vector's rest call, w5-fr's
+;; note in vs.jit-wasm)
 (defn pl-off! [reason stage]
-  (if (pl-noting?) (reset! pl-off (make-vector (accumulator-2 reason stage))) nil))
+  (if (pl-noting?) (reset! pl-off [[reason stage] nil]) nil))
 ;; the same with the refused stage's effect row (unit 3's row-of, a set); pl-note-off! writes it as :row
 (defn pl-off-row! [reason stage row]
-  (if (pl-noting?) (reset! pl-off (make-vector (accumulator-3 reason stage row))) nil))
+  (if (pl-noting?) (reset! pl-off [[reason stage] row]) nil))
+(defn pl-off-reason [o] (nth (nth o 0) 0))
+(defn pl-off-stage [o] (nth (nth o 0) 1))
+(defn pl-off-row [o] (nth o 1))
 ;; under VS_RUNG=why, a U5 decision that left a site on F1's path names itself beside F1-OFF: PIPE-OFF <top> <reason> <detail>
 (defn pl-why-off! [reason detail]
   (if (f1-why?)
@@ -12254,15 +12263,16 @@
         nil
         (let [k (+ (deref f1-sites) 1)
               a (reader-accum-push (reader-accum-push
-                  (accumulator-6 (vs.reader-host/keyword "pipeline" "vs") 1 (pl-k "site") k (pl-k "refused") (pl-k (form-nth o 0)))
+                  (accumulator-6 (vs.reader-host/keyword "pipeline" "vs") 1 (pl-k "site") k (pl-k "refused") (pl-k (pl-off-reason o)))
                   (pl-k "form")) f)
-              st (form-nth o 1)]
+              st (pl-off-stage o)
+              rw (pl-off-row o)]
           (reset! f1-sites k)
           (reset! pl-off nil)
           (reset! pl-thread false)
           (reset! pl-chunk false)
           (pl-push! (reader-map (let [b (if (nil? st) a (reader-accum-push (reader-accum-push a (pl-k "stage")) st))]
-                                  (if (> (form-count o) 2) (reader-accum-push (reader-accum-push b (pl-k "row")) (pl-row-form (form-nth o 2))) b))))
+                                  (if (nil? rw) b (reader-accum-push (reader-accum-push b (pl-k "row")) (pl-row-form rw))))))
           nil)))
     nil))
 ;; ── THE PIPELINE CERTIFICATES (type-system unit 5, step 8; docs/type-system/U5-fused-pipelines.md §2.3, the record
@@ -12339,14 +12349,15 @@
     (if (nil? o)
       nil
       (let [a (reader-accum-push (reader-accum-push
-                (accumulator-6 (vs.reader-host/keyword "pipeline" "vs") 1 (pl-k "site") (+ (deref pl-rows-n) 1) (pl-k "refused") (pl-k (form-nth o 0)))
+                (accumulator-6 (vs.reader-host/keyword "pipeline" "vs") 1 (pl-k "site") (+ (deref pl-rows-n) 1) (pl-k "refused") (pl-k (pl-off-reason o)))
                 (pl-k "form")) f)
-            st (form-nth o 1)]
+            st (pl-off-stage o)
+            rw (pl-off-row o)]
         (reset! pl-off nil)
         (reset! pl-thread false)
         (reset! pl-chunk false)
         (pl-row-push! (reader-map (let [b (if (nil? st) a (reader-accum-push (reader-accum-push a (pl-k "stage")) st))]
-                                    (if (> (form-count o) 2) (reader-accum-push (reader-accum-push b (pl-k "row")) (pl-row-form (form-nth o 2))) b))))
+                                    (if (nil? rw) b (reader-accum-push (reader-accum-push b (pl-k "row")) (pl-row-form rw))))))
         nil))))
 (defn pl-note-off! [f]
   (if (if (deref pl-explaining) false (not (nil? (deref pl-rows))))
@@ -17586,12 +17597,27 @@
 ;; M an impure program fn 3,039 / 2,851 → 365 / 364; (reduce conj [] (map m v)) 8,770 / 9,392 → 5,865 / 5,897; F a fn
 ;; literal over an impure M 2,797 → 326; F a program fn over a local M 3,079 → 336. A pure M, left to the folds: F core's
 ;; `-` 627 / 596 folded against 931 / 985 walked; F an impure fn literal 291 folded against 356 walked.
+;; THE §2.5 GATE (type-system unit 5, 2026-12-14; docs/type-system/U5-fused-pipelines.md §2.5, §8): (reduce F I (map M
+;; V)) is a chunked context — map over a vector runs M on a chunk of 32 items before F sees the first, and Clojure on the
+;; JVM, the reference, answers so (MEASURED, Clojure 1.12.0: M logging, F logging, (vec (range 40)) → [[:m 32] [:f 32]
+;; [:m 8] [:f 8]], sum 780; a Reduced at the 3rd element after 32 M calls). The walk above calls M as F reaches each
+;; element, so it takes only an M the planner's rule lets fuse — pl-legal's rule 2 (every stage silent) or rule 3
+;; (stages within #{:alloc :throw}, F within #{:alloc :read-cell}) — and an M outside both runs as written, in the chunk
+;; order (§2.5 rule 4: an impure stage keeps the chunked order). Under VS_PIPE=0 the walk takes every M that is not a
+;; pure step, as before. MEASURED before (pair 5a89a0fd, legality an-impure-stage-keeps-the-chunked-order): the walk
+;; answered ([:m 0] [:f 0] [:m 1] [:f 1]) where Clojure and the no-fuse twin answer the chunk order.
+(defn rm-legal? [F m locals ns]
+  (if (pl-on?)
+    (some? (nth (pl-legal (make-vector (accumulator-1 "map")) (make-vector (accumulator-1 m)) F locals ns) 0))
+    true))
 (defn rm-by-var [s] (zh-sp-l2 (zh-sym "deref") (zh-sp-l2 (vs.reader-host/sym "var" nil) s)))   ;; (deref (var s))
 (defn rm-site [f locals ns]
   (if (if (= (form-count f) 4) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
     (let [c (form-nth f 3)]
       (if (if (zh-core? c "map" locals ns)
-            (if (= (form-count c) 3) (not (f1-step-pure? (form-nth c 1) locals ns)) false)
+            (if (= (form-count c) 3)
+              (if (f1-step-pure? (form-nth c 1) locals ns) false (rm-legal? (form-nth f 1) (form-nth c 1) locals ns))
+              false)
             false)
         (let [rf (zh-sp-u "rf__rm") ri (zh-sp-u "ri__rm") rm (zh-sp-u "rm__rm") rv (zh-sp-u "rv__rm")
               ;; the walk is core's (prog-h-reduce-vmap: a kernel vector by its items, any other v the form as written):

@@ -74,7 +74,10 @@
     (is (= :first (:ctx s)))
     (is (= :range (get-in s [:source :cursor])))
     (is (= [:map :filter] (kinds s)))
-    (is (= :frame (:exit s)))
+    ;; first's loop exits with the value (§2.7: take-while, first, some, every?), so no RDCD frame is built: :tag. This
+    ;; row said :frame when it was written at step 3, before step 6 made the first sink's exit the loop's own (MEASURED
+    ;; s5 on pair 82ff6974: :exit :tag with :law/reduced-tag, 4 = 4 blocks; the same on 5a89a0fd 2026-12-14)
+    (is (= :tag (:exit s)))
     (is (nil? (:par s)))
     (is (contains? (laws s) :law/sink-first))))
 

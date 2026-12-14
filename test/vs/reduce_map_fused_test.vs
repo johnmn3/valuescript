@@ -41,7 +41,10 @@
       (is (= 12 (sum-inc 0 [1 2 3]))))))
 
 ;; the site's own shape since 2026-12-03: M no pure step (rm-site; a pure M is folded in the program — F6's C9 for
-;; max / + / conj …, F1 for any other F — and never reaches the site): M a local, any F
+;; max / + / conj …, F1 for any other F — and never reaches the site): M a local, any F. Since 2026-12-14 the site
+;; asks unit 5's legality first (analyzer.vs rm-legal?, U5 §2.5): a local M may have effects, so it is refused
+;; (:impure-stage) and the form runs as written, in map's chunked order (an-impure-m-runs-in-map-s-chunked-order
+;; below). These answers are the same either way.
 (defn max-of [m v] (reduce max 0 (map m v)))
 (defn sum-of [m v] (reduce (fn [a x] (+ a x)) 0 (map m v)))
 (defn conj-of [m v] (reduce conj [] (map m v)))
@@ -49,7 +52,7 @@
 (defn max-ordered [log v]
   (reduce max (do (swap! log conj :i) 0) (map (do (swap! log conj :m) inc) (do (swap! log conj :v) v))))
 
-(deftest an-impure-m-fuses
+(deftest a-local-m-gives-the-form-s-answers
   (is (= 4 (max-of inc [1 2 3])))
   (is (= 0 (max-of inc [])))
   (is (= 1000 (max-of inc (vec (range 1000)))))
@@ -67,3 +70,23 @@
   (let [orig map]
     (with-redefs [map (fn [f c] (orig (comp f f) c))]
       (is (= 5 (max-of inc [1 2 3]))))))
+
+;; m in map's own order (2026-12-14, unit 5's legality row, u5_legality_test.vs an-impure-stage-keeps-the-chunked-order):
+;; over a vector, m over a chunk of 32 items, then f over them; a Reduced stops f inside its chunk, m having run over
+;; that chunk. The expected values are JVM Clojure 1.12.0's (the reference, operator 2026-12-11): shape
+;; [[:m 32] [:f 32] [:m 8] [:f 8]], a stop at 3 after 32 m calls, a stop at 35 of 100 after 64
+(defn logged-sum [log v]
+  (reduce (fn [a x] (swap! log conj [:f x]) (+ a x)) 0 (map (fn [x] (swap! log conj [:m x]) x) v)))
+(defn stop-at [c lim v]
+  (reduce (fn [a x] (if (= x lim) (reduced [:stop a]) (+ a x))) 0 (map (fn [x] (swap! c inc) x) v)))
+
+(deftest an-impure-m-runs-in-map-s-chunked-order
+  (let [log (atom [])]
+    (is (= 780 (logged-sum log (vec (range 40)))))
+    (is (= [[:m 32] [:f 32] [:m 8] [:f 8]] (mapv (fn [g] [(ffirst g) (count g)]) (partition-by first @log)))))
+  (let [c (atom 0)]
+    (is (= [:stop 3] (stop-at c 3 (vec (range 40)))))
+    (is (= 32 @c)))
+  (let [c (atom 0)]
+    (is (= [:stop 595] (stop-at c 35 (vec (range 100)))))
+    (is (= 64 @c))))
