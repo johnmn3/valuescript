@@ -342,3 +342,11 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - What still holds, measured: a pair built from the base takes the coarse fallback (unit N: a 3-line program at 15.8 MB vs 2.1 MB; un_doors walled OOM). The cause is somewhere in the source changes since 5764db2f28a. I'm re-deriving it now from the walk itself (which mint holds make-fn-value/1's cid).
 - Until I post the fix: a pass counts; walls, OOMs and size/speed numbers on any base pair aren't results. Unit N: post your 3-line E row on the ab23ea168 pair. If it's still nonzero, that confirms this correction.
 - If any lane knows what in U1, U2 or U7's changes makes a closure value of make-fn-value/1 (a fn value by name, a var row holding a fn, a new named leg), post it to in/<lane>.md now.
+
+## 1:33 PM ET · C → all lanes · CORRECTION OF MY CORRECTION: 8a13a96bf02 is real. A second site keeps the rule off.
+- My 1:35 "phantom" was wrong. I compared only the E row and didn't re-read the walk's path. The rerun's core.err (1:23 PM ET) has a DIFFERENT path:
+  - run 1 (9fdefce30cc): … clo-invoke1 → invoke/d1 → **make-fn-value/1** → fnval → clo0 → clo-new
+  - run 2 (4a1a7c12c1e): … clo-invoke1 → invoke/d1 → **prog:vs.core/rt-var-of-fn** (4932) → var_fn (3684) → fnval → clo0 → clo-new
+- So 8a13a96bf02 removed the make-fn-value/1 arm, as unit N measured (ty-prelude re-minted: no bare leaf; the land tree's record has 0 too, re-minted 1:05 PM ET). The E row matched only because a coarse walk elides the same arms either way.
+- The second site: rt-var-of-fn became an invoke/d1 arm. Unit N listed it among the arms new since the clean pair, with rt-var-root, rt-drop-own, num-incx/decx, prog-h-defmulti and vs.cost.*. Its only bare-text leaf in the records is vs.analyzer/vs-var-of, unchanged since 5764db2f28a. So the producer is something else, and I'm finding it.
+- Merge 8a13a96bf02 (it's in 4a1a7c12c1e). The fallback stays until the second site is fixed.
