@@ -11,10 +11,10 @@
 
    (2) VALUES (Clojure's tower, which the rung must keep and which the committed builder already answers: these rows are green on both
    legs and are the guard the rung is held to): `+ - *` `inc` `dec` over longs are exact and a result that leaves the 64-bit range
-   throws ArithmeticException \"integer overflow\" (the checked row the rung's slow path calls by name); the unchecked-* rows wrap;
+   wraps, the wasm instruction's answer, or under --long-overflow throw throws ArithmeticException \"long overflow\" (type-system
+   unit N, 2026-12-11; before it: \"integer overflow\" in every program); the unchecked-* rows wrap;
    2^53 + 1 is exact; a long meeting a Double answers a Double; a long compared with a Double compares as the tower's category rule
-   (both as doubles); long `=` is exact. Expected values: JVM Clojure 1.12.0 semantics (the overflow MESSAGE differs from the JVM's
-   \"long overflow\", the class matches: work doc section 6, C4).
+   (both as doubles); long `=` is exact. Expected values: JVM Clojure 1.12.0 semantics, but for the wrap (UN §2.1 D1).
 
    Each shape is a zero-argument private defn so it is its own frame (a rung frame is a frame with a vs.core/num-* call and no
    language-intrinsic arithmetic call)."
@@ -69,7 +69,7 @@
     (is (= java.lang.Double (class r)) "P6 is a Double")
     (is (< n alloc-bound) (str "P6 allocated " n " blocks over 200,000 iterations"))))
 
-;; ── overflow: the checked row throws, the edge value does not ───────────────────────────────────────────────────────────────
+;; ── overflow: by the mode (the wrapped long, or the throw); the edge value is exact ───────────────────────────────────────────────────────────────
 (defn- mul-2-62 [] (loop [i 0 acc 1] (if (< i 62) (recur (inc i) (* acc 2)) acc)))
 (defn- ov-mul [] (loop [i 0 acc 1] (if (< i 64) (recur (inc i) (* acc 2)) acc)))
 (defn- add-min [] (loop [i 0 a -1] (if (< i 63) (recur (inc i) (+ a a)) a)))
@@ -89,11 +89,18 @@
   (is (= -9223372036854775808 (sub-min)))
   (is (= 9223372036854775807 (max-long))))
 
-(deftest checked-long-overflow-throws-the-towers-error
-  (doseq [[nm f] [["* acc 2" ov-mul] ["+ a a" ov-add] ["+ a a (negative)" ov-add-neg] ["- a b b" ov-sub]
-                  ["* MIN -1" ov-mul-min-neg1] ["* -1 MIN" ov-mul-neg1-min] ["inc MAX" ov-inc] ["dec MIN" ov-dec]]]
-    (is (thrown? ArithmeticException (f)) nm)
-    (is (= "integer overflow" (try (f) (catch ArithmeticException e (ex-message e)))) nm)))
+;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): `+ - * inc
+;; dec` and unary minus on longs WRAP by default, the wasm instruction's answer, and throw ArithmeticException "long
+;; overflow" (the JVM's message) only in a program compiled with --long-overflow throw. Each row below pins both: d1 is
+;; the wrapped long under :wrap and the message under :throw. Before unit N every such row threw "integer overflow"
+(defn- d1 [wrapped] (if (= :throw (vs.core/long-overflow-mode)) "long overflow" wrapped))
+(defn- omsg [f] (try (f) (catch ArithmeticException e (ex-message e))))
+(deftest long-overflow-answers-by-mode
+  (doseq [[nm f wrapped] [["* acc 2" ov-mul 0] ["+ a a" ov-add -9223372036854775808] ["+ a a (negative)" ov-add-neg 0]
+                          ["- a b b" ov-sub 4611686018427387904] ["* MIN -1" ov-mul-min-neg1 -9223372036854775808]
+                          ["* -1 MIN" ov-mul-neg1-min -9223372036854775808] ["inc MAX" ov-inc -9223372036854775808]
+                          ["dec MIN" ov-dec 9223372036854775807]]]
+    (is (= (d1 wrapped) (omsg f)) nm)))
 
 ;; ── the unchecked-* rows wrap ──────────────────────────────────────────────────────────────────────────────────────────────
 (defn- u-add [] (loop [i 0 a 1] (if (< i 62) (recur (inc i) (+ a a)) (unchecked-add (+ a (dec a)) 1))))
@@ -129,7 +136,7 @@
   (is (= [:lt :eq] (big-lit-cmp)))
   (is (= 9223372036854775807 (big-lit-edge)))
   (is (= -9223372036854775808 (big-lit-min)))
-  (is (thrown? ArithmeticException (ov-big-lit))))
+  (is (= (d1 -9223372036854775808) (omsg ov-big-lit))))
 
 (deftest long-values-are-exact
   (is (= 9007199254740993 (exact-2-53)))

@@ -508,6 +508,25 @@
                       (boolean (and t (some (fn [l] (re-find re l)) (lines-of t)) (macro-live? t (c/read-dialect ctx f))))))]
     (boolean (or (has file) (some has (c/lib-chain ctx file))))))
 
+;; THE OVERFLOW MODE IS A WORD OF THE COMPILE'S COMMAND LINE (type-system unit N; docs/type-system/UN-one-number-system.md
+;; §2.4a; PLAN §3a, John 2026-12-11: a compile-time flag). `--long-overflow throw` reaches the compile as the context's
+;; :long-overflow "throw" (vs.main.run sets it from the parsed verb; absent for the default), and reaches the compiler
+;; as the launch word `ovfthrow` of the builder's `compile` and `session` command lines (ovf-words, below: every launch
+;; that compiles a program takes it), which boot.vs marks once for the process and the analyzer asks for (ovf-throw?).
+;; Not an environment variable (guest-env-args and guest-switches carry no mode) and NEVER the program's text: as first
+;; built (N.2 pair 1) the front wrote a form, (--vs-long-overflow "throw"), in front of the composed text and the
+;; analyzer obeyed that form wherever it stood, so any source file could compile itself in throw mode — a per-file
+;; semantics marker, ruled never to exist. The analyzer now refuses the form, and the front writes none.
+;; A default compile's command line, composed text and prelude are byte for byte what they were, and none of its keys
+;; gains a mode term. What is keyed by the mode: the compile's flags (compile-file*: compile-cache-key hashes them),
+;; THE LIBRARY STREAM (lib-stream-dir) and THE INCREMENTAL RUN's records tree and records (run.vs). The toolchain's own
+;; programs are compiled in the default mode whatever the run's (vs-tool-src).
+(defn ovf-words
+  "THE OVERFLOW MODE's launch words for a builder command line that compiles in the context's mode: [\"ovfthrow\"]
+   for throw, [] for the default"
+  [ctx]
+  (if (= "throw" (:long-overflow ctx)) ["ovfthrow"] []))
+
 (defn compose
   "compose_argv for `compile` over the file (absolute): the libraries compiled in front of it, in order, and the
    prelude written to TMPDIR — {:libs [path…] :pre <pre.vs path or nil> :sources [path…] :dirs [[host guest]…]
@@ -585,11 +604,11 @@
          base (tr "sources" {:libs libs :sources sources})]
      (cond
        (or (seq libs) (not= data "") shp)
-       (let [lpieces (concat (when shp [(or (fs/read-text shp) "")])
-                             (when names-test [(or (c/read-source ctx ctest) "")])
-                             (mapcat (fn [l] [(if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
-                                              (or (c/read-source ctx l) "") "\n"])
-                                     libs))
+       (let [lib0 (concat (when names-test [(or (c/read-source ctx ctest) "")])
+                          (mapcat (fn [l] [(if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
+                                           (or (c/read-source ctx l) "") "\n"])
+                                  libs))
+             lpieces (concat (when shp [(or (fs/read-text shp) "")]) lib0)
              pieces (concat lpieces
                             (when (not= data "") [(str data "\n")])
                             (when rstart [(str rstart "\n")])
@@ -960,7 +979,8 @@
         out
         (do (fs/mkdirs cache)
             (let [tmp (str cache "/" name "-" key ".building.wasm")
-                  r (compile-file (assoc-in ctx [:env "VS_SOURCEMAP"] "0") src {:out tmp :quiet true})]
+                  ;; a tool is the toolchain's, compiled in the default overflow mode whatever the run's (ovf-words)
+                  r (compile-file (assoc-in (dissoc ctx :long-overflow) [:env "VS_SOURCEMAP"] "0") src {:out tmp :quiet true})]
               ;; the names move with the module: vs-aot keys a module with <stem>.names beside it on both (its cache law,
               ;; "names:<sha256>"), so the compile's validation built the named key, and a tool left without its names
               ;; was built a second time, whole, unnamed, at its first run. MEASURED (2026-11-24, 12:47 PM–1:05 PM ET, the native
@@ -1125,7 +1145,10 @@
   (str (cache-home ctx) "/vs-hosts/lib-stream/"
        (.slice (sha256-hex (str "lib-v1\n" (sha-line ctx (artifact ctx))
                                 (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) "\n"
-                                (sha256-hex (.slice pre-text 0 b)) "  -\n"))
+                                (sha256-hex (.slice pre-text 0 b)) "  -\n"
+                                ;; THE OVERFLOW MODE (ovf-words): a throw compile's libraries are another stream.
+                                ;; Nothing for the default, so every stream minted before the mode keeps its key
+                                (if (= "throw" (:long-overflow ctx)) "ovf=throw\n" "")))
                0 24)))
 
 (defn- nonempty? [p] (let [s (fs/size p)] (and s (pos? s))))
@@ -1716,7 +1739,7 @@
                     (rq "emit" 2 "") (rq "dump" 3 "") (rq "quit" 4 ""))
         errf (str lk "/err")
         r (session-rows! (vec (concat (embedder-argv ctx) ["--exec-load" "abi" "--dir" (str ses "::/")] (c/foreign-dirs ctx)
-                                      [(path ctx img) "session" "lazy" "macros" (str stem ".vs")]))
+                                      [(path ctx img) "session" "lazy" "macros"] (ovf-words ctx) [(str stem ".vs")]))
                          stream errf)
         rows (lines-of (:rows r))
         erows (lines-of (or (fs/read-text errf) ""))
@@ -1788,7 +1811,7 @@
                   (native-build! ctx (artifact ctx))
                   (h/proc-spawn (vec (concat [(aot ctx)] (builder-argv ctx wd "compile" nil (:dirs comp) base)
                                              [(artifact ctx) "compile" "pair" (str "w" s ":" cnt)]
-                                             (drop 2 (:toks comp)) [base]))
+                                             (ovf-words ctx) (drop 2 (:toks comp)) [base]))
                                 {:out :file :out-file (str wd "/out.txt") :err :file :err-file (str wd "/err.txt") :in :null})))]
     (loop [todo (reverse wins) running {}]
       (cond
@@ -2035,7 +2058,7 @@
               (= "1" (env ctx "VS_LINK_MESH")) (compile-windowed ctx src false)
               :else
               (let [r (run-module ctx (builder-argv ctx (fs/dirname src) "compile" nil (:dirs comp) (fs/basename src))
-                                  (artifact ctx) (concat ["compile"] (:toks comp) [(fs/basename src)])
+                                  (artifact ctx) (concat ["compile"] (ovf-words ctx) (:toks comp) [(fs/basename src)])
                                   {:out (if (:sink-out ctx) :capture :inherit) :err :capture :in :null})
                     _ (when (:sink-out ctx) (out! ctx (:out r)))
                     stem (str (fs/dirname src) "/" (fs/stem (fs/basename src)))]
@@ -2185,11 +2208,18 @@
         stem (fs/stem base)
         dest (if (:out opts) (path ctx (:out opts)) (str dir "/" stem ".wasm"))
         names (str (if (str/ends-with? dest ".wasm") (.slice dest 0 (- (.-length dest) 5)) dest) ".names")
+        ;; THE OVERFLOW MODE (ovf-words): `vs compile --long-overflow throw` (the verb's option) or the run's own
+        ;; (the context's). It is one of the flags the cache key hashes, only when it is throw: a default compile's
+        ;; flags gain nothing (its key moves only with what it always moved with, the front's own sources among them)
+        ovf (when (= "throw" (or (:long-overflow opts) (:long-overflow ctx))) "throw")
         ctx (-> ctx (assoc-in [:env "VS_SOURCE_DIR"] dir)
+                (cond-> ovf (assoc :long-overflow ovf))
+                (cond-> (not ovf) (dissoc :long-overflow))
                 (cond-> (:repl opts) (assoc-in [:env "VS_REPL"] "1"))
                 (cond-> (:no-repl opts) (assoc-in [:env "VS_REPL"] "0")))
         validate (if (:validate opts) true (not= "0" (env ctx "VS_COMPILE_VALIDATE")))
-        flags {:smap (boolean (:sourcemap opts)) :debug (boolean (:debug opts)) :validate validate}
+        flags (cond-> {:smap (boolean (:sourcemap opts)) :debug (boolean (:debug opts)) :validate validate}
+                ovf (assoc :long-overflow ovf))
         _ (check-env* ctx)
         ctx (served-ctx ctx (str dir "/" base))   ; THE SERVED STREAM, before the key: the key's chain and prelude are the served compile's
         ;; the map's source: the file as the output's directory reaches it, unless the caller names it

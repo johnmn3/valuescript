@@ -78,7 +78,9 @@
 
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> true; false when the
-   harvest session refused a form (the run session then compiles the file whole and reports it)"
+   harvest session refused a form (the run session then compiles the file whole and reports it). Under
+   `--long-overflow throw` (the context's :long-overflow) the harvest session is launched in the mode — the word
+   `ovfthrow` among its launch words (build.vs ovf-words) — and each record written says so (`overflow throw`)"
   [ctx img key lay rec logical nsf p]
   (let [w (str (fs/dirname rec) "/work")]
     (fs/rm-rf w)
@@ -86,13 +88,16 @@
     (try
       (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img) :types (ses/builder-types? img)}))
       (fs/copy-file (str lay "/" logical) (str w "/" logical))
-      (let [[stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
-            r (inc-session! ctx img w ["macros" "library"] stream)
+      (let [ovf (b/ovf-words ctx)
+            [stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
+            r (inc-session! ctx img w (into ["macros" "library"] ovf) stream)
             {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)]
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
           false
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
-              (with-out-str (records/write lay w (str w "/harvest.rows") rec (conj mapping (str "--minter=" key)) nil))
+              (with-out-str (records/write lay w (str w "/harvest.rows") rec
+                                           (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
+                                           nil))
               (with-out-str (records/stamps lay rec))
               true)))
       (catch :default _ false)
@@ -120,7 +125,12 @@
             nsf0 (ses/ns-form forms)
             nsn (or (inc-ns-name nsf0) "user")
             nsf (or nsf0 "(ns user)")
-            key (.slice (ses/sha (str img "\n" (fs/stat-sig img))) 0 16)
+            ;; THE OVERFLOW MODE (build.vs ovf-words): a `--long-overflow throw` program's records live in a tree
+            ;; of their own (the mode joins the key's hashed text; nothing for the default, so its key is what it
+            ;; was). A session serves an installed record by its form's span, whatever mode compiled it, so the two
+            ;; modes' records must never share a tree; partition-set also reads each record's own `overflow` line
+            long-overflow (when (= "throw" (:long-overflow ctx)) "throw")
+            key (.slice (ses/sha (str img "\n" (fs/stat-sig img) (if long-overflow "\nlong-overflow throw" ""))) 0 16)
             rd (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))
             lay (str rd "/src")
             rec (str rd "/records")
@@ -128,7 +138,7 @@
             _ (fs/mkdirs lay)
             _ (fs/mkdirs rec)
             _ (when-not (= raw (fs/read-text (str lay "/" logical))) (fs/write-file (str lay "/" logical) raw))
-            part (fn [] (ses/partition-set rec lay [nsn] rd true))
+            part (fn [] (ses/partition-set rec lay [nsn] rd true (or long-overflow "wrap")))
             p0 (part)
             spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
                              (:fresh p0)))
@@ -961,6 +971,12 @@
   [ctx m]
   (if m (assoc-in ctx [:env "VS_MAX_THREADS"] m) ctx))
 
+(defn- with-overflow
+  "ctx with THE OVERFLOW MODE of the parsed `--long-overflow MODE` (vs.main overflow-spec): :long-overflow \"throw\" for
+   throw, absent for wrap and for no option — what build.vs's launches, keys and compile read (ovf-words)"
+  [ctx m]
+  (if (= m "throw") (assoc ctx :long-overflow "throw") (dissoc ctx :long-overflow)))
+
 (defn- eval-form-run
   "cli_eval_form's run: `vs -e '<form>'` — the form written to a scratch e.vs and run as run_eval_file_bb runs it
    (mesh-run; no entry kept by the form's text: caching by an exact expression is ruled illegal). The run's exit code."
@@ -1231,8 +1247,8 @@
   (try
     (case (:do p)
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
-      :compile (:exit (b/compile-file ctx (:file p) (assoc (:options p) :out (:out (:options p)))))
-      :run (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :run (:args p) false))
+      :compile (:exit (b/compile-file (with-overflow ctx (:long-overflow (:options p))) (:file p) (assoc (:options p) :out (:out (:options p)))))
+      :run (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :run (:args p) false))
       :repl (repl-run ctx)
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
@@ -1243,17 +1259,18 @@
       :recheck (recheck-run ctx (:args p))
       :release (release-run ctx (:args p))
       :hydrate (hydrate-run ctx)
-      :eval (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :eval (:args p) false))
-      :eval-form (eval-form-run ctx p)
+      :eval (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :eval (:args p) false))
+      :eval-form (eval-form-run (with-overflow ctx (:long-overflow p)) p)
       :count (count-forms ctx (:file p))
       :clj (clj-run ctx p)
       :detranspile (detranspile ctx p)
       :dwarf (dwarf ctx p)
       :src (src ctx p)
-      :test (t/test-mode ctx p)
-      :test-one (let [[f res dir tmo core] (:args p)]
-                  (t/test-one-to (b/table-ctx ctx) f res dir (parse-long tmo) (= core "1")))
-      :compile-windowed (let [ctx (b/table-ctx ctx)]
+      :test (t/test-mode (with-overflow ctx (:long-overflow (:options p))) p)
+      ;; a sixth word, `throw`, is the parent run's overflow mode (vs.main: the mode is a word of the command line)
+      :test-one (let [[f res dir tmo core ovf] (:args p)]
+                  (t/test-one-to (with-overflow (b/table-ctx ctx) ovf) f res dir (parse-long tmo) (= core "1")))
+      :compile-windowed (let [ctx (with-overflow (b/table-ctx ctx) (:long-overflow p))]
                           (when (and (:single p) (not (b/core-usable? ctx)))
                             (die (str "compile: no core to link over — " (b/core ctx) " with a manifest naming " (b/artifact ctx)
                                       " (VS_LINK_CORE=0 turns it off)") 3))

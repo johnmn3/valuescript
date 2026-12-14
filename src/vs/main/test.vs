@@ -254,13 +254,16 @@
                   ;; box's /tmp, 2026-12-09 9:15 AM ET): 22 vs-session-compile.* directories, 1.0 GB, each a compile cut off
                   ;; (one with its rows and link written and no `done`, one in its session run with no rows), and a landing
                   ;; stopped at its disk line before its link
-                  (let [r (bounded ctx ctmo (front-argv ctx [(if (or served (> bytes wb)) "--compile-windowed" "--compile-core") src])
+                  ;; THE OVERFLOW MODE (`vs test --long-overflow throw`: the context's :long-overflow, build.vs
+                  ;; ovf-words) goes to the child as a word after the file — the command line, never the environment
+                  (let [r (bounded ctx ctmo (front-argv ctx (into [(if (or served (> bytes wb)) "--compile-windowed" "--compile-core") src]
+                                                                (when (= "throw" (:long-overflow ctx)) ["throw"])))
                                    {:env (assoc (child-env ctx) "TMPDIR" t)})]
                     [(:exit r) (strip-nl (str (:out r) (:err r)))])
                   :else
                   (let [_ (b/native-build! ctx (b/artifact ctx))
                         r (bounded ctx ctmo (concat [(b/aot ctx)] (b/builder-argv ctx t "compile" nil (:dirs comp) base)
-                                                    [(b/artifact ctx) "compile"] (:toks comp) [base])
+                                                    [(b/artifact ctx) "compile"] (b/ovf-words ctx) (:toks comp) [base])
                                    {})
                         pol (atom "")
                         rc (b/unres-policy (assoc ctx :sink-out pol :sink-err pol) (or (:err r) "") (:exit r)
@@ -484,7 +487,9 @@
         verbose (:verbose options)
         rebank (:rebank options)
         receipt (or (env ctx "VS_TEST_RECEIPT") (str (:vsroot ctx) "/.vs-test-receipt.json"))
-        legs (not (or (seq patterns) (= "0" (get (:env ctx) "VS_TEST_LEGS"))
+        ;; the two legs run their own commands in the default mode: a `--long-overflow throw` run of the suite is the
+        ;; files alone (the legs are the default run's)
+        legs (not (or (seq patterns) (= "0" (get (:env ctx) "VS_TEST_LEGS")) (= "throw" (:long-overflow ctx))
                       (and (env ctx "VS_TEST_DIR") (not= "1" (get (:env ctx) "VS_TEST_LEGS")))))
         pairs (suite-files shown dir patterns)
         files (mapv second pairs)]
@@ -521,7 +526,9 @@
                 (and (< i n) (< (count running) jobs))
                 (let [cenv (or cenv (assoc (child-env ctx) "VS_COMPILE_JOBS" (compile-jobs-share ctx jobs)))
                       res (str rd "/" i ".res")
-                      id (h/proc-spawn (front-argv ctx ["--test-one" (nth files i) res dir (str tmo) (if core "1" "0")])
+                      ;; a sixth word, `throw`, hands the child this run's overflow mode (absent for the default)
+                      id (h/proc-spawn (front-argv ctx (into ["--test-one" (nth files i) res dir (str tmo) (if core "1" "0")]
+                                                             (when (= "throw" (:long-overflow ctx)) ["throw"])))
                                        {:env cenv :in :null :out :null :err :null})]
                   (recur (inc i) (assoc running id [i res]) cenv))
                 (seq running)
@@ -549,8 +556,11 @@
                                                 ["env" (str "VS_EVAL_PARITY_VS=" (fs/dirname (b/aot ctx)) "/vs")
                                                  "bash" (str (:vsroot ctx) "/test/eval-parity/run")]))]
                              [nil nil])]
+              ;; a throw run's summary names its mode, so the two runs of the suite are told apart in one log; the
+              ;; default's line is what it was (scripts/tier3 and the receipt read it)
               (b/out! ctx (str "VS-TEST: files=" n " pass=" pass " fail=" fail " walled=" walled
-                               (if legs (str " up1-smoke=" up1 " eval-parity=" ep) "") "\n"))
+                               (if legs (str " up1-smoke=" up1 " eval-parity=" ep) "")
+                               (if (= "throw" (:long-overflow ctx)) " long-overflow=throw" "") "\n"))
               (if (and (= 0 fail) (= 0 walled) (not= "FAIL" up1) (not= "FAIL" ep))
                 (if (and rebank (not (test-rebank ctx receipt n pass fail walled jobs-word tmo up1 ep rows))) 1 0)
                 (do (when rebank

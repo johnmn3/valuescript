@@ -12,7 +12,9 @@
    Red today, read from source (NOT VERIFIED by running): the + - * inc dec rows (the compiler emits the checked
    sequence and throws, jit_wasm.vs w5-emit-long-checked; the kernel's rows raise \"integer overflow\", program_runtime.vs
    l_addsub mode 0); the casts of D3-D5 (they throw today, as the JVM does); the checked functions' message on the kernel
-   path; long-overflow-mode (it does not exist: the try answers :wrap); and the byte functions (TS-UN.6). The
+   path; long-overflow-mode (it does not exist, and the try does not save the file: MEASURED 2026-12-11 on pair
+   53e611a8919c290b, the same `mode` form in un_doors_test.vs answers WALLED(run: … vs.core/long-overflow-mode), an
+   unresolved callee the run refuses before any row); and the byte functions (TS-UN.6). The
    Clojure-layer rows are pins: a user namespace answers them today."
   (:require [clojure.test :refer [deftest is testing]]))
 

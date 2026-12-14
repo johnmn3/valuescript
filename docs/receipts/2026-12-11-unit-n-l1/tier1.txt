@@ -1,0 +1,23 @@
+PASS  check-refs
+PASS  check-tree-hygiene
+PASS  check-pins
+PASS  check-prices
+PASS  check-imports
+PASS  check-intern-table
+PASS  check-core-roster
+PASS  check-member-arity
+PASS  check-compiler-lints
+PASS  check-extcid-consts
+PASS  check-keep-list
+PASS  check-dsl-one-definition
+PASS  check-symbol-fence
+PASS  check-js-roster
+PASS  check-header-map
+PASS  check-lowering-surface
+PASS  check-mesh-hooks
+PASS  check-packed-literals
+PASS  check-dsl-backend-reuse
+PASS  check-host-unserved
+PASS  check-block-reads
+TIER1: GREEN
+rc=0

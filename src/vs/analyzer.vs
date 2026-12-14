@@ -61,6 +61,11 @@
 ;;     (TRIP!vs.analyzer/* in its names file) — dead port-era helpers whose arms never
 ;;     run. Declaring them keeps exactly that behavior under the at-form rule.
 (declare ns-libs-form ns-form-lib-names ns-form-use-ops)
+;; THE OVERFLOW MODE (end of file): the directive's refusal, and program-runtime's row `prog:__vs-long-overflow-throw?`
+;; (boot.vs's launch word `ovfthrow`) — declared so the form compiles; THE LINK binds the call by its `__vs` tail, as
+;; vs.wasm.backend's `__vs-session-exec?`
+(declare ovf-directive? ovf-refuse!)
+(declare __vs-long-overflow-throw?)
 (declare reader-accum-new reader-accum-push rt-loc-link rt-loc-macro rt-loc-unplace rt-macro-edge rt-slurp reader-symbol-meta-form reader-form-meta-form host-map-has map-set obj-keys make-list reader-symbol core-var? make-vector set-property make-form-vector loop-budget reader-symbol-meta host-throw-error js-number? host-js-obj)
 ;; INTEROP-2's foreign-module and WIT helpers, merged onto main after the Branch A migration's census-zero: used before
 ;; their defns by vs-foreign-* / vs-wit-* (census4 over HEAD 281b20e73: 8 names, 12 sites, every other corpus file
@@ -6973,6 +6978,7 @@
           iife (do (pass-fire! "iife") (vs-analyze iife scope ns opts))
           sr (do (pass-fire! "sbv") (vs-analyze sr scope ns opts))
           (dialect-directive? head) (dialect-directive! form)  ;; (--vs-dialect "cljs"): CLJS INTEROP's dialect (end of file)
+          (ovf-directive? head) (ovf-refuse!)  ;; (--vs-long-overflow …): refused — the mode is the command line's (ovf-throw?)
           (sq-nested? form) (vs-syntax-quote form scope ns opts)  ;; `x — the reader's (clojure.core/syntax-quote x) (UP1 D3)
           cw (vs-analyze cw scope ns opts)  ;; (new js/X …), (exists? js/x), (defmacro …), (satisfies? IMeta x)
           (and (cljs-lowering? ns) (cljs-core-head? head ns))
@@ -20504,10 +20510,43 @@
     (= nm "nat-int?") "vs.core/num-nat-int?"
     :else nil))
 (defn num-ns? [ns] (and (text-chars-ns? ns) (not (cljs-lowering? ns))))
+;; THE OVERFLOW MODE (type-system unit N; docs/type-system/UN-one-number-system.md §2.4a; PLAN §3a, John 2026-12-11):
+;; `+ - * inc dec` and unary minus on longs WRAP by default — vs.core/num-add num-sub num-mul num-inc num-dec, the
+;; kernel's rows and the rung's bare i64 instruction. A program compiled with `--long-overflow throw` has them throw
+;; ArithmeticException "long overflow", as JVM Clojure 1.12 does: the five names route to their checked twins —
+;; vs.core/num-addx num-subx num-mulx (the kernel's "long overflow" rows, core.vs's other arities over them) and
+;; num-incx num-decx — in call position and as values alike, since a name is routed where it is resolved. Nothing else
+;; reads the mode: every other number name answers the same in both. Never in the language's own `vs.` namespaces
+;; (ovf-throw?, as the dialect's cljs-lowering?): the corpus and the vs. libraries are compiled once, in the default
+;; mode (§2.4a "Its reach").
+;; THE FLAG DECIDES THE MODE, NEVER PROGRAM TEXT (the coordinator's correction, 2026-12-11, on John's ruling of a
+;; compile-time flag). The front hands `throw` to the compile as the launch word `ovfthrow` of the builder's `compile`
+;; and `session` verbs (src/vs/main/build.vs ovf-words); boot.vs marks it once, before the first form is read
+;; (ovf_mark, the Var 01 "ovf"), and the analyzer asks program-runtime's row `__vs-long-overflow-throw?` for it. One
+;; process compiles under one mode: there is no atom here to outlive a request, and no form or request that moves the
+;; answer. As first built (N.2 pair 1) the mode was set from a form, (--vs-long-overflow "throw"), wherever vs-analyze
+;; met it, so any source file could compile itself in throw mode — a per-file semantics marker of the shape of
+;; {:vs/lang true}, which is ruled never to exist. That form is now a compile error naming the flag, wherever it
+;; stands (ovf-refuse!): first in a file, nested, in a library, in a request.
+(defn ovf-throw? [ns]
+  (and (not (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.")) (true? (__vs-long-overflow-throw?))))
+(defn ovf-directive? [head]
+  (and (reader-symbol? head) (nil? (reader-symbol-ns head)) (= (reader-symbol-name head) "--vs-long-overflow")))
+(defn ovf-refuse! []
+  (vs-compile-error! "--vs-long-overflow is not a form of the language: the overflow mode is the command line's option --long-overflow wrap|throw (of vs run, eval, -e, compile, test and bench), never a program's text"))
+(defn num-ovf-name [ns t]
+  (if (if t (ovf-throw? ns) false)
+    (cond (= t "vs.core/num-add") "vs.core/num-addx"
+          (= t "vs.core/num-sub") "vs.core/num-subx"
+          (= t "vs.core/num-mul") "vs.core/num-mulx"
+          (= t "vs.core/num-inc") "vs.core/num-incx"
+          (= t "vs.core/num-dec") "vs.core/num-decx"
+          :else t)
+    t))
 (defn num-core-name [ns nm]
   (if (not (vs.analyzer-scope/nsc-defs-has? ns nm))
     (let [p (num-predicate-name nm)]
-      (if p p (if (num-ns? ns) (num-name nm) nil)))
+      (if p p (if (num-ns? ns) (num-ovf-name ns (num-name nm)) nil)))
     nil))
 ;; clojure.core/<name> is the routed name; vs.core/<name>, for a name A2 routes, is the language's own fn (UP1 A2
 ;; slice 6): a user namespace's `byte` is Clojure's checked cast, and `vs.core/byte` the one-byte string vs/docs/abi.md
@@ -20516,11 +20555,15 @@
   (if (num-ns? ns)
     (cond
       (string-starts-with? full "clojure.core/")
-      (let [t (num-name (substring-from full 13))]
+      (let [t (num-ovf-name ns (num-name (substring-from full 13)))]
         (if t t full))
       (string-starts-with? full "vs.core/")
       (let [b (substring-from full 8)]
-        (if (num-name b) b full))
+        (if (num-name b)
+          b
+          ;; (vs.core/long-overflow-mode): the compile's mode, asked by a program — :wrap, and under the throw mode
+          ;; the twin that answers :throw (core.vs)
+          (if (if (= b "long-overflow-mode") (ovf-throw? ns) false) "vs.core/long-overflow-mode--throw" full)))
       :else full)
     (if (string-starts-with? full "clojure.core/")
       (let [p (num-predicate-name (substring-from full 13))]

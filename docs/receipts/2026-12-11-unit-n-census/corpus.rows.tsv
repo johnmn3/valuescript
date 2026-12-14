@@ -1,0 +1,2039 @@
+src/vs/analyzer.vs	44	declare	declare	note-unresolved
+src/vs/analyzer.vs	61	declare	declare	reader-accum-new
+src/vs/analyzer.vs	61	declare	declare	reader-accum-push
+src/vs/analyzer.vs	61	declare	declare	rt-loc-link
+src/vs/analyzer.vs	61	declare	declare	rt-loc-macro
+src/vs/analyzer.vs	61	declare	declare	rt-loc-unplace
+src/vs/analyzer.vs	61	declare	declare	rt-macro-edge
+src/vs/analyzer.vs	61	declare	declare	rt-slurp
+src/vs/analyzer.vs	61	declare	declare	reader-symbol-meta-form
+src/vs/analyzer.vs	61	declare	declare	reader-form-meta-form
+src/vs/analyzer.vs	61	declare	declare	host-map-has
+src/vs/analyzer.vs	61	declare	declare	map-set
+src/vs/analyzer.vs	61	declare	declare	obj-keys
+src/vs/analyzer.vs	61	declare	declare	make-list
+src/vs/analyzer.vs	61	declare	declare	reader-symbol
+src/vs/analyzer.vs	61	declare	declare	core-var?
+src/vs/analyzer.vs	61	declare	declare	make-vector
+src/vs/analyzer.vs	61	declare	declare	set-property
+src/vs/analyzer.vs	61	declare	declare	make-form-vector
+src/vs/analyzer.vs	61	declare	declare	loop-budget
+src/vs/analyzer.vs	61	declare	declare	reader-symbol-meta
+src/vs/analyzer.vs	61	declare	declare	host-throw-error
+src/vs/analyzer.vs	61	declare	declare	js-number?
+src/vs/analyzer.vs	61	declare	declare	host-js-obj
+src/vs/analyzer.vs	173	text	nth	(nth segs 0)
+src/vs/analyzer.vs	174	text	count	(count segs)
+src/vs/analyzer.vs	175	text	nth	(nth segs i)
+src/vs/analyzer.vs	430	text	subs	(subs s a b)
+src/vs/analyzer.vs	431	toint32	bit-or	(bit-or (/ (+ n (- c 1)) c) 0)
+src/vs/analyzer.vs	431	div	/	(/ (+ n (- c 1)) c)
+src/vs/analyzer.vs	432	toint32	bit-or	(bit-or (/ (+ pieces 1) 2) 0)
+src/vs/analyzer.vs	432	div	/	(/ (+ pieces 1) 2)
+src/vs/analyzer.vs	438	text	count	(count form)
+src/vs/analyzer.vs	1045	bits	bit-and	(bit-and (- i from) (- step 1))
+src/vs/analyzer.vs	1074	bits	bit-and	(bit-and (- n 2) 1)
+src/vs/analyzer.vs	1075	bits	bit-and	(bit-and (- n 2) 1)
+src/vs/analyzer.vs	1196	bits	bit-and	(bit-and (- i from) (- step 1))
+src/vs/analyzer.vs	1204	bits	bit-and	(bit-and n 1)
+src/vs/analyzer.vs	1227	bits	bit-and	(bit-and (- n 2) 1)
+src/vs/analyzer.vs	1296	bits	bit-and	(bit-and (polymorphic-count bindings) 1)
+src/vs/analyzer.vs	1298	bits	bit-and	(bit-and (polymorphic-count bindings) 1)
+src/vs/analyzer.vs	1303	bits	bit-and	(bit-and (polymorphic-count bindings) 1)
+src/vs/analyzer.vs	1354	bits	bit-and	(bit-and (polymorphic-count bindings) 1)
+src/vs/analyzer.vs	1507	print	str	(str "Mismatched argument count to recur, expected: " @recur-arity
+src/vs/analyzer.vs	2339	bits	bit-and	(bit-and ak 7)
+src/vs/analyzer.vs	3261	text	count	(count libs)
+src/vs/analyzer.vs	3261	text	nth	(nth libs j)
+src/vs/analyzer.vs	3658	text	subs	(subs hn 0 (- ln 1))
+src/vs/analyzer.vs	3684	text	subs	(subs hn 2)
+src/vs/analyzer.vs	3773	bits	bit-and	(bit-and (form-count (form-nth f 1)) 1)
+src/vs/analyzer.vs	3831	bits	bit-and	(bit-and (form-count (form-nth form 1)) 1)
+src/vs/analyzer.vs	3902	print	str	(str "#" m "/" (- np 1))
+src/vs/analyzer.vs	3924	text	subs	(subs hn 0 (- (string-length hn) 1))
+src/vs/analyzer.vs	4024	print	str	(str "#" (reader-symbol-name h) "/" (- n 2))
+src/vs/analyzer.vs	4063	print	str	(str "#" (reader-symbol-name h) "/" (- n 2))
+src/vs/analyzer.vs	4145	bits	bit-and	(bit-and n 1)
+src/vs/analyzer.vs	4194	class	number?	(number? k)
+src/vs/analyzer.vs	4203	text	subs	(subs (reader-symbol-name h) 2)
+src/vs/analyzer.vs	4254	bits	bit-and	(bit-and (form-count (form-nth f 1)) 1)
+src/vs/analyzer.vs	4293	bits	bit-and	(bit-and (- i from) (- step 1))
+src/vs/analyzer.vs	4301	text	nth	(nth cx 0)
+src/vs/analyzer.vs	4301	text	nth	(nth cx 1)
+src/vs/analyzer.vs	4301	text	nth	(nth cx 2)
+src/vs/analyzer.vs	4301	text	nth	(nth cx 3)
+src/vs/analyzer.vs	4301	text	nth	(nth cx 4)
+src/vs/analyzer.vs	4301	text	nth	(nth cx 5)
+src/vs/analyzer.vs	4301	text	nth	(nth cx 6)
+src/vs/analyzer.vs	4301	text	nth	(nth cx 7)
+src/vs/analyzer.vs	4327	bits	bit-and	(bit-and (- n 2) 1)
+src/vs/analyzer.vs	4328	bits	bit-and	(bit-and (- n 2) 1)
+src/vs/analyzer.vs	4489	text	subs	(subs n j (+ j 1))
+src/vs/analyzer.vs	4492	text	subs	(subs n 0 i)
+src/vs/analyzer.vs	4495	text	subs	(subs n (+ i 1) k)
+src/vs/analyzer.vs	4500	text	subs	(subs s i (+ i 1))
+src/vs/analyzer.vs	4601	text	subs	(subs nm 0 (- n 1))
+src/vs/analyzer.vs	4628	print	str	(str "--vs-new-arity/" cname "/" (- (form-count form) start 2))
+src/vs/analyzer.vs	4751	bits	bit-and	(bit-and (form-count form) 1)
+src/vs/analyzer.vs	5410	bits	bit-and	(bit-and (polymorphic-count b) 1)
+src/vs/analyzer.vs	6078	class	number?	(number? a)
+src/vs/analyzer.vs	6460	print	str	(str "inline " hn ": defs " (if (nil? d) "none" "kept") ", entry " (if (nil? e)
+src/vs/analyzer.vs	8095	text	.indexOf	(.indexOf (reader-symbol-name h) ".")
+src/vs/analyzer.vs	8159	text	count	(count own)
+src/vs/analyzer.vs	8159	text	subs	(subs own 0 3)
+src/vs/analyzer.vs	8782	class	number?	(number? init0)
+src/vs/analyzer.vs	10113	bits	bit-shift-right	(bit-shift-right j 1)
+src/vs/analyzer.vs	10647	text	count	(count fs)
+src/vs/analyzer.vs	10650	text	nth	(nth fs i)
+src/vs/analyzer.vs	10654	text	count	(count s)
+src/vs/analyzer.vs	10654	text	subs	(subs s 0 400)
+src/vs/analyzer.vs	10660	text	count	(count fs)
+src/vs/analyzer.vs	10663	text	nth	(nth fs i)
+src/vs/analyzer.vs	11424	text	nth	(nth ident 0)
+src/vs/analyzer.vs	11445	text	nth	(nth ident 1)
+src/vs/analyzer.vs	11467	class	number?	(number? init)
+src/vs/analyzer.vs	11606	class	number?	(number? init)
+src/vs/analyzer.vs	12634	bits	bit-and	(bit-and (- n 1) 1)
+src/vs/analyzer.vs	12810	bits	bit-and	(bit-and (- n 1) 1)
+src/vs/analyzer.vs	12832	bits	bit-and	(bit-and (form-count bv) 1)
+src/vs/analyzer.vs	13502	text	nth	(nth cx 0)
+src/vs/analyzer.vs	13502	text	nth	(nth cx 1)
+src/vs/analyzer.vs	13502	text	nth	(nth cx 2)
+src/vs/analyzer.vs	13502	text	nth	(nth cx 3)
+src/vs/analyzer.vs	13502	text	nth	(nth cx 4)
+src/vs/analyzer.vs	13502	text	nth	(nth cx 5)
+src/vs/analyzer.vs	13599	bits	bit-and	(bit-and (form-count bv) 1)
+src/vs/analyzer.vs	13765	text	nth	(nth cx 0)
+src/vs/analyzer.vs	13765	text	nth	(nth cx 1)
+src/vs/analyzer.vs	13765	text	nth	(nth cx 2)
+src/vs/analyzer.vs	13786	text	nth	(nth cx 0)
+src/vs/analyzer.vs	13792	text	nth	(nth cx 2)
+src/vs/analyzer.vs	13800	text	nth	(nth c 0)
+src/vs/analyzer.vs	13801	text	nth	(nth m 0)
+src/vs/analyzer.vs	13801	text	nth	(nth m 1)
+src/vs/analyzer.vs	13812	bits	bit-and	(bit-and (form-count bv) 1)
+src/vs/analyzer.vs	13933	text	count	(count nm)
+src/vs/analyzer.vs	13933	text	subs	(subs nm 0 1)
+src/vs/analyzer.vs	14699	bits	bit-and	(bit-and (- n 1) 1)
+src/vs/analyzer.vs	15031	bits	bit-and	(bit-and (- n 2) 1)
+src/vs/analyzer.vs	15038	bits	bit-and	(bit-and (- n 1) 1)
+src/vs/analyzer.vs	15150	bits	bit-and	(bit-and (form-count pairs) 1)
+src/vs/analyzer.vs	15477	bits	bit-and	(bit-and (- n 2) 1)
+src/vs/analyzer.vs	15564	text	count	(count hs)
+src/vs/analyzer.vs	15565	text	nth	(nth hs i)
+src/vs/analyzer.vs	15946	div	/	(/ (form-count bv) 2)
+src/vs/analyzer.vs	17309	print	str	(str "_w" (+ write-idx 1))
+src/vs/analyzer.vs	17417	text	nth	(nth mks 0)
+src/vs/analyzer.vs	17418	text	nth	(nth mks 1)
+src/vs/analyzer.vs	17419	text	nth	(nth mks 2)
+src/vs/analyzer.vs	18098	text	subs	(subs key-name 0 dot-idx)
+src/vs/analyzer.vs	18121	text	nth	(nth mks 0)
+src/vs/analyzer.vs	18122	text	nth	(nth mks 1)
+src/vs/analyzer.vs	18123	text	nth	(nth mks 2)
+src/vs/analyzer.vs	18270	text	subs	(subs s a q)
+src/vs/analyzer.vs	18330	text	subs	(subs b i (+ i 1))
+src/vs/analyzer.vs	18358	text	subs	(subs nm i (+ i 1))
+src/vs/analyzer.vs	18455	text	subs	(subs key-name 0 dot)
+src/vs/analyzer.vs	18604	text	subs	(subs pkg 0 at)
+src/vs/analyzer.vs	19156	text	count	(count args)
+src/vs/analyzer.vs	19160	text	nth	(nth args i)
+src/vs/analyzer.vs	19428	text	subs	(subs src i (+ i 1))
+src/vs/analyzer.vs	19436	text	subs	(subs src i j)
+src/vs/analyzer.vs	19440	text	subs	(subs src i j)
+src/vs/analyzer.vs	19443	text	subs	(subs src i (+ i 1))
+src/vs/analyzer.vs	19921	text	subs	(subs s i (+ i 1))
+src/vs/analyzer.vs	19922	text	subs	(subs up j (+ j 1))
+src/vs/analyzer.vs	19923	text	subs	(subs lo k (+ k 1))
+src/vs/analyzer.vs	19927	text	subs	(subs n i (+ i 1))
+src/vs/analyzer.vs	19927	text	subs	(subs n (+ i 1) k)
+src/vs/analyzer.vs	20451	text	subs	(subs fqcn 0 i)
+src/vs/analyzer.vs	20451	text	subs	(subs fqcn (+ i 1))
+src/vs/analyzer.vs	20550	text	subs	(subs nm 0 (- n 1))
+src/vs/analyzer.vs	20576	text	subs	(subs s i (+ i 1))
+src/vs/analyzer.vs	20856	text	subs	(subs s from n)
+src/vs/analyzer.vs	20857	text	subs	(subs s i (+ i 1))
+src/vs/analyzer.vs	20857	text	subs	(subs s from i)
+src/vs/analyzer.vs	20867	text	count	(count segs)
+src/vs/analyzer.vs	20869	text	nth	(nth segs i)
+src/vs/analyzer.vs	20870	text	nth	(nth segs 0)
+src/vs/analyzer.vs	20874	text	nth	(nth segs 0)
+src/vs/analyzer.vs	20876	text	nth	(nth segs i)
+src/vs/analyzer.vs	20881	text	count	(count segs)
+src/vs/analyzer.vs	20881	text	nth	(nth segs i)
+src/vs/analyzer.vs	20888	text	count	(count segs)
+src/vs/analyzer.vs	20946	text	subs	(subs jp 0 (- (string-length jp) 1))
+src/vs/analyzer.vs	20947	text	count	(count segs)
+src/vs/analyzer.vs	20950	text	count	(count segs)
+src/vs/analyzer.vs	20953	text	nth	(nth segs (- k 1))
+src/vs/analyzer.vs	20966	text	subs	(subs hn 0 (- (string-length hn) 1))
+src/vs/analyzer.vs	21016	text	count	(count segs)
+src/vs/analyzer.vs	21021	text	count	(count segs)
+src/vs/analyzer.vs	21065	text	count	(count segs)
+src/vs/analyzer.vs	21067	text	nth	(nth segs 0)
+src/vs/analyzer.vs	21068	text	nth	(nth segs (- k 1))
+src/vs/analyzer.vs	21326	text	subs	(subs full i (+ i 1))
+src/vs/analyzer.vs	21331	text	subs	(subs full 0 i)
+src/vs/analyzer.vs	21934	bits	bit-and	(bit-and (vs.core/rt-str-hash32 (vs-form-to-string form)) 2147483647)
+src/vs/analyzer.vs	22056	text	subs	(subs qname 0 i)
+src/vs/analyzer.vs	22065	text	subs	(subs qname (+ i 1))
+src/vs/analyzer.vs	22110	text	subs	(subs q 0 (str-last-slash q))
+src/vs/analyzer.vs	22235	text	count	(count v)
+src/vs/analyzer.vs	22238	text	nth	(nth v i)
+src/vs/analyzer.vs	22457	class	number?	(number? ar)
+src/vs/analyzer.vs	22671	text	subs	(subs q 0 i)
+src/vs/analyzer.vs	22686	text	subs	(subs n 0 (- (string-length n) 1))
+src/vs/analyzer.vs	22700	text	subs	(subs n 0 (- k 1))
+src/vs/analyzer.vs	22873	text	count	(count names)
+src/vs/analyzer.vs	22877	text	nth	(nth names j)
+src/vs/analyzer.vs	22885	text	count	(count names)
+src/vs/analyzer.vs	22886	text	nth	(nth names i)
+src/vs/analyzer.vs	23004	text	count	(count libs)
+src/vs/analyzer.vs	23041	text	subs	(subs s i (+ i 1))
+src/vs/analyzer.vs	23056	text	subs	(subs nm i (+ i 1))
+src/vs/analyzer.vs	23532	bits	bit-and	(bit-and j 1)
+src/vs/analyzer.vs	23677	bits	bit-and	(bit-and (- n 1) 1)
+src/vs/analyzer.vs	23691	bits	bit-and	(bit-and (- n 2) 1)
+src/vs/core.vs	34	declare	declare	rt-ptab-put!
+src/vs/core.vs	34	declare	declare	rt-type-word
+src/vs/core.vs	200	declare	declare	am-assoc-arm
+src/vs/core.vs	200	declare	declare	am-dissoc-arm
+src/vs/core.vs	200	declare	declare	am-seq-arm
+src/vs/core.vs	200	declare	declare	assoc-fallback
+src/vs/core.vs	201	declare	declare	assoc-slab-arm
+src/vs/core.vs	202	declare	declare	clj-to-js
+src/vs/core.vs	206	declare	declare	conj-fallback
+src/vs/core.vs	206	declare	declare	conj-slab-arm
+src/vs/core.vs	206	declare	declare	cons-cell
+src/vs/core.vs	206	declare	declare	cons-rest
+src/vs/core.vs	207	declare	declare	def-type-array
+src/vs/core.vs	207	declare	declare	def-type-nth
+src/vs/core.vs	207	declare	declare	deftype-array-count
+src/vs/core.vs	207	declare	declare	disj-fallback
+src/vs/core.vs	207	declare	declare	dissoc-fallback
+src/vs/core.vs	209	declare	declare	hm-dissoc-arm
+src/vs/core.vs	209	declare	declare	host-chunk
+src/vs/core.vs	209	declare	declare	host-chunk-cons
+src/vs/core.vs	209	declare	declare	host-chunk-first
+src/vs/core.vs	210	declare	declare	host-chunk-rest
+src/vs/core.vs	210	declare	declare	host-chunked-seq?
+src/vs/core.vs	210	declare	declare	host-def-type
+src/vs/core.vs	210	declare	declare	host-defprotocol
+src/vs/core.vs	210	declare	declare	host-deftype-get-field
+src/vs/core.vs	210	declare	declare	host-doall
+src/vs/core.vs	211	declare	declare	host-extend-type
+src/vs/core.vs	211	declare	declare	host-instance
+src/vs/core.vs	211	declare	declare	host-lazy-realize
+src/vs/core.vs	211	declare	declare	host-seq?
+src/vs/core.vs	211	declare	declare	host-slab-struct?
+src/vs/core.vs	212	declare	declare	host-type-of
+src/vs/core.vs	212	declare	declare	is-empty
+src/vs/core.vs	212	declare	declare	js-array-seq-arm
+src/vs/core.vs	212	declare	declare	js-to-clj
+src/vs/core.vs	213	declare	declare	list-count
+src/vs/core.vs	213	declare	declare	list-peek-arm
+src/vs/core.vs	213	declare	declare	list-pop-arm
+src/vs/core.vs	213	declare	declare	lookup-shape
+src/vs/core.vs	213	declare	declare	lookup-shape-by-signature
+src/vs/core.vs	213	declare	declare	lookup-type-by-name
+src/vs/core.vs	215	declare	declare	println-cap
+src/vs/core.vs	265	declare	declare	register-shape
+src/vs/core.vs	265	declare	declare	rt-acc-cat
+src/vs/core.vs	265	declare	declare	rt-acc-empty?
+src/vs/core.vs	266	declare	declare	rt-acc-pop!
+src/vs/core.vs	266	declare	declare	rt-acc-set
+src/vs/core.vs	266	declare	declare	rt-acc-sized
+src/vs/core.vs	266	declare	declare	rt-acc?
+src/vs/core.vs	266	declare	declare	rt-acclist
+src/vs/core.vs	266	declare	declare	rt-accnew
+src/vs/core.vs	267	declare	declare	rt-accpush
+src/vs/core.vs	267	declare	declare	rt-accvec
+src/vs/core.vs	267	declare	declare	rt-addr
+src/vs/core.vs	267	declare	declare	rt-afn
+src/vs/core.vs	267	declare	declare	rt-aget1
+src/vs/core.vs	267	declare	declare	rt-alloc-big
+src/vs/core.vs	267	declare	declare	rt-alloc-blocks
+src/vs/core.vs	268	declare	declare	rt-alloc-free-blocks
+src/vs/core.vs	268	declare	declare	rt-alloc-free-pairs
+src/vs/core.vs	268	declare	declare	rt-alloc-release-pages
+src/vs/core.vs	268	declare	declare	rt-alloc-set-id
+src/vs/core.vs	268	declare	declare	rt-alloc-trace-off
+src/vs/core.vs	268	declare	declare	rt-alloc-trace-on
+src/vs/core.vs	269	declare	declare	rt-alloc-trace-read
+src/vs/core.vs	269	declare	declare	rt-alloc-track-start
+src/vs/core.vs	269	declare	declare	rt-alloc-track-stop
+src/vs/core.vs	269	declare	declare	rt-apply
+src/vs/core.vs	269	declare	declare	rt-arr-kind
+src/vs/core.vs	269	declare	declare	rt-arr-kind!
+src/vs/core.vs	270	declare	declare	rt-array-map?
+src/vs/core.vs	270	declare	declare	rt-array-zipmap
+src/vs/core.vs	270	declare	declare	rt-atom-mark!
+src/vs/core.vs	270	declare	declare	rt-atom-meta
+src/vs/core.vs	270	declare	declare	rt-atom-meta-get
+src/vs/core.vs	270	declare	declare	rt-atom-meta-set!
+src/vs/core.vs	270	declare	declare	rt-atom-cas-meta!
+src/vs/core.vs	270	declare	declare	rt-atom-cas-id!
+src/vs/core.vs	271	declare	declare	rt-atom-new
+src/vs/core.vs	271	declare	declare	rt-atom-peek
+src/vs/core.vs	271	declare	declare	rt-atom-retire!
+src/vs/core.vs	271	declare	declare	rt-atom-write!
+src/vs/core.vs	271	declare	declare	rt-bfn-new
+src/vs/core.vs	271	declare	declare	rt-bigdec?
+src/vs/core.vs	272	declare	declare	rt-hm-get3
+src/vs/core.vs	273	declare	declare	rt-bigf-bign
+src/vs/core.vs	273	declare	declare	rt-bigint?
+src/vs/core.vs	273	declare	declare	rt-bind-fid
+src/vs/core.vs	273	declare	declare	rt-bind-pop
+src/vs/core.vs	273	declare	declare	rt-bind-push
+src/vs/core.vs	273	declare	declare	rt-bind-stack
+src/vs/core.vs	273	declare	declare	rt-blob-off
+src/vs/core.vs	273	declare	declare	rt-bool?
+src/vs/core.vs	274	declare	declare	rt-byte
+src/vs/core.vs	274	declare	declare	rt-bytes
+src/vs/core.vs	274	declare	declare	rt-bytes-all
+src/vs/core.vs	274	declare	declare	rt-call0
+src/vs/core.vs	274	declare	declare	rt-call1
+src/vs/core.vs	274	declare	declare	rt-call2
+src/vs/core.vs	275	declare	declare	rt-bin?
+src/vs/core.vs	275	declare	declare	rt-bin-of
+src/vs/core.vs	275	declare	declare	rt-bin-str
+src/vs/core.vs	275	declare	declare	rt-bin-len
+src/vs/core.vs	275	declare	declare	rt-bin-ubyte
+src/vs/core.vs	276	declare	declare	rt-call3
+src/vs/core.vs	276	declare	declare	rt-calln
+src/vs/core.vs	276	declare	declare	rt-cell-first
+src/vs/core.vs	276	declare	declare	rt-cell-rest
+src/vs/core.vs	276	declare	declare	rt-cell?
+src/vs/core.vs	276	declare	declare	rt-ch-code
+src/vs/core.vs	277	declare	declare	rt-ch-pr
+src/vs/core.vs	277	declare	declare	rt-char-code
+src/vs/core.vs	277	declare	declare	rt-char-of-code
+src/vs/core.vs	277	declare	declare	rt-char?
+src/vs/core.vs	277	declare	declare	rt-child-image
+src/vs/core.vs	277	declare	declare	rt-class-block-size
+src/vs/core.vs	278	declare	declare	rt-clo-mk0
+src/vs/core.vs	278	declare	declare	rt-clo-mk1
+src/vs/core.vs	278	declare	declare	rt-clo-mk2
+src/vs/core.vs	278	declare	declare	rt-clo-mk3
+src/vs/core.vs	278	declare	declare	rt-clo-mk4
+src/vs/core.vs	278	declare	declare	rt-clo-name
+src/vs/core.vs	279	declare	declare	rt-clo?
+src/vs/core.vs	279	declare	declare	rt-coll-map-dissoc
+src/vs/core.vs	279	declare	declare	rt-coll-map-has?
+src/vs/core.vs	279	declare	declare	rt-compare
+src/vs/core.vs	279	declare	declare	rt-cons-mark!
+src/vs/core.vs	279	declare	declare	rt-cons?
+src/vs/core.vs	280	declare	declare	rt-core-var?
+src/vs/core.vs	280	declare	declare	rt-count
+src/vs/core.vs	280	declare	declare	rt-cs-split
+src/vs/core.vs	280	declare	declare	rt-dbl-bits
+src/vs/core.vs	280	declare	declare	rt-defer-seal!
+src/vs/core.vs	280	declare	declare	rt-dyn
+src/vs/core.vs	281	declare	declare	rt-eek-count
+src/vs/core.vs	281	declare	declare	rt-eek-key-hash
+src/vs/core.vs	281	declare	declare	rt-epoch-begin
+src/vs/core.vs	281	declare	declare	rt-epoch-current
+src/vs/core.vs	281	declare	declare	rt-epoch-end
+src/vs/core.vs	281	declare	declare	rt-epoch-inc
+src/vs/core.vs	281	declare	declare	rt-extcid-core
+src/vs/core.vs	281	declare	declare	rt-extcid-f-active
+src/vs/core.vs	281	declare	declare	rt-extcid-flags-off
+src/vs/core.vs	281	declare	declare	rt-extcid-inner-off
+src/vs/core.vs	281	declare	declare	rt-extcid-sha-off
+src/vs/core.vs	281	declare	declare	rt-extcid-version
+src/vs/core.vs	281	declare	declare	rt-extcid-version-off
+src/vs/core.vs	282	declare	declare	rt-epoch-min-safe
+src/vs/core.vs	282	declare	declare	rt-epoch-pin
+src/vs/core.vs	282	declare	declare	rt-epoch-readers
+src/vs/core.vs	282	declare	declare	rt-epoch-swept!
+src/vs/core.vs	282	declare	declare	rt-epoch-unpin
+src/vs/core.vs	282	declare	declare	rt-f32
+src/vs/core.vs	283	declare	declare	rt-fc
+src/vs/core.vs	283	declare	declare	rt-finite?
+src/vs/core.vs	283	declare	declare	rt-first-char
+src/vs/core.vs	283	declare	declare	rt-float?
+src/vs/core.vs	283	declare	declare	rt-floor-div
+src/vs/core.vs	283	declare	declare	rt-fn-copy
+src/vs/core.vs	284	declare	declare	rt-fn?
+src/vs/core.vs	284	declare	declare	rt-fnth
+src/vs/core.vs	284	declare	declare	rt-fobj-cst
+src/vs/core.vs	284	declare	declare	rt-fobj-jxt
+src/vs/core.vs	284	declare	declare	rt-form-in?
+src/vs/core.vs	284	declare	declare	rt-form-tag?
+src/vs/core.vs	285	declare	declare	rt-form?
+src/vs/core.vs	285	declare	declare	rt-gensym-next
+src/vs/core.vs	285	declare	declare	rt-hash-combine
+src/vs/core.vs	285	declare	declare	rt-hash-ordered
+src/vs/core.vs	285	declare	declare	rt-hash-unordered
+src/vs/core.vs	285	declare	declare	rt-hash-zipmap
+src/vs/core.vs	286	declare	declare	rt-hof-at
+src/vs/core.vs	286	declare	declare	rt-hof-len
+src/vs/core.vs	286	declare	declare	rt-hold-reset
+src/vs/core.vs	286	declare	declare	rt-ident?
+src/vs/core.vs	286	declare	declare	rt-idx
+src/vs/core.vs	286	declare	declare	rt-int
+src/vs/core.vs	287	declare	declare	rt-int32?
+src/vs/core.vs	287	declare	declare	rt-isint?
+src/vs/core.vs	287	declare	declare	rt-items
+src/vs/core.vs	287	declare	declare	rt-jstype
+src/vs/core.vs	287	declare	declare	rt-klist?
+src/vs/core.vs	287	declare	declare	rt-kroot?
+src/vs/core.vs	288	declare	declare	rt-ks-disable
+src/vs/core.vs	288	declare	declare	rt-ks-enable
+src/vs/core.vs	288	declare	declare	rt-ks-enabled
+src/vs/core.vs	288	declare	declare	rt-ks-sync
+src/vs/core.vs	288	declare	declare	rt-kstat-alloc
+src/vs/core.vs	288	declare	declare	rt-kstat-at
+src/vs/core.vs	289	declare	declare	rt-kstat-c15
+src/vs/core.vs	289	declare	declare	rt-kstat-classes
+src/vs/core.vs	289	declare	declare	rt-kstat-collect
+src/vs/core.vs	289	declare	declare	rt-kstat-epoch
+src/vs/core.vs	289	declare	declare	rt-kstat-free
+src/vs/core.vs	289	declare	declare	rt-kstat-ledger
+src/vs/core.vs	290	declare	declare	rt-kstat-my-pages
+src/vs/core.vs	290	declare	declare	rt-kstat-owners
+src/vs/core.vs	290	declare	declare	rt-kstat-page
+src/vs/core.vs	290	declare	declare	rt-kstat-reader-units
+src/vs/core.vs	290	declare	declare	rt-kstat-retire
+src/vs/core.vs	290	declare	declare	rt-kstat-retire-count
+src/vs/core.vs	290	declare	declare	rt-kstat-retire-free
+src/vs/core.vs	291	declare	declare	rt-kstat-slot
+src/vs/core.vs	291	declare	declare	rt-kstat-tally
+src/vs/core.vs	291	declare	declare	rt-kstat-unit-reclaimed
+src/vs/core.vs	291	declare	declare	rt-kstat-unit-scan-visits
+src/vs/core.vs	291	declare	declare	rt-ktag
+src/vs/core.vs	291	declare	declare	rt-kvec?
+src/vs/core.vs	291	declare	declare	rt-kw-find
+src/vs/core.vs	292	declare	declare	rt-kw-of
+src/vs/core.vs	292	declare	declare	rt-kw-str
+src/vs/core.vs	292	declare	declare	rt-kw-text
+src/vs/core.vs	292	declare	declare	rt-kw?
+src/vs/core.vs	292	declare	declare	rt-kwblk?
+src/vs/core.vs	292	declare	declare	rt-lazy?
+src/vs/core.vs	293	declare	declare	rt-lconj
+src/vs/core.vs	293	declare	declare	rt-lconj-carry
+src/vs/core.vs	293	declare	declare	rt-list0
+src/vs/core.vs	293	declare	declare	rt-litkind
+src/vs/core.vs	293	declare	declare	rt-lix
+src/vs/core.vs	293	declare	declare	rt-lzv
+src/vs/core.vs	293	declare	declare	rt-map-assoc
+src/vs/core.vs	294	declare	declare	rt-map-dissoc
+src/vs/core.vs	294	declare	declare	rt-map-entry
+src/vs/core.vs	294	declare	declare	rt-map-entry?
+src/vs/core.vs	294	declare	declare	rt-map-find
+src/vs/core.vs	294	declare	declare	rt-map-has?
+src/vs/core.vs	294	declare	declare	rt-map-keys
+src/vs/core.vs	295	declare	declare	rt-map-vals
+src/vs/core.vs	295	declare	declare	rt-map0
+src/vs/core.vs	295	declare	declare	rt-map?
+src/vs/core.vs	295	declare	declare	rt-memory-pages
+src/vs/core.vs	295	declare	declare	rt-meta-carry
+src/vs/core.vs	295	declare	declare	rt-meta-idkey
+src/vs/core.vs	296	declare	declare	rt-mfn-methods
+src/vs/core.vs	296	declare	declare	rt-mfn-new
+src/vs/core.vs	296	declare	declare	rt-mfn?
+src/vs/core.vs	296	declare	declare	rt-mix-coll-hash
+src/vs/core.vs	296	declare	declare	rt-mksym2
+src/vs/core.vs	297	declare	declare	rt-mnum-pr
+src/vs/core.vs	297	declare	declare	rt-mnum?
+src/vs/core.vs	297	declare	declare	rt-nan?
+src/vs/core.vs	297	declare	declare	rt-nano-time
+src/vs/core.vs	297	declare	declare	rt-nil
+src/vs/core.vs	297	declare	declare	rt-nil?
+src/vs/core.vs	298	declare	declare	rt-nkind
+src/vs/core.vs	298	declare	declare	rt-ns-cur
+src/vs/core.vs	298	declare	declare	rt-ns-find
+src/vs/core.vs	298	declare	declare	rt-ns-name
+src/vs/core.vs	298	declare	declare	rt-ns-of
+src/vs/core.vs	298	declare	declare	rt-ns-text
+src/vs/core.vs	299	declare	declare	rt-ns?
+src/vs/core.vs	299	declare	declare	rt-num
+src/vs/core.vs	299	declare	declare	rt-num?
+src/vs/core.vs	299	declare	declare	rt-parse-dbl
+src/vs/core.vs	299	declare	declare	rt-passoc
+src/vs/core.vs	299	declare	declare	rt-persisted?
+src/vs/core.vs	300	declare	declare	rt-pint
+src/vs/core.vs	300	declare	declare	rt-range-n
+src/vs/core.vs	300	declare	declare	rt-ratio?
+src/vs/core.vs	300	declare	declare	rt-raw?
+src/vs/core.vs	300	declare	declare	rt-re-find
+src/vs/core.vs	300	declare	declare	rt-re-find-m
+src/vs/core.vs	301	declare	declare	rt-re-groups
+src/vs/core.vs	301	declare	declare	rt-re-matcher
+src/vs/core.vs	301	declare	declare	rt-re-matches
+src/vs/core.vs	301	declare	declare	rt-re-pattern
+src/vs/core.vs	301	declare	declare	rt-re-seq
+src/vs/core.vs	301	declare	declare	rt-read-mark
+src/vs/core.vs	302	declare	declare	rt-reduce-str
+src/vs/core.vs	302	declare	declare	rt-reduce-list
+src/vs/core.vs	302	declare	declare	rt-re-seq-from
+src/vs/core.vs	303	declare	declare	rt-map-reduce-kv
+src/vs/core.vs	304	declare	declare	rt-reader-meta-form
+src/vs/core.vs	304	declare	declare	rt-regex?
+src/vs/core.vs	304	declare	declare	rt-region-ctr
+src/vs/core.vs	304	declare	declare	rt-rethrow
+src/vs/core.vs	304	declare	declare	rt-rgxl
+src/vs/core.vs	304	declare	declare	rt-root-meta
+src/vs/core.vs	305	declare	declare	rt-root-with-meta
+src/vs/core.vs	305	declare	declare	rt-roster
+src/vs/core.vs	305	declare	declare	rt-scat
+src/vs/core.vs	305	declare	declare	rt-seal-eq
+src/vs/core.vs	305	declare	declare	rt-seq-from
+src/vs/core.vs	305	declare	declare	rt-seq-from-raw
+src/vs/core.vs	305	declare	declare	rt-seq-mark
+src/vs/core.vs	306	declare	declare	rt-scatn
+src/vs/core.vs	307	declare	declare	rt-scat-int
+src/vs/core.vs	308	declare	declare	rt-swap-add2
+src/vs/core.vs	309	declare	declare	rt-int-key?
+src/vs/core.vs	310	declare	declare	rt-get-door
+src/vs/core.vs	310	declare	declare	rt-same?
+src/vs/core.vs	311	declare	declare	rt-aset-door
+src/vs/core.vs	311	declare	declare	rt-aget-door
+src/vs/core.vs	312	declare	declare	rt-rec-struct?
+src/vs/core.vs	312	declare	declare	rt-struct-with
+src/vs/core.vs	312	declare	declare	rt-rec-kw-get
+src/vs/core.vs	313	declare	declare	rt-swap-own-kind
+src/vs/core.vs	314	declare	declare	rt-scope-open-mark
+src/vs/core.vs	314	declare	declare	rt-floor-reset
+src/vs/core.vs	314	declare	declare	rt-floor-main
+src/vs/core.vs	315	declare	declare	rt-row-map
+src/vs/core.vs	316	declare	declare	rt-xxh3-128!
+src/vs/core.vs	317	declare	declare	rt-typed-t
+src/vs/core.vs	321	declare	declare	rt-seqat
+src/vs/core.vs	321	declare	declare	rt-seqkind
+src/vs/core.vs	321	declare	declare	rt-seqn
+src/vs/core.vs	321	declare	declare	rt-seqview?
+src/vs/core.vs	321	declare	declare	rt-set-assoc
+src/vs/core.vs	321	declare	declare	rt-set-flag
+src/vs/core.vs	321	declare	declare	rt-tuple?
+src/vs/core.vs	321	declare	declare	rt-long?
+src/vs/core.vs	322	declare	declare	rt-set?
+src/vs/core.vs	322	declare	declare	rt-setof
+src/vs/core.vs	322	declare	declare	rt-shape-register
+src/vs/core.vs	322	declare	declare	rt-sort
+src/vs/core.vs	322	declare	declare	rt-sorted-by
+src/vs/core.vs	322	declare	declare	rt-sorted-cmp
+src/vs/core.vs	323	declare	declare	rt-sorted-compare
+src/vs/core.vs	323	declare	declare	rt-sorted-map0
+src/vs/core.vs	323	declare	declare	rt-sorted-seek
+src/vs/core.vs	323	declare	declare	rt-sorted-set0
+src/vs/core.vs	323	declare	declare	rt-sorted?
+src/vs/core.vs	323	declare	declare	rt-ssub
+src/vs/core.vs	324	declare	declare	rt-ssub-r
+src/vs/core.vs	324	declare	declare	rt-state-acc-has?
+src/vs/core.vs	324	declare	declare	rt-state-fcount
+src/vs/core.vs	324	declare	declare	rt-store!
+src/vs/core.vs	324	declare	declare	rt-stored-key
+src/vs/core.vs	324	declare	declare	rt-str-all
+src/vs/core.vs	324	declare	declare	rt-str-byte-at
+src/vs/core.vs	325	declare	declare	rt-str-byte?
+src/vs/core.vs	325	declare	declare	rt-str-char-at
+src/vs/core.vs	325	declare	declare	rt-str-cidx
+src/vs/core.vs	325	declare	declare	rt-str-find
+src/vs/core.vs	325	declare	declare	rt-str-find-last
+src/vs/core.vs	325	declare	declare	rt-str1
+src/vs/core.vs	326	declare	declare	rt-str?
+src/vs/core.vs	326	declare	declare	rt-stream-kind
+src/vs/core.vs	326	declare	declare	rt-stream-new
+src/vs/core.vs	326	declare	declare	rt-stream-ref
+src/vs/core.vs	326	declare	declare	rt-stream-set!
+src/vs/core.vs	326	declare	declare	rt-stream-std
+src/vs/core.vs	327	declare	declare	rt-stream?
+src/vs/core.vs	327	declare	declare	rt-strleaf
+src/vs/core.vs	327	declare	declare	rt-strleaf-done
+src/vs/core.vs	327	declare	declare	rt-strlen
+src/vs/core.vs	327	declare	declare	rt-strlen-gt?
+src/vs/core.vs	327	declare	declare	rt-strput
+src/vs/core.vs	327	declare	declare	rt-struct-get
+src/vs/core.vs	328	declare	declare	rt-struct-index
+src/vs/core.vs	328	declare	declare	rt-struct-shape
+src/vs/core.vs	328	declare	declare	rt-sweep
+src/vs/core.vs	328	declare	declare	rt-sym-copy
+src/vs/core.vs	328	declare	declare	rt-sym?
+src/vs/core.vs	328	declare	declare	rt-text-count
+src/vs/core.vs	329	declare	declare	rt-text-subs2
+src/vs/core.vs	329	declare	declare	rt-text-subs3
+src/vs/core.vs	329	declare	declare	rt-text?
+src/vs/core.vs	329	declare	declare	rt-thread-base
+src/vs/core.vs	329	declare	declare	rt-thread-base!
+src/vs/core.vs	329	declare	declare	rt-thread-bound?
+src/vs/core.vs	329	declare	declare	rt-thread-id
+src/vs/core.vs	330	declare	declare	rt-thrown-value
+src/vs/core.vs	330	declare	declare	rt-thrown?
+src/vs/core.vs	330	declare	declare	rt-transient
+src/vs/core.vs	330	declare	declare	rt-transient-assoc
+src/vs/core.vs	330	declare	declare	rt-transient-dissoc
+src/vs/core.vs	330	declare	declare	rt-transient-persist
+src/vs/core.vs	331	declare	declare	rt-transient?
+src/vs/core.vs	331	declare	declare	rt-trap
+src/vs/core.vs	331	declare	declare	rt-trunc
+src/vs/core.vs	331	declare	declare	rt-trunc-div
+src/vs/core.vs	331	declare	declare	rt-truthy?
+src/vs/core.vs	331	declare	declare	rt-try0
+src/vs/core.vs	332	declare	declare	rt-try1
+src/vs/core.vs	332	declare	declare	rt-try2
+src/vs/core.vs	332	declare	declare	rt-try3
+src/vs/core.vs	332	declare	declare	rt-txn
+src/vs/core.vs	332	declare	declare	rt-txn!
+src/vs/core.vs	332	declare	declare	rt-typed
+src/vs/core.vs	332	declare	declare	rt-u1-lazy-off
+src/vs/core.vs	333	declare	declare	rt-mesh-hold
+src/vs/core.vs	333	declare	declare	rt-take
+src/vs/core.vs	333	declare	declare	rt-tally-store!
+src/vs/core.vs	333	declare	declare	rt-typed-kind
+src/vs/core.vs	333	declare	declare	rt-unit-begin
+src/vs/core.vs	333	declare	declare	rt-unit-end
+src/vs/core.vs	333	declare	declare	rt-unit-end-hold
+src/vs/core.vs	333	declare	declare	rt-untyped
+src/vs/core.vs	333	declare	declare	rt-var-dynamic!
+src/vs/core.vs	333	declare	declare	rt-var-find
+src/vs/core.vs	334	declare	declare	rt-known-swap-fn?
+src/vs/core.vs	335	declare	declare	rt-var-flags
+src/vs/core.vs	335	declare	declare	rt-var-flags!
+src/vs/core.vs	335	declare	declare	rt-var-flags-swap!
+src/vs/core.vs	335	declare	declare	rt-var-get
+src/vs/core.vs	335	declare	declare	rt-var-meta
+src/vs/core.vs	335	declare	declare	rt-var-meta!
+src/vs/core.vs	335	declare	declare	rt-var-cas-meta!
+src/vs/core.vs	335	declare	declare	rt-var-name
+src/vs/core.vs	336	declare	declare	rt-var-named
+src/vs/core.vs	336	declare	declare	rt-var-of
+src/vs/core.vs	336	declare	declare	rt-var-put-absent!
+src/vs/core.vs	336	declare	declare	rt-var-root
+src/vs/core.vs	336	declare	declare	rt-var-root!
+src/vs/core.vs	336	declare	declare	rt-var-row?
+src/vs/core.vs	336	declare	declare	rt-var-cas-root!
+src/vs/core.vs	337	declare	declare	rt-var-set!
+src/vs/core.vs	337	declare	declare	rt-var-set-binding!
+src/vs/core.vs	337	declare	declare	rt-var-text
+src/vs/core.vs	337	declare	declare	rt-var?
+src/vs/core.vs	337	declare	declare	rt-vconj
+src/vs/core.vs	337	declare	declare	rt-vconj-lin
+src/vs/core.vs	338	declare	declare	rt-vcount
+src/vs/core.vs	338	declare	declare	rt-vec-in?
+src/vs/core.vs	338	declare	declare	rt-vec0
+src/vs/core.vs	338	declare	declare	rt-vec?
+src/vs/core.vs	338	declare	declare	rt-vecform?
+src/vs/core.vs	338	declare	declare	rt-vfn
+src/vs/core.vs	339	declare	declare	rt-vfn-call
+src/vs/core.vs	339	declare	declare	rt-vfn?
+src/vs/core.vs	339	declare	declare	rt-volatile-new
+src/vs/core.vs	339	declare	declare	rt-vpop
+src/vs/core.vs	339	declare	declare	rt-vslice
+src/vs/core.vs	339	declare	declare	rt-win-fresh?
+src/vs/core.vs	340	declare	declare	rt-win-open
+src/vs/core.vs	340	declare	declare	rt-win-q1
+src/vs/core.vs	340	declare	declare	rt-win-q2
+src/vs/core.vs	340	declare	declare	rt-write
+src/vs/core.vs	340	declare	declare	rt-xf-arg
+src/vs/core.vs	340	declare	declare	rt-xf-argn
+src/vs/core.vs	341	declare	declare	rt-xf-callable
+src/vs/core.vs	341	declare	declare	rt-xf-kind
+src/vs/core.vs	341	declare	declare	rt-xf-new
+src/vs/core.vs	341	declare	declare	rt-xf-new-n
+src/vs/core.vs	341	declare	declare	rt-xf?
+src/vs/core.vs	341	declare	declare	rt-xlit
+src/vs/core.vs	341	declare	declare	rt-xnum-pr
+src/vs/core.vs	342	declare	declare	rt-xnum?
+src/vs/core.vs	342	declare	declare	rt-zipmap
+src/vs/core.vs	342	declare	declare	satisfies
+src/vs/core.vs	342	declare	declare	seq-chain
+src/vs/core.vs	342	declare	declare	seq-from-iterable
+src/vs/core.vs	343	declare	declare	set-count
+src/vs/core.vs	343	declare	declare	set-disj-arm
+src/vs/core.vs	343	declare	declare	set-has-arm
+src/vs/core.vs	343	declare	declare	shape-registry-from-data
+src/vs/core.vs	343	declare	declare	shape-registry-to-map
+src/vs/core.vs	343	declare	declare	slab-struct-alloc
+src/vs/core.vs	344	declare	declare	slab-struct-get
+src/vs/core.vs	344	declare	declare	slab-struct-keys
+src/vs/core.vs	344	declare	declare	slab-struct-literal
+src/vs/core.vs	344	declare	declare	slab-struct-set
+src/vs/core.vs	344	declare	declare	slab-struct-shape-id
+src/vs/core.vs	347	declare	declare	vec-slice-arm
+src/vs/core.vs	347	declare	declare	vector-get-arm
+src/vs/core.vs	347	declare	declare	vector-has-index-arm
+src/vs/core.vs	347	declare	declare	vector-nth2
+src/vs/core.vs	347	declare	declare	vector-peek-arm
+src/vs/core.vs	347	declare	declare	vector-pop-arm
+src/vs/core.vs	353	declare	declare	rt-struct-alloc-t
+src/vs/core.vs	353	declare	declare	rt-struct-set-mut
+src/vs/core.vs	353	declare	declare	rt-str-hash32
+src/vs/core.vs	367	declare	declare	num-abs
+src/vs/core.vs	367	declare	declare	num-add
+src/vs/core.vs	367	declare	declare	num-addp
+src/vs/core.vs	367	declare	declare	num-addx
+src/vs/core.vs	367	declare	declare	num-band
+src/vs/core.vs	368	declare	declare	num-bandn
+src/vs/core.vs	368	declare	declare	num-bclr
+src/vs/core.vs	368	declare	declare	num-bflip
+src/vs/core.vs	368	declare	declare	num-bigdec
+src/vs/core.vs	368	declare	declare	num-bigint
+src/vs/core.vs	369	declare	declare	num-bnot
+src/vs/core.vs	369	declare	declare	num-bor
+src/vs/core.vs	369	declare	declare	num-bset
+src/vs/core.vs	369	declare	declare	num-btest
+src/vs/core.vs	369	declare	declare	num-bxor
+src/vs/core.vs	370	declare	declare	num-byte
+src/vs/core.vs	370	declare	declare	num-cast
+src/vs/core.vs	370	declare	declare	num-dec
+src/vs/core.vs	370	declare	declare	num-decp
+src/vs/core.vs	371	declare	declare	num-denominator
+src/vs/core.vs	371	declare	declare	num-div
+src/vs/core.vs	371	declare	declare	num-double
+src/vs/core.vs	371	declare	declare	num-equals
+src/vs/core.vs	371	declare	declare	num-equiv
+src/vs/core.vs	371	declare	declare	num-even?
+src/vs/core.vs	372	declare	declare	num-float
+src/vs/core.vs	372	declare	declare	num-ge
+src/vs/core.vs	372	declare	declare	num-gt
+src/vs/core.vs	372	declare	declare	num-inc
+src/vs/core.vs	373	declare	declare	num-incp
+src/vs/core.vs	373	declare	declare	num-int
+src/vs/core.vs	373	declare	declare	num-le
+src/vs/core.vs	373	declare	declare	num-long
+src/vs/core.vs	374	declare	declare	num-lt
+src/vs/core.vs	374	declare	declare	num-max
+src/vs/core.vs	374	declare	declare	num-mc-restore
+src/vs/core.vs	374	declare	declare	num-mc-set
+src/vs/core.vs	374	declare	declare	num-min
+src/vs/core.vs	374	declare	declare	num-mod
+src/vs/core.vs	375	declare	declare	num-mul
+src/vs/core.vs	375	declare	declare	num-mulp
+src/vs/core.vs	375	declare	declare	num-mulx
+src/vs/core.vs	375	declare	declare	num-neg?
+src/vs/core.vs	376	declare	declare	num-negx
+src/vs/core.vs	376	declare	declare	num-not-equals
+src/vs/core.vs	376	declare	declare	num-numerator
+src/vs/core.vs	376	declare	declare	num-odd?
+src/vs/core.vs	377	declare	declare	num-pos?
+src/vs/core.vs	377	declare	declare	num-quot
+src/vs/core.vs	377	declare	declare	num-rand
+src/vs/core.vs	378	declare	declare	num-rationalize
+src/vs/core.vs	378	declare	declare	num-read-string
+src/vs/core.vs	378	declare	declare	num-rem
+src/vs/core.vs	378	declare	declare	num-shl
+src/vs/core.vs	379	declare	declare	num-short
+src/vs/core.vs	379	declare	declare	num-shr
+src/vs/core.vs	379	declare	declare	num-sub
+src/vs/core.vs	379	declare	declare	num-subp
+src/vs/core.vs	379	declare	declare	num-subx
+src/vs/core.vs	379	declare	declare	num-uadd
+src/vs/core.vs	380	declare	declare	num-uadd-int
+src/vs/core.vs	380	declare	declare	num-ubyte
+src/vs/core.vs	380	declare	declare	num-uchar
+src/vs/core.vs	380	declare	declare	num-udec
+src/vs/core.vs	380	declare	declare	num-udec-int
+src/vs/core.vs	380	declare	declare	num-udiv-int
+src/vs/core.vs	381	declare	declare	num-uinc
+src/vs/core.vs	381	declare	declare	num-uinc-int
+src/vs/core.vs	381	declare	declare	num-uint
+src/vs/core.vs	381	declare	declare	num-ulong
+src/vs/core.vs	381	declare	declare	num-umul
+src/vs/core.vs	381	declare	declare	num-umul-int
+src/vs/core.vs	382	declare	declare	num-uneg
+src/vs/core.vs	382	declare	declare	num-uneg-int
+src/vs/core.vs	382	declare	declare	num-urem-int
+src/vs/core.vs	382	declare	declare	num-ushort
+src/vs/core.vs	382	declare	declare	num-ushr
+src/vs/core.vs	382	declare	declare	num-usub
+src/vs/core.vs	383	declare	declare	num-usub-int
+src/vs/core.vs	383	declare	declare	num-zero?
+src/vs/core.vs	503	div	/	(/ (alength coll) 2)
+src/vs/core.vs	1103	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right off 8)
+src/vs/core.vs	1104	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right off 16)
+src/vs/core.vs	1105	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right off 24)
+src/vs/core.vs	1515	toint32	bit-or	(bit-or kind 0)
+src/vs/core.vs	1516	toint32	bit-or	(bit-or p 0)
+src/vs/core.vs	1517	toint32	bit-or	(bit-or q 0)
+src/vs/core.vs	1518	toint32	bit-or	(bit-or r 0)
+src/vs/core.vs	1532	toint32	bit-or	(bit-or kind 0)
+src/vs/core.vs	1533	toint32	bit-or	(bit-or (rt-addr u) 0)
+src/vs/core.vs	1534	toint32	bit-or	(bit-or (rt-addr v) 0)
+src/vs/core.vs	1564	toint32	bit-or	(bit-or kind 0)
+src/vs/core.vs	1565	toint32	bit-or	(bit-or (rt-addr u) 0)
+src/vs/core.vs	1566	toint32	bit-or	(bit-or p 0)
+src/vs/core.vs	1567	toint32	bit-or	(bit-or q 0)
+src/vs/core.vs	3276	class	0.0	0.0
+src/vs/core.vs	3281	class	10.0	10.0
+src/vs/core.vs	3306	div	/	(/ acc 10.0)
+src/vs/core.vs	3306	class	10.0	10.0
+src/vs/core.vs	3306	class	10.0	10.0
+src/vs/core.vs	3308	class	0.0	0.0
+src/vs/core.vs	4180	text	.charAt	(.charAt "0123456789abcdef" b)
+src/vs/core.vs	4182	text	.charAt	(.charAt "0123456789abcdef" hi)
+src/vs/core.vs	4183	text	.charAt	(.charAt "0123456789abcdef" (- b (* hi 16)))
+src/vs/core.vs	4215	div	/	(/ (alength coll) 2)
+src/vs/core.vs	4449	text	.charAt	(.charAt coll idx)
+src/vs/core.vs	4592	text	.charAt	(.charAt coll 0)
+src/vs/core.vs	4737	text	.charAt	(.charAt coll k)
+src/vs/core.vs	6300	bits	bit-and	(bit-and (prog-h-bit-num a) (prog-h-bit-num b))
+src/vs/core.vs	6301	bits	bit-or	(bit-or (prog-h-bit-num a) (prog-h-bit-num b))
+src/vs/core.vs	6302	bits	bit-xor	(bit-xor (prog-h-bit-num a) (prog-h-bit-num b))
+src/vs/core.vs	6303	bits	bit-and	(bit-and (prog-h-bit-num a) (bit-xor (prog-h-bit-num b) -1))
+src/vs/core.vs	6303	bits	bit-xor	(bit-xor (prog-h-bit-num b) -1)
+src/vs/core.vs	6304	bits	bit-xor	(bit-xor (prog-h-bit-num a) -1)
+src/vs/core.vs	6305	bits	bit-shift-left	(bit-shift-left (prog-h-bit-num a) (prog-h-bit-num n))
+src/vs/core.vs	6306	bits	bit-shift-right	(bit-shift-right (prog-h-bit-num a) (prog-h-bit-num n))
+src/vs/core.vs	6307	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right (prog-h-bit-num a) (prog-h-bit-num n))
+src/vs/core.vs	6362	bits	bit-shift-left	(bit-shift-left 1 (prog-h-bit-num n))
+src/vs/core.vs	6363	bits	bit-and	(bit-and (prog-h-bit-num x) (prog-h-bit-of n))
+src/vs/core.vs	6364	bits	bit-or	(bit-or (prog-h-bit-num x) (prog-h-bit-of n))
+src/vs/core.vs	6365	bits	bit-and	(bit-and (prog-h-bit-num x) (bit-xor (prog-h-bit-of n) -1))
+src/vs/core.vs	6365	bits	bit-xor	(bit-xor (prog-h-bit-of n) -1)
+src/vs/core.vs	6366	bits	bit-xor	(bit-xor (prog-h-bit-num x) (prog-h-bit-of n))
+src/vs/core.vs	6480	bits	bit-shift-right	(bit-shift-right q 12)
+src/vs/core.vs	6480	bits	bit-and	(bit-and q 4095)
+src/vs/core.vs	6481	bits	bit-shift-right	(bit-shift-right q 12)
+src/vs/core.vs	6481	bits	bit-and	(bit-and q 4095)
+src/vs/core.vs	6527	bits	bit-shift-right	(bit-shift-right q 12)
+src/vs/core.vs	6527	bits	bit-and	(bit-and q 4095)
+src/vs/core.vs	6530	bits	bit-shift-right	(bit-shift-right j 12)
+src/vs/core.vs	6530	bits	bit-and	(bit-and j 4095)
+src/vs/core.vs	6592	bits	bit-shift-right	(bit-shift-right q 12)
+src/vs/core.vs	6592	bits	bit-and	(bit-and q 4095)
+src/vs/core.vs	6599	bits	bit-shift-right	(bit-shift-right j 12)
+src/vs/core.vs	6599	bits	bit-and	(bit-and j 4095)
+src/vs/core.vs	7267	bits	bit-shift-right	(bit-shift-right j 12)
+src/vs/core.vs	7267	bits	bit-and	(bit-and j 4095)
+src/vs/core.vs	7364	bits	bit-shift-right	(bit-shift-right (if seeded lo (+ lo 1)) 12)
+src/vs/core.vs	7365	bits	bit-and	(bit-and (if seeded lo (+ lo 1)) 4095)
+src/vs/core.vs	7366	bits	bit-shift-right	(bit-shift-right lo 12)
+src/vs/core.vs	7366	bits	bit-and	(bit-and lo 4095)
+src/vs/core.vs	7958	bits	bit-shift-right	(bit-shift-right j 12)
+src/vs/core.vs	7958	bits	bit-and	(bit-and j 4095)
+src/vs/core.vs	8155	bits	bit-shift-right	(bit-shift-right q 12)
+src/vs/core.vs	8155	bits	bit-and	(bit-and q 4095)
+src/vs/core.vs	8244	bits	bit-shift-right	(bit-shift-right i 12)
+src/vs/core.vs	8244	bits	bit-and	(bit-and i 4095)
+src/vs/core.vs	8279	bits	bit-shift-right	(bit-shift-right j 12)
+src/vs/core.vs	8279	bits	bit-and	(bit-and j 4095)
+src/vs/core.vs	8284	bits	bit-shift-right	(bit-shift-right j 12)
+src/vs/core.vs	8284	bits	bit-and	(bit-and j 4095)
+src/vs/core.vs	8496	print	str	(str "Wrong number of args (" (+ 1 (rt-vcount cs)) ") passed to: clojure.core/"
+src/vs/core.vs	8635	bits	bit-shift-right	(bit-shift-right q 12)
+src/vs/core.vs	8635	bits	bit-and	(bit-and q 4095)
+src/vs/core.vs	8660	class	-9.223372036854776E18	-9.223372036854776E18
+src/vs/core.vs	8660	class	9.223372036854776E18	9.223372036854776E18
+src/vs/core.vs	8820	bits	bit-shift-right	(bit-shift-right i 12)
+src/vs/core.vs	8820	bits	bit-and	(bit-and i 4095)
+src/vs/core.vs	8934	bits	bit-and	(bit-and b 1)
+src/vs/core.vs	9106	div	/	(/ (rt-num a) (rt-num b))
+src/vs/core.vs	9216	div	/	(/ 1 (rt-num (rt-seqat v 1 0)))
+src/vs/core.vs	10503	declare	declare	rt-side-get
+src/vs/core.vs	10503	declare	declare	rt-side-put!
+src/vs/core.vs	10503	declare	declare	rt-volatile-new-meta
+src/vs/core.vs	11188	class	1000000.0	1000000.0
+src/vs/core.vs	12131	div	/	(/ (- (rt-num (rt-nano-time)) t0) 1000000.0)
+src/vs/core.vs	12131	class	1000000.0	1000000.0
+src/vs/core.vs	12605	class	1000000.0	1000000.0
+src/vs/core.vs	13744	text	count	(count x)
+src/vs/core.vs	14118	wide	*	(* dn 86400000)
+src/vs/core.vs	14129	wide	*	(* hh 3600000)
+src/vs/core.vs	14130	wide	*	(* hh 3600000)
+src/vs/core.vs	14131	wide	*	(* hh 3600000)
+src/vs/core.vs	14560	declare	declare	rt-write-line
+src/vs/core.vs	14756	bits	bit-shift-right	(bit-shift-right k 12)
+src/vs/core.vs	14756	bits	bit-and	(bit-and k 4095)
+src/vs/core.vs	14760	bits	bit-shift-right	(bit-shift-right j 12)
+src/vs/core.vs	14760	bits	bit-and	(bit-and j 4095)
+src/vs/core.vs	14909	div	/	(/ (+ (* a 67108864.0) b) 9007199254740992.0)
+src/vs/core.vs	14909	wide	*	(* a 67108864.0)
+src/vs/core.vs	14909	class	67108864.0	67108864.0
+src/vs/core.vs	14909	class	9007199254740992.0	9007199254740992.0
+src/vs/core.vs	14955	wide	+	(+ w 4294967296)
+src/vs/core.vs	14981	text	clojure.string/lower-case	(clojure.string/lower-case s)
+src/vs/core.vs	15538	class	10000000.0	10000000.0
+src/vs/core.vs	15792	text	clojure.string/upper-case	(clojure.string/upper-case s)
+src/vs/core.vs	15831	wide	*	(* (- (prog-h-fmt-scale a (- 0 e0)) 1) 4503599627370496)
+src/vs/core.vs	15837	wide	*	(* fhi 4294967296)
+src/vs/core.vs	15846	class	31.0	31.0
+src/vs/core.vs	15847	class	31.0	31.0
+src/vs/core.vs	15848	class	31.0	31.0
+src/vs/core.vs	15851	wide	+	(+ h 2654435769)
+src/vs/core.vs	15911	wide	+	(+ (prog-h-fmt-sym-hash (prog--namespace--1 x) (prog--name--1 x)) 2654435769)
+src/vs/core.vs	15914	class	1.0	1.0
+src/vs/core.vs	15923	class	31.0	31.0
+src/vs/core.vs	15926	wide	+	(+ h 4294967296)
+src/vs/core.vs	15949	class	268435456.0	268435456.0
+src/vs/core.vs	15949	class	536870912.0	536870912.0
+src/vs/core.vs	15997	div	/	(/ v 4.9e-324)
+src/vs/core.vs	15997	class	20.0	20.0
+src/vs/core.vs	16026	class	2.0	2.0
+src/vs/core.vs	16027	class	1.0	1.0
+src/vs/core.vs	16165	wide	*	(* (- m 1) 4503599627370496)
+src/vs/core.vs	16175	div	/	(/ sh 2)
+src/vs/core.vs	16186	class	2.0	2.0
+src/vs/core.vs	16186	div	/	(/ m 2.0)
+src/vs/core.vs	16186	class	2.0	2.0
+src/vs/core.vs	16186	class	1.0	1.0
+src/vs/core.vs	16186	class	2.0	2.0
+src/vs/core.vs	16191	class	2.0	2.0
+src/vs/core.vs	16192	div	/	(/ x 2.0)
+src/vs/core.vs	16192	class	2.0	2.0
+src/vs/core.vs	16301	wide	*	(* days 86400000.0)
+src/vs/core.vs	16301	class	86400000.0	86400000.0
+src/vs/core.vs	16811	text	clojure.string/replace	(clojure.string/replace s m r)
+src/vs/core.vs	18851	bits	bit-and	(bit-and x0 127)
+src/vs/core.vs	18852	bits	bit-and	(bit-and x0 127)
+src/vs/core.vs	18852	bits	bit-and	(bit-and x1 127)
+src/vs/core.vs	18863	bits	bit-and	(bit-and (mmap/u16 (+ b 6)) 4)
+src/vs/core.vs	18878	bits	bit-and	(bit-and (mmap/u16 (+ b 6)) 1)
+src/vs/core.vs	18884	bits	bit-and	(bit-and (+ (+ kc (+ 2 nv)) 3) -4)
+src/vs/core.vs	18942	bits	bit-and	(bit-and (unsigned-bit-shift-right la s) 255)
+src/vs/core.vs	18942	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right la s)
+src/vs/core.vs	18943	bits	bit-and	(bit-and (unsigned-bit-shift-right lb s) 255)
+src/vs/core.vs	18943	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right lb s)
+src/vs/core.vs	18964	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right (+ lo hi) 1)
+src/vs/core.vs	18992	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right (+ lo hi) 1)
+src/vs/core.vs	20746	text	count	(count s)
+src/vs/core.vs	21884	text	clojure.string/lower-case	(clojure.string/lower-case s)
+src/vs/core.vs	22830	text	count	(count x)
+src/vs/core.vs	22926	bits	bit-and	(bit-and x 255)
+src/vs/core.vs	22927	bits	bit-and	(bit-and (bit-shift-right x 8) 255)
+src/vs/core.vs	22927	bits	bit-shift-right	(bit-shift-right x 8)
+src/vs/core.vs	22928	bits	bit-and	(bit-and (bit-shift-right x 16) 255)
+src/vs/core.vs	22928	bits	bit-shift-right	(bit-shift-right x 16)
+src/vs/core.vs	22929	bits	bit-and	(bit-and (bit-shift-right x 24) 255)
+src/vs/core.vs	22929	bits	bit-shift-right	(bit-shift-right x 24)
+src/vs/jit_wasm.vs	39	declare	declare	rt-pos-enter
+src/vs/jit_wasm.vs	39	declare	declare	rt-pos-leave
+src/vs/jit_wasm.vs	39	declare	declare	wasm-intern-str
+src/vs/jit_wasm.vs	39	declare	declare	core-name?
+src/vs/jit_wasm.vs	39	declare	declare	symref-name
+src/vs/jit_wasm.vs	39	declare	declare	emit-gap
+src/vs/jit_wasm.vs	241	bits	bit-shift-right	(bit-shift-right (ir-count b) 1)
+src/vs/jit_wasm.vs	248	bits	bit-shift-right	(bit-shift-right (ir-count b) 1)
+src/vs/jit_wasm.vs	282	toint32	bit-or	(bit-or (if e (.get e (ir-get node "internId")) 0) 0)
+src/vs/jit_wasm.vs	287	toint32	bit-or	(bit-or (get e id) 0)
+src/vs/jit_wasm.vs	287	text	get	(get e id)
+src/vs/jit_wasm.vs	349	toint32	bit-or	(bit-or (.-_mkcloFi mb) 0)
+src/vs/jit_wasm.vs	351	toint32	bit-or	(bit-or (.-_wcallFi mb) 0)
+src/vs/jit_wasm.vs	385	toint32	bit-or	(bit-or nilfi 0)
+src/vs/jit_wasm.vs	386	toint32	bit-or	(bit-or boolfi 0)
+src/vs/jit_wasm.vs	505	toint32	bit-or	(bit-or (ir-get i "kind") 0)
+src/vs/jit_wasm.vs	892	class	0.0	0.0
+src/vs/jit_wasm.vs	896	class	0.0	0.0
+src/vs/jit_wasm.vs	900	class	0.0	0.0
+src/vs/jit_wasm.vs	2033	toint32	bit-or	(bit-or (+ i 0.0) 0)
+src/vs/jit_wasm.vs	2033	class	0.0	0.0
+src/vs/jit_wasm.vs	2051	text	count	(count v)
+src/vs/jit_wasm.vs	2052	text	nth	(nth v i)
+src/vs/jit_wasm.vs	2193	bits	bit-and	(bit-and (w5-f3-mask) bit)
+src/vs/jit_wasm.vs	3319	text	nth	(nth r 0)
+src/vs/jit_wasm.vs	3320	text	nth	(nth r 1)
+src/vs/jit_wasm.vs	3463	bits	bit-and	(bit-and mask (w5-guard-bit p))
+src/vs/jit_wasm.vs	3549	text	count	(count nm)
+src/vs/jit_wasm.vs	3550	text	subs	(subs nm 0 12)
+src/vs/jit_wasm.vs	4052	bits	bit-or	(bit-or m (w5-guard-bit (ir-local-slot a)))
+src/vs/jit_wasm.vs	4072	bits	bit-or	(bit-or m (w5-guard-bit (ir-loca
+src/vs/jit_wasm.vs	4105	bits	bit-or	(bit-or mask (w5-guard-bit (ir-local-slot t)))
+src/vs/jit_wasm.vs	4148	bits	bit-or	(bit-or m (w5-guard-bit (ir-local-slot p)))
+src/vs/jit_wasm.vs	4152	bits	bit-or	(bit-or mask (w5-guard-bit (ir-local-slot (call-arg node 0))))
+src/vs/jit_wasm.vs	4210	bits	bit-and	(bit-and (w5-arr-scan (ir-body fn) n 0) (- 255 (bit-or mask smask)))
+src/vs/jit_wasm.vs	4210	bits	bit-or	(bit-or mask smask)
+src/vs/jit_wasm.vs	4990	text	nth	(nth r 0)
+src/vs/jit_wasm.vs	4990	text	nth	(nth r 1)
+src/vs/jit_wasm.vs	4994	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	4994	text	nth	(nth b 0)
+src/vs/jit_wasm.vs	4994	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	4994	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	4996	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	4996	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	4996	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	4996	text	nth	(nth b 0)
+src/vs/jit_wasm.vs	4999	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	4999	text	nth	(nth b 0)
+src/vs/jit_wasm.vs	4999	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	4999	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	4999	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	4999	text	nth	(nth b 0)
+src/vs/jit_wasm.vs	4999	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	4999	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	5003	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	5003	text	nth	(nth b 0)
+src/vs/jit_wasm.vs	5004	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	5004	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	5005	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	5006	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	5024	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	5024	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	5028	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	5037	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	5037	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	5041	text	nth	(nth d 1)
+src/vs/jit_wasm.vs	5043	text	nth	(nth d 1)
+src/vs/jit_wasm.vs	5053	wide	*	(* hi 4294967296)
+src/vs/jit_wasm.vs	5053	wide	+	(+ lo 4294967296)
+src/vs/jit_wasm.vs	5053	wide	*	(* hi 4294967296)
+src/vs/jit_wasm.vs	5053	wide	+	(+ lo 4294967296)
+src/vs/jit_wasm.vs	5076	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	5076	text	nth	(nth b 0)
+src/vs/jit_wasm.vs	5076	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	5076	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	5077	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	5077	text	nth	(nth b 0)
+src/vs/jit_wasm.vs	5077	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	5077	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	5111	text	nth	(nth r 0)
+src/vs/jit_wasm.vs	5111	text	nth	(nth r 0)
+src/vs/jit_wasm.vs	5112	text	nth	(nth r 1)
+src/vs/jit_wasm.vs	5112	text	nth	(nth r 1)
+src/vs/jit_wasm.vs	5113	text	nth	(nth r 0)
+src/vs/jit_wasm.vs	5113	text	nth	(nth r 1)
+src/vs/jit_wasm.vs	5127	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	5127	text	nth	(nth b 0)
+src/vs/jit_wasm.vs	5127	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	5127	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	5128	text	nth	(nth a 0)
+src/vs/jit_wasm.vs	5128	text	nth	(nth b 0)
+src/vs/jit_wasm.vs	5128	text	nth	(nth a 1)
+src/vs/jit_wasm.vs	5128	text	nth	(nth b 1)
+src/vs/jit_wasm.vs	5141	text	nth	(nth cur 0)
+src/vs/jit_wasm.vs	5141	text	nth	(nth cur 1)
+src/vs/jit_wasm.vs	5143	text	nth	(nth B 1)
+src/vs/jit_wasm.vs	5143	text	nth	(nth B 0)
+src/vs/jit_wasm.vs	5144	text	nth	(nth B 1)
+src/vs/jit_wasm.vs	5144	text	nth	(nth B 0)
+src/vs/jit_wasm.vs	5145	text	nth	(nth B 0)
+src/vs/jit_wasm.vs	5145	text	nth	(nth B 1)
+src/vs/jit_wasm.vs	5146	text	nth	(nth B 0)
+src/vs/jit_wasm.vs	5146	text	nth	(nth B 1)
+src/vs/jit_wasm.vs	5189	text	nth	(nth x 0)
+src/vs/jit_wasm.vs	5189	text	nth	(nth y 0)
+src/vs/jit_wasm.vs	5189	text	nth	(nth x 1)
+src/vs/jit_wasm.vs	5189	text	nth	(nth y 1)
+src/vs/jit_wasm.vs	5196	text	nth	(nth c 0)
+src/vs/jit_wasm.vs	5196	text	nth	(nth w 0)
+src/vs/jit_wasm.vs	5196	text	nth	(nth c 1)
+src/vs/jit_wasm.vs	5196	text	nth	(nth w 1)
+src/vs/jit_wasm.vs	5198	text	nth	(nth w 0)
+src/vs/jit_wasm.vs	5198	text	nth	(nth c 0)
+src/vs/jit_wasm.vs	5198	text	nth	(nth c 0)
+src/vs/jit_wasm.vs	5199	text	nth	(nth w 1)
+src/vs/jit_wasm.vs	5199	text	nth	(nth c 1)
+src/vs/jit_wasm.vs	5199	text	nth	(nth c 1)
+src/vs/jit_wasm.vs	5251	text	nth	(nth side 1)
+src/vs/jit_wasm.vs	5253	text	nth	(nth side 0)
+src/vs/jit_wasm.vs	5253	text	nth	(nth side 1)
+src/vs/jit_wasm.vs	5257	text	nth	(nth B 1)
+src/vs/jit_wasm.vs	5257	text	nth	(nth seed 0)
+src/vs/jit_wasm.vs	5258	text	nth	(nth B 1)
+src/vs/jit_wasm.vs	5258	text	nth	(nth seed 0)
+src/vs/jit_wasm.vs	5259	text	nth	(nth seed 1)
+src/vs/jit_wasm.vs	5259	text	nth	(nth B 0)
+src/vs/jit_wasm.vs	5260	text	nth	(nth seed 1)
+src/vs/jit_wasm.vs	5260	text	nth	(nth B 0)
+src/vs/jit_wasm.vs	5284	text	nth	(nth d 0)
+src/vs/jit_wasm.vs	5284	text	nth	(nth d 1)
+src/vs/jit_wasm.vs	5285	text	nth	(nth d 0)
+src/vs/jit_wasm.vs	5285	text	nth	(nth d 1)
+src/vs/jit_wasm.vs	5307	text	nth	(nth s 1)
+src/vs/jit_wasm.vs	5307	text	nth	(nth s 0)
+src/vs/jit_wasm.vs	5330	text	nth	(nth S 0)
+src/vs/jit_wasm.vs	5330	text	nth	(nth S 1)
+src/vs/jit_wasm.vs	5331	text	nth	(nth S 0)
+src/vs/jit_wasm.vs	5331	text	nth	(nth S 1)
+src/vs/jit_wasm.vs	5333	text	nth	(nth seed 0)
+src/vs/jit_wasm.vs	5333	text	nth	(nth sum 0)
+src/vs/jit_wasm.vs	5333	text	nth	(nth seed 1)
+src/vs/jit_wasm.vs	5333	text	nth	(nth sum 1)
+src/vs/jit_wasm.vs	5353	text	nth	(nth run 0)
+src/vs/jit_wasm.vs	5353	text	nth	(nth run 1)
+src/vs/jit_wasm.vs	5354	text	nth	(nth run 2)
+src/vs/jit_wasm.vs	5391	text	get	(get m "rngParams")
+src/vs/jit_wasm.vs	5398	text	count	(count ann)
+src/vs/jit_wasm.vs	5401	text	nth	(nth ann i)
+src/vs/jit_wasm.vs	5402	text	count	(count r)
+src/vs/jit_wasm.vs	5485	class	1.0	1.0
+src/vs/jit_wasm.vs	6004	bits	bit-and	(bit-and (ir-lit-int node) 7)
+src/vs/jit_wasm.vs	6028	bits	bit-shift-right	(bit-shift-right ak 3)
+src/vs/jit_wasm.vs	6029	bits	bit-and	(bit-and ak 7)
+src/vs/jit_wasm.vs	6825	bits	bit-and	(bit-and (ir-lit-int (call-arg node i)) 7)
+src/vs/jit_wasm.vs	6835	bits	bit-shift-right	(bit-shift-right ak 3)
+src/vs/jit_wasm.vs	7025	class	0.0	0.0
+src/vs/jit_wasm.vs	7254	toint32	bit-or	(bit-or (+ s 0.0) 0)
+src/vs/jit_wasm.vs	7254	class	0.0	0.0
+src/vs/jit_wasm.vs	7254	toint32	bit-or	(bit-or (+ (+ s kk) 0.0) 0)
+src/vs/jit_wasm.vs	7254	class	0.0	0.0
+src/vs/jit_wasm.vs	7578	bits	bit-and	(bit-and (frame-slot-int s 0) 255)
+src/vs/jit_wasm.vs	7582	class	0.0	0.0
+src/vs/jit_wasm.vs	7585	bits	bit-and	(bit-and (unsigned-bit-shift-right (frame-slot-int s (bit-or (+ (bit-shift-right
+src/vs/jit_wasm.vs	7585	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right (frame-slot-int s (bit-or (+ (bit-shift-right i 2) 0.0
+src/vs/jit_wasm.vs	7585	toint32	bit-or	(bit-or (+ (bit-shift-right i 2) 0.0) 0)
+src/vs/jit_wasm.vs	7585	bits	bit-shift-right	(bit-shift-right i 2)
+src/vs/jit_wasm.vs	7585	class	0.0	0.0
+src/vs/jit_wasm.vs	7586	bits	bit-and	(bit-and i 3)
+src/vs/jit_wasm.vs	7588	class	10.0	10.0
+src/vs/jit_wasm.vs	7590	class	0.0	0.0
+src/vs/jit_wasm.vs	8007	text	count	(count nm)
+src/vs/jit_wasm.vs	8008	text	nth	(nth cs i)
+src/vs/jit_wasm.vs	8095	class	0.0	0.0
+src/vs/jit_wasm.vs	8105	class	-1.0	-1.0
+src/vs/jit_wasm.vs	8464	class	1.7976931348623157e308	1.7976931348623157e308
+src/vs/jit_wasm.vs	8486	class	1.7976931348623157e308	1.7976931348623157e308
+src/vs/jit_wasm.vs	10907	class	1.0	1.0
+src/vs/jit_wasm.vs	10998	class	0.0	0.0
+src/vs/jit_wasm.vs	11020	class	0.0	0.0
+src/vs/jit_wasm.vs	11485	class	0.0	0.0
+src/vs/jit_wasm.vs	11675	toint32	bit-or	(bit-or (- -20000000 k) 0)
+src/vs/jit_wasm.vs	12714	toint32	bit-or	(bit-or (+ s 0.0) 0)
+src/vs/jit_wasm.vs	12714	class	0.0	0.0
+src/vs/jit_wasm.vs	12714	toint32	bit-or	(bit-or (+ carry 0.0) 0)
+src/vs/jit_wasm.vs	12714	class	0.0	0.0
+src/vs/jit_wasm.vs	12719	toint32	bit-or	(bit-or (+ s 0.0) 0)
+src/vs/jit_wasm.vs	12719	class	0.0	0.0
+src/vs/jit_wasm.vs	12719	toint32	bit-or	(bit-or (+ tok 0.0) 0)
+src/vs/jit_wasm.vs	12719	class	0.0	0.0
+src/vs/jit_wasm.vs	13708	bits	bit-and	(bit-and n 1)
+src/vs/jit_wasm.vs	13712	bits	bit-shift-right	(bit-shift-right n 1)
+src/vs/jit_wasm.vs	13730	text	subs	(subs nm0 0 (- (-vcount nm0) (-vcount tail)))
+src/vs/jit_wasm.vs	13735	bits	bit-and	(bit-and argc 1)
+src/vs/jit_wasm.vs	13816	bits	bit-or	(bit-or (bit-shift-left 0x414c 16) 0x4954)
+src/vs/jit_wasm.vs	13816	bits	bit-shift-left	(bit-shift-left 0x414c 16)
+src/vs/jit_wasm.vs	13817	bits	bit-or	(bit-or (bit-shift-left 0x414c 16) 0x4f43)
+src/vs/jit_wasm.vs	13817	bits	bit-shift-left	(bit-shift-left 0x414c 16)
+src/vs/jit_wasm.vs	13818	bits	bit-or	(bit-or (bit-shift-left 0x4149 16) 0x4620)
+src/vs/jit_wasm.vs	13818	bits	bit-shift-left	(bit-shift-left 0x4149 16)
+src/vs/jit_wasm.vs	13819	bits	bit-or	(bit-or (bit-shift-left 0x4153 16) 0x4221)
+src/vs/jit_wasm.vs	13819	bits	bit-shift-left	(bit-shift-left 0x4153 16)
+src/vs/jit_wasm.vs	13820	bits	bit-or	(bit-or (bit-shift-left 0x4149 16) 0x5052)
+src/vs/jit_wasm.vs	13820	bits	bit-shift-left	(bit-shift-left 0x4149 16)
+src/vs/jit_wasm.vs	13821	bits	bit-or	(bit-or (bit-shift-left 0x414a 16) 0x5652)
+src/vs/jit_wasm.vs	13821	bits	bit-shift-left	(bit-shift-left 0x414a 16)
+src/vs/jit_wasm.vs	13822	bits	bit-or	(bit-or (bit-shift-left 0x4156 16) 0x4152)
+src/vs/jit_wasm.vs	13822	bits	bit-shift-left	(bit-shift-left 0x4156 16)
+src/vs/jit_wasm.vs	13823	bits	bit-or	(bit-or (bit-shift-left 0x4156 16) 0x5246)
+src/vs/jit_wasm.vs	13823	bits	bit-shift-left	(bit-shift-left 0x4156 16)
+src/vs/jit_wasm.vs	13824	bits	bit-or	(bit-or (bit-shift-left 0x4144 16) 0x4f20)
+src/vs/jit_wasm.vs	13824	bits	bit-shift-left	(bit-shift-left 0x4144 16)
+src/vs/jit_wasm.vs	13825	bits	bit-or	(bit-or (bit-shift-left 0x4154 16) 0x4852)
+src/vs/jit_wasm.vs	13825	bits	bit-shift-left	(bit-shift-left 0x4154 16)
+src/vs/jit_wasm.vs	13826	bits	bit-or	(bit-or (bit-shift-left 0x4151 16) 0x5420)
+src/vs/jit_wasm.vs	13826	bits	bit-shift-left	(bit-shift-left 0x4151 16)
+src/vs/jit_wasm.vs	13827	bits	bit-or	(bit-or (bit-shift-left 0x4141 16) 0x5754)
+src/vs/jit_wasm.vs	13827	bits	bit-shift-left	(bit-shift-left 0x4141 16)
+src/vs/jit_wasm.vs	13828	bits	bit-or	(bit-or (bit-shift-left 0x4143 16) 0x4154)
+src/vs/jit_wasm.vs	13828	bits	bit-shift-left	(bit-shift-left 0x4143 16)
+src/vs/jit_wasm.vs	13829	bits	bit-or	(bit-or (bit-shift-left 0x4152 16) 0x4543)
+src/vs/jit_wasm.vs	13829	bits	bit-shift-left	(bit-shift-left 0x4152 16)
+src/vs/jit_wasm.vs	13830	bits	bit-or	(bit-or (bit-shift-left 0x4156 16) 0x4543)
+src/vs/jit_wasm.vs	13830	bits	bit-shift-left	(bit-shift-left 0x4156 16)
+src/vs/jit_wasm.vs	13831	bits	bit-or	(bit-or (bit-shift-left 0x4153 16) 0x4554)
+src/vs/jit_wasm.vs	13831	bits	bit-shift-left	(bit-shift-left 0x4153 16)
+src/vs/jit_wasm.vs	13832	bits	bit-or	(bit-or (bit-shift-left 0x4143 16) 0x414c)
+src/vs/jit_wasm.vs	13832	bits	bit-shift-left	(bit-shift-left 0x4143 16)
+src/vs/jit_wasm.vs	13833	bits	bit-or	(bit-or (bit-shift-left 0x4149 16) 0x4e54)
+src/vs/jit_wasm.vs	13833	bits	bit-shift-left	(bit-shift-left 0x4149 16)
+src/vs/jit_wasm.vs	13834	bits	bit-or	(bit-or (bit-shift-left 0x414d 16) 0x4150)
+src/vs/jit_wasm.vs	13834	bits	bit-shift-left	(bit-shift-left 0x414d 16)
+src/vs/jit_wasm.vs	13835	bits	bit-or	(bit-or (bit-shift-left 0x414e 16) 0x4557)
+src/vs/jit_wasm.vs	13835	bits	bit-shift-left	(bit-shift-left 0x414e 16)
+src/vs/jit_wasm.vs	13836	bits	bit-or	(bit-or (bit-shift-left 0x4144 16) 0x4546)
+src/vs/jit_wasm.vs	13836	bits	bit-shift-left	(bit-shift-left 0x4144 16)
+src/vs/jit_wasm.vs	13837	bits	bit-or	(bit-or (bit-shift-left 0x4142 16) 0x494e)
+src/vs/jit_wasm.vs	13837	bits	bit-shift-left	(bit-shift-left 0x4142 16)
+src/vs/jit_wasm.vs	13838	bits	bit-or	(bit-or (bit-shift-left 0x414c 16) 0x4554)
+src/vs/jit_wasm.vs	13838	bits	bit-shift-left	(bit-shift-left 0x414c 16)
+src/vs/jit_wasm.vs	13839	bits	bit-or	(bit-or (bit-shift-left 0x414c 16) 0x5020)
+src/vs/jit_wasm.vs	13839	bits	bit-shift-left	(bit-shift-left 0x414c 16)
+src/vs/jit_wasm.vs	13840	bits	bit-or	(bit-or (bit-shift-left 0x414c 16) 0x464e)
+src/vs/jit_wasm.vs	13840	bits	bit-shift-left	(bit-shift-left 0x414c 16)
+src/vs/jit_wasm.vs	13841	bits	bit-or	(bit-or (bit-shift-left 0x4154 16) 0x5259)
+src/vs/jit_wasm.vs	13841	bits	bit-shift-left	(bit-shift-left 0x4154 16)
+src/vs/jit_wasm.vs	13842	bits	bit-or	(bit-or (bit-shift-left 0x414a 16) 0x5320)
+src/vs/jit_wasm.vs	13842	bits	bit-shift-left	(bit-shift-left 0x414a 16)
+src/vs/jit_wasm.vs	13843	bits	bit-or	(bit-or (bit-shift-left 0x4149 16) 0x5053)
+src/vs/jit_wasm.vs	13843	bits	bit-shift-left	(bit-shift-left 0x4149 16)
+src/vs/jit_wasm.vs	13844	bits	bit-or	(bit-or (bit-shift-left 0x4149 16) 0x4d53)
+src/vs/jit_wasm.vs	13844	bits	bit-shift-left	(bit-shift-left 0x4149 16)
+src/vs/jit_wasm.vs	16797	text	get	(get m "selfSlot")
+src/vs/jit_wasm.vs	16833	text	subs	(subs nm (+ (.lastIndexOf nm "/") 1))
+src/vs/jit_wasm.vs	16833	text	.lastIndexOf	(.lastIndexOf nm "/")
+src/vs/jit_wasm.vs	16851	text	subs	(subs nm0 0 (- (-vcount nm0) (-vcount tail)))
+src/vs/jit_wasm.vs	17399	class	number?	(number? v)
+src/vs/jit_wasm.vs	17406	class	number?	(number? x)
+src/vs/jit_wasm.vs	17417	bits	bit-and	(bit-and p 3)
+src/vs/jit_wasm.vs	17418	bits	bit-shift-right	(bit-shift-right p 2)
+src/vs/jit_wasm.vs	17427	toint32	bit-or	(bit-or (+ i 0.0) 0)
+src/vs/jit_wasm.vs	17427	class	0.0	0.0
+src/vs/jit_wasm.vs	17461	bits	bit-xor	(bit-xor (frame-slot-int st 0) (bit-and b 255))
+src/vs/jit_wasm.vs	17461	bits	bit-and	(bit-and b 255)
+src/vs/jit_wasm.vs	17466	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right t0 16)
+src/vs/jit_wasm.vs	17467	wide	+	(+ (+ (* a2 435) (unsigned-bit-shift-right t1 16)) (bit-shift-left (bit-and a0 2
+src/vs/jit_wasm.vs	17467	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right t1 16)
+src/vs/jit_wasm.vs	17467	bits	bit-shift-left	(bit-shift-left (bit-and a0 255) 8)
+src/vs/jit_wasm.vs	17467	bits	bit-and	(bit-and a0 255)
+src/vs/jit_wasm.vs	17468	wide	+	(+ (+ (+ (* a3 435) (unsigned-bit-shift-right t2 16)) (unsigned-bit-shift-right
+src/vs/jit_wasm.vs	17468	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right t2 16)
+src/vs/jit_wasm.vs	17468	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right a0 8)
+src/vs/jit_wasm.vs	17469	bits	bit-shift-left	(bit-shift-left (bit-and a1 255) 8)
+src/vs/jit_wasm.vs	17469	bits	bit-and	(bit-and a1 255)
+src/vs/jit_wasm.vs	17470	bits	bit-and	(bit-and t0 65535)
+src/vs/jit_wasm.vs	17471	bits	bit-and	(bit-and t1 65535)
+src/vs/jit_wasm.vs	17472	bits	bit-and	(bit-and t2 65535)
+src/vs/jit_wasm.vs	17473	bits	bit-and	(bit-and t3 65535)
+src/vs/jit_wasm.vs	17476	toint32	bit-or	(bit-or v 0)
+src/vs/jit_wasm.vs	17477	bits	bit-and	(bit-and w 255)
+src/vs/jit_wasm.vs	17478	bits	bit-and	(bit-and (unsigned-bit-shift-right w 8) 255)
+src/vs/jit_wasm.vs	17478	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w 8)
+src/vs/jit_wasm.vs	17479	bits	bit-and	(bit-and (unsigned-bit-shift-right w 16) 255)
+src/vs/jit_wasm.vs	17479	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w 16)
+src/vs/jit_wasm.vs	17480	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w 24)
+src/vs/jit_wasm.vs	17489	toint32	bit-or	(bit-or (+ k 0.0) 0)
+src/vs/jit_wasm.vs	17489	class	0.0	0.0
+src/vs/jit_wasm.vs	17491	bits	bit-and	(bit-and w 255)
+src/vs/jit_wasm.vs	17492	bits	bit-and	(bit-and (unsigned-bit-shift-right w 8) 255)
+src/vs/jit_wasm.vs	17492	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w 8)
+src/vs/jit_wasm.vs	17493	bits	bit-and	(bit-and (unsigned-bit-shift-right w 16) 255)
+src/vs/jit_wasm.vs	17493	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w 16)
+src/vs/jit_wasm.vs	17494	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w 24)
+src/vs/jit_wasm.vs	17498	bits	bit-and	(bit-and (unsigned-bit-shift-right x 12) 15)
+src/vs/jit_wasm.vs	17498	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right x 12)
+src/vs/jit_wasm.vs	17499	bits	bit-and	(bit-and (unsigned-bit-shift-right x 8) 15)
+src/vs/jit_wasm.vs	17499	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right x 8)
+src/vs/jit_wasm.vs	17500	bits	bit-and	(bit-and (unsigned-bit-shift-right x 4) 15)
+src/vs/jit_wasm.vs	17500	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right x 4)
+src/vs/jit_wasm.vs	17501	bits	bit-and	(bit-and x 15)
+src/vs/jit_wasm.vs	17512	toint32	bit-or	(bit-or (ir-get node fname) 0)
+src/vs/jit_wasm.vs	17521	bits	bit-shift-right	(bit-shift-right p 2)
+src/vs/jit_wasm.vs	17540	class	number?	(number? w)
+src/vs/jit_wasm.vs	17550	toint32	bit-or	(bit-or (+ i 0.0) 0)
+src/vs/jit_wasm.vs	17550	class	0.0	0.0
+src/vs/jit_wasm.vs	17551	toint32	bit-or	(bit-or (+ i 0.0) 0)
+src/vs/jit_wasm.vs	17551	class	0.0	0.0
+src/vs/jit_wasm.vs	17554	class	number?	(number? ch)
+src/vs/jit_wasm.vs	17565	class	number?	(number? w)
+src/vs/jit_wasm.vs	17571	bits	bit-shift-right	(bit-shift-right p 2)
+src/vs/jit_wasm.vs	17599	toint32	bit-or	(bit-or (ir-get node "kind") 0)
+src/vs/jit_wasm.vs	17721	text	subs	(subs nm 0 2)
+src/vs/jit_wasm.vs	17721	text	subs	(subs nm 2)
+src/vs/jit_wasm.vs	17722	text	subs	(subs nm 0 1)
+src/vs/jit_wasm.vs	17722	text	subs	(subs nm 1)
+src/vs/jit_wasm.vs	17777	text	count	(count s)
+src/vs/jit_wasm.vs	17795	text	count	(count s)
+src/vs/jit_wasm.vs	17865	toint32	bit-or	(bit-or (.-_multiMaxArity mb) 0)
+src/vs/jit_wasm.vs	17874	toint32	bit-or	(bit-or funcidx 0)
+src/vs/jit_wasm.vs	17877	toint32	bit-or	(bit-or (aget m k) 0)
+src/vs/jit_wasm.vs	17903	toint32	bit-or	(bit-or (+ p 0.0) 0)
+src/vs/jit_wasm.vs	17903	class	0.0	0.0
+src/vs/jit_wasm.vs	17904	toint32	bit-or	(bit-or (+ p 1.0) 0)
+src/vs/jit_wasm.vs	17904	class	1.0	1.0
+src/vs/jit_wasm.vs	17910	toint32	bit-or	(bit-or (+ i 0.0) 0)
+src/vs/jit_wasm.vs	17910	class	0.0	0.0
+src/vs/jit_wasm.vs	17915	toint32	bit-or	(bit-or (-vnth c (bit-or (+ j 0.0) 0)) 0)
+src/vs/jit_wasm.vs	17915	toint32	bit-or	(bit-or (+ j 0.0) 0)
+src/vs/jit_wasm.vs	17915	class	0.0	0.0
+src/vs/jit_wasm.vs	18006	class	1.0	1.0
+src/vs/jit_wasm.vs	18006	class	2.0	2.0
+src/vs/jit_wasm.vs	18007	class	1.0	1.0
+src/vs/jit_wasm.vs	18014	class	-1.0	-1.0
+src/vs/jit_wasm.vs	18014	class	1.0	1.0
+src/vs/jit_wasm.vs	18015	bits	bit-and	(bit-and (bit-shift-right hi 20) 0x7ff)
+src/vs/jit_wasm.vs	18015	bits	bit-shift-right	(bit-shift-right hi 20)
+src/vs/jit_wasm.vs	18016	bits	bit-and	(bit-and hi 0xfffff)
+src/vs/jit_wasm.vs	18060	toint32	bit-or	(bit-or idx 0)
+src/vs/jit_wasm.vs	18064	toint32	bit-or	(bit-or ti 0)
+src/vs/jit_wasm.vs	18073	toint32	bit-or	(bit-or idx 0)
+src/vs/jit_wasm.vs	18110	text	get	(get m "closedOver")
+src/vs/jit_wasm.vs	18901	text	subs	(subs s 0 1)
+src/vs/jit_wasm.vs	18901	text	subs	(subs s 1)
+src/vs/jit_wasm.vs	19212	text	subs	(subs cn 0 3)
+src/vs/jit_wasm.vs	19213	text	subs	(subs cn 3)
+src/vs/jit_wasm.vs	19214	text	subs	(subs js 0 4)
+src/vs/jit_wasm.vs	19545	toint32	bit-or	(bit-or (call-arg node i) 0)
+src/vs/jit_wasm.vs	19559	toint32	bit-or	(bit-or node 0)
+src/vs/macros.vs	111	text	.lastIndexOf	(.lastIndexOf n "/")
+src/vs/macros.vs	133	div	/	(/ n 2)
+src/vs/macros.vs	546	print	str	(str prefix (- (get new-st :vs.macros/gensym-counter) 1))
+src/vs/macros.vs	2093	bits	bit-and	(bit-and o m)
+src/vs/macros.vs	2339	text	count	(count kinds)
+src/vs/macros.vs	2340	text	nth	(nth (nth kinds i) 0)
+src/vs/macros.vs	2340	text	nth	(nth kinds i)
+src/vs/macros.vs	2340	text	nth	(nth (nth kinds i) 1)
+src/vs/macros.vs	2340	text	nth	(nth kinds i)
+src/vs/macros.vs	2349	text	count	(count qname)
+src/vs/macros.vs	2349	text	count	(count pname)
+src/vs/macros.vs	2350	text	subs	(subs qname 0 n)
+src/vs/macros.vs	3931	class	number?	(number? init)
+src/vs/macros.vs	3961	class	number?	(number? init)
+src/vs/macros.vs	4400	text	get	(get descriptor (-fnth roles i) nil)
+src/vs/macros.vs	5391	text	.indexOf	(.indexOf nm "/")
+src/vs/macros.vs	5731	text	count	(count nm)
+src/vs/macros.vs	5732	text	subs	(subs nm 0 2)
+src/vs/macros.vs	5733	text	subs	(subs nm (- len 1))
+src/vs/macros.vs	7796	text	.indexOf	(.indexOf nm "__agg")
+src/vs/macros.vs	7819	text	.indexOf	(.indexOf nm "__agg")
+src/vs/macros.vs	7944	text	.indexOf	(.indexOf nm ".")
+src/vs/macros.vs	7973	text	.indexOf	(.indexOf nm "__agg")
+src/vs/macros.vs	8235	text	.indexOf	(.indexOf pname "__agg")
+src/vs/macros.vs	8267	text	count	(count suffix)
+src/vs/macros.vs	8274	text	count	(count q)
+src/vs/macros.vs	8275	text	subs	(subs q (- (count q) sl))
+src/vs/macros.vs	8275	text	count	(count q)
+src/vs/wasm/backend.vs	69	declare	declare	rt-pos-link
+src/vs/wasm/backend.vs	158	declare	declare	__vs-session-exec?
+src/vs/wasm/backend.vs	355	text	count	(count lb)
+src/vs/wasm/backend.vs	382	text	nth	(nth lb i)
+src/vs/wasm/backend.vs	402	bits	bit-and	(bit-and n 7)
+src/vs/wasm/backend.vs	402	bits	bit-or	(bit-or n 1)
+src/vs/wasm/backend.vs	553	declare	declare	__vs-lit-intern
+src/vs/wasm/backend.vs	746	bits	bit-and	(bit-and (unsigned-bit-shift-right (frame-slot-int s (bit-or (+ (bit-shift-right
+src/vs/wasm/backend.vs	746	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right (frame-slot-int s (bit-or (+ (bit-shift-right i 2) 0.0
+src/vs/wasm/backend.vs	746	toint32	bit-or	(bit-or (+ (bit-shift-right i 2) 0.0) 0)
+src/vs/wasm/backend.vs	746	bits	bit-shift-right	(bit-shift-right i 2)
+src/vs/wasm/backend.vs	746	class	0.0	0.0
+src/vs/wasm/backend.vs	747	bits	bit-and	(bit-and i 3)
+src/vs/wasm/backend.vs	748	bits	bit-and	(bit-and (frame-slot-int s 0) 255)
+src/vs/wasm/backend.vs	751	class	0.0	0.0
+src/vs/wasm/backend.vs	754	byte	byte	(byte i)
+src/vs/wasm/backend.vs	756	class	10.0	10.0
+src/vs/wasm/backend.vs	758	class	0.0	0.0
+src/vs/wasm/backend.vs	1127	bits	bit-shift-right	(bit-shift-right ak 3)
+src/vs/wasm/backend.vs	1128	bits	bit-and	(bit-and ak 7)
+src/vs/wasm/backend.vs	1600	bits	bit-shift-right	(bit-shift-right ak 3)
+src/vs/wasm/backend.vs	1915	text	nth	(nth r 1)
+src/vs/wasm/backend.vs	1915	text	nth	(nth r 0)
+src/vs/wasm/backend.vs	2621	toint32	bit-or	(bit-or node 0)
+src/vs/wasm/backend.vs	4101	text	subs	(subs "make-fn-value " 0 13)
+src/vs/wasm/backend.vs	4116	bits	bit-and	(bit-and argc 1)
+src/vs/analyzer_scope.vs	50	declare	declare	reader-symbol-meta
+src/vs/analyzer_scope.vs	50	declare	declare	scope-frame-abs
+src/vs/analyzer_scope.vs	50	declare	declare	ns-context-abs
+src/vs/analyzer_scope.vs	50	declare	declare	frame-create-form
+src/vs/analyzer_scope.vs	311	text	count	(count v)
+src/vs/analyzer_scope.vs	313	text	nth	(nth v i)
+src/vs/analyzer_scope.vs	327	text	count	(count cp)
+src/vs/analyzer_scope.vs	331	text	nth	(nth cp i)
+src/vs/analyzer_scope.vs	337	text	count	(count d)
+src/vs/analyzer_scope.vs	337	text	subs	(subs d 0 4)
+src/vs/analyzer_scope.vs	351	text	count	(count cp)
+src/vs/analyzer_scope.vs	351	text	nth	(nth cp j)
+src/vs/analyzer_scope.vs	412	text	subs	(subs x 0 13)
+src/vs/analyzer_scope.vs	413	text	subs	(subs x 13 (string-length x))
+src/vs/analyzer_scope.vs	544	text	subs	(subs nm (+ i 1))
+src/vs/analyzer_scope.vs	565	text	subs	(subs s i (+ i 1))
+src/vs/analyzer_scope.vs	582	text	subs	(subs nm (+ i 1))
+src/vs/analyzer_scope.vs	993	bits	bit-and	(bit-and w 255)
+src/vs/analyzer_scope.vs	994	bits	bit-and	(bit-and w 65535)
+src/vs/analyzer_scope.vs	995	bits	bit-and	(bit-and w 16777215)
+src/vs/analyzer_scope.vs	997	bits	bit-and	(bit-and (bit-xor (* h 31) w) 16777215)
+src/vs/analyzer_scope.vs	997	bits	bit-xor	(bit-xor (* h 31) w)
+src/vs/analyzer_scope.vs	1005	bits	bit-and	(bit-and (-name-hash k) m)
+src/vs/analyzer_scope.vs	1009	bits	bit-and	(bit-and (+ j 1) m)
+src/vs/analyzer_scope.vs	1124	toint32	bit-or	(bit-or (+ i 0.0) 0)
+src/vs/analyzer_scope.vs	1124	class	0.0	0.0
+src/vs/analyzer_scope.vs	1195	text	subs	(subs x 0 10)
+src/vs/analyzer_scope.vs	1196	text	subs	(subs x 10 (string-length x))
+src/vs/analyzer_scope.vs	1246	toint32	bit-or	(bit-or (+ i 0.0) 0)
+src/vs/analyzer_scope.vs	1246	class	0.0	0.0
+src/vs/analyzer_scope.vs	1371	toint32	bit-or	(bit-or (+ i 0.0) 0)
+src/vs/analyzer_scope.vs	1371	class	0.0	0.0
+src/vs/ir.vs	77	declare	declare	reader-accum-new
+src/vs/ir.vs	77	declare	declare	reader-accum-push
+src/vs/ir.vs	78	declare	declare	ir-fn-meta
+src/vs/ir.vs	78	declare	declare	quote-coll-tag
+src/vs/ir.vs	78	declare	declare	host-type-of
+src/vs/ir.vs	78	declare	declare	type-def-get
+src/vs/ir.vs	78	declare	declare	loop-budget
+src/vs/ir.vs	78	declare	declare	string-local-get
+src/vs/ir.vs	78	declare	declare	string-slab-get
+src/vs/ir.vs	503	text	count	(count vec)
+src/vs/ir.vs	508	text	nth	(nth vec i)
+src/vs/ir.vs	541	text	get	(get meta "zone")
+src/vs/ir.vs	710	bits	bit-and	(bit-and x 255)
+src/vs/ir.vs	711	bits	bit-and	(bit-and (unsigned-bit-shift-right x 8) 255)
+src/vs/ir.vs	711	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right x 8)
+src/vs/ir.vs	712	bits	bit-and	(bit-and (unsigned-bit-shift-right x 16) 255)
+src/vs/ir.vs	712	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right x 16)
+src/vs/ir.vs	713	bits	bit-and	(bit-and (unsigned-bit-shift-right x 24) 255)
+src/vs/ir.vs	713	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right x 24)
+src/vs/ir.vs	916	bits	bit-and	(bit-and b 255)
+src/vs/ir.vs	925	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w 8)
+src/vs/ir.vs	926	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w 16)
+src/vs/ir.vs	927	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w 24)
+src/vs/ir.vs	939	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right cp 6)
+src/vs/ir.vs	940	bits	bit-and	(bit-and cp 63)
+src/vs/ir.vs	943	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right cp 12)
+src/vs/ir.vs	944	bits	bit-and	(bit-and (unsigned-bit-shift-right cp 6) 63)
+src/vs/ir.vs	944	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right cp 6)
+src/vs/ir.vs	945	bits	bit-and	(bit-and cp 63)
+src/vs/ir.vs	949	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right cp 18)
+src/vs/ir.vs	950	bits	bit-and	(bit-and (unsigned-bit-shift-right cp 12) 63)
+src/vs/ir.vs	950	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right cp 12)
+src/vs/ir.vs	951	bits	bit-and	(bit-and (unsigned-bit-shift-right cp 6) 63)
+src/vs/ir.vs	951	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right cp 6)
+src/vs/ir.vs	952	bits	bit-and	(bit-and cp 63)
+src/vs/ir.vs	967	bits	bit-shift-left	(bit-shift-left (unsigned-bit-shift-right (+ n 72) 6) 6)
+src/vs/ir.vs	967	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right (+ n 72) 6)
+src/vs/ir.vs	977	bits	bit-and	(bit-and (unsigned-bit-shift-right (unsigne
+src/vs/ir.vs	977	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right (unsigned-bit-shi
+src/vs/ir.vs	978	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 29)
+src/vs/ir.vs	980	bits	bit-and	(bit-and (unsigned-bit-shift-right (bit-shi
+src/vs/ir.vs	980	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right (bit-shift-left n
+src/vs/ir.vs	981	bits	bit-shift-left	(bit-shift-left n 3)
+src/vs/ir.vs	996	wide	+	(+ base (bit-shift-left j 2))
+src/vs/ir.vs	996	bits	bit-shift-left	(bit-shift-left j 2)
+src/vs/ir.vs	997	bits	bit-or	(bit-or (bit-shift-left (bit-and (-ir-hb-byte buf n p) 255) 24) (bit
+src/vs/ir.vs	997	bits	bit-shift-left	(bit-shift-left (bit-and (-ir-hb-byte buf n p) 255) 24)
+src/vs/ir.vs	997	bits	bit-and	(bit-and (-ir-hb-byte buf n p) 255)
+src/vs/ir.vs	998	bits	bit-or	(bit-or (bit-shift-left (bit-and (-ir-hb-byte buf n (+ p 1)) 255) 16)
+src/vs/ir.vs	998	bits	bit-shift-left	(bit-shift-left (bit-and (-ir-hb-byte buf n (+ p 1)) 255) 16)
+src/vs/ir.vs	998	bits	bit-and	(bit-and (-ir-hb-byte buf n (+ p 1)) 255)
+src/vs/ir.vs	999	bits	bit-or	(bit-or (bit-shift-left (bit-and (-ir-hb-byte buf n (+ p 2)) 255) 8)
+src/vs/ir.vs	999	bits	bit-shift-left	(bit-shift-left (bit-and (-ir-hb-byte buf n (+ p 2)) 255) 8)
+src/vs/ir.vs	999	bits	bit-and	(bit-and (-ir-hb-byte buf n (+ p 2)) 255)
+src/vs/ir.vs	1000	bits	bit-and	(bit-and (-ir-hb-byte buf n (+ p 3)) 255)
+src/vs/ir.vs	1022	class	0.0	0.0
+src/vs/ir.vs	1024	class	0.0	0.0
+src/vs/ir.vs	1030	bits	bit-or	(bit-or (unsigned-bit-shift-right x k) (bit-shift-left x (- 32 k)))
+src/vs/ir.vs	1030	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right x k)
+src/vs/ir.vs	1030	bits	bit-shift-left	(bit-shift-left x (- 32 k))
+src/vs/ir.vs	1064	bits	bit-and	(bit-and (unsigned-bit-shift-right w (* k 4)) 15)
+src/vs/ir.vs	1064	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w (* k 4))
+src/vs/ir.vs	1083	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right (-ir-pad-len n) 6)
+src/vs/ir.vs	1093	bits	bit-shift-left	(bit-shift-left blk 6)
+src/vs/ir.vs	1106	bits	bit-xor	(bit-xor (bit-xor (-ir-rotr e 6) (-ir-rotr e 11)) (-ir-rotr e 25))
+src/vs/ir.vs	1106	bits	bit-xor	(bit-xor (-ir-rotr e 6) (-ir-rotr e 11))
+src/vs/ir.vs	1107	bits	bit-xor	(bit-xor (bit-and e f) (bit-and (bit-xor e -1) g))
+src/vs/ir.vs	1107	bits	bit-and	(bit-and e f)
+src/vs/ir.vs	1107	bits	bit-and	(bit-and (bit-xor e -1) g)
+src/vs/ir.vs	1107	bits	bit-xor	(bit-xor e -1)
+src/vs/ir.vs	1109	bits	bit-xor	(bit-xor (bit-xor (-ir-rotr a 2) (-ir-rotr a 13)) (-ir-rotr a 22))
+src/vs/ir.vs	1109	bits	bit-xor	(bit-xor (-ir-rotr a 2) (-ir-rotr a 13))
+src/vs/ir.vs	1110	bits	bit-xor	(bit-xor (bit-xor (bit-and a b) (bit-and a c)) (bit-and b c))
+src/vs/ir.vs	1110	bits	bit-xor	(bit-xor (bit-and a b) (bit-and a c))
+src/vs/ir.vs	1110	bits	bit-and	(bit-and a b)
+src/vs/ir.vs	1110	bits	bit-and	(bit-and a c)
+src/vs/ir.vs	1110	bits	bit-and	(bit-and b c)
+src/vs/ir.vs	1112	bits	bit-xor	(bit-xor (bit-xor (-ir-rotr w1 7) (-ir-rotr w1 18))
+src/vs/ir.vs	1112	bits	bit-xor	(bit-xor (-ir-rotr w1 7) (-ir-rotr w1 18))
+src/vs/ir.vs	1113	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w1 3)
+src/vs/ir.vs	1114	bits	bit-xor	(bit-xor (bit-xor (-ir-rotr w14 17) (-ir-rotr w14 19))
+src/vs/ir.vs	1114	bits	bit-xor	(bit-xor (-ir-rotr w14 17) (-ir-rotr w14 19))
+src/vs/ir.vs	1115	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right w14 10)
+src/vs/jit/runtime_abi.vs	46	declare	declare	mb-set-multi
+src/vs/jit/runtime_abi.vs	65	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	66	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	67	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	68	toint32	bit-or	(bit-or base 0)
+src/vs/jit/runtime_abi.vs	69	toint32	bit-or	(bit-or base 0)
+src/vs/jit/runtime_abi.vs	70	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	71	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	72	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	73	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	74	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	75	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	76	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	77	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	78	toint32	bit-or	(bit-or idx 0)
+src/vs/jit/runtime_abi.vs	376	declare	declare	__vs-session-exec?
+src/vs/jit/runtime_abi.vs	1301	text	count	(count v)
+src/vs/jit/runtime_abi.vs	1302	text	nth	(nth v k)
+src/vs/jit/runtime_abi.vs	1325	text	nth	(nth vv k)
+src/vs/jit/runtime_abi.vs	1333	text	nth	(nth joined i)
+src/vs/jit/runtime_abi.vs	1363	text	nth	(nth cx 0)
+src/vs/jit/runtime_abi.vs	1364	text	nth	(nth cx 1)
+src/vs/jit/runtime_abi.vs	1365	text	nth	(nth cx 2)
+src/vs/jit/runtime_abi.vs	1366	text	nth	(nth cx 3)
+src/vs/jit/runtime_abi.vs	1367	text	nth	(nth cx 4)
+src/vs/jit/runtime_abi.vs	1368	text	nth	(nth cx 5)
+src/vs/jit/wasm_builder.vs	55	class	1.0	1.0
+src/vs/jit/wasm_builder.vs	55	class	2.0	2.0
+src/vs/jit/wasm_builder.vs	56	class	1.0	1.0
+src/vs/jit/wasm_builder.vs	71	div	/	(/ 1.0 x)
+src/vs/jit/wasm_builder.vs	71	class	1.0	1.0
+src/vs/jit/wasm_builder.vs	75	class	1.0	1.0
+src/vs/jit/wasm_builder.vs	78	class	2.0	2.0
+src/vs/jit/wasm_builder.vs	79	class	1.0	1.0
+src/vs/jit/wasm_builder.vs	79	class	2.0	2.0
+src/vs/jit/wasm_builder.vs	83	class	1.0	1.0
+src/vs/jit/wasm_builder.vs	88	toint32	bit-or	(bit-or (* m (wasm-buffer-pow2 -32)) 0)
+src/vs/jit/wasm_builder.vs	93	bits	bit-or	(bit-or (bit-or (if neg -2147483648 0) (bit-shift-left biased 20)) m-hi)
+src/vs/jit/wasm_builder.vs	93	bits	bit-or	(bit-or (if neg -2147483648 0) (bit-shift-left biased 20))
+src/vs/jit/wasm_builder.vs	93	bits	bit-shift-left	(bit-shift-left biased 20)
+src/vs/jit/wasm_builder.vs	94	toint32	bit-or	(bit-or (if (>= m-lo (wasm-buffer-pow2 31)) (- m-lo (wasm-buffer-pow2 32)) m-lo)
+src/vs/jit/wasm_builder.vs	150	text	nth	(nth wbuf-slot-names i)
+src/vs/jit/wasm_builder.vs	158	toint32	bit-or	(bit-or (+ i 0.0) 0)
+src/vs/jit/wasm_builder.vs	158	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	167	bits	bit-and	(bit-and (bit-shift-right w (* 8 k)) 0xff)
+src/vs/jit/wasm_builder.vs	167	bits	bit-shift-right	(bit-shift-right w (* 8 k))
+src/vs/jit/wasm_builder.vs	173	wide	+	(+ (- w (bit-and w (bit-shift-left 0xff sh))) (bit-shift-left (bit-and b 0xff) s
+src/vs/jit/wasm_builder.vs	173	bits	bit-and	(bit-and w (bit-shift-left 0xff sh))
+src/vs/jit/wasm_builder.vs	173	bits	bit-shift-left	(bit-shift-left 0xff sh)
+src/vs/jit/wasm_builder.vs	173	bits	bit-shift-left	(bit-shift-left (bit-and b 0xff) sh)
+src/vs/jit/wasm_builder.vs	173	bits	bit-and	(bit-and b 0xff)
+src/vs/jit/wasm_builder.vs	177	bits	bit-shift-right	(bit-shift-right i 13)
+src/vs/jit/wasm_builder.vs	196	toint32	bit-or	(bit-or (+ k 0.0) 0)
+src/vs/jit/wasm_builder.vs	196	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	198	toint32	bit-or	(bit-or (+ k 0.0) 0)
+src/vs/jit/wasm_builder.vs	198	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	203	toint32	bit-or	(bit-or (+ ci 0.0) 0)
+src/vs/jit/wasm_builder.vs	203	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	210	toint32	bit-or	(bit-or (+ ci 0.0) 0)
+src/vs/jit/wasm_builder.vs	210	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	214	bits	bit-shift-right	(bit-shift-right i 2)
+src/vs/jit/wasm_builder.vs	223	toint32	bit-or	(bit-or (+ k 0.0) 0)
+src/vs/jit/wasm_builder.vs	223	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	224	toint32	bit-or	(bit-or (+ k 0.0) 0)
+src/vs/jit/wasm_builder.vs	224	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	233	bits	bit-shift-right	(bit-shift-right i 13)
+src/vs/jit/wasm_builder.vs	237	bits	bit-and	(bit-and len 8191)
+src/vs/jit/wasm_builder.vs	238	bits	bit-shift-right	(bit-shift-right j 2)
+src/vs/jit/wasm_builder.vs	241	bits	bit-shift-left	(bit-shift-left (bit-and j 3) 3)
+src/vs/jit/wasm_builder.vs	241	bits	bit-and	(bit-and j 3)
+src/vs/jit/wasm_builder.vs	243	bits	bit-or	(bit-or (bit-and old (bit-xor -1 (bit-shift-left 255 sh))) (bit-shift-left (bit-
+src/vs/jit/wasm_builder.vs	243	bits	bit-and	(bit-and old (bit-xor -1 (bit-shift-left 255 sh)))
+src/vs/jit/wasm_builder.vs	243	bits	bit-xor	(bit-xor -1 (bit-shift-left 255 sh))
+src/vs/jit/wasm_builder.vs	243	bits	bit-shift-left	(bit-shift-left 255 sh)
+src/vs/jit/wasm_builder.vs	243	bits	bit-shift-left	(bit-shift-left (bit-and b 255) sh)
+src/vs/jit/wasm_builder.vs	243	bits	bit-and	(bit-and b 255)
+src/vs/jit/wasm_builder.vs	249	bits	bit-and	(bit-and i 8191)
+src/vs/jit/wasm_builder.vs	250	bits	bit-shift-right	(bit-shift-right j 2)
+src/vs/jit/wasm_builder.vs	250	bits	bit-and	(bit-and j 3)
+src/vs/jit/wasm_builder.vs	253	bits	bit-and	(bit-and i 8191)
+src/vs/jit/wasm_builder.vs	254	bits	bit-shift-right	(bit-shift-right j 2)
+src/vs/jit/wasm_builder.vs	257	bits	bit-shift-left	(bit-shift-left (bit-and j 3) 3)
+src/vs/jit/wasm_builder.vs	257	bits	bit-and	(bit-and j 3)
+src/vs/jit/wasm_builder.vs	259	bits	bit-or	(bit-or (bit-and old (bit-xor -1 (bit-shift-left 255 sh))) (bit-shift-left (bit-
+src/vs/jit/wasm_builder.vs	259	bits	bit-and	(bit-and old (bit-xor -1 (bit-shift-left 255 sh)))
+src/vs/jit/wasm_builder.vs	259	bits	bit-xor	(bit-xor -1 (bit-shift-left 255 sh))
+src/vs/jit/wasm_builder.vs	259	bits	bit-shift-left	(bit-shift-left 255 sh)
+src/vs/jit/wasm_builder.vs	259	bits	bit-shift-left	(bit-shift-left (bit-and b 255) sh)
+src/vs/jit/wasm_builder.vs	259	bits	bit-and	(bit-and b 255)
+src/vs/jit/wasm_builder.vs	265	bits	bit-shift-right	(bit-shift-right (+ len 3) 2)
+src/vs/jit/wasm_builder.vs	272	bits	bit-shift-right	(bit-shift-right (bit-and i 8191) 2)
+src/vs/jit/wasm_builder.vs	272	bits	bit-and	(bit-and i 8191)
+src/vs/jit/wasm_builder.vs	298	toint32	bit-or	(bit-or (+ si 0.0) 0)
+src/vs/jit/wasm_builder.vs	298	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	299	toint32	bit-or	(bit-or (+ si 0.0) 0)
+src/vs/jit/wasm_builder.vs	299	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	309	toint32	bit-or	(bit-or (+ t 0.0) 0)
+src/vs/jit/wasm_builder.vs	309	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	309	toint32	bit-or	(bit-or (+ t 0.0) 0)
+src/vs/jit/wasm_builder.vs	309	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	311	toint32	bit-or	(bit-or (+ si 0.0) 0)
+src/vs/jit/wasm_builder.vs	311	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	332	toint32	bit-or	(bit-or (+ si 0.0) 0)
+src/vs/jit/wasm_builder.vs	332	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	333	toint32	bit-or	(bit-or (+ si 0.0) 0)
+src/vs/jit/wasm_builder.vs	333	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	341	toint32	bit-or	(bit-or (+ t 0.0) 0)
+src/vs/jit/wasm_builder.vs	341	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	341	toint32	bit-or	(bit-or (+ t 0.0) 0)
+src/vs/jit/wasm_builder.vs	341	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	343	toint32	bit-or	(bit-or (+ si 0.0) 0)
+src/vs/jit/wasm_builder.vs	343	class	0.0	0.0
+src/vs/jit/wasm_builder.vs	365	text	nth	(nth b 0)
+src/vs/jit/wasm_builder.vs	366	text	nth	(nth b 1)
+src/vs/jit/wasm_builder.vs	367	bits	bit-and	(bit-and lo 0xff)
+src/vs/jit/wasm_builder.vs	368	bits	bit-and	(bit-and (bit-shift-right lo 8) 0xff)
+src/vs/jit/wasm_builder.vs	368	bits	bit-shift-right	(bit-shift-right lo 8)
+src/vs/jit/wasm_builder.vs	369	bits	bit-and	(bit-and (bit-shift-right lo 16) 0xff)
+src/vs/jit/wasm_builder.vs	369	bits	bit-shift-right	(bit-shift-right lo 16)
+src/vs/jit/wasm_builder.vs	370	bits	bit-and	(bit-and (bit-shift-right lo 24) 0xff)
+src/vs/jit/wasm_builder.vs	370	bits	bit-shift-right	(bit-shift-right lo 24)
+src/vs/jit/wasm_builder.vs	371	bits	bit-and	(bit-and hi 0xff)
+src/vs/jit/wasm_builder.vs	372	bits	bit-and	(bit-and (bit-shift-right hi 8) 0xff)
+src/vs/jit/wasm_builder.vs	372	bits	bit-shift-right	(bit-shift-right hi 8)
+src/vs/jit/wasm_builder.vs	373	bits	bit-and	(bit-and (bit-shift-right hi 16) 0xff)
+src/vs/jit/wasm_builder.vs	373	bits	bit-shift-right	(bit-shift-right hi 16)
+src/vs/jit/wasm_builder.vs	374	bits	bit-and	(bit-and (bit-shift-right hi 24) 0xff)
+src/vs/jit/wasm_builder.vs	374	bits	bit-shift-right	(bit-shift-right hi 24)
+src/vs/jit/wasm_builder.vs	412	bits	bit-and	(bit-and n 0x7f)
+src/vs/jit/wasm_builder.vs	413	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 7)
+src/vs/jit/wasm_builder.vs	416	bits	bit-or	(bit-or b 0x80)
+src/vs/jit/wasm_builder.vs	428	bits	bit-or	(bit-or (bit-and v 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	428	bits	bit-and	(bit-and v 0x7f)
+src/vs/jit/wasm_builder.vs	429	bits	bit-or	(bit-or (bit-and (unsigned-bit-shift-right v 7) 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	429	bits	bit-and	(bit-and (unsigned-bit-shift-right v 7) 0x7f)
+src/vs/jit/wasm_builder.vs	429	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right v 7)
+src/vs/jit/wasm_builder.vs	430	bits	bit-or	(bit-or (bit-and (unsigned-bit-shift-right v 14) 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	430	bits	bit-and	(bit-and (unsigned-bit-shift-right v 14) 0x7f)
+src/vs/jit/wasm_builder.vs	430	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right v 14)
+src/vs/jit/wasm_builder.vs	431	bits	bit-or	(bit-or (bit-and (unsigned-bit-shift-right v 21) 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	431	bits	bit-and	(bit-and (unsigned-bit-shift-right v 21) 0x7f)
+src/vs/jit/wasm_builder.vs	431	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right v 21)
+src/vs/jit/wasm_builder.vs	432	bits	bit-and	(bit-and (unsigned-bit-shift-right v 28) 0x0f)
+src/vs/jit/wasm_builder.vs	432	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right v 28)
+src/vs/jit/wasm_builder.vs	447	bits	bit-or	(bit-or (bit-and n 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	447	bits	bit-and	(bit-and n 0x7f)
+src/vs/jit/wasm_builder.vs	448	bits	bit-or	(bit-or (bit-and (unsigned-bit-shift-right n 7) 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	448	bits	bit-and	(bit-and (unsigned-bit-shift-right n 7) 0x7f)
+src/vs/jit/wasm_builder.vs	448	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 7)
+src/vs/jit/wasm_builder.vs	449	bits	bit-or	(bit-or (bit-and (unsigned-bit-shift-right n 14) 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	449	bits	bit-and	(bit-and (unsigned-bit-shift-right n 14) 0x7f)
+src/vs/jit/wasm_builder.vs	449	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 14)
+src/vs/jit/wasm_builder.vs	450	bits	bit-or	(bit-or (bit-and (unsigned-bit-shift-right n 21) 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	450	bits	bit-and	(bit-and (unsigned-bit-shift-right n 21) 0x7f)
+src/vs/jit/wasm_builder.vs	450	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 21)
+src/vs/jit/wasm_builder.vs	451	bits	bit-and	(bit-and (unsigned-bit-shift-right n 28) 0x7f)
+src/vs/jit/wasm_builder.vs	451	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 28)
+src/vs/jit/wasm_builder.vs	461	bits	bit-and	(bit-and n 0x7f)
+src/vs/jit/wasm_builder.vs	462	bits	bit-shift-right	(bit-shift-right n 7)
+src/vs/jit/wasm_builder.vs	463	bits	bit-and	(bit-and b 0x40)
+src/vs/jit/wasm_builder.vs	468	bits	bit-or	(bit-or b 0x80)
+src/vs/jit/wasm_builder.vs	555	bits	bit-and	(bit-and n 7)
+src/vs/jit/wasm_builder.vs	556	bits	bit-or	(bit-or n 1)
+src/vs/jit/wasm_builder.vs	642	text	count	(count param-types)
+src/vs/jit/wasm_builder.vs	693	bits	bit-or	(bit-or (bit-and v 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	693	bits	bit-and	(bit-and v 0x7f)
+src/vs/jit/wasm_builder.vs	694	bits	bit-or	(bit-or (bit-and (unsigned-bit-shift-right v 7) 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	694	bits	bit-and	(bit-and (unsigned-bit-shift-right v 7) 0x7f)
+src/vs/jit/wasm_builder.vs	694	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right v 7)
+src/vs/jit/wasm_builder.vs	695	bits	bit-or	(bit-or (bit-and (unsigned-bit-shift-right v 14) 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	695	bits	bit-and	(bit-and (unsigned-bit-shift-right v 14) 0x7f)
+src/vs/jit/wasm_builder.vs	695	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right v 14)
+src/vs/jit/wasm_builder.vs	696	bits	bit-or	(bit-or (bit-and (unsigned-bit-shift-right v 21) 0x7f) 0x80)
+src/vs/jit/wasm_builder.vs	696	bits	bit-and	(bit-and (unsigned-bit-shift-right v 21) 0x7f)
+src/vs/jit/wasm_builder.vs	696	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right v 21)
+src/vs/jit/wasm_builder.vs	697	bits	bit-and	(bit-and (unsigned-bit-shift-right v 28) 0x7f)
+src/vs/jit/wasm_builder.vs	697	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right v 28)
+src/vs/jit/wasm_builder.vs	731	text	nth	(nth positions 0)
+src/vs/jit/wasm_builder.vs	732	text	nth	(nth positions 1)
+src/vs/jit/wasm_builder.vs	733	text	nth	(nth positions 2)
+src/vs/jit/wasm_builder.vs	734	text	nth	(nth positions 3)
+src/vs/jit/wasm_builder.vs	760	text	count	(count bytes)
+src/vs/jit/wasm_builder.vs	770	text	count	(count functypes)
+src/vs/jit/wasm_builder.vs	773	text	nth	(nth functypes i)
+src/vs/jit/wasm_builder.vs	774	text	count	(count (nth ft 0))
+src/vs/jit/wasm_builder.vs	774	text	nth	(nth ft 0)
+src/vs/jit/wasm_builder.vs	774	text	count	(count (nth ft 1))
+src/vs/jit/wasm_builder.vs	774	text	nth	(nth ft 1)
+src/vs/jit/wasm_builder.vs	784	text	nth	(nth functypes i)
+src/vs/jit/wasm_builder.vs	786	text	count	(count (nth ft 0))
+src/vs/jit/wasm_builder.vs	786	text	nth	(nth ft 0)
+src/vs/jit/wasm_builder.vs	787	text	nth	(nth ft 0)
+src/vs/jit/wasm_builder.vs	788	text	count	(count (nth ft 1))
+src/vs/jit/wasm_builder.vs	788	text	nth	(nth ft 1)
+src/vs/jit/wasm_builder.vs	789	text	nth	(nth ft 1)
+src/vs/jit/wasm_builder.vs	819	text	nth	(nth positions 0)
+src/vs/jit/wasm_builder.vs	819	text	nth	(nth positions 1)
+src/vs/jit/wasm_builder.vs	848	text	nth	(nth positions 1)
+src/vs/jit/wasm_builder.vs	851	text	nth	(nth positions 0)
+src/vs/jit/wasm_builder.vs	867	text	nth	(nth positions 0)
+src/vs/jit/wasm_builder.vs	867	text	nth	(nth positions 1)
+src/vs/jit/wasm_builder.vs	873	text	count	(count typeidxs)
+src/vs/jit/wasm_builder.vs	881	text	nth	(nth typeidxs i)
+src/vs/jit/wasm_builder.vs	889	text	nth	(nth typeidxs i)
+src/vs/jit/wasm_builder.vs	932	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 7)
+src/vs/jit/wasm_builder.vs	934	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 7)
+src/vs/jit/wasm_builder.vs	962	text	nth	(nth body-positions 1)
+src/vs/jit/wasm_builder.vs	965	text	nth	(nth body-positions 0)
+src/vs/jit/wasm_builder.vs	968	text	nth	(nth positions 1)
+src/vs/jit/wasm_builder.vs	971	text	nth	(nth positions 0)
+src/vs/jit/wasm_builder.vs	977	text	count	(count funcidxs)
+src/vs/jit/wasm_builder.vs	987	text	nth	(nth funcidxs i)
+src/vs/jit/wasm_numtype.vs	71	text	nth	(nth node 0)
+src/vs/jit/wasm_numtype.vs	72	text	nth	(nth node 1)
+src/vs/jit/wasm_numtype.vs	83	text	nth	(nth node 2)
+src/vs/jit/wasm_numtype.vs	84	text	nth	(nth node 1)
+src/vs/jit/wasm_numtype.vs	85	text	nth	(nth node 2)
+src/vs/jit/wasm_numtype.vs	86	text	nth	(nth node 1)
+src/vs/jit/wasm_numtype.vs	87	text	nth	(nth node 2)
+src/vs/jit/wasm_numtype.vs	88	text	nth	(nth node 3)
+src/vs/jit/wasm_numtype.vs	89	text	nth	(nth node 1)
+src/vs/jit/wasm_numtype.vs	90	text	nth	(nth node 2)
+src/vs/jit/wasm_numtype.vs	217	text	count	(count binds)
+src/vs/jit/wasm_numtype.vs	220	text	nth	(nth binds i)
+src/vs/jit/wasm_numtype.vs	222	text	nth	(nth pair 1)
+src/vs/jit/wasm_numtype.vs	240	text	count	(count args)
+src/vs/jit/wasm_numtype.vs	243	text	nth	(nth args i)
+src/vs/jit/wasm_numtype.vs	359	text	count	(count args)
+src/vs/jit/wasm_numtype.vs	362	text	nth	(nth args i)
+src/vs/jit/wasm_numtype.vs	389	text	nth	(nth args 0)
+src/vs/jit/wasm_numtype.vs	395	text	nth	(nth args 1)
+src/vs/jit/wasm_numtype.vs	402	text	nth	(nth args 1)
+src/vs/jit/wasm_numtype.vs	409	text	nth	(nth args 1)
+src/vs/jit/wasm_numtype.vs	418	text	nth	(nth args 1)
+src/vs/jit/wasm_numtype.vs	430	class	1.0	1.0
+src/vs/jit/wasm_numtype.vs	447	class	0.0	0.0
+src/vs/reader.vs	73	declare	declare	make-reader
+src/vs/reader.vs	73	declare	declare	make-reader-all
+src/vs/reader.vs	73	declare	declare	reader-accum-new
+src/vs/reader.vs	73	declare	declare	reader-accum-push
+src/vs/reader.vs	73	declare	declare	tagFloat
+src/vs/reader.vs	73	declare	declare	decimal-to-double
+src/vs/reader.vs	74	declare	declare	cursor-slice
+src/vs/reader.vs	74	declare	declare	splice-unwrap
+src/vs/reader.vs	74	declare	declare	eof-sentinel
+src/vs/reader.vs	74	declare	declare	reader-error!
+src/vs/reader.vs	74	declare	declare	eof-error!
+src/vs/reader.vs	74	declare	declare	make-list
+src/vs/reader.vs	74	declare	declare	make-vector
+src/vs/reader.vs	75	declare	declare	eof-error-after-hash!
+src/vs/reader.vs	75	declare	declare	reader-symbol
+src/vs/reader.vs	75	declare	declare	skip-sentinel
+src/vs/reader.vs	75	declare	declare	cursor-advance
+src/vs/reader.vs	75	declare	declare	ratio-literal
+src/vs/reader.vs	75	declare	declare	bigint-literal
+src/vs/reader.vs	76	declare	declare	regex-literal
+src/vs/reader.vs	76	declare	declare	float-infinity
+src/vs/reader.vs	76	declare	declare	float-neg-infinity
+src/vs/reader.vs	76	declare	declare	float-nan
+src/vs/reader.vs	76	declare	declare	splice-wrap
+src/vs/reader.vs	381	text	count	(count tag)
+src/vs/reader.vs	381	text	subs	(subs tag i (+ i 1))
+src/vs/reader.vs	634	text	count	(count t)
+src/vs/reader.vs	635	text	subs	(subs t (- n 1) n)
+src/vs/reader.vs	635	text	subs	(subs t 0 (- n 1))
+src/vs/reader.vs	646	class	0.0	0.0
+src/vs/reader.vs	700	text	count	(count digits)
+src/vs/reader.vs	700	text	subs	(subs digits 0 1)
+src/vs/reader.vs	702	text	count	(count digits)
+src/vs/reader.vs	705	text	subs	(subs digits i (+ i 1))
+src/vs/reader.vs	716	text	count	(count s)
+src/vs/reader.vs	718	toint32	bit-or	(bit-or (vs-parse-radix (subs s (- i 1) i) 10) 0)
+src/vs/reader.vs	718	text	subs	(subs s (- i 1) i)
+src/vs/reader.vs	720	toint32	bit-or	(bit-or (/ t 10) 0)
+src/vs/reader.vs	720	div	/	(/ t 10)
+src/vs/reader.vs	722	text	subs	(subs vs-dec-table r (+ r 1))
+src/vs/reader.vs	725	text	count	(count digits)
+src/vs/reader.vs	728	toint32	bit-or	(bit-or (vs-parse-radix (subs digits i (+ i 1)) radix) 0)
+src/vs/reader.vs	728	text	subs	(subs digits i (+ i 1))
+src/vs/reader.vs	732	text	count	(count dec)
+src/vs/reader.vs	740	toint32	bit-or	(bit-or (vs-parse-radix (subs dec i (+ i 1)) 10) 0)
+src/vs/reader.vs	740	text	subs	(subs dec i (+ i 1))
+src/vs/reader.vs	741	toint32	bit-or	(bit-or (vs-parse-radix (subs lim i (+ i 1)) 10) 0)
+src/vs/reader.vs	741	text	subs	(subs lim i (+ i 1))
+src/vs/reader.vs	764	text	subs	(subs s-int (count s-sign))
+src/vs/reader.vs	764	text	count	(count s-sign)
+src/vs/reader.vs	827	text	subs	(subs s-int (count s-sign))
+src/vs/reader.vs	827	text	count	(count s-sign)
+src/vs/reader.vs	857	text	subs	(subs s 0 1)
+src/vs/reader.vs	857	text	subs	(subs s 0 1)
+src/vs/reader.vs	857	text	subs	(subs s 1)
+src/vs/reader.vs	858	text	count	(count t)
+src/vs/reader.vs	858	text	subs	(subs t 0 1)
+src/vs/reader.vs	858	text	subs	(subs t 1 2)
+src/vs/reader.vs	858	text	subs	(subs t 1 2)
+src/vs/reader.vs	862	text	subs	(subs tok 0 1)
+src/vs/reader.vs	865	text	subs	(subs tok i)
+src/vs/reader.vs	908	text	count	(count nxt)
+src/vs/reader.vs	909	text	subs	(subs nxt 0 1)
+src/vs/reader.vs	909	text	subs	(subs nxt 1 5)
+src/vs/reader.vs	910	text	subs	(subs nxt 1 5)
+src/vs/reader.vs	996	text	count	(count token)
+src/vs/reader.vs	997	text	subs	(subs token i (+ i 1))
+src/vs/reader.vs	1006	text	subs	(subs token (+ slash 1) (count token))
+src/vs/reader.vs	1006	text	count	(count token)
+src/vs/reader.vs	1006	text	subs	(subs token 0 slash)
+src/vs/reader.vs	1011	text	subs	(subs token (+ slash 1) (count token))
+src/vs/reader.vs	1011	text	count	(count token)
+src/vs/reader.vs	1011	text	subs	(subs token 0 slash)
+src/vs/reader.vs	1025	text	.indexOf	(.indexOf token "/")
+src/vs/reader.vs	1027	text	.substring	(.substring token (+ slash 1))
+src/vs/reader.vs	1027	text	.substring	(.substring token 0 slash)
+src/vs/reader.vs	1192	print	str	(str "%" (+ i 1))
+src/vs/reader.vs	1210	text	.substring	(.substring xn 1)
+src/vs/reader.vs	1270	text	count	(count n)
+src/vs/reader.vs	1275	text	subs	(subs n 1 2)
+src/vs/reader.vs	1279	text	subs	(subs n i (+ i 1))
+src/vs/reader.vs	1288	text	count	(count n)
+src/vs/reader.vs	1288	text	subs	(subs n 0 1)
+src/vs/reader.vs	1385	wide	+	(+ (bit-shift-left r 1) (bit-and (bit-shift-right m i) 1))
+src/vs/reader.vs	1385	bits	bit-shift-left	(bit-shift-left r 1)
+src/vs/reader.vs	1385	bits	bit-and	(bit-and (bit-shift-right m i) 1)
+src/vs/reader.vs	1385	bits	bit-shift-right	(bit-shift-right m i)
+src/vs/reader.vs	1387	wide	+	(+ (bit-shift-left q 1) 1)
+src/vs/reader.vs	1387	bits	bit-shift-left	(bit-shift-left q 1)
+src/vs/reader.vs	1388	bits	bit-shift-left	(bit-shift-left q 1)
+src/vs/reader.vs	1392	text	.substring	(.substring form from to)
+src/vs/reader.vs	1424	text	subs	(subs s p (+ p 1))
+src/vs/reader.vs	1426	text	subs	(subs (str (subs s (+ p 1) e) "00") 0 3)
+src/vs/reader.vs	1426	text	subs	(subs s (+ p 1) e)
+src/vs/reader.vs	1429	text	subs	(subs s p (+ p 1))
+src/vs/reader.vs	1431	text	subs	(subs s (+ p 1) (+ p 3))
+src/vs/reader.vs	1437	text	subs	(subs s p n)
+src/vs/reader.vs	1439	text	subs	(subs s p (+ p 1))
+src/vs/reader.vs	1439	text	subs	(subs s p (+ p 1))
+src/vs/reader.vs	1441	text	subs	(subs s (+ p 3) (+ p 4))
+src/vs/reader.vs	1443	text	subs	(subs s p (+ p 1))
+src/vs/reader.vs	1444	text	subs	(subs s (+ p 1) (+ p 3))
+src/vs/reader.vs	1445	text	subs	(subs s (+ p 4) (+ p 6))
+src/vs/reader.vs	1452	text	nth	(nth g 0)
+src/vs/reader.vs	1452	text	nth	(nth g 1)
+src/vs/reader.vs	1456	text	count	(count f)
+src/vs/reader.vs	1456	text	nth	(nth f i)
+src/vs/reader.vs	1465	toint32	bit-or	(bit-or ms 0)
+src/vs/reader.vs	1469	text	count	(count s)
+src/vs/reader.vs	1471	text	subs	(subs s 0 4)
+src/vs/reader.vs	1475	text	nth	(nth r 0)
+src/vs/reader.vs	1476	text	nth	(nth r 1)
+src/vs/reader.vs	1477	text	nth	(nth f 0)
+src/vs/reader.vs	1484	text	nth	(nth z 0)
+src/vs/reader.vs	1485	text	nth	(nth z 1)
+src/vs/reader.vs	1486	text	nth	(nth z 2)
+src/vs/reader.vs	1497	wide	*	(* (+ (instant-days y mo d) 0.0) 86400000)
+src/vs/reader.vs	1497	class	0.0	0.0
+src/vs/reader.vs	1498	wide	*	(* h 3600000)
+src/vs/reader.vs	1499	wide	*	(* zh 3600000)
+src/vs/reader.vs	1518	wide	*	(* (+ dnum 0.0) 86400000)
+src/vs/reader.vs	1518	class	0.0	0.0
+src/vs/reader.vs	1555	text	.charAt	(.charAt form 4)
+src/vs/reader.vs	1556	text	.charAt	(.charAt form 7)
+src/vs/reader.vs	1559	text	.substring	(.substring form 0 4)
+src/vs/reader.vs	1560	text	.substring	(.substring form 5 7)
+src/vs/reader.vs	1561	text	.substring	(.substring form 8 10)
+src/vs/reader.vs	1568	text	.charAt	(.charAt form 10)
+src/vs/reader.vs	1569	text	.charAt	(.charAt form 13)
+src/vs/reader.vs	1572	text	.substring	(.substring form 11 13)
+src/vs/reader.vs	1573	text	.substring	(.substring form 14 16)
+src/vs/reader.vs	1574	text	.charAt	(.charAt form 16)
+src/vs/reader.vs	1576	text	.substring	(.substring form 17 19)
+src/vs/reader.vs	1580	text	.charAt	(.charAt form p0)
+src/vs/reader.vs	1582	text	.substring	(.substring form (+ p0 1) fe)
+src/vs/reader.vs	1586	text	.substring	(.substring (str fdigits "00") 0 3)
+src/vs/reader.vs	1587	text	.charAt	(.charAt form p1)
+src/vs/reader.vs	1588	wide	*	(* hh 3600000)
+src/vs/reader.vs	1594	text	.charAt	(.charAt form (+ p1 3))
+src/vs/reader.vs	1599	wide	*	(* (vs-parse-radix (.substring form (+ p1 1) (+ p1 3)) 10) 3600000)
+src/vs/reader.vs	1599	text	.substring	(.substring form (+ p1 1) (+ p1 3))
+src/vs/reader.vs	1600	text	.substring	(.substring form (+ p1 4) (+ p1 6))
+src/vs/reader.vs	1652	text	count	(count fs)
+src/vs/reader.vs	1653	text	nth	(nth fs i)
+src/vs/reader.vs	1689	bits	bit-and	(bit-and n 1)
+src/vs/reader.vs	1692	bits	bit-and	(bit-and n 1)
+src/vs/reader.vs	1710	bits	bit-and	(bit-and (form-count pairs) 1)
+src/vs/reader.vs	1816	bits	bit-and	(bit-and (.-length arr) 1)
+src/vs/wasm/encode.vs	68	text	count	(count s)
+src/vs/wasm/encode.vs	76	text	subs	(subs s i (inc i))
+src/vs/wasm/encode.vs	375	toint32	bit-or	(bit-or n 0)
+src/vs/wasm/encode.vs	437	text	count	(count v)
+src/vs/wasm/encode.vs	439	class	0.0	0.0
+src/vs/wasm/encode.vs	441	class	16.0	16.0
+src/vs/wasm/encode.vs	457	class	-1.0	-1.0
+src/vs/wasm/encode.vs	458	text	count	(count v)
+src/vs/wasm/encode.vs	458	text	subs	(subs v 0 1)
+src/vs/wasm/encode.vs	458	class	-1.0	-1.0
+src/vs/wasm/encode.vs	458	text	subs	(subs v 1)
+src/vs/wasm/encode.vs	459	text	count	(count v)
+src/vs/wasm/encode.vs	471	text	count	(count s)
+src/vs/wasm/encode.vs	472	toint32	bit-or	(bit-or (/ w 4) 0)
+src/vs/wasm/encode.vs	472	div	/	(/ w 4)
+src/vs/wasm/encode.vs	485	toint32	bit-or	(bit-or (/ x 128) 0)
+src/vs/wasm/encode.vs	485	div	/	(/ x 128)
+src/vs/wasm/encode.vs	508	bits	bit-and	(bit-and b 0x40)
+src/vs/wasm/encode.vs	512	bits	bit-or	(bit-or b 0x80)
+src/vs/wasm/encode.vs	518	bits	bit-shift-right	(bit-shift-right i 2)
+src/vs/wasm/encode.vs	522	bits	bit-and	(bit-and (bit-shift-right v (bit-and i 3)) 1)
+src/vs/wasm/encode.vs	522	bits	bit-shift-right	(bit-shift-right v (bit-and i 3))
+src/vs/wasm/encode.vs	522	bits	bit-and	(bit-and i 3)
+src/vs/wasm/encode.vs	528	text	count	(count s)
+src/vs/wasm/encode.vs	530	bits	bit-or	(bit-or b (bit-shift-left (hex-bit s n (+ i j)) j))
+src/vs/wasm/encode.vs	530	bits	bit-shift-left	(bit-shift-left (hex-bit s n (+ i j)) j)
+src/vs/wasm/encode.vs	533	bits	bit-or	(bit-or b 0x80)
+src/vs/wasm/encode.vs	537	class	1.0	1.0
+src/vs/wasm/encode.vs	852	text	nth	(nth (cu/form-nth ki 1) j)
+src/vs/wasm/encode.vs	853	text	nth	(nth pr 0)
+src/vs/wasm/encode.vs	853	text	nth	(nth pr 1)
+src/vs/wasm/encode.vs	910	bits	bit-shift-right	(bit-shift-right op 8)
+src/vs/wasm/encode.vs	910	bits	bit-and	(bit-and op 0xff)
+src/vs/wasm/encode.vs	968	text	count	(count v)
+src/vs/wasm/encode.vs	1101	print	pr-str	(pr-str (+ ei (+ k 1)))
+src/vs/wasm/encode.vs	1221	toint32	bit-or	(bit-or (/ (cu/form-count pv) 3) 0)
+src/vs/wasm/encode.vs	1221	div	/	(/ (cu/form-count pv) 3)
+src/vs/wasm/encode.vs	1225	toint32	bit-or	(bit-or (/ (cu/form-count decls) 4) 0)
+src/vs/wasm/encode.vs	1225	div	/	(/ (cu/form-count decls) 4)
+src/vs/wasm/encode.vs	1281	toint32	bit-or	(bit-or (/ n 3) 0)
+src/vs/wasm/encode.vs	1281	div	/	(/ n 3)
+src/vs/wasm/encode.vs	1369	text	nth	(nth s 2)
+src/vs/wasm/encode.vs	1370	text	nth	(nth s 0)
+src/vs/wasm/encode.vs	1370	text	nth	(nth s 1)
+src/vs/wasm/encode.vs	1372	text	count	(count (nth s 0))
+src/vs/wasm/encode.vs	1372	text	nth	(nth s 0)
+src/vs/wasm/encode.vs	1373	text	nth	(nth s 0)
+src/vs/wasm/encode.vs	1373	text	nth	(nth s 1)
+src/vs/wasm/encode.vs	1373	text	nth	(nth s 2)
+src/vs/wasm/encode.vs	1412	text	nth	(nth r 0)
+src/vs/wasm/encode.vs	1412	text	nth	(nth r 1)
+src/vs/wasm/encode.vs	1412	text	nth	(nth kw 0)
+src/vs/wasm/encode.vs	1419	text	nth	(nth kw 1)
+src/vs/wasm/encode.vs	1466	text	subs	(subs t b (inc b))
+src/vs/wasm/encode.vs	1472	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 7)
+src/vs/wasm/encode.vs	1473	bits	unsigned-bit-shift-right	(unsigned-bit-shift-right n 7)
+src/vs/wasm/encode.vs	1473	bits	bit-and	(bit-and n 127)
+src/vs/wasm/encode.vs	1494	text	count	(count v)
+src/vs/wasm/encode.vs	1494	text	nth	(nth v i)
+src/vs/wasm/encode.vs	1506	text	count	(count v)
+src/vs/wasm/encode.vs	1506	text	nth	(nth v i)
+src/vs/wasm/encode.vs	1507	text	count	(count v)
+src/vs/wasm/encode.vs	1507	text	nth	(nth v i)
+src/vs/wasm/encode.vs	1508	text	count	(count v)
+src/vs/wasm/encode.vs	1508	text	nth	(nth v i)
+src/vs/wasm/encode.vs	1508	text	nth	(nth v i)
+src/vs/wasm/encode.vs	1513	text	count	(count v)
+src/vs/wasm/encode.vs	1513	text	nth	(nth v i)
+src/vs/wasm/encode.vs	1515	text	count	(count v)
+src/vs/wasm/encode.vs	1515	text	nth	(nth v i)
+src/vs/wasm/encode.vs	1535	text	count	(count v)
+src/vs/wasm/encode.vs	1535	text	nth	(nth v i)
+src/vs/wasm/encode.vs	1536	text	nth	(nth v j)
+src/vs/wasm/encode.vs	1545	text	count	(count ks)
+src/vs/wasm/encode.vs	1545	text	nth	(nth (nth ks i) 0)
+src/vs/wasm/encode.vs	1545	text	nth	(nth ks i)
+src/vs/wasm/encode.vs	1550	text	count	(count parts)
+src/vs/wasm/encode.vs	1551	text	count	(count (nth parts i))
+src/vs/wasm/encode.vs	1551	text	nth	(nth parts i)
+src/vs/wasm/encode.vs	1553	text	nth	(nth parts i)
+src/vs/wasm/encode.vs	1556	text	count	(count s)
+src/vs/wasm/encode.vs	1557	text	count	(count s)
+src/vs/wasm/encode.vs	1558	text	count	(count items)
+src/vs/wasm/encode.vs	1558	text	count	(count items)
+src/vs/wasm/encode.vs	1558	text	nth	(nth items i)
+src/vs/wasm/encode.vs	1559	text	count	(count payload)
+src/vs/wasm/encode.vs	1560	text	count	(count ts)
+src/vs/wasm/encode.vs	1560	text	nth	(nth ts i)
+src/vs/wasm/encode.vs	1562	text	nth	(nth sig 1)
+src/vs/wasm/encode.vs	1563	text	nth	(nth sig 0)
+src/vs/wasm/encode.vs	1586	text	nth	(nth acc 0)
+src/vs/wasm/encode.vs	1586	text	nth	(nth acc 1)
+src/vs/wasm/encode.vs	1586	text	nth	(nth acc 2)
+src/vs/wasm/encode.vs	1586	text	nth	(nth acc 3)
+src/vs/wasm/encode.vs	1587	text	nth	(nth acc 0)
+src/vs/wasm/encode.vs	1587	text	nth	(nth acc 1)
+src/vs/wasm/encode.vs	1587	text	nth	(nth acc 2)
+src/vs/wasm/encode.vs	1587	text	nth	(nth acc 3)
+src/vs/wasm/encode.vs	1588	text	nth	(nth acc 0)
+src/vs/wasm/encode.vs	1588	text	nth	(nth acc 1)
+src/vs/wasm/encode.vs	1588	text	nth	(nth acc 2)
+src/vs/wasm/encode.vs	1588	text	nth	(nth acc 3)
+src/vs/wasm/encode.vs	1589	text	nth	(nth acc 0)
+src/vs/wasm/encode.vs	1589	text	nth	(nth acc 1)
+src/vs/wasm/encode.vs	1589	text	nth	(nth acc 2)
+src/vs/wasm/encode.vs	1589	text	nth	(nth acc 3)
+src/vs/wasm/encode.vs	1596	text	nth	(nth acc 0)
+src/vs/wasm/encode.vs	1596	text	nth	(nth acc 1)
+src/vs/wasm/encode.vs	1596	text	nth	(nth acc 2)
+src/vs/wasm/encode.vs	1596	text	nth	(nth acc 3)
+src/vs/wasm/encode.vs	1601	text	count	(count w)
+src/vs/wasm/encode.vs	1601	text	nth	(nth w i)
+src/vs/wasm/encode.vs	1606	text	count	(count fimps)
+src/vs/wasm/encode.vs	1606	text	nth	(nth fimps i)
+src/vs/wasm/encode.vs	1607	text	count	(count defns)
+src/vs/wasm/encode.vs	1607	text	nth	(nth defns i)
+src/vs/wasm/encode.vs	1608	text	count	(count mv)
+src/vs/wasm/encode.vs	1608	text	nth	(nth mv 0)
+src/vs/wasm/encode.vs	1610	text	nth	(nth ci 3)
+src/vs/wasm/encode.vs	1610	text	nth	(nth (nth ci 0) j)
+src/vs/wasm/encode.vs	1610	text	nth	(nth ci 0)
+src/vs/wasm/encode.vs	1610	text	nth	(nth (nth ci 2) (vidx (nth ci 4) s))
+src/vs/wasm/encode.vs	1610	text	nth	(nth ci 2)
+src/vs/wasm/encode.vs	1610	text	nth	(nth ci 4)
+src/vs/wasm/encode.vs	1614	text	count	(count cs)
+src/vs/wasm/encode.vs	1614	text	nth	(nth cs i)
+src/vs/wasm/encode.vs	1615	text	count	(count calls)
+src/vs/wasm/encode.vs	1615	text	nth	(nth calls i)
+src/vs/wasm/encode.vs	1616	text	count	(count ksi)
+src/vs/wasm/encode.vs	1616	text	nth	(nth (nth ksi i) 1)
+src/vs/wasm/encode.vs	1616	text	nth	(nth ksi i)
+src/vs/wasm/encode.vs	1616	text	nth	(nth (nth ksi i) 2)
+src/vs/wasm/encode.vs	1616	text	nth	(nth ksi i)
+src/vs/wasm/encode.vs	1617	text	count	(count ksi)
+src/vs/wasm/encode.vs	1617	text	nth	(nth (nth ksi i) 0)
+src/vs/wasm/encode.vs	1617	text	nth	(nth ksi i)
+src/vs/wasm/encode.vs	1619	text	count	(count sigs)
+src/vs/wasm/encode.vs	1619	text	nth	(nth (nth sigs i) 0)
+src/vs/wasm/encode.vs	1619	text	nth	(nth sigs i)
+src/vs/wasm/encode.vs	1619	text	nth	(nth (nth sigs i) 1)
+src/vs/wasm/encode.vs	1619	text	nth	(nth sigs i)
+src/vs/wasm/encode.vs	1622	text	count	(count td)
+src/vs/wasm/encode.vs	1623	text	nth	(nth td i)
+src/vs/wasm/encode.vs	1626	text	count	(count tg)
+src/vs/wasm/encode.vs	1626	text	nth	(nth tg i)
+src/vs/wasm/encode.vs	1628	text	count	(count decl)
+src/vs/wasm/encode.vs	1628	text	nth	(nth (nth decl i) 1)
+src/vs/wasm/encode.vs	1628	text	nth	(nth decl i)
+src/vs/wasm/encode.vs	1628	text	nth	(nth (nth decl i) 2)
+src/vs/wasm/encode.vs	1628	text	nth	(nth decl i)
+src/vs/wasm/encode.vs	1629	text	count	(count sigs)
+src/vs/wasm/encode.vs	1629	text	nth	(nth sigs i)
+src/vs/wasm/encode.vs	1631	text	nth	(nth rt 1)
+src/vs/wasm/encode.vs	1631	text	nth	(nth rt 2)
+src/vs/wasm/encode.vs	1631	text	nth	(nth rt 3)
+src/vs/wasm/encode.vs	1631	text	nth	(nth rt 4)
+src/vs/wasm/encode.vs	1632	text	count	(count gl)
+src/vs/wasm/encode.vs	1632	text	nth	(nth gl i)
+src/vs/wasm/encode.vs	1632	text	nth	(nth gl i)
+src/vs/wasm/encode.vs	1633	text	count	(count decl)
+src/vs/wasm/encode.vs	1634	text	nth	(nth decl i)
+src/vs/wasm/encode.vs	1634	text	nth	(nth x 0)
+src/vs/wasm/encode.vs	1634	text	nth	(nth x 1)
+src/vs/wasm/encode.vs	1634	text	nth	(nth x 2)
+src/vs/wasm/encode.vs	1637	text	count	(count tsigs)
+src/vs/wasm/encode.vs	1637	text	nth	(nth (nth tsigs i) 0)
+src/vs/wasm/encode.vs	1637	text	nth	(nth tsigs i)
+src/vs/wasm/encode.vs	1643	text	nth	(nth spec 0)
+src/vs/wasm/encode.vs	1643	text	nth	(nth spec 1)
+src/vs/wasm/encode.vs	1643	text	nth	(nth spec 2)
+src/vs/wasm/encode.vs	1643	text	nth	(nth spec 3)
+src/vs/wasm/encode.vs	1643	text	nth	(nth spec 4)
+src/vs/wasm/encode.vs	1644	text	nth	(nth spec 4)
+src/vs/wasm/encode.vs	1656	text	nth	(nth P 1)
+src/vs/wasm/encode.vs	1656	text	nth	(nth P 7)
+src/vs/wasm/encode.vs	1658	text	count	(count tb)
+src/vs/wasm/encode.vs	1660	text	nth	(nth tb i)
+src/vs/wasm/encode.vs	1665	text	nth	(nth P 3)
+src/vs/wasm/encode.vs	1665	text	nth	(nth P 8)
+src/vs/wasm/encode.vs	1667	text	count	(count ksi)
+src/vs/wasm/encode.vs	1668	text	nth	(nth ksi i)
+src/vs/wasm/encode.vs	1668	text	nth	(nth r 0)
+src/vs/wasm/encode.vs	1669	text	nth	(nth r 1)
+src/vs/wasm/encode.vs	1669	text	nth	(nth r 2)
+src/vs/wasm/encode.vs	1672	text	nth	(nth P 0)
+src/vs/wasm/encode.vs	1672	text	nth	(nth P 2)
+src/vs/wasm/encode.vs	1672	text	nth	(nth P 4)
+src/vs/wasm/encode.vs	1672	text	nth	(nth P 8)
+src/vs/wasm/encode.vs	1674	text	count	(count calls)
+src/vs/wasm/encode.vs	1676	text	nth	(nth calls i)
+src/vs/wasm/encode.vs	1676	text	nth	(nth ci 3)
+src/vs/wasm/encode.vs	1678	text	nth	(nth (nth ci 0) j)
+src/vs/wasm/encode.vs	1678	text	nth	(nth ci 0)
+src/vs/wasm/encode.vs	1683	text	nth	(nth P 0)
+src/vs/wasm/encode.vs	1683	text	nth	(nth P 1)
+src/vs/wasm/encode.vs	1683	text	nth	(nth P 5)
+src/vs/wasm/encode.vs	1685	text	count	(count gl)
+src/vs/wasm/encode.vs	1686	text	nth	(nth gl i)
+src/vs/wasm/encode.vs	1692	text	nth	(nth P 0)
+src/vs/wasm/encode.vs	1692	text	nth	(nth P 6)
+src/vs/wasm/encode.vs	1692	text	nth	(nth P 8)
+src/vs/wasm/encode.vs	1692	text	nth	(nth P 9)
+src/vs/wasm/encode.vs	1694	text	count	(count tg)
+src/vs/wasm/encode.vs	1695	text	nth	(nth tg i)
+src/vs/wasm/encode.vs	1697	text	nth	(nth tsigs i)
+src/vs/wasm/encode.vs	1700	text	count	(count v)
+src/vs/wasm/encode.vs	1700	text	nth	(nth (nth v i) k)
+src/vs/wasm/encode.vs	1700	text	nth	(nth v i)
+src/vs/wasm/encode.vs	1702	text	nth	(nth spec 0)
+src/vs/wasm/encode.vs	1702	text	nth	(nth spec 2)
+src/vs/wasm/encode.vs	1702	text	nth	(nth spec 5)
+src/vs/wasm/encode.vs	1705	text	count	(count types)
+src/vs/wasm/encode.vs	1705	text	nth	(nth types i)
+src/vs/wasm/encode.vs	1706	text	nth	(nth spec 1)
+src/vs/wasm/encode.vs	1708	text	nth	(nth spec 3)
+src/vs/wasm/encode.vs	1708	text	nth	(nth spec 4)
+src/vs/wasm/encode.vs	1709	text	count	(count body)
+src/vs/wasm/encode.vs	1720	text	nth	(nth spec 0)
+src/vs/wasm/encode.vs	1721	text	nth	(nth spec 1)
+src/vs/wasm/encode.vs	1722	text	nth	(nth spec 2)
+src/vs/wasm/encode.vs	1723	text	nth	(nth spec 3)
+src/vs/wasm/encode.vs	1727	text	nth	(nth ci 5)
+src/vs/wasm/encode.vs	1728	text	nth	(nth reach 0)
+src/vs/wasm/encode.vs	1729	text	nth	(nth reach 1)
+src/vs/wasm/encode.vs	1730	text	nth	(nth reach 2)
+src/vs/wasm/encode.vs	1731	text	nth	(nth reach 3)
+src/vs/wasm/encode.vs	1741	text	nth	(nth ci 1)
+src/vs/wasm/encode.vs	1744	text	count	(count isigs)
+src/vs/wasm/encode.vs	1746	text	count	(count module)
+src/vs/wasm/encode.vs	1746	text	count	(count gl)
+src/vs/wasm/encode.vs	1747	text	count	(count tg)
+src/vs/wasm/encode.vs	1747	text	count	(count tb)
+src/vs/wasm/encode.vs	1759	text	nth	(nth spec 2)
+src/vs/wasm/encode.vs	1760	text	nth	(nth spec 0)
+src/vs/wasm/encode.vs	1760	text	nth	(nth spec 1)
+src/vs/wasm/encode.vs	1760	text	nth	(nth spec 4)
+src/vs/wasm/encode.vs	1761	text	nth	(nth spec 5 nil)
+src/vs/wasm/encode.vs	1762	text	nth	(nth spec 3)
+src/vs/wasm/encode.vs	1762	text	nth	(nth r 0)
+src/vs/wasm/encode.vs	1763	text	nth	(nth spec 0)
+src/vs/wasm/encode.vs	1764	text	nth	(nth (nth r 1) 0)
+src/vs/wasm/encode.vs	1764	text	nth	(nth r 1)

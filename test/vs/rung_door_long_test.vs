@@ -11,7 +11,8 @@
 ;; with no frame and no destructuring (door-ref), and Clojure's. MEASURED (2026-11-06, the pair before Unit 1): (long 2.7) 2 ·
 ;; (long -2.7) -2 · (long 5N) 5 · (long 7/2) 3 · (long -7/2) -3 · (long nil) NullPointerException · (long 100000000000000000000N)
 ;; IllegalArgumentException · (long "x") ClassCastException · (long 1e30) IllegalArgumentException; a ^long parameter given 2.5,
-;; 5N, 7/2, nil, 4: 2, 5, 3, NullPointerException, 4.
+;; 5N, 7/2, nil, 4: 2, 5, 3, NullPointerException, 4. Since type-system unit N (2026-12-11) (long 1e30) saturates at
+;; Long/MAX_VALUE and a long + past the range wraps: the two rows that pinned those throws are restated below.
 (ns rung-door-long-test
   (:require [clojure.test :refer [deftest is testing]]))
 
@@ -60,9 +61,16 @@
     (is (thrown? NullPointerException (door-sum [nil 1] 1)))
     (is (thrown? NullPointerException (door-sum-map {:b 1} 1)) "a missing key destructures to nil")
     (is (thrown? IllegalArgumentException (door-sum [100000000000000000000N 1] 1)) "a BigInt out of range")
-    (is (thrown? IllegalArgumentException (door-sum [1e30 1] 1)) "a Double out of range")
     (is (thrown? ClassCastException (door-sum ["x" 1] 1)))
-    (is (thrown? ArithmeticException (door-sum [9223372036854775807 1] 1)) "past the door the + is still checked")
+    ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, D3; John's ruling, 2026-12-11): (long 1e30)
+    ;; saturates at Long/MAX_VALUE (i64.trunc_sat_f64_s) where it refused, and past the door the + wraps — or throws
+    ;; "long overflow" in a program compiled with --long-overflow throw. Before: IllegalArgumentException for the
+    ;; Double, ArithmeticException for the sum
+    (let [d1 (fn [wrapped] (if (= :throw (vs.core/long-overflow-mode)) "long overflow" wrapped))
+          omsg (fn [f] (try (f) (catch ArithmeticException e (ex-message e))))]
+      (is (= 9223372036854775807 (door-sum [1e30 0] 1)) "a Double out of range saturates")
+      (is (= (d1 -9223372036854775808) (omsg #(door-sum [1e30 1] 1))) "MAX + 1")
+      (is (= (d1 -9223372036854775808) (omsg #(door-sum [9223372036854775807 1] 1))) "past the door the + answers as + does"))
     (is (= 0 (door-sum [nil 1] 0)) "no iteration: no (long nil)")))
 
 (deftest a-long-hint-is-the-same-door

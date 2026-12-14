@@ -1,0 +1,34 @@
+(in-ns 'vs.core)
+----
+(declare rt-str? rt-strlen rt-ssub prog--count--1 prog--clojure-string--index-of prog--clojure-string--index-of--3 prog--clojure-string--last-index-of prog--clojure-string--last-index-of--3)
+----
+(defn byte-count [s] (if (rt-str? s) (rt-strlen s) (prog--count--1 s)))
+----
+(defn prog-h-byte-clamp [n i] (if (< i 0) 0 (if (> i n) n i)))
+----
+(defn prog--vs-core--byte-subs--2 [s b]
+  (let [n (rt-strlen s)] (rt-ssub s (prog-h-byte-clamp n b) n)))
+----
+(defn prog--vs-core--byte-subs--3 [s b e]
+  (let [n (rt-strlen s) a (prog-h-byte-clamp n b) z (prog-h-byte-clamp n e)]
+    (if (> a z) (rt-ssub s z a) (rt-ssub s a z))))
+----
+(defn byte-index-of [s x] (prog--clojure-string--index-of s x))
+----
+(defn prog--vs-core--byte-index-of--3 [s x from] (prog--clojure-string--index-of--3 s x from))
+----
+(defn byte-last-index-of [s x] (prog--clojure-string--last-index-of s x))
+----
+(defn prog--vs-core--byte-last-index-of--3 [s x from] (prog--clojure-string--last-index-of--3 s x from))
+----
+(in-ns 'user)
+----
+(defn id [x] x)
+----
+(pr-str [(vs.core/byte-count (id "héllo")) (vs.core/prog--vs-core--byte-subs--2 (id "héllo") 3) (vs.core/prog--vs-core--byte-subs--3 (id "héllo") 1 3) (vs.core/byte-index-of (id "héllo") "l") (vs.core/prog--vs-core--byte-index-of--3 (id "héllo") "l" 4) (vs.core/byte-last-index-of (id "héllo") "l") (vs.core/prog--vs-core--byte-last-index-of--3 (id "héllo") "l" 3)])
+----
+(pr-str [(= (vs.core/prog--vs-core--byte-subs--3 (id "héllo") 2 99) (vs.core/prog--vs-core--byte-subs--3 (id "héllo") 2 6)) (vs.core/byte-count (vs.core/prog--vs-core--byte-subs--3 (id "héllo") 2 99)) (vs.core/prog--vs-core--byte-subs--2 (id "héllo") 99) (vs.core/byte-index-of (id "héllo") "z") (vs.core/prog--vs-core--byte-subs--3 (id "héllo") 3 1) (vs.core/byte-count (id ""))])
+----
+(pr-str [(vs.core/prog--vs-core--byte-subs--3 (id "héllo") -2 3) (vs.core/prog--vs-core--byte-subs--2 (id "héllo") -1) (vs.core/prog--vs-core--byte-index-of--3 (id "héllo") "l" -5) (vs.core/prog--vs-core--byte-last-index-of--3 (id "héllo") "l" 99) (vs.core/prog--vs-core--byte-last-index-of--3 (id "héllo") "l" -1) (vs.core/byte-index-of (id "héllo") \l) (vs.core/byte-count (id "é"))])
+----
+(pr-str [(count (id "héllo")) (subs (id "héllo") 1 3) (vs.core/byte-count (id [1 2 3])) (vs.core/byte-count nil) (vs.core/prog--vs-core--byte-subs--3 (id "") 0 5) (vs.core/prog--vs-core--byte-subs--3 (id "héllo") 6 6) (vs.core/prog--vs-core--byte-subs--3 (id "héllo") 0 6)])

@@ -42,11 +42,13 @@
     (is (not (int? 123N)))                    ; not fixed-precision
     (is (= "clojure.lang.BigInt" (.getName (class 123N))))))
 
-(deftest ns1-checked-overflow-throws
-  (testing "(+ Long/MAX_VALUE 1) throws ArithmeticException (checked, Clojure semantics)"
-    (is (thrown? ArithmeticException (+ 9223372036854775807 1)))
-    ;; VSv2 message is "integer overflow" (Clojure's is "long overflow"; class matches).
-    (is (thrown-with-msg? ArithmeticException #"integer overflow" (+ 9223372036854775807 1)))))
+;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): a long `+`
+;; wraps, the wasm instruction's answer; a program compiled with --long-overflow throw throws Clojure's "long overflow".
+;; Before: ArithmeticException "integer overflow" in every program
+(deftest ns1-long-overflow-by-mode
+  (testing "(+ Long/MAX_VALUE 1) wraps, and throws ArithmeticException under --long-overflow throw"
+    (is (= (if (= :throw (vs.core/long-overflow-mode)) "long overflow" -9223372036854775808)
+           (try (+ 9223372036854775807 1) (catch ArithmeticException e (ex-message e)))))))
 
 (deftest ns1-promoting-overflow
   (testing "(+' Long/MAX_VALUE 1) promotes to BigInt (passes today; pins the promoting contract)"

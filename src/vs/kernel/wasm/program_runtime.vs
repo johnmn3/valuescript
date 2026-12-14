@@ -3907,8 +3907,10 @@
          (wasm/when (wasm/= c 3) (wasm/return (wasm/if (bd_zerop x) 0 (wasm/select -1 1 (bi_negp x)))))
          ;; a BIGINT or a RATIO: its text's sign (a RATIO is never 0)
          (wasm/if (bi_zerop x) 0 (wasm/select -1 1 (bi_negp x)))))
-     ;; a ± b over Longs (nb 1 subtracts): mode 0 throws past a long, 1 is a BigInt there, 2 wraps, 3 throws java.lang.Math's
-     ;; "long overflow" (its *Exact family)
+     ;; a ± b over Longs (nb 1 subtracts): mode 2 wraps (the i64 instruction's answer: + - * inc dec, type-system unit N,
+     ;; UN-one-number-system.md §2.1 D1 / §2.4), 1 is a BigInt past a long, 3 throws java.lang.Math's "long overflow" (its
+     ;; *Exact family, and + - * inc dec under `--long-overflow throw`). Mode 0 — Clojure's checked +, "integer overflow"
+     ;; (D6) — left with unit N: no row asks for it, and a caller that still passes 0 wraps
      (wasm/defn- l_addsub [a :- :i64 b :- :i64 nb :- :i32 mode :- :i32]
        (wasm/let [r :- :i64 0 o 0]
          (wasm/if nb
@@ -3916,7 +3918,6 @@
                     (wasm/set! o (wasm/< (wasm/bit-and (wasm/bit-xor a b) (wasm/bit-xor a r)) 0N)))
            (wasm/do (wasm/set! r (wasm/+ a b))
                     (wasm/set! o (wasm/< (wasm/bit-and (wasm/bit-xor a r) (wasm/bit-xor b r)) 0N))))
-         (wasm/when (wasm/bit-and o (wasm/= mode 0)) (nr_ovf))
          (wasm/when (wasm/bit-and o (wasm/= mode 3)) (nr_lovf))
          (wasm/when (wasm/bit-and o (wasm/= mode 1)) (wasm/return (bi_addsub (bign_of_i64 a) (bign_of_i64 b) nb)))
          (mk_lng r)))
@@ -3927,11 +3928,11 @@
          (wasm/if (wasm/= b -1N)
            (wasm/set! o (wasm/= a (wasm/i64-const "0x8000000000000000")))
            (wasm/when (wasm/not= b 0N) (wasm/set! o (wasm/not= (wasm/div r b) a))))
-         (wasm/when (wasm/bit-and o (wasm/= mode 0)) (nr_ovf))
          (wasm/when (wasm/bit-and o (wasm/= mode 3)) (nr_lovf))
          (wasm/when (wasm/bit-and o (wasm/= mode 1)) (wasm/return (bi_mul (bign_of_i64 a) (bign_of_i64 b))))
          (mk_lng r)))
-     ;; a op b over the tower — op 0 +, 1 -, 2 ×; mode 0 Clojure's, 1 promoting, 2 unchecked (only a Long's differ)
+     ;; a op b over the tower — op 0 +, 1 -, 2 ×; mode 2 wrapping (the operators' and unchecked-*'s), 1 promoting, 3 exact
+     ;; (only a Long's differ)
      (wasm/defn- n_arith [a b op mode]
        (wasm/let [c 0]
          ;; two Longs in i32: their sum, difference or product never leaves a long, whatever the mode
@@ -3952,6 +3953,27 @@
          (bd_mc (wasm/if (wasm/= op 2) (bd_mul (bd_of a) (bd_of b)) (bd_addsub (bd_of a) (bd_of b) op)))))
      ;; a ÷ b — Clojure's Numbers.divide: an exact zero divisor throws "Divide by zero"; a Double operand divides as IEEE
      ;; ((/ 1.0 0) is ##Inf, the primitive path the corpus pins); Longs give a Long or the reduced RATIO
+     ;; rat_small (type-system unit N, pair 2): the reduced RATIO x/y of two longs — y past 1, the sign on x, neither
+     ;; Long.MIN_VALUE — built in ONE block, in the layout $ratl (the reader's ratio literal, above) writes and
+     ;; kernel/rat_make answers: the 'rato' key, the content length @+16, then [-]digits NUL digits. MEASURED before
+     ;; (N.0, pair 53e611a8919c290b, perfc.num-rows div-ratio, `(/ i 3)`): rat_make over two bign_of_i64 blocks —
+     ;; three blocks and the BIGINT reduction for two longs already reduced — 1,770 ns an operation against the JVM's 16.6.
+     ;; MEASURED 2026-12-11 on that pair: (= 1/3 (/ 1 3)), (= -7/3 (/ 7 -3)), their hashes and set membership agree,
+     ;; so the two layouts are one.
+     (wasm/defn- rat_small [x :- :i64 y :- :i64]
+       (wasm/let [nneg 0 nm :- :i64 0 nlen 0 dlen 0 blk 0 d 0]
+         (wasm/set! nneg (wasm/< x 0N))
+         (wasm/set! nm (i64_abs x))
+         (wasm/set! nlen (i64_dec_len nm))
+         (wasm/set! dlen (i64_dec_len y))
+         (wasm/set! blk (lit_bytes 1918989423 (wasm/+ (wasm/+ (wasm/+ nneg nlen) 1) dlen)))
+         (wasm/set! d (wasm/+ blk 24))
+         (wasm/when nneg (wasm/i32-store8 d 45) (wasm/set! d (wasm/+ d 1)))
+         (write_i64_dec d nlen nm)
+         (wasm/set! d (wasm/+ d nlen))
+         (wasm/i32-store8 d 0)
+         (write_i64_dec (wasm/+ d 1) dlen y)
+         blk))
      (wasm/defn- n_div [a b]
        (wasm/let [c 0 x :- :i64 0 y :- :i64 0 g :- :i64 0]
          (wasm/set! c (ncat2 a b))
@@ -3962,12 +3984,15 @@
            (wasm/set! y (lng_v b))
            (wasm/when (wasm/bit-or (wasm/= x (wasm/i64-const "0x8000000000000000")) (wasm/= y (wasm/i64-const "0x8000000000000000")))
              (wasm/return (bi_small (rat_make (bign_of_i64 x) (bign_of_i64 y)))))
+           ;; pair 2: an exact quotient is the Long, before the gcd (y is not 0 — thrown above — and neither side is
+           ;; Long.MIN_VALUE, so the remainder and the quotient are plain i64 instructions; y -1 divides everything)
+           (wasm/when (wasm/= (wasm/rem x y) 0N) (wasm/return (mk_lng (wasm/div x y))))
            (wasm/set! g (i64_gcd x y))
            (wasm/set! x (wasm/div x g))
            (wasm/set! y (wasm/div y g))
            (wasm/when (wasm/< y 0N) (wasm/set! x (wasm/- 0N x)) (wasm/set! y (wasm/- 0N y)))
            (wasm/when (wasm/= y 1N) (wasm/return (mk_lng x)))
-           (wasm/return (rat_make (bign_of_i64 x) (bign_of_i64 y))))
+           (wasm/return (rat_small x y)))
          (wasm/when (wasm/<= c 2) (wasm/return (rat_op a b 3)))
          (bd_div (bd_of a) (bd_of b))))
      ;; a against b over the tower: -1, 0, 1, or 2 when either is NaN (unordered) — a non-number thrown
@@ -4007,7 +4032,7 @@
          (wasm/when (wasm/= c 1) (wasm/return (bi_qr (bi_of a) (bi_of b) which)))
          (wasm/when (wasm/= c 2)
            (wasm/set! t (rat_quot a b))
-           (wasm/return (wasm/if which (n_arith a (n_arith t b 2 0) 1 0) t)))
+           (wasm/return (wasm/if which (n_arith a (n_arith t b 2 2) 1 2) t)))
          (wasm/if which (bd_rem (bd_of a) (bd_of b)) (bd_quot (bd_of a) (bd_of b)))))
      ;; Clojure's mod: (let [m (rem n d)] (if (or (zero? m) (= (pos? n) (pos? d))) m (+ m d)))
      (wasm/defn- n_mod [a b]
@@ -4015,8 +4040,9 @@
          (wasm/set! m (n_qr a b 1))
          (wasm/when (wasm/zero? (nsign m)) (wasm/return m))
          (wasm/when (wasm/= (wasm/= (nsign a) 1) (wasm/= (nsign b) 1)) (wasm/return m))
-         (n_arith m b 0 0)))
-     ;; (- x): mode 0 Clojure's (Long.MIN_VALUE throws), 1 promoting (a BigInt), 2 unchecked (it stays), 3 negateExact's
+         (n_arith m b 0 2)))
+     ;; (- x): mode 2 wrapping (Long.MIN_VALUE stays: unary minus and unchecked-negate), 1 promoting (a BigInt), 3
+     ;; negateExact's ("long overflow")
      (wasm/defn- n_neg [x mode]
        (wasm/let [c 0 v :- :i64 0]
          (wasm/set! c (ncat x))
@@ -4024,7 +4050,6 @@
          (wasm/when (wasm/= c 0)
            (wasm/set! v (lng_v x))
            (wasm/when (wasm/= v (wasm/i64-const "0x8000000000000000"))
-             (wasm/when (wasm/= mode 0) (nr_ovf))
              (wasm/when (wasm/= mode 3) (nr_lovf))
              (wasm/when (wasm/= mode 1) (wasm/return (bi_negate (bign_of_i64 v)))))
            (wasm/return (mk_lng (wasm/- 0N v))))
@@ -4042,12 +4067,17 @@
            (wasm/return (wasm/if (wasm/< v 0N) (mk_lng (wasm/- 0N v)) x)))
          (wasm/when (wasm/= c 4) (wasm/return (mk_dbl (wasm/f64-abs (wasm/f64-load x :offset 16)))))
          (wasm/when (wasm/= c 3) (wasm/return (bd_mc (wasm/if (wasm/= (nsign x) -1) (bd_negate x) x))))   ;; abs(mc)
-         (wasm/if (wasm/= (nsign x) -1) (n_neg x 0) x)))
-     ;; Clojure's max (which 0) / min (1): a NaN operand wins, else the greater (lesser) — the second on a tie — itself
+         (wasm/if (wasm/= (nsign x) -1) (n_neg x 2) x)))
+     ;; Clojure's max (which 0) / min (1): a NaN operand wins, else the greater (lesser) — the second on a tie — itself.
+     ;; Unit N (UN §2.1, the wasm layer): two Doubles that tie answer f64.max's / f64.min's operand — of -0.0 and 0.0 the
+     ;; positive zero for max and the negative for min, as Math.max / Math.min (every other tie is one value). a's sign
+     ;; bit set: a is the negative zero
      (wasm/defn- n_maxmin [a b which]
        (wasm/let [c 0]
          (wasm/set! c (ncmp a b))
          (wasm/when (wasm/= c 2) (wasm/return (wasm/if (wasm/= (nsign a) 2) a b)))
+         (wasm/when (wasm/bit-and (wasm/zero? c) (wasm/bit-and (wasm/= (ncat a) 4) (wasm/= (ncat b) 4)))
+           (wasm/return (wasm/if (wasm/= which (wasm/< (wasm/i64-load a :offset 16) 0N)) a b)))
          (wasm/if which (wasm/select a b (wasm/= c -1)) (wasm/select a b (wasm/= c 1)))))
      ;; java.lang.IllegalArgumentException "Argument must be an integer: <x>" (even? / odd?)
      (wasm/defn- nr_notint {:return :none} [x]
@@ -4097,34 +4127,36 @@
        (wasm/when (wasm/>= f (wasm/f64-const "9223372036854775808")) (wasm/return (wasm/i64-const "0x7fffffffffffffff")))
        (wasm/when (wasm/<= f (wasm/f64-const "-9223372036854775808")) (wasm/return (wasm/i64-const "0x8000000000000000")))
        (wasm/i64-trunc-f64 f))
-     ;; Clojure's checked integer casts — bits 64 long, 32 int, 16 short, 8 byte: a char its code point; a number its
-     ;; integer value (a Double's, a RATIO's and a BIGDEC's truncated) in the type's range — a Double's checked before it
-     ;; is truncated ((byte 127.000001) throws), NaN is 0 — else IllegalArgumentException "Value out of range for
-     ;; <type>: <x>", but an integer's int cast java's ArithmeticException "integer overflow" (the corpus pins both)
+     ;; The integer casts long int short byte — bits 64, 32, 16, 8: a char its code point; a number its integer value in
+     ;; the type. A Long WRAPS to the type and a Double truncates SATURATING (NaN is 0), the answers of the wasm
+     ;; instructions the typed path emits — i32.wrap_i64, i64.extend16_s / extend8_s, i64.trunc_sat_f64_s,
+     ;; i32.trunc_sat_f64_s (type-system unit N: UN-one-number-system.md §2.1 D3-D5, §2.4; PLAN §3a, John 2026-12-11) —
+     ;; so (int 2147483648) is -2147483648, (short 40000) -25536, (byte 200) -56, (long 1e19) Long/MAX_VALUE, (int 1e10)
+     ;; 2147483647: for these two classes the cast is n_ucast's. The exact classes keep Clojure's: a BIGINT, a RATIO's or
+     ;; a BIGDEC's integer value outside the type throws IllegalArgumentException "Value out of range for <type>: <x>",
+     ;; and an int cast's java's ArithmeticException "integer overflow" (wasm has no instruction over them)
      (wasm/defn- n_icast [x bits]
-       (wasm/let [c 0 f :- :f64 0 hi :- :f64 0 v :- :i64 0 b 0 lim :- :i64 0]
+       (wasm/let [c 0 v :- :i64 0 b 0 lim :- :i64 0]
          (wasm/when (pchp x) (wasm/return (cbox_i32 (wasm/i32-load x :offset 20))))
          (wasm/set! c (ncat x))
          (wasm/when (wasm/< c 0) (nr_notnum x))
-         (wasm/when (wasm/= c 4)
-           (wasm/set! f (wasm/f64-load x :offset 16))
-           (wasm/when (wasm/not= f f) (wasm/return (mk_lng 0N)))
-           ;; -2^(bits-1) <= f <= 2^(bits-1) - 1 (2^63 for a long: java compares against Long.MAX_VALUE as a double)
-           (wasm/set! hi (wasm/f64-convert-i64-u (wasm/shl 1N (wasm/i64-extend-i32-u (wasm/- bits 1)))))   ;; unsigned: 2^63
-           (wasm/when (wasm/bit-or (wasm/< f (wasm/f64-neg hi))
-                                   (wasm/> f (wasm/if (wasm/= bits 64) hi (wasm/- hi (wasm/f64-const "1")))))
-             (nr_range bits x))
-           (wasm/return (mk_lng (f2l f))))
+         (wasm/when (wasm/bit-or (wasm/= c 0) (wasm/= c 4))
+           (wasm/if (wasm/= c 0)
+             (wasm/set! v (lng_v x))
+             (wasm/set! v (wasm/if (wasm/= bits 64)
+                            (f2l (wasm/f64-load x :offset 16))
+                            (wasm/i64-extend-i32-s (wasm/i32-trunc-sat-f64-s (wasm/f64-load x :offset 16))))))
+           (wasm/when (wasm/= bits 32) (wasm/set! v (wasm/i64-extend-i32-s (wasm/i32-wrap-i64 v))))
+           (wasm/when (wasm/= bits 16) (wasm/set! v (wasm/shr (wasm/shl v 48N) 48N)))
+           (wasm/when (wasm/= bits 8) (wasm/set! v (wasm/shr (wasm/shl v 56N) 56N)))
+           (wasm/return (mk_lng v)))
          (wasm/set! b x)
          (wasm/when (wasm/= c 2) (wasm/set! b (rat_quot x 1)))
          (wasm/when (wasm/= c 3) (wasm/set! b (bd_int x)))
-         (wasm/if (wasm/= c 0)
-           (wasm/set! v (lng_v x))
-           (wasm/do
-             (wasm/when (wasm/zero? (xb_fits b))
-               (wasm/when (wasm/= bits 32) (nr_ovf))
-               (nr_range bits x))
-             (wasm/set! v (xb_i64 b))))
+         (wasm/when (wasm/zero? (xb_fits b))
+           (wasm/when (wasm/= bits 32) (nr_ovf))
+           (nr_range bits x))
+         (wasm/set! v (xb_i64 b))
          (wasm/when (wasm/< bits 64)
            (wasm/set! lim (wasm/shl 1N (wasm/i64-extend-i32-u (wasm/- bits 1))))
            (wasm/when (wasm/bit-or (wasm/< v (wasm/- 0N lim)) (wasm/>= v lim))
@@ -4280,8 +4312,8 @@
                                    (mklit (wasm/i64-const "0x61522e676e616c2e") 7301492 11))))))
        (wasm/if which (rat_d x) (rat_n x)))
      ;; unchecked-add-int / -subtract-int / -multiply-int / -divide-int / -remainder-int (op 0 … 4): java's int arithmetic
-     ;; over the operands' checked int casts (Clojure's compiler casts an int parameter), wrapping to 32 bits; an int
-     ;; division by zero is java's ArithmeticException "/ by zero"
+     ;; over the operands' int casts (n_icast: a Long's low 32 bits, a Double saturating — unit N, as the typed path's
+     ;; i32.wrap_i64), wrapping to 32 bits; an int division by zero is java's ArithmeticException "/ by zero"
      (wasm/defn- n_intop [a b op]
        (wasm/let [x 0 y 0 r 0]
          (wasm/set! x (wasm/i32-wrap-i64 (lng_v (n_icast a 32))))
@@ -4296,9 +4328,12 @@
          (mk_lng (wasm/i64-extend-i32-s r))))
 
      ;; ── the rows: a user namespace's names (analyzer.vs num-name) at these arities; core.vs folds the others ──
-     (wasm/defn fa3add {:export "prog:vs.core/num-add/2"} [a b] (n_arith a b 0 0))
-     (wasm/defn fa3sub {:export "prog:vs.core/num-sub/2"} [a b] (n_arith a b 1 0))
-     (wasm/defn fa3mul {:export "prog:vs.core/num-mul/2"} [a b] (n_arith a b 2 0))
+     ;; + - * inc dec and unary minus WRAP on longs (type-system unit N: UN-one-number-system.md §2.1 D1, §2.4; PLAN §3a,
+     ;; John 2026-12-11): mode 2, the rows unchecked-* always had — an untyped operand answers what the rung's bare i64
+     ;; instruction does. The throwing operators of `--long-overflow throw` are the num-*x rows below (mode 3)
+     (wasm/defn fa3add {:export "prog:vs.core/num-add/2"} [a b] (n_arith a b 0 2))
+     (wasm/defn fa3sub {:export "prog:vs.core/num-sub/2"} [a b] (n_arith a b 1 2))
+     (wasm/defn fa3mul {:export "prog:vs.core/num-mul/2"} [a b] (n_arith a b 2 2))
      (wasm/defn fa3div {:export "prog:vs.core/num-div/2"} [a b] (n_div a b))
      (wasm/defn fa3addp {:export "prog:vs.core/num-addp/2"} [a b] (n_arith a b 0 1))
      (wasm/defn fa3subp {:export "prog:vs.core/num-subp/2"} [a b] (n_arith a b 1 1))
@@ -4306,13 +4341,13 @@
      (wasm/defn fa3uadd {:export "prog:vs.core/num-uadd/2"} [a b] (n_arith a b 0 2))
      (wasm/defn fa3usub {:export "prog:vs.core/num-usub/2"} [a b] (n_arith a b 1 2))
      (wasm/defn fa3umul {:export "prog:vs.core/num-umul/2"} [a b] (n_arith a b 2 2))
-     (wasm/defn fa3inc {:export "prog:vs.core/num-inc/1"} [x] (n_arith x 1 0 0))
-     (wasm/defn fa3dec {:export "prog:vs.core/num-dec/1"} [x] (n_arith x 1 1 0))
+     (wasm/defn fa3inc {:export "prog:vs.core/num-inc/1"} [x] (n_arith x 1 0 2))
+     (wasm/defn fa3dec {:export "prog:vs.core/num-dec/1"} [x] (n_arith x 1 1 2))
      (wasm/defn fa3incp {:export "prog:vs.core/num-incp/1"} [x] (n_arith x 1 0 1))
      (wasm/defn fa3decp {:export "prog:vs.core/num-decp/1"} [x] (n_arith x 1 1 1))
      (wasm/defn fa3uinc {:export "prog:vs.core/num-uinc/1"} [x] (n_arith x 1 0 2))
      (wasm/defn fa3udec {:export "prog:vs.core/num-udec/1"} [x] (n_arith x 1 1 2))
-     (wasm/defn fa3neg {:export "prog:vs.core/num-sub/1"} [x] (n_neg x 0))
+     (wasm/defn fa3neg {:export "prog:vs.core/num-sub/1"} [x] (n_neg x 2))
      (wasm/defn fa3negp {:export "prog:vs.core/num-subp/1"} [x] (n_neg x 1))
      (wasm/defn fa3uneg {:export "prog:vs.core/num-uneg/1"} [x] (n_neg x 2))
      (wasm/defn fa3recip {:export "prog:vs.core/num-div/1"} [x] (n_div 1 x))
@@ -29186,6 +29221,14 @@
          (wasm/when (vars/vr-find-str (lx_intern 1936484609 0 4)) (wasm/return 1))
          (wasm/set! e (vars/vr-find-str (lx_intern 1836606721 0 4)))
          (wasm/bit-and (wasm/not= e 0) (wasm/= (runtime/runtime_unbox_i32 e) 1))))
+     ;; `__vs-long-overflow-throw?` [] — is this process compiling in THE OVERFLOW MODE `throw` (type-system unit N; UN
+     ;; §2.4a; John 2026-12-11, a compile-time flag)? boot.vs sets the Var 01 "ovf" from the launch word `ovfthrow` of its
+     ;; `compile` and `session` verbs (ovf_mark) and from nothing else, so the answer is the command line's and the same
+     ;; for every form of the process: no source form, no request and no environment variable moves it. The analyzer asks
+     ;; it (analyzer.vs ovf-throw?, per routed `+ - * inc dec` of a namespace outside `vs.`); THE LINK binds the call by
+     ;; its `__vs` tail, as ses_execq's above. The registry's own read, no mint: a miss is false, the default mode, wrap.
+     (wasm/defn ovf_throwq {:export "prog:__vs-long-overflow-throw?"} []
+       (box_bool (wasm/not= (vars/vr-find-str (mklit 1719037697 0 4)) 0)))
      ;; THE MEMBER BY NAME (model-migration U2.3 producers 5 and 7; ABI §3): the function the running image's symbol table
      ;; (root cell 65508, a generation's own: vs/docs/abi.md) names for string $name's text S at $n args, in THE LINK's own
      ;; order for a program's call ($st_resolve, a program link: a loaded record is program code over the pair):
@@ -30416,7 +30459,7 @@
            (wasm/do
              (wasm/when (wasm/not= n 1) (wasm/return 0))
              (wasm/when (wasm/not= (wasm/bit-and (pg_string_byte_at nm 0) 255) 43) (wasm/return 0))))
-         (wasm/if (wasm/bit-and (i32p old) (i32p x)) (n_arith old x 0 0) (ksw_ladd old x))))
+         (wasm/if (wasm/bit-and (i32p old) (i32p x)) (n_arith old x 0 2) (ksw_ladd old x))))
      ;; (vs.core/rt-swap-own-kind f): 1 when f's name (rt-clo-name's) is "conj", 2 when it is "assoc" or "assoc-in", else
      ;; 0 — core.vs prog-h-state-own?'s three `=` tests of a string, which a statement swap! asked every attempt through
      ;; the generic equality's ladder. MEASURED before (TAXES.md, Unit T5 "not in this unit"): 11.7 % of atom-swap
@@ -33195,7 +33238,7 @@
      ;; below: when nothing else in the iteration allocates, its scope never materializes and its toss is two global
      ;; writes; when something does, the scope is today's and frees it. Two legs, each sound for ANY operands:
      ;;   r.nq (a, b, k) -> v: n_arith over the tower (k: op in bits 0-1 — 0 +, 1 −, 2 × — and mode in bits 2-3 — 0
-     ;;     Clojure's, 1 promoting, 2 unchecked, 3 exact), its result minted QUIET (kernel tally_quiet_begin / _end: no
+     ;;     and 2 wrapping (0 was Clojure's checked + until type-system unit N), 1 promoting, 3 exact), its result minted QUIET (kernel tally_quiet_begin / _end: no
      ;;     open log notes it) exactly when n_arith mints that one block and cannot throw (nq_quiet); every other case is
      ;;     n_arith as the num-* rows run it — logged by the open scope, its throw unwinding as ever. The window is HERE and
      ;;     not around the emitted call because nothing closes a window a throw skips (the toss pops scopes, never
@@ -93222,7 +93265,12 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))))
      ;; one field's combiner (C-8 spec byte): 0 min, 1 checked +, 2 max,
-     ;; 3 unchecked-add, 4 bit-or, 5 bit-and; checked + traps on overflow
+     ;; 3 unchecked-add, 4 bit-or, 5 bit-and. The checked + past the long range THROWS ArithmeticException "long
+     ;; overflow" (nr_lovf, the num-addx rows' own; type-system unit N, pair 2) — it trapped before, which ended the
+     ;; instance where the generic merge throws a catchable exception: absorb!'s second pass reaches this arm
+     ;; (pscr_merge_staged), the step rows never do (pscr_merge_staged_chk answers deopt first). Byte 1 is written only
+     ;; under `--long-overflow throw` now (macros.vs -agg-open-call: by default a field's `+` / `inc` / `dec` is byte
+     ;; 3, the wrapping add, which is what the generic step's `+` answers there).
      (wasm/defn- pscr_combine {:return :i64} [op :- :i32 old :- :i64 inn :- :i64]
        (wasm/let [r :- :i64 0]
          (wasm/when (wasm/= op 0)
@@ -93231,7 +93279,7 @@
            (wasm/return r))
          (wasm/when (wasm/= op 1)
            (wasm/set! r (wasm/+ old inn))
-           (wasm/when (wasm/< (wasm/bit-and (wasm/bit-xor old r) (wasm/bit-xor inn r)) 0N) (wasm/unreachable))
+           (wasm/when (wasm/< (wasm/bit-and (wasm/bit-xor old r) (wasm/bit-xor inn r)) 0N) (nr_lovf) (wasm/unreachable))
            (wasm/return r))
          (wasm/when (wasm/= op 2)
            (wasm/set! r old)
@@ -93433,7 +93481,8 @@
      ;; D17 (step 5a): the checked merge — pscr_merge_staged with the checked-+ arm taken inline: an overflow
      ;; answers 1 and stores NOTHING (the merged fields live only in FBUF until doccommit, so a caller that
      ;; answers deopt here has stored nothing and the generic step redoes the row and throws its catchable
-     ;; exception, where pscr_combine's op-1 arm traps). Every other op goes through pscr_combine as before.
+     ;; exception; pscr_combine's op-1 arm raises the same one since unit N's pair 2, it trapped before). Every other
+     ;; op goes through pscr_combine as before.
      (wasm/defn- pscr_merge_staged_chk [B]
        (wasm/let [nf :- :i32 0 fbuf :- :i32 0 obuf :- :i32 0 i :- :i32 0
                   op :- :i32 0 spec :- :i64 0 old :- :i64 0 inn :- :i64 0 r :- :i64 0]

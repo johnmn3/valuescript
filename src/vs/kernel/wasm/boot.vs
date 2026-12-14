@@ -15020,6 +15020,35 @@
          (wasm/i64-store (wasm/+ p 8) b)
          (wasm/i64-store (wasm/+ p 16) c)
          (kernel/string_create p len)))
+     ;; ── THE OVERFLOW MODE's launch word (type-system unit N; docs/type-system/UN-one-number-system.md §2.4a) ──────────────
+     ;; John, 2026-12-11: `--long-overflow wrap|throw` is a compile-time flag. The front hands `throw` to a compile as the
+     ;; word `ovfthrow` of this builder's `compile` and `session` command lines (src/vs/main/build.vs ovf-words), and
+     ;; nothing else carries it: no environment variable, no request op, no form of the program's text. The first build
+     ;; (N.2 pair 1) read the mode from a form, (--vs-long-overflow "throw"), wherever the analyzer met it, so any source
+     ;; file could put itself in throw mode — a per-file semantics marker, the shape of {:vs/lang true}; the analyzer now
+     ;; refuses that form (analyzer.vs ovf-refuse!). The word sets the Var 01 "ovf" (ovf_mark) once, after boot-init and
+     ;; before the first form is read; program-runtime's `__vs-long-overflow-throw?` row answers it to the analyzer
+     ;; (ovf-throw?). So one process compiles under one mode, and THE SESSION's per-definition cache (ses_hit), which
+     ;; lives and dies with its process, never holds a definition of the other mode. Unset is the default: wrap.
+     ;; is `ovfthrow` ("ovft" "hrow" then NUL) a word of the command line, before its last element (the source, or the
+     ;; session's name)? stg+0 argc, stg+16 the argv pointers (`start`'s layout)
+     (wasm/defn- ovf_word_p [stg]
+       (wasm/let [i 0 a 0 n 0]
+         (wasm/set! n (wasm/- (wasm/i32-load stg) 1))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! a (wasm/i32-load (wasm/+ (wasm/+ stg 16) (wasm/* i 4))))
+             (wasm/when (wasm/bit-and
+                          (wasm/bit-and (wasm/= (wasm/i32-load a) 1952872047) (wasm/= (wasm/i32-load a :offset 4) 2003792488))
+                          (wasm/zero? (wasm/i32-load8-u a :offset 8)))
+               (wasm/return 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; the mode's mark: the Var 01 "ovf" holds 1 (a content-keyed name leaf, as ses_exm's 01 "exm")
+     (wasm/defn- ovf_mark {:return :none} []
+       (wasm/drop (vars/vr-set (mks 1719037697 0 0 4) (runtime/runtime_box_i32 1))))
      ;; ── L14 C7: the slab-encryption boot policy (operator ruling 2026-10-13) ─────────────────────
      ;; Default ON for network atoms, default OFF for local atoms. VS_SLAB_ENCRYPT is the explicit
      ;; switch (C7's named switch): "0" forces off, "1" forces on; unset, the network markers decide —
@@ -17594,6 +17623,9 @@
      (wasm/defn- session {:return :none} [stg path]
        (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 library 0 sk 0 sm 0]
          (wasm/drop (boot-init))
+         ;; THE OVERFLOW MODE: `ovfthrow` among the session's words (ovf_word_p, above) — every form this session
+         ;; compiles is compiled under it; no request changes it
+         (wasm/when (ovf_word_p stg) (ovf_mark))
          (wasm/set! ss (alloc_or_die 4096))
          (wasm/i32-store stg 1 :offset 4036)   ;; `pair`
          (wasm/i32-store stg 1 :offset 4016)   ;; `link`
@@ -18351,6 +18383,8 @@
            ;; an EMPTY registry — measured: `vs.analyzer-scope/nsc-new` traps in
            ;; `vars/vr-get`. Same call, same place as the eval and run arms above.
            (wasm/drop (boot-init))
+           ;; THE OVERFLOW MODE: `compile ovfthrow …` (ovf_word_p, above), before the first form is analyzed
+           (wasm/when (ovf_word_p stg) (ovf_mark))
            ;; the read accumulator is a builder handle ('ACCB') — f1's $fc counts
            ;; every accumulator rep (handle · FORM · kernel T_VEC); its result is a box (uzp1).
            (print_dec stg (program/uzp1 (program/fc acc)))

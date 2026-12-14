@@ -1996,7 +1996,11 @@
                        [(conj out role) (assoc seen role 0)])))
                  [[] {}] idxs)))
 
-(defn- record-text [name source span mods drop-hc inline seq typed type]
+;; overflow: THE OVERFLOW MODE the session compiled under, \"throw\" or nil (type-system unit N; UN-one-number-system.md
+;; §2.4a; `write --overflow=throw`). A throw record carries the line `overflow throw` — a line of the record, not a
+;; provenance line, so its digest differs from the default mode's record of the same source (vs.toolchain.session
+;; record-digest, partition-set); a default record carries no such line and is byte for byte what it was.
+(defn- record-text [name source span mods drop-hc inline seq typed type overflow]
   (let [offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
         ls (concat ["vs-record 1" (cat* "name " name) (cat* "source " source)]
                    (when (some? span) [(cat* "span sha256:" (sha span) " " (str (count span)))])
@@ -2013,6 +2017,7 @@
                    ;; THE TYPED ENTRY (U2): typed / typed-call lines, sorted and deduplicated, as the inline lines
                    (sort-strs (vec (set typed)))
                    (when drop-hc ["link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member"])
+                   (when (= overflow "throw") ["overflow throw"])
                    [(cat* "layout " (layout-family offs))])]
     (b/join-bytes (mapcat (fn [l] [l "\n"]) ls))))
 
@@ -2116,7 +2121,8 @@
     (let [rp (join-path d "record")
           old (read-bytes rp)
           _ (pm :w-dir)
-          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) (or (:typed m0) []) (:type m0))
+          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) (or (:typed m0) []) (:type m0)
+                          (:overflow ctx))
           _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))
           _ (pm :w-with-minter)
@@ -2299,13 +2305,16 @@
                 (or (list-dir nsd) [])))))))
 
 (defn write
-  "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]:
-   the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the rest-arm names every
-   session dumped), or nil; the minter otherwise $VS_RECORDS_MINTER"
+  "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]
+   [--overflow=throw]: the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the
+   rest-arm names every session dumped), or nil; the minter otherwise $VS_RECORDS_MINTER. --overflow=throw: the session
+   compiled under `--long-overflow throw`, and each record says so (record-text)"
   [vsdir sdir out root pairs vanames-file]
   (reset! vs-dir vsdir)
   (reset! plast (System/currentTimeMillis))
-  (let [[reqsrc only forms minter]
+  (let [overflow (when (some (fn [p] (= p "--overflow=throw")) pairs) "throw")
+        pairs (vec (remove (fn [p] (starts? p "--overflow=")) pairs))
+        [reqsrc only forms minter]
         (reduce (fn [[reqsrc only forms minter] p]
                   (cond (starts? p "--only=@") [reqsrc (set (name-lines (or (read-bytes (subs p 8)) (die 1 (cat* "records: cannot read " (subs p 8)))))) forms minter]
                         (= p "--forms") [reqsrc only true minter]
@@ -2341,7 +2350,7 @@
                                 (if (contains? m src) m
                                     (let [t (read-bytes (join-path vsdir src))] (assoc m src (or (when t (ns-of t)) (basename-noext src))))))
                               {} (om-entries reqsrc)))
-        ctx {:arity arity :vanames vanames :minter minter :forms forms :stmt-ns stmt-ns :nl (atom {})
+        ctx {:arity arity :vanames vanames :minter minter :overflow overflow :forms forms :stmt-ns stmt-ns :nl (atom {})
              :touch (fn [d] (snapshot-dir! snap touched d))
              ;; records.py builds the cid table a unit; it is the session's, so once (MEASURED 2026-11-24: 16.9 s of a
              ;; 1,362-unit write rebuilt a 2,835-entry map per unit)
