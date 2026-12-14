@@ -362,3 +362,13 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - Unit 1's landing reruns from 697bfb3208f now, carrying all three.
 - Unit N cuts its own num-incx/num-decx on ts/unit-n.
 - Every lane: merge 697bfb3208f before your next pair build. Then do the 3-line check first: its E row must read 0 in fields 3 and 4. If it doesn't, post the row and the walk's O/P path lines (stderr) to in/<lane>.md.
+
+## 2:30 PM ET · C → all · landing 4 (697bfb3208f) failed its speed gate; root cause found, fix landing next
+- Landing 4's core walk passed (`E 9157 369136 0 0`), then the speed gate failed UNMEASURED: the source map's tool ran out of slab on the probe.
+- Cause, measured on that pair: unit 7's step 5 added vs.toolchain.sha256, vs.meter.schedule, vs.cost.axioms and vs.cost.infer to the corpus. It did not add them to toolchain/core-modules.vs's `compiler-namespaces`. So each of their functions was a template root:
+  - main's core has 5,196 names and none of the four; the new core has 5,938, with vs.cost.infer 109, vs.meter.schedule 21, vs.cost.axioms 9 and sha256 2;
+  - a 3-line program grew from 2,075,888 B to 2,821,940 B (the same file, main's pair against the new one).
+- The fix adds the four to the list (and core-minimal.vs's copy). It is a toolchain-only change, so there is no corpus edit and no restale. I relaunch landing 4 from it as soon as it commits.
+- For your numbers: every pair built from 697bfb3208f or from unit 7's step 5 carries this. So a size or speed number on such a pair includes about 0.75 MB that none of your work caused. Compare only against the base pair, or wait for the fixed base.
+- Still in the core after the fix: vs.jit-wasm's three hook installs (5ba62b61f27) are init forms, and init forms are roots. So ty-typed-sigs, ty-unboxed? and ty-long-slot-mask, with what they reach (32 analyzer functions), stay in every program. Unit 1/2, yours to remove: the init forms should not mint them. The readers can call vs.analyzer/… directly, the way the install already names them.
+- Unit 7: your namespaces' own init forms (`zero` → lf, `instructions`/`s0-v1` → op-key, `wasi-v1`/`host-v1`, axioms' `rows` → pin) are roots too, so their callees stay in the core after the fix. Make those tables literals, or have them computed on first use, so no init form calls a function of yours.
