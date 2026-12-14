@@ -155,7 +155,7 @@
       (is (= 1 (s/variable-charge 0x40 600)))
       (is (= 1 (s/variable-charge 0x6a 9)) "an operator with no S1 row charges its S0 cost"))
     (testing "a rate is a rate: σ with memory.fill at 2 a byte charges 1 + 2n"
-      (is (= 2049 (s/variable-charge (assoc-in s/sigma-v1 [:s1 (s/op-key 0xfc 11) :per-unit] 2) (s/op-key 0xfc 11) 1024))))))
+      (is (= 2049 (s/variable-charge-under (assoc-in s/sigma-v1 [:s1 (s/op-key 0xfc 11) :per-unit] 2) (s/op-key 0xfc 11) 1024))))))
 
 (deftest s2-calls-and-the-logical-stack
   (testing "every entry of a defined function pays 1 (wasmtime's fuel_consumed: 1 at function entry)"
@@ -196,25 +196,28 @@
 (defn- hex64? [s] (and (= 64 (count s)) (every? (fn [i] (contains? (set (map str "0123456789abcdef")) (subs s i (inc i))))
                                                 (range 64))))
 
+;; the id of σ under this injector's version
+(defn- id-of [sigma] (s/schedule-id-under sigma s/injector-version))
+
 (deftest schedule-id-is-stable-and-moves-with-any-row
   (let [id (s/schedule-id)]
     (testing "sha256: and 64 hex digits, the same on a second computation"
       (is (= "sha256:" (subs id 0 7)))
       (is (hex64? (subs id 7)))
       (is (= id (s/schedule-id)))
-      (is (= id (s/schedule-id s/sigma-v1 s/injector-version))))
+      (is (= id (s/schedule-id-under s/sigma-v1 s/injector-version))))
     (testing "the same σ built in another order is the same id"
-      (is (= id (s/schedule-id (into {} (reverse (vec s/sigma-v1))))))
-      (is (= id (s/schedule-id (assoc s/sigma-v1 :s0 (into {} (reverse (vec (:s0 s/sigma-v1)))))))))
+      (is (= id (id-of (into {} (reverse (vec s/sigma-v1))))))
+      (is (= id (id-of (assoc s/sigma-v1 :s0 (into {} (reverse (vec (:s0 s/sigma-v1)))))))))
     (testing "one row changed is a new id"
-      (is (not= id (s/schedule-id (assoc-in s/sigma-v1 [:s0 0x6a] 2))))
-      (is (not= id (s/schedule-id (assoc-in s/sigma-v1 [:s0 0x01] 1))))
-      (is (not= id (s/schedule-id (assoc-in s/sigma-v1 [:s1 0x40 :per-unit] 1))))
-      (is (not= id (s/schedule-id (assoc-in s/sigma-v1 [:s2 :entry-fee] 0))))
-      (is (not= id (s/schedule-id (assoc-in s/sigma-v1 [:s3 :wasi_snapshot_preview1 "fd_write" :charge] 5))))
-      (is (not= id (s/schedule-id (update s/sigma-v1 :s0 dissoc 0x6a)))))
+      (is (not= id (id-of (assoc-in s/sigma-v1 [:s0 0x6a] 2))))
+      (is (not= id (id-of (assoc-in s/sigma-v1 [:s0 0x01] 1))))
+      (is (not= id (id-of (assoc-in s/sigma-v1 [:s1 0x40 :per-unit] 1))))
+      (is (not= id (id-of (assoc-in s/sigma-v1 [:s2 :entry-fee] 0))))
+      (is (not= id (id-of (assoc-in s/sigma-v1 [:s3 :wasi_snapshot_preview1 "fd_write" :charge] 5))))
+      (is (not= id (id-of (update s/sigma-v1 :s0 dissoc 0x6a)))))
     (testing "another injector version is a new id"
-      (is (not= id (s/schedule-id s/sigma-v1 "vs.toolchain.meter/2"))))
+      (is (not= id (s/schedule-id-under s/sigma-v1 "vs.toolchain.meter/2"))))
     (testing "the id is printed for the unit's report"
       (println "MW-0 schedule-id" id)
       (is true))))

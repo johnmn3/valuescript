@@ -41,9 +41,12 @@
 (def injector-version "vs.toolchain.meter/1")
 
 (defn op-key
-  "an operator's S0 key: its opcode byte, or for a prefixed operator (0xfc, 0xfe) prefix x 65536 + its sub-opcode"
-  ([b] b)
-  ([prefix sub] (+ (* prefix 65536) sub)))
+  "a prefixed operator's S0 key: its prefix (0xfc, 0xfe) x 65536 + its sub-opcode; an operator with no prefix is keyed
+   by its opcode byte itself. One arity, as every function a program calls here: a program reaches this corpus namespace
+   through the pair's rows, where a call of a function of two arities binds a trap (MEASURED, pair P2 of ts/unit-7,
+   2026-12-14: `RUN-TRIP form 43 vs.meter.schedule/op-key`)"
+  [prefix sub]
+  (+ (* prefix 65536) sub))
 
 ;; ── the operators σ v1 defines: [key mnemonic], the mnemonic the text format writes ─────────────────────────────
 
@@ -140,12 +143,14 @@
 ;; ── S0 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 ;; wasmtime 45's zero-cost operators (default_operator_cost): they generate no code (nop, drop) or are control
-;; flow the engine treats as free; `if` is not among them ("some cost is incurred with the conditional check")
-(def ^:private zero-weight #{"nop" "drop" "block" "loop" "unreachable" "return" "else" "end"})
+;; flow the engine treats as free; `if` is not among them ("some cost is incurred with the conditional check"). A
+;; vector, not a set: builder code reads this file (vs.toolchain.meter, through vs.jit-wasm/def-meter!), and a set
+;; literal there calls vs.core/vs-hash-set, whose conj-slab-arm the pair has no row for (vs.cost.infer/in?)
+(def ^:private zero-weight ["nop" "drop" "block" "loop" "unreachable" "return" "else" "end"])
 
 (def s0-v1
   "S0 v1: op-key -> cost — wasmtime 45's default weights"
-  (into {} (map (fn [[k n]] [k (if (contains? zero-weight n) 0 1)]) instructions)))
+  (into {} (map (fn [[k n]] [k (if (some (fn [z] (= z n)) zero-weight) 0 1)]) instructions)))
 
 ;; ── S1 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -241,40 +246,56 @@
    :s0 s0-v1 :s1 s1-v1 :s2 s2-v1 :s3 s3-v1
    :exit {:exhausted VS_METER_EXHAUSTED :stack-exhausted VS_METER_STACK_EXHAUSTED}})
 
+;; Each function of σ comes as two of one arity each, `<f>-under` naming σ and `<f>` reading σ v1 (op-key's docstring
+;; says why: a program cannot call a function of two arities in this corpus namespace)
+(defn cost-under
+  "the S0 cost of the operator at op-key k under σ sigma, nil when σ has no row for it"
+  [sigma k]
+  (get (:s0 sigma) k))
+
 (defn cost
-  "the S0 cost of the operator at op-key k under σ (default σ v1), nil when σ has no row for it"
-  ([k] (cost sigma-v1 k))
-  ([sigma k] (get (:s0 sigma) k)))
+  "the S0 cost of the operator at op-key k under σ v1, nil when σ v1 has no row for it"
+  [k]
+  (cost-under sigma-v1 k))
+
+(defn variable-charge-under
+  "what a variable operator charges under σ sigma for a count of n units: its S0 cost + its S1 rate x n; an operator
+   with no S1 row charges its S0 cost"
+  [sigma k n]
+  (let [row (get (:s1 sigma) k)]
+    (+ (cost-under sigma k) (if row (* (:per-unit row) n) 0))))
 
 (defn variable-charge
-  "what a variable operator charges for a count of n units: its S0 cost + its S1 rate x n; an operator with no S1 row
-   charges its S0 cost"
-  ([k n] (variable-charge sigma-v1 k n))
-  ([sigma k n]
-   (let [row (get (:s1 sigma) k)]
-     (+ (cost sigma k) (if row (* (:per-unit row) n) 0)))))
+  "variable-charge-under σ v1"
+  [k n]
+  (variable-charge-under sigma-v1 k n))
+
+(defn frame-bytes-under
+  "a callee's frame on the logical stack under σ sigma: the activation's bytes + the bytes of its params and locals
+   (value types, :i32 :i64 :f32 :f64 :v128 :ref) + its maximum operand stack's bytes"
+  [sigma local-types max-operand-bytes]
+  (let [f (:frame (:s2 sigma))]
+    (+ (:activation-bytes f)
+       (reduce + 0 (map (fn [t] (get (:value-bytes f) t)) local-types))
+       max-operand-bytes)))
 
 (defn frame-bytes
-  "a callee's frame on the logical stack: the activation's bytes + the bytes of its params and locals (value types,
-   :i32 :i64 :f32 :f64 :v128 :ref) + its maximum operand stack's bytes"
-  ([local-types max-operand-bytes] (frame-bytes sigma-v1 local-types max-operand-bytes))
-  ([sigma local-types max-operand-bytes]
-   (let [f (:frame (:s2 sigma))]
-     (+ (:activation-bytes f)
-        (reduce + 0 (map (fn [t] (get (:value-bytes f) t)) local-types))
-        max-operand-bytes))))
+  "frame-bytes-under σ v1"
+  [local-types max-operand-bytes]
+  (frame-bytes-under sigma-v1 local-types max-operand-bytes))
 
 ;; ── the canonical text, and the id ───────────────────────────────────────────────────────────────────────────────
 
-;; the characters σ's strings and keywords are written in: canonical text is ASCII by construction, so its characters
-;; are its bytes
-(def ^:private canon-chars
-  (set (map str "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-/:")))
+;; the characters σ's strings and keywords are written in — a-z A-Z 0-9 _ . - / : — tested by byte: canonical text is
+;; ASCII by construction, so its characters are its bytes. A test, not a set: builder code reads this file (zero-weight)
+(defn- canon-byte? [c]
+  (or (and (>= c 97) (<= c 122)) (and (>= c 65) (<= c 90)) (and (>= c 48) (<= c 57))
+      (= c 95) (= c 46) (= c 45) (= c 47) (= c 58)))
 
 (defn- canon-word [s]
   (loop [i 0]
     (when (< i (count s))
-      (when-not (contains? canon-chars (subs s i (inc i)))
+      (when-not (canon-byte? (.charCodeAt s i))
         (throw (ex-info (str "vs.meter.schedule: a character outside σ's alphabet in " (pr-str s)) {:in s})))
       (recur (inc i))))
   s)
@@ -300,8 +321,12 @@
     (vector? x) (str "[" (apply str (interpose " " (map canonical x))) "]")
     :else (throw (ex-info (str "vs.meter.schedule: no canonical text for " (pr-str x)) {:in x}))))
 
+(defn schedule-id-under
+  "\"sha256:\" + the sha256 of canonical(sigma) ‖ \"\\n\" ‖ the injector's version"
+  [sigma version]
+  (str "sha256:" (sha256/hex (str (canonical sigma) "\n" (canon-word version)))))
+
 (defn schedule-id
-  "\"sha256:\" + the sha256 of canonical(sigma) ‖ \"\\n\" ‖ the injector's version (default σ v1, injector-version)"
-  ([] (schedule-id sigma-v1 injector-version))
-  ([sigma] (schedule-id sigma injector-version))
-  ([sigma version] (str "sha256:" (sha256/hex (str (canonical sigma) "\n" (canon-word version))))))
+  "schedule-id-under σ v1 and this injector's version (injector-version)"
+  []
+  (schedule-id-under sigma-v1 injector-version))

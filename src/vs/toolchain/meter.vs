@@ -36,6 +36,7 @@
 
    A module is a vector of byte values. Builder code reads this file (vs.jit-wasm/def-meter!), so it keeps to
    vectors and loops."
+  {:vs/lang true}
   (:require [vs.meter.schedule :as s]))
 
 (defn- refuse [why data]

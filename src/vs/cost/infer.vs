@@ -119,10 +119,19 @@
 
 (defn- all-nodes [body] (tree-seq (fn [n] (seq (kids n))) kids body))
 
+(defn- in?
+  "is x an item of xs. Builder code reads this file (the analyzer's certificate hook, vs.analyzer/cost-def-cert), so its
+   sets of names are vectors, and nothing here makes a set or calls one: a set literal of items is (hash-set …), whose
+   vs.core/vs-hash-set calls conj-slab-arm, and the pair has no row for it. MEASURED (pair P2 of ts/unit-7, 2026-12-14):
+   every certificate the analyzer asked for stopped `X 2 0 1217 vs.core/conj-slab-arm`. A set called as a function takes
+   __vs-setGetArm, which is a trap stub in that pair too (read from its names, not run)"
+  [xs x]
+  (boolean (some (fn [y] (= x y)) xs)))
+
 (defn- sized
   "|x| of an argument: a parameter's size, a non-negative integer constant's value; nil for anything else"
   [params sh [_ k a]]
-  (cond (and (= :var k) (contains? params a) (not (contains? sh a))) (lf [0 1] {a [1 1]})
+  (cond (and (= :var k) (in? params a) (not (in? sh a))) (lf [0 1] {a [1 1]})
         (and (= :const k) (integer? a)) (if (> a cap) (none! :overflow 1) (lf [(if (< a 0) 0 a) 1] {}))
         :else nil))
 
@@ -144,7 +153,7 @@
   (let [[nm init] (first binds)
         [_ bk g x] body
         inner (into sh (map first binds))
-        par (fn [sh [_ k a]] (when (and (= :var k) (contains? params a) (not (contains? sh a))) a))
+        par (fn [sh [_ k a]] (when (and (= :var k) (in? params a) (not (in? sh a))) a))
         op? (fn [n o argc] (and (= :op (second n)) (= o (nth n 2)) (= (+ 4 argc) (count n))))
         me? (fn [[_ k a]] (and (= :var k) (= a nm)))
         steps? (fn [o]
@@ -188,7 +197,7 @@
 
 (defn- weigh [node ws sizes]
   (reduce (fn [acc [w s]] (cond (= 0 (first w)) acc (nil? s) (none! :size node) :else (lf+ acc (lf* w s))))
-          zero (map vector ws sizes)))
+          zero (map (fn [w s] [w s]) ws sizes)))
 
 (defn- axiom [ctx node op reps sizes]
   (let [r (get (:axioms ctx) [op reps]) res (:res ctx)]
@@ -198,7 +207,7 @@
 
 (defn- callee [node f sizes]
   (let [names (map (fn [j] (str "$" j)) (range (count sizes)))]
-    (when (or (nil? f) (not (every? (set names) (keys (:coef f))))) (none! :callee node))
+    (when (or (nil? f) (not (every? (fn [nm] (in? names nm)) (keys (:coef f))))) (none! :callee node))
     (lf+ (lf (:const f) {}) (weigh node (map (fn [nm] (get (:coef f) nm [0 1])) names) sizes))))
 
 ;; ── what the runtime allocates for a call (§2.4b): S1-S6 ────────────────────────────────────────────────────────
@@ -223,7 +232,7 @@
    a local nothing holds in a handle, an op that answers a number"
   [ctx [_ k a b]]
   (cond (= :const k) (and (integer? a) (or (< a -1024) (> a 65535)))
-        (= :var k) (not (contains? (:held ctx) a))
+        (= :var k) (not (in? (:held ctx) a))
         (= :op k) (= "number" (scalar ctx a b))
         :else false))
 
@@ -231,8 +240,8 @@
   "may node n answer a heap value, which a closing scope keeps (S1): a local no op takes raw, an op that answers no
    scalar, a call of another definition, a closure, anything unknown; a self call is judged by the other results"
   [ctx [_ k a b]]
-  (cond (contains? #{:const :recur} k) false
-        (= :var k) (not (contains? (:raws ctx) a))
+  (cond (or (= :const k) (= :recur k)) false
+        (= :var k) (not (in? (:raws ctx) a))
         (= :op k) (nil? (scalar ctx a b))
         (= :call k) (not= a (:self ctx))
         :else true))
@@ -259,11 +268,11 @@
                  (case k
                    :const (integer? a)
                    :op (= "number" (scalar ctx a b))
-                   :var (or (contains? seen a)
+                   :var (or (in? seen a)
                             (and (contains? src a) (every? (fn [x] (f (conj seen a) x)) (get src a))))
                    false))
         ls (remove (fn [[_ k a]] (and (= :call k) (= a (:self ctx)))) (results body))]
-    (boolean (and (seq ls) (every? (fn [n] (fresh? #{} n)) ls)))))
+    (boolean (and (seq ls) (every? (fn [n] (fresh? [] n)) ls)))))
 
 (defn- with-facts
   "ctx with what S1-S6 read: :held (the parameters and every name an op takes as \"any\" or \"box\"), :raws (the names
@@ -271,14 +280,14 @@
    S6, their box made in the body) and :heap"
   [ctx body]
   (let [ops (filter (fn [n] (= :op (second n))) (all-nodes body))
-        named (fn [want] (set (mapcat (fn [n] (keep (fn [[rep x]] (when (and (contains? want rep) (= :var (second x))) (nth x 2)))
-                                                    (map vector (nth n 3) (drop 4 n))))
+        named (fn [want] (vec (mapcat (fn [n] (keep (fn [[rep x]] (when (and (in? want rep) (= :var (second x))) (nth x 2)))
+                                                    (map (fn [r x] [r x]) (nth n 3) (drop 4 n))))
                                       ops)))
-        held (into (named #{"any" "box"}) (:params ctx))
-        c (assoc ctx :held held :raws (set (remove held (named #{"raw"}))))
+        held (into (named ["any" "box"]) (:params ctx))
+        c (assoc ctx :held held :raws (vec (remove (fn [nm] (in? held nm)) (named ["raw"]))))
         rs (results body)]
     (assoc c
-           :boxed (if (raw-result? c body) #{} (set (map first (filter (fn [n] (raw-number? c n)) rs))))
+           :boxed (if (raw-result? c body) [] (vec (map first (filter (fn [n] (raw-number? c n)) rs))))
            :heap (boolean (some (fn [n] (heap-value? c n)) rs)))))
 
 (defn- scope-terms
@@ -290,9 +299,9 @@
   [ctx sh [i k a b :as n]]
   (let [ax (fn [op reps sizes] [:lf (axiom ctx i op reps sizes)])
         op-row (fn [x] (when (= :op (second x)) (get (:axioms ctx) [(nth x 2) (nth x 3)])))
-        held? (fn [nm] (not (contains? (:raws ctx) nm)))
+        held? (fn [nm] (not (in? (:raws ctx) nm)))
         out (into (if (= 1 i) [(ax "sigma/node" [] []) (ax "sigma/entry" [] [])] [(ax "sigma/node" [] [])])
-                  (if (contains? (:boxed ctx) i) [(ax "scope/box" [] [])] []))]
+                  (if (in? (:boxed ctx) i) [(ax "scope/box" [] [])] []))]
     (into out
           (cond
             (= :op k) (if (:holds (get (:axioms ctx) [a b])) [(ax "scope/keep" [] [])] [])
@@ -336,7 +345,7 @@
                 (row st :R5 (into [[:lf (callee i (get (get (:callees ctx) a) (:name res)) (sizes xs))]] (vars xs)))))
       :loop (let [names (map first a)
                   inits (map second a)
-                  st (reduce (fn [st [x s]] (walk ctx st s x)) st (map vector inits (reductions conj sh names)))
+                  st (reduce (fn [st [x s]] (walk ctx st s x)) st (map (fn [x s] [x s]) inits (reductions conj sh names)))
                   st (walk ctx st (into sh names) b)
                   [_ bk g x y] b
                   t (counted params sh n)
@@ -358,8 +367,8 @@
   [res cir table callees]
   (let [[_ _ self ps body] cir]
     (try
-      (let [st (walk (with-facts {:res res :params (set ps) :self self :axioms table :callees callees} body)
-                     {:rows [] :sol {} :self []} #{} body)
+      (let [st (walk (with-facts {:res res :params (vec ps) :self self :axioms table :callees callees} body)
+                     {:rows [] :sol {} :self []} [] body)
             ns (all-nodes body)]
         (when (and (seq (:self st)) (not (lf-zero? (get (:sol st) (str (:c res) 1)))))
           (none! :recursion (first (:self st))))
@@ -376,8 +385,7 @@
    callee's qualified name to {\"blocks\" lf \"c15\" lf \"sigma\" lf \"kept\" lf}, each over $0 $1 …, its parameters by
    position. c15 and sigma are each listed when their pass bounds them: a loop the rules do not count (R9) and a self
    call bound no σ, since a trip and a call each cost σ"
-  ([cir] (constraints cir nil {}))
-  ([cir table callees]
+  [cir table callees]
    (let [table (or table axioms/rows)
          callees (or callees {})
          bl (pass (nth resources 0) cir table callees)
@@ -387,7 +395,7 @@
      (if (:none bl)
        bl
        {:resources (into ["blocks"] (map (fn [x] (:name x)) more))
-        :vars (into (:vars bl) (mapcat (fn [x] (:vars x)) more)) :rows (into (:rows bl) (mapcat (fn [x] (:rows x)) more))}))))
+        :vars (into (:vars bl) (mapcat (fn [x] (:vars x)) more)) :rows (into (:rows bl) (mapcat (fn [x] (:rows x)) more))})))
 
 (defn solve
   "the least solution of a program `constraints` answered: {var form}"
@@ -406,9 +414,9 @@
                  (capped s all)))]
     (case k
       (:const :recur) zero
-      :var (cond (contains? sh a) (get sh a) (contains? (:params ctx) a) zero :else all)
+      :var (cond (contains? sh a) (get sh a) (in? (:params ctx) a) zero :else all)
       :let (kept ctx (assoc sh a (kept ctx sh all b)) all c)
-      :loop (kept ctx (into sh (map (fn [[nm]] [nm (if (contains? (:raws ctx) nm) zero all)]) a)) all b)   ;; a raw local holds nothing
+      :loop (kept ctx (into sh (map (fn [[nm]] [nm (if (in? (:raws ctx) nm) zero all)]) a)) all b)   ;; a raw local holds nothing
       :if (let [x (kept ctx sh all b) y (kept ctx sh all c)] (when (and x y) (lf-max x y)))
       :op (let [r (get (:axioms ctx) [a b])]
             (cond (or (nil? r) (nil? (:kept r))) all
@@ -438,11 +446,13 @@
     (str "cost claim " (name k))))
 
 (defn certificate
-  "the certificate of a definition's CIR, as text: the lines of §2.6 joined by newlines. opts, each optional: :axioms
-   (a table; default vs.cost.axioms/rows), :callees (as `constraints` takes them), :claims (written as `cost claim`
-   lines; whether they are PROVED is def-certificate!'s question and the checker's)"
-  ([cir] (certificate cir {}))
-  ([cir opts]
+  "the certificate of a definition's CIR, as text: the lines of §2.6 joined by newlines. opts, a map ({} for none), each
+   key optional: :axioms (a table; default vs.cost.axioms/rows), :callees (as `constraints` takes them), :claims
+   (written as `cost claim` lines; whether they are PROVED is def-certificate!'s question and the checker's). One arity,
+   as every function a program calls here: a program reaches this corpus namespace through the pair's rows, and a call
+   of a function of two arities binds a trap there (MEASURED, pair P2 of ts/unit-7: `RUN-TRIP form 86
+   vs.cost.infer/certificate`)"
+  [cir opts]
    (let [table (or (:axioms opts) axioms/rows)
          callees (or (:callees opts) {})
          lp (constraints cir table callees)
@@ -457,7 +467,7 @@
          (let [sol (solve lp)
                [_ _ self ps body] cir
                ns (all-nodes body)
-               ctx (with-facts {:params (set ps) :self self :axioms table :callees callees} body)
+               ctx (with-facts {:params (vec ps) :self self :axioms table :callees callees} body)
                called (sort (distinct (keep (fn [[_ k a]] (when (and (= :call k) (not= a self)) a)) ns)))
                k (when (pure? ctx ns)            ;; and the result's own box (S6)
                    (try (some-> (kept ctx {} (get sol "c.1") body) (lf+ (if (seq (:boxed ctx)) (lf [1 1] {}) zero))
@@ -468,14 +478,14 @@
                      (str "cost callee " f " " r " " (lf-text x)))
                    (map (fn [v] (str "cost lp " v " " (lf-text (get sol v)))) (:vars lp))
                    [(str "cost bound blocks " (lf-text (get sol "c.1")))]
-                   (when (some #{"c15"} (:resources lp)) [(str "cost bound c15 " (lf-text (get sol "b.1")))])
-                   (when (some #{"sigma"} (:resources lp)) [(str "cost bound sigma " (lf-text (get sol "s.1")))])
+                   (when (in? (:resources lp) "c15") [(str "cost bound c15 " (lf-text (get sol "b.1")))])
+                   (when (in? (:resources lp) "sigma") [(str "cost bound sigma " (lf-text (get sol "s.1")))])
                    (when k [(str "cost kept blocks " (lf-text k))])
-                   claim-lines)))))))
+                   claim-lines))))))
 
 (defn- claim-of [s]
   (let [[k r] (str/split s #" " 2)]
-    (cond (contains? #{"alloc" "sigma"} k) [(keyword k) (lf-of r)]
+    (cond (or (= "alloc" k) (= "sigma" k)) [(keyword k) (lf-of r)]
           (= "sink-only" k) [:sink-only (parse-long r)]
           :else [(keyword k)])))
 
@@ -518,10 +528,10 @@
   "nil when the certificate c proves the claim, else [why node]"
   [c [k x]]
   (let [b (:bound c)
-        lost (fn [] (let [[r n] (:none c)] [(if (contains? #{:recursion :any} r) r :no-bound) n]))]
+        lost (fn [] (let [[r n] (:none c)] [(if (or (= :recursion r) (= :any r)) r :no-bound) n]))]
     (case k
       :sigma (cond (nil? b) (lost) (nil? (:sigma c)) [:no-bound 1] (not (lf<= (:sigma c) x)) [:exceeds 1])
-      :unboxed (some (fn [n] (when (and (= :op (second n)) (some #{"box"} (nth n 3))) [:exceeds (first n)]))
+      :unboxed (some (fn [n] (when (and (= :op (second n)) (in? (nth n 3) "box")) [:exceeds (first n)]))
                      (all-nodes (nth (:cir c) 4)))
       :balanced (when-not (:kept c) (if b [:no-bound 1] (lost)))
       :sink-only (cond (nil? x) [:no-bound 1] (nil? b) (lost) :else nil)   ;; the per-node proof is the checker's
@@ -545,10 +555,9 @@
   {"vs.core/num-add" "+" "vs.core/num-sub" "-" "vs.core/num-mul" "*" "vs.core/num-inc" "inc" "vs.core/num-dec" "dec"
    "vs.core/num-quot" "quot" "vs.core/num-rem" "rem" "vs.core/num-lt" "<" "vs.core/num-lte" "<=" "vs.core/num-gt" ">"
    "vs.core/num-gte" ">=" "vs.core/num-band" "bit-and" "vs.core/num-bor" "bit-or" "vs.core/num-bxor" "bit-xor"})
-(def ^:private compare-ops #{"<" "<=" ">" ">="})
 
 (defn- vec-type? [t] (and (string? t) (or (str/starts-with? t "[:vec ") (str/starts-with? t "[:tuple"))))
-(defn- num-type? [t] (contains? #{":long" ":double"} t))
+(defn- num-type? [t] (or (= ":long" t) (= ":double" t)))
 (defn- non-num-type? [t] (and (string? t) (not (num-type? t)) (not (str/starts-with? t "t")) (not (str/starts-with? t "[:any"))))
 
 (defn- cir-walk
@@ -624,7 +633,7 @@
   "the CIR (§2.3) of a typed core (above), its binders renamed apart: a name bound twice gets a '<k> suffix"
   [core]
   (let [[_ q params body] core
-        binders (fn binders [n] (concat (when (contains? #{:let :loop} (first n)) (map (fn [[s nm]] [s nm]) (second n)))
+        binders (fn binders [n] (concat (when (or (= :let (first n)) (= :loop (first n))) (map (fn [[s nm]] [s nm]) (second n)))
                                        (when (vector? n) (mapcat (fn [x] (when (vector? x) (if (keyword? (first x)) (binders x) (mapcat binders (filter vector? x))))) (rest n)))))
         names (reduce (fn [[m seen] [s nm]]
                         (if (contains? m s) [m seen]

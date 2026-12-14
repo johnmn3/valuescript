@@ -9022,21 +9022,6 @@
                         (wasm/bit-and (wasm/= (wasm/i32-load16-u p :offset 8 :align 1) 28783)   ;; "op"
                           (wasm/= (wasm/i32-load8-u p :offset 10) 47))))   ;; "/"
            (wasm/return 1))
-         ;; … or of a corpus namespace that is no LANGUAGE namespace (type-system unit 7: vs.cost.axioms, vs.cost.infer and
-         ;; vs.toolchain.meter carry no `{:vs/lang true}` on their ns forms, so their core names mean a program's; the
-         ;; corpus's other two of unit 7, vs.toolchain.sha256 and vs.meter.schedule, are language namespaces and are read
-         ;; as the rest of the corpus is). MEASURED before (pair P1 of ts/unit-7, 2026-12-14 12:46 PM ET): every certificate
-         ;; the analyzer asked for died `X 2 0 769 vs.core/conj-slab-arm` — vs.cost.infer/bad-claim's bare `pr-str` and
-         ;; `str` through DIRECT/dispatch-1/2 reached the compiler's own. As vs.interop, only in a link that is not `program`
-         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>=u l 8) (wasm/zero? (wasm/i32-load stg :offset 4064)))
-                      (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x2e74736f632e7376")))   ;; "vs.cost."
-           (wasm/return 1))
-         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>=u l 19) (wasm/zero? (wasm/i32-load stg :offset 4064)))
-                      (wasm/bit-and (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x636c6f6f742e7376"))   ;; "vs.toolc"
-                        (wasm/bit-and (wasm/= (wasm/i64-load p :offset 8 :align 1) (wasm/i64-const "0x74656d2e6e696168"))   ;; "hain.met"
-                          (wasm/bit-and (wasm/= (wasm/i32-load16-u p :offset 16 :align 1) 29285)   ;; "er"
-                            (wasm/= (wasm/i32-load8-u p :offset 18) 47)))))   ;; "/"
-           (wasm/return 1))
          (wasm/when (wasm/bit-and (wasm/>=u l 3) (wasm/= (wasm/bit-and (wasm/i32-load p) 16777215) 3044214))   ;; "vs."
            (wasm/return 0))
          1))

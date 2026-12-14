@@ -157,7 +157,8 @@
 ;; vs.meter.schedule/canonical writes a value in σ's alphabet (letters, digits and _ . - / :), which an op's name
 ;; (`<`, `+`) and a row's :why are not written in. So a string is escaped first, one to one: a character of that
 ;; alphabet other than `_` stands for itself, and any other printable ASCII character is `_` and its two hex digits.
-(def ^:private plain (set (map str "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-/:")))
+;; plain is a string searched, not a set: builder code reads this file (vs.cost.infer/in? says why)
+(def ^:private plain "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-/:")
 (def ^:private ascii " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~")
 (def ^:private hex "0123456789abcdef")
 
@@ -165,7 +166,7 @@
   (apply str
          (map (fn [i]
                 (let [ch (subs s i (inc i))]
-                  (if (contains? plain ch)
+                  (if (some? (str/index-of plain ch))
                     ch
                     (let [j (str/index-of ascii ch)]
                       (when (nil? j)

@@ -712,8 +712,64 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    vs.toolchain.sha256 to it. P3 is over that base, and its change list is:
    - `lk_compiler_key` also answers `vs.toolchain.meter` (18 bytes, the words at 0, 8 and 10). It sits above the m=5
      case with the prefix checks, because the m=18 case (`vs.jit.runtime-abi`) returns early.
-   - whatever attempt 4's tests name (stage 2: the u7 xfails, `test/vs` `u7_*`, `meter_inject`, `meter_schedule`,
-     `corpus_lists_agree`).
+   - what attempt 4's stage 2 names, below.
+
+   **Stage 2 on attempt 4, 3:34 to 3:47 PM ET, with `VS_SOURCEMAP=0`.** Attempt 4 predates d7e82a1d8, so these are
+   probe readings, not clean numbers.
+   - The u7 xfails read `VS-TEST: files=6 pass=0 fail=1 walled=5`. Five walled `X 2 0 <pages> vs.core/conj-slab-arm`:
+     conj_loop_bound, no_alloc, no_claim_never_refused, scoreboard_claims and sigma. u7_record_cert failed 4 of 5,
+     because it reads records the new pair has not minted yet (stage 3's re-mint mints them).
+   - `test/vs` `u7_*` read `VS-TEST: files=8 pass=2 fail=1 walled=5`.
+     - u7_pin_exceeded passed 96/0 and fin_u7_cljs_arrays passed 8/0.
+     - u7_axiom_pins walled `X 2 0 1409 vs.core/conj-slab-arm`.
+     - u7_check_rules, u7_pin, u7_scope_bookkeeping and u7_tampered_cert walled `RUN-TRIP form <k> vs.cost.infer/certificate`.
+     - fin_u7_arrays (another plan's series) timed out at 60 s.
+   - corpus_lists_agree passed 24/0. meter_inject walled `RUN-TRIP … vs.toolchain.meter: an operator outside σ v1
+     {:op 65 …}`, and meter_schedule walled `RUN-TRIP form 43 vs.meter.schedule/op-key`.
+
+   There are two causes. Both were read from attempt 4's names, symtab and code, and a probe run confirmed the second.
+   - **Sets in builder code.** A set literal of items, `#{a b}`, is `(hash-set a b)` (analyzer.vs:2943).
+     vs.core/vs-hash-set calls conj-slab-arm, and the pair has no row for it, so the call trips by name. A set called
+     as a function takes `__vs-setGetArm`, which is also a trap stub in the pair. The compiler's own corpus makes no
+     such set; it seeds only with `#{}`. infer.vs made these sets in with-facts, heap-value?, unproved and the
+     certificate's resource tests, which the analyzer's certificate hook runs. schedule.vs made one in zero-weight.
+   - **Functions of two arities.** A program reaches these five namespaces through the pair's rows: vs.main.compose
+     `lib-chain` does not compile from source a namespace that the artifact's symtab carries.
+     - A function of one arity binds its row and runs. On attempt 4, lu_noret_test (vs.analyzer-scope, vs.reader)
+       passed 16/0. So did the single-arity calls of these files: u7_pin_exceeded's `axioms-id` and `rows`.
+       meter_inject's `inject` also bound and ran until its own refusal.
+     - A function of two arities binds a trap. A probe on attempt 4 read `s/instructions` (278), `s/s0-v1` (278) and
+       `s/sigma-v1` from a program, then stopped at `(s/op-key 0xfc 2)` with `RUN-TRIP form 32
+       vs.meter.schedule/op-key`.
+     - There are seven such functions: infer's certificate and constraints, and schedule's op-key, cost,
+       variable-charge, frame-bytes and schedule-id. Five of them are rows of the template (indexes 203 and 284-287),
+       each with a trap stub (`TRIP!vs.cost.infer/certificate` is 6132).
+     - meter_inject's `{:op 65}` is not yet explained. σ v1 has a row for 0x41, since the probe read s0-v1's 278 rows.
+       So the lookup inside the injector failed: its call of `s/cost`, a function of two arities, or the value defs
+       after zero-weight's set, made at init inside the pair. Both are changed below, and P3 says which one held.
+
+   A CORRECTION of P1's reading (the `boot.vs` `$pl_progns` bullet above): the conj-slab-arm walls came from the sets,
+   not from bad-claim's `pr-str`. The `$pl_progns` exception did not stop them on attempt 4, and d7e82a1d8 removed its
+   premise, since the cost files are language namespaces now. It is taken out.
+
+   **P3's change list**, frozen 2026-12-14 at 3:58 PM ET:
+   - base d7e82a1d8 merged ({:vs/lang true} on infer and axioms), and the same marker on vs.toolchain.meter's ns (C,
+     3:38 PM ET).
+   - boot.vs `$pl_progns`: the exception for vs.cost.* and vs.toolchain.meter/ is removed.
+   - no set made in infer.vs, axioms.vs or schedule.vs:
+     - names are vectors, read through infer's `in?` or `some`;
+     - `(map vector …)` becomes `(map (fn [a b] [a b]) …)`;
+     - axioms' `plain` is a string searched;
+     - schedule's alphabet is a byte test;
+     - the unused `compare-ops` is deleted.
+   - one arity for each of the seven:
+     - certificate takes `[cir opts]` and constraints `[cir table callees]`; every caller already passed both.
+     - op-key takes `[prefix sub]`; nothing called its one-argument identity.
+     - schedule's other four become pairs: `<f>-under` names σ, and `<f>` reads σ v1. meter_schedule_test calls the
+       `-under` form where it named σ, and its assertions are unchanged.
+   - before the build, records/vs.cost.infer, records/vs.cost.axioms and records/vs.toolchain.meter are moved to
+     scratch. Then the stale set harvests all three files (C, 3:43 PM ET: a marker changes no form's span, so it stales
+     nothing).
 
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 
