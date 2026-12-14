@@ -10,6 +10,7 @@ string-starts-with?
 substring-from
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer/caps-call-charge!
+vs.analyzer/caps-cmp-charge!
 vs.analyzer/eo-args-escape
 vs.analyzer/eo-class-call
 vs.analyzer/eo-core-call

@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/caps-cmp-charge!
+source src/vs/analyzer.vs
+span sha256:49144aba02470ce1f3ee5451f2ac8fd779cbd8c67f1da8f6964d50989a7b3593 829
+module fn fn.wasm sha256:9ea352be5e1ce56b7c2ae2ec3d4a6c0b5772b03a14b9a4635d356809a8954405 3073 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/eo-ns"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.analyzer/f1-qname"
+leaf fn 5 ""
+leaf fn 6 "\x0a"
+leaf fn 7 "str"
+leaf fn 8 "\x0aclojure.core/sorted-map-by"
+leaf fn 9 "values-equal"
+leaf fn 10 "\x0aclojure.core/sorted-set-by"
+leaf fn 11 "\x0avs.core/rt-sorted-by"
+leaf fn 12 "form-count"
+leaf fn 13 "greater-than"
+leaf fn 14 "count"
+leaf fn 15 "nth"
+leaf fn 16 "identity"
+leaf fn 17 "vs.analyzer/eo-self"
+leaf fn 18 "vs.analyzer/eo-kind-find"
+leaf fn 19 "vs.analyzer/eo-sum-find"
+leaf fn 20 "vs.analyzer/caps-entry-add!"
+inline vs.analyzer/caps-key
+inline vs.analyzer/eo-env-get
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

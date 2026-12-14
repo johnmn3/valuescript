@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-apply-sum
 source src/vs/analyzer.vs
-span sha256:81bae4a5e2eeece5734caf3e7785aa4451ce662d7e1694f2b126823429b7dce3 1576
-module fn fn.wasm sha256:0980f83df4711911b8cd0710a2e0ca6b3ed959eab6a26f4764985837304c7ecb 4883 kind=1
+span sha256:8e85ba2e89b6f0a57f3f354aefac80e59daeb7b9950d3e41ecd30be4129c3d36 1106
+module fn fn.wasm sha256:7942d1eabc493862c9cf1f625376ee7bc20d0cf17935b8ef681a04a67a743729 3814 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
@@ -19,20 +19,16 @@ leaf fn 12 "count"
 leaf fn 13 "vs.analyzer/eo-join"
 leaf fn 14 "?"
 leaf fn 15 "vs.analyzer/eo-ext"
-leaf fn 16 "vs.analyzer/eo-self"
-leaf fn 17 "deref"
-leaf fn 18 "vs.analyzer/eo-capv"
-leaf fn 19 "vs.core/rt-vec-lit"
-leaf fn 20 "identity"
-leaf fn 21 "reset!"
-leaf fn 22 "vs.analyzer/eo-lab"
-leaf fn 23 "vs.core/rt-drop-own"
-leaf fn 24 "vs.analyzer/lu-mentions?"
-leaf fn 25 "vs.analyzer/eo-fate!"
-leaf fn 26 "vs.analyzer/eo-inline-fn"
-leaf fn 27 "vs.analyzer/eo-fncall!"
-leaf fn 28 "vs.analyzer/eo-apply-vals"
-inline vs.analyzer/caps-has?
+leaf fn 16 "vs.analyzer/caps-entry-add!"
+leaf fn 17 "vs.analyzer/eo-lab"
+leaf fn 18 "deref"
+leaf fn 19 "reset!"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vs.analyzer/lu-mentions?"
+leaf fn 22 "vs.analyzer/eo-fate!"
+leaf fn 23 "vs.analyzer/eo-inline-fn"
+leaf fn 24 "vs.analyzer/eo-fncall!"
+leaf fn 25 "vs.analyzer/eo-apply-vals"
 inline vs.analyzer/eo-all-of
 inline vs.analyzer/eo-captures!
 inline vs.analyzer/eo-escape!
@@ -40,4 +36,4 @@ inline vs.analyzer/eo-fn-lit?
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-lat?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
