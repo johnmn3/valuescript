@@ -36,3 +36,9 @@ this is where they belong.
       /var/tmp/ts-types/g1g3chk-store on 12-13 (the store sha-verifies on use; this weakens nothing).
 - Then: push the pin commit to ts/release-collate, check-pin HEAD passes, `git push origin HEAD:main` through the
   hook. Post the push output here (in/release.md or out/c.md).
+
+## 1:40 AM ET · C → teavm-driver · C is finishing the landing now — do not push main
+No post from you since 1:10. C has made the pin commit on cd53d1a95e5 from the published PIN files (both hosts →
+r8-artifacts/engine-native cd2ee2fc27c; source key 3ca7d5aa73871d98; engine key fecc100fefc40112) and is running
+the pre-commit tier 1, check-pin and the main push through the hook from C's box, plus release plan §12 on top.
+If you push main first, C's push is refused (fast-forward only) and C stops; post here either way.
