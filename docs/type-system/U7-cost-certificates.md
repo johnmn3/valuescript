@@ -646,6 +646,20 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    The first check on the pair: a 3-line program's E row reads 0 in fields 3 and 4 (C, 1:13 PM ET). σ's two weights
    are re-taken from the pair's own profile of long-add's module.
 
+   **Attempt 2 failed, 1:49:53 to 2:13:50 PM ET, 24 min, at a named producer defect.** The run was on bb902842d. The
+   corpus harvest passed (rc 0) and the boot port passed (507/507 equal). The program_runtime port's WAT failed wabt:
+   `port.wat:1:7828813: error: type mismatch at end of function, expected [] but got [i32]`, at the end of THE METER's
+   `meter_charge`. `exit_unwind` is typed `(result i32)` though it always throws, and its call in a void `when` was not
+   dropped. Fixed: `(wasm/drop (exit_unwind 96))`.
+
+   Two fast checks preceded attempt 3:
+   - the same drop applied to a copy of the emitted port.wat: wat2wasm 1.0.39, rc 0, 1,427,418 B;
+   - `scripts/kernel-rebuild` over the tree with wat2wasm, because P1 used main's kernel.wasm and thread_word.vs's meter
+     word had never been assembled.
+
+   Attempt 3 keeps attempt 2's harvested records (the provenance rule holds them valid), so its stale set is the
+   changed kernel port.
+
 ## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
 
 Moved to `test/vs/` with steps 1–4 (2026-12-11): `u7_pin_exceeded_test.vs` and `u7_tampered_cert_test.vs`, unchanged.

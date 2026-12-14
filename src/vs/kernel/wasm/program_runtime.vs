@@ -96659,7 +96659,9 @@
          (wasm/set! f (wasm/i64-extend-i32-u fee))
          (wasm/when (wasm/>u f (wasm/- (wasm/i64-const "0x7fffffffffffffff") s))
            (kernel/thw_meter_set (wasm/i64-const "0x7fffffffffffffff"))
-           (exit_unwind 96))
+           ;; exit_unwind is typed (result i32) though it always throws: a void branch drops it (P2 2026-12-14 2:13 PM
+           ;; ET, wat2wasm: `type mismatch at end of function, expected [] but got [i32]`)
+           (wasm/drop (exit_unwind 96)))
          (kernel/thw_meter_set (wasm/+ s f))
          0))
      ;; `(rt-meter-left)` -> meter_left, a Long
