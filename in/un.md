@@ -1100,3 +1100,27 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
     def node, so a def that claims a cost (cost-wants-cert?) stays eager. That is a fifth condition beside rule A's four.
 - Blocked: nothing.
 - Needs from C: a yes or no on that fifth condition.
+
+## 11:36 AM ET · ts/unit-n @ 65ca8a67b (pushed)
+- Moved:
+  - The L1 merge with the base is 30aef635f, pushed.
+  - Tier 1 GREEN 22/22 (11:24:53 – 11:25:35 AM ET), hooks on.
+  - `release check --caps` on it: OK, 22,436 records, 63 libraries, 302 s.
+- The 11:21 PM blocker, re-derived at this pin: GONE.
+  - `bin/vs build --plan` on 30aef635f (11:25:47 – 11:34:54 AM ET, rc 0).
+  - Its re-stamp set (.work/vs-build/restamp) is empty, 0 bytes: no record is stale for its minter alone.
+  - The stale set is 658 records in 14 files. 7 of them are L1's; the other 7 are the base's units 1/2/7:
+    cost/axioms 19, cost/infer 68, runtime_abi 28, wasm_builder 1, meter/schedule 33, sha256 3, encode 6.
+- L1's change list is frozen again in the ledger (65ca8a67b): L1's list unchanged + the base's 11 commits + the
+  merge's resolution.
+- Next: `bin/vs build --jobs 4 --link /home/user/un-work/l1` (timeout 7200000, as you said), then the ledger tests.
+- Running: L2's merge commit (tier 1; un-n4's front rebuilds for its own sources), alone. L1's build starts when it
+  ends.
+- L2: ts/unit-n 30aef635f merged into ts/unit-n-n4, staged, all 8 conflicts resolved.
+  - Q2 re-run over the merge: 17 new bare uses of link-served names in analyzer.vs and 3 in jit_wasm.vs, spelled
+    qualified. No file gained a declare of a name it never defines.
+  - The base's one new marked file (src/vs/toolchain/install_objs.vs) is rewritten per §2.6.
+  - Next for L2: 35 files are marked in the base and neutral in L2, and the base's new code landed in them. Their
+    census rows are diffed (L2 HEAD vs the merge) and each new row is rewritten by §2.6. Then L2's pair.
+- Blocked: nothing.
+- Needs from C: the yes/no from 11:19 on L2's fifth lazy condition (a def that claims a cost stays eager).
