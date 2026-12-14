@@ -518,3 +518,37 @@ Risk: step 3 uses the RC tree's own `vs-aot`; if the RC engine is not fetched or
 - Running: nothing. Holding heavy jobs off bigjob.lock until C posts the pack build from 5a06529 is done.
 - Next: TT-1 merge-main when main moves.
 - Blocker: none.
+
+## teavm-driver — 2026-12-14 01:10 ET — landing steps 4–6 (raw)
+
+Step 4: pack chain done at 01:01:59. Linux pack RC-M1 0 at 23:50:43, with 35 modules and 0 lacking C. Mac: "darwin modules 35 of 35; darwin objects 2497 (linux objects 2497)"; non-arm64 binaries: none. RC-M5 0.
+Mac vs-aot sample: "6b55d940d78c4487: 1408 C files for darwin-aarch64: 608 from the object cache (0 from the pack), 800 to compile, 7 at a time".
+
+Step 5: `git push https://github.com/johnmn3/valuescript.git HEAD:refs/heads/r8-artifacts/engine-native`
+   03588a32842..cd2ee2fc27c  HEAD -> r8-artifacts/engine-native
+Re-read with a fresh `git fetch --depth 1` of r8-artifacts/engine-native at cd2ee2fc27c:
+linux-x86_64 PIN ZST_SHA256=8747c0e20537aef4cfb94f52296cf3e4e6944ceee30f1d076ee9fc8247273c97
+linux-x86_64 PIN ENGINE_KEY=fecc100fefc40112
+linux-x86_64 PIN SOURCE_KEY=3ca7d5aa73871d98
+linux-x86_64 re-read parts ZST_SHA256=8747c0e20537aef4cfb94f52296cf3e4e6944ceee30f1d076ee9fc8247273c97
+linux-x86_64 re-read parts GZ_SHA256=c456b209219c5c0a27c54ab3778a954b88d0193b00144e4c027851ca0c3f8403
+darwin-aarch64 PIN ZST_SHA256=e83d8a66c90eb4453d6f6e367964d8e7e3e1c18ad1c9ac9b7dbee3f05d9e0836
+darwin-aarch64 PIN SOURCE_KEY=3ca7d5aa73871d98
+darwin-aarch64 PIN ENGINE_KEY=fecc100fefc40112
+darwin-aarch64 re-read parts ZST_SHA256=e83d8a66c90eb4453d6f6e367964d8e7e3e1c18ad1c9ac9b7dbee3f05d9e0836
+darwin-aarch64 re-read parts GZ_SHA256=0c54058a8596de7b32ea97a37b044cf8e6bb6cbc535eda66eca8ff13ee596da2
+(Mac PIN had no ENGINE_KEY line from pack.sh; I appended ENGINE_KEY=fecc100fefc40112, which equals `check-pin.sh --engine-key HEAD`.)
+
+Step 6: pin.h is committed locally in reltree (rel-seed, on top of cd53d1a). It is NOT pushed. Both hosts are pinned to cd2ee2fc27c with ZST_SHA256, ZST_PARTS 2, source key 3ca7d5aa73871d98 and engine key fecc100fefc40112.
+FAILURE: `bash toolchain/engine-prebuilt/check-pin.sh HEAD` (in /workspace/ts-coord/reltree)
+All pin checks PASS (check-pins and 20 others). Exactly one check fails:
+FAIL  release-check-caps (exit=1)
+vs: preparing this install (once per install or upgrade; nothing is compiled)
+vs:   1/1 `vs -e` evaluator ... done (2 s)
+vs: the front is the committed seed /workspace/ts-coord/reltree/src/vs/main/front.wasm (its sources unchanged)
+release-store: https://github.com/johnmn3/valuescript.git has no r8-artifacts/records-image
+vs: the pinned release tool d279b2033b297680 is not in the store /home/box/.cache/vs/release/store
+TIER1: RED   (exit=1)
+`git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/r8-artifacts/records-image` at 01:09:57 ->
+60b3970cc69e578f2320c2172f6d5a2dc626ea28  refs/heads/r8-artifacts/records-image
+So the branch exists, and release-store's lookup of it failed. The same check passed at the seed commit. Stopped here per the rule; main has not moved.
