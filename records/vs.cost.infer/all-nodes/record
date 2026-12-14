@@ -4,28 +4,11 @@ source src/vs/cost/infer.vs
 span sha256:b1b46db4bbe4c258f2a67dcfddc42d9cb7a126ef97916f4c35f80f2cb478f636 69
 module fn fn.wasm sha256:de9856e3331f5ea28dd97cf7ee6ea979c94a6dd0cf50d93d513f12780de135d3 453 kind=1
 module clo-0f7fbebc48afefad clo-0f7fbebc48afefad.wasm sha256:65c9f5ecf863ee9b1fd616c0c3ceb5c2bd605ed79e0a5fefbac9eaf2a6128eb5 362 kind=1 cid=clo-0f7fbebc48afefad capc=0 argc=1
-module meta meta.wasm sha256:acd6b91e5c0b84ac2e6aa3adac1be2eb797f0e64f517f7b9bfa6d5b62c6db178 722 kind=0
 leaf fn 0 "clo-0f7fbebc48afefad"
 leaf fn 1 "vs.cost.infer/kids"
 leaf fn 2 "make-fn-value"
 leaf fn 3 "tree-seq"
 leaf clo-0f7fbebc48afefad 0 "vs.cost.infer/kids"
 leaf clo-0f7fbebc48afefad 1 "seq"
-leaf meta 0 "vs.cost.infer/all-nodes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01all-nodes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01body"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

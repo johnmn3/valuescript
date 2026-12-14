@@ -3,7 +3,6 @@ name vs.cost.infer/num-ops
 source src/vs/cost/infer.vs
 span sha256:fd1e0b00bf08560ec3e23ddc20f63b6467fc19a56b1f75aac8e7683e82d82893 370
 module value value.wasm sha256:7e812002f6da103ec3df55a1f4058404177607561fdf937844fca4bf17554f44 874 kind=2
-module meta meta.wasm sha256:7d9b768f104ec90ac09a33b149bff641ca0465ec62021f2737d1c78c159c4765 615 kind=0
 leaf value 0 "vs.core/num-add"
 leaf value 1 "vs.core/num-sub"
 leaf value 2 "vs.core/num-mul"
@@ -33,17 +32,5 @@ leaf value 25 "bit-and"
 leaf value 26 "bit-or"
 leaf value 27 "bit-xor"
 leaf value 28 "zipmap"
-leaf meta 0 "vs.cost.infer/num-ops"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01num-ops"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

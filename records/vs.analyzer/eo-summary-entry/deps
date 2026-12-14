@@ -11,10 +11,10 @@ keyword
 name
 nth
 str
-vec
 vs.analyzer/eo-label-bit
 vs.analyzer/eo-label-name
 vs.analyzer/eo-result-text-of
+vs.analyzer/eo-set-items
 vs.analyzer/eo-sorted-add
 vs.analyzer/eo-target-text
 vs.core/rt-supersede

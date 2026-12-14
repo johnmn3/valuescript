@@ -3,7 +3,6 @@ name vs.cost.infer/bad-claim
 source src/vs/cost/infer.vs
 span sha256:ba0e086069eeaead66ef544a8bf6f5b923c012241366346239a573bbef778a62 125
 module fn fn.wasm sha256:be79e80d14304444b4f387ca937b102c8d8cda8a6fb3273eaa170ecef9521c25 528 kind=1
-module meta meta.wasm sha256:e581ccb33a8c5e22faa532579537a27341f3b59fc6a663c511d2f87df14560fb 719 kind=0
 leaf fn 0 "vs.cost: a claim out of syntax: "
 leaf fn 1 "pr-str"
 leaf fn 2 "str"
@@ -13,21 +12,5 @@ leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "zipmap"
 leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
-leaf meta 0 "vs.cost.infer/bad-claim"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bad-claim"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

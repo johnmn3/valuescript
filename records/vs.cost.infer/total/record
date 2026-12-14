@@ -3,8 +3,7 @@ name vs.cost.infer/total
 source src/vs/cost/infer.vs
 span sha256:7aa3fe5beceb868ba80a27f9d053fbcc7207a4e2991c6430ea53305056109b0f 78
 module fn fn.wasm sha256:34178d5cc79ff0bb0ac3cb393023c746fefcaa148bec3bef654efce0f199f8d8 513 kind=1
-module clo-0e1f95b6404b2754 clo-0e1f95b6404b2754.wasm sha256:6b8aeada8e451a75d2718218c72c5a3ac7f6ff0f87aa5c8f6c3a3905aa083c05 1734 kind=1 cid=clo-0e1f95b6404b2754 capc=1 argc=1
-module meta meta.wasm sha256:65f70c896c9b064f3b767c7773fe963c2cc9b2c2cf05b9eaf7b2c43fe15ab89f 729 kind=0
+module clo-0e1f95b6404b2754 clo-0e1f95b6404b2754.wasm sha256:ef5abf7c9471f833e0675cd4edd56fa6730d3395d3417233c412460170e201f8 997 kind=1 cid=clo-0e1f95b6404b2754 capc=1 argc=1
 leaf fn 0 "vs.cost.infer/lf+"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "vs.cost.infer/zero"
@@ -14,7 +13,7 @@ leaf fn 5 "map"
 leaf fn 6 "reduce"
 leaf clo-0e1f95b6404b2754 0 "nth"
 leaf clo-0e1f95b6404b2754 1 "\x02:var"
-leaf clo-0e1f95b6404b2754 2 "vs.core/num-equals"
+leaf clo-0e1f95b6404b2754 2 "values-equal"
 leaf clo-0e1f95b6404b2754 3 "vs.cost.infer/zero"
 leaf clo-0e1f95b6404b2754 4 "lookup-value"
 leaf clo-0e1f95b6404b2754 5 "get"
@@ -27,23 +26,6 @@ leaf clo-0e1f95b6404b2754 11 "No matching clause: "
 leaf clo-0e1f95b6404b2754 12 "str"
 leaf clo-0e1f95b6404b2754 13 "vs.core/prog-h-throwable"
 leaf clo-0e1f95b6404b2754 14 "throw-error"
-leaf meta 0 "vs.cost.infer/total"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01total"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sol"
-leaf meta 10 "\x01terms"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/value
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

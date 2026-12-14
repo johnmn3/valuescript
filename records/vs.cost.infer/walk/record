@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/walk
 source src/vs/cost/infer.vs
 span sha256:ed5d58a91a6ca6f4fad4deb49f2a01da4ce22e1dd3fa6744ddb813bf16fa431e 2599
-module fn fn.wasm sha256:d01efd34bf139856ed8bbbf43ea395d57fed901f98a57546addced4fddb25f9e 7932 kind=1
+module fn fn.wasm sha256:c339abd007acfe2e4057d5b25996b06bcaa3772cdacf391ce24977e046ab3f49 5789 kind=1
 module clo-5d6874a1f1354285 clo-5d6874a1f1354285.wasm sha256:ab0fa1b42dcba48b73ff797d57cf124ba9d8cf0b1d39e1bb078a245a615ca910 375 kind=1 cid=clo-5d6874a1f1354285 capc=1 argc=1
 module clo-e1ea5927da59c64c clo-e1ea5927da59c64c.wasm sha256:99bfdd2d385feb01fc3b16904492fbc7a9c49fbf15d48f58de8af1f30de66d61 430 kind=1 cid=clo-e1ea5927da59c64c capc=1 argc=1
 module clo-2deda8e08b2c768c clo-2deda8e08b2c768c.wasm sha256:f6b6ec23999e0b87027452478dca60dbe436dcf2393161cdd7af0895577f2bf0 372 kind=1 cid=clo-2deda8e08b2c768c capc=1 argc=1
@@ -12,7 +12,6 @@ module clo-be13fd1c24010f6e clo-be13fd1c24010f6e.wasm sha256:e505384f739e8f87da4
 module clo-dc903e2bb7524d9c clo-dc903e2bb7524d9c.wasm sha256:9b88c9dd4995e2cba5a5f22898cd1d523a42d88cc87778df82b82cb226fb35d4 403 kind=1 cid=clo-dc903e2bb7524d9c capc=2 argc=1
 module clo-d9ad577ea5ee0fed clo-d9ad577ea5ee0fed.wasm sha256:1f5e01279dc6641425d633bc18a7f35198dc3a3a44b4d93c78aa5f10cde8137f 354 kind=1 cid=clo-d9ad577ea5ee0fed capc=2 argc=1
 module clo-099d90382ddf194c clo-099d90382ddf194c.wasm sha256:2878816921dcc0cd8a79e2109294bb5d7ffc53e896a80507ab3f0407c5c00000 416 kind=1 cid=clo-099d90382ddf194c capc=1 argc=2
-module meta meta.wasm sha256:4e9de2a6a16abb11db5c7dc7f65c3a66a48b13de2ad00636fed8fd8d0c0a5adf 750 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:res"
 leaf fn 2 "get"
@@ -25,7 +24,7 @@ leaf fn 8 "vector"
 leaf fn 9 "clo-be13fd1c24010f6e"
 leaf fn 10 "clo-dc903e2bb7524d9c"
 leaf fn 11 "\x02:var"
-leaf fn 12 "vs.core/num-equals"
+leaf fn 12 "values-equal"
 leaf fn 13 "\x02:const"
 leaf fn 14 "\x02:boxed"
 leaf fn 15 "contains?"
@@ -80,7 +79,7 @@ leaf fn 63 "clo-099d90382ddf194c"
 leaf fn 64 "reductions"
 leaf fn 65 "reduce"
 leaf fn 66 "vs.cost.infer/counted"
-leaf fn 67 "identical?"
+leaf fn 67 "values-not-equal"
 leaf fn 68 "vs.cost.infer/recurs"
 leaf fn 69 "empty?"
 leaf fn 70 "\x02:p"
@@ -135,25 +134,6 @@ leaf clo-dc903e2bb7524d9c 1 "map"
 leaf clo-d9ad577ea5ee0fed 0 "vs.cost.infer/sized"
 leaf clo-099d90382ddf194c 0 "nth"
 leaf clo-099d90382ddf194c 1 "vs.cost.infer/walk"
-leaf meta 0 "vs.cost.infer/walk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01walk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01st"
-leaf meta 11 "\x01sh"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/add
 inline vs.cost.infer/lf-zero?
 inline vs.cost.infer/none!

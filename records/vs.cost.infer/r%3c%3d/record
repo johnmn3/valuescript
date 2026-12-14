@@ -1,30 +1,10 @@
 vs-record 1
 name vs.cost.infer/r<=
 source src/vs/cost/infer.vs
-span sha256:3c3cbe129f5adf9e0991b24500566b2ba2a2322d570ac0321f86114cb5018f85 46
+span sha256:83f9282713f4843df02bb2bb3c4f7abcb872e4e30823cb720a98132e65513884 86
 module fn fn.wasm sha256:f86f55bc5429abcdd8ec0f236cde63905fd7cda5da57ca056a39824f6f242577 485 kind=1
-module meta meta.wasm sha256:8206049e82c3e26892928974ac1144aa14192e5610a8540ec8743ca39986d0d2 761 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-le"
-leaf meta 0 "vs.cost.infer/r<="
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01r<="
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x01c"
-leaf meta 13 "\x01d"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

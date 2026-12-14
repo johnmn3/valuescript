@@ -1,11 +1,11 @@
 +
 <
-conj
 count
-hash-set
 nth
 string-starts-with?
 substring-from
 vector
 vs.analyzer/eo-target-data
+vs.core/rt-set-assoc
+vs.core/rt-setof-own
 vs.macros/defn-core

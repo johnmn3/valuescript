@@ -3,23 +3,10 @@ name vs.cost.infer/compare-ops
 source src/vs/cost/infer.vs
 span sha256:87a244a70ee00952059fdf88862c9db41cf3af94090218cecf1a1c98fd463dcf 48
 module value value.wasm sha256:e952f578521900de7d1418e38107733fdbc3c6acbd4a76ae6195cf3cb1064873 380 kind=2
-module meta meta.wasm sha256:702d1308a65ceadf7c8e24fc73bcf201b6da0f11a80d25402c16d9befc377fc0 623 kind=0
 leaf value 0 "<"
 leaf value 1 "<="
 leaf value 2 ">"
 leaf value 3 ">="
 leaf value 4 "set"
-leaf meta 0 "vs.cost.infer/compare-ops"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01compare-ops"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

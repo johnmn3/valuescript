@@ -2,32 +2,15 @@ vs-record 1
 name vs.cost.infer/non-num-type?
 source src/vs/cost/infer.vs
 span sha256:325dd60ada0e7bbe865674bc505f9e8595b122676cc496b997ff96b0208f8cab 129
-module fn fn.wasm sha256:007a7880cf8caddaeb383f5f152a0364270df28b2d06beb12f950d954cf1e414 1002 kind=1
-module meta meta.wasm sha256:94895e4a8afe0e694fb398894b8fc362c55c4d4d85abc41d942e7a85fa3d8f07 727 kind=0
+module fn fn.wasm sha256:7b5c46504fd612ef89fcbab141853e89bc753262f7fa4936383893f3f14d0430 1004 kind=1
 leaf fn 0 "string?"
 leaf fn 1 ":long"
 leaf fn 2 ":double"
 leaf fn 3 "set"
 leaf fn 4 "contains?"
 leaf fn 5 "t"
-leaf fn 6 "vs.core/char-starts-with?"
+leaf fn 6 "clojure.string/starts-with?"
 leaf fn 7 "[:any"
-leaf meta 0 "vs.cost.infer/non-num-type?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01non-num-type?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/num-type?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

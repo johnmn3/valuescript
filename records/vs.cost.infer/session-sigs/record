@@ -3,20 +3,7 @@ name vs.cost.infer/session-sigs
 source src/vs/cost/infer.vs
 span sha256:17b80f3ee26676302c0966abc392fd33196e8fe767759901e5266ae614fc1130 38
 module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
-module meta meta.wasm sha256:63493b2154eda71fe8cc3ea9348bc0d1c6f4dcc8c0c3a161f24795f268a74895 625 kind=0
 leaf value 0 "vs.core/rt-kvmap-own"
 leaf value 1 "atom"
-leaf meta 0 "vs.cost.infer/session-sigs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01session-sigs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
