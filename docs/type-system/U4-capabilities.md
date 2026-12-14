@@ -738,10 +738,18 @@ stays red until unit 1's record channel exists.
   write` fills it, and `check` and the deftest `the-compile-label-block-is-the-table` (u4_labels 400/0, 1:33 AM ET, bin/vs test)
   hold it to `vs.toolchain.caps/compile-label-text`. The block's rows are sorted, and a constraint keyword is written as text.
 - The 9th entry field (`eo-capv`) is set where `eo-frame-run` and `eo-form-entry` build an entry. `eo-top-entry` (the fuel-out path) carries `[]`: an unread callee adds no capability, it is `any` (item 4). An entry read back from a record's lines has eight fields; both readers of the ninth treat a short entry as `[]`.
-- Comparators (item 5): no code was written. A comparator handed to `sorted-map-by` is read as unit 3's latent row of the callee instantiated at the call, if the callee's summary is read; whether that carries the comparator's caps is MEASURED by the new xfail deftest `a-comparator-is-a-reach` on the pair, and the charge is written only if it does not. The `-equiv`/`-hash` charge needs unit 1's types and is not written.
+- Comparators (item 5): WRITTEN 2026-12-14, for probe pair 6. Measured first on probe pair 5 (132b1695e106da80,
+  VS_SOURCEMAP=0, the xfail file's src-proto written with qualified names): a fn literal handed to `sorted-map-by` is
+  charged by its body's walk (`m1` green), a var comparator is not (`m2` `(sorted-map-by rd-cmp 1 2)` and `s1`
+  `(sorted-set-by rd-cmp 1)` red; 18 passed, 2 failed). So the charge is written: `caps-cmp-charge!`, called by `eo-call`
+  after `caps-call-charge!`, takes the comparator argument of `clojure.core/sorted-map-by`, `clojure.core/sorted-set-by`
+  (the first) and `vs.core/rt-sorted-by` (the second); a symbol that is not a local and names a definition with an
+  entry serving two arguments adds that entry's capabilities through `caps-entry-add!`, the caller's name in front of
+  each path, the same block `eo-apply-sum` now calls. A local, an unknown name, a `^:dynamic`/`^:redef` var and the
+  definition's own name add nothing (item 4). The `-equiv`/`-hash` charge needs unit 1's types and is not written.
 - The section's new maps use `vs.core/rt-passoc` and a `(keyword "alloc")`, the member-code trap's cure, as U3's change did.
 - A core callee (println, slurp as a core fn) gets no caps from its summary until unit 1's corpus table exists; the direct
-  host-named leaf does. The deftype `-equiv` / `-hash` charge and the comparator charge (sorted-map-by) are NOT written.
+  host-named leaf does. The deftype `-equiv` / `-hash` charge is NOT written; the comparator charge is (item 5 above).
 - Tested so far, 2026-12-13 (probe pair byform.wasm 11577c2b3b9f, linked 3:51 AM ET from bd607737c + records acf7cebad, under bigjob.lock):
   the analyzer.vs with these edits HARVESTED with 0 E rows and RECORDS-CHECK stale 0; the pair starts as a session builder (fresh 2831,
   stale 0) and compiled u4_labels' and unit 3's test forms with E=0 (session-start exec: it compiles, it does not run). NOT MEASURED:

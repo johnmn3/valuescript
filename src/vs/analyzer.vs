@@ -9229,6 +9229,38 @@
 ;; the call form f — a callee with the entry e. An argument the callee CALLS (a latent index) is instantiated here
 ;; (§2.1): a fn literal's body runs on what the callee may hand it — the other arguments, or parts of them; what it
 ;; answers may reach anything (the callee's row does not say where a called parameter's answers go).
+(defn caps-entry-add! [e]   ;; U4 3.2 items 4, 5: a callee entry's capabilities (its ninth field), the caller's name in front of each path
+  (let [cals (if (< (count e) 9) [] (nth e 8))
+        self (deref eo-self)]
+    (reset! eo-capv
+            (loop [i 0 v (deref eo-capv)]
+              (if (< i (count cals))
+                (let [c (nth cals i)
+                      path (nth c 1)
+                      p2 (if (nil? self) path (loop [j 0 o [self]] (if (< j (count path)) (recur (+ j 1) (conj o (nth path j))) o)))]
+                  (recur (+ i 1) (if (caps-has? v (nth c 0)) v (conj v [(nth c 0) p2]))))
+                v)))
+    nil))
+;; U4 3.2 item 5: a comparator handed to a sorted root is charged where it is handed over, not at the later lookup (the
+;; root calls it then). A fn literal's body is charged by its walk (eo-closure!); a var's entry is charged here, as a
+;; call of it would be. A local, an unknown callee, a rebindable var and the definition's own name add nothing (item 4).
+(defn caps-cmp-charge! [f env]
+  (let [q (f1-qname (form-nth f 0) (deref eo-ns))
+        k (if (nil? q) "" (caps-key q))
+        at (cond (= k "\nclojure.core/sorted-map-by") 1
+                 (= k "\nclojure.core/sorted-set-by") 1
+                 (= k "\nvs.core/rt-sorted-by") 2
+                 :else 0)
+        x (if (if (> at 0) (> (form-count f) at) false) (form-nth f at) nil)]
+    (if (if (nil? x) false (reader-symbol? x))
+      (let [lv (if (nil? (reader-symbol-ns x)) (eo-env-get env (reader-symbol-name x)) nil)
+            cq (if (nil? lv) (f1-qname x (deref eo-ns)) nil)
+            e (cond (nil? cq) nil
+                    (= cq (deref eo-self)) nil
+                    (not (nil? (eo-kind-find cq))) nil
+                    :else (eo-sum-find cq 2))]
+        (if (nil? e) nil (caps-entry-add! e)))
+      nil)))
 (defn eo-apply-sum [e f env]
   (let [nfix (nth e 1)
         lat (nth e 5)
@@ -9239,18 +9271,9 @@
                  (let [x (form-nth f i)]
                    (recur (+ i 1) (conj out (if (if (eo-lat? lat (- i 1)) (eo-fn-lit? x env) false) eo-none (eo-walk x env)))))
                  out))
-        all (eo-all-of args)
-        cals (if (< (count e) 9) [] (nth e 8))
-        self (deref eo-self)]
+        all (eo-all-of args)]
     ;; unit 4 (U4 3.2): the callee's capabilities, the caller's name in front of each path
-    (reset! eo-capv
-            (loop [i 0 v (deref eo-capv)]
-              (if (< i (count cals))
-                (let [c (nth cals i)
-                      path (nth c 1)
-                      p2 (if (nil? self) path (loop [j 0 o [self]] (if (< j (count path)) (recur (+ j 1) (conj o (nth path j))) o)))]
-                  (recur (+ i 1) (if (caps-has? v (nth c 0)) v (conj v [(nth c 0) p2]))))
-                v)))
+    (caps-entry-add! e)
     (loop [i 1]
       (if (< i n)
         (let [x (form-nth f i)
@@ -9819,6 +9842,7 @@
     (eo-join (eo-ext v (eo-key-step h)) d)))
 (defn eo-call [f env]   ;; a call whose head is the symbol h
   (caps-call-charge! f)
+  (caps-cmp-charge! f env)
   (let [h (form-nth f 0)
         nm (reader-symbol-name h)
         sn (reader-symbol-ns h)
