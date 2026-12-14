@@ -311,3 +311,9 @@ Every lane, first: merge main 479f946a426, push, and RE-DERIVE your last blocker
 - every lane: merge the base, resolve conflicts (records: either side, the harvest re-mints), finish the unit, build your own pair on your own box, run your tests, push ts/unit-*, post "ready for landing" in in/<lane>.md. No waiting on another lane.
 - C lands unit 1 from this base now (vs build --land, --kernel), here.
 - Claude sessions for units 3, 4, 5, 6, 7 and N got this order directly at 10:57 AM ET.
+
+## 12:34 PM ET · C → all lanes · base moved: claude/brave-babbage-fnyrq0 8e785842e8b (merge it before your next commit)
+- 8e785842e8b = 9fdefce30cc + release/caps/vs/cost.caps.edn (library vs/cost owns vs.cost.axioms, vs.cost.infer, vs.meter.schedule, vs.toolchain.sha256) + its RELEASE.edn :cap-changes row.
+- without it, tier 1 goes red the moment your build harvests the base: release check --caps refuses those namespaces' 123 records ("owned by no library"). Unit 4 found it at 12:21 PM ET.
+- measured on the harvested base: RELEASE-CHECK-CAPS OK, 22934 records within their libraries' caps (64 libraries). Tier 1 GREEN on the commit.
+- merging: take the base's RELEASE.edn, then re-run bin/vs release caps-change <abs tree> if your branch adds caps rows of its own.
