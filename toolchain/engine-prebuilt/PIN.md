@@ -100,6 +100,12 @@ zig itself (John, 2026-12-08). The wasm pieces (`eval-any`, `tools`, `vs-edit`, 
 pack's. The first pack built this way is `r8-artifacts/engine-native` `2a0b67d80f5` (source key `8e958f2e8ecf252f`;
 36 of 36 modules and 1786 of 1786 objects, all Mach-O arm64, 91 min on 4 cores). Its gate is the first `vs upgrade`
 on a Mac: GAPS says it has not run on one.
+Give the cross-pack `VS_AOT_STALL_S=3600`. clang.wasm is far slower than the host cc on the largest files, and the
+default 900 s stall limit stopped the pack of `1c710f71a25` (2026-12-14) at one module's 7.3 MB `module.c`, which gcc
+compiles in about 5 min. A rerun with 3600 passed in 105 min. That rerun began with a `git clean` of the cross
+build's `src/engine/aot/out` and `prebuilt`, and it recompiled the modules the failed run had already finished. So
+don't clean between a failed run and its rerun. Not measured: whether keeping those directories alone avoids the
+recompile.
 
 The pack's engine key (the sha256 of each of the engine's own sources, \`check-pin.sh --engine-key\`) is written beside its
 source key in \`PIN-<host>.txt\` as \`ENGINE_KEY=\`; copy it into the host's \`ENGINE_PREBUILT_ENGINE_KEY\` in \`pin.h\`.

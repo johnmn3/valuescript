@@ -4345,11 +4345,11 @@
     (if (nil? v) [] v)))
 (defn w5-typed-note! [qn k sig export]   ;; "<ns/name> typed <k> <sig> <export>"
   (when (some? (deref w5-typed-rows))
-    (reset! w5-typed-rows (conj (deref w5-typed-rows) (str qn " typed " k " " (w5-typed-sig-text sig) " " export))))
+    (swap! w5-typed-rows conj (str qn " typed " k " " (w5-typed-sig-text sig) " " export)))
   nil)
 (defn w5-typed-call-note! [caller callee sig]   ;; "<caller ns/name> typed-call <callee ns/name> <sig>"
   (when (some? (deref w5-typed-rows))
-    (reset! w5-typed-rows (conj (deref w5-typed-rows) (str caller " typed-call " callee " " (w5-typed-sig-text sig)))))
+    (swap! w5-typed-rows conj (str caller " typed-call " callee " " (w5-typed-sig-text sig))))
   nil)
 ;; THE INSTANCES' DEF (U2 step 4 piece 2, §2.2 (c)): [fn qn sigs] for the fn def a frame is framing — set per def
 ;; (w5-typed-def-set!: by def-module-for for every def, and by the uni frame from its 'WBUF' slot 49 `_selfNameOff`, which

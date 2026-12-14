@@ -3663,20 +3663,11 @@
 ;; (on the name symbol or the defn's attr map), noted by vs-def-core and read by the emitter through its hook (vs.jit-wasm
 ;; w5-unboxed-install!; this namespace requires vs.jit-wasm, so the read is installed, as THE SLOT FACTS' is). A def of the
 ;; name without the meta clears it.
-;; BUILDER NAME COLLECTIONS: builder code keeps names in vector atoms, (atom []) grown by (reset! a (conj (deref a) x)),
-;; read by a loop over nth, the form ses-file-defs uses. conj/disj on a set, as a value or direct, reaches the pair's
-;; ground row accconj (a vector conj) and traps unreachable (boot.vs:13318; the U1 pair 7 and pair 8 backtraces,
-;; 2026-12-14: accconj <- call-by-name-2 <- ... <- vs.analyzer/ty-fn-init-note!). No set, map or swap! for them here.
-(defn ty-names-has? [v x]
-  (let [n (count v)] (loop [i 0] (if (< i n) (if (= (nth v i) x) true (recur (+ i 1))) false))))
-(defn ty-names-add! [a x]
-  (let [v (deref a)] (if (ty-names-has? v x) nil (reset! a (conj v x))) nil))
-(defn ty-names-drop! [a x]
-  (let [v (deref a) n (count v)]
-    (if (ty-names-has? v x)
-      (reset! a (loop [i 0 out []] (if (< i n) (recur (+ i 1) (if (= (nth v i) x) out (conj out (nth v i)))) out)))
-      nil)
-    nil))
+;; builder code keeps name collections in VECTOR atoms: conj or disj on a set, as a value or direct, reaches the pair's ground row
+;; accconj (a vector conj) and traps unreachable (boot.vs:13318; ts/mailbox in/u1.md 2026-12-14 9:37 and 10:20 AM ET, pairs 7 and 8)
+(defn ty-name-in? [v x] (loop [i 0] (if (< i (count v)) (if (= (nth v i) x) true (recur (+ i 1))) false)))
+(defn ty-name-add [v x] (if (ty-name-in? v x) v (conj v x)))
+(defn ty-name-drop [v x] (loop [i 0 acc []] (if (< i (count v)) (recur (+ i 1) (if (= (nth v i) x) acc (conj acc (nth v i)))) acc)))
 (def ty-unboxed-names (atom []))
 (defn ty-meta-unboxed? [mf]
   (cond
@@ -3697,7 +3688,8 @@
     :else false))
 ;; THE TYPED ENTRY (U2 step 4, §2.2 (c)): a definition gets typed entries only when it is defined once in its unit and its
 ;; var is not ^:dynamic / ^:redef — counted and marked here, as vs-def-core notes each def
-(def ty-def-counts (atom {}))
+(def ty-def-seen (atom []))    ;; names defined at least once in the unit
+(def ty-def-multi (atom []))   ;; names defined more than once
 (def ty-rebind-names (atom []))
 ;; and only when its init is a `(fn …)` form, the fact its frames are chosen by: a fn def's init analyzes to an 'NFN ' node,
 ;; which def-module-for frames with its instances and boot.vs's arm (1b) frames as the uni frame over the fn (def_fn_name),
@@ -3706,19 +3698,21 @@
 ;; that has signatures anyway is a defect, trapped by name (vs.jit-wasm/w5-typed-def-set!)
 (def ty-fn-init-names (atom []))
 (defn ty-fn-init-note! [qn fn?]
-  (if fn? (ty-names-add! ty-fn-init-names qn) (ty-names-drop! ty-fn-init-names qn))
+  (reset! ty-fn-init-names (if fn? (ty-name-add (deref ty-fn-init-names) qn) (ty-name-drop (deref ty-fn-init-names) qn)))
   nil)
 (declare f1-meta-rebind?)
 (defn ty-unboxed-note! [qn smf dmeta]
-  (swap! ty-def-counts assoc qn (+ (get (deref ty-def-counts) qn 0) 1))
+  (if (ty-name-in? (deref ty-def-seen) qn)
+    (reset! ty-def-multi (ty-name-add (deref ty-def-multi) qn))
+    (reset! ty-def-seen (conj (deref ty-def-seen) qn)))
   (if (or (f1-meta-rebind? smf) (f1-meta-rebind? dmeta))
-    (ty-names-add! ty-rebind-names qn)
+    (reset! ty-rebind-names (ty-name-add (deref ty-rebind-names) qn))
     nil)
   (if (or (ty-meta-unboxed? smf) (ty-meta-unboxed? dmeta))
-    (ty-names-add! ty-unboxed-names qn)
-    (ty-names-drop! ty-unboxed-names qn))
+    (reset! ty-unboxed-names (ty-name-add (deref ty-unboxed-names) qn))
+    (reset! ty-unboxed-names (ty-name-drop (deref ty-unboxed-names) qn)))
   nil)
-(defn ty-unboxed? [qn] (ty-names-has? (deref ty-unboxed-names) qn))
+(defn ty-unboxed? [qn] (ty-name-in? (deref ty-unboxed-names) qn))
 ;; the emitter's read of this is installed by vs.jit-wasm (w5-unboxed-hook: corpus order runs this file BEFORE vs.jit-wasm's forms, so an install form here reset! an atom not yet defined: RUN-TRIP form 227)
 (declare lu-macro?)
 (def view-types (atom nil))
@@ -25550,9 +25544,9 @@
         ;; 01 "ils" Var (boot.vs ses_open), the condition THE INLINER refuses on — not the minting session, not ses_flavor
         out-of-session (not (vs.wasm.backend/__vs-session-exec?))]
     (if (or (not out-of-session)
-            (not (ty-names-has? (deref ty-fn-init-names) qn))   ;; the init a `(fn …)` form (ty-fn-init-note!)
+            (not (ty-name-in? (deref ty-fn-init-names) qn))   ;; the init a `(fn …)` form (ty-fn-init-note!)
             (not (vector? body)) (not= (nth body 0) ":fn") (not= (count body) 2)
-            (> (get (deref ty-def-counts) qn 0) 1) (ty-names-has? (deref ty-rebind-names) qn))
+            (ty-name-in? (deref ty-def-multi) qn) (ty-name-in? (deref ty-rebind-names) qn))
       []
       (let [arm (nth body 1) ps (nth arm 0) rst (nth arm 1) r (nth arm 2)]
         (if (or (some? rst) (> (count ps) 8))
@@ -25752,7 +25746,7 @@
     (let [qv (nth t 1)
           m (reduce (fn [acc v] (assoc acc v (ty-fresh))) {} qv)
           ps (ty-vmap (fn [p] (ty-subst p m)) (nth t 2))]
-      (reset! ty-preds (into (deref ty-preds) ps))
+      (swap! ty-preds into ps)
       [(ty-subst (nth t 3) m) (ty-vmap (fn [v] (get m v)) qv) ps])
     [t [] []]))
 
@@ -26058,7 +26052,7 @@
 (defn ty-join-out [a b]   ;; a fresh r with [:Join a b r]
   (let [za (ty-zonk a) zb (ty-zonk b)]
     (cond (= za zb) za (= za ":none") zb (= zb ":none") za
-          :else (let [r (ty-fresh)] (reset! ty-preds (conj (deref ty-preds) [":Join" za zb r])) r))))
+          :else (let [r (ty-fresh)] (swap! ty-preds conj [":Join" za zb r]) r))))
 
 (defn ty-gen-kids [cx nodes] (ty-vmap (fn [n] (ty-gen cx n)) nodes))
 
@@ -26142,7 +26136,7 @@
             body)
           (= op "recur")
           (let [ts (ty-gen-kids cx (ty-kids (.-args n)))]
-            (when (some? (:loop cx)) (let [l (:loop cx)] (reset! l (conj (deref l) ts))))
+            (when (some? (:loop cx)) (swap! (:loop cx) conj ts))
             ":none")
           (= op "throw") (do (ty-gen cx (.-expr n)) ":none")
           (= op "fn") (ty-gen-lambda cx n)
@@ -26206,7 +26200,7 @@
           (let [t (ty-prelude-term nm)]
             (if (some? t)
               (nth (ty-inst t) 0)
-              (let [r (ty-fresh)] (reset! ty-preds (conj (deref ty-preds) [":Call" nm nil r])) r)))
+              (let [r (ty-fresh)] (swap! ty-preds conj [":Call" nm nil r]) r)))
           (or (= b "eval") (= b "load-string")) (ty-any ":eval")
           (= b "apply")
           (let [lst (if (< 1 (count args)) (nth args (- (count args) 1)) nil)]
@@ -26221,7 +26215,7 @@
           (let [r (ty-fresh)
                 kt (let [kw (if (< 1 (count args)) (ty-kw-text (nth args 1)) nil)]
                      (if (some? kw) [":key" kw] (if (< 1 (count ats)) (nth ats 1) ":nil")))]
-            (reset! ty-preds (conj (deref ty-preds) [":Get" (nth ats 0) kt r]))
+            (swap! ty-preds conj [":Get" (nth ats 0) kt r])
             (if (if (< 2 (count args)) (not (ty-nil-lit? (nth args 2))) false)
               (ty-join-out r (nth ats 2))
               r))
@@ -26244,7 +26238,7 @@
                   (let [outs (reduce (fn [a p] (into a (ty-pred-out-vars p))) [] (nth inst 2))]
                     (doseq [v (nth inst 1)] (when (ty-var? (ty-walk v)) (when (not (ty-in? outs (ty-walk v))) (ty-bind! (ty-walk v) ":none"))))))
                 r)
-              (let [r (ty-fresh)] (reset! ty-preds (conj (deref ty-preds) [":Call" nm ats r])) r)))))
+              (let [r (ty-fresh)] (swap! ty-preds conj [":Call" nm ats r]) r)))))
       (if (= op "local") (if (some? (:self-slot cx)) (= (.-slot head) (:self-slot cx)) false) false)
       (if (nil? args) (:self-ty cx) (ty-self-call cx (ty-gen-kids cx args)))
       :else
@@ -26325,7 +26319,7 @@
   (let [index (atom {}) low (atom {}) stack (atom []) on (atom {}) out (atom []) ctr (atom 0)]
     (letfn [(visit [v]
               (swap! index assoc v (deref ctr)) (swap! low assoc v (deref ctr)) (swap! ctr (fn [x] (+ x 1)))
-              (reset! stack (conj (deref stack) v)) (swap! on assoc v true)
+              (swap! stack conj v) (swap! on assoc v true)
               (doseq [w (let [e (get edges v)] (if (nil? e) [] e))]
                 (cond (nil? (get (deref index) w)) (do (visit w) (swap! low assoc v (min (get (deref low) v) (get (deref low) w))))
                       (get (deref on) w) (swap! low assoc v (min (get (deref low) v) (get (deref index) w)))))
@@ -26334,7 +26328,7 @@
                   (let [st (deref stack) w (nth st (- (count st) 1))]
                     (reset! stack (ty-take st (- (count st) 1)))
                     (swap! on assoc w false)
-                    (if (= w v) (reset! out (conj (deref out) (conj grp w))) (recur (conj grp w)))))))]
+                    (if (= w v) (swap! out conj (conj grp w)) (recur (conj grp w)))))))]
       (doseq [v nodes] (when (nil? (get (deref index) v)) (visit v))))
     (deref out)))
 
@@ -26458,7 +26452,7 @@
 
 (defn ty-put! [name e]
   (swap! ty-env assoc name e)
-  (when (not (ty-in? (deref ty-order) name)) (reset! ty-order (conj (deref ty-order) name))))
+  (when (not (ty-in? (deref ty-order) name)) (swap! ty-order conj name)))
 
 (defn ty-refusal [e] (ty-text (ty-any [":refused" (let [m (str e)] (if (< 200 (count m)) (subs m 0 200) m))])))
 
@@ -26561,7 +26555,7 @@
             (reset! ty-sub {}) (reset! ty-preds [])
             (let [insts (reduce (fn [a nm] (assoc a nm (ty-cs-inst (:cs (get (deref ty-env) nm))))) {} grp)
                   mono (reduce (fn [a nm] (assoc a nm (nth (get insts nm) 0))) {} grp)]
-              (doseq [nm grp] (reset! ty-preds (into (deref ty-preds) (nth (get insts nm) 1))))
+              (doseq [nm grp] (swap! ty-preds into (nth (get insts nm) 1)))
               (ty-resolve-calls! mono)
               (ty-solve!)
               (let [s0 (deref ty-sub) p0 (deref ty-preds)
