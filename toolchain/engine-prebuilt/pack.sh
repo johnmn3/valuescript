@@ -85,12 +85,12 @@ parts_of() { # parts_of <ext>: prints the number of parts (1: the file as it is)
   [ -f "$f" ] || { echo 0; return 0; }
   if [ "$(wc -c < "$f" | tr -d ' ')" -le "$PART_MAX" ]; then echo 1; return 0; fi
   t=$(mktemp -d "${TMPDIR:-/tmp}/engine-parts.XXXXXX")
-  split -b "$PART_MAX" "$f" "$t/p."
+  split -b "$PART_MAX" "$f" "$t/p." || exit 1
   n=$(ls "$t" | wc -l | tr -d ' ')
   i=0
   for x in $(ls "$t" | sort); do
     i=$((i + 1))
-    mv "$t/$x" "$dest/engine-$host-p${i}of${n}.tar.$ext"
+    mv "$t/$x" "$dest/engine-$host-p${i}of${n}.tar.$ext" || exit 1
   done
   rmdir "$t"
   rm -f "$f"

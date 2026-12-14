@@ -20832,6 +20832,10 @@
            (wasm/return (acc_conj_form v x)))
          (wasm/when (nilp v) (wasm/unreachable))
          (wasm/when (wasm/<u v 65536) (wasm/unreachable))
+         ;; a SET (2026-12-14): builder code's conj by name reaches this row for every receiver, and a set trapped below
+         ;; (ts/mailbox in/u1.md 9:37 and 10:20 AM ET: ty-fn-init-note!, pairs 7 and 8); the kernel's own set conj answers it
+         (wasm/when (mapp v)
+           (wasm/when (wasm/bit-and (wasm/i32-load8-u v :offset 325) 1) (wasm/return (f1093 v x))))
          (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ v 256)) 18) (wasm/unreachable))
          (wasm/set! d (vec_conj v x))
          (wasm/when (wasm/< d 0) (oom_vec))
