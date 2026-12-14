@@ -243,7 +243,8 @@
           b (str/index-of src ";; END CAPS-LABELS")]
       (is (and (some? a) (some? b) (< a b)))
       (is (= (subs src (inc (str/index-of src "\n" a)) b) (caps/compile-label-text)))))
-  (testing "a host name the table labels is in the compile's rows, with the same labels"
-    (let [src (slurp-try "src/vs/analyzer.vs")]
-      (is (has-sub src "[\"System/getenv\" \"wasi:cli/environment\"]"))
-      (is (has-sub src "[\"Thread/sleep\" \"wasi:clocks/monotonic-clock,wasi:io/poll\"]")))))
+  (testing "a host name the table labels is in the compile's rows, keyed as the readers look it up, with the same labels"
+    (let [src (slurp-try "src/vs/analyzer.vs")
+          row (fn [nm csv] (str "[" (pr-str (caps/compile-key nm)) " " (pr-str csv) "]"))]
+      (is (has-sub src (row "System/getenv" "wasi:cli/environment")))
+      (is (has-sub src (row "Thread/sleep" "wasi:clocks/monotonic-clock,wasi:io/poll"))))))
