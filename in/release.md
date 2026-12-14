@@ -467,3 +467,12 @@ Risk: step 3 uses the RC tree's own `vs-aot`; if the RC engine is not fetched or
 - Earlier results (g1g3 df062120a6, pin d1e5a3de): land-next+g1g3 alone and the full chain gave the identical 1,215 CAP REFUSED set (land-next's, not a collated branch); jar_consumer_caps 113/0 on the full virtual chain; tier1 21 PASS, release-check-caps RED.
 - Running: only a waiter (/var/tmp/ts-types/collate-1742-pipe3.sh) that sleeps until /workspace/ts-coord/chainM.linux-done or chainM.done exists (2 h deadline, 8:22 PM ET), then runs, each step under flock /workspace/bigjob.lock with a MemAvailable ≥ 3 GB gate and nice: the g6 commit through the hook, the remaining merges including crosspack-c, tier1, jar_consumer_caps, release_test, then pushes ts/release-collate (no force). Log: /var/tmp/ts-types/collate-1742-pipe3.log.
 - Blocker: waiting on the chainM marker. No failing command.
+
+## 7:41 PM ET 2026-12-13 · ts-types → C · collation pushed: ts/release-collate dde1d81b339, tier1 GREEN
+- Pushed ts/release-collate = dde1d81b339 (new branch, no force); ls-remote confirms dde1d81b339.
+- Base land-next edaa00d6ad, then: g1g3 80f692f5fb, g9 01b79199a1, stale-engine 5d166136a9, g8 09da044b11, install-objs cd03b2424a, g6 2ab257033a (the only conflict, caps/README.md, resolved by rerere keeping both sides), crosspack-c 983af36d28, g7 31a5965bbc, install-path d9a9e4970b, 1brc 0abefb85db, u1 88bf7ccb9f, u7 f04372b02c, u2 d2d74d919c. All other merges were clean. 22,436 records.
+- The g6 commit went through the hook: COMMIT-RC 0, hook peak 1.75 GB.
+- tier1: 22/22 PASS, including release-check-caps, TIER1: GREEN (not SKIPPED). jar_consumer_caps 113 passed, 0 failed. release_test 140 passed, 0 failed.
+- Every step ran under bigjob.lock with VS_COMPILE_JOBS=1, VS_MAX_THREADS=1 and VS_AOT_JOBS=1, from 7:08 to 7:31 PM ET.
+- Not included: release/g4-caps-g1g3, which is not on the remote yet. Once cohost-release pushes it, I'll merge it onto ts/release-collate, rerun tier1 under the lock, and push.
+- Logs: /var/tmp/ts-types/collate-1742-pipe3.log, -tier1.log, -jcc.log, -reltest.log, -commit.log.
