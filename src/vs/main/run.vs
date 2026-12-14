@@ -983,6 +983,25 @@
 (defn- release-store [ctx] (or (env ctx "VS_RELEASE_STORE") (str (b/cache-home ctx) "/vs/release/store")))
 (defn- release-cache [ctx] (str (b/cache-home ctx) "/vs/release"))
 
+(defn release-pull-off?
+  "VS_RELEASE_PULL=0: the release store is used as it is, nothing is pulled from the network"
+  [ctx]
+  (= (env ctx "VS_RELEASE_PULL") "0"))
+
+(defn release-tool-pull?
+  "whether the pinned release tool's blob is to be pulled before it runs: it is missing from the store and pulling is
+   not off (VS_RELEASE_PULL=0: the store is used as it is; MEASURED 2026-12-13 at 3298335813a, a fresh store pulled all
+   67 blobs, 150 MB, under VS_RELEASE_PULL=0 because this pull ignored it)"
+  [ctx have-tool?]
+  (and (not have-tool?) (not (release-pull-off? ctx))))
+
+(defn release-tool-missing
+  "the refusal when the pinned release tool's blob (sha256 `want`) is not in the store `st`"
+  [ctx want st]
+  (str "vs: the pinned release tool " (subs want 0 16) " is not in the store " st
+       (when (release-pull-off? ctx)
+         " and VS_RELEASE_PULL=0 means nothing is pulled; run `vs release pull`, or unset VS_RELEASE_PULL")))
+
 (defn- release-pin-field
   "the second word of the line of toolchain/release.pin whose first word is `k`"
   [text k]
@@ -1015,9 +1034,9 @@
       (let [pin (fs/read-text pinf)
             want (release-pin-field pin "wasm")
             t (str st "/sha256/" want)]
-        (when-not (fs/file? t) (release-store-run ctx "pull" true))
+        (when (release-tool-pull? ctx (fs/file? t)) (release-store-run ctx "pull" true))
         (cond
-          (not (fs/file? t)) (fail (str "vs: the pinned release tool " (subs want 0 16) " is not in the store " st))
+          (not (fs/file? t)) (fail (release-tool-missing ctx want st))
           (not= (b/file-sha ctx t) want)
           (fail (str "vs: REFUSED: the release tool in " st " has sha256 " (subs (b/file-sha ctx t) 0 16) ", the pin "
                      (subs want 0 16)))
@@ -1104,18 +1123,39 @@
                   (do (b/errln! ctx (str "vs: release native: " cross " --cross-pack failed")) 1)
                   (release-run! ctx ["native-put" r st d xhost xs]))))))))))
 
+(defn hydrate-prepare-plan
+  "what `vs hydrate` runs after it lays a release, so the first `vs -e` is hot: the install's own prepare step 1 (vs.c
+   prepare: `-e (+ 1 2)` under VS_E_SNAP_SYNC=1 and VS_E_TIER=0) through this tree's bin/vs. The prepared -e snapshot's key
+   holds <cache>/vs/release/delta.forms (vs.c snap_key_deltas), which a hydrate rewrites, so the snapshot the first launch
+   prepared before it is orphaned and the first -e after the hydrate ran on the packed interpreter (MEASURED 2026-12-13 at
+   3298335813a: median 134 ms of 20 fresh processes, vs 18 ms with the evaluator prepared again). nil when `vs upgrade`
+   runs this hydrate (VS_UPGRADE_HYDRATE: vs.c prepares after it) or VS_E_SNAP=0 (no snapshot)."
+  [ctx]
+  (when-not (or (env ctx "VS_UPGRADE_HYDRATE") (= (env ctx "VS_E_SNAP") "0"))
+    {:argv [(str (:vsroot ctx) "/bin/vs") "-e" "(+ 1 2)"]
+     :env {"VS_E_SNAP_SYNC" "1" "VS_E_TIER" "0"}}))
+
+(defn- hydrate-prepare!
+  "runs hydrate-prepare-plan, saying so; a failure is a note, never a failed hydrate (the release is laid)"
+  [ctx]
+  (when-let [{:keys [argv env]} (hydrate-prepare-plan ctx)]
+    (b/errln! ctx "vs: preparing the -e evaluator for the release just laid ...")
+    (let [r (h/proc-run argv {:env env :in :null :out :null :err :null})]
+      (when-not (= 0 (:exit r))
+        (b/errln! ctx (str "vs: the -e evaluator was not prepared (exit " (:exit r) "); the first -e builds it"))))))
+
 (defn hydrate-run
   "`vs hydrate` (and `vs upgrade`'s second step, vs.c): the store pulled (VS_RELEASE_PULL=0 skips it), then the pinned
    release fetched, verified and laid out; a refusal moves nothing. The exit code."
   [ctx]
   (let [r (:vsroot ctx)
         st (release-store ctx)
-        ok (and (or (= (env ctx "VS_RELEASE_PULL") "0") (= 0 (release-store-run ctx "pull" true)))
+        ok (and (or (release-pull-off? ctx) (= 0 (release-store-run ctx "pull" true)))
                 (= 0 (release-run! ctx (into ["hydrate" r st (release-cache ctx)]
                                              ;; this host's delta objects into the engine's prebuilt store (no compile)
                                              (when-let [[_ host] (aot-law ctx)] [(release-prebuilt ctx) host])))))]
     (if ok
-      0
+      (do (hydrate-prepare! ctx) 0)
       (do (b/errln! ctx "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)") 1))))
 
 (defn- release-cut-each!

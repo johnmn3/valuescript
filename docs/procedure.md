@@ -123,8 +123,9 @@ run by `toolchain/release.vs`. Blobs live in the store mirrored to `r8-artifacts
    `a.b.(c+1)`. The folded image is re-proven whole and is refused unless two refreezes are byte-identical and equal
    to base + chain. Push it, commit the manifest, and announce it; everyone else merges and hydrates. A minor update
    is a delta; a larger one is a refreeze.
-7. **Upgrade is explicit.** A launch only prints a once-per-manifest notice of a newer pinned release. `bin/vs upgrade`
-   (the engine pack, then the records release) or `bin/vs hydrate` moves. A refused hydrate moves nothing: wrong
+7. **Upgrade is explicit.** A launch only prints a once-per-manifest notice: `bin/vs hydrate` installs the pinned release
+   on a tree with nothing installed (a fresh clone), and `bin/vs upgrade` (the engine pack, then the records release)
+   moves a tree that has an older release installed. A refused hydrate moves nothing: wrong
    sha, broken chain, caps bundle or lib sha mismatch, a recomputed verdict red, or a caps move without a
    `:cap-changes` row.
 8. **Caps changes** are reviewed edits to `release/caps/<lib>.caps.edn`, recorded as a `:cap-changes` row at the next
