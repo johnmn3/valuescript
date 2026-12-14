@@ -21903,7 +21903,14 @@
                                    (wasm/= (pg_string_byte_at v 0) 4))
              (wasm/return (str_key (str_flat v) (kernel/string_length v))))))   ;; keys apart
        (runtime/runtime_box_key_str v))
-     (wasm/defn f738 {:export "leg:runtime.unbox-i32"} [v] (runtime/runtime_unbox_i32 v))
+     ;; r.u — a host-call frame's offset→raw-number read (jit_wasm.vs w5-coerce). A `{:vs/lang true}` namespace's
+     ;; arithmetic yields a FLOAT64 box (`(+ p 1)`), so the value read here is not always an INT32 box: a FLOAT64
+     ;; box reads its f64 payload, truncated with saturation; every other block reads the i32 payload at +16 as
+     ;; runtime_unbox_i32 does (a LONG block's low word). Reading a FLOAT64 box's low payload word gave 0 for 2.0.
+     (wasm/defn f738 {:export "leg:runtime.unbox-i32"} [v]
+       (wasm/when (wasm/= (wasm/i32-load v) -151587082)
+         (wasm/return (wasm/i32-trunc-sat-f64-s (wasm/f64-load (wasm/+ v 16)))))
+       (runtime/runtime_unbox_i32 v))
      (wasm/defn f739 {:export "leg:r.c"} [c] (cbox_i32 (kernel/cnt c)))   ;; EM7: the cached box (see $cnt)
      (wasm/defn f740 {:export "leg:r.f"} [c] (pg_rt_first c))
      (wasm/defn f741 {:export "leg:r.t"} [c i] (pg_rt_nth c i))
