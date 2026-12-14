@@ -3636,7 +3636,8 @@
     ;; where the op is emitted (w5-ovf-checked?)
     :else (cond (or (= nm "vs.core/num-add") (= nm "vs.core/num-addx")) 1 (or (= nm "vs.core/num-sub") (= nm "vs.core/num-subx")) 2
                 (or (= nm "vs.core/num-mul") (= nm "vs.core/num-mulx")) 3
-                (or (= nm "vs.core/num-inc") (= nm "vs.core/num-incx")) 4 (or (= nm "vs.core/num-dec") (= nm "vs.core/num-decx")) 5
+                ;; incx / decx: the cut names (analyzer.vs THE CUT NAMES) — a bare constant of either text links as a closure
+                (or (= nm "vs.core/num-inc") (= nm vs.analyzer/num-incx-name)) 4 (or (= nm "vs.core/num-dec") (= nm vs.analyzer/num-decx-name)) 5
                 (= nm "vs.core/num-uadd") 6 (= nm "vs.core/num-usub") 7 (= nm "vs.core/num-umul") 8
                 (= nm "vs.core/num-uinc") 9 (= nm "vs.core/num-udec") 10
                 (= nm "vs.core/num-lt") 11 (= nm "vs.core/num-gt") 12 (= nm "vs.core/num-le") 13 (= nm "vs.core/num-ge") 14
@@ -5797,8 +5798,9 @@
 ;; the analyzer routes + - * inc dec there under that mode, and nowhere else) — w5-ovf-checked? — and the exact functions,
 ;; which have their own ops (70-75, w5-emit-rung-exact). Every site that chose between the bare op and the checked one asks
 ;; w5-range-safe-env?, so the wrap is one answer here: a node that is not a checked name is "safe" before any interval is read.
-(defn w5-ovf-checked-name? [nm]
-  (or (= nm "vs.core/num-addx") (= nm "vs.core/num-subx") (= nm "vs.core/num-mulx") (= nm "vs.core/num-incx") (= nm "vs.core/num-decx")))
+(defn w5-ovf-checked-name? [nm]   ;; incx / decx: the cut names (analyzer.vs THE CUT NAMES)
+  (or (= nm "vs.core/num-addx") (= nm "vs.core/num-subx") (= nm "vs.core/num-mulx") (= nm vs.analyzer/num-incx-name)
+      (= nm vs.analyzer/num-decx-name)))
 (defn w5-ovf-checked? [node]
   (if (= (ir-type-key node) 0x4e43414c) (w5-ovf-checked-name? (uni-callee-name node)) false))
 ;; a long op (1 add 2 sub 3 mul over two operands · 4 inc 5 dec) emitted bare: every one that is not a checked name, and a
