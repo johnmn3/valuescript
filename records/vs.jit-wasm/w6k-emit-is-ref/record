@@ -2,13 +2,10 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-is-ref
 source src/vs/jit_wasm.vs
 span sha256:9737338768dba7d81518bf7e1281f842b3a51f7d329cfa1d6b2f54b92fc88512 153
-module fn fn.wasm sha256:8a46ad8a265a3cdfd1e01c95bccc319a84cda196e3b782d87e93960feb47d4fd 869 kind=1
+module fn fn.wasm sha256:fc73783d827159c7774bb7d6f334651e81593bdf5e00c0810e18294b23443194 455 kind=1
 leaf fn 0 "vs.jit-wasm/w6k-emit-is-ref-raw"
 leaf fn 1 "vs.jit-wasm/boxbool-fi"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 3 "vs.core/rt-drop-own"
-leaf fn 4 "values-equal"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-call"
 inline vs.jit-wasm/w6-mt-host
-inline vs.jit.wasm-builder/wasm-buffer-call
-layout value
+layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

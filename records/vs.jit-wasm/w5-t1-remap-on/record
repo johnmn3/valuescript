@@ -2,11 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-t1-remap-on
 source src/vs/jit_wasm.vs
 span sha256:75eb3804c105cba6568a584b915020cc82d8310a0aa25d39dd7eebc0a4624096 304
-module fn fn.wasm sha256:b0963e5e70bc502f5493d0bc8d4815ca4edcb541b078bef99a848d04968fe88b 793 kind=1
+module fn fn.wasm sha256:1a79ca45b7e3ec831a6500d7f4cdf4fd177eb9b557809c375ecc79915946422d 656 kind=1
 leaf fn 0 "_slotRemap"
 leaf fn 1 "vs.jit-wasm/windex"
 leaf fn 2 "vs.jit-wasm/mb-set-remap"
-leaf fn 3 "values-equal"
-inline vs.jit.wasm-builder/-wasm-buffer-absent?
+leaf fn 3 "vs.jit.wasm-builder/-wasm-buffer-absent?"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

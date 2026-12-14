@@ -28285,6 +28285,13 @@
 ;; constructor is [:atom T]: atom, ref and agent values ride it. Leaves are typed under Clojure's
 ;; numbers only (§2.9).
 (def ty-prelude
+  ;; Two keys are cut from a constant that names no row (a trailing space; a space never occurs in a name): a bare
+  ;; "make-fn-value" constant keys make-fn-value/1's closure row (THE LINK's rule (3)), the core's walk takes it for a
+  ;; cid a closure can carry, and every value a closure is invoked with becomes a name fnval mints. MEASURED 2026-12-14,
+  ;; the landing of 9fdefce30cc (the first pair to carry this table, U1 step 3 143853eb217): `FATAL the core verb's walk
+  ;; took a coarse fallback: E 2017 44866 33661825 0` (reason 2, origin zipmap_o's ks), path zip_side -> items_vec ->
+  ;; pitems -> pcall1 -> apply-value-1 -> clo-invoke1 -> invoke/d1 -> make-fn-value/1 -> fnval -> clo0 -> clo-new.
+  ;; "lookup-value" names the name-to-value row and is cut the same way. "make-variadic-fn" was in the last clean pair.
   [;; the tower: vs.core/num-* (num-arith-name, num-cmpbit-name, num-unchecked-name, num-name)
    ["vs.core/num-add" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
     ["vs.core/num-sub" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
@@ -28369,7 +28376,7 @@
     ;; the runtime leaves (program_runtime / core), as the corpus's calls reach them
     ["values-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
     ["values-not-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
-    ["lookup-value" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
+    [(subs "lookup-value " 0 12) "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
     ["throw-error" "[:all [t0] [] [:fn [[t0] :none]]]"]
     ["prog-h-throwable" "[:all [t0] [] [:fn [[t0] :none]]]"]
     ["js-nth" "[:all [t0 t1] [] [:fn [[t0 :long] t1]]]"]
@@ -28377,7 +28384,7 @@
     ["form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["scope-form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["seq-to-map-for-destructuring" "[:all [t0 t1] [[:Seqable t0 [:tuple :keyword t1]]] [:fn [[t0] [:map :keyword t1]]]]"]
-    ["make-fn-value" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    [(subs "make-fn-value " 0 13) "[:all [t0] [] [:fn [[t0] t0]]]"]   ;; never the bare text: backend.vs d-emit-spread's docstring
     ["make-variadic-fn" "[:all [t0] [] [:fn [[t0] t0]]]"]
     ["try-runtime" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
     ["seq-rest" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
@@ -28405,7 +28412,7 @@
     ["count" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]
     ["vs.core/char-count" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]   ;; (count x) in a user namespace compiles to this name
     ["vs.core/rt-supersede" "[:all [t0 t1] [] [:fn [[t0 t1] t1]]]"]   ;; the analyzer's last-use free around a recur argument: answers new
-    ["vs.core/rt-drop-own" "[:all [t0] [] [:fn [[t0] :nil]]]"]   ;; the analyzer's last-use free of a collection local: answers nil
+    [(subs "vs.core/rt-drop-own " 0 19) "[:all [t0] [] [:fn [[t0] :nil]]]"]   ;; the analyzer's last-use free of a collection local: answers nil
     ["cons" "[:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:seq [:or t0 t2]]]]]"]
     ["conj" "[:all [t0 t1 t2] [[:Conj t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
     ["assoc" "[:all [t0 t1 t2 t3] [[:Assoc t0 t1 t2 t3]] [:fn [[t0 t1 t2] t3]]]"]
@@ -29555,7 +29562,12 @@
                         (when (if (nil? (deref found)) (some? m) false)
                           (cond (= (.-op m) "call")
                                 (let [hn (ty-var-name (ty-node (.-fn m))) as (ty-kids (.-args m))]
-                                  (if (if (= hn "vs.core/rt-var-of-fn") (< 0 (count as)) false)
+                                  ;; never the bare text (ty-prelude's note): a bare "vs.core/rt-var-of-fn" here keyed
+                                  ;; rt-var-of-fn's closure row, made it an invoke.d1 arm, and the core's walk took the
+                                  ;; coarse fallback (the landing of 4a1a7c12c1e, 2026-12-14: E 2017 44866 33661825 0,
+                                  ;; path … invoke/d1 -> rt-var-of-fn -> var_fn -> fnval -> clo0 -> clo-new; global 6122,
+                                  ;; read by this closure and invoke/d1 only)
+                                  (if (if (= hn (subs "vs.core/rt-var-of-fn " 0 20)) (< 0 (count as)) false)
                                     (reset! found (ty-str-lit (nth as 0)))
                                     (doseq [a as] (walk a))))
                                 (= (.-op m) "map") (doseq [k (ty-kids (.-keys m))] (walk k))))))]
@@ -29877,7 +29889,7 @@
         fl (let [f (get flags name)] (if (nil? f) (let [f2 (get flags (ty-short name))] (if (nil? f2) [] f2)) f))
         hn (if (if (some? init) (= (.-op init) "call") false) (ty-var-name (ty-node (.-fn init))) nil)]
     (cond
-      (= hn "vs.core/rt-var-root") 0     ;; a declare: the defn that follows defines the name
+      (= hn (subs "vs.core/rt-var-root " 0 19)) 0     ;; a declare: the defn that follows defines the name
       (ty-in? fl ":macro") (do (ty-put! name {:text (ty-text (ty-any ":macro")) :cs nil :src :session}) 1)
       (if (some? hn) (ty-starts? hn "vs.core/prog-h-defmulti") false)
       (do (ty-put! name {:text (ty-text (ty-any ":multimethod")) :cs nil :src :session}) 1)

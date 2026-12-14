@@ -2,14 +2,12 @@ vs-record 1
 name vs.jit-wasm/w5-emit-f64-ieee-special
 source src/vs/jit_wasm.vs
 span sha256:46ad0688a1ddb9ba8597c642d7d3964a0583dc0d6fcc3689df84500908d3e1f5 759
-module fn fn.wasm sha256:44a23599211d37b2f6ba85a90ef04f456076823adb3c651d565273ec40442518 740 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-bytes"
-inline vs.jit.wasm-builder/f64-eq
-inline vs.jit.wasm-builder/if-result-f64
-inline vs.jit.wasm-builder/wasm-buffer-byte
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
+module fn fn.wasm sha256:ced13e8ca4a618e7ce37b63540c49949cb518b11d0374f9724fedb495797bba8 804 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 2 "vs.jit.wasm-builder/f64-eq"
+leaf fn 3 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-end"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

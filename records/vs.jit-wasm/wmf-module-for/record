@@ -2,11 +2,11 @@ vs-record 1
 name vs.jit-wasm/wmf-module-for
 source src/vs/jit_wasm.vs
 span sha256:0ad49c09de02f66fb866a53bcfee06f500e9fc4a8521e4c55eee374bad791641 1143
-module fn fn.wasm sha256:acca124efebd66acfc2fe7698289cf7d3a3ad898278fa47f8f34df4b6a9f4ce0 2564 kind=1
+module fn fn.wasm sha256:823ce557f7af39f8e0b860153315e30118c1a0485b884036405dab0b4202d31f 1996 kind=1
 leaf fn 0 "vs.jit-wasm/wmf-all-native?"
 leaf fn 1 "vs.jit-wasm/emit-gap"
 leaf fn 2 "vs.jit-wasm/-vcount"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 3 "vs.jit.wasm-builder/header"
 leaf fn 4 "vs.jit-wasm/wmf-functypes"
 leaf fn 5 "vs.jit.wasm-builder/type-section-many"
 leaf fn 6 "vs.jit-wasm/-vconj"
@@ -23,18 +23,11 @@ leaf fn 16 "vs.jit-wasm/w5-env-put"
 leaf fn 17 "body"
 leaf fn 18 "vs.jit.wasm-builder/func-body-begin"
 leaf fn 19 "vs.jit-wasm/w5-emit-as"
-leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 21 "vs.core/rt-drop-own"
-leaf fn 22 "nth"
-leaf fn 23 "\x02:overflow"
-leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
-leaf fn 25 "\x02:ok"
-leaf fn 26 "\x02:emitted"
+leaf fn 20 "vs.jit.wasm-builder/func-body-end"
+leaf fn 21 "vs.jit.wasm-builder/code-section-end"
+leaf fn 22 "\x02:emitted"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w4-param-env
 inline vs.jit-wasm/wmf-typeidxs
-inline vs.jit.wasm-builder/code-section-end
-inline vs.jit.wasm-builder/func-body-end
-inline vs.jit.wasm-builder/header
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

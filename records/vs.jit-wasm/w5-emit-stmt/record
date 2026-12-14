@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-stmt
 source src/vs/jit_wasm.vs
 span sha256:071af994157df8d4007a6883a3351069874696525a02cd98042b5f6d56be5349 1219
-module fn fn.wasm sha256:6f592a710ff6a8288e689563013de2f9060873381e45ef9ad6f1181b5a2e0ea5 3230 kind=1
+module fn fn.wasm sha256:6870c1f490edf9362333be1d0f18ae063a42619d23be7763621db83adb6ccd2c 3278 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-emit-let-at"
 leaf fn 2 "vs.jit-wasm/w5-arr-aset-shape?"
@@ -19,15 +19,16 @@ leaf fn 12 "test"
 leaf fn 13 "vs.jit-wasm/rt-pos-enter"
 leaf fn 14 "vs.jit-wasm/w5-emit-test-node"
 leaf fn 15 "vs.jit-wasm/rt-pos-leave"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 17 "vs.core/rt-drop-own"
-leaf fn 18 "then"
-leaf fn 19 "vs.jit-wasm/w5-emit-stmt"
-leaf fn 20 "\x02:ok"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 17 "then"
+leaf fn 18 "vs.jit-wasm/w5-emit-stmt"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 21 "forms"
 leaf fn 22 "vs.jit-wasm/ir-count"
 leaf fn 23 "vs.jit-wasm/w5-emit-typed-node"
 leaf fn 24 "vs.jit-wasm/w5-ah-hook"
+leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-drop"
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 inline vs.jit-wasm/ir-if-else
@@ -37,8 +38,5 @@ inline vs.jit-wasm/w5-arr-aset?
 inline vs.jit-wasm/w5-emit-test
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w5-op
-inline vs.jit.wasm-builder/wasm-buffer-drop
-inline vs.jit.wasm-builder/wasm-buffer-else
-inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
