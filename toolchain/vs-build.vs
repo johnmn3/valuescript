@@ -1299,7 +1299,8 @@
               :else [0 (text)])))))))
 
 (def corpus-order ["reader" "ir" "analyzer_scope" "macros" "analyzer" "core" "jit/wasm_numtype" "jit/wasm_builder" "jit_wasm"
-                   "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode"])
+                   "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode" "toolchain/sha256" "meter/schedule" "cost/axioms"
+                   "cost/infer"])   ;; U7 step 5 added the last four to the corpus (the other lists, corpus_lists_agree); this one drives the harvest: without them no record of vs.cost.* was ever minted and the pair held no vs.cost.infer (UNRESOLVED vs.cost.infer/analyzer-certificate)
 
 
 (defn- split-tab "the tab-separated fields of l" [l]

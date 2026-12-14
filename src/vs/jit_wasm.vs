@@ -4300,6 +4300,7 @@
 ;; (as w5-guard-params).
 (def w5-ty-slot-fn (atom nil))
 (defn w5-ty-slot-install! [f] (reset! w5-ty-slot-fn f) true)
+(def w5-ty-slot-hook (w5-ty-slot-install! vs.analyzer/ty-long-slot-mask))   ;; corpus order: vs.analyzer is loaded first (its forms run before this namespace's)
 (def w5-ty-def-nid (atom 0))
 (defn w5-ty-def-set! [nid] (reset! w5-ty-def-nid (if (nil? nid) 0 nid)) nil)
 ;; ── THE ^:unboxed CLAIM, the emitter's half (type-system U2 step 6, §2.2 (e); C 2026-12-12 12:15 AM ET, PLAN §7 Q3) ──────────────
@@ -4310,6 +4311,7 @@
 ;; hook; each frame names its def (w5-frame-def-set!: def-module-for and the uni frame), a frame over no def clears it. The refusal and the certificate are unit 7's.
 (def w5-unboxed-fn (atom nil))
 (defn w5-unboxed-install! [f] (reset! w5-unboxed-fn f) true)
+(def w5-unboxed-hook (w5-unboxed-install! vs.analyzer/ty-unboxed?))
 (def w5-unboxed-def (atom nil))
 (defn w5-unboxed-set! [nid]
   (let [f (deref w5-unboxed-fn)
@@ -4329,6 +4331,7 @@
 ;; the emit (w5-typed-rows-take, the X rows) — records.vs writes them as the record's typed / typed-call lines.
 (def w5-typed-sigs-fn (atom nil))
 (defn w5-typed-sigs-install! [f] (reset! w5-typed-sigs-fn f) true)
+(def w5-typed-sigs-hook (w5-typed-sigs-install! vs.analyzer/ty-typed-sigs))
 (defn w5-typed-sigs [qn]
   (let [f (deref w5-typed-sigs-fn)]
     (if (or (nil? f) (nil? qn)) [] (f qn))))
@@ -12769,13 +12772,21 @@
 ;; again at tag 1. The boxing adapter instead when $entry's rung walk was noted (noted) or sig does not qualify
 ;; (w5-typed-raw-slots). A frame with scopes and no recur has no fn-level carries (w5-emit-cx-keep-ps: cxf needs a recur), so
 ;; the instance opens only the body's scope.
+;; fr is built by w5-fr as pairs, [[irfn env0] [[env sc] local-bytes]], and read by w5-fr-at: a vector of five operands is
+;; vs-vector's rest call, whose host leg is the declared INTRINSIC stub in the linked builder (the backend's rule, vs.wasm.backend
+;; d-mmap-vals-raw); a pair is -c2-vector2's
+(defn w5-fr [irfn env0 env sc lbytes] [[irfn env0] [[env sc] lbytes]])
+(defn w5-fr-at [fr i]
+  (cond (= i 0) (nth (nth fr 0) 0) (= i 1) (nth (nth fr 0) 1)
+        (= i 2) (nth (nth (nth fr 1) 0) 0) (= i 3) (nth (nth (nth fr 1) 0) 1)
+        :else (nth (nth fr 1) 1)))
 (defn w5-emit-raw-body [mb fr slots sig rmt]   ;; -> the walk was noted (the entry rewound, nothing written)
-  (let [irfn (nth fr 0) env0 (nth fr 1) env (nth fr 2) sc (nth fr 3)
+  (let [irfn (w5-fr-at fr 0) env0 (w5-fr-at fr 1) env (w5-fr-at fr 2) sc (w5-fr-at fr 3)
         body (ir-body irfn) mask (w5-guard-mask env) nb (numbox-scratch mb) tag (if (= rmt 0xF2) 0 1) r (nth sig 1)
         sp (vs.jit.wasm-builder/wasm-buffer-length mb)]
     (vs.jit.wasm-builder/wasm-buffer-uleb5-ph mb)
     (let [bs (vs.jit.wasm-builder/wasm-buffer-length mb)]
-      (w5-emit-local-decls mb (nth fr 4))
+      (w5-emit-local-decls mb (w5-fr-at fr 4))
       (vs.jit.wasm-builder/i32-const mb tag)
       (when sc (w5-emit-sc-open-for mb env0 (w5-sc-base mb env0) body))
       (loop [p 0]   ;; the prologue: each guarded long's alias := its raw param
@@ -12800,11 +12811,11 @@
               (vs.jit.wasm-builder/patch-uleb5 mb sp (- (vs.jit.wasm-builder/wasm-buffer-length mb) bs))
               false))))))
 (defn w5-emit-raw-instance [mb fr slots noted sig efi]
-  (if (or noted (nil? slots) (not (= (w5-typed-raw-slots (nth fr 2) sig) slots)))
+  (if (or noted (nil? slots) (not (= (w5-typed-raw-slots (w5-fr-at fr 2) sig) slots)))
     (w5-emit-typed-instance mb sig efi)
-    (let [env (nth fr 2)
-          raw? (and (= (nth sig 1) "long") (= (w5-rung-mt (ir-body (nth fr 0)) (w5-guard-on env)) 0xF2)
-                    (not (and (nth fr 3) (< (w5-sc-raw-park mb env 0xF2) 0))))]
+    (let [env (w5-fr-at fr 2)
+          raw? (and (= (nth sig 1) "long") (= (w5-rung-mt (ir-body (w5-fr-at fr 0)) (w5-guard-on env)) 0xF2)
+                    (not (and (w5-fr-at fr 3) (< (w5-sc-raw-park mb env 0xF2) 0))))]
       (when (or (not raw?) (w5-emit-raw-body mb fr slots sig 0xF2))
         (w5-emit-raw-body mb fr nil sig (w6-mt-host)))))
   :ok)

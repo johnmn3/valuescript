@@ -556,17 +556,19 @@
 (defn uni-typed-bodies
   "typed-bodies for the uni frame's byte route (wuni-module-for-bytes; vs.wasm.encode typed-bodies!'s twin): the instances'
    code entries after $entry (funcidx efi), each through vs.jit-wasm/w5-emit-raw-instance — THE RAW INSTANCE where its sig
-   qualifies, else the boxing adapter. fr: the frame's facts [IRFn env0 env sc local-bytes]; slots: the guarded longs' (nil
-   for a frame that is not guarded); noted: $entry's rung walk read one as its boxed argument. Each instance noted as the
-   record's typed row, then the section closed. No signature: nothing"
-  [mb fr slots noted positions efi sigs]
+   qualifies, else the boxing adapter. fr: the frame's facts (vs.jit-wasm/w5-fr: IRFn env0 env sc local-bytes); sn: [slots
+   noted] — slots the guarded longs' (nil for a frame that is not guarded), noted: $entry's rung walk read one as its boxed
+   argument; pe: [positions efi]. Each instance noted as the record's typed row, then the section closed. No signature:
+   nothing. Five operands: a seventh is packed through the rest ABI, whose cons is a HOST stub in the linked builder"
+  [mb fr sn pe sigs]
   (when (> (count sigs) 0)
+    (let [slots (nth sn 0) noted (nth sn 1) positions (nth pe 0) efi (nth pe 1)]
     (loop [k 0]
       (when (< k (count sigs))
         (vs.jit-wasm/w5-emit-raw-instance mb fr slots noted (nth sigs k) efi)
         (vs.jit-wasm/w5-typed-note! (vs.jit-wasm/w5-typed-def-qn) k (nth sigs k) (str "fn$t" k))
         (recur (inc k))))
-    (typed-bodies-close mb positions 1 (count sigs)))
+    (typed-bodies-close mb positions 1 (count sigs))))
   :ok)
 
 ;; the function section: $entry's type, the row's four entries' when inv, then the instances' (THE INSTANCES: the wext
@@ -694,13 +696,16 @@
 
 (declare wext-frame-open-x)
 (defn wext-frame-open-ex [mb nb tidx ds]   ;; ds = also import def_store (d.s, (i32,i32)->i32 = T3) after the boxers
-  (wext-frame-open-x mb nb tidx ds false false [] []))
+  (wext-frame-open-x mb nb tidx ds false [false [[] []]]))
 ;; sc: the fn frame opens scopes (L24) — the six hold legs instead of the region-only pair; $entry moves by 4 more.
 ;; inv: the fn frame's row entries follow $entry (invoke-entries?)
 ;; cs: THE TYPED CALLS (1d) — the signatures the def's body calls through u.t:<sig> (vs.jit-wasm/w5-typed-call-sigs): one import
 ;; each after the hold legs, at the hold legs' end + k, its functype after the instances' (typed-call-functypes); $entry moves
 ;; by their count. [] but for a def's own fn
-(defn wext-frame-open-x [mb nb tidx ds sc inv ts cs]   ;; ts: THE INSTANCES' signatures ([] but for a def's fn)
+;; itc: [inv [ts cs]] — six operands at most (a seventh is packed through the rest ABI, whose cons is a HOST stub in the
+;; linked builder: MEASURED, pair 6, every form's stage 4 stopped X 4 0 769 vs.core/cons-cell)
+(defn wext-frame-open-x [mb nb tidx ds sc itc]   ;; ts: THE INSTANCES' signatures ([] but for a def's fn)
+ (let [inv (nth itc 0) ts (nth (nth itc 1) 0) cs (nth (nth itc 1) 1)]
   (vs.jit-wasm/mark-host-abi mb)            ;; interop/new/string-lit arms
   (vs.jit-wasm/mark-host-call-abi mb)       ;; external-call/heq arms + scalar→offset coerce
   (when nb (vs.jit-wasm/mark-boolbox mb))   ;; enable w5-emit-as's canonical nil/bool box arm
@@ -751,7 +756,7 @@
     (vs.jit.wasm-builder/import-section-end-wide mb ipos))
   (invoke-func-section mb tidx inv ts)  ;; $entry : (i32^arity)→i32 (+ the row's four entries)
   (invoke-export-section mb (+ (if nb 25 23) (if ds 1 0) (frame-hold-legs sc) (count cs)) inv ts)  ;; $entry funcidx = 23, or 25 after the +2 box imports (+1 after def_store, + the hold legs, + the typed calls)
-  nil)
+  nil))
 ;; r.h's funcidx in a wext frame: the first import after the boxers and def_store
 (defn wext-hold-fi [nb ds] (+ (if nb 25 23) (if ds 1 0)))
 (defn wext-frame-open [mb nb tidx] (wext-frame-open-ex mb nb tidx false))   ;; the fn / root frames
@@ -797,7 +802,7 @@
             (and (vs.jit-wasm/contains-recur fn) (not (vs.jit-wasm/w5-fn-recur-safe? fn))))
       (vs.jit-wasm/emit-gap)                            ;; arity>8 / non-dense / unsafe recur counter → gap
       (do
-        (wext-frame-open-x mb nb tidx false true inv ts cs)   ;; L24: the fn frame opens scopes — the six hold legs at hfi
+        (wext-frame-open-x mb nb tidx false true [inv [ts cs]])   ;; L24: the fn frame opens scopes — the six hold legs at hfi
         ;; the frame table the named-call arm reads (vs.jit-wasm/w5-typed-site), cleared after the body
         (vs.jit-wasm/w5-typed-calls-set! mb (+ (if nb 25 23) (frame-hold-legs true)) cs (vs.jit-wasm/w5-typed-caller fn))
         ;; WIDE code framing (5-byte sizes): the reader/scope spine has bodies
@@ -1438,7 +1443,7 @@
                       (do (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host)) false)))]
               (when sc (vs.jit-wasm/w5-emit-sc-close-all mb fenv 1 0 (vs.jit-wasm/w6-mt-host)))
               (vs.jit-wasm/wuni-code-end mb positions)
-              (uni-typed-bodies mb [fn fenv0 fenv sc lbytes] rs noted positions efi ts)
+              (uni-typed-bodies mb (vs.jit-wasm/w5-fr fn fenv0 fenv sc lbytes) [rs noted] [positions efi] ts)
               (vs.jit-wasm/w5-typed-calls-set! nil 0 [] nil))))   ;; the instances walked: no other frame reads the table
         :emitted))))
 

@@ -96825,6 +96825,7 @@
     ["u.f1" "vs.ir/__vs-metaEntries" "metaentries"]
     ["u.f1" "vs.ir/__vs-mkRef" "uzp1"]
     ["u.f1" "vs.ir/__vs-anodeViewOf" "uzp1"]
+    ["u.f1" "vs.analyzer/__vs-anodeViewOf" "uzp1"]   ;; U1 step 4 / U7 step 5: ty-node, cost-anode … call it unqualified in vs.analyzer (178 sites bound to a throw stub in the first probe pair)
     ["u.f1" "vs.ir/__vs-toJsForm" "ident1"]
     ["u.f1" "vs.ir/__vs-irOff" "ident1"]
     ["u.f1" "vs.ir/__vs-irTdFind" "irtdfind"]

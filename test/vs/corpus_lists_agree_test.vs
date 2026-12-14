@@ -1,5 +1,5 @@
 (ns corpus-lists-agree-test
-  "The corpus — the files the artifact is compiled from — is written down in ten lists (records.vs corpus-order,
+  "The corpus — the files the artifact is compiled from — is written down in eleven lists (records.vs corpus-order, the harvest's corpus-order in toolchain/vs-build.vs (names without .vs; a corpus file it leaves out is never harvested: no record, no function in the pair, U7 step 5 found it),
    vs-build.vs corpus and universe, bake.vs def-literal-sources, corpus.vs files, manifest.vs ns-file and corpus, and
    the CORPUS= lines of scripts/check-artifact-freshness, toolchain/byform-land and toolchain/chain). They must agree,
    file for file and in order: a corpus file one list leaves out is compiled by one tool and missed by another (U7 step
@@ -28,6 +28,7 @@
 (def lists
   {"records.vs corpus-order" (vs-list "src/vs/toolchain/records.vs" "(def ^:private corpus-order" "])")
    "vs-build.vs corpus" (vs-list "toolchain/vs-build.vs" "(def corpus\n  (mapv" "]))")
+   "vs-build.vs corpus-order (the harvest's)" (when-let [b (block "toolchain/vs-build.vs" "(def corpus-order [" "])")] (mapv (fn [m] (str "src/vs/" (second m) ".vs")) (re-seq #"\"([^\" ]+)\"" b)))
    "vs-build.vs universe" (vs-list "toolchain/vs-build.vs" "(def universe\n" "])")
    "bake.vs def-literal-sources" (vs-list "src/vs/toolchain/bake.vs" "(def def-literal-sources" "])")
    "corpus.vs files" (vs-list "src/vs/toolchain/corpus.vs" "(def files\n" "]])")
