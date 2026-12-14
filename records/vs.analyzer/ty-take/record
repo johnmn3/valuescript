@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ty-take
+source src/vs/analyzer.vs
+span sha256:ed286056cac1cb77a2c10890e6183491c576a73a5ef49f2be068b5ab21524a55 94
+module fn fn.wasm sha256:c00c39cb463301bfbde5e6f1cb61aa5505be476d4faeb3db6201c130d33bdf36 579 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "conj"
+leaf fn 2 "vs.core/rt-supersede"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

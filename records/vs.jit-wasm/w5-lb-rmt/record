@@ -1,0 +1,23 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-rmt
+source src/vs/jit_wasm.vs
+span sha256:a31e56889298de8f818f580dfa95c6d641f03dbdaa2c02ff73eee9bf35a580ae 244
+module fn fn.wasm sha256:df4c48a7f47e318aa8e86ec1245c3ae8cd8cff16eae48b984a126471ca6dd760 1196 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-loop-mts"
+leaf fn 3 "vs.jit-wasm/w5-loop-env"
+leaf fn 4 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 8 "reset!"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.jit-wasm/w5-loop-slots"
+leaf fn 11 "vs.jit-wasm/w5-loop-rngs"
+leaf fn 12 "vs.jit-wasm/w5-rngs-env"
+leaf fn 13 "vs.jit-wasm/w5-tail-result-mt"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/w5-rng-loop-env
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

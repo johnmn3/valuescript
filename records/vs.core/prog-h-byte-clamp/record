@@ -1,0 +1,7 @@
+vs-record 1
+name vs.core/prog-h-byte-clamp
+source src/vs/core.vs
+span sha256:2febc943cdc912be56f64a308217a784a839e77a7edead8a5108bcebb141fce4 62
+module fn fn.wasm sha256:1e6f8d9972f6f2d4861e5ff1e4d5ce749a91aa8bc8188273664a1d8e507d96c5 444 kind=1
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

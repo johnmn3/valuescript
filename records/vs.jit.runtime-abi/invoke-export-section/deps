@@ -1,8 +1,5 @@
-+
-<=
-inc
-vs.jit.wasm-builder/export-func-at
-vs.jit.wasm-builder/wasm-buffer-byte
-vs.jit.wasm-builder/wasm-buffer-bytes
+>
+count
+vs.jit.runtime-abi/invoke-export-section-own
+vs.jit.runtime-abi/typed-export-section
 vs.macros/defn-core
-vs.macros/when-core

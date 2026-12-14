@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-field
 source src/vs/jit_wasm.vs
 span sha256:b23f10b62fddc9f68f96e685fd4294610fd6cc3857cfb03da89972e08bf15062 2209
-module fn fn.wasm sha256:6ed6bca58679e20750455e73bcac127c7edba69c3a1c3f91ea517ed2adeae417 3853 kind=1
+module fn fn.wasm sha256:289b7b4c2a922ec50db5244c6868452296e8d6d94059e5e0c0381f1bb230cf03 3971 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,34 +10,30 @@ leaf fn 3 "vs.jit-wasm/ir-count"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.jit-wasm/w6-mt-host"
 leaf fn 6 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 7 "vs.jit.wasm-builder/local-set"
-leaf fn 8 "vs.jit.wasm-builder/local-get"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 8 "vs.core/rt-drop-own"
 leaf fn 9 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 10 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 11 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 12 "vs.jit.wasm-builder/i32-const"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 14 "vs.jit.wasm-builder/memory-size"
-leaf fn 15 "vs.jit.wasm-builder/i32-mul"
-leaf fn 16 "vs.jit.wasm-builder/i32-load"
-leaf fn 17 "vs.jit.wasm-builder/i32-eq"
-leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 19 "vs.jit.wasm-builder/if-result"
-leaf fn 20 "vs.jit.wasm-builder/i32-load8-u"
-leaf fn 21 "value"
-leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 23 "vs.core/rt-long-of"
-leaf fn 24 "vs.jit-wasm/wasm-intern-str"
-leaf fn 25 "vs.jit-wasm/emit-gap"
-leaf fn 26 "vs.jit-wasm/w5-emit-field-slow"
-leaf fn 27 "vs.jit-wasm/wu-fi-d1"
-leaf fn 28 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 29 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 11 "vs.jit.wasm-builder/i32-load"
+leaf fn 12 "vs.jit.wasm-builder/i32-load8-u"
+leaf fn 13 "vs.jit-wasm/w5-emit-field-lay-test"
+leaf fn 14 "value"
+leaf fn 15 "vs.jit-wasm/w5-emit-rung-field-slow"
+leaf fn 16 "\x02:ok"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-lit-int
-inline vs.jit-wasm/w5-emit-field-lay-test
 inline vs.jit-wasm/w5-emit-rung-field-read
-inline vs.jit-wasm/w5-emit-rung-field-slow
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-eq
+inline vs.jit.wasm-builder/i32-lt-u
+inline vs.jit.wasm-builder/i32-mul
+inline vs.jit.wasm-builder/if-result
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-set
+inline vs.jit.wasm-builder/memory-size
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

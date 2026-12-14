@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-cursor
 source src/vs/jit_wasm.vs
 span sha256:e36a3ef0a34703da0dccdf7562e7a907a6b82443b44d3b1aa81e85087ea52f47 8365
-module fn fn.wasm sha256:c0d7f6c4ec64731bcb4b2fbe7ac41cb98f765c739ec3810ff3b046bbfdef8d8c 12029 kind=1
+module fn fn.wasm sha256:587611c5141a68b53acb8acfd326e4e571475c986508a7704604379ccc65e99b 12301 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -12,36 +12,49 @@ leaf fn 5 "vs.jit-wasm/w5-env-get"
 leaf fn 6 "greater-or-equal"
 leaf fn 7 "kind"
 leaf fn 8 "vs.jit-wasm/w6-emit-host-operand"
-leaf fn 9 "vs.jit.wasm-builder/memory-size"
-leaf fn 10 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 11 "vs.jit.wasm-builder/i32-mul"
-leaf fn 12 "vs.jit.wasm-builder/i32-ge-u"
-leaf fn 13 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 14 "vs.jit-wasm/w5-emit-idx"
-leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 16 "vs.jit-wasm/-wcoff"
-leaf fn 17 "vs.jit-wasm/wu-fi-d2"
-leaf fn 18 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 19 "vs.jit-wasm/wu-fi-d1"
-leaf fn 20 "vs.jit-wasm/w5-uni-unbox-int"
-leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 22 "vs.jit.wasm-builder/i32-const"
-leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 24 "cursor-advance-byte"
-leaf fn 25 "cursor-pos"
-leaf fn 26 "vs.jit.wasm-builder/i32-load"
-leaf fn 27 "cursor-loc"
-leaf fn 28 "vs.jit-wasm/w6-mt-host"
-leaf fn 29 "attach-loc"
-leaf fn 30 "vs.jit-wasm/wu-fi-d3"
-leaf fn 31 "cursor-at-end?"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 11 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 12 "vs.jit-wasm/w5-emit-idx"
+leaf fn 13 "vs.jit-wasm/-wcoff"
+leaf fn 14 "vs.jit-wasm/wu-fi-d2"
+leaf fn 15 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 16 "vs.jit-wasm/wu-fi-d1"
+leaf fn 17 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 19 "cursor-advance-byte"
+leaf fn 20 "cursor-pos"
+leaf fn 21 "vs.jit.wasm-builder/i32-load"
+leaf fn 22 "cursor-loc"
+leaf fn 23 "vs.jit-wasm/w6-mt-host"
+leaf fn 24 "attach-loc"
+leaf fn 25 "vs.jit-wasm/wu-fi-d3"
+leaf fn 26 "cursor-at-end?"
+leaf fn 27 "vs.jit-wasm/str-idem-arg?"
+leaf fn 28 "vs.jit.wasm-builder/memory-size"
+leaf fn 29 "vs.jit.wasm-builder/i32-mul"
+leaf fn 30 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 31 "vs.jit.wasm-builder/if-result-i32"
 leaf fn 32 "vs.jit-wasm/wu-fi-tr"
-leaf fn 33 "vs.jit.wasm-builder/i32-lt-s"
-leaf fn 34 "vs.jit-wasm/w5-emit-call-str"
+leaf fn 33 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 34 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 35 "vs.jit.wasm-builder/i32-const"
+leaf fn 36 "vs.jit-wasm/w5-cursor-fi"
+leaf fn 37 "vs.jit.wasm-builder/i32-lt-s"
+leaf fn 38 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 39 "vs.jit-wasm/w5-emit-call-str"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/str-idem-arg?
 inline vs.jit-wasm/w5-cursor-fi
 inline vs.jit-wasm/w5-uni-unbox-i32
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-ge-u
+inline vs.jit.wasm-builder/i32-mul
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/memory-size
+inline vs.jit.wasm-builder/wasm-buffer-call
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

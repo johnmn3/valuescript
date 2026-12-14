@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ty-typed-any-scalar?
+source src/vs/analyzer.vs
+span sha256:b9fd726f692eea756236b4effe85955ff9642b822df937f3c0ba2c5cc6103e2d 187
+module fn fn.wasm sha256:faca9b6569a66d6349227de3c0c90ecef7e3f76ade9de45647ed2ae7c315bae7 739 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "any"
+leaf fn 2 "values-not-equal"
+leaf fn 3 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

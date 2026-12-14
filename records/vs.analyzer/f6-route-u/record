@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-route-u
 source src/vs/analyzer.vs
 span sha256:22e54786ef979cc2729c866b0064b8378af6cdd1a2ebd1fa0f00b32bf55a895b 3076
-module fn fn.wasm sha256:9979dee6126e564d626d84022c14119211f48836181aeeaef9744f9049b9c57e 5928 kind=1
+module fn fn.wasm sha256:5317112509a1ceabcc039f2c50fb5e5698d90bc7912e76ae1ff41196d57afc10 6236 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "VS_F6_ROUTE_U"
 leaf fn 2 "System/getenv"
@@ -22,36 +22,38 @@ leaf fn 15 "vs.analyzer/f1-direct?"
 leaf fn 16 "\x02:dynamic"
 leaf fn 17 "\x02:macro"
 leaf fn 18 "\x02:twice-defined"
-leaf fn 19 "vs.macros/f6-merge-form?"
-leaf fn 20 "vs.analyzer/f6u-transient-init?"
-leaf fn 21 "vs.macros/f6-xf-spell"
-leaf fn 22 "refuse"
-leaf fn 23 "c--vs-u"
-leaf fn 24 "vs.analyzer/reader-symbol"
-leaf fn 25 "none"
-leaf fn 26 "sequence"
-leaf fn 27 "clojure.core"
-leaf fn 28 "vs.reader-host/sym"
-leaf fn 29 "vs.analyzer/accumulator-3"
-leaf fn 30 "vs.analyzer/make-list"
-leaf fn 31 "fn"
-leaf fn 32 "vs.analyzer/accumulator-1"
-leaf fn 33 "vs.analyzer/make-vector"
-leaf fn 34 "persistent!"
-leaf fn 35 "reduce"
-leaf fn 36 "vs.analyzer/accumulator-4"
-leaf fn 37 "vs.analyzer/accumulator-2"
-leaf fn 38 "transient"
-leaf fn 39 "prog-h-fold-site"
-leaf fn 40 "vs.core"
-leaf fn 41 "prog-h-fold-slices-of"
-leaf fn 42 "vs.analyzer/reader-accum-new"
-leaf fn 43 "vs.analyzer/accumulator-6"
+leaf fn 19 "vs.macros/-agg-defn-parts"
+leaf fn 20 "vs.macros/-agg-merge-extract"
+leaf fn 21 "vs.analyzer/f6u-transient-init?"
+leaf fn 22 "vs.macros/f6-xf-spell"
+leaf fn 23 "refuse"
+leaf fn 24 "c--vs-u"
+leaf fn 25 "vs.analyzer/reader-symbol"
+leaf fn 26 "none"
+leaf fn 27 "sequence"
+leaf fn 28 "clojure.core"
+leaf fn 29 "vs.reader-host/sym"
+leaf fn 30 "vs.analyzer/accumulator-3"
+leaf fn 31 "vs.analyzer/make-list"
+leaf fn 32 "fn"
+leaf fn 33 "vs.analyzer/accumulator-1"
+leaf fn 34 "vs.analyzer/make-vector"
+leaf fn 35 "persistent!"
+leaf fn 36 "reduce"
+leaf fn 37 "vs.analyzer/accumulator-4"
+leaf fn 38 "vs.analyzer/accumulator-2"
+leaf fn 39 "transient"
+leaf fn 40 "prog-h-fold-site"
+leaf fn 41 "vs.core"
+leaf fn 42 "prog-h-fold-slices-of"
+leaf fn 43 "vs.analyzer/reader-accum-new"
+leaf fn 44 "vs.analyzer/accumulator-6"
 inline vs.analyzer/f1-flags-has?
 inline vs.analyzer/f6u-def-ent
 inline vs.analyzer/f6u-l2
 inline vs.analyzer/f6u-l3
 inline vs.analyzer/f6u-l4
 inline vs.analyzer/f6u-l6
+inline vs.macros/f6-merge-form?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

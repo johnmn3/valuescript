@@ -4,6 +4,7 @@
 =
 >
 inc
+vs.core/rt-drop-own
 vs.jit-wasm/emit-gap
 vs.jit-wasm/ir-body
 vs.jit-wasm/letfn-count

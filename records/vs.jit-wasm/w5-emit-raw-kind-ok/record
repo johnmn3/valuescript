@@ -2,22 +2,19 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-kind-ok
 source src/vs/jit_wasm.vs
 span sha256:1094ed45d927e4dcd72079fa9ef7d2d4982d99f3d597f354841b71bc87762930 1038
-module fn fn.wasm sha256:4934d0a64830158796ff490a7d3b9f90e35540773d887179d64d3397ebef3b4f 1528 kind=1
+module fn fn.wasm sha256:7fb058422c74774009e6d78665bb980788ef33720c1db5bae5e99de29bb1d899 2565 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit.wasm-builder/local-get"
-leaf fn 2 "vs.jit.wasm-builder/i32-load"
-leaf fn 3 "vs.jit.wasm-builder/i32-const"
-leaf fn 4 "vs.jit.wasm-builder/i32-sub"
-leaf fn 5 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 6 "vs.jit.wasm-builder/i32-eq"
-leaf fn 7 "vs.jit.wasm-builder/i32-or"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 9 "vs.jit.wasm-builder/f64-convert-i32-s"
-leaf fn 10 "vs.jit.wasm-builder/f64-eq"
-leaf fn 11 "vs.jit.wasm-builder/i32-and"
-inline vs.jit-wasm/w5-emit-raw-kind2
-inline vs.jit-wasm/w5-emit-raw-kind=
+leaf fn 1 "vs.jit-wasm/w5-emit-raw-kind2"
+leaf fn 2 "vs.jit-wasm/w5-emit-raw-kind="
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 5 "\x02:ok"
 inline vs.jit-wasm/w5-emit-trunc-sat
 inline vs.jit-wasm/w5-op
+inline vs.jit.wasm-builder/f64-convert-i32-s
+inline vs.jit.wasm-builder/f64-eq
+inline vs.jit.wasm-builder/i32-and
+inline vs.jit.wasm-builder/i32-or
+inline vs.jit.wasm-builder/local-get
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

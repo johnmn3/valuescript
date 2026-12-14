@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/ty-infer-root!
+source src/vs/analyzer.vs
+span sha256:afb7e59e6a3b4b742c7c35164c4437d3c0e787e38772afc7adbca92b4ed247f8 210
+module fn fn.wasm sha256:7776448826cd363f4cddc9fd0e3555f1d4c0ba149a9134c81aafcada237147cb 1113 kind=1
+module clo-2a2b8466354ac2e1 clo-2a2b8466354ac2e1.wasm sha256:2055ed7392d33282b58132ac466d4d3c5e11f9a70c7c39febdee5bb2c63abc6c 363 kind=1 cid=clo-2a2b8466354ac2e1 capc=2 argc=0
+module clo-020332f5887270d9 clo-020332f5887270d9.wasm sha256:7d335a163cab10ce5aee901be7e6f8caa2047af3610a20f80dc150ac92245d44 496 kind=1 cid=clo-020332f5887270d9 capc=0 argc=1
+leaf fn 0 "vs.analyzer/ty-armed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-mode"
+leaf fn 4 "values-equal"
+leaf fn 5 "VS_TYPES"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "clo-2a2b8466354ac2e1"
+leaf fn 10 "clo-020332f5887270d9"
+leaf fn 11 "try-runtime"
+leaf clo-2a2b8466354ac2e1 0 "vs.analyzer/ty-infer-root-now!"
+leaf clo-020332f5887270d9 0 "java.lang.Throwable"
+leaf clo-020332f5887270d9 1 "vs.core/prog-h-catch?"
+leaf clo-020332f5887270d9 2 "throw-error"
+inline vs.analyzer/ty-on?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

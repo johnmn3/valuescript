@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-try-value-i32
 source src/vs/jit_wasm.vs
 span sha256:ad80e8bdb901e4b03d4698f98a6b9016d9540b28aca8c56e7a25fd5cd12d1f66 1649
-module fn fn.wasm sha256:b02c47272a18f2bee69f2675c66c0f196e4ac96a2719179517f446dcfa3e2494 5405 kind=1
+module fn fn.wasm sha256:38f1f45dcd892a0a29e46d26912261217f408ee1fbd79e07eccd23ea9656f46e 5744 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "catches"
@@ -17,12 +17,11 @@ leaf fn 10 "vs.jit-wasm/w6-emit-try-value"
 leaf fn 11 "vs.jit-wasm/w5-value-mt"
 leaf fn 12 "vs.jit-wasm/w5-emit-rung"
 leaf fn 13 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 14 "vs.jit.wasm-builder/local-set"
-leaf fn 15 "vs.jit-wasm/w5-env-put"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 18 "vs.jit-wasm/w6-no-throw?"
-leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 15 "vs.core/rt-drop-own"
+leaf fn 16 "vs.jit-wasm/w5-env-put"
+leaf fn 17 "vs.jit-wasm/w6-no-throw?"
+leaf fn 18 "vs.jit-wasm/emit-gap"
 inline vs.jit-wasm/catch-body
 inline vs.jit-wasm/catch-count
 inline vs.jit-wasm/catch-nth
@@ -34,5 +33,6 @@ inline vs.jit-wasm/w6-emit-finally
 inline vs.jit-wasm/w6-emit-value
 inline vs.jit-wasm/w6-tail-throw-expr
 inline vs.jit-wasm/w6-unreachable
+inline vs.jit.wasm-builder/local-set
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/-wuni-local-bytes-from
 source src/vs/jit_wasm.vs
-span sha256:c2c78a3d2e924a209de9eb30bc44e3ca1460781c7255b8b66dfa82cc8e88266a 2857
-module fn fn.wasm sha256:7a0756de873c2b099f12989771866ed92a2c8d81504e9cf416259c0cd04c9ffa 16724 kind=1
+span sha256:c8e5e8430589d35a5fa4d0bacf0e3911d45beb11503aa6b630df131169f4e925 2913
+module fn fn.wasm sha256:0645604a424079c5c68a6d6c8a630ecc81e8d6e2b5d44ad195924f5072af21ef 20810 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"

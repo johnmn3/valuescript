@@ -1,0 +1,74 @@
+vs-record 1
+name vs.analyzer/ty-infer-root-now!
+source src/vs/analyzer.vs
+span sha256:34bab11bc7de3ac39496a42431b47f29d6c6c225679daaa839e9ce7da122518f 586
+module fn fn.wasm sha256:ceb490adc04360f1bdc8b74e8e43d58412e476750583217da0d040b5f2ee7f9b 683 kind=1
+module clo-730516dc32d67643 clo-730516dc32d67643.wasm sha256:d77c19b4e7917cb9737713d4c2b080f1ae4ecf5859faadb3b8e356a1f1e88e9c 1275 kind=1 cid=clo-730516dc32d67643 capc=1 argc=2
+module clo-eb610b65f3276618 clo-eb610b65f3276618.wasm sha256:13bfdff881c7f1394fbb32411d336818ca30be806905b835331c1565998f45cd 575 kind=1 cid=clo-eb610b65f3276618 capc=3 argc=2
+module clo-d3c7d90c8e8689fa clo-d3c7d90c8e8689fa.wasm sha256:e454ea0e16de1e128deddc147c304fd22c8e8ade48f0292da9ed3d31bb9e8bda 362 kind=1 cid=clo-d3c7d90c8e8689fa capc=4 argc=0
+module clo-644f8ac69a09bcd5 clo-644f8ac69a09bcd5.wasm sha256:182fb210837d66dce706554bea58e93dd10b27a355adba3cb62656798919f43a 1822 kind=1 cid=clo-644f8ac69a09bcd5 capc=2 argc=1
+leaf fn 0 "vs.analyzer/ty-root-defs"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "vs.analyzer/ty-root-flags"
+leaf fn 3 "identity"
+leaf fn 4 "clo-730516dc32d67643"
+leaf fn 5 "reduce"
+leaf fn 6 "vs.analyzer/ty-frames"
+leaf fn 7 "lookup-value"
+leaf fn 8 "reset!"
+leaf fn 9 "clo-eb610b65f3276618"
+leaf clo-730516dc32d67643 0 "vs.core/rt-scope-open-mark"
+leaf clo-730516dc32d67643 1 "name"
+leaf clo-730516dc32d67643 2 "/"
+leaf clo-730516dc32d67643 3 "vs.analyzer/ty-in-str?"
+leaf clo-730516dc32d67643 4 "vs.analyzer-scope/nsc-name"
+leaf clo-730516dc32d67643 5 "str"
+leaf clo-730516dc32d67643 6 "string?"
+leaf clo-730516dc32d67643 7 "--vs-fn"
+leaf clo-730516dc32d67643 8 "count"
+leaf clo-730516dc32d67643 9 "subs"
+leaf clo-730516dc32d67643 10 "values-equal"
+leaf clo-eb610b65f3276618 0 "clo-d3c7d90c8e8689fa"
+leaf clo-eb610b65f3276618 1 "clo-644f8ac69a09bcd5"
+leaf clo-eb610b65f3276618 2 "try-runtime"
+leaf clo-d3c7d90c8e8689fa 0 "vs.analyzer/ty-infer-def!"
+leaf clo-644f8ac69a09bcd5 0 "vs.core/rt-scope-open-mark"
+leaf clo-644f8ac69a09bcd5 1 "java.lang.Throwable"
+leaf clo-644f8ac69a09bcd5 2 "vs.core/prog-h-catch?"
+leaf clo-644f8ac69a09bcd5 3 "name"
+leaf clo-644f8ac69a09bcd5 4 "/"
+leaf clo-644f8ac69a09bcd5 5 "vs.analyzer/ty-in-str?"
+leaf clo-644f8ac69a09bcd5 6 "vs.analyzer-scope/nsc-name"
+leaf clo-644f8ac69a09bcd5 7 "str"
+leaf clo-644f8ac69a09bcd5 8 "count"
+leaf clo-644f8ac69a09bcd5 9 "subs"
+leaf clo-644f8ac69a09bcd5 10 "identity"
+leaf clo-644f8ac69a09bcd5 11 ":refused"
+leaf clo-644f8ac69a09bcd5 12 "vs.core/rt-vec-lit"
+leaf clo-644f8ac69a09bcd5 13 ":any"
+leaf clo-644f8ac69a09bcd5 14 "vs.analyzer/ty-print"
+leaf clo-644f8ac69a09bcd5 15 "\x02:text"
+leaf clo-644f8ac69a09bcd5 16 "\x02:cs"
+leaf clo-644f8ac69a09bcd5 17 "\x02:src"
+leaf clo-644f8ac69a09bcd5 18 "\x02:session"
+leaf clo-644f8ac69a09bcd5 19 "vs.core/rt-kvmap-own"
+leaf clo-644f8ac69a09bcd5 20 "vs.core/rt-win-open"
+leaf clo-644f8ac69a09bcd5 21 "vs.core/rt-win-q1"
+leaf clo-644f8ac69a09bcd5 22 "vs.core/rt-win-q2"
+leaf clo-644f8ac69a09bcd5 23 "vs.analyzer/ty-env"
+leaf clo-644f8ac69a09bcd5 24 "lookup-value"
+leaf clo-644f8ac69a09bcd5 25 "assoc"
+leaf clo-644f8ac69a09bcd5 26 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-644f8ac69a09bcd5 27 "vs.analyzer/ty-order"
+leaf clo-644f8ac69a09bcd5 28 "deref"
+leaf clo-644f8ac69a09bcd5 29 "nth"
+leaf clo-644f8ac69a09bcd5 30 "values-equal"
+leaf clo-644f8ac69a09bcd5 31 "conj"
+leaf clo-644f8ac69a09bcd5 32 "swap!"
+leaf clo-644f8ac69a09bcd5 33 "throw-error"
+inline vs.analyzer/ty-ends?
+inline vs.analyzer/ty-put!
+inline vs.analyzer/ty-qualify
+inline vs.analyzer/ty-refusal
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

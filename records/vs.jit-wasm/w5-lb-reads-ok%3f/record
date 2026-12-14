@@ -1,0 +1,40 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-reads-ok?
+source src/vs/jit_wasm.vs
+span sha256:3d85178a54e4703065ed9d651d0725ddae5268dea58b81bb46ff01bd886e4b78 1478
+module fn fn.wasm sha256:65930fa4446a12ca9125fad105015b0b4bc62aa9e86383088310d3df14093a18 4374 kind=1
+module clo-fb6410602b6673c9 clo-fb6410602b6673c9.wasm sha256:bebfdd8288ce62caa934613e1f3928279edd61a2073554be82b48001e9c422b2 684 kind=1 cid=clo-fb6410602b6673c9 capc=1 argc=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "test"
+leaf fn 4 "args"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.jit-wasm/uni-callee-name"
+leaf fn 7 "vs.jit-wasm/w5-rung-opname"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "less-or-equal"
+leaf fn 10 "clo-fb6410602b6673c9"
+leaf fn 11 "vs.jit-wasm/ir-local-slot"
+leaf fn 12 "vs.jit-wasm/w5-lb-reads-ok?"
+leaf fn 13 "fn"
+leaf fn 14 "then"
+leaf fn 15 "else"
+leaf fn 16 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 17 "vs.jit-wasm/w7i-node-ref"
+leaf fn 18 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 19 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 20 "identity"
+leaf clo-fb6410602b6673c9 0 "values-equal"
+leaf clo-fb6410602b6673c9 1 "slot"
+leaf clo-fb6410602b6673c9 2 "vs.jit-wasm/ir-get"
+leaf clo-fb6410602b6673c9 3 "vs.jit-wasm/w5-lb-reads-ok?"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-fn-node
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-lb-cmp-test?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

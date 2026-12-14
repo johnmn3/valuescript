@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-solve-plain!
+source src/vs/analyzer.vs
+span sha256:9af437f685045d1ce38e366efda916690a578f06e6b606b15c67d967dc3df51c 426
+module fn fn.wasm sha256:ec2a9dfe53f2af2315ea08a436958cea869f7bceffa7d4943ed0fc9237b1218f 1335 kind=1
+leaf fn 0 "vs.analyzer/ty-preds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "vs.analyzer/ty-ready?"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "into"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.analyzer/ty-fire!"
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-take
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

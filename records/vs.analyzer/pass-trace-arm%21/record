@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/pass-trace-arm!
+source src/vs/analyzer.vs
+span sha256:3e924272e0efb8c05fc4049d0e3569b6c6c0effa746c1c297c00a9541933ba98 114
+module fn fn.wasm sha256:8090f9e4e5c4a65a3130fd426818906afe33f30cbfeda10f24cb3ebb1d86bef1 546 kind=1
+leaf fn 0 "vs.analyzer/pass-trace-armed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+leaf fn 3 "vs.jit-wasm/rung-trace-arm!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

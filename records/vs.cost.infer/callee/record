@@ -1,0 +1,61 @@
+vs-record 1
+name vs.cost.infer/callee
+source src/vs/cost/infer.vs
+span sha256:4a16b4a4fb2ce0b7e56c82b8967d87d890fd4a86591c558a8f46cca8fc5f157c 279
+module fn fn.wasm sha256:71a9fbf99dc0e03050b4394fd8a58673b9aeff9bec0d74cca4a5b1b11814c78a 1318 kind=1
+module clo-729e904784f1a02e clo-729e904784f1a02e.wasm sha256:156c453da33dea4793b55197e1d6b82ce0bb10ee920813006e53f493c4efd2e7 343 kind=1 cid=clo-729e904784f1a02e capc=0 argc=1
+module clo-e6843057c6436d34 clo-e6843057c6436d34.wasm sha256:88c9430156a32ee15c5d3f297c7f0bbeaceef4b54dbab897d21e314663f99b93 390 kind=1 cid=clo-e6843057c6436d34 capc=1 argc=1
+module meta meta.wasm sha256:ea0e740dc7b4f464d6f5d62ebeeeb9f9826b7efc8a41f3844f8557474898d2c8 744 kind=0
+leaf fn 0 "clo-729e904784f1a02e"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "range"
+leaf fn 3 "map"
+leaf fn 4 "set"
+leaf fn 5 "\x02:coef"
+leaf fn 6 "get"
+leaf fn 7 "keys"
+leaf fn 8 "every?"
+leaf fn 9 "vs.cost.infer: no bound: "
+leaf fn 10 "\x02:callee"
+leaf fn 11 "name"
+leaf fn 12 "str"
+leaf fn 13 "\x02:vs.cost.infer/none"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "zipmap"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "\x02:const"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "vs.cost.infer/lf"
+leaf fn 21 "clo-e6843057c6436d34"
+leaf fn 22 "vs.cost.infer/weigh"
+leaf fn 23 "vs.cost.infer/r+"
+leaf fn 24 "make-fn-value"
+leaf fn 25 "merge-with"
+leaf clo-729e904784f1a02e 0 "$"
+leaf clo-729e904784f1a02e 1 "str"
+leaf clo-e6843057c6436d34 0 "\x02:coef"
+leaf clo-e6843057c6436d34 1 "get"
+leaf clo-e6843057c6436d34 2 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.cost.infer/callee"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01callee"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01sizes"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.cost.infer/lf+
+inline vs.cost.infer/none!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

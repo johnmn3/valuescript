@@ -1,0 +1,28 @@
+vs-record 1
+name vs.cost.infer/vec-type?
+source src/vs/cost/infer.vs
+span sha256:83a8d613dbad31b1ac90d137b6ed68f8cfcc271f9b45a8e6c14f195f433f65e9 105
+module fn fn.wasm sha256:6d259006e01e9ba594f8ba97683e720b8a38cdf0dd67294bf46d88532bf1cd68 594 kind=1
+module meta meta.wasm sha256:1ef1b0be52998dcb97f3153922c231517ac00cd9d1af9eafbb81e4bc9cdc4d5f 719 kind=0
+leaf fn 0 "string?"
+leaf fn 1 "[:vec "
+leaf fn 2 "vs.core/char-starts-with?"
+leaf fn 3 "[:tuple"
+leaf meta 0 "vs.cost.infer/vec-type?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vec-type?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

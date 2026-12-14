@@ -1,0 +1,17 @@
+vs-record 1
+name vs.meter.schedule/s1-v1
+source src/vs/meter/schedule.vs
+span sha256:c2918f911e686631824ce2beb45224da2854306304f001868371bf18f740618f 819
+module value value.wasm sha256:3c465069b13ab3e390404b9e4b1073f38117b7fd19644f350e9413db5b84e1eb 893 kind=2
+leaf value 0 "\x02:unit"
+leaf value 1 "\x02:operand"
+leaf value 2 "\x02:per-unit"
+leaf value 3 "\x02:page"
+leaf value 4 "zipmap"
+leaf value 5 "vs.meter.schedule/op-key"
+leaf value 6 "\x02:byte"
+leaf value 7 "\x02:element"
+leaf value 8 "vs.core/rt-kvmap-own"
+inline vs.meter.schedule/op-key
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

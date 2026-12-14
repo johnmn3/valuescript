@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ty-fn-arities
+source src/vs/analyzer.vs
+span sha256:dfee5ed826277766fe3ccdba57529943dc07ed20311fa72fdbcbd0c085320216 69
+module fn fn.wasm sha256:0d6c8510c3cd017cbf9d1d4cc173c4a5df0b1605e8637539d6914e2efd5d551d 1175 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "multi"
+leaf fn 2 "arities"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/js-number?"
+leaf fn 6 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "vs.core/rt-vec-lit"
+inline vs.analyzer/ty-kids
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

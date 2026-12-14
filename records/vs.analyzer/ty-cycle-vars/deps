@@ -1,0 +1,15 @@
+=
+conj
+deref
+into
+nth
+reduce
+some?
+vs.analyzer/ty-in?
+vs.analyzer/ty-out-ix
+vs.analyzer/ty-pred-in-vars
+vs.analyzer/ty-preds
+vs.analyzer/ty-var?
+vs.analyzer/ty-vmap
+vs.analyzer/ty-zonk
+vs.macros/defn-core

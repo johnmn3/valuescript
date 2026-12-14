@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-str-runs
 source src/vs/jit_wasm.vs
 span sha256:93df45d8003151919cea88b77cda281e6e009f348a75962f3dad0452235e9c5e 684
-module fn fn.wasm sha256:d2e105583246db2e176d38380e6041080a3dfa418165c0e47e6dd0f3feca4b91 1168 kind=1
+module fn fn.wasm sha256:be1baa7f518941caa5e5f156b247029497b6e47c3460f118f0ef74110c4a69ed 1947 kind=1
 leaf fn 0 "vs.core/rt-scat"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 leaf fn 2 "vs.jit-wasm/emit-gap"
@@ -11,8 +11,9 @@ leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 6 "vs.core/rt-drop-own"
 leaf fn 7 "vs.jit-wasm/w5-str-run-fi"
-leaf fn 8 "vs.jit.wasm-builder/i32-const"
-leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 10 "values-equal"
 inline vs.jit-wasm/w5-emit-dcall
 inline vs.jit-wasm/w5-emit-str-run
 inline vs.jit-wasm/w6-mt-host

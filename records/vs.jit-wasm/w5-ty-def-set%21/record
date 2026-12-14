@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-ty-def-set!
+source src/vs/jit_wasm.vs
+span sha256:107b9b1099f1d82c023c43fa86f8f2a77f78a2a170d34dece3402793da02a08d 76
+module fn fn.wasm sha256:39d08dd76a9658f0c6544d3a1199d3e4fb8f352e72836ff8fca7cb3a3d553cd2 558 kind=1
+leaf fn 0 "vs.jit-wasm/w5-ty-def-nid"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

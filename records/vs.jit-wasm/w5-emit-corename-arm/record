@@ -2,16 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-emit-corename-arm
 source src/vs/jit_wasm.vs
 span sha256:a5247d426fcd18e237b45cdebc64538bf0ff247e6998db5924940b8ee8a4f2ea 351
-module fn fn.wasm sha256:652f1716d86f78d44b400bfe398a21ee2934b27bee7346430c54699cb371716a 850 kind=1
+module fn fn.wasm sha256:ad2854a6d665cfcd0d46185fb11e6ed4e02b39d2700fb0c4e64a9e00a7a766d6 1242 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 3 "core-id?"
 leaf fn 4 "values-equal"
 leaf fn 5 "jit-core-id?"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 7 "vs.core/rt-drop-own"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

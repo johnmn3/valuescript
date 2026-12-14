@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_atrkstop
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:31de042db44af079a17efbcf805a671dff504ef00ab9ece044b074a91cb1cece 265
-module kbody k1.body sha256:fd53698fea4df2c41dde9b1839581cfebc0c6ce2b4b436a4732943986fd05c35 29 mode=k1
+module kbody k1.body sha256:5eb30b34ca66ec5fdf014a6af3187a66b194ad49a9f14db56782eb92ce7c2b9a 29 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-track-stop"
 layout kernel
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

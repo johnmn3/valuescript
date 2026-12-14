@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ovf-refuse!
+source src/vs/analyzer.vs
+span sha256:dd4acb6c533e245d6ef5429c0f6e4a1838a2b6ddb8eb863c0a73efcb05d35786 240
+module fn fn.wasm sha256:fc80a430ff83cd66356f8fdb2ca117556affbb8beec0c114050f47922f54179f 573 kind=1
+leaf fn 0 "--vs-long-overflow is not a form of the language: the overflow mode is the command line's option --long-overflow wrap|throw (of vs run, eval, -e, compile, test and bench), never a program's text"
+leaf fn 1 "vs.reader/reader-error!"
+inline vs.analyzer/vs-compile-error!
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

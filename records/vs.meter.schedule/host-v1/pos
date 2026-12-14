@@ -1,0 +1,42 @@
+== value
+vs-pos 1 relative
+b0+11 2 2 22 2 30
+b0+17 2 2 16 2 37 vs.meter.schedule/host
+b0+171 2 2 3 14 36
+b0+177 2 3 22 3 30
+b0+183 2 3 16 3 37 vs.meter.schedule/host
+b0+337 2 2 3 14 36
+b0+343 2 4 22 4 30
+b0+349 2 4 16 4 37 vs.meter.schedule/host
+b0+503 2 2 3 14 36
+b0+509 2 5 22 5 28
+b0+515 2 5 16 5 35 vs.meter.schedule/host
+b0+669 2 2 3 14 36
+b0+675 2 6 22 6 32
+b0+681 2 6 16 6 38 vs.meter.schedule/host
+b0+835 2 2 3 14 36
+b0+841 2 7 22 7 47
+b0+853 2 7 16 7 54 vs.meter.schedule/host
+b0+1007 2 2 3 14 36
+b0+1013 2 8 22 8 54
+b0+1027 2 8 16 8 61 vs.meter.schedule/host
+b0+1181 2 2 3 14 36
+b0+1187 2 9 22 9 68
+b0+1203 2 9 16 9 75 vs.meter.schedule/host
+b0+1357 2 2 3 14 36
+b0+1363 2 10 22 10 50
+b0+1375 2 10 16 10 57 vs.meter.schedule/host
+b0+1529 2 2 3 14 36
+b0+1535 2 11 22 11 72
+b0+1551 2 11 16 11 79 vs.meter.schedule/host
+b0+1705 2 2 3 14 36
+b0+1711 2 12 22 12 29
+b0+1717 2 12 16 12 36 vs.meter.schedule/host
+b0+1871 2 2 3 14 36
+b0+1877 2 13 22 13 36
+b0+1885 2 13 16 13 43 vs.meter.schedule/host
+b0+2039 2 2 3 14 36
+b0+2045 2 14 22 14 29
+b0+2051 2 14 16 14 35 vs.meter.schedule/host
+b0+2205 2 2 3 14 36
+b0+2321 0 0 0 0 0

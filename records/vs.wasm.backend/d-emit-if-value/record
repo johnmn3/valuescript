@@ -2,32 +2,39 @@ vs-record 1
 name vs.wasm.backend/d-emit-if-value
 source src/vs/wasm/backend.vs
 span sha256:56f5bdd6c917fa6448edeb422d4b7ed2fe9efaeeea3b931441289aad3682fe8f 521
-module fn fn.wasm sha256:4ffa2f727d83d55b7abc5b5c8e697f365fd070da8db72c52df046cfad320ebd2 1866 kind=1
+module fn fn.wasm sha256:e68cc8891b73aaf63389ff8fbf63336b04d936a6a8cae6d332afece9f84b8a4a 1872 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
-leaf fn 1 "vs.wasm.backend/d-emit-test"
-leaf fn 2 "vs.jit-wasm/w5-rung-type?"
-leaf fn 3 "vs.wasm.backend/d-emit-rung"
-leaf fn 4 "vs.compiler-utils/pair"
-leaf fn 5 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 6 "vs.compiler-utils/pair-form"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.wasm.backend/gap-mode"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 12 "UNI-GAP"
-leaf fn 13 "w5-emit-if-value: a missing f64 else (the current frame gaps)"
-leaf fn 14 "println"
-leaf fn 15 "vs.jit-wasm/emit-gap"
-leaf fn 16 "\x02:dsl-gap"
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "throw-error"
-leaf fn 19 "\x01wasm\x00if"
-leaf fn 20 "\x02:-"
-leaf fn 21 "\x02:f64"
-leaf fn 22 "\x02:i32"
-leaf fn 23 "vs.compiler-utils/dsl-list6"
+leaf fn 1 "test"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.wasm.backend/d-emit-test"
+leaf fn 4 "then"
+leaf fn 5 "vs.jit-wasm/w5-rung-type?"
+leaf fn 6 "vs.wasm.backend/d-emit-rung"
+leaf fn 7 "vs.compiler-utils/pair"
+leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 9 "vs.compiler-utils/pair-form"
+leaf fn 10 "else"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.wasm.backend/gap-mode"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 16 "UNI-GAP"
+leaf fn 17 "w5-emit-if-value: a missing f64 else (the current frame gaps)"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:dsl-gap"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "\x01wasm\x00if"
+leaf fn 24 "\x02:-"
+leaf fn 25 "\x02:f64"
+leaf fn 26 "\x02:i32"
+leaf fn 27 "vs.compiler-utils/dsl-list6"
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
-layout value collection
+layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

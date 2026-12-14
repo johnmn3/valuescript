@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/ks-call!
 source src/vs/wasm/encode.vs
 span sha256:d0998cabac73a52f4ace8934e186ad979b3cba5adc1fbd01a467730397c1b3e8 258
-module fn fn.wasm sha256:46413c547cd1e0b5600df7942b8b350842448012699f46be88165db92fa855b5 1295 kind=1
+module fn fn.wasm sha256:c1136d377573906c55ac3f01a747f03359f92ba58fadb864cfb6282312205857 1651 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/form-index-of"
 leaf fn 2 "K1: the module binds no "
@@ -19,8 +19,9 @@ leaf fn 12 "\x02:encode"
 leaf fn 13 "vs.wasm.encode: "
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "throw-error"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 17 "vs.core/rt-drop-own"
+leaf fn 18 "\x02:ok"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/fn-row
 inline vs.wasm.encode/refuse!

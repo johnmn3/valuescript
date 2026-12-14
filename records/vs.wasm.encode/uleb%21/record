@@ -2,9 +2,13 @@ vs-record 1
 name vs.wasm.encode/uleb!
 source src/vs/wasm/encode.vs
 span sha256:7a49533ba3ba183c89f61e4285a20def733ce2d2aca84afe20dc30afe651b7ac 55
-module fn fn.wasm sha256:cb6665ebabb1576ae970c7c591fbb20c86a4ae5daf03874d41ac6d2ed2c7f65a 416 kind=1
+module fn fn.wasm sha256:1984db050905998fdc9677ad210e198a8117dfb7fbe607a6c412dec35acc5def 828 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 4 "\x02:ok"
+inline vs.jit.wasm-builder/wasm-buffer-uleb
 inline vs.wasm.encode/st-mb
-layout none
+layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

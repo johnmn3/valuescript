@@ -1,26 +1,30 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-guarded
 source src/vs/jit_wasm.vs
-span sha256:99ce72ac56d2c961f87bec50e81ad6bcd8f7f33dcbc8f3786b195dd707552bdb 555
-module fn fn.wasm sha256:b5405279d31218c3392ffd1e895a20cb73ca663667fa0f12a28e635eeb12cee8 2313 kind=1
+span sha256:d5788ec506a2902b861a37edb0c28afe2e1b88d5b7bafc7e8b513362a7a72eca 668
+module fn fn.wasm sha256:19647ea08335008998598344ccde00344b4b4891c47c4ab740e37b400442cb19 2908 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
 leaf fn 3 "vs.jit-wasm/w5-emit-guard-test"
 leaf fn 4 "vs.core/rt-drop-own"
-leaf fn 5 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 6 "vs.jit-wasm/w5-emit-guard-unbox"
 leaf fn 7 "params"
 leaf fn 8 "vs.jit-wasm/ir-count"
 leaf fn 9 "vs.jit-wasm/w5-guard-remap-on"
-leaf fn 10 "vs.jit-wasm/w5-env-put"
-leaf fn 11 "vs.jit-wasm/w6-mt-host"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.jit-wasm/w5-emit-rung"
-leaf fn 14 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 15 "vs.jit-wasm/w5-guard-remap-off"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 10 "vs.jit-wasm/w5-typed-raw-watch"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.jit-wasm/w5-env-put"
+leaf fn 15 "vs.jit-wasm/w6-mt-host"
+leaf fn 16 "values-equal"
+leaf fn 17 "vs.jit-wasm/w5-emit-rung"
+leaf fn 18 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 19 "deref"
+leaf fn 20 "nth"
+leaf fn 21 "vs.jit-wasm/w5-guard-remap-off"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w5-emit-as
@@ -30,5 +34,10 @@ inline vs.jit-wasm/w5-guard-k
 inline vs.jit-wasm/w5-guard-mask
 inline vs.jit-wasm/w5-guard-on
 inline vs.jit-wasm/w5-guard-smask
+inline vs.jit-wasm/w5-typed-raw-noted?
+inline vs.jit-wasm/w5-typed-raw-watch!
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

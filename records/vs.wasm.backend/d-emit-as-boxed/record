@@ -1,24 +1,27 @@
 vs-record 1
 name vs.wasm.backend/d-emit-as-boxed
 source src/vs/wasm/backend.vs
-span sha256:f0183cd6464bf77b3f113a1d6a04d89023204b9ea99dca50961a55c0540d6d09 637
-module fn fn.wasm sha256:d23bac6a7cdec1dd20b867cabd59fc7869117e5679c04e36d858a3a058989b53 1365 kind=1
+span sha256:77be1a07be435aa0b7d99901a93b3947b40de6a69e728343cdbbcab8cb90cce6 761
+module fn fn.wasm sha256:87130a50c6c3ee7591ef2e2fbff9045c13e579dd5e907242e07849a77438e4d1 1556 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.wasm.backend/d-emit-typed"
 leaf fn 2 "vs.compiler-utils/pair-form"
 leaf fn 3 "vs.compiler-utils/pair-mt"
-leaf fn 4 "vs.jit-wasm/boolbox-abi"
-leaf fn 5 "vs.wasm.backend/host-type"
-leaf fn 6 "lookup-value"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 9 "vs.jit-wasm/boxnil-fi"
-leaf fn 10 "vs.jit-wasm/boxbool-fi"
-leaf fn 11 "vs.compiler-utils/dsl-list1"
-leaf fn 12 "vs.wasm.backend/callee"
-leaf fn 13 "vs.compiler-utils/dsl-list*"
-leaf fn 14 "vs.compiler-utils/pair"
-leaf fn 15 "vs.wasm.backend/d-coerce"
+leaf fn 4 "vs.jit-wasm/w5-rung-type?"
+leaf fn 5 "w5-emit-as-boxed"
+leaf fn 6 "vs.jit-wasm/w5-unboxed-refuse!"
+leaf fn 7 "vs.jit-wasm/boolbox-abi"
+leaf fn 8 "vs.wasm.backend/host-type"
+leaf fn 9 "lookup-value"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 12 "vs.jit-wasm/boxnil-fi"
+leaf fn 13 "vs.jit-wasm/boxbool-fi"
+leaf fn 14 "vs.compiler-utils/dsl-list1"
+leaf fn 15 "vs.wasm.backend/callee"
+leaf fn 16 "vs.compiler-utils/dsl-list*"
+leaf fn 17 "vs.compiler-utils/pair"
+leaf fn 18 "vs.wasm.backend/d-coerce"
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
 layout value

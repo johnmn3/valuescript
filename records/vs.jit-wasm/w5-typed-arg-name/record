@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-arg-name
+source src/vs/jit_wasm.vs
+span sha256:48e4e560b5f00e314936bc4822b0327067add3b5ee16aafde6fbff666b953fe0 101
+module fn fn.wasm sha256:6851c0825f2020c7c89dd95edbc39ea9a8617c5a38e254c52c06fa3ea1e71714 573 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "long"
+leaf fn 2 "double"
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ovf-throw?
+source src/vs/analyzer.vs
+span sha256:7cb45d0e3002c7636af8c173226c2a24512df9453c5b607beb89fb544ede5488 132
+module fn fn.wasm sha256:1190ffc7771699188881335f2c5c87dbd507289b7df74d1b0691fa5610e0f809 671 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "vs."
+leaf fn 2 "vs.analyzer/__vs-long-overflow-throw?"
+leaf fn 3 "true?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

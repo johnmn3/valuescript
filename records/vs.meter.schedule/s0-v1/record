@@ -1,0 +1,18 @@
+vs-record 1
+name vs.meter.schedule/s0-v1
+source src/vs/meter/schedule.vs
+span sha256:b4b88a7b32630ba976e67a209b3b11998dc028692dfdf5f78c828996a5e156eb 154
+module value value.wasm sha256:6e8f8dcd042357c7f7f6a53324410209dc9c0ec0bb0b304e1c3ca320fe30d983 527 kind=2
+module clo-47d58d32ce947e3f clo-47d58d32ce947e3f.wasm sha256:8231ab8849237fabfcde23c31ba622c9f293fa16f42ae25f270c575a3481383e 560 kind=1 cid=clo-47d58d32ce947e3f capc=0 argc=1
+leaf value 0 "vs.core/rt-kvmap-own"
+leaf value 1 "clo-47d58d32ce947e3f"
+leaf value 2 "vs.meter.schedule/instructions"
+leaf value 3 "lookup-value"
+leaf value 4 "map"
+leaf value 5 "into"
+leaf clo-47d58d32ce947e3f 0 "nth"
+leaf clo-47d58d32ce947e3f 1 "vs.meter.schedule/zero-weight"
+leaf clo-47d58d32ce947e3f 2 "lookup-value"
+leaf clo-47d58d32ce947e3f 3 "contains?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

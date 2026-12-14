@@ -2,17 +2,20 @@ vs-record 1
 name vs.wasm.backend/d-emit-corename-arm
 source src/vs/wasm/backend.vs
 span sha256:f33d80ddd989b753f486a4e52011f8d6706e466dd76ac5c9937267916106bf6b 351
-module fn fn.wasm sha256:eff5f17620667a758f3894a83b4f5352fd82a9c38f2a37ff1963a733c1757b4b 953 kind=1
+module fn fn.wasm sha256:92500b3cde628c7a0c94c56963235662b8361b71e67767d85736d3614d05802b 996 kind=1
 leaf fn 0 "core-id?"
 leaf fn 1 "values-equal"
 leaf fn 2 "jit-core-id?"
-leaf fn 3 "vs.wasm.backend/d-host-operand-c"
-leaf fn 4 "vs.compiler-utils/dsl-list1"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.wasm.backend/host-type"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.compiler-utils/pair"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.wasm.backend/d-host-operand-c"
+leaf fn 6 "vs.compiler-utils/dsl-list1"
+leaf fn 7 "vs.wasm.backend/callee"
+leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 9 "vs.wasm.backend/host-type"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 layout value

@@ -1,0 +1,12 @@
+deref
+form-count
+nil?
+reset!
+vs.analyzer/accumulator-2
+vs.analyzer/make-list
+vs.analyzer/mx-acc-from
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/ty-impl-triples
+vs.analyzer/ty-struct-impls
+vs.macros/defn-core

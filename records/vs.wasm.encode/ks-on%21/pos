@@ -2,8 +2,6 @@
 vs-pos 1 relative
 b0+11 2 2 11 2 42
 b0+25 2 2 3 2 86
-b0+27 2 2 44 2 56 vs.wasm.encode/b!
-b0+45 2 2 3 2 86
-b0+46 2 2 67 2 84
-b0+56 2 2 57 2 85 vs.wasm.encode/uleb!
-b0+74 0 0 0 0 0
+b0+54 2 2 67 2 84
+b0+64 2 2 57 2 85 vs.wasm.encode/uleb!
+b0+433 0 0 0 0 0

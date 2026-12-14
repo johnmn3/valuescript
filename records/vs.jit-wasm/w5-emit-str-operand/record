@@ -2,16 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-emit-str-operand
 source src/vs/jit_wasm.vs
 span sha256:d45a374973d963fe12f704f9e6c6c43c59870a5bef89268b83298a9726538a9d 207
-module fn fn.wasm sha256:ad398dd9a8cdea3f95a346a5950ba1a1fd3fe76e4d49afb661356c50a69c0e65 1310 kind=1
+module fn fn.wasm sha256:0dfb28df8ba96af096e935a9b7970cd259c0f32b2b67c7aba35cedc4ea2e93a9 1404 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/-w1istr"
 leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "vs.jit.wasm-builder/i32-const"
-leaf fn 6 "\x02:emitted"
-leaf fn 7 "vs.jit-wasm/w5-emit-rung"
-leaf fn 8 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 8 "\x02:emitted"
+leaf fn 9 "vs.jit-wasm/w5-emit-rung"
+leaf fn 10 "vs.jit-wasm/w5-emit-as-boxed"
 inline vs.jit-wasm/w1-emit-interned
 inline vs.jit-wasm/w2-str-lit?
 inline vs.jit-wasm/w5-emit-as

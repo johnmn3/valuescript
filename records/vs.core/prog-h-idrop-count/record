@@ -2,18 +2,9 @@ vs-record 1
 name vs.core/prog-h-idrop-count
 source src/vs/core.vs
 span sha256:b9149d6e3cf9549dfcb144af1d5d9f065db3ae6f05d441e4b2912ba2c009ff99 102
-module fn fn.wasm sha256:7e5f966834939d6bb55051fe1a8214a2b38d31e7708627883274e51227008bed 1224 kind=1
+module fn fn.wasm sha256:21478a1dc1dd9faf998c23b2d058a5f6c980d35895250675870f4a0aed8baa74 666 kind=1
 leaf fn 0 "vs.core/rt-finite?"
 leaf fn 1 "vs.core/rt-floor-div"
-leaf fn 2 "vs.core/rt-int32?"
-leaf fn 3 "vs.core/rt-num?"
-leaf fn 4 "vs.core/num-long"
-leaf fn 5 "greater-than"
-leaf fn 6 "java.lang.ArithmeticException"
-leaf fn 7 "integer overflow"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "throw-error"
-leaf fn 10 "vs.core/prog-h-cast-error"
-inline vs.core/prog-h-int-cast
+leaf fn 2 "vs.core/prog-h-int-cast"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

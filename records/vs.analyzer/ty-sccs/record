@@ -1,0 +1,48 @@
+vs-record 1
+name vs.analyzer/ty-sccs
+source src/vs/analyzer.vs
+span sha256:4779366d91400e840b058ad4410c3dfa78d39f0b58dac5640dda17cf4df77df4 1170
+module fn fn.wasm sha256:16033e3003fea2542e1d97b706b3ca7c6a4ad9678a8db2ef14ec5f249e9219be 1527 kind=1
+module clo-bf45dc614ce0b7c6 clo-bf45dc614ce0b7c6.wasm sha256:b6c11ea97baea6e48c83829446fab6413320a91327d7111fbd4347a58db746e9 2966 kind=1 cid=clo-bf45dc614ce0b7c6 capc=1 argc=1
+module clo-5998f5551bd16bf4 clo-5998f5551bd16bf4.wasm sha256:985757e127bea1bcca8711118c051fe197c349190ea04193c49bce5a42f12e85 400 kind=1 cid=clo-5998f5551bd16bf4 capc=0 argc=1
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "atom"
+leaf fn 2 "vector"
+leaf fn 3 "conj"
+leaf fn 4 "identity"
+leaf fn 5 "clo-bf45dc614ce0b7c6"
+leaf fn 6 "vs.core/rt-kvec?"
+leaf fn 7 "count"
+leaf fn 8 "seq"
+leaf fn 9 "first"
+leaf fn 10 "nth"
+leaf fn 11 "deref"
+leaf fn 12 "get"
+leaf fn 13 "next"
+leaf clo-bf45dc614ce0b7c6 0 "vs.core/rt-win-open"
+leaf clo-bf45dc614ce0b7c6 1 "vs.core/rt-win-q1"
+leaf clo-bf45dc614ce0b7c6 2 "vs.core/rt-win-q2"
+leaf clo-bf45dc614ce0b7c6 3 "nth"
+leaf clo-bf45dc614ce0b7c6 4 "assoc"
+leaf clo-bf45dc614ce0b7c6 5 "lookup-value"
+leaf clo-bf45dc614ce0b7c6 6 "deref"
+leaf clo-bf45dc614ce0b7c6 7 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-bf45dc614ce0b7c6 8 "clo-5998f5551bd16bf4"
+leaf clo-bf45dc614ce0b7c6 9 "vs.core/prog-h-state-swap-stmt2"
+leaf clo-bf45dc614ce0b7c6 10 "conj"
+leaf clo-bf45dc614ce0b7c6 11 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-bf45dc614ce0b7c6 12 "get"
+leaf clo-bf45dc614ce0b7c6 13 "vs.core/rt-kvec?"
+leaf clo-bf45dc614ce0b7c6 14 "count"
+leaf clo-bf45dc614ce0b7c6 15 "seq"
+leaf clo-bf45dc614ce0b7c6 16 "first"
+leaf clo-bf45dc614ce0b7c6 17 "clo-bf45dc614ce0b7c6"
+leaf clo-bf45dc614ce0b7c6 18 "min"
+leaf clo-bf45dc614ce0b7c6 19 "swap!"
+leaf clo-bf45dc614ce0b7c6 20 "next"
+leaf clo-bf45dc614ce0b7c6 21 "values-equal"
+leaf clo-bf45dc614ce0b7c6 22 "vs.core/rt-supersede"
+leaf clo-bf45dc614ce0b7c6 23 "reset!"
+inline vs.analyzer/ty-take
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

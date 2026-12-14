@@ -3,10 +3,12 @@
 >=
 vs.jit-wasm/-vcount
 vs.jit-wasm/w5-emit-idoor
+vs.jit-wasm/w5-emit-lb-loop
 vs.jit-wasm/w5-emit-loop-at1
 vs.jit-wasm/w5-emit-t1-loop
 vs.jit-wasm/w5-idoor-cands
 vs.jit-wasm/w5-idoor-inits
+vs.jit-wasm/w5-lb-plan
 vs.jit-wasm/w5-t1-plan
 vs.macros/and-core
 vs.macros/defn-core

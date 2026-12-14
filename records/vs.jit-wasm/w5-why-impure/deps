@@ -21,6 +21,7 @@ vs.jit-wasm/w5-loop-env
 vs.jit-wasm/w5-loop-mts
 vs.jit-wasm/w5-recur-arg
 vs.jit-wasm/w5-rung-op
+vs.jit-wasm/w5-sc-door-call?
 vs.jit-wasm/w5-sc-elide?
 vs.jit-wasm/w5-sc-int-true?
 vs.jit-wasm/w5-sc-numeric-call?

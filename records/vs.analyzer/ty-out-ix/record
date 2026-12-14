@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ty-out-ix
+source src/vs/analyzer.vs
+span sha256:7a69fa7bcb2299936a9986fdb228f4d6dce07b43ef6641cef9e2e1a9cc2de598 225
+module fn fn.wasm sha256:f3d21d9c244c7e7b75f9c2c5ad7981d8d5615810c65248b77d649689abf6e117 1445 kind=1
+leaf fn 0 ":Arith"
+leaf fn 1 "values-equal"
+leaf fn 2 ":Join"
+leaf fn 3 ":Get"
+leaf fn 4 ":Assoc"
+leaf fn 5 ":Dissoc"
+leaf fn 6 ":Conj"
+leaf fn 7 ":Seqable"
+leaf fn 8 ":Reducible"
+leaf fn 9 ":Associative"
+leaf fn 10 ":Call"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

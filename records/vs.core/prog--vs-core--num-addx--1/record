@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog--vs-core--num-addx--1
+source src/vs/core.vs
+span sha256:b855df88fbb3e604bb08b62c7e5ad1aeacab28aed9c946d8b0604a70cf8ee385 60
+module fn fn.wasm sha256:55f6eae0a02e15e00f8d5d4dd685c3a405a65fb3fb220f321e81f3d5697f8d1b 460 kind=1
+leaf fn 0 "vs.core/rt-nil?"
+leaf fn 1 "vs.core/num-cast"
+inline vs.core/prog-h-cast-number
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ty-slot-texts
+source src/vs/analyzer.vs
+span sha256:9a70c37a0e15505cab1c18d7d3dd127ab31969a823e6588022c6d68d1786727f 367
+module fn fn.wasm sha256:3c6f5d080de56d2f81f112af140441c79af337470bf2f36918ba4a77954f56e0 916 kind=1
+module clo-f320f090d465c941 clo-f320f090d465c941.wasm sha256:fdf02653eda30d308fae368a283b3b618df610a97d6995a251ad6f890191492d 429 kind=1 cid=clo-f320f090d465c941 capc=0 argc=2
+leaf fn 0 "clo-f320f090d465c941"
+leaf fn 1 "reduce"
+leaf fn 2 "get"
+leaf fn 3 "[:any [:refused \"slot\"]]"
+leaf fn 4 "vs.analyzer/ty-zonk"
+leaf fn 5 "vs.analyzer/ty-print"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-supersede"
+leaf clo-f320f090d465c941 0 "nth"
+inline vs.analyzer/ty-text
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

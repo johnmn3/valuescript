@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-rules
+source src/vs/analyzer.vs
+span sha256:73f968445481ceb663669429649d9cf09afed8fed1db0544820fbfa0fb170cf9 32
+module fn fn.wasm sha256:a29bdac0cf419d7041bcaee89f99b7c75105fde73341b5bd05566043727c28f7 374 kind=1
+leaf fn 0 "vs.analyzer/ty-rule-table"
+leaf fn 1 "lookup-value"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

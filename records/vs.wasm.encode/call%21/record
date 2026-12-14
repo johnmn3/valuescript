@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/call!
 source src/vs/wasm/encode.vs
 span sha256:d7d1575d9abc62274a8d30b03e62fe6026f7a6e5c8fa613d99e547211c1e1e50 491
-module fn fn.wasm sha256:806b7b7cea69b13e16197743740d4eda321412a017efef4ea207783905d122a3 2140 kind=1
+module fn fn.wasm sha256:a82b304d4508f61ce1f98357c38f1558accaa845ac39c1c78659f47cc34d0ac3 2483 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/form-index-of"
 leaf fn 2 "head "
@@ -22,8 +22,8 @@ leaf fn 15 "throw-error"
 leaf fn 16 "vs.compiler-utils/form-count"
 leaf fn 17 ": arity "
 leaf fn 18 "vs.wasm.encode/enc!"
-leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 20 "vs.core/rt-drop-own"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/fn-row
 inline vs.wasm.encode/refuse!

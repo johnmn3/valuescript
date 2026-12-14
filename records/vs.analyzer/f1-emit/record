@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-emit
 source src/vs/analyzer.vs
 span sha256:39235a98db29c0cbc2015bf7635bc839c7bde0a9c5c0d18242cd5f50e24a5237 5050
-module fn fn.wasm sha256:6134c7272284d21a91e6a078faa91380c03e57f7e45567de3f86f08338e5f1eb 8910 kind=1
+module fn fn.wasm sha256:d909bd07f9b472d86b46471a7eeed070683375cfaba92bdc589c092fad705428 9260 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/f1-first-mark?"
 leaf fn 2 "reduce2"
@@ -28,26 +28,33 @@ leaf fn 21 "__line-fold"
 leaf fn 22 "str"
 leaf fn 23 "vs.reader-host/sym"
 leaf fn 24 "vs.analyzer/accumulator-7"
-leaf fn 25 "vs.macros/f6-on?"
-leaf fn 26 "vs.analyzer/c9-inner"
-leaf fn 27 "vs.analyzer/f6-route-u"
-leaf fn 28 "vs.analyzer/accumulator-6"
-leaf fn 29 "vs.analyzer/reader-form-meta-form"
-leaf fn 30 "vs.macros/f6-produce"
-leaf fn 31 "vs.macros/f6-hint"
-leaf fn 32 "vs.macros/f6-combiner-op"
-leaf fn 33 "vs.analyzer/f6-pa-cap!"
-leaf fn 34 "vs.macros/auto-walk-fold"
-leaf fn 35 "vs.macros/f6-descriptor"
-leaf fn 36 "vs.macros/f6-descriptor-u"
-leaf fn 37 "vs.macros/f6-identity-wrap"
-leaf fn 38 "vs.analyzer/accumulator-2"
-leaf fn 39 "vs.analyzer/f1-helpers"
-leaf fn 40 "do"
-leaf fn 41 "vs.analyzer/reader-symbol"
-leaf fn 42 "identity"
-leaf fn 43 "vs.analyzer/make-list"
+leaf fn 25 "vs.macros/f6-mode"
+leaf fn 26 "VS_F6"
+leaf fn 27 "System/getenv"
+leaf fn 28 "0"
+leaf fn 29 "vs.analyzer/c9-inner"
+leaf fn 30 "vs.analyzer/f6-route-u"
+leaf fn 31 "vs.analyzer/accumulator-6"
+leaf fn 32 "vs.analyzer/reader-form-meta-form"
+leaf fn 33 "vs.macros/f6-produce"
+leaf fn 34 "vs.macros/f6-hint"
+leaf fn 35 "vs.macros/f6-combiner-op"
+leaf fn 36 "vs.analyzer/f6-pa-cap!"
+leaf fn 37 "vs.macros/auto-walk-fold"
+leaf fn 38 "\x02:step"
+leaf fn 39 "vs.core/rt-kvmap-own"
+leaf fn 40 "\x02:combiner"
+leaf fn 41 "vs.macros/f6-identity-wrap"
+leaf fn 42 "vs.analyzer/accumulator-2"
+leaf fn 43 "vs.analyzer/f1-helpers"
+leaf fn 44 "do"
+leaf fn 45 "vs.analyzer/reader-symbol"
+leaf fn 46 "identity"
+leaf fn 47 "vs.analyzer/make-list"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-walk-or
+inline vs.macros/f6-descriptor
+inline vs.macros/f6-descriptor-u
+inline vs.macros/f6-on?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

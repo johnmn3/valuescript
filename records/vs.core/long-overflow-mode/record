@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/long-overflow-mode
+source src/vs/core.vs
+span sha256:46752038132220c6e77264e89b5aa35a2a89aeeb643f3a652b2bf52911689cd5 34
+module fn fn.wasm sha256:c2fde00f176ece5d4ce8659fcc04b3ca9475a0e760219202c166451323079616 325 kind=1
+leaf fn 0 "\x02:wrap"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

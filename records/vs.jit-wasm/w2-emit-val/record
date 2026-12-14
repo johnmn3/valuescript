@@ -2,17 +2,19 @@ vs-record 1
 name vs.jit-wasm/w2-emit-val
 source src/vs/jit_wasm.vs
 span sha256:d29054ce55ae93e5333a079df845fd858ec87d4a00568ff22a983b32d6929071 856
-module fn fn.wasm sha256:67fbd5a0ab95f9d9056bc82fd273f817cf73e0a8e960ef62fa00375548e4a9f8 1640 kind=1
+module fn fn.wasm sha256:138a5d50ec849eb888b537019fe309a3c703255053334913208ef905830cbaa2 2015 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/emit-ir-node"
 leaf fn 2 "kind"
 leaf fn 3 "vs.jit-wasm/ir-get"
 leaf fn 4 "vs.jit-wasm/w5-env-empty"
 leaf fn 5 "vs.jit-wasm/w13-expr-mt"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 7 "vs.jit-wasm/emit-gap"
-leaf fn 8 "\x02:ok"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "vs.jit-wasm/emit-gap"
+leaf fn 9 "\x02:ok"
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/w2-str-lit?
+inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

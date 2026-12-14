@@ -1,6 +1,8 @@
 vs.jit-wasm/w5-ah-numeric-callee?
 vs.jit-wasm/w5-rung-num-op?
 vs.jit-wasm/w5-rung-op
+vs.jit-wasm/w5-sc-dbl-edge-call?
+vs.jit-wasm/w5-sc-div-call?
 vs.jit-wasm/w5-sc-div-const-call?
 vs.jit-wasm/w5-sc-lit-call?
 vs.macros/defn-core

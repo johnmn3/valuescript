@@ -3,6 +3,7 @@
 =
 inc
 not
+vs.core/rt-drop-own
 vs.jit-wasm/call-arg
 vs.jit-wasm/emit-gap
 vs.jit-wasm/ir-body

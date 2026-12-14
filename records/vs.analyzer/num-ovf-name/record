@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/num-ovf-name
+source src/vs/analyzer.vs
+span sha256:bc5179003c9b04ee644322d9a13fea8ec2874f4ab2edbcb6acc970d564954e6d 352
+module fn fn.wasm sha256:df1b0f741c2f96d186c0305a11d29de664ae0f7ca16c9521a199a28d3672e26c 1552 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "vs."
+leaf fn 2 "vs.analyzer/__vs-long-overflow-throw?"
+leaf fn 3 "true?"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/num-addx"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-subx"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-mulx"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "vs.core/num-incx"
+leaf fn 13 "vs.core/num-dec"
+leaf fn 14 "vs.core/num-decx"
+inline vs.analyzer/ovf-throw?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

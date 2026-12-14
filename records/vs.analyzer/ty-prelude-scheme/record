@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ty-prelude-scheme
+source src/vs/analyzer.vs
+span sha256:09208f00878cb8a35cb9856adea503f181fb3ff8df6b842897a84ebe826a8715 468
+module fn fn.wasm sha256:2f86d81543ea7f34979c35d2f26b03085d9cb2f535929f9b2f06ede65edb47c5 903 kind=1
+leaf fn 0 "vs.analyzer/ty-prelude-parsed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.analyzer/ty-prelude"
+leaf fn 6 "count"
+leaf fn 7 "nth"
+leaf fn 8 "assoc"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

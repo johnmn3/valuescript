@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/module-form
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:30baa8a8b58940115cb3cf5ad8ad5a8a227fc2336941ff85cf0127c2f791c1db 195926
-module kcontext context sha256:30baa8a8b58940115cb3cf5ad8ad5a8a227fc2336941ff85cf0127c2f791c1db 195926
-port sha256:35276c176836e5e8deb67c0672f0dde8b0861dd429adaa573c5c1e1e58fa9b73
+span sha256:257ac5ce82155c8e11304b34a2d568ca19561d1c922982dc597647af1f7bc254 196107
+module kcontext context sha256:257ac5ce82155c8e11304b34a2d568ca19561d1c922982dc597647af1f7bc254 196107
+port sha256:66e2d264863e1aa972d00658125df54598548f0fdc394a82b6e77547675fa7b6
 link kernel-context   # the module items every defn body of this port is written against
 link ground u.f0 vs.analyzer/js-obj mobj0  # Act 1 closing batch class 2 (2026-09-12): the analyzer's opts record + host-nil ctors
 link ground u.f0 vs.analyzer/host-js-obj nil0
@@ -170,6 +170,7 @@ link ground u.f1 vs.ir/__vs-irLitEmpty irlitempty
 link ground u.f1 vs.ir/__vs-metaEntries metaentries
 link ground u.f1 vs.ir/__vs-mkRef uzp1
 link ground u.f1 vs.ir/__vs-anodeViewOf uzp1
+link ground u.f1 vs.analyzer/__vs-anodeViewOf uzp1
 link ground u.f1 vs.ir/__vs-toJsForm ident1
 link ground u.f1 vs.ir/__vs-irOff ident1
 link ground u.f1 vs.ir/__vs-irTdFind irtdfind
@@ -524,4 +525,4 @@ link leg u.d6 6 direct
 link leg u.d7 7 direct
 link leg u.d8 8 direct
 layout kernel
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

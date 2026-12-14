@@ -1,0 +1,35 @@
+vs-record 1
+name vs.cost.axioms/axioms-id
+source src/vs/cost/axioms.vs
+span sha256:094bae8ed81fbcfae1d36c24fd79d2b1b05a0707a4e9de0c69be83c6c4ad0cdd 129
+module fn fn.wasm sha256:b82c2eebd7f0079bde3d769c250cbee839ed9f6721b404097ec211f9646671d6 662 kind=1
+module meta meta.wasm sha256:fd04b598bad59f5efd3bf140a8d6027da9c067cce06807023d7d63fe2381c82e 762 kind=0
+leaf fn 0 "vs.cost.axioms/id"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.cost.axioms/rows"
+leaf fn 4 "sha256:"
+leaf fn 5 "vs.cost.axioms/escaped"
+leaf fn 6 "vs.meter.schedule/canonical"
+leaf fn 7 "vs.toolchain.sha256/hex"
+leaf fn 8 "str"
+leaf fn 9 "reset!"
+leaf meta 0 "vs.cost.axioms/axioms-id"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01axioms-id"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the id of `rows`, the table this build's inference and checker read"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.cost.axioms/id-of
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
