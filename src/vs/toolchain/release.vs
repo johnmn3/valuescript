@@ -802,18 +802,29 @@
   "libraries whose caps entry sha differs between the installed manifest old and new with no :cap-changes row of
    new for that library :from the old sha :to the new sha (PLAN §11.3: a caps.edn may not move silently). A library
    new since old needs a row :from nil and one old had that new drops a row :to nil (G4, 2026-12-13: a rename
-   was a silent move before — the new name was in neither map's intersection)"
+   was a silent move before — the new name was in neither map's intersection). The rows are followed through every
+   move in between: a library whose caps moved twice inside one release (nil → a → b) is led from nil to b by its two
+   rows (2026-12-14: John's Mac refused 3298335813a → 479f946a426 on 63 grouped libraries each led by such a chain,
+   and 44 dropped ones whose :to nil row sat at a chain's end)"
   [old new]
   (let [o (get-in old [:caps :libs] {}) n (get-in new [:caps :libs] {})
         rows (:cap-changes new)
-        row? (fn [lib from to] (some (fn [r] (and (= (:library r) lib) (= (:to r) to) (= (:from r) from))) rows))]
+        led? (fn [lib from to]
+               (loop [todo [from] seen #{}]
+                 (cond (empty? todo) false
+                       (= (peek todo) to) true
+                       (contains? seen (peek todo)) (recur (pop todo) seen)
+                       :else (let [s (peek todo)]
+                               (recur (into (pop todo)
+                                            (map :to (filter (fn [r] (and (= (:library r) lib) (= (:from r) s))) rows)))
+                                      (conj seen s))))))]
     (vec (concat
           (for [[lib s] n
                 :when (if (contains? o lib)
-                        (and (not= s (get o lib)) (not (row? lib (get o lib) s)))
-                        (and (seq o) (not (row? lib nil s))))]
+                        (and (not= s (get o lib)) (not (led? lib (get o lib) s)))
+                        (and (seq o) (not (led? lib nil s))))]
             lib)
-          (for [[lib s] o :when (and (not (contains? n lib)) (not (row? lib s nil)))] lib)))))
+          (for [[lib s] o :when (and (not (contains? n lib)) (not (led? lib s nil)))] lib)))))
 
 ;; ── hydrate / upgrade re-verification (PLAN §3 step 3, §4, §11.3) ────────────────────────────────────────────────────
 
@@ -926,6 +937,10 @@
             recomputed (atom 0)
             checked
             (cond
+              ;; a chain of no deltas (a fresh refreeze) has no verdict to recompute: the base's record index is not
+              ;; built — MEASURED 2026-12-14 (C's box, 0.9.6, wasmtime) it was 27 s of a 29 s verify that checked nothing
+              (zero? nd)
+              (do (say "RELEASE verify: no deltas over the base (its verdict was proven whole at the refreeze)") 0)
               quick?
               (do (say (str "RELEASE verify: deltas 1-" nd " verified before under this caps bundle (jars read by their shas, bundle re-checked)"))
                   nil)

@@ -8,21 +8,21 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of cd53d1a95e5 (ts/release-collate with its re-made front seed; source key 3ca7d5aa73871d98,
- * engine key fecc100fefc40112), built and published by teavm-driver 2026-12-14 (r8-artifacts/engine-native
- * cd2ee2fc27c; digests re-read from GitHub after the push). Pinned by Agent C from the published PIN file. */
-#define ENGINE_PREBUILT_PIN_COMMIT "cd2ee2fc27cb31e780dbd7274e7807fd4f3c2362"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/cd2ee2fc27cb31e780dbd7274e7807fd4f3c2362"
+/* darwin-aarch64: the pack of 1c710f71a25 (source key 4aedf5d45dce8de8, engine key 2242f7a8946b0639), cross-built on
+ * Linux by Agent C 2026-12-14 (clang.wasm AArch64; the cross vs-aot built from 1c710f71a25), published to
+ * r8-artifacts/engine-native 30741c7a18d; gz and zst re-read from GitHub after the push. Its gate is the first `vs upgrade` on a Mac. */
+#define ENGINE_PREBUILT_PIN_COMMIT "30741c7a18d9c221811b231534335fef3e1fe753"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/30741c7a18d9c221811b231534335fef3e1fe753"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "e83d8a66c90eb4453d6f6e367964d8e7e3e1c18ad1c9ac9b7dbee3f05d9e0836"
+#define ENGINE_PREBUILT_ZST_SHA256 "3de0ea6a075848972c1fa8449cc571c197c7534f9414889adc16fa8dd03c1ad2"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "0c54058a8596de7b32ea97a37b044cf8e6bb6cbc535eda66eca8ff13ee596da2"
+#define ENGINE_PREBUILT_GZ_SHA256 "4c87009b2d14d918f3a1e24514e782231e608b66ff323cf55553773ff478422c"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "98cf81af60eb185e67f65e95c54109501b616bebccf94bee1cfcf2f370963bf3" /* raw tar 964,177,920 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "3ca7d5aa73871d98"
-#define ENGINE_PREBUILT_ENGINE_KEY "fecc100fefc40112"
+#define ENGINE_PREBUILT_SHA256 "6da905784d16ae7498960ca06e82a7863b1d5c086a384923fa17ba1414cf447e" /* raw tar 962,560,000 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "4aedf5d45dce8de8"
+#define ENGINE_PREBUILT_ENGINE_KEY "2242f7a8946b0639"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -57,21 +57,21 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of cd53d1a95e5 (ts/release-collate with its re-made front seed; source key 3ca7d5aa73871d98,
- * engine key fecc100fefc40112), built and published by teavm-driver 2026-12-14 (r8-artifacts/engine-native
- * cd2ee2fc27c; digests re-read from GitHub after the push). Pinned by Agent C from the published PIN file. */
-#define ENGINE_PREBUILT_PIN_COMMIT "cd2ee2fc27cb31e780dbd7274e7807fd4f3c2362"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/cd2ee2fc27cb31e780dbd7274e7807fd4f3c2362"
+/* linux-x86_64: the pack of 1c710f71a25 (the release fix + the 0.9.6 refreeze + unit 6's vs-aot fix; source key
+ * 4aedf5d45dce8de8, engine key 2242f7a8946b0639), built by Agent C 2026-12-14 on a warm vs-aot cache (5,719 s),
+ * published to r8-artifacts/engine-native 861c0daf99e; gz and zst re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "861c0daf99e822ab0a5f4a063c3b40e53397e672"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/861c0daf99e822ab0a5f4a063c3b40e53397e672"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "8747c0e20537aef4cfb94f52296cf3e4e6944ceee30f1d076ee9fc8247273c97"
+#define ENGINE_PREBUILT_ZST_SHA256 "890f3f25632cba07186b6fd3880102ea1ceeed273d567da2ab644515bbf2425a"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "c456b209219c5c0a27c54ab3778a954b88d0193b00144e4c027851ca0c3f8403"
+#define ENGINE_PREBUILT_GZ_SHA256 "e088fd35a899bcbb1b2982a60cc1420b1e14762b6d5364773852b0753953cf6b"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "cea45c8e2a359fa262625b71ab309251e596be25a6abd72180885f82c9b96aac" /* raw tar 1,015,592,960 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "3ca7d5aa73871d98"
-#define ENGINE_PREBUILT_ENGINE_KEY "fecc100fefc40112"
+#define ENGINE_PREBUILT_SHA256 "6218d7bdff5a3cb002039a011c324059f3b315235ff22849b8a2026a176e7c64" /* raw tar 1,025,331,200 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "4aedf5d45dce8de8"
+#define ENGINE_PREBUILT_ENGINE_KEY "2242f7a8946b0639"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
