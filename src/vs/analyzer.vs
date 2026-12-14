@@ -10283,7 +10283,7 @@
       (if (< i n)
         (let [form (js-nth acc i)
               nn (eo-ns-form-name form)
-              ns2 (if (nil? nn) ns (vs.analyzer-scope/nsc-new nn))]     ;; an ns form opens its namespace
+              ns2 (if (nil? nn) ns (parse-ns-form form))]     ;; an ns form opens its namespace, its :require aliases with it
           (vs-analyze form (vs.analyzer-scope/sc-new) ns2 nil)
           (let [q (eo-note-top! form ns2)]
             (recur (+ i 1) ns2 (if (nil? q) out (eo-vadd out q)))))
