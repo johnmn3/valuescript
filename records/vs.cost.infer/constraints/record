@@ -4,7 +4,6 @@ source src/vs/cost/infer.vs
 span sha256:bbd5f90ebad9219c443cdf3260c8fbcf09dd51a60ace2abf40e733e814ff6b9a 988
 module fn fn.wasm sha256:4efa8d486bc461059bdf5d5e59a31132124a1772463eb9d521dea3ad8bf27a6f 408 kind=1
 module fn.1 fn.1.wasm sha256:2dcb5bc49e075f944f8702208556081c2e7bbef68a4c3ef9de095c973d1a262c 1320 kind=1
-module meta meta.wasm sha256:d20668d0154aa185656acf94e533a5c0024fd55911d4940ede2294b87372eea0 1224 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "vs.cost.infer/constraints"
 leaf fn.1 0 "vs.cost.axioms/rows"
@@ -22,24 +21,5 @@ leaf fn.1 11 "\x02:vars"
 leaf fn.1 12 "\x02:rows"
 leaf fn.1 13 "c15"
 leaf fn.1 14 "into"
-leaf meta 0 "vs.cost.infer/constraints"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01constraints"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the linear program of a definition's CIR: {:resources [\"blocks\" \xe2\x80\xa6] :vars [\"c.1\" \xe2\x80\xa6 \"p.1\" \xe2\x80\xa6] :rows [{:rule :R7\x0a   :node 1 :lhs \"p.1\" :rhs [\xe2\x80\xa6]} \xe2\x80\xa6]}, or {:none reason :node n} when the rules give no blocks bound \xe2\x80\x94 reason one of\x0a   :any :recursion :no-axiom :loop :size :callee :overflow. `table` nil is vs.cost.axioms/rows; `callees` maps a\x0a   callee's qualified name to {\"blocks\" lf \"c15\" lf \"kept\" lf}, each over $0 $1 \xe2\x80\xa6, its parameters by position"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cir"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x01table"
-leaf meta 14 "\x01callees"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

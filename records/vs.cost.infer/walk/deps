@@ -1,7 +1,5 @@
+=
 assoc-in
-clojure.core/identical?
-clojure.core/merge
-clojure.core/not
 clojure.core/nth
 concat
 conj
@@ -11,10 +9,10 @@ empty?
 first
 get
 into
-list
 map
 mapv
 not
+not=
 reduce
 reductions
 second
@@ -23,12 +21,8 @@ str
 update
 vec
 vector
-vs.core/num-equals
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.cost.infer/add
 vs.cost.infer/axiom
 vs.cost.infer/callee

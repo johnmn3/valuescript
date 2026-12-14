@@ -6,7 +6,6 @@ form-count
 form-nth
 nil?
 reader-keyword?
-str
 vs.analyzer/eo-all-of
 vs.analyzer/eo-args-escape
 vs.analyzer/eo-args-read

@@ -2357,3 +2357,80 @@ RECORDS-CHECK read definitions 23227, stale 0, doubled 0. The records of this tr
   - u3_rows runs to its rows;
   - the four files read as on pair 6;
   - cell_map stays 54/2 until the boxing's producer is fixed.
+
+## 46. Probe pair 7: the cost code and the regex run leave the program; u3_rows' cause corrected
+
+2026-12-14, 4:03–4:38 PM ET. The tree is `0fccbae3e90`. Over pair 6's tree it carries:
+- `a73237027`: the revert of the class-table literal cut (§45);
+- the base `d7e82a1d8f5`, which carries `cb8901739ac` (boot.vs: the cost, meter and sha256 namespaces are no roots of
+  THE CORE) and marks the two cost files `{:vs/lang true}`;
+- the base `620b5f09a51`: vs.cost.infer's exact arithmetic names the numeric tower. Without it, the harvest of a
+  language-namespace infer refuses on `numerator`. Re-derived here: `src/vs/cost/infer.vs:67` called `numerator`,
+  and nothing under src/vs defines it.
+
+Before `bin/vs build`, `records/vs.cost.infer` and `records/vs.cost.axioms` were moved aside, not deleted, to
+`/var/tmp/u3/records-aside-210312/`, per the coordinator's 3:43 PM ET note: the ns marker alone stales no record.
+- The stale set read 96 records in 4 files (4:04:31 PM ET): analyzer.vs 7, cost/axioms.vs 19, cost/infer.vs 68,
+  kernel boot.vs 2.
+- HARVEST over analyzer.vs, cost/axioms.vs and cost/infer.vs: stale 0, no refusal. It wrote 68 infer records and 19
+  axioms records.
+- RECORDS-CHECK: definitions 23225, stale 0, doubled 0 (4:14:48 PM ET).
+- Builder `24a6f9417efb2d0d`, 23,635,495 B, linked 4:25:15 PM ET. The records of this tree are committed with this
+  section.
+
+- **The 3-line check passes:** `E 10582 405634 0 0`. EO-HASH-LEAVES 0.
+- **The size, measured on the same programs as §45** (wasm-objdump's Code entries joined to the names file):
+
+  | | pair 6 | pair 7 |
+  | --- | --- | --- |
+  | the 3-line program | 4,064,676 B | 2,470,895 B |
+  | q's code section | 3,770,356 B | 2,201,485 B |
+  | q's functions | 23,300 | 23,213 |
+  | q's `vs.cost.*` rows | 120 functions, 151,940 B | 122 functions, 427 B |
+  | q's `program/rx:` rows | 18, 6,857 B | 18, 54 B |
+  | q's named functions | 2,406,900 B | 1,936,457 B |
+
+  - The unnamed part of q's code, which holds the regex engine, goes from 1,363,456 B to 265,028 B. §45 traced that
+    engine's callers to `vs.cost.infer/lf-of` and `claim-of`, through `rt-re-matches` and `clojure.string/split`.
+  - So §45's expectation holds: the cost code and the regex run leave the program. The names stay as stubs.
+- **modi engages:** `owned cell F ["sk" "code"]`, then `constructor seen in modi-shape`.
+- **The unit's files and the pins** (`VS_TEST_DIR=<dir> VALUESCRIPT_PATH=/var/tmp/u3/work7/link/byform.wasm bin/vs test -v <name>`):
+
+  | file | pair 7 | pair 6 |
+  | --- | --- | --- |
+  | u3_effect_rows_test | 244/0 PASS (second run) | 244/0 PASS |
+  | u3_ownership_test | 47/0 PASS | 47/0 PASS |
+  | u3_in_place_test | 14/0 PASS | 14/0 PASS |
+  | u3_cell_map_test | 54/2 FAIL | 54/2 FAIL |
+  | u2_bound_edge_fn_frame_test | 9/0 PASS | 9/0 PASS |
+  | agg_defn_expansion_test | 15/0 PASS | 15/0 PASS |
+  | escape_analysis_test | 83/8 FAIL | 83/8 FAIL |
+  | u2_loop_bound_test | 5/3 FAIL | 5/3 FAIL |
+  | u3_rows.vs | slab OOM, no row | slab OOM, no row |
+
+  - effect_rows' first run, the first test after the build (4:26:11–4:30:57 PM ET), read `FAIL(timeout 120s)`.
+    Three runs after it all passed:
+    - its compile alone with `bin/vs compile`: 23 s, `E 11727 474793 0 0`, a 13,456,491 B module;
+    - that module run with vs-aot: 1 s, 244 passed, 0 failed;
+    - `bin/vs test -v u3_effect_rows_test` again: 20 s, PASS 244/0 (4:38:09–4:38:29 PM ET).
+
+    So the bound was paid by a cold first run, not by the test. Which cache was cold is not measured. On pair 6 the
+    same first run took 3:04 and passed.
+  - cell_map's two, run directly: q-vol 10,000 allocations 9,866, and q-cellmap 9,651. Both are `(< n 100)`.
+- **The rung is unchanged.** g1 and g2 (`/var/tmp/u3/qg.vs`) compile to one function each, with 0 i64 ops. The
+  shipped pair gives 2 functions each, with 39 and 71 i64 ops. q-plain still allocates 9,647 per 10,000 iterations.
+  - Read again from pair 6's `VS_UNI_FRAME=why` trace of q-plain (`/var/tmp/u3/qgap-*`): the shipped pair frames 4
+    roots and pair 6 frames 3. The shipped pair's extra frame is the one that prints `T1-OFF fn/1 no-acc`. So on pair
+    6, q-plain's fn reaches no uni frame of its own.
+  - Unit 1's `a8590647873` (the hook defs dropped) is not in this pair. The coordinator measures the rung with the
+    landing that carries it.
+- **CORRECTION: u3_rows' cause.** §45 attributed u3_rows' "the source map was not attached: out of memory: no memory
+  left in the slab, building a vector" to boot.vs `lk_compiler_key`'s roots, and expected it to run once `cb8901739ac`
+  was in. Pair 7 carries `cb8901739ac`, and u3_rows fails exactly as on pairs 4, 5 and 6.
+  - The program compiles (`E 10702 414363 0 0`).
+  - Then `vs: the mesh link's source map was not attached: vs-load: trap: unreachable`, the mesh link, the source
+    map's slab OOM, and `vs-load: trap: unreachable`.
+  - No U3ROW row prints.
+  - The attribution was the coordinator's 3:05 PM ET finding for a different program (the landing's speed gate),
+    carried over without a measurement of u3_rows itself. Next: compile u3_rows.vs on the pair with vs-aot and run it
+    outside `bin/vs run`'s mesh, to see which step traps.

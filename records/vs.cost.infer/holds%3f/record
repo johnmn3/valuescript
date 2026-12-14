@@ -2,11 +2,10 @@ vs-record 1
 name vs.cost.infer/holds?
 source src/vs/cost/infer.vs
 span sha256:e547e4ac125fbab4400b79444cbbf66d5ca18fa59aa33ada50d405515c5ac33e 577
-module fn fn.wasm sha256:21f54bbdddba369eb51ec67fb5af4955ad92265b03babe1003f2a65fbaebbb23 1987 kind=1
-module meta meta.wasm sha256:67ada8e581e52b2337070247c762ddf1ca090f1cdd86b5843f39d9ab372e71ae 1076 kind=0
+module fn fn.wasm sha256:6933e62000a1a981d0741da8c27d3f5520b0ab79dc7b887f9e9e2bdec1892354 1250 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:no-alloc"
-leaf fn 2 "vs.core/num-equals"
+leaf fn 2 "values-equal"
 leaf fn 3 "some?"
 leaf fn 4 "vs.cost.infer/zero"
 leaf fn 5 "lookup-value"
@@ -15,24 +14,6 @@ leaf fn 7 "\x02:alloc"
 leaf fn 8 "\x02:sink-only"
 leaf fn 9 "\x02:unboxed"
 leaf fn 10 "\x02:balanced"
-leaf meta 0 "vs.cost.infer/holds?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01holds?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "true when a blocks bound (nil: none) satisfies the claim: :no-alloc a zero bound, [:alloc lf] a bound under lf term\x0a   by term, :sink-only any bound. :unboxed and :balanced are not statements about the blocks bound (the checker proves\x0a   them from the CIR and the kept line), so they hold here; a :sigma claim holds of nothing until a \xcf\x83 counter exists"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01claim"
-leaf meta 12 "\x01bound"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/lf-zero?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

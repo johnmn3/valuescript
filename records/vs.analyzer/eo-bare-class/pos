@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 23 2 40 vs.analyzer/eo-bare-name
-b0+396 2 2 3 2 41 vs.analyzer/eo-intrinsic-class
-b0+410 0 0 0 0 0
+b0+384 2 2 3 2 41
+b0+388 0 0 0 0 0

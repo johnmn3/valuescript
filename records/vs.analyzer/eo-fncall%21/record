@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-fncall!
 source src/vs/analyzer.vs
 span sha256:25a1fe6ea7bec4e200ef7063f794eea09e68290adbe2dbdb3ce915f07feddc7b 969
-module fn fn.wasm sha256:fd610ac400a6604645584b21fa90c91288f78e2b12d66dc182891b8b6ea26793 4236 kind=1
+module fn fn.wasm sha256:614cf7f4e0ef37c0a5afe9f2eb60b2e5a6f6c4822f24467c60cf1722a6b7bd35 4207 kind=1
 leaf fn 0 "vs.analyzer/eo-unknown"
 leaf fn 1 "lookup-value"
 leaf fn 2 "?"
@@ -20,12 +20,10 @@ leaf fn 13 "vs.analyzer/eo-fate!"
 leaf fn 14 "vs.analyzer/form-set?"
 leaf fn 15 "form-count"
 leaf fn 16 "js-nth"
-leaf fn 17 " "
-leaf fn 18 "str"
-leaf fn 19 "vs.analyzer/eo-core-class-sp"
-leaf fn 20 "vs.analyzer/eo-core?"
-leaf fn 21 "vs.analyzer/eo-lab"
-leaf fn 22 "reset!"
+leaf fn 17 "vs.analyzer/eo-core-class"
+leaf fn 18 "vs.analyzer/eo-core?"
+leaf fn 19 "vs.analyzer/eo-lab"
+leaf fn 20 "reset!"
 inline vs.analyzer/eo-all-params?
 inline vs.analyzer/eo-builder-call?
 inline vs.analyzer/eo-env-get

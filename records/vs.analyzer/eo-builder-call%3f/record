@@ -2,14 +2,11 @@ vs-record 1
 name vs.analyzer/eo-builder-call?
 source src/vs/analyzer.vs
 span sha256:d0dc7fe970f69304ccf78a7a22f8617494df73404d27cd2b34ab059e0fe1e8bb 451
-module fn fn.wasm sha256:1b355f160feb95cdeefeb9a93b5c2c559d9ea2b0e808fa0f8974ac7f6e50ee08 1329 kind=1
+module fn fn.wasm sha256:394536c80a59b167eb53b070574aa0dd15c634c1fb81a0309822951681dd0b8a 1300 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
-leaf fn 2 " "
-leaf fn 3 "str"
-leaf fn 4 "vs.analyzer/eo-core-class-sp"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/eo-core?"
-inline vs.analyzer/eo-core-class
+leaf fn 2 "vs.analyzer/eo-core-class"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/eo-core?"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

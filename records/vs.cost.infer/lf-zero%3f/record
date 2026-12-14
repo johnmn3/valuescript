@@ -3,26 +3,9 @@ name vs.cost.infer/lf-zero?
 source src/vs/cost/infer.vs
 span sha256:51e6f9d047b5513a6ebb70abb13897626cbdb05af751b9549f51d0ca5d4a474b 50
 module fn fn.wasm sha256:c3dc2ee2e94d4c42922a3088e4bd5746f197d663c56c579fa3d99e5e79e034e4 506 kind=1
-module meta meta.wasm sha256:ce9a536cab7995ee798d31c975790320b6cdc994879328ae2758c7e097705c6f 717 kind=0
 leaf fn 0 "some?"
 leaf fn 1 "vs.cost.infer/zero"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.cost.infer/lf<="
-leaf meta 0 "vs.cost.infer/lf-zero?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lf-zero?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

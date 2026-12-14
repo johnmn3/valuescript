@@ -3,7 +3,6 @@ name vs.cost.axioms/rows
 source src/vs/cost/axioms.vs
 span sha256:454f9115c77affcfa8c4916cc92d80fb89f7133d1e7563b67650eb4522d43beb 5134
 module value value.wasm sha256:2dc37e4a3d5080d3a594976e47e99681e9d04441a784a8466c9dffc41b022ead 7038 kind=2
-module meta meta.wasm sha256:b24e9878e82c64ae0e4182636f793f6e11c5f7648c2b21d47ebcba4180dfb1a7 409 kind=0
 leaf value 0 "vector"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "identity"
@@ -92,9 +91,6 @@ leaf value 84 "src/vs/analyzer.vs:23203 A2: a loop local whose init is fresh and
 leaf value 85 "scope/box"
 leaf value 86 "scope-box"
 leaf value 87 "src/vs/jit_wasm.vs:4874 w5-emit-box-local: a raw number one result answers, where another result answers a heap value (a parameter, a vector), is boxed in the body where the branches meet, called by name as through a fn value (U7 5 probe 14: 1 block, class 3, at 70,001). A long that fits 32 bits is r.bi (program_runtime.vs:21809 cbox_i32), none in -1024..65535 and else 1 block; a wider long is vs.core/rt-lng-bits over r.bi of its two words, 1 block and 1 more, freed, for each word outside -1024..65535, 3 at most; a double is r.bf (:21849 box-f64, cached when integral in [0, 4096)) and vs.core/num-double, 2 at most (U7 5 probes 15-16). A definition every result of which is raw (vs.cost.check raw?) is boxed by the call shape instead, the harness's row vs.cost.pin/call-shape, which no rule charges"
-leaf meta 0 "vs.cost.axioms/rows"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 inline vs.cost.axioms/pin
 inline vs.cost.axioms/raw
 layout none

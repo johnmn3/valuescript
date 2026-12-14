@@ -1,7 +1,6 @@
+=
 assoc
 boolean
-clojure.core/identical?
-clojure.core/merge
 clojure.core/nth
 contains?
 drop
@@ -10,7 +9,6 @@ first
 get
 into
 keep
-list
 map
 mapcat
 nth
@@ -19,11 +17,7 @@ second
 set
 some
 vector
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-setof-own
-vs.core/rt-var-of-fn
 vs.cost.infer/all-nodes
 vs.cost.infer/heap-value?
 vs.cost.infer/raw-number?

@@ -2,11 +2,10 @@ vs-record 1
 name vs.cost.infer/claim-text
 source src/vs/cost/infer.vs
 span sha256:63042cf92fd7750574542bcaa9b19798c37fa1ea61dcd9ff1712f41ce7dfe711 182
-module fn fn.wasm sha256:0e830db9d496f457f58a04383732a253a8f1b99c5789896581985003dbc9b243 1121 kind=1
-module meta meta.wasm sha256:f5598f12477ccb1432d550f7beb2eba7945098abb5149d59a887c0579ddc4af0 742 kind=0
+module fn fn.wasm sha256:f28d5ef0e012aa2c14ae499fbdbe5d41839fa2a9e098449826a4b2c1dd7225f0 866 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:alloc"
-leaf fn 2 "vs.core/num-equals"
+leaf fn 2 "values-equal"
 leaf fn 3 "\x02:sigma"
 leaf fn 4 "cost claim "
 leaf fn 5 "name"
@@ -15,22 +14,5 @@ leaf fn 7 "vs.cost.infer/lf-text"
 leaf fn 8 "str"
 leaf fn 9 "\x02:sink-only"
 leaf fn 10 "cost claim sink-only "
-leaf meta 0 "vs.cost.infer/claim-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01claim-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

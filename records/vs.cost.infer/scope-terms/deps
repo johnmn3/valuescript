@@ -1,5 +1,4 @@
-clojure.core/identical?
-clojure.core/merge
+=
 clojure.core/nth
 concat
 contains?
@@ -7,18 +6,12 @@ drop
 get
 into
 keep
-list
 not
+not=
 nth
 second
 some
 vec
-vs.core/num-equals
-vs.core/num-not-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.cost.infer/axiom
 vs.cost.infer/heap-value?
 vs.cost.infer/results

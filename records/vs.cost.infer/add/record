@@ -3,7 +3,6 @@ name vs.cost.infer/add
 source src/vs/cost/infer.vs
 span sha256:9fc30fc194da9a1b6d97a8f2b426c1c805699185f1ce4c532385b2d4ee11c22d 150
 module fn fn.wasm sha256:6c49c99ee7d1a38b5b64ad0e61630712a69a8a62a026b05a3ab9bbcd20216b3a 706 kind=1
-module meta meta.wasm sha256:5b5b71647f4a1a353aaa460be04c1f2e8d54951f15dca45552bede379f7a7bf3 768 kind=0
 leaf fn 0 "\x02:rows"
 leaf fn 1 "get"
 leaf fn 2 "\x02:rule"
@@ -17,26 +16,6 @@ leaf fn 9 "\x02:sol"
 leaf fn 10 "vs.cost.infer/total"
 leaf fn 11 "vs.cost.infer/lf-max"
 leaf fn 12 "assoc"
-leaf meta 0 "vs.cost.infer/add"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01add"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01rule"
-leaf meta 11 "\x01node"
-leaf meta 12 "\x01lhs"
-leaf meta 13 "\x01rhs"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/raise
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

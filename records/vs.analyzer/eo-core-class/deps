@@ -1,3 +1,4 @@
-str
-vs.analyzer/eo-core-class-sp
+=
+vs.macros/cond-core
 vs.macros/defn-core
+vs.macros/or-core

@@ -3,23 +3,10 @@ name vs.cost.axioms/plain
 source src/vs/cost/axioms.vs
 span sha256:dd286542e8bbe7bf6e416428db5d639cbbed4bc4c2bbd2ecf71337603cdaa43e 106
 module value value.wasm sha256:7487d846d0d74c71696cf2f5b95986609a8ab9ce5e9d23edf657ecb1f4b57cf9 460 kind=2
-module meta meta.wasm sha256:70ff4cefc819d435119a1eee241537086684e41b1152b52feffe064122e899a9 613 kind=0
 leaf value 0 "str"
 leaf value 1 "lookup-value"
 leaf value 2 "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-/:"
 leaf value 3 "map"
 leaf value 4 "set"
-leaf meta 0 "vs.cost.axioms/plain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.axioms"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01plain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,39 +2,21 @@ vs-record 1
 name vs.cost.infer/pure?
 source src/vs/cost/infer.vs
 span sha256:32ae7d5ff2d511a606ea145b9c4fad3f52384dd582e08a3a8db86a34e24d1d1b 267
-module fn fn.wasm sha256:959db1ceb54a9633e92b96afb77ab8cdccd645fd100579f18fbe2684c1965cda 418 kind=1
-module clo-b201863fe0ff2c66 clo-b201863fe0ff2c66.wasm sha256:d1007103b7dc69b65d42f2db3f35fbfccf485098a4ecfae616471245c1f9979c 1737 kind=1 cid=clo-b201863fe0ff2c66 capc=1 argc=1
-module meta meta.wasm sha256:1b5b3471cb67fcfca82859b07142822a9414a5aecc8cc0629efc0ce8c4f3d18e 726 kind=0
-leaf fn 0 "clo-b201863fe0ff2c66"
+module fn fn.wasm sha256:0951dc89a4d92de0f3f0dfc684cf470453d494589c3b8e3004ebba442e8d5270 418 kind=1
+module clo-e6d1f354c192a2ea clo-e6d1f354c192a2ea.wasm sha256:28d506a4dd230f2d6f198bbf9a365f7ec63deb6058685e8f0aa69515e0eb08df 1000 kind=1 cid=clo-e6d1f354c192a2ea capc=1 argc=1
+leaf fn 0 "clo-e6d1f354c192a2ea"
 leaf fn 1 "every?"
-leaf clo-b201863fe0ff2c66 0 "nth"
-leaf clo-b201863fe0ff2c66 1 "\x02:any"
-leaf clo-b201863fe0ff2c66 2 "vs.core/num-equals"
-leaf clo-b201863fe0ff2c66 3 "\x02:op"
-leaf clo-b201863fe0ff2c66 4 "\x02:axioms"
-leaf clo-b201863fe0ff2c66 5 "get"
-leaf clo-b201863fe0ff2c66 6 "vs.core/rt-vec-lit"
-leaf clo-b201863fe0ff2c66 7 "some?"
-leaf clo-b201863fe0ff2c66 8 "\x02:call"
-leaf clo-b201863fe0ff2c66 9 "\x02:self"
-leaf clo-b201863fe0ff2c66 10 "\x02:callees"
-leaf clo-b201863fe0ff2c66 11 "kept"
-leaf meta 0 "vs.cost.infer/pure?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pure?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf clo-e6d1f354c192a2ea 0 "nth"
+leaf clo-e6d1f354c192a2ea 1 "\x02:any"
+leaf clo-e6d1f354c192a2ea 2 "values-equal"
+leaf clo-e6d1f354c192a2ea 3 "\x02:op"
+leaf clo-e6d1f354c192a2ea 4 "\x02:axioms"
+leaf clo-e6d1f354c192a2ea 5 "get"
+leaf clo-e6d1f354c192a2ea 6 "vs.core/rt-vec-lit"
+leaf clo-e6d1f354c192a2ea 7 "some?"
+leaf clo-e6d1f354c192a2ea 8 "\x02:call"
+leaf clo-e6d1f354c192a2ea 9 "\x02:self"
+leaf clo-e6d1f354c192a2ea 10 "\x02:callees"
+leaf clo-e6d1f354c192a2ea 11 "kept"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

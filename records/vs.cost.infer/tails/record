@@ -2,32 +2,14 @@ vs-record 1
 name vs.cost.infer/tails
 source src/vs/cost/infer.vs
 span sha256:dcd5826e9810911a48329f0c2573cdb870b7bc02e883e5cfa1c04f8d02f638f0 188
-module fn fn.wasm sha256:91de5ad8a3d2851d18d8eac0d3da2f56163b65666ba926fbe33143b8f27da774 2721 kind=1
-module meta meta.wasm sha256:ce695b8b2c0fd450986785829d9a19330789a6ab4e3dd26d6264443497bedfb4 724 kind=0
+module fn fn.wasm sha256:7d66a8e1971eb34d44caef11f8a9b31904bdeb07c3d0ba16a71981dacdb22dd4 1060 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:if"
-leaf fn 2 "vs.core/num-equals"
+leaf fn 2 "values-equal"
 leaf fn 3 "vs.cost.infer/tails"
 leaf fn 4 "concat"
 leaf fn 5 "\x02:let"
-leaf fn 6 "vs.core/num-not-equals"
+leaf fn 6 "values-not-equal"
 leaf fn 7 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.cost.infer/tails"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tails"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
