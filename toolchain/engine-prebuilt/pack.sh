@@ -60,17 +60,19 @@ sha() { { sha256sum "$1" 2>/dev/null || shasum -a 256 "$1"; } | cut -d' ' -f1; }
 # THE TWO COMPRESSIONS RUN AT ONCE, zstd on every core (-T0) beside gzip. One after the other, each on one core, they
 # were nearly all of this script's time: MEASURED 2026-12-03, linux-x86_64, the pack of ee70017e020 (678,717,440 B raw),
 # 6 min 55 s for pack.sh.
-zpid=""
-if command -v zstd >/dev/null; then
-  zstd -f -19 --long=27 -T0 -q -o "$dest/engine-$host.tar.zst" "$dest/engine-$host.tar" &
-  zpid=$!
-fi
+# EVERY PACK SHIPS A .zst, and its digest is in PIN-<host>.txt (ZST_SHA256, ZST_PARTS). A machine with no zstd used to
+# skip it silently, and the pin then named only the .gz: MEASURED 2026-12-13, a fresh linux-x86_64 clone at 3298335813a
+# spent 19.8 s fetching the 279.9 MB .gz and 13.8 s in gzip (zstd decodes 1 GB in 1.1 s here), while the artifacts
+# commit fbb3b3a21a9 still carried an EARLIER pack's .zst parts (raw 61fb128e…, not the pinned 970fef29…). So: no zstd,
+# no pack; and this host's old compressed files and parts leave the dest dir before the new ones are written.
+command -v zstd >/dev/null || { echo "pack.sh: zstd is required (every pack ships engine-$host.tar.zst; install zstd)" >&2; exit 1; }
+rm -f "$dest/engine-$host.tar.zst" "$dest/engine-$host.tar.gz" "$dest"/engine-"$host"-p*of*.tar.zst "$dest"/engine-"$host"-p*of*.tar.gz
+zstd -f -19 --long=27 -T0 -q -o "$dest/engine-$host.tar.zst" "$dest/engine-$host.tar" &
+zpid=$!
 gzip -9 -n -c "$dest/engine-$host.tar" > "$dest/engine-$host.tar.gz"
-if [ -n "$zpid" ]; then
-  wait "$zpid"
-  zsha=$(sha "$dest/engine-$host.tar.zst")
-  echo "zst $zsha $(wc -c < "$dest/engine-$host.tar.zst" | tr -d ' ') B"
-fi
+wait "$zpid"
+zsha=$(sha "$dest/engine-$host.tar.zst")
+echo "zst $zsha $(wc -c < "$dest/engine-$host.tar.zst" | tr -d ' ') B"
 gsha=$(sha "$dest/engine-$host.tar.gz")
 echo "gz  $gsha $(wc -c < "$dest/engine-$host.tar.gz" | tr -d ' ') B"
 # A FILE OVER GITHUB'S LIMIT IS PUBLISHED IN PARTS. GitHub refuses a file over 100 MiB in a push, and the contents API
@@ -95,6 +97,7 @@ parts_of() { # parts_of <ext>: prints the number of parts (1: the file as it is)
   echo "$n"
 }
 zparts=$(parts_of zst)
+[ "$zparts" -gt 0 ] || { echo "pack.sh: no engine-$host.tar.zst was written" >&2; exit 1; }
 gparts=$(parts_of gz)
 echo "parts: zst $zparts, gz $gparts (limit $PART_MAX B a file)"
 # drop the raw tar if it is over GitHub's 100 MiB raw limit; fetchers use .zst/.gz
@@ -107,7 +110,8 @@ fi
   echo "HOST=$host"
   echo "SHA256=$raw"
   echo "BYTES=$rawn"
-  [ "$zparts" -gt 0 ] && echo "ZST_SHA256=$zsha" && echo "ZST_PARTS=$zparts"
+  echo "ZST_SHA256=$zsha"
+  echo "ZST_PARTS=$zparts"
   echo "GZ_SHA256=$gsha"
   echo "GZ_PARTS=$gparts"
 } > "$dest/PIN-$host.txt"

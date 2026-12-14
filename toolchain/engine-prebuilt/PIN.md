@@ -109,3 +109,14 @@ before it downloads. A change under \`src/engine/aot\` therefore needs a new pac
 Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the
 just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
 `-e` forms).
+
+## Every pack ships a .zst (2026-12-13)
+
+`pack.sh` refuses to pack without `zstd`, removes this host's old compressed files and parts from the dest dir, and
+always writes `ZST_SHA256` and `ZST_PARTS` into `PIN-<host>.txt`. When you pin a pack, copy both into the host's block
+of `pin.h` (`ENGINE_PREBUILT_ZST_SHA256`, `ENGINE_PREBUILT_ZST_PARTS`), and fetch.sh takes the zstd path. Why: the
+linux-x86_64 pin of fbb3b3a21a9 has `ZST_SHA256 ""` because its PIN file had none. The `.zst` parts at that commit are
+an earlier pack's: raw sha256 61fb128e…, while the pin says 970fef29… (measured 2026-12-13 by fetching and decoding them).
+So a fresh clone fetched the 279.9 MB `.gz` (19.8 s) and gunzipped it (13.8 s in the install; zstd decodes the same 1 GB
+in 1.1 s on the box). The next pack's `.zst` gets pinned from its PIN file.
+
