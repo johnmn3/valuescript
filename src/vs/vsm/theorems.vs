@@ -98,8 +98,8 @@
             (some [b] (rw (hle l b hob)) (exact h)))))
       (all (discriminate h)))
 
-    (theorem VsM.ValTy.mono [H VsM.Heap, H2 VsM.Heap, v VsM.V, t VsM.Ty, hle (VsM.HeapLe H H2), h (VsM.ValTy H v t)]
-      (VsM.ValTy H2 v t)
+    (theorem VsM.ValTy0.mono [H VsM.Heap, H2 VsM.Heap, v VsM.V, t VsM.Ty, hle (VsM.HeapLe H H2), h (VsM.ValTy0 H v t)]
+      (VsM.ValTy0 H2 v t)
       (cases t
         (tlong (cases h (intro [i hi] (exists i) (exact (VsM.numOf.mono_long H H2 v i hle hi)))))
         (tdouble (cases h (intro [x hx] (exists x) (exact (VsM.numOf.mono_dbl H H2 v x hle hx)))))
@@ -108,6 +108,28 @@
         (tkeyword (exact h))
         (any (exact True.intro)))
       (all (exfalso) (exact h)))
+    (theorem VsM.ValTy.mono [H VsM.Heap, H2 VsM.Heap, v VsM.V, t VsM.Ty, hle (VsM.HeapLe H H2), h (VsM.ValTy H v t)]
+      (VsM.ValTy H2 v t)
+      (cases t
+        (tlong (cases h (intro [i hi] (exists i) (exact (VsM.numOf.mono_long H H2 v i hle hi)))))
+        (tdouble (cases h (intro [x hx] (exists x) (exact (VsM.numOf.mono_dbl H H2 v x hle hx)))))
+        (tboolean (exact h))
+        (tchar (exact h))
+        (tkeyword (exact h))
+        (any (exact True.intro))
+        (nilOr [t0] (cases h (inl [hn] (left) (exact hn))
+                             (inr [h0] (right) (exact (VsM.ValTy0.mono H H2 v t0 hle h0))))))
+      (all (exfalso) (exact h)))
+    ;; a value of ValTy0's is one of ValTy's; a non-nil value of nilOr t is one of t's
+    (theorem VsM.ValTy0.lift [H VsM.Heap, v VsM.V, t VsM.Ty, h (VsM.ValTy0 H v t)] (VsM.ValTy H v t)
+      (cases t (nilOr [t0] (exfalso) (exact h)))
+      (all (exact h)))
+    (theorem VsM.ValTy.narrow [H VsM.Heap, v VsM.V, t VsM.Ty, h (VsM.ValTy H v (VsM.Ty.nilOr t)),
+                               ht (Eq (VsM.truthy v) true)]
+      (VsM.ValTy H v t)
+      (cases h
+        (inl [hn] (rw hn :at ht) (discriminate ht))
+        (inr [h0] (exact (VsM.ValTy0.lift H v t h0)))))
 
     (theorem VsM.EnvTy.mono [H VsM.Heap, H2 VsM.Heap, hle (VsM.HeapLe H H2), env (List VsM.V)]
       (forall [G VsM.Ctx] (=> (VsM.EnvTy H env G) (VsM.EnvTy H2 env G)))
@@ -153,6 +175,26 @@
                               (cases h3
                                 (intro [h4 h5] (exists v2) (constructor) (exact h4) (exact h5))))))))))))))))
 
+    ;; a binding replaced by one its value has
+    (theorem VsM.EnvTy.set [H VsM.Heap, env (List VsM.V)]
+      (forall [G VsM.Ctx, i Nat, v VsM.V, t VsM.Ty, o VsM.Own]
+        (=> (VsM.EnvTy H env G) (Eq (VsM.nth env i) (Option.some v)) (VsM.ValTy H v t)
+            (VsM.EnvTy H env (VsM.ctxSet G i (Prod.mk t o)))))
+      (induction env
+        (nil (intro G i v t o he hn hv) (discriminate hn))
+        (cons [v1 rest ih] (intro G i v t o he hn hv)
+          (cases G
+            (nil (exfalso) (exact he))
+            (cons [b G1]
+              (cases b
+                (mk [t1 o1]
+                  (have h2 (And (VsM.ValTy H v1 t1) (VsM.EnvTy H rest G1)) (exact he))
+                  (cases h2
+                    (intro [hv1 hr]
+                      (cases i
+                        (zero (injection hn hvv) (rw hvv) (exact (And.intro hv hr)))
+                        (succ [j] (exact (And.intro hv1 (ih G1 j v t o hr hn hv))))))))))))))
+
     (theorem VsM.LitTy.sound [v VsM.V, t VsM.Ty, h (VsM.LitTy v t), H VsM.Heap] (VsM.ValTy H v t)
       (cases h
         (long [i] (exists i) (rfl))
@@ -160,7 +202,8 @@
         (bool [b] (exists b) (rfl))
         (char [c] (exists c) (rfl))
         (kw [k] (exists k) (rfl))
-        (any [v] (exact True.intro))))
+        (any [v] (exact True.intro))
+        (nil [t1] (left) (rfl))))
 
     ;; ── what an evaluation leaves ────────────────────────────────────────────────────────────────────────────────────────
     (theorem VsM.Post.mono [t VsM.Ty, r VsM.Row, H0 VsM.Heap, H VsM.Heap, res VsM.Res, hle (VsM.HeapLe H0 H),
@@ -261,7 +304,7 @@
             (exact (VsM.cmp_long want why i j s)))
           (cases hc (intro [b hb]
             (rw hb)
-            (simp VsM.Res.sink VsM.Post VsM.ValTy)
+            (simp VsM.Res.sink VsM.Post VsM.ValTy VsM.ValTy0)
             (constructor)
             (next (exists b) (rfl))
             (next (constructor) (exact hok) (exact (VsM.HeapLe.refl (VsM.S.heap s)))))))))))
@@ -286,6 +329,44 @@
                                                 (VsM.S.tick (VsM.S.mk H c tr) VsM.Op.numEquals) hva hvb hok)))))))
 
     ;; ── the evaluator keeps types: by induction on the fuel ──────────────────────────────────────────────────────────────
+    ;; (if1 (loc i) a b) typed by ifNil, one step: the test is the local's own value, so the then arm runs with it
+    ;; narrowed. Q is the walk's predicate (Post, Keeps, CKeeps), hz its timeout case, ih the walk at fuel j
+    (theorem VsM.ifNil_step
+      [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, Q (=> VsM.Ty VsM.Row VsM.S VsM.Res Prop),
+       hz (forall [t VsM.Ty, r VsM.Row, s VsM.S] (Q t r s (VsM.Res.timeout s))), j Nat]
+      (forall [G VsM.Ctx, i Nat, t0 VsM.Ty, o VsM.Own, a VsM.E, b VsM.E, t VsM.Ty, r VsM.Row, env (List VsM.V), s VsM.S]
+        (=> (forall [G2 VsM.Ctx, e2 VsM.E, t2 VsM.Ty, r2 VsM.Row, env2 (List VsM.V), s2 VsM.S]
+              (=> (VsM.HasType p G2 e2 t2 r2) (VsM.EnvTy (VsM.S.heap s2) env2 G2) (VsM.HeapOk (VsM.S.heap s2))
+                  (Q t2 r2 s2 (VsM.ev p g h sc j env2 e2 s2))))
+            (Eq (explicit VsM.nth (Prod VsM.Ty VsM.Own) G i) (Option.some (Prod.mk (VsM.Ty.nilOr t0) o)))
+            (VsM.HasType p (VsM.ctxSet G i (Prod.mk t0 o)) a t r) (VsM.HasType p G b t r)
+            (VsM.EnvTy (VsM.S.heap s) env G) (VsM.HeapOk (VsM.S.heap s))
+            (Q t r s (VsM.ev p g h sc (Nat.succ j) env (VsM.E.if1 (VsM.E.loc i) a b) s))))
+      (cases j
+        (zero (intro G i t0 o a b t r env s ih hi ha hb he hh) (exact (hz t r s)))
+        (succ [k] (intro G i t0 o a b t r env s ih hi ha hb he hh)
+          (have hl (exists [v VsM.V] (And (Eq (VsM.nth env i) (Option.some v)) (VsM.ValTy (VsM.S.heap s) v (VsM.Ty.nilOr t0))))
+            (exact (VsM.EnvTy.lookup (VsM.S.heap s) env G i (VsM.Ty.nilOr t0) o he hi)))
+          (cases hl (intro [v hv2] (cases hv2 (intro [h1 h2]
+            (have hc (Eq (VsM.ev p g h sc (Nat.succ k) env (VsM.E.loc i) s) (VsM.Res.ok v s))
+              (simp VsM.ev VsM.step) (rw h1) (rfl))
+            (change (Q t r s (VsM.Res.bind (VsM.ev p g h sc (Nat.succ k) env (VsM.E.loc i) s)
+                                           (fun [w VsM.V, s1 VsM.S]
+                                             (if (VsM.truthy w) (VsM.ev p g h sc (Nat.succ k) env a s1)
+                                                 (VsM.ev p g h sc (Nat.succ k) env b s1))))))
+            (rw hc)
+            (change (Q t r s (if (VsM.truthy v) (VsM.ev p g h sc (Nat.succ k) env a s)
+                                 (VsM.ev p g h sc (Nat.succ k) env b s))))
+            (have hb2 (Or (Eq (VsM.truthy v) true) (Eq (VsM.truthy v) false))
+              (generalize (VsM.truthy v) tv) (cases tv (false (right) (rfl)) (true (left) (rfl))))
+            (cases hb2
+              (inl [ht1] (rw ht1)
+                (exact (ih (VsM.ctxSet G i (Prod.mk t0 o)) a t r env s ha
+                           (VsM.EnvTy.set (VsM.S.heap s) env G i v t0 o he h1
+                                          (VsM.ValTy.narrow (VsM.S.heap s) v t0 h2 ht1))
+                           hh)))
+              (inr [hf1] (rw hf1) (exact (ih G b t r env s hb he hh))))))))))))
+
     (theorem VsM.sound_ev [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, hp (VsM.ProgOk p), n Nat]
       (forall [G VsM.Ctx, e VsM.E, t VsM.Ty, r VsM.Row, env (List VsM.V), s VsM.S]
         (=> (VsM.HasType p G e t r) (VsM.EnvTy (VsM.S.heap s) env G) (VsM.HeapOk (VsM.S.heap s))
@@ -319,6 +400,9 @@
                         (fun [v VsM.V, s1 VsM.S] (VsM.Res.thrown v s1))
                         (ih G e1 t1 r env s h1 he hh) hk)))
             (evalf [G form r] (exact True.intro))
+            (ifNil [G i t0 o a b t r hi ha hb]
+              (exact (VsM.ifNil_step p g h sc (fun [t2 VsM.Ty, r2 VsM.Row, s2 VsM.S, res VsM.Res] (VsM.Post t2 r2 (VsM.S.heap s2) res))
+                        (fun [t2 VsM.Ty, r2 VsM.Row, s2 VsM.S] True.intro) j G i t0 o a b t r env s ih hi ha hb he hh)))
             (let1 [G e1 body t1 o1 t r h1 h2]
               (have hk (forall [v VsM.V, s1 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
@@ -551,6 +635,9 @@
                         (VsM.sound_ev p g h sc hp j G e1 t1 r env s h1 he hh)
                         (ih G e1 t1 r env s h1 he hh) hk)))
             (evalf [G form r] (exact (VsM.Ext.refl s)))
+            (ifNil [G i t0 o a b t r hi ha hb]
+              (exact (VsM.ifNil_step p g h sc (fun [t2 VsM.Ty, r2 VsM.Row, s2 VsM.S, res VsM.Res] (VsM.Keeps s2 res))
+                        (fun [t2 VsM.Ty, r2 VsM.Row, s2 VsM.S] (VsM.Ext.refl s2)) j G i t0 o a b t r env s ih hi ha hb he hh)))
             (let1 [G e1 body t1 o1 t r h1 h2]
               (have hk (forall [v VsM.V, s1 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
@@ -749,6 +836,9 @@
                         (VsM.sound_ev p g h sc hp j G e1 t1 r env s h1 he hh)
                         (ih G e1 t1 r env s h1 he hh) hk)))
             (evalf [G form r] (exact (VsM.CExt.refl s)))
+            (ifNil [G i t0 o a b t r hi ha hb]
+              (exact (VsM.ifNil_step p g h sc (fun [t2 VsM.Ty, r2 VsM.Row, s2 VsM.S, res VsM.Res] (VsM.CKeeps s2 res))
+                        (fun [t2 VsM.Ty, r2 VsM.Row, s2 VsM.S] (VsM.CExt.refl s2)) j G i t0 o a b t r env s ih hi ha hb he hh)))
             (let1 [G e1 body t1 o1 t r h1 h2]
               (have hk (forall [v VsM.V, s1 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))

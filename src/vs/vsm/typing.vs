@@ -8,10 +8,11 @@
 
    HasType GROWS RULE BY RULE, and every theorem over it is exactly as strong as its rules (`coverage` counts them).
    Today it has a rule for a literal of a typed kind, a local, a var the program binds (at a type its value has in
-   every heap), let, if and do, a throw (at any type, where the row throws), eval (any: the model makes no claim on
-   it), and the long comparisons < <= > >= == (VsM.OpTy2). What a rule needs of the heap and
-   the program grows with it, so today:
-     VsM.ValTy   the scalar kinds and `any`; every other type has no value yet (False)
+   every heap), let, if and do, an if on a nilable local (the local narrowed in the then arm), a throw (at any type,
+   where the row throws), eval (any: the model makes no claim on it), and the long comparisons < <= > >= ==
+   (VsM.OpTy2). What a rule needs of the heap and the program grows with it, so today:
+     VsM.ValTy   the scalar kinds and `any` (VsM.ValTy0), and nilOr over them (nil, or the type's value); every other
+                 type has no value yet (False)
      VsM.HeapOk  no cell at or past `next` (the allocator's freshness), the part the rules so far use
      VsM.ProgOk  True: no rule reads the program's code yet (lam and app have no rule); glob's premises name the var's
                  value itself, so no typing of the program's vars is assumed
@@ -59,7 +60,8 @@
                           (Eq (VsM.blkAt H l) (the (Option VsM.B) Option.none)))))
     (def VsM.IsLong [H VsM.Heap, v VsM.V] Prop (exists [i Int] (Eq (VsM.numOf H v) (VsM.Num.long i))))
     (def VsM.IsDouble [H VsM.Heap, v VsM.V] Prop (exists [x Nat] (Eq (VsM.numOf H v) (VsM.Num.dbl x))))
-    (def VsM.ValTy [H VsM.Heap, v VsM.V, t VsM.Ty] Prop
+    ;; a scalar's value, or any value; no other type has one here
+    (def VsM.ValTy0 [H VsM.Heap, v VsM.V, t VsM.Ty] Prop
       (match t
         (tlong (VsM.IsLong H v))
         (tdouble (VsM.IsDouble H v))
@@ -68,12 +70,22 @@
         (tkeyword (exists [k (List Nat)] (Eq v (VsM.V.vkw k))))
         (any True)
         (_ False)))
+    ;; ValTy0, and nilOr over it: nil, or a value of the type under it
+    (def VsM.ValTy [H VsM.Heap, v VsM.V, t VsM.Ty] Prop
+      (match t
+        ((nilOr t0) (Or (Eq v VsM.V.vnil) (VsM.ValTy0 H v t0)))
+        (_ (VsM.ValTy0 H v t))))
     (defrec VsM.EnvTy [H VsM.Heap] (env (List VsM.V)) [G (List (Prod VsM.Ty VsM.Own))] Prop
       (nil (match G (nil True) ((cons b G1) False)))
       ((cons v rest) (match G (nil False) ((cons b G1) (match b ((mk t o) (And (VsM.ValTy H v t) (rec rest G1))))))))
     (def VsM.ProgOk [p VsM.Prog] Prop True)
+    ;; the context with slot i's binding replaced (a narrowed local)
+    (defrec VsM.ctxSet [] (G (List (Prod VsM.Ty VsM.Own))) [i Nat, b (Prod VsM.Ty VsM.Own)] (List (Prod VsM.Ty VsM.Own))
+      (nil List.nil)
+      ((cons c t) (match i (zero (List.cons b t)) ((succ j) (List.cons c (rec t j b))))))
 
     (inductive VsM.LitTy [] :type (=> VsM.V VsM.Ty Prop)
+      (nil [t VsM.Ty] :to (VsM.LitTy VsM.V.vnil (VsM.Ty.nilOr t)))
       (long [i Int] :to (VsM.LitTy (VsM.V.vlong i) VsM.Ty.tlong))
       (double [x Nat] :to (VsM.LitTy (VsM.V.vdouble x) VsM.Ty.tdouble))
       (bool [b Bool] :to (VsM.LitTy (VsM.V.vbool b) VsM.Ty.tboolean))
@@ -112,6 +124,11 @@
       (if1 [G VsM.Ctx] [c VsM.E] [a VsM.E] [b VsM.E] [tc VsM.Ty] [t VsM.Ty] [r VsM.Row]
            [hc (VsM.HasType p G c tc r)] [ha (VsM.HasType p G a t r)] [hb (VsM.HasType p G b t r)]
            :to (VsM.HasType p G (VsM.E.if1 c a b) t r))
+      ;; occurrence typing: (if x a b) on a local x of type nilOr t0 has x at t0 in a (unit 1's occ-nil, its x case)
+      (ifNil [G VsM.Ctx] [i Nat] [t0 VsM.Ty] [o VsM.Own] [a VsM.E] [b VsM.E] [t VsM.Ty] [r VsM.Row]
+             [hi (Eq (explicit VsM.nth (Prod VsM.Ty VsM.Own) G i) (Option.some (Prod.mk (VsM.Ty.nilOr t0) o)))]
+             [ha (VsM.HasType p (VsM.ctxSet G i (Prod.mk t0 o)) a t r)] [hb (VsM.HasType p G b t r)]
+             :to (VsM.HasType p G (VsM.E.if1 (VsM.E.loc i) a b) t r))
       (seq2 [G VsM.Ctx] [a VsM.E] [b VsM.E] [ta VsM.Ty] [t VsM.Ty] [r VsM.Row]
             [ha (VsM.HasType p G a ta r)] [hb (VsM.HasType p G b t r)]
             :to (VsM.HasType p G (VsM.E.seq2 a b) t r))
@@ -524,7 +541,7 @@
                    soundness obligations of this unit (U1 §2.7)
    vsm_typing_test holds the ids equal to the analyzer's, in order, so a rule unit 1 adds is red there until it is
    classed here"
-  [["lit"           :partial     ["VsM.HasType.lit"]   "VsM.LitTy types long, double, boolean, char and keyword literals; nil, string and regex literals have no LitTy constructor"]
+  [["lit"           :partial     ["VsM.HasType.lit"]   "VsM.LitTy types nil (at nilOr t), long, double, boolean, char and keyword literals; string and regex literals have no LitTy constructor"]
    ["var-mono"      :partial     ["VsM.HasType.glob"]  "glob types a bound var at a type its value has in every heap: a scalar's own type, or any; a defn's value is a closure (vref), which ValTy types only at any until tfn has a value"]
    ["var-inst"      :partial     ["VsM.HasType.glob"]  "glob types a bound var at a type its value has in every heap: a scalar's own type, or any; an instance of a scheme over fns is a tfn, which has no value yet"]
    ["var-dynamic"   :mirrored    ["VsM.HasType.glob"]  "its conclusion is any, at which glob types every var the program binds (ValTy any is True); binding and set! of one are refused :dynamic-var"]
@@ -545,7 +562,7 @@
    ["protocol"      :unmodelled  []                    "refused :dispatch"]
    ["multimethod"   :unmodelled  []                    "refused :dispatch"]
    ["macro"         :unmodelled  []                    "a macro is taken apart before translation (macroexpand-1); its own definition is no term of VsM"]
-   ["occ-nil"       :gap         []                    "HasType has no narrowing"]
+   ["occ-nil"       :partial     ["VsM.HasType.ifNil"] "ifNil narrows a local tested by (if x a b): x of type nilOr t is t in a; the tests (nil? x), (some? x), (seq x) and (not t), and the else arm's narrowing, have no rule"]
    ["occ-split"     :algorithmic []                    "splits a type variable tested for nil"]
    ["unify-any"     :algorithmic []                    "unification"]
    ["unify-occurs"  :algorithmic []                    "unification"]

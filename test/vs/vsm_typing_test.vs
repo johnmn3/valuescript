@@ -33,7 +33,7 @@
       (testing id (is (contains? hs c))))))
 
 (deftest the-counts
-  (is (= {:rules 31 :mirrored 4 :partial 7 :gap 7 :unmodelled 4 :algorithmic 9} (typing/unit1-counts)))
+  (is (= {:rules 31 :mirrored 4 :partial 8 :gap 6 :unmodelled 4 :algorithmic 9} (typing/unit1-counts)))
   (is (= (typing/unit1-counts) (:unit1 (typing/coverage)))))
 
 ;; the program binds "x" to the long 3 and "f" to a block: glob types "x" at long, and both at any
@@ -74,6 +74,36 @@
 (deftest a-throw-and-an-eval-are-typed
   (let [env (surf/run-decls (typing/env) (into glob-decls throw-eval-decls) {:handlers tac/handlers :open ["VsM"]})]
     (doseq [nm ["t.throwLong" "t.evalAny"]]
+      (testing nm
+        (is (some? (k/decl env nm)))
+        (is (empty? (k/axioms-of env nm)))))))
+
+;; a nil literal at nilOr long; (if x x 0) on a local x of type nilOr long, at long (x narrowed in the then arm)
+(def ^:private nil-decls
+  '[(def t.G1 [] VsM.Ctx (List.cons (Prod.mk (VsM.Ty.nilOr VsM.Ty.tlong) VsM.Own.owned) List.nil))
+    (theorem t.nilLit [] (VsM.HasType t.P List.nil (VsM.E.lit VsM.V.vnil) (VsM.Ty.nilOr VsM.Ty.tlong) t.R)
+      (exact (explicit VsM.HasType.lit t.P List.nil VsM.V.vnil (VsM.Ty.nilOr VsM.Ty.tlong) t.R
+                       (VsM.LitTy.nil VsM.Ty.tlong))))
+    (theorem t.ifNil [] (VsM.HasType t.P t.G1 (VsM.E.if1 (VsM.E.loc 0) (VsM.E.loc 0) (VsM.E.lit (VsM.V.vlong (Int.ofNat 0))))
+                                     VsM.Ty.tlong t.R)
+      (have hi (Eq (explicit VsM.nth (Prod VsM.Ty VsM.Own) t.G1 0)
+                   (Option.some (Prod.mk (VsM.Ty.nilOr VsM.Ty.tlong) VsM.Own.owned)))
+        (rfl))
+      (have hn (Eq (explicit VsM.nth (Prod VsM.Ty VsM.Own) (VsM.ctxSet t.G1 0 (Prod.mk VsM.Ty.tlong VsM.Own.owned)) 0)
+                   (Option.some (Prod.mk VsM.Ty.tlong VsM.Own.owned)))
+        (rfl))
+      (have ha (VsM.HasType t.P (VsM.ctxSet t.G1 0 (Prod.mk VsM.Ty.tlong VsM.Own.owned)) (VsM.E.loc 0) VsM.Ty.tlong t.R)
+        (exact (explicit VsM.HasType.loc t.P (VsM.ctxSet t.G1 0 (Prod.mk VsM.Ty.tlong VsM.Own.owned)) 0 VsM.Ty.tlong
+                         VsM.Own.owned t.R hn)))
+      (have hb (VsM.HasType t.P t.G1 (VsM.E.lit (VsM.V.vlong (Int.ofNat 0))) VsM.Ty.tlong t.R)
+        (exact (explicit VsM.HasType.lit t.P t.G1 (VsM.V.vlong (Int.ofNat 0)) VsM.Ty.tlong t.R
+                         (VsM.LitTy.long (Int.ofNat 0)))))
+      (exact (explicit VsM.HasType.ifNil t.P t.G1 0 VsM.Ty.tlong VsM.Own.owned (VsM.E.loc 0)
+                       (VsM.E.lit (VsM.V.vlong (Int.ofNat 0))) VsM.Ty.tlong t.R hi ha hb)))])
+
+(deftest a-nil-literal-and-a-narrowed-local-are-typed
+  (let [env (surf/run-decls (typing/env) (into glob-decls nil-decls) {:handlers tac/handlers :open ["VsM"]})]
+    (doseq [nm ["t.nilLit" "t.ifNil"]]
       (testing nm
         (is (some? (k/decl env nm)))
         (is (empty? (k/axioms-of env nm)))))))
