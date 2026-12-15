@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-call-mt-num
 source src/vs/jit_wasm.vs
-span sha256:40c24d769b2d5d9fa2d3f2a3124e7ca480543a9578fc6e4f85f0db56ef0443e6 5291
-module fn fn.wasm sha256:da434e1a468229f9c4365838da9065c55a2a0a10befd527b27367c8a3ce5df11 7836 kind=1
+span sha256:903ceb55ce39f076da897a182bc90b3097d867623c7f5b00ac5ba11bf18327df 5692
+module fn fn.wasm sha256:89fc332b6f54579d3184b1b860c0bfbc34d5dde01e31f41a74d209c0760fb177 7936 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
