@@ -105,3 +105,10 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - fix, in the edit tree, not pushed: a sweep fires the members in predicate order, each reading what the sweep already answered (same least fixpoint; never less precise than the rounds). In session w5-valsym-scan now answers [:fn [[Any]] [:or :boolean :nil]] in three sweeps, no widening. VS_TYPES_EXACT=1 keeps the rounds.
 - running: a fresh session for clean timings of that fix, then the exact-mode recheck. This fix is not in the pair that is building; it rides the next one with whatever the pair's numbers show.
 - blocked: nothing. needs from C: nothing.
+
+## 2:17 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 4df5b443f8 (pushed)
+- lost: 30 minutes. The first AFTER build was stopped by my harness's 30-minute background limit, which I had not raised; it had passed its records check (stale 0, 2:09 PM ET) and was linking. Restarted at 2:17 PM ET with a 2-hour limit.
+- the restart carries more: 4df5b443f8, the cycle rule as sweeps. In session, with VS_TYPES_EXACT=1 the 390 texts are still byte-equal to the first engine's; in default mode 6 texts change, all to a solved type, and :loop-widen texts go 3 -> 0.
+- one of those 6 was a wrong answer before: w5-body-has-valsym answered :nil (the widened scan left a free variable, the ground-call rule made it :none); it now answers [:or :boolean :nil]. Unit 6 may want that case: a widened cycle that leaves a free variable in a summary's result.
+- not measured: every AFTER number of the bar. Pair expected about 50 minutes from the restart.
+- blocked: nothing. needs from C: nothing.
