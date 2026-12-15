@@ -227,3 +227,22 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the disassembly of the pair. Next: the fix, session re-check in both modes, one rebuild.
 - blocked: nothing.
 - needs from C: nothing.
+
+## 4:57 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 85aba460a5 (pushed)
+- step: the trap is fixed and shown on a linked pair. Cause: 27644a05f8 put three more values into the try of
+  ty-infer-root-now! (seven captures); the linked builder packs a closure past four through DIRECT/shape-6 -> vs-vector,
+  whose arm trips. The pair's disassembly named the caller (the only vs.analyzer function calling shape-6). 85aba460a5
+  passes "this def is its root's last" through an atom, so the try closes over four again. Default still off.
+- pair f63a97a84f497974 (85aba460a5 + the default on; records check stale 0, linked 4:50 PM ET), jit_wasm.vs first 500
+  forms, one session, three alternated runs after a warm-up, alone on the box:
+  - bar 1: VS_TYPES=1 55.9 / 56.5 / 56.8 s, VS_TYPES=0 54.1 / 52.8 / 54.5 s -> +4.5% by medians, +5.7% min over min.
+    0 E rows in every run. (BEFORE pair f6a16424fb6281cb: 907.4 s on.)
+  - bar 2: 3 rows over 50 ms (min on - min off per row): w5-collect-pairs 59.9, w5-call-mt-uni 59.8, w5-cursor-scan
+    52.4; next w5-call-mt-pred 49.4. None over 100 ms. The named rows: w5-rung-test? 18.2 ms (561,266 before),
+    w5-rung-test-shape? 8.2 (52,718), w5-rung-intfold? 8.0 (7,588), w5-rung-nilfold? 5.0 (5,793). Not met yet: 3 rows.
+  - the analyze column: +2.0 s over 467 definitions (14.2-14.5 s on, 12.0-12.5 s off); each root is inferred once now
+    (the pair before this inferred each twice).
+- next: a stack profile of those rows on this pair, cut them under 50 ms, then bars 3 (traces on the five files, u1
+  tests) and 4 (the universe re-stamp, both arms) on the pair that carries the cuts.
+- blocked: nothing.
+- needs from C: nothing.
