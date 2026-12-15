@@ -212,3 +212,18 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the link; the outlier probes of core.vs and analyzer.vs.
 - blocked: nothing.
 - needs from C: nothing.
+
+## 4:21 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 27644a05f8 (pushed)
+- step: the pair built from 27644a05f8 (db7ccd480a52cfd7, linked 4:11 PM ET) TRAPS with VS_TYPES=1. Every definition of
+  the 500-form probe is an E row `vs.core/conj-slab-arm` (467 E rows; a one-form warm-up exits 1 with
+  `RUN-TRIP form 0 vs.core/conj-slab-arm`). With VS_TYPES=0 the same pair runs clean: 53.5 / 54.6 / 55.1 s, 0 E rows.
+  So 27644a05f8 is broken for anyone who opts in; the default (off) is unaffected. Do not pick it up.
+- cause, not yet proven: something the commit added reaches core's non-native conj arm in linked member code. The
+  session checks I ran (texts equal in both modes) could not see it: code loaded into a dev-image session is not linked
+  the way the builder's member code is. I am reading the pair's disassembly for the caller now.
+- correction: my 3:58 PM post said "harvest done 3:5x PM ET". The harvest's records check ended 3:58:49 PM ET; the link
+  ended 4:11:07 PM ET (574 s, beside a probe).
+- bars: none measured on this pair (the on arm infers nothing before it traps).
+- running: the disassembly of the pair. Next: the fix, session re-check in both modes, one rebuild.
+- blocked: nothing.
+- needs from C: nothing.
