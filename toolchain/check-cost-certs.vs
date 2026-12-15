@@ -7,6 +7,8 @@
        emitted from its port's DSL and never analyzed (its allocations are what the axioms pin), and a closure's record
        (`name clo-…`, records/_/) is not a definition (R10 charges a closure's creation to the definition that makes it).
        §2.9's scope; C, 1:51 PM ET 2026-12-15: "gate-22 scope to definitions per §2.9";
+     · the root holds no definition record (MEASURED 2026-12-15: over a root `vs run` could not read, the gate listed
+       0 records and read GREEN);
      · vs.cost.check refuses a record's certificate, a `cost claim` line it does not prove included (§2.7);
      · a `cost callee <q> <resource> <lf>` line names a bound the callee's own record does not carry (§2.6: the checker
        takes a callee's bound as given; this gate is where it is compared);
@@ -88,8 +90,9 @@
         rows (distinct (concat runs (filter (fn [n] (contains? bd n)) (keys cd))))
         unequal (filterv (fn [n] (or (nil? (get bd n)) (not= (get bd n) (get cd n)))) rows)
         show (fn [tag xs] (doseq [x (take 20 xs)] (println tag (pr-str x))))
-        red? (or (seq absent) (seq refused) (seq misses) (> nlines 400)
+        red? (or (empty? defs) (seq absent) (seq refused) (seq misses) (> nlines 400)
                  (not= reqs ["clojure.string" "vs.cost.axioms"]) (nil? copy) (seq unequal))]
+    (when (empty? defs) (println "NONE no definition record under" (pr-str root) "(a root it cannot read lists none)"))
     (show "ABSENT" (map first absent))
     (show "REFUSED" refused)
     (show "CALLEE" misses)
