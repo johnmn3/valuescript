@@ -10,6 +10,8 @@
   (:require [clojure.test :refer [deftest is testing]]
             [vs.analyzer :as an]
             [vs.vsm.kernel :as k]
+            [vs.vsm.surface :as surf]
+            [vs.vsm.tactic :as tac]
             [vs.vsm.typing :as typing]))
 
 (deftest every-rule-of-unit-1-is-classed-in-its-order
@@ -31,5 +33,28 @@
       (testing id (is (contains? hs c))))))
 
 (deftest the-counts
-  (is (= {:rules 31 :mirrored 2 :partial 3 :gap 13 :unmodelled 4 :algorithmic 9} (typing/unit1-counts)))
+  (is (= {:rules 31 :mirrored 4 :partial 5 :gap 9 :unmodelled 4 :algorithmic 9} (typing/unit1-counts)))
   (is (= (typing/unit1-counts) (:unit1 (typing/coverage)))))
+
+;; the program binds "x" to the long 3 and "f" to a block: glob types "x" at long, and both at any
+(def ^:private glob-decls
+  '[(def t.P [] VsM.Prog
+      (VsM.Prog.mk List.nil (List.cons (Prod.mk "x" (VsM.V.vlong (Int.ofNat 3)))
+                                       (List.cons (Prod.mk "f" (VsM.V.vref 7)) List.nil))))
+    (def t.R [] VsM.Row (VsM.Row.mk false false false false false false List.nil))
+    (theorem t.globLong [] (VsM.HasType t.P List.nil (VsM.E.glob "x") VsM.Ty.tlong t.R)
+      (have hn (Eq (VsM.varAt (VsM.Prog.vars t.P) "x") (Option.some (VsM.V.vlong (Int.ofNat 3)))) (rfl))
+      (have hv (forall [H VsM.Heap] (VsM.ValTy H (VsM.V.vlong (Int.ofNat 3)) VsM.Ty.tlong))
+        (intro H) (exists (Int.ofNat 3)) (rfl))
+      (exact (VsM.HasType.glob t.P List.nil "x" (VsM.V.vlong (Int.ofNat 3)) VsM.Ty.tlong t.R hn hv)))
+    (theorem t.globAny [] (VsM.HasType t.P List.nil (VsM.E.glob "f") VsM.Ty.any t.R)
+      (have hn (Eq (VsM.varAt (VsM.Prog.vars t.P) "f") (Option.some (VsM.V.vref 7))) (rfl))
+      (have hv (forall [H VsM.Heap] (VsM.ValTy H (VsM.V.vref 7) VsM.Ty.any)) (intro H) (exact True.intro))
+      (exact (VsM.HasType.glob t.P List.nil "f" (VsM.V.vref 7) VsM.Ty.any t.R hn hv)))])
+
+(deftest a-var-the-program-binds-is-typed-by-glob
+  (let [env (surf/run-decls (typing/env) glob-decls {:handlers tac/handlers :open ["VsM"]})]
+    (doseq [nm ["t.globLong" "t.globAny"]]
+      (testing nm
+        (is (some? (k/decl env nm)))
+        (is (empty? (k/axioms-of env nm)))))))

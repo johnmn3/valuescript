@@ -304,6 +304,10 @@
                 (simp VsM.ev VsM.step)
                 (rw h1)
                 (exact (And.intro h2 (And.intro hh (VsM.HeapLe.refl (VsM.S.heap s))))))))))
+            (glob [G name v t r hn hv]
+              (simp VsM.ev VsM.step)
+              (rw hn)
+              (exact (And.intro (hv (VsM.S.heap s)) (And.intro hh (VsM.HeapLe.refl (VsM.S.heap s))))))
             (let1 [G e1 body t1 o1 t r h1 h2]
               (have hk (forall [v VsM.V, s1 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
@@ -520,6 +524,10 @@
               (simp VsM.ev VsM.step)
               (generalize (VsM.nth env i) ov)
               (cases ov (none (exact (VsM.Ext.refl s))) (some [v] (exact (VsM.Ext.refl s)))))
+            (glob [G name v t r hn hv]
+              (simp VsM.ev VsM.step)
+              (rw hn)
+              (exact (VsM.Ext.refl s)))
             (let1 [G e1 body t1 o1 t r h1 h2]
               (have hk (forall [v VsM.V, s1 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
@@ -702,6 +710,10 @@
               (simp VsM.ev VsM.step)
               (generalize (VsM.nth env i) ov)
               (cases ov (none (exact (VsM.CExt.refl s))) (some [v] (exact (VsM.CExt.refl s)))))
+            (glob [G name v t r hn hv]
+              (simp VsM.ev VsM.step)
+              (rw hn)
+              (exact (VsM.CExt.refl s)))
             (let1 [G e1 body t1 o1 t r h1 h2]
               (have hk (forall [v VsM.V, s1 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))

@@ -969,12 +969,20 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    `:partial` (some; the row names the rest), `:gap` (VsM has the form and HasType no rule for it), `:unmodelled` (the
    translator refuses the form by name) or `:algorithmic` (a step of inference, not a rule of the declarative
    judgment: unification, splitting, an instance lookup, generalization; `ground-call` and `gen-ambiguous` are this
-   unit's obligations by U1 §2.7). Today: mirrored 2 (`do`, `let`), partial 3 (`lit`: no nil, string or regex literal;
-   `if`: no join and no narrowing; `call-arity`: only the long comparisons, by `prim2`), gap 13, unmodelled 4,
-   algorithmic 9. `coverage` carries the counts, and `VSM-COVERAGE` ends `unit1 mirrored <m> partial <p> gap <g>
-   unmodelled <u> algorithmic <a> of <n>`. `test/vs/vsm_typing_test.vs` holds the table's ids equal to the
+   unit's obligations by U1 §2.7). Read on 2026-12-14: mirrored 2 (`do`, `let`), partial 3 (`lit`: no nil, string or
+   regex literal; `if`: no join and no narrowing; `call-arity`: only the long comparisons, by `prim2`), gap 13,
+   unmodelled 4, algorithmic 9. `coverage` carries the counts, and `VSM-COVERAGE` ends `unit1 mirrored <m> partial <p>
+   gap <g> unmodelled <u> algorithmic <a> of <n>`. `test/vs/vsm_typing_test.vs` holds the table's ids equal to the
    analyzer's, in order, and every constructor it names to a rule of HasType, so a rule unit 1 adds is red there until
-   it is classed. The 13 gaps are step 7's remaining work, each a HasType rule with its case of theorem 1.
+   it is classed. The gaps are step 7's remaining work, each a HasType rule with its case of theorem 1.
+
+   **The var rule (2026-12-14).** `VsM.HasType.glob`: a var the program binds (`varAt (Prog.vars p) name = some v`)
+   has any type `t` its value has in every heap (`∀ H, ValTy H v t`). The premises name the value itself, so
+   `VsM.ProgOk` stays `True`. Its case is in each proof that takes HasType apart (`sound_ev`, `keeps_ev`,
+   `ckeeps_ev`). Four of unit 1's rows move: `var-dynamic` and `var-unknown` conclude `any`, at which `glob` types
+   every bound var, so they are mirrored. `var-mono` and `var-inst` are partial, since a defn's value is a closure
+   (`vref`), which `ValTy` types only at `any` until `tfn` has a value. Counts now: mirrored 4, partial 5, gap 9,
+   unmodelled 4, algorithmic 9.
 8. **The proofs**, one group at a time, each its own commit: theorem 1, then 2, then 5, then 3 rule by rule, then 4
    once unit 7 fixes `VsM.Bound`. Green: `vsm_theorems_test.vs`, one deftest per group (TS-U6.3 … TS-U6.7).
    **Group 1 done 2026-12-11** on `ts/unit-6`, over HasType as it stands (step 7's note): `VsM.type_sound` is accepted
@@ -1206,7 +1214,7 @@ marker.
 | `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class` (`quot` by zero); `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-wraps-on-both-sides` (`:agree`, never `:throws`); `the-verdict-line-is-printed` | step 6; `the-check-agrees-on-the-seed-rows` and `overflow-wraps-on-both-sides` after unit N (today's compiler throws on long overflow) |
 | `vsm_theorems_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (reads the `VSM-RECHECK:` line `bin/vs recheck` wrote to `build/vsm/recheck.log`; its `export <sha256>` must be the export's the tree writes now) | step 9 (pin test: step 2) |
-| `vsm_typing_test.vs` (in `test/vs/`, written 2026-12-14; measured 101/0 at `957c121c8` on probe pair 4, `998eb162ad9b1897`, 8:01–8:03 PM ET; the installed pair walls at `form 512 vs.analyzer/ty-rules`, which it predates) | TS-U6.3 | `every-rule-of-unit-1-is-classed-in-its-order` (`vs.vsm.typing/unit1-rules`' ids = `vs.analyzer/ty-rules`', in order); `a-class-is-one-of-five-and-its-constructors-agree-with-it`; `every-constructor-named-is-a-rule-of-hastype`; `the-counts` (mirrored 2, partial 3, gap 13, unmodelled 4, algorithmic 9 of 31, and `coverage` carries them) | step 7 |
+| `vsm_typing_test.vs` (in `test/vs/`, written 2026-12-14; measured 101/0 at `957c121c8` on probe pair 4, `998eb162ad9b1897`, 8:01–8:03 PM ET; the installed pair walls at `form 512 vs.analyzer/ty-rules`, which it predates) | TS-U6.3 | `every-rule-of-unit-1-is-classed-in-its-order` (`vs.vsm.typing/unit1-rules`' ids = `vs.analyzer/ty-rules`', in order); `a-class-is-one-of-five-and-its-constructors-agree-with-it`; `every-constructor-named-is-a-rule-of-hastype`; `a-var-the-program-binds-is-typed-by-glob` (the kernel accepts `HasType.glob` derivations at `long` and `any`, no axioms); `the-counts` (mirrored 4, partial 5, gap 9, unmodelled 4, algorithmic 9 of 31, and `coverage` carries them) | step 7 |
 | `vsm_node_test.vs` | TS-U6.2, TS-U6.9 | `a-macro-is-expanded-by-the-analyzer`; `a-name-is-resolved-by-the-analyzer`; `a-long-past-i32-is-its-literal`; `a-defs-self-call-is-its-var`; `the-node-translates`; `the-str-door-and-the-literal-rows-are-their-forms`; NEGATIVE `a-node-with-no-form-is-refused-by-name` (`try`, `letfn`); `the-check-agrees-on-the-node` (vs.vsm.check's rows with `:model-form`, the node's translation); NEGATIVE `a-mutant-model-of-the-node-is-caught` | step 10a; `the-check-agrees-on-the-node` once the rung takes the loop row again (§3 step 6, L1) |
 
 Three notes. The op keywords in `vsm_model_test.vs` were placeholders until step 0 fixed the `VsM.Op` list (§2.3, "The

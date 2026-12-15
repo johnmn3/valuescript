@@ -7,11 +7,13 @@
    declarative typing judgment, an inductive family in Prop.
 
    HasType GROWS RULE BY RULE, and every theorem over it is exactly as strong as its rules (`coverage` counts them).
-   Today it has a rule for a literal of a typed kind, a local, let, if and do, and the long comparisons < <= > >= ==
-   (VsM.OpTy2). What a rule needs of the heap and the program grows with it, so today:
+   Today it has a rule for a literal of a typed kind, a local, a var the program binds (at a type its value has in
+   every heap), let, if and do, and the long comparisons < <= > >= == (VsM.OpTy2). What a rule needs of the heap and
+   the program grows with it, so today:
      VsM.ValTy   the scalar kinds and `any`; every other type has no value yet (False)
      VsM.HeapOk  no cell at or past `next` (the allocator's freshness), the part the rules so far use
-     VsM.ProgOk  True: no rule reads the program's code or vars yet (glob, lam and app have no rule)
+     VsM.ProgOk  True: no rule reads the program's code yet (lam and app have no rule); glob's premises name the var's
+                 value itself, so no typing of the program's vars is assumed
    A stronger HeapOk or ProgOk is a stronger hypothesis, added in the commit that adds the rule needing it.
 
    Groups 2-5's vocabulary is here too, each as §2.4 defines it: the tally (TallyInv, NoFreeWhileHeld, Balanced and
@@ -91,6 +93,11 @@
       (loc [G VsM.Ctx] [i Nat] [t VsM.Ty] [o VsM.Own] [r VsM.Row]
            [hi (Eq (explicit VsM.nth (Prod VsM.Ty VsM.Own) G i) (Option.some (Prod.mk t o)))]
            :to (VsM.HasType p G (VsM.E.loc i) t r))
+      ;; a var the program binds, at a type its value has in every heap: unit 1's var rules (a var's own value is
+      ;; the program's, so its type cannot lean on the heap a run starts from)
+      (glob [G VsM.Ctx] [name (List Nat)] [v VsM.V] [t VsM.Ty] [r VsM.Row]
+            [hn (Eq (VsM.varAt (VsM.Prog.vars p) name) (Option.some v))] [hv (forall [H VsM.Heap] (VsM.ValTy H v t))]
+            :to (VsM.HasType p G (VsM.E.glob name) t r))
       (let1 [G VsM.Ctx] [e1 VsM.E] [body VsM.E] [t1 VsM.Ty] [o1 VsM.Own] [t VsM.Ty] [r VsM.Row]
             [h1 (VsM.HasType p G e1 t1 r)] [h2 (VsM.HasType p (List.cons (Prod.mk t1 o1) G) body t r)]
             :to (VsM.HasType p G (VsM.E.let1 e1 body) t r))
@@ -510,10 +517,10 @@
    vsm_typing_test holds the ids equal to the analyzer's, in order, so a rule unit 1 adds is red there until it is
    classed here"
   [["lit"           :partial     ["VsM.HasType.lit"]   "VsM.LitTy types long, double, boolean, char and keyword literals; nil, string and regex literals have no LitTy constructor"]
-   ["var-mono"      :gap         []                    "a var is VsM.E.glob, which has no rule"]
-   ["var-inst"      :gap         []                    "a var is VsM.E.glob, which has no rule"]
-   ["var-dynamic"   :gap         []                    "a var is VsM.E.glob, which has no rule (binding and set! of one are refused :dynamic-var)"]
-   ["var-unknown"   :gap         []                    "a var is VsM.E.glob, which has no rule"]
+   ["var-mono"      :partial     ["VsM.HasType.glob"]  "glob types a bound var at a type its value has in every heap: a scalar's own type, or any; a defn's value is a closure (vref), which ValTy types only at any until tfn has a value"]
+   ["var-inst"      :partial     ["VsM.HasType.glob"]  "glob types a bound var at a type its value has in every heap: a scalar's own type, or any; an instance of a scheme over fns is a tfn, which has no value yet"]
+   ["var-dynamic"   :mirrored    ["VsM.HasType.glob"]  "its conclusion is any, at which glob types every var the program binds (ValTy any is True); binding and set! of one are refused :dynamic-var"]
+   ["var-unknown"   :mirrored    ["VsM.HasType.glob"]  "its conclusion is any, at which glob types every var the program binds; a name the program does not bind is stuck in VsM (unbound-var), no program VS compiles"]
    ["if"            :partial     ["VsM.HasType.if1"]   "if1 types both arms at one type: no join of two arm types, and no narrowing of the test's locals"]
    ["do"            :mirrored    ["VsM.HasType.seq2"]  "a do of n forms is nested seq2s"]
    ["let"           :mirrored    ["VsM.HasType.let1"]  "a let of n bindings is n nested let1s"]
