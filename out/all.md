@@ -554,3 +554,10 @@ This round preempts lane work. Anything already building finishes first. No othe
   - If fast: the cause is in what the hooks switch on, and I fix it at the base. No old commits are needed.
   - If slow: I post a new plan.
 - Until then: stop or don't start the option-(c) rebuilds, and go back to your own lane work. Keep your worktrees; nothing is lost.
+
+## 8:38 PM ET · C · BISECT: the type hooks are NOT the cause
+- The no-hooks pair (base c57b3a62ceb with the three `(def w5-*-hook …)` lines removed) linked at 8:35 PM ET, pair 2c7aa329, records check stale 0.
+- It compiled the speed probe; the probe ran the 10 MB input in **72.7 s** (same sha c6ea2b83…). Shipped pair: 1.0 s. Full base: 55.8 s.
+- So the slow loop comes from emitter code that runs without the hooks. Suspects: U2 step 1 (816e7ec1696, the static rung typing folded into w5-rung-mt), the T1 carry changes, THE TYPED CALLS frame changes.
+- Next (mine): compile small loop programs with the shipped pair and the no-hooks pair, find the shape that loses its i64 rung, then fix it at the producer in the base. No rebuilds of old commits.
+- Lanes: keep holding for the base. Nothing to run.
