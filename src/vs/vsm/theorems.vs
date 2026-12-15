@@ -331,6 +331,407 @@
             (numEquals [r] (exact (VsM.num2_cmp VsM.Ord.isEq "num-equals" r va vb
                                                 (VsM.S.tick (VsM.S.mk H c tr) VsM.Op.numEquals) hva hvb hok)))))))
 
+    ;; ── Nat and cells: small facts the tally and group 3 both read ────────────────────────────────────────────────────
+    (theorem VsM.beq_refl [n Nat] (Eq (Nat.beq n n) true)
+      (induction n (zero (rfl)) (succ [k ih] (exact ih))))
+
+    (theorem VsM.ru.beq_eq [a Nat] (forall [b Nat] (=> (Eq (Nat.beq a b) true) (Eq a b)))
+      (induction a
+        (zero (intro b h) (cases b (zero (rfl)) (succ [j] (discriminate h))))
+        (succ [k ih] (intro b h)
+          (cases b
+            (zero (discriminate h))
+            (succ [j] (have e (Eq k j) (exact (ih j h))) (rw e) (try (rfl)))))))
+
+    (theorem VsM.ru.ble_beq [a Nat] (forall [b Nat] (=> (Eq (Nat.ble (Nat.succ a) b) true) (Eq (Nat.beq a b) false)))
+      (induction a
+        (zero (intro b h) (cases b (zero (discriminate h)) (succ [j] (rfl))))
+        (succ [k ih] (intro b h)
+          (cases b
+            (zero (discriminate h))
+            (succ [j] (exact (ih j h)))))))
+
+    (theorem VsM.ru.ble_weak [a Nat] (forall [b Nat] (=> (Eq (Nat.ble (Nat.succ a) b) true) (Eq (Nat.ble a b) true)))
+      (induction a
+        (zero (intro b h) (rfl))
+        (succ [k ih] (intro b h)
+          (cases b
+            (zero (discriminate h))
+            (succ [j] (exact (ih j h)))))))
+
+    (theorem VsM.ru.ble_refl [a Nat] (Eq (Nat.ble a a) true)
+      (induction a (zero (rfl)) (succ [k ih] (exact ih))))
+
+    (theorem VsM.ru.ble_of_eq [a Nat, b Nat, e (Eq a b)] (Eq (Nat.ble a b) true)
+      (rw (<- e)) (exact (VsM.ru.ble_refl a)))
+
+    ;; ── cells ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+    (def VsM.ru.cb [o (Option VsM.Cell)] (Option VsM.B) (match o (none Option.none) ((some cell) (Option.some (VsM.Cell.blk cell)))))
+
+    (theorem VsM.ru.setCell_other [cs (List (Prod Nat VsM.Cell))]
+      (forall [l Nat, new VsM.Cell, k Nat]
+        (=> (Eq (Nat.beq l k) false) (Eq (VsM.cellAt (VsM.setCell cs l new) k) (VsM.cellAt cs k))))
+      (induction cs
+        (nil (intro l new k h) (rfl))
+        (cons [p t ih] (intro l new k h)
+          (cases p (mk [key cell]
+            (change (Eq (VsM.cellAt (if (Nat.beq key l) (List.cons (Prod.mk key new) t)
+                                        (List.cons (Prod.mk key cell) (VsM.setCell t l new))) k)
+                        (if (Nat.beq key k) (Option.some cell) (VsM.cellAt t k))))
+            (generalize (Nat.beq key l) bl :eq hbl)
+            (cases bl
+              (true
+                (have e (Eq key l) (exact (VsM.ru.beq_eq key l hbl)))
+                (change (Eq (if (Nat.beq key k) (Option.some new) (VsM.cellAt t k))
+                            (if (Nat.beq key k) (Option.some cell) (VsM.cellAt t k))))
+                (rw e) (rw h) (try (rfl)))
+              (false
+                (change (Eq (if (Nat.beq key k) (Option.some cell) (VsM.cellAt (VsM.setCell t l new) k))
+                            (if (Nat.beq key k) (Option.some cell) (VsM.cellAt t k))))
+                (generalize (Nat.beq key k) bk)
+                (cases bk (true (rfl)) (false (exact (ih l new k h)))))))))))
+
+    (theorem VsM.ru.setCell_same [cs (List (Prod Nat VsM.Cell))]
+      (forall [l Nat, new VsM.Cell, c VsM.Cell]
+        (=> (Eq (VsM.cellAt cs l) (Option.some c)) (Eq (VsM.cellAt (VsM.setCell cs l new) l) (Option.some new))))
+      (induction cs
+        (nil (intro l new c h) (discriminate h))
+        (cons [p t ih] (intro l new c h)
+          (cases p (mk [key cell]
+            (change (Eq (VsM.cellAt (if (Nat.beq key l) (List.cons (Prod.mk key new) t)
+                                        (List.cons (Prod.mk key cell) (VsM.setCell t l new))) l)
+                        (Option.some new)))
+            (have h2 (Eq (if (Nat.beq key l) (Option.some cell) (VsM.cellAt t l)) (Option.some c)) (exact h))
+            (clear h)
+            (revert h2)
+            (generalize (Nat.beq key l) bl :eq hbl)
+            (intro h2)
+            (cases bl
+              (true
+                (change (Eq (if (Nat.beq key l) (Option.some new) (VsM.cellAt t l)) (Option.some new)))
+                (rw hbl) (try (rfl)))
+              (false
+                (change (Eq (if (Nat.beq key l) (Option.some cell) (VsM.cellAt (VsM.setCell t l new) l)) (Option.some new)))
+                (rw hbl)
+                (exact (ih l new c h2)))))))))
+
+    ;; ── the tally, one location at a time: a keep of a childless cell, the flush with nothing to free ────────────────
+    (theorem VsM.zero_add [n Nat] (Eq (Nat.add 0 n) n)
+      (induction n
+        (zero (rfl))
+        (succ [k ih] (change (Eq (Nat.succ (Nat.add 0 k)) (Nat.succ k))) (rw ih))))
+
+    (theorem VsM.succ_add [a Nat, b Nat] (Eq (Nat.add (Nat.succ a) b) (Nat.succ (Nat.add a b)))
+      (induction b
+        (zero (rfl))
+        (succ [k ih] (change (Eq (Nat.succ (Nat.add (Nat.succ a) k)) (Nat.succ (Nat.succ (Nat.add a k))))) (rw ih))))
+
+    ;; a childless cell counts nothing, whatever its state
+    (theorem VsM.heldBy_cons_nochild [k Nat, cell VsM.Cell, t (List (Prod Nat VsM.Cell)), m Nat]
+      (=> (Eq (VsM.children (VsM.Cell.blk cell)) (the (List Nat) List.nil))
+          (Eq (VsM.heldBy (List.cons (Prod.mk k cell) t) m) (VsM.heldBy t m)))
+      (intro hc)
+      (cases cell (mk [b cls hs st kp]
+        (have hb (Eq (VsM.children b) (the (List Nat) List.nil)) (exact hc))
+        (cases st
+          (live (change (Eq (Nat.add (VsM.countIn (VsM.children b) m) (VsM.heldBy t m)) (VsM.heldBy t m)))
+                (rw hb) (exact (VsM.zero_add (VsM.heldBy t m))))
+          (queued [ep] (change (Eq (Nat.add (VsM.countIn (VsM.children b) m) (VsM.heldBy t m)) (VsM.heldBy t m)))
+                (rw hb) (exact (VsM.zero_add (VsM.heldBy t m))))
+          (freed (rfl))))))
+
+    (theorem VsM.heldBy_cons_congr [p (Prod Nat VsM.Cell), X (List (Prod Nat VsM.Cell)), Y (List (Prod Nat VsM.Cell)),
+                                    m Nat]
+      (=> (Eq (VsM.heldBy X m) (VsM.heldBy Y m))
+          (Eq (VsM.heldBy (List.cons p X) m) (VsM.heldBy (List.cons p Y) m)))
+      (intro hxy)
+      (cases p (mk [k cell]
+        (cases cell (mk [b cls hs st kp]
+          (cases st
+            (live (change (Eq (Nat.add (VsM.countIn (VsM.children b) m) (VsM.heldBy X m))
+                              (Nat.add (VsM.countIn (VsM.children b) m) (VsM.heldBy Y m))))
+                  (rw hxy))
+            (queued [ep] (change (Eq (Nat.add (VsM.countIn (VsM.children b) m) (VsM.heldBy X m))
+                                     (Nat.add (VsM.countIn (VsM.children b) m) (VsM.heldBy Y m))))
+                  (rw hxy))
+            (freed (change (Eq (VsM.heldBy X m) (VsM.heldBy Y m))) (exact hxy))))))))
+
+    ;; replacing a childless cell by a childless cell changes no count
+    (theorem VsM.heldBy_setCell_nochild [cs (List (Prod Nat VsM.Cell))]
+      (forall [l Nat, c VsM.Cell, old VsM.Cell, m Nat]
+        (=> (Eq (VsM.cellAt cs l) (Option.some old))
+            (=> (Eq (VsM.children (VsM.Cell.blk old)) (the (List Nat) List.nil))
+                (=> (Eq (VsM.children (VsM.Cell.blk c)) (the (List Nat) List.nil))
+                    (Eq (VsM.heldBy (VsM.setCell cs l c) m) (VsM.heldBy cs m))))))
+      (induction cs
+        (nil (intro l c old m h ho hc) (discriminate h))
+        (cons [p t ih] (intro l c old m h ho hc)
+          (cases p (mk [k cell]
+            (change (Eq (VsM.heldBy (if (Nat.beq k l) (List.cons (Prod.mk k c) t)
+                                        (List.cons (Prod.mk k cell) (VsM.setCell t l c))) m)
+                        (VsM.heldBy (List.cons (Prod.mk k cell) t) m)))
+            (have h1 (Eq (if (Nat.beq k l) (Option.some cell) (VsM.cellAt t l)) (Option.some old)) (exact h))
+            (generalize (Nat.beq k l) bk :eq hk)
+            (cases bk
+              (false
+                (rw hk :at h1)
+                (have h2 (Eq (VsM.cellAt t l) (Option.some old)) (exact h1))
+                (exact (VsM.heldBy_cons_congr (Prod.mk k cell) (VsM.setCell t l c) t m (ih l c old m h2 ho hc))))
+              (true
+                (rw hk :at h1)
+                (have h3 (Eq (the (Option VsM.Cell) (Option.some cell)) (Option.some old)) (exact h1))
+                (injection h3 hco)
+                (have hcell (Eq (VsM.children (VsM.Cell.blk cell)) (the (List Nat) List.nil)) (rw hco) (exact ho))
+                (change (Eq (VsM.heldBy (List.cons (Prod.mk k c) t) m) (VsM.heldBy (List.cons (Prod.mk k cell) t) m)))
+                (rw (VsM.heldBy_cons_nochild k c t m hc))
+                (rw (VsM.heldBy_cons_nochild k cell t m hcell)))))))))
+
+    (theorem VsM.countIn_cons_ne [x Nat, t (List Nat), m Nat]
+      (=> (Eq (Nat.beq x m) false) (Eq (VsM.countIn (List.cons x t) m) (VsM.countIn t m)))
+      (intro h)
+      (change (Eq (if (Nat.beq x m) (Nat.succ (VsM.countIn t m)) (VsM.countIn t m)) (VsM.countIn t m)))
+      (rw h) (rfl))
+
+    (theorem VsM.countIn_cons_eq [x Nat, t (List Nat), m Nat]
+      (=> (Eq (Nat.beq x m) true) (Eq (VsM.countIn (List.cons x t) m) (Nat.succ (VsM.countIn t m))))
+      (intro h)
+      (change (Eq (if (Nat.beq x m) (Nat.succ (VsM.countIn t m)) (VsM.countIn t m)) (Nat.succ (VsM.countIn t m))))
+      (rw h) (rfl))
+
+    ;; a keep pushed on the innermost scope: one more count at its location, none elsewhere
+    (theorem VsM.keptBy_push_ne [lg (List Nat), ks (List Nat), rest (List VsM.Scope), l Nat, m Nat]
+      (=> (Eq (Nat.beq l m) false)
+          (Eq (VsM.keptBy (List.cons (VsM.Scope.mk lg (List.cons l ks)) rest) m)
+              (VsM.keptBy (List.cons (VsM.Scope.mk lg ks) rest) m)))
+      (intro h)
+      (change (Eq (Nat.add (VsM.countIn (List.cons l ks) m) (VsM.keptBy rest m))
+                  (Nat.add (VsM.countIn ks m) (VsM.keptBy rest m))))
+      (rw (VsM.countIn_cons_ne l ks m h)))
+
+    (theorem VsM.keptBy_push_eq [lg (List Nat), ks (List Nat), rest (List VsM.Scope), l Nat, m Nat]
+      (=> (Eq (Nat.beq l m) true)
+          (Eq (VsM.keptBy (List.cons (VsM.Scope.mk lg (List.cons l ks)) rest) m)
+              (Nat.succ (VsM.keptBy (List.cons (VsM.Scope.mk lg ks) rest) m))))
+      (intro h)
+      (change (Eq (Nat.add (VsM.countIn (List.cons l ks) m) (VsM.keptBy rest m))
+                  (Nat.succ (Nat.add (VsM.countIn ks m) (VsM.keptBy rest m)))))
+      (rw (VsM.countIn_cons_eq l ks m h))
+      (exact (VsM.succ_add (VsM.countIn ks m) (VsM.keptBy rest m))))
+
+    ;; TallyInv one location at a time
+    (def VsM.TallyAt [H VsM.Heap, l Nat, c VsM.Cell] Prop
+      (the Prop
+           (match (VsM.Cell.st c)
+             (live (Eq (VsM.Cell.holders c) (VsM.counted H l)))
+             ((queued ep) (And (Eq (VsM.Cell.holders c) 0) (Eq (VsM.counted H l) 0)))
+             (freed (Eq (VsM.counted H l) 0)))))
+
+    ;; a location's clause holds in any heap that counts it the same
+    (theorem VsM.TallyAt.transfer [H VsM.Heap, H2 VsM.Heap, l Nat, c VsM.Cell]
+      (=> (VsM.TallyAt H l c) (Eq (VsM.counted H2 l) (VsM.counted H l)) (VsM.TallyAt H2 l c))
+      (intro ha he)
+      (cases c (mk [b cls hs st kp]
+        (cases st
+          (live (change (Eq hs (VsM.counted H2 l))) (rw he) (exact ha))
+          (queued [ep] (change (And (Eq hs 0) (Eq (VsM.counted H2 l) 0))) (rw he) (exact ha))
+          (freed (change (Eq (VsM.counted H2 l) 0)) (rw he) (exact ha))))))
+
+    (theorem VsM.bool_cases [b Bool] (Or (Eq b true) (Eq b false))
+      (cases b (false (right) (rfl)) (true (left) (rfl))))
+
+    ;; one holder more, counted once more: the clause holds of the live cell with one more holder
+    (theorem VsM.TallyAt.bump [H VsM.Heap, H2 VsM.Heap, l Nat, c VsM.Cell]
+      (=> (VsM.TallyAt H l c) (VsM.FreedZeroAt c) (Eq (VsM.counted H2 l) (Nat.succ (VsM.counted H l)))
+          (VsM.TallyAt H2 l (VsM.Cell.with c (Nat.succ (VsM.Cell.holders c)) VsM.St.live)))
+      (intro ha hz he)
+      (cases c (mk [b cls hs st kp]
+        (change (Eq (Nat.succ hs) (VsM.counted H2 l)))
+        (rw he)
+        (cases st
+          (live (have h1 (Eq hs (VsM.counted H l)) (exact ha)) (rw h1))
+          (queued [e] (cases ha (intro [h1 h2] (have h3 (Eq hs 0) (exact h1)) (rw h3) (rw h2))))
+          (freed (have h2 (Eq (VsM.counted H l) 0) (exact ha)) (have h1 (Eq hs 0) (exact hz)) (rw h1) (rw h2))))))
+
+    ;; a keep under an open scope (a hold, and the location on the innermost scope's keeps) of a childless cell keeps
+    ;; the tally, when a freed cell has no holders
+    (theorem VsM.tally_keepPush
+      [cs (List (Prod Nat VsM.Cell)), nx Nat, ep Nat, lg (List Nat), ks (List Nat), rest (List VsM.Scope), l Nat,
+       old VsM.Cell]
+      (=> (Eq (VsM.cellAt cs l) (Option.some old))
+          (Eq (VsM.children (VsM.Cell.blk old)) (the (List Nat) List.nil))
+          (VsM.TallyInv (VsM.Heap.mk cs nx ep (List.cons (VsM.Scope.mk lg ks) rest)))
+          (VsM.FreedZero (VsM.Heap.mk cs nx ep (List.cons (VsM.Scope.mk lg ks) rest)))
+          (VsM.TallyInv (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live)) nx ep (List.cons (VsM.Scope.mk lg (List.cons l ks)) rest))))
+      (intro hc hn hi hz m c1 hm)
+      (have hn1 (Eq (VsM.children (VsM.Cell.blk (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live))) (the (List Nat) List.nil))
+        (cases old (mk [b cls hs st kp] (exact hn))))
+      (have hbc (Or (Eq (Nat.beq l m) true) (Eq (Nat.beq l m) false)) (exact (VsM.bool_cases (Nat.beq l m))))
+      (cases hbc
+        (inl [hb]
+          (have he (Eq l m) (exact (VsM.ru.beq_eq l m hb)))
+          (rw (<- he) :at hm)
+          (rw (<- he))
+          (have hm2 (Eq (VsM.cellAt (VsM.setCell cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live)) l) (Option.some c1)) (exact hm))
+          (rw (VsM.ru.setCell_same cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live) old hc) :at hm2)
+          (injection hm2 hc1)
+          (rw (<- hc1))
+          (have hcnt (Eq (VsM.counted (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live)) nx ep (List.cons (VsM.Scope.mk lg (List.cons l ks)) rest)) l) (Nat.succ (VsM.counted (VsM.Heap.mk cs nx ep (List.cons (VsM.Scope.mk lg ks) rest)) l)))
+            (change (Eq (Nat.add (VsM.heldBy (VsM.setCell cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live)) l)
+                                 (VsM.keptBy (List.cons (VsM.Scope.mk lg (List.cons l ks)) rest) l))
+                        (Nat.succ (Nat.add (VsM.heldBy cs l) (VsM.keptBy (List.cons (VsM.Scope.mk lg ks) rest) l)))))
+            (rw (VsM.heldBy_setCell_nochild cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live) old l hc hn hn1))
+            (rw (VsM.keptBy_push_eq lg ks rest l l (VsM.beq_refl l)))
+            (rfl))
+          (exact (VsM.TallyAt.bump (VsM.Heap.mk cs nx ep (List.cons (VsM.Scope.mk lg ks) rest)) (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live)) nx ep (List.cons (VsM.Scope.mk lg (List.cons l ks)) rest)) l old (hi l old hc) (hz l old hc) hcnt)))
+        (inr [hb]
+          (have hm2 (Eq (VsM.cellAt (VsM.setCell cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live)) m) (Option.some c1)) (exact hm))
+          (rw (VsM.ru.setCell_other cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live) m hb) :at hm2)
+          (have hcm (Eq (VsM.counted (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live)) nx ep (List.cons (VsM.Scope.mk lg (List.cons l ks)) rest)) m) (VsM.counted (VsM.Heap.mk cs nx ep (List.cons (VsM.Scope.mk lg ks) rest)) m))
+            (change (Eq (Nat.add (VsM.heldBy (VsM.setCell cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live)) m)
+                                 (VsM.keptBy (List.cons (VsM.Scope.mk lg (List.cons l ks)) rest) m))
+                        (Nat.add (VsM.heldBy cs m) (VsM.keptBy (List.cons (VsM.Scope.mk lg ks) rest) m))))
+            (rw (VsM.heldBy_setCell_nochild cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live) old m hc hn hn1))
+            (rw (VsM.keptBy_push_ne lg ks rest l m hb)))
+          (exact (VsM.TallyAt.transfer (VsM.Heap.mk cs nx ep (List.cons (VsM.Scope.mk lg ks) rest)) (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.with old (Nat.succ (VsM.Cell.holders old)) VsM.St.live)) nx ep (List.cons (VsM.Scope.mk lg (List.cons l ks)) rest)) m c1 (hi m c1 hm2) hcm)))))
+
+    ;; a keep with no scope open (the run keeps it): the clause holds of the kept cell, counted the same
+    (theorem VsM.TallyAt.keep [H VsM.Heap, H2 VsM.Heap, l Nat, c VsM.Cell]
+      (=> (VsM.TallyAt H l c) (VsM.FreedZeroAt c) (Eq (VsM.counted H2 l) (VsM.counted H l))
+          (VsM.TallyAt H2 l (VsM.Cell.keep c)))
+      (intro ha hz he)
+      (cases c (mk [b cls hs st kp]
+        (change (Eq hs (VsM.counted H2 l)))
+        (rw he)
+        (cases st
+          (live (exact ha))
+          (queued [e] (cases ha (intro [h1 h2] (have h3 (Eq hs 0) (exact h1)) (rw h3) (rw h2))))
+          (freed (have h2 (Eq (VsM.counted H l) 0) (exact ha)) (have h1 (Eq hs 0) (exact hz)) (rw h1) (rw h2))))))
+
+    (theorem VsM.tally_markKept
+      [cs (List (Prod Nat VsM.Cell)), nx Nat, ep Nat, scs (List VsM.Scope), l Nat, old VsM.Cell]
+      (=> (Eq (VsM.cellAt cs l) (Option.some old))
+          (Eq (VsM.children (VsM.Cell.blk old)) (the (List Nat) List.nil))
+          (VsM.TallyInv (VsM.Heap.mk cs nx ep scs))
+          (VsM.FreedZero (VsM.Heap.mk cs nx ep scs))
+          (VsM.TallyInv (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.keep old)) nx ep scs)))
+      (intro hc hn hi hz m c1 hm)
+      (have hn1 (Eq (VsM.children (VsM.Cell.blk (VsM.Cell.keep old))) (the (List Nat) List.nil))
+        (cases old (mk [b cls hs st kp] (exact hn))))
+      (have hbc (Or (Eq (Nat.beq l m) true) (Eq (Nat.beq l m) false)) (exact (VsM.bool_cases (Nat.beq l m))))
+      (cases hbc
+        (inl [hb]
+          (have he (Eq l m) (exact (VsM.ru.beq_eq l m hb)))
+          (rw (<- he) :at hm)
+          (rw (<- he))
+          (have hm2 (Eq (VsM.cellAt (VsM.setCell cs l (VsM.Cell.keep old)) l) (Option.some c1)) (exact hm))
+          (rw (VsM.ru.setCell_same cs l (VsM.Cell.keep old) old hc) :at hm2)
+          (injection hm2 hc1)
+          (rw (<- hc1))
+          (have hcnt (Eq (VsM.counted (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.keep old)) nx ep scs) l) (VsM.counted (VsM.Heap.mk cs nx ep scs) l))
+            (change (Eq (Nat.add (VsM.heldBy (VsM.setCell cs l (VsM.Cell.keep old)) l) (VsM.keptBy scs l))
+                        (Nat.add (VsM.heldBy cs l) (VsM.keptBy scs l))))
+            (rw (VsM.heldBy_setCell_nochild cs l (VsM.Cell.keep old) old l hc hn hn1)))
+          (exact (VsM.TallyAt.keep (VsM.Heap.mk cs nx ep scs) (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.keep old)) nx ep scs) l old (hi l old hc) (hz l old hc) hcnt)))
+        (inr [hb]
+          (have hm2 (Eq (VsM.cellAt (VsM.setCell cs l (VsM.Cell.keep old)) m) (Option.some c1)) (exact hm))
+          (rw (VsM.ru.setCell_other cs l (VsM.Cell.keep old) m hb) :at hm2)
+          (have hcm (Eq (VsM.counted (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.keep old)) nx ep scs) m) (VsM.counted (VsM.Heap.mk cs nx ep scs) m))
+            (change (Eq (Nat.add (VsM.heldBy (VsM.setCell cs l (VsM.Cell.keep old)) m) (VsM.keptBy scs m))
+                        (Nat.add (VsM.heldBy cs m) (VsM.keptBy scs m))))
+            (rw (VsM.heldBy_setCell_nochild cs l (VsM.Cell.keep old) old m hc hn hn1)))
+          (exact (VsM.TallyAt.transfer (VsM.Heap.mk cs nx ep scs) (VsM.Heap.mk (VsM.setCell cs l (VsM.Cell.keep old)) nx ep scs) m c1 (hi m c1 hm2) hcm)))))
+
+    ;; a freed cell keeps no holder through a set whose new cell keeps none
+    (theorem VsM.FreedZero.set
+      [cs (List (Prod Nat VsM.Cell)), nx Nat, ep Nat, scs (List VsM.Scope), scs2 (List VsM.Scope), l Nat, old VsM.Cell,
+       c VsM.Cell]
+      (=> (Eq (VsM.cellAt cs l) (Option.some old)) (VsM.FreedZeroAt c) (VsM.FreedZero (VsM.Heap.mk cs nx ep scs))
+          (VsM.FreedZero (VsM.Heap.mk (VsM.setCell cs l c) nx ep scs2)))
+      (intro hc hzc hz m c1 hm)
+      (have hbc (Or (Eq (Nat.beq l m) true) (Eq (Nat.beq l m) false)) (exact (VsM.bool_cases (Nat.beq l m))))
+      (cases hbc
+        (inl [hb]
+          (have he (Eq l m) (exact (VsM.ru.beq_eq l m hb)))
+          (rw (<- he) :at hm)
+          (have hm2 (Eq (VsM.cellAt (VsM.setCell cs l c) l) (Option.some c1)) (exact hm))
+          (rw (VsM.ru.setCell_same cs l c old hc) :at hm2)
+          (injection hm2 hc1)
+          (rw (<- hc1))
+          (exact hzc))
+        (inr [hb]
+          (have hm2 (Eq (VsM.cellAt (VsM.setCell cs l c) m) (Option.some c1)) (exact hm))
+          (rw (VsM.ru.setCell_other cs l c m hb) :at hm2)
+          (exact (hz m c1 hm2)))))
+
+    (theorem VsM.FreedZeroAt.with_live [c VsM.Cell, n Nat] (VsM.FreedZeroAt (VsM.Cell.with c n VsM.St.live))
+      (cases c (mk [b cls hs st kp] (exact True.intro))))
+
+    (theorem VsM.FreedZeroAt.keep [c VsM.Cell] (VsM.FreedZeroAt (VsM.Cell.keep c))
+      (cases c (mk [b cls hs st kp] (exact True.intro))))
+
+    (theorem VsM.qz_nil_cons [k Nat, cell VsM.Cell, t (List (Prod Nat VsM.Cell))]
+      (=> (Eq (VsM.queuedZero (List.cons (Prod.mk k cell) t)) (the (List Nat) List.nil))
+          (And (Eq (VsM.QZ cell) false) (Eq (VsM.queuedZero t) (the (List Nat) List.nil))))
+      (intro h)
+      (have h1 (Eq (if (VsM.QZ cell) (List.cons k (VsM.queuedZero t)) (VsM.queuedZero t)) (the (List Nat) List.nil))
+        (exact h))
+      (have hbc (Or (Eq (VsM.QZ cell) true) (Eq (VsM.QZ cell) false)) (exact (VsM.bool_cases (VsM.QZ cell))))
+      (cases hbc
+        (inl [hq]
+          (rw hq :at h1)
+          (have h2 (Eq (List.cons k (VsM.queuedZero t)) (the (List Nat) List.nil)) (exact h1))
+          (discriminate h2))
+        (inr [hq]
+          (rw hq :at h1)
+          (constructor)
+          (next (exact hq))
+          (next (exact h1)))))
+
+    (theorem VsM.qz_setCell [cs (List (Prod Nat VsM.Cell))]
+      (forall [l Nat, c VsM.Cell]
+        (=> (Eq (VsM.queuedZero cs) (the (List Nat) List.nil)) (Eq (VsM.QZ c) false)
+            (Eq (VsM.queuedZero (VsM.setCell cs l c)) (the (List Nat) List.nil))))
+      (induction cs
+        (nil (intro l c h hq) (rfl))
+        (cons [p t ih] (intro l c h hq)
+          (cases p (mk [k cell]
+            (have hct (And (Eq (VsM.QZ cell) false) (Eq (VsM.queuedZero t) (the (List Nat) List.nil)))
+              (exact (VsM.qz_nil_cons k cell t h)))
+            (cases hct (intro [hq1 ht]
+              (change (Eq (VsM.queuedZero (if (Nat.beq k l) (List.cons (Prod.mk k c) t)
+                                              (List.cons (Prod.mk k cell) (VsM.setCell t l c))))
+                          (the (List Nat) List.nil)))
+              (generalize (Nat.beq k l) bk)
+              (cases bk
+                (false
+                  (change (Eq (if (VsM.QZ cell) (List.cons k (VsM.queuedZero (VsM.setCell t l c)))
+                                  (VsM.queuedZero (VsM.setCell t l c)))
+                              (the (List Nat) List.nil)))
+                  (rw hq1) (rw (ih l c ht hq)) (rfl))
+                (true
+                  (change (Eq (if (VsM.QZ c) (List.cons k (VsM.queuedZero t)) (VsM.queuedZero t))
+                              (the (List Nat) List.nil)))
+                  (rw hq) (rw ht) (rfl))))))))))
+
+    (theorem VsM.QZ.with_live [c VsM.Cell, n Nat] (Eq (VsM.QZ (VsM.Cell.with c n VsM.St.live)) false)
+      (cases c (mk [b cls hs st kp] (rfl))))
+
+    (theorem VsM.QZ.keep [c VsM.Cell] (Eq (VsM.QZ (VsM.Cell.keep c)) false)
+      (cases c (mk [b cls hs st kp] (rfl))))
+
+    (theorem VsM.flush_flushed [k Nat, s VsM.S]
+      (=> (VsM.Flushed (VsM.S.heap s)) (Eq (VsM.flush k s) s))
+      (intro h)
+      (have h1 (Eq (VsM.queuedZero (VsM.Heap.cells (VsM.S.heap s))) (the (List Nat) List.nil)) (exact h))
+      (cases k
+        (zero (rfl))
+        (succ [j]
+          (change (Eq (the VsM.S (match (VsM.queuedZero (VsM.Heap.cells (VsM.S.heap s)))
+                                   (nil s)
+                                   ((cons l t) (VsM.flush j (VsM.foldS VsM.freeCell (List.cons l t) s)))))
+                      s))
+          (rw h1) (rfl))))
+
     ;; ── the evaluator keeps types: by induction on the fuel ──────────────────────────────────────────────────────────────
     ;; (if1 (loc i) a b) typed by ifNil, one step: the test is the local's own value, so the then arm runs with it
     ;; narrowed. Q is the walk's predicate (Post, Keeps, CKeeps), hz its timeout case, ih the walk at fuel j
@@ -1446,9 +1847,6 @@
     ;; s2 made no host call that s had not made: what it added to the trace is not a host event
     (def VsM.Quiet [s VsM.S, s2 VsM.S] Prop (Eq (VsM.hostEvs (VsM.S.trace s2)) (VsM.hostEvs (VsM.S.trace s))))
 
-    (theorem VsM.beq_refl [n Nat] (Eq (Nat.beq n n) true)
-      (induction n (zero (rfl)) (succ [k ih] (exact ih))))
-
     (theorem VsM.EvalFn.le.refl [ih VsM.EvalFn] (VsM.EvalFn.le ih ih)
       (intro env e s hf) (rfl))
 
@@ -2081,87 +2479,6 @@
 
     ;; group 3, the reuse rule: (conj (vector a …) x) and (persistent! (conj! (transient (vector a …)) x)) answer the same
     ;; observation (VsM.ru.sound), and with it group 2's VsM.owned_update_unobservable
-    ;; ── Nat ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-    (theorem VsM.ru.beq_eq [a Nat] (forall [b Nat] (=> (Eq (Nat.beq a b) true) (Eq a b)))
-      (induction a
-        (zero (intro b h) (cases b (zero (rfl)) (succ [j] (discriminate h))))
-        (succ [k ih] (intro b h)
-          (cases b
-            (zero (discriminate h))
-            (succ [j] (have e (Eq k j) (exact (ih j h))) (rw e) (try (rfl)))))))
-
-    (theorem VsM.ru.ble_beq [a Nat] (forall [b Nat] (=> (Eq (Nat.ble (Nat.succ a) b) true) (Eq (Nat.beq a b) false)))
-      (induction a
-        (zero (intro b h) (cases b (zero (discriminate h)) (succ [j] (rfl))))
-        (succ [k ih] (intro b h)
-          (cases b
-            (zero (discriminate h))
-            (succ [j] (exact (ih j h)))))))
-
-    (theorem VsM.ru.ble_weak [a Nat] (forall [b Nat] (=> (Eq (Nat.ble (Nat.succ a) b) true) (Eq (Nat.ble a b) true)))
-      (induction a
-        (zero (intro b h) (rfl))
-        (succ [k ih] (intro b h)
-          (cases b
-            (zero (discriminate h))
-            (succ [j] (exact (ih j h)))))))
-
-    (theorem VsM.ru.ble_refl [a Nat] (Eq (Nat.ble a a) true)
-      (induction a (zero (rfl)) (succ [k ih] (exact ih))))
-
-    (theorem VsM.ru.ble_of_eq [a Nat, b Nat, e (Eq a b)] (Eq (Nat.ble a b) true)
-      (rw (<- e)) (exact (VsM.ru.ble_refl a)))
-
-    ;; ── cells ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-    (def VsM.ru.cb [o (Option VsM.Cell)] (Option VsM.B) (match o (none Option.none) ((some cell) (Option.some (VsM.Cell.blk cell)))))
-
-    (theorem VsM.ru.setCell_other [cs (List (Prod Nat VsM.Cell))]
-      (forall [l Nat, new VsM.Cell, k Nat]
-        (=> (Eq (Nat.beq l k) false) (Eq (VsM.cellAt (VsM.setCell cs l new) k) (VsM.cellAt cs k))))
-      (induction cs
-        (nil (intro l new k h) (rfl))
-        (cons [p t ih] (intro l new k h)
-          (cases p (mk [key cell]
-            (change (Eq (VsM.cellAt (if (Nat.beq key l) (List.cons (Prod.mk key new) t)
-                                        (List.cons (Prod.mk key cell) (VsM.setCell t l new))) k)
-                        (if (Nat.beq key k) (Option.some cell) (VsM.cellAt t k))))
-            (generalize (Nat.beq key l) bl :eq hbl)
-            (cases bl
-              (true
-                (have e (Eq key l) (exact (VsM.ru.beq_eq key l hbl)))
-                (change (Eq (if (Nat.beq key k) (Option.some new) (VsM.cellAt t k))
-                            (if (Nat.beq key k) (Option.some cell) (VsM.cellAt t k))))
-                (rw e) (rw h) (try (rfl)))
-              (false
-                (change (Eq (if (Nat.beq key k) (Option.some cell) (VsM.cellAt (VsM.setCell t l new) k))
-                            (if (Nat.beq key k) (Option.some cell) (VsM.cellAt t k))))
-                (generalize (Nat.beq key k) bk)
-                (cases bk (true (rfl)) (false (exact (ih l new k h)))))))))))
-
-    (theorem VsM.ru.setCell_same [cs (List (Prod Nat VsM.Cell))]
-      (forall [l Nat, new VsM.Cell, c VsM.Cell]
-        (=> (Eq (VsM.cellAt cs l) (Option.some c)) (Eq (VsM.cellAt (VsM.setCell cs l new) l) (Option.some new))))
-      (induction cs
-        (nil (intro l new c h) (discriminate h))
-        (cons [p t ih] (intro l new c h)
-          (cases p (mk [key cell]
-            (change (Eq (VsM.cellAt (if (Nat.beq key l) (List.cons (Prod.mk key new) t)
-                                        (List.cons (Prod.mk key cell) (VsM.setCell t l new))) l)
-                        (Option.some new)))
-            (have h2 (Eq (if (Nat.beq key l) (Option.some cell) (VsM.cellAt t l)) (Option.some c)) (exact h))
-            (clear h)
-            (revert h2)
-            (generalize (Nat.beq key l) bl :eq hbl)
-            (intro h2)
-            (cases bl
-              (true
-                (change (Eq (if (Nat.beq key l) (Option.some new) (VsM.cellAt t l)) (Option.some new)))
-                (rw hbl) (try (rfl)))
-              (false
-                (change (Eq (if (Nat.beq key l) (Option.some cell) (VsM.cellAt (VsM.setCell t l new) l)) (Option.some new)))
-                (rw hbl)
-                (exact (ih l new c h2)))))))))
-
     ;; ── heaps: setting a cell ──────────────────────────────────────────────────────────────────────────────────────────
     (theorem VsM.ru.blk_set_same [H VsM.Heap, l Nat, cell VsM.Cell, new VsM.Cell, hoc (Eq (VsM.Heap.cell H l) (Option.some cell))]
       (Eq (VsM.blkAt (VsM.Heap.set H l new) l) (Option.some (VsM.Cell.blk new)))

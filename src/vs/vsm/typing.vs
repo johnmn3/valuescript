@@ -18,8 +18,9 @@
                  value itself, so no typing of the program's vars is assumed
    A stronger HeapOk or ProgOk is a stronger hypothesis, added in the commit that adds the rule needing it.
 
-   Groups 2-5's vocabulary is here too, each as §2.4 defines it: the tally (TallyInv, NoFreeWhileHeld, Balanced and
-   the reachability they read), the rewrites (Rule, RuleApplies, applyRule, Equiv), cost (unit 7's Bound: Q, Lin,
+   Groups 2-5's vocabulary is here too, each as §2.4 defines it: the tally (TallyInv; FreedZero and Flushed, what a
+   scope's close reads; NoFreeWhileHeld, Balanced and the reachability they read), the rewrites (Rule, RuleApplies,
+   applyRule, Equiv), cost (unit 7's Bound: Q, Lin,
    Lin.at; sizes, Within, HasCost) and capabilities (RowWithin, TraceWithin). RuleApplies and HasCost get a constructor per
    rule with that rule's proof, and hold of nothing else; `coverage` counts them. Today RuleApplies has two. Never-build
    (PLAN §5): (count (vector a …)) over arguments each typed in G is its arguments in order, then their count
@@ -174,6 +175,16 @@
                    (live (Eq (VsM.Cell.holders c) (VsM.counted H l)))
                    ((queued ep) (And (Eq (VsM.Cell.holders c) 0) (Eq (VsM.counted H l) 0)))
                    (freed (Eq (VsM.counted H l) 0)))))))
+    ;; a freed cell has no holders
+    (def VsM.FreedZeroAt [c VsM.Cell] Prop
+      (the Prop (match (VsM.Cell.st c) (freed (Eq (VsM.Cell.holders c) 0)) (_ True))))
+    (def VsM.FreedZero [H VsM.Heap] Prop
+      (forall [l Nat, c VsM.Cell] (=> (Eq (VsM.Heap.cell H l) (Option.some c)) (VsM.FreedZeroAt c))))
+    ;; the flush frees nothing when no queued block has a count of zero
+    (def VsM.QZ [cell VsM.Cell] Bool
+      (VsM.and (VsM.St.isQueued (VsM.Cell.st cell))
+               (VsM.and (Nat.beq (VsM.Cell.holders cell) 0) (VsM.not (VsM.Cell.kept cell)))))
+    (def VsM.Flushed [H VsM.Heap] Prop (Eq (VsM.queuedZero (VsM.Heap.cells H)) (the (List Nat) List.nil)))
     ;; a trace oldest first (as VsM.Res.toAns gives an answer's), with the locations freed and not allocated again: a
     ;; free finds no holder and names a location not already freed; no hold, drop, queue or won CAS names a freed
     ;; location before its new alloc
