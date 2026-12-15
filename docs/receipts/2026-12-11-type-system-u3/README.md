@@ -2488,3 +2488,25 @@ Every allocation row matches §46a's vs-aot compile except these six, where the 
   shipped pair's 88,424.
 - Not measured: why the direct `compile link` path allocates more for three rows (modi-shape, floor(transient),
   sb-vec-conj).
+
+### 46c. CORRECTION to §46a/§46b: the three-row gap is the base's single-thread link, not unit 3
+
+§46a compared rows from two different paths. Its shipped-pair column (`rows-all.txt`) went through `bin/vs run`, which
+builds the mesh link's threads module and runs it on the workers. Pair 7's column (`rows-p7-direct.txt`) went through the
+single-thread `compile link`. Measured on both pairs by one path (`bin/vs compile` with `VS_SOURCEMAP=0`, then
+`vs-aot r.wasm <group>`, tree ed8c6843460, 8:02–8:07 PM ET 2026-12-14; `rows-paths-2x2.txt`):
+
+| row | shipped, single-thread | pair 7, single-thread | shipped, mesh | pair 7, mesh |
+| --- | --- | --- | --- | --- |
+| floor(transient) | 6,249 | 6,249 | 343 | 344 |
+| sb-vec-conj | 6,249 | 6,249 | 343 | 344 |
+| modi-shape(constructor) | 93,865 | 19,310 | 88,424 | 13,397 |
+
+- floor(transient) and sb-vec-conj are equal on both pairs within each path. The 6,249 against about 343 is the shipped
+  base's single-thread link against its mesh link. It is not unit 3's, and §46a's "regression" on those two rows was a
+  phantom from comparing across paths.
+- modi-shape drops on both paths: −74,555 single-thread (−79 %) and −75,027 on the mesh (−85 %). The rest of the
+  single-thread gap, about 5,400–5,900 on both pairs, is the same base cost.
+- Both compiles: E rows `E 844 23426 0 0` (shipped) and `E 10702 414363 0 0` (pair 7), fields 3 and 4 zero.
+- Not measured: why the base's single-thread link allocates about 18 times more for a transient conj. That is a base
+  observation, reported to the coordinator, not a unit-3 defect.
