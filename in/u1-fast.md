@@ -37,3 +37,19 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the baseline pair's link from ed63d208fcb (linking since 11:48 AM ET); an old-engine session to check the close byte for byte.
 - blocked: nothing.
 - needs from C: nothing. My commit conflicts with ts/unit-1 c20fd11abbd in ty-solve-plain!, ty-generalize, ty-cycle-vars and ty-bind!; I will merge ts/unit-1 into my branch and resolve to mine before "ready".
+
+## 12:32 PM ET · claude/gallant-hamilton-s02kry @ 3a0482092 (pushed; four more rules written, not committed)
+- step: found why summaries grow, and wrote the fix. Measuring it in a session; the baseline pair is being measured.
+- moved:
+  - Baseline pair built from ed63d208fcb: f6a16424fb6281cb. jit_wasm.vs first 500 forms, VS_TYPES=0: 90 s wall here (a session was compiling beside it). The VS_TYPES=1 arm is running.
+  - Cause of the growth: the cycle rule (ty-iterate!) binds every cycle variable of the pending set at once and gives up when one output stays unground. One chain that waits on a parameter keeps every closed loop of the definition pending, and each caller copies those predicates. w5-let-env after the close: 616 predicates over 606 variables, for a body with one variable.
+  - Four rules, default on, VS_TYPES_EXACT=1 turns them off (so one pair shows the rewrite is byte-equal and measures the rules):
+    1. the cycle rule runs per strongly connected component, makers first;
+    2. a join with Any on either side answers that Any at once;
+    3. the ambiguity rule covers every input variable the body lacks and no surviving predicate outputs (the lone-variable rule is its special case);
+    4. two pending predicates equal but for their outputs get one output.
+  - Session, jit_wasm.vs forms 0-416: predicates in summaries 2,862 -> 231; text 140 KB -> 30 KB; largest summary 4 predicates; 292 of 390 texts unchanged; dump-time close 276 s -> 26 s.
+- gap: inference per definition is still about 105 ms mean in the session. 29 s of 44 s is constraint generation (ty-fn-cs), not the final solve. Profiling inside it now.
+- running: baseline VS_TYPES=1 arm, then the five traced files on the baseline pair.
+- blocked: nothing.
+- needs from C / John: rules 1-4 change summary texts (98 of 390 here: fewer predicates, loops resolved, never a wider type). Bar 3 says byte-equal. I will show byte-equal under VS_TYPES_EXACT=1 and list every changed text for the default. Say if that is not acceptable.
