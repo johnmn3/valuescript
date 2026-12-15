@@ -261,3 +261,24 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   at first read under the default rules only), checked in a dev session for equal texts, then one rebuild.
 - blocked: nothing.
 - needs from C: nothing. I have not merged the base; I will after "landed".
+
+## 5:33 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 85aba460a5 (pushed; next cuts in the edit tree, not pushed)
+- step: bar 2, second round of cuts, in a dev-session check before the one rebuild.
+- measured on pair f63a97a84f497974 (profiles of 20 renamed copies of each slow definition, the copies' samples only):
+  - the per-row "on minus off" is noisy: the same run three times spreads about 20 ms on these rows. By the minimum of
+    three (what I reported) three rows are over 50 ms (59.9 / 59.8 / 52.4); by the median, one (w5-call-mt-uni 54;
+    w5-collect-pairs 43, w5-cursor-scan 38, w5-call-mt-pred 46). I am cutting real cost, not the estimator.
+  - where inference goes: w5-call-mt-uni: generation 31%, calls resolved 22%, the solve at rest 23%, the improvement
+    pass 9%, dedupe 8%, wake-ups 9%. w5-cursor-scan: the cycle step 61% (sweeps 30%, closed-set pass 10%).
+    w5-collect-pairs: generation 32%, the cycle step 28% (closed-set pass 13%), calls 18%.
+  - 9-13% of inference is the reclaim of the engine's own garbage, paid inside atom writes.
+- cuts written (edit tree): the variable test reads the length once; a wake-up writes the solver state once, not once a
+  watcher; a predicate read not ready is merged with an equal pending one at that first read (default rules only: the
+  improvement rule, applied earlier); the closed-set pass reads variables into vectors, no map and no reduce; a
+  callee's dependency row and an instantiation's variable counter are written once.
+- running: the default-rule traces of the five bar-3 files on f63a97a84f497974 (the baseline these cuts must equal),
+  and the dev-session check of the cuts on jit_wasm.vs's first 500 forms.
+- note for bar 3, said before and still open: under the default rules 315 of 1,347 definitions in the five files read
+  differently from the first engine (fewer predicates, loops solved); under VS_TYPES_EXACT=1 all are byte-equal but the
+  one stable-name row. The receipt will list both. The flip turns on the default rules unless told otherwise.
+- blocked: nothing. needs from C: nothing. Base not merged; I merge after "landed".
