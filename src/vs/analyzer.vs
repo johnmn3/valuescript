@@ -27963,11 +27963,12 @@
   (if (string? x)
     (if (< 1 (count x))
       (if (= (.charCodeAt x 0) 116)   ;; "t": read as a code, not as a substring (MEASURED 2026-12-15, dev-image session: 98 µs a call with `(subs x 0 1)`)
-        (loop [i 1]
-          (if (< i (count x))
-            (let [c (.charCodeAt x i)]
-              (if (if (<= 48 c) (<= c 57) false) (recur (+ i 1)) false))
-            true))
+        (let [n (count x)]   ;; read once: a variable is seven characters, and each read is a call in the linked builder
+          (loop [i 1]
+            (if (< i n)
+              (let [c (.charCodeAt x i)]
+                (if (if (<= 48 c) (<= c 57) false) (recur (+ i 1)) false))
+              true)))
         false)
       false)
     false))
@@ -29752,34 +29753,44 @@
 ;; 75641fffa16ce557, 20,000 of each: a six-key map literal 13.1 us, an assoc on one 5.4, a six-vector literal 3.6).
 (def ty-ss (atom nil))
 (defn ty-ss-new [] [0 {} [] 0 {} 0])
-(defn ty-lo-add [st pos]   ;; pos into the ascending lo (from lh), once
-  (let [lo (nth st 2) lh (nth st 3) n (count lo)]
-    (cond
-      (= lh n) [(nth st 0) (nth st 1) [pos] 0 (nth st 4) (nth st 5)]
-      (< (nth lo (- n 1)) pos) (assoc st 2 (conj lo pos))
-      (= (nth lo (- n 1)) pos) st
-      :else [(nth st 0) (nth st 1)
-             (loop [i lh out [] put false]
-               (if (< i n)
-                 (let [x (nth lo i)]
-                   (cond put (recur (+ i 1) (conj out x) true)
-                         (= x pos) (recur (+ i 1) (conj out x) true)
-                         (< pos x) (recur (+ i 1) (conj (conj out pos) x) true)
-                         :else (recur (+ i 1) (conj out x) false)))
-                 (if put out (conj out pos))))
-             0 (nth st 4) (nth st 5)])))
+;; ty-seen: the pending predicates ty-solve-plain! has read, by first input -> [[the predicate with 0 for its output, its
+;; output, its position] …]. It is valid for the same line as ty-ss and is dropped wherever that line is (a compaction,
+;; a new state, a state put back). An entry is the predicate zonked when it was read: a later predicate zonks equal to
+;; it only while none of its variables is bound, so an equal entry is an equal predicate now.
+(def ty-seen (atom nil))
+(defn ty-lo-ins [lo lh pos]   ;; pos into the ascending lo read from lh, where it is neither past the end nor the last -> the new lo, read from 0
+  (let [n (count lo)]
+    (loop [i lh out [] put false]
+      (if (< i n)
+        (let [x (nth lo i)]
+          (cond put (recur (+ i 1) (conj out x) true)
+                (= x pos) (recur (+ i 1) (conj out x) true)
+                (< pos x) (recur (+ i 1) (conj (conj out pos) x) true)
+                :else (recur (+ i 1) (conj out x) false)))
+        (if put out (conj out pos))))))
 (defn ty-woke! [v]   ;; v was bound: the predicates watching it are read again
   (let [st (deref ty-ss)]
     (when (some? st)
       (let [ws (get (nth st 1) v)]
         (when (some? ws)
           ;; v's watch entry stays: a variable is bound once in one line of ty-sub, so nothing reads it again (the
-          ;; dissoc and the map it made were 35 of 2,639 inference samples, pair 75641fffa16ce557)
-          (reset! ty-ss (loop [i 0 s st]
-                          (if (< i (count ws))
-                            (recur (+ i 1) (if (nil? (get (nth s 4) (nth ws i))) (ty-lo-add s (nth ws i)) s))
-                            s))))))))
-(defn ty-reset-solve! [] (reset! ty-ss nil))
+          ;; dissoc and the map it made were 35 of 2,639 inference samples, pair 75641fffa16ce557).
+          ;; lo and lh are the loop's own and the state is written once, and only when a watcher joined lo: the
+          ;; first form built a state for every watcher (MEASURED 2026-12-15, pair f63a97a84f497974, w5-call-mt-uni
+          ;; alone: 28 of 310 inference samples here, 22 of them building those states).
+          (let [dead (nth st 4) nw (count ws)]
+            (loop [i 0 lo (nth st 2) lh (nth st 3) ch false]
+              (if (< i nw)
+                (let [pos (nth ws i)]
+                  (if (some? (get dead pos))
+                    (recur (+ i 1) lo lh ch)
+                    (let [n (count lo)]
+                      (cond (= lh n) (recur (+ i 1) [pos] 0 true)
+                            (< (nth lo (- n 1)) pos) (recur (+ i 1) (conj lo pos) lh true)
+                            (= (nth lo (- n 1)) pos) (recur (+ i 1) lo lh ch)
+                            :else (recur (+ i 1) (ty-lo-ins lo lh pos) 0 true)))))
+                (when ch (reset! ty-ss [(nth st 0) (nth st 1) lo lh dead (nth st 5)]))))))))))
+(defn ty-reset-solve! [] (reset! ty-ss nil) (reset! ty-seen nil))
 ;; The state at rest. ty-solve! leaves [bindings predicates fired] in ty-quiet when it stops with nothing left to fire
 ;; or iterate; a binding, an appended predicate and a firing each move one of the three, so an equal triple is the same
 ;; state and a second ty-solve! has nothing to do (MEASURED 2026-12-15, dev-image session, jit_wasm.vs forms 0-416:
@@ -29798,6 +29809,7 @@
             out (loop [i 0 acc []] (if (< i (count ps)) (recur (+ i 1) (if (nil? (get dead i)) (conj acc (nth ps i)) acc)) acc))]
         (reset! ty-preds out)
         (reset! ty-ss nil)
+        (reset! ty-seen nil)
         (when quiet (reset! ty-quiet (ty-state-sig)))        ;; the same state, compacted
         (when settled (reset! ty-settled (ty-state-sig)))
         out)
@@ -29872,7 +29884,9 @@
 (defn ty-inst [t]   ;; -> [body fresh-vars preds]; the preds join ty-preds
   (if (if (vector? t) (= (nth t 0) ":all") false)
     (let [qv (nth t 1) src (nth t 2)
-          m (loop [i 0 m {}] (if (< i (count qv)) (recur (+ i 1) (assoc m (nth qv i) (ty-fresh))) m))
+          c0 (deref ty-ctr) nq (count qv)
+          _ (when (< 0 nq) (reset! ty-ctr (+ c0 nq)))   ;; the names ty-fresh would give, the counter written once
+          m (loop [i 0 m {}] (if (< i nq) (recur (+ i 1) (assoc m (nth qv i) (str "t" (+ c0 i 1)))) m))
           ps (loop [i 0 acc []] (if (< i (count src)) (recur (+ i 1) (conj acc (ty-subst (nth src i) m))) acc))]
       ;; appended by plain conj: the linked builder serves no `into` value (TRIP!-into; MEASURED 2026-12-15, every session
       ;; form whose inference reached a `(swap! ty-preds into …)` here was an `E … 2 … into` row), and an append keeps ty-ss
@@ -30123,10 +30137,24 @@
   (let [p (ty-zonk p0) h (nth p 0)]
     (if (or (= h ":Num") (= h ":Counted")) nil (ty-unify! (nth p (ty-out-ix h)) (ty-fire-out p)))))
 
+;; THE MERGE AT FIRST READ (default rules). Two pending predicates equal but for their outputs have one output (the
+;; improvement rule, ty-improve-once!). Read at rest, that rule met every copy after it had been watched, woken and
+;; read again, and its merges cost a second solve (MEASURED 2026-12-15, dev-image session, jit_wasm.vs
+;; w5-call-mt-uni: 102 predicates, 30 pending at rest, 28 of them copies; two improvement passes, two solves). Here a
+;; predicate read not ready for the first time is looked up among the pending ones read before it: an equal one takes
+;; its output (the new one's variable bound to the older, so what was read of the older stays true) and the copy is
+;; marked fired, never watched. The pass at rest still runs and finds what became equal later.
+(defn ty-seen-hit [cur m dead]   ;; the entry of cur equal to m whose predicate is still pending, or nil
+  (loop [j 0]
+    (if (< j (count cur))
+      (let [e (nth cur j)]
+        (if (if (= (nth e 0) m) (nil? (get dead (nth e 2))) false) e (recur (+ j 1))))
+      nil)))
+(defn ty-seen-put! [sn k cur e] (reset! ty-seen (assoc (if (nil? sn) {} sn) k (if (nil? cur) [e] (conj cur e)))))
 (defn ty-solve-plain! []   ;; fire ready predicates, the lowest position first, until none is ready; answers whether anything fired
   ;; n, lh and the watch map are the loop's own between two firings (st holds lo, the dead set and its count); they are
   ;; written to ty-ss before a firing, whose bindings read and move it (ty-woke!), and where the loop stops.
-  (let [s0 (deref ty-ss) s1 (if (nil? s0) (ty-ss-new) s0)]
+  (let [s0 (deref ty-ss) s1 (if (nil? s0) (ty-ss-new) s0) ex (ty-exact?)]
     (loop [fired false st s1 n (nth s1 0) w (nth s1 1) lh (nth s1 3) moved (nil? s0)]   ;; moved: ty-ss does not hold this state
       (let [ps (deref ty-preds) lo (nth st 2)
             from-lo (< lh (count lo))
@@ -30141,7 +30169,32 @@
                   (do (reset! ty-ss [n1 w lo lh1 (assoc (nth st 4) pos true) (+ (nth st 5) 1)])
                       (ty-fire! p)   ;; its bindings wake their watchers through ty-bind!
                       (let [s2 (deref ty-ss)] (recur true s2 (nth s2 0) (nth s2 1) (nth s2 3) false)))
-                  (recur fired st n1 (ty-watch-into w (ty-watch sub p) pos) lh1 true))))))))))
+                  (let [h (nth p 0)
+                        ix (if from-lo nil (if ex nil (if (= h ":Call") nil (ty-out-ix h))))]
+                    (if (nil? ix)
+                      (recur fired st n1 (ty-watch-into w (ty-watch sub p) pos) lh1 true)
+                      (let [z (ty-zonk-in sub p)
+                            a (nth z (if (= h ":Arith") 2 1))
+                            k (cond (ty-tv? a) a
+                                    (= h ":Arith") (let [b (nth z 3)] (if (string? b) b "#"))   ;; a ground left operand: the right one tells them apart
+                                    (string? a) a
+                                    :else "#")
+                            m (assoc z ix 0) o2 (nth z ix)
+                            sn (deref ty-seen)
+                            cur (if (nil? sn) nil (get sn k))
+                            e (if (nil? cur) nil (ty-seen-hit cur m (nth st 4)))
+                            o1 (if (nil? e) nil (ty-zonk-in sub (nth e 1)))]
+                        (cond
+                          (nil? e)
+                          (do (ty-seen-put! sn k cur [m o2 pos])
+                              (recur fired st n1 (ty-watch-into w (ty-watch sub p) pos) lh1 true))
+                          (= o1 o2)   ;; the same predicate twice: one is enough
+                          (recur fired [(nth st 0) (nth st 1) lo (nth st 3) (assoc (nth st 4) pos true) (+ (nth st 5) 1)] n1 w lh1 true)
+                          (if (ty-tv? o1) true (ty-tv? o2))
+                          (do (reset! ty-ss [n1 w lo lh1 (assoc (nth st 4) pos true) (+ (nth st 5) 1)])
+                              (ty-unify! o2 o1)
+                              (let [s2 (deref ty-ss)] (recur true s2 (nth s2 0) (nth s2 1) (nth s2 3) false)))
+                          :else (recur fired st n1 (ty-watch-into w (ty-watch sub p) pos) lh1 true))))))))))))))
 
 (declare ty-vset-into)
 (defn ty-vset-from [v from m]
@@ -30194,8 +30247,8 @@
 ;; one settled state (ty-close-now!'s groups); nil otherwise. Every replacement of the state drops it, and
 ;; ty-generalize takes it once.
 (def ty-gz-pre (atom nil))
-(defn ty-set-state! [sub preds] (reset! ty-sub sub) (reset! ty-preds preds) (reset! ty-ss nil) (reset! ty-quiet nil) (reset! ty-settled nil) (reset! ty-gz-pre nil))
-(defn ty-set-preds! [preds] (reset! ty-preds preds) (reset! ty-ss nil) (reset! ty-quiet nil) (reset! ty-settled nil) (reset! ty-gz-pre nil))
+(defn ty-set-state! [sub preds] (reset! ty-sub sub) (reset! ty-preds preds) (reset! ty-ss nil) (reset! ty-seen nil) (reset! ty-quiet nil) (reset! ty-settled nil) (reset! ty-gz-pre nil))
+(defn ty-set-preds! [preds] (reset! ty-preds preds) (reset! ty-ss nil) (reset! ty-seen nil) (reset! ty-quiet nil) (reset! ty-settled nil) (reset! ty-gz-pre nil))
 
 (defn ty-iterate! [cv]   ;; §2.7: a cycle iterates from :none until stable, at most 4 rounds, else :loop-widen
   (let [s0 (deref ty-sub) p0 (ty-pend)
@@ -30248,6 +30301,48 @@
 ;; joins). Here the pending predicates' dependency graph is cut into strongly connected components, makers first; a
 ;; component that reads no variable made outside itself is a closed system, so its least fixpoint is its own.
 (defn ty-cyc-vec [m] (reduce (fn [a kv] (conj a (nth kv 0))) [] m))
+;; The same variables as a vector, in the order they are met, each once: what ty-cyc-vec gives for a map of up to eight
+;; (a small map reads back in the order it was written). Past eight the callers take the map's own order through
+;; ty-cyc-vec. MEASURED 2026-12-15, pair f63a97a84f497974, w5-collect-pairs alone: ty-cyc-closed-set 58 of 461
+;; inference samples, 16 of them the map-to-vector reduce and 13 the two maps.
+(declare ty-vvec-into)
+(defn ty-vvec-from [v from acc]
+  (loop [i from a acc] (if (< i (count v)) (recur (+ i 1) (ty-vvec-into (nth v i) a)) a)))
+(defn ty-vvec-into [t acc]   ;; ty-vset-into's walk, onto a vector
+  (cond
+    (string? t) (if (= (.charCodeAt t 0) 116) (if (ty-in? acc t) acc (conj acc t)) acc)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0 a acc] (if (< i (count ps)) (recur (+ i 1) (ty-vvec-into (nth (nth ps i) 1) a)) a)))
+        (= h ":fn")
+        (loop [i 1 a acc]
+          (if (< i (count t))
+            (let [ar (nth t i)
+                  a2 (ty-vvec-from (nth ar 0) 0 a)
+                  a3 (if (nil? (nth ar 1)) a2 (ty-vvec-into (nth ar 1) a2))]
+              (recur (+ i 1) (ty-vvec-into (nth ar 2) a3)))
+            a))
+        (or (= h ":any") (= h ":struct") (= h ":key")) acc
+        (= h ":Arith") (ty-vvec-from t 2 acc)
+        (= h ":Call") (ty-vvec-into (nth t 3) (if (nil? (nth t 2)) acc (ty-vvec-from (nth t 2) 0 acc)))
+        :else (ty-vvec-from t 1 acc)))
+    :else acc))
+(defn ty-pred-ins-vec [p]   ;; ty-pred-ins-into's variables as a vector, in ty-cyc-vec's order
+  (let [h (nth p 0)
+        v (if (= h ":Call")
+            (if (nil? (nth p 2)) [] (ty-vvec-from (nth p 2) 0 []))
+            (let [ix (ty-out-ix h)]
+              (loop [i (if (= h ":Arith") 2 1) a []]
+                (if (< i (count p))
+                  (recur (+ i 1) (if (if (nil? ix) true (not (= i ix))) (ty-vvec-into (nth p i) a) a))
+                  a))))]
+    (if (< 8 (count v)) (ty-cyc-vec (ty-pred-ins-into p {})) v)))
+(defn ty-term-vvec [t]   ;; ty-vset-into's variables of one term as a vector, in ty-cyc-vec's order
+  (if (string? t)
+    (if (= (.charCodeAt t 0) 116) [t] [])
+    (let [v (ty-vvec-into t [])] (if (< 8 (count v)) (ty-cyc-vec (ty-vset-into t {})) v))))
 (defn ty-cyc-makers [iv prod]   ;; the predicates that output the variables iv, each once
   (loop [j 0 seen {} out []]
     (if (< j (count iv))
@@ -30273,9 +30368,9 @@
 (defn ty-cyc-closed? [ms in-grp prod]
   (loop [i 0]
     (if (< i (count ms))
-      (if (ty-cyc-inside? (ty-cyc-vec (ty-pred-ins-into (nth ms i) {})) in-grp prod) (recur (+ i 1)) false)
+      (if (ty-cyc-inside? (ty-pred-ins-vec (nth ms i)) in-grp prod) (recur (+ i 1)) false)
       true)))
-(defn ty-cyc-back! [s0 p0 ss0] (reset! ty-sub s0) (reset! ty-preds p0) (reset! ty-ss ss0))
+(defn ty-cyc-back! [s0 p0 ss0] (reset! ty-sub s0) (reset! ty-preds p0) (reset! ty-ss ss0) (reset! ty-seen nil))
 (defn ty-cyc-bind! [cv g]   ;; g nil: the widening
   (loop [i 0]
     (when (< i (count cv))
@@ -30486,8 +30581,8 @@
             (if (< k m)
               (let [i (nth pd k)
                     z (ty-zonk-in sub (nth ps i)) h (nth z 0) ix (ty-out-ix h) call (= h ":Call")
-                    iv (ty-cyc-vec (ty-pred-ins-into z {}))
-                    ov (if (if (nil? ix) true call) [] (ty-cyc-vec (ty-vset-into (nth z ix) {})))]   ;; a call makes nothing: it never fires
+                    iv (ty-pred-ins-vec z)
+                    ov (if (if (nil? ix) true call) [] (ty-term-vvec (nth z ix)))]   ;; a call makes nothing: it never fires
                 (recur (+ k 1) (assoc ins i iv) (if (= 0 (count ov)) outs (assoc outs i ov))
                        (loop [j 0 m2 mk] (if (< j (count ov)) (recur (+ j 1) (let [c (get m2 (nth ov j))] (assoc m2 (nth ov j) (if (nil? c) [i] (conj c i))))) m2))
                        (loop [j 0 m2 wat] (if (< j (count iv)) (recur (+ j 1) (let [c (get m2 (nth iv j))] (assoc m2 (nth iv j) (if (nil? c) [i] (conj c i))))) m2))
@@ -31369,7 +31464,10 @@
   (let [nm (nth c 1) args (nth c 2) r (nth c 3)
         peer (get mono nm)
         e (get (deref ty-env) nm)]
-    (when (some? (deref ty-deps)) (reset! ty-deps (assoc (deref ty-deps) nm (if (nil? e) 0 (let [v (:v e)] (if (nil? v) -1 v))))))
+    (let [ds (deref ty-deps)]   ;; written when it changes: a callee called twenty times is one row
+      (when (some? ds)
+        (let [dv (if (nil? e) 0 (let [v (:v e)] (if (nil? v) -1 v)))]
+          (when (not (= (get ds nm) dv)) (reset! ty-deps (assoc ds nm dv))))))
     (cond
       (some? peer) (ty-unify! r (if (nil? args) peer (ty-apply-fn! peer args nm)))
       (if (some? e) (:dyn e) false) (ty-unify! r (ty-any [":dynamic" nm]))
@@ -31402,10 +31500,12 @@
   (loop [i 0]
     (let [ps (deref ty-preds)]
       (when (< i (count ps))
-        (let [p (nth ps i) st (deref ty-ss)]
-          (when (if (= (nth p 0) ":Call") (nil? (get (nth st 4) i)) false)
-            (reset! ty-ss [(nth st 0) (nth st 1) (nth st 2) (nth st 3) (assoc (nth st 4) i true) (+ (nth st 5) 1)])
-            (ty-resolve-call! mono p)))
+        (let [p (nth ps i)]
+          (when (= (nth p 0) ":Call")   ;; the solver's memory is read for a call only
+            (let [st (deref ty-ss)]
+              (when (nil? (get (nth st 4) i))
+                (reset! ty-ss [(nth st 0) (nth st 1) (nth st 2) (nth st 3) (assoc (nth st 4) i true) (+ (nth st 5) 1)])
+                (ty-resolve-call! mono p)))))
         (recur (+ i 1))))))
 (defn ty-resolve-calls! [mono]   ;; every [:Call …] against the SCC peers (mono), then the env, else :no-summary
   (if (ty-exact?) (ty-resolve-calls-all! mono) (ty-resolve-calls-live! mono)))
