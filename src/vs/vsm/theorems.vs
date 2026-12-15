@@ -365,7 +365,7 @@
                            (VsM.EnvTy.set (VsM.S.heap s) env G i v t0 o he h1
                                           (VsM.ValTy.narrow (VsM.S.heap s) v t0 h2 ht1))
                            hh)))
-              (inr [hf1] (rw hf1) (exact (ih G b t r env s hb he hh))))))))))))
+              (inr [hf1] (rw hf1) (exact (ih G b t r env s hb he hh)))))))))))
 
     (theorem VsM.sound_ev [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, hp (VsM.ProgOk p), n Nat]
       (forall [G VsM.Ctx, e VsM.E, t VsM.Ty, r VsM.Row, env (List VsM.V), s VsM.S]
