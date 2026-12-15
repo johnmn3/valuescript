@@ -296,13 +296,13 @@
 
 (defn resolve-files
   "[[abs path, logical, base] …] for set names (core, universe) or <path>=<logical> specs (mint-records resolve_files),
-   with its two refusals"
-  [repo cwd specs]
+   with its two refusals. root: the language's checkout (src/vs/core.vs under it)"
+  [root cwd specs]
   (let [files (reduce (fn [acc s]
                         (let [eq (mp/index-of s "=" 0)]
                           (cond (>= eq 0) (let [path (.slice s 0 eq)] (conj acc [(normpath cwd path) (.slice s (inc eq)) (basename path)]))
-                                (= s "core") (conj acc [(str repo "/vs/src/vs/core.vs") "src/vs/core.vs" "core.vs"])
-                                (= s "universe") (into acc (map (fn [l] [(str repo "/vs/" l) l (basename l)]) universe))
+                                (= s "core") (conj acc [(str root "/src/vs/core.vs") "src/vs/core.vs" "core.vs"])
+                                (= s "universe") (into acc (map (fn [l] [(str root "/" l) l (basename l)]) universe))
                                 :else (fail (str "mint-records: unknown set or spec " (text/quote-str s)
                                                  " (sets: core, universe; or <path>=<logical>)")))))
                       [] specs)]
@@ -559,9 +559,13 @@
   [tree cwd args]
   (let [t-all (System/currentTimeMillis)
         repo (let [i (last-byte-of tree "/")] (if (<= i 0) "/" (.slice tree 0 i)))
+        ;; the checkout: tree itself when it holds the language (this repository's layout since 2026-11-17), else REPO/vs (the
+        ;; atom.broker nesting). MEASURED before (2026-12-15, the re-stamp of pair 9a1914f9 from a worktree named pin-wt):
+        ;; `no builder at …/scratchpad/vs/src/vs/kernel/wasm/valuescript.wasm` — the mint worked only from a tree named vs
+        root (if (exists? (str tree "/src/vs/core.vs")) tree (str repo "/vs"))
         work (normpath cwd (nth args 0)) out-root (normpath cwd (nth args 1))
         [builder jobs serial fresh into partition specs]
-        (loop [i 2 builder (str repo "/vs/src/vs/kernel/wasm/valuescript.wasm") jobs 4 serial (= (System/getenv "VS_MINT") "serial")
+        (loop [i 2 builder (str root "/src/vs/kernel/wasm/valuescript.wasm") jobs 4 serial (= (System/getenv "VS_MINT") "serial")
                fresh false into false partition false specs []]
           (if (< i (count args))
             (let [x (nth args i)]
@@ -591,7 +595,7 @@
       (fail (str "mint-records: " out-root " is not empty — refusing (a mint tree is a whole product; pass "
                  "--into-existing for per-def replacement)")))
     (mp/mkdir! work)
-    (let [files (resolve-files repo cwd specs)
+    (let [files (resolve-files root cwd specs)
           bsha (sha-file builder)
           vsdir (if (exists? (str repo "/vs/toolchain/records.py")) (str repo "/vs") tree)
           rs (str work "/root-serial")

@@ -26327,22 +26327,48 @@
         (reduce (fn [a c] (ty-self-counts c self-slot self-name a)) acc2 (ty-children m))))))
 (defn form-count-or-0 [arr] (if (nil? arr) 0 (form-count arr)))
 
+;; Tarjan's SCCs over one state atom {:index :low :stack :on :out :ctr}, by plain calls: no closure. MEASURED before
+;; (pair 9a1914f9a95d4dc5, 2026-12-15 ~12:10 AM ET): every `vs run` stopped `RUN-TRIP form 0 vs.core/conj-slab-arm` at the
+;; session's dump (ty-close! -> ty-sccs). The letfn's visit closed over six atoms; in the linked builder a closure past four
+;; captures is packed through vs-vector (the adapter DIRECT/shape-6), whose host leg is the INTRINSIC stub — the trip
+;; backend.vs d-sc-wrap records for its own nine-capture closure. Pair 427bca2a7acd79af framed no fn through arm (1b) and
+;; never linked that call; 9a1914f9 (51157c1b803, arm (1b) framing again) does. ty-sccs and cost.infer/pass, the only callers of
+;; DIRECT/shape-6 -> vs-vector in that pair, by its call graph.
+(defn ty-scc-put! [st k v x] (reset! st (assoc (deref st) k (assoc (get (deref st) k) v x))))
+(defn ty-scc-get [st k v] (get (get (deref st) k) v))
+(defn ty-scc-visit! [st edges v]
+  (let [c (get (deref st) :ctr)]
+    (ty-scc-put! st :index v c)
+    (ty-scc-put! st :low v c)
+    (reset! st (assoc (deref st) :ctr (+ c 1)))
+    (reset! st (assoc (deref st) :stack (conj (get (deref st) :stack) v)))
+    (ty-scc-put! st :on v true)
+    (let [ws (let [e (get edges v)] (if (nil? e) [] e))]
+      (loop [i 0]
+        (when (< i (count ws))
+          (let [w (nth ws i)]
+            (cond (nil? (ty-scc-get st :index w))
+                  (do (ty-scc-visit! st edges w)
+                      (ty-scc-put! st :low v (min (ty-scc-get st :low v) (ty-scc-get st :low w))))
+                  (ty-scc-get st :on w)
+                  (ty-scc-put! st :low v (min (ty-scc-get st :low v) (ty-scc-get st :index w)))))
+          (recur (+ i 1)))))
+    (when (= (ty-scc-get st :low v) (ty-scc-get st :index v))
+      (loop [grp []]
+        (let [stk (get (deref st) :stack) w (nth stk (- (count stk) 1))]
+          (reset! st (assoc (deref st) :stack (ty-take stk (- (count stk) 1))))
+          (ty-scc-put! st :on w false)
+          (if (= w v)
+            (reset! st (assoc (deref st) :out (conj (get (deref st) :out) (conj grp w))))
+            (recur (conj grp w))))))
+    nil))
 (defn ty-sccs [nodes edges]   ;; Tarjan: nodes a vector, edges node -> vector of nodes; answers the SCCs callees first
-  (let [index (atom {}) low (atom {}) stack (atom []) on (atom {}) out (atom []) ctr (atom 0)]
-    (letfn [(visit [v]
-              (swap! index assoc v (deref ctr)) (swap! low assoc v (deref ctr)) (swap! ctr (fn [x] (+ x 1)))
-              (swap! stack conj v) (swap! on assoc v true)
-              (doseq [w (let [e (get edges v)] (if (nil? e) [] e))]
-                (cond (nil? (get (deref index) w)) (do (visit w) (swap! low assoc v (min (get (deref low) v) (get (deref low) w))))
-                      (get (deref on) w) (swap! low assoc v (min (get (deref low) v) (get (deref index) w)))))
-              (when (= (get (deref low) v) (get (deref index) v))
-                (loop [grp []]
-                  (let [st (deref stack) w (nth st (- (count st) 1))]
-                    (reset! stack (ty-take st (- (count st) 1)))
-                    (swap! on assoc w false)
-                    (if (= w v) (swap! out conj (conj grp w)) (recur (conj grp w)))))))]
-      (doseq [v nodes] (when (nil? (get (deref index) v)) (visit v))))
-    (deref out)))
+  (let [st (atom {:index {} :low {} :stack [] :on {} :out [] :ctr 0})]
+    (loop [i 0]
+      (when (< i (count nodes))
+        (let [v (nth nodes i)] (when (nil? (ty-scc-get st :index v)) (ty-scc-visit! st edges v)))
+        (recur (+ i 1))))
+    (get (deref st) :out)))
 
 (defn ty-gen-arity-mono [cx a mono]   ;; an arity against its monomorphic [params rest ret]
   (let [ps (ty-kids (.-params a))
