@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/eo-trace?
+source src/vs/analyzer.vs
+span sha256:ee00395258bfb9ef68918993fbc14c7470e746ec708c862f73cfc593443cabf7 159
+module fn fn.wasm sha256:b381309aa3d20b1c026a702f99ba40b24c94c70b6927a0c84f4c38713583ae4e 690 kind=1
+leaf fn 0 "vs.analyzer/eo-trace-on"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN_TRACE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

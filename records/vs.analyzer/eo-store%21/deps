@@ -1,0 +1,11 @@
++
+<
+=
+count
+nth
+vs.analyzer/eo-escape!
+vs.analyzer/eo-frame-cell?
+vs.analyzer/eo-hold!
+vs.analyzer/eo-minus-root
+vs.analyzer/eo-rehome!
+vs.macros/defn-core

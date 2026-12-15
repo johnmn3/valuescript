@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/eo-reuse-at?
+source src/vs/analyzer.vs
+span sha256:6f205b9f78be992fad6ccb2dc5e3515fc122f6d5ce6909c39a0fe06b3a4bb6f5 189
+module fn fn.wasm sha256:90f15484d936fa2cb873e702534dba72b8dee265b8462eb6ffdb2b81f02aa353 1278 kind=1
+leaf fn 0 "vs.analyzer/eo-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/eo-kind-find"
+leaf fn 9 "vs.analyzer/eo-sum-find"
+leaf fn 10 "nth"
+leaf fn 11 "reuse:"
+leaf fn 12 "str"
+inline vs.analyzer/eo-on?
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

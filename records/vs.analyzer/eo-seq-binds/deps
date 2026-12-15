@@ -1,0 +1,12 @@
++
+<
+=
+form-count
+form-nth
+form-vector?
+reader-keyword?
+vs.analyzer/eo-bind
+vs.analyzer/eo-ext
+vs.analyzer/eo-let-binds
+vs.analyzer/eo-walk
+vs.macros/defn-core

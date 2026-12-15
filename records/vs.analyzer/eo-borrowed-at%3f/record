@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/eo-borrowed-at?
+source src/vs/analyzer.vs
+span sha256:51f7fd3ba9f6ca3d7bc8caa1d9f27b254ec9af721be740540227fb04c4e831e3 320
+module fn fn.wasm sha256:0ba2283901f0acbe82df0752a4110fb4238822cd89c3eff5d2a31c968e1985cd 1528 kind=1
+leaf fn 0 "vs.analyzer/eo-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/eo-kind-find"
+leaf fn 9 "vs.analyzer/eo-sum-find"
+leaf fn 10 "nth"
+leaf fn 11 "count"
+inline vs.analyzer/eo-on?
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

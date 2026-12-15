@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/eo-step!
+source src/vs/analyzer.vs
+span sha256:e30dfb0bfeccc43466dc29de3e1cfe290cf92c3f08ca61eca3a3ec35b438eeab 151
+module fn fn.wasm sha256:fd359a1b99b2a80894fd54ba8ec79f2a041c88fa57c55e37b0861e6f6b0b8750 518 kind=1
+leaf fn 0 "vs.analyzer/eo-fuel"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "less-than"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

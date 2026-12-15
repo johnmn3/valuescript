@@ -1,0 +1,25 @@
+# u3_rows groups modi/sb/inplace, single-thread: bin/vs compile (VS_SOURCEMAP=0) then vs-aot r.wasm <group>, tree ed8c6843460, 2026-12-14 8:02-8:07 PM ET
+# shipped = no VALUESCRIPT_PATH; p7 = VALUESCRIPT_PATH=<pair 7 link>/byform.wasm (builder 24a6f9417efb2d0d)
+TREE ed8c6843460 dirty=0
+pair7 byform 23635495
+COMPILE shipped START 8:02:36 PM ET
+COMPILE shipped rc 0 8:03:23 PM ET
+size 2593028
+E 844 23426 0 0
+RUN shipped modi rc 0 8:04:49 PM ET
+ROW shipped modi-shape(constructor) 93865
+RUN shipped sb rc 0 8:05:06 PM ET
+ROW shipped sb-vec-conj 6249
+RUN shipped inplace rc 0 8:05:24 PM ET
+ROW shipped floor(transient) 6249
+COMPILE p7 START 8:05:24 PM ET
+COMPILE p7 rc 0 8:05:54 PM ET
+size 2789561
+E 10702 414363 0 0
+RUN p7 modi rc 0 8:07:13 PM ET
+ROW p7 modi-shape(constructor) 19310
+RUN p7 sb rc 0 8:07:19 PM ET
+ROW p7 sb-vec-conj 6249
+RUN p7 inplace rc 0 8:07:27 PM ET
+ROW p7 floor(transient) 6249
+ALL END 8:07:27 PM ET

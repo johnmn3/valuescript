@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/zh-seed-pos
+source src/vs/analyzer.vs
+span sha256:33ec8cf43c53369ed2439d72d124b8a03ba42bba4046acbe90681ad8b6dc9490 821
+module fn fn.wasm sha256:12e6e1b0495856d9165959ad3c7aace16895f4f5ec3a50040a2f8bc807b3bf27 2125 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/zh-fresh-call?"
+leaf fn 3 "vs.analyzer/zh-mentions?"
+leaf fn 4 "vs.analyzer/form-set?"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

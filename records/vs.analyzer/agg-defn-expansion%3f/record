@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/agg-defn-expansion?
 source src/vs/analyzer.vs
-span sha256:7fc1fb2b0538ab906f5b490ec2a0881fa69485eede4dd69b202482227b41e285 992
-module fn fn.wasm sha256:61baefe79c133652e8208148f47f462530bdea9eebbbebbcbd64b6a18c02d52b 3863 kind=1
+span sha256:c7966fe67e32cf2f346ba99db20c03de5a1731ffc77934c8998db9dd204e76f7 1185
+module fn fn.wasm sha256:8e5e34d11b6984b2104a084b2c581cc1d008b8d575df1b94f0c236a0b181b3b6 4203 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "defn"
 leaf fn 2 "values-equal"
@@ -14,6 +14,7 @@ leaf fn 7 "fn"
 leaf fn 8 ""
 leaf fn 9 " "
 leaf fn 10 "str"
+leaf fn 11 "vs.analyzer/agg-defn-do-tail"
 inline vs.analyzer/agg-defn-tail-from
 inline vs.analyzer/agg-tail-str
 layout value

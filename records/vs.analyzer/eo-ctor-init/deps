@@ -1,0 +1,13 @@
++
+<
+=
+bit-and
+conj
+form-count
+form-list?
+form-nth
+vs.analyzer/eo-bare-sym-name
+vs.analyzer/eo-ctor-seen
+vs.analyzer/eo-vhas?
+vs.core/rt-supersede
+vs.macros/defn-core

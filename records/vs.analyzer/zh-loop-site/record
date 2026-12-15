@@ -1,38 +1,30 @@
 vs-record 1
 name vs.analyzer/zh-loop-site
 source src/vs/analyzer.vs
-span sha256:14557c45dc273d10972c48beecc2cf013ac5314c566c8a8661664162cfe1c2db 2488
-module fn fn.wasm sha256:4290e30af65e45ba3d046a30f65ee925f69261b324e7b9d3dbb80f934433baa3 6116 kind=1
+span sha256:02332f81649fae2450eb2a88455e5f3e83d6d2e6db55f080038d204f416a35a1 1081
+module fn fn.wasm sha256:32c0e9e5275bbeef750e979c0fc5c86a664a48cfe389e6cafb2ad44ec26b8ef2 2775 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.macros/add-binding-locals"
-leaf fn 4 "vs.analyzer/zh-init-ok?"
-leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/zh-read-ok?"
-leaf fn 8 "identity"
-leaf fn 9 "vs.analyzer/zh-site-vars"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "reset!"
-leaf fn 13 "vs.analyzer/zh-tail-body"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "transient"
-leaf fn 16 "clojure.core"
-leaf fn 17 "vs.reader-host/sym"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf fn 19 "vs.analyzer/make-list"
-leaf fn 20 "vs.analyzer/zh-guard"
-leaf fn 21 "vs.analyzer/form-set?"
-leaf fn 22 "if"
-leaf fn 23 "vs.analyzer/zh-seed-test"
-leaf fn 24 "vs.analyzer/accumulator-4"
-inline vs.analyzer/zh-binds?
-inline vs.analyzer/zh-empty-lit?
-inline vs.analyzer/zh-half
+leaf fn 3 "vs.analyzer/zh-seed-pos"
+leaf fn 4 "vs.analyzer/zh-n"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "reset!"
+leaf fn 8 "zh__seed"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "vs.macros/add-binding-locals"
+leaf fn 17 "vs.analyzer/zh-loop-site-at"
+leaf fn 18 "let"
+leaf fn 19 "vs.analyzer/accumulator-3"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
-inline vs.analyzer/zh-sym
+inline vs.analyzer/zh-seed-sym
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

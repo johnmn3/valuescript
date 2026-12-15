@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/eo-defn-parts
+source src/vs/analyzer.vs
+span sha256:2c4f1cd3bda0e54f8b3cbb05ad0255fb4a6ac1ed32478609e7cdc3549ef7da96 756
+module fn fn.wasm sha256:418af0d3f0f845768e503bd1195e418b573d6a81a8f169f2589c2f867765a07b 2597 kind=1
+leaf fn 0 "vs.analyzer/f6-row-defn-parts"
+leaf fn 1 "vs.analyzer/f6-row-hn"
+leaf fn 2 "defn"
+leaf fn 3 "values-equal"
+leaf fn 4 "defn-"
+leaf fn 5 "form-count"
+leaf fn 6 "js-nth"
+leaf fn 7 "do"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/accumulator-1"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "vs.analyzer/accumulator-2"
+leaf fn 13 "vs.analyzer/make-vector"
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-onto
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

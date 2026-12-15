@@ -1,0 +1,95 @@
+# The bare-spelling fix (eo-core-call hands on the spelling a bare leaf's class came from), checked in one fresh
+# dev-image session, with core.vs scanned twice: with the fix, and with the old eo-core-call redefined in the session.
+# 2026-12-12, 5:06:19-5:13:31 AM ET: rc=0 wall=431s (no native compile). 276 passed, 0 failed.
+# Tree: ts/unit-3 at 072b08a58 (the section is src/vs/analyzer.vs lines 7550-9926; the roster is the section's own,
+# 378 rows; no eic file is loaded).
+# Image and command: session-roster67.txt's; the same four scan inputs; eo8.vs (session-roster353).
+# R 247-249: core.vs with the fix: the scan, the 30 most-read unknown names, and four summaries
+# (prog--constantly--1, prog--get--3, -c2-get3, prog--get--2). R 251-253: the same after the old eo-core-call (r29's,
+# 7c9b846ac) is redefined. The fix is redefined before the tests, which run on it.
+
+## 1. requests after the section (each line one eval; `ns X` is (in-ns 'X); `forms F` is one eval per top-level form)
+forms shim.vs
+forms eo4b.vs
+forms eo5.vs
+forms eo6.vs
+forms eo8.vs
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/core.vs" "vs.core"))
+raw (eo-unk-top 30)
+raw (str (vec (map (fn [p] (let [s (eo-summary-of (nth p 0) (nth p 1))] (if (nil? s) "nil" (eo-lines s)))) [["vs.core/prog--constantly--1" 1] ["vs.core/prog--get--3" 3] ["vs.core/-c2-get3" 3] ["vs.core/prog--get--2" 2]])))
+raw (defn eo-core-call [f nm env] (let [c (eo-core-class nm)] (eo-class-call f nm (if (= c 0) (eo-bare-class nm) c) env)))
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/core.vs" "vs.core"))
+raw (eo-unk-top 30)
+raw (str (vec (map (fn [p] (let [s (eo-summary-of (nth p 0) (nth p 1))] (if (nil? s) "nil" (eo-lines s)))) [["vs.core/prog--constantly--1" 1] ["vs.core/prog--get--3" 3] ["vs.core/-c2-get3" 3] ["vs.core/prog--get--2" 2]])))
+raw (defn eo-core-call [f nm env] (let [c (eo-core-class nm)] (if (= c 0) (let [q (eo-bare-name nm)] (eo-class-call f q (eo-intrinsic-class q) env)) (eo-class-call f nm c env))))
+raw (reset! eo-table nil)
+forms t/eff.vs
+raw (do (representative-rows) (tsh-report "representative-rows"))
+raw (do (cells-through-params-and-vars) (tsh-report "cells-through-params-and-vars"))
+raw (do (latent-rows-instantiate-at-the-call) (tsh-report "latent-rows-instantiate-at-the-call"))
+raw (do (unknown-callees-are-any) (tsh-report "unknown-callees-are-any"))
+raw (do (a-frame-local-cell-is-masked) (tsh-report "a-frame-local-cell-is-masked"))
+raw (do (multi-arity-rows-are-per-arity) (tsh-report "multi-arity-rows-are-per-arity"))
+raw (do (the-gates-answers-are-reproduced) (tsh-report "the-gates-answers-are-reproduced"))
+raw (do (the-deliberate-differences) (tsh-report "the-deliberate-differences"))
+raw (do (summary-lines-round-trip) (tsh-report "summary-lines-round-trip"))
+raw (do (the-line-text-is-fixed) (tsh-report "the-line-text-is-fixed"))
+raw (do (the-intrinsic-roster) (tsh-report "the-intrinsic-roster"))
+raw (do (a-bare-leaf-reads-its-namespaces-row) (tsh-report "a-bare-leaf-reads-its-namespaces-row"))
+raw (do (a-bare-core-leaf-reads-vs-cores-row) (tsh-report "a-bare-core-leaf-reads-vs-cores-row"))
+raw (str (vec (map (fn [n] (an/eo-lines (an/eo-summary leaf-sums (str "u3.leaf/" n)))) ["fc" "fc0" "nmd" "nmd0" "pl" "pl0" "kt" "kt0"])))
+forms t/own.vs
+raw (do (param-modes-and-results) (tsh-report "param-modes-and-results"))
+raw (do (a-recursive-group-reaches-a-fixed-point) (tsh-report "a-recursive-group-reaches-a-fixed-point"))
+raw (do (binding-classes) (tsh-report "binding-classes"))
+raw (do (a-returned-binding-makes-a-fresh-result) (tsh-report "a-returned-binding-makes-a-fresh-result"))
+raw (do (own-of-and-param-use) (tsh-report "own-of-and-param-use"))
+raw (do (every-fn-answers-clojures) (tsh-report "every-fn-answers-clojures"))
+forms t/cm_pre.vs
+forms t/cm.vs	(def modi-src	;; the relative pin
+raw (do (the-modi-state-is-local) (tsh-report "the-modi-state-is-local"))
+raw (str (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/step")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/modi-shape")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/new-st")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/grew")))
+ns vs.analyzer
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/reader.vs" "vs.reader"))
+raw (eo-unk-top 12)
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/macros.vs" "vs.macros"))
+raw (eo-unk-top 14)
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/analyzer.vs" "vs.analyzer"))
+raw (eo-unk-top 12)
+
+## 2. answers (every answer that is not a bare `-`). No test failure. No E row.
+R 230  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+R 247 SCAN vs.core forms=3196 defs=2840 fns=2833 entries=2837 any=2259 top=301 pure=542 ms=41138 slowest=vs.core/prog-h-xfc-sum:302ms
+R 248 UNK total=3108 distinct=728 prog-h-throwable×202 num-equals×127 rt-var-find×120 i32×94 rt-var-set!×75 rt-str1×61 rt-items×51 rt-write×51 i64×44 prog-h-class-name×41 line-view?×39 prog-h-iface-method×33 rt-epoch-unpin×33 flat-map?×33 prog-h-tuple?×32 rt-atom-meta-get×32 cons-cell×28 prog-h-reduced?×28 prog-h-cast-error×27 vs-pr-str×26 rt-kstat-free×23 rt-atom-mark!×22 -c2-get3×21 -c2-assoc3×20 prog--str--2×20 rt-var-put-absent!×20 -c2-nth2×19 rt-epoch-pin×19 cons-rest×18 rt-try0×17
+R 249 [["effect 1 alloc" "own 1 s -> fresh"] ["effect 3 any" "own 3 s,s,s -> shared"] ["effect 3 any" "own 3 s,s,s -> shared"] ["effect 2 any" "own 2 s,s -> shared"]]
+R 251 SCAN vs.core forms=3196 defs=2840 fns=2833 entries=2837 any=2259 top=301 pure=541 ms=39810 slowest=vs.core/prog-h-xfc-sum:293ms
+R 252 UNK total=3108 distinct=728 prog-h-throwable×202 num-equals×127 rt-var-find×120 i32×94 rt-var-set!×75 rt-str1×61 rt-items×51 rt-write×51 i64×44 prog-h-class-name×41 line-view?×39 prog-h-iface-method×33 rt-epoch-unpin×33 flat-map?×33 prog-h-tuple?×32 rt-atom-meta-get×32 cons-cell×28 prog-h-reduced?×28 prog-h-cast-error×27 vs-pr-str×26 rt-kstat-free×23 rt-atom-mark!×22 -c2-get3×21 -c2-assoc3×20 prog--str--2×20 rt-var-put-absent!×20 -c2-nth2×19 rt-epoch-pin×19 cons-rest×18 rt-try0×17
+R 253 [["effect 1 alloc latent=0" "own 1 c -> fresh"] ["effect 3 any" "own 3 s,s,s -> shared"] ["effect 3 any" "own 3 s,s,s -> shared"] ["effect 2 any" "own 2 s,s -> shared"]]
+R 284 representative-rows: 14 passed, 0 failed []
+R 285 cells-through-params-and-vars: 5 passed, 0 failed []
+R 286 latent-rows-instantiate-at-the-call: 6 passed, 0 failed []
+R 287 unknown-callees-are-any: 8 passed, 0 failed []
+R 288 a-frame-local-cell-is-masked: 6 passed, 0 failed []
+R 289 multi-arity-rows-are-per-arity: 2 passed, 0 failed []
+R 290 the-gates-answers-are-reproduced: 38 passed, 0 failed []
+R 291 the-deliberate-differences: 4 passed, 0 failed []
+R 292 summary-lines-round-trip: 36 passed, 0 failed []
+R 293 the-line-text-is-fixed: 4 passed, 0 failed []
+R 294 the-intrinsic-roster: 99 passed, 0 failed []
+R 295 a-bare-leaf-reads-its-namespaces-row: 5 passed, 0 failed []
+R 296 a-bare-core-leaf-reads-vs-cores-row: 5 passed, 0 failed []
+R 297 [["effect 1 alloc" "own 1 s -> fresh"] ["effect 1 alloc" "own 1 s -> fresh"] ["effect 2 -" "own 2 b,b -> scalar"] ["effect 2 -" "own 2 b,b -> scalar"] ["effect 1 -" "own 1 b -> scalar"] ["effect 1 -" "own 1 b -> scalar"] ["effect 1 -" "own 1 b -> scalar"] ["effect 1 -" "own 1 b -> scalar"]]
+R 318 param-modes-and-results: 8 passed, 0 failed []
+R 319 a-recursive-group-reaches-a-fixed-point: 1 passed, 0 failed []
+R 320 binding-classes: 9 passed, 0 failed []
+R 321 a-returned-binding-makes-a-fresh-result: 1 passed, 0 failed []
+R 322 own-of-and-param-use: 10 passed, 0 failed []
+R 323 every-fn-answers-clojures: 6 passed, 0 failed []
+R 332 the-modi-state-is-local: 9 passed, 0 failed []
+R 333 ["effect 2 alloc,read-cell,write-cell r:p0.depth r:p0.sk w:p0.code w:p0.depth w:p0.sk" "own 2 b,s -> alias:0.code.@"]["effect 1 alloc,read-cell,write-cell" "own 1 c -> fresh"]["effect 1 alloc" "own 1 c -> fresh"]["effect 1 read-cell,write-cell r:p0.depth r:p0.sk w:p0.depth" "own 1 b -> shared"]
+R 335 SCAN vs.reader forms=127 defs=123 fns=115 entries=115 any=52 top=4 pure=26 ms=1914 slowest=vs.reader/vs-cond-read-select:156ms
+R 336 UNK total=118 distinct=69 reader-keyword×12 __vs-makeMap×6 vs-skip-whitespace×5 skip-sentinel×5 vs-read-form×4 prog-h-throwable×4 int-max×4 splice-wrap×4 bigint-literal×3 rt-int-token×3 splice-unwrap×2 vs-read-meta×2
+R 337 SCAN vs.macros forms=645 defs=633 fns=630 entries=633 any=194 top=5 pure=402 ms=18062 slowest=vs.macros/expand-by-name:588ms
+R 338 UNK total=135 distinct=56 -f1-recur×13 shape-walk×10 -wc-norm×8 keyword-ns×7 -f1-covered?×7 purity-infer×7 -make-map×4 rt-reader-meta-form×4 -val-eq×3 runtime-atom×3 is-transducible?×3 auto-walk-form×3 -f1-subst×3 -f1-body×3
+R 339 SCAN vs.analyzer forms=1661 defs=1599 fns=1519 entries=1519 any=996 top=68 pure=456 ms=66231 slowest=vs.analyzer/vs-analyze:5600ms
+R 340 UNK total=4344 distinct=606 accumulator-2×518 accumulator-3×418 accumulator-4×244 accumulator-push×217 accumulator-1×212 vs-analyze×144 wit-name×139 nsc-name×108 nsc-defs-has?×79 __vs-jsConcat×67 wit-kind×60 add-binding-locals×47

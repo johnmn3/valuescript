@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/eo-oc-parts
+source src/vs/analyzer.vs
+span sha256:71f3d761ae3041f4bdc970ae2b98b3d15666b3f53d0a38087bd651febc530dd4 801
+module fn fn.wasm sha256:7a313fc82a642c350bac1188b51a5ed9d7fca0fbea3615d7f07871df43ca9c8a 3955 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "/"
+leaf fn 2 "str"
+leaf fn 3 "vs.analyzer/agg-defs"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "--vs-redef/"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 8 "vs.analyzer/eo-borrowed-at?"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "values-equal"
+leaf fn 12 "identity"
+leaf fn 13 "\x02:dynamic"
+leaf fn 14 "\x02:macro"
+leaf fn 15 "\x02:twice-defined"
+leaf fn 16 "vs.analyzer/eo-defn-parts"
+leaf fn 17 "vs.analyzer/zh-param-at"
+inline vs.analyzer/eo-bare-sym-name
+inline vs.analyzer/f6-direct-def-ent
+inline vs.analyzer/f6-direct-flag?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

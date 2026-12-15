@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/eo-bound-names
+source src/vs/analyzer.vs
+span sha256:748543bfbde7e939fa4caa8ffe981634f194d7c95f153191eb1370299db5ecae 1513
+module fn fn.wasm sha256:1d1095675e58bda0ae2a264272bd77b76f8b01128c261571942da42fd7116d5e 4960 kind=1
+leaf fn 0 "vs.analyzer/eo-pattern-names"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/eo-bound-names"
+leaf fn 4 "catch"
+leaf fn 5 "values-equal"
+leaf fn 6 "less-than"
+leaf fn 7 "as->"
+leaf fn 8 "fn"
+leaf fn 9 "fn*"
+leaf fn 10 "letfn"
+leaf fn 11 "identity"
+leaf fn 12 "quote"
+inline vs.analyzer/eo-bare-sym-name
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

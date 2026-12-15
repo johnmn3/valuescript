@@ -1,0 +1,41 @@
+vs-record 1
+name vs.analyzer/eo-swap
+source src/vs/analyzer.vs
+span sha256:68f3cf73ae1a7f79e9ef1dae24d5d5e70a790f1ee6e4b29cced00238be9f0c17 812
+module fn fn.wasm sha256:58f4921863ba740bc2551733ab65307f3bac2ef53f835511fb9f61852d9d7419 2335 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/eo-lab"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/eo-walk"
+leaf fn 8 "vs.analyzer/eo-fate!"
+leaf fn 9 "vs.analyzer/eo-unknown"
+leaf fn 10 "vs.analyzer/eo-site"
+leaf fn 11 "vs.analyzer/eo-sites"
+leaf fn 12 "count"
+leaf fn 13 "nth"
+leaf fn 14 "vs.analyzer/eo-root-make!"
+leaf fn 15 "conj"
+leaf fn 16 "eo--content"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "vs.analyzer/accumulator-2"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "vs.analyzer/make-list"
+leaf fn 21 "w"
+leaf fn 22 "vs.analyzer/eo-cell!"
+leaf fn 23 "values-equal"
+leaf fn 24 "vs.analyzer/eo-rph-add!"
+leaf fn 25 ""
+leaf fn 26 "vs.core/rt-vec-lit"
+leaf fn 27 "vs.analyzer/eo-store!"
+leaf fn 28 "@"
+leaf fn 29 "vs.analyzer/eo-ext"
+inline vs.analyzer/eo-of
+inline vs.analyzer/eo-rooted?
+inline vs.analyzer/eo-site-root!
+inline vs.analyzer/eo-unknown-call
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

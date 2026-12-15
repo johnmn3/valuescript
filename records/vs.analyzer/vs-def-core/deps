@@ -24,6 +24,7 @@ vs.analyzer/def-init-fn
 vs.analyzer/def-meta-form
 vs.analyzer/def-meta-kind
 vs.analyzer/def-var-meta-form
+vs.analyzer/eo-note-def-site!
 vs.analyzer/fn-form?
 vs.analyzer/form-vec
 vs.analyzer/lu-note-def!

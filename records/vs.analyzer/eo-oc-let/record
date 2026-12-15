@@ -1,0 +1,56 @@
+vs-record 1
+name vs.analyzer/eo-oc-let
+source src/vs/analyzer.vs
+span sha256:7fcc73cd9974c0434f03b2d1e0d2fa4edb08a3201f6f6ad3e4aeb65d8aded200 3145
+module fn fn.wasm sha256:4c12e68bcc71f0d2d0f08d1008211469e886c9f819680fdf253e3e35d7e46745 7798 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.analyzer/eo-oc-cand?"
+leaf fn 4 "name"
+leaf fn 5 "conj"
+leaf fn 6 "identity"
+leaf fn 7 "count"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/eo-oc-bad"
+leaf fn 10 "lookup-value"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.analyzer/eo-oc-memo"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.macros/add-binding-locals"
+leaf fn 16 "deref"
+leaf fn 17 "nth"
+leaf fn 18 "*"
+leaf fn 19 "vs.analyzer/eo-oc-check"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "transient"
+leaf fn 22 "clojure.core"
+leaf fn 23 "vs.reader-host/sym"
+leaf fn 24 "vs.analyzer/accumulator-2"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "vs.analyzer/reader-accum-push"
+leaf fn 27 "vs.analyzer/reader-map"
+leaf fn 28 "vs.analyzer/eo-oc-made"
+leaf fn 29 "vs.analyzer/eo-oc-vars"
+leaf fn 30 "vs.analyzer/eo-oc-rw"
+leaf fn 31 "vs.analyzer/eo-trace-on"
+leaf fn 32 "VS_OWN_TRACE"
+leaf fn 33 "System/getenv"
+leaf fn 34 "1"
+leaf fn 35 "owned cell "
+leaf fn 36 " "
+leaf fn 37 "str"
+leaf fn 38 "VS_OWN_TRACE "
+leaf fn 39 "println"
+inline vs.analyzer/eo-bare-sym-name
+inline vs.analyzer/eo-oc-bad!
+inline vs.analyzer/eo-oc-body
+inline vs.analyzer/eo-trace!
+inline vs.analyzer/eo-trace?
+inline vs.analyzer/eo-vhas?
+inline vs.analyzer/zh-binds?
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sym
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

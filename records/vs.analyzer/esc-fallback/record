@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/esc-fallback
+source src/vs/analyzer.vs
+span sha256:6173cb60af2c040ced0bfb050384eb79cbf46ff5802e5c0a8220f5c35017ecb6 693
+module fn fn.wasm sha256:f67aff302b1a1be1b0090d1908957a83c623ad8fead5d0708040ad1813232730 1677 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "values-equal"
+leaf fn 4 "count"
+leaf fn 5 "nth"
+leaf fn 6 "do"
+leaf fn 7 "vs.analyzer/reader-symbol"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "vs.analyzer/mx-acc-onto"
+inline vs.analyzer/esc-l
+inline vs.analyzer/esc-name-in?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

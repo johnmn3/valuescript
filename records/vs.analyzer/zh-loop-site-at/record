@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/zh-loop-site-at
+source src/vs/analyzer.vs
+span sha256:aeaf328fb86b9692160a81f55c83cddf62c2be3bf70043446f0940c9267356fd 2491
+module fn fn.wasm sha256:4290e30af65e45ba3d046a30f65ee925f69261b324e7b9d3dbb80f934433baa3 6116 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.macros/add-binding-locals"
+leaf fn 4 "vs.analyzer/zh-init-ok?"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/zh-read-ok?"
+leaf fn 8 "identity"
+leaf fn 9 "vs.analyzer/zh-site-vars"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/zh-tail-body"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "transient"
+leaf fn 16 "clojure.core"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "vs.analyzer/accumulator-2"
+leaf fn 19 "vs.analyzer/make-list"
+leaf fn 20 "vs.analyzer/zh-guard"
+leaf fn 21 "vs.analyzer/form-set?"
+leaf fn 22 "if"
+leaf fn 23 "vs.analyzer/zh-seed-test"
+leaf fn 24 "vs.analyzer/accumulator-4"
+inline vs.analyzer/zh-binds?
+inline vs.analyzer/zh-empty-lit?
+inline vs.analyzer/zh-half
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-onto
+inline vs.analyzer/zh-sym
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

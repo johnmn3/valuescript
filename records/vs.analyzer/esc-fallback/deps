@@ -1,0 +1,16 @@
++
+-
+<
+=
+bit-and
+form-count
+form-nth
+vs.analyzer/accumulator-2
+vs.analyzer/esc-l
+vs.analyzer/esc-name-in?
+vs.analyzer/make-vector
+vs.analyzer/mx-acc-onto
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
+vs.macros/defn-core

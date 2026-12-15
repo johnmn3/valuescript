@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/eo-rh-add!
+source src/vs/analyzer.vs
+span sha256:bd50f216d8816641e1fbcee782217502a3ea6f735e2c4143e61cf69ed877e1ea 201
+module fn fn.wasm sha256:c3c85783dd6914ef214e2e6f1993985b7af5c56544b1f7fa9f6b2be08f924115 1310 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/eo-rh"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "nth"
+leaf fn 5 "count"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "reset!"
+inline vs.analyzer/eo-vhas?
+inline vs.analyzer/eo-vset
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

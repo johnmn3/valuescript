@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/eo-fuel
+source src/vs/analyzer.vs
+span sha256:6d2a0f75f465c64c0115aa47bc9571f6c0038b7ba5b60eed6d64c05d3ea0e350 22
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+layout none
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

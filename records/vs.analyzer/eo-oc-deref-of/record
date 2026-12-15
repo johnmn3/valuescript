@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/eo-oc-deref-of
+source src/vs/analyzer.vs
+span sha256:2629cf24046fffbbbfddec060b54cf96da622b48f96c9f0940cdce11fe49e151 212
+module fn fn.wasm sha256:bc1ec8db6f890db530f72bb7ba102ef088a1507ebd1066740dd36a12015d118b 1373 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "clojure.core"
+leaf fn 4 "deref"
+leaf fn 5 "vs.analyzer/eo-oc-key-of"
+inline vs.analyzer/eo-core-hn
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,29 @@
+# F1's gate beside the projection, row by row. Dev-image session (valuescript-dev.wasm of tree 33b8180c6), 2026-12-11,
+# 4:08 PM ET (the first 13 rows, one request) and 4:12 PM ET (the rest, a request each).
+# each row: <form> => f1 (f1-purity form (f1-locals0) (nsc-new nil)) / arg (f1-arg-purity ...) / eo (eo-purity-of-form form)
+# (the session cuts a long answer: the first request's text ends inside its 14th row, which the second run repeats)
+(+ 1 2) => f1 pure / arg unknown / eo pure
+(conj [] 1) => f1 pure / arg unknown / eo pure
+(str "a" 1) => f1 pure / arg unknown / eo pure
+(let [x 1] (* x x)) => f1 pure / arg unknown / eo pure
+(reduce + 0 (range 10)) => f1 unknown / arg unknown / eo pure
+(map inc [1 2]) => f1 pure / arg unknown / eo pure
+(fn [x] (inc x)) => f1 pure / arg pure / eo pure
+(quote (println 1)) => f1 pure / arg unknown / eo pure
+(swap! a inc) => f1 impure / arg unknown / eo impure
+(println 1) => f1 impure / arg unknown / eo impure
+(do (prn 1) 2) => f1 impure / arg unknown / eo impure
+(throw (ex-info "x" {})) => f1 impure / arg unknown / eo impure
+(map println [1 2]) => f1 impure / arg unknown / eo impure
+(rand) => f1 impure / arg unknown / eo impure
+(fn [x] (println x)) => f1 impure / arg impure / eo impure
+(if (pos? 1) :a (vswap! v inc)) => f1 impure / arg unknown / eo impure
+(deref a) => f1 unknown / arg unknown / eo unknown
+(foo 1) => f1 unknown / arg unknown / eo unknown
+(fn [g] (g 1)) => f1 unknown / arg unknown / eo unknown
+(let [v (volatile! 0)] (vswap! v inc) @v) => f1 impure / arg unknown / eo pure
+(reduce + 0 (range 10)) => f1 unknown / arg unknown / eo pure
+(reduce + 0 [1 2]) => f1 unknown / arg unknown / eo pure
+(mapv inc [1 2]) => f1 pure / arg unknown / eo pure
+(fn [x] (inc x)) => f1 pure / arg pure / eo pure
+(swap! a inc) => f1 impure / arg unknown / eo impure

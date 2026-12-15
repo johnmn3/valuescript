@@ -6,6 +6,7 @@ form-nth
 nil?
 not
 reader-symbol-name
+vs.analyzer/eo-borrowed-at?
 vs.analyzer/lu-encl
 vs.analyzer/lu-in-a-vector?
 vs.analyzer/lu-max
