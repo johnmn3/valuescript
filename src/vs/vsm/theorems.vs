@@ -997,11 +997,11 @@
             (And (VsM.TallyInv (VsM.Out.heap o)) (And (VsM.NoFreeWhileHeld (VsM.Out.trace o)) (VsM.Balanced H o)))))
       (have hk (VsM.Keeps (VsM.S.mk H VsM.Cost.zero List.nil) (VsM.ev p g h s n env e (VsM.S.mk H VsM.Cost.zero List.nil)))
         (exact (VsM.keeps_ev p g h s hp n G e t r env (VsM.S.mk H VsM.Cost.zero List.nil) ht he hh)))
-      (have hp0 (Eq (VsM.allPlain (the (List VsM.Ev) List.nil)) true) (rfl))
       (simp VsM.eval)
       (revert hk)
       (generalize (VsM.ev p g h s n env e (VsM.S.mk H VsM.Cost.zero List.nil)) res)
       (intro hk o heq)
+      (have hp0 (Eq (VsM.allPlain (the (List VsM.Ev) List.nil)) true) (rfl))
       (cases res
         (ok [v s1]
           (cases s1 (mk [H1 c1 tr1]
