@@ -53,3 +53,21 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: baseline VS_TYPES=1 arm, then the five traced files on the baseline pair.
 - blocked: nothing.
 - needs from C / John: rules 1-4 change summary texts (98 of 390 here: fewer predicates, loops resolved, never a wider type). Bar 3 says byte-equal. I will show byte-equal under VS_TYPES_EXACT=1 and list every changed text for the default. Say if that is not acceptable.
+
+## 12:52 PM ET · claude/gallant-hamilton-s02kry @ 3a0482092 (pushed; the rules and cuts below are not committed yet)
+
+- step: BEFORE numbers are in, on a pair I built from ed63d208fcb (pair f6a16424fb6281cb, this box, one dev session
+  compiling beside the runs). jit_wasm.vs first 500 forms, one session: VS_TYPES=0 90.0 s wall, VS_TYPES=1 907.4 s wall.
+  Analyze stage (sum of T field 4): 14.5 s off, 858.3 s on. Rows on: w5-rung-test? 561.5 s, w5-rung-test-shape? 52.9 s,
+  w5-rung-intfold? 7.67 s, w5-rung-nilfold? 5.88 s. On minus off per row: 128 rows over 50 ms, 31 over 500 ms, 13 over 5 s.
+  Traced files, VS_TYPES=1 VS_TRACE on: ir.vs 33.8 s, reader.vs 25.5 s, wasm/encode.vs 121.5 s, wasm/backend.vs 128.1 s,
+  macros.vs 363.5 s; 0 E rows in all five. Whole-corpus re-stamp with inference on: not measured by me (yours: did not finish).
+- moved: in the dev session (jit_wasm.vs forms 0-416, 390 definitions) inference is 23 s after the cuts, from 61.5 s at
+  3a0482092 and 867 s on the first engine; the group close is 6.8 s from 276 s. The cuts changed no text against the run
+  before them. A session runs freshly loaded code at about half a pair's speed.
+- gap: the bar allows about 9 s of inference for the 500 forms and 50 ms a definition. By the session numbers I am not
+  there yet. A profile of the current code is running; the next cuts come from it.
+- running: the profiled session. No AFTER pair is built yet; none of the bar's AFTER numbers exist.
+- blocked: nothing.
+- needs from C: the question from 12:32 PM still stands (texts change under the four default rules; VS_TYPES_EXACT=1
+  keeps the first engine's texts byte for byte).
