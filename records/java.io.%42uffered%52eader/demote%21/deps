@@ -1,0 +1,16 @@
+assoc
+deref
+java.io.BufferedReader/-state
+java.io.Reader/-st
+reset!
+vs.core/prog-h-rd-pos
+vs.core/prog-h-rd-text
+vs.core/prog-h-state-swap-stmt4
+vs.core/rt-stream-ref
+vs.core/rt-stream-set!
+vs.core/rt-stream?
+vs.core/rt-win-open
+vs.core/rt-win-q1
+vs.core/rt-win-q2
+vs.interop/construct
+vs.macros/defn-core

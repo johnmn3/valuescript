@@ -8,7 +8,8 @@
    Exit 0 when every output is right; 1 on any wrong or differing output. Timing is a receipt: VS_E_NEW_BUDGET_MS, when
    set, fails a median above it (the target is 50 ms; unset reports only). Run under a host that serves vs.host's
    :proc family (vs-aot --host --inherit-env --dir /::/). No bash, no python."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.host :as h]))
 
 (defn- load1 []
@@ -55,7 +56,7 @@
                      cases)
           s (vec (sort (map :ms rows)))
           med (nth s (quot (count s) 2))
-          budget (let [v (System/getenv "VS_E_NEW_BUDGET_MS")] (when (and v (not= v "")) (parse-long v)))]
+          budget (let [v (System/getenv "VS_E_NEW_BUDGET_MS")] (when (and v (not= v "")) (Long/parseLong v)))]
       (println (str/join "\t" ["new-expr" "min/median/max" (first s) med (peek s)]))
       (cond (not (every? :ok rows)) 1
             (and budget (> med budget)) (do (println (str "new-expr: median " med " ms over the budget " budget " ms")) 1)

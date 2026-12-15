@@ -1,0 +1,16 @@
+;; release/caps/cohost/memory.caps.edn — library cohost/memory's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): THE DEFAULT CORE serves the cohost family from records, so
+;; its namespaces need an owner. :caps is the proven reach of the family records in this tree (`release census`), each
+;; capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
+;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "cohost/memory"
+ :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.memory, served from records with the family (vendor/cohost, minted by eve-mint); 123 records; :caps from release census of this tree, one :review path per capability"
+ :namespaces #{"cohost.memory"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"
+           "wasi:clocks/wall-clock" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/task-loop! -> System/currentTimeMillis (7 hops)"
+           "wasi:filesystem/preopens" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+           "wasi:filesystem/types" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+           "wasi:io/streams" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"}
+ :dynamic false}

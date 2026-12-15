@@ -1,0 +1,11 @@
+vs-record 1
+name clo-f151730ab2cc2ac4
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3cb7053a5cad1f0e8d7d542578a4734e3cf4f00d07828c00baf5d5c892665573 195
+module clo-f151730ab2cc2ac4 clo-f151730ab2cc2ac4.wasm sha256:8b18c82c7585c8f6ac4745f7ecd59623b56aaa02894a3bf380489f598effdf1b 633 kind=1 cid=clo-f151730ab2cc2ac4 capc=2 argc=1 arity=67
+leaf clo-f151730ab2cc2ac4 0 "-await-remote"
+leaf clo-f151730ab2cc2ac4 1 "vs.core/rt-get-door"
+leaf clo-f151730ab2cc2ac4 2 "vs.core/prog--get--2"
+leaf clo-f151730ab2cc2ac4 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

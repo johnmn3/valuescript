@@ -1,5 +1,5 @@
 (ns veil.view-test
-  "Phase 5 gate tests for veil.heightmap + veil.view."
+  "Phase 5 gate tests for veil.heightmap + veil.view." {:vs/lang true}
   (:require [clojure.test :refer [deftest testing is]]
             [veil.text :as t]
             [veil.changeset :as cs]

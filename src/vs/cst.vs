@@ -45,8 +45,7 @@
 ;; parser cursor is a per-call array, builders are per-call records over
 ;; their source string, everything else is immutable table data (and
 ;; install-time derivations of it) or a pure fn over its arguments.
-(ns vs.cst
-  (:refer-clojure :exclude [aget alength aset char conj! make-array pop!]))
+(ns vs.cst {:vs/lang true})
 
 ;; ── node type tags ────────────────────────────────────────────────────
 ;; One vocabulary, shared by wood and metal representations. The tag id IS
@@ -1211,7 +1210,7 @@
             nil))
         (let [m (aget r 0)
               up (and (= (aget r 2) 1) (or (= (aget r 3) 1) (= (mod m 2) 1)))]
-          (-scale2 (double (if up (+ m 1) m)) (- total 53)))))))
+          (-scale2 (if up (+ m 1) m) (- total 53)))))))
 
 ;; A decimal StrDecimalLiteral over bytes [i, end), after an optional sign?
 (defn -js-decimal? [s i end]

@@ -26,6 +26,7 @@
 
    The supplied set becomes the wasmtime world: --dir only under :dirs, --env only under :env, --tcplisten only
    under :net. So the runner provides no ambient authority beyond the grant either."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as host]
             [vs.host.roots :as roots]

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.bin/__form10
+source vendor/eve/src/eve/bin.cljc
+span sha256:27d55157311c3d72c9d03ec29970fb175bd9b71751ef70d85088da0c403c746d 122
+module meta meta.wasm sha256:6f87d5e44eb7bcee3f67d726edb2ab6be9a6321ba0c66857f392701aabed67e4 477 kind=0
+leaf meta 0 "eve.bin/slab-view?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-966ec69a555053f4
+source vendor/eve/src/eve/mem.cljc
+span sha256:fc4c7e9324ea565fa2a576651e722d774a86cb17c60a1cd005667238f8323a82 51
+module clo-966ec69a555053f4 clo-966ec69a555053f4.wasm sha256:0fc41e86063895cd99a8deb570d7a5d8c3819470caf3fca7560044a2c1acc582 631 kind=1 cid=clo-966ec69a555053f4 capc=2 argc=1 arity=67
+leaf clo-966ec69a555053f4 0 "-heap-bytes"
+leaf clo-966ec69a555053f4 1 "vs.core/rt-get-door"
+leaf clo-966ec69a555053f4 2 "vs.core/prog--get--2"
+leaf clo-966ec69a555053f4 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

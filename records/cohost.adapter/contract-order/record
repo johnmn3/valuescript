@@ -1,8 +1,8 @@
 vs-record 1
 name cohost.adapter/contract-order
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:1f98830c4156526b63609493bf057ba85bc9df364affcb2938cf4544fc46bcf9 38325
-module value value.wasm sha256:b77f60bb09f4c185b3de37fcc807f268f38430701cd3dd9bb667b2beeb2280f7 40811 kind=2
+span sha256:04dfb02e61968da6739eb1f617b67e9f2dce98ca11ef7406dac1c6214a9062da 38390
+module value value.wasm sha256:2c248406a7d185b8ef35d59e2d9d82cbe4df82f54161c264daba691a994f61fa 40876 kind=2
 module meta meta.wasm sha256:5f6f4235501f84c201f6fa57c3e84a884426a302255b503c563431d3d9009dec 767 kind=0
 leaf value 0 "cohost.adapter/contract-order"
 leaf value 1 "\x02:name"
@@ -340,12 +340,12 @@ leaf value 332 "Throwable.getCause (default: ex-cause)"
 leaf value 333 "\x02:ex-trace"
 leaf value 334 "the exception's stack as data: a vector of [class method file line] frames, class a symbol naming the class as the JVM names it (ns$fn, munged), method a symbol ('invoke for a Clojure fn frame), file a string or nil, line an integer; [] (the default) where the host has no trace"
 leaf value 335 "\x02:nano-time"
-leaf value 336 "System/nanoTime: a monotonic clock, in nanoseconds"
+leaf value 336 "a monotonic clock, in nanoseconds (the JVM's System/nanoTime)"
 leaf value 337 "\x02:current-time-millis"
-leaf value 338 "System/currentTimeMillis"
+leaf value 338 "the wall clock in milliseconds (the JVM's System/currentTimeMillis)"
 leaf value 339 "\x02:exit"
 leaf value 340 "\x01code"
-leaf value 341 "System/exit: end the process with the exit code, standard output flushed; the default knows every host"
+leaf value 341 "end the process (the JVM's System/exit) with the exit code, standard output flushed; the default knows every host"
 leaf value 342 "\x02:math-ceil"
 leaf value 343 "Math/ceil of a double"
 leaf value 344 "\x02:math-floor"
@@ -482,4 +482,4 @@ leaf meta 10 "zipmap"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972

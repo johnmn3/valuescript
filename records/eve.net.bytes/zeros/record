@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/zeros
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:29de208641246c1270023348afea90927fe19e3cfb4388fa3357493f766109e7 133
-module meta meta.wasm sha256:8d2aca5052e909ada1f8f81132e5e980e028708266d37da4ed620623e8ec9e38 851 kind=0
-module fn fn.wasm sha256:58dac98e549d93512fd6b48d7e284cc0c7a586a8c50247fb0aed707db8e285ba 929 kind=1 arity=65
+module meta meta.wasm sha256:28ccb9e06bcc080f8795fd621a6ef0e2508869c4e9af67de1008129d3e79c024 865 kind=0
+module fn fn.wasm sha256:cb3d885e13f9eabc4c2d220d4f5b6ac7aee678404c75209d2a22400c5d3dac73 996 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/zeros"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "a binary of n zero bytes (a fresh array: the host's allocation, never a reused block)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01n"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "byte-array"
 leaf fn 1 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 2 "lookup-value"
@@ -31,8 +32,9 @@ leaf fn 7 "zipmap"
 leaf fn 8 "ex-info"
 leaf fn 9 "throw-error"
 leaf fn 10 "\x02:view-bytes"
-leaf fn 11 "get"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
 inline eve.encoding/make-bytes
 inline eve.net.bytes/fresh
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

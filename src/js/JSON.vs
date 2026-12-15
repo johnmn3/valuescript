@@ -4,7 +4,7 @@
    stringify writes JavaScript values — boxes by their own enumerable properties in insertion order, arrays,
    strings, numbers (NaN and the infinities as null), booleans, null; a function or undefined property is skipped,
    as JavaScript skips it; a CLJS map is written by its keys (CLJS code converts with clj->js first). A reviver or a
-   replacer function is not served (recorded); an indent argument is."
+   replacer function is not served (recorded); an indent argument is." {:vs/lang true}
   (:require [vs.cljs :as j]
             [vs.cljs.json :as json]))
 
@@ -44,7 +44,7 @@
                    (write-entries (filter (fn [e] (not (skip? (nth e 1))))
                                           (map (fn [k] [k (j/get-prop x k)]) (j/own-keys x)))
                                   "{" "}" ind depth out)))
-    (map? x) (write-entries (map (fn [e] [(let [k (key e)] (cond (keyword? k) (name k) (number? k) (j/to-str k) :else (str k))) (val e)]) x) "{" "}" ind depth out)
+    (map? x) (write-entries (map (fn [e] [(let [k (key e)] (if (keyword? k) (name k) (str k))) (val e)]) x) "{" "}" ind depth out)
     (or (seq? x) (set? x)) (write-entries (map (fn [v] [nil v]) x) "[" "]" ind depth out)
     :else (conj out (json/quote-str (str x)))))
 

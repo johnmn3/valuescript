@@ -1,7 +1,7 @@
 (ns java.util.LinkedList
   "java.util.LinkedList — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): java.util.AbstractList's List methods (a
    mutable vector in an atom) plus the Deque methods — offer / poll / peek at either end, push / pop, element,
-   descendingIterator. Index errors carry LinkedList's own message (Index: 3, Size: 0)."
+   descendingIterator. Index errors carry LinkedList's own message (Index: 3, Size: 0)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractList :as al]
             [java.util.AbstractSequentialList]

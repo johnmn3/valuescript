@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/hash-set
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
-order 1000000
-module fn fn.wasm sha256:ff5dfde36b9a9ee3d0595fa80f33703c26f60b23b9ccaf571c76ec161eda45da 1646 kind=1 arity=65 rest=1
+order 1
+module fn fn.wasm sha256:c08b8f2e35ba9f57c1d2c5241588427969ef306b5625bb0bac453aa0978a72ee 1668 kind=1 arity=65 rest=1
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"
 leaf fn 2 "lookup-value"
@@ -18,19 +18,20 @@ leaf fn 10 "zipmap"
 leaf fn 11 "ex-info"
 leaf fn 12 "throw-error"
 leaf fn 13 "identity"
-leaf fn 14 "nth"
-leaf fn 15 "eve.core/conj"
-leaf fn 16 "make-fn-value"
-leaf fn 17 "\x01vaeve.core/conj"
-leaf fn 18 "make-variadic-fn"
-leaf fn 19 "cons"
-leaf fn 20 "make-arity-fn"
-leaf fn 21 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 22 "eve.set/write-set-header!"
-leaf fn 23 "eve.set/EveHashSet--vs-shape"
-leaf fn 24 "\x02:vs-lay-1936406032"
-leaf fn 25 "vs.core/rt-struct-alloc-t"
-leaf fn 26 "vs.core/rt-struct-set-mut"
-leaf fn 27 "reduce"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "nth"
+leaf fn 16 "eve.core/conj"
+leaf fn 17 "make-fn-value"
+leaf fn 18 "\x01vaeve.core/conj"
+leaf fn 19 "make-variadic-fn"
+leaf fn 20 "cons"
+leaf fn 21 "make-arity-fn"
+leaf fn 22 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 23 "eve.set/write-set-header!"
+leaf fn 24 "eve.set/EveHashSet--vs-shape"
+leaf fn 25 "\x02:vs-lay-1936406032"
+leaf fn 26 "vs.core/rt-struct-alloc-t"
+leaf fn 27 "vs.core/rt-struct-set-mut"
+leaf fn 28 "reduce"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

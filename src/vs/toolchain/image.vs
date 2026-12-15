@@ -14,8 +14,8 @@
 
    Processes (wasmtime, uname) are spawned through vs.host's proc family: run under a host that serves it
    (`vs-aot --host`). VS_IMAGE=0 turns the lookup off; WASMTIME names the wasmtime to use. A module and an image are
-   read as binaries (`slurp-bytes`) and hashed in place (s/sha, the kernel's digest row)."
-  (:require [System :as System] [clojure.string :as str]
+   read as binaries (`slurp-bytes`) and hashed in place (s/sha, the kernel's digest row)." {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.toolchain.session :as s]
             [vs.host :as host]))
 
@@ -50,7 +50,7 @@
     (when (= (:exit r) 0)
       (let [w (vec (remove (fn [x] (= x "")) (mapcat (fn [l] (s/split-on l 32)) (lines-of (:out r)))))
             c (or (get w 2) "")
-            c (if (s/starts? c "(") (.slice c 1) c)
+            c (if (s/starts? c "(") (subs c 1) c)
             m (first (lines-of (:out (host/proc-run ["uname" "-m"] {:in :null :out :capture :err :null}))))]
         (str (get w 1 "") "-" c "-" (or m ""))))))
 
@@ -81,7 +81,7 @@
   [p bytes]
   (let [tmp (str p "." (now))] (spit tmp bytes) (s/rename! tmp p)))
 
-(defn- key-field [k f] (some (fn [l] (when (s/starts? l (str f " ")) (.slice l (inc (.-length f))))) (lines-of k)))
+(defn- key-field [k f] (some (fn [l] (when (s/starts? l (str f " ")) (subs l (inc (count f))))) (lines-of k)))
 
 (defn make!
   "wasm-image make: precompiles module m (sha256 sha) into the cache -> {:path <image>}, or {:error <wasmtime's stderr>}"
@@ -106,10 +106,10 @@
 (def ^:private noise ["at " "Stack backtrace" "Caused by" "Error: failed to run main"])
 
 (defn- noise? [l]
-  (let [t (loop [i 0] (if (and (< i (.-length l)) (= (vs.core/rt-str-byte-at l i) 32)) (recur (inc i)) i))
-        x (.slice l t)
-        d (loop [j 0] (if (and (< j (.-length x)) (<= 48 (vs.core/rt-str-byte-at x j) 57)) (recur (inc j)) j))]
-    (or (and (> d 0) (< d (.-length x)) (= (vs.core/rt-str-byte-at x d) 58))
+  (let [t (loop [i 0] (if (and (< i (count l)) (= (vs.core/rt-str-byte-at l i) 32)) (recur (inc i)) i))
+        x (subs l t)
+        d (loop [j 0] (if (and (< j (count x)) (<= 48 (vs.core/rt-str-byte-at x j) 57)) (recur (inc j)) j))]
+    (or (and (> d 0) (< d (count x)) (= (vs.core/rt-str-byte-at x d) 58))
         (some (fn [p] (s/starts? x p)) noise))))
 
 (defn check

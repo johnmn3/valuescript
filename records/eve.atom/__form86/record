@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form86
+source vendor/eve/src/eve/atom.cljc
+span sha256:7214712b749a35aa6b96c671a8d1b4693b5ec673bc4b97dec686f16f2b24a863 822
+module meta meta.wasm sha256:abeb79f920a90df64e8cbfe755dc89fd1271a77a4c71a42fb786ddee4117a1b6 480 kind=0
+leaf meta 0 "eve.atom/answer-epoch"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

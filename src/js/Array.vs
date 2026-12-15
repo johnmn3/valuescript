@@ -5,15 +5,10 @@
    (push, pop, shift, unshift, splice) replace it, so every alias sees the change, as in JavaScript; every method that
    answers a new array answers a fresh one. The core's own fixed arrays (make-array, int-array …) answer the same reads
    and their in-place writes; growing one is still the TypeError naming the method. A callback is called with the
-   element, its index and the array, as JavaScript calls it; its answer is read with JavaScript's truthiness."
-  (:require [vs.cljs :as j])
-  (:refer-clojure :exclude [aset]))
+   element, its index and the array, as JavaScript calls it; its answer is read with JavaScript's truthiness." {:vs/lang true}
+  (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))
-(defn- js-eq
-  "JavaScript's === of two elements: numbers by value (1 and 1.0 are one number), anything else by ="
-  [x y]
-  (if (and (number? x) (number? y)) (== x y) (= x y)))
 (defn- items [a] (j/arr-items a))
 (defn- len [a] (count (items a)))
 (defn- grows? [a] (j/-js-arr-box? a))
@@ -53,10 +48,10 @@
 
 (def proto-methods
   {"indexOf" (fn [a & r] (let [x (arg r 0) from (rel (arg r 1) (len a) 0)]
-                           (loop [i from] (cond (>= i (len a)) -1 (js-eq (nth (items a) i) x) i :else (recur (inc i))))))
+                           (loop [i from] (cond (>= i (len a)) -1 (= (nth (items a) i) x) i :else (recur (inc i))))))
    "lastIndexOf" (fn [a & r] (let [x (arg r 0) from (if (nil? (arg r 1)) (dec (len a)) (min (dec (len a)) (rel (arg r 1) (len a) 0)))]
-                               (loop [i from] (cond (< i 0) -1 (js-eq (nth (items a) i) x) i :else (recur (dec i))))))
-   "includes" (fn [a & r] (let [x (arg r 0)] (boolean (some (fn [y] (or (js-eq x y) (and (j/nan? x) (j/nan? y)))) (items a)))))
+                               (loop [i from] (cond (< i 0) -1 (= (nth (items a) i) x) i :else (recur (dec i))))))
+   "includes" (fn [a & r] (let [x (arg r 0)] (boolean (some (fn [y] (or (= x y) (and (j/nan? x) (j/nan? y)))) (items a)))))
    "join" (fn [a & r] (join-array (items a) (arg r 0)))
    "toString" (fn [a] (join-array (items a) ","))
    "slice" (fn [a & r] (let [n (len a) b (rel (arg r 0) n 0) e (rel (arg r 1) n n)]

@@ -48,7 +48,7 @@
    as `ws-message` / `ws-close` events in the program's request loop — next-request hands them to on-ws-event!'s
    handler, so a program serving Ring requests serves its sockets in the same loop); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
    decides nothing: each op is one platform call, each answer its result; what a request MEANS is the program's —
-   including the order of a listing and the page a limit cuts (vs.cf.kv)."
+   including the order of a listing and the page a limit cuts (vs.cf.kv)." {:vs/lang true}
   (:require [System :as System] [vs.cljs.json :as json]
             [vs.cap :as cap]
             [vs.host.roots :as roots]))
@@ -93,8 +93,32 @@
                                :code code}
                               (or extra {}))))))
 
+(def -world-checked
+  "[roots families] — the Roots the per-op world check last ran against (identical?) and the families it passed under
+   them, so an op family is checked once per bound grant, not once per op (served's reason, above)"
+  (atom nil))
+
+(defn- check-world-op!
+  "THE MANDATORY WORLD CHECK (release gate G9, docs/release-model-PLAN.md §11.2): check-world! no longer runs only when a
+   program calls it (startup!). Every op passes require-family!, which runs this once the host serves the family: with Roots bound (a Roots record in vs.cap/*roots*, bound by the host layer at instance
+   start; before that the var holds its docstring, MEASURED 2026-12-13: a String, not nil, so only a record is a grant) an op family that names registry capabilities (vs.host.roots/
+   family-aliases) is checked by vs.host.roots/check-world! against them — an ungranted family throws missing-grant at its
+   first op even when the host announces it. With no Roots bound the announcement is the grant (launch-env derives
+   VS_HOST_OPS from it) and the announcement check below decides, as before."
+  [family]
+  (let [r cap/*roots*]
+    (when (and (roots/roots-record? r) (contains? roots/family-aliases family))
+      (let [seen (deref -world-checked)
+            fams (if (and (some? seen) (identical? (first seen) r)) (second seen) #{})]
+        (when (not (contains? fams family))
+          (roots/check-world! #{family} r (served))
+          (reset! -world-checked [r (conj fams family)])))))
+  nil)
+
 (defn require-family!
-  "throws `no host serves op family :x` unless the host serves it"
+  "throws unless the op family may run: `no host serves op family :x` unless the host serves it (the host's own world,
+   as before), then the grant's world check (check-world-op!: missing-grant when bound Roots do not hold a family the host
+   announces)"
   [family]
   (when (not (serves? family))
     (raise (str "no host serves op family " (pr-str family))
@@ -102,6 +126,7 @@
            (name family)
            "not-served"
            {:family family :host (host-name)}))
+  (check-world-op! family)
   nil)
 
 ;; ── convergence (Bazel IMPL-PLAN §2.3; capability plan §6.2, §8.2) ────────────────────────────────────────────────

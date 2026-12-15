@@ -10,6 +10,7 @@
      · words split on blanks; '…' and \"…\" group; $NAME and ${NAME} expand outside single quotes.
    Expected stdout: none written = not compared; else line for line (trailing blanks ignored), where a line `...`
    matches any number of lines."
+  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (defn- blank-char? [c] (or (= c " ") (= c "\t")))

@@ -340,3 +340,33 @@
       (is (str/includes? m "from input sha256 7391; expected sha256 aa68")))
     (is (str/includes? (proof/runtime-pin-problem "//:mini_paths" :lpy e "bbbb") "has sha256 bbbb, not its pin aa68"))))
 
+;; ── G3 (docs/release-model-PLAN.md §11.2): a record's modules classify — l is the link's own module ─────────────────
+
+(defn- imports-module
+  "a minimal wasm module whose import section holds one func import per [module name] (every name under 100 bytes,
+   at most eight imports: the lengths are one byte)"
+  [imps]
+  (let [ent (fn [[m n]] (b/join-bytes [(b/byte-str (count m)) m (b/byte-str (count n)) n (b/byte-str 0) (b/byte-str 0)]))
+        content (b/join-bytes (vec (cons (b/byte-str (count imps)) (map ent imps))))]
+    (b/join-bytes [(b/byte-str 0) "asm" (b/byte-str 1) (b/byte-str 0) (b/byte-str 0) (b/byte-str 0)
+                   (b/byte-str 2) (b/byte-str (count content)) content])))
+
+(deftest record-module-imports-classify
+  (let [abi [["l" "aget"] ["l" "System/getenv"] ["u" "d0"] ["h" "c0"] ["r" "bi"] ["k" "vc"] ["env" "memory"]]
+        m (imports-module abi)]
+    (testing "the record ABI's own modules (l u h r k env) are the link's: :link, proving nothing"
+      (is (= :link (:class (proof/classify-import "l" "aget" 0))))
+      (let [p (proof/prove-module m)]
+        (is (= (mapv (fn [[mod nm]] (str mod "/" nm)) abi) (mapv (fn [r] (str (:module r) "/" (:name r))) (:imports p))))
+        (is (every? (fn [r] (= :link (:class r))) (:imports p)))
+        (is (= #{} (:proven p)))
+        (is (= [] (:unknown p)))))
+    (testing "prove-module! on a record's module answers, where it threw UNKNOWN on every l import"
+      (is (= #{} (:proven (proof/prove-module! m)))))
+    (testing "a module outside every table is still UNKNOWN, named, beside the ABI's own"
+      (let [e (thrown (fn [] (proof/prove-module! (imports-module [["l" "aget"] ["zz" "y"]]))))]
+        (is (= ["zz/y"] (:unknown (ex-data e))))))
+    (testing "a wasi import beside the ABI's own is proven, not ignored"
+      (let [p (proof/prove-module! (imports-module [["l" "aget"] ["wasi_snapshot_preview1" "random_get"]]))]
+        (is (= (get proof/preview1-caps "random_get") (:proven p)))
+        (is (seq (:proven p)))))))

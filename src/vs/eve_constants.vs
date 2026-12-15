@@ -2,7 +2,7 @@
 ;; Pure data: numbers, vectors and one small function, native `.vs` (no host array, typed array or constructor — L14 C14
 ;; armed it: it loads on the shipped CLI, `(require '[vs.eve-constants :as ec])`, and the header-map gate reads its two
 ;; EXTERNAL cells, INTERN_REV_DIR_HDR_OFF and DTREG_HDR_OFF, from here). A byte array is a vector of 0..255.
-(ns vs.eve-constants)
+(ns vs.eve-constants {:vs/lang true})
 
 (def BLOCK_SIZES [48 64 96 128 176 256 352 448 576 768 1024 1408 1792 2560 10240 1])
 (def NUM_CLASSES 16)

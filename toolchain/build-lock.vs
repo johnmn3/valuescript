@@ -1,5 +1,5 @@
 (ns vs.tool.build-lock
-  "build-lock <write|caps|verify|caps-diff> … — the bazel.lock.edn tool (Bazel build-out W1-A, :caps by W4-D;
+  "build-lock <write|caps|verify|jars|caps-diff> … — the bazel.lock.edn tool (Bazel build-out W1-A, :caps by W4-D;
    the library is vs.toolchain.build-model, IMPL-PLAN §3.2, §3.6):
 
      write <root>   cut the Wave-1 skeleton lock for the project at <root>: read
@@ -21,18 +21,35 @@
                     text; :generated-digest against its source; :caps against
                     caps.proof.edn and the modules' digests; registry names; and the D2
                     PROGRAM GATE — a program leg whose :caps widens past its declared
-                    budget fails, naming the capability. Exit 0 PASS, 1 FAIL.
+                    budget fails, naming the capability; and G8: every jar leaf re-proves
+                    now from its :resolved :jar (prove-jar) to the lock's sha256 and
+                    :caps. Exit 0 PASS, 1 FAIL.
+     jars <root> <consumer-label> [--why <reason>] <jar>…
+                    ingest dependency jars RE-PROVEN (release-model G8): each jar is
+                    proven by vs.toolchain.release/prove-jar — its records by the record
+                    proof against its own caps.edn, its legs by the import proof, and its
+                    proven set against the consumer's budget for its label when
+                    bazel.vs.edn names one — never taken as caps.edn leaf facts; the
+                    proven sets enter the lock (build-model/lock-with-jar-deps) with
+                    :resolved {label {:jar-sha256 :cap-verdict :jar <path>}}, and
+                    <consumer-label>'s :caps becomes its world. Same write rule as caps.
+                    A caps.edn wider than its proof is accepted with a WARN line. A jar
+                    already in the lock whose proven caps changed appends a :cap-changes
+                    row; a widening is refused unless --why <reason> is given.
      caps-diff <old-lock> <root>
                     the CI diff of :caps (D2 program gate): print every capability the
                     lock at <root> adds or drops against <old-lock>, then fail (exit 1)
-                    when the new lock fails verify.
+                    when the new lock fails verify, or a jar dependency widens with no
+                    new :cap-changes row (build-model/cap-change-problems).
 
    Paths are read against $PWD. Run compiled, `/` preopened as `/`:
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ build-lock.wasm <args>
    Exit codes: 0 ok · 1 refusal/failure · 2 usage."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
+            [vs.toolchain.release :as release]
             [vs.toolchain.sha256 :as sha]))
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))
@@ -44,14 +61,32 @@
 (defn- write! [p s]
   (let [e (wasi/path-write p s 0)] (when-not (= e 0) (throw (ex-info (str "cannot write " p " (errno " e ")") {})))))
 
+(defn- jar-path [root p] (if (str/starts-with? p "/") p (str root "/" p)))
+
+(defn- config-budget
+  "the consumer's budget for a dependency label: the :caps of its bazel.vs.edn :targets entry, else nil"
+  [config label]
+  (some (fn [t] (when (= label (:label t)) (:caps t))) (:targets config)))
+
+(defn jar-proofs
+  "G8: {label proof-or-{:error msg}} for every jar leaf of the lock text, each re-proven from its
+   :resolved :jar (relative to root) by vs.toolchain.release/lock-jar-proofs; nil when the lock has no jar leaf"
+  [root lock-text config-text]
+  (when lock-text
+    (release/lock-jar-proofs (model/read-lock lock-text) (when config-text (read-string config-text))
+                             (fn [p] (read-or-nil (jar-path root p))))))
+
 (defn root-texts
-  "everything verify-lock reads at root"
+  "everything verify-lock reads at root (the jar leaves re-proven: :jar-proofs)"
   [root]
   (let [manifest-text (read-or-nil (str root "/caps.proof.edn"))
-        manifest (when manifest-text (vs.core/read-string manifest-text))
-        mods (distinct (for [[_ legs] manifest [_ row] legs] (or (:module row) (:runtime row))))]
-    {:lock-text (read-or-nil (str root "/bazel.lock.edn"))
-     :config-text (read-or-nil (str root "/bazel.vs.edn"))
+        manifest (when manifest-text (read-string manifest-text))
+        mods (distinct (for [[_ legs] manifest [_ row] legs] (or (:module row) (:runtime row))))
+        lock-text (read-or-nil (str root "/bazel.lock.edn"))
+        config-text (read-or-nil (str root "/bazel.vs.edn"))]
+    {:jar-proofs (jar-proofs root lock-text config-text)
+     :lock-text lock-text
+     :config-text config-text
      :census-text (read-or-nil (str root "/build/census.edn"))
      :manifest-text manifest-text
      :module-digests (into {} (keep (fn [m] (let [b (read-or-nil (str root "/" m))]
@@ -59,7 +94,9 @@
                                     mods))}))
 
 (defn- verify [root]
-  (let [problems (model/verify-lock (root-texts root))]
+  (let [texts (root-texts root)
+        problems (model/verify-lock texts)]
+    (doseq [w (release/proof-warning-lines (:jar-proofs texts))] (println (str "build-lock: " w)))
     (if (empty? problems)
       (do (println (str "build-lock: PASS " root "/bazel.lock.edn")) 0)
       (do (doseq [p problems] (println (str "build-lock: FAIL " root "/bazel.lock.edn: " p))) 1))))
@@ -88,10 +125,51 @@
       (let [base (if text
                    (cond-> (model/read-lock text) source (assoc :generated-digest (sha/hex source)))
                    (model/skeleton-lock source))
-            lock (model/lock-with-caps base (vs.core/read-string manifest-text))]
+            lock (model/lock-with-caps base (read-string manifest-text))]
         (write! lock-path (model/lock->text lock))
         (println (str "build-lock: :caps <- caps.proof.edn (" (count (:caps lock)) " targets, "
                       (reduce + 0 (map count (vals (:caps lock)))) " legs) -> " lock-path))
+        0))))
+
+(defn- jars! [root consumer paths why]
+  (let [lock-path (str root "/bazel.lock.edn")
+        text (read-or-nil lock-path)
+        config-text (read-or-nil (str root "/bazel.vs.edn"))
+        config (when config-text (read-string config-text))]
+    (cond
+      (nil? text)
+      (do (println (str "build-lock: ERROR no lock at " lock-path " — write it (build-lock write / caps) first")) 1)
+
+      (not= text (model/lock->text (model/read-lock text)))
+      (do (println (str "build-lock: REFUSED " lock-path " is not the canonical text of its data"
+                        " — the tool never clobbers a lockfile it did not write")) 1)
+
+      (not (model/label? consumer))
+      (do (println (str "build-lock: ERROR " consumer " is not a label")) 1)
+
+      :else
+      ;; every jar re-proven before anything is written: one refusal and the lock is untouched
+      (let [proofs (mapv (fn [p]
+                           (let [bs (or (read-or-nil (abs-path p)) (throw (ex-info (str "cannot read jar " p) {})))
+                                 pf (release/prove-jar bs nil)
+                                 pf (if-let [bud (config-budget config (:label pf))] (release/prove-jar bs bud) pf)]
+                             (assoc pf :path p)))
+                         paths)
+            leaves (mapv (fn [pf] (model/jar-leaf pf)) proofs)
+            lock (model/lock-with-jar-deps (model/read-lock text) leaves {consumer (mapv :label leaves)}
+                                           (if why {:why why} {}))
+            lock (reduce (fn [lk pf]
+                           (let [ap (abs-path (:path pf))
+                                 rel (if (str/starts-with? ap (str root "/")) (subs ap (inc (count root))) ap)]
+                             (assoc-in lk [:resolved (:label pf) :jar] rel)))
+                         lock proofs)]
+        (write! lock-path (model/lock->text lock))
+        (doseq [pf proofs]
+          (println (str "build-lock: jar " (:label pf) " re-proven (" (get-in pf [:cap-verdict :records]) " records, "
+                        (get-in pf [:cap-verdict :modules]) " modules) sha256 " (subs (:sha256 pf) 0 16)
+                        " caps " (model/render-edn (:caps pf))))
+          (doseq [w (:warnings pf)] (println (str "build-lock: " (:line w)))))
+        (println (str "build-lock: " consumer " :jar-deps " (count proofs) " -> " lock-path))
         0))))
 
 (defn- caps-diff [old-path root]
@@ -103,11 +181,14 @@
         (doseq [r (:added d)] (println (str "build-lock: caps + " (:label r) " " (:leg r) " " (:capability r))))
         (doseq [r (:removed d)] (println (str "build-lock: caps - " (:label r) " " (:leg r) " " (:capability r))))
         (println (str "build-lock: caps-diff " (count (:added d)) " added · " (count (:removed d)) " removed"))
-        (verify root)))))
+        (let [cc (model/cap-change-problems (model/read-lock old) (model/read-lock new))
+              v (verify root)]
+          (doseq [p cc] (println (str "build-lock: FAIL " root "/bazel.lock.edn: " p)))
+          (if (and (= v 0) (empty? cc)) 0 1))))))
 
 (defn run
-  "build-lock <write|caps|verify|caps-diff> … -> exit code."
-  [[mode a b]]
+  "build-lock <write|caps|verify|jars|caps-diff> … -> exit code."
+  [[mode a b & more]]
   (try
     (case mode
       "write"
@@ -130,10 +211,15 @@
 
       "caps" (caps! (abs-path a))
       "verify" (verify (abs-path a))
+      "jars" (let [why (when (= "--why" (first more)) (second more))
+                   jars (if (= "--why" (first more)) (drop 2 more) more)]
+               (if (or (nil? b) (empty? jars) (and (= "--why" (first more)) (nil? why)))
+                 (do (println "usage: build-lock jars <root> <consumer-label> [--why <reason>] <jar>…") 2)
+                 (jars! (abs-path a) b (vec jars) why)))
       "caps-diff" (if (nil? b) (do (println "usage: build-lock caps-diff <old-lock> <root>") 2)
                       (caps-diff (abs-path a) (abs-path b)))
 
-      (do (println "usage: build-lock <write|caps|verify> <root> · build-lock caps-diff <old-lock> <root>") 2))
+      (do (println "usage: build-lock <write|caps|verify> <root> · build-lock jars <root> <consumer-label> <jar>… · build-lock caps-diff <old-lock> <root>") 2))
     (catch Exception e
       (println (str "build-lock: ERROR " (ex-message e)))
       1)))

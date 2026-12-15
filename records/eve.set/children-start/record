@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/children-start
 source vendor/eve/src/eve/set.cljc
 span sha256:9a6251106e8744e1e3884cd6b86e29503314d98bb61a60b7cabae48ae7754091 43
-module meta meta.wasm sha256:ccdce45d66f1eb48c69b544a60e94ba898e805c8bddb3e43d621d38f03a68724 762 kind=0
+module meta meta.wasm sha256:f836fab40d999dee5b6b7dbb4e18e4112c0ef5327fc1c954f2905ecaf2b345ff 780 kind=0
 module fn fn.wasm sha256:97b52d197b3f30868b8211d5fac96f5e0e293d9f22b6a07eed3250b260f7e133 451 kind=1 arity=64
 leaf meta 0 "eve.set/children-start"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -13,12 +13,13 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01children-start"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x02:private"
-leaf meta 10 "zipmap"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.set/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

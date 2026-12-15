@@ -42,8 +42,8 @@
    --keep-work keeps it.
 
    Exit 0 · 1 refused (the reason on stderr), the records check stale or the session's exit not 0 (serve: the session's
-   own exit code) · 2 usage or an unknown exec command."
-  (:require [System :as System] [vs.toolchain.bytes :as b]
+   own exit code) · 2 usage or an unknown exec command." {:vs/lang true}
+  (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
             [vs.toolchain.records :as records]
             [vs.toolchain.image :as image]
@@ -70,14 +70,14 @@
     (if (empty? as)
       {:opts opts :pos pos}
       (let [a (first as)]
-        (if (and (s/starts? a "--") (> (.-length a) 2))
-          (let [body (.slice a 2)
-                eq (loop [i 0] (cond (>= i (.-length body)) -1 (= (.charCodeAt body i) 61) i :else (recur (inc i))))
-                k (if (>= eq 0) (.slice body 0 eq) body)]
+        (if (and (s/starts? a "--") (> (count a) 2))
+          (let [body (subs a 2)
+                eq (loop [i 0] (cond (>= i (count body)) -1 (= (.charCodeAt body i) 61) i :else (recur (inc i))))
+                k (if (>= eq 0) (subs body 0 eq) body)]
             (cond
               (contains? flag-opts k) (recur (rest as) (assoc opts k true) pos)
               (contains? value-opts k)
-              (let [[v more] (if (>= eq 0) [(.slice body (inc eq)) (rest as)] [(second as) (rest (rest as))])
+              (let [[v more] (if (>= eq 0) [(subs body (inc eq)) (rest as)] [(second as) (rest (rest as))])
                     _ (when (nil? v) (usage))]
                 (recur more (if (contains? #{"ns" "word"} k) (update opts k (fn [x] (conj (or x []) v))) (assoc opts k v)) pos))
               :else nil))
@@ -134,16 +134,17 @@
    records.py's) and renamed into place"
   [c p]
   (let [;; THE WRITER'S BYTES key the bundle: records.vs builds it (vs.toolchain.records/bundle), not records.py, so
-        ;; both join the key. MEASURED before (2026-12-11 1:32 PM ET, this box): records.vs's byte-length fix to the
-        ;; bundle changed no key, and the harvest kept installing the cached bundle the old writer built
+        ;; both join the key. MEASURED before (2026-12-11 1:32 PM ET): records.vs's byte-length fix to the bundle
+        ;; changed no key, and the harvest kept installing the cached bundle the old writer built
         tool-sha (s/sha (str (slurp (s/join (:vsdir c) "toolchain/records.py")) "\n"
                              (slurp (s/join (:vsdir c) "src/vs/toolchain/records.vs"))))
         templates? (s/builder-templates? (:builder c))
-        out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p)) templates?)]
+        types? (s/builder-types? (:builder c))   ;; THE TYPE TABLE (U1 §2.6): tag 11 only for a boot that reads it
+        out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p) types?) templates? types?)]
     (if (s/exists? out)
       [out false]
       (let [tmp (str out ".tmp-" (now))]
-        (records/bundle (:vsdir c) (:records c) tmp tmp (:fresh p) {:templates templates?})
+        (records/bundle (:vsdir c) (:records c) tmp tmp (:fresh p) {:templates templates? :types types?})
         (s/rename! tmp out)
         [out true]))))
 
@@ -211,19 +212,19 @@
                       "total_s" [:seconds (- (now) t0)]]
                      1 0))))
 
-(defn- base-name [p] (let [i (loop [i (dec (.-length p))] (cond (< i 0) -1 (= (.charCodeAt p i) 47) i :else (recur (dec i))))] (.slice p (inc i))))
+(defn- base-name [p] (let [i (loop [i (dec (count p))] (cond (< i 0) -1 (= (.charCodeAt p i) 47) i :else (recur (dec i))))] (subs p (inc i))))
 
 (defn- spec-parts "[path logical] of <path>=<logical>" [sp]
-  (let [i (loop [i 0] (cond (>= i (.-length sp)) -1 (= (.charCodeAt sp i) 61) i :else (recur (inc i))))]
+  (let [i (loop [i 0] (cond (>= i (count sp)) -1 (= (.charCodeAt sp i) 61) i :else (recur (inc i))))]
     (when (< i 0) (die 1 "session-start: harvest spec " sp " is not <path>=<logical>"))
-    [(.slice sp 0 i) (.slice sp (inc i))]))
+    [(subs sp 0 i) (subs sp (inc i))]))
 
 (defn- strip [t]
-  (let [n (.-length t)
+  (let [n (count t)
         ws? (fn [c] (or (= c 32) (<= 9 c 13) (<= 28 c 31)))
         a (loop [i 0] (if (and (< i n) (ws? (.charCodeAt t i))) (recur (inc i)) i))
         e (loop [i n] (if (and (> i a) (ws? (.charCodeAt t (dec i)))) (recur (dec i)) i))]
-    (.slice t a e)))
+    (subs t a e)))
 
 ;; THE RESTAMP: a record whose source and stamps stand but whose minter the records check cannot verify (another
 ;; builder's, with no record of its file showing that builder reproducing the builder of record's output) is installed
@@ -321,7 +322,7 @@
             db (count (filter (fn [l] (s/starts? l "RECORDS-DOUBLED ")) lines))]
         (print report)
         (println (str "HARVEST: " (apply str (interpose " " (map (fn [sp] (second (spec-parts sp))) specs)))
-                      " · minter " (.slice minter 0 16) " · "
+                      " · minter " (subs minter 0 16) " · "
                       (if (and (= st 0) (= db 0)) "stale 0" (str "stale " st " doubled " db))))
         (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
         (when (not (and (= st 0) (= db 0))) (die 1))))))
@@ -341,8 +342,8 @@
           (and (= c "forms") a)
           (let [fs (s/split-forms-text (s/universal-newlines (slurp a)))
                 k (get cmds (+ i 2))
-                digit? (and k (> (.-length k) 0) (every? (fn [j] (<= 48 (vs.core/rt-str-byte-at k j) 57)) (range (.-length k))))
-                n (if digit? (min (count fs) (reduce (fn [v j] (+ (* 10 v) (- (vs.core/rt-str-byte-at k j) 48))) 0 (range (.-length k)))) (count fs))]
+                digit? (and k (> (count k) 0) (every? (fn [j] (<= 48 (vs.core/rt-str-byte-at k j) 57)) (range (count k))))
+                n (if digit? (min (count fs) (reduce (fn [v j] (+ (* 10 v) (- (vs.core/rt-str-byte-at k j) 48))) 0 (range (count k)))) (count fs))]
             (recur (+ i (if digit? 3 2)) (into out (map (fn [f] ["eval" f]) (take n fs)))))
           (and (= c "load") a) (recur (+ i 2) (conj out ["load" a]))
           (contains? #{"stat" "dump" "quit"} c) (recur (inc i) (conj out [c ""]))
@@ -352,29 +353,29 @@
   "the name a V row compiled (session-start.py: r.split(None, 7) — seven fields, then the rest from its first
    non-space byte — the rest when it starts #'), or nil"
   [r]
-  (let [n (.-length r)
+  (let [n (count r)
         ws? (fn [i] (let [c (vs.core/rt-str-byte-at r i)] (or (= c 32) (<= 9 c 13))))
         skip (fn [i] (loop [i i] (if (and (< i n) (ws? i)) (recur (inc i)) i)))
         field-end (fn [i] (loop [i i] (if (and (< i n) (not (ws? i))) (recur (inc i)) i)))
         p (loop [k 0 i (skip 0)] (cond (= k 7) i (>= i n) nil :else (recur (inc k) (skip (field-end i)))))]
     (when (and p (< p n))
-      (let [x (.slice r p)] (when (s/starts? x "#'") (.slice x 2))))))
+      (let [x (subs r p)] (when (s/starts? x "#'") (subs x 2))))))
 
 (defn- latin1-utf8
   "row as session-start.py prints it: read as latin-1, written to a UTF-8 stdout — each byte from 0x80 its two-byte
    UTF-8 form"
   [row]
-  (if (not (some (fn [i] (>= (vs.core/rt-str-byte-at row i) 128)) (range (.-length row))))
+  (if (not (some (fn [i] (>= (vs.core/rt-str-byte-at row i) 128)) (range (count row))))
     row
     (b/join-bytes (vec (map (fn [i] (let [c (vs.core/rt-str-byte-at row i)]
-                                      (if (< c 128) (.slice row i (inc i))
+                                      (if (< c 128) (subs row i (inc i))
                                           (b/join-bytes [(s/byte-string (+ 192 (quot c 64))) (s/byte-string (+ 128 (rem c 64)))]))))
-                            (range (.-length row)))))))
+                            (range (count row)))))))
 
 (defn- out-bytes!
   "writes bytes to this program's stdout as they are"
   [x]
-  (when (pos? (.-length x)) (print x)))
+  (when (pos? (count x)) (print x)))
 
 (defn- ses-chunk!
   "the next bytes of the session's stdout (handle h), nil at its end"
@@ -384,7 +385,7 @@
 (defn- ses-write! [h x] (host/net-write h (s/b64-encode x) :b64))
 
 (defn- ends? [row tags rid]
-  (and (> (.-length row) 0) (s/has-byte? tags (vs.core/rt-str-byte-at row 0) 0)
+  (and (> (count row) 0) (s/has-byte? tags (vs.core/rt-str-byte-at row 0) 0)
        (let [f (s/split-on row 32)] (and (> (count f) 1) (= (second f) (str rid))))))
 
 (defn- stat-tags [c op] (if (and (= op "stat") (some #{"units"} (:word c))) "U" (s/term-tags-of op)))
@@ -399,12 +400,12 @@
     (loop [rows []]
       (let [b @buf i (s/index-of-byte b 10 0)]
         (if (>= i 0)
-          (let [row (.slice b 0 i)]
-            (reset! buf (.slice b (inc i)))
+          (let [row (subs b 0 i)]
+            (reset! buf (subs b (inc i)))
             (if (ends? row tags rid) (conj rows row) (recur (conj rows row))))
           (let [x (ses-chunk! (:out ph))]
             (if (nil? x)
-              (if (and (pos? (.-length b)) (ends? b tags rid)) (do (reset! buf "") (conj rows b)) {:eof (if (pos? (.-length b)) (conj rows b) rows)})
+              (if (and (pos? (count b)) (ends? b tags rid)) (do (reset! buf "") (conj rows b)) {:eof (if (pos? (count b)) (conj rows b) rows)})
               (do (swap! buf (fn [a] (b/join-bytes [a x]))) (recur rows)))))))))
 
 (defn- stdin-chunk! [] (wasi/fd-read 0 65536))
@@ -418,12 +419,12 @@
     (let [b @inb i (s/index-of-byte b 10 0)]
       (if (< i 0)
         (let [x (stdin-chunk!)] (if (nil? x) (do (reset! inb "") [nil nil b]) (do (swap! inb (fn [a] (b/join-bytes [a x]))) (recur))))
-        (let [f (s/split-on (.slice b 0 i) 32)
+        (let [f (s/split-on (subs b 0 i) 32)
               n (when (= (count f) 3) (s/parse-uint (nth f 2)))]
           (if (or (nil? n) (nil? (s/parse-uint (nth f 1))))
             (loop [acc b] (let [x (stdin-chunk!)] (if (nil? x) (do (reset! inb "") [:raw nil acc]) (recur (b/join-bytes [acc x])))))
-            (if (>= (.-length b) (+ i 1 n))
-              (do (reset! inb (.slice b (+ i 1 n))) [(first f) (s/parse-uint (second f)) (.slice b 0 (+ i 1 n))])
+            (if (>= (count b) (+ i 1 n))
+              (do (reset! inb (subs b (+ i 1 n))) [(first f) (s/parse-uint (second f)) (subs b 0 (+ i 1 n))])
               (let [x (stdin-chunk!)] (if (nil? x) (do (reset! inb "") [nil nil b]) (do (swap! inb (fn [a] (b/join-bytes [a x]))) (recur)))))))))))
 
 (defn- pass-until!
@@ -440,7 +441,7 @@
             false
             (do (out-bytes! x)
                 ;; only the last, incomplete line is carried to the next test
-                (let [all (b/join-bytes [(let [j (s/last-index-of-byte pend 10)] (if (>= j 0) (.slice pend (inc j)) pend)) x])]
+                (let [all (b/join-bytes [(let [j (s/last-index-of-byte pend 10)] (if (>= j 0) (subs pend (inc j)) pend)) x])]
                   (recur all)))))))))
 
 (defn- start-session!
@@ -487,7 +488,7 @@
                                      (assoc st :failed false) forms)]
                        (if (:failed r)
                          (let [dst (s/join work src)
-                               _ (s/mkdirs! (.slice dst 0 (s/last-index-of-byte dst 47)))
+                               _ (s/mkdirs! (subs dst 0 (s/last-index-of-byte dst 47)))
                                _ (spit dst (slurp (s/join (:vsdir c) src)))
                                rows (req! "load" src)
                                es (filter (fn [x] (s/starts? x "E")) rows)]
@@ -498,7 +499,7 @@
                    {:n 0 :rows [] :fallback []} plan)
         load-ms (- (now) t4)
         prow (:rows st)
-        counts (reduce (fn [[ks m] x] (if (= x "") [ks m] (let [k (.slice x 0 1)] [(if (contains? m k) ks (conj ks k)) (update m k (fnil inc 0))])))
+        counts (reduce (fn [[ks m] x] (if (= x "") [ks m] (let [k (subs x 0 1)] [(if (contains? m k) ks (conj ks k)) (update m k (fnil inc 0))])))
                        [[] {}] prow)
         report (vec (concat [:object "fresh" (count (:fresh p)) "stale" (count (:stale p)) "builtin" (count (:builtin p))
                              "stale_names" (:stale p) "stale_files" (:stale-files p) "partition_s" [:seconds partition-ms]
@@ -519,7 +520,7 @@
    content key; a bare .wasm is digested) — nil unless VS_ENGINE_B=1"
   [bpath]
   (when (= (System/getenv "VS_ENGINE_B") "1")
-    (hook/open (hook/handoff-from-env (if (let [n (.-length bpath)] (and (> n 6) (= (.slice bpath (- n 6)) ".cwasm"))) (base-name bpath) (s/sha (slurp bpath)))))))
+    (hook/open (hook/handoff-from-env (if (let [n (count bpath)] (and (> n 6) (= (subs bpath (- n 6)) ".cwasm"))) (base-name bpath) (s/sha (slurp bpath)))))))
 
 (defn- exec-mode
   "session-start.py exec: THE SESSION started (start-session!), then the commands — eval <form> · evalfile <path> ·
@@ -540,7 +541,7 @@
                               eof? (map? rows)
                               rs (if eof? (:eof rows) rows)
                               st (reduce (fn [st x]
-                                           (let [tag (if (= x "") "" (.slice x 0 1))]
+                                           (let [tag (if (= x "") "" (subs x 0 1))]
                                              (when (or (not (:quiet c)) (contains? #{"" "E" "D" "S"} tag)) (println (latin1-utf8 x)))
                                              (if (contains? #{"V" "N" "E" "C"} tag) (update st tag inc) st)))
                                          st rs)]
@@ -579,7 +580,7 @@
         alive (loop [pend pend]
                 (let [[op r x] (next-request! inb)]
                   (cond
-                    (nil? op) (do (when (pos? (.-length x)) (ses-write! (:in ph) x)) true)
+                    (nil? op) (do (when (pos? (count x)) (ses-write! (:in ph) x)) true)
                     (= op :raw) (do (ses-write! (:in ph) x) (pass-until! ph pend nil nil))
                     :else (do (ses-write! (:in ph) x)
                               (cond (not (pass-until! ph "" (stat-tags c op) r)) false

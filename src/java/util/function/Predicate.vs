@@ -1,7 +1,7 @@
 (ns java.util.function.Predicate
   "java.util.function.Predicate — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): what Pattern.asPredicate and other
    JDK methods answer. A Predicate value is {:vs-type \"java.util.function.Predicate\" :fn f}; test calls f. A
-   ValueScript fn passed where a Predicate is taken (and, or) is tested by calling it."
+   ValueScript fn passed where a Predicate is taken (and, or) is tested by calling it." {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (defn -of

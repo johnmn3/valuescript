@@ -38,6 +38,7 @@
     :sister <configuration> :unit <unit> :grant <capability set + facets>}.
    The grant is in the key: the same inputs under a wider grant are a
    different action and a different cache entry."
+  {:vs/lang true}
   (:require [clojure.string :as cstr]
             [vs.toolchain.sha256 :as sha256]))
 
@@ -64,7 +65,7 @@
 (defn- plain?
   "true when s has no character to escape (the common case: digests, labels, paths)"
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0] (if (= i n) true (let [c (.charCodeAt s i)] (if (or (< c 32) (= c 34) (= c 92)) false (recur (inc i))))))))
 
 (defn- escape-string
@@ -72,14 +73,14 @@
    escape (every digest, label and path) is s itself; otherwise its runs and escapes joined once (W2-C overhead fix:
    the per-char seq + str rebuild was O(n^2) and the hot spot of every key and manifest; bytes unchanged)"
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (if (plain? s)
       s
       (loop [i 0 st 0 parts nil]
         (if (= i n)
-          (if (nil? parts) s (cstr/join (conj parts (.slice s st n))))
+          (if (nil? parts) s (cstr/join (conj parts (subs s st n))))
           (if-let [e (escape-char (.charCodeAt s i))]
-            (recur (inc i) (inc i) (conj (or parts []) (.slice s st i) e))
+            (recur (inc i) (inc i) (conj (or parts []) (subs s st i) e))
             (recur (inc i) st parts)))))))
 
 (defn- join
@@ -102,9 +103,6 @@
         (keyword? x) (str ":" (when-let [ns (namespace x)] (str ns "/")) (name x))
         (symbol? x) (str (when-let [ns (namespace x)] (str ns "/")) (name x))
         (integer? x) (str (long x))
-        ;; an integral double (a JavaScript number under the language model, where integer? held) keeps its
-        ;; decimal encoding: 2.0 encodes as 2, as it always has
-        (and (float? x) (< -9.007199254740992E15 x 9.007199254740992E15) (== x (double (long x)))) (str (long x))
         (number? x) (throw (ex-info (str "build-keys: non-integer number has no canonical encoding: " x)
                                     {:type :build-keys/non-integer-number :value x}))
         (map? x) (str "{"

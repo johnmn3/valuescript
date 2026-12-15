@@ -5,7 +5,8 @@
    bazel.lock.edn; then print the exact bazel query commands the venue runs, one per line, and
    the expected target count. Writes only under <out>; runs no Bazel (Bazel is venue-only,
    JOB-QUEUE.md). Exit 0, or 1 with an ERROR line (e.g. a missing manifest: run build-starlark)."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.toolchain.bazel-parse-check :as pc]
             [vs.toolchain.build-starlark :as sl]))
 

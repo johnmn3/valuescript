@@ -41,6 +41,20 @@
   [ctx k]
   (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
+(defn heavy-locked
+  "argv run under the heavy-job lock: flock <lock> argv… (flock(1) takes the lock, runs argv, and the lock goes when
+   argv exits), or argv as it is when lock is nil or empty (no lock)"
+  [argv lock]
+  (if (and (some? lock) (not= lock "")) (into ["flock" lock] argv) argv))
+
+(defn heavy-lock
+  "VS_HEAVY_LOCK: the lock file a long release verb takes around each of its heavy processes, so it interleaves with
+   other heavy jobs on a shared machine instead of holding them off for hours (2026-12-13: a cut of 156 deltas). Unset
+   or empty: nil, no lock (the default; no machine's path is built in). A box sets it, e.g.
+   VS_HEAVY_LOCK=/workspace/bigjob.lock. The front sees it only through vs.main/env-names."
+  [ctx]
+  (env ctx "VS_HEAVY_LOCK"))
+
 (defn with-env
   "The context with the environment variable `k` set to `v` (nil unsets it); its memo and roots start afresh."
   [ctx k v]
@@ -67,7 +81,7 @@
 (defn file? [ctx p] (fs/file? (path ctx p)))
 (defn directory? [ctx p] (fs/directory? (path ctx p)))
 
-(declare core-surface-text core-surface-key)
+(declare core-surface-text core-surface-key lang-ns-src?)
 
 (defn read-source
   "The bytes of the file at `p`, or nil — a source on THE DEFAULT CORE's surface with cohost.core's functions referred
@@ -354,7 +368,8 @@
 ;; All of vs is on it (operator, 2026-12-05: "All of `vs` will use the core.clj surface"): every program, library and
 ;; tool the front composes, the front itself and `vs -e`. Off it: the families and what they are built from (vendor/eve,
 ;; vendor/cohost, vendor/cohost-core, the served closure list) — cohost.core cannot refer itself — ClojureScript files,
-;; and every source under VS_CORE=vs (VS's own core, the opt-out).
+;; every LANGUAGE namespace (its ns form carries {:vs/lang true}: the language's own libraries and tools keep the
+;; language's core, main's ruling d2135ad42a3), and every source under VS_CORE=vs (VS's own core, the opt-out).
 
 (def core-surface-marker "#_:vs/default-core")
 
@@ -493,7 +508,11 @@
    'Could not locate cohost/core__init.class': MEASURED K6, `vs -e`). No newline is added, so every line keeps its
    number. A text that carries the clause already, or a source off the surface, is `t`."
   [ctx p t]
-  (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p)))
+  (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p))
+          ;; a LANGUAGE namespace ({:vs/lang true}) keeps the language's core: `make-array`, `aget`, `byte` and the rest are
+          ;; the language's there (main's ruling, d2135ad42a3). MEASURED before (the 12-10 collation, a surface that ignored
+          ;; the marker): vs.toolchain.records' `pct` called cohost.core/make-array with one argument, RUN-TRIP form 6236
+          (lang-ns-src? t))
     t
     (let [{:keys [own only span]} (surface-of ctx p t)
           keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))

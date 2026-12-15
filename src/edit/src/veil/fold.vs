@@ -4,7 +4,7 @@
    Fold ranges are stored as a RangeSet of replace decorations.
    Folded content is hidden and replaced with a placeholder.
 
-   Phase 14 of the Veil code editor."
+   Phase 14 of the Veil code editor." {:vs/lang true}
   (:require [veil.rangeset :as rs]))
 
 (defn make-fold-range [from to]

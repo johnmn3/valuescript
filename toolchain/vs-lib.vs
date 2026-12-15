@@ -23,7 +23,8 @@
    Provenance: the packaging glue below is toolchain/build-proof.vs package-root's module-leg branch and
    toolchain/build-lock.vs caps!, called in one process (a WASI tool spawns no other tool); the decisions are the
    libraries' (vs.toolchain.build-model, build-proof, build-jar), unchanged. Exit 0 · 1 refused/failed · 2 usage."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.build-jar :as jar]
@@ -41,14 +42,14 @@
 (defn- dir? [rel] (= 3 (stat-type rel)))
 
 (defn- mkdirs! [rel]
-  (when (and (> (.-length rel) 0) (not (dir? rel)))
-    (let [i (loop [i (dec (.-length rel))] (cond (<= i 0) 0 (= (.charCodeAt rel i) 47) i :else (recur (dec i))))]
-      (when (> i 0) (mkdirs! (.slice rel 0 i)))
+  (when (and (> (count rel) 0) (not (dir? rel)))
+    (let [i (loop [i (dec (count rel))] (cond (<= i 0) 0 (= (.charCodeAt rel i) 47) i :else (recur (dec i))))]
+      (when (> i 0) (mkdirs! (subs rel 0 i)))
       (wasi/path-create-directory (p rel)))))
 
 (defn- parent [rel]
-  (let [i (loop [i (dec (.-length rel))] (cond (< i 0) -1 (= (.charCodeAt rel i) 47) i :else (recur (dec i))))]
-    (if (> i 0) (.slice rel 0 i) "")))
+  (let [i (loop [i (dec (count rel))] (cond (< i 0) -1 (= (.charCodeAt rel i) 47) i :else (recur (dec i))))]
+    (if (> i 0) (subs rel 0 i) "")))
 
 (defn- write! [rel s]
   (mkdirs! (parent rel))
@@ -58,7 +59,7 @@
 (defn- need-edn [rel what]
   (let [t (read-bytes rel)]
     (when (nil? t) (throw (ex-info (str "no " what " (" rel ") — run `vs-lib new` first, from the library's directory") {:path rel})))
-    (vs.core/read-string t)))
+    (read-string t)))
 
 ;; ── names: a namespace's file, target label and module ─────────────────────────────────────────
 
@@ -74,13 +75,22 @@
 
 (defn- label-ns [label] (let [i (str/last-index-of label ":")] (subs label (inc i))))
 
-;; The VS leg's capability baseline: every `vs compile` module links the same runtime and so imports the same
-;; preview-1 functions; this is the set build-proof proves them to (test/fixtures/build/mini caps.proof.edn,
-;; mini.core / mini.app / mini.unused). It is the Layer-1 set until a VS analyzer tagger is on integration.
-(def ^:private vs-baseline
+;; The VS leg has two sets, and G4 (docs/release-model-PLAN.md §11.2, release/g4-caps 2026-12-13) keeps them apart.
+;; vs-runtime-link: every `vs compile` module links the same runtime and so imports the same preview-1 functions; this is
+;; the set build-proof proves a module to (test/fixtures/build/mini caps.proof.edn: mini.core / mini.app / mini.unused all
+;; prove these 12). It is the Layer-1 set until a VS analyzer tagger is on integration, so it is the DRIFT ceiling
+;; (proven ⊆ inferred) — what the runtime can reach, not what a library is granted.
+(def ^:private vs-runtime-link
   #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
     "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"
     "wasi:io/poll" "wasi:io/streams" "wasi:random/random"})
+
+;; vs-baseline: what a new library's :caps budget starts from. Environment, filesystem and random are NOT in it: a library
+;; that needs one declares it in its own bazel.vs.edn :caps (D2 then refuses a library whose proven set passes its budget),
+;; as the records-image libraries do in release/caps/<group>/<lib>.caps.edn.
+(def ^:private vs-baseline
+  #{"wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+    "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:io/poll" "wasi:io/streams"})
 
 ;; ── new ──────────────────────────────────────────────────────────────────────────────────────────
 
@@ -111,9 +121,9 @@
                  "            :caps {:vs " (edn-set-lines vs-baseline "                       ") "}}]}\n"))
     (write! "caps.inferred.edn"
             (str ";; caps.inferred.edn — Layer-1 inferred sets {label {sister #{…}}}. :vs is the VS runtime's import\n"
-                 ";; baseline (every `vs compile` module imports it), as test/fixtures/build/mini states it, until a VS\n"
+                 ";; runtime link set (every `vs compile` module imports it), as test/fixtures/build/mini states it, until a VS\n"
                  ";; analyzer tagger is on integration. build holds the proven set to it (drift: proven ⊆ inferred).\n"
-                 (model/render-edn {label {:vs vs-baseline}}) "\n"))
+                 (model/render-edn {label {:vs vs-runtime-link}}) "\n"))
     (write! "caps.modules.edn"
             (str ";; caps.modules.edn — the built leg modules {label {sister \"path\"}}: `vs compile` writes them,\n"
                  ";; vs-lib build proves them. out/ is not committed; the jar carries the module.\n"
@@ -193,7 +203,7 @@
                            (model/render-edn lib) "\n"))
     (println (str "vs-lib: BUILT " (:name lib) " " (:version lib) " · " (count jars) " target(s) · budgets hold · drift holds"))
     (doseq [j jars]
-      (println (str "  " (:label j) " -> " (:jar j) " sha256 " (jar/jar-digest (:bytes j)) " (" (.-length (:bytes j)) " bytes)"))
+      (println (str "  " (:label j) " -> " (:jar j) " sha256 " (jar/jar-digest (:bytes j)) " (" (count (:bytes j)) " bytes)"))
       (println (str "  " (:jar j) "!META-INF/vs/caps.edn:"))
       (println (str "    " (str/trim-newline (get (jar/jar-entries (:bytes j)) "META-INF/vs/caps.edn")))))
     (println "  wrote caps.proof.edn bazel.lock.edn lib.edn")
@@ -205,7 +215,7 @@
   (let [lib (need-edn "lib.edn" "lib.edn (run vs-lib build)")
         lock-text (read-bytes "bazel.lock.edn")
         manifest-text (read-bytes "caps.proof.edn")
-        manifest (when manifest-text (vs.core/read-string manifest-text))
+        manifest (when manifest-text (read-string manifest-text))
         lock (when lock-text (model/read-lock lock-text))
         rows (for [[label t] (sort-by key (:targets lib))]
                (let [jb (read-bytes (:jar t))
@@ -229,7 +239,7 @@
                                  [(str (:jar t) " sha256 " (jar/jar-digest (:jar r)) " is not lib.edn's " (:jar-sha256 t))])
                                (let [c (get (:entries r) "META-INF/vs/caps.edn")]
                                  (cond (nil? c) [(str (:jar t) " carries no META-INF/vs/caps.edn")]
-                                       (not= (:caps (vs.core/read-string c)) (get (:caps lock) label))
+                                       (not= (:caps (read-string c)) (get (:caps lock) label))
                                        [(str (:jar t) " META-INF/vs/caps.edn :caps is not bazel.lock.edn's for " label)]
                                        :else nil))
                                (cond (nil? (:src r)) [(str label ": no source " (:source t))]

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--find-ns--1
 source src/vs/core.vs
 span sha256:694b1e700c9bdccc847ef05bb084f88e3c139129de1edd0ffc406b29872590d3 106
-module fn fn.wasm sha256:8ac96ff55540509eeb8f3ea947441c1fe313f31dd19f2828c1cc93b3ff809426 1558 kind=1
+module fn fn.wasm sha256:ff17eae387134d0dcb13dc1736e31770ab44a92205e3c367fb83e28a7d76b115 1550 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -10,19 +10,19 @@ leaf fn 3 "vs.core/prog--name--1"
 leaf fn 4 "/"
 leaf fn 5 "vs.core/rt-scat"
 leaf fn 6 "vs.core/prog-h-cast-error"
-leaf fn 7 "vs.core/prog-h-ns-gone"
-leaf fn 8 "vs.core/prog--contains?--2"
-leaf fn 9 "clojure.core"
-leaf fn 10 "values-equal"
-leaf fn 11 "user"
-leaf fn 12 "vs.core/prog-h-ns-db"
-leaf fn 13 "nss"
-leaf fn 14 "vs.core/rt-map0"
-leaf fn 15 "vs.core/-c2-get3"
+leaf fn 7 "vs.core/prog-h-ns-db"
+leaf fn 8 "gone"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "vs.core/-c2-get3"
+leaf fn 11 "vs.core/prog--contains?--2"
+leaf fn 12 "clojure.core"
+leaf fn 13 "values-equal"
+leaf fn 14 "user"
+leaf fn 15 "nss"
 leaf fn 16 "vs.core/rt-nil"
 leaf fn 17 "vs.core/rt-ns-find"
 leaf fn 18 "vs.core/rt-ns-of"
 inline vs.core/prog-h-ns-known?
 inline vs.core/prog-h-ns-sym
 layout value
-minter dabc87687bb248fafc5d40019d3acec43c869f068eeffbfd8f5b71718876c17c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -18,7 +18,8 @@
    .wasm is used as given (static and dynamic need its .names beside it: a named build). Run by the front
    (`vs dist …`) on the native launcher, the bridge on and `/` preopened: its first word the tree, then the
    words above. Exit 0 built · 1 a step failed (named) · 2 usage."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.build-proof :as proof]
@@ -53,7 +54,7 @@
     r))
 
 (defn- file-size [p]
-  (let [b (wasi/path-read p)] (if (number? b) nil (.-length b))))
+  (let [b (wasi/path-read p)] (if (number? b) nil (count b))))
 
 (defn- module!
   "the program's module: a .wasm as given, else `vs compile <src> -o <wasm>` (--repl when asked)"
@@ -95,7 +96,7 @@
                               {:name (jar/leg-entry-name :vs ns-name) :bytes b}])
         e (wasi/path-write out bytes 0)]
     (when-not (= e 0) (fail! (str "cannot write " out " (errno " e ")")))
-    (println (str "dist: jvm " out " " (.-length bytes) " B sha256 " (sha/hex bytes) " (caps " (str/join "," (sort (:proven p))) ")"))))
+    (println (str "dist: jvm " out " " (count bytes) " B sha256 " (sha/hex bytes) " (caps " (str/join "," (sort (:proven p))) ")"))))
 
 (defn- run [args]
   (let [[root shape src & more] args

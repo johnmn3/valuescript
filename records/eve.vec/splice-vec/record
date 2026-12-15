@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/splice-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:a54d4273d7f43e3596d23c1303fc2866c03fa138cf8971557141452850c5fef6 683
-module meta meta.wasm sha256:fecbeb3a1c35f99f948e94f7320468624d73940ebd6a2e68e3cf47ebf08ff08f 1241 kind=0
+module meta meta.wasm sha256:9b6da6f5b7d2ed9e8f7f4487931686965db5087979a3a70f46ab50ee900c4ae9 1235 kind=0
 module fn fn.wasm sha256:da7f8e1ef7d637c9279310ec5d07ae0d8824da7fcecf0185f929c717768001d2 1000 kind=1 arity=70
 leaf meta 0 "eve.vec/splice-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -21,10 +21,11 @@ leaf meta 13 "\x01splice-from"
 leaf meta 14 "\x01splice-to"
 leaf meta 15 "\x01to"
 leaf meta 16 "\x01xs"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -39,4 +40,4 @@ leaf fn 10 "eve.vec/vec-from-header"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.vec/build-vec
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

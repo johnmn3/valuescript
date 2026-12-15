@@ -1,6 +1,6 @@
 (ns java.io.StringWriter
   "java.io.StringWriter — a writer collecting a string (UP1 A6b): toString (and getBuffer, as a string) answers what
-   was written; flush and close have no effect (the JDK's: writes after close still land)."
+   was written; flush and close have no effect (the JDK's: writes after close still land)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Writer :as w]))
 

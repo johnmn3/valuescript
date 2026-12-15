@@ -16,8 +16,8 @@
    Indices stay the module's; segments are appended (the passive ones its _start inits keep their numbers). The memory's
    minimum covers the dump and the globals block. Refuses (exit 1) a module without the snap point, a mutable global
    that is not i32 / i64, or a dump of the wrong length. Exit 2: usage. Provenance: John 3:07 AM ET (an unseen
-   expression took 3.5 s on his Mac), 3:20 AM ET (SNAPSHOT); jolt-clj-body."
-  (:require [System :as System] [clojure.string :as str]
+   expression took 3.5 s on his Mac), 3:20 AM ET (SNAPSHOT); jolt-clj-body." {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 
@@ -26,7 +26,7 @@
 (defn- by [& xs] (b/join-bytes (map (fn [x] (if (number? x) (b/byte-str x) x)) xs)))
 (defn- u [n] (b/uleb n))
 (defn- s* [n] (b/sleb n))
-(defn- section-bytes [id payload] (b/join-bytes [(b/byte-str id) (b/uleb (.-length payload)) payload]))
+(defn- section-bytes [id payload] (b/join-bytes [(b/byte-str id) (b/uleb (count payload)) payload]))
 
 (defn- name-index
   "the function index the .names file gives `nm` (`<index>\\t<name>` a line)"
@@ -48,7 +48,7 @@
         (let [x (first xs)]
           (if (= 0 (:kind x))
             (let [[a b] (:module x) [c d] (:name x)]
-              (if (and (= (.slice s a b) mod) (= (.slice s c d) nm)) f (recur (rest xs) (+ f 1))))
+              (if (and (= (subs s a b) mod) (= (subs s c d) nm)) f (recur (rest xs) (+ f 1))))
             (recur (rest xs) f)))))))
 
 (defn- mutable-globals
@@ -130,21 +130,21 @@
                [
                 (by 0x41 (s* 0) 0x10 (u pex) 0x00 0x0b)]))
         body (b/join-bytes [(by 1 2 0x7f) code])]
-    (b/join-bytes [(u (.-length body)) body])))
+    (b/join-bytes [(u (count body)) body])))
 
 (defn- code-section
   "the code section with function f's entry replaced by `entry` (its size LEB included)"
   [m f entry]
   (let [s (:bytes m) [cst ce] (wasm/section m 10) nimp (:nimp m)
         [es _ ee] (wasm/body m f)]
-    (section-bytes 10 (b/join-bytes [(.slice s cst es) entry (.slice s ee ce)]))))
+    (section-bytes 10 (b/join-bytes [(subs s cst es) entry (subs s ee ce)]))))
 
 (defn- rebuild
   "the module with sections id -> payload bytes (whole sections) replaced"
   [m repl]
   (let [s (:bytes m)]
-    (b/join-bytes (cons (.slice s 0 8)
-                        (map (fn [[id st e hd]] (or (get repl id) (.slice s hd e))) (:sections m))))))
+    (b/join-bytes (cons (subs s 0 8)
+                        (map (fn [[id st e hd]] (or (get repl id) (subs s hd e))) (:sections m))))))
 
 (defn- nonzero-runs
   "[[offset length] …]: the 4 KiB pages of d over [0, n) that are not all zero, adjacent ones merged"
@@ -153,7 +153,7 @@
     (loop [p 0 cur nil out []]
       (if (>= p n)
         (if cur (conj out cur) out)
-        (let [nz (not= (.slice d p (min n (+ p 4096))) (if (< (+ p 4096) n) z (.slice z 0 (- n p))))]
+        (let [nz (not= (subs d p (min n (+ p 4096))) (if (< (+ p 4096) n) z (subs z 0 (- n p))))]
           (cond (and nz cur) (recur (+ p 4096) [(first cur) (+ (second cur) (- (min n (+ p 4096)) p))] out)
                 nz (recur (+ p 4096) [p (- (min n (+ p 4096)) p)] out)
                 cur (recur (+ p 4096) nil (conj out cur))
@@ -165,8 +165,8 @@
   ([m p d] (bake m p d false))
   ([m p d image?]
   (let [s (:bytes m) gs (mutable-globals m) gb (gblock gs)
-        n (- (.-length d) gb)
-        _ (when (or (< n 0) (not= 0 (rem n 65536))) (fail (str "the dump's length " (.-length d) " is not pages + " gb)))
+        n (- (count d) gb)
+        _ (when (or (< n 0) (not= 0 (rem n 65536))) (fail (str "the dump's length " (count d) " is not pages + " gb)))
         st (or (export-func m "_start") (fail "no _start"))
         [hdr cut] (cut-points m st p)
         [dst de] (or (wasm/section m 11) (fail "no data section"))
@@ -188,18 +188,18 @@
                                              (by 0x41 (s* 0) (if (= t 0x7e) (by 0x29 3) (by 0x28 2)) (u (+ n (* 8 k))) 0x24 (u g)))
                                            gs))
         [_ bs _] (wasm/body m st) cs (wasm/code-start m st) be (wasm/body-end m st)
-        body (b/join-bytes [(.slice s bs cs) init restore (.slice s cs hdr) (.slice s cut be)])
-        entry (b/join-bytes [(u (.-length body)) body])
+        body (b/join-bytes [(subs s bs cs) init restore (subs s cs hdr) (subs s cut be)])
+        entry (b/join-bytes [(u (count body)) body])
         [mst me] (wasm/section m 5)
         mp (wasm/leb-end s mst) fl (.charCodeAt s mp) mn (wasm/uleb s (+ mp 1)) mxp (wasm/leb-end s (+ mp 1))
         mx (when (= 1 (bit-and fl 1)) (wasm/uleb s mxp))
         need (+ (quot n 65536) (pages gb))
         _ (when (and mx (> need mx)) (fail "the dump does not fit the memory's maximum"))
         mem (section-bytes 5 (b/join-bytes [(u 1) (b/byte-str fl) (u (max mn need)) (if mx (u mx) "")]))
-        data (section-bytes 11 (b/join-bytes (concat [(u (+ nseg0 (count runs))) (.slice s (wasm/leb-end s dst) de)]
+        data (section-bytes 11 (b/join-bytes (concat [(u (+ nseg0 (count runs))) (subs s (wasm/leb-end s dst) de)]
                                                      (map (fn [[off len]] (b/join-bytes (if active?
-                                                                                    [(u 0) (by 0x41 (s* off) 0x0b) (u len) (.slice d off (+ off len))]
-                                                                                    [(u 1) (u len) (.slice d off (+ off len))])))
+                                                                                    [(u 0) (by 0x41 (s* off) 0x0b) (u len) (subs d off (+ off len))]
+                                                                                    [(u 1) (u len) (subs d off (+ off len))])))
                                                           runs))))
         dcount (section-bytes 12 (u (+ nseg0 (count runs))))]
     (if image?
@@ -224,12 +224,12 @@
           p (or (name-index (slurp (get args 2)) (snap-point args 5)) (fail "no snap point in the names"))
           [out nruns n] (bake m p (slurp (get args 3)))]
       (spit (get args 4) out)
-      (println (str "eval-snap bake: " (quot n 65536) " pages · " nruns " segments · " (.-length out) " B")))
+      (println (str "eval-snap bake: " (quot n 65536) " pages · " nruns " segments · " (count out) " B")))
     (and (= mode "bake-image") (or (= 5 (count args)) (= 6 (count args))))
     (let [m (wasm/parse (slurp (get args 1)))
           p (or (name-index (slurp (get args 2)) (snap-point args 5)) (fail "no snap point in the names"))
           [out nruns n] (bake m p (slurp (get args 3)) true)]
       (spit (get args 4) out)
-      (println (str "eval-snap bake-image: " (quot n 65536) " pages · " nruns " nonzero runs left to the image · " (.-length out) " B")))
+      (println (str "eval-snap bake-image: " (quot n 65536) " pages · " nruns " nonzero runs left to the image · " (count out) " B")))
     :else (do (println "usage: eval-snap instrument <in.wasm> <in.names> <out.wasm> [point] | bake <in.wasm> <in.names> <dump> <out.wasm> [point] | bake-image <in.wasm> <in.names> <dump> <out.wasm> [point]")
               (System/exit 2))))

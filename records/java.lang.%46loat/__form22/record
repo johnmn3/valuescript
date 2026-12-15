@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Float/__form22
+source src/java/lang/Float.vs
+span sha256:62b8957b4b79e7b714e3eee7add1406f0aeae93686024b0046355ebcf0c9d96c 139
+module meta meta.wasm sha256:e5012ab5fdc7d3403140a0edaf16326ddebd9827b69e29721fb26a0f01aa60b3 489 kind=0
+leaf meta 0 "java.lang.Float/floatToIntBits"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

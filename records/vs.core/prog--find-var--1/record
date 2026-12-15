@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--find-var--1
 source src/vs/core.vs
 span sha256:cb915a9d7896695b98e25dca979f47a43bf834d802a692207917fc4a2d8aef70 432
-module fn fn.wasm sha256:b87489f11f61f88fe9efc79d0d5fb6b26223bbbfc5024b2a94a6da4f893f118c 1718 kind=1
+module fn fn.wasm sha256:f1ff5586708afa2127e3b894029fe325b121d285ef9d3edd287a1ba7535b9e77 1710 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/prog--namespace--1"
@@ -11,15 +11,15 @@ leaf fn 4 "java.lang.IllegalArgumentException"
 leaf fn 5 "Symbol must be namespace-qualified"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/prog-h-ns-gone"
-leaf fn 9 "vs.core/prog--contains?--2"
-leaf fn 10 "clojure.core"
-leaf fn 11 "values-equal"
-leaf fn 12 "user"
-leaf fn 13 "vs.core/prog-h-ns-db"
-leaf fn 14 "nss"
-leaf fn 15 "vs.core/rt-map0"
-leaf fn 16 "vs.core/-c2-get3"
+leaf fn 8 "vs.core/prog-h-ns-db"
+leaf fn 9 "gone"
+leaf fn 10 "vs.core/rt-map0"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "vs.core/prog--contains?--2"
+leaf fn 13 "clojure.core"
+leaf fn 14 "values-equal"
+leaf fn 15 "user"
+leaf fn 16 "nss"
 leaf fn 17 "vs.core/rt-nil"
 leaf fn 18 "vs.core/rt-ns-find"
 leaf fn 19 "vs.core/prog--name--1"
@@ -28,4 +28,4 @@ leaf fn 21 "No such namespace: "
 leaf fn 22 "vs.core/rt-scat"
 inline vs.core/prog-h-ns-known?
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,dabc87687bb248fafc5d40019d3acec43c869f068eeffbfd8f5b71718876c17c,fe9441174c4c5496f7a9dbbdfe7b5962e292737298150ad1696190caa8329b33,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

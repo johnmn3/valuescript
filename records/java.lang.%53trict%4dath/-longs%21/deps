@@ -1,0 +1,4 @@
+java.lang.StrictMath/-nomatch!
+vs.core/num-integer?
+vs.macros/and-core
+vs.macros/defn-core

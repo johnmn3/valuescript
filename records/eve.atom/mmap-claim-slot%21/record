@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/mmap-claim-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:10d20dff3d74e1740cbe9a09d3b15ab4dde96dc3990b0b7db3b14133ab3e9da2 1437
-module meta meta.wasm sha256:43a03590399aa7a660bbfb832023c84a687a73882aaaede5b531e82dafa4ca2a 1034 kind=0
-module fn fn.wasm sha256:2c2400fc1c701701fbad9d80a6ea850ee803f1ed1f5f9825c72f812967568ad2 3447 kind=1 arity=65
+module meta meta.wasm sha256:ff62341d99b21cfdd4fe18ff5ca794ab617474677a83f7461a8ab8c9768cdf36 1048 kind=0
+module fn fn.wasm sha256:98bcde55f15a000b644a356a19159b05a814b916ee850b2a46bfade6a223ac05 3459 kind=1 arity=65
 leaf meta 0 "eve.atom/mmap-claim-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "CAS-scan the worker registry for the first INACTIVE slot; failing that,\x0a   reclaim a stale ACTIVE one. Stores ACTIVE, zeroes CURRENT_EPOCH, returns\x0a   the slot index. Throws when all 256 slots are live."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.deftype-proto.data/MAX_WORKERS"
 leaf fn 2 "lookup-value"
@@ -34,29 +35,30 @@ leaf fn 9 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 leaf fn 10 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
 leaf fn 11 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf fn 12 "vs.core/rt-ptc-fn"
-leaf fn 13 "apply"
-leaf fn 14 "=="
-leaf fn 15 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
-leaf fn 16 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 17 "vs.core/rt-ptc-call3"
-leaf fn 18 "vs.core/num-inc"
-leaf fn 19 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 20 "vs.core/rt-ptc-call2"
-leaf fn 21 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
-leaf fn 22 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
-leaf fn 23 "vs.core/num-neg?"
-leaf fn 24 "System/currentTimeMillis"
-leaf fn 25 "vs.core/num-sub"
-leaf fn 26 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
-leaf fn 27 "vs.core/num-gt"
-leaf fn 28 "mmap-atom: no free worker slot in .root"
-leaf fn 29 "vs.core/rt-kvmap-own"
-leaf fn 30 "ex-info"
-leaf fn 31 "throw-error"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "apply"
+leaf fn 15 "=="
+leaf fn 16 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 17 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 18 "vs.core/rt-ptc-call3"
+leaf fn 19 "vs.core/num-inc"
+leaf fn 20 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 21 "vs.core/rt-ptc-call2"
+leaf fn 22 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 23 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 24 "vs.core/num-neg?"
+leaf fn 25 "System/currentTimeMillis"
+leaf fn 26 "vs.core/num-sub"
+leaf fn 27 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 28 "vs.core/num-gt"
+leaf fn 29 "mmap-atom: no free worker slot in .root"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "ex-info"
+leaf fn 32 "throw-error"
 inline eve.atom/heartbeat-stale?
 inline eve.atom/worker-slot-offset
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-store-i32!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

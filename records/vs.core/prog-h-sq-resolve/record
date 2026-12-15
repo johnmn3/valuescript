@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-sq-resolve
 source src/vs/core.vs
 span sha256:3a04c4f27823a404638560f7fc0e58aef80043e35d58ba08a69fc243e217b913 694
-module fn fn.wasm sha256:7c9533a7e88b9ad957dc771238dacd69a03fd47a5416dc3528707c06d6775982 2517 kind=1
+module fn fn.wasm sha256:56ea51c1ee08685a9cc523352f6f2afb8598b4d5e5b3e9c8bc10a70b4ba29e7a 2402 kind=1
 leaf fn 0 "vs.core/prog--namespace--1"
 leaf fn 1 "vs.core/prog--name--1"
 leaf fn 2 " vs-load-ns"
@@ -23,19 +23,18 @@ leaf fn 16 "clojure.core"
 leaf fn 17 "vs.core/rt-vec-lit"
 leaf fn 18 "values-equal"
 leaf fn 19 "vs.core/rt-ssub"
-leaf fn 20 "cohost.core"
-leaf fn 21 "vs.core/rt-strlen"
-leaf fn 22 "vs.core/rt-seqat"
-leaf fn 23 "vs.core/rt-map?"
-leaf fn 24 "vs.core/rt-nil"
-leaf fn 25 "\x02:name"
-leaf fn 26 "vs.core/-c2-get3"
-leaf fn 27 "vs.core/prog-h-ns-db"
-leaf fn 28 "nss"
-leaf fn 29 "vs.core/rt-map0"
-leaf fn 30 "aliases"
+leaf fn 20 "vs.core/rt-strlen"
+leaf fn 21 "vs.core/rt-seqat"
+leaf fn 22 "vs.core/rt-map?"
+leaf fn 23 "vs.core/rt-nil"
+leaf fn 24 "\x02:name"
+leaf fn 25 "vs.core/-c2-get3"
+leaf fn 26 "vs.core/prog-h-ns-db"
+leaf fn 27 "nss"
+leaf fn 28 "vs.core/rt-map0"
+leaf fn 29 "aliases"
 inline vs.core/prog-h-ns-current
 inline vs.core/prog-h-ns-get
 inline vs.core/prog-h-var-split
 layout value
-minter dabc87687bb248fafc5d40019d3acec43c869f068eeffbfd8f5b71718876c17c cutoff=fe9441174c4c5496f7a9dbbdfe7b5962e292737298150ad1696190caa8329b33,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

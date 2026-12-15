@@ -2,10 +2,10 @@ vs-record 1
 name eve.bin/bin-hex
 source vendor/eve/src/eve/bin.cljc
 span sha256:3b77000ac452780d2adb854a59acb33d4a8d9825894a0027829e9189b61159cb 196
-module meta meta.wasm sha256:ce6ead21a5c44f7aee3eb835ce5ebca2c18e600f5c30b10dedcfedbfd492dd7a 841 kind=0
+module meta meta.wasm sha256:ff91d8ebd245b9680f66208dd08318b74e781e8b7a671df8410747ee3b0787e3 859 kind=0
 module value value.wasm sha256:e6ff6dc5c2781cbb247976bad9bc2af505e9ec5d4ff2db1839826e44653263d5 510 kind=2
 module meta.1 meta.1.wasm sha256:997677e1bb0e1579327e8b15e51bcbb7c322740a3aa0a0fbc29f2fbde7b378a0 682 kind=0
-module fn fn.wasm sha256:d5c842e34ee3bc47a0bca8053812df94c08e4babcef11385364ee7dc90a1eace 915 kind=1 arity=65
+module fn fn.wasm sha256:e4f6041feaf6e45b41589597538e936f4aa36e35e9e2e25b5ed9960b252a04b8 915 kind=1 arity=65
 leaf meta 0 "eve.bin/bin-hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,10 +20,11 @@ leaf meta 10 "\x02:tag"
 leaf meta 11 "\x01Bin"
 leaf meta 12 "zipmap"
 leaf meta 13 "with-meta"
-leaf meta 14 "\x02:private"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.bin/bin-hex"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -45,7 +46,7 @@ leaf fn 1 "identity"
 leaf fn 2 "vs.interop/java-str"
 leaf fn 3 "make-fn-value"
 leaf fn 4 "make-variadic-fn"
-leaf fn 5 "clo-fdc7e46dea56dd9b"
+leaf fn 5 "clo-89afb40367ef6131"
 leaf fn 6 "\x02:vs-lay-1414753326"
 leaf fn 7 "vs.core/rt-slot-ref"
 leaf fn 8 "\x02:n"
@@ -54,4 +55,4 @@ leaf fn 10 "range"
 leaf fn 11 "map"
 leaf fn 12 "apply"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -15,8 +15,7 @@
    mode (no echo, no line discipline, no signals, output post-processing kept: \\n renders as \\r\\n) and pumps
    bytes, it sets VS_TERM=raw, and COLUMNS / LINES to the size at spawn; later sizes arrive IN-BAND on stdin as
    ESC [ 8 ; rows ; cols t, interrupts as the byte 0x03. Without VS_TERM=raw the guest edits nothing: it reads
-   plain lines and writes no escape sequence."
-  (:require [System :as System]))
+   plain lines and writes no escape sequence." {:vs/lang true})
 
 (defn getenv
   "the environment variable `k` as a string, nil when unset"
@@ -48,10 +47,10 @@
 (defn- parse-pos-int
   "the decimal digits of `s` as a positive number, nil when `s` is nil, empty, not all digits, or 0"
   [s]
-  (if (or (nil? s) (= 0 (.-length s)))
+  (if (or (nil? s) (= 0 (count s)))
     nil
     (loop [i 0 n 0]
-      (if (= i (.-length s))
+      (if (= i (count s))
         (if (> n 0) n nil)
         (let [b (.charCodeAt s i)]
           (if (and (>= b 48) (<= b 57))
@@ -85,14 +84,14 @@
 (defn- index-of-byte
   [s b from]
   (loop [i from]
-    (cond (>= i (.-length s)) -1
+    (cond (>= i (count s)) -1
           (= b (.charCodeAt s i)) i
           :else (recur (inc i)))))
 
 (defn- strip-cr
   [line]
-  (let [n (.-length line)]
-    (if (and (> n 0) (= 13 (.charCodeAt line (dec n)))) (.slice line 0 (dec n)) line)))
+  (let [n (count line)]
+    (if (and (> n 0) (= 13 (.charCodeAt line (dec n)))) (subs line 0 (dec n)) line)))
 
 (defn next-line
   "the next line of stdin without its \\n (a trailing \\r dropped too), nil at end of input; a last line with no
@@ -102,12 +101,12 @@
     (let [p @-pending
           j (index-of-byte p 10 0)]
       (if (>= j 0)
-        (do (reset! -pending (.slice p (inc j)))
-            (strip-cr (.slice p 0 j)))
+        (do (reset! -pending (subs p (inc j)))
+            (strip-cr (subs p 0 j)))
         (let [chunk (read-chunk)]
           (if (nil? chunk)
-            (if (> (.-length p) 0)
+            (if (> (count p) 0)
               (do (reset! -pending "") (strip-cr p))
               nil)
-            (do (reset! -pending (vs.core/rt-bytes p chunk))   ; the language's byte join (a user namespace's `bytes` is core.clj's cast)
+            (do (reset! -pending (bytes p chunk))
                 (recur))))))))

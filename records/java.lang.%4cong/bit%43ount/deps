@@ -1,0 +1,12 @@
+*
++
+-
+=
+clojure.core/nth
+java.lang.Long/-unsigned32
+java.lang.Number/number-arg!
+java.lang.Number/split64
+not
+quot
+vs.macros/cond-core
+vs.macros/defn-core

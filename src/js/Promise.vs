@@ -4,7 +4,7 @@
    in vs.cljs's loop, in registration order, after the task that settles the promise — so a program that uses
    promises ends with (vs.cljs/run-loop!) (the DOM host's loop runs it for a page). A thenable is adopted through its
    then. Promise.resolve / reject / all / allSettled / race / any are served; a rejection nobody handles is reported
-   when the loop drains."
+   when the loop drains." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.digest/__form21
+source vendor/eve/src/eve/digest.cljc
+span sha256:0681cd1fa3cfb24d4a0fcc92d41e1a5675a48fa90cae7bf15ff5b1e45cee2b84 855
+module meta meta.wasm sha256:e8c697f23a1849367151a156b243718a2f124494bde079a913dee259454b9ccd 489 kind=0
+leaf meta 0 "eve.digest/latch-digest-words!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

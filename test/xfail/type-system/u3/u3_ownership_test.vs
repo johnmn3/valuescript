@@ -1,0 +1,101 @@
+;; vs-test-timeout: 120
+;; gaps: TS-U3.3 TS-U3.6
+(ns ts-u3-ownership-test
+  "Unit 3 (docs/type-system/U3-effects-ownership.md §2.2, §2.3): each parameter is borrowed, consumed or shared, each
+   result fresh, a reuse or an alias of a parameter, a scalar or shared — inferred per definition and solved to a fixed
+   point over a recursive group; each let / loop binding is classed :local, :read-sink or :shared from those summaries
+   (ESC's three classes, analyzer.vs:6378-6398, made interprocedural). The negatives are the plan's: captured by a
+   closure, stored in an atom, passed to an unseen callee — each :shared. Red today: eo-infer-source, eo-summary,
+   eo-binding-classes, own-of and param-use do not exist; ESC classes a let only by walking its own form and inlining
+   unit defns to depth 4."
+  (:require [vs.analyzer :as an]
+            [clojure.test :refer [deftest is testing]]))
+
+(def src
+  (str "(ns u3.own)\n"
+       "(defn size2 [v] (+ (count v) (count v)))\n"
+       "(defn add [v x] (conj v x))\n"
+       "(defn wrap [x] {:v x})\n"
+       "(defn ident [x] x)\n"
+       "(defn head [v] (first v))\n"
+       "(defn rd [a] @a)\n"
+       "(def reg (atom nil))\n"
+       "(defn stash [x] (reset! reg x) nil)\n"
+       "(defn later-fn [f] (fn [] (f)))\n"
+       "(defn put-all [m ks] (if (seq ks) (put-all (assoc m (first ks) 1) (rest ks)) m))\n"
+       "(defn helper-read [m] (count m))\n"
+       "(defn q-local [n] (let [v (volatile! 0)] (dotimes [i n] (vswap! v + i)) @v))\n"
+       "(defn q-sink [n] (let [p [n (inc n)]] (+ (nth p 0) (nth p 1))))\n"
+       "(defn q-borrowed [n] (let [m {:a n}] (helper-read m)))\n"
+       "(defn r-captured [n] (let [v (volatile! 0) g (fn [] @v)] (dotimes [i n] (vswap! v + i)) (g)))\n"
+       "(defn r-stored [n] (let [v (volatile! n)] (reset! reg v) @v))\n"
+       "(declare unseen)\n"
+       "(defn r-unseen [n] (let [m {:a n}] (unseen m)))\n"
+       "(defn unseen [m] (count m))\n"
+       "(defn r-returned [n] (let [m {:a n}] m))\n"
+       "(defn r-future [n] (let [v (volatile! 0)] @(future (vswap! v inc)) @v))\n"
+       "(def ^:dynamic *sink* count)\n"
+       "(defn r-dynamic [n] (let [m {:a n}] (*sink* m)))\n"))
+
+(def sums (an/eo-infer-source src))
+(defn- own [nm] (:own (an/eo-summary sums (str "u3.own/" nm))))
+(defn- classes [nm] (an/eo-binding-classes src (str "u3.own/" nm)))
+
+;; params of unknown type (none of these is typed a scalar by unit 1), so no mode below is :scalar's trivial borrow
+(deftest param-modes-and-results
+  (is (= {:params [:borrowed] :result :scalar} (own "size2")) "count only reads v; + answers a number")
+  (is (= {:params [:consumed :consumed] :result [:reuse 0]} (own "add")) "v updated into the result, x stored in it")
+  (is (= {:params [:consumed] :result :fresh} (own "wrap")) "x stored in a map the callee builds and returns")
+  (is (= {:params [:consumed] :result [:alias 0 []]} (own "ident")))
+  (is (= {:params [:borrowed] :result [:alias 0 ["*"]]} (own "head")) "an element escapes, v's own block does not")
+  (is (= {:params [:borrowed] :result [:alias 0 ["@"]]} (own "rd")))
+  (is (= [:shared] (:params (own "stash"))) "stored in an atom")
+  (is (= [:shared] (:params (own "later-fn"))) "captured by a closure"))
+
+(deftest a-recursive-group-reaches-a-fixed-point
+  ;; put-all calls itself with (assoc m …): m is updated into the result on one path and returned unchanged on the
+  ;; other ([:alias 0 []] joins [:reuse 0] to [:reuse 0]); ks is only read, its rest passed back to a borrowed param
+  (is (= {:params [:consumed :borrowed] :result [:reuse 0]} (own "put-all"))))
+
+(deftest binding-classes
+  (is (= :local (get (classes "q-local") "v")) "a cell only its frame's statements touch")
+  (is (= :read-sink (get (classes "q-sink") "p")) "a literal only read")
+  (is (= :read-sink (get (classes "q-borrowed") "m")) "passed to a user callee whose summary borrows it")
+  ;; NEGATIVE: the plan's three, and the rest of ESC's (c)
+  (is (= :shared (get (classes "r-captured") "v")) "captured by a closure")
+  (is (= :shared (get (classes "r-stored") "v")) "stored in an atom")
+  (is (= :shared (get (classes "r-unseen") "m")) "passed to a callee with no summary when the caller is analyzed")
+  (is (= :shared (get (classes "r-returned") "m")) "returned: the frame does not own it past its exit")
+  (is (= :shared (get (classes "r-future") "v")) "handed to another thread")
+  (is (= :shared (get (classes "r-dynamic") "m")) "passed to a ^:dynamic var's fn"))
+
+(deftest a-returned-binding-makes-a-fresh-result
+  (is (= :fresh (:result (own "r-returned")))))
+
+;; unit 5's contracts (U5-fused-pipelines.md §2.1), over forms read from the source above
+(deftest own-of-and-param-use
+  (let [rd (fn [s] (vs.reader/read-string s nil))]
+    (is (= :borrowed-read (an/param-use (rd "(fn [e] (+ (key e) (val e)))") 0)))
+    (is (= :escapes (an/param-use (rd "(fn [e] (reset! u3.own/reg e))") 0)))
+    (is (= :escapes (an/param-use (rd "(fn [e] (fn [] e))") 0)))
+    (is (= :owned (an/own-of (rd "[1 2 3]") {:locals [] :ns nil :classes {}})) "a literal is fresh")
+    (is (= :shared (an/own-of (rd "m") {:locals ["m"] :ns nil :classes {"m" :shared}}))
+        "a read of a shared binding")))
+
+;; the classification changes nothing a program answers
+(defn- local-fns []
+  {:q-local (fn [n] (let [v (volatile! 0)] (dotimes [i n] (vswap! v + i)) @v))
+   :r-captured (fn [n] (let [v (volatile! 0) g (fn [] @v)] (dotimes [i n] (vswap! v + i)) (g)))})
+(def reg (atom nil))
+(defn r-stored [n] (let [v (volatile! n)] (reset! reg v) @v))
+(defn put-all [m ks] (if (seq ks) (put-all (assoc m (first ks) 1) (rest ks)) m))
+
+(deftest every-fn-answers-clojures
+  (let [fs (local-fns)]
+    (is (= 4950 ((:q-local fs) 100)))
+    (is (= 4950 ((:r-captured fs) 100))))
+  (is (= 7 (r-stored 7)))
+  (is (volatile? @reg) "the cell itself was stored")
+  (let [m0 {:z 0}]
+    (is (= {:z 0 :a 1 :b 1} (put-all m0 [:a :b])))
+    (is (= {:z 0} m0) "a consumed argument the caller still names is not updated in place")))

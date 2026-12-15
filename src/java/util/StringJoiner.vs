@@ -1,7 +1,7 @@
 (ns java.util.StringJoiner
   "java.util.StringJoiner — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): mutable (the parts in an atom) —
    add, toString (prefix + parts joined by the delimiter + suffix, or the empty value when nothing was added),
-   length, setEmptyValue, merge."
+   length, setEmptyValue, merge." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as cs]
             [java.util.AbstractCollection :as ac]))

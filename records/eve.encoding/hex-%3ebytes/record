@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/hex->bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:6c1ec3396fec8d56736cb2d476472dca2e464d758cb4920285195a55286b0f66 373
-module meta meta.wasm sha256:c082c400812786331429442a0b248b0971586236f031c6c7cae0081ba36fc6ac 721 kind=0
-module fn fn.wasm sha256:327261fff16d7d0ef9450916b683fc8e03608888a404c78bacaf55e59486bdaa 6720 kind=1 arity=65
+module meta meta.wasm sha256:1292835f66426ed7b5047c728d0cfb970f947af6f0ec37a0c1c90a49bd0e623b 738 kind=0
+module fn fn.wasm sha256:7ee5e9754035423de2efad597446b28956e17a231db2e6b2ec3cb099411e9d04 6812 kind=1 arity=65
 leaf meta 0 "eve.encoding/hex->bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,10 +14,11 @@ leaf meta 6 "\x01hex->bytes"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-eeeeae78c2079bf1"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-60d91e5f1c1a0a25"
 leaf fn 1 "length"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "byte-array"
@@ -35,9 +36,10 @@ leaf fn 14 "vs.core/rt-acc-set"
 leaf fn 15 "aset"
 leaf fn 16 "vs.core/rt-map?"
 leaf fn 17 "\x02:vs-type"
-leaf fn 18 "get"
-leaf fn 19 "vs.interop/invoke"
-leaf fn 20 "vs.core/rt-long-of"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "vs.interop/invoke"
+leaf fn 21 "vs.core/rt-long-of"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

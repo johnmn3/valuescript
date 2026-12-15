@@ -5,7 +5,7 @@
    file use swap! with CAS retry. The coordinator DO orders writes.
    ChangeSet.map (OT) rebases concurrent changes.
 
-   Phase 18 of the Veil code editor."
+   Phase 18 of the Veil code editor." {:vs/lang true}
   (:require [veil.changeset :as cs]))
 
 ;; ── Collab state ───────────────────────────────────────────────────

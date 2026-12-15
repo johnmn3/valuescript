@@ -4,7 +4,7 @@
    ajax.xml-http-request over XMLHttpRequest (vs.dom, the page's own XHR through the bridge); this class exists so the
    namespace naming it loads, and its instances carry none of Closure's XhrIo methods: a request through one fails the
    way cljs-ajax's protocol dispatch reports a missing impl. A request names its transport with :api
-   (js/XMLHttpRequest.)."
+   (js/XMLHttpRequest.)." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (j/register-class! "goog.net.XhrIo" {:super "js.Object" :methods {}})

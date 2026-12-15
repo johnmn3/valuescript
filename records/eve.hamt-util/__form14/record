@@ -1,0 +1,10 @@
+vs-record 1
+name eve.hamt-util/__form14
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:b51a7da3429b58469a4177fd04674c6e45a2429081e5411efcbb0dd08c08f61c 870
+module meta meta.wasm sha256:7c7314c481e520ff338f36a4499768a13438ee391795c05091edcd4866a7f9a5 479 kind=0
+leaf meta 0 "eve.hamt-util/mul128"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -3,7 +3,7 @@ name vaeve.host/volatile?
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
 module meta meta.wasm sha256:1635313080896a0cee33c0711b4bddd8fecdd077cc3e49153c806863c567211b 542 kind=0
-module meta.1 meta.1.wasm sha256:c9d89d098ec8d22eb27294ed53e788ed6be73ef09d1a129b3cd6face644a42b6 762 kind=0
+module meta.1 meta.1.wasm sha256:9d16227e4b1e577123179fdf81ec6217af9bea8b20f1787248802961aee1213c 784 kind=0
 module meta.2 meta.2.wasm sha256:1635313080896a0cee33c0711b4bddd8fecdd077cc3e49153c806863c567211b 542 kind=0
 module meta.3 meta.3.wasm sha256:d71171c5406a29bd4b26bd550289283eb713c1022dad20e5918212661b38ee11 450 kind=0
 module fn fn.wasm sha256:ee0638eb1e07ff43af1007b0652828f5e65b1fc6abe47247ce826e6770f09770 526 kind=1 arity=67
@@ -23,11 +23,12 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01&"
 leaf meta.1 10 "\x01args"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "\x02:macro"
-leaf meta.1 14 "zipmap"
-leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "\x02:macro"
+leaf meta.1 15 "zipmap"
+leaf meta.1 16 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "\x01vaeve.host/volatile?"
 leaf meta.2 1 "make-fn-value"
 leaf meta.2 2 "make-variadic-fn"
@@ -38,4 +39,4 @@ leaf meta.3 1 "vs.core/rt-var-of"
 leaf fn 0 "\x01clojure.core\x00volatile?"
 leaf fn 1 "cons"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

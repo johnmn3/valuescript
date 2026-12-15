@@ -1,20 +1,19 @@
 (ns veil.term-editor-test
   "veil.term-editor, headless: terminal bytes -> keys -> veil.input -> one swap! of the editor atom each -> a save
    on every swap! that changes the text (through a recording writer, never a file), undo over every kind of edit,
-   a bracketed paste, keys split across chunks, the session's own keys, and the frame drawn at the end."
+   a bracketed paste, keys split across chunks, the session's own keys, and the frame drawn at the end." {:vs/lang true}
   (:require [clojure.test :refer [deftest is]]
             [clojure.string :as str]
             [veil.text :as t]
             [veil.text-render :as tr]
-            [veil.term-editor :as te])
-  (:refer-clojure :exclude [bytes]))
+            [veil.term-editor :as te]))
 
-(def esc (vs.core/byte 27))
-(def DEL (vs.core/byte 127))
-(def C-q (vs.core/byte 17))
-(def C-s (vs.core/byte 19))
-(def C-y (vs.core/byte 25))
-(def C-z (vs.core/byte 26))
+(def esc (byte 27))
+(def DEL (byte 127))
+(def C-q (byte 17))
+(def C-s (byte 19))
+(def C-y (byte 25))
+(def C-z (byte 26))
 
 (defn harness
   "an editor over text titled f.txt, a writer that records instead of writing, and a session (6 x 30 unless opts
@@ -113,7 +112,7 @@
 ;; ── pastes and split keys ──────────────────────────────────────────
 
 (deftest a-bracketed-paste-is-one-insertion
-  (let [h (drive (harness "" {}) [(bytes esc "[200~" "one\r\ntwo\rthree" (vs.core/byte 7) esc "[201~")])]
+  (let [h (drive (harness "" {}) [(bytes esc "[200~" "one\r\ntwo\rthree" (byte 7) esc "[201~")])]
     (is (= "one\ntwo\nthree" (text h)) "CR LF and CR are line breaks, other control bytes dropped")
     (is (= 1 (count @(:written h))))))
 
@@ -126,7 +125,7 @@
     (is (= "ab\nXcd" (text h)))))
 
 (deftest pasted-text
-  (is (= "a\nb\nc\td" (te/paste-text (bytes "a\r\nb\rc\td" (vs.core/byte 1)))))
+  (is (= "a\nb\nc\td" (te/paste-text (bytes "a\r\nb\rc\td" (byte 1)))))
   (is (= "" (te/paste-text ""))))
 
 ;; ── the session's own keys ─────────────────────────────────────────
@@ -135,7 +134,7 @@
   (let [h (drive (harness "x" {}) [(bytes "a" C-q "b") "c"])]
     (is (= "ax" (text h)) "nothing after C-q is read")
     (is (:quit (:session h))))
-  (let [h (drive (harness "x" {}) [(bytes "a" (vs.core/byte 24) "b")])]
+  (let [h (drive (harness "x" {}) [(bytes "a" (byte 24) "b")])]
     (is (= "ax" (text h)) "C-x quits too")))
 
 (deftest c-s-saves-now

@@ -1,0 +1,7 @@
+java.util.AbstractMap/-del
+java.util.AbstractMap/-find
+java.util.AbstractMap/-st
+java.util.AbstractMap/-update!
+second
+vs.core/rt-drop-own
+vs.macros/defn-core

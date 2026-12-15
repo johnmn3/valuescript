@@ -5,8 +5,7 @@
    go-to-definition support (searching the current document for
    defn/def forms).
 
-   Phase 27 of the Veil code editor."
-  (:refer-clojure :exclude [aget]))
+   Phase 27 of the Veil code editor." {:vs/lang true})
 
 ;; ── Clojure/VS documentation database (mock) ──────────────────
 
@@ -71,10 +70,10 @@
           ;; tab, newline, `[`, `(`, or end-of-line.
           word-break? (fn [s prefix]
                         (and (.startsWith s prefix)
-                             (let [n (.-length s)
-                                   pl (.-length prefix)]
+                             (let [n (count s)
+                                   pl (count prefix)]
                                (or (= n pl)
-                                   (let [c (.slice s pl (inc pl))]
+                                   (let [c (subs s pl (inc pl))]
                                      (or (= " " c) (= "\t" c)
                                          (= "\n" c) (= "[" c)
                                          (= "(" c)))))))]
@@ -96,18 +95,18 @@
    new index positioned just after the form. Used by slurp-def to
    skip a `#_<form>` comment."
   [doc start]
-  (let [n (.-length doc)
+  (let [n (count doc)
         ws? (fn [c] (or (= " " c) (= "\t" c) (= "\n" c) (= "\r" c) (= "," c)))
         ;; Skip ws + ; line-comments.
         skip-ws (fn [i]
                   (loop [j i]
                     (if (>= j n) j
-                      (let [c (.slice doc j (inc j))]
+                      (let [c (subs doc j (inc j))]
                         (cond
                           (ws? c) (recur (inc j))
                           (= ";" c) (let [eol (loop [k j]
                                                 (if (or (>= k n)
-                                                        (= "\n" (.slice doc k (inc k))))
+                                                        (= "\n" (subs doc k (inc k))))
                                                   k
                                                   (recur (inc k))))]
                                       (recur eol))
@@ -115,12 +114,12 @@
         i (skip-ws start)]
     (if (>= i n)
       i
-      (let [ch (.slice doc i (inc i))]
+      (let [ch (subs doc i (inc i))]
         (cond
           ;; Nested #_ — skip the target form, then the outer #_
           ;; has still consumed one form (this one, via recursion).
           (and (= "#" ch) (< (inc i) n)
-               (= "_" (.slice doc (inc i) (+ i 2))))
+               (= "_" (subs doc (inc i) (+ i 2))))
           (skip-one-form doc (skip-one-form doc (+ i 2)))
 
           ;; String literal.
@@ -129,8 +128,8 @@
             (cond
               (>= j n) j
               esc (recur (inc j) false)
-              (= "\\" (.slice doc j (inc j))) (recur (inc j) true)
-              (= "\"" (.slice doc j (inc j))) (inc j)
+              (= "\\" (subs doc j (inc j))) (recur (inc j) true)
+              (= "\"" (subs doc j (inc j))) (inc j)
               :else (recur (inc j) false)))
 
           ;; Balanced open delim.
@@ -138,7 +137,7 @@
           (let [close (cond (= "(" ch) ")" (= "[" ch) "]" :else "}")]
             (loop [j (inc i) depth 1 in-str false esc false in-cmt false]
               (if (>= j n) j
-                (let [c (.slice doc j (inc j))]
+                (let [c (subs doc j (inc j))]
                   (cond
                     in-cmt (recur (inc j) depth in-str false
                                   (not= "\n" c))
@@ -159,7 +158,7 @@
 
           ;; #{…} set — treated as balanced like {…} but with two
           ;; opening chars.
-          (and (= "#" ch) (< (inc i) n) (= "{" (.slice doc (inc i) (+ i 2))))
+          (and (= "#" ch) (< (inc i) n) (= "{" (subs doc (inc i) (+ i 2))))
           (skip-one-form doc (inc i))  ; descend into the { subform
 
           ;; Quote / deref / unquote / syntax-quote — one prefix
@@ -171,7 +170,7 @@
           :else
           (loop [j i]
             (if (>= j n) j
-              (let [c (.slice doc j (inc j))]
+              (let [c (subs doc j (inc j))]
                 (if (or (ws? c) (= ")" c) (= "]" c) (= "}" c))
                   j
                   (recur (inc j)))))))))))
@@ -204,9 +203,9 @@
                  in-str false
                  in-cmt false
                  esc false]
-            (if (>= i (.-length doc))
-              (.slice doc start-offset)
-              (let [ch (.slice doc i (inc i))]
+            (if (>= i (count doc))
+              (subs doc start-offset)
+              (let [ch (subs doc i (inc i))]
                 (cond
                   in-cmt (recur (inc i) depth in-str
                                 (not= "\n" ch) false)
@@ -222,8 +221,8 @@
                   ;; skip it wholesale via skip-one-form, which
                   ;; understands balanced delims + strings + atoms.
                   (and (= "#" ch)
-                       (< (inc i) (.-length doc))
-                       (= "_" (.slice doc (inc i) (+ i 2))))
+                       (< (inc i) (count doc))
+                       (= "_" (subs doc (inc i) (+ i 2))))
                   (recur (skip-one-form doc (+ i 2))
                          depth in-str in-cmt false)
 
@@ -239,7 +238,7 @@
                   (= ")" ch)
                   (let [d (dec depth)]
                     (if (zero? d)
-                      (.slice doc start-offset (inc i))
+                      (subs doc start-offset (inc i))
                       (recur (inc i) d in-str in-cmt false)))
 
                   :else

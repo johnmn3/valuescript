@@ -12,7 +12,8 @@
    fixture corpus below (units and actions keyed by
    vs.toolchain.build-keys) and exit 0. This is the mode the two fresh
    processes run; it needs no host services and is runnable directly."
-  (:require [System :as System] [vs.host :as host]
+  {:vs/lang true}
+  (:require [vs.host :as host]
             [vs.toolchain.build-keys :as keys]
             [vs.toolchain.sha256 :as sha256]))
 

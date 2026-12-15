@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/cas!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:8fae73fdd20209296034025d7f8c2601028734a1248f3a0a756ad2b1ae2c782b 333
-module meta meta.wasm sha256:de3bf79203d1eff78bf1c8a8e4790953e2bfe0715661c1ae78b606a8c48c4890 937 kind=0
-module fn fn.wasm sha256:6346f989f62295981ceb913330b5912c2b565ef469b1a151f412403b7c8bdde7 812 kind=1 arity=66
+module meta meta.wasm sha256:bbb8cc4f39bbf3aa0a55cd3e3d475193afb7ea4a7436ff320a05dc49aa3dd055 946 kind=0
+module fn fn.wasm sha256:c9f34c32e36df1ea0b718bb05e93167b54ca8d534c0979f427dde296a6b4088a 834 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,13 @@ leaf meta 9 "Change atom a by f \xe2\x80\x94 f answers the new value, or nil for
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01f"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "deref"
 leaf fn 1 "compare-and-set!"
+leaf fn 2 "vs.core/rt-vec-lit"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

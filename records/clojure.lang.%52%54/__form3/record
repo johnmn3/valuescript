@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.RT/__form3
+source src/clojure/lang/RT.vs
+span sha256:73852f57008fb447ecc75ece4d97181781434f509de92b07ae5e2757326e8b75 240
+module meta meta.wasm sha256:fdcda9477d7879d164acb8a22260d16672b615d1902e647a3a510207a5a41b6b 491 kind=0
+leaf meta 0 "clojure.lang.RT/loadClassForName"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

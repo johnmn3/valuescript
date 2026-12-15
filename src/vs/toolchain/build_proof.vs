@@ -26,6 +26,7 @@
      wildcard, and any module outside every table is UNKNOWN.
 
    Solution code (rule 16): no host interop; the reader and the registry are the only inputs."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.wasm :as wasm]))
@@ -100,8 +101,7 @@
    "threads" #{"vsx:threads"}})
 
 (def teavm-caps
-  "the TeaVM wasm-gc runtime's host import groups (TeaVM 0.14; their Python embedder was removed 2026-12-05 — the sister
-   now runs on TeaVM's C target, src/engine/sister-c, whose caps come from sister-c/caps.vs) → the
+  "the TeaVM sister's host import groups (TeaVM 0.14 wasm-gc runtime; served by src/hosts/teavm-sister/sister.py) → the
    interfaces each call reaches, keyed [module name] with \"*\" for a whole group. MEASURED 2026-11-29 (W4-A): a
    wasm-gc module of the fork at atom.broker lane-m/teavm-c1-j6 @ 8023e82a imports from teavmDate, wasm:js-string,
    teavmJso, teavm, teavmConsole (and env.memory, a :link). java.nio.file does NOT cross: TeaVM's classlib serves it
@@ -125,8 +125,11 @@
   "THE LINK's own module universe: imports of these are satisfied by sibling modules at link time and
    prove no host capability. Enumerated from the shipped corpus (the kernel modules of
    src/vs/kernel/wasm — kernel, eve, atom, alloc, hamt — the value modules string/list/vec, the env and
-   host modules of the linktools fixtures, and the fixtures' single-letter module names)."
-  #{"kernel" "eve" "atom" "alloc" "hamt" "string" "list" "vec" "host" "env" "sha256" "xxhash" "rb" "u" "r" "h" "k" "m"})
+   host modules of the linktools fixtures, and the fixtures' single-letter module names). A record module's
+   own ABI modules are u r h k env and l (l.<name>: a Var the pair resolves at load; the capability a
+   host-bound one reaches is the record's own leaf/deps rows, vs.toolchain.release/direct-caps, never the
+   import name), so prove-module! classifies a record module instead of refusing its l imports as UNKNOWN."
+  #{"kernel" "eve" "atom" "alloc" "hamt" "string" "list" "vec" "host" "env" "sha256" "xxhash" "rb" "u" "r" "h" "k" "m" "l"})
 
 ;; ── the checker ─────────────────────────────────────────────────────────────────────────────────────
 
@@ -167,8 +170,8 @@
 (defn- import-row
   "one of the reader's import entries, named: {:module :name :kind :class :caps}"
   [s imp]
-  (let [module (.slice s (first (:module imp)) (second (:module imp)))
-        name (.slice s (first (:name imp)) (second (:name imp)))
+  (let [module (subs s (first (:module imp)) (second (:module imp)))
+        name (subs s (first (:name imp)) (second (:name imp)))
         c (classify-import module name (:kind imp))]
     {:module module :name name :kind (:kind imp) :class (:class c) :caps (:caps c)}))
 

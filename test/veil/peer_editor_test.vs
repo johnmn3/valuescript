@@ -1,4 +1,4 @@
-(ns veil.peer-editor-test
+(ns veil.peer-editor-test {:vs/lang true}
   (:require [clojure.test :refer [deftest is]]
             [veil.text :as t]
             [veil.changeset :as cs]

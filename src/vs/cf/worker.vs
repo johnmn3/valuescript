@@ -17,8 +17,8 @@
    Worker's bindings are not data — a handler reads a var or secret with System/getenv and a namespace through
    vs.cf.kv. A response is {:status :headers :body}: a string goes out as text, a map / vector / seq / set as JSON.
 
-   No route of this module serves blobs: blobs go direct to object storage, never via a /blob/<sha> endpoint."
-  (:require [System :as System] [clojure.string :as str]
+   No route of this module serves blobs: blobs go direct to object storage, never via a /blob/<sha> endpoint." {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.host :as host]
             [vs.base.http-server :as server]
             [vs.cljs.json :as json]))
@@ -28,7 +28,7 @@
 (defn- -absent?
   "falsy as a Worker reads it — nil / false / 0 / \"\""
   [v]
-  (or (nil? v) (false? v) (and (number? v) (== v 0)) (= v "")))
+  (or (nil? v) (false? v) (= v 0) (= v "")))
 
 (defn- -present
   "v, or nil when it is falsy (nil / false / 0 / \"\")"
@@ -215,14 +215,14 @@
    ! ' ( ) * encoded too. In-language: a string here is its UTF-8 bytes."
   [x]
   (let [s (str x)
-        n (.-length s)]   ;; the byte length: the loop walks UTF-8 bytes
+        n (count s)]
     (loop [i 0 out ""]
       (if (< i n)
         (let [b (.charCodeAt s i)]   ;; the BYTE at i (charCodeAt reads UTF-8 bytes on this leg); `(int (nth s i))` read a
                                      ;; byte only while nth re-encoded bytes >= 0x80 as Latin-1 characters (D2a fixed that)
           (recur (inc i)
                  (if (-unreserved? b)
-                   (str out (.slice s i (inc i)))
+                   (str out (subs s i (inc i)))
                    (str out "%" (subs -hex-digits (quot b 16) (inc (quot b 16)))
                         (subs -hex-digits (rem b 16) (inc (rem b 16)))))))
         out))))

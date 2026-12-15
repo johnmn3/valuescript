@@ -5,7 +5,7 @@
    has one name, itself. `iterator` answers the name Paths as a seq. user.dir is /.
 
    java.io.File's toPath is registered here, with the class it builds (a second registration of java.io.File;
-   register-class! merges). A Path's toUri lives in java/net/URI.vs, the class it builds."
+   register-class! merges). A Path's toUri lives in java/net/URI.vs, the class it builds." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.nio.file.InvalidPathException]
@@ -148,7 +148,7 @@
     "iterator"       (fn [this] (let [p (get this :path)]
                                   (if (= p "/") () (map -make (-names p)))))
     "equals"         (fn [this o] (and (-path? o) (= (get this :path) (get o :path))))
-    "hashCode"       (fn [this] (.-length (get this :path)))
+    "hashCode"       (fn [this] (count (get this :path)))
     "compareTo"      (fn [this o] (compare (get this :path) (get o :path)))}})
 
 ;; java.io.File.toPath builds a Path, so it is registered here (a second registration of java.io.File)

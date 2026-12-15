@@ -13,7 +13,7 @@
    Written in-language over vs.net.bytes (byte strings; IMPL-PLAN.md §9 A2): the kernel's serializer is not a program
    row, and the forms are a dozen lines. A value the kernel refuses to serialize (a char, a long outside int32, a
    number outside the int32 / float64 kinds) throws here as there (its -2). The lead-byte rule means a string that
-   starts with ':' or 0x01 reads back as a keyword or symbol — the kernel form's own ambiguity (A8)."
+   starts with ':' or 0x01 reads back as a keyword or symbol — the kernel form's own ambiguity (A8)." {:vs/lang true}
   (:require [vs.base.bin :as bytes]   ; the binary (U1b): serial forms are binaries
             [vs.base.net.bytes :as nb]   ; the readers' one string view (no binary sub-range row yet: vs.base.bin/slice)
             [vs.net.s3-sign :as s3]))

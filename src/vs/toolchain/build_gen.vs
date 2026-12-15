@@ -21,13 +21,8 @@
    The ns form is read by the small reader below, not by read-string: it must survive #?/#?@,
    metadata and prefix lists without evaluating anything, and a source tree is not trusted input
    for the full reader. Rendering is canonical — targets sorted by label, deps and sisters sorted,
-   one target a line — so regeneration over an unchanged tree is byte-stable.
-
-   read-string here is the language's (excluded from THE DEFAULT CORE's refer): the small reader hands it one token or
-   one string literal's slice, and a char literal's token can be empty and a literal at the end of a text unclosed —
-   the language's reader answers those, cohost.core's throws (MEASURED 2026-12-05 on the default core: `build-gen /`
-   -> 'EOF while reading string'; an empty token -> 'EOF while reading')."
-  (:refer-clojure :exclude [read-string])
+   one target a line — so regeneration over an unchanged tree is byte-stable."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.session :as session]
             [vs.toolchain.sha256 :as sha]))
@@ -46,27 +41,27 @@
   [s i]
   (loop [i i]
     (cond
-      (>= i (.-length s)) i
-      (= (.charCodeAt s i) 59) (let [e (__vs-rt-str-find s "\n" i)] (if e (recur (inc e)) (.-length s)))
+      (>= i (count s)) i
+      (= (.charCodeAt s i) 59) (let [e (str/index-of s "\n" i)] (if e (recur (inc e)) (count s)))
       (ws? (.charCodeAt s i)) (recur (inc i))
       :else i)))
 
 (defn- read-token
   "[value next-index] for the atom token starting at i: a keyword, symbol or number via read-string."
   [s i]
-  (let [j (loop [j i] (if (or (>= j (.-length s)) (delim? (.charCodeAt s j))) j (recur (inc j))))]
-    [(read-string (.slice s i j)) j]))
+  (let [j (loop [j i] (if (or (>= j (count s)) (delim? (.charCodeAt s j))) j (recur (inc j))))]
+    [(read-string (subs s i j)) j]))
 
 (defn- read-string-literal
   "[value next-index] for the string literal whose opening quote is at i (escapes via read-string)."
   [s i]
   (let [j (loop [j (inc i)]
             (cond
-              (>= j (.-length s)) j
+              (>= j (count s)) j
               (= (.charCodeAt s j) 92) (recur (+ j 2))
               (= (.charCodeAt s j) 34) (inc j)
               :else (recur (inc j))))]
-    [(read-string (.slice s i j)) j]))
+    [(read-string (subs s i j)) j]))
 
 (declare read-form)
 
@@ -78,7 +73,7 @@
     (loop [j (inc i) acc []]
       (let [j (skip-ws s j)]
         (cond
-          (>= j (.-length s)) [acc j]
+          (>= j (count s)) [acc j]
           (= (.charCodeAt s j) close) [acc (inc j)]
           :else (let [[v j2] (read-form s j)]
                   (if (= v discard-marker)
@@ -91,7 +86,7 @@
    [:reader-cond feature form …], #() and other # dispatch read as their following collection."
   [s i]
   (let [i (skip-ws s i)]
-    (if (>= i (.-length s))
+    (if (>= i (count s))
       [nil i]
       (let [c (.charCodeAt s i)]
         (cond
@@ -99,16 +94,16 @@
           (= c 34) (read-string-literal s i)
           (= c 94) (let [[_ j] (read-form s (inc i))] (read-form s j))
           (or (= c 39) (= c 96) (= c 126) (= c 64))
-          (let [j (if (and (= c 126) (< (inc i) (.-length s)) (= (.charCodeAt s (inc i)) 64)) (+ i 2) (inc i))]
+          (let [j (if (and (= c 126) (< (inc i) (count s)) (= (.charCodeAt s (inc i)) 64)) (+ i 2) (inc i))]
             (read-form s j))
           (= c 92) ;; a character literal: \a, \newline, \u0041 — the token after the backslash
           (let [[_ j] (read-token s (inc i))] [(str "\\") j])
           (= c 35)
           (cond
-            (and (< (inc i) (.-length s)) (= (.charCodeAt s (inc i)) 95))
+            (and (< (inc i) (count s)) (= (.charCodeAt s (inc i)) 95))
             (let [[_ j] (read-form s (+ i 2))] [discard-marker j])
-            (and (< (inc i) (.-length s)) (= (.charCodeAt s (inc i)) 63))
-            (let [j (if (and (< (+ i 2) (.-length s)) (= (.charCodeAt s (+ i 2)) 64)) (+ i 3) (+ i 2))
+            (and (< (inc i) (count s)) (= (.charCodeAt s (inc i)) 63))
+            (let [j (if (and (< (+ i 2) (count s)) (= (.charCodeAt s (+ i 2)) 64)) (+ i 3) (+ i 2))
                   [v j2] (read-form s j)]
               [(into [:reader-cond] (if (vector? v) v [v])) j2])
             :else (read-form s (inc i)))
@@ -117,9 +112,9 @@
 (defn ns-form-text
   "The balanced text of the first (ns …) form in s, or nil when there is none."
   [s]
-  (let [i (__vs-rt-str-find s "(ns " 0)]
+  (let [i (str/index-of s "(ns ")]
     (when i
-      (let [[_ j] (read-form s i)] (.slice s i j)))))
+      (let [[_ j] (read-form s i)] (subs s i j)))))
 
 ;; ── the ns-form walk ────────────────────────────────────────────────────────────────────────
 

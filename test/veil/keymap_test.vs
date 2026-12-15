@@ -1,4 +1,4 @@
-(ns veil.keymap-test
+(ns veil.keymap-test {:vs/lang true}
   (:require [clojure.test :refer [deftest is]]
             [veil.keymap :as km]))
 

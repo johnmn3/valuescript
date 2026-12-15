@@ -4,7 +4,7 @@
    Defines the message format and request/response protocol.
    Transport (WebSocket, Worker, WASM) is plugged in by the caller.
 
-   Phase 15 of the Veil code editor.")
+   Phase 15 of the Veil code editor." {:vs/lang true})
 
 ;; ── LSP message types ──────────────────────────────────────────────
 

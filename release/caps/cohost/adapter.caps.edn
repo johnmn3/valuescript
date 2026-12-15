@@ -1,0 +1,19 @@
+;; release/caps/cohost/adapter.caps.edn — library cohost/adapter's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): THE DEFAULT CORE serves the cohost family from records, so
+;; its namespaces need an owner. :caps is the proven reach of the family records in this tree (`release census`), each
+;; capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
+;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "cohost/adapter"
+ :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.adapter, served from records with the family (vendor/cohost, minted by eve-mint); 480 records; :caps from release census of this tree, one :review path per capability"
+ :namespaces #{"cohost.adapter"}
+ :caps #{"wasi:cli/exit" "wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/exit" "cohost.adapter/build-defaults -> System/exit (1 hops)"
+           "wasi:cli/stdin" "cohost.adapter/add-module-path! -> cohost.adapter/cap -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:clocks/wall-clock" "cohost.adapter/add-module-path! -> cohost.adapter/cap -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
+           "wasi:filesystem/preopens" "cohost.adapter/add-module-path! -> cohost.adapter/cap -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:filesystem/types" "cohost.adapter/add-module-path! -> cohost.adapter/cap -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:io/streams" "cohost.adapter/add-module-path! -> cohost.adapter/cap -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
+ :dynamic true
+ :dynamic-why "cohost.adapter/build-defaults builds the default host adapter: its :eval, :intern and :alter-var-root! entries call the host's eval, intern and alter-var-root on the caller's forms and Vars (vendor/cohost/src/cohost/adapter.cljc build-defaults)"
+ :dynamic-records {"cohost.adapter/build-defaults" "names alter-var-root, eval, intern"}}

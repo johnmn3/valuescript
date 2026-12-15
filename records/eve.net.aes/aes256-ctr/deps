@@ -9,7 +9,6 @@ eve.net.aes/ctr-inc
 eve.net.aes/encrypt-with
 eve.net.aes/expand-key
 list
-nth
 range
 reduce
 vec
@@ -19,8 +18,11 @@ vs.core/num-bxor
 vs.core/num-lt
 vs.core/num-min
 vs.core/num-sub
+vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core

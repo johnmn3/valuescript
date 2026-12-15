@@ -2,13 +2,10 @@
   "drophc <stream-dir> — THE LINK's DROP_HC rule: every member any of whose
    records' modules calls the interop imports h.c0 / h.c1 / h.c2 (a `call` or `return_call` to them), or whose module
    is already zeroed, is dropped whole — its defn's record and its closure records (`clo-…`) — by truncating each of
-   its modules to 0 bytes, so the template's whole member stays. Idempotent. Run compiled, `/` preopened as `/`."
-  (:require [System :as System] [vs.toolchain.wasm :as wasm]
+   its modules to 0 bytes, so the template's whole member stays. Idempotent. Run compiled, `/` preopened as `/`." {:vs/lang true}
+  (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
-            [vs.toolchain.bytes :as b]
             [vs.file :as file]))
-
-(b/init-bytes!)   ;; `call-bytes` builds its byte strings with vs.toolchain.bytes
 
 (defn- owned-records
   "the stream's records in order as [name owner zeroed?]: owner is the record's own name, or for a closure record
@@ -25,7 +22,7 @@
 (defn- section-at
   "the content [start end] of the first section with id sid, or nil"
   [s sid]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [p 8]
       (when (< p n)
         (let [q (wasm/leb-end s (inc p)) e (+ q (wasm/uleb s (inc p)))]
@@ -66,14 +63,14 @@
 (defn- past-locals [s b] (loop [j (wasm/uleb s b) q (wasm/leb-end s b)] (if (= j 0) q (recur (dec j) (inc (wasm/leb-end s q))))))
 
 (defn- call-bytes "the bytes of `call` (0x10) or `return_call` (0x12) to function h, a string" [op h]
-  (b/bytes-of-ints (cons op (wasm/enc-u h))))
+  (apply str (byte op) (map byte (wasm/enc-u h))))
 
 (defn- may-call?
-  "some `call` / `return_call` to h0, h1 or h2 can be in s: its bytes occur somewhere in the module (`__vs-rt-str-find`,
-   the kernel's byte search). Where none occurs no body calls them, so the instruction walk is skipped — the same verdict
+  "some `call` / `return_call` to h0, h1 or h2 can be in s: its bytes occur somewhere in the module (`.indexOf`, the
+   kernel's byte search). Where none occurs no body calls them, so the instruction walk is skipped — the same verdict
    (MEASURED, Act 4 U4.1: every one of the stream's 6,375 modules imports h.c*, 73 of them hold such bytes)"
   [s h0 h1 h2]
-  (some (fn [h] (and (>= h 0) (or (some? (__vs-rt-str-find s (call-bytes 0x10 h) 0)) (some? (__vs-rt-str-find s (call-bytes 0x12 h) 0)))))
+  (some (fn [h] (and (>= h 0) (or (>= (.indexOf s (call-bytes 0x10 h)) 0) (>= (.indexOf s (call-bytes 0x12 h)) 0))))
         [h0 h1 h2]))
 
 (defn- interop-calls?

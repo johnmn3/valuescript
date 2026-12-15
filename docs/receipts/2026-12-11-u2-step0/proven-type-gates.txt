@@ -1,0 +1,22 @@
+start Fri Dec 11 17:19:08 EST 2026 load: 3.96 4.91 10.66
+== VS run 1
+GATE record-field 1000000 med 32.98605 min 28.6506
+GATE record-field-F 1000000 med 59.23816 min 56.3193
+GATE multimethod-call 150000 med 139.74998 min 132.76503
+GATE multimethod-H 150000 med 190.48846 min 176.18331
+== VS run 2
+GATE record-field 1000000 med 38.81105 min 32.45477
+GATE record-field-F 1000000 med 58.68466 min 56.58037
+GATE multimethod-call 150000 med 137.04318 min 135.29836
+GATE multimethod-H 150000 med 178.7952 min 172.57678
+== VS run 3
+GATE record-field 1000000 med 38.0409 min 29.98553
+GATE record-field-F 1000000 med 69.70492 min 56.38789
+GATE multimethod-call 150000 med 138.69607 min 132.49025
+GATE multimethod-H 150000 med 182.24585 min 180.02508
+== JVM
+GATE record-field 6000000 med 10.969442 min 4.725595
+GATE record-field-F 6000000 med 4.467433 min 4.291532
+GATE multimethod-call 1500000 med 17.528328 min 13.405965
+GATE multimethod-H 1500000 med 12.325583 min 12.130396
+end Fri Dec 11 17:20:00 EST 2026 load: 5.28 5.16 10.45

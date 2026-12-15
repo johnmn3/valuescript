@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/slab-layout
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:6810ab8a120f899a5e853ad50ecbf29e8782c8880b2c422809373d47a6aad60d 878
-module meta meta.wasm sha256:5b9f188211577d893b1fd8ad383b3889bc3c3d452de417981ebf6bc0dea11280 1131 kind=0
+module meta meta.wasm sha256:1bd61582143f158b5995793a47714448187983e46cd5723e0f0c8f648b899723 1140 kind=0
 module fn fn.wasm sha256:bc2a695db53c2f9dafc4fb6b7463407fe5253e75b9db9af6410c78ab1dce7320 1309 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,10 +17,11 @@ leaf meta 9 "Calculate layout for a slab with given block-size and capacity.\x0a
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01block-size"
 leaf meta 12 "\x01capacity-bytes"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-quot"
 leaf fn 1 "eve.deftype-proto.data/SLAB_HEADER_SIZE"
 leaf fn 2 "lookup-value"
@@ -38,4 +39,4 @@ leaf fn 13 "vs.core/rt-kvmap-own"
 inline eve.deftype-proto.data/bitmap-byte-size
 inline eve.deftype-proto.data/desc-table-byte-size
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

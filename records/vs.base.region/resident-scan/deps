@@ -1,0 +1,12 @@
++
+bit-and
+bit-shift-left
+mmap/i64
+mmap/u8
+not=
+quot
+rem
+vs.base.region/OP_RESIDENT
+vs.base.region/check!
+vs.base.region/request!
+vs.macros/defn-core

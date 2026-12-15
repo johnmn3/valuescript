@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Math/__form21
+source src/java/lang/Math.vs
+span sha256:ce9ec968ad5d69dd7b398826c77f7f8ffec3ec1b2ec6dc211c17503567b6ba0d 33
+module meta meta.wasm sha256:04520cf323561959e75d13dc2aa1e196fab49f1e43b10bbd8abdce7a775607bf 479 kind=0
+leaf meta 0 "java.lang.Math/hypot"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

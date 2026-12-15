@@ -6,7 +6,7 @@
    given a view, and a top? flag indicating whether it goes above or
    below the editor content.
 
-   Phase 12 of the Veil code editor.")
+   Phase 12 of the Veil code editor." {:vs/lang true})
 
 ;; ── Panel constructors ────────────────────────────────────────────
 

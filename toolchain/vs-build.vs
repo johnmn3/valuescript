@@ -31,10 +31,8 @@
    (vs.toolchain.records) — pmint2.py's / pmint.py's argv, cwd, stdin and outputs; `mint --partition` runs plan2's
    probes, run2's tasks, merge2 and the verify the same way. `probes` and `tasks` only write their inputs and print the
    sessions as SPAWN lines (the partitioned mint runs them). Exit 0 · 1 a refusal · 2 usage.
-   Solution code (rule 16): every computation here is the language's own.
-   BYTES (K6, 2026-12-11): unmarked, subs and count are characters, so this file cuts byte strings with .slice and
-   measures them with .-length. MEASURED before: the kernel census cut vars.vs's defn byte spans with subs and refused
-   \"begin 69381, end 71431, length 70958\"."
+   Solution code (rule 16): every computation here is the language's own."
+  {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.mintplan :as mp]
             [vs.toolchain.records :as records]
@@ -44,7 +42,8 @@
             [vs.toolchain.text :as text]
             [vs.file :as file]
             [vs.main.help :as help]
-            [vs.main.seslink :as seslink]))
+            [vs.main.seslink :as seslink]
+            [vs.main.fs :as mfs]))
 
 (defn- fail [msg] (binding [*out* *err*] (println msg)) (System/exit 1))
 
@@ -153,7 +152,8 @@
 (def corpus
   (mapv (fn [f] (str "src/vs/" f))
         ["reader.vs" "ir.vs" "analyzer_scope.vs" "macros.vs" "analyzer.vs" "core.vs" "jit/wasm_numtype.vs"
-         "jit/wasm_builder.vs" "jit_wasm.vs" "jit/runtime_abi.vs" "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"]))
+         "jit/wasm_builder.vs" "jit_wasm.vs" "jit/runtime_abi.vs" "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"
+         "toolchain/sha256.vs" "meter/schedule.vs" "cost/axioms.vs" "cost/infer.vs"]))
 
 (defn- lines-of
   "the lines of t, each stripped of spaces, tabs and line ends at both ends, the empty ones dropped (Python's
@@ -232,7 +232,8 @@
 (def universe
   ["src/vs/reader.vs" "src/vs/ir.vs" "src/vs/analyzer_scope.vs" "src/vs/macros.vs" "src/vs/analyzer.vs" "src/vs/core.vs"
    "src/vs/jit/wasm_numtype.vs" "src/vs/jit/wasm_builder.vs" "src/vs/jit_wasm.vs" "src/vs/jit/runtime_abi.vs"
-   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"])
+   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"
+   "src/vs/toolchain/sha256.vs" "src/vs/meter/schedule.vs" "src/vs/cost/axioms.vs" "src/vs/cost/infer.vs"])   ;; U7 step 5: the analyzer's claim hook calls vs.cost.infer
 
 (defn normpath
   "Python's os.path.abspath: a relative path taken against cwd, then `.`, `..` and repeated slashes resolved"
@@ -281,7 +282,7 @@
     ;; never kept under its key
     (sha/hex (str minter "\n" entry " " (sha-file (str tree "/" entry)) "\ncore=vs\n"
                   (apply str (map (fn [f] (str f " " (sha-file (str td "/" f)) "\n"))
-                                  (filter (fn [f] (and (> (.-length f) 3) (= (.slice f (- (.-length f) 3)) ".vs")))
+                                  (filter (fn [f] (and (> (count f) 3) (= (subs f (- (count f) 3)) ".vs")))
                                           (mp/list-dir td))))))))
 
 (def kernel-tool-sources
@@ -302,7 +303,7 @@
   (sha/hex (str (tool-key tree entry minter)
                 (apply str (map (fn [f] (str f " " (sha-file (str tree "/" f)) "\n")) kernel-tool-sources)))))
 
-(defn- stem-of [base] (if (and (>= (.-length base) 3) (= (.slice base (- (.-length base) 3)) ".vs")) (.slice base 0 (- (.-length base) 3)) base))
+(defn- stem-of [base] (if (and (>= (count base) 3) (= (subs base (- (count base) 3)) ".vs")) (subs base 0 (- (count base) 3)) base))
 
 (defn resolve-files
   "[[abs path, logical, base] …] for set names (core, universe) or <path>=<logical> specs (mint-records resolve_files),
@@ -721,7 +722,7 @@
 ;; `--dir <tree>::/` did). Writes <d>/{context,defns,plan,plan.src,encode.out} and returns
 ;; [rc "KERNEL-CENSUS: <port> <mode> · defns n · written k · refused r · failed f"]. Paths: d, port, enc relative to tree.
 
-(defn- tail-bytes [t n] (let [t (or t "")] (if (> (.-length t) n) (.slice t (- (.-length t) n)) t)))
+(defn- tail-bytes [t n] (let [t (or t "")] (if (> (count t) n) (subs t (- (count t) n)) t)))
 
 (defn- kr-lines
   "the `K `/`R ` lines of a text, each with its line end (grep -aE '^[KR] ')"
@@ -803,7 +804,7 @@
                 spans (mapv (fn [l] (let [w (split-words l)] [(parse-long (nth w 0)) (parse-long (nth w 1))]))
                             (remove (fn [l] (= l "")) (text-lines (file/read-file (at (str d "/defns"))))))]
             ;; the defn texts are the port's source bytes (byte spans, as `plan --defns` gives them)
-            (census-encode! tree aot port mode enc d jobs (mapv (fn [[a b]] (.slice src a b)) spans))))))))
+            (census-encode! tree aot port mode enc d jobs (mapv (fn [[a b]] (subs src a b)) spans))))))))
 
 ;; the K lines' hex bodies (the parity reads them)
 (defn- hexval [c] (cond (<= 48 c 57) (- c 48) (<= 97 c 102) (- c 87) (<= 65 c 70) (- c 55) :else (throw (ex-info "kernel-records: a body is no hex" {}))))
@@ -867,7 +868,7 @@
                         (if bad [1 (second bad)] (recur next (+ resumed (count next))))))))]
         (if (not= 0 (first res))
           [1 (second res)]
-          (let [ops (str "[" (apply str (map (fn [k] (let [o (trimmed (rd (str d "/f" k ".ops")))] (str (.slice o 1 (dec (.-length o))) " "))) (range nall))) "]")
+          (let [ops (str "[" (apply str (map (fn [k] (let [o (trimmed (rd (str d "/f" k ".ops")))] (str (subs o 1 (dec (count o))) " "))) (range nall))) "]")
                 _ (file/write-file (at (str d "/ops.txt")) ops)
                 pe (fn [verb] (host/proc-wait (run [verb port (str d "/" verb) (str d "/ops.txt") "--keystream" "--spans" (str d "/spans")] (str d "/" verb ".log"))))]
             (cond
@@ -876,7 +877,7 @@
               :else
               (let [frags (concat [(str d "/preamble")] (map (fn [k] (str d "/f" k ".wat")) (range nall)) [(str d "/exports")])]
                 (file/write-file (at out) (b/join-bytes (concat ["(module"] (mapcat (fn [f] (let [t (rd f)] (if (= t "") [] [" " t]))) frags) [")"])))
-                [0 (str "windows=" (count wins) " defns=" nall "/" nall " ops=" (count (remove (fn [i] (>= (.indexOf "[] \n" (.slice ops i (inc i))) 0)) (range (.-length ops))))
+                [0 (str "windows=" (count wins) " defns=" nall "/" nall " ops=" (count (remove (fn [i] (>= (.indexOf "[] \n" (subs ops i (inc i))) 0)) (range (count ops))))
                         " resumed " (second res))]))))))))
 
 (defn- uleb-at [t p] (loop [p p r 0 s 1] (let [x (.charCodeAt t p)] (if (< x 128) [(+ r (* x s)) (inc p)] (recur (inc p) (+ r (* (- x 128) s)) (* s 128))))))
@@ -890,10 +891,10 @@
       (let [sid (.charCodeAt t p) [n q] (uleb-at t (inc p))]
         (if (= sid 10)
           (let [[k q] (uleb-at t q)]
-            (loop [i 0 q q out []] (if (>= i k) out (let [[sz q] (uleb-at t q)] (recur (inc i) (+ q sz) (conj out (.slice t q (+ q sz))))))))
+            (loop [i 0 q q out []] (if (>= i k) out (let [[sz q] (uleb-at t q)] (recur (inc i) (+ q sz) (conj out (subs t q (+ q sz))))))))
           (recur (+ q n)))))))
 
-(defn- hex-of [s] (apply str (map (fn [i] (let [c (.charCodeAt s i)] (str (.slice "0123456789abcdef" (quot c 16) (inc (quot c 16))) (.slice "0123456789abcdef" (rem c 16) (inc (rem c 16)))))) (range (count s)))))
+(defn- hex-of [s] (apply str (map (fn [i] (let [c (.charCodeAt s i)] (str (subs "0123456789abcdef" (quot c 16) (inc (quot c 16))) (subs "0123456789abcdef" (rem c 16) (inc (rem c 16)))))) (range (count s)))))
 
 (defn kernel-encode-parity
   "THE FOLD's parity gate (U4.4-S1, design §4): every `K <k> <name> <hex>` line of the census held to code entry k of
@@ -907,14 +908,14 @@
         (reduce (fn [[eq ref dif tot] l]
                   (let [f (split-words l)]
                     (cond
-                      (= (first f) "R") (do (mp/buf-add! out (str "PARITY " (nth f 1) " " (nth f 2) " REFUSED " (.slice l (min (.-length l) (+ 4 (count (nth f 1)) (count (nth f 2)))) (min (.-length l) (+ 204 (count (nth f 1)) (count (nth f 2))))) "\n"))
+                      (= (first f) "R") (do (mp/buf-add! out (str "PARITY " (nth f 1) " " (nth f 2) " REFUSED " (subs l (min (count l) (+ 4 (count (nth f 1)) (count (nth f 2)))) (min (count l) (+ 204 (count (nth f 1)) (count (nth f 2))))) "\n"))
                                             [eq (inc ref) dif (inc tot)])
                       (= (first f) "K")
                       (let [k (parse-long (nth f 1)) mine (unhex (nth f 3)) want (if (< k (count bodies)) (nth bodies k) "")]
                         (if (= mine want)
                           (do (mp/buf-add! out (str "PARITY " k " " (nth f 2) " EQUAL " (count mine) " B\n")) [(inc eq) ref dif (inc tot)])
                           (let [m (min (count mine) (count want)) a (loop [i 0] (if (and (< i m) (= (.charCodeAt mine i) (.charCodeAt want i))) (recur (inc i)) i))
-                                win (fn [s] (hex-of (.slice s (min (.-length s) (max 0 (- a 4))) (min (.-length s) (+ a 12)))))]
+                                win (fn [s] (hex-of (subs s (min (count s) (max 0 (- a 4))) (min (count s) (+ a 12)))))]
                             (mp/buf-add! out (str "PARITY " k " " (nth f 2) " DIFFERS at " a " (encode " (count mine) " B, wabt " (count want) " B): encode " (win mine) " | wabt " (win want) "\n"))
                             [eq ref (inc dif) (inc tot)])))
                       :else [eq ref dif tot])))
@@ -959,8 +960,8 @@
         (loop [ps ports unchecked []]
           (if (empty? ps)
             [0 (mp/buf-str out) unchecked]
-            (let [port (first ps) p (let [b (basename port)] (.slice b 0 (- (.-length b) 3)))
-                  d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (.slice p i (inc i)))) (range (.-length p)))))
+            (let [port (first ps) p (let [b (basename port)] (subs b 0 (- (count b) 3)))
+                  d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (subs p i (inc i)))) (range (count p)))))
                   cl (str w "/census-" p ".log") pl (str w "/parity-" p ".log") el (str w "/emit-" p ".log") rl (str w "/records-" p ".log")
                   ;; the port's driver, compiled here under its kernel-tool-key over the installed pair kernel-census! would
                   ;; compile it over (kernel-census! compiles one only when none is there, so a kept file was never renewed)
@@ -1027,7 +1028,7 @@
                     (let [cline (last-line ctext) di (mp/index-of cline "· defns" 0)]
                       (when (not wabt)
                         (say! (str "kernel " p ": parity NOT RUN — no wat2wasm on this box's PATH (wabt 1.0.39, toolchain/pins.tsv): its census bodies are unchecked against wabt")))
-                      (say! (str "kernel " p ": " (if (>= di 0) (.slice cline (+ di 3)) cline) " · " (if ptext (last-line ptext) "parity NOT RUN") " · " (last-line rtext)))
+                      (say! (str "kernel " p ": " (if (>= di 0) (subs cline (+ di 3)) cline) " · " (if ptext (last-line ptext) "parity NOT RUN") " · " (last-line rtext)))
                       (recur (rest ps) (if wabt unchecked (conj unchecked p))))))))))))))
 
 
@@ -1138,7 +1139,7 @@
                         (not= 0 (:exit v)) (fail (str "kernel leg: the kernel is not valid: " (trimmed (str (:out v) (:err v)))))
                         (not (contains-text? kb "ks_lowered")) (fail "kernel leg: the assembled kernel carries no ks_lowered export — not K1, refused")
                         :else
-                        (do (say! (str "KERNEL-LEG: kernel.wasm " (.slice (sha-file (at (str d "/kernel.wasm"))) 0 16) " " (mp/file-size (at (str d "/kernel.wasm")))
+                        (do (say! (str "KERNEL-LEG: kernel.wasm " (subs (sha-file (at (str d "/kernel.wasm"))) 0 16) " " (mp/file-size (at (str d "/kernel.wasm")))
                                        " B · defns " (count texts) " · valid · K1 (ks_lowered) · " (quot (- (System/currentTimeMillis) t0) 1000) " s"))
                             [0 (mp/buf-str out)])))))))))))))
 
@@ -1178,7 +1179,7 @@
                     (if (= mb "")
                       "  (no merge base found: the clone may be too shallow — git fetch --deepen=2000 origin main)\n"
                       (str "  behind origin/main by " (out ["rev-list" "--count" (str mb "..origin/main")]) " commits; procedure commits not merged:\n"
-                           (apply str (map (fn [l] (str "    " (.slice l 0 (min 136 (.-length l))) "\n"))
+                           (apply str (map (fn [l] (str "    " (subs l 0 (min 136 (count l))) "\n"))
                                            (take 15 (text-lines (out (into ["log" "--format=%h %ad %s" "--date=short" (str mb "..origin/main") "--"] procedure-files))))))
                            "  files: " (apply str (interpose " " (text-lines (out (into ["diff" "--name-only" mb "origin/main" "--"] procedure-files))))) "\n")))]))))))
 
@@ -1189,16 +1190,16 @@
    throws when the ledger has no price for the leg"
   [tree leg]
   (let [row (first (filter (fn [l] (mp/starts-with? l (str leg "\t"))) (text-lines (file/read-file (str tree "/toolchain/prices.tsv")))))
-        p (when row (let [a (inc (count leg)) e (mp/index-of row "\t" a)] (.slice row a (if (< e 0) (.-length row) e))))
+        p (when row (let [a (inc (count leg)) e (mp/index-of row "\t" a)] (subs row a (if (< e 0) (count row) e))))
         ;; the price in tenths of a second: digits, at most one `.` between digits (price-guard's case pattern)
         dot (when p (mp/index-of p "." 0))
         ok (and p (> (count p) 0) (not= dot 0) (not= dot (dec (count p)))
                 (every? (fn [i] (let [c (.charCodeAt p i)] (or (<= 48 c 57) (and (= c 46) (= i dot))))) (range (count p))))
-        whole (when ok (parse-long (if (< dot 0) p (.slice p 0 dot))))
+        whole (when ok (parse-long (if (< dot 0) p (subs p 0 dot))))
         frac? (and ok (>= dot 0) (some (fn [i] (not= (.charCodeAt p i) 48)) (range (inc dot) (count p))))]
     (when (not ok) (throw (ex-info (str "FATAL price-guard: no price for '" leg "' in toolchain/prices.tsv") {})))
     ;; 2 x price rounded up to a whole second: 2 x whole, +1 when a nonzero fraction makes 2 x it pass the next second
-    [(* 1000 (+ (* 2 whole) (if frac? (let [f (.slice p (inc dot)) n (parse-long f) d (reduce (fn [a _] (* a 10)) 1 (range (count f)))] (quot (+ (* 2 n) (dec d)) d)) 0))) p]))
+    [(* 1000 (+ (* 2 whole) (if frac? (let [f (subs p (inc dot)) n (parse-long f) d (reduce (fn [a _] (* a 10)) 1 (range (count f)))] (quot (+ (* 2 n) (dec d)) d)) 0))) p]))
 
 (defn- run-by!
   "proc-run's map for argv / opts, the child stopped — SIGKILL to its process group, {:exit 124 :stopped true} — once
@@ -1218,14 +1219,19 @@
             (do (host/proc-kill id) (host/proc-wait id) {:exit 124 :stopped true})))))))
 
 (defn- tool!
-  "the toolchain program <src> (relative to the tree, or absolute) compiled once into <tools>/<t>.wasm by the installed
-   pair -> its path, or nil (<logs>/compile-<t>.log)"
+  "the toolchain program <src> (relative to the tree, or absolute under it) compiled into <tools>/<t>.wasm by the
+   installed pair, kept only while its key stands (keyed-tool! under kernel-tool-key: the pair, the entry, every .vs of
+   src/vs/toolchain and every kernel-tool-sources file) -> its path, or nil (<logs>/compile-<t>.log). MEASURED
+   2026-12-12 6:17 AM ET (C, the THE LITERAL WITHOUT A LEAF probe): this kept any <t>.wasm already there, so a re-run
+   of `vs build --link` in the same work dir ran the 6:07 wat-port.wasm, built before node_shapes.vs's lit_ceq edit
+   (61523cf0fd5), and its `generated` check read the corrected port STALE"
   [tree tools logs t src]
-  (let [wasm (str tools "/" t ".wasm")]
-    (if (> (mp/file-size wasm) 0)
-      wasm
-      (when (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" wasm] {:cwd tree :env tool-core} (str logs "/compile-" t ".log")))
-        wasm))))
+  (let [wasm (str tools "/" t ".wasm")
+        pre (str tree "/")
+        entry (if (= (mp/index-of src pre 0) 0) (subs src (count pre)) src)
+        minter (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))]
+    (when (= 0 (keyed-tool! tree src wasm (kernel-tool-key tree entry minter) (str logs "/compile-" t ".log") nil))
+      wasm)))
 
 (defn byform-link!
   "THE BY-FORM BUILDER LINK over <stream> into <work> (absolute paths): vs.main.seslink/link-stream! under
@@ -1240,7 +1246,7 @@
     (if (and (= policy "redef") (not= (System/getenv "VS_DECOMMISSIONED_FLOW") "1") (not= (System/getenv "BYFORM_LINK_PURPOSE") "macro-image")
              (let [m (try (file/read-file (str tree "/src/vs/kernel/wasm/valuescript.manifest.json")) (catch Exception _ ""))
                    i (mp/index-of m "\"sourceCommit\"" 0)
-                   src (when (>= i 0) (let [a (inc (mp/index-of m "\"" (+ i 15)))] (.slice m a (mp/index-of m "\"" a))))]
+                   src (when (>= i 0) (let [a (inc (mp/index-of m "\"" (+ i 15)))] (subs m a (mp/index-of m "\"" a))))]
                (or (nil? src)
                    (not= 0 (:exit (host/proc-run ["git" "-C" tree "diff" "--quiet" src "--" "records"] {:in :null :out :null :err :null})))
                    (not= "" (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:in :null :out :capture :err :null})) ""))))))
@@ -1308,7 +1314,7 @@
 
 
 (defn- split-tab "the tab-separated fields of l" [l]
-  (let [n (.-length l)] (loop [p 0 out []] (let [i (mp/index-of l "\t" p)] (if (< i 0) (conj out (.slice l p n)) (recur (inc i) (conj out (.slice l p i))))))))
+  (let [n (count l)] (loop [p 0 out []] (let [i (mp/index-of l "\t" p)] (if (< i 0) (conj out (subs l p n)) (recur (inc i) (conj out (subs l p i))))))))
 
 ;; ── THE BY-FORM LAND, in the language (was toolchain/byform-land + speed-gate + land-prime, bash under wasmtime) ──────
 ;; The same steps over the linked work dir, every module on the native launcher: the nine landed files into <work>/land —
@@ -1353,13 +1359,13 @@
         tagged (fn [t tag] (first (filter (fn [l] (mp/starts-with? l tag)) (text-lines t))))
         sha (fn [p] (sha-file p))
         seal! (fn [m]
-                (let [d (.slice m 0 (.lastIndexOf m "/")) stem (.slice m 0 (- (.-length m) 5))
+                (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
                       r (run d m ["symtab" "-"])]
                   (when (not= 0 (:exit r)) (fail (str "symtab - of " m)))
                   (file/write-file (str stem ".img") (str (:out r)))
                   (tagged (need (run "/" (tool "symtab") ["seal" m (str stem ".img") (sha m)]) "SYMTAB-SEAL: " (str "seal " m)) "SYMTAB-SEAL: ")))
         verify! (fn [m sc]
-                  (let [d (.slice m 0 (.lastIndexOf m "/")) stem (.slice m 0 (- (.-length m) 5))
+                  (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
                         r (run d m ["symtab" "-"])]
                     (when (not= 0 (:exit r)) (fail (str "symtab - of " m)))
                     (file/write-file (str stem ".vimg") (str (:out r)))
@@ -1377,7 +1383,7 @@
           (when (not (> (mp/file-size (str work "/byform." x)) 0)) (fail (str "no byform." x)))
           (file/write-file (str land "/valuescript." x) (file/read-file (str work "/byform." x))))
         (say! (str "land: the by-form artifact as valuescript.* (" (mp/file-size (str land "/valuescript.wasm")) " B, sha "
-                   (.slice (sha (str land "/valuescript.wasm")) 0 16) ")"))
+                   (subs (sha (str land "/valuescript.wasm")) 0 16) ")"))
         ;; the replaced manifest: the committed builder manifest this landing supersedes
         (let [g (git-show "HEAD" "src/vs/kernel/wasm/valuescript.manifest.json")]
           (when (not= 0 (:exit g)) (fail "no committed manifest"))
@@ -1385,9 +1391,9 @@
         ;; the source tree at the source commit, with member digests
         (let [st (str land "/source-tree")]
           (doseq [f corpus]
-            (let [g (git-show src (.slice f 3)) p (str st "/" f)]
+            (let [g (git-show src (subs f 3)) p (str st "/" f)]
               (when (= 0 (:exit g))
-                (mkdirs! (.slice p 0 (.lastIndexOf p "/")))
+                (mkdirs! (subs p 0 (.lastIndexOf p "/")))
                 (file/write-file p (:out g))
                 (let [r (run "/" (tool "manifest") ["members" p (str p ".members")])]
                   (when (or (not= 0 (:exit r)) (not (exists? (str p ".members")))) (fail (str "members " f)))))))
@@ -1414,7 +1420,7 @@
         (doseq [x ["wasm" "names" "manifest.json"]] (file/write-file (str core "/valuescript." x) (file/read-file (str land "/valuescript." x))))
         (let [t (need (run "/" (tool "core-modules") [(str land "/valuescript.wasm") (str tree "/toolchain/core-set.tsv") (str core "/valuescript-core.modules")])
                       "CORE-MODULES: " "core-modules")]
-          (say! (str "land: " (let [l (tagged t "CORE-MODULES: ") i (mp/index-of l " -> " 0)] (if (< i 0) l (.slice l 0 i))))))
+          (say! (str "land: " (let [l (tagged t "CORE-MODULES: ") i (mp/index-of l " -> " 0)] (if (< i 0) l (subs l 0 i))))))
         (file/write-file (str core "/core.drop")
                          (apply str (keep (fn [l] (let [fs (split-tab l)] (when (and (= (first fs) "drop") (>= (count fs) 4)) (str (nth fs 2) "\t" (nth fs 3) "\n"))))
                                           (text-lines (file/read-file (str core "/valuescript-core.modules"))))))
@@ -1445,9 +1451,13 @@
               unmeasured (fn [s] (fail (str "SPEED-GATE: UNMEASURED — " s)))
               chunk (apply str (repeat 17241 land-line)) cn (count chunk)]
           (mkdirs! w)
-          ;; the input in one write: whole ~1 MB chunks of the line, then the chunk's prefix to BYTES (the chunk is a whole
-          ;; number of lines, so the stream stays `yes | head -c BYTES`)
-          (file/write-file in (str (apply str (repeat (quot land-bytes cn) chunk)) (.slice chunk 0 (rem land-bytes cn))))
+          ;; the input a ~1 MB chunk at a time: whole chunks of the line, then the chunk's prefix to BYTES (the chunk is a
+          ;; whole number of lines, so the stream stays `yes | head -c BYTES`). MEASURED 2026-12-12 9:22 and 9:49 AM ET
+          ;; (C, the re-stamp landing, pair 3d8cfced): the one-write form built the 162 MB input as one string in this
+          ;; program's slab, after the land's own work, and the build died "out of memory ... building a runtime block"
+          (file/write-file in "")
+          (loop [i 0] (when (< i (quot land-bytes cn)) (mfs/append-file in chunk) (recur (inc i))))
+          (mfs/append-file in (subs chunk 0 (rem land-bytes cn)))
           (let [k (first (split-words (str (:out (host/proc-run ["sha256sum" in] {:in :null :out :capture :err :capture})))))]
             (when (not= k land-known) (unmeasured (str "the input is not the known " land-bytes " bytes"))))
           (let [compile! (fn [dir who]
@@ -1461,7 +1471,7 @@
                              (native! p)
                              p))
                 pn (compile! land "new") pp (compile! prev "previous")
-                nsha (.slice (sha (str land "/valuescript.wasm")) 0 16) psha (.slice (sha (str prev "/valuescript.wasm")) 0 16)
+                nsha (subs (sha (str land "/valuescript.wasm")) 0 16) psha (subs (sha (str prev "/valuescript.wasm")) 0 16)
                 once (fn [p who i]
                        (let [t0 (System/currentTimeMillis)
                              r (run-by! [aot "--host" "--dir" "/::/" p in] {:in :null :out :capture :err :capture} @dl)
@@ -1515,6 +1525,75 @@
           (into (if (> (mp/file-size (str w "/restamp")) 0) ["--restamp" (str w "/restamp")] []))
           (into (if (wasmtime?) [] ["--aot" (str tree "/src/engine/aot/out/vs-aot")]))
           (into ["harvest"]) (into specs)))))
+
+(defn- restamp-run!
+  "THE RE-STAMP (docs/procedure.md §1 step 5): after a landing installs its pair, the pair re-mints every record it can
+   — the universe (vs build mint … --into-existing universe) and eve's closure (vs build eve-mint, on the dev image the
+   landing just linked) — into the tree's records, so a byte-equal record gains cutoff=<pair>, a record the pair emits
+   differently is re-minted as the pair's own (diverged=), and the pair is the tree's builder of record.
+   -> true when the records check then reads stale 0 · doubled 0 with the installed pair as its builder of record.
+   MEASURED before (2026-12-12 11:24 PM ET, origin/main after the landing of pair 3d8cfced6b2864da): the step was a
+   manual one (a landing whose pair changes how code is emitted re-mints …) and that landing skipped it. Its harvest
+   had stamped records with the builder it ran on (95a011ef, the pair before), no record named 3d8cfced, the builder of
+   record stayed fcd4192b, and 3d8cfced emits the literals differently (THE LITERAL WITHOUT A LEAF), so every later
+   harvest by the installed pair read its own output diverged from the tree's builder of record: ts-numbers' L1 probe
+   link read stale 212 (vs.jit-wasm 82, vs.wasm.backend 70, vs.core 33, vs.analyzer 16, vs.macros 11), and no landing
+   could pass its records check."
+  [tree w jobs]
+  (let [pair (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
+        vs (str tree "/bin/vs")
+        recs (str tree "/records")
+        t0 (System/currentTimeMillis)
+        rc1 (run-log! [vs "build" "mint" tree tree (str w "/restamp-mint") recs "--into-existing" "--jobs" (str jobs) "universe"]
+                      {:cwd tree} (str w "/restamp-mint.log"))]
+    (say "re-stamp: the universe minted by the installed pair " (.slice pair 0 16) " (rc " rc1 ", "
+         (quot (- (System/currentTimeMillis) t0) 1000) " s)")
+    (if (not= rc1 0)
+      (do (say "re-stamp FAILED: the universe mint (" w "/restamp-mint.log)") false)
+      (let [t1 (System/currentTimeMillis)
+            rc2 (run-log! [vs "build" "eve-mint" tree (str tree "/toolchain/eve-closure.txt") recs (str w "/restamp-eve")]
+                          {:cwd tree} (str w "/restamp-eve.log"))
+            _ (say "re-stamp: eve's closure minted by " (.slice pair 0 16) " (rc " rc2 ", "
+                   (quot (- (System/currentTimeMillis) t1) 1000) " s)")
+            chk (with-out-str (records/check tree recs nil))
+            _ (file/write-file (str w "/restamp-check.log") chk)
+            cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")
+            ok (and (contains-text? chk "stale 0 · doubled 0") (contains-text? cl (str " · minter " (.slice pair 0 16) " ")))]
+        (say "re-stamp: " (.slice cl 0 (min 160 (.-length cl))))
+        (when (not ok)
+          (say "re-stamp FAILED: the records check after the re-stamp is not stale 0 · doubled 0 with builder of record "
+               (.slice pair 0 16) " (" w "/restamp-check.log)"))
+        ok))))
+
+(defn- restamp!
+  "THE RE-STAMP, once (mp/restamp-skip?): when the records check already reads stale 0 · doubled 0 with the installed
+   pair as the builder of record, there is nothing to re-mint and the step is skipped; else restamp-run!.
+   MEASURED before (2026-12-13): the landing of pair 427bca2a7acd79af re-stamped by hand (universe 733 s, eve's closure
+   2.5 h), and the --land that proves it would have re-minted the same records again, unconditionally."
+  [tree w jobs]
+  (let [pair (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
+        chk (with-out-str (records/check tree (str tree "/records") nil))]
+    (file/write-file (str w "/restamp-precheck.log") chk)
+    (if (mp/restamp-skip? chk (.slice pair 0 16))
+      (do (say "re-stamp: SKIPPED — the records already read stale 0 · doubled 0 with builder of record " (.slice pair 0 16)) true)
+      (restamp-run! tree w jobs))))
+
+(defn- land-commit-records!
+  "THE LANDING'S OWN RECORDS (mp/land-records-commit): before the dev image, the records the landing's kernel ports and
+   harvest wrote are committed, so HEAD:records — the dev image's key — names them -> true when the records tree is
+   then clean (git's own log in w/records-commit.log)."
+  [tree w]
+  (let [porc (fn [] (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) ""))
+        plan (mp/land-records-commit tree (porc))]
+    (if (nil? plan)
+      (do (say "records: the landing wrote none (clean)") true)
+      (let [rcs (mapv (fn [[i a]] (run-log! a {:cwd tree} (str w "/records-commit-" i ".log"))) (map-indexed vector (:argvs plan)))
+            left (trimmed (porc))]
+        (if (and (every? zero? rcs) (= left ""))
+          (do (say "records: committed the " (:paths plan) " paths the landing wrote, "
+                   (trimmed (or (:out (host/proc-run ["git" "-C" tree "rev-parse" "--short=11" "HEAD"] {:out :capture :err :null})) "")))
+              true)
+          (do (say "records: commit FAILED (rc " rcs "; " w "/records-commit-*.log)") false))))))
 
 (defn- dev-image!
   "THE MACRO IMAGE beside the installed pair (procedure.md §1 step 1; scripts/vs-wasm-leg macro_image_link, whose key
@@ -1695,8 +1774,8 @@
             ;; no WAT-free runtime leg yet: the installed runtime.wasm is kept, and must already be K1
             (do (say "runtime leg NOT RUN (no wasmtime and wat2wasm): the installed runtime.wasm kept")
                 (when (not (contains-text? (file/read-file (str k "/runtime.wasm")) "ks_lowered")) (say "census: runtime.wasm is not K1 — refused") (System/exit 1))))
-          (say "kernel K1 " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " " (mp/file-size (str k "/kernel.wasm")) " B · runtime K1 "
-               (.slice (sha-file (str k "/runtime.wasm")) 0 16) " (census ks_lowered: both)"))
+          (say "kernel K1 " (subs (sha-file (str k "/kernel.wasm")) 0 16) " " (mp/file-size (str k "/kernel.wasm")) " B · runtime K1 "
+               (subs (sha-file (str k "/runtime.wasm")) 0 16) " (census ks_lowered: both)"))
         (let [link (normpath tree link)]
           (mkdirs! link)
           ;; the pair's stream is the corpus alone; THE SESSION's dev image links the cohost family too (records.vs, K6)
@@ -1709,7 +1788,7 @@
                               (catch Exception e [1 (str "byform-link: " (ex-message e) "\n")]))]
             (file/write-file (str w "/link.log") lt)
             (when (not= lrc 0) (say "byform-link FAILED (" w "/link.log): " (last-line lt)) (System/exit 1)))
-          (say "linked " link "/link/byform.wasm " (.slice (sha-file (str link "/link/byform.wasm")) 0 16))
+          (say "linked " link "/link/byform.wasm " (subs (sha-file (str link "/link/byform.wasm")) 0 16))
           (when (not land) (System/exit 0))
           (let [[lrc lt] (try (byform-land! tree root (first host-cmd) (str link "/link") (str link "/stream") src)
                               (catch Exception e [1 (str "byform-land: " (ex-message e) "\n")]))]
@@ -1727,11 +1806,16 @@
           ;; build exited 73"
           (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree :env tool-core} (str w "/callees.log"))
           (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
+          ;; THE LANDING'S OWN RECORDS: committed before the dev image, whose key is HEAD:records (land-commit-records!)
+          (when (not (land-commit-records! tree w)) (System/exit 1))
+          ;; THE SESSION's dev image links the corpus and the cohost family (records/linkstream; the pair's is linkstream-pair)
           (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream-dev") (str link "/stream-dev")))]
                             (file/write-file (str w "/linkstream-dev.log") t) true)
                           (catch Exception e (file/write-file (str w "/linkstream-dev.log") (str (ex-message e) "\n")) false)))
             (say "linkstream (dev image) FAILED (" w "/linkstream-dev.log)") (System/exit 1))
           (when (not (dev-image! tree root w link k (str link "/stream-dev"))) (System/exit 1))
+          ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
+          (when (not (restamp! tree w jobs)) (System/exit 1))
           (when (nil? tests) (System/exit 0))
           (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
                     {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
@@ -2057,9 +2141,9 @@
   (and (or (mp/starts-with? x "java.") (mp/starts-with? x "javax."))
        (or (names-ns? t x false)
            (let [d (loop [k (dec (count x))] (if (or (< k 0) (= (.charCodeAt x k) 46)) k (recur (dec k))))
-                 s (.slice x (inc d))]
+                 s (subs x (inc d))]
              (and (> (count s) 0)
-                  (or (= (.slice x 0 (inc d)) "java.lang.") (names-ns? f s false))
+                  (or (= (subs x 0 (inc d)) "java.lang.") (names-ns? f s false))
                   (names-ns? t s false))))))
 
 (defn par-closures
@@ -2083,17 +2167,26 @@
 
 (defn par-plan
   "eve-mint-par plan: files owned largest closure first, each to the group whose loaded set grows the makespan least ->
-   [[owned loaded] …] (both sorted) for the groups that own a file"
-  [clos w k]
+   [[owned loaded] …] (both sorted) for the groups that own a file. cap (--max-load, 0 none): a group takes a file only
+   while its loaded set stays at most cap files (an empty group takes any file) — the session's slab bounds how much one
+   group loads, and makespan alone piles every overlapping closure into one group. MEASURED (2026-12-12 3:22 AM ET, pair
+   95a011effe3a3f6b, toolchain/eve-closure.txt, no cap): g0 loaded 134 files and trapped at the 32,768-page cap after
+   all 3,877 requests (rc 134, no dump); g1 loaded 125 and peaked at 25,297 pages"
+  [clos w k cap]
   (let [cost (fn [s] (reduce + 0 (map (fn [j] (nth w j)) s)))
         order (b/sort-by-index (fn [a c] (let [ca (cost (nth clos a)) cc (cost (nth clos c))] (or (> ca cc) (and (= ca cc) (> a c))))) (vec (range (count clos))))
         [loads owned] (reduce (fn [[loads owned] i]
                                 (let [best (reduce (fn [best g]
+                                                     (if (and (> cap 0) (seq (nth loads g)) (> (count (into (nth loads g) (nth clos i))) cap))
+                                                       best
                                                      (let [new (cost (into (nth loads g) (nth clos i)))
                                                            span (reduce max new (map (fn [h] (cost (nth loads h))) (remove (fn [h] (= h g)) (range k))))
                                                            key [span (- new (cost (nth loads g))) g]]
-                                                       (if (or (nil? best) (let [[a1 a2 a3] key [b1 b2 b3] (first best)] (or (< a1 b1) (and (= a1 b1) (or (< a2 b2) (and (= a2 b2) (< a3 b3))))))) [key g] best)))
+                                                       (if (or (nil? best) (let [[a1 a2 a3] key [b1 b2 b3] (first best)] (or (< a1 b1) (and (= a1 b1) (or (< a2 b2) (and (= a2 b2) (< a3 b3))))))) [key g] best))))
                                                    nil (range k))
+                                      _ (when (nil? best)
+                                          (fail (str "eve-mint-par: no group of " k " can load file " i " (closure " (count (nth clos i))
+                                                     " files) within --max-load " cap ": raise --groups or the cap")))
                                       g (second best)]
                                   [(assoc loads g (into (nth loads g) (nth clos i))) (update owned g conj i)]))
                               [(vec (repeat k #{})) (vec (repeat k []))] order)]
@@ -2134,7 +2227,7 @@
 
 (defn eve-mint-par
   "toolchain/eve-mint-par <list> <out-root> <work> [--groups K] [--jobs N] [--weights <serial-work>] [--root <tree>]
-   [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--sessions-only] [--write-only]: the plan printed as
+   [--minter <sha>] [--prefix <file>] [--slices M] [--max-load F] [--plan-only] [--sessions-only] [--write-only]: the plan printed as
    its EVE-PAR lines; the groups' sessions (vs.host proc, N at a time); the family replaced; each group written into its
    own copy of out-root, its owned sources' records taken (a closure's and a sliced copy's home rule), the cross-check,
    stamps, check (in process). --sessions-only stops after the sessions (their dumps checked) and --write-only is the
@@ -2148,7 +2241,7 @@
                   (cond (= x "--plan-only") (recur (rest a) (assoc o :plan-only true))
                         (= x "--write-only") (recur (rest a) (assoc o :write-only true))
                         (= x "--sessions-only") (recur (rest a) (assoc o :sessions-only true))
-                        (contains? #{"--groups" "--jobs" "--weights" "--root" "--minter" "--prefix" "--slices"} x) (recur (drop 2 a) (assoc o x (second a)))
+                        (contains? #{"--groups" "--jobs" "--weights" "--root" "--minter" "--prefix" "--slices" "--max-load"} x) (recur (drop 2 a) (assoc o x (second a)))
                         :else (fail (str "eve-mint-par: unknown option " x))))))
         root (normpath cwd (get o "--root")) k (parse-long (get o "--groups")) jobs (parse-long (get o "--jobs"))
         wdir (get o "--weights")
@@ -2159,7 +2252,7 @@
         slices (if (get o "--slices") (parse-long (get o "--slices")) 0)
         groups (if (> slices 0)
                  (let [allf (vec (range (count L)))] (vec (repeat slices [allf allf])))
-                 (par-plan clos w k))
+                 (par-plan clos w k (if (get o "--max-load") (parse-long (get o "--max-load")) 0)))
         cost (fn [s] (reduce + 0 (map (fn [j] (nth w j)) s)))]
     (doseq [g (range (count groups))]
       (let [[own load] (nth groups g)]
@@ -2181,7 +2274,7 @@
           embed (let [e (System/getenv "VS_EMBED")] (if (and e (not= e "")) e (str tool-tree "/src/engine/aot/out/vs-embed-native")))
           home (or (System/getenv "HOME") "")
           cw (if (or (:write-only o) (not= embed (str tool-tree "/src/term/hosts/c/vs-embed"))) ""
-                 (str home "/.cache/vs-hosts/vs-embed/" (.slice (sha-file img) 0 16) ".cwasm"))
+                 (str home "/.cache/vs-hosts/vs-embed/" (subs (sha-file img) 0 16) ".cwasm"))
           cwa (if (and (not= cw "") (exists? cw)) ["--cwasm" cw] [])
           _ (mkdirs! work)
           _ (file/write-file (str work "/plan.json")

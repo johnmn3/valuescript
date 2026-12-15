@@ -13,7 +13,7 @@
    blobs u32 · [96-99] retired u32 · then the three SHA lists, 32 bytes each. Fixed prefix 100 bytes.
 
    THE BLOOM (0621c9989:src/vs/eve/bloom.js): 4,096 bits as 512 bytes (128 u32 words, little-endian); a SHA's four
-   positions are the u32 LE at its bytes 0..15, each mod 4,096; bit h is bit h & 31 of word h >> 5."
+   positions are the u32 LE at its bytes 0..15, each mod 4,096; bit h is bit h & 31 of word h >> 5." {:vs/lang true}
   (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 (def MAGIC 0x47524654)
@@ -32,9 +32,9 @@
   "the GRFT V3 bytes (a binary) of {:old-root :new-root (64 hex) :epoch :timestamp-ms :branch [hex…] :blobs
    [hex…] :retired [hex…]}"
   [{:keys [old-root new-root epoch timestamp-ms branch blobs retired]}]
-  (let [ts (long (or timestamp-ms 0))   ; a whole count of ms: a double (a host clock) taken as its long
+  (let [ts (or timestamp-ms 0)
         branch (vec branch) blobs (vec blobs) retired (vec retired)]
-    (bytes/join (-> [(bytes/u32le MAGIC) (bytes/u8 VERSION) (bytes/u8 0) (bytes/u32le (long (or epoch 0)))
+    (bytes/join (-> [(bytes/u32le MAGIC) (bytes/u8 VERSION) (bytes/u8 0) (bytes/u32le (or epoch 0))
                      (bytes/u32le (mod ts 4294967296)) (bytes/u32le (quot ts 4294967296)) (bytes/of-ints (repeat 6 0))
                      (sha-bytes old-root) (sha-bytes new-root)
                      (bytes/u32le (count branch)) (bytes/u32le (count blobs)) (bytes/u32le (count retired))]

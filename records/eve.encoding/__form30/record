@@ -1,0 +1,10 @@
+vs-record 1
+name eve.encoding/__form30
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:b5b0e579a908a14eb4d7b50c98a3462060a7fa04f559cb9170b75a646f46569c 211
+module meta meta.wasm sha256:466aebc76b3a8f097b7ceb61c1631e8542d290b53cea21dec64e32f87fd302de 484 kind=0
+leaf meta 0 "eve.encoding/uuid->bytes!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

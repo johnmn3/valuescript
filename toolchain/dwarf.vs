@@ -8,12 +8,11 @@
    (the map has none). Code no source maps reads line 0. The file names are the map's `sources`, under --comp-dir
    (default `.`). Default out: <module stem>.dwarf.wasm. Refused (exit 1, nothing written): a module without an
    embedded map, and one that already carries a `.debug_info` section. One receipt line:
-   `DWARF: <out> (<rows> rows, <functions> subprograms, <files> files, <module bytes> -> <out bytes> B)`."
-  (:require [System :as System] [vs.toolchain.wasm :as wasm]
+   `DWARF: <out> (<rows> rows, <functions> subprograms, <files> files, <module bytes> -> <out bytes> B)`." {:vs/lang true}
+  (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sourcemap :as sm]
-            [vs.file :as file])
-  (:refer-clojure :exclude [aget alength aset int-array]))
+            [vs.file :as file]))
 
 (defn- refuse [msg] (println (str "dwarf: " msg)) (System/exit 1))
 
@@ -27,10 +26,10 @@
 (defn- custom
   "a custom section named nm holding payload (a string of bytes)"
   [nm payload]
-  (let [body (+ (b/uleb-len (.-length nm)) (.-length nm) (.-length payload))
+  (let [body (+ (b/uleb-len (count nm)) (count nm) (count payload))
         out (b/leaf (+ 1 (b/uleb-len body) body))
         p (b/put-uleb out (b/put8 out 0 0) body)
-        p (b/put-str out (b/put-uleb out p (.-length nm)) nm)]
+        p (b/put-str out (b/put-uleb out p (count nm)) nm)]
     (b/put-str out p payload)
     out))
 
@@ -79,9 +78,9 @@
   "the .debug_line unit: the v4 header (min_inst 1 · max_ops 1 · default_is_stmt 1 · line_base -5 · line_range 14 ·
    opcode_base 13 and the standard opcodes' operand counts · no include directories · the files) and the program"
   [files prog]
-  (let [fbytes (reduce (fn [k f] (+ k (.-length f) 1 3)) 0 files)
+  (let [fbytes (reduce (fn [k f] (+ k (count f) 1 3)) 0 files)
         hdr-rest (+ 1 1 1 1 1 1 12 1 fbytes 1)   ;; after header_length, through the files' terminator
-        total (+ 4 2 4 hdr-rest (.-length prog))
+        total (+ 4 2 4 hdr-rest (count prog))
         out (b/leaf total)
         p (put32 out 0 (- total 4))
         p (put16 out p 4)
@@ -101,8 +100,8 @@
    per function [name low high decl-file decl-line], the children's terminator"
   [name comp-dir code-size subs]
   (let [producer "valuescript (vs dwarf, from the embedded source map)"
-        cu (+ 1 (inc (.-length producer)) 2 (inc (.-length name)) 4 (inc (.-length comp-dir)) 4 4)
-        sp (reduce (fn [k s] (+ k 1 (inc (.-length (nth s 0))) 4 4 1 4)) 0 subs)
+        cu (+ 1 (inc (count producer)) 2 (inc (count name)) 4 (inc (count comp-dir)) 4 4)
+        sp (reduce (fn [k s] (+ k 1 (inc (count (nth s 0))) 4 4 1 4)) 0 subs)
         total (+ 4 2 4 1 cu sp 1)
         out (b/leaf total)
         p (put32 out 0 (- total 4))
@@ -178,7 +177,7 @@
         out (or out (str (stem path) ".dwarf.wasm"))]
     (try (file/write-file out result) (catch Exception e (refuse (ex-message e))))
     (println (str "DWARF: " out " (" k " rows, " (count subs) " subprograms, " (count files) " files, "
-                  (.-length s) " -> " (.-length result) " B)"))))
+                  (count s) " -> " (count result) " B)"))))
 
 (let [args (vec *command-line-args*)
       opt (fn [flag] (loop [i 0] (cond (>= i (dec (count args))) nil (= (nth args i) flag) (nth args (inc i)) :else (recur (inc i)))))

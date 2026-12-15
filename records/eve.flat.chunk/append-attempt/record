@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/append-attempt
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6c065afb430dedabecc1a4f378a75c7e3c0bc707cd6506458b0015c8bcbcf516 530
-module meta meta.wasm sha256:d3ad29c10c27e904bca52f35633328aa37431a97361a6c7f2a040adc847d6510 943 kind=0
-module fn fn.wasm sha256:85aca1f900348ae0c9322446c72e57b49f94d8078f601e1b7142acd7a9949c0a 623 kind=1 arity=65
+module meta meta.wasm sha256:3b15d6178cfe9fe4b7ed01843d5130bdc8774ae3910c1ed0bdf0be2f0a71d89f 957 kind=0
+module fn fn.wasm sha256:585766f816d875539cd8f2e23af6f1c3137561f387ba5e67bc1f10d92c62250f 623 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/append-attempt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,13 +16,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Run an append thunk; nil when it overflowed the u16 target, in which\x0a   case the caller re-packs instead."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01thunk"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-b313bb77d5ca56a8"
-leaf fn 1 "clo-431b54ea1ad4350b"
+leaf fn 1 "clo-dd66cd9302ab0fa7"
 leaf fn 2 "try-runtime"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

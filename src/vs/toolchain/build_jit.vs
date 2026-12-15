@@ -15,6 +15,7 @@
    run.endive.compiler.Cache; the runner's Cache stores the compiled machine under the key above. This namespace
    does not run wasm; it holds the key, the jar/leg reading over 1brc's vs.toolchain.build-jar (META-INF/vs/caps.edn
    consumed, never rebuilt), the grant check, and the cache lookup."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-cas :as cas]

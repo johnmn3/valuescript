@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.alloc/__form116
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:074abbf1690c2da62478bf38cae8f2686b79d65775697f50fe5148d7d508ed2f 196
+module meta meta.wasm sha256:1156c9e084eecd651f0d8a6ab5c0b719149e7b837cf73447ada3fe99046fce9a 501 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/init-domain-views!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

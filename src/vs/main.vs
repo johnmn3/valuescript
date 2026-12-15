@@ -102,7 +102,11 @@
    ;; THE RECORDS RELEASE (vs.main.run release-store, hydrate-run): the store's place and the pull's opt-out, which bin/vs's
    ;; bash honoured until the verbs moved here (2026-12-08). Read from the context, so unread until listed: MEASURED absent
    ;; (2026-12-08, read from front.vs:25) — VS_RELEASE_STORE and VS_RELEASE_PULL=0 were silently ignored
-   "VS_RELEASE_STORE" "VS_RELEASE_PULL"])
+   "VS_RELEASE_STORE" "VS_RELEASE_PULL"
+   ;; the heavy-job lock a release cut takes around each of its processes (vs.main.compose/heavy-lock). MEASURED absent
+   ;; before (2026-12-13, 3:27 PM ET): VS_HEAVY_LOCK=<a held file> bin/vs release cut --each ran cut-plan at once —
+   ;; the variable was read from the context and never reached it
+   "VS_HEAVY_LOCK"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
@@ -632,6 +636,14 @@
       (= verb "bench") (if (some (fn [a] (contains? #{"-h" "--help" "-?"} a)) args)
                          {:exit 0 :out (help-block usage-text "  vs bench ")}
                          {:do :bench :verb "bench" :args args})
+      ;; VsM's theorems (vs.main.run prove-run, recheck-run; docs/type-system/U6-vsm-model.md §2.5, §2.7): `prove` checks
+      ;; them with the .vs kernel, `recheck` hands the same terms to Lean 4's kernel, the one foreign step
+      (= verb "prove") (if (some (fn [a] (contains? #{"-h" "--help" "-?"} a)) args)
+                         {:exit 0 :out (help-block usage-text "  vs prove")}
+                         {:do :prove :verb "prove" :args args})
+      (= verb "recheck") (if (some (fn [a] (contains? #{"-h" "--help" "-?"} a)) args)
+                           {:exit 0 :out (help-block usage-text "  vs recheck ")}
+                           {:do :recheck :verb "recheck" :args args})
       ;; the records release (vs.main.run release-run, hydrate-run): bin/vs's bash until 2026-12-08
       (= verb "release") {:do :release :verb "release" :args args}
       (= verb "hydrate") {:do :hydrate :verb "hydrate"}

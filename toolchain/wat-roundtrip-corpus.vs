@@ -3,7 +3,7 @@
    trip of each .wat the list names (one path a line, relative to the preopen). <path><suffix> gets vs-to-wat's text, or
    `ERR <message>` when the reading or the emit throws. The round trip is wat-roundtrip's: vs.wasm.parse/wat->vs-raw,
    then vs-to-wat's steps (`restore-w-prefixes`, `vs-to-wat`), single-shot — the corpus's modules are small, and the batch
-   keeps a process within the slab (every vector, list and map is kept until the process exits)."
+   keeps a process within the slab (every vector, list and map is kept until the process exits)." {:vs/lang true}
   (:require [vs.wasm.parse :as p]
             [vs.wasm.transpile :as tp]
             [clojure.string :as cs]))

@@ -1,0 +1,13 @@
+=
+clojure.core/min
+count
+filter
+first
+java.util.AbstractCollection/-java-equals
+nil?
+not
+nth
+range
+vec
+vs.macros/cond-core
+vs.macros/defn-core

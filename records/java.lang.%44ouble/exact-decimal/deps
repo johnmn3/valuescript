@@ -1,0 +1,12 @@
+-
+=
+>
+>=
+java.lang.Double/binary-exponent
+java.lang.Double/limbs->digits
+java.lang.Double/limbs-mul-small
+java.lang.Double/limbs-of
+java.lang.Double/limbs-shl
+java.lang.Double/scale2
+rem
+vs.macros/defn-core

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/jlog-path
 source vendor/eve/src/eve/atom.cljc
 span sha256:0cea58a462b410bca523514abb593bd0c55395e53a79b5dc3f99e24077777451 53
-module meta meta.wasm sha256:dc4b4209debb146978cacf3a175a9c4fe72e7d829cd1186e66bf3bca5a29c2fb 778 kind=0
-module fn fn.wasm sha256:e6c0fa7e53b53bada59df4db6bfef1bb9f72ec40046e038144b51ce84dc55914 445 kind=1 arity=65
+module meta meta.wasm sha256:bccb0a82524a4a858a1af3a94911d9eedf210ccf6d040306a53a4f9847760d82 796 kind=0
+module fn fn.wasm sha256:c992795063b4bd17a18cb0c4681f04249a916360a4492c509be86b109425347a 519 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,12 +14,14 @@ leaf meta 6 "\x01jlog-path"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01base-path"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 ".jlog"
-leaf fn 1 "str"
+leaf fn 1 "vs.core/rt-str2-door"
+leaf fn 2 "vs.core/prog--str--2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

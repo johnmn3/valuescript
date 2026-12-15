@@ -32,17 +32,20 @@
 #                            with its reason; a line a wrapper now serves is STALE
 #   check-block-reads        no block-level fetch, page read, prefetch or snapshot decode outside the atom library; kept
 #                            callers are lines of .block-read-callers with their reasons
+#   release-check-caps       bin/vs release check --caps: RELEASE.edn and the caps bundle agree, and every record's reach
+#                            is within its library's caps (docs/release-model-PLAN.md section 11.2 G1; the pinned release tool)
 set -uo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$VS" || exit 2
 CHECKS=(check-refs check-tree-hygiene check-pins check-prices check-imports check-intern-table check-core-roster check-member-arity
         check-compiler-lints check-extcid-consts check-keep-list check-dsl-one-definition check-symbol-fence
         check-js-roster check-header-map check-lowering-surface check-mesh-hooks check-packed-literals
-        check-dsl-backend-reuse check-host-unserved check-block-reads)
+        check-dsl-backend-reuse check-host-unserved check-block-reads release-check-caps)
 out="$(mktemp -d "${TMPDIR:-/tmp}/vs-tier1.XXXXXX")" || exit 2
 trap 'rm -rf "$out"' EXIT
 
 for c in "${CHECKS[@]}"; do
+  [ "$c" = release-check-caps ] && { ( "$VS/bin/vs" release check --caps > "$out/$c.log" 2>&1; echo $? > "$out/$c.rc" ) & continue; }
   case "$(head -1 "scripts/$c")" in
     *python3*) run=(python3 -I "scripts/$c") ;;
     *)         run=(bash "scripts/$c") ;;

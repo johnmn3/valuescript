@@ -1,21 +1,18 @@
 vs-record 1
 name vs.analyzer/mx-call-loaded
 source src/vs/analyzer.vs
-span sha256:2d90a2f51b228f7306fdf2039f738754ccf45ed8263edc7e8d672a89d4062950 857
-module fn fn.wasm sha256:58256ed5154682cbb8e6d1510be169b09f169578f3ba6d8a5429059040a75be9 1279 kind=1
+span sha256:00e91131a114cdf6f9f44446cfdd570acc8d6da194552387d28602c676e816b9 724
+module fn fn.wasm sha256:09b856b27c4b2b9e1d5f7155bad0ea0f5202929088567c8cd3a9ce98475a077d 1190 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/prog-h-misc-form-val"
 leaf fn 2 "js-nth"
 leaf fn 3 "conj"
 leaf fn 4 "vs.core/rt-supersede"
-leaf fn 5 "vs.analyzer/mx-name-var"
-leaf fn 6 "make-fn-value"
-leaf fn 7 "vs.core/prog-h-svc-arm!"
-leaf fn 8 "vs.core/prog--apply--2"
-leaf fn 9 "vs.core/prog-h-pm-user"
-leaf fn 10 "vs.core/prog-h-cpr"
-leaf fn 11 "vs.reader/read-string-all"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.analyzer/rt-loc-unplace"
+leaf fn 5 "vs.core/prog--apply--2"
+leaf fn 6 "vs.core/prog-h-pm-user"
+leaf fn 7 "vs.core/prog-h-cpr"
+leaf fn 8 "vs.reader/read-string-all"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer/rt-loc-unplace"
 layout value
-minter dabc87687bb248fafc5d40019d3acec43c869f068eeffbfd8f5b71718876c17c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

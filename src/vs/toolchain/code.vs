@@ -12,10 +12,9 @@
    `same-code?` is equality of that text with each `i32.const` naming one of the record's own leaves read as the leaf's
    bytes (`vs/scripts/the-link/streamdiff.py`'s mask). Immediates compare by value; `i64.const`, the float constants,
    `select`'s types, `try_table`'s catches and the 0xfc / 0xfe sub-opcodes' immediates compare by their bytes (the
-   emitter writes canonical LEB128). `reduce-i32` folds over the `i32.const` values in the same order."
+   emitter writes canonical LEB128). `reduce-i32` folds over the `i32.const` values in the same order." {:vs/lang true}
   (:require [vs.toolchain.wasm :as wasm]
-            [vs.toolchain.stream :as stream])
-  (:refer-clojure :exclude [aget alength aset make-array]))
+            [vs.toolchain.stream :as stream]))
 
 ;; ── names, as objdump resolves them ─────────────────────────────────────────────────────────────────────
 
@@ -34,7 +33,7 @@
     (loop [i 0 q (wasm/leb-end s p)]
       (if (< i n)
         (let [x (wasm/uleb s q) a (wasm/leb-end s q) l (wasm/uleb s a) b (wasm/leb-end s a)]
-          (when (< x (alength arr)) (aset arr x (.slice s b (+ b l))))
+          (when (< x (alength arr)) (aset arr x (subs s b (+ b l))))
           (recur (+ i 1) (+ b l)))
         q))))
 
@@ -78,7 +77,7 @@
               (let [arr (get by-kind (:kind x)) i (get seen (:kind x) 0)]
                 (when arr
                   (let [[ma mb] (:module x) [na nb] (:name x)]
-                    (aset arr i (str (.slice s ma mb) "." (.slice s na nb)))))
+                    (aset arr i (str (subs s ma mb) "." (subs s na nb)))))
                 (assoc seen (:kind x) (+ i 1))))
             {} imports)
     (let [exports-first (< (section-index m 7) ns-index)]
@@ -102,7 +101,7 @@
               (loop [j 0 b (wasm/leb-end s a)]
                 (when (< j cnt)
                   (let [y (wasm/uleb s b) c (wasm/leb-end s b) l (wasm/uleb s c) d (wasm/leb-end s c)]
-                    (if (= y i) (.slice s d (+ d l)) (recur (+ j 1) (+ d l))))))
+                    (if (= y i) (subs s d (+ d l)) (recur (+ j 1) (+ d l))))))
               (recur (+ k 1) (loop [j 0 b (wasm/leb-end s a)]
                                (if (< j cnt)
                                  (let [c (wasm/leb-end s b) l (wasm/uleb s c)] (recur (+ j 1) (+ (wasm/leb-end s c) l)))

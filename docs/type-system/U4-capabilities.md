@@ -1,0 +1,580 @@
+# Unit 4 — Capabilities and constraints, through `eval`
+
+Skeleton written 2026-12-11, afternoon ET, from valuescript main `73cc31ba0f2` (branch `claude/brave-babbage-fnyrq0`).
+Every file, line and name below was read in this tree. "NOT VERIFIED" marks what was not. No time estimate is given
+(rule 19). The tests are `test/xfail/type-system/u4/*_test.vs`.
+
+## 0. The unit
+
+Unit 4 makes the capability registry part of the type system. Every capability name in `vs.cap/capabilities` becomes a
+label in the effect row that unit 3 infers. A host-bound Var gets its label from one table that covers every host
+export of the kernel. The row of every definition is written into its record, inside the digest that dependents'
+stamps name. A definition, a namespace, a library or a program can declare a **ceiling**: a set of capabilities, with
+optional refinements (a path prefix, a host set) and performance constraints (`^:no-alloc`). The compiler refuses a
+body whose row is outside its ceiling, and names the capability and the call path. At run time the ceiling in force is
+the dynamic Var `vs.cap/*ceiling*`. It is narrowed by every frame that declares one, and is conveyed into futures. The
+runtime compiler (`eval`, `load-string`, `load-file`) infers the row of each form and refuses an over-ceiling form
+before it runs. The by-name resolvers answer a Var only when its published row is within the ceiling. Redefinitions are
+held to the Var's published row. The grant check at startup is emitted into every program as the image's own `.vs`
+code.
+
+The plan's row, verbatim (`docs/type-system/PLAN.md` §8):
+
+> | 4 | **Capabilities and constraints, through `eval`** (§4.1). The registry's names as effect labels. Rows in record summaries. Declared ceilings. The ceiling passed with `eval`, `load-string` and the by-name resolvers, and checked by the runtime compiler. Redefinitions and deltas held to the published row. The startup grant check made the image's own | the release-model gap list's G1, G2, G4, G5, G6, G8 and G9 (`docs/release-model-PLAN.md` §11.2) each closed by a test that refuses the case by name; `docs/examples/caps` refused at compile time, not only at startup | none: a security property. Measure the runtime compiler's added cost per `eval` |
+
+Design sources: PLAN.md §4.1 (all of it), §6 theorem 5, §9 open points 6 and 7; `docs/release-model-PLAN.md` §11.
+
+## 1. What exists today
+
+### 1.1 The registry and the runtime grant
+
+- `src/vs/cap.vs:14` `capabilities`. MEASURED: 36 entries (30 WASI 0.2 standard, 3 provisional, 3 `vsx:` extensions:
+  `vsx:eval`, `vsx:threads`, `vsx:host`), counted as the lines of `cap.vs:18–51` that carry a `{:package` or `{:status`
+  descriptor. PLAN.md §1 and release-model §11.1 say 35.
+- `src/vs/cap.vs:315` `protocols`: protocol → `{:capability … :methods …}`, 29 protocols (`test/vs/cap_test.vs` pins
+  the count). Each method name is a Var in `vs.cap` (`cap.vs:62–73` explains why method names are unique).
+- `src/vs/cap.vs:462` `(def ^:dynamic ^:vs/host-bound *roots* …)`. Its docstring says guest code must not rebind or
+  `alter-var-root` it, and "analyzer enforcement is Phase 3". VERIFIED by grep: nothing in `src/vs/analyzer.vs`,
+  `analyzer_scope.vs` or `macros.vs` reads `host-bound`.
+- `src/vs/host/roots.vs:54` `roots-from-grant` (grant map → Roots record; it mints carriers through `ns-resolve`,
+  `roots.vs:12–16` `mint`/`mint1`), `:124` `bind-roots!` (`alter-var-root` of `cap/*roots*`), `:131` `field-caps`,
+  `:153` `family-aliases`, `:184` `granted-caps`, `:204` `check-world!` (required ⊆ granted, else
+  `"program requires … — host serves …"` with `:code "missing-grant"`).
+- `src/vs/host.vs:160` `cap->host-family` (private), `:197` `check-world!` (it reaches `vs.host.roots` through
+  `ns-resolve`, `host.vs:211` and `:219–221`), `:243` `startup!` (build and bind Roots, then one check). Nothing calls
+  `startup!` unless the program does (G9).
+- `cap.vs`, `host/roots.vs` and `host.vs` are rows of `src/vs/main/front.sources` (lines 7, 12, 13). An edit to them
+  moves the front's source key, so it reaches main only with its engine packs and a current front seed (CLAUDE.md,
+  "Main moves only with its packs and a current front seed").
+
+### 1.2 The host-bound Vars, enumerated from the tree
+
+A record reaches a host only by naming a host-bound name that the pair binds at load (release-model §11.2 G2). The
+kernel serves them as `prog:<name>/<arity>` exports of `src/vs/kernel/wasm/program_runtime.vs`. MEASURED this session
+(grep of `{:export "prog:` outside `vs.` and `clojure.`):
+
+| prefix | exports | lines (examples) |
+| --- | --- | --- |
+| `System/` | `getenv`/1, `currentTimeMillis`/0, `nanoTime`/0, `exit`/1 | `:24956`, `:24943`, `:24923`, `:24941` |
+| `Thread/` | `sleep`/1 | `:24751` |
+| `wasi/` | 16: `close fd-filestat fd-filetype fd-read fd-ready? file-size open path-create-directory path-filestat path-read path-readdir path-remove-directory path-rename path-unlink-file path-write pread!` | `:25152` (`path-read`), `:25029` (`pread!`), `:25072` (`fd-ready?`) |
+| `mmap/` | 25 (`reserve!`, loads, stores, `cas-*`, `wait-i32`, `notify!` …) | `:25269` (`reserve!`), `:25291` (`i32`) |
+| `js/` | 6: `Number isNaN kr.atom_peek parseFloat parseInt process.exit` | `:24939` (`process.exit`) |
+| bare | `slurp`/1, `spit`/2, `sleep`/1, plus computation rows (`hash`, `ex-data`, `parse-long` …) | `:24862`, `:24880`, `:24669` |
+
+Above the kernel, host reach also comes from:
+- the `vs.cap` protocol methods (`cap.vs:315`), whose implementations are extended elsewhere, so no name-based closure
+  reaches them;
+- the `vs.host` frame ops: `op!` (`host.vs:300`), `request!` (`:439`), `value!` (`:485`) take a vector whose first
+  element is the family keyword, usually a literal (`host.vs:566`, `:614`, `:773`). `src/vs/toolchain/build_proof.vs:85`
+  `frame-caps` maps each family to its registry names;
+- the `js/` arms, mapped by `src/vs/toolchain/release.vs:244` `js-effects`.
+
+The phase 0 census `docs/receipts/2026-12-11-type-system-phase0/census-host-names.txt` counts how often records name
+each host name (`System/getenv` 81, `System/currentTimeMillis` 57, `Thread/sleep` 18, …).
+
+### 1.3 The record cap proof that already exists (release time, by name)
+
+`src/vs/toolchain/release.vs:222–422` implements release-model §11.3's "record cap proof" over names. It is in the
+tree at this plan's base commit, which PLAN.md §1 does not say:
+- `:226` `host-names` (host-bound name → caps), `:242` `host-prefixes ["System/" "wasi/"]`, `:244` `js-effects`,
+  `:264` `dynamic-names`, `:290` `direct-caps` (a record's leaves, deps and module imports through the tables; an
+  unmapped `System/` or `wasi/` name is refused), `:358` `reach` (worklist fixed point over `deps`), `:392`
+  `reverse-closure`, `:402` `verdict` (`CAP REFUSED: record … (library …) reaches … outside its caps; path …`),
+  `:481` `delta-touches` (owner grants), `:508` `cut-delta`, `:645` `verify-release` (re-proof at hydrate).
+- 175 per-library caps files under `release/caps/` (`release/caps/vs.core.caps.edn`: `:dynamic true`, seven caps,
+  "Bootstrapped from the records' census … grandfathered"). Checked by `release.vs:328` `check-bundle!`.
+- Tests: `test/vs/release_test.vs:88` `cap-refused-at-cut`, `:133` `hydrate-reverifies`, with the fixture bundle
+  `test/fixtures/release/caps/bundle.edn`.
+
+Where it falls short, VERIFIED by reading (not by running the tool):
+- **The table misses kernel exports, and they pass silently.** `host-names` has no `slurp`, `spit`, `sleep`,
+  `Thread/sleep`, `wasi/fd-ready?`, `wasi/pread!` or any `mmap/` name. `Thread/` and `mmap/` are not in
+  `host-prefixes`, so they are neither mapped nor refused. A bare `slurp` is resolved by `resolve-callee`
+  (`release.vs:342`) as `slurp` or `vs.core/slurp`. Neither is a record: the core's record is
+  `records/vs.core/prog--slurp--1`. So the closure stops there. Example: `records/vs.wasm.encode/emit%21/record` has the
+  leaf `"slurp"` (`src/vs/wasm/encode.vs:1760`). Its library's caps hold the filesystem anyway, so no wrong verdict was
+  observed. The table also lists names the kernel does not export (`wasi/fd-write`, `wasi/ensure-dir`,
+  `wasi/walk-entries`, `wasi/update-tree`, `wasi/path-remove`, `wasi/pread`, `System/getProperty`).
+- **Leaves are not only names.** `leaf fn` rows also carry string constants: `records/vs.macros/-agg-splice-of/record`
+  lists `"VS_F5_SPLICE"`, `"0"` and `"pure"` beside `"System/getenv"`. A string literal spelled like a host name reads
+  as a reach.
+- It runs only at `release cut`, hydrate and upgrade. `vs build`, the records check and `scripts/check-tier1` have no
+  cap check (release-model §11.1 "Where it runs today"; `grep caps scripts/check-tier1` finds nothing).
+  `toolchain/check-caps-drift.vs:59` and `toolchain/check-build-lock.vs:49` still skip `records` (G1).
+- Calls through fn values, protocol dispatch and by-name reach are invisible to a closure over names.
+
+### 1.4 The VS leg's inferred set, the dependency leaf facts
+
+- `toolchain/vs-lib.vs:78–84` `vs-baseline`: 12 names, "the Layer-1 set until a VS analyzer tagger is on integration"
+  (G4). `vs-lib new` writes it into `bazel.vs.edn` (`:112`) and `caps.inferred.edn` (`:117`).
+- `src/vs/toolchain/build_model.vs:465` `jar-leaf` and `:483` `consumer-world` take a jar's `META-INF/vs/caps.edn`
+  (`src/vs/toolchain/build_jar.vs:403` `jar-caps`) as leaf facts (G8; `test/vs/jar_consumer_caps_test.vs:3–6`).
+
+### 1.5 The eval path and dynamic reach
+
+- `src/vs/core.vs:17508` `prog-h-repl`: reads the var-registry key `" vs-repl"`. A static artifact has no engine, so
+  each name raises `UnsupportedOperationException`. `:17520–17524`: `prog--eval--1`, `prog--load-string--1`,
+  `prog--load-file--1` and the macroexpand rows call it as `(rt-call2 h op x)`.
+- `src/vs/repl/session.vs:433` `install!` sets `" vs-repl"` to `runtime-compiler` (`:441`). `:1148`
+  `runtime-compiler [op x]` dispatches `:eval` → `eval-value` (`:998`), `:load-string` → `load-text` (`:1004`),
+  `:load-file` → `load-path` (`:1015`). Each form goes through `eval1` (`:950`): macro expansion and a top-level `do`
+  split into forms one at a time (`:966–979`), then `vs.analyzer/vs-analyze` (`:982`), then `ev/ev` (`:985`). The
+  same analyze-then-run pair is in `eval-form` (`:738`, `:741`).
+- The REPL's own overrides (`session.vs:445` `-overrides`): `"resolve"` → `r-resolve` (`:366`, `:453`), `"intern"`
+  (`:460`), `"alter-var-root"` (`:499`).
+- Core's by-name rows: `resolve`/`ns-resolve` → `prog-h-ns-resolve` (`core.vs:13443`, rows `:13448–13451`);
+  `find-var` (`:13434`); `requiring-resolve` (`:20365`, which calls `resolve`); `intern` → `prog-h-intern`
+  (`:13426`) → `prog-h-var-intern` (`:13415`); `alter-var-root` → `prog-h-var-swap!` (`:12727`, rows `:10715–10719`);
+  `var-set` (`:10702`); `prog-h-var-root!` (`:12712`).
+- The analyzer already knows the dynamic names, for other purposes: `src/vs/analyzer.vs:10476` `rd-dyn-name?` (eval,
+  resolve, ns-resolve, requiring-resolve, find-var, intern, ns-interns, ns-map, ns-publics, ns-refers, load-string,
+  load-file, load-reader, load) and `:13887` `h8-refused-head?`. `macros.vs:8837` `purity-infer` reads head names
+  (unit 3 replaces it).
+- Bindings are per thread (kernel `bnd.vs`). A future's thunk and the mesh's spawns get the creating thread's bindings
+  through `prog-h-convey` (`core.vs:10747`; `core.vs:6671–6676` for pmap). `binding` is
+  `push-thread-bindings` of a name → value map (`core.vs:11921–11928`).
+
+### 1.6 docs/examples/caps
+
+`docs/examples/caps/src/caps/main.vs` builds Roots from a literal grant `{:clock :system :random :system :stdio true}`
+(`:7–11`). It calls `roots/check-world!` once for clocks and randomness (granted) and once for
+`#{"wasi:http/outgoing-handler"}` (refused at run time, exit 3, `:26–28`). The compiler sees none of this: the refusal
+is a run-time check the program chose to make.
+
+## 2. Interfaces
+
+Owner of everything in this section: unit 4, unless marked.
+
+### 2.1 Where the code lives
+
+- `src/vs/types/caps.vs`, namespace `vs.types.caps`: labels, rows, ceilings, the static check, the runtime admit
+  checks. The static check runs inside the compile, so this namespace is analyzer code. If unit 1 places the type pass
+  in a new corpus file, this file is added to the corpus beside it, as a landing (the corpus list in `docs/build.md`
+  changes in the same commit). If unit 1 keeps the pass in `analyzer.vs`, these functions go there with a `caps-`
+  prefix. NOT VERIFIED: unit 1's spec was not in the tree when this was written. The tests name `vs.types.caps`.
+- `src/vs/cap.vs`: the ceiling Var and pure ceiling algebra (no host access, as the namespace's docstring requires).
+- `src/vs/host/roots.vs`: the startup entry.
+- `src/vs/repl/session.vs`: the runtime compiler's admit check.
+- `src/vs/core.vs`: the resolver and redefinition checks.
+- `src/vs/toolchain/release.vs`, `toolchain/vs-lib.vs`, `src/vs/toolchain/build_model.vs`: their consumers.
+
+### 2.2 Labels: the one host-Var table
+
+The kernel is where every WASI call is made. MEASURED: `wasi_snapshot_preview1` appears in `boot.vs` (121 lines) and
+`program_runtime.vs` (75 lines), and in no other kernel port except one comment each in `alloc.vs` and `kernel.vs`.
+So the kernel's labels are **derived**, not hand-listed. Hand-listing misses more than the host-prefixed names:
+`println`'s path to stdout runs through `prog:vs.core/rt-write` (`program_runtime.vs:34032`) and `rt-write-line`
+(`:34048`), which no name table covers.
+
+```clojure
+;; vs.types.caps
+(defn derive-kernel-labels
+  "{export-name #{labels}} from the kernel port sources (program_runtime.vs, boot.vs): for every `wasm/defn` with an
+   {:export \"prog:<name>…\"}, the wasi_snapshot_preview1 imports its body reaches through wasm/defn calls, through
+   build_proof.vs:36 preview1-caps. An fd_write / fd_read whose fd is a known constant (0 stdin, 1 stdout, 2 stderr;
+   every wasm/set! of the local is a literal) maps to that stream only, not preview1-caps' whole set"
+  [runtime-src boot-src] …)
+(def kernel-labels …)            ;; the committed result, src/vs/types/kernel_labels.edn
+(def kernel-label-overrides      ;; declared narrowings the derivation cannot see, each with its reason; stale = fail
+  {"vs.core/rt-write" [#{"wasi:cli/stdout" "wasi:cli/stderr" "wasi:io/streams"}
+                       "writes fd 1, or 2 when *out* is *err* (program_runtime.vs:34032, :34048)"]
+   "wasi/path-read"   [#{"wasi:filesystem/types" "wasi:filesystem/preopens"}
+                       "its fd_read is on the fd its own path_open returned: a file, never stdin (:25152)"]
+   ;; … the same for slurp, spit and every wasi/path-* row whose fd comes from its own path_open
+   })
+(def host-vars
+  "host-bound name -> #{labels}: kernel-labels with the overrides applied, plus the names served above the kernel.
+   The ONLY table: release.vs's host-names (:226) and js-effects (:244) move here, and release.vs requires this
+   namespace."
+  …)
+(def js-effects …)               ;; release.vs:244, moved unchanged (js/ arms the JS-ARMS roster serves, by prefix)
+(def pure-exports
+  "host-prefixed prog: exports that reach no WASI import, each with its reason (js/Number, js/isNaN, …). A declared
+   list: it names exactly what exists and fails when an entry goes stale (CLAUDE.md, \"Gates are plain checks\")"
+  {…})
+(def constraint-labels #{:alloc :vs/raw-memory :vs/by-name})
+(def host-prefixes ["System/" "Thread/" "wasi/" "js/" "mmap/"])   ;; a name under one, in no table: REFUSED
+
+(defn label-of [nm] …)             ;; -> #{labels} | nil (pure); throws :caps/unknown-host-name for an unmapped prefixed name
+(defn protocol-labels [] …)        ;; {"vs.cap/get-environment" #{"wasi:cli/environment"} …} from vs.cap/protocols
+(defn frame-labels [family-kw] …)  ;; build-proof frame-caps; a non-literal family -> the union of every family's caps
+```
+
+Expected results, which the tests pin: `System/getenv` → `wasi:cli/environment` (`environ_get`), `System/exit` →
+`wasi:cli/exit`, `slurp`/`spit`/`wasi/path-*`/`wasi/pread!` → the filesystem, `sleep`/`Thread/sleep` → a clock
+(`psleep`, `program_runtime.vs:24669`). `kernel_labels.edn` is checked against `derive-kernel-labels` wherever
+`scripts/dsl-port-gate` runs: a kernel port reaches an artifact only through a landing, so that is where the table can
+go stale.
+
+- `mmap/*` (25 exports) are loads and stores into a window that the embedder maps. They reach no WASI interface.
+  Recommendation (§7 Q3): they get the constraint label `:vs/raw-memory`, not a registry name. `pure-exports` does
+  not list them.
+- Protocol methods: a call of `vs.cap/<method>` (or a method of a protocol extended with a `:capability` in
+  `vs.cap/protocols`) carries that capability. The method's implementations are not consulted.
+- `vs.host` frame ops: `(op! [:fetch …])` carries `frame-caps["fetch"]`. When the first element is not a literal
+  keyword, the call carries every family's caps (`vsx:host` included).
+- Pinned by `u4_labels_test.vs`: the set of host-prefixed `prog:` exports read from `program_runtime.vs` equals
+  `(set (keys host-vars))` ∪ the prefixed names in `pure-exports`, with neither table holding a name the kernel does
+  not export.
+
+### 2.3 Rows
+
+A row is `{:caps #{registry names} :path {cap [qname … host-name]} :cons #{constraint labels}}`. `:cons` holds unit
+3's allocation label (written `:alloc` here; NOT VERIFIED against unit 3's spec, which was not present), `:vs/raw-memory`
+and `:vs/by-name` (the definition names a by-name resolver).
+
+```clojure
+(defn row [nsc qname] …)       ;; the row of a definition compiled in this NsContext (unit 1's summary table)
+(defn ns-row [nsc ns-name] …)  ;; the union of a namespace's definitions' rows
+(defn form-row [nsc node] …)   ;; the row of one analyzed node: its direct labels ∪ its callees' PUBLISHED rows
+```
+
+Inference is unit 3's effect inference. Its label sources are §2.2's tables, the callees' published rows (§2.6), and
+`vsx:eval` for `eval`/`load-string`/`load-file`. A row is a fixed point per strongly connected group, as unit 1 runs
+every summary. The path kept for each capability is the first one found, as `release.vs:358` `reach` keeps it.
+
+**Record lines** (in the record file, after unit 1's summary lines):
+
+```
+caps wasi:cli/environment wasi:clocks/wall-clock
+caps-direct wasi:clocks/wall-clock System/currentTimeMillis
+caps-path wasi:cli/environment fixture.pure/f fixture.pure/g System/getenv
+caps-path wasi:clocks/wall-clock fixture.pure/f System/currentTimeMillis
+cons alloc
+ceiling {"wasi:cli/environment" true}
+```
+
+`caps` is always written, empty when the row is empty (`caps`). `caps-direct <label> <host-name>` names each label
+the definition's own code reaches by a call, so not through a callee. The compiler writes it because the record
+cannot tell it apart: the leaf table mixes names with string constants (§1.3; `records.vs:275` `leaf-table` groups
+leaves by module role, and MEASURED over `records/vs.core` and `records/vs.analyzer` every role is `fn`, `fn.1`,
+`value` or a `clo-` module). `ceiling` is written only for a declared ceiling.
+These lines **must not** be provenance lines: `src/vs/toolchain/records.vs:197` `provenance ["layout " "minter "
+"order "]` lists what `record-digest` (`:216`) leaves out. They stay inside the digest, so a changed row moves every
+dependent's stamp even when the code bytes did not change. Without that, a cutoff (`docs/procedure.md` §1.3: "A
+recompiled record whose output digest is unchanged stops the propagation") would stop a widening two callers up, since
+a caller that calls through a Var does not change its own bytes.
+
+### 2.4 Ceilings: syntax and value
+
+A ceiling value is a map from a registry name to `true` (unrestricted) or a refinement, plus constraint keys:
+
+```clojure
+{"wasi:filesystem/types" {:under ["/tmp/app"]}     ;; path-prefix attenuation
+ "wasi:filesystem/preopens" true
+ "wasi:http/outgoing-handler" {:hosts #{"api.example.com"}}
+ "wasi:cli/stdout" true
+ :vs/no-alloc true}                                 ;; a perf constraint (unit 7's claim, read as a ceiling)
+```
+
+A set literal `#{"a" "b"}` is shorthand for `{"a" true "b" true}`. Every key must be a `vs.cap/capabilities` name or
+a known constraint key; anything else is a compile error.
+
+| level | syntax | read by |
+| --- | --- | --- |
+| definition | `(defn ^{:vs/caps #{…}} f …)`, also on `def` and on a `fn` literal; `^:no-alloc` (unit 7) | the analyzer's defn/fn analysis |
+| namespace | `(ns ^{:vs/caps #{…}} a.b …)` | the ns form (`analyzer_scope` NsContext) |
+| library | `release/caps/<lib>.caps.edn` `:caps` (shape of `release.vs:328` `check-bundle!`), plus an optional `:constraints {cap refinement}` | the compile, through the library owning the ns (`release.vs` `library-of`) |
+| program grant | `(ns ^{:vs/grant {:clock :system :stdio true :dirs {…}}} main.ns …)`: a grant map in `roots-from-grant`'s shape (`roots.vs:54`) | the entry namespace's compile; the startup check |
+
+```clojure
+;; vs.cap (pure: no host access)
+(def ^:dynamic ^:vs/host-bound *ceiling* nil)  ;; the ceiling in force; its root is set once by start! (§2.7)
+(def top …)                    ;; every registry name -> true: the ceiling of a program with no grant
+(defn ceiling [x] …)           ;; a set or map literal -> the normal map; throws on an unknown key
+(defn narrow [a b] …)          ;; the meet: keys in both; :under = the prefixes of one that lie under a prefix of the other; :hosts ∩; constraints ∪
+(defn within? [row c] …)       ;; every cap of row is a key of c, and row's constraint labels are allowed by c
+(defn grant->ceiling [grant] …) ;; pure; equals (granted-caps (roots-from-grant grant)), with :dirs -> {:under [guest paths]}
+```
+
+The **lexical ceiling** of a site is `narrow` of every declaration that encloses it: fn literal, definition, namespace,
+library, program grant. An absent level does not narrow (§9 point 7: code with no declared ceiling runs under the grant).
+
+### 2.5 The compile-time check and its refusal message
+
+`vs.types.caps/check-def!` runs after unit 3 has inferred a definition's row and before its record is written. It
+refuses when `(not (vs.cap/within? row lexical-ceiling))`:
+
+```
+CAP REFUSED: fixture.pure/f reaches wasi:cli/environment outside its ceiling (library fixture/pure,
+release/caps/fixture.pure.caps.edn); path fixture.pure/f -> fixture.pure/g -> System/getenv
+```
+
+The ceiling source names the narrowest level that excludes the capability: `^{:vs/caps …} on <qname>`, `ns <name>`,
+`library <lib> (<file>)` or `grant of <entry ns>`. A constraint refusal reads `CONSTRAINT REFUSED: <qname> <what>
+under <constraint> (<source>); at <form>`. Each is thrown as `ex-info` with data `{:vs/refused :capability |
+:constraint, :capability c, :path [...], :where qname, :ceiling c}`. It is a compile error: `vs compile` and THE
+SESSION report it as they report any analysis failure.
+
+Further compile-time rules:
+- `binding`, `set!`, `alter-var-root`, `with-redefs`, `intern` or `def` of a `^:vs/host-bound` Var (`*ceiling*`,
+  `*roots*`) outside `vs.cap`/`vs.host.roots` is refused: `CAP REFUSED: <qname> rebinds vs.cap/*ceiling*, a host-bound
+  Var`. This is `cap.vs:462`'s "Phase 3".
+- A literal path given to a constrained filesystem call is checked at compile time against `:under`. A non-literal
+  path compiles a guard (§2.8).
+
+### 2.6 Published rows at run time
+
+- The analyzer's `def` emits the definition's row as Var metadata, `:vs/caps` (a sorted set of strings), and its
+  declared ceiling as `:vs/ceiling`. It writes the metadata before the root (`rt-var-meta!` is how `prog-h-intern`
+  sets metadata, `core.vs:13429`). The metadata is emitted only for a non-empty row or a declared ceiling. An absent
+  `:vs/caps` means the empty row. This holds only once every record has been re-minted by this unit's landing.
+  A set in a def's metadata trapped the compiler at pair `f4717ea8c7e38ecb` (`vs.ir/vs-emit-meta-val` had no set
+  arm); `c1e86d07f` and its records `7ae4e394f` fix it, measured on probe pair `eacc848840fd7819`
+  (`docs/receipts/2026-12-11-ir-meta-set/`). The shipped pair keeps the trap until a landing links those records.
+- **The published row** of a Var is the `:vs/caps` of its first definition in the running image, or its declared
+  `:vs/ceiling` when it has one. It does not change at run time, so concurrent redefiners never race on it.
+
+### 2.7 The runtime ceiling: a conveyed dynamic binding (recommended over an argument)
+
+- `vs.cap/*ceiling*`, `^:dynamic ^:vs/host-bound`. `vs.host.roots/start!` sets its root once, before the first
+  top-level form. A **nil** root means the startup check did not run, and every check below refuses
+  (`CAP REFUSED: no ceiling in force (the startup check did not run)`).
+- **A narrowing frame.** A definition or `fn` whose lexical ceiling is narrower than the grant, and whose row carries
+  `vsx:eval` or `:vs/by-name`, is compiled with `(binding [vs.cap/*ceiling* (vs.cap/narrow vs.cap/*ceiling* C)] body)`
+  around its body. `C` is its lexical ceiling, a constant. A definition with no dynamic reach gets no frame, so most
+  code pays nothing.
+- **The `eval` site.** `(eval x)` in a site with lexical ceiling `C` compiles to the same narrowing around the call
+  when `C` is narrower than the grant. The ceiling then holds where the site is written, even for a closure that
+  escapes and is called from wider code.
+- **Thread safety (rule 11).** The ceiling is never call-site state another thread reads. Bindings are per thread
+  (kernel `bnd.vs`), and `future`, `pmap` and the mesh spawns convey the creating thread's bindings
+  (`core.vs:10747` `prog-h-convey`, `:6671–6676`). A spawned body runs under its creator's ceiling, never the root.
+  The root is written once, by the startup code, before any thread exists. Narrowing is a meet with a constant, so it
+  only ever narrows.
+- **Why not an argument.** A hidden ceiling argument on every function would change the calling convention that
+  the records, the `u.d<n>` direct calls and redefinition depend on (CLAUDE.md, "Host capabilities"; THE LINK writes
+  the `u.d0`–`u.d8` members). Passing it only to `eval` would lose effect polymorphism: a library function that evals
+  would always run under the grant, and every narrow caller of it would be refused. The binding keeps
+  `Form → ⟨ceiling⟩ Any` (PLAN §4.1) with no ABI change.
+- **Reading it from core.** `core.vs` cannot require `vs.cap`, so it reads the Var by name through the var registry,
+  as it reads `" vs-repl"` (`core.vs:17509`): `(rt-var-find "vs.cap/*ceiling*")`, which returns the binding in force
+  on this thread (`core.vs:11922–11924`).
+
+### 2.8 The runtime checks
+
+```clojure
+;; vs.types.caps
+(defn admit-form! [nsc node where] …)   ;; (form-row nsc node) within *ceiling* (and its constraints), else throws
+(defn admit-var! [v where] …)           ;; a Var's published row within *ceiling*, else throws
+(defn admit-store! [v row where] …)     ;; row within v's published row, else throws (redefinition / delta rule)
+(def checks (atom {:n 0 :ns 0}))        ;; admit-form! runs and their summed nanoseconds (the cost instrument, §5);
+                                        ;; an atom in the slab, updated by swap! from any thread (rule 11)
+```
+
+- **The runtime compiler.** In `session.vs` `eval1` (`:950`), between `vs-analyze` (`:982`) and `ev/ev` (`:985`),
+  and in `eval-form` between `:738` and `:741`: `(caps/admit-form! (nsc-for ns) node "eval")`. Refused before the
+  node runs, raised through `raise! :analyze` (`session.vs:929`) as a `clojure.lang.Compiler$CompilerException` whose
+  message is the `CAP REFUSED: eval …` text. A text given to `load-string` or `load-file` is checked form by form,
+  each before it runs, as Clojure's `load` evaluates forms (§7 Q2). `eval1` splits a top-level `do` or a user
+  macro's expansion into forms and runs them one at a time (`session.vs:966–979`). So when the ceiling in force is
+  narrower than `vs.cap/top`, `eval-value` (`:998`) first analyses the whole form and admits it before `eval1` runs
+  any part. A whole-form analysis that fails or meets an unknown callee is treated as `top` and refused under a
+  narrowed ceiling (§7 Q2). Under `top` there is no whole-form step. `runtime-compiler`'s arity does not change:
+  it reads `*ceiling*`.
+- **The test entry.** `(vs.types.caps/compile-check src opts)` analyses every form of the text `src` as `vs compile`
+  does, runs the row inference and the ceiling checks, and returns `{:rows {qname row} :ns-row row :prelude form}`.
+  On a refusal it throws the §2.5 text. `opts` is `{:bundle <caps bundle as release.vs reads it> :entry? bool}`. The
+  static tests call it, so they do not depend on how unit 1 sequences the pass.
+- **The by-name resolvers.** `prog-h-ns-resolve` (`core.vs:13443`), `prog--find-var--1` (`:13434`) and, through
+  `resolve`, `requiring-resolve` (`:20365`) call the admit check on the Var they found. So does the REPL's `r-resolve`
+  (`session.vs:366`). When the ceiling in force is `vs.cap/top`, the check is one comparison and no metadata read.
+  The refusal throws, and does not answer nil: `CAP REFUSED: resolve of caps.t/reads-env (row
+  #{"wasi:cli/environment"}) under the ceiling in force #{}`.
+- **Stores into Vars.** `alter-var-root` (`prog-h-var-swap!`, `core.vs:12727`), `var-set` (`:10702`), `intern` with a
+  root (`prog-h-var-intern`, `:13415`), `with-redefs`, and a `def` or `defn` that redefines an existing Var in the
+  runtime compiler must store a value whose row is within the Var's published row. The analyzer passes the stored
+  value's static row as a constant at the store site (`(vs.core/alter-var-root* v f '#{…row of f's result…})`; unit 3's
+  latent effect of a fn type). An unknown row (`Any`) is `top`, so it is refused unless the published row is `top`.
+  This needs no table from fn values to rows. A Var with no published row (a fresh `intern`) publishes the stored row,
+  which must be within the ceiling in force.
+- **Constraint guards.** A host call of a constrained family (filesystem paths, http hosts) compiles to
+  `(vs.cap/admit-path! p :read)` before the call when its path is not a literal. The guard normalises `.` and `..` and
+  refuses a path that leaves every `:under` prefix: `CONSTRAINT REFUSED: wasi/path-read of "/etc/passwd" is outside
+  :under ["/tmp/u4"] (ceiling of u4c/rd)`. It reads `*ceiling*`; with no refinement in force it does nothing further.
+  It cannot see symlinks (§7 Q5).
+- **`^:no-alloc` through eval.** Under a ceiling carrying `:vs/no-alloc`, `admit-form!` refuses a form whose row
+  carries unit 3's allocation label: `CONSTRAINT REFUSED: eval in u4c/f allocates under ^:no-alloc; at (vector 1 2)`.
+  The runtime compiler's own work (read, analyze) is outside the claim (§7 Q4).
+
+### 2.9 The mandatory startup check (G9)
+
+`vs.host.roots/check-start` [row grant served-ops] → the ceiling `c`, pure, steps 1–3 below.
+`vs.host.roots/start!` [row grant] reads the announcement (`VS_HOST_OPS`), calls `check-start`, then does step 4. Both
+are `.vs`, in `roots.vs` (which requires only `vs.cap`):
+1. `c` = `(vs.cap/grant->ceiling grant)`, or `vs.cap/top` when the program declares no grant.
+2. When a grant is declared and the row is not within it, throw `"program requires <family> (<cap>) — grant holds …"`
+   with `:code "missing-grant"`, the `check-world!` shape (`roots.vs:204`). The compile has already refused this case
+   statically. This repeats it for an artifact built by another compiler.
+3. When the host announced `VS_HOST_OPS`, every family the row needs must be announced, else `:code
+   "missing-family"` (the `check-announced!` rule, `host.vs:223`, with `cap->host-family` moved from `host.vs:160`
+   into `roots.vs`).
+4. `(alter-var-root #'vs.cap/*ceiling* (constantly c))`, once, before any thread exists.
+
+The compile of the entry namespace emits `(vs.host.roots/start! '<row> '<grant-or-nil>)` as its first top-level form.
+`vs.types.caps/entry-prelude [nsc entry-ns]` returns that form, so a test can read it. The REPL's `install!`
+(`session.vs:433`) calls `start!` with the REPL program's own row and grant. Roots and carriers are still minted only
+when the program asks for them. `start!` builds none, so a program with no grant adds one `System/getenv` and one
+`alter-var-root` at startup. CLAUDE.md's first-`vs -e` gate (≤ 50 ms, no build) must hold (§5).
+
+### 2.10 Libraries, deltas, dependencies
+
+- **Per-library ceiling (G4).** `vs-lib new` (`toolchain/vs-lib.vs:112`, `:117`) writes the library's inferred row
+  (`caps/ns-row`), not `vs-baseline`. `vs-baseline` (`:81`) is deleted in the same commit. The library's caps file is
+  its ceiling at compile time (§2.4).
+- **Records (G1, G2).** `vs.types.caps/check-rows!` [recs bundle] → `{:ok true :checked n}` recomputes every
+  record's row as the union of its `caps-direct` labels and its callees' `caps` lines (callees from `deps`, as
+  `release.vs` `resolve-callee` reads them) over the image. It refuses: a record with no `caps` line
+  (`STALE: record … has no caps line`); a `caps-direct` line whose host name is not among the record's leaves (a
+  claim the code does not import); a `caps` line that differs from the recomputation (`CAP REFUSED: record … claims
+  caps #{…} but reaches …; path …`); a row outside its library's `:caps` (`release.vs:402`'s message). In this
+  trusted-tree mode a leaf that spells a host name with no `caps-direct` line is read as a string constant. That
+  holds because the tree's records are minted by the tree's builder of record (`docs/procedure.md` §1.3). The records check (`vs.toolchain.records` check, run by `vs
+  build`) and `release.vs` `verdict` (`:402`) call it. `check-caps-drift`'s records mode calls it in place of
+  skipping `records` (`toolchain/check-caps-drift.vs:59`).
+- **Deltas (G6).** `cut-delta` (`release.vs:508`) checks each touched record's new row against that Var's published
+  row, the base image's `caps` line. If it is within, only the touched records are checked. If it is wider, the cut
+  is refused unless the delta carries a `:cap-change` row naming the Var: `cut-delta`'s argument map gains
+  `:cap-changes #{record-name …}`, written into the delta's `:image` beside `:owner-grants`. Then the whole
+  `reverse-closure` is re-checked, as today. Refusal: `CAP REFUSED: the delta for <lib> redefines <record>, widening
+  its published row #{…} by <cap>; a :cap-change row is required`. A session `:redef` in the dev image follows the same rule, with the re-check (§7 Q1).
+- **Dependencies (G8).** `vs.types.caps/check-jar!` [jar-bytes budget] → `{:reach {record #{…}} :caps #{…}}`
+  recomputes each record's row from the jar's record modules, in the **untrusted** mode. It takes the direct labels
+  from every host-named leaf (a string constant spelled like a host name counts: over-approximate, never under). Any
+  import outside the record ABI's modules goes through `build_proof.vs:138` `classify-import`. It takes the calls from
+  the `deps`/leaves, never from the jar's own `caps` lines or `META-INF/vs/caps.edn`. It refuses a jar whose
+  `caps.edn` or `caps` lines disagree with the recomputation, naming the record and capability. It also refuses a row
+  outside the consumer's budget. `build_model.vs:465` `jar-leaf` calls it and stops trusting `:caps` as a leaf fact.
+
+## 3. The work, in dependency order
+
+Steps marked **PROBE** change the corpus (`analyzer.vs`, `core.vs`, or a new corpus file). They reach the compiler
+only through a probe pair (`docs/procedure.md` §1, step 7; THE SESSION does not reach the analyzer's own compile,
+`docs/escape-analysis-ARCHAEOLOGY.md` "Notes from building on it"). Steps marked **FRONT** edit a `front.sources`
+row (`cap.vs`, `host/roots.vs`, `host.vs`). They go to a branch and land with their packs. Following rule 22, every
+PROBE step's edit is written and unit-tested on the fast path first, and one probe pair carries steps 3–7 together.
+
+1. **The table.** Add `vs.types.caps` with `derive-kernel-labels`, `src/vs/types/kernel_labels.edn` (its committed
+   output), `kernel-label-overrides`, `host-vars`, `js-effects`, `pure-exports`, `constraint-labels`,
+   `host-prefixes`, `label-of`, `protocol-labels` and `frame-labels`. Move `release.vs`'s `host-names`/`js-effects`
+   users onto it, and delete the copies there (that alone closes the silent passes of §1.3 at release time). Wire the
+   freshness check of `kernel_labels.edn` next to `scripts/dsl-port-gate`. Green: `u4_labels_test.vs`
+   `every-kernel-host-export-has-a-label`, `the-kernel-table-is-derived`, `labels-come-from-the-registry`. (Not
+   corpus until step 3 places it.)
+2. **Ceiling algebra (FRONT).** In `cap.vs`: `*ceiling*`, `top`, `ceiling`, `narrow`, `within?`, `grant->ceiling`,
+   `admit-path!`. Green: `u4_constraints_test.vs` `narrow-only-narrows`, `grant-ceiling-matches-the-minted-roots`.
+3. **Rows in the compile (PROBE; needs unit 3's effect inference and unit 1's summary table).** Label sources feed
+   unit 3's row. `row`/`ns-row`/`form-row`. The `caps`/`caps-path`/`cons`/`ceiling` record lines. The Var metadata
+   `:vs/caps`/`:vs/ceiling` at `def`. Green: `u4_labels_test.vs` `rows-are-in-records`,
+   `a-protocol-method-and-a-frame-op-carry-their-labels`, `slurp-and-thread-sleep-are-reach`.
+4. **Declared ceilings and the static check (PROBE).** `:vs/caps` on defn/def/fn/ns, library caps files and
+   `:vs/grant` read by the compile. `check-def!` and the refusal text. Refuse rebinding of host-bound Vars. Check
+   literal paths. Green: `u4_static_test.vs` (all), `u4_constraints_test.vs` `a-literal-path-outside-is-a-compile-error`.
+5. **Narrowing frames and eval sites (PROBE).** §2.7's emitted `binding`. Green: in `u4_eval_test.vs`,
+   `a-narrower-ceiling-narrows`, `nested-eval-narrows-again`, `a-future-carries-its-ceiling`,
+   `an-escaping-closure-keeps-its-ceiling`.
+6. **Resolver and store checks (PROBE: core.vs).** `admit-var!` in the resolvers, `admit-store!` in the store rows,
+   and the store-site row constants from the analyzer. Green: `u4_eval_test.vs` `by-name-reach-is-held-to-the-ceiling`,
+   `u4_redef_test.vs` `alter-var-root-cannot-widen`, `intern-cannot-widen`.
+7. **The startup prelude (PROBE for the emit; FRONT for `start!`).** `vs.host.roots/start!`, `entry-prelude` and its
+   emission, `cap->host-family` moved. Green: `u4_static_test.vs` `every-program-starts-with-the-grant-check`,
+   `start-refuses-before-the-first-form`.
+8. **The runtime compiler (`session.vs`).** `admit-form!` in `eval1` and `eval-form`. `install!` calls `start!`.
+   Constraint checks (`:vs/no-alloc`). Green: `u4_eval_test.vs` `an-eval-within-its-ceiling-runs`,
+   `an-eval-over-its-ceiling-is-refused-before-it-runs`, `load-string-and-load-file-are-checked-per-form`,
+   `the-check-reads-summaries-once-per-eval`; `u4_redef_test.vs` `a-session-redefinition-is-held-to-the-published-row`;
+   `u4_constraints_test.vs` `no-alloc-eval`, `a-path-outside-the-prefix-is-refused-at-the-call`.
+9. **Records, release and the tree gates.** `check-rows!`; the records check and `release.vs` `verdict` call it; the
+   published-row rule in `cut-delta`; `check-caps-drift` records mode. Green: `u4_labels_test.vs`
+   `a-record-whose-caps-line-lies-is-refused`, `a-record-without-a-caps-line-is-stale`; `u4_redef_test.vs`
+   `a-delta-within-the-published-row-checks-only-itself`, `a-widening-delta-is-refused-without-a-cap-change`.
+10. **Libraries and dependencies.** `vs-lib` writes the inferred row and `vs-baseline` is deleted. `check-jar!`, and
+    `jar-leaf` stops trusting. Green: `u4_static_test.vs` `a-pure-library-is-pure`; `u4_dependency_test.vs` (all).
+11. **The example.** `docs/examples/caps/src/caps/main.vs` declares its grant as `^{:vs/grant …}`, and its README
+    shows `vs compile` refusing a variant that names the HTTP client. `toolchain/check-examples.vs` runs it. Green:
+    `u4_static_test.vs` `the-caps-example-is-refused-at-compile-time`.
+12. **The landing** of the probe pair from steps 3–7 (the by-form build over the merged tree). It re-mints every
+    record, so every record gains its `caps` line. Then the tests move from `test/xfail/type-system/u4/` to
+    `test/vs/`, each in the commit that turns it green.
+
+## 4. The tests
+
+All are under `test/xfail/type-system/u4/`. Gap ids `TS-U4.1`–`TS-U4.11`.
+
+| file | gaps | deftests (what each asserts) | green at step |
+| --- | --- | --- | --- |
+| `u4_labels_test.vs` | TS-U4.1 (G2), TS-U4.2 (G1) | `every-kernel-host-export-has-a-label`: the host-prefixed `prog:` exports read from `program_runtime.vs` = the labelled ∪ declared-pure names, with no stale entries · `the-kernel-table-is-derived`: `kernel-labels` equals `derive-kernel-labels` over the two port sources; `rt-write` reaches stdout and not the filesystem; overrides name live exports · `labels-come-from-the-registry`: every label is a `vs.cap/capabilities` key; an unmapped prefixed name is refused · `slurp-and-thread-sleep-are-reach`: a definition calling `slurp`, `Thread/sleep` or `wasi/pread!` carries its capability (the names `release.vs` misses) · `a-protocol-method-and-a-frame-op-carry-their-labels` · `a-string-constant-is-not-a-reach`: `(defn f [] "System/getenv")` has the empty row · `rows-are-in-records`: the `caps` and `caps-path` lines, and the row is inside `record-digest` · `an-honest-records-tree-checks` · `a-record-whose-caps-line-lies-is-refused` · `a-record-without-a-caps-line-is-stale` | 1, 3, 9 |
+| `u4_static_test.vs` | TS-U4.3 (G4), TS-U4.4 (example), TS-U4.5 (G9) | `a-definition-over-its-ceiling-is-a-compile-error` (message, capability, path) · `a-fn-literal-ceiling-holds` · `the-namespace-ceiling-holds` (a definition narrows its ns, never widens) · `the-library-caps-file-is-the-ceiling` (G4 by name) · `a-pure-library-is-pure`: `ns-row` = `#{}`, not `vs-baseline` · `within-the-ceiling-compiles` · `rebinding-a-host-bound-var-is-refused` · `the-caps-example-is-refused-at-compile-time`: the example under its declared grant compiles; a definition that calls `vs.cap/send-request` is refused naming `wasi:http/outgoing-handler` and `grant of caps.main`; a `check-world!` call on a literal set is data and still compiles · `every-program-starts-with-the-grant-check` (the prelude form, the row and the grant) · `start-refuses-before-the-first-form` (`check-start`'s ceiling and its `missing-grant` / `missing-family` refusals; `start!` leaves the root unchanged when it refuses) | 4, 7, 10, 11 |
+| `u4_eval_test.vs` (REPL mode) | TS-U4.6 (G5), TS-U4.11 (cost) | `an-eval-within-its-ceiling-runs` · `an-eval-over-its-ceiling-is-refused-before-it-runs` (no side effect happened) · `a-narrower-ceiling-narrows` · `nested-eval-narrows-again` · `a-future-carries-its-ceiling` · `an-escaping-closure-keeps-its-ceiling` · `load-string-and-load-file-are-checked-per-form` · `by-name-reach-is-held-to-the-ceiling` (resolve, ns-resolve, requiring-resolve, find-var) · `the-check-reads-summaries-once-per-eval` (`checks` +1 per eval; prints `EVAL-CEILING-COST:`) | 5, 6, 8 |
+| `u4_redef_test.vs` (REPL mode) | TS-U4.7 (G6) | `the-published-row-is-the-first-definitions` (`:vs/caps` metadata) · `alter-var-root-cannot-widen` (a known row refused at its compile; an unknown row refused at the store; the caller still answers the old body) · `intern-cannot-widen` · `a-session-redefinition-is-held-to-the-published-row` · `a-redefinition-within-the-row-is-accepted` · `a-delta-within-the-published-row-checks-only-itself` · `a-widening-delta-is-refused-without-a-cap-change` | 6, 8, 9 |
+| `u4_dependency_test.vs` | TS-U4.8 (G8) | `a-jar-whose-caps-edn-understates-is-refused` · `a-jar-whose-record-lines-lie-is-refused` · `an-honest-jar-is-accepted-and-its-reach-recomputed` · `a-dependency-over-the-consumer-budget-is-refused` | 10 |
+| `u4_constraints_test.vs` (REPL mode) | TS-U4.9 (path prefix), TS-U4.10 (no-alloc) | `narrow-only-narrows` · `grant-ceiling-matches-the-minted-roots` · `a-literal-path-outside-is-a-compile-error` · `a-path-outside-the-prefix-is-refused-at-the-call` (including `..`) · `a-path-inside-the-prefix-runs` · `no-alloc-eval`: a non-allocating form runs, an allocating one is refused | 2, 4, 8 |
+
+Every test is a positive or a negative pin of the done bar. G1: `a-record-whose-caps-line-lies-is-refused`,
+`a-record-without-a-caps-line-is-stale`. G2: `every-kernel-host-export-has-a-label`,
+`slurp-and-thread-sleep-are-reach`. G4: `the-library-caps-file-is-the-ceiling`. G5: `an-eval-over-its-ceiling-is-refused-before-it-runs`,
+`by-name-reach-is-held-to-the-ceiling`. G6: `alter-var-root-cannot-widen`, `a-widening-delta-is-refused-without-a-cap-change`.
+G8: `a-jar-whose-caps-edn-understates-is-refused`. G9: `every-program-starts-with-the-grant-check`,
+`start-refuses-before-the-first-form`. The example: `the-caps-example-is-refused-at-compile-time`. Positives: an eval
+within its ceiling runs (`an-eval-within-its-ceiling-runs`), and a narrower ceiling narrows (`a-narrower-ceiling-narrows`,
+`nested-eval-narrows-again`). Constraints: a path-prefix attenuation (TS-U4.9), and an eval inside `^:no-alloc` (TS-U4.10).
+
+## 5. The measurements
+
+PLAN §8 row 4: "none: a security property. Measure the runtime compiler's added cost per `eval`."
+
+| measure | baseline | command |
+| --- | --- | --- |
+| added cost per `eval` (the `admit-form!` share of one `eval`, and the check count) | unmeasured: phase 0 receipt (`docs/receipts/2026-12-11-type-system-phase0/`). The comment at `core.vs:17513–17517` gives a cited reference point: `(eval '(zz 3))` 3 ms in the cohost boot program, MEASURED 2026-11-23 | `bin/vs test test/xfail/type-system/u4/u4_eval_test.vs` (the `EVAL-CEILING-COST:` line) |
+| compile-time cost of the row and ceiling check per definition | unit 1 owns the row against `t-edit` 0.556 s (`toolchain/prices.tsv:34`); unit 4's increment is unmeasured: phase 0 receipt | the fast loop's `t-edit` measurement as `prices.tsv:34` records it, with and without the check |
+| first `vs -e` on a fresh clone and an empty cache (must stay ≤ 50 ms, no build) | CLAUDE.md gate, pinned by `test/vs/eval_snap_pages_test.vs` | `vs -e '(+ 1 2 3)'` on a fresh clone, as CLAUDE.md states it |
+| the host-name census (sanity, not a target) | `docs/receipts/2026-12-11-type-system-phase0/census-host-names.txt` | the receipt's own command |
+
+## 6. Dependencies
+
+- **Unit 1** gives the summary table and the record summary block. Unit 4 needs `(summary nsc qname)` and the
+  per-SCC schedule. Unit 4 adds the `caps`, `caps-path`, `cons` and `ceiling` lines to the block, inside the digest.
+- **Unit 3** gives effect rows, which unit 4 extends with registry labels. Unit 4 needs: a hook where a call's labels
+  are added (a host name, a protocol method, a frame op, `eval`); the latent effect of a fn type (store-site rows,
+  §2.8); and the allocation label (`:alloc` here) for `^:no-alloc`. It also needs `purity-infer`'s replacement to treat
+  a capability label as an effect (impure).
+- **Unit 7** gives the `^:no-alloc` claim syntax, which unit 4 reads as a ceiling constraint, and its pin. Unit 4 owns
+  how it flows through `eval`.
+- **Unit 6** states theorem 5 (capability safety) over VsM. What crosses: §2.4's ceiling algebra (`narrow`,
+  `within?`) and §2.7's frame rule are the definitions the theorem quantifies over. The host-Var table is the
+  trace-event labelling.
+- **Unit 8**: none.
+
+## 7. Open questions, each with a recommendation
+
+1. **The dev session's widening redefinitions.** A developer adds a `println` to a function in THE FAST LOOP, which
+   widens its row. Recommendation: in the dev image (`vs build`), a widening `:redef` is accepted after the session
+   re-infers every caller's row (the reverse closure the by-form build already recompiles) and each is still within
+   its ceiling. The published row then moves. At a program's run time (`eval`, `alter-var-root`) and at a release cut
+   without `:cap-change`, widening is refused.
+2. **Multi-form texts.** Recommendation: `load-string`/`load-file` check each form before it runs, and stop at the
+   first refusal, as Clojure's `load` stops at the first failing form. Checking the whole text first is not possible
+   when an earlier form defines a macro a later form uses. A single `eval` form, a `do` included, is refused before
+   any part of it runs: §9 point 6. The cost is that, under a narrowed ceiling only, a `do` that defines a macro and
+   uses it in one `eval` is refused, because whole-form analysis cannot see the macro (`session.vs:972–975` records
+   why `eval1` splits). Existing programs run under `top` and are unaffected.
+3. **`mmap/*`.** These are raw loads and stores into an embedder-mapped window, with no WASI interface. Recommendation:
+   label them `:vs/raw-memory`, a constraint, so a ceiling can exclude them. Mint no registry name (`cap.vs` is
+   frozen at W0-B, `cap.vs:2–3`).
+4. **What `^:no-alloc` means for a definition that evals.** The runtime compiler allocates. Recommendation: the claim
+   covers the definition's own code and the evaluated form's code. Reading and analysing the form are outside it, and
+   unit 7's pin measures only the evaluated form's run.
+5. **Symlinks and path prefixes.** The guard normalises text, not the file system. Recommendation: say so in the
+   ceiling's documentation. The OS-level attenuation remains the host's preopens (`wasmtime --dir`). The type-level
+   prefix is a narrowing inside the program, not a sandbox.
+6. **`release.vs`'s `:dynamic` flag.** With resolvers held to the ceiling at run time, by-name reach is no longer
+   unbounded. Recommendation: keep `:dynamic false` as the library-level constraint "no `:vs/by-name`" (a library may
+   still choose to refuse dynamic reach). Drop its rule that "a dynamic library is treated as reaching the union of
+   all host caps it is granted" (release-model §11.3), since the runtime check replaces it.
+7. **`vs.host.roots` and `vs.host` mint carriers through `ns-resolve`** (`roots.vs:12–16`, `host.vs:211`,
+   `host.vs:219–221`). Under a narrowed ceiling they are refused unless the resolved Var's row is within it.
+   Recommendation: replace them with direct calls where the require cycle allows. Where it does not, give the minting
+   Vars an explicit `:vs/ceiling` so they pass on their declared row.
+8. **Capability values stored where they escape** (PLAN §4.1, "Capability values"). This is not in this unit's done
+   bar. Recommendation: unit 3's ownership types carry it, with a test added there when carriers get a type.

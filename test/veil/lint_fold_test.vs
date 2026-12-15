@@ -1,4 +1,4 @@
-(ns veil.lint-fold-test
+(ns veil.lint-fold-test {:vs/lang true}
   (:require [clojure.test :refer [deftest is]]
             [veil.lint :as lint]
             [veil.fold :as fold]

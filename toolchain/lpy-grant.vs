@@ -2,7 +2,8 @@
   "lpy-grant --check [--map <edn>] | --map-wasm <wasm> --digest HEX --out <edn>
    | --prepare --wasm PATH --out-dir DIR
    The :lpy spawn-grant tool (W4-B). Exit 0 when the world checks. Does not widen the grant."
-  (:require [System :as System] [vs.toolchain.lpy-grant :as g]))
+  {:vs/lang true}
+  (:require [vs.toolchain.lpy-grant :as g]))
 
 (def grant-path "docs/bazel-lanes/w4-basilisp/spawn-grant.edn")
 (def map-path "docs/bazel-lanes/w4-basilisp/evidence/python.wasm-ceiling.edn")
@@ -12,7 +13,7 @@
   1)
 
 (defn- load-grant []
-  (let [m (vs.core/read-string (slurp grant-path))]
+  (let [m (read-string (slurp grant-path))]
     {:grant (:grant m) :budget (:budget m)}))
 
 (defn run
@@ -25,7 +26,7 @@
 
         (= (first a) "--check")
         (let [mp (if (and (>= (count a) 3) (= (nth a 1) "--map")) (nth a 2) map-path)
-              cmap (vs.core/read-string (slurp mp))
+              cmap (read-string (slurp mp))
               gf (load-grant)
               roots (g/check-world! {:map cmap :grant (:grant gf) :budget (:budget gf)})]
           (println (str "lpy-grant: check-world! ok; ceiling " (count (:proven cmap))

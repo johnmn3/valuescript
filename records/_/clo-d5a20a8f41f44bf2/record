@@ -2,11 +2,12 @@ vs-record 1
 name clo-d5a20a8f41f44bf2
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
-module clo-d5a20a8f41f44bf2 clo-d5a20a8f41f44bf2.wasm sha256:e3521fd57c4b9474cf1a40b2b3599a808fc9daa9ec2bc573b560fe1ed93d478b 836 kind=1 cid=clo-d5a20a8f41f44bf2 capc=1 argc=2 arity=67
-leaf clo-d5a20a8f41f44bf2 0 "eve.flat-io/buf-u32"
-leaf clo-d5a20a8f41f44bf2 1 "vs.core/rt-lng-bits"
-leaf clo-d5a20a8f41f44bf2 2 "alength"
-leaf clo-d5a20a8f41f44bf2 3 "vs.core/num-ulong"
-leaf clo-d5a20a8f41f44bf2 4 "vs.core/num-add"
+module clo-d5a20a8f41f44bf2 clo-d5a20a8f41f44bf2.wasm sha256:648a85901ac60fd007d5c1c209f0241463ab1f0ef977f016b14f8898c4bf5045 1306 kind=1 cid=clo-d5a20a8f41f44bf2 capc=1 argc=2 arity=67
+leaf clo-d5a20a8f41f44bf2 0 "eve.flat-io/buf-u16"
+leaf clo-d5a20a8f41f44bf2 1 "vs.core/num-bnot"
+leaf clo-d5a20a8f41f44bf2 2 "vs.core/rt-lng-bits"
+leaf clo-d5a20a8f41f44bf2 3 "alength"
+leaf clo-d5a20a8f41f44bf2 4 "vs.core/num-ulong"
+leaf clo-d5a20a8f41f44bf2 5 "vs.core/num-add"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -6,6 +6,7 @@
    vs.build-engine key-inputs with the VS-leg set-action fields, hashed
    by W1-B action-key. Expected: mini.core 685f3ee9…, mini.app 4df24fa7…,
    mini.unused afce5592… (Coordinator 12:20 ET). New namespace: no records."
+  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
             [vs.toolchain.build-keys :as bk]))

@@ -2,7 +2,7 @@ vs-record 1
 name clo-c9dd022b79e44e1a
 source vendor/eve/src/eve/array.cljc
 span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
-module clo-c9dd022b79e44e1a clo-c9dd022b79e44e1a.wasm sha256:5b9d10605bd1ee0d3b4ef1ac08c998a130f8dc471f5277db5d399b3897561bd7 1888 kind=1 cid=clo-c9dd022b79e44e1a capc=0 argc=4 arity=68
+module clo-c9dd022b79e44e1a clo-c9dd022b79e44e1a.wasm sha256:cd6546f6f056110795188ba5ff891e2564f81ebfd95ab434f2c9094aaf8d6c40 2225 kind=1 cid=clo-c9dd022b79e44e1a capc=0 argc=4 arity=68
 leaf clo-c9dd022b79e44e1a 0 "\x02:sio__"
 leaf clo-c9dd022b79e44e1a 1 "vs.core/prog-h-raw-get"
 leaf clo-c9dd022b79e44e1a 2 "\x02:offset__"
@@ -23,8 +23,10 @@ leaf clo-c9dd022b79e44e1a 16 "eve.slab-io/domains"
 leaf clo-c9dd022b79e44e1a 17 "deref"
 leaf clo-c9dd022b79e44e1a 18 "vs.core/num-add"
 leaf clo-c9dd022b79e44e1a 19 "mmap/i32"
-leaf clo-c9dd022b79e44e1a 20 "nth"
-leaf clo-c9dd022b79e44e1a 21 "eve.deftype-proto.alloc/ctx-free!"
-leaf clo-c9dd022b79e44e1a 22 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-c9dd022b79e44e1a 20 "vs.core/rt-lng-bits"
+leaf clo-c9dd022b79e44e1a 21 "vs.core/rt-nth-door"
+leaf clo-c9dd022b79e44e1a 22 "vs.core/prog--nth--2"
+leaf clo-c9dd022b79e44e1a 23 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-c9dd022b79e44e1a 24 "eve.deftype-proto.alloc/-sio-free!"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

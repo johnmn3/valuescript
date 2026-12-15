@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.StrictMath/-div0!
 source src/java/lang/StrictMath.vs
 span sha256:2d672a88a1d4517c27adcf17b483d76977653384feafe2b03be81572b9329a3d 71
-order 1000000
-module fn fn.wasm sha256:b3d5fb857cae07387d1eb749578de54551880d55f5ea61e7e37124cbc60b62f0 583 kind=1 arity=64
+module fn fn.wasm sha256:3258e8ecc08e313471aad1483499394b4e0d2c40c724ae65177e3abf8494c3f9 569 kind=1 arity=64
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.ArithmeticException"
 leaf fn 2 "\x02:message"
@@ -12,4 +11,4 @@ leaf fn 4 "\x02:cause"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,738 @@
+# Unit N — one number system, at full speed
+
+Written 2026-12-11, 11:00 AM–12:30 PM ET, from the dev branch head (later than `73cc31ba0f2`; main `0b3ad8fd4e0` plus
+docs); revised 12:40–1:30 PM ET at `9353b831bf1` for the layer ruling (wasm, then Clojure, then ClojureScript), and 1:50–2:30 PM ET for the overflow mode as a compile option (§2.4a). Every file:line below was read at that tree. Where a claim was not checked by reading or running, it says NOT
+VERIFIED. No time estimate is given (rule 19).
+
+## 0. The unit in one paragraph
+
+Today two number models share the compiler, chosen by the `ns` form: a namespace whose attr-map carries the marker
+`{:vs/lang true}` gets JavaScript's numbers (VSv1's base: a division is a double, 32-bit bit operations, `=` across
+categories, `count` and `subs` in bytes), and every other namespace gets Clojure's. The compiler itself, the toolchain,
+the shims and the apps are written in the first; user programs run in the second. Unit N replaces both with one model,
+in every namespace, decided op by op in John's order: **wasm's instruction where the operation is one, then Clojure's
+(JVM 1.12), then ClojureScript's**. So `+ - * inc dec` on longs wrap (`i64.add/sub/mul`) and throw nothing; overflow
+checking is asked for by name (`clojure.math/add-exact`, `Math/addExact`), or for a whole program by the compile option `--long-overflow throw` (§2.4a); `/` keeps Clojure's Ratio; `=`, `hash` and
+printing are Clojure's; strings count chars. A long is an `i64` and a double an `f64` wherever its type is known, and a
+block is built only where a number is stored (B9). After nativization (vs-aot: wasm → C → native) a wrapping add, sub
+or mul is one machine instruction with no branch (§2.2a). Then the unit moves all marked files onto that model, file by
+file, in dependency order, and deletes the marker and the second model from the compiler.
+
+The plan's row (PLAN.md §8 at `9353b831bf1`), verbatim:
+
+> | N | **One number system, at full speed** (§3a): wasm's number semantics first, then Clojure's, then ClojureScript's, in every namespace; a number a machine word wherever its type is known, `+ - *` the bare instruction, then the marker and the second model removed. Measured first: per-operation rows under both models and the JVM, and the sites whose answer differs between the models, file by file | §3a's done bar | the number rows at or under the JVM; the compiler off the marked model (receipt §6: `quot` ×121, `=` ×1,300 slower there today); untyped `(+ acc x)` from 775–838 ns toward the typed 1.5 ns as units 1–2 type it |
+
+The rulings that bind the design (John, 2026-12-11, verbatim): "Yeah, we need to add a phase to unfuck VS wrt the whole
+dual number system. We need one number system that allows us to go at maximum speed. Now is the time to make a number
+system that goes a maximum velocity." · "No, we're not going to have a language where `{:vs/lang true}` is in some
+place somewhere. We'll never be doing that ever, despite that we're accidentally doing it now. VSv1 was built on JS. We
+ported it to wasm. We want Clojure/JVM number semantics though." · and, later the same day, the ruling that orders the
+layers: "To be clear, we'll want to default to the maximum speed that wasm allows, for our number system. We compile
+wasm to native code, so perhaps we want the number system to be most amenable to whatever happens at that nativization
+stage, but in general we'll default to wasm number semantics, then clojure number semantics, then cljs semantics."
+Still in force: no tagged word and no NaN-boxing (P3-immediates §3); no persistent layout change (P3 §4); numbers are
+typed machine words, read by views; a block only at the store boundary (B9). PLAN §9 point 4 is DECIDED by the order:
+`+ - *` keep their operands' type (never a union); integer `/` is the one value-dependent result left. And (John, 2026-12-11): "Let's make this a compile time flag option, so we can test the perf, later down the road, of both options." PLAN §3a: `--long-overflow wrap` (the default, the bare instruction) | `--long-overflow throw` (the inline overflow test, ArithmeticException "long overflow" as the JVM); a compile option, never an environment switch; part of every compiled definition's key.
+
+## 1. What exists today
+
+### 1.1 The marker and what reads it
+
+- `vs.analyzer-scope/nsc-lang?` (`src/vs/analyzer_scope.vs:1225`) is the one reader of the marker: it walks the `ns`
+  attr-map form (`nsc-meta`, :1217) for the keyword `:vs/lang` with value `true`. Its callers, all in
+  `src/vs/analyzer.vs`:
+
+  | caller | line | what the marker changes |
+  | --- | --- | --- |
+  | `text-chars-ns?` | 20190 | `(not (nsc-lang? ns))`: the root of the number and the string routing below |
+  | `num-ns?` | 20338 | `(and (text-chars-ns? ns) (not (cljs-lowering? ns)))` |
+  | `num-core-name` / `num-full-name` | 20339 / 20347 | `+ - * / quot … bit-* = <` route to `vs.core/num-*` only when `num-ns?` |
+  | `text-core-name` / `text-full-name` | 20209 / 20192 | `count`, `subs`, `clojure.string/index-of` … route to `vs.core/char-*` only in a text-chars ns |
+  | `subs-call-name` | 123 | `(subs s b e)` to the kernel rows `rt-text-subs2/3` only in a text-chars ns |
+  | `num-literal-node` | 357 | a float token compiles to `vs.core/rt-dbl-bits`, a long past i32 to `rt-lng-bits`, only in a text-chars ns |
+  | `quote-num-kind` | 2913 | the same for a number inside a quoted collection |
+  | `num-ret-conv` / `num-param-conv` | 2513 / 2548 | `^long` / `^double` convert only when `num-ns?` |
+  | `kw-eq-call?` | 20377 | `(= x :k)` to `identical?` only when `num-ns?` |
+  | `user-def-meta?` | 1976 | a def carries `{:ns :name :arglists :doc}` only outside a marked ns |
+  | `vs-analyze-expansion` → `vs-declare-lang` | 2055 → 2042 | a marked ns's `declare` registers names and makes no var |
+  | `fn-arities-error` | 2715 | a marked ns's multi-arity sets are not checked |
+  | `gd-site?` | 4966 | THE DOOR's `get`/`nth` rewrite skips a marked ns |
+  | `.indexOf` / `.lastIndexOf` 3-arg arm | 5228 | char indexes only outside a marked ns |
+  | `.charAt`, `.substring`, 2-arg `.indexOf` arms | 20495, 20502, 20514 | char view only outside a marked ns |
+
+  So the marker governs four things the plan's §3a does not list: def metadata, `declare`, the arity check and the
+  Java string arms. Each needs a rule that does not read the marker (§7 Q2, Q3, Q4).
+
+- Outside the analyzer, the marker is spelled by generators: `src/vs/main/compose.vs:546-568` (`lang-ns-src?` and the
+  carried `(ns <ns> {:vs/lang true})`, part of the front), `scripts/vs-wasm-leg:652-663`, `toolchain/chain:387-395`,
+  `scripts/check-member-arity:107`, `scripts/check-compiler-lints:1608`, `src/repl/gen-vocab.py:491`, and in test
+  strings `test/vs/build_install_test.vs:113,117`, `test/vs/src_registry_test.vs:157,207,228`, `test/src-cli/run:154`.
+  The committed front seed `src/vs/main/front.wasm` carries the text (compose.vs's literal).
+
+- MEASURED 2026-12-11 11:16 AM ET, `git grep -l ':vs/lang true'`: **738 files** (708 `.vs`, 17 `.md`, 3 `.py`, 1 `.sh`,
+  1 `.clj`, 1 `.prog`, 1 `.wasm`, 6 without extension). By home: src/vs 214, src/java 184, toolchain 81, src/edit 45,
+  bazel 28, src/veil 27, src/clojure 24, test/veil 22, test/vs 21, test/xfail 18, src/js 18, docs 14, src/goog 10,
+  test/fixtures 7, src/engine 6, test/kernels 5, test/eve-kernel 3, scripts 3, test/hosts 2, and one each in vendor,
+  test/vs-e-new, test/src-cli, src/repl, src/javax, src/cljs_thread. (PLAN §9 point 8's 711 omits toolchain, src/goog,
+  src/engine and docs; §8 of this file.)
+
+### 1.2 The two number paths in the compiler
+
+- **The marked path.** In a marked ns `+` keeps the core name `+` and is compiled as a language intrinsic. Its typing is
+  `src/vs/jit/wasm_numtype.vs` (a corpus file; "In THIS runtime every number is an IEEE-754 f64 (a JS double)", lines
+  13–27) and the emitter's REGION numbers rule: `i32` only when every operand is an int literal of |v| ≤ 32768, else
+  `f64` (`jit_wasm.vs` `w5-fold-safe-int-lit?` / `w5-arith-rt`, 7815–7827). The bit operations read ToInt32 words
+  (docs/semantics.md §"Bit operations", last paragraph).
+- **The user path.** In a user ns `+` is a call of `vs.core/num-add` (analyzer.vs `num-arith-name`, 20272). The 2-arg
+  rows are the kernel's (`program_runtime.vs` `n_arith` and `l_addsub` / `l_mul`, 3911–3935); `core.vs` folds the other
+  arities (`num-op2` / `num-fold`, core.vs 5927–5943). Untyped, each op is a call over boxed operands that answers a
+  fresh box: 775–838 ns an add (P3 §3, `p3-dbl-tag-shipped.txt`).
+- **THE UNBOXED RUNG** (`jit_wasm.vs:3414-3432`) keeps a provably long (`0xF2`, i64) or double (`0xF3`, f64) value in a
+  local, only in a USER NUMERIC FRAME: `w5-body-rung-frame?` (3960) needs a `vs.core/num-*` call (`w5-rung-scan` mode 1)
+  and no language-intrinsic numeric call (mode 2, `w5-intrinsic-numeric-call?`, 3913). So no corpus frame is a rung
+  frame today ("every corpus root — is byte-identical to before", 3424). Its op table is `w5-rung-opname` (3532) and its
+  typing `w5-rung-call-mt` (3645).
+- **Checked long arithmetic as emitted today.** `w5-emit-long-checked` (`jit_wasm.vs:5419`): `local.set s1; local.set
+  s0; local.get s0; local.get s1; i64.add|sub|mul; local.set s2;` the flag of `w5-emit-ovf-flag` (4939: add
+  `((a^r)&(b^r)) < 0`, sub `((a^b)&(a^r)) < 0`, mul E1's window test then the exact division test), then `if (result
+  i64)` whose taken arm boxes both operands (`w5-emit-box-local`), calls the node's own row by `u.d2` / `u.d1`, drops and
+  `unreachable`, else `local.get s2`. F3r's range proof (`w5-range-safe-env?`, 5407) drops the flag when the operands'
+  intervals rule overflow out. The backend twins are `d-ovf-flag` / `d-long-checked` (`src/vs/wasm/backend.vs:828,843`)
+  and `d-emit-rung` (1673). `quot rem mod` of two longs: `w5-emit-rung-divmod` (5558; quot by -1 is the wrapping
+  negation, rem is `i64.rem_s`). Bit ops: `w5-emit-rung-bit` (5502) and THE BIT DOOR (`w5-rung-bit-mt`, 3600).
+- **Ops a typed operand still calls a row for** (no arm in `w5-rung-opname`, 3532–3565): `/` (`num-div`) of two
+  doubles or of longs; `double` of a long (`prog--double--1` → `num-double`, core.vs 5896); `==` (`prog--==--2` →
+  `num-equiv`, core.vs 9231); `abs`; `+' -' *' inc' dec'`; `bit-set bit-clear bit-flip bit-test`; `unchecked-negate`
+  and the `unchecked-*-int` family but `unchecked-multiply-int` (op 34); `int` / `short` / `byte` of a long; `quot rem
+  mod` with a double operand; `compare` and `hash` of a long. `num-double` itself is also the emitter's double box
+  constructor (jit_wasm.vs 4878, 6638, 6992).
+- **The kernel's long modes.** `l_addsub` / `l_mul` (`program_runtime.vs:3911-3935`) take a mode: 0 Clojure's checked
+  `+ - *` (raises `nr_ovf`, "integer overflow", 3701, 3919, 3930), 1 promoting (`+'`), 2 wrapping (`unchecked-*`), 3
+  java.lang.Math's `*Exact` (raises `nr_lovf`, "long overflow", 3703). Mode 3 is what `vs.core/num-addx` / `num-subx` /
+  `num-mulx` / `num-negx` export (`program_runtime.vs:4359-4362`). Under the layer ruling the rows `num-add`, `num-sub`,
+  `num-mul`, `num-inc`, `num-dec` and unary `num-sub` take mode 2 (§2.4), so an untyped `+` answers what a typed one
+  does.
+- **The checked functions already exist, slowly.** `clojure.math/add-exact` … `negate-exact`, `floor-div`, `floor-mod`
+  (`src/clojure/math.vs:47-54`) call `java.lang.Math` (`src/java/lang/Math.vs:61-76`), which calls
+  `java.lang.StrictMath` (`src/java/lang/StrictMath.vs:1264-1269`: a `-longs!` operand check, then `vs.core/num-addx`
+  …). Three frames and a check around one kernel row; no rung arm reads `num-addx` (`w5-rung-opname`, 3532–3565).
+
+### 1.3 What the marked code relies on
+
+Read in the tree: `toolchain/build-census.vs:27-30` cuts strings by byte because "a :vs/lang string counts bytes";
+`jit_wasm.vs:4900-4906` (E1) does no 64-bit arithmetic at compile time because "the corpus's own numbers are not exact
+past 2^53 and its bit ops are 32-bit"; `w5-guard-bit` (3462) builds powers of two by a loop; `analyzer_scope.vs`
+`nsmod-at` (1246) truncates with `(bit-or (+ i 0.0) 0)`, which throws under Clojure (`(bit-or 1.0 0)` is an
+IllegalArgumentException, §2.1); `src/vs/kernel/wasm/numtower.vs:21` and the other kernel ports are marked namespaces
+whose bodies are quoted DSL data, and the DSL types its literals by `float?` / `integer?` (analyzer.vs 20218-20220).
+`src/vs/main/read.vs:10-13` records (MEASURED 2026-11-23) that `.substring`, `.indexOf` and `.lastIndexOf` index
+characters in a marked namespace too, which contradicts docs/semantics.md §"Strings: three index units".
+
+Grep line counts over the 708 marked `.vs` files (11:16 AM ET; a superset, not the census): `(count ` 3,888 · `(subs `
+1,655 · `(= ` 15,696 · `(/ ` 175 · `(quot ` 400 · `(bit-and ` 550 · `(bit-shift-left ` 141 ·
+`unsigned-bit-shift-right` 179 · `(bit-or <x> 0)` 83 · `(hash ` 29 · `(byte ` 79 · `^long` 24 · `^double` 15 ·
+`.indexOf`/`.substring`/`.charAt` 216.
+
+## 2. Interfaces
+
+### 2.1 THE SEMANTICS TABLE (the oracle; owner: this unit; pinned by `un_semantics_test.vs`)
+
+The rule (PLAN §3a at `9353b831bf1`; John, 2026-12-11): **where the operation is one wasm instruction, its answer is
+that instruction's; where wasm has no answer, JVM Clojure 1.12's; where neither has one, ClojureScript's.** A wasm trap
+is not an answer (a trap ends the instance; nothing in wasm catches it), so where the instruction would trap the answer
+is Clojure's. The table holds in every namespace and every call shape (direct, fn value, `apply`, `reduce`, a typed loop,
+the boxed row). "JVM 1.12" was run this session (12:05 PM and 12:50 PM ET; `java -cp clojure-1.12.0.jar:spec.alpha:
+core.specs.alpha clojure.main`, operands through `(defn id [x] x)` so nothing folds); the column is filled only where it
+differs, and each difference is named D1–D6 below.
+
+**Layer: wasm.**
+
+| family | form | VS answers | instruction | JVM 1.12 where it differs |
+| --- | --- | --- | --- | --- |
+| wrapping `+ - *` | `(+ Long/MAX_VALUE 1)` · `(- Long/MIN_VALUE 1)` | -9223372036854775808 · 9223372036854775807 | `i64.add` · `i64.sub` | ArithmeticException "long overflow" (D1) |
+| | `(* 4294967296 4294967296)` · `(* 3037000500 3037000500)` | 0 · -9223372036709301616 | `i64.mul` | "long overflow" (D1) |
+| | `(inc Long/MAX_VALUE)` · `(dec Long/MIN_VALUE)` · `(- Long/MIN_VALUE)` | MIN · MAX · MIN | `i64.add` · `i64.sub` · `0 - a` | "long overflow" (D1) |
+| `unchecked-*` | `(unchecked-add Long/MAX_VALUE 1)` · `(unchecked-multiply 3037000500 3037000500)` | MIN · -9223372036709301616 | the same | — |
+| `quot` `rem` | `(quot 7 -2)` · `(rem -7 2)` · `(rem Long/MIN_VALUE -1)` | -3 · -1 · 0 | `i64.div_s` · `i64.rem_s` | — |
+| bits | `(bit-shift-left 1 40)` `(bit-shift-left 1 64)` `(bit-shift-left 1 65)` `(unsigned-bit-shift-right -1 1)` `(bit-shift-right -1 70)` `(bit-and 4294967295 4294967295)` `(bit-not 0)` `(bit-test 1 64)` | 1099511627776 · 1 · 2 · 9223372036854775807 · -1 · 4294967295 · -1 · true | `i64.shl` (count mod 64, as Java) `i64.shr_u` `i64.shr_s` `i64.and` `i64.xor` | — |
+| compares | `<` `>` `<=` `>=` of longs, of doubles, mixed | as the JVM | `i64.lt_s` … `f64.lt` … (a long converted) | — |
+| doubles | `+ - * /` of doubles, a long operand converted | IEEE binary64 | `f64.add` … `f64.div` | — |
+| | `(/ x 0)`, x the boxed double 0.0 · `(/ -1.0 0.0)` | ##NaN · ##-Inf | `f64.div` | ArithmeticException "Divide by zero" for the boxed operand; ##-Inf for the primitive one (D2) |
+| | `(max 1.0 ##NaN)` · `(max -0.0 0.0)` · `(min -0.0 0.0)` | ##NaN · 0.0 · 0.0 | `f64.max` / `f64.min` | — |
+| conversions | `(double 9007199254740993)` | 9.007199254740992E15 | `f64.convert_i64_s` | — |
+| | `(long 1.9)` · `(long -1.9)` · `(long ##NaN)` | 1 · -1 · 0 | `i64.trunc_sat_f64_s` | — |
+| | `(long 1e19)` | 9223372036854775807 | `i64.trunc_sat_f64_s` | IllegalArgumentException "Value out of range for long: 1.0E19" (D3) |
+| | `(int 2147483648)` · `(int -2147483649)` | -2147483648 · 2147483647 | `i32.wrap_i64` | ArithmeticException "integer overflow" (D4) |
+| | `(int 2.5)` · `(int 1e10)` | 2 · 2147483647 | `i32.trunc_sat_f64_s` | `(int 1e10)`: "integer overflow" (D4) |
+| | `(short 40000)` · `(byte 200)` | -25536 · -56 | `i64.extend16_s` · `i64.extend8_s` | IllegalArgumentException "Value out of range for short: 40000" / "… for byte: 200" (D5) |
+| | `(unchecked-int 2147483648)` · `(unchecked-multiply-int 65536 65536)` · `(unchecked-add-int 2147483647 1)` | -2147483648 · 0 · -2147483648 | `i32.wrap_i64`, the i32 op | — |
+| | `(abs Long/MIN_VALUE)` | MIN | `select` over `0 - a` | — |
+
+**Layer: Clojure** (wasm has no instruction, or the instruction traps).
+
+| family | form | VS answers = JVM 1.12 | why not wasm |
+| --- | --- | --- | --- |
+| `quot` at the edge | `(quot Long/MIN_VALUE -1)` | -9223372036854775808 | `i64.div_s` traps (integer overflow). DECIDED: a `b == -1` arm before the instruction answers `0 - a` wrapped, which is the JVM's answer and the wrapping `(- a)`'s (coordinator, 2026-12-11, from unit 2's review; `w5-emit-rung-divmod` already does it, jit_wasm.vs:5551-5553) |
+| division by zero | `(quot 1 0)` · `(rem 1 0)` · `(/ 1 0)` | ArithmeticException "Divide by zero" | `i64.div_s` / `rem_s` trap; the emitter tests `b == 0` first and raises the exception (a trap cannot be caught) |
+| `mod` | `(mod -7 2)` · `(mod Long/MIN_VALUE -1)` | 1 · 0 | no instruction: rem then a sign fix |
+| `/` of integers | `(/ 1 3)` · `(/ 4 2)` (a Long) · `(/ Long/MIN_VALUE -1)` · `(+ 1/2 1/2)` | 1/3 · 2 · 9223372036854775808N · 1N | no rational division |
+| promoting | `(+' Long/MAX_VALUE 1)` · `(*' 4294967296 4294967296)` | 9223372036854775808N · 18446744073709551616N | no BigInt |
+| double `quot` `rem` | `(quot 7.5 2)` · `(quot 1e300 3.0)` · `(rem 7.5 2)` · `(rem -7.5 2)` | 3.0 · 3.3333333333333335E299 · 1.5 · -1.5 | two instructions (`f64.div`, `f64.trunc`); the answer is Clojure's definition, which the sequence reproduces |
+| mixed max/min | `(max 1 2.0)` · `(max 7 2.0)` | 2.0 · 7 (the winner in its own type) | operands of two categories |
+| bits of a double | `(bit-or 1.0 0)` | IllegalArgumentException "bit operation not supported for: class java.lang.Double" | no i64 op over an f64 |
+| `=` `==` | `(= 1 1.0)` `(== 1 1.0)` `(= 1 1N)` `(= 1/2 0.5)` `(== 1/2 0.5)` `(= ##NaN ##NaN)` `(= 0.0 -0.0)` | false · true · true · false · true · false · true | categories |
+| compare | `(compare 1 1.0)` · `(compare 1 2.5)` | 0 · -1 | |
+| hash | `(hash 1)` `(hash 1.0)` `(hash 1N)` `(hash Long/MAX_VALUE)` `(hash -1)` | 1392991556 · 1072693248 · 1392991556 · -2106506049 · 1651860712 | Murmur3 is a sequence |
+| classes | `(integer? 1.0)` · `(float? 1.0)` | false · true | |
+| printing | `(str 1.0)` `(str 5000000.0)` `(str 1e21)` `(str 1.0E-5)` `(str 0.1)` `(pr-str 1/3)` `(str 9223372036854775807)` | "1.0" · "5000000.0" · "1.0E21" · "1.0E-5" · "0.1" · "1/3" · "9223372036854775807" | |
+| strings (chars) | `(count "héllo")` `(subs "héllo" 1 3)` `(count "𝄞")` `(nth "héllo" 1)` | 5 · "él" · 2 · \é | |
+| checked, by name (§2.3) | `(clojure.math/add-exact Long/MAX_VALUE 1)` · `(clojure.math/multiply-exact 4294967296 4294967296)` · `(clojure.math/negate-exact Long/MIN_VALUE)` · `(Math/addExact Long/MAX_VALUE 1)` | ArithmeticException "long overflow" | asked for by name |
+| | `(Math/toIntExact 2147483648)` · `(clojure.math/floor-div -7 2)` · `(clojure.math/floor-mod -7 2)` | "integer overflow" · -4 · 1 | |
+
+**Layer: ClojureScript.** No row above reaches it. It answers the number names `cljs.core` has and `clojure.core` does
+not (`imul`, `int-rotate-left`, `bit-shift-right-zero-fill`, `js-mod`, `bit-count`), with ClojureScript's answers;
+NOT VERIFIED which of them VS serves today, and no oracle was run for them here (step N.0 runs ClojureScript's).
+
+**The deliberate differences from the JVM**, each named in the landing (§3 N.6):
+- **D1** `+ - * inc dec` and unary `-` on longs wrap; the JVM throws "long overflow". A program that wants the throw
+  calls the checked function by name (§2.3), or is compiled with `--long-overflow throw` (§2.4a), under which D1 is no
+  difference: the JVM's throw, the JVM's message.
+- **D2** a double divided by zero is IEEE's answer in every form; the JVM throws when the operands are boxed.
+- **D3** `long` of an out-of-range double saturates; the JVM throws.
+- **D4** `int` of an out-of-range long wraps, of an out-of-range double saturates; the JVM throws "integer overflow".
+  `Math/toIntExact` throws.
+- **D5** `short` and `byte` wrap; the JVM throws "Value out of range".
+- **D6** the old checked `+` throw, as VS's kernel raised it, said "integer overflow" (`nr_ovf`); it is gone with D1.
+  The named checked functions say "long overflow", as the JVM's `*Exact` do (`nr_lovf`).
+
+Code that wants bytes calls a byte function by name (§2.3). Nothing else in the language reads bytes from `count`,
+`subs`, `nth`, `clojure.string/index-of` or the JDK String methods.
+
+### 2.2 The fast path, op by op (owner: this unit; `jit_wasm.vs`, twins in `backend.vs`)
+
+Operands typed long (`i64` locals `a`, `b`) or double (`f64` locals `x`, `y`). "Today" names the function that writes it;
+"change" is this unit's edit. `$div0`, `$lovf`, `$iovf` are the kernel exports of §2.4; each raises its exception and
+does not return, so a call of one is followed by `unreachable`.
+
+| op | wasm the emitter writes | today | change |
+| --- | --- | --- | --- |
+| `(+ a b)` `(- a b)` `(* a b)` | `a b i64.add` / `i64.sub` / `i64.mul` — nothing else | `w5-emit-long-checked` 5419 (op, then `w5-emit-ovf-flag`, then an arm that boxes both operands and calls the row); F3r (`w5-range-safe-env?`, 5407) drops the flag when intervals allow | ops 1–3 emit as ops 6–8 (the `unchecked-*` arms) do. Under `--long-overflow wrap` the overflow arm, E1's window test and F3r's consult leave `+ - *` and serve the checked functions; under `throw` they stay (§2.4a, the two sequences) |
+| `(inc a)` `(dec a)` `(- a)` | `a i64.const 1 i64.add` · `i64.sub` · `i64.const 0 a i64.sub` | `w5-emit-long-checked` sargc 1; `w5-emit-rung-neg` | bare, as ops 9–10 |
+| T1's carry | the same bare op | T1's door adds through `w5-emit-long-checked` (twin `d-long-checked`, backend.vs:843) | drops the overflow arm with it |
+| checked by name: `num-addx` `num-subx` `num-mulx` `num-negx` (§2.3) | `a b i64.add local.tee r  a r i64.xor  b r i64.xor  i64.and  i64.const 0 i64.lt_s  if call $lovf unreachable end  local.get r`; sub's flag `((a^b)&(a^r)) < 0`; mul behind E1's window test, then the exact test; F3r drops the flag where it can | no rung arm: three shim frames and a row (§1.2) | new rung ops reading `w5-emit-ovf-flag` / `w5-emit-mul-fits`, the slow arm a call of `$lovf` with no operands |
+| `unchecked-*-int` | `i32.wrap_i64`, the i32 op, `i64.extend_i32_s` | op 34 (`umul-int`) only | new arms |
+| `(+' a b)` `(*' a b)` `(inc' a)` | the checked sequence; the taken arm boxes the operands and calls the `num-addp` / `num-mulp` / `num-incp` row (its BigInt), out of line | the row always | new arms; the result is `[:or :long :bigint]` (unit 1), boxed in a non-rung context |
+| doubles | `f64.add/sub/mul/div`; a long operand `f64.convert_i64_s` first | `w5-emit-fold-step` (fold); `/` none | `/` of doubles: new arm |
+| `(/ a b)` longs | `b == 0 → call $div0`; `b == -1` or `a rem b != 0` → the `num-div` row (BigInt, Ratio); else `i64.div_s` | the row always | new arm. The result is `[:or :long :ratio]` (PLAN §9 point 4): boxed in a non-rung context until unit 1's unions |
+| `(quot a b)` | `b == 0 → call $div0`; `b == -1 → i64.const 0 a i64.sub`; else `i64.div_s` | `w5-emit-rung-divmod` 5558 (zero divisor boxes both and calls the row) | the zero arm calls `$div0` |
+| `(rem a b)` `(mod a b)` | `b == 0 → call $div0`; `i64.rem_s` (MIN rem -1 is 0 in wasm); mod adds `b` when the rem is non-zero and the signs differ | same | same |
+| `quot` `rem` doubles | quot `x y f64.div f64.trunc`; rem `x  x y f64.div f64.trunc y f64.mul  f64.sub` | the row | new arms (equal to Clojure's definition, §2.1) |
+| `=` | `i64.eq`; `f64.eq`; a long and a double: the constant `0` | ops 15/16 | the mixed arm |
+| `==` | `i64.eq`; `f64.eq`; mixed: convert the long, `f64.eq` | the `num-equiv` row | new op; the analyzer routes `==` to a rung-visible `vs.core/num-equiv` |
+| bit ops | `i64.and/or/xor`; and-not `b i64.const -1 i64.xor a i64.and`; not `i64.const -1 i64.xor`; `i64.shl` `i64.shr_s` `i64.shr_u` | ops 22–29, THE BIT DOOR | none |
+| `bit-set/clear/flip/test` | set `a i64.const 1 n i64.shl i64.or`; clear `… i64.const -1 i64.xor i64.and`; flip `… i64.xor`; test `a n i64.shr_u i64.const 1 i64.and i64.const 0 i64.ne` | the row | new arms |
+| `(double a)` | `f64.convert_i64_s` | the row | new arm |
+| `(long x)` · `(unchecked-long x)` | `i64.trunc_sat_f64_s` | op 32 of a long; F3f for a boxed operand | the double arm |
+| `(int a)` · `(unchecked-int a)` | `i32.wrap_i64 i64.extend_i32_s`; of a double `i32.trunc_sat_f64_s i64.extend_i32_s` | op 33 for `unchecked-int`; `int` the row | `int` joins op 33 |
+| `(short a)` `(byte a)` | `i64.extend16_s` · `i64.extend8_s` | the row | new arms |
+| `(abs a)` | `a  i64.const 0 a i64.sub  a i64.const 0 i64.ge_s  select` | the row | new arm |
+| `max` `min` | longs `select`; doubles `f64.max` / `f64.min` (NaN and ±0 as `Math.max`, §2.1) | ops 65/66 longs only | the double arm |
+| `(hash a)` | Murmur3 `hashLong` inline | the row | §7 Q6 |
+
+**Untyped operands.** Where `w5-rung-mt` answers `-1` for an operand of an arithmetic op, the op today calls the row
+(B3). The change is the guarded unbox, the same edge T1's door and THE PARAMETER EDGE already write: test the handle
+(`$i32p`: a raw scalar 1..65535 or an INT32 box; then the LONG block's type key; then FLOAT64's), read the value into a
+typed local, run the typed sequence, and box only if the consumer is not typed. Anything else (BigInt, Ratio,
+BigDecimal, nil, a non-number) takes the row, out of line. This is not a tag: it reads the block the value already is
+(P3 §3 ruled out the tagged word; this keeps the `i32` handle). P3 §3 priced a tagged hand path at 15–16 ns against
+775–838 ns; this edge test is NOT VERIFIED for speed until N.0's `add-boxed` row measures it.
+
+**The store boundary.** A typed value is boxed only by `w5-emit-box-local` (or `d-box-local`) at a store into a
+persistent collection, an atom, a record field of `any` type, a closure capture, an `Any` argument or return. Unit 2
+removes the call and return boxes (typed entries, U2 §2.2 (c)); unit N removes none of those.
+
+### 2.2a What each op costs after nativization (read from the C emitter)
+
+vs-aot turns a module into C and then native code (`src/engine/aot/vs-aot.c:30-46`: the emitter is
+`src/engine/emit-c/spike/modc/ModC.java`, run under a JVM or as its native translation). ModC writes each wasm
+instruction as a C expression (ModC.java:1637-1735) and its helpers into the module's prelude (1815-1866):
+
+| wasm | C that ModC writes | machine code (NOT VERIFIED by disassembly here) |
+| --- | --- | --- |
+| `i64.add` `i64.sub` `i64.mul` | `(int64_t) ((uint64_t) $a + (uint64_t) $b)` (1664-1666; unsigned, so the wrap is defined C) | one `add` / `sub` / `imul` (x86-64), `add` / `sub` / `mul` (arm64); no branch |
+| `i64.and/or/xor` | `($a & $b)` … (1671-1673) | one instruction |
+| `i64.shl` `shr_s` `shr_u` | `$a << ((uint64_t) $b & 63)` … (1674-1676) | one shift; the `& 63` is what the x86-64 and arm64 shifts do anyway, so a C compiler can drop it |
+| compares | `($a < $b)` … | `cmp` + `setcc`, or fused into the branch that reads it |
+| `i64.div_s` | `i64_div_s(I, a, b)`: `if (!b) vs_trap(…"integer divide by zero"); if (a == INT64_MIN && b == -1) vs_trap(…"integer overflow"); return a / b;` (1825) | two compare-and-branches and `idiv` / `sdiv`; the emitter's own `b == 0` and `b == -1` arms make both tests false on the path that reaches it, which a C compiler can fold after inlining (NOT VERIFIED) |
+| `i64.rem_s` | `if (!b) vs_trap(…); return b == -1 ? 0 : a % b;` (1829) | as div |
+| `i64.trunc_sat_f64_s` | `TSAT`: `if (x != x) return 0; if (x <= LO) return INT64_MIN; if (x >= HI) return INT64_MAX; return (int64_t) x;` (1864) | a NaN test, two compares, `cvttsd2si` / `fcvtzs` (arm64's `fcvtzs` saturates natively) |
+| `f64.add` … `f64.div` | `($a + $b)` … | one instruction |
+| `f64.max` `f64.min` | `f64_max(a, b)`: a NaN test, an equal test with `signbit`, then a compare (1840-1844) | a few instructions, no call |
+
+`vs_trap` (`src/engine/aot/vsmod.h:114`) is `noreturn`: a trap ends the instance. So a division's zero divisor is tested
+by the emitter before the instruction and raised as an ArithmeticException; the trap is never what a program sees.
+A checked add would cost the wrapped add plus two xors, an and, a compare and a never-taken branch to an out-of-line
+call; under D1 only the named checked functions pay it.
+
+### 2.3 New core vocabulary and the checked functions (owner: this unit; `src/vs/core.vs`, `analyzer.vs`)
+
+**The byte functions** the compiler and the toolchain call by name, once their namespaces read chars:
+
+```
+;;@arity vs.core/byte-count 1 vs.core/byte-subs 2,3 vs.core/byte-index-of 2,3 vs.core/byte-last-index-of 2,3
+(defn byte-count [s] …)            ;; the UTF-8 byte length: what a marked ns's (count s) answers today
+(defn byte-subs …)                 ;; the byte slice: what a marked ns's (subs s b e) answers today, its bounds included
+(defn byte-index-of …)             ;; a byte index, or nil: a marked ns's clojure.string/index-of today
+(defn byte-last-index-of …)
+```
+
+Each body is the row a marked namespace reaches today for the same name (NOT VERIFIED which kernel row each is: step
+N.1 reads the call each compiles to in a marked ns with `bin/vs compile --debug` before writing the body). The names
+are free (grep, 11:20 AM ET). `vs.core/byte` (the one-byte string, analyzer.vs 20343-20346) already exists and is what
+a marked ns's bare `(byte n)` becomes. The host methods `.-length`, `.slice` and `.charCodeAt` keep their byte view in
+every namespace (docs/semantics.md §Strings).
+
+**The checked functions, by name.** The spelling is Clojure's own, so a program and a scoreboard row run unchanged on
+the JVM, and no new name is added to the language:
+
+| spelling (both exist on JVM Clojure 1.12) | routes to (existing kernel row, mode 3 "long overflow") |
+| --- | --- |
+| `clojure.math/add-exact` · `Math/addExact` | `vs.core/num-addx` (`program_runtime.vs:4359`) |
+| `clojure.math/subtract-exact` · `Math/subtractExact` | `vs.core/num-subx` (4360) |
+| `clojure.math/multiply-exact` · `Math/multiplyExact` | `vs.core/num-mulx` (4361) |
+| `clojure.math/increment-exact` · `Math/incrementExact` | `(num-addx a 1)` |
+| `clojure.math/decrement-exact` · `Math/decrementExact` | `(num-subx a 1)` |
+| `clojure.math/negate-exact` · `Math/negateExact` | `vs.core/num-negx` (4362) |
+| `Math/toIntExact` | a new `vs.core/num-intx` row, "integer overflow" (today `StrictMath.vs` `toIntExact`, computed over doubles) |
+| `clojure.math/floor-div` `floor-mod` · `Math/floorDiv` `floorMod` | the shims as today (no rung arm needed for the done bar) |
+
+The analyzer routes each spelling, when no local, refer or def of the namespace shadows it, straight to the `vs.core`
+row (the `num-arith-name` pattern, analyzer.vs 20272), so the shim chain of §1.2 is not on the path; the rung reads the
+rows as new ops (§2.2). `+'` `-'` `*'` `inc'` `dec'` keep promoting. `unchecked-*` stay as Clojure names whose answer
+is now the same as the plain operator's.
+
+### 2.4 The kernel changes (owner: this unit; `src/vs/kernel/wasm/program_runtime.vs`, a kernel port)
+
+- **The rows answer the table**, so an untyped operand answers what a typed one does: `num-add/2`, `num-sub/2`,
+  `num-mul/2`, `num-inc/1`, `num-dec/1` (`fa3add` … `fa3dec`, 4299-4310) call `n_arith` with mode 2 (wrap), not 0;
+  `num-sub/1` (`fa3neg`, 4315) `n_neg` mode 2. `num-int/1` (`fa3int`, 4334) wraps a long and saturates a double;
+  `num-short/1` and `num-byte/1` (4335-4336) wrap; `num-long/1` (4333) saturates a double. Ratio, BigInt and
+  BigDecimal operands keep their exact arithmetic (Clojure's layer).
+- **Exports** `rt-div0`, `rt-lovf`, `rt-iovf`: no parameters, no result, each raises its ArithmeticException
+  ("Divide by zero", "long overflow", "integer overflow": `nr_div0` 3705, `nr_lovf` 3703, `nr_ovf` 3701 made public).
+  `$div0` is called by every inline integer division's zero arm; `$lovf` and `$iovf` only by the named checked
+  functions' inline arms.
+- **Mode 0** (`nr_ovf` "integer overflow" on `+ - *`) then has no caller; it is deleted in the same edit.
+
+### 2.4a The overflow mode, a compile option (owner: this unit; PLAN §3a; John, 2026-12-11)
+
+`--long-overflow wrap` (the default) and `--long-overflow throw` choose what `+ - * inc dec` and unary `-` on longs do
+in the program being compiled. Everything else in §2.1 is the same in both modes: `quot` of MIN by -1 is MIN (the
+`b == -1` arm; the JVM does not throw there either), a division by zero throws, the casts of D3–D5 wrap and saturate
+(§7 Q5), the checked functions throw, `unchecked-*` wrap. D1 is the only row the mode changes: under `throw` it is not a
+difference from the JVM.
+
+**Where it is parsed.** The front's verb specs in `src/vs/main.vs` (a front source: [packs]): `compile-specs` (290),
+`test-specs` (354), the run and eval arm (`file-verb`, 611; its loop at 245-257 reads `--max-threads` and `--workers`
+the same way), `-e`'s parse (280-286, today `quiet-spec` only) and the `bench` verb (629-632, which hands its args to
+`vs.main.run` bench-run) each gain `[nil "--long-overflow MODE" "wrap (the default) or throw"]`; any other word is
+refused as an unknown value. `help.vs` (`vs compile …` at 26) names it on each verb. The parsed value goes into the
+verb's opts as `:long-overflow` (`"wrap"` when absent), and from there into the compile's `flags` map
+(`compile-file*`, build.vs:2186: `{:smap … :debug … :validate …}`).
+
+**How it reaches the compiler.** Not through `guest-env-args` (build.vs:250-260) or `guest-switches` (262-265): those
+are `System/getenv` reads, the path U8 §1 measured not reaching the compiler, and PLAN §3a rules the mode out of it. A
+compile runs as THE SESSION (`compile-session`, build.vs:1671: `<embedder> --exec-load abi … <image> session lazy macros
+<stem>.vs`), whose launch words are read by boot.vs's word table (boot.vs:14351-14356: `lazy` bit 1, `flushgate` 2,
+`handover` 4, `logstage` 8, `derive` 16). The mode is one more launch word, `ovfthrow` (bit 32), absent for `wrap`; the
+front adds it to the session's words for a `throw` compile (`compile-session`, `run-incremental`'s session, run.vs:100-
+140, and the test verb's). The analyzer reads the bit once into the compile context the emitter already receives
+(beside the dialect, `cljs-lowering?`), so every form of one session compiles under one mode; the emitter tests it in
+the op arms below. A session never changes mode. NOT VERIFIED: how the corpus reads a session word today (the five
+bits above are read by the kernel); N.2 reads that first, and if no path exists the bit is read through the same
+kernel accessor the `derive` bit uses.
+
+**The two sequences per op** (operands `i64` locals `a`, `b`; F3r and E1 drop the test wherever they prove the range):
+
+| op | `wrap` (default) | `throw` |
+| --- | --- | --- |
+| `(+ a b)` | `a b i64.add` | `a b i64.add local.tee r  a r i64.xor  b r i64.xor  i64.and  i64.const 0 i64.lt_s  if call $lovf unreachable end  local.get r` |
+| `(- a b)` | `a b i64.sub` | the same with `((a ^ b) & (a ^ r)) < 0` |
+| `(* a b)` | `a b i64.mul` | E1's window test (`w5-emit-mul-fits`), else `i64.mul` and the exact test (`r / b == a`, `b != 0`, not `a == -1 && b == MIN`), the slow arm `call $lovf` |
+| `(inc a)` `(dec a)` | `a i64.const 1 i64.add` · `i64.sub` | `a i64.const MAX i64.eq if call $lovf unreachable end` then the add (`MIN` for dec) |
+| `(- a)` | `i64.const 0 a i64.sub` | `a i64.const MIN i64.eq if call $lovf unreachable end` then the sub |
+| an untyped operand (the row arm) | `num-add` / `num-sub` / `num-mul` rows (kernel mode 2) | `num-addx` / `num-subx` / `num-mulx` / `num-negx` rows (kernel mode 3, "long overflow"; program_runtime.vs:4359-4362) |
+| `+ - * inc dec` as a value (`reduce +`, `apply`, a fn value) | `clojure.core/+` … as linked | the analyzer resolves the var to a checked twin: new `vs.core/checked-+`, `checked--`, `checked-*`, `checked-inc`, `checked-dec` (variadic as the originals, folding the `x` rows) |
+| T1's carry, unit 2's guarded carries | the bare op | the `throw` column |
+
+So the emitter keeps one checked emitter (today's `w5-emit-long-checked` flag arm, rewired to `call $lovf` with no
+operands boxed) and serves both the `throw` mode and the named checked functions (§2.2) from it; the `wrap` arm is
+ops 6–10's.
+
+**Its reach, named.** The mode governs the program's own forms and the arithmetic functions it passes as values. The
+corpus, the shims and the kernel are compiled once, in the default mode, and the packs carry them so (CLAUDE.md "Main
+moves only with its packs"): arithmetic inside a library function a program calls (`range`'s step, `count`'s sum) wraps
+in both modes. A shim library composed in front of a program (`c/lib-chain`) is the program's and compiles in its mode.
+
+**The keys it joins** (code built under one mode is never served under the other):
+
+| key | function | change |
+| --- | --- | --- |
+| the compile cache | `compile-cache-key` (build.vs:2066-2095), "flags " (pr-str flags) | `flags` gains `:long-overflow`; nothing else |
+| the library stream | `lib-stream-dir` (build.vs:1121-1128), keyed by `lib-v1`, the builder, the guest switches and the library bytes | the mode joins the keyed text (`ovf=throw`) |
+| THE INCREMENTAL RUN's records tree | `run-incremental` (run.vs:100-118): `key (.slice (ses/sha (str img "\n" (fs/stat-sig img))) 0 16)` → `<cache>/vs/run-records/<key>/…` | the mode joins the hashed text, so a `throw` program's records live in their own tree |
+| a definition's record | the `record` file; `record-digest` (src/vs/toolchain/session.vs:232; its twin src/vs/toolchain/records.vs:216) leaves out only the provenance lines `layout ` `minter ` `order ` (`provenance`, session.vs:220; records.vs:197) | a `throw` record carries the line `overflow throw` (a `wrap` record none, so every record of the corpus stays byte-identical, L2's gate); it is not a provenance line, so it is inside `record-digest`, and every `stamp-digest` (session.vs:257) over it differs: a caller stamped against one mode's record is stale against the other's. The session's partition (`partition-set`) marks a record of the other mode stale |
+| THE -e ENTRY and the evaluator snapshot | `eval_slot` (src/engine/aot/vs.c:796-830, `vs-e-v1`) and the snapshot key (vs.c:1437, `vs-e-snap-v2`) | none needed: `eval_slot` answers -1 for any word after the form but `-q` / `--quiet` (vs.c:812-815), and for a line not led by `-e`, so a `--long-overflow` line never reaches either slot and the front compiles it. When the `vs-e-v1` text key is replaced by definition keys (CLAUDE.md "keyed by definition"), those are the records above, which carry the mode |
+| the pack source key | `check-pin.sh --key` (toolchain/engine-prebuilt/check-pin.sh:2-12: the tracked files' hash) | none: packs hold only default-mode code, and the default is tracked source (`src/vs/main.vs`'s spec), inside the key |
+| the session image | `session-image-id` (build.vs:1529) | none: the image is the compiler, the same in both modes; the mode is the session's launch word |
+
+**Asking the mode in a program.** `(vs.core/long-overflow-mode)` answers `:wrap` or `:throw`, the compile's mode, as a
+constant the emitter folds. The semantics test reads it to pin each mode's answer in one file (§4), and a benchmark
+prints it beside its rows.
+
+### 2.5 The census (owner: this unit; new `toolchain/num-census.vs`, a `.vs` tool, no bash, no Python)
+
+```
+bin/vs run toolchain/num-census.vs <file.vs> …       ;; one file a run for a large file (rule 15: per file, never the corpus at once)
+```
+
+It reads each file's text with `vs.cst/parse` (`src/vs/cst.vs:1593`; every node carries its loc, `stamp-loc` 1015, with
+the line) and walks the tree. It prints one TSV row per site whose answer may differ between the models:
+
+```
+<file>	<line>	<class>	<head>	<the form's first 80 bytes>
+```
+
+The classes (each a syntactic test; a superset, so a human or unit 1's types clear the false hits):
+
+| class | test |
+| --- | --- |
+| `div` | a call of `/` |
+| `bits` | a call of any `bit-*`, `unsigned-bit-shift-right` (64-bit vs 32-bit; every one is listed, since the operand width is not known syntactically) |
+| `toint32` | `(bit-or <x> 0)`, `(bit-and <x> -1)`, `(bit-xor <x> 0)`: JS ToInt32 idioms (throw on a double under Clojure) |
+| `wide` | `* +` whose operand is a literal ≥ 2^21 or a `bit-shift-left` (a product past 2^53 is inexact under the marker; it wraps at 2^63 under the table) |
+| `ovf` | a `catch` of `ArithmeticException` / `Exception` / `:default` whose `try` body holds `+ - * inc dec`, and a `thrown?` around them in a test: code that relies on the overflow throw D1 removes, which moves to a checked function by name (§2.3) |
+| `eq` | `=` / `not=` / `case` with a float literal operand, or over a `/` result |
+| `class` | `float?` `double?` `integer?` `int?` `number?` `rational?`; and every float literal that is integral (`1.0`): its class and printing change |
+| `print` | `str` / `pr-str` / `print*` / `format` of an arithmetic result that may be a double |
+| `text` | `count` `subs` `nth` `get` `seq` of a value not proven a collection; `clojure.string/index-of` `last-index-of` `upper-case` `lower-case` `trim` `blank?` `starts-with?` `ends-with?` `includes?` `replace`; `.indexOf` `.lastIndexOf` `.substring` `.charAt` |
+| `byte` | a bare `(byte n)`, `(int x)`, `(short x)`, `(long x)`, `(double x)`, `(num x)` (under the table they are the wrapping and saturating casts of §2.1) |
+| `hint` | a `^long` / `^double` param or return (they convert under Clojure) |
+| `declare` | a `declare` whose name has no `def` in the file (§7 Q2) |
+| `hash` | `hash` / `mix-collection-hash` / `hash-combine` over numbers |
+
+The receipt goes to `docs/receipts/<date>-unit-n-census/` (one TSV per home, and a count per class per file). The
+landing's list of "answers that changed because they depended on the old model" (§3a's done bar) is the census rows
+whose rewrite changed an answer (§3, N.4), plus L1's list of tests whose overflow and cast answers changed (§3, N.2).
+
+### 2.6 The model-neutral rewrite (the per-file recipe of N.4–N.6)
+
+A marked file is rewritten so it answers the same under both models, with the marker still on; its tests pass; the
+marker is dropped; its tests pass again. Under the layer ruling a 32-bit idiom is simpler than it would have been under
+checked Clojure: `int` of a long now wraps (D4), so it is the ToInt32 of a value inside the long range. Each census row
+takes one of these spellings:
+
+| old idiom (answer under the marker) | neutral spelling |
+| --- | --- |
+| `(count s)` of a string, read as bytes | `(vs.core/byte-count s)` |
+| `(subs s b e)` in bytes | `(vs.core/byte-subs s b e)` |
+| `(clojure.string/index-of s x)` in bytes | `(vs.core/byte-index-of s x)` |
+| `.indexOf` `.substring` `.charAt` in bytes | `.slice` / `.charCodeAt` with byte indexes, or the byte functions |
+| `(/ a b)` wanting a double | `(/ (double a) b)` |
+| `(/ a b)` wanting an integer | `(quot a b)` |
+| `(bit-or x 0)` (ToInt32 of a number) | `(int x)` for a long; `(int (long x))` for a double inside the long range (both wrap, D3–D4) |
+| a 32-bit word op read as signed i32 | `(int (bit-and a b))`, … |
+| `(bit-shift-left x n)` 32-bit | `(int (bit-shift-left x (bit-and n 31)))` |
+| `(unsigned-bit-shift-right x n)` 32-bit | `(unsigned-bit-shift-right (bit-and x 0xFFFFFFFF) (bit-and n 31))` |
+| an `imul`-style hash step | `(unchecked-multiply-int a b)` (equal to `(int (* a b))` for i32 operands) |
+| code that catches the overflow of `+` / `*` (`ovf`) | the checked function by name: `(clojure.math/add-exact a b)`, `multiply-exact`, … |
+| `(= n d)`, a long and a double, meaning numeric equality | `(== n d)` |
+| `(byte n)` one-byte string | `(vs.core/byte n)` |
+| a `^long` / `^double` interop hint | the hint kept only where the conversion is meant; else removed |
+| `(float? x)` / `(integer? x)` by value | `(and (number? x) (== x (Math/floor x)))` or the class test the code means |
+
+A site whose neutral spelling would change the file's own answers (a precision fix past 2^53, a printed `"5000000"`
+that becomes `"5000000.0"`) is named in the landing.
+
+### 2.7 The row set (owner: this unit; new `test/perf/scoreboard/num_rows.clj`, `ns perfc.num-rows`)
+
+The same shape as `prim_rows.clj` (`ROW` lines, a `-main` of n), run by
+`bin/vs bench --prog test/perf/scoreboard/num_rows.clj --ns perfc.num-rows` (`test/perf/scoreboard/scoreboard.vs:211-213`).
+Every row is run twice: over typed locals, and over operands read from a vector built at run time (`v`, 1000 longs past
+2^32; `dv`, 1000 doubles), so the untyped path has its own number. Each row's answer is printed and must agree with
+the JVM's, so no row overflows a long under `+ - *` (where the JVM would throw and VS wrap, D1); the wrapping rows use
+`unchecked-*`, whose answers the JVM shares.
+
+```clojure
+(defn add-long [n] (loop [i 0 acc 4294967296] (if (< i n) (recur (inc i) (+ acc i)) acc)))
+(defn add-exact [n] (loop [i 0 acc 4294967296] (if (< i n) (recur (inc i) (clojure.math/add-exact acc i)) acc)))
+(defn add-unchecked [n] (loop [i 0 acc 4294967296] (if (< i n) (recur (inc i) (unchecked-add acc i)) acc)))
+(defn mul-long [n] (loop [i 0 acc 1] (if (< i n) (recur (inc i) (bit-and (* acc 1000003) 4294967295)) acc)))
+(defn mul-unchecked [n] (loop [i 0 acc 1] (if (< i n) (recur (inc i) (unchecked-multiply acc 6364136223846793005)) acc)))
+(defn quot-long [n] (loop [i 1 acc 0] (if (< i n) (recur (inc i) (+ acc (quot 9000000000000 i))) acc)))
+(defn rem-mod [n] (loop [i 1 acc 0] (if (< i n) (recur (inc i) (+ acc (rem (- i) 7) (mod (- i) 7))) acc)))
+(defn div-ratio [n] (loop [i 1 acc 0] (if (< i n) (recur (inc i) (if (integer? (/ i 3)) (inc acc) acc)) acc)))
+(defn bits-64 [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (bit-xor acc (bit-shift-left i 40) (unsigned-bit-shift-right acc 3))) acc)))
+(defn eq-long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (bit-and i 1023) 512) (inc acc) acc)) acc)))
+(defn eqeq-mixed [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (== (bit-and i 1023) 512.0) (inc acc) acc)) acc)))
+(defn dbl-math [n] (loop [i 0 x 1.0] (if (< i n) (recur (inc i) (+ (/ x 1.0000001) (* 0.5 (- x 0.25)))) x)))
+(defn long->double [n] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x (double i))) x)))
+(defn double->long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (long (* i 0.75)))) acc)))
+(defn add-boxed [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
+(defn dbl-boxed [n dv] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x (* 0.5 (nth dv (rem i 1000))))) x)))
+(defn eq-boxed [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (nth v (rem i 1000)) 4294967807) (inc acc) acc)) acc)))
+```
+
+Rows: `add-long add-exact add-unchecked mul-long mul-unchecked quot-long rem-mod div-ratio bits-64 eq-long eqeq-mixed
+dbl-math long->double double->long add-boxed dbl-boxed eq-boxed` (17). `add-long` and `add-unchecked` must emit the same
+loop body after L1 (one `i64.add`); `add-exact` prices the checked arm against them. The board's existing number rows
+(`long-add`, `double-add`, `double-mul-add`, `double-cmp`, `aget-long`, `aset-long`, `defn-call-long`,
+`defn-call-double`) stay in `prim_rows.clj`.
+
+## 3. The work, in dependency order
+
+Marks: **[fast]** the fast loop (THE SESSION, `vs build`); **[probe]** needs a probe pair (`docs/procedure.md` §1 step 3:
+the analyzer, the emitter, a kernel port); **[landing]** reaches the shipped pair only at a landing; **[packs]** a
+front source (`src/vs/main/front.sources`): goes to a branch and the pack builder lands it with its packs (CLAUDE.md,
+"Main moves only with its packs").
+
+**N.0 Measure** [fast]. (a) The per-op rows of §2.7 against the JVM, and the two models side by side (done for six
+rows: receipt §6, §5 below). (b) The compile price the move puts at risk: the corpus's own arithmetic moves from the
+intrinsic path to the user path, whose untyped op is a row call (775–838 ns, P3 §3). Measure `harvest-form` (core.vs,
+`toolchain/prices.tsv`, 22.3 s) and `t-edit` (0.556 s) now, as the baseline the move must not exceed. (c) Write
+`toolchain/num-census.vs` (§2.5) and run it per file; bank the receipt. (d) Run ClojureScript's answers for the five
+names of §2.1's CLJS layer and record which VS serves. Turns no test green; it fixes the baselines.
+
+**N.1 The vocabulary** [fast for `core.vs`; probe for the kernel]. `vs.core/byte-count`, `byte-subs`,
+`byte-index-of`, `byte-last-index-of` (§2.3) through THE SESSION. Green: `un_semantics_test.vs`
+`byte-functions-read-bytes`.
+
+**N.2 The fast paths and the table's answers** [probe → landing L1]. The change list, frozen before the probe pair
+(rule 22):
+1. Every "change" cell of §2.2, in `jit_wasm.vs` and its `backend.vs` twins: `+ - * inc dec` and unary `-` emit the
+   bare instruction (ops 1–5 as ops 6–10; T1's door with them, `w5-emit-long-checked` 5419 / `d-long-checked`
+   backend.vs:843 losing the overflow arm); quot's zero arm calls `$div0`, its `b == -1` arm stays; the casts are
+   `trunc_sat`, `wrap`, `extend`; the double, bit and `==` arms; the guarded unbox for untyped operands.
+2. The checked functions' rung ops (`num-addx` `num-subx` `num-mulx` `num-negx`, and `num-intx` new), which take the
+   flag sequence, E1's window and F3r's consult that `+ - *` leave; the analyzer routes `clojure.math/*-exact` and
+   `Math/*Exact` to them (§2.3) and `==` to `vs.core/num-equiv`.
+3. The kernel port (§2.4): the `num-add/sub/mul/inc/dec/neg` rows to mode 2, the cast rows to wrap or saturate,
+   `rt-div0` `rt-lovf` `rt-iovf` exported, mode 0 deleted.
+4. The tests whose answers the table changes, restated in the same commit to pin BOTH modes' answers (each row reads `(vs.core/long-overflow-mode)`: the
+   wrapped long under `:wrap`, the "long overflow" throw under `:throw`), each with a line saying
+   why (the ruling of 2026-12-11), none weakened or skipped: `test/vs/t1_raw_carry_test.vs` `a-long-overflow-throws-as-plus-does`
+   (4 rows, line 68: `vec-sum` / `vec-diff` past MAX answer the wrapped long under `:wrap` and still throw under `:throw`; the T1 door's checked arm moves to the `throw` column),
+   and every row of the tests `git grep -il -E 'overflow|ArithmeticException'` names whose form is `+ - * inc dec`, unary
+   `-` or a cast of §2.1's D1–D5 (candidates, counted 1:45 PM ET: `jit_long_rung_test` 8 lines, `jit_long_rung_param_test`
+   8, `rung_checked_multiply_test` 47, `rung_range_test` 18, `pkt_a2_numbers_test` 10, `pkt_b3_bodies_test` 4,
+   `pkt_b3_fixes_test` 5, `numerics_strings_test` 15, `l07_c1_stmt_swap_known_fn_test` 2, `pscr_agg_test` 9,
+   `jit_perf_gate_test` 4, `pkt_a6a_math_test` 4, `core_census_renames_test` 3, `numeric_coercion_test`,
+   `wide_literal_test`, `door_tuple_test` 1 each; the xfail probes `test/xfail/jit-backend/probe-long-rung*.sh` and
+   `test/xfail/eve-migration/calls/cross_ns_inline_test.vs`). A row that pins a division by zero or a checked function
+   keeps its throw. The rung tests that pin the checked emitter's shape (`rung_checked_multiply_test`, `rung_range_test`)
+   keep their shape under `:throw`, and gain the same rows over the checked functions, which share that emitter. Which rows of each change is NOT VERIFIED
+   until the commit reads them; the list is the commit message's "answers that changed".
+5. The overflow mode (§2.4a): the `--long-overflow` spec on the verbs of `src/vs/main.vs` and `help.vs` [packs: these
+   two front sources go to a branch and land with their packs, after L1's pair]; the `ovfthrow` session word in
+   boot.vs; the analyzer's mode field and the emitter's `throw` column; `vs.core/checked-+` `checked--` `checked-*`
+   `checked-inc` `checked-dec` and `long-overflow-mode`; the keys of §2.4a's table (`compile-cache-key`,
+   `lib-stream-dir`, `run-incremental`, the record's `overflow throw` line and `partition-set`'s test). The test
+   runner and `vs bench` pass the option through, and tier 3 (`scripts/tier3`) runs the suite once per mode.
+6. docs/semantics.md's number sections restated as §2.1 with D1–D6 named, and the mode documented.
+
+L1 lands before the corpus moves, so the corpus inherits the fast paths and its compile price does not regress
+(N.0 b). Green: `un_semantics_test.vs` (the wasm and Clojure layers, under each mode), `un_mode_test.vs`,
+`un_alloc_test.vs` (loop, untyped, checked, negative cases, each mode), unit 2's `long-arithmetic-wraps` and unit 6's `overflow-wraps*` rows on the compiler's side; the §2.7
+rows at or under the JVM (§5).
+
+**N.3 The census run** [fast]. `toolchain/num-census.vs` over all 708 marked `.vs` files and the 1 `.clj`, per file.
+The receipt is the work list of N.4–N.6.
+
+**N.4 The files off the fast loop's path, in dependency order** [fast, one commit per file or per small namespace
+group]. The §2.6 recipe. Order: a library before its users.
+1. `src/vs` libraries outside the corpus and the front (`src/vs/toolchain`, `src/vs/base`, `src/vs/memstat.vs`,
+   `src/vs/cst.vs`, …) — toolchain programs and tests require them.
+2. `toolchain/*.vs` (81 files).
+3. The shims a program links: `src/java` (184), `src/clojure` (24), `src/js` (18), `src/goog` (10), `src/javax`,
+   `src/cljs_thread`. Their own tests (`test/vs`, `test/cljs`) run after each. `src/clojure/math.vs` and
+   `src/java/lang/Math.vs` keep their `*-exact` / `*Exact` definitions for a caller that takes them as values; a direct
+   call never reaches them (N.2's routing).
+4. The apps: `src/edit` (45), `src/veil` (27), and `test/veil` (22).
+5. `bazel/rules_vs` (28), `src/engine` `.vs` (6), `src/repl`, `vendor` (1), `docs/image-runner/image_jar.vs`.
+6. Tests and fixtures: `test/vs` (21), `test/xfail` (18), `test/fixtures` (7), `test/vs-e-new`, `test/src-cli`,
+   `test/hosts`; the test strings that spell the marker (`build_install_test.vs`, `src_registry_test.vs`) drop it.
+   `test/vs/ns_marker_*_test.vs` are NOT moved here: they retire at N.6.
+7. The front's sources (`src/vs/main/*`, `compose.vs` among them) [packs].
+
+**N.5 The kernel ports** [probe → landing L2]. `src/vs/kernel/wasm/*.vs` (each `(ns … {:vs/lang true})` over a quoted
+DSL body), `test/kernels`, `test/eve-kernel`. The gate: each port's emitted WAT byte-identical before and after
+(`scripts/dsl-port-gate`, the re-encode `kernel-encode-parity`); a port whose DSL literal typing changes (`class`
+rows: an integral float literal, `float?` in `vs.wasm`) is rewritten until its WAT is identical.
+
+**N.6 The corpus and the removal** [probe → landing L2, one build]. The change list, frozen before the link:
+1. The thirteen corpus files (docs/build.md:171-175) rewritten by §2.6 and their marker dropped. The places that
+   worked around the old model are simplified only where the output stays byte-identical (E1's no-64-bit rule at
+   `jit_wasm.vs:4900-4906`, `w5-guard-bit`).
+2. The analyzer: delete `nsc-lang?` (analyzer_scope.vs:1220-1240) and `text-chars-ns?` (analyzer.vs:20190); `num-ns?`
+   becomes `(not (cljs-lowering? ns))`; every caller of §1.1's table loses its marker test; `vs-declare-lang` and
+   `user-def-meta?`'s branch per §7 Q2/Q3; `fn-arities-error` checks every namespace; the Java string arms and
+   `gd-site?` keep only `java-lowering?`'s test.
+3. The emitter: the intrinsic number path's typing (`w5-arith-rt`, `w5-fold-safe-int-lit?`, mode 2 of `w5-rung-scan`,
+   `w5-intrinsic-numeric-call?`'s veto) and `src/vs/jit/wasm_numtype.vs` are deleted if N.3's census and a grep of the
+   corpus's analyzed callee names show no user-namespace node reaches them (NOT VERIFIED today); then the corpus is
+   twelve files and docs/build.md, `scripts/check-artifact-freshness` and `toolchain/core-set.tsv` change with it.
+4. The generators: `compose.vs` `lang-ns-src?` and its carried attr [packs]; the marker lines of
+   `scripts/vs-wasm-leg`, `toolchain/chain`, `scripts/check-member-arity`, `scripts/check-compiler-lints`,
+   `src/repl/gen-vocab.py` (each a removal, no new bash or Python).
+5. docs/semantics.md: §"Which namespaces get the language's model" deleted (its user-model paragraph moves into the
+   §"Bit operations" and §"Strings" sections, which lose their marked-namespace paragraphs and table row); the
+   `docs/abi.md`, `docs/binary-native.md`, `docs/maintenance.md` mentions reworded.
+6. `test/vs/ns_marker_clojure_prefix_test.vs`, `ns_marker_js_prefix_test.vs`, `ns_marker_opt_in_test.vs` retired in
+   this commit, whose message says why: they pinned the choice between two models, and the ruling of 2026-12-11
+   removes the choice. Their Clojure-model assertions are kept, restated to the table: `un_semantics_test.vs` holds
+   each of them.
+7. The skeletons that turn green move to `test/vs/` in the same commit (test/xfail/type-system/README.md).
+
+The landing's gates: the user programs of the suite compile to byte-identical records under L1's pair and L2's (the
+move changes no user program; a test that carried the marker is listed with its changed answers); the fixed point and
+build-twice; the land step's SPEED-GATE (`prices.tsv` `land` row's receipt, ratio 1.03 on 2026-12-05); `harvest-form`
+and `t-edit` at or under N.0's baseline; the first `vs -e '(+ 1 2 3)'` on a fresh clone at 50 ms or less with no build
+(CLAUDE.md); tier 3's suite.
+
+**N.7 Re-measure** [fast]. `bin/vs bench` and the §2.7 rows on L2's pair, under each mode side by side; the side-by-side of receipt §6 re-run (now
+one column). The done bar's "every answer that changed" list is L1's commit's (the table) plus L2's (the marked files).
+
+Why two landings and not one (rule 22 names its reason): L2's gate is "no user program's records change", and L1's
+change is exactly a change to user programs' records. One build cannot pass both gates; the two change lists are
+written now, in this section.
+
+## 4. The tests (`test/xfail/type-system/un/`)
+
+No file carries the marker; the text is built at run time where a test must name it.
+
+| file | gap | deftests | green at |
+| --- | --- | --- | --- |
+| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-clojures` · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins) |
+| `un_no_marker_test.vs` | TS-UN.2 | `the-index-is-readable` (version 2) · `no-source-file-carries-the-marker` (every tracked `.vs .clj .cljc .cljs .edn .py .sh`, and every tracked file without an extension under `scripts/ toolchain/ bin/ test/`, `records/` skipped; the list read from `.git/index`) · `docs-outside-the-plan-do-not-name-it` · `the-front-seed-does-not-carry-it` · `the-ns-marker-tests-are-retired` | N.6 |
+| `un_one_path_test.vs` | TS-UN.3 | `a-keyed-ns-routes-numbers-as-a-plain-one` (`num-core-name`, `num-full-name`) · `…-routes-strings-as-a-plain-one` (`text-core-name`, `subs-call-name`) · `a-keyed-ns-reads-literals-as-a-plain-one` (`quote-num-kind`, `num-literal-node`'s kind) · `…-checks-arities-and-keeps-def-meta` · `the-marker-readers-are-gone` (source text of analyzer.vs / analyzer_scope.vs) · `semantics-md-has-one-model` | N.6 |
+| `un_alloc_test.vs` | TS-UN.4, TS-UN.5, TS-UN.8 | `typed-arithmetic-in-a-loop-allocates-nothing` (+ * quot rem bits = past 2^32) · `checked-functions-in-a-loop-allocate-nothing` · `double-ops-and-casts-allocate-nothing` · `untyped-operands-allocate-nothing-past-the-read` (TS-UN.4) · `a-typed-call-and-return-allocate-nothing` (TS-UN.5, unit 2's typed entries) · `each-mode-on-the-fast-path` (the wrapped long, or the throw, from a typed loop) · `a-stored-number-answers-clojures-equality` (TS-UN.8) | N.2; TS-UN.5 with unit 2 |
+| `un_rows_test.vs` | TS-UN.7 | `the-row-file-names-every-operation` (§2.7's 17 names in `num_rows.clj`) · `the-row-file-prints-its-mode` · `bench-and-test-take-the-mode` (the `--long-overflow` spec on `compile`, `test`, `run`, `-e`, `bench` in `src/vs/main.vs` and `help.vs`) | N.0 |
+| `un_mode_test.vs` | TS-UN.9 | `the-mode-is-a-compile-option-not-a-switch` (no `VS_*` overflow name in `guest-env-args` / `guest-switches`; the spec in `src/vs/main.vs`) · `the-compile-key-carries-the-mode` (`compile-cache-key`'s flags) · `the-library-stream-key-carries-it` · `the-incremental-run-key-carries-it` · `a-throw-record-differs-in-its-digest` (two record texts, the same but for `overflow throw`, give two `vs.toolchain.session/record-digest`s; the line is not in `provenance`) · `a-record-of-the-other-mode-is-stale` (`partition-set` source) · `the-e-entry-never-serves-an-option` (vs.c `eval_slot` accepts only `-q` after the form) · `the-session-word-exists` (boot.vs `ovfthrow`) | N.2 |
+
+**Both modes.** `un_semantics_test.vs` and `un_alloc_test.vs` run twice: `bin/vs test <file>` and `bin/vs test
+--long-overflow throw <file>`; each row that the mode changes reads `(vs.core/long-overflow-mode)` and pins that mode's
+answer, so neither run skips a row. Today the option does not exist, so the throw run is the same as the plain one
+and the `:throw` arms are unreached (the rows read the mode in a `try` that answers `:wrap` while the name is unresolved).
+
+**Why `.git/index`.** The test runner has no process family (`vs.host`'s `:proc` is served to `vs bench`'s compiled
+program, not to `bin/vs test`), so it cannot run `git ls-files`. A committed list would go stale the moment a file is
+added. A walk of the tree reads untracked build outputs (`src/` is 1.7 GB on disk, `src/engine/aot/out/` among it,
+`git status --ignored`). The index (version 2 here: `DIRC`, version 2, 119,423 entries, `od` 11:25 AM ET) is git's own
+tracked list, the list `git grep` reads; the test reads it through `slurp` and `.charCodeAt` (bytes in every namespace,
+docs/semantics.md §Strings), and fails by name on another index version rather than guess.
+
+## 5. The measurements
+
+| row | baseline (cited) | target | command |
+| --- | --- | --- | --- |
+| `long-add` | 0.705 ns, ×1.2 (receipt `docs/receipts/2026-12-11-type-system-phase0/README.md` §3) | ≤ ×1.0 (the bare `i64.add` the JVM's own `+` is not: the JVM tests the flag) | `bin/vs bench` |
+| `aset-long` | 1.9 ns, ×1.1 (same) | ≤ ×1.0 | `bin/vs bench` |
+| `double-add` · `double-mul-add` · `double-cmp` · `aget-long` | ×0.970 · ×0.998 · ×0.989 · ×0.996 (same) | stay ≤ ×1.0 | `bin/vs bench` |
+| `defn-call-long` · `defn-call-double` | ×0.119 · ×0.221 (same) | stay | `bin/vs bench` |
+| marked vs Clojure model, 10^7 ops | add-long 54 vs 4 ms · mul-long 58 vs 1 · add-dbl 55 vs 8 · quot 6,154 vs 51 · `=` 3,901 vs 3 · bits 57 vs 2; the marked model printed `5000000.0` as `5000000` (receipt §6, `numbers.log`, `numbers_bench.vs`) | one column; the corpus runs the fast one | `bin/vs run docs/receipts/2026-12-11-type-system-phase0/numbers_bench.vs` (and a marked copy outside the tree, before N.6) |
+| untyped `(+ acc x)` | 775–838 ns (P3 §3, `p3-dbl-tag-shipped.txt`) | toward 1.5 ns as units 1–2 type it; the guarded unbox's own number: unmeasured: phase 0 receipt | `add-boxed` row of §2.7 |
+| `add-long` vs `add-exact` vs `add-unchecked` | unmeasured: phase 0 receipt | `add-long` = `add-unchecked` (one instruction); `add-exact` ≤ the JVM's `Math/addExact` row | §2.7 rows |
+| §2.7's 17 rows | unmeasured: phase 0 receipt | each ≤ ×1.0, answers agree | `bin/vs bench --prog test/perf/scoreboard/num_rows.clj --ns perfc.num-rows` |
+| the same 17 rows and `bin/vs bench`'s board, `--long-overflow throw` | unmeasured: phase 0 receipt | side by side with `wrap` (PLAN §3a: "the per-operation rows and the scoreboard run under both"); `throw`'s `add-long` against the JVM's `long-add` | the same commands with `--long-overflow throw` |
+| native code of the fast ops | not read (no disassembly this session) | `+ - *` one instruction, no branch, in the vs-aot output of the `add-long` loop | `objdump -d` of the row program's vs-aot module (§2.2a) |
+| compile price | `harvest-form` 22.3 s, `t-edit` 0.556 s (`toolchain/prices.tsv`) | not above, after N.6 | the rows' own receipts' commands (`docs/psa-fast-loop.md:34`; the u22 fast-loop receipt) |
+| first `vs -e` | ≤ 50 ms, no build (CLAUDE.md) | unchanged | a fresh clone, an empty cache, `bin/vs -e '(+ 1 2 3)'` |
+| marked files | 738 files carry the text (11:16 AM ET) | 0 source files | `git grep -l ':vs/lang' -- '*.vs' '*.clj' '*.cljc' '*.cljs' scripts toolchain bin test` |
+
+## 6. Dependencies on other units
+
+- **Unit N needs nothing from unit 1 to start.** The rung's own typing (`w5-rung-mt`, `w5-rung-call-mt`) decides what is
+  a long or a double until the table lands (PLAN §3a).
+- **Unit 1 consumes from unit N:** (a) the semantics table §2.1 as its `:Arith` instance table (U1 §2.4) — they must
+  agree row for row, and §2.1's oracle rows are the instance table's test data. Under the layer ruling, `(+ :long
+  :long)` is `:long` with no throw effect under `--long-overflow wrap` and a "long overflow" effect under `throw` (§2.4a: the mode is in the compile context unit 1's checker reads); `quot` / `rem` / `/` / `mod` of longs carry a "Divide by zero" effect; the
+  checked functions carry "long overflow"; the casts of D3–D5 carry none. (b) The prelude names this unit adds:
+  `vs.core/byte-count` `byte-subs` `byte-index-of` `byte-last-index-of` (`:string … → :long` / `:string`), `num-intx`,
+  the stubs `rt-lovf` `rt-iovf` `rt-div0` (`→ :none`, effect throws), and `==` routed to `vs.core/num-equiv`; (c) N.6's
+  landing: U1 §2.9's constraints (no `/`, no bit op past 32 bits, bytewise text) lift, and the corpus census of U1
+  step 6 runs.
+- **Unit 2 consumes:** the §2.2 sequences, which its typed entries and guarded carries emit (bare `+ - *`; one checked
+  op emitter for the named functions, with the out-of-line stub); the guarded unbox, which is T1's door generalized
+  (U2 §2.2 (b)). Unit 2's `u2_answers_test.vs` `long-arithmetic-wraps` turns green with N.2; its header leaves quot of
+  MIN by -1 open, which §2.1 decides (MIN, 0). **Unit N consumes from unit 2:** the typed entries (U2 §2.2 (c)), which
+  `a-typed-call-and-return-allocate-nothing` (TS-UN.5) needs.
+- **Unit 6** (VsM) takes §2.1 as its number operations' specification and the oracle rows as differential test data;
+  its `overflow-wraps*` rows agree with the compiler only after N.2.
+- **Unit 7** takes the §2.7 rows' definitions as `^:unboxed` / `^:no-alloc` claim sites.
+- **Unit 8**: none.
+
+## 7. Open questions, each with a recommendation
+
+1. **The CLJS dialect** (`--vs-dialect "cljs"`, `cljs-lowering?`, analyzer.vs 20840) keeps ClojureScript's numbers, and
+   `num-ns?` keeps its test. It is a dialect a program asks for, not a marker in the language's sources.
+   **Recommend:** out of this unit's removal; `num-ns?` becomes `(not (cljs-lowering? ns))`. The layer ruling's third
+   layer (ClojureScript's answers where neither wasm nor Clojure has one) is a different thing: names, in the one
+   model, not a dialect.
+2. **`declare` in the corpus.** A marked ns's `declare` makes no var (`vs-declare-lang`, analyzer.vs 2031-2041: 2,606
+   names declared in the corpus; 488 of core.vs's name rows the link serves without a def; with vars, `(println "hi")`
+   linked 498,417 B against 291,695 B). **Recommend:** keep Clojure's `declare` everywhere; the analyzer resolves a
+   link-served name from the link's own registry (the `;;@arity` rows) with no declare, and those 488 declares are
+   deleted from core.vs in N.6. The `println` link size is the gate (no growth).
+3. **Def metadata** (`user-def-meta?`, analyzer.vs 1962-1979): a marked ns's defs carry none, because a program that
+   linked a shim namespace paid for each (c0343 124 → 248 ms). **Recommend:** every def gets Clojure's metadata, built
+   lazily from the record when `meta` asks for it (`core.vs`'s `meta` already builds `{:ns :name}` from the name, per
+   analyzer.vs's comment at 1973-1974; NOT VERIFIED in core.vs), so no program pays at load; the c0343 row is the gate.
+4. **The Java string arms and THE DOOR** (analyzer.vs 4966, 5228, 20495-20514): after the move they apply in every
+   non-`vs.` namespace (`java-lowering?`, 20142, tests the `vs.` prefix, not the marker). The shims under `src/java`,
+   `src/js`, `src/goog` spell byte-indexed `.indexOf` / `.substring` today. **Recommend:** those sites move to the byte
+   functions or `.slice` / `.charCodeAt` in N.4 (census class `text`), and the arms keep only `java-lowering?`.
+5. **The cast family** (D3–D5). wasm has an instruction for each (`trunc_sat`, `wrap`, `extend`), so the ruling makes
+   them wrap or saturate; the JVM throws "Value out of range" / "integer overflow". **Recommend:** as §2.1 (the ruling
+   read literally), and the JVM's throw spelled by name where wanted (`Math/toIntExact`). If the operator reads a cast
+   as "no wasm answer" (a cast is not arithmetic), the rows flip to Clojure's throws and N.2's change list loses the
+   saturating arms; ask once, at N.2's freeze.
+6. **Hash of a long inline** (§2.2 last row). **Recommend:** only if `map-get-int` (×6.4, receipt §3) shows the row
+   call as its cost; otherwise not in L1's change list.
+
+7. **The mode's reach into the shipped library** (§2.4a "Its reach"). Under `throw`, arithmetic inside a core function
+   a program calls still wraps, where the JVM's `clojure.core` throws (its own `+` is checked). **Recommend:** keep the
+   library compiled once (a second corpus build per mode would double the packs, the records and the landing; CLAUDE.md
+   ties main to its packs); name the limit in docs/semantics.md. If the perf comparison John asked for needs the
+   library in `throw` too, that is a second pack per host, priced before it is built.
+
+Decided, no longer open: a double divided by zero is IEEE's answer everywhere (D2, by the layer ruling; the old Q5);
+quot / rem of MIN by -1 answer MIN and 0 through a `b == -1` arm (§2.1, coordinator 2026-12-11).
+
+## 8. Found while reading (for the coordinator)
+
+- PLAN §9 point 8 counts 711 marked files and lists src/vs, src/java, src/edit, bazel/rules_vs, src/veil, src/clojure,
+  src/js and "tests the rest". Measured: 738 files carry the text; toolchain (81), src/goog (10), src/engine (6) and docs
+  (14 `.md`) are missing from the list (§1.1).
+- §3a's done bar says `git grep ':vs/lang'` finds nothing. PLAN.md, U1, this file and the receipts must name the marker
+  to document its removal. The test (`un_no_marker_test.vs`) holds sources, scripts, tests and the front seed to zero,
+  and docs outside `docs/type-system/` and `docs/receipts/`.
+- §3a lists the number and string routing only; the marker also governs def metadata, `declare`, the arity check and
+  the Java string arms (§1.1, §7 Q2–Q4).
+- A wasm trap is not catchable after nativization: `vs_trap` is `noreturn` (`src/engine/aot/vsmod.h:114`), and ModC's
+  `i64_div_s` / `rem_s` call it (ModC.java:1825-1829). So "division by zero surfaces as ArithmeticException" (u2's
+  header) means the emitter's own `b == 0` arm before every integer division, never the trap; §2.2 writes it.
+- The checked functions exist today but reach the kernel through three shim frames (`clojure/math.vs:47-54` →
+  `java/lang/Math.vs:61-76` → `StrictMath.vs:1264-1269`); `Math/toIntExact` computes over doubles there (NOT VERIFIED
+  past the source read). N.2 routes them direct.
+- About 20 committed tests pin the old overflow throw or a cast's throw (§3 N.2 item 4); L1 restates them. The
+  `rung_checked_multiply_test` / `rung_range_test` pins describe the checked emitter, which moves to the named
+  functions rather than disappearing.
+- `src/vs/main/read.vs:10-13` (MEASURED 2026-11-23) contradicts docs/semantics.md §Strings on `.substring` / `.indexOf`
+  in a marked namespace.
+- PLAN §3a's "never an environment switch" is the rule the current switches break: `guest-env-args` and
+  `guest-switches` (build.vs:250-265) list 24 and 26 `VS_*` names the guest reads with `System/getenv`; U8 §1 (per
+  PLAN §3a) measured `VS_ZH`, `VS_SBV`, `VS_KSR`, `VS_PAR` never reaching the compiler, and build.vs:252-254 records
+  `VS_T1` not reaching it before it was listed. The mode rides the session's launch words instead (§2.4a); the switches are not this
+  unit's to move.
+- Moving the corpus to the user path puts its untyped arithmetic on row calls; L1's fast paths must land first, or the
+  compile price regresses (N.0 b).

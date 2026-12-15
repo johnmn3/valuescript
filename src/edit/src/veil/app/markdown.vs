@@ -13,8 +13,7 @@
 
    Everything else passes through as plain text.
    No escaping of literal HTML — we emit hiccup, Replicant handles
-   text-node safety."
-  (:refer-clojure :exclude [aget into-array]))
+   text-node safety." {:vs/lang true})
 
 ;; ── Inline helpers ────────────────────────────────────────────────
 
@@ -38,24 +37,24 @@
       (loop [pos 0 out []]
         (let [m (.exec re text)]
           (if (nil? m)
-            (if (< pos (.-length text))
-              (conj out (.slice text pos))
+            (if (< pos (count text))
+              (conj out (subs text pos))
               out)
             (let [start (.-index m)
                   matched (aget m 0)
-                  before (if (< pos start) (.slice text pos start) nil)
+                  before (if (< pos start) (subs text pos start) nil)
                   tok (cond
                         (.startsWith matched "`")
                           [:code {:class "md-code-inline"}
-                            (.slice matched 1 (dec (.-length matched)))]
+                            (subs matched 1 (dec (count matched)))]
                         (.startsWith matched "**")
-                          [:strong (.slice matched 2 (- (.-length matched) 2))]
+                          [:strong (subs matched 2 (- (count matched) 2))]
                         (.startsWith matched "*")
-                          [:em (.slice matched 1 (dec (.-length matched)))]
+                          [:em (subs matched 1 (dec (count matched)))]
                         (.startsWith matched "[")
-                          (let [close-text (__vs-rt-str-find matched "]" 0)
-                                t (.slice matched 1 close-text)
-                                url (.slice matched (+ close-text 2) (dec (.-length matched)))]
+                          (let [close-text (.indexOf matched "]")
+                                t (subs matched 1 close-text)
+                                url (subs matched (+ close-text 2) (dec (count matched)))]
                             [:a {:href url :target "_blank" :rel "noopener"} t])
                         :else matched)
                   out2 (if before (conj out before) out)]
@@ -65,7 +64,7 @@
 
 (defn- heading-level [line]
   (loop [i 0]
-    (if (and (< i (.-length line)) (= "#" (.slice line i (inc i))))
+    (if (and (< i (count line)) (= "#" (subs line i (inc i))))
       (recur (inc i))
       i)))
 
@@ -82,7 +81,7 @@
 
 (defn- bullet-text [line]
   (let [t (.trim line)]
-    (.slice t 2)))
+    (subs t 2)))
 
 (defn render
   "Render a markdown string to a vector of hiccup block elements."
@@ -98,7 +97,7 @@
             (cond
               ;; Fenced code block
               (is-fence? line)
-              (let [lang (.trim (.slice (.trim line) 3))
+              (let [lang (.trim (subs (.trim line) 3))
                     ;; Consume lines until next ``` or EOF.
                     block-end (loop [j (inc i)]
                                 (cond
@@ -123,7 +122,7 @@
               ;; ATX heading
               (> (heading-level line) 0)
               (let [level (min 6 (heading-level line))
-                    rest  (.trim (.slice line level))
+                    rest  (.trim (subs line level))
                     tag   (cond (= level 1) :h1
                                 (= level 2) :h2
                                 (= level 3) :h3

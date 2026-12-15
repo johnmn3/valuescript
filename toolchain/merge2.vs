@@ -10,8 +10,8 @@
    (a `.vs` program has no directory operations); what `empty` means and who makes it are the drivers'.
    Prints `<window> records <n> invalid-zeroed <n>` per window, then `merged <n> records -> <out-dir> invalid modules
    zeroed: <n>`. Run compiled, with a directory holding the windows and
-   the out dir preopened as `/`. Exit 0 · 1 a dead window, an unreadable stream, an unwritable out dir · 2 usage."
-  (:require [System :as System] [vs.toolchain.stream :as stream]
+   the out dir preopened as `/`. Exit 0 · 1 a dead window, an unreadable stream, an unwritable out dir · 2 usage." {:vs/lang true}
+  (:require [vs.toolchain.stream :as stream]
             [vs.toolchain.validate :as validate]
             [vs.toolchain.wasm :as wasm]))
 
@@ -20,14 +20,14 @@
 (defn- base-name
   "the part of path d after its last `/`"
   [d]
-  (loop [i (- (.-length d) 1)] (cond (< i 0) d (= (.charCodeAt d i) 47) (.slice d (+ i 1)) :else (recur (- i 1)))))
+  (loop [i (- (count d) 1)] (cond (< i 0) d (= (.charCodeAt d i) 47) (subs d (+ i 1)) :else (recur (- i 1)))))
 
 (defn- merge-window
   "window d's entries -> [its p.rec, the [start end) of each entry it keeps, its records, its invalid modules, the next
    module number]; its modules copied into out from number k"
   [d out k]
   (let [b (try (slurp (str d "/p.rec")) (catch Exception e (fail (str "REFUSED: " d " has no p.rec (a dead window)"))))
-        n (.-length b)]
+        n (count b)]
     (loop [p 0 kept [] i 0 bad 0 k k]
       (if (>= p n)
         [b kept i bad k]
@@ -35,11 +35,12 @@
           (cond (< e 0) (fail (str "bad tag " t " in " d "/p.rec at " p))
                 (= t 0) (recur e kept i bad k)
                 (= t 2) (recur e (conj kept [p e]) i bad k)
+                (= t 12) (recur e (conj kept [p e]) i bad k)   ;; a definition's typed lines (vs.toolchain.stream): no module
                 :else (let [src (try (slurp (str d "/m" i ".wasm")) (catch Exception x ""))
-                            ok (and (> (.-length src) 0) (validate/valid? src))]
+                            ok (and (> (count src) 0) (validate/valid? src))]
                         (spit (str out "/m" k ".wasm") (if ok src ""))
                         (recur e (conj kept [p e]) (+ i 1)
-                               (if (and (> (.-length src) 0) (not ok)) (+ bad 1) bad) (+ k 1)))))))))
+                               (if (and (> (count src) 0) (not ok)) (+ bad 1) bad) (+ k 1)))))))))
 
 (defn- stream-bytes
   "the windows' kept entries, in order, and the end entry, as one byte string — written into a leaf: `str` cannot
@@ -47,7 +48,7 @@
   [windows]
   (let [size (reduce (fn [n [b kept]] (reduce (fn [n [p e]] (+ n (- e p))) n kept)) 1 windows)
         buf (__vs-rt-strleaf size)
-        at (reduce (fn [o [b kept]] (reduce (fn [o [p e]] (__vs-rt-strput buf o (.slice b p e))) o kept)) 0 windows)]
+        at (reduce (fn [o [b kept]] (reduce (fn [o [p e]] (__vs-rt-strput buf o (subs b p e))) o kept)) 0 windows)]
     (__vs-rt-strput buf at "\u0000")
     buf))
 

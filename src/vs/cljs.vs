@@ -26,9 +26,7 @@
    Classes are registered here (register-class!): a class's :methods are receiver-first fns, its :getters /
    :setters read and write properties that live elsewhere (a string's length, a DOM node's value), its :super the
    prototype chain. This file is a library, compiled in front of a program that needs it (the launcher's CLJS
-   prelude), so changing it needs no bake."
-  (:require [System :as System])
-  (:refer-clojure :exclude [aset]))
+   prelude), so changing it needs no bake." {:vs/lang true})
 
 ;; ── the registries (atoms: one value for every thread) ──────────────────────────────────────────
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
@@ -680,15 +678,9 @@
   [x]
   (cond (nil? x) false
         (boolean? x) x
-        (number? x) (not (or (== x 0) (nan? x)))
+        (number? x) (not (or (= x 0) (nan? x)))
         (string? x) (> (count x) 0)
         :else true))
-
-(defn -num-str
-  "a number as JavaScript prints it where Clojure's str differs: an integral double without its \".0\" (3.0 -> \"3\",
-   -0.0 -> \"0\"); NaN, the infinities and the rest as str writes them"
-  [x]
-  (if (and (double? x) (not (nan? x)) (< (abs x) 1e21) (== x (js-floor x))) (str (long x)) (str x)))
 
 (defn to-str
   "JavaScript's ToString: null -> \"null\", an array its elements joined by commas, a box its class's toString or
@@ -698,7 +690,7 @@
         (string? x) x
         (keyword? x) x
         (boolean? x) (if x "true" "false")
-        (number? x) (-num-str x)
+        (number? x) (str x)
         (-js-arr? x) (clojure.string/join "," (map (fn [y] (if (nil? y) "" (to-str y))) x))
         (box? x) (let [f (-lookup (class-of x) :methods "toString")]
                    (if f (f x) (str "[object " (subs (class-of x) 3) "]")))
@@ -710,10 +702,10 @@
 (defn js-trim
   "s without its leading (`start?`) and trailing (`end?`) ASCII whitespace"
   [s start? end?]
-  (let [n (.-length s)
+  (let [n (count s)
         a (if start? (loop [i 0] (if (and (< i n) (-ws-byte? (.charCodeAt s i))) (recur (inc i)) i)) 0)
         b (if end? (loop [j n] (if (and (> j a) (-ws-byte? (.charCodeAt s (dec j)))) (recur (dec j)) j)) n)]
-    (if (and (= a 0) (= b n)) s (.slice s a b))))
+    (if (and (= a 0) (= b n)) s (subs s a b))))
 
 (defn -digit-val [c]
   (cond (and (>= c 48) (<= c 57)) (- c 48)
@@ -726,7 +718,7 @@
    the radix; NaN when there is none or the radix is outside 2..36"
   [s radix]
   (let [s (js-trim (to-str s) true false)
-        n (.-length s)
+        n (count s)
         neg? (and (> n 0) (= (.charCodeAt s 0) 45))
         i0 (if (and (> n 0) (or (= (.charCodeAt s 0) 45) (= (.charCodeAt s 0) 43))) 1 0)
         r (if (or (nil? radix) (nan? radix)) 0 (int radix))
@@ -739,14 +731,13 @@
       (loop [i i0 v 0 any false]
         (let [d (if (< i n) (-digit-val (.charCodeAt s i)) 99)]
           (if (< d r)
-            ;; a long while it cannot overflow, then a double, as JavaScript's number (parseInt of 20 digits: 1e20)
-            (recur (inc i) (if (< v 100000000000000) (+ (* v r) d) (+ (* (double v) r) d)) true)
+            (recur (inc i) (+ (* v r) d) true)
             (if any (if neg? (- 0 v) v) nan-value)))))))
 
 (defn -decimal-prefix
   "the length of the longest prefix of s from i that is a decimal literal (digits, one dot, an exponent), 0 for none"
   [s i]
-  (let [n (.-length s)
+  (let [n (count s)
         digits (fn [j] (loop [j j] (if (and (< j n) (let [c (.charCodeAt s j)] (and (>= c 48) (<= c 57)))) (recur (inc j)) j)))
         j1 (digits i)
         j2 (if (and (< j1 n) (= (.charCodeAt s j1) 46)) (digits (inc j1)) j1)
@@ -766,13 +757,13 @@
   "JavaScript's parseFloat: leading whitespace, then the longest decimal literal (or Infinity); NaN when none"
   [s]
   (let [s (js-trim (to-str s) true false)
-        n (.-length s)
+        n (count s)
         sign (if (and (> n 0) (or (= (.charCodeAt s 0) 45) (= (.charCodeAt s 0) 43))) 1 0)
         neg? (and (= sign 1) (= (.charCodeAt s 0) 45))]
-    (if (.startsWith (.slice s sign) "Infinity")
+    (if (.startsWith (subs s sign) "Infinity")
       (if neg? (- 0 infinity) infinity)
       (let [len (-decimal-prefix s sign)]
-        (if (= len 0) nan-value (let [v (-parse-decimal (.slice s sign (+ sign len)))] (if neg? (- 0 v) v)))))))
+        (if (= len 0) nan-value (let [v (-parse-decimal (subs s sign (+ sign len)))] (if neg? (- 0 v) v)))))))
 
 (defn to-number
   "JavaScript's ToNumber: a number itself, true 1, false 0, null 0, a string its whole-text value (\"\" 0, 0x hex,
@@ -783,15 +774,15 @@
         (boolean? x) (if x 1 0)
         (or (string? x) (keyword? x))
         (let [t (js-trim x true true)
-              n (.-length t)]
+              n (count t)]
           (cond (= n 0) 0
                 (and (> n 2) (= (.charCodeAt t 0) 48) (or (= (.charCodeAt t 1) 120) (= (.charCodeAt t 1) 88)))
-                (if (every? (fn [ch] (< (-digit-val (int ch)) 16)) (.slice t 2)) (parse-int t 16) nan-value)
+                (if (every? (fn [ch] (< (-digit-val (int ch)) 16)) (subs t 2)) (parse-int t 16) nan-value)
                 :else (let [sign (if (or (= (.charCodeAt t 0) 45) (= (.charCodeAt t 0) 43)) 1 0)
                             neg? (and (= sign 1) (= (.charCodeAt t 0) 45))]
-                        (cond (= (.slice t sign) "Infinity") (if neg? (- 0 infinity) infinity)
+                        (cond (= (subs t sign) "Infinity") (if neg? (- 0 infinity) infinity)
                               (and (< sign n) (= (-decimal-prefix t sign) (- n sign)))
-                              (let [v (-parse-decimal (.slice t sign))] (if neg? (- 0 v) v))
+                              (let [v (-parse-decimal (subs t sign))] (if neg? (- 0 v) v))
                               :else nan-value))))
         (-js-arr? x) (cond (= (count x) 0) 0 (= (count x) 1) (to-number (to-str (nth x 0))) :else nan-value)
         :else nan-value))
@@ -956,7 +947,7 @@
   (vs.core/rt-var-set! nm x)
   x)
 
-(defn -uint32 [x] (let [m (long (mod (js-floor x) 4294967296))] (if (< m 0) (+ m 4294967296) m)))
+(defn -uint32 [x] (let [m (mod (js-floor x) 4294967296)] (if (< m 0) (+ m 4294967296) m)))
 (defn ushr
   "x >>> n: JavaScript's unsigned right shift — x's 32-bit word, unsigned, shifted right n mod 32 bits (the core's
    unsigned-bit-shift-right answers a signed word: -1 >>> 0 is 4294967295 here, -1 there)"

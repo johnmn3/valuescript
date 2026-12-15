@@ -8,10 +8,9 @@
    Bytes are strings of one character per byte. A leaf the program owns (`__vs-rt-strleaf`) is written in place by
    `__vs-rt-strput`, which copies a string's bytes raw; `str` never joins bytes (it drops a piece whose first byte is
    0x01). Loops over bytes carry integers only: a persistent collection costs kilobytes an operation on this runtime.
-   The modules are read by vs.toolchain.wasm, the files by vs.file."
+   The modules are read by vs.toolchain.wasm, the files by vs.file." {:vs/lang true}
   (:require [vs.toolchain.wasm :as wasm]
-            [vs.file :as file])
-  (:refer-clojure :exclude [aget alength aset int-array make-array]))
+            [vs.file :as file]))
 
 ;; ── bytes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -21,7 +20,7 @@
   (let [t (__vs-rt-strleaf 256)]
     (loop [b 0]
       (when (< b 256)
-        (__vs-rt-strput t b (vs.core/byte b))
+        (__vs-rt-strput t b (byte b))
         (recur (inc b))))
     t))
 
@@ -33,8 +32,8 @@
   []
   (let [t (byte-table)
         z (__vs-rt-strleaf 4096)
-        zb (.slice t 0 1)]
-    (loop [b 0] (when (< b 256) (aset byte-strs b (.slice t b (inc b))) (recur (inc b))))
+        zb (subs t 0 1)]
+    (loop [b 0] (when (< b 256) (aset byte-strs b (subs t b (inc b))) (recur (inc b))))
     (loop [p 0] (when (< p 4096) (__vs-rt-strput z p zb) (recur (inc p))))
     (reset! byte-state [t z])))
 
@@ -59,14 +58,14 @@
     (loop [p p n n]
       (cond (= n 0) p
             (>= n 4096) (recur (put-str buf p z) (- n 4096))
-            :else (put-str buf p (.slice z 0 n))))))
+            :else (put-str buf p (subs z 0 n))))))
 
 (defn zeros [n] (let [z (leaf n)] (put-zeros z 0 n) z))
 
 (defn join-bytes
   "the byte strings of `parts` (a seq), one after another, in one leaf"
   [parts]
-  (let [n (reduce (fn [a s] (+ a (.-length s))) 0 parts)
+  (let [n (reduce (fn [a s] (+ a (count s))) 0 parts)
         out (leaf n)]
     (reduce (fn [p s] (put-str out p s)) 0 parts)
     out))
@@ -138,7 +137,7 @@
 (defn cmp-bytes
   "-1 / 0 / 1: a against b, byte by byte, a prefix first"
   [a b]
-  (let [na (.-length a) nb (.-length b)]
+  (let [na (count a) nb (count b)]
     (loop [i 0]
       (cond (= i na) (if (= i nb) 0 -1)
             (= i nb) 1
@@ -183,7 +182,7 @@
 ;; its last position (a JS Map's `set`), and `str-group` keeps every position of a key, in order.
 
 (defn- str-hash [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i (if (> n 12) (- n 12) 0) h n] (if (< i n) (recur (inc i) (mod (+ (* h 31) (.charCodeAt s i)) 65521)) h))))
 
 (defn str-index
@@ -228,7 +227,7 @@
 ;; bake iterated: integer keys ascending, the rest as inserted); `jget` finds a key in one.
 
 (defn- json-ws [s p]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [p p]
       (if (and (< p n) (let [c (.charCodeAt s p)] (or (= c 32) (= c 10) (= c 13) (= c 9)))) (recur (inc p)) p))))
 
@@ -262,37 +261,28 @@
 (defn- hex4 [s p] (+ (* 4096 (hex-digit (.charCodeAt s p))) (* 256 (hex-digit (.charCodeAt s (+ p 1))))
                      (* 16 (hex-digit (.charCodeAt s (+ p 2)))) (hex-digit (.charCodeAt s (+ p 3)))))
 
-(defn- utf8-bytes
-  "the UTF-8 bytes of the code point u (a lone surrogate as its 3-byte form)"
-  [u]
-  (cond (< u 128) (byte-str u)
-        (< u 2048) (bytes-of-ints [(+ 192 (quot u 64)) (+ 128 (mod u 64))])
-        (< u 65536) (bytes-of-ints [(+ 224 (quot u 4096)) (+ 128 (mod (quot u 64) 64)) (+ 128 (mod u 64))])
-        :else (bytes-of-ints [(+ 240 (quot u 262144)) (+ 128 (mod (quot u 4096) 64)) (+ 128 (mod (quot u 64) 64))
-                              (+ 128 (mod u 64))])))
-
 (defn json-str
   "the string whose opening quote is at p, its escapes decoded (\\u as UTF-8)"
   [s p]
   (let [e (json-str-end s p)
-        slash (let [i (__vs-rt-str-find s "\\" (inc p))] (if (and i (< i (dec e))) i -1))]
+        slash (let [i (.indexOf (subs s (inc p) (dec e)) "\\")] i)]
     (if (< slash 0)
-      (.slice s (inc p) (dec e))
+      (subs s (inc p) (dec e))
       (loop [q (inc p) parts ()]
         (if (>= q (dec e))
           (join-bytes (reverse-list parts))
           (let [c (.charCodeAt s q)]
             (if (not= c 92)
-              (let [nxt (let [i (__vs-rt-str-find s "\\" q)] (if (or (nil? i) (>= i (dec e))) (dec e) i))]
-                (recur nxt (cons (.slice s q nxt) parts)))
+              (let [nxt (let [i (.indexOf (subs s q (dec e)) "\\")] (if (< i 0) (dec e) (+ q i)))]
+                (recur nxt (cons (subs s q nxt) parts)))
               (let [d (.charCodeAt s (inc q))]
                 (cond
                   (= d 117)
                   (let [u (hex4 s (+ q 2))]
                     (if (and (>= u 55296) (<= u 56319) (= (.charCodeAt s (+ q 6)) 92))
                       (let [lo (hex4 s (+ q 8))]
-                        (recur (+ q 12) (cons (utf8-bytes (+ 65536 (* 1024 (- u 55296)) (- lo 56320))) parts)))
-                      (recur (+ q 6) (cons (utf8-bytes u) parts))))
+                        (recur (+ q 12) (cons (str (char (+ 65536 (* 1024 (- u 55296)) (- lo 56320)))) parts)))
+                      (recur (+ q 6) (cons (str (char u)) parts))))
                   :else
                   (recur (+ q 2) (cons (str (cond (= d 110) (char 10) (= d 116) (char 9) (= d 114) (char 13)
                                                   (= d 98) (char 8) (= d 102) (char 12) :else (char d)))
@@ -303,7 +293,7 @@
     (loop [q (if neg? (inc p) p) v 0]
       (if (< q e) (recur (inc q) (+ (* v 10) (- (.charCodeAt s q) 48))) (if neg? (- 0 v) v)))))
 
-(defn- decimal "the integer s spells (a JSON offset key, a name's arity suffix)" [s] (json-num s 0 (.-length s)))
+(defn- decimal "the integer s spells (a JSON offset key, a name's arity suffix)" [s] (json-num s 0 (count s)))
 
 (defn json-read
   "the value at p: a string, a number (integers only), true / false / nil, a vector, or an object as [key value] pairs"
@@ -380,18 +370,7 @@
 ;; · :imports [[mod nm 0 ti] …] (the function imports) · :mem [mod nm 2 flags min max] · :globals [[raw refs-global?]
 ;; …] · :exports [[nm kind idx] …] · :tags [[attr ti] …] (the tag section, which the reader locates and does not read).
 
-(defn- byte-index
-  "the byte index of the first `pat` in the byte string s, or -1"
-  [s pat]
-  (let [i (__vs-rt-str-find s pat 0)] (if (nil? i) -1 i)))
-
-(defn- byte-last-index
-  "the byte index of the last `pat` in the byte string s, or -1"
-  [s pat]
-  (let [k (.-length pat)]
-    (loop [i (- (.-length s) k)] (cond (< i 0) -1 (= (.slice s i (+ i k)) pat) i :else (recur (dec i))))))
-
-(defn- range-text [s r] (.slice s (first r) (second r)))
+(defn- range-text [s r] (subs s (first r) (second r)))
 
 (defn- global-refs?
   "the global entry [a b) of s initializes from another global"
@@ -440,7 +419,7 @@
 (defn func-type "the type of body d" [m d] (aget (:ftypes m) (+ (n-imports m) d)))
 (defn body-start "past body d's size: its locals" [m d] (aget (:bodies m) (+ (* 3 d) 1)))
 (defn body-end [m d] (aget (:bodies m) (+ (* 3 d) 2)))
-(defn body "body d's bytes, its locals first" [m d] (.slice (:bytes m) (body-start m d) (body-end m d)))
+(defn body "body d's bytes, its locals first" [m d] (subs (:bytes m) (body-start m d) (body-end m d)))
 (defn code-start "past body d's locals, in the module" [m d] (wasm/code-start (:wasm m) (+ (n-imports m) d)))
 
 (defn type-params
@@ -475,7 +454,7 @@
 (defn- span
   "copies s[c, e) to out at o; the next output position"
   [out o s c e]
-  (put-str out o (.slice s c e)))
+  (put-str out o (subs s c e)))
 
 (defn rewrite-body
   "body d of m, its locals first, with each immediate (f kind v) replaces: kinds :func (call, ref.func), :global
@@ -504,7 +483,7 @@
                                         at))))
                                 at))
       (throw (ex-info (str "bake: " (:label m) " body " d " does not walk to its end") {})))
-    (.slice out 0 (span out (aget at 1) s (aget at 0) b))))
+    (subs out 0 (span out (aget at 1) s (aget at 0) b))))
 
 ;; ── the inputs, and THE INTERN LAYOUT REPAIR ──────────────────────────────────────────────────────────────────────
 
@@ -524,7 +503,7 @@
   [rows]
   (let [n (count rows)
         off (fn [i] (first (nth rows i)))
-        img (fn [i] (+ 24 (.-length (second (nth rows i)))))
+        img (fn [i] (+ 24 (count (second (nth rows i)))))
         found (loop [i 1]
                 (if (>= i n)
                   nil
@@ -584,10 +563,10 @@
   [rows ix names]
   (let [want (vec (filter (fn [nm] (< (str-pos ix nm) 0)) names))
         lr (last rows)]
-    (loop [i 0 at (+ (first lr) (leaf-stride (+ 24 (.-length (second lr))))) out []]
+    (loop [i 0 at (+ (first lr) (leaf-stride (+ 24 (count (second lr))))) out []]
       (if (= i (count want))
         out
-        (recur (inc i) (+ at (leaf-stride (+ 24 (.-length (nth want i))))) (conj out [at (nth want i)]))))))
+        (recur (inc i) (+ at (leaf-stride (+ 24 (count (nth want i))))) (conj out [at (nth want i)]))))))
 
 (defn- dispatch-table!
   "closures.wat's one table is the closure dispatch table (§C5): one funcref table of exactly four entries (min 4, no
@@ -613,8 +592,8 @@
             (when (not= (.charCodeAt raw 0) 127) (fail "closures global is not i32 — cannot be const-inlined"))
             (when (not= (.charCodeAt raw 1) 0) (fail "closures global is MUTABLE — cannot be const-inlined"))
             (when (not= (.charCodeAt raw 2) 65) (fail "closures global has a non-i32.const init — cannot be const-inlined"))
-            (when (not= (wasm/leb-end raw 3) (dec (.-length raw))) (fail "closures global has a multi-op init expression"))
-            (.slice raw 2 (dec (.-length raw)))))
+            (when (not= (wasm/leb-end raw 3) (dec (count raw))) (fail "closures global has a multi-op init expression"))
+            (subs raw 2 (dec (count raw)))))
         (:globals m)))
 
 ;; ── THE TEMPLATE WITHOUT THE FROZEN PAIR (Act 4 (A)(ii)) ─────────────────────────────────────────────────────────────
@@ -690,15 +669,15 @@
   "the pieces of s between the bytes equal to code k, empty pieces kept (no 3-arg indexOf: the tool compile's
    reflective leg trips on it)"
   [s k]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 start 0 out []]
-      (cond (= i n) (conj out (.slice s start n))
-            (= (.charCodeAt s i) k) (recur (inc i) (inc i) (conj out (.slice s start i)))
+      (cond (= i n) (conj out (subs s start n))
+            (= (.charCodeAt s i) k) (recur (inc i) (inc i) (conj out (subs s start i)))
             :else (recur (inc i) start out)))))
 
 (defn- text-lines "the lines of s, without their newlines" [s] (let [v (split-on s 10)] (if (= (last v) "") (pop v) v)))
 
-(defn- words [s] (vec (filter (fn [w] (> (.-length w) 0)) (split-on s 32))))
+(defn- words [s] (vec (filter (fn [w] (> (count w) 0)) (split-on s 32))))
 
 (def tables-record "records/vs.kernel.wasm.program-runtime/module-form/record")
 
@@ -709,7 +688,7 @@
    an inline spec `term=i+j,…`"
   [path]
   (let [data (vec (keep (fn [l]
-                          (let [h (byte-index l "  # ") f (words (if (< h 0) l (.slice l 0 h)))]
+                          (let [h (.indexOf l "  # ") f (words (if (< h 0) l (subs l 0 h)))]
                             (when (and (> (count f) 2) (= (first f) "link")) [(nth f 1) (subvec f 2)])))
                         (text-lines (file/read-file path))))
         guards (vec (keep (fn [d] (when (= (first d) "guard") (second d))) data))
@@ -717,7 +696,7 @@
         spec (fn [tok]
                (cond (every? (fn [ch] (and (>= (.charCodeAt ch 0) 48) (<= (.charCodeAt ch 0) 57))) (map str tok)) (decimal tok)
                      (contains? guard-names tok) tok
-                     :else (mapv (fn [t] (let [e (byte-index t "=")] [(.slice t 0 e) (mapv decimal (split-on (.slice t (inc e)) 43))]))
+                     :else (mapv (fn [t] (let [e (.indexOf t "=")] [(subs t 0 e) (mapv decimal (split-on (subs t (inc e)) 43))]))
                                  (split-on tok 44))))
         rows (vec (keep (fn [d] (when (= (first d) "ground")
                                   (let [f (second d)]
@@ -744,7 +723,7 @@
   (let [txt (file/read-file serving-table-path)]
     (when (nil? txt) (fail (str "no serving table at " serving-table-path " — bake-cut stages it from the records tree (toolchain/serving-table.py)")))
     (vec (keep (fn [ln]
-                 (when (> (.-length ln) 0)
+                 (when (> (count ln) 0)
                    (let [f (split-on ln 9)]
                      [(nth f 0) (decimal (nth f 1)) (nth f 3)])))
                (text-lines txt)))))
@@ -754,12 +733,12 @@
    -c2-<bare><n>, vs-<bare>, else the tail itself (self-contained: it sits before the file's own
    starts-with? / digits? defns and may not call them)"
   [nm]
-  (let [t (.slice nm (inc (byte-last-index nm "/")))
-        pre? (fn [p] (and (>= (.-length t) (.-length p)) (= (.slice t 0 (.-length p)) p)))
+  (let [t (subs nm (inc (.lastIndexOf nm "/")))
+        pre? (fn [p] (and (>= (count t) (count p)) (= (subs t 0 (count p)) p)))
         dig? (fn [ch] (and (>= ch 48) (<= ch 57)))]
-    (cond (pre? "prog--") (let [b (.slice t 5) ix (byte-last-index b "--")] (if (>= ix 0) (.slice b 0 ix) b))
-          (pre? "-c2-") (let [b (.slice t 4) n (.-length b)] (loop [i n] (if (and (> i 0) (dig? (.charCodeAt b (dec i)))) (recur (dec i)) (.slice b 0 i))))
-          (pre? "vs-") (.slice t 3)
+    (cond (pre? "prog--") (let [b (subs t 5) ix (.lastIndexOf b "--")] (if (>= ix 0) (subs b 0 ix) b))
+          (pre? "-c2-") (let [b (subs t 4) n (count b)] (loop [i n] (if (and (> i 0) (dig? (.charCodeAt b (dec i)))) (recur (dec i)) (subs b 0 i))))
+          (pre? "vs-") (subs t 3)
           :else t)))
 
 (defn- stub-union
@@ -784,14 +763,14 @@
   [tables wats serving]
   (let [thunks (mapcat (fn [m] (keep (fn [im] (when (= (first im) "bake") (second im))) (:imports m))) wats)
         kv (set kernel-value-names)
-        names (sort-strings (vec (set (filter (fn [s] (and (> (.-length s) 0) (not (contains? kv s))))
+        names (sort-strings (vec (set (filter (fn [s] (and (> (count s) 0) (not (contains? kv s))))
                                               (concat (map (fn [r] (jget r "name")) (:rows tables)) thunks member-value-names
                                                       (map (fn [r] (nth r 0)) serving)
                                                       (map (fn [r] (serving-bare (nth r 0))) serving))))))]
     (loop [i 0 at interned-base out []]
       (if (= i (count names))
         out
-        (recur (inc i) (+ at (leaf-stride (+ 24 (.-length (nth names i))))) (conj out [at (nth names i)]))))))
+        (recur (inc i) (+ at (leaf-stride (+ 24 (count (nth names i))))) (conj out [at (nth names i)]))))))
 
 (defn load-inputs
   "the pair, its manifest, the kernel and runtime modules, the leg names, the ground rows and the six WATs as wabt
@@ -856,7 +835,7 @@
 
 ;; ── import resolution ─────────────────────────────────────────────────────────────────────────────────────────────
 
-(defn tail-of [nm] (.slice nm (inc (byte-last-index nm "/"))))
+(defn tail-of [nm] (subs nm (inc (.lastIndexOf nm "/"))))
 
 (defn- member-sig-leaf
   "the pair's defined functions' [params results], two bytes each"
@@ -1119,7 +1098,7 @@
         clo (vec (keep (fn [i]
                          (let [k (import-key c i)]
                            (when (contains? clo-legs k)
-                             (let [nm (str "clo" (.slice k 3)) idx (export-idx closures nm)]
+                             (let [nm (str "clo" (subs k 3)) idx (export-idx closures nm)]
                                (when (nil? idx) (fail (str "--closures-clo-remove: closures.wat exports no " nm)))
                                (when (not= (nth (:types vs1) (nth (nth imps i) 3))
                                            (nth (:types closures) (func-type closures (- idx (n-imports closures)))))
@@ -1136,7 +1115,7 @@
         applyval (vec (keep (fn [i]
                               (let [k (import-key c i)]
                                 (when (contains? applyval-legs k)
-                                  (let [nm (str "clo-invoke" (.slice k 3)) idx (export-idx closures nm)]
+                                  (let [nm (str "clo-invoke" (subs k 3)) idx (export-idx closures nm)]
                                     (when (nil? idx) (fail (str "closures-applyval: closures.wat exports no " nm)))
                                     (when (not= (nth (:types vs1) (nth (nth imps i) 3))
                                                 (nth (:types closures) (func-type closures (- idx (n-imports closures)))))
@@ -1167,7 +1146,7 @@
 (defn- marked? [bm i] (= 1 (.charCodeAt bm i)))
 
 (defn- marked-list "the marked indices, ascending" [bm]
-  (let [n (.-length bm)] (loop [i (dec n) out ()] (if (< i 0) (vec out) (recur (dec i) (if (marked? bm i) (cons i out) out))))))
+  (let [n (count bm)] (loop [i (dec n) out ()] (if (< i 0) (vec out) (recur (dec i) (if (marked? bm i) (cons i out) out))))))
 
 (defn- body-calls
   "the functions body d of m calls or takes a ref.func of (a call_indirect refused), in order"
@@ -1437,7 +1416,7 @@
 (def member-excluded-tails (set ["__vs-defMeta" "__vs_defMeta" "__vs-throwErr" "__vs_throwErr"]))
 (defn member-excluded? [nm] (contains? member-excluded-tails (tail-of nm)))
 (defn sig-plain? [c nm] (let [s (get (:member-sigs c) nm)] (or (nil? s) (= s ""))))
-(defn starts-with? [s pre] (and (>= (.-length s) (.-length pre)) (= (.slice s 0 (.-length pre)) pre)))
+(defn starts-with? [s pre] (and (>= (count s) (count pre)) (= (subs s 0 (count pre)) pre)))
 
 (def c2-alias-members
   "the explicit `-c2-` spellings beside the `-c2-<bare><arity>` rule (the roster's `members`)"
@@ -1445,7 +1424,7 @@
    "vector" ["-c2-vector0" "-c2-vector1" "-c2-vector2" "-c2-vector4"] "assoc" ["-c2-assoc3"]
    "hash-map" ["-c2-hash-map0" "-c2-hash-map4"] "hash-set" ["-c2-hash-set0"]})
 
-(defn- digits? [s] (every? (fn [i] (let [ch (.charCodeAt s i)] (and (>= ch 48) (<= ch 57)))) (range (.-length s))))
+(defn- digits? [s] (every? (fn [i] (let [ch (.charCodeAt s i)] (and (>= ch 48) (<= ch 57)))) (range (count s))))
 
 (defn- distinct-ordered
   "xs without repeats, first occurrences in order (a short list: a persistent set costs ~21 KB an element here)"
@@ -1454,7 +1433,7 @@
 
 (defn- c2-alias-cands [c bare]
   (let [pre (str "-c2-" bare)
-        rule (mapcat (fn [t] (if (and (starts-with? t pre) (digits? (.slice t (.-length pre)))) (by-tail c t) []))
+        rule (mapcat (fn [t] (if (and (starts-with? t pre) (digits? (subs t (count pre)))) (by-tail c t) []))
                      (:c2-tails c))
         roster (mapcat (fn [m] (by-tail c m)) (get c2-alias-members bare []))]
     (concat rule roster)))
@@ -1475,10 +1454,10 @@
                            (assoc m leg (conj (get m leg []) [(jget r "name") (jget r "target") g]))))
                        {} (:rows doc))
         strs (map second (:interned c))
-        bare (sort-strings (vec (filter (fn [s] (and (> (.-length s) 0) (< (byte-index s "/") 0)
+        bare (sort-strings (vec (filter (fn [s] (and (> (count s) 0) (< (.indexOf s "/") 0)
                                                      (or (not (starts-with? s "__vs")) (has-tail? c s))))
                                         strs)))
-        misq (sort-strings (vec (filter (fn [s] (and (>= (byte-index s "/") 0) (starts-with? (tail-of s) "__vs")
+        misq (sort-strings (vec (filter (fn [s] (and (>= (.indexOf s "/") 0) (starts-with? (tail-of s) "__vs")
                                                      (not (last-export-name? c s))))
                                         strs)))
         c2-tails (vec (distinct-ordered (filter (fn [t] (starts-with? t "-c2-")) (map (fn [e] (tail-of (first e))) (:vs1-fe c)))))]
@@ -1648,7 +1627,7 @@
              (if (= i nimp)
                [(reverse-list bodies) disp (reverse-list arms-out)]
                (let [im (nth (:imports vs1) i) key (import-key c i)
-                     uf? (and (= (first im) "u") (= (.-length (second im)) 2) (= (.slice (second im) 0 1) "f") (digits? (.slice (second im) 1)))]
+                     uf? (and (= (first im) "u") (= (count (second im)) 2) (= (subs (second im) 0 1) "f") (digits? (subs (second im) 1)))]
                  (if (or (contains? (:removed c) i) (and (nil? (get (:ground c) key)) (not uf?)))
                    (recur (inc i) bodies disp arms-out)
                    (let [p (import-params c i) arms (leg-arms c i key uf? p)]
@@ -1712,7 +1691,7 @@
 (defn- chain-type?
   "the raw type text t is (i32 × n) -> i32 (n < 128): closures.wat's $d<k>t, n = k + 2"
   [t n]
-  (and (= (.-length t) (+ n 4)) (= (.charCodeAt t 0) 96) (= (.charCodeAt t 1) n)
+  (and (= (count t) (+ n 4)) (= (.charCodeAt t 0) 96) (= (.charCodeAt t 1) n)
        (every? (fn [i] (= (.charCodeAt t (+ 2 i)) 127)) (range n))
        (= (.charCodeAt t (+ n 2)) 1) (= (.charCodeAt t (+ n 3)) 127)))
 
@@ -1746,22 +1725,22 @@
 
 (defn- def-ws? [ch] (or (= ch 32) (= ch 9) (= ch 10) (= ch 13) (= ch 12) (= ch 11)))
 
-(defn- skip-ws [s p] (let [n (.-length s)] (loop [p p] (if (and (< p n) (def-ws? (.charCodeAt s p))) (recur (inc p)) p))))
+(defn- skip-ws [s p] (let [n (count s)] (loop [p p] (if (and (< p n) (def-ws? (.charCodeAt s p))) (recur (inc p)) p))))
 
 (defn- token-end
   "past a run of characters that are neither whitespace nor a paren"
   [s p]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [p p] (if (and (< p n) (let [ch (.charCodeAt s p)] (not (or (def-ws? ch) (= ch 40) (= ch 41))))) (recur (inc p)) p))))
 
 (defn- hex-char? [ch] (or (and (>= ch 48) (<= ch 57)) (and (>= ch 97) (<= ch 102)) (and (>= ch 65) (<= ch 70))))
 
-(defn- close-after? [s e] (let [w (skip-ws s e)] (and (< w (.-length s)) (= (.charCodeAt s w) 41))))
+(defn- close-after? [s e] (let [w (skip-ws s e)] (and (< w (count s)) (= (.charCodeAt s w) 41))))
 
 (defn- literal-end
   "past `-?(0x[hex]+|[0-9]+)` at p when a `\\s*)` follows it, else -1 (a JS regex's reading, backtracking included)"
   [s p]
-  (let [n (.-length s) q (if (and (< p n) (= (.charCodeAt s p) 45)) (inc p) p)
+  (let [n (count s) q (if (and (< p n) (= (.charCodeAt s p) 45)) (inc p) p)
         hex-e (if (and (< (inc q) n) (= (.charCodeAt s q) 48) (= (.charCodeAt s (inc q)) 120))
                 (loop [e (+ q 2)] (if (and (< e n) (hex-char? (.charCodeAt s e))) (recur (inc e)) e))
                 -1)
@@ -1786,9 +1765,9 @@
   "the offsets where a line of s starts with `head` and a whitespace character, ascending (the sources' lines end
    in \\n alone)"
   [s head]
-  (let [n (.-length s) h (.-length head) pat (str "\n" head)
+  (let [n (count s) h (count head) pat (str "\n" head)
         ws-after? (fn [p] (and (< (+ p h) n) (def-ws? (.charCodeAt s (+ p h)))))]
-    (loop [p 0 out (if (and (>= n h) (= (.slice s 0 h) head) (ws-after? 0)) (list 0) ())]
+    (loop [p 0 out (if (and (>= n h) (= (subs s 0 h) head) (ws-after? 0)) (list 0) ())]
       (let [i (__vs-rt-str-find s pat p)]
         (if (nil? i)
           (reverse-list out)
@@ -1796,24 +1775,25 @@
 
 (def def-literal-sources ["reader.vs" "ir.vs" "analyzer_scope.vs" "macros.vs" "analyzer.vs" "core.vs"
                           "jit/wasm_numtype.vs" "jit/wasm_builder.vs" "jit_wasm.vs" "jit/runtime_abi.vs"
-                          "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"])
+                          "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"
+                          "toolchain/sha256.vs" "meter/schedule.vs" "cost/axioms.vs" "cost/infer.vs"])
 
 (defn def-literal-forms
   "a source's top-level `(def NAME <int>)` forms, then its `(def NAME (atom <int>))` forms, each [ns/NAME value atom?]"
   [src]
-  (let [n (.-length src)
-        ns (some (fn [at] (let [p (skip-ws src (+ at 3)) e (token-end src p)] (when (> e p) (.slice src p e))))
+  (let [n (count src)
+        ns (some (fn [at] (let [p (skip-ws src (+ at 3)) e (token-end src p)] (when (> e p) (subs src p e))))
                  (line-starts src "(ns"))
         _ (when (nil? ns) (fail "def-literals: a source has no (ns …) form"))
         forms (keep (fn [at]
                       (let [p (skip-ws src (+ at 4)) ne (token-end src p) v (skip-ws src ne)]
                         (when (and (> ne p) (> v ne))
-                          (if (and (<= (+ v 5) n) (= (.slice src v (+ v 5)) "(atom"))
+                          (if (and (<= (+ v 5) n) (= (subs src v (+ v 5)) "(atom"))
                             (let [lp (skip-ws src (+ v 5)) le (if (> lp (+ v 5)) (literal-end src lp) -1)]
                               (when (and (>= le 0) (let [w (skip-ws src (inc (skip-ws src le)))] (and (< w n) (= (.charCodeAt src w) 41))))
-                                [(str ns "/" (.slice src p ne)) (literal-value src lp le) true]))
+                                [(str ns "/" (subs src p ne)) (literal-value src lp le) true]))
                             (let [le (literal-end src v)]
-                              (when (>= le 0) [(str ns "/" (.slice src p ne)) (literal-value src v le) false]))))))
+                              (when (>= le 0) [(str ns "/" (subs src p ne)) (literal-value src v le) false]))))))
                     (line-starts src "(def"))]
     (concat (filter (fn [f] (not (nth f 2))) forms) (filter (fn [f] (nth f 2)) forms))))
 
@@ -1963,12 +1943,12 @@
         ka (kn-export c "alloc_block")]
     (when (and ka (>= (rank-at (:kn-rank c) ka) 0))
       (let [shape (blank kn ka)
-            cs (- (code-start kn ka) (body-start kn ka)) head (.slice shape 0 cs)
+            cs (- (code-start kn ka) (body-start kn ka)) head (subs shape 0 cs)
             hits (loop [d 0 out ()]
                    (if (= d nb) out
                        (recur (inc d) (if (and (= (member-params c (+ nimp d)) 1)
-                                               (>= (- (body-end vs1 d) (body-start vs1 d)) (.-length shape))
-                                               (let [a (body-start vs1 d)] (and (= (.slice (:bytes vs1) a (+ a cs)) head) (= (blank vs1 d) shape))))
+                                               (>= (- (body-end vs1 d) (body-start vs1 d)) (count shape))
+                                               (let [a (body-start vs1 d)] (and (= (subs (:bytes vs1) a (+ a cs)) head) (= (blank vs1 d) shape))))
                                         (cons d out) out))))]
         (if (= (count hits) 1)
           (let [d (first hits) kc (calls-in kn ka) pc (vec (calls-in vs1 d))
@@ -2010,7 +1990,7 @@
   "the instructions of body s (past its locals) into the flat arrays from slot k: opcode, immediate (a call's or a
    ref.func's function, a local or global index, an i32.const value; else 0) and end offset in s -> the next free slot"
   [ops imms ends k s cs]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [p cs k k depth 1]
       (cond
         (= depth 0) (if (= p n) k (fail "a body's instructions end before its last byte"))
@@ -2076,12 +2056,12 @@
   (let [w (:scan c) ops (:op w) imms (:imm w) ends (:end w)
         targets (:targets x) remap (:remap x) lo (:lo x) hi (:hi x)
         nimp (n-imports (:vs1 c)) off (+ (:n-kept c) (:w c))
-        base (aget (:at w) d) n (- (aget (:at w) (inc d)) base) cs (- (code-start (:vs1 c) d) (body-start (:vs1 c) d)) len (.-length s)
+        base (aget (:at w) d) n (- (aget (:at w) (inc d)) base) cs (- (code-start (:vs1 c) d) (body-start (:vs1 c) d)) len (count s)
         out (leaf (+ 16 (* 5 len)))]
     ;; cur: the first byte of s not yet copied to out (at o)
     (loop [k 0 cur 0 o 0]
       (if (= k n)
-        (.slice out 0 (if (< cur len) (span out o s cur len) o))
+        (subs out 0 (if (< cur len) (span out o s cur len) o))
         (let [b (+ base k) op (aget ops b)]
           (cond
             (or (= op 16) (= op 210))
@@ -2235,7 +2215,7 @@
         types (vec (mapcat (fn [k] (:types (get c k))) [:vs1 :kn :rt :bt :slab-io :vars :program-runtime :closures :mesh]))
         ty-void (count types)
         rep (+ off (alength ob))
-        named (vec (filter (fn [r] (> (.-length (second r)) 0)) (:interned c)))
+        named (vec (filter (fn [r] (> (count (second r)) 0)) (:interned c)))
         trips (let [a (make-array (count named))]
                 (loop [k 0] (when (< k (alength a)) (let [r (nth named k)] (aset a k [(first r) (second r) (+ rep 2 k)])) (recur (inc k))))
                 a)
@@ -2309,9 +2289,9 @@
 (defn- arity-suffix
   "n of a name ending `/<digits>` when n < 255, else 255"
   [nm]
-  (let [i (byte-last-index nm "/")]
-    (if (and (>= i 0) (< (inc i) (.-length nm)) (digits? (.slice nm (inc i))))
-      (min (decimal (.slice nm (inc i))) 255)
+  (let [i (.lastIndexOf nm "/")]
+    (if (and (>= i 0) (< (inc i) (count nm)) (digits? (subs nm (inc i))))
+      (min (decimal (subs nm (inc i))) 255)
       255)))
 
 (defn- wat-fn
@@ -2324,7 +2304,7 @@
   [m]
   (+ (entry-int m "capc") (* 256 (entry-int m "argc"))))
 
-(defn- uf-code? [code] (and (= (.-length code) 4) (starts-with? code "u.f") (digits? (.slice code 3))))
+(defn- uf-code? [code] (and (= (count code) 4) (starts-with? code "u.f") (digits? (subs code 3))))
 
 ;; ── THE DECLARED ARITY SETS (F18b): core.vs's `;;@arity` lines -> the `arity` rows ──────────────────────────────────
 ;; A core name's whole arity set, as Clojure has it, so THE LINK can tell a call at an arity the name does not have
@@ -2337,7 +2317,7 @@
    from N on — as [sig extra]: the fixed arities a bitmask in extra's bits 0-23, N in its bits 24-31 with sig 1 (rest);
    nil when s spells no spec"
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 v -1 prev -1 mask 0]
       (if (= i n)
         (if (and (> v prev) (< v 24)) [0 (+ mask (pow2 v))] nil)
@@ -2353,13 +2333,13 @@
    reads as a spec. Two declarations of one name are refused by symtab-image (two rows of one kind for one key)"
   [c]
   (let [src (file/read-file "src/vs/core.vs")
-        n (.-length src)
+        n (count src)
         toks (vec (mapcat (fn [p]
                             (let [e (let [i (__vs-rt-str-find src "\n" p)] (if (nil? i) n i))]
                               (loop [q (skip-ws src (+ p 8)) out []]
                                 (if (>= q e)
                                   out
-                                  (let [t (token-end src q)] (recur (skip-ws src t) (conj out (.slice src q t))))))))
+                                  (let [t (token-end src q)] (recur (skip-ws src t) (conj out (subs src q t))))))))
                           (line-starts src ";;@arity")))]
     (when (odd? (count toks)) (fail (str "core.vs ;;@arity: " (count toks) " tokens — a name without its arity spec")))
     (assoc c :arity-decls
@@ -2390,7 +2370,7 @@
         program-runtime-fn (mapv (fn [e] [(first e) (map-wat-func c "program-runtime" (second e))]) (func-exports (:program-runtime c)))
         program-runtime-at (fn [nm] (let [e (some (fn [x] (when (= (first x) nm) x)) program-runtime-fn)] (if e (second e) -1)))
         overrides (vec (keep (fn [e] (when (starts-with? (first e) "prog:")
-                                       [(.slice (first e) 5) 3 (arity-suffix (first e)) (second e) 0 0 0 nil]))
+                                       [(subs (first e) 5) 3 (arity-suffix (first e)) (second e) 0 0 0 nil]))
                              program-runtime-fn))
         ;; the host-called kernel exports (host-kernel-exports): override rows, bare name, any arity -> the cut index
         host-rows (mapv (fn [nm] [nm 3 255 (map-kn-func c (kn-export c nm)) 0 0 0 nil]) host-kernel-exports)
@@ -2431,7 +2411,7 @@
                      {} (:dispatch c))
         leg-names (set (vals legs))
         codes (sort-strings (vec (set (concat (keys legs) (keys byname) (keys direct)
-                                              (keep (fn [e] (let [nm (first e)] (when (and (starts-with? nm "leg:") (not (contains? leg-names (.slice nm 4)))) (.slice nm 4))))
+                                              (keep (fn [e] (let [nm (first e)] (when (and (starts-with? nm "leg:") (not (contains? leg-names (subs nm 4)))) (subs nm 4))))
                                                     program-runtime-fn)))))
         leg-rows (mapv (fn [code]
                          (let [spelled (if (and (contains? legs code) (not (uf-code? code))) (get legs code) code)
@@ -2467,10 +2447,10 @@
   "the alias spans [o l] of a member or closure key `vs.…/<tail>`: the tail; past a `vs-` prefix; past a `-c2-`
    prefix, the tail with its trailing digits cut one by one"
   [b]
-  (let [n (.-length b) t (inc (byte-last-index b "/")) tl (- n t)
+  (let [n (count b) t (inc (.lastIndexOf b "/")) tl (- n t)
         spans [[t tl]]
-        spans (if (and (> tl 3) (= (.slice b t (+ t 3)) "vs-")) (conj spans [(+ t 3) (- tl 3)]) spans)]
-    (if (and (> tl 4) (= (.slice b t (+ t 4)) "-c2-"))
+        spans (if (and (> tl 3) (= (subs b t (+ t 3)) "vs-")) (conj spans [(+ t 3) (- tl 3)]) spans)]
+    (if (and (> tl 4) (= (subs b t (+ t 4)) "-c2-"))
       (loop [e n spans spans]
         (if (<= e (+ t 4))
           spans
@@ -2508,7 +2488,7 @@
                  plen
                  (let [p (aget prev i)]
                    (if (= p 0)
-                     (do (aset at i plen) (recur (inc i) (+ plen (.-length (nth strs i)))))
+                     (do (aset at i plen) (recur (inc i) (+ plen (count (nth strs i)))))
                      (do (aset at i (aget at (dec p))) (recur (inc i) plen))))))
         key-at (int-array n) leg-at (int-array n)
         _ (loop [ri 0 q 0]
@@ -2518,7 +2498,7 @@
                 (do (aset leg-at ri (aget at (inc q))) (recur (inc ri) (+ q 2)))
                 (recur (inc ri) (inc q)))))
         ;; the alias entries: at most a key's length of them per row
-        cap (loop [ri 0 t 0] (if (= ri n) t (recur (inc ri) (+ t 2 (.-length (nth (nth rows ri) 0))))))
+        cap (loop [ri 0 t 0] (if (= ri n) t (recur (inc ri) (+ t 2 (count (nth (nth rows ri) 0))))))
         a-bytes (make-array cap) a-ri (int-array cap) a-o (int-array cap) a-l (int-array cap)
         na (loop [ri 0 k 0]
              (if (= ri n)
@@ -2526,7 +2506,7 @@
                (let [r (nth rows ri) key (nth r 0)]
                  (if (and (or (= (nth r 1) 1) (= (nth r 1) 2)) (starts-with? key "vs."))
                    (recur (inc ri) (reduce (fn [k sp] (aset a-o k (nth sp 0)) (aset a-l k (nth sp 1)) (aset a-ri k ri)
-                                             (aset a-bytes k (.slice key (nth sp 0) (+ (nth sp 0) (nth sp 1)))) (inc k))
+                                             (aset a-bytes k (subs key (nth sp 0) (+ (nth sp 0) (nth sp 1)))) (inc k))
                                            k (alias-spans key)))
                    (recur (inc ri) k)))))
         a-order (sort-indices (fn [i j] (let [d (cmp-bytes (aget a-bytes i) (aget a-bytes j))]
@@ -2545,9 +2525,9 @@
       (when (< i n)
         (let [r (nth rows i) o (+ rows-off (* 24 i)) fi (nth r 3) leg (nth r 7)
               ti (if (>= fi 0) (aget ftypes fi) 65535)]
-          (put-i32 img o (aget key-at i)) (put-u16 img (+ o 4) (.-length (nth r 0))) (put8 img (+ o 6) (nth r 1))
+          (put-i32 img o (aget key-at i)) (put-u16 img (+ o 4) (count (nth r 0))) (put8 img (+ o 6) (nth r 1))
           (put8 img (+ o 7) (bit-and (nth r 2) 255)) (put-i32 img (+ o 8) fi) (put-u16 img (+ o 12) ti)
-          (put8 img (+ o 14) (bit-and (if leg (.-length leg) (if (= ti 65535) 0 (type-params (nth types ti)))) 255))
+          (put8 img (+ o 14) (bit-and (if leg (count leg) (if (= ti 65535) 0 (type-params (nth types ti)))) 255))
           (put8 img (+ o 15) (nth r 4)) (put-i32 img (+ o 16) (nth r 5)) (put-i32 img (+ o 20) (if leg (aget leg-at i) (nth r 6))))
         (recur (inc i))))
     (loop [p 0]
@@ -2568,7 +2548,7 @@
   "the STRING_LEAF image of s at p of buf — the CID (16 bytes), the length (i32), four zero bytes, the bytes — the
    next position"
   [buf p cid s]
-  (put-str buf (put-i32 buf (put-i32 buf (put-str buf p cid) (.-length s)) 0) s))
+  (put-str buf (put-i32 buf (put-i32 buf (put-str buf p cid) (count s)) 0) s))
 
 (defn- interned-runs
   "the interned strings' leaves at their offsets, in runs merged across gaps of at most 4,096 zero bytes -> [[off
@@ -2578,8 +2558,8 @@
         _ (loop [i 1]
             (when (< i n)
               (let [a (nth rows (dec i)) b (nth rows i)]
-                (when (< (first b) (+ (first a) 24 (.-length (second a))))
-                  (fail (str "interned blocks overlap: " (first a) "+" (+ 24 (.-length (second a))) " > " (first b)
+                (when (< (first b) (+ (first a) 24 (count (second a))))
+                  (fail (str "interned blocks overlap: " (first a) "+" (+ 24 (count (second a))) " > " (first b)
                              " — a hostless bake segments every interned block at its manifest offset"))))
               (recur (inc i))))
         ;; the runs: [first-row last-row] with each row's leaf ending at most 4,096 bytes before the next begins
@@ -2587,28 +2567,28 @@
                (if (>= i n)
                  (conj out [start (dec n)])
                  (let [a (nth rows (dec i)) b (nth rows i)]
-                   (if (<= (- (first b) (+ (first a) 24 (.-length (second a)))) 4096)
+                   (if (<= (- (first b) (+ (first a) 24 (count (second a)))) 4096)
                      (recur (inc i) start out)
                      (recur (inc i) i (conj out [start (dec i)]))))))
         segs (mapv (fn [run]
                      (let [off (first (nth rows (first run))) last-row (nth rows (second run))
-                           buf (zeros (- (+ (first last-row) 24 (.-length (second last-row))) off))]
+                           buf (zeros (- (+ (first last-row) 24 (count (second last-row))) off))]
                        (loop [i (first run)] (when (<= i (second run)) (let [r (nth rows i)] (put-leaf-image buf (- (first r) off) cid (second r))) (recur (inc i))))
                        [off buf]))
                    runs)
         last-row (nth rows (dec n))]
-    [segs (+ (first last-row) 24 (.-length (second last-row)))]))
+    [segs (+ (first last-row) 24 (count (second last-row)))]))
 
 (defn- line-ends-with-comment-or-nothing?
   "past p on its line of s: only whitespace, then nothing or a `;` comment"
   [s p]
-  (let [n (.-length s) q (loop [q p] (if (and (< q n) (let [ch (.charCodeAt s q)] (or (= ch 32) (= ch 9) (= ch 13) (= ch 12) (= ch 11)))) (recur (inc q)) q))]
+  (let [n (count s) q (loop [q p] (if (and (< q n) (let [ch (.charCodeAt s q)] (or (= ch 32) (= ch 9) (= ch 13) (= ch 12) (= ch 11)))) (recur (inc q)) q))]
     (or (>= q n) (= (.charCodeAt s q) 10) (= (.charCodeAt s q) 59))))
 
 (defn- string-literal-end
   "past the string literal opening at p of s (a backslash escapes the next character), or -1"
   [s p]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [q (inc p)]
       (cond (>= q n) -1
             (= (.charCodeAt s q) 92) (recur (+ q 2))
@@ -2618,8 +2598,8 @@
 (defn- plain-name
   "the text of a roster literal s[p+1, e-1) — the rosters carry plain names, an escape is refused"
   [s p e]
-  (let [t (.slice s (inc p) (dec e))]
-    (when (>= (byte-index t "\\") 0) (fail (str "a roster name carries an escape (" t ") — the bake reads plain names")))
+  (let [t (subs s (inc p) (dec e))]
+    (when (>= (.indexOf t "\\") 0) (fail (str "a roster name carries an escape (" t ") — the bake reads plain names")))
     t))
 
 (defn- skip-ws-line [s p e] (loop [p p] (if (and (< p e) (def-ws? (.charCodeAt s p))) (recur (inc p)) p)))
@@ -2646,7 +2626,7 @@
 (defn- core-band-names
   "intern.vs's `[\"name\" 0xID]` rows whose id is in the core band 0x01-0xFF"
   []
-  (let [iv (file/read-file "src/vs/intern.vs") n (.-length iv)]
+  (let [iv (file/read-file "src/vs/intern.vs") n (count iv)]
     (loop [p 0 out []]
       (let [i (__vs-rt-str-find iv "[\"" p)]
         (if (nil? i)
@@ -2675,19 +2655,19 @@
   "THE LINK's canonical leaves ($lk_canon): the first 16-aligned STRING_LEAF with each text, active segments in order
    -> {:texts :addrs (arrays, in scan order) :ix (the texts' string table over the first n)}"
   [segs]
-  (let [cap (reduce + 0 (map (fn [s] (inc (quot (.-length (second s)) 16))) segs))
+  (let [cap (reduce + 0 (map (fn [s] (inc (quot (count (second s)) 16))) segs))
         texts (make-array cap) addrs (int-array cap)
         n (loop [si 0 k 0]
             (if (= si (count segs))
               k
-              (let [seg (nth segs si) off (first seg) buf (second seg) len (.-length buf)]
+              (let [seg (nth segs si) off (first seg) buf (second seg) len (count buf)]
                 (recur (inc si)
                        (loop [a (align16 off) k k]
                          (if (> (+ a 24) (+ off len))
                            k
                            (let [o (- a off) l (i32-at buf (+ o 16))]
                              (if (and (= (u32-at buf o) string-leaf-magic) (>= l 0) (<= l 4096) (<= (+ o 24 l) len))
-                               (do (aset texts k (.slice buf (+ o 24) (+ o 24 l))) (aset addrs k a) (recur (+ a 16) (inc k)))
+                               (do (aset texts k (subs buf (+ o 24) (+ o 24 l))) (aset addrs k a) (recur (+ a 16) (inc k)))
                                (recur (+ a 16) k)))))))))]
     {:texts texts :addrs addrs :ix (str-index (mapv (fn [i] (aget texts i)) (range n)))}))
 
@@ -2708,8 +2688,8 @@
         ;; the roster, past the interned frontier
         [names nband] (roster)
         roster-at (+ (align16 frontier) 16)
-        offs (loop [i 0 at roster-at out []] (if (= i (count names)) out (recur (inc i) (+ at (align16 (+ 24 (.-length (nth names i))))) (conj out at))))
-        table-at (+ (last offs) (align16 (+ 24 (.-length (last names)))))
+        offs (loop [i 0 at roster-at out []] (if (= i (count names)) out (recur (inc i) (+ at (align16 (+ 24 (count (nth names i))))) (conj out at))))
+        table-at (+ (last offs) (align16 (+ 24 (count (last names)))))
         rbuf (zeros (- (+ table-at 8 (* 4 (count names))) roster-at))
         _ (loop [i 0] (when (< i (count names)) (put-leaf-image rbuf (- (nth offs i) roster-at) cid (nth names i)) (recur (inc i))))
         _ (let [p (put-i32 rbuf (put-i32 rbuf (- table-at roster-at) (count names)) nband)]
@@ -2724,7 +2704,7 @@
         [segs frontier-names]
         (if (empty? want)
           [segs name-at]
-          (let [ends (loop [i 0 at name-at out []] (if (= i (count want)) out (recur (inc i) (+ at (align16 (+ 24 (.-length (nth want i))))) (conj out (+ at (align16 (+ 24 (.-length (nth want i)))))))))
+          (let [ends (loop [i 0 at name-at out []] (if (= i (count want)) out (recur (inc i) (+ at (align16 (+ 24 (count (nth want i))))) (conj out (+ at (align16 (+ 24 (count (nth want i)))))))))
                 end (last ends)
                 buf (zeros (- end name-at))]
             (loop [i 0 at name-at] (when (< i (count want)) (put-leaf-image buf (- at name-at) cid (nth want i)) (recur (inc i) (nth ends i))))
@@ -2738,15 +2718,15 @@
         sym-off (+ (align16 frontier-names) 16)
         img (:sym-image c)
         segs (conj (conj segs [sym-off img]) [65508 (i32-bytes sym-off)])
-        frontier (+ sym-off (.-length img))
+        frontier (+ sym-off (count img))
         seed (inc (quot (- frontier 65536) 1048576))]
     (assoc c :segments (vec (concat [[0 (i32-bytes seed)]] segs)) :frontier-end frontier :region-seed seed
              :sym-segment (- (count segs) 1) :roster-count (count names))))
 
 ;; ── EMIT: the module, the binding digest, the names ──────────────────────────────────────────────────────────────
 
-(defn- section-bytes [id payload] (join-bytes [(byte-str id) (uleb (.-length payload)) payload]))
-(defn- name-bytes [s] (join-bytes [(uleb (.-length s)) s]))
+(defn- section-bytes [id payload] (join-bytes [(byte-str id) (uleb (count payload)) payload]))
+(defn- name-bytes [s] (join-bytes [(uleb (count s)) s]))
 (defn- vec-bytes [items] (join-bytes (concat [(uleb (count items))] items)))
 
 (defn fnv64
@@ -2755,7 +2735,7 @@
   [parts]
   (loop [ps (seq parts) l0 8997 l1 33826 l2 40164 l3 52210]
     (if ps
-      (let [s (first ps) n (.-length s)
+      (let [s (first ps) n (count s)
             st (loop [i 0 l0 l0 l1 l1 l2 l2 l3 l3]
                  (if (= i n)
                    [l0 l1 l2 l3]
@@ -2773,13 +2753,13 @@
   [bodies named]
   (let [nb (alength bodies) nn (alength named)
         size (loop [i 0 t (uleb-len (+ nb nn))]
-               (cond (< i nb) (recur (inc i) (let [l (.-length (aget bodies i))] (+ t (uleb-len l) l)))
-                     (< i (+ nb nn)) (recur (inc i) (let [l (.-length (first (aget named (- i nb))))] (+ t (uleb-len l) l)))
+               (cond (< i nb) (recur (inc i) (let [l (count (aget bodies i))] (+ t (uleb-len l) l)))
+                     (< i (+ nb nn)) (recur (inc i) (let [l (count (first (aget named (- i nb))))] (+ t (uleb-len l) l)))
                      :else t))
         out (leaf size)]
     (loop [i 0 p (put-uleb out 0 (+ nb nn))]
-      (cond (< i nb) (let [b (aget bodies i)] (recur (inc i) (put-str out (put-uleb out p (.-length b)) b)))
-            (< i (+ nb nn)) (let [b (first (aget named (- i nb)))] (recur (inc i) (put-str out (put-uleb out p (.-length b)) b)))
+      (cond (< i nb) (let [b (aget bodies i)] (recur (inc i) (put-str out (put-uleb out p (count b)) b)))
+            (< i (+ nb nn)) (let [b (first (aget named (- i nb)))] (recur (inc i) (put-str out (put-uleb out p (count b)) b)))
             :else out))))
 
 (defn- dispatch-sections
@@ -2835,7 +2815,7 @@
         img (:sym-image c)]
     (put-i32 img 40 (alength ft)) (put-i32 img 44 nimp) (put-i32 img 48 (count (:types c)))
     (put-i32 img 52 (:sym-segment c)) (put-i32 img 56 (first digest)) (put-i32 img 60 (second digest))
-    (let [data-pay (vec-bytes (mapv (fn [s] (join-bytes [(uleb 0) (byte-str 65) (sleb (first s)) end-op (uleb (.-length (second s))) (second s)]))
+    (let [data-pay (vec-bytes (mapv (fn [s] (join-bytes [(uleb 0) (byte-str 65) (sleb (first s)) end-op (uleb (count (second s))) (second s)]))
                                     (:segments c)))
           [table-pay elem-pay] (dispatch-sections c)]
       (assoc c :module (join-bytes [(bytes-of-ints [0 97 115 109 1 0 0 0])
@@ -2847,20 +2827,20 @@
                                     (section-bytes 10 code-pay) (section-bytes 11 data-pay)])
                :memory {:module (nth mem 0) :name (nth mem 1) :min mem-min :max mx :shared (= 2 (bit-and fl 2))}))))
 
-(defn- hex2 [b] (let [d "0123456789abcdef"] (str (.slice d (quot b 16) (inc (quot b 16))) (.slice d (mod b 16) (inc (mod b 16))))))
+(defn- hex2 [b] (let [d "0123456789abcdef"] (str (subs d (quot b 16) (inc (quot b 16))) (subs d (mod b 16) (inc (mod b 16))))))
 
 (defn- name-line
   "a name as one `.names` line carries it: a control byte written as its escape — \\n \\r \\t \\b \\f, any other as
    \\u00xx — and every other byte as it is. A TRIP body is named by its interned string, which may be a newline or a
    tab: MEASURED, five lines of the landed valuescript.names were split by such names"
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (if (loop [i 0] (cond (= i n) true (< (.charCodeAt s i) 32) false :else (recur (inc i))))
       s
       (apply str (map (fn [i] (let [b (.charCodeAt s i)]
                                 (cond (= b 10) "\\n" (= b 13) "\\r" (= b 9) "\\t" (= b 8) "\\b" (= b 12) "\\f"
                                       (< b 32) (str "\\u00" (hex2 b))
-                                      :else (.slice s i (inc i)))))
+                                      :else (subs s i (inc i)))))
                       (range n))))))
 
 (defn names-text

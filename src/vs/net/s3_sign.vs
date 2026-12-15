@@ -28,8 +28,8 @@
    buildCanonicalRequest, uriEncode, sha256Hex, hmacSha256, bytesToHex,
    hexToBytes, resetSigningKeyCache. A multi-arity defn does not run in a
    linked program on this leg (MEASURED `RUN-TRIP … g2`), so the optional
-   trailing arguments are a variadic tail."
-  (:require [System :as System] [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
+   trailing arguments are a variadic tail." {:vs/lang true}
+  (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 ;; ── config ──────────────────────────────────────────────────────────
 
@@ -43,9 +43,9 @@
 
 (defn- -upper [s]                        ;; ASCII upper case over the string's bytes
   (loop [i 0 acc ""]
-    (if (< i (.-length s))
+    (if (< i (count s))
       (let [c (.charCodeAt s i)]
-        (recur (inc i) (str acc (if (and (>= c 97) (<= c 122)) (char (- c 32)) (.slice s i (inc i))))))
+        (recur (inc i) (str acc (if (and (>= c 97) (<= c 122)) (char (- c 32)) (.charAt s i)))))
       acc)))
 
 (defn- -method-name [k]                  ;; :get / "get" / ":get" -> "GET"
@@ -119,7 +119,7 @@
           (let [c (.charCodeAt s i)]
             (recur (inc i)
                    (if (ok? c)
-                     (conj! acc (.slice s i (inc i)))   ; i is a byte index: a byte slice, not a char
+                     (conj! acc (.charAt s i))
                      (conj! (conj! (conj! acc "%") (.charAt -HEX (quot c 16))) (.charAt -HEX (mod c 16))))))
           (apply str (persistent! acc)))))))
 
@@ -170,7 +170,7 @@
        0)))
 
 (defn- -date-ms [d]
-  (cond (number? d) (long d)   ; whole millis: a double (a host clock) would print its dates as doubles
+  (cond (number? d) d
         (string? d) (-iso-ms d)
         :else       (System/currentTimeMillis)))
 

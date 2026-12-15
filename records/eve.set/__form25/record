@@ -1,0 +1,10 @@
+vs-record 1
+name eve.set/__form25
+source vendor/eve/src/eve/set.cljc
+span sha256:2750b1cef6179f9e06ac59bc05b8378fe66d7db3a24a9f84bba73492b5c9499e 546
+module meta meta.wasm sha256:3d248a1bfcb32c9161125af745cf42e3273ce5ccb9eaba63fbc8975a80ddc211 493 kind=0
+leaf meta 0 "eve.set/make-child-and-value-node!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

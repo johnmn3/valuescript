@@ -84,7 +84,7 @@
     (fs/rm-rf w)
     (fs/mkdirs w)
     (try
-      (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img)}))
+      (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img) :types (ses/builder-types? img)}))
       (fs/copy-file (str lay "/" logical) (str w "/" logical))
       (let [[stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
             r (inc-session! ctx img w ["macros" "library"] stream)
@@ -100,13 +100,20 @@
 
 (defn- run-incremental
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
-   file that is not .vs, a program that composes libraries in front of it, VS_RUN_SESSION=0): the caller runs it whole"
+   file that is not .vs, a program that composes libraries or a prelude in front of it, VS_RUN_SESSION=0): the caller
+   runs it whole. A prelude is what the whole compile links ahead of the file (build.vs compose's :pre): clojure.test's
+   runtime (src/vs/kernel/wasm/vs1_clojure_test.vs, for a file that names clojure.test), carried data, eve's shapes.
+   THE SESSION's harvest and compile here read the file alone, so a served run of such a file lost them. MEASURED
+   before (2026-12-12 8:38-8:43 PM ET, pair 3d8cfced6b2864da): `vs run test/vs/c2_assoc3_test.vs` and a probe file
+   whose first deftest is (is (= 1 1)) each read `RUN-TRIP form 1 report-pass!` (exit 1) — report-pass! is the runtime's —
+   while `vs test` (the whole compile, the runtime linked) passed them, and VS_RUN_SESSION=0 runs printed 12 passed and
+   2 passed."
   [ctx file workers args capture]
   (let [img (b/session-image ctx)
         abs (fs/abs-file (:pwd ctx) file)]
     (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
                (fs/file? (b/path ctx img)) (fs/file? abs)
-               (empty? (:libs (b/compose ctx abs false))))
+               (let [cm (b/compose ctx abs false)] (and (empty? (:libs cm)) (nil? (:pre cm)))))
       (let [img (b/path ctx img)
             raw (or (fs/read-text abs) "")
             forms (ses/split-forms raw)
@@ -128,12 +135,12 @@
             need? (or (seq (:stale p0)) (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) forms))
             p (if (and need? (inc-harvest! ctx img key lay rec logical nsf p0)) (part) p0)
             defs (inc-defs p)
-            bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs)
+            bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs (ses/builder-types? img))
             bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
             _ (when (and (seq defs) (not (fs/file? bundle)))
                 (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
                 (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
-                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img)}))
+                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img)}))
                   (fs/rename tmp bundle)))
             stem (fs/stem logical)]
         (with-scratch ctx "vs-run"
@@ -932,6 +939,31 @@
     (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool "--root" root] args)
                        {:in :inherit :out :inherit :err :inherit}))))
 
+(defn prove-run
+  "`vs prove` — VsM's THEOREMS, checked by the .vs kernel (docs/type-system/U6-vsm-model.md §2.5): toolchain/vs-prove.vs
+   compiled once (vs-tool: keyed by the program, the vs.vsm.* namespaces it requires, the builder and the core), then
+   run on the native launcher with the bridge on and `/` preopened, its first word the tree, then the words as
+   written. Bare, it spawns nothing; `--diff <rows.edn>` writes the rows' program and runs it with `<tree>/bin/vs run`,
+   and `--census [<ns> …]` reads records/. The tool's exit code: 0 iff every theorem group is proved (--diff: iff the
+   check passes)."
+  [ctx args]
+  (b/check-env* ctx)
+  (let [tool (or (b/vs-tool ctx "vs-prove") (die "prove: the tool toolchain/vs-prove.vs did not compile" 1))]
+    (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool (:vsroot ctx)] args)
+                       {:in :inherit :out :inherit :err :inherit}))))
+
+(defn recheck-run
+  "`vs recheck [--ansatz] [--keep <dir>] | fetch | pin <ansatz commit>` — THE ONE FOREIGN STEP (docs/type-system/U6-vsm-model.md
+   §2.7): toolchain/vs-recheck.vs compiled once (vs-tool), then run on the native launcher with the bridge on and `/`
+   preopened — it spawns git, curl, unzip, lake and Lean's replay (with --ansatz also javac and the Clojure CLI)
+   through vs.host's proc family, which `vs run` does not serve. Its first word the tree, then the words as written.
+   The tool's exit code: 0 iff every checker that ran accepted every exported declaration."
+  [ctx args]
+  (b/check-env* ctx)
+  (let [tool (or (b/vs-tool ctx "vs-recheck") (die "recheck: the tool toolchain/vs-recheck.vs did not compile" 1))]
+    (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool (:vsroot ctx)] args)
+                       {:in :inherit :out :inherit :err :inherit}))))
+
 (defn- with-max-threads
   "ctx with VS_MAX_THREADS the parsed `--max-threads N` when one was given"
   [ctx m]
@@ -959,6 +991,25 @@
 (defn- release-store [ctx] (or (env ctx "VS_RELEASE_STORE") (str (b/cache-home ctx) "/vs/release/store")))
 (defn- release-cache [ctx] (str (b/cache-home ctx) "/vs/release"))
 
+(defn release-pull-off?
+  "VS_RELEASE_PULL=0: the release store is used as it is, nothing is pulled from the network"
+  [ctx]
+  (= (env ctx "VS_RELEASE_PULL") "0"))
+
+(defn release-tool-pull?
+  "whether the pinned release tool's blob is to be pulled before it runs: it is missing from the store and pulling is
+   not off (VS_RELEASE_PULL=0: the store is used as it is; MEASURED 2026-12-13 at 3298335813a, a fresh store pulled all
+   67 blobs, 150 MB, under VS_RELEASE_PULL=0 because this pull ignored it)"
+  [ctx have-tool?]
+  (and (not have-tool?) (not (release-pull-off? ctx))))
+
+(defn release-tool-missing
+  "the refusal when the pinned release tool's blob (sha256 `want`) is not in the store `st`"
+  [ctx want st]
+  (str "vs: the pinned release tool " (subs want 0 16) " is not in the store " st
+       (when (release-pull-off? ctx)
+         " and VS_RELEASE_PULL=0 means nothing is pulled; run `vs release pull`, or unset VS_RELEASE_PULL")))
+
 (defn- release-pin-field
   "the second word of the line of toolchain/release.pin whose first word is `k`"
   [text k]
@@ -978,8 +1029,9 @@
    M5 receipt docs/release/receipts/mac-20261206-1702.txt: compiling it on first use AOT-built the front, 1216 C files).
    Its module is a blob of the release store, fetched with the release and sha256-verified, run on the engine's vs-aot
    when that answers from a prebuilt object (VS_AOT_NO_COMPILE=1: 69 otherwise), else on wasmtime, else refused; `/`
-   preopened as `/`. {:exit n :out s}: :out the tool's stdout when `capture`, else it is passed through."
-  [ctx words capture]
+   preopened as `/`. {:exit n :out s}: :out the tool's stdout when `capture`, else it is passed through. With `lock`,
+   each process runs under it (c/heavy-locked)."
+  [ctx words capture lock]
   (let [r (:vsroot ctx)
         st (release-store ctx)
         pinf (str r "/toolchain/release.pin")
@@ -990,9 +1042,9 @@
       (let [pin (fs/read-text pinf)
             want (release-pin-field pin "wasm")
             t (str st "/sha256/" want)]
-        (when-not (fs/file? t) (release-store-run ctx "pull" true))
+        (when (release-tool-pull? ctx (fs/file? t)) (release-store-run ctx "pull" true))
         (cond
-          (not (fs/file? t)) (fail (str "vs: the pinned release tool " (subs want 0 16) " is not in the store " st))
+          (not (fs/file? t)) (fail (release-tool-missing ctx want st))
           (not= (b/file-sha ctx t) want)
           (fail (str "vs: REFUSED: the release tool in " st " has sha256 " (subs (b/file-sha ctx t) 0 16) ", the pin "
                      (subs want 0 16)))
@@ -1004,13 +1056,13 @@
             (when (not= k (release-pin-field pin "direct"))
               (b/errln! ctx "vs: note: toolchain/release.pin predates your edit of release.vs; running the pinned tool (the landing re-pins: bin/vs run toolchain/release-pin.vs pin …)"))
             (let [n (when (fs/file? a)
-                      (h/proc-run (into [a "--host" "--dir" "/::/" t] words)
+                      (h/proc-run (c/heavy-locked (into [a "--host" "--dir" "/::/" t] words) lock)
                                   {:in :inherit :out outm :err :capture
                                    :env {"VS_AOT_NO_COMPILE" "1" "VS_AOT_PROGRESS" "0"}}))]
               (if (and n (not= 69 (:exit n)))
                 (do (b/err! ctx (:err n)) {:exit (:exit n) :out (:out n)})
-                (let [w (try (h/proc-run (into ["wasmtime" "run" "-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y"
-                                                "-W" "max-wasm-stack=67108864" "--dir" "/::/" t] words)
+                (let [w (try (h/proc-run (c/heavy-locked (into ["wasmtime" "run" "-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y"
+                                                              "-W" "max-wasm-stack=67108864" "--dir" "/::/" t] words) lock)
                                          {:in :inherit :out outm :err :inherit})
                              (catch :default _ nil))]
                   (if (and w (not= 127 (:exit w)))
@@ -1020,7 +1072,7 @@
 (defn- release-run!
   "the tool run with `words`, its exit code (stdout passed through)"
   [ctx words]
-  (:exit (release-tool ctx words false)))
+  (:exit (release-tool ctx words false nil)))
 
 (defn- aot-law
   "vs-aot --law: [toolchain-id host] — the host is the host-recipe directory's name before its first `.`"
@@ -1048,14 +1100,17 @@
         stage (str w "/" host)
         _ (fs/rm-rf w)
         _ (fs/mkdirs stage)
-        p (release-tool ctx ["delta-modules" r st d mods] true)
+        p (release-tool ctx ["delta-modules" r st d mods] true nil)
         paths (when (= 0 (:exit p)) (remove (fn [l] (= "" (str/trim l))) (str/split-lines (or (:out p) ""))))]
     (cond
       (not= 0 (:exit p)) 1
       (empty? paths) (do (b/errln! ctx (str "vs: release native: delta " d " has no record module")) 1)
       :else
       (let [bad (keep (fn [m]
-                        (let [o (h/proc-run [(b/aot ctx) "--build" m] {:in :inherit :out :capture :err :capture})
+                        (let [o (h/proc-run [(b/aot ctx) "--build" m]
+                                           ;; with a cross host, every module's C kept for --cross-pack (vs-aot keep_c)
+                                           (cond-> {:in :inherit :out :capture :err :capture}
+                                             cross (assoc :env {"VS_AOT_KEEP_C" "1"})))
                               so (str/trim (or (:out o) ""))
                               msha (fs/stem (fs/basename m))
                               key (b/sha256-hex (str "toolchain:" tid "\nmodule:" msha "\n"))
@@ -1076,19 +1131,69 @@
                   (do (b/errln! ctx (str "vs: release native: " cross " --cross-pack failed")) 1)
                   (release-run! ctx ["native-put" r st d xhost xs]))))))))))
 
+(defn hydrate-prepare-plan
+  "what `vs hydrate` runs after it lays a release, so the first `vs -e` is hot: the install's own prepare step 1 (vs.c
+   prepare: `-e (+ 1 2)` under VS_E_SNAP_SYNC=1 and VS_E_TIER=0) through this tree's bin/vs. The prepared -e snapshot's key
+   holds <cache>/vs/release/delta.forms (vs.c snap_key_deltas), which a hydrate rewrites, so the snapshot the first launch
+   prepared before it is orphaned and the first -e after the hydrate ran on the packed interpreter (MEASURED 2026-12-13 at
+   3298335813a: median 134 ms of 20 fresh processes, vs 18 ms with the evaluator prepared again). nil when `vs upgrade`
+   runs this hydrate (VS_UPGRADE_HYDRATE: vs.c prepares after it) or VS_E_SNAP=0 (no snapshot)."
+  [ctx]
+  (when-not (or (env ctx "VS_UPGRADE_HYDRATE") (= (env ctx "VS_E_SNAP") "0"))
+    {:argv [(str (:vsroot ctx) "/bin/vs") "-e" "(+ 1 2)"]
+     :env {"VS_E_SNAP_SYNC" "1" "VS_E_TIER" "0"}}))
+
+(defn- hydrate-prepare!
+  "runs hydrate-prepare-plan, saying so; a failure is a note, never a failed hydrate (the release is laid)"
+  [ctx]
+  (when-let [{:keys [argv env]} (hydrate-prepare-plan ctx)]
+    (b/errln! ctx "vs: preparing the -e evaluator for the release just laid ...")
+    (let [r (h/proc-run argv {:env env :in :null :out :null :err :null})]
+      (when-not (= 0 (:exit r))
+        (b/errln! ctx (str "vs: the -e evaluator was not prepared (exit " (:exit r) "); the first -e builds it"))))))
+
 (defn hydrate-run
   "`vs hydrate` (and `vs upgrade`'s second step, vs.c): the store pulled (VS_RELEASE_PULL=0 skips it), then the pinned
    release fetched, verified and laid out; a refusal moves nothing. The exit code."
   [ctx]
   (let [r (:vsroot ctx)
         st (release-store ctx)
-        ok (and (or (= (env ctx "VS_RELEASE_PULL") "0") (= 0 (release-store-run ctx "pull" true)))
+        ok (and (or (release-pull-off? ctx) (= 0 (release-store-run ctx "pull" true)))
                 (= 0 (release-run! ctx (into ["hydrate" r st (release-cache ctx)]
                                              ;; this host's delta objects into the engine's prebuilt store (no compile)
                                              (when-let [[_ host] (aot-law ctx)] [(release-prebuilt ctx) host])))))]
     (if ok
-      0
+      (do (hydrate-prepare! ctx) 0)
       (do (b/errln! ctx "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)") 1))))
+
+(defn- release-cut-each!
+  "`vs release cut --each`: one process per phase, as the refreeze (toolchain/release.vs THE CUT IN ONE PROCESS PER
+   DELTA: one process ran the 2 GiB slab out after one delta over main's records, 2026-12-13): cut-plan, then
+   cut-group 0…n-1, each its own process and slab. Each group appends its delta to RELEASE.edn as it is cut (as
+   cut-each did); the first refusal stops the cut there, and cut --each again re-plans over the chain as it stands.
+   VS_HEAVY_LOCK (heavy-lock): each process takes the lock and drops it when it exits — the cut never holds it between
+   groups, so other heavy jobs run in its gaps (flock is not FIFO: a waiting job may go first)."
+  [ctx r st]
+  (let [lock (c/heavy-lock ctx)
+        p1 (if (and lock (not= 0 (:exit (try (h/proc-run ["flock" "--version"] {:in :inherit :out :capture :err :capture})
+                                              (catch :default _ {:exit 127})))))
+             (do (b/errln! ctx (str "vs: REFUSED: VS_HEAVY_LOCK is " lock " and there is no flock(1) on PATH")) {:exit 1})
+             (release-tool ctx ["cut-plan" r st] true lock))
+        o (or (:out p1) "")]
+    (b/out! ctx o)
+    (if (not= 0 (:exit p1))
+      1
+      (let [n (some (fn [line] (let [ws (str/split (str/trim line) #"\s+")]
+                                 (when (and (= (first ws) "RELEASE") (= (second ws) "cut-plan")
+                                            (re-matches #"[0-9]+" (nth ws 2 "")))
+                                   (parse-long (nth ws 2)))))
+                    (str/split-lines o))]
+        (if (nil? n)
+          (do (b/errln! ctx "vs: release cut --each: phase 1 printed no group count") 1)
+          (loop [i 0]
+            (cond (>= i n) 0
+                  (not= 0 (:exit (release-tool ctx ["cut-group" r st (str i)] false lock))) 1
+                  :else (recur (inc i)))))))))
 
 (defn release-run
   "`vs release <verb> …`, the tree and the store filled in; the exit code"
@@ -1098,13 +1203,13 @@
         [v & more] args
         a1 (first more)]
     (case v
-      "cut" (cond (= a1 "--each") (release-run! ctx ["cut-each" r st])
+      "cut" (cond (= a1 "--each") (release-cut-each! ctx r st)
                   a1 (release-run! ctx ["cut" r st a1])
                   :else (do (b/errln! ctx "vs: release cut <library>|--each") 1))
       "delta" (release-run! ctx (into ["delta" r st] more))
       ;; three processes, one image each (toolchain/release.vs THE REFREEZE IN THREE PHASES: one process ran the 2 GiB
       ;; slab out, 2026-12-06); a refusal in any phase moves nothing (RELEASE.edn is written by the last)
-      "refreeze" (let [p1 (release-tool ctx ["refreeze-put" r st] true)
+      "refreeze" (let [p1 (release-tool ctx ["refreeze-put" r st] true nil)
                        o (or (:out p1) "")]
                    (b/out! ctx o)
                    (if (not= 0 (:exit p1))
@@ -1118,7 +1223,7 @@
                          (not= 0 (release-run! ctx ["refreeze-again" r st h])) 1
                          :else (release-run! ctx ["refreeze-commit" r st h])))))
       "base" (if a1 (release-run! ctx ["base" r a1 st]) (do (b/errln! ctx "vs: release base <a.b.c>") 1))
-      "check" (release-run! ctx ["check" r])
+      "check" (release-run! ctx (if (= a1 "--caps") ["check" r "--caps"] ["check" r]))
       "status" (release-run! ctx ["status" r (release-cache ctx)])
       ;; the landing's mark: deltas 1…n are in this pair (default: the tree's shipped pair)
       "pair" (release-run! ctx ["pair" r (or a1 (b/file-sha ctx (b/artifact ctx)))])
@@ -1142,6 +1247,8 @@
       :build (build-run ctx (:args p))
       :dist (dist-run ctx (:args p))
       :bench (bench-run ctx (:args p))
+      :prove (prove-run ctx (:args p))
+      :recheck (recheck-run ctx (:args p))
       :release (release-run ctx (:args p))
       :hydrate (hydrate-run ctx)
       :eval (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :eval (:args p) false))

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rng-wparse
 source src/vs/jit_wasm.vs
 span sha256:d88c608a356057ee36ba8409d020b33ba17c6c9076bdae2a8d11cffea232d702 516
-module fn fn.wasm sha256:7e81bea9e0d8ab74da4dcf79e54d35245415054489726ce052bf62c953dac4c5 2118 kind=1
+module fn fn.wasm sha256:5e6a1d5ffcafc777ff3f357716e78473d167b4e12ec6e0d5aefb00a9e7d3d9b2 2140 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rng-env"
@@ -13,8 +13,9 @@ leaf fn 6 "less-than"
 leaf fn 7 "identity"
 leaf fn 8 "less-or-equal"
 leaf fn 9 "greater-or-equal"
+leaf fn 10 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-rng-mk
 inline vs.jit-wasm/w5-rng-pow10
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

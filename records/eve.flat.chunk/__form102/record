@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form102
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:08e9e40c5e6ccb36626e859c1d9757440a51b8869948a56eb23bcf7c45d60bd0 3262
+module meta meta.wasm sha256:a439779e46918c66fa6e9f8ae6c67f49c6553824e86b9fdb2947f34dcf16eddc 484 kind=0
+leaf meta 0 "eve.flat.chunk/header-ctx"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

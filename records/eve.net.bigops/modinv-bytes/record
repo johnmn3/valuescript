@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bigops/modinv-bytes
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:cb59406316ada31bd62d7cfc97fa4d2160632722bce26401d03ba3fb02f4540a 138
-module meta meta.wasm sha256:71eada716dbb332f396174772d8ee17b363412d1f49a9cbe2c91fc749df1bf3b 763 kind=0
-module fn fn.wasm sha256:a5956a2d627adbc562d9182e02d014ee3e2b9e2a0cddbd6d2655b9eb0f608668 952 kind=1 arity=67
+module meta meta.wasm sha256:6948b55be45389a8fb355d112ad0bf7fac5714c79c29180b34ff57fcb5a7a13b 773 kind=0
+module fn fn.wasm sha256:bf62f0274c2261574b9f8061bf086058dd69d9691d0ac12fac24b336f4b526fa 1069 kind=1 arity=67
 leaf meta 0 "eve.net.bigops/modinv-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,15 +16,17 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ops"
 leaf meta 10 "\x01a"
 leaf meta 11 "\x01n"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:from-be"
-leaf fn 3 "get"
-leaf fn 4 "\x02:to-be"
-leaf fn 5 "\x02:modinv"
-leaf fn 6 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "\x02:to-be"
+leaf fn 6 "\x02:modinv"
+leaf fn 7 "vs.core/char-count"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

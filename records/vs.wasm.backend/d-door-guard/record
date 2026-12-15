@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-door-guard
 source src/vs/wasm/backend.vs
 span sha256:ab7cbfb74015b1a07f9e1e1eb66a71df3ad45ede296fad33c787992fb812fd25 538
-module fn fn.wasm sha256:2016f6c4de46ea725fb5d259351a70c0553d1c70f5ca31d917182be6587545d9 1458 kind=1
+module fn fn.wasm sha256:ffb141e501fa9217fb288ab5b993993863242f46c00aab8325d5f9f8712c7260 1228 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-door-leaf"
 leaf fn 2 "values-equal"
@@ -16,13 +16,8 @@ leaf fn 9 "vs.reader-host/sym"
 leaf fn 10 "vs.wasm.backend/d-door-dbl?"
 leaf fn 11 "vs.compiler-utils/dsl-list6"
 leaf fn 12 "vs.wasm.backend/d-door-arr?"
-leaf fn 13 "args"
-leaf fn 14 "vs.jit-wasm/ir-get"
-leaf fn 15 "vs.jit-wasm/ir-count"
-leaf fn 16 "vs.wasm.backend/d-door-guard"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+leaf fn 13 "vs.wasm.backend/d-door-guard"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

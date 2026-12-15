@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/__form86
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9948cc33ea5c17c7c00d615fba67d28c05885c88a1ca74f87f87d0eaa8f1eb00 509
+module meta meta.wasm sha256:7e7464f4d178210c626b43a09a506f6cd3c173abba18f96a6880efba880a11ee 490 kind=0
+leaf meta 0 "eve.flat.chunk/write-keys-node!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -74,5 +74,5 @@ b0+3300 2 8 16 8 115
 b0+3339 2 8 11 8 116 vs.wasm.encode/lst
 b0+3548 2 3 5 8 118 vs.wasm.encode/lst
 b0+3554 2 3 10 8 117
-b0+3576 2 3 5 8 118 vs.wasm.encode/lst
-b0+3785 0 0 0 0 0
+b0+3568 2 3 5 8 118 vs.wasm.encode/lst
+b0+3777 0 0 0 0 0

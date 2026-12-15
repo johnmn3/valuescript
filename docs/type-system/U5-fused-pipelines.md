@@ -1,0 +1,415 @@
+# U5 — Fused pipelines: the skeleton
+
+Written 2026-12-11 (ET) on valuescript main `73cc31ba0f2`, branch `claude/brave-babbage-fnyrq0`, for unit 5 of
+[`PLAN.md`](PLAN.md). Every file:line below was read this session. Nothing here was run: no number in this document is a
+measurement of mine, and every baseline is cited or marked "unmeasured: phase 0 receipt". The tests are
+`test/xfail/type-system/u5/*_test.vs`; the gap ids are `TS-U5.1` … `TS-U5.6`.
+
+## 0. The unit in one paragraph
+
+A pipeline is a source, a list of stages and one sink, written in any of Clojure's spellings: `(into [] (comp (map f)
+(filter p)) xs)`, `(->> xs (map f) (filter p) (reduce +))`, `(transduce xf rf init xs)`, a `sequence` or `eduction`
+reduced once, a lazy chain read by one terminal in the same form. Unit 5 compiles each one to **one loop**: the source
+read by a cursor its type chooses at compile time, every stage inlined into the loop body, `reduced` carried as a local
+tag, and **no allocation but the sink's** (and whatever the program's own stage fns build). Fusion is decided from
+types, not head names: unit 1 says what the source and the stage fns are, unit 3 says whether each stage's effect row
+lets fusion reorder it against the chunked lazy order, and whether the sink's accumulator and the source value are
+owned. Every fused site emits a **certificate**, the list of fusion laws applied with their instantiations, which unit
+7's checker replays and whose laws unit 6 proves over VsM. Unit 5 builds on the fused fold that exists (analyzer.vs F1
+and its emitter in macros.vs); it does not retire any shape pass (that is unit 8).
+
+The plan's row, verbatim (`PLAN.md` §8):
+
+> | 5 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | 9–14 µs and 1.2–2.1 KB per element → the loop floor plus the sink's own cost |
+
+## 1. What exists today
+
+### 1.1 The fused fold, F1 (the thing U5 grows from)
+
+F1 is a shape pass that already fuses most of §5's spellings into one loop. U5 keeps its walk and emitter and replaces
+its *gates* (purity by head names, cursor by run-time door) with typed decisions.
+
+| piece | where | what it does today |
+| --- | --- | --- |
+| the hook order | `src/vs/analyzer.vs:16324-16351` (`auto-walk-analyze`) | per root form: KSR → F5 / F6 C9 → ZH (which holds zh-sp) → **F1** (`f1-walk-top`, :16349) → the `->>` arrow walk (:16351) → `vs-analyze` |
+| the trigger and gates | `analyzer.vs:6951-6990` (the F1 header) | sites: `(reduce F INIT CHAIN)`, `(transduce XF F INIT X)`; THE SYMBOL CHECK; THE PURITY GATE ("reduce only … transduce … needs no gate", :6986-6987); `VS_F1=0` (:6988-7000) |
+| purity | `f1-purity` :7346, `f1-arg-purity` :7376, `f1-step-pure?` :7703 | a namespace-aware head-name inference; a call of a local is unknown |
+| step kinds | `f1-step-kind` :7678 (map filter remove keep), `f1-step-kind-x` :7690 (+ take-while take take-nth map-indexed mapcat) | |
+| site readers | `f1-site0` :7855, `f1-site` :7984 (the plain-source gate :7959, mapcat gate :7971), `f1-view-site` :7751 (reduce over `eduction` / `sequence`), `f1-into-form` :7785 (`(into [] XF X)` → `(persistent! (transduce XF conj! (transient []) X))`), `f1-transduce3` :8452, `f1-into2` :8469, `f1-sink` :8514 (count / first / some; "Not vec", :8503), `f1-reduce2` :8554 | a site is the vector `[mode F INIT kinds fns X]` |
+| the walk | `f1-walk` :8823, `f1-walk-top` :8887; `par-or-emit` :8819 → `f1-emit` :8363 | not entered: quote / `no-fuse` / `is` / `are` / `assert` / a user macro call (:8831-8837); so a site inside a `deftest` body is never walked |
+| the emitter | `src/vs/macros.vs:3215-3246` (THE SPEC: `[mode F INIT kinds fns X direct k helper bodies]`), `auto-walk-fold` :3951 | one site = a chain of **run-time doors** (:3994-4003): `prog-h-line-parts` (arm 1), `rt-indexed?` (arm 2, `-f1-arm2` :3840), `rt-range-parts` (arm 4), else the seq walk (arm 3, `-f1-arm3` :3856); BODY per stage (`-f1-body` :3688); BETA of fixed-arity fn literals (:3244-3246) |
+| early exit today | `macros.vs:3239-3242` | the last step is `(let [a (F acc v)] (if (reduced? a) (unreduced a) (recur nxt a)))`: a `reduced` answer is an RDCD frame tested after every call of F |
+
+### 1.2 The other passes U5 meets
+
+- **THE COUNTED RANGE**, `analyzer.vs:5828-5896` (arm at :6826): `(doseq [B (range N)] …)` is a counting loop; MEASURED
+  there 6,468 → 12.2 ns and 5.57 → 0 allocations a unit (its header, :5838-5840).
+- **THE LINE SOURCE**, `analyzer.vs:5785-5827` (arm at :6823): a `(line-seq x)` consumed by reduce / transduce / into /
+  run! / doseq reads the reader's lines straight off its stream.
+- **zh-sp, THE LAZY SPINE**, `analyzer.vs:12907-12918` (site `zh-sp-site` :13338): a singly-consumed lazy chain is
+  rewritten to releasing variants so the walk frees as it goes. It runs inside ZH, before F1.
+- **F6 C9**, `analyzer.vs:11212-11228`: the automatic parallel reduce site; it runs ahead of F1 and rebinds the source
+  (the note at `f1-view-chain`, :7804-7810). U5 must keep C9's ordering (C9 reads the stages' purity through
+  `f1-step-pure?`, :11220).
+- **The `->>` hook**, `analyzer.vs:6887-6950` (THE WHOLE-PROGRAM HOOK) and `macros.vs:2988` (`expand-auto-thread-last`):
+  a reduce-shaped `->>` is claimed by F1 (with its purity gate); every other `->>` becomes `auto>>`, whose grouping
+  `transducify-thread` (`macros.vs:2792`) asks `is-transducible?` (:8901), a head-name test with **no purity read**.
+- **`purity-infer`**, `macros.vs:8837`: reads names without their namespace (F1's own note, analyzer.vs:6979-6982).
+
+### 1.3 The run-time library the loop calls into
+
+- `reduce`: `src/vs/core.vs:7400` (`prog--reduce--3`; a generator carrier by kind at :7381, a map by
+  `prog-h-reduce-map` :7507, a string / list by kernel rows); `rt-range-parts` :7282.
+- `reduced` is already a tag frame: a one-slot FORM of typekey 'RDCD', `core.vs:7538-7543`; the tally frees it as a
+  value form (the comment at :7521-7522).
+- `transduce`: `core.vs:15157` → `prog-h-transduce` :15167 (the composed step reduced natively; the stage runner
+  `prog-h-hof-xfstep` :7851 over `prog-h-hof-xfprep` :7794). `sequence/2` :8319 (the view, `prog-h-lzxfpull` :8125,
+  `prog-h-lzxf` :8141); `into/3` :8327; `eduction` :15223.
+- **The map's step, no MapEntry copy for `reduce-kv`**: `program_runtime.vs:94373-94382` (`rt_map_reduce_kv`, mode 0
+  `(f acc k v)`, mode 1 `(f acc entry)` mints a MapEntry per step with `ment`), over `hamt.vs:3093-3120`
+  (`hm_cur_init` / `hm_cur_next`: each step mints the key image; the cursor is a 512-byte call-local work block).
+- **The builder a sink fills**: `rt-accnew` `program_runtime.vs:29979`, `rt-accpush` :29980, `rt-accvec` :29984
+  (`accvec` :23786: one `vec_from_offs` over the slots), **`rt-acc-sized`** :30768 ("a fresh EMPTY builder whose data
+  block has room for n items … never zeroed") — preallocation needs no kernel change. `transient` of a vector is
+  `(prog-h-cat (rt-accnew) c)` (`core.vs:14618-14620`); `persistent!` :14633.
+
+### 1.4 What is stale in the cited baselines
+
+The plan's row cites `docs/transducers-from-the-ground-up.md` §0 item 3, measured 2026-11-05 on pair `e000a1ff8`.
+Since then F1 fuses `transduce`, the reduced view and `(into [] XF X)` (`test/vs/tatwd_d3_bars_test.vs:1-9`), the doc's
+own D3 table re-reads `sequence` at 14,026 ms and `transduce` at 5,667 ms for 10^6 on CP17
+(`transducers-from-the-ground-up.md:861`), and `reduce` over a map no longer copies the entries (§1.3). So the 9–14 µs
+/ 1.2–2.1 KB band is the 2026-11-05 tree's; the current rows are **unmeasured: phase 0 receipt**.
+
+## 2. Interfaces
+
+### 2.1 What U5 consumes (owners: U1, U3; the names are theirs to fix)
+
+U1's and U3's specs (`docs/type-system/U1-*.md`, `U3-*.md`) were not present when this was written. U5 needs exactly
+these facts; whatever names U1 and U3 publish replace the placeholder names here, with the same contracts.
+
+| fact | owner | placeholder | contract U5 relies on |
+| --- | --- | --- | --- |
+| the type of a form at a walk position | U1 | `(ty-of form env)` | a type term, or `Any` with a reason. U5 reads: `Vec a`, `List a`, `Map k v` (a plain hash map, `prog-h-kv-map?`'s class, `core.vs:7500`), `SortedMap`, `Set a`, `Str`, `Range Long` with its three parts when they are forms, `LineRange`, `LazySeq a`, `Gen kind`, and class membership `Counted`, `Reducible` |
+| a stage fn's identity | U1 | the type of `(map f)` carries `f`'s identity (PLAN §5 "the defunctionalized form") | a qualified var, a fn literal (its form), or `:local` |
+| a fn's effect row | U3 | `(row-of fn-form env)`; a callee's from its record summary | a set over `#{:alloc :read-cell :write-cell :throw :io :spawn}` plus capability labels (U4); `#{}` is pure |
+| ownership of a value at a use | U3 | `(own-of form env)` | `:owned` (fresh, this use is its only one), `:borrowed` (read here, held by another), `:shared` (escapes: returned, stored, captured, used twice, passed to an unknown callee) |
+| a parameter's use in a fn literal | U3 | `(param-use fn-form i)` | `:borrowed-read` when the parameter is only read (destructured, `key`, `val`, `nth` 0 / 1, `first`, `second`), else `:escapes` |
+| unboxed element and accumulator locals | U2 (soft) | the rung's class codes today | a Long / Double local stays a wasm local; until U2 lands, the rung (`jit_wasm.vs`) keeps F1's numeric accumulator unboxed as today (analyzer.vs `f1-nored-f` :7835) |
+
+### 2.2 The pipeline IR (owner: U5; `analyzer.vs`, a new section "THE PIPELINE (U5)" after `f1-walk-top`, :8887)
+
+One site is one map. It is the analyzer's working value **and** the certificate's body.
+
+```clojure
+{:vs/pipeline 1
+ :site    3                            ;; f1-sites' number in its top-level form (analyzer.vs f1-emit :8382)
+ :ctx     :into                        ;; :reduce :reduce2 :transduce :into :count :first :some :every :view-reduce :run
+ :source  {:form xs :cursor :vec :type (Vec Long) :counted :static}
+          ;; :cursor  :vec :range :map-kv :str :list :lines :gen :seq :dispatch
+          ;; :counted :static | :run-time | false
+ :stages  [{:kind :map    :fn clojure.core/inc :row #{} :keeps-count true}
+           {:kind :filter :fn clojure.core/even? :row #{} :keeps-count false}]
+          ;; :kind  :map :filter :remove :keep :mapcat :take :take-while :take-nth :map-indexed
+          ;; :fn    a qualified symbol, (fn …) as written, or :local
+ :sink    {:kind :vector :rf clojure.core/conj! :init [] :owned true :prealloc :none :completion false}
+          ;; :kind     :scalar :vector :set :map :none (a read-only consumer, §2.6)
+          ;; :prealloc :source-count | :if-counted | :none
+ :exit    :none                        ;; :none | :tag (reduced is a local) | :frame (an RDCD frame tested per call)
+ :legal   {:context :element :rule :element-context}
+          ;; :context :element (transduce, into/3, eduction reduced, run!) | :chunked (a lazy chain, sequence)
+          ;; :rule    :element-context | :silent-stages | :throwing-stages-silent-rf
+ :laws    [[:law/cursor {:kind :vec}]
+           [:law/reduce-map {:stage 0}]
+           [:law/reduce-filter {:stage 1}]
+           [:law/into-transient {}]
+           [:law/owned-sink {:premise [:owned :sink]}]]}
+```
+
+A refused site is `{:vs/pipeline 1 :site k :refused <reason> :form <form>}`; the reasons are `:impure-stage` (with
+`:stage i :row …`), `:shared-source`, `:unknown-step`, `:shadowed-head`, `:no-fuse`.
+
+### 2.3 Functions U5 adds (owner U5, all in `analyzer.vs` unless named)
+
+| function | hooks into | does |
+| --- | --- | --- |
+| `pl-on?` | read like `f1-on?` (`analyzer.vs:6992`) | `VS_PIPE=0` turns the typed planner off: every site takes F1's path exactly as today (the A/B switch for §5's measurements) |
+| `pl-plan [site locals ns env]` | called from `f1-walk` (:8823) where it now calls `f1-site` / `f1-into-form` / `f1-sink` / `f1-reduce2` / `f1-transduce3` / `f1-into2`; their readers stay the syntax front | builds the IR of §2.2 from F1's site vector plus U1's and U3's facts, or a refusal |
+| `pl-cursor [x env]` | U1's `ty-of` | the source's `:cursor` and `:counted` (§2.4) |
+| `pl-legal [ir env]` | U3's `row-of` | the legality rule (§2.5); replaces `f1-step-pure?` (:7703) **on the U5 path only** (C9 keeps calling `f1-step-pure?` until unit 8) |
+| `pl-sink [ir env]` | U3's `own-of` | the sink rules (§2.6) |
+| `pl-exit [ir]` | — | `:tag` when F is a beta-reducible fn literal whose `(reduced e)` calls are all in tail position, else `:frame` (§2.7) |
+| `pl-laws [ir]` | — | the certificate's `:laws` (§2.8), in application order |
+| `pl-spec [ir]` | `f1-emit` (:8363) | F1's SPEC plus three trailing elements: `cursor` (a string), `sink` (a vector form), `exit` (a string); F1's ten stay where they are |
+| `pl-why-off! [reason detail]` | `f1-why-off!` (:7655), under `VS_RUNG=why` | prints `PIPE-OFF <qualified-top> <reason> <detail>` |
+| `pipeline-explain` (a macro, `macros.vs`, beside `expand-auto-explain` :1488) | the U5 walk | `(pipeline-explain FORM)` answers, quoted, the vector of the IR maps of every site in FORM, in walk order, as the walk plans them at that position — FORM is never evaluated. Unwalked (a compiler namespace, `VS_PIPE=0`), it answers `[{:vs/pipeline 1 :refused :not-walked}]`. The walk's trigger (`f1-has?`, :7597) also fires on a form holding it |
+| `auto-walk-fold` (`macros.vs:3951`), extended | — | reads the three new SPEC elements: one arm per known cursor, the door chain (:3994-4003) only for `:dispatch`; the sink's builder; the exit tag (§2.9) |
+| record line `pipeline <k> <edn>` | the record channel U1 defines for its summary lines (`src/vs/toolchain/records.vs:1886`, `record-text`, is where every record line is written) | one line per fused or refused site of the definition, in site order, the IR map printed on one line |
+
+### 2.4 Cursors, by the source's type
+
+| U1 type of the source | `:cursor` | loop | `:counted` |
+| --- | --- | --- | --- |
+| `Vec a` | `:vec` | arm 2 alone: count hoisted, `(nth s i)` (`-f1-arm2`, macros.vs:3840) | `:static` |
+| `(range A E S)` written in the site, Long parts | `:range` | the counting loop over the forms A, E, S — **no carrier is built** (THE COUNTED RANGE's shape, analyzer.vs:5830-5834) | `:static` |
+| `Range Long` as a value | `:range` | arm 4 alone, `rt-range-parts` read once (core.vs:7282) | `:static` |
+| `Map k v` (plain hash) | `:map-kv` | §2.10 | `:static` |
+| `Str` | `:str` | the kernel walk `rt-reduce-str` with the fused body as its fn (core.vs:7437) | `:static` |
+| `List a` | `:list` | `rt-reduce-list` likewise (core.vs:7439-7440) | `:static` |
+| `LineRange` | `:lines` | arm 1 (F1's helper, unchanged) | false |
+| `Gen :iterate` written `(iterate f x)` in the site, f silent | `:gen` | `(loop [x X …] … (recur (f x)))` — no carrier | false |
+| `LazySeq a`, other generators | `:seq` | arm 3, the seq walk | false |
+| `Any`, a type variable (a defn's parameter at its generic entry) | `:dispatch` | F1's door chain as today | `:run-time` |
+
+### 2.5 When fusion is legal
+
+Fusion changes when a stage runs relative to the reducing fn: a lazy chain over a chunked source realizes 32 source
+items of `(map g …)` before F sees the first (`test/vs/pkt_a4_lazy_test.vs:52-61` pins it). Let *silent* be an effect
+row within `#{:alloc}` (a fresh allocation nobody else can see).
+
+1. **Element contexts need no gate.** `transduce`, `into` with a transducer, `run!` with one, and a reduce of an
+   `eduction` apply the stages to one element at a time in Clojure too (F1's own reading, analyzer.vs:6986-6987, :7744-7745).
+   `:rule :element-context`.
+2. **A chunked context fuses when every stage is silent** — then whatever F does, no observer can tell how far ahead
+   the stages ran. `:rule :silent-stages`.
+3. **A chunked context fuses when every stage's row is within `#{:alloc :throw}` and F's row is within
+   `#{:alloc :read-cell}`** — the first exception thrown is the same element's in both orders, and F cannot throw or
+   write first. `:rule :throwing-stages-silent-rf`.
+4. Otherwise the site is refused `:impure-stage`, and runs as written: the lazy chain keeps Clojure's chunk order.
+5. The non-reduce `->>` (`auto>>`, macros.vs:2988) takes the same rule: a chain whose stage rows fail rule 2 or 3 is
+   left as plain threading, because `sequence` buffers 32 **outputs** where the lazy HOFs realize 32 **source items**
+   (`transducers-from-the-ground-up.md` §5.3, `pkt_a4_lazy_test.vs:52-61`). Today `transducify-thread` fuses it by
+   head name (`is-transducible?`, macros.vs:8901).
+6. `no-fuse`, a user macro call, `is` / `are` / `assert` are not entered (as `f1-walk`, :8831-8837).
+
+### 2.6 The sink
+
+| sink | when | allocation |
+| --- | --- | --- |
+| scalar: `reduce` / `transduce` with a scalar F, `count`, `first`, `some`, `every?` | always | none: the accumulator is a local (unboxed per U2; today the rung, `f1-nored-f`) |
+| `:vector`: `(into T XF X)`, `(into [] CHAIN)`, `mapv`, `filterv`, `(persistent! (transduce XF conj! (transient T) X))` | T's value is `:owned` (an empty or literal vector, or a fresh call result) — the builder never escapes, so `transient` / `persistent!` are elided (`:law/owned-sink`) | one builder: `(rt-acc-sized n)` when `:counted` is `:static` and every stage keeps the count (`map`, `map-indexed`), `(if (counted? s) (rt-acc-sized (count s)) (rt-accnew))` when `:run-time`, else `(rt-accnew)`; then `rt-accpush` per output and one `rt-accvec`. A non-empty T seeds it as `transient` does (`prog-h-cat`, core.vs:14620); T's metadata is put back as `into` does |
+| `:set`, `:map`: `(into #{} …)`, `(into {} …)`, `frequencies` | as `:vector` | one transient set / map, `persistent!` once |
+| `:none`: a sink read only once by `count` or by another pipeline (`(count (into [] XF X))`, `(mapv f (filterv p X))`) | the inner sink is `:owned` and its one consumer only reads it | the outer pipeline's sink alone (`:law/sink-source`); this is PLAN §5's "a sink whose consumer only reads it may not be built at all" |
+| T `:shared`, or a sink U5 does not know | — | refused; F1 / the library as today |
+
+The claim, stated exactly: **allocations(pipeline, n) = allocations(sink over the same outputs) + Σ allocations of the
+program's own stage-fn bodies**. PLAN §5 states it without the second term; a stage fn that builds a value
+(`(mapcat (fn [i] [i i]))`, `partition-all`'s chunks: Table C rows `mapcat-xf`, `partition-all-xf`) allocates by its
+own body, and the certificate's stage rows say so.
+
+### 2.7 Early termination
+
+- `take n`, `take-nth`, `map-indexed`: a counter local (F1's counted steps, analyzer.vs:7694-7697).
+- `take-while`, `first`, `some`, `every?`: the loop exits with the accumulator / value.
+- A beta-reducible F (`-f1-beta`, macros.vs:3275) whose `(reduced e)` occurrences are all in tail position: each
+  becomes the loop's exit with `e` — no RDCD frame is built and nothing is tested per element (`:exit :tag`,
+  `:law/reduced-tag`).
+- Any other F: today's test after each call (`:exit :frame`, macros.vs:3239-3242).
+- `transduce`'s completion `(F r)` runs exactly once after an early exit, as `prog-h-transduce` does (core.vs:15151-15153).
+
+### 2.8 The certificate (for unit 7's checker and unit 6's laws)
+
+The `:laws` vector of §2.2: `[law-name instantiation]` pairs, in the order the planner applied them, each
+instantiation naming the stage index, the cursor kind, or the premise it rests on. A premise is a fact unit 7 re-checks
+against the record summaries: `[:row <stage-i> <row>]`, `[:owned <binding-or-:sink>]`, `[:borrowed-read <fn> <param>]`,
+`[:counted <static|run-time>]`, `[:context <element|chunked>]`. The law names, one theorem each for unit 6:
+
+| law | statement (over the reduce form; `rf` the downstream step) | premise |
+| --- | --- | --- |
+| `:law/cursor` `{:kind k}` | `(reduce rf i s)` = the loop over `k`'s cursor of `s` | `s : k`'s type |
+| `:law/thread-last` | `(->> x f…)` = its thread-last expansion | syntactic |
+| `:law/transduce` | `(transduce xf f i c)` = `(f (reduce (xf f) i c))` | — |
+| `:law/xf-comp` | `((comp a b) rf)` = `(a (b rf))` | — |
+| `:law/reduce-map`, `-filter`, `-remove`, `-keep`, `-mapcat`, `-take`, `-take-while`, `-take-nth`, `-map-indexed` | `(reduce rf i (map g c))` = `(reduce (fn [a x] (rf a (g x))) i c)`, and so on per kind | the legality rule of §2.5 for a chunked context |
+| `:law/view-reduce` | `(reduce rf i (eduction xf… c))` / `(sequence xf c)` reduced once = `(transduce (comp xf…) (completing rf) i c)` | `sequence`: rule 2 or 3 |
+| `:law/beta` | a fixed-arity fn literal applied = its `let` | `-f1-beta`'s conditions |
+| `:law/reduced-tag` | a tail `(reduced e)` of an inlined rf = the loop's exit with `e` | `:exit :tag` |
+| `:law/into-transient` | `(into T xf c)` = `(persistent! (transduce xf conj! (transient T) c))` (Clojure 1.12 into/3) | T editable |
+| `:law/owned-sink` | `transient` / `persistent!` of a builder no one else holds = the builder itself | `[:owned :sink]` |
+| `:law/prealloc` | a builder's initial capacity is unobservable | — |
+| `:law/entry-elide` | `(g (map-entry k v))` = `g'` of `k v`, `g'` reading the key and value directly | `[:borrowed-read g 0]` |
+| `:law/sink-count`, `-first`, `-some`, `-every`, `:law/reduce2` | F1's rewrites (analyzer.vs:8495-8501, :8438-8448) | — |
+| `:law/sink-source` | a pipeline whose source is an owned sink read once = one pipeline | `[:owned <inner>]` |
+
+### 2.9 The emitted loop
+
+`auto-walk-fold` emits, for a known cursor, exactly one of today's arms with the door removed:
+
+```clojure
+;; :vec, sink :vector, :prealloc :source-count, stages [map g] — before the door chain, after:
+(let [s X n (count s)]
+  (vs.core/rt-accvec
+    (loop [i 0 b (vs.core/rt-acc-sized n)]
+      (if (< i n)
+        (let [x (nth s i) y (g x)] (recur (inc i) (vs.core/rt-accpush b y)))
+        b))))
+
+;; :range written (range E), sink scalar +, stages [map g, filter p], exit :tag for F a literal
+(let [e E]
+  (loop [x 0 acc INIT]
+    (if (< x e)
+      (let [y (g x)] (if (p y) (recur (inc x) (+ acc y)) (recur (inc x) acc)))
+      acc)))
+```
+
+BODY per stage is `-f1-body`'s (macros.vs:3688) unchanged; `:exit :tag` replaces the last step's `(reduced? a)` test
+with the beta-reduced F whose tail `(reduced e)` positions are written as the loop's value `e`.
+
+### 2.10 The map cursor
+
+Step 5a (no kernel change): a `:map-kv` source whose first stage fn (or F, for a step-less reduce) reads its entry
+parameter `:borrowed-read` is emitted as `(vs.core/rt-map-reduce-kv (fn [acc k v] BODY) INIT s 0)` — mode 0, the kernel's
+cursor, no MapEntry (program_runtime.vs:94373-94382); the entry's destructuring / `key` / `val` / `nth 0 1` in the stage
+read `k` and `v`. One call of the body a step remains. Any other stage keeps the entry: mode 1, one MapEntry a step
+(an entry that escapes into the sink must be one: `(into [] (map identity) m)` answers MapEntries).
+
+Step 5b (a kernel landing, only if 5a's measured row says the per-entry call is the remaining cost): export the
+cursor (`hm_cur_init` / `hm_cur_next`, hamt.vs:3108-3120) to programs so the body is inlined. The cursor block is
+today a call-local work block (program_runtime.vs:94377-94378, rule 12); an inlined one lives across user code that
+can throw, so it must be a value the scope frees (a FORM kind with a tally row, as RDCD has), never a scratch the throw
+leaks — open question 3.
+
+## 3. The work, in dependency order
+
+Steps 1–8 are one change list to `analyzer.vs` and `macros.vs`, frozen before one probe pair (rule 22;
+`docs/procedure.md` §1; THE SESSION does not reach the analyzer's own compile, `docs/escape-analysis-ARCHAEOLOGY.md`
+"Notes from building on it"). A step marked *Probe pair* reaches the compiler only through it; each step names the
+test it turns green **on that probe pair**. A step whose test stays red there is a named producer defect, fixed before
+the landing, not a second build planned in advance (rule 22). The landing follows the probe pair. Step 9 is a separate
+kernel landing and is optional. Step 0 (`VS_PIPE` unset) reads F1's current rows because `VS_PIPE` does not exist
+until step 1; after the probe pair, `VS_PIPE=0` reproduces them.
+
+0. **Measure** (no code). Run the restored benches `test/perf/pipelines/xf_bench.vs`, `xf_bench2.vs`, `xf_bench3.vs`
+   (the coordinator restores them from `ebbdac9e7:bench/xf/`) on the current pair, with `VS_PIPE` unset (= F1 today)
+   and the rows in §5; add the two rows U5's bar needs: `sink-alone` (the outputs of `into-xf` pushed into one builder,
+   sealed once) and `sink-alone-sized`. Record them in `docs/receipts/2026-12-11-type-system-phase0/`. Expected delta:
+   stated from this measurement, rule 18.
+1. **The IR and the explain macro.** `pl-plan`, `pl-cursor` (reading U1's `ty-of`; `:dispatch` when U1 answers
+   `Any`), `pl-laws`, the IR of §2.2, `pipeline-explain` and the trigger. No emission changes: every site still
+   lowers through F1. Green: `u5_certificate_test.vs` the-ir-names-source-stages-and-sink, any-source-dispatches.
+   *Probe pair.*
+2. **Legality from effect rows** (§2.5): `pl-legal` over U3's `row-of`, in place of `f1-step-pure?` on the U5 path;
+   the `auto>>` grouping (`transducify-thread`, macros.vs:2792) asks the same rule through a predicate the analyzer
+   passes. Green: `u5_legality_test.vs` an-impure-stage-keeps-the-chunked-order, an-element-context-interleaves,
+   a-threaded-chain-with-an-impure-stage-realizes-a-chunk; `u5_certificate_test.vs` impure-stages. *Probe pair.*
+3. **One arm per cursor** (§2.4, §2.9): `pl-spec`'s cursor element; `auto-walk-fold` emits the one arm; `(range …)`
+   and `(iterate f x)` written in the site build no carrier. Green: `u5_early_exit_test.vs`
+   early-exit-costs-what-it-reads; `u5_sink_only_test.vs` scalar-sinks-allocate-nothing-an-element. *Probe pair.*
+4. **The sinks** (§2.6): owned builder, `rt-acc-sized`, the set / map sinks, the read-only consumer. Green:
+   `u5_sink_only_test.vs` the-vector-sink-is-the-only-allocation, a-set-sink-builds-one-set,
+   a-read-once-sink-is-never-built.
+   *Probe pair.*
+5. **The map cursor, step 5a** (§2.10): `:law/entry-elide` over U3's `param-use`. Green: `u5_map_entries_test.vs`.
+   *Probe pair.*
+6. **`reduced` as a tag** (§2.7): `pl-exit`, the emitter's tail rewrite. Green: `u5_certificate_test.vs`
+   reduced-is-a-tag-for-a-literal-rf; `u5_early_exit_test.vs` a-literal-rf-stops-without-a-frame. *Probe pair.*
+7. **Laziness**: a let-bound chain whose one use is one terminal in the same form is a site (U3's `own-of` answers
+   `:owned`; PLAN §5 "a lazy chain read by one terminal in the same form"); a source `:shared` by U3 (returned, stored,
+   captured, read twice) is refused `:shared-source` and the chain is the library's, untouched. Green:
+   `u5_legality_test.vs` an-escaping-lazy-seq-stays-lazy; `u5_certificate_test.vs` an-escaping-source-is-refused.
+   *Probe pair.*
+8. **Certificates into records**: the `pipeline` record line through U1's channel. Green: unit 7's record check
+   (TS-U5.6), not a VS test. *Landing* (the records of every fused definition change).
+9. **Optional kernel landing, step 5b** (§2.10), only on step 0's / step 5's measurement.
+
+## 4. The tests
+
+All under `test/xfail/type-system/u5/`. Every site sits in a top-level `defn`: the walk enters a defn's body, never a
+`deftest`'s or an `is`'s (`analyzer.vs:8831-8837`; `tatwd_d3_bars_test.vs:40`). Allocation counts use
+`vs.core/start-alloc-tracking` / `stop-alloc-tracking` (`core.vs:1333`), as `test/vs/escape_analysis_test.vs` does.
+Per-element claims are made as differences between two sizes, so a call's constant cost cancels; the outputs stay below
+4,096 so no number box enters a count (the box table, `transducers-from-the-ground-up.md` §4.4 item 3).
+
+| file | gap | deftest | asserts | green at step |
+| --- | --- | --- | --- | --- |
+| `u5_sink_only_test.vs` | TS-U5.1 | the-vector-sink-is-the-only-allocation | `(into [] (comp (map inc) (filter even?)) v)` and `(into [] (map inc) v)` allocate exactly what `sink-alone` (the outputs pushed into one builder, unsized / sized, sealed once) allocates, per element and within 4 blocks absolutely | 4 |
+| | | scalar-sinks-allocate-nothing-an-element | `reduce +` over map / filter, the `->>` two-arity reduce, `transduce`, `count`, `some`: 0 allocations an element | 3 |
+| | | a-set-sink-builds-one-set | `(into #{} (map inc) v)` allocates per element what one transient set's `conj!` does | 4 |
+| | | a-read-once-sink-is-never-built | `(count (into [] xf v))` 0 an element; `(mapv inc (filterv even? v))` = `sink-alone` of its outputs | 4 |
+| `u5_map_entries_test.vs` | TS-U5.2 | a-map-source-mints-no-entry | destructured `[k x]`, `val`, a key filter and a step-less reduce with a `val`-reading F each allocate per entry what `reduce-kv` (the cursor alone) does | 5 |
+| | | an-escaping-entry-is-a-map-entry | NEGATIVE: `(into [] (map identity) m)` answers MapEntries equal to `(seq m)`'s | 5 |
+| `u5_early_exit_test.vs` | TS-U5.3 | early-exit-costs-what-it-reads | `take` (transducer and chain), `take-while`, `first` / `filter`, `some`, a literal rf's `reduced`, `iterate` + `take`: the answer, and the same allocation count over a 10^4 source as over 10^8 | 3 |
+| | | a-literal-rf-stops-without-a-frame | the literal rf allocates no more than a pure scalar sum of the same 40 elements | 6 |
+| `u5_legality_test.vs` | TS-U5.4 | an-impure-stage-keeps-the-chunked-order | NEGATIVE: a logging `map` under a logging rf over 40 vector elements logs Clojure's order: 32 `:m`, 32 `:f`, 8 `:m`, 8 `:f` | 2 |
+| | | an-element-context-interleaves | `transduce` of the same stage logs `:m`, `:f` per element | 2 |
+| | | a-threaded-chain-with-an-impure-stage-realizes-a-chunk | NEGATIVE: `(first (->> (range 1 100) (map counting) (filter odd?)))` runs the stage 32 times (Clojure's answer) | 2 |
+| | | an-escaping-lazy-seq-stays-lazy | NEGATIVE: a returned `(map inc v)` is unrealized and its `first` realizes 32; a let-bound chain read twice answers both reads; an infinite source returns | 7 |
+| | | fused-answers-equal-the-unfused | 16 pipelines × 7 inputs (vector, range, list, map, string, empty, one) equal their `no-fuse` twins | 1–7 |
+| `u5_certificate_test.vs` | TS-U5.5 | the-ir-names-source-stages-and-sink | `pipeline-explain` over let-bound vector / range / map sources: `:cursor`, stage kinds, sink kind and prealloc, the laws applied | 1 (laws at 3–5) |
+| | | any-source-dispatches | a defn parameter's source is `:dispatch`, prealloc `:if-counted` | 1 |
+| | | impure-stages | a printing `map` under `reduce` is refused `:impure-stage`; under `transduce` it is fused by `:element-context` | 2 |
+| | | reduced-is-a-tag-for-a-literal-rf | `:exit :tag` for a literal rf, `:frame` for a named one; `:law/reduced-tag` present | 6 |
+| | | an-escaping-source-is-refused | `:refused :shared-source` | 7 |
+
+TS-U5.6 (the record line) is checked by unit 7's checker, not a VS test.
+
+## 5. The measurements
+
+The plan's rows, with their cited baselines (`PLAN.md` §8 row 5; `docs/transducers-from-the-ground-up.md` §0 item 3
+and §4 Tables A–C, pair `e000a1ff8`, 2026-11-05): "9–14 µs and 1.2–2.1 KB per element" against the loop floor "1 ns,
+zero-allocation". Current baselines: **unmeasured: phase 0 receipt** (§1.4).
+
+The rows U5 must move, by name in the benches: Table A `transduce`, `into-xf`, `filterv-mapv`, `eduction`, `sequence`,
+`thread-last`, `lazy-nested`, `vec-lazy`, `iterate-take-xf`; Table B `reduce-range`, `count-sequence`, `count-lazy`,
+`transduce-fn`, `into-transient`; Table C `vec-lazy`, `vec-transduce`, `vec-into-xf`, `map-reduce-entries`,
+`map-transduce-vals`, `map-lazy-vals`, `str-lazy-count`, the four early-exit rows. Rows U5 does not claim and must not
+regress: `hold-head`, `vec-sequence-twice` (a chain read twice is `:shared`), `seq-walk`, `lz-nats-take-reduce`,
+`iterate-take-lazy`, the two `juxt-*` rows, `transduce-user-xf`, `cat-xf` (a fn transducer is not a stage kind U5
+reads; see open question 2).
+
+The done bar, per row: allocated bytes per element = the `sink-alone` row's for the same outputs (0 for a scalar sink),
+plus the stage fns' own; ns per element ≤ `loop` + `sink-alone`, both measured in the same run. Each row is read with
+`VS_PIPE` unset and with `VS_PIPE=0`, so the receipt shows U5's own delta against F1's.
+
+The commands (outputs to the scratch directory, never the tree — CLAUDE.md "No build outputs in the source tree"):
+
+```
+vs compile test/perf/pipelines/xf_bench.vs  -o "$SCRATCH/xf_bench.wasm"
+vs compile test/perf/pipelines/xf_bench2.vs -o "$SCRATCH/xf_bench2.wasm"
+vs compile test/perf/pipelines/xf_bench3.vs -o "$SCRATCH/xf_bench3.wasm"
+wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ "$SCRATCH/xf_bench.wasm"
+VS_PIPE=0 vs compile test/perf/pipelines/xf_bench.vs -o "$SCRATCH/xf_bench_f1.wasm"   # and the other two
+```
+
+(the run line is the transducers doc's, §4; run each heavy job alone, in the background, with a log — CLAUDE.md "Heavy
+jobs run alone"). The compile-time cost of the planner: the `t-edit` price row of `toolchain/prices.tsv` re-read on the
+probe pair against the shipped pair, unmeasured: phase 0 receipt.
+
+## 6. Dependencies
+
+- **Unit 1** (types): `ty-of` at a walk position, per §2.1 and §2.4; the type of `(map f)` carrying `f`'s identity; the
+  record channel for summary lines (U5's `pipeline` line rides it). Without U1 every source is `:dispatch` and U5 is
+  F1 with U3's gate.
+- **Unit 3** (effects, ownership): `row-of` per stage fn (from its record summary for a named callee), `own-of` for the
+  source and the sink's target, `param-use` for entry elision. The legality rule (§2.5) and every sink rule (§2.6) are
+  read from these.
+- **Unit 2** (unboxing), soft: the element and accumulator locals. PLAN §5 relies on it ("Element values stay in wasm
+  locals with their own types (L1 unboxing)") though §8 lists no dependency of unit 5 on unit 2; until it lands the
+  rung keeps F1's numeric accumulator unboxed as today.
+- **Unit 4** (capabilities): a capability label in a stage row is not silent, so rule 2 refuses it; nothing else crosses.
+- **Unit 6** consumes the law table of §2.8: one theorem per law, over VsM, with the premises as hypotheses, plus the
+  cost statement of §2.6.
+- **Unit 7** consumes the `pipeline` record lines: it replays `:laws` in order and re-checks each premise against the
+  record summaries (the rows, the ownership facts) of the definitions the site names.
+- **Unit 8** retires F1's purity gate, `auto>>`'s head-name grouping, zh-sp's consumed-once chains and THE COUNTED
+  RANGE's doseq arm once U5's typed rules cover them; U5 retires nothing.
+
+## 7. Open questions, each with a recommendation
+
+1. **Escaping lazy chains as one view.** PLAN §5: "A lazy seq that escapes stays lazy, as a cached view over a cursor
+   and a transducer run." Rewriting an escaping `(map f (filter p xs))` into `(sequence (comp …) xs)` changes what is
+   realized when: the view buffers 32 outputs, the lazy HOFs 32 source items (`pkt_a4_lazy_test.vs:52-61`), and
+   `realized?` of a fresh `(map inc v)` is false in Clojure. Recommend: U5 leaves an escaping chain exactly as written
+   (step 7), and the view rewrite of pure escaping chains is taken only when it keeps every count of
+   `pkt_a4_lazy_test.vs:52-81` — a later unit, not this one.
+2. **Fn transducers as stages.** `(comp (map f) cat)` and a user `(fn [rf] …)` are not stage kinds (Table C `cat-xf`,
+   Table B `transduce-user-xf`). Recommend: `cat` read as `mapcat identity` (kind 7, as the transducers doc §5.1
+   proposes) in step 3; a user transducer stays the library's, its row unchanged.
+3. **The inlined map cursor's block.** Recommend a value form with its own typekey and a tally row (as RDCD), freed by
+   the scope like any temporary, in one kernel landing (step 9); never a per-thread scratch held across user code
+   (rule 12's (b) and (d) fail when a stage throws).
+4. **A sink whose target is a parameter.** `(into acc xf xs)` with `acc` a parameter is `:shared` at the generic entry.
+   Recommend: refused at the generic entry; an instance specialized for an owned argument (PLAN §4.1 "Specialization,
+   keyed by definition") takes the owned sink.
+5. **The two-arity `reduce` over an empty chain** calls F with no arguments (F1's `f1-reduce2`, :8440-8443). Keep it
+   as F1 writes it; `:law/reduce2` names it.

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/no-domain-context!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:741ac6fffc498910ecdc3eed9ea143db79b809301f2bb2897261e20644692cab 775
-module meta meta.wasm sha256:0d3f88bee0baba1df3d5e9d65d5a914504465b8b0235fe9879c69dd5091a7374 1379 kind=0
+module meta meta.wasm sha256:fbedb434b852627ca17ac969874beb9fba0a0e29c0c3551b727d9aa4690b66f0 1393 kind=0
 module fn fn.wasm sha256:e558431bebf81f7eb9aa1938e89755b014cfd02ea8ca7c2d8f7a4a4a0e86cbad 598 kind=1 arity=64
 leaf meta 0 "eve.deftype-proto.alloc/no-domain-context!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,10 +15,11 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
 leaf meta 9 "The construction law (John, 2026-11-11; relaxed 2026-11-14): Eve data is\x0a   constructed in a swapping operation, in the atom domain \xe2\x80\x94 there is no\x0a   silent process-heap fallback. Since Nov 14 2026, eve-deftype constructors\x0a   (and the dataset / eve-array constructors) take the FLAT path when no\x0a   domain is bound \xe2\x80\x94 instantiating an eve type outside a transaction\x0a   produces its flat variant (eve.flat.sister/construct-flat) \xe2\x80\x94 so this\x0a   throw remains only for direct current-sio callers that have no flat\x0a   form (the collections' internal node builders, eve-array-uninit)."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "list"
-leaf meta 12 "zipmap"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
 leaf fn 1 "\x02:eve.alloc/error"
 leaf fn 2 "\x02:no-domain-context"
@@ -26,4 +27,4 @@ leaf fn 3 "zipmap"
 leaf fn 4 "ex-info"
 leaf fn 5 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-8019715482075058
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-8019715482075058 clo-8019715482075058.wasm sha256:5ce6ae0b1136be98be64fe7402fffb1a66abd62af1f34cf3c4ed8769ecb91bbb 625 kind=1 cid=clo-8019715482075058 capc=2 argc=1 arity=67
+leaf clo-8019715482075058 0 "-meta"
+leaf clo-8019715482075058 1 "vs.core/rt-get-door"
+leaf clo-8019715482075058 2 "vs.core/prog--get--2"
+leaf clo-8019715482075058 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

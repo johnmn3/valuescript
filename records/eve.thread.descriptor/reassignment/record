@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.descriptor/reassignment
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:da4859e15c0b92f3eaabd62c35d46b3b5a306dc6ee0b438ede02696eafcfba6a 337
-module meta meta.wasm sha256:4c4cd7051fb274542d4b8d6d218fef3262c9a6553d1897c55d3e51fe3e62838b 1025 kind=0
-module fn fn.wasm sha256:ee5d0bb207d41da61e615a459bb66b8a8408402a86e139b347cdde2813583c57 1101 kind=1 arity=65
+module meta meta.wasm sha256:3fe367cd2e187afb9d2716f212d656df10b58731d6c5359bba50c2cde11f54f8 1039 kind=0
+module fn fn.wasm sha256:9419f6a91f205465e5387d33aaca0e238f9c4d346de1ce403988233614c0d247 1168 kind=1 arity=65
 leaf meta 0 "eve.thread.descriptor/reassignment"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,17 +16,19 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Where the descriptor's work may go from the state it is in: :free (queued: any thread may claim it), :restart (running\x0a   or blocked: only by adoption once its owner is dead, the work run again from the start), or nil (settled)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01d"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "\x02:queued"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "\x02:free"
-leaf fn 5 "\x02:running"
-leaf fn 6 "\x02:blocked"
-leaf fn 7 "\x02:restart"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:queued"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:free"
+leaf fn 6 "\x02:running"
+leaf fn 7 "\x02:blocked"
+leaf fn 8 "\x02:restart"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

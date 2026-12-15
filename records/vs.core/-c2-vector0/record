@@ -1,10 +1,7 @@
 vs-record 1
 name vs.core/-c2-vector0
 source src/vs/core.vs
-span sha256:14f3b0932c508801f338e8a2e8eff09ec7cc0e8bfee32af120dbe4d336cc7688 142
-module fn fn.wasm sha256:1ee2c12b0476fca73d1341a40b8b52e688103e7ae93be3d25cd138a4fa1956d4 988 kind=1
-leaf fn 0 "Array"
-leaf fn 1 "vs.core/conj-slab-arm"
-leaf fn 2 "vs.core/coll-vector-nonstorable"
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+span sha256:33bc6d0d2f26756a0016c195566d49d0d156dc7912eabc45e4bc23272064337a 24
+module fn fn.wasm sha256:a6e43568a818baf3e65aaff770aec6460f2ca7ded2babd78206b1c7bc0ddfad3 321 kind=1
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -3,7 +3,7 @@
 
    Uses the Catppuccin Mocha palette. Maps token types to CSS class names.
 
-   Phase 19 of the Veil code editor.")
+   Phase 19 of the Veil code editor." {:vs/lang true})
 
 ;; ── Catppuccin Mocha palette ─────────────────────────────────────
 

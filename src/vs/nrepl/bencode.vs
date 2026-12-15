@@ -14,13 +14,13 @@
 
    Encoding maps nREPL's absence of nil and booleans: a nil dictionary value is left out, nil elsewhere is the
    empty string, true / false are the strings \"true\" / \"false\"; a keyword is its name's string (\":k\"), a
-   non-integer number its decimal string.")
+   non-integer number its decimal string." {:vs/lang true})
 
 ;; ── encoding ────────────────────────────────────────────────────────────────────────────────────────────────
 
 (declare encode-into)
 
-(defn- enc-str [s] (str (.-length s) ":" s))   ; the length counts BYTES
+(defn- enc-str [s] (str (count s) ":" s))
 
 (defn- key-str [k] (if (keyword? k) (subs (str k) 1) (str k)))
 
@@ -37,9 +37,7 @@
     (keyword? v) (enc-str (str v))
     (string? v) (enc-str v)
     (integer? v) (str "i" v "e")
-    ;; a whole double is an integer on the wire ("i2e", as the language namespace's integer? read it); a ratio its double
-    (and (double? v) (< -1.0e18 v 1.0e18) (== v (double (long v)))) (str "i" (long v) "e")
-    (number? v) (enc-str (str (if (ratio? v) (double v) v)))
+    (number? v) (enc-str (str v))
     (map? v) (enc-map v)
     (or (vector? v) (seq? v) (set? v)) (str "l" (apply str (map encode-into v)) "e")
     (true? v) (enc-str "true")
@@ -67,7 +65,7 @@
 (defn- read-int
   "i<digits>e at i -> [n next] or incomplete"
   [s i]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [j (inc i) neg false acc 0 digits 0]
       (if (>= j n)
         -incomplete
@@ -81,7 +79,7 @@
 (defn- read-bytes
   "<len>:<bytes> at i -> [string next] or incomplete"
   [s i]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [j i len 0]
       (if (>= j n)
         -incomplete
@@ -89,11 +87,11 @@
           (cond
             (digit? b) (recur (inc j) (+ (* len 10) (- b 48)))
             (= b 58) (let [start (inc j) end (+ start len)]
-                       (if (> end n) -incomplete [(.slice s start end) end]))
+                       (if (> end n) -incomplete [(subs s start end) end]))
             :else (bad "bad string length" j)))))))
 
 (defn- read-list [s i]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [j (inc i) out []]
       (cond
         (>= j n) -incomplete
@@ -102,7 +100,7 @@
                 (if (incomplete? r) -incomplete (recur (nth r 1) (conj out (nth r 0)))))))))
 
 (defn- read-dict [s i]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [j (inc i) out {}]
       (cond
         (>= j n) -incomplete
@@ -117,7 +115,7 @@
 (defn read-value
   "the value at i -> [value next], or the incomplete marker"
   [s i]
-  (if (>= i (.-length s))
+  (if (>= i (count s))
     -incomplete
     (let [b (b-at s i)]
       (cond
@@ -130,13 +128,13 @@
 (defn decode
   "the bytes received so far -> [values rest]: every complete value at the front, then the incomplete tail"
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 out []]
       (if (>= i n)
         [out ""]
         (let [r (read-value s i)]
           (if (incomplete? r)
-            [out (.slice s i)]
+            [out (subs s i)]
             (recur (nth r 1) (conj out (nth r 0)))))))))
 
 (defn decode-one

@@ -1,0 +1,18 @@
+;; release/caps/cohost/shim.caps.edn — library cohost/shim's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): THE DEFAULT CORE serves the cohost family from records, so
+;; its namespaces need an owner. :caps is the proven reach of the family records in this tree (`release census`), each
+;; capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
+;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "cohost/shim"
+ :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.shim and vacohost.shim, served from records with the family (vendor/cohost, minted by eve-mint); 1466 records; :caps from release census of this tree, one :review path per capability"
+ :namespaces #{"cohost.shim" "vacohost.shim"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "cohost.shim/-DELETE -> cohost.shim/http-member -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (22 hops)"
+           "wasi:clocks/wall-clock" "cohost.shim/-DELETE -> cohost.shim/http-member -> … -> vs.core/task-loop! -> System/currentTimeMillis (9 hops)"
+           "wasi:filesystem/preopens" "cohost.shim/-DELETE -> cohost.shim/http-member -> … -> vs.core/fr-materialise-text -> wasi/path-read (9 hops)"
+           "wasi:filesystem/types" "cohost.shim/-DELETE -> cohost.shim/http-member -> … -> vs.core/fr-materialise-text -> wasi/path-read (9 hops)"
+           "wasi:io/streams" "cohost.shim/-DELETE -> cohost.shim/http-member -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (22 hops)"}
+ :dynamic true
+ :dynamic-why "cohost.shim/-resolve is the shim's resolve: the caller's symbol, any Var by name"
+ :dynamic-records {"cohost.shim/-resolve" "names resolve"}}

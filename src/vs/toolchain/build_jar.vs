@@ -115,6 +115,18 @@
    :aggregate-world (reduce (fn [a s] (into a s)) #{} (vals proven))
    :analyzers {:layer1 nil :layer2 nil}})
 
+(defn unproven-caps-manifest
+  "META-INF/vs/caps.edn data for a jar whose capabilities were NEVER proven (the image-runner spike's jars: no build
+   proof ran, docs/image-runner/image_jar.vs). Release gate G7: it never claims a proven set, not even an empty one —
+   :caps is the keyword :unproven, not a per-leg set map, so a consumer that reads the proof
+   (build-model/jar-leaf: :build-model/bad-jar-caps) refuses the jar; there is no :aggregate-world and no
+   per-namespace :proven, since an empty set there would read as 'reaches no capability'."
+  [label]
+  {:vs/manifest 1
+   :label label
+   :caps :unproven
+   :analyzers {:layer1 nil :layer2 nil}})
+
 (defn caps-bytes
   "Canonical EDN bytes of a caps.edn manifest, newline-terminated (same printer
    as bazel.lock.edn)."

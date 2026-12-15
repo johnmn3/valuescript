@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b7b5048ac079e70d
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:539855bd635f7b967c6fba969a48c7d9f8026fcb7e6c9aa224c83daae9a25eef 472
+module clo-b7b5048ac079e70d clo-b7b5048ac079e70d.wasm sha256:e47adfdbfcb254a61e4eda0fde85e809a9e9eee3201c7ae2330141791949b069 580 kind=1 cid=clo-b7b5048ac079e70d capc=1 argc=1 arity=66
+leaf clo-b7b5048ac079e70d 0 "clo-e203f93f9ec5fd57"
+leaf clo-b7b5048ac079e70d 1 "remove"
+leaf clo-b7b5048ac079e70d 2 "vec"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

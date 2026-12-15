@@ -1,0 +1,5 @@
+deref
+get
+java.lang.Throwable/recorded-causes
+nil?
+vs.macros/defn-core

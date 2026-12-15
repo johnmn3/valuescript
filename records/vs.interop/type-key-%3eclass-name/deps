@@ -1,0 +1,6 @@
++
+clojure.string/last-index-of
+nil?
+str
+subs
+vs.macros/defn-core

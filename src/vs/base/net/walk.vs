@@ -32,7 +32,7 @@
    the kernel's verifier (vs.core/rt-check-canonical, hamt.vs THE CANONICAL-FORM VERIFIER) over every block of it this
    slab holds, since a seal decides an answer only over a tree in canonical form. The adopt row already refused each
    block that breaks a rule alone; this is the whole tree's check (a count, where an entry lies, a node below another
-   adopted after it). A fetched block is one the kernel's SHA table holds; each is checked once a walk."
+   adopted after it). A fetched block is one the kernel's SHA table holds; each is checked once a walk." {:vs/lang true}
   (:require [vs.base.bin :as bytes]   ; the binary (U1b: was vs.base.net.bytes, byte strings)
             [vs.base.net.blobs :as blob-io]))
 

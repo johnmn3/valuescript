@@ -11,8 +11,7 @@
    answer null: there is no other implementation to fall back to. The
    `memory` argument is accepted and unused. Root-region probes live in
    kernel/wasm/enc_probe.vs. This namespace holds NO marshaling and no
-   logic beyond that check."
-  (:refer-clojure :exclude [aget]))
+   logic beyond that check." {:vs/lang true})
 
 (defn- -kernel-carries? [kx probe]
   (js/Boolean (and (js/Boolean kx) (js/Object.is (js/typeof (aget kx probe)) "function"))))

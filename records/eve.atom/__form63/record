@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/__form63
+source vendor/eve/src/eve/atom.cljc
+span sha256:decc64601ed05a0eb11c84a203e17075d6941617e1ae6eaa54534bdb679b41fd 2405
+module meta meta.wasm sha256:2e19318dbf4f21a642fda368e285bd56b7abe7e13969eded2ee2b5e41ccb6eef 480 kind=0
+leaf meta 0 "eve.atom/jlog-replay!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

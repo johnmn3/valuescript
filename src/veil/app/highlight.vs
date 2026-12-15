@@ -5,7 +5,7 @@
    Each tokenizer takes a line of text and returns a vector of token maps:
      {:text \"...\" :type :keyword/:string/:comment/:number/:special/:paren/:symbol/:operator}
 
-   Phase 19 of the Veil code editor."
+   Phase 19 of the Veil code editor." {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ── Language detection ───────────────────────────────────────────
@@ -64,38 +64,38 @@
       (loop [pos 0 tokens []]
         (if (>= pos len)
           tokens
-          (let [ch (.slice line-text pos (inc pos))]
+          (let [ch (subs line-text pos (inc pos))]
             (cond
               ;; Comment — rest of line
               (= ";" ch)
-              (conj tokens {:text (.slice line-text pos) :type :comment})
+              (conj tokens {:text (subs line-text pos) :type :comment})
 
               ;; String literal
               (= "\"" ch)
               (let [end (loop [i (inc pos) escaped false]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (cond
                                 escaped (recur (inc i) false)
                                 (= "\\" c) (recur (inc i) true)
                                 (= "\"" c) (inc i)
                                 :else (recur (inc i) false)))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :string})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :string})))
 
               ;; Keyword (starting with :)
               (= ":" ch)
               (let [end (loop [i (inc pos)]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (if (or (= " " c) (= ")" c) (= "]" c) (= "}" c)
                                       (= "(" c) (= "[" c) (= "{" c)
                                       (= "," c) (= "\n" c) (= "\t" c))
                                 i
                                 (recur (inc i))))))]
                 (if (> end (inc pos))
-                  (recur end (conj tokens {:text (.slice line-text pos end) :type :keyword}))
+                  (recur end (conj tokens {:text (subs line-text pos end) :type :keyword}))
                   (recur (inc pos) (conj tokens {:text ":" :type :symbol}))))
 
               ;; Parens and brackets
@@ -109,41 +109,41 @@
               (let [end (loop [i (inc pos)]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (if (or (= " " c) (= "\t" c))
                                 (recur (inc i))
                                 i))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :symbol})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :symbol})))
 
               ;; Number (starts with digit, or negative number)
               (or (and (>= (.charCodeAt ch 0) 48) (<= (.charCodeAt ch 0) 57))
                   (and (= "-" ch) (< (inc pos) len)
-                       (let [nc (.charCodeAt (.slice line-text (inc pos) (+ pos 2)) 0)]
+                       (let [nc (.charCodeAt (subs line-text (inc pos) (+ pos 2)) 0)]
                          (and (>= nc 48) (<= nc 57)))))
               (let [end (loop [i (inc pos) has-dot false]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))
+                            (let [c (subs line-text i (inc i))
                                   cc (.charCodeAt c 0)]
                               (cond
                                 (and (>= cc 48) (<= cc 57)) (recur (inc i) has-dot)
                                 (and (= "." c) (not has-dot)) (recur (inc i) true)
                                 :else i))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :number})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :number})))
 
               ;; Thread macros and other operators
               (and (or (= "-" ch) (= ">" ch))
                    (< (inc pos) len)
-                   (let [nc (.slice line-text (inc pos) (+ pos 2))]
+                   (let [nc (subs line-text (inc pos) (+ pos 2))]
                      (or (= ">" nc) (= ">" ch))))
               (let [end (loop [i (inc pos)]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (if (or (= ">" c) (= "-" c))
                                 (recur (inc i))
                                 i))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :operator})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :operator})))
 
               ;; Hash dispatch (#)
               (= "#" ch)
@@ -158,7 +158,7 @@
               (let [end (loop [i (inc pos)]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (if (or (= " " c) (= "\t" c)
                                       (= "(" c) (= ")" c)
                                       (= "[" c) (= "]" c)
@@ -167,7 +167,7 @@
                                       (= "," c) (= "\n" c))
                                 i
                                 (recur (inc i))))))
-                    text (.slice line-text pos end)
+                    text (subs line-text pos end)
                     typ (if (contains? clj-specials text) :special :symbol)]
                 (recur end (conj tokens {:text text :type typ}))))))))))
 
@@ -197,63 +197,63 @@
       (loop [pos 0 tokens []]
         (if (>= pos len)
           tokens
-          (let [ch (.slice line-text pos (inc pos))]
+          (let [ch (subs line-text pos (inc pos))]
             (cond
               ;; Line comment (//)
               (and (= "/" ch) (< (inc pos) len)
-                   (= "/" (.slice line-text (inc pos) (+ pos 2))))
-              (conj tokens {:text (.slice line-text pos) :type :comment})
+                   (= "/" (subs line-text (inc pos) (+ pos 2))))
+              (conj tokens {:text (subs line-text pos) :type :comment})
 
               ;; Block comment start (/* — treat rest of line as comment for simplicity)
               (and (= "/" ch) (< (inc pos) len)
-                   (= "*" (.slice line-text (inc pos) (+ pos 2))))
-              (conj tokens {:text (.slice line-text pos) :type :comment})
+                   (= "*" (subs line-text (inc pos) (+ pos 2))))
+              (conj tokens {:text (subs line-text pos) :type :comment})
 
               ;; Double-quoted string
               (= "\"" ch)
               (let [end (loop [i (inc pos) escaped false]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (cond
                                 escaped (recur (inc i) false)
                                 (= "\\" c) (recur (inc i) true)
                                 (= "\"" c) (inc i)
                                 :else (recur (inc i) false)))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :string})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :string})))
 
               ;; Single-quoted string
               (= "'" ch)
               (let [end (loop [i (inc pos) escaped false]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (cond
                                 escaped (recur (inc i) false)
                                 (= "\\" c) (recur (inc i) true)
                                 (= "'" c) (inc i)
                                 :else (recur (inc i) false)))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :string})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :string})))
 
               ;; Template literal (backtick)
               (= "`" ch)
               (let [end (loop [i (inc pos) escaped false]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (cond
                                 escaped (recur (inc i) false)
                                 (= "\\" c) (recur (inc i) true)
                                 (= "`" c) (inc i)
                                 :else (recur (inc i) false)))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :string})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :string})))
 
               ;; Number
               (and (>= (.charCodeAt ch 0) 48) (<= (.charCodeAt ch 0) 57))
               (let [end (loop [i (inc pos) has-dot false]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))
+                            (let [c (subs line-text i (inc i))
                                   cc (.charCodeAt c 0)]
                               (cond
                                 (and (>= cc 48) (<= cc 57)) (recur (inc i) has-dot)
@@ -265,7 +265,7 @@
                                 (and (>= cc 97) (<= cc 102)) (recur (inc i) has-dot) ;; a-f hex
                                 (and (>= cc 65) (<= cc 70)) (recur (inc i) has-dot)  ;; A-F hex
                                 :else i))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :number})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :number})))
 
               ;; Parens and brackets
               (or (= "(" ch) (= ")" ch)
@@ -278,11 +278,11 @@
               (let [end (loop [i (inc pos)]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (if (or (= " " c) (= "\t" c))
                                 (recur (inc i))
                                 i))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :symbol})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :symbol})))
 
               ;; Operators
               (or (= "=" ch) (= "!" ch) (= "<" ch) (= ">" ch)
@@ -292,14 +292,14 @@
               (let [end (loop [i (inc pos)]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))]
+                            (let [c (subs line-text i (inc i))]
                               (if (or (= "=" c) (= "!" c) (= "<" c) (= ">" c)
                                       (= "+" c) (= "-" c) (= "*" c) (= "/" c)
                                       (= "%" c) (= "&" c) (= "|" c) (= "^" c)
                                       (= "?" c))
                                 (recur (inc i))
                                 i))))]
-                (recur end (conj tokens {:text (.slice line-text pos end) :type :operator})))
+                (recur end (conj tokens {:text (subs line-text pos end) :type :operator})))
 
               ;; Semicolon, comma, dot
               (or (= ";" ch) (= "," ch) (= "." ch))
@@ -310,7 +310,7 @@
               (let [end (loop [i (inc pos)]
                           (if (>= i len)
                             i
-                            (let [c (.slice line-text i (inc i))
+                            (let [c (subs line-text i (inc i))
                                   cc (.charCodeAt c 0)]
                               (if (or (and (>= cc 97) (<= cc 122))   ;; a-z
                                       (and (>= cc 65) (<= cc 90))    ;; A-Z
@@ -318,6 +318,6 @@
                                       (= "_" c) (= "$" c))
                                 (recur (inc i))
                                 i))))
-                    text (.slice line-text pos end)
+                    text (subs line-text pos end)
                     typ (if (contains? js-specials text) :special :symbol)]
                 (recur end (conj tokens {:text text :type typ}))))))))))

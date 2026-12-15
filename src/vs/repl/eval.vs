@@ -21,7 +21,7 @@
    so a closure captures it by value and a recursive call never sees its caller's bindings. `recur` answers a marker the enclosing
    `fn` arity or `loop` rebinds on (the analyzer only lets it stand in tail position). A var compiles to a read
    of its CURRENT value (a redefinition is seen by every caller); `def` interns its var when it is compiled, as
-   Clojure's compiler does, so a recursive fn's call to itself compiles to the var."
+   Clojure's compiler does, so a recursive fn's call to itself compiles to the var." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.interop]
             [vs.repl.vocab]))
@@ -94,10 +94,10 @@
 (defn split-name
   "\"a.b/c\" -> [\"a.b\" \"c\"]; \"c\" -> [nil \"c\"]; \"/\" -> [nil \"/\"]"
   [nm]
-  (let [n (.-length nm)]
+  (let [n (count nm)]
     (loop [i (dec n)]
       (cond (<= i 0) [nil nm]
-            (= 47 (.charCodeAt nm i)) (if (= i (dec n)) [nil nm] [(.slice nm 0 i) (.slice nm (inc i))])
+            (= 47 (.charCodeAt nm i)) (if (= i (dec n)) [nil nm] [(subs nm 0 i) (subs nm (inc i))])
             :else (recur (dec i))))))
 
 (defn current-ns [] (or (:ns @ctx) "user"))
@@ -157,8 +157,8 @@
 (declare session-var-bare)
 
 (defn- session-var [nm]
-  (let [i (loop [j (dec (.-length nm))] (cond (<= j 0) -1 (= 47 (.charCodeAt nm j)) j :else (recur (dec j))))
-        nm (if (and (> i 0) (< i (dec (.-length nm)))) (.slice nm (inc i)) nm)]
+  (let [i (loop [j (dec (count nm))] (cond (<= j 0) -1 (= 47 (.charCodeAt nm j)) j :else (recur (dec j))))
+        nm (if (and (> i 0) (< i (dec (count nm)))) (subs nm (inc i)) nm)]
     (session-var-bare nm)))
 
 (defn- session-var-bare [nm]
@@ -415,8 +415,30 @@
                     (contains? @vocab nm) (str "clojure.core/" nm)
                     :else nm))))
 
-(defn- var-row-value [nm]
-  (let [mark (var-row-mark nm) pv (program-var (var-mark-name mark))] (if (nil? pv) mark pv)))
+;; THE PROGRAM'S OWN VAR (type-system unit 4, docs/type-system/U4-capabilities.md §3.1): `(var x)` of a name the compiled
+;; program holds and the session does not is the runtime's own Var — the row the analyzer lowered (var x) to, rt-var-of or
+;; rt-var-of-fn: the registry's Var by name, the one the program's compiled #'x answers and the namespace table holds
+;; (core.vs prog-h-var-intern: rt-var-named) — whether or not the session mirrors defs. A store from eval
+;; (alter-var-root, with-redefs) then moves the var the program reads, as Clojure's one var does. MEASURED before (pair
+;; 95a011ef, docs/receipts/2026-12-12-eval-alter-var-root): in a REPL-mode file, eval's (var ns/f) of the file's defn
+;; answered the mark #'f — program-var reads the table only when the session mirrors defs, and a name of the current
+;; namespace is marked bare — so alter-var-root stored into globals under "f", and a deref in the same eval form and the
+;; file's own @#'f both read the old root. A session var, a vocabulary name and a core dynamic var keep their marks.
+(defn- program-row-var [row mn]
+  (let [qn (if (nil? (nth (split-name mn) 0)) (str (current-ns) "/" mn) mn)
+        r (lookup-key qn)]
+    (cond (not (and r (= :p (nth r 0)))) nil
+          (= row "vs.core/rt-var-of-fn") (vs.core/rt-var-of-fn qn)
+          (= row "vs.core/rt-var-of") (vs.core/rt-var-of qn)
+          :else nil)))
+
+(defn- var-row-value [row nm]
+  (let [mark (var-row-mark nm)
+        mn (var-mark-name mark)
+        pv (program-var mn)]
+    (if (some? pv)
+      pv
+      (let [rv (program-row-var row mn)] (if (nil? rv) mark rv)))))
 
 ;; the def rows' argument is the def's own var: its MARK, whatever `(var x)` answers compiled code (the rows read the
 ;; session's tables by the mark's name)
@@ -439,7 +461,7 @@
         a (if (> (count as) 0) (nth as 0) nil)
         nm (if (and a (= "literal" (.-op a))) (form-val (.-value a)) nil)]
     (if (and (= "call" (.-op a0)) (= "var" (.-op f)) (contains? -var-rows (.-name f)) (string? nm))
-      (fn [_] (var-row-value nm))
+      (let [row (.-name f)] (fn [_] (var-row-value row nm)))
       (cnode a0))))
 
 (defn- c-var-row
@@ -507,7 +529,7 @@
       (and (= "var" (.-op f)) (= (.-name f) "vs.core/rt-drop-own") a0)
       (let [c (cnode a0)] (fn [env] (c env) nil))
       (not (and (= "var" (.-op f)) (string? nm))) nil
-      (contains? -var-rows (.-name f)) (fn [_] (var-row-value nm))
+      (contains? -var-rows (.-name f)) (let [row (.-name f)] (fn [_] (var-row-value row nm)))
       ;; a class token's value — `String`, `java.util.Date`, a deftype's `T` — is (vs.core/prog-h-type-object "<qname>")
       ;; (analyzer.vs class-value-node, L11 C13): the ONE Class object the runtime holds for the name, so (identical?
       ;; String String) and (instance? String "a") answer as compiled. The REPL calls the runtime's own row, as

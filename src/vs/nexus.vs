@@ -9,7 +9,7 @@
    layer, src/veil/app.vs): a config key may be the keyword :nexus/actions or the string \"nexus/actions\" — the same
    for system->state, system+dispatch-data->state, effects, expansions, placeholders, interceptors, on-error — and an
    action's kind may be a keyword or a string (\"action/save\"). Placeholders, actions and effects are called as
-   ClojureScript calls them — JavaScript functions: a parameter no argument fills is nil (call-js, in vs.cljs)."
+   ClojureScript calls them — JavaScript functions: a parameter no argument fills is nil (call-js, in vs.cljs)." {:vs/lang true}
   (:require [clojure.walk :as walk]
             [vs.cljs :as j]))
 

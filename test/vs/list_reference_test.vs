@@ -5,6 +5,7 @@
    itself. Builder ed732af7, where the node could only copy and program_runtime.vs $lconj refused such a value, rebuilt
    the whole list around it at every step: `(loop [i 0 o ()] (if (< i 1000) (recur (inc i) (cons [i i] o)) o))` ran
    out of memory building a vector, and `(conj lst [i i])` was O(n) a step."
+  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]))
 
 (defn- cons-loop [n] (loop [i 0 o ()] (if (< i n) (recur (inc i) (cons [i i] o)) o)))

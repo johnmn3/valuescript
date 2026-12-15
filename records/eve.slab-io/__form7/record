@@ -1,0 +1,10 @@
+vs-record 1
+name eve.slab-io/__form7
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:4736d1c6ed8a6019ede20d70a62fd4a4bbe172c6ac2bf8af06dfa09cf77d2d24 269
+module meta meta.wasm sha256:e6d3378fee80e883851b3fbc148d5c117c126bfc9585d7ed69d246d6466062b9 477 kind=0
+leaf meta 0 "eve.slab-io/domain"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

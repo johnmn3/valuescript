@@ -10,18 +10,15 @@
    deleteWordBackward · deleteWordForward · moveCursor · selectAll ·
    selectionText. Every body is pure computation.
 
-   Shapes: a doc is a host string, offsets are 0-based BYTE
-   offsets (`.-length`, `.slice`, `.charCodeAt`), line / col results are 1-based `{line col}` plain objects, spans are
+   Shapes: a doc is a host string, offsets are 0-based char
+   offsets, line / col results are 1-based `{line col}` plain objects, spans are
    `{from to}`, and an edit is `{doc cursor anchor}` with anchor `null` when the
    selection collapses. moveCursor returns `null` on no movement (its callers
    test that). A missing / nil anchor means a collapsed selection.
 
    Consumers: the browser boot (boot_entry.vs installs the compiled module
    into the page runtime after V.init + createRuntime; veil.app.boot requires
-   it as `tb`) and test/veil_text_buffer_test.js (boots the runtime itself).
-
-   The host Math calls answer whole offsets as longs (`long`), as the indices they are."
-  (:refer-clojure :exclude [aget]))
+   it as `tb`) and test/veil_text_buffer_test.js (boots the runtime itself)." {:vs/lang true})
 
 ;; ── line geometry ────────────────────────────────────────────────
 
@@ -46,10 +43,10 @@
   "1-based (line, col) → doc char offset, clamped to the line's end and the doc's last line."
   [doc line1 col]
   (let [offs    (lineOffsets doc)
-        line    (long (js/Math.max 1 (js/Math.min line1 (.-length offs))))
+        line    (js/Math.max 1 (js/Math.min line1 (.-length offs)))
         base    (aget offs (- line 1))
         lineEnd (-line-end doc offs line)]
-    (long (js/Math.min (+ base (js/Math.max 0 col)) lineEnd))))
+    (js/Math.min (+ base (js/Math.max 0 col)) lineEnd)))
 
 (defn lineColFromDocOffset
   "Doc char offset → 1-based {line col} (binary search over the line offsets)."
@@ -57,7 +54,7 @@
   (let [offs (lineOffsets doc)
         lo   (loop [lo 0 hi (- (.-length offs) 1)]
                (if (< lo hi)
-                 (let [m (quot (+ (+ lo hi) 1) 2)]
+                 (let [m (js/Math.floor (/ (+ (+ lo hi) 1) 2))]
                    (if (<= (aget offs m) pos) (recur m hi) (recur lo (- m 1))))
                  lo))]
     (js-obj "line" (+ lo 1) "col" (- pos (aget offs lo)))))
@@ -83,7 +80,7 @@
   "Nearest word boundary to the left of pos: skip a run of non-word chars, then
    consume a run of word chars."
   [doc pos]
-  (let [i0 (long (js/Math.min pos (.-length doc)))
+  (let [i0 (js/Math.min pos (.-length doc))
         i1 (loop [i i0]
              (if (and (> i 0) (not (isWordChar (-char-at doc (- i 1))))) (recur (- i 1)) i))]
     (loop [i i1]
@@ -93,7 +90,7 @@
   "Nearest word boundary to the right of pos. Symmetric with wordBoundaryLeft."
   [doc pos]
   (let [n  (.-length doc)
-        i0 (long (js/Math.max 0 (js/Math.min pos n)))
+        i0 (js/Math.max 0 (js/Math.min pos n))
         i1 (loop [i i0]
              (if (and (< i n) (not (isWordChar (-char-at doc i)))) (recur (+ i 1)) i))]
     (loop [i i1]
@@ -134,7 +131,7 @@
         newLine (+ line dir)]
     (if (< newLine 1) 0
       (if (> newLine (.-length offs)) (.-length doc)
-        (long (js/Math.min (+ (aget offs (- newLine 1)) col) (-line-end doc offs newLine)))))))
+        (js/Math.min (+ (aget offs (- newLine 1)) col) (-line-end doc offs newLine))))))
 
 ;; ── high-level state transitions ─────────────────────────────────
 ;; Each returns {doc cursor anchor}; anchor is null once the selection collapses.
@@ -145,7 +142,7 @@
   [cursor anchor]
   (if (or (nil? anchor) (js/Object.is anchor cursor))
     (js-obj "from" cursor "to" cursor)
-    (js-obj "from" (long (js/Math.min cursor anchor)) "to" (long (js/Math.max cursor anchor)))))
+    (js-obj "from" (js/Math.min cursor anchor) "to" (js/Math.max cursor anchor))))
 
 (defn- -edit [doc cursor] (js-obj "doc" doc "cursor" cursor "anchor" nil))
 
@@ -199,9 +196,9 @@
   "The cursor a direction lands on; the cursor itself for an unknown direction (no-op)."
   [doc cursor direction byWord]
   (if (js/Object.is direction "left")
-    (if byWord (wordBoundaryLeft doc cursor) (long (js/Math.max 0 (- cursor 1))))
+    (if byWord (wordBoundaryLeft doc cursor) (js/Math.max 0 (- cursor 1)))
     (if (js/Object.is direction "right")
-      (if byWord (wordBoundaryRight doc cursor) (long (js/Math.min (.-length doc) (+ cursor 1))))
+      (if byWord (wordBoundaryRight doc cursor) (js/Math.min (.-length doc) (+ cursor 1)))
       (if (js/Object.is direction "up") (moveCursorVertical doc cursor -1)
         (if (js/Object.is direction "down") (moveCursorVertical doc cursor 1)
           (if (js/Object.is direction "home-line")

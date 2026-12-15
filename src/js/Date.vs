@@ -1,16 +1,11 @@
 (ns js.Date
   "js.Date — JavaScript's Date (CLJSJ; docs/cljs-compat/design.md §5). A Date is a box holding its time value (epoch
    milliseconds). The program has no time zone (WASI gives none), so local time IS UTC: getHours answers getUTCHours,
-   getTimezoneOffset 0 (recorded). Calendar fields come from Howard Hinnant's days <-> civil algorithms, in .vs."
+   getTimezoneOffset 0 (recorded). Calendar fields come from Howard Hinnant's days <-> civil algorithms, in .vs." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))
-(defn- fdiv
-  "floor of a / b: exact over integers, Math.floor of the double quotient otherwise"
-  [a b]
-  (if (and (integer? a) (integer? b))
-    (let [q (quot a b)] (if (and (not (= (* q b) a)) (not (= (< a 0) (< b 0)))) (dec q) q))
-    (j/js-floor (/ (double a) b))))
+(defn- fdiv [a b] (j/js-floor (/ a b)))
 
 (defn days->civil
   "[year month(1-12) day] of the day number z (days since 1970-01-01)"
@@ -44,11 +39,9 @@
   (+ (* 86400000 (civil->days y (+ mo 1) d)) (* 3600000 h) (* 60000 mi) (* 1000 s) ms))
 
 (defn fields
-  "[year month(0-11) day hours minutes seconds ms weekday(0 Sunday)] of time value t (truncated to a long, as
-   TimeClip does, so every field is a long)"
+  "[year month(0-11) day hours minutes seconds ms weekday(0 Sunday)] of time value t"
   [t]
-  (let [t (long t)
-        days (fdiv t 86400000)
+  (let [days (fdiv t 86400000)
         ms-of-day (- t (* days 86400000))
         c (days->civil days)
         wd (let [w (rem (+ 4 days) 7)] (if (< w 0) (+ w 7) w))]
@@ -76,7 +69,7 @@
         h (if t? (digits s 11 13) 0)
         mi (if t? (digits s 14 16) 0)
         sec (if (and t? (> n 16) (= (subs s 16 17) ":")) (digits s 17 19) 0)
-        msp (if (and t? (> n 19) (= (subs s 19 20) ".")) (let [e (loop [k 20] (if (and (< k n) (let [c (int (nth s k))] (and (>= c 48) (<= c 57)))) (recur (inc k)) k))]
+        msp (if (and t? (> n 19) (= (subs s 19 20) ".")) (let [e (loop [k 20] (if (and (< k n) (let [c (.charCodeAt s k)] (and (>= c 48) (<= c 57)))) (recur (inc k)) k))]
                                                           [(digits (str (subs s 20 e) "000") 0 3) e])
                 [0 (if (and t? (> n 16) (= (subs s 16 17) ":")) 19 (if t? 16 n))])
         rest-s (subs s (min n (nth msp 1)))

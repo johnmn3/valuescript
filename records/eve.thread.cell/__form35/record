@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread.cell/__form35
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:26d7427310d4136447bb8004f79894d2a7b7fdaffb027fd49a18a3f18282d1ab 46
+module meta meta.wasm sha256:8c8936aa0b4dd02fac794c48c8e15af23ccff1f2eb2c9ac16c4f5d7c94f7a239 482 kind=0
+leaf meta 0 "eve.thread.cell/remote?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

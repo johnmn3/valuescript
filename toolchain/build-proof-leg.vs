@@ -7,7 +7,8 @@
    tagger) — and requires proven ⊆ against. Writes {:label :leg :kind :against :proven :headroom :over :tagger}
    (:tagger :none for declared) then exits 0; on proven ⊄ against prints one DRIFT line per capability naming
    the import(s) that proved it and exits 1 (the build failure). Paths are cwd-relative."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.build-model :as bm]
             [vs.toolchain.build-proof :as proof]
@@ -25,7 +26,7 @@
           _ (when (some nil? [label leg module against kind out])
               (throw (ex-info "usage: build-proof-leg --label L --leg kw --module M --against F --kind inferred|declared --out O" {})))
           legk (keyword leg)
-          aset (or (get-in (vs.core/read-string (slurp against)) [:caps legk]) #{})
+          aset (or (get-in (read-string (slurp against)) [:caps legk]) #{})
           _ (doseq [c aset]
               (when-not (contains? cap/capabilities c)
                 (throw (ex-info (str "unknown capability " (pr-str c) " in " kind " caps of " label

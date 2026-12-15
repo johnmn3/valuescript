@@ -32,8 +32,7 @@
    Message protocol:
      init     { slabConfig, threadId, appStateOff }   → ready
      parse    { id, path, text, newPages? }           → parse-result | error
-     render   { id, stateLoc?, newPages? }            → render-result | error"
-  (:refer-clojure :exclude [aget aset]))
+     render   { id, stateLoc?, newPages? }            → render-result | error" {:vs/lang true})
 
 ;; ── early-message queue ────────────────────────────────────────────
 ;; Messages that arrive before the runtime is up are queued and replayed
@@ -119,7 +118,7 @@
     (if (nil? entry)
       (js-obj "error" (.concat "render: page " pageCIDHex " not in worker pool"))
       (js-obj "ref" (js/Reflect.construct (.-Ref V)
-                      (js/Array.of (makeBlockAddr entry (long offset))))))))
+                      (js/Array.of (makeBlockAddr entry (bit-or offset 0))))))))
 
 (defn- -deref-app-state [V]
   (let [ref (aget -cell "appStateRef")]
@@ -207,7 +206,7 @@
 (defn- -init! [mods msg]
   (let [V (aget mods "V")
         cfg (js/Object.assign (js-obj) (aget msg "slabConfig")
-                              (js-obj "threadId" (long (or (aget msg "threadId") 0))))]
+                              (js-obj "threadId" (bit-or (aget msg "threadId") 0)))]
     (.then ((.-initWorker V) cfg)
            (fn [_]
              ((aget mods "initIR"))

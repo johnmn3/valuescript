@@ -2,7 +2,7 @@
   "java.util.concurrent.CountDownLatch — the JDK surface (UP1 A6c; A6-CONTRACT.md §4). The count lives in an atom
    inside {:vs-type \"java.util.concurrent.CountDownLatch\" :count <atom>}, shared by every worker. Multi-threaded,
    as every `vs` run is (2026-11-27; before, await on a count above zero threw \"no other thread can count it down\"):
-   await blocks until other threads count it to zero (the timed await answers false when the time ran out first)."
+   await blocks until other threads count it to zero (the timed await answers false when the time ran out first)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.concurrent.FutureTask :as ft]))
 

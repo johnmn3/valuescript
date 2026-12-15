@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/pack
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:68acff4464a00e84c1a4fd1e1015747419a27e20f04ef01fa5426c12342dba53 761
-module meta meta.wasm sha256:89cb72810791efa8ac221d1c965f61967a5d43fa7255bf1c6f87b621bfa93d0b 988 kind=0
+module meta meta.wasm sha256:2de8fe164dd2b9df82da4675bb6f29f6bf1b9f4c1668493b238d200c156a1586 1002 kind=0
 module fn fn.wasm sha256:9e5847a76ba24f909757f9100064b1f989eb4e4a7d0c264eca7fe8bb6323786a 2455 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pack"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A plain value as a flat: the handle reading its packed chunk.\x0a   A scalar is never a flat value \xe2\x80\x94 it is itself (FORMAT-V1 \xc2\xa72).\x0a   A value a rep converter claims (a registered eve-deftype instance)\x0a   packs as its type."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01v"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "coll?"
 leaf fn 1 "[B"
 leaf fn 2 "vs.interop/for-name"
@@ -44,4 +45,4 @@ leaf fn 20 "eve.flat.chunk/build-chunk"
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/pack-rep
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

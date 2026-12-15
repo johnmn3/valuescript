@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.xxh3/__form35
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:8f2020cd01f0412ef2c36cf629a3977d99e401db270339ecd471b04000c49021 666
+module meta meta.wasm sha256:f10529f2e31ade04b43f9608dd35c071149ce74f58d1dd9687bd56f2e1578f64 481 kind=0
+leaf meta 0 "eve.net.xxh3/hash-long"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

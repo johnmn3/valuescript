@@ -1,0 +1,32 @@
+== prepare-lazy-test, vs built from 640a0ac84d7's vs.c
+PASS first -e after an unpack: prepares the -e evaluator
+PASS first -e after an unpack: does NOT prepare the REPL
+PASS first -e: out/prepared written
+PASS nothing installed: the notice says vs hydrate, not vs upgrade
+PASS second -e: prepares nothing
+PASS first REPL launch: prepares the REPL, and only it
+PASS first REPL launch: out/prepared-repl written
+PASS second REPL launch: prepares nothing
+PASS a newer pack: -e prepares the evaluator again, not the REPL
+prepare-lazy-test: 0 failed
+exit 0
+== the same test, main's pack vs (rel-fresh)
+PASS first -e after an unpack: prepares the -e evaluator
+FAIL first -e after an unpack: does NOT prepare the REPL
+PASS first -e: out/prepared written
+FAIL nothing installed: the notice says vs hydrate, not vs upgrade
+PASS second -e: prepares nothing
+FAIL first REPL launch: prepares the REPL, and only it
+FAIL first REPL launch: out/prepared-repl written
+PASS second REPL launch: prepares nothing
+FAIL a newer pack: -e prepares the evaluator again, not the REPL
+prepare-lazy-test: 5 failed
+exit 1
+== pack.sh dry run (fake aot, PART_MAX 100000)
+HOST=linux-x86_64
+SHA256=a4604a88dcdc825272d00b96fe9813c51c07574c771e5e9132113730b98c70a3
+BYTES=327680
+ZST_SHA256=165070e8138e020b57bae7407e7d076c68864f74b2f04c393884021d92c5b2fa
+ZST_PARTS=2
+GZ_SHA256=edfbe981a09551af963b2e9bb53d4ee4b9f3c9c6bab060703accca3a952b217e
+GZ_PARTS=2

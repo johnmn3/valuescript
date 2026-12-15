@@ -10,7 +10,7 @@
    Implementation uses tagged maps {:type :leaf/:node ...} rather than
    deftype, because vs's deftype + extend-type protocol dispatch has
    edge cases with field access. We'll migrate to deftypes when the
-   compiler matures — the public API stays identical."
+   compiler matures — the public API stays identical." {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ── Constants ──────────────────────────────────────────────────────
@@ -35,7 +35,7 @@
       (loop [i 0 len -1]
         (if (>= i n)
           len
-          (recur (inc i) (+ len (.-length (nth lines i)) 1)))))))
+          (recur (inc i) (+ len (count (nth lines i)) 1)))))))
 
 (defn- slice-lines
   "Slice a lines vector by character offset range. A line taken whole is the
@@ -46,12 +46,12 @@
     (if (or (>= i (count lines)) (> offset to))
       result
       (let [line (nth lines i)
-            end  (+ offset (.-length line))]
+            end  (+ offset (count line))]
         (if (and (<= offset to) (>= end from))
           (let [sf (max 0 (- from offset))
-                st (min (.-length line) (- to offset))]
+                st (min (count line) (- to offset))]
             (recur (inc i) (+ end 1)
-                   (conj result (if (and (= sf 0) (= st (.-length line))) line (.slice line sf st)))))
+                   (conj result (if (and (= sf 0) (= st (count line))) line (subs line sf st)))))
           (recur (inc i) (+ end 1) result))))))
 
 ;; ── Constructors ───────────────────────────────────────────────────
@@ -80,7 +80,7 @@
     (let [lines (:lines t)]
       (loop [i 0 ls line-start off offset]
         (let [line (nth lines i)
-              end  (+ off (.-length line))]
+              end  (+ off (count line))]
           (if (>= (if is-line ls end) target)
             {:from off :to end :text line}
             (recur (inc i) (inc ls) (inc end))))))
@@ -103,11 +103,11 @@
         (if (or (>= i (count lines)) (> offset to))
           result
           (let [line (nth lines i)
-                end  (+ offset (.-length line))]
+                end  (+ offset (count line))]
             (if (and (<= from end) (>= to offset))
               (let [sf  (max 0 (- from offset))
-                    st  (min (.-length line) (- to offset))
-                    seg (.slice line sf st)
+                    st  (min (count line) (- to offset))
+                    seg (subs line sf st)
                     r   (if first? seg (str result sep seg))]
                 (recur (inc i) (+ end 1) r false))
               (recur (inc i) (+ end 1) result first?))))))
@@ -305,7 +305,7 @@
   (if (leaf? t)
     (let [lines (:lines t)]
       (loop [i 0 ls line-start off offset]
-        (let [end (+ off (.-length (nth lines i)))]
+        (let [end (+ off (count (nth lines i)))]
           (if (>= end target)
             ls
             (recur (inc i) (inc ls) (inc end))))))
@@ -345,7 +345,7 @@
     (let [lines (:lines t)]
       (loop [i 0 off offset]
         (if (< i k)
-          (recur (inc i) (+ off (.-length (nth lines i)) 1))
+          (recur (inc i) (+ off (count (nth lines i)) 1))
           off)))
     (let [children (:children t)]
       (loop [i 0 k k off offset]
@@ -367,7 +367,7 @@
   ([text from to sep] (slice-string text from to sep)))
 
 ;; ── Character boundaries ───────────────────────────────────────────
-;; Offsets count UTF-8 bytes here (`.-length` and `.slice` do); the JavaScript
+;; Offsets count UTF-8 bytes here (`count` and `subs` do); the JavaScript
 ;; host Veil was written against counted UTF-16 units, where a step of 1
 ;; was a character. A step that must be one character wide goes through
 ;; these, so no position lands inside a character.
@@ -402,7 +402,7 @@
       (let [line (text-line-at text pos)
             from (:from line)
             s    (:text line)
-            n    (.-length s)]
+            n    (count s)]
         (if (>= (- pos from) n)
           (inc pos)                     ; the line break after this line
           (loop [i (inc (- pos from))]
@@ -422,7 +422,7 @@
   "The byte offset of character column n in line-text (its length when the
    line is shorter)."
   [line-text n]
-  (let [len (.-length line-text)]
+  (let [len (count line-text)]
     (loop [i 0 k 0]
       (cond
         (>= i len)               len

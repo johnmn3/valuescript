@@ -2,9 +2,9 @@ vs-record 1
 name eve.atom/meta-atom
 source vendor/eve/src/eve/atom.cljc
 span sha256:5d6fe18a7c3ff533eac29babb1563779a112cdb05e5e21a3e2ed2643552b3e08 670
-module meta meta.wasm sha256:def35e25514ab874b13be12fb281917e5d7668b74448e44fbe2d907517a6f7ee 1083 kind=0
+module meta meta.wasm sha256:af1f08cebfc1d28b47934ab4592754775dbf2df672a133c250f16deb3708fcab 1091 kind=0
 module fn fn.wasm sha256:80b067b6d4672aee4f4523d406eb6b0216cf65f5de71abdab6177e22b6c06c2b 465 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:b30e71f093b8a3ddec240763cf23c5ec97a40e364ec4f4c4f6fe221c4f9ec7be 1931 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:8d945697427df92d13de3b5069de630318974cdd6e400d2366fbfebcdde2bbd9 2031 kind=1 arity=66
 leaf meta 0 "eve.atom/meta-atom"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The meta-atom of eve atom a: the atom of a's domain registered as\x0a   (str META_ATOM_PREFIX (registered-name a)), made holding initial-value (nil by\x0a   default) the first time any process asks for it \xe2\x80\x94 of processes asking at\x0a   once exactly one makes it (create-mmap-atom!)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
-leaf meta 12 "\x01initial-value"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01initial-value"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/meta-atom"
 leaf fn.1 0 "eve.atom/registered-name"
 leaf fn.1 1 "eve.atom/meta-atom: the atom has no registered name"
@@ -44,19 +45,20 @@ leaf fn.1 17 "seq-rest"
 leaf fn.1 18 "vs.interop/java-str"
 leaf fn.1 19 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
 leaf fn.1 20 "deref"
-leaf fn.1 21 "get"
-leaf fn.1 22 "eve.atom/MmapAtom--vs-shape"
-leaf fn.1 23 "\x02:vs-lay--1739884453"
-leaf fn.1 24 "eve.atom/plain-deref"
-leaf fn.1 25 "vs.core/rt-win-open"
-leaf fn.1 26 "vs.core/rt-win-q1"
-leaf fn.1 27 "vs.core/rt-win-q2"
-leaf fn.1 28 "assoc"
-leaf fn.1 29 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 30 "eve.atom/create-mmap-atom!"
+leaf fn.1 21 "vs.core/rt-get-door"
+leaf fn.1 22 "vs.core/prog--get--2"
+leaf fn.1 23 "eve.atom/MmapAtom--vs-shape"
+leaf fn.1 24 "\x02:vs-lay--1739884453"
+leaf fn.1 25 "eve.atom/plain-deref"
+leaf fn.1 26 "vs.core/rt-win-open"
+leaf fn.1 27 "vs.core/rt-win-q1"
+leaf fn.1 28 "vs.core/rt-win-q2"
+leaf fn.1 29 "assoc"
+leaf fn.1 30 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 31 "eve.atom/create-mmap-atom!"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/MmapAtomDomain--vs-new
 inline eve.atom/atom-domain-state
 inline eve.atom/lookup-or-create-mmap-atom!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

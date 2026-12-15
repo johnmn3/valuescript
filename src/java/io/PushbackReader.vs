@@ -2,7 +2,7 @@
   "java.io.PushbackReader — a reader whose characters can be pushed back (UP1 A6b; the JDK's): unread a character
    (a code point or a char) or a char array, up to the buffer's size (1 by default; overflow is
    java.io.IOException \"Pushback buffer overflow\"); pushed-back characters are read first. mark / reset are not
-   supported. State: :in, :pb (the pushed-back code points, the next first), :size, :closed."
+   supported. State: :in, :pb (the pushed-back code points, the next first), :size, :closed." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.io.FilterReader]))

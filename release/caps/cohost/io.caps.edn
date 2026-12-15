@@ -1,0 +1,25 @@
+;; release/caps/cohost/io.caps.edn — library cohost/io's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): THE DEFAULT CORE serves the cohost family from records, so
+;; its namespaces need an owner. :caps is the proven reach of the family records in this tree (`release census`), each
+;; capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
+;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "cohost/io"
+ :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.io, served from records with the family (vendor/cohost, minted by eve-mint); 378 records; :caps from release census of this tree, one :review path per capability"
+ :namespaces #{"cohost.io"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "cohost.io/accept! -> cohost.adapter/ex* -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"
+           "wasi:clocks/wall-clock" "cohost.io/accept! -> cohost.adapter/ex* -> … -> vs.core/task-loop! -> System/currentTimeMillis (7 hops)"
+           "wasi:filesystem/preopens" "cohost.io/accept! -> cohost.adapter/ex* -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+           "wasi:filesystem/types" "cohost.io/accept! -> cohost.adapter/ex* -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+           "wasi:io/streams" "cohost.io/accept! -> cohost.adapter/ex* -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"}
+ :dynamic true
+ :dynamic-why "cohost.io resolves cohost.core's print Vars (*out* and the print fns) by name at run time (ns-resolve 'cohost.core nm, io.cljc)"
+ :dynamic-records {"cohost.io/current-out" "names ns-resolve"
+                   "cohost.io/install-print-vars!" "names ns-resolve"
+                   "cohost.io/out-var" "names ns-resolve"
+                   "cohost.io/prn*!" "names ns-resolve"
+                   "cohost.io/prn0!" "names ns-resolve"
+                   "cohost.io/prn1!" "names ns-resolve"
+                   "cohost.io/push-out!" "names ns-resolve"
+                   "cohost.io/resolve-core-var" "names ns-resolve"}}

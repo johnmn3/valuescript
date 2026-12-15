@@ -28,7 +28,7 @@
    a `vs.` namespace's def take a bare core name program-wide (vs.fetch defines VSv1's `get`; boot.vs $lk_nameeq before
    L15 round 3) the launcher leaves it out (vs-wasm-leg link_core_first) and the REPL answers `Unable to resolve
    symbol: vs.fetch/fetch` — MEASURED there: composing it tripped every REPL program at load, `RUN-TRIP form 152 …
-   ClassCastException \"java.io.IOException\"`."
+   ClassCastException \"java.io.IOException\"`." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.interop]
             [clojure.java.io]

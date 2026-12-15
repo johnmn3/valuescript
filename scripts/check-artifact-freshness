@@ -81,7 +81,7 @@ MANIFEST_REL="${P}src/vs/kernel/wasm/valuescript.manifest.json"
 PRE_RENAME_WASM_REL="${P}src/vs/kernel/wasm/vs1.wasm"
 PRE_RENAME_MANIFEST_REL="${P}src/vs/kernel/wasm/vs1.manifest.json"
 # the thirteen corpus files (vs/docs/build.md): `manifest digests` reads the members' forms from them, extracted at <rev>
-CORPUS="${P}src/vs/reader.vs ${P}src/vs/ir.vs ${P}src/vs/analyzer_scope.vs ${P}src/vs/macros.vs ${P}src/vs/analyzer.vs ${P}src/vs/core.vs ${P}src/vs/jit/wasm_numtype.vs ${P}src/vs/jit/wasm_builder.vs ${P}src/vs/jit_wasm.vs ${P}src/vs/jit/runtime_abi.vs ${P}src/vs/compiler_utils.vs ${P}src/vs/wasm/backend.vs ${P}src/vs/wasm/encode.vs"
+CORPUS="${P}src/vs/reader.vs ${P}src/vs/ir.vs ${P}src/vs/analyzer_scope.vs ${P}src/vs/macros.vs ${P}src/vs/analyzer.vs ${P}src/vs/core.vs ${P}src/vs/jit/wasm_numtype.vs ${P}src/vs/jit/wasm_builder.vs ${P}src/vs/jit_wasm.vs ${P}src/vs/jit/runtime_abi.vs ${P}src/vs/compiler_utils.vs ${P}src/vs/wasm/backend.vs ${P}src/vs/wasm/encode.vs ${P}src/vs/toolchain/sha256.vs ${P}src/vs/meter/schedule.vs ${P}src/vs/cost/axioms.vs ${P}src/vs/cost/infer.vs"
 WASMTIME=("${WASMTIME_BIN:-wasmtime}" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
 REV="HEAD"; REQUIRE=0; SELF_TEST=0
 for a in "$@"; do

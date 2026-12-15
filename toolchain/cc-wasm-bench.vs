@@ -3,7 +3,8 @@
    (after `before`, a file of one argv a line — each run once before every timed run, untimed: a cold-start reset such
    as removing an output), each through vs.host proc-run with its output to <label>.<i>.log, and prints one TSV line a
    run: label, run, wall ms, exit, load1 (from /proc/loadavg), then min / median / max. No bash, no python."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.host :as h]))
 
 (defn- load1 []
@@ -23,7 +24,7 @@
   [[label runs before sep & argv]]
   (if (not= sep "--")
     (do (println "usage: cc-wasm-bench <label> <runs> <before-file|-> -- <argv...>") 2)
-    (let [n (parse-long runs)
+    (let [n (Long/parseLong runs)
           pre (befores before)
           ms (loop [i 1 acc []]
                (if (> i n)

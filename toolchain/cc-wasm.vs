@@ -23,7 +23,8 @@
    X86;WebAssembly or AArch64;WebAssembly, PIN.md — else llvm.wasm there), VS_CC_WASM_RESOURCE (default
    <module's dir>/resource), VS_CC_WASM_ENGINE wasmtime|native|auto (default auto), WASMTIME (default wasmtime),
    VS_AOT (vs-aot, for the native path), VS_CC_WASM_VERBOSE=1 prints each run's argv on stderr."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.host :as h]))
 
 (defn- env [k d] (let [v (System/getenv k)] (if (and v (not= v "")) v d)))
@@ -130,11 +131,11 @@
   "the args of one -### command line: double-quoted, backslash-escaped"
   [line]
   (loop [i 0 cur nil in? false acc []]
-    (if (>= i (.-length line))
+    (if (>= i (count line))
       (if cur (conj acc cur) acc)
-      (let [c (.slice line i (inc i))]
+      (let [c (subs line i (inc i))]
         (cond
-          (and in? (= c "\\")) (recur (+ i 2) (str cur (.slice line (inc i) (min (.-length line) (+ i 2)))) true acc)
+          (and in? (= c "\\")) (recur (+ i 2) (str cur (subs line (inc i) (min (count line) (+ i 2)))) true acc)
           (= c "\"") (if in? (recur (inc i) cur false acc) (recur (inc i) (or cur "") true acc))
           (and (not in?) (= c " ")) (recur (inc i) nil false (if cur (conj acc cur) acc))
           :else (recur (inc i) (str cur c) in? acc))))))

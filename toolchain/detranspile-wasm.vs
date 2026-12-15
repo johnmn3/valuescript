@@ -25,8 +25,8 @@
 
    A window is tried lifted (funcs), then plain, then raw; the windowed text is the head, each window's defns in
    order, then the tail. Refused (exit 1): text that is not a
-   module."
-  (:require [System :as System] [vs.wasm.parse :as p]
+   module." {:vs/lang true}
+  (:require [vs.wasm.parse :as p]
             [vs.toolchain.bytes :as b]
             [clojure.string :as str]
             [vs.file :as file]))
@@ -104,12 +104,12 @@
       :else (atom-end s n i))))
 
 (defn- head-at [s n i]
-  (when (= (code-at s n i) 40) (let [j (skip-blank s n (inc i))] (.slice s j (atom-end s n j)))))
+  (when (= (code-at s n i) 40) (let [j (skip-blank s n (inc i))] (subs s j (atom-end s n j)))))
 
 (defn- module-fields
   "the module's fields as [start end] spans, in order — nil when the text is no module"
   [s]
-  (let [n (.-length s) m0 (skip-blank s n 0)]
+  (let [n (count s) m0 (skip-blank s n 0)]
     (when (= "module" (head-at s n m0))
       (let [close (dec (form-end s n m0))]
         (loop [i (skip-blank s n (atom-end s n (skip-blank s n (inc m0)))) out (transient [])]
@@ -123,27 +123,27 @@
   "a func's text cut to its signature: `(func`, its `$name`, its `(export …)` `(import …)` `(param …)` `(result …)`
    `(type …)` children — no locals, no body"
   [t]
-  (let [n (.-length t)]
+  (let [n (count t)]
     (loop [i (skip-blank t n (atom-end t n (skip-blank t n 1)))]
       (let [c (code-at t n i)]
         (if (or (< c 0) (= c 41))
           t
           (if (or (= c 36) (contains? signature-heads (head-at t n i)))
             (recur (skip-blank t n (form-end t n i)))
-            (str (.slice t 0 i) ")")))))))
+            (str (subs t 0 i) ")")))))))
 
 (defn- funcs-of "the field indices of the funcs, in order" [s fields]
-  (let [n (.-length s)] (vec (keep identity (map-indexed (fn [k sp] (when (= "func" (head-at s n (first sp))) k)) fields)))))
+  (let [n (count s)] (vec (keep identity (map-indexed (fn [k sp] (when (= "func" (head-at s n (first sp))) k)) fields)))))
 
 (defn- window-text
   "the module's text with each func whole when (keep? its position among the funcs), else cut to its signature, and
    the fields (keep-field? head) keeps"
   [s fields keep? keep-field?]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [k 0 fi 0 out (transient [])]
       (if (>= k (count fields))
         (str "(module " (str/join " " (persistent! out)) ")")
-        (let [[a e] (nth fields k) h (head-at s n a) t (.slice s a e)]
+        (let [[a e] (nth fields k) h (head-at s n a) t (subs s a e)]
           (cond (= h "func") (recur (inc k) (inc fi) (conj! out (if (keep? fi) t (signature-of t))))
                 (keep-field? h) (recur (inc k) fi (conj! out t))
                 :else (recur (inc k) fi out)))))))
@@ -217,7 +217,7 @@
    (212,500 B of WAT)"
   [s a e]
   (let [extra (loop [i a x 0] (if (< i e) (recur (inc i) (if (= 0 (esc-of (.charCodeAt s i))) x (inc x))) x))
-        out (b/leaf (+ (.-length raw-open) (- e a) extra (.-length raw-close)))
+        out (b/leaf (+ (count raw-open) (- e a) extra (count raw-close)))
         p (loop [i a p (b/put-str out 0 raw-open)]
             (if (< i e)
               (let [c (.charCodeAt s i) k (esc-of c)]
@@ -235,7 +235,7 @@
                     (range start (min (+ start cnt) (count fs))))]
     (write-text out (if (= 1 (count items)) (first items) (b/join-bytes items)))))
 
-(defn- int-arg [x] (loop [i 0 v 0] (if (< i (.-length x)) (recur (inc i) (+ (* v 10) (- (.charCodeAt x i) 48))) v)))
+(defn- int-arg [x] (loop [i 0 v 0] (if (< i (count x)) (recur (inc i) (+ (* v 10) (- (.charCodeAt x i) 48))) v)))
 
 ;; ── hydrate: the text a source map shows for a function no source covers ─────────────────────────────────────────
 ;; A function of a linked program that no position mark covers (the kernel's, THE LINK's own, THE HOIST's twins) is

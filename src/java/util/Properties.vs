@@ -4,7 +4,7 @@
    constructor), setProperty, stringPropertyNames, propertyNames, and load / store in the .properties line format
    (comments # !, key=value, key:value, key value, \\-continued lines, the \\t \\n \\r \\f \\uXXXX escapes) over a
    Reader / Writer (any object answering read / write, e.g. A6b's StringReader / StringWriter) or a string.
-   Named limit: store writes no date comment line (the JDK writes the current time, which no comparison can pin)."
+   Named limit: store writes no date comment line (the JDK writes the current time, which no comparison can pin)." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as cs]
             [java.util.AbstractMap :as am]

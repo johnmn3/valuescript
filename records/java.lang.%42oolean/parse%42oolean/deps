@@ -1,0 +1,5 @@
+=
+clojure.string/lower-case
+string?
+vs.macros/and-core
+vs.macros/defn-core

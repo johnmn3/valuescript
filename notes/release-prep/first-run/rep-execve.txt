@@ -1,0 +1,8 @@
+2730357 1797171977.497993 execve("bin/vs", ["bin/vs", "-e", "(+ 1 2)"], 0x7fffc8a84da0 /* 88 vars */) = 0
+2730357 1797171977.500376 execve("bin/../src/engine/aot/out/vs", ["bin/../src/engine/aot/out/vs", "-e", "(+ 1 2)"], 0x55dc65711a98 /* 89 vars */) = 0
+2730363 1797171977.516000 execve("/workspace/rel-fresh/src/engine/aot/out/vs-aot", ["/workspace/rel-fresh/src/engine/"..., "--host", "--inherit-env", "--env", "VSROOT=/workspace/rel-fresh", "--env", "PWD=/workspace/rel-fresh", "--dir", "/::/", "/workspace/rel-fresh/src/engine/"...], 0x55e4f38d9480 /* 91 vars */) = 0
+2730363 1797171977.518211 execve("/workspace/rel-fresh/src/engine/aot/out/vs-load", ["/workspace/rel-fresh/src/engine/"..., "--host", "--inherit-env", "--env", "VSROOT=/workspace/rel-fresh", "--env", "PWD=/workspace/rel-fresh", "--dir", "/::/", "/workspace/rel-fresh/src/engine/"..., "/workspace/rel-fresh/src/engine/"...], 0x7ffcd5c6fe30 /* 91 vars */) = 0
+2730373 1797171977.718154 +++ exited with 0 +++
+2730363 1797171977.720969 +++ exited with 0 +++
+2730357 1797171977.720994 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=2730363, si_uid=1000, si_status=0, si_utime=15 /* 0.15 s */, si_stime=1 /* 0.01 s */} ---
+2730357 1797171977.721800 +++ exited with 0 +++

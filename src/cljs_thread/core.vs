@@ -10,8 +10,7 @@
 ;;
 ;;   (atom name v) / (atom v) — a shared atom. The named form is get-or-create in a registry
 ;;     every thread reads, so (atom ::state …) in two threads denotes ONE atom. The value is a
-;;     real kernel atom: @, swap!, reset! reach the kernel's own (core.clj's forward a kernel
-;;     atom to the language's swap!/reset!/deref).
+;;     real kernel atom: @, swap!, reset! are the language's own, unmediated.
 ;;   add-watch / remove-watch — THIS namespace's, referred (the demo's :require-macros wiring
 ;;     extended by one refer; see the report). A watch is registered with the LOGICAL THREAD
 ;;     in force at the call (see *current-thread*) and fires THERE: cljs-thread fires a watch
@@ -57,7 +56,7 @@
 ;; IllegalStateException instead of hanging forever (a hard trap in an item kills its loop
 ;; task; catchable errors are caught per item and delivered/recorded, never wedging the loop).
 
-(ns cljs-thread.core
+(ns cljs-thread.core {:vs/lang true}
   (:require [vs.base.thread :as thread]))
 
 ;; ── the current logical thread ───────────────────────────────────────

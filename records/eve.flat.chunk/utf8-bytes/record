@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/utf8-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3cec9d781cba9d4de65fd600b97c2541fe40e3b16ea232081ceaec6e67543800 48
-module meta meta.wasm sha256:8b4371e04f988904595b9cbc58f8e04b9f0ad22f7d7c153107d686d59e91020e 863 kind=0
+module meta meta.wasm sha256:c250f06caf87b4de05f42afdca35dab794f4179db165b3b91c73ef47d370b3bb 881 kind=0
 module value value.wasm sha256:2c0ef9452ce40445d4c4afaa1bc7971aeb352e7703a74e4e9be577139e314ab2 520 kind=2
 module meta.1 meta.1.wasm sha256:74929d2edc913fec3ca29a6e4b4e2f6be21477a40c98c42525b4730f2df59ab0 702 kind=0
-module fn fn.wasm sha256:b404d3e47fdcdf3bef5e05342a3d45185e45db1652973ffca167ed906fb35837 1435 kind=1 arity=65
+module fn fn.wasm sha256:8d90b11621a3774e70f71717bb414feffc38a9259eb218a9cb4af677158b5290 1508 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/utf8-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,14 +16,15 @@ leaf meta 6 "\x01utf8-bytes"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01s"
-leaf meta 10 "\x02:tag"
-leaf meta 11 "\x01bytes"
-leaf meta 12 "zipmap"
-leaf meta 13 "with-meta"
-leaf meta 14 "\x02:private"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:tag"
+leaf meta 12 "\x01bytes"
+leaf meta 13 "zipmap"
+leaf meta 14 "with-meta"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/utf8-bytes"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -45,18 +46,19 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "eve.encoding/CELL_BYTES"
 leaf fn 4 "mmap/reserve!"
-leaf fn 5 "reset!"
-leaf fn 6 "mmap/bytes!"
-leaf fn 7 "byte-array"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "mmap/u8"
-leaf fn 12 "vs.core/num-ubyte"
-leaf fn 13 "vs.core/rt-store!"
-leaf fn 14 "vs.core/rt-acc-set"
-leaf fn 15 "aset"
-leaf fn 16 "vs.core/num-inc"
+leaf fn 5 "vs.core/rt-reset-door"
+leaf fn 6 "vs.core/prog--reset!--2"
+leaf fn 7 "mmap/bytes!"
+leaf fn 8 "byte-array"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "mmap/u8"
+leaf fn 13 "vs.core/num-ubyte"
+leaf fn 14 "vs.core/rt-store!"
+leaf fn 15 "vs.core/rt-acc-set"
+leaf fn 16 "aset"
+leaf fn 17 "vs.core/num-inc"
 inline eve.encoding/utf8-bytes
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

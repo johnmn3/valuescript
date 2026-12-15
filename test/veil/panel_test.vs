@@ -1,5 +1,5 @@
 (ns veil.panel-test
-  "Phase 12 gate tests for panels, tooltips, and gutters."
+  "Phase 12 gate tests for panels, tooltips, and gutters." {:vs/lang true}
   (:require [clojure.test :refer [deftest testing is]]
             [veil.panel :as panel]
             [veil.tooltip :as tooltip]

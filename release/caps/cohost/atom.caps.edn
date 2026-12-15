@@ -1,0 +1,16 @@
+;; release/caps/cohost/atom.caps.edn — library cohost/atom's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): THE DEFAULT CORE serves the cohost family from records, so
+;; its namespaces need an owner. :caps is the proven reach of the family records in this tree (`release census`), each
+;; capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
+;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "cohost/atom"
+ :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.atom, served from records with the family (vendor/cohost, minted by eve-mint); 152 records; :caps from release census of this tree, one :review path per capability"
+ :namespaces #{"cohost.atom"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "cohost.atom/alter-meta-atom -> cohost.atom/apply-meta! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"
+           "wasi:clocks/wall-clock" "cohost.atom/alter-meta-atom -> cohost.atom/apply-meta! -> … -> vs.core/task-loop! -> System/currentTimeMillis (8 hops)"
+           "wasi:filesystem/preopens" "cohost.atom/alter-meta-atom -> cohost.atom/apply-meta! -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
+           "wasi:filesystem/types" "cohost.atom/alter-meta-atom -> cohost.atom/apply-meta! -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
+           "wasi:io/streams" "cohost.atom/alter-meta-atom -> cohost.atom/apply-meta! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"}
+ :dynamic false}

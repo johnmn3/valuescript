@@ -1,7 +1,7 @@
 (ns js.Error
   "js.Error — JavaScript's Error and its standard subclasses (CLJSJ; docs/cljs-compat/design.md §5). An error is a
    box that also carries :message, so ex-message reads it, and (catch :default e) catches it. ex-info values are
-   Errors too (vs.cljs/instance-of?), as cljs.core.ExceptionInfo is."
+   Errors too (vs.cljs/instance-of?), as cljs.core.ExceptionInfo is." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))

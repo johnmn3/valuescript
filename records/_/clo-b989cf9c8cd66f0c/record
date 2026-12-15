@@ -1,0 +1,11 @@
+vs-record 1
+name clo-b989cf9c8cd66f0c
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-b989cf9c8cd66f0c clo-b989cf9c8cd66f0c.wasm sha256:60bcd9d3d00eb8ecc34f7228b43b6c73b7cd040b7cfdc1d235229104f34494c1 627 kind=1 cid=clo-b989cf9c8cd66f0c capc=2 argc=1 arity=67
+leaf clo-b989cf9c8cd66f0c 0 "-dissoc"
+leaf clo-b989cf9c8cd66f0c 1 "vs.core/rt-get-door"
+leaf clo-b989cf9c8cd66f0c 2 "vs.core/prog--get--2"
+leaf clo-b989cf9c8cd66f0c 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

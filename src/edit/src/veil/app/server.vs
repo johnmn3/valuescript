@@ -41,8 +41,7 @@
      termWrite       (id, str) -> boolean      raw stdin write (resize)
      termClose       (id) -> nil
      readBodyText    (req) -> Promise<string>
-     origHandler     (req, res) -> any         PeerServer fallback"
-  (:refer-clojure :exclude [aget aset]))
+     origHandler     (req, res) -> any         PeerServer fallback" {:vs/lang true})
 
 ;; ── response helpers ───────────────────────────────────────────
 
@@ -144,10 +143,10 @@
                   file (.trim (.slice line 3))
                   status (cond
                            (= xy "??") "??"
-                           (or (= (.slice xy 1 2) "M") (= (.slice xy 0 1) "M")) "M"
-                           (= (.slice xy 0 1) "A") "A"
-                           (or (= (.slice xy 1 2) "D") (= (.slice xy 0 1) "D")) "D"
-                           (= (.slice xy 0 1) "R") "R"
+                           (or (= (aget xy 1) "M") (= (aget xy 0) "M")) "M"
+                           (= (aget xy 0) "A") "A"
+                           (or (= (aget xy 1) "D") (= (aget xy 0) "D")) "D"
+                           (= (aget xy 0) "R") "R"
                            :else (.trim xy))]
               (when (not= file "")
                 (.push files (js-obj "file" file "status" status))))))
@@ -163,8 +162,8 @@
       (when (< i (.-length lines))
         (let [line (aget lines i)]
           (when (not= (.trim line) "")
-            (let [space-idx (__vs-rt-str-find line " " 0)]
-              (if (and (some? space-idx) (> space-idx 0))
+            (let [space-idx (.indexOf line " ")]
+              (if (> space-idx 0)
                 (.push commits (js-obj "hash" (.slice line 0 space-idx)
                                        "message" (.slice line (inc space-idx))))
                 (.push commits (js-obj "hash" (.trim line) "message" ""))))))
@@ -217,7 +216,7 @@
    truthiness)."
   [x dflt]
   (let [n (js/Number x)]
-    (if (or (not (js/Number.isFinite n)) (== n 0)) dflt n)))
+    (if (or (not (js/Number.isFinite n)) (= n 0)) dflt n)))
 
 (defn- exec-ok-or-error
   "Shape for the git mutation routes: 200 {ok true, output} on
@@ -303,8 +302,8 @@
         ;; in-browser compile (~9s saved on cold boot).
         ;; /compiled/veil/app/tabs.vs.js → src/veil/app/tabs.vs
         (and (.startsWith pathname "/compiled/") (.endsWith pathname ".vs.js"))
-        (let [rel  (.slice pathname (.-length "/compiled/")
-                           (- (.-length pathname) (.-length ".js")))
+        (let [rel  (.slice pathname (count "/compiled/")
+                           (- (.-length pathname) (count ".js")))
               file ((aget platform "resolveVeil") rel)]
           (if (or (nil? file) (not ((aget platform "fileExists") file)))
             (send-text res 404 "Not found")
@@ -348,7 +347,7 @@
         ;; browser boot graph 404s.
         ;;
         (.startsWith pathname "/vs/")
-        (let [rel  (.slice pathname (.-length "/vs/"))
+        (let [rel  (.slice pathname (count "/vs/"))
               file ((aget platform "resolveLang") rel)]
           (if (and file ((aget platform "fileExists") file))
             ;; bytes first, headers after — a directory / unreadable file 404s
@@ -434,8 +433,8 @@
               (if (or (nil? file) (= file ""))
                 (send-json res 400 (js-obj "ok" false "error" "no file"))
                 ;; Clamp; fetch one extra to detect "has more".
-                (let [n (long (js/Math.max 1 (js/Math.min 500 (js-num-or (aget body "limit") 20))))
-                      s (long (js/Math.max 0 (js-num-or (aget body "skip") 0)))
+                (let [n (js/Math.max 1 (js/Math.min 500 (js-num-or (aget body "limit") 20)))
+                      s (js/Math.max 0 (js-num-or (aget body "skip") 0))
                       fetched (inc n)
                       r ((aget platform "execShell")
                          (str "git log --no-color --skip=" s " -" fetched
@@ -591,8 +590,8 @@
             (do (.writeHead res 404) (.end res "no session"))
             (with-json-body* platform req res 400 "{}"
               (fn [body]
-                (let [c (long (js/Math.max 10 (js/Math.min 1000 (js-num-or (aget body "cols") 80))))
-                      r (long (js/Math.max 5  (js/Math.min 500  (js-num-or (aget body "rows") 24))))]
+                (let [c (js/Math.max 10 (js/Math.min 1000 (js-num-or (aget body "cols") 80)))
+                      r (js/Math.max 5  (js/Math.min 500  (js-num-or (aget body "rows") 24)))]
                   ;; NAK (Ctrl-U) clears any in-progress
                   ;; prompt before the stty write.
                   ((aget platform "termWrite") id

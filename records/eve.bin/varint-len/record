@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/varint-len
 source vendor/eve/src/eve/bin.cljc
 span sha256:f54224f0f14d19021f15b570ba5f2a715b21829c3dcef1ea48cef5fce27632cb 95
-module meta meta.wasm sha256:27d1c3457422c5196fbf32ac6efe685b618d650e0d61109e6fd9cae5817614c4 770 kind=0
+module meta meta.wasm sha256:9d3f591256cb530c5f31e35b68a3bb33b195da4986a6f88d35799d4ef9a31d9e 788 kind=0
 module fn fn.wasm sha256:e73b107b58d5a2903c9b214d561f50c4166f059aa5ccf3124bfb78b9703ad93c 1262 kind=1 arity=65
 leaf meta 0 "eve.bin/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,14 +14,15 @@ leaf meta 6 "\x01varint-len"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01n"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-inc"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

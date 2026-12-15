@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/assocN-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:33aa5eef951231b8bd98043ac1ab42b5b36c944f555544ec401e632ddbea20cc 687
-module meta meta.wasm sha256:876c66f0ede7ca476bf6466a849a2497058cbb12eacdd01f3b7e865c743f121a 759 kind=0
+module meta meta.wasm sha256:d55a62205525f30a69926dd2800617e0dbcd4758bdab0518e33675b6dc1f0551 769 kind=0
 module value value.wasm sha256:adbc132cc7738ff3293f75279576cba1d59f549f079dc4baf4038b7e312da885 521 kind=2
 module meta.1 meta.1.wasm sha256:cf2962199074bb13227b7a6a94258cb5828d561a408374cc7cf24ebafdb2fc03 704 kind=0
 module fn fn.wasm sha256:a98da66b03e6453a9611387d17e1b37e9c1a4ce26928e1c3e69efdfe402eef99 2748 kind=1 arity=67
@@ -18,9 +18,10 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
 leaf meta 10 "\x01i"
 leaf meta 11 "\x01v"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/assocN-flat"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -78,4 +79,4 @@ inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/repack
 inline eve.flat.chunk/tag-at
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

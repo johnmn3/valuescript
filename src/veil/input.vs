@@ -9,7 +9,7 @@
    This module defines the event→change translation logic. The actual
    DOM wiring happens in the browser peer (Phase 16).
 
-   Phase 6 of the Veil code editor."
+   Phase 6 of the Veil code editor." {:vs/lang true}
   (:require [veil.text :as t]
             [veil.selection :as sel]
             [veil.commands :as cmd]
@@ -28,7 +28,7 @@
         to (:to main)]
     (cond
       ;; Single printable character (not modified by Ctrl/Meta)
-      (and (= 1 (.-length key-str))
+      (and (= 1 (count key-str))
            (not (:ctrl event))
            (not (:meta event)))
       {:from from :to to :insert key-str}

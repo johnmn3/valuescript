@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Collections/__form40
+source src/java/util/Collections.vs
+span sha256:b3593b503bc9b7a9d3284d13318e9bcd722570633768fcf06139df3b3ccb19c7 40
+module meta meta.wasm sha256:2b8377ae5bd0da56f2a425d166aaf3fcd4ec15f6300d760762237e7477f58e48 497 kind=0
+leaf meta 0 "java.util.Collections/emptyEnumeration"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

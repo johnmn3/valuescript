@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/EveHashMap-type-id--dispose
 source vendor/eve/src/eve/map.cljc
 span sha256:0569b78d3f080783afc970ca0fbfa9b4f173d02338bd0724c37edc606fd95e47 327
-order 1000000
-module fn fn.wasm sha256:33d9d3768ffa4f336bcaa3d3a873ad2dff68643448538d6a229b5181e8bc8687 5434 kind=1 arity=66
+order 1
+module fn fn.wasm sha256:a14d75c2a45cb74b46fb448147fb712ba37dceb1421c8d51879f8643f322751e 6016 kind=1 arity=66
 leaf fn 0 "eve.map/EveHashMap--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-184380227"
@@ -26,9 +26,10 @@ leaf fn 18 "vs.core/num-not-equals"
 leaf fn 19 "eve.map/free-hamt-node!"
 leaf fn 20 "eve.slab-io/domains"
 leaf fn 21 "deref"
-leaf fn 22 "nth"
-leaf fn 23 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 24 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 25 "vs.core/num-long"
+leaf fn 22 "vs.core/rt-nth-door"
+leaf fn 23 "vs.core/prog--nth--2"
+leaf fn 24 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 25 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 26 "vs.core/num-long"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

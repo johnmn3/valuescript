@@ -1,0 +1,17 @@
+;; release/caps/eve/slab-io.caps.edn — library eve/slab-io's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "eve/slab-io"
+ :by "cohost-release (release/g4-caps-collate) for John Newman"
+ :why "G4 on land-next (ts/release-collate dde1d81b339): :caps re-derived from this tree's 22,436 records and the 0.9.5.65 image (release census, tool d279b2033b29); widened by cli/environment. HUB NOTE (2026-12-13, coordinator ruling: kept as flagged static reach): cli/environment through request! (vs.base.region) (open-mmap-region -> map-file! -> request! -> getenv). Hubs: request!."
+ :namespaces #{"eve.slab-io"}
+ :caps #{"wasi:cli/environment" "wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/environment" "eve.slab-io/alloc! -> eve.deftype-proto.alloc/ctx-alloc! -> … -> vs.base.region/request! -> System/getenv (5 hops)"
+           "wasi:cli/stdin" "eve.slab-io/alloc! -> eve.deftype-proto.alloc/ctx-alloc! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:clocks/wall-clock" "eve.slab-io/alloc! -> eve.deftype-proto.alloc/ctx-alloc! -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
+           "wasi:filesystem/preopens" "eve.slab-io/alloc! -> eve.deftype-proto.alloc/ctx-alloc! -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:filesystem/types" "eve.slab-io/alloc! -> eve.deftype-proto.alloc/ctx-alloc! -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:io/streams" "eve.slab-io/alloc! -> eve.deftype-proto.alloc/ctx-alloc! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
+ :dynamic false}

@@ -21,7 +21,7 @@
 
    THE MEMORY: each event — an accept, a read, a write answered — is a unit (vs.core/rt-unit-begin / rt-unit-end, as
    vs.http-server's requests): what handling it allocated goes with it. What lives across events — the connections'
-   buffers, the requests in flight — is in this namespace's atoms, which hold it past the unit."
+   buffers, the requests in flight — is in this namespace's atoms, which hold it past the unit." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.base.net.bytes :as b]
             [clojure.string :as str]))
@@ -43,7 +43,7 @@
   [s sep]
   (let [n (.-length s) k (.-length sep)]
     (loop [from 0 out []]
-      (let [j (__vs-rt-str-find s sep from)]   ; a byte offset, nil when absent
+      (let [j (str/index-of s sep from)]
         (if (nil? j)
           (conj out (vs.core/rt-ssub s from n))
           (recur (+ j k) (conj out (vs.core/rt-ssub s from j))))))))
@@ -56,14 +56,14 @@
         rl (cut (first lines) " ")]
     (when (and (= 3 (count rl)) (str/starts-with? (nth rl 2) "HTTP/") (pos? (.-length (first rl))))
       (let [target (nth rl 1)
-            q (__vs-rt-str-find target "?" 0)]
+            q (str/index-of target "?")]
         {:request-method (keyword (str/lower-case (first rl)))
          :method (first rl)
          :uri (if q (vs.core/rt-ssub target 0 q) target)
          :query-string (if q (vs.core/rt-ssub target (inc q) (.-length target)) nil)
          :protocol (nth rl 2)
          :headers (reduce (fn [m line]
-                            (let [c (__vs-rt-str-find line ":" 0)]
+                            (let [c (str/index-of line ":")]
                               (if (and c (pos? c))
                                 (assoc m (lower-ascii (vs.core/rt-ssub line 0 c))
                                        (trim-ows (vs.core/rt-ssub line (inc c) (.-length line))))
@@ -77,7 +77,7 @@
    (a head that cannot be read: its answer), or {:request req :rest bytes}"
   [buf]
   (let [n (.-length buf)
-        e (__vs-rt-str-find buf "\r\n\r\n" 0)]
+        e (str/index-of buf "\r\n\r\n")]
     (cond
       (nil? e) (if (> n MAX-HEAD) {:bad 431} {:need :more})
       :else

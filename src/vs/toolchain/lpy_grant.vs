@@ -16,10 +16,10 @@
    fd-class / clock-id refinement is how traces refuse to treat them as cli stdio.
 
    New namespace: no records."
+  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.build-proof :as proof]
-            [vs.toolchain.wasm :as wasm])
-  (:refer-clojure :exclude [aget]))
+            [vs.toolchain.wasm :as wasm]))
 
 (b/init-bytes!)
 
@@ -163,9 +163,9 @@
 
 ;; ── wasm helpers (byte strings; vs.toolchain.bytes) ─────────────────────────────────────────────
 
-(defn- name-bytes [s] (b/join-bytes [(b/uleb (.-length s)) s]))
+(defn- name-bytes [s] (b/join-bytes [(b/uleb (count s)) s]))
 
-(defn- section-bytes [id body] (b/join-bytes [(b/byte-str id) (b/uleb (.-length body)) body]))
+(defn- section-bytes [id body] (b/join-bytes [(b/byte-str id) (b/uleb (count body)) body]))
 
 (defn- vec-bytes [items] (b/join-bytes (cons (b/uleb (count items)) items)))
 
@@ -220,8 +220,8 @@
     (mapv (fn [imp]
             (let [mo (first (:module imp)) me (second (:module imp))
                   no (first (:name imp)) ne (second (:name imp))]
-              {:module (.slice raw mo me)
-               :name (.slice raw no ne)
+              {:module (subs raw mo me)
+               :name (subs raw no ne)
                :mod-off mo
                :mod-end me
                :kind (:kind imp)
@@ -241,11 +241,11 @@
    on wasi_snapshot_preview1, denied-only names import from lpy_denied_preview1___."
   [b deny]
   (let [raw (view-bytes b)
-        n (.-length raw)
+        n (count raw)
         out (b/leaf n)
         spans (import-spans raw)
         patches (patch-offsets spans deny)]
-    (when-not (= (.-length denied-module) (.-length preview1-module))
+    (when-not (= (count denied-module) (count preview1-module))
       (throw (ex-info "denied-module must be the same length as wasi_snapshot_preview1"
                       {:denied-module denied-module})))
     (b/put-str out 0 raw)

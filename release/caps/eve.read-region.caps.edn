@@ -1,5 +1,0 @@
-;; release/caps/eve.read-region.caps.edn — library eve.read-region's capability constraint (docs/release-model-PLAN.md §11).
-;; Bootstrapped from the records' census (`release bootstrap-caps`): the namespace's reach at base cut, grandfathered.
-;; Widening it is a reviewed edit and a :cap-changes row at the next cut; narrowing is always allowed.
-{:bootstrapped "census at base 0.9.4" :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"} :dynamic false :library "eve.read-region" :namespaces #{"eve.read-region"}}
-

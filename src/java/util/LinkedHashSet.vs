@@ -1,6 +1,6 @@
 (ns java.util.LinkedHashSet
   "java.util.LinkedHashSet — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): a HashSet iterating in insertion order
-   (java.util.AbstractSet's sets all do), with the SequencedSet ends."
+   (java.util.AbstractSet's sets all do), with the SequencedSet ends." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractSet :as as]
             [java.util.HashSet :as hs]

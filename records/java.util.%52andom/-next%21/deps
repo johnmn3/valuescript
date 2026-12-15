@@ -1,0 +1,15 @@
+*
+-
+=
+>=
+assoc
+deref
+get
+java.util.Random/-p32
+java.util.Random/-step
+quot
+vs.core/prog-h-state-swap-stmt2
+vs.core/rt-win-open
+vs.core/rt-win-q1
+vs.core/rt-win-q2
+vs.macros/defn-core

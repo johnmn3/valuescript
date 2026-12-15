@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread-host/__form12
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:8b82e54c2fe98d390c9c9d87cf78f71eb09de4abee3e25a7e044811db9b78cb2 30
+module meta meta.wasm sha256:dc30ed1ca5c7a927e76f996f20789b531bc3ec6ba12cbb5298fb9177e7fe1340 490 kind=0
+leaf meta 0 "eve.thread-host/ships-closures?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

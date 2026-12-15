@@ -1,0 +1,34 @@
+;; release/caps/cohost/hosts.vs.caps.edn — library cohost/hosts.vs's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): THE DEFAULT CORE serves the cohost family from records, so
+;; its namespaces need an owner. :caps is the proven reach of the family records in this tree (`release census`), each
+;; capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
+;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "cohost/hosts.vs"
+ :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.hosts.vs, served from records with the family (vendor/cohost, minted by eve-mint); 69 records; :caps from release census of this tree, one :review path per capability"
+ :namespaces #{"cohost.hosts.vs"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:clocks/monotonic-clock" "cohost.hosts.vs/adapter -> System/nanoTime (1 hops)"
+           "wasi:clocks/wall-clock" "cohost.hosts.vs/adapter -> System/currentTimeMillis (1 hops)"
+           "wasi:filesystem/preopens" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:filesystem/types" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:io/streams" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
+ :dynamic true
+ :dynamic-why "cohost.hosts.vs is the VS host adapter: it evaluates the program's ns, require and refer forms (eval), interns and resolves Vars by the names the program uses (intern, resolve, ns-resolve) and alters their roots (alter-var-root)"
+ :dynamic-records {"cohost.hosts.vs/adapter" "names intern, ns-resolve"
+                   "cohost.hosts.vs/alias!" "names eval"
+                   "cohost.hosts.vs/alter-var-root!" "names alter-var-root"
+                   "cohost.hosts.vs/current-ns" "names eval"
+                   "cohost.hosts.vs/data-ev" "names resolve"
+                   "cohost.hosts.vs/data-head-fn" "names ns-resolve, resolve"
+                   "cohost.hosts.vs/ensure-bare-ns!" "names eval"
+                   "cohost.hosts.vs/host-eval" "names eval"
+                   "cohost.hosts.vs/mark-macro!" "names alter-var-root"
+                   "cohost.hosts.vs/refer!" "names eval"
+                   "cohost.hosts.vs/refer-all!" "names eval"
+                   "cohost.hosts.vs/refer-from-core!" "names eval"
+                   "cohost.hosts.vs/require-host!" "names eval"
+                   "cohost.hosts.vs/resolve-core" "names ns-resolve"
+                   "cohost.hosts.vs/root-core-vars!" "names alter-var-root, ns-resolve"
+                   "cohost.hosts.vs/with-ns" "names eval"}}

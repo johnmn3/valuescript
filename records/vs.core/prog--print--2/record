@@ -7,4 +7,4 @@ leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-pr-join"
 leaf fn 2 "vs.core/rt-write"
 layout none
-minter dabc87687bb248fafc5d40019d3acec43c869f068eeffbfd8f5b71718876c17c
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

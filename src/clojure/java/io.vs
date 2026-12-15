@@ -4,7 +4,7 @@
    make-input-stream, make-output-stream) dispatch on the class of the argument through vs.interop, most specific
    first, with Clojure's implementations and messages; copy is do-copy's table. A string is a path or a URL, as in
    Clojure; a byte[] is a non-string seqable of numbers (VS has no distinct byte-array type at BASE). `resource`
-   searches the program's classpath: the roots VS_CLJ_ROOTS names (colon-joined), in order.
+   answers nil: a program has no classpath.
 
    THE SLURP / SPIT TARGETS (stable signatures; the compiler lowers a core slurp / spit whose source is not a string,
    or that takes options, to vs.interop/-slurp · -spit, which call these two — installed by register-io! below):
@@ -13,10 +13,9 @@
                                               ({:encoding \"UTF-8\"}); the text, malformed input replaced
      (clojure.java.io/-spit f content opts)   clojure.core/spit: (str content) written through (writer f opts); opts a
                                               map or nil ({:append true, :encoding …}); nil
-   The deprecated (slurp f enc) form is {:encoding enc} for the caller to build."
+   The deprecated (slurp f enc) form is {:encoding enc} for the caller to build." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as s]
-            [java.lang.System]
             [java.io.File]
             [java.net.URL]
             [java.net.URI]
@@ -310,23 +309,10 @@
   (let [p (i/invoke (reduce (fn [acc x] (file acc x)) (file f) more) "getParentFile")]
     (if (nil? p) nil (i/invoke p "mkdirs"))))
 
-(defn- classpath-roots
-  "the program's classpath, as the JVM's: the directories VS_CLJ_ROOTS names (colon-joined), in order"
-  []
-  (let [v (java.lang.System/getenv "VS_CLJ_ROOTS")]
-    (if (or (nil? v) (= v "")) [] (remove (fn [r] (= r "")) (s/split v #":")))))
-
 (defn resource
-  "Returns the URL for a named resource: a file: URL of the first classpath root (VS_CLJ_ROOTS) holding `n`, else nil.
-   K6: Selmer's render-file and Ring's resource routes find their templates and assets through it."
-  ([n] (resource n nil))
-  ([n loader]
-   (when (and (string? n) (not= n ""))
-     (let [rel (if (s/starts-with? n "/") (subs n 1) n)]
-       (some (fn [r]
-               (let [f (i/construct "java.io.File" (str r "/" rel))]
-                 (when (i/invoke f "exists") (i/invoke f "toURL"))))
-             (classpath-roots))))))
+  "Returns the URL for a named resource — nil: a ValueScript program has no classpath."
+  ([n] nil)
+  ([n loader] nil))
 
 ;; ── slurp / spit over any source ─────────────────────────────────────────────────────────────────────────
 (defn -slurp

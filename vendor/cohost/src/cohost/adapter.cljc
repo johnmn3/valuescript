@@ -183,9 +183,9 @@
    :exception-cause [['e] "Throwable.getCause (default: ex-cause)"]
    :ex-trace        [['e] "the exception's stack as data: a vector of [class method file line] frames, class a symbol naming the class as the JVM names it (ns$fn, munged), method a symbol ('invoke for a Clojure fn frame), file a string or nil, line an integer; [] (the default) where the host has no trace"]
    ;; host facts
-   :nano-time       [[] "System/nanoTime: a monotonic clock, in nanoseconds"]
-   :current-time-millis [[] "System/currentTimeMillis"]
-   :exit            [['code] "System/exit: end the process with the exit code, standard output flushed; the default knows every host"]
+   :nano-time       [[] "a monotonic clock, in nanoseconds (the JVM's System/nanoTime)"]
+   :current-time-millis [[] "the wall clock in milliseconds (the JVM's System/currentTimeMillis)"]
+   :exit            [['code] "end the process (the JVM's System/exit) with the exit code, standard output flushed; the default knows every host"]
    :math-ceil       [['x] "Math/ceil of a double"]
    :math-floor      [['x] "Math/floor of a double"]
    :math-sqrt       [['x] "Math/sqrt of a double"]

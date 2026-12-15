@@ -13,7 +13,6 @@ eve.mem/-write-bytes!
 eve.mem/sync-region!
 eve.process/file-size
 eve.region/open-mmap-region
-get
 list
 not
 reduce
@@ -24,9 +23,12 @@ vs.core/num-ge
 vs.core/num-gt
 vs.core/num-pos?
 vs.core/num-sub
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

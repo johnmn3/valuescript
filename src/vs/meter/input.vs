@@ -43,7 +43,7 @@
    kernel (block-image); the SHA-256 is the kernel's (vs.core/rt-crypto-sha256).
 
    Reads only (vs.core/rt-addr, rt-block-text, rt-block-image; the layout from rt-extcid-*, the kernel's one
-   definition): nothing is written or freed (rule 12)."
+   definition): nothing is written or freed (rule 12)." {:vs/lang true}
   (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 (def ^:private base 65536)

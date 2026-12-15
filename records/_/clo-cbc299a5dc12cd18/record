@@ -1,0 +1,11 @@
+vs-record 1
+name clo-cbc299a5dc12cd18
+source vendor/eve/src/eve/atom.cljc
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
+module clo-cbc299a5dc12cd18 clo-cbc299a5dc12cd18.wasm sha256:e7b6e1019072088c59d76c20d8836ac522f71756df988b3373faa6506c0a4d3a 633 kind=1 cid=clo-cbc299a5dc12cd18 capc=2 argc=1 arity=67
+leaf clo-cbc299a5dc12cd18 0 "-domain-state"
+leaf clo-cbc299a5dc12cd18 1 "vs.core/rt-get-door"
+leaf clo-cbc299a5dc12cd18 2 "vs.core/prog--get--2"
+leaf clo-cbc299a5dc12cd18 3 "assoc"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

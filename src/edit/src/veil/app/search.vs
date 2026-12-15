@@ -5,8 +5,7 @@
    slab-backed veil.text). Produces match ranges and a tiny set of
    pure transitions (next/prev/replace-one/replace-all).
 
-   Phase 22 of the Veil code editor."
-  (:refer-clojure :exclude [aget]))
+   Phase 22 of the Veil code editor." {:vs/lang true})
 
 ;; ── Match finding ────────────────────────────────────────────────
 
@@ -24,13 +23,13 @@
   "True when position `p` in `doc` is a word boundary (outside the
    string counts as a boundary)."
   [doc p]
-  (let [n (.-length doc)]
+  (let [n (count doc)]
     (cond
       (<= p 0) true
       (>= p n) true
       :else
-      (not= (word-char? (.slice doc (dec p) p))
-            (word-char? (.slice doc p (inc p)))))))
+      (not= (word-char? (subs doc (dec p) p))
+            (word-char? (subs doc p (inc p)))))))
 
 (defn- escape-regex [s]
   (.replace s (js/RegExp. "[.*+?^${}()|\\[\\]\\\\]" "g") "\\$&"))
@@ -47,10 +46,10 @@
           whole-word     (= true (:whole-word opts))
           haystack (if case-sensitive doc (.toLowerCase doc))
           needle   (if case-sensitive query (.toLowerCase query))
-          nlen     (.-length needle)]
+          nlen     (count needle)]
       (loop [start 0 out []]
-        (let [idx (__vs-rt-str-find haystack needle start)]
-          (if (nil? idx)
+        (let [idx (.indexOf haystack needle start)]
+          (if (< idx 0)
             out
             (let [to (+ idx nlen)
                   ok? (or (not whole-word)
@@ -77,7 +76,7 @@
               ;; Avoid infinite loops on zero-width matches.
               (let [from (.-index m)
                     matched (aget m 0)
-                    to (+ from (.-length matched))]
+                    to (+ from (count matched))]
                 (when (= from to) (set! (.-lastIndex re) (inc from)))
                 (recur (conj out {:from from :to to}))))))))))
 
@@ -123,12 +122,12 @@
    + opts."
   [doc matches idx repl query opts]
   (if (or (< idx 0) (>= idx (count matches)))
-    {:doc doc :cursor (.-length doc) :matches matches}
+    {:doc doc :cursor (count doc) :matches matches}
     (let [m (nth matches idx)
           from (:from m)
           to (:to m)
-          new-doc (str (.slice doc 0 from) repl (.slice doc to))
-          new-cursor (+ from (.-length (or repl "")))
+          new-doc (str (subs doc 0 from) repl (subs doc to))
+          new-cursor (+ from (count repl))
           new-matches (find-matches new-doc query opts)]
       {:doc new-doc :cursor new-cursor :matches new-matches})))
 
@@ -146,6 +145,6 @@
                       d
                       (let [m (nth matches i)]
                         (recur (dec i)
-                               (str (.slice d 0 (:from m)) repl (.slice d (:to m)))))))
+                               (str (subs d 0 (:from m)) repl (subs d (:to m)))))))
           new-matches (find-matches new-doc query opts)]
       {:doc new-doc :cursor 0 :matches new-matches :count len})))

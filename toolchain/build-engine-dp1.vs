@@ -4,14 +4,15 @@
    is one var, and its deps file is that var's references — the graph the records tool already stores. This file
    does not edit the analyzer, the records format, or any record. Prints TSV:
    batch_size, n_vars, n_units, n_edges, cost_ms, load1."
-  (:require [System :as System] [vs.build-engine :as eng]
+  {:vs/lang true}
+  (:require [vs.build-engine :as eng]
             [vs.toolchain.bytes :as b]))
 
 (b/init-bytes!)
 
 (defn- u64-at [s k]
   (loop [j 7 v 0]
-    (if (< j 0) v (recur (dec j) (unchecked-add (unchecked-multiply v 256) (.charCodeAt s (+ k j)))))))
+    (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
 
 (defn- list-dir
   "the names in directory p without . and .., or nil"
@@ -20,14 +21,14 @@
     (let [r (wasi/path-readdir p cookie)]
       (if (number? r)
         (if (= cookie 0) nil acc)
-        (let [n (.-length r)
+        (let [n (count r)
               [acc c] (loop [k 0 acc acc c nil]
                         (if (> (+ k 24) n)
                           [acc c]
                           (let [nl (+ (.charCodeAt r (+ k 16)) (* 256 (.charCodeAt r (+ k 17))))]
                             (if (> (+ k 24 nl) n)
                               [acc c]
-                              (let [nm (.slice r (+ k 24) (+ k 24 nl))]
+                              (let [nm (subs r (+ k 24) (+ k 24 nl))]
                                 (recur (+ k 24 nl)
                                        (if (or (= nm ".") (= nm "..")) acc (conj acc nm))
                                        (u64-at r k)))))))]
@@ -46,12 +47,12 @@
 (defn- exists? [p] (some? (stat-type p)))
 
 (defn- join-path [a b]
-  (if (= (.charCodeAt a (dec (.-length a))) 47) (str a b) (str a "/" b)))
+  (if (= (.charCodeAt a (dec (count a))) 47) (str a b) (str a "/" b)))
 
 (defn- first-token [s]
   (loop [i 0]
-    (cond (>= i (.-length s)) s
-          (= (.charCodeAt s i) 32) (.slice s 0 i)
+    (cond (>= i (count s)) s
+          (= (.charCodeAt s i) 32) (subs s 0 i)
           :else (recur (inc i)))))
 
 (defn load1
@@ -69,7 +70,7 @@
 (defn unesc
   "records unesc, simple form: each %xx (hex) becomes that byte. A name with no % is returned as it is."
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 out ""]
       (if (>= i n)
         out
@@ -79,20 +80,20 @@
           (recur (+ i 3)
                  (str out (b/byte-str (+ (* 16 (hexv (.charCodeAt s (inc i))))
                                          (hexv (.charCodeAt s (+ i 2)))))))
-          (recur (inc i) (str out (.slice s i (inc i)))))))))
+          (recur (inc i) (str out (subs s i (inc i)))))))))
 
 (defn- text-lines
   "the newline-separated lines of s, without a trailing empty line"
   [s]
   (if (or (nil? s) (= s ""))
     []
-    (let [n (.-length s)]
+    (let [n (count s)]
       (loop [i 0 start 0 out []]
         (if (>= i n)
-          (if (< start i) (conj out (.slice s start i)) out)
+          (if (< start i) (conj out (subs s start i)) out)
           (if (= (.charCodeAt s i) 10)
             (let [end (if (and (> i start) (= (.charCodeAt s (dec i)) 13)) (dec i) i)]
-              (recur (inc i) (inc i) (if (< start end) (conj out (.slice s start end)) out)))
+              (recur (inc i) (inc i) (if (< start end) (conj out (subs s start end)) out)))
             (recur (inc i) start out)))))))
 
 (defn- var-name
@@ -105,7 +106,7 @@
   "true when s has no / (a deps line or a def with no namespace)"
   [s]
   (loop [i 0]
-    (cond (>= i (.-length s)) true
+    (cond (>= i (count s)) true
           (= (.charCodeAt s i) 47) false
           :else (recur (inc i)))))
 

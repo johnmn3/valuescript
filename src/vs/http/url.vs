@@ -16,6 +16,7 @@
    Special schemes (http https ws wss ftp file) take any run of slashes after the colon and read `\\` as `/`; another
    scheme with // has an authority, without it an empty host and the rest as its path. Userinfo is dropped from the host.
    Not read: IDNA, percent-encoding of the path, IPv6 zones, dot-segment removal."
+  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (defn- -hex-val [c]
@@ -27,7 +28,7 @@
 (defn- -escape-at
   "the byte the escape %XX at index i names, -1 when s has no well-formed escape there"
   [s i]
-  (if (and (< (+ i 2) (.-length s)) (= 37 (.charCodeAt s i)))   ; i a byte index
+  (if (and (< (+ i 2) (count s)) (= 37 (.charCodeAt s i)))
     (let [h (-hex-val (.charCodeAt s (+ i 1)))
           l (-hex-val (.charCodeAt s (+ i 2)))]
       (if (and (>= h 0) (>= l 0)) (+ (* 16 h) l) -1))
@@ -60,22 +61,22 @@
   "decodeURIComponent of s (see the namespace doc)"
   [s]
   (let [s (str s)
-        n (.-length s)]   ; the walk is over bytes (escapes name bytes): .-length / .slice / .charCodeAt
+        n (count s)]
     (if (not (str/includes? s "%"))
       s
       (loop [i 0 from 0 out []]
         (if (>= i n)
-          (apply str (conj out (.slice s from n)))
+          (apply str (conj out (subs s from n)))
           (let [b (-escape-at s i)]
             (cond
               (< b 0) (recur (inc i) from out)
-              (< b 128) (recur (+ i 3) (+ i 3) (conj out (.slice s from i) (str (char b))))
+              (< b 128) (recur (+ i 3) (+ i 3) (conj out (subs s from i) (str (char b))))
               :else
               (let [len (-utf8-len b)
                     cp  (when (> len 0) (-utf8-char s i len))]
                 (if (nil? cp)
                   (recur (+ i 3) from out)
-                  (recur (+ i (* 3 len)) (+ i (* 3 len)) (conj out (.slice s from i) (str (char cp)))))))))))))
+                  (recur (+ i (* 3 len)) (+ i (* 3 len)) (conj out (subs s from i) (str (char cp)))))))))))))
 
 (defn- -form-decode [s] (decode (str/replace s "+" " ")))
 

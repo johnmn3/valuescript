@@ -145,7 +145,7 @@
       (imp+ "u" "d3" 5) (imp+ "u" "d4" 6) (imp+ "u" "tr" 1) (imp+ "u" "d5" 7) (imp+ "u" "d6" 8) (imp+ "k" "vc" 0)
       (imp+ "k" "vj" 3) (imp+ "u" "m1" 3) (imp+ "u" "mp" 4)))
 
-(declare d-emit-as d-emit-tail d-guarded-body d-sc-open d-sc-close-all d-cx-keep-ps)
+(declare d-emit-as d-emit-tail d-guarded-body d-guarded-parts d-guarded-if d-typed-raw d-sc-open d-sc-close-all d-cx-keep-ps d-door-x)
 
 (defn- loop-form
   "w5-loop-open … end over a tail-walked body: `(wasm/loop L :- T body)` — the emitter writes `loop (result T)` for
@@ -291,7 +291,11 @@
         gv? (or (jw/w5-body-has-valsym irfn) (and cl? (true? (__vs-session-exec?))))
         gvbase (+ w7base (if w7? 2 0))
         hfi (+ gvbase (if gv? 1 0))   ;; r.h (the binding-site hold, jit_wasm.vs THE BINDING-SITE HOLDS); r.l = hfi + 1; then the three scope legs (L24)
-        self (+ hfi 6)]   ;; after the holds and the four scope legs (L24 K7: r.cy)
+        ;; THE INSTANCES (U2 step 4): the def's typed signatures; THE TYPED CALLS (U2 step 5a): those its body calls typed that
+        ;; fit the one-byte type section (ra/uni-typed-calls), imported after r.cy at hfi + 6 + k, so $entry is after them
+        ts (jw/w5-typed-def-sigs irfn)
+        cs (ra/uni-typed-calls irfn (or w7? (> arity 7)) ts)
+        self (+ (+ hfi 6) (count cs))]   ;; after the holds, the four scope legs (L24 K7: r.cy) and the typed calls
     (when (not (and (>= tidx 0) (jw/w4-params-dense? irfn)))
       (gap! "wuni-module-for: arity past 9 or non-dense params (a frame the UNI frame never takes)"))
     (let [mb (wb/wasm-buf-new)]
@@ -316,6 +320,7 @@
       (jw/wuni-mark-scan-base mb irfn)
       (jw/wuni-mark-numbox-scratch mb irfn)
       (jw/mark-refslot-nilnorm mb true)
+      (jw/w5-typed-calls-set! mb (+ hfi 6) cs (jw/w5-typed-caller irfn))   ;; the frame table jw/w5-typed-site reads, cleared after the raws
       (let [a (base-imports)
             a (if mc? (imp+ a "u" "mc" 4) a)
             a (if r1? (imp+ a "u" "r1" 5) a)
@@ -363,34 +368,58 @@
             ps (if (and sc rec?) (jw/w5-fn-cx-positions env0 pslots) (jw/-vempty))
             cxf (and sc rec? (jw/w5-fn-cx? mb env0 (jw/-vcount ps)))
             env (jw/w5-fn-sc-env-for mb env0 sc cxf pslots ps (jw/ir-body irfn))   ;; THE LAZY MARK: d-sc-open below decides alike
+            ;; THE INSTANCES (U2 step 4; ts above): THE RAW INSTANCE watches the rung body's walk for the
+            ;; guarded longs' slots when a signature qualifies (jw/w5-typed-raw-slots-of), and reuses its parts (gp)
+            rs (jw/w5-typed-raw-slots-of env ts)
+            gp (if (and (not rec?) (jw/w5-guarded? env)) (d-guarded-parts cx irfn env rs) nil)
             body0 (cond
                     rec?
                     (let [lbl (cu/fresh-label "L")
                           tl (d-emit-tail cx (jw/ir-body irfn) env host-type lbl pslots)]
                       (loop-form lbl host-type (if cxf (cu/dsl-list3 'wasm/do (d-sc-open cx env0 (+ (jw/w5-sc-base mb env0) 1) (jw/ir-body irfn)) tl) tl)))
                     ;; THE PARAMETER EDGE (L12 C4-1b): a frame whose env carries a guard mask is the tag test over the rung body and the boxed body
-                    (jw/w5-guarded? env) (d-guarded-body cx irfn env)
+                    (some? gp) (d-guarded-if env gp)
                     :else (cu/pair-form (d-emit-as cx (jw/ir-body irfn) env host-type)))
-            body (if sc
-                   (cu/dsl-list* 'wasm/do
-                                 (cu/form-conj (d-cx-keep-ps cx env0 (jw/w5-sc-base mb env0) pslots (if cxf ps (jw/-vempty))
-                                                             (cu/dsl-list1 (d-sc-open cx env0 (jw/w5-sc-base mb env0) (jw/ir-body irfn))))
-                                               (d-sc-close-all cx env 1 0 body0 host-type)))
-                   body0)
+            ;; the scope wrapper of a body b0 of type rmt — $entry's, and each raw instance's (THE RAW INSTANCE); nil when a raw
+            ;; value has no park to wait in around the closes (d-sc-close-all would close nothing)
+            wrap (fn [b0 rmt]
+                   (if sc
+                     (if (and (jw/w5-sc-raw-mt? rmt) (< (jw/w5-sc-raw-park mb env rmt) 0))
+                       nil
+                       (cu/dsl-list* 'wasm/do
+                                     (cu/form-conj (d-cx-keep-ps cx env0 (jw/w5-sc-base mb env0) pslots (if cxf ps (jw/-vempty))
+                                                                 (cu/dsl-list1 (d-sc-open cx env0 (jw/w5-sc-base mb env0) (jw/ir-body irfn))))
+                                                   (d-sc-close-all cx env 1 0 b0 rmt))))
+                     b0))
+            body (wrap body0 host-type)
             ;; [l<arity+i> :- <type> 0 …] — the let's zero-initialized locals; [l<i> :- :i32 …] — the params: vector forms
             locals (cu/acc-vec (loop [i 0 v (cu/acc)]
                                  (if (< i nl) (recur (inc i) (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ v (lsym (+ arity i))) :-) (vt-kw (nth lb i))) 0)) v)))
             params (cu/acc-vec (loop [i 0 v (cu/acc)]
                                  (if (< i arity) (recur (inc i) (cu/acc+ (cu/acc+ (cu/acc+ v (lsym i)) :-) :i32)) v)))
+            ;; THE RAW INSTANCE: per signature its [body tag], or 0 for the boxing adapter
+            raws (loop [k 0 v []]
+                   (if (< k (count ts))
+                     (let [r (d-typed-raw cx irfn env gp rs (nth ts k) wrap
+                                          (fn [b] (if (> nl 0) (cu/dsl-list3 'wasm/let locals b) b)))]
+                       (recur (inc k) (conj v (if (nil? r) 0 r))))
+                     v))
+            _ (jw/w5-typed-calls-set! nil 0 [] nil)   ;; the body and the raws walked: no other frame reads the table
             n (cu/form-count imps)
             m (loop [i 0 m (cu/acc+ (cu/acc+ (cu/acc) 'wasm/module) (cu/dsl-list6 'wasm/import 'env/memory :memory 1 32768 :shared))]
                 (if (< i n)
                   (let [r (cu/form-nth imps i) t (uni-type (cu/form-nth r 2))]
                     (recur (inc i) (cu/acc+ m (cu/dsl-list5 'wasm/import (isym r) (cu/form-nth t 0) :- (cu/form-nth t 1)))))
                   m))]
-        (cu/acc-list (invoke-defns (cu/acc+ m (cu/dsl-list5 'wasm/defn 'entry {:export "$entry" :return :i32} params
-                                                            (if (> nl 0) (cu/dsl-list3 'wasm/let locals body) body)))
-                                   arity))))))
+        ;; THE INSTANCES (U2 step 4 piece 2; runtime_abi.vs THE INSTANCES): the def's typed signatures as a trailing
+        ;; `(wasm/typed sigs raws calls)` part, which vs.wasm.encode/write-uni-module! writes through the byte frame's own
+        ;; writers (the functypes, functions, exports and bodies wuni-module-for-bytes writes), each instance's body THE RAW
+        ;; INSTANCE's form where raws has one, else the boxing adapter; calls THE TYPED CALLS' signatures (U2 step 5a), their
+        ;; imports and functypes after the instances'; none for a fn with neither
+        (let [a (invoke-defns (cu/acc+ m (cu/dsl-list5 'wasm/defn 'entry {:export "$entry" :return :i32} params
+                                                       (if (> nl 0) (cu/dsl-list3 'wasm/let locals body) body)))
+                              arity)]
+          (cu/acc-list (if (or (> (count ts) 0) (> (count cs) 0)) (cu/acc+ a (cu/dsl-list4 'wasm/typed ts raws cs)) a)))))))
 
 
 ;; ══ REGION constants ═════════════════════════════════════════════════════════════════════════════════════════════
@@ -541,6 +570,7 @@
   (let [mb (cx-mb cx)
         r (d-emit-typed cx node env)
         form (cu/pair-form r) produced (cu/pair-mt r)
+        _ub (when (jw/w5-rung-type? produced) (jw/w5-unboxed-refuse! "w5-emit-as-boxed"))   ;; U2 step 6: a scalar id boxed
         ;; a raw nil / boolean — a nil/bool node, a marked let local, or one in a let / do / if tail — boxes as nil / a
         ;; boolean in a frame with the boxers (jw/w5-nilbool-kind, lane p667)
         k (if (and (jw/boolbox-abi mb) (= target host-type) (= produced 0x7f)) (jw/w5-nilbool-kind node env) 0)]
@@ -793,8 +823,10 @@
 
 (defn d-box-local
   "w5-emit-box-local: the local lw (its DSL name) of type et (0xF2 long, 0xF3 dbl) as a slab offset. A long: r.bi when it round-trips
-   through i32, else vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double"
+   through i32, else vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double. Under the
+   ^:unboxed claim (U2 step 6) a box site throws first, as w5-emit-box-local does"
   [cx lw et]
+  (jw/w5-unboxed-refuse! (if (= et (jw/w6-mt-dbl)) "w5-emit-box-local (double)" "w5-emit-box-local (long)"))
   (if (= et 0xF3)
     (let [noff (jw/wasm-intern-str "vs.core/num-double")]
       (if (< noff 0)
@@ -1050,6 +1082,33 @@
                                                           (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 12) (int-form 543649388)))
                                             (cu/dsl-list4 'wasm/i64-load t :offset 24)
                                             (cu/dsl-list2 'wasm/i64-trunc-sat-f64-s (cu/dsl-list4 'wasm/f64-load t :offset 16))))))
+
+(defn d-long-test
+  "w5-emit-long-test: THE LONG TEST (U2 step 3) — i32 1 when the handle in local t is a Long in any representation (eve_core.vs
+   ec_nkind = 0: a raw scalar, an INT32 box, a LONG box by its mark, an unmarked FLOAT64 integral, not 0.0, in range), else 0;
+   the loads run only inside the slab"
+  [t]
+  (let [f (cu/dsl-list4 'wasm/f64-load t :offset 16)]
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list2 'wasm/zero? t)
+                  0
+                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u t (int-form 65536))
+                                1
+                                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u t (slab-end))
+                                              0
+                                              (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load t) -791621423)
+                                                            1
+                                                            (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load t) -151587082)
+                                                                          0
+                                                                          (cu/dsl-list6 'wasm/if :- :i32
+                                                                                        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 8) (int-form 843141205))
+                                                                                        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 12) (int-form 543649388))
+                                                                                        (cu/dsl-list3 'wasm/bit-and
+                                                                                                      (cu/dsl-list3 'wasm/bit-and
+                                                                                                                    (cu/dsl-list3 'wasm/= f (cu/dsl-list2 'wasm/f64-trunc f))
+                                                                                                                    (cu/dsl-list3 'wasm/not= f (cu/dsl-list2 'wasm/f64-const "0")))
+                                                                                                      (cu/dsl-list3 'wasm/bit-and
+                                                                                                                    (cu/dsl-list3 'wasm/>= f (cu/dsl-list2 'wasm/f64-const "-9223372036854775808"))
+                                                                                                                    (cu/dsl-list3 'wasm/< f (cu/dsl-list2 'wasm/f64-const "9223372036854775808"))))))))))))
 
 (defn d-rung-mmap
   "w5-emit-rung-mmap: a memory arm at a rung target (jit_wasm.vs THE MEMORY ARMS INLINE) — a long address wrapped; any other evaluated
@@ -1867,19 +1926,18 @@
 (defn d-rung-long-door
   "w5-emit-rung-long-door: F3f, THE LONG BINDING EDGE — (vs.core/num-long x) over an operand the rung does not class long: x boxed into
    the derived i32 scratch; a Long in i32 ($i32p) unboxed in place, else the num-long row by name over the box and its Long answer read
-   as the long"
+   as the long. An x that is a typed site with a long result takes the door's tag (d-door-x, U2 step 5b)"
   [cx node env]
   (let [ti (jw/w5-mmap-scratch (cx-mb cx)) t (lsym ti)
         noff (jw/-wcoff node)]
     (if (< noff 0)
       (gap! "w5-emit-rung-long-door: the callee leaf")
-      (cu/dsl-list3 (quote wasm/do)
-                    (cu/dsl-list3 (quote wasm/set!) t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type)))
-                    (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
-                                  (d-unbox-q t)
-                                  (cu/dsl-list3 (quote wasm/do)
-                                                (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
-                                                (d-lng-of t)))))))
+      (d-door-x cx (jw/call-arg node 0) env 0x7e ti
+                (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
+                              (d-unbox-q t)
+                              (cu/dsl-list3 (quote wasm/do)
+                                            (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
+                                            (d-lng-of t)))))))
 
 (defn d-rung-bit-door
   "w5-emit-rung-bit-door: THE BIT DOOR (VS_F3i) — a bit op's operand the rung does not class long: boxed into the derived i32 scratch; a
@@ -2010,10 +2068,11 @@
                                 (cu/dsl-list2 'wasm/i64-extend-i32-u lp)
                                 (cu/dsl-list2 'wasm/i64-extend-i32-s (cu/dsl-list4 'wasm/i32-load lp :offset 16))))))
 
-(defn d-guarded-body
-  "w5-emit-guarded: the guarded frame's body — the test, then the rung body (aliases set, the local range remapped) or the boxed body, each a host offset.
-   The rung body is framed first, under the remap, and the remap is cleared before the boxed body is"
-  [cx irfn env]
+(defn d-guarded-parts
+  "d-guarded-body's parts, [sets rung boxed noted?]: the aliases' sets, the rung body (framed first, under the remap) and the boxed
+   body (the remap cleared first), each a host offset. The rung body is walked under THE RAW INSTANCE'S WATCH of slots (nil: no
+   watch; jit_wasm.vs w5-typed-raw-watch!), and noted? says whether it read a watched parameter as its boxed argument"
+  [cx irfn env slots]
   (let [mb (cx-mb cx) mask (jw/w5-guard-mask env) nb (jw/numbox-scratch mb)
         sets (loop [p 0 a (cu/acc)]
                (if (< p 8)
@@ -2022,12 +2081,66 @@
                                   a))
                  a))
         rung (do (jw/w5-guard-remap-on mb (jw/param-count irfn) (jw/w5-guard-k env))
+                 (jw/w5-typed-raw-watch! slots)
                  (cu/pair-form (d-emit-as cx (jw/ir-body irfn) (jw/w5-guard-on env) host-type)))
-        boxed (do (jw/w5-guard-remap-off mb)
+        noted (jw/w5-typed-raw-noted?)
+        boxed (do (jw/w5-typed-raw-watch! nil)
+                  (jw/w5-guard-remap-off mb)
                   (cu/pair-form (d-emit-as cx (jw/ir-body irfn) env host-type)))]
-    (cu/dsl-list6 'wasm/if :- :i32 (d-guard-test mask (jw/w5-guard-smask env) (jw/w5-guard-amask env) (jw/w5-guard-dmask env))
-                  (cu/dsl-list* 'wasm/do (cu/form-conj (cu/acc-list sets) rung))
-                  boxed)))
+    [sets rung boxed noted]))
+
+(defn d-guarded-if
+  "w5-emit-guarded: the guarded frame's body from its parts (d-guarded-parts) — the test, then the rung body (aliases set, the
+   local range remapped) or the boxed body"
+  [env gp]
+  (cu/dsl-list6 'wasm/if :- :i32 (d-guard-test (jw/w5-guard-mask env) (jw/w5-guard-smask env) (jw/w5-guard-amask env) (jw/w5-guard-dmask env))
+                (cu/dsl-list* 'wasm/do (cu/form-conj (cu/acc-list (nth gp 0)) (nth gp 1)))
+                (nth gp 2)))
+
+(defn d-guarded-body
+  "w5-emit-guarded: the guarded frame's body — the test, then the rung body (aliases set, the local range remapped) or the boxed body, each a host offset.
+   The rung body is framed first, under the remap, and the remap is cleared before the boxed body is"
+  [cx irfn env]
+  (d-guarded-if env (d-guarded-parts cx irfn env nil)))
+
+;; ══ REGION THE RAW INSTANCE (type-system U2 step 4, §2.2 (c)) ═══════════════════════════════════════════════════════════════
+;; A typed instance of a guarded uni frame enters the rung body at once: its long params arrive at i64, a prologue sets each
+;; guarded parameter's alias from its param (no test, no unbox), and the rung body $entry framed (d-guarded-parts) runs. The
+;; instance keeps $entry's locals: the same param count, the long params at i64. Its answer is (tag, payload): tag 0 and the
+;; long, raw, when the sig's result is long and the body walks as a rung long (walked again at 0xF2, under the watch); else
+;; tag 1 and the body's host offset. An instance stays the boxing adapter (jit_wasm.vs w5-emit-typed-instance) when its
+;; sig does not qualify (jw/w5-typed-raw-slots) or the rung body reads a guarded long parameter as its boxed argument (the
+;; watch noted it), which an instance does not have. The forms go to vs.wasm.encode/write-uni-module! in the module's
+;; trailing `(wasm/typed sigs raws)` part. The byte route's twin (VS_UNI_FRAME=bytes) is jit_wasm.vs w5-emit-raw-instance,
+;; which writes each instance's entry and rewinds a 0xF2 walk the watch noted (this route drops its forms).
+
+(defn d-typed-raw
+  "sig's raw instance, [body tag] — body the instance's function body form ($entry's let over it when it has locals), tag
+   0 (the payload a raw long) or 1 (a host offset) — or nil for the boxing adapter. gp: $entry's d-guarded-parts (nil
+   when the frame is not guarded), walked under the watch of slots; wrap: the scope wrapper (fn [body0 rmt] → body)"
+  [cx irfn env gp slots sig wrap lets]
+  (if (or (nil? gp) (nil? slots) (nth gp 3) (not (= (jw/w5-typed-raw-slots env sig) slots)))
+    nil
+    (let [mb (cx-mb cx) mask (jw/w5-guard-mask env) nb (jw/numbox-scratch mb) genv (jw/w5-guard-on env)
+          sets (loop [p 0 a (cu/acc)]   ;; the prologue: each guarded long's alias := its raw param
+                 (if (< p 8)
+                   (recur (inc p) (if (jw/w5-guard-has? mask p)
+                                    (cu/acc+ a (cu/dsl-list3 'wasm/set! (lsym (+ (+ nb 5) (jw/w5-guard-rank mask p))) (lsym p)))
+                                    a))
+                   (cu/acc-list a)))   ;; sealed once: both bodies below copy it (cu/form-conj)
+          raw (if (and (= (nth sig 1) "long") (= (jw/w5-rung-mt (jw/ir-body irfn) genv) 0xF2))
+                (let [f (do (jw/w5-guard-remap-on mb (jw/param-count irfn) (jw/w5-guard-k env))
+                            (jw/w5-typed-raw-watch! slots)
+                            (cu/pair-form (d-emit-as cx (jw/ir-body irfn) genv 0xF2)))
+                      noted (jw/w5-typed-raw-noted?)]
+                  (jw/w5-typed-raw-watch! nil)
+                  (jw/w5-guard-remap-off mb)
+                  (if noted nil f))
+                nil)
+          rb (if (some? raw) (wrap (cu/dsl-list* 'wasm/do (cu/form-conj sets raw)) 0xF2) nil)]   ;; nil: no park
+      (if (some? rb)
+        [(lets rb) 0]
+        [(lets (wrap (cu/dsl-list* 'wasm/do (cu/form-conj sets (nth gp 1))) host-type)) 1]))))
 
 (defn d-emit-if-value
   "w5-emit-if-value"
@@ -2352,7 +2465,7 @@
                 (cu/form-range argc (fn [i] (cu/pair-form (d-emit-as cx (jw/call-arg node i) env (jw/w5-env-get env i)))))) rb))))
 
 (defn d-emit-loop-value "w5-emit-loop-value: d-emit-loop-at at the value walk's own type" [cx node env] (d-emit-loop-at cx node env -1))
-(declare d-emit-loop-at1 d-emit-loop-at2 d-emit-t1-loop)
+(declare d-emit-loop-at1 d-emit-loop-at2 d-emit-t1-loop d-emit-lb-loop)
 (defn d-idoor-test
   "w5-emit-idoor-test: one candidate's guard — L a raw array of kind 2 or 3 whose length bounds the literal k"
   [cx init0 env]
@@ -2397,7 +2510,10 @@
       (let [a (jw/w5-t1-plan (cx-mb cx) node env rt)]
         (if (>= a 0)
           (d-emit-t1-loop cx node env a)
-          (d-emit-loop-at1 cx node env rt))))))
+          (let [b (jw/w5-lb-plan (cx-mb cx) node env rt)]   ;; THE BOUND EDGE (U2): jw/w5-lb-plan decides
+            (if (>= b 0)
+              (d-emit-lb-loop cx node env rt b)
+              (d-emit-loop-at1 cx node env rt))))))))
 (defn d-emit-loop-at1
   "w5-emit-loop-at1: d-emit-loop-at2 with no bail entry"
   [cx node env rt]
@@ -2413,6 +2529,7 @@
   [cx node env rt bx a]
   (let [mb (cx-mb cx)
         bail (>= bx 0)
+        _ub (when bail (jw/w5-unboxed-refuse! "the T1 bail entry"))   ;; U2 step 6
         nb (jw/nbinds node)
         mts (jw/w5-loop-mts node env)
         e2 (jw/w5-rng-loop-env node env)
@@ -2738,7 +2855,10 @@
         ;; T1 (jw/w5-emit-recur): a recur of a T1 loop's rung copy leaves for the bail landing when the door set the bail value
         ts (jw/w5-t1-slot env)
         rels (if (and (>= ts 0) (jw/w5-hold-in? slots ts))
-               (cu/form-conj rels (cu/dsl-list3 'wasm/br-if 't1-bail (lsym (+ (jw/numbox-scratch mb) (jw/w5-t1-off env) 1))))
+               (cu/form-conj rels (cu/dsl-list3 'wasm/br-if 't1-bail
+                                                (if (= (jw/w5-t1-k env) 2)   ;; THE K-CARRY: either carry's bail value leaves
+                                                  (cu/dsl-list3 'wasm/bit-or (lsym (jw/w5-t1-bx-j mb env 0)) (lsym (jw/w5-t1-bx-j mb env 1)))
+                                                  (lsym (+ (jw/numbox-scratch mb) (jw/w5-t1-off env) 1)))))
                rels)]
     (if (= (cu/form-count rels) 0)
       (cu/dsl-list2 'wasm/br lbl)
@@ -2747,15 +2867,51 @@
 ;; ══ T1, THE RAW ACCUMULATOR CARRY — the DSL twins of jit_wasm.vs's w5-emit-t1-door / w5-emit-t1-loop (every decision is
 ;; jw/w5-t1-*'s: the plan, the door's admission, the frame's two T1 locals, the remap layer) ═══════════════════════════════════
 
-(defn d-t1-door
-  "w5-emit-t1-door: (+ acc x) / (- acc x) in a rung copy — the carry, then x boxed into the derived i32 scratch t; a Long in
-   i32 ($i32p) unboxed in place, anything else the node's own row over the boxed carry and t, its answer held (the frame's
-   hold imports) into the bail local and 0 in x's place; then the checked long op over the carry and that (d-long-checked)"
-  [cx node env op]
+(defn d-dbl-test
+  "w5-emit-dbl-test: THE DOUBLE TEST (U2 step 3, the Double door) — i32 1 when the handle in local t is a FLOAT64 box inside the
+   slab that is not a LONG box by its mark, else 0; asked only after d-long-test answered 0"
+  [t]
+  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u t (int-form 65536))
+                0
+                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u t (slab-end))
+                              0
+                              (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load t) -151587082)
+                                            (cu/dsl-list2 'wasm/zero?
+                                                          (cu/dsl-list3 'wasm/bit-and
+                                                                        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 8) (int-form 843141205))
+                                                                        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 12) (int-form 543649388))))
+                                            0))))
+
+(defn d-t1-door-d
+  "w5-emit-t1-door-d: THE DOUBLE DOOR's arm — the f64 carry, then x boxed into t; a Long (d-long-test) read as its long and
+   converted, a Double (d-dbl-test) read as its f64, anything else the node's own row over the boxed carry and t, its answer held
+   into the bail local and 0.0 in x's place; then f64.add / f64.sub (d-dbl-op)"
+  [cx node env op j]
   (let [mb (cx-mb cx)
-        carry (+ (jw/numbox-scratch mb) (jw/w5-t1-off env))
-        lc (lsym carry)
-        lbx (lsym (+ carry 1))
+        lc (lsym (jw/w5-t1-carry-j mb env j))
+        lbx (lsym (jw/w5-t1-bx-j mb env j))
+        t (lsym (jw/w5-mmap-scratch mb))
+        noff (jw/-wcoff node)]
+    (when (< noff 0) (gap! "w5-emit-t1-door: the callee leaf"))
+    (let [row (dcall-form cx (cu/dsl-list2 (d-box-local cx lc (jw/w6-mt-dbl)) t) noff (jw/wu-fi-d2))
+          bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)]
+      (d-dbl-op op lc
+                         (d-door-x cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env 0x7c   ;; U2 step 5b
+                                   (jw/w5-mmap-scratch mb)
+                                   (cu/dsl-list6 'wasm/if :- :f64 (d-long-test t)
+                                                 (cu/dsl-list2 'wasm/f64-convert-i64 (d-lng-of t))
+                                                 (cu/dsl-list6 'wasm/if :- :f64 (d-dbl-test t)
+                                                               (cu/dsl-list4 'wasm/f64-load t :offset 16)
+                                                               (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) (cu/dsl-list2 'wasm/f64-const "0")))))))))
+
+(defn d-t1-door-l
+  "w5-emit-t1-door-l: (+ acc x) / (- acc x) in a rung copy — the carry, then x boxed into the derived i32 scratch t; a Long in
+   any representation (d-long-test, THE LONG ARM) read as its long, anything else the node's own row over the boxed carry and t, its answer held (the frame's
+   hold imports) into the bail local and 0 in x's place; then the checked long op over the carry and that (d-long-checked)"
+  [cx node env op j]
+  (let [mb (cx-mb cx)
+        lc (lsym (jw/w5-t1-carry-j mb env j))
+        lbx (lsym (jw/w5-t1-bx-j mb env j))
         ti (jw/w5-mmap-scratch mb)
         t (lsym ti)
         noff (jw/-wcoff node)]
@@ -2763,12 +2919,17 @@
     (let [row (dcall-form cx (cu/dsl-list2 (d-box-local cx lc 0xF2) t) noff (jw/wu-fi-d2))
           bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)]
       (d-long-checked cx node op lc
-                      (cu/dsl-list3 'wasm/do
-                                    (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot env))) env host-type)))
-                                    (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
-                                                  (d-unbox-q t)
-                                                  (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))
+                      (d-door-x cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env 0x7e ti   ;; U2 step 5b
+                                (cu/dsl-list6 'wasm/if :- :i64 (d-long-test t)   ;; THE LONG ARM (U2 step 3)
+                                              (d-lng-of t)
+                                              (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))
                       2 -1 0))))
+
+(defn d-t1-door
+  "w5-emit-t1-door: the Double door under jw/w5-t1-dbl? (d-t1-door-d), else the long door (d-t1-door-l)"
+  [cx node env op]
+  (let [j (jw/w5-t1-door-j node env)]
+    (if (jw/w5-t1-dbl-j? env j) (d-t1-door-d cx node env op j) (d-t1-door-l cx node env op j))))
 
 (defn d-emit-t1-loop
   "w5-emit-t1-loop: `(block :- :i32 (block t1-bail (set! bail 0) <the rung copy> (br out)) <the boxed copy, THE BAIL ENTRY>)`
@@ -2779,18 +2940,59 @@
    a rung copy, and a landing is outside its bail block"
   [cx node env a]
   (let [mb (cx-mb cx)
-        s (jw/-vnth (jw/w5-loop-slots node) a)
-        carry (+ (jw/numbox-scratch mb) (jw/w5-t1-off env))
-        bx (+ carry 1)
+        slots (jw/w5-loop-slots node)
+        as (jw/w5-t1-host-idxs (jw/w5-loop-mts node env) (jw/nbinds node))
+        k (jw/-vcount as)
+        e1 (jw/w5-t1-plan-env node env as)   ;; THE DOUBLE DOOR / THE K-CARRY: each carry at its own type
+        s (jw/-vnth slots a)
+        s1 (if (= k 2) (jw/-vnth slots (jw/-vnth as 1)) -1)
+        bx (jw/w5-t1-bx-j mb env 0)
         out (cu/fresh-label "T")
-        tok (jw/w5-t1-remap-on mb s carry)
-        rung (cu/pair-form (d-emit-loop-at1 cx node (jw/w5-t1-env env s) host-type))
+        tok (jw/w5-t1-remap-on mb s (jw/w5-t1-carry-j mb e1 0))
+        tok1 (if (= k 2) (jw/w5-t1-remap-on mb s1 (jw/w5-t1-carry-j mb e1 1)) -1)
+        rung (cu/pair-form (d-emit-loop-at1 cx node e1 host-type))
+        _ (when (= k 2) (jw/w5-t1-remap-off mb s1 tok1))
         _ (jw/w5-t1-remap-off mb s tok)
-        land (cu/pair-form (d-emit-loop-at2 cx node env host-type bx a))]
+        zero (if (= k 2)
+               (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! (lsym bx) 0) (cu/dsl-list3 'wasm/set! (lsym (jw/w5-t1-bx-j mb env 1)) 0))
+               (cu/dsl-list3 'wasm/set! (lsym bx) 0))
+        fix (fn [j] (let [lb (lsym (jw/w5-t1-bx-j mb env j))]
+                      (cu/dsl-list3 'wasm/when (cu/dsl-list2 'wasm/zero? lb)
+                                    (cu/dsl-list3 'wasm/set! lb (d-box-local cx (lsym (jw/w5-t1-carry-j mb e1 j)) (jw/w5-t1-carry-mt-j e1 j))))))
+        land (cu/pair-form (d-emit-loop-at2 cx node env host-type bx a))
+        land (if (= k 2)
+               (cu/dsl-list5 'wasm/do (fix 0) (fix 1)
+                             (cu/dsl-list3 'wasm/set! (lsym (jw/windex mb s1)) (lsym (jw/w5-t1-bx-j mb env 1)))
+                             land)
+               land)]
     (cu/pair (cu/dsl-list6 'wasm/block out :- :i32
-                           (cu/dsl-list5 'wasm/block 't1-bail (cu/dsl-list3 'wasm/set! (lsym bx) 0) rung (cu/dsl-list2 'wasm/br out))
+                           (cu/dsl-list5 'wasm/block 't1-bail zero rung (cu/dsl-list2 'wasm/br out))
                            land)
              host-type)))
+
+(defn d-emit-lb-loop
+  "w5-emit-lb-loop, THE BOUND EDGE (type-system U2): `(block :- rmt (block skip (br-if skip (zero? <long-test b>)) (set! carry
+   <lng-of b>) <the loop, b a rung long in the carry> (br out)) <the loop as it was>)` -> [form rmt]. The bound copy is
+   d-emit-loop-at1 under jw/w5-lb-env with b's slot remapped to the frame's T1 carry local (jw/w5-t1-remap-on / -off around
+   it, b's own local read before the remap); jw/w5-lb-plan decides"
+  [cx node env rt b]
+  (let [mb (cx-mb cx)
+        rmt (jw/w5-lb-rmt node env rt)
+        carry (+ (jw/numbox-scratch mb) (jw/w5-t1-off env))
+        lbs (lsym (jw/windex mb b))
+        out (cu/fresh-label "B")
+        skip (cu/fresh-label "S")
+        tok (jw/w5-t1-remap-on mb b carry)
+        rung (cu/pair-form (d-emit-loop-at1 cx node (jw/w5-lb-env env b) rmt))
+        _ (jw/w5-t1-remap-off mb b tok)
+        land (cu/pair-form (d-emit-loop-at1 cx node env rmt))]
+    (cu/pair (cu/dsl-list6 'wasm/block out :- (vt-kw (jw/w6-valtype rmt))
+                           (cu/dsl-list6 'wasm/block skip
+                                         (cu/dsl-list3 'wasm/br-if skip (cu/dsl-list2 'wasm/zero? (d-long-test lbs)))
+                                         (cu/dsl-list3 'wasm/set! (lsym carry) (d-lng-of lbs))
+                                         rung (cu/dsl-list2 'wasm/br out))
+                           land)
+             rmt)))
 
 (defn d-emit-tail-node
   "w5-emit-tail-node: the TAIL-position walk of a loop body (the frame's fn-level loop, or a loop form) — a recur
@@ -4352,6 +4554,51 @@
                              noff (jw/wu-fi-d3))
                  host-type)))))
 
+(defn d-emit-typed-call
+  "jw/w5-emit-typed-call (THE TYPED CALL, U2 step 5a, §2.2 (d)): u.t:<sig> at import fi over the arguments raw at the
+   signature's valtypes (a long / double param's argument d-emit-rung at its class, an any param's a slab offset) and the
+   name leaf last — `(wasm/typed-call l<p> fi sig arg… noff)`, which vs.wasm.encode writes as the arguments, `call fi` and
+   the payload set into the park l<p> (jw/w5-typed-park), the tag left on the stack; then tag 1 the payload's low word (the
+   handle), tag 0 the scalar boxed once (d-box-local, under the ^:unboxed claim's refusal); an any result the handle
+   whatever the tag. The site noted as its record's typed-call row -> [form mt]"
+  [cx node env sig fi noff]
+  (let [mb (cx-mb cx) ps (nth sig 0) r (nth sig 1) pi (jw/w5-typed-park mb env sig) lp (lsym pi)
+        door? (jw/w5-door-typed-fits? node sig)   ;; read before the arguments: a door inside them saves and restores
+        dvt (jw/w5-door-vt)
+        args (cu/form-range (count ps)
+                            (fn [i] (let [t (nth ps i) a (jw/call-arg node i)]
+                                      (cond (= t "long") (d-emit-rung cx a env 0xF2)
+                                            (= t "double") (d-emit-rung cx a env 0xF3)
+                                            :else (d-host-operand cx a env)))))
+        tc (cu/dsl-list* 'wasm/typed-call (cu/form-concat (cu/dsl-list3 lp fi sig) (cu/form-conj args noff)))
+        hd (cu/dsl-list2 'wasm/i32-wrap-i64 (if (= r "double") (cu/dsl-list2 'wasm/i64-reinterpret-f64 lp) lp))
+        form (cond
+               ;; THE DOOR (step 5b): the handle is x's form; the call itself goes to the door (d-door-x) as its `if`'s test
+               door? (do (jw/w5-door-site! node dvt [sig pi tc]) hd)
+               (or (= r "long") (= r "double"))
+               (cu/dsl-list6 'wasm/if :- :i32 tc hd (d-box-local cx lp (if (= r "long") 0xF2 0xF3)))
+               :else (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop tc) lp))]
+    (jw/w5-typed-call-note! (nth (jw/w5-typed-calls-of mb) 3) (jw/uni-callee-name node) sig)
+    (cu/pair form host-type)))
+
+(defn d-door-x
+  "jw/w5-emit-door-x / w5-emit-door-x-end (THE TYPED CALL AT A DOOR, U2 step 5b): x boxed into the derived i32 scratch
+   l<ti>, then door (the door's own test and arms over it) — `(wasm/do (wasm/set! t x) door)`. When x itself reached the
+   typed site in door mode, that site gave the handle as x's form and left the call to the door:
+   `(wasm/if :- vt <the call> (wasm/do (wasm/set! t <the handle>) door) <tag 0: the payload raw, a long into the double
+   door converted>)`. The callee runs once"
+  [cx x env vt ti door]
+  (let [t (lsym ti)
+        old (jw/w5-door-begin! x vt)
+        xf (cu/pair-form (d-emit-as-boxed cx x env host-type))
+        tp (jw/w5-door-end! old)
+        body (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t xf) door)]
+    (if (nil? tp)
+      body
+      (let [lp (lsym (nth tp 1)) r (nth (nth tp 0) 1)]
+        (cu/dsl-list6 'wasm/if :- (if (= vt 0x7c) :f64 :i64) (nth tp 2) body
+                      (if (and (= vt 0x7c) (= r "long")) (cu/dsl-list2 'wasm/f64-convert-i64 lp) lp))))))
+
 ;; skeleton of jw/w5-emit-uni-call — arms gap until ported (vs/toolchain/dsl-skeleton.py)
 (defn d-emit-uni-call
   [cx node env]
@@ -4367,6 +4614,9 @@
         ;; THE STR DOOR'S RAW LONG (jw/w5-str2-long?): the door's number a rung long, its words raw to rt-str2-door-l
         (jw/w5-str2-long? node env)
           (d-emit-str2-long cx node env)
+        ;; THE TYPED CALL (jw/w5-typed-site, U2 step 5a): a callee instance the arguments match, its signature imported
+        (some? (jw/w5-typed-site mb node env))
+          (let [ts (jw/w5-typed-site mb node env)] (d-emit-typed-call cx node env (nth ts 0) (nth ts 1) noff))
         ;; THE ARGUMENT LITERAL (jw/w5-kvlit-k): a short map literal's 2k items, the arguments of rt-kvmap-own/<2k>
         (> (jw/w5-kvlit-k node) 0)
           (let [k (jw/w5-kvlit-k node) a (jw/call-arg node 0)]

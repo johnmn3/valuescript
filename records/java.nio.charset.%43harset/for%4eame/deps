@@ -1,0 +1,5 @@
+java.nio.charset.Charset/-canonical
+java.nio.charset.Charset/-lookup
+java.nio.charset.Charset/charset
+nil?
+vs.macros/defn-core

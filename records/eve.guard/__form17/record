@@ -1,0 +1,10 @@
+vs-record 1
+name eve.guard/__form17
+source vendor/eve/src/eve/guard.clj
+span sha256:c8104966244caf5c8bad618133f7a65f7686364087aed2b3918de314f73c7fac 369
+module meta meta.wasm sha256:3e88332b6b2fc9a4f578845a66da60030bda57b3d5e0df5535500d0a781c7142 473 kind=0
+leaf meta 0 "eve.guard/wrap"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

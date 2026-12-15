@@ -14,7 +14,7 @@
    \"re-pattern: <what> in <pattern>\"), so a flagged Pattern compiles here and works once the engine reads inline
    flags; core re-pattern quotes no \\Q…\\E (only compile rewrites it); a PatternSyntaxException's index is -1
    (the engine reports no position). Pattern methods called as (.matcher p s) dispatch only once
-   vs.interop/class-name-of answers java.util.regex.Pattern for a regex value (A6d)."
+   vs.interop/class-name-of answers java.util.regex.Pattern for a regex value (A6d)." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as cs]
             [java.util.regex.Matcher :as m]

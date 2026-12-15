@@ -1,6 +1,6 @@
 (ns java.util.Stack
   "java.util.Stack — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): a java.util.Vector whose end is the top — push,
-   pop / peek (EmptyStackException when empty), empty, search (1-based distance from the top, -1 when absent)."
+   pop / peek (EmptyStackException when empty), empty, search (1-based distance from the top, -1 when absent)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractList :as al]
             [java.util.AbstractCollection :as ac]

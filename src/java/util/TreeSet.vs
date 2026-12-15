@@ -2,7 +2,7 @@
   "java.util.TreeSet — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): java.util.AbstractSet's Set over elements kept in
    order (natural, or the comparator given — see java.util.TreeMap, whose navigation it shares), with the
    NavigableSet methods: first / last / floor / ceiling / higher / lower, poll, head / tail / sub sets and
-   descendingSet (snapshots, not live views)."
+   descendingSet (snapshots, not live views)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractSet :as as]
             [java.util.AbstractMap :as am]

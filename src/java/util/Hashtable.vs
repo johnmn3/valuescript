@@ -1,7 +1,7 @@
 (ns java.util.Hashtable
   "java.util.Hashtable — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): java.util.AbstractMap's Map methods (a mutable
    map in an atom, insertion-order iteration) refusing a nil key or value with NullPointerException, plus the
-   legacy keys / elements (Enumerations) and contains(value). java.util.Properties extends it."
+   legacy keys / elements (Enumerations) and contains(value). java.util.Properties extends it." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractMap :as am]
             [java.util.Enumeration :as en]))

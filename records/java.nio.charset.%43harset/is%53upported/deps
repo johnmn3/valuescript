@@ -1,0 +1,4 @@
+java.nio.charset.Charset/-lookup
+nil?
+not
+vs.macros/defn-core

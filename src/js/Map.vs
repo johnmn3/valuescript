@@ -4,7 +4,7 @@
    entries (each an array, in insertion order — JavaScript's order; its iterators are arrays here, which a program
    seqs or loops over as it would the iterator). Keys compare as values do here (a box's identity is its own atom).
    Asked for by borkdude/reagami 562cf3d (vendor/cljs/reagami): `(def ref-registry (js/Map.))`. Computation, so a
-   native shim — never the page's Map (a page object would cross for every get and set)."
+   native shim — never the page's Map (a page object would cross for every get and set)." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- st [m] (get m :vs-entries))   ;; an atom: {:m {key value} :ks [keys in insertion order]}

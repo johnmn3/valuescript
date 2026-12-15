@@ -19,7 +19,7 @@
    Written in-language over vs.net.bytes like vs.net.snapshot: a decoded string is a fresh byte string cut by
    vs.core/rt-ssub (no per-byte copy), an encoded body one leaf its pieces are copied into once (`(apply bytes pieces)`). The kernel's string form reads a byte string
    whose first byte is ':' as a keyword and one whose first byte is 0x01 as a symbol (IMPL-PLAN.md §9 A8): such a
-   string decodes typed that way, the kernel form's own ambiguity."
+   string decodes typed that way, the kernel form's own ambiguity." {:vs/lang true}
   (:require [vs.base.bin :as bytes]
             [vs.base.net.bytes :as nb]))
 

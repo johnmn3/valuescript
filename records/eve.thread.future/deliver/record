@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.future/deliver
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:9e18a64caad7b4eb65efa4d3bba03f36b83c82fae046deddf1a0a20192252102 148
-module meta meta.wasm sha256:d74ffa756344e546f842d794b6506c5ee92983683a47dcffe8a02a37f2f138ff 886 kind=0
+module meta meta.wasm sha256:c0fa96e1037fafac5f767e49d4f57512e96acd58321f44cb7a9ccecc34edbad7 895 kind=0
 module fn fn.wasm sha256:5aac96ccd166843595d35314c183a4257121589ef4ae47fdb1c53f1836757a09 632 kind=1 arity=66
 leaf meta 0 "eve.thread.future/deliver"
 leaf meta 1 "vs.core/rt-var-of"
@@ -17,12 +17,13 @@ leaf meta 9 "Deliver v to promise p once; p when this call delivered it, nil whe
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
 leaf meta 12 "\x01v"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.future/IFuture--vs-t--deliver!"
 leaf fn 1 "vs.core/rt-ptc-call2"
 inline eve.thread.future/-deliver!
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -18,8 +18,8 @@
      (click! pg id)               a left click at the element's box centre (scrolled into view first)
      (type! pg id s)              the element focused, its contents selected, s inserted in their place
      (wait-until pg ms f)         f's value once it is truthy, polling every 250 ms, else nil after ms
-     (close! b)                   the browser stopped"
-  (:require [System :as System] [vs.base.bin :as bin]
+     (close! b)                   the browser stopped" {:vs/lang true}
+  (:require [vs.base.bin :as bin]
             [vs.cljs.json :as json]
             [vs.host :as host]
             [java.io.File :as f]
@@ -218,8 +218,8 @@
   [pg id]
   (call! pg "DOM.scrollIntoViewIfNeeded" {"nodeId" id})
   (let [q (get-in (call! pg "DOM.getBoxModel" {"nodeId" id}) ["model" "border"])
-        x (/ (double (+ (nth q 0) (nth q 2) (nth q 4) (nth q 6))) 4)   ; a double: whole-number quads make no ratio
-        y (/ (double (+ (nth q 1) (nth q 3) (nth q 5) (nth q 7))) 4)
+        x (/ (+ (nth q 0) (nth q 2) (nth q 4) (nth q 6)) 4)
+        y (/ (+ (nth q 1) (nth q 3) (nth q 5) (nth q 7)) 4)
         ev (fn [t] {"type" t "x" x "y" y "button" "left" "buttons" (if (= t "mouseReleased") 0 1) "clickCount" 1})]
     (call! pg "Input.dispatchMouseEvent" {"type" "mouseMoved" "x" x "y" y})
     (call! pg "Input.dispatchMouseEvent" (ev "mousePressed"))

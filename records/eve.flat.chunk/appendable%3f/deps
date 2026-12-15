@@ -6,11 +6,13 @@ eve.flat.chunk/rep-has-map?
 eve.flat.chunk/rep-symbols
 eve.flat.chunk/writer-cx-of
 every?
-get
 not
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-setof-own
 vs.core/rt-var-of-fn
 vs.macros/and-core

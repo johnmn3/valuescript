@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.ed25519/__form10
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:2a55909a32aeef5dc9e3cba65326fde679ada6a0a30644e27bea092cba9fdda0 124
+module meta meta.wasm sha256:f4e0d62b2bc0f8049bd4f92ae4cff030749a3f45cd6f18fc1d78260864105269 479 kind=0
+leaf meta 0 "eve.net.ed25519/fdiv"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

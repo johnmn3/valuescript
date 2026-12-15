@@ -1,0 +1,18 @@
+vs-record 1
+name clo-d22d50daf383eaaf
+source vendor/eve/src/eve/bin.cljc
+span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
+module clo-d22d50daf383eaaf clo-d22d50daf383eaaf.wasm sha256:dccf9ad9563fd1d783bf1ad82866711f4e57dc3d1d3c11874fcca6d43038ac17 935 kind=1 cid=clo-d22d50daf383eaaf capc=1 argc=1 arity=66
+leaf clo-d22d50daf383eaaf 0 "map?"
+leaf clo-d22d50daf383eaaf 1 "Eve tagged type expects a field map"
+leaf clo-d22d50daf383eaaf 2 "\x02:tag"
+leaf clo-d22d50daf383eaaf 3 "\x01eve.bin\x00Lines"
+leaf clo-d22d50daf383eaaf 4 "\x02:value"
+leaf clo-d22d50daf383eaaf 5 "vs.core/rt-kvmap-own"
+leaf clo-d22d50daf383eaaf 6 "ex-info"
+leaf clo-d22d50daf383eaaf 7 "throw-error"
+leaf clo-d22d50daf383eaaf 8 "\x02:b"
+leaf clo-d22d50daf383eaaf 9 "vs.core/rt-get-door"
+leaf clo-d22d50daf383eaaf 10 "vs.core/prog--get--2"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

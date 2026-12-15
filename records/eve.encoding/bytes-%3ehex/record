@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/bytes->hex
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:44df5ecd4431a668acb2f1e61a73dfd5b0170855f3aa984e1f75bbc2970a479d 195
-module meta meta.wasm sha256:3ab6e08009bd2649488e33f33a3269f5f530f43ecfcf49709e01899fc15c03e2 721 kind=0
-module fn fn.wasm sha256:5c4630a3be379811dbdeec0580890611663f59710127216b0a590e09b1078db9 2205 kind=1 arity=65
+module meta meta.wasm sha256:c698a0ff5327ab7b2b6bf021b35f22af93088c2d509d596cfa38f8775ed8b33a 738 kind=0
+module fn fn.wasm sha256:df01719709be94557d8da6badd1f474d6c70ade2f97c154f81fa2e99650f42ec 2468 kind=1 arity=65
 leaf meta 0 "eve.encoding/bytes->hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,9 +14,10 @@ leaf meta 6 "\x01bytes->hex"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01b"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "str"
 leaf fn 2 "lookup-value"
@@ -28,11 +29,13 @@ leaf fn 7 "vs.core/num-inc"
 leaf fn 8 "eve.encoding/HEX2"
 leaf fn 9 "aget"
 leaf fn 10 "vs.core/rt-long-of"
-leaf fn 11 "nth"
-leaf fn 12 "conj!"
-leaf fn 13 "persistent!"
-leaf fn 14 "apply"
-leaf fn 15 "vs.core/num-double"
-leaf fn 16 "vs.core/num-bnot"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "vs.core/rt-conj-door"
+leaf fn 14 "vs.core/prog--conj!--2"
+leaf fn 15 "persistent!"
+leaf fn 16 "apply"
+leaf fn 17 "vs.core/num-double"
+leaf fn 18 "vs.core/num-bnot"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -32,7 +32,7 @@
    compiled entries as metadata (:vs.http.router/compiled) for
    reverse-route.
 
-   THREAD SAFETY: no module-level mutable state."
+   THREAD SAFETY: no module-level mutable state." {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (def ^:private -methods [:get :post :put :delete :patch :head :options])
@@ -41,7 +41,7 @@
   "v, or nil when it is JS-falsy (nil / false / 0 / \"\") — the `||` reads
    route data always had."
   [v]
-  (if (or (nil? v) (false? v) (and (number? v) (== v 0)) (= v "")) nil v))
+  (if (or (nil? v) (false? v) (= v 0) (= v "")) nil v))
 
 (defn- -rd
   "spec's :k, else its bare \"k\"; nil when absent / falsy or spec is no map."
@@ -142,7 +142,7 @@
    a number or nil returns a stray number for the nil.)"
   [v]
   (let [s     (str v)
-        n     (.-length s)   ; bytes, as -byte reads
+        n     (count s)
         start (loop [i 0] (if (and (< i n) (let [b (-byte s i)] (or (= b 32) (and (>= b 9) (<= b 13))))) (recur (inc i)) i))
         sign  (when (< start n) (-byte s start))
         from  (if (or (= sign 45) (= sign 43)) (inc start) start)
@@ -155,7 +155,7 @@
   "36 characters of hex digits and dashes (^[0-9a-fA-F-]{36}$)."
   [v]
   (let [s (str v)]
-    (and (= 36 (.-length s))
+    (and (= 36 (count s))
          (every? (fn [i] (let [b (-byte s i)]
                            (or (and (>= b 48) (<= b 57)) (and (>= b 97) (<= b 102))
                                (and (>= b 65) (<= b 70)) (= b 45))))

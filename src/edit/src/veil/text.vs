@@ -10,10 +10,7 @@
    Implementation uses tagged maps {:type :leaf/:node ...} rather than
    deftype, because vs's deftype + extend-type protocol dispatch has
    edge cases with field access. We'll migrate to deftypes when the
-   compiler matures — the public API stays identical.
-
-   Offsets are BYTE offsets into the UTF-8 line strings (`.-length`,
-   `.slice`), as they were when this was a language namespace."
+   compiler matures — the public API stays identical." {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ── Constants ──────────────────────────────────────────────────────
@@ -33,7 +30,7 @@
       (loop [i 0 len -1]
         (if (>= i n)
           len
-          (recur (inc i) (+ len (.-length (nth lines i)) 1)))))))
+          (recur (inc i) (+ len (count (nth lines i)) 1)))))))
 
 (defn- slice-lines
   "Slice a lines vector by character offset range."
@@ -42,11 +39,11 @@
     (if (or (>= i (count lines)) (> offset to))
       result
       (let [line (nth lines i)
-            end  (+ offset (.-length line))]
+            end  (+ offset (count line))]
         (if (and (<= offset to) (>= end from))
           (let [sf (max 0 (- from offset))
-                st (min (.-length line) (- to offset))]
-            (recur (inc i) (+ end 1) (conj result (.slice line sf st))))
+                st (min (count line) (- to offset))]
+            (recur (inc i) (+ end 1) (conj result (subs line sf st))))
           (recur (inc i) (+ end 1) result))))))
 
 ;; ── Constructors ───────────────────────────────────────────────────
@@ -75,7 +72,7 @@
     (let [lines (:lines t)]
       (loop [i 0 ls line-start off offset]
         (let [line (nth lines i)
-              end  (+ off (.-length line))]
+              end  (+ off (count line))]
           (if (>= (if is-line ls end) target)
             {:from off :to end :text line}
             (recur (inc i) (inc ls) (inc end))))))
@@ -98,11 +95,11 @@
         (if (or (>= i (count lines)) (> offset to))
           result
           (let [line (nth lines i)
-                end  (+ offset (.-length line))]
+                end  (+ offset (count line))]
             (if (and (<= from end) (>= to offset))
               (let [sf  (max 0 (- from offset))
-                    st  (min (.-length line) (- to offset))
-                    seg (.slice line sf st)
+                    st  (min (count line) (- to offset))
+                    seg (subs line sf st)
                     r   (if first? seg (str result sep seg))]
                 (recur (inc i) (+ end 1) r false))
               (recur (inc i) (+ end 1) result first?))))))
@@ -202,7 +199,7 @@
         (make-node children length lines)
         ;; Group into chunks of ~BRANCH
         (let [per (int (js/Math.ceil (/ (count children)
-                          (js/Math.ceil (/ (double (count children)) BRANCH)))))
+                          (js/Math.ceil (/ (count children) BRANCH)))))
               chunked
               (loop [i 0 result []]
                 (if (>= i (count children))

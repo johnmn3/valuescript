@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/hold!
 source vendor/eve/src/eve/guard.clj
 span sha256:e837b9c62f48b175b374a640e6b098f0c7bb8d67356144a9dfe760b1efcc7779 352
-module meta meta.wasm sha256:5816e802791fcdef163ea3761a08417e6b88014dd1a2a40cdc5965f20e4b60ae 983 kind=0
-module fn fn.wasm sha256:38dda01ecedbe856efed0625b6325359633d30bff6f9ed25db7dcc6e949c5b8d 1060 kind=1 arity=67
+module meta meta.wasm sha256:f81f7d2627d5f396a7e12d20f992e8f880c1cbcf014b998b42c91ab808d5affb 988 kind=0
+module fn fn.wasm sha256:aed293a0d883a77df7e28ba230b097a25cf101744ef1c93abbb4862d19f7afcd 1149 kind=1 arity=67
 leaf meta 0 "eve.guard/hold!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01k"
 leaf meta 12 "\x01acquire"
 leaf meta 13 "\x01release"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.guard/*extent*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.guard/held-anywhere?"
@@ -29,8 +30,10 @@ leaf fn 3 "vs.core/rt-win-open"
 leaf fn 4 "vs.core/rt-win-q1"
 leaf fn 5 "vs.core/rt-win-q2"
 leaf fn 6 "\x02:held"
-leaf fn 7 "get"
-leaf fn 8 "conj"
-leaf fn 9 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt3"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

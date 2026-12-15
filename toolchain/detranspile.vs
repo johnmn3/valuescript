@@ -15,13 +15,12 @@
      function's entry, before any of its code with a source (the native embedder names a frame by its function:
      vs-embed-native-mesh.c), reads the function's first source position. A log with no frame prints nothing.
    Refused (exit 1, nothing written): a module with no embedded map, and (by default) a map that embeds no source text
-   — `vs detranspile` then reads the module as wasm DSL instead (vs/scripts/vs-wasm-leg)."
-  (:require [System :as System] [vs.toolchain.wasm :as wasm]
+   — `vs detranspile` then reads the module as wasm DSL instead (vs/scripts/vs-wasm-leg)." {:vs/lang true}
+  (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.sourcemap :as sm]
-            [vs.file :as file])
-  (:refer-clojure :exclude [aget alength]))
+            [vs.file :as file]))
 
 (defn- refuse [msg] (println (str "detranspile: " msg)) (System/exit 1))
 
@@ -60,36 +59,36 @@
 (defn- frame-of
   "a backtrace line `  <k>: 0x<hex> - <text>` -> [k offset text], else nil"
   [ln]
-  (let [n (.-length ln)
+  (let [n (count ln)
         p (loop [p 0] (if (and (< p n) (= (.charCodeAt ln p) 32)) (recur (inc p)) p))
         q (loop [q p] (if (and (< q n) (>= (.charCodeAt ln q) 48) (<= (.charCodeAt ln q) 57)) (recur (inc q)) q))]
     (when (and (> q p) (< q n) (= (.charCodeAt ln q) 58))
       (let [r (loop [r (inc q)] (if (and (< r n) (= (.charCodeAt ln r) 32)) (recur (inc r)) r))]
-        (when (and (< (inc r) n) (= (.slice ln r (+ r 2)) "0x"))
+        (when (and (< (inc r) n) (= (subs ln r (+ r 2)) "0x"))
           (let [h (+ r 2)
                 e (loop [e h] (if (and (< e n) (>= (hex-value (.charCodeAt ln e)) 0)) (recur (inc e)) e))
                 off (loop [i h v 0] (if (< i e) (recur (inc i) (+ (* v 16) (hex-value (.charCodeAt ln i)))) v))]
-            (when (and (> e h) (<= (+ e 3) n) (= (.slice ln e (+ e 3)) " - "))
-              [(.slice ln p q) off (.slice ln (+ e 3) n)])))))))
+            (when (and (> e h) (<= (+ e 3) n) (= (subs ln e (+ e 3)) " - "))
+              [(subs ln p q) off (subs ln (+ e 3) n)])))))))
 
 (defn- find-text "the first position of lit in s, or -1" [s lit]
-  (let [n (.-length s) k (.-length lit)]
-    (loop [p 0] (cond (> (+ p k) n) -1 (= (.slice s p (+ p k)) lit) p :else (recur (inc p))))))
+  (let [n (count s) k (count lit)]
+    (loop [p 0] (cond (> (+ p k) n) -1 (= (subs s p (+ p k)) lit) p :else (recur (inc p))))))
 
 (defn- wasm-function-index "N of a `<wasm function N>` in text, or -1" [text]
   (let [i (find-text text "<wasm function ")]
     (if (< i 0)
       -1
-      (let [a (+ i 15) e (loop [e a] (if (and (< e (.-length text)) (>= (.charCodeAt text e) 48) (<= (.charCodeAt text e) 57)) (recur (inc e)) e))]
+      (let [a (+ i 15) e (loop [e a] (if (and (< e (count text)) (>= (.charCodeAt text e) 48) (<= (.charCodeAt text e) 57)) (recur (inc e)) e))]
         (if (> e a) (loop [j a v 0] (if (< j e) (recur (inc j) (+ (* v 10) (- (.charCodeAt text j) 48))) v)) -1)))))
 
 (defn- lines-of "the lines of s (no newlines)" [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [p 0 out []]
       (if (>= p n)
         out
         (let [e (loop [e p] (if (and (< e n) (not= (.charCodeAt s e) 10)) (recur (inc e)) e))]
-          (recur (inc e) (conj out (.slice s p e))))))))
+          (recur (inc e) (conj out (subs s p e))))))))
 
 (defn- entry-segment
   "si, the segment covering off — or, when off lies in program function fi before any of its code that has a source

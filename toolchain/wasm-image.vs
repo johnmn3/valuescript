@@ -7,8 +7,8 @@
      wasm-image path <module>          the image of <module> when one stands and checks out, rc 0; nothing and rc 1 when
                                        none exists; nothing and rc 2 when one exists and is refused (IMAGE-REFUSED on
                                        stderr)
-   Run under a host that serves vs.host's :proc family: `vs-aot --host --dir /::/ wasm-image.wasm <verb> …`."
-  (:require [System :as System] [vs.toolchain.image :as image]))
+   Run under a host that serves vs.host's :proc family: `vs-aot --host --dir /::/ wasm-image.wasm <verb> …`." {:vs/lang true}
+  (:require [vs.toolchain.image :as image]))
 
 (defn- err [& xs] (binding [*out* *err*] (println (apply str xs))))
 

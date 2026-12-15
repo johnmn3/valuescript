@@ -3,7 +3,7 @@
    printf / format (vs.core format over the arguments array) / write / append, autoFlush on println, printf and
    format; I/O failures never throw — they set the flag checkError answers. Constructed over a Writer, an
    OutputStream (UTF-8), a java.io.File or a file name (a charset name or Charset may follow). State: :out :auto
-   :error :closed."
+   :error :closed." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Writer :as w]
             [java.io.BufferedWriter]

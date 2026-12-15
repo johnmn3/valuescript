@@ -6,7 +6,7 @@
 
    Two statics carry core names, as the contract keeps the literal Java names: Objects/hash and Objects/compare. They
    are reached by their qualified names only (java.util.Objects/hash): the link binds a bare core name to the core
-   fn, never to a library's defn (boot.wat $lk_nameeq, 50e4a5db) — so an unqualified hash in this file is core hash."
+   fn, never to a library's defn (boot.wat $lk_nameeq, 50e4a5db) — so an unqualified hash in this file is core hash." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]))
 

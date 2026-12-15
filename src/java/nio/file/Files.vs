@@ -8,7 +8,7 @@
 
    `list` is a core fn's name: on a builder whose link binds a bare core reference to any program def with that
    tail (BASE's boot.wat $lk_nameeq) loading this file replaces clojure.core/list program-wide; verify it only with
-   the coordinator's fixed link."
+   the coordinator's fixed link." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.io.File :as f]
@@ -231,9 +231,9 @@
        (let [bs (cs/-byte-string (i/invoke src "readAllBytes"))
              q (path-str dst)]
          (if (and (exists q) (not (contains? (opt-names opts) "REPLACE_EXISTING"))) (fail q 20))
-         (let [r (f/-hwrite q bs 0)] (if (= r 0) (.-length bs) (fail q r))))
+         (let [r (f/-hwrite q bs 0)] (if (= r 0) (count bs) (fail q r))))
      (i/instance-of? "java.io.OutputStream" dst)
-       (let [bs (read-bytes src)] (i/invoke dst "write" bs) (.-length bs))
+       (let [bs (read-bytes src)] (i/invoke dst "write" bs) (count bs))
      :else
        (let [bs (read-bytes src) q (path-str dst)]
          (if (and (exists q) (not (contains? (opt-names opts) "REPLACE_EXISTING"))) (fail q 20))

@@ -4,8 +4,7 @@
    vs.crypto/sha256 reaches it), which hashes a string leaf or a binary in place (a binary's digest is a binary: its
    32 bytes are read through one view), then its 32 bytes as 64 hex digits. MEASURED (Act 4 U4.1, 2026-10-30): the
    per-byte `.vs` loop this replaces ran 29 KB/s, linear in bytes (296 s for the 8,557,974-byte builder); digests
-   equal to `sha256sum`'s."
-  (:refer-clojure :exclude [aget aset make-array]))
+   equal to `sha256sum`'s." {:vs/lang true})
 
 (def ^:private hex-digits "0123456789abcdef")
 
@@ -14,8 +13,8 @@
   ;; the subs cost ~0.25 ms a digest — 3.8 s of records.vs's 15,261 record digests)
   (let [a (make-array 256)]
     (dotimes [b 256]
-      (aset a b (str (.slice hex-digits (unsigned-bit-shift-right b 4) (+ (unsigned-bit-shift-right b 4) 1))
-                     (.slice hex-digits (bit-and b 15) (+ (bit-and b 15) 1)))))
+      (aset a b (str (subs hex-digits (unsigned-bit-shift-right b 4) (+ (unsigned-bit-shift-right b 4) 1))
+                     (subs hex-digits (bit-and b 15) (+ (bit-and b 15) 1)))))
     a))
 
 (defn hex
