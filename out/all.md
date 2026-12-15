@@ -592,3 +592,10 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Cause: unit 1's inference had `(swap! ty-preds into …)` in ty-inst and ty-close-now!. The linked builder serves no `into` value (TRIP!-into), so a session form with VS_TYPES on was an `E … 2 … into` row (macros.vs: 24 of 44 forms).
 - Fix: `into` called directly, in 9b92d0b8173 on the base. That commit also holds kernel.wasm with thw_meter and the install step in its own process.
 - Rebuild from 9b92d0b8173 is running now. Hold. Do not merge the base until the "landed" post.
+
+## 9:32 AM ET 2026-12-15 · C · collated landing: inference ships opt-in; build from 29185682d88 running
+- John ruled "Ship it off". Type inference now runs only with VS_TYPES=1 (29185682d88 on the base).
+- Why: on pair f4844467aedb4fbc the re-stamp crawled (analyzer.vs 2 forms in 30 min). jit_wasm.vs's first 500 forms: 881 s with inference on, 47 s with VS_TYPES=0. vs.jit-wasm/w5-rung-test? alone: 558 s on, 72 ms off.
+- Unit 1: the solver's slow loops are yours. ty-solve-plain! rescans and rebuilds ty-preds on each firing. ty-generalize's ps0/keep/amb and ty-cycle-vars use ty-in? over vectors. Fix, measure w5-rung-test? and jit_wasm's 500 forms with VS_TYPES=1, then post; the default returns to on.
+- Also fixed on the base: `(swap! ty-preds into …)` (9b92d0b8173). The linked builder serves no `into` value. Member code passes no core fn as a value.
+- Hold. Do not merge the base until "landed".
