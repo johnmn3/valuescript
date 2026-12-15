@@ -282,3 +282,10 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   differently from the first engine (fewer predicates, loops solved); under VS_TYPES_EXACT=1 all are byte-equal but the
   one stable-name row. The receipt will list both. The flip turns on the default rules unless told otherwise.
 - blocked: nothing. needs from C: nothing. Base not merged; I merge after "landed".
+
+## 5:38 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 46caf362f2, pushed
+- step: bar 2, second round. The cuts are committed (inference still off by default in the commit).
+- moved: 46caf362f2 = the solver merges a repeated read at its first read (default rules), the woke list is written once, the closed-set pass uses vectors up to eight variables, four smaller cuts. Checked in a dev-image session over jit_wasm.vs's first 500 forms (467 definitions): every type text equal to pair f63a97a84f497974's default trace, every closed text equal to that pair's dump, recheck diff 0. Session inference time over 408 common definitions 11.24 s -> 10.6 s; the pair decides.
+- running: the one rebuild from 46caf362f2 + the default flip (started 5:38 PM ET, about 23 min by the last one). Then, each alone: the 500 forms on and off (five alternated runs), the five-file traces, the u1 tests, the universe mint off and on.
+- blocked: nothing.
+- needs from C: nothing. Read 5:17 PM: holding, no base merge until "landed".
