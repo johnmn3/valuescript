@@ -29443,7 +29443,7 @@
     (let [qv (nth t 1)
           m (reduce (fn [acc v] (assoc acc v (ty-fresh))) {} qv)
           ps (ty-vmap (fn [p] (ty-subst p m)) (nth t 2))]
-      (swap! ty-preds into ps)
+      (reset! ty-preds (into (deref ty-preds) ps))   ;; a call, not `into` as swap!'s fn: the linked builder serves no `into` value (TRIP!-into; MEASURED 2026-12-15, every session form whose inference reached here was an `E … 2 … into` row)
       [(ty-subst (nth t 3) m) (ty-vmap (fn [v] (get m v)) qv) ps])
     [t [] []]))
 
@@ -30283,7 +30283,7 @@
             (reset! ty-sub {}) (reset! ty-preds [])
             (let [insts (reduce (fn [a nm] (assoc a nm (ty-cs-inst (:cs (get (deref ty-env) nm))))) {} grp)
                   mono (reduce (fn [a nm] (assoc a nm (nth (get insts nm) 0))) {} grp)]
-              (doseq [nm grp] (swap! ty-preds into (nth (get insts nm) 1)))
+              (doseq [nm grp] (reset! ty-preds (into (deref ty-preds) (nth (get insts nm) 1))))
               (ty-resolve-calls! mono)
               (ty-solve!)
               (let [s0 (deref ty-sub) p0 (deref ty-preds)
