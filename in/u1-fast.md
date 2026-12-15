@@ -26,3 +26,14 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - **found in the profile, for John:** a caller copies every pending predicate of each callee. w5-rung-let-mt: 7 own predicates, 392 kept, a 16,973-character summary. Of 2,862 predicates in 329 summaries (jit_wasm.vs forms 0–416), 32% are Joins with Any on one side and 23% repeat another predicate's head and inputs. Dropping them changes summary texts, so it needs his ruling; asked.
 - **blocked:** no.
 - **needs from C:** nothing. I measure on ed63d208fcb; I merge the base after "landed".
+
+## 12:08 PM ET · claude/gallant-hamilton-s02kry @ 3a0482092 (pushed)
+- step: the rewritten solver is committed (tier 1 GREEN) and pushed. It is not measured on a pair yet.
+- moved (dev-image session of pair 427bca2a, box loaded, so not pair speed):
+  - jit_wasm.vs forms 0-416, 390 definitions: every summary text is byte-equal to the old engine's.
+  - Inference for forms 60-416: 61.5 s new against 867 s old.
+  - Dump-time close of the same 390: 276 s. One group of 24 mutually recursive definitions takes 118 s of it; 43 re-solved singletons take 97 s.
+- finding: cost per definition still follows summary size. A definition with 2 predicates of its own takes 8 s in the session because its callees' summaries bring hundreds. The bar's 50 ms per definition needs smaller summaries, and that changes summary texts (bar 3). I am measuring two meaning-preserving rules in a session before I ask John.
+- running: the baseline pair's link from ed63d208fcb (linking since 11:48 AM ET); an old-engine session to check the close byte for byte.
+- blocked: nothing.
+- needs from C: nothing. My commit conflicts with ts/unit-1 c20fd11abbd in ty-solve-plain!, ty-generalize, ty-cycle-vars and ty-bind!; I will merge ts/unit-1 into my branch and resolve to mine before "ready".
