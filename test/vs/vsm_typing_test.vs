@@ -33,7 +33,7 @@
       (testing id (is (contains? hs c))))))
 
 (deftest the-counts
-  (is (= {:rules 31 :mirrored 4 :partial 8 :gap 6 :unmodelled 4 :algorithmic 9} (typing/unit1-counts)))
+  (is (= {:rules 31 :mirrored 4 :partial 9 :gap 5 :unmodelled 4 :algorithmic 9} (typing/unit1-counts)))
   (is (= (typing/unit1-counts) (:unit1 (typing/coverage)))))
 
 ;; the program binds "x" to the long 3 and "f" to a block: glob types "x" at long, and both at any
@@ -107,3 +107,56 @@
       (testing nm
         (is (some? (k/decl env nm)))
         (is (empty? (k/axioms-of env nm)))))))
+
+;; (loop [i 0] (if (< i 3) (recur 5) i)) at long: a loop over a long; its body an if whose test has no loop, whose then
+;; arm recurs at the binding's type and whose else arm is the binding
+(def ^:private loop-decls
+  '[(def t.G2 [] VsM.Ctx (List.cons (Prod.mk VsM.Ty.tlong VsM.Own.borrowed) List.nil))
+    (def t.Ts [] (List VsM.Ty) (List.cons VsM.Ty.tlong List.nil))
+    (def t.three [] VsM.E (VsM.E.lit (VsM.V.vlong (Int.ofNat 3))))
+    (def t.test [] VsM.E (VsM.E.prim VsM.Op.lt (VsM.Es.econs (VsM.E.loc 0) (VsM.Es.econs t.three VsM.Es.enil))))
+    (def t.five [] VsM.Es (VsM.Es.econs (VsM.E.lit (VsM.V.vlong (Int.ofNat 5))) VsM.Es.enil))
+    (def t.zero [] VsM.Es (VsM.Es.econs (VsM.E.lit (VsM.V.vlong (Int.ofNat 0))) VsM.Es.enil))
+    (def t.body [] VsM.E (VsM.E.if1 t.test (VsM.E.recur1 t.five) (VsM.E.loc 0)))
+    (theorem t.loop [] (VsM.HasType t.P List.nil (VsM.E.loop1 t.zero t.body) VsM.Ty.tlong t.R)
+      (have hl0 (Eq (explicit VsM.nth (Prod VsM.Ty VsM.Own) t.G2 0) (Option.some (Prod.mk VsM.Ty.tlong VsM.Own.borrowed)))
+        (rfl))
+      (have hx (VsM.HasType t.P t.G2 (VsM.E.loc 0) VsM.Ty.tlong t.R)
+        (exact (explicit VsM.HasType.loc t.P t.G2 0 VsM.Ty.tlong VsM.Own.borrowed t.R hl0)))
+      (have h3 (VsM.HasType t.P t.G2 t.three VsM.Ty.tlong t.R)
+        (exact (explicit VsM.HasType.lit t.P t.G2 (VsM.V.vlong (Int.ofNat 3)) VsM.Ty.tlong t.R
+                         (VsM.LitTy.long (Int.ofNat 3)))))
+      (have hc (VsM.HasType t.P t.G2 t.test VsM.Ty.tboolean t.R)
+        (exact (explicit VsM.HasType.prim2 t.P t.G2 VsM.Op.lt (VsM.E.loc 0) t.three VsM.Ty.tlong VsM.Ty.tlong
+                         VsM.Ty.tboolean t.R (VsM.OpTy2.lt t.R) hx h3)))
+      (have h5 (VsM.HasTypes t.P t.G2 t.five t.Ts t.R)
+        (exact (explicit VsM.HasTypes.econs t.P t.G2 (VsM.E.lit (VsM.V.vlong (Int.ofNat 5))) VsM.Es.enil VsM.Ty.tlong
+                         (the (List VsM.Ty) List.nil) t.R
+                         (explicit VsM.HasType.lit t.P t.G2 (VsM.V.vlong (Int.ofNat 5)) VsM.Ty.tlong t.R
+                                   (VsM.LitTy.long (Int.ofNat 5)))
+                         (explicit VsM.HasTypes.enil t.P t.G2 t.R))))
+      (have hn5 (Eq (VsM.noLoops t.five) true) (rfl))
+      (have hr (VsM.HasTypeB t.P t.G2 t.Ts (VsM.E.recur1 t.five) VsM.Ty.tlong t.R)
+        (exact (explicit VsM.HasTypeB.recur t.P t.G2 t.Ts t.five VsM.Ty.tlong t.R h5 hn5)))
+      (have hnx (Eq (VsM.noLoop (VsM.E.loc 0)) true) (rfl))
+      (have he (VsM.HasTypeB t.P t.G2 t.Ts (VsM.E.loc 0) VsM.Ty.tlong t.R)
+        (exact (explicit VsM.HasTypeB.embed t.P t.G2 t.Ts (VsM.E.loc 0) VsM.Ty.tlong t.R hx hnx)))
+      (have hnc (Eq (VsM.noLoop t.test) true) (rfl))
+      (have hb (VsM.HasTypeB t.P t.G2 t.Ts t.body VsM.Ty.tlong t.R)
+        (exact (explicit VsM.HasTypeB.if1 t.P t.G2 t.Ts t.test (VsM.E.recur1 t.five) (VsM.E.loc 0) VsM.Ty.tboolean
+                         VsM.Ty.tlong t.R hc hnc hr he)))
+      (have h0 (VsM.HasTypes t.P List.nil t.zero t.Ts t.R)
+        (exact (explicit VsM.HasTypes.econs t.P List.nil (VsM.E.lit (VsM.V.vlong (Int.ofNat 0))) VsM.Es.enil VsM.Ty.tlong
+                         (the (List VsM.Ty) List.nil) t.R
+                         (explicit VsM.HasType.lit t.P List.nil (VsM.V.vlong (Int.ofNat 0)) VsM.Ty.tlong t.R
+                                   (VsM.LitTy.long (Int.ofNat 0)))
+                         (explicit VsM.HasTypes.enil t.P List.nil t.R))))
+      (have hs (Eq (VsM.allScalar t.Ts) true) (rfl))
+      (have ht (Eq (VsM.Ty.scalar VsM.Ty.tlong) true) (rfl))
+      (have hth (Eq (VsM.Row.throws t.R) false) (rfl))
+      (exact (explicit VsM.HasType.loop1 t.P List.nil t.zero t.body t.Ts VsM.Ty.tlong t.R h0 hb hs ht hth)))])
+
+(deftest a-loop-over-a-long-is-typed
+  (let [env (surf/run-decls (typing/env) (into glob-decls loop-decls) {:handlers tac/handlers :open ["VsM"]})]
+    (is (some? (k/decl env "t.loop")))
+    (is (empty? (k/axioms-of env "t.loop")))))
