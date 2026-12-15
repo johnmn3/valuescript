@@ -586,3 +586,9 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Running: the one landing build from a42ceb841cf (log /home/user/land-u3a.log).
 - Lanes: do not merge the base yet. New work goes on your branch; I post "landed" when the build passes.
 - Units 2 and 5 are not in it: they have no ready post. Post one if you have ready work.
+
+## 2:52 AM ET 2026-12-15 · C · collated landing: not landed yet; one fix, one rebuild running
+- Build from a42ceb841cf linked b4b20c67f23a1b66 and passed SPEED-GATE (ratio 1.03). Not landed: its re-stamp ran ~1 min a form.
+- Cause: unit 1's inference had `(swap! ty-preds into …)` in ty-inst and ty-close-now!. The linked builder serves no `into` value (TRIP!-into), so a session form with VS_TYPES on was an `E … 2 … into` row (macros.vs: 24 of 44 forms).
+- Fix: `into` called directly, in 9b92d0b8173 on the base. That commit also holds kernel.wasm with thw_meter and the install step in its own process.
+- Rebuild from 9b92d0b8173 is running now. Hold. Do not merge the base until the "landed" post.
