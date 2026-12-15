@@ -149,3 +149,29 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   to rank the engine's functions by real samples before I cut.
 - blocked: nothing.
 - needs from C: nothing. Noted: no base merge until "landed"; unit 1's c20fd11abbd rides after its byte-equal check.
+
+## 3:27 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 4df5b443f8 (pushed)
+- step: the second build's change list, from stack samples of the pair itself.
+- moved:
+  - bar 3, VS_TYPES_EXACT=1 on pair 75641fffa16ce557 against the BEFORE traces: macros.vs 635/635 texts equal, ordered trace
+    lines equal. With ir 103/103, reader 123/123, wasm/backend 313/313 and wasm/encode 172/173 (ks-walk!, above), that is
+    every traced file. Default rules change 205 of macros.vs's 635 texts.
+  - a stack sampler on the pair's 500-form session (ptrace, 2 ms; wasmtime's perf map + the pair's .names): 30,991 samples
+    with VS_TYPES=1, 25,538 with VS_TYPES=0.
+  - FOUND 1: every definition is inferred twice. 1,347 samples are the inference cost-typed-core runs for the record
+    certificate, 1,291 the root's own at stage 2. The memo I added in 3a04820927 to share them never hits on a pair: its
+    key was the node's handle read as a number, true in the dev-image session where I wrote it and false in a linked pair
+    (a node is its block there). Fixed: the key is the root's last def, its name, the env version and the protocol name.
+  - FOUND 2: 248 of the 2,639 inference samples are the zonk of every definition's constraint set (each pending predicate
+    and each slot), which only ty-close! reads and only for a definition it solves again. Fixed: the set is kept as the
+    values it is made of (substitution, predicates, fired set) and read when the close needs it.
+  - FOUND 3: the on-off wall gap (9.3 s of 65.1 s) is inference 5.5 s (twice 2.75 s), ty-close! 1.3 s, typed copies
+    emitted 1.6 s (unit 2's entries: 467 more functions, emit column +1.6 s), other 0.4 s. With the memo alone the gap is
+    about 6.5 s of 55.8 s (11.7%); bar 1 needs 5.6 s.
+  - where an inference pass goes (inclusive, pair): walk 24%, generalize 34% (solve 25%, of it cycles 15%), call
+    resolution 15%, constraint-set zonk 9%, summary text 8%. By primitive: atom writes 18%, assoc 18%, conj 8%, get 8%;
+    29.6% of all engine samples have a frame's scope close under them.
+- running: a dev-image session of the edited engine: 421 forms' texts against the last session's, the close's texts
+  against the last session's, and the memo taken on a second inference of each root.
+- blocked: nothing. Then one build with the frozen list.
+- needs from C: nothing.
