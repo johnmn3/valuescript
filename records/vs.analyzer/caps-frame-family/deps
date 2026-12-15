@@ -1,0 +1,7 @@
+>
+form-count
+form-nth
+form-vector?
+nil?
+reader-keyword?
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/caps-frame-family
+source src/vs/analyzer.vs
+span sha256:c116a97d81e3830f5e7d4a2c80d8df1a0210d2d1eb7178b671916d5f7d136cd2 315
+module fn fn.wasm sha256:6178df1af677761fa8c3e23882acaa2786543723f3f61bb857acc78db0421525 1090 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "name"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

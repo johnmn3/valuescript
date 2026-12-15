@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/caps-key
+source src/vs/analyzer.vs
+span sha256:e2257198248f513b1a5ed4db65399cb30031de540df5552b7bb6fb03a6aceb84 34
+module fn fn.wasm sha256:319a8370ba07868c69881a9bc9e770eb1b979d5e3fb98a9f4fe2ad7be50f9281 343 kind=1
+leaf fn 0 "\x0a"
+leaf fn 1 "str"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

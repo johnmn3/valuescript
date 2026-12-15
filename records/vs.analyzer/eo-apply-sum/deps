@@ -6,6 +6,7 @@ conj
 form-count
 form-nth
 nth
+vs.analyzer/caps-entry-add!
 vs.analyzer/eo-all-of
 vs.analyzer/eo-apply-vals
 vs.analyzer/eo-captures!

@@ -62,6 +62,9 @@ ALLOW = {
                                                             'name, as an embedder calls an export',
     'vs/src/vs/toolchain/invs_runner.vs':                   'the in-VS runner: it instantiates a jar\'s leg in-guest and calls the leg\'s exports '
                                                             'by name, as an embedder does — the leg is an input object, never the shipped artifact',
+    'vs/src/vs/toolchain/caps.vs':                          'not a read of a module: the host-name table derives its rows from the kernel ports\' '
+                                                            'SOURCE text (program_runtime.vs\'s declared {:export "prog:…"} names and the '
+                                                            'wasm/defn bodies under them); `export-name` and `:exports` are its names for those',
 }
 
 def git(*a):

@@ -1,0 +1,4 @@
+deref
+nil?
+vs.analyzer/eo-self
+vs.macros/defn-core
