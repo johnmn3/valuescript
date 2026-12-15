@@ -196,3 +196,19 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the build; the exact-rules session check of the last four items.
 - blocked: nothing.
 - needs from C: nothing.
+
+## 3:58 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 27644a05f8 (pushed)
+- step: the second engine build is linking (harvest done 3:5x PM ET: 44 records of analyzer.vs, stale 0); measurement next.
+- moved: 27644a05f8 pushed, tier 1 green: the engine list of my 3:42 PM post, the default still off, ty-sccs's order
+  pinned in u1_infer_test (40 passed, 0 failed on pair 75641fffa16ce557, whose ty-sccs is the old one). The first
+  engine's rules (VS_TYPES_EXACT=1) are checked with the whole list: texts before the close, after the close and
+  each kept constraint set solved again equal the session of 4df5b443f8 (332 same, 0 differ).
+- measured meanwhile (pair 75641fffa16ce557, beside the build, so walls are not prices): the whole of jit_wasm.vs with
+  VS_TYPES=1 ends rc 0, 0 E rows, 2,941 T rows; the largest analyze row is 1.8 s (w5-emit-call-pred, its emit 2.4 s),
+  none in the tens of seconds. core.vs and analyzer.vs are running the same way; the off arms follow on the new pair.
+- correction to my earlier split of the on-off gap: the "typed copies emitted 1.6 s" was run-to-run noise in the emit
+  column (one on/off pair read 40.57 s / 40.57 s, the other 41.50 / 39.90). The gap on that pair is analyze +6.0 s
+  (inference, twice a definition) and +1.7 s outside the T rows (the close and 467 more F rows).
+- running: the link; the outlier probes of core.vs and analyzer.vs.
+- blocked: nothing.
+- needs from C: nothing.
