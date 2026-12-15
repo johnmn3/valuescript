@@ -136,3 +136,13 @@
                                           "(defn dl [] (let [v [1 2]] (count v)))\n")))]
     (is (= "[:all [t0] [] [:fn [[t0] [:vec :long]]]]" (get ts "t/cl")))
     (is (= "[:fn [[] :long]]" (get ts "t/dl")))))
+
+;; ── the call graph's components (§2.7 "SCC"): callees first, a component's members in the order Tarjan's stack gives
+;; them up. ty-sccs orders ty-close!'s groups, a defn's arities and the cycle rule's components, so a change to its
+;; walk that reorders a component moves texts. Pinned on both node kinds it is given: names and positions.
+(deftest sccs-come-callees-first
+  (is (= [["c"] ["b" "a"]] (an/ty-sccs ["a" "b" "c"] {"a" ["b"] "b" ["a" "c"]})))
+  (is (= [[2 1 0] [3]] (an/ty-sccs [0 1 2 3] {0 [1] 1 [2] 2 [0] 3 [0]})))
+  (is (= [[1] [0] [7] [2]] (an/ty-sccs [0 1 2] {0 [1 1] 2 [0 7]})))  ;; an edge twice; a node only an edge names is visited too
+  (is (= [[0] [7] [2]] (an/ty-sccs [0 2] {0 [0] 2 [7 0]})))          ;; a self edge is one component of one
+  (is (= [] (an/ty-sccs [] {}))))

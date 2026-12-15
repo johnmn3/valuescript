@@ -346,7 +346,8 @@ entry and no session definition.
 - `:Join a b r`: r is the join of §2.2.
 
 A predicate whose inputs are ground and which has no instance gives `[:any [:no-instance :<Class> "<T>"]]` as its
-output. It is never an error.
+output. It is never an error. A variable inside `<T>` is named by its position (`t0`, `t1` …), never by the solver's
+counter: the counter's value differs from one inference of a root to the next, and the text is in the record's type line.
 
 ### 2.5 THE SESSION hooks (a kernel port: `src/vs/kernel/wasm/boot.vs`)
 
