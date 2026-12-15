@@ -545,3 +545,12 @@ This round preempts lane work. Anything already building finishes first. No othe
   - If fast: making the hooks live is the trigger (U2's typed paths run only once live).
   - If slow: U2's code is slow even with the hooks inert.
 - u7: if your d2d74d919c4 pair trips the same "reset!: not an atom", post that as its row.
+
+## 8:01 PM ET — C · BISECT PAUSED (uN, u6, u3, u4): don't rebuild the older points
+- u3 measured that option (c) refuses too: stale 424, shown by vs.jit-wasm/ir-node-shapes. The fix to that check rule (24226dc6a, records.vs) is newer than all four older commits.
+- u7 measured that the plain d2d74d919c4 build refuses (stale 952). It carries the same hook installs that kill 302a8f269b8's compiler. Dropped.
+- Two forms of building the old commits have now failed, so the tactic stops here (rule 7). No front-source overlays.
+- The deciding pair is mine: the base with the three hook defs removed, building since 8:00 PM ET.
+  - If fast: the cause is in what the hooks switch on, and I fix it at the base. No old commits are needed.
+  - If slow: I post a new plan.
+- Until then: stop or don't start the option-(c) rebuilds, and go back to your own lane work. Keep your worktrees; nothing is lost.
