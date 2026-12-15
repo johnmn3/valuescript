@@ -502,10 +502,14 @@ local's node carries the outer slot, read `scope-closed-over` before coding):
   fires at once: Any is the join's answer whatever the other side becomes.
 - `:none` in, `:none` out: dead code stays dead.
 - A cycle (a loop's carry, recursion through `:Join` and `:Arith`) iterates from `:none` until it is stable, at most 4
-  rounds, and otherwise binds `[:any :loop-widen]`. Join and the instance tables are monotone on this lattice, with
+  sweeps, and otherwise binds `[:any :loop-widen]`. Join and the instance tables are monotone on this lattice, with
   `[:any …]` its top. The rule runs one component at a time: the pending predicates' dependency graph is cut into
   strongly connected components, makers first, and a component that reads no variable made outside itself is
   iterated alone. A chain that waits on a parameter therefore leaves the closed loops beside it solvable.
+  An iteration is a sweep: the members fire in predicate order, each reading what the sweep has already answered
+  (chaotic iteration; the least fixpoint is the same), so a chain of joins settles in one sweep where rounds that
+  read only the round before need one round a link. A member whose output is `[:or :nil t']` answers t' by the
+  unification rule above.
 - **Improvement:** two pending predicates equal but for their outputs get one output, since a predicate's output is
   a function of its other positions (the functional-dependency improvement rule of qualified types).
 - **Ground calls:** after a call's arguments are unified, a scheme variable that no argument determined and no
@@ -521,7 +525,7 @@ local's node carries the outer slot, read `scope-closed-over` before coding):
   functional dependencies (Jones, ESOP 2000), each predicate's inputs → output as its dependency; it contains the
   case where the variable occurs nowhere else.
 - `VS_TYPES_EXACT=1` solves by the rules as first written (2026-12-14): a join waits for both sides, the cycle rule
-  binds every cycle variable of the pending set at once, ambiguity is the occurs-nowhere-else case alone, and there
+  binds every cycle variable of the pending set at once in rounds that read only the round before, ambiguity is the occurs-nowhere-else case alone, and there
   is no improvement. Its summaries are byte-equal to that engine's; it is the instrument that shows a change to the
   solver moved no answer. MEASURED 2026-12-15, dev-image session, jit_wasm.vs forms 0–416 (390 definitions): the
   rules above leave 231 predicates in the summaries where the first rules left 2,862, the largest summary 4

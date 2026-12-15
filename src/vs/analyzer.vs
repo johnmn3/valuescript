@@ -30299,6 +30299,63 @@
         (cond (nil? comp) false
               (= comp g) (do (ty-cyc-bind! cv g) true)
               :else (recur (+ round 1) comp))))))
+;; THE SWEEP (default rules). A round of the first rule reads only the round before it, so a chain of n joins needs n rounds
+;; and a long cond widened at the fifth (MEASURED 2026-12-15, dev-image session, jit_wasm.vs w5-valsym-scan: a chain of nine
+;; joins, five solver rounds, 318 ms of the definition's 618, then :loop-widen and three unsolved joins in the summary). A
+;; sweep fires the members in predicate order, each reading what the sweep has already answered: the same least fixpoint
+;; (chaotic iteration, Kildall 1973), so a chain settles in one sweep and the next confirms it. A sweep answers at least
+;; what a round does, so nothing the rounds solved widens. A member whose output is [:or :nil t] (a nil-split variable,
+;; made by that member alone) answers t as ty-unify! would: [:or :nil B] gives B, Any and :nil leave t unmade.
+(defn ty-cyc-kinds [ms cvs]   ;; -> per member 0 (its output is a cycle variable) or 1 (its output is [:or :nil t]); nil where a
+  ;; member is neither, or a split variable is a cycle variable too or has two makers (the solver's rounds take those)
+  (loop [i 0 ks [] sv {}]
+    (if (< i (count ms))
+      (let [z (nth ms i) ix (ty-out-ix (nth z 0)) o (if (nil? ix) nil (nth z ix))]
+        (cond
+          (if (string? o) (some? (get cvs o)) false) (recur (+ i 1) (conj ks 0) sv)
+          (if (ty-nil-or? o) (ty-tv? (ty-nil-or-other o)) false)
+          (let [t (ty-nil-or-other o)]
+            (if (if (nil? (get cvs t)) (nil? (get sv t)) false)
+              (recur (+ i 1) (conj ks 1) (assoc sv t true))
+              nil))
+          :else nil))
+      ks)))
+(defn ty-cyc-split-env [env v o]   ;; the split member's answer o met with its output v = [:or :nil t]
+  (cond (ty-any? o) env
+        (= o ":nil") env
+        (ty-nil-or? o) (assoc env (ty-nil-or-other v) (ty-nil-or-other o))
+        :else (assoc env (ty-nil-or-other v) o)))
+(defn ty-cyc-sweep [ms ks g]   ;; -> the variables' answers after one sweep (the split ones beside them), or nil where a member
+  ;; never gets ready or never answers ground. A member waiting on a split variable is tried again once the others have fired.
+  (let [n (count ms)]
+    (loop [i 0 env g left 0 moved false done {}]
+      (if (< i n)
+        (if (some? (get done i))
+          (recur (+ i 1) env left moved done)
+          (let [z (nth ms i) ix (ty-out-ix (nth z 0)) v (nth z ix)
+                p (assoc (ty-subst z env) ix v)]
+            (if (ty-ready-in? {} p)
+              (let [o (ty-zonk-in {} (ty-fire-out p))]
+                (if (ty-gr? {} o)
+                  (recur (+ i 1)
+                         (if (= 0 (nth ks i)) (assoc env v (ty-join-terms [(get env v) o])) (ty-cyc-split-env env v o))
+                         left true (assoc done i true))
+                  (recur (+ i 1) env (+ left 1) moved done)))   ;; a join with :none answers its other side: wait for that side
+              (recur (+ i 1) env (+ left 1) moved done))))
+        (cond (= 0 left) env
+              moved (recur 0 env 0 false done)
+              :else nil)))))
+(defn ty-cyc-sweeps! [ms ks cv]   ;; from :none until a sweep changes nothing, at most 4 sweeps, else :loop-widen; false where a sweep has no answer
+  (loop [round 0 g (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) ":none")) m))]
+    (if (< 4 round)
+      (do (ty-cyc-bind! cv nil) true)
+      (let [env (ty-cyc-sweep ms ks g)]
+        (if (nil? env)
+          false
+          (let [comp (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) (get env (nth cv i)))) m))]
+            (if (= comp g)
+              (do (ty-cyc-bind! cv g) true)
+              (recur (+ round 1) comp))))))))
 (defn ty-iterate-in! [ms]   ;; §2.7's cycle rule over one closed component (its zonked predicates): from :none until stable,
   ;; at most 4 rounds, else :loop-widen. The rounds run on the members alone; the solver's state is put back after each.
   (let [s0 (deref ty-sub) p0 (deref ty-preds) ss0 (deref ty-ss)
@@ -30313,6 +30370,9 @@
         cvs (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) true)) m))]
     (if (= 0 (count cv))
       false
+      (let [ks (if (ty-exact?) nil (ty-cyc-kinds ms cvs))]
+      (if (some? ks)
+        (ty-cyc-sweeps! ms ks cv)
       (if (ty-cyc-plain? ms cvs)
         (ty-cyc-rounds! ms cv)
       (loop [round 0 g (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) ":none")) m))]
@@ -30326,7 +30386,7 @@
               (ty-cyc-back! s0 p0 ss0)
               (cond (nil? comp) false
                     (= comp g) (do (ty-cyc-bind! cv g) true)
-                    :else (recur (+ round 1) comp))))))))))
+                    :else (recur (+ round 1) comp))))))))))))
 (defn ty-cyc-try! [ps grp prod]   ;; one component at its turn: no member fired since the graph was read, none a call, closed -> iterate
   (let [st (deref ty-ss) dead (if (nil? st) {} (:dead st)) sub (deref ty-sub)
         in-grp (loop [i 0 m {}] (if (< i (count grp)) (recur (+ i 1) (assoc m (nth grp i) true)) m))
@@ -30404,6 +30464,17 @@
                  (recur (+ qh 1) (ty-cyc-unmake st (nth outs (nth (nth st 1) qh)) wat mk))
                  (nth st 0)))]
     [(loop [i 0 a []] (if (< i n) (recur (+ i 1) (if (nil? (get dead i)) (conj a i) a)) a)) ins mk]))
+;; each component's members in predicate order (closed is ascending), so a sweep follows the flow the walk laid down
+(defn ty-cyc-ordered [closed groups]
+  (let [gm (loop [gi 0 m {}]
+             (if (< gi (count groups))
+               (recur (+ gi 1) (let [grp (nth groups gi)] (loop [j 0 m2 m] (if (< j (count grp)) (recur (+ j 1) (assoc m2 (nth grp j) gi)) m2))))
+               m))]
+    (loop [i 0 acc (loop [gi 0 a []] (if (< gi (count groups)) (recur (+ gi 1) (conj a [])) a))]
+      (if (< i (count closed))
+        (let [k (nth closed i) gi (get gm k)]
+          (recur (+ i 1) (if (nil? gi) acc (assoc acc gi (conj (nth acc gi) k)))))
+        acc))))
 (defn ty-cycles! []   ;; the closed components, makers first, each iterated; answers whether one was solved
   ;; read over ty-preds as it stands, the fired ones skipped: a compaction here (ty-pend) dropped the solver's memory,
   ;; and every pending predicate was read and watched again before each pass
@@ -30423,7 +30494,8 @@
                               (let [k (nth closed i) ms (ty-cyc-makers (nth ins k) mk)]
                                 (recur (+ i 1) (assoc e k (loop [j 0 a []] (if (< j (count ms)) (recur (+ j 1) (if (nil? (get in-cl (nth ms j))) a (conj a (nth ms j)))) a)))))
                               e))
-                    groups (ty-sccs closed edges)]
+                    groups0 (ty-sccs closed edges)
+                    groups (if (ty-exact?) groups0 (ty-cyc-ordered closed groups0))]
                 (loop [gi 0 any false]
                   (if (< gi (count groups))
                     (let [grp (nth groups gi)]
@@ -31519,7 +31591,7 @@
    ["if" "test t; then a under the narrowed env; else b under the narrowed env" "[:Join a b r] ; (if t a b) : r"]
    ["do" "forms f1 … fn" "(do …) : the type of fn"]
    ["let" "each init bound to its slot, in order" "(let … body) : the type of body"]
-   ["loop" "binding v fresh; init i; recur feeds f…" "[:Join i f… v] ; each closed component of predicates that feed themselves is solved alone, makers first, by iteration from :none, 4 rounds, else [:any :loop-widen]"]
+   ["loop" "binding v fresh; init i; recur feeds f…" "[:Join i f… v] ; each closed component of predicates that feed themselves is solved alone, makers first, by sweeps from :none (each member reads what the sweep has answered), 4 sweeps, else [:any :loop-widen]"]
    ["recur-throw" "recur / throw" ":none"]
    ["fn" "params fresh; rest [:or :nil [:seq s]]; body r" "[:fn [[P…] r]] or [:fn [[P… & s] r]]"]
    ["call-arity" "callee [:fn Ar…]; n arguments" "the exact fixed arity, else the variadic arity with fixed count <= n (extras unified with its rest element), else [:any [:arity f n]]"]
