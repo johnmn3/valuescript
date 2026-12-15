@@ -98,3 +98,10 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - not measured: every AFTER number of the bar. None of this code has run as member code of a linked builder yet; the pair is the first test.
 - open, session finding: a self-recursive function whose return is nil-split (w5-valsym-scan, w5-cursor-scan and four like them) runs five solver rounds and widens; that is where their ~0.6 s (session) goes. I will size it on the pair before touching it.
 - blocked: nothing. needs from C: nothing now. I still hold the base merge until "landed".
+
+## 2:03 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 03cf8ed300 (pushed)
+- step: pair build still in its harvest stage (163 stale records, started 1:47 PM ET). Beside it, a session on the six slowest definitions.
+- found: the cycle rule's rounds each read only the round before, so a chain of n joins needs n rounds. w5-valsym-scan (a nine-arm cond over its own result) ran five full solver rounds, hit the cap of four and widened: 318 ms of its 618 (session), and a summary of three unsolved joins around [:any :loop-widen]. The first engine did the same.
+- fix, in the edit tree, not pushed: a sweep fires the members in predicate order, each reading what the sweep already answered (same least fixpoint; never less precise than the rounds). In session w5-valsym-scan now answers [:fn [[Any]] [:or :boolean :nil]] in three sweeps, no widening. VS_TYPES_EXACT=1 keeps the rounds.
+- running: a fresh session for clean timings of that fix, then the exact-mode recheck. This fix is not in the pair that is building; it rides the next one with whatever the pair's numbers show.
+- blocked: nothing. needs from C: nothing.
