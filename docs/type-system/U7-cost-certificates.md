@@ -595,9 +595,20 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    namespaces, minted by `vs build eve-mint`) wrote no `cost v1` line: MEASURED on the base 40a0bda9b5e, 8,619 of
    23,428 records carried one and eve.* 5,613 records none. A claimed definition's record carries the certificate its
    claim was proved by (`cost-def-cert`'s, claim lines included), so gate 22 re-checks the claim from the record; an
-   unclaimed one's carries `record-certificate`'s, and no definition is inferred twice for its certificate. A program
-   that `vs run` compiles is minted the same way (its session is armed and not under `exec`), so its definitions' records
-   carry certificates too; `vs -e` evaluates through `load-string` in a program, which opens no session and mints none.
+   unclaimed one's carries `record-certificate`'s, and no definition is inferred twice for its certificate.
+   *Amended again 2026-12-15* (C, 2:25 PM ET: "a user namespace's unclaimed definition gets record-certificate only in a
+   session that writes records (the mint / eve-mint sessions), never in vs run / vs -e; a claimed definition keeps its
+   proof everywhere"). The amendment above also inferred one for every definition of a program `vs run` compiles (its
+   session is armed and not under `exec`), a tax of about 32 ms a definition (measured on jit_wasm's forms) for records
+   no repository keeps. The gate is a session word, `certs`: boot.vs's session parses it and re-arms inference with 2
+   (`ty-arm!`, the import the session already makes), which sets the analyzer's `cost-cert-mint`; `cost-record-wanted?`
+   lets a user namespace's unclaimed definition through only then. Only `vs build eve-mint` passes `certs` (both of its
+   session launches, `toolchain/vs-build.vs`). `library` is no such signal: `vs run`'s harvest
+   (`src/vs/main/run.vs` `inc-harvest!`) is a `macros library` session too, writing the run cache's records, and `vs
+   run`'s whole-file compile (`lazy macros`, `src/vs/main/build.vs`) writes none. A lang namespace's definition is noted
+   in every minting session as before (the corpus mint passes no word). A claimed definition's record carries the
+   certificate its claim was proved by, wherever it is minted, with no inference beyond the claim's own. `vs -e`
+   evaluates through `load-string` in a program, which opens no session and mints none.
 2. **The rows, cost side** (`src/vs/cost/infer.vs`, corpus). `cert-rows`, a certificate text → its dump rows.
 3. **The record lines** (`src/vs/toolchain/records.vs`, a front source). The `F` row parse sends a `cost ` text to the
    name's cost lines, and a `cost v1` line starts them afresh, so a later form of the name replaces them. `record-text`

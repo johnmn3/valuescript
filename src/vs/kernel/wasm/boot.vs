@@ -248,7 +248,7 @@
      (wasm/import compiler/vs.analyzer/ty-typed-rows-take [])
      (wasm/import compiler/vs.analyzer/ses-top-unroll [:i32 :i32 :i32 :i32])   ;; THE TOP-LEVEL FORM: the request's forms with form i replaced by its `do`'s forms / its macro call's expansion, else the forms themselves (Clojure's Compiler.eval)
      ;; TYPES AS FACTS (docs/type-system/U1-types-as-facts.md §2.5): driver -> corpus edges, as ses-load-now? is
-     (wasm/import compiler/vs.analyzer/ty-arm! [:i32])   ;; session start arms inference (VS_TYPES=0 keeps it off)
+     (wasm/import compiler/vs.analyzer/ty-arm! [:i32])   ;; session start arms inference (VS_TYPES=0 keeps it off); 2 under `certs`
      (wasm/import compiler/vs.analyzer/ty-infer-root! [:i32 :i32])   ;; stage 2: one analyzed root into the session's ty-env
      (wasm/import compiler/vs.analyzer/ty-install! [:i32 :i32])   ;; the bundle's tag 11: a summary read, not re-inferred
      (wasm/import compiler/vs.analyzer/ty-close! [])   ;; `dump`: the SCC re-solve over the final callee summaries
@@ -17622,7 +17622,7 @@
      ;; (THE DEFERRED EMIT, $e4_emit) a fn definition is analyzed, IR'd and prepared, and framed only when a request first
      ;; reaches it (ses_inc); the `emit` op frames every pending one.
      (wasm/defn- session {:return :none} [stg path]
-       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 library 0 sk 0 sm 0]
+       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 library 0 certs 0 sk 0 sm 0]
          (wasm/drop (boot-init))
          (wasm/set! ss (alloc_or_die 4096))
          (wasm/i32-store stg 1 :offset 4036)   ;; `pair`
@@ -17674,6 +17674,11 @@
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29281)
                             (wasm/bit-and (wasm/= (wasm/i32-load8-u a1 :offset 6) 121) (wasm/zero? (wasm/i32-load8-u a1 :offset 7)))))
                (wasm/set! library 1))
+             ;; "certs\0": THE CERTIFICATE MINT — the repository's records are written here (vs build eve-mint passes it), so a
+             ;; user namespace's unclaimed definition gets its record certificate (U7 §3 step 6; analyzer cost-record-note!)
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1953654115)   ;; "cert" "s\0"
+                          (wasm/= (wasm/i32-load16-u a1 :offset 4) 115))
+               (wasm/set! certs 1))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1936614755)   ;; "census\0"
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29557) (wasm/zero? (wasm/i32-load8-u a1 :offset 6))))
                (wasm/i32-store ss 1 :offset 1488))
@@ -17695,6 +17700,11 @@
          ;; row and threw the cid (`E 6 0 5 … clo-adaa98e8663d0b59`). A program's compile (`macros` alone) is unchanged.
          ;; ss+1512, written either way (rule 12)
          (wasm/i32-store ss library :offset 1512)
+         ;; THE CERTIFICATE MINT (`certs`; toolchain/vs-build.vs eve-mint passes it): inference re-armed with 2, so the analyzer
+         ;; notes a user namespace's unclaimed definition's record certificate (vs.analyzer/cost-cert-mint) — only where the
+         ;; repository's records are written. Not `library`: vs run's harvest (src/vs/main/run.vs inc-harvest!) is a `macros
+         ;; library` session too, and no program's compile pays an inference per definition (C, 2026-12-15 2:25 PM ET)
+         (wasm/when certs (wasm/drop (compiler/vs.analyzer/ty-arm! (runtime/runtime_box_i32 2))))
          ;; `exec`: the lazy install's state, made once — the installed definitions (a bit a record), their slots and arities
          ;; (a word a record), one request's include and scan bits (ses_exec), stg for the leaf walk's mode 2 (ses_inc) — each
          ;; indexed by a record of the records table, so sized for its 32,766 (rec_add: die 123 past it); before 2026-12-08

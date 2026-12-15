@@ -1880,7 +1880,8 @@
 
 (defn eve-mint
   "toolchain/eve-mint <list> <out-root> [<work>]: eve's closure minted through THE SESSION on the macro image
-   (vs-embed-native --exec-load abi … session lazy macros library; VS_EMBED another embedder), one form a request, the family's records replaced in
+   (vs-embed-native --exec-load abi … session lazy macros library certs; VS_EMBED another embedder; `certs`: the records written
+   here carry every definition's certificate, U7 §3 step 6), one form a request, the family's records replaced in
    out-root, then write --forms, stamps, check (in process) -> exits with the check's code"
   [tree list out w]
   (let [srcs (vec (remove (fn [l] (= l "")) (text-lines (file/read-file list))))
@@ -1938,7 +1939,7 @@
         r (if resume?
             {:exit 0}
             (host/proc-run (-> [embed "--exec-load" "abi"] (into cwa)
-                               (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                               (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "certs" "e000.vs"]))
                            {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]
     (eprint "eve-mint: session rc " (:exit r) " · " (quot (- (System/currentTimeMillis) t0) 1000) " s · V " (count-tag rows "V ") " · E " (count-tag rows "E "))
@@ -2264,7 +2265,7 @@
               (let [staged (into {} (map (fn [g] [g (par-reqs! root L (str work "/g" g) (nth groups g) slices g (get o "--prefix"))]) order))]
                 (run-sessions-with! jobs
                                     (mapv (fn [g] (let [gd (str work "/g" g)]
-                                                    {:g g :argv (-> [embed "--exec-load" "abi"] (into cwa) (into ["--dir" (str gd "/r0::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                                                    {:g g :argv (-> [embed "--exec-load" "abi"] (into cwa) (into ["--dir" (str gd "/r0::/") img "session" "lazy" "macros" "library" "certs" "e000.vs"]))
                                                      :in (str gd "/reqs") :out (str gd "/rows") :err (str gd "/err")}))
                                           order)
                                     (fn [spec rc wall]
