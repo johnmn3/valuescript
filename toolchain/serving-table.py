@@ -163,6 +163,14 @@ def main():
     # MEASURED before (probe link of 2026-11-19, records with eve's bodies): rule B admitted eve.core/assoc and the bake
     # stopped `Z3-v: assoc resolves to 3 exports`
     evesrc = {l.strip() for l in open(os.path.join(vsdir, 'toolchain', 'eve-closure.txt'), encoding='utf-8') if l.strip()}
+    # K6: the cohost family (toolchain/cohost-closure.txt) is THE SESSION's — the builder pair links the corpus alone
+    # (records.vs linkstream-pair), so on a pair link (BYFORM_LINK_POLICY not redef) its records are no serving row either.
+    # MEASURED (the K6 pair 4077b10ffd9a74af, 2026-12-15): 55 family rows became 55 trapping stub members and their
+    # dispatcher arms in a pair that links no family record.
+    if os.environ.get('BYFORM_LINK_POLICY', '') != 'redef':
+        cpath = os.path.join(vsdir, 'toolchain', 'cohost-closure.txt')
+        if os.path.exists(cpath):
+            evesrc |= {l.strip() for l in open(cpath, encoding='utf-8') if l.strip()}
     rows = []
     for ns in sorted(os.listdir(records)):
         if ns.startswith('vs.kernel.wasm.'): continue
