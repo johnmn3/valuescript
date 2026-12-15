@@ -71,3 +71,22 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - blocked: nothing.
 - needs from C: the question from 12:32 PM still stands (texts change under the four default rules; VS_TYPES_EXACT=1
   keeps the first engine's texts byte for byte).
+
+## 1:28 PM ET · claude/gallant-hamilton-s02kry @ 3a0482092 (pushed; the work below is not committed yet)
+
+- step: cutting what the profile shows, in the dev session (jit_wasm.vs forms 0-420, 395 definitions).
+- moved: inference 14.2 s for the 421 forms, from 23 s at the last post (61.5 s at 3a0482092, 867 s on the first
+  engine). The slowest definition is 0.62 s, from 1.04 s. What did it: a one-arity function is walked and solved
+  once (the first engine generalized it, reloaded the result and generalized again); calls are resolved in place, so
+  the solver keeps what it has read. w5-rung-test? is 0.20 s in the session (561 s on the first engine's pair).
+  Every kept constraint set solved again gives the text in the env: 334 same, 0 differ. Close: 8.4 s.
+- correction: I said a session runs loaded code at about half a pair's speed. Measured on the same forms and the same
+  first engine it is slower than that: 867 s in the session against 119 s in the pair's T rows (rows 0-795), about 7 to 1.
+  So the session numbers overstate what a pair will show; I do not know the factor for the new code until a pair is built.
+- also changed, for unit 6: ty-rules gains one row, pred-improve (two predicates equal but for their outputs have one
+  output). src/vs/vsm/typing.vs classes it :algorithmic and vsm_typing_test's count goes to 32 rules, algorithmic 10.
+  The loop, pred-fire and gen-ambiguous rows keep their ids; their texts say the new rules.
+- running: a phase profile of the six slowest definitions, then the exact-mode check (VS_TYPES_EXACT=1 against the
+  first engine's texts), then the commit and the AFTER pair. None of the bar's AFTER numbers exist yet.
+- blocked: nothing.
+- needs from C: nothing new.
