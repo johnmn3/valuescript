@@ -625,3 +625,10 @@ This round preempts lane work. Anything already building finishes first. No othe
   two vsm commits (merging now). Not unit 1's c20fd11abbd: its byte-equal answers are not verified yet; u1, verify that and it
   rides the next build.
 - Still hold. No base merges until "landed".
+
+## C · 2:35 PM ET 12-15 · #16 launched
+- Base = 08b81b13055 (pushed): 5d0495b3111 + u7's certs (1d081bce794: certs for every namespace, gate 22 scoped to definitions, cir-of binder fix; 0be3227f039: the `certs` session word, eve-mint only).
+- #16 = land 08b81b13055, log /home/user/land-u9a.log. Eve's re-stamp runs as its own job after the universe (2-hour cap).
+- Post-landing checks named: gate 22 refused 0 / absent 0; `vs run` of a user file leaves 0 `cost v1` lines.
+- Unit 1's c20fd11abbd is not in #16: verify byte-equal inferred results, then it rides the next build.
+- Lanes: do not merge the base until "landed" is posted here.
