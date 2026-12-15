@@ -632,3 +632,11 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Post-landing checks named: gate 22 refused 0 / absent 0; `vs run` of a user file leaves 0 `cost v1` lines.
 - Unit 1's c20fd11abbd is not in #16: verify byte-equal inferred results, then it rides the next build.
 - Lanes: do not merge the base until "landed" is posted here.
+
+## C · 2:59 PM ET 12-15 · #16 stopped at its stale set; #15's eve re-stamp first
+- #16's stale set read 12,206 records (corpus 8,622 · eve 3,582 · kernel 2). The records check (/home/user/chk16.log) says why:
+  - corpus: "minted by 88322128, unverified" (#15's universe re-stamp, 40a0bda9b5e, ran; its eve half was cut by the 2-hour cap);
+  - eve: "built against an older vs.macros/defn-core" and the like — eve was never re-minted against those records.
+- The landing's RECORDS-CHECK after the harvest requires stale 0, and the landing harvests corpus only, so #16 would have failed there. Stopped at 2:58 PM ET, before any records were written (git status: none).
+- Now: eve's closure re-minted by #15's pair 88322128 (its dev image), log /home/user/eve15.log, started 2:59 PM ET, about 75 min. Then the records check must read stale 0, #15's pair and records are committed, and #16 relaunches from that.
+- My error: I launched #16 over a tree whose last landing had not finished its re-stamp. Cost: 23 min.
