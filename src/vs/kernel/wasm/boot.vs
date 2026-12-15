@@ -2018,7 +2018,7 @@
                  (wasm/loop cl
                    ;; … or a lifted closure
                    (wasm/br-if cd (wasm/>=u ci nc))
-                   (wasm/set! e (wasm/+ cr (wasm/+ 16 (wasm/shl ci 4))))
+                   (wasm/set! e (clo_row cr ci))
                    (wasm/when (wasm/= (wasm/i32-load e) a)
                      (wasm/i32-store8 rp 2 :offset 8)
                      (wasm/i32-store rp 8 :offset 20)
@@ -4698,7 +4698,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i nc))
-             (wasm/set! e (wasm/+ cr (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/set! e (clo_row cr i))
              (wasm/when (lk_leafp L (wasm/i32-load e))
                (wasm/drop (lk_rowadd L 1 (wasm/i32-load e) (wasm/i32-load e :offset 4))))
              (wasm/set! i (wasm/+ i 1))
@@ -7679,7 +7679,7 @@
                      (wasm/block cd
                        (wasm/loop cl
                          (wasm/br-if cd (wasm/>=u i nc))
-                         (wasm/set! e (wasm/+ cr (wasm/+ 16 (wasm/shl i 4))))
+                         (wasm/set! e (clo_row cr i))
                          (wasm/set! capc (wasm/i32-load e :offset 4))
                          (wasm/set! argc (wasm/i32-load e :offset 8))
                          (wasm/set! pk 0)
@@ -7696,7 +7696,7 @@
                                (wasm/set! e (wasm/+ (wasm/i32-load L :offset 348) (wasm/* j 12)))
                                (wasm/when (wasm/bit-and
                                             (wasm/= (wasm/i32-load e)
-                                              (wasm/i32-load (wasm/+ cr (wasm/+ 16 (wasm/shl i 4)))))
+                                              (wasm/i32-load (clo_row cr i)))
                                             (wasm/= (wasm/i32-load e :offset 8)
                                               (wasm/+ capc (wasm/select pk k pk))))
                                  (wasm/set! mfi (wasm/i32-load e :offset 4))
@@ -8725,7 +8725,7 @@
          (wasm/block zd
            (wasm/loop zl
              (wasm/br-if zd (wasm/>=u i nclo))
-             (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/set! e (clo_row r i))
              (wasm/set! v (wasm/i32-load e))   ;; the cid leaf
              (o_u L (wasm/i32-load v :offset 16))
              (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16))
@@ -8842,7 +8842,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i (wasm/i32-load r)))
-             (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/set! e (clo_row r i))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) cid)
                           (wasm/bit-and (wasm/= (wasm/i32-load e :offset 4) capc)
                             (wasm/= (wasm/i32-load e :offset 8) argc)))
@@ -16831,6 +16831,11 @@
              (wasm/br l)))
          k))
      ;; is leaf $v a lifted closure's cid (the closure table, stg+4032)?
+     ;; is leaf $v a lifted closure's cid (a row of THE CLOSURE TABLE, stg+4032)? Every row read goes through clo_row: the table
+     ;; is a chain of 4094-row blocks. MEASURED before (K6, usermanager run 10, 2026-12-15): rows were read at r+16+16i, past the
+     ;; first block's end for i >= 4094, so a closure lifted after the session's 4,094th was never answered here, its pending
+     ;; def never framed, and its first call hit THE WALL — `E 5 3096 2 … clo-83a650cab8f67012`, do-rfn's #(…) under
+     ;; clojure.core.reducers' rfn macro; reducers alone compiled and ran it (rec4, 13:54 ET)
      (wasm/defn- ses_cidp [stg v]
        (wasm/let [r 0 i 0]
          (wasm/set! r (wasm/i32-load stg :offset 4032))
@@ -16838,7 +16843,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i (wasm/i32-load r)))
-             (wasm/when (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4)))) v) (wasm/return 1))
+             (wasm/when (lk_leq (wasm/i32-load (clo_row r i)) v) (wasm/return 1))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          0))
@@ -17172,7 +17177,7 @@
          (wasm/block yd
            (wasm/loop yl
              (wasm/br-if yd (wasm/>=u i nc))
-             (wasm/when (ses_cidc stg incb (wasm/i32-load (wasm/+ cr (wasm/+ 16 (wasm/shl i 4))))) (wasm/set! k (wasm/+ k 1)))
+             (wasm/when (ses_cidc stg incb (wasm/i32-load (clo_row cr i))) (wasm/set! k (wasm/+ k 1)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br yl)))
          (ses_wu ss fd 2)
@@ -17182,7 +17187,7 @@
          (wasm/block zd
            (wasm/loop zl
              (wasm/br-if zd (wasm/>=u i nc))
-             (wasm/set! e (wasm/+ cr (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/set! e (clo_row cr i))
              (wasm/when (wasm/zero? (ses_cidc stg incb (wasm/i32-load e)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br zl))
@@ -17813,12 +17818,10 @@
            (wasm/i32-store r 0)
            (tx_open r)
            (wasm/i32-store stg r :offset 4024)
-           (wasm/set! pg (kernel/alloc_coalesc_page 0))
-           (wasm/when (wasm/< pg 0) (die 70))
-           (wasm/set! r (kernel/coalesc_alloc_in_page pg 65536))
-           (wasm/when (wasm/< r 0) (die 70))
-           (wasm/i32-store r 0)
-           (wasm/i32-store stg r :offset 4032)
+           ;; the closure rows' table as clo_add makes it: clo_blk_new writes the count AND the next-block word (+4), which
+           ;; clo_add follows once the table passes a block's 4094 rows. A reused block is never zeroed, so this copy, which
+           ;; wrote the count alone, left +4 whatever the block held before
+           (wasm/i32-store stg (clo_blk_new) :offset 4032)
            (wasm/i32-store ss 0 :offset 1480)
            (wasm/i32-store ss 0 :offset 1484)
            (wasm/i32-store stg 1 :offset 4148))
