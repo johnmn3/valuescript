@@ -1,0 +1,18 @@
+vs-record 1
+name vs.meter.schedule/s2-v1
+source src/vs/meter/schedule.vs
+span sha256:c0730b4e0eca8aee74bf7102d28e042fab778bf6f8c9c3fbce5756af92416dac 196
+module value value.wasm sha256:7343beb581c889a3e7b1b3652c0ad0e51967c4fd90acefce69c4cca969c6e519 590 kind=2
+leaf value 0 "\x02:entry-fee"
+leaf value 1 "\x02:frame"
+leaf value 2 "\x02:activation-bytes"
+leaf value 3 "\x02:value-bytes"
+leaf value 4 "\x02:i32"
+leaf value 5 "\x02:i64"
+leaf value 6 "\x02:f32"
+leaf value 7 "\x02:f64"
+leaf value 8 "\x02:v128"
+leaf value 9 "\x02:ref"
+leaf value 10 "zipmap"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

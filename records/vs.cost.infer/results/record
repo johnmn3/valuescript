@@ -1,0 +1,35 @@
+vs-record 1
+name vs.cost.infer/results
+source src/vs/cost/infer.vs
+span sha256:52d21cee5b8220d6cd37191e61d30c75260d58066ac918585e124c156725bee6 287
+module fn fn.wasm sha256:f15b4f86c0d56441282748f9ca5ac091427804cc9544c5763b63d6851c8e73d0 1951 kind=1
+module meta meta.wasm sha256:cc59eb7d8846d6345ee39e2af2014dbe886b1d6618673acc05cb488b1b1b07d9 862 kind=0
+leaf fn 0 "nth"
+leaf fn 1 "\x02:if"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.cost.infer/results"
+leaf fn 4 "concat"
+leaf fn 5 "\x02:let"
+leaf fn 6 "\x02:loop"
+leaf fn 7 "\x02:recur"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.cost.infer/results"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01results"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the nodes whose value can be n's: through an if's branches, a let's body and a loop's exits; a recur is none"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

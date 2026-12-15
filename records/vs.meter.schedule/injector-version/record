@@ -1,0 +1,8 @@
+vs-record 1
+name vs.meter.schedule/injector-version
+source src/vs/meter/schedule.vs
+span sha256:a49f4b32ce3868c88495237cf350c3aabc57ab6f02f63805d9ca78e7fa553fdd 45
+module value value.wasm sha256:f4ca89114e4e1d43bca9f271866a88925042dd75fa143efd0d4f9adc9a5420b8 339 kind=2
+leaf value 0 "vs.toolchain.meter/1"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

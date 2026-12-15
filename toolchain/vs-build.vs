@@ -1309,8 +1309,14 @@
               (not= 0 (first r)) [1 (str (text) "FATAL " (second r) "\n")]
               :else [0 (text)])))))))
 
+;; the corpus in link order, as records.vs's corpus-order (the stream): U7 step 5 (54be98846e6) added sha256, meter/schedule,
+;; cost/axioms and cost/infer there and to `corpus`, not here, so the harvest never wrote their records. MEASURED before (K6,
+;; 2026-12-14 11:17 PM ET): `vs build --plan` lists the four files' 123 definitions as unrecorded on every run; the harvest
+;; of main's analyzer text wrote vs.analyzer/cost-def-cert naming vs.cost.infer/analyzer-certificate, which no record
+;; carries, and the land's pairlink trapped, "memory fault at wasm address 0x356a000c in linear memory of size 0x356a0000"
 (def corpus-order ["reader" "ir" "analyzer_scope" "macros" "analyzer" "core" "jit/wasm_numtype" "jit/wasm_builder" "jit_wasm"
-                   "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode"])
+                   "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode"
+                   "toolchain/sha256" "meter/schedule" "cost/axioms" "cost/infer"])
 
 
 (defn- split-tab "the tab-separated fields of l" [l]

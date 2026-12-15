@@ -1,0 +1,12 @@
+vs-record 1
+name vs.meter.schedule/reference
+source src/vs/meter/schedule.vs
+span sha256:28fdc7c82f7d41617e659bde383f1889a0db3ae73c12935248ba5dd5df069637 111
+module value value.wasm sha256:d97583eebb56f462b2bc210c200d5e294b824b17c4bdf35395abbefd54e061c4 457 kind=2
+leaf value 0 "ref.null"
+leaf value 1 "vs.core/rt-vec-lit"
+leaf value 2 "ref.is_null"
+leaf value 3 "ref.func"
+leaf value 4 "ref.as_non_null"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

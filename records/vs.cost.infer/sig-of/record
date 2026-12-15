@@ -1,0 +1,62 @@
+vs-record 1
+name vs.cost.infer/sig-of
+source src/vs/cost/infer.vs
+span sha256:b59dc014b0c4eb7c18888e027acd15313d23c8d81d6a13e2687353e254a7017b 592
+module fn fn.wasm sha256:61cd5600b58e896576b98aa7626e0876639b7aa837b5e2855a8541dd2ba7c600 943 kind=1
+module clo-705674c060af6302 clo-705674c060af6302.wasm sha256:156c453da33dea4793b55197e1d6b82ce0bb10ee920813006e53f493c4efd2e7 343 kind=1 cid=clo-705674c060af6302 capc=0 argc=1
+module clo-9f3c86c03566c8c3 clo-9f3c86c03566c8c3.wasm sha256:418f5eec7030a851802f63225119415740f018e745a80ff52f68a191c5274d49 637 kind=1 cid=clo-9f3c86c03566c8c3 capc=1 argc=1
+module clo-e3bfcc5b5d46ecae clo-e3bfcc5b5d46ecae.wasm sha256:cec9af5905949491adf0c205749c99b5ddb973b3a652d4f18419af3e975b2110 405 kind=1 cid=clo-e3bfcc5b5d46ecae capc=1 argc=1
+module clo-414138d229179569 clo-414138d229179569.wasm sha256:915ca8b47a88764902caedf9b1aeb8942193e80c67f567c5962d081c242ed054 437 kind=1 cid=clo-414138d229179569 capc=0 argc=1
+module meta meta.wasm sha256:d0973d1b98d1fe33adc54a6fe82f89c0a506ce719c392add2a00211b58f566a5 885 kind=0
+leaf fn 0 "vs.cost.infer/parse-certificate"
+leaf fn 1 "\x02:cir"
+leaf fn 2 "get"
+leaf fn 3 "nth"
+leaf fn 4 "clo-705674c060af6302"
+leaf fn 5 "range"
+leaf fn 6 "map"
+leaf fn 7 "zipmap"
+leaf fn 8 "identity"
+leaf fn 9 "clo-9f3c86c03566c8c3"
+leaf fn 10 "\x02:bound"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "clo-414138d229179569"
+leaf fn 13 "blocks"
+leaf fn 14 "c15"
+leaf fn 15 "\x02:c15"
+leaf fn 16 "kept"
+leaf fn 17 "\x02:kept"
+leaf fn 18 "remove"
+leaf fn 19 "into"
+leaf clo-705674c060af6302 0 "$"
+leaf clo-705674c060af6302 1 "str"
+leaf clo-9f3c86c03566c8c3 0 "\x02:const"
+leaf clo-9f3c86c03566c8c3 1 "get"
+leaf clo-9f3c86c03566c8c3 2 "vs.core/rt-kvmap-own"
+leaf clo-9f3c86c03566c8c3 3 "clo-e3bfcc5b5d46ecae"
+leaf clo-9f3c86c03566c8c3 4 "\x02:coef"
+leaf clo-9f3c86c03566c8c3 5 "map"
+leaf clo-9f3c86c03566c8c3 6 "into"
+leaf clo-9f3c86c03566c8c3 7 "vs.cost.infer/lf"
+leaf clo-e3bfcc5b5d46ecae 0 "nth"
+leaf clo-e3bfcc5b5d46ecae 1 "get"
+leaf clo-414138d229179569 0 "nth"
+leaf meta 0 "vs.cost.infer/sig-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sig-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a certificate as a callee's entry in `callees`: its bounds and kept form with each parameter renamed to its\x0a   position ($0 $1 \xe2\x80\xa6), or nil for a certificate with no blocks bound"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01text"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

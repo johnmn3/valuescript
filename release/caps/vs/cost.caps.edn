@@ -1,0 +1,16 @@
+;; release/caps/vs/cost.caps.edn — library vs/cost's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): the harvest writes the U7 corpus files (sha256, meter, cost) at last, so their
+;; namespaces need an owner. :caps is the proven reach of these records in this tree (`release census`), each capability
+;; with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
+;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "vs/cost"
+ :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
+ :why "K6 (THE DEFAULT CORE, claude/dreamy-meitner-3h03ct, 2026-12-14): the corpus files U7 step 5 added (54be98846e6) are harvested at last (vs-build.vs corpus-order), adding 2 namespaces (87 records) to this library; widened by wasi:cli/stdin, wasi:clocks/wall-clock, wasi:filesystem/preopens, wasi:filesystem/types, wasi:io/streams (release census of this tree)."
+ :namespaces #{"vs.cost.axioms" "vs.cost.infer"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"
+           "wasi:clocks/wall-clock" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/task-loop! -> System/currentTimeMillis (5 hops)"
+           "wasi:filesystem/preopens" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:filesystem/types" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
+           "wasi:io/streams" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"}
+ :dynamic false}
