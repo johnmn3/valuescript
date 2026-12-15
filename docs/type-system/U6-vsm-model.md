@@ -983,6 +983,19 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    every bound var, so they are mirrored. `var-mono` and `var-inst` are partial, since a defn's value is a closure
    (`vref`), which `ValTy` types only at `any` until `tfn` has a value. Counts now: mirrored 4, partial 5, gap 9,
    unmodelled 4, algorithmic 9.
+
+   **Throw and eval (2026-12-14).** `VsM.HasType.throw1`: `(throw e)` has any type `t` when `e` is typed and the
+   row throws (`Row.throws r = true`), since the model answers `thrown` and theorem 1's `Post` allows that only where
+   the row throws. `VsM.HasType.evalf`: `(eval x)` has type `any` at any row; the model answers `noclaim`, of which
+   `Post` claims nothing. Both cases are in `sound_ev`, `keeps_ev` and `ckeeps_ev` (`throw1` through `Post.bind`,
+   `Keeps.bind` and `CKeeps.bind`; the last two take `sound_ev` for the operand). Two of unit 1's rows move to
+   partial: `recur-throw` (its throw half; `recur1` has no rule until `loop1` has one) and `eval` (`(load-string s)`
+   is no `evalf`). Counts now: mirrored 4, partial 7, gap 7, unmodelled 4, algorithmic 9. Measured at `9d146d390` on
+   probe pair 4 (`998eb162ad9b1897`, `VS_SOURCEMAP=0`): `vsm_typing_test` 115 passed, 0 failed (8:31–8:34 PM ET);
+   `vsm_theorems_test` 14 passed, 0 failed (8:34–8:42 PM ET); `vsm_kernel_lean_test` 71 passed, 0 failed (8:54 PM
+   ET). `bin/vs recheck --keep <dir>`, 8:56:58–9:06:51 PM ET, exit 0: `declarations 1096 axioms none lean accepted
+   1096 ansatz skipped export 1bd7f8bf…`; then
+   `bin/vs test -v vsm_recheck_test` on the installed pair, 9:06:51–9:15:28 PM ET: 1075 passed, 0 failed.
 8. **The proofs**, one group at a time, each its own commit: theorem 1, then 2, then 5, then 3 rule by rule, then 4
    once unit 7 fixes `VsM.Bound`. Green: `vsm_theorems_test.vs`, one deftest per group (TS-U6.3 … TS-U6.7).
    **Group 1 done 2026-12-11** on `ts/unit-6`, over HasType as it stands (step 7's note): `VsM.type_sound` is accepted
@@ -1214,7 +1227,7 @@ marker.
 | `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class` (`quot` by zero); `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-wraps-on-both-sides` (`:agree`, never `:throws`); `the-verdict-line-is-printed` | step 6; `the-check-agrees-on-the-seed-rows` and `overflow-wraps-on-both-sides` after unit N (today's compiler throws on long overflow) |
 | `vsm_theorems_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (reads the `VSM-RECHECK:` line `bin/vs recheck` wrote to `build/vsm/recheck.log`; its `export <sha256>` must be the export's the tree writes now) | step 9 (pin test: step 2) |
-| `vsm_typing_test.vs` (in `test/vs/`, written 2026-12-14; measured 101/0 at `957c121c8` on probe pair 4, `998eb162ad9b1897`, 8:01–8:03 PM ET; the installed pair walls at `form 512 vs.analyzer/ty-rules`, which it predates) | TS-U6.3 | `every-rule-of-unit-1-is-classed-in-its-order` (`vs.vsm.typing/unit1-rules`' ids = `vs.analyzer/ty-rules`', in order); `a-class-is-one-of-five-and-its-constructors-agree-with-it`; `every-constructor-named-is-a-rule-of-hastype`; `a-var-the-program-binds-is-typed-by-glob` (the kernel accepts `HasType.glob` derivations at `long` and `any`, no axioms); `the-counts` (mirrored 4, partial 5, gap 9, unmodelled 4, algorithmic 9 of 31, and `coverage` carries them) | step 7 |
+| `vsm_typing_test.vs` (in `test/vs/`, written 2026-12-14; measured 115/0 at `9d146d390` on probe pair 4, `998eb162ad9b1897`, 8:31–8:34 PM ET, and 101/0 at `957c121c8`; the installed pair walls at `form 512 vs.analyzer/ty-rules`, which it predates) | TS-U6.3 | `every-rule-of-unit-1-is-classed-in-its-order` (`vs.vsm.typing/unit1-rules`' ids = `vs.analyzer/ty-rules`', in order); `a-class-is-one-of-five-and-its-constructors-agree-with-it`; `every-constructor-named-is-a-rule-of-hastype`; `a-var-the-program-binds-is-typed-by-glob` (the kernel accepts `HasType.glob` derivations at `long` and `any`, no axioms); `a-throw-and-an-eval-are-typed` (`HasType.throw1` at a row that throws, `HasType.evalf` at `any`); `the-counts` (mirrored 4, partial 7, gap 7, unmodelled 4, algorithmic 9 of 31, and `coverage` carries them) | step 7 |
 | `vsm_node_test.vs` | TS-U6.2, TS-U6.9 | `a-macro-is-expanded-by-the-analyzer`; `a-name-is-resolved-by-the-analyzer`; `a-long-past-i32-is-its-literal`; `a-defs-self-call-is-its-var`; `the-node-translates`; `the-str-door-and-the-literal-rows-are-their-forms`; NEGATIVE `a-node-with-no-form-is-refused-by-name` (`try`, `letfn`); `the-check-agrees-on-the-node` (vs.vsm.check's rows with `:model-form`, the node's translation); NEGATIVE `a-mutant-model-of-the-node-is-caught` | step 10a; `the-check-agrees-on-the-node` once the rung takes the loop row again (§3 step 6, L1) |
 
 Three notes. The op keywords in `vsm_model_test.vs` were placeholders until step 0 fixed the `VsM.Op` list (§2.3, "The
@@ -1235,7 +1248,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | the differential verdicts | the seed rows, 2026-12-12 2:32 AM ET: `rows 7 agree 159 throws 0 no-claim 0 model-bug 1 cost-bug 0 resource 0`. The model-bug is the wrap row, which waits on unit N (step 6) | `bin/vs prove --diff <rows.edn>` (`VSM-DIFF:`) |
 | the per-scope allowance | `VSM-SCOPE-ALLOWANCE: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0`, 2026-12-12 | `vsm_differential_test.vs` (`VSM-SCOPE-ALLOWANCE:`) |
 | the price of `vs prove` and of `vs recheck` | unmeasured. Each becomes a `toolchain/prices.tsv` row with its receipt before it is quoted (CLAUDE.md, "Heavy jobs run alone") | the two verbs, timed, alone |
-| Lean's verdict | 1093 of 1093 declarations accepted, no axiom, exit 0 (2026-12-12, at `1d84f965a`). Before: 1053 of 1053 (2026-12-12, at `ced4a8e6d`); 873 of 873 (2026-12-11, at `1c8648d12`; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
+| Lean's verdict | 1096 of 1096 declarations accepted, no axiom, exit 0 (2026-12-14, at `9d146d390`, export `1bd7f8bf…`). Before: 1093 of 1093 (2026-12-12, at `1d84f965a`); 1053 of 1053 (2026-12-12, at `ced4a8e6d`); 873 of 873 (2026-12-11, at `1c8648d12`; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
 | the checker's size | unmeasured: step 1. The reference is ansatz's Java kernel, 9,339 lines measured this session | `wc -l src/vs/vsm/kernel.vs` |
 
 ## 6. Dependencies on other units
