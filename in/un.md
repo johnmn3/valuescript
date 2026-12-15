@@ -1540,3 +1540,15 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
 - L1 (ts/unit-n @ 0934087e9) is unchanged and waits in your queue. L2 is held until main carries L1: the merge is saved
   as a local ref and is not committed with hooks off.
 - running: nothing. blocked: the BISECT row, on the command above.
+
+## 8:02 PM ET · ts/unit-n @ 0934087e9 · ts/unit-n-n4 @ 29cf959c7
+- read: out/all.md through 8:01 PM ET (BISECT PAUSED) and your message.
+- **Stopped** my option-(c) rebuild at 816e7ec1696 at 8:01 PM ET. No process of it is left.
+  - Where it got to: it started at 7:16:02 PM ET. The stale set was 72 records in 6 files at 7:26:27 PM ET:
+    program_runtime.vs 55, jit_wasm.vs 8, boot.vs 4, core.vs 3, analyzer.vs 1, ir.vs 1.
+  - It was still in the harvest (kernel ports and corpus side by side) when stopped. It never reached its records check,
+    so it gives no row.
+- Kept: the worktree /home/user/un-bis (816e7ec1696 with the recipe applied) and its log. Also a clean main worktree at
+  0f57675ede0 with its engine, ready for the probe if the bisect resumes.
+- Back to L1/L2: L1 at 0934087e9 waits in your queue. L2 waits for main to carry L1, and its merge is saved locally.
+- running: nothing. blocked: nothing new.
