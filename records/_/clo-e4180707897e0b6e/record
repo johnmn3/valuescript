@@ -1,9 +1,9 @@
 vs-record 1
 name clo-e4180707897e0b6e
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:0ba437abfadec169c771511887735c4cdd80d409c7fe805ad4a2f2c9cd1e50c6 5258
+span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
 module clo-e4180707897e0b6e clo-e4180707897e0b6e.wasm sha256:820e623901d899c299fd6d21d56d3f52ea4d5a781de23014a78e70638cc7d892 595 kind=1 cid=clo-e4180707897e0b6e capc=0 argc=3 arity=67
 leaf clo-e4180707897e0b6e 0 "clo-dba9aae025663941"
 leaf clo-e4180707897e0b6e 1 "alter-meta!"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

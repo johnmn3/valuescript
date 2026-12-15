@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-class-call
 source src/vs/analyzer.vs
 span sha256:029558903152b84680ac116d7703baf9fbdf6951cd2256d8ce579c61f45861f0 6602
-module fn fn.wasm sha256:a4018044e39ebed266d94807aa8822be78002d35ae8afd9d3f22249b44f6bc22 18114 kind=1
+module fn fn.wasm sha256:1399a70ccc5ffec35e5ca85812ea79774580ae6a0ee05b1c47d2d5588d49d70e 18128 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -77,4 +77,4 @@ inline vs.analyzer/eo-vals
 inline vs.analyzer/f1-core-verdict
 inline vs.analyzer/lookup-macro
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

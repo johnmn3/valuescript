@@ -272,6 +272,38 @@
   [ctx p]
   (c/memo ctx [:text p] (fn [] (or (c/read-source ctx p) ""))))
 
+(defn- ident-char? [c] (or (alnum? c) (= c 95) (= c 36)))
+
+(defn- quoted-idents
+  "Every identifier the file `p` spells between two double quotes — each \"m\" its text holds, m of [A-Za-z0-9_$]+ —
+   as a set, kept in the context's memo. A string spelled \"m\" is a substring of the text exactly when m is in this set:
+   such a substring starts right after a quote and its identifier run ends at the next quote, which is what the scan
+   reads from every quote."
+  [ctx p]
+  (c/memo ctx [:quoted-idents p]
+          (fn []
+            (let [t (text ctx p) n (.-length t)]
+              (loop [i 0 out #{}]
+                (cond (>= i n) out
+                      (not= 34 (.charCodeAt t i)) (recur (inc i) out)
+                      ;; from a quote: its identifier run; the char ending the run (a closing quote opens the next)
+                      ;; is where the scan goes on
+                      :else (let [j (loop [j (inc i)] (if (and (< j n) (ident-char? (.charCodeAt t j))) (recur (inc j)) j))]
+                              (recur j (if (and (< j n) (> j (inc i)) (= 34 (.charCodeAt t j)))
+                                         (conj out (.slice t (inc i) j))
+                                         out)))))))))
+
+(defn- quotes-any?
+  "Does the file `p` spell any of the names `ms` as \"m\"? The memoized set answers an identifier; any other name is
+   searched in the text. MEASURED before (K6 run 10, usermanager, 2026-12-15): compose's java-libs searched every
+   shim file's text once per method name per library — 46 s and 24 s of compose's two passes (VS_COMPOSE_TRACE)."
+  [ctx p ms]
+  (let [qs (quoted-idents ctx p)]
+    (boolean (some (fn [m] (if (re-matches #"[A-Za-z0-9_$]+" m)
+                             (contains? qs m)
+                             (not (neg? (.indexOf (text ctx p) (str "\"" m "\""))))))
+                   ms))))
+
 ;; ── java_tables, java_builtin ────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- block-lines
@@ -501,7 +533,7 @@
   (let [want (set names)]
     (vec (mapcat (fn [f]
                    (let [t (text ctx f)]
-                     (if (not (some (fn [m] (not (neg? (.indexOf t (str "\"" m "\""))))) want))
+                     (if (not (quotes-any? ctx f want))
                        []
                        (map (fn [m] [m f])
                             (filter (fn [m] (contains? want m))
@@ -616,7 +648,9 @@
    registers them) — then \"NS\" when the file has an ns form."
   [ctx file]
   (let [root (jsrc ctx)
-        roots (java-roots ctx file)
+        ;; a file's roots read its text, the tables and three Java variables, never the stream: kept per file, so compose's
+        ;; second pass (a different stream, a new java-libs key) does not scan each library again
+        roots (c/memo ctx [:java-roots file (mapv (fn [k] (c/env ctx k)) ["VS_JAVA_QUOTED" "VS_JAVA_SRC" "VS_JAVA_ROOTS"])] (fn [] (java-roots ctx file)))
         ;; a namespace the artifact carries, or THE SERVED STREAM of this compile does (run 0 of its link: THE JAVA
         ;; PRELUDE SERVED) — it links by name, its source never compiled in front
         carried? (fn [ns] (or (c/art-has-ns? ctx ns) (c/eve-stream-has-ns? ctx ns)))
@@ -656,9 +690,7 @@
                              ;; a file naming one of `ms` as a string literal: the regex "(m1|m2|…)" was this, a
                              ;; substring test per name (the names are Java identifiers), which needs no regex walk of
                              ;; every class file at every library's java-libs
-                             quoted (mapv (fn [m] (str "\"" m "\"")) ms)
-                             cands (sort (filter (fn [f] (and (not (seen? f))
-                                                              (let [t (text ctx f)] (some (fn [q] (not (neg? (.indexOf t q)))) quoted))))
+                             cands (sort (filter (fn [f] (and (not (seen? f)) (quotes-any? ctx f ms)))
                                                  (mapcat (fn [d] (vs-files-under ctx d)) trees)))
                              regf (vec (sort (distinct (map second (java-regs ctx ms cands)))))]
                          (when (seq regf)

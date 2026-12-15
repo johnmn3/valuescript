@@ -1,10 +1,10 @@
 vs-record 1
 name clo-ec6552471ee1a11d
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:0ba437abfadec169c771511887735c4cdd80d409c7fe805ad4a2f2c9cd1e50c6 5258
-module clo-ec6552471ee1a11d clo-ec6552471ee1a11d.wasm sha256:75edf3dd44ad03a38c2d30b31177d63a8fde5d2ca0b7cee4a22fcffc8effaad0 782 kind=1 cid=clo-ec6552471ee1a11d capc=0 argc=1 arity=65
+span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
+module clo-ec6552471ee1a11d clo-ec6552471ee1a11d.wasm sha256:d177b61f6d87efaf35e17f5a1fe51dbc6fb5ef6ce111c4c31db9a436be11552e 584 kind=1 cid=clo-ec6552471ee1a11d capc=0 argc=1 arity=65
 leaf clo-ec6552471ee1a11d 0 "number?"
 leaf clo-ec6552471ee1a11d 1 "double"
-leaf clo-ec6552471ee1a11d 2 "values-equal"
+leaf clo-ec6552471ee1a11d 2 "java.lang.Double/isInfinite"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

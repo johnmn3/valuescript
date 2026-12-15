@@ -1,42 +1,8 @@
 vs-record 1
 name clo-06fceeac4a7ea8c5
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:0ba437abfadec169c771511887735c4cdd80d409c7fe805ad4a2f2c9cd1e50c6 5258
-module clo-06fceeac4a7ea8c5 clo-06fceeac4a7ea8c5.wasm sha256:e33f24a0cbfbdc3d35132a4894b7dc39a26c22faf04d3bb66c4ef745d6121aae 3063 kind=1 cid=clo-06fceeac4a7ea8c5 capc=0 argc=1 arity=65
-leaf clo-06fceeac4a7ea8c5 0 "\x02:vs-type"
-leaf clo-06fceeac4a7ea8c5 1 "java.lang.NullPointerException"
-leaf clo-06fceeac4a7ea8c5 2 "\x02:message"
-leaf clo-06fceeac4a7ea8c5 3 "Cannot invoke \"String.trim()\" because \"in\" is null"
-leaf clo-06fceeac4a7ea8c5 4 "\x02:cause"
-leaf clo-06fceeac4a7ea8c5 5 "vs.core/rt-kvmap-own"
-leaf clo-06fceeac4a7ea8c5 6 "throw-error"
-leaf clo-06fceeac4a7ea8c5 7 "string?"
-leaf clo-06fceeac4a7ea8c5 8 "class "
-leaf clo-06fceeac4a7ea8c5 9 "vs.interop/class-name-of"
-leaf clo-06fceeac4a7ea8c5 10 " cannot be cast to class "
-leaf clo-06fceeac4a7ea8c5 11 "java.lang.String"
-leaf clo-06fceeac4a7ea8c5 12 "str"
-leaf clo-06fceeac4a7ea8c5 13 "java.lang.ClassCastException"
-leaf clo-06fceeac4a7ea8c5 14 "parse-double"
-leaf clo-06fceeac4a7ea8c5 15 "int"
-leaf clo-06fceeac4a7ea8c5 16 "lookup-value"
-leaf clo-06fceeac4a7ea8c5 17 "mapv"
-leaf clo-06fceeac4a7ea8c5 18 "count"
-leaf clo-06fceeac4a7ea8c5 19 "less-than"
-leaf clo-06fceeac4a7ea8c5 20 "nth"
-leaf clo-06fceeac4a7ea8c5 21 "less-or-equal"
-leaf clo-06fceeac4a7ea8c5 22 "greater-than"
-leaf clo-06fceeac4a7ea8c5 23 "values-equal"
-leaf clo-06fceeac4a7ea8c5 24 "char"
-leaf clo-06fceeac4a7ea8c5 25 "subvec"
-leaf clo-06fceeac4a7ea8c5 26 "map"
-leaf clo-06fceeac4a7ea8c5 27 "apply"
-leaf clo-06fceeac4a7ea8c5 28 ""
-leaf clo-06fceeac4a7ea8c5 29 "java.lang.NumberFormatException"
-leaf clo-06fceeac4a7ea8c5 30 "empty String"
-leaf clo-06fceeac4a7ea8c5 31 "java.lang.Double/parse-hex"
-leaf clo-06fceeac4a7ea8c5 32 "For input string: \""
-leaf clo-06fceeac4a7ea8c5 33 "\""
-leaf clo-06fceeac4a7ea8c5 34 "vs.core/rt-dbl"
+span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
+module clo-06fceeac4a7ea8c5 clo-06fceeac4a7ea8c5.wasm sha256:096e65a7065a48ecba7ca541aa54b0a7a6d2c5e1d8a2a7010004bb8568b0a692 457 kind=1 cid=clo-06fceeac4a7ea8c5 capc=0 argc=1 arity=65
+leaf clo-06fceeac4a7ea8c5 0 "java.lang.Double/parseDouble"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

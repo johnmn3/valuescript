@@ -1,20 +1,10 @@
 vs-record 1
 name clo-4debdbcc89d72099
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:0ba437abfadec169c771511887735c4cdd80d409c7fe805ad4a2f2c9cd1e50c6 5258
-module clo-4debdbcc89d72099 clo-4debdbcc89d72099.wasm sha256:7a394483012e9693b9d0cd6d7c476b8a742d8f2ee250e30b8e478d7e2989a077 1421 kind=1 cid=clo-4debdbcc89d72099 capc=0 argc=1 arity=65
+span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
+module clo-4debdbcc89d72099 clo-4debdbcc89d72099.wasm sha256:27d82c849a99dcccb4ca4f449be3bfbb5440604f7063c6f2559dc8df83bc8052 519 kind=1 cid=clo-4debdbcc89d72099 capc=0 argc=1 arity=65
 leaf clo-4debdbcc89d72099 0 "java.util.regex/Pattern"
 leaf clo-4debdbcc89d72099 1 "vs.core/prog-h-type-object"
-leaf clo-4debdbcc89d72099 2 "map?"
-leaf clo-4debdbcc89d72099 3 "\x02:vs-type"
-leaf clo-4debdbcc89d72099 4 "get"
-leaf clo-4debdbcc89d72099 5 "java.lang.Class"
-leaf clo-4debdbcc89d72099 6 "values-equal"
-leaf clo-4debdbcc89d72099 7 "\x02:name"
-leaf clo-4debdbcc89d72099 8 "vs.interop/class-name-of"
-leaf clo-4debdbcc89d72099 9 "vs.interop/linearize"
-leaf clo-4debdbcc89d72099 10 "empty?"
-leaf clo-4debdbcc89d72099 11 "first"
-leaf clo-4debdbcc89d72099 12 "rest"
+leaf clo-4debdbcc89d72099 2 "vs.interop/instance-of?"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

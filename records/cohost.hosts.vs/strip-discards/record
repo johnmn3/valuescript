@@ -3,7 +3,7 @@ name cohost.hosts.vs/strip-discards
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:2b646ee23a235815180fff1a02cce3d87c3bb7516d06149e6600427ea69ac44f 1045
 module meta meta.wasm sha256:c780d3ba8a4e55e807dc62a0e8f45e8b6e14f86c4ded352e0edaabd84e378e9a 1206 kind=0
-module fn fn.wasm sha256:137cc2ef007bede350b32925ac80e4593cf2cbd4a11bbf51828decc477da7e7c 4010 kind=1 arity=65
+module fn fn.wasm sha256:7223a32f0212f1dc598c433e1bc39277be3713c60249af872b7fccaaa0e62578 4018 kind=1 arity=65
 leaf meta 0 "cohost.hosts.vs/strip-discards"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ leaf fn 31 "vs.core/prog--conj!--2"
 inline cohost.hosts.vs/vskip-string
 inline cohost.hosts.vs/vskip-ws
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

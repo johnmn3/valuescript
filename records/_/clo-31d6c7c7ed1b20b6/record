@@ -1,10 +1,10 @@
 vs-record 1
 name clo-31d6c7c7ed1b20b6
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:0ba437abfadec169c771511887735c4cdd80d409c7fe805ad4a2f2c9cd1e50c6 5258
+span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
 module clo-31d6c7c7ed1b20b6 clo-31d6c7c7ed1b20b6.wasm sha256:3118b5aab0a8e9749c79d232781a81f5f034143f50dc10564d3162cd2bfc9d55 602 kind=1 cid=clo-31d6c7c7ed1b20b6 capc=0 argc=1 arity=65
 leaf clo-31d6c7c7ed1b20b6 0 "clo-8cfda81dd180a087"
 leaf clo-31d6c7c7ed1b20b6 1 "clo-8735e32b8e8f8864"
 leaf clo-31d6c7c7ed1b20b6 2 "cohost.adapter/try-all"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-ffff032926ee6f06
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:573edf25845ba326daf6132ca9b7f5da4147a90c413cd79a44b50fe65ceab868 650
+module clo-ffff032926ee6f06 clo-ffff032926ee6f06.wasm sha256:c136a4cfe2d35c1acb4ccabd027edf57db2167d465daa07bca19040d3d667032 932 kind=1 cid=clo-ffff032926ee6f06 capc=0 argc=2 arity=66
+leaf clo-ffff032926ee6f06 0 "\x01clojure.core"
+leaf clo-ffff032926ee6f06 1 "ns-resolve"
+leaf clo-ffff032926ee6f06 2 "identity"
+leaf clo-ffff032926ee6f06 3 "var?"
+leaf clo-ffff032926ee6f06 4 "clo-acdd4164325946ae"
+leaf clo-ffff032926ee6f06 5 "clo-5c7d9a3b72c159ad"
+leaf clo-ffff032926ee6f06 6 "cohost.adapter/try-all"
+leaf clo-ffff032926ee6f06 7 "vs.core/prog-h-lin-assoc"
+layout value
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

@@ -3,7 +3,7 @@ name cohost.hosts.vs/read-forms
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:05288afb4b898dadf0e6d4617709276289fb9e4a8cbdb87d5a317f1284687872 130
 module meta meta.wasm sha256:7102dad8af6b030a16b6b6a474668d44c6886f842a0d888cbfdda0b10ea4662e 819 kind=0
-module fn fn.wasm sha256:3de77704b8ff5737e87dfdba943f4116d78918fa1b40d8923eabf73c3b904f34 1814 kind=1 arity=66
+module fn fn.wasm sha256:61e3be9280b0520ab983ba427d3f60882de2cf43b8308158ada588a8158e0484 1597 kind=1 arity=66
 leaf meta 0 "cohost.hosts.vs/read-forms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,6 +33,5 @@ leaf fn 8 "vs.core/rt-nth-door"
 leaf fn 9 "vs.core/prog--nth--2"
 leaf fn 10 "vs.core/prog-h-misc-form-val"
 leaf fn 11 "next"
-leaf fn 12 "vs.core/num-add"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

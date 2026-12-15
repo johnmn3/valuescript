@@ -3,7 +3,7 @@ name cohost.hosts.vs/macro-var?
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:684ba3a16cb6564067d139c6be2dc342679411cb40e3c4446ae8975c9a5a6d39 546
 module meta meta.wasm sha256:767b56f29b8a8bd7b4bbf8212d57923bf05c30605fb38ff64fb18a9097e05ed0 804 kind=0
-module fn fn.wasm sha256:2e7a067b1efcb5be02efa6f22c2b7eb7bfe1efb8c10069055cacf636c5e7e8ea 1220 kind=1 arity=65
+module fn fn.wasm sha256:e3700a668d4899362756fa61d1f456d81e802195fa5668ea5fe0777760b2976d 1228 kind=1 arity=65
 leaf meta 0 "cohost.hosts.vs/macro-var?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 14 "vs.analyzer/mx-lookup"
 leaf fn 15 "some?"
 inline cohost.hosts.vs/core-macro?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

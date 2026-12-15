@@ -3,7 +3,7 @@ name cohost.hosts.vs/data-head-fn
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:74b3232bd90676791081f9af80d7dbfe6883bba0c5461f179c4b1787ff2adb33 898
 module meta meta.wasm sha256:a7fb0fcc151b707a31116fa653f86aa1b38119a8ad9a17c33fa71af9d3c5e33e 898 kind=0
-module fn fn.wasm sha256:5e94c50f40b80e2b19e6f576b846b1dc76e8e4831f99c82ea31e5ae27438ad3b 2783 kind=1 arity=66
+module fn fn.wasm sha256:243bd750a11a72bb450e7cd4f3efc6c4d2542d9a363e146cc0f18a388e9b8eb9 2791 kind=1 arity=66
 leaf meta 0 "cohost.hosts.vs/data-head-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ leaf fn 34 "cohost.hosts.vs/data-ev"
 leaf fn 35 "lookup-value"
 inline cohost.hosts.vs/macro-var?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

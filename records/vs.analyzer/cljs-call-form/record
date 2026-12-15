@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-call-form
 source src/vs/analyzer.vs
 span sha256:80915c8443b414a3557a3c94f18435953ae799fe03619116bad56ae381a43a43 2352
-module fn fn.wasm sha256:df386710d349fad5edb0544d6520d4fedc9879d65653eeb65866be3702dc7617 13027 kind=1
+module fn fn.wasm sha256:143a687621707d0e94f830d8fb6a3f4cf0f74daf2c40268c0b238dd1d9f9f480 13094 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/cljs-js-ns?"
@@ -24,17 +24,18 @@ leaf fn 17 "vs.analyzer/reader-accum-push"
 leaf fn 18 "vs.analyzer/make-list"
 leaf fn 19 "get-prop"
 leaf fn 20 "js-nth"
-leaf fn 21 "call-global"
-leaf fn 22 "invoke"
-leaf fn 23 "less-than"
-leaf fn 24 ".-"
-leaf fn 25 ".."
-leaf fn 26 "--vs-field/"
-leaf fn 27 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 28 "goog."
-leaf fn 29 "vs.analyzer-scope/sc-lookup"
-leaf fn 30 "vs.analyzer-scope/bind-scope"
-leaf fn 31 "local"
+leaf fn 21 "vs.core/rt-drop-own"
+leaf fn 22 "call-global"
+leaf fn 23 "invoke"
+leaf fn 24 "less-than"
+leaf fn 25 ".-"
+leaf fn 26 ".."
+leaf fn 27 "--vs-field/"
+leaf fn 28 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 29 "goog."
+leaf fn 30 "vs.analyzer-scope/sc-lookup"
+leaf fn 31 "vs.analyzer-scope/bind-scope"
+leaf fn 32 "local"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -44,4 +45,4 @@ inline vs.analyzer/cljs-sym
 inline vs.analyzer/form-slice
 inline vs.analyzer/scope-local
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

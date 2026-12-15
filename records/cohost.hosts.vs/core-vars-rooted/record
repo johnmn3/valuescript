@@ -2,29 +2,11 @@ vs-record 1
 name cohost.hosts.vs/core-vars-rooted
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:d81057ba9924b9aefe0425e82e587ea39a38281cc59d2df335906b19e92a9350 50
-module value value.wasm sha256:c6c843eb0c64062dc768c433ab1e393b91366e721a36882fa05488201910b5b7 2139 kind=2
+module value value.wasm sha256:dde15304a52c72687bcd2911853a61f17b5d09c96cb57fc9a6d5e7ecd05f4c17 507 kind=2
 module meta meta.wasm sha256:a1de8f43a2299ef94a43be914ade239bd347ebfed47292ea7f85c8565386d065 712 kind=0
 leaf value 0 "cohost.hosts.vs/core-vars-rooted"
-leaf value 1 "cohost.hosts.vs-core-fns/fns"
-leaf value 2 "lookup-value"
-leaf value 3 "vs.core/rt-kvec?"
-leaf value 4 "vs.core/rt-count-raw"
-leaf value 5 "vs.core/char-count"
-leaf value 6 "seq"
-leaf value 7 "first"
-leaf value 8 "vs.core/rt-lng-bits"
-leaf value 9 "vs.core/rt-nth-door"
-leaf value 10 "vs.core/prog--nth--2"
-leaf value 11 "nth"
-leaf value 12 "\x01clojure.core"
-leaf value 13 "symbol"
-leaf value 14 "ns-resolve"
-leaf value 15 "var-get"
-leaf value 16 "constantly"
-leaf value 17 "alter-var-root"
-leaf value 18 "next"
-leaf value 19 "vs.core/num-add"
-leaf value 20 "vs.core/rt-def-set!"
+leaf value 1 "cohost.hosts.vs/root-core-vars!"
+leaf value 2 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.hosts.vs/core-vars-rooted"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -37,6 +19,5 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-inline cohost.hosts.vs/root-core-vars!
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

@@ -2,10 +2,11 @@ vs-record 1
 name vs.analyzer/eo-lines
 source src/vs/analyzer.vs
 span sha256:fd9ea0fc1fe6783f677e14f4a364a6bfe72fd394cca8f9d215d4d1574de3422b 158
-module fn fn.wasm sha256:65d6755788b76fdfdf8223bdf64d7172428de4558e254ee65e80be982287a928 452 kind=1
+module fn fn.wasm sha256:2f4a2545f0fba0907a1fb6e841448c811cd003dec315f368e3e9b9841675bae8 488 kind=1
 leaf fn 0 "vs.analyzer/eo-summary-entry"
 leaf fn 1 "vs.analyzer/eo-effect-line"
 leaf fn 2 "vs.analyzer/eo-own-line"
 leaf fn 3 "vector"
+leaf fn 4 "vs.core/rt-drop-own"
 layout none
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-parse-interface
 source src/vs/analyzer.vs
 span sha256:69f59857be94e7e5a851f86a0721909370e59f97daa5ebbe1bc4a6f74b847c5d 1896
-module fn fn.wasm sha256:7127b81424544d1b75de9aa2d84274eba1d1ced41797344101e809108e262abf 4533 kind=1
+module fn fn.wasm sha256:c1bbca515fb79188e3f330f029c68252a7bc8b23607c10c2790fb9dc6782e483 4652 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"
 leaf fn 2 "vs.analyzer/wit-expect"
@@ -24,14 +24,15 @@ leaf fn 17 ": "
 leaf fn 18 "vs.reader/reader-error!"
 leaf fn 19 "record"
 leaf fn 20 "vs.analyzer/wit-parse-record"
-leaf fn 21 "variant"
-leaf fn 22 "vs.analyzer/wit-parse-variant"
-leaf fn 23 "enum"
-leaf fn 24 "vs.analyzer/wit-parse-members"
-leaf fn 25 "flags"
-leaf fn 26 "type"
-leaf fn 27 "vs.analyzer/wit-parse-alias"
-leaf fn 28 "vs.analyzer/wit-parse-function"
+leaf fn 21 "vs.core/rt-drop-own"
+leaf fn 22 "variant"
+leaf fn 23 "vs.analyzer/wit-parse-variant"
+leaf fn 24 "enum"
+leaf fn 25 "vs.analyzer/wit-parse-members"
+leaf fn 26 "flags"
+leaf fn 27 "type"
+leaf fn 28 "vs.analyzer/wit-parse-alias"
+leaf fn 29 "vs.analyzer/wit-parse-function"
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-error
@@ -42,4 +43,4 @@ inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-kind
 inline vs.analyzer/wit-token-text
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

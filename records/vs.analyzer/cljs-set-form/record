@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-set-form
 source src/vs/analyzer.vs
 span sha256:dd033eed6f46f9fb76f005685bccbac1be1c6f464bd7ca20b9a036f03f881dfa 2920
-module fn fn.wasm sha256:c7e99aa3648cc6a117829b32724007b220d0f2b5607625aa065d85bcaf60baa5 10136 kind=1
+module fn fn.wasm sha256:1822b0966c9ec9049779a7b12b3b65fcc2108cb3c89d2063f36586bfcb0aee48 10172 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "values-equal"
@@ -38,6 +38,7 @@ leaf fn 31 "set-global!"
 leaf fn 32 "nth"
 leaf fn 33 "global"
 leaf fn 34 "get-prop"
+leaf fn 35 "vs.core/rt-drop-own"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/cljs-dots
@@ -45,4 +46,4 @@ inline vs.analyzer/cljs-path-form
 inline vs.analyzer/cljs-sym
 inline vs.analyzer/scope-local
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

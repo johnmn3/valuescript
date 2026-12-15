@@ -1,17 +1,12 @@
 vs-record 1
 name vs.analyzer/ty-sort-texts
 source src/vs/analyzer.vs
-span sha256:0223b124b6a00522021d3ca10b0be861b3b05d4c8d747bf75ce3a9c5342eb1b8 372
-module fn fn.wasm sha256:64144d126cb2c6eb1a422bbf45bfc44b1bf763abaf85ee201536de9e4385ba47 418 kind=1
-module clo-5f194c6ed2a390c5 clo-5f194c6ed2a390c5.wasm sha256:8394ae59ab899f177bdaef72eb7b7c7b435ec83d1a1c783762f64a6da9351731 1004 kind=1 cid=clo-5f194c6ed2a390c5 capc=0 argc=2
-leaf fn 0 "clo-5f194c6ed2a390c5"
-leaf fn 1 "reduce"
-leaf clo-5f194c6ed2a390c5 0 "count"
-leaf clo-5f194c6ed2a390c5 1 "nth"
-leaf clo-5f194c6ed2a390c5 2 "vs.analyzer/ty-str-lt"
-leaf clo-5f194c6ed2a390c5 3 "conj"
-leaf clo-5f194c6ed2a390c5 4 "vs.core/rt-supersede"
-leaf clo-5f194c6ed2a390c5 5 "into"
-inline vs.analyzer/ty-drop
+span sha256:8a7c36ec0c0d91fc79d4ba0aec2d818ff46e02ffa9aeec17fc6a05d83b3efb84 290
+module fn fn.wasm sha256:e72870937eb9a80643faf9858a00802165ef3fb64b593af31f0990eb52d4d68e 904 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "conj"
+leaf fn 3 "vs.core/rt-supersede"
+leaf fn 4 "vs.analyzer/ty-msort-pairs"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

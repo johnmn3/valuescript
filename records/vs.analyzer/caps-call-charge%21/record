@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/caps-call-charge!
 source src/vs/analyzer.vs
 span sha256:bf94ccb44c353d76234f30090add982a52073ca48924466cb4b799acce63f235 832
-module fn fn.wasm sha256:24fc88945c0241bdfa806b3c280fc5c42466389386ff134d52323a260ed02672 2364 kind=1
+module fn fn.wasm sha256:562e29351c56b61106ecaa9c8795b2cb86de201aae1e815b035ee2b11ba26bb0 2400 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/eo-ns"
 leaf fn 2 "lookup-value"
@@ -23,9 +23,10 @@ leaf fn 16 "\x0a"
 leaf fn 17 "\x0aeval"
 leaf fn 18 "\x0aload-string"
 leaf fn 19 "\x0aload-file"
-leaf fn 20 "vsx:eval"
-leaf fn 21 "vs.analyzer/caps-label-of"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vsx:eval"
+leaf fn 22 "vs.analyzer/caps-label-of"
 inline vs.analyzer/caps-key
 inline vs.analyzer/caps-path-to
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

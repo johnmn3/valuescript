@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-walk-let
 source src/vs/analyzer.vs
 span sha256:553e0bb9140b37e9196bb1de752c6ce80cbfe5d416071d6a9ee9bd6c0a48efec 1758
-module fn fn.wasm sha256:cc6f262436b901a3b747a35e06591f95cc2f604b57b59e0826b477d3b24a321c 4847 kind=1
+module fn fn.wasm sha256:83d5b778dccdcc423456b687c757160547cdc389c3a6f97f441a4736c28803d2 4883 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -20,7 +20,8 @@ leaf fn 13 "vs.analyzer/eo-oc-let"
 leaf fn 14 "identity"
 leaf fn 15 "values-equal"
 leaf fn 16 "vs.analyzer/zh-guard"
+leaf fn 17 "vs.core/rt-drop-own"
 inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/eo-walk-kids
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

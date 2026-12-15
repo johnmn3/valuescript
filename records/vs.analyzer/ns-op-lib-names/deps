@@ -10,4 +10,5 @@ nth
 reader-keyword?
 vs.analyzer-scope/quoted-form
 vs.analyzer/ns-op-spec-names
+vs.core/rt-drop-own
 vs.macros/defn-core

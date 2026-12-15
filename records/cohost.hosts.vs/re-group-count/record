@@ -3,7 +3,7 @@ name cohost.hosts.vs/re-group-count
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:bcb433f21ebec3eb66e4a6f393a004a2a41accf46d7dbc34a3ecdffc7d7ef3cc 366
 module meta meta.wasm sha256:064c537aeebf7808b31a277713694a54b6bce2d52d641bd7310e3534efac2de5 951 kind=0
-module fn fn.wasm sha256:13973af22c08b533687271302b92d6d8a8e50c894f32e8a84825f07167d9603b 1433 kind=1 arity=65
+module fn fn.wasm sha256:01555d6c7ca67863d76342aa4b037c8701826b5df91e35f3ff470520179a6036 1351 kind=1 arity=65
 leaf meta 0 "cohost.hosts.vs/re-group-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,12 +36,11 @@ leaf fn 10 "re-matches"
 leaf fn 11 "string?"
 leaf fn 12 "vs.core/rt-count-raw"
 leaf fn 13 "vs.core/char-count"
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-dec"
-leaf fn 16 "vs.core/rt-win-open"
-leaf fn 17 "vs.core/rt-win-q1"
-leaf fn 18 "vs.core/rt-win-q2"
-leaf fn 19 "assoc"
-leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 14 "vs.core/rt-win-open"
+leaf fn 15 "vs.core/rt-win-q1"
+leaf fn 16 "vs.core/rt-win-q2"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

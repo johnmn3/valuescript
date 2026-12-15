@@ -180,10 +180,15 @@
    <builder or image> session [--word…] session.vs — under --aot the native launcher's: <vs-aot> --dir <work>::/
    <builder> session [--word…] session.vs"
   [c work builder-path]
-  (if-let [aot (:aot c)]
-    (vec (concat [aot "--dir" (str work "::/") builder-path "session"] (:word c) ["session.vs"]))
-    (vec (concat [(find-wasmtime) "run"] wflags (if (not= builder-path (:builder c)) ["--allow-precompiled"] [])
-               ["--dir" (str work "::/")] (words (:wt c)) [builder-path "session"] (:word c) ["session.vs"]))))
+  ;; VS_TYPES (the analyzer's inference switch, ty-env-on?) reaches the session's guest: neither launcher passes the
+  ;; host's environment, so `VS_TYPES=0 vs build` still inferred. MEASURED (K6, 2026-12-15 12:26 PM ET): a harvest of
+  ;; analyzer.vs on pair 7180804c sat 7 min at full CPU on form 1313 (eo-core-call, 7 lines) with inference on
+  (let [ty (System/getenv "VS_TYPES")
+        tyenv (if (and ty (not= ty "")) ["--env" (str "VS_TYPES=" ty)] [])]
+    (if-let [aot (:aot c)]
+      (vec (concat [aot] tyenv ["--dir" (str work "::/") builder-path "session"] (:word c) ["session.vs"]))
+      (vec (concat [(find-wasmtime) "run"] wflags (if (not= builder-path (:builder c)) ["--allow-precompiled"] [])
+                 tyenv ["--dir" (str work "::/")] (words (:wt c)) [builder-path "session"] (:word c) ["session.vs"])))))
 
 (defn- run-session!
   "THE SESSION run once over a whole request stream (no interleaving): stdin the stream, stdout into <work>/session.out,

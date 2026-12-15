@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-parse
 source src/vs/analyzer.vs
 span sha256:2c083fdb4f8809db08a987d4f8a80731aae03da20bc0d0e3c66fa90cddf7967b 1358
-module fn fn.wasm sha256:c77186cc51709e6716360389eeed3e87a1ac10e81cbb74514d35dfb6c6bc51f8 7482 kind=1
+module fn fn.wasm sha256:1e7984444e2de637d8a75cd3bb7a7ee36a40d47f783714795858308cd87fa6d5 7518 kind=1
 leaf fn 0 "<wit>"
 leaf fn 1 "vs.analyzer/vs-wit-tokenize"
 leaf fn 2 "js-nth"
@@ -14,22 +14,23 @@ leaf fn 7 "punct"
 leaf fn 8 ";"
 leaf fn 9 "vs.analyzer/reader-accum-new"
 leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "eof"
-leaf fn 12 "ast"
-leaf fn 13 "interface"
-leaf fn 14 "vs.analyzer/wit-parse-interface"
-leaf fn 15 "use"
-leaf fn 16 "world"
-leaf fn 17 "{"
-leaf fn 18 "vs.analyzer/wit-expect"
-leaf fn 19 "vs.analyzer/wit-skip-balanced"
-leaf fn 20 "unexpected \""
-leaf fn 21 "\""
-leaf fn 22 "str"
-leaf fn 23 "WIT parse error at "
-leaf fn 24 ":"
-leaf fn 25 ": "
-leaf fn 26 "vs.reader/reader-error!"
+leaf fn 11 "vs.core/rt-drop-own"
+leaf fn 12 "eof"
+leaf fn 13 "ast"
+leaf fn 14 "interface"
+leaf fn 15 "vs.analyzer/wit-parse-interface"
+leaf fn 16 "use"
+leaf fn 17 "world"
+leaf fn 18 "{"
+leaf fn 19 "vs.analyzer/wit-expect"
+leaf fn 20 "vs.analyzer/wit-skip-balanced"
+leaf fn 21 "unexpected \""
+leaf fn 22 "\""
+leaf fn 23 "str"
+leaf fn 24 "WIT parse error at "
+leaf fn 25 ":"
+leaf fn 26 ": "
+leaf fn 27 "vs.reader/reader-error!"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-error
@@ -41,4 +42,4 @@ inline vs.analyzer/wit-parse-result
 inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-text
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

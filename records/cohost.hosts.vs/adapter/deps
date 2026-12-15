@@ -54,9 +54,11 @@ sorted?
 spit
 str
 string?
+thread-bound?
 transient?
 uuid?
 var-get
+var-set
 var?
 vec
 vs.core/char-count

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-infer-def!
 source src/vs/analyzer.vs
 span sha256:45a7db20b9edec7a004fd179f7a000ad41dfc9ea4a7f400b3a2d8b8dadd75d02 1360
-module fn fn.wasm sha256:02a9589d9443aec0207238d978279bdbbdc385531aae945126a0fc1d6c4cee59 6146 kind=1
+module fn fn.wasm sha256:f6b2b02dda310c5a438e674b945a1a12a9924f8522679396b15a380f8e861334 6193 kind=1
 module clo-61b6fae35e7c2bf0 clo-61b6fae35e7c2bf0.wasm sha256:2608d1be2cf39817fe0292e2c39365662b5cc148ce5e5dc91bf471784f88eb70 400 kind=1 cid=clo-61b6fae35e7c2bf0 capc=0 argc=2
 leaf fn 0 "name"
 leaf fn 1 "/"
@@ -55,19 +55,20 @@ leaf fn 47 "vs.analyzer/ty-expr-cs"
 leaf fn 48 "vs.analyzer/ty-cs-inst"
 leaf fn 49 "vs.analyzer/ty-resolve-calls!"
 leaf fn 50 "vs.analyzer/ty-generalize"
-leaf fn 51 ":dynamic"
-leaf fn 52 "\x02:dyn"
-leaf fn 53 "vs.analyzer/ty-frames"
-leaf fn 54 "clo-61b6fae35e7c2bf0"
-leaf fn 55 "reduce"
-leaf fn 56 "vs.analyzer/ty-trace-mode"
-leaf fn 57 "VS_TYPES_TRACE"
-leaf fn 58 "System/getenv"
-leaf fn 59 "1"
-leaf fn 60 "VS_TYPES_TRACE "
-leaf fn 61 " "
-leaf fn 62 " 0"
-leaf fn 63 "println"
+leaf fn 51 "vs.core/rt-drop-own"
+leaf fn 52 ":dynamic"
+leaf fn 53 "\x02:dyn"
+leaf fn 54 "vs.analyzer/ty-frames"
+leaf fn 55 "clo-61b6fae35e7c2bf0"
+leaf fn 56 "reduce"
+leaf fn 57 "vs.analyzer/ty-trace-mode"
+leaf fn 58 "VS_TYPES_TRACE"
+leaf fn 59 "System/getenv"
+leaf fn 60 "1"
+leaf fn 61 "VS_TYPES_TRACE "
+leaf fn 62 " "
+leaf fn 63 " 0"
+leaf fn 64 "println"
 leaf clo-61b6fae35e7c2bf0 0 "nth"
 leaf clo-61b6fae35e7c2bf0 1 "vs.analyzer/ty-slot-texts"
 leaf clo-61b6fae35e7c2bf0 2 "assoc"
@@ -82,4 +83,4 @@ inline vs.analyzer/ty-starts?
 inline vs.analyzer/ty-text
 inline vs.analyzer/ty-trace?
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

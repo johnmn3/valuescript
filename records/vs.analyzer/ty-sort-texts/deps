@@ -2,9 +2,7 @@
 <
 conj
 count
-into
 nth
-reduce
-vs.analyzer/ty-drop
-vs.analyzer/ty-str-lt
+vs.analyzer/ty-msort-pairs
+vs.core/rt-supersede
 vs.macros/defn-core

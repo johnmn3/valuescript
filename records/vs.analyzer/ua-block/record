@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ua-block
 source src/vs/analyzer.vs
 span sha256:a1f7a7a3a82ab9495e19e5cb15638a7d7143b9762b1f2e72cb68e33b31a2b51f 7606
-module fn fn.wasm sha256:ca1465d1df455eb799cecd084439e2fde8aae48fdf7d0768d4cb117f2e7edf15 29044 kind=1
+module fn fn.wasm sha256:b449839e8adb08badc63f2dcf1917b71797e8b4f891be34cd2a2c63719fb2e11 29083 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "js-length"
 leaf fn 2 "vs.analyzer/form-mentions?"
@@ -62,8 +62,9 @@ leaf fn 55 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 56 "vs.analyzer/esc-cond-if"
 leaf fn 57 "loop"
 leaf fn 58 "vs.analyzer/ua-carry-loop"
-leaf fn 59 "case"
-leaf fn 60 "r17"
+leaf fn 59 "vs.core/rt-drop-own"
+leaf fn 60 "case"
+leaf fn 61 "r17"
 inline vs.analyzer/esc-even?
 inline vs.analyzer/ls-core-name?
 inline vs.analyzer/ua-case-arm
@@ -78,4 +79,4 @@ inline vs.analyzer/ua-tracked
 inline vs.analyzer/ua-tuple
 inline vs.analyzer/ua-vols-now
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

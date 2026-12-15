@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.hosts.vs/root-core-vars!
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:69c9572cbaa8408ac76e9d9eb26b99f7d7dd5c603722c015839ca71bf257a1b1 180
+span sha256:573edf25845ba326daf6132ca9b7f5da4147a90c413cd79a44b50fe65ceab868 650
 module meta meta.wasm sha256:db093e495311c5ea8ccee94f9d9556856e7a30ede4a20e054bfcad7c879fb663 798 kind=0
-module fn fn.wasm sha256:3908f5b78f9cc651d144dd4ab195f405b2e00b7abb31853434b5a277c03ea0f5 2070 kind=1 arity=64
+module fn fn.wasm sha256:eaa2d29fbb4aa7720fa31937d20cc7650d6203ce9363964c8d374fdf120e08f7 2601 kind=1 arity=64
 leaf meta 0 "cohost.hosts.vs/root-core-vars!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,6 +37,22 @@ leaf fn 14 "var-get"
 leaf fn 15 "constantly"
 leaf fn 16 "alter-var-root"
 leaf fn 17 "next"
-leaf fn 18 "vs.core/num-add"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "\x01*warn-on-reflection*"
+leaf fn 20 "\x01*unchecked-math*"
+leaf fn 21 "\x01*math-context*"
+leaf fn 22 "\x01*print-meta*"
+leaf fn 23 "\x01*print-length*"
+leaf fn 24 "\x01*print-level*"
+leaf fn 25 "\x01*data-readers*"
+leaf fn 26 "\x01*default-data-reader-fn*"
+leaf fn 27 "\x01*command-line-args*"
+leaf fn 28 "\x01*assert*"
+leaf fn 29 "vs.core/prog-h-lin-asis?"
+leaf fn 30 "clo-6624b9fcc37f0f54"
+leaf fn 31 "reduce"
+leaf fn 32 "clo-ffff032926ee6f06"
+leaf fn 33 "vs.core/prog-h-lin-seal"
+leaf fn 34 "push-thread-bindings"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

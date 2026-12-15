@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-meta-flags
 source src/vs/analyzer.vs
 span sha256:3af2c4b97a2e00cb10199e5a82afd3ec1ecc724bff11a73f9df91b628f0a29b4 704
-module fn fn.wasm sha256:942f361cf5a783976d2d8010bbab1b3740618d13b47164f4ae4fc47ef89909b9 2783 kind=1
+module fn fn.wasm sha256:6f83755081b0eba5e374a473594e34b77b79433759ce499f7b50be326aef39b3 2815 kind=1
 module clo-a7b32c0fbd510681 clo-a7b32c0fbd510681.wasm sha256:02d02f631fd0498126a635ee687d656ede2a788acb53997c86f8a0c1e845eab9 358 kind=1 cid=clo-a7b32c0fbd510681 capc=0 argc=2
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
@@ -25,11 +25,12 @@ leaf fn 17 "literal"
 leaf fn 18 "value"
 leaf fn 19 "vs.ir/__vs-litKind"
 leaf fn 20 "true"
-leaf fn 21 "clo-a7b32c0fbd510681"
-leaf fn 22 "vs.analyzer/ty-children"
-leaf fn 23 "reduce"
+leaf fn 21 "vs.core/rt-drop-own"
+leaf fn 22 "clo-a7b32c0fbd510681"
+leaf fn 23 "vs.analyzer/ty-children"
+leaf fn 24 "reduce"
 leaf clo-a7b32c0fbd510681 0 "vs.analyzer/ty-meta-flags"
 inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-node
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

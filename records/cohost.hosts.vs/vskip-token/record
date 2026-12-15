@@ -3,7 +3,7 @@ name cohost.hosts.vs/vskip-token
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:57ea481c64dc52aaddc3be70a6f1b23186fc71ca347a51327a38a29e085cd0ba 324
 module meta meta.wasm sha256:37b58550b1b951317db124820afc4dcfc05dd8f0b79287d3434a9f34540aa1b8 831 kind=0
-module fn fn.wasm sha256:7400acd89cf831d1c7b42d1fba8213e0f0252b4b861a502fed27c1b6e66cc081 4104 kind=1 arity=67
+module fn fn.wasm sha256:827450a523ba55b1484b6252597ab2041aa34daca2bb61f23ae983ab3d2282cb 4043 kind=1 arity=67
 leaf meta 0 "cohost.hosts.vs/vskip-token"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 16 "\x04\""
 leaf fn 17 "\x04;"
 leaf fn 18 "vs.core/num-inc"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb

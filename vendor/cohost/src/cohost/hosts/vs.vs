@@ -24,10 +24,24 @@
 ;; fns, generated) roots its var once, at install; resolve-core answers only those names and the analyzer's own
 ;; macros, so a name VS lacks (bigdec, rationalize) boots stock's definition, as cohost's policy expects.
 
+;; THE PROGRAM'S BINDINGS (clojure.main/with-bindings): a Clojure script runs inside a binding of the vars a script
+;; may set! — so a library's top-level (set! *warn-on-reflection* true) (clojure.core.reducers, ring, next.jdbc) sets
+;; the program's binding. The load pushes that frame once, each var bound to its current value, never popped: the
+;; program's whole run is inside it, as a script's is inside clojure.main's. *ns* is left to VS's own current
+;; namespace, *1 *2 *3 *e to a REPL. MEASURED before (rec3, clojure.core.reducers alone, 2026-12-15): RUN-TRIP form 14
+;; "Can't change/establish root binding of: *warn-on-reflection* with set". Pushed here, by the load's one record that
+;; resolves core Vars by name (release/caps/cohost/hosts.vs.caps.edn's :dynamic-records), not by a record of its own
 (defn- root-core-vars! []
   (doseq [[n f] core-fns/fns]
     (when-let [v (ns-resolve 'clojure.core (symbol n))]
-      (when (nil? (var-get v)) (alter-var-root v (constantly f))))))
+      (when (nil? (var-get v)) (alter-var-root v (constantly f)))))
+  (let [m (reduce (fn [m s]
+                    (let [v (ns-resolve 'clojure.core s)]
+                      (if (and v (var? v)) (assoc m v (adapter/try-all (fn [] (var-get v)) (fn [_] nil))) m)))
+                  {}
+                  '[*warn-on-reflection* *unchecked-math* *math-context* *print-meta* *print-length* *print-level*
+                    *data-readers* *default-data-reader-fn* *command-line-args* *assert*])]
+    (when (seq m) (push-thread-bindings m))))
 
 (defn- core-macro? [sym] (boolean (vs.macros/builtin-macro-name? (name sym))))
 
@@ -347,6 +361,12 @@
    ;; a direct two-arity call: a core fn VALUE of a name the template core does not carry (alter-meta! is a lib member)
    ;; serves one arity in compiled code — MEASURED 2026-11-07, `(apply alter-meta! h f args)` threw past two args
    :alter-var-meta! (fn [h f & args] (alter-meta! h (fn [m] (apply f m args))))
+   ;; Var.set and the thread-binding test by the host's own Var (vs.core var-set / thread-bound?): cohost's -set
+   ;; refused every set! with the defaults (never thread-bound). MEASURED before (K6, 2026-12-15, `vs run` of a
+   ;; program requiring clojure.core.reducers): RUN-TRIP form 14 "Can't change/establish root binding of:
+   ;; *warn-on-reflection* with set"
+   :var-thread-bound? (fn [h] (thread-bound? h))
+   :var-set! (fn [h v] (var-set h v) v)
    :var-raw-root (fn [v] (var-get v))
    :var-bound? (fn [v] (adapter/try-all (fn [] (var-get v) true) (fn [_] false)))
    :namespace? (fn [x] (instance? clojure.lang.Namespace x))
@@ -399,3 +419,4 @@
 ;; (V/T/P rows, no L row). A program's run is unchanged: its top-level forms run in order, these two among them.
 (def ^:private core-vars-rooted (root-core-vars!))
 (def ^:private installed-adapter (adapter/install! adapter))
+

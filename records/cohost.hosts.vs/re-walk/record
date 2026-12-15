@@ -3,7 +3,7 @@ name cohost.hosts.vs/re-walk
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:78e71cdcc2f2a894057c80130910c2a6d527f12a52b4acabef6e143e0b63be9c 850
 module meta meta.wasm sha256:f4fbe1fb5288d62fc575c034a84497a46cece2f888fa03d208790fc5e7a02208 956 kind=0
-module fn fn.wasm sha256:2b7abcfa1c5dcb3e9bfffea968e4b722615813c604db332182919b08bafaf10f 4587 kind=1 arity=67
+module fn fn.wasm sha256:a4e27f1bfe95b41438dab9c8a69b1bb3bbda5aa704704aabcf51503182461a60 3548 kind=1 arity=67
 leaf meta 0 "cohost.hosts.vs/re-walk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,18 +30,17 @@ leaf fn 2 "vec"
 leaf fn 3 "clojure.string/split"
 leaf fn 4 "vs.core/rt-count-raw"
 leaf fn 5 "vs.core/char-count"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "transient"
-leaf fn 9 "persistent!"
-leaf fn 10 "vs.core/rt-nth-door"
-leaf fn 11 "vs.core/prog--nth--2"
-leaf fn 12 "string?"
-leaf fn 13 "vs.core/rt-vec-lit"
-leaf fn 14 "vs.core/num-add"
-leaf fn 15 "first"
-leaf fn 16 "vs.core/rt-conj-door"
-leaf fn 17 "vs.core/prog--conj!--2"
-leaf fn 18 "vs.core/num-zero?"
+leaf fn 6 "transient"
+leaf fn 7 "persistent!"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "string?"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "first"
+leaf fn 14 "vs.core/rt-conj-door"
+leaf fn 15 "vs.core/prog--conj!--2"
+leaf fn 16 "vs.core/num-zero?"
+leaf fn 17 "vs.core/num-add"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb
