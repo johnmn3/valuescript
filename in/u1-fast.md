@@ -246,3 +246,18 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   tests) and 4 (the universe re-stamp, both arms) on the pair that carries the cuts.
 - blocked: nothing.
 - needs from C: nothing.
+
+## 5:15 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 85aba460a5 (pushed)
+- step: bar 2 — three definitions are still over 50 ms of inference on pair f63a97a84f497974 (w5-collect-pairs 59.9,
+  w5-call-mt-uni 59.8, w5-cursor-scan 52.4; w5-call-mt-pred 49.4). Cutting the solver's own cost for them.
+- moved: bar 3 with the first engine's rules (VS_TYPES_EXACT=1), this pair against the before pair f6a16424fb6281cb: every
+  definition's type text byte-equal on ir.vs 103/103, reader.vs 123/123, wasm/backend.vs 313/313, macros.vs 635/635;
+  wasm/encode.vs 172/173 — the one line is vs.wasm.encode/ks-walk!, whose no-instance reason now names its variables by
+  position (t0 t1) where it printed a run's counters (t122284 t122286). The type is the same; the text is now stable.
+- moved: a stack profile of the four costliest definitions on this pair (1,774 inference samples): the solver's cycle step
+  is 25% (its closed-set pass 18%), the improvement pass 9%, generalization's dedupe 5%, constraint generation 17%. By
+  primitive: scope close/carry 25%, map assoc 12%, map get 9%, vector conj 8%, nth 7%.
+- running: nothing heavy. Next: the cuts (closed-set pass over vectors, pending-list sharing, an equal-predicate merge
+  at first read under the default rules only), checked in a dev session for equal texts, then one rebuild.
+- blocked: nothing.
+- needs from C: nothing. I have not merged the base; I will after "landed".
