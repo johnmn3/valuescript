@@ -1094,6 +1094,11 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    hidden by a constructor field named `s` (`VsM.keep.out`'s state is `s0`), a `subst` over a binder bound before the
    variables the equation's other side mentions (`VsM.close.top`'s binders reordered), and a misplaced closing
    parenthesis in the loop arm of `keeps_ev` and `ckeeps_ev`.
+   Measured at `6736e753c` (`VS_SOURCEMAP=0`), one chain: on probe pair 4, `vsm_theorems_test` 14 passed, 0 failed
+   (12:00:40–12:10:21 AM ET, 2026-12-15) and `vsm_typing_test` 124 passed, 0 failed (12:10:21–12:12:13 AM ET); `bin/vs
+   recheck --keep <dir>`, exit 0, `declarations 1256 axioms none lean accepted 1256 ansatz skipped export eb72bf1c…`
+   (12:12:13–12:22:29 AM ET); `vsm_recheck_test` on the installed pair, 1239 passed, 0 failed (12:22:29–12:32:56 AM
+   ET).
    **Group 3, `VsM.rewrite_sound`, done 2026-12-11** on `ts/unit-6`, over `VsM.RuleApplies` as it stands: one rule,
    never-build (PLAN §5), so `rules-applying 1/8`. `VsM.RuleApplies.neverBuild` holds of `(count (vector a …))`
    whose arguments are each typed in G (`VsM.AllTyped`), and `VsM.applyRule` rewrites it by `VsM.rw.neverBuild` to
