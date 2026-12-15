@@ -1,8 +1,14 @@
 (ns vs.tool.check-cost-certs
   "check-cost-certs — gate 22 (docs/type-system/U7-cost-certificates.md §2.9, §3 step 7; scripts/gate-battery; the
    tier-2 row of docs/maintenance.md): the certificates the records carry, re-checked from their bytes. RED when
-     · a record under records/ carries no `cost v1` head (§3 step 6: a minting session writes one for every definition
-       it compiles, so a record without one was minted by a builder without the hook, or its inference threw);
+     · a definition's record under records/ carries no `cost v1` head (§3 step 6: a minting session writes one for every
+       definition it compiles, so a record without one was minted by a builder without the hook, or its inference
+       threw). A definition's record has a qualified `name` and is not a kernel port's body: a `layout kernel` record is
+       emitted from its port's DSL and never analyzed (its allocations are what the axioms pin), and a closure's record
+       (`name clo-…`, records/_/) is not a definition (R10 charges a closure's creation to the definition that makes it).
+       §2.9's scope; C, 1:51 PM ET 2026-12-15: "gate-22 scope to definitions per §2.9";
+     · the root holds no definition record (MEASURED 2026-12-15: over a root `vs run` could not read, the gate listed
+       0 records and read GREEN);
      · vs.cost.check refuses a record's certificate, a `cost claim` line it does not prove included (§2.7);
      · a `cost callee <q> <resource> <lf>` line names a bound the callee's own record does not carry (§2.6: the checker
        takes a callee's bound as given; this gate is where it is compared);
@@ -33,6 +39,11 @@
 
 (defn- cost-lines [raw] (filterv (fn [l] (str/starts-with? l "cost ")) (str/split-lines raw)))
 
+(defn- definition? [raw]   ;; a definition's record: a qualified `name`, not a kernel port's body (`layout kernel`)
+  (let [ls (str/split-lines raw)
+        nm (some (fn [l] (when (str/starts-with? l "name ") (subs l 5))) ls)]
+    (and (some? nm) (str/includes? nm "/") (not (some (fn [l] (= l "layout kernel")) ls)))))
+
 (defn- unarity [l]   ;; `cost bound@2 blocks …` -> `cost bound blocks …` (§2.6: a definition with several arities)
   (let [[a b & more] (str/split l #" ")]
     (str/join " " (concat [a (first (str/split b #"@"))] more))))
@@ -61,7 +72,8 @@
   (let [root (or (first args) "records")
         rs (records-of root)
         by-name (into {} (map (fn [[q raw]] [q (cost-lines raw)]) rs))
-        absent (filterv (fn [[q _]] (not (some (fn [l] (str/starts-with? l "cost v1 ")) (get by-name q)))) rs)
+        defs (filterv (fn [[_ raw]] (definition? raw)) rs)
+        absent (filterv (fn [[q _]] (not (some (fn [l] (str/starts-with? l "cost v1 ")) (get by-name q)))) defs)
         refused (vec (keep (fn [[q raw]]
                              (when (seq (get by-name q))
                                (let [r (check/check-record raw)] (when-not (:ok r) [q (:refused r)]))))
@@ -78,8 +90,9 @@
         rows (distinct (concat runs (filter (fn [n] (contains? bd n)) (keys cd))))
         unequal (filterv (fn [n] (or (nil? (get bd n)) (not= (get bd n) (get cd n)))) rows)
         show (fn [tag xs] (doseq [x (take 20 xs)] (println tag (pr-str x))))
-        red? (or (seq absent) (seq refused) (seq misses) (> nlines 400)
+        red? (or (empty? defs) (seq absent) (seq refused) (seq misses) (> nlines 400)
                  (not= reqs ["clojure.string" "vs.cost.axioms"]) (nil? copy) (seq unequal))]
+    (when (empty? defs) (println "NONE no definition record under" (pr-str root) "(a root it cannot read lists none)"))
     (show "ABSENT" (map first absent))
     (show "REFUSED" refused)
     (show "CALLEE" misses)
@@ -87,7 +100,7 @@
     (when (not= reqs ["clojure.string" "vs.cost.axioms"]) (println "CHECKER requires" (pr-str reqs)))
     (when (nil? copy) (println "BOARD no copy at" (pr-str copies)))
     (show "BOARD" unequal)
-    (println (str "CHECK-COST-CERTS: records " (count rs) " · certified " (- (count rs) (count absent))
+    (println (str "CHECK-COST-CERTS: records " (count rs) " · definitions " (count defs) " · certified " (- (count defs) (count absent))
                   " · absent " (count absent) " · refused " (count refused) " · callee " (count misses)
                   " · board rows " (- (count rows) (count unequal)) "/" (count rows) " in " (or copy "-")
                   " · check.vs " nlines " lines"))

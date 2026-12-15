@@ -1959,9 +1959,10 @@
             ;; U7 §2.2: a claimed definition's certificate (nil where no claim can be), on its var as :vs.cost/cert
             cert (if (user-def-meta? ns) (cost-def-cert qualified name-sym dmeta ns dnode init) nil)
             _sg (if (user-def-meta? ns) (cost-sigma-note! qualified cert) nil)   ;; U7 §7 Q1: a σ bound meters the module
-            vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)]
+            vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)
+            _rc (cost-record-note! qualified dnode init ns cert)]   ;; U7 §3 step 6: a minting session's record certificate, every namespace
         (if (not (user-def-meta? ns))
-          (do (cost-record-note! qualified dnode init ns) dnode)   ;; U7 §3 step 6: a minting session's record certificate
+          dnode
           ;; (do <def> (vs.core/prog-h-def-meta! (var name) <meta>)), or (do <def> (vs.core/prog-h-def-var! (var name)))
           ;; for a def with no metadata of its own: the var takes its metadata and the def answers it, as Clojure's does
           ;; wherever it stands (MEASURED before: `(var? (def one 1))` in a deftest body — a top-level form — was false,
@@ -30476,13 +30477,18 @@
 ;; confirmed against 29185682d88, 9:36 AM ET). With inference on, the record's core carries unit 1's facts
 ;; (cost-typed-core); with it off, the core carries none and no solver runs: every receiver reads :any (§2.10 row 5)
 ;; and a bound that needs a typed receiver is absent, never wrong.
+;; Every namespace (2026-12-15): the note ran only for a lang namespace's definition, so eve's closure (user namespaces,
+;; minted by vs build eve-mint) wrote no `cost v1` line into any of its records — MEASURED on the base 40a0bda9b5e: eve.*
+;; 5,613 records, none with one. A claimed definition's record carries the certificate its claim was proved by
+;; (cost-def-cert's, claim lines included), so gate 22 re-checks the claim from the record (§2.9); an unclaimed one's
+;; carries record-certificate's. No definition is inferred twice for its certificate.
 (def cost-cert-rows (atom []))
 (defn cost-minting? [] (if (deref ty-armed) (not (true? (vs.wasm.backend/__vs-session-exec?))) false))
 (defn cost-record-core [qualified dnode init ns]   ;; the record certificate's core: typed when inference is on, else untyped
   (if (ty-on?) (cost-typed-core qualified dnode init ns) (try (cost-core-of qualified init) (catch Throwable e nil))))
-(defn cost-record-note! [qualified dnode init ns]   ;; -> nil; never throws (record-certificate catches, cost-record-core too)
-  (when (cost-minting?)
-    (let [t (vs.cost.infer/record-certificate qualified (cost-record-core qualified dnode init ns))]
+(defn cost-record-note! [qualified dnode init ns cert]   ;; -> nil; never throws (record-certificate catches, cost-record-core too)
+  (when (cost-minting?)                                  ;; cert: a claimed definition's (cost-def-cert), else nil
+    (let [t (if (string? cert) cert (vs.cost.infer/record-certificate qualified (cost-record-core qualified dnode init ns)))]
       (when (some? t)
         (let [rs (vs.cost.infer/cert-rows qualified t)]
           (loop [i 0 a (deref cost-cert-rows)]

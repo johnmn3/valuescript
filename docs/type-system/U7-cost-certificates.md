@@ -497,7 +497,11 @@ copies of the rows in `test/vs/u7_scoreboard_claims_test.vs` (moved there from
   launch path: `vs -e` compiles only the expression (CLAUDE.md, "A fresh install's first `vs -e`"); a certificate is
   written only to a record or to a claimed definition's var.
 - **Tier 2, gate 22** `bin/vs run toolchain/check-cost-certs.vs`: `check-record` over every record in `records/`;
-  every record whose source definition declares a claim has a certificate proving it; `check.vs` ≤ 400 lines and its
+  every definition's record carries a certificate (§3 step 6), and every record whose source definition declares a
+  claim has a certificate proving it. A definition's record has a qualified `name` and is not a kernel port's body: a
+  `layout kernel` record is emitted from its port's DSL and never analyzed (its allocations are what the axioms pin),
+  and a closure's record (`name clo-…`, `records/_/`) is not a definition (R10 charges a closure's creation to the
+  definition that makes it); `check.vs` ≤ 400 lines and its
   requires as above; the scoreboard copies equal the board. One `run_gate` line in `scripts/gate-battery` (as gate 21,
   :109) and one row in `docs/maintenance.md`'s tier-2 table.
 - **Tier 2, gate 23** `bin/vs test test/vs/u7_scoreboard_claims_test.vs` and `test/vs/u7_axiom_pins_test.vs`: the pins.
@@ -579,13 +583,24 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    unit 1's facts (`cost-typed-core`). With it off, `cost-record-core` builds the core with no types and runs no solver:
    every receiver reads `:any` (§2.10 row 5), and a bound that needs a typed receiver is absent, never wrong. A claimed
    definition (`cost-def-cert`) still infers its own facts.
+   *Amended 2026-12-15* (C, 1:51 PM ET: "Landing #16 carries: unit 7's producer fix and gate-22 scope to definitions per
+   §2.9"): the note runs in every namespace. It ran only for a lang namespace's definition, so eve's closure (user
+   namespaces, minted by `vs build eve-mint`) wrote no `cost v1` line: MEASURED on the base 40a0bda9b5e, 8,619 of
+   23,428 records carried one and eve.* 5,613 records none. A claimed definition's record carries the certificate its
+   claim was proved by (`cost-def-cert`'s, claim lines included), so gate 22 re-checks the claim from the record; an
+   unclaimed one's carries `record-certificate`'s, and no definition is inferred twice for its certificate. A program
+   that `vs run` compiles is minted the same way (its session is armed and not under `exec`), so its definitions' records
+   carry certificates too; `vs -e` evaluates through `load-string` in a program, which opens no session and mints none.
 2. **The rows, cost side** (`src/vs/cost/infer.vs`, corpus). `cert-rows`, a certificate text → its dump rows.
 3. **The record lines** (`src/vs/toolchain/records.vs`, a front source). The `F` row parse sends a `cost ` text to the
    name's cost lines, and a `cost v1` line starts them afresh, so a later form of the name replaces them. `record-text`
    writes them after the `link` line, before `layout`, inside the digest (§2.6). The `deps` file gains every `cost
    callee` name, as it gains a typed-call's callee.
 4. **Gate 22** (`toolchain/check-cost-certs.vs`, new). It checks four things:
-   - every record under `records/` carries a `cost v1` head that `check-record` accepts;
+   - every definition's record under `records/` carries a `cost v1` head that `check-record` accepts (*amended
+     2026-12-15*, C 1:51 PM ET: "gate-22 scope to definitions per §2.9": as frozen it read every record, and on the
+     base 40a0bda9b5e 3,918 kernel-port records (`layout kernel`) and 2,864 closure records (`clo-…`) carry none by
+     construction; §2.9 gives the scope);
    - every `cost claim` line is proved;
    - `check.vs` is at most 400 lines, with its two requires;
    - each scoreboard copy is byte-equal to the board's line.
@@ -1071,7 +1086,7 @@ Gap ids (each file's `;; gaps:` line):
 | TS-U7.4 | the pin harness measures each claim, and a measurement over the bound fails |
 | TS-U7.5 | an undeclared definition with no bound compiles, with a `cost none` certificate |
 | TS-U7.6 | every scoreboard row carries a checked claim and its pin agrees (the done bar) |
-| TS-U7.7 | records carry certificates in their digest; gate 22 re-checks every record |
+| TS-U7.7 | records carry certificates in their digest; gate 22 re-checks every record, and holds every definition's to carry one |
 | TS-U7.8 | the σ resource: a bound and its pin (the counter: `vs.toolchain.meter`, §7 Q1) |
 | TS-U7.9 | a bound covers every block the allocator counts for the call: the values' blocks and what the runtime allocates for them (THE TALLY's scope log and keep block, a carrying loop's entry, a long result's box). Found by the pins of steps 1–4, 2026-12-11 (§2.4b); closed by (a), S1–S6, the same day. (b), the kernel receipt, waits on unit 3 (§7 Q12) |
 
