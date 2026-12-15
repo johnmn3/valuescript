@@ -1053,6 +1053,18 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    ET). `bin/vs recheck --keep <dir>` at `234aa7860`, 10:09:25–10:19:17 PM ET, exit 0: `declarations 1114 axioms
    none lean accepted 1114 ansatz skipped export 5480b964…`; then `vsm_recheck_test` on the installed pair,
    10:19:17–10:29:19 PM ET: 1097 passed, 0 failed.
+   **The tally, one location at a time (2026-12-14), what the loop's scope close reads.** A scope closes by keeping its
+   values into the scope around it and flushing. `VsM.tally_keepPush` (a keep under an open scope: a hold, and the
+   location on the innermost scope's keeps) and `VsM.tally_markKept` (a keep with no scope open) keep `TallyInv` when
+   the kept cell has no children and a freed cell has no holders (`VsM.FreedZero`, new in `vs.vsm.typing`). A keep of
+   a cell with children could bring a freed cell's children back into the count; the loop rule keeps only scalars,
+   whose cells have none. `VsM.FreedZero.set` and `VsM.qz_setCell` carry `FreedZero` and `VsM.Flushed` (no queued
+   block at count zero) through a set, and `VsM.flush_flushed` says the flush of a flushed heap changes nothing.
+   Measured at `4f767a523` on probe pair 4 (`VS_SOURCEMAP=0`), one chain: `vsm_theorems_test` 14 passed, 0 failed
+   (10:31:00–10:39:41 PM ET); `vsm_typing_test` 120 passed, 0 failed (10:39:41–10:41:42 PM ET); `bin/vs recheck
+   --keep <dir>`, exit 0, `declarations 1142 axioms none lean accepted 1142 ansatz skipped export cab492f6…`
+   (10:41:42–10:51:34 PM ET); `vsm_recheck_test` on the installed pair, 1097 passed, 0 failed (10:51:34–11:02:45 PM
+   ET).
    **Group 3, `VsM.rewrite_sound`, done 2026-12-11** on `ts/unit-6`, over `VsM.RuleApplies` as it stands: one rule,
    never-build (PLAN §5), so `rules-applying 1/8`. `VsM.RuleApplies.neverBuild` holds of `(count (vector a …))`
    whose arguments are each typed in G (`VsM.AllTyped`), and `VsM.applyRule` rewrites it by `VsM.rw.neverBuild` to
