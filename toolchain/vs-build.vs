@@ -1617,6 +1617,19 @@
             (say "dev image " (.slice (sha-file (str k "/valuescript-dev.wasm")) 0 16) " beside the pair, key " key " (cache " c ")")
             true))))
 
+(defn- dev-image-child!
+  "THE LANDING'S DEV IMAGE, in its own process: `vs build --dev-image <work>` over the committed records (the stream,
+   the :redef link, the copies beside the pair and into the cache) -> true on its exit 0. A compiled program frees only
+   what an atom's write replaces, so the landing process still holds every file it read since it started, and
+   dev-image!'s whole-file copies (byform.wasm and its symtab, each read twice) are more than its slab has left after a
+   link and a speed gate. MEASURED before (2026-12-14 10:14 PM ET, the landing of 9a1914f9a95d4dc5 at 51157c1b803):
+   dev-link.log ended BYFORM-LINK DONE, and the landing died in the copy, `out of memory: no memory left in the slab,
+   building a runtime block`, rc 134, before its re-stamp and its tests. A fresh process holds only its own reads."
+  [tree w link]
+  (let [rc (run-log! [(str tree "/bin/vs") "build" "--dev-image" link] {:cwd tree} (str w "/dev-image.log"))]
+    (say "dev image (its own process, rc " rc "): " (last-line (or (file/read-file (str w "/dev-image.log")) "")))
+    (= rc 0)))
+
 (defn build
   "toolchain/vs-build's run: [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel]
    [--tests <names>] [--dev-image <work>] over the tree. --dev-image alone links only the macro image of the installed
@@ -1778,7 +1791,7 @@
           (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
           ;; THE LANDING'S OWN RECORDS: committed before the dev image, whose key is HEAD:records (land-commit-records!)
           (when (not (land-commit-records! tree w)) (System/exit 1))
-          (when (not (dev-image! tree root w link k)) (System/exit 1))
+          (when (not (dev-image-child! tree w link)) (System/exit 1))
           ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
           (when (not (restamp! tree w jobs)) (System/exit 1))
           (when (nil? tests) (System/exit 0))
