@@ -112,3 +112,10 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - one of those 6 was a wrong answer before: w5-body-has-valsym answered :nil (the widened scan left a free variable, the ground-call rule made it :none); it now answers [:or :boolean :nil]. Unit 6 may want that case: a widened cycle that leaves a free variable in a summary's result.
 - not measured: every AFTER number of the bar. Pair expected about 50 minutes from the restart.
 - blocked: nothing. needs from C: nothing.
+
+## 2:31 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 4df5b443f8 (pushed)
+- step: AFTER pair building from 4df5b443f8 plus the default flip (restarted 2:17 PM ET; harvest, then the link; expected a little after 3:00 PM ET).
+- moved, session only: a sweep now skips a member whose inputs read the same as when it last fired (the confirming sweep fires nothing). Same 395 texts, 13.9 s for the 395 definitions (14.4 s before). Not committed: it is not in the pair that is building, and rides the next build only if one is needed.
+- tried and dropped: remembering a cycle search that solved nothing, by the state's three counts. Zero hits in the four slowest definitions; every repeat search was on a changed state.
+- queued for the pair, each alone: jit_wasm 500 forms on and off (twice each), the five traced files in exact and default mode, the u1 tests, the universe mint on and off.
+- blocked: nothing. needs from C: nothing.
