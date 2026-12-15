@@ -15,9 +15,12 @@
      group 1  VsM.sound_ev: the invariant VsM.Post of what one evaluation answers — never stuck, never a stray recur,
               a value of its type, a throw only where the row throws, a heap that only grew and stays fresh
      group 2  VsM.ownership_sound, and group 5 VsM.capability_safe: VsM.keeps_ev, the relation VsM.Keeps between the
-              state an evaluation is given and the state it ends in, whatever it answers (timeout included). No rule
-              of HasType yet allocates, holds, drops or calls the host, so Keeps is the heap and the trace unchanged;
-              a rule that does widens Keeps to what it does, and proves it, in the commit that adds it
+              state an evaluation is given and the state it ends in, whatever it answers (timeout included). Keeps is
+              VsM.Ext, what the two groups need of a run and no more: no cell appears, the tally's invariant holds on
+              if it held, and every event the run adds is plain (VsM.Ev.plain: no free, no host call, no eval). From
+              the empty trace a plain trace has no free event and calls no host, so NoFreeWhileHeld and TraceWithin
+              hold of it (VsM.plain_nfwh, VsM.plain_within); no cell appears, so Balanced has nothing to reach. No rule
+              of HasType yet allocates or frees, and a rule that does widens Ext in the commit that adds it
      group 3  VsM.rewrite_sound, over VsM.RuleApplies as it stands: two rules. Never-build, by VsM.nb.sound: both
               sides evaluate the arguments alike (VsM.evArgs); the source then builds the vector and counts it, the
               target answers the count as a literal, so an answer on either side is the other's (the same outcome, the
@@ -506,19 +509,102 @@
     ;; groups 2 and 5 over HasType as it stands: what one evaluation does to the state it was given
     (def VsM.Res.state [res VsM.Res] VsM.S
       (match res ((ok v s) s) ((thrown v s) s) ((recur vs s) s) ((timeout s) s) ((noclaim why s) s) ((stuck cls s) s)))
+    ;; a plain event: no free, no host call, no eval; a plain trace is one of plain events
+    (def VsM.Ev.plain [ev VsM.Ev] Bool
+      (match ev ((free l c) false) ((host cap op args) false) ((evalIn ceiling) false) (_ true)))
+    (defrec VsM.allPlain [] (tr (List VsM.Ev)) [] Bool
+      (nil true)
+      ((cons ev t) (VsM.and (VsM.Ev.plain ev) (rec t))))
+    ;; what groups 2 and 5 need of a run, from the state s0 it was given to the state s it ends in: no cell appears,
+    ;; the tally's invariant holds on if it held, and the trace stays plain if it was
     (def VsM.Ext [s0 VsM.S, s VsM.S] Prop
-      (And (Eq (VsM.S.heap s) (VsM.S.heap s0)) (Eq (VsM.S.trace s) (VsM.S.trace s0))))
+      (And (forall [l Nat] (=> (Eq (VsM.Heap.cell (VsM.S.heap s0) l) (the (Option VsM.Cell) Option.none))
+                               (Eq (VsM.Heap.cell (VsM.S.heap s) l) (the (Option VsM.Cell) Option.none))))
+           (And (=> (VsM.TallyInv (VsM.S.heap s0)) (VsM.TallyInv (VsM.S.heap s)))
+                (=> (Eq (VsM.allPlain (VsM.S.trace s0)) true) (Eq (VsM.allPlain (VsM.S.trace s)) true)))))
     (def VsM.Keeps [s0 VsM.S, res VsM.Res] Prop (VsM.Ext s0 (VsM.Res.state res)))
 
-    (theorem VsM.Ext.refl [s VsM.S] (VsM.Ext s s) (constructor) (rfl) (rfl))
+    (theorem VsM.Ext.refl [s VsM.S] (VsM.Ext s s)
+      (constructor)
+      (next (intro l hl) (exact hl))
+      (next (constructor) (next (intro hi) (exact hi)) (next (intro hp) (exact hp))))
     (theorem VsM.Ext.trans [s1 VsM.S, s2 VsM.S, s3 VsM.S, h12 (VsM.Ext s1 s2), h23 (VsM.Ext s2 s3)] (VsM.Ext s1 s3)
-      (cases h12 (intro [ha hb]
-        (cases h23 (intro [hc hd]
-          (constructor)
-          (next (rw hc) (exact ha))
-          (next (rw hd) (exact hb)))))))
+      (cases h12 (intro [ha hr12]
+        (cases hr12 (intro [hb hc]
+          (cases h23 (intro [hd hr23]
+            (cases hr23 (intro [he hf]
+              (constructor)
+              (next (intro l hl) (exact (hd l (ha l hl))))
+              (next (constructor)
+                    (next (intro hi) (exact (he (hb hi))))
+                    (next (intro hp) (exact (hf (hc hp))))))))))))))
     (theorem VsM.tick.ext [s VsM.S, o VsM.Op] (VsM.Ext s (VsM.S.tick s o))
-      (cases s (mk [H c tr] (constructor) (rfl) (rfl))))
+      (cases s (mk [H c tr]
+        (constructor)
+        (next (intro l hl) (exact hl))
+        (next (constructor) (next (intro hi) (exact hi)) (next (intro hp) (exact hp))))))
+
+    ;; Bool's and, both ways
+    (theorem VsM.and_true [a Bool, b Bool, h (Eq (VsM.and a b) true)] (And (Eq a true) (Eq b true))
+      (cases a (false (discriminate h)) (true (constructor) (next (rfl)) (next (exact h)))))
+    (theorem VsM.true_and [a Bool, b Bool, ha (Eq a true), hb (Eq b true)] (Eq (VsM.and a b) true)
+      (rw ha) (exact hb))
+    ;; a plain trace frees nothing, so no location is dead and nothing is held after its free
+    (theorem VsM.plain_nfwh [tr (List VsM.Ev)]
+      (=> (Eq (VsM.allPlain tr) true) (Eq (VsM.nfwh tr List.nil) true))
+      (induction tr
+        (nil (intro hp) (rfl))
+        (cons [ev t ih] (intro hp)
+          (have hs (And (Eq (VsM.Ev.plain ev) true) (Eq (VsM.allPlain t) true))
+            (exact (VsM.and_true (VsM.Ev.plain ev) (VsM.allPlain t) hp)))
+          (cases hs (intro [he ht]
+            (cases ev
+              (alloc [l c] (exact (ih ht)))
+              (hold [l] (exact (ih ht)))
+              (drop [l] (exact (ih ht)))
+              (queue [l ep] (exact (ih ht)))
+              (free [l c] (discriminate he))
+              (scopeOpen [d] (exact (ih ht)))
+              (scopeClose [d] (exact (ih ht)))
+              (casWon [l ep] (exact (ih ht)))
+              (host [cap op args] (discriminate he))
+              (evalIn [ceiling] (discriminate he))))))))
+    ;; a plain event is within every grant, and so is a plain trace
+    (theorem VsM.plain_evWithin [g VsM.Grant, ev VsM.Ev, h (Eq (VsM.Ev.plain ev) true)] (Eq (VsM.evWithin g ev) true)
+      (cases ev
+        (alloc [l c] (rfl))
+        (hold [l] (rfl))
+        (drop [l] (rfl))
+        (queue [l ep] (rfl))
+        (free [l c] (discriminate h))
+        (scopeOpen [d] (rfl))
+        (scopeClose [d] (rfl))
+        (casWon [l ep] (rfl))
+        (host [cap op args] (discriminate h))
+        (evalIn [ceiling] (discriminate h))))
+    (theorem VsM.plain_within [g VsM.Grant, tr (List VsM.Ev)]
+      (=> (Eq (VsM.allPlain tr) true) (Eq (VsM.traceWithin g tr) true))
+      (induction tr
+        (nil (intro hp) (rfl))
+        (cons [ev t ih] (intro hp)
+          (have hs (And (Eq (VsM.Ev.plain ev) true) (Eq (VsM.allPlain t) true))
+            (exact (VsM.and_true (VsM.Ev.plain ev) (VsM.allPlain t) hp)))
+          (cases hs (intro [he ht]
+            (exact (VsM.true_and (VsM.evWithin g ev) (VsM.traceWithin g t) (VsM.plain_evWithin g ev he) (ih ht))))))))
+    ;; an answer's trace is the state's, reversed: a reversed plain trace is plain
+    (theorem VsM.allPlain_revAppend [xs (List VsM.Ev)]
+      (forall [acc (List VsM.Ev)]
+        (=> (Eq (VsM.allPlain xs) true) (Eq (VsM.allPlain acc) true) (Eq (VsM.allPlain (VsM.revAppend xs acc)) true)))
+      (induction xs
+        (nil (intro acc hx ha) (exact ha))
+        (cons [ev t ih] (intro acc hx ha)
+          (have hs (And (Eq (VsM.Ev.plain ev) true) (Eq (VsM.allPlain t) true))
+            (exact (VsM.and_true (VsM.Ev.plain ev) (VsM.allPlain t) hx)))
+          (cases hs (intro [he ht]
+            (exact (ih (List.cons ev acc) ht (VsM.true_and (VsM.Ev.plain ev) (VsM.allPlain acc) he ha))))))))
+    (theorem VsM.allPlain_rev [tr (List VsM.Ev), h (Eq (VsM.allPlain tr) true)] (Eq (VsM.allPlain (VsM.rev tr)) true)
+      (have h0 (Eq (VsM.allPlain (the (List VsM.Ev) List.nil)) true) (rfl))
+      (exact (VsM.allPlain_revAppend tr List.nil h h0)))
 
     (theorem VsM.Keeps.bind [t1 VsM.Ty, r VsM.Row, s0 VsM.S, res VsM.Res, k (=> VsM.V VsM.S VsM.Res),
                              hp (VsM.Post t1 r (VsM.S.heap s0) res), h (VsM.Keeps s0 res),
@@ -911,6 +997,7 @@
             (And (VsM.TallyInv (VsM.Out.heap o)) (And (VsM.NoFreeWhileHeld (VsM.Out.trace o)) (VsM.Balanced H o)))))
       (have hk (VsM.Keeps (VsM.S.mk H VsM.Cost.zero List.nil) (VsM.ev p g h s n env e (VsM.S.mk H VsM.Cost.zero List.nil)))
         (exact (VsM.keeps_ev p g h s hp n G e t r env (VsM.S.mk H VsM.Cost.zero List.nil) ht he hh)))
+      (have hp0 (Eq (VsM.allPlain (the (List VsM.Ev) List.nil)) true) (rfl))
       (simp VsM.eval)
       (revert hk)
       (generalize (VsM.ev p g h s n env e (VsM.S.mk H VsM.Cost.zero List.nil)) res)
@@ -918,28 +1005,30 @@
       (cases res
         (ok [v s1]
           (cases s1 (mk [H1 c1 tr1]
-            (cases hk (intro [hH htr]
-              (simp VsM.S.heap VsM.Res.state :at hH) (simp VsM.S.trace VsM.Res.state :at htr) (subst htr)
-              (injection heq ho) (subst ho) (rw hH)
-              (constructor)
-              (next (exact hi))
-              (next (constructor)
-                    (next (rfl))
-                    (next (intro l c hc hl hn)
-                          (have hx (Eq (the (Option VsM.Cell) Option.none) (Option.some c)) (rw (<- hn)) (exact hc))
-                          (discriminate hx))))))))
+            (cases hk (intro [hn hr]
+              (cases hr (intro [hti hpl]
+                (injection heq ho) (subst ho)
+                (constructor)
+                (next (exact (hti hi)))
+                (next (constructor)
+                      (next (exact (VsM.plain_nfwh (VsM.rev tr1) (VsM.allPlain_rev tr1 (hpl hp0)))))
+                      (next (intro l c hc hl hn0)
+                            (have hx (Eq (the (Option VsM.Cell) Option.none) (Option.some c))
+                              (rw (<- (hn l hn0))) (exact hc))
+                            (discriminate hx))))))))))
         (thrown [v s1]
           (cases s1 (mk [H1 c1 tr1]
-            (cases hk (intro [hH htr]
-              (simp VsM.S.heap VsM.Res.state :at hH) (simp VsM.S.trace VsM.Res.state :at htr) (subst htr)
-              (injection heq ho) (subst ho) (rw hH)
-              (constructor)
-              (next (exact hi))
-              (next (constructor)
-                    (next (rfl))
-                    (next (intro l c hc hl hn)
-                          (have hx (Eq (the (Option VsM.Cell) Option.none) (Option.some c)) (rw (<- hn)) (exact hc))
-                          (discriminate hx))))))))
+            (cases hk (intro [hn hr]
+              (cases hr (intro [hti hpl]
+                (injection heq ho) (subst ho)
+                (constructor)
+                (next (exact (hti hi)))
+                (next (constructor)
+                      (next (exact (VsM.plain_nfwh (VsM.rev tr1) (VsM.allPlain_rev tr1 (hpl hp0)))))
+                      (next (intro l c hc hl hn0)
+                            (have hx (Eq (the (Option VsM.Cell) Option.none) (Option.some c))
+                              (rw (<- (hn l hn0))) (exact hc))
+                            (discriminate hx))))))))))
         (recur [vs s1] (discriminate heq))
         (timeout [s1] (discriminate heq))
         (noclaim [why s1] (discriminate heq))
@@ -958,13 +1047,19 @@
       (revert hk)
       (generalize (VsM.ev p g h s n env e (VsM.S.mk H VsM.Cost.zero List.nil)) res)
       (intro hk)
+      (have hp0 (Eq (VsM.allPlain (the (List VsM.Ev) List.nil)) true) (rfl))
+      (have hw (forall [s1 VsM.S] (=> (VsM.Ext (VsM.S.mk H VsM.Cost.zero List.nil) s1)
+                                      (Eq (VsM.traceWithin g (VsM.rev (VsM.S.trace s1))) true)))
+        (intro s1 hx)
+        (cases hx (intro [hn hr] (cases hr (intro [hti hpl]
+          (exact (VsM.plain_within g (VsM.rev (VsM.S.trace s1)) (VsM.allPlain_rev (VsM.S.trace s1) (hpl hp0)))))))))
       (cases res
-        (ok [v s1] (cases s1 (mk [H1 c1 tr1] (cases hk (intro [hH htr] (simp VsM.S.trace VsM.Res.state :at htr) (subst htr) (rfl))))))
-        (thrown [v s1] (cases s1 (mk [H1 c1 tr1] (cases hk (intro [hH htr] (simp VsM.S.trace VsM.Res.state :at htr) (subst htr) (rfl))))))
-        (recur [vs s1] (cases s1 (mk [H1 c1 tr1] (cases hk (intro [hH htr] (simp VsM.S.trace VsM.Res.state :at htr) (subst htr) (rfl))))))
-        (timeout [s1] (cases s1 (mk [H1 c1 tr1] (cases hk (intro [hH htr] (simp VsM.S.trace VsM.Res.state :at htr) (subst htr) (rfl))))))
-        (noclaim [why s1] (cases s1 (mk [H1 c1 tr1] (cases hk (intro [hH htr] (simp VsM.S.trace VsM.Res.state :at htr) (subst htr) (rfl))))))
-        (stuck [cls s1] (cases s1 (mk [H1 c1 tr1] (cases hk (intro [hH htr] (simp VsM.S.trace VsM.Res.state :at htr) (subst htr) (rfl))))))))
+        (ok [v s1] (exact (hw s1 hk)))
+        (thrown [v s1] (exact (hw s1 hk)))
+        (recur [vs s1] (exact (hw s1 hk)))
+        (timeout [s1] (exact (hw s1 hk)))
+        (noclaim [why s1] (exact (hw s1 hk)))
+        (stuck [cls s1] (exact (hw s1 hk)))))
 
     ;; ── group 3: fuel, then the never-build rule ─────────────────────────────────────────────────────────────────────────
     ;; fuel: an evaluation that finished answers the same with more fuel
