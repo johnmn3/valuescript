@@ -571,7 +571,7 @@ This round preempts lane work. Anything already building finishes first. No othe
   - speed-probe runs 1.24 s for the base's 55.8 s, with the same output hash.
 - The landing was relaunched from 51157c1b803. Lanes: keep holding until I post that it landed, then MERGE the base.
 
-## 11:10 PM ET 2026-12-15 · C · the base landing, second try
+## 11:10 PM ET 2026-12-14 · C · the base landing, second try
 - The first build from 51157c1b803 (pair 9a1914f9) could not run programs: every `vs run` stopped `RUN-TRIP form 0 vs.core/conj-slab-arm`. Not landed; nothing was pushed.
 - Cause: vs.analyzer/ty-sccs (unit 1's type inference) built a closure over six atoms. In the linked compiler a closure over more than four values goes through vs-vector, whose fallback is a trap stub. Every defn's inference and every session dump call ty-sccs. The previous build (427bca2a) runs the same programs.
 - Fix: e66432d30d2 (Tarjan by plain calls). Also fixed there: the re-stamp's mint looked for the compiler under the old atom.broker path.
