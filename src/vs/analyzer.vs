@@ -30466,16 +30466,23 @@
                               (reader-map (accumulator-2 (reader-keyword "cert" "vs.cost") cert))))))
 
 ;; ── unit 7 step 6: THE RECORD CERTIFICATE (U7 §2.6, §3 step 6) — every definition a minting session compiles writes
-;; its certificate into its record. Minting: THE SESSION armed (ty-on?, boot.vs ses_open) and not the session under exec
+;; its certificate into its record. Minting: THE SESSION armed (ty-armed, boot.vs ses_open) and not the session under exec
 ;; (__vs-session-exec?, the dev image's compile and `vs run`, the pair ty-typed-sigs reads); a program compile asks for
 ;; nothing new. The rows ride the `F` dump after the type rows (ty-dump-rows); records.vs tells a certificate line from a
 ;; type text by its `cost ` prefix. Builder code keeps the rows in a vector atom (out/u1.md 10:20 AM ET 2026-12-14: conj
 ;; and disj on a set, as a value or direct, reached the ground row accconj in builder code).
+;; Minting reads ty-armed, not ty-on? (2026-12-15): inference is opt-in since 29185682d88 (VS_TYPES=1; John, "Ship it
+;; off"), and a minting session that read ty-on? wrote no `cost v1` line into any record, which gate 22 refuses (C
+;; confirmed against 29185682d88, 9:36 AM ET). With inference on, the record's core carries unit 1's facts
+;; (cost-typed-core); with it off, the core carries none and no solver runs: every receiver reads :any (§2.10 row 5)
+;; and a bound that needs a typed receiver is absent, never wrong.
 (def cost-cert-rows (atom []))
-(defn cost-minting? [] (if (ty-on?) (not (true? (vs.wasm.backend/__vs-session-exec?))) false))
-(defn cost-record-note! [qualified dnode init ns]   ;; -> nil; never throws (record-certificate catches, cost-typed-core too)
+(defn cost-minting? [] (if (deref ty-armed) (not (true? (vs.wasm.backend/__vs-session-exec?))) false))
+(defn cost-record-core [qualified dnode init ns]   ;; the record certificate's core: typed when inference is on, else untyped
+  (if (ty-on?) (cost-typed-core qualified dnode init ns) (try (cost-core-of qualified init) (catch Throwable e nil))))
+(defn cost-record-note! [qualified dnode init ns]   ;; -> nil; never throws (record-certificate catches, cost-record-core too)
   (when (cost-minting?)
-    (let [t (vs.cost.infer/record-certificate qualified (cost-typed-core qualified dnode init ns))]
+    (let [t (vs.cost.infer/record-certificate qualified (cost-record-core qualified dnode init ns))]
       (when (some? t)
         (let [rs (vs.cost.infer/cert-rows qualified t)]
           (loop [i 0 a (deref cost-cert-rows)]

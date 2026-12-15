@@ -573,6 +573,12 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    appends one `<qualified> <cost line>` row per certificate line, in the certificate's own order, after its sorted
    type rows. A program compile under exec computes nothing new. The `F` row carries a definition's facts, and a
    certificate line is told from a type text by its `cost ` prefix.
+   *Amended 2026-12-15* (C, 9:36 AM ET: "Go ahead with fix 1"): minting reads `ty-armed`, not `ty-on?`. Inference is
+   opt-in since 29185682d88 (`VS_TYPES=1`; John, "Ship it off"), and a minting session that read `ty-on?` wrote no
+   `cost v1` line into any record, so gate 22 would refuse every record. With inference on, the record's core carries
+   unit 1's facts (`cost-typed-core`). With it off, `cost-record-core` builds the core with no types and runs no solver:
+   every receiver reads `:any` (§2.10 row 5), and a bound that needs a typed receiver is absent, never wrong. A claimed
+   definition (`cost-def-cert`) still infers its own facts.
 2. **The rows, cost side** (`src/vs/cost/infer.vs`, corpus). `cert-rows`, a certificate text → its dump rows.
 3. **The record lines** (`src/vs/toolchain/records.vs`, a front source). The `F` row parse sends a `cost ` text to the
    name's cost lines, and a `cost v1` line starts them afresh, so a later form of the name replaces them. `record-text`
