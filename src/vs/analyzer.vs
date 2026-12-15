@@ -24168,13 +24168,22 @@
   (and (reader-symbol? head) (nil? (reader-symbol-ns head)) (= (reader-symbol-name head) "--vs-long-overflow")))
 (defn ovf-refuse! []
   (vs-compile-error! "--vs-long-overflow is not a form of the language: the overflow mode is the command line's option --long-overflow wrap|throw (of vs run, eval, -e, compile, test and bench), never a program's text"))
+;; THE CUT NAMES: the texts vs.core/num-incx and vs.core/num-decx key closure rows of the core, so a bare constant with that
+;; text links as the row's closure cid (THE LINK's rule (3), boot.vs lk_dsite) where the name was meant. MEASURED
+;; 2026-12-14 on L1's pair 98ba674453d81b6e: num-ovf-name,
+;; num-core-name and num-full-name here, and jit_wasm.vs's w5-ovf-checked-name?, w5-ovf-checked?, w5-range-safe-env? and
+;; w5-rung-opname, read num-incx's and num-decx's closure-row globals (globals 5286 and 5287, invoke/d1's arms for them;
+;; the clean pair 427bca2a7acd79af has neither arm). Each name is cut once, here, from a constant that names no row (a
+;; trailing space; a space never occurs in a name), as ty-prelude's keys are; jit_wasm.vs reads these two.
+(def num-incx-name (subs "vs.core/num-incx " 0 16))
+(def num-decx-name (subs "vs.core/num-decx " 0 16))
 (defn num-ovf-name [ns t]
   (if (if t (ovf-throw? ns) false)
     (cond (= t "vs.core/num-add") "vs.core/num-addx"
           (= t "vs.core/num-sub") "vs.core/num-subx"
           (= t "vs.core/num-mul") "vs.core/num-mulx"
-          (= t "vs.core/num-inc") "vs.core/num-incx"
-          (= t "vs.core/num-dec") "vs.core/num-decx"
+          (= t "vs.core/num-inc") num-incx-name
+          (= t "vs.core/num-dec") num-decx-name
           :else t)
     t))
 (defn num-core-name [ns nm]

@@ -1519,7 +1519,7 @@
       (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest")])
           (into (if (> (mp/file-size (str w "/restamp")) 0) ["--restamp" (str w "/restamp")] []))
           (into (if (wasmtime?) [] ["--aot" (str tree "/src/engine/aot/out/vs-aot")]))
-          (into ["harvest"]) (into specs)))))
+          (into ["--split" "harvest"]) (into specs)))))
 
 (defn- restamp-run!
   "THE RE-STAMP (docs/procedure.md §1 step 5): after a landing installs its pair, the pair re-mints every record it can
@@ -1703,7 +1703,18 @@
           [rc cout] (if (nil? hid)
                       [0 ""]
                       (let [r (host/proc-wait hid)
-                            log (str (file/read-file (str w "/harvest.log")) (try (file/read-file (str w "/harvest.err")) (catch Exception e "")))
+                            ;; THE SPLIT HARVEST (session-start --split): the harvest stops at its rows, then its write and
+                            ;; its close (stamps, check, the HARVEST line) each run as a fresh process of the same tool, in
+                            ;; turn, each only after the one before it ended 0: one process over every phase ran out of the
+                            ;; slab (MEASURED 2026-12-14, session-start.vs THE SPLIT HARVEST)
+                            part! (fn [mode] (host/proc-run (into host-cmd [ss "--root" root "--work" (str w "/harvest") mode])
+                                                            {:cwd root :in :null :out :file :out-file (str w "/harvest-" mode ".log")
+                                                             :err :file :err-file (str w "/harvest-" mode ".err")}))
+                            logs (fn [stem] (str (file/read-file (str w "/" stem ".log")) (try (file/read-file (str w "/" stem ".err")) (catch Exception e ""))))
+                            log0 (logs "harvest")
+                            wr (when (and (= (:exit r) 0) (contains-text? log0 "HARVEST-ROWS: ")) (part! "write"))
+                            cl (when (and wr (= (:exit wr) 0)) (part! "close"))
+                            log (str log0 (if wr (logs "harvest-write") "") (if cl (logs "harvest-close") ""))
                             hl (last (filter (fn [l] (mp/starts-with? l "HARVEST:")) (text-lines log)))
                             ok (and hl (or (contains-text? hl "stale 0")
                                            (let [i (mp/index-of hl " doubled 0" 0)] (and (>= i 0) (contains-text? (.slice hl 0 i) "stale ")))))]

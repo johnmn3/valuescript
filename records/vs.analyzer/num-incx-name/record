@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/num-incx-name
+source src/vs/analyzer.vs
+span sha256:206985d6ad7fd5b548c978ff299793fb486a80a5bfec65a765c378af9d22ce3a 51
+module value value.wasm sha256:84a3a2342e8f4e8cea7e4d15fa8b62fa704132809dcd801d57b9ce9214788167 366 kind=2
+leaf value 0 "vs.core/num-incx "
+leaf value 1 "subs"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
