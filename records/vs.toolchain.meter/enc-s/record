@@ -1,0 +1,13 @@
+vs-record 1
+name vs.toolchain.meter/enc-s
+source src/vs/toolchain/meter.vs
+span sha256:b31f42855e0be6a872f49e7fe8685e7208139ccc6cb2e40305b4a406746e31ff 254
+module fn fn.wasm sha256:8c17c6bcf7a017b59660e7eb2cc4f0d45d284c0a608d42b7a6bb5a49ed397f2e 1146 kind=1
+leaf fn 0 "mod"
+leaf fn 1 "quot"
+leaf fn 2 "values-equal"
+leaf fn 3 "less-than"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "conj"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

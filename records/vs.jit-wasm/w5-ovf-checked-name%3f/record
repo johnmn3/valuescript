@@ -1,13 +1,14 @@
 vs-record 1
 name vs.jit-wasm/w5-ovf-checked-name?
 source src/vs/jit_wasm.vs
-span sha256:350f6ec55eea8340ddc1bcfc6d80eff6650fc8c5b278089c9114df3668ac2b7b 169
-module fn fn.wasm sha256:dcbd6ad5e8d25af457de47f616c88bfaa6f24ef185db8167bb494977bb2fb1f9 851 kind=1
+span sha256:8f2d3c24f2b1b1a3eb18fe5a027a4b95f99708fe130198e0adf4bbe881a8a72d 249
+module fn fn.wasm sha256:f374e808dba993036337e7f5c86a10fb8f759f3858adecd3b6c13d9203b64dd3 895 kind=1
 leaf fn 0 "vs.core/num-addx"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/num-subx"
 leaf fn 3 "vs.core/num-mulx"
-leaf fn 4 "vs.core/num-incx"
-leaf fn 5 "vs.core/num-decx"
+leaf fn 4 "vs.analyzer/num-incx-name"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.analyzer/num-decx-name"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/in?
+source src/vs/cost/infer.vs
+span sha256:5a5cc8bfef1c818c954e49c6bc728e4e7339b81e84c3aa7df87a0115c63fea0f 640
+module fn fn.wasm sha256:405c94f155902c86fd001c4fe652ddffc301ed64f89bd8429791d57fad9942fa 524 kind=1
+module clo-bec4ed49a6356177 clo-bec4ed49a6356177.wasm sha256:bfdd566aee7085a8e2c7de00ed2ca8dd0f8ba7e49410aa406d51bd7bd7776072 345 kind=1 cid=clo-bec4ed49a6356177 capc=1 argc=1
+leaf fn 0 "clo-bec4ed49a6356177"
+leaf fn 1 "vs.cost.infer/v-some"
+leaf clo-bec4ed49a6356177 0 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

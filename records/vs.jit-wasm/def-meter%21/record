@@ -1,0 +1,33 @@
+vs-record 1
+name vs.jit-wasm/def-meter!
+source src/vs/jit_wasm.vs
+span sha256:a30a0b80aae52258b10a774bcfb95fe4b51e219a00066a1d28e8fe14e4a497ac 774
+module fn fn.wasm sha256:9858943accc5f937856668660ca732e330b626ce50de58d6581f546ffee20d4f 1878 kind=1
+module clo-739d491576b43aa6 clo-739d491576b43aa6.wasm sha256:eac6648c073c538e739d7640ced94de482c2bb05c6f05233af76a15ea7263db9 356 kind=1 cid=clo-739d491576b43aa6 capc=1 argc=0
+module clo-930516b0e19aeba6 clo-930516b0e19aeba6.wasm sha256:0b425a37548925b0f912723a6d6fbe39c34567a8a1b02e7b328993f398311593 510 kind=1 cid=clo-930516b0e19aeba6 capc=0 argc=1
+leaf fn 0 "vs.analyzer/cost-metering?"
+leaf fn 1 "nameId"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "some?"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.jit-wasm/-u5-strget"
+leaf fn 6 "vs.analyzer/cost-metered?"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 8 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "identity"
+leaf fn 12 "clo-739d491576b43aa6"
+leaf fn 13 "clo-930516b0e19aeba6"
+leaf fn 14 "try-runtime"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-rewind"
+leaf fn 16 "count"
+leaf fn 17 "nth"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf clo-739d491576b43aa6 0 "vs.toolchain.meter/inject"
+leaf clo-930516b0e19aeba6 0 "java.lang.Throwable"
+leaf clo-930516b0e19aeba6 1 "vs.core/prog-h-catch?"
+leaf clo-930516b0e19aeba6 2 "throw-error"
+inline vs.jit-wasm/def-name-id
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

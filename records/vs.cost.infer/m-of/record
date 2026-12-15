@@ -1,0 +1,13 @@
+vs-record 1
+name vs.cost.infer/m-of
+source src/vs/cost/infer.vs
+span sha256:0bfd6f06d642bc1059cfff2ec3d36cbe3732ccf69b5af5ceb893acbca1991895 96
+module fn fn.wasm sha256:117288e30d85e77e467a78f5a867972aea7b7e811b39a82121f5c1e7e5a0ad88 450 kind=1
+module clo-e1fe24d21f222f05 clo-e1fe24d21f222f05.wasm sha256:3cd97201adc5e32d1e08b3b2fb31e0a2afd280e4a5d6b1ffdd45ef9105c429fb 401 kind=1 cid=clo-e1fe24d21f222f05 capc=0 argc=2
+leaf fn 0 "clo-e1fe24d21f222f05"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "reduce"
+leaf clo-e1fe24d21f222f05 0 "nth"
+leaf clo-e1fe24d21f222f05 1 "assoc"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

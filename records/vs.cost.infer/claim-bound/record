@@ -1,0 +1,31 @@
+vs-record 1
+name vs.cost.infer/claim-bound
+source src/vs/cost/infer.vs
+span sha256:9551b1f92b548471e9189ced7725ccf6a1f5a830dd6cc6b3e338fbf25918961f 209
+module fn fn.wasm sha256:670427923bbce53d8e6ce612118825a88866f2fb9a7d8d51b75e457e8ece9e6d 1538 kind=1
+leaf fn 0 "\x02:vs.cost.infer/absent"
+leaf fn 1 "get"
+leaf fn 2 "values-not-equal"
+leaf fn 3 "seq?"
+leaf fn 4 "vs.cost.infer/v-of"
+leaf fn 5 "count"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x01quote"
+leaf fn 8 "nth"
+leaf fn 9 "\x01<="
+leaf fn 10 "vs.cost.infer/claim-lf"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "vs.cost: a claim out of syntax: "
+leaf fn 14 "pr-str"
+leaf fn 15 "str"
+leaf fn 16 "\x02:vs.cost/claim-syntax"
+leaf fn 17 "\x02:form"
+leaf fn 18 "zipmap"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+inline vs.cost.infer/bad-claim
+inline vs.cost.infer/claim-unq
+inline vs.cost.infer/m-has?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

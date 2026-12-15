@@ -1,0 +1,12 @@
+vs-record 1
+name vs.cost.infer/m-keys
+source src/vs/cost/infer.vs
+span sha256:d2d655f72e9763154e1d624aa1164702c36268145a5b8d538658d66711cb995d 62
+module fn fn.wasm sha256:997392b3331badcd96b3eca87e0d2941fda3307d7198f4cc20bc9f9e4e5710f5 418 kind=1
+module clo-54516058abde8606 clo-54516058abde8606.wasm sha256:4bf465ec7f34da029478e4beb7c93601f012b4c00cc508c8b70cee12240c46e1 398 kind=1 cid=clo-54516058abde8606 capc=0 argc=2
+leaf fn 0 "clo-54516058abde8606"
+leaf fn 1 "reduce"
+leaf clo-54516058abde8606 0 "nth"
+leaf clo-54516058abde8606 1 "conj"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

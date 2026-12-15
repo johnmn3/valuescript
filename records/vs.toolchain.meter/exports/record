@@ -1,0 +1,20 @@
+vs-record 1
+name vs.toolchain.meter/exports
+source src/vs/toolchain/meter.vs
+span sha256:f2402fbea54937108206214ccb57535b7a344e15abf87f927f9c5c0a2426bfc0 412
+module fn fn.wasm sha256:20d2f5cbb373f96a8c9069df97e36e04c3d55ab24a3b5138748fe3df346780ce 3023 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+leaf fn 2 "rem"
+leaf fn 3 "quot"
+leaf fn 4 "conj"
+leaf fn 5 "values-equal"
+leaf fn 6 "count"
+inline vs.toolchain.meter/enc-u
+inline vs.toolchain.meter/moved
+inline vs.toolchain.meter/name-end
+inline vs.toolchain.meter/put
+inline vs.toolchain.meter/put-range
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

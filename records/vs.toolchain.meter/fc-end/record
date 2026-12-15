@@ -1,0 +1,13 @@
+vs-record 1
+name vs.toolchain.meter/fc-end
+source src/vs/toolchain/meter.vs
+span sha256:291c2fe830e06a53bcdc6ba548f4d458b6a8cf5c38c17ab97e00a2baa53a5db9 377
+module fn fn.wasm sha256:c48f990ab780c1e6e06375ff4c3b5851fc1da707b8106690a2beff166874794b 2331 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+leaf fn 2 "values-equal"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-or-equal"
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

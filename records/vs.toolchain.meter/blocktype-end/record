@@ -1,0 +1,12 @@
+vs-record 1
+name vs.toolchain.meter/blocktype-end
+source src/vs/toolchain/meter.vs
+span sha256:513675a7918d9f22465e88cec35e068544e81c883937223759a5be182e998e2a 125
+module fn fn.wasm sha256:c3cb253f1fed60b37d579e6556583439efa83d857c9df37bb2bd8a8fcd7c57af 819 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-or-equal"
+leaf fn 4 "vs.toolchain.meter/leb-end"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

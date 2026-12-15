@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-t1-door-l
 source src/vs/jit_wasm.vs
-span sha256:7f41b41bdef7cdb1ede6ed20c9e5802c005d21df6111e66026849dcc345c7a5e 1090
-module fn fn.wasm sha256:fe5c919ff3db2455de13195f9dd4b0f0a9adbf592feab337484d14885dedfa43 4068 kind=1
+span sha256:3394ae3be6b1f7fd7e28aee59b05e1f5942078f21e779e9bda54cf0e2f4504fb 1272
+module fn fn.wasm sha256:aad5c680a1e5d382f8a03147efb0300255e83f6e8e4d6bf84087a3233a76a936 4309 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "values-equal"
@@ -45,7 +45,8 @@ leaf fn 38 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 39 "vs.jit.wasm-builder/wasm-buffer-sleb"
 leaf fn 40 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 41 "long"
-leaf fn 42 "vs.jit-wasm/w5-emit-long-checked"
+leaf fn 42 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 43 "vs.jit-wasm/w5-emit-long-checked"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-emit-door-x
@@ -54,6 +55,7 @@ inline vs.jit-wasm/w5-emit-hold
 inline vs.jit-wasm/w5-hold-fi
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-mmap-scratch
+inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-t1-bx-j
 inline vs.jit-wasm/w5-t1-carry-j
 inline vs.jit-wasm/w5-t1-slot-j

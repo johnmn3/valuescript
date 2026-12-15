@@ -1,0 +1,16 @@
+<
+=
+count
+ex-info
+first
+inc
+name
+nth
+str
+vs.core/rt-kvmap-own
+vs.cost.infer/certificate
+vs.cost.infer/parse-cert
+vs.cost.infer/unproved
+vs.cost.infer/v-of
+vs.macros/defn-core
+vs.macros/when-core

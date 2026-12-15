@@ -1,0 +1,8 @@
+vs-record 1
+name vs.toolchain.meter/one-leb?
+source src/vs/toolchain/meter.vs
+span sha256:6310c6eff958891d395b7b5eb5e1b358a602e24bdd722f5d7e3bb7abdaceaf87 315
+module fn fn.wasm sha256:27b05fccd2e36df3da76235f464332d0387da5de10200b45341b626440a46220 2156 kind=1
+leaf fn 0 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

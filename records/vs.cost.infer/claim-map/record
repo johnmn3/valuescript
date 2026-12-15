@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/claim-map
+source src/vs/cost/infer.vs
+span sha256:c7e083849ff5271a06224489c15df276a69864fd93c4b83195b8628ffd8ac95e 170
+module fn fn.wasm sha256:411b2ce81de82faa3eac18691e23a263eb423b08cee70bf4391a4537ca1811e2 696 kind=1
+leaf fn 0 "map?"
+leaf fn 1 "keyword?"
+leaf fn 2 "vs.core/rt-kvmap-own"
+leaf fn 3 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rowarity_get
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:da6ebb851e43fb6302dc6056bfa544ab79830b152c1ae33bc89774dad0e0f700 542
-module kbody k1.body sha256:6270838333bb7cce3855b9a3474cb04e9228234b694fef1001a0bd7de042f0c9 96 mode=k1
+module kbody k1.body sha256:ba59b28045e767db4c060a597d9edfb54d51bf1fc79537f15b3f313b3138fe6e 96 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

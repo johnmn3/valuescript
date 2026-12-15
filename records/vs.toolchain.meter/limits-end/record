@@ -1,0 +1,10 @@
+vs-record 1
+name vs.toolchain.meter/limits-end
+source src/vs/toolchain/meter.vs
+span sha256:ba7e3652ea75b6d2ccec54f5e37de91323edf254ae044a2e6f3db46e51c6c90b 96
+module fn fn.wasm sha256:7ef7dfe1e6721610ccfb6f7ff6dee304e961f1ff04ef510d97d3b88c42f5dab7 569 kind=1
+leaf fn 0 "vs.toolchain.meter/leb-end"
+leaf fn 1 "nth"
+leaf fn 2 "odd?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

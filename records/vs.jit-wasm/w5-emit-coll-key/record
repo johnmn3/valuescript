@@ -2,22 +2,20 @@ vs-record 1
 name vs.jit-wasm/w5-emit-coll-key
 source src/vs/jit_wasm.vs
 span sha256:ac1c44fe43cc9749235d751fc9f22ccf32e8ae382d4de9775adb1b693e5f5869 387
-module fn fn.wasm sha256:7c1ad0c38e371d4ba6c8136b046b337152fc76cfb432c62f84a82fdcab23723d 1753 kind=1
+module fn fn.wasm sha256:032df49412ab33f50c18028b43252a52df51dfa3c62e92e000a283d25f33aaee 1430 kind=1
 leaf fn 0 "vs.jit-wasm/coll-base"
 leaf fn 1 "values-equal"
 leaf fn 2 "kind"
 leaf fn 3 "vs.jit-wasm/ir-get"
 leaf fn 4 "vs.jit-wasm/emit-ir-node"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 6 "vs.core/rt-drop-own"
-leaf fn 7 "vs.jit-wasm/rt-pos-enter"
-leaf fn 8 "vs.jit-wasm/w5-emit-typed-node"
-leaf fn 9 "vs.jit-wasm/w5-ah-hook"
-leaf fn 10 "vs.jit-wasm/rt-pos-leave"
-leaf fn 11 "vs.jit-wasm/emit-gap"
-leaf fn 12 "\x02:ok"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 6 "vs.jit-wasm/rt-pos-enter"
+leaf fn 7 "vs.jit-wasm/w5-emit-typed-node"
+leaf fn 8 "vs.jit-wasm/w5-ah-hook"
+leaf fn 9 "vs.jit-wasm/rt-pos-leave"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "\x02:ok"
 inline vs.jit-wasm/w2-str-lit?
 inline vs.jit-wasm/w5-emit-typed
-inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

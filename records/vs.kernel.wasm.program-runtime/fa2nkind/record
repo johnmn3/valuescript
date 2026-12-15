@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2nkind
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9f9759a9f9b07d6f5ad153c6eb5582f5efbcf19ce732d3504eb5843dd14ab200 79
-module kbody k1.body sha256:022bdf3135907463618f75758b851bbdb90793fe4b9317acfb1a0d06fcba10b4 10 mode=k1
+module kbody k1.body sha256:2192b2525aad49cdc4221660e1df7678190d55fba149b0bdb001426df381bbf1 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-nkind"
 layout kernel

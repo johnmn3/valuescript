@@ -1,0 +1,25 @@
+vs-record 1
+name vs.cost.infer/cert-lines
+source src/vs/cost/infer.vs
+span sha256:c9eee71e5cb39a136197933487a4577a443804681eaf27a4021de8dc131cf82c 288
+module fn fn.wasm sha256:2aa2be47ac3dd5fa14535180349ad1ed6710aaa7c2a5538cb4abed2bc0e37f69 521 kind=1
+module clo-76db985e781d6235 clo-76db985e781d6235.wasm sha256:75aeedf935c91cb269acb936580c91b549692d8fd29c2de8f1cc45d0652f78c0 1031 kind=1 cid=clo-76db985e781d6235 capc=0 argc=1
+module clo-3d45c3bd4fb50909 clo-3d45c3bd4fb50909.wasm sha256:b14eebeef6234356497681340ea7f812e6ebbf1eb3e26ad30d9bcdc17e366acb 782 kind=1 cid=clo-3d45c3bd4fb50909 capc=0 argc=1
+leaf fn 0 "clo-76db985e781d6235"
+leaf fn 1 "clo-3d45c3bd4fb50909"
+leaf fn 2 "\x0a"
+leaf fn 3 "vs.cost.infer/s-split"
+leaf fn 4 "vs.cost.infer/v-map"
+leaf fn 5 "vs.cost.infer/v-remove"
+leaf clo-76db985e781d6235 0 "count"
+leaf clo-76db985e781d6235 1 "subs"
+leaf clo-76db985e781d6235 2 " \x09\x0d\x0a"
+leaf clo-76db985e781d6235 3 "values-equal"
+leaf clo-3d45c3bd4fb50909 0 "count"
+leaf clo-3d45c3bd4fb50909 1 "less-than"
+leaf clo-3d45c3bd4fb50909 2 "\x0d"
+leaf clo-3d45c3bd4fb50909 3 "subs"
+leaf clo-3d45c3bd4fb50909 4 "values-equal"
+inline vs.cost.infer/s-blank?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

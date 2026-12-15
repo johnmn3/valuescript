@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-cx-keep-ps
 source src/vs/jit_wasm.vs
 span sha256:3833ef54ed9ccf4a65da6a5173521c7988e4de2d213fd3f4dd2ddef0b2df6ec5 172
-module fn fn.wasm sha256:09756180a8ea7026c52f4303b873f0d09ba959c02368297767ce98dd8a3abd7a 2955 kind=1
+module fn fn.wasm sha256:0175cd32d14c6440127f6aef43d4cc55be28a8ea834be6857868004d46d9cd25 3303 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
 leaf fn 2 "lookup-value"
@@ -10,8 +10,14 @@ leaf fn 3 "count"
 leaf fn 4 "greater-or-equal"
 leaf fn 5 "vs.jit-wasm/emit-gap"
 leaf fn 6 "nth"
-leaf fn 7 "vs.jit-wasm/w5-emit-cx-keep"
+leaf fn 7 "vs.jit.wasm-builder/local-get"
+leaf fn 8 "vs.jit.wasm-builder/i32-const"
+leaf fn 9 "vs.jit-wasm/windex"
+leaf fn 10 "vs.jit-wasm/w5-env-get"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-drop"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/w5-emit-cx-keep
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

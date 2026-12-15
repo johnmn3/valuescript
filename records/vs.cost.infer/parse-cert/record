@@ -1,0 +1,65 @@
+vs-record 1
+name vs.cost.infer/parse-cert
+source src/vs/cost/infer.vs
+span sha256:f4e7b46fa54083a9df92e049efe21356e42d9b5de15fc46e050f7f3959b98965 1465
+module fn fn.wasm sha256:a17a9cc348fb989324cb614b2400f5ce276893bc10e7648734f9ebfffbe71ea2 601 kind=1
+module clo-7bdd7f87716a12e0 clo-7bdd7f87716a12e0.wasm sha256:6169cae1876dc9900d1333dc6510953e135aa0a2bfda96d80023331de153ad29 4591 kind=1 cid=clo-7bdd7f87716a12e0 capc=1 argc=2
+module clo-b8f205c07025649d clo-b8f205c07025649d.wasm sha256:fa36255b2236cd747aa3d14a2c96887f2e6471e31b29e8814985ffafb733b9cd 439 kind=1 cid=clo-b8f205c07025649d capc=2 argc=0
+leaf fn 0 "clo-7bdd7f87716a12e0"
+leaf fn 1 "\x02:lp"
+leaf fn 2 "\x02:callees"
+leaf fn 3 "\x02:claims"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "zipmap"
+leaf fn 6 "vs.cost.infer/cert-lines"
+leaf fn 7 "reduce"
+leaf clo-7bdd7f87716a12e0 0 "vs.cost.infer/cert-line"
+leaf clo-7bdd7f87716a12e0 1 "nth"
+leaf clo-7bdd7f87716a12e0 2 "identity"
+leaf clo-7bdd7f87716a12e0 3 " "
+leaf clo-7bdd7f87716a12e0 4 "vs.cost.infer/s-split"
+leaf clo-7bdd7f87716a12e0 5 "count"
+leaf clo-7bdd7f87716a12e0 6 "clo-b8f205c07025649d"
+leaf clo-7bdd7f87716a12e0 7 "v1"
+leaf clo-7bdd7f87716a12e0 8 "values-equal"
+leaf clo-7bdd7f87716a12e0 9 "subs"
+leaf clo-7bdd7f87716a12e0 10 "resources="
+leaf clo-7bdd7f87716a12e0 11 "less-or-equal"
+leaf clo-7bdd7f87716a12e0 12 "axioms="
+leaf clo-7bdd7f87716a12e0 13 "\x02:resources"
+leaf clo-7bdd7f87716a12e0 14 ","
+leaf clo-7bdd7f87716a12e0 15 "\x02:axioms"
+leaf clo-7bdd7f87716a12e0 16 "assoc"
+leaf clo-7bdd7f87716a12e0 17 "cir"
+leaf clo-7bdd7f87716a12e0 18 "\x02:cir"
+leaf clo-7bdd7f87716a12e0 19 "read-string"
+leaf clo-7bdd7f87716a12e0 20 "lp"
+leaf clo-7bdd7f87716a12e0 21 "\x02:lp"
+leaf clo-7bdd7f87716a12e0 22 "get"
+leaf clo-7bdd7f87716a12e0 23 "vs.cost.infer/lf-of"
+leaf clo-7bdd7f87716a12e0 24 "bound"
+leaf clo-7bdd7f87716a12e0 25 "blocks"
+leaf clo-7bdd7f87716a12e0 26 "\x02:bound"
+leaf clo-7bdd7f87716a12e0 27 "vs.cost.infer/claim-kws"
+leaf clo-7bdd7f87716a12e0 28 "lookup-value"
+leaf clo-7bdd7f87716a12e0 29 "keyword"
+leaf clo-7bdd7f87716a12e0 30 "kept"
+leaf clo-7bdd7f87716a12e0 31 "\x02:kept"
+leaf clo-7bdd7f87716a12e0 32 "callee"
+leaf clo-7bdd7f87716a12e0 33 "\x02:callees"
+leaf clo-7bdd7f87716a12e0 34 "vs.core/rt-kvmap-own"
+leaf clo-7bdd7f87716a12e0 35 "claim"
+leaf clo-7bdd7f87716a12e0 36 "vs.cost.infer/claim-of"
+leaf clo-7bdd7f87716a12e0 37 "\x02:claims"
+leaf clo-7bdd7f87716a12e0 38 "conj"
+leaf clo-7bdd7f87716a12e0 39 "none"
+leaf clo-7bdd7f87716a12e0 40 "\x02:none"
+leaf clo-7bdd7f87716a12e0 41 "vs.cost.infer/s-long"
+leaf clo-b8f205c07025649d 0 "count"
+leaf clo-b8f205c07025649d 1 "subs"
+inline vs.cost.infer/conj-at
+inline vs.cost.infer/kw-of
+inline vs.cost.infer/s-index
+inline vs.cost.infer/s-starts?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

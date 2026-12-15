@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w3-emit-coreop
 source src/vs/jit_wasm.vs
 span sha256:90bde084dd886cba28ba17717d64ee1c715bf2c40910fa27f99477fb151a05f6 5627
-module fn fn.wasm sha256:4cad13ee38fc38d17ce852936307d4d57de016b09ae3e3ab082bcc82d482d267 4439 kind=1
+module fn fn.wasm sha256:288a44dbeb66bf90452bd5d75341dc55283416cea3f24714b7f98f35e933ad0b 3135 kind=1
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -16,12 +16,12 @@ leaf fn 9 "vs.jit-wasm/reader-base"
 leaf fn 10 "vs.jit-wasm/w6-mt-host"
 leaf fn 11 "vs.jit-wasm/emit-ir-node"
 leaf fn 12 "vector"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 14 "vs.core/rt-drop-own"
-leaf fn 15 "vs.jit-wasm/w2-emit-elem"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "vs.jit-wasm/w3-emit-key-off"
-leaf fn 18 "slot"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 14 "vs.jit-wasm/w2-emit-elem"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "vs.jit-wasm/w3-emit-key-off"
+leaf fn 17 "slot"
+leaf fn 18 "vs.jit.wasm-builder/local-get"
 leaf fn 19 "vs.jit-wasm/w5-env-get"
 leaf fn 20 "vs.jit-wasm/w3-emit-arg-off"
 inline vs.jit-wasm/call-arg
@@ -29,7 +29,5 @@ inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w3-coreop-keypos
-inline vs.jit.wasm-builder/local-get
-inline vs.jit.wasm-builder/wasm-buffer-call
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

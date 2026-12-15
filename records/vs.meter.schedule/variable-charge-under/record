@@ -1,0 +1,14 @@
+vs-record 1
+name vs.meter.schedule/variable-charge-under
+source src/vs/meter/schedule.vs
+span sha256:6ceef6b3f67470710b63b2976bfb801146b984fa56332130b69e5e5480f2a0b6 561
+module fn fn.wasm sha256:6db915c26cce403060a9681428d073a27f4534a47b94a0611a549183c2a88737 556 kind=1
+leaf fn 0 "\x02:s1"
+leaf fn 1 "get"
+leaf fn 2 "\x02:s0"
+leaf fn 3 "\x02:per-unit"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+inline vs.meter.schedule/cost-under
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

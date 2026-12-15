@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/all-distinct?
+source src/vs/cost/infer.vs
+span sha256:e8b4cf09c710580bf2a6eddd3ffcc1947e8d6815943f580ca53a194b55bd46f1 327
+module fn fn.wasm sha256:36cfa6c8e94be8c097303e478ec43a2c19358641b943bcd96670a4f2d22d1496 763 kind=1
+leaf fn 0 "vec"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,16 +2,16 @@ vs-record 1
 name vs.jit-wasm/w5-range-safe-env?
 source src/vs/jit_wasm.vs
 span sha256:beae8a2314111a0f205ac0b9101ffa2264225d56e6c1bf1683dca2b2e7778dd2 965
-module fn fn.wasm sha256:2ad2801b3207377be8a3ce614550ea0f1ad358a446f33e3323ddc20b4ae63ce5 5275 kind=1
+module fn fn.wasm sha256:ec845db4a7909f59cc973afbc758d5f142960e732840d69c076de39e6937bec0 5301 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.core/num-addx"
 leaf fn 3 "vs.core/num-subx"
 leaf fn 4 "vs.core/num-mulx"
-leaf fn 5 "vs.core/num-incx"
-leaf fn 6 "vs.core/num-decx"
-leaf fn 7 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 8 "lookup-value"
+leaf fn 5 "vs.analyzer/num-incx-name"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.analyzer/num-decx-name"
+leaf fn 8 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 9 "deref"
 leaf fn 10 "vs.jit-wasm/w5-f3-read-mask"
 leaf fn 11 "reset!"

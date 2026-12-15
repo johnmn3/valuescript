@@ -1,0 +1,12 @@
+vs-record 1
+name vs.meter.schedule/text-before?
+source src/vs/meter/schedule.vs
+span sha256:ab2fdfb6d6cd497685befd709ffab66f7f2159129c865cba251e61c54fb3383f 360
+module fn fn.wasm sha256:4d0e6f983a323a1b4a29cf296c7f3afe6cb8a708731a4a32d08cc4661d6c61f4 822 kind=1
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "less-than"
+leaf fn 3 "charCodeAt"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

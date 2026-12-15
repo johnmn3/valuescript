@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/cost-cert-rows
+source src/vs/analyzer.vs
+span sha256:2f7bb91b1705118cfbb42f7ed28cc612b426182e5379ac8ad195b523fbe085ee 30
+module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+leaf value 0 "atom"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

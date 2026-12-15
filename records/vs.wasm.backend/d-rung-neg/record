@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-rung-neg
 source src/vs/wasm/backend.vs
-span sha256:1450b6f06a1f51cfa04abf65992004f44c981848de1adaf7604ce598c40c4e84 660
-module fn fn.wasm sha256:fe64f127891cc4f1d728b531412bb702ac98520ed893113d7cd2b998e1f195b5 953 kind=1
+span sha256:b675a3d80d61424623788ee42c31301fb93163759b9972c6636c3cc5d0b28f0e 721
+module fn fn.wasm sha256:3f0b7b116f602df96f6024eda54ba8e9338a6a7f7d571d6d07d4510f7cf96430 953 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"

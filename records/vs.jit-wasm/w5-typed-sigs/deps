@@ -1,5 +1,6 @@
 deref
 nil?
+some?
+vs.analyzer/ty-typed-sigs
 vs.jit-wasm/w5-typed-sigs-fn
 vs.macros/defn-core
-vs.macros/or-core

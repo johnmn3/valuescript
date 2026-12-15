@@ -1,0 +1,22 @@
+vs-record 1
+name vs.toolchain.meter/valtypes-end
+source src/vs/toolchain/meter.vs
+span sha256:4fd0d690090155d451025211a2afee907f08094b7f9952230d33c508dd162ad7 330
+module fn fn.wasm sha256:d144889cc3d3cd545d1a42d2a31fd82cd7b805be5c72da08fa2e46379807f044 1440 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:at"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.toolchain.meter: "
+leaf fn 6 "a type the injector does not read"
+leaf fn 7 "str"
+leaf fn 8 "\x02:vs.meter/refused"
+leaf fn 9 "\x02:why"
+leaf fn 10 "assoc"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+inline vs.toolchain.meter/refuse
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,11 +1,10 @@
 vs-record 1
 name vs.cost.infer/num-type?
 source src/vs/cost/infer.vs
-span sha256:486bba219ebd34b90fbbfc1e807c28bc3143dee530f1448e51d41904554ece3c 56
-module fn fn.wasm sha256:a7e54c1814f3900adfd3935207478642cd17c56521c1b834f51ff0f724b0db8c 387 kind=1
+span sha256:ffb323ff1760a52e58e4a39a457e0e9b8e75cb8da4159716e5906374b0d68e7c 56
+module fn fn.wasm sha256:1c4bbd24a4a49a9ddb6ee5f28ce46332b4e7ff7c89d2af912105957f3959c370 469 kind=1
 leaf fn 0 ":long"
-leaf fn 1 ":double"
-leaf fn 2 "set"
-leaf fn 3 "contains?"
-layout none
+leaf fn 1 "values-equal"
+leaf fn 2 ":double"
+layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

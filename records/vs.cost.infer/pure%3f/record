@@ -1,11 +1,11 @@
 vs-record 1
 name vs.cost.infer/pure?
 source src/vs/cost/infer.vs
-span sha256:32ae7d5ff2d511a606ea145b9c4fad3f52384dd582e08a3a8db86a34e24d1d1b 267
-module fn fn.wasm sha256:0951dc89a4d92de0f3f0dfc684cf470453d494589c3b8e3004ebba442e8d5270 418 kind=1
+span sha256:4fc5a7f761dc42451158e5df01ea82ae19cbe76299a147a844dff4d383da7f0f 281
+module fn fn.wasm sha256:6140a75a9c882de24ed507167ea2dd431cc57ccdcf5976fb00d032d0168e5072 434 kind=1
 module clo-e6d1f354c192a2ea clo-e6d1f354c192a2ea.wasm sha256:28d506a4dd230f2d6f198bbf9a365f7ec63deb6058685e8f0aa69515e0eb08df 1000 kind=1 cid=clo-e6d1f354c192a2ea capc=1 argc=1
 leaf fn 0 "clo-e6d1f354c192a2ea"
-leaf fn 1 "every?"
+leaf fn 1 "vs.cost.infer/v-every?"
 leaf clo-e6d1f354c192a2ea 0 "nth"
 leaf clo-e6d1f354c192a2ea 1 "\x02:any"
 leaf clo-e6d1f354c192a2ea 2 "values-equal"

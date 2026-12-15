@@ -1,48 +1,22 @@
 vs-record 1
 name vs.analyzer/ty-sccs
 source src/vs/analyzer.vs
-span sha256:4779366d91400e840b058ad4410c3dfa78d39f0b58dac5640dda17cf4df77df4 1170
-module fn fn.wasm sha256:524bf43c564c4e7324bb75762e2e6ae58fd2b2c6dacf69c14a24c322b59ee261 1527 kind=1
-module clo-8adb303c0332247c clo-8adb303c0332247c.wasm sha256:9abdcc158698c7c6670d0c598217c39073ff81b3df1311470008ceb3e9c6dd56 2966 kind=1 cid=clo-8adb303c0332247c capc=1 argc=1
-module clo-5998f5551bd16bf4 clo-5998f5551bd16bf4.wasm sha256:985757e127bea1bcca8711118c051fe197c349190ea04193c49bce5a42f12e85 400 kind=1 cid=clo-5998f5551bd16bf4 capc=0 argc=1
-leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "atom"
-leaf fn 2 "vector"
-leaf fn 3 "conj"
-leaf fn 4 "identity"
-leaf fn 5 "clo-8adb303c0332247c"
-leaf fn 6 "vs.core/rt-kvec?"
-leaf fn 7 "count"
-leaf fn 8 "seq"
-leaf fn 9 "first"
+span sha256:c1c7c7eb5669660efb5ddc7a3e13af15e031976460562e3d2c698086629d0072 389
+module fn fn.wasm sha256:f6d660bdd33c41368cdb589d6a879e565a37c48cfc61d4e4277098fd0179333f 929 kind=1
+leaf fn 0 "\x02:index"
+leaf fn 1 "\x02:low"
+leaf fn 2 "\x02:stack"
+leaf fn 3 "\x02:on"
+leaf fn 4 "\x02:out"
+leaf fn 5 "\x02:ctr"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "zipmap"
+leaf fn 8 "atom"
+leaf fn 9 "count"
 leaf fn 10 "nth"
 leaf fn 11 "deref"
 leaf fn 12 "get"
-leaf fn 13 "next"
-leaf clo-8adb303c0332247c 0 "vs.core/rt-win-open"
-leaf clo-8adb303c0332247c 1 "vs.core/rt-win-q1"
-leaf clo-8adb303c0332247c 2 "vs.core/rt-win-q2"
-leaf clo-8adb303c0332247c 3 "nth"
-leaf clo-8adb303c0332247c 4 "assoc"
-leaf clo-8adb303c0332247c 5 "lookup-value"
-leaf clo-8adb303c0332247c 6 "deref"
-leaf clo-8adb303c0332247c 7 "vs.core/prog-h-state-swap-stmt4"
-leaf clo-8adb303c0332247c 8 "clo-5998f5551bd16bf4"
-leaf clo-8adb303c0332247c 9 "vs.core/prog-h-state-swap-stmt2"
-leaf clo-8adb303c0332247c 10 "conj"
-leaf clo-8adb303c0332247c 11 "vs.core/prog-h-state-swap-stmt3"
-leaf clo-8adb303c0332247c 12 "get"
-leaf clo-8adb303c0332247c 13 "vs.core/rt-kvec?"
-leaf clo-8adb303c0332247c 14 "count"
-leaf clo-8adb303c0332247c 15 "seq"
-leaf clo-8adb303c0332247c 16 "first"
-leaf clo-8adb303c0332247c 17 "clo-8adb303c0332247c"
-leaf clo-8adb303c0332247c 18 "min"
-leaf clo-8adb303c0332247c 19 "swap!"
-leaf clo-8adb303c0332247c 20 "next"
-leaf clo-8adb303c0332247c 21 "values-equal"
-leaf clo-8adb303c0332247c 22 "vs.core/rt-supersede"
-leaf clo-8adb303c0332247c 23 "reset!"
-inline vs.analyzer/ty-take
+leaf fn 13 "vs.analyzer/ty-scc-visit!"
+inline vs.analyzer/ty-scc-get
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

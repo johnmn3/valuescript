@@ -1,12 +1,12 @@
 vs-record 1
 name vs.cost.infer/sized
 source src/vs/cost/infer.vs
-span sha256:a5b9014ebc55c9c14a8b4ad8ec6586c53c45274908cfc4dc54542efe95750a03 355
-module fn fn.wasm sha256:18f78080231e48ae22352d8690bdf9974f4ae2a7abbb836cba4dde2bb3bd9a59 1504 kind=1
+span sha256:0e661ef888a9648c0f15d50b885d1535be045a4b299edfd2fe79b6184d24cf78 343
+module fn fn.wasm sha256:05b01fd576019c4ca548abbc3eec5b96e6fa5379bd0e88d2a861cb400016b53d 1512 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:var"
 leaf fn 2 "values-equal"
-leaf fn 3 "contains?"
+leaf fn 3 "vs.cost.infer/in?"
 leaf fn 4 "vs.core/rt-vec-lit"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "vs.cost.infer/lf"

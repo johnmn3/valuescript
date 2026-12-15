@@ -1,6 +1,3 @@
-+
-get
-map
-reduce
 vs.macros/defn-core
+vs.meter.schedule/frame-bytes-under
 vs.meter.schedule/sigma-v1

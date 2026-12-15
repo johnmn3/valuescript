@@ -1,5 +1,5 @@
 =
 clojure.core/nth
-concat
+vs.cost.infer/v-cat
 vs.macros/case-core
 vs.macros/defn-core

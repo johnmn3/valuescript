@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sst_read
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2e1f97504129b39d73d296f16c537149502108c9077d05dc137860e3651967eb 408
-module kbody k1.body sha256:e47cafc814ea049b3ba182bac96488919597e1daec075456a3bc8800c870988e 176 mode=k1
+module kbody k1.body sha256:c3513489882f962f5e6b05711b66bfa81d587717cc0e4e6b0bcd3f6825221d78 176 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

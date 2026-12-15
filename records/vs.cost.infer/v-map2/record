@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/v-map2
+source src/vs/cost/infer.vs
+span sha256:e509dbc7cf3cb5f06e5e9a945dd722708e000781c3122f1aaba6252aad868833 222
+module fn fn.wasm sha256:50e7a5a04364857d381a7ee380cafca6a45e702d922e442b721db6a849951669 776 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "conj"
+leaf fn 3 "vs.core/rt-supersede"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

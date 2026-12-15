@@ -1,0 +1,10 @@
+vs-record 1
+name vs.toolchain.meter/enc-u
+source src/vs/toolchain/meter.vs
+span sha256:4b11f5e852c74e1ca179f70facf647f40e2067bb7139141852e8dc31c9c4ce00 189
+module fn fn.wasm sha256:2fc617bb77c48d78640d4bf690a3062107cda5abb7da99020d544e312a074d77 641 kind=1
+leaf fn 0 "rem"
+leaf fn 1 "quot"
+leaf fn 2 "conj"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

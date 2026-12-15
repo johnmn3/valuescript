@@ -1,0 +1,8 @@
+vs-record 1
+name vs.toolchain.meter/name-name
+source src/vs/toolchain/meter.vs
+span sha256:02ee5f270f9e47e81f1bd485079c8c841d457df824f0e309f35e11722e0b6896 42
+module value value.wasm sha256:ad0742e90f063cb287db0291122d126a95228bbb6282f72302c9a64ece077e97 367 kind=2
+leaf value 0 "vs.core/rt-vec-lit"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,42 @@
+vs-record 1
+name vs.toolchain.meter/payload
+source src/vs/toolchain/meter.vs
+span sha256:f58f5245e267e2d3a0c70e6e37c63632d61d8d7c6d10c3adb5bcca559a8cc42f 1106
+module fn fn.wasm sha256:c7fa070711166fd23275f9989901066f781d17bf413fa74b3f70b37213faebe7 5741 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "conj"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "rem"
+leaf fn 6 "quot"
+leaf fn 7 "vs.toolchain.meter/leb-end"
+leaf fn 8 "count"
+leaf fn 9 "vs.toolchain.meter/globals"
+leaf fn 10 "vs.toolchain.meter/exports"
+leaf fn 11 "\x02:at"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "vs.toolchain.meter: "
+leaf fn 14 "an element section"
+leaf fn 15 "str"
+leaf fn 16 "\x02:vs.meter/refused"
+leaf fn 17 "\x02:why"
+leaf fn 18 "assoc"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.toolchain.meter/meter-code"
+leaf fn 22 "vs.toolchain.meter/vs-pos-name"
+leaf fn 23 "lookup-value"
+leaf fn 24 "vs.toolchain.meter/name-is?"
+leaf fn 25 "a vs.pos section before the code"
+leaf fn 26 "vs.toolchain.meter/vspos"
+leaf fn 27 "vs.toolchain.meter/name-name"
+leaf fn 28 "a name section"
+inline vs.toolchain.meter/enc-u
+inline vs.toolchain.meter/moved
+inline vs.toolchain.meter/put
+inline vs.toolchain.meter/put-range
+inline vs.toolchain.meter/refuse
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

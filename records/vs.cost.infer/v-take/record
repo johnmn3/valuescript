@@ -1,0 +1,10 @@
+vs-record 1
+name vs.cost.infer/v-take
+source src/vs/cost/infer.vs
+span sha256:4f5ee5d3c1ac6866e55bae41c60ab9671785fcc1c9c5158c0224309f0d7f735c 128
+module fn fn.wasm sha256:e737b4f15a5c17d8622706fa8f5214cc5a1940e65cda215949f62b9956b18767 585 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "conj"
+leaf fn 2 "vs.core/rt-supersede"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

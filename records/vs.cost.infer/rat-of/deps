@@ -1,7 +1,7 @@
-clojure.string/index-of
 inc
 nil?
-parse-long
 subs
 vs.cost.infer/rat
+vs.cost.infer/s-index
+vs.cost.infer/s-long
 vs.macros/defn-core

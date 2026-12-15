@@ -2,25 +2,27 @@ vs-record 1
 name vs.jit-wasm/w5-typed-sig
 source src/vs/jit_wasm.vs
 span sha256:2a8c2bfafaeffc7263b312bf3dbdb645b18321a04b08301f0cf343ef99e4cf2a 803
-module fn fn.wasm sha256:655706666e63cc27cb540bd8fe89f1139a83e65b79ff15bd67d20f9246c16425 2801 kind=1
+module fn fn.wasm sha256:2fe7d832f154454032765f0af3f4089029200f973e132e64fa806716b8e772de 2792 kind=1
 leaf fn 0 "values-not-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-typed-sigs-fn"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
-leaf fn 5 "args"
-leaf fn 6 "vs.jit-wasm/ir-get"
-leaf fn 7 "vs.jit-wasm/ir-count"
-leaf fn 8 "count"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.jit-wasm/w5-rung-mt"
-leaf fn 11 "long"
-leaf fn 12 "double"
-leaf fn 13 "conj"
-leaf fn 14 "vs.core/rt-supersede"
-leaf fn 15 "nth"
-leaf fn 16 "any"
-leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 5 "some?"
+leaf fn 6 "vs.analyzer/ty-typed-sigs"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf fn 10 "count"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.jit-wasm/w5-rung-mt"
+leaf fn 13 "long"
+leaf fn 14 "double"
+leaf fn 15 "conj"
+leaf fn 16 "vs.core/rt-supersede"
+leaf fn 17 "nth"
+leaf fn 18 "any"
+leaf fn 19 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-typed-arg-name

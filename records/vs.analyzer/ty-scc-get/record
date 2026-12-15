@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-scc-get
+source src/vs/analyzer.vs
+span sha256:90501ce4903f901dacd21b63b189e864b489bc351ce8388298a85ad2b3f1bbdc 53
+module fn fn.wasm sha256:50090b0db0175c1d394468fe29e964d4794f877ad1ab0c873246bbf13b70c3e3 357 kind=1
+leaf fn 0 "deref"
+leaf fn 1 "get"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

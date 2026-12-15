@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/cost-record-note!
+source src/vs/analyzer.vs
+span sha256:fb04e410c45d7ab509f3249104c41d49696f19dc9cf9e1415b7ad6a4fc95aef2 482
+module fn fn.wasm sha256:003527d6a5a89cb3fb2929254f7ca18a5b5160a4b7d38609d14ba01eda13d314 1728 kind=1
+leaf fn 0 "vs.analyzer/ty-armed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-mode"
+leaf fn 4 "values-equal"
+leaf fn 5 "VS_TYPES"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 10 "true?"
+leaf fn 11 "vs.analyzer/cost-typed-core"
+leaf fn 12 "vs.cost.infer/record-certificate"
+leaf fn 13 "some?"
+leaf fn 14 "vs.cost.infer/cert-rows"
+leaf fn 15 "vs.analyzer/cost-cert-rows"
+leaf fn 16 "count"
+leaf fn 17 "nth"
+leaf fn 18 "conj"
+inline vs.analyzer/cost-minting?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

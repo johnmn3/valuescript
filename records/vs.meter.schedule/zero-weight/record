@@ -1,8 +1,8 @@
 vs-record 1
 name vs.meter.schedule/zero-weight
 source src/vs/meter/schedule.vs
-span sha256:05d9743248c88ce7e9938d86d546ae36aad1a119501f386e7c9ae5dc16b3f234 94
-module value value.wasm sha256:aab081ae8d8e161892e47e5d8bc94d051c66e742ca792791f1cdb4f192556e89 454 kind=2
+span sha256:00b41ca27a21848ae0c3b960e109c0d7ce62a391b0bff1c1cb1b50b606f0f0e6 93
+module value value.wasm sha256:3cd6c546c5fe8aa121c9f029ade202ab855c00d40b2b62f062633eb81ea298d7 441 kind=2
 leaf value 0 "nop"
 leaf value 1 "drop"
 leaf value 2 "block"
@@ -11,6 +11,5 @@ leaf value 4 "unreachable"
 leaf value 5 "return"
 leaf value 6 "else"
 leaf value 7 "end"
-leaf value 8 "set"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

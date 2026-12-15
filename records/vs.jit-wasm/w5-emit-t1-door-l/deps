@@ -1,4 +1,5 @@
 <
+=
 >=
 vs.jit-wasm/-wcoff
 vs.jit-wasm/call-arg
@@ -14,6 +15,8 @@ vs.jit-wasm/w5-emit-long-test
 vs.jit-wasm/w5-hold-fi
 vs.jit-wasm/w5-i64-const
 vs.jit-wasm/w5-mmap-scratch
+vs.jit-wasm/w5-op
+vs.jit-wasm/w5-range-safe-env?
 vs.jit-wasm/w5-t1-bx-j
 vs.jit-wasm/w5-t1-carry-j
 vs.jit-wasm/w5-t1-slot-j

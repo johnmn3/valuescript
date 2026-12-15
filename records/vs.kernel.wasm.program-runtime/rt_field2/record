@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_field2
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7a8efa4fd6832843b5afdb506aba07c139b00be3a90215595d524b05b814418e 416
-module kbody k1.body sha256:4026e93509e31899caba8f723595fbed8760325537947cd11320903065238107 79 mode=k1
+module kbody k1.body sha256:b0a9f9867ce64255ea71313278dcebdcb6e3790c8d3fc156bfae72c25c30b272 79 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-field2"
 layout kernel

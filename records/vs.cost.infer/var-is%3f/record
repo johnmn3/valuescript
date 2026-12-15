@@ -1,0 +1,10 @@
+vs-record 1
+name vs.cost.infer/var-is?
+source src/vs/cost/infer.vs
+span sha256:1c493b672b8996a4360fd0b0a6471329f2aa7707e2eb221baacc9396cee26aea 54
+module fn fn.wasm sha256:2f0cf7a0bd0ecc31f554ea96f20f126cde14f89dd5f6f09e05a87539e43527f3 533 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:var"
+leaf fn 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

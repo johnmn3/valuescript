@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/cost-metered?
+source src/vs/analyzer.vs
+span sha256:08b8cf65e368656aa3c422e2b5e43f4daac5fdd299a615d62e3a56d86ed7d738 67
+module fn fn.wasm sha256:90b068d2f5349532d71244ddac7b433253856b3bedd7e9b1eb8ea57baccd1eec 683 kind=1
+leaf fn 0 "vs.analyzer/cost-sigma-names"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "values-equal"
+inline vs.analyzer/ty-name-in?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

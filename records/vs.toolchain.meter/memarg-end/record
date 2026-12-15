@@ -1,0 +1,11 @@
+vs-record 1
+name vs.toolchain.meter/memarg-end
+source src/vs/toolchain/meter.vs
+span sha256:a3d71f906c34ec3db6c5c55c117403d4ada41a9bc2f4bd1e0c544f49be65f4d0 122
+module fn fn.wasm sha256:e1fdaef57338f79d610018a69f5f90f83b282408e52a7132241d5b9c1d810e2b 819 kind=1
+leaf fn 0 "vs.toolchain.meter/leb-end"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

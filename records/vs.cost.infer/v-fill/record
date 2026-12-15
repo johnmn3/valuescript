@@ -1,0 +1,9 @@
+vs-record 1
+name vs.cost.infer/v-fill
+source src/vs/cost/infer.vs
+span sha256:9cd7257b234d4886c50d76d992c1504bfa632c15b3ab17e9e50d0e65d79ff12a 102
+module fn fn.wasm sha256:f2d2ab44d30f1056c3c3173b8b5a4c59efa879c105f792702cb3503f585e5651 523 kind=1
+leaf fn 0 "conj"
+leaf fn 1 "vs.core/rt-supersede"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

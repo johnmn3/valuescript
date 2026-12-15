@@ -1,23 +1,8 @@
 vs-record 1
 name vs.cost.infer/recurs
 source src/vs/cost/infer.vs
-span sha256:244d00623d113654c84d8aa80f904dd7fbf228c6d27fda006f7e347725300fa0 204
-module fn fn.wasm sha256:d5d8dd43b23b39e2a1d054577d36a66b8b68473ace7eb7792ce671840b816eca 507 kind=1
-module clo-6f2dbfe5c21a8776 clo-6f2dbfe5c21a8776.wasm sha256:f7a77865d752c9a5e00b58cfa838f9ebdfdcccf92e0b4414ec2f0c1fc4d14565 374 kind=1 cid=clo-6f2dbfe5c21a8776 capc=0 argc=1
-module clo-ef0d6bd83c83bd87 clo-ef0d6bd83c83bd87.wasm sha256:78b28b598788382a7e56c11fd00212b1b62f338fa7617638bb2df7e2db7b298b 514 kind=1 cid=clo-ef0d6bd83c83bd87 capc=0 argc=1
-leaf fn 0 "clo-6f2dbfe5c21a8776"
-leaf fn 1 "clo-ef0d6bd83c83bd87"
-leaf fn 2 "vs.cost.infer/kids"
-leaf fn 3 "make-fn-value"
-leaf fn 4 "tree-seq"
-leaf fn 5 "filter"
-leaf clo-6f2dbfe5c21a8776 0 "\x02:recur"
-leaf clo-6f2dbfe5c21a8776 1 "second"
-leaf clo-6f2dbfe5c21a8776 2 "values-equal"
-leaf clo-ef0d6bd83c83bd87 0 "\x02:loop"
-leaf clo-ef0d6bd83c83bd87 1 "second"
-leaf clo-ef0d6bd83c83bd87 2 "values-not-equal"
-leaf clo-ef0d6bd83c83bd87 3 "vs.cost.infer/kids"
-leaf clo-ef0d6bd83c83bd87 4 "seq"
-layout value
+span sha256:4e79bafc12bc042c05bb4114864443591c32db513816cc877b4bd97311e36489 176
+module fn fn.wasm sha256:39f063eae779c4a6d17e3e15264b96ad50093ae20b1ab7cd379f6f27d41c1483 358 kind=1
+leaf fn 0 "vs.cost.infer/recurs-into"
+layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

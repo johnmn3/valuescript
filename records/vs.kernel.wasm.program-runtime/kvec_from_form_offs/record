@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/kvec_from_form_offs
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1528c0fc664ffb69556415f5657867ed6fe14169763674e856f89909cc2d8191 586
-module kbody k1.body sha256:29a99e061c4cd43f809ead1add377eb89044db64355b80bf07035f9772e7b85b 142 mode=k1
+module kbody k1.body sha256:f372acf0bb65c8127a7436addbd79d3fcd30f6116d6c41b864dd7efe68fd42d4 142 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

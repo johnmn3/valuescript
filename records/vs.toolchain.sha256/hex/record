@@ -1,20 +1,18 @@
 vs-record 1
 name vs.toolchain.sha256/hex
 source src/vs/toolchain/sha256.vs
-span sha256:64816b08212fbc18714ee1ba993a581cf28a48ae883d922a4cf0d56cfba7d5de 363
-module fn fn.wasm sha256:b1c1e91fa7701dc18e546c166b501c5da55e6d7cf6036884653b21e3463611d6 1040 kind=1
+span sha256:6d4b45dffa260778785b7bfa4c2ca36ccfa210a9bc4d5f85a2147523494ff941 594
+module fn fn.wasm sha256:85a49778f1853ceb6e183168418a8894b0d1d8c623f19ff9fbaecb53d8e12218 996 kind=1
 leaf fn 0 "vs.core/rt-crypto-sha256"
 leaf fn 1 "binary?"
 leaf fn 2 "vs.core/rt-bin-str"
-leaf fn 3 "make-array"
-leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.core/rt-scope-open-mark"
+leaf fn 4 ""
 leaf fn 5 "vs.toolchain.sha256/hex-pairs"
 leaf fn 6 "lookup-value"
 leaf fn 7 "charCodeAt"
 leaf fn 8 "aget"
-leaf fn 9 "aset"
-leaf fn 10 "str"
-leaf fn 11 "apply"
+leaf fn 9 "str"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

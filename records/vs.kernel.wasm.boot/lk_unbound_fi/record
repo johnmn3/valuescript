@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_unbound_fi
 source src/vs/kernel/wasm/boot.vs
 span sha256:757c44c3f8be77ad7b5c1997686107a0946e12527f6199de62498510fe093787 464
-module kbody k1.body sha256:62052d109e1ed48d22a91de926c84ca2f3cd09d85d14b4f913fc3cd7c88e4c54 88 mode=k1
+module kbody k1.body sha256:d4b4e9be4cb57a8978ac19b82bb83dd7f43c2770faa795d4272c824421b421dd 88 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

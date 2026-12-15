@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-opname
 source src/vs/jit_wasm.vs
-span sha256:2e530e03ea4702e792c48ad3ed41c31f79ab1b011933f1db6c87a7da1ff13074 4811
-module fn fn.wasm sha256:c4bfaa18f7b6119fa7f851d224598344f667193b8053502242011c0bfd751174 11928 kind=1
+span sha256:99551497a1ff37581e5ebfe3e7c1cf16c4438e209c7828279c77de6cb0ac1ed4 4953
+module fn fn.wasm sha256:2e70e49da4d6665f516b619c09259e06c6246639bd58d429b37d5c53aaf6d246 11954 kind=1
 leaf fn 0 "vs.core/rt-dbl-bits"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -61,9 +61,9 @@ leaf fn 54 "vs.core/num-subx"
 leaf fn 55 "vs.core/num-mul"
 leaf fn 56 "vs.core/num-mulx"
 leaf fn 57 "vs.core/num-inc"
-leaf fn 58 "vs.core/num-incx"
+leaf fn 58 "vs.analyzer/num-incx-name"
 leaf fn 59 "vs.core/num-dec"
-leaf fn 60 "vs.core/num-decx"
+leaf fn 60 "vs.analyzer/num-decx-name"
 leaf fn 61 "vs.core/num-uadd"
 leaf fn 62 "vs.core/num-usub"
 leaf fn 63 "vs.core/num-umul"

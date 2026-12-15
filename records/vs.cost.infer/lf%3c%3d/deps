@@ -1,6 +1,6 @@
 clojure.core/nth
-every?
 get
 vs.cost.infer/r<=
+vs.cost.infer/v-every?
 vs.macros/and-core
 vs.macros/defn-core

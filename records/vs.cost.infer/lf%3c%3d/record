@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/lf<=
 source src/vs/cost/infer.vs
-span sha256:68825325ae91a3758541a6795346608016f426fdf299a77dfe7801b666eccaf4 118
-module fn fn.wasm sha256:29299e9f208ecc9509b701278e81068e6d07cf5fb5bad6540f53b56c73e962f3 722 kind=1
+span sha256:c11dba1c803d558f0a3db4a3bc6f4341490d439f9d97547ac833ca216b244d57 120
+module fn fn.wasm sha256:84e800936b2bbd99b3270e581fc041f5f5a26d28d115319382f591dd311494b5 738 kind=1
 module clo-39a9f985ecc24486 clo-39a9f985ecc24486.wasm sha256:e927c4271bfa5ca64a6131f3e97cf0eda6f8e4f7f309ac1a1b14fbaf221c139b 596 kind=1 cid=clo-39a9f985ecc24486 capc=1 argc=1
 leaf fn 0 "\x02:const"
 leaf fn 1 "get"
@@ -11,7 +11,7 @@ leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-le"
 leaf fn 5 "clo-39a9f985ecc24486"
 leaf fn 6 "\x02:coef"
-leaf fn 7 "every?"
+leaf fn 7 "vs.cost.infer/v-every?"
 leaf clo-39a9f985ecc24486 0 "nth"
 leaf clo-39a9f985ecc24486 1 "\x02:coef"
 leaf clo-39a9f985ecc24486 2 "get"

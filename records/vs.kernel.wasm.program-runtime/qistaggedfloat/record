@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/qistaggedfloat
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:afa0f695747e048fc4a7ab4a5e080924a3cccf42943b2bb6c683b5ad44ea793a 77
-module kbody k1.body sha256:4e1d9af4a0ef5a2d5c5bb87a13f877bab5265a4287e2ffdae0b1002b728e0813 17 mode=k1
+module kbody k1.body sha256:ddeb12ea543e8e05499db0a6b87dd8ce5a28bd5efa093e03ff7f043c62b2b845 17 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

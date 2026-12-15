@@ -1,0 +1,16 @@
+vs-record 1
+name vs.cost.infer/sigma-bound?
+source src/vs/cost/infer.vs
+span sha256:6db2a88490076a95f9ddf5361144f83743eae6aaeef9dac976bbf399ebe9717f 434
+module fn fn.wasm sha256:628223ad6380244d03ad825efb98798846cab2ccf358effedfdb128f97a53851 836 kind=1
+leaf fn 0 "\x0a"
+leaf fn 1 "vs.cost.infer/s-split"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "cost bound sigma "
+leaf fn 5 "less-or-equal"
+leaf fn 6 "subs"
+leaf fn 7 "values-equal"
+inline vs.cost.infer/s-starts?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

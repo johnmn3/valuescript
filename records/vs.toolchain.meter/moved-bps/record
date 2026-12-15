@@ -1,0 +1,10 @@
+vs-record 1
+name vs.toolchain.meter/moved-bps
+source src/vs/toolchain/meter.vs
+span sha256:812fbfa1d47fbf8b6dddf132e1ca56019e5efb09a53621be9207f840a3bee61f 215
+module fn fn.wasm sha256:0a64c177e5dac5a988cc81e94c7a110d0caaabeb41c70858b43f17c6496cd771 735 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "conj"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

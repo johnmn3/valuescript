@@ -1,0 +1,9 @@
+vs-record 1
+name vs.cost.infer/s-code
+source src/vs/cost/infer.vs
+span sha256:99a3f12a34101abd8f6679bbca8324de14b51939b8e23f5aa376fd285954ef5d 288
+module fn fn.wasm sha256:166766761d9bbcc570082b7fce56ee5072076d311cead04d051260271393d7ca 569 kind=1
+leaf fn 0 "subs"
+leaf fn 1 "vs.core/char-code-at-0"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

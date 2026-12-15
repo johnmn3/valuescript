@@ -1,0 +1,15 @@
+vs-record 1
+name vs.toolchain.meter/refuse
+source src/vs/toolchain/meter.vs
+span sha256:84f136b87fc56f5c9d3bb982a5e5e38b4b02ceeffa01ca56c56442a844a8abe8 120
+module fn fn.wasm sha256:f1bd81f80fc32cc53d9131524c6959dcdf32c9b9a3a50cef342f198d0fed632a 494 kind=1
+leaf fn 0 "vs.toolchain.meter: "
+leaf fn 1 "str"
+leaf fn 2 "\x02:vs.meter/refused"
+leaf fn 3 "\x02:why"
+leaf fn 4 "assoc"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "ex-info"
+leaf fn 7 "throw-error"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

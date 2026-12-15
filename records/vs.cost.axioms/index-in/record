@@ -1,0 +1,10 @@
+vs-record 1
+name vs.cost.axioms/index-in
+source src/vs/cost/axioms.vs
+span sha256:19e07b84d884f6b0d235d7bc1007265fafa44f8169a7041bb3294a55e90afdfb 184
+module fn fn.wasm sha256:16e083ab68697133427e736720f1b9f612929d3a7b898eb3381e327b7c011b9c 721 kind=1
+leaf fn 0 "count"
+leaf fn 1 "subs"
+leaf fn 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
