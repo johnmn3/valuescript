@@ -793,6 +793,16 @@
 (defn- num-type? [t] (or (= ":long" t) (= ":double" t)))
 (defn- non-num-type? [t] (and (string? t) (not (num-type? t)) (not (s-starts? t "t")) (not (s-starts? t "[:any"))))
 
+(defn- bind-name!
+  "a binder's CIR name, renamed apart where it binds (§2.3): the k-th binding of a source name in the definition gets a
+   '<k> suffix. Named per binding, not per slot: the analyzer hands a closed scope's slot to a later binder, so a
+   slot-keyed table gave both binders one name — MEASURED 2026-12-15 on the base 40a0bda9b5e's records, 1,177
+   certificates vs.cost.check refused :cir-order (vs.macros/-sig-arities: loop `k`, then `(let [k …])`, one slot)"
+  [st nm]
+  (let [seen (get @st ::seen {}) k (get seen nm 0)]
+    (reset! st (assoc @st ::seen (assoc seen nm (inc k))))
+    (if (= 0 k) nm (str nm "'" k))))
+
 (defn- cir-walk
   "[cir-node next-index] for core node n at index i; raw?: the position is consumed; env: slot -> {:name :type :raw}"
   [st env n i raw?]
@@ -817,17 +827,20 @@
              (if (= 0 (count bs))
                (cir-walk st env (nth n 2) i raw?)
                (let [[slot nm ty init] (first bs)
+                     bn (bind-name! st nm)   ;; named before its init is walked: the CIR's pre-order
                      [ci j] (cir-walk st env init (inc i) true)
                      raw (or (= :op (second ci)) (and (= :const (second ci)) (integer? (nth ci 2)))
                              (and (= :var (second ci)) (:raw (v-some (fn [[_ e]] (when (= (:name e) (nth ci 2)) e)) env))))
-                     env2 (assoc env slot {:name (get @st slot) :type ty :raw (and raw (not (non-num-type? ty)))})
+                     env2 (assoc env slot {:name bn :type ty :raw (and raw (not (non-num-type? ty)))})
                      [cb j2] (cir-walk st env2 [:let (v-from (v-of bs) 1) (nth n 2)] j raw?)]
-                 [[i :let (get @st slot) ci cb] j2])))
-      :loop (let [[pairs env2 j] (reduce (fn [[ps e j] [slot nm ty init]]
+                 [[i :let bn ci cb] j2])))
+      :loop (let [bs (v-of (second n))
+                  bs2 (v-map2 (fn [b bn] (conj (v-of b) bn)) bs (v-map (fn [b] (bind-name! st (nth b 1))) bs))   ;; all named first: the CIR's pre-order
+                  [pairs env2 j] (reduce (fn [[ps e j] [slot nm ty init bn]]
                                            (let [[ci j2] (cir-walk st e init j true)
                                                  raw (or (= :op (second ci)) (and (= :const (second ci)) (integer? (nth ci 2))))]
-                                             [(conj ps [(get @st slot) ci]) (assoc e slot {:name (get @st slot) :type ty :raw (and raw (not (non-num-type? ty)))}) j2]))
-                                         [[] env (inc i)] (second n))
+                                             [(conj ps [bn ci]) (assoc e slot {:name bn :type ty :raw (and raw (not (non-num-type? ty)))}) j2]))
+                                         [[] env (inc i)] bs2)
                   [cb j2] (cir-walk st env2 (nth n 2) j true)]
               [[i :loop pairs cb] j2])
       :if (let [[ct j] (cir-walk st env (nth n 1) (inc i) true)
@@ -862,31 +875,16 @@
                 :else (leaf [i :any (str "no-axiom " f)])))
       (leaf [i :any (str "core " k)]))))
 
-(defn- binders-of
-  "the [slot name] pairs a typed core node binds, its own (a let's, a loop's) and its kids', depth first"
-  [n]
-  (v-cat (if (or (= :let (first n)) (= :loop (first n))) (v-map (fn [[s nm]] [s nm]) (second n)) [])
-         (if (vector? n)
-           (v-mapcat (fn [x] (if (vector? x)
-                               (if (keyword? (first x))
-                                 (binders-of x)
-                                 (v-mapcat (fn [y] (binders-of y)) (v-filter (fn [y] (vector? y)) x)))
-                               []))
-                     (v-from n 1))
-           [])))
-
 (defn cir-of
-  "the CIR (§2.3) of a typed core (above), its binders renamed apart: a name bound twice gets a '<k> suffix"
+  "the CIR (§2.3) of a typed core (above), its binders renamed apart where each binds (bind-name!): a name bound twice
+   gets a '<k> suffix"
   [core]
   (let [[_ q params body] core
-        names (reduce (fn [[m seen] [s nm]]
-                        (if (m-has? m s) [m seen]
-                            (let [k (get seen nm 0)] [(assoc m s (if (= 0 k) nm (str nm "'" k))) (assoc seen nm (inc k))])))
-                      [{} {}] (v-cat (v-map (fn [[s nm]] [s nm]) params) (binders-of body)))
-        st (atom (assoc (first names) ::self-name q))
-        env (m-of (v-map (fn [[s nm ty]] [s {:name (get @st s) :type ty :raw false}]) params))
+        st (atom {::self-name q})
+        pnames (v-map (fn [p] (bind-name! st (nth p 1))) params)
+        env (m-of (v-map2 (fn [[s nm ty] pn] [s {:name pn :type ty :raw false}]) params pnames))
         [cb _] (cir-walk st env body 1 true)]   ;; the result position is consumed: the caller takes it raw where its rep is (§2.10 row 22)
-    [0 :defn q (v-map (fn [[s]] (get @st s)) params) cb]))
+    [0 :defn q pnames cb]))
 
 (defn- def-cert
   "def-certificate!'s work: [text c], c the certificate parsed (parse-cert, with the CIR it was written from)"
