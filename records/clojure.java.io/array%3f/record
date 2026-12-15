@@ -1,0 +1,15 @@
+vs-record 1
+name clojure.java.io/array?
+source src/clojure/java/io.vs
+span sha256:02b6ca7f68b35ba0bef8c01c81ec32bd4d034e4472eb7775e7bafe96e93c1f61 291
+module fn fn.wasm sha256:06e77b762364bdd82c09326642aad5a1a2cb8c4cd0260be1407f618b0802aab6 2086 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "map?"
+leaf fn 2 "coll?"
+leaf fn 3 "number?"
+leaf fn 4 "boolean?"
+leaf fn 5 "keyword?"
+leaf fn 6 "symbol?"
+leaf fn 7 "fn?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

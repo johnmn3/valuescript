@@ -1,0 +1,13 @@
+vs-record 1
+name clo-1387397e2f2269c4
+source src/java/util/Vector.vs
+span sha256:8142ff167d32bd4a3fa6b19d6de723062243bc05c2b7e88991e7cf421b883df2 860
+module clo-1387397e2f2269c4 clo-1387397e2f2269c4.wasm sha256:071b14a2ce8c730e6b99ec58250337bf61d5ba9e8bf06bfa97fbf64cfee9f64d 568 kind=1 cid=clo-1387397e2f2269c4 capc=0 argc=2 arity=66
+leaf clo-1387397e2f2269c4 0 "\x02:state"
+leaf clo-1387397e2f2269c4 1 "get"
+leaf clo-1387397e2f2269c4 2 "deref"
+leaf clo-1387397e2f2269c4 3 "conj"
+leaf clo-1387397e2f2269c4 4 "vec"
+leaf clo-1387397e2f2269c4 5 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

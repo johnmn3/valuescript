@@ -1,0 +1,25 @@
+vs-record 1
+name clo-bd6bce8e412b7ea7
+source src/java/io/FileInputStream.vs
+span sha256:5c34c4a2e1f16a7395fc68df2ab0f794f6eeaa5634189f9d1a821503234c962f 1001
+module clo-bd6bce8e412b7ea7 clo-bd6bce8e412b7ea7.wasm sha256:622ec3e81ea604cad9002a34b9b9af10f415e3daf453859ca2c5954ca7afe725 1209 kind=1 cid=clo-bd6bce8e412b7ea7 capc=0 argc=2 arity=66
+leaf clo-bd6bce8e412b7ea7 0 "\x02:st"
+leaf clo-bd6bce8e412b7ea7 1 "get"
+leaf clo-bd6bce8e412b7ea7 2 "deref"
+leaf clo-bd6bce8e412b7ea7 3 "\x02:closed"
+leaf clo-bd6bce8e412b7ea7 4 "\x02:vs-type"
+leaf clo-bd6bce8e412b7ea7 5 "java.io.IOException"
+leaf clo-bd6bce8e412b7ea7 6 "\x02:message"
+leaf clo-bd6bce8e412b7ea7 7 "Stream Closed"
+leaf clo-bd6bce8e412b7ea7 8 "\x02:cause"
+leaf clo-bd6bce8e412b7ea7 9 "vs.core/rt-kvmap-own"
+leaf clo-bd6bce8e412b7ea7 10 "throw-error"
+leaf clo-bd6bce8e412b7ea7 11 "\x02:fd"
+leaf clo-bd6bce8e412b7ea7 12 "min"
+leaf clo-bd6bce8e412b7ea7 13 "wasi/fd-read"
+leaf clo-bd6bce8e412b7ea7 14 "\x02:pos"
+leaf clo-bd6bce8e412b7ea7 15 "count"
+leaf clo-bd6bce8e412b7ea7 16 "assoc"
+leaf clo-bd6bce8e412b7ea7 17 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

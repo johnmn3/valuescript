@@ -1,0 +1,29 @@
+vs-record 1
+name clojure.math/next-up
+source src/clojure/math.vs
+span sha256:de6e6ec17f57c00e09e72f249f726e617be678c5c8d232dcdc3e12c1658337f1 40
+module fn fn.wasm sha256:c9e751ca4b76202ccdd843a014782bf3b54bbcf4bebf2b57c74cebc5deebfc15 3070 kind=1 arity=65
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "No matching method "
+leaf fn 3 "nextUp"
+leaf fn 4 " found taking "
+leaf fn 5 " args"
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "NaN?"
+leaf fn 14 "values-equal"
+leaf fn 15 "java.lang.StrictMath/-bexp"
+leaf fn 16 "nth"
+leaf fn 17 "java.lang.StrictMath/-pow2"
+leaf fn 18 "greater-than"
+leaf fn 19 "java.lang.StrictMath/-nz"
+leaf fn 20 "lookup-value"
+leaf fn 21 "vs.core/rt-dbl"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

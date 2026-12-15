@@ -3,7 +3,7 @@ name cohost.sql/params-of
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:cbe8eb15a2fa33259eb6404c63473b14bb8b395d46a01d041e6dcb011ea18090 147
 module meta meta.wasm sha256:bed219a23dae030ce4ab25139eb4e7da7ca5289868ea89a5bb30371f7a9754a9 795 kind=0
-module fn fn.wasm sha256:54b5289de4a5b94f9153f96563080ddc85ff5533231ca3f30a38a015b41a56dc 981 kind=1 arity=65
+module fn fn.wasm sha256:f4d59f0dba9534259e1479560bb4bac7570aba0a4faeb23e2f00d3ffa6f96489 981 kind=1 arity=65
 leaf meta 0 "cohost.sql/params-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 2 "vs.core/prog--get--2"
 leaf fn 3 "deref"
 leaf fn 4 "\x02:params"
 leaf fn 5 "identity"
-leaf fn 6 "clo-dac9767a12f31fe2"
+leaf fn 6 "clo-7dfd8de859d521e4"
 leaf fn 7 "seq"
 leaf fn 8 "vs.core/num-max"
 leaf fn 9 "lookup-value"
@@ -36,4 +36,4 @@ leaf fn 12 "vs.core/num-inc"
 leaf fn 13 "range"
 leaf fn 14 "vec"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

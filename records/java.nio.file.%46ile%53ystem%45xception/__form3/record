@@ -1,0 +1,22 @@
+vs-record 1
+name java.nio.file.FileSystemException/__form3
+source src/java/nio/file/FileSystemException.vs
+span sha256:dc9c46ac57629a7355fe47d20ef41685215a3bea4c354f53c786dcc7a7fea5a8 331
+module meta meta.wasm sha256:05036d0019a61f830bf2addbc8109af916ed2d82bafaaa7d54aa4f58b5e9efb8 911 kind=0
+leaf meta 0 "java.nio.file.FileSystemException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.IOException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "java.nio.file.FileSystemException/-ctor"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getFile"
+leaf meta 8 "clo-4a4a861a76d93744"
+leaf meta 9 "getOtherFile"
+leaf meta 10 "clo-75b65ec2ea39729f"
+leaf meta 11 "getReason"
+leaf meta 12 "clo-ebadfe0813108e10"
+leaf meta 13 "vs.core/rt-kvmap-own"
+leaf meta 14 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,56 @@
+vs-record 1
+name java.text.SimpleDateFormat/__form24
+source src/java/text/SimpleDateFormat.vs
+span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
+module meta meta.wasm sha256:22c2e450f6b184d1d545e6ac272ba52804c2e33d69907daf6549981931d5d521 2022 kind=0
+leaf meta 0 "java.text.SimpleDateFormat"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.text.DateFormat"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-e1bfe9935da2fcb6"
+leaf meta 6 "clo-da33ab697c5e3ae8"
+leaf meta 7 "clo-6311906c5fbdb3bb"
+leaf meta 8 "cons"
+leaf meta 9 "make-arity-fn"
+leaf meta 10 "\x02:methods"
+leaf meta 11 "format"
+leaf meta 12 "clo-6f4058f8ecaaf524"
+leaf meta 13 "parse"
+leaf meta 14 "clo-32b812dc714c7761"
+leaf meta 15 "parseObject"
+leaf meta 16 "toPattern"
+leaf meta 17 "clo-71ed115e71b8c37c"
+leaf meta 18 "toLocalizedPattern"
+leaf meta 19 "applyPattern"
+leaf meta 20 "clo-749dd8549b29cfeb"
+leaf meta 21 "applyLocalizedPattern"
+leaf meta 22 "getTimeZone"
+leaf meta 23 "clo-4e7c58df526ec7d7"
+leaf meta 24 "setTimeZone"
+leaf meta 25 "clo-9d778c42c1a4e2c7"
+leaf meta 26 "isLenient"
+leaf meta 27 "clo-304b03de2dbfe605"
+leaf meta 28 "setLenient"
+leaf meta 29 "clo-07a36101dd19de38"
+leaf meta 30 "getCalendar"
+leaf meta 31 "clo-e765f6de970bcebc"
+leaf meta 32 "set2DigitYearStart"
+leaf meta 33 "clo-e540a9efca584d60"
+leaf meta 34 "get2DigitYearStart"
+leaf meta 35 "clo-ebad0f32a30817e2"
+leaf meta 36 "clone"
+leaf meta 37 "clo-82a2b10ba506340b"
+leaf meta 38 "equals"
+leaf meta 39 "clo-e37d4eb066867f7b"
+leaf meta 40 "hashCode"
+leaf meta 41 "clo-ff9c3bc9af2fd914"
+leaf meta 42 "vs.core/rt-kvmap-own"
+leaf meta 43 "vs.interop/register-class!"
+inline java.text.SimpleDateFormat/-format
+inline java.text.SimpleDateFormat/-st
+inline java.util.Date/-date
+inline java.util.GregorianCalendar/-calendar
+inline vs.interop/new-object
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,14 @@
+vs-record 1
+name clo-32fa6db9ef12c3de
+source src/java/io/File.vs
+span sha256:565b100b865bf548f4b2183ea28c11ab77353627b0288c7e2e34149d5473bfa1 466
+module clo-32fa6db9ef12c3de clo-32fa6db9ef12c3de.wasm sha256:85935b305e6641a7f99700622595da455eb9a69fe285bff2e5d5875d29d308fa 806 kind=1 cid=clo-32fa6db9ef12c3de capc=2 argc=0 arity=66
+leaf clo-32fa6db9ef12c3de 0 "clo-02ee28c31122a94c"
+leaf clo-32fa6db9ef12c3de 1 "clo-911206c5a261e9c3"
+leaf clo-32fa6db9ef12c3de 2 "try-runtime"
+leaf clo-32fa6db9ef12c3de 3 "bytes"
+leaf clo-32fa6db9ef12c3de 4 "string?"
+leaf clo-32fa6db9ef12c3de 5 "spit"
+leaf clo-32fa6db9ef12c3de 6 "vs.interop/-spit"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

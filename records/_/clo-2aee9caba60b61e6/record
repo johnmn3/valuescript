@@ -1,0 +1,10 @@
+vs-record 1
+name clo-2aee9caba60b61e6
+source src/clojure/java/io.vs
+span sha256:49e10c9d658792ddc8361ce354391dff232674a08653b59f261b6ed36089d71d 285
+module clo-2aee9caba60b61e6 clo-2aee9caba60b61e6.wasm sha256:d3595379e99dc75ad8c38a30720c9d2396448475068188a43a8c34c53e94a954 564 kind=1 cid=clo-2aee9caba60b61e6 capc=3 argc=0 arity=67
+leaf clo-2aee9caba60b61e6 0 "clojure.java.io/do-copy"
+leaf clo-2aee9caba60b61e6 1 "toString"
+leaf clo-2aee9caba60b61e6 2 "vs.interop/invoke"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

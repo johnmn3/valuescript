@@ -1,0 +1,40 @@
+vs-record 1
+name java.util.GregorianCalendar/-all-fields
+source src/java/util/GregorianCalendar.vs
+span sha256:13cca7163fda426574f65f364f1f8759b28ee3121b7215991544c65fd58a1f56 713
+module fn fn.wasm sha256:15dd03e6bf2b5e9ef507be3e327002ce26c84fa34b720673ca819f28b0fee6e5 5315 kind=1 arity=68
+leaf fn 0 "string?"
+leaf fn 1 "\x02:id"
+leaf fn 2 "get"
+leaf fn 3 "java.util.TimeZone/-zones"
+leaf fn 4 "lookup-value"
+leaf fn 5 "java.util.TimeZone/-fixed"
+leaf fn 6 "java.util.TimeZone/-custom-offset"
+leaf fn 7 "GMT"
+leaf fn 8 "\x02:raw"
+leaf fn 9 "\x02:dst"
+leaf fn 10 "\x02:rule"
+leaf fn 11 "\x02:names"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "java.util.TimeZone/-in-dst?"
+leaf fn 15 "java.util.TimeZone/-fields"
+leaf fn 16 "\x02:year"
+leaf fn 17 "\x02:month"
+leaf fn 18 "\x02:days"
+leaf fn 19 "\x02:day"
+leaf fn 20 "\x02:hour"
+leaf fn 21 "identity"
+leaf fn 22 "java.util.GregorianCalendar/-week-of-year"
+leaf fn 23 "quot"
+leaf fn 24 "values-equal"
+leaf fn 25 "number-negative?"
+leaf fn 26 "mod"
+leaf fn 27 "\x02:doy"
+leaf fn 28 "\x02:dow"
+leaf fn 29 "\x02:minute"
+leaf fn 30 "\x02:second"
+leaf fn 31 "\x02:milli"
+leaf fn 32 "vs.core/rt-drop-own"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

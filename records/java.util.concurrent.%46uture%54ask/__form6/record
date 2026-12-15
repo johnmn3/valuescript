@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.FutureTask/__form6
+source src/java/util/concurrent/FutureTask.vs
+span sha256:d4b1f9d886cb1ca57867c6aa7f65a014cb2a0f4f70f40c3c4296b8c8ee9a3216 600
+module meta meta.wasm sha256:aaa605b1b9a54f8f934cf117efbbbbe4f9473d067a5ea1aa8719bfdbef22bdf8 501 kind=0
+leaf meta 0 "java.util.concurrent.FutureTask/-call-task"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

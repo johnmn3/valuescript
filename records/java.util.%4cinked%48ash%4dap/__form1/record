@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.LinkedHashMap/__form1
+source src/java/util/LinkedHashMap.vs
+span sha256:debdb92db04ac571062be565a1a41870d34b3b423d1e49d8481d7fb509db88f9 63
+module meta meta.wasm sha256:ba4bab3a0d429e2873f70506d44258e397f210457c9ce26772969d3a1efc2a00 496 kind=0
+leaf meta 0 "java.util.LinkedHashMap/-first-or-nil"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

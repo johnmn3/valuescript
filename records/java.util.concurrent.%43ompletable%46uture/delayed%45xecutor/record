@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/delayedExecutor
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:782385110a8194b9c9a6ba0a8f9635bad1eca4aecea85bc4c74c38973e300611 348
+module fn fn.wasm sha256:53eb54548936b0fc1c2576e5c2bf6153c496c268acbbdcfd7e4a499f69f36759 530 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:def492ebe993202dc9c4b0d2514b72b565d15fded5b9169952c9fedcd1f3f301 856 kind=1 arity=67
+leaf fn 0 "java.util.concurrent.CompletableFuture/delayedExecutor"
+leaf fn.1 0 "\x02:ms"
+leaf fn.1 1 "toMillis"
+leaf fn.1 2 "vs.interop/invoke"
+leaf fn.1 3 "\x02:executor"
+leaf fn.1 4 "vs.core/rt-kvmap-own"
+leaf fn.1 5 "\x02:vs-type"
+leaf fn.1 6 "java.util.concurrent.CompletableFuture$DelayedExecutor"
+leaf fn.1 7 "assoc"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

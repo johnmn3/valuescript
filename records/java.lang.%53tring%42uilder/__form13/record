@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StringBuilder/__form13
+source src/java/lang/StringBuilder.vs
+span sha256:2048d94c872ccc73b9e7f8a7661a0373e4d827d0d8d6a15edd9c3b38e045b92e 245
+module meta meta.wasm sha256:d9df4cc483b9ac0aa152e37fd71dbc504bf543092964a7d1a1127c681b0c4373 495 kind=0
+leaf meta 0 "java.lang.StringBuilder/set-char-at!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.Properties/-hex4
+source src/java/util/Properties.vs
+span sha256:727a551c47844ee8b321c4686a4eefbc28ea9cf7847ac7b67a8aa299af18b552 118
+module fn fn.wasm sha256:bb284b1ee215c8918333224f5eac1d85e2ab21721451d03d63435da87a2454ce 1503 kind=1 arity=65
+leaf fn 0 "clo-67a1ff66e7d12662"
+leaf fn 1 "identity"
+leaf fn 2 "clo-2283874152923a71"
+leaf fn 3 "vs.core/prog-h-worker?"
+leaf fn 4 "vs.core/prog--available-processors--0"
+leaf fn 5 "vs.core/prog-h-fold-counted?"
+leaf fn 6 "count"
+leaf fn 7 "less-than"
+leaf fn 8 "clo-a153cdabb8dc40e6"
+leaf fn 9 "clo-29a4cd251a9593c4"
+leaf fn 10 "quot"
+leaf fn 11 "vs.core/split"
+leaf fn 12 "vs.core/prog-h-fold-site"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,30 @@
+vs-record 1
+name java.util.concurrent.TimeUnit/valueOf
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:a1cb53b1b4ac36572c2887d0aeb3ce9a4a304b1115ab61fa65f682ea8d03a8c4 298
+module fn fn.wasm sha256:fd30e2612b7cd3aac2000677b1abced9051c0a6ae3c8370a21c9fffaa6b35aec 1889 kind=1 arity=65
+leaf fn 0 "clo-e05defe8498ea847"
+leaf fn 1 "identity"
+leaf fn 2 "java.util.concurrent.TimeUnit/-all"
+leaf fn 3 "lookup-value"
+leaf fn 4 "clo-d1a23e7bf01823ca"
+leaf fn 5 "vs.core/prog-h-worker?"
+leaf fn 6 "vs.core/prog--available-processors--0"
+leaf fn 7 "vs.core/prog-h-fold-counted?"
+leaf fn 8 "count"
+leaf fn 9 "less-than"
+leaf fn 10 "clo-a153cdabb8dc40e6"
+leaf fn 11 "clo-1a70b5deaad868ed"
+leaf fn 12 "quot"
+leaf fn 13 "vs.core/split"
+leaf fn 14 "vs.core/prog-h-fold-site"
+leaf fn 15 "No enum constant java.util.concurrent.TimeUnit."
+leaf fn 16 "str"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "java.lang.IllegalArgumentException"
+leaf fn 19 "\x02:message"
+leaf fn 20 "\x02:cause"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

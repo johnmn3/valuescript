@@ -1,0 +1,13 @@
+*
++
+-
+<
+>=
+int
+mapcat
+mapv
+mod
+quot
+reduce
+seq
+vs.macros/defn-core

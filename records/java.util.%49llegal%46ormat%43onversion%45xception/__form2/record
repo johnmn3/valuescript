@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.IllegalFormatConversionException/__form2
+source src/java/util/IllegalFormatConversionException.vs
+span sha256:d78f5b87f54025e43aa31bfd8793090e785f0f97e6b53973bf24c3cc304924db 298
+module meta meta.wasm sha256:1f6ab14952bacb9e2d498237bd9f6f02031a63e9d5b6b8dff66b1087ffd07078 875 kind=0
+leaf meta 0 "java.util.IllegalFormatConversionException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.IllegalFormatException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-e3d6ab417f18af50"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getConversion"
+leaf meta 8 "clo-e341dc8b814d2578"
+leaf meta 9 "getArgumentClass"
+leaf meta 10 "clo-54a0788a7d838328"
+leaf meta 11 "vs.core/rt-kvmap-own"
+leaf meta 12 "vs.interop/register-class!"
+inline java.util.IllegalFormatConversionException/-new
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

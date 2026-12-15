@@ -1,0 +1,15 @@
+vs-record 1
+name clo-3dc3683849fcc9a1
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-3dc3683849fcc9a1 clo-3dc3683849fcc9a1.wasm sha256:709553ae0b3fe652fcfba4d70d54645e79b98e6d7b749f9eecb25de93448cf2f 1002 kind=1 cid=clo-3dc3683849fcc9a1 capc=0 argc=1 arity=65
+leaf clo-3dc3683849fcc9a1 0 "\x02:authority"
+leaf clo-3dc3683849fcc9a1 1 "get"
+leaf clo-3dc3683849fcc9a1 2 "\x02:host"
+leaf clo-3dc3683849fcc9a1 3 "java.net.URISyntaxException"
+leaf clo-3dc3683849fcc9a1 4 "\x02:string"
+leaf clo-3dc3683849fcc9a1 5 "Illegal character in authority"
+leaf clo-3dc3683849fcc9a1 6 "vs.interop/construct"
+leaf clo-3dc3683849fcc9a1 7 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

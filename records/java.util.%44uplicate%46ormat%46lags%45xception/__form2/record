@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.DuplicateFormatFlagsException/__form2
+source src/java/util/DuplicateFormatFlagsException.vs
+span sha256:5ebe12a36744fc92f3e014a5cb090bf811ecf5b60fec688abc5e0e35438fc6ce 207
+module meta meta.wasm sha256:f89562ef8b876216ffccc9daa06c00f855db76c86069f586a03d2b97272fb891 794 kind=0
+leaf meta 0 "java.util.DuplicateFormatFlagsException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.IllegalFormatException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-86b450dee3f26735"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getFlags"
+leaf meta 8 "clo-85063cb5660e115a"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.interop/register-class!"
+inline java.util.DuplicateFormatFlagsException/-new
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

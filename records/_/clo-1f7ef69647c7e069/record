@@ -1,0 +1,14 @@
+vs-record 1
+name clo-1f7ef69647c7e069
+source src/java/util/Optional.vs
+span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
+module clo-1f7ef69647c7e069 clo-1f7ef69647c7e069.wasm sha256:37baee0f80a1369ed3745cc8ac476faa12e133d616240235816897e5fab72910 800 kind=1 cid=clo-1f7ef69647c7e069 capc=0 argc=2 arity=66
+leaf clo-1f7ef69647c7e069 0 "\x02:present"
+leaf clo-1f7ef69647c7e069 1 "get"
+leaf clo-1f7ef69647c7e069 2 "true?"
+leaf clo-1f7ef69647c7e069 3 "\x02:value"
+leaf clo-1f7ef69647c7e069 4 "fn?"
+leaf clo-1f7ef69647c7e069 5 "accept"
+leaf clo-1f7ef69647c7e069 6 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

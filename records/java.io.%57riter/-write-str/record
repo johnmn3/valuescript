@@ -1,0 +1,9 @@
+vs-record 1
+name java.io.Writer/-write-str
+source src/java/io/Writer.vs
+span sha256:517a1f9233401df5a81a2e981ea2456c64dcf02dc454f4600e551b83bf205ba0 56
+module fn fn.wasm sha256:c153671e378dc7cd5386de98cc1d6e1c08acc6d4b911106cd3af246c640b180d 492 kind=1 arity=66
+leaf fn 0 "-writeStr"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

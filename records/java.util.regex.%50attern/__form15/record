@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.regex.Pattern/__form15
+source src/java/util/regex/Pattern.vs
+span sha256:2a6c82cfe6fdb3f5387b8b83d607d96e622b36c418a105c471194dec94fb3b05 348
+module meta meta.wasm sha256:10fef4c6d6d28f420447616ef2d68eee41bf116f6de03a03246b58a53ebcd9f5 490 kind=0
+leaf meta 0 "java.util.regex.Pattern/-inline"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

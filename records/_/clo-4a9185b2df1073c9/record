@@ -1,0 +1,26 @@
+vs-record 1
+name clo-4a9185b2df1073c9
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
+module clo-4a9185b2df1073c9 clo-4a9185b2df1073c9.wasm sha256:3fc20a787ddf1f4d7b4c2dbe2c805efe5d549e5002d181964ebc1d888b35768f 1732 kind=1 cid=clo-4a9185b2df1073c9 capc=0 argc=2 arity=66
+leaf clo-4a9185b2df1073c9 0 "\x02:state"
+leaf clo-4a9185b2df1073c9 1 "get"
+leaf clo-4a9185b2df1073c9 2 "deref"
+leaf clo-4a9185b2df1073c9 3 "\x02:status"
+leaf clo-4a9185b2df1073c9 4 "\x02:pending"
+leaf clo-4a9185b2df1073c9 5 "values-equal"
+leaf clo-4a9185b2df1073c9 6 "\x02:done"
+leaf clo-4a9185b2df1073c9 7 "\x02:value"
+leaf clo-4a9185b2df1073c9 8 "assoc"
+leaf clo-4a9185b2df1073c9 9 "\x02:error"
+leaf clo-4a9185b2df1073c9 10 "\x02:deps"
+leaf clo-4a9185b2df1073c9 11 "compare-and-set!"
+leaf clo-4a9185b2df1073c9 12 "reverse"
+leaf clo-4a9185b2df1073c9 13 "vs.core/rt-kvec?"
+leaf clo-4a9185b2df1073c9 14 "count"
+leaf clo-4a9185b2df1073c9 15 "seq"
+leaf clo-4a9185b2df1073c9 16 "first"
+leaf clo-4a9185b2df1073c9 17 "nth"
+leaf clo-4a9185b2df1073c9 18 "next"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

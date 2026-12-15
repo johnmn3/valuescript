@@ -1,0 +1,8 @@
+<
+char
+nil?
+str
+string?
+vs.interop/invoke
+vs.macros/defn-core
+vs.macros/or-core

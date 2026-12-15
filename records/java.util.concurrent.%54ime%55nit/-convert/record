@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.concurrent.TimeUnit/-convert
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:0e4af8d7ba68c646cb5c140acc03ee290c72f4255762942df53c7fe9f24040ab 354
+module fn fn.wasm sha256:b4f57d4ec3adf4168fd3876608915134df4102f8a6df1e669e5bac67b71077e8 909 kind=1 arity=67
+leaf fn 0 "quot"
+leaf fn 1 "java.util.concurrent.TimeUnit/-long-max"
+leaf fn 2 "lookup-value"
+leaf fn 3 "java.util.concurrent.TimeUnit/-long-min"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

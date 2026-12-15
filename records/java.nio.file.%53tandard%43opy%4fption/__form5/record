@@ -1,0 +1,22 @@
+vs-record 1
+name java.nio.file.StandardCopyOption/__form5
+source src/java/nio/file/StandardCopyOption.vs
+span sha256:5a39634acd0fa25e0a9f4c6f71ac290e806c82dd8c54e4227cf75ed0a301fb5c 286
+module meta meta.wasm sha256:592ae1678ac629adcf67362d3d79d50f6ab9731345738404c9e15b9a38a31c06 873 kind=0
+leaf meta 0 "java.nio.file.StandardCopyOption"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Enum"
+leaf meta 5 "java.nio.file.CopyOption"
+leaf meta 6 "vs.core/rt-vec-lit"
+leaf meta 7 "name"
+leaf meta 8 "clo-42af6abf7821319d"
+leaf meta 9 "toString"
+leaf meta 10 "ordinal"
+leaf meta 11 "clo-ad26168bc722247e"
+leaf meta 12 "vs.core/rt-kvmap-own"
+leaf meta 13 "zipmap"
+leaf meta 14 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

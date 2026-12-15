@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.regex.PatternSyntaxException/-message
+source src/java/util/regex/PatternSyntaxException.vs
+span sha256:e9a03282fcb5432f36c904cab6bbe453471c4f62dfb3111f10e61632f0889193 478
+module fn fn.wasm sha256:3554ef87de8735b183968dd1b95a9491436a98944a88660598084baafad44f27 1121 kind=1 arity=67
+leaf fn 0 " near index "
+leaf fn 1 "str"
+leaf fn 2 ""
+leaf fn 3 "\x0a"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "string?"
+leaf fn 6 "count"
+leaf fn 7 "less-than"
+leaf fn 8 "clo-95823041fddf9eee"
+leaf fn 9 "range"
+leaf fn 10 "mapv"
+leaf fn 11 "clojure.string/join"
+leaf fn 12 "^"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.OutputStreamWriter/-methods
+source src/java/io/OutputStreamWriter.vs
+span sha256:1215538f91cd59c198a3f10af4795b6c89c297fb82ce2779bf72b8a5a9fe59c9 1083
+module fn fn.wasm sha256:b6a36bc73d19dd70d205f778690b895aec99cf549836bd72b52662cefc0b203b 795 kind=1 arity=64
+leaf fn 0 "-writeStr"
+leaf fn 1 "clo-7e1b97fee8b4a451"
+leaf fn 2 "flush"
+leaf fn 3 "clo-b591763345f56581"
+leaf fn 4 "close"
+leaf fn 5 "clo-d4d77a604715ed70"
+leaf fn 6 "getEncoding"
+leaf fn 7 "clo-91cec16a53904011"
+leaf fn 8 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-a5cc2d56a2efb5fe
+source src/java/io/PrintWriter.vs
+span sha256:4b2d0d2314b1ac01858af7e133a18c131c68ddb1c608d803b9db65d98c6d90d8 1475
+module clo-a5cc2d56a2efb5fe clo-a5cc2d56a2efb5fe.wasm sha256:dd98d3f5aaf4ed7e130aad405c3368e09e0b378b5719fffe38cd85d91135edb9 1029 kind=1 cid=clo-a5cc2d56a2efb5fe capc=0 argc=3 arity=67
+leaf clo-a5cc2d56a2efb5fe 0 "format"
+leaf clo-a5cc2d56a2efb5fe 1 "lookup-value"
+leaf clo-a5cc2d56a2efb5fe 2 "string?"
+leaf clo-a5cc2d56a2efb5fe 3 "vs.core/rt-vec-lit"
+leaf clo-a5cc2d56a2efb5fe 4 "map?"
+leaf clo-a5cc2d56a2efb5fe 5 "vec"
+leaf clo-a5cc2d56a2efb5fe 6 "apply"
+leaf clo-a5cc2d56a2efb5fe 7 "java.io.PrintWriter/out-str"
+leaf clo-a5cc2d56a2efb5fe 8 "java.io.PrintWriter/auto-flush"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

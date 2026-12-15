@@ -1,0 +1,20 @@
+vs-record 1
+name clojure.math/negate-exact
+source src/clojure/math.vs
+span sha256:5d7940a49d2fa39376f0594a69d3547ac0edcb103ed96a234b2dca78928cc1ba 41
+module fn fn.wasm sha256:468ac9aec7a4805c2a33e212de224f1987dd86232ea3021c133e1d4db22480e1 831 kind=1 arity=65
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "No matching method "
+leaf fn 2 "negateExact"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/num-negx"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

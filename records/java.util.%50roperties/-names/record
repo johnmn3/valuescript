@@ -1,0 +1,22 @@
+vs-record 1
+name java.util.Properties/-names
+source src/java/util/Properties.vs
+span sha256:7739c7bddd3b8cd3990c1f79c3f34a3ad73876ed5fec1407b32389de7eb76650 333
+module fn fn.wasm sha256:f555299b0ad8f40cd65d0245171bdc2480654598e0b2a79b3dc01a22cf69a4ab 985 kind=1 arity=65
+leaf fn 0 "clo-018eb7e9b5ccb075"
+leaf fn 1 "\x02:state"
+leaf fn 2 "get"
+leaf fn 3 "deref"
+leaf fn 4 "java.util.AbstractMap/-entries"
+leaf fn 5 "filter"
+leaf fn 6 "\x02:defaults"
+leaf fn 7 "stringPropertyNames"
+leaf fn 8 "vs.interop/invoke"
+leaf fn 9 "first"
+leaf fn 10 "lookup-value"
+leaf fn 11 "map"
+leaf fn 12 "concat"
+leaf fn 13 "distinct"
+leaf fn 14 "vec"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

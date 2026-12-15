@@ -1,0 +1,11 @@
+vs-record 1
+name clo-f772aed74c0bff14
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-f772aed74c0bff14 clo-f772aed74c0bff14.wasm sha256:529214d0bb91e96452b2129b9f4e3257b87a2bee50e2f532c2f21e6a1ffeee00 515 kind=1 cid=clo-f772aed74c0bff14 capc=0 argc=1 arity=65
+leaf clo-f772aed74c0bff14 0 "java.net.URL/-default-ports"
+leaf clo-f772aed74c0bff14 1 "lookup-value"
+leaf clo-f772aed74c0bff14 2 "\x02:protocol"
+leaf clo-f772aed74c0bff14 3 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

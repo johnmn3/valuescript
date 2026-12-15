@@ -1,0 +1,23 @@
+vs-record 1
+name clo-866f27eefd1a3d97
+source src/java/net/URI.vs
+span sha256:d87c823e88d40b3647cb9a23b79a03a65d185909fb73c685dcb2512a613debad 1166
+module clo-866f27eefd1a3d97 clo-866f27eefd1a3d97.wasm sha256:4747ff69085fbb56ce4afcad2c62a58a3989ff9ddbb2f154c918a7990ace09f4 5916 kind=1 cid=clo-866f27eefd1a3d97 capc=0 argc=1 arity=65
+leaf clo-866f27eefd1a3d97 0 "greater-or-equal"
+leaf clo-866f27eefd1a3d97 1 "less-or-equal"
+leaf clo-866f27eefd1a3d97 2 "vs.core/rt-scope-open-mark"
+leaf clo-866f27eefd1a3d97 3 "-_.!~*'()"
+leaf clo-866f27eefd1a3d97 4 "count"
+leaf clo-866f27eefd1a3d97 5 "values-equal"
+leaf clo-866f27eefd1a3d97 6 "vs.core/rt-map?"
+leaf clo-866f27eefd1a3d97 7 "\x02:vs-type"
+leaf clo-866f27eefd1a3d97 8 "get"
+leaf clo-866f27eefd1a3d97 9 "charCodeAt"
+leaf clo-866f27eefd1a3d97 10 "vs.interop/invoke"
+leaf clo-866f27eefd1a3d97 11 "identity"
+leaf clo-866f27eefd1a3d97 12 "$,;:@&=+"
+leaf clo-866f27eefd1a3d97 13 ";:&=+$,"
+leaf clo-866f27eefd1a3d97 14 ".:@[]"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

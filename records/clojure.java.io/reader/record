@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.java.io/reader
+source src/clojure/java/io.vs
+span sha256:3d8d5922c8ca87aa54c94c4efe402204776f640a54b47532d0b8bab923774753 228
+module fn fn.wasm sha256:5b4e463b7b5369a00db967b44b3657afb97faec03b749609037b62a3b40c7059 699 kind=1 arity=66 rest=1
+leaf fn 0 "hash-map"
+leaf fn 1 "lookup-value"
+leaf fn 2 "apply"
+leaf fn 3 "clojure.java.io/make-reader"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

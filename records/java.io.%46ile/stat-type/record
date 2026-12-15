@@ -1,0 +1,11 @@
+vs-record 1
+name java.io.File/stat-type
+source src/java/io/File.vs
+span sha256:20c7b60d728b020c54a409efbdbdda002530ccdae79b15ab0b83062cf3266159 80
+module fn fn.wasm sha256:0b3e6771a1b99506a848949d3226e8000e5a5e0412eb6ce9ba5719bc79b9ae33 603 kind=1 arity=65
+leaf fn 0 "java.io.File/-hstat"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:type"
+leaf fn 3 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

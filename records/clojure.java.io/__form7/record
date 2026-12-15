@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.java.io/__form7
+source src/clojure/java/io.vs
+span sha256:26dfcba5c1650659cb4c81e8fb41679dbeb444ae5da03e950ae91499cd5678af 60
+module meta meta.wasm sha256:c50310d50c158fdff23429ec1b31d43e54df9baf1f6d7a54c743496a1bca3e1d 486 kind=0
+leaf meta 0 "clojure.java.io/buffer-size"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

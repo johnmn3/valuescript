@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.concurrent.Future/__form0
+source src/java/util/concurrent/Future.vs
+span sha256:22833d7069414035ce7ef4d68381425d33d2cdf51b41c558e69fb90ae7e1fb9a 286
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:f8c0886c0bb70eb8b5e4b6fdbc26fa6b2b95c40cf78780ef1be98e3f9b144a37 497 kind=0
+leaf meta.1 0 "java.util.concurrent.Future"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,42 @@
+vs-record 1
+name java.io.LineNumberReader/__form6
+source src/java/io/LineNumberReader.vs
+span sha256:49ad94b0007b0c4e566587050c07d62e8b82ccd800a6f3e026073bcc143c217e 1751
+module meta meta.wasm sha256:e435e4fbadd51e3ebcc649fba3d66b3ea6e467b0b1b196ae4dcc3332ccb50d07 1423 kind=0
+leaf meta 0 "java.io.LineNumberReader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.BufferedReader"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-fb6dc512a599142f"
+leaf meta 6 "clo-ccfac4e4ae69aadf"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "-readChars"
+leaf meta 11 "java.io.LineNumberReader/-read-chars"
+leaf meta 12 "make-fn-value"
+leaf meta 13 "read"
+leaf meta 14 "java.io.LineNumberReader/-read"
+leaf meta 15 "readLine"
+leaf meta 16 "java.io.LineNumberReader/-read-line"
+leaf meta 17 "getLineNumber"
+leaf meta 18 "clo-3df924e2bf9ae9cb"
+leaf meta 19 "setLineNumber"
+leaf meta 20 "clo-42db7720dac8c8ec"
+leaf meta 21 "skip"
+leaf meta 22 "clo-cbb90f7ad03a8b71"
+leaf meta 23 "mark"
+leaf meta 24 "clo-12fd7ecf6cf9416a"
+leaf meta 25 "reset"
+leaf meta 26 "clo-776e19015d02884d"
+leaf meta 27 "vs.core/rt-kvmap-own"
+leaf meta 28 "vs.interop/register-class!"
+inline java.io.BufferedReader/-mark
+inline java.io.BufferedReader/-reset
+inline java.io.LineNumberReader/-state
+inline java.io.Reader/-st
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.TimeUnit/__form10
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:5e54ef1e91cd7eaf31d82c8795ee51c0aab00c0fedf4811cee4662f2ca47e9cf 45
+module meta meta.wasm sha256:519068ac1b617ed6f432ad79c86963137f7245efdfb4baf10acd4222369ca732 495 kind=0
+leaf meta 0 "java.util.concurrent.TimeUnit/values"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

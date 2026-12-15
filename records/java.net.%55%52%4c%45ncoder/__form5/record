@@ -1,0 +1,13 @@
+vs-record 1
+name java.net.URLEncoder/__form5
+source src/java/net/URLEncoder.vs
+span sha256:90aa59da38b7ed027429f7842b318a72268db93c17136a05c021c0cf29537782 84
+module meta meta.wasm sha256:579119cd2e508bf31484cd31d066b46062c27e7265c6cb67f738e83a60347214 549 kind=0
+leaf meta 0 "java.net.URLEncoder"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Object"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

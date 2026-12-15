@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Optional/__form4
+source src/java/util/Optional.vs
+span sha256:402da0584aa797be6eb237ba062e1a6ee92e70e2afb47397b71c88ac702f1de9 135
+module meta meta.wasm sha256:4887addbd0d5acf542a727cef6396a460ee03a37be8728f00c72543d18e49d2d 480 kind=0
+leaf meta 0 "java.util.Optional/of"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

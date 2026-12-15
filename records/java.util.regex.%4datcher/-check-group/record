@@ -1,0 +1,33 @@
+vs-record 1
+name java.util.regex.Matcher/-check-group
+source src/java/util/regex/Matcher.vs
+span sha256:bd02e0624957c6410842b2bb15260ed8fafbe84aff0c792cffe09c562747577a 207
+module fn fn.wasm sha256:0294a9ed5969e7dd45e8eec22182cb7dfafc91ec9a927aa59b6bcd16ce28f182 3748 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:pattern"
+leaf fn 4 "str"
+leaf fn 5 "count"
+leaf fn 6 "subs"
+leaf fn 7 "\\"
+leaf fn 8 "values-equal"
+leaf fn 9 "]"
+leaf fn 10 "["
+leaf fn 11 "less-than"
+leaf fn 12 "("
+leaf fn 13 "?"
+leaf fn 14 "<"
+leaf fn 15 "="
+leaf fn 16 "!"
+leaf fn 17 "vs.core/num-integer?"
+leaf fn 18 "greater-than"
+leaf fn 19 "No group "
+leaf fn 20 "\x02:vs-type"
+leaf fn 21 "java.lang.IndexOutOfBoundsException"
+leaf fn 22 "\x02:message"
+leaf fn 23 "\x02:cause"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

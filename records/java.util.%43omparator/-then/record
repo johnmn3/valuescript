@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Comparator/-then
+source src/java/util/Comparator.vs
+span sha256:94f3ffb2c00df9eb59f9704c8f4e1a9051c639434da8f7d97fdfb9c6c3172620 120
+module fn fn.wasm sha256:80c822667b8d0f4b020d7569a29e47fe7e48e3b6b67cdc2971d013cd969e729c 537 kind=1 arity=66
+leaf fn 0 "clo-4d9702c6a459e2ae"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

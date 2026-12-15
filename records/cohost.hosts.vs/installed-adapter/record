@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.hosts.vs/installed-adapter
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:dd148145f51a55027b7fb6c1614325d78161c01fc069889242991b3ef8a7c7d4 60
+module value value.wasm sha256:5298ec8fd65b4ffbd129ae01f87696d2ff01dd6fb93162a39e573d741509c03d 1431 kind=2
+module meta meta.wasm sha256:d1ba9105c7500579655389418c72eed0f711c2f030aa8b7473bc97ff1034821f 714 kind=0
+leaf value 0 "cohost.hosts.vs/installed-adapter"
+leaf value 1 "cohost.hosts.vs/adapter"
+leaf value 2 "lookup-value"
+leaf value 3 "cohost.adapter/missing-capabilities"
+leaf value 4 "cohost.adapter/unknown-capabilities"
+leaf value 5 "seq"
+leaf value 6 "cohost: adapter "
+leaf value 7 "\x02:name"
+leaf value 8 "vs.core/rt-get-door"
+leaf value 9 "vs.core/prog--get--2"
+leaf value 10 " lacks required capabilities "
+leaf value 11 "pr-str"
+leaf value 12 "str"
+leaf value 13 "\x02:missing"
+leaf value 14 "vs.core/rt-kvmap-own"
+leaf value 15 "ex-info"
+leaf value 16 "throw-error"
+leaf value 17 " names capabilities the contract does not: "
+leaf value 18 "\x02:unknown"
+leaf value 19 "cohost.adapter/installed"
+leaf value 20 "cohost.adapter/defaults"
+leaf value 21 "merge"
+leaf value 22 "vs.core/rt-reset-door"
+leaf value 23 "vs.core/prog--reset!--2"
+leaf value 24 "deref"
+leaf value 25 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.hosts.vs/installed-adapter"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01installed-adapter"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+inline cohost.adapter/install!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

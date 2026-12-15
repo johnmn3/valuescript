@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/subtract-exact
+source src/clojure/math.vs
+span sha256:34ade65d20f8cae33c14154a22de3f909840922e9a6e2c41e249ae461d5df387 49
+module fn fn.wasm sha256:0efa92233fcc4e3c9e75dce78a210b9c60c2aa4a873a2690af388e50abe575b3 538 kind=1 arity=66
+leaf fn 0 "subtractExact"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "vs.core/num-subx"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,32 @@
+vs-record 1
+name java.util.Properties/-logical-lines
+source src/java/util/Properties.vs
+span sha256:a6f566818a9b555a484c3db7924b3891a2413a877fdec2f0d23266cb7437a62d 742
+module fn fn.wasm sha256:11baf5ee65c7da08e48cf9a331d0890b841892a1d894dae05456fec55f5a83e9 2995 kind=1 arity=65
+leaf fn 0 "\\r\\n|\\n|\\r"
+leaf fn 1 "vs--regex"
+leaf fn 2 "clojure.string/split"
+leaf fn 3 "empty?"
+leaf fn 4 "conj"
+leaf fn 5 "first"
+leaf fn 6 "count"
+leaf fn 7 "less-than"
+leaf fn 8 " "
+leaf fn 9 "\x09"
+leaf fn 10 "\x0c"
+leaf fn 11 "set"
+leaf fn 12 "subs"
+leaf fn 13 "contains?"
+leaf fn 14 "identity"
+leaf fn 15 "str"
+leaf fn 16 "\\\\+$"
+leaf fn 17 "re-find"
+leaf fn 18 ""
+leaf fn 19 "values-equal"
+leaf fn 20 "#"
+leaf fn 21 "clojure.string/starts-with?"
+leaf fn 22 "!"
+leaf fn 23 "rest"
+leaf fn 24 "odd?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

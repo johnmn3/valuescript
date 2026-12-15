@@ -1,0 +1,38 @@
+vs-record 1
+name java.util.LinkedHashMap/__form3
+source src/java/util/LinkedHashMap.vs
+span sha256:9f2c4a16e81c03df59177d09e4e2d6b82a73f71a78695001a270a8c2128e625a 793
+module meta meta.wasm sha256:c4adf19ecee155b1be91669910b6add92c71df171a11e3a6625a544596139b3c 1348 kind=0
+leaf meta 0 "java.util.LinkedHashMap"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.HashMap"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.Map"
+leaf meta 5 "java.util.SequencedMap"
+leaf meta 6 "java.lang.Cloneable"
+leaf meta 7 "java.io.Serializable"
+leaf meta 8 "vs.core/rt-vec-lit"
+leaf meta 9 "\x02:ctor"
+leaf meta 10 "java.util.HashMap/-ctor"
+leaf meta 11 "\x02:methods"
+leaf meta 12 "firstEntry"
+leaf meta 13 "clo-ce779d0fde7dbd2b"
+leaf meta 14 "lastEntry"
+leaf meta 15 "clo-1260f0cf8a16f2ee"
+leaf meta 16 "pollFirstEntry"
+leaf meta 17 "clo-e5d534b9a650ef43"
+leaf meta 18 "pollLastEntry"
+leaf meta 19 "clo-a937bb1f4c7bb4f2"
+leaf meta 20 "sequencedKeySet"
+leaf meta 21 "clo-2b23ffaec2294c88"
+leaf meta 22 "sequencedValues"
+leaf meta 23 "clo-127df2b20ec1b6e7"
+leaf meta 24 "sequencedEntrySet"
+leaf meta 25 "clo-9451ad8fc1cf1ff1"
+leaf meta 26 "vs.core/rt-kvmap-own"
+leaf meta 27 "vs.interop/register-class!"
+inline java.util.AbstractMap/-st
+inline java.util.LinkedHashMap/-first-or-nil
+inline java.util.LinkedHashMap/-last-or-nil
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

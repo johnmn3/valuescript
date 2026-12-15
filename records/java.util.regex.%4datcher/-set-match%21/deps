@@ -1,0 +1,11 @@
++
+=
+assoc
+count
+get
+java.util.regex.Matcher/-st
+java.util.regex.Matcher/-walk-of
+java.util.regex.Matcher/-whole
+nil?
+reset!
+vs.macros/defn-core

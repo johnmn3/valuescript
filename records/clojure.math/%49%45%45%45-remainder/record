@@ -1,0 +1,27 @@
+vs-record 1
+name clojure.math/IEEE-remainder
+source src/clojure/math.vs
+span sha256:8fd14c1534b464783b28d37c7e194bb18a9710896b9376a1d0f3a95f8262c0b7 93
+module fn fn.wasm sha256:412f6154279e66b30555a926f5ab179369ec16cf49893fb3baeed88c0ada9184 1939 kind=1 arity=66
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.NullPointerException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "Cannot invoke \"java.lang.Number.doubleValue()\" because \"x\" is null"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "class "
+leaf fn 11 " cannot be cast to class java.lang.Number ("
+leaf fn 12 "java."
+leaf fn 13 "clojure.string/starts-with?"
+leaf fn 14 " and java.lang.Number are in module java.base of loader 'bootstrap')"
+leaf fn 15 "str"
+leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 17 "java.lang.ClassCastException"
+leaf fn 18 "java.lang.StrictMath/-IEEEremainder"
+leaf fn 19 "vs.core/rt-dbl"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

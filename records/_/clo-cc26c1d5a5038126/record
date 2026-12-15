@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cc26c1d5a5038126
+source src/java/util/concurrent/atomic/AtomicLong.vs
+span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
+module clo-cc26c1d5a5038126 clo-cc26c1d5a5038126.wasm sha256:9d3d41c71d9c3159bf1740c724e03cec02f599e309a355f116589249aed4789b 582 kind=1 cid=clo-cc26c1d5a5038126 capc=1 argc=1 arity=66
+leaf clo-cc26c1d5a5038126 0 "clo-fc302a7c35b686ba"
+leaf clo-cc26c1d5a5038126 1 "first"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

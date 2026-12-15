@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URI/__form34
+source src/java/net/URI.vs
+span sha256:ca767624acd85c2cc16b7bdf7ba971f808f2108d444e1975c00f6b55d0acf1b7 469
+module meta meta.wasm sha256:bd9402f735b7aef26d0e21b21ef3fa00701f12d9d8a9e0e7767b12e9c2fb5ca6 482 kind=0
+leaf meta 0 "java.net.URI/-of-string"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

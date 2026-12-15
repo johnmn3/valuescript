@@ -1,0 +1,8 @@
+vs-record 1
+name java.text.SimpleDateFormat/-ch
+source src/java/text/SimpleDateFormat.vs
+span sha256:c584cc510a22a777bbf57fa6bef8a0b37fae349723b1e834937179aa6d9f5547 35
+module fn fn.wasm sha256:8ae96724045afd7f5ee8d548c5e6568f6a757929bd5af83920acd4af66c55e48 544 kind=1 arity=66
+leaf fn 0 "subs"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

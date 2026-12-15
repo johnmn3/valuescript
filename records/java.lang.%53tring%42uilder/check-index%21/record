@@ -1,0 +1,23 @@
+vs-record 1
+name java.lang.StringBuilder/check-index!
+source src/java/lang/StringBuilder.vs
+span sha256:1c7aea728434e1f928c39fc0fed19e9651e936dacf50a2b0a564584979d0cfe9 162
+module fn fn.wasm sha256:7c014157bb8e21d662298893c437cd479c282d9be3ee5a99baf8ef8870b7731e 1007 kind=1 arity=66
+leaf fn 0 "\x02:buf"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "java.lang.String/units"
+leaf fn 4 "count"
+leaf fn 5 "less-than"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "Index "
+leaf fn 8 " out of bounds for length "
+leaf fn 9 "str"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

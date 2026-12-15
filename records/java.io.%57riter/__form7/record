@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.Writer/__form7
+source src/java/io/Writer.vs
+span sha256:af4ebb58f48f337d7c4e00d82a46167f902068dbf5f50c4941aae1e3d24482e8 472
+module meta meta.wasm sha256:8c71dff2bcf087df8781b80a1771b79cdfebaf3f4032f2dd7b7fbd064c9515ec 481 kind=0
+leaf meta 0 "java.io.Writer/-append"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

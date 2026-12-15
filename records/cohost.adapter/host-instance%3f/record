@@ -3,7 +3,7 @@ name cohost.adapter/host-instance?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:cd502b04898e1b5eacd72b2a9b29394d1ef85689c13b1ba865c0944b891f1756 441
 module meta meta.wasm sha256:75d2f0115a49a478eb4d183f350d296d619c8aa5d89d782396aa4e6e80067ce1 878 kind=0
-module fn fn.wasm sha256:c57b08d655b3eb3e43cdbaca02ccc21ab27cac4c4609e4360f24413723c7080c 1399 kind=1 arity=66
+module fn fn.wasm sha256:127806d313ae0ef46cfab3783b10bd9cb3b2ec283b4d0e820e8dbc9bb8e3e3b1 2279 kind=1 arity=66
 leaf meta 0 "cohost.adapter/host-instance?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,6 +37,17 @@ leaf fn 11 "vs.core/rt-win-q1"
 leaf fn 12 "vs.core/rt-win-q2"
 leaf fn 13 "assoc"
 leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 15 "vs.interop/instance-of?"
+leaf fn 15 "map?"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "get"
+leaf fn 18 "java.lang.Class"
+leaf fn 19 "values-equal"
+leaf fn 20 "\x02:name"
+leaf fn 21 "vs.interop/class-name-of"
+leaf fn 22 "vs.interop/linearize"
+leaf fn 23 "empty?"
+leaf fn 24 "first"
+leaf fn 25 "rest"
+inline vs.interop/instance-of?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

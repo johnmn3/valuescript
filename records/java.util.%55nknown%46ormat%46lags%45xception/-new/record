@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.UnknownFormatFlagsException/-new
+source src/java/util/UnknownFormatFlagsException.vs
+span sha256:077332aaff774adafd3ca3649ed020e5ad8e06178edf7a97e073643603f0e3d0 191
+module fn fn.wasm sha256:a2e6eb2b532928e1d88755cd1da541ee31e09112335ef85f1fec0e3c7f7e9b40 632 kind=1 arity=65
+leaf fn 0 "Flags = "
+leaf fn 1 "str"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.util.UnknownFormatFlagsException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "\x02:flags"
+leaf fn 8 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,17 @@
+vs-record 1
+name java.io.CharArrayReader/make
+source src/java/io/CharArrayReader.vs
+span sha256:e6ad0e6a7dba88ae9641235358a7947299358d37ae00bc44dc30bb25a6ed5652 116
+module fn fn.wasm sha256:395c9e68f081a94ec7b0d255b59a7c433df1ca85ec93d0cf14b45e34423625b1 653 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "\x02:s"
+leaf fn 2 "\x02:pos"
+leaf fn 3 "\x02:mark"
+leaf fn 4 "\x02:closed"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "atom"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.io.CharArrayReader"
+leaf fn 9 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

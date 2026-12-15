@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/SHORT_FORMAT
+source src/java/util/Calendar.vs
+span sha256:406ec8e3d31769c2c23facfcdc6c776c68427fa3830b5ee326864c05196897b6 20
+module value value.wasm sha256:20e1e27f245f90ea55e4db95a0dd69acba9ce317269d2d69e4a59446773a59bf 469 kind=2
+leaf value 0 "java.util.Calendar/SHORT_FORMAT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Comparator/comparingInt
+source src/java/util/Comparator.vs
+span sha256:f341be6833db9a2d7df94bb72a38c3b96d70b3f43b417676e2a45119a4a3cab5 50
+module fn fn.wasm sha256:4eaebd397cd594407e67e8251f8719474025759ce3164aed6513a116202ce1ce 476 kind=1 arity=65
+leaf fn 0 "java.util.Comparator/-key-cmp"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

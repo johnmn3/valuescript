@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/SHORT_STANDALONE
+source src/java/util/Calendar.vs
+span sha256:265e0cf26f60f7e0d8a2bc48f276334c8bbfe8f1cd4da202d52924bdf5dad188 28
+module value value.wasm sha256:2c742333e2b3269bfb2803ee6a28577f876f8d323bafca1327c2683237a03855 475 kind=2
+leaf value 0 "java.util.Calendar/SHORT_STANDALONE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

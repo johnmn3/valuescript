@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.OutputStreamWriter/__form2
+source src/java/io/OutputStreamWriter.vs
+span sha256:cf12829c683dcf16b05cd1749def1489b2517cba70813a96b4473f22030cee11 212
+module meta meta.wasm sha256:cac433628f246ed9c95a8b6fdfd38f0de3031db39f60bc246dba896dc73bc946 498 kind=0
+leaf meta 0 "java.io.OutputStreamWriter/flush-buffer"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

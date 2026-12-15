@@ -1,0 +1,5 @@
+get
+java.net.URI/-parse
+vs.interop/instance-of?
+vs.interop/throwable
+vs.macros/defn-core

@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.Optional/-none
+source src/java/util/Optional.vs
+span sha256:454e6dee23660ba269227034fb7dd53b69ee5910485b49d4f89886bc834aba9f 75
+module value value.wasm sha256:1302fb523b166fd6118c291f51fb5e107ba762a441e008ed5e6c9e20d7fa8b95 622 kind=2
+leaf value 0 "java.util.Optional/-none"
+leaf value 1 "\x02:present"
+leaf value 2 "\x02:value"
+leaf value 3 "zipmap"
+leaf value 4 "identity"
+leaf value 5 "\x02:vs-type"
+leaf value 6 "java.util.Optional"
+leaf value 7 "assoc"
+leaf value 8 "vs.core/rt-def-set!"
+inline vs.interop/new-object
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

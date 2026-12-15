@@ -1,0 +1,8 @@
+vs-record 1
+name clo-b401e70bedaf94d4
+source src/clojure/java/io.vs
+span sha256:fba1dc42c004eed801917fbb66f1c149f432e317203334cae4fcf443453dbc22 1563
+module clo-b401e70bedaf94d4 clo-b401e70bedaf94d4.wasm sha256:41f946e98adfc21cd854773036e288b304c738e9c7fa4d5d993089104e0e3146 518 kind=1 cid=clo-b401e70bedaf94d4 capc=3 argc=0 arity=67
+leaf clo-b401e70bedaf94d4 0 "clojure.java.io/do-copy"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

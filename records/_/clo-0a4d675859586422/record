@@ -1,0 +1,20 @@
+vs-record 1
+name clo-0a4d675859586422
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-0a4d675859586422 clo-0a4d675859586422.wasm sha256:86df6ed2ee6fb453922a95be4c0225f3115cdfc29a24017babe54e3f5e806eea 938 kind=1 cid=clo-0a4d675859586422 capc=0 argc=2 arity=66
+leaf clo-0a4d675859586422 0 "\x02:state"
+leaf clo-0a4d675859586422 1 "get"
+leaf clo-0a4d675859586422 2 "deref"
+leaf clo-0a4d675859586422 3 "\x02:cur"
+leaf clo-0a4d675859586422 4 "\x02:vs-type"
+leaf clo-0a4d675859586422 5 "java.lang.IllegalStateException"
+leaf clo-0a4d675859586422 6 "\x02:message"
+leaf clo-0a4d675859586422 7 "No match available"
+leaf clo-0a4d675859586422 8 "\x02:cause"
+leaf clo-0a4d675859586422 9 "vs.core/rt-kvmap-own"
+leaf clo-0a4d675859586422 10 "throw-error"
+leaf clo-0a4d675859586422 11 "java.util.regex.Matcher/-check-group"
+leaf clo-0a4d675859586422 12 "java.util.regex.Matcher/-group-start"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

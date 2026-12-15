@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.FileInputStream/streamed?
+source src/java/io/FileInputStream.vs
+span sha256:3c1224c01089925553de1c8075c1feafcbac02b68b59f7634ded927e038bf34a 57
+module fn fn.wasm sha256:9a99b84187a0d54582d2562a6a0b033ca5f1e953ec984fb0905ff5696b24c1d5 490 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:fd"
+leaf fn 4 "some?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

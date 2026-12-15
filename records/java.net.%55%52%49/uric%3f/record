@@ -1,0 +1,21 @@
+vs-record 1
+name java.net.URI/uric?
+source src/java/net/URI.vs
+span sha256:51cc0d5eacedae7779d5a42f8cb1e4bf0a8a3015fa37b9fa1d209e386b38c8a4 65
+module fn fn.wasm sha256:6fce57621782541e3ddabf650974cbcef2f3ef38736ba3b4f2ef0aa9ee44227f 2542 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "-_.!~*'()"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "charCodeAt"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "identity"
+leaf fn 12 ";/?:@&=+$,[]"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

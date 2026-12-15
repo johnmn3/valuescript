@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.ArrayDeque/-or-throw
+source src/java/util/ArrayDeque.vs
+span sha256:30ea82f7b8023b56fbb97a61000e970057dfb6e82cc3d97ebf5a08090ae4fdba 86
+module fn fn.wasm sha256:5c784fcf6e2f18310f16ad14802791fe9c5b678231ef394765f8edffef4fcabc 724 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.util.NoSuchElementException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

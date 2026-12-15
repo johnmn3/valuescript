@@ -1,0 +1,29 @@
+vs-record 1
+name clo-8f16eb7ff530338a
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:e9cfa8a3fb19d8ec23088d9d01c09bcb0526b5a1b205f5c604a9f8ea769a7bae 410
+module clo-8f16eb7ff530338a clo-8f16eb7ff530338a.wasm sha256:1b48e4849f0afe1abfbb052af42b153031c92b8bfa15c4bfecd711fa6925f039 1313 kind=1 cid=clo-8f16eb7ff530338a capc=1 argc=1 arity=66
+leaf clo-8f16eb7ff530338a 0 "\x02:vs-type"
+leaf clo-8f16eb7ff530338a 1 "java.lang.NullPointerException"
+leaf clo-8f16eb7ff530338a 2 "\x02:message"
+leaf clo-8f16eb7ff530338a 3 "\x02:cause"
+leaf clo-8f16eb7ff530338a 4 "vs.core/rt-kvmap-own"
+leaf clo-8f16eb7ff530338a 5 "throw-error"
+leaf clo-8f16eb7ff530338a 6 "\x02:state"
+leaf clo-8f16eb7ff530338a 7 "get"
+leaf clo-8f16eb7ff530338a 8 "deref"
+leaf clo-8f16eb7ff530338a 9 "\x02:shutdown"
+leaf clo-8f16eb7ff530338a 10 "true?"
+leaf clo-8f16eb7ff530338a 11 "Task "
+leaf clo-8f16eb7ff530338a 12 "vs.interop/class-name-of"
+leaf clo-8f16eb7ff530338a 13 " rejected from "
+leaf clo-8f16eb7ff530338a 14 "toString"
+leaf clo-8f16eb7ff530338a 15 "vs.interop/invoke"
+leaf clo-8f16eb7ff530338a 16 "str"
+leaf clo-8f16eb7ff530338a 17 "java.util.concurrent.RejectedExecutionException"
+leaf clo-8f16eb7ff530338a 18 "java.util.concurrent.ThreadPoolExecutor/-isolated"
+leaf clo-8f16eb7ff530338a 19 "make-fn-value"
+leaf clo-8f16eb7ff530338a 20 "java.util.concurrent.FutureTask/-spawn"
+leaf clo-8f16eb7ff530338a 21 "java.util.concurrent.ThreadPoolExecutor/-track!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

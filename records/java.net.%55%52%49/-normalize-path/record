@@ -1,0 +1,46 @@
+vs-record 1
+name java.net.URI/-normalize-path
+source src/java/net/URI.vs
+span sha256:4906fb91e7eeaf023d692a5f099062bd153ca62c616f63e4cf01db52bcb8dc13 1816
+module fn fn.wasm sha256:6f46c51c2a913b2801eaa0bd06a01de1e06d4d5c1623887fe2f16f014e7639ae 4165 kind=1 arity=65
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 ""
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "get"
+leaf fn 6 "charCodeAt"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "/"
+leaf fn 9 "vs--regex"
+leaf fn 10 "clojure.string/split"
+leaf fn 11 "vec"
+leaf fn 12 "transient"
+leaf fn 13 "count"
+leaf fn 14 "persistent!"
+leaf fn 15 "nth"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "conj!"
+leaf fn 18 "greater-than"
+leaf fn 19 "clojure.string/ends-with?"
+leaf fn 20 "peek"
+leaf fn 21 "first"
+leaf fn 22 "assoc"
+leaf fn 23 "."
+leaf fn 24 ".."
+leaf fn 25 "values-not-equal"
+leaf fn 26 "pop"
+leaf fn 27 "conj"
+leaf fn 28 "less-than"
+leaf fn 29 "second"
+leaf fn 30 "str"
+leaf fn 31 "lookup-value"
+leaf fn 32 "clo-46044f3ab81cf069"
+leaf fn 33 "map"
+leaf fn 34 "apply"
+leaf fn 35 ":"
+leaf fn 36 "clojure.string/index-of"
+leaf fn 37 "./"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

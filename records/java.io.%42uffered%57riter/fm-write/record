@@ -1,0 +1,29 @@
+vs-record 1
+name java.io.BufferedWriter/fm-write
+source src/java/io/BufferedWriter.vs
+span sha256:0917c4cc001680dcd28f190fc512136f5f7309b9fe7b5f8223ca1b1896069bfa 328
+module fn fn.wasm sha256:ffd84f0d4a9764fdff133142bf21e5e99c7aeb8adb45d90b854df8a889657388 1508 kind=1 arity=67
+leaf fn 0 "string?"
+leaf fn 1 "str"
+leaf fn 2 "vs.core/rt-stream-ref"
+leaf fn 3 "count"
+leaf fn 4 "vs.core/rt-accpush"
+leaf fn 5 "vs.core/rt-stream-set!"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/prog-h-writer-text"
+leaf fn 8 "vs.core/rt-stream-new"
+leaf fn 9 "reset!"
+leaf fn 10 "java.io.File/-hwrite"
+leaf fn 11 "values-not-equal"
+leaf fn 12 "java.io.File/-reasons"
+leaf fn 13 "lookup-value"
+leaf fn 14 "error "
+leaf fn 15 "get"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "java.io.IOException"
+leaf fn 18 "\x02:message"
+leaf fn 19 "\x02:cause"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "throw-error"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

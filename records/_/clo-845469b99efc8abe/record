@@ -2,7 +2,7 @@ vs-record 1
 name clo-845469b99efc8abe
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
-module clo-845469b99efc8abe clo-845469b99efc8abe.wasm sha256:8fca4f7d3e320dfebfc24fc82df6ecfee8a06733f70450b7da5dd9554df6c55a 3175 kind=1 cid=clo-845469b99efc8abe capc=2 argc=0 arity=66
+module clo-845469b99efc8abe clo-845469b99efc8abe.wasm sha256:fdb9e4689092adc9587851b7dd85c1124cc6c6de5dd09438797f6d41e48e1a30 3260 kind=1 cid=clo-845469b99efc8abe capc=2 argc=0 arity=66
 leaf clo-845469b99efc8abe 0 "number?"
 leaf clo-845469b99efc8abe 1 "str"
 leaf clo-845469b99efc8abe 2 "\x02:cohost.io/pushback-reader"
@@ -34,6 +34,10 @@ leaf clo-845469b99efc8abe 27 "\x02:state"
 leaf clo-845469b99efc8abe 28 "update"
 leaf clo-845469b99efc8abe 29 "\x02:buf"
 leaf clo-845469b99efc8abe 30 "vs.interop/java-str"
-leaf clo-845469b99efc8abe 31 "swap!"
+leaf clo-845469b99efc8abe 31 "make-fn-value"
+leaf clo-845469b99efc8abe 32 "make-variadic-fn"
+leaf clo-845469b99efc8abe 33 "cons"
+leaf clo-845469b99efc8abe 34 "seq-rest"
+leaf clo-845469b99efc8abe 35 "swap!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

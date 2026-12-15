@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URI/__form16
+source src/java/net/URI.vs
+span sha256:ff925fef93be4bd3ca6ba19dabcbeea2c1bb6636144b84d83ec7be1103b999ff 385
+module meta meta.wasm sha256:18d08c878d5edc70f9b25bc07530cf77ada28fc6367ad19c15f1cc472c575769 483 kind=0
+leaf meta 0 "java.net.URI/utf16-index"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

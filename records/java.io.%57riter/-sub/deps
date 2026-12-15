@@ -1,0 +1,9 @@
++
+apply
+count
+java.io.Reader/-check-range
+seq
+str
+subvec
+vec
+vs.macros/defn-core

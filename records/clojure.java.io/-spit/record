@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.java.io/-spit
+source src/clojure/java/io.vs
+span sha256:4f3e494b7a3b6da43faca7699cd095ac6e1844a8da077b2cb1f4d62a5891314b 252
+module fn fn.wasm sha256:ae46d6c841687346324833489e43a8de3bcbe7e64a4bcc1b9155b77d17091145 688 kind=1 arity=67
+leaf fn 0 "clojure.java.io/make-writer"
+leaf fn 1 "identity"
+leaf fn 2 "clo-e39ca485b8ad340f"
+leaf fn 3 "clojure.java.io/close-after"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.regex.Matcher/-group-start
+source src/java/util/regex/Matcher.vs
+span sha256:77a0e8e9c1d9295be0574aff432b29c8655ddde08291fabc5f1072b4efed6bfd 856
+module fn fn.wasm sha256:5ef985e3c35f17144f9b89f4aaf24aa5a2494c85da7109357aa461f74a437873 3735 kind=1 arity=66
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "first"
+leaf fn 3 "string?"
+leaf fn 4 "java.util.regex.Matcher/-group-start"
+leaf fn 5 "count"
+leaf fn 6 "subs"
+leaf fn 7 "clojure.string/index-of"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

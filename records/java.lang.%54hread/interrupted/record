@@ -1,0 +1,7 @@
+vs-record 1
+name java.lang.Thread/interrupted
+source src/java/lang/Thread.vs
+span sha256:4b1b4ab8ddf43d552c5708895f55e1c09f25be443f9c2ea513007fcb27461169 27
+module fn fn.wasm sha256:a6e972ddce9dc5ccd10739ca2baa170fed282f46151b01d775b113f1168ce981 407 kind=1 arity=64
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

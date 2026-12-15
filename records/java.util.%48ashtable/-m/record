@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Hashtable/-m
+source src/java/util/Hashtable.vs
+span sha256:3555272c41d512b0e4e4464852804f5e29b9047bd394d9099fca973d5a153ec6 41
+module fn fn.wasm sha256:f313ccf058086e96e9d147593cebdeb19ccde1aa0d533f0b8169d9535411312b 492 kind=1 arity=65
+leaf fn 0 "java.util.AbstractMap/-methods"
+leaf fn 1 "lookup-value"
+leaf fn 2 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

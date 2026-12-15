@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.java.io/__form16
+source src/clojure/java/io.vs
+span sha256:20be639a21691e2c63e6e82bac2a4499ce40e9d5292344c46a885c07de729caa 966
+module meta meta.wasm sha256:39839346fc467f2801f4e4ed64ea5c18c593b322dde3d8e3e2ba04fe958f0e14 492 kind=0
+leaf meta 0 "clojure.java.io/make-input-stream"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

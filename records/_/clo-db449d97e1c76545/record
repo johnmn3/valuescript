@@ -1,0 +1,14 @@
+vs-record 1
+name clo-db449d97e1c76545
+source src/java/io/InputStreamReader.vs
+span sha256:7fc5fec7d573a3017bae78edcd7dfc01556cb56279bdb1829fdae078d30d50b1 540
+module clo-db449d97e1c76545 clo-db449d97e1c76545.wasm sha256:8c9fc68dff780fd8c0a9740a9bb7a2cd2dc27e67fa123e070c512cfd4ec028c3 677 kind=1 cid=clo-db449d97e1c76545 capc=0 argc=1 arity=65
+leaf clo-db449d97e1c76545 0 "\x02:st"
+leaf clo-db449d97e1c76545 1 "get"
+leaf clo-db449d97e1c76545 2 "deref"
+leaf clo-db449d97e1c76545 3 "\x02:closed"
+leaf clo-db449d97e1c76545 4 "java.nio.charset.Charset/-historical"
+leaf clo-db449d97e1c76545 5 "lookup-value"
+leaf clo-db449d97e1c76545 6 "\x02:cs"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

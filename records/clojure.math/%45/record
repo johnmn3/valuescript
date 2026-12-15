@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.math/E
+source src/clojure/math.vs
+span sha256:943a2d9f7ee68c19e4c8d41df5c2d55ef8883e3dda9f3449dbd7cb67790e7db0 11
+module value value.wasm sha256:eec98a30f8cecff4b6565adcb286cf75cbc874f5676dbc581c49585ef6edbbd7 494 kind=2
+leaf value 0 "clojure.math/E"
+leaf value 1 "java.lang.Math/E"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

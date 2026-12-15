@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.BufferedWriter/__form1
+source src/java/io/BufferedWriter.vs
+span sha256:b37fb6bbfbaf654dcb49fdb9cee6504ba8908fab2a35057661c3a5fb91d14e5a 38
+module meta meta.wasm sha256:597f2c718fa903f0b34f5416b337be3d5c15cab15734c2b2379bd5f393e40b4d 485 kind=0
+leaf meta 0 "java.io.BufferedWriter/fm?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

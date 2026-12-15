@@ -1,0 +1,24 @@
+vs-record 1
+name clo-f7b09a4717cc74fe
+source src/java/io/BufferedInputStream.vs
+span sha256:2e6c39c6d5b916efb8c9a6b3851c61dfd60b7853dac3a71705dab104c7d5e2b4 2723
+module clo-f7b09a4717cc74fe clo-f7b09a4717cc74fe.wasm sha256:beea66284fa8b8c84ee94a0bc3c6470cd474ecdebfce92bbde9968362e7afb9e 995 kind=1 cid=clo-f7b09a4717cc74fe capc=0 argc=1 arity=65
+leaf clo-f7b09a4717cc74fe 0 "\x02:st"
+leaf clo-f7b09a4717cc74fe 1 "get"
+leaf clo-f7b09a4717cc74fe 2 "deref"
+leaf clo-f7b09a4717cc74fe 3 "\x02:closed"
+leaf clo-f7b09a4717cc74fe 4 "\x02:vs-type"
+leaf clo-f7b09a4717cc74fe 5 "java.io.IOException"
+leaf clo-f7b09a4717cc74fe 6 "\x02:message"
+leaf clo-f7b09a4717cc74fe 7 "Stream closed"
+leaf clo-f7b09a4717cc74fe 8 "\x02:cause"
+leaf clo-f7b09a4717cc74fe 9 "vs.core/rt-kvmap-own"
+leaf clo-f7b09a4717cc74fe 10 "throw-error"
+leaf clo-f7b09a4717cc74fe 11 "\x02:buf"
+leaf clo-f7b09a4717cc74fe 12 "count"
+leaf clo-f7b09a4717cc74fe 13 "\x02:pos"
+leaf clo-f7b09a4717cc74fe 14 "\x02:in"
+leaf clo-f7b09a4717cc74fe 15 "available"
+leaf clo-f7b09a4717cc74fe 16 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

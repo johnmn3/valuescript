@@ -1,0 +1,49 @@
+vs-record 1
+name java.util.concurrent.TimeUnit/__form16
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:84604e415669d0e71c9d8699d99dd37769afbce860bd405bde21d98f8f5dd6e0 1095
+module meta meta.wasm sha256:a19dbde93521e8c980fe0bdb54fb8f0bd8c10f74546f14fb29b1d008388ac305 1731 kind=0
+leaf meta 0 "java.util.concurrent.TimeUnit"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Enum"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "java.io.Serializable"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "toNanos"
+leaf meta 9 "clo-5177080d89545a26"
+leaf meta 10 "toMicros"
+leaf meta 11 "clo-6ed13a92f986404e"
+leaf meta 12 "toMillis"
+leaf meta 13 "clo-101a1a762af21e4e"
+leaf meta 14 "toSeconds"
+leaf meta 15 "clo-b8f20ae13ad9af52"
+leaf meta 16 "toMinutes"
+leaf meta 17 "clo-71f76b23429921f6"
+leaf meta 18 "toHours"
+leaf meta 19 "clo-9e4766d714c9e7d8"
+leaf meta 20 "toDays"
+leaf meta 21 "clo-a960849aa04b0832"
+leaf meta 22 "convert"
+leaf meta 23 "clo-9bfc7a1bed7e6d92"
+leaf meta 24 "sleep"
+leaf meta 25 "clo-f667191021d689a7"
+leaf meta 26 "name"
+leaf meta 27 "clo-42af6abf7821319d"
+leaf meta 28 "ordinal"
+leaf meta 29 "clo-ad26168bc722247e"
+leaf meta 30 "toString"
+leaf meta 31 "compareTo"
+leaf meta 32 "clo-7f1a900e9c73102d"
+leaf meta 33 "equals"
+leaf meta 34 "clo-ace59c53e86c727e"
+leaf meta 35 "hashCode"
+leaf meta 36 "clo-af2477e8aaa62a15"
+leaf meta 37 "vs.core/rt-kvmap-own"
+leaf meta 38 "zipmap"
+leaf meta 39 "vs.interop/register-class!"
+inline java.util.concurrent.TimeUnit/-convert
+inline java.util.concurrent.TimeUnit/-nanos
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

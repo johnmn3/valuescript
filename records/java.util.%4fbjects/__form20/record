@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Objects/__form20
+source src/java/util/Objects.vs
+span sha256:1ab33702502b9f4041c66eb36f67f2424ea9935d230271e02427f5500cbe3c8b 271
+module meta meta.wasm sha256:118f92d79cd9490d5b8134d203fb29f73eea5eaa9b3da66bba24521b959aa9cd 495 kind=0
+leaf meta 0 "java.util.Objects/checkFromIndexSize"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

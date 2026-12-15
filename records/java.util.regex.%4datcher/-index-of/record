@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.regex.Matcher/-index-of
+source src/java/util/regex/Matcher.vs
+span sha256:c39282638f04b1fb63288b90ed7b93b294345c37a3ef31b19817f8f2e6abeece 134
+module fn fn.wasm sha256:0df9548ea98e62af6231641a5234ad2035e7fe64931915bfd30661b45b3a4798 890 kind=1 arity=67
+leaf fn 0 "count"
+leaf fn 1 "subs"
+leaf fn 2 "clojure.string/index-of"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.Objects/checkFromIndexSize
+source src/java/util/Objects.vs
+span sha256:1ab33702502b9f4041c66eb36f67f2424ea9935d230271e02427f5500cbe3c8b 271
+module fn fn.wasm sha256:d2cdd55abe5bf2f3a01fdb53b8d8cd57c722158b8fa96be6b053276a97279956 1311 kind=1 arity=67
+leaf fn 0 "less-than"
+leaf fn 1 "greater-than"
+leaf fn 2 "Range ["
+leaf fn 3 ", "
+leaf fn 4 " + "
+leaf fn 5 ") out of bounds for length "
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IndexOutOfBoundsException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

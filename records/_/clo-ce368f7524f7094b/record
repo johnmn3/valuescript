@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ce368f7524f7094b
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-ce368f7524f7094b clo-ce368f7524f7094b.wasm sha256:bc6c1511b823653a580d88a4fdc12fb8f939d986062333ec611d2ac677513410 451 kind=1 cid=clo-ce368f7524f7094b capc=0 argc=1 arity=65
+leaf clo-ce368f7524f7094b 0 "\x02:user-info"
+leaf clo-ce368f7524f7094b 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

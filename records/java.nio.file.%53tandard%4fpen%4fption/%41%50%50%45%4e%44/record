@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/APPEND
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:56cac989e586125788f68df4374b089b5f1fefdabbadae5502971adebd66817d 84
+module value value.wasm sha256:d00b737d4863ed2b06245526a6e831aa67918d2b7fd6302225b6055b3ffedf2e 611 kind=2
+leaf value 0 "java.nio.file.StandardOpenOption/APPEND"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardOpenOption"
+leaf value 5 "APPEND"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

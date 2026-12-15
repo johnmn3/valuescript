@@ -1,0 +1,9 @@
+vs-record 1
+name clo-eccd4ea2ed61538e
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-eccd4ea2ed61538e clo-eccd4ea2ed61538e.wasm sha256:e3f8bf051edb0c4ca2943343b46ff0acde84bb79db61c5efb500ad270e34c215 445 kind=1 cid=clo-eccd4ea2ed61538e capc=0 argc=1 arity=65
+leaf clo-eccd4ea2ed61538e 0 "\x02:ref"
+leaf clo-eccd4ea2ed61538e 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

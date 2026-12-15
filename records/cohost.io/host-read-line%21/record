@@ -3,7 +3,7 @@ name cohost.io/host-read-line!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:43009e20120b6c52f2f3b0769c2798321f47de00a19e6dae47149bb78aa61867 371
 module meta meta.wasm sha256:f47979abd5a777ee8dd8ff2847b60908729fe99f6c7f29538068b0f9f2e39350 802 kind=0
-module fn fn.wasm sha256:d1d89d960616535686132a6514628de83f54484525c4f5f9e77d5f50cabb24b9 3670 kind=1 arity=65
+module fn fn.wasm sha256:82feb812f5e939e4817eae748e18a7db156420b0527f558a7ebe5a182d5875ec 3710 kind=1 arity=65
 leaf meta 0 "cohost.io/host-read-line!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,16 +56,18 @@ leaf fn 32 "\x02:read-line"
 leaf fn 33 ""
 leaf fn 34 "swap!"
 leaf fn 35 "\x0a"
-leaf fn 36 "vs.interop/java-str"
-leaf fn 37 "vs.core/rt-count-raw"
-leaf fn 38 "vs.core/rt-lng-bits"
-leaf fn 39 "vs.core/num-dec"
-leaf fn 40 "vs.core/rt-text-subs3"
-leaf fn 41 "vs.core/rt-win-open"
-leaf fn 42 "vs.core/rt-win-q1"
-leaf fn 43 "vs.core/rt-win-q2"
-leaf fn 44 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 36 "cons"
+leaf fn 37 "seq-rest"
+leaf fn 38 "vs.interop/java-str"
+leaf fn 39 "vs.core/rt-count-raw"
+leaf fn 40 "vs.core/rt-lng-bits"
+leaf fn 41 "vs.core/num-dec"
+leaf fn 42 "vs.core/rt-text-subs3"
+leaf fn 43 "vs.core/rt-win-open"
+leaf fn 44 "vs.core/rt-win-q1"
+leaf fn 45 "vs.core/rt-win-q2"
+leaf fn 46 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.io/host-fill!
 inline cohost.io/state-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

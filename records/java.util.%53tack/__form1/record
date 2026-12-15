@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Stack/__form1
+source src/java/util/Stack.vs
+span sha256:c0fe26f2165904559a97861367122647b21c015211e2a23fe23f9eb9dbf3291a 115
+module meta meta.wasm sha256:fdbeff5a05e3ac4e1b5ba7eb725849426c35ed6e3ca528770f3112ffd12d47f8 479 kind=0
+leaf meta 0 "java.util.Stack/-top"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

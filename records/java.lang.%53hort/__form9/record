@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Short/__form9
+source src/java/lang/Short.vs
+span sha256:07d24ef054dca1c91c76744ef1970300650b7342a4d4339e64c7c5d6fd912d95 61
+module meta meta.wasm sha256:bcc61b2bcfd76355f29782ca33a660d35e91fec3ee58e5cf2c59b65738b5a7c6 483 kind=0
+leaf meta 0 "java.lang.Short/toString"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

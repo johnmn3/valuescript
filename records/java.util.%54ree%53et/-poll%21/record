@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.TreeSet/-poll!
+source src/java/util/TreeSet.vs
+span sha256:0a79b1b80017470366573dbb18c29db78b897c8bcbce7ed68e198e9a75ad8ff7 119
+module fn fn.wasm sha256:e07f79ae2aaf4ac0834adb37da74b7e57eddcb95eb1b9eee5b94663a31b8a057 729 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:es"
+leaf fn 4 "empty?"
+leaf fn 5 "first"
+leaf fn 6 "java.util.AbstractSet/-remove!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

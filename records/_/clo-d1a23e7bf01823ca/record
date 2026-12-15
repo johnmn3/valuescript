@@ -1,0 +1,23 @@
+vs-record 1
+name clo-d1a23e7bf01823ca
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:a1cb53b1b4ac36572c2887d0aeb3ce9a4a304b1115ab61fa65f682ea8d03a8c4 298
+module clo-d1a23e7bf01823ca clo-d1a23e7bf01823ca.wasm sha256:9f9079e061baf449af4aa472ebdfcbaf3300593375297d95458c627dae437e4d 2735 kind=1 cid=clo-d1a23e7bf01823ca capc=3 argc=0 arity=67
+leaf clo-d1a23e7bf01823ca 0 "vs.core/rt-indexed?"
+leaf clo-d1a23e7bf01823ca 1 "count"
+leaf clo-d1a23e7bf01823ca 2 "nth"
+leaf clo-d1a23e7bf01823ca 3 "\x02:name"
+leaf clo-d1a23e7bf01823ca 4 "get"
+leaf clo-d1a23e7bf01823ca 5 "values-equal"
+leaf clo-d1a23e7bf01823ca 6 "reduced"
+leaf clo-d1a23e7bf01823ca 7 "reduced?"
+leaf clo-d1a23e7bf01823ca 8 "unreduced"
+leaf clo-d1a23e7bf01823ca 9 "vs.core/rt-range-parts"
+leaf clo-d1a23e7bf01823ca 10 "long"
+leaf clo-d1a23e7bf01823ca 11 "less-than"
+leaf clo-d1a23e7bf01823ca 12 "greater-than"
+leaf clo-d1a23e7bf01823ca 13 "seq"
+leaf clo-d1a23e7bf01823ca 14 "first"
+leaf clo-d1a23e7bf01823ca 15 "next"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

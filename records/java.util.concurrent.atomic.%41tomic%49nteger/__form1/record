@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicInteger/__form1
+source src/java/util/concurrent/atomic/AtomicInteger.vs
+span sha256:0d6a2206cdf63f5c4ea7c3a377ff616e42fb8fc195a4fbbb50d8b37b9b48b84e 67
+module meta meta.wasm sha256:72f8155c9425fe90b8af332a09b8f068a32cb63215496053a343ebae212a3b0f 508 kind=0
+leaf meta 0 "java.util.concurrent.atomic.AtomicInteger/-wrap32"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

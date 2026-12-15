@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.PriorityQueue/__form0
+source src/java/util/PriorityQueue.vs
+span sha256:2225f448c28804550463a7b35aacee41c8d1326f583f5d3e6202833497ad169b 671
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:0bba32b711441f246e88edb4250cb64d6deb9d83c413cdd49932055b0a797114 547 kind=0
+leaf meta.1 0 "java.util.PriorityQueue"
+leaf meta.1 1 "i vs.interop ac java.util.AbstractCollection it java.util.Iterator"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

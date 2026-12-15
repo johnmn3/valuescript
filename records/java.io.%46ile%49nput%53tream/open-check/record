@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.FileInputStream/open-check
+source src/java/io/FileInputStream.vs
+span sha256:a59aa6f19c0fbe121f98a2372e9a7fc622dbf19104c5b81c8b7a9e234bd4a1bb 94
+module fn fn.wasm sha256:cbd14c0402461e4f8e20c5f1808da6400abdb38c6feb1de7b3dd25b83874ec16 702 kind=1 arity=65
+leaf fn 0 "\x02:closed"
+leaf fn 1 "get"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.io.IOException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "Stream Closed"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

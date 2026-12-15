@@ -1,0 +1,36 @@
+vs-record 1
+name java.util.regex.Pattern/__form22
+source src/java/util/regex/Pattern.vs
+span sha256:e5e5551409718df58ab9723f884a946e134196f29619620a0b56429b3cfc0e61 648
+module meta meta.wasm sha256:c2d3f0aebcec352f20ea409a644b7cc7ab53210b761f931cdb5784edc7a9a507 1279 kind=0
+leaf meta 0 "java.util.regex.Pattern"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.io.Serializable"
+leaf meta 6 "vs.core/rt-vec-lit"
+leaf meta 7 "matcher"
+leaf meta 8 "clo-13a3356ab563452e"
+leaf meta 9 "split"
+leaf meta 10 "clo-a2ba7469aa4db754"
+leaf meta 11 "clo-31763be1ff05061a"
+leaf meta 12 "cons"
+leaf meta 13 "make-arity-fn"
+leaf meta 14 "pattern"
+leaf meta 15 "clo-292c1762cfe71929"
+leaf meta 16 "toString"
+leaf meta 17 "flags"
+leaf meta 18 "clo-afbad5583db64a37"
+leaf meta 19 "asPredicate"
+leaf meta 20 "clo-c25f9c2783d106b5"
+leaf meta 21 "asMatchPredicate"
+leaf meta 22 "clo-9ad0535f16523ede"
+leaf meta 23 "vs.core/rt-kvmap-own"
+leaf meta 24 "zipmap"
+leaf meta 25 "vs.interop/register-class!"
+inline java.util.function.Predicate/-of
+inline java.util.regex.Matcher/-new
+inline java.util.regex.Matcher/-pattern-text
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

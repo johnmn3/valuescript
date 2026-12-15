@@ -1,0 +1,9 @@
+vs-record 1
+name clo-5612fd805163a3eb
+source src/java/io/InputStream.vs
+span sha256:406f903f36ad4e3e960af78f33090010f7a7bafe79eecd93670d8d980fbdd209 1303
+module clo-5612fd805163a3eb clo-5612fd805163a3eb.wasm sha256:43baa430572f6a89f74c99e2e4d7f120751d993eddb4627e2708de150cfb0c73 464 kind=1 cid=clo-5612fd805163a3eb capc=0 argc=1 arity=65
+leaf clo-5612fd805163a3eb 0 "-available"
+leaf clo-5612fd805163a3eb 1 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

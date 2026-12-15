@@ -1,0 +1,26 @@
+vs-record 1
+name java.net.URISyntaxException/__form2
+source src/java/net/URISyntaxException.vs
+span sha256:8e8f8156717c9fc6d4ba72460d67c905aa3c871af910a61af3cf51a2239fecd4 442
+module meta meta.wasm sha256:366ebe7d7160f743666b3e4ff9db012de076f3b37dcb00895847abd60b48d960 1022 kind=0
+leaf meta 0 "java.net.URISyntaxException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Exception"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-de3e98607b506683"
+leaf meta 6 "clo-431326f6d966c217"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "getInput"
+leaf meta 11 "clo-891e4f0127d3c371"
+leaf meta 12 "getReason"
+leaf meta 13 "clo-ebadfe0813108e10"
+leaf meta 14 "getIndex"
+leaf meta 15 "clo-823a5f8ba746ec01"
+leaf meta 16 "vs.core/rt-kvmap-own"
+leaf meta 17 "vs.interop/register-class!"
+inline java.net.URISyntaxException/-make
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Objects/__form6
+source src/java/util/Objects.vs
+span sha256:480fa6dad20efa01fe32f85b501f96f9df73c52ea98f79712f88c50bdd01b20e 36
+module meta meta.wasm sha256:9e3559976251902bc3222ae3b72e35f47420e2c07d3d364f506686521e7aba46 487 kind=0
+leaf meta 0 "java.util.Objects/deepEquals"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

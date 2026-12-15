@@ -1,0 +1,27 @@
+vs-record 1
+name clo-4482038b6c28b282
+source src/java/io/FileWriter.vs
+span sha256:dccf152b7cc9bc8efb04b9093b0f3a425b6a5e5b58223e4289da2075df398066 251
+module clo-4482038b6c28b282 clo-4482038b6c28b282.wasm sha256:fe67cb930640c7f612c28f79b98edaa89f557ba23df1ed96efb7b159e575669e 1467 kind=1 cid=clo-4482038b6c28b282 capc=0 argc=2 arity=66
+leaf clo-4482038b6c28b282 0 "boolean?"
+leaf clo-4482038b6c28b282 1 "\x02:st"
+leaf clo-4482038b6c28b282 2 "java.io.FileOutputStream"
+leaf clo-4482038b6c28b282 3 "vs.interop/construct"
+leaf clo-4482038b6c28b282 4 "\x02:vs-type"
+leaf clo-4482038b6c28b282 5 "java.lang.NullPointerException"
+leaf clo-4482038b6c28b282 6 "\x02:message"
+leaf clo-4482038b6c28b282 7 "\x02:cause"
+leaf clo-4482038b6c28b282 8 "vs.core/rt-kvmap-own"
+leaf clo-4482038b6c28b282 9 "throw-error"
+leaf clo-4482038b6c28b282 10 "\x02:out"
+leaf clo-4482038b6c28b282 11 "\x02:cs"
+leaf clo-4482038b6c28b282 12 "java.io.UnsupportedEncodingException"
+leaf clo-4482038b6c28b282 13 "java.nio.charset.Charset/-canonical"
+leaf clo-4482038b6c28b282 14 "\x02:parts"
+leaf clo-4482038b6c28b282 15 "\x02:n"
+leaf clo-4482038b6c28b282 16 "\x02:closed"
+leaf clo-4482038b6c28b282 17 "atom"
+leaf clo-4482038b6c28b282 18 "java.io.FileWriter"
+leaf clo-4482038b6c28b282 19 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

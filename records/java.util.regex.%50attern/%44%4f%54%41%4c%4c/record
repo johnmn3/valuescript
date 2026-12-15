@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/DOTALL
+source src/java/util/regex/Pattern.vs
+span sha256:464504ab453f7ad830c4241a27fefaba29c8180aa639b767ab8821238e546aab 15
+module value value.wasm sha256:e182941751bf08175b2d1510661b7825e59c16437301bdae41f4a89409f3812a 468 kind=2
+leaf value 0 "java.util.regex.Pattern/DOTALL"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

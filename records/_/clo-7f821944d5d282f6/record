@@ -1,0 +1,17 @@
+vs-record 1
+name clo-7f821944d5d282f6
+source src/java/io/InputStreamReader.vs
+span sha256:7fc5fec7d573a3017bae78edcd7dfc01556cb56279bdb1829fdae078d30d50b1 540
+module clo-7f821944d5d282f6 clo-7f821944d5d282f6.wasm sha256:ea32fe5856b5a7f2af57a5cedddcc8d5c32e21d72f85a5ff94b78a9d29af1493 715 kind=1 cid=clo-7f821944d5d282f6 capc=0 argc=1 arity=65
+leaf clo-7f821944d5d282f6 0 "\x02:st"
+leaf clo-7f821944d5d282f6 1 "get"
+leaf clo-7f821944d5d282f6 2 "deref"
+leaf clo-7f821944d5d282f6 3 "\x02:closed"
+leaf clo-7f821944d5d282f6 4 "\x02:in"
+leaf clo-7f821944d5d282f6 5 "close"
+leaf clo-7f821944d5d282f6 6 "vs.interop/invoke"
+leaf clo-7f821944d5d282f6 7 "\x02:buf"
+leaf clo-7f821944d5d282f6 8 "assoc"
+leaf clo-7f821944d5d282f6 9 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,17 @@
+=
+clojure.string/ends-with?
+clojure.string/lower-case
+clojure.string/starts-with?
+count
+get
+java.net.URI/-normalize-path
+java.net.URI/-of-string
+nil?
+not
+not=
+str
+subs
+vs.core/rt-kvmap-own
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

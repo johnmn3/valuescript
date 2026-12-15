@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.GregorianCalendar/-on-or-before
+source src/java/util/GregorianCalendar.vs
+span sha256:342ca48f98acdcce82732d967bf227fc3d00e5c48b4ee1d5563af00ca0c3f408 157
+module fn fn.wasm sha256:658250ea2a010eb2a1a408d8ef681ddf243f1d4633c61aa0c51f2603b1d56062 772 kind=1 arity=66
+leaf fn 0 "mod"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

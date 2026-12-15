@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/getAvailableCalendarTypes
+source src/java/util/Calendar.vs
+span sha256:6f52acfdfbc21dcfbd88a404f4aa3e484ecaa83fefb807b8b36cb0a04e794014 120
+module fn fn.wasm sha256:2c463d01a3e51789f329b481c8fef010c2472b5c5d8e437c85e3e6784ea1c86d 429 kind=1 arity=64
+leaf fn 0 "gregory"
+leaf fn 1 "set"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/DSYNC
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:463f71c449729cb486b6c5167ff38805687664809bcba66bc986a30737a29036 82
+module value value.wasm sha256:e178bb4967f57cfe3019eedc09ea0c7df38e4b820b320432757f77b36422c355 609 kind=2
+leaf value 0 "java.nio.file.StandardOpenOption/DSYNC"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardOpenOption"
+leaf value 5 "DSYNC"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

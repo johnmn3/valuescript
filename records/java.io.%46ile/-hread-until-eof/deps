@@ -1,0 +1,10 @@
+clojure.core/conj!
+clojure.core/persistent!
+clojure.core/transient
+clojure.string/join
+not
+vs.macros/defn-core
+vs.macros/expand-by-name
+wasi/close
+wasi/fd-read
+wasi/open

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-20642ecdd8bc680a
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:be9c47b9d60c0a33f0834923355c8c8939f6fc1ff2f143d087c1a826c94f6504 1085
+module clo-20642ecdd8bc680a clo-20642ecdd8bc680a.wasm sha256:7e4d92133ce117d4c3621d47823f73ce60cfd2ab110d68898a050704de19e5da 594 kind=1 cid=clo-20642ecdd8bc680a capc=0 argc=0 arity=64
+leaf clo-20642ecdd8bc680a 0 "\x02:st"
+leaf clo-20642ecdd8bc680a 1 "\x02:parts"
+leaf clo-20642ecdd8bc680a 2 "\x02:n"
+leaf clo-20642ecdd8bc680a 3 "zipmap"
+leaf clo-20642ecdd8bc680a 4 "atom"
+leaf clo-20642ecdd8bc680a 5 "vs.core/rt-kvmap-own"
+leaf clo-20642ecdd8bc680a 6 "\x02:vs-type"
+leaf clo-20642ecdd8bc680a 7 "java.io.ByteArrayOutputStream"
+leaf clo-20642ecdd8bc680a 8 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

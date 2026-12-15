@@ -1,0 +1,19 @@
+vs-record 1
+name clo-07bf50cfb982537f
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5cb8230af5ebee423fe276ce1518c5de0c9e0003a6cba7a55f71c65a04b3c070 399
+module clo-07bf50cfb982537f clo-07bf50cfb982537f.wasm sha256:861aa30eabe355e3828839daa5364bc6ee644ccad004982db5224b58020158a1 1333 kind=1 cid=clo-07bf50cfb982537f capc=1 argc=0 arity=65
+leaf clo-07bf50cfb982537f 0 "cohost.core/dot$find"
+leaf clo-07bf50cfb982537f 1 "lookup-value"
+leaf clo-07bf50cfb982537f 2 "cohost.core/cons"
+leaf clo-07bf50cfb982537f 3 "cohost.core/dot$groupCount"
+leaf clo-07bf50cfb982537f 4 "cohost.core/zero?"
+leaf clo-07bf50cfb982537f 5 "cohost.core/dot$group"
+leaf clo-07bf50cfb982537f 6 "cohost.core/<="
+leaf clo-07bf50cfb982537f 7 "cohost.core/conj"
+leaf clo-07bf50cfb982537f 8 "vs.core/rt-supersede"
+leaf clo-07bf50cfb982537f 9 "cohost.shim/Numbers-inc"
+leaf clo-07bf50cfb982537f 10 "cohost.shim/new-LazySeq"
+leaf clo-07bf50cfb982537f 11 "clo-b283a26926eeaa5b"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

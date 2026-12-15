@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form17
+source src/clojure/math.vs
+span sha256:ba32a333837dba53e9c86f61a1fbd102f3509545dc15c05d012e7b7f5ee2e77b 37
+module meta meta.wasm sha256:b86fc4fa2d5a823f8454afa1520167a225a3316eef0f68769ef086ce1842adee 477 kind=0
+leaf meta 0 "clojure.math/log1p"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name java.nio.file.LinkOption/values
+source src/java/nio/file/LinkOption.vs
+span sha256:0fc08fd6524a32d4bdec00d99696d12a2ee03f64638f2be62085683057190ac1 33
+module fn fn.wasm sha256:85b7977e9e046ba19373d0e39fbab3296c99340983e5a1c0fd9f03abed542d88 470 kind=1 arity=64
+leaf fn 0 "java.nio.file.LinkOption/NOFOLLOW_LINKS"
+leaf fn 1 "lookup-value"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

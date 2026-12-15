@@ -6,4 +6,4 @@ module clo-083bf7d1f070d8c3 clo-083bf7d1f070d8c3.wasm sha256:fae9f526abc3ec7be5b
 leaf clo-083bf7d1f070d8c3 0 "clo-23dfd29c6b26244f"
 leaf clo-083bf7d1f070d8c3 1 "cohost.core/some"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

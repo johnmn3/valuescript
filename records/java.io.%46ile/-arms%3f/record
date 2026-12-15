@@ -1,0 +1,14 @@
+vs-record 1
+name java.io.File/-arms?
+source src/java/io/File.vs
+span sha256:e43d2eb620d77fbe2569136786ccabcd7cad5556561ff4aa8e4664a1a62dc06d 269
+module fn fn.wasm sha256:3cf96abf835db49a613ec1810236dae8d13ba6c98f4bcce56ad315027f51ff91 876 kind=1 arity=64
+leaf fn 0 "java.io.File/-arms"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "clo-89d5f5d5b488c066"
+leaf fn 4 "vs.core/rt-try-any"
+leaf fn 5 "vs.core/rt-trip?"
+leaf fn 6 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

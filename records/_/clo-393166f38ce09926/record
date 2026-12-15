@@ -1,0 +1,8 @@
+vs-record 1
+name clo-393166f38ce09926
+source src/java/util/concurrent/atomic/AtomicLong.vs
+span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
+module clo-393166f38ce09926 clo-393166f38ce09926.wasm sha256:fddd9adcc929fa1e05f6f340a6e921823c15b6d12a409e1e170ac4e52bb0daa9 493 kind=1 cid=clo-393166f38ce09926 capc=1 argc=1 arity=66
+leaf clo-393166f38ce09926 0 "deref"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

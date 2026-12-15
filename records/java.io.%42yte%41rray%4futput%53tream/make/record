@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.ByteArrayOutputStream/make
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:9fd0e0b74cfffa2cdc93740161364d64923d669b9ccd36618ea30ac82df6ff3e 92
+module fn fn.wasm sha256:7e4d92133ce117d4c3621d47823f73ce60cfd2ab110d68898a050704de19e5da 594 kind=1 arity=64
+leaf fn 0 "\x02:st"
+leaf fn 1 "\x02:parts"
+leaf fn 2 "\x02:n"
+leaf fn 3 "zipmap"
+leaf fn 4 "atom"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.io.ByteArrayOutputStream"
+leaf fn 8 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

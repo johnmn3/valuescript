@@ -1,0 +1,47 @@
+vs-record 1
+name java.util.concurrent.FutureTask/__form14
+source src/java/util/concurrent/FutureTask.vs
+span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
+module meta meta.wasm sha256:2baa6e5d3d01fe5997728dd567fd92a408b4d530b7c6c552f00ba9930bf62fa0 1673 kind=0
+leaf meta 0 "java.util.concurrent.FutureTask"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.concurrent.RunnableFuture"
+leaf meta 5 "java.util.concurrent.Future"
+leaf meta 6 "java.lang.Runnable"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "\x02:ctor"
+leaf meta 9 "clo-cfbae78d8dc1299b"
+leaf meta 10 "clo-cfeae66b1677d73d"
+leaf meta 11 "cons"
+leaf meta 12 "make-arity-fn"
+leaf meta 13 "\x02:methods"
+leaf meta 14 "get"
+leaf meta 15 "clo-515c4dc7ee68f4c8"
+leaf meta 16 "clo-83c62351888d6fc6"
+leaf meta 17 "run"
+leaf meta 18 "clo-c39080ddea3dec4c"
+leaf meta 19 "isDone"
+leaf meta 20 "clo-dde4f82d57eb57dd"
+leaf meta 21 "isCancelled"
+leaf meta 22 "clo-f5a18050c8b1cda7"
+leaf meta 23 "cancel"
+leaf meta 24 "clo-2df0c9bdc98baab6"
+leaf meta 25 "resultNow"
+leaf meta 26 "clo-a3c3b180f5bd2ca4"
+leaf meta 27 "exceptionNow"
+leaf meta 28 "clo-65f9ca41dad56abd"
+leaf meta 29 "state"
+leaf meta 30 "clo-3f45e1b055bddc81"
+leaf meta 31 "toString"
+leaf meta 32 "clo-bdb82091ca8b03e3"
+leaf meta 33 "vs.core/rt-kvmap-own"
+leaf meta 34 "vs.interop/register-class!"
+inline java.util.concurrent.FutureTask/-get
+inline java.util.concurrent.FutureTask/-ms
+inline java.util.concurrent.FutureTask/-settled?
+inline java.util.concurrent.FutureTask/-throwable-text
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

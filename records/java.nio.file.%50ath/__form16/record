@@ -1,0 +1,16 @@
+vs-record 1
+name java.nio.file.Path/__form16
+source src/java/nio/file/Path.vs
+span sha256:f93b55dec6ae86116498d8945e9783fa7942ee0dcb7666fdaf761a6fcf80202e 139
+module meta meta.wasm sha256:e5cbe5ab65a19521ca9973b7548a5681ae863d096e5380d3c959d21d1fcefd25 653 kind=0
+leaf meta 0 "java.nio.file.Path"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Comparable"
+leaf meta 4 "java.lang.Iterable"
+leaf meta 5 "java.nio.file.Watchable"
+leaf meta 6 "vs.core/rt-vec-lit"
+leaf meta 7 "zipmap"
+leaf meta 8 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

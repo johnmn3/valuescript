@@ -1,0 +1,11 @@
+vs-record 1
+name clo-8059a4e9a65ebb10
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:be9c47b9d60c0a33f0834923355c8c8939f6fc1ff2f143d087c1a826c94f6504 1085
+module clo-8059a4e9a65ebb10 clo-8059a4e9a65ebb10.wasm sha256:3a37106c9c586dd47600f785daf39952e7a91893a6fec00d862f7826e44e000c 474 kind=1 cid=clo-8059a4e9a65ebb10 capc=0 argc=1 arity=65
+leaf clo-8059a4e9a65ebb10 0 "\x02:st"
+leaf clo-8059a4e9a65ebb10 1 "get"
+leaf clo-8059a4e9a65ebb10 2 "deref"
+leaf clo-8059a4e9a65ebb10 3 "\x02:n"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

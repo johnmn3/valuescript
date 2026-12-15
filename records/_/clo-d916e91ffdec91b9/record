@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d916e91ffdec91b9
+source src/java/io/File.vs
+span sha256:565b100b865bf548f4b2183ea28c11ab77353627b0288c7e2e34149d5473bfa1 466
+module clo-d916e91ffdec91b9 clo-d916e91ffdec91b9.wasm sha256:1954bef6b9b6cbc7cd2eb48b0de3735d60491c0f381bab4460fcee07682e967e 613 kind=1 cid=clo-d916e91ffdec91b9 capc=2 argc=0 arity=66
+leaf clo-d916e91ffdec91b9 0 "string?"
+leaf clo-d916e91ffdec91b9 1 "spit"
+leaf clo-d916e91ffdec91b9 2 "vs.interop/-spit"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

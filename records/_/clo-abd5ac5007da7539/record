@@ -1,0 +1,9 @@
+vs-record 1
+name clo-abd5ac5007da7539
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-abd5ac5007da7539 clo-abd5ac5007da7539.wasm sha256:b1a37fb7a8e3af01aae6b105f1b341c033eecaf8e66fa37619b466657dbcaa7d 447 kind=1 cid=clo-abd5ac5007da7539 capc=0 argc=1 arity=65
+leaf clo-abd5ac5007da7539 0 "\x02:query"
+leaf clo-abd5ac5007da7539 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

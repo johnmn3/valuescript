@@ -1,0 +1,10 @@
+vs-record 1
+name clo-45fa4f90b1723e26
+source src/java/io/File.vs
+span sha256:f3dacbb33c2c721473ea91e857575b9fbb42dbcad54bb0c54f0dbf6e88ab55c8 424
+module clo-45fa4f90b1723e26 clo-45fa4f90b1723e26.wasm sha256:ea3fd264e66ddaa3473e79b78b5b48441984de9c7e7ed92af042057dc0f0f0d2 856 kind=1 cid=clo-45fa4f90b1723e26 capc=0 argc=1 arity=65
+leaf clo-45fa4f90b1723e26 0 "vs.core/rt-vec-lit"
+leaf clo-45fa4f90b1723e26 1 "quot"
+leaf clo-45fa4f90b1723e26 2 "mod"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

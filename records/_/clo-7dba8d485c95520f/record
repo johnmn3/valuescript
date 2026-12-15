@@ -1,0 +1,22 @@
+vs-record 1
+name clo-7dba8d485c95520f
+source src/java/io/PushbackReader.vs
+span sha256:bc3fe2e024998a011e21ffa8d32f9110f382b5a040f266d558be942d545dd06d 299
+module clo-7dba8d485c95520f clo-7dba8d485c95520f.wasm sha256:87e95704a02b7b814be3db4d0971bc4aa6927451e8d75f25b04dab2865efb32e 837 kind=1 cid=clo-7dba8d485c95520f capc=0 argc=2 arity=66
+leaf clo-7dba8d485c95520f 0 "\x02:st"
+leaf clo-7dba8d485c95520f 1 "\x02:vs-type"
+leaf clo-7dba8d485c95520f 2 "java.lang.IllegalArgumentException"
+leaf clo-7dba8d485c95520f 3 "\x02:message"
+leaf clo-7dba8d485c95520f 4 "size <= 0"
+leaf clo-7dba8d485c95520f 5 "\x02:cause"
+leaf clo-7dba8d485c95520f 6 "vs.core/rt-kvmap-own"
+leaf clo-7dba8d485c95520f 7 "throw-error"
+leaf clo-7dba8d485c95520f 8 "\x02:in"
+leaf clo-7dba8d485c95520f 9 "\x02:pb"
+leaf clo-7dba8d485c95520f 10 "\x02:size"
+leaf clo-7dba8d485c95520f 11 "\x02:closed"
+leaf clo-7dba8d485c95520f 12 "atom"
+leaf clo-7dba8d485c95520f 13 "java.io.PushbackReader"
+leaf clo-7dba8d485c95520f 14 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

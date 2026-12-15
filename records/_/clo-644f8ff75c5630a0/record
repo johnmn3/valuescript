@@ -1,0 +1,10 @@
+vs-record 1
+name clo-644f8ff75c5630a0
+source src/java/io/PrintWriter.vs
+span sha256:4b2d0d2314b1ac01858af7e133a18c131c68ddb1c608d803b9db65d98c6d90d8 1475
+module clo-644f8ff75c5630a0 clo-644f8ff75c5630a0.wasm sha256:b8cee7259f97f15f33b2be35f732bef3c5f38777a23b9c9c81d1d68108f12871 508 kind=1 cid=clo-644f8ff75c5630a0 capc=0 argc=1 arity=65
+leaf clo-644f8ff75c5630a0 0 "\x0a"
+leaf clo-644f8ff75c5630a0 1 "java.io.PrintWriter/out-str"
+leaf clo-644f8ff75c5630a0 2 "java.io.PrintWriter/auto-flush"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

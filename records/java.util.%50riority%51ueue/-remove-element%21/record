@@ -1,0 +1,29 @@
+vs-record 1
+name java.util.PriorityQueue/-remove-element!
+source src/java/util/PriorityQueue.vs
+span sha256:85c395d33c9811d2f17694b10f2fb2b082d2ed679925345ed53e67b72e678bc6 135
+module fn fn.wasm sha256:298c76f814fbec9bf928d62a391d56ae66a63cda4d37ffb11f87d800be727040 1950 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:q"
+leaf fn 4 "count"
+leaf fn 5 "nth"
+leaf fn 6 "vs.interop/class-name-of"
+leaf fn 7 "#"
+leaf fn 8 "equals"
+leaf fn 9 "str"
+leaf fn 10 "vs.interop/-methods"
+leaf fn 11 "lookup-value"
+leaf fn 12 "contains?"
+leaf fn 13 "vs.interop/find-method*"
+leaf fn 14 "vs.core/rt-win-open"
+leaf fn 15 "vs.core/rt-win-q1"
+leaf fn 16 "vs.core/rt-win-q2"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 19 "values-equal"
+leaf fn 20 "true?"
+leaf fn 21 "java.util.PriorityQueue/-remove-at!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

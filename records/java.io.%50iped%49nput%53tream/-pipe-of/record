@@ -1,0 +1,11 @@
+vs-record 1
+name java.io.PipedInputStream/-pipe-of
+source src/java/io/PipedInputStream.vs
+span sha256:e9d56d54ecfcb155c4014747ebc452acbf8b847012b03dea62884ec27e9c090f 43
+module fn fn.wasm sha256:23d812e876bb47dcb94c3f6d4d1ce3cd9934ecd31570cac6a74416ee8e4b50e4 477 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:pipe"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

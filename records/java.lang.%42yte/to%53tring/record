@@ -1,0 +1,20 @@
+vs-record 1
+name java.lang.Byte/toString
+source src/java/lang/Byte.vs
+span sha256:07d24ef054dca1c91c76744ef1970300650b7342a4d4339e64c7c5d6fd912d95 61
+module fn fn.wasm sha256:581ceebb9a89d99fa9bf3e8344f77040c3ff196a63f3392dd6509b1b0772885c 851 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "class "
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 " cannot be cast to class "
+leaf fn 4 "java.lang.Number"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "java.lang.Number/integral->string"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

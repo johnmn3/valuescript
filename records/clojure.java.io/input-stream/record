@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.java.io/input-stream
+source src/clojure/java/io.vs
+span sha256:b819f46bc1cd0622bfdf3e9e6466bbd4a921e556730b1d87bd8eece243d68b21 214
+module fn fn.wasm sha256:a396f8e39c04d9968bd18570e26e475ef3200a2f64e7218db228ebcd7b8aa4d7 705 kind=1 arity=66 rest=1
+leaf fn 0 "hash-map"
+leaf fn 1 "lookup-value"
+leaf fn 2 "apply"
+leaf fn 3 "clojure.java.io/make-input-stream"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name java.net.URI/as-uri
+source src/java/net/URI.vs
+span sha256:92784b963b46bf0c443f7617d26f01a0d997e0bfb943f1b1b126de391521595b 48
+module fn fn.wasm sha256:a9e4dd953e7367c8d2edd89a0dc8144bcb97722637b85130fc2543501d1fe86a 554 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "java.net.URI/create"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

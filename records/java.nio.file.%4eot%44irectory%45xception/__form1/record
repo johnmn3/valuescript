@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.NotDirectoryException/__form1
+source src/java/nio/file/NotDirectoryException.vs
+span sha256:cdce54a8c5849ee165aba970e0b0b2e9fb6a455678a7696f5299a483cdc19fc4 178
+module meta meta.wasm sha256:dbf8cb0f7111a9933bc57774c5fa79c60000f3e153edf14207a1732bd8b444a9 663 kind=0
+leaf meta 0 "java.nio.file.NotDirectoryException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.nio.file.FileSystemException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "java.nio.file.FileSystemException/-ctor"
+leaf meta 6 "vs.core/rt-kvmap-own"
+leaf meta 7 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

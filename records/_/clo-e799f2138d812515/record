@@ -1,9 +1,0 @@
-vs-record 1
-name clo-e799f2138d812515
-source vendor/cohost/src/cohost/sql.cljc
-span sha256:7e1ce196ef13bcad6ad13c699884a94eeb8c3222ae8b7757b596f62a05fd24c6 215
-module clo-e799f2138d812515 clo-e799f2138d812515.wasm sha256:036f645454e0b9a776fc8ab08dc8803e4b28b4444ee7dd08b36bc7a0fcc3fb6d 570 kind=1 cid=clo-e799f2138d812515 capc=1 argc=1 arity=66
-leaf clo-e799f2138d812515 0 "clo-12215c59ade6f444"
-leaf clo-e799f2138d812515 1 "lazy-seq*"
-layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

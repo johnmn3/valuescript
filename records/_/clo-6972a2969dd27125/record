@@ -1,0 +1,24 @@
+vs-record 1
+name clo-6972a2969dd27125
+source src/java/io/BufferedWriter.vs
+span sha256:ef7ca4952d7f769da6ccd6a87d7babe8e826472c16e54ab60f78df4ae2edecaa 2612
+module clo-6972a2969dd27125 clo-6972a2969dd27125.wasm sha256:d0bfe552b0e6063fc64c8c06ab878cdf6a1fd4896b821e36d691805bbc331b18 1017 kind=1 cid=clo-6972a2969dd27125 capc=0 argc=1 arity=65
+leaf clo-6972a2969dd27125 0 "\x02:st"
+leaf clo-6972a2969dd27125 1 "\x02:vs-type"
+leaf clo-6972a2969dd27125 2 "java.lang.IllegalArgumentException"
+leaf clo-6972a2969dd27125 3 "\x02:message"
+leaf clo-6972a2969dd27125 4 "Buffer size <= 0"
+leaf clo-6972a2969dd27125 5 "\x02:cause"
+leaf clo-6972a2969dd27125 6 "vs.core/rt-kvmap-own"
+leaf clo-6972a2969dd27125 7 "throw-error"
+leaf clo-6972a2969dd27125 8 "java.lang.NullPointerException"
+leaf clo-6972a2969dd27125 9 "\x02:out"
+leaf clo-6972a2969dd27125 10 "\x02:parts"
+leaf clo-6972a2969dd27125 11 "\x02:n"
+leaf clo-6972a2969dd27125 12 "\x02:sz"
+leaf clo-6972a2969dd27125 13 "\x02:closed"
+leaf clo-6972a2969dd27125 14 "atom"
+leaf clo-6972a2969dd27125 15 "java.io.BufferedWriter"
+leaf clo-6972a2969dd27125 16 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

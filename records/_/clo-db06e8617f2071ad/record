@@ -1,0 +1,10 @@
+vs-record 1
+name clo-db06e8617f2071ad
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-db06e8617f2071ad clo-db06e8617f2071ad.wasm sha256:d3af04f83b91a2c3a64bff6d724c4734bf3761b8badfffde81cd1d82c47178c7 500 kind=1 cid=clo-db06e8617f2071ad capc=0 argc=2 arity=66
+leaf clo-db06e8617f2071ad 0 "\x02:string"
+leaf clo-db06e8617f2071ad 1 "get"
+leaf clo-db06e8617f2071ad 2 "compare"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

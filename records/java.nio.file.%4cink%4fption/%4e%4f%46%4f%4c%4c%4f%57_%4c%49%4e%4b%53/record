@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.LinkOption/NOFOLLOW_LINKS
+source src/java/nio/file/LinkOption.vs
+span sha256:664b045bc52046126d9f908e1197778cdb84d1d837ad9f2d3af3bef23278bac3 92
+module value value.wasm sha256:1da003df117f25bc4dca51659b80ba7b484cbf72207c12f487245cbe8d15b632 611 kind=2
+leaf value 0 "java.nio.file.LinkOption/NOFOLLOW_LINKS"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.LinkOption"
+leaf value 5 "NOFOLLOW_LINKS"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

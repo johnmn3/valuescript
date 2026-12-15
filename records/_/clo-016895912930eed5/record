@@ -1,0 +1,16 @@
+vs-record 1
+name clo-016895912930eed5
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:4cc22984f368c19666e45890965c628660d23a969cb5a4a4a0927619405b143f 339
+module clo-016895912930eed5 clo-016895912930eed5.wasm sha256:9f32049d6aa88c0459fc380ea0ee63fe621ca3e19ddb176daa13cc3793c8a502 725 kind=1 cid=clo-016895912930eed5 capc=0 argc=1 arity=65
+leaf clo-016895912930eed5 0 "\x01."
+leaf clo-016895912930eed5 1 "list"
+leaf clo-016895912930eed5 2 "\x01clojure.lang.RT"
+leaf clo-016895912930eed5 3 "cohost.core/*unchecked-math*"
+leaf clo-016895912930eed5 4 "lookup-value"
+leaf clo-016895912930eed5 5 "\x01uncheckedShortCast"
+leaf clo-016895912930eed5 6 "\x01shortCast"
+leaf clo-016895912930eed5 7 "concat"
+leaf clo-016895912930eed5 8 "seq"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

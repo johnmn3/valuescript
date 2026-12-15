@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/-track!
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:787538da068e89b8c78e46f03a607fa3e30c0d724d47cbe11d7a4dda6ac667be 266
+module fn fn.wasm sha256:23ce76a0786f545be59452a62e8fe42d45b31f5365a5cb8ae8ac959d6bd141d5 693 kind=1 arity=66
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "\x02:state"
+leaf fn 4 "get"
+leaf fn 5 "clo-49f8d78a4ab82c94"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

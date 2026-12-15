@@ -1,0 +1,21 @@
+vs-record 1
+name clo-2df0c9bdc98baab6
+source src/java/util/concurrent/FutureTask.vs
+span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
+module clo-2df0c9bdc98baab6 clo-2df0c9bdc98baab6.wasm sha256:34f33633ecc538d9326baaa5d85c9bd264f9bd37800b73ec3e7b56bc0d69820c 834 kind=1 cid=clo-2df0c9bdc98baab6 capc=0 argc=2 arity=66
+leaf clo-2df0c9bdc98baab6 0 "\x02:state"
+leaf clo-2df0c9bdc98baab6 1 "get"
+leaf clo-2df0c9bdc98baab6 2 "deref"
+leaf clo-2df0c9bdc98baab6 3 "\x02:new"
+leaf clo-2df0c9bdc98baab6 4 "\x02:running"
+leaf clo-2df0c9bdc98baab6 5 "set"
+leaf clo-2df0c9bdc98baab6 6 "\x02:status"
+leaf clo-2df0c9bdc98baab6 7 "contains?"
+leaf clo-2df0c9bdc98baab6 8 "\x02:value"
+leaf clo-2df0c9bdc98baab6 9 "\x02:error"
+leaf clo-2df0c9bdc98baab6 10 "\x02:task"
+leaf clo-2df0c9bdc98baab6 11 "\x02:cancelled"
+leaf clo-2df0c9bdc98baab6 12 "zipmap"
+leaf clo-2df0c9bdc98baab6 13 "compare-and-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

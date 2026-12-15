@@ -1,0 +1,12 @@
+vs-record 1
+name clo-590b6fc6c02714e9
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-590b6fc6c02714e9 clo-590b6fc6c02714e9.wasm sha256:0f19c4fe1d0b451f553c32c63da6b01947f43c58500533b335931de9cba4069a 719 kind=1 cid=clo-590b6fc6c02714e9 capc=0 argc=2 arity=66
+leaf clo-590b6fc6c02714e9 0 "java.net.URL/-parse"
+leaf clo-590b6fc6c02714e9 1 "toURI"
+leaf clo-590b6fc6c02714e9 2 "vs.interop/invoke"
+leaf clo-590b6fc6c02714e9 3 "resolve"
+leaf clo-590b6fc6c02714e9 4 "toString"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

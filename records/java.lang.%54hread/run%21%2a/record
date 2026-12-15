@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.Thread/run!*
+source src/java/lang/Thread.vs
+span sha256:c598199dee38ffde24d807d2975e52e03614917c96857a40565d392e9dfdaba0 207
+module fn fn.wasm sha256:3db13ee2b9d5b18b58dd9a5a686f4c9c550d5cdc298cad82390f40f7110afe8f 794 kind=1 arity=65
+leaf fn 0 "\x02:target"
+leaf fn 1 "get"
+leaf fn 2 "fn?"
+leaf fn 3 "run"
+leaf fn 4 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

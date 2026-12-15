@@ -1,0 +1,11 @@
+vs-record 1
+name clo-d14f3447eb90dbce
+source src/java/io/ByteArrayInputStream.vs
+span sha256:54f0813d91c3c921dc562f10ff4993a13cc7117afb3f6bed59eccc945c08ba39 612
+module clo-d14f3447eb90dbce clo-d14f3447eb90dbce.wasm sha256:de738aa10126f81af5af44aecae49d4a841ab7761b04a93280b5daa3d5c04282 476 kind=1 cid=clo-d14f3447eb90dbce capc=0 argc=1 arity=65
+leaf clo-d14f3447eb90dbce 0 "\x02:pos"
+leaf clo-d14f3447eb90dbce 1 "\x02:mark"
+leaf clo-d14f3447eb90dbce 2 "get"
+leaf clo-d14f3447eb90dbce 3 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

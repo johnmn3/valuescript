@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.ArrayDeque/__form5
+source src/java/util/ArrayDeque.vs
+span sha256:d01d7f0a50d4470b5ac93237f53c247d552dda9ef40c40e9953bb9d5644115b9 108
+module meta meta.wasm sha256:b589d31017f5121e4af52308e74c4f60951cfe89b6cf5d5fe6b415985497cbcf 491 kind=0
+leaf meta 0 "java.util.ArrayDeque/-poll-last!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

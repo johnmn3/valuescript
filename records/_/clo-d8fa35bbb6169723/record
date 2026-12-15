@@ -1,0 +1,22 @@
+vs-record 1
+name clo-d8fa35bbb6169723
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-d8fa35bbb6169723 clo-d8fa35bbb6169723.wasm sha256:ecad8784882185162251a113a51a3b4a4d0044fd8a4d003390ba32a7021aadaa 1325 kind=1 cid=clo-d8fa35bbb6169723 capc=0 argc=1 arity=65
+leaf clo-d8fa35bbb6169723 0 "java.net.URI"
+leaf clo-d8fa35bbb6169723 1 "\x02:protocol"
+leaf clo-d8fa35bbb6169723 2 "get"
+leaf clo-d8fa35bbb6169723 3 ":"
+leaf clo-d8fa35bbb6169723 4 "\x02:authority"
+leaf clo-d8fa35bbb6169723 5 ""
+leaf clo-d8fa35bbb6169723 6 "values-equal"
+leaf clo-d8fa35bbb6169723 7 "//"
+leaf clo-d8fa35bbb6169723 8 "str"
+leaf clo-d8fa35bbb6169723 9 "\x02:upath"
+leaf clo-d8fa35bbb6169723 10 "\x02:query"
+leaf clo-d8fa35bbb6169723 11 "?"
+leaf clo-d8fa35bbb6169723 12 "\x02:ref"
+leaf clo-d8fa35bbb6169723 13 "#"
+leaf clo-d8fa35bbb6169723 14 "vs.interop/construct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

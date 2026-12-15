@@ -1,0 +1,7 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicLong/-wrap64
+source src/java/util/concurrent/atomic/AtomicLong.vs
+span sha256:4b2b21b3d08084f8faf09b5d8c7d2f40b4c693a58bc3d7d2158b2ea98a94ce35 253
+module fn fn.wasm sha256:6f76d0ba01d2db45b711cbb301e7e80b49c3368bab6be75a72688d033aefe092 697 kind=1 arity=65
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,3 @@
+java.lang.Number/integral->string
+java.lang.Number/number-arg!
+vs.macros/defn-core

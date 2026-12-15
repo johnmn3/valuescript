@@ -1,0 +1,12 @@
+vs-record 1
+name java.nio.file.Path/resolve-str
+source src/java/nio/file/Path.vs
+span sha256:db7aaa6bdc2c8a82e055e21de9e120fe1068d92c388b4a88de4e466aa63860f4 141
+module fn fn.wasm sha256:57e5de58fcacffba1c18c4018528fb0ff019008ee21c8766bd55cf99c5349b3c 911 kind=1 arity=66
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/starts-with?"
+leaf fn 2 ""
+leaf fn 3 "values-equal"
+leaf fn 4 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

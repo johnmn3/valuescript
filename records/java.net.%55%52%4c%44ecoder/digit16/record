@@ -1,0 +1,9 @@
+vs-record 1
+name java.net.URLDecoder/digit16
+source src/java/net/URLDecoder.vs
+span sha256:83afad0a1c37d92b36fd6f4650eb98dba6339763870d367a8c53632f61169275 167
+module fn fn.wasm sha256:01ca4be4d29fe8e805bc083d9c2f5c52dfcd171c043685008e8d5db1616df814 1201 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

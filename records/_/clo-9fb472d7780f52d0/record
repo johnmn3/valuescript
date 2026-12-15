@@ -1,0 +1,8 @@
+vs-record 1
+name clo-9fb472d7780f52d0
+source src/java/lang/Runtime.vs
+span sha256:8126da1008f45fa6c5b40fc8c0b0512512f075c5c91e81d2bfde64546de967d1 648
+module clo-9fb472d7780f52d0 clo-9fb472d7780f52d0.wasm sha256:c94f90fdcee4cb297dc921aafcfb2e7518f783eb620b17b29b2a0ac61cf60f0c 447 kind=1 cid=clo-9fb472d7780f52d0 capc=0 argc=1 arity=65
+leaf clo-9fb472d7780f52d0 0 "available-processors"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

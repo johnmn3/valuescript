@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a9ecb64787c00d73
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:5df45e08340920244a9c3039584f214e2708172075c52f983a4a41849b4f51dc 1690
+module clo-a9ecb64787c00d73 clo-a9ecb64787c00d73.wasm sha256:415180c7707f519bc49f70664b18887a51394e3a256a85f7d99629d6d2857ac6 481 kind=1 cid=clo-a9ecb64787c00d73 capc=0 argc=1 arity=65
+leaf clo-a9ecb64787c00d73 0 "\x02:st"
+leaf clo-a9ecb64787c00d73 1 "get"
+leaf clo-a9ecb64787c00d73 2 "deref"
+leaf clo-a9ecb64787c00d73 3 "\x02:at-start"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

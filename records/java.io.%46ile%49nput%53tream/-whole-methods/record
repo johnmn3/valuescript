@@ -1,0 +1,17 @@
+vs-record 1
+name java.io.FileInputStream/-whole-methods
+source src/java/io/FileInputStream.vs
+span sha256:26a478026de1b801ec6b6e781251cfaeebfd3621ee4a79f1164dedb7a1a8e11f 149
+module value value.wasm sha256:2b6ba038620b01da943d6a344a5edce56b7ec9f0232520cdfdca96056e72ed67 784 kind=2
+leaf value 0 "java.io.FileInputStream/-whole-methods"
+leaf value 1 "java.io.FileInputStream/open-check"
+leaf value 2 "make-fn-value"
+leaf value 3 "java.io.ByteArrayInputStream/-methods"
+leaf value 4 "close"
+leaf value 5 "clo-49ad854500a09c95"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "merge"
+leaf value 8 "vs.core/rt-def-set!"
+inline java.io.InputStream/-st
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

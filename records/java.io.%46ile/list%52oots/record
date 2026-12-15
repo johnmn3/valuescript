@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.File/listRoots
+source src/java/io/File.vs
+span sha256:bedaf7e5714daeaf9a77c34e58a8a8358c20ef8cb1fc559b562bd2835ea5c49e 33
+module fn fn.wasm sha256:a5c4e00428858b01ea89e247322a0e27c324f6a2ae6bb5d7ac7ed4f57b014bd4 491 kind=1 arity=64
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.io.File"
+leaf fn 2 "\x02:path"
+leaf fn 3 "/"
+leaf fn 4 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,27 @@
+vs-record 1
+name clo-44f218572ea24f64
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-44f218572ea24f64 clo-44f218572ea24f64.wasm sha256:fea59e623103dec4d95b1e8e65486ecb7c2c9bb0e5dcc6c9d513cd4908241e7b 1455 kind=1 cid=clo-44f218572ea24f64 capc=0 argc=2 arity=66
+leaf clo-44f218572ea24f64 0 "string?"
+leaf clo-44f218572ea24f64 1 "No group with name <"
+leaf clo-44f218572ea24f64 2 ">"
+leaf clo-44f218572ea24f64 3 "str"
+leaf clo-44f218572ea24f64 4 "\x02:vs-type"
+leaf clo-44f218572ea24f64 5 "java.lang.IllegalArgumentException"
+leaf clo-44f218572ea24f64 6 "\x02:message"
+leaf clo-44f218572ea24f64 7 "\x02:cause"
+leaf clo-44f218572ea24f64 8 "vs.core/rt-kvmap-own"
+leaf clo-44f218572ea24f64 9 "throw-error"
+leaf clo-44f218572ea24f64 10 "\x02:state"
+leaf clo-44f218572ea24f64 11 "get"
+leaf clo-44f218572ea24f64 12 "deref"
+leaf clo-44f218572ea24f64 13 "\x02:cur"
+leaf clo-44f218572ea24f64 14 "java.lang.IllegalStateException"
+leaf clo-44f218572ea24f64 15 "No match found"
+leaf clo-44f218572ea24f64 16 "java.util.regex.Matcher/-check-group"
+leaf clo-44f218572ea24f64 17 "nth"
+leaf clo-44f218572ea24f64 18 "values-equal"
+leaf clo-44f218572ea24f64 19 "first"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

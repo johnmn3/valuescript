@@ -2,7 +2,17 @@ vs-record 1
 name clo-4d48051f18f685b0
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:27a5a2d6f9e52684af9e3c969ebb0cedcadab393a2434d647d41593663e500a7 579
-module clo-4d48051f18f685b0 clo-4d48051f18f685b0.wasm sha256:9da8bec9d32eb57ea84bfa57b322f4ac673bb9bb30aecf08c3153a052d02f3a5 646 kind=1 cid=clo-4d48051f18f685b0 capc=1 argc=1 arity=66
-leaf clo-4d48051f18f685b0 0 "vs.interop/instance-of?"
+module clo-4d48051f18f685b0 clo-4d48051f18f685b0.wasm sha256:813369946b66a2e25659ac0581410410b002b1ebdf73f0d4e44965321dfa70df 1526 kind=1 cid=clo-4d48051f18f685b0 capc=1 argc=1 arity=66
+leaf clo-4d48051f18f685b0 0 "map?"
+leaf clo-4d48051f18f685b0 1 "\x02:vs-type"
+leaf clo-4d48051f18f685b0 2 "get"
+leaf clo-4d48051f18f685b0 3 "java.lang.Class"
+leaf clo-4d48051f18f685b0 4 "values-equal"
+leaf clo-4d48051f18f685b0 5 "\x02:name"
+leaf clo-4d48051f18f685b0 6 "vs.interop/class-name-of"
+leaf clo-4d48051f18f685b0 7 "vs.interop/linearize"
+leaf clo-4d48051f18f685b0 8 "empty?"
+leaf clo-4d48051f18f685b0 9 "first"
+leaf clo-4d48051f18f685b0 10 "rest"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

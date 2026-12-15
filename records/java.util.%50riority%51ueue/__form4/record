@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.PriorityQueue/__form4
+source src/java/util/PriorityQueue.vs
+span sha256:42b3963f2fa848377f39dc35c7d15e43e1b661315a22d4c7ce71e6bd288328b4 465
+module meta meta.wasm sha256:8d53bcadd23fc35b54413d0ef6350e9ec474544d6b44fa7694241a7afe6879e4 493 kind=0
+leaf meta 0 "java.util.PriorityQueue/-sift-down"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

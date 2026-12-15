@@ -1,0 +1,8 @@
+vs-record 1
+name java.io.BufferedWriter/fm?
+source src/java/io/BufferedWriter.vs
+span sha256:b37fb6bbfbaf654dcb49fdb9cee6504ba8908fab2a35057661c3a5fb91d14e5a 38
+module fn fn.wasm sha256:73b0a54d384ee23737c2511ec1f3391516c917dd3589c38af6a904843758d58c 447 kind=1 arity=65
+leaf fn 0 "vs.core/rt-stream?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

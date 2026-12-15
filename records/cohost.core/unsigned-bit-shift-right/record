@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unsigned-bit-shift-right
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a0afced9876c811a70112b7e7149eb713a2c6e9cfba321ad7f2854177d41f44c 392
-module meta meta.wasm sha256:4b54d118f3944a601df1a8a92ead9819f624b05d6e44238186f0a1197b6b21b8 960 kind=0
+module meta meta.wasm sha256:3b9853bb4260d0ed9355b01538ab00810e0bb326c5539dc411aa6a34719d1b8f 960 kind=0
 module fn fn.wasm sha256:6bed680f674b758cfe2fc1d347a66602a86948c8cfe4fc7869ce85f86c6f7ab1 885 kind=1 arity=66
 leaf meta 0 "cohost.core/unsigned-bit-shift-right"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Bitwise shift right, without sign-extension."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-6f03aa87f583c675"
+leaf meta 16 "clo-17f1ae045d6b3849"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.6"
 leaf meta 19 "merge"
@@ -28,4 +28,4 @@ leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

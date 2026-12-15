@@ -1,0 +1,15 @@
+vs-record 1
+name java.io.StringWriter/-new
+source src/java/io/StringWriter.vs
+span sha256:e262574e2ece4a90584a2f31408ca9a7038435e0804515da51e895352561b791 77
+module fn fn.wasm sha256:e852d66e551d006f3fe5e70ebe9e5ab4210b1815a329a4f89311072016b90c13 566 kind=1 arity=64
+leaf fn 0 "\x02:st"
+leaf fn 1 "\x02:parts"
+leaf fn 2 "zipmap"
+leaf fn 3 "atom"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.io.StringWriter"
+leaf fn 7 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

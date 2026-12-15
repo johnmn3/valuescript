@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.Writer/__form10
+source src/java/io/Writer.vs
+span sha256:6bf4b7fb30c5502e149e074e19523a1994366e058d2b3bbc96ba42b1dfc3d2de 70
+module meta meta.wasm sha256:2ef47da2735c62956bd8813dcf359b3213f551695b7feacef510d9129c9901cb 544 kind=0
+leaf meta 0 "java.lang.Appendable"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "zipmap"
+leaf meta 4 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Objects/__form18
+source src/java/util/Objects.vs
+span sha256:a49d5a11fd860a07ebab834124c0d22a43cca763450ef35bf3b40d5c43a3b465 194
+module meta meta.wasm sha256:f6606fa9fb1bc2de67a30e52421f28141c0beeafcfb13d7195fe0db307df5893 487 kind=0
+leaf meta 0 "java.util.Objects/checkIndex"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-e5ecb649d1173427
+source src/java/util/GregorianCalendar.vs
+span sha256:055590a203e45e6e132201a2c441aae1c68b10e340af1912263e220114438534 112
+module clo-e5ecb649d1173427 clo-e5ecb649d1173427.wasm sha256:581f8f64b3ddfe71a8ef40af1d5f67ca8e8595c6392dbcf865946a60590bcce4 568 kind=1 cid=clo-e5ecb649d1173427 capc=1 argc=1 arity=66
+leaf clo-e5ecb649d1173427 0 "\x02:millis"
+leaf clo-e5ecb649d1173427 1 "\x02:set"
+leaf clo-e5ecb649d1173427 2 "vs.core/rt-kvmap-own"
+leaf clo-e5ecb649d1173427 3 "assoc"
+leaf clo-e5ecb649d1173427 4 "\x02:stamps"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

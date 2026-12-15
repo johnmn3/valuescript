@@ -1,0 +1,5 @@
+contains?
+deref
+get
+not
+vs.macros/defn-core

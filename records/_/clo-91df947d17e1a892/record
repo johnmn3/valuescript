@@ -1,0 +1,16 @@
+vs-record 1
+name clo-91df947d17e1a892
+source src/java/nio/file/FileSystemException.vs
+span sha256:c1deda4f2863ac4d24be0ef0ce7a943024165ebcfec4305e29a6b8072d7fe471 189
+module clo-91df947d17e1a892 clo-91df947d17e1a892.wasm sha256:b36cdf708271a875c70c1e4d3e7f55483d0caece7d9e9fc17b51c6166d04ff89 1446 kind=1 cid=clo-91df947d17e1a892 capc=1 argc=3 arity=68
+leaf clo-91df947d17e1a892 0 ""
+leaf clo-91df947d17e1a892 1 " -> "
+leaf clo-91df947d17e1a892 2 "str"
+leaf clo-91df947d17e1a892 3 ": "
+leaf clo-91df947d17e1a892 4 "vs.interop/throwable"
+leaf clo-91df947d17e1a892 5 "\x02:file"
+leaf clo-91df947d17e1a892 6 "\x02:other"
+leaf clo-91df947d17e1a892 7 "assoc"
+leaf clo-91df947d17e1a892 8 "\x02:reason"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

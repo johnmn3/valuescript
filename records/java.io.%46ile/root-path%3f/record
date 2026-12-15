@@ -1,0 +1,13 @@
+vs-record 1
+name java.io.File/root-path?
+source src/java/io/File.vs
+span sha256:dbc068aed695f3011c9dfb3b67e158fa659fa0ae11add93b7d1cc5e6550af1b8 55
+module fn fn.wasm sha256:d15ed22c4bc6e008c9264cc62baeddf7998a6e41c16cd8cb1351a379e5def757 497 kind=1 arity=65
+leaf fn 0 ""
+leaf fn 1 "/"
+leaf fn 2 "."
+leaf fn 3 "./"
+leaf fn 4 "set"
+leaf fn 5 "contains?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

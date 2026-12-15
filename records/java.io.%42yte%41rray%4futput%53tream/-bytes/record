@@ -1,0 +1,21 @@
+vs-record 1
+name java.io.ByteArrayOutputStream/-bytes
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:e4eda6ad20c0e6b456f2e4b8880d3e8da28e0e07e242a28b43c4639af357cb43 323
+module fn fn.wasm sha256:06f5ad57a6e68c8c6e328e3371b195f92cc288f33673de74da7c7ac945bc24af 866 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:parts"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 ""
+leaf fn 7 "first"
+leaf fn 8 "bytes"
+leaf fn 9 "lookup-value"
+leaf fn 10 "apply"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "assoc"
+leaf fn 13 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

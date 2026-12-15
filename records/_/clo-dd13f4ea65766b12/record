@@ -1,0 +1,8 @@
+vs-record 1
+name clo-dd13f4ea65766b12
+source src/java/nio/file/Files.vs
+span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
+module clo-dd13f4ea65766b12 clo-dd13f4ea65766b12.wasm sha256:245e24acf676d1802fe300783a23f655cdb29e9ad1396827b68223e269a324e3 600 kind=1 cid=clo-dd13f4ea65766b12 capc=2 argc=1 arity=67
+leaf clo-dd13f4ea65766b12 0 "clo-1b205fac29ffcedd"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

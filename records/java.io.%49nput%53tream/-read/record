@@ -1,0 +1,45 @@
+vs-record 1
+name java.io.InputStream/-read
+source src/java/io/InputStream.vs
+span sha256:432dad73a884331b42e0fafb8c21f49fca68e8a2a0f828869efcefb2c027dfb0 344
+module fn fn.wasm sha256:66ac359238ce714cc7eb833e4197263d9dad24a6604cca7f8d590f23eacc14de 902 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:d4cd0d323436ce7531eb19b106ae87b0338192305521b7d597d84a19d5738775 508 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:86ad19f4e1db8f1c9700507eea17046292b5ea82ada0d667a13386a66966adc2 2613 kind=1 arity=68
+leaf fn 0 "-readBytes"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "vs.core/rt-map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "charCodeAt"
+leaf fn.1 0 "read"
+leaf fn.1 1 "count"
+leaf fn.1 2 "vs.interop/invoke"
+leaf fn.2 0 "count"
+leaf fn.2 1 "less-than"
+leaf fn.2 2 "greater-than"
+leaf fn.2 3 "Range ["
+leaf fn.2 4 ", "
+leaf fn.2 5 " + "
+leaf fn.2 6 ") out of bounds for length "
+leaf fn.2 7 "str"
+leaf fn.2 8 "\x02:vs-type"
+leaf fn.2 9 "java.lang.IndexOutOfBoundsException"
+leaf fn.2 10 "\x02:message"
+leaf fn.2 11 "\x02:cause"
+leaf fn.2 12 "vs.core/rt-kvmap-own"
+leaf fn.2 13 "throw-error"
+leaf fn.2 14 "values-equal"
+leaf fn.2 15 "-readBytes"
+leaf fn.2 16 "vs.interop/invoke"
+leaf fn.2 17 "vector?"
+leaf fn.2 18 "string?"
+leaf fn.2 19 "java.lang.UnsupportedOperationException"
+leaf fn.2 20 "not a mutable byte array"
+leaf fn.2 21 "vs.core/rt-scope-open-mark"
+leaf fn.2 22 "vs.core/rt-map?"
+leaf fn.2 23 "get"
+leaf fn.2 24 "charCodeAt"
+leaf fn.2 25 "aset"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

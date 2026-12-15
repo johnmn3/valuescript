@@ -1,0 +1,35 @@
+vs-record 1
+name clo-0f20dd7fb54fa34a
+source src/java/io/BufferedWriter.vs
+span sha256:ef7ca4952d7f769da6ccd6a87d7babe8e826472c16e54ab60f78df4ae2edecaa 2612
+module clo-0f20dd7fb54fa34a clo-0f20dd7fb54fa34a.wasm sha256:287ab6985d63c2a3b86cb7083dd7507fa66732b400ed0faf2d071b57cd2f5766 1655 kind=1 cid=clo-0f20dd7fb54fa34a capc=0 argc=1 arity=65
+leaf clo-0f20dd7fb54fa34a 0 "\x02:st"
+leaf clo-0f20dd7fb54fa34a 1 "get"
+leaf clo-0f20dd7fb54fa34a 2 "deref"
+leaf clo-0f20dd7fb54fa34a 3 "vs.core/rt-stream?"
+leaf clo-0f20dd7fb54fa34a 4 "\x0a"
+leaf clo-0f20dd7fb54fa34a 5 "string?"
+leaf clo-0f20dd7fb54fa34a 6 "str"
+leaf clo-0f20dd7fb54fa34a 7 "vs.core/rt-stream-ref"
+leaf clo-0f20dd7fb54fa34a 8 "count"
+leaf clo-0f20dd7fb54fa34a 9 "vs.core/rt-accpush"
+leaf clo-0f20dd7fb54fa34a 10 "vs.core/rt-stream-set!"
+leaf clo-0f20dd7fb54fa34a 11 "nth"
+leaf clo-0f20dd7fb54fa34a 12 "vs.core/prog-h-writer-text"
+leaf clo-0f20dd7fb54fa34a 13 "vs.core/rt-stream-new"
+leaf clo-0f20dd7fb54fa34a 14 "reset!"
+leaf clo-0f20dd7fb54fa34a 15 "java.io.File/-hwrite"
+leaf clo-0f20dd7fb54fa34a 16 "values-not-equal"
+leaf clo-0f20dd7fb54fa34a 17 "java.io.File/-reasons"
+leaf clo-0f20dd7fb54fa34a 18 "lookup-value"
+leaf clo-0f20dd7fb54fa34a 19 "error "
+leaf clo-0f20dd7fb54fa34a 20 "\x02:vs-type"
+leaf clo-0f20dd7fb54fa34a 21 "java.io.IOException"
+leaf clo-0f20dd7fb54fa34a 22 "\x02:message"
+leaf clo-0f20dd7fb54fa34a 23 "\x02:cause"
+leaf clo-0f20dd7fb54fa34a 24 "vs.core/rt-kvmap-own"
+leaf clo-0f20dd7fb54fa34a 25 "throw-error"
+leaf clo-0f20dd7fb54fa34a 26 "-writeStr"
+leaf clo-0f20dd7fb54fa34a 27 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

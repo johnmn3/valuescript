@@ -1,0 +1,11 @@
+vs-record 1
+name java.net.URI/__form32
+source src/java/net/URI.vs
+span sha256:d87c823e88d40b3647cb9a23b79a03a65d185909fb73c685dcb2512a613debad 1166
+module meta meta.wasm sha256:606277ea8a552be1a66bb7a43c6b561faf9a557c3e23743d1e7f51de67389dc3 507 kind=0
+leaf meta 0 "java.net.URI/build"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

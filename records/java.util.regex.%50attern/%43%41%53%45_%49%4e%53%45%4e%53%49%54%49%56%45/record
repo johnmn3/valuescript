@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/CASE_INSENSITIVE
+source src/java/util/regex/Pattern.vs
+span sha256:0239b4e861e156c6a92ade4d09673b441a2400947de0aeebd934aae7d493f595 24
+module value value.wasm sha256:fdc04670fcb37f99dadd35b22b0bc56f74329a78834cd70e55ff957bb9d50aa8 478 kind=2
+leaf value 0 "java.util.regex.Pattern/CASE_INSENSITIVE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

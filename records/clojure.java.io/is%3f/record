@@ -1,0 +1,18 @@
+vs-record 1
+name clojure.java.io/is?
+source src/clojure/java/io.vs
+span sha256:72dcb0f7bfeedee9ea89bedc9ecc7c8bf9ea5509f112850d442883e089b87f82 40
+module fn fn.wasm sha256:f805887643724140e0fc2725c93d0fb8d30211de59fbb682fe1772a8440bfc51 1379 kind=1 arity=66
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "java.lang.Class"
+leaf fn 4 "values-equal"
+leaf fn 5 "\x02:name"
+leaf fn 6 "vs.interop/class-name-of"
+leaf fn 7 "vs.interop/linearize"
+leaf fn 8 "empty?"
+leaf fn 9 "first"
+leaf fn 10 "rest"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name java.io.Writer/-st
+source src/java/io/Writer.vs
+span sha256:eede7943b51128db10756fac4fa6d0023efc452a6d72a408b185eae3b605a507 60
+module fn fn.wasm sha256:f2ece7fe58a05323d5d3c2342fc218d486405ee8b8ea8035995a85737be3b843 444 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

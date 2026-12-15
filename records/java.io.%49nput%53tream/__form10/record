@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.InputStream/__form10
+source src/java/io/InputStream.vs
+span sha256:d405725a213cfe461c522203c9625be8f27033d12a642a3f4074067d58b579e9 93
+module meta meta.wasm sha256:69683891831754b209211c852904e6f6d3ef26d1992110d3553641e4dae2191e 494 kind=0
+leaf meta 0 "java.io.InputStream/nullInputStream"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

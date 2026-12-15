@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Comparator/__form5
+source src/java/util/Comparator.vs
+span sha256:f341be6833db9a2d7df94bb72a38c3b96d70b3f43b417676e2a45119a4a3cab5 50
+module meta meta.wasm sha256:7738fa4d9e39ef365b348c2490b9c31641fac28b949ff3cc59baee09af465ce5 492 kind=0
+leaf meta 0 "java.util.Comparator/comparingInt"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

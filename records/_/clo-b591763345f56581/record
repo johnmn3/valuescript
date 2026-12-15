@@ -1,0 +1,29 @@
+vs-record 1
+name clo-b591763345f56581
+source src/java/io/OutputStreamWriter.vs
+span sha256:1215538f91cd59c198a3f10af4795b6c89c297fb82ce2779bf72b8a5a9fe59c9 1083
+module clo-b591763345f56581 clo-b591763345f56581.wasm sha256:925043ce50129a494fae398d5844bfef62d29c2b5b78785c14937d5aa462ce6d 1019 kind=1 cid=clo-b591763345f56581 capc=0 argc=1 arity=65
+leaf clo-b591763345f56581 0 "\x02:st"
+leaf clo-b591763345f56581 1 "get"
+leaf clo-b591763345f56581 2 "deref"
+leaf clo-b591763345f56581 3 "\x02:closed"
+leaf clo-b591763345f56581 4 "\x02:vs-type"
+leaf clo-b591763345f56581 5 "java.io.IOException"
+leaf clo-b591763345f56581 6 "\x02:message"
+leaf clo-b591763345f56581 7 "Stream closed"
+leaf clo-b591763345f56581 8 "\x02:cause"
+leaf clo-b591763345f56581 9 "vs.core/rt-kvmap-own"
+leaf clo-b591763345f56581 10 "throw-error"
+leaf clo-b591763345f56581 11 "\x02:n"
+leaf clo-b591763345f56581 12 "\x02:parts"
+leaf clo-b591763345f56581 13 "assoc"
+leaf clo-b591763345f56581 14 "reset!"
+leaf clo-b591763345f56581 15 "\x02:out"
+leaf clo-b591763345f56581 16 "write"
+leaf clo-b591763345f56581 17 "bytes"
+leaf clo-b591763345f56581 18 "lookup-value"
+leaf clo-b591763345f56581 19 "apply"
+leaf clo-b591763345f56581 20 "vs.interop/invoke"
+leaf clo-b591763345f56581 21 "flush"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

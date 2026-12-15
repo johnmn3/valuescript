@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b9f003999159d252
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:aaaffcba1f826b0c44ed7ebd3ced4c0b896724ceb5abe7b7f6496a112ed23f6d 285
+module clo-b9f003999159d252 clo-b9f003999159d252.wasm sha256:5e2430bfd0831891c08b4cd07530151ee881bde8e1f05b60e73408eb784433d4 656 kind=1 cid=clo-b9f003999159d252 capc=2 argc=0 arity=66
+leaf clo-b9f003999159d252 0 "clo-d9244007fab1b7db"
+leaf clo-b9f003999159d252 1 "java.util.concurrent.CompletableFuture/-outcome"
+leaf clo-b9f003999159d252 2 "java.util.concurrent.CompletableFuture/-settle-with!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

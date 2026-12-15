@@ -1,0 +1,15 @@
+concat
+distinct
+filter
+first
+get
+java.util.AbstractMap/-entries
+java.util.AbstractMap/-st
+map
+nil?
+second
+string?
+vec
+vs.interop/invoke
+vs.macros/and-core
+vs.macros/defn-core

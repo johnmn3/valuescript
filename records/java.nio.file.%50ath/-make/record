@@ -1,0 +1,11 @@
+vs-record 1
+name java.nio.file.Path/-make
+source src/java/nio/file/Path.vs
+span sha256:2eecb95b9fe2c36ff2594ab47f723b0a5fa9c2ffe804c13929de826ff8bf564a 57
+module fn fn.wasm sha256:7e019ae863426f6a81801643c7ed5aeca0b209100319940dfac302158c46d7b0 507 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "sun.nio.fs.UnixPath"
+leaf fn 2 "\x02:path"
+leaf fn 3 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,35 @@
+vs-record 1
+name clo-80c664af06591860
+source src/java/util/concurrent/Executors.vs
+span sha256:6e50eaf101b78703864071e2bd4a8a97e98ab0c9d581915c430f3c75bc6833bd 213
+module clo-80c664af06591860 clo-80c664af06591860.wasm sha256:e19301c47980223aa0ce82d33aa9ab64ab5e3a59d246104cb0a4177f930a6c8d 2396 kind=1 cid=clo-80c664af06591860 capc=2 argc=0 arity=66
+leaf clo-80c664af06591860 0 "fn?"
+leaf clo-80c664af06591860 1 "map?"
+leaf clo-80c664af06591860 2 "vs.interop/class-name-of"
+leaf clo-80c664af06591860 3 "#"
+leaf clo-80c664af06591860 4 "call"
+leaf clo-80c664af06591860 5 "str"
+leaf clo-80c664af06591860 6 "vs.interop/-methods"
+leaf clo-80c664af06591860 7 "lookup-value"
+leaf clo-80c664af06591860 8 "deref"
+leaf clo-80c664af06591860 9 "contains?"
+leaf clo-80c664af06591860 10 "get"
+leaf clo-80c664af06591860 11 "vs.interop/find-method*"
+leaf clo-80c664af06591860 12 "vs.core/rt-win-open"
+leaf clo-80c664af06591860 13 "vs.core/rt-win-q1"
+leaf clo-80c664af06591860 14 "vs.core/rt-win-q2"
+leaf clo-80c664af06591860 15 "assoc"
+leaf clo-80c664af06591860 16 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-80c664af06591860 17 "vs.interop/invoke"
+leaf clo-80c664af06591860 18 "run"
+leaf clo-80c664af06591860 19 "\x02:vs-type"
+leaf clo-80c664af06591860 20 "java.lang.NullPointerException"
+leaf clo-80c664af06591860 21 "\x02:message"
+leaf clo-80c664af06591860 22 "\x02:cause"
+leaf clo-80c664af06591860 23 "vs.core/rt-kvmap-own"
+leaf clo-80c664af06591860 24 "throw-error"
+leaf clo-80c664af06591860 25 "class "
+leaf clo-80c664af06591860 26 " cannot be cast to class java.util.concurrent.Callable"
+leaf clo-80c664af06591860 27 "java.lang.ClassCastException"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

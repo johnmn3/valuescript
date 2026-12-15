@@ -1,0 +1,12 @@
+<
+>
+get
+java.util.regex.Matcher/-group-count
+java.util.regex.Matcher/-st
+not
+str
+vs.core/num-integer?
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

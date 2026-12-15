@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.concurrent.TimeUnit/-nanos
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:22d4df42a355d9d7f48e1fd39cd601c0e732aa6919f698957c5117fed22d6996 32
+module fn fn.wasm sha256:8fc4ace9deedda3a641176ea08aa8f6d75a22dc91e87b1d79c8490daec79cd3b 447 kind=1 arity=65
+leaf fn 0 "\x02:nanos"
+leaf fn 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

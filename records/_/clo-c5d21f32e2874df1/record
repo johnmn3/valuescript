@@ -1,0 +1,22 @@
+vs-record 1
+name clo-c5d21f32e2874df1
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-c5d21f32e2874df1 clo-c5d21f32e2874df1.wasm sha256:8a5f13aaed2d787f83c302b39e88beeb2f01d384706f957d785907fbc8285e32 943 kind=1 cid=clo-c5d21f32e2874df1 capc=0 argc=1 arity=65
+leaf clo-c5d21f32e2874df1 0 "\x02:path"
+leaf clo-c5d21f32e2874df1 1 "get"
+leaf clo-c5d21f32e2874df1 2 ""
+leaf clo-c5d21f32e2874df1 3 "java.io.File/-hwrite"
+leaf clo-c5d21f32e2874df1 4 "values-equal"
+leaf clo-c5d21f32e2874df1 5 "java.io.File/-reasons"
+leaf clo-c5d21f32e2874df1 6 "lookup-value"
+leaf clo-c5d21f32e2874df1 7 "error "
+leaf clo-c5d21f32e2874df1 8 "str"
+leaf clo-c5d21f32e2874df1 9 "\x02:vs-type"
+leaf clo-c5d21f32e2874df1 10 "java.io.IOException"
+leaf clo-c5d21f32e2874df1 11 "\x02:message"
+leaf clo-c5d21f32e2874df1 12 "\x02:cause"
+leaf clo-c5d21f32e2874df1 13 "vs.core/rt-kvmap-own"
+leaf clo-c5d21f32e2874df1 14 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

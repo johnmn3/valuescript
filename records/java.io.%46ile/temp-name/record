@@ -1,0 +1,14 @@
+vs-record 1
+name java.io.File/temp-name
+source src/java/io/File.vs
+span sha256:22a535a7f8aaade1dd11ee47bc6844951e5feb9fb7031c390eaa1f32a7090001 192
+module fn fn.wasm sha256:bbc7ac4ae8c7011732f8d1c4d8a40668fb41a2626a85f0ecf98d184054ee9c9e 842 kind=1 arity=66
+leaf fn 0 "java.io.File/-temp-seq"
+leaf fn 1 "lookup-value"
+leaf fn 2 "inc"
+leaf fn 3 "swap!"
+leaf fn 4 "System/nanoTime"
+leaf fn 5 "mod"
+leaf fn 6 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

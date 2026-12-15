@@ -1,0 +1,23 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-new-cf
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:8a5034f5e8cc5a8f0df1e20c6167c2533f1c926e0c3b67b29c4a5e6701ce302f 214
+module fn fn.wasm sha256:c036d73a738aa308de6dfd46c49d6a012ae2e7436d0b4a1bc58c568783c9e1a3 834 kind=1 arity=64
+leaf fn 0 "\x02:status"
+leaf fn 1 "\x02:value"
+leaf fn 2 "\x02:error"
+leaf fn 3 "\x02:deps"
+leaf fn 4 "\x02:timeout"
+leaf fn 5 "\x02:pending"
+leaf fn 6 "zipmap"
+leaf fn 7 "atom"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.util.concurrent.CompletableFuture"
+leaf fn 10 "\x02:state"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "identity"
+leaf fn 13 "\x02:vs-deref"
+leaf fn 14 "clo-d919d80a6b2edcf5"
+leaf fn 15 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

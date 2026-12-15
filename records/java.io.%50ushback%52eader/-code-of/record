@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.PushbackReader/-code-of
+source src/java/io/PushbackReader.vs
+span sha256:923441b8594be9aba76d4a3c7106bd04f43c636a102381d0737e2ec7c04f4d1e 158
+module fn fn.wasm sha256:95879f085b3bc33f897cade7ed336371708555fd9249d55d0fcd34cbe869d9e7 579 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "str"
+leaf fn 2 "seq"
+leaf fn 3 "first"
+leaf fn 4 "int"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

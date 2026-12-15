@@ -3,7 +3,7 @@ name cohost.shim/-toString
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:96347ad5df81f426a33071613d5b0b296298c949608731d822929adf262d1873 1069
 module meta meta.wasm sha256:2090c62784749fde2577a179a132c07d35f4e4d5b9828ee56097188985394cde 489 kind=0
-module fn fn.wasm sha256:3fe77f7f977096bd13aa59a77e2489bfc29a9688311a1187cad1cb6a6b14a863 10147 kind=1 arity=65
+module fn fn.wasm sha256:f68e7f5d00dfe8ce22bbd900642b153e33107189d23786a545d6e11240d4173f 10252 kind=1 arity=65
 leaf meta 0 "cohost.shim/-toString"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -55,22 +55,26 @@ leaf fn 44 ""
 leaf fn 45 "string?"
 leaf fn 46 "sequential?"
 leaf fn 47 "vs.interop/java-str"
-leaf fn 48 "apply"
-leaf fn 49 "\x02:state"
-leaf fn 50 "\x02:out"
-leaf fn 51 "\x02:bytes"
-leaf fn 52 "cohost.io/utf8-decode"
-leaf fn 53 "\x02:text"
-leaf fn 54 "\x02:cohost.io/byte-output-stream"
-leaf fn 55 "cohost.shim/h-exception-string"
-leaf fn 56 "cohost.shim/h-exception?"
-leaf fn 57 "cohost.shim/h-namespace?"
-leaf fn 58 "ns-name"
-leaf fn 59 "str"
-leaf fn 60 "cohost.shim/h-double-str"
-leaf fn 61 "vs.core/num-float?"
-leaf fn 62 "\x01java.lang.NullPointerException"
-leaf fn 63 "cohost.adapter/ex*"
+leaf fn 48 "make-fn-value"
+leaf fn 49 "make-variadic-fn"
+leaf fn 50 "apply"
+leaf fn 51 "cons"
+leaf fn 52 "seq-rest"
+leaf fn 53 "\x02:state"
+leaf fn 54 "\x02:out"
+leaf fn 55 "\x02:bytes"
+leaf fn 56 "cohost.io/utf8-decode"
+leaf fn 57 "\x02:text"
+leaf fn 58 "\x02:cohost.io/byte-output-stream"
+leaf fn 59 "cohost.shim/h-exception-string"
+leaf fn 60 "cohost.shim/h-exception?"
+leaf fn 61 "cohost.shim/h-namespace?"
+leaf fn 62 "ns-name"
+leaf fn 63 "str"
+leaf fn 64 "cohost.shim/h-double-str"
+leaf fn 65 "vs.core/num-float?"
+leaf fn 66 "\x01java.lang.NullPointerException"
+leaf fn 67 "cohost.adapter/ex*"
 inline cohost.adapter/ns-name*
 inline cohost.adapter/re-source
 inline cohost.http/is?
@@ -80,4 +84,4 @@ inline cohost.io/output-bytes
 inline cohost.io/written-text
 inline cohost.shim/nn
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

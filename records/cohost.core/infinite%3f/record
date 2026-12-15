@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/infinite?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
-module meta meta.wasm sha256:e7138579b25a67ac16655674c3dd862d931701f8078bc7cd0bcc0d0207eb146b 943 kind=0
+module meta meta.wasm sha256:44139fa0b6039b8ba699e01b3c2740f36464d238f0177abab0ad48c85be16302 943 kind=0
 module fn fn.wasm sha256:384b0eb5ad1637adec2c7db57307c79ba50648e341b01259eb3153bea8739ba7 532 kind=1 arity=65
 leaf meta 0 "cohost.core/infinite?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns true if num is negative or positive infinity, else false"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-8a6664dfcfea13d7"
+leaf meta 15 "clo-f20f1cfd28e38e84"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.11"
 leaf meta 18 "merge"
@@ -29,4 +29,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.shim/nn"
 inline cohost.shim/Double-isInfinite
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,14 @@
+vs-record 1
+name java.io.ByteArrayInputStream/-methods
+source src/java/io/ByteArrayInputStream.vs
+span sha256:109d18b468df6b85dfbd11d1096a5a6cfc6572c54383ab25c835da2122f95fa8 868
+module fn fn.wasm sha256:1763b548549e69ca34779e9d80df53dfeb4fc1d0f4cba976ed790c7841cac74a 729 kind=1 arity=65
+leaf fn 0 "-readBytes"
+leaf fn 1 "clo-da902f4d6169e3be"
+leaf fn 2 "-available"
+leaf fn 3 "clo-9e926edaa4ca5bb6"
+leaf fn 4 "skip"
+leaf fn 5 "clo-fdfbf88d95ae4a36"
+leaf fn 6 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

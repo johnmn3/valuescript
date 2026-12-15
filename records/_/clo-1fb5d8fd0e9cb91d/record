@@ -1,0 +1,16 @@
+vs-record 1
+name clo-1fb5d8fd0e9cb91d
+source src/java/io/PipedInputStream.vs
+span sha256:38fdb7f0554f7eddb91938454850400788bcb0ade7dad8cd75fcdccd1d3a2055 1882
+module clo-1fb5d8fd0e9cb91d clo-1fb5d8fd0e9cb91d.wasm sha256:7edc412d624eede9cd08f63fa11586791ec568fcde85258a7194fbd7dba3ece2 609 kind=1 cid=clo-1fb5d8fd0e9cb91d capc=0 argc=0 arity=64
+leaf clo-1fb5d8fd0e9cb91d 0 "\x02:st"
+leaf clo-1fb5d8fd0e9cb91d 1 "\x02:pipe"
+leaf clo-1fb5d8fd0e9cb91d 2 "\x02:closed"
+leaf clo-1fb5d8fd0e9cb91d 3 "zipmap"
+leaf clo-1fb5d8fd0e9cb91d 4 "atom"
+leaf clo-1fb5d8fd0e9cb91d 5 "vs.core/rt-kvmap-own"
+leaf clo-1fb5d8fd0e9cb91d 6 "\x02:vs-type"
+leaf clo-1fb5d8fd0e9cb91d 7 "java.io.PipedInputStream"
+leaf clo-1fb5d8fd0e9cb91d 8 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

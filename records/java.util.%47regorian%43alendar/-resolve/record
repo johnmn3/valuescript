@@ -1,0 +1,33 @@
+vs-record 1
+name java.util.GregorianCalendar/-resolve
+source src/java/util/GregorianCalendar.vs
+span sha256:ef7b80f295f16aacfb939118fdcc146512910cc48e454a2f701b0c30a2d890b1 449
+module fn fn.wasm sha256:b01b9cfb9ee43089cb3c21d3f00e2f290e3a1f2310d2bb23d43c5de8df400370 2477 kind=1 arity=65
+leaf fn 0 "java.util.GregorianCalendar/-resolve-local"
+leaf fn 1 "\x02:set"
+leaf fn 2 "get"
+leaf fn 3 "contains?"
+leaf fn 4 "\x02:millis"
+leaf fn 5 "\x02:zone"
+leaf fn 6 "\x02:fdow"
+leaf fn 7 "\x02:mdays"
+leaf fn 8 "java.util.GregorianCalendar/-all-fields"
+leaf fn 9 "nth"
+leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 11 "string?"
+leaf fn 12 "\x02:id"
+leaf fn 13 "java.util.TimeZone/-zones"
+leaf fn 14 "lookup-value"
+leaf fn 15 "java.util.TimeZone/-fixed"
+leaf fn 16 "java.util.TimeZone/-custom-offset"
+leaf fn 17 "GMT"
+leaf fn 18 "\x02:raw"
+leaf fn 19 "\x02:dst"
+leaf fn 20 "\x02:rule"
+leaf fn 21 "\x02:names"
+leaf fn 22 "vs.core/rt-vec-lit"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "greater-than"
+leaf fn 25 "java.util.TimeZone/-in-dst?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

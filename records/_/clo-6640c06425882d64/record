@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6640c06425882d64
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-6640c06425882d64 clo-6640c06425882d64.wasm sha256:4f1b4b2e14b766e1c11fdfb8a3c13093c05a4fe4d751d995da13033d4c5ae6d3 451 kind=1 cid=clo-6640c06425882d64 capc=0 argc=1 arity=65
+leaf clo-6640c06425882d64 0 "\x02:authority"
+leaf clo-6640c06425882d64 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

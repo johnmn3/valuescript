@@ -1,0 +1,33 @@
+vs-record 1
+name java.io.File/-hstat
+source src/java/io/File.vs
+span sha256:fab525ad2a6ad7f77c345494c1b27cdc310fa8a3a53e26833f45f4803524d682 408
+module fn fn.wasm sha256:6869969d63b3ebd5a42f775871156c2121cf0a02a1a053ffe342e2646b0ab3d6 2453 kind=1 arity=65
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "java.io.File/-arms?"
+leaf fn 2 "wasi/path-filestat"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "get"
+leaf fn 7 "charCodeAt"
+leaf fn 8 "vs.interop/invoke"
+leaf fn 9 "identity"
+leaf fn 10 "\x02:type"
+leaf fn 11 "\x02:size"
+leaf fn 12 "\x02:mtime"
+leaf fn 13 "quot"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 ""
+leaf fn 16 "/"
+leaf fn 17 "."
+leaf fn 18 "./"
+leaf fn 19 "set"
+leaf fn 20 "contains?"
+leaf fn 21 "zipmap"
+leaf fn 22 "clo-b76ba1d8a5f63fb0"
+leaf fn 23 "clo-6d5f3017d1874e73"
+leaf fn 24 "try-runtime"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

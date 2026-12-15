@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.TreeMap/-entry-at
+source src/java/util/TreeMap.vs
+span sha256:33624958655820d0a79eccffdd996cefb12e30d12915cec7d687a96ddb337470 114
+module fn fn.wasm sha256:84cf713d4a65d0c5523a661a12f1f74ed035df925e2f4a2a1a6547effee83055 3312 kind=1 arity=67
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:es"
+leaf fn 4 "\x02:cmp"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "count"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "quot"
+leaf fn 14 "nth"
+leaf fn 15 "first"
+leaf fn 16 "compare"
+leaf fn 17 "fn?"
+leaf fn 18 "true?"
+leaf fn 19 "false?"
+leaf fn 20 "vs.interop/invoke"
+leaf fn 21 "second"
+leaf fn 22 "\x02:floor"
+leaf fn 23 "values-equal"
+leaf fn 24 "\x02:ceiling"
+leaf fn 25 "\x02:higher"
+leaf fn 26 "greater-or-equal"
+leaf fn 27 "less-than"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

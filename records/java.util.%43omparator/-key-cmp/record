@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Comparator/-key-cmp
+source src/java/util/Comparator.vs
+span sha256:bbd7c79f578f15e390ca1ae21c8ee09eb36fab11f300a372583b7a8427cc5cf1 196
+module fn fn.wasm sha256:35519662a9cf002bede9711ec7cea09fec95b2c4596df1a71c7d23ed32d6873c 537 kind=1 arity=66
+leaf fn 0 "clo-f15ef6f768580eda"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

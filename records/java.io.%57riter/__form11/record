@@ -1,0 +1,32 @@
+vs-record 1
+name java.io.Writer/__form11
+source src/java/io/Writer.vs
+span sha256:1f69278aa64a078e1dfb506cbd1a5e2921e9a073545bcdc7414901d399c1e7d3 429
+module meta meta.wasm sha256:383bb25a42bbf50daaf05fd534252414753ebf4cd7406d7e54421d14db1ef998 1117 kind=0
+leaf meta 0 "java.io.Writer"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.lang.Appendable"
+leaf meta 6 "java.io.Closeable"
+leaf meta 7 "java.io.Flushable"
+leaf meta 8 "vs.core/rt-vec-lit"
+leaf meta 9 "-writeStr"
+leaf meta 10 "clo-afa93cb57d8b610a"
+leaf meta 11 "write"
+leaf meta 12 "java.io.Writer/-write"
+leaf meta 13 "make-fn-value"
+leaf meta 14 "append"
+leaf meta 15 "java.io.Writer/-append"
+leaf meta 16 "flush"
+leaf meta 17 "clo-fbc315dde97e9c86"
+leaf meta 18 "close"
+leaf meta 19 "clo-b399f22e1cecd35f"
+leaf meta 20 "vs.core/rt-kvmap-own"
+leaf meta 21 "zipmap"
+leaf meta 22 "vs.interop/register-class!"
+inline java.io.Reader/-closed!
+inline java.io.Writer/-st
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

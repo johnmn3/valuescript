@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.File/name-of
+source src/java/io/File.vs
+span sha256:6ce1c87ca08df5cc85721cacc341b872b0e74764a48663acf6eb57081c8c287b 147
+module fn fn.wasm sha256:999445e4f87f84b39f18de872f0c6726c72e903f555ed59645b1fd5955498bbb 950 kind=1 arity=65
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/last-index-of"
+leaf fn 2 "values-equal"
+leaf fn 3 ""
+leaf fn 4 "subs"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

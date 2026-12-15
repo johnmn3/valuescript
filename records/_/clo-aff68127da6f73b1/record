@@ -1,0 +1,11 @@
+vs-record 1
+name clo-aff68127da6f73b1
+source src/java/io/CharArrayReader.vs
+span sha256:42f46086971241bd932132b8b956483708fadc68fadaaab6ab5a9c13bd7640dd 346
+module clo-aff68127da6f73b1 clo-aff68127da6f73b1.wasm sha256:9f5be93ad9fc8f17e2e9b498ad4018eb99ab4321bffc133307ac08eb39bee3dc 629 kind=1 cid=clo-aff68127da6f73b1 capc=0 argc=2 arity=66
+leaf clo-aff68127da6f73b1 0 "java.io.CharArrayReader/-string-methods"
+leaf clo-aff68127da6f73b1 1 "lookup-value"
+leaf clo-aff68127da6f73b1 2 "skip"
+leaf clo-aff68127da6f73b1 3 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

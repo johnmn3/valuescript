@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.regex.Pattern/quote
+source src/java/util/regex/Pattern.vs
+span sha256:e822ad8cdac23343b05ad83c0eae42a1d445a89c73bbd9e75d8608cf643d1acf 389
+module fn fn.wasm sha256:ba5f036a7de93ffaa83084696fad854657b303b7e53f56348aaf582aa0c35445 1405 kind=1 arity=65
+leaf fn 0 "\\E"
+leaf fn 1 "clojure.string/index-of"
+leaf fn 2 "\\Q"
+leaf fn 3 "str"
+leaf fn 4 "count"
+leaf fn 5 "subs"
+leaf fn 6 "\\E\\\\E\\Q"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

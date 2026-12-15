@@ -1,0 +1,43 @@
+vs-record 1
+name java.io.InputStreamReader/-read-chars
+source src/java/io/InputStreamReader.vs
+span sha256:35169f1ee7f77d7c6310978418ed2397ca0104b211632bbb2abbcb10c1d4420e 293
+module fn fn.wasm sha256:e83b1cedc3868cead9b022725bec51bb957a4151ac96d6b58e7632600dadc9cb 2053 kind=1 arity=66
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:closed"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.io.IOException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Stream closed"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:buf"
+leaf fn 12 "count"
+leaf fn 13 "greater-than"
+leaf fn 14 "\x02:eof"
+leaf fn 15 "reset!"
+leaf fn 16 "\x02:in"
+leaf fn 17 "-readBytes"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 ""
+leaf fn 20 "\x02:pending"
+leaf fn 21 "values-equal"
+leaf fn 22 "assoc"
+leaf fn 23 "\x02:cs"
+leaf fn 24 "java.nio.charset.Charset/-decode-part"
+leaf fn 25 "first"
+leaf fn 26 "int"
+leaf fn 27 "lookup-value"
+leaf fn 28 "seq"
+leaf fn 29 "mapv"
+leaf fn 30 "bytes"
+leaf fn 31 "nth"
+leaf fn 32 "subs"
+leaf fn 33 "into"
+leaf fn 34 "min"
+leaf fn 35 "subvec"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

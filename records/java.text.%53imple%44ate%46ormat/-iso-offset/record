@@ -1,0 +1,19 @@
+vs-record 1
+name java.text.SimpleDateFormat/-iso-offset
+source src/java/text/SimpleDateFormat.vs
+span sha256:fc2621d7159bbcc52363b60e32da0a534dd4ecbdb2475f8a1f3ed302205bfe89 271
+module fn fn.wasm sha256:376693d3e1ce5f0a5117398cf5fcc637730fd56e2b43d042f5e0d2bc78b82c09 2016 kind=1 arity=66
+leaf fn 0 "values-equal"
+leaf fn 1 "Z"
+leaf fn 2 "number-negative?"
+leaf fn 3 "quot"
+leaf fn 4 "str"
+leaf fn 5 "count"
+leaf fn 6 "0"
+leaf fn 7 "-"
+leaf fn 8 "mod"
+leaf fn 9 "+"
+leaf fn 10 ""
+leaf fn 11 ":"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

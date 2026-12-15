@@ -1,0 +1,17 @@
+vs-record 1
+name clo-431326f6d966c217
+source src/java/net/URISyntaxException.vs
+span sha256:8e8f8156717c9fc6d4ba72460d67c905aa3c871af910a61af3cf51a2239fecd4 442
+module clo-431326f6d966c217 clo-431326f6d966c217.wasm sha256:5343ac4134787f1c7d535bfdc10e44f18579393210116c39c22591c07a181449 726 kind=1 cid=clo-431326f6d966c217 capc=0 argc=3 arity=67
+leaf clo-431326f6d966c217 0 "java.net.URISyntaxException"
+leaf clo-431326f6d966c217 1 " at index "
+leaf clo-431326f6d966c217 2 "str"
+leaf clo-431326f6d966c217 3 ""
+leaf clo-431326f6d966c217 4 ": "
+leaf clo-431326f6d966c217 5 "vs.interop/throwable"
+leaf clo-431326f6d966c217 6 "\x02:input"
+leaf clo-431326f6d966c217 7 "\x02:reason"
+leaf clo-431326f6d966c217 8 "assoc"
+leaf clo-431326f6d966c217 9 "\x02:index"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

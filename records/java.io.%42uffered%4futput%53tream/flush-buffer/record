@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.BufferedOutputStream/flush-buffer
+source src/java/io/BufferedOutputStream.vs
+span sha256:104e16ed81e2659936292348de21977e5513360add54127fc59fd033906a3c20 213
+module fn fn.wasm sha256:757a63c2c900a71fa52938d6bed560025c8760cd48a4aa31b8f3998c0877e6eb 719 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:n"
+leaf fn 4 "\x02:parts"
+leaf fn 5 "assoc"
+leaf fn 6 "reset!"
+leaf fn 7 "\x02:out"
+leaf fn 8 "write"
+leaf fn 9 "bytes"
+leaf fn 10 "lookup-value"
+leaf fn 11 "apply"
+leaf fn 12 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c278f58451327e51
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-c278f58451327e51 clo-c278f58451327e51.wasm sha256:050cf217902b2b1e1bd33ea8be717982b529be33daed9cbe1a03398715e17256 448 kind=1 cid=clo-c278f58451327e51 capc=0 argc=1 arity=65
+leaf clo-c278f58451327e51 0 "\x02:string"
+leaf clo-c278f58451327e51 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

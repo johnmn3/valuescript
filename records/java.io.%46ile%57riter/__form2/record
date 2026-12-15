@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.FileWriter/__form2
+source src/java/io/FileWriter.vs
+span sha256:dccf152b7cc9bc8efb04b9093b0f3a425b6a5e5b58223e4289da2075df398066 251
+module meta meta.wasm sha256:35447558435126e2b4953403f74b5e5286dd0d8230a1085b96aa23ea8fed1425 862 kind=0
+leaf meta 0 "java.io.FileWriter"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.OutputStreamWriter"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-0ac6bc213447159a"
+leaf meta 6 "clo-4482038b6c28b282"
+leaf meta 7 "clo-e8a11e5261067488"
+leaf meta 8 "cons"
+leaf meta 9 "make-arity-fn"
+leaf meta 10 "vs.core/rt-kvmap-own"
+leaf meta 11 "vs.interop/register-class!"
+inline java.io.FileWriter/make
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

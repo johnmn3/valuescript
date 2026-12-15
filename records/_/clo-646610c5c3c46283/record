@@ -1,0 +1,9 @@
+vs-record 1
+name clo-646610c5c3c46283
+source src/java/io/PrintWriter.vs
+span sha256:4b2d0d2314b1ac01858af7e133a18c131c68ddb1c608d803b9db65d98c6d90d8 1475
+module clo-646610c5c3c46283 clo-646610c5c3c46283.wasm sha256:2ff4ce4eece6d80767b234665712e6732c606ca08d44a1b62915be626211809b 687 kind=1 cid=clo-646610c5c3c46283 capc=0 argc=4 arity=68
+leaf clo-646610c5c3c46283 0 "clo-cbbf16fd47e20e4d"
+leaf clo-646610c5c3c46283 1 "java.io.PrintWriter/guarded"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

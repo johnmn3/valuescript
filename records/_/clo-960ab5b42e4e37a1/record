@@ -1,0 +1,9 @@
+vs-record 1
+name clo-960ab5b42e4e37a1
+source src/java/util/concurrent/atomic/AtomicLong.vs
+span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
+module clo-960ab5b42e4e37a1 clo-960ab5b42e4e37a1.wasm sha256:28cdb0a3470cdc4c7ca792ab98ced90d08b21e5a1f3bd4bed6b223b0264371c3 723 kind=1 cid=clo-960ab5b42e4e37a1 capc=2 argc=3 arity=69
+leaf clo-960ab5b42e4e37a1 0 "clo-827bd8058ed2304c"
+leaf clo-960ab5b42e4e37a1 1 "second"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

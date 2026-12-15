@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.PipedInputStream/-new-pipe
+source src/java/io/PipedInputStream.vs
+span sha256:5a3d66886854fd49c94b52f9937daa94bdcc17d61d10341a61d998f7e37b1190 79
+module fn fn.wasm sha256:c6a4531a7321aff49ae02552c47385c09545668d0daff5eb22e64e76d82a7ed3 527 kind=1 arity=64
+leaf fn 0 "\x02:data"
+leaf fn 1 "\x02:writer-closed"
+leaf fn 2 "\x02:reader-closed"
+leaf fn 3 "zipmap"
+leaf fn 4 "atom"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

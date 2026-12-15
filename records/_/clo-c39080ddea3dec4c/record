@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c39080ddea3dec4c
+source src/java/util/concurrent/FutureTask.vs
+span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
+module clo-c39080ddea3dec4c clo-c39080ddea3dec4c.wasm sha256:3cc3da6e41d319b0f3e7b0b02087b5d71746e146e7aa38fd1a3da907c04e9316 602 kind=1 cid=clo-c39080ddea3dec4c capc=0 argc=1 arity=65
+leaf clo-c39080ddea3dec4c 0 "clo-4c597b82cf1c6916"
+leaf clo-c39080ddea3dec4c 1 "java.util.concurrent.FutureTask/-run!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

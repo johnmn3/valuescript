@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.java.io/copy
+source src/clojure/java/io.vs
+span sha256:bd5f6b149a1928e141cae0dd779352c1bac7cc0d1110df6e1d4a64cc63f0067f 397
+module fn fn.wasm sha256:4b51c247eee683f4887d812d9c03831a626bc42f6a820da6744dffc9d542c0b5 731 kind=1 arity=67 rest=1
+leaf fn 0 "hash-map"
+leaf fn 1 "lookup-value"
+leaf fn 2 "apply"
+leaf fn 3 "clojure.java.io/do-copy"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/add-exact
+source src/clojure/math.vs
+span sha256:75f6723d036f1f48c350aebf0c01c8da4e5b62df539958bba9afef6f8253ca1c 39
+module fn fn.wasm sha256:075fd38a545519ec6e7d115503506fffda3f588f4bd5458015908a21d515d8a0 533 kind=1 arity=66
+leaf fn 0 "addExact"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "vs.core/num-addx"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

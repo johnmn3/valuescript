@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.TreeMap/-es
+source src/java/util/TreeMap.vs
+span sha256:62b204071409fb2e102a28445ba36c1ab796949e7c0de1a34371aac8f18ecd2f 41
+module fn fn.wasm sha256:529687512558a78b8dc4ab2ddbcc97169eb529e34466edbfb2cca25ee3a37128 478 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:es"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

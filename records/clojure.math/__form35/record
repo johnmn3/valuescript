@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form35
+source src/clojure/math.vs
+span sha256:8a304bfec021ad341d58c4fa2361e9ba6e6b5e6395c4562ed64e13fe071b89d7 83
+module meta meta.wasm sha256:3e8f3070b72538c6075eb565d6d024ac534f0b4bd16885068c258d8f59eefc3b 482 kind=0
+leaf meta 0 "clojure.math/next-after"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

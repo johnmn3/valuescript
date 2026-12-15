@@ -1,0 +1,10 @@
+vs-record 1
+name clo-a26e24d619ed48eb
+source src/java/net/URI.vs
+span sha256:45e37d989ddce82809bda352c3b20aca45a6f7a66de210ac54b9946864e039f5 1054
+module clo-a26e24d619ed48eb clo-a26e24d619ed48eb.wasm sha256:7d9340bbac5af57da4bfee1103f0a21527d77ade1c0715fc09c7d2d564846973 1094 kind=1 cid=clo-a26e24d619ed48eb capc=0 argc=1 arity=65
+leaf clo-a26e24d619ed48eb 0 "greater-or-equal"
+leaf clo-a26e24d619ed48eb 1 "less-or-equal"
+leaf clo-a26e24d619ed48eb 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

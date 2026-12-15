@@ -1,0 +1,24 @@
+vs-record 1
+name clojure.java.io/as-relative-path
+source src/clojure/java/io.vs
+span sha256:9027d80c791518db76f926aa0fd677748a8c1671c826788c861cfd59f16aed09 336
+module fn fn.wasm sha256:ec98a916b9e474b495493f0265c72d381a2b97412b4e1093ea48ff6d31387b12 1323 kind=1 arity=65
+leaf fn 0 "clojure.java.io/as-file"
+leaf fn 1 "isAbsolute"
+leaf fn 2 "vs.interop/invoke"
+leaf fn 3 "null"
+leaf fn 4 "string?"
+leaf fn 5 "map?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "get"
+leaf fn 8 "toString"
+leaf fn 9 "str"
+leaf fn 10 " is not a relative path"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "getPath"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

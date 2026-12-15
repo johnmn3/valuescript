@@ -1,0 +1,22 @@
+vs-record 1
+name clo-967839370ed3ed3d
+source src/java/util/Stack.vs
+span sha256:3bc75ae68dda5ebf91d8b7733428b4a503b626e166593c7c7de60c61b8ab1c73 767
+module clo-967839370ed3ed3d clo-967839370ed3ed3d.wasm sha256:f86dba0c1dc166a0def9b6d8962c12cad81ca14fd4fcd6fc61fe85969624b17c 850 kind=1 cid=clo-967839370ed3ed3d capc=0 argc=1 arity=65
+leaf clo-967839370ed3ed3d 0 "\x02:state"
+leaf clo-967839370ed3ed3d 1 "get"
+leaf clo-967839370ed3ed3d 2 "deref"
+leaf clo-967839370ed3ed3d 3 "empty?"
+leaf clo-967839370ed3ed3d 4 "\x02:vs-type"
+leaf clo-967839370ed3ed3d 5 "java.util.EmptyStackException"
+leaf clo-967839370ed3ed3d 6 "\x02:message"
+leaf clo-967839370ed3ed3d 7 "\x02:cause"
+leaf clo-967839370ed3ed3d 8 "vs.core/rt-kvmap-own"
+leaf clo-967839370ed3ed3d 9 "throw-error"
+leaf clo-967839370ed3ed3d 10 "peek"
+leaf clo-967839370ed3ed3d 11 "pop"
+leaf clo-967839370ed3ed3d 12 "vec"
+leaf clo-967839370ed3ed3d 13 "reset!"
+leaf clo-967839370ed3ed3d 14 "vs.core/rt-drop-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

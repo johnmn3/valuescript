@@ -1,0 +1,10 @@
+<
+>
+clojure.string/last-index-of
+clojure.string/starts-with?
+count
+nil?
+subs
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

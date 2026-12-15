@@ -1,0 +1,13 @@
+vs-record 1
+name clo-960df9eccb7a74b2
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:19717e7a183f64b76f32fd09394c2e1f5a3c5aed3e4d028f9061e11f1c8ce4cf 306
+module clo-960df9eccb7a74b2 clo-960df9eccb7a74b2.wasm sha256:c9e78fd8ac445f4339674b9ff9928459e7d10ce30e3bd5b0e577b479a81722b8 563 kind=1 cid=clo-960df9eccb7a74b2 capc=0 argc=1 arity=65
+leaf clo-960df9eccb7a74b2 0 "\x01."
+leaf clo-960df9eccb7a74b2 1 "list"
+leaf clo-960df9eccb7a74b2 2 "\x01clojure.lang.RT"
+leaf clo-960df9eccb7a74b2 3 "\x01cohost.core\x00aclone"
+leaf clo-960df9eccb7a74b2 4 "concat"
+leaf clo-960df9eccb7a74b2 5 "seq"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

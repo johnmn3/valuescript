@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-dec
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3865483ff1e2a940e2e6df6d6e5d5d96cc5e385d19265deda51097083b3f71f3 361
-module meta meta.wasm sha256:b68981d9bf2ad6fa93169926c9e223fa42ced2004c1c432d21382d8c79df4182 984 kind=0
+module meta meta.wasm sha256:487424fe6331ac39fd767832593d4b8f557b4297cb85a20589eca48cf49ee89d 984 kind=0
 module fn fn.wasm sha256:2e4a3a0e4ba8ac5fe312e90eae96760831d4a4b27dd0df26cb6cfb9bce871b95 512 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-dec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a number one less than x, a long.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-1584d6759b2699f4"
+leaf meta 15 "clo-3e4d5013720fdf5c"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
@@ -27,4 +27,4 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-unchecked_dec"
 leaf fn 1 "lookup-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

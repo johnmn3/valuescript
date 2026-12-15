@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.regex.Matcher/-walk
+source src/java/util/regex/Matcher.vs
+span sha256:de93371737a7f5f4f30829867062322d2c72579ffb1d6115939ea0594fc0555c 790
+module fn fn.wasm sha256:9177414d0ec12ba4c8b2ff0cb2e6baff174dba22180dfb0cbf8366b8b1cd7548 1901 kind=1 arity=67
+leaf fn 0 "re-seq"
+leaf fn 1 "vec"
+leaf fn 2 "clojure.string/split"
+leaf fn 3 "count"
+leaf fn 4 "less-than"
+leaf fn 5 "transient"
+leaf fn 6 "persistent!"
+leaf fn 7 "nth"
+leaf fn 8 "string?"
+leaf fn 9 "first"
+leaf fn 10 "values-equal"
+leaf fn 11 "conj!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

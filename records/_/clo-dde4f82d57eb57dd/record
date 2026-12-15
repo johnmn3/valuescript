@@ -1,0 +1,15 @@
+vs-record 1
+name clo-dde4f82d57eb57dd
+source src/java/util/concurrent/FutureTask.vs
+span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
+module clo-dde4f82d57eb57dd clo-dde4f82d57eb57dd.wasm sha256:964b223acb1d88f3b524b0cfc39e95383d07115f90dfe4ebaca8a3a9d9a1eb9e 647 kind=1 cid=clo-dde4f82d57eb57dd capc=0 argc=1 arity=65
+leaf clo-dde4f82d57eb57dd 0 "\x02:new"
+leaf clo-dde4f82d57eb57dd 1 "\x02:running"
+leaf clo-dde4f82d57eb57dd 2 "set"
+leaf clo-dde4f82d57eb57dd 3 "\x02:state"
+leaf clo-dde4f82d57eb57dd 4 "get"
+leaf clo-dde4f82d57eb57dd 5 "deref"
+leaf clo-dde4f82d57eb57dd 6 "\x02:status"
+leaf clo-dde4f82d57eb57dd 7 "contains?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

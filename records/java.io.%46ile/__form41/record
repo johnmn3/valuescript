@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.File/__form41
+source src/java/io/File.vs
+span sha256:5ffc53b63390b1aeca4c4f9af723b069dad66e04d721508b8025858fd9c15e05 266
+module meta meta.wasm sha256:576375018448583fc545f137e5478603c95d02fccb5ef8f398b5a987683bdff2 485 kind=0
+leaf meta 0 "java.io.File/compare-paths"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

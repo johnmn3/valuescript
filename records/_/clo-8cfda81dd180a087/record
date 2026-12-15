@@ -2,7 +2,33 @@ vs-record 1
 name clo-8cfda81dd180a087
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:ac613ab2d7a671c9b523adc4eb0706b5bbcda72e3ee31dd37a6134aa3748e413 4720
-module clo-8cfda81dd180a087 clo-8cfda81dd180a087.wasm sha256:5954743608eaab9b14c2e94b84134adbd38bc7ad38acd36c5a00a620ab115c44 453 kind=1 cid=clo-8cfda81dd180a087 capc=1 argc=0 arity=65
-leaf clo-8cfda81dd180a087 0 "java.lang.Long/parseLong"
+module clo-8cfda81dd180a087 clo-8cfda81dd180a087.wasm sha256:56d0f74360e21bdb057c1bf0317d3d427ea71d33c01cc2e8501eca6052b9dd22 1791 kind=1 cid=clo-8cfda81dd180a087 capc=1 argc=0 arity=65
+leaf clo-8cfda81dd180a087 0 "java.lang.Long/pos-hi"
+leaf clo-8cfda81dd180a087 1 "lookup-value"
+leaf clo-8cfda81dd180a087 2 "java.lang.Long/pos-lo"
+leaf clo-8cfda81dd180a087 3 "java.lang.Long/neg-hi"
+leaf clo-8cfda81dd180a087 4 "java.lang.Long/neg-lo"
+leaf clo-8cfda81dd180a087 5 "\x02:vs-type"
+leaf clo-8cfda81dd180a087 6 "java.lang.NumberFormatException"
+leaf clo-8cfda81dd180a087 7 "\x02:message"
+leaf clo-8cfda81dd180a087 8 "Cannot parse null string: null"
+leaf clo-8cfda81dd180a087 9 "\x02:cause"
+leaf clo-8cfda81dd180a087 10 "vs.core/rt-kvmap-own"
+leaf clo-8cfda81dd180a087 11 "throw-error"
+leaf clo-8cfda81dd180a087 12 "string?"
+leaf clo-8cfda81dd180a087 13 "class "
+leaf clo-8cfda81dd180a087 14 "vs.interop/class-name-of"
+leaf clo-8cfda81dd180a087 15 " cannot be cast to class "
+leaf clo-8cfda81dd180a087 16 "java.lang.String"
+leaf clo-8cfda81dd180a087 17 "str"
+leaf clo-8cfda81dd180a087 18 "java.lang.ClassCastException"
+leaf clo-8cfda81dd180a087 19 "radix "
+leaf clo-8cfda81dd180a087 20 " less than Character.MIN_RADIX"
+leaf clo-8cfda81dd180a087 21 " greater than Character.MAX_RADIX"
+leaf clo-8cfda81dd180a087 22 "java.lang.Number/parse-integral"
+leaf clo-8cfda81dd180a087 23 "values-equal"
+leaf clo-8cfda81dd180a087 24 "For input string: \""
+leaf clo-8cfda81dd180a087 25 "\""
+leaf clo-8cfda81dd180a087 26 "\" under radix "
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

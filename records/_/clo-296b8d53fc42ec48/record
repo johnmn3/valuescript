@@ -1,0 +1,9 @@
+vs-record 1
+name clo-296b8d53fc42ec48
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-296b8d53fc42ec48 clo-296b8d53fc42ec48.wasm sha256:1021d68d31c4a4dd16ba0ddcb0f647913766a70ec11ef9ec06b7cea7eacdded8 446 kind=1 cid=clo-296b8d53fc42ec48 capc=0 argc=1 arity=65
+leaf clo-296b8d53fc42ec48 0 "\x02:host"
+leaf clo-296b8d53fc42ec48 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

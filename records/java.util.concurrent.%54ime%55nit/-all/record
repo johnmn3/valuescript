@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.concurrent.TimeUnit/-all
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:953f5376641fe03473875459b59807501be983d56245aee1572767089376e2a8 77
+module value value.wasm sha256:c72c215f5ab25dec6c3e8b9e14e09d19f281981987d44f08bf5c69545c19af25 854 kind=2
+leaf value 0 "java.util.concurrent.TimeUnit/-all"
+leaf value 1 "java.util.concurrent.TimeUnit/NANOSECONDS"
+leaf value 2 "lookup-value"
+leaf value 3 "java.util.concurrent.TimeUnit/MICROSECONDS"
+leaf value 4 "java.util.concurrent.TimeUnit/MILLISECONDS"
+leaf value 5 "java.util.concurrent.TimeUnit/SECONDS"
+leaf value 6 "java.util.concurrent.TimeUnit/MINUTES"
+leaf value 7 "java.util.concurrent.TimeUnit/HOURS"
+leaf value 8 "java.util.concurrent.TimeUnit/DAYS"
+leaf value 9 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

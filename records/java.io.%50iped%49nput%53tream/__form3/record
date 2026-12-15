@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.PipedInputStream/__form3
+source src/java/io/PipedInputStream.vs
+span sha256:f496c981b8d8d8ed2817061c3ffdf440ea90ace8bc98a7fb061753c4c7dfb7ea 491
+module meta meta.wasm sha256:fcacc1038d9f4d6f9377827f0b4f46b1bb7f2bde2f047e638ac16431d58fe6fd 493 kind=0
+leaf meta 0 "java.io.PipedInputStream/-connect!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

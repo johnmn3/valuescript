@@ -1,0 +1,13 @@
+vs-record 1
+name java.io.EOFException/__form1
+source src/java/io/EOFException.vs
+span sha256:9589d85e7000b37b66a9e5f3945689e3ffc615084da6561e294ec5739d723799 88
+module meta meta.wasm sha256:82178ff3588c7405fefc5931c8b6355461486c5bf1c2301d5c728278662bf642 553 kind=0
+leaf meta 0 "java.io.EOFException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.io.IOException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

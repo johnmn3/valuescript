@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.Optional/-some
+source src/java/util/Optional.vs
+span sha256:9a485394d3a26b19291ad2bea2954db99e47122d879e77f37ed8262022db6961 77
+module fn fn.wasm sha256:e5c1aade4c7935347db10e293c7520c70953506160678873d83d727507ad87b5 563 kind=1 arity=65
+leaf fn 0 "\x02:present"
+leaf fn 1 "\x02:value"
+leaf fn 2 "vs.core/rt-kvmap-own"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.util.Optional"
+leaf fn 5 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

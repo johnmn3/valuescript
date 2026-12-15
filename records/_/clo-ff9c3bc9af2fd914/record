@@ -1,0 +1,12 @@
+vs-record 1
+name clo-ff9c3bc9af2fd914
+source src/java/text/SimpleDateFormat.vs
+span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
+module clo-ff9c3bc9af2fd914 clo-ff9c3bc9af2fd914.wasm sha256:8471e4fd93cfef3c4ce2d970822207410cdb8fca100fc78d04bcef84849cef0b 497 kind=1 cid=clo-ff9c3bc9af2fd914 capc=0 argc=1 arity=65
+leaf clo-ff9c3bc9af2fd914 0 "\x02:state"
+leaf clo-ff9c3bc9af2fd914 1 "get"
+leaf clo-ff9c3bc9af2fd914 2 "deref"
+leaf clo-ff9c3bc9af2fd914 3 "\x02:pattern"
+leaf clo-ff9c3bc9af2fd914 4 "hash"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

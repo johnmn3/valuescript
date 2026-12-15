@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6451c2d5aba5adc7
+source src/java/util/concurrent/FutureTask.vs
+span sha256:d079feba30ea862a5f04fdee10852575cd12b3e5f10b477ddb65f6500ac912f3 863
+module clo-6451c2d5aba5adc7 clo-6451c2d5aba5adc7.wasm sha256:45c177fe6c6e4f31b580e39dbf1ba2b15c417d1b99550b7990a4cb46de18d2f6 460 kind=1 cid=clo-6451c2d5aba5adc7 capc=0 argc=1 arity=65
+leaf clo-6451c2d5aba5adc7 0 "\x02:err"
+leaf clo-6451c2d5aba5adc7 1 "vs.core/rt-vec-lit"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

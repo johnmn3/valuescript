@@ -1,0 +1,18 @@
+vs-record 1
+name java.net.URLDecoder/bad-hex
+source src/java/net/URLDecoder.vs
+span sha256:3a7d32734efe1ea6ff6caba96b4d7a69d6530429cfd05d52979688badfd7db00 223
+module fn fn.wasm sha256:f834b09a749ff8708097d7c6065130a681438290b5a6578b90a9820f5cf34f72 865 kind=1 arity=67
+leaf fn 0 "URLDecoder: Illegal hex characters in escape (%) pattern - Error at index "
+leaf fn 1 " in: \""
+leaf fn 2 "subs"
+leaf fn 3 "\""
+leaf fn 4 "str"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.IllegalArgumentException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

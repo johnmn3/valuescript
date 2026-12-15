@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.OutputStreamWriter/__form3
+source src/java/io/OutputStreamWriter.vs
+span sha256:1215538f91cd59c198a3f10af4795b6c89c297fb82ce2779bf72b8a5a9fe59c9 1083
+module meta meta.wasm sha256:93476a6069bd2c83a2dd4c4d5be68fca07134aa05bb01eedbef338df3b85ca53 494 kind=0
+leaf meta 0 "java.io.OutputStreamWriter/-methods"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

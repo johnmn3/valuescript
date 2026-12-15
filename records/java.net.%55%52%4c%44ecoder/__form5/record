@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URLDecoder/__form5
+source src/java/net/URLDecoder.vs
+span sha256:bb57e6a90d41b60195b17177736b2cff8a8433b957afc7e8c084b701a111de7a 418
+module meta meta.wasm sha256:a9c4f017c1de93ca05998be12de85cce6f043fe1951382ef7c0381b3ebaf9516 485 kind=0
+leaf meta 0 "java.net.URLDecoder/decode"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

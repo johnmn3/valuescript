@@ -1,0 +1,16 @@
+vs-record 1
+name clo-e9db39dd1cc83de6
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:622cabebfeffe07ead26ad133ad21b0c0a4f7673da76a72f289624ff0c80b811 1974
+module clo-e9db39dd1cc83de6 clo-e9db39dd1cc83de6.wasm sha256:3efff247f96f24fe57a66bdfc129b629525f9bec2b27e79c027bdbc3c860a536 1091 kind=1 cid=clo-e9db39dd1cc83de6 capc=1 argc=0 arity=65
+leaf clo-e9db39dd1cc83de6 0 "cohost.core/seq"
+leaf clo-e9db39dd1cc83de6 1 "lookup-value"
+leaf clo-e9db39dd1cc83de6 2 "cohost.core/first"
+leaf clo-e9db39dd1cc83de6 3 "identity"
+leaf clo-e9db39dd1cc83de6 4 "clo-c1821578bcf16c11"
+leaf clo-e9db39dd1cc83de6 5 "cohost.core/range"
+leaf clo-e9db39dd1cc83de6 6 "cohost.core/rest"
+leaf clo-e9db39dd1cc83de6 7 "clo-32dc86017c6c8c6a"
+leaf clo-e9db39dd1cc83de6 8 "cohost.core/concat"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

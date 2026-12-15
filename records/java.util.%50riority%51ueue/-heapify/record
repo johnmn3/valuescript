@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.PriorityQueue/-heapify
+source src/java/util/PriorityQueue.vs
+span sha256:015aebe48461e40ff3c35eace261975a1be307de8e6b1cd3f642f7c7ee366af8 158
+module fn fn.wasm sha256:160ccb97997e95ded1c15127ea2e61b80ce05761ce5ca6ebd75c38b8c24d53e2 813 kind=1 arity=66
+leaf fn 0 "count"
+leaf fn 1 "quot"
+leaf fn 2 "vec"
+leaf fn 3 "nth"
+leaf fn 4 "java.util.PriorityQueue/-sift-down"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

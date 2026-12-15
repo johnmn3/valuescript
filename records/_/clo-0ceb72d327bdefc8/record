@@ -1,0 +1,14 @@
+vs-record 1
+name clo-0ceb72d327bdefc8
+source src/java/io/InputStream.vs
+span sha256:406f903f36ad4e3e960af78f33090010f7a7bafe79eecd93670d8d980fbdd209 1303
+module clo-0ceb72d327bdefc8 clo-0ceb72d327bdefc8.wasm sha256:890ab52e50d8e02ca31145f94918e6bb2eeb0d56165220770d5b8546f664e888 594 kind=1 cid=clo-0ceb72d327bdefc8 capc=0 argc=1 arity=65
+leaf clo-0ceb72d327bdefc8 0 "\x02:vs-type"
+leaf clo-0ceb72d327bdefc8 1 "java.io.IOException"
+leaf clo-0ceb72d327bdefc8 2 "\x02:message"
+leaf clo-0ceb72d327bdefc8 3 "mark/reset not supported"
+leaf clo-0ceb72d327bdefc8 4 "\x02:cause"
+leaf clo-0ceb72d327bdefc8 5 "vs.core/rt-kvmap-own"
+leaf clo-0ceb72d327bdefc8 6 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

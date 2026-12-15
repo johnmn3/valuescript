@@ -1,0 +1,16 @@
+vs-record 1
+name clo-2d5398442e74384d
+source src/java/io/BufferedOutputStream.vs
+span sha256:90c6d321951f2f9392ee455e75554ee7402f21151e23bcee49afe5dcb37f69da 1684
+module clo-2d5398442e74384d clo-2d5398442e74384d.wasm sha256:0f0970e81c1181e2db4ae0f5500856957017cad73b177d916996afdef21ac642 616 kind=1 cid=clo-2d5398442e74384d capc=2 argc=0 arity=66
+leaf clo-2d5398442e74384d 0 "\x02:st"
+leaf clo-2d5398442e74384d 1 "get"
+leaf clo-2d5398442e74384d 2 "assoc"
+leaf clo-2d5398442e74384d 3 "lookup-value"
+leaf clo-2d5398442e74384d 4 "\x02:closed"
+leaf clo-2d5398442e74384d 5 "swap!"
+leaf clo-2d5398442e74384d 6 "\x02:out"
+leaf clo-2d5398442e74384d 7 "close"
+leaf clo-2d5398442e74384d 8 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

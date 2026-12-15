@@ -1,0 +1,22 @@
+vs-record 1
+name clojure.math/next-after
+source src/clojure/math.vs
+span sha256:8a304bfec021ad341d58c4fa2361e9ba6e6b5e6395c4562ed64e13fe071b89d7 83
+module fn fn.wasm sha256:405569de9c02a96ec9318c209966b347ec8cb8b032193a3362882bd4d3b82b77 1042 kind=1 arity=66
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "No matching method "
+leaf fn 3 "nextAfter"
+leaf fn 4 " found taking "
+leaf fn 5 " args"
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "java.lang.StrictMath/-nextAfter"
+leaf fn 14 "vs.core/rt-dbl"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

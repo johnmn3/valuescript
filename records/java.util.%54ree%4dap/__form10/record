@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.TreeMap/__form10
+source src/java/util/TreeMap.vs
+span sha256:0780ed25a38306dc6ce056c7fc651a05be36aefef496a83d70c651ab37d2e375 132
+module meta meta.wasm sha256:8d7a2bfbc9b4f114811134b55d81038d5698f9f2c49d7711d098972f6bba6c34 486 kind=0
+leaf meta 0 "java.util.TreeMap/-last-key"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

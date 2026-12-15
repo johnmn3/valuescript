@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/adapter.cljc
 span sha256:1dd2a489b0de4d912b2681aec8fb63bace896e9bd6f14e1766aa168f49e7a699 1841
 module meta meta.wasm sha256:aec46f24fc16b77e6512487770444a57f92baed8e5f18b4e24b1df1acd1ad356 1414 kind=0
 module fn fn.wasm sha256:cd81c9406add4c1ddca20f0eb10d31ae880c23fed9f174f10c0e87df24ddb9d6 501 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:6e6df704780694029cd7e089773237da0c683fee6ee0da6eed9457b4eff0c83e 2188 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:385c3a766b52bab6ad0b978b78c5e1f9b931106b0ad5a98c895c65439fcd71b6 2393 kind=1 arity=67
 leaf meta 0 "cohost.adapter/read-forms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,13 +47,19 @@ leaf fn.1 18 "vs.core/num-neg?"
 leaf fn.1 19 "vs.core/rt-vec-lit"
 leaf fn.1 20 "\x02:name"
 leaf fn.1 21 "vs.core/prog--get--2"
-leaf fn.1 22 "cohost.scan/ranking"
-leaf fn.1 23 "cohost.scan/resolve-conditionals+spans"
-leaf fn.1 24 "nth"
-leaf fn.1 25 "identity"
-leaf fn.1 26 "clo-9b7a7c71d312d852"
-leaf fn.1 27 "cohost.scan/with-source"
+leaf fn.1 22 "cohost.scan/rankings"
+leaf fn.1 23 "cohost.scan/default-ranking"
+leaf fn.1 24 "vs.core/rt-same?"
+leaf fn.1 25 "str"
+leaf fn.1 26 "mapv"
+leaf fn.1 27 "cohost.scan/resolve*"
+leaf fn.1 28 "nth"
+leaf fn.1 29 "identity"
+leaf fn.1 30 "clo-5316d43f05e780a6"
+leaf fn.1 31 "cohost.scan/with-source"
 inline cohost.adapter/cap
 inline cohost.adapter/current
+inline cohost.scan/ranking
+inline cohost.scan/resolve-conditionals+spans
 layout value collection
-minter f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

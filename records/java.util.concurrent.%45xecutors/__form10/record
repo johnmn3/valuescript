@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.Executors/__form10
+source src/java/util/concurrent/Executors.vs
+span sha256:6e50eaf101b78703864071e2bd4a8a97e98ab0c9d581915c430f3c75bc6833bd 213
+module meta meta.wasm sha256:871d7a81e2549da1eff79c9698260bdd495938fd9b26337801aa044d247cd8ef 498 kind=0
+leaf meta 0 "java.util.concurrent.Executors/callable"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

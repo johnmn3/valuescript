@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Optional/empty
+source src/java/util/Optional.vs
+span sha256:c22b7fcf38750d2bd0dc19c80c5eb50de5c7a64579d035067267c1d052bbf5ac 44
+module fn fn.wasm sha256:f67ba76fc0c7d317660806f85d41c92b279c1f6c8baeda0d7d287f204cd076da 451 kind=1 arity=64
+leaf fn 0 "java.util.Optional/-none"
+leaf fn 1 "lookup-value"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

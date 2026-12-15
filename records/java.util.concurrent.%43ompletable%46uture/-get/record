@@ -1,0 +1,39 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-get
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:cac0abf558ef71c9b625f277d344d619bc0eba55d8b46cc1a90a8911428cd28f 235
+module fn fn.wasm sha256:6bea741832c88d459f59d2b29376663b3d8ea09d10d2d2ca0651e646681f6d24 3801 kind=1 arity=66 rest=1
+leaf fn 0 "nth"
+leaf fn 1 "java.util.concurrent.CompletableFuture/-await!"
+leaf fn 2 "\x02:state"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:error"
+leaf fn 6 "\x02:status"
+leaf fn 7 "\x02:done"
+leaf fn 8 "values-equal"
+leaf fn 9 "\x02:value"
+leaf fn 10 "map?"
+leaf fn 11 "java.util.concurrent.CancellationException"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.lang.Class"
+leaf fn 14 "\x02:name"
+leaf fn 15 "vs.interop/class-name-of"
+leaf fn 16 "vs.interop/linearize"
+leaf fn 17 "empty?"
+leaf fn 18 "first"
+leaf fn 19 "rest"
+leaf fn 20 "throw-error"
+leaf fn 21 "java.util.concurrent.CompletionException"
+leaf fn 22 "identity"
+leaf fn 23 "\x02:cause"
+leaf fn 24 "\x02:message"
+leaf fn 25 "string?"
+leaf fn 26 "java.lang.NullPointerException"
+leaf fn 27 ""
+leaf fn 28 ": "
+leaf fn 29 "str"
+leaf fn 30 "java.util.concurrent.ExecutionException"
+leaf fn 31 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

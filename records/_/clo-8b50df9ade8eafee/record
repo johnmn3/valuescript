@@ -1,0 +1,35 @@
+vs-record 1
+name clo-8b50df9ade8eafee
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:97718a341627919df4ab4d46933c508824819ee1fb03cde67fd8c5e35f6a4c75 157
+module clo-8b50df9ade8eafee clo-8b50df9ade8eafee.wasm sha256:b087773da8c167697ac99d5b8e2e893429b0e5eb277fa92566be9ed64db289e4 2367 kind=1 cid=clo-8b50df9ade8eafee capc=1 argc=0 arity=65
+leaf clo-8b50df9ade8eafee 0 "fn?"
+leaf clo-8b50df9ade8eafee 1 "map?"
+leaf clo-8b50df9ade8eafee 2 "vs.interop/class-name-of"
+leaf clo-8b50df9ade8eafee 3 "#"
+leaf clo-8b50df9ade8eafee 4 "call"
+leaf clo-8b50df9ade8eafee 5 "str"
+leaf clo-8b50df9ade8eafee 6 "vs.interop/-methods"
+leaf clo-8b50df9ade8eafee 7 "lookup-value"
+leaf clo-8b50df9ade8eafee 8 "deref"
+leaf clo-8b50df9ade8eafee 9 "contains?"
+leaf clo-8b50df9ade8eafee 10 "get"
+leaf clo-8b50df9ade8eafee 11 "vs.interop/find-method*"
+leaf clo-8b50df9ade8eafee 12 "vs.core/rt-win-open"
+leaf clo-8b50df9ade8eafee 13 "vs.core/rt-win-q1"
+leaf clo-8b50df9ade8eafee 14 "vs.core/rt-win-q2"
+leaf clo-8b50df9ade8eafee 15 "assoc"
+leaf clo-8b50df9ade8eafee 16 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-8b50df9ade8eafee 17 "vs.interop/invoke"
+leaf clo-8b50df9ade8eafee 18 "run"
+leaf clo-8b50df9ade8eafee 19 "\x02:vs-type"
+leaf clo-8b50df9ade8eafee 20 "java.lang.NullPointerException"
+leaf clo-8b50df9ade8eafee 21 "\x02:message"
+leaf clo-8b50df9ade8eafee 22 "\x02:cause"
+leaf clo-8b50df9ade8eafee 23 "vs.core/rt-kvmap-own"
+leaf clo-8b50df9ade8eafee 24 "throw-error"
+leaf clo-8b50df9ade8eafee 25 "class "
+leaf clo-8b50df9ade8eafee 26 " cannot be cast to class java.util.concurrent.Callable"
+leaf clo-8b50df9ade8eafee 27 "java.lang.ClassCastException"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

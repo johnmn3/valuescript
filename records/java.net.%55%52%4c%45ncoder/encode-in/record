@@ -1,0 +1,28 @@
+vs-record 1
+name java.net.URLEncoder/encode-in
+source src/java/net/URLEncoder.vs
+span sha256:36b50a3c3766530647d27ca53313bfe35dc27152b04ff6a8b92ef3d9d4d3b1b0 469
+module fn fn.wasm sha256:c5458e763b2f2e953963f0fa0d8a7a62c70325dfc2fe1b6b230aa439291dcb4b 3847 kind=1 arity=66
+leaf fn 0 "int"
+leaf fn 1 "lookup-value"
+leaf fn 2 "seq"
+leaf fn 3 "mapv"
+leaf fn 4 "count"
+leaf fn 5 "transient"
+leaf fn 6 "persistent!"
+leaf fn 7 "str"
+leaf fn 8 "apply"
+leaf fn 9 "nth"
+leaf fn 10 "greater-or-equal"
+leaf fn 11 "less-or-equal"
+leaf fn 12 "values-equal"
+leaf fn 13 "+"
+leaf fn 14 "char"
+leaf fn 15 "conj!"
+leaf fn 16 "less-than"
+leaf fn 17 "subvec"
+leaf fn 18 "java.nio.charset.Charset/-from-code-points"
+leaf fn 19 "java.nio.charset.Charset/-encode"
+leaf fn 20 "java.net.URLEncoder/-percent"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

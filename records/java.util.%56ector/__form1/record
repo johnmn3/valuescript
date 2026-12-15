@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Vector/__form1
+source src/java/util/Vector.vs
+span sha256:66f0cff0268c5489d3d93cf4a8a52b678876d7f49ac6234e5aa3d6a02218306c 273
+module meta meta.wasm sha256:74cd688ed308e0b3b979baaccea779a4a1083470df7e2ee9744588807f42c83a 481 kind=0
+leaf meta 0 "java.util.Vector/-ctor"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

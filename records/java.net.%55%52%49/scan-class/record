@@ -1,0 +1,24 @@
+vs-record 1
+name java.net.URI/scan-class
+source src/java/net/URI.vs
+span sha256:6c15fc3373d29e01431acbf16e046dc6831640b752c2b52273af1a804c60e138 663
+module fn fn.wasm sha256:4bf80210e71cb5307ad89801b19561891e13db7a7b4df96b4cd9d9e6c0ffcdaf 5968 kind=1 arity=69
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "charCodeAt"
+leaf fn 5 "vs.interop/invoke"
+leaf fn 6 "less-than"
+leaf fn 7 "values-equal"
+leaf fn 8 "less-or-equal"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "java.net.URISyntaxException"
+leaf fn 11 "Malformed escape pair"
+leaf fn 12 "vs.interop/construct"
+leaf fn 13 "throw-error"
+leaf fn 14 "subs"
+leaf fn 15 "int"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

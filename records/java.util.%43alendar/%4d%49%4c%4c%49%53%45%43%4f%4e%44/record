@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/MILLISECOND
+source src/java/util/Calendar.vs
+span sha256:f2fcbd3b6b6be8d2f4cb2f2546a40c10deb87aa0e9867eda48f47d868a0dd988 20
+module value value.wasm sha256:3528880b4b516c5cddfd46501c2a5f749f8a735ec5fcb29183b72ff33c3e6535 468 kind=2
+leaf value 0 "java.util.Calendar/MILLISECOND"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

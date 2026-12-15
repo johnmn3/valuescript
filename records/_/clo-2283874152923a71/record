@@ -1,0 +1,23 @@
+vs-record 1
+name clo-2283874152923a71
+source src/java/util/Properties.vs
+span sha256:727a551c47844ee8b321c4686a4eefbc28ea9cf7847ac7b67a8aa299af18b552 118
+module clo-2283874152923a71 clo-2283874152923a71.wasm sha256:b02b965ecdf96df2fcaef4fcd57ebdd0e8061fe40aed3174cb32cc1526391f12 2745 kind=1 cid=clo-2283874152923a71 capc=1 argc=0 arity=65
+leaf clo-2283874152923a71 0 "vs.core/rt-indexed?"
+leaf clo-2283874152923a71 1 "count"
+leaf clo-2283874152923a71 2 "nth"
+leaf clo-2283874152923a71 3 "str"
+leaf clo-2283874152923a71 4 "0123456789abcdef"
+leaf clo-2283874152923a71 5 "clojure.string/lower-case"
+leaf clo-2283874152923a71 6 "clojure.string/index-of"
+leaf clo-2283874152923a71 7 "reduced?"
+leaf clo-2283874152923a71 8 "unreduced"
+leaf clo-2283874152923a71 9 "vs.core/rt-range-parts"
+leaf clo-2283874152923a71 10 "long"
+leaf clo-2283874152923a71 11 "less-than"
+leaf clo-2283874152923a71 12 "greater-than"
+leaf clo-2283874152923a71 13 "seq"
+leaf clo-2283874152923a71 14 "first"
+leaf clo-2283874152923a71 15 "next"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

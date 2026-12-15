@@ -1,0 +1,9 @@
+vs-record 1
+name clo-fda1b7802bb4379f
+source src/java/util/concurrent/FutureTask.vs
+span sha256:d079feba30ea862a5f04fdee10852575cd12b3e5f10b477ddb65f6500ac912f3 863
+module clo-fda1b7802bb4379f clo-fda1b7802bb4379f.wasm sha256:cb8a16291c77c768180dd1528d901b987a0508e2f592ca1ca65d325d673d2ece 585 kind=1 cid=clo-fda1b7802bb4379f capc=2 argc=0 arity=66
+leaf clo-fda1b7802bb4379f 0 "\x02:ok"
+leaf clo-fda1b7802bb4379f 1 "clo-d807059e979e6643"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

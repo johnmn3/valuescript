@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.BufferedWriter/state
+source src/java/io/BufferedWriter.vs
+span sha256:f0fbfa9e2627b5abb857f415c53b789246732c2e14b3dbf0b658af33b94f352e 221
+module fn fn.wasm sha256:e1559c5770b2571b072e728e0d4007ac89350d8e60a4b42fdf83d74536ca886b 978 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Buffer size <= 0"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "java.lang.NullPointerException"
+leaf fn 8 "\x02:out"
+leaf fn 9 "\x02:parts"
+leaf fn 10 "\x02:n"
+leaf fn 11 "\x02:sz"
+leaf fn 12 "\x02:closed"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

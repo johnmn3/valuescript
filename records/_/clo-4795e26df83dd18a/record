@@ -1,0 +1,17 @@
+vs-record 1
+name clo-4795e26df83dd18a
+source src/java/util/ArrayDeque.vs
+span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
+module clo-4795e26df83dd18a clo-4795e26df83dd18a.wasm sha256:2a718ff023ed61f8e9b8a050c5cd68745a856e7f61eeb456d81477bc0fcbd72e 787 kind=1 cid=clo-4795e26df83dd18a capc=0 argc=1 arity=65
+leaf clo-4795e26df83dd18a 0 "\x02:state"
+leaf clo-4795e26df83dd18a 1 "get"
+leaf clo-4795e26df83dd18a 2 "deref"
+leaf clo-4795e26df83dd18a 3 "peek"
+leaf clo-4795e26df83dd18a 4 "\x02:vs-type"
+leaf clo-4795e26df83dd18a 5 "java.util.NoSuchElementException"
+leaf clo-4795e26df83dd18a 6 "\x02:message"
+leaf clo-4795e26df83dd18a 7 "\x02:cause"
+leaf clo-4795e26df83dd18a 8 "vs.core/rt-kvmap-own"
+leaf clo-4795e26df83dd18a 9 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

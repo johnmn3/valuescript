@@ -6,4 +6,4 @@ module clo-67b561be76418b0f clo-67b561be76418b0f.wasm sha256:e9d0a5ad1fbc6109f02
 leaf clo-67b561be76418b0f 0 "clo-7fc5f68e430da5fd"
 leaf clo-67b561be76418b0f 1 "cohost.core/reduce1"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

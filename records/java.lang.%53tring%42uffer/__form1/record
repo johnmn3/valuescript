@@ -1,0 +1,19 @@
+vs-record 1
+name java.lang.StringBuffer/__form1
+source src/java/lang/StringBuffer.vs
+span sha256:4a968478c06ed9547300774b23a812b7da864480b5fafc082377e26d28a38427 221
+module meta meta.wasm sha256:40e67cc0955772f319960a339c39e2276b7d9dd5646ff5bd10a3bbbe4c38ceb8 749 kind=0
+leaf meta 0 "java.lang.StringBuffer"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.AbstractStringBuilder"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "java.lang.CharSequence"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "\x02:ctor"
+leaf meta 9 "java.lang.StringBuilder/ctor"
+leaf meta 10 "vs.core/rt-kvmap-own"
+leaf meta 11 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

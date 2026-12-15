@@ -1,0 +1,27 @@
+vs-record 1
+name clo-f7f70fec1f6ccf7e
+source src/java/net/URI.vs
+span sha256:a51ce73b551c173a4bcbda1155662d2213aed28180eb2d72cb3b502e317d9403 395
+module clo-f7f70fec1f6ccf7e clo-f7f70fec1f6ccf7e.wasm sha256:7462728d1cc3cd952996d1a39c58eead298e29f2f5a991306be86bffdc944887 3648 kind=1 cid=clo-f7f70fec1f6ccf7e capc=1 argc=1 arity=66
+leaf clo-f7f70fec1f6ccf7e 0 "vs.core/rt-map?"
+leaf clo-f7f70fec1f6ccf7e 1 "\x02:vs-type"
+leaf clo-f7f70fec1f6ccf7e 2 "get"
+leaf clo-f7f70fec1f6ccf7e 3 "charCodeAt"
+leaf clo-f7f70fec1f6ccf7e 4 "vs.interop/invoke"
+leaf clo-f7f70fec1f6ccf7e 5 "less-than"
+leaf clo-f7f70fec1f6ccf7e 6 "greater-or-equal"
+leaf clo-f7f70fec1f6ccf7e 7 "less-or-equal"
+leaf clo-f7f70fec1f6ccf7e 8 "vs.core/rt-scope-open-mark"
+leaf clo-f7f70fec1f6ccf7e 9 "-_.!~*'()"
+leaf clo-f7f70fec1f6ccf7e 10 "count"
+leaf clo-f7f70fec1f6ccf7e 11 "values-equal"
+leaf clo-f7f70fec1f6ccf7e 12 "identity"
+leaf clo-f7f70fec1f6ccf7e 13 ":@&=+$,"
+leaf clo-f7f70fec1f6ccf7e 14 "subs"
+leaf clo-f7f70fec1f6ccf7e 15 "%"
+leaf clo-f7f70fec1f6ccf7e 16 "java.nio.charset.Charset/-hex"
+leaf clo-f7f70fec1f6ccf7e 17 "lookup-value"
+leaf clo-f7f70fec1f6ccf7e 18 "str"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

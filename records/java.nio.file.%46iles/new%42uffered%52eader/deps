@@ -1,0 +1,3 @@
+java.nio.file.Files/newInputStream
+vs.interop/construct
+vs.macros/defn-core

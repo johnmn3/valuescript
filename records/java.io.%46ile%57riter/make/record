@@ -1,0 +1,26 @@
+vs-record 1
+name java.io.FileWriter/make
+source src/java/io/FileWriter.vs
+span sha256:2d7170548a747becbb539911c4506b967e138da4b6288b94c303bdb079c6dd45 157
+module fn fn.wasm sha256:d6b2b284651342aa6151a3826d8a137f5ab18e743b5322e2302d37713fb3b19d 1131 kind=1 arity=67
+leaf fn 0 "\x02:st"
+leaf fn 1 "java.io.FileOutputStream"
+leaf fn 2 "vs.interop/construct"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.NullPointerException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:out"
+leaf fn 10 "\x02:cs"
+leaf fn 11 "java.io.UnsupportedEncodingException"
+leaf fn 12 "java.nio.charset.Charset/-canonical"
+leaf fn 13 "\x02:parts"
+leaf fn 14 "\x02:n"
+leaf fn 15 "\x02:closed"
+leaf fn 16 "atom"
+leaf fn 17 "java.io.FileWriter"
+leaf fn 18 "assoc"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

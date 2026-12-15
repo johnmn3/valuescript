@@ -1,0 +1,28 @@
+vs-record 1
+name java.io.PushbackReader/-skip
+source src/java/io/PushbackReader.vs
+span sha256:1553ae6f624edf4f6105ba33cbf87d6a47136c24a9240addae8ef7238604c01f 368
+module fn fn.wasm sha256:7c91183e2c92bc515e03915f757058d2a80c146ecf19cc221882de7b5bbf781d 1363 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "skip value is negative"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "\x02:st"
+leaf fn 8 "get"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:closed"
+leaf fn 11 "java.io.IOException"
+leaf fn 12 "Stream closed"
+leaf fn 13 "\x02:pb"
+leaf fn 14 "count"
+leaf fn 15 "subvec"
+leaf fn 16 "assoc"
+leaf fn 17 "reset!"
+leaf fn 18 "\x02:in"
+leaf fn 19 "skip"
+leaf fn 20 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

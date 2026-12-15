@@ -1,0 +1,16 @@
+vs-record 1
+name clo-749dd8549b29cfeb
+source src/java/text/SimpleDateFormat.vs
+span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
+module clo-749dd8549b29cfeb clo-749dd8549b29cfeb.wasm sha256:c78201e452b4bb779df32995aba7b6083fa22ed17541fd615bbba174370a3fac 784 kind=1 cid=clo-749dd8549b29cfeb capc=0 argc=2 arity=66
+leaf clo-749dd8549b29cfeb 0 "java.text.SimpleDateFormat/-compile"
+leaf clo-749dd8549b29cfeb 1 "identity"
+leaf clo-749dd8549b29cfeb 2 "vs.core/rt-win-open"
+leaf clo-749dd8549b29cfeb 3 "vs.core/rt-win-q1"
+leaf clo-749dd8549b29cfeb 4 "vs.core/rt-win-q2"
+leaf clo-749dd8549b29cfeb 5 "\x02:state"
+leaf clo-749dd8549b29cfeb 6 "get"
+leaf clo-749dd8549b29cfeb 7 "clo-5f78ec2398d097e3"
+leaf clo-749dd8549b29cfeb 8 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

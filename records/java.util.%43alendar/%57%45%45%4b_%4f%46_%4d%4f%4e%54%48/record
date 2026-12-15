@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/WEEK_OF_MONTH
+source src/java/util/Calendar.vs
+span sha256:979018e30aa20494f52f304aabe96c283b168c5b80ba44d944bb3b5b5aa08994 21
+module value value.wasm sha256:c40888f98e8621238203a10f4e3a660f53df0457ced718b1105de54dadfbcb31 470 kind=2
+leaf value 0 "java.util.Calendar/WEEK_OF_MONTH"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a51907fcd469a4a4
+source src/java/net/URI.vs
+span sha256:1becbbcf3b6d89f5639d6239d0579073ca27b398241e4b389ff4003d808ba62f 754
+module clo-a51907fcd469a4a4 clo-a51907fcd469a4a4.wasm sha256:af545f3e1f061a1636a59e0268f39cbe759efd6c4a55ee0aa7f7c01475dd037c 574 kind=1 cid=clo-a51907fcd469a4a4 capc=3 argc=0 arity=67
+leaf clo-a51907fcd469a4a4 0 "java.net.URI/parse-server"
+leaf clo-a51907fcd469a4a4 1 "\x02:authority"
+leaf clo-a51907fcd469a4a4 2 "subs"
+leaf clo-a51907fcd469a4a4 3 "assoc"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

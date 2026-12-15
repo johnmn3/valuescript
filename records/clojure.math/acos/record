@@ -1,0 +1,27 @@
+vs-record 1
+name clojure.math/acos
+source src/clojure/math.vs
+span sha256:d8090f449018d89e6adf4e0c7bf7cb84207eb05693b7557d3e3acab1703e1a8c 35
+module fn fn.wasm sha256:ff7e1743c90ec55a16d70d2a5cd1e90a998cdfda858f99084e521ea3333f715b 1490 kind=1 arity=65
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.NullPointerException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "Cannot invoke \"java.lang.Number.doubleValue()\" because \"x\" is null"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "class "
+leaf fn 11 " cannot be cast to class java.lang.Number ("
+leaf fn 12 "java."
+leaf fn 13 "clojure.string/starts-with?"
+leaf fn 14 " and java.lang.Number are in module java.base of loader 'bootstrap')"
+leaf fn 15 "str"
+leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 17 "java.lang.ClassCastException"
+leaf fn 18 "java.lang.StrictMath/-acos"
+leaf fn 19 "vs.core/rt-dbl"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

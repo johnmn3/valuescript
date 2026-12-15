@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.IllegalFormatException/__form1
+source src/java/util/IllegalFormatException.vs
+span sha256:09dc6eaf6f8f914710bc8b918f75094a29530d16b164822f7096c1cb81f2d687 120
+module meta meta.wasm sha256:e10441bd4f19f6736fed2da3d0c0b476b15fa552588439315fd08f89d107bcbc 580 kind=0
+leaf meta 0 "java.util.IllegalFormatException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.IllegalArgumentException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

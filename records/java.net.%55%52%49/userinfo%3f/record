@@ -1,0 +1,21 @@
+vs-record 1
+name java.net.URI/userinfo?
+source src/java/net/URI.vs
+span sha256:e9d8d2c4bdbc1d540ae774cf1d73ed892f8a6fe829ab51b07a1e61f796c8d461 64
+module fn fn.wasm sha256:5c218301d567364a01aa4d08b44968bf316c4f81a04b7632f10df42472f2fcf2 2537 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "-_.!~*'()"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "charCodeAt"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "identity"
+leaf fn 12 ";:&=+$,"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-338f54dc7d7cfdb5
+source src/java/util/IllegalFormatPrecisionException.vs
+span sha256:50ebbb7169934f35f8823632c62845d280cacba1c1b0fd4c76bc147c156964db 217
+module clo-338f54dc7d7cfdb5 clo-338f54dc7d7cfdb5.wasm sha256:16162c456833864035f80d229dd539cbe98020893b1e63331ca925614e8149a4 624 kind=1 cid=clo-338f54dc7d7cfdb5 capc=0 argc=1 arity=65
+leaf clo-338f54dc7d7cfdb5 0 "str"
+leaf clo-338f54dc7d7cfdb5 1 "\x02:vs-type"
+leaf clo-338f54dc7d7cfdb5 2 "java.util.IllegalFormatPrecisionException"
+leaf clo-338f54dc7d7cfdb5 3 "\x02:message"
+leaf clo-338f54dc7d7cfdb5 4 "\x02:cause"
+leaf clo-338f54dc7d7cfdb5 5 "vs.core/rt-kvmap-own"
+leaf clo-338f54dc7d7cfdb5 6 "\x02:precision"
+leaf clo-338f54dc7d7cfdb5 7 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

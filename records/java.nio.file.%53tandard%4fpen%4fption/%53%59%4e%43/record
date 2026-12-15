@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/SYNC
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:57c1364b6f9c8b3c505396ba27354ddbcaa7f96cf45c53f61d4b9019d3b513a8 80
+module value value.wasm sha256:d3a9bf4ee18681f34ebbfd3991ad7e6550b177e29d7e31e4584eabd567ea9cb4 607 kind=2
+leaf value 0 "java.nio.file.StandardOpenOption/SYNC"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardOpenOption"
+leaf value 5 "SYNC"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

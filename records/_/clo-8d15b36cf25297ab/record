@@ -1,0 +1,17 @@
+vs-record 1
+name clo-8d15b36cf25297ab
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-8d15b36cf25297ab clo-8d15b36cf25297ab.wasm sha256:7cd637cd3b66287405102ab8172cdd313e32a60852434978499b8622b0fec019 1090 kind=1 cid=clo-8d15b36cf25297ab capc=0 argc=1 arity=65
+leaf clo-8d15b36cf25297ab 0 "\x02:path"
+leaf clo-8d15b36cf25297ab 1 "get"
+leaf clo-8d15b36cf25297ab 2 "/"
+leaf clo-8d15b36cf25297ab 3 "clojure.string/starts-with?"
+leaf clo-8d15b36cf25297ab 4 ""
+leaf clo-8d15b36cf25297ab 5 "values-equal"
+leaf clo-8d15b36cf25297ab 6 "str"
+leaf clo-8d15b36cf25297ab 7 "\x02:vs-type"
+leaf clo-8d15b36cf25297ab 8 "java.io.File"
+leaf clo-8d15b36cf25297ab 9 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

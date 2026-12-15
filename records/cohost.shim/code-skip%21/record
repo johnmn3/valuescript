@@ -3,7 +3,7 @@ name cohost.shim/code-skip!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:aa8c2c190c701246fe34908badf7c2c9127d7b781f43f16a0f66facfc509fe87 386
 module meta meta.wasm sha256:73a207eac766f47767c93b44e9ff25144299db1d5cf3b1443f982a789526e55b 798 kind=0
-module fn fn.wasm sha256:42b66fa9fa17fb6dbbbe6aa7dfc84a755e9a4a92814eb99fdf5b5bb597d9b0fb 4420 kind=1 arity=65
+module fn fn.wasm sha256:9a6d2b42661af4c63be648caa9b78222e946ae78153cbab39656315fa16de23a 4505 kind=1 arity=65
 leaf meta 0 "cohost.shim/code-skip!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,17 +51,21 @@ leaf fn 27 "\x02:state"
 leaf fn 28 "update"
 leaf fn 29 "\x02:buf"
 leaf fn 30 "vs.interop/java-str"
-leaf fn 31 "swap!"
-leaf fn 32 "vs.core/rt-drop-own"
-leaf fn 33 "\x04 "
-leaf fn 34 "\x04\x09"
-leaf fn 35 "\x04\x0a"
-leaf fn 36 "\x04\x0d"
-leaf fn 37 "\x04\x0c"
-leaf fn 38 "\x04,"
-leaf fn 39 "\x04;"
-leaf fn 40 "vs.core/num-not-equals"
+leaf fn 31 "make-fn-value"
+leaf fn 32 "make-variadic-fn"
+leaf fn 33 "cons"
+leaf fn 34 "seq-rest"
+leaf fn 35 "swap!"
+leaf fn 36 "vs.core/rt-drop-own"
+leaf fn 37 "\x04 "
+leaf fn 38 "\x04\x09"
+leaf fn 39 "\x04\x0a"
+leaf fn 40 "\x04\x0d"
+leaf fn 41 "\x04\x0c"
+leaf fn 42 "\x04,"
+leaf fn 43 "\x04;"
+leaf fn 44 "vs.core/num-not-equals"
 inline cohost.shim/code-peek
 inline cohost.shim/edn-ws?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

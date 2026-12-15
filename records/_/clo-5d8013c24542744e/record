@@ -1,0 +1,17 @@
+vs-record 1
+name clo-5d8013c24542744e
+source src/java/util/UnknownFormatConversionException.vs
+span sha256:14db8755dbfb33bbc1dcb8878acb2998dfdbc235f7ffb053e98edf04c1261635 220
+module clo-5d8013c24542744e clo-5d8013c24542744e.wasm sha256:e56b41df7b5d4a1936ceeec8dd4839643543568e42df00b30fe8eec790feb685 657 kind=1 cid=clo-5d8013c24542744e capc=0 argc=1 arity=65
+leaf clo-5d8013c24542744e 0 "Conversion = '"
+leaf clo-5d8013c24542744e 1 "'"
+leaf clo-5d8013c24542744e 2 "str"
+leaf clo-5d8013c24542744e 3 "\x02:vs-type"
+leaf clo-5d8013c24542744e 4 "java.util.UnknownFormatConversionException"
+leaf clo-5d8013c24542744e 5 "\x02:message"
+leaf clo-5d8013c24542744e 6 "\x02:cause"
+leaf clo-5d8013c24542744e 7 "vs.core/rt-kvmap-own"
+leaf clo-5d8013c24542744e 8 "\x02:conversion"
+leaf clo-5d8013c24542744e 9 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,38 @@
+vs-record 1
+name clo-4308e22154b9970d
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-4308e22154b9970d clo-4308e22154b9970d.wasm sha256:e15db5a59d85fda87bcd960f7352e01414433f81a6cbb15bc40896c1b33e0e26 2487 kind=1 cid=clo-4308e22154b9970d capc=0 argc=3 arity=67
+leaf clo-4308e22154b9970d 0 "\x02:buf"
+leaf clo-4308e22154b9970d 1 "get"
+leaf clo-4308e22154b9970d 2 "deref"
+leaf clo-4308e22154b9970d 3 "java.lang.String/units"
+leaf clo-4308e22154b9970d 4 "count"
+leaf clo-4308e22154b9970d 5 "less-than"
+leaf clo-4308e22154b9970d 6 "greater-than"
+leaf clo-4308e22154b9970d 7 "start "
+leaf clo-4308e22154b9970d 8 ", end "
+leaf clo-4308e22154b9970d 9 ", length "
+leaf clo-4308e22154b9970d 10 "str"
+leaf clo-4308e22154b9970d 11 "\x02:vs-type"
+leaf clo-4308e22154b9970d 12 "java.lang.StringIndexOutOfBoundsException"
+leaf clo-4308e22154b9970d 13 "\x02:message"
+leaf clo-4308e22154b9970d 14 "\x02:cause"
+leaf clo-4308e22154b9970d 15 "vs.core/rt-kvmap-own"
+leaf clo-4308e22154b9970d 16 "throw-error"
+leaf clo-4308e22154b9970d 17 "subvec"
+leaf clo-4308e22154b9970d 18 "concat"
+leaf clo-4308e22154b9970d 19 "vec"
+leaf clo-4308e22154b9970d 20 "lookup-value"
+leaf clo-4308e22154b9970d 21 "char"
+leaf clo-4308e22154b9970d 22 "transient"
+leaf clo-4308e22154b9970d 23 "persistent!"
+leaf clo-4308e22154b9970d 24 "nth"
+leaf clo-4308e22154b9970d 25 "greater-or-equal"
+leaf clo-4308e22154b9970d 26 "less-or-equal"
+leaf clo-4308e22154b9970d 27 "conj!"
+leaf clo-4308e22154b9970d 28 "map"
+leaf clo-4308e22154b9970d 29 "apply"
+leaf clo-4308e22154b9970d 30 "reset!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

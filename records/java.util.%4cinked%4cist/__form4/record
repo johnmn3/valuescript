@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.LinkedList/__form4
+source src/java/util/LinkedList.vs
+span sha256:2aa81b45b44b835ca9fb2531339322c55bc3b8f3ad2840d5ba9b425cc2973070 243
+module meta meta.wasm sha256:dd8be7b8601bf28ff910f84f67e59cc90a7753057894c86b39ee6575e44725de 504 kind=0
+leaf meta 0 "java.util.LinkedList/-remove-last-occurrence!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

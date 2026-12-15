@@ -1,0 +1,48 @@
+vs-record 1
+name java.io.LineNumberReader/-read
+source src/java/io/LineNumberReader.vs
+span sha256:bc3620d3bc9e14eb44c0085af0ddf19b73c5d7af7e9f284da6c5e0c9c97f830a 259
+module fn fn.wasm sha256:2089d9dcbd6db639c8af7f4ec0900737ed479ec1106a5a639480d2aacda20316 1764 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:cd73e69a3502c3dd8e53ffa6bec2cd1ff77f5d9e4350223355801c46ba40559b 509 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:d7597a2deacd7fbb48c8962b0d5620611bc5cc66312a22c41aaaa4b22074ee1d 2092 kind=1 arity=68
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "java.io.BufferedReader/-read1"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:lslf"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-win-open"
+leaf fn 7 "vs.core/rt-win-q1"
+leaf fn 8 "vs.core/rt-win-q2"
+leaf fn 9 "assoc"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 12 "\x02:ln"
+leaf fn 13 "\x02:prev"
+leaf fn 14 "reset!"
+leaf fn.1 0 "count"
+leaf fn.1 1 "java.io.LineNumberReader/-read"
+leaf fn.2 0 "count"
+leaf fn.2 1 "less-than"
+leaf fn.2 2 "greater-than"
+leaf fn.2 3 "Range ["
+leaf fn.2 4 ", "
+leaf fn.2 5 " + "
+leaf fn.2 6 ") out of bounds for length "
+leaf fn.2 7 "str"
+leaf fn.2 8 "\x02:vs-type"
+leaf fn.2 9 "java.lang.IndexOutOfBoundsException"
+leaf fn.2 10 "\x02:message"
+leaf fn.2 11 "\x02:cause"
+leaf fn.2 12 "vs.core/rt-kvmap-own"
+leaf fn.2 13 "throw-error"
+leaf fn.2 14 "values-equal"
+leaf fn.2 15 "java.io.LineNumberReader/-read-chars"
+leaf fn.2 16 "vector?"
+leaf fn.2 17 "java.lang.UnsupportedOperationException"
+leaf fn.2 18 "a vector is not a mutable char array"
+leaf fn.2 19 "nth"
+leaf fn.2 20 "char"
+leaf fn.2 21 "aset"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

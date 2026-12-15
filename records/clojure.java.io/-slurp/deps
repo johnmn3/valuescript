@@ -1,0 +1,6 @@
+clojure.java.io/close-after
+clojure.java.io/do-copy
+clojure.java.io/make-reader
+vs.interop/construct
+vs.interop/invoke
+vs.macros/defn-core

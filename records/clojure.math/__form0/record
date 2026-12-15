@@ -1,0 +1,12 @@
+vs-record 1
+name clojure.math/__form0
+source src/clojure/math.vs
+span sha256:dc2e0b8754fe65a0ca497a30ac4ddc8b1a3cb300c6ec6ba002eb2520dcc5a1f6 706
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:54371c5360c6b06b400668352ad5e2999b8e91b670857a65c873722999959451 486 kind=0
+leaf meta.1 0 "clojure.math"
+leaf meta.1 1 "m java.lang.Math"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

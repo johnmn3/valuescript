@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.IllegalFormatPrecisionException/-new
+source src/java/util/IllegalFormatPrecisionException.vs
+span sha256:4fdd963f041b8abeaf19260261352df4dd10ec14cda62ade54080b0786e2fcc5 188
+module fn fn.wasm sha256:7661650a51f71cfb1b806b62c0cf1797598ec4eadc4fc96b9fb9e41da2f056cd 624 kind=1 arity=65
+leaf fn 0 "str"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "java.util.IllegalFormatPrecisionException"
+leaf fn 3 "\x02:message"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "\x02:precision"
+leaf fn 7 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

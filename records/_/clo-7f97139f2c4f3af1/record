@@ -1,0 +1,11 @@
+vs-record 1
+name clo-7f97139f2c4f3af1
+source src/java/io/FileInputStream.vs
+span sha256:5c34c4a2e1f16a7395fc68df2ab0f794f6eeaa5634189f9d1a821503234c962f 1001
+module clo-7f97139f2c4f3af1 clo-7f97139f2c4f3af1.wasm sha256:d7652e3de29d0cfdb1ed95546ad0c73badf6804fac32c92e387f5437aa8ac713 967 kind=1 cid=clo-7f97139f2c4f3af1 capc=0 argc=2 arity=66
+leaf clo-7f97139f2c4f3af1 0 "-readBytes"
+leaf clo-7f97139f2c4f3af1 1 "min"
+leaf clo-7f97139f2c4f3af1 2 "vs.interop/invoke"
+leaf clo-7f97139f2c4f3af1 3 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

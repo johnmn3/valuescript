@@ -1,0 +1,32 @@
+vs-record 1
+name clo-4a1430f2a4fdbfae
+source src/java/util/ArrayDeque.vs
+span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
+module clo-4a1430f2a4fdbfae clo-4a1430f2a4fdbfae.wasm sha256:ad959c8651295309a21304663ad59038cfc945d1713c1f83daed34b80361096e 2074 kind=1 cid=clo-4a1430f2a4fdbfae capc=0 argc=2 arity=66
+leaf clo-4a1430f2a4fdbfae 0 "\x02:state"
+leaf clo-4a1430f2a4fdbfae 1 "get"
+leaf clo-4a1430f2a4fdbfae 2 "deref"
+leaf clo-4a1430f2a4fdbfae 3 "count"
+leaf clo-4a1430f2a4fdbfae 4 "nth"
+leaf clo-4a1430f2a4fdbfae 5 "vs.interop/class-name-of"
+leaf clo-4a1430f2a4fdbfae 6 "#"
+leaf clo-4a1430f2a4fdbfae 7 "equals"
+leaf clo-4a1430f2a4fdbfae 8 "str"
+leaf clo-4a1430f2a4fdbfae 9 "vs.interop/-methods"
+leaf clo-4a1430f2a4fdbfae 10 "lookup-value"
+leaf clo-4a1430f2a4fdbfae 11 "contains?"
+leaf clo-4a1430f2a4fdbfae 12 "vs.interop/find-method*"
+leaf clo-4a1430f2a4fdbfae 13 "vs.core/rt-win-open"
+leaf clo-4a1430f2a4fdbfae 14 "vs.core/rt-win-q1"
+leaf clo-4a1430f2a4fdbfae 15 "vs.core/rt-win-q2"
+leaf clo-4a1430f2a4fdbfae 16 "assoc"
+leaf clo-4a1430f2a4fdbfae 17 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-4a1430f2a4fdbfae 18 "values-equal"
+leaf clo-4a1430f2a4fdbfae 19 "true?"
+leaf clo-4a1430f2a4fdbfae 20 "subvec"
+leaf clo-4a1430f2a4fdbfae 21 "concat"
+leaf clo-4a1430f2a4fdbfae 22 "vec"
+leaf clo-4a1430f2a4fdbfae 23 "reset!"
+leaf clo-4a1430f2a4fdbfae 24 "vs.core/rt-drop-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

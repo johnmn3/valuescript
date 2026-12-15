@@ -1,0 +1,22 @@
+vs-record 1
+name java.io.PrintWriter/guarded
+source src/java/io/PrintWriter.vs
+span sha256:e750d2429324bfaedc6dd74ce82a9dae6f55e205b8638b9e14a6154d4ea80da3 382
+module fn fn.wasm sha256:4f861605243e0203270d7d9ceac41d7a7b3961f8616102713da6848e70849eec 1059 kind=1 arity=66
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "identity"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:closed"
+leaf fn 5 "vs.core/rt-win-open"
+leaf fn 6 "vs.core/rt-win-q1"
+leaf fn 7 "vs.core/rt-win-q2"
+leaf fn 8 "assoc"
+leaf fn 9 "lookup-value"
+leaf fn 10 "\x02:error"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 12 "clo-d095c4cdfc716a66"
+leaf fn 13 "clo-bffa090520a22ca8"
+leaf fn 14 "try-runtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,30 @@
+vs-record 1
+name java.util.GregorianCalendar/-to-string
+source src/java/util/GregorianCalendar.vs
+span sha256:b4a59141296ab7c8e30e2aa7970d7e18402b411d3f7e7f37d9ac43119813d38f 490
+module fn fn.wasm sha256:5e59ef0d7778d5a891c8f53bf76759ce8ef3017e3098375bb8cbd3401b72a16d 1089 kind=1 arity=65
+leaf fn 0 "java.util.GregorianCalendar/-complete"
+leaf fn 1 "\x02:millis"
+leaf fn 2 "get"
+leaf fn 3 "\x02:zone"
+leaf fn 4 "\x02:fdow"
+leaf fn 5 "\x02:mdays"
+leaf fn 6 "java.util.GregorianCalendar/-all-fields"
+leaf fn 7 "identity"
+leaf fn 8 "java.util.GregorianCalendar[time="
+leaf fn 9 ",areFieldsSet=true,areAllFieldsSet=true,lenient="
+leaf fn 10 "\x02:lenient"
+leaf fn 11 ",zone="
+leaf fn 12 "toString"
+leaf fn 13 "vs.interop/invoke"
+leaf fn 14 "str"
+leaf fn 15 ",firstDayOfWeek="
+leaf fn 16 ",minimalDaysInFirstWeek="
+leaf fn 17 ""
+leaf fn 18 "clo-feb1b21bf4acd4c6"
+leaf fn 19 "range"
+leaf fn 20 "mapv"
+leaf fn 21 "clojure.string/join"
+leaf fn 22 "]"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

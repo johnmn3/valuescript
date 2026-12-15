@@ -1,0 +1,20 @@
+vs-record 1
+name java.net.URI/check-class
+source src/java/net/URI.vs
+span sha256:14860b54b7aa83586c55ba402b3661c2f06416d71f005555a3eeefa8123d3bbb 144
+module fn fn.wasm sha256:ef0a11b3996f4ecfb45fb1a91ec62e86329949136e813cc71aadffda8859f942 1647 kind=1 arity=70
+leaf fn 0 "java.net.URI/scan-class"
+leaf fn 1 "Illegal character in "
+leaf fn 2 "str"
+leaf fn 3 "java.net.URISyntaxException"
+leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 5 "vs.core/rt-map?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "get"
+leaf fn 8 "charCodeAt"
+leaf fn 9 "vs.interop/invoke"
+leaf fn 10 "vs.interop/construct"
+leaf fn 11 "throw-error"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

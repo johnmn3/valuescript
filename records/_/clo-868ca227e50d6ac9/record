@@ -1,0 +1,10 @@
+vs-record 1
+name clo-868ca227e50d6ac9
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-868ca227e50d6ac9 clo-868ca227e50d6ac9.wasm sha256:acde256f33200cec6b9493a8c81ec699857bccaa113508fc9df27ebf19538caa 614 kind=1 cid=clo-868ca227e50d6ac9 capc=0 argc=2 arity=66
+leaf clo-868ca227e50d6ac9 0 "string?"
+leaf clo-868ca227e50d6ac9 1 "java.net.URI/create"
+leaf clo-868ca227e50d6ac9 2 "java.net.URI/-resolve"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

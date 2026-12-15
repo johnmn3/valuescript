@@ -1,0 +1,10 @@
+vs-record 1
+name java.text.SimpleDateFormat/-letter?
+source src/java/text/SimpleDateFormat.vs
+span sha256:8a71c786eb6e1b35e46e1353ede51ef5e7c55e19a08386364a1c3c7bfbdf28d1 97
+module fn fn.wasm sha256:2b21cef6c2647a269f99bc2fee50343d3295857d35d3bb99e2f56b47bae14cf1 793 kind=1 arity=65
+leaf fn 0 "int"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-or-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

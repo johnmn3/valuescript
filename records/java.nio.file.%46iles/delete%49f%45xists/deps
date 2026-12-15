@@ -1,0 +1,5 @@
+=
+java.nio.file.Files/delete
+java.nio.file.Files/stat
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.FileReader/__form0
+source src/java/io/FileReader.vs
+span sha256:2ff5f3c5b5f238fed1d221fad60075297b4f8ccc563f332d5b5ec279ffb3d652 378
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:bcb7ea8879e203901865a9df704ac78f25e0931b4a4aa8db111ed978ae35fefb 518 kind=0
+leaf meta.1 0 "java.io.FileReader"
+leaf meta.1 1 "i vs.interop isr java.io.InputStreamReader"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,16 @@
+=
+bytes
+java.io.File/-arms?
+java.io.File/-hread
+java.io.File/root-path?
+not
+number?
+slurp
+spit
+string?
+vs.interop/-slurp
+vs.interop/-spit
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+wasi/path-write

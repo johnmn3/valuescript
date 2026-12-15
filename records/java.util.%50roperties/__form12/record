@@ -1,0 +1,39 @@
+vs-record 1
+name java.util.Properties/__form12
+source src/java/util/Properties.vs
+span sha256:843e0e1d413abc30ad9657a2850e2faff417f4f32c09792dd31f8744f04e3526 899
+module meta meta.wasm sha256:85ec702f36bf612e0e81a3ff4d28ec3ef778a2fd91e766c4031bb43dd3ba2641 1457 kind=0
+leaf meta 0 "java.util.Properties"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.Hashtable"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.Map"
+leaf meta 5 "java.lang.Cloneable"
+leaf meta 6 "java.io.Serializable"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "\x02:ctor"
+leaf meta 9 "clo-ff0795fd4849311c"
+leaf meta 10 "clo-3f6ac49b8ebf56b0"
+leaf meta 11 "cons"
+leaf meta 12 "make-arity-fn"
+leaf meta 13 "\x02:methods"
+leaf meta 14 "getProperty"
+leaf meta 15 "clo-bebb5d56ff50e73d"
+leaf meta 16 "clo-e76dcb54b4b31182"
+leaf meta 17 "setProperty"
+leaf meta 18 "clo-263ca73deac47895"
+leaf meta 19 "stringPropertyNames"
+leaf meta 20 "clo-23ff7388822f6909"
+leaf meta 21 "propertyNames"
+leaf meta 22 "clo-48c1987fec6927a7"
+leaf meta 23 "load"
+leaf meta 24 "clo-e9ab17ffd65a4f48"
+leaf meta 25 "store"
+leaf meta 26 "clo-bc4b1ea066309e48"
+leaf meta 27 "vs.core/rt-kvmap-own"
+leaf meta 28 "vs.interop/register-class!"
+inline java.util.AbstractMap/-new
+inline java.util.Enumeration/-over
+inline java.util.Properties/-get
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

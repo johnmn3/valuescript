@@ -1,0 +1,8 @@
+vs-record 1
+name clo-ceee6c51161daa75
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
+module clo-ceee6c51161daa75 clo-ceee6c51161daa75.wasm sha256:5af7f63a76206aec042d62cfe571c5adefb08cf89f9c175d22f9b9cb7c40204c 509 kind=1 cid=clo-ceee6c51161daa75 capc=0 argc=2 arity=66
+leaf clo-ceee6c51161daa75 0 "java.util.concurrent.ThreadPoolExecutor/-invoke-any"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

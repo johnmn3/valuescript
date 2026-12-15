@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.File/__form28
+source src/java/io/File.vs
+span sha256:6ce1c87ca08df5cc85721cacc341b872b0e74764a48663acf6eb57081c8c287b 147
+module meta meta.wasm sha256:ca44d926bdfe1d7270fe8131cab8f81fc66d70ff2912137a30aeac6cb508fc2a 479 kind=0
+leaf meta 0 "java.io.File/name-of"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

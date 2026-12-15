@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Thread/activeCount
+source src/java/lang/Thread.vs
+span sha256:583dfd760fd0cf1e2a0f27ae9677f256ff67d5fb23c2c4090028925435356237 44
+module fn fn.wasm sha256:d315734b1044a6ff5f46109fd04052c35acb65ab69c7103b5314977df8d7907c 427 kind=1 arity=64
+leaf fn 0 "available-processors"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

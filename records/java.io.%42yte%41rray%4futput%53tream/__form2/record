@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.ByteArrayOutputStream/__form2
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:9fd0e0b74cfffa2cdc93740161364d64923d669b9ccd36618ea30ac82df6ff3e 92
+module meta meta.wasm sha256:87fb6f7ea6cafbf6bf0c16f5e925a58ee98d6d42bf341cad6354628a8e5fd762 493 kind=0
+leaf meta 0 "java.io.ByteArrayOutputStream/make"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

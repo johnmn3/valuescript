@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.regex.Matcher/-flagged
+source src/java/util/regex/Matcher.vs
+span sha256:616ce85a1e64ee5a8e3c91bb045cc198e6c39ef3ad528aafad4b1e2e2927c3f7 130
+module value value.wasm sha256:1747a0e1b9644beaba0994d62252234521171923cfee422b1471dc1a6df6b617 528 kind=2
+leaf value 0 "java.util.regex.Matcher/-flagged"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

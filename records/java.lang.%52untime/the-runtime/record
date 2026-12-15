@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.Runtime/the-runtime
+source src/java/lang/Runtime.vs
+span sha256:6718cbb9bf41aa1eaf99e438f6e770eb51283f89809dca9f484d51b30d10b70a 48
+module value value.wasm sha256:d9fd8dd6aeb6f66e62b9e07d9038c0dbaf39c15646af93a37feef0fb5bd6b268 529 kind=2
+leaf value 0 "java.lang.Runtime/the-runtime"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "java.lang.Runtime"
+leaf value 3 "zipmap"
+leaf value 4 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.FilterReader/__form1
+source src/java/io/FilterReader.vs
+span sha256:78eb00dca202d78491cee2fadce04e717670458fc672f648d721d72db4bff63e 44
+module meta meta.wasm sha256:c6062f8596649693f5c3f2acce86023f86460baefc74f69de79029b754a6f2bf 485 kind=0
+leaf meta 0 "java.io.FilterReader/inner"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,22 @@
+vs-record 1
+name java.util.IllegalFormatConversionException/-new
+source src/java/util/IllegalFormatConversionException.vs
+span sha256:5868da1a8f04c8da3c7c69ebead1a3398f78228aa79be7a4dd24acd2bdbb5b86 267
+module fn fn.wasm sha256:ecbb3245b177100b0f2b4d109bbf96e8b1f0c059829ab5aa4b89acebf38275fd 970 kind=1 arity=66
+leaf fn 0 " != "
+leaf fn 1 "map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "java.lang.Class"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x02:name"
+leaf fn 7 "str"
+leaf fn 8 "java.util.IllegalFormatConversionException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "\x02:conversion"
+leaf fn 13 "\x02:argumentClass"
+leaf fn 14 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-adb9547505bf5e42
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-adb9547505bf5e42 clo-adb9547505bf5e42.wasm sha256:8fa383060bffe0815eafa23078cdb58ef652621b9bb9cd53f4bbb6aec134170e 536 kind=1 cid=clo-adb9547505bf5e42 capc=0 argc=2 arity=66
+leaf clo-adb9547505bf5e42 0 "\x02:buf"
+leaf clo-adb9547505bf5e42 1 "get"
+leaf clo-adb9547505bf5e42 2 "deref"
+leaf clo-adb9547505bf5e42 3 "java.lang.String/compareTo*"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

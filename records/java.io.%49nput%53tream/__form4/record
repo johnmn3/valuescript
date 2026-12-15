@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.InputStream/__form4
+source src/java/io/InputStream.vs
+span sha256:fa7dcb817ea29d6a2eaf4b501733adf05a119c64b3ec063057afb668d621feb8 390
+module meta meta.wasm sha256:50a9624700159a0a5eba259c7b3c6d6555afd4c8e470331ae11ebf62e44f67bb 491 kind=0
+leaf meta 0 "java.io.InputStream/-fill-array!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

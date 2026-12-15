@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.StringJoiner/-text
+source src/java/util/StringJoiner.vs
+span sha256:c7098b6e30176687931391b3909dfaa6ac5ba92febf4225a16c77bd81bed4525 222
+module fn fn.wasm sha256:90a5a827d7b9777993028b245a62c6541c9e39c1e3bece941253a56271f6f5a1 973 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:parts"
+leaf fn 4 "empty?"
+leaf fn 5 "\x02:empty"
+leaf fn 6 "\x02:prefix"
+leaf fn 7 "\x02:delim"
+leaf fn 8 "clojure.string/join"
+leaf fn 9 "\x02:suffix"
+leaf fn 10 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

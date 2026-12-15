@@ -1,0 +1,28 @@
+vs-record 1
+name java.io.File/-hlist
+source src/java/io/File.vs
+span sha256:03aaae1ea29992c049686d0e6bc5badd6d5027d9784a53ba042b784a2981932c 411
+module fn fn.wasm sha256:c5f1e19a3fb60e641134d143de767867e01e88885ee451cac98d34221550876f 2984 kind=1 arity=65
+leaf fn 0 "java.io.File/-arms?"
+leaf fn 1 "wasi/path-readdir"
+leaf fn 2 "number?"
+leaf fn 3 "count"
+leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 5 "transient"
+leaf fn 6 "persistent!"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "vs.core/rt-map?"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "get"
+leaf fn 11 "charCodeAt"
+leaf fn 12 "vs.interop/invoke"
+leaf fn 13 "subs"
+leaf fn 14 "conj!"
+leaf fn 15 "nth"
+leaf fn 16 "clo-7c2a093f4dadc857"
+leaf fn 17 "remove"
+leaf fn 18 "into"
+leaf fn 19 "less-than"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

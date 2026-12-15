@@ -1,0 +1,7 @@
+clojure.java.io/byte-array?
+clojure.java.io/char-array?
+clojure.java.io/is?
+string?
+vs.interop/class-name-of
+vs.macros/cond-core
+vs.macros/defn-core

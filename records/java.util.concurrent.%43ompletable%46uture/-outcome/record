@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-outcome
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:6657dde6f1ff172b188e26600cda0874fc430a3fb7b4ebbb16eb84548bfc09e4 116
+module fn fn.wasm sha256:866d0df275a963f967b9cca8384c20e3e2d50d7beb62bf562db6fd3b648ec999 623 kind=1 arity=65
+leaf fn 0 "clo-504e678e55197210"
+leaf fn 1 "clo-8676b212162bd62f"
+leaf fn 2 "try-runtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

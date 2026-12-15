@@ -1,0 +1,32 @@
+vs-record 1
+name clo-7e1b97fee8b4a451
+source src/java/io/OutputStreamWriter.vs
+span sha256:1215538f91cd59c198a3f10af4795b6c89c297fb82ce2779bf72b8a5a9fe59c9 1083
+module clo-7e1b97fee8b4a451 clo-7e1b97fee8b4a451.wasm sha256:de5b735b23b4d0c3218b5eb0599d0e9fa6cecf665fd08b44938aa3a7fd4fbf5e 1346 kind=1 cid=clo-7e1b97fee8b4a451 capc=0 argc=2 arity=66
+leaf clo-7e1b97fee8b4a451 0 "\x02:st"
+leaf clo-7e1b97fee8b4a451 1 "get"
+leaf clo-7e1b97fee8b4a451 2 "deref"
+leaf clo-7e1b97fee8b4a451 3 "\x02:closed"
+leaf clo-7e1b97fee8b4a451 4 "\x02:vs-type"
+leaf clo-7e1b97fee8b4a451 5 "java.io.IOException"
+leaf clo-7e1b97fee8b4a451 6 "\x02:message"
+leaf clo-7e1b97fee8b4a451 7 "Stream closed"
+leaf clo-7e1b97fee8b4a451 8 "\x02:cause"
+leaf clo-7e1b97fee8b4a451 9 "vs.core/rt-kvmap-own"
+leaf clo-7e1b97fee8b4a451 10 "throw-error"
+leaf clo-7e1b97fee8b4a451 11 "\x02:cs"
+leaf clo-7e1b97fee8b4a451 12 "java.nio.charset.Charset/-encode"
+leaf clo-7e1b97fee8b4a451 13 "\x02:parts"
+leaf clo-7e1b97fee8b4a451 14 "conj"
+leaf clo-7e1b97fee8b4a451 15 "\x02:n"
+leaf clo-7e1b97fee8b4a451 16 "count"
+leaf clo-7e1b97fee8b4a451 17 "assoc"
+leaf clo-7e1b97fee8b4a451 18 "reset!"
+leaf clo-7e1b97fee8b4a451 19 "\x02:out"
+leaf clo-7e1b97fee8b4a451 20 "write"
+leaf clo-7e1b97fee8b4a451 21 "bytes"
+leaf clo-7e1b97fee8b4a451 22 "lookup-value"
+leaf clo-7e1b97fee8b4a451 23 "apply"
+leaf clo-7e1b97fee8b4a451 24 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,21 @@
+vs-record 1
+name clo-f203fe623dfe9cb9
+source src/java/lang/Byte.vs
+span sha256:7903558cf5bc12f9c92d044b2ffc4d95750b942339819b236ffc3218732790b4 173
+module clo-f203fe623dfe9cb9 clo-f203fe623dfe9cb9.wasm sha256:d335921dad80be677377fabfd824bb2dd435e4f51b532ade0458d8d36faeed35 943 kind=1 cid=clo-f203fe623dfe9cb9 capc=0 argc=1 arity=65
+leaf clo-f203fe623dfe9cb9 0 "string?"
+leaf clo-f203fe623dfe9cb9 1 "java.lang.Byte/parseByte"
+leaf clo-f203fe623dfe9cb9 2 "number?"
+leaf clo-f203fe623dfe9cb9 3 "class "
+leaf clo-f203fe623dfe9cb9 4 "vs.interop/class-name-of"
+leaf clo-f203fe623dfe9cb9 5 " cannot be cast to class "
+leaf clo-f203fe623dfe9cb9 6 "java.lang.Number"
+leaf clo-f203fe623dfe9cb9 7 "str"
+leaf clo-f203fe623dfe9cb9 8 "\x02:vs-type"
+leaf clo-f203fe623dfe9cb9 9 "java.lang.ClassCastException"
+leaf clo-f203fe623dfe9cb9 10 "\x02:message"
+leaf clo-f203fe623dfe9cb9 11 "\x02:cause"
+leaf clo-f203fe623dfe9cb9 12 "vs.core/rt-kvmap-own"
+leaf clo-f203fe623dfe9cb9 13 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

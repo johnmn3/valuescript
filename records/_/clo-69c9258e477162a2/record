@@ -1,0 +1,18 @@
+vs-record 1
+name clo-69c9258e477162a2
+source src/java/io/PipedInputStream.vs
+span sha256:38fdb7f0554f7eddb91938454850400788bcb0ade7dad8cd75fcdccd1d3a2055 1882
+module clo-69c9258e477162a2 clo-69c9258e477162a2.wasm sha256:9525c0d32e335d27c6bffd97ae5973aed794a697749937149a8a4592a2bfc977 2335 kind=1 cid=clo-69c9258e477162a2 capc=1 argc=0 arity=65
+leaf clo-69c9258e477162a2 0 "vs.core/rt-indexed?"
+leaf clo-69c9258e477162a2 1 "count"
+leaf clo-69c9258e477162a2 2 "nth"
+leaf clo-69c9258e477162a2 3 "vs.core/num-int?"
+leaf clo-69c9258e477162a2 4 "long"
+leaf clo-69c9258e477162a2 5 "vs.core/rt-range-parts"
+leaf clo-69c9258e477162a2 6 "less-than"
+leaf clo-69c9258e477162a2 7 "greater-than"
+leaf clo-69c9258e477162a2 8 "seq"
+leaf clo-69c9258e477162a2 9 "first"
+leaf clo-69c9258e477162a2 10 "next"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

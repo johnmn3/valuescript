@@ -1,0 +1,18 @@
+vs-record 1
+name clo-afe10a296d96c3fe
+source src/java/io/PrintWriter.vs
+span sha256:4b2d0d2314b1ac01858af7e133a18c131c68ddb1c608d803b9db65d98c6d90d8 1475
+module clo-afe10a296d96c3fe clo-afe10a296d96c3fe.wasm sha256:9838e078f8014cff29f35ff6097774293eeab5c6486860aca7ed8ddd452ae7e8 1105 kind=1 cid=clo-afe10a296d96c3fe capc=0 argc=2 arity=66
+leaf clo-afe10a296d96c3fe 0 "null"
+leaf clo-afe10a296d96c3fe 1 "string?"
+leaf clo-afe10a296d96c3fe 2 "map?"
+leaf clo-afe10a296d96c3fe 3 "\x02:vs-type"
+leaf clo-afe10a296d96c3fe 4 "get"
+leaf clo-afe10a296d96c3fe 5 "toString"
+leaf clo-afe10a296d96c3fe 6 "vs.interop/invoke"
+leaf clo-afe10a296d96c3fe 7 "str"
+leaf clo-afe10a296d96c3fe 8 "\x0a"
+leaf clo-afe10a296d96c3fe 9 "java.io.PrintWriter/out-str"
+leaf clo-afe10a296d96c3fe 10 "java.io.PrintWriter/auto-flush"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

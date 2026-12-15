@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/-binding-roots
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:388547a46dcc1461534073307589ad1ccedff4031d157377fa7a5046f3fe8e42 602
+module fn fn.wasm sha256:0e25b2d67a522c39c56b0d367dd714eadf87910485de2d8a519c0b41d9ff2b7f 1335 kind=1 arity=64
+leaf fn 0 "vs.core/rt-bind-stack"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "vs.core/rt-state-acc-has?"
+leaf fn 3 "true?"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "contains?"
+leaf fn 6 "vs.core/rt-var-named"
+leaf fn 7 "vs.core/rt-var-root"
+leaf fn 8 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

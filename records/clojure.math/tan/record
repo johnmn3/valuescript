@@ -1,0 +1,35 @@
+vs-record 1
+name clojure.math/tan
+source src/clojure/math.vs
+span sha256:7fdbea7aa5e6f6096a72b0f6b66afc127fbecfe7905706ddbd6fc86b4a884b0c 33
+module fn fn.wasm sha256:4890007d68896ce3554b8f0b636349b16804e1a5835d9ba815d250cf0e3dc4ac 3873 kind=1 arity=65
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.NullPointerException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "Cannot invoke \"java.lang.Number.doubleValue()\" because \"x\" is null"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "class "
+leaf fn 11 " cannot be cast to class java.lang.Number ("
+leaf fn 12 "java."
+leaf fn 13 "clojure.string/starts-with?"
+leaf fn 14 " and java.lang.Number are in module java.base of loader 'bootstrap')"
+leaf fn 15 "str"
+leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 17 "java.lang.ClassCastException"
+leaf fn 18 "NaN?"
+leaf fn 19 "vs.core/rt-vec-lit"
+leaf fn 20 "values-equal"
+leaf fn 21 "less-than"
+leaf fn 22 "quot"
+leaf fn 23 "java.lang.StrictMath/-bexp"
+leaf fn 24 "nth"
+leaf fn 25 "java.lang.StrictMath/-ktan"
+leaf fn 26 "java.lang.StrictMath/-rem-pio2"
+leaf fn 27 "vs.core/rt-dbl"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

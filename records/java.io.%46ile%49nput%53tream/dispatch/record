@@ -1,0 +1,14 @@
+vs-record 1
+name java.io.FileInputStream/dispatch
+source src/java/io/FileInputStream.vs
+span sha256:213d2cfb43c042f4adfa4609e6dc5c033a4ecd7085971caa92e11e7768841466 246
+module fn fn.wasm sha256:8a30d3ac047f6145bff39039bfcca91177c36b425c27e2c64911a414d6c74c9f 709 kind=1 arity=65
+leaf fn 0 "java.io.FileInputStream/-stream-methods"
+leaf fn 1 "lookup-value"
+leaf fn 2 "get"
+leaf fn 3 "identity"
+leaf fn 4 "java.io.FileInputStream/-whole-methods"
+leaf fn 5 "clo-3505717f3c19366e"
+leaf fn 6 "make-variadic-fn"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

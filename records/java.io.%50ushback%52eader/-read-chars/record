@@ -1,0 +1,27 @@
+vs-record 1
+name java.io.PushbackReader/-read-chars
+source src/java/io/PushbackReader.vs
+span sha256:a582acc60c13ac8431f281510ad9c95a91029b956b5710701273701f50417328 314
+module fn fn.wasm sha256:9f10e730c3b2f43876ebb4d36ee56c749cb5dad4435152c57f66954e83ba2349 1011 kind=1 arity=66
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:closed"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.io.IOException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Stream closed"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:pb"
+leaf fn 12 "count"
+leaf fn 13 "min"
+leaf fn 14 "subvec"
+leaf fn 15 "assoc"
+leaf fn 16 "reset!"
+leaf fn 17 "\x02:in"
+leaf fn 18 "-readChars"
+leaf fn 19 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

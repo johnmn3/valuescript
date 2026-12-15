@@ -1,0 +1,11 @@
++
+clojure.string/index-of
+clojure.string/join
+count
+java.util.regex.Pattern/-meta
+mapv
+nil?
+range
+str
+subs
+vs.macros/defn-core

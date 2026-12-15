@@ -1,0 +1,10 @@
++
+>=
+Thread/sleep
+java.util.concurrent.FutureTask/-now-ms
+nil?
+not
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-core

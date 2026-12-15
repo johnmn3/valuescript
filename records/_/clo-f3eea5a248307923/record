@@ -1,0 +1,20 @@
+vs-record 1
+name clo-f3eea5a248307923
+source src/java/lang/Thread.vs
+span sha256:dfc00eb7885142ebaf23c36c6c4591d8b7520d55325beabfcc34768c529066ab 685
+module clo-f3eea5a248307923 clo-f3eea5a248307923.wasm sha256:40714064d18f81b11fd6b9b7ae7f89868991ac45e1da0b8493b847d4e0aacfd5 1127 kind=1 cid=clo-f3eea5a248307923 capc=2 argc=0 arity=66
+leaf clo-f3eea5a248307923 0 "Exception in thread \""
+leaf clo-f3eea5a248307923 1 "\x02:name"
+leaf clo-f3eea5a248307923 2 "get"
+leaf clo-f3eea5a248307923 3 "\" "
+leaf clo-f3eea5a248307923 4 "map?"
+leaf clo-f3eea5a248307923 5 "\x02:message"
+leaf clo-f3eea5a248307923 6 "string?"
+leaf clo-f3eea5a248307923 7 "vs.interop/class-name-of"
+leaf clo-f3eea5a248307923 8 "java.lang.NullPointerException"
+leaf clo-f3eea5a248307923 9 ""
+leaf clo-f3eea5a248307923 10 ": "
+leaf clo-f3eea5a248307923 11 "str"
+leaf clo-f3eea5a248307923 12 "println"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

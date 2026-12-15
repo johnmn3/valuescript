@@ -1,0 +1,27 @@
+vs-record 1
+name java.io.File/-hread
+source src/java/io/File.vs
+span sha256:08a60768e38ee84ea9ca41d07951cc28077f30f3be6aa46c217531b75414e8c2 585
+module fn fn.wasm sha256:5e673be6d1b28fa80e1657b61772a334fab42d67d30711cf1cce21b9c8026968 1643 kind=1 arity=65
+leaf fn 0 "java.io.File/-arms?"
+leaf fn 1 "wasi/path-read"
+leaf fn 2 "string?"
+leaf fn 3 ""
+leaf fn 4 "values-equal"
+leaf fn 5 "wasi/open"
+leaf fn 6 "transient"
+leaf fn 7 "wasi/fd-read"
+leaf fn 8 "conj!"
+leaf fn 9 "persistent!"
+leaf fn 10 "clojure.string/join"
+leaf fn 11 "wasi/close"
+leaf fn 12 "/"
+leaf fn 13 "."
+leaf fn 14 "./"
+leaf fn 15 "set"
+leaf fn 16 "contains?"
+leaf fn 17 "clo-e1e5b60725a21efc"
+leaf fn 18 "clo-6d5f3017d1874e73"
+leaf fn 19 "try-runtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

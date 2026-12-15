@@ -1,0 +1,12 @@
+vs-record 1
+name clojure.java.io/escaped-utf8-urlstring->str
+source src/clojure/java/io.vs
+span sha256:62eea9db0916d6ec9bcf363e22e0ab95b71bdadd43b12744f976f29c171614ea 139
+module fn fn.wasm sha256:57873939a74ca1974d00f53fe7dec9b9d860e8fd0658d5aac3bb2e7e1e22d917 549 kind=1 arity=65
+leaf fn 0 "+"
+leaf fn 1 "UTF-8"
+leaf fn 2 "java.net.URLEncoder/encode"
+leaf fn 3 "clojure.string/replace"
+leaf fn 4 "java.net.URLDecoder/decode"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

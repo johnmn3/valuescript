@@ -1,0 +1,31 @@
+vs-record 1
+name clo-6a0d084a809941b7
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
+module clo-6a0d084a809941b7 clo-6a0d084a809941b7.wasm sha256:8d1dfba41dc6326eec5daeb32d35b5f7ca4b7501c83b1eec5f1aab883623b986 1841 kind=1 cid=clo-6a0d084a809941b7 capc=0 argc=1 arity=65
+leaf clo-6a0d084a809941b7 0 "\x02:vs-type"
+leaf clo-6a0d084a809941b7 1 "java.util.concurrent.TimeoutException"
+leaf clo-6a0d084a809941b7 2 "\x02:message"
+leaf clo-6a0d084a809941b7 3 "\x02:cause"
+leaf clo-6a0d084a809941b7 4 "vs.core/rt-kvmap-own"
+leaf clo-6a0d084a809941b7 5 "\x02:state"
+leaf clo-6a0d084a809941b7 6 "get"
+leaf clo-6a0d084a809941b7 7 "deref"
+leaf clo-6a0d084a809941b7 8 "\x02:status"
+leaf clo-6a0d084a809941b7 9 "\x02:pending"
+leaf clo-6a0d084a809941b7 10 "values-equal"
+leaf clo-6a0d084a809941b7 11 "\x02:failed"
+leaf clo-6a0d084a809941b7 12 "\x02:value"
+leaf clo-6a0d084a809941b7 13 "assoc"
+leaf clo-6a0d084a809941b7 14 "\x02:error"
+leaf clo-6a0d084a809941b7 15 "\x02:deps"
+leaf clo-6a0d084a809941b7 16 "compare-and-set!"
+leaf clo-6a0d084a809941b7 17 "reverse"
+leaf clo-6a0d084a809941b7 18 "vs.core/rt-kvec?"
+leaf clo-6a0d084a809941b7 19 "count"
+leaf clo-6a0d084a809941b7 20 "seq"
+leaf clo-6a0d084a809941b7 21 "first"
+leaf clo-6a0d084a809941b7 22 "nth"
+leaf clo-6a0d084a809941b7 23 "next"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name java.io.File/-make
+source src/java/io/File.vs
+span sha256:3aa73c20058695b95eaae62b42cefbeb61460c5db8dbf4b00af2c7fe882388ac 56
+module fn fn.wasm sha256:1ee7b26e833c4d192fa83cf61703651afa6e3aec034b727e85016c3730e790d0 500 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.io.File"
+leaf fn 2 "\x02:path"
+leaf fn 3 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

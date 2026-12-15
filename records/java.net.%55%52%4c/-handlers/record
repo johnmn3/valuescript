@@ -1,0 +1,17 @@
+vs-record 1
+name java.net.URL/-handlers
+source src/java/net/URL.vs
+span sha256:dbf8db57c8d6f25418e2f27a87270416852265efad3e9124ff31e9c3677e439a 67
+module value value.wasm sha256:f6e85512a8930d5bfe89bb59c3af03728356d07c23a490e2b010a1ab049ddb12 569 kind=2
+leaf value 0 "java.net.URL/-handlers"
+leaf value 1 "http"
+leaf value 2 "https"
+leaf value 3 "ftp"
+leaf value 4 "file"
+leaf value 5 "jar"
+leaf value 6 "mailto"
+leaf value 7 "jrt"
+leaf value 8 "set"
+leaf value 9 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

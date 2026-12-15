@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Thread/getAllStackTraces
+source src/java/lang/Thread.vs
+span sha256:55c54fbdd7f66a5ad659a7b84832c65ee24840f55bf32633dd378ae6b8d9e29d 44
+module fn fn.wasm sha256:221d08705affc2b78bc45fa31fe210f4346c9bc008e260d8f35b2659af5cba48 493 kind=1 arity=64
+leaf fn 0 "java.lang.Thread/main-thread"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Thread/__form6
+source src/java/lang/Thread.vs
+span sha256:4b1b4ab8ddf43d552c5708895f55e1c09f25be443f9c2ea513007fcb27461169 27
+module meta meta.wasm sha256:0c1c7ab95c4812ad5fe91afd1bac1d3f2d78bca1e3643576229cf6a204ec4d4c 487 kind=0
+leaf meta 0 "java.lang.Thread/interrupted"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-f8fef694ed2c2b9c
+source src/java/nio/file/Path.vs
+span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
+module clo-f8fef694ed2c2b9c clo-f8fef694ed2c2b9c.wasm sha256:51db6aafeb2f72c72f8722465c77fb74efa03ded08ae67c10ac91bc1ee16e059 568 kind=1 cid=clo-f8fef694ed2c2b9c capc=0 argc=1 arity=65
+leaf clo-f8fef694ed2c2b9c 0 "\x02:path"
+leaf clo-f8fef694ed2c2b9c 1 "get"
+leaf clo-f8fef694ed2c2b9c 2 "java.nio.file.Path/-normalized"
+leaf clo-f8fef694ed2c2b9c 3 "\x02:vs-type"
+leaf clo-f8fef694ed2c2b9c 4 "sun.nio.fs.UnixPath"
+leaf clo-f8fef694ed2c2b9c 5 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/-all-flags
+source src/java/util/regex/Pattern.vs
+span sha256:b8af307f2ef8db66c2b36b790d04b0d819c009db226bc3fcfd0163036cc4f52c 20
+module value value.wasm sha256:eda38e273fcf6ccf19200f130a470c6f4d86bbfd58118530d3e053cd2093d496 473 kind=2
+leaf value 0 "java.util.regex.Pattern/-all-flags"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

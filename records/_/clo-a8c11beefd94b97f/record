@@ -1,0 +1,26 @@
+vs-record 1
+name clo-a8c11beefd94b97f
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-a8c11beefd94b97f clo-a8c11beefd94b97f.wasm sha256:11d23f6fbe56f6e25076a42def21e5a33add614aae53b26363c1ea4688a62ef7 1869 kind=1 cid=clo-a8c11beefd94b97f capc=0 argc=1 arity=65
+leaf clo-a8c11beefd94b97f 0 "str"
+leaf clo-a8c11beefd94b97f 1 "lookup-value"
+leaf clo-a8c11beefd94b97f 2 "char"
+leaf clo-a8c11beefd94b97f 3 "\x02:buf"
+leaf clo-a8c11beefd94b97f 4 "get"
+leaf clo-a8c11beefd94b97f 5 "deref"
+leaf clo-a8c11beefd94b97f 6 "java.lang.String/units"
+leaf clo-a8c11beefd94b97f 7 "count"
+leaf clo-a8c11beefd94b97f 8 "transient"
+leaf clo-a8c11beefd94b97f 9 "persistent!"
+leaf clo-a8c11beefd94b97f 10 "nth"
+leaf clo-a8c11beefd94b97f 11 "greater-or-equal"
+leaf clo-a8c11beefd94b97f 12 "less-or-equal"
+leaf clo-a8c11beefd94b97f 13 "less-than"
+leaf clo-a8c11beefd94b97f 14 "conj!"
+leaf clo-a8c11beefd94b97f 15 "reverse"
+leaf clo-a8c11beefd94b97f 16 "map"
+leaf clo-a8c11beefd94b97f 17 "apply"
+leaf clo-a8c11beefd94b97f 18 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

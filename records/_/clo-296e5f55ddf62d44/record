@@ -1,0 +1,21 @@
+vs-record 1
+name clo-296e5f55ddf62d44
+source src/java/io/CharArrayReader.vs
+span sha256:42f46086971241bd932132b8b956483708fadc68fadaaab6ab5a9c13bd7640dd 346
+module clo-296e5f55ddf62d44 clo-296e5f55ddf62d44.wasm sha256:b0da2835e8db0b69c284bf46e6b44c358cd643cdd7312e50f7693e7ea3ccac93 814 kind=1 cid=clo-296e5f55ddf62d44 capc=0 argc=3 arity=67
+leaf clo-296e5f55ddf62d44 0 "seq"
+leaf clo-296e5f55ddf62d44 1 "drop"
+leaf clo-296e5f55ddf62d44 2 "take"
+leaf clo-296e5f55ddf62d44 3 "java.io.Writer/-chars-of"
+leaf clo-296e5f55ddf62d44 4 "\x02:st"
+leaf clo-296e5f55ddf62d44 5 "\x02:s"
+leaf clo-296e5f55ddf62d44 6 "\x02:pos"
+leaf clo-296e5f55ddf62d44 7 "\x02:mark"
+leaf clo-296e5f55ddf62d44 8 "\x02:closed"
+leaf clo-296e5f55ddf62d44 9 "vs.core/rt-kvmap-own"
+leaf clo-296e5f55ddf62d44 10 "atom"
+leaf clo-296e5f55ddf62d44 11 "\x02:vs-type"
+leaf clo-296e5f55ddf62d44 12 "java.io.CharArrayReader"
+leaf clo-296e5f55ddf62d44 13 "assoc"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

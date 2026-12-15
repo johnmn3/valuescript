@@ -1,0 +1,20 @@
+vs-record 1
+name clo-4cde08509ea6eb67
+source src/java/net/URI.vs
+span sha256:8394a514250718f35c1f402e8145c73a9b31f5bd1a75cf1a661f36d5695cb997 428
+module clo-4cde08509ea6eb67 clo-4cde08509ea6eb67.wasm sha256:c5ed4cbdb08ac20b788c8d8a48e885704d56ce2c82dcbbfd22eaf0175d7830d7 902 kind=1 cid=clo-4cde08509ea6eb67 capc=0 argc=1 arity=65
+leaf clo-4cde08509ea6eb67 0 "toAbsolutePath"
+leaf clo-4cde08509ea6eb67 1 "vs.interop/invoke"
+leaf clo-4cde08509ea6eb67 2 "toString"
+leaf clo-4cde08509ea6eb67 3 "java.net.URI/-escape-path"
+leaf clo-4cde08509ea6eb67 4 "/"
+leaf clo-4cde08509ea6eb67 5 "clojure.string/ends-with?"
+leaf clo-4cde08509ea6eb67 6 "toFile"
+leaf clo-4cde08509ea6eb67 7 "isDirectory"
+leaf clo-4cde08509ea6eb67 8 "java.net.URI"
+leaf clo-4cde08509ea6eb67 9 "file://"
+leaf clo-4cde08509ea6eb67 10 ""
+leaf clo-4cde08509ea6eb67 11 "str"
+leaf clo-4cde08509ea6eb67 12 "vs.interop/construct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

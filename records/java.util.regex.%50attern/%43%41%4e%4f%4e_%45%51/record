@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/CANON_EQ
+source src/java/util/regex/Pattern.vs
+span sha256:484e0ed5c5fda4635fde5fd34d0ed53bb8bae9cff29314fe80fa0b606806d678 18
+module value value.wasm sha256:ad3d3402ca7c9d0f151ebd8b35e3891cad930c7aa18ef2e471efdae1a0bd60b0 471 kind=2
+leaf value 0 "java.util.regex.Pattern/CANON_EQ"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

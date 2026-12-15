@@ -1,0 +1,26 @@
+vs-record 1
+name java.util.Properties/-unescape
+source src/java/util/Properties.vs
+span sha256:85a24a29dd8f9c8dd32ddb70cec43a33f16c71503f1265c4085dc4dfdfd306f2 742
+module fn fn.wasm sha256:5f14f8d1c17011a896308a258c538c3868a8cea97135a264836b9760d34a70e5 2195 kind=1 arity=65
+leaf fn 0 ""
+leaf fn 1 "count"
+leaf fn 2 "subs"
+leaf fn 3 "\\"
+leaf fn 4 "values-equal"
+leaf fn 5 "less-than"
+leaf fn 6 "t"
+leaf fn 7 "\x09"
+leaf fn 8 "str"
+leaf fn 9 "n"
+leaf fn 10 "\x0a"
+leaf fn 11 "r"
+leaf fn 12 "\x0d"
+leaf fn 13 "f"
+leaf fn 14 "\x0c"
+leaf fn 15 "u"
+leaf fn 16 "less-or-equal"
+leaf fn 17 "java.util.Properties/-hex4"
+leaf fn 18 "char"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

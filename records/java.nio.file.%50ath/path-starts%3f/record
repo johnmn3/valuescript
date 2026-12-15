@@ -1,0 +1,16 @@
+vs-record 1
+name java.nio.file.Path/path-starts?
+source src/java/nio/file/Path.vs
+span sha256:fd42568ccbb1ac5194c6a50a11a11903dff07d4e0b2e479bf0f3f11605472e44 247
+module fn fn.wasm sha256:7b9f2b6079db1e212fb548e5a9e0a853c697e3eb1b97188c33233eaa63e95829 1350 kind=1 arity=66
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/starts-with?"
+leaf fn 2 "values-equal"
+leaf fn 3 ""
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "java.nio.file.Path/-names"
+leaf fn 6 "count"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "subvec"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

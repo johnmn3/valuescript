@@ -1,0 +1,13 @@
+vs-record 1
+name clo-5f5db85098986c30
+source src/java/util/Properties.vs
+span sha256:dfe930f0847d1ed1f7d081dcca943d674ee00ba9d4ffe1d35934ceb7c174528d 319
+module clo-5f5db85098986c30 clo-5f5db85098986c30.wasm sha256:6fe45021ae0835d8a9fb22769394cbaaa4c6f0046cc73f79ef28226bd733edfd 547 kind=1 cid=clo-5f5db85098986c30 capc=0 argc=1 arity=65
+leaf clo-5f5db85098986c30 0 "first"
+leaf clo-5f5db85098986c30 1 "java.util.Properties/-escape"
+leaf clo-5f5db85098986c30 2 "="
+leaf clo-5f5db85098986c30 3 "second"
+leaf clo-5f5db85098986c30 4 "\x0a"
+leaf clo-5f5db85098986c30 5 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

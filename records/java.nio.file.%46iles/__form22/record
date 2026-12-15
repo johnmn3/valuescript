@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.Files/__form22
+source src/java/nio/file/Files.vs
+span sha256:92af3a6187bfe922dd9cefddf748089b8828e555dff08ed78cfdcbd1280d7198 377
+module meta meta.wasm sha256:40da5e1605da25d2faa39a3ffc3e1f2d29ba1533a3caae13f90d7c825aecad61 498 kind=0
+leaf meta 0 "java.nio.file.Files/createTempDirectory"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

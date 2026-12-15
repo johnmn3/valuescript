@@ -1,0 +1,14 @@
+vs-record 1
+name clo-e541040766f7b639
+source src/java/io/StringWriter.vs
+span sha256:5e4b07ea325a2123be2359c6b09a0f048833cbd3478c2bc70eb33c923e047866 472
+module clo-e541040766f7b639 clo-e541040766f7b639.wasm sha256:ea42bb791b435575b51543e9f734a27b068b72bf7bf8cde9031d699120871ef5 706 kind=1 cid=clo-e541040766f7b639 capc=0 argc=2 arity=66
+leaf clo-e541040766f7b639 0 "vs.core/rt-win-open"
+leaf clo-e541040766f7b639 1 "vs.core/rt-win-q1"
+leaf clo-e541040766f7b639 2 "vs.core/rt-win-q2"
+leaf clo-e541040766f7b639 3 "\x02:st"
+leaf clo-e541040766f7b639 4 "get"
+leaf clo-e541040766f7b639 5 "clo-045fae85e0b70cb3"
+leaf clo-e541040766f7b639 6 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

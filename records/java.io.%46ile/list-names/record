@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.File/list-names
+source src/java/io/File.vs
+span sha256:06bf0382d8201ef795e6d9fb1e226bd10fc015eaacf770f72c246162cadfba45 92
+module fn fn.wasm sha256:4843be56a67ea965e9e500de7c42c7506f3641f2c9beab6c1d9da7e1059fba25 617 kind=1 arity=65
+leaf fn 0 "\x02:path"
+leaf fn 1 "get"
+leaf fn 2 "java.io.File/-hlist"
+leaf fn 3 "number?"
+leaf fn 4 "vec"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

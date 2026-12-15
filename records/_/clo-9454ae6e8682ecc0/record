@@ -1,0 +1,10 @@
+vs-record 1
+name clo-9454ae6e8682ecc0
+source src/java/util/regex/Pattern.vs
+span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
+module clo-9454ae6e8682ecc0 clo-9454ae6e8682ecc0.wasm sha256:e16f272e36d24617defa67d14c181eae519fb987519dc2428239fdeeb78dcee8 869 kind=1 cid=clo-9454ae6e8682ecc0 capc=1 argc=2 arity=67
+leaf clo-9454ae6e8682ecc0 0 "count"
+leaf clo-9454ae6e8682ecc0 1 "nth"
+leaf clo-9454ae6e8682ecc0 2 "reduced?"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

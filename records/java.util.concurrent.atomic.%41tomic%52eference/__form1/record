@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicReference/__form1
+source src/java/util/concurrent/atomic/AtomicReference.vs
+span sha256:8743ccd1c835a01da1cc09625d69c71fe9df20596e9f0abaf7faf0d7069897c4 49
+module meta meta.wasm sha256:b905ead81cf2ff56826f5f697e02fdff2252f93b5a4bedffa5ff590beef2ae46 509 kind=0
+leaf meta 0 "java.util.concurrent.atomic.AtomicReference/-same?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

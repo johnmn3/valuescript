@@ -1,0 +1,14 @@
+vs-record 1
+name clo-ae392bca9f291810
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module clo-ae392bca9f291810 clo-ae392bca9f291810.wasm sha256:45d39a3304682e3b92acdd1f26701fcab71895f3462689f88ce3c9b511a46a69 635 kind=1 cid=clo-ae392bca9f291810 capc=0 argc=1 arity=65
+leaf clo-ae392bca9f291810 0 "\x02:vs-type"
+leaf clo-ae392bca9f291810 1 "java.lang.UnsupportedOperationException"
+leaf clo-ae392bca9f291810 2 "\x02:message"
+leaf clo-ae392bca9f291810 3 "Calendar.toInstant (java.time is not carried)"
+leaf clo-ae392bca9f291810 4 "\x02:cause"
+leaf clo-ae392bca9f291810 5 "vs.core/rt-kvmap-own"
+leaf clo-ae392bca9f291810 6 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

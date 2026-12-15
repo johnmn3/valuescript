@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.IllegalFormatArgumentIndexException/__form2
+source src/java/util/IllegalFormatArgumentIndexException.vs
+span sha256:e23648296f600dad40841b7dae74365a3b9b7c4fb1710926d7517edfe1792995 221
+module meta meta.wasm sha256:bf8651f741c773b2e2482883998cf6e73b9cbc0d438d9a915c6ae5cca2bb028f 800 kind=0
+leaf meta 0 "java.util.IllegalFormatArgumentIndexException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.IllegalFormatException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-6268b3809c545028"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getIndex"
+leaf meta 8 "clo-823a5f8ba746ec01"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.interop/register-class!"
+inline java.util.IllegalFormatArgumentIndexException/-new
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

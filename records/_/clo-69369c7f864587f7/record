@@ -1,0 +1,13 @@
+vs-record 1
+name clo-69369c7f864587f7
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:be9c47b9d60c0a33f0834923355c8c8939f6fc1ff2f143d087c1a826c94f6504 1085
+module clo-69369c7f864587f7 clo-69369c7f864587f7.wasm sha256:4e96288ca78453e8b191fa0cb2b411bb914a710a5c4ce8ee85712ff2df8da27b 655 kind=1 cid=clo-69369c7f864587f7 capc=1 argc=1 arity=66
+leaf clo-69369c7f864587f7 0 "\x02:parts"
+leaf clo-69369c7f864587f7 1 "get"
+leaf clo-69369c7f864587f7 2 "conj"
+leaf clo-69369c7f864587f7 3 "\x02:n"
+leaf clo-69369c7f864587f7 4 "count"
+leaf clo-69369c7f864587f7 5 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

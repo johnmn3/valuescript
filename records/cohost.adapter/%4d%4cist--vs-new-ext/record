@@ -1,7 +1,7 @@
 vs-record 1
 name cohost.adapter/MList--vs-new-ext
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:04dfb02e61968da6739eb1f617b67e9f2dce98ca11ef7406dac1c6214a9062da 38390
+span sha256:17b33c3d46ec65759ac961983f1901f3b960d51c4dcd7b7612405d15c89d93a3 99
 order 1000000
 module fn fn.wasm sha256:b258ec99239486b72cf06c65d755e2be5f4ecbbb4605d2ad806e2267d8db5eaa 699 kind=1 arity=67
 leaf fn 0 "cohost.adapter/MList--vs-shape"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/prog-h-rec-ext"
 layout value collection
-minter f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,20 @@
+vs-record 1
+name clo-964cb64fa10ee324
+source src/java/util/TreeMap.vs
+span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
+module clo-964cb64fa10ee324 clo-964cb64fa10ee324.wasm sha256:395cdd6ff57bd307ec9e61e4a7ed202c9197b5a2e197115edefda8f3b96504c9 763 kind=1 cid=clo-964cb64fa10ee324 capc=0 argc=0 arity=64
+leaf clo-964cb64fa10ee324 0 "\x02:state"
+leaf clo-964cb64fa10ee324 1 "\x02:sorted"
+leaf clo-964cb64fa10ee324 2 "\x02:cmp"
+leaf clo-964cb64fa10ee324 3 "\x02:es"
+leaf clo-964cb64fa10ee324 4 "vs.core/rt-kvmap-own"
+leaf clo-964cb64fa10ee324 5 "\x02:m"
+leaf clo-964cb64fa10ee324 6 "\x02:ks"
+leaf clo-964cb64fa10ee324 7 "zipmap"
+leaf clo-964cb64fa10ee324 8 "identity"
+leaf clo-964cb64fa10ee324 9 "atom"
+leaf clo-964cb64fa10ee324 10 "\x02:vs-type"
+leaf clo-964cb64fa10ee324 11 "java.util.TreeMap"
+leaf clo-964cb64fa10ee324 12 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

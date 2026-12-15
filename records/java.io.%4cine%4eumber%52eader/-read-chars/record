@@ -1,0 +1,26 @@
+vs-record 1
+name java.io.LineNumberReader/-read-chars
+source src/java/io/LineNumberReader.vs
+span sha256:3fc6efe557267b03b89f1f0f79bffbb8ab99bcc1d943ca47d6b7c5f7a006ed2a 814
+module fn fn.wasm sha256:96ab4e8e9493342b856b50d844a760d66d6a667d368e8975d132c8989b1387ad 2521 kind=1 arity=66
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "java.io.BufferedReader/-read-chars"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:ln"
+leaf fn 5 "\x02:prev"
+leaf fn 6 "values-equal"
+leaf fn 7 "assoc"
+leaf fn 8 "reset!"
+leaf fn 9 "\x02:lslf"
+leaf fn 10 "vector?"
+leaf fn 11 "count"
+leaf fn 12 "nth"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "identity"
+leaf fn 15 "clo-731ef663f39dcf0a"
+leaf fn 16 "vector"
+leaf fn 17 "reduce"
+leaf fn 18 "peek"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

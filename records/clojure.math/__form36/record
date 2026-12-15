@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form36
+source src/clojure/math.vs
+span sha256:0a6a1c6fc404c14f36476ed876c2e34067cb666c933664194c3e95b04b2f34af 61
+module meta meta.wasm sha256:61c66cf6f17a755d11bf4c5de9b9d0d092a1b56e6d120a075e6b7b4ffd7e08df 477 kind=0
+leaf meta 0 "clojure.math/scalb"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

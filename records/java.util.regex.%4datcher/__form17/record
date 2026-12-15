@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.regex.Matcher/__form17
+source src/java/util/regex/Matcher.vs
+span sha256:a148e3fbd3e2d2b7aaa27a30698e7f8be0f45f7b95bf83b7cbec8fce9f2f6383 109
+module meta meta.wasm sha256:7f5a059ef0dfcf1561f83e28a983efc260e19316fc92bbe45a54c2f4130250b1 494 kind=0
+leaf meta 0 "java.util.regex.Matcher/-group-text"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

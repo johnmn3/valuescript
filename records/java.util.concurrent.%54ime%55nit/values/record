@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.concurrent.TimeUnit/values
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:5e54ef1e91cd7eaf31d82c8795ee51c0aab00c0fedf4811cee4662f2ca47e9cf 45
+module fn fn.wasm sha256:56b385fb829f428b8355a7c201d6780ffa2721e7973fcfca0071e1e74e541ecd 461 kind=1 arity=64
+leaf fn 0 "java.util.concurrent.TimeUnit/-all"
+leaf fn 1 "lookup-value"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

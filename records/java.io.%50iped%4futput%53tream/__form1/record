@@ -1,0 +1,31 @@
+vs-record 1
+name java.io.PipedOutputStream/__form1
+source src/java/io/PipedOutputStream.vs
+span sha256:d6a6094319c0f4258aaa0ad3c807cbb0d0d8903a499aff49dd364132bbaf97a0 1186
+module meta meta.wasm sha256:70f927a6dfc80e190a091e5371e86ebe0beee1a45c84510e17bb80ae509f15cd 1137 kind=0
+leaf meta 0 "java.io.PipedOutputStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.OutputStream"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-7ec75297fc401d6c"
+leaf meta 6 "clo-ad11c993f2aa11f0"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "-writeBytes"
+leaf meta 11 "clo-a14c51fe7222b3e7"
+leaf meta 12 "connect"
+leaf meta 13 "clo-97e3fe684fd2891e"
+leaf meta 14 "flush"
+leaf meta 15 "clo-fbc315dde97e9c86"
+leaf meta 16 "close"
+leaf meta 17 "clo-040ebbdcf50e579b"
+leaf meta 18 "vs.core/rt-kvmap-own"
+leaf meta 19 "vs.interop/register-class!"
+inline java.io.PipedInputStream/-connect!
+inline java.io.PipedInputStream/-pipe-of
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

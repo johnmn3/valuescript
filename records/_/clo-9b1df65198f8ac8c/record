@@ -1,0 +1,38 @@
+vs-record 1
+name clo-9b1df65198f8ac8c
+source src/java/util/LinkedList.vs
+span sha256:448ca886f14429e489e1538a39eda7f20cc7cd40f92a58c0e57453e119b69cd5 1965
+module clo-9b1df65198f8ac8c clo-9b1df65198f8ac8c.wasm sha256:9784f4d652003aa22c7b24d84891bdda29ac06b976a2da8267e44cf0dfb15534 2682 kind=1 cid=clo-9b1df65198f8ac8c capc=0 argc=1 arity=65
+leaf clo-9b1df65198f8ac8c 0 "\x02:vs-type"
+leaf clo-9b1df65198f8ac8c 1 "java.lang.NullPointerException"
+leaf clo-9b1df65198f8ac8c 2 "\x02:message"
+leaf clo-9b1df65198f8ac8c 3 "\x02:cause"
+leaf clo-9b1df65198f8ac8c 4 "vs.core/rt-kvmap-own"
+leaf clo-9b1df65198f8ac8c 5 "throw-error"
+leaf clo-9b1df65198f8ac8c 6 "map?"
+leaf clo-9b1df65198f8ac8c 7 "get"
+leaf clo-9b1df65198f8ac8c 8 "string?"
+leaf clo-9b1df65198f8ac8c 9 "vs.interop/class-name-of"
+leaf clo-9b1df65198f8ac8c 10 "#"
+leaf clo-9b1df65198f8ac8c 11 "toArray"
+leaf clo-9b1df65198f8ac8c 12 "str"
+leaf clo-9b1df65198f8ac8c 13 "vs.interop/-methods"
+leaf clo-9b1df65198f8ac8c 14 "lookup-value"
+leaf clo-9b1df65198f8ac8c 15 "deref"
+leaf clo-9b1df65198f8ac8c 16 "contains?"
+leaf clo-9b1df65198f8ac8c 17 "vs.interop/find-method*"
+leaf clo-9b1df65198f8ac8c 18 "vs.core/rt-win-open"
+leaf clo-9b1df65198f8ac8c 19 "vs.core/rt-win-q1"
+leaf clo-9b1df65198f8ac8c 20 "vs.core/rt-win-q2"
+leaf clo-9b1df65198f8ac8c 21 "assoc"
+leaf clo-9b1df65198f8ac8c 22 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-9b1df65198f8ac8c 23 "vs.interop/invoke"
+leaf clo-9b1df65198f8ac8c 24 "vec"
+leaf clo-9b1df65198f8ac8c 25 "entrySet"
+leaf clo-9b1df65198f8ac8c 26 "vector?"
+leaf clo-9b1df65198f8ac8c 27 "seq"
+leaf clo-9b1df65198f8ac8c 28 "\x02:state"
+leaf clo-9b1df65198f8ac8c 29 "atom"
+leaf clo-9b1df65198f8ac8c 30 "java.util.LinkedList"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,29 @@
+vs-record 1
+name clojure.math/next-down
+source src/clojure/math.vs
+span sha256:d72ee599c341b9dec53aed4e40b35e877bfdffff275bc7827d091997dea361a6 44
+module fn fn.wasm sha256:4bc76ac81948ff1bbd6853a65e795c691ff78ea613e7c696e273d54287c17a46 4588 kind=1 arity=65
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "No matching method "
+leaf fn 3 "nextDown"
+leaf fn 4 " found taking "
+leaf fn 5 " args"
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "NaN?"
+leaf fn 14 "values-equal"
+leaf fn 15 "java.lang.StrictMath/-nz"
+leaf fn 16 "lookup-value"
+leaf fn 17 "java.lang.StrictMath/-bexp"
+leaf fn 18 "nth"
+leaf fn 19 "java.lang.StrictMath/-pow2"
+leaf fn 20 "greater-than"
+leaf fn 21 "vs.core/rt-dbl"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

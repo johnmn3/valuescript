@@ -1,0 +1,24 @@
+vs-record 1
+name clo-c33235ef62bf48d7
+source src/java/io/PushbackReader.vs
+span sha256:05895b99af61dddc7105550dba9b2702ea393d1c0c2573a6257fe4b07ae2c4cb 1123
+module clo-c33235ef62bf48d7 clo-c33235ef62bf48d7.wasm sha256:825b0b23dac61ca484f0b9450cfed646a35b9cbae5cea17a82468044dc647eb9 1040 kind=1 cid=clo-c33235ef62bf48d7 capc=0 argc=1 arity=65
+leaf clo-c33235ef62bf48d7 0 "\x02:st"
+leaf clo-c33235ef62bf48d7 1 "get"
+leaf clo-c33235ef62bf48d7 2 "deref"
+leaf clo-c33235ef62bf48d7 3 "\x02:closed"
+leaf clo-c33235ef62bf48d7 4 "\x02:vs-type"
+leaf clo-c33235ef62bf48d7 5 "java.io.IOException"
+leaf clo-c33235ef62bf48d7 6 "\x02:message"
+leaf clo-c33235ef62bf48d7 7 "Stream closed"
+leaf clo-c33235ef62bf48d7 8 "\x02:cause"
+leaf clo-c33235ef62bf48d7 9 "vs.core/rt-kvmap-own"
+leaf clo-c33235ef62bf48d7 10 "throw-error"
+leaf clo-c33235ef62bf48d7 11 "\x02:pb"
+leaf clo-c33235ef62bf48d7 12 "count"
+leaf clo-c33235ef62bf48d7 13 "greater-than"
+leaf clo-c33235ef62bf48d7 14 "\x02:in"
+leaf clo-c33235ef62bf48d7 15 "ready"
+leaf clo-c33235ef62bf48d7 16 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

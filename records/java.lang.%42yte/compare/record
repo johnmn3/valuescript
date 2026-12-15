@@ -1,0 +1,7 @@
+vs-record 1
+name java.lang.Byte/compare
+source src/java/lang/Byte.vs
+span sha256:785a9a46ef7fb877740c4c412679b1542980cdf2fed8d867f5dc7f55fe386d07 28
+module fn fn.wasm sha256:97d04989634eaa349482fe2919573bae854851ddd41cdd521e0564fac373a998 553 kind=1 arity=66
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

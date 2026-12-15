@@ -1,0 +1,44 @@
+vs-record 1
+name java.net.URL/-parse
+source src/java/net/URL.vs
+span sha256:4474acaa9e65322467420acd46497d1d4aacd30024d24bb6d5e54ec3c568a005 1288
+module fn fn.wasm sha256:a5b106b785f1cdf43261d79deee6b9c69aaa4c9426834c96b18ef38c4c8d7f01 5537 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "greater-than"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "get"
+leaf fn 6 "charCodeAt"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "less-or-equal"
+leaf fn 9 "less-than"
+leaf fn 10 "url:"
+leaf fn 11 "subs"
+leaf fn 12 "clojure.string/lower-case"
+leaf fn 13 "values-equal"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "java.net.URL/valid-protocol?"
+leaf fn 16 "no protocol: "
+leaf fn 17 "str"
+leaf fn 18 "java.net.MalformedURLException"
+leaf fn 19 "\x02:message"
+leaf fn 20 "\x02:cause"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "java.net.URL/-handlers"
+leaf fn 24 "lookup-value"
+leaf fn 25 "contains?"
+leaf fn 26 "unknown protocol: "
+leaf fn 27 "#"
+leaf fn 28 "clojure.string/index-of"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "nth"
+leaf fn 31 "java.net.URL"
+leaf fn 32 "\x02:protocol"
+leaf fn 33 "\x02:ref"
+leaf fn 34 "java.net.URL/parse-rest"
+leaf fn 35 "merge"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

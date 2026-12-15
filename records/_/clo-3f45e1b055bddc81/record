@@ -1,0 +1,19 @@
+vs-record 1
+name clo-3f45e1b055bddc81
+source src/java/util/concurrent/FutureTask.vs
+span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
+module clo-3f45e1b055bddc81 clo-3f45e1b055bddc81.wasm sha256:01ce159013baeaaf7582ea21aeffe2fae22b1912ff7d1c9da47e9dabfe137cfc 886 kind=1 cid=clo-3f45e1b055bddc81 capc=0 argc=1 arity=65
+leaf clo-3f45e1b055bddc81 0 "\x02:state"
+leaf clo-3f45e1b055bddc81 1 "get"
+leaf clo-3f45e1b055bddc81 2 "deref"
+leaf clo-3f45e1b055bddc81 3 "\x02:status"
+leaf clo-3f45e1b055bddc81 4 "\x02:done"
+leaf clo-3f45e1b055bddc81 5 "values-equal"
+leaf clo-3f45e1b055bddc81 6 "SUCCESS"
+leaf clo-3f45e1b055bddc81 7 "\x02:failed"
+leaf clo-3f45e1b055bddc81 8 "FAILED"
+leaf clo-3f45e1b055bddc81 9 "\x02:cancelled"
+leaf clo-3f45e1b055bddc81 10 "CANCELLED"
+leaf clo-3f45e1b055bddc81 11 "RUNNING"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

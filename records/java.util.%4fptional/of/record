@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.Optional/of
+source src/java/util/Optional.vs
+span sha256:402da0584aa797be6eb237ba062e1a6ee92e70e2afb47397b71c88ac702f1de9 135
+module fn fn.wasm sha256:7be45ca6d6ebd3e7157a745dcdda2502951a256209d32b52a874d0c97c8402e2 811 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "\x02:present"
+leaf fn 7 "\x02:value"
+leaf fn 8 "java.util.Optional"
+leaf fn 9 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

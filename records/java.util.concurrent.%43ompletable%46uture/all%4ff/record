@@ -1,0 +1,37 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/allOf
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:955a760989def07f8ecbf7a5cb3c1eae294af7af5bb34c2bb23ad4856a140434 553
+module fn fn.wasm sha256:59f3481b1f2255efd59ebe0303b6661000c0e1c9bee7e44e2f5c9869d3ac285d 3658 kind=1 arity=65 rest=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "first"
+leaf fn 3 "map?"
+leaf fn 4 "vector?"
+leaf fn 5 "seq?"
+leaf fn 6 "vs.core/rt-arr-kind"
+leaf fn 7 "less-than"
+leaf fn 8 "vec"
+leaf fn 9 "identity"
+leaf fn 10 "java.util.concurrent.CompletableFuture/-new-cf"
+leaf fn 11 "clo-89fd1dd589f73ff6"
+leaf fn 12 "empty?"
+leaf fn 13 "\x02:state"
+leaf fn 14 "get"
+leaf fn 15 "deref"
+leaf fn 16 "\x02:status"
+leaf fn 17 "\x02:pending"
+leaf fn 18 "\x02:done"
+leaf fn 19 "\x02:value"
+leaf fn 20 "assoc"
+leaf fn 21 "\x02:error"
+leaf fn 22 "\x02:deps"
+leaf fn 23 "compare-and-set!"
+leaf fn 24 "reverse"
+leaf fn 25 "vs.core/rt-kvec?"
+leaf fn 26 "seq"
+leaf fn 27 "nth"
+leaf fn 28 "next"
+leaf fn 29 "conj"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

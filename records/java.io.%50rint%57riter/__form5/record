@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.PrintWriter/__form5
+source src/java/io/PrintWriter.vs
+span sha256:bf07ee3df6bc79c803f3857ac220f5c2f84992e04e9a11625813b9fa41100c14 101
+module meta meta.wasm sha256:3c078466902ac93c14607b8a99a98b61a817778fbb9ff97e9dfdf5f5c5d6a96b 489 kind=0
+leaf meta 0 "java.io.PrintWriter/auto-flush"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

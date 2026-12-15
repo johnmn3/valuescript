@@ -1,0 +1,27 @@
+vs-record 1
+name clojure.math/sqrt
+source src/clojure/math.vs
+span sha256:afda2649ff0a237c7fc3f9f5d8161a0bed43955a651f86e474990a4ed0079ce1 35
+module fn fn.wasm sha256:0c24137f3a71511f876bdddc7b72405a5545f02963a360459cdf1a727c7f0550 1490 kind=1 arity=65
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.NullPointerException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "Cannot invoke \"java.lang.Number.doubleValue()\" because \"x\" is null"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "class "
+leaf fn 11 " cannot be cast to class java.lang.Number ("
+leaf fn 12 "java."
+leaf fn 13 "clojure.string/starts-with?"
+leaf fn 14 " and java.lang.Number are in module java.base of loader 'bootstrap')"
+leaf fn 15 "str"
+leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 17 "java.lang.ClassCastException"
+leaf fn 18 "java.lang.StrictMath/-sqrt"
+leaf fn 19 "vs.core/rt-dbl"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

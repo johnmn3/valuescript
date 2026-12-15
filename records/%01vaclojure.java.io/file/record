@@ -1,0 +1,11 @@
+vs-record 1
+name vaclojure.java.io/file
+source src/clojure/java/io.vs
+span sha256:da449c7e9f32fb5a62e98b32ecaa2e4c9d3bd045295cc3c729d88fabfe39c087 606
+order 1
+module fn fn.wasm sha256:629a370ff1a1b8445a0d34a6777accc6ddefac4c36bf45e0621622dad7814872 700 kind=1 arity=68
+leaf fn 0 "clo-5f27be7eb9dec69e"
+leaf fn 1 "clojure.java.io/file"
+leaf fn 2 "reduce"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

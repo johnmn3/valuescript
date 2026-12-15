@@ -1,0 +1,10 @@
+vs-record 1
+name java.text.SimpleDateFormat/-letters
+source src/java/text/SimpleDateFormat.vs
+span sha256:88a4b0138d697dab39645851f1d5d31203842805c057ae8d95d22d7b9ee2780c 40
+module value value.wasm sha256:ffae87f9046d2f2e11c6d777697650fcdef32daa906997708e38f577d2aefca5 500 kind=2
+leaf value 0 "java.text.SimpleDateFormat/-letters"
+leaf value 1 "GyMdkHmsSEDFwWahKzZYuXL"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

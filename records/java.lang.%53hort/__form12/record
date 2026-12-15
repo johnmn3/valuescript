@@ -1,0 +1,18 @@
+vs-record 1
+name java.lang.Short/__form12
+source src/java/lang/Short.vs
+span sha256:52b0fb63d5062ced5c4a7f11ff084b7fd757abd7ccbace730272b17c7bd71cd4 175
+module meta meta.wasm sha256:d7add5d028223bea3df96aed638579e4bd14a2e5fa0ba7a9968fb810fe39f382 704 kind=0
+leaf meta 0 "java.lang.Short"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Number"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.lang.Comparable"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-dd139280e7eaf5c7"
+leaf meta 8 "vs.core/rt-kvmap-own"
+leaf meta 9 "vs.interop/register-class!"
+inline java.lang.Number/number-arg!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

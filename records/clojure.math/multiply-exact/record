@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/multiply-exact
+source src/clojure/math.vs
+span sha256:d6895eea43eacf990f783d7391b080f2f65eb890a0c3ce26b9aca144da076afc 49
+module fn fn.wasm sha256:a132d4cada752e0dac8aa26a57d135f0f4957aa4e96a6c3828a31c73720eab39 538 kind=1 arity=66
+leaf fn 0 "multiplyExact"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "vs.core/num-mulx"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

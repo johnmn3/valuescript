@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.ConcurrentModificationException/__form1
+source src/java/util/ConcurrentModificationException.vs
+span sha256:da53bf640f114bdcaa49f1657f5b5f011c3a3a47a74fec1f6c111f1d10195dc5 121
+module meta meta.wasm sha256:4c761e8d180b5060c36c1826fff64c6138e5fc7d678eb1687668af7310ef17bb 581 kind=0
+leaf meta 0 "java.util.ConcurrentModificationException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.RuntimeException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

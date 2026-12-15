@@ -1,0 +1,15 @@
+vs-record 1
+name java.io.File/-hread-until-eof
+source src/java/io/File.vs
+span sha256:5ec84812c780d86601c52934fcf1fa2edb0b2430ed0a4f1341b7ca6b85c6af55 370
+module fn fn.wasm sha256:14b90fafb97f0070df954b1e14e0345217e4d76fd726a297769b5027ea290e5a 955 kind=1 arity=65
+leaf fn 0 "wasi/open"
+leaf fn 1 ""
+leaf fn 2 "transient"
+leaf fn 3 "wasi/fd-read"
+leaf fn 4 "conj!"
+leaf fn 5 "persistent!"
+leaf fn 6 "clojure.string/join"
+leaf fn 7 "wasi/close"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form25
+source src/clojure/math.vs
+span sha256:cfece291830220de99a0766628ca8901d2932d4727fac9c8f400a145f0c07a9d 37
+module meta meta.wasm sha256:f36e78319e2e7fab7d6327e0c30b899cedf92a1a8078013188a28c39a13c903f 477 kind=0
+leaf meta 0 "clojure.math/floor"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

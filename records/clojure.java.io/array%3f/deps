@@ -1,0 +1,12 @@
+boolean?
+coll?
+fn?
+keyword?
+map?
+nil?
+not
+number?
+string?
+symbol?
+vs.macros/and-core
+vs.macros/defn-core

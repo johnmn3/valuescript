@@ -1,0 +1,26 @@
+vs-record 1
+name java.util.GregorianCalendar/-field-names
+source src/java/util/GregorianCalendar.vs
+span sha256:79e0a9ec8764867873b042a1681432fc1012333afad6e9afe4a31afbff9fd561 264
+module value value.wasm sha256:bf2ae4e16941b4eab93c81148c1f4d94c2ebfc6bb59b5fc0d1d7a565e5444cb8 801 kind=2
+leaf value 0 "java.util.GregorianCalendar/-field-names"
+leaf value 1 "ERA"
+leaf value 2 "YEAR"
+leaf value 3 "MONTH"
+leaf value 4 "WEEK_OF_YEAR"
+leaf value 5 "WEEK_OF_MONTH"
+leaf value 6 "DAY_OF_MONTH"
+leaf value 7 "DAY_OF_YEAR"
+leaf value 8 "DAY_OF_WEEK"
+leaf value 9 "DAY_OF_WEEK_IN_MONTH"
+leaf value 10 "AM_PM"
+leaf value 11 "HOUR"
+leaf value 12 "HOUR_OF_DAY"
+leaf value 13 "MINUTE"
+leaf value 14 "SECOND"
+leaf value 15 "MILLISECOND"
+leaf value 16 "ZONE_OFFSET"
+leaf value 17 "DST_OFFSET"
+leaf value 18 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

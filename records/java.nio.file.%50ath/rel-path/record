@@ -1,0 +1,33 @@
+vs-record 1
+name java.nio.file.Path/rel-path
+source src/java/nio/file/Path.vs
+span sha256:a0200b958910e8a8380ef0b222a6ce069e485d8416ee90ede81d4c53656b2c56 573
+module fn fn.wasm sha256:e6e0f414343b854dc9c944c1ca2878c16c44f249c05bc43e9885f2115447e9c5 2012 kind=1 arity=66
+leaf fn 0 "values-equal"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "sun.nio.fs.UnixPath"
+leaf fn 3 "\x02:path"
+leaf fn 4 ""
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "/"
+leaf fn 7 "clojure.string/starts-with?"
+leaf fn 8 "values-not-equal"
+leaf fn 9 "java.lang.IllegalArgumentException"
+leaf fn 10 "\x02:message"
+leaf fn 11 "'other' is different type of Path"
+leaf fn 12 "\x02:cause"
+leaf fn 13 "throw-error"
+leaf fn 14 "java.nio.file.Path/-normalized"
+leaf fn 15 "java.nio.file.Path/-names"
+leaf fn 16 "count"
+leaf fn 17 "min"
+leaf fn 18 "less-than"
+leaf fn 19 "nth"
+leaf fn 20 "subvec"
+leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 22 ".."
+leaf fn 23 "repeat"
+leaf fn 24 "concat"
+leaf fn 25 "clojure.string/join"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

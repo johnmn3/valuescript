@@ -1,0 +1,9 @@
+vs-record 1
+name clo-dfbef3b3dd44a531
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-dfbef3b3dd44a531 clo-dfbef3b3dd44a531.wasm sha256:812b136701cc81b26f2b997803b1bc8e44f97651026117bbecefd6cf2ad9b4e1 446 kind=1 cid=clo-dfbef3b3dd44a531 capc=0 argc=1 arity=65
+leaf clo-dfbef3b3dd44a531 0 "\x02:path"
+leaf clo-dfbef3b3dd44a531 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

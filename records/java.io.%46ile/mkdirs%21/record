@@ -1,0 +1,23 @@
+vs-record 1
+name java.io.File/mkdirs!
+source src/java/io/File.vs
+span sha256:34dfddaf2ce795d296cda312a82d8c172a65dbcb4d57388e49c338285fdd2890 238
+module fn fn.wasm sha256:f98f3975161b95e99cfea899b2f115d062429e8e6135c4e93053158fd61d1504 2377 kind=1 arity=65
+leaf fn 0 "java.io.File/-hstat"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:type"
+leaf fn 3 "get"
+leaf fn 4 "values-equal"
+leaf fn 5 "java.io.File/-arms?"
+leaf fn 6 "wasi/path-create-directory"
+leaf fn 7 "java.io.File/-lexical"
+leaf fn 8 "/"
+leaf fn 9 "clojure.string/last-index-of"
+leaf fn 10 "clojure.string/starts-with?"
+leaf fn 11 "less-than"
+leaf fn 12 "greater-than"
+leaf fn 13 "count"
+leaf fn 14 "subs"
+leaf fn 15 "java.io.File/mkdirs!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

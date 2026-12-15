@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/UNIX_LINES
+source src/java/util/regex/Pattern.vs
+span sha256:db6c51798dda942cef0eaec142d749db337782a1c6b4cbbb9dd7dca08d5fc60f 18
+module value value.wasm sha256:38e451456d9d4c17ad395987a2168ee4d623f87ebe0950f565bd40e0e82614b1 472 kind=2
+leaf value 0 "java.util.regex.Pattern/UNIX_LINES"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

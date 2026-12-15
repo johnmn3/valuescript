@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b5aa0b9d83dbaa07
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module clo-b5aa0b9d83dbaa07 clo-b5aa0b9d83dbaa07.wasm sha256:f2e2dc8c8828c7e068071c5eb8593e32797fbf8ac2c683564b892d8ac72c8bcd 478 kind=1 cid=clo-b5aa0b9d83dbaa07 capc=1 argc=1 arity=66
+leaf clo-b5aa0b9d83dbaa07 0 "\x02:mdays"
+leaf clo-b5aa0b9d83dbaa07 1 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

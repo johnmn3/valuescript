@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URLEncoder/__form4
+source src/java/net/URLEncoder.vs
+span sha256:cd86c3cad25087ce4d681b7a059b3056035e48afa6d1bdbea158cbaffb00112e 383
+module meta meta.wasm sha256:48a6041c9a1519d6088f9c9272e2d8231068ad482709a797e13c1117f385b1f4 485 kind=0
+leaf meta 0 "java.net.URLEncoder/encode"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

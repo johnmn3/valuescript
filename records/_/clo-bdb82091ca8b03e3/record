@@ -1,0 +1,30 @@
+vs-record 1
+name clo-bdb82091ca8b03e3
+source src/java/util/concurrent/FutureTask.vs
+span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
+module clo-bdb82091ca8b03e3 clo-bdb82091ca8b03e3.wasm sha256:5487ac284eac5f452e54d563a83fbaf68005b3e1a62da8aaefc366a3551ee9e2 1602 kind=1 cid=clo-bdb82091ca8b03e3 capc=0 argc=1 arity=65
+leaf clo-bdb82091ca8b03e3 0 "\x02:state"
+leaf clo-bdb82091ca8b03e3 1 "get"
+leaf clo-bdb82091ca8b03e3 2 "deref"
+leaf clo-bdb82091ca8b03e3 3 "\x02:status"
+leaf clo-bdb82091ca8b03e3 4 "java.util.concurrent.FutureTask["
+leaf clo-bdb82091ca8b03e3 5 "\x02:done"
+leaf clo-bdb82091ca8b03e3 6 "values-equal"
+leaf clo-bdb82091ca8b03e3 7 "Completed normally"
+leaf clo-bdb82091ca8b03e3 8 "\x02:failed"
+leaf clo-bdb82091ca8b03e3 9 "Completed exceptionally: "
+leaf clo-bdb82091ca8b03e3 10 "\x02:error"
+leaf clo-bdb82091ca8b03e3 11 "map?"
+leaf clo-bdb82091ca8b03e3 12 "\x02:message"
+leaf clo-bdb82091ca8b03e3 13 "string?"
+leaf clo-bdb82091ca8b03e3 14 "vs.interop/class-name-of"
+leaf clo-bdb82091ca8b03e3 15 "java.lang.NullPointerException"
+leaf clo-bdb82091ca8b03e3 16 ""
+leaf clo-bdb82091ca8b03e3 17 ": "
+leaf clo-bdb82091ca8b03e3 18 "str"
+leaf clo-bdb82091ca8b03e3 19 "\x02:cancelled"
+leaf clo-bdb82091ca8b03e3 20 "Cancelled"
+leaf clo-bdb82091ca8b03e3 21 "Not completed"
+leaf clo-bdb82091ca8b03e3 22 "]"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

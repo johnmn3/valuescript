@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.java.io/__form24
+source src/clojure/java/io.vs
+span sha256:4e6eeef1011391ae5dd48f5121c1ae83d831725cebdaffdee549d44d9ad8a921 66
+module meta meta.wasm sha256:ec40fe8321cc59b6ac8e21e484ca345750860a2155aef11d81ec9a138f5dc658 483 kind=0
+leaf meta 0 "clojure.java.io/opts-map"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

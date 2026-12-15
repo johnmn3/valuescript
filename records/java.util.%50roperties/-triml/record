@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.Properties/-triml
+source src/java/util/Properties.vs
+span sha256:887ab8375246776c9859e0d0f611371b49134a75b5fe0bffc91bc16cb97fe206 134
+module fn fn.wasm sha256:64b45e020ecb1e1e84f66094cee280e74b4dadcafef1204e2eb48c8c1c482813 955 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "less-than"
+leaf fn 2 " "
+leaf fn 3 "\x09"
+leaf fn 4 "\x0c"
+leaf fn 5 "set"
+leaf fn 6 "subs"
+leaf fn 7 "contains?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

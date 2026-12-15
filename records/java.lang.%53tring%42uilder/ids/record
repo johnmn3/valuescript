@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StringBuilder/ids
+source src/java/lang/StringBuilder.vs
+span sha256:ccd96da5125a5875dab4905cc37da0ee4cfffafae04904a3bc7bf35c31be3155 18
+module value value.wasm sha256:55eae5063a6a611955e28c73ae06eee4680a4c5cb8ee0b28987f6f9bf9ba6836 479 kind=2
+leaf value 0 "java.lang.StringBuilder/ids"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

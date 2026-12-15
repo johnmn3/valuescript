@@ -1,0 +1,9 @@
+vs-record 1
+name java.io.File/-hrename
+source src/java/io/File.vs
+span sha256:8c6e078505fa1213804969c2d9f282e1a482802fd02f7b9effd9bcb740938d1d 61
+module fn fn.wasm sha256:efcfd674f1ce4f4ddc2bc9ec898a4131e11692e0c75f220050fc871fb316cdb4 592 kind=1 arity=66
+leaf fn 0 "java.io.File/-arms?"
+leaf fn 1 "wasi/path-rename"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

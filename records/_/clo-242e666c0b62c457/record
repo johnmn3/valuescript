@@ -1,0 +1,11 @@
+vs-record 1
+name clo-242e666c0b62c457
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-242e666c0b62c457 clo-242e666c0b62c457.wasm sha256:e9950cb941a9daf522e55bbe80da98b074191761954db7175610898d7b57108b 663 kind=1 cid=clo-242e666c0b62c457 capc=0 argc=3 arity=67
+leaf clo-242e666c0b62c457 0 "cons"
+leaf clo-242e666c0b62c457 1 "seq-rest"
+leaf clo-242e666c0b62c457 2 "java.net.URI/build"
+leaf clo-242e666c0b62c457 3 "java.net.URI/-parse"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.MissingFormatArgumentException/__form1
+source src/java/util/MissingFormatArgumentException.vs
+span sha256:e32f1f7acf772698a838d231aae3bf1e1b8e2362f0396840c2d097392389fe3b 218
+module meta meta.wasm sha256:58bf374bbede1d07157aea89712b48347d803283af581cc8a6e5441ff197bdcc 504 kind=0
+leaf meta 0 "java.util.MissingFormatArgumentException/-new"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

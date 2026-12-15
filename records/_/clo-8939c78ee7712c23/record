@@ -1,0 +1,15 @@
+vs-record 1
+name clo-8939c78ee7712c23
+source src/java/io/BufferedInputStream.vs
+span sha256:2e6c39c6d5b916efb8c9a6b3851c61dfd60b7853dac3a71705dab104c7d5e2b4 2723
+module clo-8939c78ee7712c23 clo-8939c78ee7712c23.wasm sha256:5cb2eaac4554db19ea92f77190a3b8cb205cc553ba727addba1074b935c75952 597 kind=1 cid=clo-8939c78ee7712c23 capc=0 argc=2 arity=66
+leaf clo-8939c78ee7712c23 0 "\x02:st"
+leaf clo-8939c78ee7712c23 1 "get"
+leaf clo-8939c78ee7712c23 2 "deref"
+leaf clo-8939c78ee7712c23 3 "\x02:lim"
+leaf clo-8939c78ee7712c23 4 "\x02:mk"
+leaf clo-8939c78ee7712c23 5 "\x02:pos"
+leaf clo-8939c78ee7712c23 6 "assoc"
+leaf clo-8939c78ee7712c23 7 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

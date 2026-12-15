@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.Hashtable/-ctor
+source src/java/util/Hashtable.vs
+span sha256:2eda46eb19046362774a3fa6d2824950d26816a985d3997fbfe2fe26051e17a7 479
+module fn fn.wasm sha256:6f28152373705e30ec425a2c9dcb71f154392e9e5363e87a7bd4831e820c68c9 725 kind=1 arity=65
+leaf fn 0 "clo-798d2dc6c18c3837"
+leaf fn 1 "clo-586a5b0abb446f00"
+leaf fn 2 "clo-7c35253e20e64bf6"
+leaf fn 3 "cons"
+leaf fn 4 "make-arity-fn"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

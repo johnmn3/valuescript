@@ -1,0 +1,21 @@
+vs-record 1
+name clo-a3a9b4dc46e46fd0
+source src/java/util/TreeSet.vs
+span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
+module clo-a3a9b4dc46e46fd0 clo-a3a9b4dc46e46fd0.wasm sha256:efd8d79b4b03bd2d573625a7c1ba494b3588cc7622d33272cbca3c141b02d880 758 kind=1 cid=clo-a3a9b4dc46e46fd0 capc=0 argc=1 arity=65
+leaf clo-a3a9b4dc46e46fd0 0 "\x02:state"
+leaf clo-a3a9b4dc46e46fd0 1 "get"
+leaf clo-a3a9b4dc46e46fd0 2 "deref"
+leaf clo-a3a9b4dc46e46fd0 3 "\x02:cmp"
+leaf clo-a3a9b4dc46e46fd0 4 "java.util.TreeMap/-reverse-cmp"
+leaf clo-a3a9b4dc46e46fd0 5 "\x02:es"
+leaf clo-a3a9b4dc46e46fd0 6 "reverse"
+leaf clo-a3a9b4dc46e46fd0 7 "\x02:sorted"
+leaf clo-a3a9b4dc46e46fd0 8 "vec"
+leaf clo-a3a9b4dc46e46fd0 9 "vs.core/rt-kvmap-own"
+leaf clo-a3a9b4dc46e46fd0 10 "atom"
+leaf clo-a3a9b4dc46e46fd0 11 "\x02:vs-type"
+leaf clo-a3a9b4dc46e46fd0 12 "java.util.TreeSet"
+leaf clo-a3a9b4dc46e46fd0 13 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

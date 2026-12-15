@@ -1,0 +1,42 @@
+vs-record 1
+name clojure.java.io/file-writer
+source src/clojure/java/io.vs
+span sha256:2ed7dfc929740119ceec7094bf965ffd5377d9d575213daf33a573ffe90f3826 195
+module fn fn.wasm sha256:bcf6eb43df9d401bb89f015c6fe8603e5cc512fde5e0681a021ab86348c4c4d7 2383 kind=1 arity=66
+leaf fn 0 "UTF-8"
+leaf fn 1 "\x02:encoding"
+leaf fn 2 "get"
+leaf fn 3 "values-equal"
+leaf fn 4 "clojure.java.io/file-of"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "string?"
+leaf fn 12 "map?"
+leaf fn 13 "java.io.File"
+leaf fn 14 "\x02:path"
+leaf fn 15 "\x02:append"
+leaf fn 16 "java.lang.IllegalArgumentException"
+leaf fn 17 "Buffer size <= 0"
+leaf fn 18 ""
+leaf fn 19 "java.io.File/-hwrite"
+leaf fn 20 "values-not-equal"
+leaf fn 21 " ("
+leaf fn 22 "java.io.File/-reasons"
+leaf fn 23 "lookup-value"
+leaf fn 24 "error "
+leaf fn 25 "str"
+leaf fn 26 ")"
+leaf fn 27 "java.io.FileNotFoundException"
+leaf fn 28 "\x02:st"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "vs.core/rt-stream-new"
+leaf fn 31 "vs.core/rt-stream-set!"
+leaf fn 32 "atom"
+leaf fn 33 "java.io.BufferedWriter"
+leaf fn 34 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

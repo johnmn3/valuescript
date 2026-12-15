@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.StringBuffer/__form0
+source src/java/lang/StringBuffer.vs
+span sha256:06fc122fcfc55293d8fdd360586811de029c266b80bf05ecee2f6784582299be 419
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:09eac949a380afc026a9af4861ab5dec5beba80bbc705a9a4b9a165181475020 519 kind=0
+leaf meta.1 0 "java.lang.StringBuffer"
+leaf meta.1 1 "i vs.interop sb java.lang.StringBuilder"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

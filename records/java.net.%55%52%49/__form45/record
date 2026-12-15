@@ -1,0 +1,15 @@
+vs-record 1
+name java.net.URI/__form45
+source src/java/net/URI.vs
+span sha256:933c4deccaa6a390f67a900c1094558eb7f7984d9b8a82e7b249865dd8225e27 400
+module meta meta.wasm sha256:46e984f14e4fee7a12c04dfb6a2fb5e31fe248e48ccdfc2c86a2768007b22de8 640 kind=0
+leaf meta 0 "java.io.File"
+leaf meta 1 "\x02:methods"
+leaf meta 2 "toURI"
+leaf meta 3 "clo-6facb06830465cef"
+leaf meta 4 "vs.core/rt-kvmap-own"
+leaf meta 5 "zipmap"
+leaf meta 6 "vs.interop/register-class!"
+inline java.net.URI/-slashify
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

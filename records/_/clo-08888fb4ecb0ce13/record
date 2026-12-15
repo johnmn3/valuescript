@@ -1,0 +1,16 @@
+vs-record 1
+name clo-08888fb4ecb0ce13
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
+module clo-08888fb4ecb0ce13 clo-08888fb4ecb0ce13.wasm sha256:19a696bfff34c2796c21e9b67c2842c59f4e39be5e037d52feeaf2f1054a5d66 706 kind=1 cid=clo-08888fb4ecb0ce13 capc=1 argc=0 arity=65
+leaf clo-08888fb4ecb0ce13 0 "\x02:state"
+leaf clo-08888fb4ecb0ce13 1 "get"
+leaf clo-08888fb4ecb0ce13 2 "deref"
+leaf clo-08888fb4ecb0ce13 3 "\x02:shutdown"
+leaf clo-08888fb4ecb0ce13 4 "true?"
+leaf clo-08888fb4ecb0ce13 5 "java.util.concurrent.FutureTask/-settled?"
+leaf clo-08888fb4ecb0ce13 6 "make-fn-value"
+leaf clo-08888fb4ecb0ce13 7 "\x02:tasks"
+leaf clo-08888fb4ecb0ce13 8 "every?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

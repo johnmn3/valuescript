@@ -1,0 +1,29 @@
+vs-record 1
+name java.io.FileOutputStream/__form1
+source src/java/io/FileOutputStream.vs
+span sha256:cd6d648a1a0461e69483a579cdc9c9978bb03e4a84f6fecb247481a3a88ae06c 970
+module meta meta.wasm sha256:0d84e49cee2cdb336d70e0074cd626492f873c50128f5d3c1aaaf965756d9e38 994 kind=0
+leaf meta 0 "java.io.FileOutputStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.OutputStream"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-3bea8dcafaf37739"
+leaf meta 6 "clo-dc9f12d64168d2b6"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "-writeBytes"
+leaf meta 11 "clo-8e7371ed8a93ba8b"
+leaf meta 12 "close"
+leaf meta 13 "clo-a156f63b3e76aa9b"
+leaf meta 14 "vs.core/rt-kvmap-own"
+leaf meta 15 "vs.interop/register-class!"
+inline java.io.File/-fnf
+inline java.io.File/-reason
+inline java.io.File/-stream-path
+inline java.io.OutputStream/-st
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

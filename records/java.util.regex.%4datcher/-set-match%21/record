@@ -1,0 +1,23 @@
+vs-record 1
+name java.util.regex.Matcher/-set-match!
+source src/java/util/regex/Matcher.vs
+span sha256:2cba078a717b501be2e43d16537b3cc90b6ee48919ba13d68654c5bf08bf1e0e 489
+module fn fn.wasm sha256:f14151230d93efc2f91d052035cbd14dba7db0b7a956870ec3045d1a079d94b1 1215 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:from"
+leaf fn 4 "\x02:cur"
+leaf fn 5 "\x02:hit"
+leaf fn 6 "assoc"
+leaf fn 7 "reset!"
+leaf fn 8 "string?"
+leaf fn 9 "first"
+leaf fn 10 "count"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "\x02:to"
+leaf fn 13 "values-equal"
+leaf fn 14 "\x02:next"
+leaf fn 15 "java.util.regex.Matcher/-walk-of"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

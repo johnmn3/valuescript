@@ -1,0 +1,26 @@
+vs-record 1
+name clo-9d3e7180fab561e1
+source src/java/util/TreeSet.vs
+span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
+module clo-9d3e7180fab561e1 clo-9d3e7180fab561e1.wasm sha256:2405d987684b4839d54cf4e77b49b0bbf4f9f36a1b92956e662148dd891a0646 854 kind=1 cid=clo-9d3e7180fab561e1 capc=0 argc=1 arity=65
+leaf clo-9d3e7180fab561e1 0 "first"
+leaf clo-9d3e7180fab561e1 1 "lookup-value"
+leaf clo-9d3e7180fab561e1 2 "\x02:state"
+leaf clo-9d3e7180fab561e1 3 "get"
+leaf clo-9d3e7180fab561e1 4 "deref"
+leaf clo-9d3e7180fab561e1 5 "\x02:es"
+leaf clo-9d3e7180fab561e1 6 "mapv"
+leaf clo-9d3e7180fab561e1 7 "reverse"
+leaf clo-9d3e7180fab561e1 8 "clo-202e41b7d7d63c9e"
+leaf clo-9d3e7180fab561e1 9 "\x02:items"
+leaf clo-9d3e7180fab561e1 10 "vec"
+leaf clo-9d3e7180fab561e1 11 "\x02:pos"
+leaf clo-9d3e7180fab561e1 12 "atom"
+leaf clo-9d3e7180fab561e1 13 "\x02:last"
+leaf clo-9d3e7180fab561e1 14 "\x02:remove"
+leaf clo-9d3e7180fab561e1 15 "vs.core/rt-kvmap-own"
+leaf clo-9d3e7180fab561e1 16 "\x02:vs-type"
+leaf clo-9d3e7180fab561e1 17 "java.util.Iterator"
+leaf clo-9d3e7180fab561e1 18 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

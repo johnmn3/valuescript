@@ -1,0 +1,30 @@
+vs-record 1
+name java.util.concurrent.Executors/newSingleThreadExecutor
+source src/java/util/concurrent/Executors.vs
+span sha256:ab4e47492208b4f4ce8ccf0303fff6d098b23fba1e4d5983ed6ea4be3d817cf1 87
+module fn fn.wasm sha256:f1da3db960d6dbb0cc93a3976b07a7f39e516ab3de3358627f8f84b5aedb62bd 668 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:79a665441087d08ae6dea099a7f13470e7efcf8a32fb00d8980e73e03b654836 689 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "\x02:shutdown"
+leaf fn 2 "\x02:tasks"
+leaf fn 3 "\x02:done"
+leaf fn 4 "\x02:pool"
+leaf fn 5 "single"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "atom"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.util.concurrent.ThreadPoolExecutor"
+leaf fn 10 "assoc"
+leaf fn.1 0 "\x02:state"
+leaf fn.1 1 "\x02:shutdown"
+leaf fn.1 2 "\x02:tasks"
+leaf fn.1 3 "\x02:done"
+leaf fn.1 4 "\x02:pool"
+leaf fn.1 5 "single"
+leaf fn.1 6 "vs.core/rt-kvmap-own"
+leaf fn.1 7 "atom"
+leaf fn.1 8 "\x02:vs-type"
+leaf fn.1 9 "java.util.concurrent.ThreadPoolExecutor"
+leaf fn.1 10 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

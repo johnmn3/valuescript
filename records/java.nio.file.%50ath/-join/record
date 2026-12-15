@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.Path/-join
+source src/java/nio/file/Path.vs
+span sha256:728987ffad465032aecf6bc8df659885557c665039c85b3371d8f6e7d43cc470 270
+module fn fn.wasm sha256:cd11bfd4d4ccfe66373e55b75fc3053443aeca7b490b4a1e35aa383fbd87cf5a 810 kind=1 arity=66
+leaf fn 0 "clo-4fba68b3836e1cd0"
+leaf fn 1 "string?"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "seq"
+leaf fn 4 "remove"
+leaf fn 5 "clo-252bfac485c097c1"
+leaf fn 6 "reduce"
+leaf fn 7 "java.nio.file.Path/-normalize"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

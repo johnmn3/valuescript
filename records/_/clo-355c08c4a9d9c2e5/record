@@ -1,0 +1,38 @@
+vs-record 1
+name clo-355c08c4a9d9c2e5
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:c6cd66bb90b98028bd65f50eaffa3db46f449b1b159543e1c5bf7a7291c2eb86 1027
+module clo-355c08c4a9d9c2e5 clo-355c08c4a9d9c2e5.wasm sha256:3b86696434001b227d981cef60903a66a72becf93c6f067631c25247aace55f7 2946 kind=1 cid=clo-355c08c4a9d9c2e5 capc=1 argc=0 arity=65
+leaf clo-355c08c4a9d9c2e5 0 "nth"
+leaf clo-355c08c4a9d9c2e5 1 "Thread/sleep"
+leaf clo-355c08c4a9d9c2e5 2 "System/nanoTime"
+leaf clo-355c08c4a9d9c2e5 3 "fn?"
+leaf clo-355c08c4a9d9c2e5 4 "map?"
+leaf clo-355c08c4a9d9c2e5 5 "vs.interop/class-name-of"
+leaf clo-355c08c4a9d9c2e5 6 "#"
+leaf clo-355c08c4a9d9c2e5 7 "call"
+leaf clo-355c08c4a9d9c2e5 8 "str"
+leaf clo-355c08c4a9d9c2e5 9 "vs.interop/-methods"
+leaf clo-355c08c4a9d9c2e5 10 "lookup-value"
+leaf clo-355c08c4a9d9c2e5 11 "deref"
+leaf clo-355c08c4a9d9c2e5 12 "contains?"
+leaf clo-355c08c4a9d9c2e5 13 "get"
+leaf clo-355c08c4a9d9c2e5 14 "vs.interop/find-method*"
+leaf clo-355c08c4a9d9c2e5 15 "vs.core/rt-win-open"
+leaf clo-355c08c4a9d9c2e5 16 "vs.core/rt-win-q1"
+leaf clo-355c08c4a9d9c2e5 17 "vs.core/rt-win-q2"
+leaf clo-355c08c4a9d9c2e5 18 "assoc"
+leaf clo-355c08c4a9d9c2e5 19 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-355c08c4a9d9c2e5 20 "vs.interop/invoke"
+leaf clo-355c08c4a9d9c2e5 21 "run"
+leaf clo-355c08c4a9d9c2e5 22 "\x02:vs-type"
+leaf clo-355c08c4a9d9c2e5 23 "java.lang.NullPointerException"
+leaf clo-355c08c4a9d9c2e5 24 "\x02:message"
+leaf clo-355c08c4a9d9c2e5 25 "\x02:cause"
+leaf clo-355c08c4a9d9c2e5 26 "vs.core/rt-kvmap-own"
+leaf clo-355c08c4a9d9c2e5 27 "throw-error"
+leaf clo-355c08c4a9d9c2e5 28 "class "
+leaf clo-355c08c4a9d9c2e5 29 " cannot be cast to class java.util.concurrent.Callable"
+leaf clo-355c08c4a9d9c2e5 30 "java.lang.ClassCastException"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

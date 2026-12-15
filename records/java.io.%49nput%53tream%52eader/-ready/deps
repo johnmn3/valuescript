@@ -1,0 +1,9 @@
+>
+count
+deref
+get
+java.io.Reader/-closed!
+java.io.Reader/-st
+vs.interop/invoke
+vs.macros/defn-core
+vs.macros/or-core

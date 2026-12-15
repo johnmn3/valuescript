@@ -1,0 +1,16 @@
+vs-record 1
+name clo-b399f22e1cecd35f
+source src/java/io/Writer.vs
+span sha256:1f69278aa64a078e1dfb506cbd1a5e2921e9a073545bcdc7414901d399c1e7d3 429
+module clo-b399f22e1cecd35f clo-b399f22e1cecd35f.wasm sha256:3fc70830dc44e96ba2aac4a798b35cace1d3a9af90428033dadb151cf26450d9 681 kind=1 cid=clo-b399f22e1cecd35f capc=0 argc=1 arity=65
+leaf clo-b399f22e1cecd35f 0 "vs.core/rt-win-open"
+leaf clo-b399f22e1cecd35f 1 "vs.core/rt-win-q1"
+leaf clo-b399f22e1cecd35f 2 "vs.core/rt-win-q2"
+leaf clo-b399f22e1cecd35f 3 "\x02:st"
+leaf clo-b399f22e1cecd35f 4 "get"
+leaf clo-b399f22e1cecd35f 5 "assoc"
+leaf clo-b399f22e1cecd35f 6 "lookup-value"
+leaf clo-b399f22e1cecd35f 7 "\x02:closed"
+leaf clo-b399f22e1cecd35f 8 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

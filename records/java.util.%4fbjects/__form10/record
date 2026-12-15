@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Objects/__form10
+source src/java/util/Objects.vs
+span sha256:56af8f84194615af144627fa08760a0aef7b91cc69981dbb1c099d86445c28ed 147
+module meta meta.wasm sha256:5e4c143bd7c217ac078436e9d46af85dfdad270214c99764ba3626bc4cc2072f 493 kind=0
+leaf meta 0 "java.util.Objects/toIdentityString"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Byte/__form10
+source src/java/lang/Byte.vs
+span sha256:785a9a46ef7fb877740c4c412679b1542980cdf2fed8d867f5dc7f55fe386d07 28
+module meta meta.wasm sha256:550ca2b22c0dfc765a6c39177593b4c30a39b6cd3b95ee17b5ef467f0d798f4c 481 kind=0
+leaf meta 0 "java.lang.Byte/compare"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,24 @@
+vs-record 1
+name clojure.math/get-exponent
+source src/clojure/math.vs
+span sha256:8596519fa68b4c20b8e52a05f569eda1b0862e3313c0d0a00e7279465835728b 50
+module fn fn.wasm sha256:aa5dde1b3a20a050c72ec275109338aeeb48b755215628e6ffb10fea26fd0ada 1464 kind=1 arity=65
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "No matching method "
+leaf fn 3 "getExponent"
+leaf fn 4 " found taking "
+leaf fn 5 " args"
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "NaN?"
+leaf fn 14 "values-equal"
+leaf fn 15 "java.lang.StrictMath/-bexp"
+leaf fn 16 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

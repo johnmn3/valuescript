@@ -1,8 +1,0 @@
-vs-record 1
-name cohost.hosts.vs/__form38
-source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c2987732be38ad15272ef89a28a9e8498fc5d1f009a2dc3a4cb720480be711b7 17
-module meta meta.wasm sha256:08b9435f5af9be31b24ac8d2a68f22c84486af410de93c1565a838005b5eadaf 438 kind=0
-leaf meta 0 "cohost.hosts.vs/root-core-vars!"
-layout value
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe cutoff=d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

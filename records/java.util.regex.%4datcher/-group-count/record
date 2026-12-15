@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.regex.Matcher/-group-count
+source src/java/util/regex/Matcher.vs
+span sha256:a1ec776e8a0967a2578391381825ca03f903b270ceed5a437c8e5024366e4517 971
+module fn fn.wasm sha256:bf9fafc75987cfb1cb148f68f89c84a00fe3fe223c4c0e1349bd051252c4f3d3 3058 kind=1 arity=65
+leaf fn 0 "str"
+leaf fn 1 "count"
+leaf fn 2 "subs"
+leaf fn 3 "\\"
+leaf fn 4 "values-equal"
+leaf fn 5 "]"
+leaf fn 6 "["
+leaf fn 7 "less-than"
+leaf fn 8 "("
+leaf fn 9 "?"
+leaf fn 10 "<"
+leaf fn 11 "="
+leaf fn 12 "!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

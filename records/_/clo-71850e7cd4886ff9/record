@@ -1,0 +1,17 @@
+vs-record 1
+name clo-71850e7cd4886ff9
+source src/java/util/regex/PatternSyntaxException.vs
+span sha256:530482fe79210d5449538cedb783d00546ea146c0e2ed87deb334b26630e004d 427
+module clo-71850e7cd4886ff9 clo-71850e7cd4886ff9.wasm sha256:c737f6a952169424de4420f113eb1261be5813f013e100b5faa2e00513cd9925 762 kind=1 cid=clo-71850e7cd4886ff9 capc=0 argc=3 arity=67
+leaf clo-71850e7cd4886ff9 0 "java.util.regex.PatternSyntaxException/-message"
+leaf clo-71850e7cd4886ff9 1 "\x02:vs-type"
+leaf clo-71850e7cd4886ff9 2 "java.util.regex.PatternSyntaxException"
+leaf clo-71850e7cd4886ff9 3 "\x02:message"
+leaf clo-71850e7cd4886ff9 4 "\x02:cause"
+leaf clo-71850e7cd4886ff9 5 "vs.core/rt-kvmap-own"
+leaf clo-71850e7cd4886ff9 6 "\x02:desc"
+leaf clo-71850e7cd4886ff9 7 "\x02:pattern"
+leaf clo-71850e7cd4886ff9 8 "assoc"
+leaf clo-71850e7cd4886ff9 9 "\x02:index"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

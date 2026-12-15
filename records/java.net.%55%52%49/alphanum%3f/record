@@ -1,0 +1,9 @@
+vs-record 1
+name java.net.URI/alphanum?
+source src/java/net/URI.vs
+span sha256:dbc1f109e59bb3cce90685cb195237c7964e7de1a68e5cc021551dcebddf30af 48
+module fn fn.wasm sha256:c832fb2f24ab30707c6014e876201a1e8235f76ba5d1266ba5a325f08a7179ba 976 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

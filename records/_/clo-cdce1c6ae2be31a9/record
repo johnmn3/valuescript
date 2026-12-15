@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cdce1c6ae2be31a9
+source src/java/io/BufferedInputStream.vs
+span sha256:2e6c39c6d5b916efb8c9a6b3851c61dfd60b7853dac3a71705dab104c7d5e2b4 2723
+module clo-cdce1c6ae2be31a9 clo-cdce1c6ae2be31a9.wasm sha256:5e78cf64636d616b3b632094eb647f8e40fd1a15eab9a9764b958a2938e978b2 490 kind=1 cid=clo-cdce1c6ae2be31a9 capc=0 argc=1 arity=65
+leaf clo-cdce1c6ae2be31a9 0 "java.io.BufferedInputStream"
+leaf clo-cdce1c6ae2be31a9 1 "vs.interop/construct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

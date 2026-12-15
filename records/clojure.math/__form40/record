@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form40
+source src/clojure/math.vs
+span sha256:34ade65d20f8cae33c14154a22de3f909840922e9a6e2c41e249ae461d5df387 49
+module meta meta.wasm sha256:6eea272fb4458edc4fdfb61a1138069e2486042dc7c9a9d0f535c00eb68ce9a4 486 kind=0
+leaf meta 0 "clojure.math/subtract-exact"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

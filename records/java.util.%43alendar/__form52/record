@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Calendar/__form52
+source src/java/util/Calendar.vs
+span sha256:6f52acfdfbc21dcfbd88a404f4aa3e484ecaa83fefb807b8b36cb0a04e794014 120
+module meta meta.wasm sha256:8b96f858e33cb40c5a7a5b65f6aa8c71c9795c96fdc52ce29b36d2996934bfbf 503 kind=0
+leaf meta 0 "java.util.Calendar/getAvailableCalendarTypes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

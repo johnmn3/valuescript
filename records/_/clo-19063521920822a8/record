@@ -1,0 +1,25 @@
+vs-record 1
+name clo-19063521920822a8
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-19063521920822a8 clo-19063521920822a8.wasm sha256:34d59411002b4d2608823334984f594baed1b75bc6ec6e97588837ef52fa6c22 2023 kind=1 cid=clo-19063521920822a8 capc=0 argc=2 arity=66
+leaf clo-19063521920822a8 0 "\x02:buf"
+leaf clo-19063521920822a8 1 "get"
+leaf clo-19063521920822a8 2 "deref"
+leaf clo-19063521920822a8 3 "java.lang.String/units"
+leaf clo-19063521920822a8 4 "count"
+leaf clo-19063521920822a8 5 "less-than"
+leaf clo-19063521920822a8 6 "greater-or-equal"
+leaf clo-19063521920822a8 7 "Index "
+leaf clo-19063521920822a8 8 " out of bounds for length "
+leaf clo-19063521920822a8 9 "str"
+leaf clo-19063521920822a8 10 "\x02:vs-type"
+leaf clo-19063521920822a8 11 "java.lang.StringIndexOutOfBoundsException"
+leaf clo-19063521920822a8 12 "\x02:message"
+leaf clo-19063521920822a8 13 "\x02:cause"
+leaf clo-19063521920822a8 14 "vs.core/rt-kvmap-own"
+leaf clo-19063521920822a8 15 "throw-error"
+leaf clo-19063521920822a8 16 "nth"
+leaf clo-19063521920822a8 17 "less-or-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

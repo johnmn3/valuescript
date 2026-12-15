@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.regex.Pattern/-meta
+source src/java/util/regex/Pattern.vs
+span sha256:aa7d4fc21521c5b6237fbe15084e3bcd4200b484f3954e195eb2d0c78ec3656b 29
+module value value.wasm sha256:11d82a1661a25549c668901bedcc183075f8d2e6e0945a14f2ba71d75c7c5cb9 485 kind=2
+leaf value 0 "java.util.regex.Pattern/-meta"
+leaf value 1 "\\.[]{}()*+?^$|"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

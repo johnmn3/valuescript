@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Thread/__form5
+source src/java/lang/Thread.vs
+span sha256:f9a6b76143fa25dfb91c0413e02b3a7e2938dede162a098d91ea8e00e9d1491f 99
+module meta meta.wasm sha256:643f1b03714e91b68113f7b0a612bb20edfc4aab84771745174b2c7d894e3110 481 kind=0
+leaf meta 0 "java.lang.Thread/sleep"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

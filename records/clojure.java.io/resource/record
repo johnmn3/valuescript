@@ -1,0 +1,8 @@
+vs-record 1
+name clojure.java.io/resource
+source src/clojure/java/io.vs
+span sha256:d2bf7d14c03039c8dbb7006e34213a06d5f1d4176d930b77cd072626fcfc98c2 136
+module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:e882c00825bfe10e9fa21ab63bcdd6ad82c388a47bee6b1519a945a4d277a315 454 kind=1 arity=66
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,18 @@
+vs-record 1
+name clo-b8c2f3c90395ddff
+source src/java/io/InputStream.vs
+span sha256:406f903f36ad4e3e960af78f33090010f7a7bafe79eecd93670d8d980fbdd209 1303
+module clo-b8c2f3c90395ddff clo-b8c2f3c90395ddff.wasm sha256:db47db4dc362ae616325e4d67281f1ae07e2b77604ae880b4d798db34d88c408 1167 kind=1 cid=clo-b8c2f3c90395ddff capc=0 argc=2 arity=66
+leaf clo-b8c2f3c90395ddff 0 "max"
+leaf clo-b8c2f3c90395ddff 1 "min"
+leaf clo-b8c2f3c90395ddff 2 "-readBytes"
+leaf clo-b8c2f3c90395ddff 3 "vs.interop/invoke"
+leaf clo-b8c2f3c90395ddff 4 "count"
+leaf clo-b8c2f3c90395ddff 5 "\x02:vs-type"
+leaf clo-b8c2f3c90395ddff 6 "java.io.EOFException"
+leaf clo-b8c2f3c90395ddff 7 "\x02:message"
+leaf clo-b8c2f3c90395ddff 8 "\x02:cause"
+leaf clo-b8c2f3c90395ddff 9 "vs.core/rt-kvmap-own"
+leaf clo-b8c2f3c90395ddff 10 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

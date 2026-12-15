@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.FormatterClosedException/__form0
+source src/java/util/FormatterClosedException.vs
+span sha256:31985f6302d8cc83a50aa9601a4524ad1c36db737492c38dcc4ab026f2c81e20 249
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:1635fb270c07790434724a29f458bfc900f7dadbd553bd122f7c7e4e6ce42197 504 kind=0
+leaf meta.1 0 "java.util.FormatterClosedException"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

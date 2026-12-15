@@ -1,0 +1,15 @@
+vs-record 1
+name java.io.File/string-hash
+source src/java/io/File.vs
+span sha256:f3dacbb33c2c721473ea91e857575b9fbb42dbcad54bb0c54f0dbf6e88ab55c8 424
+module fn fn.wasm sha256:477d5112ad547c2befb5dd02df6d33fef844325063200e8f542f72eed0d55d53 675 kind=1 arity=65
+leaf fn 0 "clo-45a3775fff8aad26"
+leaf fn 1 "clo-45fa4f90b1723e26"
+leaf fn 2 "int"
+leaf fn 3 "lookup-value"
+leaf fn 4 "seq"
+leaf fn 5 "mapv"
+leaf fn 6 "mapcat"
+leaf fn 7 "reduce"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StringBuilder/content
+source src/java/lang/StringBuilder.vs
+span sha256:71639e902556ceb3610202e6c147cf82cc4223a16f0b2c055cc4088d5163ef9d 41
+module fn fn.wasm sha256:fc43776a4ed412574d813e536c090b70fe674a70b7d1b9975294a1de4b297c56 460 kind=1 arity=65
+leaf fn 0 "\x02:buf"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

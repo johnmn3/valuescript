@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.TreeSet/-range
+source src/java/util/TreeSet.vs
+span sha256:8a216fa08e865ddd9b04f7899cc68e3df9506539cc92afd5ddcea70b273d0f93 118
+module fn fn.wasm sha256:dce0138092712b0a5d873e69ca40de49acfe2b00db5a1949d8905cc181c67bf9 734 kind=1 arity=69
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.util.TreeMap"
+leaf fn 2 "\x02:state"
+leaf fn 3 "get"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "java.util.TreeMap/-range"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

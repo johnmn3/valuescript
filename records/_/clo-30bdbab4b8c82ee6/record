@@ -1,0 +1,22 @@
+vs-record 1
+name clo-30bdbab4b8c82ee6
+source src/java/io/PushbackReader.vs
+span sha256:bc3fe2e024998a011e21ffa8d32f9110f382b5a040f266d558be942d545dd06d 299
+module clo-30bdbab4b8c82ee6 clo-30bdbab4b8c82ee6.wasm sha256:49c57f7fdbeb6737891435647909e04807e0464346c67c63ebd32d709b1f42fa 782 kind=1 cid=clo-30bdbab4b8c82ee6 capc=0 argc=1 arity=65
+leaf clo-30bdbab4b8c82ee6 0 "\x02:st"
+leaf clo-30bdbab4b8c82ee6 1 "\x02:vs-type"
+leaf clo-30bdbab4b8c82ee6 2 "java.lang.IllegalArgumentException"
+leaf clo-30bdbab4b8c82ee6 3 "\x02:message"
+leaf clo-30bdbab4b8c82ee6 4 "size <= 0"
+leaf clo-30bdbab4b8c82ee6 5 "\x02:cause"
+leaf clo-30bdbab4b8c82ee6 6 "vs.core/rt-kvmap-own"
+leaf clo-30bdbab4b8c82ee6 7 "throw-error"
+leaf clo-30bdbab4b8c82ee6 8 "\x02:in"
+leaf clo-30bdbab4b8c82ee6 9 "\x02:pb"
+leaf clo-30bdbab4b8c82ee6 10 "\x02:size"
+leaf clo-30bdbab4b8c82ee6 11 "\x02:closed"
+leaf clo-30bdbab4b8c82ee6 12 "atom"
+leaf clo-30bdbab4b8c82ee6 13 "java.io.PushbackReader"
+leaf clo-30bdbab4b8c82ee6 14 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

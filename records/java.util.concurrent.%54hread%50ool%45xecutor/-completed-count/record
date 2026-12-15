@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/-completed-count
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:742594dc8ad714cf5f9533f96a9140952940792d8a8860a3f96bda7bfc250e93 119
+module fn fn.wasm sha256:ce2811be72d05a69cebcda401f1b93945858a62a725469c05c2f3ca99b57cbaf 728 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:done"
+leaf fn 4 "java.util.concurrent.FutureTask/-settled?"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "\x02:tasks"
+leaf fn 7 "filter"
+leaf fn 8 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

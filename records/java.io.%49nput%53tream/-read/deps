@@ -1,0 +1,10 @@
+=
+clojure.core/get
+count
+java.io.InputStream/-fill-array!
+java.io.InputStream/-read-bytes
+java.io.Reader/-check-range
+nil?
+vs.core/rt-map?
+vs.interop/invoke
+vs.macros/defn-core

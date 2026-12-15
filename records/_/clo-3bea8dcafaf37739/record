@@ -1,0 +1,9 @@
+vs-record 1
+name clo-3bea8dcafaf37739
+source src/java/io/FileOutputStream.vs
+span sha256:cd6d648a1a0461e69483a579cdc9c9978bb03e4a84f6fecb247481a3a88ae06c 970
+module clo-3bea8dcafaf37739 clo-3bea8dcafaf37739.wasm sha256:8f07395dbfafff6d99674d128779bbc68733ce2d094fa1d19fe2e70d3ed9f1e5 499 kind=1 cid=clo-3bea8dcafaf37739 capc=0 argc=1 arity=65
+leaf clo-3bea8dcafaf37739 0 "java.io.FileOutputStream"
+leaf clo-3bea8dcafaf37739 1 "vs.interop/construct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

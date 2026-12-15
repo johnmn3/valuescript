@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.Thread/-run-future
+source src/java/lang/Thread.vs
+span sha256:e4cffa0763d302db38a192acdb7088449f7e9cf249a02d3628c3d4ce4290b218 106
+module fn fn.wasm sha256:573a655f6e03435bab753c9d461cc8acd877018e16ebf54065d9d90ac5072086 738 kind=1 arity=65
+leaf fn 0 "\x02:run"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "future?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

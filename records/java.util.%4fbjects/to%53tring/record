@@ -1,0 +1,42 @@
+vs-record 1
+name java.util.Objects/toString
+source src/java/util/Objects.vs
+span sha256:2e05bf34665a917cc977d1436b294eaa59f7474309d7b210e6d19e3270a36d8f 99
+module fn fn.wasm sha256:75cfe583a84fff248df2f7291fddc33755257fcae75fa4de97e8a9377c009e18 1523 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:eb17199a05bfe9daca435c81625e32a69187d8ca4d7e66e16d536e229ba9977a 1693 kind=1 arity=66
+leaf fn 0 "null"
+leaf fn 1 "string?"
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 "#"
+leaf fn 4 "toString"
+leaf fn 5 "str"
+leaf fn 6 "vs.interop/-methods"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "contains?"
+leaf fn 10 "get"
+leaf fn 11 "vs.interop/find-method*"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 0 "null"
+leaf fn.1 1 "string?"
+leaf fn.1 2 "vs.interop/class-name-of"
+leaf fn.1 3 "#"
+leaf fn.1 4 "toString"
+leaf fn.1 5 "str"
+leaf fn.1 6 "vs.interop/-methods"
+leaf fn.1 7 "lookup-value"
+leaf fn.1 8 "deref"
+leaf fn.1 9 "contains?"
+leaf fn.1 10 "get"
+leaf fn.1 11 "vs.interop/find-method*"
+leaf fn.1 12 "vs.core/rt-win-open"
+leaf fn.1 13 "vs.core/rt-win-q1"
+leaf fn.1 14 "vs.core/rt-win-q2"
+leaf fn.1 15 "assoc"
+leaf fn.1 16 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

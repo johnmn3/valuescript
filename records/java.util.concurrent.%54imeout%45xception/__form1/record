@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.concurrent.TimeoutException/__form1
+source src/java/util/concurrent/TimeoutException.vs
+span sha256:4a1156e7e5dc7e3eabfd4c1d2d0bcc353e3dea45659d4ee425148c689a2accf8 110
+module meta meta.wasm sha256:5db028132779f157e54744a68a67f3042a1a181bd6d276151b461c6a4ccecda2 570 kind=0
+leaf meta 0 "java.util.concurrent.TimeoutException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Exception"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

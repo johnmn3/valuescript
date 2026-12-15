@@ -1,0 +1,12 @@
+vs-record 1
+name clojure.java.io/copy-bytes
+source src/clojure/java/io.vs
+span sha256:347b5f823d078d175e1a1aaa690d7d2f9fc2c0f0631f6772ed7729cf2016abd3 179
+module fn fn.wasm sha256:d506d8bfaa2c3ad365ed49104fa75536740122c0c529304a2e50e41599244d34 867 kind=1 arity=67
+leaf fn 0 "\x02:buffer-size"
+leaf fn 1 "get"
+leaf fn 2 "-readBytes"
+leaf fn 3 "vs.interop/invoke"
+leaf fn 4 "write"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+fn?
+map?
+nil?
+not
+str
+vs.interop/class-name-of
+vs.interop/find-method
+vs.interop/invoke
+vs.interop/throw!
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

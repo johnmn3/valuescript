@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.BufferedInputStream/__form2
+source src/java/io/BufferedInputStream.vs
+span sha256:c95bc61f2dd5bba34f6559a136cba47fc0d38b2e8700f24ee0297ca0b43c3c78 515
+module meta meta.wasm sha256:2e60a7b83009d1aa418f2132c17ac5212319f482dd4396aa362551084186c996 491 kind=0
+leaf meta 0 "java.io.BufferedInputStream/fill"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

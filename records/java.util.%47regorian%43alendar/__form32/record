@@ -1,0 +1,121 @@
+vs-record 1
+name java.util.GregorianCalendar/__form32
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module meta meta.wasm sha256:629dd1faa2c3d8a62cfef3c3ba2316d1966759b66afb804f497b167a61c98d41 4074 kind=0
+leaf meta 0 "java.util.GregorianCalendar"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.Calendar"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-4529515541843af8"
+leaf meta 6 "clo-97cdd869dd969b83"
+leaf meta 7 "clo-28eb16fa68b445bd"
+leaf meta 8 "clo-599d057eb60a5153"
+leaf meta 9 "clo-d1559d1fc7ee2e6f"
+leaf meta 10 "clo-2ba4f8c71d610b13"
+leaf meta 11 "cons"
+leaf meta 12 "make-arity-fn"
+leaf meta 13 "\x02:methods"
+leaf meta 14 "get"
+leaf meta 15 "clo-8c0f0141ce0cdf3f"
+leaf meta 16 "set"
+leaf meta 17 "clo-20b61f01a307b3eb"
+leaf meta 18 "clo-e5749ec637b9f1a8"
+leaf meta 19 "clo-49189f5b5386e77d"
+leaf meta 20 "clo-f331e6da09e1dbec"
+leaf meta 21 "add"
+leaf meta 22 "clo-4cdb9d5427257842"
+leaf meta 23 "roll"
+leaf meta 24 "clo-cfa3a6231996e67e"
+leaf meta 25 "clear"
+leaf meta 26 "clo-bb02db8aeb156625"
+leaf meta 27 "clo-b94eb311871dce55"
+leaf meta 28 "isSet"
+leaf meta 29 "clo-472b819497f885b0"
+leaf meta 30 "getTime"
+leaf meta 31 "clo-bd45f6ab5a1fe3ae"
+leaf meta 32 "setTime"
+leaf meta 33 "clo-d95790ce23d2cc63"
+leaf meta 34 "getTimeInMillis"
+leaf meta 35 "clo-83c83ab9156aa552"
+leaf meta 36 "setTimeInMillis"
+leaf meta 37 "clo-c6a3ec0316cd287f"
+leaf meta 38 "getTimeZone"
+leaf meta 39 "clo-4122c4121ec8d306"
+leaf meta 40 "setTimeZone"
+leaf meta 41 "clo-c2c01ab9209b3e50"
+leaf meta 42 "isLenient"
+leaf meta 43 "clo-e273ae0284aa7e62"
+leaf meta 44 "setLenient"
+leaf meta 45 "clo-07a36101dd19de38"
+leaf meta 46 "getFirstDayOfWeek"
+leaf meta 47 "clo-1b06cfcb0a34b9a4"
+leaf meta 48 "setFirstDayOfWeek"
+leaf meta 49 "clo-57a62f33bdaffb1b"
+leaf meta 50 "getMinimalDaysInFirstWeek"
+leaf meta 51 "clo-c14207496be21a8b"
+leaf meta 52 "setMinimalDaysInFirstWeek"
+leaf meta 53 "clo-edb586f9767fc960"
+leaf meta 54 "getMinimum"
+leaf meta 55 "clo-3f2f6e3d8a0f6c9b"
+leaf meta 56 "getMaximum"
+leaf meta 57 "clo-b93798397dde999d"
+leaf meta 58 "getGreatestMinimum"
+leaf meta 59 "getLeastMaximum"
+leaf meta 60 "clo-b57bf14898ed47eb"
+leaf meta 61 "getActualMinimum"
+leaf meta 62 "getActualMaximum"
+leaf meta 63 "clo-20541f1a2e497ead"
+leaf meta 64 "isLeapYear"
+leaf meta 65 "clo-e4edded75b2030dd"
+leaf meta 66 "getWeekYear"
+leaf meta 67 "clo-9c5816203ff18d03"
+leaf meta 68 "isWeekDateSupported"
+leaf meta 69 "clo-66d4407855536914"
+leaf meta 70 "getCalendarType"
+leaf meta 71 "clo-85caac4934e9d8f1"
+leaf meta 72 "getDisplayName"
+leaf meta 73 "clo-bb2eafb8503d29eb"
+leaf meta 74 "getGregorianChange"
+leaf meta 75 "clo-efc0abb98c1f833c"
+leaf meta 76 "before"
+leaf meta 77 "clo-33125fcc22b4604f"
+leaf meta 78 "after"
+leaf meta 79 "clo-b38e223b0a754859"
+leaf meta 80 "compareTo"
+leaf meta 81 "clo-30f333c80d99ae23"
+leaf meta 82 "equals"
+leaf meta 83 "clo-c3b38a2104039e47"
+leaf meta 84 "hashCode"
+leaf meta 85 "clo-6adb3b66bb9d9dc0"
+leaf meta 86 "clone"
+leaf meta 87 "clo-7551b343cf24dd1d"
+leaf meta 88 "toString"
+leaf meta 89 "clo-1d3524172cd40150"
+leaf meta 90 "toInstant"
+leaf meta 91 "clo-ae392bca9f291810"
+leaf meta 92 "toZonedDateTime"
+leaf meta 93 "clo-ddb9c29baa1747bf"
+leaf meta 94 "vs.core/rt-kvmap-own"
+leaf meta 95 "vs.interop/register-class!"
+inline java.util.Date/-date
+inline java.util.GregorianCalendar/-at-local
+inline java.util.GregorianCalendar/-calendar
+inline java.util.GregorianCalendar/-check-field
+inline java.util.GregorianCalendar/-display-name
+inline java.util.GregorianCalendar/-equals
+inline java.util.GregorianCalendar/-fields-of
+inline java.util.GregorianCalendar/-get
+inline java.util.GregorianCalendar/-millis
+inline java.util.GregorianCalendar/-week-number
+inline java.util.GregorianCalendar/-zone?
+inline java.util.TimeZone/-days-from-civil
+inline java.util.TimeZone/-leap-year?
+inline java.util.TimeZone/-month-length
+inline java.util.TimeZone/-utc-of-local
+inline java.util.TimeZone/getDefault
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

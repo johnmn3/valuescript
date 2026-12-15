@@ -1,0 +1,18 @@
+vs-record 1
+name clo-1bd4038e64b18a53
+source src/java/io/PrintWriter.vs
+span sha256:4b2d0d2314b1ac01858af7e133a18c131c68ddb1c608d803b9db65d98c6d90d8 1475
+module clo-1bd4038e64b18a53 clo-1bd4038e64b18a53.wasm sha256:6f0cbbfd2e995e6fef77bc0b89a3291ec10214f8d2bdaf61a8a57dfb82b1c3ff 1171 kind=1 cid=clo-1bd4038e64b18a53 capc=0 argc=2 arity=66
+leaf clo-1bd4038e64b18a53 0 "number?"
+leaf clo-1bd4038e64b18a53 1 "char"
+leaf clo-1bd4038e64b18a53 2 "null"
+leaf clo-1bd4038e64b18a53 3 "string?"
+leaf clo-1bd4038e64b18a53 4 "map?"
+leaf clo-1bd4038e64b18a53 5 "\x02:vs-type"
+leaf clo-1bd4038e64b18a53 6 "get"
+leaf clo-1bd4038e64b18a53 7 "toString"
+leaf clo-1bd4038e64b18a53 8 "vs.interop/invoke"
+leaf clo-1bd4038e64b18a53 9 "str"
+leaf clo-1bd4038e64b18a53 10 "java.io.PrintWriter/out-str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

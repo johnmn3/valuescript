@@ -1,0 +1,14 @@
+vs-record 1
+name clo-43d8ac598c99976d
+source src/java/io/PushbackReader.vs
+span sha256:05895b99af61dddc7105550dba9b2702ea393d1c0c2573a6257fe4b07ae2c4cb 1123
+module clo-43d8ac598c99976d clo-43d8ac598c99976d.wasm sha256:d697323cf87935af5211cf1e5dec2706d0ed3930f32eca71bd7cd9e59c791d39 621 kind=1 cid=clo-43d8ac598c99976d capc=0 argc=2 arity=66
+leaf clo-43d8ac598c99976d 0 "\x02:vs-type"
+leaf clo-43d8ac598c99976d 1 "java.io.IOException"
+leaf clo-43d8ac598c99976d 2 "\x02:message"
+leaf clo-43d8ac598c99976d 3 "mark/reset not supported"
+leaf clo-43d8ac598c99976d 4 "\x02:cause"
+leaf clo-43d8ac598c99976d 5 "vs.core/rt-kvmap-own"
+leaf clo-43d8ac598c99976d 6 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

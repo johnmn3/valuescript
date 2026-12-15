@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/__form5
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:77d8cbf431a185f7c9ad18a3c06b901c5bb6c36087f3eb7d39fb9cdc4426913c 104
+module meta meta.wasm sha256:a33f6cd0b4eb390ea95be06b5aa872bfa4afa9377d81587fc2062dc8f13afae3 512 kind=0
+leaf meta 0 "java.util.concurrent.CompletableFuture/-cancellation?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -6,4 +6,4 @@ module clo-a317991fbb62e5c5 clo-a317991fbb62e5c5.wasm sha256:0d4a7d4959fc6d05c8a
 leaf clo-a317991fbb62e5c5 0 "vs.core/rt-get-door"
 leaf clo-a317991fbb62e5c5 1 "vs.core/prog--get--2"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

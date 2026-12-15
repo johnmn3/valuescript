@@ -1,0 +1,21 @@
+vs-record 1
+name java.io.StringWriter/-text
+source src/java/io/StringWriter.vs
+span sha256:d2eb6934f5cae4fbf4f5f4fc1aab016b8d5496bbba9a86a63eff8c05120b16b1 302
+module fn fn.wasm sha256:191120ffce4ce0480268bb2c2764a42e23578874cdf96e1c8a42dcfff619744f 867 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:parts"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 ""
+leaf fn 7 "first"
+leaf fn 8 "str"
+leaf fn 9 "lookup-value"
+leaf fn 10 "apply"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "zipmap"
+leaf fn 13 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

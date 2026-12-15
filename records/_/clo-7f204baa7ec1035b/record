@@ -1,0 +1,20 @@
+vs-record 1
+name clo-7f204baa7ec1035b
+source src/java/util/StringJoiner.vs
+span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
+module clo-7f204baa7ec1035b clo-7f204baa7ec1035b.wasm sha256:767c7b20a84b53caeb0cce5d3476957a13e09fa00415f27af8bc24981be0e007 699 kind=1 cid=clo-7f204baa7ec1035b capc=0 argc=1 arity=65
+leaf clo-7f204baa7ec1035b 0 "\x02:state"
+leaf clo-7f204baa7ec1035b 1 "\x02:delim"
+leaf clo-7f204baa7ec1035b 2 "str"
+leaf clo-7f204baa7ec1035b 3 "\x02:prefix"
+leaf clo-7f204baa7ec1035b 4 ""
+leaf clo-7f204baa7ec1035b 5 "\x02:suffix"
+leaf clo-7f204baa7ec1035b 6 "\x02:parts"
+leaf clo-7f204baa7ec1035b 7 "\x02:empty"
+leaf clo-7f204baa7ec1035b 8 "vs.core/rt-kvmap-own"
+leaf clo-7f204baa7ec1035b 9 "atom"
+leaf clo-7f204baa7ec1035b 10 "\x02:vs-type"
+leaf clo-7f204baa7ec1035b 11 "java.util.StringJoiner"
+leaf clo-7f204baa7ec1035b 12 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

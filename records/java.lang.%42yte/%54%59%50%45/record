@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Byte/TYPE
+source src/java/lang/Byte.vs
+span sha256:e6bedbd0be7aad93cfa778f1031385c99825b2b871abeaa2d068bd59878c6794 31
+module value value.wasm sha256:fe1340e96ad75b68c43ace2c8ea932a8357a00f1712544685098a035d1f2ff18 549 kind=2
+leaf value 0 "java.lang.Byte/TYPE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "java.lang.Class"
+leaf value 3 "\x02:name"
+leaf value 4 "byte"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "vs.core/rt-def-set!"
+inline vs.interop/class-for
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

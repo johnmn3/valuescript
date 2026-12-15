@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.Objects/compare
+source src/java/util/Objects.vs
+span sha256:890758bb7bb84b9a9581824d78e0906a8456c349897810c20f45d36f4bc19c42 172
+module fn fn.wasm sha256:1bf0bdadf2403bef4eb80d24b469fd17ba03693956dd32489778e24a04c0cc62 1016 kind=1 arity=67
+leaf fn 0 "identical?"
+leaf fn 1 "fn?"
+leaf fn 2 "compare"
+leaf fn 3 "vs.interop/invoke"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

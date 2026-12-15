@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.function.Predicate/-test
+source src/java/util/function/Predicate.vs
+span sha256:97cbea0859e9882fde2fc4987b48bc9a91e6cf451ec7b6c2c9a9bba35ef92a4c 296
+module fn fn.wasm sha256:71170431f9c3b6a0ad7792eb3d44b22a35f1c17b74c9d82021c8cf250e4a3693 951 kind=1 arity=66
+leaf fn 0 "fn?"
+leaf fn 1 "boolean"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "java.util.function.Predicate"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x02:fn"
+leaf fn 8 "test"
+leaf fn 9 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-29d2a387a1598618
+source src/java/util/Vector.vs
+span sha256:8142ff167d32bd4a3fa6b19d6de723062243bc05c2b7e88991e7cf421b883df2 860
+module clo-29d2a387a1598618 clo-29d2a387a1598618.wasm sha256:0d55a6efefcce66925acc8174c4b48a29e8b5dec4f5702b6fb38d789d051bd4b 554 kind=1 cid=clo-29d2a387a1598618 capc=0 argc=2 arity=66
+leaf clo-29d2a387a1598618 0 "java.util.AbstractList/-methods"
+leaf clo-29d2a387a1598618 1 "lookup-value"
+leaf clo-29d2a387a1598618 2 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

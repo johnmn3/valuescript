@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c91421f3db6d23ca
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-c91421f3db6d23ca clo-c91421f3db6d23ca.wasm sha256:cdb0d85bee12361089847a661565484f22319caa7f868db1a6bb60c39d05ae8b 477 kind=1 cid=clo-c91421f3db6d23ca capc=0 argc=1 arity=65
+leaf clo-c91421f3db6d23ca 0 "\x02:path"
+leaf clo-c91421f3db6d23ca 1 "get"
+leaf clo-c91421f3db6d23ca 2 "java.io.File/-lexical"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

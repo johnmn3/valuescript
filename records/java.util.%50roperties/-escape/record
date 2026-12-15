@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.Properties/-escape
+source src/java/util/Properties.vs
+span sha256:e2df8a78e960867321985b1ab28c574d3c992fde7004f7565cae47a3420f41ab 498
+module fn fn.wasm sha256:7ccfcf6992a2b09898100e55894066be0a8ef80f4c64fcc58a9adbf8c392a513 650 kind=1 arity=66
+leaf fn 0 ""
+leaf fn 1 "clo-87fc45d5ed83a528"
+leaf fn 2 "str"
+leaf fn 3 "lookup-value"
+leaf fn 4 "map"
+leaf fn 5 "map-indexed"
+leaf fn 6 "clojure.string/join"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

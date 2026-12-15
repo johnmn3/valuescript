@@ -3,7 +3,7 @@ name cohost.io/append-buf-in-place!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:29c3d0a36c636c0cbdfbb9459622e657bfc5158e05b85bc135602dc80aac5245 642
 module meta meta.wasm sha256:039ef4b959dedcb7aa8c6a0a61e695c405d26062d366dacc4dfb464f491c2f99 1199 kind=0
-module fn fn.wasm sha256:20fe03eb1d04769bac76ba87e604b9fec275d11e55869fd4246867ba0e793bda 746 kind=1 arity=67
+module fn fn.wasm sha256:7a1323a61c0af854197e5d4568e061817e42ea2b5aaef640e50cb77de897eef1 782 kind=1 arity=67
 leaf meta 0 "cohost.io/append-buf-in-place!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,14 +24,16 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.interop/java-str"
-leaf fn 1 "deref"
-leaf fn 2 "vs.core/rt-get-door"
-leaf fn 3 "vs.core/prog--get--2"
-leaf fn 4 "update"
-leaf fn 5 "lookup-value"
-leaf fn 6 "cohost.io/text-buf-append"
-leaf fn 7 "make-fn-value"
-leaf fn 8 "swap!"
+leaf fn 0 "cons"
+leaf fn 1 "seq-rest"
+leaf fn 2 "vs.interop/java-str"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "update"
+leaf fn 7 "lookup-value"
+leaf fn 8 "cohost.io/text-buf-append"
+leaf fn 9 "make-fn-value"
+leaf fn 10 "swap!"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

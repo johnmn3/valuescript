@@ -6,4 +6,4 @@ module clo-135644b83b3df3cd clo-135644b83b3df3cd.wasm sha256:1e78d056d9c4cc1af00
 leaf clo-135644b83b3df3cd 0 "clo-a909d84432d83487"
 leaf clo-135644b83b3df3cd 1 "cohost.core/every?"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

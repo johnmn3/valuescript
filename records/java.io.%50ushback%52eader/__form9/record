@@ -1,0 +1,22 @@
+vs-record 1
+name java.io.PushbackReader/__form9
+source src/java/io/PushbackReader.vs
+span sha256:bc3fe2e024998a011e21ffa8d32f9110f382b5a040f266d558be942d545dd06d 299
+module meta meta.wasm sha256:96bce356553261834bc666f279c63bb91ae0d1a3ac7180a2714f3371c9621ecb 862 kind=0
+leaf meta 0 "java.io.PushbackReader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.FilterReader"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-30bdbab4b8c82ee6"
+leaf meta 6 "clo-7dba8d485c95520f"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "java.io.PushbackReader/-methods"
+leaf meta 11 "vs.core/rt-kvmap-own"
+leaf meta 12 "vs.interop/register-class!"
+inline java.io.PushbackReader/-state
+inline vs.interop/new-object
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.EOFException/__form0
+source src/java/io/EOFException.vs
+span sha256:eb56ab76736dce2de2a0ed446accc7ff080f8765f4106b9ceed367f1f7d545fa 274
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:143a0bcbdff83f37023465417d9939e327b7f582eaca95018dca5bf16aa6f85b 490 kind=0
+leaf meta.1 0 "java.io.EOFException"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

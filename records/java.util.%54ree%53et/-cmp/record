@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.TreeSet/-cmp
+source src/java/util/TreeSet.vs
+span sha256:3edc170acab1aae95f212134907376a947d8b45be9dd9da02457963624e5bcb7 43
+module fn fn.wasm sha256:2c790b60379c0e0c18e1232029eaf281c1b2a1b7ba684d2449ad1e08b0b4f6e9 479 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:cmp"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

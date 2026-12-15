@@ -1,0 +1,23 @@
+vs-record 1
+name clo-aaaaccf68a94c45c
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:be9c47b9d60c0a33f0834923355c8c8939f6fc1ff2f143d087c1a826c94f6504 1085
+module clo-aaaaccf68a94c45c clo-aaaaccf68a94c45c.wasm sha256:f650893a29d39d3243817ad92fd8f1d4e89cdfc4f3d7a3ee6917df78baf24d87 935 kind=1 cid=clo-aaaaccf68a94c45c capc=0 argc=2 arity=66
+leaf clo-aaaaccf68a94c45c 0 "write"
+leaf clo-aaaaccf68a94c45c 1 "\x02:st"
+leaf clo-aaaaccf68a94c45c 2 "get"
+leaf clo-aaaaccf68a94c45c 3 "deref"
+leaf clo-aaaaccf68a94c45c 4 "\x02:parts"
+leaf clo-aaaaccf68a94c45c 5 "count"
+leaf clo-aaaaccf68a94c45c 6 "values-equal"
+leaf clo-aaaaccf68a94c45c 7 ""
+leaf clo-aaaaccf68a94c45c 8 "first"
+leaf clo-aaaaccf68a94c45c 9 "bytes"
+leaf clo-aaaaccf68a94c45c 10 "lookup-value"
+leaf clo-aaaaccf68a94c45c 11 "apply"
+leaf clo-aaaaccf68a94c45c 12 "vs.core/rt-vec-lit"
+leaf clo-aaaaccf68a94c45c 13 "assoc"
+leaf clo-aaaaccf68a94c45c 14 "reset!"
+leaf clo-aaaaccf68a94c45c 15 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

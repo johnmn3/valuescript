@@ -1,0 +1,16 @@
+vs-record 1
+name clo-cfceebb18ee519ea
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-cfceebb18ee519ea clo-cfceebb18ee519ea.wasm sha256:40a242bd0ab87390a124967d9f970e383b65dd0740fdd941b8d71687946e1162 1027 kind=1 cid=clo-cfceebb18ee519ea capc=0 argc=1 arity=65
+leaf clo-cfceebb18ee519ea 0 "\x02:path"
+leaf clo-cfceebb18ee519ea 1 "get"
+leaf clo-cfceebb18ee519ea 2 "/"
+leaf clo-cfceebb18ee519ea 3 "clojure.string/last-index-of"
+leaf clo-cfceebb18ee519ea 4 "values-equal"
+leaf clo-cfceebb18ee519ea 5 ""
+leaf clo-cfceebb18ee519ea 6 "subs"
+leaf clo-cfceebb18ee519ea 7 "."
+leaf clo-cfceebb18ee519ea 8 "clojure.string/starts-with?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

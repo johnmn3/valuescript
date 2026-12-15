@@ -1,0 +1,55 @@
+vs-record 1
+name java.io.InputStream/__form11
+source src/java/io/InputStream.vs
+span sha256:406f903f36ad4e3e960af78f33090010f7a7bafe79eecd93670d8d980fbdd209 1303
+module meta meta.wasm sha256:f372c8c31bfc9c5cea3395bfd4b05e9eae9d2cdeba09617d9f34f8dffbf4c0fc 1737 kind=0
+leaf meta 0 "java.io.InputStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.io.Closeable"
+leaf meta 6 "vs.core/rt-vec-lit"
+leaf meta 7 "-readBytes"
+leaf meta 8 "clo-2bb5ef5809e916bc"
+leaf meta 9 "-available"
+leaf meta 10 "clo-7cafbc003dad45c3"
+leaf meta 11 "read"
+leaf meta 12 "java.io.InputStream/-read"
+leaf meta 13 "make-fn-value"
+leaf meta 14 "readAllBytes"
+leaf meta 15 "clo-3b4766d823e8fc14"
+leaf meta 16 "readNBytes"
+leaf meta 17 "clo-881c2aad3a6f9c24"
+leaf meta 18 "clo-8e0a9cad2ff5d45a"
+leaf meta 19 "cons"
+leaf meta 20 "make-arity-fn"
+leaf meta 21 "skip"
+leaf meta 22 "java.io.InputStream/-skip"
+leaf meta 23 "skipNBytes"
+leaf meta 24 "clo-b8c2f3c90395ddff"
+leaf meta 25 "available"
+leaf meta 26 "clo-5612fd805163a3eb"
+leaf meta 27 "markSupported"
+leaf meta 28 "clo-e96a4f9622b37fa4"
+leaf meta 29 "mark"
+leaf meta 30 "clo-6baba6b882358aef"
+leaf meta 31 "reset"
+leaf meta 32 "clo-0ceb72d327bdefc8"
+leaf meta 33 "transferTo"
+leaf meta 34 "java.io.InputStream/-transfer-to"
+leaf meta 35 "close"
+leaf meta 36 "clo-49ad854500a09c95"
+leaf meta 37 "vs.core/rt-kvmap-own"
+leaf meta 38 "zipmap"
+leaf meta 39 "vs.interop/register-class!"
+inline java.io.InputStream/-fill-array!
+inline java.io.InputStream/-read-all
+inline java.io.InputStream/-read-n
+inline java.io.InputStream/-skip
+inline java.io.InputStream/-st
+inline java.io.Reader/-check-range
+inline java.io.Reader/-closed!
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

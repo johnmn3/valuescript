@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.File/-fnf
+source src/java/io/File.vs
+span sha256:d0115442122b96233c9737e325677ad9543fa2d7546d5ab727248f914623a9cc 177
+module fn fn.wasm sha256:476b3b99ffb23a45fc94ae0dfb0d165252688775b0c11136944ed288b37a123d 726 kind=1 arity=66
+leaf fn 0 " ("
+leaf fn 1 "java.io.File/-reasons"
+leaf fn 2 "lookup-value"
+leaf fn 3 "error "
+leaf fn 4 "str"
+leaf fn 5 "get"
+leaf fn 6 ")"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.io.FileNotFoundException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

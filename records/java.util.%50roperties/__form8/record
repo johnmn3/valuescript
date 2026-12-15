@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Properties/__form8
+source src/java/util/Properties.vs
+span sha256:98528cabd539de2fbc74f9b6dcf2be98fcedffd6dbe14b1f9ab16499d9f1fa04 263
+module meta meta.wasm sha256:9cdd87dc4be8f2ec7501781260456933d7615c0f93bdc8e2d8542680766398e1 489 kind=0
+leaf meta 0 "java.util.Properties/-read-all"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

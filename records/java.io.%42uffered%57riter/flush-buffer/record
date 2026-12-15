@@ -1,0 +1,36 @@
+vs-record 1
+name java.io.BufferedWriter/flush-buffer
+source src/java/io/BufferedWriter.vs
+span sha256:658634470437e5fec32cd2d5116195a27a52529cf1d7b83ca86ad762d5576da9 255
+module fn fn.wasm sha256:a1c39c0d6cfd3bac193c13112ff792b3d524de9a266f9078530eadac802c5dc2 1428 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-stream?"
+leaf fn 4 "vs.core/rt-stream-ref"
+leaf fn 5 "vs.core/prog-h-writer-text"
+leaf fn 6 "vs.core/rt-stream-new"
+leaf fn 7 "vs.core/rt-stream-set!"
+leaf fn 8 "reset!"
+leaf fn 9 "nth"
+leaf fn 10 "java.io.File/-hwrite"
+leaf fn 11 "values-not-equal"
+leaf fn 12 "java.io.File/-reasons"
+leaf fn 13 "lookup-value"
+leaf fn 14 "error "
+leaf fn 15 "str"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "java.io.IOException"
+leaf fn 18 "\x02:message"
+leaf fn 19 "\x02:cause"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "throw-error"
+leaf fn 22 "\x02:n"
+leaf fn 23 "\x02:parts"
+leaf fn 24 "assoc"
+leaf fn 25 "\x02:out"
+leaf fn 26 "write"
+leaf fn 27 "apply"
+leaf fn 28 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name java.net.UnknownHostException/__form1
+source src/java/net/UnknownHostException.vs
+span sha256:6bb16f95ef241e1936699fdeb54d0cb488869c4fd7629fed6032e5d9044fb5a9 97
+module meta meta.wasm sha256:c2e063526c0ea74344c9558dab5f249345d4951043c4e92cffe02be6d6c0fc55 562 kind=0
+leaf meta 0 "java.net.UnknownHostException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.io.IOException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

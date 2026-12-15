@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Runtime/getRuntime
+source src/java/lang/Runtime.vs
+span sha256:7bc510396fd9000c6ed79220cbd06bd76e2b3dd45bf5c8b8be9e69eee9221314 32
+module fn fn.wasm sha256:cfb876964394c244b1b8a213b2885115ea1cb7d885e74015a5ab9293a39a7834 456 kind=1 arity=64
+leaf fn 0 "java.lang.Runtime/the-runtime"
+leaf fn 1 "lookup-value"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

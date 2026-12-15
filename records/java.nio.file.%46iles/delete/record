@@ -1,0 +1,33 @@
+vs-record 1
+name java.nio.file.Files/delete
+source src/java/nio/file/Files.vs
+span sha256:6d27f9b8a74e6f6f702382eccd914c9c4a5ca4835f67c6d2a7fa25da8eca5129 197
+module fn fn.wasm sha256:d17df1773347d6e19cf0ee0828356c27ced2059a648793d1b99228043e6df9bf 2244 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "sun.nio.fs.UnixPath"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "values-equal"
+leaf fn 5 "string?"
+leaf fn 6 "java.nio.file.Path/-normalize"
+leaf fn 7 "\x02:path"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "java.io.File"
+leaf fn 10 "java.lang.NullPointerException"
+leaf fn 11 "\x02:message"
+leaf fn 12 "path is null"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.interop/class-name-of"
+leaf fn 16 " cannot be cast to class java.nio.file.Path"
+leaf fn 17 "str"
+leaf fn 18 "java.lang.ClassCastException"
+leaf fn 19 "java.io.File/-hstat"
+leaf fn 20 "number?"
+leaf fn 21 "java.nio.file.Files/fail"
+leaf fn 22 "\x02:type"
+leaf fn 23 "java.io.File/-arms?"
+leaf fn 24 "wasi/path-remove-directory"
+leaf fn 25 "wasi/path-unlink-file"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,20 @@
+vs-record 1
+name clojure.math/decrement-exact
+source src/clojure/math.vs
+span sha256:e9fd2e0b2f0fdcfbbeaabd14f63aced8882f2ef2428375f216da685283fe77d1 47
+module fn fn.wasm sha256:0ab79406622bc53e51ae4e018317f17e0b0876a485a0b62808bdd017f1746c18 838 kind=1 arity=65
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "No matching method "
+leaf fn 2 "decrementExact"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/num-subx"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.LinkedHashMap/-first-or-nil
+source src/java/util/LinkedHashMap.vs
+span sha256:debdb92db04ac571062be565a1a41870d34b3b423d1e49d8481d7fb509db88f9 63
+module fn fn.wasm sha256:4cd2b2507de3577ab071caef6f9ae383cd678eb93a9b66f04bab83f9db5db683 517 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "java.util.AbstractMap/-entries"
+leaf fn 4 "first"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.GregorianCalendar/__form9
+source src/java/util/GregorianCalendar.vs
+span sha256:24e34af1517a7d3bcf2bf125db82bff53ab1da3a486b74b9c064c84947ee7e10 107
+module meta meta.wasm sha256:1eb8f01a0758fe5473fb77788948a826e3b2b91b85003b97aceaed0828797655 499 kind=0
+leaf meta 0 "java.util.GregorianCalendar/-week-number"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

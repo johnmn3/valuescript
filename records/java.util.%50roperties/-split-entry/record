@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.Properties/-split-entry
+source src/java/util/Properties.vs
+span sha256:1eb75a30b0553a93ce33530519e4c8d511d54cb3f6392a4428dc39ecad928bb1 602
+module fn fn.wasm sha256:d031b7d83879f2e737803011b31a07c797998fc017b7840c3a44b6a8b43142f8 5653 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "subs"
+leaf fn 2 "\\"
+leaf fn 3 "values-equal"
+leaf fn 4 "="
+leaf fn 5 ":"
+leaf fn 6 " "
+leaf fn 7 "\x09"
+leaf fn 8 "\x0c"
+leaf fn 9 "set"
+leaf fn 10 "contains?"
+leaf fn 11 "min"
+leaf fn 12 "less-than"
+leaf fn 13 "greater-than"
+leaf fn 14 "identity"
+leaf fn 15 ""
+leaf fn 16 "t"
+leaf fn 17 "str"
+leaf fn 18 "n"
+leaf fn 19 "\x0a"
+leaf fn 20 "r"
+leaf fn 21 "\x0d"
+leaf fn 22 "f"
+leaf fn 23 "u"
+leaf fn 24 "less-or-equal"
+leaf fn 25 "java.util.Properties/-hex4"
+leaf fn 26 "char"
+leaf fn 27 "vs.core/rt-vec-lit"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

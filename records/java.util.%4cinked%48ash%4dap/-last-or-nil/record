@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.LinkedHashMap/-last-or-nil
+source src/java/util/LinkedHashMap.vs
+span sha256:6421ecddab282fe5038d9cc3536ec753bbab36d1e5c78b11d0ccaa56787515f8 61
+module fn fn.wasm sha256:9fc35580c2751d0eab77311ab983ec994ecb3600b16f9b7e5faa56514fd258b2 516 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "java.util.AbstractMap/-entries"
+leaf fn 4 "last"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

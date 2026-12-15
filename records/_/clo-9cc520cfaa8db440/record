@@ -1,0 +1,22 @@
+vs-record 1
+name clo-9cc520cfaa8db440
+source src/java/util/Optional.vs
+span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
+module clo-9cc520cfaa8db440 clo-9cc520cfaa8db440.wasm sha256:994b3f03362276d28de4423396496ad598644361eb1d2335730c51d8cb54ef61 1138 kind=1 cid=clo-9cc520cfaa8db440 capc=0 argc=2 arity=66
+leaf clo-9cc520cfaa8db440 0 "\x02:present"
+leaf clo-9cc520cfaa8db440 1 "get"
+leaf clo-9cc520cfaa8db440 2 "true?"
+leaf clo-9cc520cfaa8db440 3 "\x02:value"
+leaf clo-9cc520cfaa8db440 4 "fn?"
+leaf clo-9cc520cfaa8db440 5 "apply"
+leaf clo-9cc520cfaa8db440 6 "vs.interop/invoke"
+leaf clo-9cc520cfaa8db440 7 "\x02:vs-type"
+leaf clo-9cc520cfaa8db440 8 "java.lang.NullPointerException"
+leaf clo-9cc520cfaa8db440 9 "\x02:message"
+leaf clo-9cc520cfaa8db440 10 "\x02:cause"
+leaf clo-9cc520cfaa8db440 11 "vs.core/rt-kvmap-own"
+leaf clo-9cc520cfaa8db440 12 "throw-error"
+leaf clo-9cc520cfaa8db440 13 "java.util.Optional/-none"
+leaf clo-9cc520cfaa8db440 14 "lookup-value"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

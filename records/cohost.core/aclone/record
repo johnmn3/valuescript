@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/aclone
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:19717e7a183f64b76f32fd09394c2e1f5a3c5aed3e4d028f9061e11f1c8ce4cf 306
-module meta meta.wasm sha256:c94c6648596ae9a114c0bf7e8f2f4e9dbe3c8c05438e7e5bccc8ef868349f973 942 kind=0
+module meta meta.wasm sha256:aa77cb9683fcb6422e56742029776460c2d9822b90f3208d2ece47ea16a3fdf8 942 kind=0
 module fn fn.wasm sha256:35de1e719c13bbc0ab62ee824834414442dedef315eab4334b0f151c4432c9a2 500 kind=1 arity=65
 leaf meta 0 "cohost.core/aclone"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a clone of the Java array. Works on arrays of known\x0a  types."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-897a28aa173c4834"
+leaf meta 15 "clo-960df9eccb7a74b2"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
@@ -27,4 +27,4 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-aclone"
 leaf fn 1 "lookup-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

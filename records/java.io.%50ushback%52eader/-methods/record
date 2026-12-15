@@ -1,0 +1,28 @@
+vs-record 1
+name java.io.PushbackReader/-methods
+source src/java/io/PushbackReader.vs
+span sha256:05895b99af61dddc7105550dba9b2702ea393d1c0c2573a6257fe4b07ae2c4cb 1123
+module fn fn.wasm sha256:e7653936a8994f91cff2fde75655e9eeea7e29ea5600bd882b328a51536eeaa8 1117 kind=1 arity=64
+leaf fn 0 "-readChars"
+leaf fn 1 "java.io.PushbackReader/-read-chars"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "-ready"
+leaf fn 4 "clo-c33235ef62bf48d7"
+leaf fn 5 "read"
+leaf fn 6 "java.io.PushbackReader/-read"
+leaf fn 7 "unread"
+leaf fn 8 "java.io.PushbackReader/-unread"
+leaf fn 9 "ready"
+leaf fn 10 "skip"
+leaf fn 11 "java.io.PushbackReader/-skip"
+leaf fn 12 "markSupported"
+leaf fn 13 "clo-e96a4f9622b37fa4"
+leaf fn 14 "mark"
+leaf fn 15 "clo-43d8ac598c99976d"
+leaf fn 16 "reset"
+leaf fn 17 "clo-0ceb72d327bdefc8"
+leaf fn 18 "close"
+leaf fn 19 "clo-ae8cd98441f11fc4"
+leaf fn 20 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

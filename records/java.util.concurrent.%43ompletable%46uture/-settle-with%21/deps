@@ -1,0 +1,6 @@
+=
+first
+java.util.concurrent.CompletableFuture/-settle!
+java.util.concurrent.CompletableFuture/-wrap
+second
+vs.macros/defn-core

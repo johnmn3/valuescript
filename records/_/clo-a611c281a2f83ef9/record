@@ -1,0 +1,16 @@
+vs-record 1
+name clo-a611c281a2f83ef9
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-a611c281a2f83ef9 clo-a611c281a2f83ef9.wasm sha256:130e302a64d490577858a8db2d532984bfbb36af83a7e85c07b8eb89a10b34b4 1032 kind=1 cid=clo-a611c281a2f83ef9 capc=0 argc=1 arity=65
+leaf clo-a611c281a2f83ef9 0 "\x02:path"
+leaf clo-a611c281a2f83ef9 1 "get"
+leaf clo-a611c281a2f83ef9 2 "java.io.File/-hstat"
+leaf clo-a611c281a2f83ef9 3 "number?"
+leaf clo-a611c281a2f83ef9 4 "\x02:type"
+leaf clo-a611c281a2f83ef9 5 "values-equal"
+leaf clo-a611c281a2f83ef9 6 "java.io.File/-arms?"
+leaf clo-a611c281a2f83ef9 7 "wasi/path-remove-directory"
+leaf clo-a611c281a2f83ef9 8 "wasi/path-unlink-file"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

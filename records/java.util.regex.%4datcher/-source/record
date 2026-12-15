@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.regex.Matcher/-source
+source src/java/util/regex/Matcher.vs
+span sha256:25177bcd3a3cf7263ce3478db874cfc9c5c68c046e787e9be633deb72d2b89a9 26
+module fn fn.wasm sha256:f85ca2c7400137e71543f7aa9f78e6dac8ecef7e4c3b225ccfb47e8a59dbe418 432 kind=1 arity=65
+leaf fn 0 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

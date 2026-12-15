@@ -1,0 +1,27 @@
+vs-record 1
+name clojure.math/atan2
+source src/clojure/math.vs
+span sha256:9097255184e272cf93a1a239f5700b19ea3bdf9c9f8f99af854ba7f7316ba749 50
+module fn fn.wasm sha256:a544707eed67e26fdee7e95c80fce3a0aa40b6c167e9f9c6cc072e1d4de90802 1931 kind=1 arity=66
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.NullPointerException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "Cannot invoke \"java.lang.Number.doubleValue()\" because \"x\" is null"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "class "
+leaf fn 11 " cannot be cast to class java.lang.Number ("
+leaf fn 12 "java."
+leaf fn 13 "clojure.string/starts-with?"
+leaf fn 14 " and java.lang.Number are in module java.base of loader 'bootstrap')"
+leaf fn 15 "str"
+leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 17 "java.lang.ClassCastException"
+leaf fn 18 "java.lang.StrictMath/-atan2"
+leaf fn 19 "vs.core/rt-dbl"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

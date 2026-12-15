@@ -1,0 +1,18 @@
+vs-record 1
+name java.lang.Byte/__form13
+source src/java/lang/Byte.vs
+span sha256:7903558cf5bc12f9c92d044b2ffc4d95750b942339819b236ffc3218732790b4 173
+module meta meta.wasm sha256:7e41b2ce98598dcbc81112e890786b73a457b2d181737a84073c369aef5f3ceb 703 kind=0
+leaf meta 0 "java.lang.Byte"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Number"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.lang.Comparable"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-f203fe623dfe9cb9"
+leaf meta 8 "vs.core/rt-kvmap-own"
+leaf meta 9 "vs.interop/register-class!"
+inline java.lang.Number/number-arg!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.FileSystemException/__form2
+source src/java/nio/file/FileSystemException.vs
+span sha256:c1deda4f2863ac4d24be0ef0ce7a943024165ebcfec4305e29a6b8072d7fe471 189
+module meta meta.wasm sha256:0b37651cf5d48f90e78efa2f2a3336dc7d055006318aa01dcaac6a952acabc07 498 kind=0
+leaf meta 0 "java.nio.file.FileSystemException/-ctor"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

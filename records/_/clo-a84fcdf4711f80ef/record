@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a84fcdf4711f80ef
+source src/java/util/concurrent/atomic/AtomicBoolean.vs
+span sha256:7148846e10fbd3feaa107f70f432aec925c26dde6762a0e08e48c478a8080db0 1524
+module clo-a84fcdf4711f80ef clo-a84fcdf4711f80ef.wasm sha256:0b04780e90f0ea8b5a84e04937331c47f5cbe95e5634f09bfd9d502579d066e6 475 kind=1 cid=clo-a84fcdf4711f80ef capc=0 argc=1 arity=65
+leaf clo-a84fcdf4711f80ef 0 "\x02:value"
+leaf clo-a84fcdf4711f80ef 1 "get"
+leaf clo-a84fcdf4711f80ef 2 "deref"
+leaf clo-a84fcdf4711f80ef 3 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

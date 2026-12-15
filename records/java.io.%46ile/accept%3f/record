@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.File/accept?
+source src/java/io/File.vs
+span sha256:fb28fdb81997d7b111384c9093e5c80d8e10e39ecf77d69d4031a0b0c718ea06 104
+module fn fn.wasm sha256:42d09aff9a4cc097ed8278471411ab03106167315a8092efde17daaeb94af954 783 kind=1 arity=66
+leaf fn 0 "fn?"
+leaf fn 1 "accept"
+leaf fn 2 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

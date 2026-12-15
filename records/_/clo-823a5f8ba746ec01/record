@@ -1,0 +1,9 @@
+vs-record 1
+name clo-823a5f8ba746ec01
+source src/java/net/URISyntaxException.vs
+span sha256:8e8f8156717c9fc6d4ba72460d67c905aa3c871af910a61af3cf51a2239fecd4 442
+module clo-823a5f8ba746ec01 clo-823a5f8ba746ec01.wasm sha256:681dc1cd4c9e7017f9a52abc9d43f4731f589baafe949441bbfe44c2cb6f7bd9 447 kind=1 cid=clo-823a5f8ba746ec01 capc=0 argc=1 arity=65
+leaf clo-823a5f8ba746ec01 0 "\x02:index"
+leaf clo-823a5f8ba746ec01 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

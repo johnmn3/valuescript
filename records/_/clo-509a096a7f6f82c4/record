@@ -1,0 +1,14 @@
+vs-record 1
+name clo-509a096a7f6f82c4
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-509a096a7f6f82c4 clo-509a096a7f6f82c4.wasm sha256:7b26a9491aaa1078eef22f2bf78c5d0aa598466f9630980637de694a575cfded 904 kind=1 cid=clo-509a096a7f6f82c4 capc=0 argc=2 arity=66
+leaf clo-509a096a7f6f82c4 0 "\x02:path"
+leaf clo-509a096a7f6f82c4 1 "get"
+leaf clo-509a096a7f6f82c4 2 "java.io.File/-hlist"
+leaf clo-509a096a7f6f82c4 3 "number?"
+leaf clo-509a096a7f6f82c4 4 "vec"
+leaf clo-509a096a7f6f82c4 5 "clo-2f7f3a48904198f4"
+leaf clo-509a096a7f6f82c4 6 "filter"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

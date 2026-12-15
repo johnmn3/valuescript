@@ -3,9 +3,9 @@ name vacohost.core/update-in
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:97a01ba70474f19a7fe984ecff21a0a743b96e3928ea936a74220dd409b5f92f 699 kind=1 arity=68
-leaf fn 0 "clo-aaf5997e8cd771d6"
+module fn fn.wasm sha256:4131b68bb6ab725fc2ca2541c6e6dc3ac011a4b1b3b1f3a622bccb632c57e7da 699 kind=1 arity=68
+leaf fn 0 "clo-25a3931ac33cd09e"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "apply"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

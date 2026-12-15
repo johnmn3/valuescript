@@ -1,0 +1,14 @@
+vs-record 1
+name clo-82db8c539f87c84d
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-82db8c539f87c84d clo-82db8c539f87c84d.wasm sha256:ef363b8e7431a34ee21f1bbc6ca6a54c9c08499a4b799f066b68c08c13dc5db7 1017 kind=1 cid=clo-82db8c539f87c84d capc=0 argc=1 arity=65
+leaf clo-82db8c539f87c84d 0 "\x02:path"
+leaf clo-82db8c539f87c84d 1 "get"
+leaf clo-82db8c539f87c84d 2 "/"
+leaf clo-82db8c539f87c84d 3 "clojure.string/starts-with?"
+leaf clo-82db8c539f87c84d 4 ""
+leaf clo-82db8c539f87c84d 5 "values-equal"
+leaf clo-82db8c539f87c84d 6 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

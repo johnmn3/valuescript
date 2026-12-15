@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.GregorianCalendar/-first-week-start
+source src/java/util/GregorianCalendar.vs
+span sha256:21687de0d9113f3b948195369cc3d18f54fa5cf3e8afa451015ecf6a20a02ef1 195
+module fn fn.wasm sha256:55f11db30c4ce2b03c5838666098812a055a3dcf2b82a1a5a71c1dd1dfe757b6 878 kind=1 arity=67
+leaf fn 0 "mod"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-5af35642eb8e12a3
+source src/java/util/concurrent/FutureTask.vs
+span sha256:c2daf0ca1093c953a664a7ceb54ae84340318261d85d937ec93bc949e077f36f 444
+module clo-5af35642eb8e12a3 clo-5af35642eb8e12a3.wasm sha256:964b223acb1d88f3b524b0cfc39e95383d07115f90dfe4ebaca8a3a9d9a1eb9e 647 kind=1 cid=clo-5af35642eb8e12a3 capc=1 argc=0 arity=65
+leaf clo-5af35642eb8e12a3 0 "\x02:new"
+leaf clo-5af35642eb8e12a3 1 "\x02:running"
+leaf clo-5af35642eb8e12a3 2 "set"
+leaf clo-5af35642eb8e12a3 3 "\x02:state"
+leaf clo-5af35642eb8e12a3 4 "get"
+leaf clo-5af35642eb8e12a3 5 "deref"
+leaf clo-5af35642eb8e12a3 6 "\x02:status"
+leaf clo-5af35642eb8e12a3 7 "contains?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

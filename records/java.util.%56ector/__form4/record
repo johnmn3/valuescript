@@ -1,0 +1,25 @@
+vs-record 1
+name java.util.Vector/__form4
+source src/java/util/Vector.vs
+span sha256:19e25a2d8754e15a2aa173df8af195301cb25c0142be44816ea9c11ed83f7a9e 294
+module meta meta.wasm sha256:c563ff7924d85c39f6a246e4e5345c756449c80dbda1620134db4a66a3673b53 878 kind=0
+leaf meta 0 "java.util.Vector"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractList"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.List"
+leaf meta 5 "java.util.RandomAccess"
+leaf meta 6 "java.lang.Cloneable"
+leaf meta 7 "java.io.Serializable"
+leaf meta 8 "java.util.Collection"
+leaf meta 9 "java.lang.Iterable"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:ctor"
+leaf meta 12 "java.util.Vector/-ctor"
+leaf meta 13 "\x02:methods"
+leaf meta 14 "java.util.Vector/-legacy"
+leaf meta 15 "lookup-value"
+leaf meta 16 "vs.core/rt-kvmap-own"
+leaf meta 17 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

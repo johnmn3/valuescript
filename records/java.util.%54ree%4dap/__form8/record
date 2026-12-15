@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.TreeMap/__form8
+source src/java/util/TreeMap.vs
+span sha256:ed14e192c836bfee234a65b952f7f31dde5fe1a46c64870a42097346df166e3c 63
+module meta meta.wasm sha256:298c75a4e7108fe43eeef1bea8b17a2ca99b6c060cc72dcda957bab6078480b4 489 kind=0
+leaf meta 0 "java.util.TreeMap/-reverse-cmp"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

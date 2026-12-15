@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.GregorianCalendar/-week-of-year
+source src/java/util/GregorianCalendar.vs
+span sha256:04ae3dfa27867224359f82fa47250ee929d3112c0eabc795e695a87d925fcab0 502
+module fn fn.wasm sha256:132581152079852948e9a5eb9b04fb3b9d8db062dc82b174655a71bd77569162 6788 kind=1 arity=68
+leaf fn 0 "quot"
+leaf fn 1 "values-equal"
+leaf fn 2 "number-negative?"
+leaf fn 3 "mod"
+leaf fn 4 "greater-or-equal"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

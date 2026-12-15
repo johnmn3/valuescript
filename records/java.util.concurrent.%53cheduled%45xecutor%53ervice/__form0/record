@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.concurrent.ScheduledExecutorService/__form0
+source src/java/util/concurrent/ScheduledExecutorService.vs
+span sha256:df0864c2cd6d98804b67844e042bd7a5112c9e8d0b73501c51d12215a4915397 341
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:bb5fd10076e0b1896f5795f2b1d4b006d5607311f76bdd9e292879bfb48e6a00 515 kind=0
+leaf meta.1 0 "java.util.concurrent.ScheduledExecutorService"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

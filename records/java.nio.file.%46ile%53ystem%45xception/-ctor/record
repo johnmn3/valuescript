@@ -1,0 +1,11 @@
+vs-record 1
+name java.nio.file.FileSystemException/-ctor
+source src/java/nio/file/FileSystemException.vs
+span sha256:c1deda4f2863ac4d24be0ef0ce7a943024165ebcfec4305e29a6b8072d7fe471 189
+module fn fn.wasm sha256:ff63aee26620b3780c81376cc601b64d1a808be30b69104ad6361e3af83e9da4 634 kind=1 arity=65
+leaf fn 0 "clo-04fdd59952a01656"
+leaf fn 1 "clo-91df947d17e1a892"
+leaf fn 2 "cons"
+leaf fn 3 "make-arity-fn"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

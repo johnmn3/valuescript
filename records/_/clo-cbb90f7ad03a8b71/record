@@ -1,0 +1,17 @@
+vs-record 1
+name clo-cbb90f7ad03a8b71
+source src/java/io/LineNumberReader.vs
+span sha256:49ad94b0007b0c4e566587050c07d62e8b82ccd800a6f3e026073bcc143c217e 1751
+module clo-cbb90f7ad03a8b71 clo-cbb90f7ad03a8b71.wasm sha256:695246214c728f20d54f6623d5e05a2df8341a55d647856fa5159dff6aa23b86 1182 kind=1 cid=clo-cbb90f7ad03a8b71 capc=0 argc=2 arity=66
+leaf clo-cbb90f7ad03a8b71 0 "\x02:vs-type"
+leaf clo-cbb90f7ad03a8b71 1 "java.lang.IllegalArgumentException"
+leaf clo-cbb90f7ad03a8b71 2 "\x02:message"
+leaf clo-cbb90f7ad03a8b71 3 "skip() value is negative"
+leaf clo-cbb90f7ad03a8b71 4 "\x02:cause"
+leaf clo-cbb90f7ad03a8b71 5 "vs.core/rt-kvmap-own"
+leaf clo-cbb90f7ad03a8b71 6 "throw-error"
+leaf clo-cbb90f7ad03a8b71 7 "min"
+leaf clo-cbb90f7ad03a8b71 8 "java.io.LineNumberReader/-read-chars"
+leaf clo-cbb90f7ad03a8b71 9 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

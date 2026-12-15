@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.AbstractSequentialList/__form1
+source src/java/util/AbstractSequentialList.vs
+span sha256:032f6f00698b4358b30892af476ebb13712894e3a692b34218e49d7e8487d536 108
+module meta meta.wasm sha256:5c86026ab9b69385f9e0db0640f4153b2b8bae2f29cce5dedddebb2b5fa9905a 568 kind=0
+leaf meta 0 "java.util.AbstractSequentialList"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.util.AbstractList"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

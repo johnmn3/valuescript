@@ -1,0 +1,71 @@
+vs-record 1
+name java.util.TreeSet/__form8
+source src/java/util/TreeSet.vs
+span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
+module meta meta.wasm sha256:d78733a199e973b2910f435042c8baf45d8f76d7df4d460507bfa82ce8637a40 2329 kind=0
+leaf meta 0 "java.util.TreeSet"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractSet"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.NavigableSet"
+leaf meta 5 "java.util.SortedSet"
+leaf meta 6 "java.util.SequencedSet"
+leaf meta 7 "java.util.Set"
+leaf meta 8 "java.lang.Cloneable"
+leaf meta 9 "java.io.Serializable"
+leaf meta 10 "java.util.Collection"
+leaf meta 11 "java.lang.Iterable"
+leaf meta 12 "\x02:ctor"
+leaf meta 13 "clo-8544dbf11ee3aa20"
+leaf meta 14 "clo-0c36b375a32c27c0"
+leaf meta 15 "cons"
+leaf meta 16 "make-arity-fn"
+leaf meta 17 "\x02:methods"
+leaf meta 18 "comparator"
+leaf meta 19 "clo-730e500849a234c7"
+leaf meta 20 "first"
+leaf meta 21 "clo-9606efbf21d090a1"
+leaf meta 22 "last"
+leaf meta 23 "clo-341872fa3d0ebd85"
+leaf meta 24 "getFirst"
+leaf meta 25 "getLast"
+leaf meta 26 "pollFirst"
+leaf meta 27 "clo-be133b058a3add64"
+leaf meta 28 "pollLast"
+leaf meta 29 "clo-c80d111086e6b716"
+leaf meta 30 "floor"
+leaf meta 31 "clo-8ccdc349d0d6a3bb"
+leaf meta 32 "ceiling"
+leaf meta 33 "clo-cd7ef6e7aec6b974"
+leaf meta 34 "higher"
+leaf meta 35 "clo-b587464ffd6adc73"
+leaf meta 36 "lower"
+leaf meta 37 "clo-0e2bf619a353e648"
+leaf meta 38 "headSet"
+leaf meta 39 "clo-2a1048aa84a99917"
+leaf meta 40 "clo-4d544e37ccbde2a4"
+leaf meta 41 "tailSet"
+leaf meta 42 "clo-143b28cf0e65c7d7"
+leaf meta 43 "clo-5186466c2deed784"
+leaf meta 44 "subSet"
+leaf meta 45 "clo-fbc63d9a1506646e"
+leaf meta 46 "clo-686eb026dafd6dcc"
+leaf meta 47 "descendingSet"
+leaf meta 48 "clo-a3a9b4dc46e46fd0"
+leaf meta 49 "descendingIterator"
+leaf meta 50 "clo-9d3e7180fab561e1"
+leaf meta 51 "vs.core/rt-kvmap-own"
+leaf meta 52 "vs.interop/register-class!"
+inline java.util.AbstractSet/-new
+inline java.util.Iterator/-over
+inline java.util.TreeMap/-comparator?
+inline java.util.TreeSet/-cmp
+inline java.util.TreeSet/-elem-at
+inline java.util.TreeSet/-end
+inline java.util.TreeSet/-es
+inline java.util.TreeSet/-poll!
+inline java.util.TreeSet/-range
+inline java.util.TreeSet/-with-elements
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

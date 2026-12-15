@@ -1,0 +1,32 @@
+vs-record 1
+name java.io.BufferedWriter/-of-file
+source src/java/io/BufferedWriter.vs
+span sha256:28e9bc3017574dfe4a019ed3858065a131300331112ba7fd0167719f891c56b5 371
+module fn fn.wasm sha256:b2465c49c7ac91698e994b1e5ac47dcd2714913df7c579be2d9ed05eae6afb1e 1351 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Buffer size <= 0"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 ""
+leaf fn 8 "java.io.File/-hwrite"
+leaf fn 9 "values-not-equal"
+leaf fn 10 " ("
+leaf fn 11 "java.io.File/-reasons"
+leaf fn 12 "lookup-value"
+leaf fn 13 "error "
+leaf fn 14 "str"
+leaf fn 15 "get"
+leaf fn 16 ")"
+leaf fn 17 "java.io.FileNotFoundException"
+leaf fn 18 "\x02:st"
+leaf fn 19 "vs.core/rt-vec-lit"
+leaf fn 20 "vs.core/rt-stream-new"
+leaf fn 21 "vs.core/rt-stream-set!"
+leaf fn 22 "atom"
+leaf fn 23 "java.io.BufferedWriter"
+leaf fn 24 "assoc"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

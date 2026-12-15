@@ -1,0 +1,17 @@
+vs-record 1
+name clo-faf205dfd6d49e0b
+source src/java/util/function/Predicate.vs
+span sha256:aeafbdd3eecd9682b63646b22946be30027295947c1bc21de752466c1b18631d 397
+module clo-faf205dfd6d49e0b clo-faf205dfd6d49e0b.wasm sha256:daa9fc2ff0c6073d5c5e6609c9faddf89921131f31883a7c255458d6ba61f9b7 1399 kind=1 cid=clo-faf205dfd6d49e0b capc=2 argc=1 arity=67
+leaf clo-faf205dfd6d49e0b 0 "fn?"
+leaf clo-faf205dfd6d49e0b 1 "boolean"
+leaf clo-faf205dfd6d49e0b 2 "map?"
+leaf clo-faf205dfd6d49e0b 3 "\x02:vs-type"
+leaf clo-faf205dfd6d49e0b 4 "get"
+leaf clo-faf205dfd6d49e0b 5 "java.util.function.Predicate"
+leaf clo-faf205dfd6d49e0b 6 "values-equal"
+leaf clo-faf205dfd6d49e0b 7 "\x02:fn"
+leaf clo-faf205dfd6d49e0b 8 "test"
+leaf clo-faf205dfd6d49e0b 9 "vs.interop/invoke"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

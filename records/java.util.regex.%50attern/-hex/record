@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.regex.Pattern/-hex
+source src/java/util/regex/Pattern.vs
+span sha256:2c5623d851f8bf106cb553628b9cc29552cfafd1e1c05cf0830bd1b6ff29503b 305
+module fn fn.wasm sha256:69d71b959661c97b028f2acf5383988916e5e3514571753ed78646470d15e024 1143 kind=1 arity=65
+leaf fn 0 "number-negative?"
+leaf fn 1 "values-equal"
+leaf fn 2 "0"
+leaf fn 3 ""
+leaf fn 4 "quot"
+leaf fn 5 "0123456789abcdef"
+leaf fn 6 "mod"
+leaf fn 7 "subs"
+leaf fn 8 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

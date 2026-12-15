@@ -1,0 +1,6 @@
+java.util.concurrent.FutureTask/-call-task
+java.util.concurrent.FutureTask/-spawn
+java.util.concurrent.ThreadPoolExecutor/-check-open!
+java.util.concurrent.ThreadPoolExecutor/-isolated
+java.util.concurrent.ThreadPoolExecutor/-track!
+vs.macros/defn-core

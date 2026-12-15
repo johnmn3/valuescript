@@ -1,0 +1,38 @@
+vs-record 1
+name java.util.Stack/__form2
+source src/java/util/Stack.vs
+span sha256:3bc75ae68dda5ebf91d8b7733428b4a503b626e166593c7c7de60c61b8ab1c73 767
+module meta meta.wasm sha256:0bfc3e5279426b7ce3e0d40eca10d3a44dac19dce4abe1f70e1e34ba49f0d3ba 1216 kind=0
+leaf meta 0 "java.util.Stack"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.Vector"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.List"
+leaf meta 5 "java.util.RandomAccess"
+leaf meta 6 "java.lang.Cloneable"
+leaf meta 7 "java.io.Serializable"
+leaf meta 8 "java.util.Collection"
+leaf meta 9 "java.lang.Iterable"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:ctor"
+leaf meta 12 "clo-10aa824d7fa12f91"
+leaf meta 13 "\x02:methods"
+leaf meta 14 "push"
+leaf meta 15 "clo-ee3b747c823bc1ca"
+leaf meta 16 "pop"
+leaf meta 17 "clo-967839370ed3ed3d"
+leaf meta 18 "peek"
+leaf meta 19 "clo-fa5c10aad15b7e2a"
+leaf meta 20 "empty"
+leaf meta 21 "clo-f1a22167f279bc58"
+leaf meta 22 "search"
+leaf meta 23 "clo-0be095e2ce18146d"
+leaf meta 24 "vs.core/rt-kvmap-own"
+leaf meta 25 "vs.interop/register-class!"
+inline java.util.AbstractCollection/-java-equals
+inline java.util.AbstractList/-new
+inline java.util.AbstractList/-set-v!
+inline java.util.AbstractList/-v
+inline java.util.Stack/-top
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

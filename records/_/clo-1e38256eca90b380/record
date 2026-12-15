@@ -1,0 +1,11 @@
+vs-record 1
+name clo-1e38256eca90b380
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-1e38256eca90b380 clo-1e38256eca90b380.wasm sha256:2552642494061d06a2bb21d0bec3d84f0f78e522bf05f4093ecd1d017ca5c8d4 478 kind=1 cid=clo-1e38256eca90b380 capc=0 argc=1 arity=65
+leaf clo-1e38256eca90b380 0 "\x02:state"
+leaf clo-1e38256eca90b380 1 "get"
+leaf clo-1e38256eca90b380 2 "deref"
+leaf clo-1e38256eca90b380 3 "\x02:to"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

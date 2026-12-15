@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.LinkedHashSet/-end
+source src/java/util/LinkedHashSet.vs
+span sha256:2821a632b3bdc0ae978d5060930b1e65ca5a61f9a1615459f7008499f35bd8a4 124
+module fn fn.wasm sha256:d34c5f1951307c55571d64f29065e35a684401ea55d008773ea364a4abc37003 882 kind=1 arity=66
+leaf fn 0 "first"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:state"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "java.util.AbstractMap/-entries"
+leaf fn 6 "mapv"
+leaf fn 7 "empty?"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.util.NoSuchElementException"
+leaf fn 10 "\x02:message"
+leaf fn 11 "\x02:cause"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

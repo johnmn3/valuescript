@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.File/-directory?
+source src/java/io/File.vs
+span sha256:728a279d8bc38bf0f1087a7d42971a9f05e01cd3b150747e3f8a656f16282758 42
+module fn fn.wasm sha256:3ad830bfa384e8b0ce8424c6a2758ad22078350fc4cbfea706496738622454d7 630 kind=1 arity=65
+leaf fn 0 "java.io.File/-hstat"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:type"
+leaf fn 3 "get"
+leaf fn 4 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

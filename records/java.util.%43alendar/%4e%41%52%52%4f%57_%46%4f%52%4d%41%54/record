@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/NARROW_FORMAT
+source src/java/util/Calendar.vs
+span sha256:52213e843fdd1ad12418b0c20b5640ccc73441c47335681e99ab9836b10d1577 21
+module value value.wasm sha256:8dbac2f80d04c8027e087e3dcc5d2b0d8821575967ad6bf65104946008ae42bf 470 kind=2
+leaf value 0 "java.util.Calendar/NARROW_FORMAT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

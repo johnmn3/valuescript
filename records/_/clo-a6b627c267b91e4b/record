@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a6b627c267b91e4b
+source src/java/util/Vector.vs
+span sha256:8142ff167d32bd4a3fa6b19d6de723062243bc05c2b7e88991e7cf421b883df2 860
+module clo-a6b627c267b91e4b clo-a6b627c267b91e4b.wasm sha256:615945b0c8722153ed05b8067730af339f58448e3b69e1029dcf62d31342d3f3 619 kind=1 cid=clo-a6b627c267b91e4b capc=0 argc=3 arity=67
+leaf clo-a6b627c267b91e4b 0 "java.util.AbstractList/-methods"
+leaf clo-a6b627c267b91e4b 1 "lookup-value"
+leaf clo-a6b627c267b91e4b 2 "add"
+leaf clo-a6b627c267b91e4b 3 "get"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

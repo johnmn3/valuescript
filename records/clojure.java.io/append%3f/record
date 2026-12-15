@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.java.io/append?
+source src/clojure/java/io.vs
+span sha256:8f94aa0b0e42572f0237091bde3c7662394b27a237c16ff9b1e2a06a25bb0dbc 57
+module fn fn.wasm sha256:463c09659152f4864f87ef97756320d1b243248d7d12e5e072bbd04f7b86c62f 555 kind=1 arity=65
+leaf fn 0 "\x02:append"
+leaf fn 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.PrintWriter/__form2
+source src/java/io/PrintWriter.vs
+span sha256:b2791f55c1b31878afc27bbb8538b015dbc8d291a9f87dba975fc37bb81d491f 133
+module meta meta.wasm sha256:7f17b86c21cf52996c4ddde9b07e4f80a61c42aa35ea1217bf13e60482202a5d 483 kind=0
+leaf meta 0 "java.io.PrintWriter/make"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

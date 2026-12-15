@@ -1,0 +1,40 @@
+vs-record 1
+name clo-f1062668dee46acb
+source src/java/io/BufferedWriter.vs
+span sha256:ef7ca4952d7f769da6ccd6a87d7babe8e826472c16e54ab60f78df4ae2edecaa 2612
+module clo-f1062668dee46acb clo-f1062668dee46acb.wasm sha256:ccd336fd05ceb2be97eaeffa7fe2b4b49b9a68993739ab50edb2a1567dcd71b1 2235 kind=1 cid=clo-f1062668dee46acb capc=0 argc=1 arity=65
+leaf clo-f1062668dee46acb 0 "\x02:st"
+leaf clo-f1062668dee46acb 1 "get"
+leaf clo-f1062668dee46acb 2 "deref"
+leaf clo-f1062668dee46acb 3 "vs.core/rt-stream?"
+leaf clo-f1062668dee46acb 4 "vs.core/rt-stream-ref"
+leaf clo-f1062668dee46acb 5 "vs.core/prog-h-writer-text"
+leaf clo-f1062668dee46acb 6 "vs.core/rt-stream-new"
+leaf clo-f1062668dee46acb 7 "vs.core/rt-stream-set!"
+leaf clo-f1062668dee46acb 8 "reset!"
+leaf clo-f1062668dee46acb 9 "nth"
+leaf clo-f1062668dee46acb 10 "java.io.File/-hwrite"
+leaf clo-f1062668dee46acb 11 "values-not-equal"
+leaf clo-f1062668dee46acb 12 "java.io.File/-reasons"
+leaf clo-f1062668dee46acb 13 "lookup-value"
+leaf clo-f1062668dee46acb 14 "error "
+leaf clo-f1062668dee46acb 15 "str"
+leaf clo-f1062668dee46acb 16 "\x02:vs-type"
+leaf clo-f1062668dee46acb 17 "java.io.IOException"
+leaf clo-f1062668dee46acb 18 "\x02:message"
+leaf clo-f1062668dee46acb 19 "\x02:cause"
+leaf clo-f1062668dee46acb 20 "vs.core/rt-kvmap-own"
+leaf clo-f1062668dee46acb 21 "throw-error"
+leaf clo-f1062668dee46acb 22 "\x02:n"
+leaf clo-f1062668dee46acb 23 "\x02:parts"
+leaf clo-f1062668dee46acb 24 "assoc"
+leaf clo-f1062668dee46acb 25 "\x02:out"
+leaf clo-f1062668dee46acb 26 "write"
+leaf clo-f1062668dee46acb 27 "apply"
+leaf clo-f1062668dee46acb 28 "vs.interop/invoke"
+leaf clo-f1062668dee46acb 29 "\x02:closed"
+leaf clo-f1062668dee46acb 30 "Stream closed"
+leaf clo-f1062668dee46acb 31 "vs.core/rt-drop-own"
+leaf clo-f1062668dee46acb 32 "flush"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

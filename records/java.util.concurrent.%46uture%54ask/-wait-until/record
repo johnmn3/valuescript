@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-wait-until
+source src/java/util/concurrent/FutureTask.vs
+span sha256:d36e7d8dd1aa542b7f4b5d72326acb408a07bd2b85cb1791c1aae516d2e6c55c 470
+module fn fn.wasm sha256:3cae718903deac775aa763b442be4885833ff5463b6d6f596024f419e2194096 1386 kind=1 arity=66
+leaf fn 0 "System/nanoTime"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "Thread/sleep"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

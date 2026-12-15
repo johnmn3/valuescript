@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.java.io/url-or-file
+source src/clojure/java/io.vs
+span sha256:4fb206164cb8adeaaa2fb640fbf8f5c01c88de8f081bcf1bbdd95539cdb670b0 265
+module fn fn.wasm sha256:293f8dad932b1945a5dc6e204b52b0c222cb644db699ee71f791499b328b9784 597 kind=1 arity=65
+leaf fn 0 "clo-3ec8de81449c3fd1"
+leaf fn 1 "clo-11f1cea22e47184f"
+leaf fn 2 "try-runtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,22 @@
+vs-record 1
+name java.util.Hashtable/__form5
+source src/java/util/Hashtable.vs
+span sha256:b70cd3ffc27295937fe1b5da137f06f3b57002cb726f423678a319c81b1eb14e 213
+module meta meta.wasm sha256:ce5cd79dff31e0dc3e08f420d533da092ce1440da9966f955bc94b840958bb85 801 kind=0
+leaf meta 0 "java.util.Hashtable"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.Dictionary"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.Map"
+leaf meta 5 "java.lang.Cloneable"
+leaf meta 6 "java.io.Serializable"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "\x02:ctor"
+leaf meta 9 "java.util.Hashtable/-ctor"
+leaf meta 10 "\x02:methods"
+leaf meta 11 "java.util.Hashtable/-methods"
+leaf meta 12 "lookup-value"
+leaf meta 13 "vs.core/rt-kvmap-own"
+leaf meta 14 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

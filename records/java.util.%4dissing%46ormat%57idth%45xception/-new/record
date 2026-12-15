@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.MissingFormatWidthException/-new
+source src/java/util/MissingFormatWidthException.vs
+span sha256:ff819892e01bba1695465cbda55ccf8e58d9c32e14a2c6126974e9943574e90b 184
+module fn fn.wasm sha256:465a9235538ca71a3c34ca97e6e4483a21fd88e9eceb45b034f1fc30acf0070b 607 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.util.MissingFormatWidthException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "\x02:formatSpecifier"
+leaf fn 6 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,25 @@
+vs-record 1
+name clo-65f9ca41dad56abd
+source src/java/util/concurrent/FutureTask.vs
+span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
+module clo-65f9ca41dad56abd clo-65f9ca41dad56abd.wasm sha256:5e3ccbfe08b116550b91cd3679ab79a6af9fd686bb7b02a1a6f55011406cc01d 1111 kind=1 cid=clo-65f9ca41dad56abd capc=0 argc=1 arity=65
+leaf clo-65f9ca41dad56abd 0 "\x02:state"
+leaf clo-65f9ca41dad56abd 1 "get"
+leaf clo-65f9ca41dad56abd 2 "deref"
+leaf clo-65f9ca41dad56abd 3 "\x02:status"
+leaf clo-65f9ca41dad56abd 4 "\x02:failed"
+leaf clo-65f9ca41dad56abd 5 "values-equal"
+leaf clo-65f9ca41dad56abd 6 "\x02:error"
+leaf clo-65f9ca41dad56abd 7 "\x02:done"
+leaf clo-65f9ca41dad56abd 8 "Task completed with a result"
+leaf clo-65f9ca41dad56abd 9 "\x02:cancelled"
+leaf clo-65f9ca41dad56abd 10 "Task was cancelled"
+leaf clo-65f9ca41dad56abd 11 "Task has not completed"
+leaf clo-65f9ca41dad56abd 12 "\x02:vs-type"
+leaf clo-65f9ca41dad56abd 13 "java.lang.IllegalStateException"
+leaf clo-65f9ca41dad56abd 14 "\x02:message"
+leaf clo-65f9ca41dad56abd 15 "\x02:cause"
+leaf clo-65f9ca41dad56abd 16 "vs.core/rt-kvmap-own"
+leaf clo-65f9ca41dad56abd 17 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Runtime/version
+source src/java/lang/Runtime.vs
+span sha256:5f290448f3edc439da114d14b2fa925190b2dfe78d8393fd71646f5d2741feca 22
+module fn fn.wasm sha256:848b1b32ea675a0838de20cc0457c5a74bfaba6474e17b138520e742fbbcc21b 399 kind=1 arity=64
+leaf fn 0 "21"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

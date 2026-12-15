@@ -1,0 +1,22 @@
+vs-record 1
+name java.io.LineNumberReader/-read1
+source src/java/io/LineNumberReader.vs
+span sha256:5883aa958de1d6ac687648151081a8327c5d0dce873e5d33999513890c11bca1 548
+module fn fn.wasm sha256:4d042f42da66ed7e1bf02273dc7671865b6a9fd6774413f64a658f734dce8d5f 1764 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "java.io.BufferedReader/-read1"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:lslf"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-win-open"
+leaf fn 7 "vs.core/rt-win-q1"
+leaf fn 8 "vs.core/rt-win-q2"
+leaf fn 9 "assoc"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 12 "\x02:ln"
+leaf fn 13 "\x02:prev"
+leaf fn 14 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

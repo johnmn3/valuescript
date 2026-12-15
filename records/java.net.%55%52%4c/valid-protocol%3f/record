@@ -1,0 +1,20 @@
+vs-record 1
+name java.net.URL/valid-protocol?
+source src/java/net/URL.vs
+span sha256:6c33342ee0a98ec46303effb532597e9704a78d0b9b9f881454f328b80586fbb 379
+module fn fn.wasm sha256:72da9289638e248376decc3daed92d79ce96288747947bdac4d6a240410adf65 1427 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "greater-than"
+leaf fn 2 "vs.core/rt-map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "charCodeAt"
+leaf fn 6 "vs.interop/invoke"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "less-or-equal"
+leaf fn 9 "clo-74bbbfc7c87032c7"
+leaf fn 10 "seq"
+leaf fn 11 "every?"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

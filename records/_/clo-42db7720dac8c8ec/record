@@ -1,0 +1,16 @@
+vs-record 1
+name clo-42db7720dac8c8ec
+source src/java/io/LineNumberReader.vs
+span sha256:49ad94b0007b0c4e566587050c07d62e8b82ccd800a6f3e026073bcc143c217e 1751
+module clo-42db7720dac8c8ec clo-42db7720dac8c8ec.wasm sha256:a3dcacdd34da64996b0cc3d3af0071a1050be470d9643da2f2744c9c4446a948 703 kind=1 cid=clo-42db7720dac8c8ec capc=0 argc=2 arity=66
+leaf clo-42db7720dac8c8ec 0 "vs.core/rt-win-open"
+leaf clo-42db7720dac8c8ec 1 "vs.core/rt-win-q1"
+leaf clo-42db7720dac8c8ec 2 "vs.core/rt-win-q2"
+leaf clo-42db7720dac8c8ec 3 "\x02:st"
+leaf clo-42db7720dac8c8ec 4 "get"
+leaf clo-42db7720dac8c8ec 5 "assoc"
+leaf clo-42db7720dac8c8ec 6 "lookup-value"
+leaf clo-42db7720dac8c8ec 7 "\x02:ln"
+leaf clo-42db7720dac8c8ec 8 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

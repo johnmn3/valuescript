@@ -1,0 +1,42 @@
+vs-record 1
+name java.net.URLDecoder/decode-in
+source src/java/net/URLDecoder.vs
+span sha256:7feea740c965f7947374bb71060401218eefd0f46e4d38db960375c71a2b8ce1 1005
+module fn fn.wasm sha256:3d0e61384ad0aecd48fd3605685bd4c50b5ca0a98d7cdf491ee8c765f9891164 3767 kind=1 arity=66
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "transient"
+leaf fn 3 "persistent!"
+leaf fn 4 "str"
+leaf fn 5 "lookup-value"
+leaf fn 6 "subs"
+leaf fn 7 "conj"
+leaf fn 8 "apply"
+leaf fn 9 "vs.core/rt-map?"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "get"
+leaf fn 12 "charCodeAt"
+leaf fn 13 "vs.interop/invoke"
+leaf fn 14 "less-than"
+leaf fn 15 "values-equal"
+leaf fn 16 "conj!"
+leaf fn 17 " "
+leaf fn 18 "java.net.URLDecoder/escape-byte"
+leaf fn 19 "byte"
+leaf fn 20 "bytes"
+leaf fn 21 "nth"
+leaf fn 22 "java.lang.IllegalArgumentException"
+leaf fn 23 "\x02:message"
+leaf fn 24 "URLDecoder: Incomplete trailing escape (%) pattern"
+leaf fn 25 "\x02:cause"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "throw-error"
+leaf fn 28 "string?"
+leaf fn 29 "java.lang.NullPointerException"
+leaf fn 30 "byte array is null"
+leaf fn 31 "map"
+leaf fn 32 "java.nio.charset.Charset/-decode-part"
+leaf fn 33 "first"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

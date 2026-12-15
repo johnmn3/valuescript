@@ -1,0 +1,10 @@
+vs-record 1
+name clo-cd0f14a3a96fce56
+source src/java/io/Writer.vs
+span sha256:762cabc5946f7ea280f57420e73cfde48822975ec51af44c1de63ea52ed871fc 181
+module clo-cd0f14a3a96fce56 clo-cd0f14a3a96fce56.wasm sha256:256a0893d3a323f3e9cd759f611e68a35ff072d288aee30c6a3b2ca4ce1fa268 552 kind=1 cid=clo-cd0f14a3a96fce56 capc=0 argc=1 arity=65
+leaf clo-cd0f14a3a96fce56 0 "number?"
+leaf clo-cd0f14a3a96fce56 1 "char"
+leaf clo-cd0f14a3a96fce56 2 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

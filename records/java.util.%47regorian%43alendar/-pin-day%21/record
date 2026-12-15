@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.GregorianCalendar/-pin-day!
+source src/java/util/GregorianCalendar.vs
+span sha256:c1fefbd75e079f80261b75170e5d9b0319e9d27d3127ceada2f1fde99e8d276e 228
+module fn fn.wasm sha256:c4c503b1b7283f2b86484c7d0923dafc49a09ac87c0fb95146b3b13755a27743 1866 kind=1 arity=68
+leaf fn 0 "values-equal"
+leaf fn 1 "mod"
+leaf fn 2 "java.util.GregorianCalendar/-set!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

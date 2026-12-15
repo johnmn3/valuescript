@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.regex.Matcher/-group-text
+source src/java/util/regex/Matcher.vs
+span sha256:a148e3fbd3e2d2b7aaa27a30698e7f8be0f45f7b95bf83b7cbec8fce9f2f6383 109
+module fn fn.wasm sha256:9a9862219c4dd6767b6bc730897b80ae22734fbce6a9ed30c977b672c6fbf6e0 823 kind=1 arity=66
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "string?"
+leaf fn 3 "first"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

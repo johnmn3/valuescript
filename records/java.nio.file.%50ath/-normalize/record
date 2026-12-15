@@ -1,0 +1,25 @@
+vs-record 1
+name java.nio.file.Path/-normalize
+source src/java/nio/file/Path.vs
+span sha256:93949f2d8909f72597f4efa1f997d67d5978e1e49e879aa4d6f1583b9725ff98 419
+module fn fn.wasm sha256:221368e9677a60297e58151d690f812e816a3d473481a5ace3cac78f604d8200 1682 kind=1 arity=65
+leaf fn 0 "char"
+leaf fn 1 "str"
+leaf fn 2 "clojure.string/index-of"
+leaf fn 3 "java.nio.file.InvalidPathException"
+leaf fn 4 "Nul character not allowed"
+leaf fn 5 "vs.interop/construct"
+leaf fn 6 "throw-error"
+leaf fn 7 "//"
+leaf fn 8 "count"
+leaf fn 9 "greater-than"
+leaf fn 10 "/"
+leaf fn 11 "clojure.string/ends-with?"
+leaf fn 12 "clo-d8bcc390e2281720"
+leaf fn 13 "vs--regex"
+leaf fn 14 "clojure.string/split"
+leaf fn 15 "remove"
+leaf fn 16 "clojure.string/join"
+leaf fn 17 "clojure.string/starts-with?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-25b7c0ecb692da50
+source src/java/util/concurrent/atomic/AtomicReference.vs
+span sha256:4257dfb1c1d05e73468c673fd9a87679f7dfe9896f87a3855a583bbba1f95b96 1785
+module clo-25b7c0ecb692da50 clo-25b7c0ecb692da50.wasm sha256:7cc5621e28ed08c5fe137fae280d3e3149b9c080878775c99440251e74c86149 511 kind=1 cid=clo-25b7c0ecb692da50 capc=0 argc=2 arity=66
+leaf clo-25b7c0ecb692da50 0 "\x02:value"
+leaf clo-25b7c0ecb692da50 1 "get"
+leaf clo-25b7c0ecb692da50 2 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

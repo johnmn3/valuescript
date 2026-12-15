@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.Stack/-top
+source src/java/util/Stack.vs
+span sha256:c0fe26f2165904559a97861367122647b21c015211e2a23fe23f9eb9dbf3291a 115
+module fn fn.wasm sha256:3e3000621037d5278d2acb7f7b3d4b073f11bbc1c396b5828ce104612ae7b3f7 745 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "empty?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.util.EmptyStackException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "peek"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

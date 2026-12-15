@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/UNICODE_CHARACTER_CLASS
+source src/java/util/regex/Pattern.vs
+span sha256:eb3b417180d5d8b4ae8951f114c9063203f7103ab6cb0e0f87b5220aba055a9a 33
+module value value.wasm sha256:5bb6c94aa9a984bb137912f5085b323427942abaacbcce5a29d3707e491cd9f4 486 kind=2
+leaf value 0 "java.util.regex.Pattern/UNICODE_CHARACTER_CLASS"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

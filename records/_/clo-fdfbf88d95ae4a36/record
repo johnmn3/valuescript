@@ -1,0 +1,16 @@
+vs-record 1
+name clo-fdfbf88d95ae4a36
+source src/java/io/ByteArrayInputStream.vs
+span sha256:109d18b468df6b85dfbd11d1096a5a6cfc6572c54383ab25c835da2122f95fa8 868
+module clo-fdfbf88d95ae4a36 clo-fdfbf88d95ae4a36.wasm sha256:df9005d55fcaf37aed3d4854408f378cf2a96fd5f3fb30c7c33620e4486bf895 902 kind=1 cid=clo-fdfbf88d95ae4a36 capc=1 argc=2 arity=67
+leaf clo-fdfbf88d95ae4a36 0 "\x02:st"
+leaf clo-fdfbf88d95ae4a36 1 "get"
+leaf clo-fdfbf88d95ae4a36 2 "deref"
+leaf clo-fdfbf88d95ae4a36 3 "\x02:count"
+leaf clo-fdfbf88d95ae4a36 4 "\x02:pos"
+leaf clo-fdfbf88d95ae4a36 5 "min"
+leaf clo-fdfbf88d95ae4a36 6 "max"
+leaf clo-fdfbf88d95ae4a36 7 "assoc"
+leaf clo-fdfbf88d95ae4a36 8 "reset!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,6 @@
+get
+java.util.concurrent.CompletableFuture/-cancellation?
+java.util.concurrent.CompletableFuture/-settle!
+java.util.concurrent.CompletableFuture/-st
+vs.interop/throwable
+vs.macros/defn-core

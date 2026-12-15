@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-futures
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:d0504f61e322e92526fd26ca40dac5eea0e949433a50fc78c34969ffbea17341 191
+module fn fn.wasm sha256:b7a3cca7960588c252581c34a8ab6bb9e63a818e7cc28b855d9d7d5cd2bca1d0 1160 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "first"
+leaf fn 3 "map?"
+leaf fn 4 "vector?"
+leaf fn 5 "seq?"
+leaf fn 6 "vs.core/rt-arr-kind"
+leaf fn 7 "less-than"
+leaf fn 8 "vec"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

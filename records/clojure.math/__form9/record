@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form9
+source src/clojure/math.vs
+span sha256:9097255184e272cf93a1a239f5700b19ea3bdf9c9f8f99af854ba7f7316ba749 50
+module meta meta.wasm sha256:a852abf561325a39e7aade1ad05b8f1f3b7b639a4e7cb12fbf4413eae532a89d 477 kind=0
+leaf meta 0 "clojure.math/atan2"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

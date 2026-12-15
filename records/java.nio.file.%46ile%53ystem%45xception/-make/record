@@ -1,0 +1,16 @@
+vs-record 1
+name java.nio.file.FileSystemException/-make
+source src/java/nio/file/FileSystemException.vs
+span sha256:31b96034184b7f97ed8a01a04c3bdc6d7eb6a441a0bf54d20726a15d21d08871 510
+module fn fn.wasm sha256:ccc1f0bf152c51390f0edd5cfbce745a52e13ab8a9cf902c0143b9b9f2393d84 1446 kind=1 arity=68
+leaf fn 0 ""
+leaf fn 1 " -> "
+leaf fn 2 "str"
+leaf fn 3 ": "
+leaf fn 4 "vs.interop/throwable"
+leaf fn 5 "\x02:file"
+leaf fn 6 "\x02:other"
+leaf fn 7 "assoc"
+leaf fn 8 "\x02:reason"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

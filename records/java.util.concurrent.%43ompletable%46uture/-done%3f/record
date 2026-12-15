@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-done?
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:1b7a8323d07e116d45eb687ec6d19e3f59b4d9967db7c151aecaeb3ffe5c355b 50
+module fn fn.wasm sha256:bb962581dc58fa2334aac264f835d17d2ffbafac5a1182998fc35805917dcf76 617 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:status"
+leaf fn 4 "\x02:pending"
+leaf fn 5 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

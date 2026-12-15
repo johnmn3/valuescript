@@ -9,4 +9,4 @@ leaf clo-25d0fac254650d70 2 "vs.core/rt-get-door"
 leaf clo-25d0fac254650d70 3 "vs.core/prog--get--2"
 leaf clo-25d0fac254650d70 4 "cohost.http/uri-resolve"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.IllegalFormatCodePointException/-hex
+source src/java/util/IllegalFormatCodePointException.vs
+span sha256:4a1eb7571317abd75a818e9a5cc4f065682fe1b2aab0867f46e3a36df41ac357 264
+module fn fn.wasm sha256:69d71b959661c97b028f2acf5383988916e5e3514571753ed78646470d15e024 1143 kind=1 arity=65
+leaf fn 0 "number-negative?"
+leaf fn 1 "values-equal"
+leaf fn 2 "0"
+leaf fn 3 ""
+leaf fn 4 "quot"
+leaf fn 5 "0123456789abcdef"
+leaf fn 6 "mod"
+leaf fn 7 "subs"
+leaf fn 8 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

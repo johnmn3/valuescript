@@ -3,7 +3,7 @@ name cohost.shim/edn-scan!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
 module meta meta.wasm sha256:b411e4954272797bd604bd956e38f1a306541167953e9584352985546a4ffbd7 1005 kind=0
-module fn fn.wasm sha256:35ea6b31ce7567d1c275299bd965d7a7c03f2e45f024f060a5ea6512fb2e818f 2307 kind=1 arity=65
+module fn fn.wasm sha256:5b2e6d73c99f4cb0911bc953fca4866832046e1f6c0f0b4a926b60a208edc523 2307 kind=1 arity=65
 leaf meta 0 "cohost.shim/edn-scan!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,21 +35,21 @@ leaf fn 9 "clo-60c873122480b25a"
 leaf fn 10 "clo-84eccbd96fd4c245"
 leaf fn 11 "clo-aac86f470fecde7c"
 leaf fn 12 "clo-15f636112b6469cf"
-leaf fn 13 "clo-5157b3e058e72e0f"
+leaf fn 13 "clo-6987e7831d372f4b"
 leaf fn 14 "vreset!"
-leaf fn 15 "clo-14e95eabbd53641c"
-leaf fn 16 "clo-a6d99fe95e67c4a0"
-leaf fn 17 "clo-7774dd47641fee62"
-leaf fn 18 "clo-cf858145635785d5"
-leaf fn 19 "clo-89bba65fb48b4654"
-leaf fn 20 "clo-ad62d325fc25a253"
+leaf fn 15 "clo-c254271053748be2"
+leaf fn 16 "clo-05dfd21654b4b298"
+leaf fn 17 "clo-2817a21ae113b3ec"
+leaf fn 18 "clo-7c94971b4af204ad"
+leaf fn 19 "clo-194120142549af9a"
+leaf fn 20 "clo-ceaf0b4d6afd7a57"
 leaf fn 21 "vector"
 leaf fn 22 "conj"
-leaf fn 23 "clo-6c4a4503dac6fe00"
+leaf fn 23 "clo-f55910175c9edd2c"
 leaf fn 24 "cohost.shim/h-string-builder"
 leaf fn 25 "lookup-value"
 leaf fn 26 "\x02:cohost.shim/eof"
 leaf fn 27 "identical?"
 leaf fn 28 "cohost.shim/h-sb-string"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

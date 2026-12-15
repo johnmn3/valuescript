@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StringBuilder/__form4
+source src/java/lang/StringBuilder.vs
+span sha256:71639e902556ceb3610202e6c147cf82cc4223a16f0b2c055cc4088d5163ef9d 41
+module meta meta.wasm sha256:6ef65489b10487cdac12e7fd04629dab4e4a3f05115cdd2716bc916745e1e258 490 kind=0
+leaf meta 0 "java.lang.StringBuilder/content"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

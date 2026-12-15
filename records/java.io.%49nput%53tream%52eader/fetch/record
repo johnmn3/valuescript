@@ -1,0 +1,32 @@
+vs-record 1
+name java.io.InputStreamReader/fetch
+source src/java/io/InputStreamReader.vs
+span sha256:300127103caa9fc2169b364d291d6563dd11762d5729aec3328391130e1c9ad4 725
+module fn fn.wasm sha256:b7843729626c357cf9170a3a0f3bd04937a9e76d3604c38694e016b4d1d24cfa 1559 kind=1 arity=65
+leaf fn 0 "deref"
+leaf fn 1 "\x02:buf"
+leaf fn 2 "get"
+leaf fn 3 "count"
+leaf fn 4 "greater-than"
+leaf fn 5 "\x02:eof"
+leaf fn 6 "reset!"
+leaf fn 7 "\x02:in"
+leaf fn 8 "-readBytes"
+leaf fn 9 "vs.interop/invoke"
+leaf fn 10 ""
+leaf fn 11 "\x02:pending"
+leaf fn 12 "values-equal"
+leaf fn 13 "assoc"
+leaf fn 14 "\x02:cs"
+leaf fn 15 "java.nio.charset.Charset/-decode-part"
+leaf fn 16 "first"
+leaf fn 17 "int"
+leaf fn 18 "lookup-value"
+leaf fn 19 "seq"
+leaf fn 20 "mapv"
+leaf fn 21 "bytes"
+leaf fn 22 "nth"
+leaf fn 23 "subs"
+leaf fn 24 "into"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-e2d4c4b0a6545fe1
+source src/java/lang/Thread.vs
+span sha256:dfc00eb7885142ebaf23c36c6c4591d8b7520d55325beabfcc34768c529066ab 685
+module clo-e2d4c4b0a6545fe1 clo-e2d4c4b0a6545fe1.wasm sha256:db804efbd477ea4ebba6755462ed2e4a41901e286a9f627aad11d80ee633383f 558 kind=1 cid=clo-e2d4c4b0a6545fe1 capc=1 argc=0 arity=65
+leaf clo-e2d4c4b0a6545fe1 0 "clo-1d36598b97bfa27c"
+leaf clo-e2d4c4b0a6545fe1 1 "java.lang.Thread/-isolated"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

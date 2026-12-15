@@ -1,0 +1,11 @@
+vs-record 1
+name java.io.InputStream/-transfer-to
+source src/java/io/InputStream.vs
+span sha256:73f44eb243fdf8af440a235095270c84cb253920bc8c3342ac867d71bec2f448 242
+module fn fn.wasm sha256:4cb8100c1360461ff30439496a0bdd0876af75a9ca90b6791b7e4e101e49e7e4 815 kind=1 arity=66
+leaf fn 0 "-readBytes"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "write"
+leaf fn 3 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

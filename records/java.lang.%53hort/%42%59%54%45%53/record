@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Short/BYTES
+source src/java/lang/Short.vs
+span sha256:5112a56af22303b7293da57f2881d0dfb3c6708d1f2b68aa1c616998e3663875 13
+module value value.wasm sha256:348991fc71729decac1b7fbe38b51bc00f49fb062988dad4af27b687714dfe72 459 kind=2
+leaf value 0 "java.lang.Short/BYTES"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,28 @@
+vs-record 1
+name java.nio.file.Files/strict-decode
+source src/java/nio/file/Files.vs
+span sha256:e68ec77212c4f0f52b6faf78b7a31c2292918b388d9dd94236f8c3ef3dbecccf 379
+module fn fn.wasm sha256:3ae1d8426ec12fcffe712e0cadd474c27da0b27144b085aaab3ab8c2e0305f1f 1378 kind=1 arity=66
+leaf fn 0 "java.nio.charset.UnsupportedCharsetException"
+leaf fn 1 "java.nio.charset.Charset/-canonical"
+leaf fn 2 "string?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.NullPointerException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "byte array is null"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "bytes"
+leaf fn 11 "lookup-value"
+leaf fn 12 "byte"
+leaf fn 13 "map"
+leaf fn 14 "apply"
+leaf fn 15 "java.nio.charset.Charset/-decode-part"
+leaf fn 16 "first"
+leaf fn 17 "java.nio.charset.Charset/-encode"
+leaf fn 18 "values-equal"
+leaf fn 19 "java.nio.charset.MalformedInputException"
+leaf fn 20 "vs.interop/construct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

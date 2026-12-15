@@ -1,0 +1,17 @@
+vs-record 1
+name java.nio.file.Files/split-lines
+source src/java/nio/file/Files.vs
+span sha256:b8ee8c02ce04bc5e75d542ae62ddc3a4fd11c12d5e2783cadc4c9aa9bc657b92 174
+module fn fn.wasm sha256:f5e7a1318e8a197a6097cc1abb4467dd0c7abfcde9a99a1cfb73146a63442f54 795 kind=1 arity=65
+leaf fn 0 "\x0d\x0a"
+leaf fn 1 "\x0a"
+leaf fn 2 "clojure.string/replace"
+leaf fn 3 "\x0d"
+leaf fn 4 "\\n"
+leaf fn 5 "vs--regex"
+leaf fn 6 "clojure.string/split"
+leaf fn 7 ""
+leaf fn 8 "values-equal"
+leaf fn 9 "clojure.string/ends-with?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

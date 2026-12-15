@@ -1,0 +1,14 @@
+vs-record 1
+name clo-91cec16a53904011
+source src/java/io/OutputStreamWriter.vs
+span sha256:1215538f91cd59c198a3f10af4795b6c89c297fb82ce2779bf72b8a5a9fe59c9 1083
+module clo-91cec16a53904011 clo-91cec16a53904011.wasm sha256:8c9fc68dff780fd8c0a9740a9bb7a2cd2dc27e67fa123e070c512cfd4ec028c3 677 kind=1 cid=clo-91cec16a53904011 capc=0 argc=1 arity=65
+leaf clo-91cec16a53904011 0 "\x02:st"
+leaf clo-91cec16a53904011 1 "get"
+leaf clo-91cec16a53904011 2 "deref"
+leaf clo-91cec16a53904011 3 "\x02:closed"
+leaf clo-91cec16a53904011 4 "java.nio.charset.Charset/-historical"
+leaf clo-91cec16a53904011 5 "lookup-value"
+leaf clo-91cec16a53904011 6 "\x02:cs"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

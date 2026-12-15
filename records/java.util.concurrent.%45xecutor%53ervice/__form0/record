@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.concurrent.ExecutorService/__form0
+source src/java/util/concurrent/ExecutorService.vs
+span sha256:e33d53b15e205b31aab6f3a6adb7914e87804e7c468a48bf7b8005327927057b 354
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:e9c0fc36fb2e7b8524e3f254a72eee1d40a609bf5ef62b0b81687a77976fdd89 506 kind=0
+leaf meta.1 0 "java.util.concurrent.ExecutorService"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

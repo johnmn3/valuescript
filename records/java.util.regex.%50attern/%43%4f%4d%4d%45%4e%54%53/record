@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/COMMENTS
+source src/java/util/regex/Pattern.vs
+span sha256:1bf4aaa25570c66d7b19d5aa2f57ef2d9b52c688a7415bed6faa20fcc3034367 16
+module value value.wasm sha256:492986d573847360f21b5b042dbed2b33e77816c5ec3e27a3dba5e02a1be025f 470 kind=2
+leaf value 0 "java.util.regex.Pattern/COMMENTS"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

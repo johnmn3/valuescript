@@ -1,0 +1,23 @@
+vs-record 1
+name java.io.PrintWriter/__form10
+source src/java/io/PrintWriter.vs
+span sha256:8914d2e376ead22e2f1e0759ba930c00ad1d869e845ad564fe3911b0c42543a0 251
+module meta meta.wasm sha256:1c4a53eff3d2b235cf4a49c5d8f22da7d6717ddcbb7a9d9ab686776c23087cf4 930 kind=0
+leaf meta 0 "java.io.PrintWriter"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.Writer"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-26e1b7ff5d95f8f6"
+leaf meta 6 "clo-ffa563fd4c69566a"
+leaf meta 7 "clo-b9856296863f4c3a"
+leaf meta 8 "cons"
+leaf meta 9 "make-arity-fn"
+leaf meta 10 "\x02:methods"
+leaf meta 11 "java.io.PrintWriter/-methods"
+leaf meta 12 "lookup-value"
+leaf meta 13 "vs.core/rt-kvmap-own"
+leaf meta 14 "vs.interop/register-class!"
+inline java.io.PrintWriter/make
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

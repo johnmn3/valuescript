@@ -1,0 +1,47 @@
+vs-record 1
+name java.net.URI/parse-hierarchical
+source src/java/net/URI.vs
+span sha256:3823441cd682d36fd9374e530f029b9ccebda41245a0b910880f3ade7d4a6896 741
+module fn fn.wasm sha256:51aa56f516d147945f3e6447892abd8e8dde15a88790ac3229c5310c0b4004cf 11540 kind=1 arity=67
+leaf fn 0 "less-than"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "charCodeAt"
+leaf fn 5 "vs.interop/invoke"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/rt-scope-open-mark"
+leaf fn 8 ""
+leaf fn 9 "count"
+leaf fn 10 "/?#"
+leaf fn 11 "java.net.URI/parse-authority"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "java.net.URISyntaxException"
+leaf fn 14 "Expected authority"
+leaf fn 15 "vs.interop/construct"
+leaf fn 16 "throw-error"
+leaf fn 17 "nth"
+leaf fn 18 "?#"
+leaf fn 19 "java.net.URI/path?"
+leaf fn 20 "make-fn-value"
+leaf fn 21 "java.net.URI/scan-class"
+leaf fn 22 "Illegal character in "
+leaf fn 23 "path"
+leaf fn 24 "str"
+leaf fn 25 "\x02:authority"
+leaf fn 26 "\x02:user-info"
+leaf fn 27 "\x02:host"
+leaf fn 28 "\x02:port"
+leaf fn 29 "zipmap"
+leaf fn 30 "\x02:upath"
+leaf fn 31 "subs"
+leaf fn 32 "vs.core/rt-kvmap-own"
+leaf fn 33 "merge"
+leaf fn 34 "#"
+leaf fn 35 "java.net.URI/uric?"
+leaf fn 36 "query"
+leaf fn 37 "\x02:query"
+leaf fn 38 "assoc"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

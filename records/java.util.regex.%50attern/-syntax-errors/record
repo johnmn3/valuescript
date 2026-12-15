@@ -1,0 +1,22 @@
+vs-record 1
+name java.util.regex.Pattern/-syntax-errors
+source src/java/util/regex/Pattern.vs
+span sha256:2c20582f983c2913398d9e30792a474ac8b8d39dc68886f79ebcf06e504080ad 520
+module value value.wasm sha256:3ece0ce135b336c7996a78e83b733a3c6474ca794c3a3085765c120ab9ca22b8 841 kind=2
+leaf value 0 "java.util.regex.Pattern/-syntax-errors"
+leaf value 1 "unclosed class"
+leaf value 2 "trailing \\"
+leaf value 3 "bad quantifier"
+leaf value 4 "repeat bound"
+leaf value 5 "bad class range"
+leaf value 6 "bad escape"
+leaf value 7 "Unclosed character class"
+leaf value 8 "Unexpected internal error"
+leaf value 9 "Dangling meta character"
+leaf value 10 "Illegal repetition range"
+leaf value 11 "Illegal character range"
+leaf value 12 "Illegal/unsupported escape sequence"
+leaf value 13 "zipmap"
+leaf value 14 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

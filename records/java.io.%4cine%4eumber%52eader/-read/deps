@@ -1,0 +1,8 @@
+=
+count
+java.io.LineNumberReader/-read-chars
+java.io.LineNumberReader/-read1
+java.io.Reader/-check-range
+java.io.Reader/-fill-array!
+nil?
+vs.macros/defn-core

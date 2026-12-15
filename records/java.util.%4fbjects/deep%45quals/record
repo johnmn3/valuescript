@@ -1,0 +1,24 @@
+vs-record 1
+name java.util.Objects/deepEquals
+source src/java/util/Objects.vs
+span sha256:480fa6dad20efa01fe32f85b501f96f9df73c52ea98f79712f88c50bdd01b20e 36
+module fn fn.wasm sha256:623ceda74e99086ba355d3a68b8c0f45f22b44caed2fd7074344060ee1e87609 1723 kind=1 arity=66
+leaf fn 0 "vs.interop/class-name-of"
+leaf fn 1 "#"
+leaf fn 2 "equals"
+leaf fn 3 "str"
+leaf fn 4 "vs.interop/-methods"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "contains?"
+leaf fn 8 "get"
+leaf fn 9 "vs.interop/find-method*"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "assoc"
+leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 15 "values-equal"
+leaf fn 16 "true?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

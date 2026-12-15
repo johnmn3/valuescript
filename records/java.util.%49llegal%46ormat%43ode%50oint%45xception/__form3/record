@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.IllegalFormatCodePointException/__form3
+source src/java/util/IllegalFormatCodePointException.vs
+span sha256:3803f6b762e0f35d1622757a454f175905e1288c1b1af624f6df94451bab329c 217
+module meta meta.wasm sha256:4ac2112ad639fd0265b22a0ec8a4383c954b4baca814f35b659e800c4584867e 800 kind=0
+leaf meta 0 "java.util.IllegalFormatCodePointException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.IllegalFormatException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-77bc034b351031b8"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getCodePoint"
+leaf meta 8 "clo-a62f25e667ec2ba8"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.interop/register-class!"
+inline java.util.IllegalFormatCodePointException/-new
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

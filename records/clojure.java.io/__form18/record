@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.java.io/__form18
+source src/clojure/java/io.vs
+span sha256:68c40d410bbdc27b9c854050d56e2746fd728428ba029b011324ffe3ae4d9b0b 344
+module meta meta.wasm sha256:e243a02ec59bcd1fd595da2ea804a5847c7d1445b3eb1628b7238140422a6c66 482 kind=0
+leaf meta 0 "clojure.java.io/file-of"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

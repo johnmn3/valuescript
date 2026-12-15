@@ -1,0 +1,17 @@
+vs-record 1
+name clo-e328740a1b0d8638
+source src/java/nio/file/InvalidPathException.vs
+span sha256:2e8de2eaad0425eb01d07dd744e7bd834477c57d605d2ce96d954443fffa72bb 482
+module clo-e328740a1b0d8638 clo-e328740a1b0d8638.wasm sha256:96446082336f623ca212123fc4695527a67645a4e01966a4758e8a5d6e9dec6f 674 kind=1 cid=clo-e328740a1b0d8638 capc=0 argc=2 arity=66
+leaf clo-e328740a1b0d8638 0 "java.nio.file.InvalidPathException"
+leaf clo-e328740a1b0d8638 1 " at index "
+leaf clo-e328740a1b0d8638 2 "str"
+leaf clo-e328740a1b0d8638 3 ""
+leaf clo-e328740a1b0d8638 4 ": "
+leaf clo-e328740a1b0d8638 5 "vs.interop/throwable"
+leaf clo-e328740a1b0d8638 6 "\x02:input"
+leaf clo-e328740a1b0d8638 7 "\x02:reason"
+leaf clo-e328740a1b0d8638 8 "assoc"
+leaf clo-e328740a1b0d8638 9 "\x02:index"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

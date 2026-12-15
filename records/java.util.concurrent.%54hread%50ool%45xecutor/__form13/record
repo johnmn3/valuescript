@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/__form13
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:0bacefce0dedf285d131f94ad48cb131c6bd786e07c997f12404e94d11238b96 420
+module meta meta.wasm sha256:da4b84b22fb09c5917351ddbd568fe6868e85bf533ef6b5839784d8441b4ba11 509 kind=0
+leaf meta 0 "java.util.concurrent.ThreadPoolExecutor/-to-string"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

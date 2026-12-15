@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.File/absolute-path
+source src/java/io/File.vs
+span sha256:bbe6d56d42dd4fa247596d29c489958c6b79dab6813b067d99894fe38a14fa79 72
+module fn fn.wasm sha256:94af81ada4384900779a3e552c45e91f9dc5dfee6b8d51489d7a24386657da8e 984 kind=1 arity=65
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/starts-with?"
+leaf fn 2 ""
+leaf fn 3 "values-equal"
+leaf fn 4 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

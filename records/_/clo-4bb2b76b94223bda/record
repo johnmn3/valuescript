@@ -1,0 +1,15 @@
+vs-record 1
+name clo-4bb2b76b94223bda
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-4bb2b76b94223bda clo-4bb2b76b94223bda.wasm sha256:30081a1601c66f0446b305d95e05b6da321865508939a7d81dc3dc8e27226512 597 kind=1 cid=clo-4bb2b76b94223bda capc=0 argc=2 arity=66
+leaf clo-4bb2b76b94223bda 0 "\x02:state"
+leaf clo-4bb2b76b94223bda 1 "get"
+leaf clo-4bb2b76b94223bda 2 "deref"
+leaf clo-4bb2b76b94223bda 3 "append"
+leaf clo-4bb2b76b94223bda 4 "\x02:input"
+leaf clo-4bb2b76b94223bda 5 "\x02:append"
+leaf clo-4bb2b76b94223bda 6 "subs"
+leaf clo-4bb2b76b94223bda 7 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

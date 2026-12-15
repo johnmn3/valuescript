@@ -1,0 +1,26 @@
+vs-record 1
+name java.util.GregorianCalendar/-resolve-local
+source src/java/util/GregorianCalendar.vs
+span sha256:66c6fd03ba8cb55dde92045e8da1477aa8831a72ce5e6ab91ce958992ba87db4 1819
+module fn fn.wasm sha256:b4475f743d1b3678e37bb296dde5895e66020a8f5f4988717d2de743a4721f46 12205 kind=1 arity=65
+leaf fn 0 "\x02:millis"
+leaf fn 1 "get"
+leaf fn 2 "\x02:zone"
+leaf fn 3 "\x02:fdow"
+leaf fn 4 "\x02:mdays"
+leaf fn 5 "java.util.GregorianCalendar/-all-fields"
+leaf fn 6 "identity"
+leaf fn 7 "\x02:set"
+leaf fn 8 "\x02:stamps"
+leaf fn 9 "clo-1c8e95a57033e811"
+leaf fn 10 "clo-902b0d178d5717b7"
+leaf fn 11 "contains?"
+leaf fn 12 "nth"
+leaf fn 13 "values-equal"
+leaf fn 14 "quot"
+leaf fn 15 "number-negative?"
+leaf fn 16 "mod"
+leaf fn 17 "max"
+leaf fn 18 "greater-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

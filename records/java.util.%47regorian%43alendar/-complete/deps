@@ -1,0 +1,11 @@
+assoc
+deref
+empty?
+get
+java.util.GregorianCalendar/-resolve
+java.util.GregorianCalendar/-validate!
+not
+reset!
+vs.core/rt-kvmap-own
+vs.macros/defn-core
+vs.macros/when-core

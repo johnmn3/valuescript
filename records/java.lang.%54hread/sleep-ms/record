@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Thread/sleep-ms
+source src/java/lang/Thread.vs
+span sha256:d2145052f69c8b38c4b20eb67bfeb78bca356a38795d3f982428df0b4c7f5ad0 216
+module fn fn.wasm sha256:140db34a47db022ba491a96f095bc95e0f579fc0bced3a55e0cce7e0ae8a16d7 678 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "timeout value is negative"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "Thread/sleep"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

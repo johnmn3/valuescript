@@ -1,0 +1,36 @@
+vs-record 1
+name java.nio.file.Files/temp-path
+source src/java/nio/file/Files.vs
+span sha256:e10f2c282e7da7874c48fa7bfa2562355842dc595e9698c68c3ab252b02a75c4 241
+module fn fn.wasm sha256:c675c91f78779426e3cfed77c9addb3e2b503907336830b3f53aef65cef8e778 2669 kind=1 arity=67
+leaf fn 0 "java.nio.file.Files/-temp-seq"
+leaf fn 1 "lookup-value"
+leaf fn 2 "inc"
+leaf fn 3 "swap!"
+leaf fn 4 "/tmp"
+leaf fn 5 "map?"
+leaf fn 6 "sun.nio.fs.UnixPath"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "values-equal"
+leaf fn 10 "string?"
+leaf fn 11 "java.nio.file.Path/-normalize"
+leaf fn 12 "\x02:path"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "java.io.File"
+leaf fn 15 "java.lang.NullPointerException"
+leaf fn 16 "\x02:message"
+leaf fn 17 "path is null"
+leaf fn 18 "\x02:cause"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.interop/class-name-of"
+leaf fn 21 " cannot be cast to class java.nio.file.Path"
+leaf fn 22 "str"
+leaf fn 23 "java.lang.ClassCastException"
+leaf fn 24 ""
+leaf fn 25 "count"
+leaf fn 26 "mod"
+leaf fn 27 "/"
+leaf fn 28 "clojure.string/starts-with?"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

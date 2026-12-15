@@ -1,0 +1,12 @@
+=
+deref
+get
+java.text.SimpleDateFormat/-format-millis
+map?
+number?
+vs.interop/instance-of?
+vs.interop/invoke
+vs.interop/throw!
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

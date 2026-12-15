@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.Path/__form18
+source src/java/nio/file/Path.vs
+span sha256:16d6664e8ac519e574a9a84444358a01986ead31820195f0ea271c88716e543a 108
+module meta meta.wasm sha256:820a5f24693f414706bd4e6c934c42317ed06a612e91bb48c71bc8b2d9811d34 627 kind=0
+leaf meta 0 "java.io.File"
+leaf meta 1 "\x02:methods"
+leaf meta 2 "toPath"
+leaf meta 3 "clo-8e10503cc72370f9"
+leaf meta 4 "vs.core/rt-kvmap-own"
+leaf meta 5 "zipmap"
+leaf meta 6 "vs.interop/register-class!"
+inline java.nio.file.Path/-make
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

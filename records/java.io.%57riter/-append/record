@@ -1,0 +1,44 @@
+vs-record 1
+name java.io.Writer/-append
+source src/java/io/Writer.vs
+span sha256:af4ebb58f48f337d7c4e00d82a46167f902068dbf5f50c4941aae1e3d24482e8 472
+module fn fn.wasm sha256:a7c669adb024de44051cb8448ae008e727786a052df105aeeafe93466c5659c8 1159 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:7fbfd265d383754b026cad2b3b75776f6cbe8db3ec1c0b4b792f3bdb7ec0870b 1775 kind=1 arity=68
+leaf fn 0 "number?"
+leaf fn 1 "char"
+leaf fn 2 "null"
+leaf fn 3 "string?"
+leaf fn 4 "map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "get"
+leaf fn 7 "toString"
+leaf fn 8 "vs.interop/invoke"
+leaf fn 9 "str"
+leaf fn 10 "-writeStr"
+leaf fn.1 0 "null"
+leaf fn.1 1 "string?"
+leaf fn.1 2 "map?"
+leaf fn.1 3 "\x02:vs-type"
+leaf fn.1 4 "get"
+leaf fn.1 5 "toString"
+leaf fn.1 6 "vs.interop/invoke"
+leaf fn.1 7 "str"
+leaf fn.1 8 "seq"
+leaf fn.1 9 "vec"
+leaf fn.1 10 "less-than"
+leaf fn.1 11 "count"
+leaf fn.1 12 "greater-than"
+leaf fn.1 13 "start "
+leaf fn.1 14 ", end "
+leaf fn.1 15 ", length "
+leaf fn.1 16 "java.lang.IndexOutOfBoundsException"
+leaf fn.1 17 "\x02:message"
+leaf fn.1 18 "\x02:cause"
+leaf fn.1 19 "vs.core/rt-kvmap-own"
+leaf fn.1 20 "throw-error"
+leaf fn.1 21 "lookup-value"
+leaf fn.1 22 "subvec"
+leaf fn.1 23 "apply"
+leaf fn.1 24 "-writeStr"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

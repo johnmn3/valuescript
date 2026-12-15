@@ -1,0 +1,6 @@
+java.util.concurrent.CompletableFuture/-async!
+java.util.concurrent.CompletableFuture/-new-cf
+java.util.concurrent.CompletableFuture/-outcome
+java.util.concurrent.CompletableFuture/-settle-with!
+java.util.concurrent.FutureTask/-call-task
+vs.macros/defn-core

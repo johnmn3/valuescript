@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.MissingFormatWidthException/__form2
+source src/java/util/MissingFormatWidthException.vs
+span sha256:98e527c6bfa76b9f3d1308b77c7bf44160bc260cca2fbc3a12c70a091eb77884 225
+module meta meta.wasm sha256:6e383d9b19b90d3078057ccd7d35fe613b2b8770fd914228e77608c08696d5c1 802 kind=0
+leaf meta 0 "java.util.MissingFormatWidthException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.IllegalFormatException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-17219664a2923e7b"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getFormatSpecifier"
+leaf meta 8 "clo-7d82185c8db6ede2"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.interop/register-class!"
+inline java.util.MissingFormatWidthException/-new
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

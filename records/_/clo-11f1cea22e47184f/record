@@ -1,0 +1,22 @@
+vs-record 1
+name clo-11f1cea22e47184f
+source src/clojure/java/io.vs
+span sha256:4fb206164cb8adeaaa2fb640fbf8f5c01c88de8f081bcf1bbdd95539cdb670b0 265
+module clo-11f1cea22e47184f clo-11f1cea22e47184f.wasm sha256:ea9a4924ef3bad5d9c73745298230f8db1f59ca767a5197576ff6280ebdaca24 1574 kind=1 cid=clo-11f1cea22e47184f capc=1 argc=1 arity=66
+leaf clo-11f1cea22e47184f 0 "java.net.MalformedURLException"
+leaf clo-11f1cea22e47184f 1 "map?"
+leaf clo-11f1cea22e47184f 2 "\x02:vs-type"
+leaf clo-11f1cea22e47184f 3 "get"
+leaf clo-11f1cea22e47184f 4 "java.lang.Class"
+leaf clo-11f1cea22e47184f 5 "values-equal"
+leaf clo-11f1cea22e47184f 6 "\x02:name"
+leaf clo-11f1cea22e47184f 7 "vs.interop/class-name-of"
+leaf clo-11f1cea22e47184f 8 "vs.interop/linearize"
+leaf clo-11f1cea22e47184f 9 "empty?"
+leaf clo-11f1cea22e47184f 10 "first"
+leaf clo-11f1cea22e47184f 11 "rest"
+leaf clo-11f1cea22e47184f 12 "java.io.File"
+leaf clo-11f1cea22e47184f 13 "vs.interop/construct"
+leaf clo-11f1cea22e47184f 14 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

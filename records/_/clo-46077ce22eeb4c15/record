@@ -1,0 +1,10 @@
+vs-record 1
+name clo-46077ce22eeb4c15
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-46077ce22eeb4c15 clo-46077ce22eeb4c15.wasm sha256:93ecb09bdefe1735ef5edb21bb7ed2505ca2f528349709a244cce7864531b07e 481 kind=1 cid=clo-46077ce22eeb4c15 capc=0 argc=1 arity=65
+leaf clo-46077ce22eeb4c15 0 "\x02:authority"
+leaf clo-46077ce22eeb4c15 1 "get"
+leaf clo-46077ce22eeb4c15 2 "java.net.URI/-decode"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

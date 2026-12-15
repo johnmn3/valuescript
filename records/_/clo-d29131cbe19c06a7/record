@@ -1,0 +1,22 @@
+vs-record 1
+name clo-d29131cbe19c06a7
+source src/java/util/LinkedHashSet.vs
+span sha256:6466026de1d425032f1182a844d0be3ace7c408fab483665dc8debf4faed9298 578
+module clo-d29131cbe19c06a7 clo-d29131cbe19c06a7.wasm sha256:c4b7dc516d157d8dd7ed2cc19f41f52254524a0ba29d36127b529afee72e2a03 912 kind=1 cid=clo-d29131cbe19c06a7 capc=0 argc=1 arity=65
+leaf clo-d29131cbe19c06a7 0 "first"
+leaf clo-d29131cbe19c06a7 1 "lookup-value"
+leaf clo-d29131cbe19c06a7 2 "\x02:state"
+leaf clo-d29131cbe19c06a7 3 "get"
+leaf clo-d29131cbe19c06a7 4 "deref"
+leaf clo-d29131cbe19c06a7 5 "java.util.AbstractMap/-entries"
+leaf clo-d29131cbe19c06a7 6 "mapv"
+leaf clo-d29131cbe19c06a7 7 "empty?"
+leaf clo-d29131cbe19c06a7 8 "\x02:vs-type"
+leaf clo-d29131cbe19c06a7 9 "java.util.NoSuchElementException"
+leaf clo-d29131cbe19c06a7 10 "\x02:message"
+leaf clo-d29131cbe19c06a7 11 "\x02:cause"
+leaf clo-d29131cbe19c06a7 12 "vs.core/rt-kvmap-own"
+leaf clo-d29131cbe19c06a7 13 "throw-error"
+leaf clo-d29131cbe19c06a7 14 "java.util.AbstractSet/-remove!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

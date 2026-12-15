@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Optional/-present?
+source src/java/util/Optional.vs
+span sha256:2a120fbffe1ee41704ed3549fb52ffaab6135614960082eda337f9a0ca4d92a8 51
+module fn fn.wasm sha256:982853742450d68a9a4f719eb69664f18517e153bce10c24ddf1558d244aff61 464 kind=1 arity=65
+leaf fn 0 "\x02:present"
+leaf fn 1 "get"
+leaf fn 2 "true?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

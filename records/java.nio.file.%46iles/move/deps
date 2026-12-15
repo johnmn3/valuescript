@@ -1,0 +1,13 @@
+=
+contains?
+java.io.File/-hrename
+java.io.File/-hstat
+java.nio.file.Files/exists
+java.nio.file.Files/fail
+java.nio.file.Files/opt-names
+java.nio.file.Files/path-str
+java.nio.file.Path/-as-path
+not
+number?
+vs.macros/and-core
+vs.macros/defn-core

@@ -1,0 +1,31 @@
+vs-record 1
+name java.util.GregorianCalendar/-validate!
+source src/java/util/GregorianCalendar.vs
+span sha256:882fc197d654e0471aba238ddc3433d92faaac5a3ddd57fd03e54f58387d2e13 911
+module fn fn.wasm sha256:ff8c4952dc6c32e24489f4aa57b1d5f2e1abc1ede8d0b34213c33caf517c2159 2362 kind=1 arity=66
+leaf fn 0 "\x02:set"
+leaf fn 1 "get"
+leaf fn 2 "contains?"
+leaf fn 3 "java.util.GregorianCalendar/-min-values"
+leaf fn 4 "lookup-value"
+leaf fn 5 "nth"
+leaf fn 6 "less-than"
+leaf fn 7 "java.util.GregorianCalendar/-max-values"
+leaf fn 8 "greater-than"
+leaf fn 9 "java.util.GregorianCalendar/-field-names"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "\x02:zone"
+leaf fn 17 "\x02:fdow"
+leaf fn 18 "\x02:mdays"
+leaf fn 19 "java.util.GregorianCalendar/-all-fields"
+leaf fn 20 "values-equal"
+leaf fn 21 ": "
+leaf fn 22 " -> "
+leaf fn 23 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

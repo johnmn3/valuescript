@@ -1,0 +1,13 @@
+vs-record 1
+name java.net.URL/-default-ports
+source src/java/net/URL.vs
+span sha256:ac73c8d489b6288a1f488cf2f620d0a19263f42805ea900b215eee4360e1c852 53
+module value value.wasm sha256:438228fcfe1ecf075fb1962426aec890f66f1fe3af8841e4aec8c26e55a43ad8 543 kind=2
+leaf value 0 "java.net.URL/-default-ports"
+leaf value 1 "http"
+leaf value 2 "https"
+leaf value 3 "ftp"
+leaf value 4 "zipmap"
+leaf value 5 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

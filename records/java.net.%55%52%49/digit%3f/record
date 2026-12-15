@@ -1,0 +1,9 @@
+vs-record 1
+name java.net.URI/digit?
+source src/java/net/URI.vs
+span sha256:0d4ea5f998779345fef670593192d6ce09343f18171d964abe00d13b853c017a 44
+module fn fn.wasm sha256:991b83939cf0e4d8fc181cfa9e5677b41383c975081a6f25723a92f81aa30886 571 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

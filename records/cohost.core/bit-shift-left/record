@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/bit-shift-left
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3fd06461d04e3e262780b11bf29c53689a6bfa416088989c5fbe6ae77c0de6db 308
-module meta meta.wasm sha256:9545b7ab6c87ead0f650ae3105abc446d5b736cab6ad11775d171d61dcaf9ad1 914 kind=0
+module meta meta.wasm sha256:1b87342fad1b313ff997d5d3abc8bb50bf19720fdc66df31531fd51844cedb43 914 kind=0
 module fn fn.wasm sha256:705f943bd0d42d656319f92ca5cce8645bedd7617a1a1cabdc22b36488a68699 885 kind=1 arity=66
 leaf meta 0 "cohost.core/bit-shift-left"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Bitwise shift left"
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-eb14a732ac5590e8"
+leaf meta 16 "clo-52ccb09e4699fe94"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
@@ -29,4 +29,4 @@ leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 inline cohost.shim/Numbers-shiftLeft
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

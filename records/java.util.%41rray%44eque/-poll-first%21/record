@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.ArrayDeque/-poll-first!
+source src/java/util/ArrayDeque.vs
+span sha256:7ab488768c48399337102c4589ae3c7ebe98ceb87e620b94b014350340cba067 111
+module fn fn.wasm sha256:6243227f70fda5b0a9a59b6b22a66cd819b4a37965f44a1cd8e76a9e85e86ce0 697 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "empty?"
+leaf fn 4 "rest"
+leaf fn 5 "vec"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "first"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

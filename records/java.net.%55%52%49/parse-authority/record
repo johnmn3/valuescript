@@ -1,0 +1,36 @@
+vs-record 1
+name java.net.URI/parse-authority
+source src/java/net/URI.vs
+span sha256:1becbbcf3b6d89f5639d6239d0579073ca27b398241e4b389ff4003d808ba62f 754
+module fn fn.wasm sha256:1ce7eed75e0bb9e4f48f28f546594ccbbce46bca6be65f08fe2bfbc28f42e7d9 4655 kind=1 arity=67
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "charCodeAt"
+leaf fn 5 "vs.interop/invoke"
+leaf fn 6 ""
+leaf fn 7 "count"
+leaf fn 8 "values-equal"
+leaf fn 9 "]"
+leaf fn 10 "java.net.URI/server-pct?"
+leaf fn 11 "make-fn-value"
+leaf fn 12 "java.net.URI/server?"
+leaf fn 13 "java.net.URI/scan-class"
+leaf fn 14 "java.net.URI/reg-name?"
+leaf fn 15 "identity"
+leaf fn 16 "\x02:authority"
+leaf fn 17 "subs"
+leaf fn 18 "\x02:host"
+leaf fn 19 "\x02:port"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "clo-a51907fcd469a4a4"
+leaf fn 22 "clo-6bdf407d52efb194"
+leaf fn 23 "try-runtime"
+leaf fn 24 "java.net.URISyntaxException"
+leaf fn 25 "Illegal character in authority"
+leaf fn 26 "vs.interop/construct"
+leaf fn 27 "throw-error"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

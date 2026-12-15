@@ -3,7 +3,7 @@ name cohost.io/input-stream-reader
 source vendor/cohost/src/cohost/io.cljc
 span sha256:d60feca193d93ec385619e1a0d71f15fe2c0746cf5efb64f1d073e19f81cba94 282
 module meta meta.wasm sha256:6e9f9116ae6a4cfab1e1d2f561f3c7b52ee3b4e5e1622d6de4e895437ce6aa42 930 kind=0
-module fn fn.wasm sha256:0f42bd44c497d42d6d15254aaf396de37573fd2d2b6fe102ef0d115e538c812f 3305 kind=1 arity=65
+module fn fn.wasm sha256:779d1a4700272af13f1f98948c999caf9a0612ff49e2ea82e60d067e54b5a898 3341 kind=1 arity=65
 leaf meta 0 "cohost.io/input-stream-reader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,12 +58,14 @@ leaf fn 33 "subvec"
 leaf fn 34 "cohost.io/utf8-decode"
 leaf fn 35 "\x02:cohost.io/input-stream-reader"
 leaf fn 36 "\x02:text"
-leaf fn 37 "vs.interop/java-str"
-leaf fn 38 "vs.core/rt-kvmap-own"
-leaf fn 39 "cohost.io/value"
+leaf fn 37 "cons"
+leaf fn 38 "seq-rest"
+leaf fn 39 "vs.interop/java-str"
+leaf fn 40 "vs.core/rt-kvmap-own"
+leaf fn 41 "cohost.io/value"
 inline cohost.io/is?
 inline cohost.io/reader-over-text
 inline cohost.io/socket-reader
 inline cohost.io/stream-text
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-4f5d8fab68136b63
+source src/java/util/Comparator.vs
+span sha256:f25f4ff05325a41214113d2f72f96bb53882066ce670fd131ed81fed7fce4f2a 619
+module clo-4f5d8fab68136b63 clo-4f5d8fab68136b63.wasm sha256:2a7898c848f5f895cec97338024ccd79920979105b4c5ce5b7324ec7b9bed50b 1141 kind=1 cid=clo-4f5d8fab68136b63 capc=0 argc=3 arity=67
+leaf clo-4f5d8fab68136b63 0 "compare"
+leaf clo-4f5d8fab68136b63 1 "fn?"
+leaf clo-4f5d8fab68136b63 2 "true?"
+leaf clo-4f5d8fab68136b63 3 "false?"
+leaf clo-4f5d8fab68136b63 4 "vs.interop/invoke"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

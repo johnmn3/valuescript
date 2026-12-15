@@ -1,0 +1,25 @@
+vs-record 1
+name clo-881c2aad3a6f9c24
+source src/java/io/InputStream.vs
+span sha256:406f903f36ad4e3e960af78f33090010f7a7bafe79eecd93670d8d980fbdd209 1303
+module clo-881c2aad3a6f9c24 clo-881c2aad3a6f9c24.wasm sha256:a060c9868320c553c44a32bb669aaa74516c3902e9d871c513cdeb3698ff6310 1318 kind=1 cid=clo-881c2aad3a6f9c24 capc=0 argc=2 arity=66
+leaf clo-881c2aad3a6f9c24 0 "\x02:vs-type"
+leaf clo-881c2aad3a6f9c24 1 "java.lang.IllegalArgumentException"
+leaf clo-881c2aad3a6f9c24 2 "\x02:message"
+leaf clo-881c2aad3a6f9c24 3 "len < 0"
+leaf clo-881c2aad3a6f9c24 4 "\x02:cause"
+leaf clo-881c2aad3a6f9c24 5 "vs.core/rt-kvmap-own"
+leaf clo-881c2aad3a6f9c24 6 "throw-error"
+leaf clo-881c2aad3a6f9c24 7 "transient"
+leaf clo-881c2aad3a6f9c24 8 "persistent!"
+leaf clo-881c2aad3a6f9c24 9 "bytes"
+leaf clo-881c2aad3a6f9c24 10 "lookup-value"
+leaf clo-881c2aad3a6f9c24 11 "apply"
+leaf clo-881c2aad3a6f9c24 12 "min"
+leaf clo-881c2aad3a6f9c24 13 "-readBytes"
+leaf clo-881c2aad3a6f9c24 14 "vs.interop/invoke"
+leaf clo-881c2aad3a6f9c24 15 "conj!"
+leaf clo-881c2aad3a6f9c24 16 "count"
+leaf clo-881c2aad3a6f9c24 17 "java.nio.charset.Charset/-byte-array"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

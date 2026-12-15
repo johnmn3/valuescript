@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.CharArrayReader/__form0
+source src/java/io/CharArrayReader.vs
+span sha256:1f4a547930cdacd5de18aa7f76bcea36db359206149111df7dc5f1746e324b02 416
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:bd1317127e6dd7180edaf478f72368beda1ab5d3be7ab8a24887acaae8dbdd69 551 kind=0
+leaf meta.1 0 "java.io.CharArrayReader"
+leaf meta.1 1 "i vs.interop r java.io.Reader w java.io.Writer sr java.io.StringReader"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

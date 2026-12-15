@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.TreeMap/-reverse-cmp
+source src/java/util/TreeMap.vs
+span sha256:ed14e192c836bfee234a65b952f7f31dde5fe1a46c64870a42097346df166e3c 63
+module fn fn.wasm sha256:8704fdb2c92920c43ec1a9abe08c95b28f8d1a972ce212c65231b0194e24914d 508 kind=1 arity=65
+leaf fn 0 "clo-c173b120faa3c149"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cec36fe61f807041
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-cec36fe61f807041 clo-cec36fe61f807041.wasm sha256:1e80827139aedc6cbfd6c7ef03dc95fb056ee4a8446e37c43c45cf032b8763a0 516 kind=1 cid=clo-cec36fe61f807041 capc=0 argc=1 arity=65
+leaf clo-cec36fe61f807041 0 "\x02:upath"
+leaf clo-cec36fe61f807041 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

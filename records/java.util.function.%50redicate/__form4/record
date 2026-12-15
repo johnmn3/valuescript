@@ -1,0 +1,25 @@
+vs-record 1
+name java.util.function.Predicate/__form4
+source src/java/util/function/Predicate.vs
+span sha256:aeafbdd3eecd9682b63646b22946be30027295947c1bc21de752466c1b18631d 397
+module meta meta.wasm sha256:4f5b22dcd1f270d46a50fd21701909ffde9a8e66ef9c4962b64401b121cbb311 923 kind=0
+leaf meta 0 "java.util.function.Predicate"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "test"
+leaf meta 6 "clo-72842481985abe70"
+leaf meta 7 "negate"
+leaf meta 8 "clo-8c9dda5e41eb644e"
+leaf meta 9 "and"
+leaf meta 10 "clo-fb421b7085801a64"
+leaf meta 11 "or"
+leaf meta 12 "clo-8bed0740c48b28d8"
+leaf meta 13 "vs.core/rt-kvmap-own"
+leaf meta 14 "zipmap"
+leaf meta 15 "vs.interop/register-class!"
+inline java.util.function.Predicate/-of
+inline java.util.function.Predicate/-test
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.concurrent.ExecutionException/__form1
+source src/java/util/concurrent/ExecutionException.vs
+span sha256:030f7eb6de561f16319c3d67f4d50db7d99a49e40318d2652a272b8e6eeadd05 112
+module meta meta.wasm sha256:d4d5ecf2812bcaa0ada3a0df44ec83dcb5fc481a2f12ec1ff0cc6345edb9a941 572 kind=0
+leaf meta 0 "java.util.concurrent.ExecutionException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Exception"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

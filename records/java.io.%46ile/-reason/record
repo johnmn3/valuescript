@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.File/-reason
+source src/java/io/File.vs
+span sha256:b4e69f2a5f1571f270890254caed8d2367248a20c0c7570301c9fb3d0922c49f 64
+module fn fn.wasm sha256:c67d4ca741879c693b71a213e16d6fdf339af721960b21c71ec456a379f5cfe6 512 kind=1 arity=65
+leaf fn 0 "java.io.File/-reasons"
+leaf fn 1 "lookup-value"
+leaf fn 2 "error "
+leaf fn 3 "str"
+leaf fn 4 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-2817a21ae113b3ec
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
+module clo-2817a21ae113b3ec clo-2817a21ae113b3ec.wasm sha256:1ed625bcf8c5c6437da2cee8b2f349e7e0bce3e7335e17324bd54c4a3ea61117 1077 kind=1 cid=clo-2817a21ae113b3ec capc=1 argc=1 arity=66
+leaf clo-2817a21ae113b3ec 0 "cohost.shim/h-sb-append!"
+leaf clo-2817a21ae113b3ec 1 "lookup-value"
+leaf clo-2817a21ae113b3ec 2 "number?"
+leaf clo-2817a21ae113b3ec 3 "\x01java.io.IOException"
+leaf clo-2817a21ae113b3ec 4 "EOF while reading string"
+leaf clo-2817a21ae113b3ec 5 "cohost.adapter/ex*"
+leaf clo-2817a21ae113b3ec 6 "throw-error"
+leaf clo-2817a21ae113b3ec 7 "\x04\\"
+leaf clo-2817a21ae113b3ec 8 "vs.core/num-equals"
+leaf clo-2817a21ae113b3ec 9 "\x04\""
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

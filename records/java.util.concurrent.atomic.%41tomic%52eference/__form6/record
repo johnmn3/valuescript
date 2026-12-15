@@ -1,0 +1,54 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicReference/__form6
+source src/java/util/concurrent/atomic/AtomicReference.vs
+span sha256:4257dfb1c1d05e73468c673fd9a87679f7dfe9896f87a3855a583bbba1f95b96 1785
+module meta meta.wasm sha256:04997d2ebdb21c7f7bdbdf5b1602e8161813ef313815d797f9df4c4579cc62b6 2073 kind=0
+leaf meta 0 "java.util.concurrent.atomic.AtomicReference"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-6c9cdebc6a6217be"
+leaf meta 8 "clo-7ed9dc7103c328fb"
+leaf meta 9 "cons"
+leaf meta 10 "make-arity-fn"
+leaf meta 11 "\x02:methods"
+leaf meta 12 "get"
+leaf meta 13 "clo-7c03125816c95777"
+leaf meta 14 "getPlain"
+leaf meta 15 "getOpaque"
+leaf meta 16 "getAcquire"
+leaf meta 17 "set"
+leaf meta 18 "clo-25b7c0ecb692da50"
+leaf meta 19 "lazySet"
+leaf meta 20 "setPlain"
+leaf meta 21 "setOpaque"
+leaf meta 22 "setRelease"
+leaf meta 23 "getAndSet"
+leaf meta 24 "clo-43f874ffd05e5cf9"
+leaf meta 25 "compareAndSet"
+leaf meta 26 "clo-91f8f4fd3d902010"
+leaf meta 27 "weakCompareAndSet"
+leaf meta 28 "weakCompareAndSetPlain"
+leaf meta 29 "weakCompareAndSetVolatile"
+leaf meta 30 "compareAndExchange"
+leaf meta 31 "clo-bce104b372734f33"
+leaf meta 32 "getAndUpdate"
+leaf meta 33 "clo-2ac853767315f82f"
+leaf meta 34 "updateAndGet"
+leaf meta 35 "clo-7999f9dc6243e562"
+leaf meta 36 "getAndAccumulate"
+leaf meta 37 "clo-461b419ffcaa8400"
+leaf meta 38 "accumulateAndGet"
+leaf meta 39 "clo-737d6fdea6589d85"
+leaf meta 40 "toString"
+leaf meta 41 "clo-047098d155f37d8d"
+leaf meta 42 "vs.core/rt-kvmap-own"
+leaf meta 43 "vs.interop/register-class!"
+inline java.util.concurrent.atomic.AtomicReference/-cas
+inline java.util.concurrent.atomic.AtomicReference/-upd
+inline vs.interop/new-object
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,86 @@
+vs-record 1
+name java.lang.StringBuilder/__form14
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module meta meta.wasm sha256:a78961caf1a5161e778518b4dc424ef7447bb7edb31f459d13aef0e4ef6a8ee7 2791 kind=0
+leaf meta 0 "java.lang.AbstractStringBuilder"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.lang.Appendable"
+leaf meta 6 "java.lang.CharSequence"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "append"
+leaf meta 9 "clo-27d5fe7c9df504f0"
+leaf meta 10 "clo-2281da6031a358f2"
+leaf meta 11 "cons"
+leaf meta 12 "make-arity-fn"
+leaf meta 13 "appendCodePoint"
+leaf meta 14 "clo-ae22501fb9097384"
+leaf meta 15 "insert"
+leaf meta 16 "clo-9b6c75b3196787c3"
+leaf meta 17 "reverse"
+leaf meta 18 "clo-a8c11beefd94b97f"
+leaf meta 19 "delete"
+leaf meta 20 "clo-4308e22154b9970d"
+leaf meta 21 "deleteCharAt"
+leaf meta 22 "clo-3982abbecf84601e"
+leaf meta 23 "replace"
+leaf meta 24 "clo-54da84eed6912ce3"
+leaf meta 25 "setLength"
+leaf meta 26 "clo-5c23a6736c40a63d"
+leaf meta 27 "setCharAt"
+leaf meta 28 "clo-9f72be855b4d2222"
+leaf meta 29 "length"
+leaf meta 30 "clo-10cafd17ad4efa77"
+leaf meta 31 "isEmpty"
+leaf meta 32 "clo-3e19415d1272fe2d"
+leaf meta 33 "capacity"
+leaf meta 34 "clo-351543e1a2db577b"
+leaf meta 35 "ensureCapacity"
+leaf meta 36 "clo-6baba6b882358aef"
+leaf meta 37 "trimToSize"
+leaf meta 38 "clo-fbc315dde97e9c86"
+leaf meta 39 "charAt"
+leaf meta 40 "clo-43dcf05299852f17"
+leaf meta 41 "codePointAt"
+leaf meta 42 "clo-19063521920822a8"
+leaf meta 43 "indexOf"
+leaf meta 44 "clo-a25d321321016c16"
+leaf meta 45 "clo-59e89e6ee3691eaa"
+leaf meta 46 "lastIndexOf"
+leaf meta 47 "clo-38d480ef6453d86a"
+leaf meta 48 "clo-bc9840c300cfe4d6"
+leaf meta 49 "substring"
+leaf meta 50 "clo-7681ab58e8ad541c"
+leaf meta 51 "clo-53b7868aad1b1b4a"
+leaf meta 52 "subSequence"
+leaf meta 53 "chars"
+leaf meta 54 "clo-0a9d349bba39f9d5"
+leaf meta 55 "compareTo"
+leaf meta 56 "clo-adb9547505bf5e42"
+leaf meta 57 "toString"
+leaf meta 58 "clo-7f6e4af54e2e4c5c"
+leaf meta 59 "hashCode"
+leaf meta 60 "clo-cb6470df1ef74b21"
+leaf meta 61 "equals"
+leaf meta 62 "clo-ace59c53e86c727e"
+leaf meta 63 "vs.core/rt-kvmap-own"
+leaf meta 64 "zipmap"
+leaf meta 65 "vs.interop/register-class!"
+inline java.lang.String/code-point-at
+inline java.lang.String/code-points
+inline java.lang.String/cs-arg!
+inline java.lang.String/indexOf*
+inline java.lang.String/lastIndexOf*
+inline java.lang.String/substring*
+inline java.lang.StringBuilder/append!
+inline java.lang.StringBuilder/check-index!
+inline java.lang.StringBuilder/content
+inline java.lang.StringBuilder/delete!
+inline java.lang.StringBuilder/set-char-at!
+inline java.lang.StringBuilder/set-content!
+inline java.lang.StringBuilder/set-length!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Optional/-call0
+source src/java/util/Optional.vs
+span sha256:5631fe33c9097ab46cfbf6f83561363480653f7f1f9bf9f70eaf21a351264062 55
+module fn fn.wasm sha256:0474bdefe4b4b65614b94db5725b5a78ca3862c9c525e4a7ff8b0014f8284611 607 kind=1 arity=66
+leaf fn 0 "fn?"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

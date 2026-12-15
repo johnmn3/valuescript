@@ -1,0 +1,56 @@
+vs-record 1
+name java.lang.Thread/__form19
+source src/java/lang/Thread.vs
+span sha256:ecc3f4615864ee71a4becee085872eb2718af6d52a2796505be87412ecaa0ccd 1297
+module meta meta.wasm sha256:091f19bebb557b491b13e70bcfbb842b48502c471e6be480ac6d35197a0bf898 2096 kind=0
+leaf meta 0 "java.lang.Thread"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.lang.Runnable"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-6e1050f6a97451d8"
+leaf meta 8 "clo-49b9d3bccccf089e"
+leaf meta 9 "clo-e1dc88b8448168b7"
+leaf meta 10 "clo-0d1ef954b4b593de"
+leaf meta 11 "cons"
+leaf meta 12 "make-arity-fn"
+leaf meta 13 "\x02:methods"
+leaf meta 14 "start"
+leaf meta 15 "clo-026559421b785262"
+leaf meta 16 "run"
+leaf meta 17 "clo-f79bc1df406a886e"
+leaf meta 18 "join"
+leaf meta 19 "clo-e42df01c9ec026ce"
+leaf meta 20 "clo-d4bdbe5c487c8b0f"
+leaf meta 21 "getName"
+leaf meta 22 "clo-42af6abf7821319d"
+leaf meta 23 "setName"
+leaf meta 24 "clo-6baba6b882358aef"
+leaf meta 25 "getId"
+leaf meta 26 "clo-cb6470df1ef74b21"
+leaf meta 27 "threadId"
+leaf meta 28 "isInterrupted"
+leaf meta 29 "clo-e96a4f9622b37fa4"
+leaf meta 30 "interrupt"
+leaf meta 31 "clo-fbc315dde97e9c86"
+leaf meta 32 "isAlive"
+leaf meta 33 "clo-8a1b88cbfa3272cf"
+leaf meta 34 "isDaemon"
+leaf meta 35 "setDaemon"
+leaf meta 36 "getPriority"
+leaf meta 37 "clo-26bc28b7e300c24a"
+leaf meta 38 "setPriority"
+leaf meta 39 "isVirtual"
+leaf meta 40 "getStackTrace"
+leaf meta 41 "clo-4913d43c79ab562f"
+leaf meta 42 "toString"
+leaf meta 43 "clo-2f76b8ac1c7dbda9"
+leaf meta 44 "vs.core/rt-kvmap-own"
+leaf meta 45 "vs.interop/register-class!"
+inline java.lang.Thread/-alive?
+inline java.lang.Thread/new-thread
+inline java.lang.Thread/run!*
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

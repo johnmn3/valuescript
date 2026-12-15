@@ -1,0 +1,9 @@
+vs-record 1
+name java.io.File/-hrmdir
+source src/java/io/File.vs
+span sha256:701cf104ac7ea031d3ce7c5cddcf03eacef0defd3b009201022f0dad868a6d7a 66
+module fn fn.wasm sha256:a8749dc861dd9484eea13179558d3846d1c491c13bd2b08d7b895883fbf51269 573 kind=1 arity=65
+leaf fn 0 "java.io.File/-arms?"
+leaf fn 1 "wasi/path-remove-directory"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,6 @@
+clojure.java.io/as-file
+clojure.java.io/jstr
+str
+vs.interop/invoke
+vs.interop/throw!
+vs.macros/defn-core

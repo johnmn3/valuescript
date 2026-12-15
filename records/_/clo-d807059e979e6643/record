@@ -1,0 +1,36 @@
+vs-record 1
+name clo-d807059e979e6643
+source src/java/util/concurrent/FutureTask.vs
+span sha256:d079feba30ea862a5f04fdee10852575cd12b3e5f10b477ddb65f6500ac912f3 863
+module clo-d807059e979e6643 clo-d807059e979e6643.wasm sha256:ff2eccb870be10ddc3edf39806ac96ed9cb6b9b164f4a78d9baace387193c3b3 2389 kind=1 cid=clo-d807059e979e6643 capc=1 argc=0 arity=65
+leaf clo-d807059e979e6643 0 "\x02:task"
+leaf clo-d807059e979e6643 1 "get"
+leaf clo-d807059e979e6643 2 "fn?"
+leaf clo-d807059e979e6643 3 "map?"
+leaf clo-d807059e979e6643 4 "vs.interop/class-name-of"
+leaf clo-d807059e979e6643 5 "#"
+leaf clo-d807059e979e6643 6 "call"
+leaf clo-d807059e979e6643 7 "str"
+leaf clo-d807059e979e6643 8 "vs.interop/-methods"
+leaf clo-d807059e979e6643 9 "lookup-value"
+leaf clo-d807059e979e6643 10 "deref"
+leaf clo-d807059e979e6643 11 "contains?"
+leaf clo-d807059e979e6643 12 "vs.interop/find-method*"
+leaf clo-d807059e979e6643 13 "vs.core/rt-win-open"
+leaf clo-d807059e979e6643 14 "vs.core/rt-win-q1"
+leaf clo-d807059e979e6643 15 "vs.core/rt-win-q2"
+leaf clo-d807059e979e6643 16 "assoc"
+leaf clo-d807059e979e6643 17 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-d807059e979e6643 18 "vs.interop/invoke"
+leaf clo-d807059e979e6643 19 "run"
+leaf clo-d807059e979e6643 20 "\x02:vs-type"
+leaf clo-d807059e979e6643 21 "java.lang.NullPointerException"
+leaf clo-d807059e979e6643 22 "\x02:message"
+leaf clo-d807059e979e6643 23 "\x02:cause"
+leaf clo-d807059e979e6643 24 "vs.core/rt-kvmap-own"
+leaf clo-d807059e979e6643 25 "throw-error"
+leaf clo-d807059e979e6643 26 "class "
+leaf clo-d807059e979e6643 27 " cannot be cast to class java.util.concurrent.Callable"
+leaf clo-d807059e979e6643 28 "java.lang.ClassCastException"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

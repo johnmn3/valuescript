@@ -1,0 +1,13 @@
+vs-record 1
+name clo-5b9f1caaf149a409
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:be9c47b9d60c0a33f0834923355c8c8939f6fc1ff2f143d087c1a826c94f6504 1085
+module clo-5b9f1caaf149a409 clo-5b9f1caaf149a409.wasm sha256:3f8599613e82e95b4aadc246459f6214ba26ca27ffe4875d2ef91341fe8e683b 539 kind=1 cid=clo-5b9f1caaf149a409 capc=0 argc=1 arity=65
+leaf clo-5b9f1caaf149a409 0 "\x02:st"
+leaf clo-5b9f1caaf149a409 1 "get"
+leaf clo-5b9f1caaf149a409 2 "\x02:parts"
+leaf clo-5b9f1caaf149a409 3 "\x02:n"
+leaf clo-5b9f1caaf149a409 4 "zipmap"
+leaf clo-5b9f1caaf149a409 5 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

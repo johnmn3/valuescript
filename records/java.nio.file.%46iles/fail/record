@@ -1,0 +1,30 @@
+vs-record 1
+name java.nio.file.Files/fail
+source src/java/nio/file/Files.vs
+span sha256:5613dbe952874a55afc7ccc12d4940f0ab2e5c4b0bff5cedb244cffd3cd30b70 717
+module fn fn.wasm sha256:316786c4b3d0d3e0c528196ea78fc2f3aa122b9d05a7dbec7edb450be046e61f 500 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:cb712e31a8cf68908348b3bc384912870d21825532cc934cfcc51c47f18f36b4 2532 kind=1 arity=67
+leaf fn 0 "java.nio.file.Files/fail"
+leaf fn.1 0 "values-equal"
+leaf fn.1 1 "java.nio.file.NoSuchFileException"
+leaf fn.1 2 "java.nio.file.FileAlreadyExistsException"
+leaf fn.1 3 "java.nio.file.DirectoryNotEmptyException"
+leaf fn.1 4 "java.nio.file.NotDirectoryException"
+leaf fn.1 5 "java.nio.file.AccessDeniedException"
+leaf fn.1 6 "java.nio.file.FileSystemException"
+leaf fn.1 7 "java.io.File/-reasons"
+leaf fn.1 8 "lookup-value"
+leaf fn.1 9 "error "
+leaf fn.1 10 "str"
+leaf fn.1 11 "get"
+leaf fn.1 12 ""
+leaf fn.1 13 " -> "
+leaf fn.1 14 ": "
+leaf fn.1 15 "vs.interop/throwable"
+leaf fn.1 16 "\x02:file"
+leaf fn.1 17 "\x02:other"
+leaf fn.1 18 "assoc"
+leaf fn.1 19 "\x02:reason"
+leaf fn.1 20 "throw-error"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

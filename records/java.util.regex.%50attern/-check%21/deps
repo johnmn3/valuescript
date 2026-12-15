@@ -1,0 +1,16 @@
+=
+clojure.string/index-of
+clojure.string/starts-with?
+count
+ex-message
+get
+java.util.regex.Pattern/-paren-error
+java.util.regex.Pattern/-syntax-errors
+java.util.regex.PatternSyntaxException/-new
+nil?
+re-find
+string?
+subs
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

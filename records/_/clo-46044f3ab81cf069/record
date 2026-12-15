@@ -1,0 +1,10 @@
+vs-record 1
+name clo-46044f3ab81cf069
+source src/java/net/URI.vs
+span sha256:4906fb91e7eeaf023d692a5f099062bd153ca62c616f63e4cf01db52bcb8dc13 1816
+module clo-46044f3ab81cf069 clo-46044f3ab81cf069.wasm sha256:75e90374f0386c2d5033f9e9f0f26fcf30cdc72f452f7735a2cbcf752c9bc537 592 kind=1 cid=clo-46044f3ab81cf069 capc=0 argc=1 arity=65
+leaf clo-46044f3ab81cf069 0 "nth"
+leaf clo-46044f3ab81cf069 1 "/"
+leaf clo-46044f3ab81cf069 2 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

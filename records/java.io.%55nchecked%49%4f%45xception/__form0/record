@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.UncheckedIOException/__form0
+source src/java/io/UncheckedIOException.vs
+span sha256:0563789ed4a96a25c2523964db143c2577c21f314d047f776e2edd6f9ed22d53 258
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:fb51de3d3fb982842c87a2c806374c65251a421cc5a95017314a6169a67e484b 498 kind=0
+leaf meta.1 0 "java.io.UncheckedIOException"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

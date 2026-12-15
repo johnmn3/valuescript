@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.ArrayDeque/-nn
+source src/java/util/ArrayDeque.vs
+span sha256:287c77d287f19536367eab963642b7ab1174552bdf76f956d4d4314e6ff15e5d 80
+module fn fn.wasm sha256:63aeafcc6ce0b38c5c834c450012a667602bc67a3efc242d1c07eed71ddc4a90 723 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

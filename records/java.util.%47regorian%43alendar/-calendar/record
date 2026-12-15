@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.GregorianCalendar/-calendar
+source src/java/util/GregorianCalendar.vs
+span sha256:90f96b2503f42add3791fc73cd160d496f750cf5f46be0f9aa68f25106eddd79 303
+module fn fn.wasm sha256:9615cb65fdd838fdde6953bdcf5ebf800611bf7cce8a0007f1c59354dc141dbc 791 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "\x02:millis"
+leaf fn 2 "\x02:zone"
+leaf fn 3 "\x02:lenient"
+leaf fn 4 "\x02:fdow"
+leaf fn 5 "\x02:mdays"
+leaf fn 6 "\x02:set"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "\x02:stamps"
+leaf fn 9 "\x02:next"
+leaf fn 10 "atom"
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "java.util.GregorianCalendar"
+leaf fn 13 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

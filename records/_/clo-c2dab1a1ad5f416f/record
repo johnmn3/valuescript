@@ -1,0 +1,15 @@
+vs-record 1
+name clo-c2dab1a1ad5f416f
+source src/java/io/BufferedOutputStream.vs
+span sha256:90c6d321951f2f9392ee455e75554ee7402f21151e23bcee49afe5dcb37f69da 1684
+module clo-c2dab1a1ad5f416f clo-c2dab1a1ad5f416f.wasm sha256:4755d9338ca234817cea541f792b186fb01312142f76aa6d5d0b27b870092895 786 kind=1 cid=clo-c2dab1a1ad5f416f capc=0 argc=1 arity=65
+leaf clo-c2dab1a1ad5f416f 0 "\x02:st"
+leaf clo-c2dab1a1ad5f416f 1 "get"
+leaf clo-c2dab1a1ad5f416f 2 "deref"
+leaf clo-c2dab1a1ad5f416f 3 "identity"
+leaf clo-c2dab1a1ad5f416f 4 "\x02:closed"
+leaf clo-c2dab1a1ad5f416f 5 "clo-62f68bd8a3fb2bac"
+leaf clo-c2dab1a1ad5f416f 6 "clo-2d5398442e74384d"
+leaf clo-c2dab1a1ad5f416f 7 "try-runtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

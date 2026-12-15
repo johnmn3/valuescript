@@ -1,0 +1,16 @@
+-
+<
+<=
+apply
+char
+count
+java.lang.String/from-units
+java.lang.String/units
+java.lang.StringBuilder/content
+java.lang.StringBuilder/set-content!
+java.lang.StringBuilder/sioobe!
+repeat
+str
+subvec
+vs.macros/cond-core
+vs.macros/defn-core

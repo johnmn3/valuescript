@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.GregorianCalendar/-set-millis!
+source src/java/util/GregorianCalendar.vs
+span sha256:055590a203e45e6e132201a2c441aae1c68b10e340af1912263e220114438534 112
+module fn fn.wasm sha256:d0286ea2dff64b9d8d9e92b09e04ec750e7f11d81f71e2fde510dbaf799e5933 709 kind=1 arity=66
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "\x02:state"
+leaf fn 4 "get"
+leaf fn 5 "clo-e5ecb649d1173427"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

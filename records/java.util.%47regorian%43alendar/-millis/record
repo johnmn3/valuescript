@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.GregorianCalendar/-millis
+source src/java/util/GregorianCalendar.vs
+span sha256:b56c8f97ffd35053c972f70c816432740f92fead04220a78c98b372b274fb270 52
+module fn fn.wasm sha256:59848a29fea81fceac5067bd5461acd4e7ecd5ace24c2b29495375d0ffba3232 495 kind=1 arity=65
+leaf fn 0 "java.util.GregorianCalendar/-complete"
+leaf fn 1 "\x02:millis"
+leaf fn 2 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

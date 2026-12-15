@@ -1,0 +1,28 @@
+vs-record 1
+name java.util.Comparator/__form12
+source src/java/util/Comparator.vs
+span sha256:f25f4ff05325a41214113d2f72f96bb53882066ce670fd131ed81fed7fce4f2a 619
+module meta meta.wasm sha256:6614639cea6ed8e83cbf2a2cb82d46e287266a3d28677bc67e55a86eaef93b2c 1137 kind=0
+leaf meta 0 "java.util.Comparator"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "compare"
+leaf meta 5 "clo-4f5d8fab68136b63"
+leaf meta 6 "reversed"
+leaf meta 7 "clo-86c36cd3c8d28459"
+leaf meta 8 "thenComparing"
+leaf meta 9 "clo-0ca6f1d391838070"
+leaf meta 10 "clo-753c208edb539c31"
+leaf meta 11 "cons"
+leaf meta 12 "make-arity-fn"
+leaf meta 13 "thenComparingInt"
+leaf meta 14 "clo-f5676b7939f3a494"
+leaf meta 15 "thenComparingLong"
+leaf meta 16 "thenComparingDouble"
+leaf meta 17 "vs.core/rt-kvmap-own"
+leaf meta 18 "zipmap"
+leaf meta 19 "vs.interop/register-class!"
+inline java.util.AbstractCollection/-compare-with
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

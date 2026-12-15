@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/compare
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8c98ce65f27b2f510cf5b1134bf5acfb1f6a33e6e49bc606fb592295adfacd3b 560
-module meta meta.wasm sha256:566778bb96c4870c695b560f7861ae5aa4ff52b88df3d50f3bf89119990dd046 1175 kind=0
+module meta meta.wasm sha256:2e5de7f468dfc52cfe6189c635f8f38f6de32c67e68267e0e5daed281a99887e 1175 kind=0
 module fn fn.wasm sha256:04b920950ce81ebbd8966976467c2ed4bfb9ed4751266bf1ea66283286940e2c 482 kind=1 arity=66
 leaf meta 0 "cohost.core/compare"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,11 +20,11 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Comparator. Returns a negative number, zero, or a positive number\x0a  when x is logically 'less than', 'equal to', or 'greater than'\x0a  y. Same as Java x.compareTo(y) except it also works for nil, and\x0a  compares numbers and collections in a type-independent manner. x\x0a  must implement Comparable"
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-fd79e587a4053fbc"
+leaf meta 16 "clo-62d6eeafd3476d42"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Util-compare"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

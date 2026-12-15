@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d8baa652b7be6c3e
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-d8baa652b7be6c3e clo-d8baa652b7be6c3e.wasm sha256:0ffc4f611303cba3cae1247ba6e4b879b3b3ed40a0a419e9594696e2ab7efcd6 505 kind=1 cid=clo-d8baa652b7be6c3e capc=0 argc=2 arity=66
+leaf clo-d8baa652b7be6c3e 0 "\x02:ref"
+leaf clo-d8baa652b7be6c3e 1 "dissoc"
+leaf clo-d8baa652b7be6c3e 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

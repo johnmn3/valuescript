@@ -1,0 +1,13 @@
+vs-record 1
+name java.io.UnsupportedEncodingException/__form1
+source src/java/io/UnsupportedEncodingException.vs
+span sha256:b4c3c8a00288a5c685ce8f087b26b8103508553a5809aec32003e6d0bb6d894e 104
+module meta meta.wasm sha256:efaef2794aeb826142f799845b742068eaaf340182f9ffef3e0a52d934054d91 569 kind=0
+leaf meta 0 "java.io.UnsupportedEncodingException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.io.IOException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,37 @@
+vs-record 1
+name java.io.File/from-uri
+source src/java/io/File.vs
+span sha256:498877885b3a881d19772cfdc82a8ece421210ff08d83729d6a2c48b03c6908d 917
+module fn fn.wasm sha256:7dd325ce322c64f39bf131f13a104ada7dfe0960b72fb71f54e3556bc9145478 2486 kind=1 arity=65
+leaf fn 0 "clo-7b6c64a8bde6985f"
+leaf fn 1 "isAbsolute"
+leaf fn 2 "vs.interop/invoke"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.IllegalArgumentException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "URI is not absolute"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "isOpaque"
+leaf fn 11 "URI is not hierarchical"
+leaf fn 12 "file"
+leaf fn 13 "getScheme"
+leaf fn 14 "clojure.string/lower-case"
+leaf fn 15 "values-not-equal"
+leaf fn 16 "URI scheme is not \"file\""
+leaf fn 17 "getRawAuthority"
+leaf fn 18 "URI has an authority component"
+leaf fn 19 "getRawFragment"
+leaf fn 20 "URI has a fragment component"
+leaf fn 21 "getRawQuery"
+leaf fn 22 "URI has a query component"
+leaf fn 23 ""
+leaf fn 24 "getPath"
+leaf fn 25 "values-equal"
+leaf fn 26 "URI path component is empty"
+leaf fn 27 "java.io.File/-normalize"
+leaf fn 28 "java.io.File"
+leaf fn 29 "\x02:path"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.InputStreamReader/__form3
+source src/java/io/InputStreamReader.vs
+span sha256:35169f1ee7f77d7c6310978418ed2397ca0104b211632bbb2abbcb10c1d4420e 293
+module meta meta.wasm sha256:6a352302bdc92ba8bba679eb0806e26fbf24c1b4f51cd23d03a1c2d47dd7c803 496 kind=0
+leaf meta 0 "java.io.InputStreamReader/-read-chars"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

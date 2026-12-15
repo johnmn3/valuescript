@@ -1,0 +1,12 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/__form0
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:0ef100698f68e3fe06eeb84c9cc50ecd2f719c7ca525b6a5d0a478b3875620d3 307
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:d5a90c544104668edb568eebc6c79a3f054087ac09695b6730c9d413d485e616 502 kind=0
+leaf meta.1 0 "java.nio.file.StandardOpenOption"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

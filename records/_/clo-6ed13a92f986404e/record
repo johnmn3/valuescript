@@ -1,0 +1,13 @@
+vs-record 1
+name clo-6ed13a92f986404e
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:84604e415669d0e71c9d8699d99dd37769afbce860bd405bde21d98f8f5dd6e0 1095
+module clo-6ed13a92f986404e clo-6ed13a92f986404e.wasm sha256:31b6e00b409bf759d9f0debda1f05d432891b0c1ec3e8d915b641a4980a421ae 889 kind=1 cid=clo-6ed13a92f986404e capc=0 argc=2 arity=66
+leaf clo-6ed13a92f986404e 0 "\x02:nanos"
+leaf clo-6ed13a92f986404e 1 "get"
+leaf clo-6ed13a92f986404e 2 "quot"
+leaf clo-6ed13a92f986404e 3 "java.util.concurrent.TimeUnit/-long-max"
+leaf clo-6ed13a92f986404e 4 "lookup-value"
+leaf clo-6ed13a92f986404e 5 "java.util.concurrent.TimeUnit/-long-min"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

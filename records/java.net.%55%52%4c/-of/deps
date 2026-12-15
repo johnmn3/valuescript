@@ -1,0 +1,17 @@
+<
+=
+clojure.string/index-of
+clojure.string/last-index-of
+clojure.string/lower-case
+clojure.string/starts-with?
+contains?
+inc
+java.net.URL/-handlers
+nil?
+not
+str
+subs
+vs.core/rt-kvmap-own
+vs.interop/throw!
+vs.macros/and-core
+vs.macros/defn-core

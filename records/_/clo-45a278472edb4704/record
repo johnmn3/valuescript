@@ -1,0 +1,27 @@
+vs-record 1
+name clo-45a278472edb4704
+source src/java/io/InputStreamReader.vs
+span sha256:97b8dfdaa81f0773913f1f28b940d81d47cdaa61f63083934dd761cabf96842a 398
+module clo-45a278472edb4704 clo-45a278472edb4704.wasm sha256:604db6f2894b1f95c8d152da4ab1cf1a17c1dcf7d62d8df8ecb99c618e42b3b6 1245 kind=1 cid=clo-45a278472edb4704 capc=0 argc=2 arity=66
+leaf clo-45a278472edb4704 0 "\x02:vs-type"
+leaf clo-45a278472edb4704 1 "java.lang.NullPointerException"
+leaf clo-45a278472edb4704 2 "\x02:message"
+leaf clo-45a278472edb4704 3 "charsetName"
+leaf clo-45a278472edb4704 4 "\x02:cause"
+leaf clo-45a278472edb4704 5 "vs.core/rt-kvmap-own"
+leaf clo-45a278472edb4704 6 "throw-error"
+leaf clo-45a278472edb4704 7 "\x02:st"
+leaf clo-45a278472edb4704 8 "\x02:in"
+leaf clo-45a278472edb4704 9 "\x02:cs"
+leaf clo-45a278472edb4704 10 "java.io.UnsupportedEncodingException"
+leaf clo-45a278472edb4704 11 "java.nio.charset.Charset/-canonical"
+leaf clo-45a278472edb4704 12 "\x02:pending"
+leaf clo-45a278472edb4704 13 ""
+leaf clo-45a278472edb4704 14 "\x02:buf"
+leaf clo-45a278472edb4704 15 "\x02:eof"
+leaf clo-45a278472edb4704 16 "\x02:closed"
+leaf clo-45a278472edb4704 17 "atom"
+leaf clo-45a278472edb4704 18 "java.io.InputStreamReader"
+leaf clo-45a278472edb4704 19 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

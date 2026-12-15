@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.Executors/__form4
+source src/java/util/concurrent/Executors.vs
+span sha256:ed37a997516d1ebab3279a9303d82021befd53c8d0d297870d0ec3ac1d46872f 101
+module meta meta.wasm sha256:9f84111b08cfa07912805678199bf830fe2b2b7a052ce2a277577f6b36bd829c 509 kind=0
+leaf meta 0 "java.util.concurrent.Executors/newWorkStealingPool"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,29 @@
+vs-record 1
+name java.io.OutputStream/__form6
+source src/java/io/OutputStream.vs
+span sha256:94864431211736af7b10f988b98cb640205df6b6dffe9774c211794d0f29cb30 411
+module meta meta.wasm sha256:f4c85c134520b101e1bacbfb1bb95339c02ed554e7e98e175927555117e2bdb8 1051 kind=0
+leaf meta 0 "java.io.OutputStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.io.Closeable"
+leaf meta 6 "java.io.Flushable"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "-writeBytes"
+leaf meta 9 "clo-25eeb7676da10083"
+leaf meta 10 "write"
+leaf meta 11 "java.io.OutputStream/-write"
+leaf meta 12 "make-fn-value"
+leaf meta 13 "flush"
+leaf meta 14 "clo-fbc315dde97e9c86"
+leaf meta 15 "close"
+leaf meta 16 "clo-a156f63b3e76aa9b"
+leaf meta 17 "vs.core/rt-kvmap-own"
+leaf meta 18 "zipmap"
+leaf meta 19 "vs.interop/register-class!"
+inline java.io.OutputStream/-st
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

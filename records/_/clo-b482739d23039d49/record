@@ -1,0 +1,31 @@
+vs-record 1
+name clo-b482739d23039d49
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-b482739d23039d49 clo-b482739d23039d49.wasm sha256:f843c650ff32b43dc05877903471bcdecfac76282706b638b030581d556feeab 3007 kind=1 cid=clo-b482739d23039d49 capc=0 argc=2 arity=66
+leaf clo-b482739d23039d49 0 "string?"
+leaf clo-b482739d23039d49 1 "java.net.URI/create"
+leaf clo-b482739d23039d49 2 "\x02:upath"
+leaf clo-b482739d23039d49 3 "get"
+leaf clo-b482739d23039d49 4 "\x02:scheme"
+leaf clo-b482739d23039d49 5 ""
+leaf clo-b482739d23039d49 6 "clojure.string/lower-case"
+leaf clo-b482739d23039d49 7 "values-not-equal"
+leaf clo-b482739d23039d49 8 "\x02:authority"
+leaf clo-b482739d23039d49 9 "java.net.URI/-normalize-path"
+leaf clo-b482739d23039d49 10 "values-equal"
+leaf clo-b482739d23039d49 11 "/"
+leaf clo-b482739d23039d49 12 "clojure.string/ends-with?"
+leaf clo-b482739d23039d49 13 "str"
+leaf clo-b482739d23039d49 14 "clojure.string/starts-with?"
+leaf clo-b482739d23039d49 15 "count"
+leaf clo-b482739d23039d49 16 "subs"
+leaf clo-b482739d23039d49 17 "\x02:query"
+leaf clo-b482739d23039d49 18 "\x02:fragment"
+leaf clo-b482739d23039d49 19 ":"
+leaf clo-b482739d23039d49 20 "//"
+leaf clo-b482739d23039d49 21 "?"
+leaf clo-b482739d23039d49 22 "#"
+leaf clo-b482739d23039d49 23 "java.net.URI/-parse"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

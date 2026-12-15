@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URI/create
+source src/java/net/URI.vs
+span sha256:5df999383c5f3a00b2bad8f079749a958027be8468992a4c864e602aeb7e2e2c 343
+module fn fn.wasm sha256:95f3c68217968c3972755229b4272bbbfa8177dcb9c4cb7872dd46cf85f6818f 595 kind=1 arity=65
+leaf fn 0 "clo-c783937c0297edf0"
+leaf fn 1 "clo-1eca0eaf531c00da"
+leaf fn 2 "try-runtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

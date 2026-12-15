@@ -1,0 +1,40 @@
+vs-record 1
+name clo-8e0a9cad2ff5d45a
+source src/java/io/InputStream.vs
+span sha256:406f903f36ad4e3e960af78f33090010f7a7bafe79eecd93670d8d980fbdd209 1303
+module clo-8e0a9cad2ff5d45a clo-8e0a9cad2ff5d45a.wasm sha256:4e67f689ce00369fb8c02b0cd6348d5762543d54e0829e900da44ee8a531994d 2902 kind=1 cid=clo-8e0a9cad2ff5d45a capc=0 argc=4 arity=68
+leaf clo-8e0a9cad2ff5d45a 0 "count"
+leaf clo-8e0a9cad2ff5d45a 1 "less-than"
+leaf clo-8e0a9cad2ff5d45a 2 "greater-than"
+leaf clo-8e0a9cad2ff5d45a 3 "Range ["
+leaf clo-8e0a9cad2ff5d45a 4 ", "
+leaf clo-8e0a9cad2ff5d45a 5 " + "
+leaf clo-8e0a9cad2ff5d45a 6 ") out of bounds for length "
+leaf clo-8e0a9cad2ff5d45a 7 "str"
+leaf clo-8e0a9cad2ff5d45a 8 "\x02:vs-type"
+leaf clo-8e0a9cad2ff5d45a 9 "java.lang.IndexOutOfBoundsException"
+leaf clo-8e0a9cad2ff5d45a 10 "\x02:message"
+leaf clo-8e0a9cad2ff5d45a 11 "\x02:cause"
+leaf clo-8e0a9cad2ff5d45a 12 "vs.core/rt-kvmap-own"
+leaf clo-8e0a9cad2ff5d45a 13 "throw-error"
+leaf clo-8e0a9cad2ff5d45a 14 "transient"
+leaf clo-8e0a9cad2ff5d45a 15 "persistent!"
+leaf clo-8e0a9cad2ff5d45a 16 "bytes"
+leaf clo-8e0a9cad2ff5d45a 17 "lookup-value"
+leaf clo-8e0a9cad2ff5d45a 18 "apply"
+leaf clo-8e0a9cad2ff5d45a 19 "min"
+leaf clo-8e0a9cad2ff5d45a 20 "-readBytes"
+leaf clo-8e0a9cad2ff5d45a 21 "vs.interop/invoke"
+leaf clo-8e0a9cad2ff5d45a 22 "conj!"
+leaf clo-8e0a9cad2ff5d45a 23 "vector?"
+leaf clo-8e0a9cad2ff5d45a 24 "string?"
+leaf clo-8e0a9cad2ff5d45a 25 "java.lang.UnsupportedOperationException"
+leaf clo-8e0a9cad2ff5d45a 26 "not a mutable byte array"
+leaf clo-8e0a9cad2ff5d45a 27 "vs.core/rt-scope-open-mark"
+leaf clo-8e0a9cad2ff5d45a 28 "vs.core/rt-map?"
+leaf clo-8e0a9cad2ff5d45a 29 "get"
+leaf clo-8e0a9cad2ff5d45a 30 "charCodeAt"
+leaf clo-8e0a9cad2ff5d45a 31 "aset"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

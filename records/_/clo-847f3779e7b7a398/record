@@ -1,0 +1,15 @@
+vs-record 1
+name clo-847f3779e7b7a398
+source src/java/io/FileInputStream.vs
+span sha256:5c34c4a2e1f16a7395fc68df2ab0f794f6eeaa5634189f9d1a821503234c962f 1001
+module clo-847f3779e7b7a398 clo-847f3779e7b7a398.wasm sha256:0f479cae2c73402b2b2a7782b6bd725f7f436115e7df765929fad68a33173ceb 678 kind=1 cid=clo-847f3779e7b7a398 capc=0 argc=1 arity=65
+leaf clo-847f3779e7b7a398 0 "\x02:st"
+leaf clo-847f3779e7b7a398 1 "get"
+leaf clo-847f3779e7b7a398 2 "deref"
+leaf clo-847f3779e7b7a398 3 "\x02:closed"
+leaf clo-847f3779e7b7a398 4 "assoc"
+leaf clo-847f3779e7b7a398 5 "reset!"
+leaf clo-847f3779e7b7a398 6 "\x02:fd"
+leaf clo-847f3779e7b7a398 7 "wasi/close"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

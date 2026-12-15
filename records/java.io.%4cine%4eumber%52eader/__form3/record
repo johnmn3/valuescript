@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.LineNumberReader/__form3
+source src/java/io/LineNumberReader.vs
+span sha256:3fc6efe557267b03b89f1f0f79bffbb8ab99bcc1d943ca47d6b7c5f7a006ed2a 814
+module meta meta.wasm sha256:7f094942392f2d49608538bc1679d670476a70350646cc7786717ec2ece84f6c 495 kind=0
+leaf meta 0 "java.io.LineNumberReader/-read-chars"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

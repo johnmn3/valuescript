@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.FileInputStream/__form2
+source src/java/io/FileInputStream.vs
+span sha256:6342962d6c2b54794f3afaf60de83d29e8a72d74f75fd8ecf4211a40ee976e69 297
+module meta meta.wasm sha256:b8530519101ab039ef2e2a7f3b2d13afa102dbcd8b80065774502ce2af2b3b88 495 kind=0
+leaf meta 0 "java.io.FileInputStream/open-regular"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

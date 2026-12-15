@@ -1,0 +1,11 @@
+vs-record 1
+name clo-4122c4121ec8d306
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module clo-4122c4121ec8d306 clo-4122c4121ec8d306.wasm sha256:3386ae02d43f4ce699346527b747147e1864fc6571c7ab65858598f028e90c3a 480 kind=1 cid=clo-4122c4121ec8d306 capc=0 argc=1 arity=65
+leaf clo-4122c4121ec8d306 0 "\x02:state"
+leaf clo-4122c4121ec8d306 1 "get"
+leaf clo-4122c4121ec8d306 2 "deref"
+leaf clo-4122c4121ec8d306 3 "\x02:zone"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-af458b2d9de32bd4
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:5df45e08340920244a9c3039584f214e2708172075c52f983a4a41849b4f51dc 1690
+module clo-af458b2d9de32bd4 clo-af458b2d9de32bd4.wasm sha256:4793b71d90958e3d37a731a6eb8e7b13d1e379a4e97b5dffe0ce1fee3ccc990c 638 kind=1 cid=clo-af458b2d9de32bd4 capc=0 argc=2 arity=66
+leaf clo-af458b2d9de32bd4 0 "\x02:st"
+leaf clo-af458b2d9de32bd4 1 "get"
+leaf clo-af458b2d9de32bd4 2 "deref"
+leaf clo-af458b2d9de32bd4 3 "\x02:in"
+leaf clo-af458b2d9de32bd4 4 "setLineNumber"
+leaf clo-af458b2d9de32bd4 5 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

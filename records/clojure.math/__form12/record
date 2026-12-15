@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form12
+source src/clojure/math.vs
+span sha256:b8cf744120c8fbaf934f9e23c4f281474a292131740133ca87e4b06f847fa439 35
+module meta meta.wasm sha256:28f59ab2d9df711b376269b8e8456f261bebd376cbdd53be4e5a1e56c5b68a63 476 kind=0
+leaf meta 0 "clojure.math/tanh"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

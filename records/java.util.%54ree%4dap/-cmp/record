@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.TreeMap/-cmp
+source src/java/util/TreeMap.vs
+span sha256:4070a561cb2c365c144780ac61fabc1a41fbc12296b944df4647c43eeb625910 43
+module fn fn.wasm sha256:2c790b60379c0e0c18e1232029eaf281c1b2a1b7ba684d2449ad1e08b0b4f6e9 479 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:cmp"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

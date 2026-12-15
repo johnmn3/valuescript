@@ -1,0 +1,6 @@
+empty?
+get
+java.util.PriorityQueue/-remove-at!
+java.util.PriorityQueue/-st
+nth
+vs.macros/defn-core

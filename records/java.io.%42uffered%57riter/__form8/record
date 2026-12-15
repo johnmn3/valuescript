@@ -1,0 +1,39 @@
+vs-record 1
+name java.io.BufferedWriter/__form8
+source src/java/io/BufferedWriter.vs
+span sha256:ef7ca4952d7f769da6ccd6a87d7babe8e826472c16e54ab60f78df4ae2edecaa 2612
+module meta meta.wasm sha256:b408fb1bca7aca20ebefb8e61c012ef4a2093945e66d6b2f5ab5ae482716eb05 1271 kind=0
+leaf meta 0 "java.io.BufferedWriter"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.Writer"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-6972a2969dd27125"
+leaf meta 6 "clo-d0f8002f63f44d8f"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "-writeStr"
+leaf meta 11 "clo-7c4d4dd4fd99220b"
+leaf meta 12 "write"
+leaf meta 13 "clo-da384fc7db3287a6"
+leaf meta 14 "clo-79e14b979f3da7fe"
+leaf meta 15 "newLine"
+leaf meta 16 "clo-0f20dd7fb54fa34a"
+leaf meta 17 "flush"
+leaf meta 18 "clo-f1062668dee46acb"
+leaf meta 19 "close"
+leaf meta 20 "clo-87f1f3c9edda09e9"
+leaf meta 21 "vs.core/rt-kvmap-own"
+leaf meta 22 "vs.interop/register-class!"
+inline java.io.BufferedWriter/flush-buffer
+inline java.io.BufferedWriter/fm-write
+inline java.io.BufferedWriter/fm?
+inline java.io.BufferedWriter/state
+inline java.io.Reader/-closed!
+inline java.io.Writer/-st
+inline java.io.Writer/-write
+inline java.io.Writer/-write-str
+inline vs.interop/new-object
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

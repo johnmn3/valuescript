@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.Runtime/__form0
+source src/java/lang/Runtime.vs
+span sha256:3be53d8bf825b99b7455dada730144a99cfc77098016786fabd15bb2e920dc14 691
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:aef43f2c6106bc458f0c1c6cc1eb592b8a8fef0452c3f094c8ed9bcf62421cf7 498 kind=0
+leaf meta.1 0 "java.lang.Runtime"
+leaf meta.1 1 "i vs.interop arm System"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

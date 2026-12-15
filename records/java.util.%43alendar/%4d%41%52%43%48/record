@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/MARCH
+source src/java/util/Calendar.vs
+span sha256:f4858fbcb272e605c88fc96c0de81868622a33920d3071cc738f699ee928bc0a 13
+module value value.wasm sha256:0a8b4f8bb109198d8647d6438845bde6080d80190fca8617679f38ea28ce7bdc 462 kind=2
+leaf value 0 "java.util.Calendar/MARCH"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

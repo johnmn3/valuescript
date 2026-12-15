@@ -1,0 +1,13 @@
+vs-record 1
+name clo-b38e223b0a754859
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module clo-b38e223b0a754859 clo-b38e223b0a754859.wasm sha256:38a52ebdb0f0e9fb6e27b8d6fa77c88a18e7ea7dfd37a791017ba7a8537ad27e 596 kind=1 cid=clo-b38e223b0a754859 capc=0 argc=2 arity=66
+leaf clo-b38e223b0a754859 0 "java.util.GregorianCalendar/-complete"
+leaf clo-b38e223b0a754859 1 "\x02:millis"
+leaf clo-b38e223b0a754859 2 "get"
+leaf clo-b38e223b0a754859 3 "getTimeInMillis"
+leaf clo-b38e223b0a754859 4 "vs.interop/invoke"
+leaf clo-b38e223b0a754859 5 "greater-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

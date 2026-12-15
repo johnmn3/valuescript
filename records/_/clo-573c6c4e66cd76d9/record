@@ -1,0 +1,22 @@
+vs-record 1
+name clo-573c6c4e66cd76d9
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:be9c47b9d60c0a33f0834923355c8c8939f6fc1ff2f143d087c1a826c94f6504 1085
+module clo-573c6c4e66cd76d9 clo-573c6c4e66cd76d9.wasm sha256:c529742b319a9714b031aa680affca64d2e7ba77a33cb94212c4161084c9e21c 824 kind=1 cid=clo-573c6c4e66cd76d9 capc=0 argc=1 arity=65
+leaf clo-573c6c4e66cd76d9 0 "Negative initial size: "
+leaf clo-573c6c4e66cd76d9 1 "str"
+leaf clo-573c6c4e66cd76d9 2 "\x02:vs-type"
+leaf clo-573c6c4e66cd76d9 3 "java.lang.IllegalArgumentException"
+leaf clo-573c6c4e66cd76d9 4 "\x02:message"
+leaf clo-573c6c4e66cd76d9 5 "\x02:cause"
+leaf clo-573c6c4e66cd76d9 6 "vs.core/rt-kvmap-own"
+leaf clo-573c6c4e66cd76d9 7 "throw-error"
+leaf clo-573c6c4e66cd76d9 8 "\x02:st"
+leaf clo-573c6c4e66cd76d9 9 "\x02:parts"
+leaf clo-573c6c4e66cd76d9 10 "\x02:n"
+leaf clo-573c6c4e66cd76d9 11 "zipmap"
+leaf clo-573c6c4e66cd76d9 12 "atom"
+leaf clo-573c6c4e66cd76d9 13 "java.io.ByteArrayOutputStream"
+leaf clo-573c6c4e66cd76d9 14 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,7 @@
+>
+char?
+clojure.java.io/array?
+count
+first
+vs.macros/and-core
+vs.macros/defn-core

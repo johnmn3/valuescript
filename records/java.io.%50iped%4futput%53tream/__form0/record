@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.PipedOutputStream/__form0
+source src/java/io/PipedOutputStream.vs
+span sha256:0b59463f9f7bbccb0e33b5d9d5c3a632e510cb1f83974eb2f604364e3baabdb3 388
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:fae53a7e0dc59f5a043fc8ea1ec81811213f306aaf82083245b27c14f9e72e46 548 kind=0
+leaf meta.1 0 "java.io.PipedOutputStream"
+leaf meta.1 1 "i vs.interop os java.io.OutputStream pis java.io.PipedInputStream"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

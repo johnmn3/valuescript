@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/LONG_FORMAT
+source src/java/util/Calendar.vs
+span sha256:3d473affe3f8a0629b945bb1e300126c63e96e23c82d8f1c242b6d2b6f088a45 19
+module value value.wasm sha256:d2117769d1527784da66b54b1fbebb7e1647b28fbda8fbd29dda13fd06fc7424 468 kind=2
+leaf value 0 "java.util.Calendar/LONG_FORMAT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

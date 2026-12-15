@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form18
+source src/clojure/math.vs
+span sha256:afda2649ff0a237c7fc3f9f5d8161a0bed43955a651f86e474990a4ed0079ce1 35
+module meta meta.wasm sha256:6c2d5881be8eb00e2716e511b57dc1c3556901023fb04996a89e2b0a3e71dc10 476 kind=0
+leaf meta 0 "clojure.math/sqrt"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

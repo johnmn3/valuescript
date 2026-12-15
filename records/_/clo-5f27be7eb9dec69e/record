@@ -1,0 +1,8 @@
+vs-record 1
+name clo-5f27be7eb9dec69e
+source src/clojure/java/io.vs
+span sha256:da449c7e9f32fb5a62e98b32ecaa2e4c9d3bd045295cc3c729d88fabfe39c087 606
+module clo-5f27be7eb9dec69e clo-5f27be7eb9dec69e.wasm sha256:9031da42b94a3404549cb51c438638b462821bda36a7c09be333fe185e6fc71c 478 kind=1 cid=clo-5f27be7eb9dec69e capc=0 argc=2 arity=66
+leaf clo-5f27be7eb9dec69e 0 "clojure.java.io/file"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

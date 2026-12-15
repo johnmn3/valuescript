@@ -1,0 +1,30 @@
+vs-record 1
+name clo-219ea72a743a6941
+source src/java/util/Optional.vs
+span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
+module clo-219ea72a743a6941 clo-219ea72a743a6941.wasm sha256:e36a65b9c8a42789b0c7369e8baa1c28b02378ec734ab1aee1f53768e099106c 1720 kind=1 cid=clo-219ea72a743a6941 capc=0 argc=1 arity=65
+leaf clo-219ea72a743a6941 0 "\x02:present"
+leaf clo-219ea72a743a6941 1 "get"
+leaf clo-219ea72a743a6941 2 "true?"
+leaf clo-219ea72a743a6941 3 "Optional["
+leaf clo-219ea72a743a6941 4 "\x02:value"
+leaf clo-219ea72a743a6941 5 "null"
+leaf clo-219ea72a743a6941 6 "string?"
+leaf clo-219ea72a743a6941 7 "vs.interop/class-name-of"
+leaf clo-219ea72a743a6941 8 "#"
+leaf clo-219ea72a743a6941 9 "toString"
+leaf clo-219ea72a743a6941 10 "str"
+leaf clo-219ea72a743a6941 11 "vs.interop/-methods"
+leaf clo-219ea72a743a6941 12 "lookup-value"
+leaf clo-219ea72a743a6941 13 "deref"
+leaf clo-219ea72a743a6941 14 "contains?"
+leaf clo-219ea72a743a6941 15 "vs.interop/find-method*"
+leaf clo-219ea72a743a6941 16 "vs.core/rt-win-open"
+leaf clo-219ea72a743a6941 17 "vs.core/rt-win-q1"
+leaf clo-219ea72a743a6941 18 "vs.core/rt-win-q2"
+leaf clo-219ea72a743a6941 19 "assoc"
+leaf clo-219ea72a743a6941 20 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-219ea72a743a6941 21 "]"
+leaf clo-219ea72a743a6941 22 "Optional.empty"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

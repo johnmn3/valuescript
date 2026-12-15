@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Thread/__form8
+source src/java/lang/Thread.vs
+span sha256:afa6a4e59ee8033b498d3a114e95dfc54fbb2c54a43c156dc5ee17bd7d3ffa7c 24
+module meta meta.wasm sha256:4f49f5ba338b84c3822dd210857eea05d41a98bad59b16cad96630d527880cb0 486 kind=0
+leaf meta 0 "java.lang.Thread/onSpinWait"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

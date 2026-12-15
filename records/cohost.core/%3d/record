@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/=
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c34031f4eb58a2e22221e1212ccd39640c969bac7c16501f169a7e152f4bb986 715
-module meta meta.wasm sha256:e49e0df816114bca9db73630caf50e35e18d0963db26b5c5f3f076ee001ac4a7 1197 kind=0
+module meta meta.wasm sha256:b3258f87202aff96a781efb5a1938c6c65c139a53cc0777da7454ee45b3b094e 1197 kind=0
 module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:5e9122794c8b8f2537e69e42954446b2f094ca24636c59966997e396c9231493 1714 kind=1 arity=66
 leaf meta 0 "cohost.core/="
@@ -23,7 +23,7 @@ leaf meta 14 "list"
 leaf meta 15 "\x02:doc"
 leaf meta 16 "Equality. Returns true if x equals y, false if not. Same as\x0a  Java x.equals(y) except it also works for nil, and compares\x0a  numbers and collections in a type-independent manner.  Clojure's immutable data\x0a  structures define equals() (and thus =) as a value, not an identity,\x0a  comparison."
 leaf meta 17 "\x02:inline"
-leaf meta 18 "clo-21b03ac6caf088ee"
+leaf meta 18 "clo-859520e286b3a3d2"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
 leaf meta 21 "merge"
@@ -43,4 +43,4 @@ leaf fn.1 11 "cohost.memory/canonical-form-of"
 leaf fn.1 12 "vs.core/num-equals"
 inline cohost.shim/Util-equiv
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

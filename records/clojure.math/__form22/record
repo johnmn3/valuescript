@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form22
+source src/clojure/math.vs
+span sha256:8fd14c1534b464783b28d37c7e194bb18a9710896b9376a1d0f3a95f8262c0b7 93
+module meta meta.wasm sha256:23ea7a2cf605b0fb708c8b14e8dedfd04ac92f2132c0e8cc98321cdfdbe3887e 486 kind=0
+leaf meta 0 "clojure.math/IEEE-remainder"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

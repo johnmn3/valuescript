@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/__form16
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:b19e39dd9496860f18fb7f5be74b78ff5498dedacf09811ff3b0c87b7601aa0c 278
+module meta meta.wasm sha256:c36b998a0a2e4f01cd1ea0d720871bd3814744e44b3d807c59f4ba6f9b699012 505 kind=0
+leaf meta 0 "java.util.concurrent.CompletableFuture/-await!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,5 @@
+clojure.java.io/buffer-size
+java.io.InputStream/-read-bytes
+nil?
+vs.interop/invoke
+vs.macros/defn-core

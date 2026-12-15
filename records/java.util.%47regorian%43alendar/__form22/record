@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.GregorianCalendar/__form22
+source src/java/util/GregorianCalendar.vs
+span sha256:c1fefbd75e079f80261b75170e5d9b0319e9d27d3127ceada2f1fde99e8d276e 228
+module meta meta.wasm sha256:e546b9f1f9c2d8dee3d718190b5676162638c9d629d46c3a4285036b8316f6a5 496 kind=0
+leaf meta 0 "java.util.GregorianCalendar/-pin-day!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

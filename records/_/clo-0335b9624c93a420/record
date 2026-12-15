@@ -1,0 +1,19 @@
+vs-record 1
+name clo-0335b9624c93a420
+source src/java/util/ArrayDeque.vs
+span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
+module clo-0335b9624c93a420 clo-0335b9624c93a420.wasm sha256:b2ba31362c9d937388326c7fdf4e3a8443f63042a69c15286fadfcaa09284bfc 857 kind=1 cid=clo-0335b9624c93a420 capc=0 argc=2 arity=66
+leaf clo-0335b9624c93a420 0 "\x02:state"
+leaf clo-0335b9624c93a420 1 "get"
+leaf clo-0335b9624c93a420 2 "deref"
+leaf clo-0335b9624c93a420 3 "\x02:vs-type"
+leaf clo-0335b9624c93a420 4 "java.lang.NullPointerException"
+leaf clo-0335b9624c93a420 5 "\x02:message"
+leaf clo-0335b9624c93a420 6 "\x02:cause"
+leaf clo-0335b9624c93a420 7 "vs.core/rt-kvmap-own"
+leaf clo-0335b9624c93a420 8 "throw-error"
+leaf clo-0335b9624c93a420 9 "conj"
+leaf clo-0335b9624c93a420 10 "vec"
+leaf clo-0335b9624c93a420 11 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

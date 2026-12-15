@@ -1,0 +1,15 @@
+vs-record 1
+name java.net.URL/parse-port
+source src/java/net/URL.vs
+span sha256:dd952b6d6f58d16e34a83dcee560237a1dc9e7b3cef8889555cfc9b42f82aac1 219
+module fn fn.wasm sha256:2101322cd0e46c56be77ff13ebe2ce05e43b6b790da198993b989ed1e453550a 828 kind=1 arity=66
+leaf fn 0 "count"
+leaf fn 1 "parse-long"
+leaf fn 2 "java.net.MalformedURLException"
+leaf fn 3 "For input string: \""
+leaf fn 4 "\""
+leaf fn 5 "str"
+leaf fn 6 "vs.interop/throwable"
+leaf fn 7 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

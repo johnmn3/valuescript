@@ -1,0 +1,10 @@
+clojure.java.io/file-of
+clojure.java.io/utf8?
+java.io.BufferedReader/-of-text
+java.io.File/-fnf
+java.io.File/-hread
+java.io.File/-stream-path
+java.nio.charset.Charset/-decode
+nil?
+number?
+vs.macros/defn-core

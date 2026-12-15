@@ -3,7 +3,7 @@ name cohost.io/char-array-reader
 source vendor/cohost/src/cohost/io.cljc
 span sha256:bb94008c3018f677c61fa41f9b14dd8248ef86b0614a6df70d6a7dac29346fc1 91
 module meta meta.wasm sha256:394bcb42824bfb802dfc859d9cbcac21a199bb604e2f20a6c9bdaf4d105c8082 750 kind=0
-module fn fn.wasm sha256:ba8c4cbe21d189fcff051e2985fa74891af9996bcc71c695035b40cd58d853e5 679 kind=1 arity=65
+module fn fn.wasm sha256:bbc1928b68551f1c787e38c48cc0ad77759c247b628139e345e5469a89716f23 747 kind=1 arity=65
 leaf meta 0 "cohost.io/char-array-reader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,15 +19,18 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.interop/java-str"
-leaf fn 1 "lookup-value"
-leaf fn 2 "apply"
-leaf fn 3 "\x02:cohost.io/char-array-reader"
-leaf fn 4 "\x02:text"
-leaf fn 5 "\x02:pos"
-leaf fn 6 "\x02:closed?"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "atom"
-leaf fn 9 "cohost.io/value"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "make-variadic-fn"
+leaf fn 3 "apply"
+leaf fn 4 "\x02:cohost.io/char-array-reader"
+leaf fn 5 "\x02:text"
+leaf fn 6 "cons"
+leaf fn 7 "seq-rest"
+leaf fn 8 "\x02:pos"
+leaf fn 9 "\x02:closed?"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "atom"
+leaf fn 12 "cohost.io/value"
 inline cohost.io/reader-over-text
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

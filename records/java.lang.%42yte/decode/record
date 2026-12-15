@@ -1,0 +1,24 @@
+vs-record 1
+name java.lang.Byte/decode
+source src/java/lang/Byte.vs
+span sha256:320eeaa23126a1d6b7c9c80b738bfcf1324bcdf808cc593630a10eee6e341274 268
+module fn fn.wasm sha256:caf6f3eb6c24f38ea2a89c2fc573bd21c7bf16298e614c23a41df7b5337a5530 1084 kind=1 arity=65
+leaf fn 0 "java.lang.Integer/pos-lo"
+leaf fn 1 "lookup-value"
+leaf fn 2 "java.lang.Integer/neg-lo"
+leaf fn 3 "java.lang.Number/decode-integral!"
+leaf fn 4 "java.lang.Byte/MIN_VALUE"
+leaf fn 5 "less-than"
+leaf fn 6 "java.lang.Byte/MAX_VALUE"
+leaf fn 7 "greater-than"
+leaf fn 8 "Value "
+leaf fn 9 " out of range from input "
+leaf fn 10 "str"
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "java.lang.NumberFormatException"
+leaf fn 13 "\x02:message"
+leaf fn 14 "\x02:cause"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

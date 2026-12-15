@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.File/__form0
+source src/java/io/File.vs
+span sha256:95008ade6b79c8f3bc16dbe61040f711f22bdad70ae16a3cd448f4dd2e6cf688 1760
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:7ea87833c1ea37a302eca99a4a59f6c65eae48e5a4b4d9dac3e3d07d177eab5e 510 kind=0
+leaf meta.1 0 "java.io.File"
+leaf meta.1 1 "i vs.interop s clojure.string sys System"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

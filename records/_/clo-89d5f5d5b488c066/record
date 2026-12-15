@@ -1,0 +1,9 @@
+vs-record 1
+name clo-89d5f5d5b488c066
+source src/java/io/File.vs
+span sha256:e43d2eb620d77fbe2569136786ccabcd7cad5556561ff4aa8e4664a1a62dc06d 269
+module clo-89d5f5d5b488c066 clo-89d5f5d5b488c066.wasm sha256:5ee41a94866dd4f3a86855793bd017fd3584ab6dbbb77d512b038d1db743086d 434 kind=1 cid=clo-89d5f5d5b488c066 capc=0 argc=0 arity=64
+leaf clo-89d5f5d5b488c066 0 "/"
+leaf clo-89d5f5d5b488c066 1 "wasi/path-filestat"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

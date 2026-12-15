@@ -1,0 +1,30 @@
+vs-record 1
+name java.lang.Runtime/__form4
+source src/java/lang/Runtime.vs
+span sha256:8126da1008f45fa6c5b40fc8c0b0512512f075c5c91e81d2bfde64546de967d1 648
+module meta meta.wasm sha256:272768144803ef508a1b02374625bb94df4ed7a2db5ca1384d04e6ff3795ffa5 1211 kind=0
+leaf meta 0 "java.lang.Runtime"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "availableProcessors"
+leaf meta 6 "clo-9fb472d7780f52d0"
+leaf meta 7 "maxMemory"
+leaf meta 8 "clo-7d7289c0073ff186"
+leaf meta 9 "totalMemory"
+leaf meta 10 "freeMemory"
+leaf meta 11 "gc"
+leaf meta 12 "clo-fbc315dde97e9c86"
+leaf meta 13 "exit"
+leaf meta 14 "clo-ed195d1546f619c2"
+leaf meta 15 "halt"
+leaf meta 16 "addShutdownHook"
+leaf meta 17 "clo-6baba6b882358aef"
+leaf meta 18 "removeShutdownHook"
+leaf meta 19 "clo-5952e070bb6a6e0d"
+leaf meta 20 "vs.core/rt-kvmap-own"
+leaf meta 21 "zipmap"
+leaf meta 22 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-40347b609531577f
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-40347b609531577f clo-40347b609531577f.wasm sha256:afaaad25a354a24569ba6d342f3ed58d156d2269834abe738d18a4cfd34c8b3d 652 kind=1 cid=clo-40347b609531577f capc=0 argc=1 arity=65
+leaf clo-40347b609531577f 0 "\x02:path"
+leaf clo-40347b609531577f 1 "get"
+leaf clo-40347b609531577f 2 "java.io.File/-hstat"
+leaf clo-40347b609531577f 3 "number?"
+leaf clo-40347b609531577f 4 "\x02:type"
+leaf clo-40347b609531577f 5 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

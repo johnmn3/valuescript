@@ -1,0 +1,8 @@
+vs-record 1
+name clo-902ed27526a281b4
+source src/java/util/concurrent/FutureTask.vs
+span sha256:0c51267010a749b4d5d98f3151e46917233fcfdd369c459a41128b02afd1c539 207
+module clo-902ed27526a281b4 clo-902ed27526a281b4.wasm sha256:e127a70a04f7518ffd724bf5d968d775aa2eeeab7d00f8e868a31c8ec867999f 465 kind=1 cid=clo-902ed27526a281b4 capc=1 argc=0 arity=65
+leaf clo-902ed27526a281b4 0 "java.util.concurrent.FutureTask/-get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.Calendar/__form53
+source src/java/util/Calendar.vs
+span sha256:4fb914a4ac9feb60ae0016d48f5704639fc72f1428d7548ee1259be97f8a8257 155
+module meta meta.wasm sha256:b01a0709c805e4e36ceeb47bd7daf01d4823dad9873bc8f8b73ae478b5550d09 657 kind=0
+leaf meta 0 "java.util.Calendar"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Object"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "java.lang.Cloneable"
+leaf meta 6 "java.lang.Comparable"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "zipmap"
+leaf meta 9 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

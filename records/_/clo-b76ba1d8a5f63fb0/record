@@ -1,0 +1,15 @@
+vs-record 1
+name clo-b76ba1d8a5f63fb0
+source src/java/io/File.vs
+span sha256:fab525ad2a6ad7f77c345494c1b27cdc310fa8a3a53e26833f45f4803524d682 408
+module clo-b76ba1d8a5f63fb0 clo-b76ba1d8a5f63fb0.wasm sha256:123a8a2dbcb4905c45027c547490850f16db195975946fad8af299f4397068ae 684 kind=1 cid=clo-b76ba1d8a5f63fb0 capc=1 argc=0 arity=65
+leaf clo-b76ba1d8a5f63fb0 0 "\x02:type"
+leaf clo-b76ba1d8a5f63fb0 1 "\x02:size"
+leaf clo-b76ba1d8a5f63fb0 2 "string?"
+leaf clo-b76ba1d8a5f63fb0 3 "slurp"
+leaf clo-b76ba1d8a5f63fb0 4 "vs.interop/-slurp"
+leaf clo-b76ba1d8a5f63fb0 5 "count"
+leaf clo-b76ba1d8a5f63fb0 6 "\x02:mtime"
+leaf clo-b76ba1d8a5f63fb0 7 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

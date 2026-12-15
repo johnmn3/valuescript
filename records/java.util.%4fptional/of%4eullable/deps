@@ -1,0 +1,4 @@
+java.util.Optional/-none
+java.util.Optional/-some
+nil?
+vs.macros/defn-core

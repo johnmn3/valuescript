@@ -1,0 +1,33 @@
+vs-record 1
+name clo-776e19015d02884d
+source src/java/io/LineNumberReader.vs
+span sha256:49ad94b0007b0c4e566587050c07d62e8b82ccd800a6f3e026073bcc143c217e 1751
+module clo-776e19015d02884d clo-776e19015d02884d.wasm sha256:db2d96b549697a1259f156c91bc9ce8f01cd3bbb7fba523b63a0468a3823a96c 1222 kind=1 cid=clo-776e19015d02884d capc=0 argc=1 arity=65
+leaf clo-776e19015d02884d 0 "\x02:st"
+leaf clo-776e19015d02884d 1 "get"
+leaf clo-776e19015d02884d 2 "deref"
+leaf clo-776e19015d02884d 3 "\x02:closed"
+leaf clo-776e19015d02884d 4 "\x02:vs-type"
+leaf clo-776e19015d02884d 5 "java.io.IOException"
+leaf clo-776e19015d02884d 6 "\x02:message"
+leaf clo-776e19015d02884d 7 "Stream closed"
+leaf clo-776e19015d02884d 8 "\x02:cause"
+leaf clo-776e19015d02884d 9 "vs.core/rt-kvmap-own"
+leaf clo-776e19015d02884d 10 "throw-error"
+leaf clo-776e19015d02884d 11 "\x02:mk"
+leaf clo-776e19015d02884d 12 "values-equal"
+leaf clo-776e19015d02884d 13 "Mark invalid"
+leaf clo-776e19015d02884d 14 "Stream not marked"
+leaf clo-776e19015d02884d 15 "\x02:nx"
+leaf clo-776e19015d02884d 16 "\x02:slf"
+leaf clo-776e19015d02884d 17 "\x02:mslf"
+leaf clo-776e19015d02884d 18 "assoc"
+leaf clo-776e19015d02884d 19 "reset!"
+leaf clo-776e19015d02884d 20 "\x02:ln"
+leaf clo-776e19015d02884d 21 "\x02:mln"
+leaf clo-776e19015d02884d 22 "\x02:lslf"
+leaf clo-776e19015d02884d 23 "\x02:mlslf"
+leaf clo-776e19015d02884d 24 "\x02:prev"
+leaf clo-776e19015d02884d 25 "\x02:mprev"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

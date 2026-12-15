@@ -1,0 +1,9 @@
+vs-record 1
+name clo-755ad325a5d59a9e
+source src/java/io/PrintWriter.vs
+span sha256:71fb1a6ce361764c18819c4f3c565c94d2f7da2a89d9e3ff2e06987f81c78aa2 71
+module clo-755ad325a5d59a9e clo-755ad325a5d59a9e.wasm sha256:d376688a00c4cf5b1249b973fe7b8039d8d97d671c722b3ec2fb7ca0e3cc01b3 488 kind=1 cid=clo-755ad325a5d59a9e capc=1 argc=1 arity=66
+leaf clo-755ad325a5d59a9e 0 "write"
+leaf clo-755ad325a5d59a9e 1 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

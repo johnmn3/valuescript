@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.TreeMap/__form0
+source src/java/util/TreeMap.vs
+span sha256:c202ceb656cb18294987a3b3bd7056b2697c0fe7a6a03da41fd12393078b10c2 833
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:e63ba7e9ad69b52a816ca760af201e00fae140a67d67d5b097cfe9ceb04ea72e 544 kind=0
+leaf meta.1 0 "java.util.TreeMap"
+leaf meta.1 1 "i vs.interop am java.util.AbstractMap ac java.util.AbstractCollection"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

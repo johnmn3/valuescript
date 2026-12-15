@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Byte/SIZE
+source src/java/lang/Byte.vs
+span sha256:2332b9a125df9144c44ba07a280e3539e8a3f2e3f42cf2ec72ea638585dbfc83 12
+module value value.wasm sha256:1071bfcd0330e61684b624b5967ffb94e0c6874579c81f4e80a64941a3c45d86 457 kind=2
+leaf value 0 "java.lang.Byte/SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

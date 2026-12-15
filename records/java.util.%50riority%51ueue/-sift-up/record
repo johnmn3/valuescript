@@ -1,0 +1,24 @@
+vs-record 1
+name java.util.PriorityQueue/-sift-up
+source src/java/util/PriorityQueue.vs
+span sha256:105912333896c0b99422f0bebd55e36e616f02f5097689e9a7db9774e51c5ecc 249
+module fn fn.wasm sha256:beaaf6c355f7f9310ec8f6a0be876fc571e5f5fccd1bc9845f36d6dd22888649 3031 kind=1 arity=68
+leaf fn 0 "vector?"
+leaf fn 1 "map?"
+leaf fn 2 "record?"
+leaf fn 3 "meta"
+leaf fn 4 "transient"
+leaf fn 5 "quot"
+leaf fn 6 "nth"
+leaf fn 7 "\x02:cmp"
+leaf fn 8 "get"
+leaf fn 9 "compare"
+leaf fn 10 "fn?"
+leaf fn 11 "true?"
+leaf fn 12 "false?"
+leaf fn 13 "vs.interop/invoke"
+leaf fn 14 "persistent!"
+leaf fn 15 "assoc"
+leaf fn 16 "assoc!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

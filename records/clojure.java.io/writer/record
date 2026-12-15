@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.java.io/writer
+source src/clojure/java/io.vs
+span sha256:3c393be402bf12e8cd48b6ef5ffbefab73f6d1bc5adbf8820be7b9c86793a902 237
+module fn fn.wasm sha256:66c481d2368f4912f8b2dc488d97ecbcae59ad5c69227bf52ecc5d63c3a964ac 699 kind=1 arity=66 rest=1
+leaf fn 0 "hash-map"
+leaf fn 1 "lookup-value"
+leaf fn 2 "apply"
+leaf fn 3 "clojure.java.io/make-writer"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

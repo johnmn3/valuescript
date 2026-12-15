@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicLong/-apply2
+source src/java/util/concurrent/atomic/AtomicLong.vs
+span sha256:2ef3cbe0980c7b01409b5b3844c2a867db5dd0cbf780504c52234f626488d372 68
+module fn fn.wasm sha256:12c989295c34788e31a4917ef4f8e124224478267252d60d54073ee603ba4db1 723 kind=1 arity=68
+leaf fn 0 "fn?"
+leaf fn 1 "vs.interop/invoke"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

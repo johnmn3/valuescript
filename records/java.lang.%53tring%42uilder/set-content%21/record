@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StringBuilder/set-content!
+source src/java/lang/StringBuilder.vs
+span sha256:809751ed346f08427faeec72e54210bf2d0c615bc945de292182f862d45aaebe 54
+module fn fn.wasm sha256:0b52636ef1238aafad0568338ca79eeaf033f8af161e16d7f696f392decb2d2d 493 kind=1 arity=66
+leaf fn 0 "\x02:buf"
+leaf fn 1 "get"
+leaf fn 2 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

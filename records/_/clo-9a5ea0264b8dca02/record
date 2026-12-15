@@ -1,0 +1,14 @@
+vs-record 1
+name clo-9a5ea0264b8dca02
+source src/java/text/ParseException.vs
+span sha256:6a6ff01ff9be708e484293e348ecf1a3ba26075a2af6d1980885221900112a60 264
+module clo-9a5ea0264b8dca02 clo-9a5ea0264b8dca02.wasm sha256:91ad0aeb13d7f4b0bb7550f534147a887b0f00d2bf6e25bd39c9aa1ddf53e159 613 kind=1 cid=clo-9a5ea0264b8dca02 capc=0 argc=2 arity=66
+leaf clo-9a5ea0264b8dca02 0 "\x02:vs-type"
+leaf clo-9a5ea0264b8dca02 1 "java.text.ParseException"
+leaf clo-9a5ea0264b8dca02 2 "\x02:message"
+leaf clo-9a5ea0264b8dca02 3 "\x02:cause"
+leaf clo-9a5ea0264b8dca02 4 "vs.core/rt-kvmap-own"
+leaf clo-9a5ea0264b8dca02 5 "\x02:errorOffset"
+leaf clo-9a5ea0264b8dca02 6 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

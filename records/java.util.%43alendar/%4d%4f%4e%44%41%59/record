@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/MONDAY
+source src/java/util/Calendar.vs
+span sha256:9308850af776456efc72ca50ac4e6210c1c7b4427911606cfd223424c811fe2c 14
+module value value.wasm sha256:7911bae156adb4abb7a3e4f27a6b95b20801deb729f21c76b4476ed9f998e024 463 kind=2
+leaf value 0 "java.util.Calendar/MONDAY"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

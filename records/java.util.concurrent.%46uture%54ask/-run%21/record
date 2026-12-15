@@ -1,0 +1,25 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-run!
+source src/java/util/concurrent/FutureTask.vs
+span sha256:d079feba30ea862a5f04fdee10852575cd12b3e5f10b477ddb65f6500ac912f3 863
+module fn fn.wasm sha256:ea92abda697a2b0012b44c5eb12fd46262977603c39db913fb0afdfee8ab2d48 1205 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "identity"
+leaf fn 4 "\x02:status"
+leaf fn 5 "\x02:new"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x02:running"
+leaf fn 8 "assoc"
+leaf fn 9 "compare-and-set!"
+leaf fn 10 "clo-fda1b7802bb4379f"
+leaf fn 11 "clo-6451c2d5aba5adc7"
+leaf fn 12 "try-runtime"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "clo-c368bf47adaabb47"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

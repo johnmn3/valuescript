@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.TreeSet/-end
+source src/java/util/TreeSet.vs
+span sha256:116ba27950ee1c2166ce218d0da9fab4c9f2b5e25201b6563812a931c6949007 126
+module fn fn.wasm sha256:c6540b56205a9075bc96538561298e32e393ebf728439bafa03b693e9ae21a76 824 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:es"
+leaf fn 4 "empty?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.util.NoSuchElementException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "first"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

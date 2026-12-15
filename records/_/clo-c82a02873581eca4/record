@@ -1,0 +1,20 @@
+vs-record 1
+name clo-c82a02873581eca4
+source src/java/io/BufferedInputStream.vs
+span sha256:2e6c39c6d5b916efb8c9a6b3851c61dfd60b7853dac3a71705dab104c7d5e2b4 2723
+module clo-c82a02873581eca4 clo-c82a02873581eca4.wasm sha256:537ecbcb0ff40ad32255470c3d0e268113c2549e149e93d60a5f82cc95d435a2 865 kind=1 cid=clo-c82a02873581eca4 capc=0 argc=1 arity=65
+leaf clo-c82a02873581eca4 0 "\x02:st"
+leaf clo-c82a02873581eca4 1 "get"
+leaf clo-c82a02873581eca4 2 "deref"
+leaf clo-c82a02873581eca4 3 "\x02:closed"
+leaf clo-c82a02873581eca4 4 "vs.core/rt-win-open"
+leaf clo-c82a02873581eca4 5 "vs.core/rt-win-q1"
+leaf clo-c82a02873581eca4 6 "vs.core/rt-win-q2"
+leaf clo-c82a02873581eca4 7 "assoc"
+leaf clo-c82a02873581eca4 8 "lookup-value"
+leaf clo-c82a02873581eca4 9 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-c82a02873581eca4 10 "\x02:in"
+leaf clo-c82a02873581eca4 11 "close"
+leaf clo-c82a02873581eca4 12 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

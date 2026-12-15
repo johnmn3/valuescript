@@ -1,0 +1,22 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/__form12
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:97cce8b708992199fe34055b0b64b1dac81a4b43d3df5b3324fe6030f62693f1 286
+module meta meta.wasm sha256:88889359f848510f8afd8fef9ca3a006874614cd94e61f61600278c0e6830687 873 kind=0
+leaf meta 0 "java.nio.file.StandardOpenOption"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Enum"
+leaf meta 5 "java.nio.file.OpenOption"
+leaf meta 6 "vs.core/rt-vec-lit"
+leaf meta 7 "name"
+leaf meta 8 "clo-42af6abf7821319d"
+leaf meta 9 "toString"
+leaf meta 10 "ordinal"
+leaf meta 11 "clo-ad26168bc722247e"
+leaf meta 12 "vs.core/rt-kvmap-own"
+leaf meta 13 "zipmap"
+leaf meta 14 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

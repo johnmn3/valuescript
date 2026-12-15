@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.InputStream/-skip
+source src/java/io/InputStream.vs
+span sha256:610e09aca146ed799611cf0c3c36f1259a9bbc8f48cfb7a99c6c1660344c9290 190
+module fn fn.wasm sha256:7b59dafdd735ca477603fcb3c5c70bceba0091609094942e6a78d2295bdc9fbb 985 kind=1 arity=66
+leaf fn 0 "max"
+leaf fn 1 "min"
+leaf fn 2 "-readBytes"
+leaf fn 3 "vs.interop/invoke"
+leaf fn 4 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

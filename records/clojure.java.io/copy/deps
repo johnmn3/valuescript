@@ -1,0 +1,3 @@
+clojure.java.io/do-copy
+clojure.java.io/opts-map
+vs.macros/defn-core

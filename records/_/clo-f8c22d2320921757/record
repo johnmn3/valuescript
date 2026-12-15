@@ -1,0 +1,15 @@
+vs-record 1
+name clo-f8c22d2320921757
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-f8c22d2320921757 clo-f8c22d2320921757.wasm sha256:891e55101a56d57678c4eec684fcf054859fa8eab3703b653160692dc0e3b3a5 809 kind=1 cid=clo-f8c22d2320921757 capc=0 argc=1 arity=65
+leaf clo-f8c22d2320921757 0 "\x02:vs-type"
+leaf clo-f8c22d2320921757 1 "java.net.MalformedURLException"
+leaf clo-f8c22d2320921757 2 "\x02:message"
+leaf clo-f8c22d2320921757 3 "Cannot invoke \"String.length()\" because \"spec\" is null"
+leaf clo-f8c22d2320921757 4 "\x02:cause"
+leaf clo-f8c22d2320921757 5 "vs.core/rt-kvmap-own"
+leaf clo-f8c22d2320921757 6 "throw-error"
+leaf clo-f8c22d2320921757 7 "java.net.URL/-parse"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

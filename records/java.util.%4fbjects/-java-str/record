@@ -1,0 +1,24 @@
+vs-record 1
+name java.util.Objects/-java-str
+source src/java/util/Objects.vs
+span sha256:c3c86707cf6c493686c0cf5f4ebf7f58f1f8ecbdaa51269f498256afc3141268 37
+module fn fn.wasm sha256:155dd87224bc1d302c224918e0f97545a5ec8897044286cbc07c591a35edd717 1523 kind=1 arity=65
+leaf fn 0 "null"
+leaf fn 1 "string?"
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 "#"
+leaf fn 4 "toString"
+leaf fn 5 "str"
+leaf fn 6 "vs.interop/-methods"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "contains?"
+leaf fn 10 "get"
+leaf fn 11 "vs.interop/find-method*"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

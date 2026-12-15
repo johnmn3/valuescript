@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0122249b02dd69c2
+source src/java/io/PipedInputStream.vs
+span sha256:38fdb7f0554f7eddb91938454850400788bcb0ade7dad8cd75fcdccd1d3a2055 1882
+module clo-0122249b02dd69c2 clo-0122249b02dd69c2.wasm sha256:10c85245c4c2a1a5b32609a0bddb6e0db829347c9e7099783572954f795de459 936 kind=1 cid=clo-0122249b02dd69c2 capc=0 argc=2 arity=66
+leaf clo-0122249b02dd69c2 0 "count"
+leaf clo-0122249b02dd69c2 1 "nth"
+leaf clo-0122249b02dd69c2 2 "reduced?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

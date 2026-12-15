@@ -1,0 +1,34 @@
+vs-record 1
+name java.text.SimpleDateFormat/-parse-zone-name
+source src/java/text/SimpleDateFormat.vs
+span sha256:c28134db96a9dd621c1c0e83fae306581f31ad7c8eb0c18c6a7b91221e15af0c 547
+module fn fn.wasm sha256:97025e6af71ef3aff4e1768f457a40386a88dfa51ecbd4e39670d06da43f24b8 2867 kind=1 arity=67
+leaf fn 0 "java.text.SimpleDateFormat/-name-order"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cons"
+leaf fn 3 "empty?"
+leaf fn 4 "first"
+leaf fn 5 "string?"
+leaf fn 6 "\x02:id"
+leaf fn 7 "get"
+leaf fn 8 "java.util.TimeZone/-zones"
+leaf fn 9 "java.util.TimeZone/-fixed"
+leaf fn 10 "java.util.TimeZone/-custom-offset"
+leaf fn 11 "GMT"
+leaf fn 12 "\x02:raw"
+leaf fn 13 "\x02:dst"
+leaf fn 14 "\x02:rule"
+leaf fn 15 "\x02:names"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "nth"
+leaf fn 19 "subs"
+leaf fn 20 "clojure.string/lower-case"
+leaf fn 21 "count"
+leaf fn 22 "greater-than"
+leaf fn 23 "less-or-equal"
+leaf fn 24 "values-equal"
+leaf fn 25 "rest"
+leaf fn 26 "second"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

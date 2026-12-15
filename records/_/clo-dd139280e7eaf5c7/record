@@ -1,0 +1,21 @@
+vs-record 1
+name clo-dd139280e7eaf5c7
+source src/java/lang/Short.vs
+span sha256:52b0fb63d5062ced5c4a7f11ff084b7fd757abd7ccbace730272b17c7bd71cd4 175
+module clo-dd139280e7eaf5c7 clo-dd139280e7eaf5c7.wasm sha256:4d242810063783fef50136ee84475d861be1d66df3275a00cba6be90663d34db 945 kind=1 cid=clo-dd139280e7eaf5c7 capc=0 argc=1 arity=65
+leaf clo-dd139280e7eaf5c7 0 "string?"
+leaf clo-dd139280e7eaf5c7 1 "java.lang.Short/parseShort"
+leaf clo-dd139280e7eaf5c7 2 "number?"
+leaf clo-dd139280e7eaf5c7 3 "class "
+leaf clo-dd139280e7eaf5c7 4 "vs.interop/class-name-of"
+leaf clo-dd139280e7eaf5c7 5 " cannot be cast to class "
+leaf clo-dd139280e7eaf5c7 6 "java.lang.Number"
+leaf clo-dd139280e7eaf5c7 7 "str"
+leaf clo-dd139280e7eaf5c7 8 "\x02:vs-type"
+leaf clo-dd139280e7eaf5c7 9 "java.lang.ClassCastException"
+leaf clo-dd139280e7eaf5c7 10 "\x02:message"
+leaf clo-dd139280e7eaf5c7 11 "\x02:cause"
+leaf clo-dd139280e7eaf5c7 12 "vs.core/rt-kvmap-own"
+leaf clo-dd139280e7eaf5c7 13 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

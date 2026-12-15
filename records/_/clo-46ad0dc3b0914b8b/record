@@ -1,0 +1,8 @@
+vs-record 1
+name clo-46ad0dc3b0914b8b
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
+module clo-46ad0dc3b0914b8b clo-46ad0dc3b0914b8b.wasm sha256:8a3ff286cc3de679f26714aa9e6bd68562c483370cbac8e7ff2c5c355395944f 478 kind=1 cid=clo-46ad0dc3b0914b8b capc=2 argc=0 arity=66
+leaf clo-46ad0dc3b0914b8b 0 "clo-311bc1cdecbd8cda"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,20 @@
+vs-record 1
+name clojure.math/floor-mod
+source src/clojure/math.vs
+span sha256:3feed9b917416dd618d5ad66f5e916b47e5455626d58777b9ba46ded6b5c24b8 39
+module fn fn.wasm sha256:63c3e35c65bec84d8d09af7232863fb560d8aeadb155f9f4f69244f1f3774864 1165 kind=1 arity=66
+leaf fn 0 "floorMod"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArithmeticException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "/ by zero"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "rem"
+leaf fn 11 "values-not-equal"
+leaf fn 12 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

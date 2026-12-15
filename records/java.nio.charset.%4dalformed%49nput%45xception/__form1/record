@@ -1,0 +1,18 @@
+vs-record 1
+name java.nio.charset.MalformedInputException/__form1
+source src/java/nio/charset/MalformedInputException.vs
+span sha256:0f26a78eab76f98e60987075e1fca307935207325392df88ab25b1361397e4fc 313
+module meta meta.wasm sha256:5fb1170a8900dbf2ae301fcf8f5288e59be18bc7de3c7393537eb96bf7d6009c 810 kind=0
+leaf meta 0 "java.nio.charset.MalformedInputException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.nio.charset.CharacterCodingException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-af123adbe6b6f724"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getInputLength"
+leaf meta 8 "clo-26330ce9c666e5f0"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

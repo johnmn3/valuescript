@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.GregorianCalendar/-set-year!
+source src/java/util/GregorianCalendar.vs
+span sha256:78ade150ebe6b62cb73331520b431b02b9dc6bd9665515cc66a23c7c53684659 133
+module fn fn.wasm sha256:825686f69a69396dc0f1b8ab99bffbff8db554d783f8ba337d94e0fd6fbe7ddc 703 kind=1 arity=66
+leaf fn 0 "java.util.GregorianCalendar/-set!"
+leaf fn 1 "vs.core/rt-drop-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

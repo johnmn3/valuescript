@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.Objects/checkIndex
+source src/java/util/Objects.vs
+span sha256:a49d5a11fd860a07ebab834124c0d22a43cca763450ef35bf3b40d5c43a3b465 194
+module fn fn.wasm sha256:f3a684008773255755949bc84554e0fa12981b1cbede5d877e70bac464fe5197 909 kind=1 arity=66
+leaf fn 0 "less-than"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "Index "
+leaf fn 3 " out of bounds for length "
+leaf fn 4 "str"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.IndexOutOfBoundsException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

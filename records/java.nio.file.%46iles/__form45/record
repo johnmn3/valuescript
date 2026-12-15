@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.Files/__form45
+source src/java/nio/file/Files.vs
+span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
+module meta meta.wasm sha256:70290f7515c25c4ebf33c47bc1d7f3b010c7407eb8960dc86253068a23c4a696 483 kind=0
+leaf meta 0 "java.nio.file.Files/walk"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

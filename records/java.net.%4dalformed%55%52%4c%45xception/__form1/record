@@ -1,0 +1,13 @@
+vs-record 1
+name java.net.MalformedURLException/__form1
+source src/java/net/MalformedURLException.vs
+span sha256:941a98839ed9fe930e38f50384cdfce2096ebf713c5daf89f5b4c74298329adb 98
+module meta meta.wasm sha256:806fd52d58e7a37e6d8e13adbc2455c753703e8534694fa553cdf5bee9d8c1ef 563 kind=0
+leaf meta 0 "java.net.MalformedURLException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.io.IOException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

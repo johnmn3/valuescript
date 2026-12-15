@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.regex.Matcher/quoteReplacement
+source src/java/util/regex/Matcher.vs
+span sha256:38fb54298e4113509f1dbdcfed9ba8cea5efba914c2cfd9916b1d12440f55141 246
+module fn fn.wasm sha256:7e1ebf387e84eaf4423f6ba9db7efe580b5de2e21ec6a0ce6c0cef3f767387cd 591 kind=1 arity=65
+leaf fn 0 ""
+leaf fn 1 "clo-4520a2674f6fc5c6"
+leaf fn 2 "count"
+leaf fn 3 "range"
+leaf fn 4 "mapv"
+leaf fn 5 "clojure.string/join"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

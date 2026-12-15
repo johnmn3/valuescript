@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.Files/-temp-seq
+source src/java/nio/file/Files.vs
+span sha256:96846e2eaeb40bab20335fe0172f4d8bfc03e1ee9f19db0e03e5e78d4216c798 24
+module value value.wasm sha256:6f89089f98452220105a2c86597911b8bcd6e111711559ea8cd649e3d1e2b3a6 481 kind=2
+leaf value 0 "java.nio.file.Files/-temp-seq"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/AUGUST
+source src/java/util/Calendar.vs
+span sha256:520cc5120d50ee61dec2877976af1fac58e696bcbb3630bbd06e0ed3f68cd614 14
+module value value.wasm sha256:a7f0a46b03996d05b83eddafde08e1f33f04680e61b7a3aed9415d2a9f7e5d25 463 kind=2
+leaf value 0 "java.util.Calendar/AUGUST"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

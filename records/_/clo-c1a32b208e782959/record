@@ -1,0 +1,25 @@
+vs-record 1
+name clo-c1a32b208e782959
+source src/java/io/BufferedOutputStream.vs
+span sha256:90c6d321951f2f9392ee455e75554ee7402f21151e23bcee49afe5dcb37f69da 1684
+module clo-c1a32b208e782959 clo-c1a32b208e782959.wasm sha256:e5d7e3995217a9de1f3edde3d2177051204948387bd58e4d74c7e1d1bc3145c1 1266 kind=1 cid=clo-c1a32b208e782959 capc=0 argc=2 arity=66
+leaf clo-c1a32b208e782959 0 "\x02:st"
+leaf clo-c1a32b208e782959 1 "get"
+leaf clo-c1a32b208e782959 2 "deref"
+leaf clo-c1a32b208e782959 3 "count"
+leaf clo-c1a32b208e782959 4 "\x02:size"
+leaf clo-c1a32b208e782959 5 "\x02:n"
+leaf clo-c1a32b208e782959 6 "\x02:parts"
+leaf clo-c1a32b208e782959 7 "assoc"
+leaf clo-c1a32b208e782959 8 "reset!"
+leaf clo-c1a32b208e782959 9 "\x02:out"
+leaf clo-c1a32b208e782959 10 "write"
+leaf clo-c1a32b208e782959 11 "bytes"
+leaf clo-c1a32b208e782959 12 "lookup-value"
+leaf clo-c1a32b208e782959 13 "apply"
+leaf clo-c1a32b208e782959 14 "vs.interop/invoke"
+leaf clo-c1a32b208e782959 15 "vs.core/rt-drop-own"
+leaf clo-c1a32b208e782959 16 "clo-c4177eeb440072e5"
+leaf clo-c1a32b208e782959 17 "swap!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.java.io/utf8?
+source src/clojure/java/io.vs
+span sha256:8ab699743c4843d5236ab300ecfd4fdaf061ca3211945e43967c7b6db85f4db3 48
+module fn fn.wasm sha256:6f767bd014ff23da1e209c074768f77bb1bca8e168c24ef54f57c3036507fe88 580 kind=1 arity=65
+leaf fn 0 "UTF-8"
+leaf fn 1 "\x02:encoding"
+leaf fn 2 "get"
+leaf fn 3 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

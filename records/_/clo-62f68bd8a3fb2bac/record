@@ -1,0 +1,21 @@
+vs-record 1
+name clo-62f68bd8a3fb2bac
+source src/java/io/BufferedOutputStream.vs
+span sha256:90c6d321951f2f9392ee455e75554ee7402f21151e23bcee49afe5dcb37f69da 1684
+module clo-62f68bd8a3fb2bac clo-62f68bd8a3fb2bac.wasm sha256:9571d4b87d76abcb20f9223cfa8dde219bd0f6240f5debf0578d838f74db7ea8 767 kind=1 cid=clo-62f68bd8a3fb2bac capc=2 argc=0 arity=66
+leaf clo-62f68bd8a3fb2bac 0 "\x02:st"
+leaf clo-62f68bd8a3fb2bac 1 "get"
+leaf clo-62f68bd8a3fb2bac 2 "deref"
+leaf clo-62f68bd8a3fb2bac 3 "\x02:n"
+leaf clo-62f68bd8a3fb2bac 4 "\x02:parts"
+leaf clo-62f68bd8a3fb2bac 5 "assoc"
+leaf clo-62f68bd8a3fb2bac 6 "reset!"
+leaf clo-62f68bd8a3fb2bac 7 "\x02:out"
+leaf clo-62f68bd8a3fb2bac 8 "write"
+leaf clo-62f68bd8a3fb2bac 9 "bytes"
+leaf clo-62f68bd8a3fb2bac 10 "lookup-value"
+leaf clo-62f68bd8a3fb2bac 11 "apply"
+leaf clo-62f68bd8a3fb2bac 12 "vs.interop/invoke"
+leaf clo-62f68bd8a3fb2bac 13 "flush"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

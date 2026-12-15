@@ -1,0 +1,12 @@
+vs-record 1
+name clo-f79bc1df406a886e
+source src/java/lang/Thread.vs
+span sha256:ecc3f4615864ee71a4becee085872eb2718af6d52a2796505be87412ecaa0ccd 1297
+module clo-f79bc1df406a886e clo-f79bc1df406a886e.wasm sha256:f79dcfe74ef0335b51a21051e760f075259f558b0b93e8d7b33001d418329497 794 kind=1 cid=clo-f79bc1df406a886e capc=0 argc=1 arity=65
+leaf clo-f79bc1df406a886e 0 "\x02:target"
+leaf clo-f79bc1df406a886e 1 "get"
+leaf clo-f79bc1df406a886e 2 "fn?"
+leaf clo-f79bc1df406a886e 3 "run"
+leaf clo-f79bc1df406a886e 4 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

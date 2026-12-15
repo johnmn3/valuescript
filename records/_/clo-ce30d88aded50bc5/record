@@ -1,0 +1,18 @@
+vs-record 1
+name clo-ce30d88aded50bc5
+source src/java/util/TreeMap.vs
+span sha256:da714196752fe47fc163065dc2e935979910bddfd163b9a69c5ff2a79f7c937f 616
+module clo-ce30d88aded50bc5 clo-ce30d88aded50bc5.wasm sha256:f1cef69f293f56e39a4c43c319f79dc4c2f8118cfa072b83f4732b0fff894d3a 2438 kind=1 cid=clo-ce30d88aded50bc5 capc=1 argc=1 arity=66
+leaf clo-ce30d88aded50bc5 0 "first"
+leaf clo-ce30d88aded50bc5 1 "nth"
+leaf clo-ce30d88aded50bc5 2 "compare"
+leaf clo-ce30d88aded50bc5 3 "fn?"
+leaf clo-ce30d88aded50bc5 4 "true?"
+leaf clo-ce30d88aded50bc5 5 "false?"
+leaf clo-ce30d88aded50bc5 6 "vs.interop/invoke"
+leaf clo-ce30d88aded50bc5 7 "greater-or-equal"
+leaf clo-ce30d88aded50bc5 8 "greater-than"
+leaf clo-ce30d88aded50bc5 9 "less-or-equal"
+leaf clo-ce30d88aded50bc5 10 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.GregorianCalendar/-min-values
+source src/java/util/GregorianCalendar.vs
+span sha256:664ce6bf335d03d11cf3840c416f9a76e23c05ff170ea0404a59406ba8ff67eb 61
+module value value.wasm sha256:351ae32ff18ca9367c0cbf5ac4a4d1fb5c25ee93f14a105493f9d60215c59163 581 kind=2
+leaf value 0 "java.util.GregorianCalendar/-min-values"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

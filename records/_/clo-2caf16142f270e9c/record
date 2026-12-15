@@ -1,0 +1,35 @@
+vs-record 1
+name clo-2caf16142f270e9c
+source src/java/io/PipedInputStream.vs
+span sha256:38fdb7f0554f7eddb91938454850400788bcb0ade7dad8cd75fcdccd1d3a2055 1882
+module clo-2caf16142f270e9c clo-2caf16142f270e9c.wasm sha256:3c74bb799117eb28c6300db07829813e2783fd9b5472f0ca5494f483aa7acf2e 2115 kind=1 cid=clo-2caf16142f270e9c capc=0 argc=2 arity=66
+leaf clo-2caf16142f270e9c 0 "\x02:vs-type"
+leaf clo-2caf16142f270e9c 1 "java.lang.IllegalArgumentException"
+leaf clo-2caf16142f270e9c 2 "\x02:message"
+leaf clo-2caf16142f270e9c 3 "Pipe Size <= 0"
+leaf clo-2caf16142f270e9c 4 "\x02:cause"
+leaf clo-2caf16142f270e9c 5 "vs.core/rt-kvmap-own"
+leaf clo-2caf16142f270e9c 6 "throw-error"
+leaf clo-2caf16142f270e9c 7 "\x02:st"
+leaf clo-2caf16142f270e9c 8 "\x02:pipe"
+leaf clo-2caf16142f270e9c 9 "\x02:closed"
+leaf clo-2caf16142f270e9c 10 "zipmap"
+leaf clo-2caf16142f270e9c 11 "atom"
+leaf clo-2caf16142f270e9c 12 "java.io.PipedInputStream"
+leaf clo-2caf16142f270e9c 13 "assoc"
+leaf clo-2caf16142f270e9c 14 "java.lang.NullPointerException"
+leaf clo-2caf16142f270e9c 15 "get"
+leaf clo-2caf16142f270e9c 16 "deref"
+leaf clo-2caf16142f270e9c 17 "java.io.IOException"
+leaf clo-2caf16142f270e9c 18 "Already connected"
+leaf clo-2caf16142f270e9c 19 "\x02:data"
+leaf clo-2caf16142f270e9c 20 "\x02:writer-closed"
+leaf clo-2caf16142f270e9c 21 "\x02:reader-closed"
+leaf clo-2caf16142f270e9c 22 "vs.core/rt-win-open"
+leaf clo-2caf16142f270e9c 23 "vs.core/rt-win-q1"
+leaf clo-2caf16142f270e9c 24 "vs.core/rt-win-q2"
+leaf clo-2caf16142f270e9c 25 "lookup-value"
+leaf clo-2caf16142f270e9c 26 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-2caf16142f270e9c 27 "vs.core/rt-drop-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

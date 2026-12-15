@@ -1,0 +1,40 @@
+vs-record 1
+name clo-74489dd260b60e80
+source src/java/util/Vector.vs
+span sha256:66f0cff0268c5489d3d93cf4a8a52b678876d7f49ac6234e5aa3d6a02218306c 273
+module clo-74489dd260b60e80 clo-74489dd260b60e80.wasm sha256:905b8367bc52f6ebc2961b4f1d9c19b2eaee0749595c1a541d3dc13d363c139b 2958 kind=1 cid=clo-74489dd260b60e80 capc=1 argc=1 arity=66
+leaf clo-74489dd260b60e80 0 "number?"
+leaf clo-74489dd260b60e80 1 "Illegal Capacity: "
+leaf clo-74489dd260b60e80 2 "str"
+leaf clo-74489dd260b60e80 3 "\x02:vs-type"
+leaf clo-74489dd260b60e80 4 "java.lang.IllegalArgumentException"
+leaf clo-74489dd260b60e80 5 "\x02:message"
+leaf clo-74489dd260b60e80 6 "\x02:cause"
+leaf clo-74489dd260b60e80 7 "vs.core/rt-kvmap-own"
+leaf clo-74489dd260b60e80 8 "throw-error"
+leaf clo-74489dd260b60e80 9 "\x02:state"
+leaf clo-74489dd260b60e80 10 "vec"
+leaf clo-74489dd260b60e80 11 "atom"
+leaf clo-74489dd260b60e80 12 "assoc"
+leaf clo-74489dd260b60e80 13 "java.lang.NullPointerException"
+leaf clo-74489dd260b60e80 14 "map?"
+leaf clo-74489dd260b60e80 15 "get"
+leaf clo-74489dd260b60e80 16 "string?"
+leaf clo-74489dd260b60e80 17 "vs.interop/class-name-of"
+leaf clo-74489dd260b60e80 18 "#"
+leaf clo-74489dd260b60e80 19 "toArray"
+leaf clo-74489dd260b60e80 20 "vs.interop/-methods"
+leaf clo-74489dd260b60e80 21 "lookup-value"
+leaf clo-74489dd260b60e80 22 "deref"
+leaf clo-74489dd260b60e80 23 "contains?"
+leaf clo-74489dd260b60e80 24 "vs.interop/find-method*"
+leaf clo-74489dd260b60e80 25 "vs.core/rt-win-open"
+leaf clo-74489dd260b60e80 26 "vs.core/rt-win-q1"
+leaf clo-74489dd260b60e80 27 "vs.core/rt-win-q2"
+leaf clo-74489dd260b60e80 28 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-74489dd260b60e80 29 "vs.interop/invoke"
+leaf clo-74489dd260b60e80 30 "entrySet"
+leaf clo-74489dd260b60e80 31 "vector?"
+leaf clo-74489dd260b60e80 32 "seq"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

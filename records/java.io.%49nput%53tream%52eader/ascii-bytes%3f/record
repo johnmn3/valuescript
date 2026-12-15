@@ -1,0 +1,11 @@
+vs-record 1
+name java.io.InputStreamReader/ascii-bytes?
+source src/java/io/InputStreamReader.vs
+span sha256:e54b0023934847fc83a12df4b98175c1ef50cac4a5e6f566089e42f5d38e4f45 320
+module fn fn.wasm sha256:bd82e6e6136079632d1182100f24385e9775706b93e51fccb5304f126e1713cb 592 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-text-ascii-base"
+leaf fn 3 "values-not-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

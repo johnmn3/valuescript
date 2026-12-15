@@ -1,0 +1,21 @@
+vs-record 1
+name clojure.math/floor-div
+source src/clojure/math.vs
+span sha256:2d97f2798e54ec62a5114aa77f5b1a01bcb90e410697be64554b2f05b1edd936 39
+module fn fn.wasm sha256:3f0cff6b924a84ca7c8c39550a69cbfc6188ae961a7bbafc68acab00aae9f234 1510 kind=1 arity=66
+leaf fn 0 "floorDiv"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArithmeticException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "/ by zero"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "less-or-equal"
+leaf fn 11 "quot"
+leaf fn 12 "less-than"
+leaf fn 13 "values-not-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

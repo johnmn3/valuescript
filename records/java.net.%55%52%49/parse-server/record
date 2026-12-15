@@ -1,0 +1,46 @@
+vs-record 1
+name java.net.URI/parse-server
+source src/java/net/URI.vs
+span sha256:9c417e952dd2ed25ce2c385785e3dd3d20e6906320eed0ae4b79406321153ed4 1191
+module fn fn.wasm sha256:d08912ef6fce61c6b0f35fc552a2154c894fec6215e0224b1cbcbbf857bc9783 16129 kind=1 arity=67
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "charCodeAt"
+leaf fn 5 "vs.interop/invoke"
+leaf fn 6 "/?#"
+leaf fn 7 "count"
+leaf fn 8 "values-equal"
+leaf fn 9 "@"
+leaf fn 10 "greater-or-equal"
+leaf fn 11 "less-than"
+leaf fn 12 "java.net.URI/userinfo?"
+leaf fn 13 "make-fn-value"
+leaf fn 14 "java.net.URI/scan-class"
+leaf fn 15 "Illegal character in "
+leaf fn 16 "user info"
+leaf fn 17 "str"
+leaf fn 18 "java.net.URISyntaxException"
+leaf fn 19 "vs.interop/construct"
+leaf fn 20 "throw-error"
+leaf fn 21 "subs"
+leaf fn 22 "vs.core/rt-vec-lit"
+leaf fn 23 "nth"
+leaf fn 24 "]"
+leaf fn 25 "greater-than"
+leaf fn 26 "Expected closing bracket for IPv6 address"
+leaf fn 27 "java.net.URI/digit?"
+leaf fn 28 "parse-long"
+leaf fn 29 "java.net.URI/parse-hostname"
+leaf fn 30 ""
+leaf fn 31 "/"
+leaf fn 32 "port number"
+leaf fn 33 "Expected port number"
+leaf fn 34 "\x02:user-info"
+leaf fn 35 "\x02:host"
+leaf fn 36 "\x02:port"
+leaf fn 37 "vs.core/rt-kvmap-own"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

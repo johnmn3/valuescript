@@ -1,0 +1,19 @@
+vs-record 1
+name clo-6facb06830465cef
+source src/java/net/URI.vs
+span sha256:933c4deccaa6a390f67a900c1094558eb7f7984d9b8a82e7b249865dd8225e27 400
+module clo-6facb06830465cef clo-6facb06830465cef.wasm sha256:5d5fb234391a39c7d64d6c0b7983e4380e987f9b1f8805bb6843b0856d2eceaf 1180 kind=1 cid=clo-6facb06830465cef capc=0 argc=1 arity=65
+leaf clo-6facb06830465cef 0 "getAbsoluteFile"
+leaf clo-6facb06830465cef 1 "vs.interop/invoke"
+leaf clo-6facb06830465cef 2 "getPath"
+leaf clo-6facb06830465cef 3 "isDirectory"
+leaf clo-6facb06830465cef 4 "/"
+leaf clo-6facb06830465cef 5 "clojure.string/starts-with?"
+leaf clo-6facb06830465cef 6 "str"
+leaf clo-6facb06830465cef 7 "clojure.string/ends-with?"
+leaf clo-6facb06830465cef 8 "java.net.URI"
+leaf clo-6facb06830465cef 9 "file"
+leaf clo-6facb06830465cef 10 "//"
+leaf clo-6facb06830465cef 11 "vs.interop/construct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

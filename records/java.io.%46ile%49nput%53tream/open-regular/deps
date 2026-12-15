@@ -1,0 +1,8 @@
+=
+java.io.File/-arms?
+nil?
+vs.macros/cond-core
+vs.macros/defn-core
+wasi/close
+wasi/fd-filetype
+wasi/open

@@ -1,0 +1,14 @@
+vs-record 1
+name java.io.File/parent-of
+source src/java/io/File.vs
+span sha256:e03add950e1791731fb24336d12225956951dc14a77b3c90286259016b33ef98 232
+module fn fn.wasm sha256:30c715937b820c9f8f2cb4334acf460676641f2068b9940c53071befd1ae96fc 1142 kind=1 arity=65
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/last-index-of"
+leaf fn 2 "clojure.string/starts-with?"
+leaf fn 3 "less-than"
+leaf fn 4 "greater-than"
+leaf fn 5 "count"
+leaf fn 6 "subs"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

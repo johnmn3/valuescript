@@ -1,0 +1,16 @@
+vs-record 1
+name clo-09b7b61c9ccb7e0d
+source src/java/util/TreeMap.vs
+span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
+module clo-09b7b61c9ccb7e0d clo-09b7b61c9ccb7e0d.wasm sha256:6b1e8d72178dbbe992b20162c2ce4472579156ccc11f0b4665bcbfd66dd47a92 557 kind=1 cid=clo-09b7b61c9ccb7e0d capc=0 argc=1 arity=65
+leaf clo-09b7b61c9ccb7e0d 0 "first"
+leaf clo-09b7b61c9ccb7e0d 1 "lookup-value"
+leaf clo-09b7b61c9ccb7e0d 2 "\x02:state"
+leaf clo-09b7b61c9ccb7e0d 3 "get"
+leaf clo-09b7b61c9ccb7e0d 4 "deref"
+leaf clo-09b7b61c9ccb7e0d 5 "\x02:es"
+leaf clo-09b7b61c9ccb7e0d 6 "mapv"
+leaf clo-09b7b61c9ccb7e0d 7 "reverse"
+leaf clo-09b7b61c9ccb7e0d 8 "vec"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.regex.Matcher/__form23
+source src/java/util/regex/Matcher.vs
+span sha256:38fb54298e4113509f1dbdcfed9ba8cea5efba914c2cfd9916b1d12440f55141 246
+module meta meta.wasm sha256:602f232ed88f1fb6e40892d679fd92118fda2f2daf7e4ac7be7a0e95635d7c89 499 kind=0
+leaf meta 0 "java.util.regex.Matcher/quoteReplacement"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Thread/__form18
+source src/java/lang/Thread.vs
+span sha256:38f24fb06fbdf0e4ca045b1d326423bb8601072aebc9e643be55f7611aa20dad 235
+module meta meta.wasm sha256:ec8390211033d43f5baa7482aa11722eeaddfa6420b28b304ad8624ebdbbb5e1 483 kind=0
+leaf meta 0 "java.lang.Thread/-alive?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

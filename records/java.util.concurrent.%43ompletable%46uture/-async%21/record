@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-async!
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:82f816ed6649c100a80f03cb76fb4aae307ec1ee18af484ab94cd7619ef7f520 228
+module fn fn.wasm sha256:3c75a5f46ddc5537f2de5c94a81090684a47f26de128ea4f785ef52bfbad670a 816 kind=1 arity=66
+leaf fn 0 "clo-c13912a58bea9191"
+leaf fn 1 "thread-future"
+leaf fn 2 "execute"
+leaf fn 3 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

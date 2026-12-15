@@ -1,0 +1,23 @@
+vs-record 1
+name clo-18bf9f80dc4061a1
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-18bf9f80dc4061a1 clo-18bf9f80dc4061a1.wasm sha256:c469d471a46b8d7e3be427ee4edcc5ad9d91e14b6bc024896799a8d976609803 961 kind=1 cid=clo-18bf9f80dc4061a1 capc=0 argc=1 arity=65
+leaf clo-18bf9f80dc4061a1 0 "file"
+leaf clo-18bf9f80dc4061a1 1 "\x02:protocol"
+leaf clo-18bf9f80dc4061a1 2 "get"
+leaf clo-18bf9f80dc4061a1 3 "values-equal"
+leaf clo-18bf9f80dc4061a1 4 "java.io.FileInputStream"
+leaf clo-18bf9f80dc4061a1 5 "\x02:upath"
+leaf clo-18bf9f80dc4061a1 6 "java.net.URI/-decode"
+leaf clo-18bf9f80dc4061a1 7 "vs.interop/construct"
+leaf clo-18bf9f80dc4061a1 8 "\x02:host"
+leaf clo-18bf9f80dc4061a1 9 ""
+leaf clo-18bf9f80dc4061a1 10 "\x02:vs-type"
+leaf clo-18bf9f80dc4061a1 11 "java.net.UnknownHostException"
+leaf clo-18bf9f80dc4061a1 12 "\x02:message"
+leaf clo-18bf9f80dc4061a1 13 "\x02:cause"
+leaf clo-18bf9f80dc4061a1 14 "vs.core/rt-kvmap-own"
+leaf clo-18bf9f80dc4061a1 15 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

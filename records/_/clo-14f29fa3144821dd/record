@@ -1,0 +1,15 @@
+vs-record 1
+name clo-14f29fa3144821dd
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-14f29fa3144821dd clo-14f29fa3144821dd.wasm sha256:c96141232c72490147c354c919c768dcdc5a25b7afa230ccdd2e1c77993d3e6f 583 kind=1 cid=clo-14f29fa3144821dd capc=0 argc=1 arity=65
+leaf clo-14f29fa3144821dd 0 "\x02:state"
+leaf clo-14f29fa3144821dd 1 "get"
+leaf clo-14f29fa3144821dd 2 "deref"
+leaf clo-14f29fa3144821dd 3 "atom"
+leaf clo-14f29fa3144821dd 4 "vs.core/rt-kvmap-own"
+leaf clo-14f29fa3144821dd 5 "\x02:vs-type"
+leaf clo-14f29fa3144821dd 6 "java.util.regex.Matcher"
+leaf clo-14f29fa3144821dd 7 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

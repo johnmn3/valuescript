@@ -1,0 +1,23 @@
+vs-record 1
+name java.util.Objects/hashCode
+source src/java/util/Objects.vs
+span sha256:c8e6f29386677271628948e6c95a8b38362ce9bd6320bbf291621db82a10d38a 34
+module fn fn.wasm sha256:2c44bf184d3b60427d761587a0018a932c6f964dfbb7d4c70c03ff57cd9e8f78 1420 kind=1 arity=65
+leaf fn 0 "vs.interop/class-name-of"
+leaf fn 1 "#"
+leaf fn 2 "hashCode"
+leaf fn 3 "str"
+leaf fn 4 "vs.interop/-methods"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "contains?"
+leaf fn 8 "get"
+leaf fn 9 "vs.interop/find-method*"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "assoc"
+leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 15 "hash"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

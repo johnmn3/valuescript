@@ -1,0 +1,36 @@
+vs-record 1
+name clo-0a25a22a7d283d6d
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
+module clo-0a25a22a7d283d6d clo-0a25a22a7d283d6d.wasm sha256:e440089b1b7c0459406ff657516743d2b794b63afacd9d6af29b5e9ab4920b93 3436 kind=1 cid=clo-0a25a22a7d283d6d capc=0 argc=1 arity=65
+leaf clo-0a25a22a7d283d6d 0 "java.util.concurrent.CompletableFuture/-await!"
+leaf clo-0a25a22a7d283d6d 1 "\x02:state"
+leaf clo-0a25a22a7d283d6d 2 "get"
+leaf clo-0a25a22a7d283d6d 3 "deref"
+leaf clo-0a25a22a7d283d6d 4 "\x02:error"
+leaf clo-0a25a22a7d283d6d 5 "\x02:status"
+leaf clo-0a25a22a7d283d6d 6 "\x02:done"
+leaf clo-0a25a22a7d283d6d 7 "values-equal"
+leaf clo-0a25a22a7d283d6d 8 "\x02:value"
+leaf clo-0a25a22a7d283d6d 9 "map?"
+leaf clo-0a25a22a7d283d6d 10 "java.util.concurrent.CancellationException"
+leaf clo-0a25a22a7d283d6d 11 "\x02:vs-type"
+leaf clo-0a25a22a7d283d6d 12 "java.lang.Class"
+leaf clo-0a25a22a7d283d6d 13 "\x02:name"
+leaf clo-0a25a22a7d283d6d 14 "vs.interop/class-name-of"
+leaf clo-0a25a22a7d283d6d 15 "vs.interop/linearize"
+leaf clo-0a25a22a7d283d6d 16 "empty?"
+leaf clo-0a25a22a7d283d6d 17 "first"
+leaf clo-0a25a22a7d283d6d 18 "rest"
+leaf clo-0a25a22a7d283d6d 19 "throw-error"
+leaf clo-0a25a22a7d283d6d 20 "java.util.concurrent.CompletionException"
+leaf clo-0a25a22a7d283d6d 21 "\x02:message"
+leaf clo-0a25a22a7d283d6d 22 "string?"
+leaf clo-0a25a22a7d283d6d 23 "java.lang.NullPointerException"
+leaf clo-0a25a22a7d283d6d 24 ""
+leaf clo-0a25a22a7d283d6d 25 ": "
+leaf clo-0a25a22a7d283d6d 26 "str"
+leaf clo-0a25a22a7d283d6d 27 "\x02:cause"
+leaf clo-0a25a22a7d283d6d 28 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

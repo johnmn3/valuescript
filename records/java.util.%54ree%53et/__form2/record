@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.TreeSet/__form2
+source src/java/util/TreeSet.vs
+span sha256:3edc170acab1aae95f212134907376a947d8b45be9dd9da02457963624e5bcb7 43
+module meta meta.wasm sha256:052ceeae3d39e80230cb847da03283b61d5813bbc09b0b507a32c544f0827c8f 481 kind=0
+leaf meta 0 "java.util.TreeSet/-cmp"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

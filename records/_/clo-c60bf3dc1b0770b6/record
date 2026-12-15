@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c60bf3dc1b0770b6
+source src/clojure/java/io.vs
+span sha256:0d85ead6ecdcd2fce298cc782cf6db9da7f578e2ea5b7be3dd1bffa08c28081c 124
+module clo-c60bf3dc1b0770b6 clo-c60bf3dc1b0770b6.wasm sha256:6c72e2726a6a2d1a68ae08d817046d84aeefc7ea4e2d3847674d92c7b30e3e5d 459 kind=1 cid=clo-c60bf3dc1b0770b6 capc=1 argc=0 arity=65
+leaf clo-c60bf3dc1b0770b6 0 "close"
+leaf clo-c60bf3dc1b0770b6 1 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

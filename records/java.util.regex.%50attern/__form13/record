@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.regex.Pattern/__form13
+source src/java/util/regex/Pattern.vs
+span sha256:f91d246231a14a80c881035fd4f5a0df275b5d57ba04627001bc470f26baa512 251
+module meta meta.wasm sha256:21d000ff5c5156302c3aa9e9f24eb4a092092a73f885fc2f3dfabe370ad5f8a3 495 kind=0
+leaf meta 0 "java.util.regex.Pattern/-escape-text"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

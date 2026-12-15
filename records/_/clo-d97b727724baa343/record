@@ -1,0 +1,29 @@
+vs-record 1
+name clo-d97b727724baa343
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
+module clo-d97b727724baa343 clo-d97b727724baa343.wasm sha256:2c763b956dd7806e83831a2d7215cf5f9a0ba29e63d499eb316c00877b3aba80 1943 kind=1 cid=clo-d97b727724baa343 capc=0 argc=1 arity=65
+leaf clo-d97b727724baa343 0 "\x02:state"
+leaf clo-d97b727724baa343 1 "get"
+leaf clo-d97b727724baa343 2 "deref"
+leaf clo-d97b727724baa343 3 "\x02:status"
+leaf clo-d97b727724baa343 4 "\x02:done"
+leaf clo-d97b727724baa343 5 "values-equal"
+leaf clo-d97b727724baa343 6 "SUCCESS"
+leaf clo-d97b727724baa343 7 "\x02:pending"
+leaf clo-d97b727724baa343 8 "RUNNING"
+leaf clo-d97b727724baa343 9 "\x02:error"
+leaf clo-d97b727724baa343 10 "map?"
+leaf clo-d97b727724baa343 11 "java.util.concurrent.CancellationException"
+leaf clo-d97b727724baa343 12 "\x02:vs-type"
+leaf clo-d97b727724baa343 13 "java.lang.Class"
+leaf clo-d97b727724baa343 14 "\x02:name"
+leaf clo-d97b727724baa343 15 "vs.interop/class-name-of"
+leaf clo-d97b727724baa343 16 "vs.interop/linearize"
+leaf clo-d97b727724baa343 17 "empty?"
+leaf clo-d97b727724baa343 18 "first"
+leaf clo-d97b727724baa343 19 "rest"
+leaf clo-d97b727724baa343 20 "CANCELLED"
+leaf clo-d97b727724baa343 21 "FAILED"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name java.net.URL/index-from
+source src/java/net/URL.vs
+span sha256:56b03409249bd3959ff1cefa7e256eb84f2ee8ab9d2ba88c9f1e920aa0826311 100
+module fn fn.wasm sha256:d4a0eb7b2777fda944a3c2d7b112e61f9e5b663c6afc11856831d2e1516f7c0b 803 kind=1 arity=67
+leaf fn 0 "subs"
+leaf fn 1 "clojure.string/index-of"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

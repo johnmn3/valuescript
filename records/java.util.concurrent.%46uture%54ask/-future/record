@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-future
+source src/java/util/concurrent/FutureTask.vs
+span sha256:0c51267010a749b4d5d98f3151e46917233fcfdd369c459a41128b02afd1c539 207
+module fn fn.wasm sha256:8e767f9ec0b9b8731250ac22138f7c9251469d859af8b48490b4bb21ad6b6faa 739 kind=1 arity=65
+leaf fn 0 "atom"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "java.util.concurrent.FutureTask"
+leaf fn 3 "\x02:state"
+leaf fn 4 "\x02:worker"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "identity"
+leaf fn 7 "\x02:vs-deref"
+leaf fn 8 "clo-902ed27526a281b4"
+leaf fn 9 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

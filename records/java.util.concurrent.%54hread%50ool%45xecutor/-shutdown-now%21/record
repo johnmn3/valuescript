@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/-shutdown-now!
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:78bc040aaaba7b84c7136a0747f726bfce74775c35a7235c89423216d651c8b8 247
+module fn fn.wasm sha256:0d3e64ad02caeca47b5e5ec60f5570d04129388c70def61075baded2ef580a0f 703 kind=1 arity=65
+leaf fn 0 "java.util.concurrent.ThreadPoolExecutor/-shutdown!"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "clo-1026185742bfa4dc"
+leaf fn 3 "\x02:state"
+leaf fn 4 "get"
+leaf fn 5 "deref"
+leaf fn 6 "\x02:tasks"
+leaf fn 7 "keep"
+leaf fn 8 "vec"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

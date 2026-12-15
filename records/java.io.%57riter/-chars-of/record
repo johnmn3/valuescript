@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.Writer/-chars-of
+source src/java/io/Writer.vs
+span sha256:762cabc5946f7ea280f57420e73cfde48822975ec51af44c1de63ea52ed871fc 181
+module fn fn.wasm sha256:4b3291f5ac0b0662247051968de20115faf947e7e4df2820e629aaa38cb5c19e 569 kind=1 arity=65
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-cd0f14a3a96fce56"
+leaf fn 3 "map"
+leaf fn 4 "apply"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-0d8d990d7e1ca365
+source src/java/util/IllegalFormatWidthException.vs
+span sha256:4073d3841af3bbcb3e36c70c7313b167ede25d8dd57287792951aef0aad44808 205
+module clo-0d8d990d7e1ca365 clo-0d8d990d7e1ca365.wasm sha256:d20865a2b7175c374ee3f7b49934131c388925c6802534a1742b9822dc594cb4 447 kind=1 cid=clo-0d8d990d7e1ca365 capc=0 argc=1 arity=65
+leaf clo-0d8d990d7e1ca365 0 "\x02:width"
+leaf clo-0d8d990d7e1ca365 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

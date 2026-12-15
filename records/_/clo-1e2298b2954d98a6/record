@@ -1,0 +1,35 @@
+vs-record 1
+name clo-1e2298b2954d98a6
+source src/java/util/TreeMap.vs
+span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
+module clo-1e2298b2954d98a6 clo-1e2298b2954d98a6.wasm sha256:bfb628c40c8daae0074b162724587cdc054393e4e1de2223609ffc8153eca7e5 3282 kind=1 cid=clo-1e2298b2954d98a6 capc=0 argc=2 arity=66
+leaf clo-1e2298b2954d98a6 0 "\x02:state"
+leaf clo-1e2298b2954d98a6 1 "get"
+leaf clo-1e2298b2954d98a6 2 "deref"
+leaf clo-1e2298b2954d98a6 3 "\x02:es"
+leaf clo-1e2298b2954d98a6 4 "\x02:cmp"
+leaf clo-1e2298b2954d98a6 5 "\x02:vs-type"
+leaf clo-1e2298b2954d98a6 6 "java.lang.NullPointerException"
+leaf clo-1e2298b2954d98a6 7 "\x02:message"
+leaf clo-1e2298b2954d98a6 8 "\x02:cause"
+leaf clo-1e2298b2954d98a6 9 "vs.core/rt-kvmap-own"
+leaf clo-1e2298b2954d98a6 10 "throw-error"
+leaf clo-1e2298b2954d98a6 11 "count"
+leaf clo-1e2298b2954d98a6 12 "vs.core/rt-vec-lit"
+leaf clo-1e2298b2954d98a6 13 "quot"
+leaf clo-1e2298b2954d98a6 14 "nth"
+leaf clo-1e2298b2954d98a6 15 "first"
+leaf clo-1e2298b2954d98a6 16 "compare"
+leaf clo-1e2298b2954d98a6 17 "fn?"
+leaf clo-1e2298b2954d98a6 18 "true?"
+leaf clo-1e2298b2954d98a6 19 "false?"
+leaf clo-1e2298b2954d98a6 20 "vs.interop/invoke"
+leaf clo-1e2298b2954d98a6 21 "second"
+leaf clo-1e2298b2954d98a6 22 "\x02:higher"
+leaf clo-1e2298b2954d98a6 23 "\x02:floor"
+leaf clo-1e2298b2954d98a6 24 "values-equal"
+leaf clo-1e2298b2954d98a6 25 "\x02:ceiling"
+leaf clo-1e2298b2954d98a6 26 "greater-or-equal"
+leaf clo-1e2298b2954d98a6 27 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

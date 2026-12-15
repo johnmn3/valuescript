@@ -1,0 +1,23 @@
+vs-record 1
+name java.io.OutputStreamWriter/__form4
+source src/java/io/OutputStreamWriter.vs
+span sha256:509cbff2bc27cd18fe4cff58c4b04098d1a4254422a7ee9b7fa18039ccf037d1 405
+module meta meta.wasm sha256:8eadf7e40c7b05281868fba496e80b5373648aa73154874cf45fc3a0f0d084cd 864 kind=0
+leaf meta 0 "java.io.OutputStreamWriter"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.Writer"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-cd28080ad54fc70a"
+leaf meta 6 "clo-4c280e46192f8840"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "java.io.OutputStreamWriter/-methods"
+leaf meta 11 "vs.core/rt-kvmap-own"
+leaf meta 12 "vs.interop/register-class!"
+inline java.io.OutputStreamWriter/-state
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,31 @@
+vs-record 1
+name java.io.StringWriter/__form3
+source src/java/io/StringWriter.vs
+span sha256:5e4b07ea325a2123be2359c6b09a0f048833cbd3478c2bc70eb33c923e047866 472
+module meta meta.wasm sha256:1db9793b41020ca997736c72e36c35e4ee124dc97fbcd049d5ff30853c228858 1096 kind=0
+leaf meta 0 "java.io.StringWriter"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.Writer"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-bd172ed6ffa95cb8"
+leaf meta 6 "clo-a0eb32a663f74536"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "-writeStr"
+leaf meta 11 "clo-e541040766f7b639"
+leaf meta 12 "toString"
+leaf meta 13 "java.io.StringWriter/-text"
+leaf meta 14 "make-fn-value"
+leaf meta 15 "getBuffer"
+leaf meta 16 "flush"
+leaf meta 17 "clo-fbc315dde97e9c86"
+leaf meta 18 "close"
+leaf meta 19 "vs.core/rt-kvmap-own"
+leaf meta 20 "vs.interop/register-class!"
+inline java.io.StringWriter/-new
+inline java.io.Writer/-st
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

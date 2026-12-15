@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Vector/-m
+source src/java/util/Vector.vs
+span sha256:b075dcb324d86181162acdab22b6b5c480ff8fbdf3ea63c310af44a92aef6724 41
+module fn fn.wasm sha256:073a37582ac704dfd12323e6924b46ed92e64578ad50c6a0ad2c1b093062a585 493 kind=1 arity=65
+leaf fn 0 "java.util.AbstractList/-methods"
+leaf fn 1 "lookup-value"
+leaf fn 2 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

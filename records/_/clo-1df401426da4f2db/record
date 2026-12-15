@@ -1,0 +1,26 @@
+vs-record 1
+name clo-1df401426da4f2db
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-1df401426da4f2db clo-1df401426da4f2db.wasm sha256:a76ffc936fb52024278767f030ca276a8fcba12c9ed17a2053bb810462b21e4e 1665 kind=1 cid=clo-1df401426da4f2db capc=0 argc=1 arity=65
+leaf clo-1df401426da4f2db 0 "\x02:state"
+leaf clo-1df401426da4f2db 1 "get"
+leaf clo-1df401426da4f2db 2 "deref"
+leaf clo-1df401426da4f2db 3 "\x02:cur"
+leaf clo-1df401426da4f2db 4 "\x02:vs-type"
+leaf clo-1df401426da4f2db 5 "java.lang.IllegalStateException"
+leaf clo-1df401426da4f2db 6 "\x02:message"
+leaf clo-1df401426da4f2db 7 "No match available"
+leaf clo-1df401426da4f2db 8 "\x02:cause"
+leaf clo-1df401426da4f2db 9 "vs.core/rt-kvmap-own"
+leaf clo-1df401426da4f2db 10 "throw-error"
+leaf clo-1df401426da4f2db 11 "java.util.regex.Matcher/-check-group"
+leaf clo-1df401426da4f2db 12 "values-equal"
+leaf clo-1df401426da4f2db 13 "second"
+leaf clo-1df401426da4f2db 14 "nth"
+leaf clo-1df401426da4f2db 15 "string?"
+leaf clo-1df401426da4f2db 16 "first"
+leaf clo-1df401426da4f2db 17 "java.util.regex.Matcher/-group-start"
+leaf clo-1df401426da4f2db 18 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.GregorianCalendar/AD
+source src/java/util/GregorianCalendar.vs
+span sha256:0119a1886dc4240473e2354db74a5a292c3c226a9c6179ecf40e6e08e878946f 10
+module value value.wasm sha256:8820768fa0ec2000edc62a9e5d43a3e06533532fea13ee833cc2bedb66ca34c6 468 kind=2
+leaf value 0 "java.util.GregorianCalendar/AD"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

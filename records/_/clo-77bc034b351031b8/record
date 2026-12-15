@@ -1,0 +1,24 @@
+vs-record 1
+name clo-77bc034b351031b8
+source src/java/util/IllegalFormatCodePointException.vs
+span sha256:3803f6b762e0f35d1622757a454f175905e1288c1b1af624f6df94451bab329c 217
+module clo-77bc034b351031b8 clo-77bc034b351031b8.wasm sha256:e3f0ed79b7c1700c49acc5a4623294a21adbcb8b70fe8f84c11852d240c41acc 1360 kind=1 cid=clo-77bc034b351031b8 capc=0 argc=1 arity=65
+leaf clo-77bc034b351031b8 0 "Code point = 0x"
+leaf clo-77bc034b351031b8 1 "number-negative?"
+leaf clo-77bc034b351031b8 2 "values-equal"
+leaf clo-77bc034b351031b8 3 "0"
+leaf clo-77bc034b351031b8 4 ""
+leaf clo-77bc034b351031b8 5 "quot"
+leaf clo-77bc034b351031b8 6 "0123456789abcdef"
+leaf clo-77bc034b351031b8 7 "mod"
+leaf clo-77bc034b351031b8 8 "subs"
+leaf clo-77bc034b351031b8 9 "str"
+leaf clo-77bc034b351031b8 10 "\x02:vs-type"
+leaf clo-77bc034b351031b8 11 "java.util.IllegalFormatCodePointException"
+leaf clo-77bc034b351031b8 12 "\x02:message"
+leaf clo-77bc034b351031b8 13 "\x02:cause"
+leaf clo-77bc034b351031b8 14 "vs.core/rt-kvmap-own"
+leaf clo-77bc034b351031b8 15 "\x02:codePoint"
+leaf clo-77bc034b351031b8 16 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

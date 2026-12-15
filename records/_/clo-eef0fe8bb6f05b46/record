@@ -1,0 +1,23 @@
+vs-record 1
+name clo-eef0fe8bb6f05b46
+source src/java/io/BufferedInputStream.vs
+span sha256:2e6c39c6d5b916efb8c9a6b3851c61dfd60b7853dac3a71705dab104c7d5e2b4 2723
+module clo-eef0fe8bb6f05b46 clo-eef0fe8bb6f05b46.wasm sha256:4e00cf3326aaecf1effd0e28815f8bc09747aab12a3e6c26f2fbfba8927b8cde 918 kind=1 cid=clo-eef0fe8bb6f05b46 capc=0 argc=1 arity=65
+leaf clo-eef0fe8bb6f05b46 0 "\x02:st"
+leaf clo-eef0fe8bb6f05b46 1 "get"
+leaf clo-eef0fe8bb6f05b46 2 "deref"
+leaf clo-eef0fe8bb6f05b46 3 "\x02:closed"
+leaf clo-eef0fe8bb6f05b46 4 "\x02:vs-type"
+leaf clo-eef0fe8bb6f05b46 5 "java.io.IOException"
+leaf clo-eef0fe8bb6f05b46 6 "\x02:message"
+leaf clo-eef0fe8bb6f05b46 7 "Stream closed"
+leaf clo-eef0fe8bb6f05b46 8 "\x02:cause"
+leaf clo-eef0fe8bb6f05b46 9 "vs.core/rt-kvmap-own"
+leaf clo-eef0fe8bb6f05b46 10 "throw-error"
+leaf clo-eef0fe8bb6f05b46 11 "\x02:mk"
+leaf clo-eef0fe8bb6f05b46 12 "Resetting to invalid mark"
+leaf clo-eef0fe8bb6f05b46 13 "\x02:pos"
+leaf clo-eef0fe8bb6f05b46 14 "assoc"
+leaf clo-eef0fe8bb6f05b46 15 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

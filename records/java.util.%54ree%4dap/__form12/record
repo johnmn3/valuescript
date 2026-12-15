@@ -1,0 +1,80 @@
+vs-record 1
+name java.util.TreeMap/__form12
+source src/java/util/TreeMap.vs
+span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
+module meta meta.wasm sha256:75d9c30ad6a46b33404dba3c7b8d35e91614965337ba81a054a8a309e3d4226d 2725 kind=0
+leaf meta 0 "java.util.TreeMap"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractMap"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.NavigableMap"
+leaf meta 5 "java.util.SortedMap"
+leaf meta 6 "java.util.SequencedMap"
+leaf meta 7 "java.util.Map"
+leaf meta 8 "java.lang.Cloneable"
+leaf meta 9 "java.io.Serializable"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:ctor"
+leaf meta 12 "clo-964cb64fa10ee324"
+leaf meta 13 "clo-9154435269eb5a8a"
+leaf meta 14 "cons"
+leaf meta 15 "make-arity-fn"
+leaf meta 16 "\x02:methods"
+leaf meta 17 "comparator"
+leaf meta 18 "clo-34b6e6c394726df1"
+leaf meta 19 "firstKey"
+leaf meta 20 "clo-e392d6f2279a833f"
+leaf meta 21 "lastKey"
+leaf meta 22 "clo-c52d059e5f883e72"
+leaf meta 23 "firstEntry"
+leaf meta 24 "clo-9e44b36bbe933b9b"
+leaf meta 25 "lastEntry"
+leaf meta 26 "clo-8feb6bfa5bb293eb"
+leaf meta 27 "pollFirstEntry"
+leaf meta 28 "clo-1f30dfb2563311d5"
+leaf meta 29 "pollLastEntry"
+leaf meta 30 "clo-cfea821f90e3cc91"
+leaf meta 31 "floorKey"
+leaf meta 32 "clo-4110bda67e64c2dc"
+leaf meta 33 "ceilingKey"
+leaf meta 34 "clo-136bc48636436177"
+leaf meta 35 "higherKey"
+leaf meta 36 "clo-1e2298b2954d98a6"
+leaf meta 37 "lowerKey"
+leaf meta 38 "clo-93c115098fbc860b"
+leaf meta 39 "floorEntry"
+leaf meta 40 "clo-4d21653b1e36653b"
+leaf meta 41 "ceilingEntry"
+leaf meta 42 "clo-72f878e87eb136f4"
+leaf meta 43 "higherEntry"
+leaf meta 44 "clo-e364f3567720a8f3"
+leaf meta 45 "lowerEntry"
+leaf meta 46 "clo-ce7f980af0b3a7c8"
+leaf meta 47 "headMap"
+leaf meta 48 "clo-3492b4a5f6ec385b"
+leaf meta 49 "clo-2330ba15dd34d578"
+leaf meta 50 "tailMap"
+leaf meta 51 "clo-678eb5401961371b"
+leaf meta 52 "clo-5be3e03b6bc0d1b8"
+leaf meta 53 "subMap"
+leaf meta 54 "clo-4e742fae4bf129a2"
+leaf meta 55 "clo-428107444b26b122"
+leaf meta 56 "descendingMap"
+leaf meta 57 "clo-26235a69260a84e2"
+leaf meta 58 "navigableKeySet"
+leaf meta 59 "clo-3e8234081ededf5b"
+leaf meta 60 "descendingKeySet"
+leaf meta 61 "clo-09b7b61c9ccb7e0d"
+leaf meta 62 "vs.core/rt-kvmap-own"
+leaf meta 63 "vs.interop/register-class!"
+inline java.util.AbstractMap/-new
+inline java.util.TreeMap/-cmp
+inline java.util.TreeMap/-comparator?
+inline java.util.TreeMap/-entry-at
+inline java.util.TreeMap/-es
+inline java.util.TreeMap/-first-key
+inline java.util.TreeMap/-last-key
+inline java.util.TreeMap/-poll!
+inline java.util.TreeMap/-with-entries
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

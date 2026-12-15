@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.PriorityQueue/__form8
+source src/java/util/PriorityQueue.vs
+span sha256:07b91efeaf8aaf30fdf17d68b081345b15f7e8a8e1a4bd69abe19fc3b696934f 119
+module meta meta.wasm sha256:9b857175b118878531f9dd242e7a380b0fad792407e0d01af818830b62e247e0 489 kind=0
+leaf meta 0 "java.util.PriorityQueue/-poll!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

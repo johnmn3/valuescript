@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardCopyOption/REPLACE_EXISTING
+source src/java/nio/file/StandardCopyOption.vs
+span sha256:0788bcb0e62c028390cf13be6b88f0c9e0fb64fc0b5034241d7659b20bedf1bd 104
+module value value.wasm sha256:8c4fc0233c50dbf8a58e264d4ae58aa8d69d2ccdf551cb51a08613152eab7763 631 kind=2
+leaf value 0 "java.nio.file.StandardCopyOption/REPLACE_EXISTING"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardCopyOption"
+leaf value 5 "REPLACE_EXISTING"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

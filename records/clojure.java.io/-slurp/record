@@ -1,0 +1,13 @@
+vs-record 1
+name clojure.java.io/-slurp
+source src/clojure/java/io.vs
+span sha256:49e10c9d658792ddc8361ce354391dff232674a08653b59f261b6ed36089d71d 285
+module fn fn.wasm sha256:87e201a5c5b0c39a4aee144fa1b0de4c275256316af82e29442637deaeb548c2 706 kind=1 arity=66
+leaf fn 0 "clojure.java.io/make-reader"
+leaf fn 1 "identity"
+leaf fn 2 "java.io.StringWriter"
+leaf fn 3 "vs.interop/construct"
+leaf fn 4 "clo-2aee9caba60b61e6"
+leaf fn 5 "clojure.java.io/close-after"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

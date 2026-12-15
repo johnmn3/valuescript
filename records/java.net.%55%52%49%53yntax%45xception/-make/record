@@ -1,0 +1,16 @@
+vs-record 1
+name java.net.URISyntaxException/-make
+source src/java/net/URISyntaxException.vs
+span sha256:4d008d6d1cf645683c9a6680da4ccf2b71de425e789d74a4e2119d202e265b2f 297
+module fn fn.wasm sha256:55fd3941ba59d0091a27a4745333ca1e2f493a037c15de38e048f9e8ac5772b6 767 kind=1 arity=68
+leaf fn 0 " at index "
+leaf fn 1 "str"
+leaf fn 2 ""
+leaf fn 3 ": "
+leaf fn 4 "vs.interop/throwable"
+leaf fn 5 "\x02:input"
+leaf fn 6 "\x02:reason"
+leaf fn 7 "assoc"
+leaf fn 8 "\x02:index"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

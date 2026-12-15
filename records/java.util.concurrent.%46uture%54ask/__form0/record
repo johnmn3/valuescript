@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.concurrent.FutureTask/__form0
+source src/java/util/concurrent/FutureTask.vs
+span sha256:1266e542a46c55f4f4de417a17741f8b9c382f152f32703bc39f44e3e2c6ce4f 1333
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:0cfaaa3e2d4cd82204430e30e5543f5b5f469f43aa17833213a8dbfd1377fba7 512 kind=0
+leaf meta.1 0 "java.util.concurrent.FutureTask"
+leaf meta.1 1 "i vs.interop arm Thread"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-9b6c75b3196787c3
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-9b6c75b3196787c3 clo-9b6c75b3196787c3.wasm sha256:b12b1fb3777a2a44d4455c0020fde60b348a998555676437ff818f5e4fb5bcd0 526 kind=1 cid=clo-9b6c75b3196787c3 capc=0 argc=3 arity=67
+leaf clo-9b6c75b3196787c3 0 "java.lang.StringBuilder/insert!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

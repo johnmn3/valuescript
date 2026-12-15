@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/UNDECIMBER
+source src/java/util/Calendar.vs
+span sha256:b618004ec44df5230a673209ee366bd62a2d67f91611e6f1b92efc47c5171684 19
+module value value.wasm sha256:dd899aa8b75d3c670d174662b0a3c04aabc6f5741cd87deaee3115b49bc62c22 467 kind=2
+leaf value 0 "java.util.Calendar/UNDECIMBER"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

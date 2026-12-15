@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.java.io/opts-map
+source src/clojure/java/io.vs
+span sha256:4e6eeef1011391ae5dd48f5121c1ae83d831725cebdaffdee549d44d9ad8a921 66
+module fn fn.wasm sha256:b797eafc114575c92f782e059774e766fcbca077e6fec95600582ed5e14b26ce 633 kind=1 arity=65
+leaf fn 0 "hash-map"
+leaf fn 1 "lookup-value"
+leaf fn 2 "apply"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

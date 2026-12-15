@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/ZONE_OFFSET
+source src/java/util/Calendar.vs
+span sha256:41f9bd015e989cb68ed7a067855fc71a40293c62c416a4eb4e50152df51904aa 20
+module value value.wasm sha256:65a81c06fed6ce650274f449f8bbbd95a004acec64b8acf866acec869890246f 468 kind=2
+leaf value 0 "java.util.Calendar/ZONE_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

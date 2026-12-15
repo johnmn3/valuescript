@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/MULTILINE
+source src/java/util/regex/Pattern.vs
+span sha256:0b001aef6c232cdb6b5ccf65e021150db5e2af35c71c0159f68088da77b29df1 17
+module value value.wasm sha256:38b5ab1a761212c62158c623e87be515642beaf496662dd40f6171a956b85ac4 471 kind=2
+leaf value 0 "java.util.regex.Pattern/MULTILINE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

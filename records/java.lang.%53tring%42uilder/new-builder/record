@@ -1,0 +1,17 @@
+vs-record 1
+name java.lang.StringBuilder/new-builder
+source src/java/lang/StringBuilder.vs
+span sha256:a8f4c03e8e69738030e00bbfab796bbd3e191c673b1cc62a653e9ad79e877cc2 93
+module fn fn.wasm sha256:914a3955935a7bdb98c2fc82476f5793082196f1e131c9870c4e3d28fcf01fae 653 kind=1 arity=66
+leaf fn 0 "\x02:buf"
+leaf fn 1 "atom"
+leaf fn 2 "\x02:id"
+leaf fn 3 "java.lang.StringBuilder/ids"
+leaf fn 4 "lookup-value"
+leaf fn 5 "inc"
+leaf fn 6 "swap!"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

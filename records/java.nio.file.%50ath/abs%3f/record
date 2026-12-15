@@ -1,0 +1,9 @@
+vs-record 1
+name java.nio.file.Path/abs?
+source src/java/nio/file/Path.vs
+span sha256:61873bb6d01f37cd5817278aad744f5e11b4b2634ef534fecb7a244c8c636733 39
+module fn fn.wasm sha256:6ac3048fa253c0546fcc2593853da6c23c5440ea11a5d9c7a0fb0eb55423213a 465 kind=1 arity=65
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/starts-with?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

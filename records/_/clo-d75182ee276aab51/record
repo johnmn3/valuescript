@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d75182ee276aab51
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-d75182ee276aab51 clo-d75182ee276aab51.wasm sha256:2b58eb3fcf7f4629e26ff5afcc10c135fe27f4f6c7fe832ee560dc349976968f 547 kind=1 cid=clo-d75182ee276aab51 capc=0 argc=1 arity=65
+leaf clo-d75182ee276aab51 0 "\x02:host"
+leaf clo-d75182ee276aab51 1 "get"
+leaf clo-d75182ee276aab51 2 ""
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

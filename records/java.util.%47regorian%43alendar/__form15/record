@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.GregorianCalendar/__form15
+source src/java/util/GregorianCalendar.vs
+span sha256:882fc197d654e0471aba238ddc3433d92faaac5a3ddd57fd03e54f58387d2e13 911
+module meta meta.wasm sha256:9656ea05938985d62573489db5807ff39f5f9d3ac326b59f035cebdbd4d8b4b6 497 kind=0
+leaf meta 0 "java.util.GregorianCalendar/-validate!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

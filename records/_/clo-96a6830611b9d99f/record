@@ -1,0 +1,17 @@
+vs-record 1
+name clo-96a6830611b9d99f
+source src/java/lang/Thread.vs
+span sha256:dfc00eb7885142ebaf23c36c6c4591d8b7520d55325beabfcc34768c529066ab 685
+module clo-96a6830611b9d99f clo-96a6830611b9d99f.wasm sha256:ffb5a9a2d85979f5051e36715f315360d34c48e43d9b880638d31b279a66d649 799 kind=1 cid=clo-96a6830611b9d99f capc=1 argc=1 arity=66
+leaf clo-96a6830611b9d99f 0 "*out*"
+leaf clo-96a6830611b9d99f 1 "vs.core/rt-stream-std"
+leaf clo-96a6830611b9d99f 2 "vs.core/rt-var-of-root"
+leaf clo-96a6830611b9d99f 3 "*err*"
+leaf clo-96a6830611b9d99f 4 "vs.core/rt-dyn"
+leaf clo-96a6830611b9d99f 5 "hash-map"
+leaf clo-96a6830611b9d99f 6 "push-thread-bindings"
+leaf clo-96a6830611b9d99f 7 "clo-f3eea5a248307923"
+leaf clo-96a6830611b9d99f 8 "clo-162e40408396c845"
+leaf clo-96a6830611b9d99f 9 "try-runtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

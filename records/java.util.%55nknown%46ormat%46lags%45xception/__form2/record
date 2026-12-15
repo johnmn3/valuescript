@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.UnknownFormatFlagsException/__form2
+source src/java/util/UnknownFormatFlagsException.vs
+span sha256:8f73feec72354f692c487ce2fa1ecc9aa12e825f301ad7fb94b700c7c0d0effc 205
+module meta meta.wasm sha256:f0ff7514545849a5012bbfd04ef65420cb0fff1ecf23980a6998345261197a76 792 kind=0
+leaf meta 0 "java.util.UnknownFormatFlagsException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.IllegalFormatException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-fc54f3dc714d1e4a"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getFlags"
+leaf meta 8 "clo-85063cb5660e115a"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.interop/register-class!"
+inline java.util.UnknownFormatFlagsException/-new
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

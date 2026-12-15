@@ -1,0 +1,16 @@
+vs-record 1
+name java.nio.file.Path/-names
+source src/java/nio/file/Path.vs
+span sha256:65ccf4a885c0ccba7d7c02f27a0252212c991d5d4fdd311a3b7d21401612b142 181
+module fn fn.wasm sha256:942c369209aa4a0598647e6788663c086e487ce285531db226d601e24384efe7 743 kind=1 arity=65
+leaf fn 0 ""
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "clo-d8bcc390e2281720"
+leaf fn 4 "/"
+leaf fn 5 "vs--regex"
+leaf fn 6 "clojure.string/split"
+leaf fn 7 "remove"
+leaf fn 8 "vec"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

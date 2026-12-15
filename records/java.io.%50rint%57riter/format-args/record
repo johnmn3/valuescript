@@ -1,0 +1,11 @@
+vs-record 1
+name java.io.PrintWriter/format-args
+source src/java/io/PrintWriter.vs
+span sha256:cd22eabfb660112106e65ce07da1b7eb5f15c2c7aa5e4cac918fe08097aabbba 247
+module fn fn.wasm sha256:6aac4f2ea9e61597df0e2f076d9b47b187c3063b19b9dcee767c055c070cca04 830 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "map?"
+leaf fn 3 "vec"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

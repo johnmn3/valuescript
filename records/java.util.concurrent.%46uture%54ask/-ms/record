@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-ms
+source src/java/util/concurrent/FutureTask.vs
+span sha256:aef041183b882c6a4f46b2b4bc643749f98c65529728e725f25ac1e424b3c126 118
+module fn fn.wasm sha256:747a1b23a074c113b54bcc93e887ecf0ae94de813b40b05b42abc506899496b9 650 kind=1 arity=66
+leaf fn 0 "toMillis"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

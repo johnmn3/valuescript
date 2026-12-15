@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.Properties/-store!
+source src/java/util/Properties.vs
+span sha256:dfe930f0847d1ed1f7d081dcca943d674ee00ba9d4ffe1d35934ceb7c174528d 319
+module fn fn.wasm sha256:23626cd09cda8b1c7bac26f2ed26a27fb4208fad507743704c47dce3d892d7ce 952 kind=1 arity=67
+leaf fn 0 ""
+leaf fn 1 "#"
+leaf fn 2 "\x0a"
+leaf fn 3 "str"
+leaf fn 4 "clo-5f5db85098986c30"
+leaf fn 5 "\x02:state"
+leaf fn 6 "get"
+leaf fn 7 "deref"
+leaf fn 8 "java.util.AbstractMap/-entries"
+leaf fn 9 "mapv"
+leaf fn 10 "clojure.string/join"
+leaf fn 11 "write"
+leaf fn 12 "vs.interop/invoke"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

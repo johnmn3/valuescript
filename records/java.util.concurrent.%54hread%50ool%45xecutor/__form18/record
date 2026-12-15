@@ -1,0 +1,68 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/__form18
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
+module meta meta.wasm sha256:8d48a43e5ee37826bd4ae8b22f99475a1a61be9425cd413d791381aafb201ab4 2455 kind=0
+leaf meta 0 "java.util.concurrent.ThreadPoolExecutor"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.util.concurrent.AbstractExecutorService"
+leaf meta 5 "java.util.concurrent.ExecutorService"
+leaf meta 6 "java.util.concurrent.Executor"
+leaf meta 7 "java.lang.AutoCloseable"
+leaf meta 8 "java.util.concurrent.ScheduledExecutorService"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "execute"
+leaf meta 11 "clo-a425e0830c180144"
+leaf meta 12 "submit"
+leaf meta 13 "clo-7aae5c62a5da1ff2"
+leaf meta 14 "clo-9b43f110c4512548"
+leaf meta 15 "cons"
+leaf meta 16 "make-arity-fn"
+leaf meta 17 "invokeAll"
+leaf meta 18 "clo-f388254aa7360ef4"
+leaf meta 19 "clo-47856e2935b315c2"
+leaf meta 20 "invokeAny"
+leaf meta 21 "clo-ceee6c51161daa75"
+leaf meta 22 "clo-e1a52fbf54052ba1"
+leaf meta 23 "schedule"
+leaf meta 24 "clo-d12a54f12e462f15"
+leaf meta 25 "scheduleAtFixedRate"
+leaf meta 26 "clo-d7e1d449979e31a0"
+leaf meta 27 "scheduleWithFixedDelay"
+leaf meta 28 "clo-350d3acc8bbbccf0"
+leaf meta 29 "shutdown"
+leaf meta 30 "clo-1c2be13fc2fc115c"
+leaf meta 31 "shutdownNow"
+leaf meta 32 "clo-5e24a69155e6d96f"
+leaf meta 33 "close"
+leaf meta 34 "clo-3ad8ebeb7fe542cd"
+leaf meta 35 "isShutdown"
+leaf meta 36 "clo-6847ec97ef2027de"
+leaf meta 37 "isTerminated"
+leaf meta 38 "clo-991157450fdd5045"
+leaf meta 39 "awaitTermination"
+leaf meta 40 "clo-4e8b082dd908b6a5"
+leaf meta 41 "getCompletedTaskCount"
+leaf meta 42 "clo-1e763872c3e18514"
+leaf meta 43 "getTaskCount"
+leaf meta 44 "clo-5932e8d68c2ccf4e"
+leaf meta 45 "getActiveCount"
+leaf meta 46 "clo-ba518ea2f04c523d"
+leaf meta 47 "getPoolSize"
+leaf meta 48 "clo-9fb472d7780f52d0"
+leaf meta 49 "toString"
+leaf meta 50 "clo-e6618db68c1ce08c"
+leaf meta 51 "vs.core/rt-kvmap-own"
+leaf meta 52 "zipmap"
+leaf meta 53 "vs.interop/register-class!"
+inline java.util.concurrent.FutureTask/-ms
+inline java.util.concurrent.FutureTask/-wait-until
+inline java.util.concurrent.ThreadPoolExecutor/-completed-count
+inline java.util.concurrent.ThreadPoolExecutor/-st
+inline java.util.concurrent.ThreadPoolExecutor/-submit
+inline java.util.concurrent.ThreadPoolExecutor/-terminated?
+inline java.util.concurrent.ThreadPoolExecutor/-to-string
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

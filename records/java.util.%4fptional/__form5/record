@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Optional/__form5
+source src/java/util/Optional.vs
+span sha256:befeab220bc76278447c65779b60ab20ce00b0f5f59622634f6317c90e527319 51
+module meta meta.wasm sha256:133d6e1aca626d3715b7ca75277f18f7713f4cb662d31096f73deef2a3dbd092 488 kind=0
+leaf meta 0 "java.util.Optional/ofNullable"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

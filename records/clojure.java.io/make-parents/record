@@ -1,0 +1,13 @@
+vs-record 1
+name clojure.java.io/make-parents
+source src/clojure/java/io.vs
+span sha256:055f33f88a8db3b6508260c6cc469386003a627c467542a96e7221595ccc5fd9 435
+module fn fn.wasm sha256:3799639d8cc67cb8c753b0f0d4cacb93315281b546b9c30c9ede4e1a16265f9d 816 kind=1 arity=66 rest=1
+leaf fn 0 "clo-cc95cdd6b37b318e"
+leaf fn 1 "clojure.java.io/file"
+leaf fn 2 "reduce"
+leaf fn 3 "getParentFile"
+leaf fn 4 "vs.interop/invoke"
+leaf fn 5 "mkdirs"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

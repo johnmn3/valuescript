@@ -1,0 +1,24 @@
+vs-record 1
+name clo-bffa090520a22ca8
+source src/java/io/PrintWriter.vs
+span sha256:e750d2429324bfaedc6dd74ce82a9dae6f55e205b8638b9e14a6154d4ea80da3 382
+module clo-bffa090520a22ca8 clo-bffa090520a22ca8.wasm sha256:f0a16f55bb94b9f1b16b0e2f95f34e7f1e3d1be6ebd93c75012444fb95c9b332 1582 kind=1 cid=clo-bffa090520a22ca8 capc=1 argc=1 arity=66
+leaf clo-bffa090520a22ca8 0 "java.io.IOException"
+leaf clo-bffa090520a22ca8 1 "map?"
+leaf clo-bffa090520a22ca8 2 "\x02:vs-type"
+leaf clo-bffa090520a22ca8 3 "get"
+leaf clo-bffa090520a22ca8 4 "java.lang.Class"
+leaf clo-bffa090520a22ca8 5 "values-equal"
+leaf clo-bffa090520a22ca8 6 "\x02:name"
+leaf clo-bffa090520a22ca8 7 "vs.interop/class-name-of"
+leaf clo-bffa090520a22ca8 8 "vs.interop/linearize"
+leaf clo-bffa090520a22ca8 9 "empty?"
+leaf clo-bffa090520a22ca8 10 "first"
+leaf clo-bffa090520a22ca8 11 "rest"
+leaf clo-bffa090520a22ca8 12 "assoc"
+leaf clo-bffa090520a22ca8 13 "lookup-value"
+leaf clo-bffa090520a22ca8 14 "\x02:error"
+leaf clo-bffa090520a22ca8 15 "swap!"
+leaf clo-bffa090520a22ca8 16 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

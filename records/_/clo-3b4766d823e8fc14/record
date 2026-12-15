@@ -1,0 +1,16 @@
+vs-record 1
+name clo-3b4766d823e8fc14
+source src/java/io/InputStream.vs
+span sha256:406f903f36ad4e3e960af78f33090010f7a7bafe79eecd93670d8d980fbdd209 1303
+module clo-3b4766d823e8fc14 clo-3b4766d823e8fc14.wasm sha256:e99e1187b4c585c1516ccd90c59a0efecc8103004b7a70a91fd51c65f0f5eb18 868 kind=1 cid=clo-3b4766d823e8fc14 capc=0 argc=1 arity=65
+leaf clo-3b4766d823e8fc14 0 "transient"
+leaf clo-3b4766d823e8fc14 1 "-readBytes"
+leaf clo-3b4766d823e8fc14 2 "vs.interop/invoke"
+leaf clo-3b4766d823e8fc14 3 "persistent!"
+leaf clo-3b4766d823e8fc14 4 "bytes"
+leaf clo-3b4766d823e8fc14 5 "lookup-value"
+leaf clo-3b4766d823e8fc14 6 "apply"
+leaf clo-3b4766d823e8fc14 7 "conj!"
+leaf clo-3b4766d823e8fc14 8 "java.nio.charset.Charset/-byte-array"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

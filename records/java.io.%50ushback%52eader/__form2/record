@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.PushbackReader/__form2
+source src/java/io/PushbackReader.vs
+span sha256:718b4ddb2fab6a2262de0c69de9bb167e86ded92bcf6fa712e21e4f7b4d89173 87
+module meta meta.wasm sha256:0f388724343426f8ea8ed86d61ac0a7f52a798f3e0ab39847cbfdf94b8393688 492 kind=0
+leaf meta 0 "java.io.PushbackReader/open-state"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

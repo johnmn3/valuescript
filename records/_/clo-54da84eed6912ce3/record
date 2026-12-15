@@ -1,0 +1,8 @@
+vs-record 1
+name clo-54da84eed6912ce3
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-54da84eed6912ce3 clo-54da84eed6912ce3.wasm sha256:05df131ca26ef1e304d401d0b2b7b9529716d6b1a158951284095c8b2b8640e6 603 kind=1 cid=clo-54da84eed6912ce3 capc=0 argc=4 arity=68
+leaf clo-54da84eed6912ce3 0 "java.lang.StringBuilder/replace!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

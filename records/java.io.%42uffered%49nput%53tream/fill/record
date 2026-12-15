@@ -1,0 +1,21 @@
+vs-record 1
+name java.io.BufferedInputStream/fill
+source src/java/io/BufferedInputStream.vs
+span sha256:c95bc61f2dd5bba34f6559a136cba47fc0d38b2e8700f24ee0297ca0b43c3c78 515
+module fn fn.wasm sha256:2b44895a3ebc4eca3e6983cb65ee0894049c2b253c624750852b8f81bbe3a17c 1012 kind=1 arity=65
+leaf fn 0 "\x02:in"
+leaf fn 1 "get"
+leaf fn 2 "\x02:size"
+leaf fn 3 "-readBytes"
+leaf fn 4 "vs.interop/invoke"
+leaf fn 5 "\x02:mk"
+leaf fn 6 "\x02:buf"
+leaf fn 7 "\x02:pos"
+leaf fn 8 "assoc"
+leaf fn 9 "subs"
+leaf fn 10 "count"
+leaf fn 11 "\x02:lim"
+leaf fn 12 "max"
+leaf fn 13 "bytes"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

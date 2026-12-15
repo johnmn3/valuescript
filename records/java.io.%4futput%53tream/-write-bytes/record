@@ -1,0 +1,9 @@
+vs-record 1
+name java.io.OutputStream/-write-bytes
+source src/java/io/OutputStream.vs
+span sha256:0803edbbfe21f859d0ba294e9d946cd128d379e8e90536acb1e6ea3554d08746 62
+module fn fn.wasm sha256:ee66db37d8ba5d529cee495b3fd60580d7ea8771b45472bbbfaecc7e421a13b5 494 kind=1 arity=66
+leaf fn 0 "-writeBytes"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

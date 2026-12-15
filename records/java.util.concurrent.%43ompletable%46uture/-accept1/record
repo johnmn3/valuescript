@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-accept1
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:e1b290da705d9af707e347a0c0b3e2f98f8b8c17524fb79eaf48527a32c767ff 48
+module fn fn.wasm sha256:ca0134deb3a20934b5db81512619009f303b96f15b4cc4fbba67017261e6682d 643 kind=1 arity=66
+leaf fn 0 "fn?"
+leaf fn 1 "accept"
+leaf fn 2 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardCopyOption/COPY_ATTRIBUTES
+source src/java/nio/file/StandardCopyOption.vs
+span sha256:8c21d136dc597c69bae61d669bc8d5c36f3940ae6a938311b1a668a564bd89ce 102
+module value value.wasm sha256:88d2371fc0da940b151d2aad8ad5f9dc06bcbce0609e4486c06fd0f02dee0243 629 kind=2
+leaf value 0 "java.nio.file.StandardCopyOption/COPY_ATTRIBUTES"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardCopyOption"
+leaf value 5 "COPY_ATTRIBUTES"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

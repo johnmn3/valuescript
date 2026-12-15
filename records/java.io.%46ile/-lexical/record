@@ -1,0 +1,17 @@
+vs-record 1
+name java.io.File/-lexical
+source src/java/io/File.vs
+span sha256:5501124e46ec96c08376eae894dee290df58fb909ae12a15f7caf6360db6331f 474
+module fn fn.wasm sha256:ad015738f028b18f350c8db0d0ce81ee6dcd1e0d03847d374a11c50de955df3c 1189 kind=1 arity=65
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/starts-with?"
+leaf fn 2 ""
+leaf fn 3 "values-equal"
+leaf fn 4 "str"
+leaf fn 5 "clo-081c5799cfd6cea4"
+leaf fn 6 "vs--regex"
+leaf fn 7 "clojure.string/split"
+leaf fn 8 "reduce"
+leaf fn 9 "clojure.string/join"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

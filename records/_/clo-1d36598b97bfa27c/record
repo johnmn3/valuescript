@@ -1,0 +1,10 @@
+vs-record 1
+name clo-1d36598b97bfa27c
+source src/java/lang/Thread.vs
+span sha256:dfc00eb7885142ebaf23c36c6c4591d8b7520d55325beabfcc34768c529066ab 685
+module clo-1d36598b97bfa27c clo-1d36598b97bfa27c.wasm sha256:0b0bf9ffa04ec7490642fe6b1c7c6d5ae26fc724c85049b2c875775fb5fc62ae 597 kind=1 cid=clo-1d36598b97bfa27c capc=1 argc=0 arity=65
+leaf clo-1d36598b97bfa27c 0 "clo-f05b1309b886da6c"
+leaf clo-1d36598b97bfa27c 1 "clo-96a6830611b9d99f"
+leaf clo-1d36598b97bfa27c 2 "try-runtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

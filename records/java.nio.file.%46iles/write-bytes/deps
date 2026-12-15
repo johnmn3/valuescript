@@ -1,0 +1,7 @@
+=
+java.io.File/-hwrite
+java.nio.file.Files/fail
+java.nio.file.Files/path-str
+java.nio.file.Files/write-mode
+java.nio.file.Path/-as-path
+vs.macros/defn-core

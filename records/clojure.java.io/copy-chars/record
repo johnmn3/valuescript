@@ -1,0 +1,13 @@
+vs-record 1
+name clojure.java.io/copy-chars
+source src/clojure/java/io.vs
+span sha256:7cf92d4d7cc2e502417446b9ad3cfb638691345ff1ed0316fbea8cbb14011c41 216
+module fn fn.wasm sha256:4415dfa230488073f7f4e677efe08d31b38e8489a804dc100a9b5bd0802f4d8e 919 kind=1 arity=67
+leaf fn 0 "\x02:buffer-size"
+leaf fn 1 "get"
+leaf fn 2 "-readChars"
+leaf fn 3 "vs.interop/invoke"
+leaf fn 4 "write"
+leaf fn 5 "java.nio.charset.Charset/-from-code-points"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

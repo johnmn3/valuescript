@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.java.io/__form10
+source src/clojure/java/io.vs
+span sha256:62eea9db0916d6ec9bcf363e22e0ab95b71bdadd43b12744f976f29c171614ea 139
+module meta meta.wasm sha256:6bd9ef99b2e775a548afa4aecd70a9d19ec333f4b2d53284417430991064dbf1 502 kind=0
+leaf meta 0 "clojure.java.io/escaped-utf8-urlstring->str"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

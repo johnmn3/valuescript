@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/__form11
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:f97c08f20e5a52b6d8583b99c743e76a2ef6c9e6c8db359f74c7024fca140ca2 106
+module meta meta.wasm sha256:63064c76afb0c0256dd51de2ae1f067d04921fb656887b10b9965ef7f31a5f28 498 kind=0
+leaf meta 0 "java.nio.file.StandardOpenOption/values"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

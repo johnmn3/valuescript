@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Byte/MIN_VALUE
+source src/java/lang/Byte.vs
+span sha256:b98063b5af842a580ee0cb9dbefce8e567dcdf90b6dcaa4d4ecea57077cef534 20
+module value value.wasm sha256:7c0fd7b9598dc572f6c4ccba55ec2f6145831a4c66e1a649ce64bd2bdae5ed21 463 kind=2
+leaf value 0 "java.lang.Byte/MIN_VALUE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,21 @@
+vs-record 1
+name clo-2a1048aa84a99917
+source src/java/util/TreeSet.vs
+span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
+module clo-2a1048aa84a99917 clo-2a1048aa84a99917.wasm sha256:ecefa4439772073d09afee894f3b8af672c3f2d8994c7710ef35b27b2cc1b06d 809 kind=1 cid=clo-2a1048aa84a99917 capc=0 argc=2 arity=66
+leaf clo-2a1048aa84a99917 0 "\x02:state"
+leaf clo-2a1048aa84a99917 1 "get"
+leaf clo-2a1048aa84a99917 2 "deref"
+leaf clo-2a1048aa84a99917 3 "\x02:cmp"
+leaf clo-2a1048aa84a99917 4 "\x02:vs-type"
+leaf clo-2a1048aa84a99917 5 "java.util.TreeMap"
+leaf clo-2a1048aa84a99917 6 "vs.core/rt-kvmap-own"
+leaf clo-2a1048aa84a99917 7 "java.util.TreeMap/-range"
+leaf clo-2a1048aa84a99917 8 "\x02:sorted"
+leaf clo-2a1048aa84a99917 9 "\x02:es"
+leaf clo-2a1048aa84a99917 10 "vec"
+leaf clo-2a1048aa84a99917 11 "atom"
+leaf clo-2a1048aa84a99917 12 "java.util.TreeSet"
+leaf clo-2a1048aa84a99917 13 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

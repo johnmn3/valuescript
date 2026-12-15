@@ -1,0 +1,15 @@
+clojure.core/get
+count
+java.io.File/-arms?
+java.io.File/root-path?
+java.io.File/u64
+number?
+quot
+slurp
+string?
+vs.core/rt-kvmap-own
+vs.core/rt-map?
+vs.interop/-slurp
+vs.interop/invoke
+vs.macros/defn-core
+wasi/path-filestat

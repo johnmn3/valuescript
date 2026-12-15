@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.concurrent.BrokenBarrierException/__form1
+source src/java/util/concurrent/BrokenBarrierException.vs
+span sha256:7407901a6cb74fc665c8da764a6d01325c2397fade9f2eecf6dd68ff34a09513 116
+module meta meta.wasm sha256:aacf0dbfe26587705bf67c908cc0c4ef5f53b6466da6947cee792d423825d1e7 576 kind=0
+leaf meta 0 "java.util.concurrent.BrokenBarrierException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Exception"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

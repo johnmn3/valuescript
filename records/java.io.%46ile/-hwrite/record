@@ -1,0 +1,23 @@
+vs-record 1
+name java.io.File/-hwrite
+source src/java/io/File.vs
+span sha256:565b100b865bf548f4b2183ea28c11ab77353627b0288c7e2e34149d5473bfa1 466
+module fn fn.wasm sha256:40b6461947842d362f00e7bf429fc54e5dfe2abe4bf26837e704bc7e78480a34 1511 kind=1 arity=67
+leaf fn 0 "java.io.File/-arms?"
+leaf fn 1 "wasi/path-write"
+leaf fn 2 ""
+leaf fn 3 "/"
+leaf fn 4 "."
+leaf fn 5 "./"
+leaf fn 6 "set"
+leaf fn 7 "contains?"
+leaf fn 8 "values-equal"
+leaf fn 9 "clo-32fa6db9ef12c3de"
+leaf fn 10 "clo-f30ba19b8e3aa8b7"
+leaf fn 11 "try-runtime"
+leaf fn 12 "java.io.File/-hread"
+leaf fn 13 "number?"
+leaf fn 14 "clo-d916e91ffdec91b9"
+leaf fn 15 "clo-6d5f3017d1874e73"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

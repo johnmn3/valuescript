@@ -1,0 +1,17 @@
+vs-record 1
+name java.io.InputStream/-read-n
+source src/java/io/InputStream.vs
+span sha256:8de5d45b37d59f57f38763706c460be27fbe500cb40d5a4fb62ebaafdf0c52eb 296
+module fn fn.wasm sha256:7cb876127d64fd4086fdf1035f497e56e5c0c9c92ee1f57b1a430dd9da18521f 1072 kind=1 arity=66
+leaf fn 0 "transient"
+leaf fn 1 "persistent!"
+leaf fn 2 "bytes"
+leaf fn 3 "lookup-value"
+leaf fn 4 "apply"
+leaf fn 5 "min"
+leaf fn 6 "-readBytes"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "conj!"
+leaf fn 9 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

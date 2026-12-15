@@ -1,0 +1,24 @@
+vs-record 1
+name clo-1eca0eaf531c00da
+source src/java/net/URI.vs
+span sha256:5df999383c5f3a00b2bad8f079749a958027be8468992a4c864e602aeb7e2e2c 343
+module clo-1eca0eaf531c00da clo-1eca0eaf531c00da.wasm sha256:fa4c412875e1c24d3a8c2849602a94d1ca88192e2a3cbf4ee9056cb6e8f98aad 1616 kind=1 cid=clo-1eca0eaf531c00da capc=0 argc=1 arity=65
+leaf clo-1eca0eaf531c00da 0 "java.net.URISyntaxException"
+leaf clo-1eca0eaf531c00da 1 "map?"
+leaf clo-1eca0eaf531c00da 2 "\x02:vs-type"
+leaf clo-1eca0eaf531c00da 3 "get"
+leaf clo-1eca0eaf531c00da 4 "java.lang.Class"
+leaf clo-1eca0eaf531c00da 5 "values-equal"
+leaf clo-1eca0eaf531c00da 6 "\x02:name"
+leaf clo-1eca0eaf531c00da 7 "vs.interop/class-name-of"
+leaf clo-1eca0eaf531c00da 8 "vs.interop/linearize"
+leaf clo-1eca0eaf531c00da 9 "empty?"
+leaf clo-1eca0eaf531c00da 10 "first"
+leaf clo-1eca0eaf531c00da 11 "rest"
+leaf clo-1eca0eaf531c00da 12 "\x02:message"
+leaf clo-1eca0eaf531c00da 13 "java.lang.IllegalArgumentException"
+leaf clo-1eca0eaf531c00da 14 "\x02:cause"
+leaf clo-1eca0eaf531c00da 15 "vs.core/rt-kvmap-own"
+leaf clo-1eca0eaf531c00da 16 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.TreeSet/-with-elements
+source src/java/util/TreeSet.vs
+span sha256:611a68920c4e8ce58d49e2a6be7506ee04488e856321709c94d9262c3b39c76a 120
+module fn fn.wasm sha256:f7a2befed842ed196906f93057d1be50f9e5995d7f1ec9332c9f6b6836cb7506 667 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "\x02:sorted"
+leaf fn 2 "\x02:cmp"
+leaf fn 3 "\x02:es"
+leaf fn 4 "vec"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "atom"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.util.TreeSet"
+leaf fn 9 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

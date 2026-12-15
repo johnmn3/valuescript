@@ -1,0 +1,12 @@
+vs-record 1
+name java.nio.file.Files/__form0
+source src/java/nio/file/Files.vs
+span sha256:43abbff7547a3de92dd89339d269f63c84037a94121ad9a3c72c6b175eaa101d 1723
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:5eedeb297cee045edecce80f8396800b109d1d788ae3e950b135a769be7145af 609 kind=0
+leaf meta.1 0 "java.nio.file.Files"
+leaf meta.1 1 "i vs.interop s clojure.string f java.io.File p java.nio.file.Path cs java.nio.charset.Charset fse java.nio.file.FileSystemException"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,23 @@
+vs-record 1
+name java.text.SimpleDateFormat/-name-order
+source src/java/text/SimpleDateFormat.vs
+span sha256:e3ca07bc39c8c759b6e9c1defc2f6b1a4b56337708302cfda6ad55d93e6f072d 271
+module value value.wasm sha256:a7ba97f780aa3451591d51d832da624b99f3734cf020dc53bbe740e3cb4c0133 788 kind=2
+leaf value 0 "java.text.SimpleDateFormat/-name-order"
+leaf value 1 "UTC"
+leaf value 2 "GMT"
+leaf value 3 "America/New_York"
+leaf value 4 "America/Chicago"
+leaf value 5 "America/Denver"
+leaf value 6 "America/Phoenix"
+leaf value 7 "America/Los_Angeles"
+leaf value 8 "Europe/London"
+leaf value 9 "Europe/Paris"
+leaf value 10 "Europe/Berlin"
+leaf value 11 "Asia/Tokyo"
+leaf value 12 "Asia/Shanghai"
+leaf value 13 "Asia/Kolkata"
+leaf value 14 "Australia/Sydney"
+leaf value 15 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

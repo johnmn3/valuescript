@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.Files/opt-names
+source src/java/nio/file/Files.vs
+span sha256:d6014184c824729e92fd6b793de1f151bf1f6f796ee437d691a605fae19bedc0 189
+module fn fn.wasm sha256:6f4a8741ccd23fae2c500be72bea848dac92292c3e49a6132fa2a8091ae17965 694 kind=1 arity=65
+leaf fn 0 "clo-5136cd8acc5543e4"
+leaf fn 1 "mapv"
+leaf fn 2 "set"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

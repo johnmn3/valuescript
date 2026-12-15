@@ -1,0 +1,18 @@
+vs-record 1
+name clo-e5cc77f067414453
+source src/java/util/Optional.vs
+span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
+module clo-e5cc77f067414453 clo-e5cc77f067414453.wasm sha256:b9c8de7383bbb9b3dc173db8ee716fd2a62339004e89869a993eb469a1a69082 753 kind=1 cid=clo-e5cc77f067414453 capc=0 argc=1 arity=65
+leaf clo-e5cc77f067414453 0 "\x02:present"
+leaf clo-e5cc77f067414453 1 "get"
+leaf clo-e5cc77f067414453 2 "true?"
+leaf clo-e5cc77f067414453 3 "\x02:value"
+leaf clo-e5cc77f067414453 4 "\x02:vs-type"
+leaf clo-e5cc77f067414453 5 "java.util.NoSuchElementException"
+leaf clo-e5cc77f067414453 6 "\x02:message"
+leaf clo-e5cc77f067414453 7 "No value present"
+leaf clo-e5cc77f067414453 8 "\x02:cause"
+leaf clo-e5cc77f067414453 9 "vs.core/rt-kvmap-own"
+leaf clo-e5cc77f067414453 10 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

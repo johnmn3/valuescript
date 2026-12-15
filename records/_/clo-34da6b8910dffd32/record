@@ -1,0 +1,21 @@
+vs-record 1
+name clo-34da6b8910dffd32
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-34da6b8910dffd32 clo-34da6b8910dffd32.wasm sha256:32b4e95805b57591fb57100a15c5ef2ced0582469d21f0687911bebea4837f58 1290 kind=1 cid=clo-34da6b8910dffd32 capc=0 argc=1 arity=65
+leaf clo-34da6b8910dffd32 0 "\x02:protocol"
+leaf clo-34da6b8910dffd32 1 "get"
+leaf clo-34da6b8910dffd32 2 ":"
+leaf clo-34da6b8910dffd32 3 "\x02:authority"
+leaf clo-34da6b8910dffd32 4 ""
+leaf clo-34da6b8910dffd32 5 "values-equal"
+leaf clo-34da6b8910dffd32 6 "//"
+leaf clo-34da6b8910dffd32 7 "str"
+leaf clo-34da6b8910dffd32 8 "\x02:upath"
+leaf clo-34da6b8910dffd32 9 "\x02:query"
+leaf clo-34da6b8910dffd32 10 "?"
+leaf clo-34da6b8910dffd32 11 "\x02:ref"
+leaf clo-34da6b8910dffd32 12 "#"
+leaf clo-34da6b8910dffd32 13 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

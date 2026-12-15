@@ -1,0 +1,23 @@
+vs-record 1
+name clo-e1dc88b8448168b7
+source src/java/lang/Thread.vs
+span sha256:ecc3f4615864ee71a4becee085872eb2718af6d52a2796505be87412ecaa0ccd 1297
+module clo-e1dc88b8448168b7 clo-e1dc88b8448168b7.wasm sha256:38ccea2538c9639fe786e3e193e98996a8f8525cb7159448787335ad572c7b20 1390 kind=1 cid=clo-e1dc88b8448168b7 capc=0 argc=2 arity=66
+leaf clo-e1dc88b8448168b7 0 "string?"
+leaf clo-e1dc88b8448168b7 1 "java.lang.Thread/ids"
+leaf clo-e1dc88b8448168b7 2 "lookup-value"
+leaf clo-e1dc88b8448168b7 3 "inc"
+leaf clo-e1dc88b8448168b7 4 "swap!"
+leaf clo-e1dc88b8448168b7 5 "\x02:id"
+leaf clo-e1dc88b8448168b7 6 "\x02:target"
+leaf clo-e1dc88b8448168b7 7 "\x02:name"
+leaf clo-e1dc88b8448168b7 8 "Thread-"
+leaf clo-e1dc88b8448168b7 9 "str"
+leaf clo-e1dc88b8448168b7 10 "\x02:run"
+leaf clo-e1dc88b8448168b7 11 "atom"
+leaf clo-e1dc88b8448168b7 12 "vs.core/rt-kvmap-own"
+leaf clo-e1dc88b8448168b7 13 "\x02:vs-type"
+leaf clo-e1dc88b8448168b7 14 "java.lang.Thread"
+leaf clo-e1dc88b8448168b7 15 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

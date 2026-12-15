@@ -1,0 +1,20 @@
+vs-record 1
+name java.net.URI/-of-string
+source src/java/net/URI.vs
+span sha256:ca767624acd85c2cc16b7bdf7ba971f808f2108d444e1975c00f6b55d0acf1b7 469
+module fn fn.wasm sha256:690c9f984f6c50d16ddd4c8ceaa49e1985936a4e3091252c2fc3302be8346798 1346 kind=1 arity=65
+leaf fn 0 "\x02:scheme"
+leaf fn 1 "get"
+leaf fn 2 ""
+leaf fn 3 ":"
+leaf fn 4 "str"
+leaf fn 5 "\x02:authority"
+leaf fn 6 "//"
+leaf fn 7 "\x02:upath"
+leaf fn 8 "\x02:query"
+leaf fn 9 "?"
+leaf fn 10 "\x02:fragment"
+leaf fn 11 "#"
+leaf fn 12 "java.net.URI/-parse"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

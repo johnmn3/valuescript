@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.Objects/__form8
+source src/java/util/Objects.vs
+span sha256:66faf6a4dcab82b74161b97dfe0aa6a8493f1af5ef3bf045bfdce9655b9cf40a 237
+module meta meta.wasm sha256:362dc214d58deca0d2bffdf48cccb95515135f7f5732b6dd23321a5b6820add1 511 kind=0
+leaf meta 0 "java.util.Objects/hash"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

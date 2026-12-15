@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d67ffb49db75919c
+source src/java/io/FilterReader.vs
+span sha256:532585cbd10e666866bdfe7d0281988ff76ae126b8eedd29cd6ab8b6252e4a1f 956
+module clo-d67ffb49db75919c clo-d67ffb49db75919c.wasm sha256:d4cd0d323436ce7531eb19b106ae87b0338192305521b7d597d84a19d5738775 508 kind=1 cid=clo-d67ffb49db75919c capc=0 argc=2 arity=66
+leaf clo-d67ffb49db75919c 0 "read"
+leaf clo-d67ffb49db75919c 1 "count"
+leaf clo-d67ffb49db75919c 2 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicReference/-cas
+source src/java/util/concurrent/atomic/AtomicReference.vs
+span sha256:fc1ac6ac0533602c2e2a8ad5be8482a2f2f5d9023237c5a351aa0103ed0d4385 111
+module fn fn.wasm sha256:c754af326621fbae1ff6d77d162ed6ecb930b0f03a2c6d032184f09aef45727a 800 kind=1 arity=67
+leaf fn 0 "\x02:value"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "identical?"
+leaf fn 4 "values-equal"
+leaf fn 5 "reset!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

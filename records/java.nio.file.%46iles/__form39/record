@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.Files/__form39
+source src/java/nio/file/Files.vs
+span sha256:a9dd035239e0b9b7775899279e0a94e1e007c1595c4ff742fe4cff76015676ed 178
+module meta meta.wasm sha256:0c4cbdc1671cd805c7d9737c1778a8cb2c55ccab7be67a743bb2d68ee6f373a7 496 kind=0
+leaf meta 0 "java.nio.file.Files/newBufferedReader"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.PipedInputStream/live-pipe
+source src/java/io/PipedInputStream.vs
+span sha256:214e48be90fabfc5ee792238fc3e63d0967c288086ef73f113f52e40aad3e7be 225
+module fn fn.wasm sha256:0750b3ec6a42af820f5e4d4cd2ee51a4702f458dcae137e5e0e8eed19730adc1 953 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:pipe"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.io.IOException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Pipe not connected"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:reader-closed"
+leaf fn 12 "Pipe closed"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

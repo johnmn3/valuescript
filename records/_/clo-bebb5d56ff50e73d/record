@@ -1,0 +1,35 @@
+vs-record 1
+name clo-bebb5d56ff50e73d
+source src/java/util/Properties.vs
+span sha256:843e0e1d413abc30ad9657a2850e2faff417f4f32c09792dd31f8744f04e3526 899
+module clo-bebb5d56ff50e73d clo-bebb5d56ff50e73d.wasm sha256:bb07aedba80f5ce638fd5a7227d8c2d240391232c87d3e9eefa3428d63c0c1db 2786 kind=1 cid=clo-bebb5d56ff50e73d capc=0 argc=2 arity=66
+leaf clo-bebb5d56ff50e73d 0 "\x02:state"
+leaf clo-bebb5d56ff50e73d 1 "get"
+leaf clo-bebb5d56ff50e73d 2 "deref"
+leaf clo-bebb5d56ff50e73d 3 "\x02:sorted"
+leaf clo-bebb5d56ff50e73d 4 "true?"
+leaf clo-bebb5d56ff50e73d 5 "\x02:es"
+leaf clo-bebb5d56ff50e73d 6 "\x02:cmp"
+leaf clo-bebb5d56ff50e73d 7 "\x02:vs-type"
+leaf clo-bebb5d56ff50e73d 8 "java.lang.NullPointerException"
+leaf clo-bebb5d56ff50e73d 9 "\x02:message"
+leaf clo-bebb5d56ff50e73d 10 "\x02:cause"
+leaf clo-bebb5d56ff50e73d 11 "vs.core/rt-kvmap-own"
+leaf clo-bebb5d56ff50e73d 12 "throw-error"
+leaf clo-bebb5d56ff50e73d 13 "count"
+leaf clo-bebb5d56ff50e73d 14 "vs.core/rt-vec-lit"
+leaf clo-bebb5d56ff50e73d 15 "quot"
+leaf clo-bebb5d56ff50e73d 16 "nth"
+leaf clo-bebb5d56ff50e73d 17 "first"
+leaf clo-bebb5d56ff50e73d 18 "compare"
+leaf clo-bebb5d56ff50e73d 19 "fn?"
+leaf clo-bebb5d56ff50e73d 20 "false?"
+leaf clo-bebb5d56ff50e73d 21 "vs.interop/invoke"
+leaf clo-bebb5d56ff50e73d 22 "second"
+leaf clo-bebb5d56ff50e73d 23 "\x02:m"
+leaf clo-bebb5d56ff50e73d 24 "contains?"
+leaf clo-bebb5d56ff50e73d 25 "string?"
+leaf clo-bebb5d56ff50e73d 26 "\x02:defaults"
+leaf clo-bebb5d56ff50e73d 27 "getProperty"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

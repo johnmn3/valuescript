@@ -1,0 +1,54 @@
+vs-record 1
+name java.util.Optional/__form8
+source src/java/util/Optional.vs
+span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
+module meta meta.wasm sha256:1b2fb322aeb1982cc16f75b0b1d0a0712e5289432a5c0539eef4f377a1ebe162 1750 kind=0
+leaf meta 0 "java.util.Optional"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "isPresent"
+leaf meta 6 "clo-a21b6077b4ad04a5"
+leaf meta 7 "isEmpty"
+leaf meta 8 "clo-c6a7568e29bf1af3"
+leaf meta 9 "get"
+leaf meta 10 "clo-e5cc77f067414453"
+leaf meta 11 "orElseThrow"
+leaf meta 12 "clo-2fb0c31d26d08226"
+leaf meta 13 "cons"
+leaf meta 14 "make-arity-fn"
+leaf meta 15 "orElse"
+leaf meta 16 "clo-26c49ce5074f2fec"
+leaf meta 17 "orElseGet"
+leaf meta 18 "clo-5a649e60a0584796"
+leaf meta 19 "ifPresent"
+leaf meta 20 "clo-1f7ef69647c7e069"
+leaf meta 21 "ifPresentOrElse"
+leaf meta 22 "clo-998328a21774f1b5"
+leaf meta 23 "map"
+leaf meta 24 "clo-0824cac8acb7f321"
+leaf meta 25 "flatMap"
+leaf meta 26 "clo-9cc520cfaa8db440"
+leaf meta 27 "filter"
+leaf meta 28 "clo-6dde18c18dd52de1"
+leaf meta 29 "or"
+leaf meta 30 "clo-af3547d95f81cf67"
+leaf meta 31 "equals"
+leaf meta 32 "clo-ace59c53e86c727e"
+leaf meta 33 "hashCode"
+leaf meta 34 "clo-5113bd64fc68d862"
+leaf meta 35 "toString"
+leaf meta 36 "clo-219ea72a743a6941"
+leaf meta 37 "vs.core/rt-kvmap-own"
+leaf meta 38 "zipmap"
+leaf meta 39 "vs.interop/register-class!"
+inline java.util.AbstractCollection/-fn1
+inline java.util.AbstractCollection/-java-hash
+inline java.util.AbstractCollection/-java-str
+inline java.util.Optional/-call0
+inline java.util.Optional/-present?
+inline java.util.Optional/ofNullable
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

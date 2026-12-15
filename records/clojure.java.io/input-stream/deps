@@ -1,0 +1,3 @@
+clojure.java.io/make-input-stream
+clojure.java.io/opts-map
+vs.macros/defn-core

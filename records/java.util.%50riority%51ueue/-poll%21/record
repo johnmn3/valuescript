@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.PriorityQueue/-poll!
+source src/java/util/PriorityQueue.vs
+span sha256:07b91efeaf8aaf30fdf17d68b081345b15f7e8a8e1a4bd69abe19fc3b696934f 119
+module fn fn.wasm sha256:75b8707d4436309152a52f8e0285583cc55bf6851456280412a67787f87d0fa2 678 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:q"
+leaf fn 4 "empty?"
+leaf fn 5 "nth"
+leaf fn 6 "java.util.PriorityQueue/-remove-at!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

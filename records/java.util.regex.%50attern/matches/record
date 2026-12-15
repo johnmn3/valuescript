@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/matches
+source src/java/util/regex/Pattern.vs
+span sha256:b56b90bbc56d942c4cc3e51e808dbff7bf4a34c852eebde85605f9e8f5dd521c 134
+module fn fn.wasm sha256:8b02663866d87f8b4958db98cfe83bbb0436e801aab53934e6c060851e9705ed 661 kind=1 arity=66
+leaf fn 0 "java.util.regex.Pattern/compile"
+leaf fn 1 "re-matches"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

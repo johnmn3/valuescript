@@ -1,0 +1,33 @@
+vs-record 1
+name clo-c2c01ab9209b3e50
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module clo-c2c01ab9209b3e50 clo-c2c01ab9209b3e50.wasm sha256:2379b19efe492426c35887827b0ff18e9c0ca2369b685c0a40f132203b8b08a5 2049 kind=1 cid=clo-c2c01ab9209b3e50 capc=0 argc=2 arity=66
+leaf clo-c2c01ab9209b3e50 0 "\x02:state"
+leaf clo-c2c01ab9209b3e50 1 "get"
+leaf clo-c2c01ab9209b3e50 2 "deref"
+leaf clo-c2c01ab9209b3e50 3 "\x02:set"
+leaf clo-c2c01ab9209b3e50 4 "empty?"
+leaf clo-c2c01ab9209b3e50 5 "\x02:zone"
+leaf clo-c2c01ab9209b3e50 6 "assoc"
+leaf clo-c2c01ab9209b3e50 7 "reset!"
+leaf clo-c2c01ab9209b3e50 8 "vs.core/rt-kvmap-own"
+leaf clo-c2c01ab9209b3e50 9 "\x02:stamps"
+leaf clo-c2c01ab9209b3e50 10 "\x02:millis"
+leaf clo-c2c01ab9209b3e50 11 "java.util.GregorianCalendar/-resolve-local"
+leaf clo-c2c01ab9209b3e50 12 "string?"
+leaf clo-c2c01ab9209b3e50 13 "\x02:id"
+leaf clo-c2c01ab9209b3e50 14 "java.util.TimeZone/-zones"
+leaf clo-c2c01ab9209b3e50 15 "lookup-value"
+leaf clo-c2c01ab9209b3e50 16 "java.util.TimeZone/-fixed"
+leaf clo-c2c01ab9209b3e50 17 "java.util.TimeZone/-custom-offset"
+leaf clo-c2c01ab9209b3e50 18 "GMT"
+leaf clo-c2c01ab9209b3e50 19 "\x02:raw"
+leaf clo-c2c01ab9209b3e50 20 "\x02:dst"
+leaf clo-c2c01ab9209b3e50 21 "\x02:rule"
+leaf clo-c2c01ab9209b3e50 22 "\x02:names"
+leaf clo-c2c01ab9209b3e50 23 "vs.core/rt-vec-lit"
+leaf clo-c2c01ab9209b3e50 24 "greater-than"
+leaf clo-c2c01ab9209b3e50 25 "java.util.TimeZone/-in-dst?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

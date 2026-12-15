@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.concurrent.CancellationException/__form1
+source src/java/util/concurrent/CancellationException.vs
+span sha256:3a383967918823758253949e5f11041c92e6567265865661fdceef7aecff9720 127
+module meta meta.wasm sha256:f40b240f61e15f016be54904e83fac7748e9928483aa7fad67cc684e7193e310 587 kind=0
+leaf meta 0 "java.util.concurrent.CancellationException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.IllegalStateException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

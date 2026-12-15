@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.UnknownFormatConversionException/__form0
+source src/java/util/UnknownFormatConversionException.vs
+span sha256:e65f94793d0a65bb712bad91af61f19fa4d5548f5598683321f892b1d4ce6a22 465
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:b87adbbd0fb55ba32663a8aa3afc45280e2ef7c05a7fe6a237255339be704066 512 kind=0
+leaf meta.1 0 "java.util.UnknownFormatConversionException"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

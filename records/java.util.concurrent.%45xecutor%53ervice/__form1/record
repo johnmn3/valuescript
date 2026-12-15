@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.concurrent.ExecutorService/__form1
+source src/java/util/concurrent/ExecutorService.vs
+span sha256:6066481fec009becc75dea37446e911db06d5724b6036914e48bca8b91fc93b5 148
+module meta meta.wasm sha256:ed1849698b3e77bb6e58d6e012d9baddf401f7643f55b8c8444725edfc6a4f34 654 kind=0
+leaf meta 0 "java.util.concurrent.ExecutorService"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.util.concurrent.Executor"
+leaf meta 4 "java.lang.AutoCloseable"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "zipmap"
+leaf meta 7 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

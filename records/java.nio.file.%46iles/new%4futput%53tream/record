@@ -1,0 +1,38 @@
+vs-record 1
+name java.nio.file.Files/newOutputStream
+source src/java/nio/file/Files.vs
+span sha256:4dd4976c71c60efbcd150fdf8b53120979ab13c68508820ee3467153891e4214 243
+module fn fn.wasm sha256:5609a72968dd4497d41dc00c6bd95ef417c46db11f28314c186442ef0420aeba 482 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:2bdf45d2c9059320e69c8e252b6fab61d29ee6998ddc3749dad865365ae8645d 2248 kind=1 arity=66
+leaf fn 0 "java.nio.file.Files/newOutputStream"
+leaf fn.1 0 "map?"
+leaf fn.1 1 "sun.nio.fs.UnixPath"
+leaf fn.1 2 "\x02:vs-type"
+leaf fn.1 3 "get"
+leaf fn.1 4 "values-equal"
+leaf fn.1 5 "string?"
+leaf fn.1 6 "java.nio.file.Path/-normalize"
+leaf fn.1 7 "\x02:path"
+leaf fn.1 8 "vs.core/rt-kvmap-own"
+leaf fn.1 9 "java.io.File"
+leaf fn.1 10 "java.lang.NullPointerException"
+leaf fn.1 11 "\x02:message"
+leaf fn.1 12 "path is null"
+leaf fn.1 13 "\x02:cause"
+leaf fn.1 14 "throw-error"
+leaf fn.1 15 "vs.interop/class-name-of"
+leaf fn.1 16 " cannot be cast to class java.nio.file.Path"
+leaf fn.1 17 "str"
+leaf fn.1 18 "java.lang.ClassCastException"
+leaf fn.1 19 "java.nio.file.Files/opt-names"
+leaf fn.1 20 "APPEND"
+leaf fn.1 21 "contains?"
+leaf fn.1 22 "CREATE_NEW"
+leaf fn.1 23 ""
+leaf fn.1 24 "java.io.File/-hwrite"
+leaf fn.1 25 "values-not-equal"
+leaf fn.1 26 "java.nio.file.Files/fail"
+leaf fn.1 27 "java.io.FileOutputStream"
+leaf fn.1 28 "vs.interop/construct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

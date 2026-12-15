@@ -1,0 +1,5 @@
+deref
+future?
+get
+nil?
+vs.macros/defn-core

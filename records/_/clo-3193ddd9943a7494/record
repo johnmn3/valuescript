@@ -1,0 +1,9 @@
+vs-record 1
+name clo-3193ddd9943a7494
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-3193ddd9943a7494 clo-3193ddd9943a7494.wasm sha256:cf2881934874a0ac23a08121ea29eededa646432e898b1eab302465d9c728535 482 kind=1 cid=clo-3193ddd9943a7494 capc=1 argc=1 arity=66
+leaf clo-3193ddd9943a7494 0 "\x02:anchoring"
+leaf clo-3193ddd9943a7494 1 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

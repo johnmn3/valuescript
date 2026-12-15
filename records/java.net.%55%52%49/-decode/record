@@ -1,0 +1,43 @@
+vs-record 1
+name java.net.URI/-decode
+source src/java/net/URI.vs
+span sha256:344f3241acf7e26660bbd5c8c11f42fa817a4fa28adb2015cfa6b3cdd0b67e75 1024
+module fn fn.wasm sha256:f6af1193c0509b3e30941d3d67edfa3318528a8ce21ade6a1606b2f3c6191672 5277 kind=1 arity=65
+leaf fn 0 "%"
+leaf fn 1 "clojure.string/index-of"
+leaf fn 2 "count"
+leaf fn 3 "vs.core/rt-scope-open-mark"
+leaf fn 4 "transient"
+leaf fn 5 "persistent!"
+leaf fn 6 "str"
+leaf fn 7 "lookup-value"
+leaf fn 8 "subs"
+leaf fn 9 "conj"
+leaf fn 10 "apply"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "get"
+leaf fn 14 "charCodeAt"
+leaf fn 15 "vs.interop/invoke"
+leaf fn 16 "values-equal"
+leaf fn 17 "less-than"
+leaf fn 18 "greater-or-equal"
+leaf fn 19 "less-or-equal"
+leaf fn 20 "byte"
+leaf fn 21 "bytes"
+leaf fn 22 "nth"
+leaf fn 23 "conj!"
+leaf fn 24 "UTF-8"
+leaf fn 25 "string?"
+leaf fn 26 "java.lang.NullPointerException"
+leaf fn 27 "\x02:message"
+leaf fn 28 "byte array is null"
+leaf fn 29 "\x02:cause"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "throw-error"
+leaf fn 32 "map"
+leaf fn 33 "java.nio.charset.Charset/-decode-part"
+leaf fn 34 "first"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

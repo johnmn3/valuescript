@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.PriorityQueue/-cmp
+source src/java/util/PriorityQueue.vs
+span sha256:e445be9afbc8dc715674a9242fe81e8ccbf432b09083fa9d2a6cff9cbe7a4ed0 57
+module fn fn.wasm sha256:b9dab3df6fd738333133660b93fafda02a5d32f32c4f46a671a478b0b99e0920 1171 kind=1 arity=67
+leaf fn 0 "\x02:cmp"
+leaf fn 1 "get"
+leaf fn 2 "compare"
+leaf fn 3 "fn?"
+leaf fn 4 "true?"
+leaf fn 5 "false?"
+leaf fn 6 "vs.interop/invoke"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

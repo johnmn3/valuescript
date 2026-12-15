@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URISyntaxException/__form1
+source src/java/net/URISyntaxException.vs
+span sha256:4d008d6d1cf645683c9a6680da4ccf2b71de425e789d74a4e2119d202e265b2f 297
+module meta meta.wasm sha256:5176003d837b930a9789b5aa5328ebf4a15cd89aa8bb24e2ed6dd343075e5b2e 492 kind=0
+leaf meta 0 "java.net.URISyntaxException/-make"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

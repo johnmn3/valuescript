@@ -1,0 +1,32 @@
+vs-record 1
+name clo-0552f2fc562cbf46
+source src/java/io/PipedInputStream.vs
+span sha256:38fdb7f0554f7eddb91938454850400788bcb0ade7dad8cd75fcdccd1d3a2055 1882
+module clo-0552f2fc562cbf46 clo-0552f2fc562cbf46.wasm sha256:f0e456f5de111e53654dc5dfe056246601083ed9c7f1db7e4ec112f0f16d11a7 2114 kind=1 cid=clo-0552f2fc562cbf46 capc=0 argc=1 arity=65
+leaf clo-0552f2fc562cbf46 0 "\x02:st"
+leaf clo-0552f2fc562cbf46 1 "get"
+leaf clo-0552f2fc562cbf46 2 "deref"
+leaf clo-0552f2fc562cbf46 3 "\x02:pipe"
+leaf clo-0552f2fc562cbf46 4 "reduce"
+leaf clo-0552f2fc562cbf46 5 "vs.core/rt-var-of"
+leaf clo-0552f2fc562cbf46 6 "java.io.PipedInputStream/reduce__zhcap"
+leaf clo-0552f2fc562cbf46 7 "lookup-value"
+leaf clo-0552f2fc562cbf46 8 "identical?"
+leaf clo-0552f2fc562cbf46 9 "map"
+leaf clo-0552f2fc562cbf46 10 "java.io.PipedInputStream/map__zhcap"
+leaf clo-0552f2fc562cbf46 11 "\x02:data"
+leaf clo-0552f2fc562cbf46 12 "identity"
+leaf clo-0552f2fc562cbf46 13 "clo-69c9258e477162a2"
+leaf clo-0552f2fc562cbf46 14 "vs.core/prog-h-worker?"
+leaf clo-0552f2fc562cbf46 15 "vs.core/prog--available-processors--0"
+leaf clo-0552f2fc562cbf46 16 "vs.core/prog-h-fold-counted?"
+leaf clo-0552f2fc562cbf46 17 "count"
+leaf clo-0552f2fc562cbf46 18 "less-than"
+leaf clo-0552f2fc562cbf46 19 "clo-0122249b02dd69c2"
+leaf clo-0552f2fc562cbf46 20 "clo-9fccbe2a814b3b5b"
+leaf clo-0552f2fc562cbf46 21 "quot"
+leaf clo-0552f2fc562cbf46 22 "vs.core/split"
+leaf clo-0552f2fc562cbf46 23 "vs.core/prog-h-fold-site"
+leaf clo-0552f2fc562cbf46 24 "+"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

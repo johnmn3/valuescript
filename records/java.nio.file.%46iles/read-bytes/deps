@@ -1,0 +1,5 @@
+java.io.File/-hread
+java.nio.file.Files/fail
+java.nio.file.Files/path-str
+number?
+vs.macros/defn-core

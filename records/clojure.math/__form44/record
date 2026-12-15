@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form44
+source src/clojure/math.vs
+span sha256:5d7940a49d2fa39376f0594a69d3547ac0edcb103ed96a234b2dca78928cc1ba 41
+module meta meta.wasm sha256:635409bc6a5ccab6a76e018ca52f63bc8541709af2bee1fd466c784ed94cb0cd 484 kind=0
+leaf meta 0 "clojure.math/negate-exact"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

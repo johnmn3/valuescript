@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.IllegalFormatFlagsException/__form1
+source src/java/util/IllegalFormatFlagsException.vs
+span sha256:00dde83006683bec932ecd4eba8458109bcab481fd605ce164b844e6e2fd8a54 196
+module meta meta.wasm sha256:faef89831d9ce05e465652ceb2ed6242a533c67ddc7ebb9634ba256ca4a99e62 501 kind=0
+leaf meta 0 "java.util.IllegalFormatFlagsException/-new"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

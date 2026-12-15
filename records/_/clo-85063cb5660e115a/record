@@ -1,0 +1,9 @@
+vs-record 1
+name clo-85063cb5660e115a
+source src/java/util/DuplicateFormatFlagsException.vs
+span sha256:5ebe12a36744fc92f3e014a5cb090bf811ecf5b60fec688abc5e0e35438fc6ce 207
+module clo-85063cb5660e115a clo-85063cb5660e115a.wasm sha256:e2cc20e9ffdc9038eb60855f7d964a3c9ed0d62d785cad89892defd262787ba0 447 kind=1 cid=clo-85063cb5660e115a capc=0 argc=1 arity=65
+leaf clo-85063cb5660e115a 0 "\x02:flags"
+leaf clo-85063cb5660e115a 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.FileAlreadyExistsException/__form1
+source src/java/nio/file/FileAlreadyExistsException.vs
+span sha256:7736e3402c41c8cba30e1713cad002a6ac11f00f3dfdd1fad4689f7a7ab310f1 188
+module meta meta.wasm sha256:21d7004007f3791aa0f23e83d76e21af143245890c247ff5230e5d1f5389442f 668 kind=0
+leaf meta 0 "java.nio.file.FileAlreadyExistsException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.nio.file.FileSystemException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "java.nio.file.FileSystemException/-ctor"
+leaf meta 6 "vs.core/rt-kvmap-own"
+leaf meta 7 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

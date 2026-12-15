@@ -1,0 +1,14 @@
+vs-record 1
+name clo-081c5799cfd6cea4
+source src/java/io/File.vs
+span sha256:5501124e46ec96c08376eae894dee290df58fb909ae12a15f7caf6360db6331f 474
+module clo-081c5799cfd6cea4 clo-081c5799cfd6cea4.wasm sha256:46dee9e3f07bdc5569176deb014df32c5c4db92916f89895f00dd0597ff25d40 908 kind=1 cid=clo-081c5799cfd6cea4 capc=0 argc=2 arity=66
+leaf clo-081c5799cfd6cea4 0 ""
+leaf clo-081c5799cfd6cea4 1 "values-equal"
+leaf clo-081c5799cfd6cea4 2 "."
+leaf clo-081c5799cfd6cea4 3 ".."
+leaf clo-081c5799cfd6cea4 4 "empty?"
+leaf clo-081c5799cfd6cea4 5 "pop"
+leaf clo-081c5799cfd6cea4 6 "conj"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

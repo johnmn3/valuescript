@@ -2,7 +2,7 @@ vs-record 1
 name clo-b9131f750094cd25
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1067c2699d33d9c09400d71b4561173fb9d557ffc18ca905781d4c6d62141151 138
-module clo-b9131f750094cd25 clo-b9131f750094cd25.wasm sha256:63d917db585af286139ff6bc511606ba59668a53548dd4346827ef295ccf5e81 1704 kind=1 cid=clo-b9131f750094cd25 capc=0 argc=1 arity=65
+module clo-b9131f750094cd25 clo-b9131f750094cd25.wasm sha256:873dc5d95090162f4bcf42e449856cb38c95d1b0224cc79e9f40e180b2a98b31 1740 kind=1 cid=clo-b9131f750094cd25 capc=0 argc=1 arity=65
 leaf clo-b9131f750094cd25 0 "\x02:path"
 leaf clo-b9131f750094cd25 1 "vs.core/rt-get-door"
 leaf clo-b9131f750094cd25 2 "vs.core/prog--get--2"
@@ -16,14 +16,16 @@ leaf clo-b9131f750094cd25 9 "vs.core/prog--nth--2"
 leaf clo-b9131f750094cd25 10 "vs.core/num-equals"
 leaf clo-b9131f750094cd25 11 "/"
 leaf clo-b9131f750094cd25 12 "vs.core/rt-text-subs3"
-leaf clo-b9131f750094cd25 13 "vs.interop/java-str"
-leaf clo-b9131f750094cd25 14 "cohost.io/FileValue--vs-shape"
-leaf clo-b9131f750094cd25 15 "lookup-value"
-leaf clo-b9131f750094cd25 16 "\x02:vs-lay-1908471581"
-leaf clo-b9131f750094cd25 17 "vs.core/rt-struct-alloc-t"
-leaf clo-b9131f750094cd25 18 "vs.core/rt-struct-set-mut"
-leaf clo-b9131f750094cd25 19 "\x02:cohost/kind"
-leaf clo-b9131f750094cd25 20 "\x02:cohost.io/file"
-leaf clo-b9131f750094cd25 21 "assoc"
+leaf clo-b9131f750094cd25 13 "cons"
+leaf clo-b9131f750094cd25 14 "seq-rest"
+leaf clo-b9131f750094cd25 15 "vs.interop/java-str"
+leaf clo-b9131f750094cd25 16 "cohost.io/FileValue--vs-shape"
+leaf clo-b9131f750094cd25 17 "lookup-value"
+leaf clo-b9131f750094cd25 18 "\x02:vs-lay-1908471581"
+leaf clo-b9131f750094cd25 19 "vs.core/rt-struct-alloc-t"
+leaf clo-b9131f750094cd25 20 "vs.core/rt-struct-set-mut"
+leaf clo-b9131f750094cd25 21 "\x02:cohost/kind"
+leaf clo-b9131f750094cd25 22 "\x02:cohost.io/file"
+leaf clo-b9131f750094cd25 23 "assoc"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

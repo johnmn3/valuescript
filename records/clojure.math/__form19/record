@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form19
+source src/clojure/math.vs
+span sha256:aaad48508aa14e122e4491c0d0ea468513bdbfc8c95f84e52a703f17a02de86e 35
+module meta meta.wasm sha256:456e5cd2933b046814d628cca04ed17fe21f6721833a8b6ac4b68128b741d7d8 476 kind=0
+leaf meta 0 "clojure.math/cbrt"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

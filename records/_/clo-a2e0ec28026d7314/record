@@ -1,0 +1,17 @@
+vs-record 1
+name clo-a2e0ec28026d7314
+source src/java/net/URI.vs
+span sha256:7661f4eb22409a9c0aca2a688b4d5b7fc6e6658b47c56a1acd64f22899616002 896
+module clo-a2e0ec28026d7314 clo-a2e0ec28026d7314.wasm sha256:7ef07fec7d4f49e6c478283c0a1ea500938ab8ebf741575af4f27c58190934ce 748 kind=1 cid=clo-a2e0ec28026d7314 capc=0 argc=1 arity=65
+leaf clo-a2e0ec28026d7314 0 "vs.core/rt-scope-open-mark"
+leaf clo-a2e0ec28026d7314 1 "int"
+leaf clo-a2e0ec28026d7314 2 "str"
+leaf clo-a2e0ec28026d7314 3 "identity"
+leaf clo-a2e0ec28026d7314 4 "lookup-value"
+leaf clo-a2e0ec28026d7314 5 "clo-ed8ac78cfa9b5fa3"
+leaf clo-a2e0ec28026d7314 6 "length"
+leaf clo-a2e0ec28026d7314 7 "range"
+leaf clo-a2e0ec28026d7314 8 "map"
+leaf clo-a2e0ec28026d7314 9 "apply"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

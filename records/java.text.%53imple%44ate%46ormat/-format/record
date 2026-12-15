@@ -1,0 +1,32 @@
+vs-record 1
+name java.text.SimpleDateFormat/-format
+source src/java/text/SimpleDateFormat.vs
+span sha256:552973aae5e5568fa001ccbbe74e92f290bc88ffca4c381d19183a8aacb3a265 407
+module fn fn.wasm sha256:eeeab098c56f85c0fb5589bebd416cf8da834a74ff62616be4a14aca213fe63f 2222 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "map?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.util.Date"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x02:millis"
+leaf fn 8 "java.text.SimpleDateFormat/-format-millis"
+leaf fn 9 "number?"
+leaf fn 10 "java.lang.Class"
+leaf fn 11 "\x02:name"
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 "vs.interop/linearize"
+leaf fn 14 "empty?"
+leaf fn 15 "first"
+leaf fn 16 "rest"
+leaf fn 17 "getTime"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "java.lang.IllegalArgumentException"
+leaf fn 20 "\x02:message"
+leaf fn 21 "Cannot format given Object as a Date"
+leaf fn 22 "\x02:cause"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.FormatFlagsConversionMismatchException/__form1
+source src/java/util/FormatFlagsConversionMismatchException.vs
+span sha256:467d08ae3098b751a25c2fceee24508ffe3a7f83a3a7a18d259f0751a9bacbe3 238
+module meta meta.wasm sha256:88b67c2c6ad54f46ab185f7e9cf34b708d397a1d8b5bbd1aa9dda4674189db15 512 kind=0
+leaf meta 0 "java.util.FormatFlagsConversionMismatchException/-new"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.PushbackReader/__form0
+source src/java/io/PushbackReader.vs
+span sha256:e96985ea588afd5c724a7aee200dfd79fd2f09b872dca2cf4e116cca56f1e774 565
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:a5e36ced1462f84d2b09dee2957de3a99f1bcb9fb7e898886af44639e727dbe3 509 kind=0
+leaf meta.1 0 "java.io.PushbackReader"
+leaf meta.1 1 "i vs.interop r java.io.Reader"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

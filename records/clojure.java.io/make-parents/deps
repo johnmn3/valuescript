@@ -1,0 +1,5 @@
+clojure.java.io/file
+nil?
+reduce
+vs.interop/invoke
+vs.macros/defn-core

@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.Objects/requireNonNullElseGet
+source src/java/util/Objects.vs
+span sha256:2511ec8fe76ef535d8f7eda7dc0da0850c523654ee29f4236b4d72135725c4f5 139
+module fn fn.wasm sha256:3322e3efe645b7d43ff77d141c900df77dea938c666f7f41f8218bccbeedf22d 864 kind=1 arity=66
+leaf fn 0 "supplier"
+leaf fn 1 "java.util.Objects/requireNonNull"
+leaf fn 2 "fn?"
+leaf fn 3 "get"
+leaf fn 4 "vs.interop/invoke"
+leaf fn 5 "supplier.get()"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

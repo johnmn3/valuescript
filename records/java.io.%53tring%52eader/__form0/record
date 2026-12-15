@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.StringReader/__form0
+source src/java/io/StringReader.vs
+span sha256:f3e6969243249bfd0b6a70f05ee602a1a2434a8ee8fd6bf179caf69a8430a922 396
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:167d91ac92f0c3740649e4fbe459664496a36a9c9154762a3b83b317c7fbf501 507 kind=0
+leaf meta.1 0 "java.io.StringReader"
+leaf meta.1 1 "i vs.interop r java.io.Reader"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

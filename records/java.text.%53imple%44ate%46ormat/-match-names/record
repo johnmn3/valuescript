@@ -1,0 +1,14 @@
+vs-record 1
+name java.text.SimpleDateFormat/-match-names
+source src/java/text/SimpleDateFormat.vs
+span sha256:f6bff9b5d58bbaa531155d890fc1494348a14b47b35b9c00c2feb099db9810bf 486
+module fn fn.wasm sha256:483cf8aa95e0cb63985051bcb90b894676174a8d853b14ac9a0036d80e3a5da0 1537 kind=1 arity=67
+leaf fn 0 "subs"
+leaf fn 1 "clojure.string/lower-case"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "greater-than"
+leaf fn 5 "less-or-equal"
+leaf fn 6 "values-equal"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

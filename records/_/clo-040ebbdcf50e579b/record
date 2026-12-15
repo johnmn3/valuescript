@@ -1,0 +1,18 @@
+vs-record 1
+name clo-040ebbdcf50e579b
+source src/java/io/PipedOutputStream.vs
+span sha256:d6a6094319c0f4258aaa0ad3c807cbb0d0d8903a499aff49dd364132bbaf97a0 1186
+module clo-040ebbdcf50e579b clo-040ebbdcf50e579b.wasm sha256:ddbf02e070e10501ae9b8508f2a639b983295debe08b41849055243b50f02678 951 kind=1 cid=clo-040ebbdcf50e579b capc=0 argc=1 arity=65
+leaf clo-040ebbdcf50e579b 0 "\x02:st"
+leaf clo-040ebbdcf50e579b 1 "get"
+leaf clo-040ebbdcf50e579b 2 "deref"
+leaf clo-040ebbdcf50e579b 3 "\x02:pipe"
+leaf clo-040ebbdcf50e579b 4 "vs.core/rt-win-open"
+leaf clo-040ebbdcf50e579b 5 "vs.core/rt-win-q1"
+leaf clo-040ebbdcf50e579b 6 "vs.core/rt-win-q2"
+leaf clo-040ebbdcf50e579b 7 "assoc"
+leaf clo-040ebbdcf50e579b 8 "lookup-value"
+leaf clo-040ebbdcf50e579b 9 "\x02:writer-closed"
+leaf clo-040ebbdcf50e579b 10 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

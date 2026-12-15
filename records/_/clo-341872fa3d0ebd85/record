@@ -1,0 +1,21 @@
+vs-record 1
+name clo-341872fa3d0ebd85
+source src/java/util/TreeSet.vs
+span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
+module clo-341872fa3d0ebd85 clo-341872fa3d0ebd85.wasm sha256:317073bab0eb2a54747f835352a72fab51a4fc881f928273f0f999fff08163b7 833 kind=1 cid=clo-341872fa3d0ebd85 capc=0 argc=1 arity=65
+leaf clo-341872fa3d0ebd85 0 "peek"
+leaf clo-341872fa3d0ebd85 1 "lookup-value"
+leaf clo-341872fa3d0ebd85 2 "\x02:state"
+leaf clo-341872fa3d0ebd85 3 "get"
+leaf clo-341872fa3d0ebd85 4 "deref"
+leaf clo-341872fa3d0ebd85 5 "\x02:es"
+leaf clo-341872fa3d0ebd85 6 "empty?"
+leaf clo-341872fa3d0ebd85 7 "\x02:vs-type"
+leaf clo-341872fa3d0ebd85 8 "java.util.NoSuchElementException"
+leaf clo-341872fa3d0ebd85 9 "\x02:message"
+leaf clo-341872fa3d0ebd85 10 "\x02:cause"
+leaf clo-341872fa3d0ebd85 11 "vs.core/rt-kvmap-own"
+leaf clo-341872fa3d0ebd85 12 "throw-error"
+leaf clo-341872fa3d0ebd85 13 "first"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

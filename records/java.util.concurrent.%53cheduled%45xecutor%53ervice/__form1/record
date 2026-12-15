@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.concurrent.ScheduledExecutorService/__form1
+source src/java/util/concurrent/ScheduledExecutorService.vs
+span sha256:20cbc41bbca975301b28e143cff2c943ec34c2abdcc1ea6c8dd46e704c8d69c1 138
+module meta meta.wasm sha256:1caaa4d59197616305d79e2f6409dec94d0d61fa49b41d73acf23a223acfd2a9 639 kind=0
+leaf meta 0 "java.util.concurrent.ScheduledExecutorService"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.util.concurrent.ExecutorService"
+leaf meta 4 "vs.core/rt-vec-lit"
+leaf meta 5 "zipmap"
+leaf meta 6 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

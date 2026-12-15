@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form32
+source src/clojure/math.vs
+span sha256:8596519fa68b4c20b8e52a05f569eda1b0862e3313c0d0a00e7279465835728b 50
+module meta meta.wasm sha256:7910553ab6e27d9769603ecf1b89a68308b6b07676a1fab91334d2b385a4f064 484 kind=0
+leaf meta 0 "clojure.math/get-exponent"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

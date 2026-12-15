@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.Byte/__form0
+source src/java/lang/Byte.vs
+span sha256:41413e9984e70d92ba5750fc1db381386b2463eebbd38c523153f01f9bdc24af 419
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:a0fc2b6d3c10322c5d74dd54309fda67188489266c0bdce74beda475c1933cf9 503 kind=0
+leaf meta.1 0 "java.lang.Byte"
+leaf meta.1 1 "i vs.interop n java.lang.Number"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

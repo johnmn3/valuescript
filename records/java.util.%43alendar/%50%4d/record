@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/PM
+source src/java/util/Calendar.vs
+span sha256:6ed4193cddbc0019da8db9028dab26fe7d0c95965f5ede171356edaef12c928a 10
+module value value.wasm sha256:3b14a4321b092ef5aad68cd2f9471749c82c9e42c9c8d42c96480f766271c93d 459 kind=2
+leaf value 0 "java.util.Calendar/PM"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

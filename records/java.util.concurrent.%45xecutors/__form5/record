@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.Executors/__form5
+source src/java/util/concurrent/Executors.vs
+span sha256:0b6a58431d5da94de406e1d26c95ace709609735b823b2b29139d101df233e68 62
+module meta meta.wasm sha256:ecd645704094ed6311a6bef07176e94fe782f041dc35adc3f8ae2ea2cfefed80 521 kind=0
+leaf meta 0 "java.util.concurrent.Executors/newVirtualThreadPerTaskExecutor"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,24 @@
+vs-record 1
+name clo-97a4b89a315ec7cb
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-97a4b89a315ec7cb clo-97a4b89a315ec7cb.wasm sha256:7f9b1f88b085e45edaf4c73660f2a8e338048724ef54d2f3772dfc31c14c7f0e 1932 kind=1 cid=clo-97a4b89a315ec7cb capc=0 argc=7 arity=71
+leaf clo-97a4b89a315ec7cb 0 "cons"
+leaf clo-97a4b89a315ec7cb 1 "seq-rest"
+leaf clo-97a4b89a315ec7cb 2 "java.net.URI/build"
+leaf clo-97a4b89a315ec7cb 3 "count"
+leaf clo-97a4b89a315ec7cb 4 "greater-than"
+leaf clo-97a4b89a315ec7cb 5 "vs.core/rt-map?"
+leaf clo-97a4b89a315ec7cb 6 "\x02:vs-type"
+leaf clo-97a4b89a315ec7cb 7 "get"
+leaf clo-97a4b89a315ec7cb 8 "charCodeAt"
+leaf clo-97a4b89a315ec7cb 9 "vs.interop/invoke"
+leaf clo-97a4b89a315ec7cb 10 "values-not-equal"
+leaf clo-97a4b89a315ec7cb 11 "java.net.URISyntaxException"
+leaf clo-97a4b89a315ec7cb 12 "Relative path in absolute URI"
+leaf clo-97a4b89a315ec7cb 13 "vs.interop/construct"
+leaf clo-97a4b89a315ec7cb 14 "throw-error"
+leaf clo-97a4b89a315ec7cb 15 "java.net.URI/-parse"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

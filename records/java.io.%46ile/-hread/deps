@@ -1,0 +1,10 @@
+=
+java.io.File/-arms?
+java.io.File/-hread-until-eof
+java.io.File/root-path?
+slurp
+string?
+vs.interop/-slurp
+vs.macros/and-core
+vs.macros/defn-core
+wasi/path-read

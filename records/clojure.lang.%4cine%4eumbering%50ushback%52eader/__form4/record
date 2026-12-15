@@ -1,0 +1,41 @@
+vs-record 1
+name clojure.lang.LineNumberingPushbackReader/__form4
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:5df45e08340920244a9c3039584f214e2708172075c52f983a4a41849b4f51dc 1690
+module meta meta.wasm sha256:0f31037d2f15f451b7f2570167da2533764d22eabd4bb66c974244a8850d26b4 1446 kind=0
+leaf meta 0 "clojure.lang.LineNumberingPushbackReader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.PushbackReader"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-ccbc9eb2fb3bf3fb"
+leaf meta 6 "clo-37ab7750698184c1"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "read"
+leaf meta 11 "clojure.lang.LineNumberingPushbackReader/-read"
+leaf meta 12 "make-fn-value"
+leaf meta 13 "unread"
+leaf meta 14 "clo-eedd060d53e3fc1b"
+leaf meta 15 "clo-cd42f6e2c9476f8c"
+leaf meta 16 "readLine"
+leaf meta 17 "clo-f2304a5c2c453483"
+leaf meta 18 "getLineNumber"
+leaf meta 19 "clo-702aed462eace932"
+leaf meta 20 "setLineNumber"
+leaf meta 21 "clo-af458b2d9de32bd4"
+leaf meta 22 "getColumnNumber"
+leaf meta 23 "clo-1c9ca5946492076e"
+leaf meta 24 "atLineStart"
+leaf meta 25 "clo-a9ecb64787c00d73"
+leaf meta 26 "vs.core/rt-kvmap-own"
+leaf meta 27 "vs.interop/register-class!"
+inline clojure.lang.LineNumberingPushbackReader/-read
+inline clojure.lang.LineNumberingPushbackReader/lnr
+inline clojure.lang.LineNumberingPushbackReader/state
+inline java.io.PushbackReader/-unread
+inline java.io.Reader/-st
+inline vs.interop/new-object
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

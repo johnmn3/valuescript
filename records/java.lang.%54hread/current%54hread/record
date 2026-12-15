@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Thread/currentThread
+source src/java/lang/Thread.vs
+span sha256:fced6c4c8d1e325c1256c229f0fd26a8ba2572b16ff1c520603ce84ac37cd87a 35
+module fn fn.wasm sha256:8d2f8144e510980ab5de983ae7ba62911ed5417d3ce547ced987817c918d9e4a 455 kind=1 arity=64
+leaf fn 0 "java.lang.Thread/main-thread"
+leaf fn 1 "lookup-value"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

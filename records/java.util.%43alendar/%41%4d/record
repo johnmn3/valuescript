@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/AM
+source src/java/util/Calendar.vs
+span sha256:2c1f2e709b451eaaf1a6c50269b0a3db45011f505e05b63f0a78656bd0824e0f 10
+module value value.wasm sha256:d8bf87fec75f36d522fc3859a5c3524d0c693aaa7794bace9f965903ecf780b4 459 kind=2
+leaf value 0 "java.util.Calendar/AM"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

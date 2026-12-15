@@ -1,0 +1,69 @@
+vs-record 1
+name java.nio.file.Path/__form17
+source src/java/nio/file/Path.vs
+span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
+module meta meta.wasm sha256:e55a12f46ac11eead2153aaae1d12ea40fca1bcd8d603d95dfd4900d87b75d05 2143 kind=0
+leaf meta 0 "sun.nio.fs.UnixPath"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.nio.file.Path"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-1bec262bbc9f0315"
+leaf meta 8 "\x02:methods"
+leaf meta 9 "toString"
+leaf meta 10 "clo-dfbef3b3dd44a531"
+leaf meta 11 "getFileName"
+leaf meta 12 "clo-be58c3d38361fb7b"
+leaf meta 13 "getParent"
+leaf meta 14 "clo-790f14001006e1d3"
+leaf meta 15 "getRoot"
+leaf meta 16 "clo-25c2ac9445b9d683"
+leaf meta 17 "getNameCount"
+leaf meta 18 "clo-1af7308c204ac099"
+leaf meta 19 "getName"
+leaf meta 20 "clo-6683d236262c8ce5"
+leaf meta 21 "subpath"
+leaf meta 22 "clo-8b14a74508c791cb"
+leaf meta 23 "isAbsolute"
+leaf meta 24 "clo-dfedf0d121956955"
+leaf meta 25 "resolve"
+leaf meta 26 "clo-7628b1fad412c7a6"
+leaf meta 27 "resolveSibling"
+leaf meta 28 "clo-44e0418ad66bb7ba"
+leaf meta 29 "relativize"
+leaf meta 30 "clo-33449d0f988c7f0b"
+leaf meta 31 "normalize"
+leaf meta 32 "clo-f8fef694ed2c2b9c"
+leaf meta 33 "startsWith"
+leaf meta 34 "clo-7bb5882a6292ad28"
+leaf meta 35 "endsWith"
+leaf meta 36 "clo-409467ecff40239d"
+leaf meta 37 "toAbsolutePath"
+leaf meta 38 "clo-bc38e61dabe79aa1"
+leaf meta 39 "toFile"
+leaf meta 40 "clo-e834070a7dc069db"
+leaf meta 41 "iterator"
+leaf meta 42 "clo-0c87b9f0b6fe4c95"
+leaf meta 43 "equals"
+leaf meta 44 "clo-5521cb105be10003"
+leaf meta 45 "hashCode"
+leaf meta 46 "clo-abd0a38fc1c4e2f3"
+leaf meta 47 "compareTo"
+leaf meta 48 "clo-fe696bacfe0e14ed"
+leaf meta 49 "vs.core/rt-kvmap-own"
+leaf meta 50 "vs.interop/register-class!"
+inline java.nio.file.Path/-as-path
+inline java.nio.file.Path/-make
+inline java.nio.file.Path/-path?
+inline java.nio.file.Path/abs?
+inline java.nio.file.Path/of-names
+inline java.nio.file.Path/path-ends?
+inline java.nio.file.Path/path-starts?
+inline java.nio.file.Path/rel-path
+inline java.nio.file.Path/resolve-str
+inline java.nio.file.Path/root-of
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

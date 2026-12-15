@@ -1,0 +1,9 @@
+vs-record 1
+name java.io.InputStream/-read-bytes
+source src/java/io/InputStream.vs
+span sha256:729d41f2d527bcabe6ab48c48316837422a736cc64aa2c73fccad295adb31833 127
+module fn fn.wasm sha256:31ce4f98623df5f890bc2fa2494c153b28d376b4e7d46bcf1fae61350ba89b63 493 kind=1 arity=66
+leaf fn 0 "-readBytes"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

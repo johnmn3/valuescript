@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Byte/__form6
+source src/java/lang/Byte.vs
+span sha256:c055f0e16aa80c478bc7b3f6825b1326150368d143f2fa889030aebc52b549ee 343
+module meta meta.wasm sha256:d1a8be134d33d83543e4af3d27ba118c98104db785fa5c4b4f2d6ab9a0bd55a8 483 kind=0
+leaf meta 0 "java.lang.Byte/parseByte"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

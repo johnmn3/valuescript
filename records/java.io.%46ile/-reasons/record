@@ -1,0 +1,24 @@
+vs-record 1
+name java.io.File/-reasons
+source src/java/io/File.vs
+span sha256:120007573b2d458606814961512252d6aa0346b16a23a11905a47c606bd61615 410
+module value value.wasm sha256:50bdb0be7237cb1b3d63d646dc51d12b569f332369bd851c9139f71590dc693b 990 kind=2
+leaf value 0 "java.io.File/-reasons"
+leaf value 1 "Permission denied"
+leaf value 2 "File exists"
+leaf value 3 "Invalid argument"
+leaf value 4 "Input/output error"
+leaf value 5 "Is a directory"
+leaf value 6 "Too many levels of symbolic links"
+leaf value 7 "File name too long"
+leaf value 8 "No such file or directory"
+leaf value 9 "No space left on device"
+leaf value 10 "Function not implemented"
+leaf value 11 "Not a directory"
+leaf value 12 "Directory not empty"
+leaf value 13 "Operation not permitted"
+leaf value 14 "Read-only file system"
+leaf value 15 "zipmap"
+leaf value 16 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

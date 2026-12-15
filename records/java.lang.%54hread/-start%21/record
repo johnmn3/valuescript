@@ -1,0 +1,20 @@
+vs-record 1
+name java.lang.Thread/-start!
+source src/java/lang/Thread.vs
+span sha256:dfc00eb7885142ebaf23c36c6c4591d8b7520d55325beabfcc34768c529066ab 685
+module fn fn.wasm sha256:35ad8d85f9d8ee012297d245d305b4a4ef887047c3d5ee1b150fa579a90c2f15 1118 kind=1 arity=65
+leaf fn 0 "\x02:run"
+leaf fn 1 "get"
+leaf fn 2 "\x02:starting"
+leaf fn 3 "compare-and-set!"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.IllegalThreadStateException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "clo-e2d4c4b0a6545fe1"
+leaf fn 11 "thread-future"
+leaf fn 12 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

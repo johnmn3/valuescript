@@ -1,0 +1,14 @@
+vs-record 1
+name clo-4958cb0f8b0d9d6e
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-4958cb0f8b0d9d6e clo-4958cb0f8b0d9d6e.wasm sha256:f40e3ac58cc95eaa979163933d54e97e0d945cdf1463b64289f85fe0d4f21ecc 1322 kind=1 cid=clo-4958cb0f8b0d9d6e capc=0 argc=1 arity=65
+leaf clo-4958cb0f8b0d9d6e 0 "\x02:ssp"
+leaf clo-4958cb0f8b0d9d6e 1 "get"
+leaf clo-4958cb0f8b0d9d6e 2 "\x02:string"
+leaf clo-4958cb0f8b0d9d6e 3 "\x02:scheme"
+leaf clo-4958cb0f8b0d9d6e 4 "count"
+leaf clo-4958cb0f8b0d9d6e 5 "\x02:fragment"
+leaf clo-4958cb0f8b0d9d6e 6 "subs"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

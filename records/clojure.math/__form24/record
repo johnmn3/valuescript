@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form24
+source src/clojure/math.vs
+span sha256:74ba4ef17ddc8df0fe217945513067bbaafb35e33682722e8fa7ad610d41ac27 46
+module meta meta.wasm sha256:21e65dfa17c809695d240f0e10bc90fc260d8394afa47a0d10a6472d11b80c48 482 kind=0
+leaf meta 0 "clojure.math/to-degrees"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

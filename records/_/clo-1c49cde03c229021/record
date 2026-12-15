@@ -1,0 +1,14 @@
+vs-record 1
+name clo-1c49cde03c229021
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-1c49cde03c229021 clo-1c49cde03c229021.wasm sha256:0a26f80c53e59bcac032b1c3a14c1ea5e449f5c7d15e504c6e77881c89f9b5e1 871 kind=1 cid=clo-1c49cde03c229021 capc=0 argc=1 arity=65
+leaf clo-1c49cde03c229021 0 "\x02:path"
+leaf clo-1c49cde03c229021 1 "get"
+leaf clo-1c49cde03c229021 2 "java.io.File/-hlist"
+leaf clo-1c49cde03c229021 3 "number?"
+leaf clo-1c49cde03c229021 4 "vec"
+leaf clo-1c49cde03c229021 5 "clo-3b90cba773a0c3ce"
+leaf clo-1c49cde03c229021 6 "mapv"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

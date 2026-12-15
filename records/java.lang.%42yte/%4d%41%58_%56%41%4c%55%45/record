@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Byte/MAX_VALUE
+source src/java/lang/Byte.vs
+span sha256:236fc753d19f0ccf6c460ca36353819e2eb0b7a690916b59c33d6b151a32aaff 19
+module value value.wasm sha256:98d2336db19656457c97a5cbcce98e03146bbe95a8cc4f11cd686f5fd2582b90 463 kind=2
+leaf value 0 "java.lang.Byte/MAX_VALUE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

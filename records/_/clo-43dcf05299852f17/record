@@ -1,0 +1,25 @@
+vs-record 1
+name clo-43dcf05299852f17
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-43dcf05299852f17 clo-43dcf05299852f17.wasm sha256:0f702d312e12636e451a38bfb871a4bdaa60181319c75e2d5ab27d8564427e99 1054 kind=1 cid=clo-43dcf05299852f17 capc=0 argc=2 arity=66
+leaf clo-43dcf05299852f17 0 "\x02:buf"
+leaf clo-43dcf05299852f17 1 "get"
+leaf clo-43dcf05299852f17 2 "deref"
+leaf clo-43dcf05299852f17 3 "java.lang.String/units"
+leaf clo-43dcf05299852f17 4 "count"
+leaf clo-43dcf05299852f17 5 "less-than"
+leaf clo-43dcf05299852f17 6 "greater-or-equal"
+leaf clo-43dcf05299852f17 7 "Index "
+leaf clo-43dcf05299852f17 8 " out of bounds for length "
+leaf clo-43dcf05299852f17 9 "str"
+leaf clo-43dcf05299852f17 10 "\x02:vs-type"
+leaf clo-43dcf05299852f17 11 "java.lang.StringIndexOutOfBoundsException"
+leaf clo-43dcf05299852f17 12 "\x02:message"
+leaf clo-43dcf05299852f17 13 "\x02:cause"
+leaf clo-43dcf05299852f17 14 "vs.core/rt-kvmap-own"
+leaf clo-43dcf05299852f17 15 "throw-error"
+leaf clo-43dcf05299852f17 16 "nth"
+leaf clo-43dcf05299852f17 17 "char"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

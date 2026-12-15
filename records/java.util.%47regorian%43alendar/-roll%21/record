@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.GregorianCalendar/-roll!
+source src/java/util/GregorianCalendar.vs
+span sha256:9a491c30586b415799b01aa213c0aaa32105e5c035e42e5b61e6e53940d5ff84 1370
+module fn fn.wasm sha256:1056080d67bc82c0a73944e072cf04a706e205ebd9f42e281eb53b167dec95c2 9121 kind=1 arity=67
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "less-than"
+leaf fn 2 "greater-than"
+leaf fn 3 "Index "
+leaf fn 4 " out of bounds for length 17"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "values-equal"
+leaf fn 13 "java.util.GregorianCalendar/-complete"
+leaf fn 14 "\x02:millis"
+leaf fn 15 "get"
+leaf fn 16 "\x02:zone"
+leaf fn 17 "\x02:fdow"
+leaf fn 18 "\x02:mdays"
+leaf fn 19 "java.util.GregorianCalendar/-all-fields"
+leaf fn 20 "nth"
+leaf fn 21 "clo-e739489d0d2a999f"
+leaf fn 22 "java.lang.IllegalArgumentException"
+leaf fn 23 "java.util.GregorianCalendar/-add!"
+leaf fn 24 "mod"
+leaf fn 25 "java.util.GregorianCalendar/-set!"
+leaf fn 26 "vs.core/rt-drop-own"
+leaf fn 27 "java.util.GregorianCalendar/-set-millis!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

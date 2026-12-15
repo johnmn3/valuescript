@@ -1,0 +1,16 @@
+vs-record 1
+name clo-123f21833f527e31
+source src/java/io/PrintWriter.vs
+span sha256:4b2d0d2314b1ac01858af7e133a18c131c68ddb1c608d803b9db65d98c6d90d8 1475
+module clo-123f21833f527e31 clo-123f21833f527e31.wasm sha256:c05831b001564d11fb653eb091a948798e2191c780b54268a9bc619aa7b94bbf 1103 kind=1 cid=clo-123f21833f527e31 capc=0 argc=4 arity=68
+leaf clo-123f21833f527e31 0 "format"
+leaf clo-123f21833f527e31 1 "lookup-value"
+leaf clo-123f21833f527e31 2 "string?"
+leaf clo-123f21833f527e31 3 "vs.core/rt-vec-lit"
+leaf clo-123f21833f527e31 4 "map?"
+leaf clo-123f21833f527e31 5 "vec"
+leaf clo-123f21833f527e31 6 "apply"
+leaf clo-123f21833f527e31 7 "java.io.PrintWriter/out-str"
+leaf clo-123f21833f527e31 8 "java.io.PrintWriter/auto-flush"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,22 @@
+vs-record 1
+name clo-0a6383ad109cc150
+source src/java/util/ArrayDeque.vs
+span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
+module clo-0a6383ad109cc150 clo-0a6383ad109cc150.wasm sha256:69dbcbe30328fab289ea5acfa3648c754688e971a5517efe62fe6df9f312a358 988 kind=1 cid=clo-0a6383ad109cc150 capc=0 argc=1 arity=65
+leaf clo-0a6383ad109cc150 0 "\x02:state"
+leaf clo-0a6383ad109cc150 1 "get"
+leaf clo-0a6383ad109cc150 2 "deref"
+leaf clo-0a6383ad109cc150 3 "empty?"
+leaf clo-0a6383ad109cc150 4 "pop"
+leaf clo-0a6383ad109cc150 5 "vec"
+leaf clo-0a6383ad109cc150 6 "reset!"
+leaf clo-0a6383ad109cc150 7 "vs.core/rt-drop-own"
+leaf clo-0a6383ad109cc150 8 "peek"
+leaf clo-0a6383ad109cc150 9 "\x02:vs-type"
+leaf clo-0a6383ad109cc150 10 "java.util.NoSuchElementException"
+leaf clo-0a6383ad109cc150 11 "\x02:message"
+leaf clo-0a6383ad109cc150 12 "\x02:cause"
+leaf clo-0a6383ad109cc150 13 "vs.core/rt-kvmap-own"
+leaf clo-0a6383ad109cc150 14 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

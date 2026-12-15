@@ -1,0 +1,7 @@
+empty?
+java.util.AbstractList/-set-v!
+java.util.AbstractList/-v
+peek
+pop
+vs.core/rt-drop-own
+vs.macros/defn-core

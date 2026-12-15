@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.InputStreamReader/-methods
+source src/java/io/InputStreamReader.vs
+span sha256:7fc5fec7d573a3017bae78edcd7dfc01556cb56279bdb1829fdae078d30d50b1 540
+module fn fn.wasm sha256:fdb4c4836db1920252faca643d2602e18e0a3ff6def57836daa53072d290a1e8 865 kind=1 arity=64
+leaf fn 0 "-readChars"
+leaf fn 1 "java.io.InputStreamReader/-read-chars"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "-readText"
+leaf fn 4 "java.io.InputStreamReader/-read-text"
+leaf fn 5 "-ready"
+leaf fn 6 "java.io.InputStreamReader/-ready"
+leaf fn 7 "ready"
+leaf fn 8 "getEncoding"
+leaf fn 9 "clo-db449d97e1c76545"
+leaf fn 10 "close"
+leaf fn 11 "clo-7f821944d5d282f6"
+leaf fn 12 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.regex.Pattern/-check!
+source src/java/util/regex/Pattern.vs
+span sha256:614a6c2c56e15d231e3d957b129a3db6b63863e3a015391edd91f38c6980ff1e 722
+module fn fn.wasm sha256:7d1cdc3b2bd3811aed2aafe43ddcd9758a8ef85d27f3a9949f6b3abfef6290e7 627 kind=1 arity=66
+leaf fn 0 "clo-9f171616918b6232"
+leaf fn 1 "clo-ccaa9559ab865f1a"
+leaf fn 2 "try-runtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

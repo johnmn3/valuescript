@@ -1,0 +1,12 @@
+vs-record 1
+name java.nio.file.Path/-path?
+source src/java/nio/file/Path.vs
+span sha256:e3dd3cb2442e9b53c54233e77c9bf24b56632fe52fac50aeda1323586782faca 97
+module fn fn.wasm sha256:97820c33a97fcd41216acf36fee63d5cf0a9c897895f0ef475c8c43f9bb21777 607 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "sun.nio.fs.UnixPath"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,16 @@
+<
+apply
+bit-and
+bit-shift-right
+clojure.core/get
+inc
+int
+java.nio.charset.Charset/-hex
+map
+range
+seq
+str
+subs
+vs.core/rt-map?
+vs.interop/invoke
+vs.macros/defn-core

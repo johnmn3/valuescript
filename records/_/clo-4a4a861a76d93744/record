@@ -1,0 +1,9 @@
+vs-record 1
+name clo-4a4a861a76d93744
+source src/java/nio/file/FileSystemException.vs
+span sha256:dc9c46ac57629a7355fe47d20ef41685215a3bea4c354f53c786dcc7a7fea5a8 331
+module clo-4a4a861a76d93744 clo-4a4a861a76d93744.wasm sha256:7516cd7882e1a1fd78740c565ff03157943d39d5c8367c8d7273f2b7ee9632f1 446 kind=1 cid=clo-4a4a861a76d93744 capc=0 argc=1 arity=65
+leaf clo-4a4a861a76d93744 0 "\x02:file"
+leaf clo-4a4a861a76d93744 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

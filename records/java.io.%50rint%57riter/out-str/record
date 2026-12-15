@@ -1,0 +1,9 @@
+vs-record 1
+name java.io.PrintWriter/out-str
+source src/java/io/PrintWriter.vs
+span sha256:71fb1a6ce361764c18819c4f3c565c94d2f7da2a89d9e3ff2e06987f81c78aa2 71
+module fn fn.wasm sha256:2179e87aa12625bfbb4aef8bfa4f58c6472a35cd14624dcc486245abec35352e 574 kind=1 arity=66
+leaf fn 0 "clo-755ad325a5d59a9e"
+leaf fn 1 "java.io.PrintWriter/guarded"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

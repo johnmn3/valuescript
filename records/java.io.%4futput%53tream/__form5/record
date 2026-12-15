@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.OutputStream/__form5
+source src/java/io/OutputStream.vs
+span sha256:6e9b08d8d5c74117523e6fddafece2b0969760d35ba730edf55136ef5c935ce7 67
+module meta meta.wasm sha256:c0540d868d1e0baefa7add8e4ab3a029821fe5cf58abb13884734132ca513567 541 kind=0
+leaf meta 0 "java.io.Flushable"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "zipmap"
+leaf meta 4 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

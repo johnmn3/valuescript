@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.PriorityQueue/-stays-down?
+source src/java/util/PriorityQueue.vs
+span sha256:af93d8153d043e730b788797df3084f10adddf4776829325d6b415cef822db8a 341
+module fn fn.wasm sha256:d8889ffd82cb5387a36f662d1df1f5353f255bc05192f6d748619ef01620832c 2451 kind=1 arity=69
+leaf fn 0 "quot"
+leaf fn 1 "less-than"
+leaf fn 2 "nth"
+leaf fn 3 "\x02:cmp"
+leaf fn 4 "get"
+leaf fn 5 "compare"
+leaf fn 6 "fn?"
+leaf fn 7 "true?"
+leaf fn 8 "false?"
+leaf fn 9 "vs.interop/invoke"
+leaf fn 10 "greater-than"
+leaf fn 11 "less-or-equal"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

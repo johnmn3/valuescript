@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URI/__form30
+source src/java/net/URI.vs
+span sha256:7ae858049428a18a53718a74246a1610d5e546fe24957a2ada05016d5512ce18 1327
+module meta meta.wasm sha256:55bf9f9158b34dbfc0d5a40a587acf24f3431491923c4ab56e6eb705a6db0350 480 kind=0
+leaf meta 0 "java.net.URI/quote-in"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

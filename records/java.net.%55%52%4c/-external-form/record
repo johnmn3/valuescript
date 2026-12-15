@@ -1,0 +1,20 @@
+vs-record 1
+name java.net.URL/-external-form
+source src/java/net/URL.vs
+span sha256:3318801719a613dc5b8e3b7cc512bdb33208ed67ddd62fc17e8c1ff96d367425 323
+module fn fn.wasm sha256:12bd5231ee61be7f0b8fa0d2d157c5e81b96084b8f41e31e5864103b720dea18 1275 kind=1 arity=65
+leaf fn 0 "\x02:protocol"
+leaf fn 1 "get"
+leaf fn 2 ":"
+leaf fn 3 "\x02:authority"
+leaf fn 4 ""
+leaf fn 5 "values-equal"
+leaf fn 6 "//"
+leaf fn 7 "str"
+leaf fn 8 "\x02:upath"
+leaf fn 9 "\x02:query"
+leaf fn 10 "?"
+leaf fn 11 "\x02:ref"
+leaf fn 12 "#"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

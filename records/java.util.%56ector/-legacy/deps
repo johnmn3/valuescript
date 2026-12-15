@@ -1,0 +1,14 @@
+conj
+count
+empty?
+first
+java.util.AbstractList/-remove-at!
+java.util.AbstractList/-remove-element!
+java.util.AbstractList/-set-v!
+java.util.AbstractList/-v
+java.util.Enumeration/-over
+java.util.Vector/-m
+max
+peek
+vs.core/rt-kvmap-own
+vs.interop/throw!

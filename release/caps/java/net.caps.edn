@@ -1,0 +1,17 @@
+;; release/caps/java/net.caps.edn — library java/net's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): THE DEFAULT CORE serves the Java prelude from records, so its
+;; namespaces need an owner. :caps is the proven reach of these records in this tree (`release census`), each capability
+;; with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
+;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "java/net"
+ :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
+ :why "K6 (THE DEFAULT CORE, claude/dreamy-meitner-3h03ct, 2026-12-14): the Java prelude is served from records (toolchain/eve-closure.txt, minted by eve-mint with the cohost family), adding 7 namespaces (139 records) to this library; widened by wasi:cli/stdin, wasi:clocks/wall-clock, wasi:filesystem/preopens, wasi:filesystem/types, wasi:io/streams (release census of this tree)."
+ :namespaces #{"java.net.MalformedURLException" "java.net.URI" "java.net.URISyntaxException" "java.net.URL" "java.net.URLDecoder" "java.net.URLEncoder" "java.net.UnknownHostException"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "java.net.URI/-decode -> java.nio.charset.Charset/-decode -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (24 hops)"
+           "wasi:clocks/wall-clock" "java.net.URI/-decode -> java.nio.charset.Charset/-decode -> … -> vs.core/task-loop! -> System/currentTimeMillis (11 hops)"
+           "wasi:filesystem/preopens" "java.net.URI/-decode -> java.nio.charset.Charset/-decode -> … -> vs.core/fr-materialise-text -> wasi/path-read (11 hops)"
+           "wasi:filesystem/types" "java.net.URI/-decode -> java.nio.charset.Charset/-decode -> … -> vs.core/fr-materialise-text -> wasi/path-read (11 hops)"
+           "wasi:io/streams" "java.net.URI/-decode -> java.nio.charset.Charset/-decode -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (24 hops)"}
+ :dynamic false
+ :static-reach {"java.net.URI/__form43" {:names #{"resolve"} :targets #{} :why "\"resolve\" is a key of URI's method table (src/java/net/URI.vs:428), a string, not a Var"}}}

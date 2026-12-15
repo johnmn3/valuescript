@@ -1,0 +1,29 @@
+vs-record 1
+name clojure.math/scalb
+source src/clojure/math.vs
+span sha256:0a6a1c6fc404c14f36476ed876c2e34067cb666c933664194c3e95b04b2f34af 61
+module fn fn.wasm sha256:92d7682343d94372ec83a2e4389c2f7ad627457ff6d9b63de064bf1ac562ad8c 2911 kind=1 arity=66
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "No matching method "
+leaf fn 3 "scalb"
+leaf fn 4 " found taking "
+leaf fn 5 " args"
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/num-integer?"
+leaf fn 14 "values-equal"
+leaf fn 15 "NaN?"
+leaf fn 16 "rem"
+leaf fn 17 "less-than"
+leaf fn 18 "java.lang.StrictMath/-pow2"
+leaf fn 19 "java.lang.StrictMath/-nz"
+leaf fn 20 "lookup-value"
+leaf fn 21 "vs.core/rt-dbl"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

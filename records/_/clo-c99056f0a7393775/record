@@ -1,0 +1,14 @@
+vs-record 1
+name clo-c99056f0a7393775
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-c99056f0a7393775 clo-c99056f0a7393775.wasm sha256:9885879a290d6ab4bf17ad952a12a742969b636878eab25d7265cb7451ab5df1 693 kind=1 cid=clo-c99056f0a7393775 capc=0 argc=2 arity=66
+leaf clo-c99056f0a7393775 0 "vs.core/rt-win-open"
+leaf clo-c99056f0a7393775 1 "vs.core/rt-win-q1"
+leaf clo-c99056f0a7393775 2 "vs.core/rt-win-q2"
+leaf clo-c99056f0a7393775 3 "\x02:state"
+leaf clo-c99056f0a7393775 4 "get"
+leaf clo-c99056f0a7393775 5 "clo-8986584251d14d7f"
+leaf clo-c99056f0a7393775 6 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

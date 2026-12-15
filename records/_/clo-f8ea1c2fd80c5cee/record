@@ -1,0 +1,11 @@
+vs-record 1
+name clo-f8ea1c2fd80c5cee
+source src/java/io/ByteArrayInputStream.vs
+span sha256:54f0813d91c3c921dc562f10ff4993a13cc7117afb3f6bed59eccc945c08ba39 612
+module clo-f8ea1c2fd80c5cee clo-f8ea1c2fd80c5cee.wasm sha256:99277e6fb9d89ef295e5a59880114b410a0197971df964c4819476b2160338a6 476 kind=1 cid=clo-f8ea1c2fd80c5cee capc=0 argc=1 arity=65
+leaf clo-f8ea1c2fd80c5cee 0 "\x02:mark"
+leaf clo-f8ea1c2fd80c5cee 1 "\x02:pos"
+leaf clo-f8ea1c2fd80c5cee 2 "get"
+leaf clo-f8ea1c2fd80c5cee 3 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

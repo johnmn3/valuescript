@@ -1,0 +1,28 @@
+vs-record 1
+name clo-4efbae83dcd4cc3b
+source src/java/io/StringReader.vs
+span sha256:7e324268fb1d208f7f39da31bc8a6a395851adbe212fbec346d23d61addde2e1 1621
+module clo-4efbae83dcd4cc3b clo-4efbae83dcd4cc3b.wasm sha256:dc0171ef1a0b012e08dfd7004cd8757581583867f05b47ac7f3bf68d1da15093 1139 kind=1 cid=clo-4efbae83dcd4cc3b capc=0 argc=2 arity=66
+leaf clo-4efbae83dcd4cc3b 0 "\x02:vs-type"
+leaf clo-4efbae83dcd4cc3b 1 "java.lang.IllegalArgumentException"
+leaf clo-4efbae83dcd4cc3b 2 "\x02:message"
+leaf clo-4efbae83dcd4cc3b 3 "Read-ahead limit < 0"
+leaf clo-4efbae83dcd4cc3b 4 "\x02:cause"
+leaf clo-4efbae83dcd4cc3b 5 "vs.core/rt-kvmap-own"
+leaf clo-4efbae83dcd4cc3b 6 "throw-error"
+leaf clo-4efbae83dcd4cc3b 7 "\x02:st"
+leaf clo-4efbae83dcd4cc3b 8 "get"
+leaf clo-4efbae83dcd4cc3b 9 "deref"
+leaf clo-4efbae83dcd4cc3b 10 "\x02:closed"
+leaf clo-4efbae83dcd4cc3b 11 "java.io.IOException"
+leaf clo-4efbae83dcd4cc3b 12 "Stream closed"
+leaf clo-4efbae83dcd4cc3b 13 "vs.core/rt-win-open"
+leaf clo-4efbae83dcd4cc3b 14 "vs.core/rt-win-q1"
+leaf clo-4efbae83dcd4cc3b 15 "vs.core/rt-win-q2"
+leaf clo-4efbae83dcd4cc3b 16 "assoc"
+leaf clo-4efbae83dcd4cc3b 17 "lookup-value"
+leaf clo-4efbae83dcd4cc3b 18 "\x02:mark"
+leaf clo-4efbae83dcd4cc3b 19 "\x02:pos"
+leaf clo-4efbae83dcd4cc3b 20 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

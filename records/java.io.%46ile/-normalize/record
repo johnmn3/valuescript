@@ -1,0 +1,18 @@
+vs-record 1
+name java.io.File/-normalize
+source src/java/io/File.vs
+span sha256:7f7b9895deff6d2a22905c08313f37f0d04c2985a6881d2636c2c7ab65318785 345
+module fn fn.wasm sha256:1bbecca48df13e057f26949c80bdaef7261da10418061d006a2827e2107d16ae 1177 kind=1 arity=65
+leaf fn 0 "//"
+leaf fn 1 "clojure.string/index-of"
+leaf fn 2 "/"
+leaf fn 3 "clojure.string/ends-with?"
+leaf fn 4 "clo-d8bcc390e2281720"
+leaf fn 5 "vs--regex"
+leaf fn 6 "clojure.string/split"
+leaf fn 7 "remove"
+leaf fn 8 "clojure.string/join"
+leaf fn 9 "clojure.string/starts-with?"
+leaf fn 10 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

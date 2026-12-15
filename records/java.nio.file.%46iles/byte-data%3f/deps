@@ -1,0 +1,10 @@
+coll?
+first
+map?
+nil?
+not
+number?
+string?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

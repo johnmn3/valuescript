@@ -1,0 +1,16 @@
+<
+<=
+>
+>=
+filter
+first
+java.util.AbstractCollection/-compare-with
+java.util.TreeMap/-cmp
+java.util.TreeMap/-es
+nil?
+not
+vs.interop/throw!
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

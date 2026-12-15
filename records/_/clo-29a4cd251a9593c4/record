@@ -1,0 +1,23 @@
+vs-record 1
+name clo-29a4cd251a9593c4
+source src/java/util/Properties.vs
+span sha256:727a551c47844ee8b321c4686a4eefbc28ea9cf7847ac7b67a8aa299af18b552 118
+module clo-29a4cd251a9593c4 clo-29a4cd251a9593c4.wasm sha256:1f7475568b5425517e96845c967a8344de644b09d091a2fe14e85cb3ad5da71a 2233 kind=1 cid=clo-29a4cd251a9593c4 capc=0 argc=1 arity=65
+leaf clo-29a4cd251a9593c4 0 "transient"
+leaf clo-29a4cd251a9593c4 1 "vs.core/rt-indexed?"
+leaf clo-29a4cd251a9593c4 2 "count"
+leaf clo-29a4cd251a9593c4 3 "nth"
+leaf clo-29a4cd251a9593c4 4 "str"
+leaf clo-29a4cd251a9593c4 5 "conj!"
+leaf clo-29a4cd251a9593c4 6 "reduced?"
+leaf clo-29a4cd251a9593c4 7 "unreduced"
+leaf clo-29a4cd251a9593c4 8 "vs.core/rt-range-parts"
+leaf clo-29a4cd251a9593c4 9 "long"
+leaf clo-29a4cd251a9593c4 10 "less-than"
+leaf clo-29a4cd251a9593c4 11 "greater-than"
+leaf clo-29a4cd251a9593c4 12 "seq"
+leaf clo-29a4cd251a9593c4 13 "first"
+leaf clo-29a4cd251a9593c4 14 "next"
+leaf clo-29a4cd251a9593c4 15 "persistent!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

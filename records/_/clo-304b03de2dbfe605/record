@@ -1,0 +1,11 @@
+vs-record 1
+name clo-304b03de2dbfe605
+source src/java/text/SimpleDateFormat.vs
+span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
+module clo-304b03de2dbfe605 clo-304b03de2dbfe605.wasm sha256:27e12b737e6bf38549ca2919b35ee6cfed92fd98527e41e45a3e3d3464e20d14 483 kind=1 cid=clo-304b03de2dbfe605 capc=0 argc=1 arity=65
+leaf clo-304b03de2dbfe605 0 "\x02:state"
+leaf clo-304b03de2dbfe605 1 "get"
+leaf clo-304b03de2dbfe605 2 "deref"
+leaf clo-304b03de2dbfe605 3 "\x02:lenient"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

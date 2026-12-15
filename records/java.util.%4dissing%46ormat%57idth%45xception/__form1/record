@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.MissingFormatWidthException/__form1
+source src/java/util/MissingFormatWidthException.vs
+span sha256:ff819892e01bba1695465cbda55ccf8e58d9c32e14a2c6126974e9943574e90b 184
+module meta meta.wasm sha256:424c25398ffd8058fb9f2cf3f9b06bda3edd047e6f93ab1d101238759171b75c 501 kind=0
+leaf meta 0 "java.util.MissingFormatWidthException/-new"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

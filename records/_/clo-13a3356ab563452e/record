@@ -1,0 +1,30 @@
+vs-record 1
+name clo-13a3356ab563452e
+source src/java/util/regex/Pattern.vs
+span sha256:e5e5551409718df58ab9723f884a946e134196f29619620a0b56429b3cfc0e61 648
+module clo-13a3356ab563452e clo-13a3356ab563452e.wasm sha256:7edfe41bbc803064401411b80b6a2a81e65529c7ce82e116072ac56dc3a9470e 1129 kind=1 cid=clo-13a3356ab563452e capc=0 argc=2 arity=66
+leaf clo-13a3356ab563452e 0 "\x02:vs-type"
+leaf clo-13a3356ab563452e 1 "java.lang.NullPointerException"
+leaf clo-13a3356ab563452e 2 "\x02:message"
+leaf clo-13a3356ab563452e 3 "\x02:cause"
+leaf clo-13a3356ab563452e 4 "vs.core/rt-kvmap-own"
+leaf clo-13a3356ab563452e 5 "throw-error"
+leaf clo-13a3356ab563452e 6 "\x02:state"
+leaf clo-13a3356ab563452e 7 "str"
+leaf clo-13a3356ab563452e 8 "\x02:pattern"
+leaf clo-13a3356ab563452e 9 "\x02:input"
+leaf clo-13a3356ab563452e 10 "\x02:from"
+leaf clo-13a3356ab563452e 11 "\x02:to"
+leaf clo-13a3356ab563452e 12 "count"
+leaf clo-13a3356ab563452e 13 "\x02:walk"
+leaf clo-13a3356ab563452e 14 "\x02:next"
+leaf clo-13a3356ab563452e 15 "\x02:cur"
+leaf clo-13a3356ab563452e 16 "\x02:append"
+leaf clo-13a3356ab563452e 17 "\x02:hit"
+leaf clo-13a3356ab563452e 18 "\x02:transparent"
+leaf clo-13a3356ab563452e 19 "\x02:anchoring"
+leaf clo-13a3356ab563452e 20 "atom"
+leaf clo-13a3356ab563452e 21 "java.util.regex.Matcher"
+leaf clo-13a3356ab563452e 22 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

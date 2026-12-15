@@ -1,0 +1,12 @@
+vs-record 1
+name clo-7d6195ae16f400d8
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-7d6195ae16f400d8 clo-7d6195ae16f400d8.wasm sha256:7fa5585039a2ca7ede8f69c16ff6ddb3fc8413840e3e1ef2ecc4ca6db2c1e04d 609 kind=1 cid=clo-7d6195ae16f400d8 capc=0 argc=1 arity=65
+leaf clo-7d6195ae16f400d8 0 "\x02:path"
+leaf clo-7d6195ae16f400d8 1 "get"
+leaf clo-7d6195ae16f400d8 2 "java.io.File/-hstat"
+leaf clo-7d6195ae16f400d8 3 "number?"
+leaf clo-7d6195ae16f400d8 4 "\x02:mtime"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

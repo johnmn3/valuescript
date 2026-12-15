@@ -1,0 +1,13 @@
+vs-record 1
+name java.io.UncheckedIOException/__form1
+source src/java/io/UncheckedIOException.vs
+span sha256:4918f1704c14dad104b4d9aea4c2a65e8598f4dc96165b3830807131f967c97a 103
+module meta meta.wasm sha256:508d251cc62647748475f6f7f2e6401bc81ee2b0cae65496b95bb8fe5089232c 568 kind=0
+leaf meta 0 "java.io.UncheckedIOException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.RuntimeException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

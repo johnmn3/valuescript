@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.BufferedOutputStream/__form1
+source src/java/io/BufferedOutputStream.vs
+span sha256:104e16ed81e2659936292348de21977e5513360add54127fc59fd033906a3c20 213
+module meta meta.wasm sha256:77a0e1979d532d547d371944f023ec90e0d2815c27eb89d027cd091ce072f193 500 kind=0
+leaf meta 0 "java.io.BufferedOutputStream/flush-buffer"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

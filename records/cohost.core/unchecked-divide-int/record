@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-divide-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6230d1aa31ad8fe7e039233cc38abe0db4eccd617c25dd1e974cfe6fccd3951a 424
-module meta meta.wasm sha256:bf37df4a08a2d837cea3b712b808867c60c9577539acdce01c9d702b4b11a792 1010 kind=0
+module meta meta.wasm sha256:ab6478fd8d6d7195e81c6eaf88005afe12133f2a0753d2af1a91ea608591f6cb 1010 kind=0
 module fn fn.wasm sha256:689ba29ed9a07502ada93313a2fa4a4a75999c091ad30fa47ed48f3a67a0bc73 2351 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-divide-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the division of x by y, both int.\x0a  Note - uses a primitive operator subject to truncation."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-846ed7357194c1cd"
+leaf meta 16 "clo-f099ba1bf83c7b9f"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
@@ -31,4 +31,4 @@ leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_divide
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

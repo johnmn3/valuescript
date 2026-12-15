@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.concurrent.Executor/__form1
+source src/java/util/concurrent/Executor.vs
+span sha256:506acace88cef9ad4a3b62a9c22d6db0c5d7ecc874e6aa11bd9c0386802a83e6 84
+module meta meta.wasm sha256:36b579e3634ee5830feb1e052fa2b318a1318d6a7118f54b6ef5d43236382f9e 553 kind=0
+leaf meta 0 "java.util.concurrent.Executor"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "zipmap"
+leaf meta 4 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

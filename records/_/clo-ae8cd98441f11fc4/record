@@ -1,0 +1,17 @@
+vs-record 1
+name clo-ae8cd98441f11fc4
+source src/java/io/PushbackReader.vs
+span sha256:05895b99af61dddc7105550dba9b2702ea393d1c0c2573a6257fe4b07ae2c4cb 1123
+module clo-ae8cd98441f11fc4 clo-ae8cd98441f11fc4.wasm sha256:28eee930bc981c9bcffa447ebcf5471d4ad1942585a58c87073610cfe0f5d328 714 kind=1 cid=clo-ae8cd98441f11fc4 capc=0 argc=1 arity=65
+leaf clo-ae8cd98441f11fc4 0 "\x02:st"
+leaf clo-ae8cd98441f11fc4 1 "get"
+leaf clo-ae8cd98441f11fc4 2 "deref"
+leaf clo-ae8cd98441f11fc4 3 "\x02:closed"
+leaf clo-ae8cd98441f11fc4 4 "\x02:in"
+leaf clo-ae8cd98441f11fc4 5 "close"
+leaf clo-ae8cd98441f11fc4 6 "vs.interop/invoke"
+leaf clo-ae8cd98441f11fc4 7 "\x02:pb"
+leaf clo-ae8cd98441f11fc4 8 "assoc"
+leaf clo-ae8cd98441f11fc4 9 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

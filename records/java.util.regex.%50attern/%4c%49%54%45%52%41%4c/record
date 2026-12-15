@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/LITERAL
+source src/java/util/regex/Pattern.vs
+span sha256:c9bf4828f025bfbc0c829b39638fee1645537774645f4425544a3a3b4c552130 16
+module value value.wasm sha256:4b7ec1e07d3077cc44e64006ccb08dd76056f0798892f7f88458f3004882a36a 469 kind=2
+leaf value 0 "java.util.regex.Pattern/LITERAL"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

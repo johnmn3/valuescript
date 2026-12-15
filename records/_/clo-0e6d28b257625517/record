@@ -1,0 +1,13 @@
+vs-record 1
+name clo-0e6d28b257625517
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-0e6d28b257625517 clo-0e6d28b257625517.wasm sha256:998de1c39fc26be6b25857c0d8ef199314c422e5969bf7a328a8b2e68dd99020 665 kind=1 cid=clo-0e6d28b257625517 capc=0 argc=1 arity=65
+leaf clo-0e6d28b257625517 0 "\x02:upath"
+leaf clo-0e6d28b257625517 1 "get"
+leaf clo-0e6d28b257625517 2 "\x02:query"
+leaf clo-0e6d28b257625517 3 ""
+leaf clo-0e6d28b257625517 4 "?"
+leaf clo-0e6d28b257625517 5 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

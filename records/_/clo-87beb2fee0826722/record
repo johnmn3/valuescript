@@ -1,0 +1,17 @@
+vs-record 1
+name clo-87beb2fee0826722
+source src/java/util/IllegalFormatFlagsException.vs
+span sha256:fa491a568079a89a1d206d1d8332caa225a1285d9abf7424542e5efd66d5edde 205
+module clo-87beb2fee0826722 clo-87beb2fee0826722.wasm sha256:1561d554c7f92a7a399ab55349aa468fe13aad0bc751d42db28d62fe71295317 642 kind=1 cid=clo-87beb2fee0826722 capc=0 argc=1 arity=65
+leaf clo-87beb2fee0826722 0 "Flags = '"
+leaf clo-87beb2fee0826722 1 "'"
+leaf clo-87beb2fee0826722 2 "str"
+leaf clo-87beb2fee0826722 3 "\x02:vs-type"
+leaf clo-87beb2fee0826722 4 "java.util.IllegalFormatFlagsException"
+leaf clo-87beb2fee0826722 5 "\x02:message"
+leaf clo-87beb2fee0826722 6 "\x02:cause"
+leaf clo-87beb2fee0826722 7 "vs.core/rt-kvmap-own"
+leaf clo-87beb2fee0826722 8 "\x02:flags"
+leaf clo-87beb2fee0826722 9 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

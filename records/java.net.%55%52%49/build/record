@@ -1,0 +1,27 @@
+vs-record 1
+name java.net.URI/build
+source src/java/net/URI.vs
+span sha256:d87c823e88d40b3647cb9a23b79a03a65d185909fb73c685dcb2512a613debad 1166
+module fn fn.wasm sha256:daaffc42cb8884977e3d8003ec321bad39f11d8e950cb974dac63c480e7d0058 3298 kind=1 arity=71 rest=1
+leaf fn 0 "nth"
+leaf fn 1 ""
+leaf fn 2 ":"
+leaf fn 3 "str"
+leaf fn 4 "java.net.URI/uric?"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "java.net.URI/quote-in"
+leaf fn 7 "//"
+leaf fn 8 "java.net.URI/userinfo?"
+leaf fn 9 "@"
+leaf fn 10 "clojure.string/index-of"
+leaf fn 11 "["
+leaf fn 12 "clojure.string/starts-with?"
+leaf fn 13 "]"
+leaf fn 14 "clojure.string/ends-with?"
+leaf fn 15 "values-equal"
+leaf fn 16 "clo-866f27eefd1a3d97"
+leaf fn 17 "java.net.URI/path?"
+leaf fn 18 "?"
+leaf fn 19 "#"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

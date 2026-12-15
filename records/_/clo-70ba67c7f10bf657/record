@@ -1,0 +1,18 @@
+vs-record 1
+name clo-70ba67c7f10bf657
+source src/java/net/URLEncoder.vs
+span sha256:e8ba322a7efefdcc68f0633b0b6ecdc6ee3ab8376d94e35db51a3298df40e2dd 286
+module clo-70ba67c7f10bf657 clo-70ba67c7f10bf657.wasm sha256:a289688add8f0736430fc4948dc7c85db8be82e44ee7e5164d83057ea2525763 1131 kind=1 cid=clo-70ba67c7f10bf657 capc=1 argc=1 arity=66
+leaf clo-70ba67c7f10bf657 0 "vs.core/rt-map?"
+leaf clo-70ba67c7f10bf657 1 "\x02:vs-type"
+leaf clo-70ba67c7f10bf657 2 "get"
+leaf clo-70ba67c7f10bf657 3 "charCodeAt"
+leaf clo-70ba67c7f10bf657 4 "vs.interop/invoke"
+leaf clo-70ba67c7f10bf657 5 "%"
+leaf clo-70ba67c7f10bf657 6 "java.nio.charset.Charset/-hex"
+leaf clo-70ba67c7f10bf657 7 "lookup-value"
+leaf clo-70ba67c7f10bf657 8 "subs"
+leaf clo-70ba67c7f10bf657 9 "str"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

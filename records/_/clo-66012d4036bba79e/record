@@ -1,0 +1,8 @@
+vs-record 1
+name clo-66012d4036bba79e
+source src/java/util/concurrent/atomic/AtomicLong.vs
+span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
+module clo-66012d4036bba79e clo-66012d4036bba79e.wasm sha256:f656dd589f0fd9dbcdc5053b5304be3076c5ccac49d2f21f4f7097799cf316a9 628 kind=1 cid=clo-66012d4036bba79e capc=2 argc=2 arity=68
+leaf clo-66012d4036bba79e 0 "reset!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

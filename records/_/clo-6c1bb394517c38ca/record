@@ -1,0 +1,10 @@
+vs-record 1
+name clo-6c1bb394517c38ca
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:7af557fb465b3523db75429c0e89a930c834d6e50bc3c65c986ec213eb8f48d9 842
+module clo-6c1bb394517c38ca clo-6c1bb394517c38ca.wasm sha256:1111f85b57f58bf3ea50313cad7160d51c4088c4cf27414c6765e4ef758c5ebf 507 kind=1 cid=clo-6c1bb394517c38ca capc=1 argc=0 arity=65
+leaf clo-6c1bb394517c38ca 0 "java.util.concurrent.FutureTask/-settled?"
+leaf clo-6c1bb394517c38ca 1 "make-fn-value"
+leaf clo-6c1bb394517c38ca 2 "every?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

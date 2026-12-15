@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicReference/-upd
+source src/java/util/concurrent/atomic/AtomicReference.vs
+span sha256:a2f609e62c2b1cd199486344ebef73862c5bcfa1db5c0a7b62ce8640381452bc 101
+module fn fn.wasm sha256:a00e8f11d772750c08cb3ac9179c9a4558a8ccd5b4d428fae4371c4e5345eb4c 587 kind=1 arity=66
+leaf fn 0 "\x02:value"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.core/rt-vec-lit"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

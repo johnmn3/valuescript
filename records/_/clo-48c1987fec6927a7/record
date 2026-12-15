@@ -1,0 +1,16 @@
+vs-record 1
+name clo-48c1987fec6927a7
+source src/java/util/Properties.vs
+span sha256:843e0e1d413abc30ad9657a2850e2faff417f4f32c09792dd31f8744f04e3526 899
+module clo-48c1987fec6927a7 clo-48c1987fec6927a7.wasm sha256:8dfde6157410f56dfe4d236481ed5a840c1867df0e5c091a3f4f70a5d1706548 626 kind=1 cid=clo-48c1987fec6927a7 capc=0 argc=1 arity=65
+leaf clo-48c1987fec6927a7 0 "java.util.Properties/-names"
+leaf clo-48c1987fec6927a7 1 "\x02:items"
+leaf clo-48c1987fec6927a7 2 "vec"
+leaf clo-48c1987fec6927a7 3 "\x02:pos"
+leaf clo-48c1987fec6927a7 4 "atom"
+leaf clo-48c1987fec6927a7 5 "vs.core/rt-kvmap-own"
+leaf clo-48c1987fec6927a7 6 "\x02:vs-type"
+leaf clo-48c1987fec6927a7 7 "java.util.Enumeration"
+leaf clo-48c1987fec6927a7 8 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

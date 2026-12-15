@@ -1,0 +1,72 @@
+vs-record 1
+name java.util.LinkedList/__form5
+source src/java/util/LinkedList.vs
+span sha256:448ca886f14429e489e1538a39eda7f20cc7cd40f92a58c0e57453e119b69cd5 1965
+module meta meta.wasm sha256:7141cd3a331e09f41772f3ab7c581fc738943b8d2e4c5727ec9427f7922f3eaf 2274 kind=0
+leaf meta 0 "java.util.LinkedList"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractSequentialList"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.List"
+leaf meta 5 "java.util.Deque"
+leaf meta 6 "java.util.Queue"
+leaf meta 7 "java.lang.Cloneable"
+leaf meta 8 "java.io.Serializable"
+leaf meta 9 "java.util.SequencedCollection"
+leaf meta 10 "java.util.Collection"
+leaf meta 11 "java.lang.Iterable"
+leaf meta 12 "\x02:ctor"
+leaf meta 13 "clo-f36ab8dfacb110ed"
+leaf meta 14 "clo-9b1df65198f8ac8c"
+leaf meta 15 "cons"
+leaf meta 16 "make-arity-fn"
+leaf meta 17 "\x02:methods"
+leaf meta 18 "get"
+leaf meta 19 "clo-cdccf1a1e868572d"
+leaf meta 20 "set"
+leaf meta 21 "clo-10c8e5a34740d3db"
+leaf meta 22 "remove"
+leaf meta 23 "clo-4d38dd932f3b1c04"
+leaf meta 24 "clo-10e6908560035f4f"
+leaf meta 25 "offer"
+leaf meta 26 "clo-a349f0a8288d7016"
+leaf meta 27 "offerFirst"
+leaf meta 28 "clo-58bb2022f8782e63"
+leaf meta 29 "offerLast"
+leaf meta 30 "push"
+leaf meta 31 "clo-e936f3583d8f7631"
+leaf meta 32 "pop"
+leaf meta 33 "element"
+leaf meta 34 "clo-926f7d8ec523bc20"
+leaf meta 35 "poll"
+leaf meta 36 "clo-6136d8cd9c72bd1a"
+leaf meta 37 "pollFirst"
+leaf meta 38 "pollLast"
+leaf meta 39 "clo-b4b69ae8492c7753"
+leaf meta 40 "peek"
+leaf meta 41 "clo-9ef0e8345671037d"
+leaf meta 42 "peekFirst"
+leaf meta 43 "peekLast"
+leaf meta 44 "clo-e40ebe1dce605f2d"
+leaf meta 45 "descendingIterator"
+leaf meta 46 "clo-7a4714ce59605213"
+leaf meta 47 "removeFirstOccurrence"
+leaf meta 48 "clo-4a1430f2a4fdbfae"
+leaf meta 49 "removeLastOccurrence"
+leaf meta 50 "clo-00540951cf9c416f"
+leaf meta 51 "vs.core/rt-kvmap-own"
+leaf meta 52 "vs.interop/register-class!"
+inline java.util.AbstractList/-first-or-throw
+inline java.util.AbstractList/-from
+inline java.util.AbstractList/-new
+inline java.util.AbstractList/-remove-at!
+inline java.util.AbstractList/-remove-element!
+inline java.util.AbstractList/-set-v!
+inline java.util.AbstractList/-v
+inline java.util.Iterator/-over
+inline java.util.LinkedList/-check-element-index
+inline java.util.LinkedList/-poll-first!
+inline java.util.LinkedList/-poll-last!
+inline java.util.LinkedList/-remove-last-occurrence!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

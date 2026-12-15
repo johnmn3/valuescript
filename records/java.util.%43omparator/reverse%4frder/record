@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Comparator/reverseOrder
+source src/java/util/Comparator.vs
+span sha256:21be6bd0aae0b15615d183e963f8e504a580c9f789acdbf1ee27f50b0643c6a7 47
+module fn fn.wasm sha256:4791326f70a6d1b9851c5b955562e940e3e7df54fad4c23cf0bac2bf98f92649 486 kind=1 arity=64
+leaf fn 0 "clo-11a62f42a2fe9a57"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

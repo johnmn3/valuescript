@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3ef81487b2f5a8a1
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-3ef81487b2f5a8a1 clo-3ef81487b2f5a8a1.wasm sha256:c48a35550003273a53d5840dabbc93e839a9884c08d0850aea4753b235b48bc6 483 kind=1 cid=clo-3ef81487b2f5a8a1 capc=0 argc=1 arity=65
+leaf clo-3ef81487b2f5a8a1 0 "\x02:string"
+leaf clo-3ef81487b2f5a8a1 1 "get"
+leaf clo-3ef81487b2f5a8a1 2 "java.net.URI/ascii-string"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

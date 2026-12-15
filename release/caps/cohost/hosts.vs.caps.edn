@@ -19,6 +19,7 @@
  :dynamic-records {"cohost.hosts.vs/adapter" "names intern, ns-resolve"
                    "cohost.hosts.vs/alias!" "names eval"
                    "cohost.hosts.vs/alter-var-root!" "names alter-var-root"
+                   "cohost.hosts.vs/core-vars-rooted" "names ns-resolve (the value def that runs root-core-vars! at load, 638151a40d1; its init inlines the resolve)"
                    "cohost.hosts.vs/current-ns" "names eval"
                    "cohost.hosts.vs/data-ev" "names resolve"
                    "cohost.hosts.vs/data-head-fn" "names ns-resolve, resolve"

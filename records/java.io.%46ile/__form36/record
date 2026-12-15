@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.File/__form36
+source src/java/io/File.vs
+span sha256:9ee5981ad7d009fb66f119f7c32a89881d16cb57c75b41e8f91dd2c93dda8783 760
+module meta meta.wasm sha256:59f86f041a3aba860d3b707fce9c2efc498eb75eb812822786350c91b5d890db 486 kind=0
+leaf meta 0 "java.io.File/createTempFile"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

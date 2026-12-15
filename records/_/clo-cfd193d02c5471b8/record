@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cfd193d02c5471b8
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module clo-cfd193d02c5471b8 clo-cfd193d02c5471b8.wasm sha256:452381e5e7a701533719712c58e89ed7c0d99e0c164f9e540fd86b8921843951 477 kind=1 cid=clo-cfd193d02c5471b8 capc=1 argc=1 arity=66
+leaf clo-cfd193d02c5471b8 0 "\x02:fdow"
+leaf clo-cfd193d02c5471b8 1 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

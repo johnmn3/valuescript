@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-spawn
+source src/java/util/concurrent/FutureTask.vs
+span sha256:4c9c0b0fa1cb0347fa2c4b1f66c660abdb601ce173ab96b8392f529fa1c9b00c 233
+module fn fn.wasm sha256:b58867c2df704f365dc780589e51532cb4ca67b4919ed1bb4300382f23790449 827 kind=1 arity=66
+leaf fn 0 "\x02:status"
+leaf fn 1 "\x02:new"
+leaf fn 2 "\x02:value"
+leaf fn 3 "\x02:error"
+leaf fn 4 "\x02:task"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "java.util.concurrent.FutureTask/-future"
+leaf fn 7 "identity"
+leaf fn 8 "\x02:worker"
+leaf fn 9 "get"
+leaf fn 10 "clo-82f7064ae14824be"
+leaf fn 11 "thread-future"
+leaf fn 12 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,26 @@
+vs-record 1
+name java.nio.file.Files/path-str
+source src/java/nio/file/Files.vs
+span sha256:c5b11a27c6e5a689b5f69abb7ca1e5d55f35dff081992f86a36f9d33826c5ac2 47
+module fn fn.wasm sha256:3bec2a91358c82255cc6a28492fac4661f91eafcc1ef0349e5f1711fd04d9903 1568 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "sun.nio.fs.UnixPath"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "values-equal"
+leaf fn 5 "string?"
+leaf fn 6 "java.nio.file.Path/-normalize"
+leaf fn 7 "\x02:path"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "java.io.File"
+leaf fn 10 "java.lang.NullPointerException"
+leaf fn 11 "\x02:message"
+leaf fn 12 "path is null"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.interop/class-name-of"
+leaf fn 16 " cannot be cast to class java.nio.file.Path"
+leaf fn 17 "str"
+leaf fn 18 "java.lang.ClassCastException"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

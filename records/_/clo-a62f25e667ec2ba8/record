@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a62f25e667ec2ba8
+source src/java/util/IllegalFormatCodePointException.vs
+span sha256:3803f6b762e0f35d1622757a454f175905e1288c1b1af624f6df94451bab329c 217
+module clo-a62f25e667ec2ba8 clo-a62f25e667ec2ba8.wasm sha256:2cf0ca169afbf71b8f5151738c657029b4f4b0c61f3d7ea757f5ce7ece05043e 451 kind=1 cid=clo-a62f25e667ec2ba8 capc=0 argc=1 arity=65
+leaf clo-a62f25e667ec2ba8 0 "\x02:codePoint"
+leaf clo-a62f25e667ec2ba8 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

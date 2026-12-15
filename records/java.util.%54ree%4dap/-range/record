@@ -1,0 +1,29 @@
+vs-record 1
+name java.util.TreeMap/-range
+source src/java/util/TreeMap.vs
+span sha256:da714196752fe47fc163065dc2e935979910bddfd163b9a69c5ff2a79f7c937f 616
+module fn fn.wasm sha256:c8d0923a1b515d9622f2fb490c630a8a69bebd596a847c156cd6bd1c97e12a62 2229 kind=1 arity=69
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:cmp"
+leaf fn 4 "compare"
+leaf fn 5 "fn?"
+leaf fn 6 "true?"
+leaf fn 7 "false?"
+leaf fn 8 "vs.interop/invoke"
+leaf fn 9 "greater-than"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "fromKey > toKey"
+leaf fn 14 "\x02:cause"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "throw-error"
+leaf fn 17 "vector"
+leaf fn 18 "identity"
+leaf fn 19 "clo-ce30d88aded50bc5"
+leaf fn 20 "\x02:es"
+leaf fn 21 "filter"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,16 @@
+vs-record 1
+name java.text.SimpleDateFormat/-format-millis
+source src/java/text/SimpleDateFormat.vs
+span sha256:ef559c6eca3e0666a02f1387e83b64d687148d316479d6d820d8dada91a44378 246
+module fn fn.wasm sha256:036c25a3da861dda038149dbddb9569a2987efb740282bef4955db6112e621d5 729 kind=1 arity=66
+leaf fn 0 "\x02:zone"
+leaf fn 1 "get"
+leaf fn 2 "identity"
+leaf fn 3 "java.util.GregorianCalendar/-all-fields"
+leaf fn 4 ""
+leaf fn 5 "clo-e1fe4aefb55e12ef"
+leaf fn 6 "\x02:tokens"
+leaf fn 7 "mapv"
+leaf fn 8 "clojure.string/join"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.java.io/__form29
+source src/clojure/java/io.vs
+span sha256:0d85ead6ecdcd2fce298cc782cf6db9da7f578e2ea5b7be3dd1bffa08c28081c 124
+module meta meta.wasm sha256:0565952b455b459818c61624bf959fa9f130f7e1e5744708c7c2d9e50229bfe4 486 kind=0
+leaf meta 0 "clojure.java.io/close-after"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

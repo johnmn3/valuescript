@@ -1,0 +1,9 @@
+vs-record 1
+name clo-8b03074f564f7fe6
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-8b03074f564f7fe6 clo-8b03074f564f7fe6.wasm sha256:c5c017b565afed0863043593f8c879257db02fce979de30c01a23d4c7b581807 450 kind=1 cid=clo-8b03074f564f7fe6 capc=0 argc=1 arity=65
+leaf clo-8b03074f564f7fe6 0 "\x02:fragment"
+leaf clo-8b03074f564f7fe6 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,24 @@
+vs-record 1
+name java.io.InputStream/-fill-array!
+source src/java/io/InputStream.vs
+span sha256:fa7dcb817ea29d6a2eaf4b501733adf05a119c64b3ec063057afb668d621feb8 390
+module fn fn.wasm sha256:da3f3e5a44b90fb80ea8cd39e323c79a274944e0b0d50f6522ec749f7b868d8b 1614 kind=1 arity=67
+leaf fn 0 "vector?"
+leaf fn 1 "string?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.UnsupportedOperationException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "not a mutable byte array"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/rt-scope-open-mark"
+leaf fn 10 "count"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "get"
+leaf fn 13 "charCodeAt"
+leaf fn 14 "vs.interop/invoke"
+leaf fn 15 "aset"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

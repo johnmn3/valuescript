@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.java.io/__form26
+source src/clojure/java/io.vs
+span sha256:3c393be402bf12e8cd48b6ef5ffbefab73f6d1bc5adbf8820be7b9c86793a902 237
+module meta meta.wasm sha256:53c9f7969f39af52053e52b0eac32ec3e34007effd8422a9dd3db237295e534c 511 kind=0
+leaf meta 0 "clojure.java.io/writer"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

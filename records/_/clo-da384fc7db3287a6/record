@@ -1,0 +1,39 @@
+vs-record 1
+name clo-da384fc7db3287a6
+source src/java/io/BufferedWriter.vs
+span sha256:ef7ca4952d7f769da6ccd6a87d7babe8e826472c16e54ab60f78df4ae2edecaa 2612
+module clo-da384fc7db3287a6 clo-da384fc7db3287a6.wasm sha256:9dcd154dc220c40da03a6dfee55ac90d78a859631a24bb873a69f244bdcac1fe 2296 kind=1 cid=clo-da384fc7db3287a6 capc=0 argc=2 arity=66
+leaf clo-da384fc7db3287a6 0 "\x02:st"
+leaf clo-da384fc7db3287a6 1 "get"
+leaf clo-da384fc7db3287a6 2 "deref"
+leaf clo-da384fc7db3287a6 3 "vs.core/rt-stream?"
+leaf clo-da384fc7db3287a6 4 "string?"
+leaf clo-da384fc7db3287a6 5 "str"
+leaf clo-da384fc7db3287a6 6 "vs.core/rt-stream-ref"
+leaf clo-da384fc7db3287a6 7 "count"
+leaf clo-da384fc7db3287a6 8 "vs.core/rt-accpush"
+leaf clo-da384fc7db3287a6 9 "vs.core/rt-stream-set!"
+leaf clo-da384fc7db3287a6 10 "nth"
+leaf clo-da384fc7db3287a6 11 "vs.core/prog-h-writer-text"
+leaf clo-da384fc7db3287a6 12 "vs.core/rt-stream-new"
+leaf clo-da384fc7db3287a6 13 "reset!"
+leaf clo-da384fc7db3287a6 14 "java.io.File/-hwrite"
+leaf clo-da384fc7db3287a6 15 "values-not-equal"
+leaf clo-da384fc7db3287a6 16 "java.io.File/-reasons"
+leaf clo-da384fc7db3287a6 17 "lookup-value"
+leaf clo-da384fc7db3287a6 18 "error "
+leaf clo-da384fc7db3287a6 19 "\x02:vs-type"
+leaf clo-da384fc7db3287a6 20 "java.io.IOException"
+leaf clo-da384fc7db3287a6 21 "\x02:message"
+leaf clo-da384fc7db3287a6 22 "\x02:cause"
+leaf clo-da384fc7db3287a6 23 "vs.core/rt-kvmap-own"
+leaf clo-da384fc7db3287a6 24 "throw-error"
+leaf clo-da384fc7db3287a6 25 "number?"
+leaf clo-da384fc7db3287a6 26 "char"
+leaf clo-da384fc7db3287a6 27 "-writeStr"
+leaf clo-da384fc7db3287a6 28 "vs.interop/invoke"
+leaf clo-da384fc7db3287a6 29 "java.lang.NullPointerException"
+leaf clo-da384fc7db3287a6 30 "Cannot invoke \"String.length()\" because \"str\" is null"
+leaf clo-da384fc7db3287a6 31 "java.io.Writer/-chars-of"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

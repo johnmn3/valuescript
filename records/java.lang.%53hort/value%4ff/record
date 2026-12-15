@@ -1,0 +1,25 @@
+vs-record 1
+name java.lang.Short/valueOf
+source src/java/lang/Short.vs
+span sha256:044ac543035f4a6dbcb275db02c134d0e47ff262c6910fda736b1a0d45994aeb 91
+module fn fn.wasm sha256:22da14a4cf7f793d5b6968d7a82cb60645ab6f8fb007e0499afdfd9362a83b05 561 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:acfde9d01006279b439ed614b4c9b4989d18cf931015c6847033c7e564477463 1032 kind=1 arity=66
+leaf fn 0 "number?"
+leaf fn 1 "java.lang.Short/parseShort"
+leaf fn.1 0 "java.lang.Integer/parseInt"
+leaf fn.1 1 "java.lang.Short/MIN_VALUE"
+leaf fn.1 2 "lookup-value"
+leaf fn.1 3 "less-than"
+leaf fn.1 4 "java.lang.Short/MAX_VALUE"
+leaf fn.1 5 "greater-than"
+leaf fn.1 6 "Value out of range. Value:\""
+leaf fn.1 7 "\" Radix:"
+leaf fn.1 8 "str"
+leaf fn.1 9 "\x02:vs-type"
+leaf fn.1 10 "java.lang.NumberFormatException"
+leaf fn.1 11 "\x02:message"
+leaf fn.1 12 "\x02:cause"
+leaf fn.1 13 "vs.core/rt-kvmap-own"
+leaf fn.1 14 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

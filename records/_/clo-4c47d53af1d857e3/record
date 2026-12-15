@@ -1,0 +1,17 @@
+vs-record 1
+name clo-4c47d53af1d857e3
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-4c47d53af1d857e3 clo-4c47d53af1d857e3.wasm sha256:15f76d9df21ee650bceb00f62b9df1daa20848da72f78829593beaf22b2f9523 1129 kind=1 cid=clo-4c47d53af1d857e3 capc=0 argc=2 arity=66
+leaf clo-4c47d53af1d857e3 0 "map?"
+leaf clo-4c47d53af1d857e3 1 "java.net.URI"
+leaf clo-4c47d53af1d857e3 2 "\x02:vs-type"
+leaf clo-4c47d53af1d857e3 3 "get"
+leaf clo-4c47d53af1d857e3 4 "values-equal"
+leaf clo-4c47d53af1d857e3 5 "\x02:scheme"
+leaf clo-4c47d53af1d857e3 6 ""
+leaf clo-4c47d53af1d857e3 7 "clojure.string/lower-case"
+leaf clo-4c47d53af1d857e3 8 "\x02:string"
+leaf clo-4c47d53af1d857e3 9 "dissoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

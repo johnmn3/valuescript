@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/OCTOBER
+source src/java/util/Calendar.vs
+span sha256:1d51e986704f44f3fcb0f750c3ade4fa3bff4407ffb22bef80149128c8fb4ba7 15
+module value value.wasm sha256:bc41b6bcb4215afc3bdf6ea26797e716f6d61fe439d9f61aa9e8180c6fc022e1 464 kind=2
+leaf value 0 "java.util.Calendar/OCTOBER"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

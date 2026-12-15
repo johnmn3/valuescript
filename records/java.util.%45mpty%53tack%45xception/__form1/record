@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.EmptyStackException/__form1
+source src/java/util/EmptyStackException.vs
+span sha256:6e4b0aa28c3d915b3b918276cdb1197d45cdc5f07d92e6bd5c13be229f729dc2 109
+module meta meta.wasm sha256:b87451dbfd850053159ab1e9043a1dc02b1ab8b8dd241c9f9cc6ab0d3b3815e6 569 kind=0
+leaf meta 0 "java.util.EmptyStackException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.RuntimeException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

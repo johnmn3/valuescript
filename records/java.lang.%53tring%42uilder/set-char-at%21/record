@@ -1,0 +1,35 @@
+vs-record 1
+name java.lang.StringBuilder/set-char-at!
+source src/java/lang/StringBuilder.vs
+span sha256:2048d94c872ccc73b9e7f8a7661a0373e4d827d0d8d6a15edd9c3b38e045b92e 245
+module fn fn.wasm sha256:6fea23da0ac632166b2d8c1e6ae72e22a77dc7ca589582a82edf197786179a20 2367 kind=1 arity=67
+leaf fn 0 "\x02:buf"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "java.lang.String/units"
+leaf fn 4 "count"
+leaf fn 5 "less-than"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "Index "
+leaf fn 8 " out of bounds for length "
+leaf fn 9 "str"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "int"
+leaf fn 17 "assoc"
+leaf fn 18 "lookup-value"
+leaf fn 19 "char"
+leaf fn 20 "transient"
+leaf fn 21 "persistent!"
+leaf fn 22 "nth"
+leaf fn 23 "less-or-equal"
+leaf fn 24 "conj!"
+leaf fn 25 "map"
+leaf fn 26 "apply"
+leaf fn 27 "reset!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

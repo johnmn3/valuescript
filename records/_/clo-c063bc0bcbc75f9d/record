@@ -6,4 +6,4 @@ module clo-c063bc0bcbc75f9d clo-c063bc0bcbc75f9d.wasm sha256:5ffc7c51b96f90fb31e
 leaf clo-c063bc0bcbc75f9d 0 "\x01*in*"
 leaf clo-c063bc0bcbc75f9d 1 "cohost.shim/core-var-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

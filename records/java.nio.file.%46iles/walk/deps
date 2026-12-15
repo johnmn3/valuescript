@@ -1,0 +1,10 @@
+<
+cons
+inc
+java.nio.file.Files/children
+java.nio.file.Files/isDirectory
+java.nio.file.Path/-as-path
+list
+mapcat
+vs.macros/and-core
+vs.macros/defn-core

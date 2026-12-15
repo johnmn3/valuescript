@@ -1,0 +1,11 @@
+vs-record 1
+name java.net.URI/-slashify
+source src/java/net/URI.vs
+span sha256:b1cb81e91cd35a4ee39cec2eaf87c2285aaee3647d686810f2d457e77d94c861 265
+module fn fn.wasm sha256:976fae9c797ebe85796b512d79d087440b8db0356a365c508edd3de4c0b0ecfc 921 kind=1 arity=66
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/starts-with?"
+leaf fn 2 "str"
+leaf fn 3 "clojure.string/ends-with?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

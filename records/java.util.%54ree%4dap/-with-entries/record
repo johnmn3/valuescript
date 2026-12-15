@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.TreeMap/-with-entries
+source src/java/util/TreeMap.vs
+span sha256:907c4fe0dc501cf23b3b33a132538b574d4a27b9bd98031c3922a65120979cc3 195
+module fn fn.wasm sha256:5a54ae6c4670004f4776afa85f8a15a296a4a5bac207c22621771e64ed5c1328 667 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "\x02:sorted"
+leaf fn 2 "\x02:cmp"
+leaf fn 3 "\x02:es"
+leaf fn 4 "vec"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "atom"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.util.TreeMap"
+leaf fn 9 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

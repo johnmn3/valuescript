@@ -1,0 +1,45 @@
+vs-record 1
+name java.io.Writer/-write
+source src/java/io/Writer.vs
+span sha256:5d22a3f882c37fd43164166296383128d84dea80d57f167ac0cefee02e79f360 634
+module fn fn.wasm sha256:d60c2ec95ed7441627933d0b32d27e9bbdd0e007f497f1e3a7d3f0b40d8dc9c7 1136 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:a2100a25437adb7559469628a11b07ac511a1359fc0d943eaf8b528dd9b7d032 2475 kind=1 arity=68
+leaf fn 0 "number?"
+leaf fn 1 "char"
+leaf fn 2 "-writeStr"
+leaf fn 3 "vs.interop/invoke"
+leaf fn 4 "string?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "Cannot invoke \"String.length()\" because \"str\" is null"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "java.io.Writer/-chars-of"
+leaf fn.1 0 "string?"
+leaf fn.1 1 "seq"
+leaf fn.1 2 "vec"
+leaf fn.1 3 "count"
+leaf fn.1 4 "less-than"
+leaf fn.1 5 "greater-than"
+leaf fn.1 6 "Range ["
+leaf fn.1 7 ", "
+leaf fn.1 8 " + "
+leaf fn.1 9 ") out of bounds for length "
+leaf fn.1 10 "str"
+leaf fn.1 11 "\x02:vs-type"
+leaf fn.1 12 "java.lang.IndexOutOfBoundsException"
+leaf fn.1 13 "\x02:message"
+leaf fn.1 14 "\x02:cause"
+leaf fn.1 15 "vs.core/rt-kvmap-own"
+leaf fn.1 16 "throw-error"
+leaf fn.1 17 "lookup-value"
+leaf fn.1 18 "subvec"
+leaf fn.1 19 "apply"
+leaf fn.1 20 "-writeStr"
+leaf fn.1 21 "vs.interop/invoke"
+leaf fn.1 22 "java.lang.NullPointerException"
+leaf fn.1 23 "java.io.Writer/-chars-of"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

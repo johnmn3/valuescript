@@ -1,0 +1,7 @@
+clojure.java.io/append?
+clojure.java.io/file-of
+clojure.java.io/utf8?
+java.io.BufferedWriter/-of-file
+java.io.File/-stream-path
+nil?
+vs.macros/defn-core

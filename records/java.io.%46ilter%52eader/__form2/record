@@ -1,0 +1,38 @@
+vs-record 1
+name java.io.FilterReader/__form2
+source src/java/io/FilterReader.vs
+span sha256:532585cbd10e666866bdfe7d0281988ff76ae126b8eedd29cd6ab8b6252e4a1f 956
+module meta meta.wasm sha256:40de70ca9da146efded974887a0a7f6583e49fbf0a128bfea12641f4620ef926 1397 kind=0
+leaf meta 0 "java.io.FilterReader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.io.Reader"
+leaf meta 5 "-readChars"
+leaf meta 6 "clo-e542d1552f358270"
+leaf meta 7 "-ready"
+leaf meta 8 "clo-079863f7a21cd36b"
+leaf meta 9 "read"
+leaf meta 10 "clo-29deffeefc9b8317"
+leaf meta 11 "clo-d67ffb49db75919c"
+leaf meta 12 "clo-725dcd920bd49b35"
+leaf meta 13 "cons"
+leaf meta 14 "make-arity-fn"
+leaf meta 15 "skip"
+leaf meta 16 "clo-5cf45a95227c41b0"
+leaf meta 17 "ready"
+leaf meta 18 "markSupported"
+leaf meta 19 "clo-24450f5402eefe91"
+leaf meta 20 "mark"
+leaf meta 21 "clo-79c7620ad523eaaa"
+leaf meta 22 "reset"
+leaf meta 23 "clo-c98be39ea94242af"
+leaf meta 24 "close"
+leaf meta 25 "clo-b83e9c60f47401c0"
+leaf meta 26 "vs.core/rt-kvmap-own"
+leaf meta 27 "zipmap"
+leaf meta 28 "vs.interop/register-class!"
+inline java.io.FilterReader/inner
+inline java.io.Reader/-read-chars
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

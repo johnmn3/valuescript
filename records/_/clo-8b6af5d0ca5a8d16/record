@@ -1,0 +1,18 @@
+vs-record 1
+name clo-8b6af5d0ca5a8d16
+source src/java/util/Vector.vs
+span sha256:8142ff167d32bd4a3fa6b19d6de723062243bc05c2b7e88991e7cf421b883df2 860
+module clo-8b6af5d0ca5a8d16 clo-8b6af5d0ca5a8d16.wasm sha256:d1c3d1f2899f43f7ad6b9bf81213addc0aebaa0e791ffe516adc2760a26c88d4 632 kind=1 cid=clo-8b6af5d0ca5a8d16 capc=0 argc=1 arity=65
+leaf clo-8b6af5d0ca5a8d16 0 "\x02:state"
+leaf clo-8b6af5d0ca5a8d16 1 "get"
+leaf clo-8b6af5d0ca5a8d16 2 "deref"
+leaf clo-8b6af5d0ca5a8d16 3 "\x02:items"
+leaf clo-8b6af5d0ca5a8d16 4 "vec"
+leaf clo-8b6af5d0ca5a8d16 5 "\x02:pos"
+leaf clo-8b6af5d0ca5a8d16 6 "atom"
+leaf clo-8b6af5d0ca5a8d16 7 "vs.core/rt-kvmap-own"
+leaf clo-8b6af5d0ca5a8d16 8 "\x02:vs-type"
+leaf clo-8b6af5d0ca5a8d16 9 "java.util.Enumeration"
+leaf clo-8b6af5d0ca5a8d16 10 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

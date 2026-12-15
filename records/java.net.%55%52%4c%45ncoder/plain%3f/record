@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URLEncoder/plain?
+source src/java/net/URLEncoder.vs
+span sha256:5cda9ea3805f3dd1c87d17fabb6cce3a8e39da37e150eac891cd19ad20824f8e 155
+module fn fn.wasm sha256:cf417a649e75ef28c175d4f3b1838455e40c9bdd4bc2ffecc54f27c3d9a407d6 1495 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

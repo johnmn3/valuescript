@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.GregorianCalendar/-zone?
+source src/java/util/GregorianCalendar.vs
+span sha256:8c594d444377ad12f5bbfbab5ac6ed830bffad06f9cef045d6a2a0a7c8f89f02 74
+module fn fn.wasm sha256:180493de9fee891ed2dbe7def320039142eef2f151f058e0dc20d7c360bbe82d 606 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "java.util.TimeZone"
+leaf fn 4 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

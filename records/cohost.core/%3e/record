@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/>
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:dfb8732763f446c406a13a385d4f9b1140334bf13d17a9e77c1ccaf9f67820b0 465
-module meta meta.wasm sha256:bbc09e027609015f9aa26f2f7f5b528b99008528131b2f1b2c46fd6b2f344d52 989 kind=0
+module meta meta.wasm sha256:d3d77285cc54a0d0a16c319de8043066724e58a093074b029e26494e406498fe 989 kind=0
 module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:0ea55bc0d14f7b7a7dd9369e6d146b0f961352e9a33ee8ae1ea01ec21388f864 530 kind=1 arity=66
 leaf meta 0 "cohost.core/>"
@@ -23,7 +23,7 @@ leaf meta 14 "list"
 leaf meta 15 "\x02:doc"
 leaf meta 16 "Returns non-nil if nums are in monotonically decreasing order,\x0a  otherwise false."
 leaf meta 17 "\x02:inline"
-leaf meta 18 "clo-839bdbc6da922b4c"
+leaf meta 18 "clo-8deff992b17a0ed2"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
 leaf meta 21 "merge"
@@ -31,4 +31,4 @@ leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "cohost.shim/Numbers-gt"
 leaf fn.1 1 "lookup-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

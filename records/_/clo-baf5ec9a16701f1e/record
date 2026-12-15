@@ -1,0 +1,8 @@
+vs-record 1
+name clo-baf5ec9a16701f1e
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
+module clo-baf5ec9a16701f1e clo-baf5ec9a16701f1e.wasm sha256:be5432cfe49c32e7495036462c5538615989ded9b4b62203f43fc830d6854d78 581 kind=1 cid=clo-baf5ec9a16701f1e capc=2 argc=0 arity=66
+leaf clo-baf5ec9a16701f1e 0 "clo-56931c8c7ec9cb78"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

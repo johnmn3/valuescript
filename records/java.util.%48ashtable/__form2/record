@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Hashtable/__form2
+source src/java/util/Hashtable.vs
+span sha256:3555272c41d512b0e4e4464852804f5e29b9047bd394d9099fca973d5a153ec6 41
+module meta meta.wasm sha256:dd2fa7b241c91df80728ce804f130454e62774159edc8f17ac1c3dcfd88430eb 481 kind=0
+leaf meta 0 "java.util.Hashtable/-m"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

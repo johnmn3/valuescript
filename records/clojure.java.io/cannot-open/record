@@ -1,0 +1,18 @@
+vs-record 1
+name clojure.java.io/cannot-open
+source src/clojure/java/io.vs
+span sha256:d0ae2947b3fa6415413eb29155d3c5d841b76714643e61553e869e67b9aaf225 128
+module fn fn.wasm sha256:e85a1d4ba92cb314bff18e64450d2450e360849b02711519b64223c67d6bd653 687 kind=1 arity=66
+leaf fn 0 "Cannot open <"
+leaf fn 1 "pr-str"
+leaf fn 2 "> as "
+leaf fn 3 "."
+leaf fn 4 "str"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.IllegalArgumentException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

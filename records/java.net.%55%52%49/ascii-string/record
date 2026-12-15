@@ -1,0 +1,13 @@
+vs-record 1
+name java.net.URI/ascii-string
+source src/java/net/URI.vs
+span sha256:7661f4eb22409a9c0aca2a688b4d5b7fc6e6658b47c56a1acd64f22899616002 896
+module fn fn.wasm sha256:648e5ecd511b00379948481f74d1c5cc911fe579cfb7bc70832416dab88cf26a 604 kind=1 arity=65
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-a2e0ec28026d7314"
+leaf fn 3 "seq"
+leaf fn 4 "map"
+leaf fn 5 "apply"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

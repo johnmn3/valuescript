@@ -1,0 +1,39 @@
+vs-record 1
+name java.util.Vector/-legacy
+source src/java/util/Vector.vs
+span sha256:8142ff167d32bd4a3fa6b19d6de723062243bc05c2b7e88991e7cf421b883df2 860
+module value value.wasm sha256:3ff41450030ba68b5b5b91887c9b861cd930218a58ae24a574c95a8948af4e89 1365 kind=2
+leaf value 0 "java.util.Vector/-legacy"
+leaf value 1 "addElement"
+leaf value 2 "clo-1387397e2f2269c4"
+leaf value 3 "elementAt"
+leaf value 4 "clo-29d2a387a1598618"
+leaf value 5 "firstElement"
+leaf value 6 "clo-249ee1aed81d19c7"
+leaf value 7 "lastElement"
+leaf value 8 "clo-03f553ed64a1ce7f"
+leaf value 9 "removeElement"
+leaf value 10 "clo-4a1430f2a4fdbfae"
+leaf value 11 "removeElementAt"
+leaf value 12 "clo-e3e25f67ac700310"
+leaf value 13 "insertElementAt"
+leaf value 14 "clo-a6b627c267b91e4b"
+leaf value 15 "setElementAt"
+leaf value 16 "clo-a1f7c225ffd64ff4"
+leaf value 17 "removeAllElements"
+leaf value 18 "clo-102a6649c4d99985"
+leaf value 19 "elements"
+leaf value 20 "clo-8b6af5d0ca5a8d16"
+leaf value 21 "capacity"
+leaf value 22 "clo-c230012fe2528907"
+leaf value 23 "vs.core/rt-kvmap-own"
+leaf value 24 "vs.core/rt-def-set!"
+inline java.util.AbstractList/-remove-at!
+inline java.util.AbstractList/-remove-element!
+inline java.util.AbstractList/-set-v!
+inline java.util.AbstractList/-v
+inline java.util.Enumeration/-over
+inline java.util.Vector/-m
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

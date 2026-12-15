@@ -1,0 +1,10 @@
+vs-record 1
+name clo-90101175e8326b61
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-90101175e8326b61 clo-90101175e8326b61.wasm sha256:a2e09e4f042bd29cbe5bd44d4a063ae07f6e72ff78fba79aea0431528a00235f 480 kind=1 cid=clo-90101175e8326b61 capc=0 argc=1 arity=65
+leaf clo-90101175e8326b61 0 "\x02:fragment"
+leaf clo-90101175e8326b61 1 "get"
+leaf clo-90101175e8326b61 2 "java.net.URI/-decode"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

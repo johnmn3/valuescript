@@ -1,0 +1,13 @@
+vs-record 1
+name java.nio.charset.CharacterCodingException/__form1
+source src/java/nio/charset/CharacterCodingException.vs
+span sha256:10255017d120b8552971103d94601bfd49377510fb7db03b31534b58bbe60d5a 109
+module meta meta.wasm sha256:ef1cddf89c13b96e3ac33a87b035c5dd794c959313b61828db085e4236aea0bf 574 kind=0
+leaf meta 0 "java.nio.charset.CharacterCodingException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.io.IOException"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

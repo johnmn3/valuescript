@@ -1,0 +1,31 @@
+vs-record 1
+name clo-f34ae411c77f9fe2
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-f34ae411c77f9fe2 clo-f34ae411c77f9fe2.wasm sha256:686bd4be91ac3285aa953a2106365382554858a38e2f0381af403300ac0742d1 1357 kind=1 cid=clo-f34ae411c77f9fe2 capc=0 argc=1 arity=65
+leaf clo-f34ae411c77f9fe2 0 "\x02:state"
+leaf clo-f34ae411c77f9fe2 1 "get"
+leaf clo-f34ae411c77f9fe2 2 "deref"
+leaf clo-f34ae411c77f9fe2 3 "\x02:pattern"
+leaf clo-f34ae411c77f9fe2 4 "^(?:"
+leaf clo-f34ae411c77f9fe2 5 "str"
+leaf clo-f34ae411c77f9fe2 6 ")"
+leaf clo-f34ae411c77f9fe2 7 "re-pattern"
+leaf clo-f34ae411c77f9fe2 8 "\x02:input"
+leaf clo-f34ae411c77f9fe2 9 "\x02:from"
+leaf clo-f34ae411c77f9fe2 10 "\x02:to"
+leaf clo-f34ae411c77f9fe2 11 "subs"
+leaf clo-f34ae411c77f9fe2 12 "re-find"
+leaf clo-f34ae411c77f9fe2 13 "\x02:cur"
+leaf clo-f34ae411c77f9fe2 14 "\x02:hit"
+leaf clo-f34ae411c77f9fe2 15 "assoc"
+leaf clo-f34ae411c77f9fe2 16 "reset!"
+leaf clo-f34ae411c77f9fe2 17 "string?"
+leaf clo-f34ae411c77f9fe2 18 "first"
+leaf clo-f34ae411c77f9fe2 19 "count"
+leaf clo-f34ae411c77f9fe2 20 "vs.core/rt-vec-lit"
+leaf clo-f34ae411c77f9fe2 21 "values-equal"
+leaf clo-f34ae411c77f9fe2 22 "\x02:next"
+leaf clo-f34ae411c77f9fe2 23 "java.util.regex.Matcher/-walk-of"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,28 @@
+vs-record 1
+name clo-22a9852af947de88
+source src/java/io/FileReader.vs
+span sha256:15239b46e401cffdd94361102d7f621e19577193658ccc532734668cbc698ba9 415
+module clo-22a9852af947de88 clo-22a9852af947de88.wasm sha256:4ba43ccde8d4c1c95b884b7f630cc4cac0a423d98ccb69b81eb7025cbedd9d48 1097 kind=1 cid=clo-22a9852af947de88 capc=0 argc=1 arity=65
+leaf clo-22a9852af947de88 0 "\x02:st"
+leaf clo-22a9852af947de88 1 "java.io.FileInputStream"
+leaf clo-22a9852af947de88 2 "vs.interop/construct"
+leaf clo-22a9852af947de88 3 "\x02:vs-type"
+leaf clo-22a9852af947de88 4 "java.lang.NullPointerException"
+leaf clo-22a9852af947de88 5 "\x02:message"
+leaf clo-22a9852af947de88 6 "\x02:cause"
+leaf clo-22a9852af947de88 7 "vs.core/rt-kvmap-own"
+leaf clo-22a9852af947de88 8 "throw-error"
+leaf clo-22a9852af947de88 9 "\x02:in"
+leaf clo-22a9852af947de88 10 "\x02:cs"
+leaf clo-22a9852af947de88 11 "java.io.UnsupportedEncodingException"
+leaf clo-22a9852af947de88 12 "java.nio.charset.Charset/-canonical"
+leaf clo-22a9852af947de88 13 "\x02:pending"
+leaf clo-22a9852af947de88 14 ""
+leaf clo-22a9852af947de88 15 "\x02:buf"
+leaf clo-22a9852af947de88 16 "\x02:eof"
+leaf clo-22a9852af947de88 17 "\x02:closed"
+leaf clo-22a9852af947de88 18 "atom"
+leaf clo-22a9852af947de88 19 "java.io.FileReader"
+leaf clo-22a9852af947de88 20 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

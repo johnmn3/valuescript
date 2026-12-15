@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.concurrent.TimeUnit/MILLISECONDS
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:6bdc3dc92d4e35123e3838331460ce2eb9c3271db1b2a0a63f413319960df1a2 51
+module value value.wasm sha256:ca6ba0692ca254b67c80c48e95b41b48018b4aebe19dbf1bad1147627f9b8817 660 kind=2
+leaf value 0 "java.util.concurrent.TimeUnit/MILLISECONDS"
+leaf value 1 "\x02:name"
+leaf value 2 "MILLISECONDS"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "\x02:nanos"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:vs-type"
+leaf value 7 "java.util.concurrent.TimeUnit"
+leaf value 8 "assoc"
+leaf value 9 "vs.core/rt-def-set!"
+inline java.util.concurrent.TimeUnit/-unit
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

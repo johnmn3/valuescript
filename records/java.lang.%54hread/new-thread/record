@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.Thread/new-thread
+source src/java/lang/Thread.vs
+span sha256:32df98719239068b36f724f12729aab11a7574ecc01f0268353f03356f836075 231
+module fn fn.wasm sha256:b4f63816c73b7ba7082a27eaf1b06fb870cb7b3ad57dc5bcd164bc9736657a2a 981 kind=1 arity=66
+leaf fn 0 "java.lang.Thread/ids"
+leaf fn 1 "lookup-value"
+leaf fn 2 "inc"
+leaf fn 3 "swap!"
+leaf fn 4 "\x02:id"
+leaf fn 5 "\x02:target"
+leaf fn 6 "\x02:name"
+leaf fn 7 "Thread-"
+leaf fn 8 "str"
+leaf fn 9 "\x02:run"
+leaf fn 10 "atom"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.lang.Thread"
+leaf fn 14 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

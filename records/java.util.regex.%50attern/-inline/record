@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.regex.Pattern/-inline
+source src/java/util/regex/Pattern.vs
+span sha256:2a6c82cfe6fdb3f5387b8b83d607d96e622b36c418a105c471194dec94fb3b05 348
+module fn fn.wasm sha256:0c07aab5f8e4c3f5a94c80b4ed09546efdf33dfd793fccc78157014c18d2eb82 1729 kind=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 ""
+leaf fn 2 "i"
+leaf fn 3 "m"
+leaf fn 4 "s"
+leaf fn 5 "x"
+leaf fn 6 "d"
+leaf fn 7 "u"
+leaf fn 8 "U"
+leaf fn 9 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

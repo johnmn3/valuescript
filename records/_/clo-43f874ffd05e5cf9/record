@@ -1,0 +1,14 @@
+vs-record 1
+name clo-43f874ffd05e5cf9
+source src/java/util/concurrent/atomic/AtomicReference.vs
+span sha256:4257dfb1c1d05e73468c673fd9a87679f7dfe9896f87a3855a583bbba1f95b96 1785
+module clo-43f874ffd05e5cf9 clo-43f874ffd05e5cf9.wasm sha256:9975f8478e84d5185a2bfa8c50e2ad339f4fb712486585806076af979d67ff87 695 kind=1 cid=clo-43f874ffd05e5cf9 capc=0 argc=2 arity=66
+leaf clo-43f874ffd05e5cf9 0 "clo-5711b69356269024"
+leaf clo-43f874ffd05e5cf9 1 "\x02:value"
+leaf clo-43f874ffd05e5cf9 2 "get"
+leaf clo-43f874ffd05e5cf9 3 "deref"
+leaf clo-43f874ffd05e5cf9 4 "reset!"
+leaf clo-43f874ffd05e5cf9 5 "vs.core/rt-vec-lit"
+leaf clo-43f874ffd05e5cf9 6 "first"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

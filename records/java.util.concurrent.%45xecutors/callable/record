@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.Executors/callable
+source src/java/util/concurrent/Executors.vs
+span sha256:6e50eaf101b78703864071e2bd4a8a97e98ab0c9d581915c430f3c75bc6833bd 213
+module fn fn.wasm sha256:55237b1840f66c2df26dd418f8c51f0945a22d0bf86d7008e1d443c260815e11 486 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:d3dce24ee8017a0537fe8c4eef22c025e827a641f45df4f9290416c436f20d31 537 kind=1 arity=66
+leaf fn 0 "java.util.concurrent.Executors/callable"
+leaf fn.1 0 "clo-80c664af06591860"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

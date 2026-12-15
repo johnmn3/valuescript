@@ -1,0 +1,10 @@
+vs-record 1
+name clo-02ee28c31122a94c
+source src/java/io/File.vs
+span sha256:565b100b865bf548f4b2183ea28c11ab77353627b0288c7e2e34149d5473bfa1 466
+module clo-02ee28c31122a94c clo-02ee28c31122a94c.wasm sha256:3933226a62f68cadda8c7e960da5272d114c447a05155c4439846677d5440b06 573 kind=1 cid=clo-02ee28c31122a94c capc=1 argc=0 arity=65
+leaf clo-02ee28c31122a94c 0 "string?"
+leaf clo-02ee28c31122a94c 1 "slurp"
+leaf clo-02ee28c31122a94c 2 "vs.interop/-slurp"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

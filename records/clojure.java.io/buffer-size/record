@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.java.io/buffer-size
+source src/clojure/java/io.vs
+span sha256:26dfcba5c1650659cb4c81e8fb41679dbeb444ae5da03e950ae91499cd5678af 60
+module fn fn.wasm sha256:754691493acb2e80948009b0e311a3f858b586ca44342cad50120583a897b356 551 kind=1 arity=65
+leaf fn 0 "\x02:buffer-size"
+leaf fn 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

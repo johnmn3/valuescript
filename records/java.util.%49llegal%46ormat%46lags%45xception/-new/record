@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.IllegalFormatFlagsException/-new
+source src/java/util/IllegalFormatFlagsException.vs
+span sha256:00dde83006683bec932ecd4eba8458109bcab481fd605ce164b844e6e2fd8a54 196
+module fn fn.wasm sha256:a0f9e8bf109e5bbe848c52602a7b629111033d091f41b22551c59ad0f7f78dd6 642 kind=1 arity=65
+leaf fn 0 "Flags = '"
+leaf fn 1 "'"
+leaf fn 2 "str"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.util.IllegalFormatFlagsException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "\x02:flags"
+leaf fn 9 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,18 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/values
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:f97c08f20e5a52b6d8583b99c743e76a2ef6c9e6c8db359f74c7024fca140ca2 106
+module fn fn.wasm sha256:2500b431cb940969eb54e2d14029f412125c006b55ed85f72baa2f4c7b37525c 965 kind=1 arity=64
+leaf fn 0 "java.nio.file.StandardOpenOption/READ"
+leaf fn 1 "lookup-value"
+leaf fn 2 "java.nio.file.StandardOpenOption/WRITE"
+leaf fn 3 "java.nio.file.StandardOpenOption/APPEND"
+leaf fn 4 "java.nio.file.StandardOpenOption/TRUNCATE_EXISTING"
+leaf fn 5 "java.nio.file.StandardOpenOption/CREATE"
+leaf fn 6 "java.nio.file.StandardOpenOption/CREATE_NEW"
+leaf fn 7 "java.nio.file.StandardOpenOption/DELETE_ON_CLOSE"
+leaf fn 8 "java.nio.file.StandardOpenOption/SPARSE"
+leaf fn 9 "java.nio.file.StandardOpenOption/SYNC"
+leaf fn 10 "java.nio.file.StandardOpenOption/DSYNC"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

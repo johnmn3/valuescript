@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.DuplicateFormatFlagsException/__form1
+source src/java/util/DuplicateFormatFlagsException.vs
+span sha256:f722c16a4cebf7856a394e813113492c63475332ad40ed60c4813d0729d56916 198
+module meta meta.wasm sha256:4e6e61e04a4284750d0d758bdd5bc3c894c1aae685899a62d26b7451d698aff4 503 kind=0
+leaf meta 0 "java.util.DuplicateFormatFlagsException/-new"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

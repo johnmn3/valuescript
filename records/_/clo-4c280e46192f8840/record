@@ -1,0 +1,25 @@
+vs-record 1
+name clo-4c280e46192f8840
+source src/java/io/OutputStreamWriter.vs
+span sha256:509cbff2bc27cd18fe4cff58c4b04098d1a4254422a7ee9b7fa18039ccf037d1 405
+module clo-4c280e46192f8840 clo-4c280e46192f8840.wasm sha256:86cf619695a5bcd4dadbacc96e8bf26fc5ba72273de0aae4524c86d46b3eb949 1218 kind=1 cid=clo-4c280e46192f8840 capc=0 argc=2 arity=66
+leaf clo-4c280e46192f8840 0 "\x02:vs-type"
+leaf clo-4c280e46192f8840 1 "java.lang.NullPointerException"
+leaf clo-4c280e46192f8840 2 "\x02:message"
+leaf clo-4c280e46192f8840 3 "charsetName"
+leaf clo-4c280e46192f8840 4 "\x02:cause"
+leaf clo-4c280e46192f8840 5 "vs.core/rt-kvmap-own"
+leaf clo-4c280e46192f8840 6 "throw-error"
+leaf clo-4c280e46192f8840 7 "\x02:st"
+leaf clo-4c280e46192f8840 8 "\x02:out"
+leaf clo-4c280e46192f8840 9 "\x02:cs"
+leaf clo-4c280e46192f8840 10 "java.io.UnsupportedEncodingException"
+leaf clo-4c280e46192f8840 11 "java.nio.charset.Charset/-canonical"
+leaf clo-4c280e46192f8840 12 "\x02:parts"
+leaf clo-4c280e46192f8840 13 "\x02:n"
+leaf clo-4c280e46192f8840 14 "\x02:closed"
+leaf clo-4c280e46192f8840 15 "atom"
+leaf clo-4c280e46192f8840 16 "java.io.OutputStreamWriter"
+leaf clo-4c280e46192f8840 17 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

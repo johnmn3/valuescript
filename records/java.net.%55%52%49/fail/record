@@ -1,0 +1,17 @@
+vs-record 1
+name java.net.URI/fail
+source src/java/net/URI.vs
+span sha256:06f3e495cbead061ceff61bbc14eca939a2e5895439d7b85b3b17136e318d49e 106
+module fn fn.wasm sha256:e58de94b06fd065523f05a7485d00e7e2454cac7f257df0dbb2f119600f3f483 1363 kind=1 arity=67
+leaf fn 0 "java.net.URISyntaxException"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "vs.core/rt-map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "charCodeAt"
+leaf fn 6 "vs.interop/invoke"
+leaf fn 7 "vs.interop/construct"
+leaf fn 8 "throw-error"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

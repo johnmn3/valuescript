@@ -1,0 +1,39 @@
+vs-record 1
+name java.net.URL/-of
+source src/java/net/URL.vs
+span sha256:6b3218c7ca75ad68aea36e01085d238e697f2b9faf2b2be07ee60efee3bb5e02 985
+module fn fn.wasm sha256:bf98e61e22f080605d08cd74c7cda42072af9f05c75238eb755b2f050a2bd070 3205 kind=1 arity=68
+leaf fn 0 "clojure.string/lower-case"
+leaf fn 1 ":"
+leaf fn 2 "clojure.string/index-of"
+leaf fn 3 "["
+leaf fn 4 "clojure.string/starts-with?"
+leaf fn 5 "]"
+leaf fn 6 "str"
+leaf fn 7 "#"
+leaf fn 8 "subs"
+leaf fn 9 "?"
+leaf fn 10 "clojure.string/last-index-of"
+leaf fn 11 "Invalid port number :"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.net.MalformedURLException"
+leaf fn 14 "\x02:message"
+leaf fn 15 "\x02:cause"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "throw-error"
+leaf fn 18 "java.net.URL/-handlers"
+leaf fn 19 "lookup-value"
+leaf fn 20 "contains?"
+leaf fn 21 "unknown protocol: "
+leaf fn 22 "java.net.URL"
+leaf fn 23 "\x02:protocol"
+leaf fn 24 "\x02:host"
+leaf fn 25 "\x02:port"
+leaf fn 26 "\x02:authority"
+leaf fn 27 "values-equal"
+leaf fn 28 "\x02:user-info"
+leaf fn 29 "\x02:upath"
+leaf fn 30 "\x02:query"
+leaf fn 31 "\x02:ref"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

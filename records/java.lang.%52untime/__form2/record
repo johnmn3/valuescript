@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Runtime/__form2
+source src/java/lang/Runtime.vs
+span sha256:7bc510396fd9000c6ed79220cbd06bd76e2b3dd45bf5c8b8be9e69eee9221314 32
+module meta meta.wasm sha256:ec36c6c0396d6de235527d1ff297b35df133a863f9678b4ae35c0cbdcf50678d 487 kind=0
+leaf meta 0 "java.lang.Runtime/getRuntime"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,30 @@
+vs-record 1
+name clo-d841f3b29e2aebbb
+source src/java/io/ByteArrayInputStream.vs
+span sha256:54f0813d91c3c921dc562f10ff4993a13cc7117afb3f6bed59eccc945c08ba39 612
+module clo-d841f3b29e2aebbb clo-d841f3b29e2aebbb.wasm sha256:49593cf4226aa347fbffc1c0b44cf7bacd89430a6c31899378dda9a95f24f0f6 1315 kind=1 cid=clo-d841f3b29e2aebbb capc=0 argc=3 arity=67
+leaf clo-d841f3b29e2aebbb 0 "string?"
+leaf clo-d841f3b29e2aebbb 1 "\x02:vs-type"
+leaf clo-d841f3b29e2aebbb 2 "java.lang.NullPointerException"
+leaf clo-d841f3b29e2aebbb 3 "\x02:message"
+leaf clo-d841f3b29e2aebbb 4 "byte array is null"
+leaf clo-d841f3b29e2aebbb 5 "\x02:cause"
+leaf clo-d841f3b29e2aebbb 6 "vs.core/rt-kvmap-own"
+leaf clo-d841f3b29e2aebbb 7 "throw-error"
+leaf clo-d841f3b29e2aebbb 8 "bytes"
+leaf clo-d841f3b29e2aebbb 9 "lookup-value"
+leaf clo-d841f3b29e2aebbb 10 "byte"
+leaf clo-d841f3b29e2aebbb 11 "map"
+leaf clo-d841f3b29e2aebbb 12 "apply"
+leaf clo-d841f3b29e2aebbb 13 "\x02:st"
+leaf clo-d841f3b29e2aebbb 14 "\x02:buf"
+leaf clo-d841f3b29e2aebbb 15 "\x02:pos"
+leaf clo-d841f3b29e2aebbb 16 "\x02:mark"
+leaf clo-d841f3b29e2aebbb 17 "\x02:count"
+leaf clo-d841f3b29e2aebbb 18 "count"
+leaf clo-d841f3b29e2aebbb 19 "min"
+leaf clo-d841f3b29e2aebbb 20 "atom"
+leaf clo-d841f3b29e2aebbb 21 "java.io.ByteArrayInputStream"
+leaf clo-d841f3b29e2aebbb 22 "assoc"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

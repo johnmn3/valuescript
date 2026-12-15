@@ -1,0 +1,20 @@
+vs-record 1
+name clo-0824cac8acb7f321
+source src/java/util/Optional.vs
+span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
+module clo-0824cac8acb7f321 clo-0824cac8acb7f321.wasm sha256:95ff3be49479d7f28e6a7d32b0fb4a0a9e4246801eb333bec7d8d9f0ff4bdaa7 1098 kind=1 cid=clo-0824cac8acb7f321 capc=0 argc=2 arity=66
+leaf clo-0824cac8acb7f321 0 "\x02:present"
+leaf clo-0824cac8acb7f321 1 "get"
+leaf clo-0824cac8acb7f321 2 "true?"
+leaf clo-0824cac8acb7f321 3 "\x02:value"
+leaf clo-0824cac8acb7f321 4 "fn?"
+leaf clo-0824cac8acb7f321 5 "apply"
+leaf clo-0824cac8acb7f321 6 "vs.interop/invoke"
+leaf clo-0824cac8acb7f321 7 "java.util.Optional/-none"
+leaf clo-0824cac8acb7f321 8 "lookup-value"
+leaf clo-0824cac8acb7f321 9 "vs.core/rt-kvmap-own"
+leaf clo-0824cac8acb7f321 10 "\x02:vs-type"
+leaf clo-0824cac8acb7f321 11 "java.util.Optional"
+leaf clo-0824cac8acb7f321 12 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

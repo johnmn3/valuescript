@@ -1,0 +1,35 @@
+vs-record 1
+name clo-775304c8fe172c44
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-775304c8fe172c44 clo-775304c8fe172c44.wasm sha256:8672b90b575170a6a62315195be86423c457a44aa83d32f1e826b62e52807dfc 1629 kind=1 cid=clo-775304c8fe172c44 capc=0 argc=3 arity=67
+leaf clo-775304c8fe172c44 0 "\x02:state"
+leaf clo-775304c8fe172c44 1 "get"
+leaf clo-775304c8fe172c44 2 "deref"
+leaf clo-775304c8fe172c44 3 "\x02:input"
+leaf clo-775304c8fe172c44 4 "count"
+leaf clo-775304c8fe172c44 5 "less-than"
+leaf clo-775304c8fe172c44 6 "greater-than"
+leaf clo-775304c8fe172c44 7 "\x02:vs-type"
+leaf clo-775304c8fe172c44 8 "java.lang.IndexOutOfBoundsException"
+leaf clo-775304c8fe172c44 9 "\x02:message"
+leaf clo-775304c8fe172c44 10 "start"
+leaf clo-775304c8fe172c44 11 "\x02:cause"
+leaf clo-775304c8fe172c44 12 "vs.core/rt-kvmap-own"
+leaf clo-775304c8fe172c44 13 "throw-error"
+leaf clo-775304c8fe172c44 14 "end"
+leaf clo-775304c8fe172c44 15 "start > end"
+leaf clo-775304c8fe172c44 16 "\x02:pattern"
+leaf clo-775304c8fe172c44 17 "\x02:from"
+leaf clo-775304c8fe172c44 18 "\x02:to"
+leaf clo-775304c8fe172c44 19 "\x02:walk"
+leaf clo-775304c8fe172c44 20 "\x02:next"
+leaf clo-775304c8fe172c44 21 "\x02:cur"
+leaf clo-775304c8fe172c44 22 "\x02:append"
+leaf clo-775304c8fe172c44 23 "\x02:hit"
+leaf clo-775304c8fe172c44 24 "\x02:transparent"
+leaf clo-775304c8fe172c44 25 "\x02:anchoring"
+leaf clo-775304c8fe172c44 26 "assoc"
+leaf clo-775304c8fe172c44 27 "reset!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,14 @@
+vs-record 1
+name java.net.URI/resolve-path
+source src/java/net/URI.vs
+span sha256:39315dab2238dc8e49c21c358ecff8a6173a570c7ed8bc4ffed7ee9b202cfedc 341
+module fn fn.wasm sha256:01e4cf1cdfd077bd160926aae0fe733e0fe728334ded0c781375a4aee516ab6a 1613 kind=1 arity=67
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/last-index-of"
+leaf fn 2 ""
+leaf fn 3 "values-equal"
+leaf fn 4 "subs"
+leaf fn 5 "str"
+leaf fn 6 "java.net.URI/-normalize-path"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

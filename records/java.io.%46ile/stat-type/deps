@@ -1,0 +1,4 @@
+get
+java.io.File/-hstat
+number?
+vs.macros/defn-core

@@ -1,0 +1,41 @@
+vs-record 1
+name clo-3e37684f95eca522
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
+module clo-3e37684f95eca522 clo-3e37684f95eca522.wasm sha256:e7280c849625f223828431c33e45f0f7e5d4f9458501d9fb7eba9b1c37a31ed9 2694 kind=1 cid=clo-3e37684f95eca522 capc=0 argc=3 arity=67
+leaf clo-3e37684f95eca522 0 "cohost.core/str"
+leaf clo-3e37684f95eca522 1 "lookup-value"
+leaf clo-3e37684f95eca522 2 "vec__"
+leaf clo-3e37684f95eca522 3 "cohost.shim/id-counter"
+leaf clo-3e37684f95eca522 4 "vs.core/num-inc"
+leaf clo-3e37684f95eca522 5 "swap!"
+leaf clo-3e37684f95eca522 6 "symbol"
+leaf clo-3e37684f95eca522 7 "seq__"
+leaf clo-3e37684f95eca522 8 "first__"
+leaf clo-3e37684f95eca522 9 "\x01&"
+leaf clo-3e37684f95eca522 10 "vs.core/rt-vec-lit"
+leaf clo-3e37684f95eca522 11 "vs.core/rt-setof-own"
+leaf clo-3e37684f95eca522 12 "cohost.core/some"
+leaf clo-3e37684f95eca522 13 "cohost.core/conj"
+leaf clo-3e37684f95eca522 14 "cohost.core/list"
+leaf clo-3e37684f95eca522 15 "\x01cohost.core\x00seq"
+leaf clo-3e37684f95eca522 16 "cohost.core/seq"
+leaf clo-3e37684f95eca522 17 "cohost.core/first"
+leaf clo-3e37684f95eca522 18 "cohost.core/="
+leaf clo-3e37684f95eca522 19 "cohost.core/next"
+leaf clo-3e37684f95eca522 20 "clo-28f2a294d11c7781"
+leaf clo-3e37684f95eca522 21 "\x02:as"
+leaf clo-3e37684f95eca522 22 "\x02:else"
+leaf clo-3e37684f95eca522 23 "cohost.shim/new-Exception"
+leaf clo-3e37684f95eca522 24 "Unsupported binding form, only :as can follow & parameter"
+leaf clo-3e37684f95eca522 25 "throw-error"
+leaf clo-3e37684f95eca522 26 "\x01cohost.core\x00first"
+leaf clo-3e37684f95eca522 27 "list"
+leaf clo-3e37684f95eca522 28 "concat"
+leaf clo-3e37684f95eca522 29 "seq"
+leaf clo-3e37684f95eca522 30 "\x01cohost.core\x00next"
+leaf clo-3e37684f95eca522 31 "apply"
+leaf clo-3e37684f95eca522 32 "\x01cohost.core\x00nth"
+leaf clo-3e37684f95eca522 33 "cohost.shim/Numbers-inc"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

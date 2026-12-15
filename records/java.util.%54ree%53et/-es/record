@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.TreeSet/-es
+source src/java/util/TreeSet.vs
+span sha256:ce43d5fee48e09558ef45cb06c876577947c4e1a8b833ba37bd5f2415e538480 41
+module fn fn.wasm sha256:529687512558a78b8dc4ab2ddbcc97169eb529e34466edbfb2cca25ee3a37128 478 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:es"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

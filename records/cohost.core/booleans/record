@@ -7,4 +7,4 @@ module fn fn.wasm sha256:bb38ff92c10ee0557e6bde820b40c2ba2a05aa2ee02b2175f8e45ad
 leaf fn 0 "cohost.shim/Numbers-booleans"
 leaf fn 1 "lookup-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-d8bcc390e2281720
+source src/java/io/File.vs
+span sha256:7f7b9895deff6d2a22905c08313f37f0d04c2985a6881d2636c2c7ab65318785 345
+module clo-d8bcc390e2281720 clo-d8bcc390e2281720.wasm sha256:b60d6e8c53a88343d065d56a5a79eac7cec5b75d7f5ca5ba4b9414462bb6ad5b 449 kind=1 cid=clo-d8bcc390e2281720 capc=0 argc=1 arity=65
+leaf clo-d8bcc390e2281720 0 ""
+leaf clo-d8bcc390e2281720 1 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,32 @@
+vs-record 1
+name java.util.LinkedList/-remove-last-occurrence!
+source src/java/util/LinkedList.vs
+span sha256:2aa81b45b44b835ca9fb2531339322c55bc3b8f3ad2840d5ba9b425cc2973070 243
+module fn fn.wasm sha256:27110b422618dada5343fbadd30dfd0ae19a7db8bcd19d178cca8bc6b1743e4f 2074 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "vs.interop/class-name-of"
+leaf fn 6 "#"
+leaf fn 7 "equals"
+leaf fn 8 "str"
+leaf fn 9 "vs.interop/-methods"
+leaf fn 10 "lookup-value"
+leaf fn 11 "contains?"
+leaf fn 12 "vs.interop/find-method*"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "values-equal"
+leaf fn 19 "true?"
+leaf fn 20 "subvec"
+leaf fn 21 "concat"
+leaf fn 22 "vec"
+leaf fn 23 "reset!"
+leaf fn 24 "vs.core/rt-drop-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.TreeMap/-last-key
+source src/java/util/TreeMap.vs
+span sha256:0780ed25a38306dc6ce056c7fc651a05be36aefef496a83d70c651ab37d2e375 132
+module fn fn.wasm sha256:b0949edaf9a7b735943c031878ef239ffc25f5bbb048edc8b0f69764a5065c2f 779 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:es"
+leaf fn 4 "empty?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.util.NoSuchElementException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "peek"
+leaf fn 12 "first"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.UnknownFormatConversionException/__form1
+source src/java/util/UnknownFormatConversionException.vs
+span sha256:1d5393fb6184ded724fc5eff18c05d8a783130e5a60748ed1f1625db3fd05b70 211
+module meta meta.wasm sha256:f23ff43697a7886ad39866ec5d10ef39065bb05efa88cbf6c281a02bf9e841c7 506 kind=0
+leaf meta 0 "java.util.UnknownFormatConversionException/-new"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

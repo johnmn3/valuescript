@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/DST_OFFSET
+source src/java/util/Calendar.vs
+span sha256:a66a88c5b6590a7d4fa4fb0bcd131119cbf73291122c68288533dac7abbe8a3e 19
+module value value.wasm sha256:c9154bea6108d230b595f585fa21e4936d44ecba5228be47f374896d2ae34538 467 kind=2
+leaf value 0 "java.util.Calendar/DST_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

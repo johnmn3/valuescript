@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardCopyOption/ATOMIC_MOVE
+source src/java/nio/file/StandardCopyOption.vs
+span sha256:c69be62825c0eae2eb3d4a7c74bf70a8bb337b25cb416ec13a45bf88fd780af5 94
+module value value.wasm sha256:dfeafc5d1fb6a6324bf00fd77955c389a7c6bb53dbb2b48d39cb63ba046fef13 621 kind=2
+leaf value 0 "java.nio.file.StandardCopyOption/ATOMIC_MOVE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardCopyOption"
+leaf value 5 "ATOMIC_MOVE"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

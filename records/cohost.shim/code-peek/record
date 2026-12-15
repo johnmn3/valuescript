@@ -3,7 +3,7 @@ name cohost.shim/code-peek
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ae18bc631015fc09ae3580606bef010acf65c54933f23e7d6c0a54cafeecf2d9 103
 module meta meta.wasm sha256:032b971b76298fe2cdac0b8b0ec717a728ac8df5485367ff740bc8c4bb077fa3 796 kind=0
-module fn fn.wasm sha256:2ebd43b8e0e48675ca523034a2f366f8678c1602667505b7433ac8948ab582d5 3169 kind=1 arity=65
+module fn fn.wasm sha256:e89ec112f4e838f5c35a9c1dee9a71099633d141c5f33b1de29fb2e9b7bb5069 3254 kind=1 arity=65
 leaf meta 0 "cohost.shim/code-peek"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,8 +51,12 @@ leaf fn 27 "\x02:state"
 leaf fn 28 "update"
 leaf fn 29 "\x02:buf"
 leaf fn 30 "vs.interop/java-str"
-leaf fn 31 "swap!"
-leaf fn 32 "vs.core/rt-drop-own"
+leaf fn 31 "make-fn-value"
+leaf fn 32 "make-variadic-fn"
+leaf fn 33 "cons"
+leaf fn 34 "seq-rest"
+leaf fn 35 "swap!"
+leaf fn 36 "vs.core/rt-drop-own"
 inline cohost.io/unread!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

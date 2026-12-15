@@ -1,0 +1,15 @@
+vs-record 1
+name clojure.java.io/jstr
+source src/clojure/java/io.vs
+span sha256:cfe79c94a1708d8ea8df66ace318636fcdb1998bb2bbfb6c6127005af900e69e 41
+module fn fn.wasm sha256:2d50b9ebf5c5d2f41b80f4c56893b2790c4a1d18d5a6f4d4ab0e722f723ae9a9 983 kind=1 arity=65
+leaf fn 0 "null"
+leaf fn 1 "string?"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "toString"
+leaf fn 6 "vs.interop/invoke"
+leaf fn 7 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

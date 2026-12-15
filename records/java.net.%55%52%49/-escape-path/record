@@ -1,0 +1,14 @@
+vs-record 1
+name java.net.URI/-escape-path
+source src/java/net/URI.vs
+span sha256:a51ce73b551c173a4bcbda1155662d2213aed28180eb2d72cb3b502e317d9403 395
+module fn fn.wasm sha256:6a895a3ea3c5210be8c655d6667bb3c6975ce7ca91f718c935384537960769a1 623 kind=1 arity=65
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-f7f70fec1f6ccf7e"
+leaf fn 3 "count"
+leaf fn 4 "range"
+leaf fn 5 "map"
+leaf fn 6 "apply"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

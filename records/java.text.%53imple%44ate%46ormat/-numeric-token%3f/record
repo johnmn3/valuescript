@@ -1,0 +1,16 @@
+vs-record 1
+name java.text.SimpleDateFormat/-numeric-token?
+source src/java/text/SimpleDateFormat.vs
+span sha256:6afaffc0424e8057a5b7f7eed45f902ac0ae4f58cdac9a193af3c442de218955 211
+module fn fn.wasm sha256:07ed78b9e7a363a53d5dbc61d223e045da7788308f6359886c20049c96759635 1127 kind=1 arity=65
+leaf fn 0 "first"
+leaf fn 1 "\x02:field"
+leaf fn 2 "values-equal"
+leaf fn 3 "nth"
+leaf fn 4 "yYdDFwWHkKhmsSu"
+leaf fn 5 "clojure.string/index-of"
+leaf fn 6 "M"
+leaf fn 7 "L"
+leaf fn 8 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

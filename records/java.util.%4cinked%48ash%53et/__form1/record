@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.LinkedHashSet/__form1
+source src/java/util/LinkedHashSet.vs
+span sha256:2821a632b3bdc0ae978d5060930b1e65ca5a61f9a1615459f7008499f35bd8a4 124
+module meta meta.wasm sha256:212a19498e00d5eeaed107eb86e65ea59f952ebefec07a83ca72c3495ebfce12 487 kind=0
+leaf meta 0 "java.util.LinkedHashSet/-end"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

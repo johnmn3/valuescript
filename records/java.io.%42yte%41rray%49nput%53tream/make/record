@@ -1,0 +1,19 @@
+vs-record 1
+name java.io.ByteArrayInputStream/make
+source src/java/io/ByteArrayInputStream.vs
+span sha256:880a488be73c0e0e05ae4f303f44025c45431ab9a4f952659878b806e06c105c 167
+module fn fn.wasm sha256:57d465f85f08b7980367dfcc2be0afd943e46750a1d2c7b64e0c722a8648b23f 837 kind=1 arity=67
+leaf fn 0 "\x02:st"
+leaf fn 1 "\x02:buf"
+leaf fn 2 "\x02:pos"
+leaf fn 3 "\x02:mark"
+leaf fn 4 "\x02:count"
+leaf fn 5 "count"
+leaf fn 6 "min"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "atom"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "java.io.ByteArrayInputStream"
+leaf fn 11 "assoc"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

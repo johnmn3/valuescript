@@ -1,0 +1,31 @@
+vs-record 1
+name java.nio.file.Files/walk
+source src/java/nio/file/Files.vs
+span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
+module fn fn.wasm sha256:53857fdebe41736effbe28347a0f56cb7c0d18ab008ce3892cef6f3fd5cde68c 479 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:da111082708ff8d8dfb19f5de93fc559cf2e7b0799227709bda45789656d88ff 490 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:63917705a3cdd97a8ef06ac8961de9473a7e4465424d2191ea423f0d203c96cf 1752 kind=1 arity=67
+leaf fn 0 "java.nio.file.Files/walk"
+leaf fn.1 0 "java.nio.file.Files/walk"
+leaf fn.2 0 "clo-1b205fac29ffcedd"
+leaf fn.2 1 "map?"
+leaf fn.2 2 "sun.nio.fs.UnixPath"
+leaf fn.2 3 "\x02:vs-type"
+leaf fn.2 4 "get"
+leaf fn.2 5 "values-equal"
+leaf fn.2 6 "string?"
+leaf fn.2 7 "java.nio.file.Path/-normalize"
+leaf fn.2 8 "\x02:path"
+leaf fn.2 9 "vs.core/rt-kvmap-own"
+leaf fn.2 10 "java.io.File"
+leaf fn.2 11 "java.lang.NullPointerException"
+leaf fn.2 12 "\x02:message"
+leaf fn.2 13 "path is null"
+leaf fn.2 14 "\x02:cause"
+leaf fn.2 15 "throw-error"
+leaf fn.2 16 "vs.interop/class-name-of"
+leaf fn.2 17 " cannot be cast to class java.nio.file.Path"
+leaf fn.2 18 "str"
+leaf fn.2 19 "java.lang.ClassCastException"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

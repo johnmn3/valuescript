@@ -6,4 +6,4 @@ module clo-6332abce56e16569 clo-6332abce56e16569.wasm sha256:5e2cafc55f5d2b72398
 leaf clo-6332abce56e16569 0 "cohost.core/conj"
 leaf clo-6332abce56e16569 1 "lookup-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

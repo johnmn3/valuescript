@@ -1,0 +1,8 @@
+vs-record 1
+name clo-23ff7388822f6909
+source src/java/util/Properties.vs
+span sha256:843e0e1d413abc30ad9657a2850e2faff417f4f32c09792dd31f8744f04e3526 899
+module clo-23ff7388822f6909 clo-23ff7388822f6909.wasm sha256:bdff9a3a51aa2f5cc472b2af9ea8b9306a3f92ec640b4eda260b3ed3ad45c89f 456 kind=1 cid=clo-23ff7388822f6909 capc=0 argc=1 arity=65
+leaf clo-23ff7388822f6909 0 "java.util.Properties/-names"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

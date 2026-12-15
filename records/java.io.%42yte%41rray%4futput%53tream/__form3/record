@@ -1,0 +1,42 @@
+vs-record 1
+name java.io.ByteArrayOutputStream/__form3
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:be9c47b9d60c0a33f0834923355c8c8939f6fc1ff2f143d087c1a826c94f6504 1085
+module meta meta.wasm sha256:4c98b47c5efe8b8bfdea105bafeefa6ed0661d2a409611cbc3f78c54de558216 1455 kind=0
+leaf meta 0 "java.io.ByteArrayOutputStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.OutputStream"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-20642ecdd8bc680a"
+leaf meta 6 "clo-573c6c4e66cd76d9"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "-writeBytes"
+leaf meta 11 "clo-a1017835e4f8c33d"
+leaf meta 12 "writeBytes"
+leaf meta 13 "clo-6315e3581304fd38"
+leaf meta 14 "toByteArray"
+leaf meta 15 "clo-a0bfb1e53391ea3a"
+leaf meta 16 "size"
+leaf meta 17 "clo-8059a4e9a65ebb10"
+leaf meta 18 "reset"
+leaf meta 19 "clo-5b9f1caaf149a409"
+leaf meta 20 "toString"
+leaf meta 21 "clo-9717700893ab16f9"
+leaf meta 22 "clo-a079f545cf9c5d0e"
+leaf meta 23 "writeTo"
+leaf meta 24 "clo-aaaaccf68a94c45c"
+leaf meta 25 "close"
+leaf meta 26 "clo-fbc315dde97e9c86"
+leaf meta 27 "vs.core/rt-kvmap-own"
+leaf meta 28 "vs.interop/register-class!"
+inline java.io.ByteArrayOutputStream/-bytes
+inline java.io.ByteArrayOutputStream/make
+inline java.io.OutputStream/-st
+inline java.io.OutputStream/-write
+inline java.nio.charset.Charset/-decode
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

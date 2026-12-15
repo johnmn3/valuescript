@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b5d8480c3636e948
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-b5d8480c3636e948 clo-b5d8480c3636e948.wasm sha256:f6572cb75113c547fcc306a127a77be1c5b523fa042875270a04752d1590ef5f 477 kind=1 cid=clo-b5d8480c3636e948 capc=0 argc=1 arity=65
+leaf clo-b5d8480c3636e948 0 "\x02:query"
+leaf clo-b5d8480c3636e948 1 "get"
+leaf clo-b5d8480c3636e948 2 "java.net.URI/-decode"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

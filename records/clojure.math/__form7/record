@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form7
+source src/clojure/math.vs
+span sha256:d8090f449018d89e6adf4e0c7bf7cb84207eb05693b7557d3e3acab1703e1a8c 35
+module meta meta.wasm sha256:dfd7de727a893e50ed546c51006a5845b671d6975bfc0858cd6adb557c050f58 476 kind=0
+leaf meta 0 "clojure.math/acos"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

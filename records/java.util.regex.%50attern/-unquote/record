@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.regex.Pattern/-unquote
+source src/java/util/regex/Pattern.vs
+span sha256:616684a4f424b65c9f1e9c1542afb4fcc583930646eb4e77dbcbd65e80ea0b8e 716
+module fn fn.wasm sha256:90132ce6b864c4c257bac107dd4f57cd06ce757632303249a45ebb50f0ca8165 2599 kind=1 arity=65
+leaf fn 0 "\\Q"
+leaf fn 1 "clojure.string/index-of"
+leaf fn 2 ""
+leaf fn 3 "count"
+leaf fn 4 "subs"
+leaf fn 5 "\\"
+leaf fn 6 "values-equal"
+leaf fn 7 "less-than"
+leaf fn 8 "Q"
+leaf fn 9 "\\E"
+leaf fn 10 "java.util.regex.Pattern/-escape-text"
+leaf fn 11 "str"
+leaf fn 12 "min"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

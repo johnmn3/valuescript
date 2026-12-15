@@ -1,0 +1,13 @@
+vs-record 1
+name clo-ae22501fb9097384
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-ae22501fb9097384 clo-ae22501fb9097384.wasm sha256:05283378fa05011a802cb2201da89c2944871e24c558002c3e77dcd0941eb946 550 kind=1 cid=clo-ae22501fb9097384 capc=0 argc=2 arity=66
+leaf clo-ae22501fb9097384 0 "\x02:buf"
+leaf clo-ae22501fb9097384 1 "get"
+leaf clo-ae22501fb9097384 2 "deref"
+leaf clo-ae22501fb9097384 3 "char"
+leaf clo-ae22501fb9097384 4 "str"
+leaf clo-ae22501fb9097384 5 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

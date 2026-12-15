@@ -1,0 +1,31 @@
+vs-record 1
+name clo-cd42f6e2c9476f8c
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:5df45e08340920244a9c3039584f214e2708172075c52f983a4a41849b4f51dc 1690
+module clo-cd42f6e2c9476f8c clo-cd42f6e2c9476f8c.wasm sha256:932f16dc4b99847c97818f780ccdfca9b552703fc3b27621fef8ab41d34159ab 1287 kind=1 cid=clo-cd42f6e2c9476f8c capc=0 argc=4 arity=68
+leaf clo-cd42f6e2c9476f8c 0 "\x02:st"
+leaf clo-cd42f6e2c9476f8c 1 "get"
+leaf clo-cd42f6e2c9476f8c 2 "deref"
+leaf clo-cd42f6e2c9476f8c 3 "\x02:closed"
+leaf clo-cd42f6e2c9476f8c 4 "\x02:vs-type"
+leaf clo-cd42f6e2c9476f8c 5 "java.io.IOException"
+leaf clo-cd42f6e2c9476f8c 6 "\x02:message"
+leaf clo-cd42f6e2c9476f8c 7 "Stream closed"
+leaf clo-cd42f6e2c9476f8c 8 "\x02:cause"
+leaf clo-cd42f6e2c9476f8c 9 "vs.core/rt-kvmap-own"
+leaf clo-cd42f6e2c9476f8c 10 "throw-error"
+leaf clo-cd42f6e2c9476f8c 11 "\x02:size"
+leaf clo-cd42f6e2c9476f8c 12 "\x02:pb"
+leaf clo-cd42f6e2c9476f8c 13 "count"
+leaf clo-cd42f6e2c9476f8c 14 "Pushback buffer overflow"
+leaf clo-cd42f6e2c9476f8c 15 "java.io.PushbackReader/-code-of"
+leaf clo-cd42f6e2c9476f8c 16 "make-fn-value"
+leaf clo-cd42f6e2c9476f8c 17 "seq"
+leaf clo-cd42f6e2c9476f8c 18 "drop"
+leaf clo-cd42f6e2c9476f8c 19 "take"
+leaf clo-cd42f6e2c9476f8c 20 "mapv"
+leaf clo-cd42f6e2c9476f8c 21 "into"
+leaf clo-cd42f6e2c9476f8c 22 "assoc"
+leaf clo-cd42f6e2c9476f8c 23 "reset!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-3ec8de81449c3fd1
+source src/clojure/java/io.vs
+span sha256:4fb206164cb8adeaaa2fb640fbf8f5c01c88de8f081bcf1bbdd95539cdb670b0 265
+module clo-3ec8de81449c3fd1 clo-3ec8de81449c3fd1.wasm sha256:ecd7df2eb718e9b3722f9331b1f8faffad6618d4f91d7653e46eb41e8175ba01 469 kind=1 cid=clo-3ec8de81449c3fd1 capc=1 argc=0 arity=65
+leaf clo-3ec8de81449c3fd1 0 "java.net.URL"
+leaf clo-3ec8de81449c3fd1 1 "vs.interop/construct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.regex.Matcher/-fresh
+source src/java/util/regex/Matcher.vs
+span sha256:480d13ff54767b656cc3de85d26b1eb74f93b36b1e20a1ff06acc87410ac84a6 224
+module fn fn.wasm sha256:21f097114b0d76dd09452a6ec8fcc3b10f1c1612252cb7613d8a8777f032c3cc 757 kind=1 arity=66
+leaf fn 0 "\x02:pattern"
+leaf fn 1 "\x02:input"
+leaf fn 2 "\x02:from"
+leaf fn 3 "\x02:to"
+leaf fn 4 "count"
+leaf fn 5 "\x02:walk"
+leaf fn 6 "\x02:next"
+leaf fn 7 "\x02:cur"
+leaf fn 8 "\x02:append"
+leaf fn 9 "\x02:hit"
+leaf fn 10 "\x02:transparent"
+leaf fn 11 "\x02:anchoring"
+leaf fn 12 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

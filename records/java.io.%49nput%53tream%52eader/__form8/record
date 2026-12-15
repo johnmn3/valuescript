@@ -1,0 +1,23 @@
+vs-record 1
+name java.io.InputStreamReader/__form8
+source src/java/io/InputStreamReader.vs
+span sha256:97b8dfdaa81f0773913f1f28b940d81d47cdaa61f63083934dd761cabf96842a 398
+module meta meta.wasm sha256:19fa4c37c4946e14b65981462a834a4d23db0e86487b21deac74381c55a82b2e 862 kind=0
+leaf meta 0 "java.io.InputStreamReader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.Reader"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-5b64c4db1653943e"
+leaf meta 6 "clo-45a278472edb4704"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "java.io.InputStreamReader/-methods"
+leaf meta 11 "vs.core/rt-kvmap-own"
+leaf meta 12 "vs.interop/register-class!"
+inline java.io.InputStreamReader/-state
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.function.Predicate/__form1
+source src/java/util/function/Predicate.vs
+span sha256:f820acda5cd8b90d3b214a853c4f8da56ab5f5046a9951b6a07b0975d6404d1b 125
+module meta meta.wasm sha256:3a4e1c00a1a2fdf06e0130cc1947e83ac27e7be0b11ecfbea0420e291b8d3db8 491 kind=0
+leaf meta 0 "java.util.function.Predicate/-of"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

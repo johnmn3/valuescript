@@ -1,0 +1,18 @@
+vs-record 1
+name java.text.SimpleDateFormat/-parse-number
+source src/java/text/SimpleDateFormat.vs
+span sha256:df73098be71c5107fb2d4f78b0459d942a0c15797bd7ca080a98ed10d3ba2ec6 512
+module fn fn.wasm sha256:ce311d65e8575cc135285dcf256d39a91ad6dba5233f199e182a3fbe555d9078 2468 kind=1 arity=67
+leaf fn 0 "count"
+leaf fn 1 "less-than"
+leaf fn 2 "subs"
+leaf fn 3 "-"
+leaf fn 4 "values-equal"
+leaf fn 5 "nth"
+leaf fn 6 "int"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "less-or-equal"
+leaf fn 9 "min"
+leaf fn 10 "parse-long"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

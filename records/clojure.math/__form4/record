@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form4
+source src/clojure/math.vs
+span sha256:b2b87590276c14539eb9a017419601987794ae8f3d369b85dfa9f78098c8f387 33
+module meta meta.wasm sha256:ed44b31d6b4fe31391102c3050b13c9a750b3452e6f7048b54361835892b19d4 475 kind=0
+leaf meta 0 "clojure.math/cos"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

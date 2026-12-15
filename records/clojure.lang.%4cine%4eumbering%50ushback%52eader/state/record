@@ -1,0 +1,25 @@
+vs-record 1
+name clojure.lang.LineNumberingPushbackReader/state
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:483508a566d508bbd7651bcf428886d7f11b7580d55a7fcbf1c8abf8d0d7805e 132
+module fn fn.wasm sha256:6de682fa72e60cbd642f8ce0bb6b2bdf6c7bb45bece72824e1107b726e8d8aa2 895 kind=1 arity=66
+leaf fn 0 "java.io.LineNumberReader"
+leaf fn 1 "vs.interop/construct"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "size <= 0"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:in"
+leaf fn 10 "\x02:pb"
+leaf fn 11 "\x02:size"
+leaf fn 12 "\x02:closed"
+leaf fn 13 "\x02:at-start"
+leaf fn 14 "\x02:prev"
+leaf fn 15 "\x02:col"
+leaf fn 16 "zipmap"
+leaf fn 17 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicLong/__form2
+source src/java/util/concurrent/atomic/AtomicLong.vs
+span sha256:0dc1b90bdca8b621b01e2bbec35e9cf8eaed95a343152ad2d753939ecf79fb41 62
+module meta meta.wasm sha256:4046692ab282523a7b1ba6be8d3ca47db560b06172181968ff3f7a1ccc12df20 505 kind=0
+leaf meta 0 "java.util.concurrent.atomic.AtomicLong/-apply1"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

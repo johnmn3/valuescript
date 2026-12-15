@@ -1,0 +1,30 @@
+vs-record 1
+name java.io.PipedInputStream/-connect!
+source src/java/io/PipedInputStream.vs
+span sha256:f496c981b8d8d8ed2817061c3ffdf440ea90ace8bc98a7fb061753c4c7dfb7ea 491
+module fn fn.wasm sha256:c95cb2e6a24773d61f274b3eb7d097f6645d1d96a6d676f1b5e63b6f20791dfb 1860 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "\x02:st"
+leaf fn 7 "get"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:pipe"
+leaf fn 10 "java.io.IOException"
+leaf fn 11 "Already connected"
+leaf fn 12 "\x02:data"
+leaf fn 13 "\x02:writer-closed"
+leaf fn 14 "\x02:reader-closed"
+leaf fn 15 "zipmap"
+leaf fn 16 "atom"
+leaf fn 17 "vs.core/rt-win-open"
+leaf fn 18 "vs.core/rt-win-q1"
+leaf fn 19 "vs.core/rt-win-q2"
+leaf fn 20 "assoc"
+leaf fn 21 "lookup-value"
+leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

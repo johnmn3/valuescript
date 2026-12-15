@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.LinkOption/__form2
+source src/java/nio/file/LinkOption.vs
+span sha256:0fc08fd6524a32d4bdec00d99696d12a2ee03f64638f2be62085683057190ac1 33
+module meta meta.wasm sha256:c13950fedc8bc87c5e707e6aee86efa78af0e0be8124f1d3fe1fb2a2d6e11957 490 kind=0
+leaf meta 0 "java.nio.file.LinkOption/values"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

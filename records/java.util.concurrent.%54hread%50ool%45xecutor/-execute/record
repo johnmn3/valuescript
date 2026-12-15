@@ -1,0 +1,30 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/-execute
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:97718a341627919df4ab4d46933c508824819ee1fb03cde67fd8c5e35f6a4c75 157
+module fn fn.wasm sha256:7d87ecc31d4aaca4c94a8c72219f4cefb482515099fd7718b73ca1bd2e0807ea 1407 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "\x02:state"
+leaf fn 7 "get"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:shutdown"
+leaf fn 10 "true?"
+leaf fn 11 "Task "
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 " rejected from "
+leaf fn 14 "toString"
+leaf fn 15 "vs.interop/invoke"
+leaf fn 16 "str"
+leaf fn 17 "java.util.concurrent.RejectedExecutionException"
+leaf fn 18 "clo-b7faeb5278df545a"
+leaf fn 19 "java.util.concurrent.ThreadPoolExecutor/-isolated"
+leaf fn 20 "make-fn-value"
+leaf fn 21 "java.util.concurrent.FutureTask/-spawn"
+leaf fn 22 "java.util.concurrent.ThreadPoolExecutor/-track!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

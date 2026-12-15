@@ -1,0 +1,11 @@
+vs-record 1
+name clo-74bbbfc7c87032c7
+source src/java/net/URL.vs
+span sha256:6c33342ee0a98ec46303effb532597e9704a78d0b9b9f881454f328b80586fbb 379
+module clo-74bbbfc7c87032c7 clo-74bbbfc7c87032c7.wasm sha256:9b148033673ff486101233353dda0bb09f27032d4a535c24a766361e51f461e0 1311 kind=1 cid=clo-74bbbfc7c87032c7 capc=0 argc=1 arity=65
+leaf clo-74bbbfc7c87032c7 0 "int"
+leaf clo-74bbbfc7c87032c7 1 "greater-or-equal"
+leaf clo-74bbbfc7c87032c7 2 "less-or-equal"
+leaf clo-74bbbfc7c87032c7 3 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

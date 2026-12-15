@@ -1,0 +1,13 @@
+vs-record 1
+name clo-c25f9c2783d106b5
+source src/java/util/regex/Pattern.vs
+span sha256:e5e5551409718df58ab9723f884a946e134196f29619620a0b56429b3cfc0e61 648
+module clo-c25f9c2783d106b5 clo-c25f9c2783d106b5.wasm sha256:934773bcc2a736ceda396cbaaa8bf8c9bcc7cc600a0e88cfa9d85a571f8ce3bc 642 kind=1 cid=clo-c25f9c2783d106b5 capc=0 argc=1 arity=65
+leaf clo-c25f9c2783d106b5 0 "clo-dd3f830eb8c3fda7"
+leaf clo-c25f9c2783d106b5 1 "\x02:fn"
+leaf clo-c25f9c2783d106b5 2 "vs.core/rt-kvmap-own"
+leaf clo-c25f9c2783d106b5 3 "\x02:vs-type"
+leaf clo-c25f9c2783d106b5 4 "java.util.function.Predicate"
+leaf clo-c25f9c2783d106b5 5 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

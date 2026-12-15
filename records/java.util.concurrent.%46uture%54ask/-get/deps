@@ -1,0 +1,10 @@
+=
+deref
+get
+java.util.concurrent.FutureTask/-await
+java.util.concurrent.FutureTask/-execution-exception
+not
+vs.interop/throw!
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-not-core

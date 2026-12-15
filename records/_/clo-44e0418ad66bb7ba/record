@@ -1,0 +1,33 @@
+vs-record 1
+name clo-44e0418ad66bb7ba
+source src/java/nio/file/Path.vs
+span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
+module clo-44e0418ad66bb7ba clo-44e0418ad66bb7ba.wasm sha256:a5505b8ee3668c2cb7a44714821cedc844b841e7a6475bd57318d6c0a1c30f36 3381 kind=1 cid=clo-44e0418ad66bb7ba capc=0 argc=2 arity=66
+leaf clo-44e0418ad66bb7ba 0 "\x02:path"
+leaf clo-44e0418ad66bb7ba 1 "get"
+leaf clo-44e0418ad66bb7ba 2 "java.nio.file.Path/-names"
+leaf clo-44e0418ad66bb7ba 3 ""
+leaf clo-44e0418ad66bb7ba 4 "values-equal"
+leaf clo-44e0418ad66bb7ba 5 "count"
+leaf clo-44e0418ad66bb7ba 6 "/"
+leaf clo-44e0418ad66bb7ba 7 "clojure.string/starts-with?"
+leaf clo-44e0418ad66bb7ba 8 "pop"
+leaf clo-44e0418ad66bb7ba 9 "clojure.string/join"
+leaf clo-44e0418ad66bb7ba 10 "str"
+leaf clo-44e0418ad66bb7ba 11 "sun.nio.fs.UnixPath"
+leaf clo-44e0418ad66bb7ba 12 "map?"
+leaf clo-44e0418ad66bb7ba 13 "\x02:vs-type"
+leaf clo-44e0418ad66bb7ba 14 "string?"
+leaf clo-44e0418ad66bb7ba 15 "java.nio.file.Path/-normalize"
+leaf clo-44e0418ad66bb7ba 16 "vs.core/rt-kvmap-own"
+leaf clo-44e0418ad66bb7ba 17 "java.io.File"
+leaf clo-44e0418ad66bb7ba 18 "java.lang.NullPointerException"
+leaf clo-44e0418ad66bb7ba 19 "\x02:message"
+leaf clo-44e0418ad66bb7ba 20 "path is null"
+leaf clo-44e0418ad66bb7ba 21 "\x02:cause"
+leaf clo-44e0418ad66bb7ba 22 "throw-error"
+leaf clo-44e0418ad66bb7ba 23 "vs.interop/class-name-of"
+leaf clo-44e0418ad66bb7ba 24 " cannot be cast to class java.nio.file.Path"
+leaf clo-44e0418ad66bb7ba 25 "java.lang.ClassCastException"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

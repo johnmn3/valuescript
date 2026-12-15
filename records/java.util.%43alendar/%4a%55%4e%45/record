@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/JUNE
+source src/java/util/Calendar.vs
+span sha256:6723f2c39f9daa7964693e0e86f0698fd0f8913778cb41cea9a2faf26a603fc6 12
+module value value.wasm sha256:50848055e127b5d8db93f3c337587518aaf3bed3e5b47107b75b5fc7d74b0f84 461 kind=2
+leaf value 0 "java.util.Calendar/JUNE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

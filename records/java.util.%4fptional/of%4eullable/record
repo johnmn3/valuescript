@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.Optional/ofNullable
+source src/java/util/Optional.vs
+span sha256:befeab220bc76278447c65779b60ab20ce00b0f5f59622634f6317c90e527319 51
+module fn fn.wasm sha256:20a4cd0e44d781dd1a40f4f06e099c4bddde6e4a37d9fd11379ce2134a573f21 760 kind=1 arity=65
+leaf fn 0 "java.util.Optional/-none"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:present"
+leaf fn 3 "\x02:value"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.util.Optional"
+leaf fn 7 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

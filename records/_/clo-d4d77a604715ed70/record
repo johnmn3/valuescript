@@ -1,0 +1,27 @@
+vs-record 1
+name clo-d4d77a604715ed70
+source src/java/io/OutputStreamWriter.vs
+span sha256:1215538f91cd59c198a3f10af4795b6c89c297fb82ce2779bf72b8a5a9fe59c9 1083
+module clo-d4d77a604715ed70 clo-d4d77a604715ed70.wasm sha256:1966d5661bdc4c8ada1f6449e7d8ad8485629cd651408289cd7083a34d25aac5 1087 kind=1 cid=clo-d4d77a604715ed70 capc=0 argc=1 arity=65
+leaf clo-d4d77a604715ed70 0 "\x02:st"
+leaf clo-d4d77a604715ed70 1 "get"
+leaf clo-d4d77a604715ed70 2 "deref"
+leaf clo-d4d77a604715ed70 3 "\x02:closed"
+leaf clo-d4d77a604715ed70 4 "\x02:n"
+leaf clo-d4d77a604715ed70 5 "\x02:parts"
+leaf clo-d4d77a604715ed70 6 "assoc"
+leaf clo-d4d77a604715ed70 7 "reset!"
+leaf clo-d4d77a604715ed70 8 "\x02:out"
+leaf clo-d4d77a604715ed70 9 "write"
+leaf clo-d4d77a604715ed70 10 "bytes"
+leaf clo-d4d77a604715ed70 11 "lookup-value"
+leaf clo-d4d77a604715ed70 12 "apply"
+leaf clo-d4d77a604715ed70 13 "vs.interop/invoke"
+leaf clo-d4d77a604715ed70 14 "vs.core/rt-drop-own"
+leaf clo-d4d77a604715ed70 15 "vs.core/rt-win-open"
+leaf clo-d4d77a604715ed70 16 "vs.core/rt-win-q1"
+leaf clo-d4d77a604715ed70 17 "vs.core/rt-win-q2"
+leaf clo-d4d77a604715ed70 18 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-d4d77a604715ed70 19 "close"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

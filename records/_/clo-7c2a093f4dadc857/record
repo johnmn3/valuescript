@@ -1,0 +1,10 @@
+vs-record 1
+name clo-7c2a093f4dadc857
+source src/java/io/File.vs
+span sha256:03aaae1ea29992c049686d0e6bc5badd6d5027d9784a53ba042b784a2981932c 411
+module clo-7c2a093f4dadc857 clo-7c2a093f4dadc857.wasm sha256:6f39c7b41cca58d65376efac55d1e47582029f9e2927ec07d4e88cddbe7a7247 559 kind=1 cid=clo-7c2a093f4dadc857 capc=0 argc=1 arity=65
+leaf clo-7c2a093f4dadc857 0 "."
+leaf clo-7c2a093f4dadc857 1 "values-equal"
+leaf clo-7c2a093f4dadc857 2 ".."
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

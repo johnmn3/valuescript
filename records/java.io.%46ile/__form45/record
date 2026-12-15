@@ -1,0 +1,107 @@
+vs-record 1
+name java.io.File/__form45
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module meta meta.wasm sha256:336722cd7f2fae2fccfa64a368b450423cb969adb3b266bb23f6a11b500d4723 3585 kind=0
+leaf meta 0 "java.io.File"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "vs.core/rt-vec-lit"
+leaf meta 7 "\x02:ctor"
+leaf meta 8 "java.io.File/-new"
+leaf meta 9 "make-fn-value"
+leaf meta 10 "\x02:methods"
+leaf meta 11 "getPath"
+leaf meta 12 "clo-dfbef3b3dd44a531"
+leaf meta 13 "toString"
+leaf meta 14 "getName"
+leaf meta 15 "clo-13f50d35211fa15b"
+leaf meta 16 "getParent"
+leaf meta 17 "clo-97990bbe8ebaca3c"
+leaf meta 18 "getParentFile"
+leaf meta 19 "clo-2476585017fc0b9a"
+leaf meta 20 "isAbsolute"
+leaf meta 21 "clo-47539ab8c6849bf3"
+leaf meta 22 "getAbsolutePath"
+leaf meta 23 "clo-82db8c539f87c84d"
+leaf meta 24 "getAbsoluteFile"
+leaf meta 25 "clo-8d15b36cf25297ab"
+leaf meta 26 "getCanonicalPath"
+leaf meta 27 "clo-c91421f3db6d23ca"
+leaf meta 28 "getCanonicalFile"
+leaf meta 29 "clo-abd9f78faccd9ac0"
+leaf meta 30 "equals"
+leaf meta 31 "clo-9924ba2f39bf0b53"
+leaf meta 32 "hashCode"
+leaf meta 33 "clo-d2c8fd827040f926"
+leaf meta 34 "compareTo"
+leaf meta 35 "clo-ffb40b2dbe4ba806"
+leaf meta 36 "exists"
+leaf meta 37 "clo-84e1810f670301f1"
+leaf meta 38 "isFile"
+leaf meta 39 "clo-3e841fd3bcfe3442"
+leaf meta 40 "isDirectory"
+leaf meta 41 "clo-40347b609531577f"
+leaf meta 42 "isHidden"
+leaf meta 43 "clo-cfceebb18ee519ea"
+leaf meta 44 "canRead"
+leaf meta 45 "canWrite"
+leaf meta 46 "canExecute"
+leaf meta 47 "length"
+leaf meta 48 "clo-7645a9c72741470e"
+leaf meta 49 "lastModified"
+leaf meta 50 "clo-7d6195ae16f400d8"
+leaf meta 51 "createNewFile"
+leaf meta 52 "clo-c5d21f32e2874df1"
+leaf meta 53 "delete"
+leaf meta 54 "clo-a611c281a2f83ef9"
+leaf meta 55 "deleteOnExit"
+leaf meta 56 "clo-fbc315dde97e9c86"
+leaf meta 57 "mkdir"
+leaf meta 58 "clo-87df202e71461f71"
+leaf meta 59 "mkdirs"
+leaf meta 60 "clo-b30cace42aa13efb"
+leaf meta 61 "renameTo"
+leaf meta 62 "clo-d1200458b3ee5243"
+leaf meta 63 "list"
+leaf meta 64 "clo-d597094958dff338"
+leaf meta 65 "clo-509a096a7f6f82c4"
+leaf meta 66 "cons"
+leaf meta 67 "make-arity-fn"
+leaf meta 68 "listFiles"
+leaf meta 69 "clo-1c49cde03c229021"
+leaf meta 70 "clo-ac8227b13e1d0d20"
+leaf meta 71 "setLastModified"
+leaf meta 72 "clo-5952e070bb6a6e0d"
+leaf meta 73 "setReadOnly"
+leaf meta 74 "clo-e96a4f9622b37fa4"
+leaf meta 75 "setWritable"
+leaf meta 76 "clo-ab8a7469b3278f69"
+leaf meta 77 "setReadable"
+leaf meta 78 "setExecutable"
+leaf meta 79 "getTotalSpace"
+leaf meta 80 "clo-7cafbc003dad45c3"
+leaf meta 81 "getFreeSpace"
+leaf meta 82 "getUsableSpace"
+leaf meta 83 "vs.core/rt-kvmap-own"
+leaf meta 84 "vs.interop/register-class!"
+inline java.io.File/-directory?
+inline java.io.File/-file?
+inline java.io.File/-hmkdir
+inline java.io.File/-hrename
+inline java.io.File/-hrmdir
+inline java.io.File/-hunlink
+inline java.io.File/-make
+inline java.io.File/-reason
+inline java.io.File/absolute-path
+inline java.io.File/compare-paths
+inline java.io.File/list-names
+inline java.io.File/name-of
+inline java.io.File/parent-of
+inline java.io.File/stat-type
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

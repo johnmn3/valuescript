@@ -1,0 +1,21 @@
+vs-record 1
+name java.net.URI/pchar?
+source src/java/net/URI.vs
+span sha256:6ea9001fc4e1cbea5cf0f9b05ad5a833f41feb9470fee8e5f622a8a7507cd88b 61
+module fn fn.wasm sha256:56499dc0be735175b602c9353856523c403fe71cf3c90a1ad0396ec31f259c17 2537 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "-_.!~*'()"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "charCodeAt"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "identity"
+leaf fn 12 ":@&=+$,"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

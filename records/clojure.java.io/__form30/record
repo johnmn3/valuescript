@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.java.io/__form30
+source src/clojure/java/io.vs
+span sha256:347b5f823d078d175e1a1aaa690d7d2f9fc2c0f0631f6772ed7729cf2016abd3 179
+module meta meta.wasm sha256:8860d823735e76c8a950c7678d2dc9401b18acd2e75e99c8dc0fae674b27fb4e 485 kind=0
+leaf meta 0 "clojure.java.io/copy-bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

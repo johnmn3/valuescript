@@ -1,0 +1,36 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-supply
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:7e6a6dd62666329367165e1fc727380a98bd3392d0cd3e2fcac22e148a0f2d19 209
+module fn fn.wasm sha256:22d14f9841b1e5109e6903d34fcff34514c68a58afda8254dd256de1c0c82146 3160 kind=1 arity=65
+leaf fn 0 "fn?"
+leaf fn 1 "map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "string?"
+leaf fn 5 "vs.interop/class-name-of"
+leaf fn 6 "#"
+leaf fn 7 "str"
+leaf fn 8 "vs.interop/-methods"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "contains?"
+leaf fn 12 "vs.interop/find-method*"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "call"
+leaf fn 20 "run"
+leaf fn 21 "java.lang.NullPointerException"
+leaf fn 22 "\x02:message"
+leaf fn 23 "\x02:cause"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "throw-error"
+leaf fn 26 "class "
+leaf fn 27 " cannot be cast to class java.util.concurrent.Callable"
+leaf fn 28 "java.lang.ClassCastException"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

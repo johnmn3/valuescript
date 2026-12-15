@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.LinkedList/__form0
+source src/java/util/LinkedList.vs
+span sha256:57705a14d594da70a7c50c2cc32ff75f633bc8e99b1ebd2ba84f94d4cb49ebd6 619
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:dec234855659c2b41c00a9cf790e63eb8050fce5036ad15f28af427f39ed2de7 570 kind=0
+leaf meta.1 0 "java.util.LinkedList"
+leaf meta.1 1 "i vs.interop al java.util.AbstractList ac java.util.AbstractCollection it java.util.Iterator"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,36 @@
+vs-record 1
+name java.net.URI/-resolve
+source src/java/net/URI.vs
+span sha256:36a48e2ca64801b3b111ab5760f185495b59e6a8388c07660ae81bc0144609ba 1009
+module fn fn.wasm sha256:e4ecf81df799f2784431732de76211f086b182a19045d60d259fd65f594cf180 5723 kind=1 arity=66
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "\x02:upath"
+leaf fn 2 "get"
+leaf fn 3 "\x02:scheme"
+leaf fn 4 "\x02:authority"
+leaf fn 5 ""
+leaf fn 6 "values-equal"
+leaf fn 7 "\x02:fragment"
+leaf fn 8 "\x02:query"
+leaf fn 9 "assoc"
+leaf fn 10 ":"
+leaf fn 11 "str"
+leaf fn 12 "//"
+leaf fn 13 "?"
+leaf fn 14 "#"
+leaf fn 15 "java.net.URI/-parse"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "count"
+leaf fn 18 "greater-than"
+leaf fn 19 "vs.core/rt-map?"
+leaf fn 20 "\x02:vs-type"
+leaf fn 21 "charCodeAt"
+leaf fn 22 "vs.interop/invoke"
+leaf fn 23 "/"
+leaf fn 24 "clojure.string/last-index-of"
+leaf fn 25 "subs"
+leaf fn 26 "java.net.URI/-normalize-path"
+leaf fn 27 "merge"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

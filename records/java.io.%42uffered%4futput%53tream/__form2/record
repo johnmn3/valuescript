@@ -1,0 +1,29 @@
+vs-record 1
+name java.io.BufferedOutputStream/__form2
+source src/java/io/BufferedOutputStream.vs
+span sha256:90c6d321951f2f9392ee455e75554ee7402f21151e23bcee49afe5dcb37f69da 1684
+module meta meta.wasm sha256:b4e7b41455cb4160d9c4ee7defdc9cd41666c50366ecc5014dec54927b6e3f59 1020 kind=0
+leaf meta 0 "java.io.BufferedOutputStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.OutputStream"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-3e74d7153f38ce23"
+leaf meta 6 "clo-71b2b627f3d8e303"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "-writeBytes"
+leaf meta 11 "clo-c1a32b208e782959"
+leaf meta 12 "flush"
+leaf meta 13 "clo-3bee2330f409b7a3"
+leaf meta 14 "close"
+leaf meta 15 "clo-c2dab1a1ad5f416f"
+leaf meta 16 "vs.core/rt-kvmap-own"
+leaf meta 17 "vs.interop/register-class!"
+inline java.io.BufferedOutputStream/flush-buffer
+inline java.io.OutputStream/-st
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

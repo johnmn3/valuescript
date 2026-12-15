@@ -1,0 +1,25 @@
+vs-record 1
+name java.io.FileInputStream/__form7
+source src/java/io/FileInputStream.vs
+span sha256:863b96bbe3ca0c7e769baa9b32f0e7d3a93d2babd0d30395d9ed83ebeb96f0e3 819
+module meta meta.wasm sha256:e302b401e91c043707a981f7099c9739a3b3518bc10721404e7e9866c3365079 857 kind=0
+leaf meta 0 "java.io.FileInputStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.InputStream"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-e04aaa43b965756b"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "-readBytes"
+leaf meta 8 "java.io.FileInputStream/dispatch"
+leaf meta 9 "-available"
+leaf meta 10 "skip"
+leaf meta 11 "close"
+leaf meta 12 "vs.core/rt-kvmap-own"
+leaf meta 13 "vs.interop/register-class!"
+inline java.io.File/-fnf
+inline java.io.File/-stream-path
+inline java.io.FileInputStream/open-regular
+inline vs.interop/new-object
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

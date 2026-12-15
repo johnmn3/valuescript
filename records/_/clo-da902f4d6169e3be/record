@@ -1,0 +1,17 @@
+vs-record 1
+name clo-da902f4d6169e3be
+source src/java/io/ByteArrayInputStream.vs
+span sha256:109d18b468df6b85dfbd11d1096a5a6cfc6572c54383ab25c835da2122f95fa8 868
+module clo-da902f4d6169e3be clo-da902f4d6169e3be.wasm sha256:d9bad101b0a3758f1a7dbedda6d827ff78070b85e29555558d6eb57fbeb98de3 893 kind=1 cid=clo-da902f4d6169e3be capc=1 argc=2 arity=67
+leaf clo-da902f4d6169e3be 0 "\x02:st"
+leaf clo-da902f4d6169e3be 1 "get"
+leaf clo-da902f4d6169e3be 2 "deref"
+leaf clo-da902f4d6169e3be 3 "\x02:pos"
+leaf clo-da902f4d6169e3be 4 "\x02:count"
+leaf clo-da902f4d6169e3be 5 "min"
+leaf clo-da902f4d6169e3be 6 "assoc"
+leaf clo-da902f4d6169e3be 7 "reset!"
+leaf clo-da902f4d6169e3be 8 "\x02:buf"
+leaf clo-da902f4d6169e3be 9 "subs"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

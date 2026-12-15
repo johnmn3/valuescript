@@ -1,0 +1,33 @@
+vs-record 1
+name clo-f6e84cc3194a4c9d
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
+module clo-f6e84cc3194a4c9d clo-f6e84cc3194a4c9d.wasm sha256:e066c5eabb2aff59cbe74bf977db0e60bb7b7dbee8b4856b521e263de21051a5 1685 kind=1 cid=clo-f6e84cc3194a4c9d capc=0 argc=1 arity=65
+leaf clo-f6e84cc3194a4c9d 0 "\x02:state"
+leaf clo-f6e84cc3194a4c9d 1 "get"
+leaf clo-f6e84cc3194a4c9d 2 "deref"
+leaf clo-f6e84cc3194a4c9d 3 "\x02:deps"
+leaf clo-f6e84cc3194a4c9d 4 "count"
+leaf clo-f6e84cc3194a4c9d 5 "java.util.concurrent.CompletableFuture@"
+leaf clo-f6e84cc3194a4c9d 6 "hash"
+leaf clo-f6e84cc3194a4c9d 7 "\x02:status"
+leaf clo-f6e84cc3194a4c9d 8 "\x02:done"
+leaf clo-f6e84cc3194a4c9d 9 "values-equal"
+leaf clo-f6e84cc3194a4c9d 10 "[Completed normally]"
+leaf clo-f6e84cc3194a4c9d 11 "\x02:pending"
+leaf clo-f6e84cc3194a4c9d 12 "[Incomplete]"
+leaf clo-f6e84cc3194a4c9d 13 "[Not completed, "
+leaf clo-f6e84cc3194a4c9d 14 " dependents]"
+leaf clo-f6e84cc3194a4c9d 15 "str"
+leaf clo-f6e84cc3194a4c9d 16 "[Completed exceptionally: "
+leaf clo-f6e84cc3194a4c9d 17 "\x02:error"
+leaf clo-f6e84cc3194a4c9d 18 "map?"
+leaf clo-f6e84cc3194a4c9d 19 "\x02:message"
+leaf clo-f6e84cc3194a4c9d 20 "string?"
+leaf clo-f6e84cc3194a4c9d 21 "vs.interop/class-name-of"
+leaf clo-f6e84cc3194a4c9d 22 "java.lang.NullPointerException"
+leaf clo-f6e84cc3194a4c9d 23 ""
+leaf clo-f6e84cc3194a4c9d 24 ": "
+leaf clo-f6e84cc3194a4c9d 25 "]"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

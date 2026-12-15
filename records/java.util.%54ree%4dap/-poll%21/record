@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.TreeMap/-poll!
+source src/java/util/TreeMap.vs
+span sha256:9808b1c591ecd73a08a0585dc47301e2b667b1ac30238162a2e7612d83f817fd 79
+module fn fn.wasm sha256:6b3af0f19222ee7fb9e570178c67998c3d9b973977667ccb7166ffbf68f6a005 744 kind=1 arity=66
+leaf fn 0 "first"
+leaf fn 1 "java.util.AbstractMap/-remove!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

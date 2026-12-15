@@ -1,0 +1,13 @@
+vs-record 1
+name java.io.PrintWriter/auto-flush
+source src/java/io/PrintWriter.vs
+span sha256:bf07ee3df6bc79c803f3857ac220f5c2f84992e04e9a11625813b9fa41100c14 101
+module fn fn.wasm sha256:d7acfd8d86cd819337380cda478797c88e6df1b0e650e85fbfe6c024467d5977 709 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:auto"
+leaf fn 4 "clo-90cdd83b4af9ed28"
+leaf fn 5 "java.io.PrintWriter/guarded"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

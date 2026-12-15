@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.GregorianCalendar/__form26
+source src/java/util/GregorianCalendar.vs
+span sha256:90f96b2503f42add3791fc73cd160d496f750cf5f46be0f9aa68f25106eddd79 303
+module meta meta.wasm sha256:4455fcdbd5ac8c293462e09b3d4feed6512d09047dd4b97ca701bcf29f943687 496 kind=0
+leaf meta 0 "java.util.GregorianCalendar/-calendar"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

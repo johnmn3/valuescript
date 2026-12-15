@@ -1,0 +1,13 @@
+vs-record 1
+name java.nio.file.Path/root-of
+source src/java/nio/file/Path.vs
+span sha256:6a48858dc753b9497915731305082e7480eb4dfc56d4674f839ae013f6acc3ed 49
+module fn fn.wasm sha256:0b7333712503a61f6d778c00a97c08bf89494304d3f6803c15e5f53a67481833 658 kind=1 arity=65
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/starts-with?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "sun.nio.fs.UnixPath"
+leaf fn 4 "\x02:path"
+leaf fn 5 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

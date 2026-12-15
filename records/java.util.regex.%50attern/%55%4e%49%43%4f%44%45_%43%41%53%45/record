@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.regex.Pattern/UNICODE_CASE
+source src/java/util/regex/Pattern.vs
+span sha256:905b5c0e04cd913b418aea68e029b4779729dc3df41644cd59644060d739269f 21
+module value value.wasm sha256:f374d8b5139712aab1584d86000c6a9013c460eeeaa38a8ffadc4aee4116bf85 475 kind=2
+leaf value 0 "java.util.regex.Pattern/UNICODE_CASE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

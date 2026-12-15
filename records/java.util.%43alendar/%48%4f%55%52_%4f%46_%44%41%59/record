@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/HOUR_OF_DAY
+source src/java/util/Calendar.vs
+span sha256:175898c156b72a7c044c83b80e7bae8a5c463f7930483bacec5993799ff86310 20
+module value value.wasm sha256:c17523c524c6156afe78d87f114d5e3478903b56052ce1a610a71192b865a43c 468 kind=2
+leaf value 0 "java.util.Calendar/HOUR_OF_DAY"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

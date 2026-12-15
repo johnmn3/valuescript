@@ -1,0 +1,22 @@
+vs-record 1
+name clo-9fccbe2a814b3b5b
+source src/java/io/PipedInputStream.vs
+span sha256:38fdb7f0554f7eddb91938454850400788bcb0ade7dad8cd75fcdccd1d3a2055 1882
+module clo-9fccbe2a814b3b5b clo-9fccbe2a814b3b5b.wasm sha256:3b4f1090e400f7359239b61686ffc92cfa30193e93b3c7c25e3e4b8b770489c7 2224 kind=1 cid=clo-9fccbe2a814b3b5b capc=0 argc=1 arity=65
+leaf clo-9fccbe2a814b3b5b 0 "transient"
+leaf clo-9fccbe2a814b3b5b 1 "vs.core/rt-indexed?"
+leaf clo-9fccbe2a814b3b5b 2 "count"
+leaf clo-9fccbe2a814b3b5b 3 "nth"
+leaf clo-9fccbe2a814b3b5b 4 "conj!"
+leaf clo-9fccbe2a814b3b5b 5 "reduced?"
+leaf clo-9fccbe2a814b3b5b 6 "unreduced"
+leaf clo-9fccbe2a814b3b5b 7 "vs.core/rt-range-parts"
+leaf clo-9fccbe2a814b3b5b 8 "long"
+leaf clo-9fccbe2a814b3b5b 9 "less-than"
+leaf clo-9fccbe2a814b3b5b 10 "greater-than"
+leaf clo-9fccbe2a814b3b5b 11 "seq"
+leaf clo-9fccbe2a814b3b5b 12 "first"
+leaf clo-9fccbe2a814b3b5b 13 "next"
+leaf clo-9fccbe2a814b3b5b 14 "persistent!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

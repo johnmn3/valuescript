@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.GregorianCalendar/__form17
+source src/java/util/GregorianCalendar.vs
+span sha256:09966a94ba45fb2f472fd180b5b8a94f978a16cd02f918bf8fc31d3ce593e8e5 179
+module meta meta.wasm sha256:1fc801e16b26d442acf965534f23d45f73dac9f5eec0378060b2eb6af699d940 499 kind=0
+leaf meta 0 "java.util.GregorianCalendar/-check-field"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

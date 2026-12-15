@@ -1,0 +1,31 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/-to-string
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:0bacefce0dedf285d131f94ad48cb131c6bd786e07c997f12404e94d11238b96 420
+module fn fn.wasm sha256:4d2d87f2a56d1c810641652765b543bea0585c28ce1adecd152ebe0cce66335e 1415 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:tasks"
+leaf fn 4 "java.util.concurrent.FutureTask/-settled?"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "remove"
+leaf fn 7 "count"
+leaf fn 8 "java.util.concurrent.ThreadPoolExecutor["
+leaf fn 9 "\x02:shutdown"
+leaf fn 10 "true?"
+leaf fn 11 "every?"
+leaf fn 12 "Terminated"
+leaf fn 13 "Shutting down"
+leaf fn 14 "Running"
+leaf fn 15 ", pool size = "
+leaf fn 16 "available-processors"
+leaf fn 17 ", active threads = "
+leaf fn 18 "str"
+leaf fn 19 ", queued tasks = 0, completed tasks = "
+leaf fn 20 "\x02:done"
+leaf fn 21 "filter"
+leaf fn 22 "]"
+leaf fn 23 "vs.core/rt-scat"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

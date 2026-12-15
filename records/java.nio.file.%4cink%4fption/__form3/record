@@ -1,0 +1,22 @@
+vs-record 1
+name java.nio.file.LinkOption/__form3
+source src/java/nio/file/LinkOption.vs
+span sha256:4f9264c39c1cd58a6208e7859d771eecd5f0c0cc77aa3a574d89bba62d4faece 278
+module meta meta.wasm sha256:399d84f98fe3674fd009dae617db17f10a1c35e852024968e5e47b802fa48dd0 865 kind=0
+leaf meta 0 "java.nio.file.LinkOption"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Enum"
+leaf meta 5 "java.nio.file.OpenOption"
+leaf meta 6 "vs.core/rt-vec-lit"
+leaf meta 7 "name"
+leaf meta 8 "clo-42af6abf7821319d"
+leaf meta 9 "toString"
+leaf meta 10 "ordinal"
+leaf meta 11 "clo-ad26168bc722247e"
+leaf meta 12 "vs.core/rt-kvmap-own"
+leaf meta 13 "zipmap"
+leaf meta 14 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

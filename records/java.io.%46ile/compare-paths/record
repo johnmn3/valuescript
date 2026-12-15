@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.File/compare-paths
+source src/java/io/File.vs
+span sha256:5ffc53b63390b1aeca4c4f9af723b069dad66e04d721508b8025858fd9c15e05 266
+module fn fn.wasm sha256:10cf07323764cc7da92c6de1dacd763ae98e1ca3437e76134b29549df369e0c0 1302 kind=1 arity=66
+leaf fn 0 "int"
+leaf fn 1 "lookup-value"
+leaf fn 2 "seq"
+leaf fn 3 "mapv"
+leaf fn 4 "count"
+leaf fn 5 "min"
+leaf fn 6 "values-equal"
+leaf fn 7 "nth"
+leaf fn 8 "values-not-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

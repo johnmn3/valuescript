@@ -1,0 +1,22 @@
+vs-record 1
+name clo-a0bfb1e53391ea3a
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:be9c47b9d60c0a33f0834923355c8c8939f6fc1ff2f143d087c1a826c94f6504 1085
+module clo-a0bfb1e53391ea3a clo-a0bfb1e53391ea3a.wasm sha256:89ae3d37a5f19e3cdd94d89ad151e36f68cd94722718c6fdd767b70ecef12591 912 kind=1 cid=clo-a0bfb1e53391ea3a capc=0 argc=1 arity=65
+leaf clo-a0bfb1e53391ea3a 0 "\x02:st"
+leaf clo-a0bfb1e53391ea3a 1 "get"
+leaf clo-a0bfb1e53391ea3a 2 "deref"
+leaf clo-a0bfb1e53391ea3a 3 "\x02:parts"
+leaf clo-a0bfb1e53391ea3a 4 "count"
+leaf clo-a0bfb1e53391ea3a 5 "values-equal"
+leaf clo-a0bfb1e53391ea3a 6 ""
+leaf clo-a0bfb1e53391ea3a 7 "first"
+leaf clo-a0bfb1e53391ea3a 8 "bytes"
+leaf clo-a0bfb1e53391ea3a 9 "lookup-value"
+leaf clo-a0bfb1e53391ea3a 10 "apply"
+leaf clo-a0bfb1e53391ea3a 11 "vs.core/rt-vec-lit"
+leaf clo-a0bfb1e53391ea3a 12 "assoc"
+leaf clo-a0bfb1e53391ea3a 13 "reset!"
+leaf clo-a0bfb1e53391ea3a 14 "java.nio.charset.Charset/-byte-array"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.MissingFormatArgumentException/__form0
+source src/java/util/MissingFormatArgumentException.vs
+span sha256:bfb914a360a0a7349fcf5e180505ec9fb944c6c97f7977debc4a450b17521bd2 475
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:d513c48f2e5e0e0ee169506fe104d457e4afc428f329dac16b5454023875c65b 510 kind=0
+leaf meta.1 0 "java.util.MissingFormatArgumentException"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

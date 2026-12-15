@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-completed
+source src/java/util/concurrent/FutureTask.vs
+span sha256:c9b4b7d3ec57f28aec9b1c3522c053cd5633523fbd5a52459e3ba5d5e3ce2a05 185
+module fn fn.wasm sha256:2772072c6e6a7cc3907b21eb68e2b6f112a7261c8774cb11ba336019b075c9dd 688 kind=1 arity=66
+leaf fn 0 "\x02:status"
+leaf fn 1 "\x02:new"
+leaf fn 2 "\x02:value"
+leaf fn 3 "\x02:error"
+leaf fn 4 "\x02:task"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "java.util.concurrent.FutureTask/-future"
+leaf fn 7 "java.util.concurrent.FutureTask/-run!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,24 @@
+vs-record 1
+name clo-cdccf1a1e868572d
+source src/java/util/LinkedList.vs
+span sha256:448ca886f14429e489e1538a39eda7f20cc7cd40f92a58c0e57453e119b69cd5 1965
+module clo-cdccf1a1e868572d clo-cdccf1a1e868572d.wasm sha256:bb21f570b9c5eb371373dc7f66261a14529c7deb1f0bc20614974da8fe9429d8 1177 kind=1 cid=clo-cdccf1a1e868572d capc=0 argc=2 arity=66
+leaf clo-cdccf1a1e868572d 0 "\x02:state"
+leaf clo-cdccf1a1e868572d 1 "get"
+leaf clo-cdccf1a1e868572d 2 "deref"
+leaf clo-cdccf1a1e868572d 3 "vs.core/num-integer?"
+leaf clo-cdccf1a1e868572d 4 "less-than"
+leaf clo-cdccf1a1e868572d 5 "count"
+leaf clo-cdccf1a1e868572d 6 "greater-or-equal"
+leaf clo-cdccf1a1e868572d 7 "Index: "
+leaf clo-cdccf1a1e868572d 8 ", Size: "
+leaf clo-cdccf1a1e868572d 9 "str"
+leaf clo-cdccf1a1e868572d 10 "\x02:vs-type"
+leaf clo-cdccf1a1e868572d 11 "java.lang.IndexOutOfBoundsException"
+leaf clo-cdccf1a1e868572d 12 "\x02:message"
+leaf clo-cdccf1a1e868572d 13 "\x02:cause"
+leaf clo-cdccf1a1e868572d 14 "vs.core/rt-kvmap-own"
+leaf clo-cdccf1a1e868572d 15 "throw-error"
+leaf clo-cdccf1a1e868572d 16 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

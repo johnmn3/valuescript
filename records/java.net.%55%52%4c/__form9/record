@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URL/__form9
+source src/java/net/URL.vs
+span sha256:3318801719a613dc5b8e3b7cc512bdb33208ed67ddd62fc17e8c1ff96d367425 323
+module meta meta.wasm sha256:e2dd07aa995f470d8747704d3002e8d57db66ac6bba3e552379bc1a81e222fd7 486 kind=0
+leaf meta 0 "java.net.URL/-external-form"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

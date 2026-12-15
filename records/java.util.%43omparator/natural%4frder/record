@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Comparator/naturalOrder
+source src/java/util/Comparator.vs
+span sha256:626fa3c77b7dec06a2eb0dd53320f949ca2144d6e6815683afd05228fe9f8245 47
+module fn fn.wasm sha256:1973b0d539e765ebc4ef902282ed69dbbf1b9510fa119a5579a9ec420c0cc203 486 kind=1 arity=64
+leaf fn 0 "clo-2591079b75a44d63"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

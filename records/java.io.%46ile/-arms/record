@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.File/-arms
+source src/java/io/File.vs
+span sha256:1f9673c783256cec57d178163b9a2c8c546aa4a31d163ec5b052fb674aca6169 22
+module value value.wasm sha256:26a195e6cc6c06e5dff3aa12f7dcdd903191de655b88d057a1fc6becd4456d5d 484 kind=2
+leaf value 0 "java.io.File/-arms"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,8 @@
+fn?
+java.util.AbstractCollection/-has-method?
+java.util.AbstractCollection/-shim?
+java.util.concurrent.FutureTask/-call-task
+not
+vs.interop/invoke
+vs.macros/and-core
+vs.macros/defn-core

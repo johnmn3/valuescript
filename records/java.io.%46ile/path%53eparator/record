@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.File/pathSeparator
+source src/java/io/File.vs
+span sha256:15cdaaf5c912e25cda331152f194fdaa5ff6a30a37c5df493c009e9040d4d005 23
+module value value.wasm sha256:5bcbe2663db3bb849879398d00dc7c384f62c1113d540a20d77c90c8035e90cf 469 kind=2
+leaf value 0 "java.io.File/pathSeparator"
+leaf value 1 ":"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

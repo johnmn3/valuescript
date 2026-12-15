@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3948c5865211d58f
+source src/java/io/PipedInputStream.vs
+span sha256:38fdb7f0554f7eddb91938454850400788bcb0ade7dad8cd75fcdccd1d3a2055 1882
+module clo-3948c5865211d58f clo-3948c5865211d58f.wasm sha256:b98a9d3b4cf54e86856fb245d129232f418ad7533c93c1792ac2f166845c33e7 491 kind=1 cid=clo-3948c5865211d58f capc=0 argc=1 arity=65
+leaf clo-3948c5865211d58f 0 "\x02:reader-closed"
+leaf clo-3948c5865211d58f 1 "\x02:data"
+leaf clo-3948c5865211d58f 2 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

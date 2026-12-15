@@ -1,0 +1,7 @@
+vs-record 1
+name java.io.InputStream/-signed
+source src/java/io/InputStream.vs
+span sha256:b743c24982bb8ec99f537c43f36443a58c067086d09ab6907e0df1c23c9ae11d 45
+module fn fn.wasm sha256:5495fa44fea53f0eaff65b33346fb8e4ae907697986ff1194c8c6e46fca3704b 556 kind=1 arity=65
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

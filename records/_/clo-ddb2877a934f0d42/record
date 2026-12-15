@@ -1,0 +1,26 @@
+vs-record 1
+name clo-ddb2877a934f0d42
+source src/java/io/StringReader.vs
+span sha256:7e324268fb1d208f7f39da31bc8a6a395851adbe212fbec346d23d61addde2e1 1621
+module clo-ddb2877a934f0d42 clo-ddb2877a934f0d42.wasm sha256:ff54f99f67bdee83b10433532b85fbaf4d57d7ea24e857ccd703cf9ac9654e3f 985 kind=1 cid=clo-ddb2877a934f0d42 capc=0 argc=1 arity=65
+leaf clo-ddb2877a934f0d42 0 "\x02:st"
+leaf clo-ddb2877a934f0d42 1 "get"
+leaf clo-ddb2877a934f0d42 2 "deref"
+leaf clo-ddb2877a934f0d42 3 "\x02:closed"
+leaf clo-ddb2877a934f0d42 4 "\x02:vs-type"
+leaf clo-ddb2877a934f0d42 5 "java.io.IOException"
+leaf clo-ddb2877a934f0d42 6 "\x02:message"
+leaf clo-ddb2877a934f0d42 7 "Stream closed"
+leaf clo-ddb2877a934f0d42 8 "\x02:cause"
+leaf clo-ddb2877a934f0d42 9 "vs.core/rt-kvmap-own"
+leaf clo-ddb2877a934f0d42 10 "throw-error"
+leaf clo-ddb2877a934f0d42 11 "vs.core/rt-win-open"
+leaf clo-ddb2877a934f0d42 12 "vs.core/rt-win-q1"
+leaf clo-ddb2877a934f0d42 13 "vs.core/rt-win-q2"
+leaf clo-ddb2877a934f0d42 14 "assoc"
+leaf clo-ddb2877a934f0d42 15 "lookup-value"
+leaf clo-ddb2877a934f0d42 16 "\x02:pos"
+leaf clo-ddb2877a934f0d42 17 "\x02:mark"
+leaf clo-ddb2877a934f0d42 18 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

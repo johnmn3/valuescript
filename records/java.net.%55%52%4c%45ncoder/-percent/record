@@ -1,0 +1,14 @@
+vs-record 1
+name java.net.URLEncoder/-percent
+source src/java/net/URLEncoder.vs
+span sha256:e8ba322a7efefdcc68f0633b0b6ecdc6ee3ab8376d94e35db51a3298df40e2dd 286
+module fn fn.wasm sha256:45ec0017d16685d3c94d8470315e6a654c196f74de15f216b5b27dfcac5cc31e 623 kind=1 arity=65
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-70ba67c7f10bf657"
+leaf fn 3 "count"
+leaf fn 4 "range"
+leaf fn 5 "map"
+leaf fn 6 "apply"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

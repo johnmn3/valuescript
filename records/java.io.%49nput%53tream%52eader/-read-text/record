@@ -1,0 +1,41 @@
+vs-record 1
+name java.io.InputStreamReader/-read-text
+source src/java/io/InputStreamReader.vs
+span sha256:5dd5376b81d9cf1674e06a1249be69eae0fc3631d3c53efc06f31f363711761f 1025
+module fn fn.wasm sha256:f54578d034254cae6d8ee6d2293609e1b3a0c286bbf0ac01a1bf3470220396e9 2133 kind=1 arity=66
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:closed"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.io.IOException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Stream closed"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:buf"
+leaf fn 12 "count"
+leaf fn 13 "assoc"
+leaf fn 14 "reset!"
+leaf fn 15 "java.nio.charset.Charset/-from-code-points"
+leaf fn 16 "\x02:eof"
+leaf fn 17 "\x02:in"
+leaf fn 18 "max"
+leaf fn 19 "-readBytes"
+leaf fn 20 "vs.interop/invoke"
+leaf fn 21 ""
+leaf fn 22 "\x02:pending"
+leaf fn 23 "values-equal"
+leaf fn 24 "\x02:cs"
+leaf fn 25 "java.nio.charset.Charset/-decode-part"
+leaf fn 26 "first"
+leaf fn 27 "UTF-8"
+leaf fn 28 "vs.core/char-count"
+leaf fn 29 "vs.core/rt-text-ascii-base"
+leaf fn 30 "values-not-equal"
+leaf fn 31 "bytes"
+leaf fn 32 "nth"
+leaf fn 33 "subs"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

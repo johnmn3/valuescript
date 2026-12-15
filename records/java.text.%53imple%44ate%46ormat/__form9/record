@@ -1,0 +1,10 @@
+vs-record 1
+name java.text.SimpleDateFormat/__form9
+source src/java/text/SimpleDateFormat.vs
+span sha256:ef559c6eca3e0666a02f1387e83b64d687148d316479d6d820d8dada91a44378 246
+module meta meta.wasm sha256:79ba8f2e210beab5bd6f0231e6724cbb366e96860b6e52cdf72ff07616087352 500 kind=0
+leaf meta 0 "java.text.SimpleDateFormat/-format-millis"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

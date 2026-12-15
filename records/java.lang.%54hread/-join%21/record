@@ -1,0 +1,18 @@
+vs-record 1
+name java.lang.Thread/-join!
+source src/java/lang/Thread.vs
+span sha256:ef8374e6fa28d2dad5ecb162a7b0bf1d98bb95ebc8a96e043afa8d0195217b93 369
+module fn fn.wasm sha256:6ef943b867cb701568e60db8290d64962093fd403a4f1c46bbb7740a0f98cc57 2432 kind=1 arity=66
+leaf fn 0 "\x02:run"
+leaf fn 1 "get"
+leaf fn 2 "identity"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:starting"
+leaf fn 5 "values-equal"
+leaf fn 6 "clo-a484d4ae5cf3fcc7"
+leaf fn 7 "System/nanoTime"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "Thread/sleep"
+leaf fn 10 "future?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

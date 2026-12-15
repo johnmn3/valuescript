@@ -1,0 +1,7 @@
+vs-record 1
+name java.lang.Thread/yield
+source src/java/lang/Thread.vs
+span sha256:7fb48fe505fb384aa6a6fda38957caac6963bf95896d7bf8782d8d8be9b500ed 19
+module fn fn.wasm sha256:719928242f6fa25c3ecfec4369274158be5e41bdd5846bca42a20b234b979308 407 kind=1 arity=64
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

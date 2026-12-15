@@ -1,0 +1,13 @@
+vs-record 1
+name clo-91f8f4fd3d902010
+source src/java/util/concurrent/atomic/AtomicReference.vs
+span sha256:4257dfb1c1d05e73468c673fd9a87679f7dfe9896f87a3855a583bbba1f95b96 1785
+module clo-91f8f4fd3d902010 clo-91f8f4fd3d902010.wasm sha256:3b6ef7dc7d5541c1d65470299265fa322c6f5499fccfa9c68ae7ad7a81a01908 800 kind=1 cid=clo-91f8f4fd3d902010 capc=0 argc=3 arity=67
+leaf clo-91f8f4fd3d902010 0 "\x02:value"
+leaf clo-91f8f4fd3d902010 1 "get"
+leaf clo-91f8f4fd3d902010 2 "deref"
+leaf clo-91f8f4fd3d902010 3 "identical?"
+leaf clo-91f8f4fd3d902010 4 "values-equal"
+leaf clo-91f8f4fd3d902010 5 "reset!"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

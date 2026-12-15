@@ -1,0 +1,25 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-settle!
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:b6eabc30e8972db6e3e56c426926f27622099557eeba90f831dcbcd800e3cfc0 583
+module fn fn.wasm sha256:9d8a41eed61b12117a5cd89563097af4acade8242f9f70c3e1a66fba929ad7e1 1826 kind=1 arity=68
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:status"
+leaf fn 4 "\x02:pending"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x02:value"
+leaf fn 7 "assoc"
+leaf fn 8 "\x02:error"
+leaf fn 9 "\x02:deps"
+leaf fn 10 "compare-and-set!"
+leaf fn 11 "reverse"
+leaf fn 12 "vs.core/rt-kvec?"
+leaf fn 13 "count"
+leaf fn 14 "seq"
+leaf fn 15 "first"
+leaf fn 16 "nth"
+leaf fn 17 "next"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,19 @@
+vs-record 1
+name clojure.java.io/char-array?
+source src/clojure/java/io.vs
+span sha256:fe75fdbb735a2966868432b917aab20bedc020389c41445431d5c003e63a2859 74
+module fn fn.wasm sha256:4de495a096849e281223e68a6d584ad0883e066eba30476bd78668fce350a5f1 2341 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "map?"
+leaf fn 2 "coll?"
+leaf fn 3 "number?"
+leaf fn 4 "boolean?"
+leaf fn 5 "keyword?"
+leaf fn 6 "symbol?"
+leaf fn 7 "fn?"
+leaf fn 8 "count"
+leaf fn 9 "greater-than"
+leaf fn 10 "first"
+leaf fn 11 "char?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

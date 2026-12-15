@@ -1,0 +1,32 @@
+vs-record 1
+name java.util.LinkedHashSet/__form2
+source src/java/util/LinkedHashSet.vs
+span sha256:6466026de1d425032f1182a844d0be3ace7c408fab483665dc8debf4faed9298 578
+module meta meta.wasm sha256:cb065435886efef2e1142bcbdd4b62ae9bc4f2e35d5b9746f4b8042bd44511cd 1151 kind=0
+leaf meta 0 "java.util.LinkedHashSet"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.HashSet"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.SequencedSet"
+leaf meta 5 "java.util.Set"
+leaf meta 6 "java.lang.Cloneable"
+leaf meta 7 "java.io.Serializable"
+leaf meta 8 "java.util.Collection"
+leaf meta 9 "java.lang.Iterable"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:ctor"
+leaf meta 12 "java.util.HashSet/-ctor"
+leaf meta 13 "\x02:methods"
+leaf meta 14 "getFirst"
+leaf meta 15 "clo-b727708998bcb88c"
+leaf meta 16 "getLast"
+leaf meta 17 "clo-c93c895158af7bae"
+leaf meta 18 "removeFirst"
+leaf meta 19 "clo-d29131cbe19c06a7"
+leaf meta 20 "removeLast"
+leaf meta 21 "clo-d872640781fe2069"
+leaf meta 22 "vs.core/rt-kvmap-own"
+leaf meta 23 "vs.interop/register-class!"
+inline java.util.LinkedHashSet/-end
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

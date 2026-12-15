@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/READ
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:b3f287e65ea3e97578e844a149b4b0d687fe27f8c4f08fc0080af884bc05a67b 80
+module value value.wasm sha256:4e38e1b980d7ba94041bcb1f497e1e12c96855199cb4e4427419a3cdc83bb5ed 607 kind=2
+leaf value 0 "java.nio.file.StandardOpenOption/READ"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardOpenOption"
+leaf value 5 "READ"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

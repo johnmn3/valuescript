@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.LinkedList/-check-element-index
+source src/java/util/LinkedList.vs
+span sha256:564f2ca692ef7f9071085f617a5c39c3db8dfde4cc5afcb556440f6aebdfbd78 203
+module fn fn.wasm sha256:b29e53097a84ecc590e15e92af625379b32ef44d800b44281c7db1139c63bc32 1116 kind=1 arity=66
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "less-than"
+leaf fn 2 "count"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "Index: "
+leaf fn 5 ", Size: "
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IndexOutOfBoundsException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

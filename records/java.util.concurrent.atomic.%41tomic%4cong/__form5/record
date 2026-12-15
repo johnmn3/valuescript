@@ -1,0 +1,26 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicLong/__form5
+source src/java/util/concurrent/atomic/AtomicLong.vs
+span sha256:ee4beda505197f12ec539a0a6a525e9dc082a7c807181fb768ed62b8f7a975eb 375
+module meta meta.wasm sha256:ec238d5d71971680327765e846bfabf03c8d260c636e67879c412e93cf75b71a 1042 kind=0
+leaf meta 0 "java.util.concurrent.atomic.AtomicLong"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Number"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-27ed0a1e9620d067"
+leaf meta 8 "clo-72758de8c95e8de3"
+leaf meta 9 "cons"
+leaf meta 10 "make-arity-fn"
+leaf meta 11 "\x02:methods"
+leaf meta 12 "java.util.concurrent.atomic.AtomicLong/-wrap64"
+leaf meta 13 "make-fn-value"
+leaf meta 14 "applyAsLong"
+leaf meta 15 "java.util.concurrent.atomic.AtomicLong/-methods"
+leaf meta 16 "vs.core/rt-kvmap-own"
+leaf meta 17 "vs.interop/register-class!"
+inline vs.interop/new-object
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/runAsync
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:f11edc095554c474ab91ee38f9322636e8196df89e1bf544099f0a1da8915467 286
+module fn fn.wasm sha256:04a6312631000a3340f85b4d77fb780cddaa482fd6d8a1bf9b7bbefa51d0987c 494 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:832094f03f05c85ba062c06d85171c0580976816a385befc11ea2a7bc3e4d83b 691 kind=1 arity=66
+leaf fn 0 "java.util.concurrent.CompletableFuture/runAsync"
+leaf fn.1 0 "java.util.concurrent.CompletableFuture/-new-cf"
+leaf fn.1 1 "identity"
+leaf fn.1 2 "clo-f0cbf6ddfa294012"
+leaf fn.1 3 "java.util.concurrent.CompletableFuture/-async!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

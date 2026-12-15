@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Comparator/nullsLast
+source src/java/util/Comparator.vs
+span sha256:4c49983caf91a70881a72da19417e26c7059654620d5a03a226dfb61f3a07dcb 41
+module fn fn.wasm sha256:7797eaf9625714b9cfae3001706298d6f9ae5a9017e8639edebbc2f4de49d7c5 474 kind=1 arity=65
+leaf fn 0 "java.util.Comparator/-nulls"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

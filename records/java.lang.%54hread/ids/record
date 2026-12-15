@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Thread/ids
+source src/java/lang/Thread.vs
+span sha256:407016ea6c227af031b15b6220e622495d62fae2a1687a23a72a8cec125e4396 18
+module value value.wasm sha256:2da7db5b05c6dcc60525d77834ecda9880d8108d7876d7351d5a4b962a88253e 472 kind=2
+leaf value 0 "java.lang.Thread/ids"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

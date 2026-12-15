@@ -1,0 +1,12 @@
+vs-record 1
+name java.nio.file.Files/byte-data?
+source src/java/nio/file/Files.vs
+span sha256:c1d13d0f7f38a68a09598d5cc97626021b18c5089797348c7b554d745285672c 356
+module fn fn.wasm sha256:d786c6aac5581d351cdb5dd108c73d45bb536b5c90b0d7c7960fb1b4c0bcfd2b 1454 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "map?"
+leaf fn 2 "coll?"
+leaf fn 3 "first"
+leaf fn 4 "number?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

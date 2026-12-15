@@ -1,0 +1,41 @@
+vs-record 1
+name clo-9154435269eb5a8a
+source src/java/util/TreeMap.vs
+span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
+module clo-9154435269eb5a8a clo-9154435269eb5a8a.wasm sha256:947178718cf4a95562b4079addb0b4c0ddcbdc495708fd34d92266670d081f98 2904 kind=1 cid=clo-9154435269eb5a8a capc=0 argc=1 arity=65
+leaf clo-9154435269eb5a8a 0 "\x02:state"
+leaf clo-9154435269eb5a8a 1 "\x02:sorted"
+leaf clo-9154435269eb5a8a 2 "\x02:cmp"
+leaf clo-9154435269eb5a8a 3 "\x02:es"
+leaf clo-9154435269eb5a8a 4 "vs.core/rt-kvmap-own"
+leaf clo-9154435269eb5a8a 5 "\x02:m"
+leaf clo-9154435269eb5a8a 6 "\x02:ks"
+leaf clo-9154435269eb5a8a 7 "zipmap"
+leaf clo-9154435269eb5a8a 8 "identity"
+leaf clo-9154435269eb5a8a 9 "atom"
+leaf clo-9154435269eb5a8a 10 "\x02:vs-type"
+leaf clo-9154435269eb5a8a 11 "java.util.TreeMap"
+leaf clo-9154435269eb5a8a 12 "assoc"
+leaf clo-9154435269eb5a8a 13 "fn?"
+leaf clo-9154435269eb5a8a 14 "map?"
+leaf clo-9154435269eb5a8a 15 "get"
+leaf clo-9154435269eb5a8a 16 "string?"
+leaf clo-9154435269eb5a8a 17 "vs.interop/class-name-of"
+leaf clo-9154435269eb5a8a 18 "#"
+leaf clo-9154435269eb5a8a 19 "compare"
+leaf clo-9154435269eb5a8a 20 "str"
+leaf clo-9154435269eb5a8a 21 "vs.interop/-methods"
+leaf clo-9154435269eb5a8a 22 "lookup-value"
+leaf clo-9154435269eb5a8a 23 "deref"
+leaf clo-9154435269eb5a8a 24 "contains?"
+leaf clo-9154435269eb5a8a 25 "vs.interop/find-method*"
+leaf clo-9154435269eb5a8a 26 "vs.core/rt-win-open"
+leaf clo-9154435269eb5a8a 27 "vs.core/rt-win-q1"
+leaf clo-9154435269eb5a8a 28 "vs.core/rt-win-q2"
+leaf clo-9154435269eb5a8a 29 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-9154435269eb5a8a 30 "entrySet"
+leaf clo-9154435269eb5a8a 31 "values-equal"
+leaf clo-9154435269eb5a8a 32 "vec"
+leaf clo-9154435269eb5a8a 33 "java.util.AbstractMap/-from"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,25 @@
+vs-record 1
+name java.util.regex.PatternSyntaxException/__form3
+source src/java/util/regex/PatternSyntaxException.vs
+span sha256:530482fe79210d5449538cedb783d00546ea146c0e2ed87deb334b26630e004d 427
+module meta meta.wasm sha256:a1d8a0cbe7129407f67c79e7e494e36f8ef2f2d62f591c7743742f92ec60abc0 1016 kind=0
+leaf meta 0 "java.util.regex.PatternSyntaxException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.IllegalArgumentException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-71850e7cd4886ff9"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getDescription"
+leaf meta 8 "clo-48f12bb24fa63a67"
+leaf meta 9 "getIndex"
+leaf meta 10 "clo-823a5f8ba746ec01"
+leaf meta 11 "getPattern"
+leaf meta 12 "clo-90f998d5952709e9"
+leaf meta 13 "getMessage"
+leaf meta 14 "clo-7a9aee7763bab58c"
+leaf meta 15 "vs.core/rt-kvmap-own"
+leaf meta 16 "vs.interop/register-class!"
+inline java.util.regex.PatternSyntaxException/-new
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

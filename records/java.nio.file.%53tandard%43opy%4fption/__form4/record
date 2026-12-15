@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.StandardCopyOption/__form4
+source src/java/nio/file/StandardCopyOption.vs
+span sha256:94b024da8844ef4111786aab8a0be935ec85b56383220699146438d065370982 63
+module meta meta.wasm sha256:06a9c430647b0e973be980765fd927bd8ece5dd3a9026ab3acd81b61959f069d 498 kind=0
+leaf meta 0 "java.nio.file.StandardCopyOption/values"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

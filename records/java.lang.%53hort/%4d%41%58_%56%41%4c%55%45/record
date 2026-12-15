@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Short/MAX_VALUE
+source src/java/lang/Short.vs
+span sha256:cec92b5452ad71144e840466806f041713bfe3aa2fcd43a1a174c37eaf823be8 21
+module value value.wasm sha256:d2fab227cd2c2c0b155c6ed7eda87893d963af6f06bca3888f9d7b77a06472f9 465 kind=2
+leaf value 0 "java.lang.Short/MAX_VALUE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

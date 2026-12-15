@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.FileWriter/__form1
+source src/java/io/FileWriter.vs
+span sha256:2d7170548a747becbb539911c4506b967e138da4b6288b94c303bdb079c6dd45 157
+module meta meta.wasm sha256:904acdeb0f8136a7a8fcb1d467daf08c699fae72810fe8fbea90b6d727ac6458 482 kind=0
+leaf meta 0 "java.io.FileWriter/make"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

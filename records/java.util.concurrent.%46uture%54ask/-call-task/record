@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-call-task
+source src/java/util/concurrent/FutureTask.vs
+span sha256:d4b1f9d886cb1ca57867c6aa7f65a014cb2a0f4f70f40c3c4296b8c8ee9a3216 600
+module fn fn.wasm sha256:fbfd1ff626639d282ce5d8549bb9a959cc80f3edf532f24674cb9de27f921a79 2367 kind=1 arity=65
+leaf fn 0 "fn?"
+leaf fn 1 "map?"
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 "#"
+leaf fn 4 "call"
+leaf fn 5 "str"
+leaf fn 6 "vs.interop/-methods"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "contains?"
+leaf fn 10 "get"
+leaf fn 11 "vs.interop/find-method*"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 17 "vs.interop/invoke"
+leaf fn 18 "run"
+leaf fn 19 "\x02:vs-type"
+leaf fn 20 "java.lang.NullPointerException"
+leaf fn 21 "\x02:message"
+leaf fn 22 "\x02:cause"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "throw-error"
+leaf fn 25 "class "
+leaf fn 26 " cannot be cast to class java.util.concurrent.Callable"
+leaf fn 27 "java.lang.ClassCastException"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

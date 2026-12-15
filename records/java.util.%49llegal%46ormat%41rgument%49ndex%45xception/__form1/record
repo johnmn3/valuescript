@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.IllegalFormatArgumentIndexException/__form1
+source src/java/util/IllegalFormatArgumentIndexException.vs
+span sha256:953815d082474398181f73ccbd020a85ba6c2673be69fd2b705542913925f212 314
+module meta meta.wasm sha256:e855397437d1056822c3422c9db4120647179a4b392a3d95334e772771efb268 509 kind=0
+leaf meta 0 "java.util.IllegalFormatArgumentIndexException/-new"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

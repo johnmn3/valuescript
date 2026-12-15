@@ -1,0 +1,13 @@
+vs-record 1
+name clo-e542d1552f358270
+source src/java/io/FilterReader.vs
+span sha256:532585cbd10e666866bdfe7d0281988ff76ae126b8eedd29cd6ab8b6252e4a1f 956
+module clo-e542d1552f358270 clo-e542d1552f358270.wasm sha256:95a41cad03b3885440ef560888a2596481109ec349f0810766d11bf573e1a0e1 555 kind=1 cid=clo-e542d1552f358270 capc=0 argc=2 arity=66
+leaf clo-e542d1552f358270 0 "\x02:st"
+leaf clo-e542d1552f358270 1 "get"
+leaf clo-e542d1552f358270 2 "deref"
+leaf clo-e542d1552f358270 3 "\x02:in"
+leaf clo-e542d1552f358270 4 "-readChars"
+leaf clo-e542d1552f358270 5 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

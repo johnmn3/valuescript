@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.LineNumberingPushbackReader/__form2
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:212c78c4bb4748f694c754418b7b5b84d6622f8e8e576234542a2449f154c9f1 362
+module meta meta.wasm sha256:c385abc05b05e9b69e1920211e2989bd888835b41cf399f85414955324ad8003 505 kind=0
+leaf meta 0 "clojure.lang.LineNumberingPushbackReader/-read"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

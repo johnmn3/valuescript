@@ -1,0 +1,24 @@
+vs-record 1
+name java.io.StringReader/-read-from
+source src/java/io/StringReader.vs
+span sha256:ea720961662eb05d3e218b1db8166ebc5f468e4dfd5e4556127599207c94fd1b 356
+module fn fn.wasm sha256:263acb7754d588429688e4d54b18369c07932d6a2ea52397b368e263fbb0cfbb 1918 kind=1 arity=67
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "transient"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "persistent!"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "charCodeAt"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "min"
+leaf fn 12 "subs"
+leaf fn 13 "int"
+leaf fn 14 "nth"
+leaf fn 15 "conj!"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

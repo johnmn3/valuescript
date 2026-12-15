@@ -1,0 +1,19 @@
+vs-record 1
+name clo-228e6ae45f51c031
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-228e6ae45f51c031 clo-228e6ae45f51c031.wasm sha256:b4f32819ec9e54f0691e4f04dbda3d44650845b9aef7e0e240a015d5c98a32d4 848 kind=1 cid=clo-228e6ae45f51c031 capc=0 argc=1 arity=65
+leaf clo-228e6ae45f51c031 0 "\x02:scheme"
+leaf clo-228e6ae45f51c031 1 "get"
+leaf clo-228e6ae45f51c031 2 "\x02:vs-type"
+leaf clo-228e6ae45f51c031 3 "java.lang.IllegalArgumentException"
+leaf clo-228e6ae45f51c031 4 "\x02:message"
+leaf clo-228e6ae45f51c031 5 "URI is not absolute"
+leaf clo-228e6ae45f51c031 6 "\x02:cause"
+leaf clo-228e6ae45f51c031 7 "vs.core/rt-kvmap-own"
+leaf clo-228e6ae45f51c031 8 "throw-error"
+leaf clo-228e6ae45f51c031 9 "java.net.URL"
+leaf clo-228e6ae45f51c031 10 "\x02:string"
+leaf clo-228e6ae45f51c031 11 "vs.interop/construct"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/CREATE
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:db27fd02736bd04a57a9cf9c0e04e954c0815d01e90eb0b2978c5476c848216f 84
+module value value.wasm sha256:df628bddeb0bc4f8b4e9af3ba25d0ed2fe0ff80530c8f67125f71f43f5509697 611 kind=2
+leaf value 0 "java.nio.file.StandardOpenOption/CREATE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardOpenOption"
+leaf value 5 "CREATE"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

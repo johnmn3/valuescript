@@ -1,0 +1,10 @@
+vs-record 1
+name clo-ace7709c6c6f298f
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-ace7709c6c6f298f clo-ace7709c6c6f298f.wasm sha256:73c6fae917385ed6a05f6335b0de10e9abeb333a338b3105f96cc2c7803693c6 463 kind=1 cid=clo-ace7709c6c6f298f capc=0 argc=1 arity=65
+leaf clo-ace7709c6c6f298f 0 "\x02:string"
+leaf clo-ace7709c6c6f298f 1 "get"
+leaf clo-ace7709c6c6f298f 2 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.File/-temp-seq
+source src/java/io/File.vs
+span sha256:96846e2eaeb40bab20335fe0172f4d8bfc03e1ee9f19db0e03e5e78d4216c798 24
+module value value.wasm sha256:e63ca59794eac9620e153082d259f113fa9dd4792ab8ae9f8ae706096545fd62 474 kind=2
+leaf value 0 "java.io.File/-temp-seq"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

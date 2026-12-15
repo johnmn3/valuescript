@@ -1,0 +1,9 @@
+vs-record 1
+name java.io.File/-hmkdir
+source src/java/io/File.vs
+span sha256:6e54cdc2923664ac41b608cb96d8ab0749b15b076f77bc7db32c5193ab728c3b 66
+module fn fn.wasm sha256:bf12ec498c1d539114345a073e5d0bd0b186224c0e3087d7788897ba5999076c 573 kind=1 arity=65
+leaf fn 0 "java.io.File/-arms?"
+leaf fn 1 "wasi/path-create-directory"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-7681ab58e8ad541c
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-7681ab58e8ad541c clo-7681ab58e8ad541c.wasm sha256:502f734e9a51a47ace98213865f2d3a5ff9b7372dc7e7d2965924f5660f02b38 526 kind=1 cid=clo-7681ab58e8ad541c capc=0 argc=2 arity=66
+leaf clo-7681ab58e8ad541c 0 "\x02:buf"
+leaf clo-7681ab58e8ad541c 1 "get"
+leaf clo-7681ab58e8ad541c 2 "deref"
+leaf clo-7681ab58e8ad541c 3 "java.lang.String/substring*"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form41
+source src/clojure/math.vs
+span sha256:d6895eea43eacf990f783d7391b080f2f65eb890a0c3ce26b9aca144da076afc 49
+module meta meta.wasm sha256:8d2d27c0966412e705d9c21dd14b02c4fe1fe6513bdfcbadaef8310d19eefba9 486 kind=0
+leaf meta 0 "clojure.math/multiply-exact"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

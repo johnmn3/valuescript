@@ -1,0 +1,9 @@
+vs-record 1
+name clo-9cbd460dbc1a4ffd
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-9cbd460dbc1a4ffd clo-9cbd460dbc1a4ffd.wasm sha256:97ece36a85a643cc54c122eeaebbb16b10f44bd3713827af41627b7bdc66051a 446 kind=1 cid=clo-9cbd460dbc1a4ffd capc=0 argc=1 arity=65
+leaf clo-9cbd460dbc1a4ffd 0 "\x02:port"
+leaf clo-9cbd460dbc1a4ffd 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

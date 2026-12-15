@@ -1,0 +1,12 @@
+vs-record 1
+name clo-9e926edaa4ca5bb6
+source src/java/io/ByteArrayInputStream.vs
+span sha256:109d18b468df6b85dfbd11d1096a5a6cfc6572c54383ab25c835da2122f95fa8 868
+module clo-9e926edaa4ca5bb6 clo-9e926edaa4ca5bb6.wasm sha256:96f2320d7d427f73eb0bd1678d3dab021cb32c566b335358778f14f9c315a706 672 kind=1 cid=clo-9e926edaa4ca5bb6 capc=1 argc=1 arity=66
+leaf clo-9e926edaa4ca5bb6 0 "\x02:st"
+leaf clo-9e926edaa4ca5bb6 1 "get"
+leaf clo-9e926edaa4ca5bb6 2 "deref"
+leaf clo-9e926edaa4ca5bb6 3 "\x02:count"
+leaf clo-9e926edaa4ca5bb6 4 "\x02:pos"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

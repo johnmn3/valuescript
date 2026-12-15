@@ -1,0 +1,20 @@
+vs-record 1
+name clo-a0eb32a663f74536
+source src/java/io/StringWriter.vs
+span sha256:5e4b07ea325a2123be2359c6b09a0f048833cbd3478c2bc70eb33c923e047866 472
+module clo-a0eb32a663f74536 clo-a0eb32a663f74536.wasm sha256:40bf1116e65af51e41cf63b0efc2644bf62fb6281ffac8a06dbd88f6ceb3a1b8 773 kind=1 cid=clo-a0eb32a663f74536 capc=0 argc=1 arity=65
+leaf clo-a0eb32a663f74536 0 "\x02:vs-type"
+leaf clo-a0eb32a663f74536 1 "java.lang.IllegalArgumentException"
+leaf clo-a0eb32a663f74536 2 "\x02:message"
+leaf clo-a0eb32a663f74536 3 "Negative buffer size"
+leaf clo-a0eb32a663f74536 4 "\x02:cause"
+leaf clo-a0eb32a663f74536 5 "vs.core/rt-kvmap-own"
+leaf clo-a0eb32a663f74536 6 "throw-error"
+leaf clo-a0eb32a663f74536 7 "\x02:st"
+leaf clo-a0eb32a663f74536 8 "\x02:parts"
+leaf clo-a0eb32a663f74536 9 "zipmap"
+leaf clo-a0eb32a663f74536 10 "atom"
+leaf clo-a0eb32a663f74536 11 "java.io.StringWriter"
+leaf clo-a0eb32a663f74536 12 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

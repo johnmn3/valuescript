@@ -1,0 +1,21 @@
+vs-record 1
+name clo-b03c6fbed85e3fac
+source src/java/util/ArrayDeque.vs
+span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
+module clo-b03c6fbed85e3fac clo-b03c6fbed85e3fac.wasm sha256:f45ed39acaff6b106638a34762b586a3b8a7b7916caeaf5a2baf727b358956a7 711 kind=1 cid=clo-b03c6fbed85e3fac capc=0 argc=1 arity=65
+leaf clo-b03c6fbed85e3fac 0 "\x02:state"
+leaf clo-b03c6fbed85e3fac 1 "get"
+leaf clo-b03c6fbed85e3fac 2 "deref"
+leaf clo-b03c6fbed85e3fac 3 "reverse"
+leaf clo-b03c6fbed85e3fac 4 "\x02:items"
+leaf clo-b03c6fbed85e3fac 5 "vec"
+leaf clo-b03c6fbed85e3fac 6 "\x02:pos"
+leaf clo-b03c6fbed85e3fac 7 "atom"
+leaf clo-b03c6fbed85e3fac 8 "\x02:last"
+leaf clo-b03c6fbed85e3fac 9 "\x02:remove"
+leaf clo-b03c6fbed85e3fac 10 "vs.core/rt-kvmap-own"
+leaf clo-b03c6fbed85e3fac 11 "\x02:vs-type"
+leaf clo-b03c6fbed85e3fac 12 "java.util.Iterator"
+leaf clo-b03c6fbed85e3fac 13 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

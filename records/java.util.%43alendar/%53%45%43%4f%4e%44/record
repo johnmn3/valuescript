@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/SECOND
+source src/java/util/Calendar.vs
+span sha256:c301b7bf9b71185fa2f14a1bd6796d7969a92412ec47761f4aaad1f8d35779f2 15
+module value value.wasm sha256:ce4980a1fb2b0fbef785d282a7a78df973aa58934a1769bba92871f61fc244db 463 kind=2
+leaf value 0 "java.util.Calendar/SECOND"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

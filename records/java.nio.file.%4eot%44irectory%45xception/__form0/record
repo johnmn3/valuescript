@@ -1,0 +1,12 @@
+vs-record 1
+name java.nio.file.NotDirectoryException/__form0
+source src/java/nio/file/NotDirectoryException.vs
+span sha256:11f71703aa5079611ea7547ebdd9a8135f4795e51a5bf5a5f8d3e8944551fa63 296
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:6dda0c1781c9697223efd44ea589914341a56cea6d9844bcd7261d8937eb8506 543 kind=0
+leaf meta.1 0 "java.nio.file.NotDirectoryException"
+leaf meta.1 1 "i vs.interop fse java.nio.file.FileSystemException"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

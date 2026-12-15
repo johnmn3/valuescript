@@ -1,0 +1,10 @@
+vs-record 1
+name java.net.URI/__form20
+source src/java/net/URI.vs
+span sha256:14860b54b7aa83586c55ba402b3661c2f06416d71f005555a3eeefa8123d3bbb 144
+module meta meta.wasm sha256:77a05b673c2a5d8cdaffa21f6730dd5a65031c120bdd0e3ee86cf29b8b6fa93c 483 kind=0
+leaf meta 0 "java.net.URI/check-class"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

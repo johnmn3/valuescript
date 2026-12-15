@@ -1,0 +1,19 @@
+vs-record 1
+name java.io.File/-stream-path
+source src/java/io/File.vs
+span sha256:cbf9d0852dfbe2c6a437c2be09f04bc43ba67a2b29a55b0c00f1c4c29c5da61a 291
+module fn fn.wasm sha256:5669cb5da81999ee186bb9d8bfd2f86c036a8b9f1818f17c2abd5bbcc90d359d 1098 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "string?"
+leaf fn 7 "map?"
+leaf fn 8 "java.io.File"
+leaf fn 9 "get"
+leaf fn 10 "values-equal"
+leaf fn 11 "\x02:path"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

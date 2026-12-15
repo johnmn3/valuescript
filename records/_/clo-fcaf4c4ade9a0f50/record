@@ -1,0 +1,10 @@
+vs-record 1
+name clo-fcaf4c4ade9a0f50
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:c6cd66bb90b98028bd65f50eaffa3db46f449b1b159543e1c5bf7a7291c2eb86 1027
+module clo-fcaf4c4ade9a0f50 clo-fcaf4c4ade9a0f50.wasm sha256:fcb579eca854334278d5264ffb84c97fbd197ade75d47d855b0a6be80b8a1502 546 kind=1 cid=clo-fcaf4c4ade9a0f50 capc=1 argc=0 arity=65
+leaf clo-fcaf4c4ade9a0f50 0 "java.util.concurrent.ThreadPoolExecutor/-isolated"
+leaf clo-fcaf4c4ade9a0f50 1 "make-fn-value"
+leaf clo-fcaf4c4ade9a0f50 2 "java.util.concurrent.FutureTask/-run!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

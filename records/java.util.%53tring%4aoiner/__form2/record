@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.StringJoiner/__form2
+source src/java/util/StringJoiner.vs
+span sha256:c7098b6e30176687931391b3909dfaa6ac5ba92febf4225a16c77bd81bed4525 222
+module meta meta.wasm sha256:db4c254df9cf1ba6f131195c49a5ff004eec2944e7dc6136a5dfdd547f9137e2 487 kind=0
+leaf meta 0 "java.util.StringJoiner/-text"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

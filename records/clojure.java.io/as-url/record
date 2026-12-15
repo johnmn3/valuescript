@@ -1,0 +1,39 @@
+vs-record 1
+name clojure.java.io/as-url
+source src/clojure/java/io.vs
+span sha256:336500f3fc3a3a9a9247e9c75af4dc3d892c6564ed9ce69e69cce1dea8a30c38 314
+module fn fn.wasm sha256:5f19aafd6e9a1df8e32771cf5875fd83c1cd499f98d8ff30817a872806eb5b4d 4005 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "java.net.URL"
+leaf fn 2 "vs.interop/construct"
+leaf fn 3 "java.io.File"
+leaf fn 4 "map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "get"
+leaf fn 7 "java.lang.Class"
+leaf fn 8 "values-equal"
+leaf fn 9 "\x02:name"
+leaf fn 10 "vs.interop/class-name-of"
+leaf fn 11 "vs.interop/linearize"
+leaf fn 12 "empty?"
+leaf fn 13 "first"
+leaf fn 14 "rest"
+leaf fn 15 "toURI"
+leaf fn 16 "vs.interop/invoke"
+leaf fn 17 "toURL"
+leaf fn 18 "java.net.URI"
+leaf fn 19 "No implementation of method: "
+leaf fn 20 ":as-url"
+leaf fn 21 " of protocol: #'clojure.java.io/"
+leaf fn 22 ":as-file"
+leaf fn 23 "Coercions"
+leaf fn 24 "IOFactory"
+leaf fn 25 " found for class: "
+leaf fn 26 "str"
+leaf fn 27 "java.lang.IllegalArgumentException"
+leaf fn 28 "\x02:message"
+leaf fn 29 "\x02:cause"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

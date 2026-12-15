@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.IllegalFormatArgumentIndexException/-new
+source src/java/util/IllegalFormatArgumentIndexException.vs
+span sha256:953815d082474398181f73ccbd020a85ba6c2673be69fd2b705542913925f212 314
+module fn fn.wasm sha256:6f2832d3628ac42c1b826b3762067be2339171eeb0fd1bebe3b2493cf6874bcc 839 kind=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 "Format argument index: (not representable as int)"
+leaf fn 2 "Illegal format argument index = "
+leaf fn 3 "str"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.util.IllegalFormatArgumentIndexException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "\x02:index"
+leaf fn 10 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

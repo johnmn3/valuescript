@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form23
+source src/clojure/math.vs
+span sha256:147c4c773a71e3ce5ad0154b8993336c34917b28287347177f621e76ace267ce 50
+module meta meta.wasm sha256:0293af9c731d780d5aee021d697bff3bda36fb053d5d6343877254816c4d0e71 482 kind=0
+leaf meta 0 "clojure.math/to-radians"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

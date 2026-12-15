@@ -1,0 +1,18 @@
+vs-record 1
+name clo-2bd0a2f2ec555590
+source src/java/util/StringJoiner.vs
+span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
+module clo-2bd0a2f2ec555590 clo-2bd0a2f2ec555590.wasm sha256:637e496138d36e1aa1445f9e46217693a73b950ad51b0c5182b69755d1e4af3e 959 kind=1 cid=clo-2bd0a2f2ec555590 capc=0 argc=2 arity=66
+leaf clo-2bd0a2f2ec555590 0 "\x02:state"
+leaf clo-2bd0a2f2ec555590 1 "get"
+leaf clo-2bd0a2f2ec555590 2 "deref"
+leaf clo-2bd0a2f2ec555590 3 "identity"
+leaf clo-2bd0a2f2ec555590 4 "\x02:parts"
+leaf clo-2bd0a2f2ec555590 5 "empty?"
+leaf clo-2bd0a2f2ec555590 6 "vs.core/rt-win-open"
+leaf clo-2bd0a2f2ec555590 7 "vs.core/rt-win-q1"
+leaf clo-2bd0a2f2ec555590 8 "vs.core/rt-win-q2"
+leaf clo-2bd0a2f2ec555590 9 "clo-8ce7fb78cf372a39"
+leaf clo-2bd0a2f2ec555590 10 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

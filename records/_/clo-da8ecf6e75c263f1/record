@@ -1,0 +1,22 @@
+vs-record 1
+name clo-da8ecf6e75c263f1
+source src/java/io/CharArrayReader.vs
+span sha256:09135cfdac6339add71acab0aa23257ffeee0ecdd4b792dae484e27a9a4c439b 199
+module clo-da8ecf6e75c263f1 clo-da8ecf6e75c263f1.wasm sha256:4e5ea011ee9c301492e848c08f9f4864d7b762f95ead3f6e5bbbbd0e412bafe3 808 kind=1 cid=clo-da8ecf6e75c263f1 capc=0 argc=1 arity=65
+leaf clo-da8ecf6e75c263f1 0 "\x02:st"
+leaf clo-da8ecf6e75c263f1 1 "get"
+leaf clo-da8ecf6e75c263f1 2 "deref"
+leaf clo-da8ecf6e75c263f1 3 "\x02:closed"
+leaf clo-da8ecf6e75c263f1 4 "\x02:vs-type"
+leaf clo-da8ecf6e75c263f1 5 "java.io.IOException"
+leaf clo-da8ecf6e75c263f1 6 "\x02:message"
+leaf clo-da8ecf6e75c263f1 7 "Stream closed"
+leaf clo-da8ecf6e75c263f1 8 "\x02:cause"
+leaf clo-da8ecf6e75c263f1 9 "vs.core/rt-kvmap-own"
+leaf clo-da8ecf6e75c263f1 10 "throw-error"
+leaf clo-da8ecf6e75c263f1 11 "\x02:pos"
+leaf clo-da8ecf6e75c263f1 12 "\x02:s"
+leaf clo-da8ecf6e75c263f1 13 "count"
+leaf clo-da8ecf6e75c263f1 14 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

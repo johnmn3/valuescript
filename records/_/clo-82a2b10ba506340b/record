@@ -1,0 +1,15 @@
+vs-record 1
+name clo-82a2b10ba506340b
+source src/java/text/SimpleDateFormat.vs
+span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
+module clo-82a2b10ba506340b clo-82a2b10ba506340b.wasm sha256:79fdbbe05fb256f12ed3bf734207e1cfd2b7a2d6cb9411c808cb5c5be3f60135 586 kind=1 cid=clo-82a2b10ba506340b capc=0 argc=1 arity=65
+leaf clo-82a2b10ba506340b 0 "\x02:state"
+leaf clo-82a2b10ba506340b 1 "get"
+leaf clo-82a2b10ba506340b 2 "deref"
+leaf clo-82a2b10ba506340b 3 "atom"
+leaf clo-82a2b10ba506340b 4 "vs.core/rt-kvmap-own"
+leaf clo-82a2b10ba506340b 5 "\x02:vs-type"
+leaf clo-82a2b10ba506340b 6 "java.text.SimpleDateFormat"
+leaf clo-82a2b10ba506340b 7 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

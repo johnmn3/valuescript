@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Short/SIZE
+source src/java/lang/Short.vs
+span sha256:f805b5b4f205d3def593852044f36e66a2a02f29969637f2bc686ff6153d9a09 13
+module value value.wasm sha256:424a9d0032f5652db55d8cfeed15840818b911a70e47a6e5897dded23c235fd0 458 kind=2
+leaf value 0 "java.lang.Short/SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

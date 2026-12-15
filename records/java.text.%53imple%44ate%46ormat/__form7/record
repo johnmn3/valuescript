@@ -1,0 +1,10 @@
+vs-record 1
+name java.text.SimpleDateFormat/__form7
+source src/java/text/SimpleDateFormat.vs
+span sha256:e6033f2e4aa00dbcd3d5391cf2aa327239947842b6a237d9409caa4f981b4085 222
+module meta meta.wasm sha256:91f458eca2950fc5ad61ab638263fa3012a53d269d1ae725324ae3c2497e0373 496 kind=0
+leaf meta 0 "java.text.SimpleDateFormat/-week-year"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

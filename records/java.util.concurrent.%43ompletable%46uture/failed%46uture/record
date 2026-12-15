@@ -1,0 +1,33 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/failedFuture
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:3484b6f43c1d5c8c762d13e7c903b9763caf0091490271b38417beb5a0635de0 143
+module fn fn.wasm sha256:6822e905e879806a4b8a0525f95569682dd9921dc5180a0c9e909dbeb98aaa85 2056 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "java.util.concurrent.CompletableFuture/-new-cf"
+leaf fn 7 "\x02:state"
+leaf fn 8 "get"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:status"
+leaf fn 11 "\x02:pending"
+leaf fn 12 "values-equal"
+leaf fn 13 "\x02:failed"
+leaf fn 14 "\x02:value"
+leaf fn 15 "assoc"
+leaf fn 16 "\x02:error"
+leaf fn 17 "\x02:deps"
+leaf fn 18 "compare-and-set!"
+leaf fn 19 "reverse"
+leaf fn 20 "vs.core/rt-kvec?"
+leaf fn 21 "count"
+leaf fn 22 "seq"
+leaf fn 23 "first"
+leaf fn 24 "nth"
+leaf fn 25 "next"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

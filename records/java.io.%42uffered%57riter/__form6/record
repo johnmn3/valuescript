@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.BufferedWriter/__form6
+source src/java/io/BufferedWriter.vs
+span sha256:658634470437e5fec32cd2d5116195a27a52529cf1d7b83ca86ad762d5576da9 255
+module meta meta.wasm sha256:e487e101a8aec4e2b82e55c618ec70e0d9f185adc864c1355ae100262674bb84 494 kind=0
+leaf meta 0 "java.io.BufferedWriter/flush-buffer"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

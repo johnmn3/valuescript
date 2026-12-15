@@ -1,0 +1,19 @@
+vs-record 1
+name clo-675c5d608cd97e49
+source src/java/io/PrintWriter.vs
+span sha256:4b2d0d2314b1ac01858af7e133a18c131c68ddb1c608d803b9db65d98c6d90d8 1475
+module clo-675c5d608cd97e49 clo-675c5d608cd97e49.wasm sha256:16dfd46d2b7f5128dbc2b38462f8a8068fd16da12f337117f9ec95b733a0dbbf 935 kind=1 cid=clo-675c5d608cd97e49 capc=0 argc=1 arity=65
+leaf clo-675c5d608cd97e49 0 "\x02:st"
+leaf clo-675c5d608cd97e49 1 "get"
+leaf clo-675c5d608cd97e49 2 "deref"
+leaf clo-675c5d608cd97e49 3 "\x02:closed"
+leaf clo-675c5d608cd97e49 4 "clo-94f6f3a8d8bae676"
+leaf clo-675c5d608cd97e49 5 "java.io.PrintWriter/guarded"
+leaf clo-675c5d608cd97e49 6 "vs.core/rt-win-open"
+leaf clo-675c5d608cd97e49 7 "vs.core/rt-win-q1"
+leaf clo-675c5d608cd97e49 8 "vs.core/rt-win-q2"
+leaf clo-675c5d608cd97e49 9 "assoc"
+leaf clo-675c5d608cd97e49 10 "lookup-value"
+leaf clo-675c5d608cd97e49 11 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

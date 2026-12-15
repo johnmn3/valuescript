@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Objects/-call0
+source src/java/util/Objects.vs
+span sha256:b2665881d80db9b05937f1f0d4b867ba2db3da0a6084d24ca9709870b2170471 81
+module fn fn.wasm sha256:cfc1a31a52621289b5ca51173915297229f75b6415f7ba291be96d71c5585c71 589 kind=1 arity=65
+leaf fn 0 "fn?"
+leaf fn 1 "get"
+leaf fn 2 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

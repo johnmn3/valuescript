@@ -1,0 +1,14 @@
+vs-record 1
+name clo-4804d6c159054901
+source src/java/util/PriorityQueue.vs
+span sha256:13f15ca69efa01430018873b5b6f092b834da4cded1253d651ffcc9e32410834 1780
+module clo-4804d6c159054901 clo-4804d6c159054901.wasm sha256:20259c38fb9bb7ca12526aba32109dd0d4a34bdb4834d242bc3b49869ff4d841 679 kind=1 cid=clo-4804d6c159054901 capc=0 argc=1 arity=65
+leaf clo-4804d6c159054901 0 "vs.core/rt-win-open"
+leaf clo-4804d6c159054901 1 "vs.core/rt-win-q1"
+leaf clo-4804d6c159054901 2 "vs.core/rt-win-q2"
+leaf clo-4804d6c159054901 3 "\x02:state"
+leaf clo-4804d6c159054901 4 "get"
+leaf clo-4804d6c159054901 5 "clo-70ce6aaac8881007"
+leaf clo-4804d6c159054901 6 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

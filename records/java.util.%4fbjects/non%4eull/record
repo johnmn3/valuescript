@@ -1,0 +1,7 @@
+vs-record 1
+name java.util.Objects/nonNull
+source src/java/util/Objects.vs
+span sha256:408ae84191bbc3cb4cfd5b3ba0aba77abc59e1e0326a2e1e696e87a1acdd2aa7 33
+module fn fn.wasm sha256:f28a4430ff90b0cbc0d01a85fa0909b74a20cadb1e5f3838372ddf1ce09c526b 571 kind=1 arity=65
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

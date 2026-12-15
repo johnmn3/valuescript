@@ -1,0 +1,13 @@
+vs-record 1
+name java.net.URLDecoder/__form6
+source src/java/net/URLDecoder.vs
+span sha256:553c96eea16bb70103bf90d6594e1d554b16b1bee1052933841634288e17b3b9 84
+module meta meta.wasm sha256:3cd1298b7b342c8f271a90f506346abcbdfb21d0fb2e23f6fe4f91e3921b8e4b 549 kind=0
+leaf meta 0 "java.net.URLDecoder"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Object"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

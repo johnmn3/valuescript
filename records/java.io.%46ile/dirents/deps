@@ -1,0 +1,13 @@
+*
++
+>
+clojure.core/conj!
+clojure.core/get
+clojure.core/persistent!
+clojure.core/transient
+count
+java.io.File/u64
+subs
+vs.core/rt-map?
+vs.interop/invoke
+vs.macros/defn-core

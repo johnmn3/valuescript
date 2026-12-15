@@ -1,0 +1,10 @@
+vs-record 1
+name clo-7f6e4af54e2e4c5c
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-7f6e4af54e2e4c5c clo-7f6e4af54e2e4c5c.wasm sha256:fc43776a4ed412574d813e536c090b70fe674a70b7d1b9975294a1de4b297c56 460 kind=1 cid=clo-7f6e4af54e2e4c5c capc=0 argc=1 arity=65
+leaf clo-7f6e4af54e2e4c5c 0 "\x02:buf"
+leaf clo-7f6e4af54e2e4c5c 1 "get"
+leaf clo-7f6e4af54e2e4c5c 2 "deref"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

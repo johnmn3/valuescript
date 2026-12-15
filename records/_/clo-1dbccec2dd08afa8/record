@@ -1,0 +1,17 @@
+vs-record 1
+name clo-1dbccec2dd08afa8
+source src/java/util/Hashtable.vs
+span sha256:bad92518d15a959ed24ec6cecea839c0eb04457dc044b0e411ab3abc25440f9b 785
+module clo-1dbccec2dd08afa8 clo-1dbccec2dd08afa8.wasm sha256:12def6e0ec9d7f08d43b03706300e7e2a85151c2ac443c3bd98be22769782d69 869 kind=1 cid=clo-1dbccec2dd08afa8 capc=0 argc=2 arity=66
+leaf clo-1dbccec2dd08afa8 0 "java.util.AbstractMap/-methods"
+leaf clo-1dbccec2dd08afa8 1 "lookup-value"
+leaf clo-1dbccec2dd08afa8 2 "remove"
+leaf clo-1dbccec2dd08afa8 3 "get"
+leaf clo-1dbccec2dd08afa8 4 "\x02:vs-type"
+leaf clo-1dbccec2dd08afa8 5 "java.lang.NullPointerException"
+leaf clo-1dbccec2dd08afa8 6 "\x02:message"
+leaf clo-1dbccec2dd08afa8 7 "\x02:cause"
+leaf clo-1dbccec2dd08afa8 8 "vs.core/rt-kvmap-own"
+leaf clo-1dbccec2dd08afa8 9 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

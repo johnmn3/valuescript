@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.math/__form3
+source src/clojure/math.vs
+span sha256:d06be272a93b847ef0e453f0d7c10e63c385d7a21ec1633ff91759a0d94ab837 33
+module meta meta.wasm sha256:100aa8698aa23010a688a0b7d5390dc272b7c20e32813555394c22e44e59592c 475 kind=0
+leaf meta 0 "clojure.math/sin"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

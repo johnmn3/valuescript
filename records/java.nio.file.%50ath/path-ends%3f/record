@@ -1,0 +1,16 @@
+vs-record 1
+name java.nio.file.Path/path-ends?
+source src/java/nio/file/Path.vs
+span sha256:58d112453df734ea920b9c3438ef1e3f32bc559020b2ff06eceeb2435296190f 233
+module fn fn.wasm sha256:87cfe6a38d6af3961c169fe021df5881cc5a267bcec7d7e172d038d4cd813fa8 1157 kind=1 arity=66
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/starts-with?"
+leaf fn 2 "values-equal"
+leaf fn 3 "java.nio.file.Path/-names"
+leaf fn 4 "count"
+leaf fn 5 "less-or-equal"
+leaf fn 6 "subvec"
+leaf fn 7 ""
+leaf fn 8 "values-not-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

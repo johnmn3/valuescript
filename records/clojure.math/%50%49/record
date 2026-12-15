@@ -1,0 +1,11 @@
+vs-record 1
+name clojure.math/PI
+source src/clojure/math.vs
+span sha256:66df10d2567cad000a09c9b61a1f984a6529b6533a99407df89ca505ebf0717e 13
+module value value.wasm sha256:c9d7f63de85518ffc662e28c925e9398ca26417e8a9f6b7cf844409cb265c277 496 kind=2
+leaf value 0 "clojure.math/PI"
+leaf value 1 "java.lang.Math/PI"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

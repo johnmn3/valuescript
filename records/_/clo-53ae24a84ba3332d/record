@@ -1,0 +1,13 @@
+vs-record 1
+name clo-53ae24a84ba3332d
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
+module clo-53ae24a84ba3332d clo-53ae24a84ba3332d.wasm sha256:1feb49771e68ce0853aa9dd76c104929fc95d026abf3a65b02a9c79ba2fd6a44 520 kind=1 cid=clo-53ae24a84ba3332d capc=0 argc=1 arity=65
+leaf clo-53ae24a84ba3332d 0 "\x02:state"
+leaf clo-53ae24a84ba3332d 1 "get"
+leaf clo-53ae24a84ba3332d 2 "deref"
+leaf clo-53ae24a84ba3332d 3 "\x02:status"
+leaf clo-53ae24a84ba3332d 4 "\x02:failed"
+leaf clo-53ae24a84ba3332d 5 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

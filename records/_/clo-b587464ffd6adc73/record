@@ -1,0 +1,35 @@
+vs-record 1
+name clo-b587464ffd6adc73
+source src/java/util/TreeSet.vs
+span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
+module clo-b587464ffd6adc73 clo-b587464ffd6adc73.wasm sha256:197c44fac11090fd93058dbcbd5b7062f251ee2cbad6e7d2d967842058d825c6 3282 kind=1 cid=clo-b587464ffd6adc73 capc=0 argc=2 arity=66
+leaf clo-b587464ffd6adc73 0 "\x02:state"
+leaf clo-b587464ffd6adc73 1 "get"
+leaf clo-b587464ffd6adc73 2 "deref"
+leaf clo-b587464ffd6adc73 3 "\x02:es"
+leaf clo-b587464ffd6adc73 4 "\x02:cmp"
+leaf clo-b587464ffd6adc73 5 "\x02:vs-type"
+leaf clo-b587464ffd6adc73 6 "java.lang.NullPointerException"
+leaf clo-b587464ffd6adc73 7 "\x02:message"
+leaf clo-b587464ffd6adc73 8 "\x02:cause"
+leaf clo-b587464ffd6adc73 9 "vs.core/rt-kvmap-own"
+leaf clo-b587464ffd6adc73 10 "throw-error"
+leaf clo-b587464ffd6adc73 11 "count"
+leaf clo-b587464ffd6adc73 12 "vs.core/rt-vec-lit"
+leaf clo-b587464ffd6adc73 13 "quot"
+leaf clo-b587464ffd6adc73 14 "nth"
+leaf clo-b587464ffd6adc73 15 "first"
+leaf clo-b587464ffd6adc73 16 "compare"
+leaf clo-b587464ffd6adc73 17 "fn?"
+leaf clo-b587464ffd6adc73 18 "true?"
+leaf clo-b587464ffd6adc73 19 "false?"
+leaf clo-b587464ffd6adc73 20 "vs.interop/invoke"
+leaf clo-b587464ffd6adc73 21 "second"
+leaf clo-b587464ffd6adc73 22 "\x02:higher"
+leaf clo-b587464ffd6adc73 23 "\x02:floor"
+leaf clo-b587464ffd6adc73 24 "values-equal"
+leaf clo-b587464ffd6adc73 25 "\x02:ceiling"
+leaf clo-b587464ffd6adc73 26 "greater-or-equal"
+leaf clo-b587464ffd6adc73 27 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

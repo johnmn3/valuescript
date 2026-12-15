@@ -1,0 +1,11 @@
+vs-record 1
+name java.nio.file.StandardCopyOption/values
+source src/java/nio/file/StandardCopyOption.vs
+span sha256:94b024da8844ef4111786aab8a0be935ec85b56383220699146438d065370982 63
+module fn fn.wasm sha256:1fd3ec5ab31177e07fa9c5a650ec450c7e91aaf58f7522d7f025f23e3201ab92 600 kind=1 arity=64
+leaf fn 0 "java.nio.file.StandardCopyOption/REPLACE_EXISTING"
+leaf fn 1 "lookup-value"
+leaf fn 2 "java.nio.file.StandardCopyOption/COPY_ATTRIBUTES"
+leaf fn 3 "java.nio.file.StandardCopyOption/ATOMIC_MOVE"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

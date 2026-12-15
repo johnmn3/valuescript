@@ -1,0 +1,7 @@
+vs-record 1
+name java.lang.Byte/hashCode
+source src/java/lang/Byte.vs
+span sha256:bf362aa1ea92baf240646887d52f5f7e4d5ef7d158f10603ba8eedff4fb2c131 21
+module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

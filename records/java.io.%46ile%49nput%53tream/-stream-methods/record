@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.FileInputStream/-stream-methods
+source src/java/io/FileInputStream.vs
+span sha256:5c34c4a2e1f16a7395fc68df2ab0f794f6eeaa5634189f9d1a821503234c962f 1001
+module value value.wasm sha256:174dc6790b39489be93592c7dce6819854b7c57de5343fd073abe4927236e809 831 kind=2
+leaf value 0 "java.io.FileInputStream/-stream-methods"
+leaf value 1 "-readBytes"
+leaf value 2 "clo-bd6bce8e412b7ea7"
+leaf value 3 "-available"
+leaf value 4 "clo-2612875ee32fa0f1"
+leaf value 5 "skip"
+leaf value 6 "clo-7f97139f2c4f3af1"
+leaf value 7 "close"
+leaf value 8 "clo-847f3779e7b7a398"
+leaf value 9 "vs.core/rt-kvmap-own"
+leaf value 10 "vs.core/rt-def-set!"
+inline java.io.FileInputStream/open-check
+inline java.io.InputStream/-st
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

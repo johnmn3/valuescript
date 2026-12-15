@@ -1,0 +1,5 @@
+assoc
+atom
+java.util.concurrent.CompletableFuture/-get
+vs.core/rt-kvmap-own
+vs.macros/defn-core

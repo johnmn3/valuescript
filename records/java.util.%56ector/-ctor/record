@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.Vector/-ctor
+source src/java/util/Vector.vs
+span sha256:66f0cff0268c5489d3d93cf4a8a52b678876d7f49ac6234e5aa3d6a02218306c 273
+module fn fn.wasm sha256:5fe116b7ce5733cd2ee83e20e84b1d18a8f6d75c1fd8b0d00869a15f042246c3 697 kind=1 arity=65
+leaf fn 0 "clo-ce76ef2aeeb4039a"
+leaf fn 1 "clo-74489dd260b60e80"
+leaf fn 2 "clo-637154a261949655"
+leaf fn 3 "cons"
+leaf fn 4 "make-arity-fn"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

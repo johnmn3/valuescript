@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.CharArrayReader/__form1
+source src/java/io/CharArrayReader.vs
+span sha256:e6ad0e6a7dba88ae9641235358a7947299358d37ae00bc44dc30bb25a6ed5652 116
+module meta meta.wasm sha256:2cf4f6d8469d9b3feff0bd3edb5d7267c89c219e91614b872df5f4c4f1427a2c 487 kind=0
+leaf meta 0 "java.io.CharArrayReader/make"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

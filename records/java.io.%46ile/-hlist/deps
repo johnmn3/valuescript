@@ -1,0 +1,13 @@
+<
+=
+clojure.core/nth
+count
+into
+java.io.File/-arms?
+java.io.File/dirents
+nil?
+number?
+remove
+vs.macros/defn-core
+vs.macros/or-core
+wasi/path-readdir

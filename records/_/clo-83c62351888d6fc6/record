@@ -1,0 +1,34 @@
+vs-record 1
+name clo-83c62351888d6fc6
+source src/java/util/concurrent/FutureTask.vs
+span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
+module clo-83c62351888d6fc6 clo-83c62351888d6fc6.wasm sha256:521f1c1d3054a979635e7e4720fad79e9cce443d632def1306f6dd2dfc7eb7ec 2102 kind=1 cid=clo-83c62351888d6fc6 capc=0 argc=3 arity=67
+leaf clo-83c62351888d6fc6 0 "toMillis"
+leaf clo-83c62351888d6fc6 1 "vs.interop/invoke"
+leaf clo-83c62351888d6fc6 2 "java.util.concurrent.FutureTask/-await"
+leaf clo-83c62351888d6fc6 3 "\x02:vs-type"
+leaf clo-83c62351888d6fc6 4 "java.util.concurrent.TimeoutException"
+leaf clo-83c62351888d6fc6 5 "\x02:message"
+leaf clo-83c62351888d6fc6 6 "\x02:cause"
+leaf clo-83c62351888d6fc6 7 "vs.core/rt-kvmap-own"
+leaf clo-83c62351888d6fc6 8 "throw-error"
+leaf clo-83c62351888d6fc6 9 "\x02:state"
+leaf clo-83c62351888d6fc6 10 "get"
+leaf clo-83c62351888d6fc6 11 "deref"
+leaf clo-83c62351888d6fc6 12 "\x02:status"
+leaf clo-83c62351888d6fc6 13 "\x02:done"
+leaf clo-83c62351888d6fc6 14 "values-equal"
+leaf clo-83c62351888d6fc6 15 "\x02:value"
+leaf clo-83c62351888d6fc6 16 "\x02:failed"
+leaf clo-83c62351888d6fc6 17 "\x02:error"
+leaf clo-83c62351888d6fc6 18 "map?"
+leaf clo-83c62351888d6fc6 19 "string?"
+leaf clo-83c62351888d6fc6 20 "vs.interop/class-name-of"
+leaf clo-83c62351888d6fc6 21 "java.lang.NullPointerException"
+leaf clo-83c62351888d6fc6 22 ""
+leaf clo-83c62351888d6fc6 23 ": "
+leaf clo-83c62351888d6fc6 24 "str"
+leaf clo-83c62351888d6fc6 25 "java.util.concurrent.ExecutionException"
+leaf clo-83c62351888d6fc6 26 "java.util.concurrent.CancellationException"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

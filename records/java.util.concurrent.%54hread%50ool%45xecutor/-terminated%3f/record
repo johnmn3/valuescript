@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/-terminated?
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:255a8124e188c7710682f1e2136ae8e6110f0773411f5e75992491b970b0ef41 121
+module fn fn.wasm sha256:59b28f421000df3ef143b6f1ae6153bc1e7d436ba0183fa6c3bed9de85ae6d71 706 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:shutdown"
+leaf fn 4 "true?"
+leaf fn 5 "java.util.concurrent.FutureTask/-settled?"
+leaf fn 6 "make-fn-value"
+leaf fn 7 "\x02:tasks"
+leaf fn 8 "every?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

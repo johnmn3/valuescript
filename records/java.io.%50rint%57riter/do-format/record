@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.PrintWriter/do-format
+source src/java/io/PrintWriter.vs
+span sha256:d18fa4a52f53240fb9284ff3703f4167790a1256dba8a5d54a9be1e55b4599e5 115
+module fn fn.wasm sha256:dd98d3f5aaf4ed7e130aad405c3368e09e0b378b5719fffe38cd85d91135edb9 1029 kind=1 arity=67
+leaf fn 0 "format"
+leaf fn 1 "lookup-value"
+leaf fn 2 "string?"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "map?"
+leaf fn 5 "vec"
+leaf fn 6 "apply"
+leaf fn 7 "java.io.PrintWriter/out-str"
+leaf fn 8 "java.io.PrintWriter/auto-flush"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

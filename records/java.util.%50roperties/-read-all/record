@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.Properties/-read-all
+source src/java/util/Properties.vs
+span sha256:98528cabd539de2fbc74f9b6dcf2be98fcedffd6dbe14b1f9ab16499d9f1fa04 263
+module fn fn.wasm sha256:c0404cb2ddc71f580afc33fd7a2de8c885deee004b7cef937276c28aac3e27ee 954 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 ""
+leaf fn 2 "read"
+leaf fn 3 "vs.interop/invoke"
+leaf fn 4 "less-than"
+leaf fn 5 "char"
+leaf fn 6 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

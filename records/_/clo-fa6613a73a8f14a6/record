@@ -1,0 +1,14 @@
+vs-record 1
+name clo-fa6613a73a8f14a6
+source src/java/io/ByteArrayInputStream.vs
+span sha256:54f0813d91c3c921dc562f10ff4993a13cc7117afb3f6bed59eccc945c08ba39 612
+module clo-fa6613a73a8f14a6 clo-fa6613a73a8f14a6.wasm sha256:826015d1ed0df1d9b18d920d39069c2697fa05e02289760a07743b5ce33b2a4b 704 kind=1 cid=clo-fa6613a73a8f14a6 capc=0 argc=2 arity=66
+leaf clo-fa6613a73a8f14a6 0 "vs.core/rt-win-open"
+leaf clo-fa6613a73a8f14a6 1 "vs.core/rt-win-q1"
+leaf clo-fa6613a73a8f14a6 2 "vs.core/rt-win-q2"
+leaf clo-fa6613a73a8f14a6 3 "\x02:st"
+leaf clo-fa6613a73a8f14a6 4 "get"
+leaf clo-fa6613a73a8f14a6 5 "clo-f8ea1c2fd80c5cee"
+leaf clo-fa6613a73a8f14a6 6 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

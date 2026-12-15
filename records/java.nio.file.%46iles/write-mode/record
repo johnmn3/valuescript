@@ -1,0 +1,11 @@
+vs-record 1
+name java.nio.file.Files/write-mode
+source src/java/nio/file/Files.vs
+span sha256:f015f449acb972c4da034b7a1e6ae9b2af37ac1bc81fb8f790a77dc8795a442f 150
+module fn fn.wasm sha256:efb468cb55bc03231c7bdba7d923820829eebb83548b2e578f51ad1ab94de23e 699 kind=1 arity=65
+leaf fn 0 "java.nio.file.Files/opt-names"
+leaf fn 1 "APPEND"
+leaf fn 2 "contains?"
+leaf fn 3 "CREATE_NEW"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

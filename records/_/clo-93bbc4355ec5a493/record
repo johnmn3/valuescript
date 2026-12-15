@@ -1,0 +1,23 @@
+vs-record 1
+name clo-93bbc4355ec5a493
+source src/java/net/URI.vs
+span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
+module clo-93bbc4355ec5a493 clo-93bbc4355ec5a493.wasm sha256:fd356d5f94b86210868991d7280138ba66c66bc169429d137b7989637e16aa2f 1684 kind=1 cid=clo-93bbc4355ec5a493 capc=0 argc=1 arity=65
+leaf clo-93bbc4355ec5a493 0 "\x02:upath"
+leaf clo-93bbc4355ec5a493 1 "get"
+leaf clo-93bbc4355ec5a493 2 "java.net.URI/-normalize-path"
+leaf clo-93bbc4355ec5a493 3 "values-equal"
+leaf clo-93bbc4355ec5a493 4 "assoc"
+leaf clo-93bbc4355ec5a493 5 "\x02:scheme"
+leaf clo-93bbc4355ec5a493 6 ""
+leaf clo-93bbc4355ec5a493 7 ":"
+leaf clo-93bbc4355ec5a493 8 "str"
+leaf clo-93bbc4355ec5a493 9 "\x02:authority"
+leaf clo-93bbc4355ec5a493 10 "//"
+leaf clo-93bbc4355ec5a493 11 "\x02:query"
+leaf clo-93bbc4355ec5a493 12 "?"
+leaf clo-93bbc4355ec5a493 13 "\x02:fragment"
+leaf clo-93bbc4355ec5a493 14 "#"
+leaf clo-93bbc4355ec5a493 15 "java.net.URI/-parse"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

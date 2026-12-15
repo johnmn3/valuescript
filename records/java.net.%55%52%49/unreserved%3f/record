@@ -1,0 +1,19 @@
+vs-record 1
+name java.net.URI/unreserved?
+source src/java/net/URI.vs
+span sha256:166012dfa8b87ae31f2f73c1f3872920e03ea9473bc2f3b2fbd39822a01c253f 66
+module fn fn.wasm sha256:af933b729aaa93ef8745e868a3390af3539ba219146892b62c3889fa7565d680 1828 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "-_.!~*'()"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "charCodeAt"
+leaf fn 10 "vs.interop/invoke"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

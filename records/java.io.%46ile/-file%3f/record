@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.File/-file?
+source src/java/io/File.vs
+span sha256:3e9b8ee0481e215fd90247112ff915e01ee250667fe9e94e522120a0de7b1e43 98
+module fn fn.wasm sha256:34f8e46bca5dff664677f0ebe9af0930db31b2369fade973fc1e8082d5fb4b92 600 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "java.io.File"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

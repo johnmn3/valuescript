@@ -1,0 +1,32 @@
+vs-record 1
+name clo-6f4058f8ecaaf524
+source src/java/text/SimpleDateFormat.vs
+span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
+module clo-6f4058f8ecaaf524 clo-6f4058f8ecaaf524.wasm sha256:02e2c8478a43528289e3b983a9732325bba6e26cfa7abc3b3725000fc420067f 2222 kind=1 cid=clo-6f4058f8ecaaf524 capc=0 argc=2 arity=66
+leaf clo-6f4058f8ecaaf524 0 "\x02:state"
+leaf clo-6f4058f8ecaaf524 1 "get"
+leaf clo-6f4058f8ecaaf524 2 "deref"
+leaf clo-6f4058f8ecaaf524 3 "map?"
+leaf clo-6f4058f8ecaaf524 4 "\x02:vs-type"
+leaf clo-6f4058f8ecaaf524 5 "java.util.Date"
+leaf clo-6f4058f8ecaaf524 6 "values-equal"
+leaf clo-6f4058f8ecaaf524 7 "\x02:millis"
+leaf clo-6f4058f8ecaaf524 8 "java.text.SimpleDateFormat/-format-millis"
+leaf clo-6f4058f8ecaaf524 9 "number?"
+leaf clo-6f4058f8ecaaf524 10 "java.lang.Class"
+leaf clo-6f4058f8ecaaf524 11 "\x02:name"
+leaf clo-6f4058f8ecaaf524 12 "vs.interop/class-name-of"
+leaf clo-6f4058f8ecaaf524 13 "vs.interop/linearize"
+leaf clo-6f4058f8ecaaf524 14 "empty?"
+leaf clo-6f4058f8ecaaf524 15 "first"
+leaf clo-6f4058f8ecaaf524 16 "rest"
+leaf clo-6f4058f8ecaaf524 17 "getTime"
+leaf clo-6f4058f8ecaaf524 18 "vs.interop/invoke"
+leaf clo-6f4058f8ecaaf524 19 "java.lang.IllegalArgumentException"
+leaf clo-6f4058f8ecaaf524 20 "\x02:message"
+leaf clo-6f4058f8ecaaf524 21 "Cannot format given Object as a Date"
+leaf clo-6f4058f8ecaaf524 22 "\x02:cause"
+leaf clo-6f4058f8ecaaf524 23 "vs.core/rt-kvmap-own"
+leaf clo-6f4058f8ecaaf524 24 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

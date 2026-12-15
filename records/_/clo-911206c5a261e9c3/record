@@ -1,0 +1,8 @@
+vs-record 1
+name clo-911206c5a261e9c3
+source src/java/io/File.vs
+span sha256:565b100b865bf548f4b2183ea28c11ab77353627b0288c7e2e34149d5473bfa1 466
+module clo-911206c5a261e9c3 clo-911206c5a261e9c3.wasm sha256:93087c44390eb7257f4e4fb7bc5f3c4f462ec1246bc834e319f8ad0142863ece 417 kind=1 cid=clo-911206c5a261e9c3 capc=0 argc=1 arity=65
+leaf clo-911206c5a261e9c3 0 ""
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

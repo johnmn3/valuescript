@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Calendar/FIELD_COUNT
+source src/java/util/Calendar.vs
+span sha256:5a44c48e06f6c1c70208dea6b667b633234626de93b612ab8c6a498ff879e4d3 20
+module value value.wasm sha256:69522f32e09949a9ffb6d3a667c89ada435d60d80d897d80924aada6eef26ec7 468 kind=2
+leaf value 0 "java.util.Calendar/FIELD_COUNT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

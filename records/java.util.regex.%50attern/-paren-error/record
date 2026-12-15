@@ -1,0 +1,43 @@
+vs-record 1
+name java.util.regex.Pattern/-paren-error
+source src/java/util/regex/Pattern.vs
+span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
+order 1
+module fn fn.wasm sha256:028cac3e6d66b3d8ec24b3987dc3e506987cbcb845945ef4f1fdf89168e61335 4341 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-var-of"
+leaf fn 2 "deref"
+leaf fn 3 "java.util.regex.Pattern/count__zhcap"
+leaf fn 4 "lookup-value"
+leaf fn 5 "identical?"
+leaf fn 6 "filter"
+leaf fn 7 "java.util.regex.Pattern/filter__zhcap"
+leaf fn 8 "range"
+leaf fn 9 "\x02:vs.fold/none"
+leaf fn 10 "clo-e12361f4d9a5ae30"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/prog-h-c9-site-e"
+leaf fn 13 "\x02:vs.fold/rerun"
+leaf fn 14 "clo-3309ba2fa3e0bb54"
+leaf fn 15 "identity"
+leaf fn 16 "clo-1190420136125123"
+leaf fn 17 "vs.core/prog-h-worker?"
+leaf fn 18 "vs.core/prog--available-processors--0"
+leaf fn 19 "vs.core/prog-h-fold-counted?"
+leaf fn 20 "less-than"
+leaf fn 21 "clo-9454ae6e8682ecc0"
+leaf fn 22 "clo-9778535bf6a85642"
+leaf fn 23 "quot"
+leaf fn 24 "vs.core/split"
+leaf fn 25 "vs.core/prog-h-fold-site"
+leaf fn 26 "clo-6b7bfc732a7adc90"
+leaf fn 27 "clo-4edd3f8eeefe24af"
+leaf fn 28 "clo-f995f4713a27cb41"
+leaf fn 29 "clo-be64c490ccfcae24"
+leaf fn 30 "clo-459554bf07ce13a6"
+leaf fn 31 "clo-8a3cb02acea16e03"
+leaf fn 32 "clo-9b601237a9af9c2c"
+leaf fn 33 "Unclosed group"
+leaf fn 34 "Unmatched closing ')'"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

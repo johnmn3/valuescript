@@ -1,0 +1,12 @@
+vs-record 1
+name clo-6847ec97ef2027de
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
+module clo-6847ec97ef2027de clo-6847ec97ef2027de.wasm sha256:084bb3e632960816024823f3b2b8e5a35b156801e96a0f67667a8b7376fbb12e 499 kind=1 cid=clo-6847ec97ef2027de capc=0 argc=1 arity=65
+leaf clo-6847ec97ef2027de 0 "\x02:state"
+leaf clo-6847ec97ef2027de 1 "get"
+leaf clo-6847ec97ef2027de 2 "deref"
+leaf clo-6847ec97ef2027de 3 "\x02:shutdown"
+leaf clo-6847ec97ef2027de 4 "true?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,39 @@
+vs-record 1
+name clo-d6ea06107c28fbac
+source src/java/net/URL.vs
+span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+module clo-d6ea06107c28fbac clo-d6ea06107c28fbac.wasm sha256:55e3501165dd3904f7bbb78d404fe54a7958275cb4e6021f141c93225af1b919 3110 kind=1 cid=clo-d6ea06107c28fbac capc=0 argc=3 arity=67
+leaf clo-d6ea06107c28fbac 0 "clojure.string/lower-case"
+leaf clo-d6ea06107c28fbac 1 ":"
+leaf clo-d6ea06107c28fbac 2 "clojure.string/index-of"
+leaf clo-d6ea06107c28fbac 3 "["
+leaf clo-d6ea06107c28fbac 4 "clojure.string/starts-with?"
+leaf clo-d6ea06107c28fbac 5 "]"
+leaf clo-d6ea06107c28fbac 6 "str"
+leaf clo-d6ea06107c28fbac 7 "#"
+leaf clo-d6ea06107c28fbac 8 "subs"
+leaf clo-d6ea06107c28fbac 9 "?"
+leaf clo-d6ea06107c28fbac 10 "clojure.string/last-index-of"
+leaf clo-d6ea06107c28fbac 11 "Invalid port number :"
+leaf clo-d6ea06107c28fbac 12 "\x02:vs-type"
+leaf clo-d6ea06107c28fbac 13 "java.net.MalformedURLException"
+leaf clo-d6ea06107c28fbac 14 "\x02:message"
+leaf clo-d6ea06107c28fbac 15 "\x02:cause"
+leaf clo-d6ea06107c28fbac 16 "vs.core/rt-kvmap-own"
+leaf clo-d6ea06107c28fbac 17 "throw-error"
+leaf clo-d6ea06107c28fbac 18 "java.net.URL/-handlers"
+leaf clo-d6ea06107c28fbac 19 "lookup-value"
+leaf clo-d6ea06107c28fbac 20 "contains?"
+leaf clo-d6ea06107c28fbac 21 "unknown protocol: "
+leaf clo-d6ea06107c28fbac 22 "java.net.URL"
+leaf clo-d6ea06107c28fbac 23 "\x02:protocol"
+leaf clo-d6ea06107c28fbac 24 "\x02:host"
+leaf clo-d6ea06107c28fbac 25 "\x02:port"
+leaf clo-d6ea06107c28fbac 26 "\x02:authority"
+leaf clo-d6ea06107c28fbac 27 "values-equal"
+leaf clo-d6ea06107c28fbac 28 "\x02:user-info"
+leaf clo-d6ea06107c28fbac 29 "\x02:upath"
+leaf clo-d6ea06107c28fbac 30 "\x02:query"
+leaf clo-d6ea06107c28fbac 31 "\x02:ref"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

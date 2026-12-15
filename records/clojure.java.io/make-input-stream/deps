@@ -1,0 +1,11 @@
+=
+clojure.java.io/as-file
+clojure.java.io/byte-array?
+clojure.java.io/cannot-open
+clojure.java.io/is?
+clojure.java.io/url-or-file
+string?
+vs.interop/construct
+vs.interop/invoke
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,18 @@
+vs-record 1
+name java.io.PrintWriter/make
+source src/java/io/PrintWriter.vs
+span sha256:b2791f55c1b31878afc27bbb8538b015dbc8d291a9f87dba975fc37bb81d491f 133
+module fn fn.wasm sha256:28d286336e75a8162a822d0890e7a751b492859965a921d3d6b646aee90b822e 750 kind=1 arity=67
+leaf fn 0 "\x02:st"
+leaf fn 1 "\x02:out"
+leaf fn 2 "java.io.PrintWriter/target"
+leaf fn 3 "\x02:auto"
+leaf fn 4 "\x02:error"
+leaf fn 5 "\x02:closed"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "atom"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.io.PrintWriter"
+leaf fn 10 "assoc"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

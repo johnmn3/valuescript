@@ -7,4 +7,4 @@ module fn fn.wasm sha256:89ae08d1956a529520d324b0ace6040eaf3e774cd6591421416a0ac
 leaf fn 0 "cohost.shim/Numbers-floats"
 leaf fn 1 "lookup-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

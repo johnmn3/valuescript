@@ -1,0 +1,16 @@
+vs-record 1
+name clo-a156f63b3e76aa9b
+source src/java/io/OutputStream.vs
+span sha256:94864431211736af7b10f988b98cb640205df6b6dffe9774c211794d0f29cb30 411
+module clo-a156f63b3e76aa9b clo-a156f63b3e76aa9b.wasm sha256:3fc70830dc44e96ba2aac4a798b35cace1d3a9af90428033dadb151cf26450d9 681 kind=1 cid=clo-a156f63b3e76aa9b capc=0 argc=1 arity=65
+leaf clo-a156f63b3e76aa9b 0 "vs.core/rt-win-open"
+leaf clo-a156f63b3e76aa9b 1 "vs.core/rt-win-q1"
+leaf clo-a156f63b3e76aa9b 2 "vs.core/rt-win-q2"
+leaf clo-a156f63b3e76aa9b 3 "\x02:st"
+leaf clo-a156f63b3e76aa9b 4 "get"
+leaf clo-a156f63b3e76aa9b 5 "assoc"
+leaf clo-a156f63b3e76aa9b 6 "lookup-value"
+leaf clo-a156f63b3e76aa9b 7 "\x02:closed"
+leaf clo-a156f63b3e76aa9b 8 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

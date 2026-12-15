@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.concurrent.TimeUnit/-long-max
+source src/java/util/concurrent/TimeUnit.vs
+span sha256:4ee4d3003492ea32fdc07dd381aa66f39983c3da46c8e4e6cf0180c4b35cab7c 51
+module value value.wasm sha256:4f9d42c7ed8a28162a89df97131fb0320c3ba2d04841d1026e9dfa31ce39c5dc 514 kind=2
+leaf value 0 "java.util.concurrent.TimeUnit/-long-max"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

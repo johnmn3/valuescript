@@ -1,0 +1,9 @@
+vs-record 1
+name clo-d095c4cdfc716a66
+source src/java/io/PrintWriter.vs
+span sha256:e750d2429324bfaedc6dd74ce82a9dae6f55e205b8638b9e14a6154d4ea80da3 382
+module clo-d095c4cdfc716a66 clo-d095c4cdfc716a66.wasm sha256:a9caa4712b69cb6768c76436abb25a3bb5f569a575670c042cf19261e9aacb95 504 kind=1 cid=clo-d095c4cdfc716a66 capc=2 argc=0 arity=66
+leaf clo-d095c4cdfc716a66 0 "\x02:out"
+leaf clo-d095c4cdfc716a66 1 "get"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

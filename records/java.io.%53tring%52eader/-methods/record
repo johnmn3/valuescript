@@ -1,0 +1,25 @@
+vs-record 1
+name java.io.StringReader/-methods
+source src/java/io/StringReader.vs
+span sha256:7e324268fb1d208f7f39da31bc8a6a395851adbe212fbec346d23d61addde2e1 1621
+module fn fn.wasm sha256:b0379f344c6c4d6ac2ffe36cc680c23222fa37769dc27bdde4f9258c68b8c792 1068 kind=1 arity=65
+leaf fn 0 "-readText"
+leaf fn 1 "java.io.StringReader/-read-text"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "-readChars"
+leaf fn 4 "clo-590e77332a5064f5"
+leaf fn 5 "-ready"
+leaf fn 6 "ready"
+leaf fn 7 "markSupported"
+leaf fn 8 "clo-137c608a9e7f91d9"
+leaf fn 9 "mark"
+leaf fn 10 "clo-4efbae83dcd4cc3b"
+leaf fn 11 "reset"
+leaf fn 12 "clo-ddb2877a934f0d42"
+leaf fn 13 "skip"
+leaf fn 14 "clo-8fb51cad171ca266"
+leaf fn 15 "close"
+leaf fn 16 "clo-c7855302832cb26b"
+leaf fn 17 "vs.core/rt-kvmap-own"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

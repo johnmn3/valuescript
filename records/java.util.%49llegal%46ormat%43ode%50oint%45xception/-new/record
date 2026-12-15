@@ -1,0 +1,24 @@
+vs-record 1
+name java.util.IllegalFormatCodePointException/-new
+source src/java/util/IllegalFormatCodePointException.vs
+span sha256:23f3a756efe56de00b1a3946c14334b9acdbea3571df6114c2ba060fbe0fdbb6 213
+module fn fn.wasm sha256:e029e7e59a409ba38a6aaf5ada04f86f7badf73b6ba0a4fc198229a354c40e19 1360 kind=1 arity=65
+leaf fn 0 "Code point = 0x"
+leaf fn 1 "number-negative?"
+leaf fn 2 "values-equal"
+leaf fn 3 "0"
+leaf fn 4 ""
+leaf fn 5 "quot"
+leaf fn 6 "0123456789abcdef"
+leaf fn 7 "mod"
+leaf fn 8 "subs"
+leaf fn 9 "str"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.util.IllegalFormatCodePointException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "\x02:codePoint"
+leaf fn 16 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

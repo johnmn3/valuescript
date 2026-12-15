@@ -1,0 +1,23 @@
+vs-record 1
+name clo-a14c51fe7222b3e7
+source src/java/io/PipedOutputStream.vs
+span sha256:d6a6094319c0f4258aaa0ad3c807cbb0d0d8903a499aff49dd364132bbaf97a0 1186
+module clo-a14c51fe7222b3e7 clo-a14c51fe7222b3e7.wasm sha256:fe628aa9fb53e39e2961b9a7accbfd8e38b2cd5b07bcc618cf7d3867bf4c3e43 1216 kind=1 cid=clo-a14c51fe7222b3e7 capc=0 argc=2 arity=66
+leaf clo-a14c51fe7222b3e7 0 "\x02:st"
+leaf clo-a14c51fe7222b3e7 1 "get"
+leaf clo-a14c51fe7222b3e7 2 "deref"
+leaf clo-a14c51fe7222b3e7 3 "\x02:pipe"
+leaf clo-a14c51fe7222b3e7 4 "\x02:vs-type"
+leaf clo-a14c51fe7222b3e7 5 "java.io.IOException"
+leaf clo-a14c51fe7222b3e7 6 "\x02:message"
+leaf clo-a14c51fe7222b3e7 7 "Pipe not connected"
+leaf clo-a14c51fe7222b3e7 8 "\x02:cause"
+leaf clo-a14c51fe7222b3e7 9 "vs.core/rt-kvmap-own"
+leaf clo-a14c51fe7222b3e7 10 "throw-error"
+leaf clo-a14c51fe7222b3e7 11 "\x02:writer-closed"
+leaf clo-a14c51fe7222b3e7 12 "\x02:reader-closed"
+leaf clo-a14c51fe7222b3e7 13 "Pipe closed"
+leaf clo-a14c51fe7222b3e7 14 "clo-77de618d19324a50"
+leaf clo-a14c51fe7222b3e7 15 "swap!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

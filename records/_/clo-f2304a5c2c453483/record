@@ -1,0 +1,35 @@
+vs-record 1
+name clo-f2304a5c2c453483
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:5df45e08340920244a9c3039584f214e2708172075c52f983a4a41849b4f51dc 1690
+module clo-f2304a5c2c453483 clo-f2304a5c2c453483.wasm sha256:6a9e2b3d7f722030c05756fe4ab408fc729b72d97fc533abab91e0aa8de2ab93 1845 kind=1 cid=clo-f2304a5c2c453483 capc=0 argc=1 arity=65
+leaf clo-f2304a5c2c453483 0 "\x02:st"
+leaf clo-f2304a5c2c453483 1 "get"
+leaf clo-f2304a5c2c453483 2 "deref"
+leaf clo-f2304a5c2c453483 3 "\x02:closed"
+leaf clo-f2304a5c2c453483 4 "\x02:vs-type"
+leaf clo-f2304a5c2c453483 5 "java.io.IOException"
+leaf clo-f2304a5c2c453483 6 "\x02:message"
+leaf clo-f2304a5c2c453483 7 "Stream closed"
+leaf clo-f2304a5c2c453483 8 "\x02:cause"
+leaf clo-f2304a5c2c453483 9 "vs.core/rt-kvmap-own"
+leaf clo-f2304a5c2c453483 10 "throw-error"
+leaf clo-f2304a5c2c453483 11 "\x02:pb"
+leaf clo-f2304a5c2c453483 12 "count"
+leaf clo-f2304a5c2c453483 13 "subvec"
+leaf clo-f2304a5c2c453483 14 "assoc"
+leaf clo-f2304a5c2c453483 15 "reset!"
+leaf clo-f2304a5c2c453483 16 "first"
+leaf clo-f2304a5c2c453483 17 "\x02:in"
+leaf clo-f2304a5c2c453483 18 "read"
+leaf clo-f2304a5c2c453483 19 "vs.interop/invoke"
+leaf clo-f2304a5c2c453483 20 "values-equal"
+leaf clo-f2304a5c2c453483 21 "\x02:prev"
+leaf clo-f2304a5c2c453483 22 "\x02:at-start"
+leaf clo-f2304a5c2c453483 23 "\x02:col"
+leaf clo-f2304a5c2c453483 24 ""
+leaf clo-f2304a5c2c453483 25 "readLine"
+leaf clo-f2304a5c2c453483 26 "char"
+leaf clo-f2304a5c2c453483 27 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

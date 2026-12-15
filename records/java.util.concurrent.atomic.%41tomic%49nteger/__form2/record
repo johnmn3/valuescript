@@ -1,0 +1,27 @@
+vs-record 1
+name java.util.concurrent.atomic.AtomicInteger/__form2
+source src/java/util/concurrent/atomic/AtomicInteger.vs
+span sha256:4e3aa7039fbde7ffb5b33b402cd89464897775314e96e0faac799008b5a3589b 395
+module meta meta.wasm sha256:2a441c963e1281edea5b1aeb4cdf44aa60c71cf5beb301970ea64ddb0f77bf1a 1047 kind=0
+leaf meta 0 "java.util.concurrent.atomic.AtomicInteger"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Number"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-1fe183bc9076f99a"
+leaf meta 8 "clo-1c7c2d4a4fc7b2e7"
+leaf meta 9 "cons"
+leaf meta 10 "make-arity-fn"
+leaf meta 11 "\x02:methods"
+leaf meta 12 "java.util.concurrent.atomic.AtomicInteger/-wrap32"
+leaf meta 13 "make-fn-value"
+leaf meta 14 "applyAsInt"
+leaf meta 15 "java.util.concurrent.atomic.AtomicLong/-methods"
+leaf meta 16 "vs.core/rt-kvmap-own"
+leaf meta 17 "vs.interop/register-class!"
+inline java.util.concurrent.atomic.AtomicInteger/-wrap32
+inline vs.interop/new-object
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-49f8d78a4ab82c94
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:787538da068e89b8c78e46f03a607fa3e30c0d724d47cbe11d7a4dda6ac667be 266
+module clo-49f8d78a4ab82c94 clo-49f8d78a4ab82c94.wasm sha256:dee0dae96d3a023659301fcad4716c75554ee8727bc29b304e860558989016d9 806 kind=1 cid=clo-49f8d78a4ab82c94 capc=1 argc=1 arity=66
+leaf clo-49f8d78a4ab82c94 0 "\x02:tasks"
+leaf clo-49f8d78a4ab82c94 1 "get"
+leaf clo-49f8d78a4ab82c94 2 "java.util.concurrent.FutureTask/-settled?"
+leaf clo-49f8d78a4ab82c94 3 "make-fn-value"
+leaf clo-49f8d78a4ab82c94 4 "remove"
+leaf clo-49f8d78a4ab82c94 5 "vec"
+leaf clo-49f8d78a4ab82c94 6 "conj"
+leaf clo-49f8d78a4ab82c94 7 "\x02:done"
+leaf clo-49f8d78a4ab82c94 8 "count"
+leaf clo-49f8d78a4ab82c94 9 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

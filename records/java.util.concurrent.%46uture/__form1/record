@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.concurrent.Future/__form1
+source src/java/util/concurrent/Future.vs
+span sha256:b0443437825e8ee62ac9c45dcb6ba406de72830c0df2fd0fb1e08d249d46eb4a 82
+module meta meta.wasm sha256:283bd4f27fb35be2671904e4ac62ca7c5228ed7fe9fd2fe6954b487f34dac36e 551 kind=0
+leaf meta 0 "java.util.concurrent.Future"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "zipmap"
+leaf meta 4 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

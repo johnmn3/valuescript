@@ -1,0 +1,14 @@
+vs-record 1
+name java.net.URI/utf16-index
+source src/java/net/URI.vs
+span sha256:ff925fef93be4bd3ca6ba19dabcbeea2c1bb6636144b84d83ec7be1103b999ff 385
+module fn fn.wasm sha256:8ed2eefae750f2ba20ae08ca4dc5c61b94d542f57904bdd94c62f029975a55d3 1237 kind=1 arity=66
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "charCodeAt"
+leaf fn 5 "vs.interop/invoke"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

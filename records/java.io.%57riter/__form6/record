@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.Writer/__form6
+source src/java/io/Writer.vs
+span sha256:5d22a3f882c37fd43164166296383128d84dea80d57f167ac0cefee02e79f360 634
+module meta meta.wasm sha256:b3e6870f09be561a4799b9924594b393cb9aaf613da104f478f07ef9774a01c9 480 kind=0
+leaf meta 0 "java.io.Writer/-write"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

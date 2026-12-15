@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.PriorityQueue/__form12
+source src/java/util/PriorityQueue.vs
+span sha256:85c395d33c9811d2f17694b10f2fb2b082d2ed679925345ed53e67b72e678bc6 135
+module meta meta.wasm sha256:044ee1152bb2be0f8bc3fcd0c82d954a0ba986941570fd8f5ec000f3a2469b36 499 kind=0
+leaf meta 0 "java.util.PriorityQueue/-remove-element!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

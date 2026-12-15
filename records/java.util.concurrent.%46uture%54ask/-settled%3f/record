@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-settled?
+source src/java/util/concurrent/FutureTask.vs
+span sha256:8584d201434936b535a9a987c60845f5b5ee668c6e19431b4ae0ff4776a0150d 98
+module fn fn.wasm sha256:964b223acb1d88f3b524b0cfc39e95383d07115f90dfe4ebaca8a3a9d9a1eb9e 647 kind=1 arity=65
+leaf fn 0 "\x02:new"
+leaf fn 1 "\x02:running"
+leaf fn 2 "set"
+leaf fn 3 "\x02:state"
+leaf fn 4 "get"
+leaf fn 5 "deref"
+leaf fn 6 "\x02:status"
+leaf fn 7 "contains?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

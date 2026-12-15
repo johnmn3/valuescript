@@ -1,0 +1,10 @@
+vs-record 1
+name java.nio.file.Path/__form9
+source src/java/nio/file/Path.vs
+span sha256:728987ffad465032aecf6bc8df659885557c665039c85b3371d8f6e7d43cc470 270
+module meta meta.wasm sha256:669d4f564ac64537e1f732168994cde3f13414ad7376967a5e20f569b1a4235f 483 kind=0
+leaf meta 0 "java.nio.file.Path/-join"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

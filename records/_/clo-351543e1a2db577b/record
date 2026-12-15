@@ -1,0 +1,12 @@
+vs-record 1
+name clo-351543e1a2db577b
+source src/java/lang/StringBuilder.vs
+span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+module clo-351543e1a2db577b clo-351543e1a2db577b.wasm sha256:1bff68a9a978c656cd1fe642cf0eb0556e46e2e5cf02078cfad4b979e63f47cd 570 kind=1 cid=clo-351543e1a2db577b capc=0 argc=1 arity=65
+leaf clo-351543e1a2db577b 0 "\x02:buf"
+leaf clo-351543e1a2db577b 1 "get"
+leaf clo-351543e1a2db577b 2 "deref"
+leaf clo-351543e1a2db577b 3 "java.lang.String/units"
+leaf clo-351543e1a2db577b 4 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

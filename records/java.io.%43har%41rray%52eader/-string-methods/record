@@ -1,0 +1,13 @@
+vs-record 1
+name java.io.CharArrayReader/-string-methods
+source src/java/io/CharArrayReader.vs
+span sha256:09135cfdac6339add71acab0aa23257ffeee0ecdd4b792dae484e27a9a4c439b 199
+module value value.wasm sha256:1f7b974b1db6719609c3f0f6d0843786fcd3b3d57106596e9f76b3f397b4e628 615 kind=2
+leaf value 0 "java.io.CharArrayReader/-string-methods"
+leaf value 1 "clo-da8ecf6e75c263f1"
+leaf value 2 "java.io.StringReader/-methods"
+leaf value 3 "vs.core/rt-def-set!"
+inline java.io.Reader/-closed!
+inline java.io.Reader/-st
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

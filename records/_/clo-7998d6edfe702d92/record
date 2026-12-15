@@ -1,0 +1,32 @@
+vs-record 1
+name clo-7998d6edfe702d92
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
+module clo-7998d6edfe702d92 clo-7998d6edfe702d92.wasm sha256:43faca4a1fd4bcb253113720044125df60556be2419fa969e198521ab4970f58 2022 kind=1 cid=clo-7998d6edfe702d92 capc=0 argc=2 arity=66
+leaf clo-7998d6edfe702d92 0 "\x02:vs-type"
+leaf clo-7998d6edfe702d92 1 "java.lang.NullPointerException"
+leaf clo-7998d6edfe702d92 2 "\x02:message"
+leaf clo-7998d6edfe702d92 3 "\x02:cause"
+leaf clo-7998d6edfe702d92 4 "vs.core/rt-kvmap-own"
+leaf clo-7998d6edfe702d92 5 "throw-error"
+leaf clo-7998d6edfe702d92 6 "\x02:state"
+leaf clo-7998d6edfe702d92 7 "get"
+leaf clo-7998d6edfe702d92 8 "deref"
+leaf clo-7998d6edfe702d92 9 "\x02:status"
+leaf clo-7998d6edfe702d92 10 "\x02:pending"
+leaf clo-7998d6edfe702d92 11 "values-equal"
+leaf clo-7998d6edfe702d92 12 "\x02:failed"
+leaf clo-7998d6edfe702d92 13 "\x02:value"
+leaf clo-7998d6edfe702d92 14 "assoc"
+leaf clo-7998d6edfe702d92 15 "\x02:error"
+leaf clo-7998d6edfe702d92 16 "\x02:deps"
+leaf clo-7998d6edfe702d92 17 "compare-and-set!"
+leaf clo-7998d6edfe702d92 18 "reverse"
+leaf clo-7998d6edfe702d92 19 "vs.core/rt-kvec?"
+leaf clo-7998d6edfe702d92 20 "count"
+leaf clo-7998d6edfe702d92 21 "seq"
+leaf clo-7998d6edfe702d92 22 "first"
+leaf clo-7998d6edfe702d92 23 "nth"
+leaf clo-7998d6edfe702d92 24 "next"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

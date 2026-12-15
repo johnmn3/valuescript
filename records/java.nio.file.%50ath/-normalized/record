@@ -1,0 +1,17 @@
+vs-record 1
+name java.nio.file.Path/-normalized
+source src/java/nio/file/Path.vs
+span sha256:40b128bc4c0fb91167c8d1fe62b51be509c0ff504d830dd5f051eeb7ad5abbc6 580
+module fn fn.wasm sha256:7b3aef9d42c3a6e6d901162e654a6d8e2120fd9f71c78b5ab5f750fbcc3c112f 891 kind=1 arity=65
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/starts-with?"
+leaf fn 2 "identity"
+leaf fn 3 "clo-e801e57dc2b2d9d8"
+leaf fn 4 ""
+leaf fn 5 "values-equal"
+leaf fn 6 "java.nio.file.Path/-names"
+leaf fn 7 "reduce"
+leaf fn 8 "clojure.string/join"
+leaf fn 9 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

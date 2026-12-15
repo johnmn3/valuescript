@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Objects/requireNonNullElse
+source src/java/util/Objects.vs
+span sha256:4fffd0ee85ce9a36dae7e67df1d4630dce458ab8c0be1e7a2ea3f29d0dc68d45 93
+module fn fn.wasm sha256:e74d488b2f2b1d39d3339ad3a5fa709e3ae9920e3564eb6a0825c9cc7027de8b 665 kind=1 arity=66
+leaf fn 0 "defaultObj"
+leaf fn 1 "java.util.Objects/requireNonNull"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

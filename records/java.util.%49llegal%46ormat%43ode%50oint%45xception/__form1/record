@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.IllegalFormatCodePointException/__form1
+source src/java/util/IllegalFormatCodePointException.vs
+span sha256:4a1eb7571317abd75a818e9a5cc4f065682fe1b2aab0867f46e3a36df41ac357 264
+module meta meta.wasm sha256:153209026a6b5e2eaffc0c88f0159b1d8e0fb6d0390d3887ef8009ba637d28ec 505 kind=0
+leaf meta 0 "java.util.IllegalFormatCodePointException/-hex"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

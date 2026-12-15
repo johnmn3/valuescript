@@ -1,0 +1,66 @@
+vs-record 1
+name java.util.PriorityQueue/__form13
+source src/java/util/PriorityQueue.vs
+span sha256:13f15ca69efa01430018873b5b6f092b834da4cded1253d651ffcc9e32410834 1780
+module meta meta.wasm sha256:09642e52dfa21713d49f5cd860cd72d6d0e1fda048bbe1f91bfef2259db74b3a 2149 kind=0
+leaf meta 0 "java.util.PriorityQueue"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractQueue"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.Queue"
+leaf meta 5 "java.util.Collection"
+leaf meta 6 "java.lang.Iterable"
+leaf meta 7 "java.io.Serializable"
+leaf meta 8 "vs.core/rt-vec-lit"
+leaf meta 9 "\x02:ctor"
+leaf meta 10 "clo-f17bbee865b69999"
+leaf meta 11 "clo-4757038d2ce5ab39"
+leaf meta 12 "clo-5702e23f82f56b30"
+leaf meta 13 "cons"
+leaf meta 14 "make-arity-fn"
+leaf meta 15 "\x02:methods"
+leaf meta 16 "add"
+leaf meta 17 "clo-e83c0cc7d9b15692"
+leaf meta 18 "offer"
+leaf meta 19 "poll"
+leaf meta 20 "clo-994d98182e33bc76"
+leaf meta 21 "remove"
+leaf meta 22 "clo-0124f993ff6d6d12"
+leaf meta 23 "clo-16c9d2c6218596d0"
+leaf meta 24 "peek"
+leaf meta 25 "clo-417f0a451178cebe"
+leaf meta 26 "element"
+leaf meta 27 "clo-86ca5fcdb36ba752"
+leaf meta 28 "size"
+leaf meta 29 "clo-6bb29a885ed9abb7"
+leaf meta 30 "isEmpty"
+leaf meta 31 "clo-4fbbb8f5282935a9"
+leaf meta 32 "contains"
+leaf meta 33 "clo-0e0e0670d6bc2998"
+leaf meta 34 "clear"
+leaf meta 35 "clo-4804d6c159054901"
+leaf meta 36 "comparator"
+leaf meta 37 "clo-b54454b57d0ac774"
+leaf meta 38 "toArray"
+leaf meta 39 "clo-609c8d55ec180fc5"
+leaf meta 40 "clo-84fd4a7251428a7c"
+leaf meta 41 "iterator"
+leaf meta 42 "clo-441dbc415b148a24"
+leaf meta 43 "forEach"
+leaf meta 44 "clo-aca21bd10ac3dad6"
+leaf meta 45 "toString"
+leaf meta 46 "clo-0a09ce0e9b33ce39"
+leaf meta 47 "vs.core/rt-kvmap-own"
+leaf meta 48 "vs.interop/register-class!"
+inline java.util.AbstractCollection/-contains?
+inline java.util.AbstractCollection/-fn1
+inline java.util.AbstractCollection/-items
+inline java.util.Iterator/-over
+inline java.util.PriorityQueue/-comparator?
+inline java.util.PriorityQueue/-new
+inline java.util.PriorityQueue/-poll!
+inline java.util.PriorityQueue/-remove-element!
+inline java.util.PriorityQueue/-st
+inline vs.interop/throw!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

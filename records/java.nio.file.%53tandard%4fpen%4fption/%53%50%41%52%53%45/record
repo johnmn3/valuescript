@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/SPARSE
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:8b643d00ad57b557649ec2c9f6fd681f8325809d9d986df4e518eecf02c9a3f1 84
+module value value.wasm sha256:dee40a0b029285461262797cfb50c6b035af261ab9b20b5f5cda7052590c96a0 611 kind=2
+leaf value 0 "java.nio.file.StandardOpenOption/SPARSE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardOpenOption"
+leaf value 5 "SPARSE"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

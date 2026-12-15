@@ -1,0 +1,26 @@
+vs-record 1
+name java.io.Writer/-sub
+source src/java/io/Writer.vs
+span sha256:b463fa2d129d8cee77f56227b5bd94e5f01b5d14a87477d74f93810942ef1ef9 201
+module fn fn.wasm sha256:2ebea1f21bbcccfa7a7faddbbc746c515cce06c4ceaf28c03c30cf31ab5ff393 1426 kind=1 arity=67
+leaf fn 0 "seq"
+leaf fn 1 "vec"
+leaf fn 2 "count"
+leaf fn 3 "less-than"
+leaf fn 4 "greater-than"
+leaf fn 5 "Range ["
+leaf fn 6 ", "
+leaf fn 7 " + "
+leaf fn 8 ") out of bounds for length "
+leaf fn 9 "str"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.IndexOutOfBoundsException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "lookup-value"
+leaf fn 17 "subvec"
+leaf fn 18 "apply"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.ByteArrayOutputStream/__form0
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:92ec4bad3481ddb9ea96a4020ace2fce76ab166fbd6ea39937c4ad73d61b9ba9 517
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:e804805b91f4158c02c30a697e3729435068d9dc25fe7eff9ce08758dacb1967 551 kind=0
+leaf meta.1 0 "java.io.ByteArrayOutputStream"
+leaf meta.1 1 "i vs.interop os java.io.OutputStream cs java.nio.charset.Charset"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

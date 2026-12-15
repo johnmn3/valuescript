@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.Optional/__form0
+source src/java/util/Optional.vs
+span sha256:eb144930d29d3d6b9b6403a3712eb15ef558d3b2d8c2de9581428a5763d65113 805
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:9e9077613afd6f4c56647e59fb9a04175cc8dad83b6450e165ec763768d63671 520 kind=0
+leaf meta.1 0 "java.util.Optional"
+leaf meta.1 1 "i vs.interop ac java.util.AbstractCollection"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

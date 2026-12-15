@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.Files/__form47
+source src/java/nio/file/Files.vs
+span sha256:aab52272f4cd244e7b143e1fc589342c409b5b61364965570242c33f394acf19 121
+module meta meta.wasm sha256:93bb358f3ece86bdf577ac2cd95ab2970c0f009789932694587b81626dc3a98c 630 kind=0
+leaf meta 0 "java.nio.file.DirectoryStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.io.Closeable"
+leaf meta 4 "java.lang.Iterable"
+leaf meta 5 "vs.core/rt-vec-lit"
+leaf meta 6 "zipmap"
+leaf meta 7 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

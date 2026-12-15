@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.regex.Pattern/__form17
+source src/java/util/regex/Pattern.vs
+span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
+module meta meta.wasm sha256:2f909d5b380c915c57f49bdf1bf4b1982311aaff821d7446aa606d765cb1b496 495 kind=0
+leaf meta 0 "java.util.regex.Pattern/-paren-error"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

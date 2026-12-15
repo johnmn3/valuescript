@@ -1,0 +1,38 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-cancel!
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:98ba049240fa4ef854b686cb5cf87e9c08987790cecf3fe27b601db6fe5f0a85 156
+module fn fn.wasm sha256:47a76a415fa61e80b93ee43827aa732b4ce724de509d6fbe63aba9a7ff947113 2827 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.util.concurrent.CancellationException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "\x02:state"
+leaf fn 6 "get"
+leaf fn 7 "deref"
+leaf fn 8 "\x02:status"
+leaf fn 9 "\x02:pending"
+leaf fn 10 "values-equal"
+leaf fn 11 "\x02:failed"
+leaf fn 12 "\x02:value"
+leaf fn 13 "assoc"
+leaf fn 14 "\x02:error"
+leaf fn 15 "\x02:deps"
+leaf fn 16 "compare-and-set!"
+leaf fn 17 "reverse"
+leaf fn 18 "vs.core/rt-kvec?"
+leaf fn 19 "count"
+leaf fn 20 "seq"
+leaf fn 21 "first"
+leaf fn 22 "nth"
+leaf fn 23 "next"
+leaf fn 24 "map?"
+leaf fn 25 "java.lang.Class"
+leaf fn 26 "\x02:name"
+leaf fn 27 "vs.interop/class-name-of"
+leaf fn 28 "vs.interop/linearize"
+leaf fn 29 "empty?"
+leaf fn 30 "rest"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.concurrent.Executors/newThreadPerTaskExecutor
+source src/java/util/concurrent/Executors.vs
+span sha256:a04ca01278ee4765372efd04934373ae3dd76805e8d2ef904f8c9cda67bc1ed9 70
+module fn fn.wasm sha256:25007565c1b60c9980f3feeb85877053eb7f44a8ec9874e0f4ae55badd68f631 698 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "\x02:shutdown"
+leaf fn 2 "\x02:tasks"
+leaf fn 3 "\x02:done"
+leaf fn 4 "\x02:pool"
+leaf fn 5 "thread-per-task"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "atom"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.util.concurrent.ThreadPoolExecutor"
+leaf fn 10 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

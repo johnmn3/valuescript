@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.StandardOpenOption/TRUNCATE_EXISTING
+source src/java/nio/file/StandardOpenOption.vs
+span sha256:7a2dcc30496511721795a8deb348f209882ee6d7417a86bf3b1921ebe5b04087 106
+module value value.wasm sha256:8cd8b1ab477c9b712b921b97e47d40a9ec880eaafe89baa0fe38c7516bbca5d9 633 kind=2
+leaf value 0 "java.nio.file.StandardOpenOption/TRUNCATE_EXISTING"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "\x02:name"
+leaf value 3 "\x02:ordinal"
+leaf value 4 "java.nio.file.StandardOpenOption"
+leaf value 5 "TRUNCATE_EXISTING"
+leaf value 6 "zipmap"
+leaf value 7 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

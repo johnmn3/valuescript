@@ -1,0 +1,18 @@
+vs-record 1
+name clo-8227bed174a2bb4b
+source src/java/io/StringReader.vs
+span sha256:b235cfbb41d21a3b24466941af8c5704ed9f05de6fb6e0b765e030de0a087f1e 338
+module clo-8227bed174a2bb4b clo-8227bed174a2bb4b.wasm sha256:c6b460fa7e8505cc8a64a19f59f8d9b5bbd86bfdc13ecfc6e41c62f0dac78e99 745 kind=1 cid=clo-8227bed174a2bb4b capc=0 argc=1 arity=65
+leaf clo-8227bed174a2bb4b 0 "\x02:st"
+leaf clo-8227bed174a2bb4b 1 "get"
+leaf clo-8227bed174a2bb4b 2 "deref"
+leaf clo-8227bed174a2bb4b 3 "\x02:closed"
+leaf clo-8227bed174a2bb4b 4 "\x02:vs-type"
+leaf clo-8227bed174a2bb4b 5 "java.io.IOException"
+leaf clo-8227bed174a2bb4b 6 "\x02:message"
+leaf clo-8227bed174a2bb4b 7 "Stream closed"
+leaf clo-8227bed174a2bb4b 8 "\x02:cause"
+leaf clo-8227bed174a2bb4b 9 "vs.core/rt-kvmap-own"
+leaf clo-8227bed174a2bb4b 10 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

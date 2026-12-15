@@ -1,0 +1,18 @@
+vs-record 1
+name clo-bf36574b55dc0f14
+source src/java/util/StringJoiner.vs
+span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
+module clo-bf36574b55dc0f14 clo-bf36574b55dc0f14.wasm sha256:4109387c64c0facede9ad5619e295eb77dbddb18d038a7a46acf2d56aa6f3034 973 kind=1 cid=clo-bf36574b55dc0f14 capc=0 argc=1 arity=65
+leaf clo-bf36574b55dc0f14 0 "\x02:state"
+leaf clo-bf36574b55dc0f14 1 "get"
+leaf clo-bf36574b55dc0f14 2 "deref"
+leaf clo-bf36574b55dc0f14 3 "\x02:parts"
+leaf clo-bf36574b55dc0f14 4 "empty?"
+leaf clo-bf36574b55dc0f14 5 "\x02:empty"
+leaf clo-bf36574b55dc0f14 6 "\x02:prefix"
+leaf clo-bf36574b55dc0f14 7 "\x02:delim"
+leaf clo-bf36574b55dc0f14 8 "clojure.string/join"
+leaf clo-bf36574b55dc0f14 9 "\x02:suffix"
+leaf clo-bf36574b55dc0f14 10 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

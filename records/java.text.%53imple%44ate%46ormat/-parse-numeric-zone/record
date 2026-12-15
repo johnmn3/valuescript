@@ -1,0 +1,18 @@
+vs-record 1
+name java.text.SimpleDateFormat/-parse-numeric-zone
+source src/java/text/SimpleDateFormat.vs
+span sha256:f513f8e692fac27c78e3db4bdbf9f3a8dfecf06bdacf73b710a2d291c99a37d4 889
+module fn fn.wasm sha256:3e8ccbd9140cfa94d40e56add11b9ede219ec61202f11fb34f3f52b6b338416e 4427 kind=1 arity=69
+leaf fn 0 "count"
+leaf fn 1 "less-than"
+leaf fn 2 "nth"
+leaf fn 3 "int"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "less-or-equal"
+leaf fn 6 "greater-than"
+leaf fn 7 "subs"
+leaf fn 8 "parse-long"
+leaf fn 9 "values-equal"
+leaf fn 10 ":"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

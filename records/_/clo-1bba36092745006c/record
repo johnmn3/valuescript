@@ -1,0 +1,38 @@
+vs-record 1
+name clo-1bba36092745006c
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
+module clo-1bba36092745006c clo-1bba36092745006c.wasm sha256:6c8b60ae9df34c67349b8303a80363d39ec05cdc2fc87e5175a0fab05d70fc19 2854 kind=1 cid=clo-1bba36092745006c capc=0 argc=2 arity=66
+leaf clo-1bba36092745006c 0 "\x02:vs-type"
+leaf clo-1bba36092745006c 1 "java.util.concurrent.CancellationException"
+leaf clo-1bba36092745006c 2 "\x02:message"
+leaf clo-1bba36092745006c 3 "\x02:cause"
+leaf clo-1bba36092745006c 4 "vs.core/rt-kvmap-own"
+leaf clo-1bba36092745006c 5 "\x02:state"
+leaf clo-1bba36092745006c 6 "get"
+leaf clo-1bba36092745006c 7 "deref"
+leaf clo-1bba36092745006c 8 "\x02:status"
+leaf clo-1bba36092745006c 9 "\x02:pending"
+leaf clo-1bba36092745006c 10 "values-equal"
+leaf clo-1bba36092745006c 11 "\x02:failed"
+leaf clo-1bba36092745006c 12 "\x02:value"
+leaf clo-1bba36092745006c 13 "assoc"
+leaf clo-1bba36092745006c 14 "\x02:error"
+leaf clo-1bba36092745006c 15 "\x02:deps"
+leaf clo-1bba36092745006c 16 "compare-and-set!"
+leaf clo-1bba36092745006c 17 "reverse"
+leaf clo-1bba36092745006c 18 "vs.core/rt-kvec?"
+leaf clo-1bba36092745006c 19 "count"
+leaf clo-1bba36092745006c 20 "seq"
+leaf clo-1bba36092745006c 21 "first"
+leaf clo-1bba36092745006c 22 "nth"
+leaf clo-1bba36092745006c 23 "next"
+leaf clo-1bba36092745006c 24 "map?"
+leaf clo-1bba36092745006c 25 "java.lang.Class"
+leaf clo-1bba36092745006c 26 "\x02:name"
+leaf clo-1bba36092745006c 27 "vs.interop/class-name-of"
+leaf clo-1bba36092745006c 28 "vs.interop/linearize"
+leaf clo-1bba36092745006c 29 "empty?"
+leaf clo-1bba36092745006c 30 "rest"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-subtract
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:d609e68f570e94a2aa32d4c8588e53c92486c14d6e90cc7a0caf6a21c4c57839 412
-module meta meta.wasm sha256:10f4223e08df3b5d101548b377fac42041eb5816697a9d24bcd8f64a69e51896 1008 kind=0
+module meta meta.wasm sha256:cc4128ed603570cd0a036534702a66a63f6e7d5c1b85117467f910acd275342b 1008 kind=0
 module fn fn.wasm sha256:e9c381d334468e508be009b6dc16da65332cb5b4fc64bdf8ed5613e3438054a8 543 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-subtract"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the difference of x and y, both long.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-4be5a7e93d64bee0"
+leaf meta 16 "clo-abf76ab51aa686fc"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
@@ -28,4 +28,4 @@ leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-unchecked_minus"
 leaf fn 1 "lookup-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

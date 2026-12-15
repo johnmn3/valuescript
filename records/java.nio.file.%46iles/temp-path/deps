@@ -1,0 +1,13 @@
+*
++
+count
+inc
+java.io.File/-resolve
+java.nio.file.Files/-temp-seq
+java.nio.file.Files/path-str
+mod
+nil?
+str
+swap!
+vs.macros/defn-core
+vs.macros/or-core

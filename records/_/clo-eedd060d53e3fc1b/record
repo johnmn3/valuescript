@@ -1,0 +1,16 @@
+vs-record 1
+name clo-eedd060d53e3fc1b
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:5df45e08340920244a9c3039584f214e2708172075c52f983a4a41849b4f51dc 1690
+module clo-eedd060d53e3fc1b clo-eedd060d53e3fc1b.wasm sha256:ccecac5f2cf4def9416f0cb85e2d87a16d82e10f7adc90a55c9be9cf73a9997f 743 kind=1 cid=clo-eedd060d53e3fc1b capc=0 argc=2 arity=66
+leaf clo-eedd060d53e3fc1b 0 "java.io.PushbackReader/-unread"
+leaf clo-eedd060d53e3fc1b 1 "\x02:st"
+leaf clo-eedd060d53e3fc1b 2 "get"
+leaf clo-eedd060d53e3fc1b 3 "deref"
+leaf clo-eedd060d53e3fc1b 4 "\x02:at-start"
+leaf clo-eedd060d53e3fc1b 5 "\x02:prev"
+leaf clo-eedd060d53e3fc1b 6 "\x02:col"
+leaf clo-eedd060d53e3fc1b 7 "assoc"
+leaf clo-eedd060d53e3fc1b 8 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

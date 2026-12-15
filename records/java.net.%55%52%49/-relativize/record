@@ -1,0 +1,29 @@
+vs-record 1
+name java.net.URI/-relativize
+source src/java/net/URI.vs
+span sha256:449a52bbc363d3abd7cc242599845ffff149c374daf72eadb8929f2efb2c3665 713
+module fn fn.wasm sha256:6ab5b86c04606c1de72255546a6cc0ee901787d23d1e9d85e8d9c64b2818de18 2869 kind=1 arity=66
+leaf fn 0 "\x02:upath"
+leaf fn 1 "get"
+leaf fn 2 "\x02:scheme"
+leaf fn 3 ""
+leaf fn 4 "clojure.string/lower-case"
+leaf fn 5 "values-not-equal"
+leaf fn 6 "\x02:authority"
+leaf fn 7 "java.net.URI/-normalize-path"
+leaf fn 8 "values-equal"
+leaf fn 9 "/"
+leaf fn 10 "clojure.string/ends-with?"
+leaf fn 11 "str"
+leaf fn 12 "clojure.string/starts-with?"
+leaf fn 13 "count"
+leaf fn 14 "subs"
+leaf fn 15 "\x02:query"
+leaf fn 16 "\x02:fragment"
+leaf fn 17 ":"
+leaf fn 18 "//"
+leaf fn 19 "?"
+leaf fn 20 "#"
+leaf fn 21 "java.net.URI/-parse"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

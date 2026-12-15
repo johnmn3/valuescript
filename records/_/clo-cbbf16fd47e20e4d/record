@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cbbf16fd47e20e4d
+source src/java/io/PrintWriter.vs
+span sha256:4b2d0d2314b1ac01858af7e133a18c131c68ddb1c608d803b9db65d98c6d90d8 1475
+module clo-cbbf16fd47e20e4d clo-cbbf16fd47e20e4d.wasm sha256:dc66266913eb3d54b2f948bdf1ca736690451ee4b48c5c91882a731b99e6b695 601 kind=1 cid=clo-cbbf16fd47e20e4d capc=3 argc=1 arity=68
+leaf clo-cbbf16fd47e20e4d 0 "write"
+leaf clo-cbbf16fd47e20e4d 1 "vs.interop/invoke"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

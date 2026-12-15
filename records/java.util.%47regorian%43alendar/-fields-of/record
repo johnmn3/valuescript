@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.GregorianCalendar/-fields-of
+source src/java/util/GregorianCalendar.vs
+span sha256:b9974b93b0c6fbdaca339d06ac3c34723c827b805f89ed1935ebc4ff53fa748e 99
+module fn fn.wasm sha256:27da5950a36d716c7a30ae59bf37fda16acfc18929261cd84d2ed16a62c1dcc6 558 kind=1 arity=65
+leaf fn 0 "\x02:millis"
+leaf fn 1 "get"
+leaf fn 2 "\x02:zone"
+leaf fn 3 "\x02:fdow"
+leaf fn 4 "\x02:mdays"
+leaf fn 5 "java.util.GregorianCalendar/-all-fields"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

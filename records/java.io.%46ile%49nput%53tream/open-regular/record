@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.FileInputStream/open-regular
+source src/java/io/FileInputStream.vs
+span sha256:6342962d6c2b54794f3afaf60de83d29e8a72d74f75fd8ecf4211a40ee976e69 297
+module fn fn.wasm sha256:c4b8309966f2054886a2275e721c6c9058b9d0dc9b0c12ae9d7616bd21ead90b 887 kind=1 arity=65
+leaf fn 0 "java.io.File/-arms?"
+leaf fn 1 "wasi/open"
+leaf fn 2 "wasi/fd-filetype"
+leaf fn 3 "values-equal"
+leaf fn 4 "wasi/close"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

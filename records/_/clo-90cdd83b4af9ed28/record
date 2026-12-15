@@ -1,0 +1,9 @@
+vs-record 1
+name clo-90cdd83b4af9ed28
+source src/java/io/PrintWriter.vs
+span sha256:bf07ee3df6bc79c803f3857ac220f5c2f84992e04e9a11625813b9fa41100c14 101
+module clo-90cdd83b4af9ed28 clo-90cdd83b4af9ed28.wasm sha256:d1a8250a598662d9895ecaffec5bd1b8b91ca1f9a232cee3e121294562e8b14b 459 kind=1 cid=clo-90cdd83b4af9ed28 capc=0 argc=1 arity=65
+leaf clo-90cdd83b4af9ed28 0 "flush"
+leaf clo-90cdd83b4af9ed28 1 "vs.interop/invoke"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

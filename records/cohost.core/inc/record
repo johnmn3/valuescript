@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/inc
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7eef6e2e5acd42d60ddf3d9cda3cd9f5903ecf0934742828f8dae3c7537de495 407
-module meta meta.wasm sha256:af8130671699f027d2c6f674d3527c5096ed5b6f7f633bd1bb293ad58e10f20c 972 kind=0
+module meta meta.wasm sha256:37bface29edd80d9a72889189cd6284e229449dfb750ad9925af784a703b36a3 972 kind=0
 module fn fn.wasm sha256:76a85dd81591162bf0e7431abbf197cf375a28c3ae29da5c86fd66a7434e0fdf 502 kind=1 arity=65
 leaf meta 0 "cohost.core/inc"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a number one greater than num. Does not auto-promote\x0a  longs, will throw on overflow. See also: inc'"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-836c01b4feb3369f"
+leaf meta 15 "clo-ea1d09cbc8360e81"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.2"
 leaf meta 18 "merge"
@@ -27,4 +27,4 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-inc"
 leaf fn 1 "lookup-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

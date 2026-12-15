@@ -1,0 +1,13 @@
+vs-record 1
+name java.nio.file.Paths/__form2
+source src/java/nio/file/Paths.vs
+span sha256:787ed61d68aaf805d16c1b99b91b8ebf32a9efe4b86dbf2a92cd9b57498f8205 84
+module meta meta.wasm sha256:34ec5f201f7627d5e93d2fdbaa19e93a195ce3897fe158901f79ba4345191f2d 549 kind=0
+leaf meta 0 "java.nio.file.Paths"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Object"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

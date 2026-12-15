@@ -1,0 +1,13 @@
+vs-record 1
+name clo-9924ba2f39bf0b53
+source src/java/io/File.vs
+span sha256:545fbfa2b7736271a38923f155f2d21bacac173b2f7f06d44d32345a23750b3b 3540
+module clo-9924ba2f39bf0b53 clo-9924ba2f39bf0b53.wasm sha256:321ea66680c01f2c6ad5b570e4443f5c2c4971a5e21a09b0b73ab314003cd605 750 kind=1 cid=clo-9924ba2f39bf0b53 capc=0 argc=2 arity=66
+leaf clo-9924ba2f39bf0b53 0 "map?"
+leaf clo-9924ba2f39bf0b53 1 "java.io.File"
+leaf clo-9924ba2f39bf0b53 2 "\x02:vs-type"
+leaf clo-9924ba2f39bf0b53 3 "get"
+leaf clo-9924ba2f39bf0b53 4 "values-equal"
+leaf clo-9924ba2f39bf0b53 5 "\x02:path"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

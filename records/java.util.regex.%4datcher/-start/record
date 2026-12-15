@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.regex.Matcher/-start
+source src/java/util/regex/Matcher.vs
+span sha256:ed8cd84c6dd893aa70651e3a604a18ea276a8852e13eeeeaca95ac757225441b 191
+module fn fn.wasm sha256:d05f86ad5a1d99ed922298164e2bda6f4b431f2520f4e1297b85a4a464975fe8 938 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:cur"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.IllegalStateException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "No match available"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "java.util.regex.Matcher/-check-group"
+leaf fn 12 "java.util.regex.Matcher/-group-start"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

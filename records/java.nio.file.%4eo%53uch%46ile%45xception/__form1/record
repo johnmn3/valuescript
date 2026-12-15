@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.NoSuchFileException/__form1
+source src/java/nio/file/NoSuchFileException.vs
+span sha256:9cb65f88d37b51e9132163ae975d504953e88f692a79c588acdea4ecfde017a9 174
+module meta meta.wasm sha256:4ae3d2a95894831f8f066076089d76e2d496ca4d36d132199939707026bedbd1 661 kind=0
+leaf meta 0 "java.nio.file.NoSuchFileException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.nio.file.FileSystemException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "java.nio.file.FileSystemException/-ctor"
+leaf meta 6 "vs.core/rt-kvmap-own"
+leaf meta 7 "vs.interop/register-class!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,21 @@
+vs-record 1
+name java.text.SimpleDateFormat/-quoted
+source src/java/text/SimpleDateFormat.vs
+span sha256:c22b2880f2bc3658c8169e8a43c28f257e5a96ceea8570ca3278c5b72812b509 500
+module fn fn.wasm sha256:c8caa221b8733958084d336aa54a00670cd83284c87053e86600fda0c14b1e11 1651 kind=1 arity=66
+leaf fn 0 ""
+leaf fn 1 "count"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "Unterminated quote"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "subs"
+leaf fn 10 "'"
+leaf fn 11 "values-equal"
+leaf fn 12 "less-than"
+leaf fn 13 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

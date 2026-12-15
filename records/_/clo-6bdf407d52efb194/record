@@ -1,0 +1,8 @@
+vs-record 1
+name clo-6bdf407d52efb194
+source src/java/net/URI.vs
+span sha256:1becbbcf3b6d89f5639d6239d0579073ca27b398241e4b389ff4003d808ba62f 754
+module clo-6bdf407d52efb194 clo-6bdf407d52efb194.wasm sha256:9ba98b683cf1d625bbbefccc0f41fca404b86aeaa24ac9be92126b3e7dc2c584 564 kind=1 cid=clo-6bdf407d52efb194 capc=1 argc=1 arity=66
+leaf clo-6bdf407d52efb194 0 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

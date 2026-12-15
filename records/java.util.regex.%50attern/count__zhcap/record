@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.regex.Pattern/count__zhcap
+source src/java/util/regex/Pattern.vs
+span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
+module value value.wasm sha256:6f3dccc6b3561888b303172b9fcf86d9759c94ffe9267932906bc9d79a03df88 525 kind=2
+module value.1 value.1.wasm sha256:9993243b737b42817e6ad6b2befa5ab60b2853ca1712c2ad32f2a0d76ec6d3bc 527 kind=2 fname=java.util.regex.%50attern%2ffilter__zhcap
+leaf value 0 "java.util.regex.Pattern/count__zhcap"
+leaf value 1 "count"
+leaf value 2 "vs.core/rt-var-of"
+leaf value 3 "deref"
+leaf value 4 "vs.core/rt-def-set!"
+leaf value.1 0 "java.util.regex.Pattern/filter__zhcap"
+leaf value.1 1 "filter"
+leaf value.1 2 "vs.core/rt-var-of"
+leaf value.1 3 "deref"
+leaf value.1 4 "vs.core/rt-def-set!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

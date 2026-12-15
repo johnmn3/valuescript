@@ -1,0 +1,13 @@
+vs-record 1
+name clo-62d6eeafd3476d42
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8c98ce65f27b2f510cf5b1134bf5acfb1f6a33e6e49bc606fb592295adfacd3b 560
+module clo-62d6eeafd3476d42 clo-62d6eeafd3476d42.wasm sha256:6f645d3e06dc5c62a2701051a684adb354330ece656306d7debb75599fa7e236 580 kind=1 cid=clo-62d6eeafd3476d42 capc=0 argc=2 arity=66
+leaf clo-62d6eeafd3476d42 0 "\x01."
+leaf clo-62d6eeafd3476d42 1 "list"
+leaf clo-62d6eeafd3476d42 2 "\x01clojure.lang.Util"
+leaf clo-62d6eeafd3476d42 3 "\x01cohost.core\x00compare"
+leaf clo-62d6eeafd3476d42 4 "concat"
+leaf clo-62d6eeafd3476d42 5 "seq"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

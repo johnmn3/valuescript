@@ -1,0 +1,27 @@
+vs-record 1
+name clo-9da52f884db83122
+source src/java/util/PriorityQueue.vs
+span sha256:d0bd1e16975743ff91708fe164ec53b92e8cbd30ab67b54adf7388e0ec0c28a4 220
+module clo-9da52f884db83122 clo-9da52f884db83122.wasm sha256:1d85e37f45e39c279d28580180fd49cb58cd352d6986a0ab6119ea3ddb64ab3c 2989 kind=1 cid=clo-9da52f884db83122 capc=1 argc=1 arity=66
+leaf clo-9da52f884db83122 0 "\x02:q"
+leaf clo-9da52f884db83122 1 "get"
+leaf clo-9da52f884db83122 2 "count"
+leaf clo-9da52f884db83122 3 "conj"
+leaf clo-9da52f884db83122 4 "vector?"
+leaf clo-9da52f884db83122 5 "map?"
+leaf clo-9da52f884db83122 6 "record?"
+leaf clo-9da52f884db83122 7 "meta"
+leaf clo-9da52f884db83122 8 "transient"
+leaf clo-9da52f884db83122 9 "quot"
+leaf clo-9da52f884db83122 10 "nth"
+leaf clo-9da52f884db83122 11 "\x02:cmp"
+leaf clo-9da52f884db83122 12 "compare"
+leaf clo-9da52f884db83122 13 "fn?"
+leaf clo-9da52f884db83122 14 "true?"
+leaf clo-9da52f884db83122 15 "false?"
+leaf clo-9da52f884db83122 16 "vs.interop/invoke"
+leaf clo-9da52f884db83122 17 "persistent!"
+leaf clo-9da52f884db83122 18 "assoc"
+leaf clo-9da52f884db83122 19 "assoc!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
