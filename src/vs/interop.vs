@@ -289,9 +289,14 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     ;; a sorted map is asked nothing, as core.vs prog-h-vs-type asks it nothing: its lookup is a tree search, its
     ;; comparator comparing :vs-type with the keys. MEASURED before (2026-12-03, pair 752a4d890aa451ea):
     ;; (instance? Exception (sorted-map-by > 1 :a)) threw "class clojure.lang.Keyword cannot be cast to class
-    ;; java.lang.Number"; Clojure 1.12.0 answers false
+    ;; java.lang.Number"; Clojure 1.12.0 answers false. Its sortedness is the kernel's mark (vs.core/rt-sorted?), never
+    ;; `sorted?`: a record (typed kind 1, so not -typed-host?, above) is a map, and sorted? of it asks prog-h-implements?,
+    ;; whose " vs-implements?" hook asks this fn again. MEASURED before (K6, dev image 0c99f405cbacf26c-608b17a6a1adb8e4,
+    ;; scratchpad rec5, vs_trap backtrace): a macro answering `(->R 1 2)` recursed class-name-of -> sorted? ->
+    ;; prog-h-implements? -> the hook -> class-name-of until the stack ran out (`unreachable`, no E row); usermanager's
+    ;; `vs run` trapped so at usermanager.main/my-handler, compojure's GET building a clout CompiledRoute
     (map? x)
-    (if (sorted? x)
+    (if (vs.core/rt-sorted? x)
       "clojure.lang.PersistentTreeMap"
       (let [t (vs.core/-c2-get3 x :vs-type nil)]
         (cond
@@ -315,7 +320,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (vs.core/rt-map-entry? x) "clojure.lang.MapEntry"  ; UP1 finish unit 12
     (vector? x) "clojure.lang.PersistentVector"
     (set? x)
-    (if (sorted? x)
+    (if (vs.core/rt-sorted? x)   ; the kernel's mark, as the map arm's
       "clojure.lang.PersistentTreeSet"
       "clojure.lang.PersistentHashSet")
     (vs.core/rt-cons? x) "clojure.lang.Cons"  ; what cons makes onto a collection (UP1 finish)

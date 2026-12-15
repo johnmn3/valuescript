@@ -1,8 +1,8 @@
 vs-record 1
 name vs.interop/class-name-of
 source src/vs/interop.vs
-span sha256:193c85bd4fbe5706a74cee0800b4af9cc798f8d01b1d097b0b329710b3f1e7ba 4787
-module fn fn.wasm sha256:ef42f24874fa4add66362c0a40d56991101e4f8d69485cbd33e3e63242733687 6832 kind=1 arity=65
+span sha256:1b16546c31a4bfeb8a0cd10b3436574434bc38ebcb4f4d648540db53043547d6 5496
+module fn fn.wasm sha256:5855b14227de42c74ce85d4d0ac95c7d8a906ed1934531e7168af9cb3ef56295 6843 kind=1 arity=65
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
@@ -29,7 +29,7 @@ leaf fn 22 "vs.core/prog-h-struct?"
 leaf fn 23 "vs.core/prog-h-vs-type"
 leaf fn 24 "string?"
 leaf fn 25 "map?"
-leaf fn 26 "sorted?"
+leaf fn 26 "vs.core/rt-sorted?"
 leaf fn 27 "clojure.lang.PersistentTreeMap"
 leaf fn 28 "clojure.core/Delay"
 leaf fn 29 "clojure.lang.Delay"
@@ -86,4 +86,4 @@ leaf fn 79 "vs.core/-volatile?"
 leaf fn 80 "clojure.lang.Volatile"
 leaf fn 81 "java.lang.Object"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
