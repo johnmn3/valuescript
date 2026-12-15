@@ -3,5 +3,8 @@ name vs.ir/-ir-rotr
 source src/vs/ir.vs
 span sha256:e62b41cf883076bc40f50fe23f0decff7900dc439d41d6d7a6cef526d42ffd61 91
 module fn fn.wasm sha256:e23be270fe6a00df14cb3b7bb73d1317ac4800b653814c8a64f7f6b4524afb26 567 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/-ir-rotr" ["x" "k"] [1 :any "no-axiom bit-or"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

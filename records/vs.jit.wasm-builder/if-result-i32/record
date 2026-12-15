@@ -7,5 +7,8 @@ leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
 inline vs.jit.wasm-builder/if-result
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/if-result-i32" ["mb"] [1 :call "vs.jit.wasm-builder/if-result" [2 :var "mb"] [3 :const 127]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

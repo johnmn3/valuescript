@@ -6,5 +6,8 @@ module fn fn.wasm sha256:082eb28df9b2c0d9fb7eb96a6ce86eb97e305f072551c8669d7fd9a
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "vs.core/rt-nil"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-not-empty" ["s"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :var "s"] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "no-axiom vs.core/rt-nil"] [7 :var "s"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

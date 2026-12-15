@@ -4,5 +4,8 @@ source src/vs/jit_wasm.vs
 span sha256:4f456bf55b271c99484b84339118b9098df5c5c9e92978a117f8a0315a285936 94
 module fn fn.wasm sha256:5534e173f860012788f5901c05819c89655a293ff6d54618d2880ff6ecadd59b 513 kind=1
 leaf fn 0 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w6-call-pure?" ["n"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :let "or__0" [5 :any "no-axiom ="] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom ="]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

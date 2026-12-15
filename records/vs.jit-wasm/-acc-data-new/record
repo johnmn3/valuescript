@@ -6,5 +6,8 @@ module fn fn.wasm sha256:27b421a89cc366a3626236f55f9836274bc000743040987baca8863
 leaf fn 0 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/frame-create"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/-acc-data-new" ["cap"] [1 :let "d" [2 :call "vs.jit-wasm/frame-create" [3 :any "op var"] [4 :var "cap"]] [5 :any "op do"]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

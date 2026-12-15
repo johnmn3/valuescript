@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wext-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:4a0ba870f8a357ee61a2f7379375ee905fea243bd9d734cd5739b8f2888fbc97 5849
-module fn fn.wasm sha256:145ae14abebb1de9ebbb8b0400e95be5a69220778d40dcba8220455c0d01632f 7484 kind=1
+module fn fn.wasm sha256:af83855e7821b19eca6d895679ddfde4fec83d05b2dfef0dcd4ababc8dd20931 7443 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -28,43 +28,42 @@ leaf fn 21 "vs.core/rt-vec-lit"
 leaf fn 22 "vs.jit.runtime-abi/wext-frame-open-x"
 leaf fn 23 "vs.jit-wasm/w5-typed-caller"
 leaf fn 24 "vs.jit-wasm/w5-typed-calls-set!"
-leaf fn 25 "vs.core/rt-drop-own"
-leaf fn 26 "vs.jit-wasm/wext-mark-scan-base"
-leaf fn 27 "vs.jit-wasm/wext-local-bytes"
-leaf fn 28 "vs.jit-wasm/wext-sc-k"
-leaf fn 29 "vs.jit-wasm/wext-param-env"
-leaf fn 30 "vs.jit-wasm/-vcount"
-leaf fn 31 "vs.jit-wasm/wext-sc-env"
-leaf fn 32 "vs.jit-wasm/w5-sc-room?"
-leaf fn 33 "body"
-leaf fn 34 "vs.jit-wasm/w5-sc-pure?"
-leaf fn 35 "vs.jit-wasm/w4-param-slots"
-leaf fn 36 "vs.jit-wasm/w5-fn-cx-positions"
-leaf fn 37 "vs.jit-wasm/-vempty"
-leaf fn 38 "vs.jit-wasm/w5-fn-cx?"
-leaf fn 39 "vs.jit-wasm/w5-fn-sc-env-for"
-leaf fn 40 "vs.jit-wasm/wext-sc-local-bytes"
-leaf fn 41 "vs.jit-wasm/w5-code-begin-wide"
-leaf fn 42 "vs.jit-wasm/w5-sc-base"
-leaf fn 43 "vs.jit-wasm/w5-emit-sc-open-for"
-leaf fn 44 "vs.jit-wasm/w5-emit-cx-keep-ps"
-leaf fn 45 "vs.jit-wasm/mark-recur-counter"
-leaf fn 46 "vs.jit-wasm/w6-mt-host"
-leaf fn 47 "vs.jit-wasm/w6-valtype"
-leaf fn 48 "vs.jit-wasm/w5-loop-open"
-leaf fn 49 "vs.jit-wasm/w5-emit-tail"
-leaf fn 50 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 51 "vs.jit-wasm/w5-emit-as"
-leaf fn 52 "vs.jit-wasm/w5-emit-sc-close-all"
-leaf fn 53 "vs.jit-wasm/code-end-wide"
-leaf fn 54 "vs.jit.runtime-abi/invoke-bodies"
-leaf fn 55 "vs.jit-wasm/w5-emit-typed-instance"
-leaf fn 56 "vs.jit-wasm/w5-typed-def-qn"
-leaf fn 57 "fn$t"
-leaf fn 58 "str"
-leaf fn 59 "vs.jit-wasm/w5-typed-note!"
-leaf fn 60 "vs.jit.runtime-abi/typed-bodies-close"
-leaf fn 61 "\x02:emitted"
+leaf fn 25 "vs.jit-wasm/wext-mark-scan-base"
+leaf fn 26 "vs.jit-wasm/wext-local-bytes"
+leaf fn 27 "vs.jit-wasm/wext-sc-k"
+leaf fn 28 "vs.jit-wasm/wext-param-env"
+leaf fn 29 "vs.jit-wasm/-vcount"
+leaf fn 30 "vs.jit-wasm/wext-sc-env"
+leaf fn 31 "vs.jit-wasm/w5-sc-room?"
+leaf fn 32 "body"
+leaf fn 33 "vs.jit-wasm/w5-sc-pure?"
+leaf fn 34 "vs.jit-wasm/w4-param-slots"
+leaf fn 35 "vs.jit-wasm/w5-fn-cx-positions"
+leaf fn 36 "vs.jit-wasm/-vempty"
+leaf fn 37 "vs.jit-wasm/w5-fn-cx?"
+leaf fn 38 "vs.jit-wasm/w5-fn-sc-env-for"
+leaf fn 39 "vs.jit-wasm/wext-sc-local-bytes"
+leaf fn 40 "vs.jit-wasm/w5-code-begin-wide"
+leaf fn 41 "vs.jit-wasm/w5-sc-base"
+leaf fn 42 "vs.jit-wasm/w5-emit-sc-open-for"
+leaf fn 43 "vs.jit-wasm/w5-emit-cx-keep-ps"
+leaf fn 44 "vs.jit-wasm/mark-recur-counter"
+leaf fn 45 "vs.jit-wasm/w6-mt-host"
+leaf fn 46 "vs.jit-wasm/w6-valtype"
+leaf fn 47 "vs.jit-wasm/w5-loop-open"
+leaf fn 48 "vs.jit-wasm/w5-emit-tail"
+leaf fn 49 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 50 "vs.jit-wasm/w5-emit-as"
+leaf fn 51 "vs.jit-wasm/w5-emit-sc-close-all"
+leaf fn 52 "vs.jit-wasm/code-end-wide"
+leaf fn 53 "vs.jit.runtime-abi/invoke-bodies"
+leaf fn 54 "vs.jit-wasm/w5-emit-typed-instance"
+leaf fn 55 "vs.jit-wasm/w5-typed-def-qn"
+leaf fn 56 "fn$t"
+leaf fn 57 "str"
+leaf fn 58 "vs.jit-wasm/w5-typed-note!"
+leaf fn 59 "vs.jit.runtime-abi/typed-bodies-close"
+leaf fn 60 "\x02:emitted"
 inline vs.jit.runtime-abi/frame-hold-legs
 inline vs.jit.runtime-abi/functypes-size
 inline vs.jit.runtime-abi/invoke-entries?
@@ -74,5 +73,8 @@ inline vs.jit.runtime-abi/typed-bodies
 inline vs.jit.runtime-abi/typed-call-fit
 inline vs.jit.runtime-abi/wext-arity-typeidx
 inline vs.jit.runtime-abi/wext-hold-fi
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.runtime-abi/wext-module-for" ["mb" "fn"] [1 :let "arity" [2 :call "vs.jit.runtime-abi/param-count" [3 :var "fn"]] [4 :let "tidx" [5 :call "vs.jit.runtime-abi/wext-arity-typeidx" [6 :var "arity"]] [7 :let "nb" [8 :call "vs.jit.runtime-abi/body-has-nilbool?" [9 :var "fn"]] [10 :let "inv" [11 :call "vs.jit.runtime-abi/invoke-entries?" [12 :var "arity"]] [13 :let "ts" [14 :call "vs.jit-wasm/w5-typed-def-sigs" [15 :var "fn"]] [16 :let "cs" [17 :call "vs.jit.runtime-abi/typed-call-fit" [18 :call "vs.jit-wasm/w5-typed-call-sigs" [19 :var "fn"]] [20 :call "vs.jit.runtime-abi/functypes-size" [21 :call "vs.jit.runtime-abi/typed-functypes" [22 :call "vs.jit.runtime-abi/wext-functypes"] [23 :var "ts"]]]] [24 :let "efi" [25 :any "no-axiom +"] [26 :if [27 :let "or__0" [28 :any "no-axiom <"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :let "or__1" [33 :any "no-axiom not"] [34 :if [35 :var "or__1"] [36 :var "or__1"] [37 :let "and__0" [38 :call "vs.jit-wasm/contains-recur" [39 :var "fn"]] [40 :if [41 :var "and__0"] [42 :any "no-axiom not"] [43 :var "and__0"]]]]]]] [44 :call "vs.jit-wasm/emit-gap"] [45 :any "op do"]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

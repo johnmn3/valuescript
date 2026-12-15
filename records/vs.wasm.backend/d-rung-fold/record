@@ -2,26 +2,24 @@ vs-record 1
 name vs.wasm.backend/d-rung-fold
 source src/vs/wasm/backend.vs
 span sha256:1df8a8af4e3e4df6074ea6823cb8027a7f78509bda0343c7a9f6aea1daca1343 1847
-module fn fn.wasm sha256:655568410e5ab3d73b2c87aa4f2a06a6512ff97fcb85ffcaf03300dfea7694f1 3339 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.wasm.backend/d-rung-dbl-door"
-leaf fn 5 "vs.wasm.backend/d-emit-rung"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x01wasm\x00+"
-leaf fn 8 "\x01wasm\x00-"
-leaf fn 9 "\x01wasm\x00*"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "vs.jit-wasm/w5-mul-k-side"
-leaf fn 12 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 13 "vs.jit-wasm/w5-mul-k"
-leaf fn 14 "vs.wasm.backend/d-long-checked"
-leaf fn 15 "\x01wasm\x00f64-convert-i64"
-leaf fn 16 "vs.compiler-utils/dsl-list2"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+module fn fn.wasm sha256:948b7bcb477a0bb49eef7e54e1d6b06b358e242f4a8560885d63148c290f8bf2 3100 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "vs.wasm.backend/d-rung-dbl-door"
+leaf fn 2 "vs.wasm.backend/d-emit-rung"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x01wasm\x00+"
+leaf fn 5 "\x01wasm\x00-"
+leaf fn 6 "\x01wasm\x00*"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "vs.jit-wasm/w5-mul-k-side"
+leaf fn 9 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 10 "vs.jit-wasm/w5-mul-k"
+leaf fn 11 "vs.wasm.backend/d-long-checked"
+leaf fn 12 "\x01wasm\x00f64-convert-i64"
+leaf fn 13 "vs.compiler-utils/dsl-list2"
 inline vs.wasm.backend/d-dbl-op
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-rung-fold" ["cx" "node" "env" "op"] [1 :let "argc" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "a0" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :const 0]] [8 :let "c0" [9 :call "vs.jit-wasm/w5-rung-mt" [10 :var "a0"] [11 :var "env"]] [12 :loop [["i" [13 :const 1]] ["acc" [14 :if [15 :any "no-axiom <"] [16 :call "vs.wasm.backend/d-rung-dbl-door" [17 :var "cx"] [18 :var "a0"] [19 :var "env"]] [20 :call "vs.wasm.backend/d-emit-rung" [21 :var "cx"] [22 :var "a0"] [23 :var "env"] [24 :var "c0"]]]] ["ca" [25 :if [26 :any "no-axiom <"] [27 :const 243] [28 :var "c0"]]]] [29 :if [30 :any "no-axiom <"] [31 :let "a" [32 :call "vs.jit-wasm/call-arg" [33 :var "node"] [34 :var "i"]] [35 :let "ci" [36 :call "vs.jit-wasm/w5-rung-mt" [37 :var "a"] [38 :var "env"]] [39 :if [40 :any "no-axiom <"] [41 :recur [42 :any "no-axiom inc"] [43 :call "vs.wasm.backend/d-dbl-op" [44 :var "op"] [45 :var "acc"] [46 :call "vs.wasm.backend/d-rung-dbl-door" [47 :var "cx"] [48 :var "a"] [49 :var "env"]]] [50 :const 243]] [51 :if [52 :let "and__0" [53 :any "no-axiom ="] [54 :if [55 :var "and__0"] [56 :any "no-axiom ="] [57 :var "and__0"]]] [58 :let "and__0" [59 :call "vs.jit-wasm/w5-mul-k-side" [60 :var "node"] [61 :var "op"] [62 :var "i"]] [63 :recur [64 :any "no-axiom inc"] [65 :if [66 :call "vs.jit-wasm/w5-range-safe-env?" [67 :var "node"] [68 :var "env"]] [69 :call "vs.compiler-utils/dsl-list3" [70 :if [71 :any "no-axiom ="] [72 :any "op quote"] [73 :if [74 :any "no-axiom ="] [75 :any "op quote"] [76 :any "op quote"]]] [77 :var "acc"] [78 :call "vs.wasm.backend/d-emit-rung" [79 :var "cx"] [80 :var "a"] [81 :var "env"] [82 :const 242]]] [83 :call "vs.wasm.backend/d-long-checked" [84 :var "cx"] [85 :var "node"] [86 :var "op"] [87 :var "acc"] [88 :call "vs.wasm.backend/d-emit-rung" [89 :var "cx"] [90 :var "a"] [91 :var "env"] [92 :const 242]] [93 :const 2] [94 :var "and__0"] [95 :call "vs.jit-wasm/w5-mul-k" [96 :var "node"] [97 :var "i"] [98 :var "and__0"]]]] [99 :const 242]]] [100 :if [101 :any "no-axiom ="] [102 :recur [103 :any "no-axiom inc"] [104 :call "vs.wasm.backend/d-dbl-op" [105 :var "op"] [106 :call "vs.compiler-utils/dsl-list2" [107 :any "op quote"] [108 :var "acc"]] [109 :call "vs.wasm.backend/d-emit-rung" [110 :var "cx"] [111 :var "a"] [112 :var "env"] [113 :const 243]]] [114 :const 243]] [115 :if [116 :any "no-axiom ="] [117 :recur [118 :any "no-axiom inc"] [119 :call "vs.wasm.backend/d-dbl-op" [120 :var "op"] [121 :var "acc"] [122 :call "vs.compiler-utils/dsl-list2" [123 :any "op quote"] [124 :call "vs.wasm.backend/d-emit-rung" [125 :var "cx"] [126 :var "a"] [127 :var "env"] [128 :const 242]]]] [129 :const 243]] [130 :recur [131 :any "no-axiom inc"] [132 :call "vs.wasm.backend/d-dbl-op" [133 :var "op"] [134 :var "acc"] [135 :call "vs.wasm.backend/d-emit-rung" [136 :var "cx"] [137 :var "a"] [138 :var "env"] [139 :const 243]]] [140 :const 243]]]]]]]] [141 :var "acc"]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -25,5 +25,8 @@ leaf fn 18 "vs.jit-wasm/w5-tail-result-mt"
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-rng-loop-env
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-idoor-rmt" ["node" "env" "rt"] [1 :if [2 :any "no-axiom >="] [3 :var "rt"] [4 :let "eb" [5 :call "vs.jit-wasm/w5-idoor-env" [6 :var "node"] [7 :var "env"] [8 :call "vs.jit-wasm/-vempty"]] [9 :let "r" [10 :call "vs.jit-wasm/w5-tail-result-mt" [11 :call "vs.jit-wasm/ir-body" [12 :var "node"]] [13 :call "vs.jit-wasm/w5-rng-loop-env" [14 :var "node"] [15 :var "eb"]]] [16 :if [17 :any "no-axiom ="] [18 :const 127] [19 :var "r"]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-w2-feed-unsafe?
 source src/vs/jit_wasm.vs
 span sha256:942bc7efadd37f14c47b7784ccb3573daa11e88854038c1993148374bb3fcf2a 855
-module fn fn.wasm sha256:a82d056f71876b2abd579b6466288853e33854054cbd460b4838b5478f243b4b 6123 kind=1
+module fn fn.wasm sha256:16feb91019ab81aba09b7d3f74f3936807e9e6f51e5c7c92d9ec34338e3a78f2 6159 kind=1
 leaf fn 0 "vs.jit-wasm/w9e-w2-op-tail"
 leaf fn 1 "vs.jit-wasm/-ir-node-block?"
 leaf fn 2 "args"
@@ -19,9 +19,13 @@ leaf fn 12 "kind"
 leaf fn 13 "vs.jit-wasm/ir-get"
 leaf fn 14 "*"
 leaf fn 15 "/"
+leaf fn 16 "vs.core/rt-drop-own"
 inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/w9e-w2-args-of
 inline vs.jit-wasm/w9e-w2-int-lit?
 inline vs.jit-wasm/w9e-w2-local?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w9e-w2-feed-unsafe?" ["arg"] [1 :let "op" [2 :call "vs.jit-wasm/w9e-w2-op-tail" [3 :var "arg"]] [4 :let "lu__retf173308801_0" [5 :if [6 :any "no-axiom nil?"] [7 :const :other] [8 :let "lu__retf173308801_0" [9 :call "vs.jit-wasm/w9e-w2-args-of" [10 :var "arg"]] [11 :let "ac" [12 :if [13 :any "no-axiom nil?"] [14 :const -1] [15 :call "vs.jit-wasm/ir-count" [16 :var "lu__retf173308801_0"]]] [17 :if [18 :let "or__0" [19 :any "no-axiom ="] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom ="]]] [24 :any "no-axiom not"] [25 :if [26 :let "or__0" [27 :any "no-axiom ="] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :any "no-axiom ="]]] [32 :if [33 :any "no-axiom not"] [34 :const :other] [35 :let "or__0" [36 :call "vs.jit-wasm/ir-nth" [37 :var "lu__retf173308801_0"] [38 :const 0]] [39 :let "a1" [40 :call "vs.jit-wasm/ir-nth" [41 :var "lu__retf173308801_0"] [42 :const 1]] [43 :any "no-axiom not"]]]] [44 :if [45 :let "or__0" [46 :any "no-axiom ="] [47 :if [48 :var "or__0"] [49 :var "or__0"] [50 :any "no-axiom ="]]] [51 :const :other] [52 :const :other]]]]]]] [53 :any "op do"]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

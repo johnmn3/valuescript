@@ -2,48 +2,46 @@ vs-record 1
 name vs.wasm.backend/d-emit-spread
 source src/vs/wasm/backend.vs
 span sha256:c11442219c23a3aff97069e0daf9da29d21306118bb6129edaca0f580cb88c9e 2867
-module fn fn.wasm sha256:52eed70d6e978a1f08b3d07e8d2fcc9af390b38ba7b1d591f18b4882355159ff 2907 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.jit-wasm/w5-spread-off"
-leaf fn 4 "vs.compiler-utils/dsl-list0"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.wasm.backend/d-host-operand-c"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
-leaf fn 9 "vs.wasm.backend/gap-mode"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 14 "UNI-GAP"
-leaf fn 15 "w5-emit-spread: a call with no static name (the current frame gaps)"
-leaf fn 16 "println"
-leaf fn 17 "vs.jit-wasm/emit-gap"
-leaf fn 18 "\x02:dsl-gap"
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.wasm.backend/__vs-session-exec?"
-leaf fn 22 "true?"
-leaf fn 23 "vs.jit-wasm/uni-callee-name"
-leaf fn 24 "vs.jit-wasm/wasm-intern-str"
-leaf fn 25 "make-fn-value "
-leaf fn 26 "subs"
-leaf fn 27 "apply"
-leaf fn 28 "vs.jit-wasm/wu-fi-d2"
-leaf fn 29 "less-than"
-leaf fn 30 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
-leaf fn 31 "vs.wasm.backend/__vs-lit-intern"
-leaf fn 32 "vs.compiler-utils/dsl-list1"
-leaf fn 33 "vs.compiler-utils/form-conj"
-leaf fn 34 "vs.wasm.backend/host-type"
-leaf fn 35 "vs.compiler-utils/pair"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+module fn fn.wasm sha256:296cda3a42528889ae31dd0e553f48d201d1fd2e8fc2b044c2e003b7477e9db7 2679 kind=1
+leaf fn 0 "vs.jit-wasm/w5-spread-off"
+leaf fn 1 "vs.compiler-utils/dsl-list0"
+leaf fn 2 "vs.wasm.backend/callee"
+leaf fn 3 "vs.compiler-utils/dsl-list*"
+leaf fn 4 "vs.wasm.backend/d-host-operand-c"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "vs.wasm.backend/gap-mode"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 11 "UNI-GAP"
+leaf fn 12 "w5-emit-spread: a call with no static name (the current frame gaps)"
+leaf fn 13 "println"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "\x02:dsl-gap"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 19 "true?"
+leaf fn 20 "vs.jit-wasm/uni-callee-name"
+leaf fn 21 "vs.jit-wasm/wasm-intern-str"
+leaf fn 22 "make-fn-value "
+leaf fn 23 "subs"
+leaf fn 24 "apply"
+leaf fn 25 "vs.jit-wasm/wu-fi-d2"
+leaf fn 26 "less-than"
+leaf fn 27 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
+leaf fn 28 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 29 "vs.compiler-utils/dsl-list1"
+leaf fn 30 "vs.compiler-utils/form-conj"
+leaf fn 31 "vs.wasm.backend/host-type"
+leaf fn 32 "vs.compiler-utils/pair"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-spread" ["cx" "node" "env" "vc" "vj" "d1"] [1 :let "argc" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "soff" [5 :call "vs.jit-wasm/w5-spread-off" [6 :var "node"] [7 :var "argc"]] [8 :let "vecf" [9 :loop [["vecf" [10 :const 0]] ["v" [11 :call "vs.wasm.backend/call-fi" [12 :var "cx"] [13 :var "vc"] [14 :call "vs.compiler-utils/dsl-list0"]]]] [15 :if [16 :any "no-axiom <"] [17 :recur [18 :any "no-axiom inc"] [19 :call "vs.wasm.backend/call-fi" [20 :var "cx"] [21 :var "vj"] [22 :call "vs.compiler-utils/dsl-list2" [23 :var "v"] [24 :call "vs.wasm.backend/d-host-operand" [25 :var "cx"] [26 :call "vs.jit-wasm/call-arg" [27 :var "node"] [28 :var "vecf"]] [29 :var "env"]]]]] [30 :var "v"]]] [31 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

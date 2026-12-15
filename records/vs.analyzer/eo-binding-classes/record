@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-binding-classes
 source src/vs/analyzer.vs
 span sha256:31b249d18eccdc8c8593b05384b70091acf3d0df9e0c2191924d290267c6ce21 608
-module fn fn.wasm sha256:2ead233062c9392e112b56229c0b59772e393175aee5d1554923fbe2ceaea6a0 961 kind=1
+module fn fn.wasm sha256:e2edc329f42ceb76b71a035fa4c90131f3dd5bb20516f0d10e1613761ca10044 990 kind=1
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,10 +10,14 @@ leaf fn 3 "reset!"
 leaf fn 4 "vs.analyzer/eo-watch"
 leaf fn 5 "vs.analyzer/eo-watch-out"
 leaf fn 6 "vs.analyzer/eo-source-run!"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "count"
-leaf fn 9 "nth"
-leaf fn 10 "keyword"
-leaf fn 11 "vs.core/rt-passoc"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "count"
+leaf fn 10 "nth"
+leaf fn 11 "keyword"
+leaf fn 12 "vs.core/rt-passoc"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-binding-classes" ["src" "qname"] [1 :let "saved" [2 :any "no-axiom deref"] [3 :any "op do"]]]
+cost none :any 2
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -4,5 +4,8 @@ source src/vs/jit/wasm_builder.vs
 span sha256:b247398e9a36fbb8807c74c565e05a9dfba14a20c2cf1595613a2e3f161f7857 680
 module fn fn.wasm sha256:29464777a032ed51e1641be4d656ba310280d68946cee53b849e8f20a3b1259a 1091 kind=1
 leaf fn 0 "vs.jit.wasm-builder/-wasm-buffer-slab-chunk"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/-wasm-buffer-slab-byte" ["mb" "b"] [1 :let "len" [2 :call "vs.jit.wasm-builder/frame-slot-int" [3 :var "mb"] [4 :const 1]] [5 :let "c" [6 :call "vs.jit.wasm-builder/-wasm-buffer-slab-chunk" [7 :var "mb"] [8 :var "len"]] [9 :let "j" [10 :any "no-axiom bit-and"] [11 :let "w" [12 :any "no-axiom bit-shift-right"] [13 :any "op do"]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

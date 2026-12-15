@@ -14,5 +14,8 @@ leaf fn 7 "str"
 leaf fn 8 "vs.analyzer-scope/nsc-resolve"
 leaf fn 9 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 10 "vs.analyzer-scope/nsc-name"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/var-read-name" ["var-sym" "ns"] [1 :let "v-ns" [2 :any "no-axiom reader-symbol-ns"] [3 :let "v-name" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :var "v-ns"] [7 :let "resolved" [8 :let "resolved" [9 :call "vs.analyzer-scope/nsc-resolve-alias" [10 :var "ns"] [11 :var "v-ns"]] [12 :if [13 :var "resolved"] [14 :var "resolved"] [15 :var "v-ns"]]] [16 :if [17 :let "and__0" [18 :let "and__0" [19 :any "no-axiom ="] [20 :if [21 :var "and__0"] [22 :var "and__0"] [23 :any "no-axiom ="]]] [24 :if [25 :var "and__0"] [26 :let "or__0" [27 :call "vs.analyzer/core-var?" [28 :var "v-name"]] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :call "vs.analyzer/core-macro-var-name?" [33 :var "v-name"]]]] [34 :var "and__0"]]] [35 :var "v-name"] [36 :any "no-axiom str"]]] [37 :if [38 :var "ns"] [39 :let "resolved" [40 :call "vs.analyzer-scope/nsc-resolve" [41 :var "ns"] [42 :var "v-name"]] [43 :if [44 :var "resolved"] [45 :var "resolved"] [46 :if [47 :call "vs.analyzer/core-var?" [48 :var "v-name"]] [49 :var "v-name"] [50 :if [51 :let "and__0" [52 :call "vs.analyzer/core-macro-var-name?" [53 :var "v-name"]] [54 :if [55 :var "and__0"] [56 :any "no-axiom not"] [57 :var "and__0"]]] [58 :var "v-name"] [59 :let "and__0" [60 :call "vs.analyzer-scope/nsc-name" [61 :var "ns"]] [62 :if [63 :var "and__0"] [64 :any "no-axiom str"] [65 :var "v-name"]]]]]]] [66 :var "v-name"]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -31,5 +31,8 @@ inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-arities
 inline vs.analyzer/eo-unt?
 inline vs.analyzer/fn-form?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/param-use" ["fn-form" "i"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :call "vs.analyzer/fn-form?" [5 :var "fn-form"]] [6 :const :other]] [7 :let "ars" [8 :call "vs.analyzer/eo-arities" [9 :var "fn-form"]] [10 :let "ar" [11 :loop [["ar" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "ps" [16 :any "no-axiom nth"] [17 :let "amp" [18 :call "vs.analyzer/eo-amp" [19 :var "ps"]] [20 :if [21 :any "no-axiom <"] [22 :any "no-axiom nth"] [23 :recur [24 :any "no-axiom +"]]]]] [25 :const nil]]] [26 :if [27 :any "no-axiom nil?"] [28 :const :other] [29 :any "op do"]]]] [30 :const :other]]]
+cost none :any 3
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -13,5 +13,8 @@ leaf fn 6 "set!-local"
 leaf fn 7 "vs.jit-wasm/w5-why-veto-kids"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-set-bang-target
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-why-veto" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :any "no-axiom ="] [9 :const nil] [10 :if [11 :any "no-axiom ="] [12 :const nil] [13 :if [14 :let "and__0" [15 :any "no-axiom ="] [16 :if [17 :var "and__0"] [18 :let "and__1" [19 :call "vs.jit-wasm/w5-intrinsic-numeric-call?" [20 :var "node"]] [21 :if [22 :var "and__1"] [23 :any "no-axiom not"] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :call "vs.jit-wasm/call-core-name" [27 :var "node"]] [28 :if [29 :let "and__0" [30 :any "no-axiom ="] [31 :if [32 :var "and__0"] [33 :any "no-axiom ="] [34 :var "and__0"]]] [35 :const :other] [36 :call "vs.jit-wasm/w5-why-veto-kids" [37 :var "node"] [38 :var "tk"]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

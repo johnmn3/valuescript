@@ -4,5 +4,8 @@ source src/vs/core.vs
 span sha256:c7e2c9c3970d940a6158eaa0f4fe5d11fe6d107d580f4694fa7426da0f74ceb9 48
 module fn fn.wasm sha256:ce9eb0456c02a6967ac35fd7b2b9a890015f0d2b435733e36fba7df5506dc8a8 356 kind=1
 leaf fn 0 "vs.core/prog-h-hof-comp"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--comp--2" ["a" "b"] [1 :any "no-axiom vs.core/prog-h-hof-comp"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

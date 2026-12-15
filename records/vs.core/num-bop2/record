@@ -8,5 +8,8 @@ leaf fn 1 "vs.core/num-band"
 leaf fn 2 "vs.core/num-bor"
 leaf fn 3 "vs.core/num-bxor"
 leaf fn 4 "vs.core/num-bandn"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/num-bop2" ["k" "a" "b"] [1 :if [2 :any "no-axiom <"] [3 :if [4 :any "no-axiom ="] [5 :op "bit-and" ["raw" "raw"] [6 :var "a"] [7 :var "b"]] [8 :op "bit-or" ["raw" "raw"] [9 :var "a"] [10 :var "b"]]] [11 :if [12 :any "no-axiom ="] [13 :op "bit-xor" ["raw" "raw"] [14 :var "a"] [15 :var "b"]] [16 :any "no-axiom vs.core/num-bandn"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

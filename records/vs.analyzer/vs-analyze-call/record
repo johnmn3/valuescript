@@ -17,5 +17,8 @@ leaf fn 10 "call-head"
 leaf fn 11 "vs.analyzer/object-assign"
 leaf fn 12 "vs.analyzer/vs-analyze"
 leaf fn 13 "vs.analyzer/vs-analyze-children"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-analyze-call" ["form" "scope" "nsc" "opts"] [1 :let "head" [2 :any "no-axiom polymorphic-nth"] [3 :let "hopts" [4 :call "vs.analyzer/vs-child-opts" [5 :var "opts"] [6 :const 0]] [7 :let "t" [8 :any "no-axiom deref"] [9 :let "_" [10 :any "no-axiom reset!"] [11 :let "nargs" [12 :any "no-axiom -"] [13 :let "_c" [14 :if [15 :let "_c" [16 :any "no-axiom reader-symbol?"] [17 :if [18 :var "_c"] [19 :let "node" [20 :any "no-axiom ="] [21 :if [22 :var "node"] [23 :var "node"] [24 :any "no-axiom ="]]] [25 :var "_c"]]] [26 :any "no-axiom reset!"] [27 :const nil]] [28 :let "node" [29 :call "vs.analyzer/make-call-node" [30 :call "vs.analyzer/vs-analyze" [31 :var "head"] [32 :var "scope"] [33 :var "nsc"] [34 :if [35 :any "no-axiom reader-symbol?"] [36 :call "vs.analyzer/object-assign" [37 :var "hopts"] [38 :const :other] [39 :const :other]] [40 :var "hopts"]]] [41 :call "vs.analyzer/vs-analyze-children" [42 :var "form"] [43 :var "scope"] [44 :var "nsc"] [45 :var "opts"] [46 :const 1] [47 :const :other]]] [48 :any "op do"]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--rand-nth--1
 source src/vs/core.vs
 span sha256:03c28d5cac591c7ac514ca2ec2e5bad4c1e6b965bbe9ca9463f2db97c0343433 80
-module fn fn.wasm sha256:c5c7e127fa8beda130cbddb185bd23dc63bdcb206fd95a4461ae9a10d1c42231 659 kind=1
+module fn fn.wasm sha256:061b3fa82eb16bc14544ee71a08c1f79a254baf2ff7b95a1c5f7bb25d37ff338 667 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,5 +11,8 @@ leaf fn 4 "vs.core/num-mul"
 leaf fn 5 "vs.core/num-int"
 leaf fn 6 "vs.core/prog--nth--2"
 inline vs.core/prog--rand-int--1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--rand-nth--1" ["c"] [1 :any "no-axiom vs.core/prog--nth--2"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

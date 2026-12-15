@@ -38,5 +38,8 @@ leaf clo-b60488b6e7da3205 1 "vs.core/rt-num"
 leaf clo-b60488b6e7da3205 2 "vs.core/rt-passoc"
 inline vs.core/prog--into
 inline vs.core/prog--reduced--1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-c9-comb" ["code" "rf" "a" "p0"] [1 :if [2 :any "no-axiom ="] [3 :var "a"] [4 :let "p" [5 :any "no-axiom vs.core/prog--nth--2"] [6 :if [7 :any "no-axiom vs.core/rt-ident?"] [8 :var "p"] [9 :if [10 :any "no-axiom <"] [11 :if [12 :any "no-axiom ="] [13 :any "no-axiom vs.core/rt-call2"] [14 :let "r" [15 :any "no-axiom vs.core/prog-h-c9-arith-c"] [16 :if [17 :any "no-axiom vs.core/rt-ident?"] [18 :any "no-axiom vs.core/prog--reduced--1"] [19 :var "r"]]]] [20 :if [21 :any "no-axiom <"] [22 :let "r" [23 :any "no-axiom vs.core/prog-h-c9-merge-c"] [24 :if [25 :any "no-axiom vs.core/rt-ident?"] [26 :any "no-axiom vs.core/prog--reduced--1"] [27 :var "r"]]] [28 :if [29 :any "no-axiom ="] [30 :any "no-axiom vs.core/prog--reduce--3"] [31 :if [32 :any "no-axiom ="] [33 :any "no-axiom vs.core/prog--reduce-kv"] [34 :if [35 :any "no-axiom ="] [36 :any "no-axiom vs.core/prog--reduce-kv"] [37 :any "no-axiom +"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

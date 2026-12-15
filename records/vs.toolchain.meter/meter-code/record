@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/meter-code
 source src/vs/toolchain/meter.vs
 span sha256:0ebb15780b693f30a288fce1ed9fd50e2c0a9007973bf7fb13b9b805f82c4148 635
-module fn fn.wasm sha256:593d6aa953cb2ae72ab9d4f710f60b4b5a006efd80c3895943e8357f5c221466 3297 kind=1
+module fn fn.wasm sha256:e0e652b55e9d75d10dc9258801a0602d75e3d08a0d334806ef04d9519c49ed42 3356 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.meter.schedule/sigma-v1"
 leaf fn 2 "lookup-value"
@@ -15,22 +15,26 @@ leaf fn 8 "quot"
 leaf fn 9 "conj"
 leaf fn 10 "vs.toolchain.meter/meter-body"
 leaf fn 11 "count"
-leaf fn 12 "values-not-equal"
-leaf fn 13 "\x02:at"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "vs.toolchain.meter: "
-leaf fn 16 "a code section that does not walk to its end"
-leaf fn 17 "str"
-leaf fn 18 "\x02:vs.meter/refused"
-leaf fn 19 "\x02:why"
-leaf fn 20 "assoc"
-leaf fn 21 "ex-info"
-leaf fn 22 "throw-error"
-leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/rt-drop-own"
+leaf fn 13 "values-not-equal"
+leaf fn 14 "\x02:at"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "vs.toolchain.meter: "
+leaf fn 17 "a code section that does not walk to its end"
+leaf fn 18 "str"
+leaf fn 19 "\x02:vs.meter/refused"
+leaf fn 20 "\x02:why"
+leaf fn 21 "assoc"
+leaf fn 22 "ex-info"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.core/rt-vec-lit"
 inline vs.toolchain.meter/enc-u
 inline vs.toolchain.meter/moved-bps
 inline vs.toolchain.meter/put
 inline vs.toolchain.meter/refuse
 inline vs.toolchain.meter/uleb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/meter-code" ["bs" "a" "e" "k"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "a"]] [5 :let "entry" [6 :any "no-axiom get"] [7 :loop [["i" [8 :const 0]] ["p" [9 :call "vs.toolchain.meter/leb-end" [10 :var "bs"] [11 :var "a"]]] ["out" [12 :call "vs.toolchain.meter/enc-u" [13 :var "n"]]] ["bps" [14 :op "vector" []]]] [15 :if [16 :any "no-axiom <"] [17 :let "b0" [18 :call "vs.toolchain.meter/leb-end" [19 :var "bs"] [20 :var "p"]] [21 :let "b1" [22 :any "no-axiom +"] [23 :let "mb" [24 :call "vs.toolchain.meter/meter-body" [25 :var "bs"] [26 :var "b0"] [27 :var "b1"] [28 :var "k"] [29 :var "entry"]] [30 :let "hdr" [31 :call "vs.toolchain.meter/enc-u" [32 :any "no-axiom count"]] [33 :let "lu__af2104096437_1_1" [34 :any "no-axiom +"] [35 :let "lu__af2104096437_1_2" [36 :var "b1"] [37 :let "lu__af2104096437_1_3" [38 :call "vs.toolchain.meter/put" [39 :call "vs.toolchain.meter/put" [40 :var "out"] [41 :var "hdr"]] [42 :any "no-axiom nth"]] [43 :let "lu__af2104096437_1_4" [44 :call "vs.toolchain.meter/moved-bps" [45 :var "bps"] [46 :any "no-axiom nth"] [47 :any "no-axiom +"]] [48 :any "op do"]]]]]]]]] [49 :any "op do"]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

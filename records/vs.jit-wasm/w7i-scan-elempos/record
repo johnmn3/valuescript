@@ -10,5 +10,8 @@ leaf fn 3 "vs.jit-wasm/w7i-scan-elempos"
 leaf fn 4 "vs.jit-wasm/w7i-refs-slot?"
 leaf fn 5 "vs.jit-wasm/w7i-pure-cap?"
 inline vs.jit-wasm/w7i-is-el?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w7i-scan-elempos" ["ba" "k" "i" "pslot" "elem-pos"] [1 :if [2 :any "no-axiom >="] [3 :var "elem-pos"] [4 :let "ai" [5 :call "vs.jit-wasm/ir-nth" [6 :var "ba"] [7 :var "i"]] [8 :if [9 :call "vs.jit-wasm/w7i-is-el?" [10 :var "ai"] [11 :var "pslot"]] [12 :if [13 :any "no-axiom >="] [14 :const -1] [15 :call "vs.jit-wasm/w7i-scan-elempos" [16 :var "ba"] [17 :var "k"] [18 :any "no-axiom +"] [19 :var "pslot"] [20 :var "i"]]] [21 :if [22 :let "or__0" [23 :call "vs.jit-wasm/w7i-refs-slot?" [24 :var "ai"] [25 :var "pslot"]] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :any "no-axiom not"]]] [30 :const -1] [31 :call "vs.jit-wasm/w7i-scan-elempos" [32 :var "ba"] [33 :var "k"] [34 :any "no-axiom +"] [35 :var "pslot"] [36 :var "elem-pos"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

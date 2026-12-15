@@ -14,5 +14,8 @@ leaf fn 7 "vs.core/rt-lazy?"
 leaf fn 8 "vs.core/prog--vector?--1"
 leaf fn 9 "vs.core/lazy-force"
 inline vs.core/lazy-bare?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/lazy-run" ["a" "c" "f"] [1 :let "r" [2 :any "no-axiom vs.core/rt-try0"] [3 :if [4 :any "no-axiom vs.core/rt-thrown?"] [5 :any "op do"] [6 :if [7 :any "no-axiom vs.core/lazy-cas!"] [8 :var "r"] [9 :any "no-axiom vs.core/lazy-force"]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -9,5 +9,8 @@ leaf fn 2 "vs.analyzer/native-field-set-form"
 leaf fn 3 "vs.analyzer/vs-analyze"
 leaf fn 4 ".-"
 leaf fn 5 "substring-from"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-set-host-place!" ["form" "scope" "ns" "opts"] [1 :let "target" [2 :any "no-axiom form-nth"] [3 :if [4 :call "vs.analyzer/native-field-place?" [5 :var "target"] [6 :var "ns"]] [7 :call "vs.analyzer/vs-analyze" [8 :call "vs.analyzer/native-field-set-form" [9 :var "target"] [10 :any "no-axiom form-nth"]] [11 :var "scope"] [12 :var "ns"] [13 :var "opts"]] [14 :let "val" [15 :call "vs.analyzer/vs-analyze" [16 :any "no-axiom form-nth"] [17 :var "scope"] [18 :var "ns"] [19 :var "opts"]] [20 :if [21 :let "and__0" [22 :any "no-axiom form-list?"] [23 :if [24 :var "and__0"] [25 :let "and__1" [26 :any "no-axiom reader-symbol?"] [27 :if [28 :var "and__1"] [29 :any "no-axiom string-starts-with?"] [30 :var "and__1"]]] [31 :var "and__0"]]] [32 :call "vs.analyzer/make-set-bang-node" [33 :call "vs.analyzer/make-interop-prop-node" [34 :any "no-axiom substring-from"] [35 :call "vs.analyzer/vs-analyze" [36 :any "no-axiom form-nth"] [37 :var "scope"] [38 :var "ns"] [39 :var "opts"]]] [40 :var "val"]] [41 :call "vs.analyzer/make-set-bang-node" [42 :call "vs.analyzer/vs-analyze" [43 :var "target"] [44 :var "scope"] [45 :var "ns"] [46 :var "opts"]] [47 :var "val"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

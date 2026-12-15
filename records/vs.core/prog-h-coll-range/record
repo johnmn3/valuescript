@@ -21,5 +21,8 @@ leaf clo-c4f6e4e58974679e 0 "vs.core/prog-h-lzrange"
 leaf clo-549dfdf399f40f41 0 "vs.core/rt-accnew"
 leaf clo-549dfdf399f40f41 1 "vs.core/rt-seq-mark"
 leaf clo-549dfdf399f40f41 2 "vs.core/rt-accpush"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-coll-range" ["a" "b" "s"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/rt-list0"] [6 :any "no-axiom vs.core/lazy-seq-named"]] [7 :let "n" [8 :any "no-axiom vs.core/rt-range-n"] [9 :if [10 :any "no-axiom >"] [11 :any "no-axiom vs.core/prog-h-range-seq"] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/rt-list0"] [15 :any "no-axiom vs.core/prog-h-range-seq"]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

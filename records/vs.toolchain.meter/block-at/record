@@ -2,31 +2,30 @@ vs-record 1
 name vs.toolchain.meter/block-at
 source src/vs/toolchain/meter.vs
 span sha256:598d618ac1bea79c97fe3230f336de3b7cdfa92c8ad50f3252de21a2e62a7cb0 580
-module fn fn.wasm sha256:cccd5c0b9737823db867134528ced6cc2d67646e3f1ef9d0f32edcb9efe49c57 1715 kind=1
+module fn fn.wasm sha256:40e08813973a568553c8a1ca836cef10dca95ca494882f967869a01467349d16 1658 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.toolchain.meter/op-key-at"
-leaf fn 2 "vs.meter.schedule/sigma-v1"
-leaf fn 3 "lookup-value"
-leaf fn 4 "\x02:s0"
-leaf fn 5 "get"
-leaf fn 6 "vs.toolchain.meter/instr-end"
-leaf fn 7 "\x02:op"
-leaf fn 8 "\x02:at"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "vs.toolchain.meter: "
-leaf fn 11 "an operator outside \xcf\x83 v1"
-leaf fn 12 "str"
-leaf fn 13 "\x02:vs.meter/refused"
-leaf fn 14 "\x02:why"
-leaf fn 15 "assoc"
-leaf fn 16 "ex-info"
-leaf fn 17 "throw-error"
-leaf fn 18 "less-than"
-leaf fn 19 "greater-than"
-leaf fn 20 "a body that does not walk to its end"
-leaf fn 21 "nth"
-leaf fn 22 "vs.toolchain.meter/splits?"
-inline vs.meter.schedule/cost
+leaf fn 2 "vs.meter.schedule/cost"
+leaf fn 3 "vs.toolchain.meter/instr-end"
+leaf fn 4 "\x02:op"
+leaf fn 5 "\x02:at"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "vs.toolchain.meter: "
+leaf fn 8 "an operator outside \xcf\x83 v1"
+leaf fn 9 "str"
+leaf fn 10 "\x02:vs.meter/refused"
+leaf fn 11 "\x02:why"
+leaf fn 12 "assoc"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "less-than"
+leaf fn 16 "greater-than"
+leaf fn 17 "a body that does not walk to its end"
+leaf fn 18 "nth"
+leaf fn 19 "vs.toolchain.meter/splits?"
 inline vs.toolchain.meter/refuse
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/block-at" ["bs" "p" "e"] [1 :loop [["q" [2 :var "p"]] ["fee" [3 :const 0]]] [4 :if [5 :any "no-axiom >="] [6 :any "vector-items"] [7 :let "k" [8 :call "vs.toolchain.meter/op-key-at" [9 :var "bs"] [10 :var "q"]] [11 :let "c" [12 :call "vs.meter.schedule/cost" [13 :var "k"]] [14 :let "r" [15 :call "vs.toolchain.meter/instr-end" [16 :var "bs"] [17 :var "q"]] [18 :any "op do"]]]]]]]
+cost none :any 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

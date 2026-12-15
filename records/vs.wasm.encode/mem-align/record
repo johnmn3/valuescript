@@ -4,5 +4,8 @@ source src/vs/wasm/encode.vs
 span sha256:4c6c84f1203b61d06953404e2282c36081196f7e059a9e0930b9d0355869583f 272
 module fn fn.wasm sha256:f73579c4296d2c0d580eaa641d520385169f556f9e00e8ebb700354016cf34f4 2033 kind=1
 leaf fn 0 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/mem-align" ["op"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom ="] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom ="] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :let "or__3" [18 :any "no-axiom ="] [19 :if [20 :var "or__3"] [21 :var "or__3"] [22 :let "or__4" [23 :any "no-axiom ="] [24 :if [25 :var "or__4"] [26 :var "or__4"] [27 :let "or__5" [28 :any "no-axiom ="] [29 :if [30 :var "or__5"] [31 :var "or__5"] [32 :any "no-axiom ="]]]]]]]]]]]]] [33 :const 2] [34 :if [35 :let "or__0" [36 :any "no-axiom ="] [37 :if [38 :var "or__0"] [39 :var "or__0"] [40 :let "or__1" [41 :any "no-axiom ="] [42 :if [43 :var "or__1"] [44 :var "or__1"] [45 :let "or__2" [46 :any "no-axiom ="] [47 :if [48 :var "or__2"] [49 :var "or__2"] [50 :any "no-axiom ="]]]]]]] [51 :const 3] [52 :if [53 :let "or__0" [54 :any "no-axiom ="] [55 :if [56 :var "or__0"] [57 :var "or__0"] [58 :let "or__1" [59 :any "no-axiom ="] [60 :if [61 :var "or__1"] [62 :var "or__1"] [63 :let "or__2" [64 :any "no-axiom ="] [65 :if [66 :var "or__2"] [67 :var "or__2"] [68 :let "or__3" [69 :any "no-axiom ="] [70 :if [71 :var "or__3"] [72 :var "or__3"] [73 :let "or__4" [74 :any "no-axiom ="] [75 :if [76 :var "or__4"] [77 :var "or__4"] [78 :any "no-axiom ="]]]]]]]]]]] [79 :const 1] [80 :const 0]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

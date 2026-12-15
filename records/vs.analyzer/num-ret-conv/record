@@ -15,5 +15,8 @@ leaf fn 8 "double"
 leaf fn 9 "unchecked-double"
 leaf fn 10 "vs.analyzer/reader-symbol-meta"
 inline vs.analyzer/num-hint-conv
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/num-ret-conv" ["param-vec" "fn-sym" "ns"] [1 :if [2 :call "vs.analyzer/num-ns?" [3 :var "ns"]] [4 :let "m" [5 :any "op interop-prop"] [6 :let "a" [7 :if [8 :var "m"] [9 :call "vs.analyzer/num-hint-conv" [10 :call "vs.analyzer-scope/meta-get" [11 :var "m"] [12 :const :other]]] [13 :const nil]] [14 :if [15 :var "a"] [16 :var "a"] [17 :if [18 :var "fn-sym"] [19 :let "sm" [20 :call "vs.analyzer/reader-symbol-meta" [21 :var "fn-sym"]] [22 :if [23 :var "sm"] [24 :call "vs.analyzer/num-hint-conv" [25 :call "vs.analyzer-scope/meta-get" [26 :var "sm"] [27 :const :other]]] [28 :const nil]]] [29 :const nil]]]]] [30 :const nil]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

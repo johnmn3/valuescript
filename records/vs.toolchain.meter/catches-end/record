@@ -6,5 +6,8 @@ module fn fn.wasm sha256:bc15792cc777a2d145575fc2cd95eedbfd57be6649ada65ee1f2b6a
 leaf fn 0 "nth"
 leaf fn 1 "vs.toolchain.meter/leb-end"
 inline vs.toolchain.meter/uleb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/catches-end" ["bs" "p"] [1 :let "m" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "p"]] [5 :loop [["i" [6 :const 0]] ["p'1" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "p"]]]] [10 :if [11 :any "no-axiom <"] [12 :let "kk" [13 :any "no-axiom nth"] [14 :let "q" [15 :call "vs.toolchain.meter/leb-end" [16 :var "bs"] [17 :any "no-axiom +"]] [18 :recur [19 :any "no-axiom +"] [20 :if [21 :any "no-axiom <"] [22 :call "vs.toolchain.meter/leb-end" [23 :var "bs"] [24 :var "q"]] [25 :var "q"]]]]] [26 :var "p'1"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

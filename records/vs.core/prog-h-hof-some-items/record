@@ -10,5 +10,8 @@ leaf fn 3 "vs.core/rt-hof-at"
 leaf fn 4 "vs.core/rt-call1"
 leaf fn 5 "vs.core/rt-truthy?"
 leaf fn 6 "vs.core/rt-nil"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-hof-some-items" ["f" "c" "every"] [1 :let "it" [2 :any "no-axiom vs.core/rt-lix"] [3 :let "n" [4 :any "no-axiom vs.core/rt-hof-len"] [5 :loop [["hi" [6 :const 0]] ["lo" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "r" [11 :any "no-axiom vs.core/rt-call1"] [12 :if [13 :any "no-axiom vs.core/rt-truthy?"] [14 :if [15 :var "every"] [16 :recur [17 :if [18 :any "no-axiom <"] [19 :var "hi"] [20 :any "no-axiom +"]] [21 :if [22 :any "no-axiom <"] [23 :any "no-axiom +"] [24 :const 0]]] [25 :var "r"]] [26 :if [27 :var "every"] [28 :const :other] [29 :recur [30 :if [31 :any "no-axiom <"] [32 :var "hi"] [33 :any "no-axiom +"]] [34 :if [35 :any "no-axiom <"] [36 :any "no-axiom +"] [37 :const 0]]]]]] [38 :if [39 :var "every"] [40 :const :other] [41 :any "no-axiom vs.core/rt-nil"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

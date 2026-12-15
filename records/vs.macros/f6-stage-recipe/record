@@ -23,5 +23,8 @@ leaf fn 16 "vs.macros/f6-stage-recipe"
 leaf fn 17 "sequential"
 inline vs.macros/-val-eq
 inline vs.macros/f6-sym-named?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/f6-stage-recipe" ["stage"] [1 :if [2 :call "vs.form-runtime/isList" [3 :var "stage"]] [4 :let "h" [5 :call "vs.macros/-fnth" [6 :var "stage"] [7 :const 0]] [8 :if [9 :call "vs.macros/f6-sym-named?" [10 :var "h"] [11 :const :other]] [12 :const :other] [13 :if [14 :call "vs.macros/f6-sym-named?" [15 :var "h"] [16 :const :other]] [17 :const :other] [18 :if [19 :call "vs.macros/f6-sym-named?" [20 :var "h"] [21 :const :other]] [22 :const :other] [23 :if [24 :call "vs.macros/f6-sym-named?" [25 :var "h"] [26 :const :other]] [27 :const :other] [28 :if [29 :call "vs.macros/f6-sym-named?" [30 :var "h"] [31 :const :other]] [32 :const :other] [33 :if [34 :call "vs.macros/f6-sym-named?" [35 :var "h"] [36 :const :other]] [37 :const :other] [38 :if [39 :call "vs.macros/f6-sym-named?" [40 :var "h"] [41 :const :other]] [42 :const :other] [43 :if [44 :call "vs.macros/f6-sym-named?" [45 :var "h"] [46 :const :other]] [47 :let "n" [48 :call "vs.form-runtime/formCount" [49 :var "stage"]] [50 :loop [["i" [51 :const 1]] ["r" [52 :const :other]]] [53 :if [54 :any "no-axiom <"] [55 :let "sr" [56 :call "vs.macros/f6-stage-recipe" [57 :call "vs.macros/-fnth" [58 :var "stage"] [59 :var "i"]]] [60 :if [61 :call "vs.macros/-val-eq" [62 :var "sr"] [63 :const :other]] [64 :const :other] [65 :if [66 :call "vs.macros/-val-eq" [67 :var "sr"] [68 :const :other]] [69 :recur [70 :any "no-axiom +"] [71 :const :other]] [72 :recur [73 :any "no-axiom +"] [74 :var "r"]]]]] [75 :var "r"]]]] [76 :const :other]]]]]]]]]] [77 :const :other]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

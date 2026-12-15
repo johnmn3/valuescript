@@ -13,5 +13,8 @@ leaf fn 6 "nth"
 leaf fn 7 "vs.jit-wasm/w5-rng-counter-trips"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rng-loop-trips" ["node" "env" "slots" "cur" "j" "ec"] [1 :let "nb" [2 :call "vs.jit-wasm/-vcount" [3 :var "cur"]] [4 :loop [["c" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :let "and__0" [10 :any "no-axiom not"] [11 :if [12 :var "and__0"] [13 :any "no-axiom not"] [14 :var "and__0"]]] [15 :let "and__0" [16 :call "vs.jit-wasm/w5-rng-counter-trips" [17 :var "node"] [18 :var "env"] [19 :var "slots"] [20 :var "cur"] [21 :var "c"] [22 :var "ec"]] [23 :if [24 :any "no-axiom nil?"] [25 :recur [26 :any "no-axiom inc"]] [27 :var "and__0"]]] [28 :recur [29 :any "no-axiom inc"]]] [30 :const nil]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

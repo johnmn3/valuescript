@@ -4,5 +4,8 @@ source src/vs/reader.vs
 span sha256:16128726692b88dc3152e936fbda1d406dcb0a295d25c88c79781fa64bd83b33 33
 module value value.wasm sha256:d69fd2e7f41579ba30e1c56e7027defa4b07ebbe841c885bc69fedb8d4d2e102 329 kind=2
 leaf value 0 "0123456789"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/vs-digit-chars" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,5 +3,14 @@ name vs.jit.wasm-builder/ty-f32
 source src/vs/jit/wasm_builder.vs
 span sha256:c450d3a99ac528eb8d715aa65a54071430381bbb8381a31439db8405169756b2 21
 module fn fn.wasm sha256:79a4856efffc00765605c3f461fbcb73c8d2a0af78780b93159cf4c695dc30f0 316 kind=1
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/ty-f32" [] [1 :const 125]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

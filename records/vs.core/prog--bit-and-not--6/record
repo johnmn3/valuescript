@@ -4,5 +4,8 @@ source src/vs/core.vs
 span sha256:0d654dd2532518138124d5b776e116356cc4a6a3cb82314798d32b1ad4d94ee6 168
 module fn fn.wasm sha256:4eec2b6b392108c1a2c288ab22bf37b542f2f01a3166b4864985da6d85fd8b10 385 kind=1
 leaf fn 0 "vs.core/prog--bit-and-not--2"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--bit-and-not--6" ["a" "b" "c" "d" "e" "f"] [1 :any "no-axiom vs.core/prog--bit-and-not--2"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

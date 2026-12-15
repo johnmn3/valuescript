@@ -5,5 +5,8 @@ span sha256:22b737f48729c189b7d99becffa9441e79f45407c56a77e193861310a570dc64 69
 module fn fn.wasm sha256:c7b4c5494750035da7796325eef89ba79efc4d625ca5a4f061833d1d780c5176 407 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/prog-h-cs-case"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/char-upper-case" ["s"] [1 :any "no-axiom vs.core/prog-h-cs-case"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -10,5 +10,8 @@ leaf fn 3 "charCodeAt"
 leaf fn 4 "values-equal"
 leaf fn 5 "less-than"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/vs-named-char-match?" ["reader" "name"] [1 :let "n" [2 :any "op interop-prop"] [3 :if [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :any "no-axiom ="] [10 :recur [11 :any "no-axiom +"]] [12 :const :other]] [13 :const :other]]] [14 :let "i" [15 :call "vs.reader/cursor-peek-byte" [16 :var "reader"] [17 :var "n"]] [18 :let "or__0" [19 :any "no-axiom <"] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :let "or__1" [24 :any "no-axiom ="] [25 :if [26 :var "or__1"] [27 :var "or__1"] [28 :let "or__2" [29 :any "no-axiom ="] [30 :if [31 :var "or__2"] [32 :var "or__2"] [33 :let "or__3" [34 :any "no-axiom ="] [35 :if [36 :var "or__3"] [37 :var "or__3"] [38 :let "or__4" [39 :any "no-axiom ="] [40 :if [41 :var "or__4"] [42 :var "or__4"] [43 :let "or__5" [44 :any "no-axiom ="] [45 :if [46 :var "or__5"] [47 :var "or__5"] [48 :let "or__6" [49 :any "no-axiom ="] [50 :if [51 :var "or__6"] [52 :var "or__6"] [53 :let "or__7" [54 :any "no-axiom ="] [55 :if [56 :var "or__7"] [57 :var "or__7"] [58 :let "or__8" [59 :any "no-axiom ="] [60 :if [61 :var "or__8"] [62 :var "or__8"] [63 :let "or__9" [64 :any "no-axiom ="] [65 :if [66 :var "or__9"] [67 :var "or__9"] [68 :any "no-axiom ="]]]]]]]]]]]]]]]]]]]]]] [69 :const :other]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

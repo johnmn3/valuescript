@@ -3,5 +3,8 @@ name vs.jit-wasm/anode-tk-binding
 source src/vs/jit_wasm.vs
 span sha256:0b6a0a3c17329748f8333cc34da0efa5ea109cc8c63f0cede0a05a09672c7647 69
 module fn fn.wasm sha256:a4f370fceaa5756400fc34a5992370a71b08852317bda8e6eeb94fd72d2798f2 333 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/anode-tk-binding" [] [1 :any "no-axiom bit-or"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -13,5 +13,8 @@ leaf fn 6 "vs.meter.schedule/canon-word"
 leaf fn 7 "str"
 leaf fn 8 "vs.toolchain.sha256/hex"
 inline vs.meter.schedule/schedule-id-under
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/schedule-id" [] [1 :call "vs.meter.schedule/schedule-id-under" [2 :any "op var"] [3 :any "op var"]]]
+cost none :any 2
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

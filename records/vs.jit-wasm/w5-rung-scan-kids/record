@@ -10,5 +10,8 @@ leaf fn 3 "vs.jit-wasm/w5-rung-scan"
 leaf fn 4 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 5 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 6 "vs.jit-wasm/ir-count"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rung-scan-kids" ["node" "tk" "mode"] [1 :let "nn" [2 :call "vs.jit-wasm/w7i-node-ref-count" [3 :var "tk"]] [4 :let "hit" [5 :loop [["hit" [6 :const 0]]] [7 :if [8 :any "no-axiom >="] [9 :const :other] [10 :let "c" [11 :call "vs.jit-wasm/ir-get" [12 :var "node"] [13 :call "vs.jit-wasm/w7i-node-ref" [14 :var "tk"] [15 :var "hit"]]] [16 :if [17 :any "no-axiom nil?"] [18 :recur [19 :any "no-axiom inc"]] [20 :if [21 :call "vs.jit-wasm/w5-rung-scan" [22 :var "c"] [23 :var "mode"]] [24 :const :other] [25 :recur [26 :any "no-axiom inc"]]]]]]] [27 :if [28 :var "hit"] [29 :const :other] [30 :let "c" [31 :call "vs.jit-wasm/w7i-seq-ref-count" [32 :var "tk"]] [33 :loop [["i" [34 :const 0]]] [35 :if [36 :any "no-axiom >="] [37 :const :other] [38 :let "c'1" [39 :call "vs.jit-wasm/ir-get" [40 :var "node"] [41 :call "vs.jit-wasm/w7i-seq-ref" [42 :var "tk"] [43 :var "i"]]] [44 :if [45 :any "no-axiom nil?"] [46 :recur [47 :any "no-axiom inc"]] [48 :let "k" [49 :call "vs.jit-wasm/ir-count" [50 :var "c'1"]] [51 :let "h" [52 :loop [["h" [53 :const 0]]] [54 :if [55 :any "no-axiom >="] [56 :const :other] [57 :if [58 :call "vs.jit-wasm/w5-rung-scan" [59 :call "vs.jit-wasm/ir-nth" [60 :var "c'1"] [61 :var "h"]] [62 :var "mode"]] [63 :const :other] [64 :recur [65 :any "no-axiom inc"]]]]] [66 :if [67 :var "h"] [68 :const :other] [69 :recur [70 :any "no-axiom inc"]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

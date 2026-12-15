@@ -9,5 +9,8 @@ leaf fn 2 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 3 "values-equal"
 leaf fn 4 "slot"
 inline vs.jit-wasm/ir-count
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w9-sole-param-slot" ["f"] [1 :let "ps" [2 :call "vs.jit-wasm/ir-get" [3 :var "f"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :call "vs.jit-wasm/ir-get" [8 :call "vs.jit-wasm/ir-nth" [9 :var "ps"] [10 :const 0]] [11 :const :other]] [12 :const -1]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

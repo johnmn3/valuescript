@@ -11,5 +11,8 @@ leaf fn 4 "vs.analyzer/reader-form-meta-form"
 leaf fn 5 "vs.analyzer/quote-meta-nested?"
 inline vs.analyzer/quote-meta-coll?
 inline vs.analyzer/quote-meta-own?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/quote-meta-nested?" ["x"] [1 :if [2 :call "vs.analyzer/quote-meta-coll?" [3 :var "x"]] [4 :let "n" [5 :any "no-axiom form-count"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "e" [11 :any "no-axiom form-nth"] [12 :if [13 :let "or__0" [14 :call "vs.analyzer/quote-meta-own?" [15 :var "e"]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :call "vs.analyzer/quote-meta-nested?" [20 :var "e"]]]] [21 :const :other] [22 :recur [23 :any "no-axiom +"]]]] [24 :const :other]]]] [25 :const :other]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

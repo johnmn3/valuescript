@@ -4,5 +4,14 @@ source src/vs/core.vs
 span sha256:c7775dcf20f3ea7c76fab6088a394a3374a53ecea8be438f5b3124f2e4d88cf2 44
 module fn fn.wasm sha256:8b3c02ea5155bfdeaf1b18a77f31d94a4bf1df33319f1dee553877e85f8e4bc9 335 kind=1
 leaf fn 0 "vs.core/LineView"
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/line-view-qname" [] [1 :const :other]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

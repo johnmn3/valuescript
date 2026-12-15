@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-infer-def!
 source src/vs/analyzer.vs
 span sha256:45a7db20b9edec7a004fd179f7a000ad41dfc9ea4a7f400b3a2d8b8dadd75d02 1360
-module fn fn.wasm sha256:02a9589d9443aec0207238d978279bdbbdc385531aae945126a0fc1d6c4cee59 6146 kind=1
+module fn fn.wasm sha256:f6b2b02dda310c5a438e674b945a1a12a9924f8522679396b15a380f8e861334 6193 kind=1
 module clo-61b6fae35e7c2bf0 clo-61b6fae35e7c2bf0.wasm sha256:2608d1be2cf39817fe0292e2c39365662b5cc148ce5e5dc91bf471784f88eb70 400 kind=1 cid=clo-61b6fae35e7c2bf0 capc=0 argc=2
 leaf fn 0 "name"
 leaf fn 1 "/"
@@ -55,19 +55,20 @@ leaf fn 47 "vs.analyzer/ty-expr-cs"
 leaf fn 48 "vs.analyzer/ty-cs-inst"
 leaf fn 49 "vs.analyzer/ty-resolve-calls!"
 leaf fn 50 "vs.analyzer/ty-generalize"
-leaf fn 51 ":dynamic"
-leaf fn 52 "\x02:dyn"
-leaf fn 53 "vs.analyzer/ty-frames"
-leaf fn 54 "clo-61b6fae35e7c2bf0"
-leaf fn 55 "reduce"
-leaf fn 56 "vs.analyzer/ty-trace-mode"
-leaf fn 57 "VS_TYPES_TRACE"
-leaf fn 58 "System/getenv"
-leaf fn 59 "1"
-leaf fn 60 "VS_TYPES_TRACE "
-leaf fn 61 " "
-leaf fn 62 " 0"
-leaf fn 63 "println"
+leaf fn 51 "vs.core/rt-drop-own"
+leaf fn 52 ":dynamic"
+leaf fn 53 "\x02:dyn"
+leaf fn 54 "vs.analyzer/ty-frames"
+leaf fn 55 "clo-61b6fae35e7c2bf0"
+leaf fn 56 "reduce"
+leaf fn 57 "vs.analyzer/ty-trace-mode"
+leaf fn 58 "VS_TYPES_TRACE"
+leaf fn 59 "System/getenv"
+leaf fn 60 "1"
+leaf fn 61 "VS_TYPES_TRACE "
+leaf fn 62 " "
+leaf fn 63 " 0"
+leaf fn 64 "println"
 leaf clo-61b6fae35e7c2bf0 0 "nth"
 leaf clo-61b6fae35e7c2bf0 1 "vs.analyzer/ty-slot-texts"
 leaf clo-61b6fae35e7c2bf0 2 "assoc"
@@ -81,5 +82,8 @@ inline vs.analyzer/ty-solve-entry
 inline vs.analyzer/ty-starts?
 inline vs.analyzer/ty-text
 inline vs.analyzer/ty-trace?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-infer-def!" ["d" "nsc" "flags" "proto"] [1 :let "name" [2 :call "vs.analyzer/ty-qualify" [3 :any "op interop-prop"] [4 :var "nsc"]] [5 :let "init" [6 :call "vs.analyzer/ty-node" [7 :any "op interop-prop"]] [8 :let "fl" [9 :let "fl" [10 :any "no-axiom get"] [11 :if [12 :any "no-axiom nil?"] [13 :let "hn" [14 :any "no-axiom get"] [15 :if [16 :any "no-axiom nil?"] [17 :op "vector" []] [18 :var "hn"]]] [19 :var "fl"]]] [20 :let "hn" [21 :if [22 :if [23 :any "no-axiom some?"] [24 :any "no-axiom ="] [25 :const :other]] [26 :call "vs.analyzer/ty-var-name" [27 :call "vs.analyzer/ty-node" [28 :any "op interop-prop"]]] [29 :const nil]] [30 :if [31 :any "no-axiom ="] [32 :const 0] [33 :if [34 :call "vs.analyzer/ty-in?" [35 :var "fl"] [36 :const :other]] [37 :any "op do"] [38 :if [39 :if [40 :any "no-axiom some?"] [41 :call "vs.analyzer/ty-starts?" [42 :var "hn"] [43 :const :other]] [44 :const :other]] [45 :any "op do"] [46 :let "cs" [47 :any "op do"] [48 :let "res" [49 :call "vs.analyzer/ty-solve-entry" [50 :var "cs"]] [51 :let "dyn" [52 :call "vs.analyzer/ty-in?" [53 :var "fl"] [54 :const :other]] [55 :let "lu__retf717410198_0" [56 :any "op do"] [57 :any "op do"]]]]]]]]]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -6,5 +6,8 @@ module fn fn.wasm sha256:5e5dea20786904968d9eabf0db38c3375c60b7c4f2d4699952b8c84
 leaf fn 0 "vs.analyzer/text-chars-ns?"
 leaf fn 1 "vs.analyzer/cljs-lowering?"
 leaf fn 2 "vs.core/rt-litkind"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/quote-num-kind" ["x" "ns"] [1 :if [2 :let "and__0" [3 :call "vs.analyzer/text-chars-ns?" [4 :var "ns"]] [5 :if [6 :var "and__0"] [7 :any "no-axiom not"] [8 :var "and__0"]]] [9 :any "no-axiom vs.core/rt-litkind"] [10 :const 0]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

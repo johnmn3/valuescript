@@ -4,5 +4,8 @@ source src/vs/jit_wasm.vs
 span sha256:a50724b1fde4c5f444fa4dbf363bb282addf8bd843228370f24e4d7ddcd3f623 70
 module fn fn.wasm sha256:c19d52a0ecb2d5ddb87816035c6c81349cf06a99aa63ca8f927f38e1f1cc2a10 369 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-fr" ["irfn" "env0" "env" "sc" "lbytes"] [1 :any "vector-items"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

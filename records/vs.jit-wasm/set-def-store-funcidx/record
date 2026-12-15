@@ -4,5 +4,8 @@ source src/vs/jit_wasm.vs
 span sha256:96c63f52c22fb0a6b025bb263db86cc0ff8bf897aec04fe1ca92adb4479c6e85 97
 module fn fn.wasm sha256:3eff8b023b1ecc17944b821340395a5b7f41cd4b8fd088a9999b285f687af0b8 546 kind=1
 leaf fn 0 "_wbSlab"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/set-def-store-funcidx" ["mb" "idx"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

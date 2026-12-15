@@ -3,5 +3,8 @@ name vs.macros/f6-abs
 source src/vs/macros.vs
 span sha256:14b1f1b54a3e256333304206c1e7d56c692c2d8e1bcd3afb4e3dbe48f9afacb9 42
 module fn fn.wasm sha256:ad2a659d0f7e7f333272792a94172c0972c37c78ee92839ee033e26fe30457e3 456 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/f6-abs" ["x"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom -"] [4 :var "x"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -13,5 +13,8 @@ leaf fn 6 "vs.macros/-fnth"
 leaf fn 7 "vs.macros/-f1-has-recur?"
 inline vs.macros/-coll-form?
 inline vs.macros/-val-eq
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-f1-has-recur?" ["f"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :call "vs.macros/-val-eq" [6 :any "no-axiom reader-symbol-name"] [7 :const :other]] [8 :const :other]] [9 :if [10 :call "vs.macros/-coll-form?" [11 :var "f"]] [12 :let "n" [13 :call "vs.form-runtime/formCount" [14 :var "f"]] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :if [20 :call "vs.macros/-f1-has-recur?" [21 :call "vs.macros/-fnth" [22 :var "f"] [23 :var "i"]]] [24 :const :other] [25 :recur [26 :any "no-axiom +"]]] [27 :const :other]]]] [28 :const :other]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

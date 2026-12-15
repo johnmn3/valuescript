@@ -19,5 +19,8 @@ leaf fn 12 "rt-var-of-fn"
 leaf fn 13 "rt-var-of"
 leaf fn 14 "vs.analyzer/accumulator-2"
 leaf fn 15 "vs.analyzer/vs-analyze"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-var-of" ["form" "scope" "ns" "opts"] [1 :let "var-sym" [2 :any "no-axiom form-nth"] [3 :if [4 :any "no-axiom not"] [5 :const nil] [6 :let "v-name" [7 :any "no-axiom reader-symbol-name"] [8 :let "fn-def?" [9 :let "fn-def?" [10 :any "no-axiom nil?"] [11 :if [12 :var "fn-def?"] [13 :let "routed" [14 :any "no-axiom not"] [15 :if [16 :var "routed"] [17 :let "and__2" [18 :any "no-axiom not"] [19 :if [20 :var "and__2"] [21 :let "and__3" [22 :call "vs.analyzer-scope/nsc-defs-has?" [23 :var "ns"] [24 :var "v-name"]] [25 :if [26 :var "and__3"] [27 :any "no-axiom not"] [28 :var "and__3"]]] [29 :var "and__2"]]] [30 :var "routed"]]] [31 :var "fn-def?"]]] [32 :let "routed" [33 :call "vs.analyzer/var-routed-name" [34 :var "var-sym"] [35 :var "ns"]] [36 :call "vs.analyzer/vs-analyze" [37 :if [38 :var "routed"] [39 :call "vs.analyzer/make-list" [40 :call "vs.analyzer/accumulator-3" [41 :call "vs.reader-host/sym" [42 :const :other] [43 :const :other]] [44 :call "vs.analyzer/var-read-name" [45 :var "var-sym"] [46 :var "ns"]] [47 :var "routed"]]] [48 :call "vs.analyzer/make-list" [49 :call "vs.analyzer/accumulator-2" [50 :call "vs.reader-host/sym" [51 :if [52 :var "fn-def?"] [53 :const :other] [54 :const :other]] [55 :const :other]] [56 :call "vs.analyzer/var-read-name" [57 :var "var-sym"] [58 :var "ns"]]]]] [59 :var "scope"] [60 :var "ns"] [61 :var "opts"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

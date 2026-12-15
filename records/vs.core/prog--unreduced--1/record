@@ -2,11 +2,14 @@ vs-record 1
 name vs.core/prog--unreduced--1
 source src/vs/core.vs
 span sha256:d445a565898de29d7de986459390503beeda0df4c01691d834d32864b06fa9d6 80
-module fn fn.wasm sha256:818d6977a76f36619e10480255c2f724dc4a7437195ca6e133075b58b8d2158a 1271 kind=1
+module fn fn.wasm sha256:eebf2c9cfa73bd80bb4d64210dd12e9eddeb2b8da6486e3519da153b7244234f 1279 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-kroot?"
 leaf fn 3 "vs.core/num-long"
 inline vs.core/prog-h-reduced?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--unreduced--1" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-reduced?"] [3 :any "no-axiom vs.core/frame-slot-offset"] [4 :var "x"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

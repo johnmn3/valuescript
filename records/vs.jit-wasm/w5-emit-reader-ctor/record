@@ -16,5 +16,8 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-reader-ctor" ["mb" "node" "env" "name" "rdcbase"] [1 :let "kwfi" [2 :var "rdcbase"] [3 :let "wsfi" [4 :any "no-axiom +"] [5 :let "wdfi" [6 :any "no-axiom +"] [7 :let "argc" [8 :call "vs.jit-wasm/ir-call-argc" [9 :var "node"]] [10 :let "a0" [11 :call "vs.jit-wasm/call-arg" [12 :var "node"] [13 :const 0]] [14 :if [15 :any "no-axiom ="] [16 :any "op do"] [17 :if [18 :any "no-axiom ="] [19 :any "op do"] [20 :any "op do"]]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

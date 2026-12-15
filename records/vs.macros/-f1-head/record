@@ -22,5 +22,8 @@ inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-val-eq
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-f1-head" ["cx" "body" "exit"] [1 :let "kinds" [2 :call "vs.macros/-fnth" [3 :var "cx"] [4 :const 0]] [5 :let "sts" [6 :call "vs.macros/-f1-sts" [7 :var "cx"]] [8 :let "n" [9 :call "vs.form-runtime/formCount" [10 :var "kinds"]] [11 :loop [["j" [12 :const 0]] ["b" [13 :var "body"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :if [19 :call "vs.macros/-val-eq" [20 :call "vs.macros/-fnth" [21 :var "kinds"] [22 :var "j"]] [23 :const :other]] [24 :call "vs.macros/-list4" [25 :call "vs.macros/-sym" [26 :const :other]] [27 :call "vs.macros/-list3" [28 :call "vs.macros/-sym" [29 :const :other]] [30 :call "vs.macros/-fnth" [31 :var "sts"] [32 :call "vs.macros/-f1-st-pos" [33 :var "kinds"] [34 :var "j"]]] [35 :call "vs.macros/-fnth" [36 :call "vs.macros/-fnth" [37 :var "cx"] [38 :const 1]] [39 :any "no-axiom +"]]] [40 :var "b"] [41 :var "exit"]] [42 :var "b"]]] [43 :var "b"]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

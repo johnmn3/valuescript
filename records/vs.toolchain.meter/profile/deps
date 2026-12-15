@@ -9,6 +9,7 @@ filter
 get
 nth
 pop
+vs.core/rt-drop-own
 vs.core/rt-supersede
 vs.macros/and-core
 vs.macros/cond-core

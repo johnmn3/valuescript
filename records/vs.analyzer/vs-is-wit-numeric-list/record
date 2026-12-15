@@ -12,5 +12,8 @@ leaf fn 5 "vs.analyzer/wit-name"
 leaf fn 6 "u32"
 leaf fn 7 "s32"
 leaf fn 8 "f64"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-is-wit-numeric-list" ["t"] [1 :if [2 :let "or__0" [3 :any "no-axiom not"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom not"]]] [8 :const :other] [9 :let "or__0" [10 :call "vs.analyzer/wit-item" [11 :var "t"]] [12 :if [13 :let "or__0'1" [14 :any "no-axiom not"] [15 :if [16 :var "or__0'1"] [17 :var "or__0'1"] [18 :any "no-axiom not"]]] [19 :const :other] [20 :let "or__0'1" [21 :call "vs.analyzer/wit-name" [22 :var "or__0"]] [23 :let "or__0'2" [24 :any "no-axiom ="] [25 :if [26 :var "or__0'2"] [27 :var "or__0'2"] [28 :let "or__1" [29 :any "no-axiom ="] [30 :if [31 :var "or__1"] [32 :var "or__1"] [33 :any "no-axiom ="]]]]]]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -24,5 +24,8 @@ inline vs.wasm.encode/fnth
 inline vs.wasm.encode/qual
 inline vs.wasm.encode/strv
 inline vs.wasm.encode/vidx
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/call-imps" ["P"] [1 :let "pns" [2 :any "no-axiom nth"] [3 :let "ci" [4 :any "no-axiom nth"] [5 :let "calls" [6 :any "no-axiom nth"] [7 :let "types" [8 :any "no-axiom nth"] [9 :loop [["i" [10 :const 0]] ["v" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom inc"] [16 :let "s" [17 :any "no-axiom nth"] [18 :let "j" [19 :call "vs.wasm.encode/vidx" [20 :any "no-axiom nth"] [21 :var "s"]] [22 :let "ti" [23 :call "vs.wasm.encode/vidx" [24 :var "types"] [25 :call "vs.wasm.encode/csig" [26 :var "ci"] [27 :var "s"]]] [28 :if [29 :any "no-axiom >="] [30 :let "q" [31 :call "vs.wasm.encode/fnth" [32 :any "no-axiom nth"] [33 :const 1]] [34 :let "m" [35 :any "no-axiom reader-symbol-ns"] [36 :let "f" [37 :any "no-axiom reader-symbol-name"] [38 :any "conj-receiver"]]]] [39 :any "conj-receiver"]]]]]] [40 :var "v"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

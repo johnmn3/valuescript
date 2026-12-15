@@ -29,5 +29,8 @@ inline vs.macros/-sym
 inline vs.macros/-truthy?
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/with-precision-core" ["precision" "rest"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "rest"]] [4 :let "tagged?" [5 :let "tagged?" [6 :any "no-axiom >="] [7 :if [8 :var "tagged?"] [9 :let "rounding" [10 :any "no-axiom reader-keyword?"] [11 :if [12 :var "rounding"] [13 :call "vs.macros/-val-eq" [14 :any "op interop-prop"] [15 :const :other]] [16 :var "rounding"]]] [17 :var "tagged?"]]] [18 :let "rounding" [19 :if [20 :var "tagged?"] [21 :let "rounding" [22 :call "vs.macros/-fnth" [23 :var "rest"] [24 :const 1]] [25 :if [26 :any "no-axiom reader-symbol?"] [27 :any "no-axiom reader-symbol-name"] [28 :any "no-axiom str"]]] [29 :const nil]] [30 :let "body" [31 :if [32 :var "tagged?"] [33 :call "vs.macros/-tail-of" [34 :var "rest"] [35 :const 2]] [36 :var "rest"]] [37 :call "vs.macros/-list4" [38 :call "vs.macros/-sym" [39 :const :other]] [40 :var "precision"] [41 :if [42 :call "vs.macros/-truthy?" [43 :var "rounding"]] [44 :var "rounding"] [45 :const :other]] [46 :call "vs.macros/-list3" [47 :call "vs.macros/-sym" [48 :const :other]] [49 :call "vs.macros/-vec0"] [50 :call "vs.macros/one-or-do" [51 :var "body"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

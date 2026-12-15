@@ -4,5 +4,8 @@ source src/vs/core.vs
 span sha256:78877dd6cb19a669ca492c33f25a805d41d9f01cffa09ad524ac0b100093fede 216
 module fn fn.wasm sha256:b09753a63f0bcfab844f8072a269815a3b6a629dc125d52de48df5fc4d0fb0a8 355 kind=1
 leaf fn 0 "vs.core/def-type-array"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/vs-def-type-array" ["type-def" "count"] [1 :any "no-axiom vs.core/def-type-array"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

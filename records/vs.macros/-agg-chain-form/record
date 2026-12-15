@@ -13,5 +13,8 @@ leaf fn 6 "vs.form-runtime/isList"
 leaf fn 7 "vs.form-runtime/makeList"
 inline vs.macros/-list3
 inline vs.macros/-sym
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-chain-form" ["kinds" "fns" "src"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "kinds"]] [4 :loop [["j" [5 :const 0]] ["acc" [6 :var "src"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :call "vs.macros/-list3" [12 :call "vs.macros/-sym" [13 :call "vs.macros/-fnth" [14 :var "kinds"] [15 :var "j"]]] [16 :call "vs.macros/-fnth" [17 :var "fns"] [18 :var "j"]] [19 :var "acc"]]] [20 :var "acc"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

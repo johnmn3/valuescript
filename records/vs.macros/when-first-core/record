@@ -25,5 +25,8 @@ inline vs.macros/-list2
 inline vs.macros/-throw-err
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/when-first-core" ["bindings" "body"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :call "vs.macros/when-let-core" [6 :call "vs.macros/-vec2" [7 :call "vs.macros/-fnth" [8 :var "bindings"] [9 :const 0]] [10 :call "vs.macros/-list2" [11 :call "vs.macros/-core-sym" [12 :const :other]] [13 :call "vs.macros/-fnth" [14 :var "bindings"] [15 :const 1]]]] [16 :var "body"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

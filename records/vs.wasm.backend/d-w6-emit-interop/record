@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-interop
 source src/vs/wasm/backend.vs
 span sha256:da7d4ade1704f7900c691ebb094873450e3c8828d3d4ae2b9d8039f674be7d9b 2265
-module fn fn.wasm sha256:346faddfcfb0702ef08533fc0c078cb1092ef0388ac1674fd80fb51739dc3703 5646 kind=1
-module clo-cf9718647b2e6ff6 clo-cf9718647b2e6ff6.wasm sha256:83307d90b428cf1153d03fb909f8af8c5ea8fd742a3f45d24e4c70ac20f82fbd 761 kind=1 cid=clo-cf9718647b2e6ff6 capc=3 argc=1
+module fn fn.wasm sha256:cf6ec94c0750f84ac3c7b23bbdafc9f3011cf9cf83f727ad4668d0b0ffe38f1a 5093 kind=1
+module clo-cf9718647b2e6ff6 clo-cf9718647b2e6ff6.wasm sha256:9521a92119e8ce84ccc3d6f7c5bfa69afb057d15cb1249a01baf2973da2c8b60 426 kind=1 cid=clo-cf9718647b2e6ff6 capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "vs.jit-wasm/host-abi"
@@ -31,47 +31,40 @@ leaf fn 23 "vs.jit-wasm/w6-fn-call-method?"
 leaf fn 24 "vs.wasm.backend/d-w6-emit-fn-call-method"
 leaf fn 25 "vs.jit-wasm/-w6noff"
 leaf fn 26 "w6-emit-interop: an un-internable name (the current frame gaps)"
-leaf fn 27 "kind"
-leaf fn 28 "vs.jit-wasm/ir-get"
-leaf fn 29 "vs.jit-wasm/interop-target-is-runtime"
-leaf fn 30 "vs.jit-wasm/-ir-node-block?"
-leaf fn 31 "args"
-leaf fn 32 "vs.jit-wasm/-ir-slab-get"
-leaf fn 33 "vs.jit-wasm/ir-count"
-leaf fn 34 "w6-emit-interop: a runtime-target method past 4 args (the current frame gaps)"
-leaf fn 35 "clo-cf9718647b2e6ff6"
-leaf fn 36 "vs.compiler-utils/form-range"
-leaf fn 37 "vs.jit-wasm/wu-fi-d0"
-leaf fn 38 "vs.jit-wasm/wu-fi-d1"
-leaf fn 39 "vs.jit-wasm/wu-fi-d2"
-leaf fn 40 "vs.jit-wasm/wu-fi-d3"
-leaf fn 41 "vs.jit-wasm/wu-fi-d4"
-leaf fn 42 "vs.compiler-utils/form-conj"
-leaf fn 43 "vs.wasm.backend/callee"
-leaf fn 44 "vs.compiler-utils/dsl-list*"
-leaf fn 45 "vs.wasm.backend/host-type"
-leaf fn 46 "vs.compiler-utils/pair"
-leaf fn 47 "vs.jit-wasm/wh-fi-ig"
-leaf fn 48 "target"
-leaf fn 49 "vs.wasm.backend/d-host-operand-c"
-leaf fn 50 "vs.compiler-utils/dsl-list2"
-leaf fn 51 "vs.wasm.backend/d-w6-emit-wide-method-call"
-leaf fn 52 "vs.jit-wasm/wh-fi-ic0"
-leaf fn 53 "vs.jit-wasm/wh-fi-ic1"
-leaf fn 54 "vs.jit-wasm/wh-fi-ic2"
-leaf fn 55 "vs.compiler-utils/form-concat"
-leaf clo-cf9718647b2e6ff6 0 "vs.jit-wasm/-ir-node-block?"
-leaf clo-cf9718647b2e6ff6 1 "args"
-leaf clo-cf9718647b2e6ff6 2 "vs.jit-wasm/-ir-slab-get"
-leaf clo-cf9718647b2e6ff6 3 "vs.wasm.backend/d-host-operand-c"
-inline vs.jit-wasm/interop-arg
-inline vs.jit-wasm/interop-argc
-inline vs.jit-wasm/ir-interop-kind
-inline vs.jit-wasm/ir-interop-target
+leaf fn 27 "vs.jit-wasm/ir-interop-kind"
+leaf fn 28 "vs.jit-wasm/interop-target-is-runtime"
+leaf fn 29 "vs.jit-wasm/interop-argc"
+leaf fn 30 "w6-emit-interop: a runtime-target method past 4 args (the current frame gaps)"
+leaf fn 31 "clo-cf9718647b2e6ff6"
+leaf fn 32 "vs.compiler-utils/form-range"
+leaf fn 33 "vs.jit-wasm/wu-fi-d0"
+leaf fn 34 "vs.jit-wasm/wu-fi-d1"
+leaf fn 35 "vs.jit-wasm/wu-fi-d2"
+leaf fn 36 "vs.jit-wasm/wu-fi-d3"
+leaf fn 37 "vs.jit-wasm/wu-fi-d4"
+leaf fn 38 "vs.compiler-utils/form-conj"
+leaf fn 39 "vs.wasm.backend/callee"
+leaf fn 40 "vs.compiler-utils/dsl-list*"
+leaf fn 41 "vs.wasm.backend/host-type"
+leaf fn 42 "vs.compiler-utils/pair"
+leaf fn 43 "vs.jit-wasm/wh-fi-ig"
+leaf fn 44 "vs.jit-wasm/ir-interop-target"
+leaf fn 45 "vs.wasm.backend/d-host-operand-c"
+leaf fn 46 "vs.compiler-utils/dsl-list2"
+leaf fn 47 "vs.wasm.backend/d-w6-emit-wide-method-call"
+leaf fn 48 "vs.jit-wasm/wh-fi-ic0"
+leaf fn 49 "vs.jit-wasm/wh-fi-ic1"
+leaf fn 50 "vs.jit-wasm/wh-fi-ic2"
+leaf fn 51 "vs.compiler-utils/form-concat"
+leaf clo-cf9718647b2e6ff6 0 "vs.jit-wasm/interop-arg"
+leaf clo-cf9718647b2e6ff6 1 "vs.wasm.backend/d-host-operand-c"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-w6-emit-interop" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "uni" [5 :call "vs.jit-wasm/uni-flag" [6 :var "mb"]] [7 :if [8 :any "no-axiom not"] [9 :call "vs.wasm.backend/gap!" [10 :const :other]] [11 :if [12 :let "and__0" [13 :var "uni"] [14 :if [15 :var "and__0"] [16 :any "no-axiom >="] [17 :var "and__0"]]] [18 :call "vs.wasm.backend/d-w6-emit-uni-map" [19 :var "cx"] [20 :var "node"] [21 :var "env"]] [22 :if [23 :let "and__0" [24 :var "uni"] [25 :if [26 :var "and__0"] [27 :any "no-axiom >="] [28 :var "and__0"]]] [29 :call "vs.wasm.backend/d-w6-emit-uni-reduce" [30 :var "cx"] [31 :var "node"] [32 :var "env"]] [33 :if [34 :let "and__0" [35 :var "uni"] [36 :if [37 :var "and__0"] [38 :any "no-axiom >="] [39 :var "and__0"]]] [40 :call "vs.wasm.backend/d-w6-emit-uni-mcN" [41 :var "cx"] [42 :var "node"] [43 :var "env"]] [44 :if [45 :let "and__0" [46 :any "no-axiom >="] [47 :if [48 :var "and__0"] [49 :call "vs.jit-wasm/w6-fn-call-method?" [50 :var "node"]] [51 :var "and__0"]]] [52 :call "vs.wasm.backend/d-w6-emit-fn-call-method" [53 :var "cx"] [54 :var "node"] [55 :var "env"]] [56 :let "and__0" [57 :call "vs.jit-wasm/-w6noff" [58 :var "node"]] [59 :if [60 :any "no-axiom <"] [61 :call "vs.wasm.backend/gap!" [62 :const :other]] [63 :if [64 :let "and__0'1" [65 :var "uni"] [66 :if [67 :var "and__0'1"] [68 :let "and__1" [69 :any "no-axiom not"] [70 :if [71 :var "and__1"] [72 :call "vs.jit-wasm/interop-target-is-runtime" [73 :var "node"]] [74 :var "and__1"]]] [75 :var "and__0'1"]]] [76 :let "and__0'1" [77 :call "vs.jit-wasm/interop-argc" [78 :var "node"]] [79 :if [80 :any "no-axiom >"] [81 :call "vs.wasm.backend/gap!" [82 :const :other]] [83 :call "vs.compiler-utils/pair" [84 :call "vs.wasm.backend/dcall-form" [85 :var "cx"] [86 :call "vs.compiler-utils/form-range" [87 :var "and__0'1"] [88 :fn []]] [89 :var "and__0"] [90 :if [91 :any "no-axiom ="] [92 :call "vs.jit-wasm/wu-fi-d0"] [93 :if [94 :any "no-axiom ="] [95 :call "vs.jit-wasm/wu-fi-d1"] [96 :if [97 :any "no-axiom ="] [98 :call "vs.jit-wasm/wu-fi-d2"] [99 :if [100 :any "no-axiom ="] [101 :call "vs.jit-wasm/wu-fi-d3"] [102 :call "vs.jit-wasm/wu-fi-d4"]]]]]] [103 :any "op var"]]]] [104 :if [105 :any "no-axiom ="] [106 :call "vs.compiler-utils/pair" [107 :call "vs.wasm.backend/call-fi" [108 :var "cx"] [109 :call "vs.jit-wasm/wh-fi-ig"] [110 :call "vs.compiler-utils/dsl-list2" [111 :call "vs.wasm.backend/d-host-operand" [112 :var "cx"] [113 :call "vs.jit-wasm/ir-interop-target" [114 :var "node"]] [115 :var "env"]] [116 :var "and__0"]]] [117 :any "op var"]] [118 :let "and__0'1" [119 :call "vs.jit-wasm/interop-argc" [120 :var "node"]] [121 :if [122 :any "no-axiom >"] [123 :call "vs.wasm.backend/d-w6-emit-wide-method-call" [124 :var "cx"] [125 :var "node"] [126 :var "env"] [127 :var "and__0"] [128 :var "and__0'1"]] [129 :call "vs.compiler-utils/pair" [130 :call "vs.wasm.backend/call-fi" [131 :var "cx"] [132 :if [133 :any "no-axiom ="] [134 :call "vs.jit-wasm/wh-fi-ic0"] [135 :if [136 :any "no-axiom ="] [137 :call "vs.jit-wasm/wh-fi-ic1"] [138 :call "vs.jit-wasm/wh-fi-ic2"]]] [139 :call "vs.compiler-utils/form-concat" [140 :call "vs.compiler-utils/dsl-list2" [141 :call "vs.wasm.backend/d-host-operand" [142 :var "cx"] [143 :call "vs.jit-wasm/ir-interop-target" [144 :var "node"]] [145 :var "env"]] [146 :var "and__0"]] [147 :call "vs.compiler-utils/form-range" [148 :var "and__0'1"] [149 :fn []]]]] [150 :any "op var"]]]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

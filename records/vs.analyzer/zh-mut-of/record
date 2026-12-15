@@ -16,5 +16,8 @@ leaf fn 9 "dissoc!"
 leaf fn 10 "disj"
 leaf fn 11 "disj!"
 inline vs.analyzer/zh-core?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-mut-of" ["x" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :if [5 :any "no-axiom ="] [6 :call "vs.analyzer/zh-core?" [7 :var "x"] [8 :const :other] [9 :var "locals"] [10 :var "ns"]] [11 :const :other]] [12 :const :other] [13 :if [14 :if [15 :any "no-axiom ="] [16 :call "vs.analyzer/zh-core?" [17 :var "x"] [18 :const :other] [19 :var "locals"] [20 :var "ns"]] [21 :const :other]] [22 :const :other] [23 :if [24 :if [25 :any "no-axiom ="] [26 :call "vs.analyzer/zh-core?" [27 :var "x"] [28 :const :other] [29 :var "locals"] [30 :var "ns"]] [31 :const :other]] [32 :const :other] [33 :if [34 :if [35 :any "no-axiom ="] [36 :call "vs.analyzer/zh-core?" [37 :var "x"] [38 :const :other] [39 :var "locals"] [40 :var "ns"]] [41 :const :other]] [42 :const :other] [43 :const nil]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

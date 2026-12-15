@@ -4,5 +4,8 @@ source src/vs/jit_wasm.vs
 span sha256:7a44b7951def563b287704a909d0dee99bea78583d63ab326d484906201d67c9 52
 module fn fn.wasm sha256:e7855b9b65dbdb9e50bb467c55ff5372c315eba33ba5e620600a59ae57af2e2c 453 kind=1
 leaf fn 0 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-hold-mt?" ["mt"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

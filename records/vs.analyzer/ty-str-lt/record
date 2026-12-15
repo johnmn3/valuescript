@@ -8,5 +8,8 @@ leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "charCodeAt"
 leaf fn 3 "less-than"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-str-lt" ["a" "b"] [1 :let "na" [2 :any "no-axiom count"] [3 :let "nb" [4 :any "no-axiom count"] [5 :let "n" [6 :if [7 :any "no-axiom <"] [8 :var "na"] [9 :var "nb"]] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :let "ca" [15 :any "op interop"] [16 :let "cb" [17 :any "op interop"] [18 :if [19 :any "no-axiom <"] [20 :const :other] [21 :if [22 :any "no-axiom >"] [23 :const :other] [24 :recur [25 :any "no-axiom +"]]]]]] [26 :any "no-axiom <"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

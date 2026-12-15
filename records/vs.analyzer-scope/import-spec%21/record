@@ -14,5 +14,8 @@ leaf fn 7 "quote"
 leaf fn 8 "values-equal"
 leaf fn 9 "vs.analyzer-scope/import-spec!"
 inline vs.analyzer-scope/ns-qual-name
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/import-spec!" ["ctx" "spec"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :let "sns" [6 :any "no-axiom reader-symbol-ns"] [7 :let "i" [8 :call "vs.analyzer-scope/-last-dot" [9 :var "nm"]] [10 :if [11 :var "sns"] [12 :call "vs.analyzer-scope/nsc-add-import!" [13 :var "ctx"] [14 :var "nm"] [15 :any "no-axiom str"]] [16 :if [17 :any "no-axiom <"] [18 :call "vs.analyzer-scope/nsc-add-import!" [19 :var "ctx"] [20 :var "nm"] [21 :var "nm"]] [22 :call "vs.analyzer-scope/nsc-add-import!" [23 :var "ctx"] [24 :any "no-axiom subs"] [25 :var "nm"]]]]]]] [26 :if [27 :let "nm" [28 :any "no-axiom form-vector?"] [29 :if [30 :var "nm"] [31 :var "nm"] [32 :any "no-axiom form-list?"]]] [33 :let "nm" [34 :any "no-axiom scope-form-count"] [35 :let "sns" [36 :if [37 :any "no-axiom >"] [38 :any "no-axiom form-nth"] [39 :const nil]] [40 :if [41 :any "no-axiom not"] [42 :const nil] [43 :if [44 :let "i" [45 :any "no-axiom ="] [46 :if [47 :var "i"] [48 :any "no-axiom ="] [49 :var "i"]]] [50 :call "vs.analyzer-scope/import-spec!" [51 :var "ctx"] [52 :any "no-axiom form-nth"]] [53 :let "i" [54 :call "vs.analyzer-scope/ns-qual-name" [55 :var "sns"]] [56 :loop [["k" [57 :const 1]]] [58 :if [59 :any "no-axiom <"] [60 :any "op do"] [61 :const nil]]]]]]]] [62 :const nil]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

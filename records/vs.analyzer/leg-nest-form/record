@@ -25,5 +25,8 @@ leaf fn 18 "vs.analyzer/form-slice"
 leaf fn 19 "vs.analyzer/__vs-jsConcat"
 inline vs.analyzer/leg-assoc-odd?
 inline vs.analyzer/leg-nest-cut
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/leg-nest-form" ["head" "form"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "cut" [4 :call "vs.analyzer/leg-nest-cut" [5 :var "nm"]] [6 :if [7 :call "vs.analyzer/leg-assoc-odd?" [8 :var "nm"] [9 :var "form"]] [10 :call "vs.analyzer/make-list" [11 :loop [["i" [12 :const 0]] ["acc" [13 :call "vs.analyzer/reader-accum-new"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :call "vs.analyzer/reader-accum-push" [19 :var "acc"] [20 :if [21 :any "no-axiom ="] [22 :call "vs.analyzer/reader-symbol" [23 :const :other]] [24 :if [25 :any "no-axiom ="] [26 :call "vs.analyzer/make-list" [27 :call "vs.analyzer/accumulator-2" [28 :call "vs.reader-host/sym" [29 :const :other] [30 :const :other]] [31 :any "no-axiom form-nth"]]] [32 :any "no-axiom form-nth"]]]]] [33 :var "acc"]]]] [34 :let "i" [35 :loop [["i" [36 :const 0]] ["acc" [37 :call "vs.analyzer/reader-accum-new"]]] [38 :if [39 :any "no-axiom <"] [40 :recur [41 :any "no-axiom +"] [42 :call "vs.analyzer/reader-accum-push" [43 :var "acc"] [44 :any "no-axiom form-nth"]]] [45 :var "acc"]]] [46 :call "vs.analyzer/make-list" [47 :call "vs.analyzer/__vs-jsConcat" [48 :call "vs.analyzer/accumulator-2" [49 :if [50 :any "no-axiom ="] [51 :call "vs.analyzer/reader-symbol" [52 :const :other]] [53 :if [54 :any "no-axiom ="] [55 :call "vs.analyzer/reader-symbol" [56 :const :other]] [57 :var "head"]]] [58 :call "vs.analyzer/make-list" [59 :var "i"]]] [60 :call "vs.analyzer/form-slice" [61 :var "form"] [62 :var "cut"]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

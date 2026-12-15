@@ -2,17 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-mmap-vals-raw
 source src/vs/wasm/backend.vs
 span sha256:54c696daf37317a807eeb7c52d88fce1e52bba34e9d3ae3b3f15e8d787b28213 1097
-module fn fn.wasm sha256:d4a26e692678943782965e4b421d92984a48af5fa39a50d0bedf9548e7165fb7 1135 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.compiler-utils/acc"
-leaf fn 4 "vs.wasm.backend/d-emit-rung"
-leaf fn 5 "\x01wasm\x00i32-wrap-i64"
-leaf fn 6 "vs.compiler-utils/dsl-list2"
-leaf fn 7 "vs.compiler-utils/acc+"
-leaf fn 8 "vs.compiler-utils/acc-list"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+module fn fn.wasm sha256:73544f2270d837a364070967aaf6162e0963269a8758902ab6b95700f44f902a 905 kind=1
+leaf fn 0 "vs.compiler-utils/acc"
+leaf fn 1 "vs.wasm.backend/d-emit-rung"
+leaf fn 2 "\x01wasm\x00i32-wrap-i64"
+leaf fn 3 "vs.compiler-utils/dsl-list2"
+leaf fn 4 "vs.compiler-utils/acc+"
+leaf fn 5 "vs.compiler-utils/acc-list"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-mmap-vals-raw" ["cx" "node" "env" "from" "wide"] [1 :let "n" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :loop [["i" [5 :var "from"]] ["a" [6 :call "vs.compiler-utils/acc"]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :call "vs.wasm.backend/d-emit-rung" [11 :var "cx"] [12 :call "vs.jit-wasm/call-arg" [13 :var "node"] [14 :var "i"]] [15 :var "env"] [16 :const 242]] [17 :recur [18 :any "no-axiom inc"] [19 :call "vs.compiler-utils/acc+" [20 :var "a"] [21 :if [22 :var "wide"] [23 :var "x"] [24 :call "vs.compiler-utils/dsl-list2" [25 :any "op quote"] [26 :var "x"]]]]]] [27 :call "vs.compiler-utils/acc-list" [28 :var "a"]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

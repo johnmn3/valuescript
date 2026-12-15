@@ -2,8 +2,8 @@ vs-record 1
 name vs.cost.infer/lf<=
 source src/vs/cost/infer.vs
 span sha256:c11dba1c803d558f0a3db4a3bc6f4341490d439f9d97547ac833ca216b244d57 120
-module fn fn.wasm sha256:84e800936b2bbd99b3270e581fc041f5f5a26d28d115319382f591dd311494b5 738 kind=1
-module clo-39a9f985ecc24486 clo-39a9f985ecc24486.wasm sha256:e927c4271bfa5ca64a6131f3e97cf0eda6f8e4f7f309ac1a1b14fbaf221c139b 596 kind=1 cid=clo-39a9f985ecc24486 capc=1 argc=1
+module fn fn.wasm sha256:1452f2b1a736b36f9ba7612d2c26945c1c6ed452283bbc6c46ac550f90339168 746 kind=1
+module clo-39a9f985ecc24486 clo-39a9f985ecc24486.wasm sha256:0f435744f93753f02500e398c17488f07127f95b8880905bfb88bb20f497ee73 604 kind=1 cid=clo-39a9f985ecc24486 capc=1 argc=1
 leaf fn 0 "\x02:const"
 leaf fn 1 "get"
 leaf fn 2 "nth"
@@ -19,5 +19,8 @@ leaf clo-39a9f985ecc24486 3 "vs.core/rt-vec-lit"
 leaf clo-39a9f985ecc24486 4 "vs.core/num-mul"
 leaf clo-39a9f985ecc24486 5 "vs.core/num-le"
 inline vs.cost.infer/r<=
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/lf<=" ["x" "y"] [1 :let "and__0" [2 :call "vs.cost.infer/r<=" [3 :any "no-axiom get"] [4 :any "no-axiom get"]] [5 :if [6 :var "and__0"] [7 :call "vs.cost.infer/v-every?" [8 :fn []] [9 :any "no-axiom get"]] [10 :var "and__0"]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

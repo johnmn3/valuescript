@@ -33,5 +33,8 @@ leaf fn 26 "new"
 leaf fn 27 "&"
 leaf fn 28 "clojure.core"
 leaf fn 29 "import*"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--special-symbol?--1" ["s"] [1 :if [2 :any "no-axiom vs.core/rt-sym?"] [3 :let "ns" [4 :any "no-axiom vs.core/prog--namespace--1"] [5 :let "nm" [6 :any "no-axiom vs.core/prog--name--1"] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :if [16 :any "no-axiom ="] [17 :const :other] [18 :if [19 :any "no-axiom ="] [20 :const :other] [21 :if [22 :any "no-axiom ="] [23 :const :other] [24 :if [25 :any "no-axiom ="] [26 :const :other] [27 :if [28 :any "no-axiom ="] [29 :const :other] [30 :if [31 :any "no-axiom ="] [32 :const :other] [33 :if [34 :any "no-axiom ="] [35 :const :other] [36 :if [37 :any "no-axiom ="] [38 :const :other] [39 :if [40 :any "no-axiom ="] [41 :const :other] [42 :if [43 :any "no-axiom ="] [44 :const :other] [45 :if [46 :any "no-axiom ="] [47 :const :other] [48 :if [49 :any "no-axiom ="] [50 :const :other] [51 :if [52 :any "no-axiom ="] [53 :const :other] [54 :if [55 :any "no-axiom ="] [56 :const :other] [57 :if [58 :any "no-axiom ="] [59 :const :other] [60 :if [61 :any "no-axiom ="] [62 :const :other] [63 :if [64 :any "no-axiom ="] [65 :const :other] [66 :if [67 :any "no-axiom ="] [68 :const :other] [69 :if [70 :any "no-axiom ="] [71 :const :other] [72 :if [73 :any "no-axiom ="] [74 :const :other] [75 :if [76 :any "no-axiom ="] [77 :const :other] [78 :const :other]]]]]]]]]]]]]]]]]]]]]]]] [79 :if [80 :any "no-axiom ="] [81 :any "no-axiom ="] [82 :const :other]]]]] [83 :const :other]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

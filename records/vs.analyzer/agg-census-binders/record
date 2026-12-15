@@ -17,5 +17,8 @@ leaf fn 10 "values-equal"
 leaf fn 11 "var"
 inline vs.analyzer/agg-census-var-sym
 inline vs.analyzer/agg-vec-append
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/agg-census-binders" ["b" "ns" "ridx" "depth" "acc"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :loop [["i" [6 :const 0]] ["a" [7 :var "acc"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :if [13 :any "no-axiom reader-symbol?"] [14 :call "vs.analyzer/agg-vec-append" [15 :var "a"] [16 :call "vs.analyzer/make-vector" [17 :call "vs.analyzer/accumulator-5" [18 :any "no-axiom str"] [19 :var "ridx"] [20 :var "depth"] [21 :const nil] [22 :const :other]]]] [23 :var "a"]]] [24 :var "a"]]]] [25 :if [26 :let "n" [27 :any "no-axiom form-map?"] [28 :if [29 :var "n"] [30 :var "n"] [31 :any "no-axiom form-list?"]]] [32 :let "n" [33 :any "no-axiom form-count"] [34 :loop [["i" [35 :const 0]] ["a" [36 :var "acc"]]] [37 :if [38 :any "no-axiom <"] [39 :let "vn" [40 :call "vs.analyzer/agg-census-var-sym" [41 :any "no-axiom form-nth"]] [42 :recur [43 :any "no-axiom +"] [44 :if [45 :any "no-axiom nil?"] [46 :var "a"] [47 :call "vs.analyzer/agg-vec-append" [48 :var "a"] [49 :call "vs.analyzer/make-vector" [50 :call "vs.analyzer/accumulator-5" [51 :any "no-axiom str"] [52 :var "ridx"] [53 :var "depth"] [54 :const nil] [55 :const :other]]]]]]] [56 :var "a"]]]] [57 :var "acc"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

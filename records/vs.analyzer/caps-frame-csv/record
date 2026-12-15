@@ -13,5 +13,8 @@ leaf fn 6 "nth"
 leaf fn 7 "values-equal"
 leaf fn 8 ","
 inline vs.analyzer/caps-key
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/caps-frame-csv" ["family"] [1 :let "k" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer/caps-key" [6 :var "family"]]] [7 :let "rows" [8 :any "op var"] [9 :let "n" [10 :any "no-axiom count"] [11 :loop [["i" [12 :const 0]] ["s" [13 :const :other]]] [14 :if [15 :any "no-axiom <"] [16 :let "r" [17 :any "no-axiom nth"] [18 :if [19 :any "no-axiom nil?"] [20 :recur [21 :any "no-axiom +"] [22 :if [23 :any "no-axiom ="] [24 :any "no-axiom nth"] [25 :any "no-axiom str"]]] [26 :if [27 :any "no-axiom ="] [28 :any "no-axiom nth"] [29 :recur [30 :any "no-axiom +"] [31 :var "s"]]]]] [32 :if [33 :any "no-axiom ="] [34 :const nil] [35 :var "s"]]]]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

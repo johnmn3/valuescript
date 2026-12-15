@@ -11,5 +11,8 @@ leaf fn 4 "vs.analyzer/long-string-node"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/form-vec"
 inline vs.analyzer/long-str-chunk
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/long-string-node" ["s" "a" "b"] [1 :let "n" [2 :any "no-axiom -"] [3 :let "c" [4 :call "vs.analyzer/long-str-chunk"] [5 :if [6 :any "no-axiom <="] [7 :call "vs.analyzer/make-literal-node" [8 :any "no-axiom subs"]] [9 :let "pieces" [10 :any "no-axiom bit-or"] [11 :let "m" [12 :any "no-axiom +"] [13 :call "vs.analyzer/make-call-node" [14 :call "vs.analyzer/make-var-node" [15 :call "vs.analyzer/__vs-internId" [16 :const :other]] [17 :const :other]] [18 :call "vs.analyzer/form-vec" [19 :call "vs.analyzer/reader-accum-push" [20 :call "vs.analyzer/reader-accum-push" [21 :call "vs.analyzer/reader-accum-new"] [22 :call "vs.analyzer/long-string-node" [23 :var "s"] [24 :var "a"] [25 :var "m"]]] [26 :call "vs.analyzer/long-string-node" [27 :var "s"] [28 :var "m"] [29 :var "b"]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

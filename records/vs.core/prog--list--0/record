@@ -5,5 +5,8 @@ span sha256:b7c2e50bdc09b021f49387ab48939e268e463ebe99f46a04df0e15abb6cfc3c8 48
 module fn fn.wasm sha256:5ae006dc15a27b8ed534549589fd495d53c9a8c0eb07ca24f3b0ec0a3d95add3 374 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-acclist"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--list--0" [] [1 :any "no-axiom vs.core/rt-acclist"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

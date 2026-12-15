@@ -15,5 +15,8 @@ leaf fn 8 "vs.analyzer/rvm-clash?"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rvm-param?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/rvm-clash?" ["x" "params" "names" "scope" "bv" "j" "inner0"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :if [9 :call "vs.analyzer/rvm-param?" [10 :var "params"] [11 :var "nm"]] [12 :const :other] [13 :any "no-axiom >="]] [14 :const :other] [15 :if [16 :call "vs.analyzer/local-head?" [17 :var "nm"] [18 :var "scope"]] [19 :const :other] [20 :if [21 :loop [["i" [22 :const 0]]] [23 :if [24 :any "no-axiom <"] [25 :if [26 :call "vs.analyzer/form-mentions?" [27 :any "no-axiom form-nth"] [28 :var "nm"]] [29 :const :other] [30 :recur [31 :any "no-axiom +"]]] [32 :const :other]]] [33 :const :other] [34 :call "vs.analyzer/rvm-rebinds?" [35 :var "inner0"] [36 :var "nm"]]]]]] [37 :const :other]] [38 :if [39 :let "nm" [40 :any "no-axiom form-list?"] [41 :if [42 :var "nm"] [43 :var "nm"] [44 :let "i" [45 :any "no-axiom form-vector?"] [46 :if [47 :var "i"] [48 :var "i"] [49 :let "or__2" [50 :any "no-axiom form-map?"] [51 :if [52 :var "or__2"] [53 :var "or__2"] [54 :call "vs.analyzer/form-set?" [55 :var "x"]]]]]]]] [56 :let "nm" [57 :any "no-axiom form-count"] [58 :loop [["i" [59 :const 0]]] [60 :if [61 :any "no-axiom <"] [62 :if [63 :call "vs.analyzer/rvm-clash?" [64 :any "no-axiom form-nth"] [65 :var "params"] [66 :var "names"] [67 :var "scope"] [68 :var "bv"] [69 :var "j"] [70 :var "inner0"]] [71 :const :other] [72 :recur [73 :any "no-axiom +"]]] [74 :const :other]]]] [75 :const :other]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

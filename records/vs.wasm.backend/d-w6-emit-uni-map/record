@@ -2,30 +2,31 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-uni-map
 source src/vs/wasm/backend.vs
 span sha256:89375908c1442dd3410d43af12416e73a6b6fa17acae3d4d6c3c26e8843b612b 952
-module fn fn.wasm sha256:1815acc3a33ecb8feabcd939e980693b1040d7fd4def0ed500d08390c0ceb94c 1434 kind=1
+module fn fn.wasm sha256:932d2fa88d8ec04ced97acc8086277bcb7823213e698ecd772fba615dc8f30c8 1431 kind=1
 leaf fn 0 "vs.jit-wasm/uni-map-kind"
-leaf fn 1 "target"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-host-operand-c"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit-wasm/wu-fi-mapcap"
-leaf fn 6 "vs.jit-wasm/uni-map-g-off"
-leaf fn 7 "vs.jit-wasm/uni-map-cap"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf fn 9 "vs.wasm.backend/callee"
-leaf fn 10 "vs.compiler-utils/dsl-list*"
-leaf fn 11 "vs.wasm.backend/host-type"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.compiler-utils/pair"
-leaf fn 14 "vs.jit-wasm/uni-map-self-slot"
-leaf fn 15 "w6-emit-uni-map: an unresolvable self name (the current frame gaps)"
-leaf fn 16 "vs.wasm.backend/d-w6-emit-self-name"
-leaf fn 17 "vs.jit-wasm/wu-fi-mapprop"
-leaf fn 18 "vs.jit-wasm/uni-map-field-off"
-leaf fn 19 "vs.jit-wasm/wu-fi-map1"
-leaf fn 20 "vs.compiler-utils/dsl-list2"
-inline vs.jit-wasm/ir-interop-target
+leaf fn 1 "vs.jit-wasm/ir-interop-target"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/wu-fi-mapcap"
+leaf fn 5 "vs.jit-wasm/uni-map-g-off"
+leaf fn 6 "vs.jit-wasm/uni-map-cap"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "vs.wasm.backend/callee"
+leaf fn 9 "vs.compiler-utils/dsl-list*"
+leaf fn 10 "vs.wasm.backend/host-type"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.compiler-utils/pair"
+leaf fn 13 "vs.jit-wasm/uni-map-self-slot"
+leaf fn 14 "w6-emit-uni-map: an unresolvable self name (the current frame gaps)"
+leaf fn 15 "vs.wasm.backend/d-w6-emit-self-name"
+leaf fn 16 "vs.jit-wasm/wu-fi-mapprop"
+leaf fn 17 "vs.jit-wasm/uni-map-field-off"
+leaf fn 18 "vs.jit-wasm/wu-fi-map1"
+leaf fn 19 "vs.compiler-utils/dsl-list2"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-w6-emit-uni-map" ["cx" "node" "env"] [1 :let "k" [2 :call "vs.jit-wasm/uni-map-kind" [3 :var "node"]] [4 :let "arr" [5 :call "vs.wasm.backend/d-host-operand" [6 :var "cx"] [7 :call "vs.jit-wasm/ir-interop-target" [8 :var "node"]] [9 :var "env"]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.compiler-utils/pair" [13 :call "vs.wasm.backend/call-fi" [14 :var "cx"] [15 :call "vs.jit-wasm/wu-fi-mapcap"] [16 :call "vs.compiler-utils/dsl-list3" [17 :var "arr"] [18 :call "vs.jit-wasm/uni-map-g-off" [19 :var "node"]] [20 :call "vs.wasm.backend/d-host-operand" [21 :var "cx"] [22 :call "vs.jit-wasm/uni-map-cap" [23 :var "node"]] [24 :var "env"]]]] [25 :any "op var"]] [26 :let "goff" [27 :call "vs.jit-wasm/uni-map-g-off" [28 :var "node"]] [29 :let "g" [30 :if [31 :any "no-axiom >="] [32 :var "goff"] [33 :call "vs.wasm.backend/d-w6-emit-self-name" [34 :var "cx"] [35 :call "vs.jit-wasm/uni-map-self-slot" [36 :var "node"]] [37 :const :other]]] [38 :if [39 :any "no-axiom ="] [40 :call "vs.compiler-utils/pair" [41 :call "vs.wasm.backend/call-fi" [42 :var "cx"] [43 :call "vs.jit-wasm/wu-fi-mapprop"] [44 :call "vs.compiler-utils/dsl-list3" [45 :var "arr"] [46 :var "g"] [47 :call "vs.jit-wasm/uni-map-field-off" [48 :var "node"]]]] [49 :any "op var"]] [50 :call "vs.compiler-utils/pair" [51 :call "vs.wasm.backend/call-fi" [52 :var "cx"] [53 :call "vs.jit-wasm/wu-fi-map1"] [54 :call "vs.compiler-utils/dsl-list2" [55 :var "arr"] [56 :var "g"]]] [57 :any "op var"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

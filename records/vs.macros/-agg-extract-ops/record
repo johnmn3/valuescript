@@ -14,5 +14,8 @@ leaf fn 7 "vs.form-runtime/makeVector"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-extract-ops" ["updf" "nf" "s" "mode"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.macros/-acc0"]]] [4 :if [5 :any "no-axiom <"] [6 :let "c" [7 :call "vs.macros/-agg-combiner" [8 :call "vs.macros/-fnth" [9 :var "updf"] [10 :var "i"]] [11 :var "i"] [12 :var "s"] [13 :var "mode"]] [14 :if [15 :any "no-axiom nil?"] [16 :const nil] [17 :recur [18 :any "no-axiom +"] [19 :call "vs.macros/-acc-push" [20 :var "a"] [21 :var "c"]]]]] [22 :call "vs.macros/-make-vector" [23 :var "a"]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

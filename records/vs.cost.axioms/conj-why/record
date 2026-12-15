@@ -4,5 +4,8 @@ source src/vs/cost/axioms.vs
 span sha256:93d4cdf4da1918dfc6bf2dd34c922323c57d49fba4f86cf33b709c82967bf5fd 227
 module value value.wasm sha256:4f311b1258813e058a01aabb391d6905ec37333b9698b005b2dba29123f5ab56 518 kind=2
 leaf value 0 "src/vs/kernel/wasm/vec.vs:863 vec_conj_off: 1 staging slot, freed at :870; vec.vs:711 vec_conj: 1 tail leaf, at most 6 trie nodes (push_tail :456, or a grown level :791 with new_path), 1 root (:498)"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.axioms/conj-why" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

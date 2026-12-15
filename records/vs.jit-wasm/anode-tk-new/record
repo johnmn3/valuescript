@@ -3,5 +3,8 @@ name vs.jit-wasm/anode-tk-new
 source src/vs/jit_wasm.vs
 span sha256:3035a7be256e17fe9791a4b3d5e32e354cd99306e6f713d39851dbd7e4d1d664 65
 module fn fn.wasm sha256:226be8bb8e84af2f96e77c367491390d1657b656724dc893f7ad2afb31be9bd6 333 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/anode-tk-new" [] [1 :any "no-axiom bit-or"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

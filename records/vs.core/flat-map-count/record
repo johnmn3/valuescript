@@ -5,5 +5,8 @@ span sha256:405c37d2ecd645b88868f07c1c7b8bbdc54a143c84aa67a32f3818ebc4b83cb8 60
 module fn fn.wasm sha256:622f371bd7d814bb697cda8a5ed78e81e0e15295b68c18d3aaa756df0a2d4ec0 386 kind=1
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/rt-seqat"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/flat-map-count" ["fm"] [1 :any "no-axiom vs.core/rt-seqat"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

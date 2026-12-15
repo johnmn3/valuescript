@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/file-range?
 source src/vs/core.vs
 span sha256:016a3098afb118afa0a0ce8e54f0a9bc84b4480483a302635972f43d6f359291 161
-module fn fn.wasm sha256:fe54cdacd9a07f443770791c5d5f78165a842c13e9fb475f5b77fbd16ebfb1db 1157 kind=1
+module fn fn.wasm sha256:e5dd72f49d1aadf4110aadd38b591b5733c7ba0d3af88990894c698cabaa1afe 1165 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 " vs-file-range?"
@@ -11,5 +11,8 @@ leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/rt-call1"
 leaf fn 6 "vs.core/rt-truthy?"
 inline vs.core/prog-h-struct?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/file-range?" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-struct?"] [3 :let "h" [4 :any "no-axiom vs.core/rt-var-find"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :const :other] [8 :any "no-axiom vs.core/rt-truthy?"]]] [9 :const :other]]]
+cost none :any 2
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

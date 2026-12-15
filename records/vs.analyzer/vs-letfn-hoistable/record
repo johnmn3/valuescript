@@ -23,5 +23,8 @@ leaf fn 16 "vs.analyzer/vs-analyze-stmts"
 leaf fn 17 "vs.analyzer/letfn-captures-outer?"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-fn-params!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-letfn-hoistable" ["form" "scope" "nsc" "opts"] [1 :let "specs" [2 :any "no-axiom polymorphic-nth"] [3 :if [4 :call "vs.analyzer/letfn-specs-valid" [5 :var "specs"]] [6 :let "letfnscope" [7 :call "vs.analyzer/scope-child" [8 :var "scope"]] [9 :let "lo" [10 :call "vs.analyzer-scope/sc-next-slot" [11 :var "letfnscope"]] [12 :let "bindings" [13 :call "vs.analyzer/reader-accum-new"] [14 :let "nspecs" [15 :any "no-axiom polymorphic-count"] [16 :any "op do"]]]]] [17 :const nil]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

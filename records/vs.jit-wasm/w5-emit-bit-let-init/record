@@ -6,5 +6,8 @@ module fn fn.wasm sha256:a51f698e8f468d24caa06d5d8eb3841a8a34d7a8e457a66b2456d86
 leaf fn 0 "vs.jit-wasm/w5-raw-read?"
 leaf fn 1 "vs.jit-wasm/w5-emit-raw-read"
 leaf fn 2 "vs.jit-wasm/w5-emit-raw-read-var"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-bit-let-init" ["mb" "init" "env"] [1 :if [2 :call "vs.jit-wasm/w5-raw-read?" [3 :var "mb"] [4 :var "init"] [5 :var "env"]] [6 :call "vs.jit-wasm/w5-emit-raw-read" [7 :var "mb"] [8 :var "init"] [9 :var "env"] [10 :const 0]] [11 :call "vs.jit-wasm/w5-emit-raw-read-var" [12 :var "mb"] [13 :var "init"] [14 :var "env"] [15 :const 0]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

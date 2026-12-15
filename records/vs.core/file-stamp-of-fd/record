@@ -13,5 +13,8 @@ leaf fn 6 "vs.core/rt-vec0"
 leaf fn 7 "vs.core/rt-vconj-lin"
 inline vs.core/fr-u64
 inline vs.core/prog--vector--4
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/file-stamp-of-fd" ["fd"] [1 :let "s" [2 :call "wasi/fd-filestat" [3 :var "fd"]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "no-axiom vs.core/rt-nil"] [7 :let "sz" [8 :call "wasi/file-size" [9 :var "fd"]] [10 :let "sz'1" [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :any "no-axiom vs.core/fr-u64"] [14 :var "sz"]] [15 :any "no-axiom vs.core/prog--vector--4"]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -4,5 +4,8 @@ source src/vs/jit_wasm.vs
 span sha256:3366f846ded94b0717fe213fd6b63d1c92c3e8a46d524775488a86a970f418d7 55
 module fn fn.wasm sha256:9265d568ab58d6d12a482efdcbd6b2a1e37562f01ff4433f443564f599f67625 471 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rung-s" ["mb" "k"] [1 :any "no-axiom +"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

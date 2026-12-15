@@ -3,5 +3,8 @@ name vs.jit.wasm-builder/-WBU8-TK
 source src/vs/jit/wasm_builder.vs
 span sha256:4647f9f2374ec3934aab7293b08004f82cf1e612ac7beda2c6e45c1ab97bf9bf 25
 module value value.wasm sha256:5f1683495ba79b003610ba56a8b96d122ac2ed042cecf2aee10f4779ccaef94f 322 kind=2
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/-WBU8-TK" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

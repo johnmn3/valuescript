@@ -3,5 +3,14 @@ name vs.jit-wasm/wext-fi-truthy
 source src/vs/jit_wasm.vs
 span sha256:b0bb757ebfdc8bcc68eda58e5e9fc92e9c863c00a37bd8890b958a1367de0252 27
 module fn fn.wasm sha256:92769d98bc589d9d8c48eaab6d3a96ba1986b8ba1dcdb8b8490a2006427eccac 315 kind=1
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/wext-fi-truthy" [] [1 :const 14]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

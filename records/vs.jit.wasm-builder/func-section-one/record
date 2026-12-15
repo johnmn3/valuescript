@@ -5,5 +5,8 @@ span sha256:a0e12d23e8caaca6c9cdfc06b69aa1e3eee84f59c1823a841ebe9bbc249613f3 75
 module fn fn.wasm sha256:1c027c33bafa7291614f65ee7507b62df0ce4c4084d5255c3845c0a4b8618a15 412 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/func-section-one" ["mb"] [1 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [2 :var "mb"] [3 :any "vector-items"]]]
+cost none :any 3
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

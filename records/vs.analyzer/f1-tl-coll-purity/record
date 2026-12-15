@@ -14,5 +14,8 @@ leaf fn 7 "unknown"
 leaf fn 8 "vs.analyzer/f1-tl-coll-purity"
 leaf fn 9 "vs.macros/purity-join"
 inline vs.analyzer/f1-join
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-tl-coll-purity" ["c" "locals" "ns"] [1 :let "c'1" [2 :if [3 :call "vs.analyzer/f1-thread-form?" [4 :var "c"] [5 :var "locals"] [6 :var "ns"]] [7 :call "vs.analyzer/f1-thread-last-expand" [8 :var "c"]] [9 :var "c"]] [10 :let "kd" [11 :call "vs.analyzer/f1-step-kind" [12 :var "c'1"] [13 :const 3] [14 :var "locals"] [15 :var "ns"]] [16 :if [17 :any "no-axiom nil?"] [18 :call "vs.analyzer/f1-purity" [19 :var "c'1"] [20 :var "locals"] [21 :var "ns"]] [22 :call "vs.analyzer/f1-join" [23 :if [24 :call "vs.analyzer/f1-step-pure?" [25 :any "no-axiom form-nth"] [26 :var "locals"] [27 :var "ns"]] [28 :const :other] [29 :const :other]] [30 :call "vs.analyzer/f1-tl-coll-purity" [31 :any "no-axiom form-nth"] [32 :var "locals"] [33 :var "ns"]]]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

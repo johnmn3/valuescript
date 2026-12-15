@@ -14,5 +14,8 @@ leaf fn 7 "/"
 leaf fn 8 "str"
 leaf fn 9 "vs.analyzer/eo-class-call"
 inline vs.analyzer/eo-bare-name
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-core-call" ["f" "nm" "env"] [1 :let "c" [2 :call "vs.analyzer/eo-core-class" [3 :var "nm"]] [4 :if [5 :any "no-axiom ="] [6 :let "q" [7 :call "vs.analyzer/eo-bare-name" [8 :var "nm"]] [9 :call "vs.analyzer/eo-class-call" [10 :var "f"] [11 :var "q"] [12 :call "vs.analyzer/eo-intrinsic-class" [13 :var "q"]] [14 :var "env"]]] [15 :call "vs.analyzer/eo-class-call" [16 :var "f"] [17 :var "nm"] [18 :var "c"] [19 :var "env"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

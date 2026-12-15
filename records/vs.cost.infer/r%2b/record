@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/r+
 source src/vs/cost/infer.vs
 span sha256:3bfde5157b219bcc0de7bef561d3e03f4785c38166f7514ac994a8f277c3f362 114
-module fn fn.wasm sha256:e596a69439397dfa7e4ed9e3ba3f85c0210b32d22ac5c7d4206a0520f99d2188 1044 kind=1
+module fn fn.wasm sha256:b9b6939575207e8f4f30381a8655da8fd742ba896afc6d86fa7d9999313bb261 1052 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-add"
@@ -21,5 +21,8 @@ leaf fn 14 "zipmap"
 leaf fn 15 "ex-info"
 leaf fn 16 "throw-error"
 inline vs.cost.infer/rat
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/r+" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "a" [4 :any "no-axiom clojure.core/nth"] [5 :let "b" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "c" [10 :any "no-axiom clojure.core/nth"] [11 :let "d" [12 :any "no-axiom clojure.core/nth"] [13 :call "vs.cost.infer/rat" [14 :op "+" ["box" "box"] [15 :op "*" ["box" "box"] [16 :var "a"] [17 :var "d"]] [18 :op "*" ["box" "box"] [19 :var "c"] [20 :var "b"]]] [21 :op "*" ["box" "box"] [22 :var "b"] [23 :var "d"]]]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

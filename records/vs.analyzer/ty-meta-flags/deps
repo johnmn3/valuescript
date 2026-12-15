@@ -11,5 +11,6 @@ vs.analyzer/ty-children
 vs.analyzer/ty-kids
 vs.analyzer/ty-kw-text
 vs.analyzer/ty-node
+vs.core/rt-drop-own
 vs.ir/__vs-litKind
 vs.macros/defn-core

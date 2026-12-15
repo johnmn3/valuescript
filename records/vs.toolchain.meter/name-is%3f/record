@@ -8,5 +8,8 @@ leaf fn 1 "count"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.toolchain.meter/leb-end"
 inline vs.toolchain.meter/uleb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/name-is?" ["bs" "p" "want"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "q" [6 :call "vs.toolchain.meter/leb-end" [7 :var "bs"] [8 :var "p"]] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom >="] [13 :const :other] [14 :if [15 :any "no-axiom ="] [16 :recur [17 :any "no-axiom +"]] [18 :const :other]]]]] [19 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

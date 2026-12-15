@@ -4,5 +4,8 @@ source src/vs/analyzer.vs
 span sha256:b347950ed87edf0645ee57c1062cc9fcc1984ff64285a0a0937f392cd72005a3 48
 module fn fn.wasm sha256:c19650fae72c35d701ff862ec1ba829b4e7f7999970a3c1882200920ba2b9a5d 354 kind=1
 leaf fn 0 "vs.macros/purity-join"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-join" ["a" "b"] [1 :call "vs.macros/purity-join" [2 :var "a"] [3 :var "b"]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

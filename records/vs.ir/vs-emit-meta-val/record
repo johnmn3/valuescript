@@ -13,5 +13,8 @@ leaf fn 6 "vs.ir/__vs-toJsForm"
 leaf fn 7 "vs.ir/vs-encode-quoted-form"
 leaf fn 8 "vs.ir/__vs-irQuoteFromEncoded"
 leaf fn 9 "vs.ir/__vs-metaStrNode"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/vs-emit-meta-val" ["v"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.ir/__vs-irLitTrue"] [4 :if [5 :any "no-axiom ="] [6 :call "vs.ir/__vs-irLitFalse"] [7 :if [8 :call "vs.ir/__vs-isInt" [9 :var "v"]] [10 :call "vs.ir/__vs-irLitInt" [11 :var "v"]] [12 :if [13 :any "no-axiom quote-array?"] [14 :call "vs.ir/__vs-irQuoteFromEncoded" [15 :call "vs.ir/vs-encode-quoted-form" [16 :call "vs.ir/__vs-toJsForm" [17 :var "v"]]]] [18 :call "vs.ir/__vs-metaStrNode" [19 :var "v"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

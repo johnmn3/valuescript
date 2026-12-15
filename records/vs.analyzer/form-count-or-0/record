@@ -4,5 +4,8 @@ source src/vs/analyzer.vs
 span sha256:986cb301bc5256215d086f7c3907f083874639a6db42bc4a18882228203e9cdc 63
 module fn fn.wasm sha256:86e6cc0cbd095a0ef7cca59858f7498a797498972c11c285aad08b77ad9be969 586 kind=1
 leaf fn 0 "form-count"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/form-count-or-0" ["arr"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :any "no-axiom form-count"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

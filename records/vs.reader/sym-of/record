@@ -4,5 +4,8 @@ source src/vs/reader.vs
 span sha256:fdf8779f5c087e05d3768996c22fa21664f96559ecfc94861502efb6337949c8 45
 module fn fn.wasm sha256:9d5cf75369dca4b0d796237587f7a48b8e1dcc8c18d6c02805ee091705a5269c 356 kind=1
 leaf fn 0 "vs.reader/reader-symbol"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/sym-of" ["nm" "ns"] [1 :call "vs.reader/reader-symbol" [2 :var "nm"] [3 :var "ns"]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

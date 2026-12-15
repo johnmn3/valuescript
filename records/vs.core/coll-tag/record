@@ -5,5 +5,8 @@ span sha256:b22d218e304b285b320d3d7039001e63c69960f9cc804e990b0e2fdd3f912764 44
 module fn fn.wasm sha256:3f3057b0c8af5395ec14e51601f5fae198d763dcac4f7cb5d276ca3cfc118010 399 kind=1
 leaf fn 0 "_type"
 leaf fn 1 "set-property"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/coll-tag" ["a" "t"] [1 :any "op do"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

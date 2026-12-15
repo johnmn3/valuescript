@@ -21,5 +21,8 @@ inline vs.macros/-agg-head
 inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-subst" ["f" "from" "to"] [1 :if [2 :call "vs.macros/-agg-feq?" [3 :var "f"] [4 :var "from"]] [5 :var "to"] [6 :if [7 :call "vs.form-runtime/isList" [8 :var "f"]] [9 :if [10 :call "vs.macros/-val-eq" [11 :call "vs.macros/-agg-head" [12 :var "f"]] [13 :const :other]] [14 :var "f"] [15 :call "vs.macros/-make-list" [16 :loop [["i" [17 :const 0]] ["a" [18 :call "vs.macros/-acc0"]]] [19 :if [20 :any "no-axiom <"] [21 :recur [22 :any "no-axiom +"] [23 :call "vs.macros/-acc-push" [24 :var "a"] [25 :call "vs.macros/-agg-subst" [26 :call "vs.macros/-fnth" [27 :var "f"] [28 :var "i"]] [29 :var "from"] [30 :var "to"]]]] [31 :var "a"]]]]] [32 :if [33 :call "vs.form-runtime/isVector" [34 :var "f"]] [35 :call "vs.macros/-make-vector" [36 :loop [["i" [37 :const 0]] ["a" [38 :call "vs.macros/-acc0"]]] [39 :if [40 :any "no-axiom <"] [41 :recur [42 :any "no-axiom +"] [43 :call "vs.macros/-acc-push" [44 :var "a"] [45 :call "vs.macros/-agg-subst" [46 :call "vs.macros/-fnth" [47 :var "f"] [48 :var "i"]] [49 :var "from"] [50 :var "to"]]]] [51 :var "a"]]]] [52 :var "f"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

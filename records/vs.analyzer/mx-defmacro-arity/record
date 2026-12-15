@@ -15,5 +15,8 @@ leaf fn 8 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/mx-acc-onto
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/mx-defmacro-arity" ["d"] [1 :let "ps" [2 :any "no-axiom form-nth"] [3 :call "vs.analyzer/make-list" [4 :call "vs.analyzer/mx-acc-onto" [5 :call "vs.analyzer/accumulator-1" [6 :call "vs.analyzer/make-vector" [7 :call "vs.analyzer/mx-acc-onto" [8 :call "vs.analyzer/accumulator-2" [9 :call "vs.reader-host/sym" [10 :const :other] [11 :const nil]] [12 :call "vs.reader-host/sym" [13 :const :other] [14 :const nil]]] [15 :var "ps"] [16 :const 0] [17 :any "no-axiom form-count"]]]] [18 :var "d"] [19 :const 1] [20 :any "no-axiom form-count"]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,5 +3,8 @@ name vs.analyzer-scope/nsmod-repo
 source src/vs/analyzer_scope.vs
 span sha256:8482a72c979f5379576f18c24f2de1b7c1c4d1a4770f980655c4535b4be6072c 45
 module fn fn.wasm sha256:a5fcc1587fa986d294affff776f6200de40687c6679c13bdcf8d321754381c2e 391 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/nsmod-repo" ["m"] [1 :call "vs.analyzer-scope/frame-slot-string" [2 :var "m"] [3 :const 4]]]
+cost none :callee 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

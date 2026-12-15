@@ -5,5 +5,8 @@ span sha256:ea77a86376efb6ff38fe786d40256d28bfcff0e8c12a3568e01a76f5f32a2f8f 225
 module fn fn.wasm sha256:286187370cf7272cc5fb6d286ca34a43f395f5b077dc32b0cbf86c573dc03cd2 872 kind=1
 leaf fn 0 "vs.core/rt-str-byte-at"
 leaf fn 1 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/line-range-lim" ["s" "n"] [1 :loop [["e" [2 :var "n"]]] [3 :if [4 :if [5 :any "no-axiom <"] [6 :any "no-axiom ="] [7 :const :other]] [8 :let "e1" [9 :any "no-axiom -"] [10 :recur [11 :if [12 :if [13 :any "no-axiom <"] [14 :any "no-axiom ="] [15 :const :other]] [16 :any "no-axiom -"] [17 :var "e1"]]]] [18 :var "e"]]]]
+cost none :any 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

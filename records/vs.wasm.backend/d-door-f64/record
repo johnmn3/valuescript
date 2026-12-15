@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-door-f64
 source src/vs/wasm/backend.vs
 span sha256:317aaedb0135a92571711ec390c407f7f51d0bfb44a86ccc88d0b6e9951e6923 978
-module fn fn.wasm sha256:8e40de93db6b6e2045ab92b5211701514f5a5398c5df0a2586a4adbf523c54cc 2219 kind=1
+module fn fn.wasm sha256:f237f2799d1f5c624daad8c5da3bbef1deffd1472310077814b9d5f1405d0077 1962 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-door-leaf"
 leaf fn 2 "values-equal"
@@ -17,22 +17,20 @@ leaf fn 10 "str"
 leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "\x02:offset"
 leaf fn 13 "vs.compiler-utils/dsl-list4"
-leaf fn 14 "args"
-leaf fn 15 "vs.jit-wasm/ir-get"
-leaf fn 16 "\x01wasm\x00+"
-leaf fn 17 "\x01wasm\x00i32-load"
-leaf fn 18 "\x01wasm\x00shl"
-leaf fn 19 "vs.wasm.backend/d-raw-idx"
-leaf fn 20 "vs.compiler-utils/dsl-list3"
-leaf fn 21 "vs.jit-wasm/ir-count"
-leaf fn 22 "vs.jit-wasm/w5-door-op"
-leaf fn 23 "\x01wasm\x00-"
-leaf fn 24 "\x01wasm\x00*"
-leaf fn 25 "vs.wasm.backend/d-door-f64"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+leaf fn 14 "\x01wasm\x00+"
+leaf fn 15 "\x01wasm\x00i32-load"
+leaf fn 16 "\x01wasm\x00shl"
+leaf fn 17 "vs.wasm.backend/d-raw-idx"
+leaf fn 18 "vs.compiler-utils/dsl-list3"
+leaf fn 19 "vs.jit-wasm/w5-door-op"
+leaf fn 20 "\x01wasm\x00-"
+leaf fn 21 "\x01wasm\x00*"
+leaf fn 22 "vs.wasm.backend/d-door-f64"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/lsym
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-door-f64" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "k" [5 :call "vs.jit-wasm/w5-door-leaf" [6 :var "mb"] [7 :var "node"] [8 :var "env"]] [9 :if [10 :any "no-axiom ="] [11 :if [12 :any "no-axiom ="] [13 :call "vs.wasm.backend/d-emit-rung" [14 :var "cx"] [15 :var "node"] [16 :var "env"] [17 :const 243]] [18 :call "vs.compiler-utils/dsl-list2" [19 :any "op quote"] [20 :call "vs.wasm.backend/d-emit-rung" [21 :var "cx"] [22 :var "node"] [23 :var "env"] [24 :const 242]]]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.compiler-utils/dsl-list4" [28 :any "op quote"] [29 :call "vs.wasm.backend/lsym" [30 :call "vs.jit-wasm/local-windex" [31 :var "mb"] [32 :var "node"]]] [33 :const :other] [34 :const 16]] [35 :if [36 :any "no-axiom ="] [37 :call "vs.compiler-utils/dsl-list4" [38 :any "op quote"] [39 :call "vs.wasm.backend/d-raw-addr" [40 :var "cx"] [41 :call "vs.jit-wasm/call-arg" [42 :var "node"] [43 :const 1]] [44 :var "env"] [45 :const 5] [46 :const -1] [47 :call "vs.wasm.backend/lsym" [48 :call "vs.jit-wasm/local-windex" [49 :var "mb"] [50 :call "vs.jit-wasm/call-arg" [51 :var "node"] [52 :const 0]]]]] [53 :const :other] [54 :const 24]] [55 :let "n" [56 :call "vs.jit-wasm/ir-call-argc" [57 :var "node"]] [58 :let "op" [59 :call "vs.jit-wasm/w5-door-op" [60 :var "node"] [61 :var "env"]] [62 :let "h" [63 :if [64 :any "no-axiom ="] [65 :any "op quote"] [66 :if [67 :any "no-axiom ="] [68 :any "op quote"] [69 :any "op quote"]]] [70 :loop [["i" [71 :const 1]] ["acc" [72 :call "vs.wasm.backend/d-door-f64" [73 :var "cx"] [74 :call "vs.jit-wasm/call-arg" [75 :var "node"] [76 :const 0]] [77 :var "env"]]]] [78 :if [79 :any "no-axiom <"] [80 :recur [81 :any "no-axiom inc"] [82 :call "vs.compiler-utils/dsl-list3" [83 :var "h"] [84 :var "acc"] [85 :call "vs.wasm.backend/d-door-f64" [86 :var "cx"] [87 :call "vs.jit-wasm/call-arg" [88 :var "node"] [89 :var "i"]] [90 :var "env"]]]] [91 :var "acc"]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

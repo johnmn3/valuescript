@@ -20,5 +20,8 @@ leaf fn 13 "bit-and"
 leaf fn 14 "bit-or"
 leaf fn 15 "bit-xor"
 inline vs.analyzer/f6-c9-core?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f6-c9-ident" ["code" "rf" "init" "cx"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :if [5 :any "no-axiom nil?"] [6 :const :other] [7 :any "no-axiom reader-symbol?"]] [8 :const :other]] [9 :if [10 :call "vs.analyzer/f6-c9-core?" [11 :var "rf"] [12 :const :other] [13 :var "cx"]] [14 :any "vector-items"] [15 :if [16 :call "vs.analyzer/f6-c9-core?" [17 :var "rf"] [18 :const :other] [19 :var "cx"]] [20 :any "vector-items"] [21 :if [22 :call "vs.analyzer/f6-c9-core?" [23 :var "rf"] [24 :const :other] [25 :var "cx"]] [26 :any "vector-items"] [27 :if [28 :call "vs.analyzer/f6-c9-core?" [29 :var "rf"] [30 :const :other] [31 :var "cx"]] [32 :any "vector-items"] [33 :if [34 :call "vs.analyzer/f6-c9-core?" [35 :var "rf"] [36 :const :other] [37 :var "cx"]] [38 :any "vector-items"] [39 :const nil]]]]]] [40 :const nil]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

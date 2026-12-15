@@ -22,5 +22,8 @@ leaf fn 15 "vs.analyzer/reader-accum-push"
 leaf fn 16 "vs.analyzer-scope/form-vec-from-acc"
 inline vs.analyzer/form-vec
 inline vs.analyzer/vs-analyze
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/class-value-node" ["fqcn" "scope" "ns" "opts"] [1 :let "i" [2 :call "vs.analyzer-scope/-last-dot" [3 :var "fqcn"]] [4 :let "q" [5 :if [6 :any "no-axiom >"] [7 :any "no-axiom string-concat-3"] [8 :var "fqcn"]] [9 :call "vs.analyzer/make-call-node" [10 :call "vs.analyzer/make-var-node" [11 :call "vs.analyzer/__vs-internId" [12 :const :other]] [13 :const :other]] [14 :call "vs.analyzer/form-vec" [15 :call "vs.analyzer/reader-accum-push" [16 :call "vs.analyzer/reader-accum-new"] [17 :call "vs.analyzer/vs-analyze" [18 :var "q"] [19 :var "scope"] [20 :var "ns"] [21 :var "opts"]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

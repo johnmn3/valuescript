@@ -4,5 +4,8 @@ source src/vs/jit_wasm.vs
 span sha256:ed6738fc2a4c20559e1fe450ab815eacfa8a05912f10e42d8c1ac8ea6ed1bc5d 975
 module fn fn.wasm sha256:6ec38e3be703d707e17f9ed38db991cfcc020d8943598966ec2cc94671396975 2967 kind=1
 leaf fn 0 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/ir-node-shape-index" ["tk"] [1 :if [2 :any "no-axiom ="] [3 :const 0] [4 :if [5 :any "no-axiom ="] [6 :const 1] [7 :if [8 :any "no-axiom ="] [9 :const 2] [10 :if [11 :any "no-axiom ="] [12 :const 3] [13 :if [14 :any "no-axiom ="] [15 :const 4] [16 :if [17 :any "no-axiom ="] [18 :const 5] [19 :if [20 :any "no-axiom ="] [21 :const 6] [22 :if [23 :any "no-axiom ="] [24 :const 7] [25 :if [26 :any "no-axiom ="] [27 :const 8] [28 :if [29 :any "no-axiom ="] [30 :const 9] [31 :if [32 :any "no-axiom ="] [33 :const 10] [34 :if [35 :any "no-axiom ="] [36 :const 11] [37 :if [38 :any "no-axiom ="] [39 :const 12] [40 :if [41 :any "no-axiom ="] [42 :const 13] [43 :if [44 :any "no-axiom ="] [45 :const 14] [46 :if [47 :any "no-axiom ="] [48 :const 15] [49 :if [50 :any "no-axiom ="] [51 :const 16] [52 :if [53 :any "no-axiom ="] [54 :const 17] [55 :if [56 :any "no-axiom ="] [57 :const 18] [58 :if [59 :any "no-axiom ="] [60 :const 19] [61 :if [62 :any "no-axiom ="] [63 :const 20] [64 :if [65 :any "no-axiom ="] [66 :const 21] [67 :if [68 :any "no-axiom ="] [69 :const 22] [70 :if [71 :any "no-axiom ="] [72 :const 23] [73 :if [74 :any "no-axiom ="] [75 :const 24] [76 :if [77 :any "no-axiom ="] [78 :const 25] [79 :const -1]]]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

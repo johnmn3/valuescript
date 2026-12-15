@@ -9,5 +9,8 @@ leaf fn 2 "vs.analyzer/vs-analyze"
 leaf fn 3 "java.lang.IllegalArgumentException"
 leaf fn 4 "vs.analyzer/ns-op-throw"
 leaf fn 5 "vs.analyzer/vs-try-core"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-try" ["form" "scope" "ns" "opts"] [1 :let "m" [2 :call "vs.analyzer/try-refusal" [3 :var "form"] [4 :var "scope"] [5 :var "ns"]] [6 :let "tl" [7 :if [8 :var "m"] [9 :const nil] [10 :call "vs.analyzer/top-try-load-form" [11 :var "form"] [12 :var "scope"] [13 :var "ns"]]] [14 :if [15 :var "tl"] [16 :call "vs.analyzer/vs-analyze" [17 :var "tl"] [18 :var "scope"] [19 :var "ns"] [20 :var "opts"]] [21 :if [22 :var "m"] [23 :call "vs.analyzer/vs-analyze" [24 :call "vs.analyzer/ns-op-throw" [25 :const :other] [26 :var "m"]] [27 :var "scope"] [28 :var "ns"] [29 :var "opts"]] [30 :call "vs.analyzer/vs-try-core" [31 :var "form"] [32 :var "scope"] [33 :var "ns"] [34 :var "opts"]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

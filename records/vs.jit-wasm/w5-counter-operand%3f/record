@@ -5,5 +5,8 @@ span sha256:05ddb8ab0d72e167152e92ccca2e9e06cae60b72902d33f41ee845604bb68223 115
 module fn fn.wasm sha256:79828fff3765a46bd402046d4d997360b976954a98ecf2bb3f7ba4e4ec4da913 634 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-value-mt"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-counter-operand?" ["x" "env"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :any "no-axiom not"] [6 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -11,5 +11,8 @@ leaf fn 4 "vs.analyzer-scope/-name-hash"
 leaf fn 5 "vs.analyzer-scope/-nameset-add"
 inline vs.analyzer-scope/-nameset-new
 inline vs.analyzer-scope/-nameset-probe
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/-nameset-add" ["s" "k"] [1 :let "s'1" [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer-scope/-nameset-new" [5 :const 16]] [6 :var "s"]] [7 :let "i" [8 :call "vs.analyzer-scope/-nameset-probe" [9 :var "s'1"] [10 :var "k"]] [11 :if [12 :any "no-axiom not"] [13 :var "s'1"] [14 :let "n" [15 :any "no-axiom +"] [16 :let "cap" [17 :any "no-axiom -"] [18 :if [19 :any "no-axiom >"] [20 :let "g" [21 :call "vs.analyzer-scope/-nameset-new" [22 :any "no-axiom *"]] [23 :any "op do"]] [24 :any "op do"]]]]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

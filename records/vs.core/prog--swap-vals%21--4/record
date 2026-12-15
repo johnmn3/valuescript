@@ -4,5 +4,8 @@ source src/vs/core.vs
 span sha256:0178c0ba860f9d6c7980fea1f47aa4cd3195ed51e0e5559f1fcd94d771c4d915 77
 module fn fn.wasm sha256:54437ba1c99023b48a672e88378f6f0d48b98afdf26bec4fc461bee5822010f3 390 kind=1
 leaf fn 0 "vs.core/prog-h-state-swap-loop!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--swap-vals!--4" ["a" "f" "x" "y"] [1 :any "no-axiom vs.core/prog-h-state-swap-loop!"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -6,5 +6,8 @@ module fn fn.wasm sha256:bef44317a138eb75d0151d4e555f2c7f1d239a0428e791cde43f964
 leaf fn 0 "char"
 leaf fn 1 "str"
 inline vs.ir/ir-hashbuf-u8
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/-ir-hb-i32le" ["buf" "w"] [1 :call "vs.ir/ir-hashbuf-u8" [2 :call "vs.ir/ir-hashbuf-u8" [3 :call "vs.ir/ir-hashbuf-u8" [4 :call "vs.ir/ir-hashbuf-u8" [5 :var "buf"] [6 :var "w"]] [7 :any "no-axiom unsigned-bit-shift-right"]] [8 :any "no-axiom unsigned-bit-shift-right"]] [9 :any "no-axiom unsigned-bit-shift-right"]]]
+cost none :callee 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

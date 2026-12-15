@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fold-site
 source src/vs/core.vs
 span sha256:c9c485edf405bf8b6d2e7e738e1eda1e4a740e99705b10d78d3ea12dd24e41b5 1715
-module fn fn.wasm sha256:3328006a23379aafd84fec37f3e4a2dd832b995ea37f03c0eb02ff0854030d1f 3811 kind=1
+module fn fn.wasm sha256:0fcc4c498fde7658e5812a5b16af9fe9086ebb631fde5b6350f8df1a9c79029c 3819 kind=1
 module clo-28c8901af02825a9 clo-28c8901af02825a9.wasm sha256:0df7693a0a588f54ac3c700ef4714a021a75e0441ced57acca0d0b7e0f8b30e7 485 kind=1 cid=clo-28c8901af02825a9 capc=1 argc=1
 module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f41edb2100fb296e132871e001468ed9de5b60033f1f0c 363 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0
 module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:80a14d1e3b33be0fdeea5f09e39bb7952ffb261d5d5d7aa1b3a0241d00cf5ca5 752 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
@@ -73,5 +73,8 @@ inline vs.core/prog--get--2
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-fold-slice-key
 inline vs.core/prog-h-reduced?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-fold-site" ["rf" "slice-fn" "slices" "init" "rerun"] [1 :let "unit" [2 :fn []] [3 :let "runner" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "unit"] [7 :fn []]] [8 :loop [["us" [9 :any "no-axiom vs.core/prog--seq"]] ["acc" [10 :var "init"]]] [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :var "acc"] [14 :let "u" [15 :any "no-axiom vs.core/prog--first"] [16 :let "code" [17 :any "no-axiom vs.core/prog--nth--2"] [18 :if [19 :any "no-axiom ="] [20 :any "op call"] [21 :if [22 :any "no-axiom ="] [23 :any "op throw"] [24 :let "r" [25 :any "no-axiom vs.core/rt-call2"] [26 :if [27 :any "no-axiom vs.core/prog-h-reduced?"] [28 :any "no-axiom vs.core/frame-slot-offset"] [29 :recur [30 :any "no-axiom vs.core/prog--next"] [31 :var "r"]]]]]]]]]]]]]
+cost none :any 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

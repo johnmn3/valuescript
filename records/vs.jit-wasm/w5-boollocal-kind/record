@@ -10,5 +10,8 @@ leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.jit-wasm/w5-env-get"
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-boolmark-kind
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-boollocal-kind" ["env" "node"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :any "no-axiom >="] [7 :var "and__0"]]] [8 :let "and__0" [9 :call "vs.jit-wasm/w5-boolmark-kind" [10 :var "env"] [11 :call "vs.jit-wasm/ir-local-slot" [12 :var "node"]]] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :var "and__0"] [21 :const 0]]] [22 :const 0]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

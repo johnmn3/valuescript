@@ -5,5 +5,8 @@ span sha256:e99429ad9389d3bc8ffc6fb614c5352f191d61a4c02f7e64628650d2ba45900a 257
 module fn fn.wasm sha256:1f91e1e834c5fd814e1d7eb6edd84fe7be3da6f1e6761b626272395daedefe59 350 kind=1
 leaf fn 0 "vs.core/rt-flist2"
 inline vs.compiler-utils/dsl-list2
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.compiler-utils/pair" ["form" "mt"] [1 :call "vs.compiler-utils/dsl-list2" [2 :var "form"] [3 :var "mt"]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

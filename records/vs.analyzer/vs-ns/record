@@ -31,5 +31,8 @@ leaf fn 24 "vs.analyzer-scope/nsc-wit-modules"
 leaf fn 25 "vs.analyzer/vs-foreign-nodes"
 inline vs.analyzer/js-module-refusal
 inline vs.analyzer/parse-ns-form
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-ns" ["form" "scope" "ns" "opts"] [1 :let "ctx" [2 :call "vs.analyzer/parse-ns-form" [3 :var "form"]] [4 :let "node" [5 :any "no-axiom make-ns-node"] [6 :let "tctx" [7 :if [8 :any "no-axiom ="] [9 :var "ns"] [10 :var "ctx"]] [11 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

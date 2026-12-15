@@ -38,5 +38,8 @@ inline vs.jit-wasm/w5-arr-aset?
 inline vs.jit-wasm/w5-emit-test
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w5-op
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-stmt" ["mb" "node" "env"] [1 :let "tn" [2 :if [3 :any "no-axiom nil?"] [4 :const 0] [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]]] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom ="]]] [14 :const nil] [15 :if [16 :any "no-axiom ="] [17 :call "vs.jit-wasm/w5-emit-let-at" [18 :var "mb"] [19 :var "node"] [20 :var "env"] [21 :const :other]] [22 :if [23 :call "vs.jit-wasm/w5-arr-aset?" [24 :var "mb"] [25 :var "node"] [26 :var "env"]] [27 :call "vs.jit-wasm/w5-emit-arr-aset-stmt" [28 :var "mb"] [29 :var "node"] [30 :var "env"]] [31 :if [32 :call "vs.jit-wasm/w5-aset-stmt?" [33 :var "mb"] [34 :var "node"] [35 :var "env"]] [36 :call "vs.jit-wasm/w5-emit-aset-stmt" [37 :var "mb"] [38 :var "node"] [39 :var "env"]] [40 :if [41 :any "no-axiom ="] [42 :let "or__0" [43 :call "vs.jit-wasm/ir-if-else" [44 :var "node"]] [45 :any "op do"]] [46 :if [47 :any "no-axiom ="] [48 :let "or__0" [49 :call "vs.jit-wasm/forms-count" [50 :var "node"]] [51 :loop [["i" [52 :const 0]]] [53 :if [54 :any "no-axiom <"] [55 :any "op do"] [56 :const nil]]]] [57 :any "op do"]]]]]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

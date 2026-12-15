@@ -6,5 +6,8 @@ module fn fn.wasm sha256:365a0e6b8d1231719997089c5be3a34cf3963ffc041fef17cd8ca3b
 leaf fn 0 "\x01wasm\x00f64-max"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00f64-min"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/float-binop" ["h"] [1 :if [2 :any "no-axiom ="] [3 :const 165] [4 :if [5 :any "no-axiom ="] [6 :const 164] [7 :const 0]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -33,5 +33,8 @@ inline vs.core/line-view
 inline vs.core/prog--str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/line-view-subvec" ["v" "a" "b"] [1 :let "e" [2 :any "no-axiom vs.core/line-view-entry"] [3 :let "n" [4 :any "no-axiom vs.core/line-view-count"] [5 :if [6 :if [7 :any "no-axiom <"] [8 :const :other] [9 :if [10 :any "no-axiom <"] [11 :const :other] [12 :any "no-axiom <"]]] [13 :any "op throw"] [14 :if [15 :any "no-axiom ="] [16 :let "p" [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom vs.core/rt-struct-get"] [20 :any "no-axiom vs.core/line-view-start"]] [21 :any "no-axiom vs.core/line-view"]] [22 :let "p" [23 :any "no-axiom vs.core/rt-seqat"] [24 :let "lo" [25 :any "no-axiom vs.core/line-view-start"] [26 :let "hi" [27 :any "no-axiom vs.core/rt-struct-get"] [28 :let "lim" [29 :if [30 :any "no-axiom ="] [31 :any "no-axiom vs.core/rt-struct-get"] [32 :any "no-axiom vs.core/line-view-start"]] [33 :let "sv" [34 :any "no-axiom vs.core/line-view"] [35 :any "op do"]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

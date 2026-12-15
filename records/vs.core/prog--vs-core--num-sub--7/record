@@ -2,7 +2,52 @@ vs-record 1
 name vs.core/prog--vs-core--num-sub--7
 source src/vs/core.vs
 span sha256:4283a7cbf9c27af36cccf83f4a9044c34fa9b4fc4326abcc7ba8a52b136870a7 124
-module fn fn.wasm sha256:5968da2b3d79d44249525ba225a7d59a6c05038ef4d3c974b9745cfa19bc5f00 386 kind=1
+module fn fn.wasm sha256:62b1d7e780346ed3b7f265658a570e93db17fa69c2bca55e9254ea3711f7f3df 394 kind=1
 leaf fn 0 "vs.core/num-sub"
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--vs-core--num-sub--7" ["a" "b" "c" "d" "e" "f" "g"] [1 :op "-" ["raw" "raw"] [2 :op "-" ["raw" "raw"] [3 :op "-" ["raw" "raw"] [4 :op "-" ["raw" "raw"] [5 :op "-" ["raw" "raw"] [6 :op "-" ["raw" "raw"] [7 :var "a"] [8 :var "b"]] [9 :var "c"]] [10 :var "d"]] [11 :var "e"]] [12 :var "f"]] [13 :var "g"]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 0
+cost lp c.9 0
+cost lp c.10 0
+cost lp c.11 0
+cost lp c.12 0
+cost lp c.13 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp b.9 0
+cost lp b.10 0
+cost lp b.11 0
+cost lp b.12 0
+cost lp b.13 0
+cost lp s.1 232
+cost lp s.2 88
+cost lp s.3 72
+cost lp s.4 56
+cost lp s.5 40
+cost lp s.6 24
+cost lp s.7 8
+cost lp s.8 8
+cost lp s.9 8
+cost lp s.10 8
+cost lp s.11 8
+cost lp s.12 8
+cost lp s.13 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 232
+cost kept blocks 0
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

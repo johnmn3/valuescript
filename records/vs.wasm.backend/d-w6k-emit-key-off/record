@@ -50,5 +50,8 @@ inline vs.wasm.backend/d-w6k-emit-handle-p
 inline vs.wasm.backend/d-w6k-emit-lo-eq
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/w6k-s
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-w6k-emit-key-off" ["cx" "operand" "env" "ombase"] [1 :let "s" [2 :call "vs.wasm.backend/w6k-s" [3 :var "cx"]] [4 :let "ifi" [5 :fn []] [6 :call "vs.compiler-utils/dsl-list3" [7 :any "op quote"] [8 :call "vs.wasm.backend/d-w6k-emit-operand-to-scratch" [9 :var "cx"] [10 :var "operand"] [11 :var "env"]] [12 :any "op call"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

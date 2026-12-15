@@ -22,5 +22,8 @@ leaf fn 15 "vs.core/rt-atom-mark!"
 leaf fn 16 "vs.core/rt-epoch-unpin"
 inline vs.core/prog-h-ea-fill!
 inline vs.core/prog-h-ea-n
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-ea-snapshot" ["h"] [1 :let "e" [2 :any "no-axiom vs.core/rt-epoch-pin"] [3 :let "root" [4 :any "no-axiom vs.core/rt-atom-peek"] [5 :let "n" [6 :any "no-axiom vs.core/prog-h-ea-n"] [7 :let "b" [8 :if [9 :any "no-axiom vs.core/rt-map?"] [10 :any "no-axiom vs.core/rt-acc-sized"] [11 :any "no-axiom vs.core/rt-arr-kind!"]] [12 :any "op do"]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

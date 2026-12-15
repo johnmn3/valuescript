@@ -3,5 +3,8 @@ name vs.jit-wasm/-ACC-CAP0
 source src/vs/jit_wasm.vs
 span sha256:40f3b9b28714d64b88981434111dfa262a0bd372f1c2d05ddb32ad41af04a8a8 18
 module value value.wasm sha256:85ce13bb64325815c0a598f8c01bd2d0c183f306b8efe5ae18c34876293d97be 315 kind=2
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/-ACC-CAP0" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

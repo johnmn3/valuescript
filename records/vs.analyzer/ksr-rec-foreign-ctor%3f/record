@@ -11,5 +11,8 @@ leaf fn 4 "values-equal"
 leaf fn 5 "syntax-quote"
 leaf fn 6 "vs.analyzer/ksr-rec-foreign-ctor?"
 leaf fn 7 "vs.analyzer/form-set?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ksr-rec-foreign-ctor?" ["form" "cname" "cns"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "h" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :let "hn" [9 :if [10 :any "no-axiom reader-symbol?"] [11 :any "no-axiom reader-symbol-name"] [12 :const :other]] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :const :other] [21 :if [22 :if [23 :any "no-axiom reader-symbol?"] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom not"] [27 :const :other]] [28 :const :other]] [29 :const :other] [30 :loop [["or__0" [31 :const 0]]] [32 :if [33 :any "no-axiom <"] [34 :if [35 :call "vs.analyzer/ksr-rec-foreign-ctor?" [36 :any "no-axiom form-nth"] [37 :var "cname"] [38 :var "cns"]] [39 :const :other] [40 :recur [41 :any "no-axiom +"]]] [42 :const :other]]]]]]] [43 :if [44 :let "h" [45 :any "no-axiom form-vector?"] [46 :if [47 :var "h"] [48 :var "h"] [49 :let "hn" [50 :any "no-axiom form-map?"] [51 :if [52 :var "hn"] [53 :var "hn"] [54 :call "vs.analyzer/form-set?" [55 :var "form"]]]]]] [56 :loop [["h" [57 :const 0]]] [58 :if [59 :any "no-axiom <"] [60 :if [61 :call "vs.analyzer/ksr-rec-foreign-ctor?" [62 :any "no-axiom form-nth"] [63 :var "cname"] [64 :var "cns"]] [65 :const :other] [66 :recur [67 :any "no-axiom +"]]] [68 :const :other]]] [69 :const :other]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

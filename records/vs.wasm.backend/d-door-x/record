@@ -26,5 +26,8 @@ leaf fn 19 "\x01wasm\x00f64-convert-i64"
 leaf fn 20 "vs.compiler-utils/dsl-list2"
 leaf fn 21 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/lsym
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-door-x" ["cx" "x" "env" "vt" "ti" "door"] [1 :let "t" [2 :call "vs.wasm.backend/lsym" [3 :var "ti"]] [4 :let "old" [5 :call "vs.jit-wasm/w5-door-begin!" [6 :var "x"] [7 :var "vt"]] [8 :let "xf" [9 :call "vs.compiler-utils/pair-form" [10 :call "vs.wasm.backend/d-emit-as-boxed" [11 :var "cx"] [12 :var "x"] [13 :var "env"] [14 :any "op var"]]] [15 :let "tp" [16 :call "vs.jit-wasm/w5-door-end!" [17 :var "old"]] [18 :let "body" [19 :call "vs.compiler-utils/dsl-list3" [20 :any "op quote"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :var "t"] [24 :var "xf"]] [25 :var "door"]] [26 :if [27 :any "no-axiom nil?"] [28 :var "body"] [29 :let "lp" [30 :call "vs.wasm.backend/lsym" [31 :any "no-axiom nth"]] [32 :let "r" [33 :any "no-axiom nth"] [34 :call "vs.compiler-utils/dsl-list6" [35 :any "op quote"] [36 :const :other] [37 :if [38 :any "no-axiom ="] [39 :const :other] [40 :const :other]] [41 :any "no-axiom nth"] [42 :var "body"] [43 :if [44 :let "and__0" [45 :any "no-axiom ="] [46 :if [47 :var "and__0"] [48 :any "no-axiom ="] [49 :var "and__0"]]] [50 :call "vs.compiler-utils/dsl-list2" [51 :any "op quote"] [52 :var "lp"]] [53 :var "lp"]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

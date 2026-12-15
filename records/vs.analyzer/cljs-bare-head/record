@@ -11,5 +11,8 @@ leaf fn 4 "form-count"
 leaf fn 5 "vs.analyzer/make-list"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/form-slice
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/cljs-bare-head" ["form"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/__vs-jsConcat" [3 :call "vs.analyzer/reader-accum-push" [4 :call "vs.analyzer/reader-accum-new"] [5 :call "vs.analyzer/reader-symbol" [6 :any "no-axiom reader-symbol-name"]]] [7 :call "vs.analyzer/form-slice" [8 :var "form"] [9 :const 1]]]]]
+cost none :callee 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

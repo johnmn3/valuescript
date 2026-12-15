@@ -5,5 +5,8 @@ span sha256:09c65cf08054c383f4a36fa2f88224df688427d8c45377f3f822a2894b6adddf 93
 module fn fn.wasm sha256:d0b796db32b7d0438f5cb99e09b0f101d55be8924e425bf1016ffdaf2960ad67 500 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 inline vs.jit-wasm/w5-guard-k-key
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-guard-k" ["env"] [1 :let "v" [2 :call "vs.jit-wasm/w5-env-get" [3 :var "env"] [4 :call "vs.jit-wasm/w5-guard-k-key"]] [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom -"] [8 :const 0]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -34,5 +34,8 @@ inline vs.macros/-sym
 inline vs.macros/-truthy?
 inline vs.macros/-vec2
 inline vs.macros/-vec3
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/expand-assert" ["expr" "msg"] [1 :let "shown" [2 :call "vs.macros/-list2" [3 :call "vs.macros/-sym" [4 :const :other]] [5 :call "vs.macros/-list2" [6 :call "vs.macros/-sym" [7 :const :other]] [8 :var "expr"]]] [9 :call "vs.macros/-list3" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :call "vs.macros/-sym" [13 :const :other]] [14 :call "vs.macros/-if-not2" [15 :var "expr"] [16 :call "vs.macros/-list2" [17 :call "vs.macros/-sym" [18 :const :other]] [19 :call "vs.macros/-list3" [20 :call "vs.reader-host/sym" [21 :const :other] [22 :const :other]] [23 :const :other] [24 :if [25 :call "vs.macros/-truthy?" [26 :var "msg"]] [27 :call "vs.macros/-make-list" [28 :call "vs.macros/-form-into" [29 :call "vs.macros/-vec2" [30 :call "vs.macros/-sym" [31 :const :other]] [32 :const :other]] [33 :call "vs.macros/-vec3" [34 :var "msg"] [35 :const :other] [36 :var "shown"]]]] [37 :call "vs.macros/-list3" [38 :call "vs.macros/-sym" [39 :const :other]] [40 :const :other] [41 :var "shown"]]]]]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

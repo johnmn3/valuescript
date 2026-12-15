@@ -5,5 +5,8 @@ span sha256:100493aebcad11a4becb73206b290cbe9261a81154dddc89e1ed049d964fa110 81
 module fn fn.wasm sha256:3ad313b202b9bf9fb7c41c06b49d799d5423741fa2172872e0cbf621a3898e35 390 kind=1
 leaf fn 0 "vs.reader/vs-skip-to-eol"
 leaf fn 1 "vs.reader/vs-read-form"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/vs-read-shebang" ["reader"] [1 :any "op do"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,6 @@
 count
 inc
 nth
-vs.core/rt-drop-own
 vs.jit-wasm/mark-boolbox
 vs.jit-wasm/mark-host-abi
 vs.jit-wasm/mark-host-call-abi

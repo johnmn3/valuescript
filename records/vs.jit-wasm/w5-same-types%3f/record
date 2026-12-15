@@ -10,5 +10,8 @@ leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.jit-wasm/emit-gap"
 leaf fn 5 "nth"
 inline vs.jit-wasm/-vnth
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-same-types?" ["a" "b" "n"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :recur [8 :any "no-axiom inc"]] [9 :const :other]] [10 :const :other]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -6,5 +6,8 @@ module fn fn.wasm sha256:0b22544a5ccb2687a52a0f180a43d4e96b3b2433e795b8be56b2752
 leaf fn 0 "vs.ir/string-local-get"
 leaf fn 1 "vs.ir/string-slab-get"
 inline vs.ir/defined?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/vs-lookup-string" ["id"] [1 :let "local" [2 :call "vs.ir/string-local-get" [3 :var "id"]] [4 :if [5 :call "vs.ir/defined?" [6 :var "local"]] [7 :var "local"] [8 :call "vs.ir/string-slab-get" [9 :var "id"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

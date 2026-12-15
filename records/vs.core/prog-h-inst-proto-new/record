@@ -23,5 +23,8 @@ leaf fn 16 "\x02:inst-ms*"
 leaf fn 17 "\x02:method-map"
 leaf fn 18 "\x02:impls"
 inline vs.core/prog--list--1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-inst-proto-new" [] [1 :let "sig" [2 :any "no-axiom vs.core/rt-passoc"] [3 :any "no-axiom vs.core/rt-passoc"]]]
+cost none :any 2
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

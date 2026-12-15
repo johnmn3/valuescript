@@ -5,5 +5,8 @@ span sha256:88980f6e14eaa853a4ec4fac0d96bd18f4dff0fef446f2f745e00c3814ee3f88 58
 module fn fn.wasm sha256:8b10b53605a30c516e4d14f6dedef798e9fec1e5881612b1fe9fcd96334cece0 432 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/ir-params-nil?" ["node"] [1 :any "no-axiom nil?"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

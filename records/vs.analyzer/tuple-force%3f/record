@@ -15,5 +15,8 @@ leaf fn 8 "vs.analyzer/reader-form-meta-form"
 leaf fn 9 "form-count"
 leaf fn 10 "less-than"
 leaf fn 11 "less-or-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/tuple-force?" ["form" "ns"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :call "vs.analyzer/user-def-meta?" [11 :var "ns"]] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :any "no-axiom nil?"] [16 :if [17 :var "and__3"] [18 :let "and__4" [19 :any "no-axiom <"] [20 :if [21 :var "and__4"] [22 :any "no-axiom <="] [23 :var "and__4"]]] [24 :var "and__3"]]] [25 :var "and__2"]]] [26 :var "and__1"]]] [27 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -4,5 +4,8 @@ source src/vs/ir.vs
 span sha256:abeff9ecc8e8275eed5c933dcb0ddfee3958c04e985e83550193d1c0d5cb2495 322
 module fn fn.wasm sha256:e7045908274e83b4df6a2642eb656168b26daa4f5162d7b020cb2a15b19047f2 769 kind=1
 leaf fn 0 "vs.ir/ir-hashbuf-u8"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/vs-hash-i32" ["hash" "v"] [1 :let "x" [2 :let "x" [3 :var "v"] [4 :if [5 :var "x"] [6 :var "x"] [7 :const 0]]] [8 :call "vs.ir/ir-hashbuf-u8" [9 :call "vs.ir/ir-hashbuf-u8" [10 :call "vs.ir/ir-hashbuf-u8" [11 :call "vs.ir/ir-hashbuf-u8" [12 :var "hash"] [13 :any "no-axiom bit-and"]] [14 :any "no-axiom bit-and"]] [15 :any "no-axiom bit-and"]] [16 :any "no-axiom bit-and"]]]]
+cost none :any 13
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

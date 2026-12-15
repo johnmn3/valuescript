@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/def-cert
 source src/vs/cost/infer.vs
 span sha256:9fa238df4fb96f414c880add130f2417f5973c975a60d89194c5bd83976226c3 751
-module fn fn.wasm sha256:f77dfaee58cd7cf8019b43fafdff299ef01ecfd284c354c116dcc5b4e83fcee6 1273 kind=1
+module fn fn.wasm sha256:df5df7a7c0698df349a9edd2a6d321c44050e840f85b6d009f7b7cbf36357c7e 1309 kind=1
 leaf fn 0 "\x02:callees"
 leaf fn 1 "\x02:claims"
 leaf fn 2 "vs.core/rt-kvmap-own"
@@ -28,5 +28,9 @@ leaf fn 21 "zipmap"
 leaf fn 22 "ex-info"
 leaf fn 23 "throw-error"
 leaf fn 24 "vs.core/rt-vec-lit"
+leaf fn 25 "vs.core/rt-drop-own"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/def-cert" ["qualified" "cir" "claims" "callee-sigs"] [1 :let "text" [2 :call "vs.cost.infer/certificate" [3 :var "cir"] [4 :any "no-axiom vs.core/rt-kvmap-own"]] [5 :let "c" [6 :call "vs.cost.infer/parse-cert" [7 :var "text"] [8 :var "cir"]] [9 :let "cls" [10 :call "vs.cost.infer/v-of" [11 :var "claims"]] [12 :let "n" [13 :any "no-axiom count"] [14 :let "lu__retf191778952_0" [15 :any "op do"] [16 :any "op do"]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
