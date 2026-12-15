@@ -29683,33 +29683,55 @@
 
 ;; ── generalization (§2.7)
 (defn ty-generalize [body0 final]   ;; the pending predicates and a body -> the scheme term; final: the ambiguity rule applies (§2.7)
+  ;; MEASURED (K6, 2026-12-15): the front's compile on the default core sat here past 20 min on one def (five stack
+  ;; samples, all under ty-generalize, most in ty-vars-walk and its :or sort's ty-print). Each predicate's vars were
+  ;; walked again in every round of the keep loop and once per other predicate in the ambiguity rule, every membership
+  ;; was a vector scan (ty-in?) and the keep loop's var vector grew without dedup: cubic in the predicates, again per
+  ;; ambiguity round. Now each predicate's vars are walked once (pw), membership is a set and the ambiguity rule counts
+  ;; holders per var; the orders (kept, amb, the scheme's vars) are the vectors' as before.
   (ty-solve!)
   (let [body (ty-zonk body0)
-        ps0 (reduce (fn [a p] (let [z (ty-zonk p)]
-                                (if (= 0 (count (ty-vars-walk z []))) a (if (ty-in? a z) a (conj a z)))))
-                    [] (deref ty-preds))
+        sadd (fn [s x] (vs.core/rt-set-assoc s x))
+        st0 (reduce (fn [st p] (let [z (ty-zonk p) w (ty-vars-walk z [])]
+                                 (if (= 0 (count w)) st
+                                     (if (contains? (nth st 1) z) st
+                                         [(conj (nth st 0) z) (sadd (nth st 1) z) (vs.core/rt-passoc (nth st 2) z w)]))))
+                    [[] #{} {}] (deref ty-preds))
+        ps0 (nth st0 0)
+        pw (nth st0 2)   ;; a predicate -> its vars (ty-vars-walk), walked once
         bvars (ty-vars-walk body [])
-        keep (loop [vs bvars kept [] rest ps0]
-               (let [hit (reduce (fn [a p] (if (some (fn [v] (ty-in? vs v)) (ty-vars-walk p [])) (conj a p) a)) [] rest)]
+        bset (reduce sadd #{} bvars)
+        keep (loop [vs bset kept [] rest ps0]
+               (let [hit (reduce (fn [a p] (if (some (fn [v] (contains? vs v)) (get pw p)) (conj a p) a)) [] rest)]
                  (if (= 0 (count hit))
                    kept
-                   (recur (reduce (fn [a p] (into a (ty-vars-walk p []))) vs hit)
-                          (into kept hit)
-                          (reduce (fn [a p] (if (ty-in? hit p) a (conj a p))) [] rest)))))
+                   (let [hs (reduce sadd #{} hit)]
+                     (recur (reduce (fn [s p] (reduce sadd s (get pw p))) vs hit)
+                            (into kept hit)
+                            (reduce (fn [a p] (if (contains? hs p) a (conj a p))) [] rest))))))
+        ;; a var's count of the kept predicates that hold it (keep holds no two equal predicates: ps0 is deduped)
+        cnt (reduce (fn [m q] (reduce (fn [m v] (vs.core/rt-passoc m v (+ 1 (get m v 0)))) m (get pw q))) {} keep)
         amb (reduce (fn [a p]
                       (let [ix (ty-out-ix (nth p 0))]
                         (if (if (nil? ix) true (if (not final) true (= (nth p 0) ":Call")))
                           a
-                          (let [others (reduce (fn [x q] (if (= q p) x (into x (ty-vars-walk q [])))) bvars keep)
-                                lonely (some (fn [v] (not (ty-in? others v))) (ty-pred-in-vars p))]
+                          (let [own (get pw p)
+                                ;; v is in `others` (bvars and every other kept predicate's vars) unless no one else holds it
+                                lonely (some (fn [v] (not (if (contains? bset v) true
+                                                              (< 0 (- (get cnt v 0) (if (ty-in? own v) 1 0))))))
+                                             (ty-pred-in-vars p))]
                             (if lonely (conj a p) a)))))
                     [] keep)]
     (if (< 0 (count amb))
       (do (doseq [p amb]
             (let [o (nth p (ty-out-ix (nth p 0)))] (when (ty-var? (ty-walk o)) (ty-bind! (ty-walk o) (ty-any ":ambiguous")))))
-          (reset! ty-preds (reduce (fn [a p] (if (ty-in? amb p) a (conj a p))) [] keep))
+          (let [as (reduce sadd #{} amb)]
+            (reset! ty-preds (reduce (fn [a p] (if (contains? as p) a (conj a p))) [] keep)))
           (ty-generalize body final))
-      (let [qv (reduce (fn [a p] (reduce (fn [x v] (if (ty-in? x v) x (conj x v))) a (ty-vars-walk p []))) bvars keep)]
+      (let [qv (nth (reduce (fn [st p] (reduce (fn [st v] (if (contains? (nth st 1) v) st [(conj (nth st 0) v) (sadd (nth st 1) v)]))
+                                               st (get pw p)))
+                            [bvars bset] keep)
+                    0)]
         (if (= 0 (count qv)) body [":all" qv keep body])))))
 
 ;; ── constraint generation over the analyzed node (§2.7's table)
