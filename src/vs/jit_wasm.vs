@@ -18414,6 +18414,25 @@
     (let [v (frame-slot-offset mb 49)] (if (nil? v) -1 (if (= 0 v) -1 v)))   ;; 'WBUF' slot 49 _selfNameOff
     -1))
 ;; ── end BY-NAME ──
+;; uni-self-name-id: the same slot 49 read as the NUMBER def-name-id answers (the leaf's offset as an int), nil when the
+;; record names no def — what w5-frame-def-set! takes. uni-self-name-off reads the slot as a value, and a leaf offset read as a
+;; value IS the string: boot.vs's arm (1b) stamps def_fn_name, the name's STRING_LEAF, so wuni-module-for handed
+;; w5-frame-def-set! the name string itself, its `(> nid 0)` threw, the try caught it as a gap, and every fn def
+;; under `link` lost its UNI frame to def-module-for's (wext for a plain fn: every scalar boxed). MEASURED (C, 2026-12-14,
+;; diagnostic pair over c57b3a62ceb, VS_UNI_FRAME=why): arm (1b) entered wuni-module-for with `vs.tool.g1/g` and never left
+;; w5-frame-def-set!; def-module-for's own call, with the number 43824448, framed. toolchain/speed-probe.vs ran 55.8 s
+;; for the shipped pair's 1.0 s (STOP land, 2026-12-14 6:49 PM ET). The slot has two writers: boot.vs's arm (1b) stores
+;; the leaf's offset (def_fn_name, already unboxed), def-module-for stores its nameId VALUE (frame-set-slot-offset), an
+;; INT32 box (-791621423 at +0, slot -6) — answered as that box, the number def-module-for's route always passed, so only
+;; arm (1b)'s leaf is read differently.
+(defn uni-self-name-id [mb]
+  (if (> (frame-count mb) 49)
+    (let [w (frame-slot-int mb 49)]
+      (if (= 0 w)
+        nil
+        (let [b (frame-slot-offset mb 49)]
+          (if (= (frame-slot-int b -6) -791621423) b w))))
+    nil))
 
 ;; every value is an i32 (a box_i32 included), so any non-nil value is a number here
 (defn w8j-number? [x]
