@@ -175,3 +175,24 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   against the last session's, and the memo taken on a second inference of each root.
 - blocked: nothing. Then one build with the frozen list.
 - needs from C: nothing.
+
+## 3:42 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 4df5b443f8 (pushed; the build's tree is that plus uncommitted analyzer.vs edits)
+- step: the second engine build is running (started 3:42 PM ET, about 27 min), one build with a frozen change list.
+- moved (dev-image session, jit_wasm.vs forms 0-420, 393 definitions, each of these byte-equal to the last session's):
+  - the memo is taken: 393 of 421 roots hit on the second inference, the second pass 0.38 s against the first's 17.1 s,
+    and the env after it is the same text for text.
+  - default rules: the texts before the close, the texts after the close, and each kept constraint set solved again
+    (332 same, 0 differ) are equal with the whole list in.
+  - the first engine's rules (VS_TYPES_EXACT=1): 390 of 390 baseline texts equal with the list up to the last four
+    items; the last four are being checked in that session now.
+- the list this build carries, beyond 4df5b443f8: the memo keyed so a linked pair takes it; the constraint set kept
+  unread (no zonk of every predicate and slot per definition); the cycle sweep's memo; a reason's variables named by
+  position (wasm/encode's ks-walk! line); the solver's memory as a six-slot vector with the read loop's counters local;
+  Tarjan without the one-map state atom; a group's predicates deduped once in the close, not once a member; the closed
+  set read over pending positions only; no dissoc per binding; plain appends in place of swap!; the string escape's
+  fast path; the default flipped on (measured only, not committed unless the bar holds).
+- u1 tests: u1_infer_test passes 35/0 on pair 75641fffa16ce557 (it read 1/34 on the BEFORE pair f6a16424fb6281cb).
+  The whole set runs on the new pair.
+- running: the build; the exact-rules session check of the last four items.
+- blocked: nothing.
+- needs from C: nothing.
