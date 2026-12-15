@@ -29288,11 +29288,13 @@
 (declare ty-gen ty-gen-call ty-solve! ty-zonk ty-tmap ty-apply-fn! ty-final-text ty-self-call form-count-or-0 ty-in-str?)
 
 (def ty-armed (atom false))
+(def cost-cert-mint (atom false))   ;; U7 §3 step 6: a `certs` session (boot.vs, eve-mint's) — ty-arm! 2
 (def ty-mode (atom 0))        ;; VS_TYPES read once: 0 unread · 1 off ("0") · 2 on
 (def ty-trace-mode (atom 0))  ;; VS_TYPES_TRACE read once: 0 unread · 1 off · 2 on ("1")
-(defn ty-arm! [on]   ;; THE SESSION arms inference (§2.5); a test passes true / false, the session 1
+(defn ty-arm! [on]   ;; THE SESSION arms inference (§2.5); a test passes true / false, the session 1, a `certs` session 2
   (let [b (if (nil? on) false (if (= on false) false (if (= on 0) false true)))]
     (reset! ty-armed b)
+    (reset! cost-cert-mint (= on 2))
     (if b 1 0)))
 ;; OPT-IN (VS_TYPES=1), off by default (John 2026-12-15, "Ship it off"): MEASURED 2026-12-15 on pair f4844467aedb4fbc,
 ;; jit_wasm.vs's first 500 forms in one session took 881 s with inference on and 47 s with VS_TYPES=0; one form,
@@ -30482,12 +30484,22 @@
 ;; 5,613 records, none with one. A claimed definition's record carries the certificate its claim was proved by
 ;; (cost-def-cert's, claim lines included), so gate 22 re-checks the claim from the record (§2.9); an unclaimed one's
 ;; carries record-certificate's. No definition is inferred twice for its certificate.
+;; Only where the repository's records are written (C, 2:25 PM ET 2026-12-15: "a user namespace's unclaimed definition
+;; gets record-certificate only in a session that writes records (the mint / eve-mint sessions), never in vs run / vs
+;; -e; a claimed definition keeps its proof everywhere"): a user namespace's unclaimed definition is inferred only in a
+;; `certs` session (boot.vs's word; vs build eve-mint passes it, toolchain/vs-build.vs), which arms ty-arm! with 2 —
+;; cost-cert-mint. `library` alone is no such signal: vs run's harvest (src/vs/main/run.vs inc-harvest!) is a
+;; `macros library` session too, writing the run cache's records, and vs run's whole-file compile (`lazy macros`,
+;; src/vs/main/build.vs) is a minting session that writes none; neither pays an inference per definition. vs -e runs
+;; in no session (ty-armed false). A lang namespace's definition is noted in every minting session, as before.
 (def cost-cert-rows (atom []))
 (defn cost-minting? [] (if (deref ty-armed) (not (true? (vs.wasm.backend/__vs-session-exec?))) false))
 (defn cost-record-core [qualified dnode init ns]   ;; the record certificate's core: typed when inference is on, else untyped
   (if (ty-on?) (cost-typed-core qualified dnode init ns) (try (cost-core-of qualified init) (catch Throwable e nil))))
+(defn cost-record-wanted? [user? cert]   ;; -> does a minting session note this definition's record certificate? (§3 step 6)
+  (if (string? cert) true (if user? (true? (deref cost-cert-mint)) true)))   ;; claimed: its proof, no inference · lang: always
 (defn cost-record-note! [qualified dnode init ns cert]   ;; -> nil; never throws (record-certificate catches, cost-record-core too)
-  (when (cost-minting?)                                  ;; cert: a claimed definition's (cost-def-cert), else nil
+  (when (if (cost-minting?) (cost-record-wanted? (user-def-meta? ns) cert) false)   ;; cert: a claimed definition's (cost-def-cert), else nil
     (let [t (if (string? cert) cert (vs.cost.infer/record-certificate qualified (cost-record-core qualified dnode init ns)))]
       (when (some? t)
         (let [rs (vs.cost.infer/cert-rows qualified t)]
