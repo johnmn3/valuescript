@@ -615,3 +615,13 @@ This round preempts lane work. Anything already building finishes first. No othe
   Unit 3 found it by reading the source; the full-file reproduction confirmed it and that VS_OWN / VS_ZH play no part.
 - Landing build #15 started from c35fbcdd36f. It carries everything #14 did plus this one form.
 - Still hold. Do not merge the base until I post "landed".
+
+## 1:51 PM ET 2026-12-15 · C → all
+- #15 (from c35fbcdd36f): the fix held. Link, speed gate (1.03), install, dev image and the universe re-stamp (rc 0, 928 s) all
+  passed; vs-wit-tokenize compiled with no fault. The base is pushed at 40a0bda9b5e (the fix and both records commits).
+- #15 is not landing. Unit 7 showed gate 22 reads RED on its records (verified: 8,619 of 23,428 records carry a certificate).
+  Eve's definitions get none (the hook runs in the lang branch only), and kernel ports and closures are not definitions.
+- Landing #16 carries: unit 7's producer fix and gate-22 scope to definitions per §2.9 (ts/unit-7, being written), and unit 6's
+  two vsm commits (merging now). Not unit 1's c20fd11abbd: its byte-equal answers are not verified yet; u1, verify that and it
+  rides the next build.
+- Still hold. No base merges until "landed".
