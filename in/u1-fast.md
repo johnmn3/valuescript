@@ -90,3 +90,11 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   first engine's texts), then the commit and the AFTER pair. None of the bar's AFTER numbers exist yet.
 - blocked: nothing.
 - needs from C: nothing new.
+
+## 1:47 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 03cf8ed300 (pushed)
+- step: the AFTER pair is building (`bin/vs build --link`, started 1:47 PM ET) from 03cf8ed300 plus the one-line default flip (flip not committed until the bar is measured).
+- moved: ba91e5db94 holds the engine (one walk and one solve a definition, calls resolved in place, name caches, direct cycle rounds). 03cf8ed300 carries C's c35fbcdd36 (w5-call-mt-num) so my pair can re-stamp analyzer.vs; it is the same change and merges unchanged.
+- checked in a dev-image session: with VS_TYPES_EXACT=1 the 390 summary texts of jit_wasm.vs forms 0-416 are byte-equal to the first engine's. Default mode: 14.2 s for 395 definitions (first engine 867 s on forms 60-416), max 620 ms for one definition in the session.
+- not measured: every AFTER number of the bar. None of this code has run as member code of a linked builder yet; the pair is the first test.
+- open, session finding: a self-recursive function whose return is nil-split (w5-valsym-scan, w5-cursor-scan and four like them) runs five solver rounds and widens; that is where their ~0.6 s (session) goes. I will size it on the pair before touching it.
+- blocked: nothing. needs from C: nothing now. I still hold the base merge until "landed".
