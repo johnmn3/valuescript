@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog--group-by--2" ["f" "c"] [1 :let "it" [2 :any "no-axiom vs.core/rt-lix"] [3 :let "n" [4 :any "no-axiom vs.core/rt-hof-len"] [5 :loop [["hi" [6 :const 0]] ["lo" [7 :const 0]] ["m" [8 :any "no-axiom vs.core/prog-h-coll-map0"]]] [9 :if [10 :any "no-axiom <"] [11 :let "x" [12 :any "no-axiom vs.core/rt-hof-at"] [13 :let "k" [14 :any "no-axiom vs.core/rt-call1"] [15 :recur [16 :if [17 :any "no-axiom <"] [18 :var "hi"] [19 :any "no-axiom +"]] [20 :if [21 :any "no-axiom <"] [22 :any "no-axiom +"] [23 :const 0]] [24 :any "no-axiom vs.core/rt-passoc"]]]] [25 :var "m"]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

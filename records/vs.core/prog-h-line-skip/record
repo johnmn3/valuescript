@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-line-skip" ["leaf" "p" "hi" "n"] [1 :let "base" [2 :any "no-axiom vs.core/num-long"] [3 :let "h" [4 :any "no-axiom vs.core/num-long"] [5 :let "m" [6 :any "no-axiom vs.core/num-long"] [7 :loop [["q" [8 :any "no-axiom vs.core/num-long"]] ["k" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "k"] [13 :var "m"]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "q"] [17 :var "h"]] [18 :recur [19 :op "+" ["raw" "raw"] [20 :var "q"] [21 :const 1]] [22 :if [23 :any "no-axiom vs.core/num-equals"] [24 :op "+" ["raw" "raw"] [25 :var "k"] [26 :const 1]] [27 :var "k"]]] [28 :op "+" ["raw" "raw"] [29 :var "h"] [30 :const 1]]] [31 :var "q"]]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

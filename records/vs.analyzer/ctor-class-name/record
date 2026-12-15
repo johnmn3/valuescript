@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/ctor-class-name" ["head" "nsCtx"] [1 :let "sNs" [2 :any "no-axiom reader-symbol-ns"] [3 :let "nm" [4 :if [5 :any "no-axiom nil?"] [6 :any "no-axiom reader-symbol-name"] [7 :any "no-axiom str"]] [8 :if [9 :any "no-axiom not"] [10 :const nil] [11 :let "className" [12 :any "op interop"] [13 :if [14 :let "and__0" [15 :any "no-axiom not"] [16 :if [17 :var "and__0"] [18 :let "and__1" [19 :any "no-axiom not"] [20 :if [21 :var "and__1"] [22 :call "vs.analyzer-scope/nsc-defs-has?" [23 :var "nsCtx"] [24 :var "className"]] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :any "no-axiom str"] [28 :var "className"]]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -10,7 +10,7 @@ leaf fn 3 "values-equal"
 leaf fn 4 "greater-or-equal"
 inline vs.analyzer/mx-sym-named?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/mx-arity-ok?" ["arities" "n"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "ps" [6 :any "no-axiom form-nth"] [7 :let "k" [8 :any "no-axiom form-count"] [9 :let "amp" [10 :loop [["amp" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.analyzer/mx-sym-named?" [16 :any "no-axiom form-nth"] [17 :const :other]] [18 :var "amp"] [19 :recur [20 :any "no-axiom +"]]] [21 :const -1]]] [22 :if [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom ="] [26 :any "no-axiom >="]] [27 :const :other] [28 :recur [29 :any "no-axiom +"]]]]]] [30 :const :other]]]]
+cost cir [0 :defn "vs.analyzer/mx-arity-ok?" ["arities" "n"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "ps" [6 :any "no-axiom form-nth"] [7 :let "k" [8 :any "no-axiom form-count"] [9 :let "amp" [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.analyzer/mx-sym-named?" [16 :any "no-axiom form-nth"] [17 :const :other]] [18 :var "j"] [19 :recur [20 :any "no-axiom +"]]] [21 :const -1]]] [22 :if [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom ="] [26 :any "no-axiom >="]] [27 :const :other] [28 :recur [29 :any "no-axiom +"]]]]]] [30 :const :other]]]]
 cost none :any 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

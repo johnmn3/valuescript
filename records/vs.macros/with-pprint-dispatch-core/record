@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/with-pprint-dispatch-core" ["f" "body"] [1 :call "vs.macros/-make-list" [2 :call "vs.macros/-acc-into" [3 :call "vs.macros/-acc2" [4 :call "vs.macros/-sym" [5 :const :other]] [6 :call "vs.macros/-vec2" [7 :call "vs.macros/tmp-sym" [8 :const :other] [9 :const 0]] [10 :var "f"]]] [11 :var "body"]]]]
 cost none :callee 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

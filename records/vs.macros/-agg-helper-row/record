@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-agg-helper-row" ["ops" "n" "tab" "t"] [1 :loop [["i" [2 :any "no-axiom -"]] ["acc" [3 :call "vs.macros/-list3" [4 :call "vs.macros/-agg-pscr" [5 :const :other]] [6 :var "tab"] [7 :call "vs.macros/-sym" [8 :const :other]]]]] [9 :if [10 :any "no-axiom <"] [11 :var "acc"] [12 :let "o" [13 :call "vs.macros/-fnth" [14 :call "vs.macros/-fnth" [15 :var "ops"] [16 :var "i"]] [17 :const 1]] [18 :recur [19 :any "no-axiom -"] [20 :call "vs.macros/-list3" [21 :call "vs.macros/-sym" [22 :const :other]] [23 :call "vs.macros/-list4" [24 :call "vs.macros/-agg-pscr" [25 :const :other]] [26 :var "tab"] [27 :var "i"] [28 :if [29 :any "no-axiom reader-keyword?"] [30 :var "t"] [31 :var "o"]]] [32 :var "acc"]]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

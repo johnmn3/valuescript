@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.wasm.backend/d-bi" ["cx" "x"] [1 :call "vs.wasm.backend/call-fi" [2 :var "cx"] [3 :call "vs.jit-wasm/wh-fi-box-i32"] [4 :call "vs.compiler-utils/dsl-list1" [5 :var "x"]]]]
 cost none :callee 3
 layout none
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

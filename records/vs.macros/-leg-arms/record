@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-leg-arms" ["head" "callee" "this" "ars"] [1 :loop [["i" [2 :const 0]] ["a" [3 :var "head"]]] [4 :if [5 :any "no-axiom <"] [6 :let "ps" [7 :call "vs.macros/-make-vector" [8 :call "vs.macros/-leg-params" [9 :var "this"] [10 :call "vs.form-runtime/formCount" [11 :call "vs.macros/-fnth" [12 :var "ars"] [13 :var "i"]]]]] [14 :recur [15 :any "no-axiom +"] [16 :call "vs.macros/-acc-push" [17 :var "a"] [18 :call "vs.macros/-list2" [19 :var "ps"] [20 :call "vs.macros/-make-list" [21 :call "vs.macros/-acc-into" [22 :call "vs.macros/-acc1" [23 :var "callee"]] [24 :var "ps"]]]]]]] [25 :call "vs.macros/-make-list" [26 :var "a"]]]]]
 cost none :any 5
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

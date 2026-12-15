@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-agg-ini-field" ["e"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :call "vs.macros/-agg-sym-is?" [5 :var "e"] [6 :const :other]] [7 :call "vs.macros/-kw" [8 :const :other]] [9 :const nil]] [10 :if [11 :call "vs.macros/-finite-num?" [12 :var "e"]] [13 :var "e"] [14 :const nil]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/sq-concat" ["f" "scope" "ns" "gs"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-2" [3 :call "vs.reader-host/sym" [4 :const :other] [5 :const :other]] [6 :call "vs.analyzer/make-list" [7 :call "vs.analyzer/mx-acc-onto" [8 :call "vs.analyzer/accumulator-1" [9 :call "vs.reader-host/sym" [10 :const :other] [11 :const :other]]] [12 :call "vs.analyzer/make-list" [13 :call "vs.analyzer/sq-parts" [14 :var "f"] [15 :var "scope"] [16 :var "ns"] [17 :var "gs"]]] [18 :const 0] [19 :any "no-axiom form-count"]]]]]]
 cost none :callee 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

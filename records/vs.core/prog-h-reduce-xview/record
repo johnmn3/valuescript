@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-reduce-xview" ["f" "init" "c" "seeded"] [1 :loop [["nd" [2 :var "c"]] ["acc" [3 :var "init"]] ["fresh" [4 :any "no-axiom not"]]] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :if [8 :var "fresh"] [9 :any "no-axiom vs.core/rt-call0"] [10 :var "acc"]] [11 :let "ch" [12 :any "no-axiom vs.core/lazy-realize"] [13 :let "items" [14 :any "no-axiom vs.core/rt-hof-at"] [15 :let "nxt" [16 :any "no-axiom vs.core/rt-hof-at"] [17 :let "m" [18 :any "no-axiom vs.core/rt-hof-len"] [19 :if [20 :any "no-axiom <"] [21 :recur [22 :var "nxt"] [23 :var "acc"] [24 :var "fresh"]] [25 :let "r" [26 :if [27 :var "fresh"] [28 :any "no-axiom vs.core/prog-h-xv-walk"] [29 :any "no-axiom vs.core/prog-h-xv-walk"]] [30 :if [31 :any "no-axiom vs.core/prog-h-reduced?"] [32 :any "no-axiom vs.core/frame-slot-offset"] [33 :recur [34 :var "nxt"] [35 :var "r"] [36 :const :other]]]]]]]]]]]]
 cost none :any 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

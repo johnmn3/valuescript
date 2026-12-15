@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-fold-slices-of" ["n" "coll"] [1 :if [2 :any "no-axiom vs.core/file-range?"] [3 :any "no-axiom vs.core/split"] [4 :if [5 :if [6 :any "no-axiom vs.core/line-view?"] [7 :const :other] [8 :if [9 :any "no-axiom vs.core/rt-vec?"] [10 :const :other] [11 :any "no-axiom ="]]] [12 :let "cnt" [13 :if [14 :any "no-axiom vs.core/line-view?"] [15 :any "no-axiom vs.core/line-view-count"] [16 :if [17 :any "no-axiom vs.core/rt-vec?"] [18 :any "no-axiom vs.core/rt-vcount"] [19 :any "no-axiom vs.core/num-long"]]] [20 :let "k" [21 :if [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :const :other] [25 :any "no-axiom <"]] [26 :any "no-axiom vs.core/prog-h-fold-k"] [27 :var "n"]] [28 :any "no-axiom vs.core/split"]]] [29 :any "no-axiom vs.core/prog--vector--1"]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" ["cx" "operand" "env" "field"] [1 :let "off" [2 :call "vs.wasm.backend/d-host-operand" [3 :var "cx"] [4 :var "operand"] [5 :var "env"]] [6 :call "vs.wasm.backend/slab-guard-form" [7 :var "off"] [8 :const 0] [9 :call "vs.compiler-utils/dsl-list6" [10 :any "op quote"] [11 :const :other] [12 :const :other] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.wasm.backend/ld32" [16 :var "off"] [17 :const 0]] [18 :const -791621423]] [19 :call "vs.wasm.backend/ld32" [20 :call "vs.wasm.backend/ld32" [21 :var "off"] [22 :const 16]] [23 :var "field"]] [24 :call "vs.wasm.backend/ld32" [25 :var "off"] [26 :var "field"]]]]]]
 cost none :callee 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

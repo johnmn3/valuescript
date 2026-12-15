@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/ksr-ctx-bind" ["ctx" "bf" "init"] [1 :call "vs.analyzer/make-vector" [2 :loop [["i" [3 :const 0]] ["a" [4 :call "vs.analyzer/reader-accum-new"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :call "vs.analyzer/reader-accum-push" [10 :var "a"] [11 :if [12 :any "no-axiom ="] [13 :if [14 :any "no-axiom reader-symbol?"] [15 :call "vs.analyzer/ksr-vec-push" [16 :any "no-axiom form-nth"] [17 :call "vs.analyzer/make-vector" [18 :call "vs.analyzer/accumulator-2" [19 :var "bf"] [20 :var "init"]]]] [21 :any "no-axiom form-nth"]] [22 :any "no-axiom form-nth"]]]] [23 :var "a"]]]]]
 cost none :callee 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

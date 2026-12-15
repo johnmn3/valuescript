@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/f1-hof-kids-purity" ["f" "nm" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "d" [4 :call "vs.analyzer/f1-hof-data-from" [5 :var "nm"] [6 :var "n"]] [7 :loop [["i" [8 :const 1]] ["v" [9 :const :other]]] [10 :if [11 :any "no-axiom <"] [12 :let "x" [13 :any "no-axiom form-nth"] [14 :let "v2" [15 :call "vs.analyzer/f1-join" [16 :var "v"] [17 :if [18 :any "no-axiom <"] [19 :call "vs.analyzer/f1-arg-purity" [20 :var "x"] [21 :var "locals"] [22 :var "ns"]] [23 :call "vs.analyzer/f1-purity" [24 :var "x"] [25 :var "locals"] [26 :var "ns"]]]] [27 :if [28 :any "no-axiom ="] [29 :const :other] [30 :recur [31 :any "no-axiom +"] [32 :var "v2"]]]]] [33 :var "v"]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/m08-thrown-msg-head?" ["form"] [1 :let "and__0" [2 :call "vs.form-runtime/isList" [3 :var "form"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom >="] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom reader-symbol?"] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :call "vs.macros/-val-eq" [16 :any "no-axiom reader-symbol-name"] [17 :const :other]] [18 :if [19 :var "and__3"] [20 :any "no-axiom reader-symbol?"] [21 :var "and__3"]]] [22 :var "and__2"]]] [23 :var "and__1"]]] [24 :var "and__0"]]]]
 cost none :callee 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

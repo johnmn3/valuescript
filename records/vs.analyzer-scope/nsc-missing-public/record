@@ -8,7 +8,7 @@ leaf fn 1 "values-equal"
 leaf fn 2 "count"
 leaf fn 3 "nth"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer-scope/nsc-missing-public" ["nm" "names"] [1 :let "cp" [2 :call "vs.analyzer-scope/carried-publics" [3 :var "nm"]] [4 :let "n" [5 :if [6 :let "n" [7 :any "no-axiom ="] [8 :if [9 :var "n"] [10 :var "n"] [11 :any "no-axiom nil?"]]] [12 :const 0] [13 :call "vs.analyzer-scope/frame-count" [14 :var "names"]]] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "s" [20 :call "vs.analyzer-scope/frame-slot-string" [21 :var "names"] [22 :var "i"]] [23 :if [24 :loop [["j" [25 :const 0]]] [26 :if [27 :any "no-axiom <"] [28 :if [29 :any "no-axiom ="] [30 :const :other] [31 :recur [32 :any "no-axiom +"]]] [33 :const :other]]] [34 :recur [35 :any "no-axiom +"]] [36 :var "s"]]] [37 :const nil]]]]]]
+cost cir [0 :defn "vs.analyzer-scope/nsc-missing-public" ["nm" "names"] [1 :let "cp" [2 :call "vs.analyzer-scope/carried-publics" [3 :var "nm"]] [4 :let "n" [5 :if [6 :let "or__0" [7 :any "no-axiom ="] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom nil?"]]] [12 :const 0] [13 :call "vs.analyzer-scope/frame-count" [14 :var "names"]]] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "s" [20 :call "vs.analyzer-scope/frame-slot-string" [21 :var "names"] [22 :var "i"]] [23 :if [24 :loop [["j" [25 :const 0]]] [26 :if [27 :any "no-axiom <"] [28 :if [29 :any "no-axiom ="] [30 :const :other] [31 :recur [32 :any "no-axiom +"]]] [33 :const :other]]] [34 :recur [35 :any "no-axiom +"]] [36 :var "s"]]] [37 :const nil]]]]]]
 cost none :callee 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

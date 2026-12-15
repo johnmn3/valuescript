@@ -14,7 +14,7 @@ leaf fn 7 "vs.core/-c2-assoc3"
 leaf fn 8 "vs.core/__vs-hmKeysArm"
 leaf fn 9 "vs.core/-c2-get3"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.core/map-entries-into" ["acc" "m"] [1 :if [2 :any "no-axiom ="] [3 :let "ks" [4 :any "no-axiom vs.core/__vs-amKeysArm"] [5 :let "kn" [6 :any "no-axiom alength"] [7 :loop [["j" [8 :const 0]] ["a" [9 :var "acc"]]] [10 :if [11 :any "no-axiom ="] [12 :var "a"] [13 :let "k" [14 :any "no-axiom aget"] [15 :recur [16 :any "no-axiom +"] [17 :any "no-axiom vs.core/-c2-assoc3"]]]]]]] [18 :let "ks" [19 :any "no-axiom vs.core/__vs-hmKeysArm"] [20 :if [21 :any "no-axiom nil?"] [22 :var "acc"] [23 :let "kn" [24 :any "no-axiom alength"] [25 :loop [["j" [26 :const 0]] ["a" [27 :var "acc"]]] [28 :if [29 :any "no-axiom ="] [30 :var "a"] [31 :let "k" [32 :any "no-axiom aget"] [33 :recur [34 :any "no-axiom +"] [35 :any "no-axiom vs.core/-c2-assoc3"]]]]]]]]]]
+cost cir [0 :defn "vs.core/map-entries-into" ["acc" "m"] [1 :if [2 :any "no-axiom ="] [3 :let "ks" [4 :any "no-axiom vs.core/__vs-amKeysArm"] [5 :let "kn" [6 :any "no-axiom alength"] [7 :loop [["j" [8 :const 0]] ["a" [9 :var "acc"]]] [10 :if [11 :any "no-axiom ="] [12 :var "a"] [13 :let "k" [14 :any "no-axiom aget"] [15 :recur [16 :any "no-axiom +"] [17 :any "no-axiom vs.core/-c2-assoc3"]]]]]]] [18 :let "ks0" [19 :any "no-axiom vs.core/__vs-hmKeysArm"] [20 :if [21 :any "no-axiom nil?"] [22 :var "acc"] [23 :let "kn'1" [24 :any "no-axiom alength"] [25 :loop [["j'1" [26 :const 0]] ["a'1" [27 :var "acc"]]] [28 :if [29 :any "no-axiom ="] [30 :var "a'1"] [31 :let "k'1" [32 :any "no-axiom aget"] [33 :recur [34 :any "no-axiom +"] [35 :any "no-axiom vs.core/-c2-assoc3"]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

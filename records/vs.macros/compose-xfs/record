@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/compose-xfs" ["grp"] [1 :if [2 :call "vs.macros/-val-eq" [3 :call "vs.form-runtime/formCount" [4 :var "grp"]] [5 :const 1]] [6 :call "vs.macros/-fnth" [7 :var "grp"] [8 :const 0]] [9 :call "vs.macros/-make-list" [10 :call "vs.macros/-acc-into" [11 :call "vs.macros/-acc1" [12 :call "vs.macros/-sym" [13 :const :other]]] [14 :var "grp"]]]]]
 cost none :callee 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

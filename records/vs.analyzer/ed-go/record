@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/ed-go" ["binding" "expr" "ctr"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :call "vs.analyzer/accumulator-2" [4 :call "vs.analyzer/accumulator-1" [5 :call "vs.analyzer/accumulator-2" [6 :var "binding"] [7 :var "expr"]]] [8 :var "ctr"]] [9 :if [10 :any "no-axiom form-vector?"] [11 :call "vs.analyzer/ed-seq" [12 :var "binding"] [13 :var "expr"] [14 :var "ctr"]] [15 :if [16 :any "no-axiom form-map?"] [17 :call "vs.analyzer/ed-map" [18 :var "binding"] [19 :var "expr"] [20 :var "ctr"]] [21 :any "op throw"]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

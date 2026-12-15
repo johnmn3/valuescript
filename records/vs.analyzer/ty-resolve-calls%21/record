@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/ty-resolve-calls!" ["mono"] [1 :loop [["guard" [2 :const 0]]] [3 :let "ps" [4 :any "no-axiom deref"] [5 :let "calls" [6 :any "no-axiom reduce"] [7 :if [8 :if [9 :any "no-axiom <"] [10 :any "no-axiom <"] [11 :const :other]] [12 :any "op do"] [13 :const nil]]]]]]
 cost none :any 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

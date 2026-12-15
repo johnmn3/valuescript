@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-struct-get" ["s" "k" "not-found"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom vs.core/prog-h-struct-type"] [4 :let "kn" [5 :if [6 :any "no-axiom vs.core/rt-rec-struct?"] [7 :any "no-axiom vs.core/prog-h-rec-key"] [8 :any "no-axiom vs.core/prog-h-struct-key"]] [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :var "not-found"] [12 :let "i" [13 :any "no-axiom vs.core/rt-struct-index"] [14 :if [15 :any "no-axiom <"] [16 :var "not-found"] [17 :any "no-axiom vs.core/rt-struct-get"]]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 23968267,
-  "sha256": "88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4",
+  "bytes": 23860675,
+  "sha256": "beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,18 +16,18 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 35987
+    "published": 36003
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "637401c8d60f2b6677e49c14169c186266869aed187f624628995816ee8e9871",
-    "rows": 11841,
-    "bytes": 619648,
-    "sigSourceDefault": 8094
+    "sha256": "50bb44f1657167177ea7f9fbf14ecee81f97c8920cbba942eab8bede95ae488a",
+    "rows": 11838,
+    "bytes": 619520,
+    "sigSourceDefault": 8095
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
-    "sha256": "739d856b7af51c178624f516c8c63ff4bf61f7d898e666298a6735e0a0c4b64f"
+    "sha256": "491faf9abd180812632195eab9a310bec16f3f0b141fa8365ea510b9c428e3e0"
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -370,6 +370,7 @@
     "vs.analyzer/cost-minting?",
     "vs.analyzer/cost-record-core",
     "vs.analyzer/cost-record-note!",
+    "vs.analyzer/cost-record-wanted?",
     "vs.analyzer/cost-sigma-note!",
     "vs.analyzer/cost-ty",
     "vs.analyzer/cost-typed-core",
@@ -5079,7 +5080,7 @@
     "vs.cost.infer/analyzer-certificate",
     "vs.cost.infer/axiom",
     "vs.cost.infer/bad-claim",
-    "vs.cost.infer/binders-of",
+    "vs.cost.infer/bind-name!",
     "vs.cost.infer/callee",
     "vs.cost.infer/capped",
     "vs.cost.infer/cert-line",
@@ -8390,13 +8391,13 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "c35fbcdd36f",
+    "sourceCommit": "fff727410fc",
     "corpus": {
       "vs/src/vs/reader.vs": "89896df212de36920805c8feac095d74c6acbb75fff7ec68b0d53cb9da01210c",
       "vs/src/vs/ir.vs": "be57676da302a0b3479e9a83df0405676a39dafbf3eb7e45ca132f1076d48233",
       "vs/src/vs/analyzer_scope.vs": "faab9202ab8bc6d990a7a1ab9a487e899b7de38e31d411e5d6fa52cd3328596b",
       "vs/src/vs/macros.vs": "73b9c55548713fe3271970c16b677d7835f5d174fde82f1ee3c5d51aeb3a5813",
-      "vs/src/vs/analyzer.vs": "3bf61d1277460794494a1a4c02e9ff2285e69fd130d516e6e921b25c73e835d3",
+      "vs/src/vs/analyzer.vs": "252c43904dfd542b9a191813db1c6a44878b283339dc1d4c09da0c6e65c8ffd5",
       "vs/src/vs/core.vs": "7d88c9fdf170639ce19474c226f0352b285029207bab697093c41a374571e4ca",
       "vs/src/vs/jit/wasm_numtype.vs": "2ce2e1aef1534a703a669d1a2ac8ab03750199a59160eb69af268b7994230d4e",
       "vs/src/vs/jit/wasm_builder.vs": "6eb7d709dda6748b7d7c02cc2a7284554312a1dd7c7bc64552d065424b2e3e50",
@@ -8408,17 +8409,17 @@
       "vs/src/vs/toolchain/sha256.vs": "6ccd2f0b3195de341beca81792b61a8e9963c8757c634421fc0a15d5b09b7f84",
       "vs/src/vs/meter/schedule.vs": "42974ebb78f410f0e42845c4909080ecc0aba7b3703fda134e8267353a39b461",
       "vs/src/vs/cost/axioms.vs": "d897d803712b78f873f355836c6e194b36c5e31fcd1704e2217a055791c63e4b",
-      "vs/src/vs/cost/infer.vs": "3cdaf4d4538f12e8ffd7733b5b7961151447d2620328b321c1dd6eb0896edec9",
+      "vs/src/vs/cost/infer.vs": "a01c795e5a79eb4eec745455bf4c6eb597a69fc936eafafeb0af5c311bab1e17",
       "vs/src/vs/toolchain/meter.vs": "66f57605fbd36c3854c5fdc3f86254b53177b2e1f3d27439aac2e632f0ce132a"
     },
     "template": {
-      "sha256": "6630fb826d9b82bfeded07e97ced7814b1b5de1e6688f8010de80c69e3176af9",
-      "bytes": 2064251,
+      "sha256": "aa57ab0d6cbe89262817879bf763c3008ee006fd1de3aae60780384097b44af9",
+      "bytes": 2064340,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340"
+      "wasSha256": "88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4"
     },
     "method": "by-form",
-    "records": 9500,
+    "records": 9498,
     "kept": [],
     "orphans": [],
     "dropped": []
