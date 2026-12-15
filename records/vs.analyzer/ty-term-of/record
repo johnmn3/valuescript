@@ -1,0 +1,64 @@
+vs-record 1
+name vs.analyzer/ty-term-of
+source src/vs/analyzer.vs
+span sha256:bbe16dc870342466c251046989ee09cc8310595bba9b003fe4e86aebdcac1be8 4277
+module fn fn.wasm sha256:e6c9a4a53ea3de3843d64a8c741fb2fa82723cf176ee39bd244c1a74aabb2b21 12154 kind=1
+module clo-7435a6850adfc7da clo-7435a6850adfc7da.wasm sha256:9327ba07fe2e812bfa66ae2e128c9092789cbfdfdec8a26c5685cca71639b50b 1020 kind=1 cid=clo-7435a6850adfc7da capc=0 argc=2
+leaf fn 0 "string?"
+leaf fn 1 "vs.analyzer/ty-ground"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/ty-var?"
+leaf fn 7 "$bad"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "vector?"
+leaf fn 10 "$str"
+leaf fn 11 "$map"
+leaf fn 12 ":vec"
+leaf fn 13 ":list"
+leaf fn 14 ":seq"
+leaf fn 15 ":lazy"
+leaf fn 16 ":range"
+leaf fn 17 ":set"
+leaf fn 18 ":sorted-set"
+leaf fn 19 ":atom"
+leaf fn 20 ":volatile"
+leaf fn 21 ":array"
+leaf fn 22 "vs.analyzer/ty-term-of"
+leaf fn 23 ":map"
+leaf fn 24 ":sorted-map"
+leaf fn 25 "conj"
+leaf fn 26 "vs.core/rt-supersede"
+leaf fn 27 "into"
+leaf fn 28 ":tuple"
+leaf fn 29 ":named"
+leaf fn 30 "less-than"
+leaf fn 31 "subs"
+leaf fn 32 ":"
+leaf fn 33 "clo-7435a6850adfc7da"
+leaf fn 34 "reduce"
+leaf fn 35 ":struct"
+leaf fn 36 ":fn"
+leaf fn 37 "vs.analyzer/ty-arity-of"
+leaf fn 38 ":or"
+leaf fn 39 "vs.analyzer/ty-flatten-or"
+leaf fn 40 ":any"
+leaf fn 41 "vs.analyzer/ty-why-of"
+leaf fn 42 ":all"
+leaf fn 43 "vs.analyzer/ty-pred-of"
+leaf clo-7435a6850adfc7da 0 "count"
+leaf clo-7435a6850adfc7da 1 "nth"
+leaf clo-7435a6850adfc7da 2 "vs.analyzer/ty-str-lt"
+leaf clo-7435a6850adfc7da 3 "conj"
+leaf clo-7435a6850adfc7da 4 "vs.core/rt-supersede"
+leaf clo-7435a6850adfc7da 5 "into"
+inline vs.analyzer/ty-bad
+inline vs.analyzer/ty-bad?
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-in?
+inline vs.analyzer/ty-keyword?
+inline vs.analyzer/ty-terms-of
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,5 @@
+deref
+vs.analyzer/pass-trace-armed
+vs.analyzer/pass-trace-env?
+vs.macros/defn-core
+vs.macros/or-core

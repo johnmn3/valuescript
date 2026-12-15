@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ty-zonk
+source src/vs/analyzer.vs
+span sha256:ff33df7b36169b7f36ccb8c3ea945016d3b9c7f73c706dba68d227250727b806 109
+module fn fn.wasm sha256:3de9f534db7cf02541bfa3947c82afeeb9794de879ab15963ade67d2815e07c5 415 kind=1
+module clo-cec19156dc1e143e clo-cec19156dc1e143e.wasm sha256:578210f6d671a462fc079f998f8ed345122f07a30820f15b97d5f62264e9609f 616 kind=1 cid=clo-cec19156dc1e143e capc=0 argc=1
+leaf fn 0 "clo-cec19156dc1e143e"
+leaf fn 1 "vs.analyzer/ty-tmap"
+leaf clo-cec19156dc1e143e 0 "vs.analyzer/ty-var?"
+leaf clo-cec19156dc1e143e 1 "vs.analyzer/ty-walk"
+leaf clo-cec19156dc1e143e 2 "values-equal"
+leaf clo-cec19156dc1e143e 3 "vs.analyzer/ty-zonk"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

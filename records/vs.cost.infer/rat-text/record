@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/rat-text
+source src/vs/cost/infer.vs
+span sha256:0a1938e57f9425661b0e7d121e5400b2806a1dd209a5e4b9a753d04f72a589a8 59
+module fn fn.wasm sha256:10722677ec1715aff49cf9b0e446323d7240deaed603182c39976e77d4fa82f7 526 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "str"
+leaf fn 3 "/"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

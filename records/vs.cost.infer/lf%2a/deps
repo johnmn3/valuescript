@@ -1,0 +1,8 @@
+clojure.core/nth
+get
+into
+map
+vs.core/rt-kvmap-own
+vs.cost.infer/lf
+vs.cost.infer/r*
+vs.macros/defn-core

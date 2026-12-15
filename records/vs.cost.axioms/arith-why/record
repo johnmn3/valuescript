@@ -1,0 +1,8 @@
+vs-record 1
+name vs.cost.axioms/arith-why
+source src/vs/cost/axioms.vs
+span sha256:b227c23d1ada96e45332e875199ca492273ae3d2194a4e7c6c952c77c78b212b 202
+module value value.wasm sha256:517efa29db052b7f5ab8816abc81fb65258e9ec16e43f33f99da44ccb6539e01 492 kind=2
+leaf value 0 "src/vs/wasm/backend.vs:867 d-rung-fold: an i64 or f64 instruction per operand, a long's overflow checked in line (backend.vs:843 d-long-checked); jit_wasm.vs:7777 w5-arith?"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,61 @@
+vs-record 1
+name vs.cost.infer/with-facts
+source src/vs/cost/infer.vs
+span sha256:99278dfcf5e7fc1d03cb9b2d2b6d9f607d8e9fc1a20171a92fbfea6f8c9ebd21 987
+module fn fn.wasm sha256:c0fb9daee96066c82c838f26dea55eefe957c696322221b5f91cff57fe12569f 1123 kind=1
+module clo-ff93b2ec7f22ddb7 clo-ff93b2ec7f22ddb7.wasm sha256:4a23bd2c4ee17e24a52338e31794e146949d92b73f5fbaad99f0f6e0765cb5f7 371 kind=1 cid=clo-ff93b2ec7f22ddb7 capc=0 argc=1
+module clo-747a5d6a3beeb36a clo-747a5d6a3beeb36a.wasm sha256:fa726c49219774c08c2f1ae989f5c22cbd833d21a4792b7658f620a247868865 431 kind=1 cid=clo-747a5d6a3beeb36a capc=1 argc=1
+module clo-21f29659a4853d54 clo-21f29659a4853d54.wasm sha256:1e6a9dbdad90db7e1803f5ed21de5c3ad35ed4d55c07715b79c8d246889cc7b9 510 kind=1 cid=clo-21f29659a4853d54 capc=1 argc=1
+module clo-72cac69f89235929 clo-72cac69f89235929.wasm sha256:eec247229d63df3eccdc0506fcd90b99dbbe8335a6aa4c07e1844f33d771c2c5 646 kind=1 cid=clo-72cac69f89235929 capc=1 argc=1
+module clo-695505882357cf4d clo-695505882357cf4d.wasm sha256:4bc3523dd61f183de0c0f18c16cd4d00b81ce1201c2e728f29d83644c398bc57 358 kind=1 cid=clo-695505882357cf4d capc=1 argc=1
+module clo-cd08a386b3adc6e3 clo-cd08a386b3adc6e3.wasm sha256:712cdfd18b049d42d6be050a34b682159b6fa97b14bf5292459b718fa88ee0f1 358 kind=1 cid=clo-cd08a386b3adc6e3 capc=1 argc=1
+leaf fn 0 "clo-ff93b2ec7f22ddb7"
+leaf fn 1 "vs.cost.infer/all-nodes"
+leaf fn 2 "filter"
+leaf fn 3 "identity"
+leaf fn 4 "clo-747a5d6a3beeb36a"
+leaf fn 5 "any"
+leaf fn 6 "box"
+leaf fn 7 "set"
+leaf fn 8 "\x02:params"
+leaf fn 9 "get"
+leaf fn 10 "into"
+leaf fn 11 "\x02:held"
+leaf fn 12 "\x02:raws"
+leaf fn 13 "raw"
+leaf fn 14 "remove"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.cost.infer/results"
+leaf fn 17 "\x02:boxed"
+leaf fn 18 "vs.cost.infer/raw-result?"
+leaf fn 19 "vs.core/rt-setof-own"
+leaf fn 20 "first"
+leaf fn 21 "lookup-value"
+leaf fn 22 "clo-695505882357cf4d"
+leaf fn 23 "map"
+leaf fn 24 "\x02:heap"
+leaf fn 25 "clo-cd08a386b3adc6e3"
+leaf fn 26 "some"
+leaf fn 27 "boolean"
+leaf clo-ff93b2ec7f22ddb7 0 "\x02:op"
+leaf clo-ff93b2ec7f22ddb7 1 "second"
+leaf clo-ff93b2ec7f22ddb7 2 "values-equal"
+leaf clo-747a5d6a3beeb36a 0 "clo-21f29659a4853d54"
+leaf clo-747a5d6a3beeb36a 1 "mapcat"
+leaf clo-747a5d6a3beeb36a 2 "set"
+leaf clo-21f29659a4853d54 0 "clo-72cac69f89235929"
+leaf clo-21f29659a4853d54 1 "vector"
+leaf clo-21f29659a4853d54 2 "lookup-value"
+leaf clo-21f29659a4853d54 3 "nth"
+leaf clo-21f29659a4853d54 4 "drop"
+leaf clo-21f29659a4853d54 5 "map"
+leaf clo-21f29659a4853d54 6 "keep"
+leaf clo-72cac69f89235929 0 "nth"
+leaf clo-72cac69f89235929 1 "contains?"
+leaf clo-72cac69f89235929 2 "\x02:var"
+leaf clo-72cac69f89235929 3 "second"
+leaf clo-72cac69f89235929 4 "values-equal"
+leaf clo-695505882357cf4d 0 "vs.cost.infer/raw-number?"
+leaf clo-cd08a386b3adc6e3 0 "vs.cost.infer/heap-value?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

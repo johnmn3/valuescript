@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ty-terms-of
+source src/vs/analyzer.vs
+span sha256:46376fa2231559511c904391b0bcde2f6277f80ee98aabd20523943a6c0756d1 245
+module fn fn.wasm sha256:36f9658732e7575c0a0aa3b860a8613b6fc8b05064d6af70ae0e037c4a9f337c 953 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.analyzer/ty-term-of"
+leaf fn 3 "vector?"
+leaf fn 4 "$bad"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+inline vs.analyzer/ty-bad
+inline vs.analyzer/ty-bad?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

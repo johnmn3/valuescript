@@ -1,0 +1,3 @@
+vs.analyzer/ty-vars-walk
+vs.analyzer/ty-zonk
+vs.macros/defn-core

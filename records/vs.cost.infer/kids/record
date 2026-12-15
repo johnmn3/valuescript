@@ -1,0 +1,21 @@
+vs-record 1
+name vs.cost.infer/kids
+source src/vs/cost/infer.vs
+span sha256:80f9b9f1349848ceb29750deb8af32394f369ebb1987a32c973e9a7ab4f6b62e 182
+module fn fn.wasm sha256:81e9ca268485984b51e4e6b93e79b1dc11d8b9c2c1dfd108384613ebb4896ed1 1247 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:let"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "\x02:if"
+leaf fn 5 "\x02:op"
+leaf fn 6 "drop"
+leaf fn 7 "\x02:call"
+leaf fn 8 "\x02:recur"
+leaf fn 9 "\x02:loop"
+leaf fn 10 "second"
+leaf fn 11 "lookup-value"
+leaf fn 12 "map"
+leaf fn 13 "concat"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

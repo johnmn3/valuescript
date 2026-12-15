@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ty-struct-impls-get
+source src/vs/analyzer.vs
+span sha256:23ddc8591a764bbe721a6efb54ca20a03619c05c588b67aa40fcdfe806dea7bd 370
+module fn fn.wasm sha256:944c615ae541430d295a8dfe3f8deaded3a67d1d25a62f52e22216ccb6f251b3 983 kind=1
+leaf fn 0 "vs.analyzer/ty-struct-impls"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

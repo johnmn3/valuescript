@@ -1,0 +1,5 @@
+=
+clojure.core/nth
+concat
+vs.macros/case-core
+vs.macros/defn-core

@@ -1,5 +1,6 @@
 =
 >
+bit-or
 nil?
 not
 vs.jit-wasm/contains-recur

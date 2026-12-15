@@ -1,0 +1,11 @@
+*
++
+<
+count
+inc
+nil?
+nth
+vs.analyzer/ty-id
+vs.analyzer/ty-long?
+vs.analyzer/ty-slot-types
+vs.macros/defn-core

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.cost.infer/lf+
+source src/vs/cost/infer.vs
+span sha256:d44fd26d32475714f02938fda16558561631102877ad3386597e2c051fcc460c 85
+module fn fn.wasm sha256:0334012f87e412ef47eb43a94fb0915583c5eea87cf5abb3fe05576d01bd00e8 482 kind=1
+leaf fn 0 "\x02:const"
+leaf fn 1 "get"
+leaf fn 2 "vs.cost.infer/r+"
+leaf fn 3 "make-fn-value"
+leaf fn 4 "\x02:coef"
+leaf fn 5 "merge-with"
+leaf fn 6 "vs.cost.infer/lf"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

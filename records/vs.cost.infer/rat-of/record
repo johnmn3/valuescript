@@ -1,0 +1,26 @@
+vs-record 1
+name vs.cost.infer/rat-of
+source src/vs/cost/infer.vs
+span sha256:4f15dbc9571f5a3eaad237cba176f866bbba8d3b0c41caf64b49ec94e2fa48fb 154
+module fn fn.wasm sha256:d8dc4437aae2733edc884962e30f9ed92154c8156b92e3d8b7b38e65761fda2b 1503 kind=1
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/index-of"
+leaf fn 2 "parse-long"
+leaf fn 3 "vs.cost.infer/gcd"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.cost.infer/cap"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.cost.infer: no bound: "
+leaf fn 9 "\x02:overflow"
+leaf fn 10 "name"
+leaf fn 11 "str"
+leaf fn 12 "\x02:vs.cost.infer/none"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "zipmap"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "subs"
+inline vs.cost.infer/rat
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,7 @@
+first
+nil?
+second
+vs.core/num-integer?
+vs.cost.infer/rat
+vs.macros/cond-core
+vs.macros/defn-core

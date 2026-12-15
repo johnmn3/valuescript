@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-typed-call-park
+source src/vs/jit_wasm.vs
+span sha256:d076c69e055b65d3087eb84424e219bae3322427284c96840ba784b0a5e86ad2 728
+module fn fn.wasm sha256:a3eaff213c4b99b752846e83c71dfb2e543a08212dc2d3bf6e9161e0d4764a03 1143 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.jit-wasm/w5-typed-park"
+leaf fn 2 "count"
+leaf fn 3 "long"
+leaf fn 4 "values-equal"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/ir-get"
+leaf fn 7 "vs.jit-wasm/w5-emit-rung"
+leaf fn 8 "double"
+leaf fn 9 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 10 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 11 "vs.jit.wasm-builder/local-set"
+inline vs.jit-wasm/call-arg
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

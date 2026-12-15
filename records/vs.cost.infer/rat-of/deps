@@ -1,0 +1,7 @@
+clojure.string/index-of
+inc
+nil?
+parse-long
+subs
+vs.cost.infer/rat
+vs.macros/defn-core

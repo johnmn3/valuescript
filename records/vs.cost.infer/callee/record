@@ -1,0 +1,42 @@
+vs-record 1
+name vs.cost.infer/callee
+source src/vs/cost/infer.vs
+span sha256:4a16b4a4fb2ce0b7e56c82b8967d87d890fd4a86591c558a8f46cca8fc5f157c 279
+module fn fn.wasm sha256:8e55977ed9f829f797f219836d9771aab489b43e42afc854eb0320cc6fad9ac2 1305 kind=1
+module clo-729e904784f1a02e clo-729e904784f1a02e.wasm sha256:156c453da33dea4793b55197e1d6b82ce0bb10ee920813006e53f493c4efd2e7 343 kind=1 cid=clo-729e904784f1a02e capc=0 argc=1
+module clo-e6843057c6436d34 clo-e6843057c6436d34.wasm sha256:88c9430156a32ee15c5d3f297c7f0bbeaceef4b54dbab897d21e314663f99b93 390 kind=1 cid=clo-e6843057c6436d34 capc=1 argc=1
+leaf fn 0 "clo-729e904784f1a02e"
+leaf fn 1 "count"
+leaf fn 2 "range"
+leaf fn 3 "map"
+leaf fn 4 "set"
+leaf fn 5 "\x02:coef"
+leaf fn 6 "get"
+leaf fn 7 "keys"
+leaf fn 8 "every?"
+leaf fn 9 "vs.cost.infer: no bound: "
+leaf fn 10 "\x02:callee"
+leaf fn 11 "name"
+leaf fn 12 "str"
+leaf fn 13 "\x02:vs.cost.infer/none"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "zipmap"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "\x02:const"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "vs.cost.infer/lf"
+leaf fn 21 "clo-e6843057c6436d34"
+leaf fn 22 "vs.cost.infer/weigh"
+leaf fn 23 "vs.cost.infer/r+"
+leaf fn 24 "make-fn-value"
+leaf fn 25 "merge-with"
+leaf clo-729e904784f1a02e 0 "$"
+leaf clo-729e904784f1a02e 1 "str"
+leaf clo-e6843057c6436d34 0 "\x02:coef"
+leaf clo-e6843057c6436d34 1 "get"
+leaf clo-e6843057c6436d34 2 "vs.core/rt-vec-lit"
+inline vs.cost.infer/lf+
+inline vs.cost.infer/none!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

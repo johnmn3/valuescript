@@ -1,0 +1,10 @@
+vs-record 1
+name vs.cost.infer/zero
+source src/vs/cost/infer.vs
+span sha256:932c10762c2cd1880e467b4093c360e6eabeb9d2d393341060f91f99e855dba4 34
+module value value.wasm sha256:e02688fef19e727cdfb79207f661bfc0197044923fcfe5bcf40a502fef264a5f 429 kind=2
+leaf value 0 "vs.core/rt-vec-lit"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "vs.cost.infer/lf"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

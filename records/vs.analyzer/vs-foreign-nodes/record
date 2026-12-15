@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-nodes
 source src/vs/analyzer.vs
 span sha256:840a10b6e223ba22bac86f0dd972d333009be5e5793e10f4e93ee7f4b01139ba 700
-module fn fn.wasm sha256:b6ceee9bff84723f3d8c4a12b4afc3e1051f6b0a32b319221639747f8bb29d98 1759 kind=1
+module fn fn.wasm sha256:6a6a13e7286492d4de4335f3c45768a8bf00625bfd4bf4b629769cf18cf034d8 1021 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer-scope/nsc-wasm-modules"
 leaf fn 2 "vs.analyzer-scope/nsc-wit-modules"
@@ -10,13 +10,7 @@ leaf fn 3 "vs.analyzer-scope/nsmod-count"
 leaf fn 4 "vs.analyzer/accumulator-push"
 leaf fn 5 "vs.analyzer-scope/nsmod-at"
 leaf fn 6 "vs.analyzer/vs-wasm-module-forms"
-leaf fn 7 "vs.analyzer-scope/nsmod-ns"
-leaf fn 8 "vs.analyzer-scope/nsc-new"
-leaf fn 9 "js-nth"
-leaf fn 10 "form-count"
-leaf fn 11 "vs.analyzer-scope/nsmod-set-bound!"
-leaf fn 12 "vs.analyzer/vs-analyze"
-leaf fn 13 "vs.analyzer/vs-wit-module-forms"
-inline vs.analyzer/vs-foreign-analyze
+leaf fn 7 "vs.analyzer/vs-foreign-analyze"
+leaf fn 8 "vs.analyzer/vs-wit-module-forms"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

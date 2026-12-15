@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/vec-type?
+source src/vs/cost/infer.vs
+span sha256:83a8d613dbad31b1ac90d137b6ed68f8cfcc271f9b45a8e6c14f195f433f65e9 105
+module fn fn.wasm sha256:c1253da7484d5dd3d7c0aaf704799a869c2ae8a8d7b3547dbe13c4f42d0b75ff 596 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "[:vec "
+leaf fn 2 "clojure.string/starts-with?"
+leaf fn 3 "[:tuple"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

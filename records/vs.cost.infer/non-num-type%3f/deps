@@ -1,0 +1,6 @@
+clojure.string/starts-with?
+not
+string?
+vs.cost.infer/num-type?
+vs.macros/and-core
+vs.macros/defn-core

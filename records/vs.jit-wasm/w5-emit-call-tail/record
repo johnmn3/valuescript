@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-call-tail
 source src/vs/jit_wasm.vs
-span sha256:e9fd9b5815e94c541a4d8a6bf4a2e26f66cb028c523179a86da4abe27f1ba598 5539
-module fn fn.wasm sha256:a3e8683a0d97cca3a8ca053608d02c69e9d024b560fb39a5863f6e43263d0601 5031 kind=1
+span sha256:4d9e3a9b3289f033d0b99d78a3c741900b354d3cb3076bae248e0e078d342245 5811
+module fn fn.wasm sha256:29b1b9c8df7dca991f2b0f0fd4ec74c88f049705237553d349396f101434add9 5401 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -43,9 +43,13 @@ leaf fn 36 "fn"
 leaf fn 37 "slot"
 leaf fn 38 "vs.jit-wasm/wext-fi-applyval1"
 leaf fn 39 "vs.jit-wasm/w6-mt-host"
-leaf fn 40 "vs.jit-wasm/w5-kvlit-k"
-leaf fn 41 "vs.jit-wasm/w5-emit-kvlit"
-leaf fn 42 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 40 "vs.jit-wasm/w5-typed-site"
+leaf fn 41 "vs.jit-wasm/w5-kvlit-k"
+leaf fn 42 "some?"
+leaf fn 43 "nth"
+leaf fn 44 "vs.jit-wasm/w5-emit-typed-call"
+leaf fn 45 "vs.jit-wasm/w5-emit-kvlit"
+leaf fn 46 "vs.jit-wasm/w5-emit-dcall"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-fn-node
 inline vs.jit-wasm/callee-is-value

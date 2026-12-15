@@ -1,0 +1,22 @@
+vs-record 1
+name vs.cost.infer/value
+source src/vs/cost/infer.vs
+span sha256:1206c0566c0cae2320bb0f0d5b5c8281b9b712ab88fef761946ea03eaad79cd8 117
+module fn fn.wasm sha256:76c6bd643e268ee1f5993c2edb2f145fc9e69279f74210eb840d2ddc80ecb1f8 997 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:var"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.cost.infer/zero"
+leaf fn 4 "lookup-value"
+leaf fn 5 "get"
+leaf fn 6 "\x02:lf"
+leaf fn 7 "\x02:mul"
+leaf fn 8 "\x02:const"
+leaf fn 9 "vs.cost.infer/lf*"
+leaf fn 10 "java.lang.IllegalArgumentException"
+leaf fn 11 "No matching clause: "
+leaf fn 12 "str"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.cost.axioms/id-of
+source src/vs/cost/axioms.vs
+span sha256:a58d4051b87937fb3a7974f6d6803a09bb357c2ee701ae0f1df5daffc557f677 193
+module fn fn.wasm sha256:9d39b20e3e12285176da9508cf075b45496a988e109b3377f0fbfa3f9ca10a83 451 kind=1
+leaf fn 0 "sha256:"
+leaf fn 1 "vs.cost.axioms/escaped"
+leaf fn 2 "vs.meter.schedule/canonical"
+leaf fn 3 "vs.toolchain.sha256/hex"
+leaf fn 4 "str"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

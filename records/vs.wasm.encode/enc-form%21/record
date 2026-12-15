@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.encode/enc-form!
 source src/vs/wasm/encode.vs
-span sha256:756281b2dfccdbd3f327c3e193e89e12089885497cb9b555d96ec05941eddcd7 23155
-module fn fn.wasm sha256:527132ba3ec7e42c2e860fba9eb06b26ccbce070257aac7620cb647b1660f8d8 31201 kind=1
+span sha256:9098b150303bbc416d31e9c8f9ac79752d30a29f3e966961eed43d7358d7de25 24139
+module fn fn.wasm sha256:adab4211f6320ff8b66527781ac67de6747dd042dd84d4baca153c91cc17ccf7 32413 kind=1
 leaf fn 0 "symbol?"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
@@ -172,9 +172,13 @@ leaf fn 165 "type"
 leaf fn 166 "vs.wasm.encode/st-mx"
 leaf fn 167 "table "
 leaf fn 168 "wasm/call-indirect: arity "
-leaf fn 169 "\x01wasm\x00memory-copy"
-leaf fn 170 "\x01ks_copy"
-leaf fn 171 "vs.wasm.encode/call!"
+leaf fn 169 "\x01wasm\x00typed-call"
+leaf fn 170 "wasm/typed-call: arity "
+leaf fn 171 "long"
+leaf fn 172 "double"
+leaf fn 173 "\x01wasm\x00memory-copy"
+leaf fn 174 "\x01ks_copy"
+leaf fn 175 "vs.wasm.encode/call!"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/ks-on!
 inline vs.wasm.encode/ks-ptr!

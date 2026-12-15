@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/pass-trace-take!
+source src/vs/analyzer.vs
+span sha256:0e23c7383785aa065d5a726c805cd31debae95abe5573ce82282a4f4ac581862 150
+module fn fn.wasm sha256:21625601f63b435d7a07b2d58a08f5839cb91a4a8d2ec3f30ffe9ba4dbdc4327 477 kind=1
+leaf fn 0 "vs.analyzer/pass-trace-rec"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.jit-wasm/rung-trace-take!"
+leaf fn 4 "reset!"
+leaf fn 5 "into"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

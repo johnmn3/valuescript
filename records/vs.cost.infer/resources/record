@@ -1,0 +1,24 @@
+vs-record 1
+name vs.cost.infer/resources
+source src/vs/cost/infer.vs
+span sha256:72b1d3b005d755fb2b5e7a70a831623ecc8bc668e3a24b07c449dbbc34b5a7c2 136
+module value value.wasm sha256:3879f820c71d6d106564772dec16b3d7f0a78c43b7aa61cbd19b549b1c97ce68 609 kind=2
+leaf value 0 "\x02:name"
+leaf value 1 "\x02:c"
+leaf value 2 "\x02:p"
+leaf value 3 "\x02:A"
+leaf value 4 "\x02:B"
+leaf value 5 "blocks"
+leaf value 6 "c."
+leaf value 7 "p."
+leaf value 8 "\x02:blocks"
+leaf value 9 "\x02:size"
+leaf value 10 "zipmap"
+leaf value 11 "c15"
+leaf value 12 "b."
+leaf value 13 "q."
+leaf value 14 "\x02:c15"
+leaf value 15 "\x02:c15-size"
+leaf value 16 "vs.core/rt-vec-lit"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

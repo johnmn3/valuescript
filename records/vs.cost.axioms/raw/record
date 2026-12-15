@@ -1,0 +1,17 @@
+vs-record 1
+name vs.cost.axioms/raw
+source src/vs/cost/axioms.vs
+span sha256:ce6a918aa372eb218c1b622d0a804b3f6498bac04a5365f4037de88510650cce 213
+module fn fn.wasm sha256:eadfeef9105537c8638292a4fe7d71adfd0e55fd736e129ed33061ce307e9ba9 519 kind=1
+leaf fn 0 "\x02:blocks"
+leaf fn 1 "\x02:c15"
+leaf fn 2 "\x02:kept"
+leaf fn 3 "\x02:answers"
+leaf fn 4 "\x02:pin"
+leaf fn 5 "u7_axiom_pins_test/"
+leaf fn 6 "str"
+leaf fn 7 "\x02:why"
+leaf fn 8 "vs.core/rt-kvmap-own"
+inline vs.cost.axioms/pin
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

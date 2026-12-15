@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ty-ground?
+source src/vs/analyzer.vs
+span sha256:b84b31f61dcf430aeb57a865623dda89dc4c769e6ac8f387fe4d0824c9171c4c 47
+module fn fn.wasm sha256:ee4609759850937e58631a15f48b64b7d2171682c7868f00528101a0fa97be74 427 kind=1
+leaf fn 0 "vs.analyzer/ty-zonk"
+leaf fn 1 "vs.analyzer/ty-vars-walk"
+leaf fn 2 "count"
+leaf fn 3 "values-equal"
+inline vs.analyzer/ty-vars
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

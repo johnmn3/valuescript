@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-call
 source src/vs/jit_wasm.vs
 span sha256:80072d9a58d5ddece9cc7af2c9a2b1d75585ed9d39a6a35fa4f790fcd0233a50 1523
-module fn fn.wasm sha256:a27c2e97291f4012dbd00d45a628686af2248645ba7547e736d3e4a6ded4bcf5 5643 kind=1
+module fn fn.wasm sha256:d8b2e151b35a109a0c04cb883a4451652e1fe22b78dcd34803b864ad515de315 5598 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -15,7 +15,7 @@ leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-sleb"
 leaf fn 10 "vs.jit-wasm/ir-count"
 leaf fn 11 "vs.jit-wasm/w5-emit-rung-neg"
-leaf fn 12 "vs.jit-wasm/w5-t1-door?"
+leaf fn 12 "vs.jit-wasm/w5-t1-door-j"
 leaf fn 13 "vs.jit-wasm/w5-emit-t1-door"
 leaf fn 14 "greater-or-equal"
 leaf fn 15 "less-or-equal"
@@ -41,5 +41,6 @@ inline vs.jit-wasm/w5-emit-lng-lit
 inline vs.jit-wasm/w5-emit-rung-count
 inline vs.jit-wasm/w5-emit-rung-int
 inline vs.jit-wasm/w5-rung-op
+inline vs.jit-wasm/w5-t1-door?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

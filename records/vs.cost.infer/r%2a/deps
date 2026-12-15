@@ -1,0 +1,4 @@
+clojure.core/nth
+vs.core/num-mul
+vs.cost.infer/rat
+vs.macros/defn-core

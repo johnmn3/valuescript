@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ty-ren-of
+source src/vs/analyzer.vs
+span sha256:439dff498da177ed59e3668555ba91db72f754a829d460fc8184ff6b33e0a920 137
+module fn fn.wasm sha256:a8778d62ff862ecbd995df16c71b57a2c386da8673fcd6869bacd0ab0e54c672 673 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

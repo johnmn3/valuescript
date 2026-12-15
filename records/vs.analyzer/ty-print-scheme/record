@@ -1,0 +1,48 @@
+vs-record 1
+name vs.analyzer/ty-print-scheme
+source src/vs/analyzer.vs
+span sha256:79b1b056bfdaf49369a11badd63bd2ee0a2dc408f4a014a71cd2a09eb655b3bd 2732
+module fn fn.wasm sha256:2b0eb38b2095d03343aa331ff38689f94ae4c45764efd985b8f2d8ccb9c2242c 4133 kind=1
+module clo-1db2de38f38f460d clo-1db2de38f38f460d.wasm sha256:8ecd9262f0532d801e8e212aa9af5c78b9430d9bf0b34cb469c4abe1b977ca5e 1016 kind=1 cid=clo-1db2de38f38f460d capc=1 argc=2
+module clo-f6e3b83fc2cf3451 clo-f6e3b83fc2cf3451.wasm sha256:ceaca72bcf48bbea8d8c090f4c685ea4c1699c04caeda6c5158a926dbd0fa701 481 kind=1 cid=clo-f6e3b83fc2cf3451 capc=0 argc=2
+module clo-b9879936187bcc81 clo-b9879936187bcc81.wasm sha256:e08f5659ee14addef5a065856a955836165bb37995ebed8366418515fcebc486 463 kind=1 cid=clo-b9879936187bcc81 capc=0 argc=2
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/ty-print"
+leaf fn 4 "vs.analyzer/ty-vars-walk"
+leaf fn 5 "t"
+leaf fn 6 "str"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "identity"
+leaf fn 10 "clo-1db2de38f38f460d"
+leaf fn 11 "reduce"
+leaf fn 12 "vs.analyzer/ty-sort-texts"
+leaf fn 13 "[:all ["
+leaf fn 14 "clo-f6e3b83fc2cf3451"
+leaf fn 15 ""
+leaf fn 16 "] ["
+leaf fn 17 "clo-b9879936187bcc81"
+leaf fn 18 "] "
+leaf fn 19 "]"
+leaf clo-1db2de38f38f460d 0 "count"
+leaf clo-1db2de38f38f460d 1 "nth"
+leaf clo-1db2de38f38f460d 2 "vs.analyzer/ty-str-lt"
+leaf clo-1db2de38f38f460d 3 "conj"
+leaf clo-1db2de38f38f460d 4 "vs.core/rt-supersede"
+leaf clo-1db2de38f38f460d 5 "into"
+leaf clo-f6e3b83fc2cf3451 0 ""
+leaf clo-f6e3b83fc2cf3451 1 "values-equal"
+leaf clo-f6e3b83fc2cf3451 2 " "
+leaf clo-f6e3b83fc2cf3451 3 "nth"
+leaf clo-f6e3b83fc2cf3451 4 "str"
+leaf clo-b9879936187bcc81 0 ""
+leaf clo-b9879936187bcc81 1 "values-equal"
+leaf clo-b9879936187bcc81 2 " "
+leaf clo-b9879936187bcc81 3 "str"
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-in?
+inline vs.analyzer/ty-ren-of
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

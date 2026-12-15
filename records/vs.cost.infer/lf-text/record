@@ -1,0 +1,30 @@
+vs-record 1
+name vs.cost.infer/lf-text
+source src/vs/cost/infer.vs
+span sha256:d4bf18f51660ec79eb583cc81c5d9ed14124116aec9112bc8676c1cde1403013 166
+module fn fn.wasm sha256:3fd2bb1c878aaa7e598a3f6cf541954dd3ebe54eb7dd8dedbed0dc5c0193e91a 746 kind=1
+module clo-e666c47bfa66782c clo-e666c47bfa66782c.wasm sha256:73eeb09f719604424e1880f97b05fed20791b24181bf1feecb4bb286831f58ac 578 kind=1 cid=clo-e666c47bfa66782c capc=1 argc=1
+leaf fn 0 " "
+leaf fn 1 "\x02:const"
+leaf fn 2 "get"
+leaf fn 3 "nth"
+leaf fn 4 "values-equal"
+leaf fn 5 "str"
+leaf fn 6 "/"
+leaf fn 7 "clo-e666c47bfa66782c"
+leaf fn 8 "\x02:coef"
+leaf fn 9 "keys"
+leaf fn 10 "sort"
+leaf fn 11 "map"
+leaf fn 12 "cons"
+leaf fn 13 "clojure.string/join"
+leaf clo-e666c47bfa66782c 0 ":"
+leaf clo-e666c47bfa66782c 1 "\x02:coef"
+leaf clo-e666c47bfa66782c 2 "get"
+leaf clo-e666c47bfa66782c 3 "nth"
+leaf clo-e666c47bfa66782c 4 "values-equal"
+leaf clo-e666c47bfa66782c 5 "str"
+leaf clo-e666c47bfa66782c 6 "/"
+inline vs.cost.infer/rat-text
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.meter.schedule/wasi
+source src/vs/meter/schedule.vs
+span sha256:e30261d2d835b4baa7c4366260cd0ce0dc965645ad73d44f693a69e48e7d4c21 130
+module fn fn.wasm sha256:024b123f8b0784c71059be0811ef821bea6d3fcf681aff044332bc7e082300d4 523 kind=1
+leaf fn 0 "\x02:sig"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "\x02:unit"
+leaf fn 3 "\x02:measure"
+leaf fn 4 "\x02:charge"
+leaf fn 5 "\x02:status"
+leaf fn 6 "\x02:uncalibrated"
+leaf fn 7 "vs.core/rt-kvmap-own"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

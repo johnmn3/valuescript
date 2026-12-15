@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit-wasm/uni-self-name-id
+source src/vs/jit_wasm.vs
+span sha256:00417042b2e1199e152c33a9c896b432df60d37e6d03b3dc3b92fa38a2aea910 235
+module fn fn.wasm sha256:a3fddc14a4d0692635db978798c9894709534450df758744eeb087f005b08c59 861 kind=1
+leaf fn 0 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

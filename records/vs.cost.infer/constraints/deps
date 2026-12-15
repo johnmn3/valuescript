@@ -1,0 +1,12 @@
+get
+into
+not
+nth
+vs.core/rt-kvmap-own
+vs.cost.axioms/rows
+vs.cost.infer/pass
+vs.cost.infer/resources
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-not-core

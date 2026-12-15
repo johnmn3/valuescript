@@ -1,0 +1,31 @@
+vs-record 1
+name vs.cost.infer/total
+source src/vs/cost/infer.vs
+span sha256:7aa3fe5beceb868ba80a27f9d053fbcc7207a4e2991c6430ea53305056109b0f 78
+module fn fn.wasm sha256:34178d5cc79ff0bb0ac3cb393023c746fefcaa148bec3bef654efce0f199f8d8 513 kind=1
+module clo-0e1f95b6404b2754 clo-0e1f95b6404b2754.wasm sha256:ef5abf7c9471f833e0675cd4edd56fa6730d3395d3417233c412460170e201f8 997 kind=1 cid=clo-0e1f95b6404b2754 capc=1 argc=1
+leaf fn 0 "vs.cost.infer/lf+"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "vs.cost.infer/zero"
+leaf fn 3 "lookup-value"
+leaf fn 4 "clo-0e1f95b6404b2754"
+leaf fn 5 "map"
+leaf fn 6 "reduce"
+leaf clo-0e1f95b6404b2754 0 "nth"
+leaf clo-0e1f95b6404b2754 1 "\x02:var"
+leaf clo-0e1f95b6404b2754 2 "values-equal"
+leaf clo-0e1f95b6404b2754 3 "vs.cost.infer/zero"
+leaf clo-0e1f95b6404b2754 4 "lookup-value"
+leaf clo-0e1f95b6404b2754 5 "get"
+leaf clo-0e1f95b6404b2754 6 "\x02:lf"
+leaf clo-0e1f95b6404b2754 7 "\x02:mul"
+leaf clo-0e1f95b6404b2754 8 "\x02:const"
+leaf clo-0e1f95b6404b2754 9 "vs.cost.infer/lf*"
+leaf clo-0e1f95b6404b2754 10 "java.lang.IllegalArgumentException"
+leaf clo-0e1f95b6404b2754 11 "No matching clause: "
+leaf clo-0e1f95b6404b2754 12 "str"
+leaf clo-0e1f95b6404b2754 13 "vs.core/prog-h-throwable"
+leaf clo-0e1f95b6404b2754 14 "throw-error"
+inline vs.cost.infer/value
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

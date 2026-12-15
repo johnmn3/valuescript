@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/lf-zero?
+source src/vs/cost/infer.vs
+span sha256:51e6f9d047b5513a6ebb70abb13897626cbdb05af751b9549f51d0ca5d4a474b 50
+module fn fn.wasm sha256:c3dc2ee2e94d4c42922a3088e4bd5746f197d663c56c579fa3d99e5e79e034e4 506 kind=1
+leaf fn 0 "some?"
+leaf fn 1 "vs.cost.infer/zero"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.cost.infer/lf<="
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

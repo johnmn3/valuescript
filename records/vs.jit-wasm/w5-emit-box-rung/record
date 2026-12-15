@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-box-rung
 source src/vs/jit_wasm.vs
 span sha256:a631b6ed3ba2478170e3284d2fc1b024839842f405fac62ad7ac124799f60625 379
-module fn fn.wasm sha256:0d87447971e65458d910174d5e1e6394ad345cbc05fc7a02732726e1a97fb335 1038 kind=1
+module fn fn.wasm sha256:fec63604f421b0cc4724da42d7ec15f28b29ad4730f13a814240b6dc2d252f40 1554 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-double"
 leaf fn 2 "vs.jit-wasm/wasm-intern-str"
@@ -13,7 +13,22 @@ leaf fn 6 "vs.jit-wasm/wu-fi-d1"
 leaf fn 7 "vs.jit-wasm/w5-emit-dcall"
 leaf fn 8 "vs.jit-wasm/numbox-scratch"
 leaf fn 9 "vs.jit.wasm-builder/local-set"
-leaf fn 10 "vs.jit-wasm/w5-emit-box-local"
+leaf fn 10 "w5-emit-box-local (double)"
+leaf fn 11 "w5-emit-box-local (long)"
+leaf fn 12 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "some?"
+leaf fn 16 "^:unboxed "
+leaf fn 17 ": a scalar is boxed at "
+leaf fn 18 "str"
+leaf fn 19 "\x02:def"
+leaf fn 20 "\x02:at"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "ex-info"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.jit-wasm/w5-emit-box-local-raw"
+inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-rung-s
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

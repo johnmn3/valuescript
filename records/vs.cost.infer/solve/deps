@@ -1,0 +1,7 @@
+get
+reduce
+repeat
+vs.cost.infer/raise
+vs.cost.infer/zero
+vs.macros/defn-core
+zipmap

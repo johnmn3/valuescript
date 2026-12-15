@@ -6,6 +6,7 @@ vs.jit-wasm/w5-env-put
 vs.jit-wasm/w5-guard-install
 vs.jit-wasm/w5-rng-door-env
 vs.jit-wasm/w5-rung-env
+vs.jit-wasm/w5-ty-long-mask
 vs.jit-wasm/w5-uni-sentinel
 vs.jit-wasm/w6-mt-host
 vs.jit-wasm/whost-param-env

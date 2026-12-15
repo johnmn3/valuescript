@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.infer/claim-text
+source src/vs/cost/infer.vs
+span sha256:63042cf92fd7750574542bcaa9b19798c37fa1ea61dcd9ff1712f41ce7dfe711 182
+module fn fn.wasm sha256:f28d5ef0e012aa2c14ae499fbdbe5d41839fa2a9e098449826a4b2c1dd7225f0 866 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:alloc"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:sigma"
+leaf fn 4 "cost claim "
+leaf fn 5 "name"
+leaf fn 6 " "
+leaf fn 7 "vs.cost.infer/lf-text"
+leaf fn 8 "str"
+leaf fn 9 "\x02:sink-only"
+leaf fn 10 "cost claim sink-only "
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

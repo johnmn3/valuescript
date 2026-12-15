@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/raise
+source src/vs/cost/infer.vs
+span sha256:a958f04952e89e51ad615b896fbafe7e1d2dc536ee21269fa72143c2ab783bdf 109
+module fn fn.wasm sha256:3d9896a16b8dfe507232d1f303ba5c8aaaa92d5c532415fa1c8399fa1942c9ad 518 kind=1
+leaf fn 0 "vs.cost.infer/total"
+leaf fn 1 "get"
+leaf fn 2 "vs.cost.infer/lf-max"
+leaf fn 3 "assoc"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

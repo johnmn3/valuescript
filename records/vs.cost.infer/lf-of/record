@@ -1,0 +1,24 @@
+vs-record 1
+name vs.cost.infer/lf-of
+source src/vs/cost/infer.vs
+span sha256:2d1b92ca91aefe3d946f2b1aabe96a477fd2f2218cdc0e534dc9717a8e319863 187
+module fn fn.wasm sha256:d1ee94ec8eb251eb32835453f7dc9e5133cd493a92b2220d49f647fc12e80a75 645 kind=1
+module clo-ba915dae2cbad084 clo-ba915dae2cbad084.wasm sha256:bdc8533b4e5bcc77a096d7190514900eea0d9b9e396cc06679cf7a4e2e82568a 525 kind=1 cid=clo-ba915dae2cbad084 capc=0 argc=1
+leaf fn 0 " "
+leaf fn 1 "vs--regex"
+leaf fn 2 "clojure.string/split"
+leaf fn 3 "seq"
+leaf fn 4 "first"
+leaf fn 5 "next"
+leaf fn 6 "vs.cost.infer/rat-of"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "clo-ba915dae2cbad084"
+leaf fn 9 "map"
+leaf fn 10 "into"
+leaf fn 11 "vs.cost.infer/lf"
+leaf clo-ba915dae2cbad084 0 ":"
+leaf clo-ba915dae2cbad084 1 "clojure.string/last-index-of"
+leaf clo-ba915dae2cbad084 2 "subs"
+leaf clo-ba915dae2cbad084 3 "vs.cost.infer/rat-of"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,15 @@
+clojure.core/nth
+get
+into
+map
+nil?
+nth
+range
+remove
+str
+vs.core/rt-kvmap-own
+vs.cost.infer/lf
+vs.cost.infer/parse-certificate
+vs.macros/defn-core
+vs.macros/when-core
+zipmap

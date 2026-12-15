@@ -1,0 +1,23 @@
+vs-record 1
+name vs.cost.infer/raw-number?
+source src/vs/cost/infer.vs
+span sha256:32a48c7b036bdd60a13866630d1b218a681d09b74390b6cf757618560cf7267e 411
+module fn fn.wasm sha256:747549a7afb4b259e5575d8b33214dbcdefec46c7ac2d4fe3ee1409a35b1843c 1242 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:const"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/num-integer?"
+leaf fn 4 "less-than"
+leaf fn 5 "greater-than"
+leaf fn 6 "\x02:var"
+leaf fn 7 "\x02:held"
+leaf fn 8 "get"
+leaf fn 9 "contains?"
+leaf fn 10 "\x02:op"
+leaf fn 11 "number"
+leaf fn 12 "\x02:axioms"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "\x02:answers"
+inline vs.cost.infer/scalar
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,31 @@
+vs-record 1
+name vs.wasm.encode/typed-raw-body!
+source src/vs/wasm/encode.vs
+span sha256:c9b96fbdc1948f8204b33d049bd07d8a64a1e97b2f3dcddd53c2b5d79bcee90c 1299
+module fn fn.wasm sha256:85f0c7766feb6e1718997f3033987c90ee0173894311a83f8bc671236c4c7b1f 2049 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "nth"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-uleb5-ph"
+leaf fn 4 "vs.jit-wasm/w5-emit-local-decls"
+leaf fn 5 "vs.jit.wasm-builder/i32-const"
+leaf fn 6 "vs.compiler-utils/dsl-form?"
+leaf fn 7 "vs.compiler-utils/form-count"
+leaf fn 8 "greater-than"
+leaf fn 9 "\x01wasm\x00let"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.compiler-utils/dsl-list0"
+leaf fn 12 "vs.wasm.encode/do!"
+leaf fn 13 "vs.jit-wasm/rt-pos-enter"
+leaf fn 14 "vs.wasm.encode/enc-form!"
+leaf fn 15 "vs.jit-wasm/rt-pos-leave"
+leaf fn 16 "any"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 18 "double"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 20 "vs.jit.wasm-builder/patch-uleb5"
+leaf fn 21 "\x02:ok"
+inline vs.wasm.encode/enc!
+inline vs.wasm.encode/head?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

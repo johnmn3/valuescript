@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/ty-gen-lambda
+source src/vs/analyzer.vs
+span sha256:1e3407e543694527a9be31542e0c29f77e539743b853ce805e7d558bd25fa2ef 331
+module fn fn.wasm sha256:955203787bee05d5f5aa8bbc5de2cd230f77105eeac04874358cf48e9cba5561 1091 kind=1
+module clo-7f2ade4c86d3a3fc clo-7f2ade4c86d3a3fc.wasm sha256:a3703c674d6515ff7e410adaf2fda52dfd42c7c12de16d4185ed425b374882a9 360 kind=1 cid=clo-7f2ade4c86d3a3fc capc=1 argc=1
+leaf fn 0 "vs.analyzer/ty-fresh"
+leaf fn 1 "selfSlot"
+leaf fn 2 "\x02:g"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "assoc-in"
+leaf fn 5 "identity"
+leaf fn 6 "clo-7f2ade4c86d3a3fc"
+leaf fn 7 "vs.analyzer/ty-fn-arities"
+leaf fn 8 "count"
+leaf fn 9 "nth"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 ":fn"
+leaf fn 13 "into"
+leaf fn 14 "vs.analyzer/ty-unify!"
+leaf clo-7f2ade4c86d3a3fc 0 "vs.analyzer/ty-gen-fn-arity"
+inline vs.analyzer/ty-vmap
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

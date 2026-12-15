@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ty-name-drop
+source src/vs/analyzer.vs
+span sha256:514d54c524784b2dbabe1139c72b67a3ff4b60ccf9fd0db549f5659fc4cdcf0b 132
+module fn fn.wasm sha256:be8c9bae1ef63342e9d0813b2988a7ba93e53f176c9966eac31c10fd54bb55c3 729 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "conj"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

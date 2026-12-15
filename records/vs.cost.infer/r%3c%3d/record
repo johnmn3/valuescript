@@ -1,0 +1,10 @@
+vs-record 1
+name vs.cost.infer/r<=
+source src/vs/cost/infer.vs
+span sha256:83f9282713f4843df02bb2bb3c4f7abcb872e4e30823cb720a98132e65513884 86
+module fn fn.wasm sha256:f86f55bc5429abcdd8ec0f236cde63905fd7cda5da57ca056a39824f6f242577 485 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-le"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

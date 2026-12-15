@@ -1,19 +1,34 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-as-boxed
 source src/vs/jit_wasm.vs
-span sha256:414b71c8849fadff5a1fcc9c1e24ca7dede7ac56ff3d268b0248fba1f1ed7dbc 1072
-module fn fn.wasm sha256:cf071b9660c34cd548db7191e945d1e999e9fccc915007c187e83d2d1d603907 1391 kind=1
+span sha256:56cdadd63e189ced482df9d133c89e02d60cdfd2547a65521afbdf7637543faf 1182
+module fn fn.wasm sha256:0e61c2e3ccf5f59c27d75777bb3b43cd15f388485fd26a87b8413941c221ef77 1947 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-typed"
-leaf fn 1 "vs.jit-wasm/boolbox-abi"
-leaf fn 2 "vs.jit-wasm/w6-mt-host"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 5 "kind"
-leaf fn 6 "vs.jit-wasm/ir-get"
-leaf fn 7 "vs.jit-wasm/boxnil-fi"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 9 "vs.jit-wasm/boxbool-fi"
-leaf fn 10 "vs.jit-wasm/w5-coerce"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "some?"
+leaf fn 6 "^:unboxed "
+leaf fn 7 ": a scalar is boxed at "
+leaf fn 8 "w5-emit-as-boxed"
+leaf fn 9 "str"
+leaf fn 10 "\x02:def"
+leaf fn 11 "\x02:at"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.jit-wasm/boolbox-abi"
+leaf fn 16 "vs.jit-wasm/w6-mt-host"
+leaf fn 17 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 18 "kind"
+leaf fn 19 "vs.jit-wasm/ir-get"
+leaf fn 20 "vs.jit-wasm/boxnil-fi"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 22 "vs.jit-wasm/boxbool-fi"
+leaf fn 23 "vs.jit-wasm/w5-coerce"
 inline vs.jit-wasm/w5-canon-box-kind
+inline vs.jit-wasm/w5-rung-type?
+inline vs.jit-wasm/w5-unboxed-refuse!
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit-wasm/w5-door-typed
+source src/vs/jit_wasm.vs
+span sha256:f82e88cafde4947800e50cd4ab83c45feec3ebc266636bb4583d3e828d240efd 30
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

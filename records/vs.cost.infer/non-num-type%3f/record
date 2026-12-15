@@ -1,0 +1,16 @@
+vs-record 1
+name vs.cost.infer/non-num-type?
+source src/vs/cost/infer.vs
+span sha256:325dd60ada0e7bbe865674bc505f9e8595b122676cc496b997ff96b0208f8cab 129
+module fn fn.wasm sha256:7b5c46504fd612ef89fcbab141853e89bc753262f7fa4936383893f3f14d0430 1004 kind=1
+leaf fn 0 "string?"
+leaf fn 1 ":long"
+leaf fn 2 ":double"
+leaf fn 3 "set"
+leaf fn 4 "contains?"
+leaf fn 5 "t"
+leaf fn 6 "clojure.string/starts-with?"
+leaf fn 7 "[:any"
+inline vs.cost.infer/num-type?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

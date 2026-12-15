@@ -1,0 +1,48 @@
+vs-record 1
+name vs.analyzer/ty-cycle-vars
+source src/vs/analyzer.vs
+span sha256:65cf350c2a319124da1ecbfe587a7b20f74cc4e3e30db1f4c5a913eb087677af 530
+module fn fn.wasm sha256:39fbaac0ab80c2f1213fde59fc5174e8a95e577a3d758ebec77e1971b6337472 936 kind=1
+module clo-b5ed715bd794f02e clo-b5ed715bd794f02e.wasm sha256:e737bc3e82395e02382633710773f7b11fcd2282b40d9bdd72a2291e470184d8 1826 kind=1 cid=clo-b5ed715bd794f02e capc=0 argc=2
+module clo-eec0fa7e06c6c3a4 clo-eec0fa7e06c6c3a4.wasm sha256:f8e63f370b1581c07790471959ccd9f00055f4d3e7c7dd20d0711f7f2b47099d 374 kind=1 cid=clo-eec0fa7e06c6c3a4 capc=0 argc=2
+module clo-2b1045e939dd934e clo-2b1045e939dd934e.wasm sha256:ead0ee1fd819eb101488ec067a9accae06def7797ffe02607b264fbc1f262b21 1035 kind=1 cid=clo-2b1045e939dd934e capc=1 argc=2
+leaf fn 0 "vs.analyzer/ty-zonk"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "vs.analyzer/ty-preds"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "clo-b5ed715bd794f02e"
+leaf fn 10 "reduce"
+leaf fn 11 "clo-eec0fa7e06c6c3a4"
+leaf fn 12 "identity"
+leaf fn 13 "clo-2b1045e939dd934e"
+leaf clo-b5ed715bd794f02e 0 "nth"
+leaf clo-b5ed715bd794f02e 1 ":Arith"
+leaf clo-b5ed715bd794f02e 2 "values-equal"
+leaf clo-b5ed715bd794f02e 3 ":Join"
+leaf clo-b5ed715bd794f02e 4 ":Get"
+leaf clo-b5ed715bd794f02e 5 ":Assoc"
+leaf clo-b5ed715bd794f02e 6 ":Dissoc"
+leaf clo-b5ed715bd794f02e 7 ":Conj"
+leaf clo-b5ed715bd794f02e 8 ":Seqable"
+leaf clo-b5ed715bd794f02e 9 ":Reducible"
+leaf clo-b5ed715bd794f02e 10 ":Associative"
+leaf clo-b5ed715bd794f02e 11 ":Call"
+leaf clo-b5ed715bd794f02e 12 "some?"
+leaf clo-b5ed715bd794f02e 13 "vs.analyzer/ty-var?"
+leaf clo-b5ed715bd794f02e 14 "conj"
+leaf clo-eec0fa7e06c6c3a4 0 "vs.analyzer/ty-pred-in-vars"
+leaf clo-eec0fa7e06c6c3a4 1 "into"
+leaf clo-2b1045e939dd934e 0 "count"
+leaf clo-2b1045e939dd934e 1 "nth"
+leaf clo-2b1045e939dd934e 2 "values-equal"
+leaf clo-2b1045e939dd934e 3 "conj"
+inline vs.analyzer/ty-in?
+inline vs.analyzer/ty-out-ix
+inline vs.analyzer/ty-vmap
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

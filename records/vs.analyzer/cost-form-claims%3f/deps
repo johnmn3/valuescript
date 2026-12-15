@@ -1,0 +1,10 @@
++
+<
+form-count
+form-list?
+form-map?
+form-nth
+nil?
+vs.analyzer/cost-claim-key?
+vs.macros/cond-core
+vs.macros/defn-core

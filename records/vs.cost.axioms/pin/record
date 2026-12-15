@@ -1,0 +1,9 @@
+vs-record 1
+name vs.cost.axioms/pin
+source src/vs/cost/axioms.vs
+span sha256:25f2d190bdfce588f8a33c85a8e7e354f90879f789effbcd8048acf6383181dd 47
+module fn fn.wasm sha256:7eafbb8a1e54ff7498f2d089d0fb4c55435d626ec5f4cb5f0aca08f7b0010bd6 361 kind=1
+leaf fn 0 "u7_axiom_pins_test/"
+leaf fn 1 "str"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

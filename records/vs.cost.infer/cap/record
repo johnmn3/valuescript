@@ -1,0 +1,7 @@
+vs-record 1
+name vs.cost.infer/cap
+source src/vs/cost/infer.vs
+span sha256:b716513c2a686385084094cb580a6773f01f230de2e835ab11074b7ef3616bb9 30
+module value value.wasm sha256:be77a39571e0078e8d409df69afc1858eda7f7fc0a99816c64a7553319db34e9 319 kind=2
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

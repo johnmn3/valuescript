@@ -1,0 +1,4 @@
+clojure.core/nth
+vs.core/num-le
+vs.core/num-mul
+vs.macros/defn-core

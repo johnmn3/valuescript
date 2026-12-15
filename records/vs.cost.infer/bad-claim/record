@@ -1,0 +1,16 @@
+vs-record 1
+name vs.cost.infer/bad-claim
+source src/vs/cost/infer.vs
+span sha256:ba0e086069eeaead66ef544a8bf6f5b923c012241366346239a573bbef778a62 125
+module fn fn.wasm sha256:be79e80d14304444b4f387ca937b102c8d8cda8a6fb3273eaa170ecef9521c25 528 kind=1
+leaf fn 0 "vs.cost: a claim out of syntax: "
+leaf fn 1 "pr-str"
+leaf fn 2 "str"
+leaf fn 3 "\x02:vs.cost/claim-syntax"
+leaf fn 4 "\x02:form"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ty-fresh
+source src/vs/analyzer.vs
+span sha256:fe66093976d8865661b901ff644c31db4f70884ffcc100965ee3f5f5111794bd 60
+module fn fn.wasm sha256:f69565c6a2158609be04e194af7cfcdc1f5a84b730a6f07dd6d260f36e97ac44 469 kind=1
+module clo-6caac22c50b65182 clo-6caac22c50b65182.wasm sha256:985757e127bea1bcca8711118c051fe197c349190ea04193c49bce5a42f12e85 400 kind=1 cid=clo-6caac22c50b65182 capc=0 argc=1
+leaf fn 0 "t"
+leaf fn 1 "vs.analyzer/ty-ctr"
+leaf fn 2 "lookup-value"
+leaf fn 3 "clo-6caac22c50b65182"
+leaf fn 4 "swap!"
+leaf fn 5 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,27 @@
+vs-record 1
+name vs.cost.infer/sized
+source src/vs/cost/infer.vs
+span sha256:a5b9014ebc55c9c14a8b4ad8ec6586c53c45274908cfc4dc54542efe95750a03 355
+module fn fn.wasm sha256:18f78080231e48ae22352d8690bdf9974f4ae2a7abbb836cba4dde2bb3bd9a59 1504 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:var"
+leaf fn 2 "values-equal"
+leaf fn 3 "contains?"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.cost.infer/lf"
+leaf fn 7 "\x02:const"
+leaf fn 8 "vs.core/num-integer?"
+leaf fn 9 "vs.cost.infer/cap"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.cost.infer: no bound: "
+leaf fn 12 "\x02:overflow"
+leaf fn 13 "name"
+leaf fn 14 "str"
+leaf fn 15 "\x02:vs.cost.infer/none"
+leaf fn 16 "zipmap"
+leaf fn 17 "ex-info"
+leaf fn 18 "throw-error"
+inline vs.cost.infer/none!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-num-ground?
+source src/vs/analyzer.vs
+span sha256:108234df832c9fc1b233f86ee9d66b916ee341797c24a1f05d878fa09b14a490 85
+module fn fn.wasm sha256:b2cd88503df24d4d5a5ae10b2277e8db0002a09e1189440a1a9f2acfa6890cc2 710 kind=1
+leaf fn 0 ":long"
+leaf fn 1 ":double"
+leaf fn 2 ":ratio"
+leaf fn 3 ":bigint"
+leaf fn 4 ":bigdec"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "count"
+leaf fn 7 "nth"
+leaf fn 8 "values-equal"
+inline vs.analyzer/ty-in?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

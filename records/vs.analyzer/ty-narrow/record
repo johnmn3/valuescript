@@ -1,0 +1,51 @@
+vs-record 1
+name vs.analyzer/ty-narrow
+source src/vs/analyzer.vs
+span sha256:d089ba4a52e52c8f705500c26b87d936e106956f117afeb2ed56b31448ab08f2 1198
+module fn fn.wasm sha256:d74fb580a79f6e0597a0abd6850f1579cb461fedd2d3e2a7ca6fa307ab0c727b 4638 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.analyzer/ty-solve-plain!"
+leaf fn 2 "op"
+leaf fn 3 "local"
+leaf fn 4 "values-equal"
+leaf fn 5 "slot"
+leaf fn 6 "\x02:g"
+leaf fn 7 "get"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.analyzer/ty-minus-nil"
+leaf fn 10 "\x02:slots"
+leaf fn 11 "some?"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "assoc-in"
+leaf fn 19 "identity"
+leaf fn 20 "vs.analyzer/ty-meet-nil"
+leaf fn 21 "call"
+leaf fn 22 "fn"
+leaf fn 23 "vs.analyzer/js-number?"
+leaf fn 24 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 25 "vs.analyzer/ty-var-name"
+leaf fn 26 "args"
+leaf fn 27 "form-count"
+leaf fn 28 "js-nth"
+leaf fn 29 "conj"
+leaf fn 30 "vs.core/rt-supersede"
+leaf fn 31 "string?"
+leaf fn 32 "clojure.core/"
+leaf fn 33 "count"
+leaf fn 34 "subs"
+leaf fn 35 "nth"
+leaf fn 36 "not"
+leaf fn 37 "vs.analyzer/ty-narrow"
+leaf fn 38 "nil?"
+leaf fn 39 "seq"
+inline vs.analyzer/ty-bare
+inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-node
+inline vs.analyzer/ty-slot!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

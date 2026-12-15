@@ -1,0 +1,5 @@
+get
+merge-with
+vs.cost.infer/lf
+vs.cost.infer/r+
+vs.macros/defn-core

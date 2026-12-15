@@ -1,4 +1,6 @@
 println
+vs.jit-wasm/uni-self-name-id
+vs.jit-wasm/w5-frame-def-set!
 vs.jit.runtime-abi/uni-frame-bytes?
 vs.jit.runtime-abi/wuni-module-for-bytes
 vs.macros/defn-core

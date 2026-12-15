@@ -1,0 +1,17 @@
+vs-record 1
+name vs.cost.infer/meta-map
+source src/vs/cost/infer.vs
+span sha256:34e591c6527580a75e9143c93968ab0e6944b63f636659bd7da060991c9a98ff 259
+module fn fn.wasm sha256:81852d9fd91f7f259d8acee95fa4ed58b8b57e3b09c721403c41e08dfc2a03f9 790 kind=1
+module clo-9b51f72002f4ab02 clo-9b51f72002f4ab02.wasm sha256:216d2bdc462eaee7a6adf31547cf014c177831b838307b324ab602a789c2591f 440 kind=1 cid=clo-9b51f72002f4ab02 capc=0 argc=2
+leaf fn 0 "map?"
+leaf fn 1 "keyword?"
+leaf fn 2 "vs.core/rt-kvmap-own"
+leaf fn 3 "seq?"
+leaf fn 4 "clo-9b51f72002f4ab02"
+leaf fn 5 "rest"
+leaf fn 6 "reduce"
+leaf clo-9b51f72002f4ab02 0 "map?"
+leaf clo-9b51f72002f4ab02 1 "merge"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

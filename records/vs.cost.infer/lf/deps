@@ -1,0 +1,7 @@
+=
+clojure.core/nth
+first
+into
+remove
+vs.core/rt-kvmap-own
+vs.macros/defn-core

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/ty-install!
+source src/vs/analyzer.vs
+span sha256:4b5dea6dec3d4e4976a6545e0624a99867d9becec9bb2b0b238fc526d800f41a 159
+module fn fn.wasm sha256:af9ed86b6d99ebcfdb90d887376162edf6607d06a4fa9f072d59210af0ab6531 662 kind=1
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "vs.analyzer/ty-env"
+leaf fn 4 "lookup-value"
+leaf fn 5 "assoc"
+leaf fn 6 "\x02:text"
+leaf fn 7 "\x02:cs"
+leaf fn 8 "\x02:src"
+leaf fn 9 "\x02:installed"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt4"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

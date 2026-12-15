@@ -1,0 +1,9 @@
+=
+clojure.core/nth
+some?
+vs.cost.infer/lf-zero?
+vs.cost.infer/lf<=
+vs.macros/and-core
+vs.macros/case-core
+vs.macros/defn-core
+vs.macros/or-core

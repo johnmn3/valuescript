@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.axioms/row
+source src/vs/cost/axioms.vs
+span sha256:458e6d085369f3c9ace31a50caee27ab2eb228c0cae6f196652aa28fd3812146 105
+module fn fn.wasm sha256:5e973e028bb92427d2a33a16092d8ad6b49e8aa15793141a386db62be2b7cb25 413 kind=1
+leaf fn 0 "vs.cost.axioms/rows"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "get"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

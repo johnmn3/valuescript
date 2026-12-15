@@ -1,0 +1,12 @@
+vs-record 1
+name vs.cost.infer/compare-ops
+source src/vs/cost/infer.vs
+span sha256:87a244a70ee00952059fdf88862c9db41cf3af94090218cecf1a1c98fd463dcf 48
+module value value.wasm sha256:e952f578521900de7d1418e38107733fdbc3c6acbd4a76ae6195cf3cb1064873 380 kind=2
+leaf value 0 "<"
+leaf value 1 "<="
+leaf value 2 ">"
+leaf value 3 ">="
+leaf value 4 "set"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

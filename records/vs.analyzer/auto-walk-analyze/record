@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/auto-walk-analyze
 source src/vs/analyzer.vs
-span sha256:2b28ebd17dc35f283862f7fb9706f478191d90555acefe3c72142af6b887bc9f 1819
-module fn fn.wasm sha256:3ea3e9b0e5c9cca2b6c859f00c4d5cfa12054992f63e6c55a8f5b374383af66b 5533 kind=1
+span sha256:7854ee6b70891382a3522ffda7cde090229a4c10ec732ef4b7ae32c3bf9556b9 2157
+module fn fn.wasm sha256:6bcc67d9f4f3400d7870cf9a32864482fc298d115de8ccfdc8c134b02d73f48a 6446 kind=1
 leaf fn 0 "vs.analyzer/auto-walk-busy"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -51,9 +51,16 @@ leaf fn 44 "vs.analyzer/accumulator-1"
 leaf fn 45 "form-count"
 leaf fn 46 "vs.analyzer/reader-accum-push"
 leaf fn 47 "vs.analyzer/make-list"
-leaf fn 48 "vs.analyzer/auto-walk-has?"
-leaf fn 49 "vs.macros/auto-walk-form"
-leaf fn 50 "vs.analyzer/vs-analyze"
+leaf fn 48 "identical?"
+leaf fn 49 "ksr"
+leaf fn 50 "vs.analyzer/pass-fire!"
+leaf fn 51 "f5"
+leaf fn 52 "c9"
+leaf fn 53 "zh"
+leaf fn 54 "f1"
+leaf fn 55 "vs.analyzer/auto-walk-has?"
+leaf fn 56 "vs.macros/auto-walk-form"
+leaf fn 57 "vs.analyzer/vs-analyze"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 inline vs.analyzer/f6-c9-top

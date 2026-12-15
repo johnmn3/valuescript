@@ -1,0 +1,7 @@
+>
+count
+nil?
+vs.jit-wasm/ir-body
+vs.jit-wasm/w5-typed-call-scan
+vs.jit-wasm/w5-typed-caller
+vs.macros/defn-core

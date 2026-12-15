@@ -1,0 +1,9 @@
+vs-record 1
+name vs.cost.infer/gcd
+source src/vs/cost/infer.vs
+span sha256:7fd28fcbca35db2206b2d407a81430402ad84421c73058031fb9bf7d4350a636 81
+module fn fn.wasm sha256:f2166bce0103799b53c0c556608531d53a800d01bfd095b6b1e4e6ca3ae292e4 554 kind=1
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.core/num-rem"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

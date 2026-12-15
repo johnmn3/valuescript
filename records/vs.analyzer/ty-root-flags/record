@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/ty-root-flags
+source src/vs/analyzer.vs
+span sha256:9faa8a8a42ee8768729123933e7b3350d6427340e786b40a4921900423c3d0b1 707
+module fn fn.wasm sha256:214a408d91c15547fa43147af7898a24c155a65edbfead05cb8acbd7f41cfc23 3470 kind=1
+module clo-03e186fa84c10ab0 clo-03e186fa84c10ab0.wasm sha256:784af51bfb232de561e01d4611f5cedd4e5d58e9b5cd5bce04c3edf2994bdab1 358 kind=1 cid=clo-03e186fa84c10ab0 capc=0 argc=2
+leaf fn 0 "vs.analyzer/js-number?"
+leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 2 "op"
+leaf fn 3 "do"
+leaf fn 4 "values-equal"
+leaf fn 5 "clo-03e186fa84c10ab0"
+leaf fn 6 "forms"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "reduce"
+leaf fn 12 "call"
+leaf fn 13 "fn"
+leaf fn 14 "vs.analyzer/ty-var-name"
+leaf fn 15 "args"
+leaf fn 16 "identity"
+leaf fn 17 "vs.core/prog-h-def-meta!"
+leaf fn 18 "count"
+leaf fn 19 "nth"
+leaf fn 20 "vs.analyzer/ty-str-lit"
+leaf fn 21 "vs.analyzer/ty-meta-flags"
+leaf fn 22 "assoc"
+leaf clo-03e186fa84c10ab0 0 "vs.analyzer/ty-root-flags"
+inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-node
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

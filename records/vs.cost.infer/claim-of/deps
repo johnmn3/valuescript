@@ -1,0 +1,9 @@
+=
+clojure.core/nth
+clojure.string/split
+contains?
+keyword
+parse-long
+vs.cost.infer/lf-of
+vs.macros/cond-core
+vs.macros/defn-core

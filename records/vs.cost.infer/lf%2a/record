@@ -1,0 +1,19 @@
+vs-record 1
+name vs.cost.infer/lf*
+source src/vs/cost/infer.vs
+span sha256:0f2bde66d7338a44060e01f31a3458a79924bdfe287c8ed949bdaa07d74de1f7 92
+module fn fn.wasm sha256:f31d3435e5aed396bcfcf1202fae184f2c6c582092ac3832546f9b30f95f5408 573 kind=1
+module clo-815f39bd6fa94d68 clo-815f39bd6fa94d68.wasm sha256:6ad32cb4a759f11d0e25c28c742e94dcf7c72c1af0d0604c4377c40b596dedb2 418 kind=1 cid=clo-815f39bd6fa94d68 capc=1 argc=1
+leaf fn 0 "\x02:const"
+leaf fn 1 "get"
+leaf fn 2 "vs.cost.infer/r*"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "clo-815f39bd6fa94d68"
+leaf fn 5 "\x02:coef"
+leaf fn 6 "map"
+leaf fn 7 "into"
+leaf fn 8 "vs.cost.infer/lf"
+leaf clo-815f39bd6fa94d68 0 "nth"
+leaf clo-815f39bd6fa94d68 1 "vs.cost.infer/r*"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

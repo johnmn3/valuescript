@@ -1,0 +1,8 @@
+vs-record 1
+name vs.cost.axioms/divmod-why
+source src/vs/cost/axioms.vs
+span sha256:342fb086a20a767cdc014f8142fa777536a2b0908cb3add27b6a5d9e614420a9 141
+module value value.wasm sha256:48f6073480d973f8cbeb357a3e0aedfbab0efca1693807b7b29298bb752e8c5c 429 kind=2
+leaf value 0 "src/vs/wasm/backend.vs:1621 d-rung-divmod: i64 division on two in-flight longs; a zero divisor does not return"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

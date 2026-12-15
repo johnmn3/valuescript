@@ -1,0 +1,6 @@
+deref
+reset!
+vs.analyzer/ty-fn-init-names
+vs.analyzer/ty-name-add
+vs.analyzer/ty-name-drop
+vs.macros/defn-core

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.cost.infer/holds?
+source src/vs/cost/infer.vs
+span sha256:e547e4ac125fbab4400b79444cbbf66d5ca18fa59aa33ada50d405515c5ac33e 577
+module fn fn.wasm sha256:6933e62000a1a981d0741da8c27d3f5520b0ab79dc7b887f9e9e2bdec1892354 1250 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:no-alloc"
+leaf fn 2 "values-equal"
+leaf fn 3 "some?"
+leaf fn 4 "vs.cost.infer/zero"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.cost.infer/lf<="
+leaf fn 7 "\x02:alloc"
+leaf fn 8 "\x02:sink-only"
+leaf fn 9 "\x02:unboxed"
+leaf fn 10 "\x02:balanced"
+inline vs.cost.infer/lf-zero?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

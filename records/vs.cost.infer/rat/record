@@ -1,0 +1,22 @@
+vs-record 1
+name vs.cost.infer/rat
+source src/vs/cost/infer.vs
+span sha256:188a31067decbe3c6b03b488b000fa9de49541fb5addb6a80f62eb9f3979b779 171
+module fn fn.wasm sha256:126bd8209d380561852e33137ba5e103297dd3f9c678bdda8e3e03f0e0e12391 889 kind=1
+leaf fn 0 "vs.cost.infer/gcd"
+leaf fn 1 "vs.core/num-quot"
+leaf fn 2 "vs.cost.infer/cap"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.cost.infer: no bound: "
+leaf fn 6 "\x02:overflow"
+leaf fn 7 "name"
+leaf fn 8 "str"
+leaf fn 9 "\x02:vs.cost.infer/none"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "zipmap"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+inline vs.cost.infer/none!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,25 @@
+vs-record 1
+name vs.cost.infer/constraints
+source src/vs/cost/infer.vs
+span sha256:bbd5f90ebad9219c443cdf3260c8fbcf09dd51a60ace2abf40e733e814ff6b9a 988
+module fn fn.wasm sha256:4efa8d486bc461059bdf5d5e59a31132124a1772463eb9d521dea3ad8bf27a6f 408 kind=1
+module fn.1 fn.1.wasm sha256:2dcb5bc49e075f944f8702208556081c2e7bbef68a4c3ef9de095c973d1a262c 1320 kind=1
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "vs.cost.infer/constraints"
+leaf fn.1 0 "vs.cost.axioms/rows"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-kvmap-own"
+leaf fn.1 3 "vs.cost.infer/resources"
+leaf fn.1 4 "nth"
+leaf fn.1 5 "vs.cost.infer/pass"
+leaf fn.1 6 "\x02:none"
+leaf fn.1 7 "get"
+leaf fn.1 8 "\x02:resources"
+leaf fn.1 9 "blocks"
+leaf fn.1 10 "vs.core/rt-vec-lit"
+leaf fn.1 11 "\x02:vars"
+leaf fn.1 12 "\x02:rows"
+leaf fn.1 13 "c15"
+leaf fn.1 14 "into"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

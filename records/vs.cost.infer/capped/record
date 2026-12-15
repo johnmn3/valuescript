@@ -1,0 +1,8 @@
+vs-record 1
+name vs.cost.infer/capped
+source src/vs/cost/infer.vs
+span sha256:1d9908915a25520354eb9f5dc75703dd8310eed5da418e3e688524d1c4ae9436 64
+module fn fn.wasm sha256:e7e346eb37c028a131f66dc67904ef148b781cd3c7783dd49fd9fd79605ab3b2 722 kind=1
+leaf fn 0 "vs.cost.infer/lf<="
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

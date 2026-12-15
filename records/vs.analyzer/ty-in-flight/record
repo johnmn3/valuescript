@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-in-flight
+source src/vs/analyzer.vs
+span sha256:5a2b469c78fbc9b24cbb500b9c88d4855cbdfe104b3c6066cb53ae1ff4305314 82
+module fn fn.wasm sha256:18dc042bf5d3590739176e2124a2e0779e544d9f1b7c5b114e1749e01a0a6c04 553 kind=1
+leaf fn 0 "vs.analyzer/ty-read"
+leaf fn 1 "vs.analyzer/ty-in-flight-t"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,7 @@
+assoc
+conj
+get
+vec
+vs.core/rt-kvmap-own
+vs.cost.infer/raise
+vs.macros/defn-core

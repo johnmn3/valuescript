@@ -1,0 +1,8 @@
+=
+count
+nth
+vector?
+vs.analyzer/ty-bad
+vs.analyzer/ty-keyword?
+vs.analyzer/ty-term-of
+vs.macros/defn-core

@@ -1,0 +1,43 @@
+vs-record 1
+name vs.meter.schedule/wasi-v1
+source src/vs/meter/schedule.vs
+span sha256:e310b870cbf00010398cfb8f74b96626d1ed74199aecddfbe5290080cbb52c00 1587
+module value value.wasm sha256:61912a84caf523f3e6b657f581dc7490dc91d61cd81fa4d4d5c6c43ba0924319 2967 kind=2
+leaf value 0 "\x02:i32"
+leaf value 1 "vs.core/rt-vec-lit"
+leaf value 2 "\x02:sig"
+leaf value 3 "\x02:unit"
+leaf value 4 "\x02:measure"
+leaf value 5 "\x02:charge"
+leaf value 6 "\x02:status"
+leaf value 7 "\x02:uncalibrated"
+leaf value 8 "vs.core/rt-kvmap-own"
+leaf value 9 "identity"
+leaf value 10 "\x02:i64"
+leaf value 11 "\x02:param"
+leaf value 12 "\x02:byte"
+leaf value 13 "\x02:u32-at"
+leaf value 14 "\x02:subscription"
+leaf value 15 "args_sizes_get"
+leaf value 16 "args_get"
+leaf value 17 "environ_sizes_get"
+leaf value 18 "environ_get"
+leaf value 19 "fd_prestat_get"
+leaf value 20 "path_open"
+leaf value 21 "fd_read"
+leaf value 22 "fd_write"
+leaf value 23 "fd_close"
+leaf value 24 "fd_filestat_get"
+leaf value 25 "fd_readdir"
+leaf value 26 "clock_time_get"
+leaf value 27 "poll_oneoff"
+leaf value 28 "proc_exit"
+leaf value 29 "random_get"
+leaf value 30 "path_filestat_get"
+leaf value 31 "path_create_directory"
+leaf value 32 "path_unlink_file"
+leaf value 33 "path_remove_directory"
+leaf value 34 "path_rename"
+inline vs.meter.schedule/wasi
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.cost.axioms/compare-why
+source src/vs/cost/axioms.vs
+span sha256:5c146870ed6884f3b3fcdd906005a03efe67d96082d2ee8dbb3deb19fa90ab58 149
+module value value.wasm sha256:fd9d823bda0b87c88d3327ef1a996a57e44cf42166a6305bcf001c396ebd1b66 436 kind=2
+leaf value 0 "src/vs/wasm/backend.vs:2863 d-emit-compare: one wasm compare of two in-flight operands (jit_wasm.vs:7776 w5-compare?)"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

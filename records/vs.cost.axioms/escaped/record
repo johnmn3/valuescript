@@ -1,0 +1,21 @@
+vs-record 1
+name vs.cost.axioms/escaped
+source src/vs/cost/axioms.vs
+span sha256:c9a5be97b71809bd65e5368f08e964c3f0ba669be750f5c82673304b7d904081 175
+module fn fn.wasm sha256:f7191f64a0bd159a3ab259a28d8e61f139431716bf6ec07b9ee42ff50e01749d 870 kind=1
+module clo-b5958bdf88db4e64 clo-b5958bdf88db4e64.wasm sha256:34f560a6ee897be6d4a76bd72d5166675f525648bdabf7fa4dcd9a53102b1bc5 426 kind=1 cid=clo-b5958bdf88db4e64 capc=0 argc=1
+leaf fn 0 "string?"
+leaf fn 1 "vs.cost.axioms/esc"
+leaf fn 2 "map?"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "clo-b5958bdf88db4e64"
+leaf fn 5 "map"
+leaf fn 6 "into"
+leaf fn 7 "vector?"
+leaf fn 8 "vs.cost.axioms/escaped"
+leaf fn 9 "make-fn-value"
+leaf fn 10 "mapv"
+leaf clo-b5958bdf88db4e64 0 "nth"
+leaf clo-b5958bdf88db4e64 1 "vs.cost.axioms/escaped"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

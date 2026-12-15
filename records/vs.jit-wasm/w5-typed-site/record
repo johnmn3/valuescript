@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-site
+source src/vs/jit_wasm.vs
+span sha256:b5d39d58932285c41e1bdef17ea3cdce7b67a55055a67fb28679521a1962e866 278
+module fn fn.wasm sha256:8cc4638e4769bdc15a70ad6aac532b3b37ac8cf6e2bc7d8ac8eb997434513ce7 1323 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-calls"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+leaf fn 4 "nth"
+leaf fn 5 "identical?"
+leaf fn 6 "vs.jit-wasm/w5-typed-sig"
+leaf fn 7 "vs.jit-wasm/w5-typed-call-fi"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "vs.jit-wasm/w5-typed-park"
+leaf fn 10 "vs.core/rt-vec-lit"
+inline vs.jit-wasm/w5-typed-calls-of
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
