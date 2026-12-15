@@ -1664,6 +1664,39 @@
     (say "dev image (its own process, rc " rc "): " (last-line (or (file/read-file (str w "/dev-image.log")) "")))
     (= rc 0)))
 
+(defn- install-tail!
+  "THE LANDING'S INSTALL AND AFTER, in its own process (`vs build --install <work> [--jobs N] [--tests <names>]`): the
+   nine landed files of <work>/link/land installed beside the kernel, the callees check, the landing's own records
+   committed, the dev image (dev-image-child!), THE RE-STAMP and the named tests -> the process's exit. A compiled
+   program frees only what an atom's write replaces, so the landing process still holds every file it read since it
+   started. MEASURED (2026-12-15 1:41 AM ET, the collated landing of b4b20c67f23a1b66 at a42ceb841cf with --kernel):
+   SPEED-GATE PASS and BYFORM-LAND DONE, then `out of memory: no memory left in the slab, building a runtime block`,
+   rc 134, in the copies: the kernel leg's reads had taken what the copies needed. A fresh process holds only its own."
+  [tree link jobs tests]
+  (let [w (str tree "/.work/vs-build") k (str tree "/src/vs/kernel/wasm") link (normpath tree link)]
+    (mkdirs! w)
+    (doseq [f ["valuescript.wasm" "valuescript.symtab" "valuescript.names" "valuescript.manifest.json" "valuescript-core.wasm"
+               "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.manifest.json" "valuescript-core.modules"]]
+      (when (not (> (mp/file-size (str link "/link/land/" f)) 0)) (say "landed " f " missing") (System/exit 1))
+      (file/write-file (str k "/" f) (file/read-file (str link "/link/land/" f))))
+    (say "INSTALLED builder " (.slice (sha-file (str k "/valuescript.wasm")) 0 16) " core " (.slice (sha-file (str k "/valuescript-core.wasm")) 0 16)
+         " kernel " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (.slice (sha-file (str k "/runtime.wasm")) 0 16))
+    ;; its tool (toolchain/unresolved.vs, compiled by the script's `vs compile`) is a tool: TOOL-CORE (K6). MEASURED before
+    ;; (s1f, 2026-12-11 7:39-8:14 PM ET, the default core): the compile ran 35 minutes and failed, "the native engine's
+    ;; build exited 73"
+    (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree :env tool-core} (str w "/callees.log"))
+    (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
+    ;; THE LANDING'S OWN RECORDS: committed before the dev image, whose key is HEAD:records (land-commit-records!)
+    (when (not (land-commit-records! tree w)) (System/exit 1))
+    (when (not (dev-image-child! tree w link)) (System/exit 1))
+    ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
+    (when (not (restamp! tree w jobs)) (System/exit 1))
+    (when (nil? tests) (System/exit 0))
+    (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
+              {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
+    (say "named tests (--jobs " jobs "): " (or (last (filter (fn [l] (mp/starts-with? l "VS-TEST:")) (text-lines (file/read-file (str w "/tests.log"))))) ""))
+    (System/exit 0)))
+
 (defn build
   "toolchain/vs-build's run: [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel]
    [--tests <names>] [--dev-image <work>] over the tree. --dev-image alone links only the macro image of the installed
@@ -1830,26 +1863,11 @@
             (file/write-file (str w "/land.log") lt)
             (when (not= lrc 0) (say "byform-land FAILED (" w "/land.log): " (last-line lt)) (System/exit 1)))
           (say (apply str (map (fn [l] (str l " ")) (filter (fn [l] (or (contains-text? l "SPEED-GATE") (contains-text? l "BYFORM-LAND DONE"))) (text-lines (file/read-file (str w "/land.log")))))))
-          (doseq [f ["valuescript.wasm" "valuescript.symtab" "valuescript.names" "valuescript.manifest.json" "valuescript-core.wasm"
-                     "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.manifest.json" "valuescript-core.modules"]]
-            (when (not (> (mp/file-size (str link "/link/land/" f)) 0)) (say "landed " f " missing") (System/exit 1))
-            (file/write-file (str k "/" f) (file/read-file (str link "/link/land/" f))))
-          (say "INSTALLED builder " (.slice (sha-file (str k "/valuescript.wasm")) 0 16) " core " (.slice (sha-file (str k "/valuescript-core.wasm")) 0 16)
-               " kernel " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (.slice (sha-file (str k "/runtime.wasm")) 0 16))
-          ;; its tool (toolchain/unresolved.vs, compiled by the script's `vs compile`) is a tool: TOOL-CORE. MEASURED before
-          ;; (s1f, 2026-12-11 7:39-8:14 PM ET, the default core): the compile ran 35 minutes and failed, "the native engine's
-          ;; build exited 73"
-          (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree :env tool-core} (str w "/callees.log"))
-          (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
-          ;; THE LANDING'S OWN RECORDS: committed before the dev image, whose key is HEAD:records (land-commit-records!)
-          (when (not (land-commit-records! tree w)) (System/exit 1))
-          (when (not (dev-image-child! tree w link)) (System/exit 1))
-          ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
-          (when (not (restamp! tree w jobs)) (System/exit 1))
-          (when (nil? tests) (System/exit 0))
-          (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
-                    {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
-          (say "named tests (--jobs " jobs "): " (or (last (filter (fn [l] (mp/starts-with? l "VS-TEST:")) (text-lines (file/read-file (str w "/tests.log"))))) "")))))))
+          ;; THE INSTALL AND AFTER, in their own process (install-tail!): this process holds every file it read since it
+          ;; started, and with the kernel leg's reads it had no slab left for the nine landed files' copies
+          (let [r (host/proc-run (into [(str tree "/bin/vs") "build" "--install" link "--jobs" jobs] (if tests ["--tests" tests] []))
+                                 {:cwd tree :in :null :out :inherit :err :inherit})]
+            (System/exit (:exit r))))))))
 
 ;; ── the eve family's mint (toolchain/eve-mint) ───────────────────────────────────────────────────────────────────
 
@@ -2670,6 +2688,9 @@
       (mp/plan2 (nth args 1) (parse-long (nth args 2)) (nth args 3) (if (nil? rf) 1.0 (mp/parse-float rf)) (wall-of (nth args 1))))
     (and (= verb "eve-mint") (or (= n 4) (= n 5))) (eve-mint (nth args 1) (nth args 2) (nth args 3) (when (= n 5) (nth args 4)))
     (and (= verb "eve-mint-par") (>= n 3)) (eve-mint-par (nth args 1) (nth args 2) (vec (drop 3 args)))
+    (and (= verb "build") (>= n 4) (= (nth args 2) "--install"))
+    (let [a (vec (drop 4 args)) opt (fn [o d] (loop [i 0] (cond (>= (inc i) (count a)) d (= (nth a i) o) (nth a (inc i)) :else (recur (inc i)))))]
+      (install-tail! (nth args 1) (nth args 3) (opt "--jobs" "4") (opt "--tests" nil)))
     (and (= verb "build") (>= n 2)) (build (nth args 1) (vec (drop 2 args)))
     (and (= verb "tasks") (= n 4))
     (doseq [[tag src owned cset sdir stem] (mp/run2-tasks (nth args 1) (nth args 2) (parse-long (nth args 3)))]
