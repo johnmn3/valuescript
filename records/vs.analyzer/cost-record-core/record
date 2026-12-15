@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/cost-record-core
+source src/vs/analyzer.vs
+span sha256:d7a1aab99de1fdb82b28b255754aa5ba3e8984e7060f03052c148cbd5d6d5ed9 244
+module fn fn.wasm sha256:deabd02c901ddc2ecd4c7a7c2ec6b9166c706d405941ebbeebf32e507757ff79 1073 kind=1
+module clo-4e961ebff638cbc8 clo-4e961ebff638cbc8.wasm sha256:5e5c957967c1b0bfb9bb140836cb23af4c24224d0c76d364515d7d5ad79f84ab 357 kind=1 cid=clo-4e961ebff638cbc8 capc=2 argc=0
+module clo-15c2f24c54ef70c8 clo-15c2f24c54ef70c8.wasm sha256:eb338610ffd923e790ccf22a94e207e678ea3f1e85dfe47917a1f4c2a5ec5129 510 kind=1 cid=clo-15c2f24c54ef70c8 capc=0 argc=1
+leaf fn 0 "vs.analyzer/ty-armed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-mode"
+leaf fn 4 "values-equal"
+leaf fn 5 "VS_TYPES"
+leaf fn 6 "System/getenv"
+leaf fn 7 "1"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/cost-typed-core"
+leaf fn 10 "clo-4e961ebff638cbc8"
+leaf fn 11 "clo-15c2f24c54ef70c8"
+leaf fn 12 "try-runtime"
+leaf clo-4e961ebff638cbc8 0 "vs.analyzer/cost-core-of"
+leaf clo-15c2f24c54ef70c8 0 "java.lang.Throwable"
+leaf clo-15c2f24c54ef70c8 1 "vs.core/prog-h-catch?"
+leaf clo-15c2f24c54ef70c8 2 "throw-error"
+inline vs.analyzer/ty-on?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
