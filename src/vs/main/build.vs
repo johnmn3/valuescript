@@ -2230,7 +2230,13 @@
         flags (cond-> {:smap (boolean (:sourcemap opts)) :debug (boolean (:debug opts)) :validate validate}
                 ovf (assoc :long-overflow ovf))
         _ (check-env* ctx)
-        ctx (served-ctx ctx (str dir "/" base))   ; THE SERVED STREAM, before the key: the key's chain and prelude are the served compile's
+        ;; THE SERVED STREAM, before the key: the key's chain and prelude are the served compile's. Decided on the TABLED
+        ;; context: untabled, core-serves-ns? answers false, so a vs-dialect `clojure.string` resolved to Clojure's
+        ;; distribution under vendor/cohost/ and read as reaching the vendored family. MEASURED before (K6, 2026-12-15
+        ;; 1:46 AM ET, the merged tree): `vs compile toolchain/attach-sourcemap.vs` (VS_CORE=vs) composed 0 of the stream's
+        ;; 268 sources yet linked eve's whole stream, and its pairlink stopped `die 83` (a link table full), rc 83 —
+        ;; session-start too, so `vs build` could not harvest
+        ctx (served-ctx (table-ctx ctx) (str dir "/" base))
         ;; the map's source: the file as the output's directory reaches it, unless the caller names it
         ;; (VS_SOURCEMAP_SOURCE: the bash's cli_mesh names the program so)
         smsrc (or (env ctx "VS_SOURCEMAP_SOURCE") (fs/relative (fs/dirname dest) (str dir "/" base)) base)
