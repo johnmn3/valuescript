@@ -1,26 +1,8 @@
 vs-record 1
 name clo-6144b56d1ad4bf4b
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:ac613ab2d7a671c9b523adc4eb0706b5bbcda72e3ee31dd37a6134aa3748e413 4720
-module clo-6144b56d1ad4bf4b clo-6144b56d1ad4bf4b.wasm sha256:2ce02a643f4f82d1906d78ddae658d04e62eca9124e79fa55e7f61854e92c0dc 1470 kind=1 cid=clo-6144b56d1ad4bf4b capc=0 argc=1 arity=65
-leaf clo-6144b56d1ad4bf4b 0 "number?"
-leaf clo-6144b56d1ad4bf4b 1 "\x02:vs-type"
-leaf clo-6144b56d1ad4bf4b 2 "java.lang.NullPointerException"
-leaf clo-6144b56d1ad4bf4b 3 "\x02:message"
-leaf clo-6144b56d1ad4bf4b 4 "Cannot invoke \"java.lang.Number.doubleValue()\" because \"x\" is null"
-leaf clo-6144b56d1ad4bf4b 5 "\x02:cause"
-leaf clo-6144b56d1ad4bf4b 6 "vs.core/rt-kvmap-own"
-leaf clo-6144b56d1ad4bf4b 7 "throw-error"
-leaf clo-6144b56d1ad4bf4b 8 "vs.interop/class-name-of"
-leaf clo-6144b56d1ad4bf4b 9 "class "
-leaf clo-6144b56d1ad4bf4b 10 " cannot be cast to class java.lang.Number ("
-leaf clo-6144b56d1ad4bf4b 11 "java."
-leaf clo-6144b56d1ad4bf4b 12 "clojure.string/starts-with?"
-leaf clo-6144b56d1ad4bf4b 13 " and java.lang.Number are in module java.base of loader 'bootstrap')"
-leaf clo-6144b56d1ad4bf4b 14 "str"
-leaf clo-6144b56d1ad4bf4b 15 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
-leaf clo-6144b56d1ad4bf4b 16 "java.lang.ClassCastException"
-leaf clo-6144b56d1ad4bf4b 17 "java.lang.StrictMath/-sqrt"
-leaf clo-6144b56d1ad4bf4b 18 "vs.core/rt-dbl"
+span sha256:0ba437abfadec169c771511887735c4cdd80d409c7fe805ad4a2f2c9cd1e50c6 5258
+module clo-6144b56d1ad4bf4b clo-6144b56d1ad4bf4b.wasm sha256:855f742a2c5c2ad054370b015fe503438264de457541d5d97d9fcca3bae48a0a 448 kind=1 cid=clo-6144b56d1ad4bf4b capc=0 argc=1 arity=65
+leaf clo-6144b56d1ad4bf4b 0 "java.lang.Math/sqrt"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

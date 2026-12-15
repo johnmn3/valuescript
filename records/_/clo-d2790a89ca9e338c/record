@@ -1,0 +1,13 @@
+vs-record 1
+name clo-d2790a89ca9e338c
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a959c365e3ace09f88eaeb18241d40d249fa402763971c216a79d47f885af443 315
+module clo-d2790a89ca9e338c clo-d2790a89ca9e338c.wasm sha256:2014954f49c9f4fc9d36021a4498d3f3c6b93f7bb83b8544cba5ccf19439914a 576 kind=1 cid=clo-d2790a89ca9e338c capc=0 argc=1 arity=65
+leaf clo-d2790a89ca9e338c 0 "\x01."
+leaf clo-d2790a89ca9e338c 1 "list"
+leaf clo-d2790a89ca9e338c 2 "\x01clojure.lang.RT"
+leaf clo-d2790a89ca9e338c 3 "\x01cohost.core\x00uncheckedDoubleCast"
+leaf clo-d2790a89ca9e338c 4 "concat"
+leaf clo-d2790a89ca9e338c 5 "seq"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

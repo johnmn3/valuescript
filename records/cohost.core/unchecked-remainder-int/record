@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-remainder-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:27fa5e4fced1281554febe87bb7dcd30654cd73aee66db018c01857e2be4c143 449
-module meta meta.wasm sha256:3963d98dcb03576b59ca0de17456dcb66f5e05669a2407479f9ce09f6944980c 1029 kind=0
+module meta meta.wasm sha256:dc65c2ae8d7d9856843bd7736d742b765046ccb01ab1a7f64e78e7efbf119662 1029 kind=0
 module fn fn.wasm sha256:cb98afeff6e9a035e4f534d39827c24c78d969bc5130d784a17fa2e599a4f89d 1950 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-remainder-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the remainder of division of x by y, both int.\x0a  Note - uses a primitive operator subject to truncation."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-f7785a73a17d6e59"
+leaf meta 16 "clo-51498c0423420faa"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"

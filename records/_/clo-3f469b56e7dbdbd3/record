@@ -1,0 +1,9 @@
+vs-record 1
+name clo-3f469b56e7dbdbd3
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
+module clo-3f469b56e7dbdbd3 clo-3f469b56e7dbdbd3.wasm sha256:e0dcb1d8d8f32c938f1ffb96018f45af3466916aa3012055153c8401184859a1 541 kind=1 cid=clo-3f469b56e7dbdbd3 capc=1 argc=0 arity=65
+leaf clo-3f469b56e7dbdbd3 0 "clo-efc72c7000e24b1c"
+leaf clo-3f469b56e7dbdbd3 1 "lazy-seq*"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

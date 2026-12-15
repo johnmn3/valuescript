@@ -5,7 +5,6 @@ apply
 atom?
 char?
 clojure.core/name
-clojure.edn/read-string
 cohost.adapter/try-all
 cohost.hosts.vs/alias!
 cohost.hosts.vs/alter-var-root!
@@ -64,6 +63,7 @@ vs.core/char-count
 vs.core/char-lower-case
 vs.core/char-upper-case
 vs.core/num-equals
+vs.core/prog--clojure-edn--read-string--&
 vs.core/prog--get--2
 vs.core/prog-h-def-var!
 vs.core/prog-h-in-ns

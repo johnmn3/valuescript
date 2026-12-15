@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/rem
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3fbb3ff82dbff18752eed9fbc71e83b0af4351981b3e2fba5a0370b168d3e5c3 340
-module meta meta.wasm sha256:5a6cffe91ab7b50d0ab140480ebc73df8ff4d960bf773a59b5cd955ff19d758a 964 kind=0
+module meta meta.wasm sha256:81409d03479830865a806feabe029fdd6b5e9b561f8d78bce9be5c4eb3d0dbd2 964 kind=0
 module fn fn.wasm sha256:15cb2c147d7d344a43ef5ff3d0452b8e84e8744712faa4eb054b55cbc2445da4 537 kind=1 arity=66
 leaf meta 0 "cohost.core/rem"
 leaf meta 1 "vs.core/rt-var-of"
@@ -23,7 +23,7 @@ leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
 leaf meta 18 "\x02:inline"
-leaf meta 19 "clo-c4111d0b6de777c0"
+leaf meta 19 "clo-6299a4db2f2030df"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-remainder"

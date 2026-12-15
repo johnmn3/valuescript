@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-subtract-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:d0a09878494c37bd86115ce287a77723edc9b7938b6a74fa667ee44f8b234e49 433
-module meta meta.wasm sha256:649438afed39a9b910d61b8b7996d5e9fee67d6c33dc8b4de0853b824e4ba41b 1015 kind=0
+module meta meta.wasm sha256:4692f25f186dd6582db005d4d048887153d431781780216692e88e2a00d56527 1015 kind=0
 module fn fn.wasm sha256:dee381c6685d589fd4797093f0a7c84b5291fefe7d91dd993411aa6a70326fe4 2323 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-subtract-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the difference of x and y, both int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-d6f58bf63abd3730"
+leaf meta 16 "clo-aa6b67d8dd5be091"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"

@@ -1,0 +1,21 @@
+vs-record 1
+name clo-4e1ca7ba46d67a66
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
+module clo-4e1ca7ba46d67a66 clo-4e1ca7ba46d67a66.wasm sha256:c0f8e4a8d69f9a9d6f279ccc2f3e209771e6f003382e902c042e7d03875f4ec7 1418 kind=1 cid=clo-4e1ca7ba46d67a66 capc=0 argc=3 arity=67
+leaf clo-4e1ca7ba46d67a66 0 "clo-e2d7529bb23b9d02"
+leaf clo-4e1ca7ba46d67a66 1 "clo-0ff8e6dca4593d59"
+leaf clo-4e1ca7ba46d67a66 2 "\x01clojure.lang.Symbol"
+leaf clo-4e1ca7ba46d67a66 3 "cohost.shim/instance-of?"
+leaf clo-4e1ca7ba46d67a66 4 "cohost.core/conj"
+leaf clo-4e1ca7ba46d67a66 5 "lookup-value"
+leaf clo-4e1ca7ba46d67a66 6 "\x01clojure.lang.IPersistentVector"
+leaf clo-4e1ca7ba46d67a66 7 "\x01clojure.lang.IPersistentMap"
+leaf clo-4e1ca7ba46d67a66 8 "cohost.core/map"
+leaf clo-4e1ca7ba46d67a66 9 "\x02:else"
+leaf clo-4e1ca7ba46d67a66 10 "cohost.shim/new-Exception"
+leaf clo-4e1ca7ba46d67a66 11 "cohost.core/str"
+leaf clo-4e1ca7ba46d67a66 12 "Unsupported binding form: "
+leaf clo-4e1ca7ba46d67a66 13 "throw-error"
+layout value collection
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

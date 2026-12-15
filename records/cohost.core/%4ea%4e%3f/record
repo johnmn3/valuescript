@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/NaN?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ca0912f7b34b440fc0d22991e6e9f46a5148438304f87d59c10ea9aa57d23bed 259
-module meta meta.wasm sha256:03eb46962ba638387c9f6155eb435bbd05583ee8e8eeb2244cc95f24fa0f0fb2 907 kind=0
+module meta meta.wasm sha256:449cf4a0807118f00c3e27ad0e8020a469014d214276cacdb00d99ed56a5bf70 907 kind=0
 module fn fn.wasm sha256:2348b84d5de8bec6c784925bc9660ac41c951dadaef886a34ca61289191f3b3a 527 kind=1 arity=65
 leaf meta 0 "cohost.core/NaN?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns true if num is NaN, else false"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-badd88361f4fc211"
+leaf meta 15 "clo-5304b14409797333"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.11"
 leaf meta 18 "merge"

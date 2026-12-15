@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/bit-not
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:95880c1dbd3fa4fbb030c02ff598b317be82514d4c87db09ca4a685f9544bed2 249
-module meta meta.wasm sha256:062b14e608504beee1385d53288b472d9a9b83e79aaebb0cd7333989fd8c5564 890 kind=0
+module meta meta.wasm sha256:7d7cfc20bf1fbad854c0c3434063f0df4c5ae5fec29235e43102e8dc3950610e 890 kind=0
 module fn fn.wasm sha256:a698fc9afb2f5d2c367ee3c8374ca09dbcf56547cc590d4ffdaf54b8000f7ce9 682 kind=1 arity=65
 leaf meta 0 "cohost.core/bit-not"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Bitwise complement"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-fe83030d91673287"
+leaf meta 15 "clo-1ffd334f0f20286e"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

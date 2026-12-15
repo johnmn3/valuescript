@@ -1,8 +1,8 @@
 vs-record 1
 name cohost.hosts.vs/adapter
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:ac613ab2d7a671c9b523adc4eb0706b5bbcda72e3ee31dd37a6134aa3748e413 4720
-module value value.wasm sha256:4d93ea1bdc5d3619f00adc339a37f09aafc10ec8472c493b92c301ca2bf04553 5019 kind=2
+span sha256:0ba437abfadec169c771511887735c4cdd80d409c7fe805ad4a2f2c9cd1e50c6 5258
+module value value.wasm sha256:acc61c8ef9ae0a59ab043175ac13c290db258acebcc12ad875b5480c6416c41c 5019 kind=2
 module meta meta.wasm sha256:cc74db9e434e0535c258043cef21ce80f174561b592f759648bc82edb7dc5d20 488 kind=0
 leaf value 0 "cohost.hosts.vs/adapter"
 leaf value 1 "\x02:name"
@@ -132,7 +132,7 @@ leaf value 124 "clo-bc5072a106c0bd63"
 leaf value 125 "\x02:re-group-count"
 leaf value 126 "cohost.hosts.vs/re-group-count"
 leaf value 127 "\x02:edn-read-string"
-leaf value 128 "clo-4cb31c86f1c41aee"
+leaf value 128 "clo-92256118c8a8ec5b"
 leaf value 129 "\x02:slurp"
 leaf value 130 "clo-3dbe7a556d16497a"
 leaf value 131 "\x02:spit"
@@ -145,9 +145,6 @@ leaf meta 2 "vs.core/prog-h-def-var!"
 inline java.lang.Double/isInfinite
 inline java.lang.Double/isNaN
 inline java.lang.Double/parseDouble
-inline java.lang.Math/ceil
-inline java.lang.Math/floor
-inline java.lang.Math/sqrt
 inline vs.interop/instance-of?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

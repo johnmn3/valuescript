@@ -1,9 +1,0 @@
-vs-record 1
-name clo-609d52c17eccf61a
-source vendor/cohost/src/cohost/thread.cljc
-span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
-module clo-609d52c17eccf61a clo-609d52c17eccf61a.wasm sha256:ec8fda4aaaf01850d2e8f6564a70baf01ff21ba651904a6edce2729f91b182b7 556 kind=1 cid=clo-609d52c17eccf61a capc=0 argc=2 arity=66
-leaf clo-609d52c17eccf61a 0 "clo-8b35eb46e1b8048e"
-leaf clo-609d52c17eccf61a 1 "lazy-seq*"
-layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

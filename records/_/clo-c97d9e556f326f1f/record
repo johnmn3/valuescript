@@ -1,9 +1,0 @@
-vs-record 1
-name clo-c97d9e556f326f1f
-source vendor/cohost/src/cohost/sql.cljc
-span sha256:7e1ce196ef13bcad6ad13c699884a94eeb8c3222ae8b7757b596f62a05fd24c6 215
-module clo-c97d9e556f326f1f clo-c97d9e556f326f1f.wasm sha256:04356e2f9ea5bb276a6f174079b9624129e04ec30401b8d013a0847ce356471c 570 kind=1 cid=clo-c97d9e556f326f1f capc=1 argc=1 arity=66
-leaf clo-c97d9e556f326f1f 0 "clo-b7bc91618495c832"
-leaf clo-c97d9e556f326f1f 1 "lazy-seq*"
-layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

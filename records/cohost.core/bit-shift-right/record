@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/bit-shift-right
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4568e4d9a7e29009d2d275d079dc1f4dbd9d3867799787218f4a288a7e2b32d3 313
-module meta meta.wasm sha256:0530f5e6705f38bc8091e33ebd16ac9e4a9f3cd0e20d0d9ac5b6130435f9d1a0 917 kind=0
+module meta meta.wasm sha256:85932323f8e643fe7aae0c75d042320a1ba93e155fc221e915b093c3e22ee660 917 kind=0
 module fn fn.wasm sha256:4d5599a997406d621783acd53b0ae52c2270c3c8aaaeda2765c2f71f95084acd 885 kind=1 arity=66
 leaf meta 0 "cohost.core/bit-shift-right"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Bitwise shift right"
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-1d8e463418ecb95f"
+leaf meta 16 "clo-e42f10fc81228776"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"

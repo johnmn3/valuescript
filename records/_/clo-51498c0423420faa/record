@@ -1,0 +1,13 @@
+vs-record 1
+name clo-51498c0423420faa
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:27fa5e4fced1281554febe87bb7dcd30654cd73aee66db018c01857e2be4c143 449
+module clo-51498c0423420faa clo-51498c0423420faa.wasm sha256:6751f8eb33d2d388772057e0976255c546965d34fb27050045376a8f1fcfded9 619 kind=1 cid=clo-51498c0423420faa capc=0 argc=2 arity=66
+leaf clo-51498c0423420faa 0 "\x01."
+leaf clo-51498c0423420faa 1 "list"
+leaf clo-51498c0423420faa 2 "\x01clojure.lang.Numbers"
+leaf clo-51498c0423420faa 3 "\x01cohost.core\x00unchecked_int_remainder"
+leaf clo-51498c0423420faa 4 "concat"
+leaf clo-51498c0423420faa 5 "seq"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

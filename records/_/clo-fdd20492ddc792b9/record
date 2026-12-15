@@ -1,0 +1,25 @@
+vs-record 1
+name clo-fdd20492ddc792b9
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
+module clo-fdd20492ddc792b9 clo-fdd20492ddc792b9.wasm sha256:2117b9cdbab9a80a25f825f17e3e4a5aa1bd2c16d5b7f5302e975c23d935aeb4 1587 kind=1 cid=clo-fdd20492ddc792b9 capc=0 argc=1 arity=65
+leaf clo-fdd20492ddc792b9 0 "number?"
+leaf clo-fdd20492ddc792b9 1 "\x04 "
+leaf clo-fdd20492ddc792b9 2 "vs.core/num-equals"
+leaf clo-fdd20492ddc792b9 3 "\x04\x09"
+leaf clo-fdd20492ddc792b9 4 "\x04\x0a"
+leaf clo-fdd20492ddc792b9 5 "\x04\x0d"
+leaf clo-fdd20492ddc792b9 6 "\x04\x0c"
+leaf clo-fdd20492ddc792b9 7 "\x04,"
+leaf clo-fdd20492ddc792b9 8 "\x04\""
+leaf clo-fdd20492ddc792b9 9 "\x04;"
+leaf clo-fdd20492ddc792b9 10 "\x04("
+leaf clo-fdd20492ddc792b9 11 "\x04)"
+leaf clo-fdd20492ddc792b9 12 "\x04["
+leaf clo-fdd20492ddc792b9 13 "\x04]"
+leaf clo-fdd20492ddc792b9 14 "\x04{"
+leaf clo-fdd20492ddc792b9 15 "\x04}"
+leaf clo-fdd20492ddc792b9 16 "set"
+leaf clo-fdd20492ddc792b9 17 "contains?"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

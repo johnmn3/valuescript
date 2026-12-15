@@ -1,9 +1,0 @@
-vs-record 1
-name clo-56ecf6b7946fb9bf
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
-module clo-56ecf6b7946fb9bf clo-56ecf6b7946fb9bf.wasm sha256:0d0889e92a0a196e2f087d52ab72e39327fb28d9651fadc0ee4b59aa936a759f 541 kind=1 cid=clo-56ecf6b7946fb9bf capc=1 argc=0 arity=65
-leaf clo-56ecf6b7946fb9bf 0 "clo-e1dc4b736cb52db6"
-leaf clo-56ecf6b7946fb9bf 1 "lazy-seq*"
-layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -3,7 +3,7 @@ name cohost.core/re-seq
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5cb8230af5ebee423fe276ce1518c5de0c9e0003a6cba7a55f71c65a04b3c070 399
 module meta meta.wasm sha256:ca2530216cd226c402ea62d45a48205ab487b46d0de88a23bf715baf5230fc55 962 kind=0
-module fn fn.wasm sha256:5790078c97253010a7e0bdb9a22803acf3d5a1afc2a8d47c5d730085f44384e2 3237 kind=1 arity=66
+module fn fn.wasm sha256:6033ca88e880acfa6f79de55be7ee666c458cb55440b35c530bf217ed5b500ce 3237 kind=1 arity=66
 leaf meta 0 "cohost.core/re-seq"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -66,7 +66,7 @@ leaf fn 38 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 39 "cohost.adapter/ex*"
 leaf fn 40 "throw-error"
 leaf fn 41 "identity"
-leaf fn 42 "clo-07bf50cfb982537f"
+leaf fn 42 "clo-322b965281f9b447"
 inline cohost.core/re-matcher
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

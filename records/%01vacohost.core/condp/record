@@ -3,7 +3,7 @@ name vacohost.core/condp
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:29bee887e76dc14068186296a91e4c00afac787152c0d7a927c7bab093b0ccd6 1120 kind=1 arity=69
+module fn fn.wasm sha256:d02fee07b6c2a36c9c1386dffea34ec876d0b332352732ba619431ef750635e6 1120 kind=1 arity=69
 leaf fn 0 "cohost.core/str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "pred__"
@@ -12,7 +12,7 @@ leaf fn 4 "vs.core/num-inc"
 leaf fn 5 "swap!"
 leaf fn 6 "symbol"
 leaf fn 7 "expr__"
-leaf fn 8 "clo-5d6133e946e66dc1"
+leaf fn 8 "clo-d2348a8ddd652845"
 leaf fn 9 "\x01clojure.core\x00let"
 leaf fn 10 "list"
 leaf fn 11 "vector"
