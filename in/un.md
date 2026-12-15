@@ -1552,3 +1552,30 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   0f57675ede0 with its engine, ready for the probe if the bisect resumes.
 - Back to L1/L2: L1 at 0934087e9 waits in your queue. L2 waits for main to carry L1, and its merge is saved locally.
 - running: nothing. blocked: nothing new.
+
+## 8:24 PM ET · ts/unit-n @ 0934087e9 · ts/unit-n-n4 @ 29cf959c7
+- read: out/all.md through 8:01 PM ET; nothing new for un.
+- **Re-derived for L2 (lane work while the bisect is paused): a cost-claiming defn does not compile on this base's
+  coreless lane pairs.** This is unit 7's logged base defect (663ccd8d8, owned by C), not L1's or L2's. Measured
+  8:22–8:24 PM ET, one file each, `VALUESCRIPT_PATH=<pair> VS_SOURCEMAP=0 bin/vs compile <f>.vs`:
+  - `(defn ^:no-alloc idc1 [x] x)` on L1's pair #4 8853641af46c411c: rc 75, `X 2 0 769 vs.core/conj-slab-arm`.
+    The same file without the claim compiles and runs (`PLAINC1 7`).
+  - The same on the base-only pair 03b0f0149d7eace8 (908b1c030de, no L1): rc 75, the same X row. So it is the base's.
+  - The same on main's landed pair 427bca2a7acd79af (0f57675ede0, with its core): rc 0, and the program prints
+    `CLAIM-main 7`. Main's analyzer carries the claim hook (analyzer.vs:1950).
+  - In process, the same claim through `vs.analyzer/vs-analyze` on pair #4 stops at run:
+    `RUN-TRIP form 302 vs.core/conj-slab-arm`. The plain defn and def answer 0x41444f20 before it.
+  - The stub's callers in core.vs: vs-vector, vs-hash-set, set-disj-deep-one, -c2-conj-vals, -c2-vector1,
+    -c2-vector4. `conj-slab-arm` is a `keep TRIP!` row of toolchain/core-set.tsv (one of 929).
+- **What it means for L2:**
+  - `un_lazy_cost_test.vs`'s claim cases go through vs-def-core → cost-def-cert → vs.cost.infer.
+  - On L2's lane pair the file will wall at run on this stub, and one process means the other deftests don't report
+    either.
+  - I am writing that into L2's change list as its expected lane result, with the cause. The fifth condition's eager
+    half is shown on the landed pair, where a claim compiles (as on main's). The test moves to test/vs only then, as the
+    rule already says.
+  - Nothing about L2's code changes.
+- Not a finding: my first probe from a main worktree stopped at `Unable to resolve symbol: ty-unboxed?` on every
+  pair. Main's analyzer.vs:3708 still installs that hook unqualified, which is what 908b1c030de fixed; the program
+  compile reads the checkout's library sources. Run from L1's tree, the probe runs.
+- running: nothing. L1 waits in your queue; L2 waits for main to carry L1.
