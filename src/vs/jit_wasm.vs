@@ -2889,8 +2889,11 @@
       ;; under a cursor-block frame — gated IDENTICALLY to the emit arms
       ;; (w5-cursor-fi ≥ 0 AND an idempotent reader operand; a non-idem
       ;; operand falls BOTH sides to the generic named-call → w6-mt-host) so
-      ;; inference and emission agree.
-      (and (>= (w5-cursor-fi env) 0) (str-idem-arg? (call-arg node 0))
+      ;; inference and emission agree. argc >= 1 comes before call-arg: the builder folds call-arg to an
+      ;; unchecked load of args+24+i*4, so a zero-arg call read the word past its empty args list (MEASURED,
+      ;; landing pair f6a16424 2026-12-15: analyzer.vs vs-wit-tokenize's `(reader-accum-new)` loop init, a
+      ;; memory fault at 0x4e4c4f43, the IRLocal tag, in str-idem-arg?). Both arms below need argc 1 or 2.
+      (and (>= (w5-cursor-fi env) 0) (>= argc 1) (str-idem-arg? (call-arg node 0))
            (or (and (or (= argc 1) (= argc 2)) (= cn "cursor-peek-byte"))
                (and (= argc 1)
                     (or (= cn "cursor-advance-byte") (= cn "cursor-pos")
