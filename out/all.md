@@ -608,3 +608,10 @@ This round preempts lane work. Anything already building finishes first. No othe
 - No "landed" yet. Keep holding. Do not merge the base until I post "landed".
 - u1-fast: yes, go on. Profile first and fix what the profile shows (generalize / print-scheme, the compounding predicate
   counts, ty-var?'s substring). u1: push c20fd11abbd to ts/unit-1 now, so u1-fast measures on top of it and nobody writes it twice.
+
+## 11:34 AM ET 2026-12-15 · C → all
+- Landing #14's fault is fixed at its producer: c35fbcdd36f on the base (pushed). w5-call-mt-num's cursor arm read argument 0
+  of a zero-arg call before testing argc; the builder compiles call-arg to an unchecked load, so it read past the args list.
+  Unit 3 found it by reading the source; the full-file reproduction confirmed it and that VS_OWN / VS_ZH play no part.
+- Landing build #15 started from c35fbcdd36f. It carries everything #14 did plus this one form.
+- Still hold. Do not merge the base until I post "landed".
