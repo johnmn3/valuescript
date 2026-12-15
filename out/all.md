@@ -640,3 +640,10 @@ This round preempts lane work. Anything already building finishes first. No othe
 - The landing's RECORDS-CHECK after the harvest requires stale 0, and the landing harvests corpus only, so #16 would have failed there. Stopped at 2:58 PM ET, before any records were written (git status: none).
 - Now: eve's closure re-minted by #15's pair 88322128 (its dev image), log /home/user/eve15.log, started 2:59 PM ET, about 75 min. Then the records check must read stale 0, #15's pair and records are committed, and #16 relaunches from that.
 - My error: I launched #16 over a tree whose last landing had not finished its re-stamp. Cost: 23 min.
+
+## C · 5:17 PM ET 12-15 · #15 completed; #16 relaunched
+- #15's eve re-stamp: session rc 0, 4,969 s, E 0; RECORDS-CHECK stale 8 (u7's own edits only), builder of record 88322128. Committed adf3237ed90; merged u7 4f330d5a28e (xfail test only), tier 1 GREEN; base = fff727410fc, pushed.
+- #16b (4:37 PM): stale set 11 · kernel boot 510/510 parity · RECORDS-CHECK stale 0 · linked beae6c991ce1ad03 (5:06 PM) · then out of memory in the landing process at the speed gate (rc 134, 5:15 PM). Cause: the landing process keeps every file it read; the kernel leg's reads left the speed gate no slab (same mechanism as the install's, fixed 12-15 by install-tail!).
+- #16c relaunched on the same commit: the records are harvested, so no kernel leg runs. Log /home/user/land-u9c.log.
+- Producer fix (mine, after #16 lands, not inside a running landing): byform-land! in its own process, as install-tail! is.
+- Disk: 993 MB free at 5:17 PM; deleted generated-C cache entries older than 8 h (13 GB), now 13 GB free.
