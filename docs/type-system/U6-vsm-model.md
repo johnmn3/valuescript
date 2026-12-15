@@ -1040,6 +1040,19 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    `sorryAx`). Lean 4's kernel re-checked the same environment, proofs included: the recheck program, compiled and run
    on the native launcher as at step 2, printed `VSM-RECHECK: declarations 811 axioms sorryAx lean accepted 811 ansatz
    skipped` in 43.6 s, exit 1 because `sorryAx` is still among the axioms.
+   **`Keeps` rebased (2026-12-14), ahead of the loop rule.** A loop opens a scope and closes it, keeping its values into
+   the scope around it: it holds blocks and adds events, so "the heap and the trace are unchanged" cannot carry it.
+   `VsM.Ext s0 s` is now what groups 2 and 5 read of it: no new cell (a location with no cell in `s0` has none in
+   `s`), `TallyInv` kept, and every event added plain (`VsM.Ev.plain`: no `free`, no `host`, no `evalIn`;
+   `VsM.allPlain` over the trace). From it `NoFreeWhileHeld` follows by `VsM.plain_nfwh` (a plain trace frees
+   nothing), `TraceWithin` by `VsM.plain_within` (it calls no host), and `Balanced` because no cell is new. The
+   statements of `ownership_sound` and `capability_safe` are unchanged. Measured on probe pair 4
+   (`VS_SOURCEMAP=0`): at `29d9d97bb` `vsm_theorems_test` walled at form 424, `VsM.ownership_sound`, "injection: heq
+   is not an equation". `revert hk` reverts every hypothesis stated after `hk`, so `hp0`, stated before it, came
+   back as a premise. Fixed in `234aa7860` (`hp0` stated after the intro): 14 passed, 0 failed (10:01:20–10:09:25 PM
+   ET). `bin/vs recheck --keep <dir>` at `234aa7860`, 10:09:25–10:19:17 PM ET, exit 0: `declarations 1114 axioms
+   none lean accepted 1114 ansatz skipped export 5480b964…`; then `vsm_recheck_test` on the installed pair,
+   10:19:17–10:29:19 PM ET: 1097 passed, 0 failed.
    **Group 3, `VsM.rewrite_sound`, done 2026-12-11** on `ts/unit-6`, over `VsM.RuleApplies` as it stands: one rule,
    never-build (PLAN §5), so `rules-applying 1/8`. `VsM.RuleApplies.neverBuild` holds of `(count (vector a …))`
    whose arguments are each typed in G (`VsM.AllTyped`), and `VsM.applyRule` rewrites it by `VsM.rw.neverBuild` to
