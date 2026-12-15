@@ -365,3 +365,16 @@
     (is (str/includes? src "[vs.cost.axioms :as axioms]"))
     (is (not (str/includes? src "[vs.cost.infer")))
     (is (not (str/includes? src "[vs.cost.pin")))))
+
+;; cir-of renames binders apart where each binds, not by slot: the analyzer hands a closed scope's slot to a later binder
+;; (MEASURED 2026-12-15 on the base 40a0bda9b5e's records: 1,177 certificates bound one name twice, vs.macros/-sig-arities
+;; among them, and vs.cost.check refused them :cir-order). Here a loop's `k` and the let it initializes share slot 1.
+(deftest cir-of-names-a-reused-slot-apart
+  (let [core [:defn "t/slot-reuse" [[0 "n" nil]]
+              [:let [[1 "k" nil [:loop [[1 "k" nil [:lit "int" 0]]] [:local 1 "k" nil]]]]
+               [:local 1 "k" nil]]]
+        cir (infer/cir-of core)
+        r (check/check (infer/certificate cir {}))]
+    (is (= [0 :defn "t/slot-reuse" ["n"] [1 :let "k" [2 :loop [["k'1" [3 :const 0]]] [4 :var "k'1"]] [5 :var "k"]]] cir))
+    (is (not (contains? (set (map :why (:refused r))) :cir-order)) (pr-str (:refused r)))
+    (is (:ok r) (pr-str (:refused r)))))
