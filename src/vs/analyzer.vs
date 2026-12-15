@@ -27866,15 +27866,31 @@
 (defn ty-drop [v n] (loop [i n acc []] (if (< i (count v)) (recur (+ i 1) (conj acc (nth v i))) acc)))
 (defn ty-take [v n] (loop [i 0 acc []] (if (< i n) (recur (+ i 1) (conj acc (nth v i))) acc)))
 
-(defn ty-sort-texts [v]   ;; insertion sort of a vector of strings, bytewise
-  (reduce (fn [acc s]
-            (loop [i 0 out []]
-              (if (< i (count acc))
-                (if (ty-str-lt s (nth acc i))
-                  (into (conj out s) (ty-drop acc i))
-                  (recur (+ i 1) (conj out (nth acc i))))
-                (conj out s))))
-          [] v))
+;; A stable merge sort of [text x] pairs by text, bytewise: equal texts keep their input order, so it orders
+;; exactly as the insertion sort it replaced (insert before the first strictly greater). MEASURED 2026-12-15:
+;; usermanager's run stalled at form 3,055 in ty-sort-texts / ty-print-scheme — the insertion sort rebuilt the
+;; vector per insert, and ty-vars-walk re-printed both :or members per comparison (exponential in :or depth).
+(defn ty-merge-pairs [l r]
+  (let [nl (count l) nr (count r)]
+    (loop [i 0 j 0 out []]
+      (if (< i nl)
+        (if (< j nr)
+          (if (ty-str-lt (nth (nth r j) 0) (nth (nth l i) 0))
+            (recur i (+ j 1) (conj out (nth r j)))
+            (recur (+ i 1) j (conj out (nth l i))))
+          (recur (+ i 1) j (conj out (nth l i))))
+        (if (< j nr) (recur i (+ j 1) (conj out (nth r j))) out)))))
+
+(defn ty-msort-pairs [v]
+  (let [n (count v)]
+    (if (< n 2)
+      v
+      (let [h (bit-shift-right n 1)]
+        (ty-merge-pairs (ty-msort-pairs (ty-take v h)) (ty-msort-pairs (ty-drop v h)))))))
+
+(defn ty-sort-texts [v]   ;; a vector of strings, bytewise, stable
+  (let [srt (ty-msort-pairs (loop [i 0 acc []] (if (< i (count v)) (recur (+ i 1) (conj acc [(nth v i) (nth v i)])) acc)))]
+    (loop [i 0 acc []] (if (< i (count srt)) (recur (+ i 1) (conj acc (nth (nth srt i) 1))) acc))))
 
 ;; ── the reader: text -> raw tree -> term (nil when outside the grammar; never throws)
 (defn ty-tok [s]   ;; tokens: "[", "]", "{", "}", string literals as ["$str" text], atoms as strings
@@ -28306,15 +28322,9 @@
     (let [h (nth t 0)]
       (cond
         (= h ":or")   ;; members visited in their own text's order: alpha-stable
-        (reduce (fn [a m] (ty-vars-walk m a)) acc
-                (reduce (fn [srt m]
-                          (loop [j 0 out []]
-                            (if (< j (count srt))
-                              (if (ty-str-lt (ty-print m [] false) (ty-print (nth srt j) [] false))
-                                (into (conj out m) (ty-drop srt j))
-                                (recur (+ j 1) (conj out (nth srt j))))
-                              (conj out m))))
-                        [] (ty-drop t 1)))
+        (let [srt (ty-msort-pairs (loop [i 1 ps []]   ;; each member printed once
+                                    (if (< i (count t)) (recur (+ i 1) (conj ps [(ty-print (nth t i) [] false) (nth t i)])) ps)))]
+          (loop [i 0 a acc] (if (< i (count srt)) (recur (+ i 1) (ty-vars-walk (nth (nth srt i) 1) a)) a)))
         (= h ":named")
         (reduce (fn [a p] (ty-vars-walk (nth p 1) a)) acc (nth t 1))
         (= h ":fn")
@@ -28349,14 +28359,8 @@
             ;; predicate-only vars: order the predicates by their text with unnumbered vars as "?"
             ptexts (loop [i 0 acc []]
                      (if (< i (count preds)) (recur (+ i 1) (conj acc (ty-print (nth preds i) ren true))) acc))
-            order (reduce (fn [srt j]
-                            (loop [k 0 out []]
-                              (if (< k (count srt))
-                                (if (ty-str-lt (nth ptexts j) (nth ptexts (nth srt k)))
-                                  (into (conj out j) (ty-drop srt k))
-                                  (recur (+ k 1) (conj out (nth srt k))))
-                                (conj out j))))
-                          [] (loop [i 0 a []] (if (< i (count preds)) (recur (+ i 1) (conj a i)) a)))
+            order (let [srt (ty-msort-pairs (loop [i 0 a []] (if (< i (count preds)) (recur (+ i 1) (conj a [(nth ptexts i) i])) a)))]
+                    (loop [i 0 a []] (if (< i (count srt)) (recur (+ i 1) (conj a (nth (nth srt i) 1))) a)))
             ren2 (loop [oi 0 r ren]
                    (if (< oi (count order))
                      (let [vs (ty-vars-walk (nth preds (nth order oi)) [])]
@@ -28376,9 +28380,10 @@
                      r))
             pfinal (ty-sort-texts (loop [i 0 acc []]
                                     (if (< i (count preds)) (recur (+ i 1) (conj acc (ty-print (nth preds i) ren3 false))) acc)))
-            pfinal (loop [i 0 acc []]   ;; dedupe
+            pfinal (loop [i 0 acc []]   ;; dedupe: sorted, so a repeat is the last kept
                      (if (< i (count pfinal))
-                       (if (ty-in? acc (nth pfinal i)) (recur (+ i 1) acc) (recur (+ i 1) (conj acc (nth pfinal i))))
+                       (if (if (< 0 (count acc)) (= (nth acc (- (count acc) 1)) (nth pfinal i)) false)
+                         (recur (+ i 1) acc) (recur (+ i 1) (conj acc (nth pfinal i))))
                        acc))]
         (str "[:all [" (reduce (fn [s p] (str s (if (= s "") "" " ") (nth p 1))) "" ren3)
              "] [" (reduce (fn [s x] (str s (if (= s "") "" " ") x)) "" pfinal)
