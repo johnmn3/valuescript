@@ -32,7 +32,6 @@ vs.analyzer/ty-solve!
 vs.analyzer/ty-solve-entry
 vs.analyzer/ty-sub
 vs.core/prog-h-catch?
-vs.core/prog-h-state-swap-stmt3
 vs.core/prog-h-state-swap-stmt4
 vs.core/rt-drop-own
 vs.core/rt-kvec?

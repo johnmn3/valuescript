@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-inst
 source src/vs/analyzer.vs
-span sha256:e8735d86897936ec8522ecdc62ac099486f82f0db34580210c5b566e00ad39d6 384
-module fn fn.wasm sha256:b07de95428792e7d04ed5aa0c778aea3899383292c708137af708a5761a6c6c1 1596 kind=1
+span sha256:9498ddbfdb075cf05496b52e9e75c2085bf76c8136e1dbbb40e5fa18f10e3831 598
+module fn fn.wasm sha256:23ab1074ee08b8631deb990c61088abe06c35e31acc28cd8e83ad4d3eb66564f 1507 kind=1
 module clo-cd32b1ec0f0c0689 clo-cd32b1ec0f0c0689.wasm sha256:338a8505119639b86660ca431cf89e01ca41d5745e94186376ae2cca09ca0154 368 kind=1 cid=clo-cd32b1ec0f0c0689 capc=0 argc=2
 module clo-d4d6327d263a6e02 clo-d4d6327d263a6e02.wasm sha256:42bedc0aeaf75e268f4747bd2fcca7072d874db989cd33b91b389851ab4a94ba 353 kind=1 cid=clo-d4d6327d263a6e02 capc=1 argc=1
 module clo-51c61d812c6f4b30 clo-51c61d812c6f4b30.wasm sha256:bd36a6f9041b5ca71c0fbdccc2043c7b0615f23c41fa3baa33dbb855fe1564b9 336 kind=1 cid=clo-51c61d812c6f4b30 capc=1 argc=1
@@ -18,16 +18,14 @@ leaf fn 8 "clo-d4d6327d263a6e02"
 leaf fn 9 "count"
 leaf fn 10 "conj"
 leaf fn 11 "vs.core/rt-supersede"
-leaf fn 12 "vs.core/rt-win-open"
-leaf fn 13 "vs.core/rt-win-q1"
-leaf fn 14 "vs.core/rt-win-q2"
-leaf fn 15 "vs.analyzer/ty-preds"
-leaf fn 16 "lookup-value"
-leaf fn 17 "into"
-leaf fn 18 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 19 "vs.analyzer/ty-subst"
-leaf fn 20 "clo-51c61d812c6f4b30"
-leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.analyzer/ty-preds"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "into"
+leaf fn 16 "reset!"
+leaf fn 17 "vs.analyzer/ty-subst"
+leaf fn 18 "clo-51c61d812c6f4b30"
+leaf fn 19 "vs.core/rt-vec-lit"
 leaf clo-cd32b1ec0f0c0689 0 "vs.analyzer/ty-fresh"
 leaf clo-cd32b1ec0f0c0689 1 "assoc"
 leaf clo-d4d6327d263a6e02 0 "vs.analyzer/ty-subst"
