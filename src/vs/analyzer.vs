@@ -29465,6 +29465,7 @@
 (def ty-deps (atom nil))      ;; the callee versions the running ty-solve-entry read (ty-resolve-calls!)
 (def ty-memo (atom nil))      ;; cost-typed-core's inference of one def node, for the root's own inference to take (ty-infer-def!)
 (def ty-memo-on (atom false))
+(def ty-def-last (atom false))   ;; the def ty-infer-root-now! is inferring is its root's last, and the root is whole (ty-infer-def!'s memo key)
 (def ty-def-seq (atom 0))     ;; the defs analyzed since a root was last inferred (cost-def-cert, cost-record-note!; ty-infer-root-now!)
 (defn ty-fresh [] (let [n (+ (deref ty-ctr) 1)] (reset! ty-ctr n) (str "t" n)))   ;; read and written, no fn handed to swap!
 
@@ -31490,8 +31491,9 @@
 (defn ty-in-str? [s c] (loop [i 0] (if (< i (count s)) (if (= (subs s i (+ i 1)) c) true (recur (+ i 1))) false)))
 (defn ty-short [nm] (loop [i 0] (if (< i (count nm)) (if (= (subs nm i (+ i 1)) "/") (subs nm (+ i 1)) (recur (+ i 1))) nm)))
 
-(defn ty-infer-def! [d lastd nsc flags proto]   ;; one def node -> its env entry; answers 1 when summarized, 0 for a declare
-  ;; lastd: d is its root's last def, and every def analyzed since the last root is one of this root's (ty-def-seq:
+(defn ty-infer-def! [d nsc flags proto]   ;; one def node -> its env entry; answers 1 when summarized, 0 for a declare
+  ;; lastd (the atom ty-def-last, set by ty-infer-root-now! for each def): d is its root's last def, and every def
+  ;; analyzed since the last root is one of this root's (ty-def-seq:
   ;; no def nested in a body or made by an expansion). THE MEMO'S KEY is that, the name, the env's version and the
   ;; protocol name: the memo is of the def analyzed last (cost-def-cert and cost-record-note! drop it as each def's
   ;; analysis begins), so it is this root's last def; an earlier def of the root writes the env, and the version then
@@ -31511,7 +31513,7 @@
       :else
       (let [m (deref ty-memo)
             hit (if (nil? m) false
-                    (if lastd
+                    (if (deref ty-def-last)
                       (if (= (:name m) name) (if (= (:ver m) (deref ty-ver)) (= (:proto m) proto) false) false)
                       false))]
         (if hit
@@ -31549,7 +31551,12 @@
     (let [n (loop [i 0 cnt 0]
               (if (< i (count defs))
                 (let [d (nth (nth defs i) 0)
-                      k (try (ty-infer-def! d (if whole (= i (- (count defs) 1)) false) nsc flags pn)
+                      _ (reset! ty-def-last (if whole (= i (- (count defs) 1)) false))
+                      ;; the try's body closes over d, nsc, flags and pn, and no more. MEASURED 2026-12-15, pair
+                      ;; db7ccd480a52cfd7: with `whole`, `i` and `defs` in it too (seven), the linked builder packed
+                      ;; the closure through DIRECT/shape-6 -> vs-vector and every definition stopped
+                      ;; `vs.core/conj-slab-arm` (467 E rows of 467). The note above ty-scc-visit! is the same trip.
+                      k (try (ty-infer-def! d nsc flags pn)
                              (catch Throwable e
                                (ty-put! (ty-qualify (.-name d) nsc) {:text (ty-refusal e) :cs nil :src :session})
                                1))]
