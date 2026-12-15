@@ -955,7 +955,18 @@
     (let [cache (str (cache-home ctx) "/vs-tools")
           files (concat [src (artifact ctx) (core ctx)] (c/lib-chain ctx src))
           key (.slice (sha256-hex (str "vs-main-tool-key-v1 " name "\n" (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
-          out (str cache "/" name "-" key ".wasm")]
+          out (str cache "/" name "-" key ".wasm")
+          ;; THE PACK'S TOOL: the engine pack carries the tools it built under the same key in
+          ;; src/engine/aot/prebuilt/vs-tools (build-and-pack.sh harvest_dir vs-tools, with their AOT objects). Before a
+          ;; compile, that module and its names are copied into the cache. MEASURED before (John's Mac, 0f57675ede0, the
+          ;; first bin/vs bench): "vs-aot: building module scoreboard-0001a028df2e3eff.building.wasm … 167 to compile", 49 s
+          pre (str (:vsroot ctx) "/src/engine/aot/prebuilt/vs-tools/" name "-" key)]
+      (when (and (not (and (fs/size out) (pos? (fs/size out))))
+                 (fs/size (str pre ".wasm")) (pos? (fs/size (str pre ".wasm"))) (fs/file? (str pre ".names")))
+        (fs/mkdirs cache)
+        (let [tw (str cache "/" name "-" key ".seed.wasm") tn (str cache "/" name "-" key ".names")]
+          (when (and (fs/copy-file (str pre ".names") tn) (fs/copy-file (str pre ".wasm") tw))
+            (fs/rename tw out))))
       (if (and (fs/size out) (pos? (fs/size out)))
         out
         (do (fs/mkdirs cache)

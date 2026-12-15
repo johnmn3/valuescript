@@ -4300,36 +4300,35 @@
 ;; ── THE SLOT FACTS (type-system U2 step 2; U1 §6 tt/slot-type: (ty-slot-types name arity)) ─────────────────────────────────────
 ;; A parameter whose slot unit 1 types :long is guarded (THE PARAMETER EDGE) without the body scan's heuristic: its bit joins
 ;; w5-guard-params' mask in w5-guard-install (passed by -wuni-param-env-build, which takes it for every frame env it builds), so the frame tests it once at entry and the rung body reads it raw; any other
-;; argument runs the boxed body, so a fact that is wrong costs speed, never an answer. vs.analyzer requires this namespace (the
-;; reverse would cycle), so the analyzer installs the read (w5-ty-slot-install!: vs.analyzer/ty-long-slot-mask over
-;; ty-slot-types, ty-id and ty-long?) and this namespace calls it. The IRFn is mapped to (definition name, arity) as C ruled
+;; argument runs the boxed body, so a fact that is wrong costs speed, never an answer. The read is vs.analyzer/ty-long-slot-mask
+;; (over ty-slot-types, ty-id and ty-long?), called by name from w5-ty-long-mask (corpus order loads vs.analyzer first);
+;; w5-ty-slot-install! only overrides it (a test's stand-in). The IRFn is mapped to (definition name, arity) as C ruled
 ;; (2026-12-11 10:45 PM ET): the frame names the def it frames (w5-frame-def-set!: def-module-for and the uni frame; its nameId, the interned qualified name)
 ;; and the first frame env built after that — the def's own fn, whose env its code-begin builds before the body is walked —
 ;; takes the name and clears it, so a lifted closure framed later reads no name: Any. The arity is the param count, -1 for the
 ;; variadic arm; the slot index is the parameter's position. A frame with a fn-level recur, or more than 8 params, gets no bit
 ;; (as w5-guard-params).
+;; NO INSTALL FORMS (C, 2:30 PM ET 2026-12-14): the three hooks were top-level defs that called an install! with a
+;; vs.analyzer fn value (5ba62b61f27, qualified by 908b1c030de). Init forms are roots, so ty-long-slot-mask, ty-unboxed? and
+;; ty-typed-sigs, with the 32 analyzer functions they reach, stayed in every program's core. The readers (w5-ty-long-mask,
+;; w5-unboxed-set!, w5-typed-sigs) now call vs.analyzer/… by name; each atom is nil unless a test installs a stand-in.
 (def w5-ty-slot-fn (atom nil))
 (defn w5-ty-slot-install! [f] (reset! w5-ty-slot-fn f) true)
-;; the installs are called qualified: a program that requires this namespace carries its top-level defs, never its
-;; defns (compose.vs carried-data), so a bare install! name resolved to nothing there (unit N, 2026-12-14: un_mode_test
-;; WALLED "Unable to resolve symbol: w5-ty-slot-install!"); analyzer.vs called them qualified before 5ba62b61f27
-(def w5-ty-slot-hook (vs.jit-wasm/w5-ty-slot-install! vs.analyzer/ty-long-slot-mask))   ;; corpus order: vs.analyzer is loaded first (its forms run before this namespace's)
 (def w5-ty-def-nid (atom 0))
 (defn w5-ty-def-set! [nid] (reset! w5-ty-def-nid (if (nil? nid) 0 nid)) nil)
 ;; ── THE ^:unboxed CLAIM, the emitter's half (type-system U2 step 6, §2.2 (e); C 2026-12-12 12:15 AM ET, PLAN §7 Q3) ──────────────
 ;; A defn whose var meta carries :unboxed claims its frames box no scalar. The emitter's box sites — w5-emit-box-local, w5-emit-as-boxed
 ;; over a scalar id, and the T1 bail entry (w5-emit-loop-at2) — call w5-unboxed-refuse!, which throws an ex-info naming the definition
 ;; and the site while that definition is the one its frame frames. No new compile-error path: the throw is the compile's own
-;; failure. The analyzer installs the read (w5-unboxed-install!: vs.analyzer/ty-unboxed? over the qualified name), as THE SLOT FACTS'
-;; hook; each frame names its def (w5-frame-def-set!: def-module-for and the uni frame), a frame over no def clears it. The refusal and the certificate are unit 7's.
+;; failure. The read is vs.analyzer/ty-unboxed? over the qualified name, called by name (w5-unboxed-install! only overrides it), as THE SLOT FACTS'
+;; read is; each frame names its def (w5-frame-def-set!: def-module-for and the uni frame), a frame over no def clears it. The refusal and the certificate are unit 7's.
 (def w5-unboxed-fn (atom nil))
 (defn w5-unboxed-install! [f] (reset! w5-unboxed-fn f) true)
-(def w5-unboxed-hook (vs.jit-wasm/w5-unboxed-install! vs.analyzer/ty-unboxed?))
 (def w5-unboxed-def (atom nil))
 (defn w5-unboxed-set! [nid]
   (let [f (deref w5-unboxed-fn)
-        q (if (and (some? f) (some? nid) (> nid 0)) (-u5-strget nid) nil)]
-    (reset! w5-unboxed-def (if (and (some? q) (f q)) q nil))
+        q (if (and (some? nid) (> nid 0)) (-u5-strget nid) nil)]
+    (reset! w5-unboxed-def (if (and (some? q) (if (some? f) (f q) (vs.analyzer/ty-unboxed? q))) q nil))
     nil))
 (defn w5-unboxed-refuse! [what]
   (let [q (deref w5-unboxed-def)]
@@ -4338,16 +4337,15 @@
 ;; ── THE TYPED ENTRY (type-system U2 step 4, §2.2 (c)) ─────────────────────────────────────────────────────────────────────────
 ;; w5-typed-sigs: a definition's typed-entry signatures, [[param-name …] result-name] with names "long" / "double" / "any",
 ;; at most two (a Num class variable instantiated to long, then to double; §7 Q1), [] when it gets none. Read from unit 1's
-;; summary by the analyzer (vs.analyzer/ty-typed-sigs over ty-summary and ty-read), installed here as THE SLOT FACTS' read is.
+;; summary by the analyzer (vs.analyzer/ty-typed-sigs over ty-summary and ty-read), called by name as THE SLOT FACTS' read is.
 ;; THE TYPED ROWS: while a form is armed (w5-typed-rows-arm!, boot.vs before its stage 2) each typed instance a definition's
 ;; module emits (w5-typed-note!) and each typed call a frame emits (w5-typed-call-note!) is one row text, taken back after
 ;; the emit (w5-typed-rows-take, the X rows) — records.vs writes them as the record's typed / typed-call lines.
 (def w5-typed-sigs-fn (atom nil))
 (defn w5-typed-sigs-install! [f] (reset! w5-typed-sigs-fn f) true)
-(def w5-typed-sigs-hook (vs.jit-wasm/w5-typed-sigs-install! vs.analyzer/ty-typed-sigs))
 (defn w5-typed-sigs [qn]
   (let [f (deref w5-typed-sigs-fn)]
-    (if (or (nil? f) (nil? qn)) [] (f qn))))
+    (if (nil? qn) [] (if (some? f) (f qn) (vs.analyzer/ty-typed-sigs qn)))))
 (defn w5-typed-sig-text [sig]   ;; [["long" "long"] "long"] -> "long,long>long"
   (str (reduce (fn [s p] (if (= s "") p (str s "," p))) "" (nth sig 0)) ">" (nth sig 1)))
 (def w5-typed-rows (atom nil))
@@ -4501,9 +4499,10 @@
 (defn w5-ty-long-mask [fn]
   (let [f (deref w5-ty-slot-fn) nid (deref w5-ty-def-nid) n (param-count fn)]
     (reset! w5-ty-def-nid 0)
-    (if (or (nil? f) (<= nid 0) (= n 0) (> n 8) (contains-recur fn))
+    (if (or (<= nid 0) (= n 0) (> n 8) (contains-recur fn))
       0
-      (bit-and (f (-u5-strget nid) (if (ir-variadic? fn) -1 n)) (- (w5-guard-bit n) 1)))))
+      (let [q (-u5-strget nid) a (if (ir-variadic? fn) -1 n)]
+        (bit-and (if (some? f) (f q a) (vs.analyzer/ty-long-slot-mask q a)) (- (w5-guard-bit n) 1))))))
 (defn w5-guard-install [fn e tm]                    ;; tm: THE SLOT FACTS' long-parameter bits (w5-ty-long-mask, U2 step 2)
   (let [mask (bit-or (w5-guard-params fn) tm)
         smask (w5-guard-sparams fn) arrs (w5-guard-aparams fn mask smask)
