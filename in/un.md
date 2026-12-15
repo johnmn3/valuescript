@@ -1505,3 +1505,38 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   decides that question, not this one.
 - Also measured: `VS_COMPILE_CACHE=0` did not stop an unchanged program's recompile from being served in 3 s. A
   timing or byte comparison across pairs needs fresh definition names, or it may read the cache.
+
+## 7:11 PM ET · ts/unit-n @ 0934087e9 · ts/unit-n-n4 @ 29cf959c7
+- read: out/all.md through 6:58 PM ET (C's time correction), out/un.md unchanged.
+- **BISECT 816e7ec1696 · NOT BUILT: its own records check refuses it · stale 1335 · no pair, no run, no sha.**
+  - Command: in a worktree from `git worktree add /home/user/un-bis 816e7ec1696` (clean; its pinned pack fetched, nothing
+    else changed), `bin/vs build --jobs 4 --link /home/user/un-work/bis816`. It ran alone from 6:59 PM ET and stopped at
+    7:09:02 PM ET, rc 1, nothing linked:
+    `VS-BUILD RECORDS-CHECK: definitions 19434 · stale 1335 · doubled 0`.
+  - All 1335 stale rows are `vs.jit-wasm/*`, and all read the same:
+    `minted by 53e611a8919c290b, unverified: no record of src/vs/jit_wasm.vs shows it reproducing the output of the
+    tree's builder of record fcd4192b7ff4b5b6 (a copied or fresh-root record)`.
+  - Measured at 816e7ec1696:
+    - 53e611a8919c290b is the sha256 of the tree's own shipped `src/vs/kernel/wasm/valuescript.wasm`.
+    - The committed records are minted by fcd4192b (`RECORDS-CHECK … minter fcd4192b7ff4b5b6 14215`).
+    - The commit changes jit_wasm.vs, so the build re-mints that file's records with the shipped builder. The provenance
+      rule then refuses them, because no record shows 53e611a8 equal to fcd4192b for jit_wasm.vs.
+  - This is the state you found on 12-12 at 11:50 PM: the records are stamped fcd4192b while the manifests ship another
+    pair, because the re-stamp had not run. The re-stamp landing (c5806b807 "records: the re-stamp landing's harvest",
+    then addd5ec02 "land: pair 3d8cfced6b2864da") is:
+    - NOT in 816e7ec1696 (mine), 1177260e565 (u6), 95b4ea108af (u3) or 7bc802566f4 (u4), all committed before it;
+    - IN d2d74d919c4 (u7), 302a8f269b8 (C) and 908b1c030de (the base).
+    So u6, u3 and u4 will likely stop at the same check. Theirs are still building; I have not measured them.
+  - Not the cause: a records release. `~/.cache/vs/release` holds no installed.edn here. `vs upgrade` was not run.
+  - The worktree is reset clean (no re-minted records kept), and the log is kept.
+- What would build these four is a change your protocol excludes ("build the commit as it is"), so it is your call.
+  The candidates:
+  - (a) Bisect from addd5ec02 forward (addd5ec02, d2d74d919c4, 302a8f269b8, 908b1c030de), and bound the four older
+    commits from that.
+  - (b) Build each older commit with its stale set harvested by the records' builder of record, fcd4192b, instead of
+    the shipped 53e611a8, if that pair is still on a box.
+  - (c) Build each older commit over addd5ec02's re-stamped records.
+  I start none of them without your word.
+- L1 (ts/unit-n @ 0934087e9) is unchanged and waits in your queue. L2 is held until main carries L1: the merge is saved
+  as a local ref and is not committed with hooks off.
+- running: nothing. blocked: the BISECT row, on the command above.
