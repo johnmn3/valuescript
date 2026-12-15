@@ -2,12 +2,15 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-lo-eq
 source src/vs/jit_wasm.vs
 span sha256:684bcb570a3cb0f03e04286e94ab52478f9ef4986684c0a84e00c060607ed244 124
-module fn fn.wasm sha256:7e80d796c3a6b4320b10c6c74e6fb090eaa8c7abcf0d133accca38697fbdc21a 617 kind=1
+module fn fn.wasm sha256:c611c018337cb40bfefcdac8b15566b9a9e27245ddef4d2f9c6978c70e5010c1 810 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit.wasm-builder/local-get"
-leaf fn 2 "vs.jit.wasm-builder/i32-load"
-leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 4 "vs.jit.wasm-builder/i32-eq"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit.wasm-builder/i32-load"
+leaf fn 5 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 6 "\x02:ok"
 inline vs.jit-wasm/w6k-emit-lo
+inline vs.jit.wasm-builder/i32-eq
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,8 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-op-fd
 source src/vs/jit_wasm.vs
 span sha256:8e367a84275cf7ffa36837b75486788e923d57e22e91115ad38bd4fe94643f9a 226
-module fn fn.wasm sha256:0bb59a062ab34c80cfb8fa34594d37ac4393ee902f54f88f0656e48026adbdb4 381 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+module fn fn.wasm sha256:0c699d5cd763a293ae01773272fb90feb1d0caffcf0f1129ab07cbef80298ff7 431 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "\x02:ok"
 inline vs.jit-wasm/w5-op
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

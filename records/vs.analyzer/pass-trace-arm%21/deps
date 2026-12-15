@@ -1,0 +1,4 @@
+reset!
+vs.analyzer/pass-trace-armed
+vs.jit-wasm/rung-trace-arm!
+vs.macros/defn-core

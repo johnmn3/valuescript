@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_kpage_extent
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3b8dd70c67e44340acbec21c7ceed054ce2d53f0991cf8438f483263768f036d 136
-module kbody k1.body sha256:3a4c213d9f3d04c196ec5b498c40197655767da5f45bf663534601cba76a89ee 13 mode=k1
+module kbody k1.body sha256:1cee7f263e939da98532492f876b49c3d1db3a1db99278968c01ac396376caef 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-page-extent"
 layout kernel
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

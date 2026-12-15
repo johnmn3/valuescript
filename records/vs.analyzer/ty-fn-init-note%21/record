@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ty-fn-init-note!
+source src/vs/analyzer.vs
+span sha256:5ab11c542ba6c6a43c71802a52a51d7ed1b1cdf3e42a8856f377cf4f2fd32efe 115
+module fn fn.wasm sha256:efa7e44716e04244f7bb4c68007f5b1c15ccd3d7eedea9ed5efcba7ee7cca513 667 kind=1
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "vs.analyzer/ty-fn-init-names"
+leaf fn 4 "lookup-value"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 7 "disj"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

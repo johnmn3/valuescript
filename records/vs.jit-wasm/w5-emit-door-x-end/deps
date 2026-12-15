@@ -1,0 +1,10 @@
+=
+nth
+some?
+vs.jit-wasm/w5-op
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

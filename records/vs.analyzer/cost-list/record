@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/cost-list
+source src/vs/analyzer.vs
+span sha256:a70cd517162ae928eec9422bed0de36a67f4b10ad3a7f1b71a8f8e008abe5eeb 158
+module fn fn.wasm sha256:88b898cb8e9ae8b1c048df6acf54f5cd75fcb160b541438044dd011c7a65429e 1019 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/js-number?"
+leaf fn 3 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+inline vs.analyzer/cost-anode
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

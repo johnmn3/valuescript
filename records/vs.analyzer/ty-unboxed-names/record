@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-unboxed-names
+source src/vs/analyzer.vs
+span sha256:dc9e5107623cfaf15a978de5429adc1664fa6a80118891247572546e9bd8f7fd 33
+module value value.wasm sha256:29c18fa307163d899b3590b771c0f08072b985687fbd125dc4dba0d08be442da 381 kind=2
+leaf value 0 "vs.core/rt-setof-own"
+leaf value 1 "atom"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

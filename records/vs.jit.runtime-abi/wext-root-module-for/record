@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wext-root-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:45aa346d49491c47d6b66dbb3800d4396111a23d55de9207862a01aedf34b512 367
-module fn fn.wasm sha256:edaabb7c68088afe5b21bb514def4ea563bfa1d3e4d37cd82935609721c02efd 925 kind=1
+module fn fn.wasm sha256:2bbfcd70101561a356dccfb6ed9b9dae61c703aba3ae3d465e07e67f76914d80 968 kind=1
 leaf fn 0 "vs.jit.runtime-abi/wext-frame-open-x"
 leaf fn 1 "vs.jit-wasm/wext-root-local-bytes"
 leaf fn 2 "vs.jit-wasm/w5-code-begin-wide"

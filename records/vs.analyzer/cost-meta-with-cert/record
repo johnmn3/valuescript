@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/cost-meta-with-cert
+source src/vs/analyzer.vs
+span sha256:b80793a4980851826a1e293a802249963ffb843d5ce3ba3d5296eb5315ae349a 613
+module fn fn.wasm sha256:64494726e8f5ffaddab37ff6dbb30649d5a446f75c951c799a96c9d059fe0af1 1026 kind=1
+leaf fn 0 "merge"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "meta"
+leaf fn 4 "var"
+leaf fn 5 "vs.analyzer/reader-symbol"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "cert"
+leaf fn 10 "vs.cost"
+leaf fn 11 "vs.reader-host/makeMap"
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/reader-map
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

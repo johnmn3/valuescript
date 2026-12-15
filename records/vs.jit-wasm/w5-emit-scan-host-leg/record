@@ -2,13 +2,16 @@ vs-record 1
 name vs.jit-wasm/w5-emit-scan-host-leg
 source src/vs/jit_wasm.vs
 span sha256:3ce7e19b30abc35e70572c8991e907c2e2b211afe7bcca33497b2bcfd2017c96 228
-module fn fn.wasm sha256:a078a9b1fdeeefc8fdb8852427732b4c4a6d899d1b81fa550663dffef56e707c 663 kind=1
+module fn fn.wasm sha256:37ee9d9ab0126e7fe3e1e574fe436871eb86244134459f4fcb4b7b3424b8820d 919 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 3 "vs.jit-wasm/-wcoff"
-leaf fn 4 "vs.jit.wasm-builder/i32-const"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 7 "values-equal"
+leaf fn 8 "\x02:ok"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-dcall
 inline vs.jit-wasm/w6-emit-host-operand

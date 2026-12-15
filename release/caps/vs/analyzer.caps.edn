@@ -17,7 +17,10 @@
            "wasi:filesystem/types" "vs.analyzer/agg-census-expansion? -> vs.core/deref -> … -> vs.core/fr-materialise-text -> wasi/path-read (5 hops)"
            "wasi:io/streams" "vs.analyzer/agg-census-expansion? -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"}
  :dynamic false
- :static-reach {"vs.analyzer/agg-census-shift-like?" {:names #{"alter-var-root" "intern"} :targets #{} :why "the names are string literals the analyzer compares form heads with (src/vs/analyzer.vs), no Var is named"}
+ :static-reach {"vs.analyzer/ty-gen-call" {:names #{"eval" "load-string"} :targets #{} :why "\"eval\" is a string literal the typing pass compares a call head with (src/vs/analyzer.vs:26225, (or (= b \"eval\") (= b \"load-string\")) -> (ty-any \":eval\")), no Var is named"}
+                "vs.analyzer/ty-prelude" {:names #{"eval" "load-string" "resolve"} :targets #{} :why "the names are keys of the typing prelude's table, strings mapped to type schemes (src/vs/analyzer.vs:25009 \"eval\", 25010 \"load-string\", 25205 \"resolve\"), no Var is named"}
+                "vs.analyzer/ty-rule-table" {:names #{"eval"} :targets #{} :why "\"eval\" is a rule id in the typing rule table, data as text (src/vs/analyzer.vs:26647), no Var is named"}
+                "vs.analyzer/agg-census-shift-like?" {:names #{"alter-var-root" "intern"} :targets #{} :why "the names are string literals the analyzer compares form heads with (src/vs/analyzer.vs), no Var is named"}
                 "vs.analyzer/def-local-form" {:names #{"alter-var-root"} :targets #{} :why "builds the form (alter-var-root v …) as data (reader-symbol \"alter-var-root\"), it does not call it (src/vs/analyzer.vs:1855)"}
                 "vs.analyzer/h8-refused-head?" {:names #{"alter-var-root" "eval" "intern" "load-string"} :targets #{} :why "the names are string literals the analyzer compares form heads with (src/vs/analyzer.vs), no Var is named"}
                 "vs.analyzer/rd-dyn-name?" {:names #{"eval" "find-var" "intern" "load-string" "ns-resolve" "requiring-resolve" "resolve"} :targets #{} :why "the names are string literals the analyzer compares form heads with (src/vs/analyzer.vs), no Var is named"}

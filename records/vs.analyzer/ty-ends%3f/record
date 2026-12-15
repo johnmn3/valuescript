@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ty-ends?
+source src/vs/analyzer.vs
+span sha256:927a33f866db57bbf0280e4a658095a7bce1f1762e9219c5f6d897b8ebb99732 121
+module fn fn.wasm sha256:3c489e1c2ebb5090ef08dfcf9fbbee2002660a75138e7f2c9e3263dbfcf2ef9a 694 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "count"
+leaf fn 2 "subs"
+leaf fn 3 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

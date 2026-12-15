@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-calls-set!
+source src/vs/jit_wasm.vs
+span sha256:653a6b50f18075927a67f43f417145708a5e490f8d1db2417cdc0459f5359029 189
+module fn fn.wasm sha256:b3153269cf920c2b1b5a8553cb3331774284f17f6f7e20b46db8cb30e21caa7b 830 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-calls"
+leaf fn 1 "lookup-value"
+leaf fn 2 "some?"
+leaf fn 3 "count"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.jit-wasm/w5-door-typed"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

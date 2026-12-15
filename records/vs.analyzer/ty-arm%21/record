@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ty-arm!
+source src/vs/analyzer.vs
+span sha256:4241e6e9d83dfb294249dbc403234a2ae06163b37cbcb80ef5e90eea8b527760 223
+module fn fn.wasm sha256:00820b6fd18f7e304cbc01b79f658bad02adb5ef4958619ba1a0f0532e2ca4bc 863 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/ty-armed"
+leaf fn 2 "lookup-value"
+leaf fn 3 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

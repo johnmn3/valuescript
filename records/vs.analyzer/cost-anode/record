@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/cost-anode
+source src/vs/analyzer.vs
+span sha256:6d175b82c4059d83f4eb8e224e1da673f64d976658fbaabcde64792675d54ae0 64
+module fn fn.wasm sha256:d5bce22ad7220131e01da5ddd9a8b3cd6d8c13889697dbf48b55b800a9631617 479 kind=1
+leaf fn 0 "vs.analyzer/js-number?"
+leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,30 @@
+vs-record 1
+name vs.wasm.backend/d-door-x
+source src/vs/wasm/backend.vs
+span sha256:7ccce712a773cb9592f78dd5b3f0f1a4ff1ef605113af40b6e57bc5f8c9831e9 1035
+module fn fn.wasm sha256:35fdab58dd4853c0574b618085d182f16f7147d245bed2e768983d10f23700ca 1389 kind=1
+leaf fn 0 "l"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.jit-wasm/w5-door-begin!"
+leaf fn 4 "vs.wasm.backend/host-type"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 7 "vs.compiler-utils/pair-form"
+leaf fn 8 "vs.jit-wasm/w5-door-end!"
+leaf fn 9 "\x01wasm\x00do"
+leaf fn 10 "\x01wasm\x00set!"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 12 "nth"
+leaf fn 13 "\x01wasm\x00if"
+leaf fn 14 "\x02:-"
+leaf fn 15 "values-equal"
+leaf fn 16 "\x02:f64"
+leaf fn 17 "\x02:i64"
+leaf fn 18 "long"
+leaf fn 19 "\x01wasm\x00f64-convert-i64"
+leaf fn 20 "vs.compiler-utils/dsl-list2"
+leaf fn 21 "vs.compiler-utils/dsl-list6"
+inline vs.wasm.backend/lsym
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,5 @@
+== fn
+vs-pos 1 relative
+b0+11 2 1 32 1 53 vs.jit-wasm/w5-t1-base
+b0+171 2 1 29 1 56
+b0+175 0 0 0 0 0

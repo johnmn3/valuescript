@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-env-d
+source src/vs/jit_wasm.vs
+span sha256:16c67caeeecac0fd4c52a1692e16e841a4b237a186fe89f09d0c6ed9afcac935 53
+module fn fn.wasm sha256:5e742d651053cb770fd74e715d24cba2acc28b9fa561a60ff57b76eb16327d58 780 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w5-env-put"
+inline vs.jit-wasm/w5-t1-env-j
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

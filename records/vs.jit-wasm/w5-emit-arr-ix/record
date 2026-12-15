@@ -2,10 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-emit-arr-ix
 source src/vs/jit_wasm.vs
 span sha256:adb09bb715ce18765c3d1af76e0dcc5fc7f59b7b37b70aa89e989b2ffee0cc33 128
-module fn fn.wasm sha256:9776e5a481144f92555d9329f2ca2fa53aee6a410b565b6dd5094e509dd2efc9 616 kind=1
+module fn fn.wasm sha256:083fecbea3d873c0f0ecab63cf4b42c660c7cfa0b050c6797588958e16fadbce 832 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-rung"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "vs.jit.wasm-builder/local-get"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 4 "values-equal"
+leaf fn 5 "\x02:ok"
 inline vs.jit-wasm/w5-rung-s
+inline vs.jit.wasm-builder/local-get
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

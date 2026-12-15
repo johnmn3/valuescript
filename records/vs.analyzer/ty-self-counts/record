@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/ty-self-counts
+source src/vs/analyzer.vs
+span sha256:0b614b40d92cba40f0b38db9bf0e6da6c4c8ee4d5927bba00ba0a445bb5e4bfe 649
+module fn fn.wasm sha256:258b8d73b23418052bff68ca2610f26cf4b0481a85a361b33fb536fe650a69e6 1630 kind=1
+module clo-fc4f77981957cbbf clo-fc4f77981957cbbf.wasm sha256:08eaeb7a70de8ef5cedc889cc7ac567493a9e0bddefc16095c496af4bcb2de8d 363 kind=1 cid=clo-fc4f77981957cbbf capc=2 argc=2
+leaf fn 0 "vs.analyzer/js-number?"
+leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 2 "op"
+leaf fn 3 "call"
+leaf fn 4 "values-equal"
+leaf fn 5 "fn"
+leaf fn 6 "local"
+leaf fn 7 "some?"
+leaf fn 8 "slot"
+leaf fn 9 "var"
+leaf fn 10 "name"
+leaf fn 11 "args"
+leaf fn 12 "vs.analyzer/form-count-or-0"
+leaf fn 13 "conj"
+leaf fn 14 "clo-fc4f77981957cbbf"
+leaf fn 15 "vs.analyzer/ty-children"
+leaf fn 16 "reduce"
+leaf clo-fc4f77981957cbbf 0 "vs.analyzer/ty-self-counts"
+inline vs.analyzer/ty-node
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

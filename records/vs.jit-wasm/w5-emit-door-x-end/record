@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-door-x-end
+source src/vs/jit_wasm.vs
+span sha256:22d023df449ec83f942628a993714cf42a6070a1351fd1b9dc5797e85acb28ab 342
+module fn fn.wasm sha256:fcbd36bf1ed70323d92e3ea08c03e280a7247520dd8961a428a2f9833f856b73 1185 kind=1
+leaf fn 0 "some?"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "nth"
+leaf fn 4 "values-equal"
+leaf fn 5 "long"
+inline vs.jit-wasm/w5-op
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

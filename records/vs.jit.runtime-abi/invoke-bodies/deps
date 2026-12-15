@@ -7,6 +7,7 @@
 >
 inc
 not
+vs.core/rt-drop-own
 vs.jit-wasm/-vnth
 vs.jit.runtime-abi/invoke-packed-body
 vs.jit.wasm-builder/patch-uleb5

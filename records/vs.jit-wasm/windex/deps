@@ -1,2 +1,3 @@
+vs.jit-wasm/w5-typed-raw-note!
 vs.jit.wasm-builder/wasm-buffer-map-get-or
 vs.macros/defn-core

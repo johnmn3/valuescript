@@ -1,0 +1,38 @@
+vs-record 1
+name vs.wasm.backend/d-guarded-parts
+source src/vs/wasm/backend.vs
+span sha256:d7e90d9f15ad690cd310a5f6448611b93676731d9cbae8a064b9344e2e696a6e 1262
+module fn fn.wasm sha256:abdad6fa109363eb4aed775431a237edbb041e3fbffc7f36015c97eddc00596b 2162 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w5-guard-mask"
+leaf fn 2 "vs.jit-wasm/numbox-scratch"
+leaf fn 3 "vs.compiler-utils/acc"
+leaf fn 4 "vs.jit-wasm/w5-guard-has?"
+leaf fn 5 "vs.jit-wasm/w5-guard-rank"
+leaf fn 6 "vs.wasm.backend/d-guard-unbox-one"
+leaf fn 7 "vs.compiler-utils/acc+"
+leaf fn 8 "params"
+leaf fn 9 "vs.jit-wasm/ir-get"
+leaf fn 10 "vs.jit-wasm/ir-count"
+leaf fn 11 "vs.jit-wasm/w5-guard-k"
+leaf fn 12 "vs.jit-wasm/w5-guard-remap-on"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "vs.jit-wasm/w5-typed-raw-watch!"
+leaf fn 15 "body"
+leaf fn 16 "vs.jit-wasm/w5-guard-on"
+leaf fn 17 "vs.wasm.backend/host-type"
+leaf fn 18 "lookup-value"
+leaf fn 19 "vs.jit-wasm/w5-rung-type?"
+leaf fn 20 "vs.wasm.backend/d-emit-rung"
+leaf fn 21 "vs.compiler-utils/pair"
+leaf fn 22 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 23 "vs.compiler-utils/pair-form"
+leaf fn 24 "vs.jit-wasm/w5-typed-raw-noted?"
+leaf fn 25 "vs.jit-wasm/w5-guard-remap-off"
+leaf fn 26 "vs.core/rt-vec-lit"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/param-count
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-emit-as
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,24 +1,26 @@
 vs-record 1
 name vs.analyzer/sq-qualify
 source src/vs/analyzer.vs
-span sha256:b6b2424f6f6acddc1646b713aef723852458bd67bcd4f40afaf6ffe118958430 607
-module fn fn.wasm sha256:1f372bbca83ab9dcc4e98dcf5d2eba2139d57bedda0047249d027c86bbec14f1 3889 kind=1
+span sha256:2a26396421d9cc3acb9cc9ce17c0bb832713ca4bc192104cf7751cb278d11698 885
+module fn fn.wasm sha256:7ba3fb773e4f87952286faea63c79137fa7b0dff4edf9375912d8275b0a0fab1 4028 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 4 "/"
-leaf fn 5 "subs"
-leaf fn 6 "vs.analyzer/core-var?"
-leaf fn 7 "vs.macros/builtin-macro-name?"
-leaf fn 8 "syntax-quote"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.analyzer/sq-core-macro?"
-leaf fn 11 "vs.analyzer-scope/nsc-core-referred?"
-leaf fn 12 "clojure.core"
-leaf fn 13 "vs."
-leaf fn 14 "vs.analyzer/cljs-lowering?"
-leaf fn 15 "vs.analyzer-scope/class-name-for"
+leaf fn 4 "cohost.core/"
+leaf fn 5 "str"
+leaf fn 6 "values-equal"
+leaf fn 7 "clojure.core"
+leaf fn 8 "/"
+leaf fn 9 "subs"
+leaf fn 10 "vs.analyzer/core-var?"
+leaf fn 11 "vs.macros/builtin-macro-name?"
+leaf fn 12 "syntax-quote"
+leaf fn 13 "vs.analyzer/sq-core-macro?"
+leaf fn 14 "vs.analyzer-scope/nsc-core-referred?"
+leaf fn 15 "vs."
+leaf fn 16 "vs.analyzer/cljs-lowering?"
+leaf fn 17 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/sq-core?
 inline vs.analyzer/sq-split-qualified

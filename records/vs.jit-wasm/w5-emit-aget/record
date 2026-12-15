@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-aget
 source src/vs/jit_wasm.vs
 span sha256:ceeaa8a9666e5e522a0f5eaa195ef0f514f8fa7d8967b26160b727994281af4f 1861
-module fn fn.wasm sha256:e1090e60e74f60da37a4c8d51d991cb668732fabf52a72db78ddc506a9b33cd1 2842 kind=1
+module fn fn.wasm sha256:861d405c84234e226c9c0793eaff784712e6a0ad063cb6e01c838cb6597a92d8 3527 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"
@@ -10,28 +10,27 @@ leaf fn 3 "vs.jit-wasm/local-windex"
 leaf fn 4 "vs.jit-wasm/w5-rung-mt"
 leaf fn 5 "values-equal"
 leaf fn 6 "vs.jit-wasm/w5-emit-rung"
-leaf fn 7 "vs.jit.wasm-builder/local-set"
-leaf fn 8 "vs.jit-wasm/w6-mt-host"
-leaf fn 9 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 10 "vs.jit-wasm/w5-emit-acc-test"
-leaf fn 11 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 12 "vs.jit.wasm-builder/local-get"
-leaf fn 13 "vs.jit.wasm-builder/i32-load"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 15 "vs.jit-wasm/w5-emit-guard-test-one"
-leaf fn 16 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 17 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 20 "vs.jit.wasm-builder/i32-const"
-leaf fn 21 "vs.jit.wasm-builder/i32-shl"
-leaf fn 22 "vs.jit.wasm-builder/i32-add"
-leaf fn 23 "vs.jit-wasm/w5-emit-raw-boxed-read"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "vs.jit-wasm/w6-mt-host"
+leaf fn 10 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 11 "vs.jit-wasm/w5-emit-acc-test"
+leaf fn 12 "vs.jit.wasm-builder/i32-load"
+leaf fn 13 "vs.jit-wasm/w5-emit-aidx-ok"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 15 "vs.jit-wasm/w5-emit-aidx"
+leaf fn 16 "vs.jit-wasm/w5-emit-raw-boxed-read"
 inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/w5-emit-aidx
-inline vs.jit-wasm/w5-emit-aidx-ok
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
+inline vs.jit.wasm-builder/i32-add
+inline vs.jit.wasm-builder/i32-const
+inline vs.jit.wasm-builder/i32-shl
+inline vs.jit.wasm-builder/if-result-i32
+inline vs.jit.wasm-builder/local-get
+inline vs.jit.wasm-builder/local-set
+inline vs.jit.wasm-builder/wasm-buffer-else
+inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

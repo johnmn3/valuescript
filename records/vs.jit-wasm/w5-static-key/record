@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/w5-static-key
+source src/vs/jit_wasm.vs
+span sha256:b40651bab72996fae49cf6177eaf94b05d00271a1e968f15e7d544e6c4ef8a03 29
+module fn fn.wasm sha256:2e1a04da579c2737e2fc40f6d48324cc528cc24196a745bf6a92f65c19c74568 316 kind=1
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

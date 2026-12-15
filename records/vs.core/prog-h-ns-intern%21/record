@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ns-intern!
 source src/vs/core.vs
 span sha256:4ecf3f9e1c0bec0adc3fd62c439f7beec2dccd246b41a9102cc6c3a223c5bb9f 209
-module fn fn.wasm sha256:fe6d1a48b5d34aaa06360e3fa1301aa697ec5130246673920fa7b3a43ab803b0 1089 kind=1
+module fn fn.wasm sha256:68da0375bede38b61699650e7f641103ef3c10bd7119ba4b18bc99ab5f058fac 1204 kind=1
 module clo-8fe5515d099a5248 clo-8fe5515d099a5248.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-8fe5515d099a5248 capc=2 argc=1
 leaf fn 0 "vs.core/rt-var-name"
 leaf fn 1 "/"
@@ -12,14 +12,15 @@ leaf fn 4 "clojure.core"
 leaf fn 5 "vs.core/rt-vec-lit"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/rt-ssub"
-leaf fn 8 "vs.core/rt-strlen"
-leaf fn 9 "vs.core/rt-seqat"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "vs.core/rt-mksym2"
-leaf fn 12 "identity"
-leaf fn 13 "interns"
-leaf fn 14 "clo-8fe5515d099a5248"
-leaf fn 15 "vs.core/prog-h-ns-assoc-in!"
+leaf fn 8 "cohost.core"
+leaf fn 9 "vs.core/rt-strlen"
+leaf fn 10 "vs.core/rt-seqat"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/rt-mksym2"
+leaf fn 13 "identity"
+leaf fn 14 "interns"
+leaf fn 15 "clo-8fe5515d099a5248"
+leaf fn 16 "vs.core/prog-h-ns-assoc-in!"
 leaf clo-8fe5515d099a5248 0 "vs.core/rt-passoc"
 inline vs.core/prog-h-var-split
 layout value

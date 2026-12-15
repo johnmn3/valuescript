@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ty-gen-kids
+source src/vs/analyzer.vs
+span sha256:e56801cae383e95d97723ed9163d810a002463f794d7a7e8447392ad1a66d06e 68
+module fn fn.wasm sha256:6c3f638b82ab1727da22bad64b65679fe26c9674253fe25f6584473e21b48e5e 699 kind=1
+module clo-b5c230fe112d3f01 clo-b5c230fe112d3f01.wasm sha256:004df23e0244386f41fb23e239c0ebf56707ec1a6c94d4e2b5adc874c94e54db 351 kind=1 cid=clo-b5c230fe112d3f01 capc=1 argc=1
+leaf fn 0 "clo-b5c230fe112d3f01"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "conj"
+leaf fn 4 "vs.core/rt-supersede"
+leaf clo-b5c230fe112d3f01 0 "vs.analyzer/ty-gen"
+inline vs.analyzer/ty-vmap
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

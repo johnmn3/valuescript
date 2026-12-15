@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ty-slot-hook
+source src/vs/analyzer.vs
+span sha256:dc69e369efdac56b00b543c3f5f8b4e82e9a57238c6a2a20fe24c9a7953badf2 70
+module value value.wasm sha256:313ddf1825d015edb10118cbd7a1656aea291ea6c90e2acb89820e424af9f1f8 420 kind=2
+leaf value 0 "vs.analyzer/ty-long-slot-mask"
+leaf value 1 "make-fn-value"
+leaf value 2 "vs.jit-wasm/w5-ty-slot-install!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

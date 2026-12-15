@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ty-shape-kids
+source src/vs/analyzer.vs
+span sha256:6709b244d70ef87479b5b107bb9b0ccf684be656183a29724eac5f84f126414b 287
+module fn fn.wasm sha256:cf3c6fd38ef82ed8c048497a2ba6dd64e5fd9ec4e58d44e8c4629822b2b8a0d0 843 kind=1
+leaf fn 0 ""
+leaf fn 1 "form-count"
+leaf fn 2 " "
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/ty-anode-shape"
+leaf fn 5 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ty-no-instance
+source src/vs/analyzer.vs
+span sha256:37bbc20225733be5d8509ce51b0507fc59a7e3d26a78b94535a09150cd15a631 71
+module fn fn.wasm sha256:da9de2b0cf2ad3ded2cd389418ff309a258976fcb52c1ef47c39406bb79443cc 447 kind=1
+leaf fn 0 ":no-instance"
+leaf fn 1 "vs.analyzer/ty-print"
+leaf fn 2 ":any"
+leaf fn 3 "vs.core/rt-vec-lit"
+inline vs.analyzer/ty-any
+inline vs.analyzer/ty-text
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

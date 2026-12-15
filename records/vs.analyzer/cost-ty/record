@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/cost-ty
+source src/vs/analyzer.vs
+span sha256:9dd13639c27e045e174572b0b48dbb6efc3625abd1d6ff67f3ac820277024ccd 112
+module fn fn.wasm sha256:5eade111b84f09c120c06ef011c9081f312099776c6ddf670c1a7f65fcf67524 625 kind=1
+leaf fn 0 "some?"
+leaf fn 1 "count"
+leaf fn 2 "less-than"
+leaf fn 3 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

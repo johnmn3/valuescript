@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/ty-apply-fn!
+source src/vs/analyzer.vs
+span sha256:d5125d240a32be9746e40c0c78db26e9a15615f1eadf983b11437fd61457c66c 705
+module fn fn.wasm sha256:8f042e4ffd0dfc205bed3e905934fdc445826a23f22380a15eafc20061754430 2195 kind=1
+leaf fn 0 "vs.analyzer/ty-walk"
+leaf fn 1 "vs.analyzer/ty-var?"
+leaf fn 2 "vs.analyzer/ty-fresh"
+leaf fn 3 ":fn"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.analyzer/ty-unify!"
+leaf fn 6 ":none"
+leaf fn 7 "values-equal"
+leaf fn 8 "vector?"
+leaf fn 9 "nth"
+leaf fn 10 ":any"
+leaf fn 11 ":multimethod"
+leaf fn 12 ":call-any"
+leaf fn 13 "count"
+leaf fn 14 "conj"
+leaf fn 15 "vs.core/rt-supersede"
+leaf fn 16 "vs.analyzer/ty-arity-pick"
+leaf fn 17 ":arity"
+leaf fn 18 "vs.core/rt-drop-own"
+inline vs.analyzer/ty-any
+inline vs.analyzer/ty-any?
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-unify-all!
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

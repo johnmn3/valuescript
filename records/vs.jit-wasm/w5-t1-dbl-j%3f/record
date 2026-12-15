@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-dbl-j?
+source src/vs/jit_wasm.vs
+span sha256:92dfd39c05fe48647bcaf6634bc61e6884434f30f1c374e0ed68fde9c20cfec0 96
+module fn fn.wasm sha256:54d209d6cee5db3392aa9bd290fe2b587dc5e1225f92076f90a93a24b4f09716 483 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w5-env-get"
+inline vs.jit-wasm/w5-t1-dbl-key
+inline vs.jit-wasm/w5-t1-dbl2-key
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

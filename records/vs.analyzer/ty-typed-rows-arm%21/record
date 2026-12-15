@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/ty-typed-rows-arm!
+source src/vs/analyzer.vs
+span sha256:a8b7551a83e3a8936a11110a83b3ba5f90cf81e27b8d97201dbf6caed5ae23e5 61
+module fn fn.wasm sha256:b9cde7e648c432c67052a7b7528dbe1d09369db080fba1f6984f25ab318b8474 359 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-rows-arm!"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

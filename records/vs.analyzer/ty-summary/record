@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ty-summary
+source src/vs/analyzer.vs
+span sha256:a46a02c1e75ab6c0849eec207a577f39b24c4367e50007c53d5e3273a182460c 147
+module fn fn.wasm sha256:e4c65c0836dec5fb0e5054d9722eb506ae2c783ceb331f9132b319ce07be1282 415 kind=1
+leaf fn 0 "vs.analyzer/ty-env"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "\x02:text"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

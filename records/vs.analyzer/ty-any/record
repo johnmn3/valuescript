@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ty-any
+source src/vs/analyzer.vs
+span sha256:5994fb2bc1fa8d957008ceb18759b339472599a23ecfcd7c3f86acdd57aada79 32
+module fn fn.wasm sha256:742caacb573f20103351fd1c8d07fc063c66ceb25991f20a07872e57a1647ff2 361 kind=1
+leaf fn 0 ":any"
+leaf fn 1 "vs.core/rt-vec-lit"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

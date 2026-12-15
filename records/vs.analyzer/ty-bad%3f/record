@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ty-bad?
+source src/vs/analyzer.vs
+span sha256:0ee5d2af4f4ae74cc843a93701e53781220a44f6456181a23168527733530eb5 89
+module fn fn.wasm sha256:16bdb0b813240e9c97827ffc8df877649c2e078a919c61b8bf3501adf1659c38 554 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "$bad"
+leaf fn 4 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

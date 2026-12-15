@@ -1,18 +1,21 @@
 vs-record 1
 name vs.analyzer/var-read-name
 source src/vs/analyzer.vs
-span sha256:a25401912659864b9ca37ebd1306aa1a5832fbdfd1abc7cded9331c3913992fc 791
-module fn fn.wasm sha256:d9330aaa73550cbd70bde9dabc53eba856ac57d8261f8a1247837342e0755061 1929 kind=1
+span sha256:1b598b26ee34d9ca6be93144aa5e8cd9c209533ec14cc3b469b3d5c0c3621bdb 901
+module fn fn.wasm sha256:d537238537395b6969c1792f6085aa4a53aa311647978322cf7efb6a35ff675b 4284 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "clojure.core"
 leaf fn 2 "values-equal"
-leaf fn 3 "cljs.core"
-leaf fn 4 "vs.analyzer/core-var?"
-leaf fn 5 "vs.analyzer/core-macro-var-name?"
-leaf fn 6 "/"
-leaf fn 7 "str"
-leaf fn 8 "vs.analyzer-scope/nsc-resolve"
-leaf fn 9 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 10 "vs.analyzer-scope/nsc-name"
+leaf fn 3 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 4 "cohost.core/"
+leaf fn 5 "str"
+leaf fn 6 "cljs.core"
+leaf fn 7 "vs.analyzer/core-var?"
+leaf fn 8 "vs.analyzer/core-macro-var-name?"
+leaf fn 9 "/"
+leaf fn 10 "vs.analyzer-scope/nsc-resolve"
+leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 12 "vs.analyzer-scope/nsc-name"
+inline vs.analyzer/surface-core-target
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

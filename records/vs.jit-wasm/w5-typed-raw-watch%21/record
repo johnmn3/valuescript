@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-raw-watch!
+source src/vs/jit_wasm.vs
+span sha256:e68ba08ae4feb9a73c2808bd30370651cc5c9e2e5fcdf51fabbc0f2f9b99970f 102
+module fn fn.wasm sha256:1200d69c058d6cc14fecc865199255880a94ab3329a437ffe0c6a71b9b689645 595 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-raw-watch"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "reset!"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

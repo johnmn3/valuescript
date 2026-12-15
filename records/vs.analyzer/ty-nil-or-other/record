@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ty-nil-or-other
+source src/vs/analyzer.vs
+span sha256:0c2ffac75ba7f0327ed0b637f8f55cd2ffb1e3325679458d92fb3f0fbfb3f070 72
+module fn fn.wasm sha256:5eb4ec7443a844fadf224c4b0cf75476cdb9afb39b1709bbe2cb4c81383c30ab 478 kind=1
+leaf fn 0 "nth"
+leaf fn 1 ":nil"
+leaf fn 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
