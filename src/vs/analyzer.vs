@@ -25690,10 +25690,11 @@
           :else true)))
 
 ;; ── unification (§2.7): occurs check -> :recursive-type; distinct grounds do not fail; Any absorbs
+(def ty-bound-log (atom []))   ;; the variables ty-bind! bound, in order: ty-solve-plain! rereads only the predicates they touch
 (defn ty-bind! [v t]
   (if (ty-in? (ty-vars t) v)
-    (if (= (ty-walk t) v) nil (swap! ty-sub assoc v (ty-any ":recursive-type")))
-    (swap! ty-sub assoc v t)))
+    (if (= (ty-walk t) v) nil (do (swap! ty-sub assoc v (ty-any ":recursive-type")) (swap! ty-bound-log conj v)))
+    (do (swap! ty-sub assoc v t) (swap! ty-bound-log conj v))))
 (defn ty-nil-or? [t]
   (if (vector? t) (if (= (nth t 0) ":or") (if (= (count t) 3) (or (= (nth t 1) ":nil") (= (nth t 2) ":nil")) false) false) false))
 (defn ty-nil-or-other [t] (if (= (nth t 1) ":nil") (nth t 2) (nth t 1)))
@@ -25903,23 +25904,55 @@
             o (ty-join-terms outs)]
         (ty-unify! (nth p (ty-out-ix h)) o)))))
 
+;; ty-solve-plain! fires the lowest-indexed ready predicate, again and again, until none is ready. A predicate's
+;; readiness reads only its zonked text (ty-ready?), and that changes only when one of its free variables is bound.
+;; So a predicate read not ready keeps its free variables (ty-pv), and after a firing the scan resumes at the first
+;; earlier predicate whose variables the firing bound (ty-bound-log), not at 0; a call that finds the same ty-sub and
+;; the same leading predicates as the last call's no-ready read (ty-plain-memo) resumes after them. The firing order is
+;; the full rescan's. MEASURED 2026-12-15 (C, pair f4844467aedb4fbc): the full rescan at every firing and every
+;; ty-narrow, with ty-generalize's and ty-cycle-vars' vector membership, made vs.jit-wasm/w5-rung-test? 558 s.
+(def ty-plain-memo (atom nil))   ;; [ty-sub preds free-vars] of the last read that found no predicate ready
+(defn ty-pv [p] (ty-vars-walk (ty-zonk p) []))   ;; a predicate's free variables now
+(defn ty-mset [xs] (reduce (fn [m x] (assoc m x true)) {} xs))   ;; a vector's members as a map's keys: lookup, not ty-in?'s scan
+(defn ty-touched? [vs bound]   ;; any of the variables bound
+  (loop [i 0] (if (< i (count vs)) (if (contains? bound (nth vs i)) true (recur (+ i 1))) false)))
+(defn ty-first-touched [fvs n bound]   ;; the first of the n predicates read not ready that a binding touched, else n
+  (if (= 0 (count bound)) n
+      (loop [j 0] (if (< j n) (if (ty-touched? (nth fvs j) bound) j (recur (+ j 1))) n))))
+(defn ty-memo-start [ps]   ;; how many leading predicates the last no-ready read already read, under this same ty-sub
+  (let [m (deref ty-plain-memo)]
+    (if (nil? m) 0
+        (if (identical? (nth m 0) (deref ty-sub))
+          (let [mps (nth m 1) n (min (count ps) (count mps))]
+            (loop [i 0] (if (< i n) (if (identical? (nth ps i) (nth mps i)) (recur (+ i 1)) i) i)))
+          0))))
 (defn ty-solve-plain! []   ;; fire ready predicates until none is ready; answers whether anything fired
-  (loop [fired false]
-    (let [ps (deref ty-preds)
-          ix (loop [i 0] (if (< i (count ps)) (if (ty-ready? (nth ps i)) i (recur (+ i 1))) -1))]
-      (if (< ix 0)
-        fired
-        (do (reset! ty-preds (into (ty-take ps ix) (ty-drop ps (+ ix 1))))
-            (ty-fire! (nth ps ix))
-            (recur true))))))
+  (let [ps0 (deref ty-preds) k (ty-memo-start ps0)]
+    (loop [ps ps0 fvs (if (< 0 k) (ty-take (nth (deref ty-plain-memo) 2) k) []) i k fired false]
+      ;; ps[0, i) read not ready, fvs their free variables at that read
+      (if (< i (count ps))
+        (let [p (nth ps i)]
+          (if (ty-ready? p)
+            (do (reset! ty-preds (into (ty-take ps i) (ty-drop ps (+ i 1))))
+                (reset! ty-bound-log [])
+                (ty-fire! p)
+                (let [j (ty-first-touched fvs i (ty-mset (deref ty-bound-log)))]
+                  (reset! ty-bound-log [])
+                  (recur (deref ty-preds) (ty-take fvs j) j true)))
+            (recur ps (conj fvs (ty-pv p)) (+ i 1) fired)))
+        (do (reset! ty-plain-memo [(deref ty-sub) ps fvs]) fired)))))
 
 (defn ty-cycle-vars []   ;; outputs of pending predicates that are also inputs of pending predicates
   (let [ps (ty-vmap ty-zonk (deref ty-preds))
         outs (reduce (fn [a p] (let [ix (ty-out-ix (nth p 0))]
                                  (if (if (some? ix) (if (= (nth p 0) ":Call") false (ty-var? (nth p ix))) false) (conj a (nth p ix)) a)))
                      [] ps)
-        ins (reduce (fn [a p] (into a (ty-pred-in-vars p))) [] ps)]
-    (reduce (fn [a v] (if (ty-in? ins v) (if (ty-in? a v) a (conj a v)) a)) [] outs)))
+        ins (reduce (fn [m p] (reduce (fn [m2 v] (assoc m2 v true)) m (ty-pred-in-vars p))) {} ps)]
+    (nth (reduce (fn [acc v] (if (contains? ins v)
+                               (if (contains? (nth acc 1) v) acc [(conj (nth acc 0) v) (assoc (nth acc 1) v true)])
+                               acc))
+                 [[] {}] outs)
+         0)))
 
 (defn ty-iterate! [cv]   ;; §2.7: a cycle iterates from :none until stable, at most 4 rounds, else :loop-widen
   (let [s0 (deref ty-sub) p0 (deref ty-preds)]
@@ -25963,34 +25996,54 @@
           (when (ty-iterate! cv) (recur (+ n 1))))))))
 
 ;; ── generalization (§2.7)
+;; generalization's sets are maps (ty-mset), each predicate's variables read once: the vector scans (ty-in?) made it
+;; quadratic and worse in the pending predicates (C's 9:32 AM ET 2026-12-15 post). The order of every result is the scans'.
+(defn ty-gen-pending [ps]   ;; the zonked pending predicates that have a variable, each once, in order
+  (nth (reduce (fn [acc p] (let [z (ty-zonk p)]
+                             (if (= 0 (count (ty-vars-walk z []))) acc
+                                 (if (contains? (nth acc 1) z) acc [(conj (nth acc 0) z) (assoc (nth acc 1) z true)]))))
+               [[] {}] ps)
+       0))
+(defn ty-gen-reach [pvs bvars]   ;; indexes of the predicates the body's variables reach through shared variables, in rounds
+  (loop [seen (ty-mset bvars) kept [] rest (loop [i 0 a []] (if (< i (count pvs)) (recur (+ i 1) (conj a i)) a))]
+    (let [hit (reduce (fn [a i] (if (ty-touched? (nth pvs i) seen) (conj a i) a)) [] rest)]
+      (if (= 0 (count hit))
+        kept
+        (let [hm (ty-mset hit)]
+          (recur (reduce (fn [m i] (reduce (fn [m2 v] (assoc m2 v true)) m (nth pvs i))) seen hit)
+                 (into kept hit)
+                 (reduce (fn [a i] (if (contains? hm i) a (conj a i))) [] rest)))))))
+(defn ty-var-counts [pvs]   ;; variable -> how many predicates have it (each predicate's variables are distinct)
+  (reduce (fn [m vs] (reduce (fn [m2 v] (assoc m2 v (+ 1 (get m2 v 0)))) m vs)) {} pvs))
+(defn ty-lonely? [p own bset cnt]   ;; an input variable of p in neither the body nor another kept predicate
+  (some (fn [v] (if (contains? bset v) false (< (- (get cnt v 0) (if (contains? own v) 1 0)) 1))) (ty-pred-in-vars p)))
+(defn ty-gen-amb [keep kpvs bvars final]   ;; the kept predicates the ambiguity rule drops (§2.7)
+  (let [bset (ty-mset bvars) cnt (ty-var-counts kpvs)]
+    (loop [i 0 a []]
+      (if (< i (count keep))
+        (let [p (nth keep i) ix (ty-out-ix (nth p 0))]
+          (if (if (nil? ix) true (if (not final) true (= (nth p 0) ":Call")))
+            (recur (+ i 1) a)
+            (recur (+ i 1) (if (ty-lonely? p (ty-mset (nth kpvs i)) bset cnt) (conj a p) a))))
+        a))))
 (defn ty-generalize [body0 final]   ;; the pending predicates and a body -> the scheme term; final: the ambiguity rule applies (§2.7)
   (ty-solve!)
   (let [body (ty-zonk body0)
-        ps0 (reduce (fn [a p] (let [z (ty-zonk p)]
-                                (if (= 0 (count (ty-vars-walk z []))) a (if (ty-in? a z) a (conj a z)))))
-                    [] (deref ty-preds))
+        ps0 (ty-gen-pending (deref ty-preds))
         bvars (ty-vars-walk body [])
-        keep (loop [vs bvars kept [] rest ps0]
-               (let [hit (reduce (fn [a p] (if (some (fn [v] (ty-in? vs v)) (ty-vars-walk p [])) (conj a p) a)) [] rest)]
-                 (if (= 0 (count hit))
-                   kept
-                   (recur (reduce (fn [a p] (into a (ty-vars-walk p []))) vs hit)
-                          (into kept hit)
-                          (reduce (fn [a p] (if (ty-in? hit p) a (conj a p))) [] rest)))))
-        amb (reduce (fn [a p]
-                      (let [ix (ty-out-ix (nth p 0))]
-                        (if (if (nil? ix) true (if (not final) true (= (nth p 0) ":Call")))
-                          a
-                          (let [others (reduce (fn [x q] (if (= q p) x (into x (ty-vars-walk q [])))) bvars keep)
-                                lonely (some (fn [v] (not (ty-in? others v))) (ty-pred-in-vars p))]
-                            (if lonely (conj a p) a)))))
-                    [] keep)]
+        pvs (ty-vmap (fn [p] (ty-vars-walk p [])) ps0)
+        kix (ty-gen-reach pvs bvars)
+        keep (ty-vmap (fn [i] (nth ps0 i)) kix)
+        kpvs (ty-vmap (fn [i] (nth pvs i)) kix)
+        amb (ty-gen-amb keep kpvs bvars final)]
     (if (< 0 (count amb))
       (do (doseq [p amb]
             (let [o (nth p (ty-out-ix (nth p 0)))] (when (ty-var? (ty-walk o)) (ty-bind! (ty-walk o) (ty-any ":ambiguous")))))
-          (reset! ty-preds (reduce (fn [a p] (if (ty-in? amb p) a (conj a p))) [] keep))
+          (let [am (ty-mset amb)] (reset! ty-preds (reduce (fn [a p] (if (contains? am p) a (conj a p))) [] keep)))
           (ty-generalize body final))
-      (let [qv (reduce (fn [a p] (reduce (fn [x v] (if (ty-in? x v) x (conj x v))) a (ty-vars-walk p []))) bvars keep)]
+      (let [qv (nth (reduce (fn [acc vs] (reduce (fn [x v] (if (contains? (nth x 1) v) x [(conj (nth x 0) v) (assoc (nth x 1) v true)])) acc vs))
+                            [bvars (ty-mset bvars)] kpvs)
+                    0)]
         (if (= 0 (count qv)) body [":all" qv keep body])))))
 
 ;; ── constraint generation over the analyzed node (§2.7's table)
