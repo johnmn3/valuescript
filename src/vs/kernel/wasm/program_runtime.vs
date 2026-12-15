@@ -736,6 +736,8 @@
      (wasm/import kernel/thw_memo_set [:i32 :i32] :- :none)
      (wasm/import kernel/thw_pin_top [])                    ;; THE PIN STACK's depth on this thread (stream 7)
      (wasm/import kernel/thw_pin_top_set [:i32] :- :none)
+     (wasm/import kernel/thw_meter [] :- :i64)              ;; THE METER (unit 7 step 9): the σ this thread has spent
+     (wasm/import kernel/thw_meter_set [:i64] :- :none)
      ;; the boot's $gap shape (param i32) — the bake's single-tag merge binds this module's tag 0 to it
      (wasm/tag f1gap [:i32])
      ;; ── helpers ───────────────────────────────────────────────────────────
@@ -96651,6 +96653,34 @@
          (wasm/when (wasm/<= r 0) (wasm/unreachable))
          r))
      ;; ── THE LITERAL WITHOUT A LEAF ── end
+     ;; ── THE METER (type-system unit 7 step 9, 2026-12-14; docs/metering.md, vs.toolchain.meter) ──────────────────
+     ;; σ v1's charge and its two host words. meter_left is THIS thread's: i64 max − kernel thw_meter (the σ the thread
+     ;; has spent, 0 with the instance), so a thread no host gave a budget has meter_left = i64 max and no run exhausts.
+     ;; `k.mc` is the import vs.toolchain.meter writes into a metered module (THE LINK resolves `k.<name>` through
+     ;; `program/leg:k.<name>`, as k.amc above): `i32.const fee · call k.mc · drop` at a metered block's start. When the
+     ;; fee would take meter_left below 0, meter_left becomes 0 and the run ends with VS_METER_EXHAUSTED (96, through
+     ;; : no `try` catches it); else the fee is taken. It answers 0, which the charge drops.
+     (wasm/defn meter_charge {:export "leg:k.mc"} [fee]
+       (wasm/let [s :- :i64 0 f :- :i64 0]
+         (wasm/set! s (kernel/thw_meter))
+         (wasm/set! f (wasm/i64-extend-i32-u fee))
+         (wasm/when (wasm/>u f (wasm/- (wasm/i64-const "0x7fffffffffffffff") s))
+           (kernel/thw_meter_set (wasm/i64-const "0x7fffffffffffffff"))
+           ;; exit_unwind is typed (result i32) though it always throws: a void branch drops it (P2 2026-12-14 2:13 PM
+           ;; ET, wat2wasm: `type mismatch at end of function, expected [] but got [i32]`)
+           (wasm/drop (exit_unwind 96)))
+         (kernel/thw_meter_set (wasm/+ s f))
+         0))
+     ;; `(rt-meter-left)` -> meter_left, a Long
+     (wasm/defn meter_left {:export "prog:vs.core/rt-meter-left"} []
+       (mk_lng (wasm/- (wasm/i64-const "0x7fffffffffffffff") (kernel/thw_meter))))
+     ;; `(rt-meter-set! n)` -> nil: meter_left becomes n (an integer; below 0 reads as 0)
+     (wasm/defn meter_set {:export "prog:vs.core/rt-meter-set!"} [n]
+       (wasm/let [v :- :i64 0]
+         (wasm/set! v (pint64 n))
+         (wasm/when (wasm/< v 0N) (wasm/set! v 0N))
+         (kernel/thw_meter_set (wasm/- (wasm/i64-const "0x7fffffffffffffff") v))
+         0))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

@@ -174,6 +174,8 @@
      (wasm/import compiler/vs.jit.runtime-abi/wxc-module-for [:i32 :i32])
      ;; the UNI frame (the pair's own leg ABI: u.fN call-by-name, u.mkclo closure mint) — the bundle's last try
      (wasm/import compiler/vs.jit.runtime-abi/wuni-module-for [:i32 :i32])
+     ;; THE METER (type-system unit 7 step 9): a def root's module metered once it is whole (, after )
+     (wasm/import compiler/vs.jit-wasm/def-meter! [:i32 :i32])
      (wasm/import program/irfn0 [:i32])
      (wasm/import program/wblen [:i32])
      ;; the top-level `do` walk reads an IRDo's forms list with f1's IR readers
@@ -736,6 +738,9 @@
            (e4_trip stg why) (sc_unwind s0))
          (wasm/when (wasm/not= why -1) (wasm/return (wasm/- -1 why)))
          (wasm/drop (program/srcflush mb))   ;; the module's position marks, its custom section `vs.pos`
+         ;; THE METER (type-system unit 7 step 9, vs.jit-wasm/def-meter!): a def whose certificate bounds σ has its module
+         ;; metered here, whole and with its marks, before the module is written or recorded
+         (wasm/when (wasm/= (wasm/i32-load nd) 1313097030) (wasm/drop (compiler/vs.jit-wasm/def-meter! mb nd)))
          ;; P2.5 (§5 history-free): in ghost mode (stg+4072) $e4_emit has already
          ;; returned (ghost-lite, above) — this tail runs for real roots only; the
          ;; flag checks stay as a guard so no path can write or record a ghost module
@@ -9604,6 +9609,14 @@
                         (wasm/bit-and (wasm/= (wasm/i64-load p :offset 0 :align 1) (wasm/i64-const "7164223631720870774"))
                           (wasm/= (wasm/i64-load p :offset 3 :align 1) (wasm/i64-const "7593465222953660276")))
                         (wasm/= (wasm/i64-load p :offset 11 :align 1) (wasm/i64-const "3906083645759368814")))
+             (wasm/return 1)))
+         ;; and the corpus's fifth, unit 7's σ injector, which only the emitter calls (jit_wasm.vs def-meter!): 18 bytes,
+         ;; vs.jit.runtime-abi's length, so it is asked here, before the m=18 case below returns
+         (wasm/when (wasm/= m 18)   ;; vs.toolchain.meter
+           (wasm/when (wasm/bit-and
+                        (wasm/bit-and (wasm/= (wasm/i64-load p :offset 0 :align 1) (wasm/i64-const "7164223631720870774"))
+                          (wasm/= (wasm/i64-load p :offset 8 :align 1) (wasm/i64-const "8387229927235740008")))
+                        (wasm/= (wasm/i64-load p :offset 10 :align 1) (wasm/i64-const "8243122671943839337")))
              (wasm/return 1)))
          (wasm/when (wasm/= m 5)   ;; vs.ir
            (wasm/return

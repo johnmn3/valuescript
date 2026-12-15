@@ -131,7 +131,6 @@
 ;; potential of the loop at N times a size; [:ax axiom-row sizes]; [:callee bound sizes names]. A row with :zero
 ;; instead of :rhs requires those terms to sum to the zero form (R9); a row with neither can never hold (R11).
 (def ^:private one (lf [1 1] {}))
-
 (defn- size [params sh [_ k a]]     ;; |x|: a parameter's size, a non-negative integer constant's value, else nil
   (cond (and (= :var k) (contains? params a) (not (contains? sh a))) (lf [0 1] {a [1 1]})
         (and (= :const k) (integer? a)) (if (> a cap) (stop :overflow {:const a}) (lf [(if (< a 0) 0 a) 1] {}))
@@ -205,14 +204,15 @@
              :heap (some (fn [n] (heap? c n)) (leaves body)))))
 (defn raw-result? [cir] (:raw (facts {:params (set (nth cir 3)) :self (nth cir 2)} (nodes cir) (nth cir 4))))   ;; vs.cost.pin's
 ;; the S-rule terms node n's rows carry: S1 a kept value's share of a keep block (an op whose result holds its args, a
-;; call, a loop that may answer a heap value), S2 a loop's carry scope, S3 the in-place builder of a held local seeded
-;; by [] or by a local, S4 a let's drop of a fresh init, S5 a recur's supersession, S6 a raw number's box in the body
+;; call, a loop that may answer a heap value), S2 a loop's carry scope, S3 the in-place builder of a held local seeded by
+;; [] or a local, S4 a let's drop of a fresh init, S5 a recur's supersession, S6 a raw number's box in the body; σ (U7 §7
+;; Q1) `sigma/node` at every node, `sigma/entry` at the root
 (defn- scope [ctx sh [i k a b :as n]]
   (let [ax (fn [op reps & s] [:ax (axioms/row op reps) (vec s)])
         row-of (fn [[_ xk o r]] (when (= :op xk) (axioms/row o r)))
         held (fn [[nm]] (not (contains? (:raws ctx) nm)))]
     (concat
-      (when (contains? (:boxed ctx) i) [(ax "scope/box" [])])
+      [(ax "sigma/node" [])] (when (= 1 i) [(ax "sigma/entry" [])]) (when (contains? (:boxed ctx) i) [(ax "scope/box" [])])
       (case k
         :op (when (:holds (axioms/row a b)) [(ax "scope/keep" [])])
         :call (when (or (not= a (:self ctx)) (:heap ctx)) [(ax "scope/keep" [])])
@@ -232,7 +232,7 @@
         sizes (fn [xs] (mapv (fn [x] (size params sh x)) xs))
         row (fn [rule rhs] {:rule rule :node i :lhs [:c i] :rhs (into (vec rhs) (scope ctx sh n))})]
     (case k
-      (:var :const) (when (contains? (:boxed ctx) i) [(row :R1 [])])          ;; R1: a value is >= 0, and S6
+      (:var :const) [(row :R1 [])]                                             ;; R1: a value is >= 0, S6 and σ
       :any [{:rule :R11 :node i}]
       :fn [(row :R10 [[:ax (axioms/row "fn" []) []]])]
       :let (concat (sub sh b) (sub (conj sh a) c) [(row :R3 (cs [b c]))])
@@ -256,7 +256,7 @@
               (concat (mapcat (fn [x s] (sub s x)) inits (reductions conj sh (map first a)))
                       (sub in b)
                       (if t
-                        [{:rule (first t) :node i :lhs [:p i one] :rhs (cs [g x])}
+                        [{:rule (first t) :node i :lhs [:p i one] :rhs (conj (cs [g x]) [:ax (axioms/row "sigma/node" []) []])}
                          (row (first t) (into [[:p i (second t)]] (cs (concat [g y] inits))))]
                         [{:rule :R9 :node i :zero (cs z)}
                          (row :R9 (cs (concat (when e [e]) inits)))]))))))
@@ -264,7 +264,8 @@
 ;; ── substitution ────────────────────────────────────────────────────────────────────────────────────────────────
 (def ^:private resources                       ;; a resource's variable prefixes and its fields of an axiom row
   [["blocks" {:c "c." :p "p." :A :blocks :B :size}]
-   ["c15" {:c "b." :p "q." :A :c15 :B :c15-size}]])
+   ["c15" {:c "b." :p "q." :A :c15 :B :c15-size}]
+   ["sigma" {:c "s." :p "r." :A :sigma :B :sigma-size}]])
 
 (defn- q [x] (cond (nil? x) [0 1] (integer? x) (rat x 1) :else (rat (first x) (second x))))
 
@@ -335,13 +336,13 @@
       :alloc (when-not (and b (lf<= b x)) (no (if b :exceeds :no-bound)))
       :unboxed (when (some (fn [n] (and (= :op (second n)) (some #{"box"} (nth n 3)))) ns) (no :boxed))
       :balanced (when-not (:kept c) (no :no-kept))
-      :sigma (no :no-sigma-counter)
-      :sink-only                     ;; every op, call, closure and S-rule term outside the sink's subtree costs nothing
+      :sigma (let [s (get (:bounds c) "sigma")] (when-not (and s (lf<= s x)) (no (if s :exceeds :no-bound))))
+      :sink-only                     ;; every op, call, closure and S-rule term outside the sink's subtree allocates nothing (σ is no allocation)
       (let [sink (some (fn [n] (when (= x (first n)) n)) ns)
             in (when sink (set (map first (tree-seq (fn [n] (seq (kids n))) kids sink))))
             ts (for [r rws :when (not (contains? in (:node r))) t (:rhs r) :when (contains? #{:ax :callee} (first t))] t)]
         (cond (or (nil? sink) (nil? b)) (no :no-bound)
-              (every? (fn [t] (every? (fn [[name rs]] (lf-zero? (term lp rs name t))) res)) ts) nil
+              (every? (fn [t] (every? (fn [[name rs]] (or (= "sigma" name) (lf-zero? (term lp rs name t)))) res)) ts) nil
               :else (no :exceeds))))))
 
 ;; ── the check ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -353,8 +354,8 @@
         ctx (facts {:params (set ps) :names ps :self self :bounds (:bounds c) :callees (:callees c)} ns body)
         _ (when (not= (:axioms c) (axioms/axioms-id)) (stop :axioms {:named (:axioms c) :table (axioms/axioms-id)}))
         bounded? (nil? (:none c))
-        res (filter (fn [[name _]] (some #{name} (:resources c))) resources)   ;; `blocks`, or `blocks` and `c15`
-        _ (when (or (not (contains? #{["blocks"] ["blocks" "c15"]} (:resources c)))
+        res (filter (fn [[name _]] (some #{name} (:resources c))) resources)   ;; `blocks`, then `c15`, `sigma` or both
+        _ (when (or (not (contains? #{["blocks"] ["blocks" "c15"] ["blocks" "sigma"] ["blocks" "c15" "sigma"]} (:resources c)))
                     (not (every? (set (:resources c)) (keys (:bounds c))))
                     (and (not bounded?)
                          (or (seq (:lp c)) (seq (:bounds c)) (not (some (fn [n] (= (second (:none c)) (first n))) ns)))))
@@ -378,11 +379,11 @@
     (if (seq bad)
       {:ok false :refused (vec bad)}
       (merge {:ok true :claims (:claims c) :kept (:kept c)}
-             (if bounded? {:bound all :c15 (get (:bounds c) "c15") :sigma nil} {:none (:none c)})))))
+             (if bounded? {:bound all :c15 (get (:bounds c) "c15") :sigma (get (:bounds c) "sigma")} {:none (:none c)})))))
 
 (defn check
-  "a certificate's verdict: {:ok true :bound lf :c15 lf-or-nil :kept lf-or-nil :sigma nil :claims […]} (:c15 the
-   class-15 bound in bytes, nil when the certificate lists `blocks` alone), for a `cost none` certificate {:ok true
+  "a certificate's verdict: {:ok true :bound lf :c15 lf-or-nil :kept lf-or-nil :sigma lf-or-nil :claims […]} (:c15 the
+   class-15 bound in bytes, :sigma σ's, each nil when the certificate does not list it), for a `cost none` certificate {:ok true
    :none [reason node] :kept … :claims […]}, or {:ok false :refused [{:why w …} …]} with w one of :syntax :negative
    :overflow :axioms :cir-order :missing-var :constraint :bound :claim"
   [text]
