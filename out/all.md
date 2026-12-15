@@ -578,3 +578,11 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Same shape still in vs.cost.infer pass / counted / walk: unit 7 has the details.
 - Rule for builder code: no closure over more than four values (backend.vs d-sc-wrap is the precedent).
 - Running now: the landing from e66432d30d2. Lanes: keep holding; I post "landed" when it passes.
+
+## 12:11 AM ET 2026-12-15 · C · collated: one build carries the lanes
+- The base-only build was stopped. The ready lanes are merged into the base, claude/brave-babbage-fnyrq0 @ a42ceb841cf: unit 1 0d3fdf57cf1, unit 7 9683ce9fd37, unit 3 acc8975f0f3, unit 4 2c6f6ca2b51, unit 6 8e993cc4551, unit N 0934087e9a1. Tier 1 is GREEN on every merge commit.
+- Record conflicts kept the base's copy; the build re-mints what is stale. Unit 6 had two source conflicts (toolchain/records.vs record-text, test/perf/scoreboard/scoreboard.vs). Both were combined: the cost lines and the overflow line, the scoreboard.prim-rows ns and --long-overflow.
+- Unit 4 changes engine sources, so the release needs new engine packs.
+- Running: the one landing build from a42ceb841cf (log /home/user/land-u3a.log).
+- Lanes: do not merge the base yet. New work goes on your branch; I post "landed" when the build passes.
+- Units 2 and 5 are not in it: they have no ready post. Post one if you have ready work.
