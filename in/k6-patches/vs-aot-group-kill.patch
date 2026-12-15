@@ -1,0 +1,116 @@
+diff --git a/src/engine/aot/vs-aot.c b/src/engine/aot/vs-aot.c
+index 27d5bfb6e45..98923b02e15 100644
+--- a/src/engine/aot/vs-aot.c
++++ b/src/engine/aot/vs-aot.c
+@@ -301,7 +301,15 @@ static int sha_kept(const char *path, char out[65]) {
+ /* ---- processes, by argv (no shell) ---- */
+ /* spawn argv[0] (found on PATH), its stdout and stderr appended to `log` (0: inherited); without_java_opts drops
+  * JAVA_TOOL_OPTIONS and _JAVA_OPTIONS from its environment (the JVM prints them, and they are no input of the C) */
++static pid_t spawn_ex(char *const argv[], const char *log, int without_java_opts, int own_group);
+ static pid_t spawn(char *const argv[], const char *log, int without_java_opts) {
++  return spawn_ex(argv, log, without_java_opts, 0);
++}
++/* own_group: the child leads a process group of its own, so a signal to -pid reaches everything it started (a C
++ * compile: cc's driver and its cc1/as, or cc-wasm-boot's wasmtime). MEASURED before (K6, 2026-12-15): the stall stop
++ * (VS_AOT_STALL_S) sent SIGTERM to the driver alone, the driver exited and its cc1 ran on as an orphan holding a core
++ * and ~1 GB, alongside the next build. */
++static pid_t spawn_ex(char *const argv[], const char *log, int without_java_opts, int own_group) {
+   posix_spawn_file_actions_t fa;
+   pid_t pid;
+   char **env = environ;
+@@ -321,7 +329,19 @@ static pid_t spawn(char *const argv[], const char *log, int without_java_opts) {
+   }
+   fflush(stdout);
+   fflush(stderr);
++#ifndef _WIN32
++  posix_spawnattr_t at;
++  posix_spawnattr_init(&at);
++  if (own_group) {
++    posix_spawnattr_setflags(&at, POSIX_SPAWN_SETPGROUP);
++    posix_spawnattr_setpgroup(&at, 0);
++  }
++  rc = posix_spawnp(&pid, argv[0], &fa, &at, argv, env);
++  posix_spawnattr_destroy(&at);
++#else
++  (void) own_group;
+   rc = posix_spawnp(&pid, argv[0], &fa, 0, argv, env);
++#endif
+   posix_spawn_file_actions_destroy(&fa);
+   if (env != environ) free(env);
+   return rc == 0 ? pid : -1;
+@@ -1017,6 +1037,28 @@ static int stall_limit_s(void) {
+   const char *e = getenv("VS_AOT_STALL_S");
+   return e && *e ? atoi(e) : 900;
+ }
++/* the compiles running, each its own process group (spawn_ex own_group): a SIGINT, SIGTERM or SIGHUP to vs-aot while
++ * they run is passed to every group before vs-aot ends by it, so Ctrl-C still stops the compiles it started */
++static pid_t *volatile grp_pid;
++static volatile int grp_n;
++static void on_fatal(int sig) {
++  pid_t *g = grp_pid;
++  for (int k = 0; g && k < grp_n; k++)
++    if (g[k] > 0) kill(-g[k], SIGTERM);
++  signal(sig, SIG_DFL);
++  raise(sig);
++}
++static void grp_watch(pid_t *pids, int n) {
++  struct sigaction sa;
++  memset(&sa, 0, sizeof sa);
++  sigemptyset(&sa.sa_mask);
++  grp_n = pids ? n : 0;
++  grp_pid = pids;
++  sa.sa_handler = pids ? on_fatal : SIG_DFL;
++  sigaction(SIGINT, &sa, 0);
++  sigaction(SIGTERM, &sa, 0);
++  sigaction(SIGHUP, &sa, 0);
++}
+ #endif
+ 
+ /* "clang 22.1.6" (or "gcc 14.2.0", …) from `cc --version`. Not the absolute path of cc (a new clone's
+@@ -1366,6 +1408,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
+   }
+   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
+    * first so the longest compile is not the last to begin */
++#ifndef _WIN32
++  grp_watch(pid, n);
++#endif
+   for (;;) {
+     if (again > 0 && running == 0 && bad < 0) { /* a compile the kernel killed: alone, once */
+       char src[4600], inc[4500];
+@@ -1380,7 +1425,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
+ #ifndef _WIN32
+       slot[k] = slot_take(1);
+ #endif
+-      pid[k] = spawn(argv, log, 0);
++      pid[k] = spawn_ex(argv, log, 0, 1);
+       tstart[k] = now_ms();
+       if (pid[k] < 0) { bad = k; break; }
+       running++;
+@@ -1405,7 +1450,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
+       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
+       snprintf(inc, sizeof inc, "-I%s", cdir);
+       char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[next], 0};
+-      pid[next] = spawn(argv, log, 0);
++      pid[next] = spawn_ex(argv, log, 0, 1);
+       tstart[next] = now_ms();
+       if (pid[next] < 0) { bad = next; break; }
+       next++;
+@@ -1429,7 +1474,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
+             if (lim > 0 && s >= lim) {
+               note("vs-aot: %s: %s has been compiling for %.0f s (limit VS_AOT_STALL_S=%d); stopping it: this module build "
+                    "fails, see %s\n", CUR_MODULE, srcs[k], s, lim, log);
+-              kill(pid[k], SIGTERM); /* cc-wasm-boot passes it to wasmtime */
++              kill(-pid[k], SIGTERM); /* its whole group: the driver and what it started (cc1, or cc-wasm-boot's wasmtime) */
+               if (bad < 0) bad = k;
+             } else
+               note("vs-aot: %s: still compiling %s (%.0f s; %d/%d done)\n", CUR_MODULE, srcs[k], s, ndone, n - hits);
+@@ -1460,6 +1505,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
+         break;
+       }
+   }
++#ifndef _WIN32
++  grp_watch(0, 0);
++#endif
+   t1 = now_ms();
+   if (bad < 0) {
+     char **argv = calloc((size_t) n + 8, sizeof *argv);
