@@ -505,8 +505,10 @@ copies of the rows in `test/vs/u7_scoreboard_claims_test.vs` (moved there from
   every definition's record carries a certificate (§3 step 6), and every record whose source definition declares a
   claim has a certificate proving it. A definition's record has a qualified `name` and is not a kernel port's body: a
   `layout kernel` record is emitted from its port's DSL and never analyzed (its allocations are what the axioms pin),
-  and a closure's record (`name clo-…`, `records/_/`) is not a definition (R10 charges a closure's creation to the
-  definition that makes it); `check.vs` ≤ 400 lines and its
+  a closure's record (`name clo-<16 hex digits>`, `records/_/`) is not a definition (R10 charges a closure's creation to
+  the definition that makes it), and a statement's record (`name <ns>/__form<digits>`) is a top-level form that defines
+  nothing, named after the mint by `src/vs/toolchain/records.vs` (:2209, :2236). Each skip matches its exact shape, and
+  the gate's CHECK-COST-CERTS line counts each kind (C, 2:04 PM ET 2026-12-15); `check.vs` ≤ 400 lines and its
   requires as above; the scoreboard copies equal the board. One `run_gate` line in `scripts/gate-battery` (as gate 21,
   :109) and one row in `docs/maintenance.md`'s tier-2 table.
 - **Tier 2, gate 23** `bin/vs test test/vs/u7_scoreboard_claims_test.vs` and `test/vs/u7_axiom_pins_test.vs`: the pins.
@@ -604,8 +606,8 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
 4. **Gate 22** (`toolchain/check-cost-certs.vs`, new). It checks four things:
    - every definition's record under `records/` carries a `cost v1` head that `check-record` accepts (*amended
      2026-12-15*, C 1:51 PM ET: "gate-22 scope to definitions per §2.9": as frozen it read every record, and on the
-     base 40a0bda9b5e 3,918 kernel-port records (`layout kernel`) and 2,864 closure records (`clo-…`) carry none by
-     construction; §2.9 gives the scope);
+     base 40a0bda9b5e 3,918 kernel-port records (`layout kernel`), 2,864 closure records (`clo-…`) and the statement
+     records (`<ns>/__form<n>`, C 2:04 PM ET) carry none by construction; §2.9 gives the scope);
    - every `cost claim` line is proved;
    - `check.vs` is at most 400 lines, with its two requires;
    - each scoreboard copy is byte-equal to the board's line.
