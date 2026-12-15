@@ -1416,10 +1416,14 @@
           libs (when-not (= "0" (env ctx "VS_EVE_CLOSURE_STREAM"))
                  (vec (filter (fn [l] (contains? listed (rel l)))
                               (:sources (compose (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil) file false)))))
-          ;; a closure of more than half the stream is served by the whole stream, minted once per box: each closure
-          ;; stream is a mint of its own (MEASURED: 31 sources ~1 min, 63 ~4 min, ~105 past 4 min), and one that large
-          ;; saves little at its link
-          cd (when (and (seq libs) (<= (* 2 (count libs)) (count listed))) (java-stream-dir ctx libs))
+          ;; every closure is served as its own stream: a closure stream is a mint of its own (MEASURED: 31 sources ~1 min,
+          ;; 63 ~4 min, ~105 past 4 min), once per closure. The rule that served a closure of more than half the list's
+          ;; sources by the whole stream counted sources, not records, and the whole stream also carries the cohost
+          ;; family, which THE SESSION's dev image links. MEASURED (K6, 2026-12-15, usermanager on the dev image
+          ;; 4ba0fd23dbdef3c3): its closure was 153 of 268 sources but 4,468 records against the whole stream's 18,776;
+          ;; the whole stream's load claimed 2,009 of the slab's 2,046 regions before the first form, and the compile
+          ;; died `out of memory: no memory left in the slab` after 183-431 forms
+          cd (when (seq libs) (java-stream-dir ctx libs))
           d (if (and cd (or (java-stream-ready? ctx cd) (java-stream-mint! ctx cd libs))) cd full)
           trace (fn [x] (when (env ctx "VS_COMPOSE_TRACE")
                           (errln! ctx (str "STREAM-TRACE libs " (count libs) "/" (count listed) " closure " (when cd (fs/basename cd))
