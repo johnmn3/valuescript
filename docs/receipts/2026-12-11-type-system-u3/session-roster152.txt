@@ -1,0 +1,94 @@
+# The roster at 152 rows (a sixth batch: 5 rows and classes 28 / 29), checked in one fresh dev-image session.
+# 2026-12-11, 10:49:22-10:57:48 PM ET: rc=0 wall=506s (no native compile).
+# Tree: ts/unit-3 at 3a4479221 (the section is src/vs/analyzer.vs lines 7550-9652, the same 213 forms).
+# Image and command: session-roster67.txt's; 334 framed `eval` requests; the same four scan inputs.
+# eic147.vs is eo-intrinsic-class as committed at 2abe5bb2e (147 rows); eic152.vs is 3a4479221's (152 rows). The section
+# itself carries classes 28 / 29's arm in eo-class-call, so both scans of core.vs ran with it; the rows decide whether
+# a name reaches it. core.vs is scanned as vs.core before and after the new rows, with eo6.vs's per-name counts;
+# reader.vs, macros.vs and analyzer.vs after, against session-roster147.txt's scans of the same inputs.
+# The session caps an answer near 700 bytes: the UNK lists are cut by the session, not here. No E row.
+
+## 1. requests after the section (each line one eval; `ns X` is (in-ns 'X); `forms F` is one eval per top-level form)
+forms shim.vs
+forms eo4b.vs
+forms eo5.vs
+forms eo6.vs
+forms eic147.vs
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/core.vs" "vs.core"))
+raw (eo-unk-top 30)
+raw (eo-unk-count ["rt-struct-set-mut" "rt-acc-set" "rt-struct-alloc-t" "rt-struct-alloc" "rt-struct-shape" "rt-atom-meta-get"])
+forms eic152.vs
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/core.vs" "vs.core"))
+raw (eo-unk-top 30)
+raw (eo-unk-count ["rt-struct-set-mut" "rt-acc-set" "rt-struct-alloc-t" "rt-struct-alloc" "rt-struct-shape" "rt-atom-meta-get"])
+raw (reset! eo-table nil)
+forms t/eff.vs
+raw (do (representative-rows) (tsh-report "representative-rows"))
+raw (do (cells-through-params-and-vars) (tsh-report "cells-through-params-and-vars"))
+raw (do (latent-rows-instantiate-at-the-call) (tsh-report "latent-rows-instantiate-at-the-call"))
+raw (do (unknown-callees-are-any) (tsh-report "unknown-callees-are-any"))
+raw (do (a-frame-local-cell-is-masked) (tsh-report "a-frame-local-cell-is-masked"))
+raw (do (multi-arity-rows-are-per-arity) (tsh-report "multi-arity-rows-are-per-arity"))
+raw (do (the-gates-answers-are-reproduced) (tsh-report "the-gates-answers-are-reproduced"))
+raw (do (the-deliberate-differences) (tsh-report "the-deliberate-differences"))
+raw (do (summary-lines-round-trip) (tsh-report "summary-lines-round-trip"))
+raw (do (the-line-text-is-fixed) (tsh-report "the-line-text-is-fixed"))
+raw (do (the-intrinsic-roster) (tsh-report "the-intrinsic-roster"))
+raw (do (a-bare-leaf-reads-its-namespaces-row) (tsh-report "a-bare-leaf-reads-its-namespaces-row"))
+raw (do (a-bare-core-leaf-reads-vs-cores-row) (tsh-report "a-bare-core-leaf-reads-vs-cores-row"))
+raw (str "TABLE-NIL " (nil? (deref an/eo-table)))
+forms t/own.vs
+raw (do (param-modes-and-results) (tsh-report "param-modes-and-results"))
+raw (do (a-recursive-group-reaches-a-fixed-point) (tsh-report "a-recursive-group-reaches-a-fixed-point"))
+raw (do (binding-classes) (tsh-report "binding-classes"))
+raw (do (a-returned-binding-makes-a-fresh-result) (tsh-report "a-returned-binding-makes-a-fresh-result"))
+raw (do (own-of-and-param-use) (tsh-report "own-of-and-param-use"))
+raw (do (every-fn-answers-clojures) (tsh-report "every-fn-answers-clojures"))
+forms t/cm_pre.vs
+forms t/cm.vs	(def modi-src	;; the relative pin
+raw (do (the-modi-state-is-local) (tsh-report "the-modi-state-is-local"))
+raw (str (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/step")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/modi-shape")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/new-st")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/grew")))
+ns vs.analyzer
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/reader.vs" "vs.reader"))
+raw (eo-unk-top 12)
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/macros.vs" "vs.macros"))
+raw (eo-unk-top 14)
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/analyzer.vs" "vs.analyzer"))
+raw (eo-unk-top 12)
+
+## 2. answers (every answer that is not a bare `-`)
+R 227  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+R 242 SCAN vs.core forms=3196 defs=2840 fns=2833 entries=2837 any=2436 top=470 pure=385 ms=48593 slowest=vs.core/prog-h-fmt-dt1:396ms
+R 243 UNK total=4753 distinct=936 prog-h-throwable×202 num-equals×130 aget×123 rt-var-find×120 i32×94 alength×84 frame-slot-offset×78 rt-var-set!×75 kr.runtime_deref×61 rt-str1×59 rt-items×51 rt-write×51 type-byte×44 i64×44 rt-acc-set×42 prog-h-class-name×41 line-view?×39 frame-set-slot-int×39 rt-struct-set-mut×39 frame-slot-int×38 frame-set-slot-offset×37 prog-h-iface-method×33 rt-epoch-unpin×33 prog-h-tuple?×32 flat-map?×32 rt-atom-meta-get×32 cons-cell×28 prog-h-cast-error×27 prog-h-reduced?×26 vs-pr-str×26
+R 244 CNT sum=119 rt-struct-set-mut×39 rt-acc-set×42 rt-struct-alloc-t×0 rt-struct-alloc×0 rt-struct-shape×6 rt-atom-meta-get×32
+R 246 SCAN vs.core forms=3196 defs=2840 fns=2833 entries=2837 any=2431 top=466 pure=386 ms=47913 slowest=vs.core/prog-h-fmt-dt1:345ms
+R 247 UNK total=4666 distinct=933 prog-h-throwable×202 num-equals×130 aget×123 rt-var-find×120 i32×94 alength×84 frame-slot-offset×78 rt-var-set!×75 kr.runtime_deref×61 rt-str1×59 rt-items×51 rt-write×51 type-byte×44 i64×44 prog-h-class-name×41 line-view?×39 frame-set-slot-int×39 frame-slot-int×38 frame-set-slot-offset×37 prog-h-iface-method×33 rt-epoch-unpin×33 prog-h-tuple?×32 flat-map?×32 rt-atom-meta-get×32 cons-cell×28 prog-h-cast-error×27 prog-h-reduced?×26 vs-pr-str×26 ref-instance?×24 rt-kstat-free×23
+R 248 CNT sum=32 rt-struct-set-mut×0 rt-acc-set×0 rt-struct-alloc-t×0 rt-struct-alloc×0 rt-struct-shape×0 rt-atom-meta-get×32
+R 278 representative-rows: 14 passed, 0 failed []
+R 279 cells-through-params-and-vars: 5 passed, 0 failed []
+R 280 latent-rows-instantiate-at-the-call: 6 passed, 0 failed []
+R 281 unknown-callees-are-any: 8 passed, 0 failed []
+R 282 a-frame-local-cell-is-masked: 6 passed, 0 failed []
+R 283 multi-arity-rows-are-per-arity: 2 passed, 0 failed []
+R 284 the-gates-answers-are-reproduced: 38 passed, 0 failed []
+R 285 the-deliberate-differences: 4 passed, 0 failed []
+R 286 summary-lines-round-trip: 36 passed, 0 failed []
+R 287 the-line-text-is-fixed: 4 passed, 0 failed []
+R 288 the-intrinsic-roster: 48 passed, 0 failed []
+R 289 a-bare-leaf-reads-its-namespaces-row: 5 passed, 0 failed []
+R 290 a-bare-core-leaf-reads-vs-cores-row: 3 passed, 0 failed []
+R 291 TABLE-NIL true
+R 312 param-modes-and-results: 8 passed, 0 failed []
+R 313 a-recursive-group-reaches-a-fixed-point: 1 passed, 0 failed []
+R 314 binding-classes: 9 passed, 0 failed []
+R 315 a-returned-binding-makes-a-fresh-result: 1 passed, 0 failed []
+R 316 own-of-and-param-use: 5 passed, 0 failed []
+R 317 every-fn-answers-clojures: 6 passed, 0 failed []
+R 326 the-modi-state-is-local: 9 passed, 0 failed []
+R 327 ["effect 2 alloc,read-cell,write-cell r:p0.depth r:p0.sk w:p0.code w:p0.depth w:p0.sk" "own 2 b,s -> alias:0.code.@"]["effect 1 alloc,read-cell,write-cell" "own 1 c -> fresh"]["effect 1 alloc" "own 1 c -> fresh"]["effect 1 read-cell,write-cell r:p0.depth r:p0.sk w:p0.depth" "own 1 b -> shared"]
+R 329 SCAN vs.reader forms=127 defs=123 fns=115 entries=115 any=54 top=4 pure=24 ms=2268 slowest=vs.reader/vs-cond-read-select:162ms
+R 330 UNK total=151 distinct=78 reader-keyword×12 skip-sentinel?×8 reader-array?×8 eof-sentinel?×6 __vs-makeMap×6 vs-skip-whitespace×5 skip-sentinel×5 vs-read-form×4 prog-h-throwable×4 int-max×4 splice-wrap×4 bigint-literal×3
+R 331 SCAN vs.macros forms=645 defs=633 fns=630 entries=633 any=435 top=22 pure=197 ms=24034 slowest=vs.macros/expand-by-name:827ms
+R 332 UNK total=170 distinct=72 -f1-recur×13 shape-walk×10 -wc-norm×8 keyword-ns×7 -f1-covered?×7 purity-infer×7 aget×6 Object.is×4 isNumberForm×4 -make-map×4 rt-reader-meta-form×4 -val-eq×3 keyword×3 Number.isFinite×3
+R 333 SCAN vs.analyzer forms=1661 defs=1599 fns=1519 entries=1519 any=1006 top=71 pure=446 ms=87216 slowest=vs.analyzer/vs-analyze:8858ms
+R 334 UNK total=4429 distinct=619 accumulator-2×518 accumulator-3×418 accumulator-4×244 accumulator-push×217 accumulator-1×212 vs-analyze×144 wit-name×139 nsc-name×108 nsc-defs-has?×79 __vs-jsConcat×67 wit-kind×60 add-binding-locals×47

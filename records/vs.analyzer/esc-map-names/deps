@@ -1,0 +1,16 @@
++
+<
+=
+conj
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+nil?
+vs.analyzer/esc-bare-name
+vs.analyzer/esc-kw-map?
+vs.analyzer/form-set?
+vs.analyzer/ua-hn
+vs.macros/defn-core
+vs.macros/or-core

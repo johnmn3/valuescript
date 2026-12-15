@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/esc-cap-top
+source src/vs/analyzer.vs
+span sha256:e5f2361a1d29eeafb814e8a8d1be8442295e6b28a458545cc50de9ec37fd2e44 154
+module fn fn.wasm sha256:8f857ef5913ef54888caf59b81a8983514744e2047aa18fc709ba5006fc7659d 553 kind=1
+leaf fn 0 "vs.analyzer/esc-map-names"
+leaf fn 1 "count"
+leaf fn 2 "vs.analyzer/esc-cap-seen"
+leaf fn 3 "lookup-value"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.analyzer/esc-cap-calls"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

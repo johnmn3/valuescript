@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/caps-frame-csv
+source src/vs/analyzer.vs
+span sha256:5ef78b40ab18df745ddf7fd3a6c6085d7d2c98f0cfef859ac2bf63187d46d810 446
+module fn fn.wasm sha256:d06f26216fbf0670122c06cd47d81d691ac2720b4f6921123874c84b9aae3cf6 1328 kind=1
+leaf fn 0 "\x0a"
+leaf fn 1 "str"
+leaf fn 2 "vs.analyzer/caps-frame-rows"
+leaf fn 3 "lookup-value"
+leaf fn 4 "count"
+leaf fn 5 ""
+leaf fn 6 "nth"
+leaf fn 7 "values-equal"
+leaf fn 8 ","
+inline vs.analyzer/caps-key
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

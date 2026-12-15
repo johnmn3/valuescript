@@ -21,9 +21,8 @@ test('set and empty: nothing granted', () => {
 test('an unmapped host-bound name is refused under the default grant', () => {
   assert.match(capRefusal('System/identityHashCode', unset), /unknown = refused/);
 });
-test('the standard streams System/in, out, err bind under the default grant', () => {
-  for (const n of ['System/in', 'System/out', 'System/err']) assert.equal(capRefusal(n, unset), null);
-  assert.match(capRefusal('System/out', only('')), /wasi:cli\/stdout/);
+test('names the kernel does not export are unknown: System/in, out, err, wasi/fd-write (vs.toolchain.caps)', () => {
+  for (const n of ['System/in', 'System/out', 'System/err', 'wasi/fd-write']) assert.match(capRefusal(n, unset), /unknown = refused/);
 });
 test('js/: js/fetch refused by default, a pure arm passes', () => {
   assert.match(capRefusal('js/fetch', unset), /wasi:http\/outgoing-handler/);
@@ -33,10 +32,20 @@ test('plain leaves pass an empty grant', () => {
   assert.equal(capRefusal('vs.core/conj', only('')), null);
   assert.equal(capRefusal('VS_F6', only('')), null);
 });
-test('a grant of exactly fd-write caps (spaces ignored) passes fd-write, refuses fd-read on wasi:cli/stdin', () => {
-  const g = only('wasi:filesystem/types, wasi:filesystem/preopens,wasi:io/streams,wasi:cli/stdout,wasi:cli/stderr');
-  assert.equal(capRefusal('wasi/fd-write', g), null);
+test('a grant of exactly path-write caps (spaces ignored) passes path-write, refuses fd-read on wasi:cli/stdin', () => {
+  const g = only('wasi:filesystem/types, wasi:filesystem/preopens');
+  assert.equal(capRefusal('wasi/path-write', g), null);
   assert.match(capRefusal('wasi/fd-read', g), /wasi:cli\/stdin/);
+});
+test('Thread/sleep is checked: it binds under the default grant, not under one without the monotonic clock', () => {
+  assert.equal(capRefusal('Thread/sleep', unset), null);
+  assert.match(capRefusal('Thread/sleep', only('wasi:cli/stdout')), /wasi:clocks\/monotonic-clock/);
+});
+test('known names with no registry cap bind under any grant; an unheld mmap/ or Thread/ name is unknown', () => {
+  assert.equal(capRefusal('mmap/i32', only('')), null);
+  assert.equal(capRefusal('wasi/close', only('')), null);
+  assert.match(capRefusal('mmap/nope', unset), /unknown = refused/);
+  assert.match(capRefusal('Thread/nope', unset), /unknown = refused/);
 });
 test('vs-load-node.mjs applies the rule to an l. import before any binding', () => {
   const src = fs.readFileSync(new URL('./vs-load-node.mjs', import.meta.url), 'utf8');

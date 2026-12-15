@@ -1,23 +1,23 @@
 vs-record 1
 name vs.analyzer/ty-unboxed-note!
 source src/vs/analyzer.vs
-span sha256:5dd64bf1244c7476fa3c7226b852a17771201786c884a376a3efd52b14dcf3c2 352
-module fn fn.wasm sha256:8123f8ff9bd3254201952c4107dcee32904ccf6850377f6ad310183399e22f57 1356 kind=1
-leaf fn 0 "vs.core/rt-win-open"
-leaf fn 1 "vs.core/rt-win-q1"
-leaf fn 2 "vs.core/rt-win-q2"
-leaf fn 3 "vs.analyzer/ty-def-counts"
-leaf fn 4 "lookup-value"
-leaf fn 5 "assoc"
-leaf fn 6 "deref"
-leaf fn 7 "get"
-leaf fn 8 "vs.core/prog-h-state-swap-stmt4"
+span sha256:5241a0e7d4751d9eaa0a0aef506dedec052e9e3c409db198cd714f380188a0be 548
+module fn fn.wasm sha256:9c12d8afc5df492af22faedacd1d42bef9d042b851b887a21db02b064d42a2b9 2786 kind=1
+leaf fn 0 "vs.analyzer/ty-def-seen"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/ty-def-multi"
+leaf fn 7 "conj"
+leaf fn 8 "reset!"
 leaf fn 9 "vs.analyzer/f1-meta-rebind?"
 leaf fn 10 "vs.analyzer/ty-rebind-names"
-leaf fn 11 "conj"
-leaf fn 12 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 13 "vs.analyzer/ty-meta-unboxed?"
-leaf fn 14 "vs.analyzer/ty-unboxed-names"
-leaf fn 15 "disj"
+leaf fn 11 "vs.analyzer/ty-meta-unboxed?"
+leaf fn 12 "vs.analyzer/ty-unboxed-names"
+inline vs.analyzer/ty-name-add
+inline vs.analyzer/ty-name-drop
+inline vs.analyzer/ty-name-in?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

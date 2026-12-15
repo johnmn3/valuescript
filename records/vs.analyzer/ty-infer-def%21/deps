@@ -8,6 +8,7 @@ reduce
 reset!
 some?
 str
+subs
 vs.analyzer/ty-any
 vs.analyzer/ty-expr-cs
 vs.analyzer/ty-fn-cs

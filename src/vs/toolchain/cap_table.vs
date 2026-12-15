@@ -1,56 +1,51 @@
 (ns vs.toolchain.cap-table
-  "vs.toolchain.cap-table — the ONE table of host-bound names a record may name and the registry capabilities each
-   reaches (release-model PLAN §11.3, gate G9). Two readers, one producer:
-     - the record cap proof (vs.toolchain.release direct-caps), at delta cut, refreeze, hydrate and upgrade;
+  "vs.toolchain.cap-table — the record LOADERS' copy of THE HOST-NAME TABLE (release-model PLAN §11.3, gate G9). It
+   holds no name of its own: every row is derived from vs.toolchain.caps (type-system unit 4), the one table the record
+   cap proof (vs.toolchain.release direct-caps) and the compile (analyzer.vs's CAPS-LABELS block) read too, so the three
+   readers decide a name alike (test/vs/loader_caps_table_test.vs `the-loader-reads-the-proofs-table`). Its readers:
      - the record LOADERS, at load: src/engine/aot/vs-caps.h (vs-embed-native.c, so vs-boot.c), the C embedder
        src/term/hosts/c/vs-embed.c (which includes that header), and src/term/hosts/node/vs-caps.mjs (vs-load-node.mjs).
        Each loader carries the table as the block c-table-text / js-table-text render, byte for byte, between its
        BEGIN/END marks; test/vs/loader_caps_table_test.vs refuses a loader whose block differs from this namespace.
    THE LOADER RULE (G9): a record's leaf global l.<name> naming a host-bound name binds only when the instance grant holds
-   every capability the name reaches; an unmapped name under a host prefix is refused (unknown = refused, never passed),
+   every registry capability the name reaches. A name the table knows that reaches none binds under any grant (an mmap/
+   name, whose one label is the constraint :vs/raw-memory, which no grant names; a pure export such as wasi/close). An
+   unmapped name under a strict host prefix (System/ Thread/ wasi/ mmap/) is refused (unknown = refused, never passed),
    as direct-caps refuses it. The grant is the loader process's VS_GRANT (comma-separated registry names; set and empty:
    nothing granted); unset, it is loader-default-grant, the VS leg's runtime baseline (toolchain/vs-lib.vs vs-baseline) —
-   so the refusal runs on every load, and a grant only narrows it."
-  (:require [clojure.string :as str]))
+   so the refusal runs on every load, and a grant only narrows it.
+   Before (unit 4's one-table commit, 2026-12-14): this namespace was a hand list (host-names, host-prefixes [System/
+   wasi/], js-effects) beside unit 4's derived one. Thread/sleep (19 records) and every mmap/ name (mmap/i32: 254
+   records) were under no prefix it held and bound unchecked; it mapped System/in, out and err, System/getProperty,
+   wasi/fd-write, wasi/path-remove, wasi/ensure-dir, wasi/walk-entries, wasi/update-tree and wasi/pread, which the kernel
+   does not export (no record spells one), and it did not check slurp, spit, sleep or vs.core/rt-write."
+  (:require [clojure.string :as str]
+            [vs.toolchain.caps :as caps]))
 
-(def fs #{"wasi:filesystem/types" "wasi:filesystem/preopens"})
+(defn- registry [ls] (set (filter string? ls)))
 
 (def host-names
-  "a host-bound Var name a record may name -> the registry capabilities it reaches. A name under a host prefix
-   (System/ wasi/ js/) that is not a key here is UNKNOWN and refused, never passed."
-  {"System/getenv" #{"wasi:cli/environment"}
-   "System/getProperty" #{"wasi:cli/environment"}
-   "System/currentTimeMillis" #{"wasi:clocks/wall-clock"}
-   "System/nanoTime" #{"wasi:clocks/monotonic-clock"}
-   "System/exit" #{"wasi:cli/exit"}
-   ;; the standard streams (core.vs STREAMS: fd 0, 1, 2). The analyzer spells none of them as a leaf today (java-arm? roster:
-   ;; currentTimeMillis exit getenv nanoTime); mapped so a record that did is proven, not refused as unknown
-   "System/in" #{"wasi:cli/stdin"} "System/out" #{"wasi:cli/stdout"} "System/err" #{"wasi:cli/stderr"}
-   "wasi/path-read" fs "wasi/path-write" fs "wasi/path-filestat" fs "wasi/path-readdir" fs
-   "wasi/path-create-directory" fs "wasi/path-remove" fs "wasi/path-rename" fs "wasi/open" fs "wasi/close" fs
-   "wasi/file-size" fs "wasi/fd-filetype" fs "wasi/fd-filestat" fs
-   "wasi/fd-read" (conj fs "wasi:io/streams" "wasi:cli/stdin")
-   "wasi/fd-write" (conj fs "wasi:io/streams" "wasi:cli/stdout" "wasi:cli/stderr")
-   "wasi/path-unlink-file" fs "wasi/path-remove-directory" fs "wasi/pread" fs "wasi/ensure-dir" fs
-   "wasi/walk-entries" fs "wasi/update-tree" fs})
+  "a host-bound name -> the registry capabilities it reaches: every name vs.toolchain.caps labels (host-vars and the
+   vs.cap protocol methods) with at least one registry label, constraint labels dropped (no grant names one)"
+  (into {} (keep (fn [[n ls]] (let [r (registry ls)] (when (seq r) [n r])))
+                 (merge-with into caps/host-vars (caps/protocol-labels)))))
 
-(def host-prefixes ["System/" "wasi/"])
+(def known-names
+  "the names the table knows that reach no registry capability: every name of caps/host-vars whose labels are all
+   constraint labels (the mmap/ names) and caps/pure-exports. Each binds under any grant"
+  (into (sorted-set) (concat (keep (fn [[n ls]] (when (empty? (registry ls)) n)) caps/host-vars)
+                             (keys caps/pure-exports))))
+
+(def host-prefixes
+  "the strict host prefixes: caps/host-prefixes outside caps/open-prefixes. A name under one that no table holds is
+   UNKNOWN and refused, never passed"
+  (vec (remove (fn [p] (contains? caps/open-prefixes p)) caps/host-prefixes)))
 
 (def js-effects
-  "js/ names (by prefix) that reach a capability. Every other js/ name is a runtime-served pure arm: the analyzer
-   refuses a js/ name outside its JS-ARMS roster (src/vs/analyzer_scope.vs; scripts/check-js-roster, tier 1), so the
-   record proof takes the roster's gate as given and maps only the effectful arms here (census 2026-12-06: the 127
-   js/ names the records spell are Array/typed-array/Number/Math/Error arms, kr.* runtime rows and js/Date). The FIRST
-   prefix that matches decides."
-  [["js/Date" #{"wasi:clocks/wall-clock"}]
-   ["js/performance" #{"wasi:clocks/monotonic-clock"}]
-   ["js/setTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/setInterval" #{"wasi:clocks/monotonic-clock"}]
-   ["js/clearTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/clearInterval" #{"wasi:clocks/monotonic-clock"}]
-   ["js/queueMicrotask" #{"wasi:io/poll"}]
-   ["js/process.exit" #{"wasi:cli/exit"}] ["js/process.env" #{"wasi:cli/environment"}]
-   ["js/Math.random" #{"wasi:random/random"}] ["js/crypto" #{"wasi:random/random"}]
-   ["js/console" #{"wasi:cli/stdout" "wasi:cli/stderr"}]
-   ["js/fetch" #{"wasi:http/outgoing-handler" "wasi:http/types"}]])
+  "js/ names by prefix: the kernel's by-name prefixes (caps/kernel-prefix-name-labels), then caps/js-effects in its order.
+   The FIRST prefix that matches decides; every other js/ name is a runtime-served pure arm (caps/open-prefixes)"
+  (vec (concat (map (fn [[p ls]] [p (registry ls)]) (sort-by first caps/kernel-prefix-name-labels))
+               (map (fn [[p ls]] [p (registry ls)]) caps/js-effects))))
 
 (defn js-caps
   "the caps a js/ name reaches (#{} for a pure arm)"
@@ -66,9 +61,10 @@
 
 (defn leaf-caps
   "the loader rule's reading of one leaf name: the set of caps it reaches (#{} for a name that reaches none), or
-   :unknown for a name under a host prefix that host-names does not map"
+   :unknown for a name under a strict host prefix that no table holds"
   [n]
   (cond (contains? host-names n) (get host-names n)
+        (contains? known-names n) #{}
         (str/starts-with? n "js/") (js-caps n)
         (some (fn [p] (str/starts-with? n p)) host-prefixes) :unknown
         :else #{}))
@@ -98,6 +94,7 @@
   []
   (str "/* " begin-mark " (src/vs/toolchain/cap_table.vs c-table-text; test/vs/loader_caps_table_test.vs) */\n"
        "static const char *const VS_CAP_HOST[][2] = {\n" (str/join "" (map c-pair (host-rows))) "};\n"
+       "static const char *const VS_CAP_KNOWN[] = {\n" (c-strs known-names) "};\n"
        "static const char *const VS_CAP_JS[][2] = {\n" (str/join "" (map c-pair (js-rows))) "};\n"
        "static const char *const VS_CAP_PREFIXES[] = {\n" (c-strs host-prefixes) "};\n"
        "static const char *const VS_CAP_DEFAULT_GRANT[] = {\n" (c-strs (sort loader-default-grant)) "};\n"
@@ -110,6 +107,7 @@
   []
   (str "// " begin-mark " (src/vs/toolchain/cap_table.vs js-table-text; test/vs/loader_caps_table_test.vs)\n"
        "export const HOST = [\n" (str/join "" (map js-pair (host-rows))) "];\n"
+       "export const KNOWN = [\n" (c-strs known-names) "];\n"
        "export const JS = [\n" (str/join "" (map js-pair (js-rows))) "];\n"
        "export const PREFIXES = [\n" (c-strs host-prefixes) "];\n"
        "export const DEFAULT_GRANT = [\n" (c-strs (sort loader-default-grant)) "];\n"

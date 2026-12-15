@@ -1,0 +1,30 @@
+vs-record 1
+name vs.wasm.backend/d-f64box-test
+source src/vs/wasm/backend.vs
+span sha256:ba081161a708f89cb20f125ba7edc8df0ced3805ae5b3213b436a808ec91616e 1062
+module fn fn.wasm sha256:586e367b3d54fc82b59db73104235bea5d4add489d0caa9b1107c3dc8c7f718d 2502 kind=1
+leaf fn 0 "\x01wasm\x00if"
+leaf fn 1 "\x02:-"
+leaf fn 2 "\x02:i32"
+leaf fn 3 "\x01wasm\x00>=u"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "less-than"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x01wasm\x00bit-xor"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "\x01wasm\x00<u"
+leaf fn 10 "\x01wasm\x00*"
+leaf fn 11 "\x01wasm\x00memory-size"
+leaf fn 12 "vs.compiler-utils/dsl-list1"
+leaf fn 13 "\x01wasm\x00="
+leaf fn 14 "\x01wasm\x00i32-load"
+leaf fn 15 "vs.compiler-utils/dsl-list2"
+leaf fn 16 "\x01wasm\x00zero?"
+leaf fn 17 "\x01wasm\x00bit-and"
+leaf fn 18 "\x02:offset"
+leaf fn 19 "vs.compiler-utils/dsl-list4"
+leaf fn 20 "vs.compiler-utils/dsl-list6"
+inline vs.wasm.backend/int-form
+inline vs.wasm.backend/slab-end
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

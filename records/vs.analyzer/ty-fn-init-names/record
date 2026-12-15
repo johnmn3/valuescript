@@ -1,9 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-fn-init-names
 source src/vs/analyzer.vs
-span sha256:4d46a396afe48bcab63a9e1f470344924ebd2a5bf693027db5e0c22cab980f68 33
-module value value.wasm sha256:29c18fa307163d899b3590b771c0f08072b985687fbd125dc4dba0d08be442da 381 kind=2
-leaf value 0 "vs.core/rt-setof-own"
-leaf value 1 "atom"
+span sha256:de7a69401bdd1cfac50eae2e0db40dd41b3324123c7d5a380d4d0576b8ee34fa 32
+module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+leaf value 0 "atom"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

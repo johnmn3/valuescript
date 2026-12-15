@@ -1,12 +1,11 @@
 ;; release/caps/vs/cost.caps.edn — library vs/cost's capability budget (docs/release-model-PLAN.md §11.3).
-;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): the harvest writes the U7 corpus files (sha256, meter, cost) at last, so their
-;; namespaces need an owner. :caps is the proven reach of these records in this tree (`release census`), each capability
-;; with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
-;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+;; The four namespaces unit 7 step 5 put in the corpus (b06e200c127, f04372b02cb): the cost axioms, the cost inference,
+;; the meter schedule and the sha256 they hash certificates with; and step 9's σ injector, vs.toolchain.meter. :caps is the records' proven reach (release check --caps
+;; over the landing tree of claude/brave-babbage-fnyrq0), each capability with the first call path that reaches it.
 {:library "vs/cost"
- :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
- :why "K6 (THE DEFAULT CORE, claude/dreamy-meitner-3h03ct, 2026-12-14): the corpus files U7 step 5 added (54be98846e6) are harvested at last (vs-build.vs corpus-order), adding 2 namespaces (87 records) to this library; widened by wasi:cli/stdin, wasi:clocks/wall-clock, wasi:filesystem/preopens, wasi:filesystem/types, wasi:io/streams (release census of this tree)."
- :namespaces #{"vs.cost.axioms" "vs.cost.infer"}
+ :by "C (release) for John Newman"
+ :why "U7 step 5 added vs.cost.axioms, vs.cost.infer, vs.meter.schedule and vs.toolchain.sha256 to the corpus with no library owning them: release check --caps refused 123 records (unit 4, ts/mailbox 2026-12-14 12:21 PM ET). U7 step 9 (ts/unit-7) adds vs.toolchain.meter, the σ injector the builder calls (vs.jit-wasm/def-meter!); it requires vs.meter.schedule only."
+ :namespaces #{"vs.cost.axioms" "vs.cost.infer" "vs.meter.schedule" "vs.toolchain.sha256" "vs.toolchain.meter"}
  :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
  :review {"wasi:cli/stdin" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (18 hops)"
            "wasi:clocks/wall-clock" "vs.cost.axioms/axioms-id -> vs.core/deref -> … -> vs.core/task-loop! -> System/currentTimeMillis (5 hops)"

@@ -1,9 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-rebind-names
 source src/vs/analyzer.vs
-span sha256:296ba7c6a8697cd5a5f84fcf6d2b5bba17209e4d83e88f1e6861b585aa4b4559 32
-module value value.wasm sha256:29c18fa307163d899b3590b771c0f08072b985687fbd125dc4dba0d08be442da 381 kind=2
-leaf value 0 "vs.core/rt-setof-own"
-leaf value 1 "atom"
+span sha256:37087311ea01b0372498e25d4636e0bd4753d23ed9da19091abba41883f2d932 31
+module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+leaf value 0 "atom"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

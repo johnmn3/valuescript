@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/byte-count
+source src/vs/core.vs
+span sha256:ffcfae68843d1875eaca66bd08756719a0b6ac16671a8dca6f15a6701607b1e8 71
+module fn fn.wasm sha256:7ae557441a8d7a1cb894bd91b5126678821922d631ceae4d913ded0220cd19ae 493 kind=1
+leaf fn 0 "vs.core/rt-str?"
+leaf fn 1 "vs.core/rt-strlen"
+leaf fn 2 "vs.core/prog--count--1"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

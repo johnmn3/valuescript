@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-why-impure
 source src/vs/jit_wasm.vs
-span sha256:11d6077d20381f30296413e426570109e92b6970223f102984ab3e913e38ba7a 1859
-module fn fn.wasm sha256:7ba264c7b4337b4911e9409965d5097e63b95a08544cf4cb92a1e8263feb43db 7044 kind=1
+span sha256:2b4108eb05c026bd82eb8e82b863e2620766d2742f770bf3a9d43931e26794de 2005
+module fn fn.wasm sha256:994c963f2f9ca0acd055319e26cb8415019997f30cb85f7937ab5aabc0765bc7 7599 kind=1
 module clo-9312569f7ccc32dc clo-9312569f7ccc32dc.wasm sha256:a09a2fbd7b191212a3bf8b67cd644be6ef711e5d9ab57ce1d5204c7a2d9e70ff 463 kind=1 cid=clo-9312569f7ccc32dc capc=1 argc=1
 module clo-160455f38b6880ba clo-160455f38b6880ba.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-160455f38b6880ba capc=1 argc=1
 module clo-5fb0e0e3e1b6d0d6 clo-5fb0e0e3e1b6d0d6.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-5fb0e0e3e1b6d0d6 capc=1 argc=1
@@ -25,22 +25,24 @@ leaf fn 14 "vs.jit-wasm/-ir-slab-get"
 leaf fn 15 "vs.jit-wasm/w5-sc-pure?"
 leaf fn 16 "vs.jit-wasm/w5-sc-numeric-call?"
 leaf fn 17 "vs.jit-wasm/w5-rung-mt"
-leaf fn 18 "clo-5fb0e0e3e1b6d0d6"
-leaf fn 19 "vs.jit-wasm/uni-callee-name"
-leaf fn 20 "vs.jit-wasm/w5-rung-opname"
-leaf fn 21 "greater-or-equal"
-leaf fn 22 "less-or-equal"
-leaf fn 23 "boxed-arm:"
-leaf fn 24 "str"
-leaf fn 25 "call:"
-leaf fn 26 "vs.jit-wasm/w5-sc-elide?"
-leaf fn 27 "clo-14ca029b227d4cb8"
-leaf fn 28 "bindings"
-leaf fn 29 "body"
-leaf fn 30 "vs.jit-wasm/w5-let-env"
-leaf fn 31 "vs.jit-wasm/w5-loop-mts"
-leaf fn 32 "vs.jit-wasm/w5-loop-env"
-leaf fn 33 "node-key:"
+leaf fn 18 "vs.jit-wasm/w5-sc-door-call?"
+leaf fn 19 "door:"
+leaf fn 20 "vs.jit-wasm/uni-callee-name"
+leaf fn 21 "str"
+leaf fn 22 "clo-5fb0e0e3e1b6d0d6"
+leaf fn 23 "vs.jit-wasm/w5-rung-opname"
+leaf fn 24 "greater-or-equal"
+leaf fn 25 "less-or-equal"
+leaf fn 26 "boxed-arm:"
+leaf fn 27 "call:"
+leaf fn 28 "vs.jit-wasm/w5-sc-elide?"
+leaf fn 29 "clo-14ca029b227d4cb8"
+leaf fn 30 "bindings"
+leaf fn 31 "body"
+leaf fn 32 "vs.jit-wasm/w5-let-env"
+leaf fn 33 "vs.jit-wasm/w5-loop-mts"
+leaf fn 34 "vs.jit-wasm/w5-loop-env"
+leaf fn 35 "node-key:"
 leaf clo-9312569f7ccc32dc 0 "forms"
 leaf clo-9312569f7ccc32dc 1 "vs.jit-wasm/ir-get"
 leaf clo-160455f38b6880ba 0 "vs.jit-wasm/w5-recur-arg"

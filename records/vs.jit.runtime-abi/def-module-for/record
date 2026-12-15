@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/def-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:75f07cf6cf44d827a814325fbc72ac9ac0485ecca3155aabf5c6af89d0fa870e 7403
-module fn fn.wasm sha256:2d734426c779e99691c99f1bebab1d63c6c0de785627f21a594da4d9d5617731 5633 kind=1
+module fn fn.wasm sha256:6389e7864618e6915c1b5e36589d5066b6e45f5f6ed4306aee2671f70382e205 5611 kind=1
 leaf fn 0 "vs.jit-wasm/def-name-id"
 leaf fn 1 "greater-than"
 leaf fn 2 "_wbSlab"
@@ -47,10 +47,10 @@ leaf fn 40 "vs.jit.wasm-builder/type-section-many"
 leaf fn 41 "vs.jit.wasm-builder/import-section-begin"
 leaf fn 42 "vs.jit.wasm-builder/import-func"
 leaf fn 43 "vs.jit.wasm-builder/import-section-end"
-leaf fn 44 "vs.core/rt-drop-own"
-leaf fn 45 "vs.jit.wasm-builder/func-section-one"
-leaf fn 46 "vs.jit.wasm-builder/export-func-at"
-leaf fn 47 "vs.jit-wasm/set-def-store-funcidx"
+leaf fn 44 "vs.jit.wasm-builder/func-section-one"
+leaf fn 45 "vs.jit.wasm-builder/export-func-at"
+leaf fn 46 "vs.jit-wasm/set-def-store-funcidx"
+leaf fn 47 "vs.core/rt-drop-own"
 leaf fn 48 "vs.jit.wasm-builder/code-begin"
 leaf fn 49 "vs.jit-wasm/emit-wat-def"
 leaf fn 50 "vs.jit.wasm-builder/code-end"

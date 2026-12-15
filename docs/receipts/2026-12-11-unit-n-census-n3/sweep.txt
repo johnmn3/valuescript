@@ -1,0 +1,64 @@
+RUN bazel-rules_vs.rest files 28 rc 0 secs 1.502264625 num-census: 28 files · 254 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 2 · print 4 · text 244 · byte 4 · hint 0 · declare 0 · hash 0
+HOME bazel-rules_vs files 28 rows 254
+RUN corpus.big1 files 1 rc 0 secs 20.755425273 num-census: 1 files · 196 sites · div 3 · bits 35 · toint32 2 · wide 0 · ovf 0 · eq 0 · class 6 · print 7 · text 118 · byte 0 · hint 0 · declare 25 · hash 0
+RUN corpus.big2 files 1 rc 0 secs 19.211232145 num-census: 1 files · 704 sites · div 11 · bits 74 · toint32 11 · wide 13 · ovf 0 · eq 0 · class 32 · print 1 · text 13 · byte 0 · hint 0 · declare 549 · hash 0
+RUN corpus.big3 files 1 rc 0 secs 14.880363628 num-census: 1 files · 347 sites · div 0 · bits 122 · toint32 36 · wide 6 · ovf 0 · eq 0 · class 42 · print 0 · text 135 · byte 0 · hint 0 · declare 6 · hash 0
+RUN corpus.big4 files 1 rc 0 secs 7.733958593 num-census: 1 files · 28 sites · div 1 · bits 1 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 2 · print 1 · text 23 · byte 0 · hint 0 · declare 0 · hash 0
+RUN corpus.big5 files 1 rc 0 secs 4.316878351 num-census: 1 files · 26 sites · div 0 · bits 11 · toint32 2 · wide 0 · ovf 0 · eq 0 · class 4 · print 0 · text 5 · byte 1 · hint 0 · declare 3 · hash 0
+RUN corpus.rest files 8 rc 0 secs 7.752308296 num-census: 8 files · 741 sites · div 7 · bits 200 · toint32 48 · wide 10 · ovf 0 · eq 0 · class 41 · print 2 · text 394 · byte 0 · hint 0 · declare 39 · hash 0
+HOME corpus files 13 rows 2042
+RUN docs.rest files 1 rc 0 secs .534143403 num-census: 1 files · 153 sites · div 0 · bits 10 · toint32 0 · wide 1 · ovf 0 · eq 0 · class 2 · print 14 · text 126 · byte 0 · hint 0 · declare 0 · hash 0
+HOME docs files 1 rows 153
+RUN front.rest files 2 rc 0 secs 1.232347698 num-census: 2 files · 105 sites · div 0 · bits 0 · toint32 0 · wide 1 · ovf 0 · eq 0 · class 0 · print 0 · text 104 · byte 0 · hint 0 · declare 0 · hash 0
+HOME front files 2 rows 105
+RUN kernel-ports.big1 files 1 rc 0 secs 3.182912668 num-census: 1 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+RUN kernel-ports.big2 files 1 rc 0 secs 16.807753870 num-census: 1 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+RUN kernel-ports.big3 files 1 rc 0 secs 3.382069615 num-census: 1 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+RUN kernel-ports.big4 files 1 rc 0 secs 12.948197072 num-census: 1 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+RUN kernel-ports.big5 files 1 rc 0 secs 83.866982091 num-census: 1 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+RUN kernel-ports.big6 files 1 rc 0 secs 3.541870830 num-census: 1 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+RUN kernel-ports.rest files 57 rc 0 secs 18.228375945 num-census: 57 files · 140 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 6 · print 5 · text 129 · byte 0 · hint 0 · declare 0 · hash 0
+HOME kernel-ports files 63 rows 140
+RUN src-cljs_thread.rest files 1 rc 0 secs .245539545 num-census: 1 files · 4 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 4 · byte 0 · hint 0 · declare 0 · hash 0
+HOME src-cljs_thread files 1 rows 4
+RUN src-clojure.rest files 24 rc 0 secs .904291999 num-census: 24 files · 145 sites · div 0 · bits 22 · toint32 2 · wide 4 · ovf 0 · eq 0 · class 12 · print 0 · text 63 · byte 41 · hint 0 · declare 0 · hash 1
+HOME src-clojure files 24 rows 145
+RUN src-edit.rest files 45 rc 0 secs 7.789796874 num-census: 45 files · 1150 sites · div 17 · bits 11 · toint32 6 · wide 0 · ovf 3 · eq 0 · class 5 · print 3 · text 1100 · byte 4 · hint 0 · declare 1 · hash 0
+HOME src-edit files 45 rows 1150
+RUN src-engine.rest files 5 rc 0 secs .925977836 num-census: 5 files · 135 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 7 · text 128 · byte 0 · hint 0 · declare 0 · hash 0
+HOME src-engine files 5 rows 135
+RUN src-goog.rest files 10 rc 0 secs .775722709 num-census: 10 files · 156 sites · div 2 · bits 7 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 142 · byte 5 · hint 0 · declare 0 · hash 0
+HOME src-goog files 10 rows 156
+RUN src-java.rest files 184 rc 0 secs 12.498490043 num-census: 184 files · 1964 sites · div 68 · bits 141 · toint32 3 · wide 89 · ovf 0 · eq 15 · class 354 · print 5 · text 1230 · byte 52 · hint 0 · declare 0 · hash 7
+HOME src-java files 184 rows 1964
+RUN src-javax.rest files 1 rc 0 secs .052665620 num-census: 1 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+HOME src-javax files 1 rows 0
+RUN src-js.rest files 18 rc 0 secs 1.742341949 num-census: 18 files · 297 sites · div 8 · bits 11 · toint32 3 · wide 4 · ovf 0 · eq 1 · class 17 · print 0 · text 239 · byte 14 · hint 0 · declare 0 · hash 0
+HOME src-js files 18 rows 297
+RUN src-veil.rest files 27 rc 0 secs 3.057482018 num-census: 27 files · 500 sites · div 5 · bits 9 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 4 · print 3 · text 471 · byte 8 · hint 0 · declare 0 · hash 0
+HOME src-veil files 27 rows 500
+RUN src-vs.big1 files 1 rc 0 secs 4.294237552 num-census: 1 files · 1230 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 11 · print 2 · text 1214 · byte 3 · hint 0 · declare 0 · hash 0
+RUN src-vs.rest files 135 rc 0 secs 54.460939600 num-census: 135 files · 6669 sites · div 44 · bits 791 · toint32 72 · wide 39 · ovf 7 · eq 5 · class 288 · print 31 · text 5287 · byte 93 · hint 0 · declare 0 · hash 12
+HOME src-vs files 136 rows 7899
+RUN test-eve-kernel.rest files 1 rc 0 secs .111412297 num-census: 1 files · 14 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 6 · print 0 · text 4 · byte 2 · hint 0 · declare 0 · hash 2
+HOME test-eve-kernel files 1 rows 14
+RUN test-fixtures.rest files 7 rc 0 secs .068651338 num-census: 7 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+HOME test-fixtures files 7 rows 0
+RUN test-hosts.rest files 2 rc 0 secs .168804226 num-census: 2 files · 11 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 11 · byte 0 · hint 0 · declare 0 · hash 0
+HOME test-hosts files 2 rows 11
+RUN test-kernels.big1 files 1 rc 0 secs 9.739109855 num-census: 1 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+RUN test-kernels.rest files 4 rc 0 secs 5.605283283 num-census: 4 files · 3 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 3 · byte 0 · hint 0 · declare 0 · hash 0
+HOME test-kernels files 5 rows 3
+RUN test-veil.rest files 22 rc 0 secs 2.099768337 num-census: 22 files · 197 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 3 · class 4 · print 0 · text 157 · byte 33 · hint 0 · declare 0 · hash 0
+HOME test-veil files 22 rows 197
+RUN test-vs.rest files 21 rc 0 secs 2.177210573 num-census: 21 files · 250 sites · div 7 · bits 9 · toint32 0 · wide 3 · ovf 3 · eq 4 · class 38 · print 5 · text 172 · byte 4 · hint 0 · declare 0 · hash 5
+HOME test-vs files 21 rows 250
+RUN test-vs-e-new.rest files 1 rc 0 secs .112640744 num-census: 1 files · 8 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 4 · text 4 · byte 0 · hint 0 · declare 0 · hash 0
+HOME test-vs-e-new files 1 rows 8
+RUN test-xfail.rest files 14 rc 0 secs .481080037 num-census: 14 files · 66 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 1 · eq 0 · class 0 · print 0 · text 64 · byte 0 · hint 0 · declare 1 · hash 0
+HOME test-xfail files 14 rows 66
+RUN toolchain.rest files 80 rc 0 secs 15.351637175 num-census: 80 files · 2849 sites · div 9 · bits 104 · toint32 17 · wide 1 · ovf 4 · eq 0 · class 56 · print 45 · text 2593 · byte 20 · hint 0 · declare 0 · hash 0
+HOME toolchain files 80 rows 2849
+RUN vendor.rest files 1 rc 0 secs .155354910 num-census: 1 files · 0 sites · div 0 · bits 0 · toint32 0 · wide 0 · ovf 0 · eq 0 · class 0 · print 0 · text 0 · byte 0 · hint 0 · declare 0 · hash 0
+HOME vendor files 1 rows 0
+DONE 10:06:58 PM ET

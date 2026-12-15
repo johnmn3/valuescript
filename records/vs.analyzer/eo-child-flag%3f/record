@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/eo-child-flag?
+source src/vs/analyzer.vs
+span sha256:75017b6ea0a8467aa8da2429114dc6843deda3e11292784ea18f0b86bf9a379b 209
+module fn fn.wasm sha256:5ec2f9e020a9f87b1859871a2b00858df9c2cbd8e32d615bfecbcb6245f0be85 948 kind=1
+leaf fn 0 "vs.analyzer/eo-rch"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+leaf fn 4 "count"
+leaf fn 5 "vs.analyzer/eo-rf"
+leaf fn 6 "values-equal"
+inline vs.analyzer/eo-flag?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

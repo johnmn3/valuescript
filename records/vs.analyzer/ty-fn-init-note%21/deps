@@ -1,8 +1,6 @@
-conj
-disj
+deref
+reset!
 vs.analyzer/ty-fn-init-names
-vs.core/prog-h-state-swap-stmt3
-vs.core/rt-win-open
-vs.core/rt-win-q1
-vs.core/rt-win-q2
+vs.analyzer/ty-name-add
+vs.analyzer/ty-name-drop
 vs.macros/defn-core

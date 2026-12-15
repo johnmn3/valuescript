@@ -3,7 +3,6 @@ name vs.cost.axioms/raw
 source src/vs/cost/axioms.vs
 span sha256:ce6a918aa372eb218c1b622d0a804b3f6498bac04a5365f4037de88510650cce 213
 module fn fn.wasm sha256:eadfeef9105537c8638292a4fe7d71adfd0e55fd736e129ed33061ce307e9ba9 519 kind=1
-module meta meta.wasm sha256:6997d8bc7bf8ba9955166973d3c88cc52f5001997c7c15831231279c69ec773a 890 kind=0
 leaf fn 0 "\x02:blocks"
 leaf fn 1 "\x02:c15"
 leaf fn 2 "\x02:kept"
@@ -13,26 +12,6 @@ leaf fn 5 "u7_axiom_pins_test/"
 leaf fn 6 "str"
 leaf fn 7 "\x02:why"
 leaf fn 8 "vs.core/rt-kvmap-own"
-leaf meta 0 "vs.cost.axioms/raw"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.axioms"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01raw"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a row for an op the rung emits as wasm instructions over in-flight scalars: no kernel call, nothing allocated"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01nm"
-leaf meta 12 "\x01answers"
-leaf meta 13 "\x01why"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.cost.axioms/pin
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

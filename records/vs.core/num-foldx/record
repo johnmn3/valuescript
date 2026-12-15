@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/num-foldx
+source src/vs/core.vs
+span sha256:8dcc4db08d7b6e7a5d29a67d0b3b9dc39631d02d005c5f3a1632c1813303ebaf 489
+module fn fn.wasm sha256:c8e05634e2664224591a94cdd426b550cb5eddf60c12882925d65f1f51883200 1598 kind=1
+leaf fn 0 "vs.core/rt-vcount"
+leaf fn 1 "values-equal"
+leaf fn 2 "Wrong number of args (0) passed to: "
+leaf fn 3 "-"
+leaf fn 4 "vs.core/prog--str--2"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/rt-seqat"
+leaf fn 7 "vs.core/num-negx"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/num-cast"
+leaf fn 10 "vs.core/num-addx"
+leaf fn 11 "vs.core/num-subx"
+leaf fn 12 "vs.core/num-mulx"
+inline vs.core/prog-h-cast-number
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

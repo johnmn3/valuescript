@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-agg-open-call
 source src/vs/macros.vs
-span sha256:5c406d9dc627f5eee2eec08b0e4ccb0c53c470b02d84dbf99d397f1fffc5a08d 572
-module fn fn.wasm sha256:c7314d10288ea113546f4e7af75c5deb4c005b4dd7302918c92302c486b21b8b 1621 kind=1
+span sha256:4d9610964b5fedc7837baad68844b10f53ed7777ea583bccdd332a923137cfbf 590
+module fn fn.wasm sha256:bca02cf51ae767055335bb56953e675889bf680a01cb5d2ce70e0ce184947fa4 1651 kind=1
 leaf fn 0 "open!"
 leaf fn 1 "vs.ThreadUnsafePscr"
 leaf fn 2 "vs.reader-host/sym"
@@ -15,6 +15,7 @@ leaf fn 8 "vs.form-runtime/isVector"
 leaf fn 9 "vs.form-runtime/isList"
 leaf fn 10 "vs.form-runtime/formCount"
 leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "vs.macros/-agg-mode-word"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-agg-pscr

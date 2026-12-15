@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-box
 source src/vs/jit_wasm.vs
 span sha256:f8cf678e943c8e3ba7171e9513d2ad5f7fa213094a461e8a1607e0f501ddc7f7 170
-module fn fn.wasm sha256:ec06f55c14d8ad850956fac324cd86ee0df573e0734270cdf5cb065818ceeccd 1607 kind=1
+module fn fn.wasm sha256:9b492c7a429f306d721f16e1641588c89d656b7ed4274dc131bc5c518a2e418c 1212 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "w5-emit-box-local (double)"
 leaf fn 2 "w5-emit-box-local (long)"
@@ -19,12 +19,10 @@ leaf fn 12 "vs.core/rt-kvmap-own"
 leaf fn 13 "ex-info"
 leaf fn 14 "throw-error"
 leaf fn 15 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 17 "vs.core/rt-drop-own"
-leaf fn 18 "vs.jit-wasm/w6-mt-host"
-leaf fn 19 "vs.jit-wasm/w5-coerce"
+leaf fn 16 "vs.jit.wasm-builder/local-get"
+leaf fn 17 "vs.jit-wasm/w6-mt-host"
+leaf fn 18 "vs.jit-wasm/w5-coerce"
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-rung-type?
-inline vs.jit.wasm-builder/local-get
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

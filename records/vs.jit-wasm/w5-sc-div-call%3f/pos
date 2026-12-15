@@ -1,0 +1,12 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 12 2 29 vs.jit-wasm/w5-rung-op
+b0+171 2 2 3 2 85
+b0+173 2 2 36 2 46
+b0+183 2 2 31 2 84 and
+b0+269 2 2 47 2 57
+b0+280 2 2 31 2 84 and
+b0+366 2 2 61 2 80 vs.jit-wasm/ir-call-argc
+b0+527 2 2 58 2 83
+b0+535 2 2 31 2 84 and
+b0+543 0 0 0 0 0

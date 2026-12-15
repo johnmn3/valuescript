@@ -1,5 +1,6 @@
 vs.macros/-acc-push
 vs.macros/-acc1
+vs.macros/-agg-mode-word
 vs.macros/-agg-pscr
 vs.macros/-fnth
 vs.macros/-list3

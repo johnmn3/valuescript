@@ -33,5 +33,4 @@ vs.macros/defn-core
 vs.macros/or-core
 vs.wasm.backend/cx-mb
 vs.wasm.backend/d-emit-as
-vs.wasm.backend/host-type
 vs.wasm.backend/lsym

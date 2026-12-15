@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-loop-at2
 source src/vs/jit_wasm.vs
 span sha256:782926b4b3e032754fc01c8e6a4dd18eed988362acb7f1537834fc74d61b037b 5682
-module fn fn.wasm sha256:a5497646ad5f433ca6a813ce8fd36a33b8d6548e2e7cbe4c438e89f3cd9c1b4f 27865 kind=1
+module fn fn.wasm sha256:39c48c9a5a93da65a6882d2b04b5f86d45ddcf406c2f2353345965881f948fa6 26015 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "vs.jit-wasm/w5-unboxed-def"
 leaf fn 2 "lookup-value"
@@ -45,24 +45,28 @@ leaf fn 38 "vs.jit-wasm/w5-scb"
 leaf fn 39 "vs.jit-wasm/w5-ah-base"
 leaf fn 40 "vs.jit-wasm/w5-ah-k"
 leaf fn 41 "vs.jit-wasm/w5-emit-sc-open-for"
-leaf fn 42 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 43 "vs.core/rt-drop-own"
-leaf fn 44 "vs.jit-wasm/emit-gap"
-leaf fn 45 "nth"
-leaf fn 46 "vs.jit-wasm/windex"
+leaf fn 42 "vs.jit.wasm-builder/local-get"
+leaf fn 43 "vs.jit-wasm/emit-gap"
+leaf fn 44 "nth"
+leaf fn 45 "vs.jit-wasm/windex"
+leaf fn 46 "vs.jit.wasm-builder/local-set"
 leaf fn 47 "vs.jit-wasm/w5-env-put"
 leaf fn 48 "vs.jit-wasm/w5-emit-rung"
 leaf fn 49 "vs.jit-wasm/w5-emit-as-boxed"
 leaf fn 50 "vs.jit-wasm/w5-hold-loop-slot?"
-leaf fn 51 "\x02:ok"
-leaf fn 52 "vs.jit-wasm/w5-emit-sc-close-neutral"
-leaf fn 53 "vs.jit-wasm/w5-emit-cx-keep-ps"
-leaf fn 54 "vs.jit-wasm/w5-emit-rel-neutral"
-leaf fn 55 "vs.jit-wasm/w6-valtype"
-leaf fn 56 "vs.jit-wasm/w5-sc-open-loop?"
-leaf fn 57 "identity"
-leaf fn 58 "vs.jit-wasm/w5-cx-marks"
-leaf fn 59 "vs.jit-wasm/w5-emit-tail"
+leaf fn 51 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 52 "\x02:ok"
+leaf fn 53 "vs.jit.wasm-builder/i32-const"
+leaf fn 54 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 55 "vs.jit-wasm/w5-emit-cx-keep-ps"
+leaf fn 56 "vs.core/rt-drop-own"
+leaf fn 57 "vs.jit-wasm/w6-valtype"
+leaf fn 58 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 59 "vs.jit-wasm/w5-sc-open-loop?"
+leaf fn 60 "identity"
+leaf fn 61 "vs.jit-wasm/w5-cx-marks"
+leaf fn 62 "vs.jit-wasm/w5-emit-tail"
+leaf fn 63 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
@@ -72,6 +76,8 @@ inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-cx-env
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-hold
+inline vs.jit-wasm/w5-emit-rel-neutral
+inline vs.jit-wasm/w5-emit-sc-close-neutral
 inline vs.jit-wasm/w5-hold-fi
 inline vs.jit-wasm/w5-hold-loop-env
 inline vs.jit-wasm/w5-hold-loop-id
@@ -83,8 +89,5 @@ inline vs.jit-wasm/w5-sc-depth
 inline vs.jit-wasm/w5-sc-loop-env
 inline vs.jit-wasm/w5-sc-open-env
 inline vs.jit-wasm/w5-unboxed-refuse!
-inline vs.jit.wasm-builder/local-get
-inline vs.jit.wasm-builder/local-set
-inline vs.jit.wasm-builder/wasm-buffer-end
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

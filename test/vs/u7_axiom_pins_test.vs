@@ -238,12 +238,39 @@
     (is (= [3] (mapv first (:classes long-branch))) "a box, class 3")
     (is (= 0 (:blocks heap-branch)) (pr-str heap-branch))))
 
+;; σ (§3 step 9, §7 Q1): what a definition's own module runs, read from the meter (vs.cost.pin/spent). A definition is
+;; metered when its certificate bounds σ; these two have one because each declares a σ claim (generous: what is pinned
+;; here is the ROW, against the measurement). Each is called through a fn value read at run time, so no caller inlines it.
+(defn ^{:sigma '(<= (+ 1000 (* 100 n)))} trips [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))
+(defn ^{:sigma '(<= 1000)} one-node [x] x)
+
+(deftest sigma-node
+  ;; a trip of `trips` is 10 charges of the row: its test (3 nodes), its recur and the recur's arguments (6), and the
+  ;; trip's own; 1,000 more trips spend at most 10,000 of them
+  (let [w (:sigma (axioms/row "sigma/node" []))
+        f (nth [trips] 0)
+        s (fn [n] (pin/spent (fn [] (f n))))
+        d (- (s 2000) (s 1000))]
+    (is (<= d (* 1000 10 w)) (str d " over 1,000 trips"))
+    (is (pos? d) "a trip spends σ: the measurement sees it")
+    (is (= (s 1000) (s 1000)) "a call's σ is the same every time")))
+
+(deftest sigma-entry
+  ;; one call of a definition of one node: the entry's row and that node's
+  (let [e (:sigma (axioms/row "sigma/entry" []))
+        w (:sigma (axioms/row "sigma/node" []))
+        f (nth [one-node] 0)
+        m (pin/spent (fn [] (f 5)))]
+    (is (<= m (+ e w)) (str m))
+    (is (pos? m) "a call spends σ: the measurement sees it")))
+
 ;; ── the table and this file name each other ─────────────────────────────────────────────────────────────────────
 (def pinned
   ["vector-empty" "conj-any-raw" "conj-any-box" "conj-any-any" "count-any" "fn-closure"
    "lt-raw" "gt-raw" "le-raw" "ge-raw" "add-raw" "sub-raw" "mul-raw" "inc-raw" "dec-raw" "quot-raw" "rem-raw"
    "bit-and-raw" "bit-or-raw" "bit-xor-raw"
-   "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"])
+   "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"
+   "sigma-node" "sigma-entry"])
 
 (deftest every-row-is-pinned-here
   (is (= (set (map (fn [[_ row]] (:pin row)) axioms/rows))

@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/num-decx-name
+source src/vs/analyzer.vs
+span sha256:e1548aad1ab18f9d43e9d4d1296c7cfc90a7e62f0e01ea26a24115e33bf5e3c6 51
+module value value.wasm sha256:a41b5f2bc977a7ce1f4203400b87d5dee9d1873a4601b7a8e6fc5f77d5b1252b 366 kind=2
+leaf value 0 "vs.core/num-decx "
+leaf value 1 "subs"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

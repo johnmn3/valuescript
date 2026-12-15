@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-test?
 source src/vs/jit_wasm.vs
-span sha256:2a54a3573d99f46a09efb5e5b3ff4b5e0e2032849192814ad6a9203cf2c4055d 706
-module fn fn.wasm sha256:b9dd12a08fb9a4f5dd9b81973c052792ad70499d14c9087cbb4b2f84f276f018 2986 kind=1
+span sha256:f87f0e151d6126dab5eaa1d8d06fe2316f220e4e369b8a932a97bcb3ea3e60e3 1560
+module fn fn.wasm sha256:693d9ab808f23e34c0dc19de42ca49a9b1a60fc76d0cb2ec4152c8fa5bf304e7 3904 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/uni-callee-name"
@@ -15,8 +15,12 @@ leaf fn 8 "vs.jit-wasm/w5-rung-intfold?"
 leaf fn 9 "greater-or-equal"
 leaf fn 10 "less-or-equal"
 leaf fn 11 "vs.jit-wasm/w5-rung-mt"
+leaf fn 12 "less-than"
+leaf fn 13 "vs.jit-wasm/w5-value-mt"
+leaf fn 14 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-door-operand?
 inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-op
 layout value

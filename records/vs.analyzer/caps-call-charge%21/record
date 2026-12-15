@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/caps-call-charge!
+source src/vs/analyzer.vs
+span sha256:bf94ccb44c353d76234f30090add982a52073ca48924466cb4b799acce63f235 832
+module fn fn.wasm sha256:24fc88945c0241bdfa806b3c280fc5c42466389386ff134d52323a260ed02672 2364 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/eo-ns"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.analyzer/f1-qname"
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "clojure.core/"
+leaf fn 8 "vs.host/op!"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.host/value!"
+leaf fn 11 "vs.analyzer/caps-frame-family"
+leaf fn 12 "vs.analyzer/caps-frame-csv"
+leaf fn 13 "vs.analyzer/eo-self"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.analyzer/caps-csv-add!"
+leaf fn 16 "\x0a"
+leaf fn 17 "\x0aeval"
+leaf fn 18 "\x0aload-string"
+leaf fn 19 "\x0aload-file"
+leaf fn 20 "vsx:eval"
+leaf fn 21 "vs.analyzer/caps-label-of"
+inline vs.analyzer/caps-key
+inline vs.analyzer/caps-path-to
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

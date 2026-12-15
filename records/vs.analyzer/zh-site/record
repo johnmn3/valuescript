@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-site
 source src/vs/analyzer.vs
-span sha256:2853290f29dc22754e9e3df8c78101d7525ef8eba4680fc0a90fbc9c89ff2ca5 1045
-module fn fn.wasm sha256:31b244f43c0a793e40bdf890704c98c25d083272e5ef8eb8244c5fc825e2ddf7 3076 kind=1
+span sha256:6a13ea8a25fd761bd9a6c19ccc04bbd3ffe6c4cbdd8883d152805d0b13792eb7 1796
+module fn fn.wasm sha256:731349a30d7e04f319c2b207f0e7eff1dd206759206ba62ce0597bb8312477b3 4619 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -10,24 +10,34 @@ leaf fn 3 "reduce-kv"
 leaf fn 4 "vs.analyzer/f1-core-head?"
 leaf fn 5 "reduce"
 leaf fn 6 "vs.analyzer/form-set?"
-leaf fn 7 "vs.analyzer/zh-site-vars"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "reset!"
-leaf fn 11 "vs.analyzer/zh-step"
-leaf fn 12 "vs.analyzer/zh-walk"
-leaf fn 13 "persistent!"
-leaf fn 14 "clojure.core"
-leaf fn 15 "vs.reader-host/sym"
-leaf fn 16 "transient"
-leaf fn 17 "vs.analyzer/accumulator-2"
-leaf fn 18 "vs.analyzer/make-list"
-leaf fn 19 "vs.analyzer/accumulator-4"
-leaf fn 20 "var"
-leaf fn 21 "vs.analyzer/zh-guard"
+leaf fn 7 "vs.analyzer/zh-fresh-call?"
+leaf fn 8 "vs.analyzer/zh-n"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "reset!"
+leaf fn 12 "zh__seed"
+leaf fn 13 "str"
+leaf fn 14 "vs.reader-host/sym"
+leaf fn 15 "vs.analyzer/accumulator-4"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "vs.analyzer/zh-site-vars"
+leaf fn 18 "vs.analyzer/zh-step"
+leaf fn 19 "vs.analyzer/zh-walk"
+leaf fn 20 "persistent!"
+leaf fn 21 "clojure.core"
+leaf fn 22 "transient"
+leaf fn 23 "vs.analyzer/accumulator-2"
+leaf fn 24 "var"
+leaf fn 25 "vs.analyzer/zh-guard"
+leaf fn 26 "let"
+leaf fn 27 "vs.analyzer/make-vector"
+leaf fn 28 "if"
+leaf fn 29 "vs.analyzer/zh-seed-test"
+leaf fn 30 "vs.analyzer/accumulator-3"
 inline vs.analyzer/zh-empty-lit?
 inline vs.analyzer/zh-fallback-reduce
 inline vs.analyzer/zh-l
+inline vs.analyzer/zh-seed-sym
 inline vs.analyzer/zh-sym
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

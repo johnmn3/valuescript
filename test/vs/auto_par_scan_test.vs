@@ -62,9 +62,13 @@
 (defn caught [thunk] (try (thunk) (catch :default e (str "threw " (ex-message e)))))
 
 (deftest overflow-answers-as-serial
-  (testing "an overflowing sum throws Clojure's exception, exactly as the serial reduce"
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): a long sum past the range wraps, the wasm
+  ;; instruction's answer (a wrapped sum is the same under any grouping); a program compiled with --long-overflow throw
+  ;; throws "long overflow". Before: "threw integer overflow" in every program
+  (testing "an overflowing sum answers exactly as the serial reduce: wrapped, or Clojure's exception under :throw"
     (is (= (caught #(no-fuse (reduce + 0 big))) (caught #(reduce + 0 big))))
-    (is (= "threw integer overflow" (caught #(reduce + 0 big)))))
+    (is (= (if (= :throw (vs.core/long-overflow-mode)) "threw long overflow" -9223372036854775808)
+           (caught #(reduce + 0 big)))))
   (testing "a sum whose regrouping would overflow in a slice answers the serial value (the slice deopts, the site
   reruns)"
     (is (= (no-fuse (reduce + 0 transient-big)) (reduce + 0 transient-big))))

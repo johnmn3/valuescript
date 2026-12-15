@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/num-decx
+source src/vs/core.vs
+span sha256:fd7da3fb668ce0d8850153d7fc7c711b13fec36e2f8a6b3ffdd66365adc1858f 34
+module fn fn.wasm sha256:9527b2815ddb679d8948ded984aff91bc8f29c893a0df1a6b52db993162f89a4 351 kind=1
+leaf fn 0 "vs.core/num-subx"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

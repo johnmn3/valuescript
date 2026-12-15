@@ -130,6 +130,25 @@
     (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["js/Date.now"] []) [(row "fixture.pure/g" "base")])))
                  "reaches wasi:clocks/wall-clock"))
     (is (string? (cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["js/Array.isArray"] []) [(row "fixture.pure/g" "base")]))))
+  (testing "the names the hand table missed (type-system unit 4, step 1; vs.toolchain.caps): each is a reach, refused for fixture/pure"
+    ;; MEASURED before (main 118cc688a50): release.vs's host-names had none of these and its strict prefixes were
+    ;; System/ and wasi/ only, so each of these deltas was CUT, its record's reach #{}
+    (doseq [[leaf capn] [["slurp" "wasi:filesystem/preopens"] ["spit" "wasi:filesystem/preopens"]
+                         ["Thread/sleep" "wasi:clocks/monotonic-clock"] ["sleep" "wasi:clocks/monotonic-clock"]
+                         ["wasi/pread!" "wasi:filesystem/types"] ["wasi/fd-ready?" "wasi:clocks/monotonic-clock"]
+                         ["vs.core/rt-write" "wasi:cli/stderr"] ["*command-line-args*" "wasi:cli/environment"]
+                         ["vs.cap/get-environment" "wasi:cli/environment"]]]
+      (let [m (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" [leaf] []) [(row "fixture.pure/g" "base")])))]
+        (is (has-sub m (str "reaches " capn " outside its caps")) leaf)
+        (is (has-sub m (str "fixture.pure/f -> fixture.pure/g -> " leaf)) leaf))))
+  (testing "a name under Thread/ or mmap/, or a wasi/ name the kernel does not export, is unknown: refused, never passed"
+    (doseq [leaf ["Thread/interrupt" "mmap/unmap!" "wasi/fd-write" "wasi/ensure-dir"]]
+      (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" [leaf] []) [(row "fixture.pure/g" "base")])))
+                   (str "names host-bound " leaf ", which the host-name table does not map (unknown = refused)"))
+          leaf)))
+  (testing "an mmap/ row the kernel exports is raw memory: a constraint label, no registry capability, so it is cut; so is a declared-pure row"
+    (is (string? (cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["mmap/i32"] []) [(row "fixture.pure/g" "base")])))
+    (is (string? (cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["wasi/close"] []) [(row "fixture.pure/g" "base")]))))
   (testing "a delta within its caps is accepted and carries its verdict"
     (is (= {:ok true :checked 2 :against (rel/bundle-sha bundle)} (get-in d1m [:im :cap-verdict])))))
 
@@ -186,6 +205,73 @@
                                  :fetched? true :image? false})]
       (is (= 0 (:checked r)))
       (is (nil? (:image r))))))
+
+;; A CAPS CHANGE (type-system unit 4, step 1): the reviewed edit (rel/edit-bundle), its rows (rel/cap-change-rows) and the
+;; manifest they move (rel/with-cap-changes). Before: cap-change-refusals checked for a row and nothing wrote one.
+(deftest a-caps-change-is-an-edit-and-its-rows
+  (let [env "wasi:cli/environment" clock "wasi:clocks/wall-clock"
+        b2 (rel/edit-bundle bundle {"fixture/pure" {:add #{env}}})
+        old (manifest [])
+        new (rel/with-cap-changes old bundle b2 "reviewer" "fixture.pure/f may read the environment")]
+    (testing "the edit moves the named library only, and the manifest moves with one row saying what, who and why"
+      (is (= #{env} (get-in b2 ["fixture/pure" :caps])))
+      (is (= (dissoc bundle "fixture/pure") (dissoc b2 "fixture/pure")))
+      (is (= {:bundle (rel/bundle-sha b2) :libs (rel/lib-shas b2)} (:caps new)))
+      (is (= [{:at "0.9.4" :library "fixture/pure" :from (get (rel/lib-shas bundle) "fixture/pure") :to (get (rel/lib-shas b2) "fixture/pure")
+               :added #{env} :removed #{} :by "reviewer" :why "fixture.pure/f may read the environment"}]
+             (:cap-changes new)))
+      (is (map? (rel/check-manifest new))))
+    (testing "the moved release hydrates over the installed one, and the widened library's delta is now cut"
+      (is (map? (rel/verify-release {:manifest new :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2})))
+      (is (string? (rel/cut-delta {:base base-sha :parent base-sha :library "fixture/pure" :owner-grants #{} :base-ents base-ents :prior []
+                                   :bundle b2 :ents unauth-ents :rows [(row "fixture.pure/f" "base")]}))))
+    (testing "a second move appends; a machine two moves behind is led through both rows, and not through one alone"
+      (let [b3 (rel/edit-bundle b2 {"fixture/pure" {:add #{clock}}})
+            m3 (rel/with-cap-changes new b2 b3 "reviewer" "fixture.pure/f may read the clock")]
+        (is (= 2 (count (:cap-changes m3))))
+        (is (= (:cap-changes new) (vec (take 1 (:cap-changes m3)))) "append-only")
+        (is (= [] (rel/cap-change-refusals old m3)))
+        (is (= [] (rel/cap-change-refusals new m3)))
+        (is (= ["fixture/pure"] (rel/cap-change-refusals old (update m3 :cap-changes (fn [rs] (vec (drop 1 rs)))))))
+        (is (map? (rel/verify-release {:manifest m3 :installed old :base-bytes base-bytes :delta-bytes [] :bundle b3})))))
+    (testing "narrowing is an edit too: a removed capability is in its row"
+      (let [b1 (rel/edit-bundle b2 {"fixture/pure" {:remove #{env}}})]
+        (is (= bundle b1))
+        (is (= [#{} #{env}] ((juxt :added :removed) (first (rel/cap-change-rows b2 b1 "0.9.4" "reviewer" "no longer read"))))))))
+  (testing "a library the bundle does not hold is created by an edit naming its namespaces; its row's :from is nil"
+    (let [out "wasi:cli/stdout"
+          b2 (rel/edit-bundle bundle {"fixture/new" {:namespaces #{"fixture.new"} :add #{out}}
+                                      "fixture/bare" {:namespaces #{"fixture.bare"}}})
+          old (manifest [])
+          m2 (rel/with-cap-changes old bundle b2 "reviewer" "fixture.new had no caps file")]
+      (is (= {:library "fixture/new" :namespaces #{"fixture.new"} :caps #{out} :dynamic false} (get b2 "fixture/new")))
+      (is (= {:library "fixture/bare" :namespaces #{"fixture.bare"} :caps #{} :dynamic false} (get b2 "fixture/bare")))
+      (is (= bundle (dissoc b2 "fixture/new" "fixture/bare")))
+      (is (= ["fixture/new" "fixture/bare"] [(rel/library-of b2 "fixture.new") (rel/library-of b2 "fixture.bare")]))
+      (is (= [["fixture/bare" nil #{}] ["fixture/new" nil #{out}]] (mapv (juxt :library :from :added) (:cap-changes m2))))
+      (is (= [] (rel/cap-change-refusals old m2)))
+      (is (map? (rel/verify-release {:manifest m2 :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2})))))
+  (testing "an edit row that does nothing is a stale row: refused by name"
+    (doseq [[e sub] [[{"fixture/none" {:add #{"wasi:cli/exit"}}} "caps edit fixture/none: no such library"]
+                     [{"fixture/x" {:namespaces #{"fixture.pure"}}} "caps edit fixture/x: fixture.pure is already a namespace of library fixture/pure"]
+                     [{"fixture/x" {:namespaces #{}}} "caps edit fixture/x: :namespaces #{} is not a non-empty set"]
+                     [{"fixture/x" {:namespaces ["fixture.x"]}} "is not a non-empty set of namespace names"]
+                     [{"fixture/x" {:namespaces #{"fixture.x"} :remove #{"wasi:cli/exit"}}} "a new library has no capability to :remove"]
+                     [{"fixture/pure" {:namespaces #{"fixture.more"}}} "caps edit fixture/pure: an existing library's :namespaces do not move"]
+                     [{"fixture/env" {:add #{"wasi:cli/environment"}}} "caps edit fixture/env: already has wasi:cli/environment"]
+                     [{"fixture/pure" {:remove #{"wasi:cli/exit"}}} "caps edit fixture/pure: does not have wasi:cli/exit"]
+                     [{"fixture/pure" {:add #{"wasi:nope/nope"}}} "wasi:nope/nope is not a registry capability"]
+                     [{"fixture/pure" {:dynamic false}} ":dynamic is already false"]
+                     [{"fixture/pure" {}} "is not a map of :add, :remove, :dynamic"]
+                     [{"fixture/pure" {:caps #{"wasi:cli/exit"}}} "is not a map of :add, :remove, :dynamic"]]]
+      (is (has-sub (ex-message (thrown #(rel/edit-bundle bundle e))) sub) (pr-str e))))
+  (testing "a caps change is refused without its reviewer and reason, from a bundle the manifest does not pin, and when nothing moved"
+    (let [b2 (rel/edit-bundle bundle {"fixture/pure" {:add #{"wasi:cli/exit"}}})]
+      (is (has-sub (ex-message (thrown #(rel/with-cap-changes (manifest []) bundle b2 "" "why"))) ":by and :why are blank"))
+      (is (has-sub (ex-message (thrown #(rel/with-cap-changes (manifest []) bundle b2 "who" " "))) ":by and :why are blank"))
+      (is (has-sub (ex-message (thrown #(rel/with-cap-changes (manifest []) b2 bundle "who" "why"))) "is not the one RELEASE.edn pins"))
+      (is (has-sub (ex-message (thrown #(rel/with-cap-changes (manifest []) bundle bundle "who" "why"))) "no library's caps entry moved"))
+      (is (has-sub (ex-message (thrown #(rel/cap-change-rows bundle (dissoc b2 "vs/core") "0.9.4" "who" "why"))) "library vs/core is gone")))))
 
 (deftest manifest-rules
   (testing "a :version that the base and chain do not spell is refused"

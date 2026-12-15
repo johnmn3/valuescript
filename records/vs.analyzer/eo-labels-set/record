@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/eo-labels-set
+source src/vs/analyzer.vs
+span sha256:475a7532ccfe547d39cbcb16f381c004f4c835778b2c469f7214f1bf46bc9052 175
+module fn fn.wasm sha256:7a64f1eafa2d9335f8294a0d751c841eb0764046a37aac4ea76b26f0c58338e9 2591 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
+leaf fn 1 "values-equal"
+leaf fn 2 "alloc"
+leaf fn 3 "read-cell"
+leaf fn 4 "write-cell"
+leaf fn 5 "throw"
+leaf fn 6 "io"
+leaf fn 7 "spawn"
+leaf fn 8 "any"
+leaf fn 9 "keyword"
+leaf fn 10 "vs.core/rt-set-assoc"
+inline vs.analyzer/eo-has?
+inline vs.analyzer/eo-label-bit
+inline vs.analyzer/eo-label-name
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

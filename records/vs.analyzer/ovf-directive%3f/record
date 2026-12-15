@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ovf-directive?
+source src/vs/analyzer.vs
+span sha256:943736a10d8ace04c49f1900b3c28477a020e486a5c5c506e1535c731d366b9e 140
+module fn fn.wasm sha256:fd527f3dab21e80e44b63af6383d15d67f022b7b83a807425a0725e9711734d1 745 kind=1
+leaf fn 0 "--vs-long-overflow"
+leaf fn 1 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

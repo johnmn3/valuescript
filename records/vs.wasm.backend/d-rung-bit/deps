@@ -1,6 +1,10 @@
+<
+<=
 =
+inc
 vs.compiler-utils/dsl-list3
 vs.jit-wasm/call-arg
+vs.jit-wasm/ir-call-argc
 vs.macros/cond-core
 vs.macros/defn-core
 vs.wasm.backend/d-bit-operand

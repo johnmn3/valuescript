@@ -1,0 +1,11 @@
+<
+count
+deref
+str
+vs.analyzer/esc-fallback
+vs.analyzer/esc-guard
+vs.analyzer/esc-guard-heads
+vs.analyzer/esc-guard-ixs
+vs.analyzer/esc-trace!
+vs.analyzer/esc-trace?
+vs.macros/defn-core

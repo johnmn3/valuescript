@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog--vs-core--num-mulx--&
+source src/vs/core.vs
+span sha256:ac506d5805616021847f2ad2f294521c18a121ca21fde752a80c734456c0fa02 53
+module fn fn.wasm sha256:2b2d7148905e0dd6ebc38e1bfcfe32a3c9dca573a73537153a6f044e25694aec 352 kind=1
+leaf fn 0 "vs.core/num-foldx"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
++
+<
+=
+count
+deref
+nth
+vs.analyzer/eo-cell-unt!
+vs.analyzer/eo-flag?
+vs.analyzer/eo-rch
+vs.analyzer/eo-rk
+vs.analyzer/eo-rm
+vs.analyzer/eo-settle-round!
+vs.macros/defn-core

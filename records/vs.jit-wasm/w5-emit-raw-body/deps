@@ -13,6 +13,7 @@ vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-local-decls
 vs.jit-wasm/w5-emit-sc-close-all
 vs.jit-wasm/w5-emit-sc-open-for
+vs.jit-wasm/w5-fr-at
 vs.jit-wasm/w5-guard-has?
 vs.jit-wasm/w5-guard-k
 vs.jit-wasm/w5-guard-mask

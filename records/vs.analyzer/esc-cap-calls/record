@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/esc-cap-calls
+source src/vs/analyzer.vs
+span sha256:510fa79774d784de8ebfb1275a26a1d543abb7d8fa735ded9a807d4a3b78cc2f 1216
+module fn fn.wasm sha256:ea318547901e437d12223898968add3092c5f32180e05cb89faf53b96ad66c76 3417 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer-scope/nsc-name"
+leaf fn 3 "values-equal"
+leaf fn 4 "quote"
+leaf fn 5 "syntax-quote"
+leaf fn 6 "count"
+leaf fn 7 "nth"
+leaf fn 8 "vs.analyzer/esc-cap-callee!"
+leaf fn 9 "vs.analyzer/esc-cap-calls"
+leaf fn 10 "vs.analyzer/form-set?"
+inline vs.analyzer/esc-bare-name
+inline vs.analyzer/esc-name-in?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

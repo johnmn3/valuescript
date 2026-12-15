@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog--vs-core--byte-subs--2
+source src/vs/core.vs
+span sha256:4dfacabe4bf2806da80a9953d4eed2a50fc5a3543ea059b5a0c45dab6fdf75b4 104
+module fn fn.wasm sha256:8ac92b111f0298553b67214f576690b7e2bfae128127531a50602cbf40fbd0d8 508 kind=1
+leaf fn 0 "vs.core/rt-strlen"
+leaf fn 1 "vs.core/rt-ssub"
+inline vs.core/prog-h-byte-clamp
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

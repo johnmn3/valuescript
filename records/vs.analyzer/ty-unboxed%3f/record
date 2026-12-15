@@ -1,11 +1,14 @@
 vs-record 1
 name vs.analyzer/ty-unboxed?
 source src/vs/analyzer.vs
-span sha256:086ff32788b2c3454692c30ef7a78ae3edcba7a35a06a280c0f420d7fb184872 63
-module fn fn.wasm sha256:3cb0e719d6cf401921f4eb1aaa73512093eaac422a37fb01805f3f2b637da1dc 413 kind=1
+span sha256:abb180fb9cf36131739c2e09acf55832c489d6ca61ce39e222a1863d7a42e142 65
+module fn fn.wasm sha256:af8fbe55406b3d07479e8cf0922325c4afb32923c613922ad060150b1eee5b3a 683 kind=1
 leaf fn 0 "vs.analyzer/ty-unboxed-names"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "contains?"
-layout none
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "values-equal"
+inline vs.analyzer/ty-name-in?
+layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

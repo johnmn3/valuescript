@@ -7,7 +7,6 @@ module clo-bba5e7b0d0f2ffa5 clo-bba5e7b0d0f2ffa5.wasm sha256:7262115e35498fb985b
 module clo-5f6c710e46aea514 clo-5f6c710e46aea514.wasm sha256:c6544c26825be67555b82bb007cd11f3f25a725282df566260155124658b3e2c 392 kind=1 cid=clo-5f6c710e46aea514 capc=1 argc=1
 module clo-4e335373cbc54c40 clo-4e335373cbc54c40.wasm sha256:44020ad1d49ac222c48d1e445e995d8b202edf6ff532d2a6db9f18134b8b4147 542 kind=1 cid=clo-4e335373cbc54c40 capc=2 argc=1
 module clo-f0726bdf2e70ca72 clo-f0726bdf2e70ca72.wasm sha256:6b9df173d4a4fb5559248f1a338108b813fb3f242ff5485d0f851a9497d8cd30 601 kind=1 cid=clo-f0726bdf2e70ca72 capc=0 argc=1
-module meta meta.wasm sha256:d93f9fc43cf862744cb7364af2ebff321278c491f80dc62af047a563c13b18d6 898 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vector"
 leaf fn 2 "identity"
@@ -74,27 +73,6 @@ leaf clo-f0726bdf2e70ca72 5 "\x02:node"
 leaf clo-f0726bdf2e70ca72 6 "second"
 leaf clo-f0726bdf2e70ca72 7 "vs.core/rt-kvmap-own"
 leaf clo-f0726bdf2e70ca72 8 "throw-error"
-leaf meta 0 "vs.cost.infer/pass"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pass"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "one resource's constraints over the definition, solved: {:rows :sol :vars} or {:none reason :node n}"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01res"
-leaf meta 12 "\x01cir"
-leaf meta 13 "\x01table"
-leaf meta 14 "\x01callees"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/lf-zero?
 inline vs.cost.infer/none!
 layout value

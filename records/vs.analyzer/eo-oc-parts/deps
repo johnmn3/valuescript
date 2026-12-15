@@ -1,0 +1,15 @@
+deref
+form-nth
+nil?
+str
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-name
+vs.analyzer/agg-defs
+vs.analyzer/eo-bare-sym-name
+vs.analyzer/eo-borrowed-at?
+vs.analyzer/eo-defn-parts
+vs.analyzer/f6-direct-def-ent
+vs.analyzer/f6-direct-flag?
+vs.analyzer/zh-param-at
+vs.macros/defn-core
+vs.macros/or-core

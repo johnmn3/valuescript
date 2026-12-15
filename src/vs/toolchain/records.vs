@@ -1202,7 +1202,8 @@
   ["src/vs/reader.vs" "src/vs/ir.vs" "src/vs/analyzer_scope.vs" "src/vs/macros.vs" "src/vs/analyzer.vs" "src/vs/core.vs"
    "src/vs/jit/wasm_numtype.vs" "src/vs/jit/wasm_builder.vs" "src/vs/jit_wasm.vs" "src/vs/jit/runtime_abi.vs"
    "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"
-   "src/vs/toolchain/sha256.vs" "src/vs/meter/schedule.vs" "src/vs/cost/axioms.vs" "src/vs/cost/infer.vs"])   ;; U7 step 5: the analyzer's claim hook calls vs.cost.infer
+   "src/vs/toolchain/sha256.vs" "src/vs/meter/schedule.vs" "src/vs/cost/axioms.vs" "src/vs/cost/infer.vs"
+   "src/vs/toolchain/meter.vs"])   ;; U7 step 5: the analyzer's claim hook calls vs.cost.infer; step 9: vs.jit-wasm/def-meter! calls vs.toolchain.meter
 
 (defn cohost-order
   "toolchain/cohost-closure.txt: the cohost family, corpus after src/vs's files (K6: the default core's own records)"
@@ -1522,6 +1523,16 @@
         (let [e (line-end raw p n)]
           (recur (inc e) (if (or (at? raw p "typed ") (at? raw p "typed-call ")) (conj out (subs raw p e)) out)))))))
 
+(defn cost-callees
+  "a definition's `cost` lines -> the callees its `cost callee <qualified> <resource> <lf>` lines name, in order (U7
+   §2.6: a caller's bound is computed from these callees' bounds, so each is a dependency, as a typed-call's callee is)"
+  [ls]
+  (reduce (fn [out l]
+            (if (starts? l "cost callee ")
+              (let [i (index-of-byte l 32 12)] (conj out (if (< i 0) (subs l 12 (count l)) (subs l 12 i))))
+              out))
+          [] ls))
+
 (defn typed-call-callees
   "a definition's typed / typed-call lines -> the callees its typed-call lines name, in order"
   [ls]
@@ -1789,11 +1800,18 @@
                          (= tag "C") (let [rid (to-int (nth f 1))] (assoc st :cby (assoc (:cby st) rid (conj (get (:cby st) rid []) [(to-int (nth f 4)) (to-int (nth f 3)) (nth f 7)]))))
                          ;; TYPES AS FACTS (U1 §2.6): F <id> 0 0 0 0 0 <name> <text> — the name is field 7 up to its first space
                          (and (= tag "F") (= (count f) 8))
+                         ;; and a certificate line (U7 §2.6, §3 step 6): a `cost ` text; a `cost v1 ` head starts the name's lines
+                         ;; afresh, so a later form of the name replaces them
                          (let [x (nth f 7) i (index-of-byte x 32 0)]
-                           (if (> i 0) (assoc st :tys (assoc (:tys st) (subs x 0 i) (subs x (inc i)))) st))
+                           (if (> i 0)
+                             (let [nm (subs x 0 i) t (subs x (inc i))]
+                               (if (starts? t "cost ")
+                                 (assoc st :costs (assoc (:costs st) nm (conj (if (starts? t "cost v1 ") [] (get (:costs st) nm [])) t)))
+                                 (assoc st :tys (assoc (:tys st) nm t))))
+                             st))
                          :else st)))
-                   {:ys {} :js {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {}} rows)
-        js (:js p1) cby (:cby p1) xs (:xs p1) tys (:tys p1)
+                   {:ys {} :js {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {}} rows)
+        js (:js p1) cby (:cby p1) xs (:xs p1) tys (:tys p1) costs (:costs p1)
         ;; starts: [[rid lo hi] …] in rid order
         starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
                  (if (empty? ks) out
@@ -1913,7 +1931,7 @@
                                    units (get @late rid []))
                      ;; THE ORDER IN ITS FORM
                      grp (reduce (fn [o u]
-                                   (swap! u assoc :inline (get js (:r0 @u) []) :type (get tys (:name @u)))
+                                   (swap! u assoc :inline (get js (:r0 @u) []) :type (get tys (:name @u)) :cost (get costs (:name @u)))
                                    (swap! u assoc :typed (get (get xs (:name @u)) :lines []))
                                    (let [first-i (first (idxs-of u))
                                          key (if (and (<= lo first-i) (< first-i hi)) [:own (:form (rec first-i))] [:late])]
@@ -2104,8 +2122,13 @@
                        [(conj out role) (assoc seen role 0)])))
                  [[] {}] idxs)))
 
-(defn- record-text [name source span mods drop-hc inline seq typed type]
-  (let [offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
+;; overflow: THE OVERFLOW MODE the session compiled under, \"throw\" or nil (type-system unit N; UN-one-number-system.md
+;; §2.4a; `write --overflow=throw`). A throw record carries the line `overflow throw` — a line of the record, not a
+;; provenance line, so its digest differs from the default mode's record of the same source (vs.toolchain.session
+;; record-digest, partition-set); a default record carries no such line and is byte for byte what it was.
+(defn- record-text [name source span mods drop-hc inline seq tc type overflow]   ;; tc: [typed-lines cost-lines]
+  (let [[typed cost] tc
+        offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
         ls (concat ["vs-record 1" (cat* "name " name) (cat* "source " source)]
                    (when (some? span) [(cat* "span sha256:" (sha span) " " (str (count span)))])
                    (when (and (some? seq) (not= seq 0)) [(cat* "order " (str seq))])
@@ -2121,6 +2144,11 @@
                    ;; THE TYPED ENTRY (U2): typed / typed-call lines, sorted and deduplicated, as the inline lines
                    (sort-strs (vec (set typed)))
                    (when drop-hc ["link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member"])
+                   ;; THE RECORD CERTIFICATE (U7 §2.6, §3 step 6): the `cost` lines in the certificate's own order, after the
+                   ;; `link` line and before `layout` — inside record-digest (not provenance): a caller's bound is computed from
+                   ;; its callees', so a changed bound moves the caller's stamp
+                   cost
+                   (when (= overflow "throw") ["overflow throw"])
                    [(cat* "layout " (layout-family offs))])]
     (b/join-bytes (mapcat (fn [l] [l "\n"]) ls))))
 
@@ -2224,7 +2252,8 @@
     (let [rp (join-path d "record")
           old (read-bytes rp)
           _ (pm :w-dir)
-          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) (or (:typed m0) []) (:type m0))
+          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) [(or (:typed m0) []) (or (:cost m0) [])] (:type m0)
+                          (:overflow ctx))
           _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))
           _ (pm :w-with-minter)
@@ -2238,7 +2267,7 @@
       ;; covers the callee's record — whose typed lines and span (its summary's source) sit inside its digest — and the
       ;; records check marks the caller stale when the callee changes, as an inline line's template does
       (let [dp (join-path d "deps")
-            tcs (typed-call-callees (or (:typed m0) []))]
+            tcs (into (typed-call-callees (or (:typed m0) [])) (cost-callees (or (:cost m0) [])))]
         (if (or (some? (:deps m0)) (seq tcs))
           (write-bytes! dp (py-text (b/join-bytes (mapcat (fn [n] [n "\n"]) (sort-strs (vec (into (set (map first (or (:deps m0) []))) tcs)))))))
           (when (exists? dp) (wasi/path-unlink-file dp))))
@@ -2407,13 +2436,16 @@
                 (or (list-dir nsd) [])))))))
 
 (defn write
-  "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]:
-   the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the rest-arm names every
-   session dumped), or nil; the minter otherwise $VS_RECORDS_MINTER"
+  "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]
+   [--overflow=throw]: the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the
+   rest-arm names every session dumped), or nil; the minter otherwise $VS_RECORDS_MINTER. --overflow=throw: the session
+   compiled under `--long-overflow throw`, and each record says so (record-text)"
   [vsdir sdir out root pairs vanames-file]
   (reset! vs-dir vsdir)
   (reset! plast (System/currentTimeMillis))
-  (let [[reqsrc only forms minter]
+  (let [overflow (when (some (fn [p] (= p "--overflow=throw")) pairs) "throw")
+        pairs (vec (remove (fn [p] (starts? p "--overflow=")) pairs))
+        [reqsrc only forms minter]
         (reduce (fn [[reqsrc only forms minter] p]
                   (cond (starts? p "--only=@") [reqsrc (set (name-lines (or (read-bytes (subs p 8)) (die 1 (cat* "records: cannot read " (subs p 8)))))) forms minter]
                         (= p "--forms") [reqsrc only true minter]
@@ -2449,7 +2481,7 @@
                                 (if (contains? m src) m
                                     (let [t (read-bytes (join-path vsdir src))] (assoc m src (or (when t (ns-of t)) (basename-noext src))))))
                               {} (om-entries reqsrc)))
-        ctx {:arity arity :vanames vanames :minter minter :forms forms :stmt-ns stmt-ns :nl (atom {})
+        ctx {:arity arity :vanames vanames :minter minter :overflow overflow :forms forms :stmt-ns stmt-ns :nl (atom {})
              :touch (fn [d] (snapshot-dir! snap touched d))
              ;; records.py builds the cid table a unit; it is the session's, so once (MEASURED 2026-11-24: 16.9 s of a
              ;; 1,362-unit write rebuilt a 2,835-entry map per unit)

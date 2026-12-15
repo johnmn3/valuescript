@@ -1,0 +1,50 @@
+change	home	file	class	head	text
+gone	test-vs	test/vs/ns_marker_clojure_prefix_test.vs	ovf	thrown?	(thrown? ArithmeticException (* 4294967296 4294967296))
+gone	test-vs	test/vs/ns_marker_js_prefix_test.vs	ovf	thrown?	(thrown? ArithmeticException (* 4294967296 4294967296))
+gone	test-vs	test/vs/numerics_strings_test.vs	ovf	thrown-with-msg?	(thrown-with-msg? ArithmeticException #"integer overflow" (+ 9223372036854775807
+gone	test-vs	test/vs/numerics_strings_test.vs	ovf	thrown?	(thrown? ArithmeticException (+ 9223372036854775807 1))
+gone	test-vs	test/vs/numerics_strings_test.vs	wide	+	(+ 9223372036854775807 1)
+new	corpus	src/vs/analyzer.vs	declare	declare	__vs-long-overflow-throw?
+new	corpus	src/vs/core.vs	class	-9.223372036854776E18	-9.223372036854776E18
+new	corpus	src/vs/core.vs	class	9.223372036854776E18	9.223372036854776E18
+new	test-vs	test/vs/ns_marker_clojure_prefix_test.vs	ovf	try	(try (* 4294967296 4294967296) (catch ArithmeticException e (ex-message e)))
+new	test-vs	test/vs/ns_marker_js_prefix_test.vs	ovf	try	(try (* 4294967296 4294967296) (catch ArithmeticException e (ex-message e)))
+new	test-vs	test/vs/numerics_strings_test.vs	ovf	try	(try (+ 9223372036854775807 1) (catch ArithmeticException e (ex-message e)))
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	count	(count src)
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	count	(count start)
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (refusal "(--vs-long-overflow \"throw\")") "--long-overflow wrap|
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (refusal "(--vs-long-overflow \"wrap\")") "--long-overflow wrap|t
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (refusal "(defn f [x] (--vs-long-overflow \"throw\") (+ x 1))") "
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (refusal "(do (--vs-long-overflow \"throw\") 1)") "--long-overflo
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (region (text "src/vs/toolchain/session.vs") "(defn partition-set
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (region analyzer "(defn ovf-throw?") "(__vs-long-overflow-throw?)
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (region analyzer "(defn ovf-throw?") "deref")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (region build "(defn compile-cache-key") "flags ")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (region build "(defn lib-stream-dir") "ovf=")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (region run "(defn- inc-harvest!") "(b/ovf-words ctx)")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (str/lower-case (region build "(def guest-switches")) "overflow")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (str/lower-case (region build "(defn guest-env-args")) "overflow"
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (text "docs/maintenance.md") "bin/vs test --long-overflow throw")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (text "src/vs/kernel/wasm/program_runtime.vs") "\"prog:__vs-long-
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (text "src/vs/main.vs") "--rebank banks the default mode's suite"
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (text "src/vs/main.vs") "\"--long-overflow MODE\"")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (text "src/vs/main/test.vs") "(b/ovf-words ctx)")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? (text "src/vs/main/test.vs") "\" long-overflow=throw\"")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? analyzer "(def long-overflow-throw")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? analyzer "ovf-directive!")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? boot "(wasm/defn- ovf_word_p [stg]")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? boot "`ovfthrow`")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? build "\"(--vs-long-overflow")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? build "ovf-directive")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? cf ":long-overflow")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? es "if (strcmp(argv[i], \"-q\") && strcmp(argv[i], \"--quiet\"))
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? ri "long-overflow")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? ri "run-records")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/includes?	(str/includes? run "ovf-directive")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/index-of	(str/index-of src "\n(" (+ i (count start)))
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/index-of	(str/index-of src start)
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/lower-case	(str/lower-case (region build "(def guest-switches"))
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/lower-case	(str/lower-case (region build "(defn guest-env-args"))
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/replace	(str/replace base "minter m1" "minter m2")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	str/starts-with?	(str/starts-with? p "overflow")
+new	test-xfail	test/xfail/type-system/un/un_mode_test.vs	text	subs	(subs src i (if (nil? j) (count src) j))

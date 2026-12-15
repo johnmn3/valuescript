@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/ty-def-seen
+source src/vs/analyzer.vs
+span sha256:0fb7c1b9075aaaed75ab9288b4fb89d3cb685d76e8ec9102b90d6867a351a2f4 27
+module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+leaf value 0 "atom"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

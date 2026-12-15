@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/agg-defn-do-tail
+source src/vs/analyzer.vs
+span sha256:6b82e2ef90c4d5e7026ff095f74359b18b3cd63ee059e93c1a2e8851a03c33d5 493
+module fn fn.wasm sha256:5159bf7086a75b13f9abb8601f8de8ec60d745d0769278810e2259c8c8af299e 1496 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 " "
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "do"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-list"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

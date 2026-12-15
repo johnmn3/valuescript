@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/eo-qverdict
+source src/vs/analyzer.vs
+span sha256:caef77ef6ab6b535e3ae444f7f53c40d2c75e0353ca516056baa26a72bf50184 717
+module fn fn.wasm sha256:dfc8491f6ced1c42539ae6d921567bcfc477eb2b573c735ef2d01e820650888b 2293 kind=1
+leaf fn 0 "vs.analyzer/eo-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/eo-kind-find"
+leaf fn 9 "vs.analyzer/eo-mark-find"
+leaf fn 10 "unknown"
+leaf fn 11 "vs.analyzer/eo-entries-of"
+leaf fn 12 "count"
+leaf fn 13 "nth"
+leaf fn 14 "vs.analyzer/eo-ent-summary"
+leaf fn 15 "\x02:effect"
+leaf fn 16 "get"
+leaf fn 17 "vs.analyzer/eo-purity"
+leaf fn 18 "impure"
+inline vs.analyzer/eo-on?
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

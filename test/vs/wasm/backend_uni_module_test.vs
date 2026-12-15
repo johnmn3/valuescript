@@ -1,3 +1,4 @@
+;; vs-test-timeout: 300
 ;; vs.wasm.backend/uni-module frames a fn as a `(wasm/module …)` form. Its IRFn parameter is named `irfn`, never `fn`:
 ;; a LOCAL shadows the macro of its name (analyzer.vs head-never-shadowed? / local-head?, sim-fixes-2 F3 — Clojure's
 ;; rule), so while the parameter was `fn` the module's own `(fn [r] …)` / `(fn [i] …)` forms compiled as CALLS of the

@@ -3,7 +3,6 @@ name vs.cost.infer/axiom
 source src/vs/cost/infer.vs
 span sha256:6f645c794e58fc8daca3c8d375ab86cefdfbc35aeb163782e2d727ccd592dae0 256
 module fn fn.wasm sha256:0b17d96a4a06de51350b73f1d5252214f58033ad3ba6d16eecabc307b13ad4c2 1230 kind=1
-module meta meta.wasm sha256:682fdbb5aedbd36779db43d41b20011fca2c2bbd2e780d269cb2809d6143b5d9 774 kind=0
 leaf fn 0 "\x02:axioms"
 leaf fn 1 "get"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -28,26 +27,6 @@ leaf fn 20 "\x02:const"
 leaf fn 21 "vs.cost.infer/r+"
 leaf fn 22 "\x02:coef"
 leaf fn 23 "merge-with"
-leaf meta 0 "vs.cost.infer/axiom"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01axiom"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01op"
-leaf meta 12 "\x01reps"
-leaf meta 13 "\x01sizes"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/lf+
 inline vs.cost.infer/none!
 layout value

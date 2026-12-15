@@ -1,0 +1,61 @@
+# u3_rows.vs on probe pair 7 (builder 24a6f9417efb2d0d), outside bin/vs run's mesh, 2026-12-14 4:43-4:46 PM ET
+# vs-aot --dir <d>::/ --dir <link>::/vs1 <link>/byform.wasm compile link byform.wasm r.vs   (E 10702 414363 0 0, 2,789,561 B)
+# then: vs-aot --names r.names --dir <d>::/ r.wasm <group>, one group a run; wall times are load-dependent
+U3ROW q-vol allocs@10000 15772 wall@2000000 1478 ms 739 ns/op ans 1999999000000
+U3ROW r-vol(captured) allocs@10000 9651 wall@2000000 3655 ms 1827 ns/op ans 1999999000000
+U3ROW q-cellmap allocs@10000 9651 wall@2000000 1962 ms 981 ns/op ans [1999999000000 2000000]
+U3ROW v1(carried-loop,coll) allocs@10000 346 wall@1000000 512 ms 512 ns/op ans 1000000
+U3ROW v7(dotimes,coll) allocs@10000 344 wall@1000000 514 ms 514 ns/op ans 1000000
+U3ROW r-v7(captured) allocs@10000 30607 wall@1000000 5072 ms 5072 ns/op ans 1000000
+U3ROW mb7(cell-map,helper) allocs@10000 514 wall@1000000 1460 ms 1460 ns/op ans 1000000
+U3ROWS done arch
+U3ROW modi-shape(constructor) allocs@10000 19310 wall@300000 1847 ms 6158 ns/op ans [300000 100002 100000 300000]
+U3ROW modi-captured allocs@10000 87608 wall@300000 4852 ms 16173 ns/op ans [300000 100002 100000 300000]
+U3ROW modi-literal allocs@10000 13104 wall@300000 1880 ms 6268 ns/op ans [300000 100002 100000 300000]
+U3ROW H1-floor allocs@10000 3023 wall@300000 517 ms 1723 ns/op ans [300000 100002 100000 300000]
+U3ROW H1-persistent allocs@10000 53997 wall@300000 2373 ms 7912 ns/op ans [300000 100002 100000 300000]
+U3ROW H2-state-vector allocs@10000 1618081 wall@300000 49118 ms 163729 ns/op ans [300000 100002 100000 300000]
+U3ROW H3-spread allocs@10000 144295 wall@300000 4818 ms 16061 ns/op ans [300000 100002 100000 300000]
+U3ROW H4-spread-owned allocs@10000 59730 wall@300000 1610 ms 5366 ns/op ans [300000 100002 100000 300000]
+U3ROW H5-one-answer allocs@10000 3027 wall@300000 814 ms 2715 ns/op ans [300000 100002 100000 300000]
+U3ROW H6-owned-cell allocs@10000 13044 wall@300000 2242 ms 7476 ns/op ans [300000 100002 100000 300000]
+U3ROW H7-owned-cell-literal allocs@10000 13040 wall@300000 2474 ms 8249 ns/op ans [300000 100002 100000 300000]
+U3ROW q-loop-helper allocs@10000 20031 wall@300000 1077 ms 3592 ns/op ans 600000
+U3ROW r-loop-helper allocs@10000 61237 wall@300000 3397 ms 11325 ns/op ans [600000 true]
+U3ROW q-deep allocs@10000 237 wall@300000 528 ms 1762 ns/op ans 300000
+U3ROW r-deep allocs@10000 30613 wall@300000 1828 ms 6093 ns/op ans [300000 true]
+U3ROW q-rec allocs@10000 10103 wall@300000 1047 ms 3490 ns/op ans 600000
+U3ROW r-rec allocs@10000 71237 wall@300000 3429 ms 11431 ns/op ans [600000 true]
+U3ROWS done modi
+U3ROW modi-shape(constructor) allocs@10000 19310 wall@300000 2729 ms 9098 ns/op ans [300000 100002 100000 300000]
+U3ROW modi-literal-do allocs@10000 13052 wall@300000 2538 ms 8463 ns/op ans [300000 100002 100000 300000]
+U3ROW modi-vreset-persistent allocs@10000 87608 wall@300000 4918 ms 16396 ns/op ans [300000 100002 100000 300000]
+U3ROW H6-owned-cell allocs@10000 13095 wall@300000 2403 ms 8012 ns/op ans [300000 100002 100000 300000]
+U3ROW H6b-owned-cell-vreset allocs@10000 13042 wall@300000 2661 ms 8870 ns/op ans [300000 100002 100000 300000]
+U3ROWS done cell
+U3ROW q-loop-helper allocs@10000 25941 wall@300000 1281 ms 4272 ns/op ans 600000
+U3ROW H-loop-helper(owned-cell) allocs@10000 20676 wall@300000 1102 ms 3675 ns/op ans 600000
+U3ROW q-deep allocs@10000 41 wall@300000 402 ms 1341 ns/op ans 300000
+U3ROW H-deep(owned-cell) allocs@10000 354 wall@300000 416 ms 1389 ns/op ans 300000
+U3ROW q-rec allocs@10000 10031 wall@300000 909 ms 3030 ns/op ans 600000
+U3ROW H-rec(owned-cell) allocs@10000 10676 wall@300000 886 ms 2956 ns/op ans 600000
+U3ROWS done past
+U3ROW sb-vec-conj allocs@10000 6249 wall@1000000 584 ms 584 ns/op ans 1000000
+U3ROW sb-vec-conj-floor allocs@10000 344 wall@1000000 561 ms 561 ns/op ans 1000000
+U3ROW sb-vec-conj-user allocs@10000 346 wall@1000000 566 ms 566 ns/op ans 1000000
+U3ROW sb-map-assoc allocs@10000 11344 wall@1000000 1184 ms 1184 ns/op ans 1000
+U3ROW sb-map-assoc-floor allocs@10000 11344 wall@1000000 1061 ms 1061 ns/op ans 1000
+U3ROW sb-map-assoc-user allocs@10000 11346 wall@1000000 1049 ms 1049 ns/op ans 1000
+U3ROW sb-vec-assoc allocs@10000 52 wall@1000000 520 ms 520 ns/op ans 1000
+U3ROW sb-vec-assoc-floor allocs@10000 52 wall@1000000 523 ms 523 ns/op ans 1000
+U3ROWS done sb
+U3ROW floor(transient) allocs@10000 6249 wall@1000000 555 ms 555 ns/op ans 1000000
+U3ROW lit-seed(ZH) allocs@10000 344 wall@1000000 534 ms 534 ns/op ans 1000000
+U3ROW build(fresh-call-seed) allocs@10000 344 wall@1000000 538 ms 538 ns/op ans 1000000
+U3ROW build3(fbip-helper) allocs@10002 346 wall@999999 408 ms 408 ns/op ans 999999
+U3ROW build3-hand allocs@10002 344 wall@999999 410 ms 410 ns/op ans 999999
+U3ROW supersede-user allocs@10000 10083 wall@1000000 1077 ms 1077 ns/op ans 40
+U3ROW supersede-core allocs@10000 10081 wall@1000000 872 ms 872 ns/op ans 40
+U3ROW drop-user allocs@10000 20009 wall@1000000 1465 ms 1465 ns/op ans 5000000
+U3ROW drop-core allocs@10000 30009 wall@1000000 2042 ms 2042 ns/op ans 5000000
+U3ROWS done inplace

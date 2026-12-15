@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/esc-capped?
+source src/vs/analyzer.vs
+span sha256:c05456cf218c13201bdcfc96fcc687a5b9d166ba447b1bc2456b4a1b98cea32a 316
+module fn fn.wasm sha256:2a679fa1c42c62174655f916457f6125f399fa721cb34f89dcf079b88f6ffae4 992 kind=1
+leaf fn 0 "vs.analyzer/zh-caps-emitted"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "/"
+leaf fn 5 "__zhcap"
+leaf fn 6 "str"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

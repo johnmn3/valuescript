@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/eo-on?
+source src/vs/analyzer.vs
+span sha256:ba1f02ed14d5e5d9e5dc55945e8241dfac7f2ccd3a94fe6a0147ee87024e44d5 176
+module fn fn.wasm sha256:f3900dc5e637cca0ee7736f6f1caf6a9e7bc3be4c4ecdb9a68e6f7a05c9201a5 775 kind=1
+leaf fn 0 "vs.analyzer/eo-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

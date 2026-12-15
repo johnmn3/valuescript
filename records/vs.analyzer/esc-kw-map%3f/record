@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/esc-kw-map?
+source src/vs/analyzer.vs
+span sha256:20bb39959dc0647167c9271768e6bd98691d6a8f841b9b63e60b5d80430a0f87 267
+module fn fn.wasm sha256:bdbc4b09399b5311c1ca10bb8dea971eca6930eced44d19e4dd68068ceec8e3b 993 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

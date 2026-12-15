@@ -28,7 +28,7 @@
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
-            [vs.toolchain.cap-table :as ct]
+            [vs.toolchain.caps :as caps]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.wasm :as wasm]
             [vs.cap :as cap]))
@@ -118,12 +118,9 @@
   (some (fn [l] (when (str/starts-with? l "name ") (subs l 5))) (lines text)))
 
 (defn record-ns
-  "the namespace a record name's caps are judged under. A name written as an encoded symbol (a leading \\x01 — the
-   vendored eve records' `name \\x01vaeve.core/assoc`) is the same namespace as its plain spelling"
+  "the namespace a record name's caps are judged under: vs.toolchain.caps/record-ns, the one rule the records check shares"
   [nm]
-  (let [nm (if (and (seq nm) (= 1 (.charCodeAt nm 0))) (subs nm 1) nm)
-        i (str/index-of nm "/")]
-    (if (and i (> i 0)) (subs nm 0 i) "vs.core")))
+  (caps/record-ns nm))
 
 (defn record-key
   "a record's name as a caps file spells it: an encoded symbol's leading \\x01 dropped (record-ns reads it the same way)"
@@ -254,25 +251,12 @@
     (if (seq rows) (str (str/join "\n" rows) "\n") "")))
 
 ;; ── the capability table for host-bound names (PLAN §11.3)───────────────────────────────────────────────────────────
-
-;; the table itself is vs.toolchain.cap-table (src/vs/toolchain/cap_table.vs): the record proof here and the record
-;; loaders (vs-embed-native.c / vs-boot.c, vs-embed.c, vs-load-node.mjs; gate G9) read the one table.
-(def fs ct/fs)
-
-(def host-names
-  "a host-bound Var name a record may name -> the registry capabilities it reaches (vs.toolchain.cap-table/host-names)"
-  ct/host-names)
-
-(def host-prefixes ct/host-prefixes)
-
-(def js-effects
-  "js/ names (by prefix) that reach a capability (vs.toolchain.cap-table/js-effects)"
-  ct/js-effects)
-
-(defn js-caps
-  "the caps a js/ name reaches (#{} for a pure arm)"
-  [n]
-  (ct/js-caps n))
+;; THE table is vs.toolchain.caps (type-system unit 4, step 1): `caps/label-of` answers a name's labels from the rows
+;; derived from the kernel ports, the js/ arms and the vs.cap protocol methods, and `caps/unknown-host-name?` is true
+;; for a name under a strict host prefix (System/ Thread/ wasi/ mmap/) that no table holds: UNKNOWN, refused, never
+;; passed. The hand lists that stood here (host-names, host-prefixes ["System/" "wasi/"], js-effects) missed slurp,
+;; spit, sleep, Thread/sleep, wasi/pread!, wasi/fd-ready?, every mmap/ name and stdout through vs.core/rt-write, and
+;; named seven the kernel does not export; a record naming one of the missed names passed unchecked.
 
 (def dynamic-names
   "names that reach any Var by a runtime string (G5): a record naming one must belong to a :dynamic library"
@@ -298,27 +282,28 @@
             #{} (:imports m))))
 
 (defn direct-caps
-  "{:caps #{…} :via {cap name} :dynamic? bool :dynamic-name <the first> :dynamic-names #{…}} of one record from its
-   leaves, deps and module imports"
+  "{:caps #{…} :cons #{…} :via {cap name} :dynamic? bool :dynamic-name <the first> :dynamic-names #{…}} of one record
+   from its leaves, deps and module imports. :caps holds the registry capabilities, :cons the constraint labels
+   (vs.toolchain.caps/constraint-labels: a ceiling may exclude them; no library caps file does today, so the verdict
+   does not read them)"
   [rec-name r]
   (let [names (distinct (concat (record-leaves (:record r)) (:deps r)))
         hit (reduce (fn [acc n]
-                      (cond
-                        (contains? host-names n)
-                        (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
-                                acc (get host-names n))
-                        (str/starts-with? n "js/")
-                        (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
-                                acc (js-caps n))
-                        (some (fn [p] (str/starts-with? n p)) host-prefixes)
+                      (if (caps/unknown-host-name? n)
                         (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " names host-bound " n
                                                         ", which the host-name table does not map (unknown = refused)")
                               {:record rec-name :name n})
-                        (contains? dynamic-names n) (-> acc (assoc :dynamic? true)
-                                                        (update :dynamic-name (fn [d] (or d n)))
-                                                        (update :dynamic-names conj n))
-                        :else acc))
-                    {:caps #{} :via {} :dynamic? false :dynamic-names #{}} names)
+                        (let [acc (reduce (fn [a c]
+                                            (if (string? c)
+                                              (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n)))))
+                                              (update a :cons conj c)))
+                                          acc (caps/label-of n))]
+                          (if (contains? dynamic-names n)
+                            (-> acc (assoc :dynamic? true)
+                                (update :dynamic-name (fn [d] (or d n)))
+                                (update :dynamic-names conj n))
+                            acc))))
+                    {:caps #{} :cons #{} :via {} :dynamic? false :dynamic-names #{}} names)
         mods (reduce (fn [a [f bs]] (into a (module-caps rec-name f bs))) #{} (:modules r))]
     (-> hit
         (update :caps into mods)
@@ -327,12 +312,9 @@
 ;; ── libraries ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn library-of
-  "the library owning namespace ns in bundle (the longest :namespaces entry that equals ns or is a dotted prefix of it)"
+  "the library owning namespace ns in bundle: vs.toolchain.caps/library-of, the one rule the records check shares"
   [bundle ns]
-  (let [hits (for [[lib m] bundle n (:namespaces m)
-                   :when (or (= n ns) (str/starts-with? ns (str n ".")))]
-               [(count n) lib])]
-    (when (seq hits) (second (last (sort hits))))))
+  (caps/library-of bundle ns))
 
 (defn bundle-sha [bundle] (sha/hex (render bundle)))
 
@@ -825,6 +807,80 @@
                         (and (seq o) (not (led? lib nil s))))]
             lib)
           (for [[lib s] o :when (and (not (contains? n lib)) (not (led? lib s nil)))] lib)))))
+
+;; ── a caps change: the reviewed edit and its rows (PLAN §11.3; docs/procedure.md "Caps changes") ───────────────────
+;; A library's caps entry moves only by an edit someone reviewed, and the manifest says so: one :cap-changes row per
+;; library moved. Until type-system unit 4 nothing wrote that row (`grep cap-changes` found the check and no writer),
+;; so no caps file could move and still hydrate.
+
+(defn edit-bundle
+  "bundle with `edits` applied: {library {:add #{cap…} :remove #{cap…} :dynamic bool :namespaces #{ns…}}}, each key
+   optional. An edits map is a reviewed list, so a row that does nothing is a stale row and is refused by name: a
+   capability outside the registry, an :add the entry already has, a :remove it does not have, a :dynamic it already
+   is, or an entry with none of the keys.
+   A library the bundle does not hold is created by an edit that names its :namespaces: a non-empty set of namespace
+   names that no library lists yet (release.vs refuses a record whose namespace no library owns, so a namespace with
+   no caps file needs one). Its :add is its caps and its :dynamic false when absent; it takes no :remove. Without
+   :namespaces such a library is refused, and an existing library's :namespaces do not move by an edit."
+  [bundle edits]
+  (let [bad (fn [lib msg] (fail :release/cap-change (str "caps edit " lib ": " msg) {:library lib}))
+        lister (fn [b n] (some (fn [[l x]] (when (contains? (:namespaces x) n) l)) b))]
+    (reduce (fn [b [lib e]]
+              (let [m (get b lib)]
+                (when-not (and (map? e) (seq e) (every? (fn [k] (contains? #{:add :remove :dynamic :namespaces} k)) (keys e)))
+                  (bad lib (str (pr-str e) " is not a map of :add, :remove, :dynamic, :namespaces")))
+                (doseq [c (concat (:add e) (:remove e))]
+                  (when-not (contains? cap/capabilities c) (bad lib (str c " is not a registry capability (vs.cap/capabilities)"))))
+                (if (nil? m)
+                  (let [nss (:namespaces e)]
+                    (when (nil? nss) (bad lib "no such library in the caps bundle (a new library names its :namespaces)"))
+                    (when-not (and (set? nss) (seq nss) (every? string? nss))
+                      (bad lib (str ":namespaces " (pr-str nss) " is not a non-empty set of namespace names")))
+                    (when (contains? e :remove) (bad lib "a new library has no capability to :remove"))
+                    (doseq [n (sort nss)]
+                      (let [o (lister b n)] (when o (bad lib (str n " is already a namespace of library " o)))))
+                    (assoc b lib {:library lib :namespaces nss :caps (set (:add e)) :dynamic (if (contains? e :dynamic) (:dynamic e) false)}))
+                  (do
+                    (when (contains? e :namespaces) (bad lib "an existing library's :namespaces do not move by a caps edit"))
+                    (doseq [c (:add e)] (when (contains? (:caps m) c) (bad lib (str "already has " c))))
+                    (doseq [c (:remove e)] (when-not (contains? (:caps m) c) (bad lib (str "does not have " c))))
+                    (when (and (contains? e :dynamic) (= (:dynamic e) (:dynamic m))) (bad lib (str ":dynamic is already " (:dynamic m))))
+                    (let [caps (reduce disj (into (:caps m) (:add e)) (:remove e))
+                          m2 (assoc m :caps caps :dynamic (if (contains? e :dynamic) (:dynamic e) (:dynamic m)))]
+                      (when (= m2 m) (bad lib "the edit changes nothing"))
+                      (assoc b lib m2))))))
+            bundle (sort-by first edits))))
+
+(defn cap-change-rows
+  "the :cap-changes rows that record a move from bundle `old` to bundle `new`: one per library whose entry differs,
+   {:at :library :from <the old entry's sha; nil for a new library> :to <the new entry's sha> :added #{cap…}
+   :removed #{cap…} :by :why}, in library order. Refused: a blank :by or :why (the row says who reviewed the edit and
+   why), and a library `new` no longer holds (the records it owned would be owned by none)."
+  [old new at by why]
+  (when (or (str/blank? (str by)) (str/blank? (str why)))
+    (fail :release/cap-change "a caps change names who reviewed it and why (:by and :why are blank)" {}))
+  (doseq [lib (sort (keys old))]
+    (when-not (contains? new lib) (fail :release/cap-change (str "caps change: library " lib " is gone from the bundle") {:library lib})))
+  (let [o-shas (lib-shas old) n-shas (lib-shas new)]
+    (vec (for [lib (sort (keys new)) :when (not= (get o-shas lib) (get n-shas lib))]
+           (let [oc (or (:caps (get old lib)) #{}) nc (:caps (get new lib))]
+             {:at at :library lib :from (get o-shas lib) :to (get n-shas lib)
+              :added (set (remove (fn [c] (contains? oc c)) nc)) :removed (set (remove (fn [c] (contains? nc c)) oc))
+              :by by :why why})))))
+
+(defn with-cap-changes
+  "manifest m moved from caps bundle `old` to `new`: :caps re-shaed and the move's rows appended to :cap-changes
+   (append-only), :at m's version. `old` must be the bundle m pins, so every row's :from is the sha an installed
+   manifest holds and cap-change-refusals finds its way from it."
+  [m old new by why]
+  (when-not (= (bundle-sha old) (get-in m [:caps :bundle]))
+    (fail :release/cap-change (str "caps change: the bundle being left (" (sha16 (bundle-sha old)) ") is not the one RELEASE.edn pins ("
+                                   (sha16 (str (get-in m [:caps :bundle]))) ")") {}))
+  (check-bundle! new)
+  (let [rows (cap-change-rows old new (:version m) by why)]
+    (when (empty? rows) (fail :release/cap-change "caps change: no library's caps entry moved" {}))
+    (-> m (assoc :caps {:bundle (bundle-sha new) :libs (lib-shas new)})
+        (assoc :cap-changes (into (vec (:cap-changes m)) rows)))))
 
 ;; ── hydrate / upgrade re-verification (PLAN §3 step 3, §4, §11.3) ────────────────────────────────────────────────────
 

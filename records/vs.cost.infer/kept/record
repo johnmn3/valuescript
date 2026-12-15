@@ -2,16 +2,15 @@ vs-record 1
 name vs.cost.infer/kept
 source src/vs/cost/infer.vs
 span sha256:dee971b733636206c82815ef0efa1ac0d568e7a7edc7c63f580890c8addfb971 1208
-module fn fn.wasm sha256:e7f94f0520e466942c5471080a39f8f0db53da6c1ee900d4b2b6776cce719be3 4523 kind=1
+module fn fn.wasm sha256:ba94888f35a5112e5f964f67e01562325f03017770a37fa7bbd7b77dd6e78a45 3057 kind=1
 module clo-711cb87d189cb818 clo-711cb87d189cb818.wasm sha256:b00fbbb7dfb06a9f36a99c716955c486a14eda4b26eba8d50531da2fcc16c5aa 815 kind=1 cid=clo-711cb87d189cb818 capc=3 argc=2
 module clo-2c06555fd161a3b1 clo-2c06555fd161a3b1.wasm sha256:973ebb16651b3662ee8eb8c6ab6e248d8d7e1c8506eb8217d843ee14f8c47ce2 720 kind=1 cid=clo-2c06555fd161a3b1 capc=3 argc=2
 module clo-1c8084cd2e703e79 clo-1c8084cd2e703e79.wasm sha256:e374c815fcb4eb44284295af90e9432d091215548401f95c4084647e60431b2a 558 kind=1 cid=clo-1c8084cd2e703e79 capc=2 argc=1
 module clo-e43d05f783724732 clo-e43d05f783724732.wasm sha256:49569bea4f883188ef96091eb4495115f7228b2582671efa62f8b7230414820c 383 kind=1 cid=clo-e43d05f783724732 capc=2 argc=1
-module meta meta.wasm sha256:6d7a926bccc268b1f045913c6a83f4c8b0c131095b7bbb17e5cd8d9114197eba 751 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "clo-711cb87d189cb818"
 leaf fn 2 "\x02:const"
-leaf fn 3 "vs.core/num-equals"
+leaf fn 3 "values-equal"
 leaf fn 4 "\x02:recur"
 leaf fn 5 "vs.cost.infer/zero"
 leaf fn 6 "lookup-value"
@@ -39,7 +38,7 @@ leaf fn 27 "vs.cost.infer/lf"
 leaf fn 28 "drop"
 leaf fn 29 "\x02:call"
 leaf fn 30 "\x02:self"
-leaf fn 31 "vs.core/num-not-equals"
+leaf fn 31 "values-not-equal"
 leaf fn 32 "\x02:callees"
 leaf fn 33 "kept"
 leaf fn 34 "first"
@@ -65,25 +64,6 @@ leaf clo-1c8084cd2e703e79 5 "lookup-value"
 leaf clo-e43d05f783724732 0 "\x02:params"
 leaf clo-e43d05f783724732 1 "get"
 leaf clo-e43d05f783724732 2 "vs.cost.infer/sized"
-leaf meta 0 "vs.cost.infer/kept"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01kept"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01sh"
-leaf meta 11 "\x01all"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/capped
 inline vs.cost.infer/lf+
 layout value
