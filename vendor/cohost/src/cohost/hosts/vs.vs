@@ -386,5 +386,11 @@
    :slurp (fn [path] (slurp path))
    :spit (fn [path s] (spit path s))})
 
-(root-core-vars!)
-(adapter/install! adapter)
+;; THE INSTALL IS A VALUE DEF, so a compile loads it: THE SESSION loads a value def before the next form (Clojure's load
+;; rule, vs.analyzer/ses-load-now?) but runs no top-level call — so a bare (adapter/install! adapter) never ran in a
+;; compile, and cohost.shim's (def h-char? (host/capability :char?)), a value def the compile does load, threw.
+;; MEASURED before (K6, 2026-12-14 8:16 and 8:44 PM ET, eve-mint of the family on main's dev image 427bca2a, VS_CORE=vs):
+;; `E 917 3133 5 … cohost: no host adapter installed` at cohost.shim/h-char?, the install's request 2220 run never
+;; (V/T/P rows, no L row). A program's run is unchanged: its top-level forms run in order, these two among them.
+(def ^:private core-vars-rooted (root-core-vars!))
+(def ^:private installed-adapter (adapter/install! adapter))
