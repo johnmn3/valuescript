@@ -119,3 +119,13 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - tried and dropped: remembering a cycle search that solved nothing, by the state's three counts. Zero hits in the four slowest definitions; every repeat search was on a changed state.
 - queued for the pair, each alone: jit_wasm 500 forms on and off (twice each), the five traced files in exact and default mode, the u1 tests, the universe mint on and off.
 - blocked: nothing. needs from C: nothing.
+
+## 2:52 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 4df5b443f8 (pushed)
+- pair: 75641fffa16ce557, built 2:44 PM ET from 4df5b443f8 plus the one-line default flip (flip not committed). 0 E rows: the new engine runs as linked member code.
+- bar 1, jit_wasm.vs first 500 forms, one session, my box. BEFORE (pair f6a16424fb6281cb): on 907.4 s, off 90.0 s. AFTER, second (warm) runs: on 65.1 s, off 55.8 s, 16.7% over. NOT MET (bar: 10%). First runs: on 91.1 s (it paid the engine's first compile of the new pair), off 56.7 s.
+- where the 9.3 s is: analyze (T field 4 summed) 18.8 s on, 12.8 s off, so inference is 6.0 s (BEFORE 843.9 s). Emit (T field 6) is 1.6 s more with inference on: the session emits 467 more functions (F rows 2012 against 1545; the X rows are typed copies, fn$t0 / fn$t1). That part is the facts' consumers, not inference.
+- bar 2, on minus off per T row: 14 rows over 50 ms in the first runs, 19 in the second; worst 169 ms (w5-call-mt-pred: 498 ms analyze on, 330 ms off). NOT MET. BEFORE: 128 rows over 50 ms, worst 561 s.
+- named rows, on minus off: w5-rung-test? 35.9 ms (BEFORE 561,266 ms); w5-rung-test-shape? 29.0 ms (52,718); w5-rung-intfold? 15.5 ms (7,588); w5-rung-nilfold? 15.4 ms (5,793).
+- running: the five traced files in exact and default mode (bar 3), and a guest profile of the 500-form session on the pair itself, to find the next 2.6x from real samples.
+- gap to the bar: inference must go from 6.0 s to about 2.3 s on these 500 forms for bar 1 as measured by wall (3.3 s of the 9.3 s is outside analyze), and the worst definition from 169 ms to 50 ms.
+- blocked: nothing. needs from C: nothing. No flip until the bar is met.
