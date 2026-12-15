@@ -1005,6 +1005,8 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    is the local's own value, so a truthy one is no nil and `VsM.ValTy.narrow` gives it `t0`; `VsM.EnvTy.set`), and used
    by `sound_ev`, `keeps_ev` and `ckeeps_ev`. `occ-nil` is partial (the tests `(nil? x)`, `(some? x)`, `(seq x)` and
    the else arm's narrowing have no rule). Counts now: mirrored 4, partial 8, gap 6, unmodelled 4, algorithmic 9.
+   (2026-12-15: unit 1 added `pred-improve`, a step of inference, with its faster solver: 32 rows, algorithmic 10.
+   NOT RUN on a pair yet: `vsm_typing_test` with the new count.)
    Measured on probe pair 4 (`VS_SOURCEMAP=0`): `vsm_typing_test` 120 passed, 0 failed, and `vsm_kernel_lean_test` 71
    passed, 0 failed, at `c224b3df0` (9:21:53–9:24:47 PM ET); `vsm_theorems_test` 14 passed, 0 failed, at `15d3d36b1`
    (9:25:30–9:34:10 PM ET). `bin/vs recheck --keep <dir>` at `15d3d36b1`, 9:34:10–9:44:10 PM ET, exit 0:

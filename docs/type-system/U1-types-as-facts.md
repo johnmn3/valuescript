@@ -498,11 +498,16 @@ local's node carries the outer slot, read `scope-closed-over` before coding):
 - `[:or :nil t']` against A: A `:nil` leaves t' free; A `[:or :nil B]` gives t' = B; any other A gives t' = A.
 
 **Solving.**
-- A worklist fires a predicate when its inputs are ground, and unifies its output.
+- A worklist fires a predicate when its inputs are ground, and unifies its output. A join with `[:any r]` on a side
+  fires at once: Any is the join's answer whatever the other side becomes.
 - `:none` in, `:none` out: dead code stays dead.
 - A cycle (a loop's carry, recursion through `:Join` and `:Arith`) iterates from `:none` until it is stable, at most 4
   rounds, and otherwise binds `[:any :loop-widen]`. Join and the instance tables are monotone on this lattice, with
-  `[:any …]` its top.
+  `[:any …]` its top. The rule runs one component at a time: the pending predicates' dependency graph is cut into
+  strongly connected components, makers first, and a component that reads no variable made outside itself is
+  iterated alone. A chain that waits on a parameter therefore leaves the closed loops beside it solvable.
+- **Improvement:** two pending predicates equal but for their outputs get one output, since a predicate's output is
+  a function of its other positions (the functional-dependency improvement rule of qualified types).
 - **Ground calls:** after a call's arguments are unified, a scheme variable that no argument determined and no
   predicate outputs is bound to `:none`, when every argument type is ground (no value of it can arrive). This is how
   `(safe-inc nil)` answers `:long` (§4). The rule is a soundness obligation of unit 6, listed in `ty-rules`.
@@ -510,8 +515,17 @@ local's node carries the outer slot, read `scope-closed-over` before coding):
 **Generalization**, at the end of each SCC:
 - Quantify every free variable not free in Γ.
 - Drop a predicate none of whose variables occurs in the body or in Γ.
-- A predicate whose output occurs but one of whose input variables occurs nowhere else binds its output to
-  `[:any :ambiguous]`.
+- A predicate with an output, one of whose input variables the body lacks and no remaining predicate outputs, binds
+  its output to `[:any :ambiguous]`: no caller can bind that variable, so the predicate fires in no instantiation.
+  The predicates left reading only such outputs follow. This is the ambiguity test of qualified types with
+  functional dependencies (Jones, ESOP 2000), each predicate's inputs → output as its dependency; it contains the
+  case where the variable occurs nowhere else.
+- `VS_TYPES_EXACT=1` solves by the rules as first written (2026-12-14): a join waits for both sides, the cycle rule
+  binds every cycle variable of the pending set at once, ambiguity is the occurs-nowhere-else case alone, and there
+  is no improvement. Its summaries are byte-equal to that engine's; it is the instrument that shows a change to the
+  solver moved no answer. MEASURED 2026-12-15, dev-image session, jit_wasm.vs forms 0–416 (390 definitions): the
+  rules above leave 231 predicates in the summaries where the first rules left 2,862, the largest summary 4
+  predicates; 292 texts are unchanged, 98 hold fewer predicates or a resolved loop.
 - Then canonicalize (§2.1).
 
 **Cross-root groups and the close.** Every call from a root to a definition outside its own SCC stays symbolic in the
