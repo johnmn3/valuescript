@@ -129,3 +129,23 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the five traced files in exact and default mode (bar 3), and a guest profile of the 500-form session on the pair itself, to find the next 2.6x from real samples.
 - gap to the bar: inference must go from 6.0 s to about 2.3 s on these 500 forms for bar 1 as measured by wall (3.3 s of the 9.3 s is outside analyze), and the worst definition from 169 ms to 50 ms.
 - blocked: nothing. needs from C: nothing. No flip until the bar is met.
+
+## 3:09 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 4df5b443f8 (pushed)
+- step: find the next 3x on the pair itself (bars 1 and 2 not met at 2:52 PM; see above).
+- moved (pair 75641fffa16ce557, 0 E rows in every run):
+  - bar 3, VS_TYPES_EXACT=1 against the BEFORE pair's traces: ir.vs 103/103 texts equal, reader.vs 123/123, wasm/backend.vs
+    313/313, each with the ordered trace lines equal. wasm/encode.vs 172 of 173: `vs.wasm.encode/ks-walk!` prints raw solver
+    variable numbers inside a no-instance reason (t122284 before, t117797 after). The BEFORE pair's own two trace lines for it
+    differ from each other, so the text was never stable; fixed at the producer (the reason names its variables by position),
+    in the next build. macros.vs is still running.
+  - default rules against BEFORE: texts changed ir 7 of 103, reader 18 of 123, wasm/encode 47 of 173, wasm/backend 38 of 313.
+    I will list them by kind in the receipt.
+  - where the time is: the slowest definitions make only about 15,000 engine calls each, so no loop is blowing up. Measured
+    on the pair, program code: a read is cheap (nth 0.17 us, get 1 to 2.7 us, = on a small term 0.3 us) and every
+    allocation is dear (4-element vector literal 5.3 us, conj 4 to 7 us, map assoc 6 to 13 us, assoc-in 23 us, into 24 us).
+    The engine's remaining 170 ms on its worst definition is allocation: terms rebuilt by conj loops, state maps
+    re-assoc'd per predicate, a context map per slot.
+- running: a stack sampler on the pair's own session (gdb is on this box; wasmtime's guest profiler writes nothing here),
+  to rank the engine's functions by real samples before I cut.
+- blocked: nothing.
+- needs from C: nothing. Noted: no base merge until "landed"; unit 1's c20fd11abbd rides after its byte-equal check.
