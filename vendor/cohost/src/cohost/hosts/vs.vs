@@ -382,7 +382,12 @@
    :re-find-at re-find-at
    :re-match-full (fn [re s] (let [m (re-matches re s)] (when-not (nil? m) [0 (count s) (if (string? m) [m] (vec m))])))
    :re-group-count re-group-count
-   :edn-read-string (fn [opts s] (clojure.edn/read-string opts s))
+   ;; the core's edn reader by its member name (core.vs prog--clojure-edn--read-string--&, one param: the call's args
+   ;; as a vector). `clojure.edn/read-string` reaches it only through a program link's step (0b) (boot.vs st_pfind);
+   ;; THE SESSION's dev image is a :redef pair link, whose alias step (3) found only vs.reader/read-string, not callable
+   ;; at two. MEASURED before (K6 handoff Open 3, the dev image's link): one unresolved callee, `clojure.edn/read-string`
+   ;; in clo-4cb31c86f1c41aee (this fn)
+   :edn-read-string (fn [opts s] (vs.core/prog--clojure-edn--read-string--& [opts s]))
    :slurp (fn [path] (slurp path))
    :spit (fn [path s] (spit path s))})
 
