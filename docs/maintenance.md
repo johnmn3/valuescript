@@ -115,6 +115,14 @@ One leg at a time, each judged by its own line. The tier's price is [price:tier3
 | `soak` | `bin/vs run test/perf/soak.vs` prints `SOAK: … -> PASS` ([price:soak]). |
 | `known-gaps` | Always: `scripts/known-gaps` is a report, not a verdict. |
 
+**The suite under the other overflow mode.** `+ - * inc dec` on longs wrap by default and throw under
+`--long-overflow throw`, a compile option ([semantics.md](semantics.md), Numbers; type-system unit N). The `suite` leg
+is the default mode's. The same files run once more under the other mode, by hand, alone, after the tier:
+`bin/vs test --long-overflow throw -j 3`, which passes when its line ends
+`fail=0 walled=0 long-overflow=throw`. That run has no legs and banks no receipt (`--rebank` refuses the mode).
+`scripts/tier3` is bash and gains no leg for it (CLAUDE.md: no bash is added); the leg joins the tier when the tier
+is ported.
+
 **The soak.** Four futures swap one atom holding a map of at most 512 keys, 6,000 swaps a round, for 24 rounds.
 Every swap supersedes a root and its path, and a lost CAS rebuilds. Live blocks (`vs.memstat`) are read between
 top-level forms, so a form's own garbage is gone by then. The slab plateaus when the highest reading over rounds 14–23

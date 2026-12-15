@@ -194,6 +194,20 @@
 
 (def ^:private quiet-spec ["-q" "--quiet" "accepted; changes nothing"])
 
+;; THE OVERFLOW MODE (type-system unit N; docs/type-system/UN-one-number-system.md §2.4a; PLAN §3a, John 2026-12-11:
+;; "Let's make this a compile time flag option"): what `+ - * inc dec` and unary minus do past the long range in the
+;; program being compiled — wrap (the default, the wasm instruction's answer) or throw ArithmeticException "long
+;; overflow" (JVM Clojure's). A compile option of run, eval, -e, compile, test and bench; never an environment
+;; variable. The parsed word travels in the plan as :long-overflow, only when it was given, and vs.main.run hands
+;; "throw" to the compile (build.vs: the directive form first in the composed text, and every key).
+(def ^:private overflow-spec [nil "--long-overflow MODE" "+ - * inc dec past the long range: wrap (the default) or throw"])
+
+(defn- overflow-refusal
+  "nil for no mode, `wrap` or `throw`; else the answer that refuses the word"
+  [verb m]
+  (when (and (some? m) (not (contains? #{"wrap" "throw"} m)))
+    (die (str verb ": --long-overflow is wrap or throw, not '" m "'"))))
+
 (defn- unquote-str
   "The text of a string pr-str quoted (tools.cli's error messages name the option so)."
   [q]
@@ -233,24 +247,29 @@
    every token after the file the program's but -q / --quiet and `--` (the bash drops them there too). An empty token is
    no file. `--workers` before the file is refused, naming --max-threads (workers-gone)."
   [mode args]
-  (loop [as (seq args) file nil pargs [] dd false mnext false mx nil]
+  ;; mnext: nil, or the option whose value the next token is (:max-threads, :long-overflow); ov: the overflow mode
+  (loop [as (seq args) file nil pargs [] dd false mnext nil mx nil ov nil]
     (if (empty? as)
       (cond
-        mnext [(die (str mode ": --max-threads needs a count")) nil]
+        (= mnext :max-threads) [(die (str mode ": --max-threads needs a count")) nil]
+        (= mnext :long-overflow) [(die (str mode ": --long-overflow needs a mode (wrap or throw)")) nil]
         (and (= mode "count") (seq pargs)) [(die "`vs count` takes one program file and no program arguments") nil]
-        :else [nil {:file file :args pargs :max-threads mx}])
+        :else [nil (cond-> {:file file :args pargs :max-threads mx} ov (assoc :long-overflow ov))])
       (let [a (first as) r (rest as) set (fn [x] (when-not (= x "") x))]
         (cond
-          mnext (recur r file pargs dd false a)
-          file (recur r file (if (contains? #{"-q" "--quiet" "--"} a) pargs (conj pargs a)) dd false mx)
-          dd (recur r (set a) pargs dd false mx)
-          (= a "--") (recur r file pargs true false mx)
-          (contains? #{"-q" "--quiet"} a) (recur r file pargs dd false mx)
-          (and (contains? #{"run" "eval"} mode) (= a "--max-threads")) (recur r file pargs dd true mx)
+          (= mnext :max-threads) (recur r file pargs dd nil a ov)
+          (= mnext :long-overflow) (recur r file pargs dd nil mx a)
+          file (recur r file (if (contains? #{"-q" "--quiet" "--"} a) pargs (conj pargs a)) dd nil mx ov)
+          dd (recur r (set a) pargs dd nil mx ov)
+          (= a "--") (recur r file pargs true nil mx ov)
+          (contains? #{"-q" "--quiet"} a) (recur r file pargs dd nil mx ov)
+          (and (contains? #{"run" "eval"} mode) (= a "--max-threads")) (recur r file pargs dd :max-threads mx ov)
+          ;; `vs run --long-overflow throw <file.vs>` (overflow-spec): before the file, as --max-threads is
+          (and (contains? #{"run" "eval"} mode) (= a "--long-overflow")) (recur r file pargs dd :long-overflow mx ov)
           (and (contains? #{"run" "eval"} mode) (or (= a "--workers") (str/starts-with? a "--workers=")))
           [(die (str mode ": --workers " workers-gone)) nil]
           (str/starts-with? a "-") [(unknown-option a) nil]
-          :else (recur r (set a) pargs dd false mx))))))
+          :else (recur r (set a) pargs dd nil mx ov))))))
 
 (defn- file-verb
   "cli_file_verb: `vs run|eval|count <file.vs> [args…]` (and `vs <file.vs> …`); for `run` and `eval`, the cap on the
@@ -270,6 +289,7 @@
              (str "no such program file: " (:file r))
              (str "no such program file: " (:file r) " — `vs " mode "` takes a .vs file")))
       (and m (or (not (digits? m)) (= 0 (parse-long m)))) (die (str mode ": --max-threads is a count >= 1, not '" m "'"))
+      (overflow-refusal mode (:long-overflow r)) (overflow-refusal mode (:long-overflow r))
       (and run? (nil? m) em (or (not (digits? em)) (= 0 (parse-long em))))
       (die (str "VS_MAX_THREADS is a count >= 1, not '" em "'"))
       :else (merge {:do (keyword mode) :verb mode} (dissoc r :max-threads) (when run? {:max-threads m})))))
@@ -283,16 +303,21 @@
     (die "-e needs a form (`vs -e '(+ 1 2)'`)")
     (let [[form & more] args
           [opts tail] (split-with (fn [x] (not= x "--")) more)
-          [a r] (parse (vec opts) [quiet-spec] {})]
+          ;; `vs -e '<form>' --long-overflow throw` (overflow-spec): aot/vs.c's THE -e ENTRY serves no line with a word
+          ;; after the form but -q (eval_slot), so the launcher never answers this line from a default-mode entry
+          [a r] (parse (vec opts) [quiet-spec overflow-spec] {:long-overflow "-e: --long-overflow needs a mode (wrap or throw)"})
+          ov (:long-overflow (:options r))]
       (cond
         a a
         (seq (:arguments r)) (die "-e takes one form and no program arguments (program arguments follow `--`)")
-        :else {:do :eval-form :verb "-e" :form form :args (vec (rest tail))}))))
+        (overflow-refusal "-e" ov) (overflow-refusal "-e" ov)
+        :else (cond-> {:do :eval-form :verb "-e" :form form :args (vec (rest tail))} ov (assoc :long-overflow ov))))))
 
 ;; ── compile ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (def compile-specs
-  "`vs compile <file.vs> [-o | --out <out.wasm>] [--aot] [--sourcemap] [--debug] [--validate] [--repl | --no-repl]`"
+  "`vs compile <file.vs> [-o | --out <out.wasm>] [--aot] [--sourcemap] [--debug] [--validate] [--repl | --no-repl]
+   [--long-overflow wrap|throw]`"
   [["-o" "--out PATH" "the output module (default <stem>.wasm beside the source)"]
    [nil "--aot" "also precompile the module into <out>.cwasm"]
    [nil "--sourcemap" "embed the source's text in the module's source map"]
@@ -301,14 +326,17 @@
    [nil "--repl" "carry the REPL (THE REPL MODE)"]
    [nil "--no-repl" "compile the source static"]
    [nil "--print-sources" "print every source the compile composes, the file last, and compile nothing"]
+   overflow-spec
    quiet-spec])
 
 (defn- compile-verb
   "cli_compile's argv: the options anywhere, then one program file."
   [ctx args]
-  (let [[a r] (parse args compile-specs {:out "compile: -o needs a path"})]
+  (let [[a r] (parse args compile-specs {:out "compile: -o needs a path"
+                                         :long-overflow "compile: --long-overflow needs a mode (wrap or throw)"})]
     (cond
       a a
+      (overflow-refusal "compile" (:long-overflow (:options r))) (overflow-refusal "compile" (:long-overflow (:options r)))
       (empty? (:arguments r)) (die "compile: no program file (`vs compile <file.vs> [-o <out.wasm>]`)")
       (next (:arguments r)) (die "compile: one program file (`vs compile <file.vs> [-o <out.wasm>]`)")
       (not (fs/file? (path ctx (first (:arguments r))))) (die (str "no such program file: " (first (:arguments r))))
@@ -361,6 +389,7 @@
    ["-j" "--jobs N" "run N files at a time"]
    [nil "--rebank" "run the whole suite and rewrite the receipt from a green run"]
    [nil "--list" "print the files the suite would run"]
+   overflow-spec
    ["-h" "--help" "this text"]])
 
 (defn- test-verb
@@ -375,8 +404,12 @@
         pats (:arguments r)]
     (cond
       bad (die (str "test: unknown option '" bad "' (`vs test [-v] [--jobs N] [--rebank] [--list] [pattern…]`; --help)"))
+      (and e (str/includes? e "--long-overflow")) (die "test: --long-overflow needs a mode (wrap or throw)")
       e (let [opt (re-find #"-j|--jobs" e)] (die (str "test: " opt " needs a number (`vs test --jobs N`)")))
       (:help o) {:exit 0 :out test-usage-text}
+      (overflow-refusal "test" (:long-overflow o)) (overflow-refusal "test" (:long-overflow o))
+      ;; the receipt is the default mode's suite: a throw run is read from its summary line, never banked
+      (and (:rebank o) (= "throw" (:long-overflow o))) (die "test: --rebank banks the default mode's suite — not with --long-overflow throw")
       (or (not (digits? jobs)) (= 0 (parse-long jobs))) (die (str "test: --jobs takes a positive number, not '" jobs "'"))
       (not (fs/directory? (path ctx dir))) (die (str "test: no test directory at " dir " (VS_TEST_DIR overrides)"))
       (and (:rebank o) (seq pats)) (die "test: --rebank banks the whole suite — no pattern")
@@ -631,9 +664,15 @@
       (= verb "mesh") (die "there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)")
       (= verb "dist") {:do :dist :verb "dist" :args args}
       ;; THE PERF TABLE (vs.main.run bench-run): `vs bench --help` answers from the usage text, compiling nothing
-      (= verb "bench") (if (some (fn [a] (contains? #{"-h" "--help" "-?"} a)) args)
-                         {:exit 0 :out (help-block usage-text "  vs bench ")}
-                         {:do :bench :verb "bench" :args args})
+      ;; `vs bench --long-overflow throw`: the board hands the mode to each `vs run` of its rows; the word is checked
+      ;; here, before the board compiles
+      (= verb "bench") (let [bad (some (fn [[a m]] (when (= a "--long-overflow") (overflow-refusal "bench" (or m ""))))
+                                       (map vector args (concat (rest args) [nil])))]
+                         (cond
+                           (some (fn [a] (contains? #{"-h" "--help" "-?"} a)) args)
+                           {:exit 0 :out (help-block usage-text "  vs bench ")}
+                           bad bad
+                           :else {:do :bench :verb "bench" :args args}))
       ;; VsM's theorems (vs.main.run prove-run, recheck-run; docs/type-system/U6-vsm-model.md §2.5, §2.7): `prove` checks
       ;; them with the .vs kernel, `recheck` hands the same terms to Lean 4's kernel, the one foreign step
       (= verb "prove") (if (some (fn [a] (contains? #{"-h" "--help" "-?"} a)) args)
@@ -651,9 +690,12 @@
       (clj-word? verb) (clj ctx argv)
       ;; the front's own children (vs.main.test): a --jobs file, a bounded windowed / core compile — the bash's
       ;; `vs-wasm-leg --compile-windowed` and its test_one subshell
-      (and (= verb "--test-one") (= 5 (count args))) {:do :test-one :args args}
-      (and (contains? #{"--compile-windowed" "--compile-core"} verb) (= 1 (count args)))
-      {:do :compile-windowed :file (first args) :single (= verb "--compile-core")}
+      ;; a sixth word of --test-one and a second of the compile children is the overflow mode of the parent's run
+      ;; (`throw`; absent for the default): the mode is a word of the command line here too, never the environment
+      (and (= verb "--test-one") (contains? #{5 6} (count args))) {:do :test-one :args args}
+      (and (contains? #{"--compile-windowed" "--compile-core"} verb) (contains? #{1 2} (count args)))
+      (cond-> {:do :compile-windowed :file (first args) :single (= verb "--compile-core")}
+        (= "throw" (second args)) (assoc :long-overflow "throw"))
       (str/starts-with? verb "-") (unknown-option verb)
       (str/ends-with? verb ".vs") (file-verb ctx "run" argv)
       :else (die (str "unknown verb '" verb "' (see `vs --help`)")))))

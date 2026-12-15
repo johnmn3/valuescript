@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-neg
 source src/vs/jit_wasm.vs
-span sha256:329c81269cefdf7d99ef09f7e5e19c1311785f0a209d9dc586c60a15641fe07a 359
-module fn fn.wasm sha256:0a84bb933505de3b6953742509d6f315bf3fd7afe8f1849a18a2864f93ed8516 935 kind=1
+span sha256:82d05a652c6bfc565ab749fb30cfd68311ecebc54462ba590ba5cd98ea7b5375 359
+module fn fn.wasm sha256:8ec5021a3dd18b16fc0639b196381258722411ff5d6d13e845a2589aa58bb137 935 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"

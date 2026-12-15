@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w6nb-call-hit?
 source src/vs/jit_wasm.vs
-span sha256:b0d561084a419a87b94068cf37d20fb39ae916a4766f6624a1fec8617f0f56e2 566
-module fn fn.wasm sha256:7fe0a00dde7fbb91f6b3527355031b99120854321e24b8217bc3c6b42592e896 2457 kind=1
+span sha256:ac0502a2d0b9705c67c1944ac3243b39c004dcc0664ac63d5d0f17c930d03a6d 659
+module fn fn.wasm sha256:8d9edf585184ff214810bb82131241ea22977d1f31a0a13a100d2d6dce750856 2658 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/w5-rung-dd-fold-mt
+source src/vs/jit_wasm.vs
+span sha256:70dc04a8d7fa1e707ffd8f99bcdadbd44a1958357f205279e166a95ea451cdf1 605
+module fn fn.wasm sha256:c1ab19f731b864e886a54c3158f448432843ef9b3d37d86eb34229a5a148bd1b 1942 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "values-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.jit-wasm/w5-value-mt"
+leaf fn 6 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-door-operand?
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

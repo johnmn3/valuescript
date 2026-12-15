@@ -9,7 +9,9 @@ vs.jit-wasm/w5-emit-rung-addr
 vs.jit-wasm/w5-emit-rung-arr-aget
 vs.jit-wasm/w5-emit-rung-bit
 vs.jit-wasm/w5-emit-rung-count
+vs.jit-wasm/w5-emit-rung-ddiv
 vs.jit-wasm/w5-emit-rung-divmod
+vs.jit-wasm/w5-emit-rung-exact
 vs.jit-wasm/w5-emit-rung-field
 vs.jit-wasm/w5-emit-rung-fold
 vs.jit-wasm/w5-emit-rung-int
@@ -19,6 +21,7 @@ vs.jit-wasm/w5-emit-rung-mmap
 vs.jit-wasm/w5-emit-rung-neg
 vs.jit-wasm/w5-emit-rung-scan16
 vs.jit-wasm/w5-emit-rung-step
+vs.jit-wasm/w5-emit-rung-todbl
 vs.jit-wasm/w5-emit-rung-unchecked
 vs.jit-wasm/w5-emit-t1-door
 vs.jit-wasm/w5-rung-op

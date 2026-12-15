@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-sc-door-call?
+source src/vs/jit_wasm.vs
+span sha256:effbe41b1b5f734ebc53a9a310832b8c21891d7ee86c173fea183574500ac907 315
+module fn fn.wasm sha256:655debaeb1f3520fe43723104d53728e475380996e20685989dd0b3b05767d8b 1562 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-rung-opname"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "vs.jit-wasm/w5-rung-mt"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

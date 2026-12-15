@@ -158,7 +158,7 @@ differs, and each difference is named D1–D6 below.
 | compares | `<` `>` `<=` `>=` of longs, of doubles, mixed | as the JVM | `i64.lt_s` … `f64.lt` … (a long converted) | — |
 | doubles | `+ - * /` of doubles, a long operand converted | IEEE binary64 | `f64.add` … `f64.div` | — |
 | | `(/ x 0)`, x the boxed double 0.0 · `(/ -1.0 0.0)` | ##NaN · ##-Inf | `f64.div` | ArithmeticException "Divide by zero" for the boxed operand; ##-Inf for the primitive one (D2) |
-| | `(max 1.0 ##NaN)` · `(max -0.0 0.0)` · `(min -0.0 0.0)` | ##NaN · 0.0 · 0.0 | `f64.max` / `f64.min` | — |
+| | `(max 1.0 ##NaN)` · `(max -0.0 0.0)` · `(min -0.0 0.0)` | ##NaN · 0.0 · -0.0 | `f64.max` / `f64.min` | `(min -0.0 0.0)`: 0.0 for the boxed operand, -0.0 for the primitive one (corrected at N.2: the cell read 0.0, the boxed JVM's answer, where `f64.min`'s is -0.0, as `un_semantics_test.vs` pins) |
 | conversions | `(double 9007199254740993)` | 9.007199254740992E15 | `f64.convert_i64_s` | — |
 | | `(long 1.9)` · `(long -1.9)` · `(long ##NaN)` | 1 · -1 · 0 | `i64.trunc_sat_f64_s` | — |
 | | `(long 1e19)` | 9223372036854775807 | `i64.trunc_sat_f64_s` | IllegalArgumentException "Value out of range for long: 1.0E19" (D3) |
@@ -200,8 +200,13 @@ NOT VERIFIED which of them VS serves today, and no oracle was run for them here 
 - **D2** a double divided by zero is IEEE's answer in every form; the JVM throws when the operands are boxed.
 - **D3** `long` of an out-of-range double saturates; the JVM throws.
 - **D4** `int` of an out-of-range long wraps, of an out-of-range double saturates; the JVM throws "integer overflow".
-  `Math/toIntExact` throws.
-- **D5** `short` and `byte` wrap; the JVM throws "Value out of range".
+  `Math/toIntExact` throws. The same cast is the operand cast of `unchecked-add-int` … `unchecked-remainder-int`
+  (`(unchecked-multiply-int 0x1ffffffff 2)` is -2: the operand's low 32 bits; the JVM throws) and the stored value of
+  `aset-int`, which clojure.core defines as `(int val)` (N.2 item 4, §9). A library function's own int PARAMETER
+  (`subvec`, `drop` of a vector, `nth`) keeps Clojure's refusal: no cast was written there.
+- **D5** `short` and `byte` wrap; the JVM throws "Value out of range". A Double operand truncates saturating first
+  (`i32.trunc_sat_f64_s`), then wraps: `(short 15000000.5)` is -7744. `aset-short` and `aset-byte` store the same
+  cast.
 - **D6** the old checked `+` throw, as VS's kernel raised it, said "integer overflow" (`nr_ovf`); it is gone with D1.
   The named checked functions say "long overflow", as the JVM's `*Exact` do (`nr_lovf`).
 
@@ -209,6 +214,10 @@ Code that wants bytes calls a byte function by name (§2.3). Nothing else in the
 `subs`, `nth`, `clojure.string/index-of` or the JDK String methods.
 
 ### 2.2 The fast path, op by op (owner: this unit; `jit_wasm.vs`, twins in `backend.vs`)
+
+**AS BUILT (N.2, §9):** the slow arms call the node's own callee over boxed operands, not `$div0` / `$lovf` / `$iovf`;
+the exact functions and `==` / `double` are read by their resolved names (ops 70–78), not routed by the analyzer. The
+cells below that the first probe pair does not carry are listed in §9 N.2 "Not in this list".
 
 Operands typed long (`i64` locals `a`, `b`) or double (`f64` locals `x`, `y`). "Today" names the function that writes it;
 "change" is this unit's edit. `$div0`, `$lovf`, `$iovf` are the kernel exports of §2.4; each raises its exception and
@@ -276,6 +285,9 @@ call; under D1 only the named checked functions pay it.
 
 ### 2.3 New core vocabulary and the checked functions (owner: this unit; `src/vs/core.vs`, `analyzer.vs`)
 
+**AS BUILT (N.2, §9):** no analyzer route for the exact functions and no `vs.core/num-intx`; the rung types the
+resolved names over proven longs and every other operand takes the shims as today.
+
 **The byte functions** the compiler and the toolchain call by name, once their namespaces read chars:
 
 ```
@@ -313,6 +325,9 @@ is now the same as the plain operator's.
 
 ### 2.4 The kernel changes (owner: this unit; `src/vs/kernel/wasm/program_runtime.vs`, a kernel port)
 
+**AS BUILT (N.2, §9):** the rows and mode 0 as below; no `rt-div0` / `rt-lovf` / `rt-iovf` export (no slow arm calls
+one); `n_maxmin` answers `f64.max` / `f64.min` on a tie of two Doubles.
+
 - **The rows answer the table**, so an untyped operand answers what a typed one does: `num-add/2`, `num-sub/2`,
   `num-mul/2`, `num-inc/1`, `num-dec/1` (`fa3add` … `fa3dec`, 4299-4310) call `n_arith` with mode 2 (wrap), not 0;
   `num-sub/1` (`fa3neg`, 4315) `n_neg` mode 2. `num-int/1` (`fa3int`, 4334) wraps a long and saturates a double;
@@ -340,6 +355,15 @@ refused as an unknown value. `help.vs` (`vs compile …` at 26) names it on each
 verb's opts as `:long-overflow` (`"wrap"` when absent), and from there into the compile's `flags` map
 (`compile-file*`, build.vs:2186: `{:smap … :debug … :validate …}`).
 
+**AS BUILT (N.2, §9; corrected 2026-12-11, "N.2 correction: the flag decides the mode"): the mode reaches the
+compiler as the launch word described next, `ovfthrow`: a word of the builder's `compile` and `session` command lines
+(`build.vs` `ovf-words`), marked once for the process by boot.vs (`ovf_word_p`, `ovf_mark`: the Var `01 "ovf"`) and
+answered to the analyzer by program-runtime's row `prog:__vs-long-overflow-throw?` (`ovf-throw?`). Pair 1 was first
+written with a directive form instead, `(--vs-long-overflow "throw")`, obeyed wherever the analyzer met it; that is a
+per-file semantics marker and was removed before any pair was built. The form is now a compile error naming the flag.
+The throw mode's operators are `vs.core/num-addx` … `num-decx` in both positions, not `checked-+` …;
+`long-overflow-mode` is a call.**
+
 **How it reaches the compiler.** Not through `guest-env-args` (build.vs:250-260) or `guest-switches` (262-265): those
 are `System/getenv` reads, the path U8 §1 measured not reaching the compiler, and PLAN §3a rules the mode out of it. A
 compile runs as THE SESSION (`compile-session`, build.vs:1671: `<embedder> --exec-load abi … <image> session lazy macros
@@ -348,9 +372,12 @@ compile runs as THE SESSION (`compile-session`, build.vs:1671: `<embedder> --exe
 front adds it to the session's words for a `throw` compile (`compile-session`, `run-incremental`'s session, run.vs:100-
 140, and the test verb's). The analyzer reads the bit once into the compile context the emitter already receives
 (beside the dialect, `cljs-lowering?`), so every form of one session compiles under one mode; the emitter tests it in
-the op arms below. A session never changes mode. NOT VERIFIED: how the corpus reads a session word today (the five
-bits above are read by the kernel); N.2 reads that first, and if no path exists the bit is read through the same
-kernel accessor the `derive` bit uses.
+the op arms below. A session never changes mode. READ at N.0 (§9): the table cited above is not the session's.
+`boot.vs:14351-14356` stages the tokens of the `VS_U1_OFF` environment mask (`u1_bit`, 14283-14288). The session
+verb's own words (`units` `exec` `lazy` `print` `macros` `library` `census`) are compared inline at
+`boot.vs:16740-16764`, and a word reaches the corpus as a kernel Var and a row: `exec` sets the Var `01 "ils"`
+(16802-16808) and the corpus asks `(__vs-session-exec?)` (`program_runtime.vs:29150`). `ovfthrow` is one more word
+there, with its own Var and row; the bit numbers above do not apply.
 
 **The two sequences per op** (operands `i64` locals `a`, `b`; F3r and E1 drop the test wherever they prove the range):
 
@@ -385,6 +412,7 @@ in both modes. A shim library composed in front of a program (`c/lib-chain`) is 
 | THE -e ENTRY and the evaluator snapshot | `eval_slot` (src/engine/aot/vs.c:796-830, `vs-e-v1`) and the snapshot key (vs.c:1437, `vs-e-snap-v2`) | none needed: `eval_slot` answers -1 for any word after the form but `-q` / `--quiet` (vs.c:812-815), and for a line not led by `-e`, so a `--long-overflow` line never reaches either slot and the front compiles it. When the `vs-e-v1` text key is replaced by definition keys (CLAUDE.md "keyed by definition"), those are the records above, which carry the mode |
 | the pack source key | `check-pin.sh --key` (toolchain/engine-prebuilt/check-pin.sh:2-12: the tracked files' hash) | none: packs hold only default-mode code, and the default is tracked source (`src/vs/main.vs`'s spec), inside the key |
 | the session image | `session-image-id` (build.vs:1529) | none: the image is the compiler, the same in both modes; the mode is the session's launch word |
+| THE SESSION's per-definition cache | boot.vs `ses_key` / `ses_hit` (entries `" sd "`, generations `" sg "`; in the session's memory, gone with its process) | none: the launch word is read once, before the first form, and no request moves it, so every entry of one session is of one mode. A second mode is a second process with its own cache |
 
 **Asking the mode in a program.** `(vs.core/long-overflow-mode)` answers `:wrap` or `:throw`, the compile's mode, as a
 constant the emitter folds. The semantics test reads it to pin each mode's answer in one file (§4), and a benchmark
@@ -472,16 +500,20 @@ the JVM's, so no row overflows a long under `+ - *` (where the JVM would throw a
 (defn quot-long [n] (loop [i 1 acc 0] (if (< i n) (recur (inc i) (+ acc (quot 9000000000000 i))) acc)))
 (defn rem-mod [n] (loop [i 1 acc 0] (if (< i n) (recur (inc i) (+ acc (rem (- i) 7) (mod (- i) 7))) acc)))
 (defn div-ratio [n] (loop [i 1 acc 0] (if (< i n) (recur (inc i) (if (integer? (/ i 3)) (inc acc) acc)) acc)))
-(defn bits-64 [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (bit-xor acc (bit-shift-left i 40) (unsigned-bit-shift-right acc 3))) acc)))
+(defn bits-64 [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (bit-xor acc (bit-shift-left i 40) (unsigned-bit-shift-right acc 1))) acc)))
 (defn eq-long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (bit-and i 1023) 512) (inc acc) acc)) acc)))
 (defn eqeq-mixed [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (== (bit-and i 1023) 512.0) (inc acc) acc)) acc)))
-(defn dbl-math [n] (loop [i 0 x 1.0] (if (< i n) (recur (inc i) (+ (/ x 1.0000001) (* 0.5 (- x 0.25)))) x)))
+(defn dbl-math [n] (loop [i 0 x 1.0] (if (< i n) (recur (inc i) (+ (/ x 1.0000001) (* 0.5 (- 0.25 x)))) x)))
 (defn long->double [n] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x (double i))) x)))
 (defn double->long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (long (* i 0.75)))) acc)))
 (defn add-boxed [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
 (defn dbl-boxed [n dv] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x (* 0.5 (nth dv (rem i 1000))))) x)))
 (defn eq-boxed [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (nth v (rem i 1000)) 4294967807) (inc acc) acc)) acc)))
 ```
+
+Two bodies above are not the first draft's (N.0, §9): `bits-64` shifted right by 3, a recurrence of period 32 that
+answers 0 at n = 100,000 and 1,000,000, and `dbl-math` subtracted `(- x 0.25)`, which is `##Inf` from about trip 1,750.
+Each was run on the JVM before it was changed.
 
 Rows: `add-long add-exact add-unchecked mul-long mul-unchecked quot-long rem-mod div-ratio bits-64 eq-long eqeq-mixed
 dbl-math long->double double->long add-boxed dbl-boxed eq-boxed` (17). `add-long` and `add-unchecked` must emit the same
@@ -621,8 +653,10 @@ No file carries the marker; the text is built at run time where a test must name
 
 **Both modes.** `un_semantics_test.vs` and `un_alloc_test.vs` run twice: `bin/vs test <file>` and `bin/vs test
 --long-overflow throw <file>`; each row that the mode changes reads `(vs.core/long-overflow-mode)` and pins that mode's
-answer, so neither run skips a row. Today the option does not exist, so the throw run is the same as the plain one
-and the `:throw` arms are unreached (the rows read the mode in a `try` that answers `:wrap` while the name is unresolved).
+answer, so neither run skips a row. Today the option does not exist. MEASURED at N.0 (§9, 2:05 PM ET): the rows'
+`(try (vs.core/long-overflow-mode) (catch Exception _ :wrap))` does not answer `:wrap` on today's pair; the unresolved
+name is `RUN-TRIP form 404 vs.core/long-overflow-mode` and the process exits 1, so these two files cannot run before
+L1. `(resolve 'vs.core/long-overflow-mode)` answers nil without a trip, which is how `num_rows.clj` reads the mode.
 
 **Why `.git/index`.** The test runner has no process family (`vs.host`'s `:proc` is served to `vs bench`'s compiled
 program, not to `bin/vs test`), so it cannot run `git ls-files`. A committed list would go stale the moment a file is
@@ -736,3 +770,868 @@ quot / rem of MIN by -1 answer MIN and 0 through a `b == -1` arm (§2.1, coordin
   unit's to move.
 - Moving the corpus to the user path puts its untyped arithmetic on row calls; L1's fast paths must land first, or the
   compile price regresses (N.0 b).
+- `test/vs/main_test.vs` is red at main `118cc688a50`, before this unit: `bin/vs test test/vs/main_test.vs` →
+  `WALLED(run: form 1418 vs.main.read/core-publics)` (lines 424 and 426 call a function no source defines), and five
+  more rows fail behind the wall (§9, N.2 items 5 and 6, "Found, not this unit's"). Not fixed here: the front's test of
+  surfaces other lanes own.
+
+## 9. Ledger
+
+One entry a step, newest last. Times are ET. A probe pair's or a landing's full change list is written here before it
+is built (rule 22), and the branch handed to the coordinator with it.
+
+### N.0, measured 2026-12-11 (2:29 PM – 3:07 PM ET)
+
+Tree `118cc688a505` (main), builder `53e611a8919c290b`, this box (4 cores, 15 GB). Receipts:
+`docs/receipts/2026-12-11-unit-n-baselines/` and `docs/receipts/2026-12-11-unit-n-census/`. N.0 turns no test green.
+
+**(a) The rows.** `test/perf/scoreboard/num_rows.clj` (`perfc.num-rows`, 17 rows) through `bin/vs bench`: the answers
+agree on all 17; the geometric mean of VS ÷ JVM is ×18.9. Under the JVM today (ratio under 1): `add-long` ×0.63,
+`add-unchecked` ×0.015, `mul-long` ×0.20, `rem-mod` ×0.27, `eq-long` ×1.0. Over it, largest first: `bits-64` ×2389,
+`add-exact` ×1658, `long->double` ×1069, `dbl-math` ×304, `eqeq-mixed` ×287, `dbl-boxed` ×146, `double->long` ×110,
+`div-ratio` ×106, `eq-boxed` ×38.5, `add-boxed` ×36.9, `mul-unchecked` ×3.6, `quot-long` ×3.1. Every row over ×30
+names an op with no rung arm (§1.2's list), read from the op table and not from a profile; `bits-64` is there because
+its `bit-xor` has three operands and the rung types a bit op at two (`w5-rung-call-mt`, ops 22–28), so N.2 nests an
+n-ary bit op into binary ones. `mul-unchecked` and `quot-long` have rung arms today (ops 8 and 63), so their ×3.6 and
+×3.1 are the emitted sequence's, and the done bar needs that sequence itself to win. The two models side by side (10^7 trips, ms; user ns / marked ns): add-long 3 / 33 · mul-long
+1 / 32 · add-dbl 6 / 33 · div-int 34 / 3,949 · eq-num 2 / 2,482 · bits 2 / 34.
+
+**(b) The compile price.** Three measurements, all on this box.
+- An edit (`t-edit`): `toolchain/fast-loop` over the dev image `57f9a2af668a8459`, 2:51:23–2:52:04 PM ET, 41.1 s wall:
+  `FAST-LOOP: 30/30 right · T-edit max 665 ms · 30 under 1000 ms · 0 traps/X rows -> GREEN` (`fast-loop.txt`). The
+  ledger's row is 0.556 s. The compile column alone is 22–112 ms for a defn and 375–381 ms for a `defmacro`.
+- The records check on the clean tree: `bin/vs build --plan` → `stale set: 0 records in 0 files`, 52.9 s wall.
+- A corpus form's harvest (`harvest-form`, 22.3 s in the ledger): **RED here, not measured.** One form of `core.vs`
+  edited (`prog-h-coll-pathlast?`, `(+ i 1)` → `(+ 1 i)`), then `bin/vs build`: 10 min 16 s wall, exit 1
+  (`build-harvest.txt`, `build-harvest-summary.txt`). The plan read 1 stale record in 1 file. The harvest then wrote
+  all 2,840 of `core.vs`'s records under the tree's pair (`RECORDS-WRITE: units 2840 · records changed 2840 · diverged
+  0`, minter `53e611a8919c290b`), and the check read every one stale: `minted by 53e611a8919c290b, unverified: no
+  record of src/vs/core.vs shows it reproducing the output of the tree's builder of record fcd4192b7ff4b5b6`. The one
+  rewritten record read (`vs.core/-atom?`) differs from the committed one by its minter, a dropped `span` line and
+  `pos` rows that went from form-relative to file line numbers; its `fn.wasm` digest is the same. Provenance: tree
+  `118cc688a505` plus that one-line edit; the first build on this box (no `.work/vs-build`, no session cache before
+  it), so the wall also holds the harvest tool's compile, the records bundle and the pair's precompile. Not run a
+  second time (a 10-minute job that fails the same way). The tree is restored (`git checkout`, `git clean` of
+  `records/`). **Blocked for this lane:** records for a corpus edit cannot be banked from this box with `vs build`;
+  a corpus edit goes on the branch as source, is checked in the dev image's session, and its records are the
+  coordinator's landing's.
+
+**(c) The census.** `toolchain/num-census.vs`, compiled once and run under `vs-aot --host` over the 711 marked `.vs`
+and `.clj` sources, 2:46–2:50 PM ET (38 runs, all exit 0, 279.1 s summed): **18,303 sites** — `text` 14,139 · `bits`
+1,558 · `class` 930 · `declare` 623 · `byte` 284 · `toint32` 202 · `div` 182 · `wide` 172 · `print` 139 · `eq` 28 ·
+`hash` 27 · `ovf` 19 · `hint` 0. The thirteen corpus files hold 2,039 of them (`text` 688, `declare` 621, `bits` 443,
+`class` 125, `toint32` 99, `wide` 29, `div` 22, `print` 11, `byte` 1); `src/vs` outside the corpus 7,899; `toolchain`
+2,849; `src/java` 1,964; `src/edit` 1,150. A site is a place the two models can differ, not a place they do: the
+census sizes N.3's reading, and the rows are in `docs/receipts/2026-12-11-unit-n-census/` by home. The kernel ports'
+bodies are one quoted form each and are not walked (their sites are the 140 in the forms around them).
+
+**(d) The ClojureScript layer.** ClojureScript 1.11.132 on Node answered the five names (`cljs-oracle.txt`); VS serves
+none of them in a user namespace today (`imul`, `int-rotate-left`, `bit-count`: "Unable to resolve symbol"; `js-mod`
+and `bit-shift-right-zero-fill` only under the CLJS dialect, analyzer.vs:20910/20914). The oracle's answers are the
+rows a later step pins when it serves them; no step of this unit's done bar needs them served.
+
+**Corrections N.0 made to this spec** (each in place, marked "N.0"):
+- §2.7 `bits-64` shifts right by 1: the first draft's shift by 3 has period 32 in the row's loop and answers 0 on both
+  sides, which measures nothing. `dbl-math` multiplies `(- 0.25 x)`: the first draft's `(- x 0.25)` diverges to ##Inf
+  within the first trips.
+- §4: `(try (vs.core/long-overflow-mode) (catch Exception _ :wrap))` does not answer `:wrap` before L1. An unresolved
+  var is a RUN-TRIP at the form (exit 1), which no `catch` sees (`mode-helper-trip.txt`). So L1 must define
+  `vs.core/long-overflow-mode` as a var that resolves, and the red tests that read it stay unrunnable, not red, until
+  then. The scoreboard program asks `(resolve 'vs.core/long-overflow-mode)` first.
+- §2.4a: the session's launch words are not the table at `boot.vs:14351-14356` (that is the `VS_U1_OFF` mask). They are
+  compared inline at `boot.vs:16740-16764`; a word reaches the corpus as a kernel Var and a row
+  (`(__vs-session-exec?)`). `ovfthrow` is added there.
+
+**Found, for N.2's change list.**
+- §2.1 prints `(min -0.0 0.0)` as 0.0; `f64.min` and `Math.min` answer -0.0, and `un_semantics_test.vs` wants "-0.0".
+  The table's cell is the typo; N.2 corrects it with the arm.
+- Today's messages, run here (`vs-today-probe.txt`): `(+ Long/MAX_VALUE 1)` "integer overflow"; `add-exact` "long
+  overflow"; `(int 2147483648)` "integer overflow"; `(long 1e19)` "Value out of range for long: 1.0E19".
+- `(find-ns 'vs.core)` is false on VS, so a program cannot test for the namespace; `resolve` of the var is the test.
+- A `vs.`-prefixed namespace gets no Java lowering (`java-lowering?`, analyzer.vs:20142): `Math/floor` in
+  `vs.tool.num-census` was "No such namespace: Math". The census tool's namespace is `num-census`.
+- `vs run` of a program with requires compiles whole on every run (1 min 13 s for the census tool); a tool that runs
+  many times is compiled once (`vs compile -o`) and run under `vs-aot --host`.
+- `toolchain/fast-loop:32` and `toolchain/byform-link:17` set `VS="$REPO/vs"`: they assume the clone's directory is
+  named `vs`. Run here through a link of that name, the loop is GREEN (above).
+
+### N.1, 2026-12-11 (3:10 PM – 3:16 PM ET)
+
+Receipt: `docs/receipts/2026-12-11-unit-n-vocabulary/`.
+
+**What a marked namespace calls** (§2.3's NOT VERIFIED, read from the compiled module of a marked probe): `(count s)`
+is `vs.core/prog--count--1`; `(subs s b)` and `(subs s b e)` are the kernel's `sub1` and `sub2` (`$sub_clamped`:
+below 0 reads 0, past the end reads the end, begin past end swaps); `clojure.string/index-of` and `last-index-of` are
+`prog--clojure-string--index-of` / `--last-index-of` and their `--3` bodies.
+
+**Written** (`src/vs/core.vs`, after `char-last-index-of`): `byte-count`, `prog--vs-core--byte-subs--2` / `--3`,
+`byte-index-of` and its `--3`, `byte-last-index-of` and its `--3`, `prog-h-byte-clamp`, the `;;@arity` row.
+`byte-subs` spells the clamp over `rt-strlen` and `rt-ssub` and does not call this file's own `subs`, whose meaning
+N.6 changes.
+
+**Checked** in the dev image's session (`57f9a2af668a8459`): the eight definitions load, and their bodies answer the
+marked namespace's answers on the probe's 20 cases over `"héllo"` (clamps, the swap, a slice through a character, nil for no
+match, a char needle), while a user namespace's `count` and `subs` still answer 5 and "él".
+
+**Not green yet, and why.** `un_semantics_test.vs` `byte-functions-read-bytes` calls `vs.core/byte-subs` by name at
+two arities; the session does not serve a by-name call at a per-arity body (`E … vs.core/byte-subs`), the program
+link does. The test turns green on the pair that lands these records.
+
+**For the coordinator's landing:** the records of the eight definitions (this box's `vs build` does not bank them,
+N.0 b), the release delta, and a `toolchain/core-set.tsv` row for each name once the compiler or the toolchain calls
+it (N.4–N.6; until then they sit in the lib module, as `clojure.string/last-index-of` does today).
+
+### N.2, 2026-12-11 (3:16 PM – 4:06 PM ET): L1's probe pair, the change list frozen
+
+Receipt: `docs/receipts/2026-12-11-unit-n-l1/`. Branch `ts/unit-n`. **No pair was built here** (N.0 b: this box's
+`vs build` banks no records), so nothing below is measured on the new emitter; what was checked, and how, is named
+under "Checked here".
+
+**Read first, from the shipped emitter's own output** (`shipped-emitter-*.txt`: the dev image's `vs.wasm.backend`
+driven over each row's body):
+- `+ inc *` of proven longs are the checked sequence everywhere, a loop counter under a literal bound included.
+- **A defect in the shipped pair:** unary minus's overflow arm boxes the constant 0, not x, into the one-operand row
+  (`w5-emit-rung-neg` passed `sargc 1`, which boxes `s0`; the operands are `(0, x)`). `(- x)` of `Long/MIN_VALUE` in a
+  typed frame calls `(num-sub 0)`, which answers 0 and does not throw, and runs into the `unreachable` behind it.
+  Read from the emitted form, not run. Fixed in both emitters (`sargc 3`: the row takes `s1`).
+- `bits-64`: the three-operand `bit-xor` leaves the rung (`u/d3`, a scope an iteration); the same step written as two
+  nested calls is typed. `eqeq-mixed`, `dbl-math`, `long->double`, `double->long`: `==`, `/`, `double` and `long` of a
+  Double are row calls over boxes. `quot-long`: typed already, with `r/so` / `r/sc` around it every iteration.
+
+**The change list** (everything the pair carries; five files).
+
+`src/vs/kernel/wasm/program_runtime.vs` (a kernel port; `scripts/dsl-port-gate program-runtime` GREEN, 1,426,743 B):
+1. Rows `num-add/2` `num-sub/2` `num-mul/2` `num-inc/1` `num-dec/1` call `n_arith` mode 2 (wrap) and `num-sub/1`
+   `n_neg` mode 2. Mode 0 ("integer overflow" on `+ - *`) is deleted from `l_addsub`, `l_mul` and `n_neg`; its four
+   internal callers (`n_qr`'s ratio arm, `n_mod`, `n_abs`, `rk_swap_add2`) moved to mode 2.
+2. `n_icast` (`num-long` `num-int` `num-short` `num-byte`): a Long wraps to the width; a Double saturates
+   (`trunc_sat`, NaN 0) and then wraps to the width; BigInt, Ratio and BigDecimal keep Clojure's range throws.
+3. `n_maxmin`: two Doubles that tie answer `f64.max`'s / `f64.min`'s operand (`(min -0.0 0.0)` is -0.0). §2.1's table
+   said 0.0 there, which is the boxed JVM's answer and not the instruction's; the row is corrected below. MEASURED on
+   the shipped pair (`bin/vs -e`, 4:07 PM ET): `[(min -0.0 0.0) (max -0.0 0.0) (min 0.0 -0.0) (max 0.0 -0.0)]` is
+   `[0.0 0.0 -0.0 -0.0]` (a tie answers the second operand); this item makes it `[-0.0 0.0 -0.0 0.0]`.
+
+`src/vs/analyzer.vs`:
+4. (The atom and the directive of this item are SUPERSEDED: "N.2 correction", below. The routing stands.)
+   THE OVERFLOW MODE: `long-overflow-throw` (an atom), `ovf-directive?` / `ovf-directive!` (the form
+   `(--vs-long-overflow "throw")`, read beside the dialect directive in `vs-analyze`), `ovf-throw?` (never in a `vs.`
+   namespace), `num-ovf-name`. Under the mode `num-core-name` and `num-full-name` route `+ - * inc dec` to
+   `vs.core/num-addx` `num-subx` `num-mulx` `num-incx` `num-decx`, in call position and as values, and
+   `vs.core/long-overflow-mode` to `vs.core/long-overflow-mode--throw`.
+
+`src/vs/core.vs`:
+5. `num-foldx`, the `prog--vs-core--num-addx--0/--1/--3/--&`, `num-subx--1/--3/--&`, `num-mulx--0/--1/--3/--&`
+   arities over the kernel's `/2` rows, `num-incx`, `num-decx`, `long-overflow-mode` (`:wrap`),
+   `long-overflow-mode--throw` (`:throw`), two `;;@arity` rows.
+
+`src/vs/jit_wasm.vs` and its twins in `src/vs/wasm/backend.vs`:
+6. **Wrap by default.** `w5-range-safe-env?` answers true for every node whose callee is not one of the five `num-*x`
+   names (`w5-ovf-checked?`), so ops 1–5 and unary minus emit the bare `i64.add` / `sub` / `mul`. T1's door asks the
+   same question (`w5-emit-t1-door`, `d-t1-door`). The checked sequence, E1's window and F3r's proof stay, and serve
+   the throw mode's names and the exact functions.
+7. **The exact functions**, ops 70–75: `clojure.math/add-exact` … `negate-exact` and `java.lang.Math/addExact` …
+   `negateExact` by their resolved names, typed for proven longs only (`w5-emit-rung-exact`, `d-rung-exact`).
+8. **Unary minus's slow arm** (the defect above): `w5-emit-long-checked` / `d-long-checked` `sargc 3`.
+9. **N-ary `bit-and` `bit-or` `bit-xor`**: typed at two or more operands, emitted as the left fold.
+10. **THE DOUBLE EDGE**: op 76 `/` with a Double operand (`f64.div`, a long operand converted); op 77 `(double x)`
+    (`f64.convert_i64_s`; the names `double` and `vs.core/num-double`); op 78 `(== a b)` as a test (`i64.eq`, or
+    `f64.eq` over both as f64), with its two boolean-boxing consults (`w5-nilbool-node?`, `w6nb-call-hit?`).
+11. **Casts**: `(long x)` of a rung Double is `i64.trunc_sat_f64_s` (op 32; K8's raw-then-boxed admits it);
+    `vs.core/num-ulong` joins op 32 and `vs.core/num-int` op 33 (a long operand: its low 32 bits sign-extended).
+12. **Purity** (`w5-sc-numeric-call?`): ops 76–78 are numeric calls; so is `rem` / `quot` / `mod` of two proven longs
+    with a variable divisor (`w5-sc-div-call?`), whose one cold arm is a call that never returns. T2 kept that scope
+    ("it can throw") six days before P ruled such an arm pure (THE CALL THAT NEVER RETURNS, 2026-12-08); the checked
+    `+`'s overflow arm has run under an elided scope the same way since F3. This is the change with the least
+    precedent in the list: if a zero divisor in a scope-free loop misbehaves on the pair, it is this line.
+13. K8 (`w5-rung-boxed-op?`) admits op 76.
+14. **`unchecked-multiply-int`'s typed arm** (op 34; `w5-emit-rung-int-long`, `d-rung-int-long`): `i32.mul` of the two
+    operands' low words, sign-extended, and nothing else. The shipped arm tested both operands against the int range
+    and, past it, called the row for its cast's throw and then `unreachable`. Item 2 makes that cast wrap, so the row
+    would have returned and the frame trapped. Found on the last pass by reading every `drop` + `unreachable` site
+    against items 1–2 (five in `jit_wasm.vs`: the checked sequence, this one, the zero divisor, two no-return calls).
+
+`src/vs/core.vs`, the library's own casts:
+15. `prog-h-long-cast`, called by `prog-h-int-cast` in place of `(num-long x)`. An int PARAMETER's cast (`subvec`,
+    `drop` of a vector, …: `prog-h-int-cast`'s seven callers) keeps Clojure's refusal of a Double past the long range,
+    which the `num-long` row gave it until item 2. The test runs only for a Double. Pinned already by
+    `test/vs/pkt_b3_bodies_test.vs` `subvec-int-casts` and `test/vs/pkt_b3_fixes_test.vs`
+    `drop-a-vector-past-the-int-range`, which therefore do not change answer.
+
+Named, not changed: the kernel's MMAP operand casts (`mm_a`, `mm_v`) go through `n_icast 64`, so a Double address or
+value past the long range saturates where it threw. A non-number is refused as before.
+
+**Where this differs from §2, and why** (the sections above are marked AS BUILT where they changed):
+- §2.3 / §2.4a named new operators `vs.core/checked-+` … for the throw mode's value position. Built: the kernel's
+  existing `num-addx` `num-subx` `num-mulx` rows gain the other arities in core.vs and are the throw mode's operators in
+  both positions. One set of names, no new operator, and the rung reads them as ops 1–5 (the same emitter).
+- §2.3 routed `clojure.math/*-exact` and `Math/*Exact` in the analyzer and added `vs.core/num-intx`. Built: the rung
+  reads the resolved names (as it reads `java.lang.Long/bitCount`), so an untyped operand takes the shims exactly as
+  today and no shadowing rule is needed. `Math/toIntExact` is not typed (StrictMath.vs's compare and throw stands).
+- §2.2 / §2.4 exported `rt-div0` `rt-lovf` `rt-iovf` for the slow arms. Built: each slow arm calls the node's own
+  callee over boxed operands, as every existing slow arm does. No new kernel export, no ABI row.
+- §2.2 routed `==` to a rung-visible `vs.core/num-equiv`. Built: the rung reads the bare name `==` (and `double`).
+  Ops 76–78 are typed only in a frame something else made a rung frame (they are not `w5-rung-num-op?`): a frame
+  whose only numeric call is `==` or `double` stays as it is, so no marked corpus frame changes class before N.6.
+- **SUPERSEDED 2026-12-11 by "N.2 correction: the flag decides the mode" (below): the launch word was built, and the
+  directive described in this bullet was removed before any pair was built. The bullet stands as the record of why it
+  was first written the other way.**
+- **§2.4a carried the mode as a session launch word, `ovfthrow`.** Built: the front writes the directive form first in
+  the text it composes, the mechanism the CLJS dialect already uses (`(--vs-dialect …)`, analyzer.vs
+  `dialect-directive!`). Reasons: no boot.vs change and no second kernel module in the pair; a compile reads its mode
+  from the text its key is computed over; a resident session compiles programs of either mode. What it costs: a
+  session that compiled a `throw` program keeps the mode until a directive says otherwise, so the guard is `ovf-throw?`
+  (no `vs.` namespace is ever routed) and the front writes the directive on every `throw` compile. `un_mode_test.vs`
+  `the-session-word-exists` pins `"ovfthrow"` in boot.vs: that row is restated with the front change (it pins the
+  directive in analyzer.vs instead), with this paragraph as its reason. **This is the one design point changed
+  against a written test; if the coordinator rules for the launch word, the cost is a boot.vs word, a kernel Var and
+  a row, and the analyzer's atom read becomes that row.**
+- `(vs.core/long-overflow-mode)` is a call of a one-keyword function, not a constant the emitter folds.
+
+**Checked here.** Tier 1 GREEN on the tree. The kernel port emits and assembles. The core.vs and analyzer.vs forms
+load in a dev session and answer (`session-mode-check.txt`): the folds, the five throws ("long overflow"), the
+routing under and after the mode, session-compiled functions throwing on `+ inc * dec`, a `vs.` namespace never
+routed. Every changed emitter form loads in a dev session, and the op table answers the new names
+(`emitter-load-check.txt`). Item 15 answers in a dev session as its two tests pin (`library-cast-check.txt`; on the
+dev image's old kernel, so it shows the helper's own refusal and message, not the saturating row behind it).
+
+**Not checked, and why.** The emitter edits have not run: a form compiled by the session cannot call an image member
+of four or more arguments by name (measured: "Wrong number of args (4) passed to a fn"), and every emitter form does.
+The kernel rows were assembled, not executed. So the pair is the first execution of items 1–3 and 6–14.
+
+**What the pair must show** (the commands; the board's numbers are unknown until they run):
+- `bin/vs test test/xfail/type-system/un/un_semantics_test.vs`: every deftest but the ones named under "Not in this
+  list". The throw mode before the front change: a program whose first form is `(--vs-long-overflow "throw")`.
+- `bin/vs bench test/perf/scoreboard/num_rows.clj`: the rows whose emitted form changes are `add-long` `mul-long`
+  `rem-mod` (bare ops), `add-exact` (the checked sequence in place of three shim frames), `bits-64` (typed),
+  `eqeq-mixed` `dbl-math` `long->double` `double->long` (typed, no box, no scope), `quot-long` (no scope).
+  `mul-unchecked` (×3.6) is already the bare `i64.mul`; nothing here changes it and its cause is not known.
+- The tests of §3 N.2 item 4 change answers on this pair (the old throw "integer overflow" is gone); they are restated
+  on this branch before the landing, not before the probe.
+- A record compiled by the old emitter must not link against the new kernel: its checked sequence calls a row that
+  now returns, then `unreachable`. Every cache is keyed by the builder, so this needs nothing but is named.
+
+**Not in this list** (§3 N.2's list minus the above; each is unwritten, not staged):
+- The guarded unbox for untyped operands: `add-boxed` ×36.9, `dbl-boxed` ×146, `eq-boxed` ×38.5 do not move on this
+  pair. T1's door unboxes a Long in i32 and leaves the loop for anything else; the rows' longs are past i32 and their
+  doubles are FLOAT64 blocks. It is an extension of T1's two-copy loop, and it is not something to write without a
+  pair to run it on.
+- `/` of two longs and the kernel's small-Ratio path: `div-ratio` ×106 does not move.
+- `=` of a long and a Double as the constant, `short` `byte` `abs` `bit-set/clear/flip/test`, `unchecked-*-int`,
+  `+'`, Double `max` / `min`, `quot` / `rem` of Doubles as typed arms: each still answers through its row, correctly.
+- The front's `--long-overflow` option, its keys, the record's `overflow throw` line and tier 3's second run
+  ([packs]: after this pair, as §3 item 5 sequences it), the restated tests (item 4) and docs/semantics.md (item 6).
+
+So this pair is not the whole of L1: a second pair carries the guarded unbox and the long `/`, written against this
+one. That is two builds where §3 planned one; the reason is named above (the first cannot be run here before it is
+built), and it is charged to this lane.
+
+### N.2 item 4, 2026-12-11 (4:07 PM – 4:21 PM ET): the tests whose answers the table changes, restated
+
+27 test files, no new file, none skipped or weakened: each restated row pins BOTH modes (the wrapped long under
+`:wrap`, "long overflow" under `:throw`, chosen by `(vs.core/long-overflow-mode)`), or the cast's new answer, with a
+comment naming this unit, the ruling of 2026-12-11 and what the row pinned before. Where a row existed to hold the
+checked sequence's slow arm (`rung_checked_multiply_test.vs`, `rung_range_test.vs`), an exact twin over
+`java.lang.Math/multiplyExact` / `addExact` / … is added beside it, so the arm is still exercised in both modes.
+**None of them has run**: `vs.core/long-overflow-mode` does not resolve on the shipped pair, so they are red there by
+construction and are read on L1's pair. Every file is bracket-balanced (checked); the generated rows' wrapped values
+were computed and re-checked against two's-complement arithmetic.
+
+**Answers that changed** (before: `ArithmeticException` "integer overflow" in every program, unless said):
+- D1, `+ - * inc dec` past the long range (the wrapped value by default, "long overflow" under the mode):
+  `t1_raw_carry_test` (4 rows), `jit_long_rung_test` (9), `jit_long_rung_param_test` (6), `rung_checked_multiply_test`
+  (44, plus 39 exact twins), `rung_range_test` (15, plus 6 exact twins), `pkt_a2_numbers_test` (4),
+  `numerics_strings_test`, `numerics_strings_bench` (a user `+`; `vs.core/num-add` written directly wraps in both
+  modes), `jit_perf_gate_test`, `core_census_renames_test`, `ns_marker_clojure_prefix_test`,
+  `ns_marker_js_prefix_test`, `rung_door_long_test` (2), `rung_demote_split_test`, `rung_undemote_test`,
+  `seq_fold_test` (2), `c9_long_loop_test`, `vec_cursor_test`, `auto_par_scan_test` (`reduce +`), `fold_par_test`
+  (`[1 MAX -1]` folds to MAX under wrap), `collate_compiler_wat_test`, `pscr_agg_test` (2: the fused sum),
+  `l07_c1_stmt_swap_known_fn_test` (`(swap! b + 1)` at MAX stores MIN; under the mode it throws and the atom keeps
+  MAX).
+- D3, `(long 1e30)` saturates: `rung_door_long_test` (`(door-sum [1e30 0] 1)` is `Long/MAX_VALUE`; before: "Value out
+  of range for long").
+- D4, `int` wraps a long and saturates a Double: `pkt_a2_numbers_test` (`(int 2147483648)` -2147483648, `(int 2.5e9)`
+  2147483647), `fin_u7_arrays_test` (`aset-int` of 3000000000 stores -1294967296),
+  `test/xfail/eve-migration/calls/cross_ns_inline_test` (`(unchecked-multiply-int 0x1ffffffff 2)` is -2).
+- D5, `short` / `byte` wrap: `pkt_a2_numbers_test` (`(byte 128)` -128), `pkt_b3_bodies_test` `short-cast` (-32768.5 →
+  -32768, 32767.5 → 32767, NaN → 0, 15000000.5 → -7744, 32768 → -32768, -32769 → 32767; before: "Value out of range
+  for short"), `fin_u7_arrays_test` (`aset-byte` of 300 stores 44).
+- `un_mode_test.vs` `the-session-word-exists` is restated as `the-mode-reaches-the-compiler-in-its-text` (the
+  directive in analyzer.vs and in the front's compose): the design point named under "Where this differs", still the
+  coordinator's to rule.
+
+**Read and left as they are** (their answers do not change): `pkt_b3_bodies_test` `subvec-int-casts` and
+`pkt_b3_fixes_test` (an int PARAMETER's refusal, item 15), `pkt_a6a_math_test` `exact-family` (the exact functions
+throw "long overflow" in both modes; `toIntExact` "integer overflow"), `door_tuple_test` (a BigInt at `^long`).
+
+**Not restated, named:** `test/xfail/jit-backend/probe-long-rung.sh` and `probe-long-rung-param.sh` pin "integer
+overflow" in their overflow sections (4 lines). They are bash probes outside every suite; their rows are the two
+`.vs` tests above. No bash is edited or added; they read red on the pair until they are removed with the rest.
+
+**Found while restating** (none is in pair 1; each is charged to pair 2 or to the table):
+1. **The fused aggregation's table merge traps on a long overflow, in both modes, today.** macros.vs's recognizer
+   maps a `+` combiner to PSCR byte 1 ("checked +"). The row step (`pscr_merge_staged_chk`) answers 1 on overflow and
+   the fold falls back to the generic step, which is right in both modes and slow at that row. The table-merge path
+   (`pscr_merge_staged` → `pscr_combine` op 1, program_runtime.vs) is `unreachable` on overflow. Read, not run. Pair
+   2: the recognizer picks byte 3 (the wrapping combiner, `unchecked-add`'s today) for `+` / `inc` / `dec` under
+   wrap, and the merge's overflow arm deopts instead of trapping under throw. macros.vs cannot read the analyzer's
+   atom today; the mode has to be readable from there.
+   **CORRECTION, 2026-12-11 (pair 2's entry, "Checked here"): the headline is wrong.** No recognised site reaches the
+   table's merge: `-agg-admit` (macros.vs) answers `:p2-unwired` for every site that is not P1, so a merge is never
+   lowered and `absorb!` has no caller. What discriminated it: the merge's overflow run on the shipped pair answered
+   the catchable "integer overflow" (the generic merge's), and `VS_F5_TRACE=1 bin/vs compile` over the same shapes
+   names `add-row tier 1` alone. "Read, not run" was the tell. The arm is real only for a call of the row by name.
+2. **`unchecked-*-int`'s operand casts now wrap** (the JVM throws on an operand past the int range). It follows from
+   D4 and is written into §2.1 D4 with this entry.
+3. **`aset-int` / `aset-short` / `aset-byte` follow the cast** (clojure.core defines them over `(int val)` …), while
+   an int parameter of `subvec` / `drop` / `nth` keeps Clojure's refusal (no cast is written there). §2.1 D4 / D5.
+4. **The exact functions take the general overflow test, not E1's literal window** (`w5-emit-rung-exact` passes no
+   literal operand), so the window serves only the throw mode's `num-*x` names. Correct either way; a speed row for
+   pair 2 if `add-exact` with a literal operand reads over the JVM.
+
+### N.2 items 5 and 6, 2026-12-11 (4:22 PM – 4:58 PM ET): the front's `--long-overflow` option [packs], and docs/semantics.md
+
+**SUPERSEDED IN PART (2026-12-11, "N.2 correction", below):** wherever this section says the front writes a directive
+form (items 5, 6 and 8, the `harvest-requests` sentence, and "a throw compile always has a prelude"), read the launch
+word `ovfthrow` instead: the front writes no form, and the analyzer refuses one. The option's parse, the children's
+words, the keys and the record's line stand as written.
+
+Seven front sources change (`src/vs/main/front.sources` rows: they land with their packs, after L1's pair, as §3 item 5
+sequences it), the board, two docs and one test. No bash, no Python. The pair's five files are untouched: pair 1 is
+still built from `72b1ce67a`.
+
+**The change list.**
+
+`src/vs/main.vs` — the option, parsed on every verb that compiles a user program:
+1. `overflow-spec` (`[nil "--long-overflow MODE" …]`) and `overflow-refusal` (a word that is neither `wrap` nor `throw`
+   exits 2, naming it). On `compile-specs`, `test-specs`, the run / eval arm (`split-file-args`: before the file, as
+   `--max-threads`), `-e`'s parse (after the form) and `bench` (checked before the board compiles). The plan carries
+   `:long-overflow` only when the option was given, so every default plan is the map it was.
+2. `vs test --rebank --long-overflow throw` is refused: the receipt is the default mode's suite.
+3. The front's own children take the mode as a word of their command line: a sixth word of `--test-one`, a second of
+   `--compile-windowed` / `--compile-core` (`throw`, absent for the default).
+
+`src/vs/main/help.vs`: `vs compile`'s block and the closing lines name the option (the two blocks `main_test.vs`
+already lists as the front's own; every other block stays the frozen leg's, byte for byte).
+
+`src/vs/main/run.vs`:
+4. `with-overflow`: the parsed word becomes the context's `:long-overflow "throw"` (absent for `wrap`), on `:compile`
+   `:run` `:eval` `:eval-form` `:test` `:test-one` `:compile-windowed`.
+5. THE INCREMENTAL RUN: the mode joins the records tree's key (`long-overflow throw` in the hashed text; nothing for
+   the default); the harvest session is put in the mode by an `eval` of the directive before the file, its records are
+   written with `--overflow=throw`, and the split reads the tree for its mode.
+
+`src/vs/main/build.vs`:
+6. `ovf-directive`: `(--vs-long-overflow "throw") ` for a throw context, `""` otherwise. `compose` writes it in front
+   of the library part (after a served stream's shapes, which the join drops by count), or as the first piece of the
+   program's own tail when there is no library part; a throw compile always has a prelude. It ends with a space, not
+   a newline, so no prelude line moves and `pre.map` needs no row (a directive-only prelude gets its `<prelude>` row).
+7. `compile-file*`: `:long-overflow "throw"` joins the flags `compile-cache-key` hashes, from the verb's option or the
+   context; absent for the default.
+8. `lib-stream-dir`: `ovf=throw` joins the keyed text (nothing for the default: every stream minted before keeps its
+   key). `lib-stream`: a served stream's prelude gets the directive again, after the shapes.
+9. `vs-tool-src`: a toolchain program is compiled in the default mode whatever the run's.
+
+`src/vs/main/test.vs`: the mode goes to the child fronts as their word (item 3); a throw run's summary line ends
+` long-overflow=throw`; a throw run has no legs (they run their own commands in the default mode).
+
+`src/vs/toolchain/session.vs`: `read-record-header` reads a record's `overflow` line; `partition-set` takes the mode as
+a sixth argument (`"wrap"` for the five-argument call) and a record of the other mode is stale; `harvest-requests`
+takes leading `eval` texts (none for the one-argument call). One more kernel search a record in `collect`
+(`lines-starting` for `overflow `): its cost on the corpus's ~30k records is not measured here; the land step's
+speed gate reads it.
+
+`src/vs/toolchain/records.vs`: `write` takes `--overflow=throw` and `record-text` writes the line `overflow throw`
+before the layout line. A default record has no such line and is byte for byte what it was.
+
+`test/perf/scoreboard/scoreboard.vs` (the board; not a front source): `--long-overflow throw` runs every VS process
+as `vs run --long-overflow throw <file> <n>`, and the receipt's VS line shows the command.
+
+`docs/semantics.md`: a section "Numbers: the wasm instruction's answer, then Clojure's" — the rule, D1–D6 with their
+forms, the Clojure layer, and the overflow mode (its verbs, its reach, its keys, `(vs.core/long-overflow-mode)`, the
+other answer by name). The model section's "a long that overflows by throwing" is restated.
+`docs/maintenance.md`: tier 3's second run of the suite (`bin/vs test --long-overflow throw -j 3`).
+`docs/build.md`: one paragraph, the option on `vs compile` and what it keys.
+
+**Where this differs from §3 item 5 and §2.4a, and why.**
+- **No leg in `scripts/tier3`.** The file is bash and no bash is added (CLAUDE.md; John, 2026-11-23 and 2026-12-08).
+  The second run is the command docs/maintenance.md names, read by its own summary line. `un_mode_test.vs`
+  `the-suite-runs-under-both-modes` pinned the bash file; it is restated to pin the documented command, the summary's
+  mode word and the `--rebank` refusal, with this reason.
+- **The compile cache's default key is not "what it was"**: it never is across a front change (`launcher-id` hashes the
+  front's sources into it). What holds: a default compile's flags, prelude, library-stream key and records-tree key
+  gain nothing, so nothing of the default mode is re-keyed by the mode's existence.
+- §2.4a's launch word is the directive form (N.2, above); the front's part of that design is item 6.
+
+**Not in this list:** THE -e ENTRY and the snapshot (aot/vs.c) need nothing — `eval_slot` answers -1 for any word after
+the form but `-q`, read again here (vs.c:798-808), so `vs -e '<form>' --long-overflow throw` is always the front's.
+
+**Checked here** (this box, the shipped pair `53e611a8919c290b` under the edited front; the front rebuilt itself from
+the seven sources twice, rc 0, 314 s and 178 s):
+- The refusals, each exit 2 with its line: `vs compile --long-overflow bogus p.vs` ("compile: --long-overflow is wrap
+  or throw, not 'bogus'"), `vs run --long-overflow` ("needs a mode (wrap or throw)"), `vs run --long-overflow sideways
+  p.vs`, `vs -e '(+ 1 2 3)' --long-overflow sideways`, `vs bench --long-overflow sideways`, and `vs test --rebank
+  --long-overflow throw` ("test: --rebank banks the default mode's suite — not with --long-overflow throw").
+- The default is what it was: `vs run p.vs` and `vs run --long-overflow wrap p.vs` print `42 42`; `vs -e '(+ 1 2 3)'`
+  prints 6.
+- The directive reaches the compiler's text: `vs run --long-overflow throw ovf.vs` exits 1 with "Unable to resolve
+  symbol: --vs-long-overflow in this context" — the shipped compiler predates the directive, so the throw mode fails
+  loudly here and nowhere runs as the default by accident.
+- `VS_TEST_DIR=<abs>/test/xfail/type-system/un bin/vs test -v un_rows_test un_mode_test`: `un_mode_test.vs` 18 passed,
+  0 failed; `un_rows_test.vs` 41 passed, 0 failed (`VS-TEST: files=2 pass=2 fail=0 walled=0`, 50 s). These are the two
+  files' text pins — the option's words in main.vs / help.vs / test.vs, docs/maintenance.md's command, the board's
+  rows; their rows that run arithmetic are the 27 restated in item 4, which need L1's pair.
+- `bin/vs run test/xfail/type-system/un/un_rows_test.vs` answers a session compile `E 7 0 5 0 0 0 report-pass!`, rc 1,
+  where the suite runner passes the same file: the file is a suite file (it needs the runner's `report-pass!`), not a
+  program. No defect of the option.
+
+**Not checked here:** the throw mode end to end (a throw compile's answers, its records, its library stream, the
+incremental run's tree per mode, the suite under `--long-overflow throw`) — every one needs a compiler that reads the
+directive, which is L1's pair. The seven front sources need their packs and a front seed of the landing commit
+(`toolchain/engine-prebuilt/check-pin.sh`); none is built here.
+
+**Found, not this unit's:** `bin/vs test test/vs/main_test.vs` answers `WALLED(run: form 1418
+vs.main.read/core-publics)` on this branch and, by reading, at main `118cc688a50`: `test/vs/main_test.vs:424,426` call
+`rd/core-publics`, which no source defines at either commit (`git grep core-publics` finds only docs/cohost-in-vs).
+With those two rows cut from a scratch copy the file answers 275 passed, 5 failed, the five in code this branch does
+not touch: the front-only help set lacks `vs bench` (help.vs:51 has the block), the chain of `/src/vs/host.vs`
+(`c/lib-chain`), and three `c/default-libs` rows. Attribution is by reading: the base front was not rebuilt to run it
+(two more rebuilds, 178–314 s each as measured above). §8 carries the line for the coordinator.
+
+### N.2 pair 2, 2026-12-11 (finished 6:01 PM ET; begun beside items 5 and 6, start not clocked): the doors, the table's add by mode, the long division — written, NOT BUILT
+
+Four files on top of pair 1 (`72b1ce67a`), cumulative: a pair built from this commit carries pair 1's five files and
+these. `src/vs/macros.vs` is the one file pair 1 did not touch. **Nothing here has run**: this box builds no pair (N.0
+b), so the emitter, macro and kernel edits below are read, balanced and loaded in a dev session ("Checked here"), and
+the kernel port assembled; their first execution is the coordinator's pair. Pair 1's own "Not in this list" said the
+guarded unbox "is not something to write without a pair to run it on": it is written here against pair 1 so that one
+build can carry both (rule 22), and that sentence is the risk it carries — if pair 1 is already building, read pair 1
+first and build this second.
+
+**What it is for** (the rows pair 1 does not move; N.0's numbers, pair `53e611a8919c290b`, ns an operation, VS / JVM):
+`add-boxed` 331 / 9.0, `dbl-boxed` 650 / 4.5, `eq-boxed` 404 / 10.5, `div-ratio` 1,770 / 16.6. And the fold table's
+`+`, which is the kernel's checked add in both modes today: once a long `+` wraps by default, a row whose sum wraps
+would leave the table for the generic step — the same answer, off the fast path for the rest of the chunk.
+
+**The change list.**
+
+`src/vs/jit_wasm.vs`, each with its twin in `src/vs/wasm/backend.vs`:
+1. **The number boxes read in place.** `w5-emit-lngbox-test` / `d-lngbox-test`: an i32 that is not a Long in i32 is a
+   Long the door reads without a call — inside the slab, the FLOAT64 key, and the LONG mark, or no `UPA2` mark and a
+   double in [-2^53, 2^53) that is integral and not -0.0. `w5-emit-f64box-test` / `d-f64box-test`: a FLOAT64 block that
+   is not a BIGF, whose double @+16 is its `(double x)`. The words are the ones the tower's `$nkind` / `$lng_v` read; no
+   tag, no layout change. The Long test is narrower than the tower's (an unmarked integral double from 2^53 to 2^63 is
+   a Long there): a miss takes the row.
+2. **THE DOUBLE DOOR.** Typing: `w5-rung-dd-fold-mt` (called by `w5-rung-fold-mt` after T1's door) — a `+ - *` fold
+   whose accumulator is already a rung Double takes an operand the rung does not class; the first operand may be the
+   unclassed one when the second is a Double; a long accumulator meeting one stays unclassed. `w5-rung-call-mt` op 76:
+   a Double `/` takes one unclassed operand. Emission: `w5-emit-rung-dbl-door` / `d-rung-dbl-door` from
+   `w5-emit-fold-step`, `w5-emit-rung-fold`, `w5-emit-rung-ddiv` (`d-rung-fold`, `d-rung-ddiv`): the operand boxed
+   into the derived i32 scratch; a Long in i32 unboxed and converted; else, unless the FLOAT64 block is read in place,
+   `vs.core/num-double` by name over the box; then the double @+16.
+3. **T1's door reads a boxed Long.** `w5-emit-t1-door` / `d-t1-door`: between the Long-in-i32 arm and the bail, a Long
+   box read in place (item 1) feeds the carry, so a vector of Longs past the int range stays in the rung copy.
+4. **THE EQ DOOR.** `w5-rung-test?` ops 15 / 16 admit `=` / `not=` of a rung long and an unclassed operand, either
+   order. `w5-emit-rung-eq-door` / `d-rung-eq-door` (from `w5-emit-rung-cmp` / `d-rung-cmp`): both operands evaluated
+   in their order, then set; a Long in i32 or a Long box read in place compared as an i64; anything else the node's own
+   row over the two boxes in operand order, read through `u.tr`.
+5. **The scope is kept.** `w5-sc-door-call?`: a call typed through THE DOUBLE DOOR or THE EQ DOOR is not pure for the
+   iteration-scope proof (`w5-sc-pure?`), because the door's other arm is a row call over boxes (a BigInt's double, the
+   `=` row's boxed long) and an elided scope would log one block an iteration into the enclosing scope. The iteration
+   keeps the scope it had before the call was typed. `w5-why-impure` names it `door:<callee>`. T1's door is not this
+   (its other arm leaves the loop).
+
+One rule over items 2 and 4: **a door's operand is a box** (`w5-door-operand?`, asked by `w5-rung-dd-fold-mt`,
+`w5-rung-call-mt` op 76 and `w5-rung-test?` ops 15 / 16). A door is admitted for an operand the rung does not class
+AND the walk types a slab offset (`w5-value-mt` answers `w6-mt-host`). A raw scalar the walk typed itself — a test's
+boolean, a count — keeps the path it had at `433bd7cf3`. The first draft admitted on the rung's verdict alone; such an
+operand would reach the door's `w5-emit-as-boxed` raw, which gaps the frame where no boxer is in reach (`w5-coerce`'s
+0x7f → offset arms need the uni flag or the host-call ABI). That is read from the source, not measured.
+`un_doors_test.vs` `a-doors-operand-is-a-box` pins seven raw rows; they pass on the shipped pair and must after.
+
+`src/vs/macros.vs`:
+6. **The table's `+` follows the site's mode.** `-agg-wrap-ops`, `-agg-mode-word`, `-agg-open-call`: a field the
+   recognizer read as `+` / `inc` / `dec` is the kernel's checked add (byte 1) under the throw mode and its wrapping
+   add (byte 3) by default; the two packed words are chosen where the table opens, by `(= (vs.core/long-overflow-mode)
+   :throw)`, which the analyzer answers for the site's namespace. A table with no `+` field expands as it did.
+
+`src/vs/kernel/wasm/program_runtime.vs` (a kernel port):
+7. `pscr_combine` op 1: an overflow raises ArithmeticException "long overflow" (`nr_lovf`, the `num-addx` rows' own)
+   in place of `unreachable`. The arm is `absorb!`'s (its second pass, `pscr_merge_staged`; the step rows test the
+   overflow first and deopt). No recognised site calls `absorb!` today — `-agg-admit` answers `:p2-unwired`, and the
+   `__aggmerge` it would expand to names two rows the kernel does not export (`promote`, `deopt`) — so the arm is
+   reached by a call of the row by name, and there it is MEASURED ("Checked here"): the instance ends inside a `try`.
+   It is in this pair because item 8 re-encodes the file anyway and the throw mode's byte has to throw wherever it is
+   read; it is no program's bug today.
+8. `n_div`, two longs: an exact quotient answers the Long before the gcd (`rem` then `div`; zero and
+   `Long/MIN_VALUE` are handled above it); any other quotient is `rat_small` — the reduced Ratio written in one block,
+   in the layout the reader's ratio literal writes (`$ratl`), where `rat_make` over two `bign_of_i64` blocks made three
+   blocks and ran the BigInt reduction for two longs already reduced. An operand `Long/MIN_VALUE` keeps `rat_make`.
+
+**Answers that change.** None by design in a program's own unmarked code: a door hands the row whatever it does not
+read in place, and under the default mode the table's wrapping add is the answer the generic step's `+` gives (item
+6 changes where an overflowing row is summed, not its sum). Two edges, named:
+- A namespace still carrying `{:vs/lang true}` answers `:wrap` to the mode query, so its table's sum past the long
+  range wraps where tier 1 deopted to the marked `+`'s double. Tier 2's inline store was already `lngv` of that
+  double. The marker leaves in N.6.
+- THE DOUBLE DOOR raises a non-number's exception from `num-double`'s row, not the op's: both call `nr_notnum x`
+  (read: `n_dbl`, `ncat2`), so the class and message are one; `un_doors_test.vs` pins the equality.
+Everything else is the row's answer by construction: a door's in-place arms read a Long or a Double, and every other
+operand is handed to the row. `test/xfail/type-system/un/un_doors_test.vs` holds that, shape by shape against the
+function-value form, with the JVM's numbers beside it.
+
+**New red tests** (`test/xfail/type-system/un/`): `un_doors_test.vs` (the three doors over a Long in and past the int
+range, past 2^53, the ends, 3.0, -0.0, NaN, a BigInt, a Ratio, a BigDecimal, nil and non-numbers; the long division's
+quotients, Ratios, signs, hashes and the zero) and `un_table_mode_test.vs` (the table's step and the merge of two
+chunks overflowing under each mode, the next fold clean). The first also holds seven rows whose operand is a raw
+scalar (`a-doors-operand-is-a-box`), which no door may take. The second is red for pair 1's reasons (the mode query, the
+wrapping `+`); for pair 2 it is the pin that item 6 moves no answer, and its merge rows run the generic merge, since
+no merge is lowered.
+
+**Checked here** (pair `53e611a8919c290b` and its dev image; the logs are on the box under `.work/n2/`, not tracked).
+- Brackets balance in the four sources and the three tests. Tier 1 GREEN on the tree (`scripts/check-tier1`,
+  `check-dsl-backend-reuse` among it).
+- The kernel port emits and assembles: `scripts/dsl-port-gate program-runtime` → `DSL-PORT program-runtime EMITTED
+  1426887 B … exports=1360 declared=903 … defns=3251/3251 … DSL-PORT: 1/1 emitted` (pair 1: 1,426,743 B, 3,250).
+- All 25 changed emitter forms and twins load in one dev session, each compiled by the image's own compiler, each
+  framed and encoded by the UNI frame with no gap (`VS_UNI_FRAME=why`: `frame` → `framed` → `encoded` for every root,
+  no `UNI-GAP`). The order matters and is the one a load check needs: the new emission forms and twins, the scope
+  forms, the typing forms last, so no form is compiled by a compiler already running half of this list.
+- The typing forms then run in the session's compiler. A trace line in `w5-door-operand?` shows every operand it was
+  asked about classed -1 by the rung and typed 0xF0 by the walk (an IRLocal, an IRCall); a trace line in `d-rung-cmp`
+  shows `(= x 5)` of a boxed x arriving as op 15 with classes -1 and 0xF2, which is the eq door's case.
+- The three macro forms load and expand: `-agg-wrap-ops` turns each byte 1 into 3; `-agg-mode-word` is `(if
+  (clojure.core/= (vs.core/long-overflow-mode) :throw) 16908544 50463488)` for word 0 and 0 for word 1;
+  `-agg-open-call` carries that `if` for a table with a `+` field and the plain word 512 for one without.
+- The new tests on the shipped pair, in a scratch copy with `mode` fixed `:wrap` (as written both are WALLED there:
+  the pair has no `vs.core/long-overflow-mode`): `un_doors_test.vs` 768 passed, 2 failed — the two long-feed
+  overflow rows, "integer overflow" from the shipped pair's throwing `+`, which pair 1 turns;
+  `un_table_mode_test.vs` 5 passed, 3 failed — the step's, the four-wrap and the merge's sums, the same message.
+- Item 7's arm, by name: a scratch program calling `vs.ThreadUnsafePscr/absorb!` with the checked word over a sum past
+  the long range ends the instance inside a `try` (`wasm trap: wasm 'unreachable' instruction executed`, rc 134); with
+  the wrapping word it answers the wrapped sum.
+
+**CORRECTION (2026-12-11): what the session probes did and did not show.** Two things were written down while this
+pair was checked and neither stands; both are re-derived here so nobody works them as defects.
+- "The doors' emitted code ran in a session and answered right." It did not run. A form the session compiles cannot
+  call these four-argument members of the image by name: `(d-emit-as-boxed nil nil nil host-type)`, `(d-emit-rung
+  nil nil nil 0xF2)` and `(d-coerce nil 7 0x7f 0x7f)` each answer "Wrong number of args (4) passed to a fn", the last
+  also through `apply` and as a function value. One- and three-argument backend members answer, and so do
+  `vs.compiler-utils/dsl-list4` and `dsl-list6` with four and six arguments, so pair 1's sentence ("an image member
+  of four or more arguments") is too wide as written; the cause is not known. A step log in a reloaded
+  `d-rung-eq-door` stops at its first such call. The probes' right answers came from frames that took no door.
+- "The load check found a defect: a function reading `(ir-type-key node)` compiles to a stub that throws its own
+  name." That was the session's state, not this pair's code. The image's `d-rung-test` holds the old `d-rung-cmp`
+  inlined; with the new typing forms live that old body is handed `(= x L)` of an unclassed x and emits `wasm/>=`
+  over two types (`UNI-GAP vs.wasm.encode: wasm/>=: operand types disagree`), and with the twins' callers reloaded
+  as well the walk stops at the four-argument call instead. Either way the UNI frame gaps and the function is a
+  stub. A build compiles every form together, so neither state exists there. The discriminators: the `UNI-GAP` line;
+  no trace line from the reloaded `d-rung-cmp` until its callers were reloaded; the step log.
+- A session's `in-ns` does not carry `{:vs/lang true}`: a form evaluated in `vs.jit-wasm` is compiled as unmarked
+  code, its `=` the `vs.core/num-equals` row. That is why the emitter's own `(= tn …)` met a door in the session; in a
+  build the corpus is marked until N.6 and its `=` is not that row.
+The rule "a door's operand is a box" was written during that chase. It is kept for the reason given under the change
+list, which does not rest on the retracted reading.
+
+**Not checked, and why.** No door's emitted code has run, from either emitter: this box builds no pair (N.0 b) and a
+session cannot execute a reloaded emission form (the CORRECTION above). The kernel rows (`rat_small`, `n_div`'s
+exact arm, `pscr_combine` op 1) are assembled, not executed. The macro edit has not expanded inside a build. The pair
+is the first execution of items 1–8, and the first place the two emitters' forms for a door can be compared
+(`toolchain/dsl-backend-parity`).
+
+**What the pair must show** (the commands):
+- `bin/vs test test/xfail/type-system/un/un_doors_test.vs` and `… un_table_mode_test.vs`, each also with
+  `--long-overflow throw`; `bin/vs test test/vs/pscr_agg_test.vs` (its overflow rows were restated in item 4).
+- `bin/vs bench test/perf/scoreboard/num_rows.clj`: `add-boxed`, `dbl-boxed`, `eq-boxed`, `div-ratio` are the rows
+  whose emitted form or row changes. **Expected, with its basis:** the three boxed rows lose their per-trip row call
+  over two boxes and, for `add-boxed`, the fall to the boxed loop copy; what stays in each trip is the `nth` row call
+  and the iteration scope it forces. A scope alone was measured at 25.2–25.8 ns an iteration (jit_wasm.vs, THE ARM
+  THAT NEVER RUNS, pair `6ef27a1a`, char-scan), which is above the JVM's 9.0 / 4.5 / 10.5. So these three rows are
+  expected to fall and NOT to reach the bar on this pair; by how much is unknown until the board runs. The next cut is
+  `nth` of a vector at a long index read inline, with the scope's proof — it is not in this pair, and it should be
+  sized from this pair's numbers.
+- `div-ratio`: the row makes a Ratio two trips in three. After item 8 that is one block and two decimal writes in
+  place of three blocks and a BigInt reduction; the number is unknown until it runs, and it is not expected to reach
+  16.6 ns. See the blocker below.
+
+**Blocked: `div-ratio` at or under the JVM.** A Ratio is a block of decimal text (`[-]digits NUL digits`), the
+representation every reader of it shares (`=`, `hash`, the printer, the tower's arithmetic). The JVM's is two
+BigIntegers. Reaching 16.6 ns needs either a second, binary representation of a small Ratio — a persistent layout
+change, which the ruling excludes ("no tagged word, no persistent layout change") — or a compiler arm that answers
+`(integer? (/ a b))` without making the Ratio, which serves the benchmark's spelling and no program's. Neither is
+written. Recommendation: keep the text Ratio, take item 8's gain, and report `div-ratio` as the one number row above
+the JVM with its measured gap — or John rules that a small Ratio may have a binary form.
+
+**Ruled (the coordinator, 2026-12-11 ~6:20 PM ET): `div-ratio` keeps the text Ratio.** No persistent layout change
+(PLAN §3a). This pair's gain is banked and the gap reported. `add-boxed`, `dbl-boxed`, `eq-boxed`: the measured gap is
+reported with its named cause, the `nth` call and its iteration scope.
+
+### N.2 correction, 2026-12-11 (6:24 PM – 6:45 PM ET): the flag decides the mode, never program text; ONE pair, its change list frozen
+
+**The correction (the coordinator, ~6:20 PM ET, on John's ruling of a compile-time flag).** As written in pair 1, the
+analyzer obeyed `(--vs-long-overflow "throw")` wherever it met the form, so any source file could compile itself in
+throw mode: a per-file semantics marker, the shape of `{:vs/lang true}`. Three ways were offered: (a) honor the form
+only as the first form of the text the front composes, an error anywhere else; (b) the mode in every compiled
+definition's key, the session's per-definition cache included, with no session-wide atom standing in for a key; (c)
+if (a) and (b) are not airtight through the directive, the spec's launch word.
+
+**Chosen: (c), the launch word `ovfthrow`. Why (a) and (b) are not airtight through a directive** (read in the
+sources, 6:24–6:40 PM ET; nothing here was run):
+- *Position proves nothing.* A default compile has no composed text in front of the user's file (`compose`: no
+  prelude without libraries, data or shapes), so the user's first form IS the first form of the text, and a file that
+  begins with the directive would be obeyed. The other drivers of the compiler hand it raw text with no front in
+  between: the session's `eval` and `load` requests (THE INCREMENTAL RUN's harvest, `vs build`'s harvest, the dev
+  loop), and the `-e` evaluator. The analyzer cannot tell the front's form from a program's.
+- *The session's cache is keyed in boot.vs.* `ses_key` / `ses_hit` serve a definition by its source bytes and its
+  dependencies' generations. To key it by a mode an atom in the analyzer holds, boot.vs must be told the mode — so the
+  reason pair 1 gave for the directive (no boot.vs change) is gone either way.
+- With the word, both hold by construction: the mode is read from the command line once, before the first form, and
+  nothing a program or a request says can move it; one process has one mode, so every entry of its cache is of that
+  mode, and a second mode is a second process.
+
+**The change list of the correction** (added to pair 1's and pair 2's; nothing of theirs is withdrawn but the
+directive).
+
+`src/vs/kernel/wasm/boot.vs` (a kernel port; the pair's second):
+1. `ovf_word_p [stg]`: is `ovfthrow` a word of the command line before its last element. `ovf_mark`: the Var
+   `01 "ovf"` set to 1 (`vars/vr-set`, a content-keyed name leaf, as `ses_exm`'s). Called in two places, each right
+   after `boot-init` and before a form is read: the `session` verb (every word of `session [units] [exec] [lazy]
+   [macros] [library] …` may sit beside it) and the `compile` verb (`compile [pair w<S>:<C>] ovfthrow [link <t>]
+   [test <pre>] <file>`). No other verb compiles a program's text; `pairlink` links records.
+
+`src/vs/kernel/wasm/program_runtime.vs` (pair 1's port, one row more):
+2. `ovf_throwq`, exported `prog:__vs-long-overflow-throw?`: true when the Var is set. A registry read, no mint.
+
+`src/vs/analyzer.vs`:
+3. `ovf-throw?` asks the row (never for a `vs.` namespace; the namespace test is first, so the corpus's own compile
+   never calls it). The atom `long-overflow-throw` and `ovf-directive!` are deleted: the analyzer holds no mode.
+4. `(--vs-long-overflow …)` is a compile error wherever `vs-analyze` meets it (`ovf-refuse!`): "--vs-long-overflow is
+   not a form of the language: the overflow mode is the command line's option --long-overflow wrap|throw (of vs run,
+   eval, -e, compile, test and bench), never a program's text".
+
+The front [packs] (`src/vs/main/build.vs`, `run.vs`, `test.vs`; `src/vs/toolchain/session.vs`):
+5. `ovf-directive` is gone; `ovf-words` answers `["ovfthrow"]` for a throw context and `[]` otherwise, and is spliced
+   into every builder command line that compiles a program: THE SESSION's (`session lazy macros ovfthrow <stem>.vs`,
+   which THE INCREMENTAL RUN's compile also is), a window's (`compile pair w<S>:<C> ovfthrow …`), the whole compile's
+   (`compile ovfthrow link …`), the test verb's own compile, and the harvest session of THE INCREMENTAL RUN (`session
+   macros library ovfthrow session.vs`). `compose` writes nothing for the mode: a throw compile's composed text and
+   prelude are the default's, byte for byte. `lib-stream` no longer re-adds a form to a served prelude.
+6. The keys are what they were: `compile-file*`'s flags (`:long-overflow "throw"`), `lib-stream-dir`'s `ovf=throw`,
+   the records tree's key and each record's `overflow throw` line, `partition-set`'s mode. The composed prelude no
+   longer differs by mode, so the compile cache's key differs by the flags alone.
+7. `ses/harvest-requests` is main's again (its `pre` argument carried only the directive).
+
+`docs/semantics.md`: "It is the command line's, and nothing else's", in place of the sentence that named the form.
+
+**New red tests** (`test/xfail/type-system/un/`):
+- `un_mode_test.vs`, restated (the third statement of its row; the header says why): `the-mode-is-a-launch-word-of-
+  the-compile` (the word in boot.vs at both verbs, the row, the analyzer's ask, `ovf-words` at each launch) and
+  `no-program-text-sets-the-mode` (no atom and no directive in the analyzer, no form written by the front, and the
+  analyzer run in the test's own process refusing the form first, as `wrap`, nested in a `do` and in a `defn`).
+- `mode_keys.vs`, a program (a test's host runs no child process; `test/vs-e-new/new-expr.vs` is its model): the same
+  `(defn f [x] (+ x 1))` asked at Long/MAX_VALUE by `bin/vs run` in wrap, throw, wrap, throw — two answers, each
+  mode's second run served from its own entry — then the file's records trees counted (2, one a mode); `-e` in wrap,
+  throw, wrap; and the form refused first in a file, in a definition, under the flag, and in a `-e` line. It prints
+  `MODE-KEYS: PASS n/n`.
+
+**Checked here** (nothing of the correction has run on a pair):
+- Tier 1 GREEN on the working tree, 6:43 PM ET (`scripts/check-tier1`, rc 0).
+- Brackets balance in the nine edited and new files.
+- `scripts/dsl-port-gate boot program-runtime`, launched 6:40 PM ET, reported at 6:47 PM ET (after commit
+  `515e062ac`, which says it had not): `DSL-PORT: 2/2 emitted`, rc 0. `boot` EMITTED 173,827 B (492/492 defns,
+  sha256 5b657c31…); `program-runtime` EMITTED 1,426,947 B, exports 1,361, declared 904 (one more of each than pair
+  2's 1,360 / 903: the new row), 3,252/3,252 defns, generated CURRENT, sha256 83599b1a…. Its driver compiled in 356 s:
+  the gate runs `bin/vs`, and the launcher first rebuilt the front, whose sources this change edits. So both kernel
+  edits emit and assemble; neither has executed.
+- Not run: the analyzer and front edits. The dev image's kernel has no `__vs-long-overflow-throw?` row, so a dev
+  session cannot answer the new `ovf-throw?`; the pair is its first execution.
+- On the shipped pair `53e611a8919c290b` with this branch's front (rebuilt by the launcher), 6:48–6:52 PM ET:
+  - `bin/vs compile test/xfail/type-system/un/mode_keys.vs -o <scratch>/mode_keys.wasm`: rc 0, 5,469,877 B. Its first
+    compile stopped at `X 2 0 4305 No such namespace: System` (rc 75): the file was in a `vs.` namespace, which
+    resolves no Java name without the marker. Renamed `un-mode-keys` (`fd278b482`). The program has not been run: on
+    the shipped pair the word is ignored and the form is an unresolved symbol, so its rows mean nothing there.
+  - `VS_TEST_DIR=<tree>/test/xfail/type-system/un bin/vs test -v un_mode_test`: `FAIL un_mode_test.vs (31 passed, 4
+    failed)`. The verb prints no row detail; four failures is the count of the rows that ask the shipped analyzer to
+    refuse the form (it answers an unresolved symbol, not the flag), and it is not read row by row.
+- **The front's launches, traced** (`strace -f -e trace=execve`, shipped pair, this branch's front, 7:00 PM ET; a
+  two-line program `w.vs`). The shipped kernel ignores the word, so this shows the command lines and not the mode:
+  - `bin/vs run --long-overflow throw w.vs`: the harvest is `session macros library ovfthrow session.vs`, the
+    compile `session lazy macros ovfthrow w.vs`.
+  - `bin/vs run w.vs`: `session macros library session.vs` and `session lazy macros w.vs`, the command lines main
+    writes.
+  - `bin/vs -e '(+ 40 (count [1 2]))' --long-overflow throw`: `compile pair w0:1000000 ovfthrow e.vs`.
+  Not traced: the whole compile without a core (`compile ovfthrow link …`) and the test verb's own compile.
+- `bin/vs build --plan` on `b7d3cac91`, 6:58 PM ET (it builds nothing): `stale set: 112 records in 7 files` —
+  corpus `analyzer.vs` 7, `core.vs` 26, `jit_wasm.vs` 38, `macros.vs` 3, `wasm/backend.vs` 17; kernel `boot.vs` 3,
+  `program_runtime.vs` 18. No record of an unknown family and no cohost record, so the build has no refusal to meet
+  before its harvest. The merge with main may add to the set.
+- **CORRECTION of every command line above that reads `bin/vs test test/xfail/type-system/un/<file>`** (pair 1's,
+  pair 2's and this entry's "What the pair must show"). MEASURED 6:48 PM ET: that command answers `VS-TEST: files=0
+  pass=0 fail=0 walled=0 (no .vs test file matched under <tree>/test)`, rc 1 — `test/xfail` is outside the default
+  suite (`test/.vs-test-fixtures`). The command is `VS_TEST_DIR=<tree>/test/xfail/type-system/un bin/vs test [-v]
+  [--long-overflow throw] <name>`. `test/vs/pscr_agg_test.vs` is in the suite: `bin/vs test pscr_agg_test`.
+
+**Not covered, named** (read in the sources, not run):
+- A `^{:vs/repl true}` program's own `eval` at run time compiles in the default mode whatever the program was
+  compiled under: the run process is not launched with the word. It is the reach §2.4a already states for everything
+  not compiled with the program (the corpus, the REPL engine), and it is not changed here.
+- The reach of a library depends on how it arrives. A library composed in front of a program compiles in the
+  program's mode (§2.4a, and THE LIBRARY STREAM is keyed by it). eve's stream and the Java prelude's are served from
+  records minted once, in the default mode, and `served-ctx` / `eve-stream-decide` read no mode (build.vs has no
+  `long-overflow` outside `ovf-words`, `lib-stream-dir` and `compile-file*`), so under `throw` their namespaces wrap
+  when served and would throw if the same sources were composed (`VS_EVE_STREAM=0`). §2.4a's sentence "the corpus,
+  the shims and the kernel are compiled once, in the default mode" covers the shims and not eve by name. Pair 1 had
+  the same reach; the launch word does not change it. For the coordinator: a rule by namespace (the closure's
+  sources never routed, as `vs.` is) would make the two arrivals agree; it is not in this pair.
+
+**THE ONE PROBE PAIR (rule 22): its change list, frozen.** Built once, by this lane, with `bin/vs build --link <work>`
+on `ts/unit-n` merged with main once main carries `4329607cdf1` (the harvest fix; before it the build reproduces N.0
+b's red). It carries, and nothing else:
+- pair 1: "N.2 … L1's probe pair" items 1–15 (kernel rows, the analyzer's routing, core.vs, the emitter's bare ops
+  and typed arms, the library casts), with item 4's atom and directive replaced by items 1–4 above;
+- "N.2 item 4" (the restated tests) and "N.2 items 5 and 6" (the front's option, its keys, docs/semantics.md), with
+  the front's directive replaced by items 5–7 above;
+- pair 2: "N.2 pair 2" items 1–8 and the rule "a door's operand is a box";
+- the correction: items 1–7 above.
+Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.vs`, `core.vs`, `jit_wasm.vs`,
+`wasm/backend.vs`, `macros.vs`. Front and toolchain sources: `main.vs`, `main/build.vs`, `main/run.vs`, `main/test.vs`,
+`main/help.vs`, `toolchain/session.vs`, `toolchain/records.vs`.
+
+**What the pair must show** (run on it, in this order, each alone):
+1. `VS_TEST_DIR=<tree>/test/xfail/type-system/un bin/vs test <name>` for `un_doors_test`, `un_table_mode_test`,
+   `un_semantics_test`, `un_mode_test`, each again with `--long-overflow throw`; `bin/vs test pscr_agg_test`.
+2. `mode_keys.vs` (its two commands are in its header).
+3. `bin/vs bench test/perf/scoreboard/num_rows.clj`, against N.0's board, the gap to the JVM first.
+
+### N.2 the probe pair, 2026-12-11 (8:05 PM ET –): main's harvest fix merged, the one pair built
+
+- **The merge** (coordinator, ~8:05 PM ET: "Stop waiting for main: merge the fix now"). `git fetch origin
+  claude/brave-babbage-fnyrq0` → `73bbd6d735a`; `118cc688a50` (origin/main) is its ancestor and
+  `git log --oneline 118cc688a50..FETCH_HEAD` shows exactly `ef85e5f0046` (the harvest fix), `4329607cdf1` (its
+  records) and `73bbd6d735a` (the landed pair). `git merge --no-edit FETCH_HEAD` into `ts/unit-n`: no conflict, merge
+  commit `45982a3f0`, pushed. `sha256sum src/vs/kernel/wasm/valuescript.wasm` starts `f4717ea8c7e38ecb`. `boot.vs`
+  carries both this lane's `ovf_word_p` / `ovf_mark` and the fix's `ses_bare_defn_p` / `ses_span_ins`.
+- **The first launches on the new compiler** (the installed engine pack is the previous compiler's; `vs upgrade` not
+  run, as ruled). The box had restarted just before (uptime 2 min at 8:02 PM ET); files and caches survived.
+  - `bin/vs -e '(+ 1 2 3)'`, 8:03:05 PM ET: printed `6`, rc 0, **2.6 s** wall. It said "building this commit's fast
+    evaluator in the background"; that build took the prebuilt `eval-any/snap.wasm` (the dump the size it was baked
+    for), built `snap.so` + `snap.img` and published at 8:03:13 PM ET (its log's `native check (+ 1 2): 3`).
+  - `bin/vs run` of a two-line program, 8:03:20 → 8:12:59 PM ET: printed `42`, rc 0, **579.0 s** wall. The native
+    engine compiled the new pair's dev image (`valuescript-dev.wasm`, `vs-aot --build` from 8:03:24 PM ET) and the
+    builder (`valuescript.wasm`, sha memo at 8:08:08 PM ET), each once, with up to three `cc-wasm` compiles side by
+    side on this 4-core box (seen in `ps` at 8:03:57 and 8:04:47 PM ET). The split between the two is inferred from
+    file times, not timed one by one: about 288 s before the builder's sha memo (8:08:08 PM ET) and 291 s after it.
+    This is the one extra cost the coordinator named; it is not repeated while the pair stands.
+- **The build**: `bin/vs build --link /home/user/un-work/p1` on `45982a3f0`, alone, in the background, logged
+  (`.work/n2/build-link-p1.log`), from 8:13:52 PM ET. Its stale set (8:21:28 PM ET) is the one `--plan` read before the
+  merge: 112 records in 7 files (corpus `analyzer.vs` 7, `core.vs` 26, `jit_wasm.vs` 38, `macros.vs` 3,
+  `wasm/backend.vs` 17; kernel `boot.vs` 3, `program_runtime.vs` 18) — the merge added none.
+- **The build is RED: the harvest session runs out of its 2 GiB slab in `analyzer.vs`.** The failing command, on
+  `45982a3f0` (pair `f4717ea8c7e38ecb`, its dev image `valuescript-dev.wasm`): `bin/vs build --link
+  /home/user/un-work/p1`. Its harvest (`.work/vs-build/harvest.err`):
+  `START {"fresh": 1791, "stale": 1040, "builtin": 9, …}` then `session ended during load 5 (rc=70)`, at 8:36:22 PM
+  ET. The harvest is one session for every stale corpus file (`src/vs/toolchain/session.vs` `harvest-requests`: per
+  file an `eval` of its ns form and a `load` of the whole file, then one `dump`), here `macros.vs` (load 3),
+  `analyzer.vs` (load 5), `core.vs`, `jit_wasm.vs`, `wasm/backend.vs`. Load 5 stopped after its form 2557 (the Var
+  store of `bind-entry-key`, `analyzer.vs:19740`, top-level form 1,347 of the file's 1,667), with no E row and no
+  out-of-memory line (`session.err` ends in `W` rows).
+  - **Measured cause.** The session rows' page count (the V row's and the P row's `(wasm/memory-size)`,
+    `boot.vs:15483` and `:15512`): 1,729 after `inst`, 1,969 → 6,385 over `macros.vs` (647 top-level forms), 7,457 at
+    `analyzer.vs`'s first form, **32,753 after form 2557**. The image's memory is `initial=263 max=32768`
+    (`wasm-objdump -x -j Memory src/vs/kernel/wasm/valuescript-dev.wasm`), the 2 GiB ceiling of
+    `docs/architecture.md` ("slab offsets are signed i32, so the ceiling cannot rise"). Each of the last eight
+    definitions with its Var store added exactly 16 pages (32,641, 32,657, … 32,753), so the next needed page 32,769.
+    The growth is steady from the file's first form: 848–1,296 pages every 100 session forms, with no step where the
+    new `vs-analyze-list` (form 822) or `vs-analyze` (form 2022) loaded, so it is not a defect of this pair's
+    analyzer. (The sentence that stood here, "the session keeping each form's compile", was wrong: see the correction
+    below.)
+  - **CORRECTION, the cause (coordinator, 2026-12-11 evening; read here in the source, not run).** The 16 pages a
+    definition are `ef85e5f0046`'s `ses_span_ins` (`boot.vs:17727`): on every bare defn it copies the file's span
+    table into a fresh `ses_leaf` of (spans + 1) × 8 bytes, and `ses_leaf` (`boot.vs:14557`) serves a leaf past 10,240
+    bytes from a fresh coalescing page, a 1 MB region (16 pages), and dies with code 70 when none is left: the
+    harvest's `rc=70`. `analyzer.vs`'s table is over that size from its first defn, which is why the growth is steady
+    from form 0. The fix is the coordinator's `3282935ca5c` on `claude/brave-babbage-fnyrq0` (spans inserted into one
+    table sized at twice the scanned count), in their probe build now; it lands on main with new packs.
+  - **Retracted, wrongly — reinstated:** I first blamed the session cache `ef85e5f0046` keeps on, then retracted that
+    after reading `ses_put` (`boot.vs:15190–15228`), which keeps only the source bytes and a small dependency table. The
+    retraction read the wrong function: the defect is that commit's other half, `ses_span_ins`. The first attribution
+    (to `ef85e5f0046`) stands.
+  - **Dropped (coordinator's ruling):** the split-harvest proposal and its per-file projection. Splitting `analyzer.vs`
+    across sessions would work around a defect being fixed at its producer.
+  - **Until main moves** (coordinator's ruling): no harvest of `analyzer.vs` and no new probe pair; the steps that need
+    no new pair go on. When the coordinator says main has moved: merge main, then build the probe pair in the
+    background with a 2-hour limit and a log, judged by its own lines (the harvest's rc, the check's `stale 0 ·
+    doubled 0`), never by its exit code alone.
+  - The rest of the build, before the stop: the kernel leg finished `boot.vs` (`KERNEL-CENSUS … defns 493 · written
+    493 · refused 0 · failed 0`, `KERNEL-ENCODE-PARITY: 493/493 equal`, `KERNEL-RECORDS: vs.kernel.wasm.boot 493
+    defns`) and was in `program_runtime.vs` when the job stopped. The job was stopped at 8:43:52 PM ET by this
+    session's 30-minute limit on a background command, a limit I did not raise: a miss, charged here. It changed
+    nothing, because the harvest had died 7½ minutes earlier and the build would have ended `FAILED`. Its boot records
+    (570 changed files, 2 new directories) were not committed: a records tree is committed after the check reads it
+    clean. They were saved under the scratchpad and the tree restored to `45982a3f0`'s records.
+- **CORRECTION of "What the pair must show" item 3 above** (and the pair 1 / pair 2 lines that spell it the same
+  way): the board's command is `bin/vs bench --prog test/perf/scoreboard/num_rows.clj --ns perfc.num-rows` (§2.7,
+  `test/perf/scoreboard/scoreboard.vs:211–213`).
+
+### N.3, 2026-12-11 (10:01 PM – 10:06 PM ET): the census on the tree L1 leaves
+
+- Run on `ts/unit-n` at `18c624a00` (the merge `45982a3f0` plus L1's frozen change list; L1 not landed). The tool and
+  its command are N.0's, the tool compiled again (103.2 s, `6869af487525c612`, pair `f4717ea8c7e38ecb`); N.0's check
+  made first (`src/vs/cst.vs`: 46 sites, rows byte-equal to N.0's). 38 runs, every one exit 0. Receipt:
+  `docs/receipts/2026-12-11-unit-n-census-n3/README.md`.
+- **712 files, 18,342 sites** (N.0: 711, 18,303). Every home but three answers N.0 exactly; the keyed diff (file,
+  class, head, text) is 5 gone and 44 new, each from L1's edits or the file the unit added: `corpus` 2,039 → 2,042
+  (`analyzer.vs` declares `__vs-long-overflow-throw?`; `core.vs` the two ±2^63 bounds of the saturating cast, §2.1 D3);
+  `test-vs` 252 → 250 (the restated overflow rows, `thrown?` → `try`); `test-xfail` 28 → 66 (`un_mode_test.vs`, which
+  names the marker in its docstring and carries none).
+- The work list (receipt §4): N.4 624 files / 15,968 sites, plus the front 2 / 105 [packs]; N.5 69 / 157; N.6 the
+  corpus 13 / 2,042 and three `ns_marker_*` tests retired (32). N.4 and N.5 start once L1's pair stands: their
+  rewrites are checked under L1's table and spelled with N.1's byte functions, which reach a program only through that
+  pair, and a source edit committed now would ride into the pair's frozen change list.
+
+### L1 on the one base, 2026-12-14 (about 10:59 AM – 11:35 AM ET): the merge, the blocker re-derived, the change list frozen again
+
+- **The order.** C, 10:57 AM ET (out/all.md, and in a message to this session). out/un.md 11:01 AM ET: unit N is this
+  session's. The order: merge `claude/brave-babbage-fnyrq0` `9fdefce30cc` into L1, build L1's pair on this box, run
+  this entry's tests, post ready. The base is main `0f57675ede0` + ts/unit-1 `30486e37919` (units 1, 2, 7) + the
+  accconj fix: eleven commits over main, none yet built on a pair.
+- **The merge, `30aef635f`** (ts/unit-n `b9472235d` + the base), pushed. Three files conflicted, the three C named:
+  - `jit_wasm.vs`: unit 2's T1 door (THE K-CARRY's `w5-t1-door-j`, a Long or a Double carry) replaces L1's
+    `w5-t1-door?`, which admitted a Long carry only. L1's THE DOUBLE DOOR typing answers where no T1 door does
+    (`w5-rung-fold-mt`).
+    - The op 32 cast keeps unit 2's static mark (`w5-static?`, which retired `w5-rung-mt-static`) and adds L1's
+      truncation of a rung Double.
+    - The door is unit 2's pair, `-d` and `-l`. The last op of `-l` is L1's: it wraps (i64.add / i64.sub) under
+      `w5-range-safe-env?` and is `w5-emit-long-checked` otherwise.
+    - Unit 2's long test (`w5-emit-long-test`, a Long in any representation) subsumes L1's pair 2 read of a Long
+      past i32 in the door.
+  - `wasm/backend.vs`: the DSL twins, resolved the same way.
+  - `toolchain/records.vs`: `record-text` takes unit 2's `type` and L1's `overflow`; its one caller passes both.
+  - No name is left dangling and no definition is doubled. L1's own sources are still the frozen list's fourteen
+    (`git diff --name-only` of the merge base against `b9472235d`).
+- **Tier 1 GREEN on the merge: 22/22, 11:24:53 – 11:25:35 AM ET.**
+  - Its `release-check-caps` was the one slow check, run first on its own at 11:19:44 – 11:24:48 AM ET:
+    `RELEASE-CHECK-CAPS: OK 22436 records within their libraries' caps (63 libraries) · proven · 302253 ms`.
+  - The first commit attempt was stopped at 11:19 AM ET by this session's 15-minute limit on a background command,
+    which I set. It stopped inside that check, while the merged front sources rebuilt the front. That is a miss,
+    charged here; it lost nothing (the merge stayed staged, the front was cached).
+- **The 11:21 PM (12-12) blocker, re-derived at this pin: GONE.**
+  - The blocker: 212 records stale for their minter alone, minted by `3d8cfced…`, which diverged from the tree's
+    builder of record `fcd4192b…`.
+  - The run: `bin/vs build --plan` on `30aef635f`, 11:25:47 – 11:34:54 AM ET, rc 0.
+  - Its re-stamp set (`.work/vs-build/restamp`, the names the check faults for their minter alone) is empty, 0
+    bytes. The discriminator is main `479f946a426`'s re-mint.
+  - The stale set is the sources' own: **658 records in 14 files**.
+    - corpus `analyzer.vs` 236, `core.vs` 26, `cost/axioms.vs` 19, `cost/infer.vs` 68, `jit/runtime_abi.vs` 28,
+      `jit/wasm_builder.vs` 1, `jit_wasm.vs` 164, `macros.vs` 3, `meter/schedule.vs` 33, `toolchain/sha256.vs` 3,
+      `wasm/backend.vs` 38, `wasm/encode.vs` 6;
+    - kernel `boot.vs` 12, `program_runtime.vs` 21.
+  - L1's seven files are among them. The other seven are the base's units, which the pair builds too.
+- **THE ONE PROBE PAIR (rule 22), its change list frozen again.** It carries:
+  - "THE ONE PROBE PAIR" above (pair 1, item 4, items 5–6, pair 2, the correction), unchanged;
+  - the base's eleven commits `0f57675ede0..9fdefce30cc`;
+  - the merge's resolution above.
+  - Nothing else. Kernel ports: `boot.vs`, `program_runtime.vs`.
+  - The command: `bin/vs build --jobs 4 --link /home/user/un-work/l1` on `30aef635f` (or this entry's commit, which
+    changes only this file). It runs alone, in the background, with a 2-hour limit and a log, and is judged by its own
+    lines (the harvest's rc, the check's `stale 0 · doubled 0`). "What the pair must show" is the list above,
+    unchanged, item 3 as corrected.

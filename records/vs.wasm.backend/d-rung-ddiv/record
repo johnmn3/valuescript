@@ -1,0 +1,18 @@
+vs-record 1
+name vs.wasm.backend/d-rung-ddiv
+source src/vs/wasm/backend.vs
+span sha256:6de40fcd665d4fca8cf119bdc7a041cf703cac93b92fabca673d0a84fa9033aa 731
+module fn fn.wasm sha256:5a0d09a674cbd62deaa9bdb567e955a48313445dcf7abb04abfc3476fca91aca 1049 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.wasm.backend/d-rung-dbl-door"
+leaf fn 4 "vs.wasm.backend/d-emit-rung"
+leaf fn 5 "\x01wasm\x00div"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x01wasm\x00f64-convert-i64"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 9 "vs.compiler-utils/dsl-list3"
+inline vs.jit-wasm/call-arg
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

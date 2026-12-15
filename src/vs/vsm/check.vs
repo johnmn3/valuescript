@@ -6,6 +6,8 @@
    A row: {:fn <fn value> :form '<the same fn's source> :params [[x :long] …] :runs n :max-no-claim 0.0}
           {:def \"ns/name\" :params … :runs n :max-no-claim 0.0}     a recorded definition
           :inputs [[…] …]   fixed argument vectors, in place of generated ones
+          :model-form '<f>   the form the model translates in place of :form: the analyzer's node of the same
+                             source, written by vs.vsm.node (U6 §3 step 10a)
           :mutant <keyword>  a deliberately wrong model (:add-off-by-one)
           :fuel n            the model's fuel a call (10000)
 
@@ -114,7 +116,9 @@
 (defn- translated
   "{:term program} or {:refused …} of a row"
   [row]
-  (let [r (if (some? (:def row)) (tr/translate-def (symbol (:def row))) (tr/translate-form (:form row)))]
+  (let [r (if (some? (:def row))
+            (tr/translate-def (symbol (:def row)))
+            (tr/translate-form (if (some? (:model-form row)) (:model-form row) (:form row))))]
     (if (and (some? (:term r)) (some? (:mutant row)))
       (assoc r :term (mutate (:mutant row) (:term r)))
       r)))
@@ -249,8 +253,14 @@
 (defn- add-tally [a b] (merge-with + a (select-keys b (keys a))))
 
 (defn check-rows
-  "the differential over the rows"
+  "the differential over the rows. The baseline and the scope allowance are measured first: the first observed call of
+   a process pays the observer's first-use blocks, one class 3 and one class 4 (MEASURED 2026-12-14 with
+   vs.memstat/lap! on the installed pair 4be8653ef and the probe pairs a97ad26c33840f1b and 998eb162ad9b1897: a
+   do-nothing call read [0 0 0 1 6 3 …] first and [0 0 0 0 5 3 …] after). Measured lazily, after the first row's first
+   call, the baseline left that call alone with them, and vsm_node_test read a cost-bug on (+ x y) at [0 -7]"
   [rows]
+  (baseline)
+  (scope-allowance)
   (let [results (vec (map-indexed (fn [i row] (assoc (check-row row i) :row i :spec row)) rows))
         calls (vec (mapcat (fn [r] (map (fn [c] (assoc c :row (:row r))) (:calls r))) results))
         n-of (fn [v] (count (filter (fn [c] (= v (:verdict c))) calls)))

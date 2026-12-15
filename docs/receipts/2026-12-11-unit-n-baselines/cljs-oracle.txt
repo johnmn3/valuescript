@@ -1,0 +1,6 @@
+imul [0 -2 -60 -740563387]
+int-rotate-left [-2147483648 1 878082066]
+bit-shift-right-zero-fill [2147483647 15 4]
+js-mod [-1 1 1.5]
+bit-count [0 8 32 32]
+rc=0

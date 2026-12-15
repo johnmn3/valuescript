@@ -1,0 +1,8 @@
+<
+>
+vs.core/num-float?
+vs.core/num-long
+vs.core/prog-h-jnum-str
+vs.core/prog-h-throwable
+vs.core/rt-scat
+vs.macros/defn-core

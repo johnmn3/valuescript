@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog--vs-core--byte-index-of--3
+source src/vs/core.vs
+span sha256:cbd3e392e2fe52769fcb49f10298de95f4c1b283bd5088a74d1a7ee706e066a5 94
+module fn fn.wasm sha256:8971afa5b636af9c0c49c84cf0f0e1d6849c96374af3cd53d77313a15c746f6e 376 kind=1
+leaf fn 0 "vs.core/prog--clojure-string--index-of--3"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

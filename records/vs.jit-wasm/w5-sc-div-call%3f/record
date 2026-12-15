@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-sc-div-call?
+source src/vs/jit_wasm.vs
+span sha256:43cf33ba21f5d4d8303b45126508568b478a2a35ad990b48ba78c262fe68b818 114
+module fn fn.wasm sha256:bac81bcd38c5a6b151e4f7249b4b09edb7ea4883f7291808920190d824589356 1053 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-rung-opname"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-or-equal"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/ir-get"
+leaf fn 7 "vs.jit-wasm/ir-count"
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

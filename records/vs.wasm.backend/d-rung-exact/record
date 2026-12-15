@@ -1,0 +1,13 @@
+vs-record 1
+name vs.wasm.backend/d-rung-exact
+source src/vs/wasm/backend.vs
+span sha256:5f0d0fea679b8422163800b0a636dbda01133b45861a5ab84dc99f844f04a49f 571
+module fn fn.wasm sha256:429157e14c9d643107cb99cb99d8e3006be2133afa173252f1b6ebb763f29b1b 1010 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-emit-rung"
+leaf fn 3 "vs.wasm.backend/d-long-checked"
+leaf fn 4 "values-equal"
+inline vs.jit-wasm/call-arg
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

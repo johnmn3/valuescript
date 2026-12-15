@@ -32,7 +32,7 @@ b0+1248 0 0 0 0 0
 == clo-b609b10e5d9bc972
 vs-pos 1 relative
 b0+11 2 12 44 12 96
-b0+13 2 12 75 12 92
-b0+21 2 12 69 12 93 vs.wasm.backend/lsym
-b0+39 2 12 44 12 96
-b0+47 0 0 0 0 0
+b0+13 2 12 75 12 92 vs.jit-wasm/-vnth
+b0+902 2 12 69 12 93 vs.wasm.backend/lsym
+b0+920 2 12 44 12 96
+b0+928 0 0 0 0 0

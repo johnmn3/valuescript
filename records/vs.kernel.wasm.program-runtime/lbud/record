@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lbud
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a905dc53b6f0f5f89cc1cf90169b9274a036b04eebada0fdae9a2da74046c3dd 194
-module kbody k1.body sha256:12e3d3a170bb392c18736df9a5049e3705dae4ac0a2518730626123a642c93d9 46 mode=k1
+module kbody k1.body sha256:7d3b45ed9c17b62d8d6d2189c0e9c63ad342de92aee3d6e564d1cc6897842655 46 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

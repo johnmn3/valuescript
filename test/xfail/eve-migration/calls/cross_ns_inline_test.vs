@@ -10,8 +10,10 @@
 ;; written inline in the caller's namespace, and the hash of a 10-byte key keeps 0 B. The disassembly the brief names is
 ;; the work's receipt; this file holds the costs and the answers.
 ;;
-;; Expected values: babashka v1.13.226 (Clojure semantics) over the same definitions; unchecked-multiply-int of an operand
-;; past the int range is the JVM's ArithmeticException ("integer overflow", RT.intCast).
+;; Expected values: babashka v1.13.226 (Clojure semantics) over the same definitions, but for one row: unchecked-multiply-int
+;; of an operand past the int range multiplies its low 32 bits (i32.wrap_i64, then i32.mul) since type-system unit N
+;; (docs/type-system/UN-one-number-system.md §2.1 D4; John's ruling, 2026-12-11). Before: the JVM's ArithmeticException
+;; ("integer overflow", RT.intCast).
 ;;
 ;; RED by design on the committed builder (4fdc2474, 2026-10-19 ET): THE INLINER copies same-namespace templates only,
 ;; so each eve.int32 call is a call by name over boxes — p4's Murmur3 row 8,100 ns and 800 B kept (EM1 §1).
@@ -101,7 +103,7 @@
   (is (= 3 (eve-migration.calls.int32-leaf/rotl 0x80000001 1)))
   (is (= -1 (eve-migration.calls.int32-leaf/i32 0x1ffffffff)))
   (is (= -430675100 (eve-migration.calls.int32-leaf/i32 0xe6546b64)))
-  (is (thrown? ArithmeticException (unchecked-multiply-int 0x1ffffffff 2))))
+  (is (= -2 (unchecked-multiply-int 0x1ffffffff 2)) "the operand's low 32 bits are -1"))
 
 (deftest murmur3-answers-as-eve
   (is (= -1395680444 (murmur3 key10)))
