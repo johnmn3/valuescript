@@ -203,7 +203,7 @@
         (char [c] (exists c) (rfl))
         (kw [k] (exists k) (rfl))
         (any [v] (exact True.intro))
-        (nil [t1] (left) (rfl))))
+        (vnil [t1] (left) (rfl))))
 
     ;; ── what an evaluation leaves ────────────────────────────────────────────────────────────────────────────────────────
     (theorem VsM.Post.mono [t VsM.Ty, r VsM.Row, H0 VsM.Heap, H VsM.Heap, res VsM.Res, hle (VsM.HeapLe H0 H),

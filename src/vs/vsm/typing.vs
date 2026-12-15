@@ -85,7 +85,7 @@
       ((cons c t) (match i (zero (List.cons b t)) ((succ j) (List.cons c (rec t j b))))))
 
     (inductive VsM.LitTy [] :type (=> VsM.V VsM.Ty Prop)
-      (nil [t VsM.Ty] :to (VsM.LitTy VsM.V.vnil (VsM.Ty.nilOr t)))
+      (vnil [t VsM.Ty] :to (VsM.LitTy VsM.V.vnil (VsM.Ty.nilOr t)))
       (long [i Int] :to (VsM.LitTy (VsM.V.vlong i) VsM.Ty.tlong))
       (double [x Nat] :to (VsM.LitTy (VsM.V.vdouble x) VsM.Ty.tdouble))
       (bool [b Bool] :to (VsM.LitTy (VsM.V.vbool b) VsM.Ty.tboolean))

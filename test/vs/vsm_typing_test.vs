@@ -83,7 +83,7 @@
   '[(def t.G1 [] VsM.Ctx (List.cons (Prod.mk (VsM.Ty.nilOr VsM.Ty.tlong) VsM.Own.owned) List.nil))
     (theorem t.nilLit [] (VsM.HasType t.P List.nil (VsM.E.lit VsM.V.vnil) (VsM.Ty.nilOr VsM.Ty.tlong) t.R)
       (exact (explicit VsM.HasType.lit t.P List.nil VsM.V.vnil (VsM.Ty.nilOr VsM.Ty.tlong) t.R
-                       (VsM.LitTy.nil VsM.Ty.tlong))))
+                       (VsM.LitTy.vnil VsM.Ty.tlong))))
     (theorem t.ifNil [] (VsM.HasType t.P t.G1 (VsM.E.if1 (VsM.E.loc 0) (VsM.E.loc 0) (VsM.E.lit (VsM.V.vlong (Int.ofNat 0))))
                                      VsM.Ty.tlong t.R)
       (have hi (Eq (explicit VsM.nth (Prod VsM.Ty VsM.Own) t.G1 0)
