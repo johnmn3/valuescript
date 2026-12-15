@@ -425,7 +425,7 @@
 
 (defn- served-stream-reached?
   "Does the file's chain compose a source of a vendored family the served stream carries — eve's tree, cohost's or
-   cohost's emitted core (eve_stream_decide's test before a mint; specs/cohost-in-vs/PLAN.md K2)."
+   cohost's emitted core (eve_stream_decide's test before a mint; docs/cohost-in-vs/PLAN.md K2)."
   [ctx file]
   (let [v (:vsroot ctx)
         fams [(str v "/vendor/eve/") (str v "/vendor/cohost/") (str v "/vendor/cohost-core/")]]
@@ -552,7 +552,7 @@
          ;; nil and an absent one alike — not the whole environment (MEASURED: two composes of one compile differ in
          ;; route variables these never read, and the whole-environment key missed)
          ek (mapv (fn [k] (let [x (env ctx k)] (if (= x "") nil x)))
-                  ["VS_EVE_STREAM_USE" "VS_EVE_STREAM" "VS_EVE_ROOT" "VS_JAVA_SRC" "VS_JAVA_QUOTED" "VS_LIB_ROOTS"
+                  ["VS_EVE_STREAM_USE" "VS_EVE_STREAM" "VS_EVE_ROOT" "VS_JAVA_SRC" "VS_JAVA_ROOTS" "VS_JAVA_QUOTED" "VS_LIB_ROOTS"
                    "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_HOST_ROOTS" "VS_GIT_ROOTS" "VS_SOURCE_DIR" "LIB_CHAIN_SKIP"])
          jl (fn [f] (c/memo ctx [:java-libs f ek] (fn [] (j/java-libs ctx f))))
          ljlibs (reduce (fn [acc lf]
@@ -966,12 +966,25 @@
 (defn vs-tool-src
   "vs_tool over the program at `src` (a toolchain program, or another the toolchain compiles as one: the kernel's
    wat-port.vs), compiled once into <cache>/vs-tools/<name>-<key>.wasm; its path, or nil (vs-tool)."
-  [ctx name src]
-  (if-not (c/file? ctx src)
-    (do (errln! ctx (str "vs: the tool " src " is absent")) nil)
-    (let [cache (str (cache-home ctx) "/vs-tools")
-          files (concat [src (artifact ctx) (core ctx)] (c/lib-chain ctx src))
-          key (.slice (sha256-hex (str "vs-main-tool-key-v1 " name "\n" (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
+  [ctx0 name src]
+  (if-not (c/file? ctx0 src)
+    (do (errln! ctx0 (str "vs: the tool " src " is absent")) nil)
+    (let [;; A TOOL IS THE LANGUAGE'S PROGRAM: it compiles on the language's core (VS_CORE=vs), whatever core the program
+          ;; it serves runs on. MEASURED before (K6, 2026-12-09 ~4:35 PM ET, VS_CORE unset): the default core's
+          ;; attach-sourcemap was 26 MB against the language core's 4.4 MB, cost a 5-minute native build (4,473 C files)
+          ;; before its first run, and on a five-line program's link tripped `RUN-TRIP form 6109 … Wrong number of args
+          ;; (1) passed to a fn` after `go`, so every `vs run` on the default core failed "the source map was not
+          ;; attached"; the language core's build of the same source attached that link's map (7 functions, 67 mappings)
+          ctx (c/with-env ctx0 "VS_CORE" "vs")
+          cache (str (cache-home ctx) "/vs-tools")
+          ;; THE SURFACE THE FRONT COMPILED IT ON joins the key: the default core's refer (compose.vs, read.vs) and
+          ;; VS_CORE. MEASURED (2026-12-05 ET, the merged maintenance + cohost tree): an attach-sourcemap built by the
+          ;; cohost front (cohost.core referred into every program) was served to the maintenance front's build under
+          ;; the same key, and the source map's attach tripped on cohost.core/str.
+          d (str (:vsroot ctx) "/src/vs/main")
+          files (concat [src (artifact ctx) (core ctx) (str d "/compose.vs") (str d "/read.vs")] (c/lib-chain ctx src))
+          key (.slice (sha256-hex (str "vs-main-tool-key-v2 " name " core=" (or (env ctx "VS_CORE") "") "\n"
+                                       (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
           out (str cache "/" name "-" key ".wasm")
           ;; THE PACK'S TOOL: the engine pack carries the tools it built under the same key in
           ;; src/engine/aot/prebuilt/vs-tools (build-and-pack.sh harvest_dir vs-tools, with their AOT objects). Before a
@@ -1288,7 +1301,10 @@
   (let [v (:vsroot ctx)
         rid (records-rid ctx)
         tools (sha256-hex (str (or (fs/read-text (path ctx (str v "/toolchain/records.py"))) "")
-                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")))]
+                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")
+                               ;; the in-process mint itself (served-stream records), so a fix to it mints a new stream
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/records.vs"))) "")
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/served.vs"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/jp-"
          (.slice (sha256-hex (str "java-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
                                   (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
@@ -1370,10 +1386,13 @@
   (let [v (:vsroot ctx)
         rid (records-rid ctx)
         tools (sha256-hex (str (or (fs/read-text (path ctx (str v "/toolchain/records.py"))) "")
-                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")))]
+                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")
+                               ;; the in-process mint itself (served-stream records), so a fix to it mints a new stream
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/records.vs"))) "")
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/served.vs"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/"
          (.slice (sha256-hex (str "records-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
-                                  (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
+                                  (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (cohost-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
                                   tools "  -\n"))
                  0 24))))
 
@@ -1455,6 +1474,7 @@
    compile (THE JAVA PRELUDE SERVED) or unset, decided once per file (VS_EVE_STREAM_FOR's rule). A program that reaches
    the vendored eve gets eve's stream (eve-stream-decide), or the compile is refused naming why."
   [ctx file]
+  (let [ctx (table-ctx ctx)]   ; the chain below asks which namespaces the core serves: the artifact's table answers
   ;; the compile's scratch copy (VS_PROGRAM_COPY) keeps the decision made for the file it copies (VS_PROGRAM_SOURCE).
   ;; MEASURED before (2026-11-27, `vs compile` of a vs.thread program, VS_COMPOSE_TRACE): the decision for the program
   ;; ({:use <eve's stream> :session true}) was made again for the copy under /tmp, which reaches no eve (an eve
@@ -1481,7 +1501,7 @@
           (-> ctx
               (assoc-in [:env "VS_EVE_STREAM_USE"] (:use e))
               (assoc-in [:env "VS_EVE_STREAM_SESSION"] (when (:session e) "1"))))
-        (assoc-in ctx [:env "VS_EVE_STREAM_USE"] (java-stream-decide ctx file))))))
+        (assoc-in ctx [:env "VS_EVE_STREAM_USE"] (java-stream-decide ctx file)))))))
 
 (defn eve-stream-stage!
   "THE SERVED STREAM as run 0 of the link: its directory copied to <lk>/r0, the program's windows renamed r1 … and
@@ -2124,6 +2144,7 @@
           (if (:pre-text comp) (str "prelude\n" (sha256-hex (:pre-text comp)) "  -\n") "")
           (if repl? (str "repl-libs\n" (str/join (map (fn [l] (sha-line ctx l)) (conj (c/lib-chain ctx (str v "/src/vs/repl/embed.vs")) (str v "/src/vs/repl/embed.vs"))))) "")
           "builder\n" (sha-line ctx (artifact ctx))
+          "core-surface" (c/core-surface-key ctx) " " (boolean (c/core-surface? ctx file)) "\n"
           ;; a program THE SESSION compiles is compiled by the session image's analyzer: its identity is in the key
           (if (session-route? ctx file) (str "session-image " (session-image-id ctx) "\n") "")
           "eve-stream=" (if-let [u (env ctx "VS_EVE_STREAM_USE")] (fs/basename u) "none") "\n"
@@ -2266,7 +2287,13 @@
         {:exit 0 :log ""})
       (let [tmp (or (fs/temp-dir (tmpdir ctx) "vs-compile") (die "compile: no scratch directory" 1))
             src (str tmp "/" base)
-            _ (when-not (fs/copy-file (str dir "/" base) src) (die (str "compile: cannot copy " file " into " tmp) 1))
+            ;; THE DEFAULT CORE: the copy is the text the compose reads (vs.main.compose/core-surface-text: cohost.core's
+            ;; functions referred into a source on the surface); off it, the file's bytes
+            _ (when-not (let [o (str dir "/" base)
+                              t (fs/read-text o)
+                              s (when t (c/read-source ctx o))]
+                          (if (and s (not= s t)) (fs/write-file src s) (fs/copy-file o src)))
+                (die (str "compile: cannot copy " file " into " tmp) 1))
             ctx (-> ctx (assoc-in [:env "VS_PROGRAM_COPY"] src) (assoc-in [:env "VS_PROGRAM_SOURCE"] (str dir "/" base)))
             _ (when (repl-mode? ctx src)
                 (fs/write-file src (str (fs/read-text src) "\n(vs.repl.embed/repl-if-asked!)\n")))
