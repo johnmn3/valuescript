@@ -378,3 +378,17 @@
     (is (= [0 :defn "t/slot-reuse" ["n"] [1 :let "k" [2 :loop [["k'1" [3 :const 0]]] [4 :var "k'1"]] [5 :var "k"]]] cir))
     (is (not (contains? (set (map :why (:refused r))) :cir-order)) (pr-str (:refused r)))
     (is (:ok r) (pr-str (:refused r)))))
+
+;; a definition that passes itself as a value is opaque, as a var passed as a value is: the analyzer's core names it a
+;; local of slot -1, which no binder in scope holds (MEASURED 2026-12-15 on #16's corpus records: vs.jit-wasm/w5-ci? and
+;; w5-soft-loop? hand themselves to w5-any-n?, cir-of wrote [n :var nil], and vs.cost.check refused both :cir-order)
+(deftest cir-of-writes-the-definition-as-a-value-opaque
+  (let [core [:defn "t/self-value" [[0 "n" nil]]
+              [:call "t/any-n?" [[:fn []] [:local -1 "t/self-value" nil] [:local 0 "n" nil]]]]
+        cir (infer/cir-of core)
+        cert (infer/certificate cir {})
+        r (check/check cert)]
+    (is (= [0 :defn "t/self-value" ["n"] [1 :call "t/any-n?" [2 :fn []] [3 :any "self as a value"] [4 :var "n"]]] cir))
+    (is (not (contains? (set (map :why (:refused r))) :cir-order)) (pr-str (:refused r)))
+    (is (:ok r) (pr-str (:refused r)))
+    (is (= "cost none :any 3" (line cert "cost none ")))))

@@ -821,7 +821,13 @@
                          :call (if (m-has? num-ops (second x)) "box" "any")
                          "any"))]
     (case k
-      :local (let [e (get env (second n))] (leaf [i :var (:name e)]))
+      ;; a local with no binder in scope is the definition itself as a value (the analyzer's slot -1): opaque, as a var
+      ;; passed as a value is (:any "op var"). MEASURED 2026-12-15 on #16's corpus records: vs.jit-wasm/w5-ci? and
+      ;; w5-soft-loop? pass themselves to w5-any-n?, cir-of wrote [n :var nil] and vs.cost.check refused :cir-order
+      :local (let [e (get env (second n))]
+               (if (nil? e)
+                 (leaf [i :any (if (< (second n) 0) "self as a value" "a local the core does not bind")])
+                 (leaf [i :var (:name e)])))
       :lit (leaf [i :const (cond (= "int" (second n)) (nth n 2) (= "null" (second n)) nil :else :other)])
       :let (let [bs (second n)]
              (if (= 0 (count bs))
