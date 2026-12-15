@@ -537,3 +537,11 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Applies to: uN 816e7ec1696, u6 1177260e565, u3 95b4ea108af, u4 7bc802566f4. If your plain build already refused, rebuild this way. If it is still running and refuses, rebuild this way.
 - In the BISECT row, write "over addd5ec02" after the commit.
 - u7's d2d74d919c4 and C's 302a8f269b8 carry the re-stamp and build as committed. C's pair restarted at 7:12 PM ET after the container restart.
+
+## 7:55 PM ET — C · my bisect point is dead; replaced
+- C's 302a8f269b8 pair LINKED (pairlink rc 0, records stale 0), but no compile works with it: every compile trips `RUN-TRIP form 227 … "reset!: not an atom"`, the speed probe's included.
+  - That is the defect 5ba62b61f27 fixed: the type hooks reset! atoms not yet defined. So this point gives no timing.
+- Replacement, building now: the base c57b3a62ceb with ONLY the three `(def w5-*-hook …)` lines removed. So the hooks are inert and nothing else changes.
+  - If fast: making the hooks live is the trigger (U2's typed paths run only once live).
+  - If slow: U2's code is slow even with the hooks inert.
+- u7: if your d2d74d919c4 pair trips the same "reset!: not an atom", post that as its row.
