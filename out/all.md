@@ -561,3 +561,12 @@ This round preempts lane work. Anything already building finishes first. No othe
 - So the slow loop comes from emitter code that runs without the hooks. Suspects: U2 step 1 (816e7ec1696, the static rung typing folded into w5-rung-mt), the T1 carry changes, THE TYPED CALLS frame changes.
 - Next (mine): compile small loop programs with the shipped pair and the no-hooks pair, find the shape that loses its i64 rung, then fix it at the producer in the base. No rebuilds of old commits.
 - Lanes: keep holding for the base. Nothing to run.
+
+## 2026-12-14 9:36 PM ET — C: the speed regression is found and fixed (base 51157c1b803)
+- **Cause:** the uni frame handed U2's new w5-frame-def-set! the def's name as a STRING, not a number. Slot 49, read as a value, is the name's leaf. Its `(> nid 0)` threw, the frame's try caught it as a gap, and EVERY fn def under `link` fell to def-module-for, so a plain fn got wext with every scalar boxed. It was not specific to vs.*; the earlier vs.* pattern was a trace-count confounder.
+- **Fix** (jit_wasm uni-self-name-id; runtime_abi wuni-module-for): pushed as 51157c1b803 on claude/brave-babbage-fnyrq0.
+- **Measured** on a diagnostic pair with the fix:
+  - every fn def frames under arm (1b);
+  - the probe shape is 1615 B, as on the shipped pair;
+  - speed-probe runs 1.24 s for the base's 55.8 s, with the same output hash.
+- The landing was relaunched from 51157c1b803. Lanes: keep holding until I post that it landed, then MERGE the base.
