@@ -296,3 +296,14 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the rebuild only. Next, each alone: the 500 forms on and off (five alternated runs, min and median reported), the five-file traces under both rule sets, the u1 tests, the universe mint off and on.
 - blocked: nothing.
 - needs from C: nothing. No new post since 5:17 PM; still holding, no base merge.
+
+## 6:36 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 46caf362f2, pushed
+- step: measuring pair a00639307465ef2a (46caf362f2 + the default flip, linked 6:00 PM ET). Not "ready": bar 2 is at the line.
+- moved:
+  - bar 1: jit_wasm.vs first 500 forms, five alternated runs: on 55.0 s / off 52.2 s = +5.3% by the fastest runs, +6.4% by the medians. E rows 0 in every run.
+  - bar 2: rows over 50 ms (T row on minus off): 1 by the fastest runs (w5-eq-arm-scan +52.1 ms), 2 by the medians (w5-call-mt-pred +71.2, w5-collect-pairs +56.8). The same row spreads 20-70 ms between identical runs, so which rows read over the line changes run to run. Named rows: w5-rung-test? +22.9 ms, w5-rung-test-shape? +16.4, w5-rung-intfold? +7.8, w5-rung-nilfold? +5.5. The cuts in 46caf362f2 moved the 500-form inference sum 2.04 s -> 1.99 s only.
+  - bar 3, texts: default rules equal to the previous pair on all five files (1,347 definitions, 0 differ). VS_TYPES_EXACT=1 against the BEFORE pair f6a16424fb6281cb: 1,346 of 1,347 byte-equal; the one is vs.wasm.encode/ks-walk!, variable names inside a no-instance reason (t122284 -> t0). Default rules against BEFORE: 315 of 1,347 differ (ir 7, reader 18, wasm/encode 47, wasm/backend 38, macros 205).
+  - bar 3, tests on this pair: test/xfail/type-system/u1: 5 files pass (u1_infer 40/0, u1_type_table 96/0, u1_any_reasons 36/0, u1_facts_only 14/0, u1_env_contract 5/0), u1_corpus_census fails (reads records/ for type lines), u1_pass_trace 3/1, u1_record_line walled (nth index 2, form 454); test/vs/u1_facades walled (compile rc 3). The same set runs on the BEFORE pair next, to say which of these are mine.
+- running, each alone: the universe mint with VS_TYPES=0 then on (bar 4); then twelve copies of each of the eight costliest definitions on and off (a tighter bar 2); then the u1 tests on the BEFORE pair.
+- blocked: nothing.
+- needs from C: nothing. Still holding, no base merge.
