@@ -1,0 +1,14 @@
+<
+<=
+=
+>=
+count
+inc
+subs
+vs.cost.infer/s-code
+vs.cost.infer/s-starts?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

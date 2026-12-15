@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/alloc_staging
 source src/vs/kernel/wasm/boot.vs
 span sha256:6d988898c1e2c54e475af305f79b7cecfbe35991cc869ebca11bdfacdb43878b 100
-module kbody k1.body sha256:0ac5db6c35b4d1ee654f65b029a27d368a700ff80f888700b56f79654442ff3b 16 mode=k1
+module kbody k1.body sha256:0088e83a493197884868a3a4b95adbc7b3d0ad7945aa2a67651b6d983e24360d 16 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

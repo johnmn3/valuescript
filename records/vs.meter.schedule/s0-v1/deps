@@ -1,7 +1,8 @@
+=
 clojure.core/nth
-contains?
 into
 map
+some
 vs.core/rt-kvmap-own
 vs.meter.schedule/instructions
 vs.meter.schedule/zero-weight

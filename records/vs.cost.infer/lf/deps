@@ -1,7 +1,7 @@
 =
 clojure.core/nth
 first
-into
-remove
 vs.core/rt-kvmap-own
+vs.cost.infer/m-of
+vs.cost.infer/v-remove
 vs.macros/defn-core

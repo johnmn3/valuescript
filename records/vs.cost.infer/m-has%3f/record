@@ -1,0 +1,10 @@
+vs-record 1
+name vs.cost.infer/m-has?
+source src/vs/cost/infer.vs
+span sha256:c0a1d280e30f9dedd0df1eee0b941983523a6d74cdee25941b92540471e97f0d 55
+module fn fn.wasm sha256:24229d7cabc311577dc2d7c7371df5b3f3acfb89ffa2579a7b94eab06def53ae 394 kind=1
+leaf fn 0 "\x02:vs.cost.infer/absent"
+leaf fn 1 "get"
+leaf fn 2 "values-not-equal"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

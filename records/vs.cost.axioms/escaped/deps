@@ -1,8 +1,8 @@
+assoc
 clojure.core/nth
-into
-map
+conj
 map?
-mapv
+reduce
 string?
 vector?
 vs.core/rt-kvmap-own

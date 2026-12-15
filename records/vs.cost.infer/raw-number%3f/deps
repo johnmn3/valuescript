@@ -2,10 +2,10 @@
 =
 >
 clojure.core/nth
-contains?
 get
 not
 vs.core/num-integer?
+vs.cost.infer/in?
 vs.cost.infer/scalar
 vs.macros/and-core
 vs.macros/cond-core

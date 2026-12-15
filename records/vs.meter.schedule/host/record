@@ -1,7 +1,7 @@
 vs-record 1
 name vs.meter.schedule/host
 source src/vs/meter/schedule.vs
-span sha256:fdf993174f8471efbed508fd5f3bcbad637182fbbd681c28e75bb0be2a83d363 160
+span sha256:4efb2a5297627b91cf25d047cf2623c058a8a950785ed1014e2c91514f25cc7d 159
 module fn fn.wasm sha256:abacbcdbc50f6737d05ce6dd6caef64e02096a183ed7af999068bad50ccab3b9 675 kind=1
 leaf fn 0 "\x02:verbs"
 leaf fn 1 "\x02:unit"

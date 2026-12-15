@@ -1,0 +1,15 @@
+vs-record 1
+name vs.cost.infer/v-distinct
+source src/vs/cost/infer.vs
+span sha256:c030fbd2b47dd91c5fcd5f6feab107f0c9f758a8b0f0dda112d25216a39447bd 101
+module fn fn.wasm sha256:e7d48255c16cdf312414336943bde031f7db1d2ee6704e1e32f2263cf7a5054e 404 kind=1
+module clo-02288e29c19da84e clo-02288e29c19da84e.wasm sha256:15df4e1c32f64ce4fba73c83084a38c05673aea63625c28391bb409ff0d63b9f 522 kind=1 cid=clo-02288e29c19da84e capc=0 argc=2
+module clo-4b3981e3ae287a83 clo-4b3981e3ae287a83.wasm sha256:bfdd566aee7085a8e2c7de00ed2ca8dd0f8ba7e49410aa406d51bd7bd7776072 345 kind=1 cid=clo-4b3981e3ae287a83 capc=1 argc=1
+leaf fn 0 "clo-02288e29c19da84e"
+leaf fn 1 "reduce"
+leaf clo-02288e29c19da84e 0 "clo-4b3981e3ae287a83"
+leaf clo-02288e29c19da84e 1 "vs.cost.infer/v-some"
+leaf clo-02288e29c19da84e 2 "conj"
+leaf clo-4b3981e3ae287a83 0 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

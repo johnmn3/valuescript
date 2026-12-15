@@ -1,0 +1,27 @@
+vs-record 1
+name vs.cost.infer/row-at
+source src/vs/cost/infer.vs
+span sha256:99590d6e73242d3453b7a526800aa78c4d555cc1770c06cf4f654916c2f98334 130
+module fn fn.wasm sha256:042fdeab12671c1fc64ee3a1e180bb6c7327ccd244b214faac55ff344b39f65c 869 kind=1
+leaf fn 0 "first"
+leaf fn 1 "\x02:res"
+leaf fn 2 "get"
+leaf fn 3 "\x02:c"
+leaf fn 4 "str"
+leaf fn 5 "vs.cost.infer/scope-terms"
+leaf fn 6 "vs.cost.infer/v-cat"
+leaf fn 7 "\x02:rows"
+leaf fn 8 "\x02:rule"
+leaf fn 9 "\x02:node"
+leaf fn 10 "\x02:lhs"
+leaf fn 11 "\x02:rhs"
+leaf fn 12 "vs.cost.infer/v-of"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "conj"
+leaf fn 15 "\x02:sol"
+leaf fn 16 "vs.cost.infer/total"
+leaf fn 17 "vs.cost.infer/lf-max"
+leaf fn 18 "assoc"
+inline vs.cost.infer/add
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,14 +1,10 @@
 +
 <
 aget
-apply
-aset
 binary?
 bit-and
-make-array
 str
 vs.core/rt-bin-str
 vs.core/rt-crypto-sha256
 vs.macros/defn-core
-vs.macros/when-core
 vs.toolchain.sha256/hex-pairs

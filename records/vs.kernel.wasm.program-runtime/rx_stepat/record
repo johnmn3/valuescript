@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_stepat
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e18511d81e1f10632181c596179312b5cad2e6893541733fcd865c2f428a506c 139
-module kbody k1.body sha256:f1a9663e9b0176024f2b7bee8cb026d84c593e555f933cc1eeaa75ac5a657b8c 70 mode=k1
+module kbody k1.body sha256:2a5dd5ba88acaeaa5c33cf544f913c6629d1c02e5ca0934ddf47d72f95380fdf 70 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "rx:stepat"
 layout kernel

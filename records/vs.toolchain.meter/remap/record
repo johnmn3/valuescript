@@ -1,0 +1,12 @@
+vs-record 1
+name vs.toolchain.meter/remap
+source src/vs/toolchain/meter.vs
+span sha256:893c847242ebb8e1f84acc23c575bfbc4b91de722ac77211000f68029bb2485e 489
+module fn fn.wasm sha256:831f601da9e69097c26c1fedf231902d9e19d3447f00c151312d62b79cbe459e 1410 kind=1
+leaf fn 0 "count"
+leaf fn 1 "quot"
+leaf fn 2 "values-equal"
+leaf fn 3 "nth"
+leaf fn 4 "less-than"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

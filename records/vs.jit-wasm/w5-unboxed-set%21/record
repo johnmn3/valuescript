@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-unboxed-set!
 source src/vs/jit_wasm.vs
-span sha256:3a87b4d232e5cc95ea7b4cdcbca3d5c9d1cc9d433ea43e43b5919082e4fbf91d 205
-module fn fn.wasm sha256:9233ad9d87c8d87dfcb21866b7c30c6983503d732a60bc3bb6ee36f040a25ad9 1043 kind=1
+span sha256:1c7fcc776927419eed0cf5ffb2d33b02883eff71536f4c677314e4a7a9275dcb 238
+module fn fn.wasm sha256:a5f1ea8a6addb6ba33023be36ef4729680ac7ca8125bc80fa24fa1cd8a0af691 1358 kind=1
 leaf fn 0 "vs.jit-wasm/w5-unboxed-fn"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,6 +10,11 @@ leaf fn 3 "some?"
 leaf fn 4 "greater-than"
 leaf fn 5 "vs.jit-wasm/-u5-strget"
 leaf fn 6 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 7 "reset!"
+leaf fn 7 "vs.analyzer/ty-unboxed-names"
+leaf fn 8 "count"
+leaf fn 9 "nth"
+leaf fn 10 "values-equal"
+leaf fn 11 "reset!"
+inline vs.analyzer/ty-unboxed?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

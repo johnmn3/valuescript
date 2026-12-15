@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.infer/s-long
+source src/vs/cost/infer.vs
+span sha256:e2cfffe96922813cd223cdf59a4058436b9ba4556148c48b803dbdd9c05c7c94 596
+module fn fn.wasm sha256:69ae178944c40cbce3516f5bb21d3a69999df2849e18c4b702418417f31368d9 1475 kind=1
+leaf fn 0 "count"
+leaf fn 1 "less-than"
+leaf fn 2 "-"
+leaf fn 3 "subs"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/char-code-at-0"
+leaf fn 6 "less-or-equal"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/num-add"
+inline vs.cost.infer/s-code
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

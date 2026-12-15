@@ -1,0 +1,14 @@
+vs-record 1
+name vs.cost.infer/v-mapcat
+source src/vs/cost/infer.vs
+span sha256:ac94dce61c86344edd6829bed6266261c5e4ab27f255009986c726e1b3cf9f7e 92
+module fn fn.wasm sha256:426e732b7151bd8b5ca274aeca983646fa88d72c72b110ace528db20a10571ee 434 kind=1
+module clo-fd4ebd30585f107c clo-fd4ebd30585f107c.wasm sha256:736aee8b2e25b2d8577d4908cb444bde46cbebe54a2c6101145e58a46b3cb46f 436 kind=1 cid=clo-fd4ebd30585f107c capc=1 argc=2
+module clo-0958eb190b032d47 clo-0958eb190b032d47.wasm sha256:d34341dadf80ddc8aec1a14f1f1641c13f6fffad0950dc401e549d9aa4c26b0c 337 kind=1 cid=clo-0958eb190b032d47 capc=0 argc=2
+leaf fn 0 "clo-fd4ebd30585f107c"
+leaf fn 1 "reduce"
+leaf clo-fd4ebd30585f107c 0 "clo-0958eb190b032d47"
+leaf clo-fd4ebd30585f107c 1 "reduce"
+leaf clo-0958eb190b032d47 0 "conj"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

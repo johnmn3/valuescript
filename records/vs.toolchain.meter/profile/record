@@ -1,0 +1,30 @@
+vs-record 1
+name vs.toolchain.meter/profile
+source src/vs/toolchain/meter.vs
+span sha256:b096dd7276a1f8b5ecdb77e8bfc905a6d7a19fba210c7bbe98a6371a03d55570 1612
+module fn fn.wasm sha256:c26bf7ebeb21fad015646b0a06302c76da398491cd82f53fbc6e30f7f65d1e9b 3208 kind=1
+module clo-8c437fe74e91d521 clo-8c437fe74e91d521.wasm sha256:81e11995a40581d7b2936036e8c0269c53d1681a75a8a400c15ad3e7f6e8f835 347 kind=1 cid=clo-8c437fe74e91d521 capc=0 argc=1
+leaf fn 0 "vs.toolchain.meter/sections"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.meter.schedule/sigma-v1"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:s2"
+leaf fn 7 "get"
+leaf fn 8 "\x02:entry-fee"
+leaf fn 9 "vs.toolchain.meter/leb-end"
+leaf fn 10 "vs.toolchain.meter/locals-end"
+leaf fn 11 "vs.toolchain.meter/block-at"
+leaf fn 12 "clo-8c437fe74e91d521"
+leaf fn 13 "filter"
+leaf fn 14 "vs.toolchain.meter/instr-end"
+leaf fn 15 "conj"
+leaf fn 16 "greater-than"
+leaf fn 17 "pop"
+leaf fn 18 "vs.core/rt-supersede"
+leaf clo-8c437fe74e91d521 0 "values-equal"
+inline vs.toolchain.meter/sec-at
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

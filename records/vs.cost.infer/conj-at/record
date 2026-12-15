@@ -1,0 +1,10 @@
+vs-record 1
+name vs.cost.infer/conj-at
+source src/vs/cost/infer.vs
+span sha256:f463fcdc942a595f14e967bc7d2ee3d34dd1d0447225f65175230a02c193830e 132
+module fn fn.wasm sha256:18f72aae68bacd385224c09d380e180fa5e2390f3b5f4252ac4d6f87cc1e733a 373 kind=1
+leaf fn 0 "get"
+leaf fn 1 "conj"
+leaf fn 2 "assoc"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,28 @@
+vs-record 1
+name vs.toolchain.meter/globals
+source src/vs/toolchain/meter.vs
+span sha256:f97370cf011fe67ef2c07d06c326b83bedcb6eda6d83c0d4470af918a94455b7 439
+module fn fn.wasm sha256:1ff226c6c3a3e32ece02059e9e4f52a25f06615ada5b3cb2bd0bdab547d9178d 2019 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+leaf fn 2 "rem"
+leaf fn 3 "quot"
+leaf fn 4 "conj"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x02:at"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "vs.toolchain.meter: "
+leaf fn 9 "a global the injector does not read"
+leaf fn 10 "str"
+leaf fn 11 "\x02:vs.meter/refused"
+leaf fn 12 "\x02:why"
+leaf fn 13 "assoc"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.toolchain.meter/copy-expr"
+inline vs.toolchain.meter/enc-u
+inline vs.toolchain.meter/put-range
+inline vs.toolchain.meter/refuse
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

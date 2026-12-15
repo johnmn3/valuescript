@@ -9,9 +9,11 @@ b0+42 2 5 3 7 69
 b0+44 2 6 16 6 24
 b0+101 2 6 11 6 25
 b0+262 2 6 5 7 68 when
-b0+292 2 7 41 7 51 vs.wasm.encode/st-mb
-b0+302 2 7 20 7 54
-b0+308 2 6 5 7 68 when
-b0+309 2 7 55 7 67 vs.wasm.encode/b!
-b0+339 2 6 5 7 68 when
-b0+345 0 0 0 0 0
+b0+264 2 7 7 7 19 vs.wasm.encode/b!
+b0+283 2 6 5 7 68 when
+b0+284 2 7 41 7 51 vs.wasm.encode/st-mb
+b0+294 2 7 20 7 54
+b0+300 2 6 5 7 68 when
+b0+301 2 7 55 7 67 vs.wasm.encode/b!
+b0+320 2 6 5 7 68 when
+b0+326 0 0 0 0 0

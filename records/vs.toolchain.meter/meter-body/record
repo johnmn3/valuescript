@@ -1,0 +1,19 @@
+vs-record 1
+name vs.toolchain.meter/meter-body
+source src/vs/toolchain/meter.vs
+span sha256:cfbc64044d72f9439e30020cbc0692da797a51983022093788e3cd84c309b4b4 498
+module fn fn.wasm sha256:ac52e612f044c440a6dc60ffa0accc5181e6631e8e387a9a72d87be368dacfee 1599 kind=1
+leaf fn 0 "vs.toolchain.meter/locals-end"
+leaf fn 1 "nth"
+leaf fn 2 "conj"
+leaf fn 3 "count"
+leaf fn 4 "vs.toolchain.meter/block-at"
+leaf fn 5 "vs.toolchain.meter/charge"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.toolchain.meter/instr-end"
+leaf fn 8 "vs.toolchain.meter/copy-instr"
+leaf fn 9 "vs.core/rt-drop-own"
+inline vs.toolchain.meter/copy-block
+inline vs.toolchain.meter/put-range
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

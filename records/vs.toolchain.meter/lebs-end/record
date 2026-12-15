@@ -1,0 +1,8 @@
+vs-record 1
+name vs.toolchain.meter/lebs-end
+source src/vs/toolchain/meter.vs
+span sha256:b4c6a80816438e4ddf152912ea5dea96d100d897536f5f901447e3048ad41f22 74
+module fn fn.wasm sha256:48025fab88af3a529720d63fd8a07f7ece99807e0d95ef20e3e5771ee69e0a3f 578 kind=1
+leaf fn 0 "vs.toolchain.meter/leb-end"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

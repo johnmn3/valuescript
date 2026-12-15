@@ -1,0 +1,22 @@
+vs-record 1
+name vs.toolchain.meter/locals-end
+source src/vs/toolchain/meter.vs
+span sha256:822fe7d8b447ec124e8de4ccdf337ae60dc08959a9341a167c4189f9d32d1c7a 295
+module fn fn.wasm sha256:03583ce4b30520aaa0b3067b076ec31db892d9797ea5333c89c91a5351af0a84 1337 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:at"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.toolchain.meter: "
+leaf fn 6 "a local the injector does not read"
+leaf fn 7 "str"
+leaf fn 8 "\x02:vs.meter/refused"
+leaf fn 9 "\x02:why"
+leaf fn 10 "assoc"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+inline vs.toolchain.meter/refuse
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

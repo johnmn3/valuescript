@@ -7,6 +7,7 @@ vs.jit-wasm/call-arg
 vs.jit-wasm/ir-call-argc
 vs.jit-wasm/w5-arr-read-mt
 vs.jit-wasm/w5-dbl-lit?
+vs.jit-wasm/w5-door-operand?
 vs.jit-wasm/w5-f3f?
 vs.jit-wasm/w5-field-int32?
 vs.jit-wasm/w5-rung-bit-mt
@@ -14,6 +15,7 @@ vs.jit-wasm/w5-rung-fold-mt
 vs.jit-wasm/w5-rung-long-n
 vs.jit-wasm/w5-rung-mt
 vs.jit-wasm/w5-rung-op
+vs.jit-wasm/w5-rung-type?
 vs.jit-wasm/w5-static?
 vs.macros/and-core
 vs.macros/cond-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/arity_throw
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6872d8b7af9c52e393b47f1677889b3016c54dfd2ce252d4804a9fc13bb1ab19 600
-module kbody k1.body sha256:7e56ff5cb71127924d24a2125403c8c6c8ae453efd0ae2a57ec8afbd78c25859 116 mode=k1
+module kbody k1.body sha256:54a4d7ee9367f0b4dc0430b15497746bd9fb6511af6637288bc1106a767eb83b 116 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-arity-throw"
 layout kernel

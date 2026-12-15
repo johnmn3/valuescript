@@ -1,0 +1,13 @@
+vs-record 1
+name vs.cost.infer/v-join
+source src/vs/cost/infer.vs
+span sha256:9c26792e0e331befe6feefae4a3fcab781d970d77a063d0904d63ed1dcfc9d1e 189
+module fn fn.wasm sha256:443e4483ad37522e0cc6f745353e173070d302d37758858afe85a862cd314d71 831 kind=1
+leaf fn 0 "vs.cost.infer/v-of"
+leaf fn 1 "count"
+leaf fn 2 ""
+leaf fn 3 "values-equal"
+leaf fn 4 "nth"
+leaf fn 5 "str"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

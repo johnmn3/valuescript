@@ -2,34 +2,31 @@ vs-record 1
 name vs.wasm.encode/encode-body
 source src/vs/wasm/encode.vs
 span sha256:a9d611209ddf7694f14fb11449a55e17671c1c83495a4c7ff813fd6a4598c55d 873
-module fn fn.wasm sha256:b9a757959413c7598c8504e85b31a758ae21d2368aaf9f8443519476edc01018 2301 kind=1
-leaf fn 0 "vs.jit.wasm-builder/-WBUF-TK"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.jit.wasm-builder/wbuf-slot-count"
-leaf fn 3 "vs.jit.wasm-builder/frame-create"
-leaf fn 4 "vs.wasm.encode/od-ensure-bytes!"
-leaf fn 5 "nth"
-leaf fn 6 "vs.wasm.encode/write-kernel-fn-mx!"
-leaf fn 7 "\x02:emitted"
-leaf fn 8 "values-equal"
-leaf fn 9 "kernel-onedefn: encode refused "
-leaf fn 10 "vs.form-runtime/formNth"
-leaf fn 11 "name"
-leaf fn 12 ": "
-leaf fn 13 ""
-leaf fn 14 "count"
-leaf fn 15 "str"
-leaf fn 16 "throw-error"
-leaf fn 17 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 18 "vs.core/rt-scope-open-mark"
-leaf fn 19 "vs.wasm.encode/od-byte-state"
+module fn fn.wasm sha256:d1e7fc3bc1f002fa2c78f9db843ce37e732eb1859fa3c21c9151c8192f91cf6d 1644 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buf-new"
+leaf fn 1 "vs.wasm.encode/od-ensure-bytes!"
+leaf fn 2 "nth"
+leaf fn 3 "vs.wasm.encode/write-kernel-fn-mx!"
+leaf fn 4 "\x02:emitted"
+leaf fn 5 "values-equal"
+leaf fn 6 "kernel-onedefn: encode refused "
+leaf fn 7 "vs.form-runtime/formNth"
+leaf fn 8 "name"
+leaf fn 9 ": "
+leaf fn 10 ""
+leaf fn 11 "count"
+leaf fn 12 "str"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 15 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 16 "vs.core/rt-scope-open-mark"
+leaf fn 17 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
+leaf fn 18 "vs.wasm.encode/od-byte-state"
+leaf fn 19 "lookup-value"
 leaf fn 20 "deref"
 leaf fn 21 "second"
 leaf fn 22 "aget"
 leaf fn 23 "vs.wasm.encode/__vs-rt-strput"
-inline vs.jit.wasm-builder/-wasm-buffer-slab-byte-at
-inline vs.jit.wasm-builder/wasm-buf-new
-inline vs.jit.wasm-builder/wasm-buffer-length
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put8

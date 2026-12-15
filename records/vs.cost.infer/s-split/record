@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.infer/s-split
+source src/vs/cost/infer.vs
+span sha256:f60f41892cbc288d34d53355d9a1bb47c702906413b8e5a4e01bbd39ddd62e35 801
+module fn fn.wasm sha256:19d221e35ea0e443af4ec750560c6f4d6f0625e71d3c4064461aae7f6de38711 2523 kind=1
+leaf fn 0 "count"
+leaf fn 1 "subs"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "less-than"
+leaf fn 5 "conj"
+leaf fn 6 ""
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/rt-supersede"
+inline vs.cost.infer/s-index
+inline vs.cost.infer/v-take
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

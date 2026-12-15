@@ -1,0 +1,36 @@
+vs-record 1
+name vs.toolchain.meter/meter-code
+source src/vs/toolchain/meter.vs
+span sha256:0ebb15780b693f30a288fce1ed9fd50e2c0a9007973bf7fb13b9b805f82c4148 635
+module fn fn.wasm sha256:593d6aa953cb2ae72ab9d4f710f60b4b5a006efd80c3895943e8357f5c221466 3297 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.meter.schedule/sigma-v1"
+leaf fn 2 "lookup-value"
+leaf fn 3 "\x02:s2"
+leaf fn 4 "get"
+leaf fn 5 "\x02:entry-fee"
+leaf fn 6 "vs.toolchain.meter/leb-end"
+leaf fn 7 "rem"
+leaf fn 8 "quot"
+leaf fn 9 "conj"
+leaf fn 10 "vs.toolchain.meter/meter-body"
+leaf fn 11 "count"
+leaf fn 12 "values-not-equal"
+leaf fn 13 "\x02:at"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "vs.toolchain.meter: "
+leaf fn 16 "a code section that does not walk to its end"
+leaf fn 17 "str"
+leaf fn 18 "\x02:vs.meter/refused"
+leaf fn 19 "\x02:why"
+leaf fn 20 "assoc"
+leaf fn 21 "ex-info"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.core/rt-vec-lit"
+inline vs.toolchain.meter/enc-u
+inline vs.toolchain.meter/moved-bps
+inline vs.toolchain.meter/put
+inline vs.toolchain.meter/refuse
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

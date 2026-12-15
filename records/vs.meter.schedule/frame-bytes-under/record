@@ -1,0 +1,16 @@
+vs-record 1
+name vs.meter.schedule/frame-bytes-under
+source src/vs/meter/schedule.vs
+span sha256:3f6de0b8018dd3856762a5e36d5f0df1b3c4eb404ae7ce9d138cf1ec72b58542 832
+module fn fn.wasm sha256:9e52e0fca1124615bcf3778811c4ed3abfd528af485ef942ba16ca6735b2df69 721 kind=1
+leaf fn 0 "\x02:s2"
+leaf fn 1 "get"
+leaf fn 2 "\x02:frame"
+leaf fn 3 "\x02:value-bytes"
+leaf fn 4 "vec"
+leaf fn 5 "count"
+leaf fn 6 "\x02:activation-bytes"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "nth"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

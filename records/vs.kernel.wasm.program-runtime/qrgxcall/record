@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/qrgxcall
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fa40900eb100eb9fc4227499f9b8031aa0c45aacb4529d1daf0617832453a66d 223
-module kbody k1.body sha256:af570d79bd9a68badf74d101aedb693ef3c031d0a818ddb452fde5634b3d2c78 53 mode=k1
+module kbody k1.body sha256:1ede117a212a2e42750ad1a193fad3d91627b96e1eda16eb6a3025dbfa975142 53 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

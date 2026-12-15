@@ -1,6 +1,3 @@
-*
-+
-get
 vs.macros/defn-core
-vs.meter.schedule/cost
 vs.meter.schedule/sigma-v1
+vs.meter.schedule/variable-charge-under

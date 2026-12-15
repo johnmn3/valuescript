@@ -1,0 +1,12 @@
+vs-record 1
+name vs.toolchain.meter/name-is?
+source src/vs/toolchain/meter.vs
+span sha256:33953861b7496418db7465dad98fab1b541fd222d2309cef07930f38413316a4 243
+module fn fn.wasm sha256:f4a5aec6016a06a6a94a22a2255a3fc562ad151026d64e9356f08cbd91581a5f 1181 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.toolchain.meter/leb-end"
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_child_image
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5436221f56a96ec9a6ec59bfd7836a0e75cf9d406708dc5c13ddf9c30cd7cf92 268
-module kbody k1.body sha256:2aa0b4cc95b56fdeab3b5289fa1273cdfd47bff0362594aa451b8ab582341fde 32 mode=k1
+module kbody k1.body sha256:0f9e903990c9b8e25d90be4255af723cc1da637b5ee91daf9688d86e86481462 32 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-child-image"
 layout kernel

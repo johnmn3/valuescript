@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/ks-store-call!
 source src/vs/wasm/encode.vs
 span sha256:71efce23a3c4972c9c75e26a00bf49ee9af2e9db468beb72d246110e4f5f2479 760
-module fn fn.wasm sha256:c396b6075e687baaebbb1c639d1f877de7e4c901c00faed62d4751de889ce313 2099 kind=1
+module fn fn.wasm sha256:1459e0ddef2d37e6dc753d7754563fbad8be27a0f0e3a7f50e7d085f20b6adf5 2046 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01ks_store32"
 leaf fn 2 "vs.wasm.encode/ks-call!"
@@ -10,23 +10,22 @@ leaf fn 3 "\x01ks_store8"
 leaf fn 4 "\x01ks_store16"
 leaf fn 5 "\x01ks_store64"
 leaf fn 6 "vs.compiler-utils/form-nth"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 8 "vs.core/rt-drop-own"
-leaf fn 9 "\x01ks_store_f64"
-leaf fn 10 "\x01ks_store_f32"
-leaf fn 11 "K1: store "
-leaf fn 12 "str"
-leaf fn 13 "vs.wasm.backend/gap-mode"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "vs.wasm.backend/gap-why?"
-leaf fn 17 "UNI-GAP vs.wasm.encode:"
-leaf fn 18 "println"
-leaf fn 19 "vs.jit-wasm/emit-gap"
-leaf fn 20 "\x02:encode"
-leaf fn 21 "vs.wasm.encode: "
-leaf fn 22 "vs.core/rt-kvmap-own"
-leaf fn 23 "throw-error"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 8 "\x01ks_store_f64"
+leaf fn 9 "\x01ks_store_f32"
+leaf fn 10 "K1: store "
+leaf fn 11 "str"
+leaf fn 12 "vs.wasm.backend/gap-mode"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "vs.wasm.backend/gap-why?"
+leaf fn 16 "UNI-GAP vs.wasm.encode:"
+leaf fn 17 "println"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "\x02:encode"
+leaf fn 20 "vs.wasm.encode: "
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
 layout value

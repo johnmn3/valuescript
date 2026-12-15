@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/v-filter
+source src/vs/cost/infer.vs
+span sha256:b4e2a3c78d4f65ec5e70520ae6ac4f86ea9a00b87c40ebf3fa21891c775e462f 77
+module fn fn.wasm sha256:74681a77e58f6defd86e21a630e4c2cfbd546f15f4d8c80bfd78bdf639a4e0ec 434 kind=1
+module clo-7b4372a684048107 clo-7b4372a684048107.wasm sha256:813b8b81d85791c5a9d686c04d921297f5e16ac02886fa6bd9c1d138a3fb6f6a 457 kind=1 cid=clo-7b4372a684048107 capc=1 argc=2
+leaf fn 0 "clo-7b4372a684048107"
+leaf fn 1 "reduce"
+leaf clo-7b4372a684048107 0 "conj"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/evevecraw
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fbebbefb1d87ad4b946ad1f0d0e1f8536b04d4ee3587c8ab3d7209db78f10f24 326
-module kbody k1.body sha256:17d6464775bb53747e711c8c9faaa6710aeea582f3b6df0359a0270c062acc17 79 mode=k1
+module kbody k1.body sha256:4705179b287a69e460b19bbdd3de0aebc23335537fac64a28064af093d7b1cd0 79 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

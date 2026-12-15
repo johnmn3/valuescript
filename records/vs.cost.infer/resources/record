@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/resources
 source src/vs/cost/infer.vs
-span sha256:72b1d3b005d755fb2b5e7a70a831623ecc8bc668e3a24b07c449dbbc34b5a7c2 136
-module value value.wasm sha256:3879f820c71d6d106564772dec16b3d7f0a78c43b7aa61cbd19b549b1c97ce68 609 kind=2
+span sha256:d4962845e37e532295772695d6a16b8b26da2ff0386670353f93a51ebdc7cefd 196
+module value value.wasm sha256:a4ed3a62e656130403923b8faeb85f28457bed0669c0fc465eae1339e1104ea0 717 kind=2
 leaf value 0 "\x02:name"
 leaf value 1 "\x02:c"
 leaf value 2 "\x02:p"
@@ -19,6 +19,11 @@ leaf value 12 "b."
 leaf value 13 "q."
 leaf value 14 "\x02:c15"
 leaf value 15 "\x02:c15-size"
-leaf value 16 "vs.core/rt-vec-lit"
+leaf value 16 "sigma"
+leaf value 17 "s."
+leaf value 18 "r."
+leaf value 19 "\x02:sigma"
+leaf value 20 "\x02:sigma-size"
+leaf value 21 "vs.core/rt-vec-lit"
 layout none
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

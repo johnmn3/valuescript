@@ -1,21 +1,22 @@
 vs-record 1
 name vs.cost.axioms/escaped
 source src/vs/cost/axioms.vs
-span sha256:c9a5be97b71809bd65e5368f08e964c3f0ba669be750f5c82673304b7d904081 175
-module fn fn.wasm sha256:f7191f64a0bd159a3ab259a28d8e61f139431716bf6ec07b9ee42ff50e01749d 870 kind=1
-module clo-b5958bdf88db4e64 clo-b5958bdf88db4e64.wasm sha256:34f560a6ee897be6d4a76bd72d5166675f525648bdabf7fa4dcd9a53102b1bc5 426 kind=1 cid=clo-b5958bdf88db4e64 capc=0 argc=1
+span sha256:9ae08493d2aaa56a83f7f471934d7ce90b40b10c3fd312669ca10f36f9d534b9 214
+module fn fn.wasm sha256:3ff0dc05f63f4132d90dc60ab9efb161ea53abfae1c6269f4a9021d74f0629c2 828 kind=1
+module clo-1ce5762c5b047619 clo-1ce5762c5b047619.wasm sha256:b3414cf2ce11e792117bef19f948d7611b948cb0ee487ad818977e788b1b8750 437 kind=1 cid=clo-1ce5762c5b047619 capc=0 argc=2
+module clo-74b55fc085d0e2da clo-74b55fc085d0e2da.wasm sha256:0175258088d4e8b92026725ac84c9e6762e2cd71b078cd60b82fa7069362d761 369 kind=1 cid=clo-74b55fc085d0e2da capc=0 argc=2
 leaf fn 0 "string?"
 leaf fn 1 "vs.cost.axioms/esc"
 leaf fn 2 "map?"
-leaf fn 3 "vs.core/rt-kvmap-own"
-leaf fn 4 "clo-b5958bdf88db4e64"
-leaf fn 5 "map"
-leaf fn 6 "into"
-leaf fn 7 "vector?"
-leaf fn 8 "vs.cost.axioms/escaped"
-leaf fn 9 "make-fn-value"
-leaf fn 10 "mapv"
-leaf clo-b5958bdf88db4e64 0 "nth"
-leaf clo-b5958bdf88db4e64 1 "vs.cost.axioms/escaped"
+leaf fn 3 "clo-1ce5762c5b047619"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "reduce"
+leaf fn 6 "vector?"
+leaf fn 7 "clo-74b55fc085d0e2da"
+leaf clo-1ce5762c5b047619 0 "nth"
+leaf clo-1ce5762c5b047619 1 "vs.cost.axioms/escaped"
+leaf clo-1ce5762c5b047619 2 "assoc"
+leaf clo-74b55fc085d0e2da 0 "vs.cost.axioms/escaped"
+leaf clo-74b55fc085d0e2da 1 "conj"
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

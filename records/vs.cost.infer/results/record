@@ -1,13 +1,13 @@
 vs-record 1
 name vs.cost.infer/results
 source src/vs/cost/infer.vs
-span sha256:52d21cee5b8220d6cd37191e61d30c75260d58066ac918585e124c156725bee6 287
-module fn fn.wasm sha256:84f0edabfbd2ea5528220f25542fc3c5e538ff39a9c1134f265092f27b5664fd 973 kind=1
+span sha256:4fd893ed3467cc4db59ec60d1a9e870359cb84cefb338f4f50667acc9961e631 286
+module fn fn.wasm sha256:2b66751346c0f15da6f1799dd1d256359b28ddbe7a2f6658e87891267fc759ac 978 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:if"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.cost.infer/results"
-leaf fn 4 "concat"
+leaf fn 4 "vs.cost.infer/v-cat"
 leaf fn 5 "\x02:let"
 leaf fn 6 "\x02:loop"
 leaf fn 7 "\x02:recur"

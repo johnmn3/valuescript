@@ -1,8 +1,9 @@
 vs-record 1
 name vs.cost.infer/axiom
 source src/vs/cost/infer.vs
-span sha256:6f645c794e58fc8daca3c8d375ab86cefdfbc35aeb163782e2d727ccd592dae0 256
-module fn fn.wasm sha256:0b17d96a4a06de51350b73f1d5252214f58033ad3ba6d16eecabc307b13ad4c2 1230 kind=1
+span sha256:51e9bad6c184e09013461dfb385c2d059241c11d9bae59f161bb6c3acb84cbbd 271
+module fn fn.wasm sha256:3809f51472c66b26ee641c7883f8e2e4066ef28fa5712e00e16b1ffe189acc5e 1188 kind=1
+module clo-43c1987695c5cfa8 clo-43c1987695c5cfa8.wasm sha256:f9677d3009cc5e937a842e4cb3808b1ba1e8ebd97498f6f60a853d088b56a49b 346 kind=1 cid=clo-43c1987695c5cfa8 capc=0 argc=1
 leaf fn 0 "\x02:axioms"
 leaf fn 1 "get"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -19,15 +20,12 @@ leaf fn 12 "throw-error"
 leaf fn 13 "vs.cost.infer/q"
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "vs.cost.infer/lf"
-leaf fn 16 "make-fn-value"
+leaf fn 16 "clo-43c1987695c5cfa8"
 leaf fn 17 "\x02:B"
-leaf fn 18 "map"
+leaf fn 18 "vs.cost.infer/v-map"
 leaf fn 19 "vs.cost.infer/weigh"
-leaf fn 20 "\x02:const"
-leaf fn 21 "vs.cost.infer/r+"
-leaf fn 22 "\x02:coef"
-leaf fn 23 "merge-with"
-inline vs.cost.infer/lf+
+leaf fn 20 "vs.cost.infer/lf+"
+leaf clo-43c1987695c5cfa8 0 "vs.cost.infer/q"
 inline vs.cost.infer/none!
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

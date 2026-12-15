@@ -1,0 +1,16 @@
+vs-record 1
+name vs.toolchain.meter/section-out
+source src/vs/toolchain/meter.vs
+span sha256:aa0be060264eff3b405b2a57b4939894cbe00224db0e1657f34ea1b3057c42a9 220
+module fn fn.wasm sha256:b9de90a2bf0c9a61e8f0d161ddc7fb0960a5769e05c1712456c71fd80e0206f0 1263 kind=1
+leaf fn 0 "count"
+leaf fn 1 "rem"
+leaf fn 2 "quot"
+leaf fn 3 "conj"
+leaf fn 4 "nth"
+leaf fn 5 "identity"
+leaf fn 6 "vs.core/rt-vec-lit"
+inline vs.toolchain.meter/enc-u
+inline vs.toolchain.meter/put
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

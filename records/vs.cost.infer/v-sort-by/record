@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.infer/v-sort-by
+source src/vs/cost/infer.vs
+span sha256:2d5269ed6cfffa724c28669904e7983c58e5ef106e36750238278560da7ebe41 390
+module fn fn.wasm sha256:75608b6b008fc20617996c131ff7b684219dc60c4ed4887f0498e47379b18a7f 448 kind=1
+module clo-03b6d3916ed0648b clo-03b6d3916ed0648b.wasm sha256:e345a4296009c4cec3143c74434a3672b0a41a9d22cdfcf0c7265fcc2f302b24 1176 kind=1 cid=clo-03b6d3916ed0648b capc=1 argc=2
+leaf fn 0 "clo-03b6d3916ed0648b"
+leaf fn 1 "reduce"
+leaf clo-03b6d3916ed0648b 0 "count"
+leaf clo-03b6d3916ed0648b 1 "nth"
+leaf clo-03b6d3916ed0648b 2 "vs.cost.infer/s-before?"
+leaf clo-03b6d3916ed0648b 3 "conj"
+leaf clo-03b6d3916ed0648b 4 "vs.core/rt-supersede"
+leaf clo-03b6d3916ed0648b 5 "vs.cost.infer/v-cat"
+inline vs.cost.infer/v-from
+inline vs.cost.infer/v-take
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

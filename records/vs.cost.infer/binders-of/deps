@@ -1,0 +1,13 @@
+=
+clojure.core/nth
+first
+keyword?
+second
+vector?
+vs.cost.infer/v-cat
+vs.cost.infer/v-filter
+vs.cost.infer/v-from
+vs.cost.infer/v-map
+vs.cost.infer/v-mapcat
+vs.macros/defn-core
+vs.macros/or-core

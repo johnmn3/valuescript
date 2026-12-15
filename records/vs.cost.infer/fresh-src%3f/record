@@ -1,0 +1,29 @@
+vs-record 1
+name vs.cost.infer/fresh-src?
+source src/vs/cost/infer.vs
+span sha256:3b305e8668402e1d45ffe9eca5a7587260c61e421370ef54bfade0f85039a7af 434
+module fn fn.wasm sha256:791ccca21f86a2f2377fd6f7fdeaea50299d4b8479dec964f5a5e7f5ed629b45 1296 kind=1
+module clo-a2f2756ffa93c010 clo-a2f2756ffa93c010.wasm sha256:b9a6d49ce37799610365575b57d14d179d246dd76a6707e8f68577827384e5b9 377 kind=1 cid=clo-a2f2756ffa93c010 capc=4 argc=1
+leaf fn 0 "nth"
+leaf fn 1 "identity"
+leaf fn 2 "\x02:const"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/num-integer?"
+leaf fn 5 "\x02:op"
+leaf fn 6 "number"
+leaf fn 7 "\x02:axioms"
+leaf fn 8 "get"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "\x02:answers"
+leaf fn 11 "\x02:var"
+leaf fn 12 "vs.cost.infer/in?"
+leaf fn 13 "\x02:vs.cost.infer/absent"
+leaf fn 14 "values-not-equal"
+leaf fn 15 "clo-a2f2756ffa93c010"
+leaf fn 16 "vs.cost.infer/v-every?"
+leaf clo-a2f2756ffa93c010 0 "conj"
+leaf clo-a2f2756ffa93c010 1 "vs.cost.infer/fresh-src?"
+inline vs.cost.infer/m-has?
+inline vs.cost.infer/scalar
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

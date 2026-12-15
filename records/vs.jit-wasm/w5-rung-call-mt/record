@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-call-mt
 source src/vs/jit_wasm.vs
-span sha256:95afe81b00f44b73d34984f508fb888c24c428fb11324d7ca51b7d36a98c54a2 2883
-module fn fn.wasm sha256:6557ea0acfa519b3264ce47f5ea35281e3034ed35d7b1754784ded14466acc08 10095 kind=1
+span sha256:b23e062e259044934b189baf74406369187ea00d2d0f053f81e8f3e9e332dd98 4799
+module fn fn.wasm sha256:7b668576e6f23140217a0bb24abfddb0c0d72ad7f3fb799297fd6545d235418f 13353 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -23,12 +23,16 @@ leaf fn 16 "lookup-value"
 leaf fn 17 "deref"
 leaf fn 18 "vs.jit-wasm/w5-f3-read-mask"
 leaf fn 19 "reset!"
-leaf fn 20 "vs.jit-wasm/w5-field-int32?"
+leaf fn 20 "vs.jit-wasm/w5-value-mt"
+leaf fn 21 "vs.jit-wasm/w6-mt-host"
+leaf fn 22 "vs.jit-wasm/w5-field-int32?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-door-operand?
 inline vs.jit-wasm/w5-f3f?
 inline vs.jit-wasm/w5-rung-long-n
 inline vs.jit-wasm/w5-rung-op
+inline vs.jit-wasm/w5-rung-type?
 inline vs.jit-wasm/w5-static?
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

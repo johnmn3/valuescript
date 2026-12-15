@@ -1,0 +1,11 @@
+vs-record 1
+name vs.toolchain.meter/func-imports
+source src/vs/toolchain/meter.vs
+span sha256:c7cd468bcf113b9cae68d5cef284e6b05a277e5d3c4048bf2a530660d3f8981b 247
+module fn fn.wasm sha256:ed977d12f279ec4cd51cb3d2eaddea441a4f0d0b32c915ee63f2c33b49831d59 950 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+leaf fn 2 "vs.toolchain.meter/import-end"
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/cost-dump-onto
+source src/vs/analyzer.vs
+span sha256:d2d3dcf468ef93b5fbd5594e1176ed01db5ea75386d8cfc5b1f0f2a9d25a5cb7 235
+module fn fn.wasm sha256:186a851df193dc3bdaa68471e2a9ef364b14bae02afc79b804fa7acb8cd0ac50 639 kind=1
+leaf fn 0 "vs.analyzer/cost-cert-rows"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "conj"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

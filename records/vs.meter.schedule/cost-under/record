@@ -1,0 +1,9 @@
+vs-record 1
+name vs.meter.schedule/cost-under
+source src/vs/meter/schedule.vs
+span sha256:4e3be83e922fc3b51dbaaefa04df4caaadbf5bc0ace6ebfbfc7e99f9105585c8 141
+module fn fn.wasm sha256:9c53ceb147604611e6939c3c03d2ff3654dcd7d096e7b32d7ae7abc0a4133f79 352 kind=1
+leaf fn 0 "\x02:s0"
+leaf fn 1 "get"
+layout none
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/s-starts?
+source src/vs/cost/infer.vs
+span sha256:01d83bf000679d858abb6eba4d3d808c94d739f3a57bf25d911dd0add3aba257 81
+module fn fn.wasm sha256:9cfac4d51fd344745da4094c5028f341d1d16dfeacbb08a8642c7b352e6bd2c5 509 kind=1
+leaf fn 0 "count"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "subs"
+leaf fn 3 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

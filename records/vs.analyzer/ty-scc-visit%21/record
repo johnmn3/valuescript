@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/ty-scc-visit!
+source src/vs/analyzer.vs
+span sha256:1277718e8ef9fd57f9da91e29621fcdd110559ae4c85f4f755e8fff92670b6d5 1217
+module fn fn.wasm sha256:386e0a3b0ce90755479174b9807f0bd065f0ab50c0137a40acf8ebfcba14e2b5 2293 kind=1
+leaf fn 0 "deref"
+leaf fn 1 "\x02:ctr"
+leaf fn 2 "get"
+leaf fn 3 "\x02:index"
+leaf fn 4 "assoc"
+leaf fn 5 "reset!"
+leaf fn 6 "\x02:low"
+leaf fn 7 "\x02:stack"
+leaf fn 8 "conj"
+leaf fn 9 "\x02:on"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "vs.analyzer/ty-scc-visit!"
+leaf fn 13 "min"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.core/rt-supersede"
+leaf fn 16 "\x02:out"
+inline vs.analyzer/ty-scc-get
+inline vs.analyzer/ty-scc-put!
+inline vs.analyzer/ty-take
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,9 @@
+deref
+reset!
+string?
+vs.analyzer/cost-sigma-names
+vs.analyzer/ty-name-add
+vs.analyzer/ty-name-drop
+vs.cost.infer/sigma-bound?
+vs.macros/and-core
+vs.macros/defn-core

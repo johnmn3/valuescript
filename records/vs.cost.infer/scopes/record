@@ -1,0 +1,13 @@
+vs-record 1
+name vs.cost.infer/scopes
+source src/vs/cost/infer.vs
+span sha256:267e6cb79756dc25b98b835bfe659126aeca9c4c4197db9df19eb7be1c9e37bd 285
+module fn fn.wasm sha256:05403cdc7e84ed336011d08d9ef78965ea6588ea56809a5d1563991a968a292e 715 kind=1
+leaf fn 0 "vs.cost.infer/v-of"
+leaf fn 1 "count"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "nth"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

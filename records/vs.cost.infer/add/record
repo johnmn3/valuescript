@@ -1,15 +1,15 @@
 vs-record 1
 name vs.cost.infer/add
 source src/vs/cost/infer.vs
-span sha256:9fc30fc194da9a1b6d97a8f2b426c1c805699185f1ce4c532385b2d4ee11c22d 150
-module fn fn.wasm sha256:6c49c99ee7d1a38b5b64ad0e61630712a69a8a62a026b05a3ab9bbcd20216b3a 706 kind=1
+span sha256:cb6f23aae4ba2128f6ef0de42c7543bc076aec81c427ee96d085b6f3d86d65a6 151
+module fn fn.wasm sha256:d7df54255c097e4a23420400027b0c92d8c5eb8945731b0e93a513e5a2901369 721 kind=1
 leaf fn 0 "\x02:rows"
 leaf fn 1 "get"
 leaf fn 2 "\x02:rule"
 leaf fn 3 "\x02:node"
 leaf fn 4 "\x02:lhs"
 leaf fn 5 "\x02:rhs"
-leaf fn 6 "vec"
+leaf fn 6 "vs.cost.infer/v-of"
 leaf fn 7 "vs.core/rt-kvmap-own"
 leaf fn 8 "conj"
 leaf fn 9 "\x02:sol"

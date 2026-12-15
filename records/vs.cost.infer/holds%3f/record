@@ -1,7 +1,7 @@
 vs-record 1
 name vs.cost.infer/holds?
 source src/vs/cost/infer.vs
-span sha256:e547e4ac125fbab4400b79444cbbf66d5ca18fa59aa33ada50d405515c5ac33e 577
+span sha256:f7a896319eed3fe6b3b6e494576e6bff8909654f48f501a65235643fb56c5d44 659
 module fn fn.wasm sha256:6933e62000a1a981d0741da8c27d3f5520b0ab79dc7b887f9e9e2bdec1892354 1250 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:no-alloc"

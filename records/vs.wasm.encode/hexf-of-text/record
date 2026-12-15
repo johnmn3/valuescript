@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/hexf-of-text
 source src/vs/wasm/encode.vs
 span sha256:04c78b35c1104730f9f96bbeb4710f06228c863dfcf8188a116f69e378a2980f 966
-module fn fn.wasm sha256:d3f14c13024362ff35c2a8193fb48072e87765df9e6ca027786eab416e89cafa 2815 kind=1
+module fn fn.wasm sha256:fb341b804a914636ff37ce34cd40ac9e9775a1db0161de49595d0d404db11915 2758 kind=1
 leaf fn 0 "count"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "vs.core/rt-str-byte-at"
@@ -21,7 +21,7 @@ leaf fn 14 "\x02:encode"
 leaf fn 15 "vs.wasm.encode: "
 leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
-inline vs.jit.wasm-builder/wasm-buffer-pow2
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-pow2"
 inline vs.wasm.encode/refuse!
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

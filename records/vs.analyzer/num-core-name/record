@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/num-core-name
 source src/vs/analyzer.vs
 span sha256:d6539d058be2e574f1ceb778486aa551d9a7c5a2731eb0d35af119845e657f3c 196
-module fn fn.wasm sha256:96b1a896a5aad45c894e65e1c07c824cf120697764edfae41f6055ad37f47899 4386 kind=1
+module fn fn.wasm sha256:31b045ad431bf7d9a3ffcf53a3eb3a9e8ee7933fd18a39c25941c689a6ea63d8 4430 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "float?"
 leaf fn 2 "values-equal"
@@ -38,9 +38,10 @@ leaf fn 31 "vs.core/num-subx"
 leaf fn 32 "vs.core/num-mul"
 leaf fn 33 "vs.core/num-mulx"
 leaf fn 34 "vs.core/num-inc"
-leaf fn 35 "vs.core/num-incx"
-leaf fn 36 "vs.core/num-dec"
-leaf fn 37 "vs.core/num-decx"
+leaf fn 35 "vs.analyzer/num-incx-name"
+leaf fn 36 "lookup-value"
+leaf fn 37 "vs.core/num-dec"
+leaf fn 38 "vs.analyzer/num-decx-name"
 inline vs.analyzer/num-name
 inline vs.analyzer/num-ns?
 inline vs.analyzer/num-ovf-name

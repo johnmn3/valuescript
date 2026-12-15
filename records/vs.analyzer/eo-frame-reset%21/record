@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-frame-reset!
 source src/vs/analyzer.vs
-span sha256:f4873a50df46e369705da5e5d14e5bc31a1f4a876fdc6de1b3dca47367d213ae 346
-module fn fn.wasm sha256:33bbef5a92cdbf8d3e50c42e2afb7e223f8bb6b2e516962459d0624d7cd42aca 974 kind=1
+span sha256:43434561816c5bb4d90df713c3a7506e65f4528c07fee5b32b5ca8d04efd0d17 366
+module fn fn.wasm sha256:1181eedb14531f7d96f7916b974ccd21d78c3dd73c5a0caa1419bd1ce4cc1d9f 1012 kind=1
 leaf fn 0 "vs.analyzer/eo-rk"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -16,10 +16,11 @@ leaf fn 9 "vs.analyzer/eo-rch"
 leaf fn 10 "vs.analyzer/eo-site"
 leaf fn 11 "vs.analyzer/eo-sites"
 leaf fn 12 "vs.analyzer/eo-lab"
-leaf fn 13 "vs.analyzer/eo-cells"
-leaf fn 14 "vs.analyzer/eo-lat"
-leaf fn 15 "vs.analyzer/eo-binds"
-leaf fn 16 "vs.analyzer/eo-loops"
-leaf fn 17 "vs.analyzer/eo-depth"
+leaf fn 13 "vs.analyzer/eo-capv"
+leaf fn 14 "vs.analyzer/eo-cells"
+leaf fn 15 "vs.analyzer/eo-lat"
+leaf fn 16 "vs.analyzer/eo-binds"
+leaf fn 17 "vs.analyzer/eo-loops"
+leaf fn 18 "vs.analyzer/eo-depth"
 layout none
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

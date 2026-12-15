@@ -1,0 +1,10 @@
+vs-record 1
+name vs.toolchain.meter/bare?
+source src/vs/toolchain/meter.vs
+span sha256:ea4468899723dcb1b688f4b0ee6f86e41c4daee32a4bd714486bcfb3e3fd558c 218
+module fn fn.wasm sha256:9c4d1eeaa8f0fbf5903ee93e0b0050cb3d42081a98c07db1233042e8640d4a65 1496 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-or-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

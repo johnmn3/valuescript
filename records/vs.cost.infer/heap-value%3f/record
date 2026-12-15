@@ -1,24 +1,23 @@
 vs-record 1
 name vs.cost.infer/heap-value?
 source src/vs/cost/infer.vs
-span sha256:e7a177dd22164c48a29440373ba6412e1bcae4463e081742a648d75ac33b4583 466
-module fn fn.wasm sha256:74e4140d505c0cd2e90b70a1dc09fd074f04e60ea019985ec7c74913b3048d23 1449 kind=1
+span sha256:18e3d029e36975a6069170a0f0945c313726cb01e82a3fd2f59523ca2416ed0d 460
+module fn fn.wasm sha256:8dfb237aafba8462e34cb2e5978338e37136c28a234c413ec28b87502b0b3ad2 1286 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:const"
-leaf fn 2 "\x02:recur"
-leaf fn 3 "set"
-leaf fn 4 "contains?"
-leaf fn 5 "\x02:var"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x02:raws"
-leaf fn 8 "get"
-leaf fn 9 "\x02:op"
-leaf fn 10 "\x02:axioms"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "\x02:answers"
-leaf fn 13 "\x02:call"
-leaf fn 14 "\x02:self"
-leaf fn 15 "values-not-equal"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:recur"
+leaf fn 4 "\x02:var"
+leaf fn 5 "\x02:raws"
+leaf fn 6 "get"
+leaf fn 7 "vs.cost.infer/in?"
+leaf fn 8 "\x02:op"
+leaf fn 9 "\x02:axioms"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "\x02:answers"
+leaf fn 12 "\x02:call"
+leaf fn 13 "\x02:self"
+leaf fn 14 "values-not-equal"
 inline vs.cost.infer/scalar
 layout value
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.toolchain.meter/catches-end
+source src/vs/toolchain/meter.vs
+span sha256:35aec188eeabb378a8236359103509f1b5cfbd3f197a87099ccea02d73f5c670 223
+module fn fn.wasm sha256:bc15792cc777a2d145575fc2cd95eedbfd57be6649ada65ee1f2b6ad8318c4b8 931 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

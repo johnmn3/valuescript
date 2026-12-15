@@ -1,0 +1,20 @@
+vs-record 1
+name vs.toolchain.meter/instr-end
+source src/vs/toolchain/meter.vs
+span sha256:541325956f64b755a23f281d34bc772b06e3751d8ff93ea10b2cfd6cd689ed26 816
+module fn fn.wasm sha256:2b924bbf5d10ecb5af00ba5a86e5ce8c01da7eb8b371ad804e493eb0eb4f0f0c 5164 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-or-equal"
+leaf fn 4 "vs.toolchain.meter/leb-end"
+leaf fn 5 "vs.toolchain.meter/catches-end"
+leaf fn 6 "vs.toolchain.meter/one-leb?"
+leaf fn 7 "vs.toolchain.meter/lebs-end"
+leaf fn 8 "vs.toolchain.meter/fc-end"
+leaf fn 9 "vs.toolchain.meter/memarg-end"
+leaf fn 10 "vs.toolchain.meter/bare?"
+inline vs.toolchain.meter/blocktype-end
+inline vs.toolchain.meter/uleb
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

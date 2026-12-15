@@ -1,0 +1,13 @@
+<
+<=
+=
+>=
+count
+inc
+subs
+vs.core/num-add
+vs.core/num-mul
+vs.core/num-sub
+vs.cost.infer/s-code
+vs.macros/and-core
+vs.macros/defn-core

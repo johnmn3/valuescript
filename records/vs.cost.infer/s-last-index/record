@@ -1,0 +1,10 @@
+vs-record 1
+name vs.cost.infer/s-last-index
+source src/vs/cost/infer.vs
+span sha256:270fc840319145194ff552c735ab983fe38e16a13c0751b18d8913449ebf2b73 123
+module fn fn.wasm sha256:f696f7a10dc7ebea2600b977626925a66d4ede09f4294c9835e113e3069cb4f7 727 kind=1
+leaf fn 0 "count"
+leaf fn 1 "subs"
+leaf fn 2 "values-equal"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

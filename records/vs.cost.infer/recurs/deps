@@ -1,9 +1,2 @@
-=
-filter
-not=
-second
-seq
-tree-seq
-vs.cost.infer/kids
-vs.macros/and-core
+vs.cost.infer/recurs-into
 vs.macros/defn-core

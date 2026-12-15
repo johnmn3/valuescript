@@ -1,0 +1,10 @@
+vs-record 1
+name vs.cost.infer/v-range
+source src/vs/cost/infer.vs
+span sha256:b035260ed6a6b7336f3040a98d579095e2d5eaf626bfddd90f28895f0734bf89 297
+module fn fn.wasm sha256:2f3e8ed1e7aeea691d66079c6d2395c81155c2e1aeff159ed4707166da7dc338 600 kind=1
+leaf fn 0 "vs.core/num-add"
+leaf fn 1 "conj"
+leaf fn 2 "vs.core/rt-supersede"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

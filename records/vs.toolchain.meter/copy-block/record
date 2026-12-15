@@ -1,0 +1,12 @@
+vs-record 1
+name vs.toolchain.meter/copy-block
+source src/vs/toolchain/meter.vs
+span sha256:dab6e639a479c844d771da52cc7b33266e8376225c989e8a06be70aac891c339 272
+module fn fn.wasm sha256:171a96295700e38a0f9d6408b4883257b6d2793e492b533c6875f5f1204855e9 718 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.toolchain.meter/instr-end"
+leaf fn 2 "vs.toolchain.meter/copy-instr"
+leaf fn 3 "conj"
+leaf fn 4 "count"
+layout value
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

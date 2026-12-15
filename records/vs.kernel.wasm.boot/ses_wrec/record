@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/ses_wrec
 source src/vs/kernel/wasm/boot.vs
 span sha256:ebfc86e20dfa2fa6f8cfb37afa542dc0f39a1c07f4b74a715c06781518e730fb 5891
-module kbody k1.body sha256:805f6ca1a6d5b29cf7b2892f7477fa1d8274d746187e4aca02f5695ee51ae840 1907 mode=k1
+module kbody k1.body sha256:4ed51888206fb57e23e811c0dd62f5331030909ac6c14ed57b10cd42a3ad488b 1907 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/exit_unwind
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b174ec28b9b27e629a0a19c8d83cd563df6425ed64e9a58304c369679c1db954 186
-module kbody k1.body sha256:ee507c7cc8a0e7ae1d55e0b6a6d7a6dcc0f4dd840f8938b3c84b8edcba3bdd19 30 mode=k1
+module kbody k1.body sha256:5666e6a97c85a55c9fc135785b12d4a45bdf93ca1ab5c1dda3946d6feec1e91b 30 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

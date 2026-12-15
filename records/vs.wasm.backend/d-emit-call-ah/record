@@ -3,7 +3,7 @@ name vs.wasm.backend/d-emit-call-ah
 source src/vs/wasm/backend.vs
 span sha256:888f338663e31f9ec08d5feca7272bc32393cf0128614cabca60b8021ea4704f 831
 module fn fn.wasm sha256:0f0fe29c94b2776d2a9996f0b1405911299044c6d0a33ce4a65f504ee9d5c898 2173 kind=1
-module clo-b609b10e5d9bc972 clo-b609b10e5d9bc972.wasm sha256:a30f172360f8e711d856a970a2ac72d01915653dc7c7ef0038a24c40a25de02e 483 kind=1 cid=clo-b609b10e5d9bc972 capc=1 argc=1
+module clo-b609b10e5d9bc972 clo-b609b10e5d9bc972.wasm sha256:fec9d6ea81cb3c5bb71b57d103ec7f06e990060e4206fbbe89c99db34a2d23d0 1462 kind=1 cid=clo-b609b10e5d9bc972 capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-ah-locals"
 leaf fn 2 "identity"
@@ -27,12 +27,18 @@ leaf fn 19 "vs.compiler-utils/form-conj"
 leaf fn 20 "vs.compiler-utils/dsl-list*"
 leaf fn 21 "vs.compiler-utils/pair"
 leaf clo-b609b10e5d9bc972 0 "\x01wasm\x00set!"
-leaf clo-b609b10e5d9bc972 1 "vs.jit-wasm/-vnth"
-leaf clo-b609b10e5d9bc972 2 "l"
-leaf clo-b609b10e5d9bc972 3 "str"
-leaf clo-b609b10e5d9bc972 4 "vs.reader-host/sym"
-leaf clo-b609b10e5d9bc972 5 "vs.compiler-utils/dsl-list3"
+leaf clo-b609b10e5d9bc972 1 "values-equal"
+leaf clo-b609b10e5d9bc972 2 "vs.jit-wasm/-ACCB-TK"
+leaf clo-b609b10e5d9bc972 3 "lookup-value"
+leaf clo-b609b10e5d9bc972 4 "greater-or-equal"
+leaf clo-b609b10e5d9bc972 5 "vs.jit-wasm/emit-gap"
+leaf clo-b609b10e5d9bc972 6 "nth"
+leaf clo-b609b10e5d9bc972 7 "l"
+leaf clo-b609b10e5d9bc972 8 "str"
+leaf clo-b609b10e5d9bc972 9 "vs.reader-host/sym"
+leaf clo-b609b10e5d9bc972 10 "vs.compiler-utils/dsl-list3"
 inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-call-plain
 inline vs.wasm.backend/lsym
