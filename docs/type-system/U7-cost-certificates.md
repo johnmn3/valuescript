@@ -999,8 +999,23 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
        `docs/receipts/2026-12-14-u7-builder-equivalence/`.
      - The session says nothing about traps on a pair: the dev image serves every core body (§ above), so P5 is the
        measure of that.
-   - The base c57b3a62ceb (C's float-box fix), merged rather than rebased once C posts that it landed. P5 is linked
-     from that merge, and VS_SOURCEMAP=0 is dropped there.
+   - Added 2026-12-14 at 11:20 PM ET, before P5 was built, at C's request (ts/mailbox out/all.md, 11:10 PM ET): no
+     closure in vs.cost.infer over more than four values (50a8ddbf17c).
+     - In the linked builder, a closure over more than four values is packed through vs-vector, whose host leg is the
+       INTRINSIC stub. Pair 9a1914f9, the base's first landing build, stopped every `vs run` at
+       `RUN-TRIP form 0 vs.core/conj-slab-arm`. Its call graph had pass → DIRECT/shape-6 and counted, walk →
+       DIRECT/shape-5 → vs-vector.
+     - pass's try body became pass-solved, walk's row body became row-at, and counted's op? and me? became op-n? and
+       var-is?.
+     - A scratch capture count over the five corpus members found exactly these three over four, and none after the
+       edit. No arity in them has more than six params, the rest ABI's limit (backend.vs d-sc-wrap's note).
+     - Equivalence, MEASURED the same way as the 6:37 PM run above, 11:14–11:19 PM ET. The old side was 50a8ddbf17c's
+       parent. The new side was its infer, renamed eqv.infer, beside the same axioms, schedule and sha256.
+       It answered `[:compared 664 :differ 0 :canary [[:canary] 1 2] :out []]`, and the program ran 232 s.
+       Receipt: `docs/receipts/2026-12-14-u7-closure-captures/`.
+   - The base: C's landing from e66432d30d2, merged rather than rebased once C posts that it landed. e66432d30d2 is
+     after c57b3a62ceb, C's float-box fix, and carries 51157c1b803's uni-frame fix and ty-sccs's own fix of this
+     shape. P5 is linked from that merge, and VS_SOURCEMAP=0 is dropped there.
    - The records: none is moved aside. Every edit is a form, or a new form the stale set reads as new. The ns forms of
      infer and axioms lose their unused clojure.string require.
    - Expected on P5: the walls above leave conj-slab-arm, cons-cell, seq-chain and is-empty, and meter_schedule passes.
