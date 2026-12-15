@@ -6,7 +6,8 @@
    session, as before. A user namespace's unclaimed definition: only in a `certs` session (boot.vs re-arms inference
    with 2; only vs build eve-mint passes the word), never in vs run's compile or its harvest. A claimed definition: the
    certificate its claim was proved by, everywhere, with no inference of its own. Red on a pair without the gate:
-   vs.analyzer/cost-record-wanted? does not exist there."
+   vs.analyzer/cost-record-wanted? does not exist there. The matrix: ty-arm! 1 or 2 × claimed or unclaimed × a user or a
+   lang namespace — eight cases, of which only (1, unclaimed, user) is false."
   (:require [vs.analyzer :as an]
             [clojure.test :refer [deftest is]]))
 
@@ -17,6 +18,7 @@
   (is (false? (an/cost-record-wanted? true nil)) "a user namespace's unclaimed definition: no inference")
   (is (true? (an/cost-record-wanted? true claimed)) "a claimed definition keeps its proof")
   (is (true? (an/cost-record-wanted? false nil)) "a lang namespace's definition: as before")
+  (is (true? (an/cost-record-wanted? false claimed)) "a lang namespace's claimed definition: its proof")
   (an/ty-arm! false))
 
 (deftest a-certs-session-infers-every-definition
@@ -24,5 +26,6 @@
   (is (true? (an/cost-record-wanted? true nil)) "a user namespace's unclaimed definition: inferred")
   (is (true? (an/cost-record-wanted? true claimed)))
   (is (true? (an/cost-record-wanted? false nil)))
+  (is (true? (an/cost-record-wanted? false claimed)))
   (an/ty-arm! false)
   (is (false? (an/cost-record-wanted? true nil)) "arming again without `certs` clears it"))
