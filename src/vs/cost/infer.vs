@@ -315,6 +315,14 @@
       :let (when (not= a nm) (tails nm c))
       [n])))
 
+;; counted's tests, defns and not locals: a closure in the compiler's corpus captures at most four values. One over more is
+;; packed through vs-vector, whose host leg in the linked builder is the INTRINSIC stub (C, ts/mailbox out/all.md
+;; 2026-12-14 11:10 PM ET: pair 9a1914f9 stopped every `vs run` at `RUN-TRIP form 0 vs.core/conj-slab-arm`, and
+;; counted -> DIRECT/shape-5 -> vs-vector was one of the callers; backend.vs d-sc-wrap is the precedent). steps? as a local
+;; captured nm, x, body and the local op? and me?: five
+(defn- op-n? [n o argc] (and (= :op (second n)) (= o (nth n 2)) (= (+ 4 argc) (count n))))
+(defn- var-is? [[_ k a] nm] (and (= :var k) (= a nm)))
+
 (defn- counted
   "[rule |t|] for a loop that counts a parameter up from a constant (R7) or walks a parameter's seq (R8), else nil"
   [params sh [_ _ binds body]]
@@ -322,22 +330,20 @@
         [_ bk g x] body
         inner (v-cat sh (v-map (fn [b] (first b)) binds))
         par (fn [sh [_ k a]] (when (and (= :var k) (in? params a) (not (in? sh a))) a))
-        op? (fn [n o argc] (and (= :op (second n)) (= o (nth n 2)) (= (+ 4 argc) (count n))))
-        me? (fn [[_ k a]] (and (= :var k) (= a nm)))
-        steps? (fn [o]
+        steps? (fn [o]                                                  ;; captures nm, x, body
                  (let [ts (tails nm x)]
                    (and ts (v-every? (fn [r] (and (v-some (fn [t] (= (first t) (first r))) ts)
-                                                  (< 2 (count r)) (op? (nth r 2) o 1) (me? (nth (nth r 2) 4))))
+                                                  (< 2 (count r)) (op-n? (nth r 2) o 1) (var-is? (nth (nth r 2) 4) nm)))
                                      (recurs body)))))]
     (when (and nm (= :if bk) (all-distinct? (v-map (fn [b] (first b)) binds)))
       (cond
         (and (= :const (second init)) (integer? (nth init 2)) (<= 0 (nth init 2))
-             (op? g "<" 2) (me? (nth g 4)) (steps? "inc"))
-        (let [t (nth g 5) k (when (op? t "quot" 2) (nth t 5))]
+             (op-n? g "<" 2) (var-is? (nth g 4) nm) (steps? "inc"))
+        (let [t (nth g 5) k (when (op-n? t "quot" 2) (nth t 5))]
           (cond (par inner t) [:R7 (lf [0 1] {(par inner t) [1 1]})]
                 (and k (par inner (nth t 4)) (= :const (second k)) (integer? (nth k 2)) (< 0 (nth k 2)) (<= (nth k 2) cap))
                 [:R7 (lf [0 1] {(par inner (nth t 4)) (rat 1 (nth k 2))})]))
-        (and (op? init "seq" 1) (par sh (nth init 4)) (me? g) (steps? "next"))
+        (and (op-n? init "seq" 1) (par sh (nth init 4)) (var-is? g nm) (steps? "next"))
         [:R8 (lf [0 1] {(par sh (nth init 4)) [1 1]})]))))
 
 ;; ── constraints and their least solution, one pass ─────────────────────────────────────────────────────────────
@@ -493,6 +499,12 @@
                (if (v-some (fn [m] (heap-value? ctx m)) (results b)) [(ax "scope/keep" [] [])] []))
              :else []))))
 
+;; node n's row of a rule: lhs its c-variable, rhs the terms given and its scope terms. A defn walk's row closure calls, so
+;; that closure captures three values (ctx sh n); as a body of its own it captured ctx cv i n sh, five, packed through
+;; vs-vector's INTRINSIC stub in the linked builder (counted's note above)
+(defn- row-at [ctx sh n st rule rhs]
+  (add st rule (first n) (str (:c (:res ctx)) (first n)) (v-cat rhs (scope-terms ctx sh n))))
+
 (defn- walk [ctx st sh n]
   (let [[i k a b c] n
         res (:res ctx)
@@ -500,7 +512,7 @@
         cv (fn [m] (str (:c res) (first m)))
         vars (fn [xs] (v-map (fn [x] [:var (cv x)]) xs))
         down (fn [st sh xs] (reduce (fn [st x] (walk ctx st sh x)) st xs))
-        row (fn [st rule rhs] (add st rule i (cv n) (v-cat rhs (scope-terms ctx sh n))))
+        row (fn [st rule rhs] (row-at ctx sh n st rule rhs))
         sizes (fn [xs] (v-map (fn [x] (sized params sh x)) xs))]
     (case k
       (:var :const) (row st :R1 [])                                                      ;; R1, S6, σ
@@ -535,21 +547,27 @@
                     (row (conj-at st :rows {:rule :R9 :node i :zero (vars z)})
                          :R9 (vars (v-cat (if e [e] []) inits)))))))))
 
+;; pass's try body as a defn: a try's body is a closure over what it reads, and this one read res table callees self ps
+;; body, six, packed through vs-vector's INTRINSIC stub in the linked builder (C 2026-12-14 11:10 PM ET: pass ->
+;; DIRECT/shape-6 -> vs-vector; counted's note above). The try now captures four: res cir table callees
+(defn- pass-solved [res cir table callees]
+  (let [[_ _ self ps body] cir
+        st (walk (with-facts {:res res :params (vec ps) :self self :axioms table :callees callees} body)
+                 {:rows [] :sol {} :self []} [] body)
+        ns (all-nodes body)]
+    (when (and (< 0 (count (:self st))) (not (lf-zero? (get (:sol st) (str (:c res) 1)))))
+      (none! :recursion (first (:self st))))
+    {:rows (:rows st)
+     :vars (v-cat (v-map (fn [n] (str (:c res) (first n))) ns)
+                  (v-keep (fn [n] (let [p (str (:p res) (first n))] (when (m-has? (:sol st) p) p))) ns))}))
+
 (defn- pass
   "one resource's constraints over the definition, solved: {:rows :sol :vars} or {:none reason :node n}"
   [res cir table callees]
-  (let [[_ _ self ps body] cir]
-    (try
-      (let [st (walk (with-facts {:res res :params (vec ps) :self self :axioms table :callees callees} body)
-                     {:rows [] :sol {} :self []} [] body)
-            ns (all-nodes body)]
-        (when (and (< 0 (count (:self st))) (not (lf-zero? (get (:sol st) (str (:c res) 1)))))
-          (none! :recursion (first (:self st))))
-        {:rows (:rows st)
-         :vars (v-cat (v-map (fn [n] (str (:c res) (first n))) ns)
-                      (v-keep (fn [n] (let [p (str (:p res) (first n))] (when (m-has? (:sol st) p) p))) ns))})
-      (catch :default e
-        (if-let [x (::none (ex-data e))] {:none (first x) :node (second x)} (throw e))))))
+  (try
+    (pass-solved res cir table callees)
+    (catch :default e
+      (if-let [x (::none (ex-data e))] {:none (first x) :node (second x)} (throw e)))))
 
 (defn constraints
   "the linear program of a definition's CIR: {:resources [\"blocks\" …] :vars [\"c.1\" … \"p.1\" …] :rows [{:rule :R7
