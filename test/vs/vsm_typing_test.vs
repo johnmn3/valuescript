@@ -33,7 +33,7 @@
       (testing id (is (contains? hs c))))))
 
 (deftest the-counts
-  (is (= {:rules 31 :mirrored 4 :partial 5 :gap 9 :unmodelled 4 :algorithmic 9} (typing/unit1-counts)))
+  (is (= {:rules 31 :mirrored 4 :partial 7 :gap 7 :unmodelled 4 :algorithmic 9} (typing/unit1-counts)))
   (is (= (typing/unit1-counts) (:unit1 (typing/coverage)))))
 
 ;; the program binds "x" to the long 3 and "f" to a block: glob types "x" at long, and both at any
@@ -46,15 +46,34 @@
       (have hn (Eq (VsM.varAt (VsM.Prog.vars t.P) "x") (Option.some (VsM.V.vlong (Int.ofNat 3)))) (rfl))
       (have hv (forall [H VsM.Heap] (VsM.ValTy H (VsM.V.vlong (Int.ofNat 3)) VsM.Ty.tlong))
         (intro H) (exists (Int.ofNat 3)) (rfl))
-      (exact (VsM.HasType.glob t.P List.nil "x" (VsM.V.vlong (Int.ofNat 3)) VsM.Ty.tlong t.R hn hv)))
+      (exact (explicit VsM.HasType.glob t.P List.nil "x" (VsM.V.vlong (Int.ofNat 3)) VsM.Ty.tlong t.R hn hv)))
     (theorem t.globAny [] (VsM.HasType t.P List.nil (VsM.E.glob "f") VsM.Ty.any t.R)
       (have hn (Eq (VsM.varAt (VsM.Prog.vars t.P) "f") (Option.some (VsM.V.vref 7))) (rfl))
       (have hv (forall [H VsM.Heap] (VsM.ValTy H (VsM.V.vref 7) VsM.Ty.any)) (intro H) (exact True.intro))
-      (exact (VsM.HasType.glob t.P List.nil "f" (VsM.V.vref 7) VsM.Ty.any t.R hn hv)))])
+      (exact (explicit VsM.HasType.glob t.P List.nil "f" (VsM.V.vref 7) VsM.Ty.any t.R hn hv)))])
 
 (deftest a-var-the-program-binds-is-typed-by-glob
   (let [env (surf/run-decls (typing/env) glob-decls {:handlers tac/handlers :open ["VsM"]})]
     (doseq [nm ["t.globLong" "t.globAny"]]
+      (testing nm
+        (is (some? (k/decl env nm)))
+        (is (empty? (k/axioms-of env nm)))))))
+
+;; a throw of a keyword typed at long, where the row throws; an eval typed at any
+(def ^:private throw-eval-decls
+  '[(def t.Rt [] VsM.Row (VsM.Row.mk false false false true false false List.nil))
+    (theorem t.throwLong [] (VsM.HasType t.P List.nil (VsM.E.throw1 (VsM.E.lit (VsM.V.vkw "e"))) VsM.Ty.tlong t.Rt)
+      (have hl (VsM.HasType t.P List.nil (VsM.E.lit (VsM.V.vkw "e")) VsM.Ty.tkeyword t.Rt)
+        (exact (explicit VsM.HasType.lit t.P List.nil (VsM.V.vkw "e") VsM.Ty.tkeyword t.Rt (VsM.LitTy.kw "e"))))
+      (have hth (Eq (VsM.Row.throws t.Rt) true) (rfl))
+      (exact (explicit VsM.HasType.throw1 t.P List.nil (VsM.E.lit (VsM.V.vkw "e")) VsM.Ty.tkeyword VsM.Ty.tlong t.Rt
+                       hl hth)))
+    (theorem t.evalAny [] (VsM.HasType t.P List.nil (VsM.E.evalf (VsM.E.loc 0)) VsM.Ty.any t.R)
+      (exact (explicit VsM.HasType.evalf t.P List.nil (VsM.E.loc 0) t.R)))])
+
+(deftest a-throw-and-an-eval-are-typed
+  (let [env (surf/run-decls (typing/env) (into glob-decls throw-eval-decls) {:handlers tac/handlers :open ["VsM"]})]
+    (doseq [nm ["t.throwLong" "t.evalAny"]]
       (testing nm
         (is (some? (k/decl env nm)))
         (is (empty? (k/axioms-of env nm)))))))

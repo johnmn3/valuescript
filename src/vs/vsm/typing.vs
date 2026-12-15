@@ -8,7 +8,8 @@
 
    HasType GROWS RULE BY RULE, and every theorem over it is exactly as strong as its rules (`coverage` counts them).
    Today it has a rule for a literal of a typed kind, a local, a var the program binds (at a type its value has in
-   every heap), let, if and do, and the long comparisons < <= > >= == (VsM.OpTy2). What a rule needs of the heap and
+   every heap), let, if and do, a throw (at any type, where the row throws), eval (any: the model makes no claim on
+   it), and the long comparisons < <= > >= == (VsM.OpTy2). What a rule needs of the heap and
    the program grows with it, so today:
      VsM.ValTy   the scalar kinds and `any`; every other type has no value yet (False)
      VsM.HeapOk  no cell at or past `next` (the allocator's freshness), the part the rules so far use
@@ -98,6 +99,13 @@
       (glob [G VsM.Ctx] [name (List Nat)] [v VsM.V] [t VsM.Ty] [r VsM.Row]
             [hn (Eq (VsM.varAt (VsM.Prog.vars p) name) (Option.some v))] [hv (forall [H VsM.Heap] (VsM.ValTy H v t))]
             :to (VsM.HasType p G (VsM.E.glob name) t r))
+      ;; a throw at any type, where the row throws: unit 1's recur-throw types it :none, below every type
+      (throw1 [G VsM.Ctx] [e1 VsM.E] [t1 VsM.Ty] [t VsM.Ty] [r VsM.Row]
+              [h1 (VsM.HasType p G e1 t1 r)] [hth (Eq (VsM.Row.throws r) true)]
+              :to (VsM.HasType p G (VsM.E.throw1 e1) t r))
+      ;; eval is any: the model makes no claim on it (noclaim), unit 1's eval
+      (evalf [G VsM.Ctx] [form VsM.E] [r VsM.Row]
+             :to (VsM.HasType p G (VsM.E.evalf form) VsM.Ty.any r))
       (let1 [G VsM.Ctx] [e1 VsM.E] [body VsM.E] [t1 VsM.Ty] [o1 VsM.Own] [t VsM.Ty] [r VsM.Row]
             [h1 (VsM.HasType p G e1 t1 r)] [h2 (VsM.HasType p (List.cons (Prod.mk t1 o1) G) body t r)]
             :to (VsM.HasType p G (VsM.E.let1 e1 body) t r))
@@ -525,13 +533,13 @@
    ["do"            :mirrored    ["VsM.HasType.seq2"]  "a do of n forms is nested seq2s"]
    ["let"           :mirrored    ["VsM.HasType.let1"]  "a let of n bindings is n nested let1s"]
    ["loop"          :gap         []                    "loop1 has no rule"]
-   ["recur-throw"   :gap         []                    "recur1 and throw1 have no rule"]
+   ["recur-throw"   :partial     ["VsM.HasType.throw1"] "throw1 types a throw at any type where the row throws; recur1 has no rule until loop1 has one"]
    ["fn"            :gap         []                    "lam has no rule"]
    ["call-arity"    :partial     ["VsM.HasType.prim2"] "a call of a fn value is app, which has no rule; prim2 types a core call of the long comparisons < <= > >= == (VsM.OpTy2) only"]
    ["call-var-head" :gap         []                    "app has no rule"]
    ["call-any-head" :gap         []                    "app has no rule"]
    ["get"           :gap         []                    "the op get has no VsM.OpTy2 rule"]
-   ["eval"          :gap         []                    "evalf has no rule"]
+   ["eval"          :partial     ["VsM.HasType.evalf"] "evalf types (eval x) at any, which the model answers noclaim; (load-string s) is no evalf"]
    ["apply"         :gap         []                    "the op apply has no rule"]
    ["with-redefs"   :unmodelled  []                    "refused :dynamic-var"]
    ["protocol"      :unmodelled  []                    "refused :dispatch"]

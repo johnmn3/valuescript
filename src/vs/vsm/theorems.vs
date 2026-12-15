@@ -308,6 +308,17 @@
               (simp VsM.ev VsM.step)
               (rw hn)
               (exact (And.intro (hv (VsM.S.heap s)) (And.intro hh (VsM.HeapLe.refl (VsM.S.heap s))))))
+            (throw1 [G e1 t1 t r h1 hth]
+              (have hk (forall [v VsM.V, s1 VsM.S]
+                         (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
+                             (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                             (VsM.Post t r (VsM.S.heap s) (VsM.Res.thrown v s1))))
+                (intro v s1 hv hok hle)
+                (exact (And.intro hth (And.intro hok hle))))
+              (exact (VsM.Post.bind t1 t r (VsM.S.heap s) (VsM.ev p g h sc j env e1 s)
+                        (fun [v VsM.V, s1 VsM.S] (VsM.Res.thrown v s1))
+                        (ih G e1 t1 r env s h1 he hh) hk)))
+            (evalf [G form r] (exact True.intro))
             (let1 [G e1 body t1 o1 t r h1 h2]
               (have hk (forall [v VsM.V, s1 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
@@ -528,6 +539,18 @@
               (simp VsM.ev VsM.step)
               (rw hn)
               (exact (VsM.Ext.refl s)))
+            (throw1 [G e1 t1 t r h1 hth]
+              (have hk (forall [v VsM.V, s1 VsM.S]
+                         (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
+                             (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                             (VsM.Keeps s1 (VsM.Res.thrown v s1))))
+                (intro v s1 hv hok hle)
+                (exact (VsM.Ext.refl s1)))
+              (exact (VsM.Keeps.bind t1 r s (VsM.ev p g h sc j env e1 s)
+                        (fun [v VsM.V, s1 VsM.S] (VsM.Res.thrown v s1))
+                        (VsM.sound_ev p g h sc hp j G e1 t1 r env s h1 he hh)
+                        (ih G e1 t1 r env s h1 he hh) hk)))
+            (evalf [G form r] (exact (VsM.Ext.refl s)))
             (let1 [G e1 body t1 o1 t r h1 h2]
               (have hk (forall [v VsM.V, s1 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
@@ -714,6 +737,18 @@
               (simp VsM.ev VsM.step)
               (rw hn)
               (exact (VsM.CExt.refl s)))
+            (throw1 [G e1 t1 t r h1 hth]
+              (have hk (forall [v VsM.V, s1 VsM.S]
+                         (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
+                             (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                             (VsM.CKeeps s1 (VsM.Res.thrown v s1))))
+                (intro v s1 hv hok hle)
+                (exact (VsM.CExt.refl s1)))
+              (exact (VsM.CKeeps.bind t1 r s (VsM.ev p g h sc j env e1 s)
+                        (fun [v VsM.V, s1 VsM.S] (VsM.Res.thrown v s1))
+                        (VsM.sound_ev p g h sc hp j G e1 t1 r env s h1 he hh)
+                        (ih G e1 t1 r env s h1 he hh) hk)))
+            (evalf [G form r] (exact (VsM.CExt.refl s)))
             (let1 [G e1 body t1 o1 t r h1 h2]
               (have hk (forall [v VsM.V, s1 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
