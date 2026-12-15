@@ -3,7 +3,7 @@ name eve.map/kv-pos
 source vendor/eve/src/eve/map.cljc
 span sha256:1a9825655635ebc40c638c8ae750f5fd9720d1cae033b45521d1fba93d4cdc6c 654
 module meta meta.wasm sha256:6f6c8d134df2babef68d82a229d450e5567ae0635138f1289a021435b5f779fa 1120 kind=0
-module fn fn.wasm sha256:856e2f551d0c499009e648ed5ab347534b8834653c37ebd5294adacdb527ed21 24941 kind=1 arity=68
+module fn fn.wasm sha256:b23630a9ce54f2b08aba4b2ea10a506cf417aa13074f503aa1f90cf56ff03cce 22320 kind=1 arity=68
 leaf meta 0 "eve.map/kv-pos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,27 +44,23 @@ leaf fn 12 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "\x02:vs-lay--1267614709"
 leaf fn 15 "\x02:regions"
-leaf fn 16 "vs.core/num-int"
-leaf fn 17 "aget"
-leaf fn 18 "eve.mem/IHeapBytes--vs-t--heap-bytes"
-leaf fn 19 "vs.core/rt-ptc-call1"
-leaf fn 20 "=="
-leaf fn 21 "vs.core/num-inc"
-leaf fn 22 "vs.core/num-long"
-leaf fn 23 "eve.deftype-proto.alloc/node-i32"
-leaf fn 24 "vs.core/num-add"
-leaf fn 25 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 26 "\x02:data-offsets"
-leaf fn 27 "\x02:block-sizes"
-leaf fn 28 "vs.core/num-mul"
-leaf fn 29 "vs.core/num-ulong"
-leaf fn 30 "vs.core/num-double"
-leaf fn 31 "vs.core/num-uadd-int"
-leaf fn 32 "vs.core/num-bor"
-leaf fn 33 "vs.core/num-uint"
+leaf fn 16 "aget"
+leaf fn 17 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf fn 18 "vs.core/rt-ptc-call1"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "eve.deftype-proto.alloc/node-i32"
+leaf fn 21 "vs.core/num-add"
+leaf fn 22 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 23 "\x02:data-offsets"
+leaf fn 24 "\x02:block-sizes"
+leaf fn 25 "vs.core/num-mul"
+leaf fn 26 "vs.core/num-ulong"
+leaf fn 27 "vs.core/rt-scope-open-mark"
+leaf fn 28 "vs.core/num-double"
+leaf fn 29 "vs.core/num-uadd-int"
 inline eve.deftype-proto.alloc/bytes-i32
 inline eve.deftype-proto.alloc/node-base
 inline eve.deftype-proto.alloc/node-heap-array
 inline eve.map/skip-kv-at
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

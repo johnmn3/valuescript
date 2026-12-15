@@ -3,7 +3,7 @@ name eve.thread.cell/pop-q!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:64b6c29e1d906e75249e7342120f16b2910654cae3907262efcbeca0abbdf72a 275
 module meta meta.wasm sha256:9d33e33e34aced269658e7d107482623ef83f398650f7ac6793c7e82dedc6fdd 895 kind=0
-module fn fn.wasm sha256:62b45cf7fafe45baf5ead244ff257f8be2d8518fd8a0f97814dfe4138b2dedf9 1152 kind=1 arity=65
+module fn fn.wasm sha256:03505cc4a63469ecd949364ec36479b74e27abccf905871d93d74e23a3716b84 1160 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/pop-q!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 10 "dissoc"
 leaf fn 11 "assoc"
 leaf fn 12 "compare-and-set!"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

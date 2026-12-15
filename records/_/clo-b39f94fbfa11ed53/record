@@ -2,9 +2,9 @@ vs-record 1
 name clo-b39f94fbfa11ed53
 source src/java/util/Random.vs
 span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
-module clo-b39f94fbfa11ed53 clo-b39f94fbfa11ed53.wasm sha256:0fc817104a912a8386188c8ac2b6a73885e3fab0a2c0d3ba03ee79863629d56c 591 kind=1 cid=clo-b39f94fbfa11ed53 capc=0 argc=1 arity=65
+module clo-b39f94fbfa11ed53 clo-b39f94fbfa11ed53.wasm sha256:0ccd0266cde8c5b4d53a0f73555a208f6231a6f2654ef9f8a05c7006935d787c 599 kind=1 cid=clo-b39f94fbfa11ed53 capc=0 argc=1 arity=65
 leaf clo-b39f94fbfa11ed53 0 "java.util.Random/-next!"
 leaf clo-b39f94fbfa11ed53 1 "vs.core/num-mul"
 leaf clo-b39f94fbfa11ed53 2 "vs.core/num-add"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

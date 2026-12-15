@@ -3,7 +3,7 @@ name eve.flat-io/buf-bytes
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:06c2dbb1135f438c66280e6a261bc1bc4adc14c5c710c1c73a5a7fd548fddbf9 273
 module meta meta.wasm sha256:323d48252996ab4c8af1d0ae0d6ad030b073fdb55f1666f5d03fd05ebc88231a 894 kind=0
-module fn fn.wasm sha256:30d079fca6151196de39fcfc39cb744c0426952a178b5fa73d591522857fe9f0 5435 kind=1 arity=68
+module fn fn.wasm sha256:5ea968725427e738f2c87cbd2116a46c05f4f59e19637f5c66645e7752a65ac0 7134 kind=1 arity=68
 leaf meta 0 "eve.flat-io/buf-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,20 +37,19 @@ leaf fn 9 "vs.core/num-max"
 leaf fn 10 "byte-array"
 leaf fn 11 "vs.core/rt-scope-open-mark"
 leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "vs.core/num-double"
-leaf fn 15 "aget"
-leaf fn 16 "aset"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "vs.core/rt-drop-own"
-leaf fn 19 "vs.core/rt-reset-door"
-leaf fn 20 "vs.core/prog--reset!--2"
-leaf fn 21 "binary?"
-leaf fn 22 "binary-ubyte"
-leaf fn 23 "vs.core/rt-long-of"
-leaf fn 24 "vs.core/num-ubyte"
-leaf fn 25 "vs.core/num-bnot"
+leaf fn 13 "vs.core/num-double"
+leaf fn 14 "aget"
+leaf fn 15 "aset"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/rt-drop-own"
+leaf fn 18 "vs.core/rt-reset-door"
+leaf fn 19 "vs.core/prog--reset!--2"
+leaf fn 20 "binary?"
+leaf fn 21 "binary-ubyte"
+leaf fn 22 "vs.core/rt-long-of"
+leaf fn 23 "vs.core/num-ubyte"
+leaf fn 24 "vs.core/num-bnot"
 inline eve.flat-io/grow!
 inline eve.flat-io/hb
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

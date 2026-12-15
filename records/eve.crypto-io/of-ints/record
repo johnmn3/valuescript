@@ -3,7 +3,7 @@ name eve.crypto-io/of-ints
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:7c156d90feb2e1232f1edce6e975b4c875e9cb5e149d2e7fe4dd17ed61e53ca5 280
 module meta meta.wasm sha256:a2b2f856bb793d6e36d46f3dfd997dad5f7c004a5c5926692fe8ed6006065de4 865 kind=0
-module fn fn.wasm sha256:dc1de879f9c4a8db6aedf1a49753d940345e5dc9780955f1bb5e4eb8c97fa060 1800 kind=1 arity=65
+module fn fn.wasm sha256:15066775e41464dd427a00836d68b2f7b18af7ba4b68b8a0675ad62048644783 1718 kind=1 arity=65
 leaf meta 0 "eve.crypto-io/of-ints"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,20 +32,19 @@ leaf fn 7 "vs.core/num-ubyte"
 leaf fn 8 "vs.core/rt-store!"
 leaf fn 9 "vs.core/rt-acc-set"
 leaf fn 10 "aset"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 13 "lookup-value"
-leaf fn 14 "deref"
-leaf fn 15 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn 16 "\x02:type"
-leaf fn 17 "\x02:eve/no-bin"
-leaf fn 18 "zipmap"
-leaf fn 19 "ex-info"
-leaf fn 20 "throw-error"
-leaf fn 21 "\x02:view-bytes"
-leaf fn 22 "vs.core/rt-get-door"
-leaf fn 23 "vs.core/prog--get--2"
+leaf fn 11 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 15 "\x02:type"
+leaf fn 16 "\x02:eve/no-bin"
+leaf fn 17 "zipmap"
+leaf fn 18 "ex-info"
+leaf fn 19 "throw-error"
+leaf fn 20 "\x02:view-bytes"
+leaf fn 21 "vs.core/rt-get-door"
+leaf fn 22 "vs.core/prog--get--2"
 inline eve.deftype-proto.serialize/bin-view
 inline eve.encoding/make-bytes
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

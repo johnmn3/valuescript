@@ -3,7 +3,7 @@ name eve.thread.descriptor/complete
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:9af124c0b7cbb5e556ae439cb987e18faee039ffc85a39cfcd30763ec158b415 540
 module meta meta.wasm sha256:14712e18a2d8c5a91d707473e1a19e67bb68bd501becf2dd986b72f699605a83 1122 kind=0
-module fn fn.wasm sha256:68cc7a6b27b1d5d8ac213f549575bc948cbe2a261a47cc74c6f634afed5f865c 1356 kind=1 arity=69
+module fn fn.wasm sha256:f83aa6b714623d5de8436441b4fa67e400aa9a80664740c3a2f7533e501c44be 1364 kind=1 arity=69
 leaf meta 0 "eve.thread.descriptor/complete"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 11 "\x02:blocked-on"
 leaf fn 12 "\x02:failed"
 leaf fn 13 "\x02:error"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

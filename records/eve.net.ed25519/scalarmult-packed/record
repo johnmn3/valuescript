@@ -3,7 +3,7 @@ name eve.net.ed25519/scalarmult-packed
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3094719aa7176c681690f861653415cbfe8597662007169d2970246a5a739de1 156
 module meta meta.wasm sha256:3f1206b6c56dfa2fecf97663f071636e86bd7080882cab04ecf2e7d3a0a8f72c 885 kind=0
-module fn fn.wasm sha256:02f0f1d57816c23f20644e0d79bb86ee86c193d15155938f620759b8b2feaa9c 1239 kind=1 arity=66
+module fn fn.wasm sha256:f08a3f960da8820d175c5d205ff7b5f4673b0c723f89a550cb6120704286a33f 1247 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/scalarmult-packed"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 12 "vs.core/num-add"
 leaf fn 13 "assoc"
 inline eve.net.ed25519/pack
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -19,4 +19,4 @@ leaf clo-7224e524ff269912 12 "\x02:sync-domain-sio!"
 leaf clo-7224e524ff269912 13 "eve.deftype-proto.alloc/sio-root"
 leaf clo-7224e524ff269912 14 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

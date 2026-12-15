@@ -3,7 +3,7 @@ name eve.net.aes/aes256-encrypt-block
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:9620feb2cba89de112a18d99ae306e04943af08a4871782934e3a65a7327fb6b 117
 module meta meta.wasm sha256:4e5e796a999364f73f443cac8bb71fddf7d446d1b8d89d29abfad211a13eb37b 861 kind=0
-module fn fn.wasm sha256:d64eee09b78a23314ae2af29fe173b57835ae13c28cee19678a9e8682c7b0af9 1258 kind=1 arity=66
+module fn fn.wasm sha256:9c28ac4a306229a0742ea9bc109b31fbfebd5c4b577be367306267efa0cfbdfe 1176 kind=1 arity=66
 leaf meta 0 "eve.net.aes/aes256-encrypt-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,9 +30,8 @@ leaf fn 4 "vs.core/prog--nth--2"
 leaf fn 5 "vs.core/num-bxor"
 leaf fn 6 "lookup-value"
 leaf fn 7 "mapv"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "eve.net.aes/sub-shift"
-leaf fn 10 "eve.net.aes/mix"
+leaf fn 8 "eve.net.aes/sub-shift"
+leaf fn 9 "eve.net.aes/mix"
 inline eve.net.aes/encrypt-with
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

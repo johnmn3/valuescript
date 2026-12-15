@@ -3,7 +3,7 @@ name eve.flat-io/elem-size
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:65d3f144f55721c4998c244a45028c0a4197995f81676026632a9e4088765fee 167
 module meta meta.wasm sha256:8985baa0197988db53cee32d001370bdaf5adb096017d7bb896ccf2363f3aacf 794 kind=0
-module fn fn.wasm sha256:fcc26b26a3c5d03613f203ab05bf81fd6aa88d5c4fdb630b3b51438925976d5d 1761 kind=1 arity=65
+module fn fn.wasm sha256:b7da3a60a48e0a55ae24be409e6df31c8e8c8d9dbd4232c7d70e64cf9edc07a7 4906 kind=1 arity=65
 leaf meta 0 "eve.flat-io/elem-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,14 +20,15 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-int"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "eve.flat-io: not a dense column kind"
-leaf fn 3 "\x02:type"
-leaf fn 4 "\x02:eve.flat-io/not-dense"
-leaf fn 5 "\x02:kind"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "ex-info"
-leaf fn 8 "throw-error"
+leaf fn 0 "eve.flat-io: not a dense column kind"
+leaf fn 1 "\x02:type"
+leaf fn 2 "\x02:eve.flat-io/not-dense"
+leaf fn 3 "\x02:kind"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/num-int"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

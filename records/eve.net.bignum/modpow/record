@@ -3,7 +3,7 @@ name eve.net.bignum/modpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:6a64b4eff9e8de6a396d195dc25f5780adebc5324dc868b8ae94653cc5b83de1 245
 module meta meta.wasm sha256:db38de3ea9c8c0fc050ac8ead02d753acc50abe27cb0179845dab033d6c3beed 877 kind=0
-module fn fn.wasm sha256:280be76438f77d1d0e24f85acc3c786c458a957a5bba26ff7b90b5bb565f559c 1857 kind=1 arity=67
+module fn fn.wasm sha256:f4e5f0256689f96cc70ccad4b02b24d2e7ea4d185bebe51bfd1f887d8ffbe0ba 1706 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/modpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,16 +31,15 @@ leaf fn 4 "vs.core/prog--get--2"
 leaf fn 5 "vs.core/rt-count-raw"
 leaf fn 6 "vs.core/char-count"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-dec"
-leaf fn 9 "vs.core/rt-nth-door"
-leaf fn 10 "vs.core/prog--nth--2"
-leaf fn 11 "vs.core/num-lt"
-leaf fn 12 "vs.core/num-gt"
-leaf fn 13 "eve.net.bignum/divmod"
-leaf fn 14 "second"
-leaf fn 15 "eve.net.bignum/modpow-limbs"
-leaf fn 16 "eve.net.bignum/to-bytes-be"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "eve.net.bignum/divmod"
+leaf fn 13 "second"
+leaf fn 14 "eve.net.bignum/modpow-limbs"
+leaf fn 15 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/bytes-len
 inline eve.net.bignum/mod-limbs
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

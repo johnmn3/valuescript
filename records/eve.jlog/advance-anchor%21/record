@@ -3,7 +3,7 @@ name eve.jlog/advance-anchor!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:16091c45d66ee591ae53b8fcd9f0b7693f19b00870cb1460561943edb3d8a9a4 343
 module meta meta.wasm sha256:3c228e44fe87cd556a1d9570bef6e9a84a23187065e0c4acb680121b60e520d1 888 kind=0
-module fn fn.wasm sha256:3673ee6d6d91052d2c93ba55c0799206509d2b37f0e9b1688b331f179a9b0e5c 2193 kind=1 arity=66
+module fn fn.wasm sha256:4421f4868349a2a85829e7f75107d665569982c0613c1b3bd4c9c92a3bcd7ce1 2201 kind=1 arity=66
 leaf meta 0 "eve.jlog/advance-anchor!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ inline eve.jlog/serial-
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

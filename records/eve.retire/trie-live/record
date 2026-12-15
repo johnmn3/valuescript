@@ -3,7 +3,7 @@ name eve.retire/trie-live
 source vendor/eve/src/eve/retire.cljc
 span sha256:cfd5aba7b1042ade721ec2da807032b51d920079207cc5afe03eeeadaac38691 278
 module meta meta.wasm sha256:56ec0467d8042e0f609381c9e811a81564a2e0ebd407911dd0c1d0ea86947c67 970 kind=0
-module fn fn.wasm sha256:377e5d120c22ea01ea80c382a09c0fbac9581a21bc763b40489318deaeb3d478 1846 kind=1 arity=67
+module fn fn.wasm sha256:98b9204139513424ded605d5d5f2dc0bd110d8202be665abd98eb794ac0e385a 1491 kind=1 arity=67
 leaf meta 0 "eve.retire/trie-live"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,12 +25,11 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "vs.core/num-dec"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-quot"
-leaf fn 5 "vs.core/num-le"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/num-min"
+leaf fn 1 "vs.core/num-quot"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-min"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

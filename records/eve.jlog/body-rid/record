@@ -3,7 +3,7 @@ name eve.jlog/body-rid
 source vendor/eve/src/eve/jlog.cljc
 span sha256:dcfb7a807f60736c0b0626caf2ccdf88bf3be2d195ebee09e53389dfcc67e36e 480
 module meta meta.wasm sha256:095e5309bff17a6e49417b64e9ea5d661ac5d1e7b5d277f0b2935ddd647af92f 952 kind=0
-module fn fn.wasm sha256:9572f105a90c34c773ad360039e53d2ac8bc27ed123baaafe9bd0d9c51728b77 25762 kind=1 arity=65
+module fn fn.wasm sha256:669bf2646fb395ff7191d410165e5a1e29f3b26a00297864aec02efbff745dc2 19545 kind=1 arity=65
 leaf meta 0 "eve.jlog/body-rid"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,19 +33,15 @@ leaf fn 5 "=="
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "aget"
 leaf fn 8 "vs.core/rt-long-of"
-leaf fn 9 "vs.core/num-bor"
+leaf fn 9 "eve.jlog/RID_TAG"
 leaf fn 10 "vs.core/num-uint"
 leaf fn 11 "vs.core/num-long"
-leaf fn 12 "eve.jlog/RID_TAG"
-leaf fn 13 "identity"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "vs.core/rt-scope-open-mark"
-leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "vs.core/num-double"
-leaf fn 19 "vs.core/num-bnot"
-leaf fn 20 "vs.core/num-mul"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "vs.core/rt-scope-open-mark"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "vs.core/num-double"
 inline eve.jlog/get-i32
 inline eve.jlog/rid-at
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

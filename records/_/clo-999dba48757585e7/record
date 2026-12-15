@@ -2,7 +2,7 @@ vs-record 1
 name clo-999dba48757585e7
 source vendor/eve/src/eve/jlog.cljc
 span sha256:b69d3de53fadaa7dfc039801ea620ad5d5a6be8b1ee6a8c94532f30a88e02c96 1036
-module clo-999dba48757585e7 clo-999dba48757585e7.wasm sha256:58b3c4f3d93cdb17b1efc5378776095f69ed57e697e1b05f93054d10a73bc519 1265 kind=1 cid=clo-999dba48757585e7 capc=1 argc=1 arity=66
+module clo-999dba48757585e7 clo-999dba48757585e7.wasm sha256:2277dfe461b81e0f0e157bbf62d4efb6748e8302962fa708a5aeddb30cce3530 1273 kind=1 cid=clo-999dba48757585e7 capc=1 argc=1 arity=66
 leaf clo-999dba48757585e7 0 "eve.jlog/decode-at"
 leaf clo-999dba48757585e7 1 "eve.jlog/K_ANCHOR"
 leaf clo-999dba48757585e7 2 "lookup-value"
@@ -15,4 +15,4 @@ leaf clo-999dba48757585e7 8 "vs.core/num-bnot"
 leaf clo-999dba48757585e7 9 "\x02:seq"
 leaf clo-999dba48757585e7 10 "eve.jlog/read-anchor"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

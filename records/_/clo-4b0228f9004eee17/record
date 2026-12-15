@@ -2,18 +2,17 @@ vs-record 1
 name clo-4b0228f9004eee17
 source vendor/eve/src/eve/hamt_batch.cljc
 span sha256:64173f01a8c9b49a78600e5862d08caeddf3e8b09be4e4abfb82d2a2bac529c8 949
-module clo-4b0228f9004eee17 clo-4b0228f9004eee17.wasm sha256:ccddd4b79c948113dafec5fb9acb02bdd35b03f84fecd7af2a179e67341f59fb 4529 kind=1 cid=clo-4b0228f9004eee17 capc=3 argc=2 arity=69
+module clo-4b0228f9004eee17 clo-4b0228f9004eee17.wasm sha256:637c7b41f09381fb783d473413b0e674ff52eff88a6fd8d1070d540ff572c134 3873 kind=1 cid=clo-4b0228f9004eee17 capc=3 argc=2 arity=69
 leaf clo-4b0228f9004eee17 0 "nth"
 leaf clo-4b0228f9004eee17 1 "ffirst"
 leaf clo-4b0228f9004eee17 2 "vs.core/num-long"
 leaf clo-4b0228f9004eee17 3 "vs.core/rt-lng-bits"
-leaf clo-4b0228f9004eee17 4 "vs.core/num-ulong"
-leaf clo-4b0228f9004eee17 5 "vs.core/num-bnot"
-leaf clo-4b0228f9004eee17 6 "vs.core/rt-count-raw"
-leaf clo-4b0228f9004eee17 7 "vs.core/char-count"
-leaf clo-4b0228f9004eee17 8 "first"
-leaf clo-4b0228f9004eee17 9 "conj"
+leaf clo-4b0228f9004eee17 4 "vs.core/rt-count-raw"
+leaf clo-4b0228f9004eee17 5 "vs.core/char-count"
+leaf clo-4b0228f9004eee17 6 "vs.core/num-bnot"
+leaf clo-4b0228f9004eee17 7 "first"
+leaf clo-4b0228f9004eee17 8 "conj"
+leaf clo-4b0228f9004eee17 9 "eve.hamt-batch/build"
 leaf clo-4b0228f9004eee17 10 "vs.core/num-add"
-leaf clo-4b0228f9004eee17 11 "eve.hamt-batch/build"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

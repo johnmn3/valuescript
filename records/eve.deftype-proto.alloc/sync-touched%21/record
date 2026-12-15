@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/sync-touched!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:641603ddd6ddc50fcfdb1eeb21abba3d3684b1ef3db1f19c663bd5de1e4b67b2 748
 module meta meta.wasm sha256:d0f92a63be3172abb709edb709de12ad9cb4b7f9874e56203c3aae7c08c44ac4 1288 kind=0
-module fn fn.wasm sha256:9a6063e5ead5b230f369f2a73bc7a710986deccf31068ee9a253b65dfbf0f210 4873 kind=1 arity=66
+module fn fn.wasm sha256:11d1ed496b8038c7bc08d1d6166e7bb6d91b2fada6a8ef89bb7d8790fb8e6805 4881 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/sync-touched!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -87,4 +87,4 @@ inline eve.deftype-proto.alloc/host-op
 inline eve.deftype-proto.alloc/sync-sio!
 inline eve.slab-io/domain-ctx
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -4,7 +4,7 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:cfde44ec45f3073a1aa600dfd95fdc39c2ae744e5a5ca18ed8da4e2ced2b8623 1815
 module meta meta.wasm sha256:fd302e13bcca1b831f9fb308219a69d1d9e14c0969f5b15c1bd0478b7300492d 1400 kind=0
 module fn fn.wasm sha256:4c5a05e98099c0a36e8555233f909ff00c0bfe0a5ebd6aeb72ca5309879fee93 459 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:ec2f9cccb43f15b531d3b42ba0a318eee00e27a6b8160969daa19d086ee21aa8 2644 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:667c0d2e3e6d0fdf035ba33a8049894672e2b763e6fcb1ba3c799e04872987fc 3347 kind=1 arity=66
 leaf meta 0 "eve.atom/init-domain-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,21 +39,20 @@ leaf fn.1 11 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
 leaf fn.1 12 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf fn.1 13 "eve.deftype-proto.data/MAX_WORKERS"
 leaf fn.1 14 "vs.core/rt-lng-bits"
-leaf fn.1 15 "vs.core/num-lt"
-leaf fn.1 16 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf fn.1 17 "vs.core/num-mul"
-leaf fn.1 18 "vs.core/num-add"
-leaf fn.1 19 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
-leaf fn.1 20 "vs.core/num-inc"
-leaf fn.1 21 "eve.deftype-proto.data/ATOM_TABLE_HEADER_START"
-leaf fn.1 22 "eve.deftype-proto.data/ATOM_TABLE_MAGIC"
-leaf fn.1 23 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
-leaf fn.1 24 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
-leaf fn.1 25 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn.1 26 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
-leaf fn.1 27 "eve.deftype-proto.data/ROOT_MAGIC_OFFSET"
-leaf fn.1 28 "eve.deftype-proto.data/ROOT_MAGIC_V2"
+leaf fn.1 15 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn.1 16 "vs.core/num-mul"
+leaf fn.1 17 "vs.core/num-add"
+leaf fn.1 18 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
+leaf fn.1 19 "vs.core/num-lt"
+leaf fn.1 20 "eve.deftype-proto.data/ATOM_TABLE_HEADER_START"
+leaf fn.1 21 "eve.deftype-proto.data/ATOM_TABLE_MAGIC"
+leaf fn.1 22 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
+leaf fn.1 23 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
+leaf fn.1 24 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn.1 25 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
+leaf fn.1 26 "eve.deftype-proto.data/ROOT_MAGIC_OFFSET"
+leaf fn.1 27 "eve.deftype-proto.data/ROOT_MAGIC_V2"
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-store-i32!
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

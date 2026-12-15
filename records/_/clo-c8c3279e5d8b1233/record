@@ -2,7 +2,7 @@ vs-record 1
 name clo-c8c3279e5d8b1233
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
-module clo-c8c3279e5d8b1233 clo-c8c3279e5d8b1233.wasm sha256:35f77b70bd66731c5cd2b297776b048fa457192b601121244e3559b3860ad084 2389 kind=1 cid=clo-c8c3279e5d8b1233 capc=4 argc=0 arity=68
+module clo-c8c3279e5d8b1233 clo-c8c3279e5d8b1233.wasm sha256:06f1919f909046469b479b108be8c2895cf548d47ed115105f9c42b24a4cdef8 2257 kind=1 cid=clo-c8c3279e5d8b1233 capc=4 argc=0 arity=68
 leaf clo-c8c3279e5d8b1233 0 "clo-bc24a9c1a008874a"
 leaf clo-c8c3279e5d8b1233 1 "clo-481cdd6c1c4c4747"
 leaf clo-c8c3279e5d8b1233 2 "try-runtime"
@@ -23,10 +23,10 @@ leaf clo-c8c3279e5d8b1233 16 "\x02:queue"
 leaf clo-c8c3279e5d8b1233 17 "conj"
 leaf clo-c8c3279e5d8b1233 18 "vs.core/prog-h-state-swap-stmt3"
 leaf clo-c8c3279e5d8b1233 19 "eve.thread-host/window"
-leaf clo-c8c3279e5d8b1233 20 "vs.core/num-mul"
-leaf clo-c8c3279e5d8b1233 21 "vs.core/num-add"
-leaf clo-c8c3279e5d8b1233 22 "mmap/add-i32!"
-leaf clo-c8c3279e5d8b1233 23 "mmap/notify!"
-leaf clo-c8c3279e5d8b1233 24 "dissoc"
+leaf clo-c8c3279e5d8b1233 20 "vs.core/num-add"
+leaf clo-c8c3279e5d8b1233 21 "mmap/add-i32!"
+leaf clo-c8c3279e5d8b1233 22 "mmap/notify!"
+leaf clo-c8c3279e5d8b1233 23 "dissoc"
+leaf clo-c8c3279e5d8b1233 24 "vs.core/num-mul"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

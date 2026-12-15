@@ -5,7 +5,7 @@ span sha256:0f7c23310f20423c4f8e6dafd49b18db4ec31fccd51e2adef7d6248f6ebaffbc 328
 module meta meta.wasm sha256:8522a81a2f696392cd0aa61e70c0396773a9b427d55c89a2388564e89503a03b 801 kind=0
 module value value.wasm sha256:0db34addb9470a3c28446511b6cbb9171e26a7fef3d1d458c286fb9713d30584 517 kind=2
 module meta.1 meta.1.wasm sha256:5a7905ac5be7e2613db88631602f3ad15301a066ac9d21f1c3999cb1f9ce3c07 696 kind=0
-module fn fn.wasm sha256:c1cec72bdcdcfd11b53a1ce6fdc38280918b0740bea2dd7639531659b6b8644d 4991 kind=1 arity=65
+module fn fn.wasm sha256:708078bb9d8985985d6a648a8b2b45d78bc6e5c62c6739880e6ebe1f29ab3338 6283 kind=1 arity=65
 leaf meta 0 "eve.jlog/concat-bodies"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,20 +57,19 @@ leaf fn 15 "vs.core/char-count"
 leaf fn 16 "nth"
 leaf fn 17 "alength"
 leaf fn 18 "vs.core/rt-scope-open-mark"
-leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "vs.core/num-double"
-leaf fn 21 "aget"
-leaf fn 22 "aset"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "vs.core/rt-drop-own"
-leaf fn 25 "vs.core/rt-kroot?"
-leaf fn 26 "vs.core/rt-klist?"
-leaf fn 27 "vs.core/rt-lix"
-leaf fn 28 "vs.core/rt-seqkind"
-leaf fn 29 "vs.core/rt-seqat"
-leaf fn 30 "seq"
-leaf fn 31 "first"
-leaf fn 32 "next"
+leaf fn 19 "vs.core/num-double"
+leaf fn 20 "aget"
+leaf fn 21 "aset"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/rt-drop-own"
+leaf fn 24 "vs.core/rt-kroot?"
+leaf fn 25 "vs.core/rt-klist?"
+leaf fn 26 "vs.core/rt-lix"
+leaf fn 27 "vs.core/rt-seqkind"
+leaf fn 28 "vs.core/rt-seqat"
+leaf fn 29 "seq"
+leaf fn 30 "first"
+leaf fn 31 "next"
 inline eve.encoding/arraycopy
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

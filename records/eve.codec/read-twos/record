@@ -3,7 +3,7 @@ name eve.codec/read-twos
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:5bdf79bce21484f89d4f6139807e0e5d8b6543a3f0be2b32f36936eebe3530ea 249
 module meta meta.wasm sha256:aae3fad69592b98d867ca5b36808aeb13d6ccf46f84938e530a044f67966f219 1022 kind=0
-module fn fn.wasm sha256:4bcad2197009d0c1876f16cbd4fe3fd1b18eae062e126a49378509460c7dbd7c 5122 kind=1 arity=66
+module fn fn.wasm sha256:30627a05be13111b53d61dd0fa146945152ad061b5ae689811184a7e42c5ba3b 4359 kind=1 arity=66
 leaf meta 0 "eve.codec/read-twos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,13 +30,12 @@ leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-bor"
-leaf fn 6 "clo-9437760ca6c9b0ea"
-leaf fn 7 "range"
-leaf fn 8 "mapv"
-leaf fn 9 "eve.encoding/twos->integer"
-leaf fn 10 "vs.core/num-double"
+leaf fn 4 "clo-9437760ca6c9b0ea"
+leaf fn 5 "range"
+leaf fn 6 "mapv"
+leaf fn 7 "eve.encoding/twos->integer"
+leaf fn 8 "vs.core/num-double"
+leaf fn 9 "vs.core/num-add"
 inline eve.codec/read-u32-le
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.bin/copy-run
 source vendor/eve/src/eve/bin.cljc
 span sha256:524b4366aa05a81f886d3810024f19aa8309369e2bedb7cfad08c2eab7c54341 249
 module meta meta.wasm sha256:8e9211ab6de765ec50dcfb5a3776e4ab09184f39c97ea9ac66bf64c76dbf487a 997 kind=0
-module fn fn.wasm sha256:204fc3ef2986458acadcfb8a9f827fc3e1627bdddd0dc1e4dc5fce09f93eed3d 2503 kind=1 arity=67
+module fn fn.wasm sha256:f3aee3120121922b56b28971d7259c0b19f318b24533319ee7715a9e60637d5f 3018 kind=1 arity=67
 leaf meta 0 "eve.bin/copy-run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,10 +31,9 @@ leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.core/num-double"
 leaf fn 5 "aget"
 leaf fn 6 "aset"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "vs.core/rt-drop-own"
-leaf fn 9 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "vs.core/num-lt"
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

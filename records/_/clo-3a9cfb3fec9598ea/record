@@ -2,7 +2,7 @@ vs-record 1
 name clo-3a9cfb3fec9598ea
 source vendor/eve/src/eve/list.cljc
 span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
-module clo-3a9cfb3fec9598ea clo-3a9cfb3fec9598ea.wasm sha256:1421814cfe7476ae2e52077eac49423af530d8e898f8ac8cb6f7093dfe4b904a 6009 kind=1 cid=clo-3a9cfb3fec9598ea capc=0 argc=2 arity=66
+module clo-3a9cfb3fec9598ea clo-3a9cfb3fec9598ea.wasm sha256:8718cf3a68f70fd96f455595a184f0f3336b0e4eae763d1bed58e283fe83af38 6014 kind=1 cid=clo-3a9cfb3fec9598ea capc=0 argc=2 arity=66
 leaf clo-3a9cfb3fec9598ea 0 "\x02:sio__"
 leaf clo-3a9cfb3fec9598ea 1 "vs.core/prog-h-raw-get"
 leaf clo-3a9cfb3fec9598ea 2 "\x02:offset__"
@@ -16,21 +16,19 @@ leaf clo-3a9cfb3fec9598ea 9 "eve.list/NODE_VLEN_OFFSET"
 leaf clo-3a9cfb3fec9598ea 10 "lookup-value"
 leaf clo-3a9cfb3fec9598ea 11 "number?"
 leaf clo-3a9cfb3fec9598ea 12 "vs.core/num-bnot"
-leaf clo-3a9cfb3fec9598ea 13 "vs.core/num-mul"
-leaf clo-3a9cfb3fec9598ea 14 "vs.core/num-add"
-leaf clo-3a9cfb3fec9598ea 15 "mmap/i32"
-leaf clo-3a9cfb3fec9598ea 16 "mmap/load-i32"
-leaf clo-3a9cfb3fec9598ea 17 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-3a9cfb3fec9598ea 18 "eve.list/NODE_VDATA_OFFSET"
-leaf clo-3a9cfb3fec9598ea 19 "byte-array"
-leaf clo-3a9cfb3fec9598ea 20 "mmap/u8"
-leaf clo-3a9cfb3fec9598ea 21 "vs.core/num-ubyte"
-leaf clo-3a9cfb3fec9598ea 22 "vs.core/rt-store!"
-leaf clo-3a9cfb3fec9598ea 23 "vs.core/rt-acc-set"
-leaf clo-3a9cfb3fec9598ea 24 "aset"
-leaf clo-3a9cfb3fec9598ea 25 "vs.core/num-inc"
-leaf clo-3a9cfb3fec9598ea 26 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf clo-3a9cfb3fec9598ea 27 "eve.codec/eve-bytes->value"
-leaf clo-3a9cfb3fec9598ea 28 "eve.list/NODE_NEXT_OFFSET"
+leaf clo-3a9cfb3fec9598ea 13 "vs.core/num-add"
+leaf clo-3a9cfb3fec9598ea 14 "mmap/i32"
+leaf clo-3a9cfb3fec9598ea 15 "mmap/load-i32"
+leaf clo-3a9cfb3fec9598ea 16 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-3a9cfb3fec9598ea 17 "eve.list/NODE_VDATA_OFFSET"
+leaf clo-3a9cfb3fec9598ea 18 "byte-array"
+leaf clo-3a9cfb3fec9598ea 19 "mmap/u8"
+leaf clo-3a9cfb3fec9598ea 20 "vs.core/num-ubyte"
+leaf clo-3a9cfb3fec9598ea 21 "vs.core/rt-store!"
+leaf clo-3a9cfb3fec9598ea 22 "vs.core/rt-acc-set"
+leaf clo-3a9cfb3fec9598ea 23 "aset"
+leaf clo-3a9cfb3fec9598ea 24 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-3a9cfb3fec9598ea 25 "eve.codec/eve-bytes->value"
+leaf clo-3a9cfb3fec9598ea 26 "eve.list/NODE_NEXT_OFFSET"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

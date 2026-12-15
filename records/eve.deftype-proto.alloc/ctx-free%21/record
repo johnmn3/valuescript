@@ -5,7 +5,7 @@ span sha256:5b768d6d85c5e9c08e9adbd86d9fbb4679738f500f681dd743bf7a23875c64e8 159
 module meta meta.wasm sha256:08f1a541572c572270c689e92c621735166c9731aee1b96dce1d2345c1fafc1d 1031 kind=0
 module value value.wasm sha256:8b6aecffeac6edc8ad1bf277737f36350cc0b184bb403a40e7cd28d9ba8bc94d 528 kind=2
 module meta.1 meta.1.wasm sha256:bbef6f64eadb81476329ebcaf9f04f3e45837f456015ce0f44fa82f8321dd4b4 718 kind=0
-module fn fn.wasm sha256:dd3be639ee98fa4a00c5be209a5cfb2d2a18a15e57ad8944d8b4bccc21b67ea3 17267 kind=1 arity=66
+module fn fn.wasm sha256:e2ae756e783817ae3b14c277f61614c563e9edfb9d7bf168635af8aeef1d75bf 14941 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/ctx-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,35 +51,34 @@ leaf fn 4 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 5 "lookup-value"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
-leaf fn 10 "=="
-leaf fn 11 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 12 "aget"
-leaf fn 13 "eve.deftype-proto.coalesc/coalesc-free!"
-leaf fn 14 "\x02:bitmap-regions"
-leaf fn 15 "\x02:bitmap-offsets"
-leaf fn 16 "vs.core/num-long"
-leaf fn 17 "\x02:desc-regions"
-leaf fn 18 "\x02:desc-flags-regions"
-leaf fn 19 "\x02:desc-pointer-regions"
-leaf fn 20 "\x02:desc-offsets"
-leaf fn 21 "identical?"
-leaf fn 22 "\x02:total-blocks"
-leaf fn 23 "vs.core/num-mul"
-leaf fn 24 "vs.core/num-add"
-leaf fn 25 "nth"
-leaf fn 26 "number?"
-leaf fn 27 "mmap/store-i32!"
-leaf fn 28 "mmap/i32!"
-leaf fn 29 "eve.mem/-store-i32!"
-leaf fn 30 "mmap/load-i32"
-leaf fn 31 "mmap/cas-i32!"
-leaf fn 32 "identity"
-leaf fn 33 "eve.mem/imr-bitmap-free!"
-leaf fn 34 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
-leaf fn 35 "mmap/add-i32!"
-leaf fn 36 "eve.mem/-add-i32!"
+leaf fn 8 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
+leaf fn 9 "=="
+leaf fn 10 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 11 "aget"
+leaf fn 12 "eve.deftype-proto.coalesc/coalesc-free!"
+leaf fn 13 "\x02:bitmap-regions"
+leaf fn 14 "\x02:bitmap-offsets"
+leaf fn 15 "\x02:desc-regions"
+leaf fn 16 "\x02:desc-flags-regions"
+leaf fn 17 "\x02:desc-pointer-regions"
+leaf fn 18 "\x02:desc-offsets"
+leaf fn 19 "identical?"
+leaf fn 20 "\x02:total-blocks"
+leaf fn 21 "vs.core/num-mul"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "nth"
+leaf fn 24 "number?"
+leaf fn 25 "mmap/store-i32!"
+leaf fn 26 "mmap/i32!"
+leaf fn 27 "eve.mem/-store-i32!"
+leaf fn 28 "mmap/load-i32"
+leaf fn 29 "mmap/cas-i32!"
+leaf fn 30 "identity"
+leaf fn 31 "eve.mem/imr-bitmap-free!"
+leaf fn 32 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
+leaf fn 33 "mmap/add-i32!"
+leaf fn 34 "eve.mem/-add-i32!"
+leaf fn 35 "vs.core/num-long"
 inline eve.deftype-proto.alloc/decode-block-idx
 inline eve.deftype-proto.alloc/decode-class-idx
 inline eve.deftype-proto.alloc/desc-handle
@@ -87,4 +86,4 @@ inline eve.slab-io/bitmap-free!
 inline eve.slab-io/region-add-i32!
 inline eve.slab-io/region-store-i32!
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

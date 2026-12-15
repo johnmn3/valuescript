@@ -3,7 +3,7 @@ name eve.hamt-util/shr64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:13c13d56500a492555bfb6fab138f4a419f00a3e7e2dacb69ce322dd0bd2a227 233
 module meta meta.wasm sha256:055d0b08e70202ce07eb34fe05fc25013c1436586ff6b97de8c990377b1e51f1 909 kind=0
-module fn fn.wasm sha256:2e7b0efb8acf580123a149e3234f545737c754b4d781e7fdf76dc7ff3293c7e1 2252 kind=1 arity=66
+module fn fn.wasm sha256:3bf7a07eb91c3e224e1903901798befd3d3a4beb4203d03b5360a0aca25c13ba 2056 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/shr64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,12 +31,12 @@ leaf fn 3 "vs.core/rt-nth-door"
 leaf fn 4 "vs.core/rt-same?"
 leaf fn 5 "vs.core/prog--nth--2"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "vs.core/num-quot"
-leaf fn 9 "vs.core/num-mod"
-leaf fn 10 "vs.core/num-mul"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "vs.core/num-mod"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-sub"
 inline eve.hamt-util/pow2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

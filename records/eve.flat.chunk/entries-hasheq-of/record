@@ -3,7 +3,7 @@ name eve.flat.chunk/entries-hasheq-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c231a0b38460280c49f7e660da5a8000b30b7a98078e03bcdee7f988d4da6b3d 223
 module meta meta.wasm sha256:8661c9a16813ed8e4118d1f217b0c18011541aa3a06bdb5e9ff79864d4f0a2d3 1048 kind=0
-module fn fn.wasm sha256:d6b41de29933220a392b14effffaa545bf3b2b2182742b3be685a7c329537871 662 kind=1 arity=65
+module fn fn.wasm sha256:65ab84451514043bcda4c69d56081e96f9b425e2a382caa1ad083e62afdcdea3 879 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/entries-hasheq-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,9 +26,10 @@ leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-4b01d2410061dcfd"
-leaf fn 1 "map"
-leaf fn 2 "eve.core/seq-hash-unordered"
-leaf fn 3 "vs.core/num-ulong"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "map"
+leaf fn 3 "eve.core/seq-hash-unordered"
+leaf fn 4 "vs.core/num-ulong"
 inline eve.platform/hash-unordered
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.thread.pool/shutdown-default-pools!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:363a961c754888d7f6716feeb545fbc402234c3b6fd86883487f7ba84f3cfad4 293
 module meta meta.wasm sha256:af8d9599677c6867f830e1f51c20df9c6ed6dd8ca8af5d0adcc440051f642466 917 kind=0
-module fn fn.wasm sha256:0d78b312e47e5c8f0e0eee805906eacc3d13d26388f65621158e30c8d95a754f 2371 kind=1 arity=64
+module fn fn.wasm sha256:836bcfd1be7a7757246f1202ef7884084a5fb488658e9d0d15af5dd105449ca7 2154 kind=1 arity=64
 leaf meta 0 "eve.thread.pool/shutdown-default-pools!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,9 +41,8 @@ leaf fn 17 "vs.core/rt-ptc-call1"
 leaf fn 18 "eve.thread.pool/IExecutor--vs-t--await-termination"
 leaf fn 19 "vs.core/rt-ptc-call2"
 leaf fn 20 "next"
-leaf fn 21 "vs.core/num-add"
 inline eve.thread.cell/cas!
 inline eve.thread.pool/await-termination
 inline eve.thread.pool/shutdown!
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

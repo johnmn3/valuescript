@@ -3,7 +3,7 @@ name eve.net.xxh3/len4to8
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:afd63e79b67e139bae2738d67d94efff516ea7c51fb17fc70f0a7d7489afbd39 409
 module meta meta.wasm sha256:4c65940f25f2ded6f0aeeab27a8efe3bb70eb8ee0cdc64648b0e1a86ef2b0164 805 kind=0
-module fn fn.wasm sha256:27d751042972b2213e7376a779185f23728d56dd2d2336d91d37187cdc7c734a 28236 kind=1 arity=66
+module fn fn.wasm sha256:c1ff6d4f0481b34e90d527fe0cae3ff5715b923636c4df1b4702bb0f6f7bb79c 25342 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/len4to8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,25 +26,25 @@ leaf fn 1 "vs.core/prog--nth--2"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-sub"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "eve.net.xxh3/SECRET"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "eve.net.u64/TWO32"
-leaf fn 11 "vs.core/num-mod"
-leaf fn 12 "identity"
-leaf fn 13 "vs.core/rt-vec-lit"
-leaf fn 14 "eve.net.xxh3/P64-1"
-leaf fn 15 "vs.core/num-quot"
-leaf fn 16 "nth"
-leaf fn 17 "vs.core/num-ge"
-leaf fn 18 "eve.net.u64/mul128"
-leaf fn 19 "eve.net.u64/POW2"
-leaf fn 20 "vs.core/rt-same?"
-leaf fn 21 "eve.net.xxh3/PMX2"
-leaf fn 22 "eve.net.u64/mul"
-leaf fn 23 "eve.net.xxh3/avalanche"
+leaf fn 5 "eve.net.xxh3/SECRET"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "eve.net.u64/TWO32"
+leaf fn 9 "vs.core/num-mod"
+leaf fn 10 "identity"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "eve.net.xxh3/P64-1"
+leaf fn 13 "vs.core/num-quot"
+leaf fn 14 "nth"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "eve.net.u64/mul128"
+leaf fn 17 "eve.net.u64/POW2"
+leaf fn 18 "vs.core/rt-same?"
+leaf fn 19 "eve.net.xxh3/PMX2"
+leaf fn 20 "eve.net.u64/mul"
+leaf fn 21 "eve.net.xxh3/avalanche"
+leaf fn 22 "vs.core/num-sub"
+leaf fn 23 "vs.core/num-inc"
 inline eve.net.u64/add
 inline eve.net.u64/from-int
 inline eve.net.u64/shl
@@ -53,4 +53,4 @@ inline eve.net.u64/xor
 inline eve.net.xxh3/s64
 inline eve.net.xxh3/u32-le
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

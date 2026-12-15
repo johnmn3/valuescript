@@ -3,7 +3,7 @@ name eve.encoding/bigdec-parts
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:5790770a8e5d69f81a2118a609a0bfd747748d200424aa0180b3560642f38e75 1099
 module meta meta.wasm sha256:f67959b6d3fdb26b2e03ad1de514148867ba475eb3a14655f3e86265b22380e3 1005 kind=0
-module fn fn.wasm sha256:b2237da3d62afad43763d581ffc8fbfefbf7bc34d16402fda85ea02a1889edd4 2598 kind=1 arity=65
+module fn fn.wasm sha256:a9667c4493fe8390e52b737f6f9810798ee30172c575141b43cd6b58ada0a794 2606 kind=1 arity=65
 leaf meta 0 "eve.encoding/bigdec-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ leaf fn 27 "vs.core/num-quot"
 leaf fn 28 "vs.core/num-dec"
 leaf fn 29 "vs.core/rt-vec-lit"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.map/validate-slab-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:83b0c7b1fa3315e7c82712ee2c69a14ed633d8d03f4a97fdfbd4ba65de0a41eb 555
 module meta meta.wasm sha256:abbb99b86884a17899619ad190b90b2bf2edc911e291ce7b947ab15c1894b5bb 920 kind=0
-module fn fn.wasm sha256:1ae07935baf4ea97b7c87515fdae8fa0151f9e867a9742dffe62cea87594c7ce 3554 kind=1 arity=65
+module fn fn.wasm sha256:7944b6f4681049442708d8ad56ea9d35adfdba4f5658de386733aa5811f9ded6 3155 kind=1 arity=65
 leaf meta 0 "eve.map/validate-slab-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,23 +24,20 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-ulong"
-leaf fn 7 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 8 "vs.core/num-lt"
-leaf fn 9 "vs.core/num-gt"
-leaf fn 10 "invalid class-idx="
-leaf fn 11 " (expected 0-5)"
-leaf fn 12 "cons"
-leaf fn 13 "seq-rest"
-leaf fn 14 "vs.interop/java-str"
-leaf fn 15 "negative block-idx="
-leaf fn 16 "suspiciously large block-idx="
-leaf fn 17 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-not-equals"
+leaf fn 4 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 7 "invalid class-idx="
+leaf fn 8 " (expected 0-5)"
+leaf fn 9 "cons"
+leaf fn 10 "seq-rest"
+leaf fn 11 "vs.interop/java-str"
+leaf fn 12 "negative block-idx="
+leaf fn 13 "suspiciously large block-idx="
+leaf fn 14 "vs.core/num-long"
 inline eve.deftype-proto.alloc/decode-block-idx
 inline eve.deftype-proto.alloc/decode-class-idx
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

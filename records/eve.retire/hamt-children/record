@@ -3,7 +3,7 @@ name eve.retire/hamt-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:6fcac58a9eebb8bbc6302b347dec906d291d0d021d7356c0f32e0d5648cdb5d1 1996
 module meta meta.wasm sha256:970dc07b0e4ad9769e45adce92d3112ec327492f2682472613582faba57552af 1089 kind=0
-module fn fn.wasm sha256:023f29afdd55320f68691147200f04a2ebfe58af23ff3d312981ed045237e7ae 74303 kind=1 arity=67
+module fn fn.wasm sha256:b1697d447a7001bb216f0678e690aa6593c5ae248c74925777f413cfd713cb9e 54091 kind=1 arity=67
 leaf meta 0 "eve.retire/hamt-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,36 +26,33 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/u8"
-leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 6 "=="
-leaf fn 7 "mmap/load-i32"
-leaf fn 8 "mmap/i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "vs.core/num-long"
-leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "vs.core/num-ulong"
-leaf fn 14 "transient"
-leaf fn 15 "vs.core/num-zero?"
-leaf fn 16 "persistent!"
-leaf fn 17 "vs.core/num-dec"
-leaf fn 18 "vs.core/num-inc"
-leaf fn 19 "eve.retire/NIL"
-leaf fn 20 "lookup-value"
-leaf fn 21 "identity"
-leaf fn 22 "\x02:map-node"
-leaf fn 23 "\x02:set-node"
-leaf fn 24 "vs.core/rt-conj-door"
-leaf fn 25 "vs.core/prog--conj!--2"
-leaf fn 26 "vector?"
-leaf fn 27 "map?"
-leaf fn 28 "record?"
-leaf fn 29 "meta"
-leaf fn 30 "\x02:val"
-leaf fn 31 "conj"
+leaf fn 2 "mmap/u8"
+leaf fn 3 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 4 "=="
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/num-long"
+leaf fn 10 "transient"
+leaf fn 11 "vs.core/num-zero?"
+leaf fn 12 "persistent!"
+leaf fn 13 "vs.core/num-dec"
+leaf fn 14 "eve.retire/NIL"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "identity"
+leaf fn 18 "\x02:map-node"
+leaf fn 19 "\x02:set-node"
+leaf fn 20 "vs.core/rt-conj-door"
+leaf fn 21 "vs.core/prog--conj!--2"
+leaf fn 22 "vector?"
+leaf fn 23 "map?"
+leaf fn 24 "record?"
+leaf fn 25 "meta"
+leaf fn 26 "vs.core/num-add"
+leaf fn 27 "\x02:val"
+leaf fn 28 "conj"
 inline eve.hamt-util/popcount32
 inline eve.retire/bit-pos
 inline eve.retire/inline-pointer
@@ -63,4 +60,4 @@ inline eve.retire/u32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.mem/scan-free
 source vendor/eve/src/eve/mem.cljc
 span sha256:d2f7ec939b23dc5d12fd759d6c8f49aa8669dbde52c5dd35c85252d6d1159263 1245
 module meta meta.wasm sha256:e0dc350e85f5829d74cdb18aa6962bb3c8fad84b866d41e3e18df7b1b952fb10 989 kind=0
-module fn fn.wasm sha256:7a132156898c448d261e802852a8bab757730c08009693331513428f0c7efe32 2834 kind=1 arity=67
+module fn fn.wasm sha256:5902e64e8bc5fd394da3da46508c20db650dfbbb35809d50ec7b1b9fe9c80e85 2377 kind=1 arity=67
 leaf meta 0 "eve.mem/scan-free"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,9 +25,8 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/num-bnot"
-leaf fn 3 "vs.core/num-inc"
-leaf fn 4 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-lt"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

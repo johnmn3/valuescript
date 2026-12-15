@@ -3,7 +3,7 @@ name eve.jlog/rebuild-header!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:df8c9de30503478d9b22f2552258ef12a1f0f981ef9fa2482a279e7fd7ab559f 694
 module meta meta.wasm sha256:9c2a7d3a3fba474c9025da5082d515ff0ea45da6878da2b324643a06b05ed7ef 1096 kind=0
-module fn fn.wasm sha256:e9eda322c3d87dc93cf917005e4b3eabe7557393f7b33c67622fe42599aca501 4382 kind=1 arity=66
+module fn fn.wasm sha256:95f8dbf0b97c00bfd0c3a0079a8a5f9e3281a355da4f8c4a8b7e7a00a1c41bc7 6288 kind=1 arity=66
 leaf meta 0 "eve.jlog/rebuild-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,31 +27,30 @@ leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
 leaf fn 3 "\x02:mask"
 leaf fn 4 "\x02:n"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "seq?"
-leaf fn 8 "seq-to-map-for-destructuring"
-leaf fn 9 "eve.jlog/STATE_BASE"
-leaf fn 10 "lookup-value"
-leaf fn 11 "vs.core/num-mul"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "vs.core/num-sub"
-leaf fn 14 "vs.core/num-bnot"
-leaf fn 15 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 16 "vs.core/rt-ptc-call3"
-leaf fn 17 "\x02:s"
-leaf fn 18 "vs.core/num-inc"
-leaf fn 19 "eve.jlog/STRIPE_BASE"
-leaf fn 20 "eve.jlog/STRIPE_STRIDE"
-leaf fn 21 "eve.jlog/H_DURABLE"
-leaf fn 22 "\x02:data-off"
-leaf fn 23 "eve.mem/sync-region!"
-leaf fn 24 "vs.core/num-uint"
-leaf fn 25 "vs.core/num-long"
+leaf fn 5 "seq?"
+leaf fn 6 "seq-to-map-for-destructuring"
+leaf fn 7 "eve.jlog/STATE_BASE"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 14 "vs.core/rt-ptc-call3"
+leaf fn 15 "\x02:s"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "eve.jlog/STRIPE_BASE"
+leaf fn 18 "eve.jlog/STRIPE_STRIDE"
+leaf fn 19 "eve.jlog/H_DURABLE"
+leaf fn 20 "\x02:data-off"
+leaf fn 21 "eve.mem/sync-region!"
+leaf fn 22 "vs.core/num-sub"
+leaf fn 23 "vs.core/num-uint"
+leaf fn 24 "vs.core/num-long"
 inline eve.int32/i32
 inline eve.jlog/sowner-off
 inline eve.jlog/sstate-off
 inline eve.jlog/tail-off
 inline eve.mem/-store-i32!
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

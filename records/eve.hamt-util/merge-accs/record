@@ -3,7 +3,7 @@ name eve.hamt-util/merge-accs
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:77bb713193528b514cf71a4a311e1c2fc9286f676ffed7198e660153c7dec6fc 717
 module meta meta.wasm sha256:63eaf8271cc51eae4c076bb3222808bdd7820c45a9a82c42ac6393689470d413 836 kind=0
-module fn fn.wasm sha256:326f0fd74c9dc9f3372ae1ff7213a01ccccf07bb186c6f46ac5b8af0f7426d2a 37341 kind=1 arity=67
+module fn fn.wasm sha256:a8df1869e4d987e944a2f4b87127fd59d7848220136865e9de2d2841e613fef8 31843 kind=1 arity=67
 leaf meta 0 "eve.hamt-util/merge-accs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,26 +25,26 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-nth-door"
 leaf fn 2 "vs.core/prog--nth--2"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "eve.hamt-util/xxh3-secret"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.core/rt-scope-open-mark"
-leaf fn 7 "vs.core/num-double"
-leaf fn 8 "aget"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "vs.core/num-mul"
-leaf fn 11 "nth"
-leaf fn 12 "identity"
-leaf fn 13 "vs.core/rt-vec-lit"
-leaf fn 14 "eve.hamt-util/mul128"
-leaf fn 15 "eve.hamt-util/u32-range"
-leaf fn 16 "vs.core/num-ge"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "eve.hamt-util/xxh3-avalanche"
-leaf fn 19 "vs.core/num-long"
+leaf fn 3 "eve.hamt-util/xxh3-secret"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "nth"
+leaf fn 10 "identity"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "eve.hamt-util/mul128"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "eve.hamt-util/u32-range"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "eve.hamt-util/xxh3-avalanche"
+leaf fn 18 "vs.core/num-long"
+leaf fn 19 "vs.core/num-mul"
 inline eve.hamt-util/add64
 inline eve.hamt-util/mul128-fold64
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

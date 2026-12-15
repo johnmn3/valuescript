@@ -3,7 +3,7 @@ name eve.net.u64/mul
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:cba11a59f063001d70ac2da752f22a59208fda0aa6fd610037740bdd2375955b 158
 module meta meta.wasm sha256:f0c5853d8873f6ed50cbd6bdf73a269a4a0cffc372c89f39a6b121c915bed995 844 kind=0
-module fn fn.wasm sha256:ee3aaea6c8443cb6823757cf06afee11010ef6df37760eda081fb4cb46073823 1348 kind=1 arity=66
+module fn fn.wasm sha256:bc0ae6e56c31f1b784439c64e488c37e12a6a380761e910c6ce86c9e2a5e27aa 1356 kind=1 arity=66
 leaf meta 0 "eve.net.u64/mul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 8 "second"
 inline eve.net.u64/mul32
 inline eve.net.u64/u32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

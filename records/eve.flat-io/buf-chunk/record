@@ -3,7 +3,7 @@ name eve.flat-io/buf-chunk
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:5f4c07608d16d5a96360dfd6655323952c73a75dd20864c247e27a9e5652d701 192
 module meta meta.wasm sha256:cf8f475c4b9083ebd95c6674921c1a95444abf97cbdb94af5f47c33a3eba32a2 871 kind=0
-module fn fn.wasm sha256:cae334ba6cf9740b46652132a4c62ad6b1bdf8dc9587f7e54d90ced814dfef10 2412 kind=1 arity=66
+module fn fn.wasm sha256:5637b1e047da97a9560b4a3f9dc0c1b4f3659b5e1a7d89e1b95b1abf379135df 2486 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,14 +29,12 @@ leaf fn 3 "deref"
 leaf fn 4 "byte-array"
 leaf fn 5 "vs.core/rt-scope-open-mark"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/num-double"
-leaf fn 9 "aget"
-leaf fn 10 "aset"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "vs.core/rt-drop-own"
-leaf fn 13 "binary"
-leaf fn 14 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-double"
+leaf fn 8 "aget"
+leaf fn 9 "aset"
+leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 11 "binary"
+leaf fn 12 "vs.core/num-lt"
 inline eve.encoding/arraycopy
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

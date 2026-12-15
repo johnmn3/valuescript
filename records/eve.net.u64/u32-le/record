@@ -3,7 +3,7 @@ name eve.net.u64/u32-le
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:158f28c5aceaeaaf7145e00016e11d7e3914694148a982baa5ef1e3ff55dab9d 104
 module meta meta.wasm sha256:54b9306f49178bace51235553fb0d1d3aa232180d83ce75e47e1bab52a112a02 852 kind=0
-module fn fn.wasm sha256:db8280c4129ad9fc6ea78a827e941aff3b27fe3878f741dcf368dba72162a3e3 1136 kind=1 arity=66
+module fn fn.wasm sha256:1349d217cdcf47008d76f28c2daeac55da70387964d8128a552370539ac32dba 1144 kind=1 arity=66
 leaf meta 0 "eve.net.u64/u32-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 13 "vs.core/num-mul"
 leaf fn 14 "vs.core/num-add"
 inline eve.net.bytes/read-u32le
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

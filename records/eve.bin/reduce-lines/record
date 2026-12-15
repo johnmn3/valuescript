@@ -3,7 +3,7 @@ name eve.bin/reduce-lines
 source vendor/eve/src/eve/bin.cljc
 span sha256:dacf319327b45227372d3facb10da89ca49bc765f52ba70aed1566e08bf8701f 563
 module meta meta.wasm sha256:cea7d306688a82b92a110c769e33532ec98f3d8e228f92f3f697dad345c49851 1015 kind=0
-module fn fn.wasm sha256:9368ea52c9ee17b8065a138d1fe834a45285dabefb3a78498dfaba0c48b8311d 15367 kind=1 arity=67
+module fn fn.wasm sha256:e0b3a330b291e4bb0c3e86231f3d3d2740f2275dbeb10de05c33107766906d6b 11275 kind=1 arity=67
 leaf meta 0 "eve.bin/reduce-lines"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,27 +43,21 @@ leaf fn 12 "vs.core/rt-nth-door"
 leaf fn 13 "vs.core/prog--nth--2"
 leaf fn 14 "vs.core/num-long"
 leaf fn 15 "\x02:n"
-leaf fn 16 "vs.core/num-add"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "vs.core/rt-scope-open-mark"
-leaf fn 20 "vs.core/num-double"
-leaf fn 21 "aget"
-leaf fn 22 "vs.core/num-bnot"
-leaf fn 23 "=="
-leaf fn 24 "vs.core/num-inc"
-leaf fn 25 "vs.core/num-ulong"
-leaf fn 26 "\x02:sio"
-leaf fn 27 "\x02:blk"
-leaf fn 28 "\x02:pin"
-leaf fn 29 "eve.bin/Bin--vs-shape"
-leaf fn 30 "vs.core/rt-struct-alloc-t"
-leaf fn 31 "vs.core/rt-struct-set-mut"
-leaf fn 32 "reduced?"
-leaf fn 33 "deref"
+leaf fn 16 "vs.core/rt-scope-open-mark"
+leaf fn 17 "vs.core/num-double"
+leaf fn 18 "aget"
+leaf fn 19 "vs.core/num-bnot"
+leaf fn 20 "\x02:sio"
+leaf fn 21 "\x02:blk"
+leaf fn 22 "\x02:pin"
+leaf fn 23 "eve.bin/Bin--vs-shape"
+leaf fn 24 "vs.core/rt-struct-alloc-t"
+leaf fn 25 "vs.core/rt-struct-set-mut"
+leaf fn 26 "reduced?"
+leaf fn 27 "deref"
 inline eve.bin/line-at
 inline eve.bin/line-end
 inline eve.bin/line-next
 inline eve.bin/run
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

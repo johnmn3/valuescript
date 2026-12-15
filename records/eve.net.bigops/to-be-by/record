@@ -3,7 +3,7 @@ name eve.net.bigops/to-be-by
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:89672b989f8d476c00986033ea614dcfcfb514804370d9512e1335db90f207e7 354
 module meta meta.wasm sha256:107924d9a2e780faa2f0b24d4730eac49644cbd316f13cc2d02210ae2af87bed 942 kind=0
-module fn fn.wasm sha256:0a0d29e2ec9ab48bdd43505981cbc5175606927fdc607eb3680200e3ac522198 2085 kind=1 arity=68
+module fn fn.wasm sha256:98fba80d696d0e50f02f88387cb84b0b851907247573a317398dac22847e2e5a 1955 kind=1 arity=68
 leaf meta 0 "eve.net.bigops/to-be-by"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,11 +31,11 @@ leaf fn 3 "vs.core/rt-get-door"
 leaf fn 4 "vs.core/prog--get--2"
 leaf fn 5 "\x02:mod"
 leaf fn 6 "\x02:quot"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-dec"
-leaf fn 9 "repeat"
-leaf fn 10 "vec"
-leaf fn 11 "assoc"
+leaf fn 7 "repeat"
+leaf fn 8 "vec"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "assoc"
+leaf fn 11 "vs.core/num-dec"
 leaf fn 12 "vs.core/num-neg?"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

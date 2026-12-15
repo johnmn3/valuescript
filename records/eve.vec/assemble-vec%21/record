@@ -3,7 +3,7 @@ name eve.vec/assemble-vec!
 source vendor/eve/src/eve/vec.cljc
 span sha256:3e2c5d98dcb1277db92b37ccefe19fdf671a3f58254bf85416b8f0d50873657e 1198
 module meta meta.wasm sha256:c228739cd01e81cc52a9cfa569d6e9b9efe4e81249add892bd6e23287f10b8b0 1018 kind=0
-module fn fn.wasm sha256:6cdf684419576431d87f26fbaaed36684e439be3cd41242672e336755fa6e67f 2520 kind=1 arity=66
+module fn fn.wasm sha256:6cdf527996881486e7e09ab0be6d41f00cba34bdfa83aca8df6ae27f6dac0c00 2315 kind=1 arity=66
 leaf meta 0 "eve.vec/assemble-vec!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,19 +33,17 @@ leaf fn 6 "eve.vec/write-vec-header!"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "eve.vec/NODE_SIZE"
 leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/num-dec"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "subvec"
-leaf fn 13 "empty?"
-leaf fn 14 "clo-8605dcd40a4357da"
-leaf fn 15 "partition-all"
-leaf fn 16 "mapv"
-leaf fn 17 "vs.core/num-le"
-leaf fn 18 "clo-b1db1de84008c46c"
-leaf fn 19 "vs.core/num-add"
-leaf fn 20 "identity"
-leaf fn 21 "nth"
-leaf fn 22 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "subvec"
+leaf fn 12 "empty?"
+leaf fn 13 "clo-8605dcd40a4357da"
+leaf fn 14 "partition-all"
+leaf fn 15 "mapv"
+leaf fn 16 "vs.core/num-le"
+leaf fn 17 "clo-b1db1de84008c46c"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "identity"
+leaf fn 20 "nth"
 inline eve.vec/tail-offset-calc
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

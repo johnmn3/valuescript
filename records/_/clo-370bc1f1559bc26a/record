@@ -2,7 +2,7 @@ vs-record 1
 name clo-370bc1f1559bc26a
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
-module clo-370bc1f1559bc26a clo-370bc1f1559bc26a.wasm sha256:223c364c235d7fa9f46baa447747933223e23c41e416befdb9354665c10517d4 3936 kind=1 cid=clo-370bc1f1559bc26a capc=0 argc=1 arity=65
+module clo-370bc1f1559bc26a clo-370bc1f1559bc26a.wasm sha256:bfe15b5c34fef5e050b455c7784a93a7587711a237d9f2a4ee09b9d1d8df5074 3459 kind=1 cid=clo-370bc1f1559bc26a capc=0 argc=1 arity=65
 leaf clo-370bc1f1559bc26a 0 "transient"
 leaf clo-370bc1f1559bc26a 1 "vs.core/rt-indexed?"
 leaf clo-370bc1f1559bc26a 2 "vs.core/rt-count-raw"
@@ -15,13 +15,10 @@ leaf clo-370bc1f1559bc26a 8 "vs.core/rt-conj-door"
 leaf clo-370bc1f1559bc26a 9 "vs.core/prog--conj!--2"
 leaf clo-370bc1f1559bc26a 10 "reduced?"
 leaf clo-370bc1f1559bc26a 11 "unreduced"
-leaf clo-370bc1f1559bc26a 12 "vs.core/num-inc"
-leaf clo-370bc1f1559bc26a 13 "vs.core/rt-range-parts"
-leaf clo-370bc1f1559bc26a 14 "vs.core/num-mul"
-leaf clo-370bc1f1559bc26a 15 "vs.core/num-add"
-leaf clo-370bc1f1559bc26a 16 "seq"
-leaf clo-370bc1f1559bc26a 17 "first"
-leaf clo-370bc1f1559bc26a 18 "next"
-leaf clo-370bc1f1559bc26a 19 "persistent!"
+leaf clo-370bc1f1559bc26a 12 "vs.core/rt-range-parts"
+leaf clo-370bc1f1559bc26a 13 "seq"
+leaf clo-370bc1f1559bc26a 14 "first"
+leaf clo-370bc1f1559bc26a 15 "next"
+leaf clo-370bc1f1559bc26a 16 "persistent!"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

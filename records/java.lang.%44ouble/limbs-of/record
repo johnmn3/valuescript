@@ -11,5 +11,8 @@ leaf fn 4 "less-than"
 leaf fn 5 "values-not-equal"
 leaf fn 6 "conj"
 leaf fn 7 "vs.core/rt-supersede"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Double/limbs-of" ["m"] [1 :loop [["m'1" [2 :var "m"]] ["acc" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom ="] [6 :if [7 :any "no-axiom empty?"] [8 :any "vector-items"] [9 :var "acc"]] [10 :let "q" [11 :call "java.lang.Number/floor-num" [12 :call "/" [13 :var "m'1"] [14 :const 65536]]] [15 :recur [16 :var "q"] [17 :any "conj-receiver"]]]]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

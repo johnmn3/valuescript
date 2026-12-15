@@ -3,7 +3,7 @@ name eve.mem/imr-bitmap-free!
 source vendor/eve/src/eve/mem.cljc
 span sha256:a9012617b7c423148b06bcc51a0ecd5e97d1bdceca9e1c0846f16bd9432fd7ea 799
 module meta meta.wasm sha256:9080fd6bb22b8c6491a0a0ce0e140aa3f42b1718694d02cb7e1df4f83f3e1569 990 kind=0
-module fn fn.wasm sha256:65c8a6f12cff4da46dffbe0c87422ce9581ffe8d44db646b7f2cc4654b167cdd 2958 kind=1 arity=67
+module fn fn.wasm sha256:fe21dec9d0cff222fab0b39d36b2229a8e5bb5e9671a347d26009aa203883655 2563 kind=1 arity=67
 leaf meta 0 "eve.mem/imr-bitmap-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,18 +23,17 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 4 "vs.core/rt-ptc-call2"
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 7 "vs.core/rt-ptc-fn"
-leaf fn 8 "vs.core/rt-vec-lit"
-leaf fn 9 "apply"
-leaf fn 10 "=="
+leaf fn 0 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-ptc-call2"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 5 "vs.core/rt-ptc-fn"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "apply"
+leaf fn 8 "=="
+leaf fn 9 "vs.core/num-add"
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

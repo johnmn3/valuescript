@@ -3,7 +3,7 @@ name eve.mem/IMemRegion--vs-fn
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
 order 1000000
-module fn fn.wasm sha256:c680f3708a12867694e58b4cbff314d9d6c68716989944e06a03222aada6935e 5668 kind=1 arity=66
+module fn fn.wasm sha256:908cabbe803bcf7661d7bc1f6f46ed9923b65ccf06758de42a058f4690f00908 5676 kind=1 arity=66
 leaf fn 0 "eve.mem/IMemRegion"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,4 +74,4 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

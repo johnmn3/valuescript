@@ -3,7 +3,7 @@ name eve.tally/kv-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:ff3fe093794758bc7dfc58ad6cd9b44a484abb27e39124d4f18ba19c65dc897c 449
 module meta meta.wasm sha256:adfe52dc73661b334786209cdbbd815b5cd1eecdd5916ef4710b2ee05e215bc1 989 kind=0
-module fn fn.wasm sha256:c2388847f228eb9303187da99f01433778d0bb1d7c8ff35ef4234f2b0d7fd343 13464 kind=1 arity=69
+module fn fn.wasm sha256:6f7ffa432b2c3ba5b20860352ebce3f5e36c7ddcf37660a9bbfd3db46ba00356 17166 kind=1 arity=69
 leaf meta 0 "eve.tally/kv-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,18 +34,16 @@ leaf fn 4 "transient"
 leaf fn 5 "persistent!"
 leaf fn 6 "number?"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-mul"
+leaf fn 8 "mmap/i32"
 leaf fn 9 "vs.core/num-add"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 14 "eve.tally/value-ref"
-leaf fn 15 "vs.core/num-inc"
-leaf fn 16 "vs.core/rt-conj-door"
-leaf fn 17 "vs.core/prog--conj!--2"
-leaf fn 18 "conj"
-leaf fn 19 "vs.core/num-ge"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 13 "eve.tally/value-ref"
+leaf fn 14 "vs.core/rt-conj-door"
+leaf fn 15 "vs.core/prog--conj!--2"
+leaf fn 16 "conj"
+leaf fn 17 "vs.core/num-ge"
 inline eve.slab-io/read-i32
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

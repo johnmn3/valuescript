@@ -3,7 +3,7 @@ name eve.atom/guard-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:29844fd1f36f0da688e20179e859e0581b6f74197dd6c8219de6844d138ac3d5 1183
 order 1
-module fn fn.wasm sha256:c33a91f7a7dd7010dcf26d4acb38c1de70583d58ed236dc35a3e8e2813eaf842 15623 kind=1 arity=66
+module fn fn.wasm sha256:a359893e16a637997c9dc8c0f9beed774a6e879280a25de376c54792fae5962a 15631 kind=1 arity=66
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:root-r"
@@ -99,4 +99,4 @@ leaf fn 91 "vs.core/rt-struct-set-mut"
 leaf fn 92 "eve.guard/LazyColl--vs-shape"
 leaf fn 93 "\x02:vs-lay--1183633495"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

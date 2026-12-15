@@ -15,5 +15,8 @@ leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "throw-error"
 leaf fn 10 "Array index out of range: "
 leaf fn 11 "java.lang.ArrayIndexOutOfBoundsException"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.Arrays/-range-check" ["n" "from" "to"] [1 :if [2 :any "no-axiom >"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :if [7 :any "no-axiom <"] [8 :call "java.util.Arrays/-aioobe" [9 :var "from"]] [10 :if [11 :any "no-axiom >"] [12 :call "java.util.Arrays/-aioobe" [13 :var "to"]] [14 :const nil]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

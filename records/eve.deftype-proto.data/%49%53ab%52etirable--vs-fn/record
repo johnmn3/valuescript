@@ -3,7 +3,7 @@ name eve.deftype-proto.data/ISabRetirable--vs-fn
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:c44e597bd4c6e68af85dc498a27bda90e64d705c2d148d5c8ba32d1c82c9024a 85
 order 1000000
-module fn fn.wasm sha256:543ca275923f579fc2895a29d09622f6ae15db8393c6809e462d53af4d53c148 5722 kind=1 arity=66
+module fn fn.wasm sha256:6e53bf014f50ae81578c4f71aa2f391a829e23465b329541c15d3c6892d3cd65 5730 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/ISabRetirable"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,4 +74,4 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

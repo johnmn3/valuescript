@@ -3,7 +3,7 @@ name eve.tally/cache+
 source vendor/eve/src/eve/tally.cljc
 span sha256:b6c51fa26cf2567268ddfe8f1735b21a65328927be9f9e9d9b111038ba03bbfc 770
 module meta meta.wasm sha256:e2d79babbbbde6fa8143fe989a3c4d325ce54e09d3caafd183c92b6b0cfc0edb 1338 kind=0
-module fn fn.wasm sha256:33f47066533ef08fb937a7bbda5579b38c47f37b0e83673a1b1ad522a2fc0f7d 2886 kind=1 arity=67
+module fn fn.wasm sha256:aff619de0405ac61c5ab6bc3372d8e8b638c65b62791b4c006b06fb425966664 2877 kind=1 arity=67
 leaf meta 0 "eve.tally/cache+"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,14 +40,13 @@ leaf fn 12 "lookup-value"
 leaf fn 13 "=="
 leaf fn 14 "vs.core/num-long"
 leaf fn 15 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 16 "vs.core/num-ulong"
-leaf fn 17 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "eve.deftype-proto.alloc/allocated?"
-leaf fn 20 "\x02:leaf"
-leaf fn 21 "vs.core/rt-vec-lit"
-leaf fn 22 "conj"
+leaf fn 16 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "eve.deftype-proto.alloc/allocated?"
+leaf fn 19 "\x02:leaf"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "conj"
 inline eve.slab-io/region-load-i32
 inline eve.tally/live?
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

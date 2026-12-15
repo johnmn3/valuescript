@@ -3,7 +3,7 @@ name eve.jlog/body-old
 source vendor/eve/src/eve/jlog.cljc
 span sha256:c9205c4b3dfb7125fafa765794937ba2aa964c3789a71838c1ae4602a9a1d35e 141
 module meta meta.wasm sha256:24325c1939b273b79a74c5174f7c17184627ef95771822e4b31b9003b8cb5eec 947 kind=0
-module fn fn.wasm sha256:788828b19ad0ebde1381b2942b4ff1ab0d7f40d223fb24b7d0eb07d97d53fed8 2574 kind=1 arity=65
+module fn fn.wasm sha256:6b2eec479456024a7b4ca3cc9e94bf1dae09034babbb185ce7a6a76ab1851775 2299 kind=1 arity=65
 leaf meta 0 "eve.jlog/body-old"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,10 +27,7 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "aget"
 leaf fn 2 "vs.core/rt-long-of"
-leaf fn 3 "vs.core/num-bor"
-leaf fn 4 "vs.core/num-uint"
-leaf fn 5 "vs.core/num-long"
-leaf fn 6 "vs.core/num-bnot"
+leaf fn 3 "vs.core/num-bnot"
 inline eve.jlog/get-i32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

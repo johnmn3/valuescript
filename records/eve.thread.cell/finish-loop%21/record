@@ -3,7 +3,7 @@ name eve.thread.cell/finish-loop!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:93f5d76782578d6a69c104d4293a870a65b0cae40e136e8b49b7766e48046740 712
 module meta meta.wasm sha256:a2a3e4091a6228ecf836812d06b1e7683d493534b096a27b868d4b63a0af08d1 1259 kind=0
-module fn fn.wasm sha256:9155f22c97bbf4c10692a877633e5ef47abd9c2fdff5e811c5f7ddf2ead3f96a 4230 kind=1 arity=64
+module fn fn.wasm sha256:bca9d3b0a90d9b6cea95b483d0494a1ec6b343f7e1d778ccc72020c8fd261ca7 3944 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/finish-loop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,21 +51,20 @@ leaf fn 26 "vs.base.thread/worker-id*"
 leaf fn 27 "eve.thread-host/selves"
 leaf fn 28 "eve.thread-host/window"
 leaf fn 29 "mmap/add-i32!"
-leaf fn 30 "vs.core/num-inc"
-leaf fn 31 "eve.thread-host/registry"
-leaf fn 32 "\x02:queue"
-leaf fn 33 "atom"
-leaf fn 34 "\x02:starter"
-leaf fn 35 "vs.core/rt-kvmap-own"
-leaf fn 36 "conj"
-leaf fn 37 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 38 "vs.core/num-mul"
-leaf fn 39 "vs.core/num-add"
-leaf fn 40 "mmap/notify!"
-leaf fn 41 "vs.core/rt-drop-own"
-leaf fn 42 "next"
+leaf fn 30 "eve.thread-host/registry"
+leaf fn 31 "\x02:queue"
+leaf fn 32 "atom"
+leaf fn 33 "\x02:starter"
+leaf fn 34 "vs.core/rt-kvmap-own"
+leaf fn 35 "conj"
+leaf fn 36 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 37 "vs.core/num-mul"
+leaf fn 38 "vs.core/num-add"
+leaf fn 39 "mmap/notify!"
+leaf fn 40 "vs.core/rt-drop-own"
+leaf fn 41 "next"
 inline eve.thread-host/self
 inline eve.thread-host/send!
 inline eve.thread.cell/st
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

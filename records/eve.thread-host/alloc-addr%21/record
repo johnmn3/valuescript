@@ -3,7 +3,7 @@ name eve.thread-host/alloc-addr!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:ef90df7b629b9f676c0fde701fdd1d1ec1dc30b00db4ad7ff4bcc30b8511c772 53
 module meta meta.wasm sha256:7a9fe7cf40a5b65e6cef34ea6d8bbcc53c54682d901c98f19fd038051c1e958e 790 kind=0
-module fn fn.wasm sha256:4c5b6b287000b21437b2ca696b8989b8513e15882180389afb3b47734d21d0a9 809 kind=1 arity=64
+module fn fn.wasm sha256:5ae233a3c17c8e5a9ba18a4998ea8878a2d64f9e1e2eef9d6840cd9483e6581c 727 kind=1 arity=64
 leaf meta 0 "eve.thread-host/alloc-addr!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,6 +23,5 @@ leaf fn 0 "eve.thread-host/window"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mmap/add-i32!"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-inc"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

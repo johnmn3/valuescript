@@ -3,7 +3,7 @@ name eve.set/hamt-find
 source vendor/eve/src/eve/set.cljc
 span sha256:81649412b9f207867a49273498bd831bb4e55b862cc9be31e474ea3aa0d812be 1373
 module meta meta.wasm sha256:44678b96d301d7014f0d3860364858e1c8b18f971c2cc997e02d0647d840506d 846 kind=0
-module fn fn.wasm sha256:f4ba7c85d5f985670c6c268f713dc7176b88462b00fa2acd4bdb3d5cbef94f52 62001 kind=1 arity=69
+module fn fn.wasm sha256:43db24421b7cbdc4a088fbd0b5bf54880cfede4105e8f2c83a80edafa4a9df81 62878 kind=1 arity=69
 leaf meta 0 "eve.set/hamt-find"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,32 +30,27 @@ leaf fn 2 "=="
 leaf fn 3 "number?"
 leaf fn 4 "vs.core/num-bnot"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "mmap/u8"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 10 "vs.core/num-int"
-leaf fn 11 "vs.core/num-equals"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "mmap/i32"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 15 "vs.core/num-long"
-leaf fn 16 "vs.core/num-ulong"
-leaf fn 17 "eve.set/NODE_HEADER_SIZE"
-leaf fn 18 "vs.core/num-dec"
-leaf fn 19 "vs.core/num-sub"
-leaf fn 20 "eve.set/SHIFT_STEP"
-leaf fn 21 "vs.core/num-inc"
-leaf fn 22 "alength"
-leaf fn 23 "vs.core/rt-scope-open-mark"
-leaf fn 24 "vs.core/num-ge"
-leaf fn 25 "aget"
-leaf fn 26 "vs.core/rt-long-of"
-leaf fn 27 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 28 "vs.core/num-double"
-leaf fn 29 "vs.core/num-not-equals"
-leaf fn 30 "boolean"
-leaf fn 31 "eve.set/COLLISION_HEADER_SIZE"
+leaf fn 6 "mmap/u8"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 8 "vs.core/num-int"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "mmap/load-i32"
+leaf fn 11 "mmap/i32"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "eve.set/NODE_HEADER_SIZE"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "eve.set/SHIFT_STEP"
+leaf fn 17 "alength"
+leaf fn 18 "vs.core/rt-scope-open-mark"
+leaf fn 19 "aget"
+leaf fn 20 "vs.core/rt-long-of"
+leaf fn 21 "vs.core/num-ge"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 23 "vs.core/num-double"
+leaf fn 24 "vs.core/num-not-equals"
+leaf fn 25 "boolean"
+leaf fn 26 "eve.set/COLLISION_HEADER_SIZE"
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
 inline eve.hamt-util/node-bit
@@ -65,4 +60,4 @@ inline eve.set/values-start-off
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

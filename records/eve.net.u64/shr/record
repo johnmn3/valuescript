@@ -3,7 +3,7 @@ name eve.net.u64/shr
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:87f6f745aaf028ac7a89b43af24a0883620b4ee1d3107c2b5024a913a04bc96c 239
 module meta meta.wasm sha256:56a7a6f8a9eb17a44e1882b3f1022fa710c088dfbd15180e95fe1e3f5a6eb03b 835 kind=0
-module fn fn.wasm sha256:dd2436dc87e0b7f5b3e5c5cc31bd3e672ba6e0b846c7ab9563f133e8f1006bf7 2809 kind=1 arity=66
+module fn fn.wasm sha256:cd4aec99eaaae9e410f6fa51259668d8a80a8143330de6e400089ec7a6676dc5 2511 kind=1 arity=66
 leaf meta 0 "eve.net.u64/shr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,14 +33,14 @@ leaf fn 6 "vs.core/prog--nth--2"
 leaf fn 7 "vs.core/num-quot"
 leaf fn 8 "identity"
 leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-sub"
-leaf fn 11 "vs.core/num-mod"
-leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "eve.net.u64/TWO32"
-leaf fn 15 "vs.core/num-zero?"
-leaf fn 16 "vs.core/num-lt"
+leaf fn 10 "vs.core/num-mod"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "eve.net.u64/TWO32"
+leaf fn 14 "vs.core/num-zero?"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-sub"
 inline eve.net.u64/shl32
 inline eve.net.u64/u32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

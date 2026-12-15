@@ -3,7 +3,7 @@ name eve.mem/IHostAtomics--vs-fn
 source vendor/eve/src/eve/mem.cljc
 span sha256:fe8c20b794987afce6e6b725d6238d9067921685ef15c6486b5092e8ba39acf4 666
 order 1000000
-module fn fn.wasm sha256:4c7c2a1d570ea99187f9df23370456af65179660e831bc5891c6fec00c0fc21b 5674 kind=1 arity=66
+module fn fn.wasm sha256:146c394181c74c88dc6a3676aa39a3c1d35f9890211ebcdfe09b38c7055780f7 5682 kind=1 arity=66
 leaf fn 0 "eve.mem/IHostAtomics"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,4 +74,4 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

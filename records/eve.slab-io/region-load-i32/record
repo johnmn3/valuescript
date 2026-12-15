@@ -3,7 +3,7 @@ name eve.slab-io/region-load-i32
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:cedc2cb7eadcf59a1adc8ae87eca637beb3ff1bec1a1f1179784288621decd88 161
 module meta meta.wasm sha256:0b45e0fcd3f48ae191dff6a5703ccec3d40ea0768903e99c3db15b6be95242f5 761 kind=0
-module fn fn.wasm sha256:975faccd3d1f138e81749b4971c106fae00a3547e6147f69553c042ce42a9b92 1713 kind=1 arity=66
+module fn fn.wasm sha256:465e54b036ba0e6b808b90eb9331adec87404265e0e6b4e727bac3d6af5e1ff6 1619 kind=1 arity=66
 leaf meta 0 "eve.slab-io/region-load-i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,10 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "mmap/load-i32"
-leaf fn 4 "mmap/i32"
-leaf fn 5 "eve.mem/-load-i32"
+leaf fn 2 "mmap/load-i32"
+leaf fn 3 "mmap/i32"
+leaf fn 4 "eve.mem/-load-i32"
+leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/num-bnot"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

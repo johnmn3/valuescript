@@ -3,7 +3,7 @@ name eve.thread-host/parallelism
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:f44536c435631ccf429f30bab3f00d789220ae835b06ab88b54df5b235cf4a59 64
 module meta meta.wasm sha256:68466071d3ee85f7c7bf72141ebf4784b60ca6b19d1eeb3e21449f83d561bfa6 730 kind=0
-module fn fn.wasm sha256:4c21415f92bf2ba5dae6706ba826d99ede6d0701b1f97309f7d448a4fc922914 704 kind=1 arity=64
+module fn fn.wasm sha256:bb54bff3457854d7321b17d2e9957ca656f25a69ddb330f52121d6510839d320 712 kind=1 arity=64
 leaf meta 0 "eve.thread-host/parallelism"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf fn 2 "vs.core/num-inc"
 inline eve.thread-host/mesh?
 inline vs.base.thread/mesh-pool-size
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

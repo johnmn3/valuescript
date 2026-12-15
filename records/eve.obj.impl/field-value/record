@@ -3,7 +3,7 @@ name eve.obj.impl/field-value
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:9cc4a67ccf0fe0a03662bb453ce01ed6d85feceaab9f9092ac3effccfc6dd0d2 237
 module meta meta.wasm sha256:069ebec9fe8f0424cabfc26af9e9a03b217ec6f850887487ec0f1af9e1e3b133 773 kind=0
-module fn fn.wasm sha256:8235fcd6e42545379bf397d557d51bca8120a494c46894a31ac71add51e3b173 1043 kind=1 arity=67
+module fn fn.wasm sha256:5b3c1ba2c70cad632ea071b1b016c32295ab712428f94fa4aed79a62430f160c 1051 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/field-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 8 "\x02:type"
 leaf fn 9 "eve.obj.impl/read-field"
 inline eve.obj.impl/-obj-parts
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

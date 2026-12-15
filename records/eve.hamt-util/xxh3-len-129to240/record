@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-len-129to240
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:178ead10b71de85439898810c635397b9ce7a2e97517d829b7960bf3a9a30ba7 943
 module meta meta.wasm sha256:0eb926d2bd28e71dd524ffbba2f9c3e9d85b70feea3c8fe5fb85ccf9048600d4 830 kind=0
-module fn fn.wasm sha256:6e060468dc7ccf257fd75b3d42f7b9a6d7380e79d7081fb1a91f0dd6b40c96c5 7419 kind=1 arity=66
+module fn fn.wasm sha256:48353ccbb9ac159ce44c21f92ed2957576876b47cbdafcb0143442552ff043f3 6815 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-129to240"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,10 +30,10 @@ leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "eve.hamt-util/mix32b"
 leaf fn 7 "nth"
 leaf fn 8 "eve.hamt-util/xxh3-avalanche"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "eve.hamt-util/u32-range"
-leaf fn 12 "vs.core/num-ge"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.hamt-util/u32-range"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "eve.hamt-util/prime64-4"
 leaf fn 14 "eve.hamt-util/prime64-2"
 leaf fn 15 "vs.core/num-zero?"
@@ -44,4 +44,4 @@ inline eve.hamt-util/add64
 inline eve.hamt-util/mul64
 inline eve.hamt-util/neg64
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

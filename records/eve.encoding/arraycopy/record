@@ -3,7 +3,7 @@ name eve.encoding/arraycopy
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2e758ae0ae4d26b33f48771ea4cfacb155e72e6a6cf0967666b023d8dd76d895 132
 module meta meta.wasm sha256:d305d81b8defcc6b7dae33fe17b1ffcd1dff38f2e4a7431ab88230b7b41ade76 797 kind=0
-module fn fn.wasm sha256:21badbbeb700ab0ff10b5181059d944b94b3dc2fddc9c4cc8da2331fb1975712 2317 kind=1 arity=69
+module fn fn.wasm sha256:4d895425a9e96f4451a1af0e2d43602a26a4a54d6cfad0afc860f5e135604798 3034 kind=1 arity=69
 leaf meta 0 "eve.encoding/arraycopy"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,7 +28,6 @@ leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-double"
 leaf fn 4 "aget"
 leaf fn 5 "aset"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-lt"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

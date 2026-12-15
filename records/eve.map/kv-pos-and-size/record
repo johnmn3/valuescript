@@ -3,7 +3,7 @@ name eve.map/kv-pos-and-size
 source vendor/eve/src/eve/map.cljc
 span sha256:02ef8f04a9aab2a18d438c9b51e5f0e25c920b03d54de47ca01fa048d36d1cc3 362
 module meta meta.wasm sha256:dbacdd64605cc72407c8026e604aff3d2f232fd0def6e8c254f04ca7bc5f688c 962 kind=0
-module fn fn.wasm sha256:c76d5889bc136a99e2b8b95ec65077f7f90e3dcec5311a780ea22eb14af9ffbc 6389 kind=1 arity=69
+module fn fn.wasm sha256:ca129191f39a63980fd49fe6226f4fbf24e411f91b8eb58054bf3266330288ef 5221 kind=1 arity=69
 leaf meta 0 "eve.map/kv-pos-and-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,15 +29,13 @@ leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-sub"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-ulong"
-leaf fn 7 "=="
-leaf fn 8 "vs.core/num-long"
-leaf fn 9 "eve.deftype-proto.alloc/node-i32"
-leaf fn 10 "vs.core/num-inc"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-ulong"
+leaf fn 5 "=="
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "eve.deftype-proto.alloc/node-i32"
+leaf fn 8 "vs.core/num-sub"
 inline eve.map/kv-data-start-off
 inline eve.map/skip-kv-at
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

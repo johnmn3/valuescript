@@ -3,7 +3,7 @@ name eve.map/read-map-header
 source vendor/eve/src/eve/map.cljc
 span sha256:6f8cb76e4698c4770fda898ef34d59250f1606fe633c97dddbfb47cf9121fdea 242
 module meta meta.wasm sha256:ef7ebeaaa2671801319a9c5a4e94a64eed4024f6377598d06a471991d6af0213 965 kind=0
-module fn fn.wasm sha256:2f556c653407fee711f746d3c3f5e39afb4ea2eade6c23c49e7a09b5a6cbe07f 5594 kind=1 arity=66
+module fn fn.wasm sha256:31e1f092ee8b3098b9d909e6b8ed29ad76ee0b0da129e85a8c832e929a91c118 4613 kind=1 arity=66
 leaf meta 0 "eve.map/read-map-header"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,16 +29,15 @@ leaf fn 0 "eve.map/SABMAPROOT_CNT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "number?"
-leaf fn 4 "vs.core/num-mul"
+leaf fn 4 "mmap/i32"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "identity"
-leaf fn 11 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "vs.core/num-long"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "identity"
+leaf fn 10 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/num-long"
 inline eve.slab-io/read-i32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

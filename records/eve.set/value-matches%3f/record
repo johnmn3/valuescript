@@ -3,7 +3,7 @@ name eve.set/value-matches?
 source vendor/eve/src/eve/set.cljc
 span sha256:f2f0cdb0b5eab1ce47c495510be0f353b8cdbeac29a9b901ef33be7c219da563 242
 module meta meta.wasm sha256:76102a6c69b9395aa6e6f2bd32ad6c40c4a23fd3e3f329f24f126dbcce7a2bc4 919 kind=0
-module fn fn.wasm sha256:5f374c3d410f57f3c59754deedfa163cea2a7475f0bc664b2628e4717e2ef13d 9231 kind=1 arity=68
+module fn fn.wasm sha256:fd68d0bbd0be48974a57644e34c052039d2ce5762e1d0ef743e3f52a7d3528e2 8966 kind=1 arity=68
 leaf meta 0 "eve.set/value-matches?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,25 +27,23 @@ leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/load-i32"
-leaf fn 5 "mmap/i32"
-leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 7 "alength"
-leaf fn 8 "=="
+leaf fn 2 "mmap/load-i32"
+leaf fn 3 "mmap/i32"
+leaf fn 4 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 5 "alength"
+leaf fn 6 "=="
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/rt-long-of"
 leaf fn 9 "vs.core/rt-scope-open-mark"
 leaf fn 10 "vs.core/num-ge"
-leaf fn 11 "aget"
-leaf fn 12 "vs.core/rt-long-of"
-leaf fn 13 "vs.core/num-inc"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 15 "vs.core/num-double"
-leaf fn 16 "vs.core/num-not-equals"
-leaf fn 17 "vs.core/num-bnot"
-leaf fn 18 "mmap/u8"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 12 "vs.core/num-double"
+leaf fn 13 "vs.core/num-not-equals"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/u8"
 inline eve.set/bytes-length
 inline eve.slab-io/bytes-equal-at?
 inline eve.slab-io/read-i32
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

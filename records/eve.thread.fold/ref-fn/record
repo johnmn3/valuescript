@@ -3,7 +3,7 @@ name eve.thread.fold/ref-fn
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:95748e2476bcc21c1138d805ebfd928995c4a23bb6e60dbcd7d8a992b6b29ba0 89
 module meta meta.wasm sha256:0ab7f66df55af644bfbda282ae5d2eac197426b4be34c984458dc59a7f593d86 796 kind=0
-module fn fn.wasm sha256:87c2440e190b4b092cb35c54feab6e4a94c1d9f344cff6152698fa11318f1b13 2017 kind=1 arity=65
+module fn fn.wasm sha256:65b310f0460f38a89749e662c5e0ec95d7164685eb352ff023cbdc02195fd23e 2025 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/ref-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ leaf fn 27 "\x02:task-skew"
 leaf fn 28 "\x02:fn"
 inline eve.thread.task/task-fn
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

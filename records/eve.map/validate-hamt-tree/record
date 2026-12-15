@@ -3,7 +3,7 @@ name eve.map/validate-hamt-tree
 source vendor/eve/src/eve/map.cljc
 span sha256:5ed055314266aa1e9d53302b4923c5ccc46bc1c16d5237561a3ca560efe0b3c4 1348
 module meta meta.wasm sha256:cbaee6169dad8cf5c1c34efe51c1c1156ecfbea49bdbed9775b4a96b4e74ca2f 871 kind=0
-module fn fn.wasm sha256:4a9e844065451f9967ca5d9fea63f91b76f10e4192763d171667a1c3113b4e12 3363 kind=1 arity=66
+module fn fn.wasm sha256:76f70619a7cb25680fecfc4e805dc2851b66f1692be367017ff432456c8cd1ac 3146 kind=1 arity=66
 leaf meta 0 "eve.map/validate-hamt-tree"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,12 +58,11 @@ leaf fn 32 "vs.core/rt-lng-bits"
 leaf fn 33 "vs.core/rt-nth-door"
 leaf fn 34 "vs.core/prog--nth--2"
 leaf fn 35 "next"
-leaf fn 36 "vs.core/num-add"
-leaf fn 37 "eve.map/NIL_OFFSET"
-leaf fn 38 "vs.core/num-not-equals"
-leaf fn 39 "\x02:children"
-leaf fn 40 "clo-c49077d75197b70a"
-leaf fn 41 "vec"
-leaf fn 42 "reduce"
+leaf fn 36 "eve.map/NIL_OFFSET"
+leaf fn 37 "vs.core/num-not-equals"
+leaf fn 38 "\x02:children"
+leaf fn 39 "clo-c49077d75197b70a"
+leaf fn 40 "vec"
+leaf fn 41 "reduce"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

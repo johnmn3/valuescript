@@ -3,7 +3,7 @@ name eve.list/read-node-next
 source vendor/eve/src/eve/list.cljc
 span sha256:bf0cddf0cd11bd46d2aa4ddc6ab40197f89f082744b77e44539f776da90bdb5c 130
 module meta meta.wasm sha256:9c9680b7a79ce91bacf002a93e73d132e88d37573f996f2ede3afb2fcc8abbe2 848 kind=0
-module fn fn.wasm sha256:0b66f07a6abf7cc6ab489fe9b9ab67233d6b03a31585c2dc5c06950e5a88d9d8 3253 kind=1 arity=66
+module fn fn.wasm sha256:3be8eb625b2d4a57b5aa30aa31e1cb848b53e89dbba28736a4bb59409fdab00c 2756 kind=1 arity=66
 leaf meta 0 "eve.list/read-node-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,12 +26,11 @@ leaf fn 0 "eve.list/NODE_NEXT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-mul"
+leaf fn 4 "mmap/i32"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
 inline eve.slab-io/read-i32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

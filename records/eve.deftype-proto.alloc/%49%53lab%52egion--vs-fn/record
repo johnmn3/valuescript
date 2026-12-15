@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/ISlabRegion--vs-fn
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:3d7e0aa4cdde70ff8960f87a0e499b677977f671631abb6bec5e6f2c53c4d35b 313
 order 1000000
-module fn fn.wasm sha256:2c0db34a877d26df20ab0c23b2c8b07e5764169fc58d4620ce04e32f664d4d79 5719 kind=1 arity=66
+module fn fn.wasm sha256:6ece53b2b6224244b7ac382d20232656a8203255e0f01e7c8195074ebb7d1475 5727 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/ISlabRegion"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,4 +74,4 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

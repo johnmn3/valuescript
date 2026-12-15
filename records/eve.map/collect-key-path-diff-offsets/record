@@ -3,7 +3,7 @@ name eve.map/collect-key-path-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:b0079f4f4d7a7b9c569cc95a81c17e86f8e2520170b69995bd94de1a66473f9a 1480
 module meta meta.wasm sha256:78fc94352681195b002bf30416498338225f3001150955105bb3c4217197d796 1324 kind=0
-module fn fn.wasm sha256:9675dbd261541d2588535e9b47f34a20ac8118eda7a10659dae7933412020da9 2557 kind=1 arity=67
+module fn fn.wasm sha256:857fea5875d9b9375296bfea78855cda8377ef8ece389dad5ba7fca7396c18e9 2565 kind=1 arity=67
 leaf meta 0 "eve.map/collect-key-path-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ leaf fn 24 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

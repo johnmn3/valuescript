@@ -3,7 +3,7 @@ name eve.atom/cas-backoff!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8022f6fb13d9ab9cf53f0a2b4c147c54c1a3ff61214a9934408c8ff57b7bd4c6 316
 module meta meta.wasm sha256:86022ad6df3cd0d23db7ad6d78a4b426f021f78eadb8b42eb36b310f8f8b3868 967 kind=0
-module fn fn.wasm sha256:47d04f16d923e0357fa6f20cb83325d87fa61069e9a2bf87b891f40de2ba0c0e 1306 kind=1 arity=65
+module fn fn.wasm sha256:d96b65884f218cee8d418f299af8c457813683a7c6c8054f8372cfba8ff3d51f 1212 kind=1 arity=65
 leaf meta 0 "eve.atom/cas-backoff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,15 +23,15 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "eve.atom/BACKOFF_CAP_MS"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/num-min"
-leaf fn 5 "rand-int"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "Thread/sleep"
-leaf fn 8 "vs.core/num-gt"
+leaf fn 1 "eve.atom/BACKOFF_CAP_MS"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-min"
+leaf fn 4 "rand-int"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "Thread/sleep"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-sub"
 leaf fn 9 "vs.core/num-bnot"
 inline eve.process/sleep-ms!
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

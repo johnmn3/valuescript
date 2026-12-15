@@ -3,7 +3,7 @@ name eve.set/skip-value-at
 source vendor/eve/src/eve/set.cljc
 span sha256:17261d2e1339e921955297b21a0cb8bf959186701cbc92516bca2853702df998 160
 module meta meta.wasm sha256:5ac3d403d05007b678e580c2a6c37fec9049d754bce14efc853e742cc6202350 913 kind=0
-module fn fn.wasm sha256:051b54fc7734ad5af0683f6c0dcced1889d264f923048b664b04760f3e96c05b 3275 kind=1 arity=67
+module fn fn.wasm sha256:57335e965f1c161a685117abb7d8fc69a0ebc98306dc257fac142e7705223f95 2574 kind=1 arity=67
 leaf meta 0 "eve.set/skip-value-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,12 +26,11 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/load-i32"
-leaf fn 5 "mmap/i32"
-leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 7 "vs.core/num-bnot"
+leaf fn 2 "mmap/load-i32"
+leaf fn 3 "mmap/i32"
+leaf fn 4 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-bnot"
 inline eve.slab-io/read-i32
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

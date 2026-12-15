@@ -3,7 +3,7 @@ name eve.list/read-list-header
 source vendor/eve/src/eve/list.cljc
 span sha256:a1df1f3ab2a185cd2bd4f69fe15a0aabcf6b19b281f0b594b171a026cb30d550 198
 module meta meta.wasm sha256:cca79db5a399a94e622a9dfa6cc6d77f64458bae9d2173e0856b14a86a1e687c 870 kind=0
-module fn fn.wasm sha256:543fbd6c3ccacb44d7da08dcda3ded1d2a720f52c1142b991f519773987b3c80 5754 kind=1 arity=66
+module fn fn.wasm sha256:bc1baedfb7cdcd4a70c7875366910ae65e928c052fd0b368452398a4a16d56a6 4773 kind=1 arity=66
 leaf meta 0 "eve.list/read-list-header"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,15 +26,14 @@ leaf fn 0 "eve.list/LIST_CNT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-mul"
+leaf fn 4 "mmap/i32"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "identity"
-leaf fn 11 "eve.list/LIST_HEAD_OFFSET"
-leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "identity"
+leaf fn 10 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 11 "vs.core/rt-vec-lit"
 inline eve.slab-io/read-i32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

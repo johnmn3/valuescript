@@ -3,7 +3,7 @@ name eve.atom/write-plain-collection!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c20974d8c7876ba35462418c5065d19e96304066194348f910332fe59529cea8 860
 module meta meta.wasm sha256:a9a911a887aa2547527539d077057a3ef0561d64cbd4c02b1d0c47cdc7a0523b 1077 kind=0
-module fn fn.wasm sha256:bb55133c929ed57b800b3801fe98897d4594ba46f62fe93fa580abcc53d90df2 2837 kind=1 arity=66
+module fn fn.wasm sha256:de57a540791d2e0a1e82825971b9a2cedcbdfe066f1647d1fcf955be816ce03d 2755 kind=1 arity=66
 leaf meta 0 "eve.atom/write-plain-collection!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,11 +46,10 @@ leaf fn 19 "vs.core/rt-nth-door"
 leaf fn 20 "vs.core/prog--nth--2"
 leaf fn 21 "nth"
 leaf fn 22 "eve.deftype-proto.serialize/default-sio-fn"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 25 "vs.core/rt-ptc-call1"
+leaf fn 23 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 24 "vs.core/rt-ptc-call1"
 inline eve.deftype-proto.data/-root-header-off
 inline eve.deftype-proto.serialize/convert-to-eve
 inline eve.deftype-proto.serialize/get-coll-writer
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

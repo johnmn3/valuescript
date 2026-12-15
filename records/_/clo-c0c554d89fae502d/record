@@ -2,7 +2,7 @@ vs-record 1
 name clo-c0c554d89fae502d
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
-module clo-c0c554d89fae502d clo-c0c554d89fae502d.wasm sha256:cd3365f3814006214353cb149f482b43bc843b7955b9ae0860e7139a10291320 4471 kind=1 cid=clo-c0c554d89fae502d capc=0 argc=4 arity=68
+module clo-c0c554d89fae502d clo-c0c554d89fae502d.wasm sha256:7872dbacf3f4048d6d7cadb0dc9266e50fba637eb847d4c525237a42f2cb44bf 4590 kind=1 cid=clo-c0c554d89fae502d capc=0 argc=4 arity=68
 leaf clo-c0c554d89fae502d 0 "\x02:vs-lay--1267614709"
 leaf clo-c0c554d89fae502d 1 "vs.core/rt-slot-ref"
 leaf clo-c0c554d89fae502d 2 "\x02:regions"
@@ -12,15 +12,14 @@ leaf clo-c0c554d89fae502d 5 "\x02:block-sizes"
 leaf clo-c0c554d89fae502d 6 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf clo-c0c554d89fae502d 7 "lookup-value"
 leaf clo-c0c554d89fae502d 8 "vs.core/num-bnot"
-leaf clo-c0c554d89fae502d 9 "vs.core/rt-lng-bits"
-leaf clo-c0c554d89fae502d 10 "vs.core/num-ulong"
-leaf clo-c0c554d89fae502d 11 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf clo-c0c554d89fae502d 12 "aget"
-leaf clo-c0c554d89fae502d 13 "vs.core/num-mul"
-leaf clo-c0c554d89fae502d 14 "vs.core/num-add"
-leaf clo-c0c554d89fae502d 15 "eve.encoding/bytes-of"
-leaf clo-c0c554d89fae502d 16 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf clo-c0c554d89fae502d 17 "vs.core/rt-ptc-call3"
-leaf clo-c0c554d89fae502d 18 "vs.core/num-long"
+leaf clo-c0c554d89fae502d 9 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf clo-c0c554d89fae502d 10 "vs.core/rt-lng-bits"
+leaf clo-c0c554d89fae502d 11 "aget"
+leaf clo-c0c554d89fae502d 12 "vs.core/num-mul"
+leaf clo-c0c554d89fae502d 13 "vs.core/num-add"
+leaf clo-c0c554d89fae502d 14 "eve.encoding/bytes-of"
+leaf clo-c0c554d89fae502d 15 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf clo-c0c554d89fae502d 16 "vs.core/rt-ptc-call3"
+leaf clo-c0c554d89fae502d 17 "vs.core/num-long"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

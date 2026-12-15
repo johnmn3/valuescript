@@ -3,7 +3,7 @@ name eve.core/mix-collection-hash*
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ceddd17c91729863c98eafc55e37b59796bf9a475c9c5fa6affc030f203299b6 1008
 module meta meta.wasm sha256:c525841042c8067086b26ccefd143ace925881f271c8ec233973b4a455dc1e8d 946 kind=0
-module fn fn.wasm sha256:0e8bab5cf5dc778afcd7724b88e0a0e3129ae1f9d3aa0f4aca1e127086d35965 3315 kind=1 arity=66
+module fn fn.wasm sha256:4de4f818908cd3b15ba627e367a189c9bed5b1509184000a7d0d91cb13f4260b 2702 kind=1 arity=66
 leaf meta 0 "eve.core/mix-collection-hash*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,9 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-11b3d5e5b0b410f3"
 leaf fn 1 "clo-53a4fd84b7e29663"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-umul-int"
-leaf fn 4 "vs.core/num-int"
-leaf fn 5 "vs.core/num-uadd-int"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/num-uint"
+leaf fn 3 "vs.core/num-uadd-int"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-uint"
+leaf fn 6 "vs.core/num-umul-int"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/rung-idx-for-size
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:e3c9dc96a05c4fc609778539b2ecd84e3580daeec76e375821260c4bbe3c98ed 347
 module meta meta.wasm sha256:3c84d4b24379cf6677bbb47218b718995dc10af5745028ba12970d0c1933b79c 1029 kind=0
-module fn fn.wasm sha256:bfe143a0d1bdab2dcd879d61ca4ea369488c53fce0bbad14b8d392db8a43719e 2546 kind=1 arity=65
+module fn fn.wasm sha256:364ce280e0925c641586e8fde390ca18cbaef00057e9ff8378ac93dab3e41db9 2330 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.coalesc/rung-idx-for-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,7 +30,5 @@ leaf fn 2 "vs.core/num-long"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-mod"
 leaf fn 5 "vs.core/num-quot"
-leaf fn 6 "vs.core/num-sub"
-leaf fn 7 "vs.core/num-ulong"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

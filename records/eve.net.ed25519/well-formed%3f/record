@@ -3,7 +3,7 @@ name eve.net.ed25519/well-formed?
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3d8e97dfd554b0f67a767672accad056a0313748d55af4c53e6c37d8aa1051cd 770
 module meta meta.wasm sha256:2ca866390a588a76e5812773869fdf1c888a62093ecdf07d4fbf2cbc46bbf87b 1174 kind=0
-module fn fn.wasm sha256:7d2e562559451efb4646433ce314a4ae378356c94a2dcaceea621116fbca4736 2681 kind=1 arity=66
+module fn fn.wasm sha256:b673a830599663820d99e35ee6bbd14c9657cc2ff292b094b6394fe5b9cfe438 2599 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/well-formed?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,10 +39,9 @@ leaf fn 13 "lookup-value"
 leaf fn 14 "vs.core/rt-same?"
 leaf fn 15 "vs.core/num-lt"
 leaf fn 16 "vs.core/num-gt"
-leaf fn 17 "vs.core/num-dec"
-leaf fn 18 "eve.net.ed25519/X0-SIGN"
-leaf fn 19 "contains?"
-leaf fn 20 "eve.net.ed25519/SMALL-ORDER"
+leaf fn 17 "eve.net.ed25519/X0-SIGN"
+leaf fn 18 "contains?"
+leaf fn 19 "eve.net.ed25519/SMALL-ORDER"
 inline eve.net.ed25519/below-l?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

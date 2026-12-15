@@ -3,7 +3,7 @@ name eve.tally/hamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:902a42944e95e963031f5a9364caba57f7bfb34535ff3ca065b72ee791fef5f3 488
 module meta meta.wasm sha256:dbb836f1a9892e200b6c795380febe609ac5fba7c6222b2a38182320793afa47 950 kind=0
-module fn fn.wasm sha256:11a92171e6284172d80072000c7410325e78f935e57fce54d790431c8305cf2d 13851 kind=1 arity=66
+module fn fn.wasm sha256:3f742cf15cf3400b404aaa602f67d1d9133ebaf6036aeedb736215fb263039fc 8883 kind=1 arity=66
 leaf meta 0 "eve.tally/hamt-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,23 +25,21 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/u8"
-leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 6 "=="
-leaf fn 7 "mmap/load-i32"
-leaf fn 8 "mmap/i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "vs.core/num-long"
-leaf fn 11 "vs.core/num-sub"
-leaf fn 12 "vs.core/num-ulong"
-leaf fn 13 "\x02:hamt"
-leaf fn 14 "eve.tally/children"
-leaf fn 15 "eve.tally/kv-refs"
-leaf fn 16 "vs.core/num-bnot"
+leaf fn 2 "mmap/u8"
+leaf fn 3 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 4 "=="
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "\x02:hamt"
+leaf fn 12 "eve.tally/children"
+leaf fn 13 "eve.tally/kv-refs"
+leaf fn 14 "vs.core/num-bnot"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

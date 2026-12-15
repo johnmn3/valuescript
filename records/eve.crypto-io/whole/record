@@ -3,7 +3,7 @@ name eve.crypto-io/whole
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:61e0ee9f451e88f7f31ade7ee2f124bf8b7248172d007993e5bbe6cc6feb8917 442
 module meta meta.wasm sha256:cdf215ef92ea87a8ca60f8467fd0731592efcb9e255524feda18b1d7e6359595 932 kind=0
-module fn fn.wasm sha256:0723a2919a06ee43d6f010bf31eca6c11d0e5807f65b1343de637366baed2dcc 3647 kind=1 arity=66
+module fn fn.wasm sha256:01ea7c93ed851301d0c577643bdb87b661349957d708204b099a7aa3c3f986f2 4333 kind=1 arity=66
 leaf meta 0 "eve.crypto-io/whole"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,15 +57,14 @@ leaf fn 31 "vs.core/num-zero?"
 leaf fn 32 "=="
 leaf fn 33 "byte-array"
 leaf fn 34 "vs.core/rt-scope-open-mark"
-leaf fn 35 "vs.core/num-lt"
-leaf fn 36 "vs.core/num-add"
-leaf fn 37 "vs.core/num-double"
-leaf fn 38 "aget"
-leaf fn 39 "aset"
-leaf fn 40 "vs.core/num-inc"
-leaf fn 41 "vs.core/rt-drop-own"
+leaf fn 35 "vs.core/num-add"
+leaf fn 36 "vs.core/num-double"
+leaf fn 37 "aget"
+leaf fn 38 "aset"
+leaf fn 39 "vs.core/num-lt"
+leaf fn 40 "vs.core/rt-drop-own"
 inline eve.crypto-io/run
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

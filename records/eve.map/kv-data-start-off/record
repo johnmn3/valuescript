@@ -3,7 +3,7 @@ name eve.map/kv-data-start-off
 source vendor/eve/src/eve/map.cljc
 span sha256:e811133923c60de97084efff00ac66af24b9fceefc091a238a3998f7198664aa 191
 module meta meta.wasm sha256:73050bf1021108722b2253f85cce97d9a56faa979e76dc389a36dd2ced082755 1046 kind=0
-module fn fn.wasm sha256:6ad4da37ba399dd7fc499d2c67af7277eaf633109fe8f55fe3cb0c67af27f5c0 3363 kind=1 arity=66
+module fn fn.wasm sha256:a35466f657e03e2e75d3c4cf3a348d5d182d2a9d18a040c67fb151f98e172205 1921 kind=1 arity=66
 leaf meta 0 "eve.map/kv-data-start-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,11 +28,9 @@ leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-sub"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-ulong"
-leaf fn 7 "vs.core/num-long"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-ulong"
+leaf fn 5 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

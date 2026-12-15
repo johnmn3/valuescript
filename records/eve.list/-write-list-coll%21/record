@@ -3,7 +3,7 @@ name eve.list/-write-list-coll!
 source vendor/eve/src/eve/list.cljc
 span sha256:3db75624c4f0326b1e311c465f23f07a63b54f0612b479afa779207bcef4094c 792
 module meta meta.wasm sha256:fa10aedf1840ec0a39f27f40d8326688261934ce6120cb56d8b5fcb1d20f9aa0 1005 kind=0
-module fn fn.wasm sha256:6a80c523a66f810160b91d5c319f3a55d1dcece8820f74b021b78f95d63b93e9 1360 kind=1 arity=67
+module fn fn.wasm sha256:29457d0a78a8826b7a540108c8652b1517c6bd4268865e2edb96f3d18705b468 1209 kind=1 arity=67
 leaf meta 0 "eve.list/-write-list-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,11 +31,10 @@ leaf fn 3 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 4 "lookup-value"
 leaf fn 5 "eve.list/write-list-header!"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-dec"
-leaf fn 8 "vs.core/rt-nth-door"
-leaf fn 9 "vs.core/prog--nth--2"
-leaf fn 10 "eve.codec/value+sio->eve-bytes"
-leaf fn 11 "eve.list/alloc-list-node!"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "eve.codec/value+sio->eve-bytes"
+leaf fn 10 "eve.list/alloc-list-node!"
 inline eve.codec/encode-value
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

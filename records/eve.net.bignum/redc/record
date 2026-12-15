@@ -3,7 +3,7 @@ name eve.net.bignum/redc
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:40306f4537a9d9775beebfa6a60dd012670a3760f0cf70613f82f51283d958e6 1169
 module meta meta.wasm sha256:92d9deb98907942aa69856e90177038ffacd393695819a510995747297bfc674 939 kind=0
-module fn fn.wasm sha256:a86082326bde505b71bb01e8394f3a36925435e04c19eeb0972ed25fae5b3d47 5586 kind=1 arity=66
+module fn fn.wasm sha256:38343fda9a3a4fd1871afc865f34d3447e9407a8d35fa10205fc5e2ba182b582 5182 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/redc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,16 +61,15 @@ leaf fn 31 "seq"
 leaf fn 32 "peek"
 leaf fn 33 "pop"
 leaf fn 34 "vs.core/rt-count-raw"
-leaf fn 35 "vs.core/num-dec"
-leaf fn 36 "vs.core/num-gt"
-leaf fn 37 "vs.core/num-neg?"
-leaf fn 38 "conj!"
-leaf fn 39 "bignum/sub: a < b"
-leaf fn 40 "vs.core/rt-kvmap-own"
-leaf fn 41 "ex-info"
-leaf fn 42 "throw-error"
+leaf fn 35 "vs.core/num-gt"
+leaf fn 36 "vs.core/num-neg?"
+leaf fn 37 "conj!"
+leaf fn 38 "bignum/sub: a < b"
+leaf fn 39 "vs.core/rt-kvmap-own"
+leaf fn 40 "ex-info"
+leaf fn 41 "throw-error"
 inline eve.net.bignum/cmp
 inline eve.net.bignum/norm
 inline eve.net.bignum/sub
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

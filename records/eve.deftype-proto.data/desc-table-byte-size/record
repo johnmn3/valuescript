@@ -3,7 +3,7 @@ name eve.deftype-proto.data/desc-table-byte-size
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:9ba65c3172961c7eee1bdf141d71c1d3b3068a00e0e4798ab97f10d68bfb443e 403
 module meta meta.wasm sha256:70f8c5a67a82a9c7fb03c73440125781a7c7e6038f300f63993f3ed049fa8601 1080 kind=0
-module fn fn.wasm sha256:6206472173c1c8536ae8aca981cbe41901d84744482423e5d7d9e1cda8c92dd9 952 kind=1 arity=65
+module fn fn.wasm sha256:b3c50a18f0f53dfed3ffd331384fd66bee773ea1665b0da6d6ca943b942ba6fa 820 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/desc-table-byte-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,11 +22,11 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/num-dec"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "vs.core/num-quot"
+leaf fn 1 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-dec"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-mul"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.atom/jlog-abort!
 source vendor/eve/src/eve/atom.cljc
 span sha256:82150e32094843a65862cd0daec022b75343a0a358f15258436128568fcf20de 238
 module meta meta.wasm sha256:025c6f0b4ef839deac6e6285f3132a104e00a55a30c46a884df90a2fb00c3284 972 kind=0
-module fn fn.wasm sha256:bfdca9a9d6fa379ca93fda864a9d820967a2394d86f231e7939eb8dabaa92bc8 1507 kind=1 arity=67
+module fn fn.wasm sha256:048bb32fb88e3a431eb4dbb9abb30402bb9be7bbd136965c0c83f8df2b85adf5 2005 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-abort!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,14 +25,13 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "eve.jlog/K_ABORT"
-leaf fn 4 "lookup-value"
-leaf fn 5 "eve.atom/jlog-write!"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-uint"
-leaf fn 8 "vs.core/num-long"
+leaf fn 1 "eve.jlog/K_ABORT"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.atom/jlog-write!"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-uint"
+leaf fn 7 "vs.core/num-long"
 inline eve.int32/i32
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

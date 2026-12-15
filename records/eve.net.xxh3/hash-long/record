@@ -3,7 +3,7 @@ name eve.net.xxh3/hash-long
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:8f2020cd01f0412ef2c36cf629a3977d99e401db270339ecd471b04000c49021 666
 module meta meta.wasm sha256:ee23efce610693aade73ece1758f71dbe4dd8ecd148b422d7d86d78e921b16c6 809 kind=0
-module fn fn.wasm sha256:4e71db10d6c8fe3118be5e795ed8621f0b3c234bb498aa27ffb7006fe45ed54c 1465 kind=1 arity=66
+module fn fn.wasm sha256:150b2ccaa76ef19054c3cccaa89b2d1c3ae26c01b37a74e2fac6a829b1ab4fff 1473 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/hash-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ leaf fn 24 "vs.core/rt-vec-lit"
 inline eve.net.u64/from-int
 inline eve.net.u64/not*
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

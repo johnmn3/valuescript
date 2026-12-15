@@ -3,7 +3,7 @@ name eve.digest/cache-block
 source vendor/eve/src/eve/digest.cljc
 span sha256:7f4d17636cb0b9b40e55290ade62c976686bd4f79823cb542f07029ab2deb649 214
 module meta meta.wasm sha256:96656982e2c789b9087ea17e03cb748f1c78ff19f70c6d42f67f5df9d14aea5a 869 kind=0
-module fn fn.wasm sha256:6b12e0f727de3137b87d56c7d638b1656feae2d67b1304edc06c9658f1e4a868 17892 kind=1 arity=66
+module fn fn.wasm sha256:c9c20010213f5b888312f824f1112d8c1a8b2c92b329daf9d9e8873a4bc8e7a6 16735 kind=1 arity=66
 leaf meta 0 "eve.digest/cache-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,11 +83,10 @@ leaf fn 57 "=="
 leaf fn 58 "eve.deftype-proto.alloc/allocated?"
 leaf fn 59 "eve.digest/MAGIC"
 leaf fn 60 "eve.digest/F_MAGIC"
-leaf fn 61 "vs.core/num-mul"
-leaf fn 62 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 63 "eve.digest/F_BACKPTR"
+leaf fn 61 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 62 "eve.digest/F_BACKPTR"
 inline eve.deftype-proto.alloc/desc-of
 inline eve.digest/ptr-word
 inline eve.digest/valid-block?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

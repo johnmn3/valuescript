@@ -3,7 +3,7 @@ name eve.flat.chunk/parse-symtab
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1fa8492f953c985fb2b825d10d38bf35e03bd3a10ff65f0c99cc57d966420e43 208
 module meta meta.wasm sha256:8b142aa8d481f9de746c232a2d2c490bcb4f488b12057b6cc4ab95c7055638ba 980 kind=0
-module fn fn.wasm sha256:47c27897f67ce03aa32832276575f51bf1e865068785d2b239a80cd24c164e5e 2897 kind=1 arity=68
+module fn fn.wasm sha256:2e61404d4c1ab51a743995d3578a5dc55ad67031fba22e43852e32af01580201 2202 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/parse-symtab"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,14 +27,11 @@ leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vector"
-leaf fn 5 "identity"
-leaf fn 6 "clo-c0721bc140baaabc"
-leaf fn 7 "range"
-leaf fn 8 "mapv"
-leaf fn 9 "vs.core/num-long"
+leaf fn 1 "vector"
+leaf fn 2 "identity"
+leaf fn 3 "clo-c0721bc140baaabc"
+leaf fn 4 "range"
+leaf fn 5 "mapv"
+leaf fn 6 "vs.core/num-long"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

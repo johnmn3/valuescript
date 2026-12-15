@@ -3,7 +3,7 @@ name eve.flat.source/ISister--vs-fn
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:54efdb97e6c0864a4f13c718c60c8faeec213adf96eb5530c73ab7e5b88c4e50 234
 order 1000000
-module fn fn.wasm sha256:166726cff7311d70b0fe8282e7ec30e7cdfe1bf77194e295799da47d279a46f7 5683 kind=1 arity=66
+module fn fn.wasm sha256:4ce907a33399c2f710e3eedea45bfb5196cb1e725f9d3504e7118e6245de6061 5691 kind=1 arity=66
 leaf fn 0 "eve.flat.source/ISister"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,4 +74,4 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

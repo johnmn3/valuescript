@@ -3,7 +3,7 @@ name eve.thread.cell/reply!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:4928e7e5f9e3dd47e10910e6ab13d8cdb4dc5e5d63bbe85218153ef2b564087e 544
 module meta meta.wasm sha256:fca190e6a51a928be0fccff1fccd13b7a387b3346d3b6f44dde678798b43fd89 811 kind=0
-module fn fn.wasm sha256:73419e2e4438cc84f6363550a088ca18802578222c3c93584e5217c9c22529f8 2943 kind=1 arity=66
+module fn fn.wasm sha256:a717444972c9c1998a6d461b23a8fd445b29cf0d46acf95ae0fa66232e67b6d6 2811 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/reply!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,10 +54,10 @@ leaf fn 29 "\x02:queue"
 leaf fn 30 "conj"
 leaf fn 31 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 32 "eve.thread-host/window"
-leaf fn 33 "vs.core/num-mul"
-leaf fn 34 "vs.core/num-add"
-leaf fn 35 "mmap/add-i32!"
-leaf fn 36 "mmap/notify!"
+leaf fn 33 "vs.core/num-add"
+leaf fn 34 "mmap/add-i32!"
+leaf fn 35 "mmap/notify!"
+leaf fn 36 "vs.core/num-mul"
 inline eve.thread-host/send!
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.atom/domain-live?
 source vendor/eve/src/eve/atom.cljc
 span sha256:6060fb48a652e75b596ca8cbc7fb926175986e0f78598015cad963981d2bfa30 396
 module meta meta.wasm sha256:52cf530b9247293ad95839a94e47dc20907d93ba6a8d612ff73d1a949c468ad0 930 kind=0
-module fn fn.wasm sha256:91cc96c5fb34353583794be03ba89c075962ce425e2d6397e98a68ed83689462 2015 kind=1 arity=65
+module fn fn.wasm sha256:f8b28ddcb338157ea1f9de98227325940546574accb67a9ee1941b903d75c3af 1933 kind=1 arity=65
 leaf meta 0 "eve.atom/domain-live?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,9 +42,8 @@ leaf fn 16 "System/currentTimeMillis"
 leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 19 "vs.core/num-gt"
-leaf fn 20 "vs.core/num-inc"
 inline eve.atom/heartbeat-stale?
 inline eve.atom/worker-slot-offset
 inline eve.mem/-load-i32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

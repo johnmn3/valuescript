@@ -5,7 +5,7 @@ span sha256:5e52f91a5fb7c9fa1b1f51b5372d6a5a04f919cd3635daa55ecf03d20c4b9557 505
 module meta meta.wasm sha256:dce1372700e3afa83a5e435198822398fb14be8e29e7105afd9aff88df81734b 1003 kind=0
 module value value.wasm sha256:81062385e5b9b5968621dddd19894e908f435c34b80f18e542366ba325b6bede 520 kind=2
 module meta.1 meta.1.wasm sha256:a51db94efed4cce32b97900e8afb36baff401322a7785f31e0cafaeb03166344 702 kind=0
-module fn fn.wasm sha256:0e7a3072bc27a3ba09abd7f2c3348c173d5ed63916c231000e969b3b9ad9e8fb 1895 kind=1 arity=65
+module fn fn.wasm sha256:94e567677d0709163d6778a0a1f0025ebb78db298fe30ea9e731acd84b556ef0 1856 kind=1 arity=65
 leaf meta 0 "eve.core/seq-hash-ordered"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,23 +39,21 @@ leaf meta.1 8 "\x02:declared"
 leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-int"
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.core/ISeqable--vs-t--seq"
 leaf fn 2 "vs.core/rt-ptc-call1"
 leaf fn 3 "seq?"
 leaf fn 4 "eve.core/host-seq"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-umul-int"
-leaf fn 8 "first"
-leaf fn 9 "eve.core/IHash--vs-t--hash"
-leaf fn 10 "vs.core/num-uint"
-leaf fn 11 "vs.core/num-uadd-int"
-leaf fn 12 "next"
-leaf fn 13 "eve.core/mix-collection-hash*"
+leaf fn 5 "vs.core/num-umul-int"
+leaf fn 6 "first"
+leaf fn 7 "eve.core/IHash--vs-t--hash"
+leaf fn 8 "vs.core/num-uint"
+leaf fn 9 "vs.core/num-uadd-int"
+leaf fn 10 "next"
+leaf fn 11 "eve.core/mix-collection-hash*"
 inline eve.core/-hash
 inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

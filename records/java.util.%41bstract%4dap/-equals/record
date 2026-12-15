@@ -31,5 +31,8 @@ leaf fn 24 "count"
 leaf fn 25 "values-equal"
 leaf fn 26 "clo-6088aee94ae35d91"
 leaf fn 27 "every?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.AbstractMap/-equals" ["this" "o"] [1 :let "or__0" [2 :any "no-axiom identical?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "oes" [7 :call "java.util.AbstractMap/-as-entries" [8 :var "o"]] [9 :let "es" [10 :call "java.util.AbstractMap/-entries" [11 :call "java.util.AbstractMap/-st" [12 :var "this"]]] [13 :let "and__0" [14 :any "no-axiom not"] [15 :if [16 :var "and__0"] [17 :let "and__1" [18 :any "no-axiom ="] [19 :if [20 :var "and__1"] [21 :any "no-axiom every?"] [22 :var "and__1"]]] [23 :var "and__0"]]]]]]]]
+cost none :any 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

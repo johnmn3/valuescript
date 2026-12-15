@@ -2,12 +2,11 @@ vs-record 1
 name eve.atom/MEM-BUDGET-BROWSER
 source vendor/eve/src/eve/atom.cljc
 span sha256:50ff429f92fa2c95a7628ffb964bbfd97bcc9cd716ee02e16363687773e8b1ea 125
-module value value.wasm sha256:f09dee00010491a7b0d5e17a3a38dfdee97069a4ad93c1b0c031be62ffbfe3f9 846 kind=2
+module value value.wasm sha256:3e9488cca884495e3ece5948db88bcd0bbb8166352d9a401674453ad645dfb83 551 kind=2
 module meta meta.wasm sha256:43546222635bbd097a9f48513077946c0769c656535f0ff2f56780fd07e774ed 763 kind=0
 leaf value 0 "eve.atom/MEM-BUDGET-BROWSER"
 leaf value 1 "vs.core/rt-lng-bits"
-leaf value 2 "vs.core/num-mul"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 2 "vs.core/rt-def-set!"
 leaf meta 0 "eve.atom/MEM-BUDGET-BROWSER"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,4 +21,4 @@ leaf meta 10 "zipmap"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -2,24 +2,23 @@ vs-record 1
 name clo-b1bca201d7db6b81
 source vendor/eve/src/eve/retire.cljc
 span sha256:9f3d297b47f74851f5bd0f5ec42c367e561015a1fc6ff6d51653c9fa14f95f54 453
-module clo-b1bca201d7db6b81 clo-b1bca201d7db6b81.wasm sha256:844e1e514d61b42ef189c2230d46b41437316bb0f781c502c76c07410ab56d21 4497 kind=1 cid=clo-b1bca201d7db6b81 capc=2 argc=2 arity=68
+module clo-b1bca201d7db6b81 clo-b1bca201d7db6b81.wasm sha256:1978d68742c0228809d40d9cb288e292587635d497e10119bc6412c0c238bde2 4000 kind=1 cid=clo-b1bca201d7db6b81 capc=2 argc=2 arity=68
 leaf clo-b1bca201d7db6b81 0 "nth"
 leaf clo-b1bca201d7db6b81 1 "number?"
 leaf clo-b1bca201d7db6b81 2 "vs.core/rt-lng-bits"
-leaf clo-b1bca201d7db6b81 3 "vs.core/num-mul"
+leaf clo-b1bca201d7db6b81 3 "mmap/i32"
 leaf clo-b1bca201d7db6b81 4 "vs.core/num-add"
-leaf clo-b1bca201d7db6b81 5 "mmap/i32"
-leaf clo-b1bca201d7db6b81 6 "vs.core/num-bnot"
-leaf clo-b1bca201d7db6b81 7 "mmap/load-i32"
-leaf clo-b1bca201d7db6b81 8 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-b1bca201d7db6b81 9 "eve.retire/NIL"
-leaf clo-b1bca201d7db6b81 10 "lookup-value"
-leaf clo-b1bca201d7db6b81 11 "=="
-leaf clo-b1bca201d7db6b81 12 "\x02:ref"
-leaf clo-b1bca201d7db6b81 13 "identical?"
-leaf clo-b1bca201d7db6b81 14 "\x02:val"
-leaf clo-b1bca201d7db6b81 15 "\x02:vblock"
-leaf clo-b1bca201d7db6b81 16 "vs.core/rt-conj-door"
-leaf clo-b1bca201d7db6b81 17 "vs.core/prog--conj!--2"
+leaf clo-b1bca201d7db6b81 5 "vs.core/num-bnot"
+leaf clo-b1bca201d7db6b81 6 "mmap/load-i32"
+leaf clo-b1bca201d7db6b81 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-b1bca201d7db6b81 8 "eve.retire/NIL"
+leaf clo-b1bca201d7db6b81 9 "lookup-value"
+leaf clo-b1bca201d7db6b81 10 "=="
+leaf clo-b1bca201d7db6b81 11 "\x02:ref"
+leaf clo-b1bca201d7db6b81 12 "identical?"
+leaf clo-b1bca201d7db6b81 13 "\x02:val"
+leaf clo-b1bca201d7db6b81 14 "\x02:vblock"
+leaf clo-b1bca201d7db6b81 15 "vs.core/rt-conj-door"
+leaf clo-b1bca201d7db6b81 16 "vs.core/prog--conj!--2"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

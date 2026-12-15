@@ -3,7 +3,7 @@ name eve.net.xxh3/fold64
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:b736eac2109e457ef929653cee0b9160f301495c395e1f44b81c4a32dfb4eb5b 65
 module meta meta.wasm sha256:7536445afa55cd28f727e4afed72adb6ca2b48ea714271fbf48e7d92de625c39 802 kind=0
-module fn fn.wasm sha256:ae79b9ab2899b3c29db4317ae5b93ef2cdace25d2460c5e41c3bcb207364c33e 1592 kind=1 arity=66
+module fn fn.wasm sha256:9538928e2d1b94ad3c7f6bf8ac75cd88b34969f61a65c6f7f60ec4d61b492cf5 1600 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/fold64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 7 "identity"
 leaf fn 8 "vs.core/rt-vec-lit"
 inline eve.net.u64/xor
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

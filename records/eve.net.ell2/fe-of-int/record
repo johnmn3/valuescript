@@ -3,7 +3,7 @@ name eve.net.ell2/fe-of-int
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:48d778ce6ce10200d1523d65dca3e74631db0b0da07b7a2432e85fdb1d6d8bfe 46
 module meta meta.wasm sha256:5271d67ae3557799d84bf05846db7dd4fb3e9d4f2836c5c26223bd3b89c4a8a9 736 kind=0
-module fn fn.wasm sha256:f9defc610e93ca451af320d930377b1beb0cc4320cf6d012b38523c601d08ea5 2632 kind=1 arity=65
+module fn fn.wasm sha256:0b7804678593263446dd8d1f95079a88875863b697e8c399257a28f6dc70991c 2415 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/fe-of-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,9 +35,8 @@ leaf fn 13 "pop"
 leaf fn 14 "vs.core/rt-count-raw"
 leaf fn 15 "vs.core/char-count"
 leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "repeat"
+leaf fn 17 "repeat"
 inline eve.net.bignum/from-int
 inline eve.net.ell2/limbs16
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

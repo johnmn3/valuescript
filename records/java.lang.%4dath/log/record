@@ -22,5 +22,8 @@ leaf fn 15 " is in unnamed module of loader 'app'; java.lang.Number is in module
 leaf fn 16 "java.lang.ClassCastException"
 leaf fn 17 "java.lang.StrictMath/-log"
 leaf fn 18 "vs.core/rt-dbl"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Math/log" ["a"] [1 :call "java.lang.StrictMath/log" [2 :var "a"]]]
+cost none :callee 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

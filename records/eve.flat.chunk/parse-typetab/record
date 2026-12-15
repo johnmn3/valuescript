@@ -3,7 +3,7 @@ name eve.flat.chunk/parse-typetab
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:96dea9ab2d353a495284f293bc972955208ecf2e9f7d7b2f052134c32c3d9b13 845
 module meta meta.wasm sha256:878c1ed943d81735098188247ae19e51bd04243a570ae94b2ddc9df5e99cf1cd 903 kind=0
-module fn fn.wasm sha256:4e54bb3507a82904b6324dabdd6c02faa08bcce3402f532eb8bb61c0d70da2cb 23503 kind=1 arity=66
+module fn fn.wasm sha256:dc31e2ba94a8d6c6bda7880b0de63de0905e0b5b831d1edece81f9f0ef630e26 25809 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/parse-typetab"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,13 +28,13 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "nth"
-leaf fn 7 "transient"
-leaf fn 8 "=="
-leaf fn 9 "persistent!"
-leaf fn 10 "byte-array"
+leaf fn 4 "nth"
+leaf fn 5 "transient"
+leaf fn 6 "=="
+leaf fn 7 "persistent!"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "byte-array"
+leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.core/num-ubyte"
 leaf fn 12 "vs.core/rt-store!"
 leaf fn 13 "vs.core/rt-acc-set"
@@ -72,4 +72,4 @@ inline eve.flat-io/u8
 inline eve.flat-io/utf8
 inline eve.flat-io/varint
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

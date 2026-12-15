@@ -3,7 +3,7 @@ name eve.slab-io/read-u8
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:eab789e02ad6b6280f61a0f5fd1ed4033c87fb2a437307495985759241234c33 115
 module meta meta.wasm sha256:6c4394dca1589524502d352956ee34fbcd880cf0a21a9225e3345289bf988d3c 757 kind=0
-module fn fn.wasm sha256:ce43fb18f231df85c55ea89e626ce3d2b956eb04ab538298b8ea46964ee902d1 2807 kind=1 arity=67
+module fn fn.wasm sha256:c619339882a797b5dc87d9fe05be41fd98a20dbafeab666926d4f52c2ea036ef 2106 kind=1 arity=67
 leaf meta 0 "eve.slab-io/read-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,12 +22,11 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/u8"
-leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "mmap/i32"
+leaf fn 2 "mmap/u8"
+leaf fn 3 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
 inline eve.slab-io/addr
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

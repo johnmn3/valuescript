@@ -3,7 +3,7 @@ name eve.region/file-lock!
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:5474e7d347bb0038d02fde52e1a9ab2226c7cdf3ef76e26c8a5c903c5a98ded4 435
 module meta meta.wasm sha256:ddb04ae848db0aaf4eb42d1fc9021cfc17ada46d4c8aee810e05843d2af57485 1002 kind=0
-module fn fn.wasm sha256:fd43b20f353e2ce79c48d5330c4ab6b200aa09a8bcaf8053f8c49c1dc351c1cc 1030 kind=1 arity=66
+module fn fn.wasm sha256:dd28e970880a8bcaad69ed0454b8a9b87f151db5617f9592864007703692a1c3 923 kind=1 arity=66
 leaf meta 0 "eve.region/file-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,7 +34,5 @@ leaf fn 7 "eve.region/lock-wait-word"
 leaf fn 8 "lookup-value"
 leaf fn 9 "vs.core/rt-dbl-bits"
 leaf fn 10 "mmap/wait-i32"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-inc"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

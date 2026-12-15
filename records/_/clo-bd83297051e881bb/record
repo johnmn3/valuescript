@@ -2,7 +2,7 @@ vs-record 1
 name clo-bd83297051e881bb
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-module clo-bd83297051e881bb clo-bd83297051e881bb.wasm sha256:bce8d7087507cc17bf1f5d597f6d2c6e45a16571baea1f722e3982b5c30f42da 2118 kind=1 cid=clo-bd83297051e881bb capc=0 argc=2 arity=66
+module clo-bd83297051e881bb clo-bd83297051e881bb.wasm sha256:2c569f72cf125d77db9e9a0b8867ebe462207c5e3d258a7839044596f973be5a 2409 kind=1 cid=clo-bd83297051e881bb capc=0 argc=2 arity=66
 leaf clo-bd83297051e881bb 0 "vs.core/rt-map?"
 leaf clo-bd83297051e881bb 1 "\x02:vs-type"
 leaf clo-bd83297051e881bb 2 "vs.core/rt-get-door"
@@ -15,7 +15,8 @@ leaf clo-bd83297051e881bb 8 "vs.core/num-dec"
 leaf clo-bd83297051e881bb 9 "vs.core/num-neg?"
 leaf clo-bd83297051e881bb 10 "vs.core/rt-nth-door"
 leaf clo-bd83297051e881bb 11 "vs.core/prog--nth--2"
-leaf clo-bd83297051e881bb 12 "vs.core/num-equals"
-leaf clo-bd83297051e881bb 13 "vs.core/num-int"
+leaf clo-bd83297051e881bb 12 "vs.core/rt-lng-bits"
+leaf clo-bd83297051e881bb 13 "vs.core/num-equals"
+leaf clo-bd83297051e881bb 14 "vs.core/num-int"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

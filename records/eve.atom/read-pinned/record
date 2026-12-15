@@ -3,7 +3,7 @@ name eve.atom/read-pinned
 source vendor/eve/src/eve/atom.cljc
 span sha256:1e30ec87dc133f3f49392f7204178d7e1b715442ce54cd901a659ea11889186c 1015
 module meta meta.wasm sha256:30f2dd515261553f1c51b8db5f538563e2b0334d4312ea2352ea18ed67f52b78 1115 kind=0
-module fn fn.wasm sha256:d886f7f43ab86397754f07532145800abfcf2ad6b5086161c2676743c148a557 4689 kind=1 arity=67 rest=1
+module fn fn.wasm sha256:16ffd5c6762b337eedabf31621481929b8e6c12871abdbc1fe1473b548085918 4697 kind=1 arity=67 rest=1
 leaf meta 0 "eve.atom/read-pinned"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -91,4 +91,4 @@ inline eve.atom/atom-domain-state
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

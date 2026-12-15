@@ -3,7 +3,7 @@ name eve.jlog/round-up
 source vendor/eve/src/eve/jlog.cljc
 span sha256:58851b244ef142ccfc40e0ed1fe5e9fe478a5971060fb7d548618401791d6a11 51
 module meta meta.wasm sha256:0041d0528317036081f78e5183c162239e2592dae7a9b2b26e352b1283b0884a 798 kind=0
-module fn fn.wasm sha256:2f6e5eaadb79e10ac9c3871038a4a373a961d93be5bf894c69f0533c3d71a5c5 561 kind=1 arity=66
+module fn fn.wasm sha256:5f4af7c610c46e77bca7232004f8d33312b68eafc1b3b768fd327891d198a985 570 kind=1 arity=66
 leaf meta 0 "eve.jlog/round-up"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-mul"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

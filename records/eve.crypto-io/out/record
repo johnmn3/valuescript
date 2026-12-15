@@ -3,7 +3,7 @@ name eve.crypto-io/out
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:2b5057551f6a3cf50326d6398b065c3f32f4af75de4ccb3fb4145cd59ddc99d9 303
 module meta meta.wasm sha256:277359cafe3c0c97b0646774b377a66f4b4bd24f819ebf71a7350ef5cf739af2 955 kind=0
-module fn fn.wasm sha256:2b3e983e450fae3fd409e16ddf902c83a02ad9299cc68c52e40702fe2bcec407 2731 kind=1 arity=65
+module fn fn.wasm sha256:4d4a31252979e0c9eb50d305fb6ba3203afeb961a45d54212405e20ca6429786 2649 kind=1 arity=65
 leaf meta 0 "eve.crypto-io/out"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,10 +51,9 @@ leaf fn 26 "vs.core/num-ubyte"
 leaf fn 27 "vs.core/rt-store!"
 leaf fn 28 "vs.core/rt-acc-set"
 leaf fn 29 "aset"
-leaf fn 30 "vs.core/num-inc"
 inline eve.crypto-io/host-bytes?
 inline eve.crypto-io/of-ints
 inline eve.crypto-io/view
 inline eve.deftype-proto.serialize/bin?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

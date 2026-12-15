@@ -3,7 +3,7 @@ name eve.obj/assoc-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:dcbbddd614799ecca01c6689791c8e966db3c997b68f57679ad2aae72530e014 130
 module meta meta.wasm sha256:df35d5a633240f03584b4ead9265ae9de163a39f60ecf47a2625775ba70a8b86 876 kind=0
-module fn fn.wasm sha256:75e220b228547b6e14cba5e5e9e38e6f9adc68d17949fa40b3868623d591ff6a 1729 kind=1 arity=67
+module fn fn.wasm sha256:5d3b205ecaa1a0b906707e0e2f9d355179f74b03e75086a7c876c31f6602a643 1737 kind=1 arity=67
 leaf meta 0 "eve.obj/assoc-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ leaf fn 24 "vs.core/rt-ptc-call3"
 inline eve.array/aset!
 inline eve.obj/column!
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

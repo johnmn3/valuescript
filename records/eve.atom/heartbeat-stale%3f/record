@@ -3,7 +3,7 @@ name eve.atom/heartbeat-stale?
 source vendor/eve/src/eve/atom.cljc
 span sha256:fd4ac9866b651634cfc203e9b54c1b6ea903a62c127ce8027fde1581e977ce02 428
 module meta meta.wasm sha256:49901a8d7e3dd27ef155065ea167587bb0ac796d5b24012b7697d2a87e59bf9c 928 kind=0
-module fn fn.wasm sha256:6a4398365c1bd2aea5f3ad99e7472b47828f9cac866b0787c4cd239a2c310dc5 1550 kind=1 arity=66
+module fn fn.wasm sha256:97a2f722f5018dd6e3310eb82648f7dbd13d87b695b22130c4afbaa8218e1a07 1558 kind=1 arity=66
 leaf meta 0 "eve.atom/heartbeat-stale?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ inline eve.atom/worker-slot-offset
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

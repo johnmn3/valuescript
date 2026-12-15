@@ -30,5 +30,8 @@ leaf fn 23 "identity"
 leaf fn 24 "NaN?"
 leaf fn 25 "vs--neg-zero"
 leaf fn 26 "vs.core/rt-dbl"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Float/intBitsToFloat" ["n"] [1 :let "n'1" [2 :call "java.lang.Number/number-arg!" [3 :var "n"]] [4 :if [5 :let "or__0" [6 :any "no-axiom <"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom >"]]] [11 :call "vs.interop/throw!" [12 :const :other] [13 :any "no-axiom str"]] [14 :let "or__0" [15 :if [16 :any "no-axiom <"] [17 :any "no-axiom +"] [18 :var "n'1"]] [19 :let "neg" [20 :any "no-axiom >="] [21 :let "v" [22 :if [23 :var "neg"] [24 :any "no-axiom -"] [25 :var "or__0"]] [26 :let "be" [27 :call "java.lang.Number/floor-num" [28 :call "/" [29 :var "v"] [30 :const 8388608]]] [31 :let "mant" [32 :any "no-axiom -"] [33 :let "mag" [34 :if [35 :any "no-axiom ="] [36 :if [37 :any "no-axiom ="] [38 :const :other] [39 :const :other]] [40 :if [41 :any "no-axiom ="] [42 :call "java.lang.Double/scale2" [43 :var "mant"] [44 :const -149]] [45 :call "java.lang.Double/scale2" [46 :any "no-axiom +"] [47 :any "no-axiom -"]]]] [48 :if [49 :any "no-axiom NaN?"] [50 :var "mag"] [51 :if [52 :let "and__0" [53 :var "neg"] [54 :if [55 :var "and__0"] [56 :any "no-axiom ="] [57 :var "and__0"]]] [58 :const :other] [59 :if [60 :var "neg"] [61 :call "java.lang.Number/->double" [62 :any "no-axiom -"]] [63 :call "java.lang.Number/->double" [64 :var "mag"]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.atom/mmap-min-safe-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:837a49ebd535f4b6943fb54ae15a08dcac19b65c2dc4c69518a11c2d22f93f5e 1059
 module meta meta.wasm sha256:cbaa36fd4a8cbc69ed36fec580c03466fda9284578428ec14afb676ae920d430 967 kind=0
-module fn fn.wasm sha256:b7fdd097b2fb02d3e8654409f374b3a02721b0c115c40f00f3c7d6e715deb2d9 2668 kind=1 arity=65
+module fn fn.wasm sha256:31a2b34a2e33d9fd241022bcc818b64a1f922e0abcf0bfdfc9c56123b11cf1c2 2517 kind=1 arity=65
 leaf meta 0 "eve.atom/mmap-min-safe-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,8 +44,7 @@ leaf fn 18 "System/currentTimeMillis"
 leaf fn 19 "vs.core/num-sub"
 leaf fn 20 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 21 "vs.core/num-gt"
-leaf fn 22 "vs.core/num-inc"
-leaf fn 23 "vs.core/num-min"
+leaf fn 22 "vs.core/num-min"
 inline eve.atom/mmap-min-safe-epoch-loop
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

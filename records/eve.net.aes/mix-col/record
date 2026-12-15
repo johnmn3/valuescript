@@ -3,7 +3,7 @@ name eve.net.aes/mix-col
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:08b539c4cf87ec576a94eb9cad455dda49bd99dd0b74e9606aee7ec5cc905514 201
 module meta meta.wasm sha256:8349127327d8b8ff3d3195670cf2861b97a910c1a5f80c8dc170bcc86dde87d3 830 kind=0
-module fn fn.wasm sha256:329ffc1a723fd3ea6bd23d90e878febe4ff9c8049f81e13371d6bde6d0818e2b 4008 kind=1 arity=68
+module fn fn.wasm sha256:909c4518f00f3e4ca7cff8e0677d3d98adabc561b171cf7f0730f82a3b2658cb 5330 kind=1 arity=68
 leaf meta 0 "eve.net.aes/mix-col"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,11 +24,10 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "vs.core/num-mod"
-leaf fn 3 "vs.core/num-bxor"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "vs.core/num-ge"
+leaf fn 1 "vs.core/num-mod"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-ge"
 inline eve.net.aes/xtime
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

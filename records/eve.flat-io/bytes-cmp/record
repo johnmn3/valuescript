@@ -3,7 +3,7 @@ name eve.flat-io/bytes-cmp
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:cb2a6998e1246c9e9ced37723e4a7ccaaa91dac571aef6cbd843eabca7f93b6d 416
 module meta meta.wasm sha256:bac6ede227e241aa12b7f189f305b4e8adb0322400cce5c2c79dd300de662c6b 996 kind=0
-module fn fn.wasm sha256:193fd996587bb87d1def8003f23a3db3341545e3476c2bac58f800beee5b1c65 3918 kind=1 arity=70
+module fn fn.wasm sha256:a83abc77c72b733bcd3b3321e65100a19ca699ac3598b72619d58614e9f25499 5181 kind=1 arity=70
 leaf meta 0 "eve.flat-io/bytes-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,17 +28,16 @@ leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "binary-ubyte"
-leaf fn 4 "binary?"
-leaf fn 5 "aget"
-leaf fn 6 "vs.core/rt-long-of"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/num-gt"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "vs.core/num-double"
-leaf fn 11 "vs.core/num-bnot"
+leaf fn 2 "binary-ubyte"
+leaf fn 3 "binary?"
+leaf fn 4 "aget"
+leaf fn 5 "vs.core/rt-long-of"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "vs.core/num-bnot"
 inline eve.flat-io/hb
 inline eve.flat-io/u8
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

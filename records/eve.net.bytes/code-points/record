@@ -3,7 +3,7 @@ name eve.net.bytes/code-points
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:509789713c8fa7f5a624a9573f363d7d645bbdd4e4ab000ea4ba0f7f69bf6abc 549
 module meta meta.wasm sha256:c80e64026df2b68eb2be7e8c59e39471aace976a036a2aedcef90a02741ea5f4 904 kind=0
-module fn fn.wasm sha256:44ce8dba6ee81c4fd95b849d4e0fdcba91175f053d72810b410b7cb10a5d6ffe 2084 kind=1 arity=65
+module fn fn.wasm sha256:dd76f7b1dc4d71278947c69b37aed5e45bc31da4b00ec41dc6c7d2605bfc880e 1762 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/code-points"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,12 +29,11 @@ leaf fn 4 "persistent!"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/rt-nth-door"
 leaf fn 7 "vs.core/prog--nth--2"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "vs.core/num-ge"
-leaf fn 10 "vs.core/num-le"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "conj!"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "vs.core/num-le"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "conj!"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

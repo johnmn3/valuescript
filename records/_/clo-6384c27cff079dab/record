@@ -2,19 +2,18 @@ vs-record 1
 name clo-6384c27cff079dab
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:411dc360aeb3236799b1622e423acef2ce478bf7da6e9ca73b51367df31824a8 2483
-module clo-6384c27cff079dab clo-6384c27cff079dab.wasm sha256:134f5114bfafd13981b395403b990e9013b5f005c158a57349497f7a24a24511 3463 kind=1 cid=clo-6384c27cff079dab capc=0 argc=5 arity=69
+module clo-6384c27cff079dab clo-6384c27cff079dab.wasm sha256:d6bab6cbd10e25d774ef097fd373f17491c07eac9f141091807abc900d93259d 2966 kind=1 cid=clo-6384c27cff079dab capc=0 argc=5 arity=69
 leaf clo-6384c27cff079dab 0 "\x02:vs-lay--1679067756"
 leaf clo-6384c27cff079dab 1 "vs.core/rt-slot-ref"
 leaf clo-6384c27cff079dab 2 "\x02:inner"
 leaf clo-6384c27cff079dab 3 "vs.core/rt-field"
 leaf clo-6384c27cff079dab 4 "number?"
 leaf clo-6384c27cff079dab 5 "vs.core/rt-lng-bits"
-leaf clo-6384c27cff079dab 6 "vs.core/num-mul"
-leaf clo-6384c27cff079dab 7 "vs.core/num-add"
-leaf clo-6384c27cff079dab 8 "mmap/i32"
-leaf clo-6384c27cff079dab 9 "mmap/cas-i32!"
-leaf clo-6384c27cff079dab 10 "eve.deftype-proto.alloc/-sio-cas-i32!"
-leaf clo-6384c27cff079dab 11 "vs.core/num-bnot"
-leaf clo-6384c27cff079dab 12 "vs.core/num-uint"
+leaf clo-6384c27cff079dab 6 "vs.core/num-add"
+leaf clo-6384c27cff079dab 7 "mmap/i32"
+leaf clo-6384c27cff079dab 8 "mmap/cas-i32!"
+leaf clo-6384c27cff079dab 9 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf clo-6384c27cff079dab 10 "vs.core/num-bnot"
+leaf clo-6384c27cff079dab 11 "vs.core/num-uint"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

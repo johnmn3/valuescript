@@ -3,7 +3,7 @@ name eve.hamt-util/accumulate-512
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:618989b3a9f67fad03b7d5056dbe55ef86f626c8fa88fa36108cb725700cbb32 505
 module meta meta.wasm sha256:ac5f7da19ad08b6ffcf420eacf23c8016fd9c95fc7958584e59e81c596a645e2 856 kind=0
-module fn fn.wasm sha256:e0df2fdc3c06f2ac2e7252c3d6ea07a614f2e092981d7ee9bc3a45e4fa27ff7c 66456 kind=1 arity=68
+module fn fn.wasm sha256:b3edebd8bf4689b690ff13b8692c68d306ebec480e04663cd3d70e0f0acadc3c 54027 kind=1 arity=68
 leaf meta 0 "eve.hamt-util/accumulate-512"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,37 +28,36 @@ leaf fn 1 "map?"
 leaf fn 2 "record?"
 leaf fn 3 "meta"
 leaf fn 4 "transient"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/rt-scope-open-mark"
-leaf fn 9 "aget"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "eve.hamt-util/xxh3-secret"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.core/num-double"
-leaf fn 14 "identity"
-leaf fn 15 "vs.core/rt-vec-lit"
-leaf fn 16 "vs.core/rt-nth-door"
-leaf fn 17 "vs.core/prog--nth--2"
-leaf fn 18 "nth"
-leaf fn 19 "eve.hamt-util/u32-range"
-leaf fn 20 "vs.core/num-ge"
-leaf fn 21 "vs.core/num-sub"
-leaf fn 22 "vs.core/rt-assoc-door"
-leaf fn 23 "vs.core/prog--assoc!--3"
-leaf fn 24 "second"
-leaf fn 25 "first"
-leaf fn 26 "eve.hamt-util/mul128"
-leaf fn 27 "vs.core/rt-drop-own"
-leaf fn 28 "vs.core/num-inc"
-leaf fn 29 "persistent!"
-leaf fn 30 "assoc"
-leaf fn 31 "vs.core/num-long"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "eve.hamt-util/xxh3-secret"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-double"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "vs.core/rt-nth-door"
+leaf fn 15 "vs.core/prog--nth--2"
+leaf fn 16 "nth"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "eve.hamt-util/u32-range"
+leaf fn 19 "vs.core/num-ge"
+leaf fn 20 "vs.core/num-sub"
+leaf fn 21 "vs.core/rt-assoc-door"
+leaf fn 22 "vs.core/prog--assoc!--3"
+leaf fn 23 "second"
+leaf fn 24 "first"
+leaf fn 25 "eve.hamt-util/mul128"
+leaf fn 26 "vs.core/rt-drop-own"
+leaf fn 27 "persistent!"
+leaf fn 28 "assoc"
+leaf fn 29 "vs.core/num-long"
+leaf fn 30 "vs.core/num-mul"
 inline eve.hamt-util/add64
 inline eve.hamt-util/m32to64
 inline eve.hamt-util/read-u64le
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

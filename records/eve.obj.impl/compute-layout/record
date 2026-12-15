@@ -3,7 +3,7 @@ name eve.obj.impl/compute-layout
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:0970be047a7e3bb5b939ef437b88ff6ad275ff212c428e359cededde164e62dc 1176
 module meta meta.wasm sha256:8d055de2ac9bc9192dfcc375af544603800a15c3eb3f0394f1f07ec9a91dba0e 964 kind=0
-module fn fn.wasm sha256:ee712deaacd6d0aa0c4712a427d8d13e3a2d8cbead4797d76cb81abeec9483cc 1975 kind=1 arity=65
+module fn fn.wasm sha256:0ab2b6d5e74f7321e467706df321bad3984eb8bfe2cec1f1d981d8461ff801ad 1983 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ leaf fn 28 "\x02:total-size"
 leaf fn 29 "vs.core/rt-vec-lit"
 inline eve.obj.impl/align-offset
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

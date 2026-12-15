@@ -3,7 +3,7 @@ name eve.thread.cell/cancel-local!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:6f620a3942e5b54eb878e49f6fdb07607e501eee048f242980801ab87e201cb7 437
 module meta meta.wasm sha256:676cd87ea64d153a604110f7a266dacf06f7083aae5c9561c4cd08083e3af85e 810 kind=0
-module fn fn.wasm sha256:16badc2a263ac6b4353edf0184983372bf9a09a6b7ebab6b6d82557ce1064bcb 2276 kind=1 arity=65
+module fn fn.wasm sha256:47d0e3581f6598eec9a31c72cea6cd9db30bbe288da0ea79b423da1fecf3e2e4 2284 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/cancel-local!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ leaf fn 30 "mmap/notify!"
 inline eve.thread-host/send!
 inline eve.thread.cell/cas!
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.array/cas!
 source vendor/eve/src/eve/array.cljc
 span sha256:58b16e32b28a1a47c1883e7b869bc8015e6d311b2d91bf55d2c6f48e5ee6f0ba 272
 module meta meta.wasm sha256:1045937606209b86e0284b9ca9c096b09f6e3f9b7246936b311246bc8e608345 901 kind=0
-module fn fn.wasm sha256:ec3c2d2a5b05821560e8aa642ddd62e3d5d9a6fd3ea765452b3c52de3f287309 1951 kind=1 arity=68
+module fn fn.wasm sha256:5ff40b241e738dda1c4d346a4515e804d7e7dfd1f1dd5698e3bfeb01abc7c0a7 2323 kind=1 arity=68
 leaf meta 0 "eve.array/cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,30 +28,31 @@ leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-int"
 leaf fn 3 "vs.core/num-le"
-leaf fn 4 "vs.core/num-not-equals"
-leaf fn 5 "cas!"
-leaf fn 6 " requires an integer-typed array (not supported on :float32/:float64)"
-leaf fn 7 "vs.core/rt-str2-door"
-leaf fn 8 "vs.core/prog--str--2"
-leaf fn 9 "\x02:eve/illegal-argument"
-leaf fn 10 "zipmap"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "eve.core/ICounted--vs-t--count"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "vs.core/num-ge"
-leaf fn 16 ": index out of bounds: "
-leaf fn 17 " for length "
-leaf fn 18 "cons"
-leaf fn 19 "seq-rest"
-leaf fn 20 "vs.interop/java-str"
-leaf fn 21 "\x02:eve/index-out-of-bounds"
-leaf fn 22 "clo-dcc834974bef5cb4"
-leaf fn 23 "eve.array/IEveArray--vs-t--update-elem!"
-leaf fn 24 "vs.core/rt-ptc-call3"
-leaf fn 25 "=="
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-not-equals"
+leaf fn 6 "cas!"
+leaf fn 7 " requires an integer-typed array (not supported on :float32/:float64)"
+leaf fn 8 "vs.core/rt-str2-door"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "\x02:eve/illegal-argument"
+leaf fn 11 "zipmap"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "eve.core/ICounted--vs-t--count"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 ": index out of bounds: "
+leaf fn 18 " for length "
+leaf fn 19 "cons"
+leaf fn 20 "seq-rest"
+leaf fn 21 "vs.interop/java-str"
+leaf fn 22 "\x02:eve/index-out-of-bounds"
+leaf fn 23 "clo-dcc834974bef5cb4"
+leaf fn 24 "eve.array/IEveArray--vs-t--update-elem!"
+leaf fn 25 "vs.core/rt-ptc-call3"
+leaf fn 26 "=="
 inline eve.array/-update-elem!
 inline eve.array/bounds-check!
 inline eve.array/require-atomic!
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

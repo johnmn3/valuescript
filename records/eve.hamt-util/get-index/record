@@ -3,7 +3,7 @@ name eve.hamt-util/get-index
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:d9d6386d8cebd5b5765f9a9e8ffd737db1fab1854dc49e4a28d550630e4710fa 158
 module meta meta.wasm sha256:3b7fd4eb8115dc64cbdea022b2a23284552d0ad6ad442be945daae420dffe2ce 1007 kind=0
-module fn fn.wasm sha256:c01466627a98ba1987dedbd2c0bf75ddb49eeb1dfcf3de99d396100326ff1871 2428 kind=1 arity=66
+module fn fn.wasm sha256:00c553a657a4c7ad2afa855925fcb92b23d172f54800715b3065a405219d751b 1406 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/get-index"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,12 +25,7 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-dec"
-leaf fn 2 "vs.core/num-sub"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "vs.core/num-ulong"
-leaf fn 6 "vs.core/num-long"
+leaf fn 1 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

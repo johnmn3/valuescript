@@ -3,7 +3,7 @@ name eve.tally/flush!
 source vendor/eve/src/eve/tally.cljc
 span sha256:b8aa9762f1dbeec75fd7328265dcf2fdfb135992c010b0cb011261cf08839938 5771
 module meta meta.wasm sha256:a72ae4a935a52a38a536ddf6da225c50e91ff436467be20be07ea845ebd0f128 2837 kind=0
-module fn fn.wasm sha256:02dcaf10ed6fb598de63a5042ba700229f2b51d5636bdcdc4025d955800e87fd 3089 kind=1 arity=68
+module fn fn.wasm sha256:9da71c5e3fc711dfacfefd41bc9062bcb344ee6b20c411eaa387d0d2785a174b 2938 kind=1 arity=68
 leaf meta 0 "eve.tally/flush!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,18 +38,17 @@ leaf fn 10 "vs.core/rt-count-raw"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.core/rt-nth-door"
 leaf fn 13 "vs.core/prog--nth--2"
-leaf fn 14 "vs.core/num-inc"
-leaf fn 15 "subvec"
-leaf fn 16 "volatile!"
-leaf fn 17 "clo-997133da0d60fa7c"
-leaf fn 18 "clo-08c9ffa8b57e02de"
-leaf fn 19 "reduce"
-leaf fn 20 "vs.core/rt-win-open"
-leaf fn 21 "vs.core/rt-win-q1"
-leaf fn 22 "vs.core/rt-win-q2"
-leaf fn 23 "clo-f3c4cf4a94cd5b5c"
-leaf fn 24 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 25 "vs.core/num-pos?"
-leaf fn 26 "vs.core/num-add"
+leaf fn 14 "subvec"
+leaf fn 15 "volatile!"
+leaf fn 16 "clo-997133da0d60fa7c"
+leaf fn 17 "clo-08c9ffa8b57e02de"
+leaf fn 18 "reduce"
+leaf fn 19 "vs.core/rt-win-open"
+leaf fn 20 "vs.core/rt-win-q1"
+leaf fn 21 "vs.core/rt-win-q2"
+leaf fn 22 "clo-f3c4cf4a94cd5b5c"
+leaf fn 23 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 24 "vs.core/num-pos?"
+leaf fn 25 "vs.core/num-add"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

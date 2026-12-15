@@ -3,7 +3,7 @@ name eve.array/subtype->elem-shift
 source vendor/eve/src/eve/array.cljc
 span sha256:3a38731221d6dd72a1875c694beca6f2f916b2f2444cc1f1a29b7ac41b719749 240
 module meta meta.wasm sha256:11635d7f3ac9d9165033c5d8c9719aacaee7280c500eee4c807863e8abfc300a 844 kind=0
-module fn fn.wasm sha256:f1f870c763dfdf744dfb4e05944b38a56cd1c8b94983ca938e65a1b0ae570c34 1752 kind=1 arity=65
+module fn fn.wasm sha256:081322692a2e31b50b2c764562a5946f03fa045fced513701a54002d3c4b1e19 4296 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->elem-shift"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,13 +21,15 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-int"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "java.lang.IllegalArgumentException"
-leaf fn 3 "No matching clause: "
-leaf fn 4 "vs.core/rt-str2-door"
-leaf fn 5 "vs.core/prog--str--2"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
+leaf fn 0 "java.lang.IllegalArgumentException"
+leaf fn 1 "No matching clause: "
+leaf fn 2 "vs.core/rt-str2-door-l"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/prog--str--2"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/num-int"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/rt-str2-door"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -2,7 +2,7 @@ vs-record 1
 name clo-652148c2542b98d8
 source vendor/eve/src/eve/array.cljc
 span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
-module clo-652148c2542b98d8 clo-652148c2542b98d8.wasm sha256:836a1e9778d292ded9f437acc8be87f12a7c91885cbcf005e3ac90c8c895da07 1349 kind=1 cid=clo-652148c2542b98d8 capc=0 argc=2 arity=66
+module clo-652148c2542b98d8 clo-652148c2542b98d8.wasm sha256:2a74cc731ff4ddf34c7a356029b010220c8e06a0109d5da0b46ce454f9bebe81 1796 kind=1 cid=clo-652148c2542b98d8 capc=0 argc=2 arity=66
 leaf clo-652148c2542b98d8 0 "\x02:sio__"
 leaf clo-652148c2542b98d8 1 "vs.core/prog-h-raw-get"
 leaf clo-652148c2542b98d8 2 "\x02:offset__"
@@ -11,9 +11,8 @@ leaf clo-652148c2542b98d8 4 "eve.deftype-proto.alloc/node-i32"
 leaf clo-652148c2542b98d8 5 "vs.core/num-zero?"
 leaf clo-652148c2542b98d8 6 "eve.array/read-element"
 leaf clo-652148c2542b98d8 7 "vs.core/rt-lng-bits"
-leaf clo-652148c2542b98d8 8 "vs.core/num-lt"
-leaf clo-652148c2542b98d8 9 "reduced?"
-leaf clo-652148c2542b98d8 10 "deref"
-leaf clo-652148c2542b98d8 11 "vs.core/num-inc"
+leaf clo-652148c2542b98d8 8 "reduced?"
+leaf clo-652148c2542b98d8 9 "deref"
+leaf clo-652148c2542b98d8 10 "vs.core/num-lt"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

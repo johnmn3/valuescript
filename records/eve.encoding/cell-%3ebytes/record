@@ -3,7 +3,7 @@ name eve.encoding/cell->bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:a59cdd1ca1c1618675703b09517ec425add9da16297e8dea8d2235c2f3bac80c 165
 module meta meta.wasm sha256:fea41866def9e8eecf6899544b7cd0c0c9b1e880b3ff54e82ef1f072ed135217 800 kind=0
-module fn fn.wasm sha256:2861a306590c77e302c9ffd6826b2f0f244eff3cbaac176560a3ed5c23525149 2137 kind=1 arity=65
+module fn fn.wasm sha256:0f0f5799cf9ed4d1a513e58a495b3764883ee56b62388d70edeb759fe6febbc6 2583 kind=1 arity=65
 leaf meta 0 "eve.encoding/cell->bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,8 +35,7 @@ leaf fn 11 "vs.core/num-ubyte"
 leaf fn 12 "vs.core/rt-store!"
 leaf fn 13 "vs.core/rt-acc-set"
 leaf fn 14 "aset"
-leaf fn 15 "vs.core/num-inc"
-leaf fn 16 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-lt"
 inline eve.encoding/cell
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

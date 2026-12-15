@@ -2,7 +2,7 @@ vs-record 1
 name clo-5a0aed72038278d5
 source vendor/eve/src/eve/digest.cljc
 span sha256:80425d6c441104157fe0bcba1b8f8c5a5d18df51b1c31ed3301aed836f2f839e 935
-module clo-5a0aed72038278d5 clo-5a0aed72038278d5.wasm sha256:9ba3b5590b75362e22a4d3e014abb1a371a9a40a25f6bc45aebb46ce4c28d3d3 3649 kind=1 cid=clo-5a0aed72038278d5 capc=1 argc=0 arity=65
+module clo-5a0aed72038278d5 clo-5a0aed72038278d5.wasm sha256:49976e22120242a73c2e3f84e8f98d4de2187b0f0ce6ff72434f5744e88bbaa7 3567 kind=1 cid=clo-5a0aed72038278d5 capc=1 argc=0 arity=65
 leaf clo-5a0aed72038278d5 0 "eve.deftype-proto.serialize/*shared-write*"
 leaf clo-5a0aed72038278d5 1 "vs.core/rt-var-of"
 leaf clo-5a0aed72038278d5 2 "hash-map"
@@ -40,12 +40,11 @@ leaf clo-5a0aed72038278d5 33 "vs.core/num-ubyte"
 leaf clo-5a0aed72038278d5 34 "vs.core/rt-store!"
 leaf clo-5a0aed72038278d5 35 "vs.core/rt-acc-set"
 leaf clo-5a0aed72038278d5 36 "aset"
-leaf clo-5a0aed72038278d5 37 "vs.core/num-inc"
-leaf clo-5a0aed72038278d5 38 "sha256"
-leaf clo-5a0aed72038278d5 39 "eve.crypto/b1"
-leaf clo-5a0aed72038278d5 40 "vs.core/rt-crypto-sha256"
-leaf clo-5a0aed72038278d5 41 "eve.digest"
-leaf clo-5a0aed72038278d5 42 "eve.crypto-io/ints"
-leaf clo-5a0aed72038278d5 43 "eve.digest/pack-words"
+leaf clo-5a0aed72038278d5 37 "sha256"
+leaf clo-5a0aed72038278d5 38 "eve.crypto/b1"
+leaf clo-5a0aed72038278d5 39 "vs.core/rt-crypto-sha256"
+leaf clo-5a0aed72038278d5 40 "eve.digest"
+leaf clo-5a0aed72038278d5 41 "eve.crypto-io/ints"
+leaf clo-5a0aed72038278d5 42 "eve.digest/pack-words"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

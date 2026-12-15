@@ -3,7 +3,7 @@ name eve.bin/varint-len
 source vendor/eve/src/eve/bin.cljc
 span sha256:f54224f0f14d19021f15b570ba5f2a715b21829c3dcef1ea48cef5fce27632cb 95
 module meta meta.wasm sha256:9d3f591256cb530c5f31e35b68a3bb33b195da4986a6f88d35799d4ef9a31d9e 788 kind=0
-module fn fn.wasm sha256:e73b107b58d5a2903c9b214d561f50c4166f059aa5ccf3124bfb78b9703ad93c 1262 kind=1 arity=65
+module fn fn.wasm sha256:ad2a118a8d80b30f0f1a697fc53fbd1984bacb6db83580989acfc8c359286e96 1111 kind=1 arity=65
 leaf meta 0 "eve.bin/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +21,7 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-bnot"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

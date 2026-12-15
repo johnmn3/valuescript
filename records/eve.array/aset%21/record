@@ -5,7 +5,7 @@ span sha256:d3af51ebfbdd9beb47c029e3aabe91c5b65ac40b193032b9531cc1dd0c895329 271
 module meta meta.wasm sha256:e878aa3cdf3e7ef3473febe41face3a2f3070c76a1b4dc720907c4878b6d50df 852 kind=0
 module value value.wasm sha256:2ba65805a13687c4963f9fa78855e0968c4d1fe1469bc3dcab0f5f8c58560b23 510 kind=2
 module meta.1 meta.1.wasm sha256:0e8510074dc2b18af19b41acacea3fdc845eaa49bc19d614a84e85b8cd2a8a9e 682 kind=0
-module fn fn.wasm sha256:8e4bc4a8f45dd3a958a9791fc47e68c66ac759086be75fd5b36de04924e40f87 1091 kind=1 arity=67
+module fn fn.wasm sha256:55e7d31c35c00daba91fe6e5bfefe8ed97283033970898ece74497116041e41a 1099 kind=1 arity=67
 leaf meta 0 "eve.array/aset!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ inline eve.array/-aset!
 inline eve.core/count
 inline eve.encoding/index-out-of-bounds
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

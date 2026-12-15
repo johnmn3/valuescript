@@ -3,7 +3,7 @@ name eve.map/key-bytes+hash
 source vendor/eve/src/eve/map.cljc
 span sha256:8c54fa3083eddf0094888f6100e44c591c52211143700da62a8176c9b268e3fb 1013
 module meta meta.wasm sha256:e3827d9b947b4b42dd99446b4dd060399d8cc18ca78bd511a384834ec31825a4 872 kind=0
-module fn fn.wasm sha256:b874570294108cf17d2dfcdf7d3518d81e3fcaa757da841b930f44a645cfb047 1911 kind=1 arity=65
+module fn fn.wasm sha256:4c5c38ea46befbae00f4ac3145750643a8c1650c581db1de20728cef4373db90 1919 kind=1 arity=65
 leaf meta 0 "eve.map/key-bytes+hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn 19 "aset"
 inline eve.encoding/cache-get
 inline eve.map/serialize-key-bytes
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

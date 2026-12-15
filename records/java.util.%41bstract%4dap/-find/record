@@ -26,5 +26,8 @@ leaf fn 19 "vs.interop/invoke"
 leaf fn 20 "second"
 leaf fn 21 "\x02:m"
 leaf fn 22 "contains?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.AbstractMap/-find" ["st" "k"] [1 :if [2 :any "no-axiom true?"] [3 :let "r" [4 :call "java.util.AbstractMap/-bsearch" [5 :any "no-axiom get"] [6 :any "no-axiom get"] [7 :var "k"]] [8 :if [9 :any "no-axiom first"] [10 :any "no-axiom nth"] [11 :const nil]]] [12 :let "r" [13 :any "no-axiom get"] [14 :if [15 :any "no-axiom contains?"] [16 :any "vector-items"] [17 :const nil]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

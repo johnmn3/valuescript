@@ -2,18 +2,17 @@ vs-record 1
 name clo-a707eecbcbedddc3
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9e580020468d1ea9bc9c9b1b62b32951243962a9985096f86bd62dba706d59fd 307
-module clo-a707eecbcbedddc3 clo-a707eecbcbedddc3.wasm sha256:65d52d7631b02c5f8b06273a045083ec1c4bd204027189c032511abe5f8aa70b 1439 kind=1 cid=clo-a707eecbcbedddc3 capc=2 argc=1 arity=67
+module clo-a707eecbcbedddc3 clo-a707eecbcbedddc3.wasm sha256:5c6e769599a145bf78a4bc6797f7c3514c8bee7d9a1d87f53e8849db57429ad3 1907 kind=1 cid=clo-a707eecbcbedddc3 capc=2 argc=1 arity=67
 leaf clo-a707eecbcbedddc3 0 "deref"
 leaf clo-a707eecbcbedddc3 1 "alength"
 leaf clo-a707eecbcbedddc3 2 "vs.core/rt-scope-open-mark"
 leaf clo-a707eecbcbedddc3 3 "vs.core/rt-lng-bits"
-leaf clo-a707eecbcbedddc3 4 "vs.core/num-lt"
-leaf clo-a707eecbcbedddc3 5 "vs.core/num-add"
-leaf clo-a707eecbcbedddc3 6 "vs.core/num-double"
-leaf clo-a707eecbcbedddc3 7 "aget"
-leaf clo-a707eecbcbedddc3 8 "aset"
-leaf clo-a707eecbcbedddc3 9 "vs.core/num-inc"
-leaf clo-a707eecbcbedddc3 10 "lookup-value"
-leaf clo-a707eecbcbedddc3 11 "vswap!"
+leaf clo-a707eecbcbedddc3 4 "vs.core/num-add"
+leaf clo-a707eecbcbedddc3 5 "vs.core/num-double"
+leaf clo-a707eecbcbedddc3 6 "aget"
+leaf clo-a707eecbcbedddc3 7 "aset"
+leaf clo-a707eecbcbedddc3 8 "vs.core/num-lt"
+leaf clo-a707eecbcbedddc3 9 "lookup-value"
+leaf clo-a707eecbcbedddc3 10 "vswap!"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

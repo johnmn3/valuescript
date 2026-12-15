@@ -3,7 +3,7 @@ name eve.deftype-proto.serialize/register-deftype-constructor!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:348ca096a64cefce097454e66e995ac5ddf634317f87c315caaaff1c26b27832 896
 module meta meta.wasm sha256:e6b252c11e15e85a6bbab8c9a0d349f6df66ce7d9983adc8db2c6bd008a20834 1143 kind=0
-module fn fn.wasm sha256:3dbf8d383f63c95609f3210d53b6fbc61e72718f6b9b00b45d425b24d772e28a 1085 kind=1 arity=67
+module fn fn.wasm sha256:16d2e0eeccb1a3191c21b379eb91d244ae33d2383859a720518236dc5fad5acf 1585 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.serialize/register-deftype-constructor!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,14 +26,15 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/deftype-constructors"
 leaf fn 1 "lookup-value"
 leaf fn 2 "assoc-in"
-leaf fn 3 "vs.core/num-int"
-leaf fn 4 "swap!"
-leaf fn 5 "vs.core/rt-get-door"
-leaf fn 6 "vs.core/prog--get--2"
-leaf fn 7 "identity"
-leaf fn 8 "vs.core/char-count"
-leaf fn 9 "=="
-leaf fn 10 "clo-a051e33cd57ad646"
-leaf fn 11 "eve.deftype-proto.serialize/register-type-constructor!"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-int"
+leaf fn 5 "swap!"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "identity"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "clo-a051e33cd57ad646"
+leaf fn 12 "eve.deftype-proto.serialize/register-type-constructor!"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

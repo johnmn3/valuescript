@@ -5,7 +5,7 @@ span sha256:5721403ea888fd048e9cd19cce8dea70c8f8bd26888c1061cb954a8a7cb919a7 610
 module meta meta.wasm sha256:d512ef63c9480b92ef6a03148ec7cb38d9e24ca561818fb0dc3921b2b362cad4 1211 kind=0
 module value value.wasm sha256:62bc5bef81fa4a0be3a516e300646bffec8701ed16faed8eb019fa59b081e9e1 520 kind=2
 module meta.1 meta.1.wasm sha256:edf6e1be3dda6cb2cbc000bd81859cf9502f2f7e814483bfdc9659bd4c18555e 702 kind=0
-module fn fn.wasm sha256:5a9bd012f00481667cdf5dc2c5c8106ca4179845831702ece0d2f666f0aec01a 5733 kind=1 arity=67
+module fn fn.wasm sha256:46cbce94750b9d0a1f82f046bc801e69451447525e0d84d4fc14ce13e3e3a87c 5741 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/row-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -82,4 +82,4 @@ inline eve.flat.chunk/->RowSource
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/sister-factory
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

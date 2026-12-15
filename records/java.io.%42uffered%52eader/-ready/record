@@ -46,5 +46,8 @@ leaf fn 39 "-readChars"
 leaf fn 40 "into"
 leaf fn 41 "values-equal"
 leaf fn 42 "less-than"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.io.BufferedReader/-ready" ["this"] [1 :let "st" [2 :call "java.io.Reader/-st" [3 :var "this"]] [4 :let "s" [5 :call "java.io.BufferedReader/ensure-open" [6 :call "java.io.BufferedReader/spill!" [7 :var "st"]]] [8 :let "s'1" [9 :if [10 :any "no-axiom get"] [11 :let "s'1" [12 :if [13 :let "s'1" [14 :any "no-axiom >="] [15 :if [16 :var "s'1"] [17 :call "java.io.BufferedReader/in-ready?" [18 :any "no-axiom get"]] [19 :var "s'1"]]] [20 :call "java.io.BufferedReader/fill" [21 :var "s"]] [22 :var "s"]] [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom assoc"] [26 :var "s'1"]]] [27 :var "s"]] [28 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

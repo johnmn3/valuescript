@@ -2,9 +2,9 @@ vs-record 1
 name clo-6ff00764c4785845
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
-module clo-6ff00764c4785845 clo-6ff00764c4785845.wasm sha256:740f3c2eb0f776bbe79a59438d6e2297b9b68f1c4ca9652a89c31dd8c7e6bb00 964 kind=1 cid=clo-6ff00764c4785845 capc=0 argc=3 arity=67
+module clo-6ff00764c4785845 clo-6ff00764c4785845.wasm sha256:87fd6316486aef5d97ffc9d1ce6a5a03d7f16fc159cb151bf04d93f64d2c2329 870 kind=1 cid=clo-6ff00764c4785845 capc=0 argc=3 arity=67
 leaf clo-6ff00764c4785845 0 "vs.core/rt-lng-bits"
-leaf clo-6ff00764c4785845 1 "vs.core/num-add"
-leaf clo-6ff00764c4785845 2 "mmap/add-i32!"
+leaf clo-6ff00764c4785845 1 "mmap/add-i32!"
+leaf clo-6ff00764c4785845 2 "vs.core/num-add"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

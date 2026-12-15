@@ -3,7 +3,7 @@ name eve.jlog/owner-word
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9d70beb4b165ecd642b6478258ecc1a0caa062afc7e7d163dd0b6aa158fddb89 284
 module meta meta.wasm sha256:ce86e38c940ff9276046e0c39049ff95486c121c2022fbaf5b58893b5ac72912 1006 kind=0
-module fn fn.wasm sha256:ba6ef098bee531e6ec6b9f077a40220e32513e36fe82a4a7b49b069b12bec630 1243 kind=1 arity=66
+module fn fn.wasm sha256:0087065aa73b4c1362941b4d6670986c3fa75777f983bc7e7a83092edae87b94 1182 kind=1 arity=66
 leaf meta 0 "eve.jlog/owner-word"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/num-inc"
 inline eve.int32/i32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

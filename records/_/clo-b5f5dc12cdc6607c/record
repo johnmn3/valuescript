@@ -2,7 +2,7 @@ vs-record 1
 name clo-b5f5dc12cdc6607c
 source vendor/eve/src/eve/list.cljc
 span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
-module clo-b5f5dc12cdc6607c clo-b5f5dc12cdc6607c.wasm sha256:e63f5b3a1867b72f45ddcb70574577ef29ed36d2102a2b3d159556e875bb05b9 2474 kind=1 cid=clo-b5f5dc12cdc6607c capc=0 argc=1 arity=65
+module clo-b5f5dc12cdc6607c clo-b5f5dc12cdc6607c.wasm sha256:29b99b3ea04160d103c7ed7ae6ed281799cdb0a01ecfed4f9c63e674899f044f 2321 kind=1 cid=clo-b5f5dc12cdc6607c capc=0 argc=1 arity=65
 leaf clo-b5f5dc12cdc6607c 0 "\x02:sio__"
 leaf clo-b5f5dc12cdc6607c 1 "vs.core/prog-h-raw-get"
 leaf clo-b5f5dc12cdc6607c 2 "\x02:offset__"
@@ -17,12 +17,11 @@ leaf clo-b5f5dc12cdc6607c 10 "lookup-value"
 leaf clo-b5f5dc12cdc6607c 11 "number?"
 leaf clo-b5f5dc12cdc6607c 12 "vs.core/num-bnot"
 leaf clo-b5f5dc12cdc6607c 13 "vs.core/rt-lng-bits"
-leaf clo-b5f5dc12cdc6607c 14 "vs.core/num-mul"
-leaf clo-b5f5dc12cdc6607c 15 "vs.core/num-add"
-leaf clo-b5f5dc12cdc6607c 16 "mmap/i32"
-leaf clo-b5f5dc12cdc6607c 17 "mmap/load-i32"
-leaf clo-b5f5dc12cdc6607c 18 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-b5f5dc12cdc6607c 19 "eve.list/make-list"
-leaf clo-b5f5dc12cdc6607c 20 "vs.core/num-dec"
+leaf clo-b5f5dc12cdc6607c 14 "vs.core/num-add"
+leaf clo-b5f5dc12cdc6607c 15 "mmap/i32"
+leaf clo-b5f5dc12cdc6607c 16 "mmap/load-i32"
+leaf clo-b5f5dc12cdc6607c 17 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-b5f5dc12cdc6607c 18 "eve.list/make-list"
+leaf clo-b5f5dc12cdc6607c 19 "vs.core/num-dec"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

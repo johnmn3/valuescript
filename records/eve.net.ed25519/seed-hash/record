@@ -3,7 +3,7 @@ name eve.net.ed25519/seed-hash
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:a2af7f9fe3b1b1a3bfbb2337a7f259f5b7e0304c34e65afc806636a2c0fe5641 475
 module meta meta.wasm sha256:3e7c87f5c0d7fab5479174eea910ee579bf941f7addfa6403ecc4a14aaff6a86 874 kind=0
-module fn fn.wasm sha256:8bd9d8f97d4e741fdca37e313c9198948516105abfb9d78aa34a706a1c505664 1650 kind=1 arity=65
+module fn fn.wasm sha256:5e21de7bc85da28751b5b5327f81eede06535cb0fa23a3f4319c4cc19c34a088 1658 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/seed-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 19 "assoc"
 leaf fn 20 "vs.core/num-add"
 inline eve.net.sha512/sha512
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

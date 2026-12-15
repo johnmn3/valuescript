@@ -5,7 +5,7 @@ span sha256:d69df5bc3f6a9b2e355a494647d5f7b243df4bd496b9dd98c6faeb6aaec078d2 423
 module meta meta.wasm sha256:65b79bc86b594afca2e6dc293f7e2e49a30b4ec9eb2cbc2fbeeb5bdbabc3aeaf 1120 kind=0
 module fn fn.wasm sha256:abce669660b1914994797e9cd714713705903e2dcc4b2ce52c461e1d36ca9a7f 548 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:73fbe67f2edfd911406f94c4c3b84adb48e60ee5a108905b33d3081c091dd58c 581 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:4d5525ca956f03d1664724c4d75c984fefaa215827cc5013fedbb7a1b5a21053 2139 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:f0681134f8c9c30e9d740961e5e18284736a4c779091516a783fdc25cec84dd6 2667 kind=1 arity=68
 leaf meta 0 "eve.array/afill!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,20 +39,20 @@ leaf fn.2 0 "eve.core/ICounted--vs-t--count"
 leaf fn.2 1 "vs.core/rt-ptc-call1"
 leaf fn.2 2 "vs.core/num-min"
 leaf fn.2 3 "vs.core/rt-lng-bits"
-leaf fn.2 4 "vs.core/num-lt"
-leaf fn.2 5 "vs.core/num-ge"
-leaf fn.2 6 "Index out of bounds: "
-leaf fn.2 7 "cons"
-leaf fn.2 8 "seq-rest"
-leaf fn.2 9 "vs.interop/java-str"
-leaf fn.2 10 "\x02:eve/index-out-of-bounds"
-leaf fn.2 11 "zipmap"
-leaf fn.2 12 "ex-info"
-leaf fn.2 13 "throw-error"
-leaf fn.2 14 "eve.array/IEveArray--vs-t--aset!"
-leaf fn.2 15 "vs.core/rt-ptc-call3"
+leaf fn.2 4 "vs.core/num-ge"
+leaf fn.2 5 "Index out of bounds: "
+leaf fn.2 6 "cons"
+leaf fn.2 7 "seq-rest"
+leaf fn.2 8 "vs.interop/java-str"
+leaf fn.2 9 "\x02:eve/index-out-of-bounds"
+leaf fn.2 10 "zipmap"
+leaf fn.2 11 "ex-info"
+leaf fn.2 12 "throw-error"
+leaf fn.2 13 "eve.array/IEveArray--vs-t--aset!"
+leaf fn.2 14 "vs.core/rt-ptc-call3"
+leaf fn.2 15 "vs.core/num-lt"
 leaf fn.2 16 "vs.core/num-inc"
 inline eve.array/aset!
 inline eve.core/count
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.jlog/await-durable!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:c0cb9c28fdbabf21c1aa2ffdb2c4e621d22f9df7e00914d892c1456b43073770 675
 module meta meta.wasm sha256:9d79eb4e442b3cca546e19b9dc69ab4e03df2cb07431e5eb0785f0f637131e46 1073 kind=0
-module fn fn.wasm sha256:c99b95be855972000d5e85105df5c3d12827cec8d1a0a02534b3add7f5cdbdeb 5706 kind=1 arity=69
+module fn fn.wasm sha256:74bcf28fe1dfd36d8d04816f2e3a3d22dd203b7a602e3c1dddf19f8b8d05d281 5241 kind=1 arity=69
 leaf meta 0 "eve.jlog/await-durable!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,18 +47,16 @@ leaf fn 18 "vs.core/rt-lng-bits"
 leaf fn 19 "vs.core/num-add"
 leaf fn 20 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 21 "vs.core/rt-ptc-call2"
-leaf fn 22 "=="
-leaf fn 23 "vs.core/num-gt"
-leaf fn 24 "eve.jlog/resolve-void!"
-leaf fn 25 "eve.jlog/H_DURABLE"
-leaf fn 26 "eve.mem/IMemRegion--vs-t--wait-i32!"
-leaf fn 27 "vs.core/rt-ptc-fn"
-leaf fn 28 "vs.core/rt-vec-lit"
-leaf fn 29 "apply"
-leaf fn 30 "vs.core/num-inc"
+leaf fn 22 "vs.core/num-gt"
+leaf fn 23 "eve.jlog/resolve-void!"
+leaf fn 24 "eve.jlog/H_DURABLE"
+leaf fn 25 "eve.mem/IMemRegion--vs-t--wait-i32!"
+leaf fn 26 "vs.core/rt-ptc-fn"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "apply"
 inline eve.jlog/hole-dead?
 inline eve.jlog/serial-
 inline eve.mem/-wait-i32!
 inline eve.process/now-ms
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

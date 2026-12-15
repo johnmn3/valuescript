@@ -3,7 +3,7 @@ name eve.flat-io/varint
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:be95150966ba2a7179db03a33d828737850577df36e11e47af0d5d2837deaab3 271
 module meta meta.wasm sha256:6f100eacc2142b340ef9f605e0a422efa7f37c4af2b1792eb74451842c5043a4 836 kind=0
-module fn fn.wasm sha256:b4b68dd5bf5174beed21cd217e13c9ec06e1af43e76b23f906d9c71fd73f02a5 2300 kind=1 arity=66
+module fn fn.wasm sha256:4bfe3a7ee40f95c1451fdcdaf6486cb7f3e536e773259857e571780712ca0287 1945 kind=1 arity=66
 leaf meta 0 "eve.flat-io/varint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,6 @@ leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "vs.core/num-add"
 inline eve.flat-io/u8
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

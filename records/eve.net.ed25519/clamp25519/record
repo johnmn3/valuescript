@@ -3,7 +3,7 @@ name eve.net.ed25519/clamp25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:210134ad725dabf0b1d4e49f4fd4d687c8a71a10c0b50d1a62c5e8c58c6977e7 212
 module meta meta.wasm sha256:18ab6bbd34d17842be46d5cb3f266f16091828b514ba367bce7c5cabc895903c 934 kind=0
-module fn fn.wasm sha256:7489898c843c46fe8b561752fa420911e183dc124dbf9f59dd0b9a394afe35c8 952 kind=1 arity=65
+module fn fn.wasm sha256:bd2d78d4f7b65a0bf1f4d269c8bf8a4254217b4e7bef21a9c81047088faf516c 960 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/clamp25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "assoc"
 leaf fn 7 "vs.core/num-add"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

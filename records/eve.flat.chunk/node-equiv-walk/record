@@ -5,7 +5,7 @@ span sha256:4b0f28c76c2ff1593302c490a800b6a319702f682cf8e08a7ea7962f0661f6ed 124
 module meta meta.wasm sha256:e43842edb64b60edc4153e0c3921c2090d6531752c11228561e613c7276babb6 980 kind=0
 module value value.wasm sha256:388fdbd14ab487fb14d32c1eadccccddcaa055cdd720527b0e61f86507261443 525 kind=2
 module meta.1 meta.1.wasm sha256:769fc507474da36557b5f4537bf613f2377406f8cef145d97b647662d44e0e3d 712 kind=0
-module fn fn.wasm sha256:ac15c4aeceec520f8294c0c9e9525f1ba65e2fc660e4575a1036be17a003a8f3 24244 kind=1 arity=67
+module fn fn.wasm sha256:69143812132b3ad9868641f46415be55615a70853a9166abf32d8c1aebe661df 20625 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/node-equiv-walk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,32 +52,32 @@ leaf fn 4 "vs.core/rt-field"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "binary-ubyte"
 leaf fn 7 "vs.core/num-ulong"
-leaf fn 8 "=="
-leaf fn 9 "sequential?"
-leaf fn 10 "map?"
-leaf fn 11 "set?"
-leaf fn 12 "eve.flat.chunk/elem-count"
-leaf fn 13 "vs.core/char-count"
+leaf fn 8 "sequential?"
+leaf fn 9 "map?"
+leaf fn 10 "set?"
+leaf fn 11 "eve.flat.chunk/elem-count"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "=="
 leaf fn 14 "seq"
 leaf fn 15 "eve.flat.chunk/row-handle"
 leaf fn 16 "lookup-value"
 leaf fn 17 "eve.flat.chunk/elem-at"
 leaf fn 18 "first"
 leaf fn 19 "eve.flat.chunk/equiv-any"
-leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "next"
-leaf fn 22 "eve.flat.chunk/entries-of-node"
+leaf fn 20 "next"
+leaf fn 21 "eve.flat.chunk/entries-of-node"
+leaf fn 22 "vs.core/rt-count-raw"
 leaf fn 23 "clo-29808be7057e7221"
 leaf fn 24 "every?"
 leaf fn 25 "vs.core/num-lt"
 leaf fn 26 "vs.core/num-bnot"
-leaf fn 27 "vs.core/num-add"
-leaf fn 28 "nth"
-leaf fn 29 "\x02:wide?"
-leaf fn 30 "vs.core/num-long"
-leaf fn 31 "vs.core/rt-vec-lit"
-leaf fn 32 "clo-23db03391c9d1b7e"
-leaf fn 33 "some"
+leaf fn 27 "nth"
+leaf fn 28 "\x02:wide?"
+leaf fn 29 "vs.core/num-long"
+leaf fn 30 "vs.core/rt-vec-lit"
+leaf fn 31 "clo-23db03391c9d1b7e"
+leaf fn 32 "some"
+leaf fn 33 "vs.core/num-inc"
 leaf fn 34 "eve.flat.chunk/handle-digest"
 leaf fn 35 "eve.flat.chunk/flat-handle?"
 leaf fn 36 "eve.flat.chunk/digest-of"
@@ -90,4 +90,4 @@ inline eve.flat.chunk/off-at
 inline eve.flat.chunk/set-parts
 inline eve.flat.chunk/tag-at
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

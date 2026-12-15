@@ -3,7 +3,7 @@ name eve.list/alloc-list-node!
 source vendor/eve/src/eve/list.cljc
 span sha256:52899bbb0a161d6ddfa50b5b605c88d5e6d5d7c1195d9228a5c513ec6c3c9dc0 431
 module meta meta.wasm sha256:994e8f42265b3a99d4728c882afe4032ff133d3dff59b33068ee775c6db1fdfc 933 kind=0
-module fn fn.wasm sha256:6ab5aa69d8271e5969ecb7f642091d9b8127cb6cbc65d8a0fbc383e53395d9aa 11865 kind=1 arity=67
+module fn fn.wasm sha256:b6000f6466fae2eca300dd252caccba2884966e88b489008525ec86168b8080d 12387 kind=1 arity=67
 leaf meta 0 "eve.list/alloc-list-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,25 +38,23 @@ leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 12 "eve.list/NODE_NEXT_OFFSET"
 leaf fn 13 "vs.core/num-bnot"
-leaf fn 14 "vs.core/num-mul"
-leaf fn 15 "mmap/i32"
-leaf fn 16 "mmap/store-i32!"
-leaf fn 17 "mmap/i32!"
-leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 19 "eve.list/NODE_VLEN_OFFSET"
-leaf fn 20 "vs.core/num-uint"
-leaf fn 21 "vs.core/num-pos?"
-leaf fn 22 "vs.core/rt-scope-open-mark"
-leaf fn 23 "vs.core/num-lt"
-leaf fn 24 "aget"
-leaf fn 25 "vs.core/rt-long-of"
-leaf fn 26 "mmap/u8!"
-leaf fn 27 "vs.core/num-inc"
-leaf fn 28 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 29 "vs.core/num-double"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "mmap/store-i32!"
+leaf fn 16 "mmap/i32!"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 18 "eve.list/NODE_VLEN_OFFSET"
+leaf fn 19 "vs.core/num-uint"
+leaf fn 20 "vs.core/num-pos?"
+leaf fn 21 "vs.core/rt-scope-open-mark"
+leaf fn 22 "aget"
+leaf fn 23 "vs.core/rt-long-of"
+leaf fn 24 "mmap/u8!"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 27 "vs.core/num-double"
 inline eve.list/bytes-length
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

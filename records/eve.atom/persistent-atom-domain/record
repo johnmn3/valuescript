@@ -3,7 +3,7 @@ name eve.atom/persistent-atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:8283f683b48277c0553a418a3356bd1f9ffd61cc337fc7135cdea3421ef54599 3281
 module meta meta.wasm sha256:2bf698f5e0a74dc45a1215556297ffceda2948b5805aa6648a74526aa4973a24 2943 kind=0
-module fn fn.wasm sha256:5fbb3bf47a9c8a64aeb2bd0226213ce7fa052da1ce209154f6ddd7b854cceb38 4011 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:766394304f31dc6f810d4e297a0f63eefbf1124e07c3e49a0a46a74bf6f39fb1 4149 kind=1 arity=66 rest=1
 leaf meta 0 "eve.atom/persistent-atom-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,28 +73,29 @@ leaf fn 36 "vs.interop/java-str"
 leaf fn 37 ""
 leaf fn 38 "wasi/path-write"
 leaf fn 39 "vs.core/num-zero?"
-leaf fn 40 "vs.core/num-equals"
-leaf fn 41 "eve.process/create-exclusive!: WASI errno "
-leaf fn 42 " creating "
-leaf fn 43 "\x02:path"
-leaf fn 44 "\x02:errno"
-leaf fn 45 "ex-info"
-leaf fn 46 "throw-error"
-leaf fn 47 "\x02:journal?"
-leaf fn 48 "\x02:create?"
-leaf fn 49 "assoc"
-leaf fn 50 "eve.atom/open-mmap-domain!"
-leaf fn 51 "atom"
-leaf fn 52 "eve.atom/MmapAtomDomain--vs-shape"
-leaf fn 53 "\x02:vs-lay--965737891"
-leaf fn 54 "vs.core/rt-struct-alloc-t"
-leaf fn 55 "vs.core/rt-struct-set-mut"
-leaf fn 56 "vs.core/rt-win-open"
-leaf fn 57 "vs.core/rt-win-q1"
-leaf fn 58 "vs.core/rt-win-q2"
-leaf fn 59 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 40 "vs.core/rt-lng-bits"
+leaf fn 41 "vs.core/num-equals"
+leaf fn 42 "eve.process/create-exclusive!: WASI errno "
+leaf fn 43 " creating "
+leaf fn 44 "\x02:path"
+leaf fn 45 "\x02:errno"
+leaf fn 46 "ex-info"
+leaf fn 47 "throw-error"
+leaf fn 48 "\x02:journal?"
+leaf fn 49 "\x02:create?"
+leaf fn 50 "assoc"
+leaf fn 51 "eve.atom/open-mmap-domain!"
+leaf fn 52 "atom"
+leaf fn 53 "eve.atom/MmapAtomDomain--vs-shape"
+leaf fn 54 "\x02:vs-lay--965737891"
+leaf fn 55 "vs.core/rt-struct-alloc-t"
+leaf fn 56 "vs.core/rt-struct-set-mut"
+leaf fn 57 "vs.core/rt-win-open"
+leaf fn 58 "vs.core/rt-win-q1"
+leaf fn 59 "vs.core/rt-win-q2"
+leaf fn 60 "vs.core/prog-h-state-swap-stmt4"
 inline eve.atom/MmapAtomDomain--vs-new
 inline eve.process/create-exclusive!
 inline eve.process/ensure-parent-dir!
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

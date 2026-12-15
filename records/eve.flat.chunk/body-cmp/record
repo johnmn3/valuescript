@@ -3,7 +3,7 @@ name eve.flat.chunk/body-cmp
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9405c10e0c5dd2e23e471812531d2faf00320317fc05c9d17dba48affc54f53b 779
 module meta meta.wasm sha256:afba5ca6d0da8c92b74253faf0472f84fe1b1c1f1bbc246d3511af50721c936a 1322 kind=0
-module fn fn.wasm sha256:bedc684b31411e713f6a68e3d274db275db1c20bae0a1d27c33b438d6a8b532f 9503 kind=1 arity=69
+module fn fn.wasm sha256:24b348885c6542bead906a90b401b00d65b18186413d15487d748bcd669cdaa4 7094 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/body-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,23 +30,20 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "string?"
 leaf fn 3 "=="
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-inc"
-leaf fn 6 "eve.flat-io/key-cmp"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "vs.core/num-lt"
-leaf fn 9 "alength"
-leaf fn 10 "vs.core/num-ulong"
-leaf fn 11 "vs.core/num-sub"
-leaf fn 12 "vs.core/rt-scope-open-mark"
-leaf fn 13 "binary?"
-leaf fn 14 "vs.core/num-double"
-leaf fn 15 "aget"
-leaf fn 16 "vs.core/num-gt"
-leaf fn 17 "vs.core/num-long"
+leaf fn 4 "eve.flat-io/key-cmp"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "alength"
+leaf fn 8 "vs.core/num-ulong"
+leaf fn 9 "vs.core/rt-scope-open-mark"
+leaf fn 10 "binary?"
+leaf fn 11 "vs.core/num-double"
+leaf fn 12 "aget"
+leaf fn 13 "vs.core/num-gt"
+leaf fn 14 "vs.core/num-long"
 inline eve.flat-io/bytes-cmp
 inline eve.flat-io/u32
 inline eve.flat-io/u8
 inline eve.flat.chunk/byte-len
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

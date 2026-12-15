@@ -2,7 +2,7 @@ vs-record 1
 name clo-a051e33cd57ad646
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:348ca096a64cefce097454e66e995ac5ddf634317f87c315caaaff1c26b27832 896
-module clo-a051e33cd57ad646 clo-a051e33cd57ad646.wasm sha256:0b50ccdba54aeaffb4ed14df0957d41186e5e42bfb6526fdf4c4c1a75d7900e2 1109 kind=1 cid=clo-a051e33cd57ad646 capc=2 argc=2 arity=68
+module clo-a051e33cd57ad646 clo-a051e33cd57ad646.wasm sha256:1f03e7d3359c7b6520783f6bac6c173ae473437a984afb18ec0043c4da03f5af 1125 kind=1 cid=clo-a051e33cd57ad646 capc=2 argc=2 arity=68
 leaf clo-a051e33cd57ad646 0 "eve.deftype-proto.serialize/header-name-hash-reader"
 leaf clo-a051e33cd57ad646 1 "lookup-value"
 leaf clo-a051e33cd57ad646 2 "deref"
@@ -17,4 +17,4 @@ leaf clo-a051e33cd57ad646 10 "vs.core/rt-kvmap-own"
 leaf clo-a051e33cd57ad646 11 "ex-info"
 leaf clo-a051e33cd57ad646 12 "throw-error"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

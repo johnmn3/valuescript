@@ -3,7 +3,7 @@ name eve.map/hamt-get
 source vendor/eve/src/eve/map.cljc
 span sha256:32828d36c0f81c3a73b15b974933ec51b3e492c66ec9a97719724bf985ef6ed2 2130
 module meta meta.wasm sha256:08246f090e95397126c3a2f18423620cccdee8064c4c9b1ef4c06e31ff798f2b 2065 kind=0
-module fn fn.wasm sha256:04f4c473cd97cf72266d4763c16ed19c3c21db0dccbd6fdc98c24c0cf11a2bf7 6220 kind=1 arity=68
+module fn fn.wasm sha256:f794ab22c580c20e1c5f1238ff9f43fce1e24d64cbb2937a5e34616825d01d02 6232 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,26 +44,26 @@ leaf fn 12 "number?"
 leaf fn 13 "eve.map/INT-KEY-MEMO-N"
 leaf fn 14 "vs.core/num-lt"
 leaf fn 15 "eve.map/int-key-memo"
-leaf fn 16 "vs.core/num-int"
-leaf fn 17 "aget"
-leaf fn 18 "aset"
-leaf fn 19 "eve.map/NIL_OFFSET"
-leaf fn 20 "=="
-leaf fn 21 "vs.core/prog-h-vs-type"
-leaf fn 22 "eve.deftype-proto.alloc/JvmSlabCtx"
-leaf fn 23 "vs.core/prog-h-type-key"
-leaf fn 24 "vs.core/num-equals"
-leaf fn 25 "eve.deftype-proto.alloc/LoggingSlabIO"
-leaf fn 26 "\x02:vs-lay--1679067756"
-leaf fn 27 "vs.core/rt-slot-ref"
-leaf fn 28 "\x02:inner"
-leaf fn 29 "vs.core/rt-field"
-leaf fn 30 "some?"
-leaf fn 31 "eve.map/hamt-get-view"
-leaf fn 32 "eve.map/hamt-get-words"
-leaf fn 33 "vs.core/num-long"
-leaf fn 34 "vs.core/num-neg?"
+leaf fn 16 "aget"
+leaf fn 17 "aset"
+leaf fn 18 "eve.map/NIL_OFFSET"
+leaf fn 19 "=="
+leaf fn 20 "vs.core/prog-h-vs-type"
+leaf fn 21 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf fn 22 "vs.core/prog-h-type-key"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 25 "\x02:vs-lay--1679067756"
+leaf fn 26 "vs.core/rt-slot-ref"
+leaf fn 27 "\x02:inner"
+leaf fn 28 "vs.core/rt-field"
+leaf fn 29 "some?"
+leaf fn 30 "eve.map/hamt-get-view"
+leaf fn 31 "eve.map/hamt-get-words"
+leaf fn 32 "vs.core/num-long"
+leaf fn 33 "vs.core/num-neg?"
+leaf fn 34 "vs.core/num-int"
 inline eve.deftype-proto.alloc/node-viewable?
 inline eve.map/key-bytes+hash
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

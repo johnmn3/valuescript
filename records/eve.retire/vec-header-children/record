@@ -3,7 +3,7 @@ name eve.retire/vec-header-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:caa9df132addb33a01a4ca07b4275a4ff084d9807e4a09c463c32127851f508e 557
 module meta meta.wasm sha256:1474610c324cc9cf8cd96b8620b597cd0154f3e0c16c92215c099fa97e90063f 954 kind=0
-module fn fn.wasm sha256:7731c27d5a1a4f12a6f3e00dcd591bd91eaa6ce6d548627aa3094146cecc935f 15228 kind=1 arity=66
+module fn fn.wasm sha256:4dcb58f629641b0ae6ad06af7917e5ab8b0c5209cb028cfadc71eb55210bbaa0 10755 kind=1 arity=66
 leaf meta 0 "eve.retire/vec-header-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,21 +25,20 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/load-i32"
-leaf fn 5 "mmap/i32"
-leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/num-dec"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "eve.retire/NIL"
-leaf fn 11 "lookup-value"
-leaf fn 12 "vs.core/num-not-equals"
-leaf fn 13 "\x02:vec"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "conj"
-leaf fn 16 "\x02:leaf"
+leaf fn 2 "mmap/load-i32"
+leaf fn 3 "mmap/i32"
+leaf fn 4 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-dec"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "eve.retire/NIL"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-not-equals"
+leaf fn 11 "\x02:vec"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "conj"
+leaf fn 14 "\x02:leaf"
+leaf fn 15 "vs.core/num-add"
 inline eve.slab-io/read-i32
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

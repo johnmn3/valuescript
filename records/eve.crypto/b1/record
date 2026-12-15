@@ -3,7 +3,7 @@ name eve.crypto/b1
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:99b5d8c727869103c6ca048365e711c74049acbf832c2976500f99ac3bbe3ede 927
 module meta meta.wasm sha256:38222f6f945ad8e2df4212b396ed02eeec56e5805ada1566bdfd6519486bb2bd 1106 kind=0
-module fn fn.wasm sha256:fa2b6d07372b3071c73fd0585dbb8dee0b6a77107813902d4d6e03f2daa92e74 4114 kind=1 arity=66
+module fn fn.wasm sha256:219c9660abf50b2c0307835cb8c9c15a29f5b0172839110ed2d181eca2cb01b0 5610 kind=1 arity=66
 leaf meta 0 "eve.crypto/b1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,23 +42,23 @@ leaf fn 15 "\x02:off"
 leaf fn 16 "n"
 leaf fn 17 "\x02:n"
 leaf fn 18 "vs.core/num-zero?"
-leaf fn 19 "vs.core/char-count"
-leaf fn 20 "vs.core/num-equals"
-leaf fn 21 "vs.core/num-add"
-leaf fn 22 "vs.core/rt-bin-sub"
-leaf fn 23 "\x02:run"
-leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "vs.core/rt-nth-door"
-leaf fn 26 "vs.core/prog--nth--2"
-leaf fn 27 "vs.core/rt-scope-open-mark"
-leaf fn 28 "transient"
-leaf fn 29 "vs.core/num-lt"
-leaf fn 30 "vs.core/num-inc"
-leaf fn 31 "vs.core/num-double"
-leaf fn 32 "aget"
-leaf fn 33 "vs.core/num-bnot"
-leaf fn 34 "conj!"
-leaf fn 35 "persistent!"
+leaf fn 19 "vs.core/rt-count-raw"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "vs.core/rt-bin-sub"
+leaf fn 25 "\x02:run"
+leaf fn 26 "vs.core/rt-nth-door"
+leaf fn 27 "vs.core/prog--nth--2"
+leaf fn 28 "vs.core/rt-scope-open-mark"
+leaf fn 29 "transient"
+leaf fn 30 "vs.core/num-double"
+leaf fn 31 "aget"
+leaf fn 32 "vs.core/num-bnot"
+leaf fn 33 "conj!"
+leaf fn 34 "persistent!"
+leaf fn 35 "vs.core/num-lt"
 leaf fn 36 "vs.base.bin/of-ints"
 leaf fn 37 "eve.crypto-io/host-bytes-type"
 leaf fn 38 "vs.interop/type-of"
@@ -83,4 +83,4 @@ inline eve.crypto-io/run-ints
 inline eve.deftype-proto.serialize/bin-run
 inline eve.deftype-proto.serialize/bin?
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -2,7 +2,7 @@ vs-record 1
 name clo-d3245d161e6a9011
 source vendor/eve/src/eve/vec.cljc
 span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
-module clo-d3245d161e6a9011 clo-d3245d161e6a9011.wasm sha256:474dba519f5335e494a73e329c87745167920a7cce3b81b6a2be71581da929ea 1964 kind=1 cid=clo-d3245d161e6a9011 capc=0 argc=2 arity=66
+module clo-d3245d161e6a9011 clo-d3245d161e6a9011.wasm sha256:5dd58a66dc99c7b6f76a224fd191fdcb720c4c0ed9b058466008e8398733992e 2244 kind=1 cid=clo-d3245d161e6a9011 capc=0 argc=2 arity=66
 leaf clo-d3245d161e6a9011 0 "\x02:vs-lay--163166450"
 leaf clo-d3245d161e6a9011 1 "vs.core/rt-slot-ref"
 leaf clo-d3245d161e6a9011 2 "\x02:sio__"
@@ -10,12 +10,11 @@ leaf clo-d3245d161e6a9011 3 "vs.core/rt-field"
 leaf clo-d3245d161e6a9011 4 "\x02:offset__"
 leaf clo-d3245d161e6a9011 5 "eve.deftype-proto.alloc/node-i32"
 leaf clo-d3245d161e6a9011 6 "vs.core/num-int"
-leaf clo-d3245d161e6a9011 7 "vs.core/num-equals"
-leaf clo-d3245d161e6a9011 8 "eve.vec/nth-impl"
-leaf clo-d3245d161e6a9011 9 "vs.core/rt-lng-bits"
+leaf clo-d3245d161e6a9011 7 "vs.core/rt-lng-bits"
+leaf clo-d3245d161e6a9011 8 "vs.core/num-equals"
+leaf clo-d3245d161e6a9011 9 "eve.vec/nth-impl"
 leaf clo-d3245d161e6a9011 10 "vs.core/num-ge"
 leaf clo-d3245d161e6a9011 11 "reduced?"
 leaf clo-d3245d161e6a9011 12 "deref"
-leaf clo-d3245d161e6a9011 13 "vs.core/num-inc"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

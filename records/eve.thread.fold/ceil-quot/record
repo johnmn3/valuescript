@@ -3,7 +3,7 @@ name eve.thread.fold/ceil-quot
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:6df298c87895c0b75016409ba6eca44966b638d3f891e595bad4dd17974782e0 46
 module meta meta.wasm sha256:590bb86178937eb6873593291db4efa06bb502e14115f3f2a5875333b01fa276 814 kind=0
-module fn fn.wasm sha256:35f95c488d907e8457096cfbf00b6253219d8692cddb6ff6e30e0718a715966a 534 kind=1 arity=66
+module fn fn.wasm sha256:3ead8b49fb06e37d573bff7788b7be65176534b658a032acee5aab999718a2f7 542 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/ceil-quot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 0 "vs.core/num-dec"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/num-quot"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

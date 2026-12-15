@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-len-9to16
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:4da23b0563e28fa854794a8166b42f98fb793dae704aaf3a820cd8586005499f 624
 module meta meta.wasm sha256:df0720fd5a92dd96a6762a3e49681bd26d2a7823255ff3f8bc367b44a6872d73 824 kind=0
-module fn fn.wasm sha256:ecae0a816d9d1c1fb585a428d67bee96802438f94a9e4f536a2effb6b85552f3 91752 kind=1 arity=66
+module fn fn.wasm sha256:21a84e630ef02832fbc7f10384b1c9c06074f0e195296eb9f1c14b3c88e1bb16 68000 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-9to16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,23 +25,23 @@ leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-sub"
-leaf fn 7 "eve.hamt-util/xxh3-secret"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/num-double"
-leaf fn 10 "identity"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "eve.hamt-util/prime64-1"
-leaf fn 13 "eve.hamt-util/mul128"
-leaf fn 14 "nth"
-leaf fn 15 "vs.core/num-dec"
-leaf fn 16 "eve.hamt-util/u32-range"
-leaf fn 17 "vs.core/num-ge"
-leaf fn 18 "second"
-leaf fn 19 "eve.hamt-util/prime32-2"
-leaf fn 20 "vs.core/num-mod"
+leaf fn 4 "eve.hamt-util/xxh3-secret"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "eve.hamt-util/prime64-1"
+leaf fn 10 "eve.hamt-util/mul128"
+leaf fn 11 "nth"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "eve.hamt-util/u32-range"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "second"
+leaf fn 17 "eve.hamt-util/prime32-2"
+leaf fn 18 "vs.core/num-dec"
+leaf fn 19 "vs.core/num-mod"
+leaf fn 20 "vs.core/num-mul"
 leaf fn 21 "vs.core/num-quot"
 leaf fn 22 "eve.hamt-util/prime64-2"
 leaf fn 23 "eve.hamt-util/xxh3-avalanche"
@@ -54,4 +54,4 @@ inline eve.hamt-util/read-u64le
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

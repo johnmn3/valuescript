@@ -3,7 +3,7 @@ name eve.atom/wait-hold-clear!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c31cb95a7672bb0b99323f3585d0a88d0f716ccefc78038a1ffebbab6062f9da 481
 module meta meta.wasm sha256:fcaaa34ae5ad128c0ccee955fd7c051757ee69afd567b447d77c5af894ec9a02 917 kind=0
-module fn fn.wasm sha256:094ec14160bf60112442cf3125bd0aa1a00b7755def4d3f598526a36fe55e56d 2176 kind=1 arity=65
+module fn fn.wasm sha256:515ab44a41b05070603c7deb97f4d0b9683694e732d4f756c766b2dc569801d6 2094 kind=1 arity=65
 leaf meta 0 "eve.atom/wait-hold-clear!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,11 +48,10 @@ leaf fn 22 "vs.core/rt-ptc-fn"
 leaf fn 23 "vs.core/rt-vec-lit"
 leaf fn 24 "apply"
 leaf fn 25 "Thread/sleep"
-leaf fn 26 "vs.core/num-inc"
 inline eve.atom/hold-holder-stale?
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

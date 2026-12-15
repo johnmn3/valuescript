@@ -3,7 +3,7 @@ name eve.obj/update-i32-field!
 source vendor/eve/src/eve/obj.cljc
 span sha256:398e8e9eb0c3ef2774782516359da872dcfc596793cfdac2ca45c832f28c3aa0 701
 module meta meta.wasm sha256:426160fe838cfd360b3d22507acc4330e53034e8d994db7f124d32ffc1b187e4 1023 kind=0
-module fn fn.wasm sha256:f1c27b4ff5d3931f4683fcf9e5e75f2bbc12c956fc8df4cf9f6a13282b5a9ba1 4865 kind=1 arity=69
+module fn fn.wasm sha256:423da2e475792c2f3d1a797b8a57d23176e894e075f2754e8f327e985ee7e001 4572 kind=1 arity=69
 leaf meta 0 "eve.obj/update-i32-field!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,22 +51,21 @@ leaf fn 21 "str"
 leaf fn 22 "number?"
 leaf fn 23 "vs.core/num-bnot"
 leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "vs.core/num-mul"
-leaf fn 26 "mmap/i32"
-leaf fn 27 "mmap/load-i32"
-leaf fn 28 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 29 "\x02:uint32"
-leaf fn 30 "identical?"
-leaf fn 31 "vs.core/num-neg?"
-leaf fn 32 "vs.core/num-long"
-leaf fn 33 "vs.core/num-uint"
-leaf fn 34 "mmap/cas-i32!"
-leaf fn 35 "eve.deftype-proto.alloc/-sio-cas-i32!"
-leaf fn 36 "=="
+leaf fn 25 "mmap/i32"
+leaf fn 26 "mmap/load-i32"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 28 "\x02:uint32"
+leaf fn 29 "identical?"
+leaf fn 30 "vs.core/num-neg?"
+leaf fn 31 "vs.core/num-long"
+leaf fn 32 "vs.core/num-uint"
+leaf fn 33 "mmap/cas-i32!"
+leaf fn 34 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf fn 35 "=="
 inline eve.encoding/illegal-argument
 inline eve.obj.impl/-obj-parts
 inline eve.obj/field-info
 inline eve.slab-io/cas-i32!
 inline eve.slab-io/read-i32
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

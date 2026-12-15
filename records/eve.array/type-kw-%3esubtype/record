@@ -3,7 +3,7 @@ name eve.array/type-kw->subtype
 source vendor/eve/src/eve/array.cljc
 span sha256:97199b5f1ee913aca91999538154479b68f5bfb69096cc076cd687b6e40d8573 661
 module meta meta.wasm sha256:0e629e8d8b123800e9c2c20812edaf01af10c45a60086fa7d0b6a7be9fa1e0b7 836 kind=0
-module fn fn.wasm sha256:4b59c40e7202e630f3ee20b71074a85f6f6df3fb727fb468ec3e147eee74184a 4385 kind=1 arity=65
+module fn fn.wasm sha256:1e0a2aca4d70508a8caf97c72518ac4f11e1ab4c8b5474f169cdfc6a487230b4 4393 kind=1 arity=65
 leaf meta 0 "eve.array/type-kw->subtype"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ leaf fn 25 "ex-info"
 leaf fn 26 "throw-error"
 inline eve.encoding/illegal-argument
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

@@ -3,7 +3,7 @@ name eve.bin/line-at
 source vendor/eve/src/eve/bin.cljc
 span sha256:22b5a8b5cbc3ff36b4412f4330fad47ae189ade5a167574c73f46405676cb98a 210
 module meta meta.wasm sha256:7fda917ab63969edec862fa011549a3ab8bd7c1b59ad716304f12b6951f3fee7 1010 kind=0
-module fn fn.wasm sha256:f3e4a42238627e16ff32a6eb27beee6527f3914759b69052471fbf4734b43ef2 2354 kind=1 arity=67
+module fn fn.wasm sha256:2603ae6a24180032720652a54b117ca44c9c088d6cc0eb88823b72d935857c15 2260 kind=1 arity=67
 leaf meta 0 "eve.bin/line-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,13 +33,13 @@ leaf fn 2 "\x02:c"
 leaf fn 3 "vs.core/rt-field"
 leaf fn 4 "\x02:sio"
 leaf fn 5 "\x02:blk"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "\x02:pin"
-leaf fn 9 "eve.bin/Bin--vs-shape"
-leaf fn 10 "lookup-value"
-leaf fn 11 "vs.core/rt-struct-alloc-t"
-leaf fn 12 "vs.core/rt-struct-set-mut"
+leaf fn 6 "\x02:pin"
+leaf fn 7 "eve.bin/Bin--vs-shape"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/rt-struct-alloc-t"
+leaf fn 10 "vs.core/rt-struct-set-mut"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-sub"
 inline eve.bin/Bin--vs-new
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

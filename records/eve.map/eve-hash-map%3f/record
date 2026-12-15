@@ -5,7 +5,7 @@ span sha256:94ba74beb312490f1f79ceb93b3a31109019db1e9a66b1f72361ea8cf84e41b6 402
 module meta meta.wasm sha256:52b7d48367799a3a029d0b7747bf528d092e2ff1bb4b5822c0d96bbdc6bcaef6 929 kind=0
 module value value.wasm sha256:b52c8e78facaff9bb0b4b40b61bb41c61dbfe41dc4acb12a24770ed6cbe1c97c 516 kind=2
 module meta.1 meta.1.wasm sha256:e918b245f64aa069cb9adc01e1ea7381894048124bc2444024d18ff2993c5cf5 694 kind=0
-module fn fn.wasm sha256:94f37132965448604964029318b05f0481370c7ede1fe8a43e19531759144523 777 kind=1 arity=65
+module fn fn.wasm sha256:aef8aad7468472edf7c572cefea71b03804df91ece5aa7a2520dc66d1fae3255 785 kind=1 arity=65
 leaf meta 0 "eve.map/eve-hash-map?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 5 "vs.core/rt-ptc-call1"
 leaf fn 6 "vs.core/num-equals"
 inline eve.deftype-proto.data/-sabp-type-key
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
