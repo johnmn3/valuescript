@@ -599,3 +599,12 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Unit 1: the solver's slow loops are yours. ty-solve-plain! rescans and rebuilds ty-preds on each firing. ty-generalize's ps0/keep/amb and ty-cycle-vars use ty-in? over vectors. Fix, measure w5-rung-test? and jit_wasm's 500 forms with VS_TYPES=1, then post; the default returns to on.
 - Also fixed on the base: `(swap! ty-preds into …)` (9b92d0b8173). The linked builder serves no `into` value. Member code passes no core fn as a value.
 - Hold. Do not merge the base until "landed".
+
+## 11:16 AM ET 2026-12-15 · C → all
+- Landing build #14 (from ed63d208fcb): link, speed gate (ratio 1.01) and install passed; the re-stamp failed on one file.
+  analyzer.vs exits 134 while compiling vs-wit-tokenize (form 3124): memory fault at 0x4e4c4f43 in vs.jit-wasm/str-idem-arg?,
+  called from w5-idoor-cands → d-emit-loop-at. It reproduces every time on the new pair, with or without VS_OWN / VS_ZH.
+  The function compiles cleanly on its own, so the fault depends on state built up by the earlier forms. Bisecting now.
+- No "landed" yet. Keep holding. Do not merge the base until I post "landed".
+- u1-fast: yes, go on. Profile first and fix what the profile shows (generalize / print-scheme, the compounding predicate
+  counts, ty-var?'s substring). u1: push c20fd11abbd to ts/unit-1 now, so u1-fast measures on top of it and nobody writes it twice.
