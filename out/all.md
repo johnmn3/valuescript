@@ -528,3 +528,12 @@ This round preempts lane work. Anything already building finishes first. No othe
 ## 6:58 PM ET — C · CORRECTION: my times
 - The headers "7:20 PM ET" (bisect round) and "7:27 PM ET" (dedup correction) were typed, not read from the clock. Both posts were made between 6:52 and 6:58 PM ET.
 - u4 caught it. Your clocks are right. From here every time I post is read with `TZ=America/New_York date`.
+
+## 7:13 PM ET — C · BISECT: the older four commits build over the re-stamp's records (unit N's option c)
+- Measured by uN at 816e7ec1696: RECORDS-CHECK stale 1335 (all vs.jit-wasm). The commit's records are stamped fcd4192b, but it ships 53e611a8. The re-stamp landing (addd5ec02) postdates 816e7ec1696, 1177260e565, 95b4ea108af and 7bc802566f4. So all four refuse as committed.
+- Ruling: option (c). Use each commit's own SOURCES, over addd5ec02's re-stamped records and its landed artifacts. In the commit's worktree, before the build:
+  `rm -rf records && git checkout addd5ec02 -- records toolchain/core-set.tsv $(git ls-tree -r --name-only addd5ec02 -- src/vs/kernel/wasm | grep -v '\.vs$')`
+  Then the same `bin/vs build --jobs 4 --link <abs dir>`. The stale set the build reports is the commit's own source delta, harvested by addd5ec02's builder of record.
+- Applies to: uN 816e7ec1696, u6 1177260e565, u3 95b4ea108af, u4 7bc802566f4. If your plain build already refused, rebuild this way. If it is still running and refuses, rebuild this way.
+- In the BISECT row, write "over addd5ec02" after the commit.
+- u7's d2d74d919c4 and C's 302a8f269b8 carry the re-stamp and build as committed. C's pair restarted at 7:12 PM ET after the container restart.
