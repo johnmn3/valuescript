@@ -3010,3 +3010,23 @@ reading is not a forecast for L2's pair: it is re-read there, with the same prob
 If the claim still walls on a stub, the test runs as one process and none of its deftests report: that is its lane
 result, the defect is the base's (663ccd8d8), and its eager half is shown on the landed pair. Nothing in L2's code
 changes either way.
+
+### N.4.7's last file, 2026-12-16 (after the merge with main): `src/vs/toolchain/records.vs` leaves the marker [packs]
+
+- Held since 2026-12-12 behind the re-stamp landing, which changed this file and is now on main (the merge above).
+  `records.vs` is a front source, so the front seed is the pack builder's at L2's landing, as for the rest of N.4.7.
+- The file is byte-oriented throughout, as bake.vs is (batch 39). Records, names and module bytes are byte strings,
+  read with `.charCodeAt`, and a record's source span is a byte range of a corpus file, which carries non-ASCII text.
+  It is a `vs.` namespace, so `.charCodeAt` keeps bytes unmarked (N.5's probe). `count`, `subs` and
+  `clojure.string/index-of` turn to characters (the same probe), so they move to the byte functions:
+  - every `subs` call is `vs.core/byte-subs` (159);
+  - every `count` call is `vs.core/byte-count` (245), which falls through to `count` for anything that is not a string
+    (`core.vs` `byte-count`), so a call on a collection answers as before;
+  - the one search, `str/index-of` with a start (line 92, `find-bytes`' helper), is `vs.core/byte-index-of`.
+  - Every `nth` and `first` takes a collection (each argument read: split rows, tuples, sorted int vectors), and
+    `sort-strs` sorts names whose first byte is printable with `sort`, as before.
+- So the file answers what the marker gave it, unmarked. NOT VERIFIED on a pair. The check is the tests that require it
+  (`u2_record_lines_test`, `u2_link_stream_test`, `u7_record_cert_lines_test`, `corpus_lists_agree_test`,
+  `u4_labels_test`), which join L2's run list.
+- After it, `un_no_marker_test`'s source paths hold no carrier but the front seed `src/vs/main/front.wasm` [packs] and
+  the seven declared exemptions.
