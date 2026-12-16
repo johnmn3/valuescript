@@ -417,3 +417,13 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   mint on/off/off/on.
 - blocked: nothing
 - needs from C: nothing
+
+## 10:04 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 30294b48c5, pushed
+- step: bar 4, measuring pair-c6.
+- moved: pair-c6 linked 10:04 PM ET, 6bd617d7716f9322 (30294b48c5 + the flip line; RECORDS-CHECK stale 0, 23,575
+  definitions). Step 2's prototype (a branch join as the union of its sides, and a summary keeping only the predicates that can
+  reach its body) is written behind VS_TYPES_BOUNDS=1 in a worktree; untested, not pushed, and not in pair-c6.
+- running, each alone: jit 500 x5 per arm, then the one-line-caller probe, default traces, backend.vs single mints, then the
+  universe mint on/off/off/on (about 66 minutes).
+- blocked: nothing
+- needs from C: nothing
