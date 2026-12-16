@@ -3,12 +3,16 @@
 ;; release G1); :caps re-derived as below.
 {:library "eve/crypto-io"
  :by "cohost-release (release/g4-caps-g1g3) for John Newman"
- :why "G4 fold: g1g3 (ts-numbers) added eve.crypto-io as a flat per-namespace file; the <group>/<lib> layout wins, so it is the library eve/crypto-io"
+ :why "G4 fold: g1g3 (ts-numbers) added eve.crypto-io as a flat per-namespace file; the <group>/<lib> layout wins, so it is the library eve/crypto-io HUB NOTE (2026-12-16, landing #18; the 2026-12-13 coordinator ruling applied: kept as flagged static reach): unit 4's host-name table (vs.toolchain.caps) maps Thread/sleep and sleep, which the hand lists before it did not; task-loop! (vs.core) sleeps on a timer and runs tasks that write, so a record whose reach crosses vs.core/deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop! -> Thread/sleep reaches those capabilities. Hubs: task-loop!, Thread/sleep."
  :namespaces #{"eve.crypto-io"}
- :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/stdin" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
            "wasi:clocks/wall-clock" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
            "wasi:filesystem/preopens" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
            "wasi:filesystem/types" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
-           "wasi:io/streams" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
+           "wasi:io/streams" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:cli/stderr" "eve.crypto-io/run -> eve.deftype-proto.serialize/bin-run -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
+           "wasi:cli/stdout" "eve.crypto-io/run -> eve.deftype-proto.serialize/bin-run -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
+           "wasi:clocks/monotonic-clock" "eve.crypto-io/run -> eve.deftype-proto.serialize/bin-run -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"
+           "wasi:io/poll" "eve.crypto-io/run -> eve.deftype-proto.serialize/bin-run -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"}
  :dynamic false}

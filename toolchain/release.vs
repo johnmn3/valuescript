@@ -235,9 +235,13 @@
     0))
 
 (def ^:private proof-sources
-  "the record proof's DEFINITION: the sources whose code decides a verdict (the cache key's first part)"
-  ["toolchain/release.vs" "src/vs/toolchain/release.vs" "src/vs/toolchain/build_proof.vs" "src/vs/toolchain/wasm.vs"
-   "src/vs/cap.vs"])
+  "the record proof's DEFINITION: the sources whose code decides a verdict (the cache key's first part), and
+   toolchain/release.pin, which names the tool that runs. 2026-12-16 (landing #18): without the pin, a stale pinned
+   tool wrote its verdict under the key of the tree's newer sources, and the next tool read that entry instead of
+   proving (099115d7695's tier 1 passed on such a hit; the new tool reads 12,553 findings); and caps.vs, where the
+   host-name labels are decided since unit 4 step 1, was not in the list"
+  ["toolchain/release.vs" "src/vs/toolchain/release.vs" "src/vs/toolchain/caps.vs" "src/vs/toolchain/build_proof.vs"
+   "src/vs/toolchain/wasm.vs" "src/vs/cap.vs" "toolchain/release.pin"])
 
 (defn- proof-definition
   "sha256 over the proof's sources in <tree> (path, NUL, bytes, each), so an edit to the proof re-runs it"
