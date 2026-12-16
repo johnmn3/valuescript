@@ -94962,10 +94962,14 @@
      (wasm/defn- vp_key [nm]
        (scat (mklit 980448769 0 4) nm))
      ;; is string $nm a WRAPPER-flavored name under THE SESSION? 1 / 0
+     ;; K6: the MARK alone, not the posture. vp:+name is set only under THE SESSION's flavor ($vp_first), and a name's flavor
+     ;; is fixed at its first mark; re-reading $ses_flavor here made it change with THE MACROS POSTURE, where `vs run` reads
+     ;; 1 only around a defmacro's load (01 "exm"). MEASURED before (dev image of f6d571ba8ad, `vs run`, scratchpad rec25 under
+     ;; gdb): `(defn r1 [& xs] xs)` was published WRAPPER — its Var a 'vfn ' over the row — while `(defn c1 [] (r1 1 2))`,
+     ;; compiled outside a defmacro load, packed its call and called the public name, not the leaf: `(c1)` → ((1 2)).
      (wasm/defn- vp_on [nm]
        (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
        (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
-       (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
        (wasm/not= (vars/vr-find-str (vp_key nm)) 0))
      ;; the name's first rest mark under THE SESSION: called just before va:+name is set — no va: yet makes it WRAPPER
      ;; A LINKED form (a name the running image binds, $fn_fi at some arity 0 … 8) is RAW: its LINKED callers — the image's
@@ -95036,10 +95040,9 @@
      (wasm/defn- vlw_key [nm]
        (scat (mklit 980186881 0 4) nm))
      ;; is string $nm a linked rest name THE SESSION marked vl:? 1 / 0
-     (wasm/defn- vl_on [nm]
+     (wasm/defn- vl_on [nm]   ;; K6: the mark alone, as $vp_on (vl: too is set only under THE SESSION's flavor)
        (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
        (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
-       (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
        (wasm/not= (vars/vr-find-str (vl_key nm)) 0))
      ;; $lr_publish's raw row closure $v of a vl: name: the 'vfn ' its session's raw callers take, under wl:+name
      (wasm/defn- vl_publish {:return :none} [nm v]
