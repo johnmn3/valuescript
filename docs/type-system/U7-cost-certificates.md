@@ -275,6 +275,28 @@ What no rule covers (named again in `vs.cost.axioms`'s docstring), so a bound is
   of §2.5 hold where the rung consumes the op, and an op in value position takes `"box"`, for which the table has no
   arithmetic or comparison row: the certificate is `cost none :no-axiom` and no claim is proved. Step 5's `cir-of`
   must write the reps by this rule; a CIR that writes `"raw"` for a sink is unsound, and the pin catches it.
+  *Amended 2026-12-16:* the table now has those rows, the fourteen box rows of §2.5. A `"box"` op is the generic
+  `num-*` row over handles, and around that row the emitter does in a rung frame what the walk does not see: an
+  operand it holds raw is boxed for the call (`jit_wasm.vs:5260` `w5-emit-box-local-raw`, the `scope/box` row's box:
+  3 blocks at most for a long, 2 for a double), an op whose operands are all rung values is taken raw and its answer
+  boxed once (`:7612` K8, `:7643` `w5-emit-box-rung`: 3 at most), and a bit op is always taken raw, an operand the
+  rung does not class long read through the bit door (`:6512`; `program_runtime.vs:4745` `num-bnot`, 1 block for a
+  Long past i32). Each box row's bound is the most those paths allocate together: `+ - * quot rem` 7 (two operands
+  boxed and the answer), `inc dec` 4, `bit-and bit-or bit-xor` 5 (two doors and K8's box), `< > <= >=` 6 (two operands
+  boxed; the answer a cached BOOL). MEASURED (#19's pair `a0388bd686e1352b`, u7 boxm ~2:05 PM ET and boxp2 2:14 PM
+  ET): `(sink (inc a))` and its kin, their operands parameters, read `cost none :no-axiom 2` before the rows and, as
+  the call's window less the same call with the bare operand, 1 block at most (class 3) for `+ - * quot rem inc dec`
+  (0 where the answer is in the box table), 0 for every comparison, and for the bit ops 1 for each operand Long past
+  i32, 2 at two (`v-band` is a rung frame: the doors' complements, the answer read raw by the inlined `sink`); c15 0.
+  The 1-block bound first proposed for these rows (and ruled 2:08 PM ET) is short of that last reading, which is why
+  the bounds are the paths' sum. MEASURED, the paths themselves (#19's pair, u7 boxp3, 2:25 PM ET; each a vector
+  item, less the same one-item vector, at 281479271743489 = 65537·2^32 + 65537, both words outside the box table):
+  `(inc (bit-and a -1))` 4 (the door 1, K8's box 3), `(+ (bit-and a -1) (bit-and b -1))` 5 (two doors, K8's box),
+  `(+ (bit-and a -1) b)` 5 (the door, the operand boxed for the call 3, the answer 1), `(< (bit-and a -1) b)` 4 (the
+  door, the operand's box 3); class 3, c15 0. Under the box rows those shapes are charged 9, 17, 12 and 11, and the
+  pins `inc-box`, `add-box` and `lt-box` hold them there. The measured shapes box at most one operand. The bounds
+  also cover two operands boxed for one call. They stay that wide because the rule that two rung operands always take
+  K8 or the fused test has not been read for every rung class.
   Readings of sinks depend on the box memo (`program_runtime.vs:21827`: once a value was boxed outside every scope a
   box of it costs none, even inside one): probe 10's B2 and B7 and probe 14's `(+ n 70000)` at 30,000 read 0 extra
   blocks so, where probe 17 at n = 1 read one.
@@ -352,13 +374,38 @@ one (a character of the alphabet other than `_` is itself; any other printable A
 digits). `:size` and `:c15-size` are optional (no size term); **`:c15` absent means class 15 is not bounded** (§2.4);
 `:of` names the receiver the row was read for (§2.3); `:holds true` marks a result that may hold what its arguments
 hold (§2.4a); `:answers "number"` or `"boolean"` marks an op whose result is a scalar (S1, S6), and `:fresh true` one
-whose result no one else holds (S4). The table as built (27 rows): `vector` (1 block), `conj` onto a
+whose result no one else holds (S4). The table as built (43 rows): `vector` (1 block), `conj` onto a
 vector with a raw, boxed or other element (10, 9, 9), `count` of a vector (0), `fn` (1), fourteen raw rows at 0
-(`< > <= >= + - * inc dec quot rem bit-and bit-or bit-xor`), and the seven rows of S1–S6 (§2.4b): `scope/keep` ½,
-`scope/carry` 1, `scope/builder` 4 and 5 + 13·|s|/80, `scope/drop` 1, `scope/supersede` 1, `scope/box` 1. Each row's
+(`< > <= >= + - * inc dec quot rem bit-and bit-or bit-xor`), the same fourteen ops in value position (§2.4b, rep
+`"box"`: the generic `num-*` row and what the emitter does around it, `+ - * quot rem` 7 blocks, `inc dec` 4,
+`bit-and bit-or bit-xor` 5, `< > <= >=` 6, the answer a cached BOOL box), the seven rows of S1–S6 (§2.4b):
+`scope/keep` ½, `scope/carry` 1, `scope/builder` 4 and 5 + 13·|s|/80, `scope/drop` 1, `scope/supersede` 1, `scope/box` 3, and σ's two
+(`sigma/node`, `sigma/entry`, §3 step 9). Each row's
 bound is set from the code it describes (`vec.vs`'s path copy, the box rule past 65,535, the tally's keep blocks) and
 pinned by a measured test; no value is written here (rule 19). A row the pin exceeds fails its pin; the row is fixed,
 never the pin. Every string in the table is printable ASCII, which the id's escaping requires.
+
+**The number rows' domain** (2026-12-16; ruled by the coordinator 2:08 PM ET). BigInt, Ratio and BigDecimal operands
+fall outside every number row, raw and box alike: no row bounds what an op allocates over one, and a certificate's
+bound holds only for Long and Double operands. Unit 6's theorem 4 premise states it (§6 row 6). The domain is
+narrower still for the raw rows: they hold for a Double operand only where unit 1 types that operand `:double`.
+Unit 1 types a parameter by a type variable: MEASURED (#19's pair `a0388bd686e1352b`, the typed core), `build`'s and
+`down`'s `n` read `t100001` and `t100015`, never `:long`. So such an operand may be any number at run time. A rung
+frame guards its parameters: a Long passes; anything else fails the guard, and the frame runs its boxed body instead,
+the generic rows over handles (`program_runtime.vs:3938` `n_arith`, `:4018` `n_qr`). Their other arms allocate by
+the operand's size. MEASURED (#19's pair, u7 bail, 2:15 PM ET; each definition certified `cost bound blocks 0`, its
+ops `"raw"`, blocks of one call less the control's 0; c15 0):
+
+| definition | Long 5 | Double 5.5 | BigInt 5N | BigInt 10^30 | Ratio 5/2 | BigDecimal 5.5M |
+| --- | --- | --- | --- | --- | --- | --- |
+| `(loop [i 0] (if (< i n) (recur (inc i)) i))` | 0 | 0 | 6 | not run | 40 | 34 |
+| `(let [m (+ n 1)] (if (< m 0) 0 1))` | 0 | 1 | 4 | 4 | 42 | 12 |
+| `(let [m (* n n)] (if (< m 0) 0 1))` | 0 | 1 | 4 | 4 (one of class 5) | 37 | 10 |
+
+So the bail path allocates 4 to 42 blocks per call at these arguments, all of class 4 but one, and a Double
+operand of a raw `+` or `*` 1 block, the answer's box (class 3). Those readings are outside every row. They are
+written here so that the uncovered domain is named, not implied. The loop over a Double bound allocates none: its
+`i` stays a Long.
 
 ### 2.6 The certificate — exact lines
 

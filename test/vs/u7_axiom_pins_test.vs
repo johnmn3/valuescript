@@ -132,6 +132,112 @@
 (deftest bit-or-raw (raw-pin (axioms/row "bit-or" ["raw" "raw"]) bit-or-loop))
 (deftest bit-xor-raw (raw-pin (axioms/row "bit-xor" ["raw" "raw"]) bit-xor-loop))
 
+;; ── an op in value position (U7 §2.3): the generic num-* row, its answer in a handle ────────────────────────────
+;; Each op is a call's argument, its operands the definition's parameters (boxes already made, in their handles before
+;; any window); the row is the call's window less the same call with its first operand alone (c1, c2), over Long
+;; operands in the box table, past 65,535, negative, past 32 bits and with both 32-bit words past 65,535, and a Double
+;; pair where the op takes one. A row's bound is the most the paths its :why reads allocate (the answer, an operand
+;; boxed for the call, K8's answer box, the bit door); the pin holds each measured window under it.
+;; MEASURED 2026-12-16 between 2:05 and 2:14 PM ET (#19's pair a0388bd686e1352b, u7 boxm and boxp2): + - * quot rem inc
+;; dec 1 block at most (class 3), 0 where the answer is in the box table; the bit ops 1 for each operand Long past i32
+;; (the bit door's complement: the frame is a rung frame, the answer read raw by the inlined sink), 2 at most;
+;; comparisons 0; c15 0.
+(defn sink [x] (if (nil? x) 0 1))
+(defn c1 [a] (sink a))
+(defn c2 [a b] (sink a))
+(defn v-add [a b] (sink (+ a b)))
+(defn v-sub [a b] (sink (- a b)))
+(defn v-mul [a b] (sink (* a b)))
+(defn v-inc [a] (sink (inc a)))
+(defn v-dec [a] (sink (dec a)))
+(defn v-quot [a b] (sink (quot a b)))
+(defn v-rem [a b] (sink (rem a b)))
+(defn v-band [a b] (sink (bit-and a b)))
+(defn v-bor [a b] (sink (bit-or a b)))
+(defn v-bxor [a b] (sink (bit-xor a b)))
+(defn v-lt [a b] (sink (< a b)))
+(defn v-gt [a b] (sink (> a b)))
+(defn v-le [a b] (sink (<= a b)))
+(defn v-ge [a b] (sink (>= a b)))
+
+;; 281479271743489 is 65537 · 2^32 + 65537: both of its words outside the box table
+(def longs1 [5 70000 -70000 8589934592 281479271743489])
+(def nums1 (conj longs1 1.25))
+;; the 1108101562368 pair's remainder is 2^33: a remainder past 32 bits
+(def longs2 [[5 3] [70000 3] [-70000 3] [70000 70000] [8589934592 3] [8589934592 70000] [1108101562368 1099511627776]
+             [281479271743489 281479271743489]])
+(def nums2 (conj longs2 [1.25 0.5]))
+
+(defn- window1 [f a] (pin/measure (fn [] (f a))))
+(defn- window2 [f a b] (pin/measure (fn [] (f a b))))
+
+(defn- box-pin1
+  "each operand's call within the row; seen?: some operand's answer is a block the measurement sees"
+  [row f as seen?]
+  (let [ds (mapv (fn [a]
+                   (let [c (window1 c1 a) m (window1 f a) d (- (:blocks m) (:blocks c))]
+                     (is (<= d (:blocks row)) (str (pr-str a) ": " (pr-str m) " less " (pr-str c)))
+                     (is (<= (:c15-grown m) (:c15 row)) (str (pr-str a) ": " (pr-str m)))
+                     d))
+                 as)]
+    (when seen? (is (some pos? ds) (str "the answer's block: the measurement sees it " (pr-str ds))))))
+
+(defn- box-pin2 [row f abs seen?]
+  (let [ds (mapv (fn [[a b]]
+                   (let [c (window2 c2 a b) m (window2 f a b) d (- (:blocks m) (:blocks c))]
+                     (is (<= d (:blocks row)) (str (pr-str [a b]) ": " (pr-str m) " less " (pr-str c)))
+                     (is (<= (:c15-grown m) (:c15 row)) (str (pr-str [a b]) ": " (pr-str m)))
+                     d))
+                 abs)]
+    (when seen? (is (some pos? ds) (str "the answer's block: the measurement sees it " (pr-str ds))))))
+
+;; The paths around the row in a rung frame (the :why's), each a vector item, the control the same one-item vector:
+;; K8's answer box (k-inc, k-add), an operand held raw boxed for the row's call (k-mix, k-ltmix), each beside the
+;; bit door that made the operand raw. The walk reads every op here "box" (value position, or a parameter operand),
+;; so the certificate charges the op's box row and each bit-and's: the window less the control is held under that sum.
+;; MEASURED 2026-12-16 2:25 PM ET (#19's pair, u7 boxp3), at 281479271743489 in each operand: k-inc 4 (the door 1,
+;; K8's box 3), k-add 5, k-mix 5 (the door 1, the operand's box 3, the answer 1), k-ltmix 4; class 3; c15 0.
+(defn kc1 [a] (sink (vector a)))
+(defn kc2 [a b] (sink (vector a)))
+(defn k-inc [a] (sink (vector (inc (bit-and a -1)))))
+(defn k-add [a b] (sink (vector (+ (bit-and a -1) (bit-and b -1)))))
+(defn k-mix [a b] (sink (vector (+ (bit-and a -1) b))))
+(defn k-ltmix [a b] (sink (vector (< (bit-and a -1) b))))
+
+(defn- blocks-of [op reps] (:blocks (axioms/row op reps)))
+(defn- path-pin1 [bound f as]
+  (doseq [a as]
+    (let [c (window1 kc1 a) m (window1 f a)]
+      (is (<= (- (:blocks m) (:blocks c)) bound) (str (pr-str a) ": " (pr-str m) " less " (pr-str c)))
+      (is (<= (:c15-grown m) 0) (str (pr-str a) ": " (pr-str m))))))
+(defn- path-pin2 [bound f abs]
+  (doseq [[a b] abs]
+    (let [c (window2 kc2 a b) m (window2 f a b)]
+      (is (<= (- (:blocks m) (:blocks c)) bound) (str (pr-str [a b]) ": " (pr-str m) " less " (pr-str c)))
+      (is (<= (:c15-grown m) 0) (str (pr-str [a b]) ": " (pr-str m))))))
+
+(deftest add-box
+  (box-pin2 (axioms/row "+" ["box" "box"]) v-add nums2 true)
+  (path-pin2 (+ (blocks-of "+" ["box" "box"]) (* 2 (blocks-of "bit-and" ["box" "box"]))) k-add longs2)
+  (path-pin2 (+ (blocks-of "+" ["box" "box"]) (blocks-of "bit-and" ["box" "box"])) k-mix longs2))
+(deftest sub-box (box-pin2 (axioms/row "-" ["box" "box"]) v-sub nums2 true))
+(deftest mul-box (box-pin2 (axioms/row "*" ["box" "box"]) v-mul nums2 true))
+(deftest inc-box
+  (box-pin1 (axioms/row "inc" ["box"]) v-inc nums1 true)
+  (path-pin1 (+ (blocks-of "inc" ["box"]) (blocks-of "bit-and" ["box" "box"])) k-inc longs1))
+(deftest dec-box (box-pin1 (axioms/row "dec" ["box"]) v-dec nums1 true))
+(deftest quot-box (box-pin2 (axioms/row "quot" ["box" "box"]) v-quot nums2 true))
+(deftest rem-box (box-pin2 (axioms/row "rem" ["box" "box"]) v-rem nums2 false))
+(deftest bit-and-box (box-pin2 (axioms/row "bit-and" ["box" "box"]) v-band longs2 true))
+(deftest bit-or-box (box-pin2 (axioms/row "bit-or" ["box" "box"]) v-bor longs2 true))
+(deftest bit-xor-box (box-pin2 (axioms/row "bit-xor" ["box" "box"]) v-bxor longs2 true))
+(deftest lt-box
+  (box-pin2 (axioms/row "<" ["box" "box"]) v-lt nums2 false)
+  (path-pin2 (+ (blocks-of "<" ["box" "box"]) (blocks-of "bit-and" ["box" "box"])) k-ltmix longs2))
+(deftest gt-box (box-pin2 (axioms/row ">" ["box" "box"]) v-gt nums2 false))
+(deftest le-box (box-pin2 (axioms/row "<=" ["box" "box"]) v-le nums2 false))
+(deftest ge-box (box-pin2 (axioms/row ">=" ["box" "box"]) v-ge nums2 false))
+
 ;; ── what the runtime allocates FOR a call (S1-S6, U7 §2.4b) ─────────────────────────────────────────────────────
 ;; A scope row is measured as the construct compiled: a call's whole window (pin/measure, the value dropped) less
 ;; what its other parts cost, each part read the same way or from its own row. The calls go through a fn value, as
@@ -305,6 +411,8 @@
   ["vector-empty" "conj-any-raw" "conj-any-box" "conj-any-any" "count-any" "fn-closure"
    "lt-raw" "gt-raw" "le-raw" "ge-raw" "add-raw" "sub-raw" "mul-raw" "inc-raw" "dec-raw" "quot-raw" "rem-raw"
    "bit-and-raw" "bit-or-raw" "bit-xor-raw"
+   "add-box" "sub-box" "mul-box" "inc-box" "dec-box" "quot-box" "rem-box" "bit-and-box" "bit-or-box" "bit-xor-box"
+   "lt-box" "gt-box" "le-box" "ge-box"
    "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"
    "sigma-node" "sigma-entry"])
 

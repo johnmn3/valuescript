@@ -75,6 +75,26 @@
   "src/vs/wasm/backend.vs:916 d-rung-bit: one i64 instruction on in-flight operands (jit_wasm.vs:7778 w5-bitwise?)")
 (def ^:private divmod-why
   "src/vs/wasm/backend.vs:1621 d-rung-divmod: i64 division on two in-flight longs; a zero divisor does not return")
+;; an op in value position (U7 §2.3: a call's argument, a collection item) whose operands the walk does not read raw:
+;; the generic num-* row of the program runtime over handles, its answer in one — and what the emitter does around that
+;; row in a rung frame, which the walk does not see: an operand it holds raw boxed for the call, the op taken raw and its
+;; answer boxed (K8), a bit op's operand read through the bit door. Each row's bound is the most those paths allocate
+;; together, read from the code its :why names; the pins measure under it (U7 §2.4b). Long or Double operands only, as
+;; every number row: a BigInt, Ratio or BigDecimal operand takes the rows' other arms, which allocate by its size, and is
+;; outside this table (U7 §2.5)
+(def ^:private box-result
+  "the answer through src/vs/kernel/wasm/program_runtime.vs:3109 mk_lng (an INT32 box, :21876 cbox_i32; to 2^53 the LONG cache, :3466 lng_box; past it :3100 mk_lngm) or :3093 mk_dbl, one block either way; Long or Double operands, as every number row (a BigInt, Ratio or BigDecimal operand allocates by its size: outside this table)")
+(def ^:private box-around
+  "In a rung frame an operand the emitter holds raw (a rung local, a nested rung op) is boxed for the row's call as src/vs/jit_wasm.vs:5260 w5-emit-box-local-raw boxes it, the scope/box row's box: a long r.bi, or past i32 vs.core/rt-lng-bits (program_runtime.vs:3531, mk_lng) over r.bi of its two words, 3 blocks at most; a double r.bf and vs.core/num-double (:4379), 2 at most. Where every operand is a rung value and the class is long or Double the op is taken raw instead and its answer boxed once (jit_wasm.vs:7612 K8, :7643 w5-emit-box-rung, the same box: 3 at most)")
+(def ^:private arith-box-why
+  (str "src/vs/kernel/wasm/program_runtime.vs:4336-4338 and :4346-4347, the num-add num-sub num-mul num-inc num-dec rows -> :3938 n_arith: " box-result ". " box-around ". So two operands boxed and the answer, 3 + 3 + 1 = 7; one operand, 3 + 1 = 4"))
+(def ^:private divmod-box-why
+  (str "src/vs/kernel/wasm/program_runtime.vs:4359-4360, the num-quot and num-rem rows -> :4018 n_qr (a zero divisor throws, :4021 nr_div0): " box-result ". " box-around ". So 3 + 3 + 1 = 7"))
+(def ^:private bit-box-why
+  (str "src/vs/kernel/wasm/program_runtime.vs:4735-4737, the num-band num-bor num-bxor rows -> :4719 n_bitop (a Long's bits; any other operand throws): " box-result ", outside a rung frame. In one the op is always taken raw (src/vs/jit_wasm.vs:6512 THE BIT DOOR): an operand the rung classes long raw, any other read through the num-bnot row (program_runtime.vs:4745 fa5bnot, mk_lng of its complement: 1 block for a Long past i32, none for one in i32, a throw for anything else) and complemented back; in value position the answer is boxed once (jit_wasm.vs:7612 K8, :7643 w5-emit-box-rung: 3 at most). So 1 + 1 + 3 = 5. MEASURED (#19's pair, u7 boxp2): two operand Longs past i32, 2 blocks, the two doors' complements, the answer read raw by the inlined callee"))
+(def ^:private compare-box-why
+  (str "src/vs/kernel/wasm/program_runtime.vs:4693-4696, the num-lt num-gt num-le num-ge rows -> :24725 pcmpf: the operands compared in place (the INT32 fast path, else ncmp), the answer :21834 box_bool, one of the two cached BOOL boxes: nothing allocated. "
+       "In a rung frame two rung operands are a fused test, a raw 0/1 (src/vs/jit_wasm.vs:4012 w5-rung-test?), and an operand held raw beside one that is not is boxed for the row's call as jit_wasm.vs:5260 w5-emit-box-local-raw boxes it, 3 blocks at most (2 for a double). So 3 + 3 = 6"))
 
 ;; one persistent conj onto a vector, read from the kernel:
 ;;   program_runtime.vs:29994 rt-vconj -> :22759 vj! -> kernel vec_conj_off (vec.vs:863): one staging slot (:864),
@@ -128,6 +148,21 @@
    ["bit-and" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/bit-and-raw" :why bit-why}
    ["bit-or" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/bit-or-raw" :why bit-why}
    ["bit-xor" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/bit-xor-raw" :why bit-why}
+   ;; an op in value position: the generic row, its answer in a handle (box-result above)
+   ["+" ["box" "box"]] {:sigma 0 :blocks 7 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/add-box" :why arith-box-why}
+   ["-" ["box" "box"]] {:sigma 0 :blocks 7 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/sub-box" :why arith-box-why}
+   ["*" ["box" "box"]] {:sigma 0 :blocks 7 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/mul-box" :why arith-box-why}
+   ["inc" ["box"]] {:sigma 0 :blocks 4 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/inc-box" :why arith-box-why}
+   ["dec" ["box"]] {:sigma 0 :blocks 4 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/dec-box" :why arith-box-why}
+   ["quot" ["box" "box"]] {:sigma 0 :blocks 7 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/quot-box" :why divmod-box-why}
+   ["rem" ["box" "box"]] {:sigma 0 :blocks 7 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/rem-box" :why divmod-box-why}
+   ["bit-and" ["box" "box"]] {:sigma 0 :blocks 5 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/bit-and-box" :why bit-box-why}
+   ["bit-or" ["box" "box"]] {:sigma 0 :blocks 5 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/bit-or-box" :why bit-box-why}
+   ["bit-xor" ["box" "box"]] {:sigma 0 :blocks 5 :c15 0 :kept 1 :answers "number" :pin "u7_axiom_pins_test/bit-xor-box" :why bit-box-why}
+   ["<" ["box" "box"]] {:sigma 0 :blocks 6 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/lt-box" :why compare-box-why}
+   [">" ["box" "box"]] {:sigma 0 :blocks 6 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/gt-box" :why compare-box-why}
+   ["<=" ["box" "box"]] {:sigma 0 :blocks 6 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/le-box" :why compare-box-why}
+   [">=" ["box" "box"]] {:sigma 0 :blocks 6 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/ge-box" :why compare-box-why}
    ;; S1-S6 (U7 §2.4b)
    ["scope/keep" []] {:sigma 0 :blocks [1 2] :c15 0 :pin "u7_axiom_pins_test/scope-keep"
                       :why "src/vs/kernel/wasm/tally.vs:4126 tally_scope_close keeps a closing scope's heap value into the open scope (:4206 -> :3624 tl_keep_in_owned): the first in the frame's inline word, the second a class-5 keep block of 26 slots (:3640 -> :3154 tl_keep_block, :328-329), a full block a chained class-14 block of 2,553 more (:3655); so k values kept into one scope make 0 blocks at k = 1 and 1 + ceil((k - 26) / 2553) past it, at most k/2. Freed at the scope's toss (:3964)"}
@@ -140,7 +175,7 @@
    ["scope/supersede" []] {:sigma 0 :blocks 1 :c15 0 :pin "u7_axiom_pins_test/scope-supersede"
                            :why "src/vs/analyzer.vs:23203 A2: a loop local whose init is fresh and whose recur argument updates it (assoc conj dissoc disj pop) has that argument rewritten to (vs.core/rt-supersede x <arg>): program_runtime.vs:30867 rk_supersede -> retire.vs:835 retire_supersede_nodes -> :779 rt_run, the same one sink, freed; none when old = new or old is no block"}
    ["scope/box" []] {:sigma 0 :blocks 3 :c15 0 :pin "u7_axiom_pins_test/scope-box"
-                     :why "src/vs/jit_wasm.vs:4874 w5-emit-box-local: a raw number one result answers, where another result answers a heap value (a parameter, a vector), is boxed in the body where the branches meet, called by name as through a fn value (U7 5 probe 14: 1 block, class 3, at 70,001). A long that fits 32 bits is r.bi (program_runtime.vs:21809 cbox_i32), none in -1024..65535 and else 1 block; a wider long is vs.core/rt-lng-bits over r.bi of its two words, 1 block and 1 more, freed, for each word outside -1024..65535, 3 at most; a double is r.bf (:21849 box-f64, cached when integral in [0, 4096)) and vs.core/num-double, 2 at most (U7 5 probes 15-16). A definition every result of which is raw (vs.cost.check raw?) is boxed by the call shape instead, the harness's row vs.cost.pin/call-shape, which no rule charges"}
+                     :why "src/vs/jit_wasm.vs:5283 w5-emit-box-local: a raw number one result answers, where another result answers a heap value (a parameter, a vector), is boxed in the body where the branches meet, called by name as through a fn value (U7 5 probe 14: 1 block, class 3, at 70,001). A long that fits 32 bits is r.bi (program_runtime.vs:21809 cbox_i32), none in -1024..65535 and else 1 block; a wider long is vs.core/rt-lng-bits over r.bi of its two words, 1 block and 1 more, freed, for each word outside -1024..65535, 3 at most; a double is r.bf (:21849 box-f64, cached when integral in [0, 4096)) and vs.core/num-double, 2 at most (U7 5 probes 15-16). A definition every result of which is raw (vs.cost.check raw?) is boxed by the call shape instead, the harness's row vs.cost.pin/call-shape, which no rule charges"}
    ;; sigma (U7 3 step 9, 7 Q1): the instructions a definition's OWN module runs, as vs.toolchain.meter counts them
    ["sigma/node" []] {:sigma 8 :blocks 0 :c15 0 :pin "u7_axiom_pins_test/sigma-node"
                       :why "src/vs/toolchain/meter.vs inject: sigma v1 (docs/metering.md) charges each block of a metered module, at its start, the S0 weights of its instructions (1 each; 0 for nop drop block loop unreachable return else end): a CIR node's own instructions in the definition's module, at most 8 a node, and a counted loop's trip one node more (its test and its branch back). An op's or a call's work in another module (a core fn reached by name, a callee) is not this module's: an op row's :sigma is 0, a callee's is its certificate's. MEASURED (pair P1 of ts/unit-7, 2026-12-14, vs.toolchain.meter/profile of a counted long loop's module): a trip 29, over its 10 charges"}
