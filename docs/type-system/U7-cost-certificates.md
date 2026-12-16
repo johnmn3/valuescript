@@ -609,6 +609,15 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    in every minting session as before (the corpus mint passes no word). A claimed definition's record carries the
    certificate its claim was proved by, wherever it is minted, with no inference beyond the claim's own. `vs -e`
    evaluates through `load-string` in a program, which opens no session and mints none.
+   *Amended 2026-12-15* (fix 2): with inference on, a definition is inferred once. `cost-record-note!` no longer types
+   an unclaimed definition's core by inferring it again (`cost-typed-core`, which inferred the root and put the session
+   env back); it queues the definition (`cost-pending`), and `ty-infer-root!`, after the root's own inference in stage
+   2, takes each queued definition of that root, its core typed by the frames that inference left (`cost-core-of`), and
+   notes its certificate (`cost-pending-flush!`). A queued name the root does not define (its form failed in stage 2) is
+   dropped. `cost-typed-core` is now only a claimed definition's (`cost-def-cert`), and `cost-record-core` is gone: with
+   inference off, the note takes `record-certificate` over the untyped `cost-core-of` at once, as `cost-record-core` did.
+   No toolchain session sets `VS_TYPES` (`toolchain/`, `src/vs/main/`, `aot/vs.c`, `scripts/`), so no mint's records
+   change.
 2. **The rows, cost side** (`src/vs/cost/infer.vs`, corpus). `cert-rows`, a certificate text → its dump rows.
 3. **The record lines** (`src/vs/toolchain/records.vs`, a front source). The `F` row parse sends a `cost ` text to the
    name's cost lines, and a `cost v1` line starts them afresh, so a later form of the name replaces them. `record-text`
