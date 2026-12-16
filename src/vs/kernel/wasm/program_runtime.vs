@@ -14665,6 +14665,9 @@
          ;; (#'f 1 2) → [:f ((1 2))], (#'g 1) → [:g 1 (nil)], (#'f 1 2 3 4) → [:f ((1 2 3 4))])
          (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
          (wasm/when (vp_on nm) (wasm/return 0))   ;; WRAPPER flavor: the Var's 'vfn ' packs its own rest
+         ;; K6: a name THE MACROS POSTURE defined in THE LINK's flavor: its Var holds the complete 'vfn ' ($vx_own), which
+         ;; packs its own rest — MEASURED (`vs run`, rec22): in a defmacro's body (#'r1 1 2) → ((1 2))
+         (wasm/when (vfnp (vx_root nm)) (wasm/return 0))
          (uzp1 (vars/vr-find-str (va_key nm)))))
      ;; pack the args of a var call of a single-arity rest defn as va_call packs a by-name call (the rest as the
      ;; `(seq-rest …)` list, nil when none); the callee stays the var. Called from sv_callv (before its four-arg
@@ -95059,6 +95062,7 @@
        (wasm/let [v 0 w 0]
          (wasm/set! v (redef_var name))
          (wasm/when (wasm/zero? v) (wasm/return 0))
+         (wasm/when (vfnp v) (wasm/return (vx_own name v)))   ;; K6: a link-flavor rest defn's 'vfn ', for its packed callers
          (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return v))
          (wasm/when (wasm/zero? (vl_on name)) (wasm/return v))
          (wasm/set! w (vars/vr-find-str (vlw_key name)))
@@ -96781,6 +96785,36 @@
          (wasm/set! v (wasm/i64-extend-i32-u (wasm/i32-load b)))
          (free_sized b 8)
          (mk_lng v)))
+     ;; K6: THE MEMBER'S READ OF A LINK-FLAVOR REST DEFN. Appended after every function the module had, so no function index
+     ;; moves. `vs run` compiles a program's forms in THE MACROS POSTURE: a defmacro's load takes the loader's flavor, every
+     ;; other form THE LINK's ($ses_flavor). A link-flavor `(defn r1 [& xs] xs)` stores the complete fn in its Var — `(def r1
+     ;; (make-variadic-fn (lookup-value "rec25/r1") 0))`, a 'vfn ' over the name's raw row — while every by-name call of it,
+     ;; of either flavor, is PACKED ($va_call: va:+name) and, in THE SESSION, reaches the row through THE MEMBER (boot.vs
+     ;; $lk_dredef i < 0: apply-value-n of this read). The 'vfn ' packed the packed rest again. MEASURED (dev image of
+     ;; 3207461c600, `vs run`, scratchpad rec22/rec25 under gdb): `(r1 1 2)` → ((1 2)), `(defn c1 [] (r1 1 2))` → ((1 2)),
+     ;; `(r2 1 2 3)` → [1 ((2 3))], a nine-param rest defn "nth: index out of bounds: 1", instaparse's `(alt p q)` answered
+     ;; (p q) and `insta/parser` "No matching clause"; `(@#'r1 1 2)` and `(apply r1 [1 2])` answered (1 2). THE LINK binds
+     ;; the same packed call to the raw row by name, so the member answers that row: the 'vfn ''s own fn when it is a
+     ;; capture-free row closure under the name's own rest count (c-1, six for a wide defn). A WRAPPER-flavored name ($vp_on:
+     ;; its raw callers take the public 'vfn ', its packed ones the private leaf) keeps its 'vfn '.
+     (wasm/defn- vx_own [name v]
+       (wasm/let [c 0 k 0 w 0]
+         (wasm/when (wasm/<=u name 65535) (wasm/return v))
+         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return v))
+         (wasm/when (vp_on name) (wasm/return v))
+         (wasm/when (vl_on name) (wasm/return v))
+         (wasm/set! c (uzp1 (vars/vr-find-str (va_key name))))
+         (wasm/when (wasm/<= c 0) (wasm/return v))
+         (wasm/set! k (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key name))) 0) 6 (wasm/- c 1)))
+         (wasm/when (wasm/not= (wasm/i32-load v :offset 28) k) (wasm/return v))
+         (wasm/set! w (wasm/i32-load v :offset 24))
+         (wasm/when (wasm/zero? (closures/clo-is w)) (wasm/return v))
+         (wasm/when (wasm/i32-load w :offset 16) (wasm/return v))
+         (wasm/when (wasm/>=u (wasm/i32-load w :offset 20) 65536) (wasm/return v))
+         w))
+     ;; the value of name $nm's Var, or 0 (unbound)
+     (wasm/defn- vx_root [nm]
+       (vars/vr-find-str nm))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
