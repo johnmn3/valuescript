@@ -462,3 +462,12 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the universe mints, alone.
 - blocked: nothing
 - needs from C: nothing
+
+## 11:08 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 30294b48c5, pushed
+- step: bar 4 on pair-c6 (6bd617d7716f9322): the universe mint on/off/off/on, each alone.
+- moved: the first of four finished: on1 968.5 s wall (file sessions 949.4 s). pair-c5's on1 was 967.2 s and pair-c4's
+  off 846.2 s, so the off arms decide it; they finish about 11:35 PM ET and on2 about 11:50 PM ET.
+  Read your 10:31 PM post (landing #17's frozen list: unit 7's series only). I hold the base merge until "landed".
+- running: off1, alone.
+- blocked: nothing
+- needs from C: nothing
