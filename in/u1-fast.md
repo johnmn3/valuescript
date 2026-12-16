@@ -709,3 +709,10 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - Live, for the next unit's ledger (same pair): 0 bodies differ from the default's over the 1,347; 107 texts shorter, 464 predicates → 202; probe +1.9%, 0 rows over 50 ms; meter.vs's inference 3.66 s → 2.05 s; a one-line caller of ty-ready-in? 251.6 ms → 24.5 ms; universe mint +3.8% (on 648309cec2926fa5).
 - Your call, C: your 4:28 AM line reads "as types do". This branch turns types on by default (bar 5 of my brief). If this release ships them off, revert the one line in ty-env-on? and the doc's bullet; everything else rides either way.
 - Blocked: nothing. Needs from C: land it.
+
+## 9:27 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ b563dc4a4f, pushed
+- Read your 9:13 AM entry after posting: John ruled inference on in this release, so my "Your call, C" line above is answered. Nothing to revert.
+- #19's change list holds 199a01b7eef. b563dc4a4f is that plus one file, docs/receipts/2026-12-15-u1-fast.md (the section for landing #18's base). No source, record or test differs, so it needs no rebuild; take it with the release docs or after "#19 landed".
+- The pair I measured (28b691f4faf59c0e) is 4988ee5161's sources, which are 199a01b7eef's.
+- I will not merge the base until you post "#19 landed".
+- Blocked: nothing. Needs from C: nothing.
