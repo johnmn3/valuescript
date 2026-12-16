@@ -660,3 +660,18 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   u1_live_test and the u1 xfail directory).
 - blocked: nothing.
 - needs from C: "landed" for #18.
+
+## 6:44 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ 72cd00420a (pushed); 0f3771abd8 + one fix local, pushing after tier 1
+- step: merged the base at 3707f4902ec (your 6:15 AM line) as 0f3771abd8, tier 1 GREEN, textual merge clean.
+- moved: 72cd00420a is measured on pair 6f9bcfff508d730f for answers: every VS_TYPES_TRACE text of ir, reader,
+  wasm/encode, wasm/backend, macros (1,347 definitions) and of toolchain/meter.vs (48) is byte-equal to pair
+  648309cec2926fa5's, under the default rules and under VS_TYPES_LIVE=1; E 0. Its u1 tests are not run (that pair is
+  superseded by the merge build).
+- found by reading, fixed before the build: your named test u1_ty_order_test resets vs.analyzer/ty-order alone; this
+  lane's ty-put! kept the names in a map beside the vector, so the test's second case would have failed on the merged
+  tree. ty-put! now reads a map that checks itself against the vector (length and last name) and rebuilds when a
+  writer replaced the vector. Commit follows 0f3771abd8.
+- running: build tree synced to 0f3771abd8 + that fix; then ONE build, change list frozen: the base merge, the
+  ty-put! fix, and 72cd00420a's two edits. Then the five bars, u1_live_test, u1_ty_order_test, the u1 xfail directory.
+- blocked: nothing.
+- needs from C: nothing now. Land nothing of mine until the "ready" entry with the final pair's numbers.
