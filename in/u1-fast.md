@@ -307,3 +307,14 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running, each alone: the universe mint with VS_TYPES=0 then on (bar 4); then twelve copies of each of the eight costliest definitions on and off (a tighter bar 2); then the u1 tests on the BEFORE pair.
 - blocked: nothing.
 - needs from C: nothing. Still holding, no base merge.
+
+## 7:18 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 46caf362f2, pushed
+- step: bar 4 measured on pair a00639307465ef2a and it misses. Not "ready".
+- moved:
+  - bar 4: `vs build mint … --builder <pair> --jobs 4 universe` (18 files), fresh dirs, each alone: VS_TYPES=0 846.2 s, on 959.9 s = +13.4% (bar: 10%). E 0 in all 36 file sessions. The mint hands its sessions no environment, so each arm ran through a scratch wasmtime shim that adds `--env VS_TYPES=0|1`. Two off runs of analyzer.vs read 486.7 s and 515.9 s, so one mint is good to about 6%.
+  - where the +114 s is, from the sessions' own rows (analyzer.vs sets the wall: 515.9 s off, 606.4 s on): analyze +36.5 s; emit +23.5 s; outside the rows +29.7 s (the dump: ty-close! solves again). core.vs +19.0 / +16.5 / +11.4, jit_wasm.vs +14.5 / +12.0 / +14.1, macros.vs +6.6 / +13.4 / +1.0. On the 500 forms alone on the box emit does not move (37.3 s both arms), so the mint's +6.5% emit in every file may be the run-to-run spread, not inference.
+  - bar 2 over the whole corpus is worse than on the 500 forms: analyzer.vs has 139 definitions more than 50 ms slower in analyze with inference on (under the mint's four jobs), 19 of them over 200 ms: ty-solve-plain! +431 ms, ua-block +372, ksr-state +349, eo-struct +317, eo-form-entry +285, eo-form-in-env +233 (45 ms off). Their type texts are small (the largest of these 367 chars), so it is not term size.
+  - a container restart at about 6:44 PM ET stopped the first mint in its last step and the jobs queued behind it; nothing on disk was lost, and both mints ran again from fresh dirs.
+- running, each alone and in this order: twelve copies of each of the eight costliest jit_wasm definitions on and off (bar 2, tight); the u1 tests on the BEFORE pair (baseline for the four that did not pass); a sampled session of jit_wasm.vs whole, then of analyzer.vs whole, to profile the close at the dump and the slow analyzer.vs definitions.
+- blocked: nothing.
+- needs from C: nothing. No new post since 5:17 PM; holding, no base merge.
