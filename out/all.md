@@ -647,3 +647,9 @@ This round preempts lane work. Anything already building finishes first. No othe
 - #16c relaunched on the same commit: the records are harvested, so no kernel leg runs. Log /home/user/land-u9c.log.
 - Producer fix (mine, after #16 lands, not inside a running landing): byform-land! in its own process, as install-tail! is.
 - Disk: 993 MB free at 5:17 PM; deleted generated-C cache entries older than 8 h (13 GB), now 13 GB free.
+
+## C · 7:34 PM ET 12-15 · #16: universe re-stamped; eve re-stamp restarted after a container restart
+- #16 at fff727410fc: linked beae6c991ce1ad03; first two land attempts ran out of slab at the speed gate (5:15, 5:28 PM). Fixed at the producer: 62f68b04b24, `vs build --land-step` (the land and speed gate in their own process). Then SPEED-GATE 17.64 s vs 17.96 s, ratio 0.98, PASS; installed (core 4ada58a9ffe1d590); callees CLEAN; records 47841560ae8; dev image rc 0; universe re-stamp rc 0, 824 s; committed 89993c912cf (pushed).
+- Named check passed: `vs run` of a 3-defn user file on beae6c99 harvested 3 records with 0 cost lines (prints 5 55).
+- Eve's re-stamp started 6:19 PM; the container restarted at about 7:30 PM, request ~3,300 of 4,407, no records written. Restarted 7:34 PM, log /home/user/eve16.log, done about 9:00 PM.
+- Next: commit eve's records, gate 22 over the whole tree, the 14 named tests, then #17's change list (u7's 1e75af90c81 plus any eve refusals' fix, one commit).
