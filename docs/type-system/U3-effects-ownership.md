@@ -969,8 +969,9 @@ never reaches `esc-cap-top`. Its callee gets no cap, so step 9's guard refuses t
   - effect_rows 244/0, ownership 47/0, in_place 14/0 and cell_map 56/0 as on #16's pair.
 - **Not in #17** (C's 10:31 PM ET change list is frozen). It rides the build after #17.
 
-**Amended 2026-12-16, 3:34 AM ET, before the source edit: the owned loop accumulator is one the loop updates** (step 7,
-THE OWNED LOOP ACCUMULATOR; source). C's 3:30 AM ET report from landing #18: unit 7's pin
+**Amended 2026-12-16, 3:34 AM ET (the second part 3:45 AM ET), before the source edit: the owned loop accumulator is
+one the loop updates, and a hoisted seed stays fresh for A2** (step 7, THE OWNED LOOP ACCUMULATOR; source). C's 3:30 AM
+ET report from landing #18: unit 7's pin
 `u7_axiom_pins_test/scope-carry` reads 5 blocks on main and 9 on #18. Its x is 5 where the row is 1: 4 more blocks a
 call, a class-3 handle not freed, a class 4 and two class 7. Its loop is
 `(loop [i 0 s (kv a)] (if (< i n) (recur (inc i) s) (count s)))`. It carries s and never updates it.
@@ -1009,6 +1010,30 @@ call, a class-3 handle not freed, a class 4 and two class 7. Its loop is
   seed.
 - **Expected on the next pair:** scope-carry's x is 1 again (5 blocks), carry reads 13 allocations as on the shipped
   pair, grows 1000 stays near 56, and u3_in_place, zh_local_seed and escape_analysis are unchanged.
+- **The same step's second effect** (C, 3:41 AM ET, from u7's 3:40 AM reading of class-4 blocks per 1,000 trips, main
+  `427bca2a` against #18's probe pair). Step 7 binds a `:fresh` seed once, in front of the site:
+  `(let [zh__seedN (f)] (if (zh-seed-test zh__seedN) FAST AS-WRITTEN))`. In AS-WRITTEN, the loop binding's init is the
+  local `zh__seedN`, not the call. A2 (`lu-loop-form`, THE SUPERSESSION) takes only a fresh init (`lu-fresh-form?`: a
+  literal, or a call of a fn with the fresh bit), so it writes no `rt-supersede` there:
+  - vector seed: 2,000 → 1. The builder takes it.
+  - set seed: 3,000 → 2,000. `zh-seed-test` sends a set down AS-WRITTEN, and the supersession is lost. Frees are equal,
+    so nothing leaks; the supersede path is what is gone.
+- **The edit, second part:**
+  - `zh-seed-syms` (new): the seed symbols `zh-loop-site` hoisted, pushed when it takes the hoisted loop. It is emptied
+    with `zh-helpers` where a root form's walk starts. A2 runs in that root form's analysis, after the walk.
+  - `lu-loop-form` takes a binding whose init is `identical?` to one of those symbols as fresh, beside `lu-fresh-at?`.
+    The test is identity, not the name, so no user local named `zh__seed…` is taken. Where a pass rebuilds the symbol,
+    A2 just stays off.
+  - Why it is sound:
+    - The seed is the value of a call whose summary answers `:fresh`.
+    - Between its let and the loop, only `zh-seed-test` reads it (`vector?`, `map?`, `record?`, `meta`).
+    - In AS-WRITTEN, and in the guard's fallback, which is the same form, the loop binding is its last use.
+    - So the loop local owns it alone, as it owned the call's value on main.
+    - A1 does not drop the let binding: its uses are a bare loop init and `(transient …)`, both escapes.
+- **The deftest**, `scope-supersede-set-seed`, beside scope-supersede. A set seeded from a direct call is measured
+  against the same loop seeded from a parameter, which A2 never supersedes. Each is taken as class-4 blocks at n 1000
+  less n 0. The difference is the supersession's sink, one class-4 block a trip: n, or n − 1 if the first trip's old
+  set is no block.
 
 ## 0. The unit
 
