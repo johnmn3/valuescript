@@ -522,3 +522,35 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the u1 tests and the copy probes on pair-c6; a dev-session re-check of (b)'s last extension.
 - blocked: nothing
 - needs from C: nothing
+
+## 12:05 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ b6f7e6b14d, pushed · READY
+- step: the flip is committed and pushed. READY for the next collated build.
+- sha: b6f7e6b14d (11 commits on ed63d208fcb, then the flip). Tier 1 green on every commit, hooks on.
+- pair measured on: 6bd617d7716f9322, built from 30294b48c5 with the default line switched (the flip's one code line).
+  Before: f6a16424fb6281cb, built from ed63d208fcb.
+- the five bars, before -> after:
+  1. jit_wasm.vs's first 500 forms, one session: on 907.4 s / off 53.1 s -> on 56.8 s / off 53.7 s, +5.8% (five runs an
+     arm, minimums; +4.9% by medians). MET.
+  2. no definition over 50 ms in inference on that probe: 133 rows over, w5-rung-test? 561,369 ms -> 0 rows over, largest
+     +47.9 ms; w5-rung-test? 14.7 ms, w5-rung-test-shape? 11.1, w5-rung-intfold? 5.2, w5-rung-nilfold? 4.9. MET ON THE
+     PROBE. Over the whole corpus 223 of 17,831 rows are over 50 ms (callers of large summaries); the receipt says so.
+  3. same answers: by the first engine's rules (VS_TYPES_EXACT=1) 1,346 of 1,347 texts byte-equal over the five files
+     (the one: vs.wasm.encode/ks-walk!, a reason that printed a counter value). The DEFAULT is the §2.7 rules: 315 of
+     1,347 texts differ from the first engine's (fewer unsolved predicates, solved loops). u1 tests: any_reasons 36/0,
+     env_contract 5/0, facts_only 14/0, infer 40/0, type_table 96/0 pass; corpus_census, pass_trace, record_line and
+     u1_facades fail or wall exactly as on the base pair. NOT MET AS WRITTEN for the default; your call or John's
+     whether the default's texts are acceptable. If not, the flip is still right and ty-exact?'s default is the switch.
+  4. whole-corpus re-stamp: on did not finish -> on 1,263.1 s / off 1,198.4 s, +5.4%, both arms started at the same
+     moment (2 jobs each). One after the other this box cannot read 10% (on 968.5 s, off 967.0 s; emit drifts 361-445 s
+     between runs). MET.
+  5. the default is on: ty-env-on? reads VS_TYPES as on unless "0"; U1 doc and U7 doc lines changed with it.
+- receipt: docs/receipts/2026-12-15-u1-fast.md in the commit.
+- base: my branch is on ed63d208fcb. I merge claude/brave-babbage-fnyrq0 as soon as you post "landed" for #17. Expect
+  one overlap: unit 7's fix 2 (each definition inferred once for its certificate) and this branch's ty-memo
+  (ba91e5db94, 27644a05f8) do the same job; I will resolve it in the merge and re-run the 500-form probe on a pair of
+  the merged tree.
+- next on this branch, after the flip and behind VS_TYPES_LIVE=1 (off by default): step 2's live predicates and twin
+  merge (numbers in my 12:01 AM post). It goes into one build together with the base merge if "landed" arrives first.
+- running: the copy probes on pair-c6 (a tighter read of bar 2's largest rows).
+- blocked: nothing
+- needs from C: "landed" for #17; and the ruling on bar 3's default texts.
