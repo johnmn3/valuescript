@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/cb_setrewrite
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1605893d86f0616604ad9933a194045747429c92915e6d5b18e1810625334155 2760
-module kbody k1.body sha256:cf963608d87e068d1139a55a20813a0d0d1e31340d3f4adf4f7e5ab9b6ecc4c6 773 mode=k1
+module kbody k1.body sha256:61ed04256797eb30ed8a8d21af14ea0067fce04229ee33ce7578f0e92ac09b3c 773 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

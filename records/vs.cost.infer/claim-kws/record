@@ -1,0 +1,39 @@
+vs-record 1
+name vs.cost.infer/claim-kws
+source src/vs/cost/infer.vs
+span sha256:8796cc273fea239e0a22bbde5f79de72e0656fed38fa9c5a591460572cb748e2 353
+module value value.wasm sha256:d61fcdf3dfe749c14b75207884eac929e63a611f0280aecdbc5a187f7a124961 823 kind=2
+leaf value 0 "alloc"
+leaf value 1 "sigma"
+leaf value 2 "sink-only"
+leaf value 3 "no-alloc"
+leaf value 4 "balanced"
+leaf value 5 "unboxed"
+leaf value 6 "c15"
+leaf value 7 "any"
+leaf value 8 "recursion"
+leaf value 9 "no-axiom"
+leaf value 10 "loop"
+leaf value 11 "size"
+leaf value 12 "callee"
+leaf value 13 "overflow"
+leaf value 14 "\x02:alloc"
+leaf value 15 "\x02:sigma"
+leaf value 16 "\x02:sink-only"
+leaf value 17 "\x02:no-alloc"
+leaf value 18 "\x02:balanced"
+leaf value 19 "\x02:unboxed"
+leaf value 20 "\x02:c15"
+leaf value 21 "\x02:any"
+leaf value 22 "\x02:recursion"
+leaf value 23 "\x02:no-axiom"
+leaf value 24 "\x02:loop"
+leaf value 25 "\x02:size"
+leaf value 26 "\x02:callee"
+leaf value 27 "\x02:overflow"
+leaf value 28 "zipmap"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/claim-kws" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

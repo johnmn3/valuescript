@@ -4,5 +4,8 @@ source src/vs/reader.vs
 span sha256:30e7b12c441699e8a86c6d832542ca8f853f561d703f30dcba6e4dd9897c1a3e 24
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/rc-mode" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

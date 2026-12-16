@@ -3,7 +3,7 @@ name eve.hamt-util/read-u32be
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:935a390b4c31c4deb2d743362e6e19ee441c0d8fe2e199a8c619877d2cdd423e 152
 module meta meta.wasm sha256:5f0e13969cad05e7deed58080f177680f595f47da5be5824a7ef752d8ebc2f8a 816 kind=0
-module fn fn.wasm sha256:19ddb90fdbea38056d6fdac8b8c67dba4bba0e4db4fae80d14e9f6e40019ea65 6274 kind=1 arity=66
+module fn fn.wasm sha256:2ec5a22ccd38ccb5befb77735963c4b46200d17d1e50f98c34a0f694a123bd69 5110 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/read-u32be"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,10 +25,13 @@ leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "vs.core/num-long"
-leaf fn 7 "vs.core/num-double"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-mul"
 inline eve.hamt-util/ubyte
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/read-u32be" ["buf" "off"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :op "*" ["raw" "raw"] [3 :call "eve.hamt-util/ubyte" [4 :var "buf"] [5 :var "off"]] [6 :const 16777216]] [7 :op "*" ["raw" "raw"] [8 :call "eve.hamt-util/ubyte" [9 :var "buf"] [10 :op "+" ["box" "box"] [11 :var "off"] [12 :const 1]]] [13 :const 65536]] [14 :op "*" ["raw" "raw"] [15 :call "eve.hamt-util/ubyte" [16 :var "buf"] [17 :op "+" ["box" "box"] [18 :var "off"] [19 :const 2]]] [20 :const 256]] [21 :call "eve.hamt-util/ubyte" [22 :var "buf"] [23 :op "+" ["box" "box"] [24 :var "off"] [25 :const 3]]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

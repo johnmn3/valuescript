@@ -3,8 +3,8 @@ name eve.map/jvm-eve-hash-map-from-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:a67cbafc8e38b1269a7000a5ed898b94bc8eb84b52293e82b9f3a9cc8eb81079 681
 order 1
-module fn fn.wasm sha256:baeb502fe0114393c7e7473a5291842330cb3b7f184927670dbfedafcebdba16 1269 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:e068def76de4a64a92806d032b51feaa64e655629fbbf741a1c5d5b7c6ad4e23 1303 kind=1 arity=67
+module fn fn.wasm sha256:ad85389a20622ea0d5a458eaede4ca6ea63ce1eb67cb78a50f159caddd1ecfbb 1277 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:9ca0a00de4f2f16328a9e5dcab46d545084fefe81c3cb95dfec1cf8985a9acab 1311 kind=1 arity=67
 leaf fn 0 "eve.map/EveHashMap--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-184380227"
@@ -19,5 +19,8 @@ leaf fn.1 3 "vs.core/rt-struct-alloc-t"
 leaf fn.1 4 "vs.core/rt-lng-bits"
 leaf fn.1 5 "vs.core/rt-struct-set-mut"
 leaf fn.1 6 "vs.core/num-long"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/jvm-eve-hash-map-from-offset" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

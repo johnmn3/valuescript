@@ -19,5 +19,8 @@ leaf fn 12 "vs.reader/reader-error!"
 leaf fn 13 "vs.analyzer-scope/nsmod-from"
 inline vs.analyzer/vs-bound-has?
 inline vs.analyzer/vs-compile-error!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-lay-path" ["lname" "mem" "ns"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :let "a" [5 :call "vs.analyzer/vs-kw-text" [6 :var "mem"]] [7 :let "tns" [8 :call "vs.analyzer-scope/nsc-resolve-alias" [9 :var "ns"] [10 :var "a"]] [11 :let "fm" [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :call "vs.analyzer/vs-foreign-mod" [16 :var "ns"] [17 :var "tns"]]] [18 :any "op do"]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.cost.infer/s-last-index
+source src/vs/cost/infer.vs
+span sha256:270fc840319145194ff552c735ab983fe38e16a13c0751b18d8913449ebf2b73 123
+module fn fn.wasm sha256:f696f7a10dc7ebea2600b977626925a66d4ede09f4294c9835e113e3069cb4f7 727 kind=1
+leaf fn 0 "count"
+leaf fn 1 "subs"
+leaf fn 2 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/s-last-index" ["s" "ch"] [1 :loop [["i" [2 :any "no-axiom dec"]]] [3 :if [4 :any "no-axiom <"] [5 :const nil] [6 :if [7 :any "no-axiom ="] [8 :var "i"] [9 :recur [10 :any "no-axiom dec"]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

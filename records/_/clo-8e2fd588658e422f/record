@@ -2,7 +2,7 @@ vs-record 1
 name clo-8e2fd588658e422f
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:9a9e689bd6c2ba5a5501453f7d94730101e04f9b0171120624e348809af80325 633
-module clo-8e2fd588658e422f clo-8e2fd588658e422f.wasm sha256:a7b42188825a4e689527906152db77225575ca83461eea447f998aed3cbb3020 2600 kind=1 cid=clo-8e2fd588658e422f capc=0 argc=2 arity=66
+module clo-8e2fd588658e422f clo-8e2fd588658e422f.wasm sha256:d866a93256bdb1a886cf0230e7df688881494286f7e2944aa3a92aebf6162037 2608 kind=1 cid=clo-8e2fd588658e422f capc=0 argc=2 arity=66
 leaf clo-8e2fd588658e422f 0 "nth"
 leaf clo-8e2fd588658e422f 1 "symbol?"
 leaf clo-8e2fd588658e422f 2 "eve.thread.fold/core-namespaces"
@@ -37,4 +37,4 @@ leaf clo-8e2fd588658e422f 30 "update"
 leaf clo-8e2fd588658e422f 31 "\x02:keys"
 leaf clo-8e2fd588658e422f 32 "vs.core/rt-kvmap-own"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

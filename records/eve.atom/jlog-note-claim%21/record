@@ -3,7 +3,7 @@ name eve.atom/jlog-note-claim!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8b61d0dbcba5f07821eb32fc880140d08199ae8f47c9d55b8c626f27b245e6d2 659
 module meta meta.wasm sha256:2e83301ad7bea866d526da326705d633e29eaee6b5aa8b1e2d0a1a21fda12498 1079 kind=0
-module fn fn.wasm sha256:3dcdcdb8f4006503df501b4c51ad9ef7e7be3455f9a93726bc6e051e0f7ed251 1655 kind=1 arity=66
+module fn fn.wasm sha256:36668c49716836b8228559198a6af77c2ba50379ee222bc322a172a27a4443df 1663 kind=1 arity=66
 leaf meta 0 "eve.atom/jlog-note-claim!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,5 +50,8 @@ leaf fn 23 "eve.atom/jlog-write!"
 leaf fn 24 "eve.atom/jlog-await!"
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-load-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/jlog-note-claim!" ["ds" "slot"] [1 :let "root-r" [2 :let "r__gdf84344720_1" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf84344720_1"]]] [8 :let "seq" [9 :call "eve.atom/jlog-reserve!" [10 :var "ds"] [11 :const :other]] [12 :let "delta" [13 :any "no-axiom vs.core/rt-kvmap-own"] [14 :any "op do"]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

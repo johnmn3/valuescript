@@ -5,5 +5,8 @@ span sha256:1743f050858f4adc6114ed925fd28cebde9e9654e6937c9398f684a5826ed860 138
 module fn fn.wasm sha256:68a129b4b1311d845b3555b77ba1c52e56729c55d1d85d440240e46ff1c15722 698 kind=1
 leaf fn 0 "vs.analyzer/wit-types"
 leaf fn 1 "vs.analyzer/reader-accum-new"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-type-defs-by-name" ["iface"] [1 :let "types" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer/wit-types" [6 :var "iface"]]] [7 :if [8 :any "no-axiom nil?"] [9 :call "vs.analyzer/reader-accum-new"] [10 :var "types"]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

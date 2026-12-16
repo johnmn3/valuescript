@@ -1,18 +1,25 @@
 vs-record 1
 name vs.meter.schedule/s0-v1
 source src/vs/meter/schedule.vs
-span sha256:b4b88a7b32630ba976e67a209b3b11998dc028692dfdf5f78c828996a5e156eb 154
-module value value.wasm sha256:6e8f8dcd042357c7f7f6a53324410209dc9c0ec0bb0b304e1c3ca320fe30d983 527 kind=2
-module clo-47d58d32ce947e3f clo-47d58d32ce947e3f.wasm sha256:8231ab8849237fabfcde23c31ba622c9f293fa16f42ae25f270c575a3481383e 560 kind=1 cid=clo-47d58d32ce947e3f capc=0 argc=1
+span sha256:63608da78568bd21c704edc4697f6e9c701805da7f57065e664c6fb100e3d158 164
+module value value.wasm sha256:fb7dd96447515b6217f030b2a288bd53da9287459da5bb188ca561e0afe8ec02 527 kind=2
+module clo-95ac3d0d5e32887f clo-95ac3d0d5e32887f.wasm sha256:eff4613b80d5191decc78d2a95b2f5ac012233ff77c48c81da14d6af7aa5975f 642 kind=1 cid=clo-95ac3d0d5e32887f capc=0 argc=1
+module clo-9fd74cec4e4f325a clo-9fd74cec4e4f325a.wasm sha256:7bc9e73def8045e3a7817b68314beb0397cdbe06550ba8ed0038c7bba2c5f239 345 kind=1 cid=clo-9fd74cec4e4f325a capc=1 argc=1
 leaf value 0 "vs.core/rt-kvmap-own"
-leaf value 1 "clo-47d58d32ce947e3f"
+leaf value 1 "clo-95ac3d0d5e32887f"
 leaf value 2 "vs.meter.schedule/instructions"
 leaf value 3 "lookup-value"
 leaf value 4 "map"
 leaf value 5 "into"
-leaf clo-47d58d32ce947e3f 0 "nth"
-leaf clo-47d58d32ce947e3f 1 "vs.meter.schedule/zero-weight"
-leaf clo-47d58d32ce947e3f 2 "lookup-value"
-leaf clo-47d58d32ce947e3f 3 "contains?"
+leaf clo-95ac3d0d5e32887f 0 "nth"
+leaf clo-95ac3d0d5e32887f 1 "identity"
+leaf clo-95ac3d0d5e32887f 2 "clo-9fd74cec4e4f325a"
+leaf clo-95ac3d0d5e32887f 3 "vs.meter.schedule/zero-weight"
+leaf clo-95ac3d0d5e32887f 4 "lookup-value"
+leaf clo-95ac3d0d5e32887f 5 "some"
+leaf clo-9fd74cec4e4f325a 0 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/s0-v1" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

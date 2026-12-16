@@ -1,8 +1,10 @@
 vs-record 1
 name vs.meter.schedule/op-key
 source src/vs/meter/schedule.vs
-span sha256:670d74564f627ae2ef29178ad6cf5b90d37686df3827760f10cd3f53fd1ebc4d 180
-module fn fn.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1
-module fn.1 fn.1.wasm sha256:353077adad165e1a4b619e43c815f4818a500b52e1f6aa62ce6fd91191d0fb3d 438 kind=1
+span sha256:9aba6164baf759ed53401edccbc70816f692e5010b86f406968e4d1e744da25a 472
+module fn fn.wasm sha256:353077adad165e1a4b619e43c815f4818a500b52e1f6aa62ce6fd91191d0fb3d 438 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/op-key" ["prefix" "sub"] [1 :any "no-axiom +"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

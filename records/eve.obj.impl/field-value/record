@@ -3,7 +3,7 @@ name eve.obj.impl/field-value
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:9cc4a67ccf0fe0a03662bb453ce01ed6d85feceaab9f9092ac3effccfc6dd0d2 237
 module meta meta.wasm sha256:069ebec9fe8f0424cabfc26af9e9a03b217ec6f850887487ec0f1af9e1e3b133 773 kind=0
-module fn fn.wasm sha256:8235fcd6e42545379bf397d557d51bca8120a494c46894a31ac71add51e3b173 1043 kind=1 arity=67
+module fn fn.wasm sha256:5b3c1ba2c70cad632ea071b1b016c32295ab712428f94fa4aed79a62430f160c 1051 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/field-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,5 +31,8 @@ leaf fn 7 "vs.core/num-add"
 leaf fn 8 "\x02:type"
 leaf fn 9 "eve.obj.impl/read-field"
 inline eve.obj.impl/-obj-parts
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj.impl/field-value" ["o" "k" "not-found"] [1 :let "vec__0" [2 :call "eve.obj.impl/-obj-parts" [3 :var "o"]] [4 :let "schema" [5 :any "no-axiom clojure.core/nth"] [6 :let "sio" [7 :any "no-axiom clojure.core/nth"] [8 :let "slab-off" [9 :any "no-axiom clojure.core/nth"] [10 :let "data-off" [11 :any "no-axiom clojure.core/nth"] [12 :let "if_let__0" [13 :let "c__gdf1247397121_0" [14 :let "r__gdf1247397121_1" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf1247397121_1"]]] [20 :let "k__gdf1247397121_0" [21 :var "k"] [22 :let "r__gdf1247397121_0" [23 :any "no-axiom vs.core/rt-get-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--get--2"] [27 :var "r__gdf1247397121_0"]]]]] [28 :if [29 :var "if_let__0"] [30 :let "info" [31 :var "if_let__0"] [32 :call "eve.obj.impl/read-field" [33 :var "sio"] [34 :var "slab-off"] [35 :op "+" ["box" "box"] [36 :var "data-off"] [37 :let "r__gdf1247397121_2" [38 :any "no-axiom vs.core/rt-get-door"] [39 :if [40 :any "no-axiom vs.core/rt-same?"] [41 :any "no-axiom vs.core/prog--get--2"] [42 :var "r__gdf1247397121_2"]]]] [43 :let "r__gdf1247397121_3" [44 :any "no-axiom vs.core/rt-get-door"] [45 :if [46 :any "no-axiom vs.core/rt-same?"] [47 :any "no-axiom vs.core/prog--get--2"] [48 :var "r__gdf1247397121_3"]]]]] [49 :var "not-found"]]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

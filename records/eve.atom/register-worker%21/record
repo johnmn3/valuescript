@@ -3,7 +3,7 @@ name eve.atom/register-worker!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2fcd27a847db553682045d4858ff99df26f5a52074d55a9bb19ebcb4b37d9dd9 156
 module meta meta.wasm sha256:9969598ace86906026199726bf2d81f2e2591b680bd00424a72b61fb1b812f26 766 kind=0
-module fn fn.wasm sha256:abfbecfe9e90d87d6e2879489cecce812d344df19828fdbae99d9b42246ac13c 4236 kind=1 arity=66
+module fn fn.wasm sha256:d0052450e3e3ff634fe8f95b747f219bcb4cd71d2d3315c2b053d854aaff0caa 4016 kind=1 arity=66
 leaf meta 0 "eve.atom/register-worker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,24 +41,26 @@ leaf fn 18 "=="
 leaf fn 19 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
 leaf fn 20 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf fn 21 "vs.core/rt-ptc-call3"
-leaf fn 22 "vs.core/num-inc"
-leaf fn 23 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 24 "vs.core/rt-ptc-call2"
-leaf fn 25 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
-leaf fn 26 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
-leaf fn 27 "vs.core/num-neg?"
-leaf fn 28 "System/currentTimeMillis"
-leaf fn 29 "vs.core/num-sub"
-leaf fn 30 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
-leaf fn 31 "vs.core/num-gt"
-leaf fn 32 "mmap-atom: no free worker slot in .root"
-leaf fn 33 "vs.core/rt-kvmap-own"
-leaf fn 34 "ex-info"
-leaf fn 35 "throw-error"
-leaf fn 36 "vs.core/num-quot"
-leaf fn 37 "vs.core/num-uint"
-leaf fn 38 "vs.core/num-long"
+leaf fn 22 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 23 "vs.core/rt-ptc-call2"
+leaf fn 24 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 25 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 26 "vs.core/num-neg?"
+leaf fn 27 "System/currentTimeMillis"
+leaf fn 28 "vs.core/num-sub"
+leaf fn 29 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 30 "vs.core/num-gt"
+leaf fn 31 "mmap-atom: no free worker slot in .root"
+leaf fn 32 "vs.core/rt-kvmap-own"
+leaf fn 33 "ex-info"
+leaf fn 34 "throw-error"
+leaf fn 35 "vs.core/num-quot"
+leaf fn 36 "vs.core/num-uint"
+leaf fn 37 "vs.core/num-long"
 inline eve.atom/mmap-claim-slot!
 inline eve.atom/write-heartbeat!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/register-worker!" ["env" "_worker-id"] [1 :let "root-r" [2 :let "r__gdf1697093249_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1697093249_0"]]] [8 :let "slot" [9 :call "eve.atom/mmap-claim-slot!" [10 :var "root-r"]] [11 :any "op do"]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

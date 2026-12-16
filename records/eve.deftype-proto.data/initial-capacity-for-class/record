@@ -3,7 +3,7 @@ name eve.deftype-proto.data/initial-capacity-for-class
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:16d3fb04756a37d52b95523ddf0c27d48fcdc2006402db33ade8f201a32cdc64 322
 module meta meta.wasm sha256:217847ddae10116eea08aafcd6a5c3ca03143eae142a0d28a7d07f1595e7a418 952 kind=0
-module fn fn.wasm sha256:df216b7a85cc411457c70cc87ddbef95b22e0ab98ade785c1dcf454b62495d6d 1105 kind=1 arity=65
+module fn fn.wasm sha256:76332f6a58cec9613df20a994dca9352b14da345f2ce2e81c64283edc017687e 1113 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/initial-capacity-for-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,8 @@ leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.core/rt-nth-door"
 leaf fn 8 "vs.core/prog--nth--2"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/initial-capacity-for-class" ["class-idx"] [1 :let "caps" [2 :any "op var"] [3 :let "len" [4 :any "count-receiver"] [5 :if [6 :let "and__0" [7 :any "no-axiom vs.core/num-ge"] [8 :if [9 :var "and__0"] [10 :op "<" ["raw" "raw"] [11 :var "class-idx"] [12 :var "len"]] [13 :var "and__0"]]] [14 :let "r__gdf675782762_0" [15 :any "no-axiom vs.core/rt-nth-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--nth--2"] [19 :var "r__gdf675782762_0"]]] [20 :op "*" ["raw" "raw"] [21 :const 64] [22 :const 1024]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

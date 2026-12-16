@@ -77,10 +77,14 @@
 
 ;; Clojure's long semantics these loops must keep once the arithmetic is inline (the plan's stop condition: an inline
 ;; arm that changes a Clojure-visible result is not a fix). Guards, green today on the checked tower.
-(deftest long-overflow-still-throws
-  (testing "(* acc 2) past 2^63 throws ArithmeticException, as Clojure's long arithmetic does"
-    (is (thrown? ArithmeticException
-                 (loop [i 0 acc 1] (if (< i 64) (recur (inc i) (* acc 2)) acc))))))
+;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): the product
+;; wraps (2^64 is 0), the wasm instruction's answer; under --long-overflow throw it throws "long overflow", as Clojure's
+;; long arithmetic does. Before: ArithmeticException in every program
+(deftest long-overflow-answers-by-mode
+  (testing "(* acc 2) past 2^63 wraps, or throws ArithmeticException under --long-overflow throw"
+    (is (= (if (= :throw (vs.core/long-overflow-mode)) "long overflow" 0)
+           (try (loop [i 0 acc 1] (if (< i 64) (recur (inc i) (* acc 2)) acc))
+                (catch ArithmeticException e (ex-message e)))))))
 
 (deftest long-exact-past-2-53
   (testing "a long sum stays exact above 2^53 (a double accumulator would round)"

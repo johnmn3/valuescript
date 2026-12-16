@@ -3,7 +3,7 @@ name eve.retire/slots
 source vendor/eve/src/eve/retire.cljc
 span sha256:cb6a15428cc8e6254117aa66f41d5d550117211ba2fade936b90a335b807472e 269
 module meta meta.wasm sha256:c91f5e6bd9112aa471f187812179353c5878595dd989aa65b74b948c76b09299 932 kind=0
-module fn fn.wasm sha256:139b348dd8dc4721de185597bda6660500e078f27d3f556d3d1b23bb5d539db0 5081 kind=1 arity=68
+module fn fn.wasm sha256:b92cb75c498459fda4a52ca8433a8d3ee58a9fab58c83767ab424053a26db3d4 3737 kind=1 arity=68
 leaf meta 0 "eve.retire/slots"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,18 +29,19 @@ leaf fn 0 "transient"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "=="
 leaf fn 3 "persistent!"
-leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "number?"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "mmap/load-i32"
-leaf fn 8 "mmap/i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "eve.retire/NIL"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.core/rt-conj-door"
-leaf fn 14 "vs.core/prog--conj!--2"
-leaf fn 15 "vs.core/num-bnot"
+leaf fn 4 "number?"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 8 "eve.retire/NIL"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/rt-conj-door"
+leaf fn 11 "vs.core/prog--conj!--2"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "vs.core/num-add"
 inline eve.slab-io/read-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.retire/slots" ["sio" "off" "n" "f"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :any "no-axiom clojure.core/transient"]]] [4 :if [5 :any "no-axiom =="] [6 :any "no-axiom clojure.core/persistent!"] [7 :let "c" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "off"] [11 :op "*" ["box" "box"] [12 :const 4] [13 :var "i"]]] [14 :recur [15 :op "inc" ["raw"] [16 :var "i"]] [17 :if [18 :any "no-axiom =="] [19 :var "acc"] [20 :let "t__tdf1511347107_0" [21 :var "acc"] [22 :let "x__tdf1511347107_0" [23 :any "vector-items"] [24 :let "r__tdf1511347107_0" [25 :any "no-axiom vs.core/rt-conj-door"] [26 :if [27 :any "no-axiom vs.core/rt-same?"] [28 :var "r__tdf1511347107_0"] [29 :any "no-axiom vs.core/prog--conj!--2"]]]]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

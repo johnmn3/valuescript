@@ -2,10 +2,14 @@ vs-record 1
 name vs.analyzer/eo-lines
 source src/vs/analyzer.vs
 span sha256:fd9ea0fc1fe6783f677e14f4a364a6bfe72fd394cca8f9d215d4d1574de3422b 158
-module fn fn.wasm sha256:65d6755788b76fdfdf8223bdf64d7172428de4558e254ee65e80be982287a928 452 kind=1
+module fn fn.wasm sha256:2f4a2545f0fba0907a1fb6e841448c811cd003dec315f368e3e9b9841675bae8 488 kind=1
 leaf fn 0 "vs.analyzer/eo-summary-entry"
 leaf fn 1 "vs.analyzer/eo-effect-line"
 leaf fn 2 "vs.analyzer/eo-own-line"
 leaf fn 3 "vector"
+leaf fn 4 "vs.core/rt-drop-own"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-lines" ["summary"] [1 :let "e" [2 :call "vs.analyzer/eo-summary-entry" [3 :var "summary"]] [4 :let "lu__retf192410041_0" [5 :any "no-axiom vector"] [6 :any "op do"]]]]
+cost none :callee 2
 layout none
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

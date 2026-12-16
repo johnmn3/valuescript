@@ -1,42 +1,17 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-int-long
 source src/vs/jit_wasm.vs
-span sha256:8eb701545e6ebbf3c65c945cbc2566f761cf6baf1034f0919fbf583162f87dd7 1240
-module fn fn.wasm sha256:7dc8be7cc2a095a4e9ab2759f5bc198a73dc747566bcdeb61a85db6c60d44ea7 2847 kind=1
+span sha256:1b6f4e37b2bcc367f4d63c58b5c3d34b85854fd74ab3a7764f0ab0dcf7a3151f 678
+module fn fn.wasm sha256:c534cd139fe8d9408fec87b4e30f505f3dcb056fce0957e9d2552d51a7eabdbc 839 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung"
 leaf fn 3 "values-equal"
 leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 5 "vs.jit-wasm/numbox-scratch"
-leaf fn 6 "vs.jit-wasm/-wcoff"
-leaf fn 7 "vs.jit-wasm/emit-gap"
-leaf fn 8 "vs.jit.wasm-builder/local-set"
-leaf fn 9 "vs.jit.wasm-builder/local-get"
-leaf fn 10 "vs.jit.wasm-builder/if-result"
-leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 12 "w5-emit-box-local (double)"
-leaf fn 13 "w5-emit-box-local (long)"
-leaf fn 14 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 15 "lookup-value"
-leaf fn 16 "deref"
-leaf fn 17 "some?"
-leaf fn 18 "^:unboxed "
-leaf fn 19 ": a scalar is boxed at "
-leaf fn 20 "str"
-leaf fn 21 "\x02:def"
-leaf fn 22 "\x02:at"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "ex-info"
-leaf fn 25 "throw-error"
-leaf fn 26 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 27 "vs.jit-wasm/wu-fi-d2"
-leaf fn 28 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-op
-inline vs.jit-wasm/w5-rung-s
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-int-long" ["mb" "node" "env" "op"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

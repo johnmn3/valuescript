@@ -3,7 +3,7 @@ name eve.obj.impl/write-obj-block!
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:e7a25ccbc16f9513134d1611222d8392337fde04ed8c0a63d48c1484bd235c5d 767
 module meta meta.wasm sha256:f1392f4d94be0d2e9f36094ef7ae003fb08784c570a35ad68d24729f8a28b666 980 kind=0
-module fn fn.wasm sha256:51eed82928f135c6a5d730e6326b3dbccf456505dbe5cc0ae1b6556b44bc4b7d 21268 kind=1 arity=67
+module fn fn.wasm sha256:8ea4815fcfdcc13224f837f42a508d5631059950a8633ad366a91782310f467b 18474 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/write-obj-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,33 +50,34 @@ leaf fn 23 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 24 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 25 "eve.deftype-proto.serialize/EVE_OBJ_SLAB_TYPE_ID"
 leaf fn 26 "vs.core/num-bnot"
-leaf fn 27 "vs.core/num-mul"
-leaf fn 28 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 29 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 30 "vs.core/rt-scope-open-mark"
-leaf fn 31 "vs.core/num-lt"
-leaf fn 32 "vs.core/num-double"
-leaf fn 33 "aget"
-leaf fn 34 "vs.core/num-inc"
-leaf fn 35 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 36 "vs.core/rt-kvec?"
-leaf fn 37 "vs.core/rt-count-raw"
-leaf fn 38 "vs.core/char-count"
-leaf fn 39 "seq"
-leaf fn 40 "first"
-leaf fn 41 "nth"
-leaf fn 42 "\x02:offset"
-leaf fn 43 "\x02:type"
-leaf fn 44 "vs.core/prog--get--3"
-leaf fn 45 "eve.obj.impl/write-field!"
-leaf fn 46 "next"
-leaf fn 47 "mmap/i32"
-leaf fn 48 "mmap/u8!"
-leaf fn 49 "mmap/u16!"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 29 "vs.core/rt-scope-open-mark"
+leaf fn 30 "vs.core/num-double"
+leaf fn 31 "aget"
+leaf fn 32 "vs.core/num-lt"
+leaf fn 33 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 34 "vs.core/rt-kvec?"
+leaf fn 35 "vs.core/rt-count-raw"
+leaf fn 36 "vs.core/char-count"
+leaf fn 37 "seq"
+leaf fn 38 "first"
+leaf fn 39 "nth"
+leaf fn 40 "\x02:offset"
+leaf fn 41 "\x02:type"
+leaf fn 42 "vs.core/prog--get--3"
+leaf fn 43 "eve.obj.impl/write-field!"
+leaf fn 44 "next"
+leaf fn 45 "mmap/i32"
+leaf fn 46 "mmap/u8!"
+leaf fn 47 "mmap/u16!"
 inline eve.obj.impl/->schema
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj.impl/write-obj-block!" ["sio" "schema-or-field-map" "values"] [1 :let "schema" [2 :call "eve.obj.impl/->schema" [3 :var "schema-or-field-map"]] [4 :let "sbytes" [5 :call "eve.obj.impl/encode-obj-schema" [6 :let "r__gdf1921167897_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1921167897_0"]]]] [12 :let "slen" [13 :any "no-axiom clojure.core/alength"] [14 :let "slab-off" [15 :call "eve.slab-io/alloc!" [16 :var "sio"] [17 :op "+" ["box" "box" "box"] [18 :const 4] [19 :var "slen"] [20 :let "r__gdf1921167897_1" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf1921167897_1"]]]]] [26 :let "data-off" [27 :op "+" ["raw" "raw"] [28 :const 4] [29 :var "slen"]] [30 :any "op do"]]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

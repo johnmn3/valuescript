@@ -11,5 +11,8 @@ leaf fn 4 "_slotFnEnv"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
 leaf fn 6 "_funcrefParamSlots"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-set-has"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/call-indirect-idx" ["mb" "node"] [1 :let "f" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :let "slot" [8 :call "vs.jit-wasm/ir-get" [9 :var "f"] [10 :const :other]] [11 :let "v" [12 :call "vs.jit.wasm-builder/wasm-buffer-map-get-or" [13 :any "op interop-prop"] [14 :var "slot"] [15 :const -1]] [16 :if [17 :any "no-axiom >="] [18 :var "v"] [19 :if [20 :call "vs.jit.wasm-builder/wasm-buffer-set-has" [21 :any "op interop-prop"] [22 :var "slot"]] [23 :const -2] [24 :const -1]]]]] [25 :const -1]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

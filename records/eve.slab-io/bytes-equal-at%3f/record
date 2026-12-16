@@ -3,7 +3,7 @@ name eve.slab-io/bytes-equal-at?
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:889d8fb11fbbd4aa4920125aa26dda947d2a2e03e83f3ab464266f46385da219 432
 module meta meta.wasm sha256:3d3cd94904318aa0c47655ce600505c7ae0cd4b00d0a1ceb632ef1f3c2f8cf7a 922 kind=0
-module fn fn.wasm sha256:7e585df64b455e21c18849a0d575fe6c70a7085f91e200a55e317fc02fafce86 6486 kind=1 arity=68
+module fn fn.wasm sha256:b8055c7c0c67d6384958e6e430482257bc808b50e4bdcbeadb4d9b9a5a0179b3 7011 kind=1 arity=68
 leaf meta 0 "eve.slab-io/bytes-equal-at?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,23 +25,24 @@ leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "alength"
+leaf fn 1 "alength"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "aget"
+leaf fn 4 "vs.core/rt-long-of"
 leaf fn 5 "vs.core/rt-scope-open-mark"
 leaf fn 6 "vs.core/num-ge"
-leaf fn 7 "aget"
-leaf fn 8 "vs.core/rt-long-of"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 11 "=="
-leaf fn 12 "vs.core/num-double"
-leaf fn 13 "vs.core/num-not-equals"
-leaf fn 14 "vs.core/num-bnot"
-leaf fn 15 "mmap/i32"
-leaf fn 16 "mmap/u8"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 8 "=="
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "vs.core/num-not-equals"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "mmap/i32"
+leaf fn 14 "mmap/u8"
 inline eve.encoding/bytes=
 inline eve.slab-io/addr
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/bytes-equal-at?" ["s" "off" "f" "b"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "n" [9 :any "no-axiom alength"] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :const :other] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :recur [18 :op "inc" ["raw"] [19 :var "i"]]] [20 :const :other]]]]]] [21 :call "eve.encoding/bytes=" [22 :call "eve.deftype-proto.alloc/-sio-read-bytes" [23 :var "s"] [24 :var "off"] [25 :var "f"] [26 :any "no-axiom alength"]] [27 :var "b"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

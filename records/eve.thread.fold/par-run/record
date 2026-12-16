@@ -64,5 +64,8 @@ leaf fn 35 "lazy-seq*"
 inline eve.thread.fold/call-bindings
 inline eve.thread.pool/pool-for
 inline eve.thread.pool/pool-name-of
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/par-run" ["p__0" "in"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "xf" [9 :let "r__gdf225031677_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf225031677_0"]]] [15 :let "spec" [16 :let "r__gdf225031677_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf225031677_1"]]] [22 :let "tfn" [23 :let "r__gdf225031677_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf225031677_2"]]] [29 :let "p" [30 :call "eve.thread.pool/pool-for" [31 :const :other]] [32 :let "n" [33 :any "op var"] [34 :let "on-plan" [35 :any "op var"] [36 :let "b" [37 :call "eve.thread.fold/call-bindings"] [38 :let "base" [39 :any "no-axiom vs.core/rt-kvmap-own"] [40 :any "no-axiom lazy-seq*"]]]]]]]]]]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

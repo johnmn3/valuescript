@@ -3,12 +3,15 @@ name eve.flat.chunk/RowSource--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
 order 1000000
-module fn fn.wasm sha256:e214f6574203a5a9838d105229b788e0b3d5dc353106db7838b22ad39918019e 819 kind=1 arity=68
+module fn fn.wasm sha256:8a0a919ad8d97b7c3b10488395b065e2a2620d9305791ebc2e0d3b44b0643ecd 827 kind=1 arity=68
 leaf fn 0 "eve.flat.chunk/RowSource--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1724047067"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/num-long"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/RowSource--vs-new" ["ctx" "off" "row" "fcols"] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :any "op do"]]]
+cost none :any 2
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

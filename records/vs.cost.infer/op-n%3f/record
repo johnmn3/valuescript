@@ -1,0 +1,15 @@
+vs-record 1
+name vs.cost.infer/op-n?
+source src/vs/cost/infer.vs
+span sha256:3121fad3375743c1ca35799b4ef9e66c8e8b158fe079975d7df9e72014d7006a 90
+module fn fn.wasm sha256:3048eda8543e42a339033ccd020c5a644531ae85e84033377d14211f0ef41665 682 kind=1
+leaf fn 0 "\x02:op"
+leaf fn 1 "second"
+leaf fn 2 "values-equal"
+leaf fn 3 "nth"
+leaf fn 4 "count"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/op-n?" ["n" "o" "argc"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :any "no-axiom ="] [10 :var "and__1"]]] [11 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

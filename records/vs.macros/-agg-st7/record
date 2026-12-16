@@ -13,5 +13,8 @@ leaf fn 6 "vs.form-runtime/makeVector"
 inline vs.macros/-acc-push
 inline vs.macros/-acc6
 inline vs.macros/-make-vector
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-st7" ["k" "helpers" "caps" "verdicts" "hnames" "cnames" "poison"] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc-push" [3 :call "vs.macros/-acc6" [4 :var "k"] [5 :var "helpers"] [6 :var "caps"] [7 :var "verdicts"] [8 :var "hnames"] [9 :var "cnames"]] [10 :var "poison"]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

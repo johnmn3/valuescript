@@ -3,7 +3,7 @@ name eve.net.bytes/host-bytes
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:a4ffb3a7edc1c48ae57443c980bfc3c4d0c75ac3a1188dff75fbcfa8f0021471 431
 module meta meta.wasm sha256:490916063bc8e79f2f7e7a2debb2eec7a87f80aa3a5d7c0d41ff230b89014eb7 998 kind=0
-module fn fn.wasm sha256:326234954464a157afbd86a6cb0b48ab0262d3c78b81080a0d8864346a9d439a 2539 kind=1 arity=65
+module fn fn.wasm sha256:9b0b46f4ef8aa82beb870673217a92d23a967fa3e47480964bcc9632b72f27d0 2547 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/host-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,5 +58,8 @@ inline eve.deftype-proto.serialize/bin-ops
 inline eve.deftype-proto.serialize/bin-run
 inline eve.net.bytes/bcount
 inline eve.net.bytes/need!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/host-bytes" ["b"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

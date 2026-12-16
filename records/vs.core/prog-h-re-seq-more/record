@@ -10,5 +10,8 @@ leaf clo-75d5c75be256398b 0 "vs.core/rt-hof-at"
 leaf clo-75d5c75be256398b 1 "vs.core/rt-re-seq-from"
 leaf clo-75d5c75be256398b 2 "vs.core/prog-h-re-seq-cells"
 inline vs.core/prog-h-re-seq-next
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-re-seq-more" ["v"] [1 :any "no-axiom vs.core/lazy-seq*"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

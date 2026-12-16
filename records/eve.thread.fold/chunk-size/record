@@ -3,7 +3,7 @@ name eve.thread.fold/chunk-size
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:3c16f68ba82d3b239cbbc6bd3336c49d08d65efcfd3a67c04e7ae80b68c7cca6 788
 module meta meta.wasm sha256:36cf294b6ec29d991b3e77db0d3fc22a02246372f0482f9c8f28971d12647cc8 1405 kind=0
-module fn fn.wasm sha256:ef2f06c60ad3785ff67a4af0ac5514ed993b4ffc61f4a61ec3dfc80ebd269503 1507 kind=1 arity=65
+module fn fn.wasm sha256:9f2b2e16228c58f8397239dfcb7dc85e76165e365e95a5c374c4461faca5536d 1515 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/chunk-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,8 @@ leaf fn 15 "vs.core/num-dec"
 leaf fn 16 "vs.core/num-add"
 leaf fn 17 "vs.core/num-quot"
 leaf fn 18 "vs.core/num-max"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/chunk-size" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "swap-us" [9 :let "r__gdf207278056_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf207278056_0"]]] [15 :let "swaps" [16 :let "r__gdf207278056_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf207278056_1"]]] [22 :let "carry-ns" [23 :let "r__gdf207278056_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf207278056_2"]]] [29 :let "carries" [30 :let "r__gdf207278056_3" [31 :any "no-axiom vs.core/rt-get-door"] [32 :if [33 :any "no-axiom vs.core/rt-same?"] [34 :any "no-axiom vs.core/prog--get--2"] [35 :var "r__gdf207278056_3"]]] [36 :let "elements" [37 :let "r__gdf207278056_4" [38 :any "no-axiom vs.core/rt-get-door"] [39 :if [40 :any "no-axiom vs.core/rt-same?"] [41 :any "no-axiom vs.core/prog--get--2"] [42 :var "r__gdf207278056_4"]]] [43 :let "us" [44 :let "r__gdf207278056_5" [45 :any "no-axiom vs.core/rt-get-door"] [46 :if [47 :any "no-axiom vs.core/rt-same?"] [48 :any "no-axiom vs.core/prog--get--2"] [49 :var "r__gdf207278056_5"]]] [50 :let "carry" [51 :op "*" ["raw" "raw" "raw" "raw"] [52 :any "op var"] [53 :let "or__0" [54 :var "carries"] [55 :if [56 :var "or__0"] [57 :var "or__0"] [58 :const 1]]] [59 :let "or__0'1" [60 :var "carry-ns"] [61 :if [62 :var "or__0'1"] [63 :var "or__0'1"] [64 :const 0]]] [65 :var "elements"]] [66 :let "den" [67 :op "-" ["raw" "raw"] [68 :op "*" ["raw" "raw"] [69 :const 1000] [70 :var "us"]] [71 :var "carry"]] [72 :if [73 :any "no-axiom vs.core/num-pos?"] [74 :let "num" [75 :op "*" ["raw" "raw" "raw" "raw" "raw"] [76 :any "op var"] [77 :var "swaps"] [78 :var "swap-us"] [79 :const 1000] [80 :var "elements"]] [81 :any "no-axiom vs.core/num-max"]] [82 :const nil]]]]]]]]]]]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

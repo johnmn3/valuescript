@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-test
 source src/vs/jit_wasm.vs
-span sha256:5c1ceee225a0a9bec963508f653a18b619e83e6c18d4954db0660ef13d608641 764
-module fn fn.wasm sha256:e2bac96c1c0c24b6ec50b34ba84cbf3e0edee3a3c6ecbfa998cf778c2595fa14 1300 kind=1
+span sha256:28a994bb214f1d52436330440b88296a53cba9102a3f50722873c1deb7278770 779
+module fn fn.wasm sha256:9ce6ed3f8bbe8649c4d27b81e744e797cc1b6dae73fe93aca8ef38e74bfb1dbe 1462 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-nilfold?"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -14,9 +14,13 @@ leaf fn 7 "vs.jit-wasm/w5-rung-intfold?"
 leaf fn 8 "values-equal"
 leaf fn 9 "vs.jit-wasm/uni-callee-name"
 leaf fn 10 "vs.jit-wasm/w5-rung-opname"
-leaf fn 11 "vs.jit-wasm/w5-emit-rung-cmp"
-leaf fn 12 "vs.jit-wasm/w5-emit-rung-pred"
+leaf fn 11 "less-or-equal"
+leaf fn 12 "vs.jit-wasm/w5-emit-rung-cmp"
+leaf fn 13 "vs.jit-wasm/w5-emit-rung-pred"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-rung-op
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-test" ["mb" "test" "env"] [1 :if [2 :call "vs.jit-wasm/w5-rung-nilfold?" [3 :var "test"] [4 :var "env"]] [5 :let "a" [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 0]] [9 :any "op do"]] [10 :if [11 :call "vs.jit-wasm/w5-rung-intfold?" [12 :var "test"] [13 :var "env"]] [14 :let "a'1" [15 :call "vs.jit-wasm/call-arg" [16 :var "test"] [17 :const 0]] [18 :any "op do"]] [19 :let "op" [20 :call "vs.jit-wasm/w5-rung-op" [21 :var "test"]] [22 :if [23 :let "or__0" [24 :any "no-axiom <="] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :any "no-axiom ="]]] [29 :call "vs.jit-wasm/w5-emit-rung-cmp" [30 :var "mb"] [31 :var "test"] [32 :var "env"] [33 :var "op"]] [34 :call "vs.jit-wasm/w5-emit-rung-pred" [35 :var "mb"] [36 :var "test"] [37 :var "env"] [38 :var "op"]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

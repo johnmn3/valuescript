@@ -1,0 +1,51 @@
+vs-record 1
+name vs.cost.infer/sig-of-cert
+source src/vs/cost/infer.vs
+span sha256:9d50a7e9f5e5066ae3329b3974135fbc818c803ec2a676ee392b9df237e8dbca 472
+module fn fn.wasm sha256:aef9fd1811731e6127c49d83cb5ef8c05cfcd2121e2e7cf3bf701da4b6e06e88 1589 kind=1
+module clo-82cf223bbbcbf0a2 clo-82cf223bbbcbf0a2.wasm sha256:6a6f190731357503fae660f1d30f5e1d134b0c1e045940e1fb561762ed11975f 351 kind=1 cid=clo-82cf223bbbcbf0a2 capc=0 argc=2
+module clo-2385cc9cd9c68478 clo-2385cc9cd9c68478.wasm sha256:b3edb10e047ed2b104828b6820ec25a48bf5f2654d0be1a75302c79cd07de1fa 625 kind=1 cid=clo-2385cc9cd9c68478 capc=1 argc=1
+module clo-e3bfcc5b5d46ecae clo-e3bfcc5b5d46ecae.wasm sha256:cec9af5905949491adf0c205749c99b5ddb973b3a652d4f18419af3e975b2110 405 kind=1 cid=clo-e3bfcc5b5d46ecae capc=1 argc=1
+module clo-414138d229179569 clo-414138d229179569.wasm sha256:915ca8b47a88764902caedf9b1aeb8942193e80c67f567c5962d081c242ed054 437 kind=1 cid=clo-414138d229179569 capc=0 argc=1
+leaf fn 0 "\x02:cir"
+leaf fn 1 "get"
+leaf fn 2 "nth"
+leaf fn 3 "vs.cost.infer/v-of"
+leaf fn 4 "clo-82cf223bbbcbf0a2"
+leaf fn 5 "count"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "vs.cost.infer/m-of"
+leaf fn 10 "identity"
+leaf fn 11 "clo-2385cc9cd9c68478"
+leaf fn 12 "\x02:bound"
+leaf fn 13 "clo-414138d229179569"
+leaf fn 14 "blocks"
+leaf fn 15 "c15"
+leaf fn 16 "\x02:c15"
+leaf fn 17 "sigma"
+leaf fn 18 "\x02:sigma"
+leaf fn 19 "kept"
+leaf fn 20 "\x02:kept"
+leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 22 "vs.cost.infer/v-remove"
+leaf clo-82cf223bbbcbf0a2 0 "$"
+leaf clo-82cf223bbbcbf0a2 1 "str"
+leaf clo-2385cc9cd9c68478 0 "\x02:const"
+leaf clo-2385cc9cd9c68478 1 "get"
+leaf clo-2385cc9cd9c68478 2 "clo-e3bfcc5b5d46ecae"
+leaf clo-2385cc9cd9c68478 3 "\x02:coef"
+leaf clo-2385cc9cd9c68478 4 "vs.cost.infer/v-map"
+leaf clo-2385cc9cd9c68478 5 "vs.cost.infer/m-of"
+leaf clo-2385cc9cd9c68478 6 "vs.cost.infer/lf"
+leaf clo-e3bfcc5b5d46ecae 0 "nth"
+leaf clo-e3bfcc5b5d46ecae 1 "get"
+leaf clo-414138d229179569 0 "nth"
+inline vs.cost.infer/v-map2
+inline vs.cost.infer/v-range
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/sig-of-cert" ["c"] [1 :let "ps" [2 :call "vs.cost.infer/v-of" [3 :any "no-axiom nth"]] [4 :let "pos" [5 :call "vs.cost.infer/m-of" [6 :call "vs.cost.infer/v-map2" [7 :fn []] [8 :var "ps"] [9 :call "vs.cost.infer/v-range" [10 :any "no-axiom count"]]]] [11 :let "by-pos" [12 :fn []] [13 :if [14 :any "no-axiom get"] [15 :call "vs.cost.infer/m-of" [16 :call "vs.cost.infer/v-remove" [17 :fn []] [18 :any "vector-items"]]] [19 :const nil]]]]]]
+cost none :any 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

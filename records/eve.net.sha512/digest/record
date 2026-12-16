@@ -3,7 +3,7 @@ name eve.net.sha512/digest
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:519edf5c4bd5f465507b01864fc31d5dbe4bccfc3c707d338541051f378a99ff 174
 module meta meta.wasm sha256:49d42edf3e4ca6e059f3fd8c45d640f2f126591b8bab0cb34ce38b471239abaf 808 kind=0
-module fn fn.wasm sha256:cd8f63c19ef33d20f7cce39bcf9285beb6ed858e40a522888afff48156b05fef 1624 kind=1 arity=66
+module fn fn.wasm sha256:da44ebe675383255e96b2cf9ef0ee1cded3ca867a1033d8339a1200c6b75560d 1348 kind=1 arity=66
 leaf meta 0 "eve.net.sha512/digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,23 +24,24 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-sub"
-leaf fn 4 "vs.core/num-mod"
-leaf fn 5 "vec"
-leaf fn 6 "conj"
-leaf fn 7 "repeat"
-leaf fn 8 "into"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "eve.net.u64/TWO32"
-leaf fn 11 "lookup-value"
-leaf fn 12 "vs.core/num-quot"
-leaf fn 13 "eve.net.sha512/be-bytes"
-leaf fn 14 "identity"
-leaf fn 15 "clo-4db3fd7dc0f503fb"
-leaf fn 16 "eve.net.u64/steps"
-leaf fn 17 "reduce"
-leaf fn 18 "make-fn-value"
-leaf fn 19 "mapcat"
+leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "vec"
+leaf fn 5 "conj"
+leaf fn 6 "repeat"
+leaf fn 7 "into"
+leaf fn 8 "eve.net.u64/TWO32"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-quot"
+leaf fn 11 "eve.net.sha512/be-bytes"
+leaf fn 12 "identity"
+leaf fn 13 "clo-4db3fd7dc0f503fb"
+leaf fn 14 "eve.net.u64/steps"
+leaf fn 15 "reduce"
+leaf fn 16 "make-fn-value"
+leaf fn 17 "mapcat"
 inline eve.net.sha512/pad
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.sha512/digest" ["h0" "bs"] [1 :let "m" [2 :call "eve.net.sha512/pad" [3 :var "bs"]] [4 :let "h" [5 :any "no-axiom reduce"] [6 :any "no-axiom vec"]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

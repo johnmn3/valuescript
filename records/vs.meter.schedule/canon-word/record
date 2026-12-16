@@ -1,19 +1,22 @@
 vs-record 1
 name vs.meter.schedule/canon-word
 source src/vs/meter/schedule.vs
-span sha256:160059459b9b8e25d43669a257bb046dda0b683980250e9c8b84d770f7dc267e 260
-module fn fn.wasm sha256:a927c8130dddf653ccf3e6077790b83f07286372b55dd114d59d72bf6ebbef2d 980 kind=1
-leaf fn 0 "count"
-leaf fn 1 "vs.meter.schedule/canon-chars"
-leaf fn 2 "lookup-value"
-leaf fn 3 "subs"
-leaf fn 4 "contains?"
-leaf fn 5 "vs.meter.schedule: a character outside \xcf\x83's alphabet in "
-leaf fn 6 "pr-str"
-leaf fn 7 "str"
-leaf fn 8 "\x02:in"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
+span sha256:5a305f41338b1e1c0f39003ed97316c69d771b0782538fc6f396f08d10786dd5 249
+module fn fn.wasm sha256:7f8cd84a76a1b8e564ee0eae780ec0e30f477b6672a82f1818e46a9e1c2e66ed 922 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "count"
+leaf fn 2 "charCodeAt"
+leaf fn 3 "vs.meter.schedule/canon-byte?"
+leaf fn 4 "vs.meter.schedule: a character outside \xcf\x83's alphabet in "
+leaf fn 5 "pr-str"
+leaf fn 6 "str"
+leaf fn 7 "\x02:in"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/canon-word" ["s"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

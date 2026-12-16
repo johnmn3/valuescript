@@ -5,5 +5,8 @@ span sha256:407d11f940b88facfd75e7020a94b65385afb87290fe1bb0203fe9dbc948ed0e 217
 module fn fn.wasm sha256:fe618100b202d3d8cf8ce2a60caeff9c9d25c20149e321477a9ec9ec9833ddd6 613 kind=1
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "vs.core/rt-accpush"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-hof-pushn" ["o" "it" "n"] [1 :loop [["hi" [2 :const 0]] ["lo" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :any "op do"] [7 :var "o"]]]]
+cost none :any 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

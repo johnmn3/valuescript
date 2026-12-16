@@ -3,7 +3,7 @@ name eve.thread.pool/pmap-calls
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:b4e88ffe5234c5fb1dc2311231c653befaa028c17e247ffc0d360a4455afc312 861
 module meta meta.wasm sha256:e0930725d9b7c8dd2b0435c602a6e2b928b6c933fe8ab31facfffb3af1622351 1357 kind=0
-module fn fn.wasm sha256:5104533e37e4e9f19339dc66b541de4721d0826f38e5fff9abe6d0abdd7eb29e 1314 kind=1 arity=66
+module fn fn.wasm sha256:233be2abb7860c2efe4dee53dd8897a25132e0a13904de32d180f395df3148ac 1322 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/pmap-calls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,5 +41,8 @@ leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "atom"
 leaf fn 17 "clo-c3749d11f7c9c572"
 inline eve.thread.pool/lookahead
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/pmap-calls" ["p" "calls"] [1 :let "n" [2 :call "eve.thread.pool/lookahead" [3 :var "p"]] [4 :let "st" [5 :any "no-axiom atom"] [6 :let "step" [7 :fn []] [8 :any "op call"]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

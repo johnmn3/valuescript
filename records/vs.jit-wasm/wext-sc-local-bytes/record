@@ -10,5 +10,8 @@ leaf fn 3 "vs.jit-wasm/-acc-append"
 leaf fn 4 "vs.jit-wasm/frame-create"
 leaf fn 5 "conj"
 inline vs.jit-wasm/-vconj
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/wext-sc-local-bytes" ["lb" "k"] [1 :if [2 :any "no-axiom >"] [3 :loop [["i" [4 :const 0]] ["v" [5 :call "vs.jit-wasm/-vconj" [6 :call "vs.jit-wasm/-vconj" [7 :call "vs.jit-wasm/-vconj" [8 :var "lb"] [9 :const 124]] [10 :const 127]] [11 :const 126]]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom inc"] [16 :call "vs.jit-wasm/-vconj" [17 :var "v"] [18 :const 127]]] [19 :var "v"]]] [20 :var "lb"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

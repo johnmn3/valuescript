@@ -2,9 +2,12 @@ vs-record 1
 name vs.cost.infer/r<=
 source src/vs/cost/infer.vs
 span sha256:83f9282713f4843df02bb2bb3c4f7abcb872e4e30823cb720a98132e65513884 86
-module fn fn.wasm sha256:f86f55bc5429abcdd8ec0f236cde63905fd7cda5da57ca056a39824f6f242577 485 kind=1
+module fn fn.wasm sha256:f2e96659b89b97932d02b8d35de5f07222f5f9843a436cf7de3738e462f5af08 493 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-le"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/r<=" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "a" [4 :any "no-axiom clojure.core/nth"] [5 :let "b" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "c" [10 :any "no-axiom clojure.core/nth"] [11 :let "d" [12 :any "no-axiom clojure.core/nth"] [13 :any "no-axiom vs.core/num-le"]]]]]]]]
+cost none :any 4
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

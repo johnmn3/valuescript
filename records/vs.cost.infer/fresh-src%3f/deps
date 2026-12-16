@@ -1,0 +1,13 @@
+=
+clojure.core/nth
+conj
+get
+vs.core/num-integer?
+vs.cost.infer/in?
+vs.cost.infer/m-has?
+vs.cost.infer/scalar
+vs.cost.infer/v-every?
+vs.macros/and-core
+vs.macros/case-core
+vs.macros/defn-core
+vs.macros/or-core

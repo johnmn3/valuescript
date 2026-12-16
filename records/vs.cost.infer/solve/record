@@ -1,24 +1,29 @@
 vs-record 1
 name vs.cost.infer/solve
 source src/vs/cost/infer.vs
-span sha256:344ddd098e608df2604f49ec25192e6a34214ddbfb83f7dcbe885520f421d972 227
-module fn fn.wasm sha256:117a64687ff6bd000e34d17f1c70ac007fe15a1b420a48bfbdb70f5d41abaf9c 529 kind=1
+span sha256:5876c4b23734aa60d4e3311f545d357fa680bcbf6ab70e9702e7822f7c1408b2 237
+module fn fn.wasm sha256:1b16153fe59c36a3b4742cc931d2dc992f22ec537644a466cd390db8ec7606d9 536 kind=1
 module clo-4bf833faaceed0bf clo-4bf833faaceed0bf.wasm sha256:d221000e49037f698a0b34ee635af4840756a801f6dd5b576ae9e54b3ba13554 654 kind=1 cid=clo-4bf833faaceed0bf capc=0 argc=2
+module clo-7e7fa20443790830 clo-7e7fa20443790830.wasm sha256:0437d8b1e8e2140a945c137c605131b2d3c2ce124caa3a48b2df83c9cc14e992 375 kind=1 cid=clo-7e7fa20443790830 capc=0 argc=1
 leaf fn 0 "clo-4bf833faaceed0bf"
-leaf fn 1 "\x02:vars"
-leaf fn 2 "get"
-leaf fn 3 "vs.cost.infer/zero"
-leaf fn 4 "lookup-value"
-leaf fn 5 "repeat"
-leaf fn 6 "zipmap"
-leaf fn 7 "\x02:rows"
-leaf fn 8 "reduce"
+leaf fn 1 "clo-7e7fa20443790830"
+leaf fn 2 "\x02:vars"
+leaf fn 3 "get"
+leaf fn 4 "vs.cost.infer/v-map"
+leaf fn 5 "vs.cost.infer/m-of"
+leaf fn 6 "\x02:rows"
+leaf fn 7 "reduce"
 leaf clo-4bf833faaceed0bf 0 "\x02:lhs"
 leaf clo-4bf833faaceed0bf 1 "get"
 leaf clo-4bf833faaceed0bf 2 "\x02:rhs"
 leaf clo-4bf833faaceed0bf 3 "vs.cost.infer/total"
 leaf clo-4bf833faaceed0bf 4 "vs.cost.infer/lf-max"
 leaf clo-4bf833faaceed0bf 5 "assoc"
+leaf clo-7e7fa20443790830 0 "vs.cost.infer/zero"
+leaf clo-7e7fa20443790830 1 "lookup-value"
 inline vs.cost.infer/raise
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/solve" ["lp"] [1 :any "no-axiom reduce"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,17 +1,25 @@
 vs-record 1
 name vs.cost.infer/meta-map
 source src/vs/cost/infer.vs
-span sha256:34e591c6527580a75e9143c93968ab0e6944b63f636659bd7da060991c9a98ff 259
-module fn fn.wasm sha256:81852d9fd91f7f259d8acee95fa4ed58b8b57e3b09c721403c41e08dfc2a03f9 790 kind=1
-module clo-9b51f72002f4ab02 clo-9b51f72002f4ab02.wasm sha256:216d2bdc462eaee7a6adf31547cf014c177831b838307b324ab602a789c2591f 440 kind=1 cid=clo-9b51f72002f4ab02 capc=0 argc=2
+span sha256:4fd9e4540acddb80686a4cdcae2fd335c6bedbbc54bf7e5c18acf6f96c1a4bed 272
+module fn fn.wasm sha256:405a43b052b8bdd200ef66026373a86b33616d15347601903bb663213eb364e6 1077 kind=1
+module clo-381a2c9e611f7b17 clo-381a2c9e611f7b17.wasm sha256:f9567bdf54ee0d73ea10aaa53e193cf48a9b8dd2dd16bd6cdd144d1509e08254 456 kind=1 cid=clo-381a2c9e611f7b17 capc=0 argc=2
 leaf fn 0 "map?"
 leaf fn 1 "keyword?"
 leaf fn 2 "vs.core/rt-kvmap-own"
 leaf fn 3 "seq?"
-leaf fn 4 "clo-9b51f72002f4ab02"
-leaf fn 5 "rest"
-leaf fn 6 "reduce"
-leaf clo-9b51f72002f4ab02 0 "map?"
-leaf clo-9b51f72002f4ab02 1 "merge"
+leaf fn 4 "clo-381a2c9e611f7b17"
+leaf fn 5 "vs.cost.infer/v-of"
+leaf fn 6 "count"
+leaf fn 7 "nth"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "reduce"
+leaf clo-381a2c9e611f7b17 0 "map?"
+leaf clo-381a2c9e611f7b17 1 "vs.cost.infer/m-merge"
+inline vs.cost.infer/v-from
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/meta-map" ["f"] [1 :if [2 :any "no-axiom map?"] [3 :var "f"] [4 :if [5 :any "no-axiom keyword?"] [6 :any "no-axiom vs.core/rt-kvmap-own"] [7 :if [8 :any "no-axiom seq?"] [9 :any "no-axiom reduce"] [10 :any "no-axiom vs.core/rt-kvmap-own"]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -3,7 +3,7 @@ name eve.jlog/logical
 source vendor/eve/src/eve/jlog.cljc
 span sha256:0bb753dfb94079379c9e347dfeca1e42fdf58c219d9fc9aa76cfc799c7465e5e 1350
 module meta meta.wasm sha256:95002dfea8294832dfe5adf2b5bec347be0e5b04a4e3b4b0bc7b9922f79df323 1105 kind=0
-module fn fn.wasm sha256:c35c46218c30a11eb66333a2baafe4453ec759953a8960ff796d3abc81f9a379 2062 kind=1 arity=65
+module fn fn.wasm sha256:e41f08bf96b091113c2d75bdfadf0cf2974ce4f14d7de08c16f417f116ef0518 2070 kind=1 arity=65
 leaf meta 0 "eve.jlog/logical"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,5 +48,8 @@ leaf fn 23 "map"
 leaf fn 24 "eve.jlog/concat-bodies"
 leaf fn 25 "assoc"
 leaf fn 26 "persistent!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/logical" ["recs"] [1 :loop [["rs" [2 :any "no-axiom seq"]] ["acc" [3 :any "no-axiom clojure.core/transient"]]] [4 :let "if_let__0" [5 :any "no-axiom first"] [6 :if [7 :var "if_let__0"] [8 :let "rec" [9 :var "if_let__0"] [10 :let "cnt" [11 :op "bit-and" ["raw" "raw"] [12 :let "r__gdf210103907_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf210103907_0"]]] [18 :const 65535]] [19 :if [20 :any "no-axiom vs.core/num-le"] [21 :recur [22 :any "no-axiom next"] [23 :if [24 :any "no-axiom vs.core/num-zero?"] [25 :let "r__tdf210103907_2" [26 :any "no-axiom vs.core/rt-conj-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :var "r__tdf210103907_2"] [30 :any "no-axiom vs.core/prog--conj!--2"]]] [31 :var "acc"]]] [32 :let "run" [33 :any "no-axiom vec"] [34 :let "ok?" [35 :let "and__0" [36 :any "no-axiom =="] [37 :if [38 :var "and__0"] [39 :any "no-axiom every?"] [40 :var "and__0"]]] [41 :if [42 :var "ok?"] [43 :recur [44 :any "no-axiom nthnext"] [45 :let "t__tdf210103907_13" [46 :var "acc"] [47 :let "x__tdf210103907_13" [48 :any "no-axiom assoc"] [49 :let "r__tdf210103907_13" [50 :any "no-axiom vs.core/rt-conj-door"] [51 :if [52 :any "no-axiom vs.core/rt-same?"] [53 :var "r__tdf210103907_13"] [54 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [55 :recur [56 :any "no-axiom next"] [57 :var "acc"]]]]]]]] [58 :any "no-axiom clojure.core/persistent!"]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

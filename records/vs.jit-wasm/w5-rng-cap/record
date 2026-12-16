@@ -3,5 +3,14 @@ name vs.jit-wasm/w5-rng-cap
 source src/vs/jit_wasm.vs
 span sha256:b0d365f213697365aecbd3d3c39a7e47a13f9866c233b39c7505588be3e227ca 40
 module fn fn.wasm sha256:12157cf385e8b96d29348d62d96ef81a54d36f04cbe0aa1cbf7c28bec3d6cf27 367 kind=1
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rng-cap" [] [1 :const :other]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

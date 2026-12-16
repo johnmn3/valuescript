@@ -14,5 +14,8 @@ leaf fn 7 "get-prop"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/cljs-sym
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/cljs-path-form" ["segs" "k"] [1 :loop [["i" [2 :const 1]] ["acc" [3 :call "vs.analyzer/make-list" [4 :call "vs.analyzer/accumulator-2" [5 :call "vs.analyzer/cljs-sym" [6 :const :other]] [7 :any "no-axiom nth"]]]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.analyzer/make-list" [13 :call "vs.analyzer/accumulator-3" [14 :call "vs.analyzer/cljs-sym" [15 :const :other]] [16 :var "acc"] [17 :any "no-axiom nth"]]]] [18 :var "acc"]]]]
+cost none :callee 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -19,5 +19,8 @@ leaf fn 12 "vs.jit-wasm/body-has-scanread"
 leaf fn 13 "vs.jit-wasm/mark-scan-active"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/param-count
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/wuni-mark-scan-base" ["mb" "fn"] [1 :let "n" [2 :call "vs.jit-wasm/param-count" [3 :var "fn"]] [4 :let "pairs" [5 :call "vs.jit-wasm/-w39-body-pairs" [6 :var "mb"] [7 :var "fn"] [8 :call "vs.jit-wasm/wuni-param-env" [9 :var "mb"] [10 :var "fn"]]] [11 :let "raw" [12 :call "vs.jit-wasm/w4-body-local-bytes" [13 :var "pairs"] [14 :var "n"]] [15 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_unit_begin
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:75428ed9710faa9864b774c98446951a92872af2e78ce1e131144493e7b43320 814
-module kbody k1.body sha256:d336312573cb843110d7f0bbaf239e01b6eb10a5eb7e9deb0a74133ce0745112 45 mode=k1
+module kbody k1.body sha256:b1fa233d41722b577ee4e5d403215d67dd714fbc966694a715f864c09ed568f9 45 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-unit-begin"
 layout kernel

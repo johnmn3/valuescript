@@ -3,5 +3,8 @@ name vs.ir/defined?
 source src/vs/ir.vs
 span sha256:702af02abb7f65ad40879c8cf14139c6c3d7c3fe17963f1fcddd33209795f951 53
 module fn fn.wasm sha256:be65cac98360b8e725d4adfc17418eb25dcfc70c2a75b56e51d5b2d1de913558 460 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/defined?" ["v"] [1 :if [2 :any "no-axiom quote-nilish?"] [3 :const :other] [4 :const :other]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

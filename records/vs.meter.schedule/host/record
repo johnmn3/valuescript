@@ -1,7 +1,7 @@
 vs-record 1
 name vs.meter.schedule/host
 source src/vs/meter/schedule.vs
-span sha256:fdf993174f8471efbed508fd5f3bcbad637182fbbd681c28e75bb0be2a83d363 160
+span sha256:4efb2a5297627b91cf25d047cf2623c058a8a950785ed1014e2c91514f25cc7d 159
 module fn fn.wasm sha256:abacbcdbc50f6737d05ce6dd6caef64e02096a183ed7af999068bad50ccab3b9 675 kind=1
 leaf fn 0 "\x02:verbs"
 leaf fn 1 "\x02:unit"
@@ -15,5 +15,8 @@ leaf fn 8 "\x02:charge"
 leaf fn 9 "\x02:status"
 leaf fn 10 "\x02:uncalibrated"
 leaf fn 11 "vs.core/rt-kvmap-own"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/host" ["verbs" "events?"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -9,6 +9,7 @@ nth
 reset!
 string-starts-with?
 vs.analyzer-scope/nsc-new
+vs.analyzer/eo-capv
 vs.analyzer/eo-cells
 vs.analyzer/eo-fate!
 vs.analyzer/eo-fn-lit?

@@ -4,5 +4,8 @@ source src/vs/core.vs
 span sha256:76514933f3bf558ddf95a2e4b598738e4409098130fdd103342199df554a7891 108
 module fn fn.wasm sha256:6e39c1f2346b7b9e375eac65474459af99b4fa9da8b8c7212c91bdd38cbfb473 354 kind=1
 leaf fn 0 "vs.core/host-instance"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/vs-instance?" ["type-def" "x"] [1 :any "no-axiom vs.core/host-instance"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

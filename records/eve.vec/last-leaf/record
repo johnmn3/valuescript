@@ -3,7 +3,7 @@ name eve.vec/last-leaf
 source vendor/eve/src/eve/vec.cljc
 span sha256:8c5146f44e20fcd58cf3b506b49b4f09569edab916f69f0f4ac2fc8112be92e2 414
 module meta meta.wasm sha256:caf5fce9e505140fabeca82174823f455413a876ac44f8dba289875d56a4d4f2 1015 kind=0
-module fn fn.wasm sha256:a087e26d641fbe599150a680eee8897566887058982c9c4dc0c8c3d7094fcc93 3033 kind=1 arity=68
+module fn fn.wasm sha256:93e1ad772a75646023556a07ea5c6c587f5d2afa9d661728922e3b56fc8176fb 2671 kind=1 arity=68
 leaf meta 0 "eve.vec/last-leaf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,17 +26,19 @@ leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-zero?"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-dec"
-leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "eve.vec/MASK"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "eve.deftype-proto.alloc/node-i32"
-leaf fn 8 "eve.vec/SHIFT_STEP"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 11 "vs.core/num-pos?"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "eve.vec/MASK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "eve.deftype-proto.alloc/node-i32"
+leaf fn 6 "eve.vec/SHIFT_STEP"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 9 "vs.core/num-pos?"
+leaf fn 10 "vs.core/num-dec"
 inline eve.vec/node-get
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/last-leaf" ["sio" "root" "shift" "toff"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :loop [["node" [4 :var "root"]] ["sh" [5 :var "shift"]]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :var "node"] [9 :recur [10 :call "eve.vec/node-get" [11 :var "sio"] [12 :var "node"] [13 :op "bit-and" ["box" "box"] [14 :any "no-axiom vs.core/num-ushr"] [15 :any "op var"]]] [16 :op "-" ["raw" "raw"] [17 :var "sh"] [18 :any "op var"]]]]] [19 :any "op var"]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

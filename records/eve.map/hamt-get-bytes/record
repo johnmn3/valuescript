@@ -3,7 +3,7 @@ name eve.map/hamt-get-bytes
 source vendor/eve/src/eve/map.cljc
 span sha256:218bd911b0a844667c9ecf1360ac1e137dbf52da691320f75dd96346b34f5b69 2247
 module meta meta.wasm sha256:931808ade658f610b9c7e71c92d80c198814472ef385aadce5e59c9f12b9f977 1178 kind=0
-module fn fn.wasm sha256:7b77622e4ebfd1d789e7d63fd883d95558d5825fef391462cedffabed38a77cf 36338 kind=1 arity=68
+module fn fn.wasm sha256:535684ee2dd824a6ac3badfd8d81d7fc78815f5f94633404e7a76b0e037942b7 38277 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,42 +36,39 @@ leaf fn 5 "vs.core/num-int"
 leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "eve.deftype-proto.alloc/node-i32"
 leaf fn 8 "vs.core/num-long"
-leaf fn 9 "vs.core/num-ulong"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "eve.map/NODE_HEADER_SIZE"
-leaf fn 12 "vs.core/num-dec"
-leaf fn 13 "vs.core/num-sub"
-leaf fn 14 "vs.core/num-add"
-leaf fn 15 "vs.core/num-mul"
-leaf fn 16 "eve.map/SHIFT_STEP"
-leaf fn 17 "eve.map/kv-pos"
-leaf fn 18 "alength"
-leaf fn 19 "eve.deftype-proto.alloc/node-bytes-equal?"
-leaf fn 20 "vs.core/prog-h-vs-type"
-leaf fn 21 "eve.deftype-proto.alloc/JvmSlabCtx"
-leaf fn 22 "vs.core/prog-h-type-key"
-leaf fn 23 "eve.deftype-proto.alloc/LoggingSlabIO"
-leaf fn 24 "\x02:vs-lay--1679067756"
-leaf fn 25 "vs.core/rt-slot-ref"
-leaf fn 26 "\x02:inner"
-leaf fn 27 "vs.core/rt-field"
-leaf fn 28 "identity"
-leaf fn 29 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-bytes"
-leaf fn 30 "vs.core/rt-ptc-fn"
-leaf fn 31 "vs.core/rt-vec-lit"
-leaf fn 32 "apply"
-leaf fn 33 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 34 "\x02:vs-lay--1267614709"
-leaf fn 35 "\x02:regions"
-leaf fn 36 "aget"
-leaf fn 37 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 38 "\x02:data-offsets"
-leaf fn 39 "\x02:block-sizes"
-leaf fn 40 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 41 "vs.core/rt-ptc-call3"
-leaf fn 42 "eve.map/COLLISION_HEADER_SIZE"
-leaf fn 43 "vs.core/num-lt"
-leaf fn 44 "vs.core/num-inc"
+leaf fn 9 "eve.map/NODE_HEADER_SIZE"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "eve.map/SHIFT_STEP"
+leaf fn 12 "vs.core/num-ulong"
+leaf fn 13 "eve.map/kv-pos"
+leaf fn 14 "alength"
+leaf fn 15 "eve.deftype-proto.alloc/node-bytes-equal?"
+leaf fn 16 "vs.core/prog-h-vs-type"
+leaf fn 17 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf fn 18 "vs.core/prog-h-type-key"
+leaf fn 19 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 20 "\x02:vs-lay--1679067756"
+leaf fn 21 "vs.core/rt-slot-ref"
+leaf fn 22 "\x02:inner"
+leaf fn 23 "vs.core/rt-field"
+leaf fn 24 "identity"
+leaf fn 25 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-bytes"
+leaf fn 26 "vs.core/rt-ptc-fn"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "apply"
+leaf fn 29 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 30 "vs.core/num-bnot"
+leaf fn 31 "\x02:vs-lay--1267614709"
+leaf fn 32 "\x02:regions"
+leaf fn 33 "aget"
+leaf fn 34 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 35 "\x02:data-offsets"
+leaf fn 36 "\x02:block-sizes"
+leaf fn 37 "vs.core/num-mul"
+leaf fn 38 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 39 "vs.core/rt-ptc-call3"
+leaf fn 40 "eve.map/COLLISION_HEADER_SIZE"
+leaf fn 41 "vs.core/num-lt"
 inline eve.deftype-proto.alloc/node-bytes
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
@@ -79,5 +76,8 @@ inline eve.hamt-util/node-bit
 inline eve.map/bytes-length
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/hamt-get-bytes" ["sio" "root-off" "kh" "kb"] [1 :loop [["sio'1" [2 :var "sio"]] ["root-off'1" [3 :any "no-axiom vs.core/num-long"]] ["kh'1" [4 :var "kh"]] ["kb'1" [5 :var "kb"]]] [6 :loop [["off" [7 :var "root-off'1"]] ["shift" [8 :const 0]]] [9 :if [10 :any "no-axiom =="] [11 :const nil] [12 :let "nt" [13 :call "eve.deftype-proto.alloc/node-u8" [14 :var "sio'1"] [15 :var "off"] [16 :const 0]] [17 :let "case__0" [18 :any "no-axiom vs.core/num-int"] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :let "dbm" [22 :call "eve.deftype-proto.alloc/node-i32" [23 :var "sio'1"] [24 :var "off"] [25 :const 4]] [26 :let "nbm" [27 :call "eve.deftype-proto.alloc/node-i32" [28 :var "sio'1"] [29 :var "off"] [30 :const 8]] [31 :let "bit" [32 :call "eve.hamt-util/node-bit" [33 :var "dbm"] [34 :var "nbm"] [35 :var "kh'1"] [36 :var "shift"]] [37 :if [38 :call "eve.hamt-util/has-bit?" [39 :var "nbm"] [40 :var "bit"]] [41 :recur [42 :call "eve.deftype-proto.alloc/node-i32" [43 :var "sio'1"] [44 :var "off"] [45 :op "+" ["box" "box"] [46 :any "op var"] [47 :op "*" ["box" "box"] [48 :call "eve.hamt-util/get-index" [49 :var "nbm"] [50 :var "bit"]] [51 :const 4]]]] [52 :op "+" ["raw" "raw"] [53 :var "shift"] [54 :any "op var"]]] [55 :if [56 :call "eve.hamt-util/has-bit?" [57 :var "dbm"] [58 :var "bit"]] [59 :let "di" [60 :call "eve.hamt-util/get-index" [61 :var "dbm"] [62 :var "bit"]] [63 :let "hs" [64 :call "eve.map/hashes-start-off" [65 :var "nbm"]] [66 :let "sh" [67 :call "eve.deftype-proto.alloc/node-i32" [68 :var "sio'1"] [69 :var "off"] [70 :op "+" ["box" "box"] [71 :var "hs"] [72 :op "*" ["box" "box"] [73 :var "di"] [74 :const 4]]]] [75 :if [76 :any "no-axiom =="] [77 :let "kvs" [78 :call "eve.map/kv-data-start-off" [79 :var "dbm"] [80 :var "nbm"]] [81 :let "pos" [82 :call "eve.map/kv-pos" [83 :var "sio'1"] [84 :var "off"] [85 :var "kvs"] [86 :var "di"]] [87 :let "kl" [88 :call "eve.deftype-proto.alloc/node-i32" [89 :var "sio'1"] [90 :var "off"] [91 :var "pos"]] [92 :if [93 :let "and__0" [94 :any "no-axiom =="] [95 :if [96 :var "and__0"] [97 :call "eve.deftype-proto.alloc/node-bytes-equal?" [98 :var "sio'1"] [99 :var "off"] [100 :op "+" ["box" "box"] [101 :var "pos"] [102 :const 4]] [103 :var "kb'1"]] [104 :var "and__0"]]] [105 :let "vo" [106 :op "+" ["raw" "raw" "raw"] [107 :var "pos"] [108 :const 4] [109 :var "kl"]] [110 :let "vl" [111 :call "eve.deftype-proto.alloc/node-i32" [112 :var "sio'1"] [113 :var "off"] [114 :var "vo"]] [115 :call "eve.deftype-proto.alloc/node-bytes" [116 :var "sio'1"] [117 :var "off"] [118 :op "+" ["box" "box"] [119 :var "vo"] [120 :const 4]] [121 :var "vl"]]]] [122 :const nil]]]]] [123 :const nil]]]]] [124 :const nil]]]]]] [125 :if [126 :any "no-axiom vs.core/num-equals"] [127 :let "ch" [128 :call "eve.deftype-proto.alloc/node-i32" [129 :var "sio'1"] [130 :var "off"] [131 :const 4]] [132 :if [133 :any "no-axiom =="] [134 :let "cc" [135 :call "eve.deftype-proto.alloc/node-u8" [136 :var "sio'1"] [137 :var "off"] [138 :const 1]] [139 :loop [["i" [140 :const 0]] ["pos'1" [141 :any "op var"]]] [142 :if [143 :op "<" ["raw" "raw"] [144 :var "i"] [145 :var "cc"]] [146 :let "kl'1" [147 :call "eve.deftype-proto.alloc/node-i32" [148 :var "sio'1"] [149 :var "off"] [150 :var "pos'1"]] [151 :let "vo'1" [152 :op "+" ["raw" "raw" "raw"] [153 :var "pos'1"] [154 :const 4] [155 :var "kl'1"]] [156 :let "vl'1" [157 :call "eve.deftype-proto.alloc/node-i32" [158 :var "sio'1"] [159 :var "off"] [160 :var "vo'1"]] [161 :if [162 :let "and__0'1" [163 :any "no-axiom =="] [164 :if [165 :var "and__0'1"] [166 :call "eve.deftype-proto.alloc/node-bytes-equal?" [167 :var "sio'1"] [168 :var "off"] [169 :op "+" ["box" "box"] [170 :var "pos'1"] [171 :const 4]] [172 :var "kb'1"]] [173 :var "and__0'1"]]] [174 :call "eve.deftype-proto.alloc/node-bytes" [175 :var "sio'1"] [176 :var "off"] [177 :op "+" ["box" "box"] [178 :var "vo'1"] [179 :const 4]] [180 :var "vl'1"]] [181 :recur [182 :op "inc" ["raw"] [183 :var "i"]] [184 :op "+" ["raw" "raw" "raw"] [185 :var "vo'1"] [186 :const 4] [187 :var "vl'1"]]]]]]] [188 :const nil]]]] [189 :const nil]]] [190 :const nil]]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

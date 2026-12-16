@@ -2,7 +2,7 @@ vs-record 1
 name clo-b13f3b578a192885
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
-module clo-b13f3b578a192885 clo-b13f3b578a192885.wasm sha256:1b694d2279cd4e7a98174412dd20d9705c6d067a99e4c7c7d351d60a2e0e638d 2186 kind=1 cid=clo-b13f3b578a192885 capc=0 argc=1 arity=65
+module clo-b13f3b578a192885 clo-b13f3b578a192885.wasm sha256:786af2a0e2b11f9b550dff69084870eb2b1a97a0b6ac543efa5b3275e1dedd42 2194 kind=1 cid=clo-b13f3b578a192885 capc=0 argc=1 arity=65
 leaf clo-b13f3b578a192885 0 "\x02:name"
 leaf clo-b13f3b578a192885 1 "vs.core/rt-get-door"
 leaf clo-b13f3b578a192885 2 "vs.core/prog--get--2"
@@ -26,4 +26,4 @@ leaf clo-b13f3b578a192885 19 "\x01if"
 leaf clo-b13f3b578a192885 20 "\x01nil?"
 leaf clo-b13f3b578a192885 21 "\x01eve.deftype-proto.data\x00-root-header-off"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

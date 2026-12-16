@@ -1,7 +1,7 @@
 vs-record 1
 name vs.cost.infer/holds?
 source src/vs/cost/infer.vs
-span sha256:e547e4ac125fbab4400b79444cbbf66d5ca18fa59aa33ada50d405515c5ac33e 577
+span sha256:f7a896319eed3fe6b3b6e494576e6bff8909654f48f501a65235643fb56c5d44 659
 module fn fn.wasm sha256:6933e62000a1a981d0741da8c27d3f5520b0ab79dc7b887f9e9e2bdec1892354 1250 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:no-alloc"
@@ -15,5 +15,8 @@ leaf fn 8 "\x02:sink-only"
 leaf fn 9 "\x02:unboxed"
 leaf fn 10 "\x02:balanced"
 inline vs.cost.infer/lf-zero?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/holds?" ["claim" "bound"] [1 :let "vec__0" [2 :var "claim"] [3 :let "k" [4 :any "no-axiom clojure.core/nth"] [5 :let "x" [6 :any "no-axiom clojure.core/nth"] [7 :let "case__0" [8 :var "k"] [9 :if [10 :any "no-axiom ="] [11 :call "vs.cost.infer/lf-zero?" [12 :var "bound"]] [13 :if [14 :any "no-axiom ="] [15 :let "and__0" [16 :any "no-axiom some?"] [17 :if [18 :var "and__0"] [19 :call "vs.cost.infer/lf<=" [20 :var "bound"] [21 :var "x"]] [22 :var "and__0"]]] [23 :if [24 :any "no-axiom ="] [25 :any "no-axiom some?"] [26 :if [27 :let "or__0" [28 :any "no-axiom ="] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :any "no-axiom ="]]] [33 :const :other] [34 :const :other]]]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -5,5 +5,8 @@ span sha256:d1af2e69355beb2fd65d4e742799cdff10e3ceaf7df60f00518d9dd43ae6a357 70
 module fn fn.wasm sha256:2efa55b4980a87fa8a67168618470ab8e7bd09a94177a057b00328a90bf3dfe6 646 kind=1
 leaf fn 0 "less-than"
 leaf fn 1 "greater-than"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-numtype/fold-safe-int?" ["n"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :any "no-axiom not"] [6 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

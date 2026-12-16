@@ -13,7 +13,9 @@ vs.wasm.backend/d-rung-arr-aget
 vs.wasm.backend/d-rung-bit
 vs.wasm.backend/d-rung-count
 vs.wasm.backend/d-rung-dbl-lit
+vs.wasm.backend/d-rung-ddiv
 vs.wasm.backend/d-rung-divmod
+vs.wasm.backend/d-rung-exact
 vs.wasm.backend/d-rung-field
 vs.wasm.backend/d-rung-fold
 vs.wasm.backend/d-rung-int
@@ -24,6 +26,7 @@ vs.wasm.backend/d-rung-mmap
 vs.wasm.backend/d-rung-neg
 vs.wasm.backend/d-rung-scan16
 vs.wasm.backend/d-rung-step
+vs.wasm.backend/d-rung-todbl
 vs.wasm.backend/d-rung-unchecked
 vs.wasm.backend/d-t1-door
 vs.wasm.backend/gap!

@@ -5,5 +5,8 @@ span sha256:56731ee2b515c6262961d0cc89af75d8dd3c2d3b0880afc7d90045a4e5a0ad85 83
 module fn fn.wasm sha256:5c917c1a2327d7b61562228273ceed9d971a30e015e6f02c68a3c7052a0c4615 629 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_boxNilFi"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/boxnil-fi" ["mb"] [1 :if [2 :var "mb"] [3 :if [4 :any "no-axiom nil?"] [5 :const 23] [6 :any "op interop-prop"]] [7 :const 23]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

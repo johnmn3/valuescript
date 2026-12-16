@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-list
 source src/vs/analyzer.vs
 span sha256:9f6ab7bf92793855268516d720e78926d1c5c4b150a7447cb76c79a9597c5978 704
-module fn fn.wasm sha256:2febd25a81bad64e044ab012bdf7c74128dbd3fde150a38c722c1d9fd28b1ad4 3925 kind=1
+module fn fn.wasm sha256:792aba63c1be06bf46478d1f9474a1adb8775bd56d69b543ef7c1417b8961117 3936 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/eo-walk"
@@ -37,5 +37,8 @@ inline vs.analyzer/eo-kw-call
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-unknown-call
 inline vs.analyzer/eo-vals
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-list" ["f" "env"] [1 :let "h" [2 :any "no-axiom form-nth"] [3 :if [4 :any "no-axiom reader-keyword?"] [5 :call "vs.analyzer/eo-kw-call" [6 :var "f"] [7 :var "h"] [8 :var "env"]] [9 :if [10 :any "no-axiom reader-symbol?"] [11 :call "vs.analyzer/eo-call" [12 :var "f"] [13 :var "env"]] [14 :if [15 :call "vs.analyzer/eo-fn-lit?" [16 :var "h"] [17 :var "env"]] [18 :any "op do"] [19 :if [20 :any "no-axiom form-list?"] [21 :let "v" [22 :call "vs.analyzer/eo-walk" [23 :var "h"] [24 :var "env"]] [25 :let "args" [26 :call "vs.analyzer/eo-vals" [27 :var "f"] [28 :const 1] [29 :var "env"]] [30 :let "lu__retf1595997166_0" [31 :call "vs.analyzer/eo-fncall!" [32 :var "h"] [33 :var "v"] [34 :call "vs.analyzer/eo-all-of" [35 :var "args"]] [36 :var "env"]] [37 :any "op do"]]]] [38 :if [39 :let "or__0" [40 :any "no-axiom form-vector?"] [41 :if [42 :var "or__0"] [43 :var "or__0"] [44 :let "or__1" [45 :any "no-axiom form-map?"] [46 :if [47 :var "or__1"] [48 :var "or__1"] [49 :call "vs.analyzer/form-set?" [50 :var "h"]]]]]] [51 :let "v'1" [52 :call "vs.analyzer/eo-walk" [53 :var "h"] [54 :var "env"]] [55 :any "op do"]] [56 :call "vs.analyzer/eo-unknown-call" [57 :var "f"] [58 :var "env"]]]]]]]]]
+cost none :any 2
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -3,7 +3,7 @@ name eve.atom/await-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5b125cc23b8ca03e210d6113a5cc2f1dcb655f67cba95a1c1e4c361f763795bc 874
 module meta meta.wasm sha256:8d42a6e0e6790de9c4b2a5568e64c287ff6cd6e0282e1c4cf426fb72f14bafac 1076 kind=0
-module fn fn.wasm sha256:6213e0c8f76e725f50430c4f4d65f878499329403560a6429f936cd8c6b97a9f 1673 kind=1 arity=66
+module fn fn.wasm sha256:bc6e3a1e0a1b6993376f736992b7ff868e13d212be6658f24fd319cf147a9c53 1566 kind=1 arity=66
 leaf meta 0 "eve.atom/await-domain-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,10 +43,11 @@ leaf fn 16 "vs.core/num-gt"
 leaf fn 17 "mmap-atom: the domain's creator never finished writing its root"
 leaf fn 18 "\x02:base-path"
 leaf fn 19 "Thread/sleep"
-leaf fn 20 "vs.core/rt-lng-bits"
-leaf fn 21 "vs.core/num-inc"
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/await-domain-root!" ["root-r" "base-path"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "magic" [6 :call "eve.mem/-load-i32" [7 :var "root-r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom =="] [11 :const nil] [12 :if [13 :any "no-axiom not"] [14 :any "op throw"] [15 :if [16 :op ">" ["raw" "raw"] [17 :op "-" ["raw" "raw"] [18 :call "eve.process/now-ms"] [19 :var "t0"]] [20 :any "op var"]] [21 :any "op throw"] [22 :any "op do"]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

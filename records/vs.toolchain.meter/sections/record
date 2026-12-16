@@ -1,0 +1,26 @@
+vs-record 1
+name vs.toolchain.meter/sections
+source src/vs/toolchain/meter.vs
+span sha256:5ef8dad3d48495d1cb27115a1c0237c08d162ee5465b15403431b9fabe943168 350
+module fn fn.wasm sha256:40d3cf1642da5a6afae2ea3967c2c7c77e518d0dd76c584bf2ab044b83b84d7d 1317 kind=1
+leaf fn 0 "count"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+leaf fn 2 "nth"
+leaf fn 3 "\x02:at"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.toolchain.meter: "
+leaf fn 6 "a section past the module's end"
+leaf fn 7 "str"
+leaf fn 8 "\x02:vs.meter/refused"
+leaf fn 9 "\x02:why"
+leaf fn 10 "assoc"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "conj"
+inline vs.toolchain.meter/refuse
+inline vs.toolchain.meter/uleb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/sections" ["bs"] [1 :loop [["p" [2 :const 8]] ["acc" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom >="] [6 :var "acc"] [7 :let "a" [8 :call "vs.toolchain.meter/leb-end" [9 :var "bs"] [10 :any "no-axiom +"]] [11 :let "e" [12 :any "no-axiom +"] [13 :any "op do"]]]]]]
+cost none :any 5
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

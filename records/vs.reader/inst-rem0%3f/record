@@ -5,5 +5,8 @@ span sha256:8735d1532592c2666ec8cd091268bcf73a6ea1a92bda7f1c8ec3a9261e015b62 57
 module fn fn.wasm sha256:0023f2194ebdbe62d696ecbe3b0470deba863f97f6c13f517851047a5fb3550b 491 kind=1
 leaf fn 0 "vs.reader/instant-divide"
 leaf fn 1 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/inst-rem0?" ["y" "d"] [1 :any "no-axiom ="]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

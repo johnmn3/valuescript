@@ -10,5 +10,8 @@ leaf fn 2 "\x02:vs-lay-466857137"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "eve.list/dispose!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/EveList-type-id--dispose" ["sio__f338752446_13__auto__" "header-off__f338752446_14__auto__"] [1 :call "eve.list/dispose!" [2 :call "eve.list/list-from-header" [3 :var "sio__f338752446_13__auto__"] [4 :var "header-off__f338752446_14__auto__"]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

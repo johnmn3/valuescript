@@ -3,7 +3,7 @@ name eve.net.u64/bswap64
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:97d0c874c291c7944350c97f95891d57bdcd7849c2b041e619a9341467906ed0 77
 module meta meta.wasm sha256:4cc22945756d6375071d8fcb9a66e1f539d497e74089ef337d4cc78f220223c5 827 kind=0
-module fn fn.wasm sha256:53bf5d99929b2d6f4b93d568ec3e77de09e31c2133b0bef52e6320b1a7e64c81 801 kind=1 arity=65
+module fn fn.wasm sha256:81f85b46a923c556a8b01ce70eb9c9e9da5dd4c8d2c92eb77a3fc25d9ae591af 809 kind=1 arity=65
 leaf meta 0 "eve.net.u64/bswap64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,8 @@ leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-quot"
 leaf fn 4 "vs.core/num-add"
 inline eve.net.u64/bswap32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/bswap64" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "h" [4 :any "no-axiom clojure.core/nth"] [5 :let "l" [6 :any "no-axiom clojure.core/nth"] [7 :any "vector-items"]]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

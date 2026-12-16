@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/prog-h-long-cast
+source src/vs/core.vs
+span sha256:77892a83e58280e55d3310abef091c22b45fb7e2fd8793dc3900750dde316e95 291
+module fn fn.wasm sha256:47134d2f396d23eaa96738ac80fcc6f878f15482c5e0d3b246e0d2495234dd56 913 kind=1
+leaf fn 0 "vs.core/rt-nkind"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-than"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "Value out of range for long: "
+leaf fn 5 "vs.core/prog-h-jnum-str"
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/num-long"
+inline vs.core/num-float?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-long-cast" ["x"] [1 :if [2 :any "no-axiom vs.core/num-float?"] [3 :if [4 :if [5 :any "no-axiom <"] [6 :const :other] [7 :any "no-axiom >"]] [8 :any "op throw"] [9 :any "no-axiom vs.core/num-long"]] [10 :any "no-axiom vs.core/num-long"]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

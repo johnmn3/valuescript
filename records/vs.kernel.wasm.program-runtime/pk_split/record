@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pk_split
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2d5d8dfdec2120d88f6a8ebae69da756ea2d8285c633c1cb9fab9cce8590dc3d 229
-module kbody k1.body sha256:d35bece69d592530009a378865de75e57d37b1aa80979f9c51bc39cdc6fa0824 53 mode=k1
+module kbody k1.body sha256:30430105e7e2fc2dc5178521a02488854b9ce0bca09d89f23fb4eb642d15bb0e 53 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

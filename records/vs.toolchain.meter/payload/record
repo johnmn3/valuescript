@@ -1,0 +1,45 @@
+vs-record 1
+name vs.toolchain.meter/payload
+source src/vs/toolchain/meter.vs
+span sha256:f58f5245e267e2d3a0c70e6e37c63632d61d8d7c6d10c3adb5bcca559a8cc42f 1106
+module fn fn.wasm sha256:c7fa070711166fd23275f9989901066f781d17bf413fa74b3f70b37213faebe7 5741 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "conj"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "rem"
+leaf fn 6 "quot"
+leaf fn 7 "vs.toolchain.meter/leb-end"
+leaf fn 8 "count"
+leaf fn 9 "vs.toolchain.meter/globals"
+leaf fn 10 "vs.toolchain.meter/exports"
+leaf fn 11 "\x02:at"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "vs.toolchain.meter: "
+leaf fn 14 "an element section"
+leaf fn 15 "str"
+leaf fn 16 "\x02:vs.meter/refused"
+leaf fn 17 "\x02:why"
+leaf fn 18 "assoc"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.toolchain.meter/meter-code"
+leaf fn 22 "vs.toolchain.meter/vs-pos-name"
+leaf fn 23 "lookup-value"
+leaf fn 24 "vs.toolchain.meter/name-is?"
+leaf fn 25 "a vs.pos section before the code"
+leaf fn 26 "vs.toolchain.meter/vspos"
+leaf fn 27 "vs.toolchain.meter/name-name"
+leaf fn 28 "a name section"
+inline vs.toolchain.meter/enc-u
+inline vs.toolchain.meter/moved
+inline vs.toolchain.meter/put
+inline vs.toolchain.meter/put-range
+inline vs.toolchain.meter/refuse
+inline vs.toolchain.meter/uleb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/payload" ["bs" "id" "a" "e" "cx"] [1 :let "k" [2 :any "no-axiom nth"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom >="] [7 :any "vector-items"] [8 :any "vector-items"]] [9 :if [10 :any "no-axiom ="] [11 :any "vector-items"] [12 :if [13 :any "no-axiom ="] [14 :any "vector-items"] [15 :if [16 :any "no-axiom ="] [17 :any "vector-items"] [18 :if [19 :any "no-axiom ="] [20 :any "vector-items"] [21 :if [22 :any "no-axiom ="] [23 :call "vs.toolchain.meter/refuse" [24 :const :other] [25 :any "no-axiom vs.core/rt-kvmap-own"]] [26 :if [27 :any "no-axiom ="] [28 :call "vs.toolchain.meter/meter-code" [29 :var "bs"] [30 :var "a"] [31 :var "e"] [32 :var "k"]] [33 :if [34 :any "no-axiom ="] [35 :if [36 :call "vs.toolchain.meter/name-is?" [37 :var "bs"] [38 :var "a"] [39 :any "op var"]] [40 :if [41 :any "no-axiom nil?"] [42 :call "vs.toolchain.meter/refuse" [43 :const :other] [44 :any "no-axiom vs.core/rt-kvmap-own"]] [45 :any "vector-items"]] [46 :if [47 :call "vs.toolchain.meter/name-is?" [48 :var "bs"] [49 :var "a"] [50 :any "op var"]] [51 :call "vs.toolchain.meter/refuse" [52 :const :other] [53 :any "no-axiom vs.core/rt-kvmap-own"]] [54 :any "vector-items"]]] [55 :any "vector-items"]]]]]]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

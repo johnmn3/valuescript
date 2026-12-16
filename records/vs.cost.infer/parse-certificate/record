@@ -1,70 +1,11 @@
 vs-record 1
 name vs.cost.infer/parse-certificate
 source src/vs/cost/infer.vs
-span sha256:ea861a089ed2552ef8c1605575558067b10964806deeb942cb5ca280f84216fc 1123
-module fn fn.wasm sha256:30ba14cfda39d3535cb0b36f2676876b4d2a91c31c71f27dc77c57983e48b9d7 668 kind=1
-module clo-4afedfb98a250db6 clo-4afedfb98a250db6.wasm sha256:6fb947b48202719cfe48e0256a59c689d85fbe8819e2fc60b2b0e47017373875 2927 kind=1 cid=clo-4afedfb98a250db6 capc=0 argc=2
-module clo-2680709b9f0ffc01 clo-2680709b9f0ffc01.wasm sha256:fa36255b2236cd747aa3d14a2c96887f2e6471e31b29e8814985ffafb733b9cd 439 kind=1 cid=clo-2680709b9f0ffc01 capc=2 argc=0
-leaf fn 0 "clo-4afedfb98a250db6"
-leaf fn 1 "\x02:lp"
-leaf fn 2 "\x02:callees"
-leaf fn 3 "\x02:claims"
-leaf fn 4 "vs.core/rt-kvmap-own"
-leaf fn 5 "zipmap"
-leaf fn 6 "clojure.string/blank?"
-leaf fn 7 "lookup-value"
-leaf fn 8 "clojure.string/split-lines"
-leaf fn 9 "remove"
-leaf fn 10 "reduce"
-leaf clo-4afedfb98a250db6 0 "cost ([a-z0-9]+) (.+)"
-leaf clo-4afedfb98a250db6 1 "vs--regex"
-leaf clo-4afedfb98a250db6 2 "re-matches"
-leaf clo-4afedfb98a250db6 3 "nth"
-leaf clo-4afedfb98a250db6 4 "identity"
-leaf clo-4afedfb98a250db6 5 " "
-leaf clo-4afedfb98a250db6 6 "clojure.string/split"
-leaf clo-4afedfb98a250db6 7 "clo-2680709b9f0ffc01"
-leaf clo-4afedfb98a250db6 8 "v1"
-leaf clo-4afedfb98a250db6 9 "values-equal"
-leaf clo-4afedfb98a250db6 10 "resources=([a-z0-9,]+) axioms=(\\S+)"
-leaf clo-4afedfb98a250db6 11 "\x02:resources"
-leaf clo-4afedfb98a250db6 12 ","
-leaf clo-4afedfb98a250db6 13 "\x02:axioms"
-leaf clo-4afedfb98a250db6 14 "assoc"
-leaf clo-4afedfb98a250db6 15 "cir"
-leaf clo-4afedfb98a250db6 16 "\x02:cir"
-leaf clo-4afedfb98a250db6 17 "read-string"
-leaf clo-4afedfb98a250db6 18 "lp"
-leaf clo-4afedfb98a250db6 19 "\x02:lp"
-leaf clo-4afedfb98a250db6 20 "vs.core/rt-vec-lit"
-leaf clo-4afedfb98a250db6 21 "count"
-leaf clo-4afedfb98a250db6 22 "subs"
-leaf clo-4afedfb98a250db6 23 "vs.cost.infer/lf-of"
-leaf clo-4afedfb98a250db6 24 "assoc-in"
-leaf clo-4afedfb98a250db6 25 "bound"
-leaf clo-4afedfb98a250db6 26 "blocks"
-leaf clo-4afedfb98a250db6 27 "\x02:bound"
-leaf clo-4afedfb98a250db6 28 "keyword"
-leaf clo-4afedfb98a250db6 29 "kept"
-leaf clo-4afedfb98a250db6 30 "\x02:kept"
-leaf clo-4afedfb98a250db6 31 "callee"
-leaf clo-4afedfb98a250db6 32 "\x02:callees"
-leaf clo-4afedfb98a250db6 33 "claim"
-leaf clo-4afedfb98a250db6 34 "\x02:claims"
-leaf clo-4afedfb98a250db6 35 "conj"
-leaf clo-4afedfb98a250db6 36 "lookup-value"
-leaf clo-4afedfb98a250db6 37 "alloc"
-leaf clo-4afedfb98a250db6 38 "sigma"
-leaf clo-4afedfb98a250db6 39 "set"
-leaf clo-4afedfb98a250db6 40 "contains?"
-leaf clo-4afedfb98a250db6 41 "sink-only"
-leaf clo-4afedfb98a250db6 42 "\x02:sink-only"
-leaf clo-4afedfb98a250db6 43 "parse-long"
-leaf clo-4afedfb98a250db6 44 "update"
-leaf clo-4afedfb98a250db6 45 "none"
-leaf clo-4afedfb98a250db6 46 "\x02:none"
-leaf clo-2680709b9f0ffc01 0 "count"
-leaf clo-2680709b9f0ffc01 1 "subs"
-inline vs.cost.infer/claim-of
-layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+span sha256:43d047650c0a06b5a4008563a8cfe1ebdeb6312746c7fef44e1a3bd95b71db80 270
+module fn fn.wasm sha256:ba60a2427ea18fc01d46e3efde0158d27b9bb5246ec9cc055fc97889dddad5b3 373 kind=1
+leaf fn 0 "vs.cost.infer/parse-cert"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/parse-certificate" ["text"] [1 :call "vs.cost.infer/parse-cert" [2 :var "text"] [3 :const nil]]]
+cost none :callee 1
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

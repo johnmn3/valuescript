@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/ks-store-call!
 source src/vs/wasm/encode.vs
 span sha256:71efce23a3c4972c9c75e26a00bf49ee9af2e9db468beb72d246110e4f5f2479 760
-module fn fn.wasm sha256:c396b6075e687baaebbb1c639d1f877de7e4c901c00faed62d4751de889ce313 2099 kind=1
+module fn fn.wasm sha256:1459e0ddef2d37e6dc753d7754563fbad8be27a0f0e3a7f50e7d085f20b6adf5 2046 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01ks_store32"
 leaf fn 2 "vs.wasm.encode/ks-call!"
@@ -10,24 +10,26 @@ leaf fn 3 "\x01ks_store8"
 leaf fn 4 "\x01ks_store16"
 leaf fn 5 "\x01ks_store64"
 leaf fn 6 "vs.compiler-utils/form-nth"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 8 "vs.core/rt-drop-own"
-leaf fn 9 "\x01ks_store_f64"
-leaf fn 10 "\x01ks_store_f32"
-leaf fn 11 "K1: store "
-leaf fn 12 "str"
-leaf fn 13 "vs.wasm.backend/gap-mode"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "vs.wasm.backend/gap-why?"
-leaf fn 17 "UNI-GAP vs.wasm.encode:"
-leaf fn 18 "println"
-leaf fn 19 "vs.jit-wasm/emit-gap"
-leaf fn 20 "\x02:encode"
-leaf fn 21 "vs.wasm.encode: "
-leaf fn 22 "vs.core/rt-kvmap-own"
-leaf fn 23 "throw-error"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 8 "\x01ks_store_f64"
+leaf fn 9 "\x01ks_store_f32"
+leaf fn 10 "K1: store "
+leaf fn 11 "str"
+leaf fn 12 "vs.wasm.backend/gap-mode"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "vs.wasm.backend/gap-why?"
+leaf fn 16 "UNI-GAP vs.wasm.encode:"
+leaf fn 17 "println"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "\x02:encode"
+leaf fn 20 "vs.wasm.encode: "
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/ks-store-call!" ["st" "op" "h"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.wasm.encode/ks-call!" [4 :var "st"] [5 :any "op quote"]] [6 :if [7 :any "no-axiom ="] [8 :call "vs.wasm.encode/ks-call!" [9 :var "st"] [10 :any "op quote"]] [11 :if [12 :any "no-axiom ="] [13 :call "vs.wasm.encode/ks-call!" [14 :var "st"] [15 :any "op quote"]] [16 :if [17 :any "no-axiom ="] [18 :call "vs.wasm.encode/ks-call!" [19 :var "st"] [20 :any "op quote"]] [21 :if [22 :any "no-axiom ="] [23 :any "op do"] [24 :if [25 :any "no-axiom ="] [26 :any "op do"] [27 :if [28 :any "no-axiom ="] [29 :any "op do"] [30 :if [31 :any "no-axiom ="] [32 :call "vs.wasm.encode/ks-call!" [33 :var "st"] [34 :any "op quote"]] [35 :if [36 :any "no-axiom ="] [37 :call "vs.wasm.encode/ks-call!" [38 :var "st"] [39 :any "op quote"]] [40 :call "vs.wasm.encode/refuse!" [41 :any "no-axiom str"]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -8,5 +8,8 @@ leaf fn 1 "vs.macros/-val-eq"
 leaf fn 2 "clojure.core/"
 leaf fn 3 "str"
 leaf fn 4 "cljs.core/"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-core-head-name" ["n"] [1 :let "seg" [2 :call "vs.macros/-last-segment" [3 :var "n"]] [4 :if [5 :call "vs.macros/-val-eq" [6 :var "seg"] [7 :var "n"]] [8 :var "n"] [9 :if [10 :let "or__0" [11 :call "vs.macros/-val-eq" [12 :var "n"] [13 :any "no-axiom str"]] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :call "vs.macros/-val-eq" [18 :var "n"] [19 :any "no-axiom str"]]]] [20 :var "seg"] [21 :const nil]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

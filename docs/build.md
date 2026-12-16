@@ -64,6 +64,11 @@ there is no thread count to give; `--max-threads N` (before the file) or `VS_MAX
 top-level form wrapped to print its value as the builder's boot interpreter printed it (`scripts/eval-render.vs`:
 strings raw, floats to six decimals, `{:a 1 :b 2}`); `-e` drops a final `nil`.
 
+`--long-overflow wrap|throw` — on `run`, `eval`, `compile`, `test` and `bench` before the file, on `-e` after the form
+— chooses what `+ - * inc dec` do past the long range in the program compiled: `wrap`, the default, or `throw`
+([semantics.md](semantics.md), Numbers). It is a compile option, never an environment variable, and part of every key
+compiled code is kept under; any other word exits 2.
+
 `vs compile` writes `<stem>.wasm` beside the source, or the `-o <out>.wasm` path, and its function names beside it
 (`<stem>.names` / `<out>.names`; `--debug` attaches them as a `name` section). It writes no other file: the compile
 runs on a scratch copy. Every module it writes is VALIDATED before the compile reports success (the ruling of

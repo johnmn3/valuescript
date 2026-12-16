@@ -20,6 +20,7 @@
                 receiver is an :any node); a hand-written CIR asserts it
      :answers   \"number\" or \"boolean\" for an op whose result is a scalar; absent for one that answers a heap value
      :fresh     true for an op whose result no one else holds (the analyzer's A1 drops it at a let's last use)
+     :sigma     σ v1's count (docs/metering.md) the row charges in the definition's own module: 0 but for `sigma/…`
      :pin       the deftest that measures the row (test/vs/u7_axiom_pins_test.vs)
      :why       the code the numbers were read from
 
@@ -27,6 +28,10 @@
    pin that measures more than its row fails, and the row is corrected, never the pin (§2.5). A pin measures ONE MORE
    call of the primitive (vs.cost.pin/marginal, or n more trips of a loop of it): :blocks and :c15. :kept is read from
    the code and not measured — the live census cannot tell one call's blocks from none (vs.cost.pin/resolution).
+
+   The `sigma/…` rows are σ's, the instructions the definition's own module runs (U7 §3 step 9, §7 Q1): `sigma/node`
+   charged at every node and once more a counted loop's trip, `sigma/entry` once a call; every other row's :sigma is 0,
+   since an op's work is a kernel's or a core fn's, which no meter counts (σ v1 is over the definition's module).
 
    The `scope/…` rows are not ops a CIR names: they are what the runtime allocates FOR a call beside the values it
    makes (gap TS-U7.9, §2.4b), and the rules S1-S6 charge them where the construct that makes them runs — a value
@@ -50,16 +55,15 @@
      calls its parameter, or `apply`, allocates 4 blocks of class 3 around the call (not read). vs.cost.pin calls
      (f a …) from a closure that holds f, which reads only the box: that call is what a bound is of, less its box."
   {:vs/lang true}
-  (:require [clojure.string :as str]
-            [vs.meter.schedule :as sched]
+  (:require [vs.meter.schedule :as sched]
             [vs.toolchain.sha256 :as sha256]))
 
 (defn- pin [nm] (str "u7_axiom_pins_test/" nm))
 
-(defn- raw
+(defn raw
   "a row for an op the rung emits as wasm instructions over in-flight scalars: no kernel call, nothing allocated"
   [nm answers why]
-  {:blocks 0 :c15 0 :kept 0 :answers answers :pin (pin nm) :why why})
+  {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers answers :pin (pin nm) :why why})
 
 (def ^:private compare-why
   "src/vs/wasm/backend.vs:2863 d-emit-compare: one wasm compare of two in-flight operands (jit_wasm.vs:7776 w5-compare?)")
@@ -96,44 +100,52 @@
 (def ^:private builder-why
   "src/vs/analyzer.vs:12318 ZH/P9: a loop accumulator seeded by an empty collection literal, or by a local bound outside the loop, is rewritten to its transient twin behind a (vector? v) test. core.vs:14618 prog--transient--1 -> program_runtime.vs:20759 accnew: a 32-B handle (class 3) and a data block of 10 slots (class 4); each push writes in place, else one doubling copy (program_runtime.vs:20733 acc_append, :20684 acc_cap_for), which the conj row's blocks cover; at the exit core.vs:14633 persistent! -> program_runtime.vs:23786 accvec -> vec.vs:1713 vec_from_offs builds the vector: of an empty builder its root alone. transient and persistent! answer through scopes that keep their values (S1, one half each)")
 
+;; A program that requires this namespace reads its value defs alone, in front of it (vs.main.compose/carried-data: the
+;; pair carries the fns, not the values), and an init form is a root of the core (C, 2:30 PM ET 2026-12-14: a callee
+;; it names stays in every program). So `rows` calls no fn of this file: each `raw` row is written out.
 (def rows
-  {["vector" []] {:blocks 1 :c15 0 :kept 1 :fresh true :pin (pin "vector-empty")
+  {["vector" []] {:sigma 0 :blocks 1 :c15 0 :kept 1 :fresh true :pin "u7_axiom_pins_test/vector-empty"
                   :why "src/vs/kernel/wasm/vec.vs:137 vec_create: one root block (alloc_vec_root, vec.vs:131, class 7)"}
-   ["conj" ["any" "raw"]] {:blocks 10 :kept 9 :holds true :of "vector" :pin (pin "conj-any-raw")
+   ["conj" ["any" "raw"]] {:sigma 0 :blocks 10 :kept 9 :holds true :of "vector" :pin "u7_axiom_pins_test/conj-any-raw"
                            :why (str conj-why "; and 1 box for the raw number (program_runtime.vs:21809 cbox_i32)")}
-   ["conj" ["any" "box"]] {:blocks 9 :kept 8 :holds true :of "vector" :pin (pin "conj-any-box") :why conj-why}
-   ["conj" ["any" "any"]] {:blocks 9 :kept 8 :holds true :of "vector" :pin (pin "conj-any-any") :why conj-why}
-   ["count" ["any"]] {:blocks 0 :c15 0 :kept 0 :answers "number" :of "vector" :pin (pin "count-any")
+   ["conj" ["any" "box"]] {:sigma 0 :blocks 9 :kept 8 :holds true :of "vector" :pin "u7_axiom_pins_test/conj-any-box" :why conj-why}
+   ["conj" ["any" "any"]] {:sigma 0 :blocks 9 :kept 8 :holds true :of "vector" :pin "u7_axiom_pins_test/conj-any-any" :why conj-why}
+   ["count" ["any"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :of "vector" :pin "u7_axiom_pins_test/count-any"
                       :why "src/vs/kernel/wasm/vec.vs:712 vec_count: the root's count field, read"}
-   ["fn" []] {:blocks 1 :kept 1 :pin (pin "fn-closure")
+   ["fn" []] {:sigma 0 :blocks 1 :kept 1 :pin "u7_axiom_pins_test/fn-closure"
               :why "src/vs/kernel/wasm/closures.vs:438 clo_new: one block of 24 + 4 B a capture (alloc_sized, closures.vs:427)"}
-   ["<" ["raw" "raw"]] (raw "lt-raw" "boolean" compare-why)
-   [">" ["raw" "raw"]] (raw "gt-raw" "boolean" compare-why)
-   ["<=" ["raw" "raw"]] (raw "le-raw" "boolean" compare-why)
-   [">=" ["raw" "raw"]] (raw "ge-raw" "boolean" compare-why)
-   ["+" ["raw" "raw"]] (raw "add-raw" "number" arith-why)
-   ["-" ["raw" "raw"]] (raw "sub-raw" "number" arith-why)
-   ["*" ["raw" "raw"]] (raw "mul-raw" "number" arith-why)
-   ["inc" ["raw"]] (raw "inc-raw" "number" step-why)
-   ["dec" ["raw"]] (raw "dec-raw" "number" step-why)
-   ["quot" ["raw" "raw"]] (raw "quot-raw" "number" divmod-why)
-   ["rem" ["raw" "raw"]] (raw "rem-raw" "number" divmod-why)
-   ["bit-and" ["raw" "raw"]] (raw "bit-and-raw" "number" bit-why)
-   ["bit-or" ["raw" "raw"]] (raw "bit-or-raw" "number" bit-why)
-   ["bit-xor" ["raw" "raw"]] (raw "bit-xor-raw" "number" bit-why)
+   ["<" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/lt-raw" :why compare-why}
+   [">" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/gt-raw" :why compare-why}
+   ["<=" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/le-raw" :why compare-why}
+   [">=" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/ge-raw" :why compare-why}
+   ["+" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/add-raw" :why arith-why}
+   ["-" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/sub-raw" :why arith-why}
+   ["*" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/mul-raw" :why arith-why}
+   ["inc" ["raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/inc-raw" :why step-why}
+   ["dec" ["raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/dec-raw" :why step-why}
+   ["quot" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/quot-raw" :why divmod-why}
+   ["rem" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/rem-raw" :why divmod-why}
+   ["bit-and" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/bit-and-raw" :why bit-why}
+   ["bit-or" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/bit-or-raw" :why bit-why}
+   ["bit-xor" ["raw" "raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/bit-xor-raw" :why bit-why}
    ;; S1-S6 (U7 §2.4b)
-   ["scope/keep" []] {:blocks [1 2] :c15 0 :pin (pin "scope-keep")
+   ["scope/keep" []] {:sigma 0 :blocks [1 2] :c15 0 :pin "u7_axiom_pins_test/scope-keep"
                       :why "src/vs/kernel/wasm/tally.vs:4126 tally_scope_close keeps a closing scope's heap value into the open scope (:4206 -> :3624 tl_keep_in_owned): the first in the frame's inline word, the second a class-5 keep block of 26 slots (:3640 -> :3154 tl_keep_block, :328-329), a full block a chained class-14 block of 2,553 more (:3655); so k values kept into one scope make 0 blocks at k = 1 and 1 + ceil((k - 26) / 2553) past it, at most k/2. Freed at the scope's toss (:3964)"}
-   ["scope/carry" []] {:blocks 1 :c15 0 :pin (pin "scope-carry")
+   ["scope/carry" []] {:sigma 0 :blocks 1 :c15 0 :pin "u7_axiom_pins_test/scope-carry"
                        :why "src/vs/jit_wasm.vs:12499 w5-emit-loop-at2: a loop with a held local opens a carry scope and keeps each carried local in it (:11819 w5-emit-cx-keep-ps -> leg r.cy, program_runtime.vs:33159 -> tally.vs:3672 tally_keep_set), whose slots live in the scope's one keep block (:3267 tl_scope_keepblk -> :3154 tl_keep_block, class 5: at most 24 carried locals, jit_wasm.vs:11788 w5-cx-carry?, and the loop's value in its 26 slots), freed when the loop exits (tally.vs:3964 tally_scope_toss)"}
-   ["scope/builder" []] {:blocks 4 :c15 0 :pin (pin "scope-builder-empty") :why builder-why}
-   ["scope/builder" ["any"]] {:blocks 5 :size [[13 80]] :pin (pin "scope-builder-seeded") :why builder-why}
-   ["scope/drop" []] {:blocks 1 :c15 0 :pin (pin "scope-drop")
+   ["scope/builder" []] {:sigma 0 :blocks 4 :c15 0 :pin "u7_axiom_pins_test/scope-builder-empty" :why builder-why}
+   ["scope/builder" ["any"]] {:sigma 0 :blocks 5 :size [[13 80]] :pin "u7_axiom_pins_test/scope-builder-seeded" :why builder-why}
+   ["scope/drop" []] {:sigma 0 :blocks 1 :c15 0 :pin "u7_axiom_pins_test/scope-drop"
                       :why "src/vs/analyzer.vs:23195 A1: a let binding a fresh value (a collection literal that is empty or holds a non-constant, a call of a fn with the fresh bit) whose later uses are reads is dropped at its last use, (vs.core/rt-drop-own x): program_runtime.vs:30864 rk_dropown -> retire.vs:827 retire_drop_nodes -> :779 rt_run -> :785 rt_run_body, one sink of class 4 (:791; retire.vs:212 RT_SINK_CLASS, :884 rt_alloc_manual), freed before it returns"}
-   ["scope/supersede" []] {:blocks 1 :c15 0 :pin (pin "scope-supersede")
+   ["scope/supersede" []] {:sigma 0 :blocks 1 :c15 0 :pin "u7_axiom_pins_test/scope-supersede"
                            :why "src/vs/analyzer.vs:23203 A2: a loop local whose init is fresh and whose recur argument updates it (assoc conj dissoc disj pop) has that argument rewritten to (vs.core/rt-supersede x <arg>): program_runtime.vs:30867 rk_supersede -> retire.vs:835 retire_supersede_nodes -> :779 rt_run, the same one sink, freed; none when old = new or old is no block"}
-   ["scope/box" []] {:blocks 3 :c15 0 :pin (pin "scope-box")
-                     :why "src/vs/jit_wasm.vs:4874 w5-emit-box-local: a raw number one result answers, where another result answers a heap value (a parameter, a vector), is boxed in the body where the branches meet, called by name as through a fn value (U7 5 probe 14: 1 block, class 3, at 70,001). A long that fits 32 bits is r.bi (program_runtime.vs:21809 cbox_i32), none in -1024..65535 and else 1 block; a wider long is vs.core/rt-lng-bits over r.bi of its two words, 1 block and 1 more, freed, for each word outside -1024..65535, 3 at most; a double is r.bf (:21849 box-f64, cached when integral in [0, 4096)) and vs.core/num-double, 2 at most (U7 5 probes 15-16). A definition every result of which is raw (vs.cost.check raw?) is boxed by the call shape instead, the harness's row vs.cost.pin/call-shape, which no rule charges"}})
+   ["scope/box" []] {:sigma 0 :blocks 3 :c15 0 :pin "u7_axiom_pins_test/scope-box"
+                     :why "src/vs/jit_wasm.vs:4874 w5-emit-box-local: a raw number one result answers, where another result answers a heap value (a parameter, a vector), is boxed in the body where the branches meet, called by name as through a fn value (U7 5 probe 14: 1 block, class 3, at 70,001). A long that fits 32 bits is r.bi (program_runtime.vs:21809 cbox_i32), none in -1024..65535 and else 1 block; a wider long is vs.core/rt-lng-bits over r.bi of its two words, 1 block and 1 more, freed, for each word outside -1024..65535, 3 at most; a double is r.bf (:21849 box-f64, cached when integral in [0, 4096)) and vs.core/num-double, 2 at most (U7 5 probes 15-16). A definition every result of which is raw (vs.cost.check raw?) is boxed by the call shape instead, the harness's row vs.cost.pin/call-shape, which no rule charges"}
+   ;; sigma (U7 3 step 9, 7 Q1): the instructions a definition's OWN module runs, as vs.toolchain.meter counts them
+   ["sigma/node" []] {:sigma 8 :blocks 0 :c15 0 :pin "u7_axiom_pins_test/sigma-node"
+                      :why "src/vs/toolchain/meter.vs inject: sigma v1 (docs/metering.md) charges each block of a metered module, at its start, the S0 weights of its instructions (1 each; 0 for nop drop block loop unreachable return else end): a CIR node's own instructions in the definition's module, at most 8 a node, and a counted loop's trip one node more (its test and its branch back). An op's or a call's work in another module (a core fn reached by name, a callee) is not this module's: an op row's :sigma is 0, a callee's is its certificate's. MEASURED (pair P1 of ts/unit-7, 2026-12-14, vs.toolchain.meter/profile of a counted long loop's module): a trip 29, over its 10 charges"}
+   ["sigma/entry" []] {:sigma 128 :blocks 0 :c15 0 :pin "u7_axiom_pins_test/sigma-entry"
+                       :why "src/vs/toolchain/meter.vs inject: the S2 entry fee (1 a function entered) and what the module runs around the body's nodes once a call (its generic entry and the arguments' reads, the frame's scopes opened and closed, the answer), at most 128. MEASURED (pair P1, the same profile): the entry's blocks 36, the exit's 13 and 2"}})
 
 (defn row
   "the row of op at these argument representations, or nil"
@@ -144,27 +156,35 @@
 ;; vs.meter.schedule/canonical writes a value in σ's alphabet (letters, digits and _ . - / :), which an op's name
 ;; (`<`, `+`) and a row's :why are not written in. So a string is escaped first, one to one: a character of that
 ;; alphabet other than `_` stands for itself, and any other printable ASCII character is `_` and its two hex digits.
-(def ^:private plain (set (map str "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-/:")))
+;; plain is a string searched, not a set: builder code reads this file (vs.cost.infer/in? says why)
+(def ^:private plain "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-/:")
 (def ^:private ascii " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~")
 (def ^:private hex "0123456789abcdef")
 
+(defn- index-in "the index of the one-character string ch in s, or nil" [s ch]
+  (let [n (count s)] (loop [i 0] (cond (>= i n) nil (= ch (subs s i (inc i))) i :else (recur (inc i))))))
+
+;; esc and escaped are builder code (vs.cost.infer's kit header says why): a loop over the string's indices, a reduce
+;; into the map or the vector, no core fn as a value, no lazy seq, no clojure.string
 (defn- esc [s]
-  (apply str
-         (map (fn [i]
-                (let [ch (subs s i (inc i))]
-                  (if (contains? plain ch)
-                    ch
-                    (let [j (str/index-of ascii ch)]
-                      (when (nil? j)
-                        (throw (ex-info (str "vs.cost.axioms: a character outside printable ASCII in " (pr-str s)) {:in s})))
-                      (str "_" (subs hex (quot (+ 32 j) 16) (inc (quot (+ 32 j) 16)))
-                           (subs hex (rem (+ 32 j) 16) (inc (rem (+ 32 j) 16))))))))
-              (range (count s)))))
+  (let [n (count s)]
+    (loop [i 0 out ""]
+      (if (< i n)
+        (let [ch (subs s i (inc i))]
+          (recur (inc i)
+                 (if (some? (index-in plain ch))
+                   (str out ch)
+                   (let [j (index-in ascii ch)]
+                     (when (nil? j)
+                       (throw (ex-info (str "vs.cost.axioms: a character outside printable ASCII in " (pr-str s)) {:in s})))
+                     (let [c (+ 32 j) hi (vs.core/num-quot c 16) lo (vs.core/num-rem c 16)]
+                       (str out "_" (subs hex hi (inc hi)) (subs hex lo (inc lo))))))))
+        out))))
 
 (defn- escaped [x]
   (cond (string? x) (esc x)
-        (map? x) (into {} (map (fn [[k v]] [(escaped k) (escaped v)]) x))
-        (vector? x) (mapv escaped x)
+        (map? x) (reduce (fn [m [k v]] (assoc m (escaped k) (escaped v))) {} x)
+        (vector? x) (reduce (fn [acc y] (conj acc (escaped y))) [] x)
         :else x))
 
 (defn id-of

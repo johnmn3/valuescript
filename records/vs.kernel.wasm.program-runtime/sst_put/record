@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sst_put
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a661d8a394a29473705dc8597841dcf6a1b5850f0cc8325fc9f1b876a1104446 1345
-module kbody k1.body sha256:c3df3f874b64bf5cc6c1719b9b2a04e161ee93160c5283c02a53bc30330bc83b 318 mode=k1
+module kbody k1.body sha256:9bc910fff4ce74e95f3312f64d1a2beaeec55eaf2cfdca9a9ecd1e8bd2bbddd9 318 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-struct-set-mut"
 layout kernel

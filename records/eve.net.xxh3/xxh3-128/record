@@ -3,7 +3,7 @@ name eve.net.xxh3/xxh3-128
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:88feecc9a1b098329bbd0bb492a8cf55cdb0306aa6a7b327979664fcabb7984e 196
 module meta meta.wasm sha256:c612239f2ed64fcdc7cf591fb757503b90dca36ae9872845154ba0f368d43f5e 875 kind=0
-module fn fn.wasm sha256:902ecde3d745afdb4fbb115ac4f172dd74b4065737772d7780a644194406dbb5 1231 kind=1 arity=65
+module fn fn.wasm sha256:49e6ed54f0129829930da2d429f0d15e169a0072a55d37f63f2da02bd7b2047d 1239 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/xxh3-128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,5 +36,8 @@ leaf fn 11 "nth"
 leaf fn 12 "eve.net.xxh3/be-bytes"
 leaf fn 13 "into"
 inline eve.net.xxh3/xxh3-128-words
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.xxh3/xxh3-128" ["bs"] [1 :let "vec__0" [2 :call "eve.net.xxh3/xxh3-128-words" [3 :any "no-axiom vec"]] [4 :let "hi" [5 :any "no-axiom clojure.core/nth"] [6 :let "lo" [7 :any "no-axiom clojure.core/nth"] [8 :any "no-axiom into"]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

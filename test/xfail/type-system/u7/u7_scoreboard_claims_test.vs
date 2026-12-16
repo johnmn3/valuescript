@@ -26,8 +26,8 @@
 (deftype T2 [k] P (pm [_ x] (- x k)))
 (defrecord R [a b])
 (defmulti mm (fn [x] (:kind x)))
-(defmethod mm :a [x] 1)
-(defmethod mm :b [x] 2)
+(defmethod mm :a [_] 1)
+(defmethod mm :b [_] 2)
 
 ;; ── the rows, each with its claim (one line each, as on the board)
 (defn ^:balanced long-add [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))

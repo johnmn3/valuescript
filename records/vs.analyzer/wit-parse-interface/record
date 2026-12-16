@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-parse-interface
 source src/vs/analyzer.vs
 span sha256:69f59857be94e7e5a851f86a0721909370e59f97daa5ebbe1bc4a6f74b847c5d 1896
-module fn fn.wasm sha256:7127b81424544d1b75de9aa2d84274eba1d1ced41797344101e809108e262abf 4533 kind=1
+module fn fn.wasm sha256:c1bbca515fb79188e3f330f029c68252a7bc8b23607c10c2790fb9dc6782e483 4652 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"
 leaf fn 2 "vs.analyzer/wit-expect"
@@ -24,14 +24,15 @@ leaf fn 17 ": "
 leaf fn 18 "vs.reader/reader-error!"
 leaf fn 19 "record"
 leaf fn 20 "vs.analyzer/wit-parse-record"
-leaf fn 21 "variant"
-leaf fn 22 "vs.analyzer/wit-parse-variant"
-leaf fn 23 "enum"
-leaf fn 24 "vs.analyzer/wit-parse-members"
-leaf fn 25 "flags"
-leaf fn 26 "type"
-leaf fn 27 "vs.analyzer/wit-parse-alias"
-leaf fn 28 "vs.analyzer/wit-parse-function"
+leaf fn 21 "vs.core/rt-drop-own"
+leaf fn 22 "variant"
+leaf fn 23 "vs.analyzer/wit-parse-variant"
+leaf fn 24 "enum"
+leaf fn 25 "vs.analyzer/wit-parse-members"
+leaf fn 26 "flags"
+leaf fn 27 "type"
+leaf fn 28 "vs.analyzer/wit-parse-alias"
+leaf fn 29 "vs.analyzer/wit-parse-function"
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-error
@@ -41,5 +42,8 @@ inline vs.analyzer/wit-parse-result
 inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-kind
 inline vs.analyzer/wit-token-text
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/wit-parse-interface" ["toks" "pos" "fnm"] [1 :let "name" [2 :call "vs.analyzer/wit-token-text" [3 :call "vs.analyzer/wit-token" [4 :var "toks"] [5 :var "pos"]]] [6 :let "pos1" [7 :call "vs.analyzer/wit-expect" [8 :var "toks"] [9 :call "vs.analyzer/wit-expect" [10 :var "toks"] [11 :var "pos"] [12 :const :other] [13 :const nil] [14 :var "fnm"]] [15 :const :other] [16 :const :other] [17 :var "fnm"]] [18 :loop [["pos'1" [19 :var "pos1"]] ["types" [20 :call "vs.analyzer/reader-accum-new"]] ["functions" [21 :call "vs.analyzer/reader-accum-new"]]] [22 :if [23 :let "or__0" [24 :call "vs.analyzer/wit-at?" [25 :var "toks"] [26 :var "pos'1"] [27 :const :other] [28 :const :other]] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :call "vs.analyzer/wit-at?" [33 :var "toks"] [34 :var "pos'1"] [35 :const :other] [36 :const nil]]]] [37 :call "vs.analyzer/wit-parse-result" [38 :call "vs.analyzer/accumulator-4" [39 :const :other] [40 :var "name"] [41 :var "types"] [42 :var "functions"]] [43 :call "vs.analyzer/wit-expect" [44 :var "toks"] [45 :var "pos'1"] [46 :const :other] [47 :const :other] [48 :var "fnm"]]] [49 :let "t" [50 :call "vs.analyzer/wit-token" [51 :var "toks"] [52 :var "pos'1"]] [53 :if [54 :any "no-axiom not"] [55 :call "vs.analyzer/wit-error" [56 :var "fnm"] [57 :var "t"] [58 :any "no-axiom str"]] [59 :let "w" [60 :call "vs.analyzer/wit-token-text" [61 :var "t"]] [62 :if [63 :any "no-axiom ="] [64 :let "p" [65 :call "vs.analyzer/wit-parse-record" [66 :var "toks"] [67 :any "no-axiom +"] [68 :var "fnm"]] [69 :let "lu__af720437228_1_1" [70 :call "vs.analyzer/wit-parse-pos" [71 :var "p"]] [72 :let "lu__af720437228_1_2" [73 :call "vs.analyzer/reader-accum-push" [74 :var "types"] [75 :call "vs.analyzer/wit-parse-node" [76 :var "p"]]] [77 :any "op do"]]]] [78 :if [79 :any "no-axiom ="] [80 :let "p'1" [81 :call "vs.analyzer/wit-parse-variant" [82 :var "toks"] [83 :any "no-axiom +"] [84 :var "fnm"]] [85 :let "lu__af720437228_4_1" [86 :call "vs.analyzer/wit-parse-pos" [87 :var "p'1"]] [88 :let "lu__af720437228_4_2" [89 :call "vs.analyzer/reader-accum-push" [90 :var "types"] [91 :call "vs.analyzer/wit-parse-node" [92 :var "p'1"]]] [93 :any "op do"]]]] [94 :if [95 :any "no-axiom ="] [96 :let "p'2" [97 :call "vs.analyzer/wit-parse-members" [98 :var "toks"] [99 :any "no-axiom +"] [100 :var "fnm"] [101 :const :other]] [102 :let "lu__af720437228_7_1" [103 :call "vs.analyzer/wit-parse-pos" [104 :var "p'2"]] [105 :let "lu__af720437228_7_2" [106 :call "vs.analyzer/reader-accum-push" [107 :var "types"] [108 :call "vs.analyzer/wit-parse-node" [109 :var "p'2"]]] [110 :any "op do"]]]] [111 :if [112 :any "no-axiom ="] [113 :let "p'3" [114 :call "vs.analyzer/wit-parse-members" [115 :var "toks"] [116 :any "no-axiom +"] [117 :var "fnm"] [118 :const :other]] [119 :let "lu__af720437228_10_1" [120 :call "vs.analyzer/wit-parse-pos" [121 :var "p'3"]] [122 :let "lu__af720437228_10_2" [123 :call "vs.analyzer/reader-accum-push" [124 :var "types"] [125 :call "vs.analyzer/wit-parse-node" [126 :var "p'3"]]] [127 :any "op do"]]]] [128 :if [129 :any "no-axiom ="] [130 :let "p'4" [131 :call "vs.analyzer/wit-parse-alias" [132 :var "toks"] [133 :any "no-axiom +"] [134 :var "fnm"]] [135 :let "lu__af720437228_13_1" [136 :call "vs.analyzer/wit-parse-pos" [137 :var "p'4"]] [138 :let "lu__af720437228_13_2" [139 :call "vs.analyzer/reader-accum-push" [140 :var "types"] [141 :call "vs.analyzer/wit-parse-node" [142 :var "p'4"]]] [143 :any "op do"]]]] [144 :let "p'5" [145 :call "vs.analyzer/wit-parse-function" [146 :var "toks"] [147 :var "pos'1"] [148 :var "fnm"]] [149 :let "lu__af720437228_16_1" [150 :call "vs.analyzer/wit-parse-pos" [151 :var "p'5"]] [152 :let "lu__af720437228_16_2" [153 :var "types"] [154 :let "lu__af720437228_16_3" [155 :call "vs.analyzer/reader-accum-push" [156 :var "functions"] [157 :call "vs.analyzer/wit-parse-node" [158 :var "p'5"]]] [159 :any "op do"]]]]]]]]]]]]]]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -31,5 +31,8 @@ inline vs.macros/-leg-field-impls*
 inline vs.macros/-list3
 inline vs.macros/-make-map
 inline vs.macros/-make-vector
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/expand-java-type-leg" ["cls" "ifaces" "fields" "specs" "mut"] [1 :let "impls" [2 :call "vs.macros/-leg-field-impls*" [3 :call "vs.macros/-leg-field-names" [4 :var "fields"]] [5 :var "mut"] [6 :var "specs"]] [7 :call "vs.macros/-list3" [8 :call "vs.reader-host/sym" [9 :const :other] [10 :const :other]] [11 :var "cls"] [12 :call "vs.macros/-make-map" [13 :call "vs.macros/-acc6" [14 :call "vs.macros/-kw" [15 :const :other]] [16 :const :other] [17 :call "vs.macros/-kw" [18 :const :other]] [19 :call "vs.macros/-make-vector" [20 :call "vs.macros/-acc-into" [21 :call "vs.macros/-acc0"] [22 :var "ifaces"]]] [23 :call "vs.macros/-kw" [24 :const :other]] [25 :call "vs.macros/-java-methods-map" [26 :var "impls"]]]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

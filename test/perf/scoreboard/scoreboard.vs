@@ -1,6 +1,7 @@
 (ns perfc.scoreboard
   "scoreboard — VS against JVM Clojure on the operation table, from one command:
      vs bench [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--out <rows.tsv>] [--prog <rows.clj> --ns <ns>]
+              [--long-overflow wrap|throw]
    It runs test/perf/scoreboard/prim_rows.clj the way anyone runs a program in each language — `vs run <file> <n>` and
    `clojure -M -i <file> -e (-main n)` — one untimed run a side, then K fresh processes a side, and prints for every row
    the median of the processes' medians and their spread (ns an operation), VS ÷ JVM, and whether VS's answers agree
@@ -27,6 +28,10 @@
    TSV the last column, `table`, is `rows` or `stored`.
    A row whose VS median reads 0.0 ns has no ratio (the clock resolved no work); it is printed as such, counted on the
    geomean line as `unrated`, and kept out of the geomean.
+   THE OVERFLOW MODE (type-system unit N; docs/type-system/UN-one-number-system.md §2.4a): --long-overflow throw runs
+   every VS process as `vs run --long-overflow throw <file> <n>` — the rows compiled with + - * inc dec throwing past
+   the long range, as the JVM's do — and the VS line of the receipt shows the command; the default (wrap) adds nothing
+   to it. The JVM side is the same in both.
    Exit 0 · 1 a process failed or an answer differs · 2 usage. NOT in this cut: the four plb2 programs against node."
   (:require [clojure.string :as str]
             [vs.host :as host]))
@@ -200,7 +205,7 @@
 
 
 (def usage
-  "usage: vs bench [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--out <rows.tsv>] [--prog <rows.clj> --ns <ns>] (by hand: scoreboard.wasm [--root <tree, absolute>] …)")
+  "usage: vs bench [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--out <rows.tsv>] [--prog <rows.clj> --ns <ns>] [--long-overflow wrap|throw] (by hand: scoreboard.wasm [--root <tree, absolute>] …)")
 
 (defn measure [args]
   (let [root (or (arg args "--root" nil) (System/getenv "PWD"))
@@ -211,12 +216,15 @@
         ;; --prog / --ns: another row file of the same shape (ROW / SROW lines, a -main of n) — the lever benches,
         ;; test/perf/scoreboard/lever_rows.clj (perfc.lever-rows); an absolute --prog is read where it is
         prog (arg args "--prog" "test/perf/scoreboard/prim_rows.clj")
-        pns (arg args "--ns" "perfc.prim-rows")]
-    (when (or (nil? root) (not (str/starts-with? root "/")) (nil? k) (< k 1))
+        pns (arg args "--ns" "scoreboard.prim-rows")
+        ovf (arg args "--long-overflow" "wrap")]
+    (when (or (nil? root) (not (str/starts-with? root "/")) (nil? k) (< k 1) (not (contains? #{"wrap" "throw"} ovf)))
       (throw (ex-info usage {:exit 2})))
     (let [pair (System/getenv "VALUESCRIPT_PATH")
           builder (or pair (str root "/src/vs/kernel/wasm/valuescript.wasm"))
-          vs-argv [(str root "/bin/vs") "run" prog nvs]
+          vs-argv (if (= ovf "throw")
+                    [(str root "/bin/vs") "run" "--long-overflow" "throw" prog nvs]
+                    [(str root "/bin/vs") "run" prog nvs])
           ;; the JVM runs from an empty directory whose deps.edn is {} (docs/wave8-perf/RUNBOOK.md): the tree's own deps.edn
           ;; names git dependencies that are no part of the operation table
           jdir (let [d (sh-line ["mktemp" "-d"] {})] (spit (str d "/deps.edn") "{}\n") d)
@@ -230,7 +238,7 @@
           ;; THE UNTIMED RUN, one a side at n 1000: a program's first run in either language pays what its second does
           ;; not (VS compiles the file; clojure computes the classpath), and no timed process is a first run. Nothing
           ;; else is done for VS: if its later runs are slow, the board shows it.
-          _ (doseq [[label argv dir] [["VS" (assoc vs-argv 3 "1000") root] ["JVM" (jvm-argv "1000") jdir]]]
+          _ (doseq [[label argv dir] [["VS" (conj (pop vs-argv) "1000") root] ["JVM" (jvm-argv "1000") jdir]]]
               (let [r (sh argv {:cwd dir})]
                 (when (or (not= 0 (:exit r)) (empty? (parse-rows (:out r) "ROW")))
                   (throw (ex-info (str label " untimed run: exited " (:exit r) ": " (tail (str (:out r) "\n" (:err r)))) {:exit 1})))

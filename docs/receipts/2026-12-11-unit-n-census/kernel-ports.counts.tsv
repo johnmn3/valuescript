@@ -1,0 +1,14 @@
+src/vs/kernel/wasm/ed25519.vs	text	2
+src/vs/kernel/wasm/kernel.vs	text	1
+src/vs/kernel/wasm/node_shapes.vs	print	2
+src/vs/kernel/wasm/node_shapes.vs	text	29
+src/vs/kernel/wasm/poseidon2.vs	text	7
+src/vs/kernel/wasm/runtime.vs	class	5
+src/vs/kernel/wasm/sha512.vs	text	3
+src/vs/kernel/wasm/vs-to-wat-big.vs	text	13
+src/vs/kernel/wasm/vs-to-wat.vs	class	1
+src/vs/kernel/wasm/vs-to-wat.vs	print	1
+src/vs/kernel/wasm/vs-to-wat.vs	text	21
+src/vs/kernel/wasm/wat-port.vs	print	2
+src/vs/kernel/wasm/wat-port.vs	text	44
+src/vs/kernel/wasm/wat-to-vs.vs	text	9

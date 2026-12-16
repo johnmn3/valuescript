@@ -128,8 +128,21 @@ run by `toolchain/release.vs`. Blobs live in the store mirrored to `r8-artifacts
    moves a tree that has an older release installed. A refused hydrate moves nothing: wrong
    sha, broken chain, caps bundle or lib sha mismatch, a recomputed verdict red, or a caps move without a
    `:cap-changes` row.
-8. **Caps changes** are reviewed edits to `release/caps/<lib>.caps.edn`, recorded as a `:cap-changes` row at the next
-   cut. Narrowing is always allowed. The 175 bootstrapped files are the base's census, grandfathered.
+8. **Caps changes** are reviewed edits to `release/caps/<group>/<lib>.caps.edn`.
+   - Each file carries its review: a reason for each capability (`:review {cap reason}`, naming exactly its `:caps`),
+     and `:by` and `:why` for the change. `check-bundle!` refuses a budget without them.
+   - `toolchain/release.vs` `caps-change <tree>` re-stamps `RELEASE.edn`'s `:caps` and writes one `:cap-changes` row
+     per library moved, at the pinned version.
+   - `caps-change <tree> <store>` first re-proves the pinned release's post-chain image, whole, against the new bundle.
+   - A cut does the same on its first delta.
+   - A hydrate refuses a caps move the rows do not lead to, following the rows through every move from the installed
+     manifest's sha.
+   - Narrowing is always allowed, and is recorded the same way.
+   - The move changes the bundle's sha, so every machine verifies the whole chain again at its next hydrate. Run it at
+     a refreeze where there is a choice.
+   - History: unit 4's `caps-edit` was the first verb to write the row (2026-12-11,
+     `docs/receipts/2026-12-11-type-system-u4-step1/`). It wrote the flat `release/caps/<lib>.caps.edn` layout, and it
+     retired at the 2026-12-14 merge of the base, which refuses that layout.
 
 What still needs a landing (§3): a kernel port, the shipped pair, the seeds, a change the loader cannot route through a
 Var. After a landing, the next records base is a refreeze.

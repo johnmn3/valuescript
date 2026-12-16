@@ -2,26 +2,22 @@ vs-record 1
 name clo-9c90f7c4da1d6961
 source vendor/eve/src/eve/map.cljc
 span sha256:b0079f4f4d7a7b9c569cc95a81c17e86f8e2520170b69995bd94de1a66473f9a 1480
-module clo-9c90f7c4da1d6961 clo-9c90f7c4da1d6961.wasm sha256:b15bc62b1a632e4166eeae22e83d8eed6bcde89d62bebc49401745243fb7b331 20618 kind=1 cid=clo-9c90f7c4da1d6961 capc=2 argc=2 arity=68
+module clo-9c90f7c4da1d6961 clo-9c90f7c4da1d6961.wasm sha256:29d9f038dd366b0f2c49c85f76daa4bac1ac32555dfc258b0452243a225f0727 12973 kind=1 cid=clo-9c90f7c4da1d6961 capc=2 argc=2 arity=68
 leaf clo-9c90f7c4da1d6961 0 "eve.map/NIL_OFFSET"
 leaf clo-9c90f7c4da1d6961 1 "lookup-value"
-leaf clo-9c90f7c4da1d6961 2 "vs.core/num-not-equals"
-leaf clo-9c90f7c4da1d6961 3 "eve.map/NODE_TYPE_BITMAP"
-leaf clo-9c90f7c4da1d6961 4 "number?"
-leaf clo-9c90f7c4da1d6961 5 "vs.core/rt-lng-bits"
-leaf clo-9c90f7c4da1d6961 6 "vs.core/num-mul"
-leaf clo-9c90f7c4da1d6961 7 "vs.core/num-add"
-leaf clo-9c90f7c4da1d6961 8 "mmap/u8"
-leaf clo-9c90f7c4da1d6961 9 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf clo-9c90f7c4da1d6961 10 "=="
-leaf clo-9c90f7c4da1d6961 11 "mmap/load-i32"
-leaf clo-9c90f7c4da1d6961 12 "mmap/i32"
-leaf clo-9c90f7c4da1d6961 13 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-9c90f7c4da1d6961 14 "vs.core/num-long"
-leaf clo-9c90f7c4da1d6961 15 "vs.core/num-ulong"
-leaf clo-9c90f7c4da1d6961 16 "vs.core/num-bnot"
-leaf clo-9c90f7c4da1d6961 17 "eve.map/NODE_HEADER_SIZE"
-leaf clo-9c90f7c4da1d6961 18 "vs.core/num-dec"
-leaf clo-9c90f7c4da1d6961 19 "vs.core/num-sub"
+leaf clo-9c90f7c4da1d6961 2 "vs.core/rt-lng-bits"
+leaf clo-9c90f7c4da1d6961 3 "vs.core/num-not-equals"
+leaf clo-9c90f7c4da1d6961 4 "eve.map/NODE_TYPE_BITMAP"
+leaf clo-9c90f7c4da1d6961 5 "number?"
+leaf clo-9c90f7c4da1d6961 6 "mmap/u8"
+leaf clo-9c90f7c4da1d6961 7 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-9c90f7c4da1d6961 8 "=="
+leaf clo-9c90f7c4da1d6961 9 "mmap/load-i32"
+leaf clo-9c90f7c4da1d6961 10 "mmap/i32"
+leaf clo-9c90f7c4da1d6961 11 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-9c90f7c4da1d6961 12 "vs.core/num-long"
+leaf clo-9c90f7c4da1d6961 13 "eve.map/NODE_HEADER_SIZE"
+leaf clo-9c90f7c4da1d6961 14 "vs.core/num-add"
+leaf clo-9c90f7c4da1d6961 15 "vs.core/num-bnot"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

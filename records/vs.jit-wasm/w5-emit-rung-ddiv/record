@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-rung-ddiv
+source src/vs/jit_wasm.vs
+span sha256:8a893d19526ad29cb811bcfc36136ff85564a07af64699632330a7f07a58e027 516
+module fn fn.wasm sha256:dee0fd2514b6f4590388f3eb2a35115d93b8fbe15f92056303c57d89383de0d1 991 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.jit-wasm/w5-emit-rung-dbl-door"
+leaf fn 4 "vs.jit-wasm/w5-emit-rung"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-op
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-ddiv" ["mb" "node" "env"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "b" [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 1]] [9 :let "ca" [10 :call "vs.jit-wasm/w5-rung-mt" [11 :var "a"] [12 :var "env"]] [13 :let "cb" [14 :call "vs.jit-wasm/w5-rung-mt" [15 :var "b"] [16 :var "env"]] [17 :any "op do"]]]]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

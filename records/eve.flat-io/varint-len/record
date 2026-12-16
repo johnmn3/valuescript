@@ -3,7 +3,7 @@ name eve.flat-io/varint-len
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:55931037195dd705859ec018c8292222b27ebe508a9e85c0ec70b86646e801ca 102
 module meta meta.wasm sha256:b85833b431125d39da6202123c5a15925bbbf17a6e4439a51052c8eb109b6784 736 kind=0
-module fn fn.wasm sha256:5afe5378c0d57dafe03cf3864a7efadeff328a59cd5d3c295368ba65cf848732 1262 kind=1 arity=65
+module fn fn.wasm sha256:a16827f76d675410c20a1470c79a4a2d33acf231852f752fba025fe2b9f84836 1111 kind=1 arity=65
 leaf meta 0 "eve.flat-io/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,8 +19,10 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-bnot"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/varint-len" ["v"] [1 :loop [["v'1" [2 :var "v"]] ["n" [3 :const 1]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "v'1"] [7 :const 128]] [8 :var "n"] [9 :recur [10 :any "no-axiom vs.core/num-ushr"] [11 :op "inc" ["raw"] [12 :var "n"]]]]]]
+cost none :any 10
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

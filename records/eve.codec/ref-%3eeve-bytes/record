@@ -3,7 +3,7 @@ name eve.codec/ref->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:368acb6c7327856fc5fbeea04a94c38ba25068a934ea5fa2ace34f7a4b052862 375
 module meta meta.wasm sha256:7bab9ee8acb647506806e718f5ecf11a14374c1b7bd1838bf45a8835cb20a748 978 kind=0
-module fn fn.wasm sha256:83a1c969600b8bed2afc98734add9face424d379a2dd337151e441dd6b5bc8cc 4136 kind=1 arity=65
+module fn fn.wasm sha256:46d1bec75eb289b5fb68b4eee153a023988ad9304c219c6a649e2c490fc7d552 3511 kind=1 arity=65
 leaf meta 0 "eve.codec/ref->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,11 +53,13 @@ leaf fn 27 "vs.core/rt-get-door"
 leaf fn 28 "vs.core/prog--get--2"
 leaf fn 29 "vs.core/num-long"
 leaf fn 30 "vs.core/rt-lng-bits"
-leaf fn 31 "vs.core/num-add"
 inline eve.codec/put-i32-le!
 inline eve.codec/tagged
 inline eve.deftype-proto.serialize/ref-realm
 inline eve.deftype-proto.serialize/refuse-reference!
 inline eve.deftype-proto.serialize/shared-domain?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/ref->eve-bytes" ["v"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,9 +1,9 @@
-clojure.string/join
-cons
 get
-keys
-map
-sort
 str
+vs.cost.infer/m-keys
 vs.cost.infer/rat-text
+vs.cost.infer/v-cat
+vs.cost.infer/v-join
+vs.cost.infer/v-map
+vs.cost.infer/v-sort
 vs.macros/defn-core

@@ -28,5 +28,8 @@ leaf fn 21 "values-equal"
 inline vs.analyzer/ty-prelude-scheme
 inline vs.analyzer/ty-starts?
 inline vs.analyzer/ty-term
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-prelude-term" ["name"] [1 :let "s" [2 :call "vs.analyzer/ty-prelude-scheme" [3 :var "name"]] [4 :if [5 :any "no-axiom some?"] [6 :call "vs.analyzer/ty-term" [7 :var "s"]] [8 :if [9 :call "vs.analyzer/ty-starts?" [10 :var "name"] [11 :const :other]] [12 :let "s2" [13 :call "vs.analyzer/ty-prelude-scheme" [14 :any "no-axiom subs"]] [15 :if [16 :any "no-axiom some?"] [17 :call "vs.analyzer/ty-term" [18 :var "s2"]] [19 :const nil]]] [20 :const nil]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

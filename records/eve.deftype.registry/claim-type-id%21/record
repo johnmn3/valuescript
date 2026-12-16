@@ -3,7 +3,7 @@ name eve.deftype.registry/claim-type-id!
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:3fa83ec6db47a308312ac861c90d49c3b34eb2bce4f56921bdbf6d9360cc1c41 539
 module meta meta.wasm sha256:fbaef9774c3f2096e4bac12de33988234502ad71cb7799f235a9a9bfed060c75 938 kind=0
-module fn fn.wasm sha256:76d9701a5fef4513a243fb1df331c653bac546a67754b1db3a251c104dad2c19 2714 kind=1 arity=65
+module fn fn.wasm sha256:393bcd19f532ccb83a02ac68907ad0b666bac5df106d040d8432204a03641e02 2980 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/claim-type-id!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,5 +52,8 @@ leaf fn 27 "ex-info"
 leaf fn 28 "throw-error"
 inline eve.deftype.registry/name-hash-of
 inline eve.deftype.registry/type-id-of
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype.registry/claim-type-id!" ["type-key"] [1 :let "id" [2 :any "vector-items"] [3 :let "holder" [4 :let "c__gdf1814779648_1" [5 :any "no-axiom swap!"] [6 :let "k__gdf1814779648_1" [7 :var "id"] [8 :let "r__gdf1814779648_1" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf1814779648_1"]]]]] [14 :any "op do"]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

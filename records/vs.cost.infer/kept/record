@@ -1,11 +1,11 @@
 vs-record 1
 name vs.cost.infer/kept
 source src/vs/cost/infer.vs
-span sha256:dee971b733636206c82815ef0efa1ac0d568e7a7edc7c63f580890c8addfb971 1208
-module fn fn.wasm sha256:ba94888f35a5112e5f964f67e01562325f03017770a37fa7bbd7b77dd6e78a45 3057 kind=1
+span sha256:d1f05b1c181e9517ef8da6b9703b1871512b1babc439b60d2bbea0d4cb4da132 1205
+module fn fn.wasm sha256:31441334d6b4767ee1e70a297e65eb37f5b448f3ab84aae0060a0c2bc9fe1a7c 3558 kind=1
 module clo-711cb87d189cb818 clo-711cb87d189cb818.wasm sha256:b00fbbb7dfb06a9f36a99c716955c486a14eda4b26eba8d50531da2fcc16c5aa 815 kind=1 cid=clo-711cb87d189cb818 capc=3 argc=2
-module clo-2c06555fd161a3b1 clo-2c06555fd161a3b1.wasm sha256:973ebb16651b3662ee8eb8c6ab6e248d8d7e1c8506eb8217d843ee14f8c47ce2 720 kind=1 cid=clo-2c06555fd161a3b1 capc=3 argc=2
-module clo-1c8084cd2e703e79 clo-1c8084cd2e703e79.wasm sha256:e374c815fcb4eb44284295af90e9432d091215548401f95c4084647e60431b2a 558 kind=1 cid=clo-1c8084cd2e703e79 capc=2 argc=1
+module clo-2c06555fd161a3b1 clo-2c06555fd161a3b1.wasm sha256:4d6b66fbd5e687c14fd8586e92d7317b66796e46e50e309e8a2b085d417960f1 588 kind=1 cid=clo-2c06555fd161a3b1 capc=3 argc=2
+module clo-469eeb3f60b04a1f clo-469eeb3f60b04a1f.wasm sha256:8294787b44d62a5b9814c78bc3fc32e7e8705fe5126fb117de874644b0817f59 577 kind=1 cid=clo-469eeb3f60b04a1f capc=2 argc=2
 module clo-e43d05f783724732 clo-e43d05f783724732.wasm sha256:49569bea4f883188ef96091eb4495115f7228b2582671efa62f8b7230414820c 383 kind=1 cid=clo-e43d05f783724732 capc=2 argc=1
 leaf fn 0 "nth"
 leaf fn 1 "clo-711cb87d189cb818"
@@ -15,56 +15,58 @@ leaf fn 4 "\x02:recur"
 leaf fn 5 "vs.cost.infer/zero"
 leaf fn 6 "lookup-value"
 leaf fn 7 "\x02:var"
-leaf fn 8 "contains?"
+leaf fn 8 "\x02:vs.cost.infer/absent"
 leaf fn 9 "get"
-leaf fn 10 "\x02:params"
-leaf fn 11 "\x02:let"
-leaf fn 12 "vs.cost.infer/kept"
-leaf fn 13 "assoc"
-leaf fn 14 "\x02:loop"
-leaf fn 15 "clo-1c8084cd2e703e79"
-leaf fn 16 "map"
-leaf fn 17 "into"
-leaf fn 18 "\x02:if"
-leaf fn 19 "vs.cost.infer/lf-max"
-leaf fn 20 "\x02:op"
-leaf fn 21 "\x02:axioms"
-leaf fn 22 "vs.core/rt-vec-lit"
-leaf fn 23 "\x02:kept"
-leaf fn 24 "\x02:holds"
-leaf fn 25 "vs.cost.infer/q"
-leaf fn 26 "vs.core/rt-kvmap-own"
-leaf fn 27 "vs.cost.infer/lf"
-leaf fn 28 "drop"
-leaf fn 29 "\x02:call"
-leaf fn 30 "\x02:self"
-leaf fn 31 "values-not-equal"
-leaf fn 32 "\x02:callees"
-leaf fn 33 "kept"
-leaf fn 34 "first"
-leaf fn 35 "clo-e43d05f783724732"
-leaf fn 36 "vs.cost.infer/callee"
+leaf fn 10 "values-not-equal"
+leaf fn 11 "\x02:params"
+leaf fn 12 "vs.cost.infer/in?"
+leaf fn 13 "\x02:let"
+leaf fn 14 "vs.cost.infer/kept"
+leaf fn 15 "assoc"
+leaf fn 16 "\x02:loop"
+leaf fn 17 "clo-469eeb3f60b04a1f"
+leaf fn 18 "reduce"
+leaf fn 19 "\x02:if"
+leaf fn 20 "vs.cost.infer/lf-max"
+leaf fn 21 "\x02:op"
+leaf fn 22 "\x02:axioms"
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 "\x02:kept"
+leaf fn 25 "\x02:holds"
+leaf fn 26 "vs.cost.infer/q"
+leaf fn 27 "vs.core/rt-kvmap-own"
+leaf fn 28 "vs.cost.infer/lf"
+leaf fn 29 "count"
+leaf fn 30 "conj"
+leaf fn 31 "vs.core/rt-supersede"
+leaf fn 32 "\x02:call"
+leaf fn 33 "\x02:self"
+leaf fn 34 "\x02:callees"
+leaf fn 35 "kept"
+leaf fn 36 "first"
+leaf fn 37 "clo-e43d05f783724732"
+leaf fn 38 "vs.cost.infer/v-map"
+leaf fn 39 "vs.cost.infer/callee"
 leaf clo-711cb87d189cb818 0 "clo-2c06555fd161a3b1"
 leaf clo-711cb87d189cb818 1 "reduce"
 leaf clo-711cb87d189cb818 2 "vs.cost.infer/lf<="
 leaf clo-2c06555fd161a3b1 0 "vs.cost.infer/kept"
-leaf clo-2c06555fd161a3b1 1 "\x02:const"
-leaf clo-2c06555fd161a3b1 2 "get"
-leaf clo-2c06555fd161a3b1 3 "vs.cost.infer/r+"
-leaf clo-2c06555fd161a3b1 4 "make-fn-value"
-leaf clo-2c06555fd161a3b1 5 "\x02:coef"
-leaf clo-2c06555fd161a3b1 6 "merge-with"
-leaf clo-2c06555fd161a3b1 7 "vs.cost.infer/lf"
-leaf clo-1c8084cd2e703e79 0 "nth"
-leaf clo-1c8084cd2e703e79 1 "\x02:raws"
-leaf clo-1c8084cd2e703e79 2 "get"
-leaf clo-1c8084cd2e703e79 3 "contains?"
-leaf clo-1c8084cd2e703e79 4 "vs.cost.infer/zero"
-leaf clo-1c8084cd2e703e79 5 "lookup-value"
+leaf clo-2c06555fd161a3b1 1 "vs.cost.infer/lf+"
+leaf clo-469eeb3f60b04a1f 0 "nth"
+leaf clo-469eeb3f60b04a1f 1 "\x02:raws"
+leaf clo-469eeb3f60b04a1f 2 "get"
+leaf clo-469eeb3f60b04a1f 3 "vs.cost.infer/in?"
+leaf clo-469eeb3f60b04a1f 4 "vs.cost.infer/zero"
+leaf clo-469eeb3f60b04a1f 5 "lookup-value"
+leaf clo-469eeb3f60b04a1f 6 "assoc"
 leaf clo-e43d05f783724732 0 "\x02:params"
 leaf clo-e43d05f783724732 1 "get"
 leaf clo-e43d05f783724732 2 "vs.cost.infer/sized"
 inline vs.cost.infer/capped
-inline vs.cost.infer/lf+
+inline vs.cost.infer/m-has?
+inline vs.cost.infer/v-from
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/kept" ["ctx" "sh" "all" "n"] [1 :let "vec__0" [2 :var "n"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "c" [12 :any "no-axiom clojure.core/nth"] [13 :let "with" [14 :fn []] [15 :let "case__0" [16 :var "k"] [17 :if [18 :let "or__0" [19 :any "no-axiom ="] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom ="]]] [24 :any "op var"] [25 :if [26 :any "no-axiom ="] [27 :if [28 :call "vs.cost.infer/m-has?" [29 :var "sh"] [30 :var "a"]] [31 :any "no-axiom get"] [32 :if [33 :call "vs.cost.infer/in?" [34 :any "no-axiom get"] [35 :var "a"]] [36 :any "op var"] [37 :var "all"]]] [38 :if [39 :any "no-axiom ="] [40 :call "vs.cost.infer/kept" [41 :var "ctx"] [42 :any "no-axiom assoc"] [43 :var "all"] [44 :var "c"]] [45 :if [46 :any "no-axiom ="] [47 :call "vs.cost.infer/kept" [48 :var "ctx"] [49 :any "no-axiom reduce"] [50 :var "all"] [51 :var "b"]] [52 :if [53 :any "no-axiom ="] [54 :let "x" [55 :call "vs.cost.infer/kept" [56 :var "ctx"] [57 :var "sh"] [58 :var "all"] [59 :var "b"]] [60 :let "y" [61 :call "vs.cost.infer/kept" [62 :var "ctx"] [63 :var "sh"] [64 :var "all"] [65 :var "c"]] [66 :if [67 :let "and__0" [68 :var "x"] [69 :if [70 :var "and__0"] [71 :var "y"] [72 :var "and__0"]]] [73 :call "vs.cost.infer/lf-max" [74 :var "x"] [75 :var "y"]] [76 :const nil]]]] [77 :if [78 :any "no-axiom ="] [79 :let "r" [80 :any "no-axiom get"] [81 :if [82 :let "or__0'1" [83 :any "no-axiom nil?"] [84 :if [85 :var "or__0'1"] [86 :var "or__0'1"] [87 :any "no-axiom nil?"]]] [88 :var "all"] [89 :if [90 :any "no-axiom get"] [91 :any "op call"] [92 :call "vs.cost.infer/lf" [93 :call "vs.cost.infer/q" [94 :any "no-axiom get"]] [95 :any "no-axiom vs.core/rt-kvmap-own"]]]]] [96 :if [97 :any "no-axiom ="] [98 :let "f" [99 :if [100 :any "no-axiom not="] [101 :any "no-axiom get"] [102 :const nil]] [103 :let "xs" [104 :call "vs.cost.infer/v-from" [105 :var "n"] [106 :const 3]] [107 :if [108 :var "f"] [109 :any "op call"] [110 :var "all"]]]] [111 :var "all"]]]]]]]]]]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

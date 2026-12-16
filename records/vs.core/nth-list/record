@@ -10,5 +10,8 @@ leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.core/coll-nth-oob"
 leaf fn 5 "vs.core/num-double"
 leaf fn 6 "aget"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/nth-list" ["coll" "idx" "not-found"] [1 :let "arr" [2 :any "no-axiom vs.core/__vs-listSeqArm"] [3 :let "c" [4 :any "no-axiom alength"] [5 :if [6 :let "or__0" [7 :any "no-axiom <"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom >="]]] [12 :if [13 :any "no-axiom nil?"] [14 :any "no-axiom vs.core/coll-nth-oob"] [15 :var "not-found"]] [16 :any "no-axiom aget"]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,48 +1,25 @@
 vs-record 1
 name vs.analyzer/ty-sccs
 source src/vs/analyzer.vs
-span sha256:4779366d91400e840b058ad4410c3dfa78d39f0b58dac5640dda17cf4df77df4 1170
-module fn fn.wasm sha256:2537729c09f3fe71cb31dbfbab2388bdf9c0a4797b3c10e582436974b3410244 1527 kind=1
-module clo-8c732f3e639af7ce clo-8c732f3e639af7ce.wasm sha256:848ef77639aaa8c148cc5b3ef1fa21b46593a4a7ed8cd11c5bb5114ed766660c 2966 kind=1 cid=clo-8c732f3e639af7ce capc=1 argc=1
-module clo-5998f5551bd16bf4 clo-5998f5551bd16bf4.wasm sha256:985757e127bea1bcca8711118c051fe197c349190ea04193c49bce5a42f12e85 400 kind=1 cid=clo-5998f5551bd16bf4 capc=0 argc=1
-leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "atom"
-leaf fn 2 "vector"
-leaf fn 3 "conj"
-leaf fn 4 "identity"
-leaf fn 5 "clo-8c732f3e639af7ce"
-leaf fn 6 "vs.core/rt-kvec?"
-leaf fn 7 "count"
-leaf fn 8 "seq"
-leaf fn 9 "first"
+span sha256:c1c7c7eb5669660efb5ddc7a3e13af15e031976460562e3d2c698086629d0072 389
+module fn fn.wasm sha256:f6d660bdd33c41368cdb589d6a879e565a37c48cfc61d4e4277098fd0179333f 929 kind=1
+leaf fn 0 "\x02:index"
+leaf fn 1 "\x02:low"
+leaf fn 2 "\x02:stack"
+leaf fn 3 "\x02:on"
+leaf fn 4 "\x02:out"
+leaf fn 5 "\x02:ctr"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "zipmap"
+leaf fn 8 "atom"
+leaf fn 9 "count"
 leaf fn 10 "nth"
 leaf fn 11 "deref"
 leaf fn 12 "get"
-leaf fn 13 "next"
-leaf clo-8c732f3e639af7ce 0 "vs.core/rt-win-open"
-leaf clo-8c732f3e639af7ce 1 "vs.core/rt-win-q1"
-leaf clo-8c732f3e639af7ce 2 "vs.core/rt-win-q2"
-leaf clo-8c732f3e639af7ce 3 "nth"
-leaf clo-8c732f3e639af7ce 4 "assoc"
-leaf clo-8c732f3e639af7ce 5 "lookup-value"
-leaf clo-8c732f3e639af7ce 6 "deref"
-leaf clo-8c732f3e639af7ce 7 "vs.core/prog-h-state-swap-stmt4"
-leaf clo-8c732f3e639af7ce 8 "clo-5998f5551bd16bf4"
-leaf clo-8c732f3e639af7ce 9 "vs.core/prog-h-state-swap-stmt2"
-leaf clo-8c732f3e639af7ce 10 "conj"
-leaf clo-8c732f3e639af7ce 11 "vs.core/prog-h-state-swap-stmt3"
-leaf clo-8c732f3e639af7ce 12 "get"
-leaf clo-8c732f3e639af7ce 13 "vs.core/rt-kvec?"
-leaf clo-8c732f3e639af7ce 14 "count"
-leaf clo-8c732f3e639af7ce 15 "seq"
-leaf clo-8c732f3e639af7ce 16 "first"
-leaf clo-8c732f3e639af7ce 17 "clo-8c732f3e639af7ce"
-leaf clo-8c732f3e639af7ce 18 "min"
-leaf clo-8c732f3e639af7ce 19 "swap!"
-leaf clo-8c732f3e639af7ce 20 "next"
-leaf clo-8c732f3e639af7ce 21 "values-equal"
-leaf clo-8c732f3e639af7ce 22 "vs.core/rt-supersede"
-leaf clo-8c732f3e639af7ce 23 "reset!"
-inline vs.analyzer/ty-take
+leaf fn 13 "vs.analyzer/ty-scc-visit!"
+inline vs.analyzer/ty-scc-get
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-sccs" ["nodes" "edges"] [1 :let "st" [2 :any "no-axiom atom"] [3 :any "op do"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

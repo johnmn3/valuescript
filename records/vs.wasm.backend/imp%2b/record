@@ -5,5 +5,8 @@ span sha256:6cd2dc32b397070b3e5da6a4010877835df362aa43c2ae03bda380b23d3ef7ec 126
 module fn fn.wasm sha256:de9692d7d22f58e1bb473f316f92cd3ba60ef744f8bb80c457300ee520e4bb38 396 kind=1
 leaf fn 0 "vs.compiler-utils/dsl-list3"
 leaf fn 1 "vs.compiler-utils/acc+"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/imp+" ["a" "m" "n" "t"] [1 :call "vs.compiler-utils/acc+" [2 :var "a"] [3 :call "vs.compiler-utils/dsl-list3" [4 :var "m"] [5 :var "n"] [6 :var "t"]]]]
+cost none :callee 3
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

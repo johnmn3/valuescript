@@ -6,5 +6,8 @@ module fn fn.wasm sha256:96335c91aac2257d51d24c21d80d5f6ef81b1e647c4fd116f4bcecf
 leaf fn 0 "\x01wasm\x00+"
 leaf fn 1 "vs.compiler-utils/dsl-list3"
 leaf fn 2 "\x01wasm\x00*"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/elem-addr-form" ["base" "k" "idx" "stride"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list3" [4 :any "op quote"] [5 :var "base"] [6 :var "k"]] [7 :call "vs.compiler-utils/dsl-list3" [8 :any "op quote"] [9 :var "idx"] [10 :var "stride"]]]]
+cost none :any 2
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

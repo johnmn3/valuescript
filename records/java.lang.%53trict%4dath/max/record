@@ -19,5 +19,8 @@ leaf fn 12 "vs.core/num-float?"
 leaf fn 13 "NaN?"
 leaf fn 14 "values-equal"
 leaf fn 15 "vs.core/rt-dbl"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.StrictMath/max" ["a" "b"] [1 :if [2 :any "no-axiom not"] [3 :call "java.lang.StrictMath/-nomatch!" [4 :const :other] [5 :const 2]] [6 :if [7 :let "or__0" [8 :any "no-axiom vs.core/num-float?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom vs.core/num-float?"]]] [13 :call "java.lang.StrictMath/-dbl" [14 :call "java.lang.StrictMath/-dmax" [15 :var "a"] [16 :var "b"]]] [17 :if [18 :any "no-axiom >="] [19 :var "a"] [20 :var "b"]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

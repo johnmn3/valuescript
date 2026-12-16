@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-c9-small?
 source src/vs/core.vs
 span sha256:79be906800d6fd4b1ae85dffeeb174d5575ccf6853397f403297e982a9a172e6 233
-module fn fn.wasm sha256:52f45f25751386ac4f3aaf4d29211aa5478c4918bf6886147dafb2cf41cc418e 1612 kind=1
+module fn fn.wasm sha256:b52b0b3ce4e92105f3673ae3523024fc5c4d43f4b528718d4eea918d6a2f207c 1620 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nkind"
 leaf fn 2 "values-equal"
@@ -10,5 +10,8 @@ leaf fn 3 "vs.core/prog-h-c9-lim52"
 leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/prog-h-c9-nlim52"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-c9-small?" ["x" "b"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "x"] [8 :if [9 :any "no-axiom ="] [10 :const 67108864] [11 :any "op var"]]] [12 :op "<" ["raw" "raw"] [13 :if [14 :any "no-axiom ="] [15 :const -67108864] [16 :any "op var"]] [17 :var "x"]] [18 :const :other]] [19 :const :other]] [20 :const :other]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

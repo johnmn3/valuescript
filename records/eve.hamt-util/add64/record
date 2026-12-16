@@ -3,7 +3,7 @@ name eve.hamt-util/add64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:0cf510d4c3d60d38fee4140d4bad2c6f04d85edc8ef8da9aea571338e548fc80 199
 module meta meta.wasm sha256:be7ab3206d4e638e333462e0f22404b6737fd6ceb39309a10b6881710d0e6be4 847 kind=0
-module fn fn.wasm sha256:af184194acfc9fe21b10bbb46f56829c69985c77defcbaef484577d4edd7b7b3 1008 kind=1 arity=66
+module fn fn.wasm sha256:164ed994d1aed006860baa6c8c1c9cfe2667b03a26749eadd1dc47320d513cc7 1016 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/add64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,8 @@ leaf fn 2 "eve.hamt-util/u32-range"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-ge"
 leaf fn 5 "vs.core/num-sub"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/add64" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "ah" [4 :any "no-axiom clojure.core/nth"] [5 :let "al" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "bh" [10 :any "no-axiom clojure.core/nth"] [11 :let "bl" [12 :any "no-axiom clojure.core/nth"] [13 :let "lo" [14 :op "+" ["raw" "raw"] [15 :var "al"] [16 :var "bl"]] [17 :let "hi" [18 :op "+" ["raw" "raw" "raw"] [19 :var "ah"] [20 :var "bh"] [21 :if [22 :any "no-axiom vs.core/num-ge"] [23 :const 1] [24 :const 0]]] [25 :any "vector-items"]]]]]]]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

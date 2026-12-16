@@ -2,7 +2,7 @@ vs-record 1
 name clo-0a151a6ec6152559
 source vendor/eve/src/eve/read_region.cljc
 span sha256:d2065445efeb4d69736bfe269e685c3861f24ee3dd3a004d5ed42a6b53949a54 493
-module clo-0a151a6ec6152559 clo-0a151a6ec6152559.wasm sha256:7e3f39687bd953907509fa75d493e7579f907e1bb35842e969142b31a3ef647b 1832 kind=1 cid=clo-0a151a6ec6152559 capc=1 argc=0 arity=65
+module clo-0a151a6ec6152559 clo-0a151a6ec6152559.wasm sha256:5460e7541e1f08389e7ac23bf1f08662130e061e5c55fc8c6e36d80b11a9c66a 1615 kind=1 cid=clo-0a151a6ec6152559 capc=1 argc=0 arity=65
 leaf clo-0a151a6ec6152559 0 "\x02:held"
 leaf clo-0a151a6ec6152559 1 "vs.core/rt-get-door"
 leaf clo-0a151a6ec6152559 2 "vs.core/prog--get--2"
@@ -18,6 +18,5 @@ leaf clo-0a151a6ec6152559 11 "vs.core/rt-nth-door"
 leaf clo-0a151a6ec6152559 12 "vs.core/prog--nth--2"
 leaf clo-0a151a6ec6152559 13 "nth"
 leaf clo-0a151a6ec6152559 14 "next"
-leaf clo-0a151a6ec6152559 15 "vs.core/num-add"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

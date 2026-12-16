@@ -3,7 +3,7 @@ name eve.thread.cell/wait-wake!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:c1cf5e66d07a6725e1b29e18cb687ffd993135abd7e388ad375eaeaeed460198 453
 module meta meta.wasm sha256:2471019225ec7c33bbdb871a74d695c46c553f9e4532a8174830a8b84484bba4 914 kind=0
-module fn fn.wasm sha256:09595891c4b5ae5413e8783af5e85541b144b27612eb81ca7edff0ff30abf37b 2494 kind=1 arity=66
+module fn fn.wasm sha256:11a7f46bc428d45978007d9430f2019770f8cff326eef306884206749b5513da 2502 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/wait-wake!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,5 +33,8 @@ leaf fn 7 "\x02:eve.thread/timeout"
 leaf fn 8 "identical?"
 leaf fn 9 "eve.thread.cell/handle!"
 inline eve.thread.cell/now
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/wait-wake!" ["id" "deadline"] [1 :loop [] [2 :if [3 :call "eve.thread.cell/take-woken!" [4 :var "id"]] [5 :const :other] [6 :let "left" [7 :if [8 :var "deadline"] [9 :op "-" ["raw" "raw"] [10 :var "deadline"] [11 :call "eve.thread.cell/now"]] [12 :const nil]] [13 :if [14 :let "and__0" [15 :var "left"] [16 :if [17 :var "and__0"] [18 :any "no-axiom vs.core/num-le"] [19 :var "and__0"]]] [20 :const :other] [21 :let "m" [22 :call "eve.thread-host/receive!" [23 :if [24 :var "left"] [25 :var "left"] [26 :const -1]]] [27 :if [28 :any "no-axiom clojure.core/identical?"] [29 :recur] [30 :any "op do"]]]]]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

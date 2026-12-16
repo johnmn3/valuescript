@@ -3,7 +3,7 @@ name eve.flat.chunk/rep-symbols
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69eee2d2bf516b8e0283fe9c73a644e56dab79108992398b59cd5f96beac6be6 546
 module meta meta.wasm sha256:3e93b962ac46a36943e91456d32810117cf961f9507632f0f9d2918d60b10041 898 kind=0
-module fn fn.wasm sha256:ac6b33f3cb00b7365b9d7b22475fa6f534c854085761b5079bec3019057c63ed 2250 kind=1 arity=66
+module fn fn.wasm sha256:f9c8c7b7e3837e369c055f1a2f6b79128977a14813560ec996e3a8b56c99ef79 2258 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/rep-symbols"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,5 +50,8 @@ leaf fn 23 "clo-b625256f5da78eba"
 leaf fn 24 "eve.flat.chunk/BytesVal"
 leaf fn 25 "coll?"
 leaf fn 26 "clo-bc547dcb95d6d583"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/rep-symbols" ["rep" "acc"] [1 :if [2 :let "or__0" [3 :any "no-axiom keyword?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom symbol?"]]] [8 :any "conj-receiver"] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :call "eve.flat.chunk/rep-symbols" [12 :any "no-axiom vs.core/rt-field"] [13 :call "eve.flat.chunk/rep-symbols" [14 :any "no-axiom vs.core/rt-field"] [15 :var "acc"]]] [16 :if [17 :any "no-axiom vs.core/num-equals"] [18 :any "no-axiom reduce"] [19 :if [20 :any "no-axiom map?"] [21 :any "no-axiom reduce"] [22 :if [23 :any "no-axiom vs.core/num-equals"] [24 :var "acc"] [25 :if [26 :any "no-axiom coll?"] [27 :any "no-axiom reduce"] [28 :var "acc"]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

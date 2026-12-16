@@ -3,7 +3,7 @@ name eve.flat.chunk/scalar-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ce69a5b1450ec582a0e3a77d8eb1d2b7ab620bdfaf1cf3ec3f2891e59532bc9c 563
 module meta meta.wasm sha256:ff77b8d92ad45a2894428694bbae3fa6c1fafeec28bdad6e16d3f16e63148171 901 kind=0
-module fn fn.wasm sha256:4a84734cbfe3e47f20a8e45c62ab4e19bb4cd2aace3ef95b3ff4ef082fbe9002 6436 kind=1 arity=66
+module fn fn.wasm sha256:4a398108383987479ebd5370a27a1c788708311857ec2ccbbeced6cf2028af9e 7112 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/scalar-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,32 +26,32 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "binary-ubyte"
 leaf fn 1 "=="
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-inc"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "nth"
-leaf fn 8 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn 12 "\x02:type"
-leaf fn 13 "\x02:eve/no-bin"
-leaf fn 14 "zipmap"
-leaf fn 15 "ex-info"
-leaf fn 16 "throw-error"
-leaf fn 17 "\x02:view-bytes"
-leaf fn 18 "vs.core/rt-get-door"
-leaf fn 19 "vs.core/prog--get--2"
-leaf fn 20 "eve.flat.chunk/scalar-len"
-leaf fn 21 "byte-array"
-leaf fn 22 "eve.flat.chunk/MAGIC"
-leaf fn 23 "vs.core/rt-scope-open-mark"
-leaf fn 24 "vs.core/num-double"
-leaf fn 25 "aget"
-leaf fn 26 "aset"
-leaf fn 27 "vs.core/rt-drop-own"
-leaf fn 28 "eve.codec/eve-bytes->value"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "nth"
+leaf fn 6 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 10 "\x02:type"
+leaf fn 11 "\x02:eve/no-bin"
+leaf fn 12 "zipmap"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "\x02:view-bytes"
+leaf fn 16 "vs.core/rt-get-door"
+leaf fn 17 "vs.core/prog--get--2"
+leaf fn 18 "eve.flat.chunk/scalar-len"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "byte-array"
+leaf fn 21 "eve.flat.chunk/MAGIC"
+leaf fn 22 "vs.core/rt-scope-open-mark"
+leaf fn 23 "vs.core/num-double"
+leaf fn 24 "aget"
+leaf fn 25 "aset"
+leaf fn 26 "vs.core/rt-drop-own"
+leaf fn 27 "eve.codec/eve-bytes->value"
+leaf fn 28 "vs.core/num-inc"
 inline eve.codec/decode
 inline eve.deftype-proto.serialize/bin-view
 inline eve.encoding/arraycopy
@@ -59,5 +59,8 @@ inline eve.encoding/make-bytes
 inline eve.flat-io/chunk-bytes
 inline eve.flat-io/u8
 inline eve.flat-io/varint
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/scalar-at" ["b" "i"] [1 :let "t" [2 :call "eve.flat-io/u8" [3 :var "b"] [4 :var "i"]] [5 :if [6 :any "no-axiom =="] [7 :const nil] [8 :if [9 :any "no-axiom =="] [10 :let "vec__0" [11 :call "eve.flat-io/varint" [12 :var "b"] [13 :op "inc" ["box"] [14 :var "i"]]] [15 :let "n" [16 :any "no-axiom clojure.core/nth"] [17 :let "p" [18 :any "no-axiom clojure.core/nth"] [19 :call "eve.deftype-proto.serialize/bin-view" [20 :call "eve.flat-io/chunk-bytes" [21 :var "b"]] [22 :var "p"] [23 :var "n"]]]]] [24 :let "n'1" [25 :call "eve.flat.chunk/scalar-len" [26 :var "b"] [27 :var "i"]] [28 :let "bs" [29 :call "eve.encoding/make-bytes" [30 :op "+" ["box" "box"] [31 :const 2] [32 :var "n'1"]]] [33 :any "op do"]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

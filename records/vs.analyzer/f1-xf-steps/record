@@ -13,5 +13,8 @@ leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-vector"
 leaf fn 8 "vs.analyzer/accumulator-2"
 leaf fn 9 "vs.analyzer/accumulator-1"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-xf-steps" ["xf" "locals" "ns"] [1 :let "one" [2 :call "vs.analyzer/f1-step-kind-x" [3 :var "xf"] [4 :const 2] [5 :var "locals"] [6 :var "ns"]] [7 :if [8 :any "no-axiom nil?"] [9 :if [10 :if [11 :any "no-axiom form-list?"] [12 :if [13 :any "no-axiom >"] [14 :call "vs.analyzer/f1-core-head?" [15 :any "no-axiom form-nth"] [16 :const :other] [17 :var "locals"] [18 :var "ns"]] [19 :const :other]] [20 :const :other]] [21 :let "nx" [22 :any "no-axiom form-count"] [23 :loop [["i" [24 :const 1]] ["ks" [25 :call "vs.analyzer/reader-accum-new"]] ["gs" [26 :call "vs.analyzer/reader-accum-new"]]] [27 :if [28 :any "no-axiom <"] [29 :let "kd" [30 :call "vs.analyzer/f1-step-kind-x" [31 :any "no-axiom form-nth"] [32 :const 2] [33 :var "locals"] [34 :var "ns"]] [35 :if [36 :any "no-axiom nil?"] [37 :const nil] [38 :recur [39 :any "no-axiom +"] [40 :call "vs.analyzer/reader-accum-push" [41 :var "ks"] [42 :var "kd"]] [43 :call "vs.analyzer/reader-accum-push" [44 :var "gs"] [45 :any "no-axiom form-nth"]]]]] [46 :call "vs.analyzer/make-vector" [47 :call "vs.analyzer/accumulator-2" [48 :call "vs.analyzer/make-vector" [49 :var "ks"]] [50 :call "vs.analyzer/make-vector" [51 :var "gs"]]]]]]] [52 :const nil]] [53 :call "vs.analyzer/make-vector" [54 :call "vs.analyzer/accumulator-2" [55 :call "vs.analyzer/make-vector" [56 :call "vs.analyzer/accumulator-1" [57 :var "one"]]] [58 :call "vs.analyzer/make-vector" [59 :call "vs.analyzer/accumulator-1" [60 :any "no-axiom form-nth"]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

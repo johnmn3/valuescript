@@ -3,5 +3,8 @@ name vs.jit-wasm/w5-rng-has-key
 source src/vs/jit_wasm.vs
 span sha256:65530f5eea1408fc082970864b8408da5f72f432b852e5db9bea4ce39659fcfd 41
 module fn fn.wasm sha256:3a2072423616400ed9862c3ab71bfb8dad236120f2fc47dc3cf53bf23a8c3124 403 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rng-has-key" ["s"] [1 :any "no-axiom -"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

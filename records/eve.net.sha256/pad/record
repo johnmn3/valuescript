@@ -3,7 +3,7 @@ name eve.net.sha256/pad
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:0557838bdbead4cc40b313d9599823b426da0d4dfddca436d3d99b2a7ab42362 306
 module meta meta.wasm sha256:88a53879fed7ac3da463033a8afea73e78d214a36d832077a6d84691f578ff98 789 kind=0
-module fn fn.wasm sha256:1627fb868d83c53f13da7e09ed19362994fb2d268f22eeb29c6d913a658d866c 2324 kind=1 arity=65
+module fn fn.wasm sha256:5e78bd4219da2270f4391a84614568b6a7b6f536ace68a86d3eb550f40066a5a 2048 kind=1 arity=65
 leaf meta 0 "eve.net.sha256/pad"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,13 +23,14 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "vs.core/num-mod"
-leaf fn 6 "vec"
-leaf fn 7 "conj"
-leaf fn 8 "repeat"
-leaf fn 9 "into"
-leaf fn 10 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "vec"
+leaf fn 5 "conj"
+leaf fn 6 "repeat"
+leaf fn 7 "into"
+leaf fn 8 "vs.core/num-quot"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.sha256/pad" ["bs"] [1 :let "n" [2 :any "count-receiver"] [3 :let "bits" [4 :op "*" ["raw" "raw"] [5 :const 8] [6 :var "n"]] [7 :let "z" [8 :any "no-axiom vs.core/num-mod"] [9 :any "no-axiom into"]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -18,5 +18,8 @@ leaf fn 11 ":nil"
 leaf fn 12 ":tuple"
 leaf fn 13 ":named"
 leaf fn 14 ":struct"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-id-t" ["t"] [1 :if [2 :any "no-axiom ="] [3 :const 242] [4 :if [5 :any "no-axiom ="] [6 :const 243] [7 :if [8 :any "no-axiom ="] [9 :const 257] [10 :if [11 :any "no-axiom ="] [12 :const 258] [13 :if [14 :any "no-axiom ="] [15 :const 259] [16 :if [17 :any "no-axiom ="] [18 :const 265] [19 :if [20 :any "no-axiom vector?"] [21 :let "h" [22 :any "no-axiom nth"] [23 :if [24 :any "no-axiom ="] [25 :if [26 :if [27 :any "no-axiom ="] [28 :let "or__0" [29 :any "no-axiom ="] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :any "no-axiom ="]]] [34 :const :other]] [35 :const 260] [36 :const 261]] [37 :if [38 :any "no-axiom ="] [39 :const 262] [40 :if [41 :any "no-axiom ="] [42 :const 263] [43 :if [44 :any "no-axiom ="] [45 :const 264] [46 :const 256]]]]]] [47 :const 256]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

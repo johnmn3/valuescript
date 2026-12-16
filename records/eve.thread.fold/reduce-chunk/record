@@ -3,7 +3,7 @@ name eve.thread.fold/reduce-chunk
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:26b8d44ad5e10b1b1cf9bb5c533d7e505303044902812da93241b82a9bb7c073 215
 module meta meta.wasm sha256:d2c1693938332eaa7c5b6eabeed68775b22c11fdda86edcb81aa797927cf485a 957 kind=0
-module fn fn.wasm sha256:8296e0a6ae35d0d09724dab06f3edb41b22154f34bb769a6b91ba58ced237224 3179 kind=1 arity=68
+module fn fn.wasm sha256:d6698e58e464dc6c056c364a7a2f976e26a6695c9c9916bab6abe7306b3a6637 3187 kind=1 arity=68
 leaf meta 0 "eve.thread.fold/reduce-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,5 +55,8 @@ leaf fn 27 "\x02:task-skew"
 leaf fn 28 "\x02:fn"
 leaf fn 29 "eve.thread.fold/reduce-items"
 inline eve.thread.fold/ref-fn
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/reduce-chunk" ["cref" "rref" "kv?" "chunk"] [1 :call "eve.thread.fold/reduce-items" [2 :var "kv?"] [3 :call "eve.thread.fold/ref-fn" [4 :var "rref"]] [5 :any "op call"] [6 :var "chunk"]]]
+cost none :callee 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

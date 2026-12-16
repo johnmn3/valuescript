@@ -4,5 +4,8 @@ source src/vs/analyzer.vs
 span sha256:8101cba9ca399cadb4572f067d15709410df13455adb3a74b4efe567571a0835 150
 module fn fn.wasm sha256:106f1c7c50958aa0a9d778f22d946442a1cb80bb2a0121de3d7e4c045d8b080c 717 kind=1
 leaf fn 0 "aget"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/macro-head-name" ["f"] [1 :let "h" [2 :any "no-axiom aget"] [3 :if [4 :let "and__0" [5 :any "no-axiom reader-symbol?"] [6 :if [7 :var "and__0"] [8 :any "no-axiom nil?"] [9 :var "and__0"]]] [10 :any "no-axiom reader-symbol-name"] [11 :const nil]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

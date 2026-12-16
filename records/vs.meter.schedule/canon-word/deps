@@ -1,14 +1,12 @@
 <
-contains?
 count
 ex-info
 inc
 not
 pr-str
 str
-subs
 vs.core/rt-kvmap-own
 vs.macros/defn-core
 vs.macros/when-core
 vs.macros/when-not-core
-vs.meter.schedule/canon-chars
+vs.meter.schedule/canon-byte?

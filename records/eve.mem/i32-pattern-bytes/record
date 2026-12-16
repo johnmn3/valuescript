@@ -3,7 +3,7 @@ name eve.mem/i32-pattern-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:7a901be634703567f56845629d65918597eb37be5f0aca1120ad81c566d23743 2736
 module meta meta.wasm sha256:bf24a1cc81fa6afe7cadb1b84450fd9d2e5a62109e26e3b3d4807c0359aa29ba 922 kind=0
-module fn fn.wasm sha256:9cc29c0c00495dd169fbec9d8c21ec091a3b79572e8e6d4ef3cead4efcd0e34f 5088 kind=1 arity=66
+module fn fn.wasm sha256:67ba5876b5ce25fd5837d1c1ecbae7dfffac7cc5f38da7f3171f62ed04bd8845 4711 kind=1 arity=66
 leaf meta 0 "eve.mem/i32-pattern-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,15 +24,16 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "byte-array"
-leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/num-ubyte"
-leaf fn 5 "vs.core/rt-store!"
-leaf fn 6 "vs.core/rt-acc-set"
-leaf fn 7 "aset"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "vs.core/num-lt"
+leaf fn 1 "byte-array"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/num-ubyte"
+leaf fn 4 "vs.core/rt-store!"
+leaf fn 5 "vs.core/rt-acc-set"
+leaf fn 6 "aset"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-lt"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.mem/i32-pattern-bytes" ["slots" "val"] [1 :let "bs" [2 :any "no-axiom clojure.core/byte-array"] [3 :let "b0" [4 :any "no-axiom vs.core/num-ubyte"] [5 :let "b1" [6 :any "no-axiom vs.core/num-ubyte"] [7 :let "b2" [8 :any "no-axiom vs.core/num-ubyte"] [9 :let "b3" [10 :any "no-axiom vs.core/num-ubyte"] [11 :any "op do"]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

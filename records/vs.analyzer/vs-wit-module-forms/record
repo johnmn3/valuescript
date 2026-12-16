@@ -77,5 +77,8 @@ inline vs.analyzer/vs-foreign-rename
 inline vs.analyzer/vs-wit-lower-defn
 inline vs.analyzer/wm-export-of
 inline vs.analyzer/wm-sig
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-wit-module-forms" ["wm"] [1 :let "mns" [2 :call "vs.analyzer-scope/nsmod-ns" [3 :var "wm"]] [4 :let "path" [5 :call "vs.analyzer-scope/nsmod-from" [6 :var "wm"]] [7 :let "wit-path" [8 :call "vs.analyzer-scope/nsmod-wit" [9 :var "wm"]] [10 :let "s" [11 :call "vs.analyzer/vs-foreign-bytes" [12 :const :other] [13 :var "wm"] [14 :var "path"]] [15 :let "why" [16 :call "vs.analyzer/wm-refusal" [17 :var "s"]] [18 :any "op do"]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

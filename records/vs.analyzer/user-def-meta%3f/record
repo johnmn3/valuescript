@@ -5,5 +5,8 @@ span sha256:4a004c8add0105815a1dabbb5b98dd25a329e3f7fa1618620b140b58439c7f91 152
 module fn fn.wasm sha256:9672e0311e1f5626d0c69d181af8fbab627d5bb554bdb99d33c8e6886c3ffc22 677 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs.analyzer-scope/nsc-lang?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/user-def-meta?" ["ns"] [1 :let "nm" [2 :if [3 :var "ns"] [4 :call "vs.analyzer-scope/nsc-name" [5 :var "ns"]] [6 :const nil]] [7 :if [8 :var "nm"] [9 :any "no-axiom not"] [10 :const :other]]]]
+cost none :callee 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

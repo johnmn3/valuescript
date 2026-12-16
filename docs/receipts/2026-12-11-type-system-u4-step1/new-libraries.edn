@@ -1,0 +1,11 @@
+;; The caps edits that give the four namespaces no library owns a library each (census.txt NO-LIBRARY): one caps file per
+;; namespace, as `bootstrap-caps` made the other 175, with the reach census.txt's OVER section measured for it. Without
+;; them the cut refuses every record in those namespaces (release.vs: "its namespace … is owned by no library in the caps
+;; set"). The input of `release caps-edit`, after widenings.edn (README.md). Which library owns each is John's to rule;
+;; this file is the one-file-per-namespace reading.
+{
+ "eve.crypto-io" {:namespaces #{"eve.crypto-io"} :add #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}}
+ "eve.xxh3" {:namespaces #{"eve.xxh3"} :add #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}}
+ "java.util.zip.CRC32" {:namespaces #{"java.util.zip.CRC32"} :add #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}}
+ "vs.base.bin" {:namespaces #{"vs.base.bin"}}
+}

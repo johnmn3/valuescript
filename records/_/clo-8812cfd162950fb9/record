@@ -2,26 +2,24 @@ vs-record 1
 name clo-8812cfd162950fb9
 source vendor/eve/src/eve/set.cljc
 span sha256:8a774ce8e09a6d19b2308becdb3806ba85d32ef7d310b0e1e28b75768bcd6ea9 9830
-module clo-8812cfd162950fb9 clo-8812cfd162950fb9.wasm sha256:91bd6a3b2662480e5b4af8bfe336c562418e6d7ea36bed9806f8729c57fba86a 7318 kind=1 cid=clo-8812cfd162950fb9 capc=2 argc=2 arity=68
+module clo-8812cfd162950fb9 clo-8812cfd162950fb9.wasm sha256:158f5816212b3b58d103ee264406307f8dd21f9e60e97ae11be1a9b14ccdcfdf 7469 kind=1 cid=clo-8812cfd162950fb9 capc=2 argc=2 arity=68
 leaf clo-8812cfd162950fb9 0 "alength"
 leaf clo-8812cfd162950fb9 1 "number?"
 leaf clo-8812cfd162950fb9 2 "vs.core/rt-lng-bits"
-leaf clo-8812cfd162950fb9 3 "vs.core/num-mul"
-leaf clo-8812cfd162950fb9 4 "vs.core/num-add"
-leaf clo-8812cfd162950fb9 5 "vs.core/num-uint"
-leaf clo-8812cfd162950fb9 6 "mmap/store-i32!"
-leaf clo-8812cfd162950fb9 7 "mmap/i32!"
-leaf clo-8812cfd162950fb9 8 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf clo-8812cfd162950fb9 9 "vs.core/num-pos?"
+leaf clo-8812cfd162950fb9 3 "vs.core/num-uint"
+leaf clo-8812cfd162950fb9 4 "mmap/store-i32!"
+leaf clo-8812cfd162950fb9 5 "mmap/i32!"
+leaf clo-8812cfd162950fb9 6 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-8812cfd162950fb9 7 "vs.core/num-pos?"
+leaf clo-8812cfd162950fb9 8 "aget"
+leaf clo-8812cfd162950fb9 9 "vs.core/rt-long-of"
 leaf clo-8812cfd162950fb9 10 "vs.core/rt-scope-open-mark"
 leaf clo-8812cfd162950fb9 11 "vs.core/num-lt"
-leaf clo-8812cfd162950fb9 12 "aget"
-leaf clo-8812cfd162950fb9 13 "vs.core/rt-long-of"
-leaf clo-8812cfd162950fb9 14 "vs.core/num-inc"
-leaf clo-8812cfd162950fb9 15 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf clo-8812cfd162950fb9 16 "vs.core/num-bnot"
-leaf clo-8812cfd162950fb9 17 "mmap/i32"
-leaf clo-8812cfd162950fb9 18 "vs.core/num-double"
-leaf clo-8812cfd162950fb9 19 "mmap/u8!"
+leaf clo-8812cfd162950fb9 12 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-8812cfd162950fb9 13 "vs.core/num-add"
+leaf clo-8812cfd162950fb9 14 "vs.core/num-bnot"
+leaf clo-8812cfd162950fb9 15 "mmap/i32"
+leaf clo-8812cfd162950fb9 16 "vs.core/num-double"
+leaf clo-8812cfd162950fb9 17 "mmap/u8!"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

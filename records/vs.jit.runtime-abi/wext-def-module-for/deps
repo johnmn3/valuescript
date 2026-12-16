@@ -1,4 +1,3 @@
-vs.core/rt-drop-own
 vs.jit-wasm/code-end-wide
 vs.jit-wasm/def-init
 vs.jit-wasm/def-name-id

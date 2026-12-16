@@ -3,5 +3,8 @@ name vs.jit-wasm/anode-tk-def
 source src/vs/jit_wasm.vs
 span sha256:46bb8e99bf9d0503371cdd121c575d8e723d8f514e5496a63fbf3016dded0379 65
 module fn fn.wasm sha256:d286e25cb3ae3e212d5d7f90a5550348e703f651fb44a38f3a190a8a25a60682 333 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/anode-tk-def" [] [1 :any "no-axiom bit-or"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,4 @@
+deref
+vs.analyzer/cost-sigma-names
+vs.analyzer/ty-name-in?
+vs.macros/defn-core

@@ -6,8 +6,8 @@ module meta meta.wasm sha256:fc09d893ac1f4908c0f39f5742518da425bb443efcb1f82c06e
 module value value.wasm sha256:f11e9f40922725328101d9b4ae6996c7b378282106db1a8f383bf4ef0c6bac21 514 kind=2
 module meta.1 meta.1.wasm sha256:5baee91f6e72f1a057ff111208a4944a3b9ca0af4d73063c87fba2dad0c4ffbc 690 kind=0
 module fn fn.wasm sha256:0db8b9ae47d52be968641bcc177b8f1a2ac9c2a0709742562f412946413d331b 983 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:4d56c8ba6c67908c15038b3a83fec471155400d57d2291eb38c7e7f4e10b238f 1350 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:de7b81f818e6087966916937e5f7a849e3b28ad5e7a236ef86c2a653b769e33b 620 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:c18c5668134b6905ec6c56564b218df2db6a89c1f0b01eff7c75a3f8fad8665d 1366 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:8f21a227b12b05893579a3bdc8786fcc02ce69d9dc4ac5fe0c501e67df0bc475 636 kind=1 arity=68
 leaf meta 0 "eve.array/eve-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,5 +76,8 @@ leaf fn.1 14 "eve.array/make-eve-array-from"
 leaf fn.2 0 "vs.core/num-int"
 leaf fn.2 1 "eve.array/make-eve-array"
 inline eve.array/default-sio
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/eve-array" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

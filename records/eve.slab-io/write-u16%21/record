@@ -3,7 +3,7 @@ name eve.slab-io/write-u16!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:0fbe21f702477eb72a0c4f4a75932527fae5a6f8f7328b04c1beba31c60238a6 163
 module meta meta.wasm sha256:647c515ac71029a490d48a48a91223e8288c6f162359950064fa970b216caa2e 775 kind=0
-module fn fn.wasm sha256:cca7397cb7de28b9b7dc07f1a36c158d248f8a35a1786335090fad4429e74130 3293 kind=1 arity=68
+module fn fn.wasm sha256:8a1bdcea2a766ea3a4c75e6b6383e5e17a966297e25a795d7c8b68a33dcb5ce6 2592 kind=1 arity=68
 leaf meta 0 "eve.slab-io/write-u16!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,13 +22,15 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "mmap/u16!"
+leaf fn 1 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "mmap/u16!"
 inline eve.slab-io/addr
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/write-u16!" ["s" "off" "f" "v"] [1 :if [2 :any "no-axiom number?"] [3 :any "op do"] [4 :call "eve.deftype-proto.alloc/-sio-write-u16!" [5 :var "s"] [6 :var "off"] [7 :var "f"] [8 :var "v"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

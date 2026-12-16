@@ -174,6 +174,8 @@
      (wasm/import compiler/vs.jit.runtime-abi/wxc-module-for [:i32 :i32])
      ;; the UNI frame (the pair's own leg ABI: u.fN call-by-name, u.mkclo closure mint) — the bundle's last try
      (wasm/import compiler/vs.jit.runtime-abi/wuni-module-for [:i32 :i32])
+     ;; THE METER (type-system unit 7 step 9): a def root's module metered once it is whole (, after )
+     (wasm/import compiler/vs.jit-wasm/def-meter! [:i32 :i32])
      (wasm/import program/irfn0 [:i32])
      (wasm/import program/wblen [:i32])
      ;; the top-level `do` walk reads an IRDo's forms list with f1's IR readers
@@ -246,7 +248,7 @@
      (wasm/import compiler/vs.analyzer/ty-typed-rows-take [])
      (wasm/import compiler/vs.analyzer/ses-top-unroll [:i32 :i32 :i32 :i32])   ;; THE TOP-LEVEL FORM: the request's forms with form i replaced by its `do`'s forms / its macro call's expansion, else the forms themselves (Clojure's Compiler.eval)
      ;; TYPES AS FACTS (docs/type-system/U1-types-as-facts.md §2.5): driver -> corpus edges, as ses-load-now? is
-     (wasm/import compiler/vs.analyzer/ty-arm! [:i32])   ;; session start arms inference (VS_TYPES=0 keeps it off)
+     (wasm/import compiler/vs.analyzer/ty-arm! [:i32])   ;; session start arms inference (VS_TYPES=0 keeps it off); 2 under `certs`
      (wasm/import compiler/vs.analyzer/ty-infer-root! [:i32 :i32])   ;; stage 2: one analyzed root into the session's ty-env
      (wasm/import compiler/vs.analyzer/ty-install! [:i32 :i32])   ;; the bundle's tag 11: a summary read, not re-inferred
      (wasm/import compiler/vs.analyzer/ty-close! [])   ;; `dump`: the SCC re-solve over the final callee summaries
@@ -736,6 +738,9 @@
            (e4_trip stg why) (sc_unwind s0))
          (wasm/when (wasm/not= why -1) (wasm/return (wasm/- -1 why)))
          (wasm/drop (program/srcflush mb))   ;; the module's position marks, its custom section `vs.pos`
+         ;; THE METER (type-system unit 7 step 9, vs.jit-wasm/def-meter!): a def whose certificate bounds σ has its module
+         ;; metered here, whole and with its marks, before the module is written or recorded
+         (wasm/when (wasm/= (wasm/i32-load nd) 1313097030) (wasm/drop (compiler/vs.jit-wasm/def-meter! mb nd)))
          ;; P2.5 (§5 history-free): in ghost mode (stg+4072) $e4_emit has already
          ;; returned (ghost-lite, above) — this tail runs for real roots only; the
          ;; flag checks stay as a guard so no path can write or record a ghost module
@@ -4761,6 +4766,42 @@
      ;; A site whose name const is no leaf keeps the const verbatim and takes the trampoline tail's decision ($lk_dres): no
      ;; arm could match a name with no K-list entry, so its by-name call reached only the tail — never a link refusal.
      ;; -> the output's new end, the input's at L+856; 0 when none applies (the caller goes on as before)
+     ;; Rule (3)'s SESSION CID: a closure minted under THE SESSION's exec (vs.wasm.backend d-emit-mkclo) passes its mint the
+     ;; operand `i32.const C · i32.const 65536 · i32.lt_u · if (result i32) · i32.const C · else · i32.const C · call <h.V> ·
+     ;; i32.load offset=20 · end` — the row as a linked program has it, the loader's fn value in the session. In a link C
+     ;; keys a closure row R below 65536, so the `if` always takes its then-arm, and rule (3) writes `i32.const R` for the
+     ;; whole operand. Left in, the walk's stack interpreter ($lk_ai) read the `if` as unknown, so the mint's cid was unknown
+     ;; and the mint rule went off (reason 2: a coarse walk, every program link's whole template). MEASURED before (unit 6,
+     ;; pair 14e2264a5fa24046, 2026-12-14 2:33 PM ET): `(ns uq)` `(println (count (str '(java.util.UUID/randomUUID))))`,
+     ;; served by the Java stream, whose UUID.vs `register-class!` holds its methods as closures minted in THE SESSION, read
+     ;; `O 25234 0 2 0` (the register-class! form) → leg:utility.closure-0 → clo0 → clo-new, `E 1035 16306 34361921 0`,
+     ;; 16,175,726 B; the installed pair took the same path, `E 574 9490 33974913 0`.
+     ;; $q: the input after the first `i32.const C` -> the input after the operand's `end`, or 0 when it is not that shape
+     (wasm/defn- lk_sesscid {:raw-memory true} [L q kc]
+       (wasm/let [p 0]
+         (wasm/when (wasm/not= (wasm/i32-load8-u q) 65) (wasm/return 0))
+         (wasm/when (wasm/not= (lk_rds L (wasm/+ q 1)) 65536) (wasm/return 0))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 73) (wasm/return 0))   ;; i32.lt_u
+         (wasm/when (wasm/not= (wasm/i32-load16-u p :offset 1) 32516) (wasm/return 0))   ;; if (result i32): 04 7f
+         (wasm/set! p (wasm/+ p 3))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 65) (wasm/return 0))
+         (wasm/when (wasm/not= (lk_vmap L (lk_rds L (wasm/+ p 1))) kc) (wasm/return 0))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 5) (wasm/return 0))   ;; else
+         (wasm/set! p (wasm/+ p 1))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 65) (wasm/return 0))
+         (wasm/when (wasm/not= (lk_vmap L (lk_rds L (wasm/+ p 1))) kc) (wasm/return 0))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 16) (wasm/return 0))   ;; call <h.V>
+         (wasm/drop (lk_rdu L (wasm/+ p 1)))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 40) (wasm/return 0))   ;; i32.load, align 2, offset 20 (LEBs of any width)
+         (wasm/when (wasm/not= (lk_rdu L (wasm/+ p 1)) 2) (wasm/return 0))
+         (wasm/when (wasm/not= (lk_rdu L (wasm/i32-load L :offset 88)) 20) (wasm/return 0))
+         (wasm/set! p (wasm/i32-load L :offset 88))
+         (wasm/when (wasm/not= (wasm/i32-load8-u p) 11) (wasm/return 0))   ;; end
+         (wasm/+ p 1)))
      (wasm/defn- lk_dsite {:raw-memory true} [L kc q o fmap]
        (wasm/let [x 0 q2 0 y 0 kcc 0 a 0 n 0 p0 0 g 0 lf 0]
          (wasm/set! lf (lk_leafp L kc))
@@ -4840,7 +4881,9 @@
          (wasm/when a
            (wasm/when (wasm/= (wasm/i32-load a) 1)
              (wasm/set! o (put_s o (lk_rowno L a)))
-             (wasm/i32-store L q :offset 856)
+             ;; … for a SESSION CID's whole operand ($lk_sesscid), whose `if` the row decides
+             (wasm/set! y (lk_sesscid L q kc))
+             (wasm/i32-store L (wasm/select y q y) :offset 856)
              (wasm/return o)))
          0))
      ;; THE ARITY ERROR (F18). A program fn called at an arity it does not have throws Clojure's arity error as a PROGRAM
@@ -9604,6 +9647,14 @@
                         (wasm/bit-and (wasm/= (wasm/i64-load p :offset 0 :align 1) (wasm/i64-const "7164223631720870774"))
                           (wasm/= (wasm/i64-load p :offset 3 :align 1) (wasm/i64-const "7593465222953660276")))
                         (wasm/= (wasm/i64-load p :offset 11 :align 1) (wasm/i64-const "3906083645759368814")))
+             (wasm/return 1)))
+         ;; and the corpus's fifth, unit 7's σ injector, which only the emitter calls (jit_wasm.vs def-meter!): 18 bytes,
+         ;; vs.jit.runtime-abi's length, so it is asked here, before the m=18 case below returns
+         (wasm/when (wasm/= m 18)   ;; vs.toolchain.meter
+           (wasm/when (wasm/bit-and
+                        (wasm/bit-and (wasm/= (wasm/i64-load p :offset 0 :align 1) (wasm/i64-const "7164223631720870774"))
+                          (wasm/= (wasm/i64-load p :offset 8 :align 1) (wasm/i64-const "8387229927235740008")))
+                        (wasm/= (wasm/i64-load p :offset 10 :align 1) (wasm/i64-const "8243122671943839337")))
              (wasm/return 1)))
          (wasm/when (wasm/= m 5)   ;; vs.ir
            (wasm/return
@@ -15037,6 +15088,35 @@
          (wasm/i64-store (wasm/+ p 8) b)
          (wasm/i64-store (wasm/+ p 16) c)
          (kernel/string_create p len)))
+     ;; ── THE OVERFLOW MODE's launch word (type-system unit N; docs/type-system/UN-one-number-system.md §2.4a) ──────────────
+     ;; John, 2026-12-11: `--long-overflow wrap|throw` is a compile-time flag. The front hands `throw` to a compile as the
+     ;; word `ovfthrow` of this builder's `compile` and `session` command lines (src/vs/main/build.vs ovf-words), and
+     ;; nothing else carries it: no environment variable, no request op, no form of the program's text. The first build
+     ;; (N.2 pair 1) read the mode from a form, (--vs-long-overflow "throw"), wherever the analyzer met it, so any source
+     ;; file could put itself in throw mode — a per-file semantics marker, the shape of {:vs/lang true}; the analyzer now
+     ;; refuses that form (analyzer.vs ovf-refuse!). The word sets the Var 01 "ovf" (ovf_mark) once, after boot-init and
+     ;; before the first form is read; program-runtime's `__vs-long-overflow-throw?` row answers it to the analyzer
+     ;; (ovf-throw?). So one process compiles under one mode, and THE SESSION's per-definition cache (ses_hit), which
+     ;; lives and dies with its process, never holds a definition of the other mode. Unset is the default: wrap.
+     ;; is `ovfthrow` ("ovft" "hrow" then NUL) a word of the command line, before its last element (the source, or the
+     ;; session's name)? stg+0 argc, stg+16 the argv pointers (`start`'s layout)
+     (wasm/defn- ovf_word_p [stg]
+       (wasm/let [i 0 a 0 n 0]
+         (wasm/set! n (wasm/- (wasm/i32-load stg) 1))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! a (wasm/i32-load (wasm/+ (wasm/+ stg 16) (wasm/* i 4))))
+             (wasm/when (wasm/bit-and
+                          (wasm/bit-and (wasm/= (wasm/i32-load a) 1952872047) (wasm/= (wasm/i32-load a :offset 4) 2003792488))
+                          (wasm/zero? (wasm/i32-load8-u a :offset 8)))
+               (wasm/return 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; the mode's mark: the Var 01 "ovf" holds 1 (a content-keyed name leaf, as ses_exm's 01 "exm")
+     (wasm/defn- ovf_mark {:return :none} []
+       (wasm/drop (vars/vr-set (mks 1719037697 0 0 4) (runtime/runtime_box_i32 1))))
      ;; ── L14 C7: the slab-encryption boot policy (operator ruling 2026-10-13) ─────────────────────
      ;; Default ON for network atoms, default OFF for local atoms. VS_SLAB_ENCRYPT is the explicit
      ;; switch (C7's named switch): "0" forces off, "1" forces on; unset, the network markers decide —
@@ -17609,8 +17689,11 @@
      ;; (THE DEFERRED EMIT, $e4_emit) a fn definition is analyzed, IR'd and prepared, and framed only when a request first
      ;; reaches it (ses_inc); the `emit` op frames every pending one.
      (wasm/defn- session {:return :none} [stg path]
-       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 library 0 sk 0 sm 0]
+       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 library 0 certs 0 sk 0 sm 0]
          (wasm/drop (boot-init))
+         ;; THE OVERFLOW MODE: `ovfthrow` among the session's words (ovf_word_p, above) — every form this session
+         ;; compiles is compiled under it; no request changes it
+         (wasm/when (ovf_word_p stg) (ovf_mark))
          (wasm/set! ss (alloc_or_die 4096))
          (wasm/i32-store stg 1 :offset 4036)   ;; `pair`
          (wasm/i32-store stg 1 :offset 4016)   ;; `link`
@@ -17661,6 +17744,11 @@
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29281)
                             (wasm/bit-and (wasm/= (wasm/i32-load8-u a1 :offset 6) 121) (wasm/zero? (wasm/i32-load8-u a1 :offset 7)))))
                (wasm/set! library 1))
+             ;; "certs\0": THE CERTIFICATE MINT — the repository's records are written here (vs build eve-mint passes it), so a
+             ;; user namespace's unclaimed definition gets its record certificate (U7 §3 step 6; analyzer cost-record-note!)
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1953654115)   ;; "cert" "s\0"
+                          (wasm/= (wasm/i32-load16-u a1 :offset 4) 115))
+               (wasm/set! certs 1))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1936614755)   ;; "census\0"
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29557) (wasm/zero? (wasm/i32-load8-u a1 :offset 6))))
                (wasm/i32-store ss 1 :offset 1488))
@@ -17682,6 +17770,11 @@
          ;; row and threw the cid (`E 6 0 5 … clo-adaa98e8663d0b59`). A program's compile (`macros` alone) is unchanged.
          ;; ss+1512, written either way (rule 12)
          (wasm/i32-store ss library :offset 1512)
+         ;; THE CERTIFICATE MINT (`certs`; toolchain/vs-build.vs eve-mint passes it): inference re-armed with 2, so the analyzer
+         ;; notes a user namespace's unclaimed definition's record certificate (vs.analyzer/cost-cert-mint) — only where the
+         ;; repository's records are written. Not `library`: vs run's harvest (src/vs/main/run.vs inc-harvest!) is a `macros
+         ;; library` session too, and no program's compile pays an inference per definition (C, 2026-12-15 2:25 PM ET)
+         (wasm/when certs (wasm/drop (compiler/vs.analyzer/ty-arm! (runtime/runtime_box_i32 2))))
          ;; `exec`: the lazy install's state, made once — the installed definitions (a bit a record), their slots and arities
          ;; (a word a record), one request's include and scan bits (ses_exec), stg for the leaf walk's mode 2 (ses_inc) — each
          ;; indexed by a record of the records table, so sized for its 32,766 (rec_add: die 123 past it); before 2026-12-08
@@ -18368,6 +18461,8 @@
            ;; an EMPTY registry — measured: `vs.analyzer-scope/nsc-new` traps in
            ;; `vars/vr-get`. Same call, same place as the eval and run arms above.
            (wasm/drop (boot-init))
+           ;; THE OVERFLOW MODE: `compile ovfthrow …` (ovf_word_p, above), before the first form is analyzed
+           (wasm/when (ovf_word_p stg) (ovf_mark))
            ;; the read accumulator is a builder handle ('ACCB') — f1's $fc counts
            ;; every accumulator rep (handle · FORM · kernel T_VEC); its result is a box (uzp1).
            (print_dec stg (program/uzp1 (program/fc acc)))

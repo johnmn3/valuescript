@@ -3,7 +3,7 @@ name eve.net.xxh3/s64
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:a40806369ad2d05906a7779d399832eb8b4503f9f3c51b5d1271f879b73dd2e7 34
 module meta meta.wasm sha256:6c07ee29277b976a0131a92c2ae199a6caa99b8e56205bf217013edea0e1cac0 784 kind=0
-module fn fn.wasm sha256:4e5fa04fc3783a80cf9d7a14cf64e4a91dce4fe937f73bc3aea621b0a669ce44 2666 kind=1 arity=65
+module fn fn.wasm sha256:80515c5455edae20049db19de2b559935777172d39f29538a60531d428ab2cca 2026 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/s64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,12 +23,15 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.xxh3/SECRET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/rt-nth-door"
-leaf fn 5 "vs.core/prog--nth--2"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-mul"
-leaf fn 8 "identity"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/num-inc"
 inline eve.net.xxh3/from-le
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.xxh3/s64" ["o"] [1 :call "eve.net.xxh3/from-le" [2 :any "op var"] [3 :var "o"]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

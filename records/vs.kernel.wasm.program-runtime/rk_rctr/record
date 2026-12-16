@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_rctr
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:eedf1f601d4406ef0e68da265ca4ef1630afd484582569d5fa5ff9d6070a8877 105
-module kbody k1.body sha256:9203ff9396ab31e5b15ed179eee93d939ac32009d75edb1029b2dbfd310b629f 11 mode=k1
+module kbody k1.body sha256:a361133a95881a62c00d8dc5342c55f2c95b42b322216fe1c27c0a0171ff24b7 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-region-ctr"
 layout kernel

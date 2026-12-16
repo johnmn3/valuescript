@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/transient-scope
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:da224f500b2ccec6e1dbe40352e0f7d9ae0d2cb5d89cf7e6410b224725d505d9 506
 module meta meta.wasm sha256:f3ff1c717d9f0ea6a3ab72e6ab4c4823c89512acd09fa5da9fcf19b6c58686a3 1111 kind=0
-module fn fn.wasm sha256:9acac530bbf4f997ec3dec80bccf45048e1ec73259c014840a7deb8798947d16 1279 kind=1 arity=65
+module fn fn.wasm sha256:892f2a798b52a314e8f01954936caee47a018bdae52a8fc8481d4bbc0884a43e 1287 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/transient-scope"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,8 @@ leaf fn 12 "\x02:vs-lay--1679067756"
 leaf fn 13 "vs.core/rt-struct-alloc-t"
 leaf fn 14 "vs.core/rt-struct-set-mut"
 inline eve.deftype-proto.alloc/scope-sio
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/transient-scope" ["own"] [1 :let "cur" [2 :any "op var"] [3 :call "eve.deftype-proto.alloc/scope-sio" [4 :if [5 :let "and__0" [6 :any "no-axiom some?"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom vs.core/num-equals"] [11 :if [12 :var "and__1"] [13 :any "no-axiom identical?"] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :var "cur"] [17 :var "own"]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

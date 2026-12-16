@@ -20,9 +20,11 @@
 (defn hex
   "the sha256 of the bytes of s (a binary or a byte string), lowercase hex (FIPS 180-4)"
   [s]
-  (let [d (vs.core/rt-crypto-sha256 s) d (if (binary? d) (vs.core/rt-bin-str d) d) out (make-array 32)]
-    (loop [i 0]
-      (when (< i 32)
-        (aset out i (aget hex-pairs (bit-and (.charCodeAt d i) 255)))
-        (recur (+ i 1))))
-    (apply str out)))
+  ;; the digits joined by a loop, not (apply str …): member code passes no fn of core as a value (vs.cost.infer's kit
+  ;; header says why; MEASURED on pair P4 of ts/unit-7, 2026-12-14: `(reduce + …)` in vs.meter.schedule stopped
+  ;; `WALLED(run: form 49 +)`)
+  (let [d (vs.core/rt-crypto-sha256 s) d (if (binary? d) (vs.core/rt-bin-str d) d)]
+    (loop [i 0 acc ""]
+      (if (< i 32)
+        (recur (+ i 1) (str acc (aget hex-pairs (bit-and (.charCodeAt d i) 255))))
+        acc))))

@@ -3,7 +3,7 @@ name eve.codec/varint-len
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:bef309ada6d8b0ad1953bd73c06246f405e9d56a9b8271721d48a11d061a778d 112
 module meta meta.wasm sha256:bff7c81793e603c90291610c6757d5043e34bf1e4648d93cccdc604cb7102eda 870 kind=0
-module fn fn.wasm sha256:ef8012fbd6e96d84da4938564f409d700beec5807ae0787547f6b709a103f9c4 1059 kind=1 arity=65
+module fn fn.wasm sha256:875e6241a3fceebf5f961989e9217e060872dd926d02e05ab3157c70b62787e0 908 kind=1 arity=65
 leaf meta 0 "eve.codec/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,9 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-long"
+leaf fn 1 "vs.core/num-long"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/varint-len" ["n"] [1 :loop [["n'1" [2 :any "no-axiom vs.core/num-long"]]] [3 :loop [["n'2" [4 :var "n'1"]] ["k" [5 :const 1]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "n'2"] [9 :const 128]] [10 :var "k"] [11 :recur [12 :any "no-axiom vs.core/num-ushr"] [13 :op "inc" ["raw"] [14 :var "k"]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

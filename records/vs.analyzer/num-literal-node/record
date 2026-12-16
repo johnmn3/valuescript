@@ -16,5 +16,8 @@ leaf fn 9 "vs.core/rt-litbits-hi"
 leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 "vs.core/rt-litbits-lo"
 leaf fn 12 "vs.analyzer/form-vec"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/num-literal-node" ["form" "ns"] [1 :let "k" [2 :if [3 :let "and__0" [4 :call "vs.analyzer/text-chars-ns?" [5 :var "ns"]] [6 :if [7 :var "and__0"] [8 :any "no-axiom not"] [9 :var "and__0"]]] [10 :any "no-axiom vs.core/rt-litkind"] [11 :const 0]] [12 :if [13 :any "no-axiom ="] [14 :call "vs.analyzer/make-literal-node" [15 :var "form"]] [16 :if [17 :any "no-axiom ="] [18 :call "vs.analyzer/make-literal-node" [19 :any "no-axiom vs.core/rt-bigf-bign"]] [20 :let "f" [21 :if [22 :any "no-axiom ="] [23 :const :other] [24 :const :other]] [25 :call "vs.analyzer/make-call-node" [26 :call "vs.analyzer/make-var-node" [27 :call "vs.analyzer/__vs-internId" [28 :var "f"]] [29 :var "f"]] [30 :call "vs.analyzer/form-vec" [31 :call "vs.analyzer/reader-accum-push" [32 :call "vs.analyzer/reader-accum-push" [33 :call "vs.analyzer/reader-accum-new"] [34 :call "vs.analyzer/make-literal-node" [35 :any "no-axiom vs.core/rt-litbits-hi"]]] [36 :call "vs.analyzer/make-literal-node" [37 :any "no-axiom vs.core/rt-litbits-lo"]]]]]]]]]]
+cost none :callee 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

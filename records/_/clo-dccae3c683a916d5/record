@@ -1,0 +1,15 @@
+vs-record 1
+name clo-dccae3c683a916d5
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:d49070ebda1c286a2b3551e581e728559fe521051d317c729aa58209cb5e91c9 2642
+module clo-dccae3c683a916d5 clo-dccae3c683a916d5.wasm sha256:4057162e40844a19b1e9483fe35baebeed4ae7391e9a828044bf3c5842a57810 1383 kind=1 cid=clo-dccae3c683a916d5 capc=3 argc=2 arity=69
+leaf clo-dccae3c683a916d5 0 "nth"
+leaf clo-dccae3c683a916d5 1 "clo-55b5d7b2383b7854"
+leaf clo-dccae3c683a916d5 2 "make-variadic-fn"
+leaf clo-dccae3c683a916d5 3 "eve.thread.fold/reduce-items"
+leaf clo-dccae3c683a916d5 4 "reduced?"
+leaf clo-dccae3c683a916d5 5 "deref"
+leaf clo-dccae3c683a916d5 6 "vs.core/rt-vec-lit"
+leaf clo-dccae3c683a916d5 7 "identity"
+layout value collection
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

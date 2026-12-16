@@ -1,32 +1,30 @@
 vs-record 1
 name vs.cost.axioms/esc
 source src/vs/cost/axioms.vs
-span sha256:f7fe2dd9df3f8ae96a51b98b5b0db6e208a43ed5648ea85a0f3764a6eeb1c61d 582
-module fn fn.wasm sha256:2f6835811bd75ce0e85f5ba6feae0163c16396a9240337bfc25874b2da48a482 501 kind=1
-module clo-8bb0f5862f2d1bfb clo-8bb0f5862f2d1bfb.wasm sha256:55681a0f871003eb6e22eae7e7806a0c6a246b888c9036215501e927f487f6aa 1594 kind=1 cid=clo-8bb0f5862f2d1bfb capc=1 argc=1
-leaf fn 0 "str"
-leaf fn 1 "lookup-value"
-leaf fn 2 "clo-8bb0f5862f2d1bfb"
-leaf fn 3 "count"
-leaf fn 4 "range"
-leaf fn 5 "map"
-leaf fn 6 "apply"
-leaf clo-8bb0f5862f2d1bfb 0 "subs"
-leaf clo-8bb0f5862f2d1bfb 1 "vs.cost.axioms/plain"
-leaf clo-8bb0f5862f2d1bfb 2 "lookup-value"
-leaf clo-8bb0f5862f2d1bfb 3 "contains?"
-leaf clo-8bb0f5862f2d1bfb 4 "vs.cost.axioms/ascii"
-leaf clo-8bb0f5862f2d1bfb 5 "clojure.string/index-of"
-leaf clo-8bb0f5862f2d1bfb 6 "vs.cost.axioms: a character outside printable ASCII in "
-leaf clo-8bb0f5862f2d1bfb 7 "pr-str"
-leaf clo-8bb0f5862f2d1bfb 8 "str"
-leaf clo-8bb0f5862f2d1bfb 9 "\x02:in"
-leaf clo-8bb0f5862f2d1bfb 10 "vs.core/rt-kvmap-own"
-leaf clo-8bb0f5862f2d1bfb 11 "ex-info"
-leaf clo-8bb0f5862f2d1bfb 12 "throw-error"
-leaf clo-8bb0f5862f2d1bfb 13 "_"
-leaf clo-8bb0f5862f2d1bfb 14 "vs.cost.axioms/hex"
-leaf clo-8bb0f5862f2d1bfb 15 "quot"
-leaf clo-8bb0f5862f2d1bfb 16 "rem"
+span sha256:61827d5916082ef1bde1179cd4e0160e77817b39c53775214abf0c830d8cdccd 624
+module fn fn.wasm sha256:70ad37093e3ea81bd0c5a53ac87718314d38c26986d7c90b7a4d8d8813f9ef38 2267 kind=1
+leaf fn 0 "count"
+leaf fn 1 ""
+leaf fn 2 "subs"
+leaf fn 3 "vs.cost.axioms/plain"
+leaf fn 4 "lookup-value"
+leaf fn 5 "values-equal"
+leaf fn 6 "some?"
+leaf fn 7 "str"
+leaf fn 8 "vs.cost.axioms/ascii"
+leaf fn 9 "vs.cost.axioms: a character outside printable ASCII in "
+leaf fn 10 "pr-str"
+leaf fn 11 "\x02:in"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/num-quot"
+leaf fn 16 "vs.core/num-rem"
+leaf fn 17 "_"
+leaf fn 18 "vs.cost.axioms/hex"
+inline vs.cost.axioms/index-in
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.axioms/esc" ["s"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]] ["out" [5 :const :other]]] [6 :if [7 :any "no-axiom <"] [8 :let "ch" [9 :any "no-axiom subs"] [10 :recur [11 :any "no-axiom inc"] [12 :if [13 :any "no-axiom some?"] [14 :any "no-axiom str"] [15 :let "j" [16 :call "vs.cost.axioms/index-in" [17 :any "op var"] [18 :var "ch"]] [19 :any "op do"]]]]] [20 :var "out"]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

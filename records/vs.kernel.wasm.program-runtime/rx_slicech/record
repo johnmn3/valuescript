@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_slicech
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a65c4c41b4cf378f13c95d6eaa9b56494191020736cceecad78f6fe9740f7a63 247
-module kbody k1.body sha256:60fb201b87c411a35bbd07f6d6e61d0f83683533d11a20a392d34f185102248e 51 mode=k1
+module kbody k1.body sha256:371298e978c8ae11ab47291c16dd94a03a16d9a3135aaf85afabe7400656c571 51 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

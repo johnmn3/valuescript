@@ -2,9 +2,9 @@ vs-record 1
 name clo-845686e7d1bba019
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:79ba233444a965125c5cad684ecaa809e9787a023faf20f797d709b9dc9b0313 153
-module clo-845686e7d1bba019 clo-845686e7d1bba019.wasm sha256:5e6cf80cd1b72ad6ecad283893f08d8db4901da421ece780af8114a134fc5bbe 588 kind=1 cid=clo-845686e7d1bba019 capc=1 argc=1 arity=66
+module clo-845686e7d1bba019 clo-845686e7d1bba019.wasm sha256:ed9d929940fe847ba66c5bfb2a0be346ab4be07dbcc0898df0ba3b85cca56ff4 596 kind=1 cid=clo-845686e7d1bba019 capc=1 argc=1 arity=66
 leaf clo-845686e7d1bba019 0 "vs.core/num-mul"
 leaf clo-845686e7d1bba019 1 "vs.core/num-inc"
 leaf clo-845686e7d1bba019 2 "vs.core/num-add"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

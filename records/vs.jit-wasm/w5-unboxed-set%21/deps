@@ -2,6 +2,7 @@
 deref
 reset!
 some?
+vs.analyzer/ty-unboxed?
 vs.jit-wasm/-u5-strget
 vs.jit-wasm/w5-unboxed-def
 vs.jit-wasm/w5-unboxed-fn

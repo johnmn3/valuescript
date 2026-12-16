@@ -5,5 +5,8 @@ span sha256:66c25bc8df94360847df57650164ef83aafdff5cc9c5328950818a9722383ef6 125
 module fn fn.wasm sha256:26fc0e89df3fbe5c50c044245f5aed4a28ca89e4e56a70e21ce454b64bac553f 416 kind=1
 leaf fn 0 "vs.core/prog--merge--2"
 inline vs.core/prog--merge--5
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--merge--8" ["a" "b" "c" "d" "e" "f" "g" "h"] [1 :any "no-axiom vs.core/prog--merge--2"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

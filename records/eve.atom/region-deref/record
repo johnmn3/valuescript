@@ -3,7 +3,7 @@ name eve.atom/region-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:9c8ed5595800a90736e30159a69a4ede8b61b8b658f8b970471d8ad1e7d41706 696
 module meta meta.wasm sha256:5c856d3445dd68ce988a88ecc7ec8cf651240a0a62287aee3fe5669f8a2ac647 1254 kind=0
-module fn fn.wasm sha256:4c7d21d80680faad86ad6832f2c245b350c4dd053e47ed11c8189cb5ad9586ac 7638 kind=1 arity=66
+module fn fn.wasm sha256:21f343396d5b7e6847a5a8fcc398219cbd26ac9ff59df5cfe431ffde746b853d 7646 kind=1 arity=66
 leaf meta 0 "eve.atom/region-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -94,5 +94,8 @@ leaf fn 63 "eve.atom/read-root-value"
 inline eve.atom/refresh-slabs!
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-load-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/region-deref" ["p__0" "atom-slot-idx"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "root-r" [9 :let "r__gdf1761307176_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1761307176_0"]]] [15 :let "sio" [16 :let "r__gdf1761307176_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1761307176_1"]]] [22 :let "ds" [23 :var "map__0'1"] [24 :any "op do"]]]]]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

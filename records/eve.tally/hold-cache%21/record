@@ -3,7 +3,7 @@ name eve.tally/hold-cache!
 source vendor/eve/src/eve/tally.cljc
 span sha256:62afcd08308fbd695dbc7a137f714030cae676c6bfd180c450d929015a63e4a4 750
 module meta meta.wasm sha256:d67a90fd6267a5f1efba4b6c8c661f8d7cd0a21cd10080109b43568f1d95d6ae 1395 kind=0
-module fn fn.wasm sha256:41d267462ce39804759c1b27e4d06103069d135eea50110d793b41cd549202b2 5868 kind=1 arity=67
+module fn fn.wasm sha256:1573fc67ba8ebfee6475f46ddd02599127a8f50ca733104cecbc05d39d674c14 5862 kind=1 arity=67
 leaf meta 0 "eve.tally/hold-cache!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,24 +36,26 @@ leaf fn 9 "eve.mem/-load-i32"
 leaf fn 10 "eve.tally/F_PUB"
 leaf fn 11 "lookup-value"
 leaf fn 12 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 13 "vs.core/num-ulong"
-leaf fn 14 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 15 "vs.core/num-lt"
-leaf fn 16 "\x02:leaf"
-leaf fn 17 "vs.core/rt-vec-lit"
-leaf fn 18 "seq"
-leaf fn 19 "peek"
-leaf fn 20 "nth"
-leaf fn 21 "pop"
-leaf fn 22 "eve.tally/readable?"
-leaf fn 23 "eve.tally/hold-one!"
-leaf fn 24 "\x02:new"
-leaf fn 25 "identical?"
-leaf fn 26 "\x02:norow"
-leaf fn 27 "eve.tally/refs"
-leaf fn 28 "into"
-leaf fn 29 "vs.core/num-long"
+leaf fn 13 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "\x02:leaf"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "seq"
+leaf fn 18 "peek"
+leaf fn 19 "nth"
+leaf fn 20 "pop"
+leaf fn 21 "eve.tally/readable?"
+leaf fn 22 "eve.tally/hold-one!"
+leaf fn 23 "\x02:new"
+leaf fn 24 "identical?"
+leaf fn 25 "\x02:norow"
+leaf fn 26 "eve.tally/refs"
+leaf fn 27 "into"
+leaf fn 28 "vs.core/num-long"
 inline eve.tally/flags
 inline eve.tally/hold!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/hold-cache!" ["sio" "hdr" "cache-off"] [1 :let "when_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "hdr"]] [5 :if [6 :var "when_let__0"] [7 :let "row" [8 :var "when_let__0"] [9 :if [10 :any "no-axiom not"] [11 :call "eve.tally/hold!" [12 :var "sio"] [13 :var "cache-off"] [14 :const :other]] [15 :const nil]]] [16 :const nil]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

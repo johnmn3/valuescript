@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/meta_co_drop
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:482077192dfdc409a515695a47cb2b55f864e74a0688d2af35b3e5dab0e96a2a 2014
-module kbody k1.body sha256:b86fb7b9868c20069b57af36c1fed80af0e0caf4e5f799c02376dca68b6fe2b5 458 mode=k1
+module kbody k1.body sha256:f49e62b6a3fc160dfb852feec4a1a6eadf68769afcdd85b322758c04e1ccce87 458 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

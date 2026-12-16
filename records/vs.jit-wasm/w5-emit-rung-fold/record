@@ -1,15 +1,19 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-fold
 source src/vs/jit_wasm.vs
-span sha256:a57d53e20d7935a96cb7742dd083db8a05815a2f73534ae786ee8ed909957277 334
-module fn fn.wasm sha256:19c6b88aa9957d7f4faa218b7c800a0a0713d8dcdc42bf4eeb8e7f9821405f4d 1021 kind=1
+span sha256:b8137cf09c8b4adff6e4fcc868979f194942d59b6d704768e71538f7984cc612 456
+module fn fn.wasm sha256:d7faac2c59afd499a9ab3e58ad9ed978d082c1baf3e71853e45599a4d2a4b75b 1152 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.jit-wasm/w5-emit-rung"
-leaf fn 5 "vs.jit-wasm/w5-emit-fold-step"
+leaf fn 4 "vs.jit-wasm/w5-emit-rung-dbl-door"
+leaf fn 5 "vs.jit-wasm/w5-emit-rung"
+leaf fn 6 "vs.jit-wasm/w5-emit-fold-step"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-fold" ["mb" "node" "env" "op"] [1 :let "argc" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "a0" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :const 0]] [8 :let "c0" [9 :call "vs.jit-wasm/w5-rung-mt" [10 :var "a0"] [11 :var "env"]] [12 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

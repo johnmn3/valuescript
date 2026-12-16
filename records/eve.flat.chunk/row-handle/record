@@ -5,7 +5,7 @@ span sha256:5721403ea888fd048e9cd19cce8dea70c8f8bd26888c1061cb954a8a7cb919a7 610
 module meta meta.wasm sha256:d512ef63c9480b92ef6a03148ec7cb38d9e24ca561818fb0dc3921b2b362cad4 1211 kind=0
 module value value.wasm sha256:62bc5bef81fa4a0be3a516e300646bffec8701ed16faed8eb019fa59b081e9e1 520 kind=2
 module meta.1 meta.1.wasm sha256:edf6e1be3dda6cb2cbc000bd81859cf9502f2f7e814483bfdc9659bd4c18555e 702 kind=0
-module fn fn.wasm sha256:5a9bd012f00481667cdf5dc2c5c8106ca4179845831702ece0d2f666f0aec01a 5733 kind=1 arity=67
+module fn fn.wasm sha256:46cbce94750b9d0a1f82f046bc801e69451447525e0d84d4fc14ce13e3e3a87c 5741 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/row-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,5 +81,8 @@ leaf fn 32 "vs.core/num-long"
 inline eve.flat.chunk/->RowSource
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/sister-factory
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/row-handle" ["ctx" "off" "i"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]] ["i'1" [4 :any "no-axiom vs.core/num-long"]]] [5 :let "bp" [6 :call "eve.flat.chunk/batch-parts" [7 :var "ctx'1"] [8 :var "off'1"]] [9 :let "sh" [10 :let "v__gdf1327545970_0" [11 :any "no-axiom vs.core/rt-field"] [12 :let "i__gdf1327545970_0" [13 :let "r__gdf1327545970_1" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf1327545970_1"]]] [19 :let "r__gdf1327545970_0" [20 :any "no-axiom vs.core/rt-nth-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :any "no-axiom vs.core/prog--nth--2"] [24 :var "r__gdf1327545970_0"]]]]] [25 :let "if_let__0" [26 :let "r__gdf1327545970_2" [27 :any "no-axiom vs.core/rt-get-door"] [28 :if [29 :any "no-axiom vs.core/rt-same?"] [30 :any "no-axiom vs.core/prog--get--2"] [31 :var "r__gdf1327545970_2"]]] [32 :if [33 :var "if_let__0"] [34 :let "ti" [35 :var "if_let__0"] [36 :let "ty" [37 :let "v__gdf1327545970_3" [38 :any "no-axiom vs.core/rt-field"] [39 :let "i__gdf1327545970_3" [40 :var "ti"] [41 :let "r__gdf1327545970_3" [42 :any "no-axiom vs.core/rt-nth-door"] [43 :if [44 :any "no-axiom vs.core/rt-same?"] [45 :any "no-axiom vs.core/prog--nth--2"] [46 :var "r__gdf1327545970_3"]]]]] [47 :let "if_let__0'1" [48 :call "eve.flat.chunk/sister-factory" [49 :let "r__gdf1327545970_4" [50 :any "no-axiom vs.core/rt-get-door"] [51 :if [52 :any "no-axiom vs.core/rt-same?"] [53 :any "no-axiom vs.core/prog--get--2"] [54 :var "r__gdf1327545970_4"]]] [55 :let "r__gdf1327545970_5" [56 :any "no-axiom vs.core/rt-get-door"] [57 :if [58 :any "no-axiom vs.core/rt-same?"] [59 :any "no-axiom vs.core/prog--get--2"] [60 :var "r__gdf1327545970_5"]]]] [61 :if [62 :var "if_let__0'1"] [63 :let "f" [64 :var "if_let__0'1"] [65 :any "op call"]] [66 :call "eve.flat.chunk/->FlatRow" [67 :var "ctx'1"] [68 :var "off'1"] [69 :var "i'1"] [70 :const nil] [71 :const nil] [72 :const nil]]]]]] [73 :call "eve.flat.chunk/->FlatRow" [74 :var "ctx'1"] [75 :var "off'1"] [76 :var "i'1"] [77 :const nil] [78 :const nil] [79 :const nil]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

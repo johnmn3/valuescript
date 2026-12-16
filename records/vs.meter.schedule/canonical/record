@@ -1,10 +1,14 @@
 vs-record 1
 name vs.meter.schedule/canonical
 source src/vs/meter/schedule.vs
-span sha256:15ce0ae971f7b941d4fe555ab978124938134880ed1cadf7f7a8c6d0f7b1baef 1255
-module fn fn.wasm sha256:5c4ec6b4377942a414f862a73dd329a7979c9c7407a9e26d9c76f635015fcc86 3265 kind=1
-module clo-702dbcc96192b56b clo-702dbcc96192b56b.wasm sha256:1409c8c2e4d0e37571a1ac71acafdc831eefc1d51cc3cbec3b429c9fa1a114d8 406 kind=1 cid=clo-702dbcc96192b56b capc=0 argc=1
-module clo-61a83ced364e51ea clo-61a83ced364e51ea.wasm sha256:2acaf5bc3f2b0dade6212e1f96e5f66850da4db274815b856dbec738d057e332 431 kind=1 cid=clo-61a83ced364e51ea capc=0 argc=1
+span sha256:6b66c244b78529567921fb951b8d809c0338ee9032c47a2a71c1da129c8bf530 1364
+module fn fn.wasm sha256:d7d32658676aac1a51b73eee28374b0180d1df86f4d324a6523d7f09345ca837 3434 kind=1
+module clo-201454234f107fab clo-201454234f107fab.wasm sha256:30c0b00e3ddbd94a85c077e3952c7b9c83b8fa6235c46e0448bce73471aadc19 386 kind=1 cid=clo-201454234f107fab capc=0 argc=2
+module clo-7dc04e9b84573a64 clo-7dc04e9b84573a64.wasm sha256:0114c0b1938dcca6ebfa8aedda5f59d4a3f197c23aad5f20a2852f308cf7ac52 535 kind=1 cid=clo-7dc04e9b84573a64 capc=0 argc=2
+module clo-6321c3ffdf16de9e clo-6321c3ffdf16de9e.wasm sha256:3d1fae5678af87394e8b1cef98624bc6f2d210a95821cf1d8f3491db5789ead9 338 kind=1 cid=clo-6321c3ffdf16de9e capc=0 argc=1
+module clo-f94b347c36e3111e clo-f94b347c36e3111e.wasm sha256:c6ba82f80facb8a56f0d1e9ad07d35dd73d99252ff362e58212ae7bb8ec0b513 462 kind=1 cid=clo-f94b347c36e3111e capc=0 argc=2
+module clo-df1ad76f8e2e9441 clo-df1ad76f8e2e9441.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-df1ad76f8e2e9441 capc=0 argc=1
+module clo-80e886f75eff4e62 clo-80e886f75eff4e62.wasm sha256:209f0d011071ecde14e65099510bb1c33b99935c449d1bd0188e769569ff4fb7 374 kind=1 cid=clo-80e886f75eff4e62 capc=0 argc=2
 leaf fn 0 "nil"
 leaf fn 1 "true?"
 leaf fn 2 "true"
@@ -17,47 +21,52 @@ leaf fn 8 "/"
 leaf fn 9 "str"
 leaf fn 10 ""
 leaf fn 11 "name"
-leaf fn 12 "count"
-leaf fn 13 "vs.meter.schedule/canon-chars"
-leaf fn 14 "lookup-value"
-leaf fn 15 "subs"
-leaf fn 16 "contains?"
-leaf fn 17 "vs.meter.schedule: a character outside \xcf\x83's alphabet in "
-leaf fn 18 "pr-str"
-leaf fn 19 "\x02:in"
-leaf fn 20 "vs.core/rt-kvmap-own"
-leaf fn 21 "ex-info"
-leaf fn 22 "throw-error"
-leaf fn 23 "string?"
-leaf fn 24 "\""
-leaf fn 25 "vs.core/num-integer?"
-leaf fn 26 "number?"
-leaf fn 27 "vs.meter.schedule: \xcf\x83 holds integers only, not "
-leaf fn 28 "map?"
-leaf fn 29 "{"
+leaf fn 12 "vs.meter.schedule/canon-word"
+leaf fn 13 "string?"
+leaf fn 14 "\""
+leaf fn 15 "vs.core/num-integer?"
+leaf fn 16 "number?"
+leaf fn 17 "vs.meter.schedule: \xcf\x83 holds integers only, not "
+leaf fn 18 "\x02:in"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "ex-info"
+leaf fn 21 "throw-error"
+leaf fn 22 "map?"
+leaf fn 23 "{"
+leaf fn 24 "clo-201454234f107fab"
+leaf fn 25 "clo-7dc04e9b84573a64"
+leaf fn 26 "reduce"
+leaf fn 27 "count"
+leaf fn 28 "values-equal"
+leaf fn 29 "nth"
 leaf fn 30 " "
-leaf fn 31 "clo-702dbcc96192b56b"
-leaf fn 32 "first"
-leaf fn 33 "clo-61a83ced364e51ea"
-leaf fn 34 "map"
-leaf fn 35 "sort-by"
-leaf fn 36 "interpose"
-leaf fn 37 "apply"
-leaf fn 38 "}"
-leaf fn 39 "set?"
-leaf fn 40 "#{"
-leaf fn 41 "vs.meter.schedule/canonical"
-leaf fn 42 "make-fn-value"
-leaf fn 43 "sort"
-leaf fn 44 "vector?"
-leaf fn 45 "["
-leaf fn 46 "]"
-leaf fn 47 "vs.meter.schedule: no canonical text for "
-leaf clo-702dbcc96192b56b 0 "nth"
-leaf clo-702dbcc96192b56b 1 " "
-leaf clo-702dbcc96192b56b 2 "str"
-leaf clo-61a83ced364e51ea 0 "nth"
-leaf clo-61a83ced364e51ea 1 "vs.meter.schedule/canonical"
-inline vs.meter.schedule/canon-word
+leaf fn 31 "}"
+leaf fn 32 "set?"
+leaf fn 33 "#{"
+leaf fn 34 "clo-f94b347c36e3111e"
+leaf fn 35 "vector?"
+leaf fn 36 "["
+leaf fn 37 "clo-80e886f75eff4e62"
+leaf fn 38 "]"
+leaf fn 39 "vs.meter.schedule: no canonical text for "
+leaf fn 40 "pr-str"
+leaf clo-201454234f107fab 0 "nth"
+leaf clo-201454234f107fab 1 " "
+leaf clo-201454234f107fab 2 "str"
+leaf clo-201454234f107fab 3 "conj"
+leaf clo-7dc04e9b84573a64 0 "nth"
+leaf clo-7dc04e9b84573a64 1 "clo-6321c3ffdf16de9e"
+leaf clo-7dc04e9b84573a64 2 "vs.meter.schedule/canonical"
+leaf clo-7dc04e9b84573a64 3 "vs.meter.schedule/insert-by"
+leaf clo-6321c3ffdf16de9e 0 "nth"
+leaf clo-f94b347c36e3111e 0 "clo-df1ad76f8e2e9441"
+leaf clo-f94b347c36e3111e 1 "vs.meter.schedule/canonical"
+leaf clo-f94b347c36e3111e 2 "vs.meter.schedule/insert-by"
+leaf clo-80e886f75eff4e62 0 "vs.meter.schedule/canonical"
+leaf clo-80e886f75eff4e62 1 "conj"
+inline vs.meter.schedule/join-sp
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/canonical" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom true?"] [6 :const :other] [7 :if [8 :any "no-axiom false?"] [9 :const :other] [10 :if [11 :any "no-axiom keyword?"] [12 :call "vs.meter.schedule/canon-word" [13 :any "no-axiom str"]] [14 :if [15 :any "no-axiom string?"] [16 :any "no-axiom str"] [17 :if [18 :any "no-axiom vs.core/num-integer?"] [19 :any "no-axiom str"] [20 :if [21 :any "no-axiom number?"] [22 :any "op throw"] [23 :if [24 :any "no-axiom map?"] [25 :any "no-axiom str"] [26 :if [27 :any "no-axiom set?"] [28 :any "no-axiom str"] [29 :if [30 :any "no-axiom vector?"] [31 :any "no-axiom str"] [32 :any "op throw"]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

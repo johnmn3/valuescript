@@ -2,18 +2,17 @@ vs-record 1
 name clo-235544c70b52910b
 source vendor/eve/src/eve/vec.cljc
 span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
-module clo-235544c70b52910b clo-235544c70b52910b.wasm sha256:7edbfef7b2d196ca4b6d3c8f6fe3b7f50db447a6715df11cab489ed7bd86b147 2750 kind=1 cid=clo-235544c70b52910b capc=1 argc=2 arity=67
+module clo-235544c70b52910b clo-235544c70b52910b.wasm sha256:40aa1900cac7913c8b83a3d0a95508e4b8a9c3ecf379462094212364f2f827d6 2457 kind=1 cid=clo-235544c70b52910b capc=1 argc=2 arity=67
 leaf clo-235544c70b52910b 0 "nth"
 leaf clo-235544c70b52910b 1 "vs.core/num-zero?"
 leaf clo-235544c70b52910b 2 "vs.core/num-bnot"
 leaf clo-235544c70b52910b 3 "eve.vec/MASK"
 leaf clo-235544c70b52910b 4 "lookup-value"
 leaf clo-235544c70b52910b 5 "vs.core/rt-lng-bits"
-leaf clo-235544c70b52910b 6 "vs.core/num-mul"
-leaf clo-235544c70b52910b 7 "eve.deftype-proto.alloc/node-i32"
-leaf clo-235544c70b52910b 8 "eve.vec/SHIFT_STEP"
-leaf clo-235544c70b52910b 9 "vs.core/num-sub"
-leaf clo-235544c70b52910b 10 "eve.vec/NODE_SIZE"
-leaf clo-235544c70b52910b 11 "vs.core/num-min"
+leaf clo-235544c70b52910b 6 "eve.deftype-proto.alloc/node-i32"
+leaf clo-235544c70b52910b 7 "eve.vec/SHIFT_STEP"
+leaf clo-235544c70b52910b 8 "vs.core/num-sub"
+leaf clo-235544c70b52910b 9 "eve.vec/NODE_SIZE"
+leaf clo-235544c70b52910b 10 "vs.core/num-min"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

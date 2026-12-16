@@ -2,11 +2,10 @@ vs-record 1
 name clo-8bda8ccd4608391a
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9a71472da758ad24866bb89dcec4b7bafbaf62b8249b0f686c04d788be5ac993 972
-module clo-8bda8ccd4608391a clo-8bda8ccd4608391a.wasm sha256:b7ce674c9fc0a8184c0bc7f485a8032deb3cb5168d76e7b8ae1792bfe8b45e19 801 kind=1 cid=clo-8bda8ccd4608391a capc=2 argc=0 arity=66
+module clo-8bda8ccd4608391a clo-8bda8ccd4608391a.wasm sha256:4a0ab56e7a1e80b8d47950c56ddfc4a5cce7bb1d670c923b17df24251b6a4fa8 719 kind=1 cid=clo-8bda8ccd4608391a capc=2 argc=0 arity=66
 leaf clo-8bda8ccd4608391a 0 "vs.core/rt-count-raw"
 leaf clo-8bda8ccd4608391a 1 "vs.core/char-count"
 leaf clo-8bda8ccd4608391a 2 "vs.core/rt-lng-bits"
-leaf clo-8bda8ccd4608391a 3 "vs.core/num-dec"
-leaf clo-8bda8ccd4608391a 4 "eve.flat-io/buf-varint"
+leaf clo-8bda8ccd4608391a 3 "eve.flat-io/buf-varint"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

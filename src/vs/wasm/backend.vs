@@ -877,7 +877,7 @@
 (defn d-long-checked
   "w5-emit-long-checked: the checked long op (op 1 add 2 sub 3 mul; ks kv its i32 literal) over the operand forms a b — both pushed, then
    set into s1 / s0 (wasm/set-all!), the wrapped result into s2, and on overflow the operands boxed into the SAME checked row (the node's
-   own callee leaf; sargc 2 over both, 1 over a alone) followed by `unreachable`"
+   own callee leaf; sargc 2 over both, 1 over a alone, 3 over b alone — unary minus, 0 - x: unit N) followed by `unreachable`"
   [cx node op a b sargc ks kv]
   (let [s0 (rung-s cx 0) s1 (rung-s cx 1) s2 (rung-s cx 2) noff (jw/-wcoff node)]
     (when (< noff 0) (gap! "w5-emit-long-checked: the callee leaf"))
@@ -887,26 +887,30 @@
                   (cu/dsl-list6 'wasm/if :- :i64 (d-ovf-flag op s0 s1 s2 ks kv)
                                 (cu/dsl-list3 'wasm/do
                                               (cu/dsl-list2 'wasm/drop
-                                                            (if (= sargc 2)
-                                                              (dcall-form cx (cu/dsl-list2 (d-box-local cx s0 0xF2) (d-box-local cx s1 0xF2)) noff (jw/wu-fi-d2))
-                                                              (dcall-form cx (cu/dsl-list1 (d-box-local cx s0 0xF2)) noff (jw/wu-fi-d1))))
+                                                            (cond
+                                                              (= sargc 2) (dcall-form cx (cu/dsl-list2 (d-box-local cx s0 0xF2) (d-box-local cx s1 0xF2)) noff (jw/wu-fi-d2))
+                                                              (= sargc 3) (dcall-form cx (cu/dsl-list1 (d-box-local cx s1 0xF2)) noff (jw/wu-fi-d1))
+                                                              :else (dcall-form cx (cu/dsl-list1 (d-box-local cx s0 0xF2)) noff (jw/wu-fi-d1))))
                                               (cu/dsl-list1 'wasm/unreachable))
                                 s2))))
 
 (defn d-dbl-op "w5-emit-dbl-op: f64.add / sub / mul over the forms a b" [op a b]
   (cu/dsl-list3 (cond (= op 1) 'wasm/+ (= op 2) 'wasm/- :else 'wasm/*) a b))
 
-(declare d-emit-rung)
+(declare d-emit-rung d-rung-dbl-door)
 
 (defn d-rung-fold
   "w5-emit-rung-fold: the left fold of a vs.core/num-add / sub / mul over rung operands — the accumulator form against the next operand,
-   a long accumulator meeting a Double converted first (f64.convert_i64_s), a long operand meeting a Double accumulator after it"
+   a long accumulator meeting a Double converted first (f64.convert_i64_s), a long operand meeting a Double accumulator after it.
+   Pair 2 (unit N): an operand the rung does not class — the first, or one meeting a Double accumulator (jw/w5-rung-dd-fold-mt
+   admits no other) — through THE DOUBLE DOOR (d-rung-dbl-door)"
   [cx node env op]
   (let [argc (jw/ir-call-argc node) a0 (jw/call-arg node 0) c0 (jw/w5-rung-mt a0 env)]
-    (loop [i 1 acc (d-emit-rung cx a0 env c0) ca c0]
+    (loop [i 1 acc (if (< c0 0) (d-rung-dbl-door cx a0 env) (d-emit-rung cx a0 env c0)) ca (if (< c0 0) 0xF3 c0)]
       (if (< i argc)
         (let [a (jw/call-arg node i) ci (jw/w5-rung-mt a env)]
           (cond
+            (< ci 0) (recur (inc i) (d-dbl-op op acc (d-rung-dbl-door cx a env)) 0xF3)
             (and (= ca 0xF2) (= ci 0xF2)) (let [ks (jw/w5-mul-k-side node op i)]
                                             (recur (inc i) (if (jw/w5-range-safe-env? node env)   ;; F3r': overflow ruled out — the bare i64 op
                                                              (cu/dsl-list3 (cond (= op 1) 'wasm/+ (= op 2) 'wasm/- :else 'wasm/*) acc (d-emit-rung cx a env 0xF2))
@@ -918,16 +922,25 @@
         acc))))
 
 (defn d-rung-neg
-  "w5-emit-rung-neg: unary minus (op 2 at argc 1) — 0 - x, checked for a long (the d-long-checked
-   form of d-rung-step's dec arm, operands (0, x)), f64-neg for a Double. LOOPCALL DIAGNOSIS §5
-   fragment 4, spellings cut against the pair-6 tree (d-rung-step / backend.vs:3087)."
+  "w5-emit-rung-neg: unary minus (op 2 at argc 1) — 0 - x: the bare i64 sub for a long (unit N: it wraps), the checked one
+   under the throw mode's name (d-long-checked over (0, x), its row taking x: sargc 3), f64-neg for a Double. LOOPCALL
+   DIAGNOSIS §5 fragment 4, spellings cut against the pair-6 tree (d-rung-step / backend.vs:3087)."
   [cx node env]
   (let [a (jw/call-arg node 0) c (jw/w5-rung-mt a env) x (d-emit-rung cx a env c)]
     (if (= c 0xF2)
       (if (jw/w5-range-safe-env? node env)                             ;; F3r': overflow ruled out — the bare i64 sub
         (cu/dsl-list3 'wasm/- 0 x)
-        (d-long-checked cx node 2 0 x 1 -1 0))
+        (d-long-checked cx node 2 0 x 3 -1 0))
       (cu/dsl-list2 'wasm/f64-neg x))))
+(defn d-rung-exact
+  "w5-emit-rung-exact (unit N): the exact functions over proven longs — 70 add 71 sub 72 mul (two) · 73 inc 74 dec 75 neg
+   (one): d-long-checked, its slow arm the node's own callee (the function, which throws \"long overflow\")"
+  [cx node env op]
+  (let [x (d-emit-rung cx (jw/call-arg node 0) env 0xF2)]
+    (cond
+      (<= op 72) (d-long-checked cx node (- op 69) x (d-emit-rung cx (jw/call-arg node 1) env 0xF2) 2 -1 0)
+      (= op 75) (d-long-checked cx node 2 0 x 3 -1 0)
+      :else (d-long-checked cx node (if (= op 73) 1 2) x 1 1 -1 0))))
 (defn d-rung-step
   "w5-emit-rung-step: inc (op 4) / dec (op 5) — a +/- the constant 1: checked for a long, f64.add / f64.sub of 1.0 for a Double"
   [cx node env op]
@@ -949,14 +962,20 @@
 (declare d-bit-operand)
 (defn d-rung-bit
   "w5-emit-rung-bit: the bit ops (22 band 23 bor 24 bxor 25 bandn 26 shl 27 shr 28 ushr 29 bnot), each its one i64 op — bnot an xor
-   with -1, bandn an and over y's; an operand the rung does not class long through THE BIT DOOR (d-bit-operand)"
+   with -1, bandn an and over y's; band / bor / bxor the left fold over two or more operands (unit N); an operand the rung does
+   not class long through THE BIT DOOR (d-bit-operand)"
   [cx node env op]
   (let [x (d-bit-operand cx (jw/call-arg node 0) env)]
     (cond
       (= op 29) (cu/dsl-list3 'wasm/bit-xor x -1)
       (= op 25) (cu/dsl-list3 'wasm/bit-and x (cu/dsl-list3 'wasm/bit-xor (d-bit-operand cx (jw/call-arg node 1) env) -1))
-      :else (cu/dsl-list3 (cond (= op 22) 'wasm/bit-and (= op 23) 'wasm/bit-or (= op 24) 'wasm/bit-xor (= op 26) 'wasm/shl
-                                (= op 27) 'wasm/shr :else 'wasm/shr-u)
+      (<= op 24) (let [argc (jw/ir-call-argc node)
+                       o (cond (= op 22) 'wasm/bit-and (= op 23) 'wasm/bit-or :else 'wasm/bit-xor)]
+                   (loop [i 1 acc x]
+                     (if (< i argc)
+                       (recur (inc i) (cu/dsl-list3 o acc (d-bit-operand cx (jw/call-arg node i) env)))
+                       acc)))
+      :else (cu/dsl-list3 (cond (= op 26) 'wasm/shl (= op 27) 'wasm/shr :else 'wasm/shr-u)
                           x (d-bit-operand cx (jw/call-arg node 1) env)))))
 
 (defn d-rung-count
@@ -971,33 +990,40 @@
   "w5-emit-rung-int: (long x) of an operand the rung does not class long is THE LONG BINDING EDGE (F3f, d-rung-long-door); else
    d-rung-int-long"
   [cx node env op]
-  (if (and (= op 32) (not (= (jw/w5-rung-mt (jw/call-arg node 0) env) 0xF2)))
-    (d-rung-long-door cx node env)
-    (d-rung-int-long cx node env op)))
+  (let [c (if (= op 32) (jw/w5-rung-mt (jw/call-arg node 0) env) 0xF2)]
+    (cond
+      (= c 0xF2) (d-rung-int-long cx node env op)
+      ;; unit N (UN §2.1, D3): (long x) of a rung Double — i64.trunc_sat_f64_s
+      (= c 0xF3) (cu/dsl-list2 'wasm/i64-trunc-sat-f64-s (d-emit-rung cx (jw/call-arg node 0) env 0xF3))
+      :else (d-rung-long-door cx node env))))
+(defn d-rung-ddiv
+  "w5-emit-rung-ddiv (unit N, THE DOUBLE EDGE, op 76): (/ a b) with a Double operand — both operands as f64 (a long converted),
+   f64.div. Pair 2: an operand the rung does not class through THE DOUBLE DOOR (the other is the Double: jw/w5-rung-call-mt)"
+  [cx node env]
+  (let [a (jw/call-arg node 0) b (jw/call-arg node 1) ca (jw/w5-rung-mt a env) cb (jw/w5-rung-mt b env)
+        x (if (< ca 0) (d-rung-dbl-door cx a env) (d-emit-rung cx a env ca))
+        y (if (< cb 0) (d-rung-dbl-door cx b env) (d-emit-rung cx b env cb))]
+    (cu/dsl-list3 'wasm/div
+                  (if (= ca 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 x) x)
+                  (if (= cb 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 y) y))))
+(defn d-rung-todbl
+  "w5-emit-rung-todbl (unit N, THE DOUBLE EDGE, op 77): (double x) — a long converted (f64.convert_i64_s), a Double itself"
+  [cx node env]
+  (let [a (jw/call-arg node 0) c (jw/w5-rung-mt a env) x (d-emit-rung cx a env c)]
+    (if (= c 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 x) x)))
 (defn d-rung-int-long
-  "w5-emit-rung-int-long: the int casts (32 long · 33 unchecked-int · 34 unchecked-multiply-int) — a long itself; its low 32 bits sign-extended;
-   both operands in the int range (set-all! into s0 s1) then i32.mul of the low words sign-extended, else both boxed into the same row
-   followed by `unreachable`"
+  "w5-emit-rung-int-long: the int casts (32 long · 33 unchecked-int · 34 unchecked-multiply-int) — a long itself; its low 32 bits
+   sign-extended; i32.mul of the two operands' low words, sign-extended (unit N: the int cast of a long wraps, so no range
+   test and no row)"
   [cx node env op]
   (let [x (d-emit-rung cx (jw/call-arg node 0) env 0xF2)]
     (cond
       (= op 32) x
       (= op 33) (cu/dsl-list2 'wasm/i64-extend-i32-s (cu/dsl-list2 'wasm/i32-wrap-i64 x))
-      :else
-      (let [s0 (rung-s cx 0) s1 (rung-s cx 1) noff (jw/-wcoff node)]
-        (when (< noff 0) (gap! "w5-emit-rung-int: the callee leaf"))
-        (cu/dsl-list3 'wasm/do
-                      (cu/dsl-list4 'wasm/set-all! (cu/vec-form (cu/dsl-list2 s0 s1)) x (d-emit-rung cx (jw/call-arg node 1) env 0xF2))
-                      (cu/dsl-list6 'wasm/if :- :i64
-                                    (cu/dsl-list3 'wasm/bit-and
-                                                  (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i64-extend-i32-s (cu/dsl-list2 'wasm/i32-wrap-i64 s0)) s0)
-                                                  (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i64-extend-i32-s (cu/dsl-list2 'wasm/i32-wrap-i64 s1)) s1))
-                                    (cu/dsl-list2 'wasm/i64-extend-i32-s
-                                                  (cu/dsl-list3 'wasm/* (cu/dsl-list2 'wasm/i32-wrap-i64 s0) (cu/dsl-list2 'wasm/i32-wrap-i64 s1)))
-                                    (cu/dsl-list3 'wasm/do
-                                                  (cu/dsl-list2 'wasm/drop
-                                                                (dcall-form cx (cu/dsl-list2 (d-box-local cx s0 0xF2) (d-box-local cx s1 0xF2)) noff (jw/wu-fi-d2)))
-                                                  (cu/dsl-list1 'wasm/unreachable))))))))
+      :else (cu/dsl-list2 'wasm/i64-extend-i32-s
+                          (cu/dsl-list3 'wasm/*
+                                        (cu/dsl-list2 'wasm/i32-wrap-i64 x)
+                                        (cu/dsl-list2 'wasm/i32-wrap-i64 (d-emit-rung cx (jw/call-arg node 1) env 0xF2)))))))
 
 (defn d-rung-dbl-lit
   "w5-emit-dbl-lit: (vs.core/rt-dbl-bits hi lo) — f64.reinterpret_i64 of (hi << 32) | lo"
@@ -1729,6 +1755,9 @@
       (= op 67) (d-rung-length cx node env)                     ;; F3h: THE LENGTH READ IN THE RUNG
       (= op 68) (d-rung-addr cx node env)                         ;; OP68: rt-addr IN THE RUNG
       (= op 69) (d-rung-scan16 cx node env)                       ;; OP69: rt-scan16 IN THE RUNG (W9 Phase F)
+      (and (>= op 70) (<= op 75)) (d-rung-exact cx node env op)   ;; unit N: THE EXACT FUNCTIONS IN THE RUNG
+      (= op 76) (d-rung-ddiv cx node env)                         ;; unit N: THE DOUBLE EDGE
+      (= op 77) (d-rung-todbl cx node env)
       :else (gap! "w5-emit-rung-call: an op the rung does not carry"))))
 
 (defn d-emit-rung
@@ -1962,6 +1991,62 @@
   [cx a env]
   (if (= (jw/w5-rung-mt a env) 0xF2) (d-emit-rung cx a env 0xF2) (d-rung-bit-door cx a env)))
 
+;; ══ THE NUMBER BOXES READ IN PLACE, THE DOUBLE DOOR (type-system unit N, pair 2) — the DSL twins of jit_wasm.vs's
+;; w5-emit-lngbox-test / w5-emit-f64box-test / w5-emit-rung-dbl-door, form for form (the words read are the kernel's:
+;; program_runtime.vs "UP1 A2 slice 2 — a program's LONG and DOUBLE") ═══════════════════════════════════════════════════════
+
+(defn d-lngbox-test
+  "w5-emit-lngbox-test: the i32 local t (not $i32p) holds a Long the door reads in place, a raw 0/1 — inside the slab, the FLOAT64
+   key, and either the LONG mark, or no UPA2 mark and a double that is in [-2^53, 2^53), integral, and not -0.0 (its high word)"
+  [t]
+  (let [x (cu/dsl-list4 'wasm/f64-load t :offset 16)]
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u t (int-form 65536))
+                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u t (slab-end))
+                                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load t) -151587082)
+                                              (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 8) (int-form 843141205))
+                                                            (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 12) (int-form 543649388))
+                                                            (cu/dsl-list3 'wasm/bit-and
+                                                                          (cu/dsl-list3 'wasm/bit-and
+                                                                                        (cu/dsl-list2 'wasm/zero? (cu/dsl-list3 'wasm/shr-u (cu/dsl-list3 'wasm/+ (cu/dsl-list2 'wasm/i64-trunc-sat-f64-s x) (d-pow2 53)) 54))
+                                                                                        (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/f64-trunc x) x))
+                                                                          (cu/dsl-list3 'wasm/not= (cu/dsl-list4 'wasm/i32-load t :offset 20) -2147483648)))
+                                              0)
+                                0)
+                  0)))
+
+(defn d-f64box-test
+  "w5-emit-f64box-test: the i32 local t (not $i32p) is a FLOAT64 block whose double @+16 is its (double x) — inside the slab, the
+   FLOAT64 key, not a BIGF — a raw 0/1"
+  [t]
+  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u t (int-form 65536))
+                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u t (slab-end))
+                              (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load t) -151587082)
+                                            (cu/dsl-list2 'wasm/zero?
+                                                          (cu/dsl-list3 'wasm/bit-and
+                                                                        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 8) (int-form 843141205))
+                                                                        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 12) (int-form 543648098))))
+                                            0)
+                              0)
+                0))
+
+(defn d-rung-dbl-door
+  "w5-emit-rung-dbl-door: THE DOUBLE DOOR — the operand a, which the rung does not class, as the f64 its op needs: boxed into the
+   derived i32 scratch t; a Long in i32 ($i32p) unboxed and converted; else, unless t is a FLOAT64 block read in place
+   (d-f64box-test), the num-double row by name over the box, its FLOAT64 answer into t; then the double @+16"
+  [cx a env]
+  (let [ti (jw/w5-mmap-scratch (cx-mb cx)) t (lsym ti)
+        noff (jw/wasm-intern-str "vs.core/num-double")]
+    (if (< noff 0)
+      (gap! "w5-emit-rung-dbl-door: the num-double leaf")
+      (cu/dsl-list3 (quote wasm/do)
+                    (cu/dsl-list3 (quote wasm/set!) t (cu/pair-form (d-emit-as-boxed cx a env host-type)))
+                    (cu/dsl-list6 'wasm/if :- :f64 (d-guard-test-one ti)
+                                  (cu/dsl-list2 'wasm/f64-convert-i64 (d-unbox-q t))
+                                  (cu/dsl-list3 (quote wasm/do)
+                                                (cu/dsl-list3 'wasm/when (cu/dsl-list2 'wasm/zero? (d-f64box-test t))
+                                                              (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1))))
+                                                (cu/dsl-list4 'wasm/f64-load t :offset 16)))))))
+
 (defn d-rung-let
   "jw/w5-emit-rung-let: an elided let as a rung value — each binding set at its own type, then the body raw at target"
   [cx node env target]
@@ -1974,17 +2059,49 @@
               [e acc]))]
     (cu/dsl-list* 'wasm/do (cu/form-conj (nth r 1) (d-emit-rung cx (jw/ir-body node) (nth r 0) target)))))
 
+(defn d-rung-eq-door
+  "w5-emit-rung-eq-door: THE EQ DOOR (unit N, pair 2; jw/w5-rung-test? ops 15 / 16) — `(= x L)` / `(not= x L)`, either order, L a
+   rung long, x an operand the rung does not class. Both operands pushed in their order — x boxed, L raw — then set (x into the
+   derived i32 scratch t, L into s0: wasm/set-all!); a Long in i32 ($i32p) or a Long box read in place (d-lngbox-test) compared
+   as an i64, anything else the node's own row over the two boxes in operand order, its boolean read through u.tr"
+  [cx test env op]
+  (let [a (jw/call-arg test 0) b (jw/call-arg test 1)
+        xa (< (jw/w5-rung-mt a env) 0)
+        ti (jw/w5-mmap-scratch (cx-mb cx)) t (lsym ti) s0 (rung-s cx 0)
+        noff (jw/-wcoff test)
+        cmp (if (= op 15) 'wasm/= 'wasm/not=)]
+    (if (< noff 0)
+      (gap! "w5-emit-rung-eq-door: the callee leaf")
+      (cu/dsl-list3 (quote wasm/do)
+                    (if xa
+                      (cu/dsl-list4 'wasm/set-all! (cu/vec-form (cu/dsl-list2 t s0))
+                                    (cu/pair-form (d-emit-as-boxed cx a env host-type)) (d-emit-rung cx b env 0xF2))
+                      (cu/dsl-list4 'wasm/set-all! (cu/vec-form (cu/dsl-list2 s0 t))
+                                    (d-emit-rung cx a env 0xF2) (cu/pair-form (d-emit-as-boxed cx b env host-type))))
+                    (cu/dsl-list6 'wasm/if :- :i32 (d-guard-test-one ti)
+                                  (cu/dsl-list3 cmp (d-unbox-q t) s0)
+                                  (cu/dsl-list6 'wasm/if :- :i32 (d-lngbox-test t)
+                                                (cu/dsl-list3 cmp (d-lng-of t) s0)
+                                                (call-fi cx (jw/wu-fi-tr)
+                                                         (cu/dsl-list1 (dcall-form cx (if xa
+                                                                                        (cu/dsl-list2 t (d-box-local cx s0 0xF2))
+                                                                                        (cu/dsl-list2 (d-box-local cx s0 0xF2) t))
+                                                                                   noff (jw/wu-fi-d2))))))))))
+
 (defn d-rung-cmp
   "w5-emit-rung-cmp: a fused two-operand test — both long: the i64 compare (11 lt 12 gt 13 le 14 ge 15 eq 16 ne); a Double in the mix:
-   both operands as f64 (a long converted), the f64 compare"
+   both operands as f64 (a long converted), the f64 compare. 78 (unit N): (== a b), eq in either class. Pair 2: an operand the
+   rung does not class (jw/w5-rung-test? admits it for 15 / 16 only) is THE EQ DOOR"
   [cx test env op]
-  (let [a (jw/call-arg test 0) b (jw/call-arg test 1) ca (jw/w5-rung-mt a env) cb (jw/w5-rung-mt b env)
-        x (d-emit-rung cx a env ca) y (d-emit-rung cx b env cb)]
-    (if (and (= ca 0xF2) (= cb 0xF2))
-      (cu/dsl-list3 (cond (= op 11) 'wasm/< (= op 12) 'wasm/> (= op 13) 'wasm/<= (= op 14) 'wasm/>= (= op 15) 'wasm/= :else 'wasm/not=) x y)
-      (cu/dsl-list3 (cond (= op 11) 'wasm/< (= op 12) 'wasm/> (= op 13) 'wasm/<= :else 'wasm/>=)
-                    (if (= ca 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 x) x)
-                    (if (= cb 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 y) y)))))
+  (let [a (jw/call-arg test 0) b (jw/call-arg test 1) ca (jw/w5-rung-mt a env) cb (jw/w5-rung-mt b env)]
+    (if (or (< ca 0) (< cb 0))
+      (d-rung-eq-door cx test env op)
+      (let [x (d-emit-rung cx a env ca) y (d-emit-rung cx b env cb)]
+        (if (and (= ca 0xF2) (= cb 0xF2))
+          (cu/dsl-list3 (cond (= op 11) 'wasm/< (= op 12) 'wasm/> (= op 13) 'wasm/<= (= op 14) 'wasm/>= (= op 15) 'wasm/= (= op 78) 'wasm/= :else 'wasm/not=) x y)
+          (cu/dsl-list3 (cond (= op 11) 'wasm/< (= op 12) 'wasm/> (= op 13) 'wasm/<= (= op 78) 'wasm/= :else 'wasm/>=)
+                        (if (= ca 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 x) x)
+                        (if (= cb 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 y) y)))))))
 
 (defn d-rung-pred
   "w5-emit-rung-pred: a fused one-operand test — 17 zero? 18 pos? 19 neg? over a long / Double, 20 even? 21 odd? over a long"
@@ -2009,7 +2126,7 @@
       (let [a (jw/call-arg test 0)]
         (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop (d-emit-rung cx a env (jw/w5-rung-mt a env))) 1))
       (let [op (jw/w5-rung-op test)]
-        (if (<= op 16) (d-rung-cmp cx test env op) (d-rung-pred cx test env op))))))
+        (if (or (<= op 16) (= op 78)) (d-rung-cmp cx test env op) (d-rung-pred cx test env op))))))
 
 
 ;; ══ REGION the parameter edge (jit_wasm.vs THE PARAMETER EDGE — emission; this is its DSL twin, form for form) ═════════════════
@@ -2363,9 +2480,12 @@
    block's cid is its row R and clo-invoke<k> reaches the row's invoke.d<k> (invoke-defns above: captures first). A cid no
    load published (a lifted def with no row: arity past 3) reads h.V's miss, the name's own fn value — whose cid is the
    content cid, as before. A session module is loaded — and, since THE MACRO LOAD, also dumped and linked into the program:
-   there THE LINK rewrites every constant whose text keys a closure row to the row (boot.vs $lk_dsite, rule (3)), h.V's
-   argument included, so the site is `(if (< cid 65536) cid (clo-cid (h.V cid)))` — the row as it stands in a linked
-   program (what a program's own mint passes), the loader's fn value in the session, where the cid is its name leaf.
+   there THE LINK rewrites every constant whose text keys a closure row to the row (boot.vs $lk_dsite, rule (3)), so the
+   site is `(if (< cid 65536) cid (clo-cid (h.V cid)))` — the row as it stands in a linked program (what a program's own
+   mint passes), the loader's fn value in the session, where the cid is its name leaf. In a link the row decides the
+   `if`, and rule (3) writes the whole operand as `i32.const <the row>` (boot.vs $lk_sesscid): left in, the core walk
+   read the `if` as an unknown cid and took the coarse fallback for every program the Java stream serves (unit 6,
+   2026-12-14).
    MEASURED before (the macro lane, image 24f2bb5a): a loaded value def holding closures — java.util.AbstractMap's
    -methods, which a program's (java.util.HashMap.) composes — linked `i32.const 439 · call var-or-fn-value · i32.load +20`,
    and the program trapped out of bounds (`(let [m (java.util.HashMap.)] … (.clear m) …)` with a defmacro beside it;
@@ -2922,7 +3042,8 @@
 (defn d-t1-door-l
   "w5-emit-t1-door-l: (+ acc x) / (- acc x) in a rung copy — the carry, then x boxed into the derived i32 scratch t; a Long in
    any representation (d-long-test, THE LONG ARM) read as its long, anything else the node's own row over the boxed carry and t, its answer held (the frame's
-   hold imports) into the bail local and 0 in x's place; then the checked long op over the carry and that (d-long-checked)"
+   hold imports) into the bail local and 0 in x's place; then the long op over the carry and that — bare (unit N: it wraps),
+   or d-long-checked under the throw mode's name (jw/w5-range-safe-env?)"
   [cx node env op j]
   (let [mb (cx-mb cx)
         lc (lsym (jw/w5-t1-carry-j mb env j))
@@ -2932,13 +3053,14 @@
         noff (jw/-wcoff node)]
     (when (< noff 0) (gap! "w5-emit-t1-door: the callee leaf"))
     (let [row (dcall-form cx (cu/dsl-list2 (d-box-local cx lc 0xF2) t) noff (jw/wu-fi-d2))
-          bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)]
-      (d-long-checked cx node op lc
-                      (d-door-x cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env 0x7e ti   ;; U2 step 5b
-                                (cu/dsl-list6 'wasm/if :- :i64 (d-long-test t)   ;; THE LONG ARM (U2 step 3)
-                                              (d-lng-of t)
-                                              (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))
-                      2 -1 0))))
+          bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)
+          x (d-door-x cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env 0x7e ti   ;; U2 step 5b
+                      (cu/dsl-list6 'wasm/if :- :i64 (d-long-test t)   ;; THE LONG ARM (U2 step 3)
+                                    (d-lng-of t)
+                                    (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))]
+      (if (jw/w5-range-safe-env? node env)                             ;; unit N: the carry wraps; checked under the throw mode's name
+        (cu/dsl-list3 (if (= op 1) 'wasm/+ 'wasm/-) lc x)
+        (d-long-checked cx node op lc x 2 -1 0)))))
 
 (defn d-t1-door
   "w5-emit-t1-door: the Double door under jw/w5-t1-dbl? (d-t1-door-d), else the long door (d-t1-door-l)"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-reductions
 source src/vs/core.vs
 span sha256:3c54aedc8d02a33bf5d4cb9a43c83ea7ee02bddf80dde325e0e81edd2cdb78f7 410
-module fn fn.wasm sha256:c3cb09d0cdb026eceaf9e2559729b43d4ba1946223d08f2abc216b66ab94953a 2479 kind=1
+module fn fn.wasm sha256:50c0fd017fd30bcdc67d2397570a634b49f4608d42d55a7bebe7b1253deb3906 2487 kind=1
 module clo-a63a4a09838df63e clo-a63a4a09838df63e.wasm sha256:677266609c8328926990b623e6266ec3f06ef3eb39adfb2e9476d0d93d7b9d9c 617 kind=1 cid=clo-a63a4a09838df63e capc=3 argc=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nil?"
@@ -25,5 +25,8 @@ inline vs.core/lazy-cell
 inline vs.core/prog--list--1
 inline vs.core/prog--unreduced--1
 inline vs.core/prog-h-reduced?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-reductions" ["f" "init" "c"] [1 :if [2 :any "no-axiom vs.core/prog-h-reduced?"] [3 :any "no-axiom vs.core/prog--list--1"] [4 :any "no-axiom vs.core/lazy-cell"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

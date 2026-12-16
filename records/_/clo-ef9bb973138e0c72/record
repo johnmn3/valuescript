@@ -2,7 +2,7 @@ vs-record 1
 name clo-ef9bb973138e0c72
 source vendor/eve/src/eve/map.cljc
 span sha256:0c784fe69af5e52c19f23c61d61b641958a61f186a085a293450ad1598f0431d 1270
-module clo-ef9bb973138e0c72 clo-ef9bb973138e0c72.wasm sha256:9dfff1922f439524d7801c639e27602284833e96897b6d740396cf417eb2dce7 4152 kind=1 cid=clo-ef9bb973138e0c72 capc=1 argc=2 arity=67
+module clo-ef9bb973138e0c72 clo-ef9bb973138e0c72.wasm sha256:b80e6303fa1d2aad1902694e2d95363d23337e68f0ca14ad0e360a3ee8705dc2 3650 kind=1 cid=clo-ef9bb973138e0c72 capc=1 argc=2 arity=67
 leaf clo-ef9bb973138e0c72 0 "nth"
 leaf clo-ef9bb973138e0c72 1 "eve.map/hamt-assoc"
 leaf clo-ef9bb973138e0c72 2 "eve.map/collect-tree-diff-offsets"
@@ -18,10 +18,10 @@ leaf clo-ef9bb973138e0c72 11 "number?"
 leaf clo-ef9bb973138e0c72 12 "eve.slab-io/domains"
 leaf clo-ef9bb973138e0c72 13 "lookup-value"
 leaf clo-ef9bb973138e0c72 14 "deref"
-leaf clo-ef9bb973138e0c72 15 "vs.core/num-add"
-leaf clo-ef9bb973138e0c72 16 "eve.deftype-proto.alloc/ctx-free!"
-leaf clo-ef9bb973138e0c72 17 "eve.deftype-proto.alloc/-sio-free!"
-leaf clo-ef9bb973138e0c72 18 "next"
+leaf clo-ef9bb973138e0c72 15 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-ef9bb973138e0c72 16 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-ef9bb973138e0c72 17 "next"
+leaf clo-ef9bb973138e0c72 18 "vs.core/num-add"
 leaf clo-ef9bb973138e0c72 19 "mmap/i32"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

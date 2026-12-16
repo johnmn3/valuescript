@@ -2,7 +2,10 @@ vs-record 1
 name vs.core/prog--vs-core--num-max--4
 source src/vs/core.vs
 span sha256:cadb3eb2e55af21ba7ec7ed63e215ab32d395a48f00cdfb515ff3c5a0b284c8b 82
-module fn fn.wasm sha256:1a09e66427d354bfc4e7987128461cad1a509e258d030ee5691d756deccfc38f 368 kind=1
+module fn fn.wasm sha256:91c7c54d472309ef728af25b86cfc404363589d585aec33071dd3703c9be1dd0 376 kind=1
 leaf fn 0 "vs.core/num-max"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--vs-core--num-max--4" ["a" "b" "c" "d"] [1 :any "no-axiom vs.core/num-max"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

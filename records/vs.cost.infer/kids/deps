@@ -1,8 +1,8 @@
 =
 clojure.core/nth
-concat
-drop
-map
+conj
 second
+vs.cost.infer/v-from
+vs.cost.infer/v-map
 vs.macros/case-core
 vs.macros/defn-core

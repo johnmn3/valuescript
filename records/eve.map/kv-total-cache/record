@@ -3,7 +3,7 @@ name eve.map/kv-total-cache
 source vendor/eve/src/eve/map.cljc
 span sha256:5111460dd8a2272a329ad26293c253e3ea896371e48135f8348d73cca48d5717 47
 module meta meta.wasm sha256:468f3fe7f8a1b7b42dd8b39257b5574c48cdae6e028b7c8095ba84a9d7d2d732 796 kind=0
-module fn fn.wasm sha256:63401716bcdefd6261649d38dc64f4165891582cd821d5505ae1ddb347c6c427 672 kind=1 arity=65
+module fn fn.wasm sha256:b3fda09b5c6083014088c25c0cc6b4189dfe6415d7c00bd402c5b58dc1837df1 680 kind=1 arity=65
 leaf meta 0 "eve.map/kv-total-cache"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,29 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-lt"
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/kv-total-cache" ["n"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "n"] [4 :const 65536]] [5 :var "n"] [6 :const 0]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp s.1 168
+cost lp s.2 24
+cost lp s.3 8
+cost lp s.4 8
+cost lp s.5 8
+cost lp s.6 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 168
+cost kept blocks 0
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

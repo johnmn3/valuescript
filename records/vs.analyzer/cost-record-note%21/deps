@@ -1,0 +1,16 @@
+conj
+deref
+reset!
+string?
+vs.analyzer/cost-core-of
+vs.analyzer/cost-minting?
+vs.analyzer/cost-note-cert!
+vs.analyzer/cost-pending
+vs.analyzer/cost-record-wanted?
+vs.analyzer/ty-on?
+vs.analyzer/user-def-meta?
+vs.core/prog-h-catch?
+vs.cost.infer/record-certificate
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-core

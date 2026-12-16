@@ -1,5 +1,5 @@
-clojure.string/starts-with?
 string?
+vs.cost.infer/s-starts?
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

@@ -1,0 +1,29 @@
+vs-record 1
+name vs.toolchain.meter/find-type
+source src/vs/toolchain/meter.vs
+span sha256:5e619d0e5c584d2be2aba1291a472191931c51a38081688e009174d758158bfc 602
+module fn fn.wasm sha256:8b760a89339c5c61d5a5813c9cf0a3c841f1b6eea341a3a83365b00c7fbdbc32 2327 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+leaf fn 2 "values-not-equal"
+leaf fn 3 "\x02:at"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.toolchain.meter: "
+leaf fn 6 "a type the injector does not read"
+leaf fn 7 "str"
+leaf fn 8 "\x02:vs.meter/refused"
+leaf fn 9 "\x02:why"
+leaf fn 10 "assoc"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.toolchain.meter/valtypes-end"
+leaf fn 14 "less-than"
+leaf fn 15 "values-equal"
+leaf fn 16 "vs.core/rt-vec-lit"
+inline vs.toolchain.meter/refuse
+inline vs.toolchain.meter/uleb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/find-type" ["bs" "a"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "a"]] [5 :loop [["i" [6 :const 0]] ["p" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "a"]]] ["found" [10 :const -1]]] [11 :if [12 :any "no-axiom <"] [13 :any "op do"] [14 :any "vector-items"]]]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

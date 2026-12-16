@@ -1,17 +1,20 @@
 vs-record 1
 name vs.cost.infer/lf
 source src/vs/cost/infer.vs
-span sha256:fced0c8ee553fcf9fbc20b0d620fa37dd3d26be466340013440b6cd285d4fb1a 83
-module fn fn.wasm sha256:dd2ea4db71944240a56a4d513fafd7540a439cf0c6bd98b0cb41085fbb0bed24 509 kind=1
+span sha256:3d7e7c50578b412dc870442d71b16e6602e60663097d6da0cb0235eec5153c18 82
+module fn fn.wasm sha256:e02c34b766deaabc1b26ecc0119011442e00f65f082ccb35ad9922165413564c 531 kind=1
 module clo-093b5e9dd8936e53 clo-093b5e9dd8936e53.wasm sha256:0b336686c277207a0e99db8ec7e850cb9ae63d1e06c1051801225cc8791cdae5 423 kind=1 cid=clo-093b5e9dd8936e53 capc=0 argc=1
 leaf fn 0 "\x02:const"
 leaf fn 1 "\x02:coef"
-leaf fn 2 "vs.core/rt-kvmap-own"
-leaf fn 3 "clo-093b5e9dd8936e53"
-leaf fn 4 "remove"
-leaf fn 5 "into"
+leaf fn 2 "clo-093b5e9dd8936e53"
+leaf fn 3 "vs.cost.infer/v-remove"
+leaf fn 4 "vs.cost.infer/m-of"
+leaf fn 5 "vs.core/rt-kvmap-own"
 leaf clo-093b5e9dd8936e53 0 "nth"
 leaf clo-093b5e9dd8936e53 1 "first"
 leaf clo-093b5e9dd8936e53 2 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/lf" ["c" "m"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

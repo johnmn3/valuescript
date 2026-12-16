@@ -1,85 +1,44 @@
 vs-record 1
 name vs.cost.infer/cir-of
 source src/vs/cost/infer.vs
-span sha256:aa45c6718515c8939c2cb0849a18c33c9a38f6cf4ef0cdd5250c2c87579204ce 1115
-module fn fn.wasm sha256:14325299f00e1561e01984c97c3e42b20872013414d55a6f2b58bb100437a5af 1913 kind=1
-module clo-a6ce2ff3e89c24be clo-a6ce2ff3e89c24be.wasm sha256:582fb94d1afe3c116f6c53609b98cd36ba143754882a0fc8ec9ac36a55346c65 802 kind=1 cid=clo-a6ce2ff3e89c24be capc=0 argc=1
-module clo-16982445baedd73b clo-16982445baedd73b.wasm sha256:33253626d01f29bc572b3b36910788e2ba8ee075b59cbf470069cb0e11bca88b 412 kind=1 cid=clo-16982445baedd73b capc=0 argc=1
-module clo-2720a11a647e6a40 clo-2720a11a647e6a40.wasm sha256:0078bbc1d46e6af4f1936b5e7065c3b795a07a3ff67a7f52780b3ecb81512ec7 690 kind=1 cid=clo-2720a11a647e6a40 capc=0 argc=1
-module clo-4e84545f00c108d4 clo-4e84545f00c108d4.wasm sha256:94e3a8c4d31fff0ba82bc00aaaea75c14d9b57d8f106c93385d2e70e5ebf7f96 412 kind=1 cid=clo-4e84545f00c108d4 capc=0 argc=1
-module clo-ecbf81d9abf6fbb9 clo-ecbf81d9abf6fbb9.wasm sha256:dcc93f81ef493709391d5dcabcc39b2e22104e9d1c68f30b8243f6478f8088ff 840 kind=1 cid=clo-ecbf81d9abf6fbb9 capc=0 argc=2
-module clo-a15612df66d49d47 clo-a15612df66d49d47.wasm sha256:13b7f0d8136aa1b109b72c352d50d643b99d34ccd1ed6978338378c85bd000c4 673 kind=1 cid=clo-a15612df66d49d47 capc=1 argc=1
-module clo-a91df70434c9b0ca clo-a91df70434c9b0ca.wasm sha256:18727eb72e10472560f406eb71e19096e8a53b27328668c4dc1ff760207c2005 396 kind=1 cid=clo-a91df70434c9b0ca capc=1 argc=1
+span sha256:5e62a6c1f3ac86823e1044aec4c512f50e9d720207cea65efdcdc4fc4811e194 560
+module fn fn.wasm sha256:6350de520a13557eb78f4f55e855378e8eca4407415a2fb3dad61f02cf0327d5 1237 kind=1
+module clo-aebffa279ca657a0 clo-aebffa279ca657a0.wasm sha256:7380e3da3fc1e8a8b616a26fa510c4f903752a5f84fc1275fffc9ea08f82bc25 743 kind=1 cid=clo-aebffa279ca657a0 capc=1 argc=1
+module clo-387424096b3082db clo-387424096b3082db.wasm sha256:168eab71fbe676085bffa5b6365c164aa4017b06a470d668d5250b09c3cec502 663 kind=1 cid=clo-387424096b3082db capc=0 argc=2
 leaf fn 0 "nth"
-leaf fn 1 "clo-a6ce2ff3e89c24be"
+leaf fn 1 "\x02:vs.cost.infer/self-name"
 leaf fn 2 "vs.core/rt-kvmap-own"
-leaf fn 3 "clo-4e84545f00c108d4"
-leaf fn 4 "map"
-leaf fn 5 "concat"
-leaf fn 6 "vector?"
-leaf fn 7 "count"
-leaf fn 8 "contains?"
-leaf fn 9 "get"
-leaf fn 10 "values-equal"
-leaf fn 11 "'"
-leaf fn 12 "str"
-leaf fn 13 "assoc"
+leaf fn 3 "atom"
+leaf fn 4 "identity"
+leaf fn 5 "clo-aebffa279ca657a0"
+leaf fn 6 "vs.cost.infer/v-map"
+leaf fn 7 "clo-387424096b3082db"
+leaf fn 8 "count"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "vs.cost.infer/m-of"
+leaf fn 12 "vs.cost.infer/cir-walk"
+leaf fn 13 "\x02:defn"
 leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "identity"
-leaf fn 16 "clo-ecbf81d9abf6fbb9"
-leaf fn 17 "vector"
-leaf fn 18 "reduce"
-leaf fn 19 "first"
-leaf fn 20 "\x02:vs.cost.infer/q"
-leaf fn 21 "atom"
-leaf fn 22 "clo-a15612df66d49d47"
-leaf fn 23 "into"
-leaf fn 24 "vs.cost.infer/cir-walk"
-leaf fn 25 "\x02:defn"
-leaf fn 26 "clo-a91df70434c9b0ca"
-leaf fn 27 "mapv"
-leaf clo-a6ce2ff3e89c24be 0 "\x02:let"
-leaf clo-a6ce2ff3e89c24be 1 "\x02:loop"
-leaf clo-a6ce2ff3e89c24be 2 "set"
-leaf clo-a6ce2ff3e89c24be 3 "first"
-leaf clo-a6ce2ff3e89c24be 4 "contains?"
-leaf clo-a6ce2ff3e89c24be 5 "clo-16982445baedd73b"
-leaf clo-a6ce2ff3e89c24be 6 "second"
-leaf clo-a6ce2ff3e89c24be 7 "map"
-leaf clo-a6ce2ff3e89c24be 8 "vector?"
-leaf clo-a6ce2ff3e89c24be 9 "clo-2720a11a647e6a40"
-leaf clo-a6ce2ff3e89c24be 10 "rest"
-leaf clo-a6ce2ff3e89c24be 11 "mapcat"
-leaf clo-a6ce2ff3e89c24be 12 "concat"
-leaf clo-16982445baedd73b 0 "nth"
-leaf clo-16982445baedd73b 1 "vs.core/rt-vec-lit"
-leaf clo-2720a11a647e6a40 0 "vector?"
-leaf clo-2720a11a647e6a40 1 "first"
-leaf clo-2720a11a647e6a40 2 "keyword?"
-leaf clo-2720a11a647e6a40 3 "clo-a6ce2ff3e89c24be"
-leaf clo-2720a11a647e6a40 4 "vs--closure"
-leaf clo-2720a11a647e6a40 5 "lookup-value"
-leaf clo-2720a11a647e6a40 6 "filter"
-leaf clo-2720a11a647e6a40 7 "mapcat"
-leaf clo-4e84545f00c108d4 0 "nth"
-leaf clo-4e84545f00c108d4 1 "vs.core/rt-vec-lit"
-leaf clo-ecbf81d9abf6fbb9 0 "nth"
-leaf clo-ecbf81d9abf6fbb9 1 "contains?"
-leaf clo-ecbf81d9abf6fbb9 2 "vs.core/rt-vec-lit"
-leaf clo-ecbf81d9abf6fbb9 3 "get"
-leaf clo-ecbf81d9abf6fbb9 4 "values-equal"
-leaf clo-ecbf81d9abf6fbb9 5 "'"
-leaf clo-ecbf81d9abf6fbb9 6 "str"
-leaf clo-ecbf81d9abf6fbb9 7 "assoc"
-leaf clo-a15612df66d49d47 0 "nth"
-leaf clo-a15612df66d49d47 1 "\x02:name"
-leaf clo-a15612df66d49d47 2 "deref"
-leaf clo-a15612df66d49d47 3 "get"
-leaf clo-a15612df66d49d47 4 "\x02:type"
-leaf clo-a15612df66d49d47 5 "\x02:raw"
-leaf clo-a15612df66d49d47 6 "vs.core/rt-kvmap-own"
-leaf clo-a91df70434c9b0ca 0 "nth"
-leaf clo-a91df70434c9b0ca 1 "deref"
-leaf clo-a91df70434c9b0ca 2 "get"
+leaf clo-aebffa279ca657a0 0 "nth"
+leaf clo-aebffa279ca657a0 1 "deref"
+leaf clo-aebffa279ca657a0 2 "\x02:vs.cost.infer/seen"
+leaf clo-aebffa279ca657a0 3 "vs.core/rt-kvmap-own"
+leaf clo-aebffa279ca657a0 4 "get"
+leaf clo-aebffa279ca657a0 5 "assoc"
+leaf clo-aebffa279ca657a0 6 "reset!"
+leaf clo-aebffa279ca657a0 7 "values-equal"
+leaf clo-aebffa279ca657a0 8 "'"
+leaf clo-aebffa279ca657a0 9 "str"
+leaf clo-387424096b3082db 0 "nth"
+leaf clo-387424096b3082db 1 "\x02:name"
+leaf clo-387424096b3082db 2 "\x02:type"
+leaf clo-387424096b3082db 3 "\x02:raw"
+leaf clo-387424096b3082db 4 "vs.core/rt-kvmap-own"
+inline vs.cost.infer/bind-name!
+inline vs.cost.infer/v-map2
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/cir-of" ["core"] [1 :let "vec__0" [2 :var "core"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "q" [6 :any "no-axiom clojure.core/nth"] [7 :let "params" [8 :any "no-axiom clojure.core/nth"] [9 :let "body" [10 :any "no-axiom clojure.core/nth"] [11 :let "st" [12 :any "no-axiom atom"] [13 :let "pnames" [14 :call "vs.cost.infer/v-map" [15 :fn []] [16 :var "params"]] [17 :let "env" [18 :call "vs.cost.infer/m-of" [19 :call "vs.cost.infer/v-map2" [20 :fn []] [21 :var "params"] [22 :var "pnames"]]] [23 :let "vec__0'1" [24 :call "vs.cost.infer/cir-walk" [25 :var "st"] [26 :var "env"] [27 :var "body"] [28 :const 1] [29 :const :other]] [30 :let "cb" [31 :any "no-axiom clojure.core/nth"] [32 :let "_'1" [33 :any "no-axiom clojure.core/nth"] [34 :any "vector-items"]]]]]]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

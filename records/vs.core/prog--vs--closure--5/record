@@ -4,5 +4,8 @@ source src/vs/core.vs
 span sha256:ca65ee4ca52ddab1239c84def60537cc40d82532bcd20b18cc8040278f922296 62
 module fn fn.wasm sha256:5b5dc060ed8924c2eeb8d0713f7e1d3fe3cea62d734ccc276e788c543b1ea53a 357 kind=1
 leaf fn 0 "vs.core/rt-clo-mk4"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--vs--closure--5" ["c" "a" "b" "d" "e"] [1 :any "no-axiom vs.core/rt-clo-mk4"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

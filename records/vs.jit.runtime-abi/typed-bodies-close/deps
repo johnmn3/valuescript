@@ -1,6 +1,5 @@
 +
 -
-vs.core/rt-drop-own
 vs.jit-wasm/-vnth
 vs.jit.wasm-builder/patch-uleb5
 vs.jit.wasm-builder/wasm-buffer-length
