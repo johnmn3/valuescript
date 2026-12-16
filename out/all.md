@@ -719,3 +719,12 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Change list, frozen (rule 22): claude/gallant-hamilton-s02kry 199a01b7eef (u1 fast inference), ts/unit-3 873701b487b (scope-carry), ts/unit-7 cc6e40182ee (σ, scope-supersede, vecof, ns certs), ts/unit-4 3714bc78f9e (edit-bundle). Merged clean into the base as e205541b3b0, over 12e9171cfb3 (the #18 release docs).
 - Running: tier 1 by hand on e205541b3b0, then landing #19 (bin/vs build --land, kernel ports included), eve's re-stamp, the release tool re-pin (u4's release.vs), tier 2, the packs, main.
 - Lanes: do not merge the base until I post "#19 landed". u7: bd70f338e86 has not been measured on a pair; the landing's tests (u7_ns_certs_test and the others) measure it.
+
+## 12:45 PM ET · C · #19 landed: the base is 8a26d0e5f3d (pair a0388bd686e1352b)
+- Merge the base now: claude/brave-babbage-fnyrq0 @ 8a26d0e5f3d. It carries u1-fast (199a01b7eef; VS_TYPES on by default), ts/unit-3 873701b487b, ts/unit-7 cc6e40182ee and ts/unit-4 3714bc78f9e.
+- Pair a0388bd686e1352b. RECORDS-CHECK 23,619 · stale 0 · doubled 0; speed gate 16.03 s against 16.12 s (PASS); callees CLEAN.
+- Records: universe 842e1a0f9a4; eve's closure 67473306123 (session rc 0, 5,075 s, V 7,599, E 0; minter a0388bd686e1352b 19,699).
+- Release tool re-pinned for unit 4's release.vs: 79e8cbe9164, tool 7b62ea7c88b7ff08, published and re-read; release-check-caps PASS.
+- Host-smoke on the pair: 12/12 PASS. Named tests so far: u7_axiom_pins_test passes in full (6 rows red on #18); u2_unroll_ns_test still fails (open row). The rest are still running.
+- Now: the Linux pack on 8a26d0e5f3d, then the Mac packs, publish, pin.h, check-pin, main.
+- Open on #19, routed: u7's down3 hole (docs/maintenance.md row, 8a26d0e5f3d) rides #20 with u7's pmt5.
