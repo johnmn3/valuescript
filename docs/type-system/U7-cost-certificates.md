@@ -1042,6 +1042,17 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
      vecof now reads every such rep through `$items_vec`, as setof does; call packs keep the direct read
      (`test/vs/builder_vec_items_test.vs`, red on that image). This does not admit the pipeline into builder code: a
      realized `for` reaches vs-seq by name, and vs-seq trips as above.
+   - **The ns-level request for certificates was lost in the analyzer, fixed in σ's last commit.** Read on the vecof
+     unit's probe pair 3de2203944d8f779 (ts/unit-7 3c10513e215):
+     - vecof: every rep answers 84 at macro time (vector, lazy map, lazy concat, `for`, list).
+     - σ's two axiom pins pass. u7_axiom_pins_test's three failures are scope-carry's, unit 3's.
+     - u7_sigma_test stayed red: `cert-of #'long-add` was nil.
+     The analyzer hands the ns attr map to `analyzer-certificate` as text, and vs-form-to-string keeps no keyword
+     namespace, so `{:vs.cost/certs true}` arrived as `{:certs true}` (`:vs.cost/claims` the same).
+     `cost-form-text` keeps the namespace for those three texts only (`test/vs/u7_ns_certs_test.vs`).
+     With a certificate on long-add and the test marked `^{:vs/repl true}`, every other read of u7_sigma_test was green on
+     that pair (`vs test`, 8 passed, a name-level σ claim standing in): check :ok, the σ line, pin-sigma! ok and metered
+     at 1000 and 100000, the claim's eval. Without the REPL that eval answers "eval needs the REPL".
 
    **P5's change list**, frozen 2026-12-14 at 6:41 PM ET. Member code in builder style, so that it reaches none of those
    bodies:
