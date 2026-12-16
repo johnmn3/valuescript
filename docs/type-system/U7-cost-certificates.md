@@ -513,6 +513,19 @@ proves (`^:no-alloc`, or `^{:alloc '(<= …)}` with the inferred form copied fro
 copies of the rows in `test/vs/u7_scoreboard_claims_test.vs` (moved there from
 `test/xfail/type-system/u7/u7_scoreboard_claims_test.vs`); gate 22 holds each copy's line byte-equal to the board's.
 
+*Amended 2026-12-16:* until the done bar a row carries a claim only once its certificate proves it in the board's own
+namespace, and its pin agrees. A claim that does not prove stops the compile (§2.2), and the board is the file `vs
+bench` runs. ae06058d92d gave all 34 rows `^:balanced` before they proved. MEASURED: `bin/vs run
+test/perf/scoreboard/prim_rows.clj 1` exits 75 at `double-add … balanced: any` on landing #18's pair db4409a6cbc846e7
+and on #19's a0388bd686e1352b. Read on unit 7's probe pair pmt5 (ts/unit-7 8b9dca7a614), each row's claim alone, with
+and without `VS_TYPES=1` and `:vs.cost/certs` alike: eight prove — long-add, double-add, double-mul-add, double-cmp,
+vec-conj, atom-swap, alloc-vec2, alloc-map2. Each of the eight passes `pin-balanced!` (1,000 / 10,000) and `pin!` at
+1,000, 10,000 and 100,000. The other 26 carry none until theirs proves:
+- 22 read `:any`;
+- defn-call-long and defn-call-double read `:no-bound`: the callees f1 and fd carry no claim, and the board's
+  namespace asks for no certificates, so they have no bound in the session (R5 `:callee`, §2.2);
+- protocol-mono and protocol-bi threw other than a refusal under `eval`.
+
 ### 2.9 Where it runs
 
 - **Every compile:** claims are read and certificates inferred where compiling already runs (§2.2). Nothing reaches the
