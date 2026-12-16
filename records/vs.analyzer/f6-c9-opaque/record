@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/f6-c9-opaque" ["x" "cx"] [1 :let "t" [2 :if [3 :call "vs.analyzer/f1-thread-form?" [4 :var "x"] [5 :any "no-axiom form-nth"] [6 :any "no-axiom form-nth"]] [7 :call "vs.analyzer/f6-direct-walk" [8 :call "vs.analyzer/f1-thread-last-expand" [9 :var "x"]] [10 :var "cx"]] [11 :const nil]] [12 :if [13 :any "no-axiom nil?"] [14 :let "bd" [15 :any "no-axiom form-nth"] [16 :let "a" [17 :call "vs.analyzer/f6-direct-kids" [18 :var "x"] [19 :call "vs.analyzer/f6-direct-cx" [20 :call "vs.analyzer/make-vector" [21 :call "vs.analyzer/reader-accum-push" [22 :call "vs.analyzer/f1-acc-from" [23 :var "bd"] [24 :const 0] [25 :any "no-axiom form-count"]] [26 :const :other]]] [27 :var "cx"]]] [28 :if [29 :any "no-axiom nil?"] [30 :const nil] [31 :call "vs.analyzer/make-list" [32 :var "a"]]]]] [33 :var "t"]]]]
 cost none :any 5
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

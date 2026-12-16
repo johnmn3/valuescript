@@ -6,4 +6,4 @@ module kbody k1.body sha256:8ee92b2ec21d9ff446510cfa27b96f515f71e55c7e10274ce1a0
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-call3"
 layout kernel
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

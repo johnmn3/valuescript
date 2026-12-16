@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/purity-join-children" ["form" "i" "locals" "cache"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "form"]] [4 :loop [["j" [5 :var "i"]] ["v" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :let "v2" [10 :call "vs.macros/purity-join" [11 :var "v"] [12 :call "vs.macros/purity-infer" [13 :call "vs.macros/-fnth" [14 :var "form"] [15 :var "j"]] [16 :var "locals"] [17 :var "cache"]]] [18 :if [19 :call "vs.macros/-val-eq" [20 :var "v2"] [21 :const :other]] [22 :const :other] [23 :recur [24 :any "no-axiom +"] [25 :var "v2"]]]] [26 :var "v"]]]]]
 cost none :callee 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

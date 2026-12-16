@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-reduce-range" ["f" "init" "c" "seeded"] [1 :let "a" [2 :any "no-axiom vs.core/num-long"] [3 :let "s" [4 :any "no-axiom vs.core/num-long"] [5 :let "n" [6 :any "no-axiom vs.core/num-long"] [7 :if [8 :any "no-axiom <"] [9 :if [10 :var "seeded"] [11 :var "init"] [12 :any "no-axiom vs.core/rt-call0"]] [13 :loop [["k" [14 :if [15 :var "seeded"] [16 :const 0] [17 :const 1]]] ["x" [18 :if [19 :var "seeded"] [20 :var "a"] [21 :any "no-axiom +"]]] ["acc" [22 :if [23 :var "seeded"] [24 :var "init"] [25 :any "no-axiom vs.core/num-long"]]]] [26 :if [27 :any "no-axiom <"] [28 :let "r" [29 :any "no-axiom vs.core/rt-call2"] [30 :if [31 :any "no-axiom vs.core/prog-h-reduced?"] [32 :any "no-axiom vs.core/frame-slot-offset"] [33 :recur [34 :any "no-axiom inc"] [35 :any "no-axiom +"] [36 :var "r"]]]] [37 :var "acc"]]]]]]]]
 cost none :any 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
