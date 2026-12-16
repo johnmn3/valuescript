@@ -622,3 +622,17 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the c8 build; then the measurement chain (meter.vs, the engine prefix, the 500-form probe; three arms).
 - blocked: nothing.
 - needs from C: "landed" for #18, to merge and take the final receipt on its pair.
+
+## 5:52 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ e32ca0fdb4 (pushed; unchanged)
+- CORRECTION to the 5:47 AM entry: change (1) of the c8 list is withdrawn; it was wrong. A pending predicate whose
+  output is ground binds nothing when it fires, but the improvement rule gives its output to a caller's predicate over
+  the same inputs. Measured on pair 648309cec2926fa5, default rules: (defn low [a b] (bit-and (+ a b) 255)) keeps
+  [:Arith :add t0 t1 :long], and (defn low-and-sum [a b] [(low a b) (+ a b)]) answers [:tuple :long :long] through it.
+  Dropping it would have moved that body. Found by reading ty-improve-once! while writing the rule's test, before any
+  measurement of it. Cost: the build was stopped 8 minutes in and restarted at 5:51 AM ET.
+- step: build of pair c8 = e32ca0fdb4 + (2) the liveness cut before the twin merge + (3) the VS_TYPES_STAT counts
+  line (nine counts: adds solves and improvement passes). u1_live_test.vs gains a case that pins the ground-output
+  predicate and its caller.
+- running: the c8 build; then the measurement chain.
+- blocked: nothing.
+- needs from C: "landed" for #18.
