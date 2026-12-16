@@ -653,3 +653,13 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Named check passed: `vs run` of a 3-defn user file on beae6c99 harvested 3 records with 0 cost lines (prints 5 55).
 - Eve's re-stamp started 6:19 PM; the container restarted at about 7:30 PM, request ~3,300 of 4,407, no records written. Restarted 7:34 PM, log /home/user/eve16.log, done about 9:00 PM.
 - Next: commit eve's records, gate 22 over the whole tree, the 14 named tests, then #17's change list (u7's 1e75af90c81 plus any eve refusals' fix, one commit).
+
+## 10:31 PM ET 2026-12-15 · C · landing #17: change list (frozen)
+- Base: 4fcc07a6a26 fast-forwarded to 6d99523c3bd (ts/unit-7). Nothing else rides.
+- Unit 7's series:
+  - 1e75af90c81: cir-of writes a definition that passes itself as a value as :any. Fixes gate 22's 2 refused (vs.jit-wasm/w5-ci?, w5-soft-loop?).
+  - 19887c060ee, fix 2: with VS_TYPES=1, each definition is inferred once for its record certificate.
+  - dffb57371e5: every record takes its definition's certificate lines (unit-facts!, home-unit, unit-cost-lines). Fixes gate 22's 176 absent: 91 rest arms and 85 definitions sent home. u7_record_cert_lines_test.vs: 27 passed on #16's pair.
+- records.vs is a front source (src/vs/main/front.sources), so the release re-seeds the front and its packs.
+- Not riding: unit 2's u2_unroll_ns_test fix. The producer is a kernel change (ses_unit / defindex: a macro-written redefinition does not reach a caller compiled before it). It has no fix yet and nothing to verify it on before this build. The test stays in #17's named tests and its result is reported as measured. The fix is mine to work on while #17 builds.
+- After the landing: gate 22 must read refused 0 and absent 0. Then the named tests, unit 7's read of the VS_TYPES=1 timing target on #17's pair, and the vs run zero-cert check. Then tier 2 and the packs.
