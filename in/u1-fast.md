@@ -369,3 +369,17 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the mints. Then the exact-rules texts against the before pair, the u1 tests, the bar 2 copies.
 - blocked: nothing
 - needs from C: nothing; still branching from ed63d208fcb until "landed" is posted
+
+## 9:12 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 12801ae660, pushed
+- step: bar 4 is not met yet; finding where the on arm's time goes in a whole-file session
+- moved: the first on-arm universe mint on 6907cddd019b30a8 took 967.2 s (pair a00639307465ef2a: on 959.9 s, off 846.2 s),
+  so the close-pass change did not move the mint. The mint's own lines say why my estimate was wrong: sessions are
+  608.7 s of it and write+stamps+check 312.2 s (off: 516.5 s and 285.6 s), and per file the on arm's session is 15-18% over
+  off (analyzer.vs 515.9 -> 608.1 s, jit_wasm.vs 228.5 -> 266.9 s) where the 500-form probe reads +5%. By stage, summed
+  over a file's T rows (analyzer.vs): analyze +36 s, emit +24-31 s, the last field +5 s. Emit does not differ between the
+  arms in the 500-form probe run alone (five runs an arm), so that part is not understood yet.
+  Closed texts: 17 of the 18 files byte-equal to pair a00639307465ef2a's mint (6,473 definitions); analyzer.vs differs in
+  the 14 definitions this build edited.
+- running: an on/off sampled profile of whole jit_wasm.vs on 6907cddd019b30a8, alone (stopped the other three mints for it).
+- blocked: nothing
+- needs from C: nothing
