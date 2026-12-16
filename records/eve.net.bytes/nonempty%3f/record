@@ -3,7 +3,7 @@ name eve.net.bytes/nonempty?
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:83de253e9002f14dd8e9abc6b8b686c3bb31b8674c00b7f760e25a316d8fc3d9 101
 module meta meta.wasm sha256:8786c09d661e601d6869e13ac13df79179b349600daedbfa34b6adf1cd7e0d9f 832 kind=0
-module fn fn.wasm sha256:1d9964331d3f0064898458f10d3a9a12dc1238f3bd47cc10cbe428bb21ce27a3 1548 kind=1 arity=65
+module fn fn.wasm sha256:1e734b3357dcda9e88653fdab40840ed18f882e4648f2da732ca1e2a623b94b7 1556 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/nonempty?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,5 +47,8 @@ leaf fn 22 "\x02:where"
 leaf fn 23 "vs.core/rt-kvmap-own"
 leaf fn 24 "vs.core/num-pos?"
 inline eve.net.bytes/bcount
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/nonempty?" ["x"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-pos?"] [6 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -5,7 +5,7 @@ span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 200
 order 1000000
 module value value.wasm sha256:7cd469ad852175889013ba7b36513c1b721405f555cc9962ba237f8a85bd8bf6 518 kind=2
 module meta meta.wasm sha256:a6b1e363e5747e6788da08c9fe71916314fd33b125d5cca76c59b2921ff65c3a 698 kind=0
-module fn fn.wasm sha256:08c829c60b3244ec1b058ca3f3b0e273d1a3d0927d3baf959a4c29cd266bf0a2 2285 kind=1 arity=65
+module fn fn.wasm sha256:9ee1a4c1010a1674bce5ab6b1337ceed4e158897e885272c9cb1e5895efab3bf 2293 kind=1 arity=65
 leaf value 0 "eve.map/->transient-map"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -55,5 +55,8 @@ leaf fn 29 "\x02:sio"
 leaf fn 30 "\x02:pending"
 leaf fn 31 "vs.core/rt-kvmap-own"
 leaf fn 32 "vs.core/rt-typed-t"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/->transient-map" ["m"] [1 :let "sio" [2 :call "eve.deftype-proto.alloc/transient-scope" [3 :call "eve.deftype-proto.data/-eve-sio" [4 :var "m"]]] [5 :call "eve.map/->TransientEveHashMap" [6 :call "eve.map/hash-map-from-header" [7 :var "sio"] [8 :call "eve.deftype-proto.data/-root-header-off" [9 :var "m"]]] [10 :var "sio"] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :any "no-axiom clojure.core/transient"] [14 :const nil]]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

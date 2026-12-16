@@ -3,7 +3,7 @@ name eve.tally/free-claimed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:bb07bda4c1fb835d470a28efb26e3316c859fbe7accd980824191ea784219b0f 889
 module meta meta.wasm sha256:5ea63794367339cb1eeee320571c402b3023b2d3e99e46a3831be1c21fae0eb5 1313 kind=0
-module fn fn.wasm sha256:6b3b574aa6c9d731a3fe2ae8200a5d9a179992ce4f030635f8f7bdd2b6595e0e 7818 kind=1 arity=70
+module fn fn.wasm sha256:019dcee700da2f07ae999a860f0038c331e430b230590c41a6d4f113deafe9cf 7316 kind=1 arity=70
 leaf meta 0 "eve.tally/free-claimed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,5 +57,8 @@ leaf fn 26 "next"
 leaf fn 27 "mmap/i32"
 inline eve.slab-io/free!
 inline eve.slab-io/region-store-i32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/free-claimed!" ["sio" "off" "kind" "row" "t" "park!"] [1 :if [2 :let "or__0" [3 :any "no-axiom clojure.core/identical?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "and__0" [8 :any "no-axiom vs.core/num-zero?"] [9 :if [10 :var "and__0"] [11 :any "no-axiom not"] [12 :var "and__0"]]]]] [13 :any "op do"] [14 :let "rs" [15 :if [16 :any "no-axiom vs.core/num-zero?"] [17 :call "eve.tally/refs" [18 :var "sio"] [19 :var "off"] [20 :var "kind"]] [21 :op "vector" []]] [22 :let "freed?" [23 :call "eve.slab-io/free!" [24 :var "sio"] [25 :var "off"]] [26 :any "op do"]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

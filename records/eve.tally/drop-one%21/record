@@ -3,7 +3,7 @@ name eve.tally/drop-one!
 source vendor/eve/src/eve/tally.cljc
 span sha256:570e75e756a75a07a2db7762d97a6077f74d30e294f3ea36e7729f0ea317821d 789
 module meta meta.wasm sha256:aa19306a0daaedcd445ecc5da404925dc4971cebfe220dd0f783b1c83880c25f 1093 kind=0
-module fn fn.wasm sha256:583b162b9b65500848ed930628390925b56cdbe60c25d15e9c6c6e4bb4af397f 6539 kind=1 arity=68
+module fn fn.wasm sha256:f94c46cd961de957224e3d2947540869167dcdaea3afb1afb4df4b04cb61f3aa 6547 kind=1 arity=68
 leaf meta 0 "eve.tally/drop-one!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,5 +62,8 @@ inline eve.tally/cnt
 inline eve.tally/flags
 inline eve.tally/note-touch!
 inline eve.tally/set-flag!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/drop-one!" ["sio" "off" "kind" "park!"] [1 :let "when_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "off"]] [5 :if [6 :var "when_let__0"] [7 :let "row" [8 :var "when_let__0"] [9 :if [10 :any "no-axiom not"] [11 :loop [] [12 :let "c" [13 :call "eve.tally/cnt" [14 :var "row"]] [15 :if [16 :any "no-axiom =="] [17 :const :other] [18 :if [19 :let "or__0" [20 :any "no-axiom vs.core/num-zero?"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom =="]]] [25 :const nil] [26 :if [27 :any "no-axiom not"] [28 :recur] [29 :if [30 :any "no-axiom not"] [31 :any "op do"] [32 :any "op do"]]]]]]] [33 :const nil]]] [34 :const nil]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

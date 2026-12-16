@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/cljs-multi-variadic?" ["form"] [1 :if [2 :any "no-axiom <"] [3 :const :other] [4 :let "idx" [5 :if [6 :any "no-axiom reader-symbol?"] [7 :const 2] [8 :const 1]] [9 :let "and__0" [10 :any "no-axiom >"] [11 :if [12 :var "and__0"] [13 :let "and__1" [14 :any "no-axiom form-list?"] [15 :if [16 :var "and__1"] [17 :let "and__2" [18 :call "vs.analyzer/vs-fn-arities-valid?" [19 :var "form"] [20 :var "idx"]] [21 :if [22 :var "and__2"] [23 :loop [["i" [24 :var "idx"]]] [25 :if [26 :any "no-axiom <"] [27 :if [28 :call "vs.analyzer/cljs-params-variadic?" [29 :any "no-axiom form-nth"]] [30 :const :other] [31 :recur [32 :any "no-axiom +"]]] [33 :const :other]]] [34 :var "and__2"]]] [35 :var "and__1"]]] [36 :var "and__0"]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

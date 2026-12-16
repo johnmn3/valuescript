@@ -3,7 +3,7 @@ name eve.list/list-seq
 source vendor/eve/src/eve/list.cljc
 span sha256:61799815771d1b6e1816f2efd739d4cb043d80a7e55fff7aad8159d81ecb82fb 704
 module meta meta.wasm sha256:ba140da6267992b1fe57b2a8dd8e26f14d210fa525fd45de03a356656cd6549d 1348 kind=0
-module fn fn.wasm sha256:8e0b251f86502259f9945403134684c0efe86259a0265e3c7a1fd267f98d3574 922 kind=1 arity=67
+module fn fn.wasm sha256:78bdd1c3003e8999c866563b16ec750c8e7d63700c156ba7b91ab30e42ff8153 930 kind=1 arity=67
 leaf meta 0 "eve.list/list-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,8 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-not-equals"
 leaf fn 4 "clo-c363b26e44f4412e"
 leaf fn 5 "lazy-seq*"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/list-seq" ["sio" "off" "remaining"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-pos?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :any "no-axiom lazy-seq*"] [9 :const nil]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

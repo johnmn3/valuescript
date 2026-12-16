@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-len-4to8
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f866835db4353a4614d978e4a336bcf0b0caaa776a931aa924482d1bc848b71c 501
 module meta meta.wasm sha256:7057315385ef9e9b04e182e7ee1c5f65c95d87eb52f8e4d6b8b0728668cae26e 822 kind=0
-module fn fn.wasm sha256:7a6b86a87152ed90c6539c3236a401d80ad89c5aecc1c791168e6c94dca40f54 54870 kind=1 arity=66
+module fn fn.wasm sha256:948f0c307df706c664b80d6611302b96d7aa9d98bd288ebee3f075c4d14c9aea 43324 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-4to8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,23 +25,23 @@ leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "vs.core/num-sub"
-leaf fn 7 "eve.hamt-util/xxh3-secret"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/num-double"
-leaf fn 10 "identity"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "eve.hamt-util/prime64-1"
-leaf fn 13 "nth"
-leaf fn 14 "eve.hamt-util/u32-range"
-leaf fn 15 "vs.core/num-ge"
-leaf fn 16 "eve.hamt-util/mul128"
-leaf fn 17 "eve.hamt-util/pow2-table"
-leaf fn 18 "vs.core/rt-nth-door"
-leaf fn 19 "vs.core/rt-same?"
-leaf fn 20 "vs.core/prog--nth--2"
+leaf fn 4 "eve.hamt-util/xxh3-secret"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "eve.hamt-util/prime64-1"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "eve.hamt-util/u32-range"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "eve.hamt-util/mul128"
+leaf fn 16 "eve.hamt-util/pow2-table"
+leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 18 "vs.core/rt-same?"
+leaf fn 19 "vs.core/prog--nth--2"
+leaf fn 20 "vs.core/num-mul"
 leaf fn 21 "vs.core/num-quot"
 leaf fn 22 "vs.core/num-mod"
 leaf fn 23 "eve.hamt-util/prime-mx2"
@@ -55,5 +55,8 @@ inline eve.hamt-util/s64
 inline eve.hamt-util/shl64
 inline eve.hamt-util/shr64
 inline eve.hamt-util/xor64
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/xxh3-len-4to8" ["buf" "len"] [1 :let "input-lo" [2 :call "eve.hamt-util/read-u32le" [3 :var "buf"] [4 :const 0]] [5 :let "input-hi" [6 :call "eve.hamt-util/read-u32le" [7 :var "buf"] [8 :op "-" ["box" "box"] [9 :var "len"] [10 :const 4]]] [11 :let "keyed" [12 :call "eve.hamt-util/xor64" [13 :any "vector-items"] [14 :call "eve.hamt-util/xor64" [15 :call "eve.hamt-util/s64" [16 :const 16]] [17 :call "eve.hamt-util/s64" [18 :const 24]]]] [19 :let "vec__0" [20 :call "eve.hamt-util/mul128" [21 :var "keyed"] [22 :call "eve.hamt-util/add64" [23 :any "op var"] [24 :any "vector-items"]]] [25 :let "m-hi" [26 :any "no-axiom clojure.core/nth"] [27 :let "m-lo" [28 :any "no-axiom clojure.core/nth"] [29 :let "m-hi'1" [30 :call "eve.hamt-util/add64" [31 :var "m-hi"] [32 :call "eve.hamt-util/shl64" [33 :var "m-lo"] [34 :const 1]]] [35 :let "m-lo'1" [36 :call "eve.hamt-util/xor64" [37 :var "m-lo"] [38 :call "eve.hamt-util/shr64" [39 :var "m-hi'1"] [40 :const 3]]] [41 :let "m-lo'2" [42 :call "eve.hamt-util/xor64" [43 :var "m-lo'1"] [44 :call "eve.hamt-util/shr64" [45 :var "m-lo'1"] [46 :const 35]]] [47 :let "m-lo'3" [48 :call "eve.hamt-util/mul64" [49 :var "m-lo'2"] [50 :any "op var"]] [51 :let "m-lo'4" [52 :call "eve.hamt-util/xor64" [53 :var "m-lo'3"] [54 :call "eve.hamt-util/shr64" [55 :var "m-lo'3"] [56 :const 28]]] [57 :let "m-hi'2" [58 :call "eve.hamt-util/xxh3-avalanche" [59 :var "m-hi'1"]] [60 :any "vector-items"]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

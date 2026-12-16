@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/redef-call-form" ["head" "form"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/__vs-jsConcat" [3 :call "vs.analyzer/accumulator-1" [4 :call "vs.analyzer/make-list" [5 :call "vs.analyzer/accumulator-2" [6 :call "vs.reader-host/sym" [7 :const :other] [8 :const :other]] [9 :call "vs.analyzer/make-list" [10 :call "vs.analyzer/accumulator-2" [11 :call "vs.analyzer/reader-symbol" [12 :const :other]] [13 :var "head"]]]]]] [14 :call "vs.analyzer/form-slice" [15 :var "form"] [16 :const 1]]]]]
 cost none :callee 6
 layout none
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

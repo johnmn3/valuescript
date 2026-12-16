@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/ISlabIO--vs-fn
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:fb6161750d20842963c3436559cb9c6b5ccd8ffa87d94cb844b665b9982c34e3 1886
 order 1000000
-module fn fn.wasm sha256:899f5fb71bc4b0617269f88e98babfa78a309d156fea7eeb9c6da29511515cd1 5707 kind=1 arity=66
+module fn fn.wasm sha256:ef64057964323fc85a322a32d08d4aef8461f55c4aa19c6ec7cd0d2b99bef8d7 5715 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/ISlabIO"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,4 +74,4 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

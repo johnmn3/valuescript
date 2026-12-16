@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/top-try-ns-op?" ["f" "scope" "ns"] [1 :let "and__0" [2 :any "no-axiom form-list?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom >"] [7 :if [8 :var "and__1"] [9 :let "op" [10 :call "vs.analyzer/ns-op-name" [11 :any "no-axiom form-nth"] [12 :var "scope"] [13 :var "ns"]] [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]]] [20 :var "and__1"]]] [21 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -3,5 +3,8 @@ name java.lang.StrictMath/-two-product
 source src/java/lang/StrictMath.vs
 span sha256:3e468dac5b8dd035b96941c9b8195bccbdf3866664182d85fbaa926763117af4 284
 module fn fn.wasm sha256:b7332248727f61dd24dec26bf743fb963ce995cb7aed7aebdc3d9fad69f4223c 903 kind=1 arity=66
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.StrictMath/-two-product" ["a" "b"] [1 :let "p" [2 :any "no-axiom *"] [3 :let "sa" [4 :call "java.lang.StrictMath/-split" [5 :var "a"]] [6 :let "sb" [7 :call "java.lang.StrictMath/-split" [8 :var "b"]] [9 :let "ah" [10 :any "no-axiom nth"] [11 :let "al" [12 :any "no-axiom nth"] [13 :let "bh" [14 :any "no-axiom nth"] [15 :let "bl" [16 :any "no-axiom nth"] [17 :let "lu__retf681490421_0" [18 :any "vector-items"] [19 :any "op do"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

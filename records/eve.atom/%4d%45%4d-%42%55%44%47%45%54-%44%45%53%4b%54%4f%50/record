@@ -2,12 +2,11 @@ vs-record 1
 name eve.atom/MEM-BUDGET-DESKTOP
 source vendor/eve/src/eve/atom.cljc
 span sha256:803a2251bdd4366e16d428f59660a42d19f6a9b972d895024e0c889b979dad97 416
-module value value.wasm sha256:f8246205cbf35addae1b369cb2f9c48fc62b1f20786343da4e5d124b3662abd5 990 kind=2
+module value value.wasm sha256:79687ccda534c3b60b02239940a2d0aebb785dac520ef99898bdfdcbf40dedbc 555 kind=2
 module meta meta.wasm sha256:9794240bfa69ff427628588c7c855ceb7b9f928f80efd32ab237b03c81ead39b 1053 kind=0
 leaf value 0 "eve.atom/MEM-BUDGET-DESKTOP"
 leaf value 1 "vs.core/rt-lng-bits"
-leaf value 2 "vs.core/num-mul"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 2 "vs.core/rt-def-set!"
 leaf meta 0 "eve.atom/MEM-BUDGET-DESKTOP"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -21,5 +20,8 @@ leaf meta 9 "The desktop per-domain in-mem budget default: 2 GB. A developer-set
 leaf meta 10 "zipmap"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/MEM-BUDGET-DESKTOP" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

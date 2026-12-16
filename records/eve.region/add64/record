@@ -3,7 +3,7 @@ name eve.region/add64
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:1f0917579ef828b6952fed66bbad7d598cb4a7db273a10fb9327424e6dafd4f7 108
 module meta meta.wasm sha256:dfd3f9f5af4d950b2a1615bd86efb957ccb32f5ad216d5f4b158ce39514f03fa 796 kind=0
-module fn fn.wasm sha256:d1af3be4994de10cf48eba1ed90602fa793ba1c249e614f15661f9cf37988f3b 1349 kind=1 arity=66
+module fn fn.wasm sha256:63430c880d258abf6d9168877503460f15acaff2c1a15e64cfd510e7b31691f4 1811 kind=1 arity=66
 leaf meta 0 "eve.region/add64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,8 @@ leaf fn 1 "vs.core/num-add"
 leaf fn 2 "mmap/cas-i64!"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "mmap/load-i64"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.region/add64" ["a" "d"] [1 :loop [] [2 :let "o" [3 :call "mmap/load-i64" [4 :var "a"]] [5 :if [6 :any "no-axiom vs.core/num-equals"] [7 :var "o"] [8 :recur]]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

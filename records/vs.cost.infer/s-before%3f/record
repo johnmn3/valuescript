@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.cost.infer/s-before?" ["a" "b"] [1 :let "na" [2 :any "no-axiom count"] [3 :let "nb" [4 :any "no-axiom count"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom >="] [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom >="] [12 :const :other] [13 :let "x" [14 :call "vs.cost.infer/s-code" [15 :var "a"] [16 :var "i"]] [17 :let "y" [18 :call "vs.cost.infer/s-code" [19 :var "b"] [20 :var "i"]] [21 :if [22 :any "no-axiom <"] [23 :const :other] [24 :if [25 :any "no-axiom <"] [26 :const :other] [27 :recur [28 :any "no-axiom inc"]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

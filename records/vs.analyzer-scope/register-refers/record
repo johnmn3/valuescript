@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer-scope/register-refers" ["ctx" "ns" "refers"] [1 :let "n" [2 :if [3 :any "no-axiom ="] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "refers"]]] [7 :let "tgt" [8 :call "vs.analyzer-scope/nsc-registered" [9 :var "ns"]] [10 :loop [["k" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :any "op do"] [15 :const nil]]]]]]
 cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

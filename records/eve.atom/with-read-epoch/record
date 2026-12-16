@@ -3,7 +3,7 @@ name eve.atom/with-read-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:da527c61bed1aea15ed4e48be6a6ebb0a0cb111812502fcde23dfc7e5030cd7b 152
 module meta meta.wasm sha256:4f82e353076fdff5a5a9722b51ac2c2926cc6996804be124300fc12d44e5dd53 774 kind=0
-module fn fn.wasm sha256:815cfdde26f88f5b8b183aeebde650ea8dd7a738b759e0615bc710bb2855942d 1538 kind=1 arity=67
+module fn fn.wasm sha256:71869467ec459f61aeed380acb763afa195ea5a92b1718a638f05376baf1d1e8 1546 kind=1 arity=67
 leaf meta 0 "eve.atom/with-read-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,5 +39,8 @@ leaf fn 15 "clo-a701a136886ab523"
 leaf fn 16 "clo-277ed93db0391a1f"
 leaf fn 17 "try-runtime"
 inline eve.atom/begin-read!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/with-read-epoch" ["env" "slot-idx" "f"] [1 :let "epoch" [2 :call "eve.atom/begin-read!" [3 :var "env"] [4 :var "slot-idx"]] [5 :any "op try"]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

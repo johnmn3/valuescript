@@ -3,7 +3,7 @@ name eve.encoding/utf8-bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:0ae9629c255cbdf08d8a79333842d4c628d6ad4d01076b8e067ff07e8a009840 183
 module meta meta.wasm sha256:48f97b153bd386582f4eb8c369af6e2130698574f6417ac25cd036ef608ddb2b 738 kind=0
-module fn fn.wasm sha256:87855d1d1eca692b9fdd82fb53d757284066006516cbbbb88f3a468f9d2de3e8 1508 kind=1 arity=65
+module fn fn.wasm sha256:aee0c76cf43fbf0343be3931848ea93680a23fe8f8987eb7b10e22f0332bc67b 2023 kind=1 arity=65
 leaf meta 0 "eve.encoding/utf8-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,14 +28,16 @@ leaf fn 6 "vs.core/prog--reset!--2"
 leaf fn 7 "mmap/bytes!"
 leaf fn 8 "byte-array"
 leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-lt"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "mmap/u8"
-leaf fn 13 "vs.core/num-ubyte"
-leaf fn 14 "vs.core/rt-store!"
-leaf fn 15 "vs.core/rt-acc-set"
-leaf fn 16 "aset"
-leaf fn 17 "vs.core/num-inc"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "mmap/u8"
+leaf fn 12 "vs.core/num-ubyte"
+leaf fn 13 "vs.core/rt-store!"
+leaf fn 14 "vs.core/rt-acc-set"
+leaf fn 15 "aset"
+leaf fn 16 "vs.core/num-lt"
 inline eve.encoding/cell
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/utf8-bytes" ["s"] [1 :let "c" [2 :call "eve.encoding/cell"] [3 :let "n" [4 :call "mmap/bytes!" [5 :var "c"] [6 :var "s"]] [7 :let "out" [8 :any "no-axiom clojure.core/byte-array"] [9 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

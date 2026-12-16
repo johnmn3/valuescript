@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/f1-fn-literal?" ["x" "locals" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :let "or__0" [8 :call "vs.analyzer/f1-core-head?" [9 :var "h"] [10 :const :other] [11 :var "locals"] [12 :var "ns"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.analyzer/f1-core-head?" [17 :var "h"] [18 :const :other] [19 :var "locals"] [20 :var "ns"]]]]] [21 :const :other]] [22 :const :other]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

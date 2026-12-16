@@ -3,7 +3,7 @@ name eve.net.ed25519/sign
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
 module meta meta.wasm sha256:162ad385537fb1e0355159958e1d5e6be8bac30d69cf4df8986ca351d8245ff0 890 kind=0
-module fn fn.wasm sha256:f093680eece8035ad19605dadb41284842c4662030d5a7f3f8b1fa23b88ad48e 3023 kind=1 arity=66
+module fn fn.wasm sha256:868b89104dc56cf4ed8c84194b9a8687ad18e682d6961fa49128e7931c4b7ce7 3031 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/sign"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,5 +63,8 @@ inline eve.net.ed25519/pack
 inline eve.net.ed25519/scalarbase
 inline eve.net.ed25519/seed-hash
 inline eve.net.sha512/sha512
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ed25519/sign" ["seed" "msg"] [1 :let "vec__0" [2 :call "eve.net.ed25519/seed-hash" [3 :var "seed"]] [4 :let "s" [5 :any "no-axiom clojure.core/nth"] [6 :let "prefix" [7 :any "no-axiom clojure.core/nth"] [8 :let "msg'1" [9 :any "no-axiom vec"] [10 :let "a" [11 :call "eve.net.ed25519/pack" [12 :call "eve.net.ed25519/scalarbase" [13 :var "s"]]] [14 :let "r" [15 :call "eve.net.ed25519/mod-l" [16 :call "eve.net.sha512/sha512" [17 :any "no-axiom into"]]] [18 :let "rr" [19 :call "eve.net.ed25519/pack" [20 :call "eve.net.ed25519/scalarbase" [21 :var "r"]]] [22 :let "k" [23 :call "eve.net.ed25519/mod-l" [24 :call "eve.net.sha512/sha512" [25 :any "no-axiom into"]]] [26 :let "x" [27 :any "no-axiom reduce"] [28 :any "no-axiom into"]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

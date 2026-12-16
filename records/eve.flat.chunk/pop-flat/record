@@ -5,7 +5,7 @@ span sha256:9a71472da758ad24866bb89dcec4b7bafbaf62b8249b0f686c04d788be5ac993 972
 module meta meta.wasm sha256:c1518279373f7d80e8fb402dbaede4feb2dcee476c8d35f7a6f3a89547fd0fee 738 kind=0
 module value value.wasm sha256:212a9fc22f1ccd37e1dcb1b0536d836947afa30ed6a60b04384ec6b2226c0124 518 kind=2
 module meta.1 meta.1.wasm sha256:2dd882f37d55d7e94e2de00a54913a74957a811cf881e09a4e51b99786edf2c5 698 kind=0
-module fn fn.wasm sha256:70c629f50df6e9ca7c82bb28682b10aa46411cfce3eada1cac908ec67b3d70c1 2667 kind=1 arity=65
+module fn fn.wasm sha256:33fb67dac0041f69d196bc8acb9801124397a3e9a862b179ad27314b5abb5a19 2672 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pop-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,29 +48,31 @@ leaf fn 8 "vs.core/rt-field"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "binary-ubyte"
 leaf fn 11 "vs.core/num-ulong"
-leaf fn 12 "=="
-leaf fn 13 "eve.flat.chunk/child-offsets-of"
-leaf fn 14 "empty?"
-leaf fn 15 "Can't pop empty vector"
-leaf fn 16 "\x02:eve/illegal-state"
-leaf fn 17 "zipmap"
-leaf fn 18 "ex-info"
-leaf fn 19 "throw-error"
-leaf fn 20 "clo-9451104991d65cec"
-leaf fn 21 "eve.flat.chunk/append-attempt"
-leaf fn 22 "clo-a6464606b77322c5"
-leaf fn 23 "eve.flat.chunk/open"
-leaf fn 24 "lookup-value"
-leaf fn 25 "eve.flat.chunk/IFlatHandle--vs-t--rep"
-leaf fn 26 "eve.flat.chunk/scan"
-leaf fn 27 "eve.flat.chunk/build-chunk"
-leaf fn 28 "Can't pop empty list"
-leaf fn 29 "clo-ed595d1ed32781c2"
-leaf fn 30 "clo-93f1a65a040e2e35"
+leaf fn 12 "eve.flat.chunk/child-offsets-of"
+leaf fn 13 "empty?"
+leaf fn 14 "Can't pop empty vector"
+leaf fn 15 "\x02:eve/illegal-state"
+leaf fn 16 "zipmap"
+leaf fn 17 "ex-info"
+leaf fn 18 "throw-error"
+leaf fn 19 "clo-9451104991d65cec"
+leaf fn 20 "eve.flat.chunk/append-attempt"
+leaf fn 21 "clo-a6464606b77322c5"
+leaf fn 22 "eve.flat.chunk/open"
+leaf fn 23 "lookup-value"
+leaf fn 24 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf fn 25 "eve.flat.chunk/scan"
+leaf fn 26 "eve.flat.chunk/build-chunk"
+leaf fn 27 "Can't pop empty list"
+leaf fn 28 "clo-ed595d1ed32781c2"
+leaf fn 29 "clo-93f1a65a040e2e35"
 inline eve.encoding/illegal-state
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/repack
 inline eve.flat.chunk/tag-at
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/pop-flat" ["h"] [1 :let "ctx" [2 :call "eve.flat.chunk/handle-ctx" [3 :var "h"]] [4 :let "off" [5 :call "eve.flat.chunk/handle-off" [6 :var "h"]] [7 :let "t" [8 :call "eve.flat.chunk/tag-at" [9 :var "ctx"] [10 :var "off"]] [11 :if [12 :any "no-axiom =="] [13 :let "offs" [14 :call "eve.flat.chunk/child-offsets-of" [15 :var "ctx"] [16 :var "off"]] [17 :if [18 :any "no-axiom empty?"] [19 :any "op throw"] [20 :let "or__0" [21 :call "eve.flat.chunk/append-attempt" [22 :fn []]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :call "eve.flat.chunk/repack" [27 :var "h"] [28 :fn []]]]]]] [29 :if [30 :any "no-axiom =="] [31 :let "offs'1" [32 :call "eve.flat.chunk/child-offsets-of" [33 :var "ctx"] [34 :var "off"]] [35 :if [36 :any "no-axiom empty?"] [37 :any "op throw"] [38 :let "or__0'1" [39 :call "eve.flat.chunk/append-attempt" [40 :fn []]] [41 :if [42 :var "or__0'1"] [43 :var "or__0'1"] [44 :call "eve.flat.chunk/repack" [45 :var "h"] [46 :fn []]]]]]] [47 :call "eve.flat.chunk/repack" [48 :var "h"] [49 :fn []]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

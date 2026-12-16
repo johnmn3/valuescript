@@ -3,7 +3,7 @@ name eve.codec/read-f64-le
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:7bde742062f1da1448cd551ae39628a2d4de25ce9a8bbcce61468f233a59c644 121
 module meta meta.wasm sha256:e6e8f4685a77b7535008c1ef78fd5ae9e080b48b5e66c75aa748a3bf23206d01 940 kind=0
-module fn fn.wasm sha256:f10e8c5237ea18c2c0b38b3c07c07fc17dbdb9cd636f71561c04a58fa1be932b 9578 kind=1 arity=66
+module fn fn.wasm sha256:749d0ff5a2d3a34b7d6df430d3f3d393c7635ef82f07498cdb9334ad6a79ad4c 7815 kind=1 arity=66
 leaf meta 0 "eve.codec/read-f64-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,19 +29,20 @@ leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-bor"
-leaf fn 6 "eve.encoding/-cell"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "eve.encoding/CELL_BYTES"
-leaf fn 10 "mmap/reserve!"
-leaf fn 11 "vs.core/rt-reset-door"
-leaf fn 12 "vs.core/prog--reset!--2"
-leaf fn 13 "mmap/i64!"
-leaf fn 14 "mmap/f64"
-leaf fn 15 "vs.core/num-double"
+leaf fn 4 "eve.encoding/-cell"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "eve.encoding/CELL_BYTES"
+leaf fn 8 "mmap/reserve!"
+leaf fn 9 "vs.core/rt-reset-door"
+leaf fn 10 "vs.core/prog--reset!--2"
+leaf fn 11 "mmap/i64!"
+leaf fn 12 "mmap/f64"
+leaf fn 13 "vs.core/num-double"
 inline eve.codec/read-i64-le
 inline eve.encoding/long-bits->double
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/read-f64-le" ["b" "i"] [1 :loop [["b'1" [2 :var "b"]] ["i'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :call "eve.encoding/long-bits->double" [5 :call "eve.codec/read-i64-le" [6 :var "b'1"] [7 :var "i'1"]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

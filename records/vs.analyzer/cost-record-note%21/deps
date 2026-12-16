@@ -6,9 +6,12 @@ deref
 nth
 reset!
 some?
+string?
 vs.analyzer/cost-cert-rows
 vs.analyzer/cost-minting?
 vs.analyzer/cost-record-core
+vs.analyzer/cost-record-wanted?
+vs.analyzer/user-def-meta?
 vs.cost.infer/cert-rows
 vs.cost.infer/record-certificate
 vs.macros/defn-core

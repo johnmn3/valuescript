@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/rung-size
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:7afb42bf91bcb3d842fb0a39264f2c81636bf2b0bfaf7d137cfed92d9aa5acea 153
 module meta meta.wasm sha256:56edab8ee7206905fdbaa3b72240988d16f1e9afe507993d3e92eff6a2a804dd 964 kind=0
-module fn fn.wasm sha256:3c90327b21bf26ef5cb52f47f3a9cde3f81fd97750e1263af9fcae3a2b5aeb27 1884 kind=1 arity=65
+module fn fn.wasm sha256:b603ae04aed848d3e9c442f08006409d61f03bbeae837b1ab0a768e7e2e443a4 1334 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.coalesc/rung-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,8 +28,8 @@ leaf fn 0 "eve.deftype-proto.coalesc/RUNG_CHUNK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-long"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-ulong"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/rung-size" ["rung-idx"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

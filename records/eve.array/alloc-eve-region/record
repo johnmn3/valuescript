@@ -3,7 +3,7 @@ name eve.array/alloc-eve-region
 source vendor/eve/src/eve/array.cljc
 span sha256:812bc0917ccbfd658707464773ee8eea05b94b10872e15bc6060ae62dccc00d9 669
 module meta meta.wasm sha256:294678c2af86310295b287060760d1be13b503967bb24887bc97b60c65913dc6 1127 kind=0
-module fn fn.wasm sha256:b8a7267c4d07f47a3c101f7eac7ae0c37aa8ac73b2354bb3d797e6fe8ce054e9 16279 kind=1 arity=67
+module fn fn.wasm sha256:96e91055b4b5bf31fe04e3333c12768651ee7d96566adaeca942f0b7b0c10b10 13619 kind=1 arity=67
 leaf meta 0 "eve.array/alloc-eve-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,41 +24,45 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-int"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "java.lang.IllegalArgumentException"
-leaf fn 3 "No matching clause: "
-leaf fn 4 "vs.core/rt-str2-door"
-leaf fn 5 "vs.core/prog--str--2"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "eve.array/HEADER_SIZE"
-leaf fn 10 "lookup-value"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "number?"
-leaf fn 15 "eve.slab-io/domains"
-leaf fn 16 "deref"
-leaf fn 17 "vs.core/rt-nth-door"
-leaf fn 18 "vs.core/prog--nth--2"
-leaf fn 19 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 21 "eve.array/EveArray-type-id"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 23 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 24 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 25 "mmap/i32"
-leaf fn 26 "mmap/u8!"
-leaf fn 27 "mmap/u16!"
-leaf fn 28 "vs.core/num-uint"
-leaf fn 29 "mmap/store-i32!"
-leaf fn 30 "mmap/i32!"
+leaf fn 0 "java.lang.IllegalArgumentException"
+leaf fn 1 "No matching clause: "
+leaf fn 2 "vs.core/rt-str2-door-l"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/prog--str--2"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "eve.array/HEADER_SIZE"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "number?"
+leaf fn 11 "eve.slab-io/domains"
+leaf fn 12 "deref"
+leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 14 "vs.core/prog--nth--2"
+leaf fn 15 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 17 "eve.array/EveArray-type-id"
+leaf fn 18 "vs.core/num-bnot"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 22 "vs.core/num-int"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "vs.core/rt-str2-door"
+leaf fn 25 "vs.core/num-mul"
+leaf fn 26 "mmap/i32"
+leaf fn 27 "mmap/u8!"
+leaf fn 28 "mmap/u16!"
+leaf fn 29 "vs.core/num-uint"
+leaf fn 30 "mmap/store-i32!"
+leaf fn 31 "mmap/i32!"
 inline eve.array/subtype->elem-shift
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/alloc-eve-region" ["sio" "subtype" "n"] [1 :let "es" [2 :call "eve.array/subtype->elem-shift" [3 :var "subtype"]] [4 :let "elem-size" [5 :any "no-axiom vs.core/num-shl"] [6 :let "total-size" [7 :op "+" ["raw" "raw"] [8 :any "op var"] [9 :op "*" ["raw" "raw"] [10 :var "n"] [11 :var "elem-size"]]] [12 :let "slab-off" [13 :call "eve.slab-io/alloc!" [14 :var "sio"] [15 :var "total-size"]] [16 :any "op do"]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

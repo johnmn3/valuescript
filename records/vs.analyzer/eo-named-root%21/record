@@ -12,7 +12,7 @@ leaf fn 5 "nth"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.analyzer/eo-root-make!"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/eo-named-root!" ["kind" "name"] [1 :let "ks" [2 :any "no-axiom deref"] [3 :let "ns" [4 :any "no-axiom deref"] [5 :let "n" [6 :any "no-axiom count"] [7 :let "hit" [8 :loop [["hit" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom ="] [16 :const :other]] [17 :var "hit"] [18 :recur [19 :any "no-axiom +"]]] [20 :const -1]]] [21 :if [22 :any "no-axiom <"] [23 :call "vs.analyzer/eo-root-make!" [24 :var "kind"] [25 :var "name"]] [26 :var "hit"]]]]]]]
+cost cir [0 :defn "vs.analyzer/eo-named-root!" ["kind" "name"] [1 :let "ks" [2 :any "no-axiom deref"] [3 :let "ns" [4 :any "no-axiom deref"] [5 :let "n" [6 :any "no-axiom count"] [7 :let "hit" [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom ="] [16 :const :other]] [17 :var "i"] [18 :recur [19 :any "no-axiom +"]]] [20 :const -1]]] [21 :if [22 :any "no-axiom <"] [23 :call "vs.analyzer/eo-root-make!" [24 :var "kind"] [25 :var "name"]] [26 :var "hit"]]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -2,7 +2,7 @@ vs-record 1
 name clo-3b0ea022b3f2bad3
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:b9af0e319d6b2a26023ac6cf92455aa69dc64e9384a4fe19c980e39aabd722a0 624
-module clo-3b0ea022b3f2bad3 clo-3b0ea022b3f2bad3.wasm sha256:2680a3a2d3ae23d7ff8e3a7bf542fa7bbd8dff936ca53cd9fdefa5702407b367 1421 kind=1 cid=clo-3b0ea022b3f2bad3 capc=0 argc=3 arity=67
+module clo-3b0ea022b3f2bad3 clo-3b0ea022b3f2bad3.wasm sha256:625679b24f30362e1bd0c2e03fe82313f2fb9a1dc9c0263a05d9bc287f63e457 1314 kind=1 cid=clo-3b0ea022b3f2bad3 capc=0 argc=3 arity=67
 leaf clo-3b0ea022b3f2bad3 0 "eve.region/file-backed"
 leaf clo-3b0ea022b3f2bad3 1 "lookup-value"
 leaf clo-3b0ea022b3f2bad3 2 "deref"
@@ -17,10 +17,8 @@ leaf clo-3b0ea022b3f2bad3 10 "throw-error"
 leaf clo-3b0ea022b3f2bad3 11 "eve.region/lock-wait-word"
 leaf clo-3b0ea022b3f2bad3 12 "vs.core/rt-dbl-bits"
 leaf clo-3b0ea022b3f2bad3 13 "mmap/wait-i32"
-leaf clo-3b0ea022b3f2bad3 14 "vs.core/rt-lng-bits"
-leaf clo-3b0ea022b3f2bad3 15 "vs.core/num-inc"
-leaf clo-3b0ea022b3f2bad3 16 "clo-e6b3e31c51ccbeae"
-leaf clo-3b0ea022b3f2bad3 17 "clo-0af01ba06d7be801"
-leaf clo-3b0ea022b3f2bad3 18 "try-runtime"
+leaf clo-3b0ea022b3f2bad3 14 "clo-e6b3e31c51ccbeae"
+leaf clo-3b0ea022b3f2bad3 15 "clo-0af01ba06d7be801"
+leaf clo-3b0ea022b3f2bad3 16 "try-runtime"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

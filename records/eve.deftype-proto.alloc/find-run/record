@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/find-run
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:cd08209bce3a88f57ba6c820178878808586530d7ce15ec6171a74857530338e 2874
 module meta meta.wasm sha256:a1efb9145fbbdcc32656bc2b303f0c60ce0d1c3857856e560cbdce2602f30f57 1285 kind=0
-module fn fn.wasm sha256:aa24ec309cff50fb0bb6998cce1ce740f32c487b06a3fe12e5a2c3e2696ce344 9769 kind=1 arity=69
+module fn fn.wasm sha256:4dc1e2ef5a8719a468a4c2a8b6a19441c6006a955061f3b8deca5009a7940e38 5535 kind=1 arity=69
 leaf meta 0 "eve.deftype-proto.alloc/find-run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,21 +27,19 @@ leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/num-mod"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 5 "vs.core/rt-ptc-call2"
-leaf fn 6 "vs.core/num-long"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "vs.core/num-dec"
-leaf fn 9 "vs.core/num-bor"
-leaf fn 10 "vs.core/num-neg?"
-leaf fn 11 "vs.core/num-ge"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "=="
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "nth"
+leaf fn 1 "vs.core/num-mod"
+leaf fn 2 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 3 "vs.core/rt-ptc-call2"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-neg?"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "nth"
 inline eve.mem/-load-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/find-run" ["bm-rgn" "bm-off" "total" "n" "from"] [1 :let "bm-off'1" [2 :any "no-axiom vs.core/num-long"] [3 :let "total'1" [4 :any "no-axiom vs.core/num-long"] [5 :let "n'1" [6 :any "no-axiom vs.core/num-long"] [7 :let "from'1" [8 :any "no-axiom vs.core/num-long"] [9 :let "nwords" [10 :any "no-axiom vs.core/num-ushr"] [11 :let "start-word" [12 :any "no-axiom vs.core/num-ushr"] [13 :loop [["k" [14 :const 0]] ["run-start" [15 :const -1]] ["run-len" [16 :const 0]]] [17 :if [18 :any "no-axiom vs.core/num-ge"] [19 :const -1] [20 :let "wi" [21 :any "no-axiom vs.core/num-mod"] [22 :let "wstart" [23 :op "*" ["raw" "raw"] [24 :var "wi"] [25 :const 32]] [26 :let "lo" [27 :if [28 :any "no-axiom vs.core/num-zero?"] [29 :var "from'1"] [30 :var "wstart"]] [31 :let "hi" [32 :any "no-axiom vs.core/num-min"] [33 :let "run-start'1" [34 :if [35 :let "and__0" [36 :any "no-axiom vs.core/num-pos?"] [37 :if [38 :var "and__0"] [39 :any "no-axiom vs.core/num-zero?"] [40 :var "and__0"]]] [41 :const -1] [42 :var "run-start"]] [43 :let "run-len'1" [44 :if [45 :let "and__0'1" [46 :any "no-axiom vs.core/num-pos?"] [47 :if [48 :var "and__0'1"] [49 :any "no-axiom vs.core/num-zero?"] [50 :var "and__0'1"]]] [51 :const 0] [52 :var "run-len"]] [53 :let "word" [54 :op "bit-and" ["raw" "raw"] [55 :any "no-axiom vs.core/num-long"] [56 :any "no-axiom vs.core/rt-lng-bits"]] [57 :let "eff" [58 :any "no-axiom vs.core/num-long"] [59 :if [60 :any "no-axiom vs.core/num-zero?"] [61 :let "rs" [62 :if [63 :any "no-axiom vs.core/num-neg?"] [64 :var "lo"] [65 :var "run-start'1"]] [66 :let "rl" [67 :op "+" ["raw" "raw"] [68 :var "run-len'1"] [69 :op "-" ["raw" "raw"] [70 :var "hi"] [71 :var "lo"]]] [72 :if [73 :any "no-axiom vs.core/num-ge"] [74 :var "rs"] [75 :recur [76 :op "inc" ["raw"] [77 :var "k"]] [78 :var "rs"] [79 :var "rl"]]]]] [80 :if [81 :any "no-axiom =="] [82 :recur [83 :op "inc" ["raw"] [84 :var "k"]] [85 :const -1] [86 :const 0]] [87 :let "vec__0" [88 :loop [["b" [89 :var "lo"]] ["rs'1" [90 :var "run-start'1"]] ["rl'1" [91 :var "run-len'1"]]] [92 :if [93 :any "no-axiom vs.core/num-ge"] [94 :any "vector-items"] [95 :if [96 :any "no-axiom vs.core/num-ge"] [97 :any "vector-items"] [98 :if [99 :any "no-axiom vs.core/num-zero?"] [100 :if [101 :any "no-axiom vs.core/num-neg?"] [102 :recur [103 :op "inc" ["raw"] [104 :var "b"]] [105 :var "b"] [106 :const 1]] [107 :recur [108 :op "inc" ["raw"] [109 :var "b"]] [110 :var "rs'1"] [111 :op "inc" ["raw"] [112 :var "rl'1"]]]] [113 :recur [114 :op "inc" ["raw"] [115 :var "b"]] [116 :const -1] [117 :const 0]]]]]] [118 :let "rs'2" [119 :any "no-axiom clojure.core/nth"] [120 :let "rl'2" [121 :any "no-axiom clojure.core/nth"] [122 :let "found" [123 :any "no-axiom clojure.core/nth"] [124 :if [125 :var "found"] [126 :var "rs'2"] [127 :recur [128 :op "inc" ["raw"] [129 :var "k"]] [130 :var "rs'2"] [131 :var "rl'2"]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

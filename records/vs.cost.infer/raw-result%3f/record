@@ -58,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.cost.infer/raw-result?" ["ctx" "body"] [1 :let "add" [2 :fn []] [3 :let "ns" [4 :call "vs.cost.infer/all-nodes" [5 :var "body"]] [6 :let "src" [7 :any "no-axiom reduce"] [8 :let "ls" [9 :call "vs.cost.infer/v-remove" [10 :fn []] [11 :call "vs.cost.infer/results" [12 :var "body"]]] [13 :let "and__0" [14 :any "no-axiom <"] [15 :if [16 :var "and__0"] [17 :call "vs.cost.infer/v-every?" [18 :fn []] [19 :var "ls"]] [20 :var "and__0"]]]]]]]]
 cost none :callee 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/f6-direct-seqpos-kids?" ["x" "nm" "locals"] [1 :let "l2" [2 :if [3 :any "no-axiom form-list?"] [4 :call "vs.analyzer/f1-form-locals" [5 :var "x"] [6 :var "locals"]] [7 :var "locals"]] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :call "vs.analyzer/f6-direct-seqpos?" [14 :any "no-axiom form-nth"] [15 :var "nm"] [16 :var "l2"]] [17 :const :other] [18 :recur [19 :any "no-axiom +"]]] [20 :const :other]]]]]
 cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

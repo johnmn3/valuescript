@@ -3,7 +3,7 @@ name eve.net.bytes/utf8->str
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:48a939c1f88fd9d2a46c72a089fc6d7ee9b5e0c0d862055790234fab292afd99 250
 module meta meta.wasm sha256:c048ed43506cf80295809e9fa390f5634ad089d7547c78e7a90e55beeacb4b8e 816 kind=0
-module fn fn.wasm sha256:d82f20c4c35f614641ea9286a6e9227789cc30c9d61f0de5907abcadfd23ac40 1867 kind=1 arity=65
+module fn fn.wasm sha256:81947ec12133a89b8eb6605ee518b3b9861ec1148449e5d13d239c8763b4d0fa 1875 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/utf8->str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,5 +54,8 @@ leaf fn 29 "nth"
 leaf fn 30 "vs.core/num-add"
 leaf fn 31 "conj!"
 inline eve.net.bytes/bcount
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/utf8->str" ["b"] [1 :let "n" [2 :call "eve.net.bytes/bcount" [3 :var "b"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :any "no-axiom clojure.core/transient"]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :call "eve.encoding/code-points->string" [10 :any "no-axiom clojure.core/persistent!"]] [11 :let "vec__0" [12 :call "eve.net.bytes/decode-cp" [13 :var "b"] [14 :var "i"]] [15 :let "cp" [16 :any "no-axiom clojure.core/nth"] [17 :let "k" [18 :any "no-axiom clojure.core/nth"] [19 :recur [20 :op "+" ["raw" "raw"] [21 :var "i"] [22 :var "k"]] [23 :any "no-axiom clojure.core/conj!"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

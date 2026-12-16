@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/line-view-bundle" [] [1 :let "b" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "q" [6 :any "no-axiom vs.core/line-view-qname"] [7 :let "names" [8 :any "vector-items"] [9 :let "types" [10 :any "vector-items"] [11 :let "sh" [12 :any "no-axiom vs.core/prog-h-type-shape!"] [13 :let "w" [14 :any "no-axiom vs.core/prog-h-type-claim!"] [15 :let "lay" [16 :any "no-axiom vs.core/prog--keyword--1"] [17 :any "op do"]]]]]]] [18 :var "b"]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

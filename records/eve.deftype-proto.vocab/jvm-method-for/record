@@ -37,5 +37,8 @@ leaf fn 9 "get-in"
 leaf fn 10 "vector?"
 leaf fn 11 "map?"
 leaf fn 12 "vs.core/char-count"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/jvm-method-for" ["proto" "p__1"] [1 :let "map__0" [2 :var "p__1"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "name" [9 :let "r__gdf556568610_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf556568610_0"]]] [15 :let "args" [16 :let "r__gdf556568610_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf556568610_1"]]] [22 :let "entry" [23 :any "no-axiom get-in"] [24 :if [25 :any "no-axiom vector?"] [26 :var "entry"] [27 :if [28 :any "no-axiom map?"] [29 :let "c__gdf556568610_2" [30 :var "entry"] [31 :let "k__gdf556568610_2" [32 :any "count-receiver"] [33 :let "r__gdf556568610_2" [34 :any "no-axiom vs.core/rt-get-door"] [35 :if [36 :any "no-axiom vs.core/rt-same?"] [37 :any "no-axiom vs.core/prog--get--2"] [38 :var "r__gdf556568610_2"]]]]] [39 :const nil]]]]]]]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

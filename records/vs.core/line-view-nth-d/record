@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/line-view-nth-d" ["v" "i" "d"] [1 :if [2 :any "no-axiom <"] [3 :var "d"] [4 :let "e" [5 :any "no-axiom vs.core/line-view-entry"] [6 :let "g" [7 :any "no-axiom +"] [8 :let "vlim" [9 :any "no-axiom vs.core/rt-struct-get"] [10 :loop [] [11 :let "offs" [12 :any "op call"] [13 :let "n" [14 :any "no-axiom vs.core/line-view-offs-count"] [15 :if [16 :if [17 :any "no-axiom <"] [18 :any "no-axiom <"] [19 :const :other]] [20 :any "no-axiom vs.core/line-view-line-at"] [21 :if [22 :any "no-axiom vs.core/line-view-past?"] [23 :var "d"] [24 :any "op do"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

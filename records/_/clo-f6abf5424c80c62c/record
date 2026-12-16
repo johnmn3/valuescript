@@ -2,7 +2,7 @@ vs-record 1
 name clo-f6abf5424c80c62c
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:5554733341c6de4083067f5f872191edc0fbca2682d8f68a0a80a7a9ce23a4e7 446
-module clo-f6abf5424c80c62c clo-f6abf5424c80c62c.wasm sha256:d28a28374592a0184c46ccaaa2f6c367aeab8ca1ac7a89073d7cc897696bf953 1164 kind=1 cid=clo-f6abf5424c80c62c capc=1 argc=1 arity=66
+module clo-f6abf5424c80c62c clo-f6abf5424c80c62c.wasm sha256:eb986e8c90e448a25cf73da783f8441f4e650bec2a77192fc224872382117b25 1172 kind=1 cid=clo-f6abf5424c80c62c capc=1 argc=1 arity=66
 leaf clo-f6abf5424c80c62c 0 "deref"
 leaf clo-f6abf5424c80c62c 1 "transient"
 leaf clo-f6abf5424c80c62c 2 "vs.core/char-count"
@@ -17,4 +17,4 @@ leaf clo-f6abf5424c80c62c 10 "nth"
 leaf clo-f6abf5424c80c62c 11 "vs.core/rt-reset-door"
 leaf clo-f6abf5424c80c62c 12 "vs.core/prog--reset!--2"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

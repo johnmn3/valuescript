@@ -3,7 +3,7 @@ name eve.atom/fire-watches!
 source vendor/eve/src/eve/atom.cljc
 span sha256:6c436810e5600daff263dcc2d79ad1dd26b81521eebfed8b711640ad1ddb8854 241
 module meta meta.wasm sha256:2b0f3bcb233a3b66cafbcd8ddcf1ba831f6ba86408c88595c284d631dcf13ccf 975 kind=0
-module fn fn.wasm sha256:e8624050e25d2b29c51a29df239759ef5bd73f5370731dc7e2046c82a3ea9274 1865 kind=1 arity=68
+module fn fn.wasm sha256:be2e76b2b01cac809ab647db3c790d81899ce5426816b8795bf48e4517b7b8e3 1648 kind=1 arity=68
 leaf meta 0 "eve.atom/fire-watches!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,6 +36,8 @@ leaf fn 8 "nth"
 leaf fn 9 "vs.core/rt-vec-lit"
 leaf fn 10 "apply"
 leaf fn 11 "next"
-leaf fn 12 "vs.core/num-add"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/fire-watches!" ["watches" "target" "old" "new"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

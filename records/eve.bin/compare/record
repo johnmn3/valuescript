@@ -3,7 +3,7 @@ name eve.bin/compare
 source vendor/eve/src/eve/bin.cljc
 span sha256:5ca82941ed71b76277248e39750f2e35e11998b9119dce8c92b3b9e6aac74e01 600
 module meta meta.wasm sha256:b3469de0664be273deb60b990f8aacd388bacaa6b00dcf31e4087b122a987d21 1004 kind=0
-module fn fn.wasm sha256:bf17b306f3db95d613e0c7cede7b86119e6915e16b05d594547da90c6cd36ed8 5525 kind=1 arity=66
+module fn fn.wasm sha256:c573203095671f9b3fc0f7dc5d32d2d486d84e77445ed922b8dbf0c4f07e3cf5 9065 kind=1 arity=66
 leaf meta 0 "eve.bin/compare"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -42,13 +42,15 @@ leaf fn 13 "vs.core/num-double"
 leaf fn 14 "aget"
 leaf fn 15 "vs.core/num-bnot"
 leaf fn 16 "vs.core/num-gt"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "vs.core/num-min"
-leaf fn 19 "\x02:sio"
-leaf fn 20 "\x02:blk"
-leaf fn 21 "eve.deftype-proto.alloc/node-u8"
+leaf fn 17 "vs.core/num-min"
+leaf fn 18 "\x02:sio"
+leaf fn 19 "\x02:blk"
+leaf fn 20 "eve.deftype-proto.alloc/node-u8"
 inline eve.bin/run-u8
 inline eve.flat-io/bytes-cmp
 inline eve.flat-io/chunk-bytes
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/compare" ["a" "b"] [1 :let "na" [2 :any "no-axiom vs.core/rt-field"] [3 :let "nb" [4 :any "no-axiom vs.core/rt-field"] [5 :let "ca" [6 :any "no-axiom vs.core/rt-field"] [7 :let "cb" [8 :any "no-axiom vs.core/rt-field"] [9 :if [10 :let "and__0" [11 :any "no-axiom some?"] [12 :if [13 :var "and__0"] [14 :any "no-axiom some?"] [15 :var "and__0"]]] [16 :call "eve.flat-io/bytes-cmp" [17 :var "ca"] [18 :any "no-axiom vs.core/rt-field"] [19 :var "na"] [20 :call "eve.flat-io/chunk-bytes" [21 :var "cb"]] [22 :any "no-axiom vs.core/rt-field"] [23 :var "nb"]] [24 :let "m" [25 :any "no-axiom vs.core/num-min"] [26 :loop [["i" [27 :const 0]]] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "i"] [31 :var "m"]] [32 :let "x" [33 :call "eve.bin/run-u8" [34 :var "a"] [35 :op "+" ["box" "box"] [36 :any "no-axiom vs.core/rt-field"] [37 :var "i"]]] [38 :let "y" [39 :call "eve.bin/run-u8" [40 :var "b"] [41 :op "+" ["box" "box"] [42 :any "no-axiom vs.core/rt-field"] [43 :var "i"]]] [44 :if [45 :op "<" ["raw" "raw"] [46 :var "x"] [47 :var "y"]] [48 :const -1] [49 :if [50 :op ">" ["raw" "raw"] [51 :var "x"] [52 :var "y"]] [53 :const 1] [54 :recur [55 :op "inc" ["raw"] [56 :var "i"]]]]]]] [57 :if [58 :op "<" ["raw" "raw"] [59 :var "na"] [60 :var "nb"]] [61 :const -1] [62 :if [63 :op ">" ["raw" "raw"] [64 :var "na"] [65 :var "nb"]] [66 :const 1] [67 :const 0]]]]]]]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

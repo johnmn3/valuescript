@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/f6-direct-top" ["form" "w" "ns"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.analyzer/make-vector" [4 :call "vs.analyzer/accumulator-2" [5 :var "w"] [6 :call "vs.analyzer/make-vector" [7 :call "vs.analyzer/reader-accum-new"]]]] [8 :let "caps" [9 :any "no-axiom atom"] [10 :let "cnames" [11 :any "no-axiom atom"] [12 :let "d" [13 :any "no-axiom deref"] [14 :let "_" [15 :any "no-axiom reset!"] [16 :let "cx" [17 :call "vs.analyzer/make-vector" [18 :call "vs.analyzer/accumulator-6" [19 :call "vs.analyzer/make-vector" [20 :call "vs.analyzer/reader-accum-new"]] [21 :if [22 :any "no-axiom nil?"] [23 :call "vs.analyzer/make-vector" [24 :call "vs.analyzer/reader-accum-new"]] [25 :var "d"]] [26 :any "no-axiom str"] [27 :var "caps"] [28 :var "cnames"] [29 :var "ns"]]] [30 :let "w2" [31 :call "vs.analyzer/f6-direct-walk" [32 :var "w"] [33 :var "cx"]] [34 :any "op do"]]]]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

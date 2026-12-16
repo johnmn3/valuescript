@@ -3,7 +3,7 @@ name eve.bin/pinned
 source vendor/eve/src/eve/bin.cljc
 span sha256:755e320094b6fbf65ac9b31437bf255de2ffe5db02728d250ca60f8a4edffa87 240
 module meta meta.wasm sha256:11fb3c4a14790a6daeae55c9ae34ee2f02424a0e1869ba873b6d026aa988d8c4 978 kind=0
-module fn fn.wasm sha256:86c0063e345723077113bb921bf21b89584782731c1d60333fc291e0448b2fd9 1820 kind=1 arity=66
+module fn fn.wasm sha256:003620314f6a88e629a113afe72a91e51b4864fa9ab47817116fcee21d7db8dd 1828 kind=1 arity=66
 leaf meta 0 "eve.bin/pinned"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,5 +43,8 @@ leaf fn 14 "vs.core/rt-struct-alloc-t"
 leaf fn 15 "vs.core/rt-struct-set-mut"
 inline eve.bin/Bin--vs-new
 inline eve.bin/slab-view?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/pinned" ["b" "cell"] [1 :if [2 :call "eve.bin/slab-view?" [3 :var "b"]] [4 :call "eve.bin/Bin--vs-new" [5 :const nil] [6 :any "no-axiom vs.core/rt-field"] [7 :any "no-axiom vs.core/rt-field"] [8 :any "no-axiom vs.core/rt-field"] [9 :any "no-axiom vs.core/rt-field"] [10 :var "cell"]] [11 :var "b"]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -3,7 +3,7 @@ name eve.set/bytes-equal?
 source vendor/eve/src/eve/set.cljc
 span sha256:a5000114596bf610071bf1c569301e5d3ed14d2a53f6eee3318b293b6aa26329 45
 module meta meta.wasm sha256:44e678254761d80dea93b2340dd576f965c3c062aedbc099c88415b967855a8c 804 kind=0
-module fn fn.wasm sha256:12d63c8d86111f94883fcb6836bf54bbe044392b9e87530bb7f83ced054b8ddf 2527 kind=1 arity=66
+module fn fn.wasm sha256:00908e863015443481124d3f7bb8a126bde4365424b490214ee0efb2f2f1215a 2376 kind=1 arity=66
 leaf meta 0 "eve.set/bytes-equal?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,9 +28,11 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-ge"
 leaf fn 5 "aget"
 leaf fn 6 "vs.core/rt-long-of"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "vs.core/num-double"
-leaf fn 9 "vs.core/num-not-equals"
+leaf fn 7 "vs.core/num-double"
+leaf fn 8 "vs.core/num-not-equals"
 inline eve.encoding/bytes=
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/bytes-equal?" ["a" "b"] [1 :call "eve.encoding/bytes=" [2 :var "a"] [3 :var "b"]]]
+cost none :callee 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

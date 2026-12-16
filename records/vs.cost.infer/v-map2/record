@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.cost.infer/v-map2" ["f" "a" "b"] [1 :let "n" [2 :if [3 :any "no-axiom <"] [4 :any "no-axiom count"] [5 :any "no-axiom count"]] [6 :loop [["i" [7 :const 0]] ["out" [8 :op "vector" []]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom inc"] [13 :any "conj-receiver"]] [14 :var "out"]]]]]
 cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

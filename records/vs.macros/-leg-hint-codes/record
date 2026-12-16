@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-leg-hint-codes" ["hints" "n"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :call "vs.macros/-acc0"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.macros/-acc-push" [9 :var "acc"] [10 :call "vs.macros/-leg-code" [11 :var "hints"] [12 :var "i"]]]] [13 :call "vs.macros/-make-vector" [14 :var "acc"]]]]]
 cost none :callee 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

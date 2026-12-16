@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/coalesc-layout
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:3f663b53987fd11caab903e1809331fa9f200c8fa7d1e0252deec9dc24aa58de 512
 module meta meta.wasm sha256:caa5fa1875d32601fe4034d3fa9aae41a0ebde2b5d0c5ab608f837d57ae78eb2 954 kind=0
-module fn fn.wasm sha256:f084a274c4635d3948d4bdc445f3893af8f1b4bf76aa6f4f5be334557578e397 1034 kind=1 arity=66
+module fn fn.wasm sha256:b0dd20eb66ad54ce9f522f2b442af17e3a2f7586591261547bb45c77761fc314 1042 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.coalesc/coalesc-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,5 +33,8 @@ leaf fn 7 "\x02:desc-table-offset"
 leaf fn 8 "\x02:data-offset"
 leaf fn 9 "\x02:max-descriptors"
 leaf fn 10 "vs.core/rt-kvmap-own"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/coalesc-layout" ["data-size" "max-desc"] [1 :let "dt-off" [2 :any "op var"] [3 :let "dt-size" [4 :op "*" ["raw" "raw"] [5 :var "max-desc"] [6 :any "op var"]] [7 :let "data-off" [8 :let "raw" [9 :op "+" ["raw" "raw"] [10 :var "dt-off"] [11 :var "dt-size"]] [12 :op "*" ["raw" "raw"] [13 :op "quot" ["raw" "raw"] [14 :op "+" ["raw" "raw"] [15 :var "raw"] [16 :const 15]] [17 :const 16]] [18 :const 16]]] [19 :any "no-axiom vs.core/rt-kvmap-own"]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

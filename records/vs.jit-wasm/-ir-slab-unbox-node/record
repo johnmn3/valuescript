@@ -12,7 +12,7 @@ inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-ir-slab-box-ref
 inline vs.jit-wasm/-ir-slab-type-key
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit-wasm/-ir-slab-unbox-node" ["v"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :const nil] [9 :if [10 :any "no-axiom number?"] [11 :let "or__0" [12 :call "vs.jit-wasm/-ir-slab-box-ref" [13 :var "v"]] [14 :if [15 :call "vs.jit-wasm/-ir-node-block?" [16 :var "or__0"]] [17 :var "or__0"] [18 :var "v"]]] [19 :if [20 :any "no-axiom ="] [21 :const nil] [22 :var "v"]]]]]
+cost cir [0 :defn "vs.jit-wasm/-ir-slab-unbox-node" ["v"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :const nil] [9 :if [10 :any "no-axiom number?"] [11 :let "inner" [12 :call "vs.jit-wasm/-ir-slab-box-ref" [13 :var "v"]] [14 :if [15 :call "vs.jit-wasm/-ir-node-block?" [16 :var "inner"]] [17 :var "inner"] [18 :var "v"]]] [19 :if [20 :any "no-axiom ="] [21 :const nil] [22 :var "v"]]]]]
 cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

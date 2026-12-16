@@ -3,7 +3,7 @@ name eve.slab-io/cas-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:66b126c283cb17a5d31616b5283a65a2c718cf3d19cfedc8c3d4052780e0a62f 214
 module meta meta.wasm sha256:f2b8bc874357977d939f721feae3b2dacf147a779ced5b03ee10ea2bb4644d02 796 kind=0
-module fn fn.wasm sha256:d44c9ec685e1bdecb5228a55db82dc15fbfb2c9003d22f94ecb31c91f159b41d 3029 kind=1 arity=69
+module fn fn.wasm sha256:61a40431ec6b93177911485a4043c39e03d7c8db825846b76f3afb3f85651ff6 2328 kind=1 arity=69
 leaf meta 0 "eve.slab-io/cas-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,13 +24,15 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/cas-i32!"
-leaf fn 5 "eve.deftype-proto.alloc/-sio-cas-i32!"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "mmap/i32"
-leaf fn 8 "vs.core/num-uint"
+leaf fn 2 "mmap/cas-i32!"
+leaf fn 3 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-uint"
 inline eve.slab-io/addr
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/cas-i32!" ["s" "off" "f" "expected" "desired"] [1 :if [2 :any "no-axiom number?"] [3 :call "mmap/cas-i32!" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :any "no-axiom vs.core/num-uint"] [9 :any "no-axiom vs.core/num-uint"]] [10 :call "eve.deftype-proto.alloc/-sio-cas-i32!" [11 :var "s"] [12 :var "off"] [13 :var "f"] [14 :var "expected"] [15 :var "desired"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

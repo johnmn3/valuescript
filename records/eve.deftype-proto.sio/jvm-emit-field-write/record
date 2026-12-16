@@ -3,7 +3,7 @@ name eve.deftype-proto.sio/jvm-emit-field-write
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:8867283f4d32eec6074ab9ae6ab068f050339f31805ee1f240c17f205ca106e4 981
 module meta meta.wasm sha256:0a6d57e5ba936159f6d0376cc04dca24fee5dbb0a6ba798f12b72d9ce9145d96 960 kind=0
-module fn fn.wasm sha256:242ce1ee867fc609ca21dbd029f159fff8751f5c058418a6d89efa7c6c893db3 2661 kind=1 arity=67
+module fn fn.wasm sha256:bf54f98fafe8d9801fe99643b90e78b9de486d970b2a23f9711704a39cb1b329 2669 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.sio/jvm-emit-field-write"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,5 +53,8 @@ leaf fn 25 "vs.core/rt-str2-door"
 leaf fn 26 "vs.core/prog--str--2"
 leaf fn 27 "vs.core/prog-h-throwable"
 leaf fn 28 "throw-error"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.sio/jvm-emit-field-write" ["field-spec" "slab-off-expr" "val-expr"] [1 :let "case__0" [2 :let "r__gdf1118480157_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1118480157_0"]]] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :call "eve.deftype-proto/jvm-write-fn-for-type" [11 :any "no-axiom assoc"] [12 :var "slab-off-expr"] [13 :let "r__gdf1118480157_2" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf1118480157_2"]]] [19 :var "val-expr"]] [20 :if [21 :any "no-axiom vs.core/num-equals"] [22 :call "eve.deftype-proto/jvm-write-fn-for-type" [23 :any "no-axiom assoc"] [24 :var "slab-off-expr"] [25 :let "r__gdf1118480157_4" [26 :any "no-axiom vs.core/rt-get-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--get--2"] [30 :var "r__gdf1118480157_4"]]] [31 :any "no-axiom list"]] [32 :if [33 :any "no-axiom vs.core/num-equals"] [34 :any "no-axiom list"] [35 :any "op throw"]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

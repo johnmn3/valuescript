@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-form-conj3" ["f" "a" "b" "c"] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc-push" [3 :call "vs.macros/-acc-push" [4 :call "vs.macros/-acc-push" [5 :call "vs.macros/-acc-from" [6 :var "f"] [7 :const 0]] [8 :var "a"]] [9 :var "b"]] [10 :var "c"]]]]
 cost none :callee 5
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

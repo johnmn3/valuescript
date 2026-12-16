@@ -3,7 +3,7 @@ name eve.atom/wait-hold-clear!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c31cb95a7672bb0b99323f3585d0a88d0f716ccefc78038a1ffebbab6062f9da 481
 module meta meta.wasm sha256:fcaaa34ae5ad128c0ccee955fd7c051757ee69afd567b447d77c5af894ec9a02 917 kind=0
-module fn fn.wasm sha256:094ec14160bf60112442cf3125bd0aa1a00b7755def4d3f598526a36fe55e56d 2176 kind=1 arity=65
+module fn fn.wasm sha256:515ab44a41b05070603c7deb97f4d0b9683694e732d4f756c766b2dc569801d6 2094 kind=1 arity=65
 leaf meta 0 "eve.atom/wait-hold-clear!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,11 +48,13 @@ leaf fn 22 "vs.core/rt-ptc-fn"
 leaf fn 23 "vs.core/rt-vec-lit"
 leaf fn 24 "apply"
 leaf fn 25 "Thread/sleep"
-leaf fn 26 "vs.core/num-inc"
 inline eve.atom/hold-holder-stale?
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/wait-hold-clear!" ["root-r"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "hold" [6 :call "eve.mem/-load-i32" [7 :var "root-r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom not"] [11 :if [12 :let "and__0" [13 :op ">" ["raw" "raw"] [14 :var "i"] [15 :const 1000]] [16 :if [17 :var "and__0"] [18 :call "eve.atom/hold-holder-stale?" [19 :var "root-r"] [20 :var "hold"] [21 :op "-" ["box" "box"] [22 :call "eve.process/now-ms"] [23 :var "t0"]]] [24 :var "and__0"]]] [25 :call "eve.mem/-cas-i32!" [26 :var "root-r"] [27 :any "op var"] [28 :var "hold"] [29 :const 0]] [30 :any "op do"]] [31 :const nil]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

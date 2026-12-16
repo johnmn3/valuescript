@@ -9,4 +9,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/vs-type-defs-by-name" ["iface"] [1 :let "types" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer/wit-types" [6 :var "iface"]]] [7 :if [8 :any "no-axiom nil?"] [9 :call "vs.analyzer/reader-accum-new"] [10 :var "types"]]]]
 cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

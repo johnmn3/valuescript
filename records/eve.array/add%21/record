@@ -3,7 +3,7 @@ name eve.array/add!
 source vendor/eve/src/eve/array.cljc
 span sha256:07dec5425bcea8c06f028c55fc5936cc9eba4e6d4a6464fa3440e6a6afc18d3e 230
 module meta meta.wasm sha256:36f2eda1092a0aaf58d77156d375723a50bddfa98c00e18c686e1ee4d7e139c6 883 kind=0
-module fn fn.wasm sha256:472e69d4d8f6724c0d838a4b056476cfa019b8f222c025b1b9137a26884daa6d 1861 kind=1 arity=67
+module fn fn.wasm sha256:48a156c9eb08e6a6c3c370e34fd112120ed120e7d66862f801c36d55ee788aa9 2233 kind=1 arity=67
 leaf meta 0 "eve.array/add!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,29 +27,33 @@ leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-int"
 leaf fn 3 "vs.core/num-le"
-leaf fn 4 "vs.core/num-not-equals"
-leaf fn 5 "add!"
-leaf fn 6 " requires an integer-typed array (not supported on :float32/:float64)"
-leaf fn 7 "vs.core/rt-str2-door"
-leaf fn 8 "vs.core/prog--str--2"
-leaf fn 9 "\x02:eve/illegal-argument"
-leaf fn 10 "zipmap"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "eve.core/ICounted--vs-t--count"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "vs.core/num-ge"
-leaf fn 16 ": index out of bounds: "
-leaf fn 17 " for length "
-leaf fn 18 "cons"
-leaf fn 19 "seq-rest"
-leaf fn 20 "vs.interop/java-str"
-leaf fn 21 "\x02:eve/index-out-of-bounds"
-leaf fn 22 "clo-3a1efe12ebbd5d77"
-leaf fn 23 "eve.array/IEveArray--vs-t--update-elem!"
-leaf fn 24 "vs.core/rt-ptc-call3"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-not-equals"
+leaf fn 6 "add!"
+leaf fn 7 " requires an integer-typed array (not supported on :float32/:float64)"
+leaf fn 8 "vs.core/rt-str2-door"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "\x02:eve/illegal-argument"
+leaf fn 11 "zipmap"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "eve.core/ICounted--vs-t--count"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 ": index out of bounds: "
+leaf fn 18 " for length "
+leaf fn 19 "cons"
+leaf fn 20 "seq-rest"
+leaf fn 21 "vs.interop/java-str"
+leaf fn 22 "\x02:eve/index-out-of-bounds"
+leaf fn 23 "clo-3a1efe12ebbd5d77"
+leaf fn 24 "eve.array/IEveArray--vs-t--update-elem!"
+leaf fn 25 "vs.core/rt-ptc-call3"
 inline eve.array/-update-elem!
 inline eve.array/bounds-check!
 inline eve.array/require-atomic!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/add!" ["arr" "idx" "delta"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

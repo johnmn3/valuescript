@@ -3,7 +3,7 @@ name eve.encoding/f64s-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:5efc6e7bc14957fc0c944346df1d6004e6de80a24ae26008878b98a08f2ee72e 120
 module meta meta.wasm sha256:1fb3ba7913b2b649c95c903c3f6ad5150648ae12b676d88e181fe3835d7a429c 759 kind=0
-module fn fn.wasm sha256:6ea00dcdd1963c688e5fc080e19671aa1cb89c1849839f434e7f769acfdd25b8 5231 kind=1 arity=67
+module fn fn.wasm sha256:d2c80de3a35ca473a4d49fe55479cc7ad80a5dd2e2b0f53537a12fee2a131b3e 7817 kind=1 arity=67
 leaf meta 0 "eve.encoding/f64s-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,28 +21,29 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "double-array"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "eve.encoding/-cell"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "eve.encoding/CELL_BYTES"
-leaf fn 9 "mmap/reserve!"
-leaf fn 10 "vs.core/rt-reset-door"
-leaf fn 11 "vs.core/prog--reset!--2"
-leaf fn 12 "vs.core/rt-scope-open-mark"
-leaf fn 13 "aget"
-leaf fn 14 "vs.core/rt-long-of"
-leaf fn 15 "mmap/u8!"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "mmap/f64"
-leaf fn 18 "vs.core/rt-store!"
-leaf fn 19 "vs.core/rt-acc-set"
-leaf fn 20 "aset"
-leaf fn 21 "vs.core/num-double"
-leaf fn 22 "vs.core/num-bnot"
+leaf fn 1 "eve.encoding/-cell"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "eve.encoding/CELL_BYTES"
+leaf fn 5 "mmap/reserve!"
+leaf fn 6 "vs.core/rt-reset-door"
+leaf fn 7 "vs.core/prog--reset!--2"
+leaf fn 8 "vs.core/rt-scope-open-mark"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "aget"
+leaf fn 12 "vs.core/rt-long-of"
+leaf fn 13 "mmap/u8!"
+leaf fn 14 "mmap/f64"
+leaf fn 15 "vs.core/rt-store!"
+leaf fn 16 "vs.core/rt-acc-set"
+leaf fn 17 "aset"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/num-double"
+leaf fn 20 "vs.core/num-bnot"
 inline eve.encoding/read-f64-le
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/f64s-le" ["b" "off" "n"] [1 :let "out" [2 :any "no-axiom double-array"] [3 :any "op do"]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

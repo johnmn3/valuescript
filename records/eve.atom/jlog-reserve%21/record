@@ -4,7 +4,7 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:30f77dffd37d752ff285c2c256e72f753d7c568fcc07e83d59f821879ba13e8a 879
 module meta meta.wasm sha256:97e9c568b8dd3e17a726c24328512d7392b3d6e5cd19b64c1cfee7b33ba20fa1 1149 kind=0
 module fn fn.wasm sha256:fc0eb0427a0beb2b86a8f55f17bb6604466f74ea4ca8d5312f4c401da8a43f98 484 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:f98019a610fe93f1c8beeb25ec91dfe3e9ee4763fe33c7749432d903185decff 2034 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:32ef15a1a7225b58528615a91d17fae5545a8b8ac29485f127578594befe6851 1858 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-reserve!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,9 +46,10 @@ leaf fn.1 16 "\x02:full"
 leaf fn.1 17 "identical?"
 leaf fn.1 18 "\x02:seq"
 leaf fn.1 19 "Thread/sleep"
-leaf fn.1 20 "vs.core/rt-lng-bits"
-leaf fn.1 21 "vs.core/num-inc"
-leaf fn.1 22 "eve.atom/jlog-checkpoint!"
+leaf fn.1 20 "eve.atom/jlog-checkpoint!"
 inline eve.process/sleep-ms!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/jlog-reserve!" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

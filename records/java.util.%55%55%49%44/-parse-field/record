@@ -49,5 +49,8 @@ leaf fn 42 ""
 leaf fn 43 "clo-1facafcc3803ab3e"
 leaf fn 44 "mapv"
 leaf fn 45 "clojure.string/join"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.UUID/-parse-field" ["name" "field" "width"] [1 :let "neg" [2 :let "and__0" [3 :any "no-axiom >"] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :let "body" [9 :if [10 :let "or__0" [11 :var "neg"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "and__0'1" [16 :any "no-axiom >"] [17 :if [18 :var "and__0'1"] [19 :any "no-axiom ="] [20 :var "and__0'1"]]]]] [21 :any "no-axiom subs"] [22 :var "field"]] [23 :any "op do"]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

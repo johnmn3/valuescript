@@ -31,7 +31,7 @@ inline vs.macros/-js-obj?
 inline vs.macros/-obj-set
 inline vs.macros/-truthy?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.macros/flag-from-map" ["meta" "out"] [1 :if [2 :any "no-axiom not"] [3 :var "out"] [4 :if [5 :any "no-axiom form-map?"] [6 :let "n" [7 :call "vs.form-runtime/formCount" [8 :var "meta"]] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :any "op do"] [14 :var "out"]]]] [15 :if [16 :call "vs.macros/-js-obj?" [17 :var "meta"]] [18 :let "n" [19 :call "vs.form-runtime/formCount" [20 :call "vs.macros/-fusion-flag-names"]] [21 :loop [["i" [22 :const 0]]] [23 :if [24 :any "no-axiom <"] [25 :any "op do"] [26 :var "out"]]]] [27 :var "out"]]]]]
+cost cir [0 :defn "vs.macros/flag-from-map" ["meta" "out"] [1 :if [2 :any "no-axiom not"] [3 :var "out"] [4 :if [5 :any "no-axiom form-map?"] [6 :let "n" [7 :call "vs.form-runtime/formCount" [8 :var "meta"]] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :any "op do"] [14 :var "out"]]]] [15 :if [16 :call "vs.macros/-js-obj?" [17 :var "meta"]] [18 :let "n'1" [19 :call "vs.form-runtime/formCount" [20 :call "vs.macros/-fusion-flag-names"]] [21 :loop [["i'1" [22 :const 0]]] [23 :if [24 :any "no-axiom <"] [25 :any "op do"] [26 :var "out"]]]] [27 :var "out"]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

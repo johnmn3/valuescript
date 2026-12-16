@@ -17,7 +17,7 @@ leaf fn 10 "str"
 leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.reader/vs-number-whole" ["reader" "start" "n"] [1 :if [2 :call "vs.reader/vs-number-end?" [3 :call "vs.reader/cursor-peek-byte" [4 :var "reader"]]] [5 :var "n"] [6 :if [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :call "vs.reader/vs-number-end?" [13 :call "vs.reader/cursor-peek-byte" [14 :var "reader"] [15 :const 1]]] [16 :if [17 :var "and__1"] [18 :call "vs.reader/vs-hex-token?" [19 :call "vs.reader/cursor-slice" [20 :var "reader"] [21 :var "start"] [22 :call "vs.reader/cursor-pos" [23 :var "reader"]]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :let "and__0" [27 :call "vs.reader/cursor-slice" [28 :var "reader"] [29 :var "start"] [30 :call "vs.reader/cursor-pos" [31 :var "reader"]]] [32 :any "op do"]] [33 :any "op do"]]]]
+cost cir [0 :defn "vs.reader/vs-number-whole" ["reader" "start" "n"] [1 :if [2 :call "vs.reader/vs-number-end?" [3 :call "vs.reader/cursor-peek-byte" [4 :var "reader"]]] [5 :var "n"] [6 :if [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :call "vs.reader/vs-number-end?" [13 :call "vs.reader/cursor-peek-byte" [14 :var "reader"] [15 :const 1]]] [16 :if [17 :var "and__1"] [18 :call "vs.reader/vs-hex-token?" [19 :call "vs.reader/cursor-slice" [20 :var "reader"] [21 :var "start"] [22 :call "vs.reader/cursor-pos" [23 :var "reader"]]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :let "tok" [27 :call "vs.reader/cursor-slice" [28 :var "reader"] [29 :var "start"] [30 :call "vs.reader/cursor-pos" [31 :var "reader"]]] [32 :any "op do"]] [33 :any "op do"]]]]
 cost none :callee 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

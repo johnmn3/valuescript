@@ -3,7 +3,7 @@ name eve.list/list->host-value
 source vendor/eve/src/eve/list.cljc
 span sha256:e2595b85993ad657b6e4bf1c6f621f59991e343eae6c37dfcdc11a8a61fe8755 495
 module meta meta.wasm sha256:a74cf2746e7ea8c2635c2a0a82f782b0afad0c4095ba7bfd2d9d57ad06735ff7 1000 kind=0
-module fn fn.wasm sha256:0af423b53151ff1dfebc3ff6cc9570a9f55bb8f9fdfa81b59b53997a3628f436 15793 kind=1 arity=66
+module fn fn.wasm sha256:07c98a9a41d4a0023e0ac112100de2b3c787549ecc54a4623eeb743b882a4831 14171 kind=1 arity=66
 leaf meta 0 "eve.list/list->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,36 +27,37 @@ leaf fn 0 "eve.list/LIST_CNT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-mul"
+leaf fn 4 "mmap/i32"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "eve.list/LIST_HEAD_OFFSET"
-leaf fn 11 "list"
-leaf fn 12 "transient"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 15 "=="
-leaf fn 16 "persistent!"
-leaf fn 17 "apply"
-leaf fn 18 "eve.list/NODE_NEXT_OFFSET"
-leaf fn 19 "vs.core/num-inc"
-leaf fn 20 "eve.list/NODE_VLEN_OFFSET"
-leaf fn 21 "eve.list/NODE_VDATA_OFFSET"
-leaf fn 22 "byte-array"
-leaf fn 23 "vs.core/num-lt"
-leaf fn 24 "mmap/u8"
-leaf fn 25 "vs.core/num-ubyte"
-leaf fn 26 "vs.core/rt-store!"
-leaf fn 27 "vs.core/rt-acc-set"
-leaf fn 28 "aset"
-leaf fn 29 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 30 "eve.codec/eve-bytes->value"
-leaf fn 31 "conj!"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 10 "list"
+leaf fn 11 "transient"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 14 "=="
+leaf fn 15 "persistent!"
+leaf fn 16 "apply"
+leaf fn 17 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 18 "eve.list/NODE_VLEN_OFFSET"
+leaf fn 19 "eve.list/NODE_VDATA_OFFSET"
+leaf fn 20 "byte-array"
+leaf fn 21 "mmap/u8"
+leaf fn 22 "vs.core/num-ubyte"
+leaf fn 23 "vs.core/rt-store!"
+leaf fn 24 "vs.core/rt-acc-set"
+leaf fn 25 "aset"
+leaf fn 26 "vs.core/num-lt"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 28 "eve.codec/eve-bytes->value"
+leaf fn 29 "conj!"
 inline eve.list/read-list-header
 inline eve.list/read-node-next
 inline eve.list/read-node-value
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/list->host-value" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.list/read-list-header" [3 :var "sio"] [4 :var "header-off"]] [5 :let "cnt" [6 :any "no-axiom clojure.core/nth"] [7 :let "head-off" [8 :any "no-axiom clojure.core/nth"] [9 :let "list__h8" [10 :any "op var"] [11 :loop [["off" [12 :var "head-off"]] ["i" [13 :const 0]] ["acc" [14 :any "no-axiom clojure.core/transient"]]] [15 :if [16 :let "or__0" [17 :any "no-axiom vs.core/num-ge"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :any "no-axiom =="]]] [22 :any "no-axiom apply"] [23 :recur [24 :call "eve.list/read-node-next" [25 :var "sio"] [26 :var "off"]] [27 :op "inc" ["raw"] [28 :var "i"]] [29 :any "no-axiom clojure.core/conj!"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

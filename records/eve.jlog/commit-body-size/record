@@ -3,7 +3,7 @@ name eve.jlog/commit-body-size
 source vendor/eve/src/eve/jlog.cljc
 span sha256:e28596454140615d9604026c7d2ecd01105b92bb8b1e84dd3036348fb0376de3 229
 order 1
-module fn fn.wasm sha256:b9d5c4170498fcee0b92cf8b216ee599ee41d8885c122e31fa14559ef4d5d4ff 1526 kind=1 arity=66
+module fn fn.wasm sha256:5a6e2e965d10242242092e39a5496cadc78ae0ea56a4cf19793fe1d862813382 1373 kind=1 arity=66
 leaf fn 0 "vs.core/num-add"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-3892cff2b61d6167"
@@ -18,6 +18,8 @@ leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/prog-h-reduce-vmap"
 leaf fn 12 "vs.core/rt-count-raw"
 leaf fn 13 "vs.core/char-count"
-leaf fn 14 "vs.core/num-mul"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/commit-body-size" ["blocks" "pins"] [1 :op "+" ["raw" "raw" "raw" "raw" "raw"] [2 :const 16] [3 :const 4] [4 :let "rf__rm" [5 :any "op var"] [6 :let "ri__rm" [7 :const 0] [8 :let "rm__rm" [9 :fn []] [10 :let "rv__rm" [11 :var "blocks"] [12 :if [13 :if [14 :any "no-axiom clojure.core/identical?"] [15 :any "no-axiom clojure.core/identical?"] [16 :const :other]] [17 :any "no-axiom vs.core/prog-h-reduce-vmap"] [18 :any "op call"]]]]]] [19 :const 4] [20 :op "*" ["raw" "raw"] [21 :const 8] [22 :any "count-receiver"]]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

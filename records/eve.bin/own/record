@@ -3,7 +3,7 @@ name eve.bin/own
 source vendor/eve/src/eve/bin.cljc
 span sha256:2934a99e7d5f8e7a8d0c8c53f5faf4f03e546ded12e3b14849e1688832c86328 194
 module meta meta.wasm sha256:033228453cc55c3f6109c5ecc8478b65cdea0f9264d9c093affce298e2679707 946 kind=0
-module fn fn.wasm sha256:c02a80d2acdc5c16f0fc034cd0dd776aed6440f63148d3e9022887aff8d3d349 1521 kind=1 arity=65
+module fn fn.wasm sha256:dba72d0be286d0840b2a70cc488e7d2a40e6c8a741e8bc8d33fea999f06213b7 1529 kind=1 arity=65
 leaf meta 0 "eve.bin/own"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,5 +42,8 @@ leaf fn 14 "vs.core/rt-struct-alloc-t"
 leaf fn 15 "vs.core/rt-struct-set-mut"
 inline eve.bin/slab-view?
 inline eve.bin/view-bytes
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/own" ["b"] [1 :if [2 :call "eve.bin/slab-view?" [3 :var "b"]] [4 :call "eve.bin/view-bytes" [5 :call "eve.bin/->bytes" [6 :var "b"]] [7 :const 0] [8 :any "no-axiom vs.core/rt-field"]] [9 :var "b"]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

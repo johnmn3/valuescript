@@ -3,7 +3,7 @@ name eve.net.sha512/schedule
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:0fced6d131cada2d2a71f9f3e44ce9255ad090a3995e70b6673794ab57e1bb17 332
 module meta meta.wasm sha256:935e3ce02eb5a4a759581ee8f75bc5b2941ab379ab9a7e28674e9a8296061a6d 800 kind=0
-module fn fn.wasm sha256:30a85dfaa84d2c394320ec788b601f785e3544635bf956be7dd093120fd6b0a0 31596 kind=1 arity=65
+module fn fn.wasm sha256:0b5cbb56e3090946146db9196754bd948aca95a5c9133d84cc5fedff0e571afa 28656 kind=1 arity=65
 leaf meta 0 "eve.net.sha512/schedule"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,29 +29,31 @@ leaf fn 5 "vs.core/rt-count-raw"
 leaf fn 6 "vs.core/char-count"
 leaf fn 7 "persistent!"
 leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "vs.core/rt-nth-door"
-leaf fn 11 "vs.core/prog--nth--2"
-leaf fn 12 "eve.net.sha512/rotr"
-leaf fn 13 "nth"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "eve.net.u64/POW2"
-leaf fn 16 "lookup-value"
-leaf fn 17 "vs.core/rt-same?"
-leaf fn 18 "vs.core/num-quot"
-leaf fn 19 "identity"
-leaf fn 20 "vs.core/num-mod"
-leaf fn 21 "vs.core/num-mul"
-leaf fn 22 "vs.core/num-add"
-leaf fn 23 "eve.net.u64/TWO32"
-leaf fn 24 "vs.core/num-bnot"
-leaf fn 25 "cons"
-leaf fn 26 "seq-rest"
-leaf fn 27 "eve.net.sha512/add"
-leaf fn 28 "vs.core/rt-conj-door"
-leaf fn 29 "vs.core/prog--conj!--2"
-leaf fn 30 "conj"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "eve.net.sha512/rotr"
+leaf fn 12 "nth"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "eve.net.u64/POW2"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/rt-same?"
+leaf fn 17 "vs.core/num-quot"
+leaf fn 18 "identity"
+leaf fn 19 "vs.core/num-mod"
+leaf fn 20 "vs.core/num-mul"
+leaf fn 21 "vs.core/num-add"
+leaf fn 22 "eve.net.u64/TWO32"
+leaf fn 23 "vs.core/num-bnot"
+leaf fn 24 "cons"
+leaf fn 25 "seq-rest"
+leaf fn 26 "eve.net.sha512/add"
+leaf fn 27 "vs.core/rt-conj-door"
+leaf fn 28 "vs.core/prog--conj!--2"
+leaf fn 29 "conj"
 inline eve.net.sha512/xor3
 inline eve.net.u64/shr
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.sha512/schedule" ["w16"] [1 :if [2 :if [3 :any "no-axiom clojure.core/vector?"] [4 :const :other] [5 :if [6 :any "no-axiom clojure.core/map?"] [7 :if [8 :any "no-axiom clojure.core/record?"] [9 :const :other] [10 :any "no-axiom clojure.core/nil?"]] [11 :const :other]]] [12 :loop [["w" [13 :any "no-axiom clojure.core/transient"]]] [14 :if [15 :any "no-axiom vs.core/num-equals"] [16 :any "no-axiom clojure.core/persistent!"] [17 :let "i" [18 :any "count-receiver"] [19 :let "a" [20 :let "v__gdf133975407_1" [21 :var "w"] [22 :let "i__gdf133975407_1" [23 :op "-" ["raw" "raw"] [24 :var "i"] [25 :const 15]] [26 :let "r__gdf133975407_1" [27 :any "no-axiom vs.core/rt-nth-door"] [28 :if [29 :any "no-axiom vs.core/rt-same?"] [30 :any "no-axiom vs.core/prog--nth--2"] [31 :var "r__gdf133975407_1"]]]]] [32 :let "b" [33 :let "v__gdf133975407_2" [34 :var "w"] [35 :let "i__gdf133975407_2" [36 :op "-" ["raw" "raw"] [37 :var "i"] [38 :const 2]] [39 :let "r__gdf133975407_2" [40 :any "no-axiom vs.core/rt-nth-door"] [41 :if [42 :any "no-axiom vs.core/rt-same?"] [43 :any "no-axiom vs.core/prog--nth--2"] [44 :var "r__gdf133975407_2"]]]]] [45 :let "s0" [46 :call "eve.net.sha512/xor3" [47 :call "eve.net.sha512/rotr" [48 :var "a"] [49 :const 1]] [50 :call "eve.net.sha512/rotr" [51 :var "a"] [52 :const 8]] [53 :call "eve.net.u64/shr" [54 :var "a"] [55 :const 7]]] [56 :let "s1" [57 :call "eve.net.sha512/xor3" [58 :call "eve.net.sha512/rotr" [59 :var "b"] [60 :const 19]] [61 :call "eve.net.sha512/rotr" [62 :var "b"] [63 :const 61]] [64 :call "eve.net.u64/shr" [65 :var "b"] [66 :const 6]]] [67 :recur [68 :let "t__tdf133975407_3" [69 :var "w"] [70 :let "x__tdf133975407_3" [71 :call "eve.net.sha512/add" [72 :let "v__gdf133975407_4" [73 :var "w"] [74 :let "i__gdf133975407_4" [75 :op "-" ["raw" "raw"] [76 :var "i"] [77 :const 16]] [78 :let "r__gdf133975407_4" [79 :any "no-axiom vs.core/rt-nth-door"] [80 :if [81 :any "no-axiom vs.core/rt-same?"] [82 :any "no-axiom vs.core/prog--nth--2"] [83 :var "r__gdf133975407_4"]]]]] [84 :var "s0"] [85 :let "v__gdf133975407_5" [86 :var "w"] [87 :let "i__gdf133975407_5" [88 :op "-" ["raw" "raw"] [89 :var "i"] [90 :const 7]] [91 :let "r__gdf133975407_5" [92 :any "no-axiom vs.core/rt-nth-door"] [93 :if [94 :any "no-axiom vs.core/rt-same?"] [95 :any "no-axiom vs.core/prog--nth--2"] [96 :var "r__gdf133975407_5"]]]]] [97 :var "s1"]] [98 :let "r__tdf133975407_3" [99 :any "no-axiom vs.core/rt-conj-door"] [100 :if [101 :any "no-axiom vs.core/rt-same?"] [102 :var "r__tdf133975407_3"] [103 :any "no-axiom vs.core/prog--conj!--2"]]]]]]]]]]]]] [104 :loop [["w'1" [105 :var "w16"]]] [106 :if [107 :any "no-axiom vs.core/num-equals"] [108 :var "w'1"] [109 :let "i'1" [110 :any "count-receiver"] [111 :let "a'1" [112 :let "v__gdf133975407_7" [113 :var "w'1"] [114 :let "i__gdf133975407_7" [115 :op "-" ["raw" "raw"] [116 :var "i'1"] [117 :const 15]] [118 :let "r__gdf133975407_7" [119 :any "no-axiom vs.core/rt-nth-door"] [120 :if [121 :any "no-axiom vs.core/rt-same?"] [122 :any "no-axiom vs.core/prog--nth--2"] [123 :var "r__gdf133975407_7"]]]]] [124 :let "b'1" [125 :let "v__gdf133975407_8" [126 :var "w'1"] [127 :let "i__gdf133975407_8" [128 :op "-" ["raw" "raw"] [129 :var "i'1"] [130 :const 2]] [131 :let "r__gdf133975407_8" [132 :any "no-axiom vs.core/rt-nth-door"] [133 :if [134 :any "no-axiom vs.core/rt-same?"] [135 :any "no-axiom vs.core/prog--nth--2"] [136 :var "r__gdf133975407_8"]]]]] [137 :let "s0'1" [138 :call "eve.net.sha512/xor3" [139 :call "eve.net.sha512/rotr" [140 :var "a'1"] [141 :const 1]] [142 :call "eve.net.sha512/rotr" [143 :var "a'1"] [144 :const 8]] [145 :call "eve.net.u64/shr" [146 :var "a'1"] [147 :const 7]]] [148 :let "s1'1" [149 :call "eve.net.sha512/xor3" [150 :call "eve.net.sha512/rotr" [151 :var "b'1"] [152 :const 19]] [153 :call "eve.net.sha512/rotr" [154 :var "b'1"] [155 :const 61]] [156 :call "eve.net.u64/shr" [157 :var "b'1"] [158 :const 6]]] [159 :recur [160 :any "conj-receiver"]]]]]]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

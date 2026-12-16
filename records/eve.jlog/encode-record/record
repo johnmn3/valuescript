@@ -4,7 +4,7 @@ source vendor/eve/src/eve/jlog.cljc
 span sha256:a9be2ec1f6f3c2765c51b48e7b7a7eb1351d9aca69f539055cf5737837174928 882
 module meta meta.wasm sha256:39794482e015851e2a7f6b511e751fd4199c067b38a22b144f5dd02d72bf4589 1165 kind=0
 module fn fn.wasm sha256:9cc6a7faf05546745ed6285d1426863a7fdab707aaaca90d9e6479e94fefadea 690 kind=1 arity=70
-module fn.1 fn.1.wasm sha256:dc2868ac8cd78b071f2be8c5531cc29eb2e1a51ba86e6e274ece102601359b28 13163 kind=1 arity=71
+module fn.1 fn.1.wasm sha256:1d2dd3c8f0e3dfb570ccc60ad4e6be26a8137606ebcbf7aa9a11bfd5f7ce8cfe 13663 kind=1 arity=71
 leaf meta 0 "eve.jlog/encode-record"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,20 +54,22 @@ leaf fn.1 18 "aset"
 leaf fn.1 19 "vs.core/rt-drop-own"
 leaf fn.1 20 "vs.core/num-pos?"
 leaf fn.1 21 "vs.core/rt-scope-open-mark"
-leaf fn.1 22 "vs.core/num-lt"
-leaf fn.1 23 "vs.core/num-double"
-leaf fn.1 24 "aget"
-leaf fn.1 25 "vs.core/num-inc"
-leaf fn.1 26 "java.util.zip.CRC32"
-leaf fn.1 27 "vs.interop/construct"
-leaf fn.1 28 "update"
-leaf fn.1 29 "vs.core/num-int"
-leaf fn.1 30 "vs.interop/invoke"
-leaf fn.1 31 "getValue"
-leaf fn.1 32 "vs.core/num-uint"
-leaf fn.1 33 "vs.core/num-long"
+leaf fn.1 22 "vs.core/num-double"
+leaf fn.1 23 "aget"
+leaf fn.1 24 "vs.core/num-lt"
+leaf fn.1 25 "java.util.zip.CRC32"
+leaf fn.1 26 "vs.interop/construct"
+leaf fn.1 27 "update"
+leaf fn.1 28 "vs.core/num-int"
+leaf fn.1 29 "vs.interop/invoke"
+leaf fn.1 30 "getValue"
+leaf fn.1 31 "vs.core/num-uint"
+leaf fn.1 32 "vs.core/num-long"
 inline eve.crc32/crc32
 inline eve.encoding/arraycopy
 inline eve.jlog/put-u32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/encode-record" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

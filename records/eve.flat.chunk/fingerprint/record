@@ -3,7 +3,7 @@ name eve.flat.chunk/fingerprint
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
 order 1
-module fn fn.wasm sha256:7d39aa3dc17a53959102a1a0686e7e4d655aedc40f515ff664ac5a2ab74f6a93 2368 kind=1 arity=66
+module fn fn.wasm sha256:acedc0970349e964a0a03db0cc1c4b4fff6804bafc3eb7dea30ac65d7ab4cae6 1987 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "clo-c4d55100bcad9472"
 leaf fn 2 "mapv"
@@ -11,11 +11,11 @@ leaf fn 3 "pr-str"
 leaf fn 4 "eve.flat.chunk/sha-vec"
 leaf fn 5 "lookup-value"
 leaf fn 6 "eve.flat.chunk/utf8-bytes"
-leaf fn 7 "=="
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "vs.core/rt-nth-door"
-leaf fn 10 "vs.core/prog--nth--2"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "vs.core/num-ulong"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "vs.core/num-bnot"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/fingerprint" ["tkey" "fields"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

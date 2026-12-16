@@ -3,7 +3,7 @@ name eve.set/collect-hamt-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:6b176fcc5da4520b1b5e863a35b41221217d0c30492ec5301f22c4d38f54c0b4 565
 module meta meta.wasm sha256:9b55e75310a261259316bb56839fe081f49f42ecd624de97659d243122bd3188 893 kind=0
-module fn fn.wasm sha256:d3ac42a906aff8535d322989e9826d260ee7e58448430047aefb00a2f24d0a60 11110 kind=1 arity=67
+module fn fn.wasm sha256:515e0bdb73c733c4da1bff0ac3b1a1ceaacd6158b0bc0de33904c79e77653c65 7604 kind=1 arity=67
 leaf meta 0 "eve.set/collect-hamt-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,31 +25,29 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "deref"
-leaf fn 4 "conj!"
-leaf fn 5 "vreset!"
-leaf fn 6 "number?"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "mmap/u8"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 12 "eve.set/NODE_TYPE_BITMAP"
-leaf fn 13 "=="
-leaf fn 14 "mmap/load-i32"
-leaf fn 15 "mmap/i32"
-leaf fn 16 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "vs.core/num-sub"
-leaf fn 19 "vs.core/num-ulong"
-leaf fn 20 "vs.core/num-lt"
-leaf fn 21 "eve.set/NODE_HEADER_SIZE"
-leaf fn 22 "vs.core/num-bnot"
-leaf fn 23 "eve.set/collect-hamt-offsets"
-leaf fn 24 "vs.core/num-inc"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-not-equals"
+leaf fn 4 "deref"
+leaf fn 5 "conj!"
+leaf fn 6 "vreset!"
+leaf fn 7 "number?"
+leaf fn 8 "mmap/u8"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 10 "eve.set/NODE_TYPE_BITMAP"
+leaf fn 11 "=="
+leaf fn 12 "mmap/load-i32"
+leaf fn 13 "mmap/i32"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "eve.set/NODE_HEADER_SIZE"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "vs.core/num-bnot"
+leaf fn 19 "eve.set/collect-hamt-offsets"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/collect-hamt-offsets" ["sio" "slab-off" "result"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :any "op do"] [4 :const nil]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

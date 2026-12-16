@@ -3,7 +3,7 @@ name eve.vec/new-path
 source vendor/eve/src/eve/vec.cljc
 span sha256:c7e66d643a80cf277ff2e985ffcc7eba4462b73d233917ab3b00c99e59a6a777 212
 module meta meta.wasm sha256:4f1962ef020629131244310cf720cba913cd2d242224cd76d3d504917c9bac36 824 kind=0
-module fn fn.wasm sha256:54efd0b1f25a4fb6121f9bf645f9e7b1516e03d694789b478d825c490ea1cf3f 8641 kind=1 arity=67
+module fn fn.wasm sha256:9171ecf5d0a60a1ab9e4299e81d9bc14605fbf5c73eeab52c9defde9f1f433c8 8779 kind=1 arity=67
 leaf meta 0 "eve.vec/new-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,25 +29,27 @@ leaf fn 3 "number?"
 leaf fn 4 "eve.slab-io/domains"
 leaf fn 5 "deref"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/rt-nth-door"
-leaf fn 9 "vs.core/prog--nth--2"
-leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 12 "vs.core/num-lt"
-leaf fn 13 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 14 "vs.core/num-bnot"
-leaf fn 15 "vs.core/num-uint"
-leaf fn 16 "mmap/store-i32!"
-leaf fn 17 "mmap/i32!"
-leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 19 "vs.core/num-inc"
-leaf fn 20 "eve.vec/SHIFT_STEP"
-leaf fn 21 "vs.core/num-sub"
-leaf fn 22 "eve.vec/new-path"
-leaf fn 23 "vs.core/num-zero?"
-leaf fn 24 "mmap/i32"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 11 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "vs.core/num-uint"
+leaf fn 14 "mmap/store-i32!"
+leaf fn 15 "mmap/i32!"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "eve.vec/SHIFT_STEP"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "eve.vec/new-path"
+leaf fn 21 "vs.core/num-zero?"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "mmap/i32"
 inline eve.vec/alloc-node!
 inline eve.vec/node-set!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/new-path" ["sio" "shift" "leaf-offset"] [1 :if [2 :any "no-axiom vs.core/num-zero?"] [3 :var "leaf-offset"] [4 :let "node-off" [5 :call "eve.vec/alloc-node!" [6 :var "sio"]] [7 :any "op do"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
