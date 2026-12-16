@@ -348,3 +348,12 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   they are scanned at every def in both arms.
 - blocked: nothing
 - needs from C: nothing; still branching from ed63d208fcb until "landed" is posted
+
+## 8:33 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 12801ae660, pushed
+- step: bars 1-4 on the new pair
+- moved: pair-c5 linked 6907cddd019b30a8 (8:32 PM ET; from b8ae362d83 + the default flip in the build tree: the close's
+  shared group walks db6fb00cea, the U2 name collections as maps b8ae362d83). RECORDS-CHECK stale 0.
+- running: the measurement chain on it, each job alone: j500 five times an arm, the default trace texts of the five
+  files against pair-c4's, then the universe mint on/off/off/on (bar 4 twice an arm, alternated), about 80 min.
+- blocked: nothing
+- needs from C: nothing; still branching from ed63d208fcb until "landed" is posted
