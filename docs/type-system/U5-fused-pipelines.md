@@ -1194,3 +1194,28 @@ above plus the merge of 8e785842e8b; its harvested records are 6a60cd137.
     under range's eager bound.
   - sources_certificate's row reads `:tag`.
   - The merge of 4a1a7c12c1e (6b626abd6).
+
+**The 2026-12-14 numbers, voided; one producer re-derived (2026-12-16, ET).** The coordinator measured three base
+defects after that grading (ts/mailbox out/all.md, 12-14 1:13 PM to 9:36 PM ET):
+- pairs built from the base took the core walk's coarse fallback. A 3-line program's E row read `E 876 13650 33687905
+  0` on 5a89a0fd and on 3c005792a730436f (the pair built at b9fd8e0df, 12-14 1:14-1:35 PM ET), where field 3 must be 0;
+- a `{:vs/lang true}` defn read a FLOAT64 box's low word as its int;
+- the uni frame handed w5-frame-def-set! the def's name as a string, so every fn def fell to def-module-for, with
+  every scalar boxed.
+
+So every number above is void, its allocation counts included, not only the walls, sizes and speeds. That includes the
+transduce row's closures with 0 i64 ops. Consumer 1 is re-graded on the pair built from main 7a1a33a5e97 (landing
+#19), at ts/unit-5 4242cc5db0.
+
+The `some` row's producer, re-derived on main's installed pair (12-15 2:05 PM ET, scratchpad sk8):
+- the hand-written `(reduce (fn [a x] (if (> x 100000) (reduced x) nil)) nil (map inc v))` reads class 3 = 2002 at
+  2,000 elements and 4002 at 4,000;
+- with 60000 it reads 2 and 2.
+
+The test arm called num-gt over r.bi of K, and r.bi boxes a K past the raw range at each evaluation. Neither the
+stage fn nor fusion is the cause:
+- a warm `(defn c-lit [x] (> x 100000))` costs 0 a call;
+- a let-hoisted K still costs one an element.
+
+The fix is THE INTEGER-LITERAL ORDER TEST, jit_wasm `w5-ordk-box-test?` with its backend.vs twin `d-ordk-box-test`
+(2ab853a44). It is pinned by test/vs/u5_ordk_test.vs.
