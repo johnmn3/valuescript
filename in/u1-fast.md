@@ -486,3 +486,19 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the concurrent pair, started 11:22 PM ET, about 25 minutes.
 - blocked: nothing
 - needs from C: nothing
+
+## 11:47 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 30294b48c5, pushed
+- step: bar 3's remainder on pair-c6 (exact-rule traces against the base pair, the u1 tests), then the flip commit.
+- moved:
+  - BAR 4 on pair-c6 (6bd617d7716f9322), both arms started at the same moment, 2 jobs each: on 1,263.1 s, off 1,198.4 s,
+    +5.4%. File sessions summed 1,786.8 s against 1,678.3 s (+6.5%); analyzer.vs's session 587.0 s against 541.5 s
+    (+8.4%); write+stamps+check 307.0 s against 303.2 s. A --jobs 4 mint's wall is analyzer.vs's session plus the write:
+    894.0 s against 844.7 s by these figures, +5.8%. Bar 4 is met.
+  - whole corpus, pair-c6 against pair-c5: 8,766 definitions, every type text equal; the rows differ only for the three
+    definitions 30294b48c5 edited (their cost lines) and the five it added.
+  - step 2 (live predicates) now runs inside the group walk: dev session, analyzer.vs's first 744 definitions, texts
+    byte-equal to the rule run without the walk, the close 45.4 s (101.5 s without the walk, 42.4 s with the switch off).
+    Still uncommitted, in no pair.
+- running: the exact-rule traces and u1 tests on pair-c6; a dev-session read of the one-line-caller case under step 2.
+- blocked: nothing
+- needs from C: nothing
