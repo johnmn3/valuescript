@@ -1,5 +1,4 @@
 ;; vs-test-timeout: 300
-;; gaps: TS-U7.1 TS-U7.5
 (ns ^{:vs/repl true} u7-no-claim-never-refused-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md §2.2; PLAN §4 \"Never refuse a program\"): a definition whose bound
    cannot be inferred COMPILES with no claim — its certificate says why (`cost none <reason> <node>`) and that
@@ -10,7 +9,10 @@
 
    `down` passes (dec n) to itself: each n past 65,535 is boxed on its way into the call (S7). MEASURED 2026-12-16 on
    the probe pair pmt4 (ts/unit-7 cc6e40182ee): 68,899 blocks at n = 100,000 (its let-bound twin down3) — so its
-   ^:no-alloc is refused, and the zero-cost recursion is `settle`, whose argument is never a number."
+   ^:no-alloc is refused, and the zero-cost recursion is `settle`, whose argument is never a number.
+
+   Green on the probe pair pmt6 (ts/unit-7 b32915a4f3a, byform 0de2ab7cfb2f7f65): 12 passed, 0 failed, 2026-12-16 6:03 PM
+   ET; on pmt5 (8b9dca7a614) it read 10 passed, 2 failed, the two the self call's vector result as conj receiver."
   {:vs.cost/certs true}
   (:require [vs.cost.check :as check]
             [clojure.string :as str]

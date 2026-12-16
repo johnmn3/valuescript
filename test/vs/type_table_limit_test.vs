@@ -10,18 +10,25 @@
    test/hosts/session/type_text_install.vs."
   (:require [clojure.test :refer [deftest is]]
             [clojure.string :as str]
+            [vs.main.fs :as fs]
             [vs.toolchain.session :as ses]))
 
 (defn- text [n] (apply str (repeat n "x")))
 
+;; `vs test` runs a file with the tree as / (--dir <tree>::/) and no TMPDIR, so this root is the tree's tmp/: each
+;; fixture removes its directory once read
 (def root (str (or (System/getenv "TMPDIR") "/tmp") "/type-table-limit-test-" (System/currentTimeMillis)))
 
-(defn- builder-with-names
-  "a builder path whose .names sidecar holds `lines`"
-  [stem lines]
-  (ses/mkdirs! root)
-  (spit (str root "/" stem ".names") (str (str/join "\n" lines) "\n"))
-  (str root "/" stem ".wasm"))
+(defn- with-builder
+  "f of a builder path whose .names sidecar holds `lines` (no sidecar when lines is nil); the directory is gone after"
+  [stem lines f]
+  (let [d (str root "-" stem)]
+    (fs/rm-rf d)
+    (fs/mkdirs d)
+    (when lines (spit (str d "/" stem ".names") (str (str/join "\n" lines) "\n")))
+    (let [r (f (str d "/" stem ".wasm"))]
+      (fs/rm-rf d)
+      r)))
 
 (deftest a-text-fits-within-the-limit
   (is (ses/type-fits? (text 10216) 10216) "10,216 B: the largest leaf kernel string_intern makes")
@@ -30,16 +37,19 @@
   (is (not (ses/type-fits? nil nil)) "no text never goes in"))
 
 (deftest a-builder-with-leg-stext-takes-every-text
-  (let [b (builder-with-names "with" ["46\tvs.analyzer/ty-install!" "3888\tprogram/leg!sintern" "3889\tprogram/leg!stext"])]
-    (is (ses/builder-long-texts? b))
-    (is (nil? (ses/type-limit b)))))
+  (with-builder "with" ["46\tvs.analyzer/ty-install!" "3888\tprogram/leg!sintern" "3889\tprogram/leg!stext"]
+    (fn [b]
+      (is (ses/builder-long-texts? b))
+      (is (nil? (ses/type-limit b))))))
 
 (deftest a-builder-without-leg-stext-takes-the-limit
-  (let [b (builder-with-names "without" ["46\tvs.analyzer/ty-install!" "3888\tprogram/leg!sintern"])]
-    (is (ses/builder-types? b) "it reads tag 11")
-    (is (not (ses/builder-long-texts? b)))
-    (is (= 10216 (ses/type-limit b))))
-  (is (= 10216 (ses/type-limit (str root "/none.wasm"))) "no .names sidecar: the limit"))
+  (with-builder "without" ["46\tvs.analyzer/ty-install!" "3888\tprogram/leg!sintern"]
+    (fn [b]
+      (is (ses/builder-types? b) "it reads tag 11")
+      (is (not (ses/builder-long-texts? b)))
+      (is (= 10216 (ses/type-limit b)))))
+  (with-builder "none" nil
+    (fn [b] (is (= 10216 (ses/type-limit b)) "no .names sidecar: the limit"))))
 
 (def infos {"a/f" {:record {:type "[:fn [[:long] :long]]"} :record-sha "s1"}
             "a/g" {:record {:type (text 10217)} :record-sha "s2"}
