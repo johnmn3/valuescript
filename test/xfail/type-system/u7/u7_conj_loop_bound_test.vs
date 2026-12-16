@@ -53,3 +53,11 @@
     (doseq [p ps] (is (:ok p) (pr-str p)))
     (is (< (:measured (nth ps 1)) (:measured (nth ps 2))) "it allocates, and more for a larger n")
     (is (= 100000 (conj-loop 100000)))))
+
+;; the bound is read from the loop as written; what runs is ZH's (the transient write door: transient, the door, its
+;; rt-same? test, persistent!), so its σ is measured against the as-written σ bound too
+(deftest the-sigma-pin-agrees-with-the-bound
+  (let [cert (check/cert-of #'conj-loop)]
+    (doseq [n [1000 100000]]
+      (let [p (pin/pin-sigma! cert conj-loop [n])]
+        (is (:ok p) (pr-str p))))))
