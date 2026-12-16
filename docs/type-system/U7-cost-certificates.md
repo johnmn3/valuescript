@@ -1298,7 +1298,11 @@ by name and answers nil, so no call shape is in the window:
      σ bound for the caller).
    - **What is metered: a definition whose certificate bounds σ** (a `cost bound sigma` line): `vs.analyzer/
      cost-sigma-note!` names it, `boot.vs` `$e4_emit` calls `vs.jit-wasm/def-meter!` on its module once it is whole,
-     which runs `vs.toolchain.meter/inject`. Certificates are asked for only by a claim or a `{:vs.cost/certs true}`
+     which runs `vs.toolchain.meter/inject`. A module the injector refuses fails the compile, naming the definition
+     and the injector's refusal: a σ-certified definition never runs unmetered (C, 3:30 AM ET 2026-12-16: "a refused
+     inject must not run silently"; before, `def-meter!` caught the refusal and answered 0, and every σ-certified def
+     ran unmetered because the builder's `vs.meter.schedule/s0-v1` read {} — schedule.vs THE TABLES ARE BUILT AS
+     BUILDER CODE IS). Certificates are asked for only by a claim or a `{:vs.cost/certs true}`
      namespace (§2.2), so no other program is metered; builder code never is (its records' certificates are made by
      `record-certificate`, which names nothing).
    - **Where meter_left lives: one word a thread.** `ThreadUnsafe_THW_METER` in kernel.wasm (rule 12's per-thread

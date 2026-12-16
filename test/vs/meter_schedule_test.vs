@@ -120,6 +120,19 @@
       (is (nil? (s/cost 0x06)))
       (is (nil? (s/cost 0x17))))))
 
+(deftest the-tables-are-built-as-builder-code-is
+  ;; schedule.vs THE TABLES ARE BUILT AS BUILDER CODE IS: the loops give the rows the sequence pipeline gave, in its
+  ;; order — the five one-byte tables, then 0xfc's 18, 0xfe's 18 plain and its 49 read-modify-writes (operation outer)
+  (is (= 278 (count s/instructions)))
+  (is (= [0x00 "unreachable"] (first s/instructions)))
+  (is (= [(s/op-key 0xfc 0) "i32.trunc_sat_f32_s"] (nth s/instructions 193)))
+  (is (= [(s/op-key 0xfe 0x00) "memory.atomic.notify"] (nth s/instructions 211)))
+  (is (= [(s/op-key 0xfe 0x1f) "i64.atomic.rmw.add"] (nth s/instructions 230)))
+  (is (= [(s/op-key 0xfe 0x4e) "i64.atomic.rmw32.cmpxchg_u"] (nth s/instructions 277)))
+  (is (= (into {} s/instructions) s/mnemonics))
+  (is (= 278 (count s/s0-v1)))
+  (is (= s/s0-v1 (:s0 s/sigma-v1))))
+
 (deftest the-operator-table
   (testing "one row per key and per mnemonic; every key has an S0 row and a name"
     (is (= (count s/instructions) (count (set (map first s/instructions)))))
