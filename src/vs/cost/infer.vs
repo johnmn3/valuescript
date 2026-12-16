@@ -860,6 +860,26 @@
     (first (nth init 2))
     nil))
 
+(defn- vec-exit?
+  "true when every value the typed core node n can answer is a vector, a call of the definition q itself counted as
+   one: by induction on the calls that return, the definition then answers a vector at each (a call that never returns
+   answers nothing). cir-of reads a self call's result as a conj or count receiver by it. MEASURED before (2026-12-16,
+   pmt4 and pmt5 alike): (defn build [n] (if (< n 1) [] (conj (build (dec n)) n))) read `cost none :any 6`
+   (conj-receiver), where its recursion is what gives no bound. MEASURED after (2026-12-16, #19's pair
+   a0388bd686e1352b, this file's cir-of as program code): its conj reads [:op \"conj\" [\"any\" \"any\"] [:call build …] …]
+   and the none moves to the next missing row, `cost none :no-axiom 8`: (dec n) as the call's argument, rep \"box\""
+  [q n]
+  (case (first n)
+    :vector true
+    :local (vec-type? (nth n 3))
+    :if (and (vec-exit? q (nth n 2)) (vec-exit? q (nth n 3)))
+    (:let :loop) (vec-exit? q (nth n 2))
+    (:recur :self) true
+    :call (cond (= (nth n 1) q) true
+                (and (= (nth n 1) "conj") (= 2 (count (nth n 2)))) (vec-exit? q (nth (nth n 2) 0))
+                :else false)
+    false))
+
 (defn- cir-walk
   "[cir-node next-index] for core node n at index i; raw?: the position is consumed; env: slot -> {:name :type :raw}"
   [st env n i raw?]
@@ -869,7 +889,9 @@
         vecish? (fn [x] (case (first x)
                           :local (let [e (get env (second x))] (or (= :vec (:zh e)) (vec-type? (:type e))))
                           :vector (= 0 (count (second x)))
-                          :call (or (= (second x) "conj") (= (second x) (subs "vs.core/rt-supersede " 0 20)))
+                          :call (or (= (second x) "conj") (= (second x) (subs "vs.core/rt-supersede " 0 20))
+                                    (and (true? (::self-vec @st)) (= (second x) (::self-name @st))))   ;; vec-exit?
+                          :self (true? (::self-vec @st))
                           false))
         rep-of (fn [x] (case (first x)
                          :local (let [e (get env (second x))]
@@ -968,7 +990,7 @@
    gets a '<k> suffix"
   [core]
   (let [[_ q params body] core
-        st (atom {::self-name q})
+        st (atom {::self-name q ::self-vec (vec-exit? q body)})
         pnames (v-map (fn [p] (bind-name! st (nth p 1))) params)
         env (m-of (v-map2 (fn [[s nm ty] pn] [s {:name pn :type ty :raw false}]) params pnames))
         [cb _] (cir-walk st env body 1 true)]   ;; the result position is consumed: the caller takes it raw where its rep is (§2.10 row 22)
