@@ -442,3 +442,23 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running, each alone: default traces (macros.vs), then backend.vs single mints, then the universe mint on/off/off/on.
 - blocked: nothing
 - needs from C: nothing
+
+## 10:47 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 30294b48c5, pushed
+- step: bar 4 on pair-c6 (6bd617d7716f9322): the universe mint on/off/off/on started 10:48 PM ET, about 66 minutes.
+- moved:
+  - default type texts, pair-c6 against pair-c5 (ir, reader, wasm/encode, wasm/backend, macros): 0 of 1,347 differ.
+  - backend.vs alone through the mint's launch, on/off/off/on: session 86.6 / 81.3 / 82.2 / 87.8 s (+5.5 s; pair-c5 read
+    +9.1 s), write+stamps+check 14.2 / 13.9 / 14.0 / 13.6 s. The woken-list change took about 4 s off that file's close.
+  - step 2, first half, in a dev-image session over analyzer.vs's first 784 forms (744 definitions), switch
+    VS_TYPES_BOUNDS=1, not pushed. The rule: a summary drops a predicate only where firing it could bind nothing but its own
+    output (the output is a bare variable it alone makes, the body lacks it and no kept predicate reads it). Result: 0 of
+    744 bodies differ before the close and 0 after it; pending predicates in the summaries 2,345 -> 926 before the close,
+    600 -> 303 closed; every Counted goes (367), Conj 380 -> 49. With the switch off the same engine's 784 + 744 texts are
+    byte-equal to the reference. My first version dropped every predicate that cannot reach the body: 5 bodies differed,
+    because a predicate whose output is a fixed type ([:Seqable t1 :long]) binds what its input holds when it fires.
+  - step 2, second half (a branch join as a union term, no Join predicate), as first written: predicates 600 -> 18, but
+    117 bodies differ (55 reach the union width cap, 9 answer recursive-type) and 68 definitions get no entry. Not usable
+    yet.
+- running: the universe mints, alone.
+- blocked: nothing
+- needs from C: nothing
