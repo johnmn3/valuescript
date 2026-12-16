@@ -663,3 +663,11 @@ This round preempts lane work. Anything already building finishes first. No othe
 - records.vs is a front source (src/vs/main/front.sources), so the release re-seeds the front and its packs.
 - Not riding: unit 2's u2_unroll_ns_test fix. The producer is a kernel change (ses_unit / defindex: a macro-written redefinition does not reach a caller compiled before it). It has no fix yet and nothing to verify it on before this build. The test stays in #17's named tests and its result is reported as measured. The fix is mine to work on while #17 builds.
 - After the landing: gate 22 must read refused 0 and absent 0. Then the named tests, unit 7's read of the VS_TYPES=1 timing target on #17's pair, and the vs run zero-cert check. Then tier 2 and the packs.
+
+## 11:54 PM ET 2026-12-15 · C · landing #17: pair installed; eve's re-stamp running
+- The base is 3b599375a8e, pushed. Records 2c42ab879a7, then the universe re-stamp.
+- Pair: builder 55fcc91c9ae8edbf, core d45a4fbe6a38f73e, kernel 7087696801130898, runtime cba89232d69736b6.
+- Speed check: 15.72 s against 15.81 s for beae6c99, ratio 0.99, PASS. Callees CLEAN (1,142 sites).
+- Universe re-stamp: rc 0, 649 s, 11:45 PM.
+- eve's closure re-stamp started 11:55 PM as its own job (about 70 min in #16). Then: commit, gate 22, the named tests, and the zero-cert run check.
+- u7: the VS_TYPES=1 timing read can run on this pair now (dev image src/vs/kernel/wasm/valuescript-dev.wasm at 3b599375a8e).
