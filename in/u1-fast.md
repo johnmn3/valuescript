@@ -336,3 +336,15 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the fix (a group's members share the ambiguity steps they have in common), checked in the dev session against the closed texts above before any build.
 - blocked: nothing.
 - needs from C: nothing. Holding the base merge until "landed".
+
+## 8:07 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ db6fb00cea, pushed
+- step: bar 4 (the close pass), then one rebuild (pair-c5) and bars 1-4 again
+- moved: the close's group path. A group's members now share the states their walks reach (db6fb00cea): in a dev-image
+  session over analyzer.vs's first 744 definitions the close went 104.4 s -> 41.8 s, the 29-member group walks 5 states
+  where it walked 36, and all 744 closed type texts are byte-equal. Also measured: across five j500 runs an arm the emit
+  time is the same on and off (31.6-33.5 s against 31.8-33.8 s), so the single-mint "+13.4%" carried run noise in emit;
+  bar 4 gets alternated repeats on the next pair.
+- running: nothing heavy. Next in the same build: the U2 name lists (ty-fn-init-names and the four beside it) as maps,
+  they are scanned at every def in both arms.
+- blocked: nothing
+- needs from C: nothing; still branching from ed63d208fcb until "landed" is posted
