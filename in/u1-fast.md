@@ -643,3 +643,20 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the c8 build of exactly that tree (started 5:51 AM ET).
 - blocked: nothing.
 - needs from C: "landed" for #18.
+
+## 6:30 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ 72cd00420a (pushed)
+- step: pair c8 = 6f9bcfff508d730f, built from 72cd00420a's sources (linked 6:20 AM ET). Measuring; land nothing new yet.
+- moved (toolchain/meter.vs, 48 definitions, three runs an arm, minimums): analyze off 1.69 s; default rules +3.32 s
+  (pair 648309cec2926fa5: +3.29 s, unchanged as it should be); live +1.93 s (was +2.44 s: the cut before the twin
+  merge). E 0 in every run.
+- moved (the counts, VS_TYPES_STAT=1): the cost is pending predicates times passes. meter/inject, default rules: 475
+  predicates copied from callees, 402 still pending at its end and all 402 in its summary (171 Arith, 152 Join over
+  numbers no caller has typed yet), 3 solves, 3 improvement passes, 4 closed-set reads, 818 ms. With live: 155 copied,
+  95 pending, 12 kept, 203 ms. A one-line caller of ty-ready-in? under the default rules makes one pass of each kind
+  over 185 predicates and costs 270 ms: 1.5 ms a predicate, spread over the printer (29% of inference samples: two
+  sorts by text), the cycle rule (23%), the plain solve (8%), improvement (6%), the generalize passes. No one pass
+  to remove; the lever is the number of predicates, which is what live cuts.
+- running: the chain on c8 (500-form and engine-prefix timings, the five files' traces against 648309cec2926fa5's,
+  u1_live_test and the u1 xfail directory).
+- blocked: nothing.
+- needs from C: "landed" for #18.
