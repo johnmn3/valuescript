@@ -680,6 +680,108 @@
     (testing "and a caller of the dispatcher reaches the dispatcher's direct caps only when it names them"
       (is (not (contains? (:caps (get (rel/reach img ["app/swap-user"]) "app/swap-user")) fs-cap))))))
 
+;; REACH DOES NOT FOLLOW AN EXPANDER A RECORD WAS COMPILED WITH (2026-12-16; expander-namespaces in vs.toolchain.release).
+;; A record's deps are its compile's Y rows, so they name the vs.macros expanders its macros ran through. The coordinator's
+;; path (b) under the one host-name table: eve.deftype-proto.alloc/ctx-domain-bytes -> vs.macros/expand-by-name -> … ->
+;; vs.macros/-m08-missing-var?, whose leaves spell "sleep" (a name it compares at compile time), so every record compiled
+;; with when-var-exists reached the monotonic clock and wasi:io/poll. A record that calls the expander, or inlines it, keeps
+;; the reach; an edge into any other namespace is followed as before.
+
+(defn- rt
+  "a record whose text carries `leaf fn` rows for leaves and `inline` rows for inl"
+  [deps leaves inl]
+  {:record (str (apply str (map-indexed (fn [i l] (str "leaf fn " i " \"" l "\"\n")) leaves))
+                (apply str (map (fn [x] (str "inline " x "\n")) inl)))
+   :deps deps :modules {}})
+
+(def expander-image
+  {"app/compiled-with"   (rt ["vs.macros/expand-by-name" "vs.core/num-add"] ["vs.core/num-add"] [])
+   "app/calls-expander"  (rt ["vs.macros/expand-by-name"] ["vs.macros/expand-by-name"] [])
+   "app/inlines-it"      (rt ["vs.macros/expand-by-name"] [] ["vs.macros/expand-by-name"])
+   "app/other-ns"        (rt ["eve.x/helper"] [] [])
+   "eve.x/helper"        (r ["wasi/path-read"])
+   "vs.core/num-add"     (r [])
+   "vs.macros/expand-by-name"    (rt ["vs.macros/-m08-missing-var?"] ["vs.macros/-m08-missing-var?"] [])
+   "vs.macros/-m08-missing-var?" (r ["wasi/path-read"])})
+
+(defn- ecaps [nm] (:caps (get (rel/reach expander-image [nm]) nm)))
+
+(deftest reach-does-not-follow-an-expander-a-record-was-compiled-with
+  (testing "a record compiled with expand-by-name does not reach what the expander reaches"
+    (is (not (contains? (ecaps "app/compiled-with") fs-cap))))
+  (testing "a record that names the expander in a leaf, or inlines it, still reaches it"
+    (is (contains? (ecaps "app/calls-expander") fs-cap))
+    (is (contains? (ecaps "app/inlines-it") fs-cap))
+    (is (contains? (ecaps "vs.macros/expand-by-name") fs-cap)))
+  (testing "a deps edge outside the expander namespaces is followed as before"
+    (is (contains? (ecaps "app/other-ns") fs-cap))))
+
+;; A LEAF PUSHED AS DATA IS NOT A NAME (2026-12-16; leaf-name-uses and record-names in vs.toolchain.release). A string
+;; constant and a call's name are the same leaf (an i32 global l.<text>, one `leaf fn` line); the code tells them apart,
+;; since a call-direct import takes its name last. The modules below are the two shapes the records showed:
+;; vs.macros/-m08-missing-var? pushes "sleep" as an argument of vs.macros/-strict-eq (u.d2), task-loop! pushes
+;; Thread/sleep as the name of u.d1. A module the reading cannot place exactly keeps every leaf a name.
+
+(defn- wname [s] (into [(count s)] (map (fn [i] (.charCodeAt s i)) (range (count s)))))
+(defn- wsec [id body] (into [id (count body)] body))
+
+(defn- wmodule
+  "a module importing u.d1, u.d2 (or `other` in u.d2's place) and the leaves `leaves` (globals 0 …), with one function
+   whose body is `code`"
+  [leaves code other]
+  (let [t1 [0x60 2 0x7f 0x7f 1 0x7f] t2 [0x60 3 0x7f 0x7f 0x7f 1 0x7f] t0 [0x60 0 1 0x7f]
+        fimp (fn [mo nm t] (-> [] (into (wname mo)) (into (wname nm)) (into [0 t])))
+        gimp (fn [nm] (-> [] (into (wname "l")) (into (wname nm)) (into [3 0x7f 0])))
+        imps (reduce into [(+ 2 (count leaves))]
+                     (concat [(fimp "u" "d1" 0) (fimp (first other) (second other) 1)] (map gimp leaves)))
+        body (into [0] (conj code 0x0b))]
+    (b/bytes-of-ints
+     (-> [0 0x61 0x73 0x6d 1 0 0 0]
+         (into (wsec 1 (-> [3] (into t1) (into t2) (into t0))))
+         (into (wsec 2 imps))
+         (into (wsec 3 [1 2]))
+         (into (wsec 10 (into [1 (count body)] body)))))))
+
+(def leaf-data-module   ;; i32.const 7 · global.get 0 ("sleep") · global.get 1 (-strict-eq) · call u.d2
+  (wmodule ["sleep" "vs.macros/-strict-eq"] [0x41 7 0x23 0 0x23 1 0x10 1] ["u" "d2"]))
+(def leaf-name-module   ;; i32.const 5 · global.get 0 (Thread/sleep) · call u.d1
+  (wmodule ["Thread/sleep"] [0x41 5 0x23 0 0x10 0] ["u" "d2"]))
+(def leaf-host-module   ;; the data shape, but its u.d2 slot is a host leg (h.c1): an import the reading does not read
+  (wmodule ["sleep" "vs.macros/-strict-eq"] [0x41 7 0x23 0 0x23 1 0x10 1] ["h" "c1"]))
+(def leaf-local-module  ;; a call-direct whose name is not a leaf's global.get
+  (wmodule ["Thread/sleep"] [0x41 5 0x41 9 0x10 0] ["u" "d2"]))
+
+(defn- leaf-record [leaves mods]
+  {:record (apply str (map-indexed (fn [i l] (str "leaf fn " i " \"" l "\"\n")) leaves)) :deps [] :modules mods})
+
+(def sleep-caps (:caps (rel/direct-caps "x" {:record "" :deps ["Thread/sleep"] :modules {}})))
+(def bare-sleep-caps (:caps (rel/direct-caps "x" {:record "" :deps ["sleep"] :modules {}})))
+
+(deftest a-leaf-pushed-as-data-is-not-a-name
+  (is (seq sleep-caps))
+  (is (seq bare-sleep-caps))
+  (testing "the code's name slots"
+    (is (= #{"vs.macros/-strict-eq"} (rel/leaf-name-uses leaf-data-module)))
+    (is (= #{"Thread/sleep"} (rel/leaf-name-uses leaf-name-module))))
+  (testing "a module the reading cannot place keeps every leaf a name"
+    (is (nil? (rel/leaf-name-uses leaf-host-module)))
+    (is (nil? (rel/leaf-name-uses leaf-local-module)))
+    (is (nil? (rel/leaf-name-uses (b/bytes-of-ints [1 2 3])))))
+  (testing "a record that compares the text \"sleep\" reaches no clock; one that calls Thread/sleep does"
+    (is (empty? (:caps (rel/direct-caps "m08" (leaf-record ["sleep" "vs.macros/-strict-eq"] {"m08/fn.wasm" leaf-data-module})))))
+    (is (= sleep-caps (:caps (rel/direct-caps "tl" (leaf-record ["Thread/sleep"] {"tl/fn.wasm" leaf-name-module})))))
+    (is (= bare-sleep-caps (:caps (rel/direct-caps "h" (leaf-record ["sleep" "vs.macros/-strict-eq"] {"h/fn.wasm" leaf-host-module})))))
+    (is (= bare-sleep-caps (:caps (rel/direct-caps "nomod" (leaf-record ["sleep"] {}))))))
+  (testing "the verdict: under a library with no caps, \"sleep\" as an argument passes and a call of Thread/sleep is refused"
+    (let [bundle {"app/x" {:library "app/x" :namespaces #{"app"} :caps #{} :dynamic false}}
+          recs {"app/compares" (leaf-record ["sleep" "vs.macros/-strict-eq"] {"app/compares/fn.wasm" leaf-data-module})
+                "app/sleeps"   (leaf-record ["Thread/sleep"] {"app/sleeps/fn.wasm" leaf-name-module})}]
+      (is (:ok (rel/verdict bundle recs ["app/compares"])))
+      (let [e (thrown (fn [] (rel/verdict bundle recs ["app/sleeps"])))]
+        (is (some? e))
+        (is (= :release/cap-refused (:type (ex-data e))))
+        (is (has-sub (ex-message e) "app/sleeps"))))))
+
 
 ;; THE G4 PATHS (cohost-release, release/g4-caps), the same defect: eve.array/EveArray-type-id and eve.bin/->bytes reached
 ;; the file read, stdin and the clock only through prog-h-def-var! -> prog-h-var-notify -> prog-h-hof-apply. Shaped as the

@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.thread.fold/fold-call" ["p" "kv?" "combinef" "reducef"] [1 :let "local?" [2 :call "eve.thread.fold/shares-heap?" [3 :var "p"]] [4 :let "cref" [5 :call "eve.thread.fold/fn-ref" [6 :var "combinef"]] [7 :let "rref" [8 :call "eve.thread.fold/fn-ref" [9 :var "reducef"]] [10 :let "cf" [11 :call "eve.thread.fold/a-fn" [12 :var "combinef"]] [13 :let "rf" [14 :call "eve.thread.fold/a-fn" [15 :var "reducef"]] [16 :if [17 :let "or__0" [18 :var "local?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "or__1" [23 :any "no-axiom nil?"] [24 :if [25 :var "or__1"] [26 :var "or__1"] [27 :any "no-axiom nil?"]]]]] [28 :fn []] [29 :fn []]]]]]]]]
 cost none :callee 2
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

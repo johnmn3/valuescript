@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/vs-wit-binding" ["path" "f" "ex-of" "sig-of" "fdata" "init"] [1 :let "nm" [2 :call "vs.analyzer/wit-name" [3 :var "f"]] [4 :let "ex" [5 :any "op call"] [6 :let "np" [7 :any "no-axiom form-count"] [8 :let "post" [9 :any "no-axiom str"] [10 :let "psig" [11 :any "op call"] [12 :let "n" [13 :any "no-axiom form-count"] [14 :let "params" [15 :call "vs.analyzer/reader-accum-new"] [16 :any "op do"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

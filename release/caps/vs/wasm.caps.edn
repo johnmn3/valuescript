@@ -5,13 +5,17 @@
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "vs/wasm"
  :by "cohost-release (release/g4-caps-g1g3) for John Newman"
- :why "G4/G5 review: vs/wasm regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :why "G4/G5 review: vs/wasm regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records HUB NOTE (2026-12-16, landing #18; the 2026-12-13 coordinator ruling applied: kept as flagged static reach): unit 4's host-name table (vs.toolchain.caps) maps Thread/sleep and sleep, which the hand lists before it did not; task-loop! (vs.core) sleeps on a timer and runs tasks that write, so a record whose reach crosses vs.core/deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop! -> Thread/sleep reaches those capabilities. Hubs: task-loop!, Thread/sleep."
  :namespaces #{"vs.wasm.backend" "vs.wasm.encode"}
- :caps #{"wasi:cli/environment" "wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :caps #{"wasi:cli/environment" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/environment" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.jit.runtime-abi/uni-frame-env-mode -> System/getenv (6 hops)"
            "wasi:cli/stdin" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"
            "wasi:clocks/wall-clock" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/task-loop! -> System/currentTimeMillis (8 hops)"
            "wasi:filesystem/preopens" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
            "wasi:filesystem/types" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
-           "wasi:io/streams" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"}
+           "wasi:io/streams" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (21 hops)"
+           "wasi:cli/stderr" "vs.wasm.backend/gap! -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:cli/stdout" "vs.wasm.backend/gap! -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:clocks/monotonic-clock" "vs.wasm.backend/gap! -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"
+           "wasi:io/poll" "vs.wasm.backend/gap! -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"}
  :dynamic false}

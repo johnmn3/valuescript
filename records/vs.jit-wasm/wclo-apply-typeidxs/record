@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.jit-wasm/wclo-apply-typeidxs" ["node" "argc" "maxar"] [1 :let "tfns" [2 :loop [["i" [3 :const 0]] ["v" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom <"] [7 :let "arg" [8 :call "vs.jit-wasm/call-arg" [9 :var "node"] [10 :var "i"]] [11 :if [12 :any "no-axiom ="] [13 :recur [14 :any "no-axiom inc"] [15 :call "vs.jit-wasm/-vconj" [16 :var "v"] [17 :call "vs.jit-wasm/param-count" [18 :var "arg"]]]] [19 :recur [20 :any "no-axiom inc"] [21 :var "v"]]]] [22 :var "v"]]] [23 :call "vs.jit-wasm/-vconj" [24 :call "vs.jit-wasm/-vconj" [25 :var "tfns"] [26 :any "no-axiom +"]] [27 :const 0]]]]
 cost none :any 6
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

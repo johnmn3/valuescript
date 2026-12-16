@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.wasm.backend/d-emit-spread" ["cx" "node" "env" "vc" "vj" "d1"] [1 :let "argc" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "soff" [5 :call "vs.jit-wasm/w5-spread-off" [6 :var "node"] [7 :var "argc"]] [8 :let "vecf" [9 :loop [["i" [10 :const 0]] ["v" [11 :call "vs.wasm.backend/call-fi" [12 :var "cx"] [13 :var "vc"] [14 :call "vs.compiler-utils/dsl-list0"]]]] [15 :if [16 :any "no-axiom <"] [17 :recur [18 :any "no-axiom inc"] [19 :call "vs.wasm.backend/call-fi" [20 :var "cx"] [21 :var "vj"] [22 :call "vs.compiler-utils/dsl-list2" [23 :var "v"] [24 :call "vs.wasm.backend/d-host-operand" [25 :var "cx"] [26 :call "vs.jit-wasm/call-arg" [27 :var "node"] [28 :var "i"]] [29 :var "env"]]]]] [30 :var "v"]]] [31 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

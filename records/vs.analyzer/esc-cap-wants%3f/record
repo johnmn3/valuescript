@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/esc-cap-wants?
+source src/vs/analyzer.vs
+span sha256:8856baaa53c78b6bfb19020d6d6473ef5c807dc49a427c2fa863dda777ab39a2 146
+module fn fn.wasm sha256:5236d4def77581e6cf410db3e859d232a91891e48e90845b993db4a01d21a7a2 511 kind=1
+leaf fn 0 "vs.analyzer/esc-map-names"
+leaf fn 1 "count"
+leaf fn 2 "vs.analyzer/f1-top-name"
+leaf fn 3 "vs.analyzer/esc-cap-site?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/esc-cap-wants?" ["form" "ns"] [1 :let "cs" [2 :call "vs.analyzer/esc-map-names" [3 :var "form"] [4 :op "vector" []]] [5 :if [6 :any "no-axiom <"] [7 :call "vs.analyzer/esc-cap-site?" [8 :var "form"] [9 :var "cs"] [10 :var "ns"] [11 :call "vs.analyzer/f1-top-name" [12 :var "form"]]] [13 :const :other]]]]
+cost none :callee 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

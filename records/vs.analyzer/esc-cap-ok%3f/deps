@@ -1,0 +1,14 @@
+=
+deref
+form-nth
+nil?
+not
+str
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-name
+vs.analyzer/agg-defs
+vs.analyzer/f6-direct-def-ent
+vs.analyzer/f6-direct-flag?
+vs.analyzer/f6-row-defn-parts
+vs.macros/defn-core
+vs.macros/or-core

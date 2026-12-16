@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/coll-pop-rest" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :let "tag" [7 :any "no-axiom aget"] [8 :let "c" [9 :any "no-axiom alength"] [10 :if [11 :any "no-axiom ="] [12 :if [13 :any "no-axiom ="] [14 :any "op throw"] [15 :any "no-axiom vs.core/tag-list"]] [16 :if [17 :if [18 :any "no-axiom ="] [19 :const :other] [20 :any "no-axiom ="]] [21 :if [22 :any "no-axiom ="] [23 :any "op throw"] [24 :any "no-axiom vs.core/-hostless-wall"]] [25 :if [26 :any "no-axiom ="] [27 :any "op throw"] [28 :any "op interop"]]]]]] [29 :if [30 :any "no-axiom ref-instance?"] [31 :any "op throw"] [32 :any "op throw"]]]]]
 cost none :any 2
 layout value collection
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
