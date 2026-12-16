@@ -14579,7 +14579,6 @@
          (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return))
          (wasm/when (wasm/zero? (pw_ok f)) (wasm/return))
          (wasm/when (wasm/not= (wasm/i32-load f) 1313230368) (wasm/return))
-         (wasm/set! f (va_onearm d nm f))   ;; K6: Clojure's defn writes one arm as an arity list
          (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ f 40))) (wasm/return))
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return))   ;; multi-arity: not here
@@ -28797,6 +28796,7 @@
                (wasm/when (wasm/bit-and (wasm/not= p 0) (afnp p))
                  (wasm/when (us_is (vars/vr-find-str (intern_leaf (scat (mklit 980775425 0 4) name))))
                    (wasm/set! v p))))))
+         (wasm/set! v (va_rawown name v))   ;; K6: a RAW rest name's own row, not a 'vfn ' over it
          ;; the registry holds what a `def` gives it (C10: `(def snap @a)` holds the version it was given), and releases
          ;; the value a redefinition replaces: vars.vs vr_set takes both (round 5, B2) -- the hold is the registry's, not the row's
          (wasm/drop (vars/vr-set name v))
@@ -96731,33 +96731,41 @@
          (wasm/when (wasm/< v 0N) (wasm/set! v 0N))
          (kernel/thw_meter_set (wasm/- (wasm/i64-const "0x7fffffffffffffff") v))
          0))
-     ;; K6: THE ONE-ARM ARITY LIST. Clojure's defn (cohost.core, core.clj) writes every defn's fn as an arity list —
-     ;; `(defn r1 [& xs] xs)` is `(def r1 (fn ([& xs] xs)))` — while the def-index marked the name from the reader shape
-     ;; ($dfs_va: one params vector, va:+name = its count), so every caller packs its rest ($va_call). Outside THE SESSION
-     ;; $masplit splits the list (the rest arm under its vn: leaf); THE SESSION does not split, so the def stayed a whole
-     ;; closure that packs its own rest, and a packed call was packed twice. MEASURED before (dev image 9c52003de00ccf16,
-     ;; `vs run`, scratchpad rec21): `(r1 1 2)` → ((1 2)), `(r1)` → (nil), `(r2 1 2 3)` for `[a & xs]` → [1 ((2 3))], while
-     ;; `(apply r1 [1 2])` and `(let [f r1] (f 1 2))` answered (1 2); instaparse's `alt`/`cat` answered their parsers list,
-     ;; so every grammar (instaparse.cfg/cfg, clout's route-parser) failed to load. Here, under THE SESSION, a def whose fn
-     ;; is a one-arm arity list whose arm is the rest arm the mark names takes that arm as its single-arity fn (the outer
-     ;; fn's self slot kept), which is the def the mark describes. Any other def, and every def outside THE SESSION, as before.
-     (wasm/defn- va_onearm [d nm f]
-       (wasm/let [ars 0 a 0 ps 0]
-         (wasm/when (wasm/zero? (ses_flavor)) (wasm/return f))
-         (wasm/when (wasm/i32-load (wasm/+ f 24)) (wasm/return f))   ;; single-arity already
-         (wasm/set! ars (wasm/i32-load (wasm/+ f 28)))
-         (wasm/when (wasm/zero? (irlist_p ars)) (wasm/return f))
-         (wasm/when (wasm/not= (wasm/i32-load (wasm/+ ars 16)) 1) (wasm/return f))
-         (wasm/set! a (wasm/i32-load (wasm/+ ars 24)))
-         (wasm/when (wasm/zero? (pw_ok a)) (wasm/return f))
-         (wasm/when (wasm/not= (wasm/i32-load a) 1313230368) (wasm/return f))   ;; IRFn
-         (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ a 40))) (wasm/return f))   ;; a fixed arm: the def stays whole
-         (wasm/set! ps (wasm/i32-load (wasm/+ a 24)))
-         (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return f))
-         (wasm/when (wasm/not= (uzp1 (vars/vr-find-str (va_key nm))) (wasm/i32-load (wasm/+ ps 16))) (wasm/return f))
-         (wasm/i32-store (wasm/+ a 36) (wasm/i32-load (wasm/+ f 36)))
-         (wasm/i32-store (wasm/+ d 28) a)
-         a))
+     ;; K6: A RAW REST NAME KEEPS ITS ROW. `vs run` compiles in THE MACROS POSTURE, where THE SESSION's flavor is off (ses_flavor
+     ;; reads 1 only around a defmacro's load), so a program's single-arity rest defn takes the RAW flavor: the def-index
+     ;; marks va:+name ($dfs_va, no vp:), every caller packs its rest ($va_call, $va_varpack) and the public Var must hold the
+     ;; raw row the loader published ($lr_publish). Clojure's defn (cohost.core) writes `(defn r1 [& xs] xs)` as `(def r1 (fn
+     ;; r1 [& xs] xs))`, a NAMED fn, and that def's form record answers `(make-variadic-fn <the row> 0)` — a 'vfn ' over the
+     ;; published row — which $f1019 stored over it, so every packed call was packed again. MEASURED before (dev image of
+     ;; f61b99d88e2, `vs run`, scratchpad rec21–rec24): `(r1 1 2)` → ((1 2)), `(r1)` → (nil), `(#'r1 1 2)` → ((1 2)),
+     ;; `(r12 1 2 3)` for `[a & xs]` → [1 ((2 3))], while `(@#'r1 1 2)` answered (1 2); instaparse's alt/cat answered their
+     ;; parsers list, so instaparse.cfg/cfg was nil and every clout route compile (compojure's GET) threw "No matching
+     ;; clause". Here: a 'vfn ' $v of the rest name's own count over its own row — the Var's published root, or its by-name
+     ;; closure — is that row. A WRAPPER (vp:) or linked (vl:) name, any other value and any other name: $v as it is.
+     (wasm/defn- va_rawown [name v]
+       (wasm/let [c 0 k 0 mk 0 p 0 w 0]
+         (wasm/when (wasm/zero? (vfnp v)) (wasm/return v))
+         (wasm/when (wasm/<=u name 65535) (wasm/return v))
+         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return v))
+         (wasm/set! c (uzp1 (vars/vr-find-str (va_key name))))
+         (wasm/when (wasm/<= c 0) (wasm/return v))
+         (wasm/when (vp_on name) (wasm/return v))
+         (wasm/when (vl_on name) (wasm/return v))
+         (wasm/set! k (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key name))) 0) 6 (wasm/- c 1)))
+         (wasm/when (wasm/not= (wasm/i32-load v :offset 28) k) (wasm/return v))
+         (wasm/set! mk (vars/vr-var-of name))
+         (wasm/when (wasm/zero? mk) (wasm/return v))
+         (wasm/set! p (vars/vr-var-root mk))
+         (wasm/when (wasm/zero? p) (wasm/return v))
+         (wasm/when (wasm/zero? (closures/clo-is p)) (wasm/return v))
+         (wasm/when (wasm/i32-load p :offset 16) (wasm/return v))   ;; a capture: no row
+         (wasm/when (wasm/>=u (wasm/i32-load p :offset 20) 65536) (wasm/return v))   ;; its cid a row
+         (wasm/set! w (wasm/i32-load v :offset 24))
+         (wasm/when (wasm/= w p) (wasm/return p))
+         (wasm/when (wasm/zero? (closures/clo-is w)) (wasm/return v))
+         (wasm/when (wasm/i32-load w :offset 16) (wasm/return v))
+         (wasm/when (wasm/zero? (leafeq (wasm/i32-load w :offset 20) name)) (wasm/return v))   ;; the name's by-name fn
+         p))
      ;; K6: THE HOST'S ENTROPY for java.security.SecureRandom (src/java/security/SecureRandom.vs): 32 bits of WASI random_get,
      ;; a Long in [0, 2^32). core.vs's rand is splitmix over a clock seed (fa5rand) and vs.host/random-hex is a bridge op no
      ;; `vs run` host serves, so a program had no CSPRNG: ring's cookie-store keys every session cookie with
