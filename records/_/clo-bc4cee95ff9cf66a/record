@@ -1,8 +1,0 @@
-vs-record 1
-name clo-bc4cee95ff9cf66a
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
-module clo-bc4cee95ff9cf66a clo-bc4cee95ff9cf66a.wasm sha256:ee1e7ea055fcc4fa05b22e314457831a7463cefaa51228a54192a3415c501434 581 kind=1 cid=clo-bc4cee95ff9cf66a capc=2 argc=0 arity=66
-leaf clo-bc4cee95ff9cf66a 0 "clo-24591ba1ff4da360"
-layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.hosts.vs/shim-members
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:7a66334fc75cc386faf10f21c9c11d0f1bccb388378cea89b9185a0e8f666348 38
+module value value.wasm sha256:4fcea67181a777bae692b62767bba9037934461af6fea5872806437141e5cdd9 524 kind=2
+module meta meta.wasm sha256:7909ba37b83c6b3034d4463f133ce707899b609a0342657290a917962cbd25da 704 kind=0
+leaf value 0 "cohost.hosts.vs/shim-members"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.hosts.vs/shim-members"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shim-members"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

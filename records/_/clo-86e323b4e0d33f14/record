@@ -1,0 +1,13 @@
+vs-record 1
+name clo-86e323b4e0d33f14
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:27fa5e4fced1281554febe87bb7dcd30654cd73aee66db018c01857e2be4c143 449
+module clo-86e323b4e0d33f14 clo-86e323b4e0d33f14.wasm sha256:6751f8eb33d2d388772057e0976255c546965d34fb27050045376a8f1fcfded9 619 kind=1 cid=clo-86e323b4e0d33f14 capc=0 argc=2 arity=66
+leaf clo-86e323b4e0d33f14 0 "\x01."
+leaf clo-86e323b4e0d33f14 1 "list"
+leaf clo-86e323b4e0d33f14 2 "\x01clojure.lang.Numbers"
+leaf clo-86e323b4e0d33f14 3 "\x01cohost.core\x00unchecked_int_remainder"
+leaf clo-86e323b4e0d33f14 4 "concat"
+leaf clo-86e323b4e0d33f14 5 "seq"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

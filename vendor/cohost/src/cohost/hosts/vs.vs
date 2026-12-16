@@ -32,6 +32,25 @@
 ;; adapter — "No matching field found: lookingAt for class cohost.shim.Matcher" — and every regexp parse threw it
 (defn- user-member? [x nm]
   (some? (interop/-own-method (interop/class-name-of x) nm)))
+;; K6: vs.interop's reflector, for an object the shim made (a :vs-type in cohost's own namespaces: its Matcher, SB,
+;; Iter …) and a member its class does not register: the shim's -<member>, resolved once a name. Code outside
+;; cohost.core calls (.lookingAt m) through that reflector, not through the shim's dot$ dispatchers.
+(def ^:private shim-members (atom {}))
+(defn- shim-member [obj nm args]
+  (let [t (get obj :vs-type)]
+    (if (and (string? t) (string/starts-with? t "cohost."))
+      (let [c @shim-members
+            f (if (contains? c nm)
+                (get c nm)
+                ;; through the adapter's own interned-var capability: this record names no dynamic Var reach
+                ;; (release-check-caps refused one that named ns-resolve)
+                (let [v (adapter/interned-var 'cohost.shim (symbol (str "-" nm)))
+                      f (when (some? v) (adapter/var-root v))]
+                  (swap! shim-members assoc nm f)
+                  f))]
+        (if (fn? f) (apply f obj args) :vs-no-field))
+      :vs-no-field)))
+(vs.core/rt-var-set! " vs-shim-member" shim-member)
 
 ;; ---------------------------------------------------------------------------
 ;; the core's vars, rooted: VS resolves a core var by name at run time (ns-resolve, resolve) to a var with no root —

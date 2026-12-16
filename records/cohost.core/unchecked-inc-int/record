@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-inc-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:33bcde3462fc0ad5994e7479cdb36d281d4a09f030f36090e9c44c4bf9ab0e32 380
-module meta meta.wasm sha256:6f97fbf2f4773e0dd49e1573a0356c11fdba6e3181db47c7c33eb95d12ac5957 995 kind=0
+module meta meta.wasm sha256:27cfc88528b3e6b733a6cf5412a4d719b21fd2964c36641a1cd5acbbc9467d23 995 kind=0
 module fn fn.wasm sha256:8037f89b86d549d034ada6095e41aaee88b981e9692c9c68a0a1d154fb3a08aa 1103 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-inc-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a number one greater than x, an int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-a4cb2a142f8957b7"
+leaf meta 15 "clo-623187318edcb6fa"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

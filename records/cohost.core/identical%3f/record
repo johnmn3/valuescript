@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/identical?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:413b1c65b620a290dfe0cc06cbc1ea991ef758754d602321e92f90c3173e1ab3 314
-module meta meta.wasm sha256:36e4afe6da660d6bfa53f3f6ad85bf3fab1f3de0ac9ea1af5f7448c91fd4f9ea 928 kind=0
+module meta meta.wasm sha256:9d1744437aa56a705426a3ed90de596e3e022023f00185dd9f6e4086ef7836d1 928 kind=0
 module fn fn.wasm sha256:cd6227513d6dc55319f968bb0ed880fc738e16e0176661922c07d7cff3b60da5 534 kind=1 arity=66
 leaf meta 0 "cohost.core/identical?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Tests if 2 arguments are the same object"
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-d2637082e9da0018"
+leaf meta 16 "clo-9c2220ffea421dad"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"

@@ -1,10 +1,11 @@
 vs-record 1
 name cohost.hosts.vs/__form5
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:9f7623bb86b1f735a4ff4ff3c5dc55f5c96917b7c5ccb5b2eaa6facd1f77ea2a 129
-module meta meta.wasm sha256:8121a4dd523829d2f93f859ad43ded6f983b4ab6933cac725059c66d9ba626de 487 kind=0
-leaf meta 0 "cohost.hosts.vs/resolve-core"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "vs.core/rt-var-set!"
+span sha256:bef8de99a4fcce865e21de551267f6c24b129dea1e89a196ea41ea69201f802c 51
+module meta meta.wasm sha256:650fac4ab0e884b492bca3bce0b4bcdf09ff7ba0bf217644c87477eb3b1d49d4 507 kind=0
+leaf meta 0 " vs-shim-member"
+leaf meta 1 "cohost.hosts.vs/shim-member"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "vs.core/rt-var-set!"
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.interop/invoke*
 source src/vs/interop.vs
-span sha256:01a3bf5c14841f25f32acae7e20f0c5ad0f7a14f8221d2f55ad9d39a85ff11c5 1675
-module fn fn.wasm sha256:d2ff6509361f41abf43ed20f5f723d5f7da2fac71210b83522d8df5bc9ad7f28 3300 kind=1 arity=67
+span sha256:a0134c391d34f820e32b5eb5fdb1e4a77ec904e5ead991c1a3f3c82c57642b77 2459
+module fn fn.wasm sha256:9e49af976f3317bb67793d65fdcc43cb01f1ee0a4475e50cf526a48b8892f341 3578 kind=1 arity=67
 leaf fn 0 "Cannot invoke \""
 leaf fn 1 "()\" because the receiver is null"
 leaf fn 2 "str"
@@ -38,14 +38,15 @@ leaf fn 31 "\x02:vs-no-field"
 leaf fn 32 "_"
 leaf fn 33 "-"
 leaf fn 34 "clojure.string/replace"
-leaf fn 35 "No matching field found: "
-leaf fn 36 " for class "
-leaf fn 37 "java.lang.IllegalArgumentException"
-leaf fn 38 "No matching method "
-leaf fn 39 " found taking "
-leaf fn 40 " args for class "
-leaf fn 41 "vs.interop/-call-method"
-leaf fn 42 "vs.interop/-calls"
-leaf fn 43 "assoc-in"
+leaf fn 35 " vs-shim-member"
+leaf fn 36 "No matching field found: "
+leaf fn 37 " for class "
+leaf fn 38 "java.lang.IllegalArgumentException"
+leaf fn 39 "No matching method "
+leaf fn 40 " found taking "
+leaf fn 41 " args for class "
+leaf fn 42 "vs.interop/-call-method"
+leaf fn 43 "vs.interop/-calls"
+leaf fn 44 "assoc-in"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

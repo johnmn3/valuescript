@@ -3,7 +3,7 @@ name cohost.thread/pmap*
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
 module meta meta.wasm sha256:99a5969b77dd8e1212a61fd2ff73bbb819a95c30799f0e10cb04e3c487f8e8ed 1006 kind=0
-module fn fn.wasm sha256:82235ef952a757815e8e0c078fef7e9a802395f8616d2179b4d99fc4ab18a323 919 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:4ceddfaf1cd65c800281c220c4469166f340db7e3bfe2df0437c31bf38038553 919 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.thread/pmap*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,7 +33,7 @@ leaf fn 6 "lookup-value"
 leaf fn 7 "clo-a972c3ff2cb66b50"
 leaf fn 8 "make-variadic-fn"
 leaf fn 9 "apply"
-leaf fn 10 "clo-04c5d64672d2d21e"
+leaf fn 10 "clo-08ae5fa5a3c4de2a"
 leaf fn 11 "drop"
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

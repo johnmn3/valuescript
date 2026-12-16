@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/reduced?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2d2d7f8e9b1a56df6220f646a2693fcecdf0c2127b3ed6c23b6b305fa7f850ef 301
-module meta meta.wasm sha256:f3a3d1069d2b4d87c7f7d0570d0ce4b67168f62479d92df04f0c513f38de503a 926 kind=0
+module meta meta.wasm sha256:2994823a5c2c4185ada02ab27d1e56986870e992b82703bde2695f430436b6a9 926 kind=0
 module fn fn.wasm sha256:a8109574b92faa4fa15ba4f3723c8d8941e1980d228381d528d34f74c4398efd 437 kind=1 arity=65
 leaf meta 0 "cohost.core/reduced?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns true if x is the result of a call to reduced"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-fad5923b35a80189"
+leaf meta 15 "clo-59439f0816837a8a"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.5"
 leaf meta 18 "merge"

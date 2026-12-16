@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/object-array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3b04b68bf0e9dbc455bf13f687174ed2e5072fd3e88ae038641ccb9e051523b1 308
-module meta meta.wasm sha256:0f126801ff3acd03d6cce0d475f04d8e5d09156e1de9ed9999891a464d9992fa 919 kind=0
+module meta meta.wasm sha256:52ff8b923ffa23aa5a6c560185ffde2222299e3d5a67b095a989cccdd0931480 919 kind=0
 module fn fn.wasm sha256:f04f71c95a67f4c9ec33ce43e9164bd4585a11d8c899dac682a11ba2a26642c0 2721 kind=1 arity=65
 leaf meta 0 "cohost.core/object-array"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Creates an array of objects"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-73c210493daaf563"
+leaf meta 15 "clo-ad6d0d085fe892f6"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.2"
 leaf meta 18 "merge"

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-f660f2e796b00b42
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b05cd77b75f46a8757efad46b1a8b2a5c805f887f8322b82e5665835396e5eec 334
+module clo-f660f2e796b00b42 clo-f660f2e796b00b42.wasm sha256:42715d7612898ec47918b9b2f6f4bf3c147254a8ef246d0829dafffdad647e2e 536 kind=1 cid=clo-f660f2e796b00b42 capc=0 argc=1 arity=65
+leaf clo-f660f2e796b00b42 0 "\x01."
+leaf clo-f660f2e796b00b42 1 "list"
+leaf clo-f660f2e796b00b42 2 "\x01clojure.lang.Numbers"
+leaf clo-f660f2e796b00b42 3 "\x01shorts"
+leaf clo-f660f2e796b00b42 4 "concat"
+leaf clo-f660f2e796b00b42 5 "seq"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

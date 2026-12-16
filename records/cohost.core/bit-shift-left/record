@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/bit-shift-left
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3fd06461d04e3e262780b11bf29c53689a6bfa416088989c5fbe6ae77c0de6db 308
-module meta meta.wasm sha256:cdf61b1098b10adaa82191b7df9e84e89bc344d61a723c8645714836adda406d 914 kind=0
+module meta meta.wasm sha256:9ccd138297f0f2aba947e9c230ee1528df48b9027cbd6b6dc50f958f052369d6 914 kind=0
 module fn fn.wasm sha256:66288ea81daeec01ff8aa5eafd57a15ef6e752357a860a54d77f43f576b1b3d3 893 kind=1 arity=66
 leaf meta 0 "cohost.core/bit-shift-left"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Bitwise shift left"
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-9ec0d76987352452"
+leaf meta 16 "clo-4310343aecd42751"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"

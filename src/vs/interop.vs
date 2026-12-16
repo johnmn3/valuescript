@@ -693,7 +693,16 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
               pf (if (nil? h) nil (h obj mname))]
           (if (nil? pf)
             (let [fv (if (= 0 (count args)) (-instance-field obj mname) :vs-no-field)]
-              (if (= fv :vs-no-field) (-no-method! mname cn args) fv))
+              (if (= fv :vs-no-field)
+                ;; K6: an object the cohost shim made (its Matcher, its StringBuilder …) answers the shim's method, the
+                ;; hook cohost's VS adapter sets (" vs-shim-member"; :vs-no-field when it has none). Code outside
+                ;; cohost.core reaches it through this reflector, not the shim's dispatchers. MEASURED before (`vs run`,
+                ;; scratchpad rec26): instaparse's (.lookingAt (re-matcher re text)) threw "No matching field found:
+                ;; lookingAt for class cohost.shim.Matcher", so every regexp terminal of every grammar failed
+                (let [sm (vs.core/rt-var-find " vs-shim-member")
+                      r  (if (nil? sm) :vs-no-field (sm obj mname args))]
+                  (if (= r :vs-no-field) (-no-method! mname cn args) r))
+                fv))
             (-call-method pf obj mname cn args k)))
         (let [r (-call-method f obj mname cn args k)]
           (if (nil? f0) nil (swap! -calls assoc-in [cn mname (count args)] f0))

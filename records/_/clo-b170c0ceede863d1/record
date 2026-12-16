@@ -1,8 +1,0 @@
-vs-record 1
-name clo-b170c0ceede863d1
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:5cb8230af5ebee423fe276ce1518c5de0c9e0003a6cba7a55f71c65a04b3c070 399
-module clo-b170c0ceede863d1 clo-b170c0ceede863d1.wasm sha256:6696b56408625368055a8f2ad9734e41a99b57496b55d1184b0adcbdc1b1e0ad 449 kind=1 cid=clo-b170c0ceede863d1 capc=1 argc=0 arity=65
-leaf clo-b170c0ceede863d1 0 "clo-221c7c23c2c67a6f"
-layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

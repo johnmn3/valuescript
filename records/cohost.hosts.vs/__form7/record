@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.hosts.vs/__form7
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:1996f78016f077fdf83f60b46db87746ed18b0bfc16d55cb9bdd58426b1651fe 265
-module meta meta.wasm sha256:22d79dd8a04a52c8fac724e46250c06bbd6262aee1f4734609d606f492d2a18f 487 kind=0
-leaf meta 0 "cohost.hosts.vs/vskip-string"
+span sha256:bb8b522c1c779b4cb691cd00d8092d809b7fa217c36e7b4b2f9a8976caedc52d 78
+module meta meta.wasm sha256:4159b6afef6be7bde5781944dc7c2089f4499f61800a418206dc79d8440e3d47 486 kind=0
+leaf meta 0 "cohost.hosts.vs/core-macro?"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value

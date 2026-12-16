@@ -3,7 +3,7 @@ name cohost.core/maybe-min-hash
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:622cabebfeffe07ead26ad133ad21b0c0a4f7673da76a72f289624ff0c80b811 1974
 module meta meta.wasm sha256:e0e2b24189d4554ffedfdee7e192ee5e955220c3a9212028c8f6e5791d6b0f19 867 kind=0
-module fn fn.wasm sha256:5746379cb52df441d122540ebe8e557eb3f68e1ecbef783bb5925c668217a892 895 kind=1 arity=65
+module fn fn.wasm sha256:ebe5c5500cbd4a04e2cdbc7e57577a33d7e4c6921d2be72c97ed72bccab7182f 895 kind=1 arity=65
 leaf meta 0 "cohost.core/maybe-min-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf fn 0 "cohost.core/first"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/filter"
 leaf fn 3 "clo-b470f53cd55c6092"
-leaf fn 4 "clo-fe1ff94273e2eb1d"
+leaf fn 4 "clo-e537ea48fd7f72d4"
 leaf fn 5 "cohost.core/map"
 leaf fn 6 "clo-aaee60cd83764a15"
 leaf fn 7 "cohost.core/range"

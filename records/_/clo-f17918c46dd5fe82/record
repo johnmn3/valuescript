@@ -2,19 +2,9 @@ vs-record 1
 name clo-f17918c46dd5fe82
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:f1f487aa2869f84ace49fba21290935e9c7409a2a2ec1471cb6c5209c54bba7d 6640
-module clo-f17918c46dd5fe82 clo-f17918c46dd5fe82.wasm sha256:ebf44e571633123754ffd533f71443b565e3b0b0dd396a1ea150d598ff88e99c 1420 kind=1 cid=clo-f17918c46dd5fe82 capc=0 argc=1 arity=65
+module clo-f17918c46dd5fe82 clo-f17918c46dd5fe82.wasm sha256:fda9383f42687e72c4270979a8d625ff0047b0087bb86b8cbbc5226c601448a3 518 kind=1 cid=clo-f17918c46dd5fe82 capc=0 argc=1 arity=65
 leaf clo-f17918c46dd5fe82 0 "clojure.lang/Namespace"
 leaf clo-f17918c46dd5fe82 1 "vs.core/prog-h-type-object"
-leaf clo-f17918c46dd5fe82 2 "map?"
-leaf clo-f17918c46dd5fe82 3 "\x02:vs-type"
-leaf clo-f17918c46dd5fe82 4 "get"
-leaf clo-f17918c46dd5fe82 5 "java.lang.Class"
-leaf clo-f17918c46dd5fe82 6 "values-equal"
-leaf clo-f17918c46dd5fe82 7 "\x02:name"
-leaf clo-f17918c46dd5fe82 8 "vs.interop/class-name-of"
-leaf clo-f17918c46dd5fe82 9 "vs.interop/linearize"
-leaf clo-f17918c46dd5fe82 10 "empty?"
-leaf clo-f17918c46dd5fe82 11 "first"
-leaf clo-f17918c46dd5fe82 12 "rest"
+leaf clo-f17918c46dd5fe82 2 "vs.interop/instance-of?"
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
