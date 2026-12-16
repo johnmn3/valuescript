@@ -3,7 +3,7 @@ name eve.codec/put-f64-le!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ba2cec9470c0b33f94d2eb5e79f814bcd7a3b81585b80b0f0cfbf24da159e037 98
 module meta meta.wasm sha256:6e358531604cf95622771037d4dc8ba784344e2b8fe033a6248657cdb8fbc2bb 1011 kind=0
-module fn fn.wasm sha256:fd5f86d3e25ccd88090dc6b6ba11b31fc4daa2f9176cba0bcbbdf0e4baf62137 5363 kind=1 arity=67
+module fn fn.wasm sha256:5461f89e76cbe5a69b4a7de32e2947147757a841b963384de677e55f7a168c69 3922 kind=1 arity=67
 leaf meta 0 "eve.codec/put-f64-le!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,10 +41,12 @@ leaf fn 10 "vs.core/num-long"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.core/num-ubyte"
 leaf fn 13 "aset"
-leaf fn 14 "vs.core/num-add"
-leaf fn 15 "vs.core/rt-store!"
-leaf fn 16 "vs.core/rt-acc-set"
+leaf fn 14 "vs.core/rt-store!"
+leaf fn 15 "vs.core/rt-acc-set"
 inline eve.codec/put-i64-le!
 inline eve.encoding/double->long-bits
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/put-f64-le!" ["b" "off" "v"] [1 :loop [["b'1" [2 :var "b"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]] ["v'1" [4 :any "no-axiom clojure.core/double"]]] [5 :call "eve.codec/put-i64-le!" [6 :var "b'1"] [7 :var "off'1"] [8 :call "eve.encoding/double->long-bits" [9 :var "v'1"]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

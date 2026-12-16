@@ -2,7 +2,7 @@ vs-record 1
 name clo-1a55daedb2cdb499
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
-module clo-1a55daedb2cdb499 clo-1a55daedb2cdb499.wasm sha256:f0f749cd8f83788e2fe7eafaeebaf4795bc82f1f4b95cb610c412f0fae25a10a 5777 kind=1 cid=clo-1a55daedb2cdb499 capc=0 argc=2 arity=66
+module clo-1a55daedb2cdb499 clo-1a55daedb2cdb499.wasm sha256:20d8a55ae325ef5bce7d9c400f2ae724ffc26e06231ac09f364afbf558b9457e 4641 kind=1 cid=clo-1a55daedb2cdb499 capc=0 argc=2 arity=66
 leaf clo-1a55daedb2cdb499 0 "vs.core/rt-nth-door"
 leaf clo-1a55daedb2cdb499 1 "vs.core/rt-same?"
 leaf clo-1a55daedb2cdb499 2 "vs.core/prog--nth--2"
@@ -10,23 +10,23 @@ leaf clo-1a55daedb2cdb499 3 "vector?"
 leaf clo-1a55daedb2cdb499 4 "map?"
 leaf clo-1a55daedb2cdb499 5 "record?"
 leaf clo-1a55daedb2cdb499 6 "meta"
-leaf clo-1a55daedb2cdb499 7 "vs.core/rt-lng-bits"
-leaf clo-1a55daedb2cdb499 8 "vs.core/num-sub"
-leaf clo-1a55daedb2cdb499 9 "transient"
-leaf clo-1a55daedb2cdb499 10 "eve.net.ed25519/L"
-leaf clo-1a55daedb2cdb499 11 "lookup-value"
-leaf clo-1a55daedb2cdb499 12 "vs.core/num-mul"
+leaf clo-1a55daedb2cdb499 7 "transient"
+leaf clo-1a55daedb2cdb499 8 "vs.core/rt-lng-bits"
+leaf clo-1a55daedb2cdb499 9 "eve.net.ed25519/L"
+leaf clo-1a55daedb2cdb499 10 "lookup-value"
+leaf clo-1a55daedb2cdb499 11 "vs.core/num-mul"
+leaf clo-1a55daedb2cdb499 12 "vs.core/num-sub"
 leaf clo-1a55daedb2cdb499 13 "vs.core/num-add"
 leaf clo-1a55daedb2cdb499 14 "vs.core/num-mod"
 leaf clo-1a55daedb2cdb499 15 "vs.core/num-quot"
-leaf clo-1a55daedb2cdb499 16 "vs.core/num-inc"
-leaf clo-1a55daedb2cdb499 17 "vs.core/rt-assoc-door"
-leaf clo-1a55daedb2cdb499 18 "vs.core/prog--assoc!--3"
-leaf clo-1a55daedb2cdb499 19 "persistent!"
-leaf clo-1a55daedb2cdb499 20 "vs.core/rt-vec-lit"
-leaf clo-1a55daedb2cdb499 21 "identity"
-leaf clo-1a55daedb2cdb499 22 "assoc"
-leaf clo-1a55daedb2cdb499 23 "nth"
-leaf clo-1a55daedb2cdb499 24 "vs.core/num-lt"
+leaf clo-1a55daedb2cdb499 16 "vs.core/rt-assoc-door"
+leaf clo-1a55daedb2cdb499 17 "vs.core/prog--assoc!--3"
+leaf clo-1a55daedb2cdb499 18 "persistent!"
+leaf clo-1a55daedb2cdb499 19 "vs.core/rt-vec-lit"
+leaf clo-1a55daedb2cdb499 20 "identity"
+leaf clo-1a55daedb2cdb499 21 "assoc"
+leaf clo-1a55daedb2cdb499 22 "nth"
+leaf clo-1a55daedb2cdb499 23 "vs.core/num-lt"
+leaf clo-1a55daedb2cdb499 24 "vs.core/num-inc"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -4,5 +4,8 @@ source src/vs/macros.vs
 span sha256:d81b23786087f55b7334d037d0c1f5cd35d111dbf9499682c2d5d432b8407cae 82
 module fn fn.wasm sha256:174954807cf1be82e83ef279bb3c1c9a0b060ab9ea4add23ef89e0905f0d567b 378 kind=1
 leaf fn 0 "vs.macros/cond-thread-chain"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/expand-cond-thread-last" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

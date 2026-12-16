@@ -3,7 +3,7 @@ name eve.set/node-byte-size
 source vendor/eve/src/eve/set.cljc
 span sha256:ba743f25e656c3fc0ffc9d5a7f13d1829e9c2c486c9f74804cace9749e5611fd 161
 module meta meta.wasm sha256:88fdb4476c1bdc32baf966011eb58092decb0f2d7b49ad193dfdfb64b800b038 853 kind=0
-module fn fn.wasm sha256:712c98e33f34c9743ced1b079b1ae9d950be434f5bf4ab3d77c74e32dcb2013b 7862 kind=1 arity=68
+module fn fn.wasm sha256:7586b059e42a5dba62611f281f2bdc1ad320fb5c43eca10520a7c78419a07cd3 4790 kind=1 arity=68
 leaf meta 0 "eve.set/node-byte-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,19 +26,18 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.set/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-sub"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-ulong"
-leaf fn 7 "vs.core/num-ge"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "number?"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 14 "vs.core/num-long"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "number?"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "mmap/load-i32"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 10 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 inline eve.set/node-values-size
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/node-byte-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :op "+" ["raw" "raw" "raw"] [2 :any "op var"] [3 :op "*" ["raw" "raw"] [4 :const 4] [5 :call "eve.hamt-util/popcount32" [6 :var "node-bm"]]] [7 :call "eve.set/node-values-size" [8 :var "sio"] [9 :var "node-off"] [10 :var "data-bm"] [11 :var "node-bm"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -3,7 +3,7 @@ name eve.net.portable-crypto/ed25519-scalarmult
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:3e9ad8239df44107ae037a93e236149098f0bca5d319fdc2ad2debeed5b502b7 129
 module meta meta.wasm sha256:3a44feb7e05f8bbb18c7f14da8a3a926a1df3fc5962679e9921a4c016411dcd1 906 kind=0
-module fn fn.wasm sha256:d0fac05e86ee7e61beb0afdc593d7b49cdae557ec3c695b71709ec728db9c644 1239 kind=1 arity=66
+module fn fn.wasm sha256:db01eb6420794dca21852fc53f2be2ef451dec66c0f2512651708a1a3ef0b22c 1247 kind=1 arity=66
 leaf meta 0 "eve.net.portable-crypto/ed25519-scalarmult"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,8 @@ leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "assoc"
 inline eve.net.ed25519/scalarmult-packed
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.portable-crypto/ed25519-scalarmult" ["s" "p"] [1 :call "eve.net.ed25519/scalarmult-packed" [2 :var "s"] [3 :var "p"]]]
+cost none :callee 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

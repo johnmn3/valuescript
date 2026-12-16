@@ -3,7 +3,7 @@ name eve.atom/jlog-await!
 source vendor/eve/src/eve/atom.cljc
 span sha256:001d7fe4a116d4d5fc4f113cb16576fcca39ee60a501799d1226c96d1abfff48 359
 module meta meta.wasm sha256:ddddd7c6e4f9f7decf2bf48a67d31fbf7e09228e6deb2b538b857caccd34b545 1023 kind=0
-module fn fn.wasm sha256:ebc5180b575affbb369525962eaed0f7197e8b27315d808483a17cc34c9d24b4 6041 kind=1 arity=66
+module fn fn.wasm sha256:c71f88e5b2406aa26cc6859d2a3b83088a0d46268c7dee874feed2383b9411c9 5576 kind=1 arity=66
 leaf meta 0 "eve.atom/jlog-await!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,15 +51,16 @@ leaf fn 24 "vs.core/rt-lng-bits"
 leaf fn 25 "vs.core/num-add"
 leaf fn 26 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 27 "vs.core/rt-ptc-call2"
-leaf fn 28 "=="
-leaf fn 29 "vs.core/num-gt"
-leaf fn 30 "eve.jlog/resolve-void!"
-leaf fn 31 "eve.jlog/H_DURABLE"
-leaf fn 32 "eve.mem/IMemRegion--vs-t--wait-i32!"
-leaf fn 33 "vs.core/rt-ptc-fn"
-leaf fn 34 "vs.core/rt-vec-lit"
-leaf fn 35 "apply"
-leaf fn 36 "vs.core/num-inc"
+leaf fn 28 "vs.core/num-gt"
+leaf fn 29 "eve.jlog/resolve-void!"
+leaf fn 30 "eve.jlog/H_DURABLE"
+leaf fn 31 "eve.mem/IMemRegion--vs-t--wait-i32!"
+leaf fn 32 "vs.core/rt-ptc-fn"
+leaf fn 33 "vs.core/rt-vec-lit"
+leaf fn 34 "apply"
 inline eve.jlog/await-durable!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/jlog-await!" ["ds" "seq"] [1 :call "eve.jlog/await-durable!" [2 :let "c__gdf1492067811_0" [3 :let "r__gdf1492067811_1" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1492067811_1"]]] [9 :let "r__gdf1492067811_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1492067811_0"]]]] [15 :var "seq"] [16 :call "eve.atom/jlog-stale?" [17 :let "r__gdf1492067811_2" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf1492067811_2"]]]] [23 :any "op var"] [24 :fn []]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

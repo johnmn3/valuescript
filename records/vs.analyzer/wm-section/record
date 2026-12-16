@@ -8,5 +8,8 @@ leaf fn 1 "vs.analyzer/accumulator-2"
 leaf fn 2 "js-nth"
 leaf fn 3 "values-equal"
 inline vs.analyzer/wm-leb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/wm-section" ["rd" "sid"] [1 :loop [["p" [2 :const 8]]] [3 :let "id" [4 :call "vs.reader/cursor-peek-byte" [5 :var "rd"] [6 :var "p"]] [7 :if [8 :any "no-axiom <"] [9 :const nil] [10 :let "r" [11 :call "vs.analyzer/wm-leb" [12 :var "rd"] [13 :any "no-axiom +"]] [14 :let "q" [15 :any "no-axiom form-nth"] [16 :let "e" [17 :any "no-axiom +"] [18 :if [19 :any "no-axiom ="] [20 :call "vs.analyzer/accumulator-2" [21 :var "q"] [22 :var "e"]] [23 :if [24 :any "no-axiom >"] [25 :recur [26 :var "e"]] [27 :const nil]]]]]]]]]]
+cost none :callee 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

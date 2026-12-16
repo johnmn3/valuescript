@@ -2,27 +2,26 @@ vs-record 1
 name clo-6112c74aa4a8492b
 source vendor/eve/src/eve/tally.cljc
 span sha256:0e7572d147fec9512ed7d7b79bffe44b0c60bbc384402633e420e96d986cf7cc 1373
-module clo-6112c74aa4a8492b clo-6112c74aa4a8492b.wasm sha256:b726875e1250c9f741584c94ba5f2ea15f159c65262df8c3975f25c8057a5afd 3535 kind=1 cid=clo-6112c74aa4a8492b capc=1 argc=1 arity=66
+module clo-6112c74aa4a8492b clo-6112c74aa4a8492b.wasm sha256:7b2d76775722792e839a5ee568ffd4b4fcc265b841f8e381e637d6c41e659b99 3526 kind=1 cid=clo-6112c74aa4a8492b capc=1 argc=1 arity=66
 leaf clo-6112c74aa4a8492b 0 "nth"
 leaf clo-6112c74aa4a8492b 1 "vs.core/num-long"
 leaf clo-6112c74aa4a8492b 2 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf clo-6112c74aa4a8492b 3 "lookup-value"
 leaf clo-6112c74aa4a8492b 4 "vs.core/num-bnot"
 leaf clo-6112c74aa4a8492b 5 "vs.core/rt-lng-bits"
-leaf clo-6112c74aa4a8492b 6 "vs.core/num-ulong"
-leaf clo-6112c74aa4a8492b 7 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf clo-6112c74aa4a8492b 8 "vs.core/num-lt"
-leaf clo-6112c74aa4a8492b 9 "eve.deftype-proto.alloc/allocated?"
-leaf clo-6112c74aa4a8492b 10 "eve.deftype-proto.alloc/desc-row"
-leaf clo-6112c74aa4a8492b 11 "vs.core/rt-nth-door"
-leaf clo-6112c74aa4a8492b 12 "vs.core/prog--nth--2"
-leaf clo-6112c74aa4a8492b 13 "number?"
-leaf clo-6112c74aa4a8492b 14 "vs.core/num-add"
-leaf clo-6112c74aa4a8492b 15 "mmap/load-i32"
-leaf clo-6112c74aa4a8492b 16 "mmap/i32"
-leaf clo-6112c74aa4a8492b 17 "eve.mem/-load-i32"
-leaf clo-6112c74aa4a8492b 18 "eve.tally/F_PUB"
-leaf clo-6112c74aa4a8492b 19 "vs.core/num-zero?"
-leaf clo-6112c74aa4a8492b 20 "boolean"
+leaf clo-6112c74aa4a8492b 6 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf clo-6112c74aa4a8492b 7 "vs.core/num-lt"
+leaf clo-6112c74aa4a8492b 8 "eve.deftype-proto.alloc/allocated?"
+leaf clo-6112c74aa4a8492b 9 "eve.deftype-proto.alloc/desc-row"
+leaf clo-6112c74aa4a8492b 10 "vs.core/rt-nth-door"
+leaf clo-6112c74aa4a8492b 11 "vs.core/prog--nth--2"
+leaf clo-6112c74aa4a8492b 12 "number?"
+leaf clo-6112c74aa4a8492b 13 "vs.core/num-add"
+leaf clo-6112c74aa4a8492b 14 "mmap/load-i32"
+leaf clo-6112c74aa4a8492b 15 "mmap/i32"
+leaf clo-6112c74aa4a8492b 16 "eve.mem/-load-i32"
+leaf clo-6112c74aa4a8492b 17 "eve.tally/F_PUB"
+leaf clo-6112c74aa4a8492b 18 "vs.core/num-zero?"
+leaf clo-6112c74aa4a8492b 19 "boolean"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

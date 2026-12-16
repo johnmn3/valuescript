@@ -3,7 +3,7 @@ name eve.crypto/b1
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:99b5d8c727869103c6ca048365e711c74049acbf832c2976500f99ac3bbe3ede 927
 module meta meta.wasm sha256:38222f6f945ad8e2df4212b396ed02eeec56e5805ada1566bdfd6519486bb2bd 1106 kind=0
-module fn fn.wasm sha256:fa2b6d07372b3071c73fd0585dbb8dee0b6a77107813902d4d6e03f2daa92e74 4114 kind=1 arity=66
+module fn fn.wasm sha256:219c9660abf50b2c0307835cb8c9c15a29f5b0172839110ed2d181eca2cb01b0 5610 kind=1 arity=66
 leaf meta 0 "eve.crypto/b1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,23 +42,23 @@ leaf fn 15 "\x02:off"
 leaf fn 16 "n"
 leaf fn 17 "\x02:n"
 leaf fn 18 "vs.core/num-zero?"
-leaf fn 19 "vs.core/char-count"
-leaf fn 20 "vs.core/num-equals"
-leaf fn 21 "vs.core/num-add"
-leaf fn 22 "vs.core/rt-bin-sub"
-leaf fn 23 "\x02:run"
-leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "vs.core/rt-nth-door"
-leaf fn 26 "vs.core/prog--nth--2"
-leaf fn 27 "vs.core/rt-scope-open-mark"
-leaf fn 28 "transient"
-leaf fn 29 "vs.core/num-lt"
-leaf fn 30 "vs.core/num-inc"
-leaf fn 31 "vs.core/num-double"
-leaf fn 32 "aget"
-leaf fn 33 "vs.core/num-bnot"
-leaf fn 34 "conj!"
-leaf fn 35 "persistent!"
+leaf fn 19 "vs.core/rt-count-raw"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "vs.core/rt-bin-sub"
+leaf fn 25 "\x02:run"
+leaf fn 26 "vs.core/rt-nth-door"
+leaf fn 27 "vs.core/prog--nth--2"
+leaf fn 28 "vs.core/rt-scope-open-mark"
+leaf fn 29 "transient"
+leaf fn 30 "vs.core/num-double"
+leaf fn 31 "aget"
+leaf fn 32 "vs.core/num-bnot"
+leaf fn 33 "conj!"
+leaf fn 34 "persistent!"
+leaf fn 35 "vs.core/num-lt"
 leaf fn 36 "vs.base.bin/of-ints"
 leaf fn 37 "eve.crypto-io/host-bytes-type"
 leaf fn 38 "vs.interop/type-of"
@@ -82,5 +82,8 @@ inline eve.crypto-io/refuse
 inline eve.crypto-io/run-ints
 inline eve.deftype-proto.serialize/bin-run
 inline eve.deftype-proto.serialize/bin?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.crypto/b1" ["x" "where"] [1 :if [2 :any "no-axiom binary?"] [3 :var "x"] [4 :if [5 :call "eve.deftype-proto.serialize/bin?" [6 :var "x"]] [7 :let "c" [8 :if [9 :any "no-axiom vs.core/rt-var?"] [10 :any "no-axiom vs.core/prog-h-var-field-miss!"] [11 :any "no-axiom get"]] [12 :let "off" [13 :if [14 :any "no-axiom vs.core/rt-var?"] [15 :any "no-axiom vs.core/prog-h-var-field-miss!"] [16 :any "no-axiom get"]] [17 :let "n" [18 :if [19 :any "no-axiom vs.core/rt-var?"] [20 :any "no-axiom vs.core/prog-h-var-field-miss!"] [21 :any "no-axiom get"]] [22 :if [23 :any "no-axiom binary?"] [24 :if [25 :let "and__0" [26 :any "no-axiom vs.core/num-zero?"] [27 :if [28 :var "and__0"] [29 :any "no-axiom vs.core/num-equals"] [30 :var "and__0"]]] [31 :var "c"] [32 :any "no-axiom vs.core/rt-bin-sub"]] [33 :let "r" [34 :call "eve.deftype-proto.serialize/bin-run" [35 :var "x"]] [36 :call "vs.base.bin/of-ints" [37 :call "eve.crypto-io/run-ints" [38 :let "v__gdf526228998_0" [39 :var "r"] [40 :let "i__gdf526228998_0" [41 :const 0] [42 :let "r__gdf526228998_0" [43 :any "no-axiom vs.core/rt-nth-door"] [44 :if [45 :any "no-axiom vs.core/rt-same?"] [46 :any "no-axiom vs.core/prog--nth--2"] [47 :var "r__gdf526228998_0"]]]]] [48 :let "v__gdf526228998_1" [49 :var "r"] [50 :let "i__gdf526228998_1" [51 :const 1] [52 :let "r__gdf526228998_1" [53 :any "no-axiom vs.core/rt-nth-door"] [54 :if [55 :any "no-axiom vs.core/rt-same?"] [56 :any "no-axiom vs.core/prog--nth--2"] [57 :var "r__gdf526228998_1"]]]]] [58 :var "n"]]]]]]]] [59 :if [60 :call "eve.crypto-io/host-bytes?" [61 :var "x"]] [62 :call "vs.base.bin/of-ints" [63 :call "eve.crypto-io/ints" [64 :var "x"] [65 :var "where"]]] [66 :call "eve.crypto-io/refuse" [67 :var "x"] [68 :var "where"]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

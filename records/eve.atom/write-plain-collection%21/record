@@ -3,7 +3,7 @@ name eve.atom/write-plain-collection!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c20974d8c7876ba35462418c5065d19e96304066194348f910332fe59529cea8 860
 module meta meta.wasm sha256:a9a911a887aa2547527539d077057a3ef0561d64cbd4c02b1d0c47cdc7a0523b 1077 kind=0
-module fn fn.wasm sha256:bb55133c929ed57b800b3801fe98897d4594ba46f62fe93fa580abcc53d90df2 2837 kind=1 arity=66
+module fn fn.wasm sha256:de57a540791d2e0a1e82825971b9a2cedcbdfe066f1647d1fcf955be816ce03d 2755 kind=1 arity=66
 leaf meta 0 "eve.atom/write-plain-collection!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,11 +46,13 @@ leaf fn 19 "vs.core/rt-nth-door"
 leaf fn 20 "vs.core/prog--nth--2"
 leaf fn 21 "nth"
 leaf fn 22 "eve.deftype-proto.serialize/default-sio-fn"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 25 "vs.core/rt-ptc-call1"
+leaf fn 23 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 24 "vs.core/rt-ptc-call1"
 inline eve.deftype-proto.data/-root-header-off
 inline eve.deftype-proto.serialize/convert-to-eve
 inline eve.deftype-proto.serialize/get-coll-writer
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/write-plain-collection!" ["sio" "v"] [1 :let "direct" [2 :if [3 :any "no-axiom map?"] [4 :call "eve.deftype-proto.serialize/get-coll-writer" [5 :const :other]] [6 :if [7 :any "no-axiom set?"] [8 :call "eve.deftype-proto.serialize/get-coll-writer" [9 :const :other]] [10 :if [11 :any "no-axiom vector?"] [12 :call "eve.deftype-proto.serialize/get-coll-writer" [13 :const :other]] [14 :if [15 :let "or__0" [16 :any "no-axiom list?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom seq?"]]] [21 :call "eve.deftype-proto.serialize/get-coll-writer" [22 :const :other]] [23 :const nil]]]]] [24 :if [25 :var "direct"] [26 :any "op call"] [27 :if [28 :any "no-axiom not"] [29 :let "some__0" [30 :call "eve.deftype-proto.serialize/convert-to-eve" [31 :var "sio"] [32 :var "v"]] [33 :if [34 :any "no-axiom nil?"] [35 :const nil] [36 :call "eve.deftype-proto.data/-root-header-off" [37 :var "some__0"]]]] [38 :const nil]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

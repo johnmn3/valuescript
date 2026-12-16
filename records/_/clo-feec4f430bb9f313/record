@@ -2,16 +2,16 @@ vs-record 1
 name clo-feec4f430bb9f313
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:ebf5342f6010f7b47567af5aa7119cd6450289d9e794a4a85dd1cf47305199dd 158
-module clo-feec4f430bb9f313 clo-feec4f430bb9f313.wasm sha256:92e136af9b8eab8d7f59fd401d98ab461e61327600d2f2246dadce1d73873d26 1276 kind=1 cid=clo-feec4f430bb9f313 capc=1 argc=1 arity=66
+module clo-feec4f430bb9f313 clo-feec4f430bb9f313.wasm sha256:7e2fc9b53d11356bd6f8b9a20416128e8bfe6e7dc193896f95417b35be74aa00 1042 kind=1 cid=clo-feec4f430bb9f313 capc=1 argc=1 arity=66
 leaf clo-feec4f430bb9f313 0 "0123456789abcdef"
 leaf clo-feec4f430bb9f313 1 "eve.net.u64/POW2"
 leaf clo-feec4f430bb9f313 2 "lookup-value"
 leaf clo-feec4f430bb9f313 3 "vs.core/rt-lng-bits"
-leaf clo-feec4f430bb9f313 4 "vs.core/num-sub"
-leaf clo-feec4f430bb9f313 5 "vs.core/num-mul"
-leaf clo-feec4f430bb9f313 6 "vs.core/rt-nth-door"
-leaf clo-feec4f430bb9f313 7 "vs.core/prog--nth--2"
-leaf clo-feec4f430bb9f313 8 "vs.core/num-quot"
-leaf clo-feec4f430bb9f313 9 "vs.core/num-mod"
+leaf clo-feec4f430bb9f313 4 "vs.core/rt-nth-door"
+leaf clo-feec4f430bb9f313 5 "vs.core/prog--nth--2"
+leaf clo-feec4f430bb9f313 6 "vs.core/num-quot"
+leaf clo-feec4f430bb9f313 7 "vs.core/num-mod"
+leaf clo-feec4f430bb9f313 8 "vs.core/num-sub"
+leaf clo-feec4f430bb9f313 9 "vs.core/num-mul"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -5,5 +5,8 @@ span sha256:53560a0efafe8ab3f4399df45a84d5c33ed2f0a5162683269aef31e25292fba6 73
 module fn fn.wasm sha256:556c88fd1eb3b994f1b0bef088d508732f5e941f2d678f0b5b53a25ba735e760 539 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_selfSlot"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/uni-self-slot" ["mb"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :any "op interop-prop"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -4,5 +4,8 @@ source src/vs/analyzer.vs
 span sha256:32319f8b2d6cc48b368f8083aba8a2c504919291414cbe17fb30a20f437bd413 37
 module fn fn.wasm sha256:60f89104fcc4f22239fbf4dd94e1565c7202385675b9f531181f76a4e8eeedd3 370 kind=1
 leaf fn 0 "js-nth"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/wit-members" ["r"] [1 :any "no-axiom form-nth"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

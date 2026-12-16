@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-len-17to128
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:49e1b1a8e7a435b4893eaa098c0f233b12f8ec03f746f9b75d343d454a0ec9a7 701
 module meta meta.wasm sha256:b8c81cd1720ce06942b8b63df0d892915121eff879aaf9cf15173bc7c477fa0d 828 kind=0
-module fn fn.wasm sha256:527f83a022752d234ee287cb593cd0df9fbcd5831e4c1306aa6c813c59e1e63d 5684 kind=1 arity=66
+module fn fn.wasm sha256:d47fe90139ed6f892685ce292cfe3509aabff976d8c74c8399443d5b4bf2c6b8 5284 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-17to128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,13 +29,13 @@ leaf fn 4 "eve.hamt-util/mul128"
 leaf fn 5 "second"
 leaf fn 6 "identity"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-sub"
-leaf fn 9 "conj"
-leaf fn 10 "reduce"
-leaf fn 11 "nth"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "eve.hamt-util/u32-range"
-leaf fn 14 "vs.core/num-ge"
+leaf fn 8 "conj"
+leaf fn 9 "reduce"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "eve.hamt-util/u32-range"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-sub"
 leaf fn 15 "eve.hamt-util/prime64-4"
 leaf fn 16 "eve.hamt-util/prime64-2"
 leaf fn 17 "eve.hamt-util/xxh3-avalanche"
@@ -45,5 +45,8 @@ leaf fn 20 "vs.core/num-gt"
 inline eve.hamt-util/add64
 inline eve.hamt-util/mul64
 inline eve.hamt-util/neg64
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/xxh3-len-17to128" ["buf" "len"] [1 :let "vec__0" [2 :any "no-axiom reduce"] [3 :let "lo" [4 :any "no-axiom clojure.core/nth"] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "h-lo" [8 :call "eve.hamt-util/add64" [9 :var "lo"] [10 :var "hi"]] [11 :let "h-hi" [12 :call "eve.hamt-util/add64" [13 :call "eve.hamt-util/add64" [14 :call "eve.hamt-util/mul64" [15 :var "lo"] [16 :any "op var"]] [17 :call "eve.hamt-util/mul64" [18 :var "hi"] [19 :any "op var"]]] [20 :call "eve.hamt-util/mul64" [21 :any "vector-items"] [22 :any "op var"]]] [23 :any "vector-items"]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

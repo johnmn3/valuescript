@@ -30,5 +30,8 @@ inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/defn-strip-doc-meta
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/defn-core" ["name" "bodies"] [1 :let "b" [2 :call "vs.macros/defn-strip-doc-meta" [3 :var "bodies"]] [4 :let "head" [5 :call "vs.macros/-fnth" [6 :var "b"] [7 :const 0]] [8 :if [9 :call "vs.form-runtime/isVector" [10 :var "head"]] [11 :let "body" [12 :call "vs.macros/defn-cond-body" [13 :call "vs.macros/-tail-of" [14 :var "b"] [15 :const 1]]] [16 :let "nm" [17 :call "vs.macros/defn-name-meta" [18 :var "name"] [19 :var "bodies"]] [20 :call "vs.macros/-list3" [21 :call "vs.macros/-sym" [22 :const :other]] [23 :var "nm"] [24 :call "vs.macros/-list4" [25 :call "vs.macros/-sym" [26 :const :other]] [27 :var "nm"] [28 :var "head"] [29 :call "vs.macros/one-or-do" [30 :var "body"]]]]]] [31 :if [32 :call "vs.form-runtime/isList" [33 :var "head"]] [34 :let "nm'1" [35 :call "vs.macros/defn-name-meta" [36 :var "name"] [37 :var "bodies"]] [38 :call "vs.macros/-list3" [39 :call "vs.macros/-sym" [40 :const :other]] [41 :var "nm'1"] [42 :call "vs.macros/-make-list" [43 :call "vs.macros/-acc-into" [44 :call "vs.macros/-acc2" [45 :call "vs.macros/-sym" [46 :const :other]] [47 :var "nm'1"]] [48 :call "vs.macros/defn-strip-trail-meta" [49 :var "b"]]]]]] [50 :call "vs.macros/-throw-err" [51 :const :other]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

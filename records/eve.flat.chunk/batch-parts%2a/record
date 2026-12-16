@@ -5,7 +5,7 @@ span sha256:d83f7cca2a90804cdd66dbc87d10662bd702170a4f40df93ffbc507d01b30857 404
 module meta meta.wasm sha256:52dad3af048d7b869ac7bbbd5b717172ad67d244aa497a2f588c721c9b3817fc 954 kind=0
 module value value.wasm sha256:ce99f5af5bd063681d85b752c6361e2311ed24f424e33e093205b4f60847ecd6 522 kind=2
 module meta.1 meta.1.wasm sha256:4d1c23e1943edd6ea0773fb60bc1ced288b480cec6f925f3eae9e94e1f4d58c1 706 kind=0
-module fn fn.wasm sha256:dfe5456846013c80a047719089fbf4afaf756bc0b3da3dfee8460a0a003da2e1 5338 kind=1 arity=66
+module fn fn.wasm sha256:0260e85118ee6fa4db517cfe2888cc478eb172e6d51667c255a5755118cec4b2 4503 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/batch-parts*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,22 +48,24 @@ leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
 leaf fn 3 "\x02:b"
 leaf fn 4 "vs.core/rt-field"
-leaf fn 5 "vs.core/num-inc"
-leaf fn 6 "binary-ubyte"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "nth"
-leaf fn 11 "\x02:shape"
-leaf fn 12 "\x02:n"
-leaf fn 13 "\x02:cols-pos"
-leaf fn 14 "\x02:cols"
-leaf fn 15 "vector"
-leaf fn 16 "identity"
-leaf fn 17 "clo-b497b13cf6ede66c"
-leaf fn 18 "delay*"
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "vs.core/num-long"
+leaf fn 5 "binary-ubyte"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "\x02:shape"
+leaf fn 11 "\x02:n"
+leaf fn 12 "\x02:cols-pos"
+leaf fn 13 "\x02:cols"
+leaf fn 14 "vector"
+leaf fn 15 "identity"
+leaf fn 16 "clo-b497b13cf6ede66c"
+leaf fn 17 "delay*"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "vs.core/num-long"
 inline eve.flat-io/varint
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/batch-parts*" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "b" [5 :any "no-axiom vs.core/rt-field"] [6 :let "vec__0" [7 :call "eve.flat-io/varint" [8 :var "b"] [9 :op "inc" ["box"] [10 :var "off'1"]]] [11 :let "s" [12 :any "no-axiom clojure.core/nth"] [13 :let "p" [14 :any "no-axiom clojure.core/nth"] [15 :let "vec__0'1" [16 :call "eve.flat-io/varint" [17 :var "b"] [18 :var "p"]] [19 :let "n" [20 :any "no-axiom clojure.core/nth"] [21 :let "p'1" [22 :any "no-axiom clojure.core/nth"] [23 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

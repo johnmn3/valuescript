@@ -5,7 +5,7 @@ span sha256:c78b25fa659ed42c5dd994292456b66373113d772d6031c44efb9abb0023f358 644
 module meta meta.wasm sha256:ba8cf18df0ad1d43cbfb9629113250c433dadebec5c87228706b79064ab7f9a0 1249 kind=0
 module value value.wasm sha256:69ca62f5a4711373d2ecbc52bb08032d1a06f6a72406cec3aff9940d58394f5d 520 kind=2
 module meta.1 meta.1.wasm sha256:8251edc92b9021f59488cc56327a3eb79b64a226903050162ff40b04be7c6428 702 kind=0
-module fn fn.wasm sha256:b299cab713258b6ca7b92ad067d575619a32e6ab5458e1bd5828da50d0138ef6 3374 kind=1 arity=68
+module fn fn.wasm sha256:6cf4d23cbfc7d169739429cdcd1c66450094a9bb2854fb2860f72998eb8d3580 2953 kind=1 arity=68
 leaf meta 0 "eve.atom/notify-watchers!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,10 +64,12 @@ leaf fn 17 "nth"
 leaf fn 18 "vs.core/rt-vec-lit"
 leaf fn 19 "apply"
 leaf fn 20 "next"
-leaf fn 21 "vs.core/num-add"
-leaf fn 22 "eve.atom/watch-notify-listeners"
+leaf fn 21 "eve.atom/watch-notify-listeners"
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/fire-watches!
 inline eve.atom/watches-for
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/notify-watchers!" ["ds" "atom-slot-idx" "old-delivered" "new-delivered"] [1 :let "vw--a--domain-state" [2 :var "ds"] [3 :let "vw--a--atom-slot-idx" [4 :var "atom-slot-idx"] [5 :let "a" [6 :call "eve.atom/MmapAtom--vs-new" [7 :var "vw--a--domain-state"] [8 :var "vw--a--atom-slot-idx"]] [9 :any "op do"]]]]]
+cost none :callee 6
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

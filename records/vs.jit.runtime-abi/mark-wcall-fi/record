@@ -4,5 +4,8 @@ source src/vs/jit/runtime_abi.vs
 span sha256:97300d359f791d7c36fe17eecfdf267656476b6e346e84e2a53b12e8f9796044 102
 module fn fn.wasm sha256:d590db3a71b8a75275b619c1049fe639397afa6017c6d9cad148a6edbd335560 617 kind=1
 leaf fn 0 "_wbSlab"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.runtime-abi/mark-wcall-fi" ["mb" "base"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

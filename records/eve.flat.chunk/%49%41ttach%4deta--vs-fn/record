@@ -3,7 +3,7 @@ name eve.flat.chunk/IAttachMeta--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
 order 1000000
-module fn fn.wasm sha256:96807fbea6e08e4fd52fea7d9db22027be37a28a3cd94ec9be668b01a3da9445 5692 kind=1 arity=66
+module fn fn.wasm sha256:d29180db99aae1b91f9dd5106fa90646f784ac10eb6e1aad73b7b0f228a47add 5700 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IAttachMeta"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,4 +74,4 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

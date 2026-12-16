@@ -3,5 +3,8 @@ name vs.analyzer-scope/nsmod-world
 source src/vs/analyzer_scope.vs
 span sha256:8e8fd871ed3647307790e7a500984d4d3cca4ca900c1fdcb5191849f0890bf3b 46
 module fn fn.wasm sha256:2823e0b43d23b1201b90db1259eac7829acc0ee1272ea2c17ad11afb306e5933 391 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/nsmod-world" ["m"] [1 :call "vs.analyzer-scope/frame-slot-string" [2 :var "m"] [3 :const 5]]]
+cost none :callee 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

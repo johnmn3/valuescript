@@ -3,5 +3,14 @@ name vs.jit-wasm/wext-fi-getvar
 source src/vs/jit_wasm.vs
 span sha256:afa99ba98a2ac11ca3fa82925a32cdf54e427e91f01dfa2829345a250f69d245 27
 module fn fn.wasm sha256:01d9f9317beaeed22172c541b2fb2970ae99980f6dc84be397805c9e2843e3fa 315 kind=1
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/wext-fi-getvar" [] [1 :const 21]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

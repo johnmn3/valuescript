@@ -3,5 +3,8 @@ name vs.macros/-f6-max
 source src/vs/macros.vs
 span sha256:20fbc0d308ac72de2e72cef7079028b12656dd4fd6c43251900fe0d15da2465d 38
 module fn fn.wasm sha256:384c584612804ca9c0761b639af2259878b9d27683a6c95c246280577634838e 402 kind=1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-f6-max" ["a" "b"] [1 :if [2 :any "no-axiom >"] [3 :var "a"] [4 :var "b"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

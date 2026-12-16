@@ -3,7 +3,7 @@ name eve.deftype-proto.sio/jvm-rewrite-set!-forms
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:67cbddd37f472446390dbbf8f792ebcee9fab876e19f8e05264b5aa28064a107 3966
 module meta meta.wasm sha256:faa57422223c113164d9f5e960eb20cb07021866520fc33954e8318ce6551902 982 kind=0
-module fn fn.wasm sha256:ffb33a514cd7c8448dbeadd685e048faa34e5d354af41a9c5aaf46b2c7af7bc2 9425 kind=1 arity=67
+module fn fn.wasm sha256:3a83b495b31991c3bfe9a0f223e0e057cb0c2dde20e6cbbbaf041fa26a532b39 9433 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.sio/jvm-rewrite-set!-forms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -108,5 +108,8 @@ leaf fn 80 "clo-0ac4e2013f9ad5f2"
 leaf fn 81 "into"
 inline eve.deftype-proto.sio/jvm-emit-field-write
 inline eve.deftype-proto.vocab/ref-kind
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.sio/jvm-rewrite-set!-forms" ["form" "field-map" "slab-off-expr"] [1 :if [2 :let "and__0" [3 :any "no-axiom seq?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom vs.core/num-equals"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom symbol?"] [12 :if [13 :var "and__2"] [14 :any "no-axiom contains?"] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "field-spec" [19 :let "c__gdf9428979_0" [20 :var "field-map"] [21 :let "k__gdf9428979_0" [22 :any "no-axiom name"] [23 :let "r__gdf9428979_0" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf9428979_0"]]]]] [29 :let "val-expr" [30 :call "eve.deftype-proto.sio/jvm-rewrite-set!-forms" [31 :let "v__gdf9428979_1" [32 :var "form"] [33 :let "i__gdf9428979_1" [34 :const 2] [35 :let "r__gdf9428979_1" [36 :any "no-axiom vs.core/rt-nth-door"] [37 :if [38 :any "no-axiom vs.core/rt-same?"] [39 :any "no-axiom vs.core/prog--nth--2"] [40 :var "r__gdf9428979_1"]]]]] [41 :var "field-map"] [42 :var "slab-off-expr"]] [43 :let "write" [44 :any "no-axiom list"] [45 :any "op do"]]]] [46 :if [47 :let "and__0'1" [48 :any "no-axiom seq?"] [49 :if [50 :var "and__0'1"] [51 :let "and__1'1" [52 :any "no-axiom vs.core/num-equals"] [53 :if [54 :var "and__1'1"] [55 :let "and__2'1" [56 :any "no-axiom symbol?"] [57 :if [58 :var "and__2'1"] [59 :any "no-axiom contains?"] [60 :var "and__2'1"]]] [61 :var "and__1'1"]]] [62 :var "and__0'1"]]] [63 :let "field-spec'1" [64 :let "c__gdf9428979_7" [65 :var "field-map"] [66 :let "k__gdf9428979_7" [67 :any "no-axiom name"] [68 :let "r__gdf9428979_7" [69 :any "no-axiom vs.core/rt-get-door"] [70 :if [71 :any "no-axiom vs.core/rt-same?"] [72 :any "no-axiom vs.core/prog--get--2"] [73 :var "r__gdf9428979_7"]]]]] [74 :any "op do"]] [75 :if [76 :any "no-axiom seq?"] [77 :any "no-axiom with-meta"] [78 :if [79 :any "no-axiom vector?"] [80 :any "no-axiom with-meta"] [81 :if [82 :any "no-axiom map?"] [83 :any "no-axiom with-meta"] [84 :var "form"]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

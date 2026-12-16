@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-avalanche
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f4c54bb544a26b8c0404c1db17badeebbb56071d4fa0e555ef06732edf895619 130
 module meta meta.wasm sha256:62f9ce803f53008e988421269e292163f574e034e70ec5a9de9482c8c3710d47 808 kind=0
-module fn fn.wasm sha256:3454833c34bba51b6ee8ea1fdb6e426aa55df370b7beeaf67491b1a5b2b852b4 3952 kind=1 arity=65
+module fn fn.wasm sha256:279336f63511f297b458b4fb397b888655e915d6b62d3d1fa506147dabc596f0 3960 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh3-avalanche"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,5 +40,8 @@ leaf fn 16 "second"
 inline eve.hamt-util/mul64
 inline eve.hamt-util/shr64
 inline eve.hamt-util/xor64
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/xxh3-avalanche" ["h"] [1 :let "h'1" [2 :call "eve.hamt-util/xor64" [3 :var "h"] [4 :call "eve.hamt-util/shr64" [5 :var "h"] [6 :const 37]]] [7 :let "h'2" [8 :call "eve.hamt-util/mul64" [9 :var "h'1"] [10 :any "op var"]] [11 :let "h'3" [12 :call "eve.hamt-util/xor64" [13 :var "h'2"] [14 :call "eve.hamt-util/shr64" [15 :var "h'2"] [16 :const 32]]] [17 :var "h'3"]]]]]
+cost none :callee 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

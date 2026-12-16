@@ -16,5 +16,8 @@ leaf fn 9 "vs.core/rt-acc-set"
 inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-full?
 inline vs.core/prog-h-xv-park
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-xv-cat-ix" ["r" "i" "acc" "it" "j0" "pc"] [1 :let "m" [2 :any "no-axiom vs.core/rt-hof-len"] [3 :loop [["j" [4 :var "j0"]] ["a" [5 :var "acc"]]] [6 :if [7 :any "no-axiom <"] [8 :let "a2" [9 :any "no-axiom vs.core/prog-h-hof-xfstep"] [10 :if [11 :any "no-axiom vs.core/prog-h-reduced?"] [12 :var "a2"] [13 :if [14 :any "no-axiom vs.core/prog-h-xv-full?"] [15 :any "op do"] [16 :recur [17 :any "no-axiom +"] [18 :var "a2"]]]]] [19 :var "a"]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

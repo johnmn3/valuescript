@@ -2,14 +2,13 @@ vs-record 1
 name clo-635f133364649e57
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
-module clo-635f133364649e57 clo-635f133364649e57.wasm sha256:b71fd51b9bdd58d6f96069309bb2ff38f18755e40d47b04df0ab3ddb6816e8e7 1460 kind=1 cid=clo-635f133364649e57 capc=0 argc=1 arity=65
+module clo-635f133364649e57 clo-635f133364649e57.wasm sha256:a74768d6c969ca2bc950b04664052d0f301504bf068d6a9b27cc5da5b41eb589 1468 kind=1 cid=clo-635f133364649e57 capc=0 argc=1 arity=65
 leaf clo-635f133364649e57 0 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
 leaf clo-635f133364649e57 1 "lookup-value"
 leaf clo-635f133364649e57 2 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf clo-635f133364649e57 3 "vs.core/num-bnot"
 leaf clo-635f133364649e57 4 "vs.core/rt-lng-bits"
-leaf clo-635f133364649e57 5 "vs.core/num-ulong"
-leaf clo-635f133364649e57 6 "=="
-leaf clo-635f133364649e57 7 "vs.core/num-long"
+leaf clo-635f133364649e57 5 "=="
+leaf clo-635f133364649e57 6 "vs.core/num-long"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

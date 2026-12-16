@@ -2,7 +2,7 @@ vs-record 1
 name clo-1afa750d2430da47
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-module clo-1afa750d2430da47 clo-1afa750d2430da47.wasm sha256:3c0357d4f56fe3ce508f9c0a38bced5c153c287918a49d84529ad850db46e5a1 3974 kind=1 cid=clo-1afa750d2430da47 capc=2 argc=0 arity=66
+module clo-1afa750d2430da47 clo-1afa750d2430da47.wasm sha256:e7bc4082150f66d988383b3e3439305fe8ce9e14cedbe3b6fe08c0b47a62921b 3497 kind=1 cid=clo-1afa750d2430da47 capc=2 argc=0 arity=66
 leaf clo-1afa750d2430da47 0 "clo-de9fc9472268eb05"
 leaf clo-1afa750d2430da47 1 "vs.core/rt-indexed?"
 leaf clo-1afa750d2430da47 2 "vs.core/rt-count-raw"
@@ -14,14 +14,11 @@ leaf clo-1afa750d2430da47 7 "vs.core/rt-conj-door"
 leaf clo-1afa750d2430da47 8 "vs.core/prog--conj!--2"
 leaf clo-1afa750d2430da47 9 "reduced?"
 leaf clo-1afa750d2430da47 10 "unreduced"
-leaf clo-1afa750d2430da47 11 "vs.core/num-inc"
-leaf clo-1afa750d2430da47 12 "vs.core/rt-range-parts"
-leaf clo-1afa750d2430da47 13 "vs.core/num-long"
-leaf clo-1afa750d2430da47 14 "vs.core/num-mul"
-leaf clo-1afa750d2430da47 15 "vs.core/num-add"
-leaf clo-1afa750d2430da47 16 "vs.core/rt-same?"
-leaf clo-1afa750d2430da47 17 "seq"
-leaf clo-1afa750d2430da47 18 "first"
-leaf clo-1afa750d2430da47 19 "next"
+leaf clo-1afa750d2430da47 11 "vs.core/rt-range-parts"
+leaf clo-1afa750d2430da47 12 "vs.core/num-long"
+leaf clo-1afa750d2430da47 13 "vs.core/rt-same?"
+leaf clo-1afa750d2430da47 14 "seq"
+leaf clo-1afa750d2430da47 15 "first"
+leaf clo-1afa750d2430da47 16 "next"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -3,7 +3,7 @@ name eve.map/retire-tree-diff!
 source vendor/eve/src/eve/map.cljc
 span sha256:e392a4396295f13a9f91fb80cbe027640e46c1f6bbcda6605499db5ac55d2cec 2271
 module meta meta.wasm sha256:003cbc4f28f052e10e881d42c6e747025fd9ef0e339eb48dd66261679e783064 949 kind=0
-module fn fn.wasm sha256:639cf11ebfb263a02c052ee5d84560e814d2aab4df2d2cf0ebdae842c79fc27e 901 kind=1 arity=67
+module fn fn.wasm sha256:4d1ebef97c9509e63420cdd3132591cf6e22ce3bd6374c1f2bc746c42ec445e3 909 kind=1 arity=67
 leaf meta 0 "eve.map/retire-tree-diff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,8 @@ leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
 leaf fn 3 "clo-11b82d591a441af1"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/retire-tree-diff!" ["sio" "old-root" "new-root"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :let "walk" [9 :fn []] [10 :any "op call"]] [11 :const nil]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

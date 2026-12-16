@@ -43,5 +43,8 @@ inline vs.core/prog--rand-int--1
 inline vs.core/prog-h-hof-cat
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--shuffle--1" ["c"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :if [5 :if [6 :any "no-axiom vs.core/prog-h-pred-vec?"] [7 :const :other] [8 :if [9 :any "no-axiom vs.core/prog-h-pred-seq?"] [10 :const :other] [11 :if [12 :any "no-axiom vs.core/rt-map?"] [13 :if [14 :any "no-axiom vs.core/rt-set?"] [15 :if [16 :any "no-axiom vs.core/rt-transient?"] [17 :const :other] [18 :const :other]] [19 :const :other]] [20 :const :other]]]] [21 :let "o" [22 :any "no-axiom vs.core/prog-h-hof-cat"] [23 :let "n" [24 :any "no-axiom vs.core/rt-seqn"] [25 :loop [["i" [26 :any "no-axiom -"]]] [27 :if [28 :any "no-axiom >"] [29 :let "j" [30 :any "no-axiom vs.core/prog--rand-int--1"] [31 :let "a" [32 :any "no-axiom vs.core/rt-seqat"] [33 :any "op do"]]] [34 :any "no-axiom vs.core/rt-accvec"]]]]] [35 :any "op throw"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

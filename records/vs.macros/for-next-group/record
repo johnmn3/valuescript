@@ -6,5 +6,8 @@ module fn fn.wasm sha256:68f800a8acc517ddc5a086402e9c43ad734ed082eaca09a1cb202b3
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "less-than"
 leaf fn 2 "vs.macros/-fnth"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/for-next-group" ["bindings" "i"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "bindings"]] [4 :loop [["j" [5 :any "no-axiom +"]]] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :any "no-axiom reader-keyword?"] [12 :var "and__0"]]] [13 :recur [14 :any "no-axiom +"]] [15 :var "j"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

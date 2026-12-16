@@ -5,7 +5,7 @@ span sha256:1fea4ce2fc3f67ffd707b1ff5976dcbcf5fd8bf52e47e59fab553b790c5e0381 110
 module meta meta.wasm sha256:e1f9675097e1b1bbb618ce6dd2a03e579b7f90a16bda2ea5f47bf123964a6b0e 824 kind=0
 module value value.wasm sha256:72e79a3cecaed37f4190e6807760d157d1d74990b0db301163d2715059fcd60e 518 kind=2
 module meta.1 meta.1.wasm sha256:e0a13cd69ac41f95da1678a90b38a79348c6908daf977a37722d9e300b59b931 698 kind=0
-module fn fn.wasm sha256:f3679972a5ad2dc417eda2a4cdf7b60a98e851d6b4041d7d9124d0d7bdfc578c 2037 kind=1 arity=67
+module fn fn.wasm sha256:c0280dcffdf953828a9e17bb3ed024c112d08a006b94b739f94a2fd4552beefb 2045 kind=1 arity=67
 leaf meta 0 "eve.map/batch-map-entry"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,5 +63,8 @@ leaf fn 19 "nth"
 leaf fn 20 "eve.codec/value+sio->eve-bytes"
 inline eve.map/key-bytes+hash
 inline eve.map/serialize-val-bytes
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/batch-map-entry" ["sio" "k" "v"] [1 :let "vec__0" [2 :call "eve.map/key-bytes+hash" [3 :var "k"]] [4 :let "kb" [5 :any "no-axiom clojure.core/nth"] [6 :let "kh" [7 :any "no-axiom clojure.core/nth"] [8 :any "vector-items"]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

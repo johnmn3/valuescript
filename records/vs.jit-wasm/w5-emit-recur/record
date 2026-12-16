@@ -57,5 +57,8 @@ inline vs.jit-wasm/w5-t1-bx-j
 inline vs.jit-wasm/w5-t1-k
 inline vs.jit-wasm/w5-t1-off
 inline vs.jit-wasm/w5-t1-slot
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-recur" ["mb" "node" "env" "depth" "slots"] [1 :let "argc" [2 :call "vs.jit-wasm/recur-argc" [3 :var "node"]] [4 :let "hf" [5 :call "vs.jit-wasm/w5-hold-fi" [6 :var "env"]] [7 :let "lid" [8 :call "vs.jit-wasm/w5-hold-loop-id" [9 :var "env"]] [10 :let "ho" [11 :call "vs.jit-wasm/w5-recur-held-slots" [12 :var "env"] [13 :var "hf"] [14 :var "lid"] [15 :var "slots"] [16 :var "argc"]] [17 :any "op do"]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/coalesc-free!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:01001fa6324fab30a44f46be87d3997bc6774db268d0645282413ed331e4d572 1983
 module meta meta.wasm sha256:9e7aee49ab8c5f12027cf3e902601d74397e1e72ec73fe00174198d40b62117c 964 kind=0
-module fn fn.wasm sha256:3928d2650095b2a2620d389c8b691a12d3b9dfd9eb0394d75ec6bbda0c3dba27 63250 kind=1 arity=66
+module fn fn.wasm sha256:ee57fd9e24f5ac3dc3c0723cbef520edec780ba87d83590f1e601fcd84e3d2a6 56422 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.coalesc/coalesc-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,24 +44,21 @@ leaf fn 18 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
 leaf fn 19 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
 leaf fn 20 "eve.deftype-proto.coalesc/STATUS_ZEROED_UNUSED"
 leaf fn 21 "vs.core/num-not-equals"
-leaf fn 22 "vs.core/num-inc"
-leaf fn 23 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
-leaf fn 24 "vs.core/num-uint"
-leaf fn 25 "mmap/cas-i32!"
-leaf fn 26 "eve.mem/-cas-i32!"
-leaf fn 27 "eve.deftype-proto.coalesc/STATUS_ALLOCATED"
-leaf fn 28 "eve.deftype-proto.coalesc/RUNG_FIELD_MASK"
-leaf fn 29 "vs.core/num-long"
-leaf fn 30 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
-leaf fn 31 "vs.core/num-ulong"
-leaf fn 32 "vs.core/num-pos?"
-leaf fn 33 "mmap/store-i32!"
-leaf fn 34 "mmap/i32!"
-leaf fn 35 "eve.mem/-store-i32!"
-leaf fn 36 "eve.deftype-proto.coalesc/STATUS_FREE"
-leaf fn 37 "eve.deftype-proto.coalesc/LOCK_CLEAR"
-leaf fn 38 "vs.core/rt-drop-own"
-leaf fn 39 "eve.deftype-proto.coalesc/coalesce-adjacent!"
+leaf fn 22 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf fn 23 "vs.core/num-uint"
+leaf fn 24 "mmap/cas-i32!"
+leaf fn 25 "eve.mem/-cas-i32!"
+leaf fn 26 "eve.deftype-proto.coalesc/STATUS_ALLOCATED"
+leaf fn 27 "eve.deftype-proto.coalesc/RUNG_FIELD_MASK"
+leaf fn 28 "vs.core/num-long"
+leaf fn 29 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
+leaf fn 30 "mmap/store-i32!"
+leaf fn 31 "mmap/i32!"
+leaf fn 32 "eve.mem/-store-i32!"
+leaf fn 33 "eve.deftype-proto.coalesc/STATUS_FREE"
+leaf fn 34 "eve.deftype-proto.coalesc/LOCK_CLEAR"
+leaf fn 35 "vs.core/rt-drop-own"
+leaf fn 36 "eve.deftype-proto.coalesc/coalesce-adjacent!"
 inline eve.deftype-proto.coalesc/desc-load
 inline eve.deftype-proto.coalesc/desc-rung-field
 inline eve.deftype-proto.coalesc/desc-store!
@@ -70,5 +67,8 @@ inline eve.deftype-proto.coalesc/find-desc-by-data-offset
 inline eve.deftype-proto.coalesc/max-descs
 inline eve.deftype-proto.coalesc/spin-lock!
 inline eve.deftype-proto.coalesc/unlock!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/coalesc-free!" ["region" "data-off-in-region"] [1 :let "dt-off" [2 :call "eve.deftype-proto.coalesc/desc-table-offset" [3 :var "region"]] [4 :let "max-desc" [5 :call "eve.deftype-proto.coalesc/max-descs" [6 :var "region"]] [7 :let "idx" [8 :call "eve.deftype-proto.coalesc/find-desc-by-data-offset" [9 :var "region"] [10 :var "dt-off"] [11 :var "max-desc"] [12 :var "data-off-in-region"]] [13 :if [14 :any "no-axiom =="] [15 :const :other] [16 :if [17 :call "eve.deftype-proto.coalesc/spin-lock!" [18 :var "region"] [19 :var "dt-off"] [20 :var "max-desc"] [21 :var "idx"] [22 :const 400]] [23 :let "status" [24 :call "eve.deftype-proto.coalesc/desc-load" [25 :var "region"] [26 :var "dt-off"] [27 :var "max-desc"] [28 :var "idx"] [29 :any "op var"]] [30 :if [31 :any "no-axiom =="] [32 :let "rfield" [33 :call "eve.deftype-proto.coalesc/desc-rung-field" [34 :var "region"] [35 :var "dt-off"] [36 :var "max-desc"] [37 :var "idx"]] [38 :if [39 :any "no-axiom vs.core/num-pos?"] [40 :any "op do"] [41 :any "op do"]]] [42 :any "op do"]]] [43 :const :other]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

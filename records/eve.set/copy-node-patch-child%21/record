@@ -3,7 +3,7 @@ name eve.set/copy-node-patch-child!
 source vendor/eve/src/eve/set.cljc
 span sha256:5efc0a1e30654ff48465a960517aea320f7b2f6d06e3a63f3608854c20d6ddc5 335
 module meta meta.wasm sha256:8143086f0f25e4b8e13b6c6ce3934f8fe72b4fd2de6d6ebf3f75699c7fd1a3c0 913 kind=0
-module fn fn.wasm sha256:382627fea3578f4d90e895a1524792f3e37890b6d874157c45d2ab9b78db1241 9527 kind=1 arity=70
+module fn fn.wasm sha256:ea73c4dc42483b00c1cabdc5c50c36e4547776d41dc5c8058caa8ec8886db6ff 7025 kind=1 arity=70
 leaf meta 0 "eve.set/copy-node-patch-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,23 +31,26 @@ leaf fn 2 "eve.slab-io/domains"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "vs.core/rt-nth-door"
-leaf fn 8 "vs.core/prog--nth--2"
-leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "mmap/copy!"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-copy-block!"
-leaf fn 15 "eve.set/NODE_HEADER_SIZE"
-leaf fn 16 "mmap/i32"
-leaf fn 17 "mmap/store-i32!"
-leaf fn 18 "mmap/i32!"
-leaf fn 19 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "mmap/copy!"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 13 "eve.set/NODE_HEADER_SIZE"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "mmap/i32"
+leaf fn 16 "mmap/store-i32!"
+leaf fn 17 "mmap/i32!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 19 "vs.core/num-mul"
 leaf fn 20 "vs.core/num-uint"
 inline eve.slab-io/alloc!
 inline eve.slab-io/copy-block!
 inline eve.slab-io/write-i32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/copy-node-patch-child!" ["sio" "src-off" "data-bm" "node-bm" "child-idx" "new-child-off"] [1 :let "nsize" [2 :call "eve.set/node-byte-size" [3 :var "sio"] [4 :var "src-off"] [5 :var "data-bm"] [6 :var "node-bm"]] [7 :let "dst-off" [8 :call "eve.slab-io/alloc!" [9 :var "sio"] [10 :var "nsize"]] [11 :any "op do"]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

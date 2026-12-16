@@ -22,5 +22,8 @@ inline vs.macros/-list3
 inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-vec0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/pvalues-core" ["exprs"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "exprs"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :call "vs.macros/-acc1" [7 :call "vs.macros/-core-sym" [8 :const :other]]]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :call "vs.macros/-acc-push" [14 :var "acc"] [15 :call "vs.macros/-list3" [16 :call "vs.macros/-sym" [17 :const :other]] [18 :call "vs.macros/-vec0"] [19 :call "vs.macros/-fnth" [20 :var "exprs"] [21 :var "i"]]]]] [22 :call "vs.macros/-make-list" [23 :var "acc"]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

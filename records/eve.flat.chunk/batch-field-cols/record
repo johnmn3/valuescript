@@ -5,7 +5,7 @@ span sha256:d7ca507b0351ab54ee1955f515274a14976c3c4da5376efeb418d1f78807734d 485
 module meta meta.wasm sha256:211e0d886fe52e91ea0d4d3c64d2228c3655416f9499d5d5a7b18073be4f01ce 1135 kind=0
 module value value.wasm sha256:ed069202cbde369350d584789a41458b6a1ecd57b8e88f21f8fb50df6c7dcbea 526 kind=2
 module meta.1 meta.1.wasm sha256:481e24712c957b5879e4662ee144871c73b4ab9b68299d8b541652a4e0e7f958 714 kind=0
-module fn fn.wasm sha256:ae8768c02f304a10c8ae579c03e3912cba6cce361486dce4f47ca25f9acf2e92 4129 kind=1 arity=66
+module fn fn.wasm sha256:dfe6e469ff9da3e598ebb5c3e90ef8a5357e395abea87f7440ac2fea47ab6b90 4137 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/batch-field-cols"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,5 +70,8 @@ leaf fn 22 "\x02:cols"
 leaf fn 23 "zipmap"
 leaf fn 24 "vs.core/num-long"
 inline eve.flat.chunk/batch-parts
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/batch-field-cols" ["ctx" "boff"] [1 :let "pk" [2 :any "vector-items"] [3 :let "hit" [4 :let "c__gdf709052915_1" [5 :any "no-axiom deref"] [6 :let "k__gdf709052915_1" [7 :var "pk"] [8 :let "r__gdf709052915_1" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf709052915_1"]]]]] [14 :let "or__0" [15 :var "hit"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "bp" [20 :call "eve.flat.chunk/batch-parts" [21 :var "ctx"] [22 :var "boff"]] [23 :let "sh" [24 :let "v__gdf709052915_2" [25 :any "no-axiom vs.core/rt-field"] [26 :let "i__gdf709052915_2" [27 :let "r__gdf709052915_3" [28 :any "no-axiom vs.core/rt-get-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :any "no-axiom vs.core/prog--get--2"] [32 :var "r__gdf709052915_3"]]] [33 :let "r__gdf709052915_2" [34 :any "no-axiom vs.core/rt-nth-door"] [35 :if [36 :any "no-axiom vs.core/rt-same?"] [37 :any "no-axiom vs.core/prog--nth--2"] [38 :var "r__gdf709052915_2"]]]]] [39 :let "m" [40 :any "no-axiom zipmap"] [41 :any "op do"]]]]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

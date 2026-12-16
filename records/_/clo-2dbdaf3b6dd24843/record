@@ -2,7 +2,7 @@ vs-record 1
 name clo-2dbdaf3b6dd24843
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:024649270949a9b846b28e0f80528d02f6608d8228194d66490a0d40cae9b366 646
-module clo-2dbdaf3b6dd24843 clo-2dbdaf3b6dd24843.wasm sha256:c60185d5ff19f822c9c511393778ea79d505e65180b5fa389154dadc5ed5fbfd 7197 kind=1 cid=clo-2dbdaf3b6dd24843 capc=4 argc=1 arity=69
+module clo-2dbdaf3b6dd24843 clo-2dbdaf3b6dd24843.wasm sha256:e148844658745a2d003befa9348d3057aa3a45527a33901d21cba682277cef2e 6099 kind=1 cid=clo-2dbdaf3b6dd24843 capc=4 argc=1 arity=69
 leaf clo-2dbdaf3b6dd24843 0 "\x02:ks"
 leaf clo-2dbdaf3b6dd24843 1 "vs.core/rt-get-door"
 leaf clo-2dbdaf3b6dd24843 2 "vs.core/prog--get--2"
@@ -16,13 +16,11 @@ leaf clo-2dbdaf3b6dd24843 9 "\x02:vs-lay--1363630886"
 leaf clo-2dbdaf3b6dd24843 10 "vs.core/rt-slot-ref"
 leaf clo-2dbdaf3b6dd24843 11 "\x02:b"
 leaf clo-2dbdaf3b6dd24843 12 "vs.core/rt-field"
-leaf clo-2dbdaf3b6dd24843 13 "vs.core/num-mul"
-leaf clo-2dbdaf3b6dd24843 14 "vs.core/num-add"
-leaf clo-2dbdaf3b6dd24843 15 "\x02:wide?"
-leaf clo-2dbdaf3b6dd24843 16 "binary-ubyte"
-leaf clo-2dbdaf3b6dd24843 17 "vs.core/num-bnot"
-leaf clo-2dbdaf3b6dd24843 18 "vs.core/num-inc"
-leaf clo-2dbdaf3b6dd24843 19 "vs.core/num-ulong"
-leaf clo-2dbdaf3b6dd24843 20 "vs.core/num-long"
+leaf clo-2dbdaf3b6dd24843 13 "\x02:wide?"
+leaf clo-2dbdaf3b6dd24843 14 "binary-ubyte"
+leaf clo-2dbdaf3b6dd24843 15 "vs.core/num-bnot"
+leaf clo-2dbdaf3b6dd24843 16 "vs.core/num-mul"
+leaf clo-2dbdaf3b6dd24843 17 "vs.core/num-add"
+leaf clo-2dbdaf3b6dd24843 18 "vs.core/num-long"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

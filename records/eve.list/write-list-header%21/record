@@ -3,7 +3,7 @@ name eve.list/write-list-header!
 source vendor/eve/src/eve/list.cljc
 span sha256:578f80ce388382ecf90dd697a8ef1b6c877a458bfc7529ccea4df9582c5fcbba 316
 module meta meta.wasm sha256:223ea05558d81c78c7f2f05de8ba98977a950747fd3124a9fddfc0dd96b4279c 885 kind=0
-module fn fn.wasm sha256:7abc4a33270dbce0dd0f98ede21540b01bdbd492d82c0e40ec0aedc8b386fed2 10682 kind=1 arity=67
+module fn fn.wasm sha256:6e3a9e1b266674e2e9c7f6e72b0baf5bfd2d11d91a7cd255d62430be36b93cbe 8707 kind=1 arity=67
 leaf meta 0 "eve.list/write-list-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,25 +29,27 @@ leaf fn 2 "number?"
 leaf fn 3 "eve.slab-io/domains"
 leaf fn 4 "deref"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "vs.core/rt-nth-door"
-leaf fn 8 "vs.core/prog--nth--2"
-leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 11 "eve.list/SabList-type-id"
-leaf fn 12 "vs.core/num-bnot"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 15 "eve.list/LIST_CNT_OFFSET"
-leaf fn 16 "mmap/i32"
-leaf fn 17 "mmap/store-i32!"
-leaf fn 18 "mmap/i32!"
-leaf fn 19 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 20 "eve.list/LIST_HEAD_OFFSET"
-leaf fn 21 "mmap/u8!"
-leaf fn 22 "vs.core/num-uint"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 10 "eve.list/SabList-type-id"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 13 "eve.list/LIST_CNT_OFFSET"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/store-i32!"
+leaf fn 17 "mmap/i32!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 19 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 20 "mmap/u8!"
+leaf fn 21 "vs.core/num-uint"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u8!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/write-list-header!" ["sio" "cnt" "head-off"] [1 :let "hdr" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :any "op var"]] [5 :any "op do"]]]
+cost none :any 4
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

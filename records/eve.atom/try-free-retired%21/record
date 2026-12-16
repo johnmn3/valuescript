@@ -3,7 +3,7 @@ name eve.atom/try-free-retired!
 source vendor/eve/src/eve/atom.cljc
 span sha256:4ec9f2dc26e0e06452f77c8d8dae54488095a10f53e6bfbbdfc38b7db3e3ae83 385
 module meta meta.wasm sha256:daff8c508b2b4fe1597942e98292c56e2b8d8eb9f5b82aea9aa672755db0accf 772 kind=0
-module fn fn.wasm sha256:c1794c1403c6b92a3740f6ba978ddaf37ce3f1037cb07ef1e7191516703d7299 3482 kind=1 arity=66
+module fn fn.wasm sha256:20ee9d3ab20bc006ad9a775e6b1c03eac36519f08d1898b4a370e860927d1ba4 3331 kind=1 arity=66
 leaf meta 0 "eve.atom/try-free-retired!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,17 +46,19 @@ leaf fn 23 "System/currentTimeMillis"
 leaf fn 24 "vs.core/num-sub"
 leaf fn 25 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 26 "vs.core/num-gt"
-leaf fn 27 "vs.core/num-inc"
-leaf fn 28 "vs.core/num-min"
-leaf fn 29 "\x02:epoch"
-leaf fn 30 "vs.core/rt-win-open"
-leaf fn 31 "vs.core/rt-win-q1"
-leaf fn 32 "vs.core/rt-win-q2"
-leaf fn 33 "dissoc"
-leaf fn 34 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 35 "\x02:freed"
-leaf fn 36 "\x02:has-readers"
-leaf fn 37 "\x02:not-retired"
+leaf fn 27 "vs.core/num-min"
+leaf fn 28 "\x02:epoch"
+leaf fn 29 "vs.core/rt-win-open"
+leaf fn 30 "vs.core/rt-win-q1"
+leaf fn 31 "vs.core/rt-win-q2"
+leaf fn 32 "dissoc"
+leaf fn 33 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 34 "\x02:freed"
+leaf fn 35 "\x02:has-readers"
+leaf fn 36 "\x02:not-retired"
 inline eve.atom/get-min-active-epoch
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/try-free-retired!" ["env" "descriptor-idx"] [1 :let "if_let__0" [2 :let "c__gdf1992258162_0" [3 :any "no-axiom deref"] [4 :let "k__gdf1992258162_0" [5 :var "descriptor-idx"] [6 :let "r__gdf1992258162_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1992258162_0"]]]]] [12 :if [13 :var "if_let__0"] [14 :let "entry" [15 :var "if_let__0"] [16 :let "min-epoch" [17 :call "eve.atom/get-min-active-epoch" [18 :var "env"]] [19 :let "retired-epoch" [20 :let "r__gdf1992258162_1" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf1992258162_1"]]] [26 :if [27 :let "or__0" [28 :any "no-axiom nil?"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :op ">" ["raw" "raw"] [33 :var "min-epoch"] [34 :var "retired-epoch"]]]] [35 :any "op do"] [36 :const :other]]]]] [37 :const :other]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

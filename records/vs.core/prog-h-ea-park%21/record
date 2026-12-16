@@ -23,5 +23,8 @@ leaf fn 15 "vs.core/task-queue-micro!"
 leaf fn 16 "vs.core/rt-nil"
 leaf clo-813f002c1894a07f 0 "vs.core/prog-h-ea-wake-all!"
 inline vs.core/prog-h-ea-parked
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-ea-park!" ["h"] [1 :if [2 :any "no-axiom ="] [3 :let "pa" [4 :any "no-axiom vs.core/prog-h-ea-parked"] [5 :loop [] [6 :let "q" [7 :any "op call"] [8 :let "nv" [9 :any "no-axiom vs.core/rt-vconj"] [10 :if [11 :any "no-axiom ="] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/task-queue-micro!"] [15 :any "no-axiom vs.core/rt-nil"]] [16 :recur]]]]]] [17 :any "no-axiom vs.core/rt-nil"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

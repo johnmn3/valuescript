@@ -4,5 +4,8 @@ source src/vs/wasm/backend.vs
 span sha256:d87b97c60fc549cab0c3b2793f9eae8fc5ecc95cfc3e33994857981b9b9aa4b0 136
 module fn fn.wasm sha256:fd6d9ed27b05be93bd10c765fb8b8435b7f7ba5a149b3df6dcbdcf7c3321774b 369 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-loop-at"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-loop-value" ["cx" "node" "env"] [1 :call "vs.wasm.backend/d-emit-loop-at" [2 :var "cx"] [3 :var "node"] [4 :var "env"] [5 :const -1]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

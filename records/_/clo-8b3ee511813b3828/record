@@ -2,7 +2,7 @@ vs-record 1
 name clo-8b3ee511813b3828
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
-module clo-8b3ee511813b3828 clo-8b3ee511813b3828.wasm sha256:80874daf4013bea74dd54ae1497482ce53b29229167f36e3c74c441ae974afba 3654 kind=1 cid=clo-8b3ee511813b3828 capc=0 argc=1 arity=65
+module clo-8b3ee511813b3828 clo-8b3ee511813b3828.wasm sha256:bb690b568b7aff650385251c689325796e5798e788847b8d2cddcd9575fb7384 3075 kind=1 cid=clo-8b3ee511813b3828 capc=0 argc=1 arity=65
 leaf clo-8b3ee511813b3828 0 "transient"
 leaf clo-8b3ee511813b3828 1 "vs.core/rt-indexed?"
 leaf clo-8b3ee511813b3828 2 "vs.core/rt-count-raw"
@@ -15,14 +15,11 @@ leaf clo-8b3ee511813b3828 8 "vs.core/rt-conj-door"
 leaf clo-8b3ee511813b3828 9 "vs.core/prog--conj!--2"
 leaf clo-8b3ee511813b3828 10 "reduced?"
 leaf clo-8b3ee511813b3828 11 "unreduced"
-leaf clo-8b3ee511813b3828 12 "vs.core/num-inc"
-leaf clo-8b3ee511813b3828 13 "vs.core/rt-range-parts"
-leaf clo-8b3ee511813b3828 14 "vs.core/num-long"
-leaf clo-8b3ee511813b3828 15 "vs.core/num-mul"
-leaf clo-8b3ee511813b3828 16 "vs.core/num-add"
-leaf clo-8b3ee511813b3828 17 "seq"
-leaf clo-8b3ee511813b3828 18 "first"
-leaf clo-8b3ee511813b3828 19 "next"
-leaf clo-8b3ee511813b3828 20 "persistent!"
+leaf clo-8b3ee511813b3828 12 "vs.core/rt-range-parts"
+leaf clo-8b3ee511813b3828 13 "vs.core/num-long"
+leaf clo-8b3ee511813b3828 14 "seq"
+leaf clo-8b3ee511813b3828 15 "first"
+leaf clo-8b3ee511813b3828 16 "next"
+leaf clo-8b3ee511813b3828 17 "persistent!"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

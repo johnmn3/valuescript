@@ -3,7 +3,7 @@ name eve.net.bignum/norm
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:4d52ee181c8f042f6ba841deae0b78f3fc27e0746a23f43e630959dfa6c306e8 192
 module meta meta.wasm sha256:29488d90023672804a8570d988f89900071d68ca396970966f487d778e1ff31c 850 kind=0
-module fn fn.wasm sha256:373adb16f2f1610b009a04695f07880ee940fcf5b30d89368bb4ded85efc2747 902 kind=1 arity=65
+module fn fn.wasm sha256:5a3e6a6cad70545d668b83567c5beff81214b012804a764fbba0d2472e30612e 910 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/norm"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,8 @@ leaf fn 3 "seq"
 leaf fn 4 "peek"
 leaf fn 5 "vs.core/num-zero?"
 leaf fn 6 "pop"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/norm" ["v"] [1 :loop [["v'1" [2 :if [3 :any "no-axiom vector?"] [4 :any "no-axiom into"] [5 :any "no-axiom vec"]]]] [6 :if [7 :let "and__0" [8 :any "no-axiom seq"] [9 :if [10 :var "and__0"] [11 :any "no-axiom vs.core/num-zero?"] [12 :var "and__0"]]] [13 :recur [14 :any "no-axiom pop"]] [15 :var "v'1"]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

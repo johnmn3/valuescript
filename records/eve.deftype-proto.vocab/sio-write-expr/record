@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/sio-write-expr
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:32ec9d7078c80996d78880e54073a269c6a2ecea2205a63ef4fb16632f0e4e70 2427
 module meta meta.wasm sha256:ff87a8225cba915c9fb8c0d38a79f6e76c3cedf1e5481a6adde2a6e6f5964bdf 1731 kind=0
-module fn fn.wasm sha256:1deaad30f5f4f86880f86d7175e8df639aa9f581c8f31cc5434b81b5348f81bd 3197 kind=1 arity=68
+module fn fn.wasm sha256:472211b748a619b7206e8d9fe56f34931c613f19208f10166825f5b523b20d60 3205 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.vocab/sio-write-expr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,5 +60,8 @@ leaf fn 30 "\x01bit-and"
 leaf fn 31 "vs.core/rt-lng-bits"
 leaf fn 32 "vs.core/num-add"
 leaf fn 33 "\x01unsigned-bit-shift-right"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/sio-write-expr" ["p__0" "offset-sym" "field-offset" "val-expr"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "type-hint" [9 :let "r__gdf1173954373_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1173954373_0"]]] [15 :let "type-class" [16 :let "r__gdf1173954373_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1173954373_1"]]] [22 :let "case__0" [23 :var "type-class"] [24 :if [25 :any "no-axiom vs.core/num-equals"] [26 :let "case__0'1" [27 :var "type-hint"] [28 :if [29 :let "or__0" [30 :any "no-axiom vs.core/num-equals"] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :any "no-axiom vs.core/num-equals"]]] [35 :any "no-axiom list"] [36 :if [37 :let "or__0'1" [38 :any "no-axiom vs.core/num-equals"] [39 :if [40 :var "or__0'1"] [41 :var "or__0'1"] [42 :any "no-axiom vs.core/num-equals"]]] [43 :any "no-axiom list"] [44 :if [45 :let "or__0'2" [46 :any "no-axiom vs.core/num-equals"] [47 :if [48 :var "or__0'2"] [49 :var "or__0'2"] [50 :any "no-axiom vs.core/num-equals"]]] [51 :any "no-axiom list"] [52 :if [53 :any "no-axiom vs.core/num-equals"] [54 :any "no-axiom list"] [55 :if [56 :any "no-axiom vs.core/num-equals"] [57 :any "no-axiom list"] [58 :any "no-axiom list"]]]]]]] [59 :any "no-axiom list"]]]]]]]]
+cost none :any 5
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

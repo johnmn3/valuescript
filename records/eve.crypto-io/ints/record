@@ -3,7 +3,7 @@ name eve.crypto-io/ints
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:27285a94991d51d159ea493a2a07d50eff06e30f75ca1889adb22b2da10ff97e 155
 module meta meta.wasm sha256:ab9c6c1e310d0ef6606e1721fb6cd43e475ff9656e36b8275569754a96367183 851 kind=0
-module fn fn.wasm sha256:36e0373d0c7f5627d6a4680020a2d5b339b2aa93e4c6a659e024abb33ef50f77 3557 kind=1 arity=66
+module fn fn.wasm sha256:d2dce9a52c94b31bba0a7e9a0ee9aea170d5a46037203c93f0eff73a24cc48c0 4583 kind=1 arity=66
 leaf meta 0 "eve.crypto-io/ints"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -55,15 +55,17 @@ leaf fn 29 "ex-info"
 leaf fn 30 "throw-error"
 leaf fn 31 "vs.core/rt-scope-open-mark"
 leaf fn 32 "transient"
-leaf fn 33 "vs.core/num-lt"
-leaf fn 34 "vs.core/num-inc"
-leaf fn 35 "vs.core/num-add"
-leaf fn 36 "vs.core/num-double"
-leaf fn 37 "aget"
-leaf fn 38 "vs.core/num-bnot"
-leaf fn 39 "conj!"
-leaf fn 40 "persistent!"
+leaf fn 33 "vs.core/num-add"
+leaf fn 34 "vs.core/num-double"
+leaf fn 35 "aget"
+leaf fn 36 "vs.core/num-bnot"
+leaf fn 37 "conj!"
+leaf fn 38 "persistent!"
+leaf fn 39 "vs.core/num-lt"
 inline eve.crypto-io/run
 inline eve.crypto-io/run-ints
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.crypto-io/ints" ["x" "where"] [1 :let "r" [2 :call "eve.crypto-io/run" [3 :var "x"] [4 :var "where"]] [5 :call "eve.crypto-io/run-ints" [6 :let "v__gdf1395006858_0" [7 :var "r"] [8 :let "i__gdf1395006858_0" [9 :const 0] [10 :let "r__gdf1395006858_0" [11 :any "no-axiom vs.core/rt-nth-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--nth--2"] [15 :var "r__gdf1395006858_0"]]]]] [16 :let "v__gdf1395006858_1" [17 :var "r"] [18 :let "i__gdf1395006858_1" [19 :const 1] [20 :let "r__gdf1395006858_1" [21 :any "no-axiom vs.core/rt-nth-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--nth--2"] [25 :var "r__gdf1395006858_1"]]]]] [26 :let "v__gdf1395006858_2" [27 :var "r"] [28 :let "i__gdf1395006858_2" [29 :const 2] [30 :let "r__gdf1395006858_2" [31 :any "no-axiom vs.core/rt-nth-door"] [32 :if [33 :any "no-axiom vs.core/rt-same?"] [34 :any "no-axiom vs.core/prog--nth--2"] [35 :var "r__gdf1395006858_2"]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

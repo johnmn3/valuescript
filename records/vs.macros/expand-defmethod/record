@@ -4,5 +4,8 @@ source src/vs/macros.vs
 span sha256:c95012b6d7fb4f366503397cb56c09016373075325d1157e13ac5a7bbc095698 90
 module fn fn.wasm sha256:da94c8c6ec498747611a5bf674ed5cb735d7cb96dc6abd6b5eb1419001c86e6c 359 kind=1
 leaf fn 0 "vs.macros/defmethod-core"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/expand-defmethod" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

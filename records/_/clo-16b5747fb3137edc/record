@@ -2,14 +2,13 @@ vs-record 1
 name clo-16b5747fb3137edc
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:4d5985ff110102ce009fda067680841b0c16baf52459120ffcbd3ca86b7b340c 1420
-module clo-16b5747fb3137edc clo-16b5747fb3137edc.wasm sha256:5d8bd003464723068e4235cedbd9bbcf0851e1f71c5b4149df9ff4c50abb0e6d 1086 kind=1 cid=clo-16b5747fb3137edc capc=1 argc=1 arity=66
+module clo-16b5747fb3137edc clo-16b5747fb3137edc.wasm sha256:ebc60ceb8cd6b31c660e70989c1c5f50bcd6796644c4c755a35f0fa1b8081fba 793 kind=1 cid=clo-16b5747fb3137edc capc=1 argc=1 arity=66
 leaf clo-16b5747fb3137edc 0 "vs.core/rt-lng-bits"
-leaf clo-16b5747fb3137edc 1 "vs.core/num-mul"
-leaf clo-16b5747fb3137edc 2 "vs.core/rt-get-door"
-leaf clo-16b5747fb3137edc 3 "vs.core/prog--get--3"
-leaf clo-16b5747fb3137edc 4 "\x02:capacity"
-leaf clo-16b5747fb3137edc 5 "cons"
-leaf clo-16b5747fb3137edc 6 "seq-rest"
-leaf clo-16b5747fb3137edc 7 "eve.deftype-proto.alloc/init-jvm-heap-slab!"
+leaf clo-16b5747fb3137edc 1 "vs.core/rt-get-door"
+leaf clo-16b5747fb3137edc 2 "vs.core/prog--get--3"
+leaf clo-16b5747fb3137edc 3 "\x02:capacity"
+leaf clo-16b5747fb3137edc 4 "cons"
+leaf clo-16b5747fb3137edc 5 "seq-rest"
+leaf clo-16b5747fb3137edc 6 "eve.deftype-proto.alloc/init-jvm-heap-slab!"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

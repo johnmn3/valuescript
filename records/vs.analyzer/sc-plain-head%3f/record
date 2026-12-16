@@ -14,5 +14,8 @@ leaf fn 7 "cond"
 leaf fn 8 "let"
 leaf fn 9 "let*"
 inline vs.analyzer/zh-core?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/sc-plain-head?" ["x" "locals" "ns"] [1 :let "or__0" [2 :call "vs.analyzer/zh-core?" [3 :var "x"] [4 :const :other] [5 :var "locals"] [6 :var "ns"]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :call "vs.analyzer/zh-core?" [12 :var "x"] [13 :const :other] [14 :var "locals"] [15 :var "ns"]] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :call "vs.analyzer/zh-core?" [21 :var "x"] [22 :const :other] [23 :var "locals"] [24 :var "ns"]] [25 :if [26 :var "or__2"] [27 :var "or__2"] [28 :let "or__3" [29 :call "vs.analyzer/zh-core?" [30 :var "x"] [31 :const :other] [32 :var "locals"] [33 :var "ns"]] [34 :if [35 :var "or__3"] [36 :var "or__3"] [37 :let "or__4" [38 :call "vs.analyzer/zh-core?" [39 :var "x"] [40 :const :other] [41 :var "locals"] [42 :var "ns"]] [43 :if [44 :var "or__4"] [45 :var "or__4"] [46 :let "or__5" [47 :call "vs.analyzer/zh-core?" [48 :var "x"] [49 :const :other] [50 :var "locals"] [51 :var "ns"]] [52 :if [53 :var "or__5"] [54 :var "or__5"] [55 :call "vs.analyzer/zh-core?" [56 :var "x"] [57 :const :other] [58 :var "locals"] [59 :var "ns"]]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -3,7 +3,7 @@ name eve.encoding/read-f64-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2ed4929ca536371a3f788979c37a8046fecb7fdd13e0d7abaad821f0cc4e9aac 59
 module meta meta.wasm sha256:fde54ccb0c184fa4faa7910f62c2a5345f4a3d0de923ffe63241feed55a093cc 755 kind=0
-module fn fn.wasm sha256:21594ef8b3ac2b478f9e814864e91275fdf1e53d0e66e83cd37ffaab55f8a619 4543 kind=1 arity=66
+module fn fn.wasm sha256:6c3ec2ce48fb1ba9b79f9763d09caf5d1c971864b53ed6cb95532d15ffbdfdfa 4392 kind=1 arity=66
 leaf meta 0 "eve.encoding/read-f64-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,8 +33,10 @@ leaf fn 10 "vs.core/num-double"
 leaf fn 11 "aget"
 leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "mmap/u8!"
-leaf fn 14 "vs.core/num-inc"
-leaf fn 15 "mmap/f64"
+leaf fn 14 "mmap/f64"
 inline eve.encoding/bytes->cell
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/read-f64-le" ["b" "off"] [1 :call "mmap/f64" [2 :call "eve.encoding/bytes->cell" [3 :var "b"] [4 :var "off"] [5 :const 8]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

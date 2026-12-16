@@ -3,7 +3,7 @@ name eve.set/make-collision-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:93f7b31888efc91da8033970b8f775dbcc8cd3677c8174c540263a7411cd9971 576
 module meta meta.wasm sha256:cb98be766edefe736d3848abb65a584a0182c5f261d216cf3f431128250a93d9 841 kind=0
-module fn fn.wasm sha256:320db23f85d2ed51fba4cadd5eeae66ab935b1b5a92ec4e9cb48af5fae3f0f60 16304 kind=1 arity=67
+module fn fn.wasm sha256:694620645b21a551c00f959aa05e8ddac3ec7f462ad4d30faae11e2643f35b93 11729 kind=1 arity=67
 leaf meta 0 "eve.set/make-collision-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,20 +40,22 @@ leaf fn 14 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 15 "identity"
 leaf fn 16 "eve.set/NODE_TYPE_COLLISION"
 leaf fn 17 "vs.core/num-bnot"
-leaf fn 18 "vs.core/num-mul"
-leaf fn 19 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 22 "clo-6f67e109c27cd7f7"
-leaf fn 23 "mmap/i32"
-leaf fn 24 "mmap/u8!"
-leaf fn 25 "mmap/u16!"
-leaf fn 26 "vs.core/num-uint"
-leaf fn 27 "mmap/store-i32!"
-leaf fn 28 "mmap/i32!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 21 "clo-6f67e109c27cd7f7"
+leaf fn 22 "mmap/i32"
+leaf fn 23 "mmap/u8!"
+leaf fn 24 "mmap/u16!"
+leaf fn 25 "vs.core/num-uint"
+leaf fn 26 "mmap/store-i32!"
+leaf fn 27 "mmap/i32!"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/make-collision-node!" ["sio" "vh" "entries"] [1 :let "cnt" [2 :any "count-receiver"] [3 :let "vals-size" [4 :any "no-axiom reduce"] [5 :let "node-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :op "+" ["box" "box"] [9 :any "op var"] [10 :var "vals-size"]]] [11 :any "op do"]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -2,7 +2,10 @@ vs-record 1
 name vs.core/prog--vs-core--num-mulx--3
 source src/vs/core.vs
 span sha256:aedae320ec32904e358ed462c9b6a19f4830564bf579990e35aa383d545f5792 69
-module fn fn.wasm sha256:5e7b00e33db3ccb2e7f0d48c9c3e3f39da9562a4e3c5d333255542d84b8a4931 355 kind=1
+module fn fn.wasm sha256:6b62601965621e5ec561ae6367f1e8508f667ccd19c60fa794cba741390c8d94 371 kind=1
 leaf fn 0 "vs.core/num-mulx"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--vs-core--num-mulx--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/num-mulx"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

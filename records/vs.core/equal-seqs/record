@@ -15,5 +15,8 @@ leaf fn 8 "aget"
 leaf fn 9 "vs.core/vs-equal"
 inline vs.core/seq-count
 inline vs.core/seq-nth
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/equal-seqs" ["a" "b" "tba" "tbb"] [1 :let "ca" [2 :any "no-axiom vs.core/seq-count"] [3 :if [4 :any "no-axiom not="] [5 :const :other] [6 :let "la" [7 :if [8 :any "no-axiom ="] [9 :const nil] [10 :any "no-axiom vs.core/__vs-listSeqArm"]] [11 :let "lb" [12 :if [13 :any "no-axiom ="] [14 :const nil] [15 :any "no-axiom vs.core/__vs-listSeqArm"]] [16 :loop [["i" [17 :const 0]] ["ok" [18 :const :other]]] [19 :if [20 :any "no-axiom >="] [21 :var "ok"] [22 :if [23 :any "no-axiom vs.core/vs-equal"] [24 :recur [25 :any "no-axiom +"] [26 :var "ok"]] [27 :recur [28 :var "ca"] [29 :const :other]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

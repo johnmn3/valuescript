@@ -4,7 +4,6 @@ count
 inc
 nth
 str
-vs.core/rt-drop-own
 vs.jit-wasm/w5-emit-raw-instance
 vs.jit-wasm/w5-typed-def-qn
 vs.jit-wasm/w5-typed-note!

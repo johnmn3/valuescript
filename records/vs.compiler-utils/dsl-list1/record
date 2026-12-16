@@ -4,5 +4,8 @@ source src/vs/compiler_utils.vs
 span sha256:f973500903c744b126906156bfbf66cf476720b078f438e82b41448d7a695861 641
 module fn fn.wasm sha256:50207d4ed861b1f1fb71a569fdaa08bdfca23ac579340d57c505f45430ab973d 348 kind=1
 leaf fn 0 "vs.core/rt-flist1"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.compiler-utils/dsl-list1" ["a"] [1 :any "no-axiom vs.core/rt-flist1"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

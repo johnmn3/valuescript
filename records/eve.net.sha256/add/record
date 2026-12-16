@@ -3,7 +3,7 @@ name eve.net.sha256/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
 order 1
-module fn fn.wasm sha256:a6606b6fba7f358caa9f9398733aabc182dd0ed8bef8296b52298403ef200e0b 7672 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:e4fe7a5b1141db7090fc5409f15c99bad7063ff4f0309e94368ca2b1ae0b8c6d 6799 kind=1 arity=65 rest=1
 leaf fn 0 "reduce"
 leaf fn 1 "vs.core/rt-var-of"
 leaf fn 2 "deref"
@@ -24,21 +24,22 @@ leaf fn 16 "vs.core/rt-nth-door"
 leaf fn 17 "vs.core/prog--nth--2"
 leaf fn 18 "vs.core/num-int?"
 leaf fn 19 "vs.core/num-long"
-leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "identity"
-leaf fn 22 "vs.core/rt-range-parts"
-leaf fn 23 "vs.core/num-mul"
-leaf fn 24 "vector?"
-leaf fn 25 "nth"
-leaf fn 26 "vs.core/rt-kroot?"
-leaf fn 27 "vs.core/rt-klist?"
-leaf fn 28 "vs.core/rt-lix"
-leaf fn 29 "vs.core/rt-seqkind"
-leaf fn 30 "vs.core/rt-seqat"
-leaf fn 31 "seq"
-leaf fn 32 "first"
-leaf fn 33 "next"
-leaf fn 34 "eve.net.u64/TWO32"
-leaf fn 35 "vs.core/num-mod"
+leaf fn 20 "identity"
+leaf fn 21 "vs.core/rt-range-parts"
+leaf fn 22 "vector?"
+leaf fn 23 "nth"
+leaf fn 24 "vs.core/rt-kroot?"
+leaf fn 25 "vs.core/rt-klist?"
+leaf fn 26 "vs.core/rt-lix"
+leaf fn 27 "vs.core/rt-seqkind"
+leaf fn 28 "vs.core/rt-seqat"
+leaf fn 29 "seq"
+leaf fn 30 "first"
+leaf fn 31 "next"
+leaf fn 32 "eve.net.u64/TWO32"
+leaf fn 33 "vs.core/num-mod"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.sha256/add" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -3,7 +3,7 @@ name eve.net.bytes/all-zero?
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:bea3f11a8e46b1a00d124f545a226d6cf6bee44fd6fce93068c2116794800b07 163
 module meta meta.wasm sha256:f8f42999f50397c41a322510d8db31b6532c8fcc242c3201b01cac6a9289b5a7 818 kind=0
-module fn fn.wasm sha256:13cba86d28aa254d191ad45773daf6fb0e5d9890319a72e727b382186f4a8055 2116 kind=1 arity=65
+module fn fn.wasm sha256:418cbad857af7afb93da7365669dd92641959b354e5fa18f944bcb6ecb87496d 2475 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/all-zero?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,10 +47,12 @@ leaf fn 22 "\x02:where"
 leaf fn 23 "vs.core/rt-kvmap-own"
 leaf fn 24 "\x02:ubyte"
 leaf fn 25 "vs.core/rt-lng-bits"
-leaf fn 26 "vs.core/num-ge"
-leaf fn 27 "vs.core/num-zero?"
-leaf fn 28 "vs.core/num-inc"
+leaf fn 26 "vs.core/num-zero?"
+leaf fn 27 "vs.core/num-ge"
 inline eve.net.bytes/bcount
 inline eve.net.bytes/ub
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/all-zero?" ["b"] [1 :let "n" [2 :call "eve.net.bytes/bcount" [3 :var "b"]] [4 :let "ub" [5 :call "eve.net.bytes/ub"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom vs.core/num-ge"] [10 :const :other] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :recur [14 :op "inc" ["raw"] [15 :var "i"]]] [16 :const :other]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

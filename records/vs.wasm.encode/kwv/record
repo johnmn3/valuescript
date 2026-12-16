@@ -5,5 +5,8 @@ span sha256:98bb463876f2128c0574b657d970526d236182be95c9ba6a9cb131b3b5c7011a 67
 module fn fn.wasm sha256:1747a627f2954a1bcbafe2435f657c0a100bc56e21d7bb99c47004ab8f454b4c 464 kind=1
 leaf fn 0 "vs.core/rt-kwblk?"
 leaf fn 1 "vs.core/rt-kw-text"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/kwv" ["t"] [1 :if [2 :any "no-axiom vs.core/rt-kwblk?"] [3 :any "no-axiom vs.core/rt-kw-text"] [4 :var "t"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

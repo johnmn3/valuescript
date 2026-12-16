@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/node-bytes-equal?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:9ecfc7659232cf8a90aade3358b67eb809326503a93e93ad4615c9fab1a8eea7 634
 module meta meta.wasm sha256:439c6a1c9972343780b7c8a7ecf11267c75d5d9a4339c8181e057013493d7a6c 1147 kind=0
-module fn fn.wasm sha256:0db963cd9229b78a069b5a9bf6607ad1b114e4542a40150fc6a354bed46bf199 14364 kind=1 arity=68
+module fn fn.wasm sha256:3c0c6cbe0c07079d594eff3a24b7f4ac57f2ebec9c0a0d868009affd7e4ec13b 14240 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.alloc/node-bytes-equal?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,31 +44,32 @@ leaf fn 12 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "\x02:vs-lay--1267614709"
 leaf fn 15 "\x02:regions"
-leaf fn 16 "vs.core/num-int"
-leaf fn 17 "aget"
-leaf fn 18 "eve.mem/IHeapBytes--vs-t--heap-bytes"
-leaf fn 19 "vs.core/rt-ptc-call1"
-leaf fn 20 "number?"
-leaf fn 21 "vs.core/num-mul"
-leaf fn 22 "vs.core/num-add"
-leaf fn 23 "alength"
-leaf fn 24 "vs.core/rt-scope-open-mark"
-leaf fn 25 "vs.core/num-ge"
-leaf fn 26 "vs.core/num-inc"
-leaf fn 27 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 28 "=="
-leaf fn 29 "vs.core/num-double"
-leaf fn 30 "vs.core/num-not-equals"
-leaf fn 31 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 32 "\x02:data-offsets"
-leaf fn 33 "\x02:block-sizes"
-leaf fn 34 "vs.core/num-ulong"
-leaf fn 35 "vs.core/num-long"
-leaf fn 36 "mmap/i32"
-leaf fn 37 "mmap/u8"
+leaf fn 16 "aget"
+leaf fn 17 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf fn 18 "vs.core/rt-ptc-call1"
+leaf fn 19 "number?"
+leaf fn 20 "alength"
+leaf fn 21 "vs.core/rt-scope-open-mark"
+leaf fn 22 "vs.core/num-ge"
+leaf fn 23 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 24 "=="
+leaf fn 25 "vs.core/num-double"
+leaf fn 26 "vs.core/num-not-equals"
+leaf fn 27 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 28 "\x02:data-offsets"
+leaf fn 29 "\x02:block-sizes"
+leaf fn 30 "vs.core/num-mul"
+leaf fn 31 "vs.core/num-add"
+leaf fn 32 "vs.core/num-ulong"
+leaf fn 33 "vs.core/num-long"
+leaf fn 34 "mmap/i32"
+leaf fn 35 "mmap/u8"
 inline eve.deftype-proto.alloc/node-at
 inline eve.deftype-proto.alloc/node-ctx*
 inline eve.deftype-proto.alloc/node-heap-bytes
 inline eve.slab-io/bytes-equal-at?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/node-bytes-equal?" ["sio" "slab-off" "field-off" "b"] [1 :loop [["sio'1" [2 :var "sio"]] ["slab-off'1" [3 :any "no-axiom vs.core/num-long"]] ["field-off'1" [4 :any "no-axiom vs.core/num-long"]] ["b'1" [5 :var "b"]]] [6 :let "ctx" [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :var "sio'1"] [10 :call "eve.deftype-proto.alloc/node-ctx*" [11 :var "sio'1"]]] [12 :let "arr" [13 :if [14 :var "ctx"] [15 :call "eve.deftype-proto.alloc/node-heap-bytes" [16 :var "ctx"] [17 :var "slab-off'1"]] [18 :const nil]] [19 :if [20 :any "no-axiom nil?"] [21 :call "eve.slab-io/bytes-equal-at?" [22 :var "sio'1"] [23 :var "slab-off'1"] [24 :var "field-off'1"] [25 :var "b'1"]] [26 :let "a" [27 :var "arr"] [28 :let "b'2" [29 :var "b'1"] [30 :let "n" [31 :any "no-axiom clojure.core/alength"] [32 :let "i0" [33 :call "eve.deftype-proto.alloc/node-at" [34 :var "ctx"] [35 :var "slab-off'1"] [36 :var "field-off'1"]] [37 :loop [["j" [38 :const 0]]] [39 :if [40 :any "no-axiom =="] [41 :const :other] [42 :if [43 :any "no-axiom =="] [44 :recur [45 :op "inc" ["raw"] [46 :var "j"]]] [47 :const :other]]]]]]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

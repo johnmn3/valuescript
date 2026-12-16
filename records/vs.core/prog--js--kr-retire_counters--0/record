@@ -6,5 +6,8 @@ module fn fn.wasm sha256:a771c83e2337ab9b148a3c252c069dbd351b8931e2627b27ddeb0e3
 leaf fn 0 "vs.core/rt-kstat-epoch"
 leaf fn 1 "vs.core/rt-kstat-at"
 leaf fn 2 "vs.core/rt-kstat-free"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--js--kr-retire_counters--0" [] [1 :let "s" [2 :any "no-axiom vs.core/rt-kstat-epoch"] [3 :let "v" [4 :any "vector-items"] [5 :any "op do"]]]]
+cost none :any 2
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -8,5 +8,8 @@ leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/par-light-form?"
 leaf fn 3 "vs.macros/add-binding-locals"
 inline vs.analyzer/par-light-kids?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/par-light-let?" ["f" "locals" "ns"] [1 :let "b" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :const :other] [10 :any "no-axiom form-vector?"]] [11 :let "nb" [12 :any "no-axiom form-count"] [13 :loop [["i" [14 :const 0]] ["l" [15 :var "locals"]]] [16 :if [17 :any "no-axiom <"] [18 :if [19 :call "vs.analyzer/par-light-form?" [20 :any "no-axiom form-nth"] [21 :var "l"] [22 :var "ns"]] [23 :recur [24 :any "no-axiom +"] [25 :call "vs.macros/add-binding-locals" [26 :any "no-axiom form-nth"] [27 :var "l"]]] [28 :const :other]] [29 :call "vs.analyzer/par-light-kids?" [30 :var "f"] [31 :const 2] [32 :var "l"] [33 :var "ns"]]]]] [34 :const :other]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

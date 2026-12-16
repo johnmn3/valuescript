@@ -2,7 +2,7 @@ vs-record 1
 name clo-c3c111b38ae2660e
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-module clo-c3c111b38ae2660e clo-c3c111b38ae2660e.wasm sha256:a00a1a035c00919674cd7d88e587d0e706c1140b814ce18cfe0eec313c5f003c 4582 kind=1 cid=clo-c3c111b38ae2660e capc=0 argc=1 arity=65
+module clo-c3c111b38ae2660e clo-c3c111b38ae2660e.wasm sha256:8da71361fdaa1ca18137bf497bcf6a4f34952c579bf272e4800f9c298eacdfe0 3898 kind=1 cid=clo-c3c111b38ae2660e capc=0 argc=1 arity=65
 leaf clo-c3c111b38ae2660e 0 "\x02:ctx"
 leaf clo-c3c111b38ae2660e 1 "vs.core/prog-h-raw-get"
 leaf clo-c3c111b38ae2660e 2 "\x02:off"
@@ -12,17 +12,14 @@ leaf clo-c3c111b38ae2660e 5 "vs.core/rt-slot-ref"
 leaf clo-c3c111b38ae2660e 6 "\x02:b"
 leaf clo-c3c111b38ae2660e 7 "vs.core/rt-field"
 leaf clo-c3c111b38ae2660e 8 "vs.core/rt-lng-bits"
-leaf clo-c3c111b38ae2660e 9 "vs.core/num-inc"
-leaf clo-c3c111b38ae2660e 10 "binary-ubyte"
-leaf clo-c3c111b38ae2660e 11 "vs.core/num-lt"
-leaf clo-c3c111b38ae2660e 12 "vs.core/num-bnot"
-leaf clo-c3c111b38ae2660e 13 "vs.core/num-add"
-leaf clo-c3c111b38ae2660e 14 "nth"
-leaf clo-c3c111b38ae2660e 15 "\x02:wide?"
-leaf clo-c3c111b38ae2660e 16 "vs.core/num-ulong"
-leaf clo-c3c111b38ae2660e 17 "identity"
-leaf clo-c3c111b38ae2660e 18 "vs.core/rt-vec-lit"
-leaf clo-c3c111b38ae2660e 19 "first"
-leaf clo-c3c111b38ae2660e 20 "vs.core/num-int"
+leaf clo-c3c111b38ae2660e 9 "binary-ubyte"
+leaf clo-c3c111b38ae2660e 10 "vs.core/num-lt"
+leaf clo-c3c111b38ae2660e 11 "vs.core/num-bnot"
+leaf clo-c3c111b38ae2660e 12 "nth"
+leaf clo-c3c111b38ae2660e 13 "\x02:wide?"
+leaf clo-c3c111b38ae2660e 14 "identity"
+leaf clo-c3c111b38ae2660e 15 "vs.core/rt-vec-lit"
+leaf clo-c3c111b38ae2660e 16 "first"
+leaf clo-c3c111b38ae2660e 17 "vs.core/num-int"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

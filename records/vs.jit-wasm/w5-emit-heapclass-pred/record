@@ -4,5 +4,8 @@ source src/vs/jit_wasm.vs
 span sha256:3189424f5da332cb63961fd178e930fa88ebdba85567ee9114f8fec0abee114e 90
 module fn fn.wasm sha256:e4d559a2d73135c27f6381aa8aef01cadbb3df7be36a2344a1649f2691e86d0e 389 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-heapclass-pred-x"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-heapclass-pred" ["mb" "node" "env"] [1 :call "vs.jit-wasm/w5-emit-heapclass-pred-x" [2 :var "mb"] [3 :var "node"] [4 :var "env"] [5 :const :other]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

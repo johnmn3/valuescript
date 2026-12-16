@@ -12,5 +12,8 @@ leaf fn 5 "vs.jit-wasm/w5-env-get"
 leaf fn 6 "vs.jit-wasm/w5-rung-dd-fold-mt"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-t1-carry-mt-j
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rung-fold-mt" ["node" "argc" "env"] [1 :let "r" [2 :loop [["i" [3 :const 0]] ["r'1" [4 :const 242]]] [5 :if [6 :any "no-axiom <"] [7 :let "c" [8 :call "vs.jit-wasm/w5-rung-mt" [9 :call "vs.jit-wasm/call-arg" [10 :var "node"] [11 :var "i"]] [12 :var "env"]] [13 :if [14 :any "no-axiom <"] [15 :const -1] [16 :recur [17 :any "no-axiom inc"] [18 :if [19 :any "no-axiom ="] [20 :const 243] [21 :var "r'1"]]]]] [22 :var "r'1"]]] [23 :if [24 :any "no-axiom <"] [25 :let "j" [26 :call "vs.jit-wasm/w5-t1-door-j" [27 :var "node"] [28 :var "env"]] [29 :if [30 :any "no-axiom >="] [31 :call "vs.jit-wasm/w5-t1-carry-mt-j" [32 :var "env"] [33 :var "j"]] [34 :call "vs.jit-wasm/w5-rung-dd-fold-mt" [35 :var "node"] [36 :var "argc"] [37 :var "env"]]]] [38 :var "r"]]]]
+cost none :any 6
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

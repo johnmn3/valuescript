@@ -11,5 +11,8 @@ leaf fn 4 "vs.cost.infer/v-cat"
 leaf fn 5 "\x02:let"
 leaf fn 6 "values-not-equal"
 leaf fn 7 "vs.core/rt-vec-lit"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/tails" ["nm" "n"] [1 :let "vec__0" [2 :var "n"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "c" [12 :any "no-axiom clojure.core/nth"] [13 :let "case__0" [14 :var "k"] [15 :if [16 :any "no-axiom ="] [17 :let "x" [18 :call "vs.cost.infer/tails" [19 :var "nm"] [20 :var "b"]] [21 :let "y" [22 :call "vs.cost.infer/tails" [23 :var "nm"] [24 :var "c"]] [25 :if [26 :let "and__0" [27 :var "x"] [28 :if [29 :var "and__0"] [30 :var "y"] [31 :var "and__0"]]] [32 :call "vs.cost.infer/v-cat" [33 :var "x"] [34 :var "y"]] [35 :const nil]]]] [36 :if [37 :any "no-axiom ="] [38 :if [39 :any "no-axiom not="] [40 :call "vs.cost.infer/tails" [41 :var "nm"] [42 :var "c"]] [43 :const nil]] [44 :any "vector-items"]]]]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

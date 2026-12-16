@@ -1959,9 +1959,10 @@
             ;; U7 §2.2: a claimed definition's certificate (nil where no claim can be), on its var as :vs.cost/cert
             cert (if (user-def-meta? ns) (cost-def-cert qualified name-sym dmeta ns dnode init) nil)
             _sg (if (user-def-meta? ns) (cost-sigma-note! qualified cert) nil)   ;; U7 §7 Q1: a σ bound meters the module
-            vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)]
+            vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)
+            _rc (cost-record-note! qualified dnode init ns cert)]   ;; U7 §3 step 6: a minting session's record certificate, every namespace
         (if (not (user-def-meta? ns))
-          (do (cost-record-note! qualified dnode init ns) dnode)   ;; U7 §3 step 6: a minting session's record certificate
+          dnode
           ;; (do <def> (vs.core/prog-h-def-meta! (var name) <meta>)), or (do <def> (vs.core/prog-h-def-var! (var name)))
           ;; for a def with no metadata of its own: the var takes its metadata and the def answers it, as Clojure's does
           ;; wherever it stands (MEASURED before: `(var? (def one 1))` in a deftest body — a top-level form — was false,
@@ -29422,11 +29423,13 @@
 (declare ty-gen ty-gen-call ty-solve! ty-zonk ty-tmap ty-apply-fn! ty-final-text ty-self-call form-count-or-0 ty-in-str? ty-sccs ty-gz-unmade?)
 
 (def ty-armed (atom false))
+(def cost-cert-mint (atom false))   ;; U7 §3 step 6: a `certs` session (boot.vs, eve-mint's) — ty-arm! 2
 (def ty-mode (atom 0))        ;; VS_TYPES read once: 0 unread · 1 off ("0") · 2 on
 (def ty-trace-mode (atom 0))  ;; VS_TYPES_TRACE read once: 0 unread · 1 off · 2 on ("1")
-(defn ty-arm! [on]   ;; THE SESSION arms inference (§2.5); a test passes true / false, the session 1
+(defn ty-arm! [on]   ;; THE SESSION arms inference (§2.5); a test passes true / false, the session 1, a `certs` session 2
   (let [b (if (nil? on) false (if (= on false) false (if (= on 0) false true)))]
     (reset! ty-armed b)
+    (reset! cost-cert-mint (= on 2))
     (if b 1 0)))
 ;; ON by default; VS_TYPES=0 turns it off. It shipped off from 29185682d88 (John 2026-12-15, "Ship it off": jit_wasm.vs's
 ;; first 500 forms took 881 s on against 47 s off on pair f4844467aedb4fbc, vs.jit-wasm/w5-rung-test? 558 s of it) until
@@ -31936,9 +31939,12 @@
       (when (not (deref ty-memo-on)) (reset! ty-def-seq 0))   ;; cost-typed-core's own call is not the root's
       n)))
 
+(declare cost-pending-flush!)
 (defn ty-infer-root! [node nsc]   ;; §2.3: infer one analyzed root into the session env -> the count summarized (0 when off)
   (if (ty-on?)
-    (try (ty-infer-root-now! node nsc) (catch Throwable e 0))
+    (let [c (try (ty-infer-root-now! node nsc) (catch Throwable e 0))]
+      (cost-pending-flush! node nsc)   ;; U7 §3 step 6: the root's definitions' record certificates, from this inference's frames
+      c)
     0))
 
 (defn ty-install! [name text]   ;; §2.3: a summary read from the bundle, not re-inferred
@@ -32179,7 +32185,7 @@
     (reset! ty-env env0) (reset! ty-order ord0) (reset! ty-frames fr0) (reset! ty-order-in in0) (reset! ty-ver v0)
     core))
 (defn cost-def-cert [qualified name-sym dmeta ns dnode init]   ;; -> certificate text or nil; throws the refusal (§2.2)
-  (reset! ty-memo nil)   ;; every def passes here or through cost-record-note!: a memo is only ever the def now being analyzed
+  (reset! ty-memo nil)   ;; a user namespace's def passes here first, any other through cost-record-note!: a memo is only ever the def now being analyzed
   (reset! ty-def-seq (+ (deref ty-def-seq) 1))
   (if (cost-wants-cert? name-sym dmeta ns)
     (let [mf (reader-symbol-meta-form name-sym) nm (vs.analyzer-scope/nsc-meta ns)]
@@ -32220,19 +32226,56 @@
 ;; confirmed against 29185682d88, 9:36 AM ET). With inference on, the record's core carries unit 1's facts
 ;; (cost-typed-core); with it off, the core carries none and no solver runs: every receiver reads :any (§2.10 row 5)
 ;; and a bound that needs a typed receiver is absent, never wrong.
+;; Every namespace (2026-12-15): the note ran only for a lang namespace's definition, so eve's closure (user namespaces,
+;; minted by vs build eve-mint) wrote no `cost v1` line into any of its records — MEASURED on the base 40a0bda9b5e: eve.*
+;; 5,613 records, none with one. A claimed definition's record carries the certificate its claim was proved by
+;; (cost-def-cert's, claim lines included), so gate 22 re-checks the claim from the record (§2.9); an unclaimed one's
+;; carries record-certificate's. No definition is inferred twice for its certificate.
+;; Only where the repository's records are written (C, 2:25 PM ET 2026-12-15: "a user namespace's unclaimed definition
+;; gets record-certificate only in a session that writes records (the mint / eve-mint sessions), never in vs run / vs
+;; -e; a claimed definition keeps its proof everywhere"): a user namespace's unclaimed definition is inferred only in a
+;; `certs` session (boot.vs's word; vs build eve-mint passes it, toolchain/vs-build.vs), which arms ty-arm! with 2 —
+;; cost-cert-mint. `library` alone is no such signal: vs run's harvest (src/vs/main/run.vs inc-harvest!) is a
+;; `macros library` session too, writing the run cache's records, and vs run's whole-file compile (`lazy macros`,
+;; src/vs/main/build.vs) is a minting session that writes none; neither pays an inference per definition. vs -e runs
+;; in no session (ty-armed false). A lang namespace's definition is noted in every minting session, as before.
 (def cost-cert-rows (atom []))
 (defn cost-minting? [] (if (deref ty-armed) (not (true? (vs.wasm.backend/__vs-session-exec?))) false))
-(defn cost-record-core [qualified dnode init ns]   ;; the record certificate's core: typed when inference is on, else untyped
-  (if (ty-on?) (cost-typed-core qualified dnode init ns) (try (cost-core-of qualified init) (catch Throwable e nil))))
-(defn cost-record-note! [qualified dnode init ns]   ;; -> nil; never throws (record-certificate catches, cost-record-core too)
-  (reset! ty-memo nil)
-  (reset! ty-def-seq (+ (deref ty-def-seq) 1))
-  (when (cost-minting?)
-    (let [t (vs.cost.infer/record-certificate qualified (cost-record-core qualified dnode init ns))]
-      (when (some? t)
-        (let [rs (vs.cost.infer/cert-rows qualified t)]
-          (loop [i 0 a (deref cost-cert-rows)]
-            (if (< i (count rs)) (recur (+ i 1) (conj a (nth rs i))) (reset! cost-cert-rows a)))))))
+(def cost-pending (atom []))   ;; [qualified init] per unclaimed definition whose record certificate waits for its root's inference
+(defn cost-note-cert! [qualified t]   ;; a certificate text's dump rows onto cost-cert-rows; nil t notes nothing
+  (when (some? t)
+    (let [rs (vs.cost.infer/cert-rows qualified t)]
+      (loop [i 0 a (deref cost-cert-rows)]
+        (if (< i (count rs)) (recur (+ i 1) (conj a (nth rs i))) (reset! cost-cert-rows a)))))
+  nil)
+(defn cost-root-names [node nsc]   ;; the qualified names the root defines (ty-root-defs, as ty-infer-root-now! names them)
+  (let [ds (ty-root-defs node [])]
+    (loop [i 0 a []] (if (< i (count ds)) (recur (+ i 1) (conj a (ty-qualify (.-name (nth ds i)) nsc))) a))))
+(defn cost-pending-flush! [node nsc]   ;; after the root's own inference: each pending definition of this root, its core typed
+  (let [ps (deref cost-pending) nm (cost-root-names node nsc)]   ;; by the frames that inference left; a pending name the root
+    (reset! cost-pending [])                                       ;; does not define (its form failed in stage 2) is dropped
+    (loop [i 0]
+      (when (< i (count ps))
+        (let [q (nth (nth ps i) 0)]
+          (when (ty-in? nm q)
+            (cost-note-cert! q (vs.cost.infer/record-certificate q (try (cost-core-of q (nth (nth ps i) 1)) (catch Throwable e nil))))))
+        (recur (+ i 1))))
+    nil))
+(defn cost-record-wanted? [user? cert]   ;; -> does a minting session note this definition's record certificate? (§3 step 6)
+  (if (string? cert) true (if user? (true? (deref cost-cert-mint)) true)))   ;; claimed: its proof, no inference · lang: always
+(defn cost-record-note! [qualified dnode init ns cert]   ;; -> nil; never throws (record-certificate catches, cost-core-of's try)
+  ;; THE MEMO (ty-memo, ty-def-seq): every def's analysis begins by dropping the memo and counting itself, once. A user
+  ;; namespace's def did both in cost-def-cert, which runs before this and may have left this def's memo; any other does
+  ;; them here.
+  (when (not (user-def-meta? ns))
+    (reset! ty-memo nil)
+    (reset! ty-def-seq (+ (deref ty-def-seq) 1)))
+  (when (if (cost-minting?) (cost-record-wanted? (user-def-meta? ns) cert) false)   ;; cert: a claimed definition's (cost-def-cert), else nil
+    (cond (string? cert) (cost-note-cert! qualified cert)
+          ;; inference on: the definition is inferred once, by its root's own inference after stage 2 (ty-infer-root!),
+          ;; and its certificate is taken there (cost-pending-flush!) — not inferred here as well (fix 2)
+          (ty-on?) (reset! cost-pending (conj (deref cost-pending) [qualified init]))
+          :else (cost-note-cert! qualified (vs.cost.infer/record-certificate qualified (try (cost-core-of qualified init) (catch Throwable e nil))))))
   nil)
 (defn cost-dump-onto [rows]   ;; ty-dump-rows' rows, then every record certificate's, in the order they were noted
   (let [cr (deref cost-cert-rows)]

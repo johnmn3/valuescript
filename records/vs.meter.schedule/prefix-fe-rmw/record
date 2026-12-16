@@ -2,49 +2,52 @@ vs-record 1
 name vs.meter.schedule/prefix-fe-rmw
 source src/vs/meter/schedule.vs
 span sha256:3c20f89b917c29c985dde5b91e82d03747213e977385d10477189d8fdcdfafc7 208
-module value value.wasm sha256:c654692f371f7bfa0ecaf942e224e1fad5f07698286e7bb826906f4f1494ccbe 526 kind=2
-module clo-fb003acb20f3d784 clo-fb003acb20f3d784.wasm sha256:1d43f423144f830efe9421421c6612d3cb07468b2ef65361f55f629d4aca344f 447 kind=1 cid=clo-fb003acb20f3d784 capc=0 argc=1
-module clo-9c1f2b971e35a444 clo-9c1f2b971e35a444.wasm sha256:0544559454e5805e6f2adb500b065e83934dd31ad306ec478dfe163f0047c07c 928 kind=1 cid=clo-9c1f2b971e35a444 capc=1 argc=0
-module clo-10fc7bc54c943c7b clo-10fc7bc54c943c7b.wasm sha256:1455de7aff1d3e14c7cd5a9867fc03e59e6ae10d8ab544356bf82dbf61a4d27f 421 kind=1 cid=clo-10fc7bc54c943c7b capc=1 argc=1
-module clo-e6db40080da22ec9 clo-e6db40080da22ec9.wasm sha256:da8ec5894eb466d427a38152e72401ed9494bb07fb15db38e6a6c6921122ab6a 1583 kind=1 cid=clo-e6db40080da22ec9 capc=2 argc=0
-leaf value 0 "clo-fb003acb20f3d784"
+module value value.wasm sha256:c947268e5dbe154dc8f50f2f037e1edbc816d55d56fbc0c8877e621c928f9f87 526 kind=2
+module clo-f3f860a5f91fb3ca clo-f3f860a5f91fb3ca.wasm sha256:4180adab8cbcfb3c89b6773522c58188a541885db4a94cc58ebeb7354062847e 447 kind=1 cid=clo-f3f860a5f91fb3ca capc=0 argc=1
+module clo-0dd2be77f983dc97 clo-0dd2be77f983dc97.wasm sha256:6be02cb51e8f9e64b545ddf34b42a68008eff38e48fca92bbbe275e2e635ce2b 928 kind=1 cid=clo-0dd2be77f983dc97 capc=1 argc=0
+module clo-b02028ee7751ed8d clo-b02028ee7751ed8d.wasm sha256:51244b652a2c6412099fe00e4c4f91bf5961cdf72252ba5d4e2948f0892ceda4 421 kind=1 cid=clo-b02028ee7751ed8d capc=1 argc=1
+module clo-5f88c220e4589885 clo-5f88c220e4589885.wasm sha256:ca2cad7b502bf57e7bcb6c436d42da2d26ce62e79f3169f392a50b6daee6cb9c 1583 kind=1 cid=clo-5f88c220e4589885 capc=2 argc=0
+leaf value 0 "clo-f3f860a5f91fb3ca"
 leaf value 1 "vs.meter.schedule/rmw-ops"
 leaf value 2 "lookup-value"
 leaf value 3 "count"
 leaf value 4 "range"
 leaf value 5 "vec"
-leaf clo-fb003acb20f3d784 0 "clo-9c1f2b971e35a444"
-leaf clo-fb003acb20f3d784 1 "lazy-seq*"
-leaf clo-9c1f2b971e35a444 0 "seq"
-leaf clo-9c1f2b971e35a444 1 "first"
-leaf clo-9c1f2b971e35a444 2 "identity"
-leaf clo-9c1f2b971e35a444 3 "clo-10fc7bc54c943c7b"
-leaf clo-9c1f2b971e35a444 4 "vs.meter.schedule/rmw-shapes"
-leaf clo-9c1f2b971e35a444 5 "lookup-value"
-leaf clo-9c1f2b971e35a444 6 "count"
-leaf clo-9c1f2b971e35a444 7 "range"
-leaf clo-9c1f2b971e35a444 8 "rest"
-leaf clo-9c1f2b971e35a444 9 "clo-fb003acb20f3d784"
-leaf clo-9c1f2b971e35a444 10 "concat"
-leaf clo-10fc7bc54c943c7b 0 "clo-e6db40080da22ec9"
-leaf clo-10fc7bc54c943c7b 1 "lazy-seq*"
-leaf clo-e6db40080da22ec9 0 "seq"
-leaf clo-e6db40080da22ec9 1 "chunked-seq?"
-leaf clo-e6db40080da22ec9 2 "chunk-first"
-leaf clo-e6db40080da22ec9 3 "count"
-leaf clo-e6db40080da22ec9 4 "chunk-buffer"
-leaf clo-e6db40080da22ec9 5 "nth"
-leaf clo-e6db40080da22ec9 6 "vs.meter.schedule/rmw-shapes"
-leaf clo-e6db40080da22ec9 7 "lookup-value"
-leaf clo-e6db40080da22ec9 8 "vs.meter.schedule/rmw-ops"
-leaf clo-e6db40080da22ec9 9 "str"
-leaf clo-e6db40080da22ec9 10 "chunk-append"
-leaf clo-e6db40080da22ec9 11 "chunk"
-leaf clo-e6db40080da22ec9 12 "chunk-rest"
-leaf clo-e6db40080da22ec9 13 "clo-10fc7bc54c943c7b"
-leaf clo-e6db40080da22ec9 14 "chunk-cons"
-leaf clo-e6db40080da22ec9 15 "first"
-leaf clo-e6db40080da22ec9 16 "rest"
-leaf clo-e6db40080da22ec9 17 "cons"
+leaf clo-f3f860a5f91fb3ca 0 "clo-0dd2be77f983dc97"
+leaf clo-f3f860a5f91fb3ca 1 "lazy-seq*"
+leaf clo-0dd2be77f983dc97 0 "seq"
+leaf clo-0dd2be77f983dc97 1 "first"
+leaf clo-0dd2be77f983dc97 2 "identity"
+leaf clo-0dd2be77f983dc97 3 "clo-b02028ee7751ed8d"
+leaf clo-0dd2be77f983dc97 4 "vs.meter.schedule/rmw-shapes"
+leaf clo-0dd2be77f983dc97 5 "lookup-value"
+leaf clo-0dd2be77f983dc97 6 "count"
+leaf clo-0dd2be77f983dc97 7 "range"
+leaf clo-0dd2be77f983dc97 8 "rest"
+leaf clo-0dd2be77f983dc97 9 "clo-f3f860a5f91fb3ca"
+leaf clo-0dd2be77f983dc97 10 "concat"
+leaf clo-b02028ee7751ed8d 0 "clo-5f88c220e4589885"
+leaf clo-b02028ee7751ed8d 1 "lazy-seq*"
+leaf clo-5f88c220e4589885 0 "seq"
+leaf clo-5f88c220e4589885 1 "chunked-seq?"
+leaf clo-5f88c220e4589885 2 "chunk-first"
+leaf clo-5f88c220e4589885 3 "count"
+leaf clo-5f88c220e4589885 4 "chunk-buffer"
+leaf clo-5f88c220e4589885 5 "nth"
+leaf clo-5f88c220e4589885 6 "vs.meter.schedule/rmw-shapes"
+leaf clo-5f88c220e4589885 7 "lookup-value"
+leaf clo-5f88c220e4589885 8 "vs.meter.schedule/rmw-ops"
+leaf clo-5f88c220e4589885 9 "str"
+leaf clo-5f88c220e4589885 10 "chunk-append"
+leaf clo-5f88c220e4589885 11 "chunk"
+leaf clo-5f88c220e4589885 12 "chunk-rest"
+leaf clo-5f88c220e4589885 13 "clo-b02028ee7751ed8d"
+leaf clo-5f88c220e4589885 14 "chunk-cons"
+leaf clo-5f88c220e4589885 15 "first"
+leaf clo-5f88c220e4589885 16 "rest"
+leaf clo-5f88c220e4589885 17 "cons"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/prefix-fe-rmw" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

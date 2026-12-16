@@ -17,5 +17,8 @@ leaf clo-6f4a52eed405e83c 1 "vs.ir/__vs-anodeViewOf"
 leaf clo-f17aabac1e9274bf 0 "vs.ir/emit-catch-body"
 inline vs.ir/anode-view-or-self
 inline vs.ir/map-form
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/vs-emit-catches" ["catches"] [1 :if [2 :var "catches"] [3 :let "catches'1" [4 :call "vs.ir/map-form" [5 :var "catches"] [6 :fn []]] [7 :call "vs.ir/emit-catches-raw" [8 :var "catches'1"] [9 :call "vs.ir/map-form" [10 :var "catches'1"] [11 :fn []]]]] [12 :const nil]]]
+cost none :callee 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

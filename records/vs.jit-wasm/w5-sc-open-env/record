@@ -7,5 +7,8 @@ leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/w5-env-put"
 inline vs.jit-wasm/w5-sc-depth
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-sc-open-env" ["env"] [1 :call "vs.jit-wasm/w5-env-put" [2 :var "env"] [3 :any "no-axiom -"] [4 :const 1]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

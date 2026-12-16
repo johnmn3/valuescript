@@ -3,7 +3,7 @@ name eve.bin/line-next
 source vendor/eve/src/eve/bin.cljc
 span sha256:eb8d18c24d7aa051fe7c60ec7e07be204bd0d8ed55f0b9a60ff8833cfa9cbd02 231
 module meta meta.wasm sha256:228843da8422b8ddea2a7ba412cd95f41a8bac9294a07b95f0581d7f50b81c84 1120 kind=0
-module fn fn.wasm sha256:afe7cc26af38cf860c05a2f89d858d5f6174c1c9736a973cb1815a6c05b3a367 4543 kind=1 arity=67
+module fn fn.wasm sha256:f9aed1b0dbad7870cea90ca354ca280c57aeb4b5b3e5f74c6e74c1de99453609 3387 kind=1 arity=67
 leaf meta 0 "eve.bin/line-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,12 +31,11 @@ leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "=="
-leaf fn 5 "vs.core/num-inc"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "vs.core/num-ulong"
-leaf fn 8 "vs.core/num-long"
-leaf fn 9 "vs.core/num-double"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-double"
 inline eve.bin/u8-at
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/line-next" ["hb" "t" "lim"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

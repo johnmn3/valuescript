@@ -1,3 +1,4 @@
+<
 =
 assoc
 clojure.core/<
@@ -13,6 +14,7 @@ deref
 first
 get
 inc
+nil?
 not
 nth
 reduce
@@ -22,6 +24,7 @@ str
 subs
 vs.core/num-integer?
 vs.core/rt-kvmap-own
+vs.cost.infer/bind-name!
 vs.cost.infer/m-has?
 vs.cost.infer/non-num-type?
 vs.cost.infer/num-ops
@@ -31,6 +34,8 @@ vs.cost.infer/s-starts?
 vs.cost.infer/v-cat
 vs.cost.infer/v-fill
 vs.cost.infer/v-from
+vs.cost.infer/v-map
+vs.cost.infer/v-map2
 vs.cost.infer/v-of
 vs.cost.infer/v-some
 vs.cost.infer/vec-type?

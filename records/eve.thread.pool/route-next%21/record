@@ -56,5 +56,8 @@ leaf fn 31 "vs.core/rt-ptc-call1"
 leaf fn 32 "eve.thread.cell/route!"
 inline eve.thread.pool/desc-for!
 inline eve.thread.pool/next-member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/route-next!" ["p" "e"] [1 :let "to" [2 :call "eve.thread.pool/next-member" [3 :var "p"]] [4 :call "eve.thread.cell/route!" [5 :var "e"] [6 :var "to"] [7 :call "eve.thread.pool/desc-for!" [8 :var "p"] [9 :var "to"]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

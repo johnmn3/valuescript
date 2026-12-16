@@ -5,5 +5,8 @@ span sha256:e633eab51f6cf2c1f76148767906059932d1569fcb801b2b05395f400661a085 84
 module fn fn.wasm sha256:15e2f8e6b3e7f295ad59665b22fbe6edc288d24e41ac83eb338fffdf0cc7d0ba 486 kind=1
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/coll-node-first"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/carrier-first" ["cur"] [1 :if [2 :any "no-axiom vs.core/coll-node?"] [3 :any "no-axiom vs.core/coll-node-first"] [4 :const nil]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

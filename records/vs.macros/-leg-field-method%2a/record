@@ -16,5 +16,8 @@ leaf fn 9 "vs.form-runtime/makeList"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-make-list
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-leg-field-method*" ["names" "mut" "spec" "lay"] [1 :if [2 :call "vs.form-runtime/isVector" [3 :call "vs.macros/-fnth" [4 :var "spec"] [5 :const 1]]] [6 :call "vs.macros/-list-cons" [7 :call "vs.macros/-fnth" [8 :var "spec"] [9 :const 0]] [10 :call "vs.macros/-leg-field-arity-l" [11 :var "names"] [12 :var "mut"] [13 :call "vs.macros/-tail-of" [14 :var "spec"] [15 :const 1]] [16 :var "lay"]]] [17 :let "n" [18 :call "vs.form-runtime/formCount" [19 :var "spec"]] [20 :loop [["i" [21 :const 1]] ["acc" [22 :call "vs.macros/-acc1" [23 :call "vs.macros/-fnth" [24 :var "spec"] [25 :const 0]]]]] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :call "vs.macros/-acc-push" [31 :var "acc"] [32 :let "a" [33 :call "vs.macros/-fnth" [34 :var "spec"] [35 :var "i"]] [36 :if [37 :call "vs.form-runtime/isList" [38 :var "a"]] [39 :call "vs.macros/-leg-field-arity-l" [40 :var "names"] [41 :var "mut"] [42 :var "a"] [43 :var "lay"]] [44 :var "a"]]]]] [45 :call "vs.macros/-make-list" [46 :var "acc"]]]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -4,5 +4,8 @@ source src/vs/core.vs
 span sha256:3b7fb4884d43ce017e413b731d86ecf82d63baa8b291178ba6d0f7ad7dfe5a18 50
 module fn fn.wasm sha256:8123aa4d5c44f29203070f3aa52c88e09f2951b4c53f96781a2c401c593ec5bf 349 kind=1
 leaf fn 0 "vs.core/rt-eek-count"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--js--kr-eek_count--0" [] [1 :any "no-axiom vs.core/rt-eek-count"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

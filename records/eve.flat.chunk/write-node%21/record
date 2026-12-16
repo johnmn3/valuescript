@@ -5,7 +5,7 @@ span sha256:773787880a6e938314fc717c56d49f0c2a067d697da0531ae3c4082703730ce3 343
 module meta meta.wasm sha256:f14099f658f35e03329d4cc968bed42719b95275f2962a91efd21cc37cda0261 909 kind=0
 module value value.wasm sha256:1d48bda795b29f2ded4e164a0fb71cd0c3c45063530bd51f52581bc77bc3381a 521 kind=2
 module meta.1 meta.1.wasm sha256:d96000d716e2079f048992f0a38c185ba02b20475e8188092f43bba7a3f2a37f 704 kind=0
-module fn fn.wasm sha256:8d45fee7307b43b6c116acf0a7cd3c8dc6b294d066cc0d15768bea914223b61e 24112 kind=1 arity=67
+module fn fn.wasm sha256:af9e7b7203ed9e3d55ed2398293bc2f6903d52970f34c1f2c403825dbd938c26 27413 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,26 +57,26 @@ leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-max"
 leaf fn 12 "byte-array"
 leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "vs.core/num-add"
-leaf fn 16 "vs.core/num-double"
-leaf fn 17 "aget"
-leaf fn 18 "aset"
-leaf fn 19 "vs.core/rt-drop-own"
-leaf fn 20 "vs.core/rt-reset-door"
-leaf fn 21 "vs.core/prog--reset!--2"
-leaf fn 22 "vs.core/num-ubyte"
-leaf fn 23 "vs.core/prog-h-vs-type"
-leaf fn 24 "eve.flat.chunk/BytesVal"
-leaf fn 25 "lookup-value"
-leaf fn 26 "vs.core/prog-h-type-key"
-leaf fn 27 "vs.core/num-equals"
-leaf fn 28 "\x02:vs-lay-910311519"
-leaf fn 29 "vs.core/rt-slot-ref"
-leaf fn 30 "\x02:bs"
-leaf fn 31 "vs.core/rt-field"
-leaf fn 32 "eve.flat.chunk/scalar-body"
-leaf fn 33 "vs.core/num-ulong"
+leaf fn 14 "vs.core/num-double"
+leaf fn 15 "aget"
+leaf fn 16 "aset"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/rt-drop-own"
+leaf fn 19 "vs.core/rt-reset-door"
+leaf fn 20 "vs.core/prog--reset!--2"
+leaf fn 21 "vs.core/num-ubyte"
+leaf fn 22 "vs.core/prog-h-vs-type"
+leaf fn 23 "eve.flat.chunk/BytesVal"
+leaf fn 24 "lookup-value"
+leaf fn 25 "vs.core/prog-h-type-key"
+leaf fn 26 "vs.core/num-equals"
+leaf fn 27 "\x02:vs-lay-910311519"
+leaf fn 28 "vs.core/rt-slot-ref"
+leaf fn 29 "\x02:bs"
+leaf fn 30 "vs.core/rt-field"
+leaf fn 31 "eve.flat.chunk/scalar-body"
+leaf fn 32 "vs.core/num-ulong"
+leaf fn 33 "vs.core/num-add"
 leaf fn 34 "binary?"
 leaf fn 35 "binary-ubyte"
 leaf fn 36 "vs.core/num-bnot"
@@ -141,5 +141,8 @@ inline eve.flat-io/buf-u8
 inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/typed-index
 inline eve.flat.chunk/typed-shape
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/write-node!" ["w" "cx" "rep"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

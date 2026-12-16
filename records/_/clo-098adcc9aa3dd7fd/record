@@ -2,17 +2,14 @@ vs-record 1
 name clo-098adcc9aa3dd7fd
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9a36dbfdc97decd9c57a9a6c821af8051b9bf87bed88126738a12a93a2995b2a 428
-module clo-098adcc9aa3dd7fd clo-098adcc9aa3dd7fd.wasm sha256:c8734569275b24ae3bd586542311a658917da388ad8dcedad44b2c90fe7a23f8 6031 kind=1 cid=clo-098adcc9aa3dd7fd capc=2 argc=1 arity=67
+module clo-098adcc9aa3dd7fd clo-098adcc9aa3dd7fd.wasm sha256:efdf781df67ecd9c727d0c5b23cac9f28bec51b6d9efd22ef52a4a18ba8eaef4 4234 kind=1 cid=clo-098adcc9aa3dd7fd capc=2 argc=1 arity=67
 leaf clo-098adcc9aa3dd7fd 0 "vs.core/rt-lng-bits"
-leaf clo-098adcc9aa3dd7fd 1 "vs.core/num-add"
-leaf clo-098adcc9aa3dd7fd 2 "vs.core/num-mul"
-leaf clo-098adcc9aa3dd7fd 3 "aget"
-leaf clo-098adcc9aa3dd7fd 4 "vs.core/rt-long-of"
-leaf clo-098adcc9aa3dd7fd 5 "vs.core/num-bor"
-leaf clo-098adcc9aa3dd7fd 6 "vs.core/num-uint"
-leaf clo-098adcc9aa3dd7fd 7 "vs.core/num-long"
-leaf clo-098adcc9aa3dd7fd 8 "identity"
-leaf clo-098adcc9aa3dd7fd 9 "vs.core/rt-vec-lit"
-leaf clo-098adcc9aa3dd7fd 10 "vs.core/num-bnot"
+leaf clo-098adcc9aa3dd7fd 1 "aget"
+leaf clo-098adcc9aa3dd7fd 2 "vs.core/rt-long-of"
+leaf clo-098adcc9aa3dd7fd 3 "identity"
+leaf clo-098adcc9aa3dd7fd 4 "vs.core/rt-vec-lit"
+leaf clo-098adcc9aa3dd7fd 5 "vs.core/num-mul"
+leaf clo-098adcc9aa3dd7fd 6 "vs.core/num-add"
+leaf clo-098adcc9aa3dd7fd 7 "vs.core/num-bnot"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

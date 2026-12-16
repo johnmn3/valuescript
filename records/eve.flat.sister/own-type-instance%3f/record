@@ -3,7 +3,7 @@ name eve.flat.sister/own-type-instance?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:3de258549b9af27bc3182d03c5c526c8e7505d5a3e0d795ed8f92908be90ac46 719
 module meta meta.wasm sha256:8eba7fc1e54048658432c16ac5ccf31bca3bfaa7925b445d32259d17ed33055c 1014 kind=0
-module fn fn.wasm sha256:d8b06571a79ccf95bc76d08aa63bf4e2df841ee77e7a26a298ad44f1a213cac1 5642 kind=1 arity=65
+module fn fn.wasm sha256:62f68ae2beda2e80b1248a9adab4f11637e3ef6daf146c9146db0ad16f046bbb 5650 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/own-type-instance?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -88,5 +88,8 @@ inline eve.flat.sister/descriptor
 inline eve.flat.sister/plain-value?
 inline eve.flat.sister/record-descriptor?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.sister/own-type-instance?" ["v"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom not"] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom satisfies?"] [15 :if [16 :var "and__3"] [17 :let "and__4" [18 :any "no-axiom satisfies?"] [19 :if [20 :var "and__4"] [21 :let "and__5" [22 :any "no-axiom satisfies?"] [23 :if [24 :var "and__5"] [25 :let "tkey" [26 :call "eve.deftype-proto.data/-sabp-type-key" [27 :var "v"]] [28 :let "desc" [29 :call "eve.flat.sister/descriptor" [30 :var "tkey"]] [31 :let "and__0'1" [32 :var "desc"] [33 :if [34 :var "and__0'1"] [35 :let "and__1'1" [36 :any "no-axiom clojure.core/identical?"] [37 :if [38 :var "and__1'1"] [39 :let "and__2'1" [40 :any "no-axiom not"] [41 :if [42 :var "and__2'1"] [43 :any "no-axiom vs.core/num-equals"] [44 :var "and__2'1"]]] [45 :var "and__1'1"]]] [46 :var "and__0'1"]]]]] [47 :var "and__5"]]] [48 :var "and__4"]]] [49 :var "and__3"]]] [50 :var "and__2"]]] [51 :var "and__1"]]] [52 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

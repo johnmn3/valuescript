@@ -3,7 +3,7 @@ name eve.retire/val-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:ce707fb33aa85160c585dcc5dcb3c7a8228f2aa783e8dbe19de29ac5b81c93ad 543
 module meta meta.wasm sha256:a56c6cb3820890293a7fae55550b93685246663de6e870cf06836e3396db17cc 901 kind=0
-module fn fn.wasm sha256:daeccaee79daa16a7b4261e607249a052aaa50778ce54b27cb540088612dec3a 15869 kind=1 arity=66
+module fn fn.wasm sha256:ade69ec9c8f7e4f8255012c00ee9194be9df1116c0cb79cb8b9e497a7015c920 13956 kind=1 arity=66
 leaf meta 0 "eve.retire/val-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,27 +25,29 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/u8"
-leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 6 "vs.core/num-int"
-leaf fn 7 "vs.core/num-equals"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "mmap/i32"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 11 "eve.retire/NIL"
-leaf fn 12 "lookup-value"
-leaf fn 13 "=="
-leaf fn 14 "\x02:map-node"
-leaf fn 15 "vs.core/rt-vec-lit"
-leaf fn 16 "\x02:set-node"
-leaf fn 17 "eve.retire/vec-header-children"
-leaf fn 18 "\x02:cell"
-leaf fn 19 "eve.retire/varr-children"
-leaf fn 20 "eve.retire/deftype-children"
-leaf fn 21 "vs.core/num-bnot"
+leaf fn 2 "mmap/u8"
+leaf fn 3 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 4 "vs.core/num-int"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "mmap/load-i32"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "eve.retire/NIL"
+leaf fn 10 "lookup-value"
+leaf fn 11 "=="
+leaf fn 12 "\x02:map-node"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "\x02:set-node"
+leaf fn 15 "eve.retire/vec-header-children"
+leaf fn 16 "\x02:cell"
+leaf fn 17 "eve.retire/varr-children"
+leaf fn 18 "eve.retire/deftype-children"
+leaf fn 19 "vs.core/num-bnot"
+leaf fn 20 "vs.core/num-add"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.retire/val-children" ["sio" "off"] [1 :let "t" [2 :call "eve.slab-io/read-u8" [3 :var "sio"] [4 :var "off"] [5 :const 0]] [6 :let "case__0" [7 :any "no-axiom vs.core/num-int"] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :let "r" [11 :call "eve.slab-io/read-i32" [12 :var "sio"] [13 :var "off"] [14 :const 8]] [15 :if [16 :any "no-axiom =="] [17 :op "vector" []] [18 :any "vector-items"]]] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :let "r'1" [22 :call "eve.slab-io/read-i32" [23 :var "sio"] [24 :var "off"] [25 :const 8]] [26 :if [27 :any "no-axiom =="] [28 :op "vector" []] [29 :any "vector-items"]]] [30 :if [31 :any "no-axiom vs.core/num-equals"] [32 :call "eve.retire/vec-header-children" [33 :var "sio"] [34 :var "off"]] [35 :if [36 :any "no-axiom vs.core/num-equals"] [37 :let "h" [38 :call "eve.slab-io/read-i32" [39 :var "sio"] [40 :var "off"] [41 :const 8]] [42 :if [43 :any "no-axiom =="] [44 :op "vector" []] [45 :any "vector-items"]]] [46 :if [47 :any "no-axiom vs.core/num-equals"] [48 :op "vector" []] [49 :if [50 :any "no-axiom vs.core/num-equals"] [51 :op "vector" []] [52 :if [53 :any "no-axiom vs.core/num-equals"] [54 :op "vector" []] [55 :if [56 :any "no-axiom vs.core/num-equals"] [57 :call "eve.retire/varr-children" [58 :var "sio"] [59 :var "off"]] [60 :call "eve.retire/deftype-children" [61 :var "sio"] [62 :var "off"] [63 :var "t"]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -4,5 +4,8 @@ source src/vs/core.vs
 span sha256:0be509613e5c3c1a700d28f10e125d2a3b1e6a52141e3f1cd2f4f4a0260918f1 72
 module fn fn.wasm sha256:e47aed4bd682bec183cfa98f30caf9e0e7148543d1cee4e5f52b8ca3f37aa9a5 560 kind=1
 leaf fn 0 "greater-or-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-coll-pathlast?" ["sn" "i"] [1 :any "no-axiom >="]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

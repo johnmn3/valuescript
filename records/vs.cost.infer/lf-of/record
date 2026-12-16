@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/lf-of
 source src/vs/cost/infer.vs
 span sha256:bc4838b752a6534cfae3163da0112c84ff879506351b2d473037f78dbb6f7574 400
-module fn fn.wasm sha256:7183e3a0a624be654290ed26381b71e76d1a6a9fdcb9c8d0f7c2b63793e8276e 842 kind=1
+module fn fn.wasm sha256:47bb1b6784d9bd21be450b159eccfb435b6b39b93ac2a1d20441dd2362c9a5be 878 kind=1
 module clo-2300bff30d843a8a clo-2300bff30d843a8a.wasm sha256:13101055ea592443b030b5956304ffebdff22ec3eb112da8b5bdb9accb44998a 857 kind=1 cid=clo-2300bff30d843a8a capc=0 argc=1
 leaf fn 0 " "
 leaf fn 1 "vs.cost.infer/s-split"
@@ -15,6 +15,7 @@ leaf fn 7 "vs.core/rt-supersede"
 leaf fn 8 "vs.cost.infer/v-map"
 leaf fn 9 "vs.cost.infer/m-of"
 leaf fn 10 "vs.cost.infer/lf"
+leaf fn 11 "vs.core/rt-drop-own"
 leaf clo-2300bff30d843a8a 0 "count"
 leaf clo-2300bff30d843a8a 1 ":"
 leaf clo-2300bff30d843a8a 2 "subs"
@@ -22,5 +23,8 @@ leaf clo-2300bff30d843a8a 3 "values-equal"
 leaf clo-2300bff30d843a8a 4 "vs.cost.infer/rat-of"
 inline vs.cost.infer/s-last-index
 inline vs.cost.infer/v-from
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/lf-of" ["s"] [1 :let "ws" [2 :call "vs.cost.infer/s-split" [3 :var "s"] [4 :const :other] [5 :const 0]] [6 :let "lu__retf404788732_0" [7 :call "vs.cost.infer/lf" [8 :call "vs.cost.infer/rat-of" [9 :any "no-axiom nth"]] [10 :call "vs.cost.infer/m-of" [11 :call "vs.cost.infer/v-map" [12 :fn []] [13 :call "vs.cost.infer/v-from" [14 :var "ws"] [15 :const 1]]]]] [16 :any "op do"]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

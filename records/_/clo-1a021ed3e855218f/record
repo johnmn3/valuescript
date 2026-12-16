@@ -2,7 +2,7 @@ vs-record 1
 name clo-1a021ed3e855218f
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:ca91ef213a337ad5c00c0bb1ac1b548e5759ff199c2f5856a73db670667d89cf 12104
-module clo-1a021ed3e855218f clo-1a021ed3e855218f.wasm sha256:9c2525e526ffe117fc81d95a13c8a4ffb854bb79a991aa36bd5143aada706f36 6644 kind=1 cid=clo-1a021ed3e855218f capc=2 argc=0 arity=66
+module clo-1a021ed3e855218f clo-1a021ed3e855218f.wasm sha256:e33214612b91cecdd06e3f2745bb7b1e78e2c09c389329dc70c55ba00660cdbc 5614 kind=1 cid=clo-1a021ed3e855218f capc=2 argc=0 arity=66
 leaf clo-1a021ed3e855218f 0 "vs.core/rt-scope-open-mark"
 leaf clo-1a021ed3e855218f 1 "nth"
 leaf clo-1a021ed3e855218f 2 "aget"
@@ -38,22 +38,21 @@ leaf clo-1a021ed3e855218f 31 "eve.mem/-load-i32"
 leaf clo-1a021ed3e855218f 32 "vs.core/rt-lng-bits"
 leaf clo-1a021ed3e855218f 33 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
 leaf clo-1a021ed3e855218f 34 "vs.core/num-pos?"
-leaf clo-1a021ed3e855218f 35 "vs.core/num-mul"
-leaf clo-1a021ed3e855218f 36 "vs.core/num-sub"
-leaf clo-1a021ed3e855218f 37 "vs.core/num-quot"
-leaf clo-1a021ed3e855218f 38 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
-leaf clo-1a021ed3e855218f 39 "vs.core/num-dec"
+leaf clo-1a021ed3e855218f 35 "vs.core/num-quot"
+leaf clo-1a021ed3e855218f 36 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
+leaf clo-1a021ed3e855218f 37 "vs.core/num-dec"
+leaf clo-1a021ed3e855218f 38 "vs.core/num-mul"
+leaf clo-1a021ed3e855218f 39 "vs.core/num-sub"
 leaf clo-1a021ed3e855218f 40 "\x02:vs-lay--1267614709"
 leaf clo-1a021ed3e855218f 41 "\x02:mem-budget"
 leaf clo-1a021ed3e855218f 42 "vs.core/rt-field"
 leaf clo-1a021ed3e855218f 43 "eve.deftype-proto.alloc/ctx-domain-bytes"
 leaf clo-1a021ed3e855218f 44 "vs.core/num-le"
-leaf clo-1a021ed3e855218f 45 "vs.core/num-int"
-leaf clo-1a021ed3e855218f 46 "vs.core/num-uint"
-leaf clo-1a021ed3e855218f 47 "mmap/cas-i32!"
-leaf clo-1a021ed3e855218f 48 "eve.mem/-cas-i32!"
-leaf clo-1a021ed3e855218f 49 "=="
-leaf clo-1a021ed3e855218f 50 "mmap/add-i32!"
-leaf clo-1a021ed3e855218f 51 "eve.mem/-add-i32!"
+leaf clo-1a021ed3e855218f 45 "mmap/cas-i32!"
+leaf clo-1a021ed3e855218f 46 "eve.mem/-cas-i32!"
+leaf clo-1a021ed3e855218f 47 "vs.core/num-int"
+leaf clo-1a021ed3e855218f 48 "=="
+leaf clo-1a021ed3e855218f 49 "mmap/add-i32!"
+leaf clo-1a021ed3e855218f 50 "eve.mem/-add-i32!"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

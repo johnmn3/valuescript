@@ -1067,6 +1067,40 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    --keep <dir>`, exit 0, `declarations 1142 axioms none lean accepted 1142 ansatz skipped export cab492f6…`
    (10:41:42–10:51:34 PM ET); `vsm_recheck_test` on the installed pair, 1097 passed, 0 failed (10:51:34–11:02:45 PM
    ET).
+   **The loop rule (2026-12-14).** `VsM.HasType` is now one mutual block with `VsM.HasTypes` (expressions in order,
+   at a list of types) and `VsM.HasTypeB` (a loop's body: an expression with no loop in it, or a `let`, `if` or `do`
+   whose tail is one, or a `recur1` there whose arguments have no loop and are typed at the loop's binding types).
+   `VsM.HasType.loop1` types `(loop [x i …] body)` at `t` when the inits are typed at `ts`, the body is typed by
+   HasTypeB over the bindings (`VsM.ctxOf`: the last one is local 0, as `VsM.evLoop`'s `revAppend` puts it), every
+   binding type and `t` are scalar (`VsM.allScalar`, `VsM.Ty.scalar`), and the row does not throw. Each premise is one
+   the proof reads. A loop's pass opens a scope, and its close keeps the pass's values into the scope around it, a
+   hold for each value that is a reference. Scalars are lone (`VsM.Lone`: no reference, or a box with no children),
+   and a lone keep keeps `TallyInv`, while a kept value with children could bring a freed cell's children back into
+   the count. A body with no loop leaves the heap as the scope opened it (`VsM.Still`), so the close finds its scope
+   empty and its flush frees nothing (`VsM.close.out`, from `flush_flushed`). A thrown value would close the scope too,
+   kept at any type, so a throwing loop has no rule. `VsM.HeapOk` is now `Fresh ∧ FreedZero ∧ Flushed`: the close
+   needs the last two, and group 2's statement takes `HeapOk` as it stood in the spec. The proof is five walks at
+   once, by induction on the fuel (`VsM.sound_walk`): A, a typed expression answers its type (`VsM.Post`); SA, one
+   with no loop is still; B and SB, the same of a loop's body, whose recur answers values at the binding types
+   (`VsM.PostB`); C, one pass of a loop over such values answers its type and keeps its state out (`VsM.KeepOut`: no
+   new cell, cells only gain holders, `HeapOk`, `TallyInv` and a plain trace kept, the cost's blocks unchanged). A at
+   j+1 reads A and C at j; C at j+1 reads B and SB at j+1, since the body runs at the loop's own fuel, and C at j for
+   the recur, which re-enters the loop over literals (`VsM.evArgs_lits_cases`: they answer themselves, or time out at
+   fuel 0). `VsM.sound_ev` is A, its statement unchanged; `keeps_ev` and `ckeeps_ev` take a loop's arguments by
+   `VsM.args_rel` and its pass by C. `loop` is partial (a nested loop, a loop over any other type, a loop that throws,
+   and a recur under an occurrence test have no rule), and `recur-throw` names `loop1` for its recur half. Counts now:
+   mirrored 4, partial 9, gap 5, unmodelled 4, algorithmic 9.
+   Checked 2026-12-14, 11:49:04–11:59:12 PM ET, on probe pair 4 (`VS_SOURCEMAP=0`) by a scratch harness that runs the
+   declarations through `vs.vsm.surface/run-decl` with the tactics: the judgments, none refused, and 332 theorem
+   declarations, none refused. Three script slips were fixed first, none a gap in the proof: a binder named `s`
+   hidden by a constructor field named `s` (`VsM.keep.out`'s state is `s0`), a `subst` over a binder bound before the
+   variables the equation's other side mentions (`VsM.close.top`'s binders reordered), and a misplaced closing
+   parenthesis in the loop arm of `keeps_ev` and `ckeeps_ev`.
+   Measured at `6736e753c` (`VS_SOURCEMAP=0`), one chain: on probe pair 4, `vsm_theorems_test` 14 passed, 0 failed
+   (12:00:40–12:10:21 AM ET, 2026-12-15) and `vsm_typing_test` 124 passed, 0 failed (12:10:21–12:12:13 AM ET); `bin/vs
+   recheck --keep <dir>`, exit 0, `declarations 1256 axioms none lean accepted 1256 ansatz skipped export eb72bf1c…`
+   (12:12:13–12:22:29 AM ET); `vsm_recheck_test` on the installed pair, 1239 passed, 0 failed (12:22:29–12:32:56 AM
+   ET).
    **Group 3, `VsM.rewrite_sound`, done 2026-12-11** on `ts/unit-6`, over `VsM.RuleApplies` as it stands: one rule,
    never-build (PLAN §5), so `rules-applying 1/8`. `VsM.RuleApplies.neverBuild` holds of `(count (vector a …))`
    whose arguments are each typed in G (`VsM.AllTyped`), and `VsM.applyRule` rewrites it by `VsM.rw.neverBuild` to

@@ -3,7 +3,7 @@ name eve.net.bytes/units->str
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:903ebe330df2f0c3b02c107e7e9a4ce0d5e64e4acd2810c92a66a95b616e3864 436
 module meta meta.wasm sha256:45859642cf467c750033d66444bd7f6478646169a94d24fabcd76a1458102ef7 889 kind=0
-module fn fn.wasm sha256:e4f96ec3f5d3fb32a49343238895e083dac1dddc55ff9415eb9dac4ecb072d1d 2317 kind=1 arity=65
+module fn fn.wasm sha256:8b798722dc5c03784d3f36664661d34b89b39768d6438d938b5ff82bc32388ab 1995 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/units->str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,14 +31,16 @@ leaf fn 6 "persistent!"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/rt-nth-door"
 leaf fn 9 "vs.core/prog--nth--2"
-leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "vs.core/num-ge"
-leaf fn 12 "vs.core/num-le"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "vs.core/num-sub"
-leaf fn 15 "vs.core/num-mul"
-leaf fn 16 "conj!"
-leaf fn 17 "eve.encoding/code-points->string"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.core/num-le"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "conj!"
+leaf fn 16 "eve.encoding/code-points->string"
 inline eve.net.bytes/code-points
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/units->str" ["us"] [1 :call "eve.encoding/code-points->string" [2 :if [3 :any "no-axiom some"] [4 :call "eve.net.bytes/code-points" [5 :var "us"]] [6 :var "us"]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

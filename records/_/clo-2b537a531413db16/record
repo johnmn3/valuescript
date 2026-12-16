@@ -2,7 +2,7 @@ vs-record 1
 name clo-2b537a531413db16
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eefdfa2d66031b863d6beb0954c2b381134eb95d8f3ad4e896a71e0d2cb2b8ea 2897
-module clo-2b537a531413db16 clo-2b537a531413db16.wasm sha256:80daf4800d99a79e115a7aad1ff785ce8174b4f130c1a358c9ada39e825c450e 1726 kind=1 cid=clo-2b537a531413db16 capc=1 argc=1 arity=66
+module clo-2b537a531413db16 clo-2b537a531413db16.wasm sha256:3042db8e1e108a36405d4e4941ead92524c8ad9a3a755b46fc23a300837446c6 2241 kind=1 cid=clo-2b537a531413db16 capc=1 argc=1 arity=66
 leaf clo-2b537a531413db16 0 "java.lang.Throwable"
 leaf clo-2b537a531413db16 1 "vs.core/prog-h-catch?"
 leaf clo-2b537a531413db16 2 "pr-str"
@@ -16,14 +16,13 @@ leaf clo-2b537a531413db16 9 "vs.core/prog--reset!--2"
 leaf clo-2b537a531413db16 10 "mmap/bytes!"
 leaf clo-2b537a531413db16 11 "byte-array"
 leaf clo-2b537a531413db16 12 "vs.core/rt-lng-bits"
-leaf clo-2b537a531413db16 13 "vs.core/num-lt"
-leaf clo-2b537a531413db16 14 "vs.core/num-add"
-leaf clo-2b537a531413db16 15 "mmap/u8"
-leaf clo-2b537a531413db16 16 "vs.core/num-ubyte"
-leaf clo-2b537a531413db16 17 "vs.core/rt-store!"
-leaf clo-2b537a531413db16 18 "vs.core/rt-acc-set"
-leaf clo-2b537a531413db16 19 "aset"
-leaf clo-2b537a531413db16 20 "vs.core/num-inc"
-leaf clo-2b537a531413db16 21 "throw-error"
+leaf clo-2b537a531413db16 13 "vs.core/num-add"
+leaf clo-2b537a531413db16 14 "mmap/u8"
+leaf clo-2b537a531413db16 15 "vs.core/num-ubyte"
+leaf clo-2b537a531413db16 16 "vs.core/rt-store!"
+leaf clo-2b537a531413db16 17 "vs.core/rt-acc-set"
+leaf clo-2b537a531413db16 18 "aset"
+leaf clo-2b537a531413db16 19 "vs.core/num-lt"
+leaf clo-2b537a531413db16 20 "throw-error"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

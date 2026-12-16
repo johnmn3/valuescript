@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/incrementExact
 source src/java/lang/StrictMath.vs
 span sha256:a58b2ca2c8c5caab2cea4d7f05e9772436dba23a1ee3ed860be094ae60e3e1ed 77
-module fn fn.wasm sha256:f2592d0bc6967362c8d6cbc0102c939294fab5eaa3502d65ce2bedf518f26fa8 838 kind=1 arity=65
+module fn fn.wasm sha256:67c6bf1669177527d49f1f8ae74630451b3cb3114c8a2268a134d86cd0d807da 854 kind=1 arity=65
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "No matching method "
 leaf fn 2 "incrementExact"
@@ -16,5 +16,8 @@ leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "vs.core/num-addx"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.StrictMath/incrementExact" ["a"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

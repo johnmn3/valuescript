@@ -3,7 +3,7 @@ name eve.jlog/recovery-prefix
 source vendor/eve/src/eve/jlog.cljc
 span sha256:b69d3de53fadaa7dfc039801ea620ad5d5a6be8b1ee6a8c94532f30a88e02c96 1036
 module meta meta.wasm sha256:f7803bebf9bc7e1b24a922588262dfb3f74bb4bce22663eeb75cc1b904cd9719 1003 kind=0
-module fn fn.wasm sha256:7f73f740aae957e091ed92abaa21ce0ab3bda2177d4ac549f9c001f8f6e4480a 1969 kind=1 arity=65
+module fn fn.wasm sha256:85d8a2283324504d14bed33d8d9c3e60cf59cbd79fc4e4da99eb834b885c8f49 1977 kind=1 arity=65
 leaf meta 0 "eve.jlog/recovery-prefix"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,5 +49,8 @@ leaf fn 24 "persistent!"
 leaf fn 25 "cons"
 inline eve.int32/i32
 inline eve.jlog/read-record
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/recovery-prefix" ["log"] [1 :let "anchors" [2 :any "no-axiom keep"] [3 :if [4 :any "no-axiom seq"] [5 :let "ref" [6 :let "c__gdf1674827025_4" [7 :any "no-axiom first"] [8 :let "r__gdf1674827025_4" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf1674827025_4"]]]] [14 :let "a" [15 :any "no-axiom reduce"] [16 :any "no-axiom cons"]]] [17 :const nil]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -2,7 +2,7 @@ vs-record 1
 name clo-c4aa91325efd48f2
 source vendor/eve/src/eve/deftype_proto/type_io.cljc
 span sha256:6235716378a65c53391199b3f1fcee1eed7ac627d6d7457dcb556f8a7e9dda61 2056
-module clo-c4aa91325efd48f2 clo-c4aa91325efd48f2.wasm sha256:ec7c756e9d08641c19b91d1ef24caaaedb0964499a98b6d8106a82b6fef76e9e 772 kind=1 cid=clo-c4aa91325efd48f2 capc=0 argc=1 arity=65
+module clo-c4aa91325efd48f2 clo-c4aa91325efd48f2.wasm sha256:9e135cd8df1082c76baf6ab0a4beb57b94a7e3172df52e0470fff89e5a4ce8bc 780 kind=1 cid=clo-c4aa91325efd48f2 capc=0 argc=1 arity=65
 leaf clo-c4aa91325efd48f2 0 "\x01eve.type-readers\x00ITypeFields"
 leaf clo-c4aa91325efd48f2 1 "\x02:protocol"
 leaf clo-c4aa91325efd48f2 2 "vs.core/rt-get-door"
@@ -11,4 +11,4 @@ leaf clo-c4aa91325efd48f2 4 "vs.core/num-equals"
 leaf clo-c4aa91325efd48f2 5 "ITypeFields"
 leaf clo-c4aa91325efd48f2 6 "name"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -3,7 +3,7 @@ name eve.hamt-util/mul128
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:b51a7da3429b58469a4177fd04674c6e45a2429081e5411efcbb0dd08c08f61c 870
 module meta meta.wasm sha256:80af4c23f832c282c41b980860385ed6884c5e397c89f735e9c53fe5bb74bd03 955 kind=0
-module fn fn.wasm sha256:8a1c090d0a52b467c85347708841270f792e301c08d0b6a8b0bfc4d91c0db191 1857 kind=1 arity=66
+module fn fn.wasm sha256:127c590c7b706f5e37055adb078618b74da908bf25280c318317866e59800bf0 1865 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/mul128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,5 +43,8 @@ leaf fn 14 "persistent!"
 leaf fn 15 "conj"
 leaf fn 16 "vs.core/num-mul"
 leaf fn 17 "vs.core/rt-vec-lit"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/mul128" ["sbvp__f1325364900_0_0" "sbvp__f1325364900_0_1"] [1 :let "vec__0" [2 :var "sbvp__f1325364900_0_0"] [3 :let "sbvp__f1325364900_0_0_0" [4 :any "no-axiom clojure.core/nth"] [5 :let "sbvp__f1325364900_0_0_1" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "sbvp__f1325364900_0_1"] [9 :let "sbvp__f1325364900_0_1_0" [10 :any "no-axiom clojure.core/nth"] [11 :let "sbvp__f1325364900_0_1_1" [12 :any "no-axiom clojure.core/nth"] [13 :let "sbv__f1325364900_1_0_0" [14 :var "sbvp__f1325364900_0_0_0"] [15 :let "sbv__f1325364900_1_0_1" [16 :var "sbvp__f1325364900_0_0_1"] [17 :let "ah" [18 :var "sbv__f1325364900_1_0_0"] [19 :let "al" [20 :var "sbv__f1325364900_1_0_1"] [21 :let "sbv__f1325364900_1_2_0" [22 :var "sbvp__f1325364900_0_1_0"] [23 :let "sbv__f1325364900_1_2_1" [24 :var "sbvp__f1325364900_0_1_1"] [25 :let "bh" [26 :var "sbv__f1325364900_1_2_0"] [27 :let "bl" [28 :var "sbv__f1325364900_1_2_1"] [29 :loop [["sbv__f1325364900_1_0_0'1" [30 :var "sbv__f1325364900_1_0_0"]] ["sbv__f1325364900_1_0_1'1" [31 :var "sbv__f1325364900_1_0_1"]] ["sbv__f1325364900_1_2_0'1" [32 :var "sbv__f1325364900_1_2_0"]] ["sbv__f1325364900_1_2_1'1" [33 :var "sbv__f1325364900_1_2_1"]]] [34 :let "ah'1" [35 :var "sbv__f1325364900_1_0_0'1"] [36 :let "al'1" [37 :var "sbv__f1325364900_1_0_1'1"] [38 :let "bh'1" [39 :var "sbv__f1325364900_1_2_0'1"] [40 :let "bl'1" [41 :var "sbv__f1325364900_1_2_1'1"] [42 :let "av" [43 :any "vector-items"] [44 :let "bv" [45 :any "vector-items"] [46 :let "cols" [47 :any "no-axiom reduce"] [48 :let "limbs" [49 :loop [["i" [50 :const 0]] ["carry" [51 :const 0]] ["out" [52 :any "no-axiom clojure.core/transient"]]] [53 :if [54 :op "<" ["raw" "raw"] [55 :var "i"] [56 :const 7]] [57 :let "v" [58 :op "+" ["raw" "raw"] [59 :let "r__gdf1325364900_3" [60 :any "no-axiom vs.core/rt-nth-door"] [61 :if [62 :any "no-axiom vs.core/rt-same?"] [63 :any "no-axiom vs.core/prog--nth--2"] [64 :var "r__gdf1325364900_3"]]] [65 :var "carry"]] [66 :recur [67 :op "inc" ["raw"] [68 :var "i"]] [69 :op "quot" ["raw" "raw"] [70 :var "v"] [71 :const 65536]] [72 :let "t__tdf1325364900_4" [73 :var "out"] [74 :let "x__tdf1325364900_4" [75 :any "no-axiom vs.core/num-mod"] [76 :let "r__tdf1325364900_4" [77 :any "no-axiom vs.core/rt-conj-door"] [78 :if [79 :any "no-axiom vs.core/rt-same?"] [80 :var "r__tdf1325364900_4"] [81 :any "no-axiom vs.core/prog--conj!--2"]]]]]]] [82 :let "out'1" [83 :any "no-axiom clojure.core/persistent!"] [84 :any "conj-receiver"]]]] [85 :any "vector-items"]]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

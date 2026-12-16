@@ -3,7 +3,7 @@ name eve.hamt-util/mix16b
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:83a9f88d38867ff587fe4fc3d7d52cb58ea2be0b234f0bd70869a105bde6fc3e 243
 module meta meta.wasm sha256:7193aa38c53c6a0c0b6d5ec5efd4ab73ad2286060cb7a77da0d5790e62476853 935 kind=0
-module fn fn.wasm sha256:561e850c7e711376f8f3e70c4986c9e7f0bca65922feaf9123856b75d8430628 58760 kind=1 arity=67
+module fn fn.wasm sha256:c7199fe84b08ce05a4817ac93ff495463a314546c8a42a1ef46b2c8c10d204a1 48244 kind=1 arity=67
 leaf meta 0 "eve.hamt-util/mix16b"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,23 +24,26 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/rt-scope-open-mark"
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "eve.hamt-util/xxh3-secret"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-double"
-leaf fn 9 "identity"
-leaf fn 10 "vs.core/rt-vec-lit"
-leaf fn 11 "eve.hamt-util/mul128"
-leaf fn 12 "nth"
-leaf fn 13 "vs.core/num-long"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "eve.hamt-util/xxh3-secret"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "eve.hamt-util/mul128"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-long"
+leaf fn 13 "vs.core/num-mul"
 inline eve.hamt-util/mul128-fold64
 inline eve.hamt-util/read-u64le
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/mix16b" ["buf" "off" "sec-off"] [1 :call "eve.hamt-util/mul128-fold64" [2 :call "eve.hamt-util/xor64" [3 :call "eve.hamt-util/read-u64le" [4 :var "buf"] [5 :var "off"]] [6 :call "eve.hamt-util/s64" [7 :var "sec-off"]]] [8 :call "eve.hamt-util/xor64" [9 :call "eve.hamt-util/read-u64le" [10 :var "buf"] [11 :op "+" ["box" "box"] [12 :var "off"] [13 :const 8]]] [14 :call "eve.hamt-util/s64" [15 :op "+" ["box" "box"] [16 :var "sec-off"] [17 :const 8]]]]]]
+cost none :callee 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

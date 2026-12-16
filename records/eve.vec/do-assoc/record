@@ -3,7 +3,7 @@ name eve.vec/do-assoc
 source vendor/eve/src/eve/vec.cljc
 span sha256:1a431452e0e486c9d749dce27818c230a56a5800fab1816b806d71fe391d50b0 467
 module meta meta.wasm sha256:3e61b9a1094d672d9ebae062460841e19da127de4eb17b464360f97bcd0c86be 852 kind=0
-module fn fn.wasm sha256:cd725016957953e648223f5eaa2b6ae5abd8b5793a03e0ea4e1fe06766e54707 14607 kind=1 arity=69
+module fn fn.wasm sha256:97aed013ce8728ce4c8513500379c173f5e2a1319e2d6c4d3c87da30da1c1ee6 9601 kind=1 arity=69
 leaf meta 0 "eve.vec/do-assoc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,27 +31,30 @@ leaf fn 3 "number?"
 leaf fn 4 "eve.slab-io/domains"
 leaf fn 5 "deref"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/rt-nth-door"
-leaf fn 9 "vs.core/prog--nth--2"
-leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 12 "vs.core/num-bnot"
-leaf fn 13 "mmap/copy!"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-copy-block!"
-leaf fn 15 "eve.vec/MASK"
-leaf fn 16 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 17 "eve.deftype-proto.alloc/node-i32"
-leaf fn 18 "eve.vec/SHIFT_STEP"
-leaf fn 19 "vs.core/num-sub"
-leaf fn 20 "eve.vec/do-assoc"
-leaf fn 21 "vs.core/num-uint"
-leaf fn 22 "mmap/store-i32!"
-leaf fn 23 "mmap/i32!"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "mmap/copy!"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 14 "eve.vec/MASK"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 16 "eve.deftype-proto.alloc/node-i32"
+leaf fn 17 "eve.vec/SHIFT_STEP"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "eve.vec/do-assoc"
+leaf fn 20 "vs.core/num-uint"
+leaf fn 21 "mmap/store-i32!"
+leaf fn 22 "mmap/i32!"
+leaf fn 23 "vs.core/num-add"
 leaf fn 24 "mmap/i32"
 leaf fn 25 "vs.core/num-zero?"
 inline eve.vec/clone-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/do-assoc" ["sio" "shift" "node-off" "n" "val-off"] [1 :let "new-node-off" [2 :call "eve.vec/clone-node!" [3 :var "sio"] [4 :var "node-off"]] [5 :let "idx" [6 :op "bit-and" ["raw" "raw"] [7 :any "no-axiom vs.core/num-ushr"] [8 :any "op var"]] [9 :if [10 :any "no-axiom vs.core/num-zero?"] [11 :any "op do"] [12 :let "child-off" [13 :call "eve.vec/node-get" [14 :var "sio"] [15 :var "node-off"] [16 :var "idx"]] [17 :let "new-child-off" [18 :call "eve.vec/do-assoc" [19 :var "sio"] [20 :op "-" ["box" "box"] [21 :var "shift"] [22 :any "op var"]] [23 :var "child-off"] [24 :var "n"] [25 :var "val-off"]] [26 :any "op do"]]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

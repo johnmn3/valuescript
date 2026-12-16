@@ -31,5 +31,8 @@ inline vs.wasm.encode/fnth
 inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put8
 inline vs.wasm.encode/strv
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/encode-body" ["spec"] [1 :let "mb" [2 :call "vs.jit.wasm-builder/wasm-buf-new"] [3 :let "_" [4 :call "vs.wasm.encode/od-ensure-bytes!"] [5 :let "r" [6 :call "vs.wasm.encode/write-kernel-fn-mx!" [7 :var "mb"] [8 :any "no-axiom nth"] [9 :any "no-axiom nth"] [10 :any "no-axiom nth"] [11 :any "no-axiom nth"] [12 :any "no-axiom nth"]] [13 :let "_'1" [14 :if [15 :any "no-axiom not"] [16 :any "op throw"] [17 :const nil]] [18 :let "n" [19 :call "vs.jit.wasm-builder/wasm-buffer-length" [20 :var "mb"]] [21 :let "buf" [22 :call "vs.wasm.encode/od-leaf" [23 :var "n"]] [24 :any "op do"]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

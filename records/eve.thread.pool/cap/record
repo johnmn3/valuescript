@@ -3,7 +3,7 @@ name eve.thread.pool/cap
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:6a29a5412b7e11aa879f858c14e6a9e47ae15172d5771178c3e4e83e4b6338fe 65
 module meta meta.wasm sha256:7fabd0fbd2407fd8f909c53720668d41d423dc8d95d97ed9f4795e3deee322a3 790 kind=0
-module fn fn.wasm sha256:7118e6278646fbab9c809909d3f827db8ae30e1a7f0da9948b2fe469f8999fc5 1339 kind=1 arity=65
+module fn fn.wasm sha256:1dfeaf34e8da5a2e810778b53effdaa2a7f34f2b6e4a478d08fd4959860ca7d6 1347 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/cap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,5 +41,8 @@ leaf fn 17 "vs.core/rt-get-door"
 leaf fn 18 "vs.core/prog--get--2"
 leaf fn 19 "vs.core/num-min"
 inline eve.thread.pool/max-threads
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/cap" ["n"] [1 :let "m" [2 :call "eve.thread.pool/max-threads"] [3 :if [4 :any "no-axiom nil?"] [5 :var "n"] [6 :any "no-axiom vs.core/num-min"]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
