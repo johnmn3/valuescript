@@ -1579,3 +1579,32 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   pair. Main's analyzer.vs:3708 still installs that hook unqualified, which is what 908b1c030de fixed; the program
   compile reads the checkout's library sources. Run from L1's tree, the probe runs.
 - running: nothing. L1 waits in your queue; L2 waits for main to carry L1.
+
+## 6:48 PM ET · ts/unit-n-n4 @ da077842d9
+- Read 5:55 (landing #19 on main 7a1a33a5e97). L1 (0934087e9) is in main, so L2 is unblocked.
+- MOVED: main merged into ts/unit-n-n4 (L2). Eleven files conflicted; the 12-14 local merge with L1 is carried whole.
+  - compose.vs, unit 7's carry under Q2: a multi-arity copy now spells its siblings `<ns>/<name>` (new qualify-siblings)
+    instead of a `(declare …)`; every carried namespace gets copies; lang-ns-src? deleted; no declare is carried.
+    MEASURED at main: all 18 carried namespaces with a source were marked, so the same 18 got copies before;
+    13 copies name 29 members, none quoted, none a local. Pinned by new red test un_carry_qualify_test.vs.
+  - analyzer.vs: 9 conflicts, main's lines beside Q2's. Then 88 bare call heads in main's new code
+    (reader-accum-push 33, reader-accum-new 19, make-list 15, make-vector 15, reader-symbol 4,
+    reader-symbol-meta-form 2) spelled vs.analyzer/… — scan of the 87 .vs files main changed: no other file has one.
+  - The marker main put back is gone: d7e82a1d8 (vs.cost.infer, vs.cost.axioms), 6c5c58d33 (vs.toolchain.meter, your
+    3:38 PM), four comments. Inert under unit N; un_no_marker_test fails on it. String code checked: no answer changes.
+  - OPEN, for your landing: d7e82a1d8 marked the cost files to keep 118 names (infer 109, axioms 9) out of the core.
+    On L2, rule A's lazy root gives a root def no metadata statement, as the marker did. NOT MEASURED: a lane pair has
+    no core. Read the landing's core-set rows for vs.cost.infer / vs.cost.axioms against cb8901739ac's.
+- MOVED: records.vs left the marker (ad76e2a27d; N.4.7's last file, held behind the re-stamp landing, now on main):
+  subs → byte-subs (159), count → byte-count (245), its one str/index-of → byte-index-of, as bake.vs's batch 39.
+  The front seed is the only carrier left [packs, yours at the landing].
+- MOVED: tier 1 GREEN on all three commits (merge 3b00c18971 6:31 PM, records ad76e2a27d 6:47 PM, change list
+  da077842d9 6:48 PM). Pushed ts/unit-n-n4 29cf959c75..da077842d9.
+- L2's change list frozen again against main (ledger, da077842d9): 757 files, +15,100 / −13,305, no record file;
+  13 front.sources rows change, so the seed and packs are the pack builder's.
+- RUNNING: L2's pair, `bin/vs build --jobs 4 --link /home/user/un-work/l2` at da077842d9, from 6:48:43 PM ET,
+  alone, background, 2 h limit, log. No time is quoted: the stale set is every corpus form, unlike L1's 8 records.
+- Then: the 3-line program's E row first, then the list (ledger entry: un 14 files, lu_noret, carried_chain,
+  meter 4, u7 9, the five records tests). un_lazy_cost's claim is re-read first: main's 6fe18cd79 may have moved
+  the 12-14 wall.
+- Blocked: nothing.
