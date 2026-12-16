@@ -3030,3 +3030,37 @@ changes either way.
   `u4_labels_test`), which join L2's run list.
 - After it, `un_no_marker_test`'s source paths hold no carrier but the front seed `src/vs/main/front.wasm` [packs] and
   the seven declared exemptions.
+
+### L2's change list, frozen again on main `7a1a33a5e97` before its probe pair (rule 22), 2026-12-16
+
+- **Against what.** `ts/unit-n-n4` at this entry's commit, against main `7a1a33a5e97` (landing #19, which carries L1):
+  757 files, +15,100 / −13,305 lines (`git diff --shortstat 7a1a33a5e97 ad76e2a27d`, the commit before this entry). No
+  record file differs from main's: L2's records are the pair build's harvest. The list frozen at 677704c96 (above),
+  items 1–9, stands, against main instead of L1. Since then it carries, and nothing else:
+  10. the merge with L1's head (2026-12-14, carried by the merge below): `vs.analyzer/…` at 14 lines, one
+      `vs.jit-wasm/emit-gap`, `vs.core/byte-count` at four toolchain sites, the fifth lazy condition
+      (`cost-wants-cert?`) and `un_lazy_cost_test.vs`;
+  11. the merge with main `7a1a33a5e97` (`3b00c18971`): compose.vs's qualified copies and `un_carry_qualify_test.vs`,
+      analyzer.vs's 88 qualified call heads, and the marker main put back, removed from three ns forms and four comments;
+  12. N.4.7's last file, records.vs (the commit after it).
+- **What it touches.** Corpus files: all thirteen. Kernel ports: 63 `src/vs/kernel/wasm/*.vs` files, the five assembled
+  ports among them. Front sources: 13 `front.sources` rows change (`cli.vs`, `main/read.vs`, `main/compose.vs`,
+  `cljs/json.vs`, `host.vs`, `base/crypto.vs`, and `toolchain/` `bytes.vs`, `session.vs`, `wasm.vs`, `records.vs`,
+  `seal.vs`, `serving.vs`, `served.vs`), so the front seed and the packs are the pack builder's, at L2's landing. No
+  pack, seed, tag or main push is on this branch.
+- **The command.** `bin/vs build --jobs 4 --link /home/user/un-work/l2` at this entry's commit. It runs alone, in the
+  background, with a 2-hour limit and a log, and is judged by its own lines (`HARVEST:`, `RECORDS-CHECK:`). The last
+  build of this shape, L1's pair #4, ran 1:47:45 – 2:06:33 PM ET on 2026-12-14 with a stale set of 8 records. L2's
+  stale set is every form of the thirteen corpus files, so that time is no basis for this one, and none is quoted
+  (rule 19).
+- **The pair's first check**, before any test is read: the 3-line program's E row reads 0 in its third and fourth
+  fields (L1's pair #4: `E 9686 380094 0 0`).
+- **Then "What the pair must show"** (the 677704c96 list, items 1–6, in order). Item 5's tests, each file alone, in
+  both modes where §4 says so:
+  - `test/xfail/type-system/un/`, all fourteen;
+  - `lu_noret_test` and the `un_java_arms` pin;
+  - added by the merges: `carried_chain_test` (unit 7's carry under Q2), the four `meter_*` tests and the nine
+    `u7_*` tests of test/vs (the cost and meter namespaces, unmarked), and `lang_ns_float_box_unbox_test`;
+  - added by records.vs: `u2_record_lines_test`, `u2_link_stream_test`, `u7_record_cert_lines_test`,
+    `corpus_lists_agree_test`, `u4_labels_test`.
+  - `un_lazy_cost_test`'s claim is first re-read with the 12-14 probe (the entry "A cost claim did not compile …").
