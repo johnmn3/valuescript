@@ -31853,10 +31853,10 @@
               (if (nil? nm) acc (assoc acc nm (ty-meta-flags (nth as 1) []))))
             acc))
         :else acc))))
-(defn ty-root-defs [n0 acc]   ;; the root's def nodes, each [view raw] (raw: as the root holds it)
+(defn ty-root-defs [n0 acc]   ;; the root's def nodes, in order (unit 7's cost-root-names and its tests read them too)
   (let [n (ty-node n0)]
     (cond (nil? n) acc
-          (= (.-op n) "def") (conj acc [n n0])
+          (= (.-op n) "def") (conj acc n)
           (= (.-op n) "do") (let [arr (.-forms n)]
                               (if (nil? arr) acc (loop [i 0 a acc] (if (< i (form-count arr)) (recur (+ i 1) (ty-root-defs (form-nth arr i) a)) a))))
           :else acc)))
@@ -31919,12 +31919,12 @@
 (defn ty-infer-root-now! [node nsc]
   (let [defs (ty-root-defs node [])
         flags (ty-root-flags node {})
-        pn (reduce (fn [a dr] (if (nil? a) (let [nm (ty-qualify (.-name (nth dr 0)) nsc)] (if (ty-ends? nm "--vs-fn") (subs nm 0 (- (count nm) 7)) nil)) a)) nil defs)
+        pn (reduce (fn [a dr] (if (nil? a) (let [nm (ty-qualify (.-name dr) nsc)] (if (ty-ends? nm "--vs-fn") (subs nm 0 (- (count nm) 7)) nil)) a)) nil defs)
         whole (= (deref ty-def-seq) (count defs))]
     (reset! ty-frames {})
     (let [n (loop [i 0 cnt 0]
               (if (< i (count defs))
-                (let [d (nth (nth defs i) 0)
+                (let [d (nth defs i)
                       _ (reset! ty-def-last (if whole (= i (- (count defs) 1)) false))
                       ;; the try's body closes over d, nsc, flags and pn, and no more. MEASURED 2026-12-15, pair
                       ;; db7ccd480a52cfd7: with `whole`, `i` and `defs` in it too (seven), the linked builder packed
