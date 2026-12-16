@@ -2,12 +2,11 @@ vs-record 1
 name eve.deftype-proto.coalesc/DEFAULT_DATA_SIZE
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:b9f3a8cc88d4c0703655f2b74a5b1c742521e13d0e08d88ed7ff5102f510d9f4 62
-module value value.wasm sha256:2910769f69b8b33ddc8238dfe0eac22e17ca34210bc77132401c28027b2d0cf9 1296 kind=2
+module value value.wasm sha256:5a79b949eaa0ab18474581cf0a95e2b0ad8cff1a30866de54194045c875f82ba 581 kind=2
 module meta meta.wasm sha256:6e830196b12e88cfdaa654183d8274a5118894b122a89bc1f8062963cfb0d877 732 kind=0
 leaf value 0 "eve.deftype-proto.coalesc/DEFAULT_DATA_SIZE"
 leaf value 1 "vs.core/rt-lng-bits"
-leaf value 2 "vs.core/num-mul"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 2 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.coalesc/DEFAULT_DATA_SIZE"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -20,5 +19,9 @@ leaf meta 8 "\x02:const"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:any [:arity "vs.core/num-mul" 6]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/DEFAULT_DATA_SIZE" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

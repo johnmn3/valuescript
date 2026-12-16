@@ -2,7 +2,6 @@ vs-record 1
 name java.io.Reader/-read-all
 source src/java/io/Reader.vs
 span sha256:65977bcfb149c51e3e6027fe505774aaad5f2bfa8549e445f282648e695761a6 206
-order 1000000
 module fn fn.wasm sha256:3230b6bc155fb8dbb7c31ef3fc23c60a65cf3053a4b43e1972cb0006de03b70b 872 kind=1 arity=65
 leaf fn 0 "transient"
 leaf fn 1 "-readChars"
@@ -13,5 +12,9 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "apply"
 leaf fn 7 "java.nio.charset.Charset/-from-code-points"
 leaf fn 8 "conj!"
+type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.io.Reader/-read-all" ["r"] [1 :loop [["acc" [2 :any "no-axiom clojure.core/transient"]]] [3 :let "v" [4 :call "java.io.Reader/-read-chars" [5 :var "r"] [6 :const 8192]] [7 :if [8 :any "no-axiom nil?"] [9 :let "acc'1" [10 :any "no-axiom clojure.core/persistent!"] [11 :any "no-axiom apply"]] [12 :recur [13 :any "no-axiom clojure.core/conj!"]]]]]]
+cost none :any 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

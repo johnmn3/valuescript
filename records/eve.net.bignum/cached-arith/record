@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/cached-arith
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a691f5cab511af977e7afee811a3023b19d186ae21444bda770f85d962bb95b6 705
-module meta meta.wasm sha256:563a523543ffd93f9ab0a4ff842bedcdc53a7c00244a4a9b359b894ec8814a4c 920 kind=0
-module fn fn.wasm sha256:33fb32f9cd9035b5d8aa607457356e0807a871363bd54ce851d659458d5fe278 876 kind=1 arity=65
+module meta meta.wasm sha256:caa99e160d025751e0781800df6a11cb03eef5a140ed901cb31f32ed6d31fcd6 934 kind=0
+module fn fn.wasm sha256:a1d51e8b6b6eddca1b681811be622ddd9870d3c8d779990f4a8d1d949b474446 943 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/cached-arith"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,23 +16,29 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "{:modpow :modmul :modinv} over big-endian bytes for calls that share the modulus n (any other modulus falls back to\x0a   the uncached rows)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01n"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "identity"
 leaf fn 2 "eve.net.bignum/mont-ctx"
 leaf fn 3 "\x02:n"
-leaf fn 4 "get"
-leaf fn 5 "vs.core/char-count"
-leaf fn 6 "\x02:modpow"
-leaf fn 7 "clo-9e7c47005e06eb76"
-leaf fn 8 "\x02:modmul"
-leaf fn 9 "clo-bd7061a1ae7da6a9"
-leaf fn 10 "\x02:modinv"
-leaf fn 11 "eve.net.bignum/modinv"
-leaf fn 12 "make-fn-value"
-leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "\x02:modpow"
+leaf fn 8 "clo-84ea7da32aae7de3"
+leaf fn 9 "\x02:modmul"
+leaf fn 10 "clo-81eec392293a3a25"
+leaf fn 11 "\x02:modinv"
+leaf fn 12 "eve.net.bignum/modinv"
+leaf fn 13 "make-fn-value"
+leaf fn 14 "vs.core/rt-kvmap-own"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :max :long t1 :long] [:Arith :max t2 [:or :nil t3] t4] [:Counted t5] [:Join :long t4 t2] [:Join [:or :nil [:seq t1]] [:or :nil [:seq t3]] [:or :nil t6]] [:Join [:vec t1] [:vec [:any [:no-summary "lazy-seq*"]]] t5] [:Seqable t0 t1] [:Seqable t5 t7] [:Seqable t6 t3]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/cached-arith" ["n"] [1 :let "n'1" [2 :any "no-axiom vec"] [3 :let "ctx" [4 :call "eve.net.bignum/mont-ctx" [5 :var "n'1"]] [6 :let "nl" [7 :let "r__gdf1381506408_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf1381506408_0"]]] [13 :let "len" [14 :op "count" ["any"] [15 :var "n'1"]] [16 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

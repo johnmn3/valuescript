@@ -1,0 +1,43 @@
+vs-record 1
+name vs.analyzer/eo-apply-sum
+source src/vs/analyzer.vs
+span sha256:8e85ba2e89b6f0a57f3f354aefac80e59daeb7b9950d3e41ecd30be4129c3d36 1106
+module fn fn.wasm sha256:7942d1eabc493862c9cf1f625376ee7bc20d0cf17935b8ef681a04a67a743729 3814 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "fn"
+leaf fn 5 "vs.analyzer/eo-core?"
+leaf fn 6 "fn*"
+leaf fn 7 "vs.analyzer/eo-none"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.analyzer/eo-walk"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 "count"
+leaf fn 13 "vs.analyzer/eo-join"
+leaf fn 14 "?"
+leaf fn 15 "vs.analyzer/eo-ext"
+leaf fn 16 "vs.analyzer/caps-entry-add!"
+leaf fn 17 "vs.analyzer/eo-lab"
+leaf fn 18 "deref"
+leaf fn 19 "reset!"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vs.analyzer/lu-mentions?"
+leaf fn 22 "vs.analyzer/eo-fate!"
+leaf fn 23 "vs.analyzer/eo-inline-fn"
+leaf fn 24 "vs.analyzer/eo-fncall!"
+leaf fn 25 "vs.analyzer/eo-apply-vals"
+inline vs.analyzer/eo-all-of
+inline vs.analyzer/eo-captures!
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-fn-lit?
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-lat?
+type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :long]] [:fn [[t0 [:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-apply-sum" ["e" "f" "env"] [1 :let "nfix" [2 :any "no-axiom nth"] [3 :let "lat" [4 :any "no-axiom nth"] [5 :let "modes" [6 :any "no-axiom nth"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :let "args" [10 :loop [["i" [11 :const 1]] ["out" [12 :op "vector" []]]] [13 :if [14 :any "no-axiom <"] [15 :let "x" [16 :any "no-axiom form-nth"] [17 :recur [18 :any "no-axiom +"] [19 :any "conj-receiver"]]] [20 :var "out"]]] [21 :let "all" [22 :call "vs.analyzer/eo-all-of" [23 :var "args"]] [24 :any "op do"]]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

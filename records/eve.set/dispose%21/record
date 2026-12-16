@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/dispose!
 source vendor/eve/src/eve/set.cljc
 span sha256:452fa101137244b27ca4029ec84fb6c9aa9311fe7faa19916f81ba2f763daa72 536
-module meta meta.wasm sha256:7e8c74cd08d94dbc20401f4c9f3b54bfadb77e55a4ef96bdc0f6f2efc4c5538b 962 kind=0
-module fn fn.wasm sha256:33dc6c83d415e936f675f50e5e0dbd814159e09ade2b089438827e0c8155dc1f 2843 kind=1 arity=65
+module meta meta.wasm sha256:1a96c75c30150b1af52016b752c676e581e2e6e238e55ae02b011534bd02c703 976 kind=0
+module fn fn.wasm sha256:9b78a8aed1a4ce4efbc4a8326f8494cdad084353be4ce21ea8f9b44d37d6d624 3002 kind=1 arity=65
 leaf meta 0 "eve.set/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Dispose an EveHashSet, freeing its entire HAMT tree and header block.\x0a   Call this when the set is no longer needed to reclaim slab memory.\x0a\x0a   WARNING: After disposal, the set must not be used."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01hash-set"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
@@ -28,22 +29,26 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "number?"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "mmap/load-i32"
-leaf fn 12 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 13 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 14 "vs.core/num-not-equals"
-leaf fn 15 "eve.set/free-hamt-node!"
-leaf fn 16 "eve.slab-io/domains"
-leaf fn 17 "deref"
-leaf fn 18 "nth"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "mmap/i32"
+leaf fn 10 "mmap/load-i32"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 12 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 13 "vs.core/num-not-equals"
+leaf fn 14 "eve.set/free-hamt-node!"
+leaf fn 15 "eve.slab-io/domains"
+leaf fn 16 "deref"
+leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 18 "vs.core/prog--nth--2"
 leaf fn 19 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 20 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
+type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/dispose!" ["hash-set"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "hash-set"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "hash-set"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :any "op var"]] [12 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

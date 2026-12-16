@@ -151,6 +151,40 @@
 
 (defn starts-with? "s holds x at 0" [s x] (and (>= (vs.core/byte-count s) (vs.core/byte-count x)) (= (vs.core/byte-subs s 0 (vs.core/byte-count x)) x)))
 
+(defn restamp-skip?
+  "THE RE-STAMP's skip (vs build --land, toolchain/vs-build.vs restamp!): `check` is the records check's output, `pair16`
+   the installed pair's first 16 hex -> true only when the check reads stale 0 · doubled 0 AND its RECORDS-CHECK line
+   names `pair16` as the builder of record (the first minter: ` · minter <pair16> `)."
+  [check pair16]
+  (let [i (index-of check "RECORDS-CHECK: " 0)
+        line (if (< i 0) "" (let [e (index-of check "\n" i)] (subs check i (if (< e 0) (count check) e))))]
+    (and (> (count pair16) 0)
+         (>= (index-of line "stale 0 · doubled 0" 0) 0)
+         (>= (index-of line (str " · minter " pair16 " ") 0) 0))))
+
+(defn land-records-commit
+  "THE LANDING'S OWN RECORDS (vs build --land): the kernel ports and the harvest write records into the tree, and the
+   dev image that follows is keyed by HEAD:records, so it refuses a dirty records tree. `porcelain` is
+   `git status --porcelain -- records` over `tree` -> nil when it names no path, else {:paths <rows> :argvs [<add>
+   <commit>]}: the two git commands that make HEAD:records the records the landing wrote (the commit limited to
+   records/, through the hooks). MEASURED before (2026-12-13 3:41 AM ET, land-next 91b281e7219): the kernel port
+   re-encoded vs.kernel.wasm.program-runtime (KERNEL-ENCODE-PARITY 3256/3256, 3258 records written), the link,
+   speed gate and install passed, then `dev image: refused — the records tree has uncommitted changes` and --land
+   exited 1 — a landing whose kernel port re-encodes could never pass its own dev image."
+  [tree porcelain]
+  (let [n (count porcelain)
+        rows (loop [p 0 k 0]
+               (if (>= p n)
+                 k
+                 (let [i (index-of porcelain "\n" p) e (if (< i 0) n i)]
+                   (recur (inc e) (if (> (- e p) 3) (inc k) k)))))]
+    (when (> rows 0)
+      {:paths rows
+       :argvs [["git" "-C" tree "add" "-A" "--" "records"]
+               ["git" "-C" tree "commit" "-q" "-m"
+                (str "records: the landing's own kernel ports and harvest (" rows " paths), committed by vs build --land before its dev image")
+                "--" "records"]]})))
+
 (defn- stat [p] (wasi/path-filestat p))
 
 (defn exists? "p names a file or a directory" [p] (not (number? (stat p))))

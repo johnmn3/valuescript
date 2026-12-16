@@ -2,6 +2,17 @@ vs-record 1
 name vs.core/prog--+'--0
 source src/vs/core.vs
 span sha256:70844815bd802e660deb3a6bcf9ccc491d9792274686eb6c39bb5fb224a33777 23
-module fn fn.wasm sha256:09753af34cb6969eafd8aed54af3913679e6dcaedf07f471d51cd3859600aa5f 315 kind=1
+module fn fn.wasm sha256:967d94b31b5044dba9a25c3cb26719fdf62a90ac64e4b67ca986cdafbc08db2a 337 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--+'--0" [] [1 :const 0]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

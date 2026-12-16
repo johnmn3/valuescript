@@ -5,5 +5,9 @@ span sha256:249847bcf5b5c4021e7a67676b900fc3ad55ad9f4cb9cf23e23c05b799c008ae 70
 module fn fn.wasm sha256:2c5bdcd9ac2f5a4f05e7ec1fd4e673ae1c97d0adcd108082d0917b35889fb526 407 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/prog-h-cs-case"
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-str-all"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/char-lower-case" ["s"] [1 :any "no-axiom vs.core/prog-h-cs-case"]]
+cost none :any 1
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

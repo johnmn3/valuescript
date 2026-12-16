@@ -1,0 +1,62 @@
+vs-record 1
+name vs.cost.infer/raw-result?
+source src/vs/cost/infer.vs
+span sha256:18400536cd762ea14602825faed05cb325403f14d397d2dd6abd31c05dc33df5 1423
+module fn fn.wasm sha256:22132186418cd097dd2fc63ccbc50dc36b02bb37ca3d0683bb3f6a7b1bac21ee 877 kind=1
+module clo-91459e520bbc82d2 clo-91459e520bbc82d2.wasm sha256:a91cd2a6569c6ab868091da307b00dd67e891a8f2943f0519f7ac4b9dacb7c4c 434 kind=1 cid=clo-91459e520bbc82d2 capc=0 argc=2
+module clo-dd2a342de921de19 clo-dd2a342de921de19.wasm sha256:e7ee526ffe6afd062defd84203aaa6bae1bcc985635a9036066dc4500ffa39aa 899 kind=1 cid=clo-dd2a342de921de19 capc=1 argc=2
+module clo-d1e6ab1cb827a72f clo-d1e6ab1cb827a72f.wasm sha256:b0038d3b1b6a16135900d3bdefdf85155dc36c465fe727815786b22e2a524ae7 1058 kind=1 cid=clo-d1e6ab1cb827a72f capc=1 argc=1
+module clo-80f2dec48284b145 clo-80f2dec48284b145.wasm sha256:a84db8dcb340c3f664bc83b46f9c8eb0d37a8c455e60c98f305eebf346f0d498 396 kind=1 cid=clo-80f2dec48284b145 capc=0 argc=2
+module clo-07fb52d463825654 clo-07fb52d463825654.wasm sha256:b1b3ffccea9bf15518fdea0deb8a2b90f27bc9d232828cd9e4ce798983c0414e 561 kind=1 cid=clo-07fb52d463825654 capc=1 argc=1
+module clo-5e683530e57bd9f8 clo-5e683530e57bd9f8.wasm sha256:8516cb06711b5c13e55a6f6e1e684f94a1380c7a734d133a6ba8e3773e88be02 361 kind=1 cid=clo-5e683530e57bd9f8 capc=2 argc=1
+leaf fn 0 "clo-91459e520bbc82d2"
+leaf fn 1 "identity"
+leaf fn 2 "vs.cost.infer/nodes-into"
+leaf fn 3 "clo-dd2a342de921de19"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "reduce"
+leaf fn 6 "clo-07fb52d463825654"
+leaf fn 7 "vs.cost.infer/results"
+leaf fn 8 "vs.cost.infer/v-remove"
+leaf fn 9 "count"
+leaf fn 10 "less-than"
+leaf fn 11 "clo-5e683530e57bd9f8"
+leaf fn 12 "vs.cost.infer/v-every?"
+leaf clo-91459e520bbc82d2 0 "nth"
+leaf clo-91459e520bbc82d2 1 "get"
+leaf clo-91459e520bbc82d2 2 "conj"
+leaf clo-91459e520bbc82d2 3 "assoc"
+leaf clo-dd2a342de921de19 0 "nth"
+leaf clo-dd2a342de921de19 1 "identity"
+leaf clo-dd2a342de921de19 2 "\x02:let"
+leaf clo-dd2a342de921de19 3 "values-equal"
+leaf clo-dd2a342de921de19 4 "vs.core/rt-vec-lit"
+leaf clo-dd2a342de921de19 5 "\x02:loop"
+leaf clo-dd2a342de921de19 6 "reduce"
+leaf clo-dd2a342de921de19 7 "clo-d1e6ab1cb827a72f"
+leaf clo-dd2a342de921de19 8 "vs.cost.infer/recurs-into"
+leaf clo-dd2a342de921de19 9 "vs.cost.infer/v-mapcat"
+leaf clo-d1e6ab1cb827a72f 0 "clo-80f2dec48284b145"
+leaf clo-d1e6ab1cb827a72f 1 "count"
+leaf clo-d1e6ab1cb827a72f 2 "nth"
+leaf clo-d1e6ab1cb827a72f 3 "conj"
+leaf clo-d1e6ab1cb827a72f 4 "vs.core/rt-supersede"
+leaf clo-80f2dec48284b145 0 "nth"
+leaf clo-80f2dec48284b145 1 "vs.core/rt-vec-lit"
+leaf clo-07fb52d463825654 0 "nth"
+leaf clo-07fb52d463825654 1 "\x02:call"
+leaf clo-07fb52d463825654 2 "values-equal"
+leaf clo-07fb52d463825654 3 "\x02:self"
+leaf clo-07fb52d463825654 4 "get"
+leaf clo-5e683530e57bd9f8 0 "vs.cost.infer/fresh-src?"
+inline vs.cost.infer/all-nodes
+inline vs.cost.infer/conj-at
+inline vs.cost.infer/recurs
+inline vs.cost.infer/v-from
+inline vs.cost.infer/v-map2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :axioms] t3] [:Get t0 [:key :self] t4] [:Get t1 [:key :answers] t2] [:Get t3 [:tuple :nil :nil] t1]] [:fn [[t0 [:any :loop-widen]] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/raw-result?" ["ctx" "body"] [1 :let "add" [2 :fn []] [3 :let "ns" [4 :call "vs.cost.infer/all-nodes" [5 :var "body"]] [6 :let "src" [7 :any "no-axiom reduce"] [8 :let "ls" [9 :call "vs.cost.infer/v-remove" [10 :fn []] [11 :call "vs.cost.infer/results" [12 :var "body"]]] [13 :let "and__0" [14 :any "no-axiom <"] [15 :if [16 :var "and__0"] [17 :call "vs.cost.infer/v-every?" [18 :fn []] [19 :var "ls"]] [20 :var "and__0"]]]]]]]]
+cost none :callee 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

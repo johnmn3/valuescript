@@ -23,5 +23,9 @@ inline vs.macros/-acc2
 inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
+type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:no-summary "vs.form-runtime/makeList"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/auto-walk-dotimes" ["form" "parallel?"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "form"]] [4 :if [5 :let "and__0" [6 :any "no-axiom <"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :call "vs.form-runtime/isVector" [11 :call "vs.macros/-fnth" [12 :var "form"] [13 :const 1]]] [14 :if [15 :var "and__1"] [16 :call "vs.macros/-val-eq" [17 :call "vs.form-runtime/formCount" [18 :call "vs.macros/-fnth" [19 :var "form"] [20 :const 1]]] [21 :const 2]] [22 :var "and__1"]]] [23 :var "and__0"]]] [24 :let "bindings" [25 :call "vs.macros/-fnth" [26 :var "form"] [27 :const 1]] [28 :let "new-bindings" [29 :call "vs.macros/-make-vector" [30 :call "vs.macros/-acc2" [31 :call "vs.macros/-fnth" [32 :var "bindings"] [33 :const 0]] [34 :call "vs.macros/auto-walk-form" [35 :call "vs.macros/-fnth" [36 :var "bindings"] [37 :const 1]] [38 :var "parallel?"]]]] [39 :call "vs.macros/-make-list" [40 :call "vs.macros/-acc-into" [41 :call "vs.macros/-acc-push" [42 :call "vs.macros/-acc1" [43 :call "vs.macros/-fnth" [44 :var "form"] [45 :const 0]]] [46 :var "new-bindings"]] [47 :call "vs.macros/-auto-walk-range" [48 :var "form"] [49 :const 2] [50 :var "n"] [51 :const :other]]]]]] [52 :call "vs.macros/auto-walk-let" [53 :var "form"] [54 :var "parallel?"]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

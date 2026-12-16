@@ -1,0 +1,66 @@
+vs-record 1
+name vs.cost.infer/pass-solved
+source src/vs/cost/infer.vs
+span sha256:afd15339db220e064cb800edfc8edb00c73be2f12d0779df81ecde29a64416f2 590
+module fn fn.wasm sha256:9fb074df0feb4ee35b3b243ce33ec98f754f2309e70cb904288fc78f2dc2fd15 1762 kind=1
+module clo-1a17d9bf5111e31f clo-1a17d9bf5111e31f.wasm sha256:ab0fa1b42dcba48b73ff797d57cf124ba9d8cf0b1d39e1bb078a245a615ca910 375 kind=1 cid=clo-1a17d9bf5111e31f capc=1 argc=1
+module clo-d1f35948d5b425f6 clo-d1f35948d5b425f6.wasm sha256:0c2e8e3e2f35b89c73c49c40648c5596eb46d113f111d64b516a6bf52d990ffb 572 kind=1 cid=clo-d1f35948d5b425f6 capc=2 argc=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:res"
+leaf fn 2 "\x02:params"
+leaf fn 3 "vec"
+leaf fn 4 "\x02:self"
+leaf fn 5 "\x02:axioms"
+leaf fn 6 "\x02:callees"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "vs.cost.infer/with-facts"
+leaf fn 9 "\x02:rows"
+leaf fn 10 "\x02:sol"
+leaf fn 11 "zipmap"
+leaf fn 12 "vs.cost.infer/walk"
+leaf fn 13 "identity"
+leaf fn 14 "vs.cost.infer/nodes-into"
+leaf fn 15 "get"
+leaf fn 16 "count"
+leaf fn 17 "less-than"
+leaf fn 18 "\x02:c"
+leaf fn 19 "str"
+leaf fn 20 "some?"
+leaf fn 21 "vs.cost.infer/zero"
+leaf fn 22 "lookup-value"
+leaf fn 23 "vs.cost.infer/lf<="
+leaf fn 24 "first"
+leaf fn 25 "vs.cost.infer: no bound: "
+leaf fn 26 "\x02:recursion"
+leaf fn 27 "name"
+leaf fn 28 "\x02:vs.cost.infer/none"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "ex-info"
+leaf fn 31 "throw-error"
+leaf fn 32 "\x02:vars"
+leaf fn 33 "clo-1a17d9bf5111e31f"
+leaf fn 34 "vs.cost.infer/v-map"
+leaf fn 35 "clo-d1f35948d5b425f6"
+leaf fn 36 "vs.cost.infer/v-keep"
+leaf fn 37 "vs.cost.infer/v-cat"
+leaf clo-1a17d9bf5111e31f 0 "\x02:c"
+leaf clo-1a17d9bf5111e31f 1 "get"
+leaf clo-1a17d9bf5111e31f 2 "first"
+leaf clo-1a17d9bf5111e31f 3 "str"
+leaf clo-d1f35948d5b425f6 0 "\x02:p"
+leaf clo-d1f35948d5b425f6 1 "get"
+leaf clo-d1f35948d5b425f6 2 "first"
+leaf clo-d1f35948d5b425f6 3 "str"
+leaf clo-d1f35948d5b425f6 4 "\x02:sol"
+leaf clo-d1f35948d5b425f6 5 "\x02:vs.cost.infer/absent"
+leaf clo-d1f35948d5b425f6 6 "values-not-equal"
+inline vs.cost.infer/all-nodes
+inline vs.cost.infer/lf-zero?
+inline vs.cost.infer/m-has?
+inline vs.cost.infer/none!
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :c] :long] [:Get t0 [:key :c] :nil] [:Get t0 [:key :p] :nil] [:Seqable t1 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/pass-solved" ["res" "cir" "table" "callees"] [1 :let "vec__0" [2 :var "cir"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "_'1" [6 :any "no-axiom clojure.core/nth"] [7 :let "self" [8 :any "no-axiom clojure.core/nth"] [9 :let "ps" [10 :any "no-axiom clojure.core/nth"] [11 :let "body" [12 :any "no-axiom clojure.core/nth"] [13 :let "st" [14 :call "vs.cost.infer/walk" [15 :call "vs.cost.infer/with-facts" [16 :any "no-axiom vs.core/rt-kvmap-own"] [17 :var "body"]] [18 :any "op map"] [19 :op "vector" []] [20 :var "body"]] [21 :let "ns" [22 :call "vs.cost.infer/all-nodes" [23 :var "body"]] [24 :any "op do"]]]]]]]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

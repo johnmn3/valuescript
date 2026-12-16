@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/view-bytes
 source vendor/eve/src/eve/bin.cljc
 span sha256:366ec1e0af03da104af7607950d094c0c9eb497dfa51ae616e53942ad7f216bd 224
-module meta meta.wasm sha256:7c64b20651243d05b95519f565b7461e59163c6c412b3fb7b7685355b03c997e 960 kind=0
+module meta meta.wasm sha256:e073f0f3222a24129a6cc5ab321273639b588c2f9afcb126f0b0c4dbe4f1eaef 965 kind=0
 module fn fn.wasm sha256:3a9dc2a5ca9d31f7bd1083d6348a891dcb65d0485e9550a85585a35fd82ca9f7 865 kind=1 arity=67
 leaf meta 0 "eve.bin/view-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "\x01off"
 leaf meta 13 "\x01n"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "binary?"
 leaf fn 1 "binary"
 leaf fn 2 "eve.bin/Bin--vs-shape"
@@ -31,5 +32,9 @@ leaf fn 5 "vs.core/rt-struct-alloc-t"
 leaf fn 6 "vs.core/rt-struct-set-mut"
 inline eve.bin/view
 inline eve.flat-io/chunk
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/view-bytes" ["bs" "off" "n"] [1 :call "eve.bin/view" [2 :call "eve.flat-io/chunk" [3 :var "bs"]] [4 :var "off"] [5 :var "n"]]]
+cost none :callee 2
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

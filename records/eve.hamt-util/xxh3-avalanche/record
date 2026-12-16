@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-avalanche
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f4c54bb544a26b8c0404c1db17badeebbb56071d4fa0e555ef06732edf895619 130
-module meta meta.wasm sha256:b2ad2c373bb702358070bb1d00035fc083d114983da6091b4e9f3ffcf64df5c8 790 kind=0
-module fn fn.wasm sha256:25033ee41a9d102ece8cea6fd7b9d5083a6bced38253c8793e5850431f6ab048 3051 kind=1 arity=65
+module meta meta.wasm sha256:62f9ce803f53008e988421269e292163f574e034e70ec5a9de9482c8c3710d47 808 kind=0
+module fn fn.wasm sha256:279336f63511f297b458b4fb397b888655e915d6b62d3d1fa506147dabc596f0 3960 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh3-avalanche"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,26 +14,35 @@ leaf meta 6 "\x01xxh3-avalanche"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.hamt-util/pow2-table"
 leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-quot"
-leaf fn 5 "vs.core/num-mod"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "identity"
-leaf fn 10 "eve.hamt-util/prime-mx1"
-leaf fn 11 "eve.hamt-util/mul128"
-leaf fn 12 "second"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/rt-same?"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "vs.core/num-mod"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "eve.hamt-util/prime-mx1"
+leaf fn 15 "eve.hamt-util/mul128"
+leaf fn 16 "second"
 inline eve.hamt-util/mul64
 inline eve.hamt-util/shr64
 inline eve.hamt-util/xor64
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple :long :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/xxh3-avalanche" ["h"] [1 :let "h'1" [2 :call "eve.hamt-util/xor64" [3 :var "h"] [4 :call "eve.hamt-util/shr64" [5 :var "h"] [6 :const 37]]] [7 :let "h'2" [8 :call "eve.hamt-util/mul64" [9 :var "h'1"] [10 :any "op var"]] [11 :let "h'3" [12 :call "eve.hamt-util/xor64" [13 :var "h'2"] [14 :call "eve.hamt-util/shr64" [15 :var "h'2"] [16 :const 32]]] [17 :var "h'3"]]]]]
+cost none :callee 4
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

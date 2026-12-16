@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/forget-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
-module meta meta.wasm sha256:8d899b7476d136f0cbe973b4b62db390598a98e7c68120fa0ce457ea4f452e32 946 kind=0
-module fn fn.wasm sha256:4e37247f0582bb955c610d8c9d65f3d85192b9c5a67472a0286e05078407d521 6530 kind=1 arity=66
+module meta meta.wasm sha256:c84ca8835f23e20c3c6b4fded1ee031ba0886aac3f542a7245b51eef2400284a 955 kind=0
+module fn fn.wasm sha256:f1633e98683b4f3ddd6cd27910c6f5777fd8a4781cebd98b6440bb2c270101d3 6317 kind=1 arity=66
 leaf meta 0 "eve.tally/forget-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "Drop any registration for root-off in sio's domain without using it
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01root-off"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/sio-root"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -68,30 +69,33 @@ leaf fn 43 "identity"
 leaf fn 44 "eve.tally/placed-registrations"
 leaf fn 45 "vs.core/rt-addr"
 leaf fn 46 "vs.core/rt-lng-bits"
-leaf fn 47 "vs.core/num-mul"
-leaf fn 48 "eve.host/LOCKS"
-leaf fn 49 "vs.core/num-ge"
-leaf fn 50 "eve.host/locking: no lock slot left"
-leaf fn 51 "\x02:slots"
-leaf fn 52 "vs.core/rt-kvmap-own"
-leaf fn 53 "ex-info"
-leaf fn 54 "throw-error"
-leaf fn 55 "eve.host/lock-table"
-leaf fn 56 "vs.core/num-add"
-leaf fn 57 "mmap/load-i32"
-leaf fn 58 "mmap/cas-i32!"
-leaf fn 59 "vs.core/num-inc"
-leaf fn 60 "vs.core/num-dec"
-leaf fn 61 "vs.core/num-bnot"
-leaf fn 62 "vs.base.thread/worker-id*"
-leaf fn 63 "mmap/i32"
-leaf fn 64 "mmap/i32!"
-leaf fn 65 "vs.core/num-zero?"
-leaf fn 66 "mmap/wait-i32"
-leaf fn 67 "clo-e80856970e40a7ec"
-leaf fn 68 "clo-bc30b6322f0d979a"
-leaf fn 69 "try-runtime"
+leaf fn 47 "eve.host/LOCKS"
+leaf fn 48 "vs.core/num-ge"
+leaf fn 49 "eve.host/locking: no lock slot left"
+leaf fn 50 "\x02:slots"
+leaf fn 51 "vs.core/rt-kvmap-own"
+leaf fn 52 "ex-info"
+leaf fn 53 "throw-error"
+leaf fn 54 "eve.host/lock-table"
+leaf fn 55 "vs.core/num-add"
+leaf fn 56 "mmap/load-i32"
+leaf fn 57 "mmap/cas-i32!"
+leaf fn 58 "vs.core/num-dec"
+leaf fn 59 "vs.core/num-bnot"
+leaf fn 60 "vs.base.thread/worker-id*"
+leaf fn 61 "vs.core/num-inc"
+leaf fn 62 "mmap/i32"
+leaf fn 63 "mmap/i32!"
+leaf fn 64 "vs.core/num-zero?"
+leaf fn 65 "mmap/wait-i32"
+leaf fn 66 "clo-73b99b7f9a656323"
+leaf fn 67 "clo-bc30b6322f0d979a"
+leaf fn 68 "try-runtime"
 inline eve.deftype-proto.alloc/domain-root
 inline eve.host/lock!
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/forget-placed!" ["sio" "root-off"] [1 :let "root" [2 :call "eve.deftype-proto.alloc/domain-root" [3 :var "sio"]] [4 :let "lockf166983924_r0" [5 :call "eve.host/lock!" [6 :any "op var"]] [7 :any "op try"]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -18,7 +18,6 @@ eve.net.bignum/sub
 ex-info
 list
 not
-nth
 reduce
 seq
 vec
@@ -35,6 +34,7 @@ vs.core/num-mod
 vs.core/num-mul
 vs.core/num-neg?
 vs.core/num-sub
+vs.core/prog--nth--2
 vs.core/prog-h-c9-loop-src?
 vs.core/prog-h-c9-site-e
 vs.core/prog-h-def-meta!
@@ -47,7 +47,9 @@ vs.core/rt-kvmap-own
 vs.core/rt-lix
 vs.core/rt-lng-bits
 vs.core/rt-ns-of
+vs.core/rt-nth-door
 vs.core/rt-range-parts
+vs.core/rt-same?
 vs.core/rt-seqat
 vs.core/rt-seqkind
 vs.core/rt-var-of

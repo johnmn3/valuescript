@@ -2,10 +2,10 @@ vs-record 1
 name eve.deftype-proto.alloc/ctx-alloc-run!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:e41b7e5265418fd59645004116b42935deb2c98b0fce1970b21330e51e8dfb6d 3456
-module meta meta.wasm sha256:fcedb728e1d4a1a029c84ec8e82e4b4a00b0f1375871155c42778b4550eff4c8 1856 kind=0
+module meta meta.wasm sha256:a6c9a8ce89eaea0d3b874f73e3d8730b01167f5c0e0599e9fb5e586458b1c51b 1870 kind=0
 module value value.wasm sha256:dd27be242cc6b99ba3dccb5789eeeb4c65cfe3929e6c5d0ef4829094d99f14be 533 kind=2
 module meta.1 meta.1.wasm sha256:c1bd308b4b1f6356640433f606943516a8e9c32bc9dfe9a2e0c9241504812110 728 kind=0
-module fn fn.wasm sha256:61088e30a50e1be14b4811f67c4f0dcac715dd8021cba9f7fc685529cfea16bf 28237 kind=1 arity=67
+module fn fn.wasm sha256:60300ccb2a518c1676f4a8142371d57e7cac8d9a91f21b903e4b2ff545b7a9fe 26938 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,9 +24,10 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01ci"
 leaf meta 17 "\x01n"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -66,9 +67,9 @@ leaf fn 19 "\x02:file-paths"
 leaf fn 20 "vs.core/num-double"
 leaf fn 21 "aget"
 leaf fn 22 "vs.core/num-equals"
-leaf fn 23 "vs.core/rt-addr"
-leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "vs.core/num-mul"
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 "vs.core/rt-addr"
+leaf fn 25 "vs.core/rt-lng-bits"
 leaf fn 26 "eve.host/LOCKS"
 leaf fn 27 "eve.host/locking: no lock slot left"
 leaf fn 28 "\x02:slots"
@@ -76,10 +77,10 @@ leaf fn 29 "eve.host/lock-table"
 leaf fn 30 "vs.core/num-add"
 leaf fn 31 "mmap/load-i32"
 leaf fn 32 "mmap/cas-i32!"
-leaf fn 33 "vs.core/num-inc"
-leaf fn 34 "vs.core/num-dec"
-leaf fn 35 "vs.core/num-bnot"
-leaf fn 36 "vs.base.thread/worker-id*"
+leaf fn 33 "vs.core/num-dec"
+leaf fn 34 "vs.core/num-bnot"
+leaf fn 35 "vs.base.thread/worker-id*"
+leaf fn 36 "vs.core/num-inc"
 leaf fn 37 "mmap/i32"
 leaf fn 38 "mmap/i32!"
 leaf fn 39 "vs.core/num-zero?"
@@ -96,21 +97,25 @@ leaf fn 49 "vs.core/num-mod"
 leaf fn 50 "eve.deftype-proto.alloc/find-run"
 leaf fn 51 "vs.core/num-neg?"
 leaf fn 52 "eve.deftype-proto.alloc/claim-run-at!"
-leaf fn 53 "vs.core/num-int"
-leaf fn 54 "vs.core/num-sub"
-leaf fn 55 "mmap/add-i32!"
-leaf fn 56 "eve.mem/-sub-i32!"
-leaf fn 57 "vs.core/num-uint"
-leaf fn 58 "mmap/store-i32!"
-leaf fn 59 "eve.mem/-store-i32!"
-leaf fn 60 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 61 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 62 "clo-91f1437e04283a4e"
-leaf fn 63 "clo-1feb87435354dee3"
+leaf fn 53 "mmap/add-i32!"
+leaf fn 54 "eve.mem/-sub-i32!"
+leaf fn 55 "vs.core/num-int"
+leaf fn 56 "vs.core/num-uint"
+leaf fn 57 "mmap/store-i32!"
+leaf fn 58 "eve.mem/-store-i32!"
+leaf fn 59 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 60 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 61 "clo-91f1437e04283a4e"
+leaf fn 62 "clo-1feb87435354dee3"
+leaf fn 63 "vs.core/num-sub"
 inline eve.deftype-proto.alloc/encode-slab-offset
 inline eve.host/lock!
 inline eve.slab-io/region-load-i32
 inline eve.slab-io/region-store-i32!
 inline eve.slab-io/region-sub-i32!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add [:or :long :nil] t1 t2] [:Arith :mod t2 :nil t3] [:Get t0 [:key :block-sizes] t4] [:Get t0 [:key :data-offsets] t5] [:Get t0 [:key :regions] t6]] [:fn [[t0 :long t1] [:or :long :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/ctx-alloc-run!" ["ctx" "ci" "n"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

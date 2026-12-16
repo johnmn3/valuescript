@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/ty-root-flags
+source src/vs/analyzer.vs
+span sha256:9faa8a8a42ee8768729123933e7b3350d6427340e786b40a4921900423c3d0b1 707
+module fn fn.wasm sha256:214a408d91c15547fa43147af7898a24c155a65edbfead05cb8acbd7f41cfc23 3470 kind=1
+module clo-03e186fa84c10ab0 clo-03e186fa84c10ab0.wasm sha256:784af51bfb232de561e01d4611f5cedd4e5d58e9b5cd5bce04c3edf2994bdab1 358 kind=1 cid=clo-03e186fa84c10ab0 capc=0 argc=2
+leaf fn 0 "vs.analyzer/js-number?"
+leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 2 "op"
+leaf fn 3 "do"
+leaf fn 4 "values-equal"
+leaf fn 5 "clo-03e186fa84c10ab0"
+leaf fn 6 "forms"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "reduce"
+leaf fn 12 "call"
+leaf fn 13 "fn"
+leaf fn 14 "vs.analyzer/ty-var-name"
+leaf fn 15 "args"
+leaf fn 16 "identity"
+leaf fn 17 "vs.core/prog-h-def-meta!"
+leaf fn 18 "count"
+leaf fn 19 "nth"
+leaf fn 20 "vs.analyzer/ty-str-lit"
+leaf fn 21 "vs.analyzer/ty-meta-flags"
+leaf fn 22 "assoc"
+leaf clo-03e186fa84c10ab0 0 "vs.analyzer/ty-root-flags"
+inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-node
+type 1 [:fn [[[:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]] [:any :ambiguous]] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-root-flags" ["n0" "acc"] [1 :let "n" [2 :call "vs.analyzer/ty-node" [3 :var "n0"]] [4 :if [5 :any "no-axiom nil?"] [6 :var "acc"] [7 :if [8 :any "no-axiom ="] [9 :any "no-axiom reduce"] [10 :if [11 :any "no-axiom ="] [12 :let "hn" [13 :call "vs.analyzer/ty-var-name" [14 :call "vs.analyzer/ty-node" [15 :any "op interop-prop"]]] [16 :let "as" [17 :call "vs.analyzer/ty-kids" [18 :any "op interop-prop"]] [19 :if [20 :if [21 :any "no-axiom ="] [22 :any "no-axiom ="] [23 :const :other]] [24 :let "vc" [25 :any "no-axiom nth"] [26 :let "nm" [27 :if [28 :any "no-axiom ="] [29 :let "xs" [30 :call "vs.analyzer/ty-kids" [31 :any "op interop-prop"]] [32 :if [33 :any "no-axiom <"] [34 :call "vs.analyzer/ty-str-lit" [35 :any "no-axiom nth"]] [36 :const nil]]] [37 :const nil]] [38 :if [39 :any "no-axiom nil?"] [40 :var "acc"] [41 :any "no-axiom assoc"]]]] [42 :var "acc"]]]] [43 :var "acc"]]]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

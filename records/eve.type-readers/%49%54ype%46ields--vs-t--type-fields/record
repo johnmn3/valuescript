@@ -7,7 +7,7 @@ module value value.wasm sha256:c1f877f75b10f1b5bdc3dc77aa7b6255355071bef04020e99
 module meta meta.wasm sha256:d009f6723386ab5e8ec528de65fcb8d6bbbf26d05904b85b34725c86b7b59c26 512 kind=0
 module meta.1 meta.1.wasm sha256:cb10ed3a65969961186b19857a745d4a3cb4aab5fa2a38b8507fe1f7b43a2e49 609 kind=0
 module meta.2 meta.2.wasm sha256:83a2cbda7c118658cb072451a0302108eba1e9905eb80dc1e2a42d8bfd6089bc 568 kind=0
-module meta.3 meta.3.wasm sha256:1ae7a2b9e1aa1127642533acf1d0ede30dccbd88b74e104357e9308c75f92b0b 736 kind=0
+module meta.3 meta.3.wasm sha256:d4db21f0666014fa775e4e1423bf61a8ab573c05ad51cb58bb14c275c3a59413 753 kind=0
 leaf value 0 "eve.type-readers/ITypeFields--vs-t--type-fields"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -33,8 +33,13 @@ leaf meta.3 6 "\x01-type-fields"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.type-readers/ITypeFields--vs-t--type-fields" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/lines-seq
 source vendor/eve/src/eve/bin.cljc
 span sha256:67ffb4945a6fe8084773e2c1584a9e40c452f608e73fe3008d95ec6070b2f6dc 575
-module meta meta.wasm sha256:c2b4f5ec75a0646745650cab5f2be7003145265241d9c53d2987468eec6f0c7c 1064 kind=0
+module meta meta.wasm sha256:9a16abc0a3f71d9cf39ddc4014220de51e21d2331c9ab9afe54fb59856e3e41c 1078 kind=0
 module fn fn.wasm sha256:9402f3a02e87a29c2ec7663ad216f1bee4630cce10be8716c2ca9701d98475b5 750 kind=1 arity=69
 leaf meta 0 "eve.bin/lines-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -24,13 +24,18 @@ leaf meta 16 "\x01hb"
 leaf meta 17 "\x01d"
 leaf meta 18 "\x01s"
 leaf meta 19 "\x01lim"
-leaf meta 20 "\x02:private"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf meta 20 "vs.core/rt-vec-lit"
+leaf meta 21 "\x02:private"
+leaf meta 22 "list"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vector"
 leaf fn 1 "identity"
 leaf fn 2 "clo-8da48446f060141e"
 leaf fn 3 "lazy-seq*"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add [:any [:no-summary "vs.core/num-ulong"]] t2 t4] [:Arith :sub t4 t4 t5]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.core/num-ulong"]] t3] [:any [:no-summary "lazy-seq*"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/lines-seq" ["b" "hb" "d" "s" "lim"] [1 :any "no-axiom lazy-seq*"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

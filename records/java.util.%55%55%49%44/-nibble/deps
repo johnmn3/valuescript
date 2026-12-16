@@ -1,0 +1,6 @@
++
+clojure.string/replace
+get
+java.util.UUID/-hex-value
+subs
+vs.macros/defn-core

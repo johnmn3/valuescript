@@ -2,8 +2,7 @@ vs-record 1
 name vs.interop/construct*
 source src/vs/interop.vs
 span sha256:2f69c7a10e6c7060530968ec06388c588c50a23d92f4363606502e695a6d9341 1235
-order 1000000
-module fn fn.wasm sha256:e6b5cea9d18050afe95f5884d7bac57d8e3275b99adf5516b828abf21287082a 3256 kind=1 arity=66
+module fn fn.wasm sha256:35b7e7eb2a2a9177b9641bd26932805c99ce66ca336c0f88221170585cb70225 3172 kind=1 arity=66
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -36,5 +35,9 @@ leaf fn 28 " taking "
 leaf fn 29 " args"
 leaf fn 30 "java.lang.IllegalArgumentException"
 leaf fn 31 "throw-error"
+type 1 [:all [t0 t1] [[:Counted t0] [:Get [:or :nil t1] [:key :message] :string] [:Seqable t0 t1]] [:fn [[:string t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.interop/construct*" ["fqcn" "args"] [1 :let "ctor" [2 :any "no-axiom get"] [3 :let "n" [4 :any "no-axiom count"] [5 :if [6 :any "no-axiom not"] [7 :any "no-axiom apply"] [8 :if [9 :call "vs.interop/subclass?" [10 :const :other] [11 :var "fqcn"]] [12 :if [13 :any "no-axiom ="] [14 :call "vs.interop/throwable" [15 :var "fqcn"] [16 :const nil] [17 :const nil]] [18 :if [19 :let "and__0" [20 :any "no-axiom ="] [21 :if [22 :var "and__0"] [23 :any "no-axiom string?"] [24 :var "and__0"]]] [25 :call "vs.interop/throwable" [26 :var "fqcn"] [27 :any "no-axiom first"] [28 :const nil]] [29 :if [30 :let "and__0'1" [31 :any "no-axiom ="] [32 :if [33 :var "and__0'1"] [34 :any "no-axiom nil?"] [35 :var "and__0'1"]]] [36 :call "vs.interop/throwable" [37 :var "fqcn"] [38 :const nil] [39 :const nil]] [40 :if [41 :any "no-axiom ="] [42 :let "c" [43 :any "no-axiom first"] [44 :call "vs.interop/throwable" [45 :var "fqcn"] [46 :any "no-axiom str"] [47 :var "c"]]] [48 :call "vs.interop/throwable" [49 :var "fqcn"] [50 :any "no-axiom first"] [51 :any "no-axiom second"]]]]]] [52 :call "vs.interop/throw!" [53 :const :other] [54 :any "no-axiom str"]]]]]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

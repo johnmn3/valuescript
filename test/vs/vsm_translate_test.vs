@@ -119,6 +119,13 @@
   ;; concurrency is outside the model in this unit (§2.3, §7 Q7)
   (is (= :spawn (get-in (tr/translate-form '(fn [] @(future 1))) [:refused :reason]))))
 
+(deftest a-kernel-port-defn-is-refused-by-name
+  ;; a kernel port's defn is WAT in the DSL (its record's `link kernel`), no VS function: refused before its span is
+  ;; sought, which read every one :stale-record and spent minutes on a common name (§2.6, the census)
+  (let [r (tr/translate-def 'vs.kernel.wasm.boot/alloc_or_die)]
+    (is (nil? (:term r)))
+    (is (= :kernel-port (get-in r [:refused :reason])) (pr-str (:refused r)))))
+
 (deftest no-refusal-is-silent
   (doseq [f '[(fn [s] (.length s)) (fn [] @(future 1)) (fn [x] (java.util.UUID/randomUUID))]]
     (let [r (tr/translate-form f)]

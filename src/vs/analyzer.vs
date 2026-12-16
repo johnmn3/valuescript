@@ -35,12 +35,16 @@
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare vs-letfn-hoistable mx-acc-from)
+(declare cost-def-cert cost-meta-with-cert cost-wants-cert? cost-record-note! cost-dump-onto cost-sigma-note!)   ;; U7 §2.2, §3 step 6: vs-def-core asks the claim hook (end of file) for a certificate
+(declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
+(declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
 
 ;; INTEROP-2 (5108158)'s WIT binding helpers, used above their defs: MEASURED (EM7, 2026-10-19 ET) main 281b20e's
 ;; analyzer.vs did not `compile pair` under main's own builder (`X 2 0 6737 Unable to resolve symbol: vs-foreign-leaf`),
 ;; nor under any post-Branch-A generation — a chain from main's tree died at gen-2 on every analyzer window
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
+(declare eo-note-def-site! eo-qverdict)   ;; unit 3's section (step 4): vs-def-core notes every def, F1 reads the projection
 (declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1 lazy-items-text lazy-meta-text ses-root-take!)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
@@ -1306,9 +1310,9 @@
              (sbv-let-form form) nil)   ;; SBV: a literal vector under a vector pattern is never built
         lf (if (and (nil? sf) (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1))) (lu-let-form form nsc scope) nil)]
     (if (not (nil? sf))
-      (vs-let-core sf scope nsc opts)
+      (do (pass-fire! "sbv") (vs-let-core sf scope nsc opts))
     (if (not (nil? lf))
-      (vs-let-core lf scope nsc opts)   ;; L21 / EM7 A1: the last-use drops (lu-let-form, at the end of this file)
+      (do (pass-fire! "l21") (vs-let-core lf scope nsc opts))   ;; L21 / EM7 A1: the last-use drops (lu-let-form, at the end of this file)
     (if (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1)))
       (let [letscope (scope-child scope)
             acc (vs.analyzer/reader-accum-new)]
@@ -1355,7 +1359,7 @@
                               _ (reset! rtail true)   ;; a loop's body is its recur's tail
                               _ra (reset! recur-arity (accumulator-count acc))
                               lf (lu-loop-form form nsc loopscope)   ;; L21 A2: the recur supersession
-                              b (vs-body (if (nil? lf) form lf) loopscope nsc opts 2 true)]
+                              b (vs-body (if (nil? lf) form (do (pass-fire! "l21") lf)) loopscope nsc opts 2 true)]
                           (reset! rtail t)
                           (reset! recur-arity ra)
                           b)
@@ -1867,6 +1871,8 @@
                                                  (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") nsym)) vm))
                        v)
         (accumulator-3 (vs.analyzer/reader-symbol "do") avr v)))))
+(declare ty-unboxed-note!)   ;; THE ^:unboxed CLAIM (U2 step 6), defined with the type rows below
+(declare ty-fn-init-note!)   ;; THE TYPED ENTRY's fn-literal fact (U2 step 4), defined with the type rows below
 (defn vs-def [form scope ns opts]
   (if (def-reads-local? form scope)
     (let [nsym (form-nth form 1)
@@ -1913,6 +1919,7 @@
                   (vs.analyzer-scope/nsc-mark-private! ns name)
                   nil)
             _ld (mx-def-loads-now! qualified name-sym dmeta)   ;; a def that makes or unmakes a macro loads before the next form
+            _ub (ty-unboxed-note! qualified (vs.analyzer/reader-symbol-meta-form name-sym) dmeta)   ;; THE ^:unboxed CLAIM (U2 step 6)
             opts1 opts
             def-opts (__vs-defOpts opts1 qualified)
             ;; the def INIT re-enters via the vs-analyze SIBLING
@@ -1926,7 +1933,12 @@
             ;; offset on the wasm stack so fromAnode reads its `finalized`
             ;; flag from the real block.
             _lu (if (> len init-idx) (lu-note-def! qualified (form-nth form init-idx) ns scope) nil)   ;; L21 A3: the fresh bit
+            ;; U3 step 4: the def's effect row and ownership summary, noted beside L21's bit (every def reaches here,
+            ;; corpus namespaces too). A walk's rewrite of the def being walked is not noted over its source's summary
+            ;; (f1-walk-q, F1's rule): its new body calls the generated helper
+            _eo (if (> len init-idx) (eo-note-def-site! qualified name-sym dmeta (form-nth form init-idx) ns) nil)
             _di (reset! def-init-fn (and (> len init-idx) (fn-form? (form-nth form init-idx))))   ;; a (fn …) init keeps its name
+            _fi (ty-fn-init-note! qualified (and (> len init-idx) (fn-form? (form-nth form init-idx))))   ;; THE TYPED ENTRY (U2 step 4)
             init (if (> len init-idx)
                    (vs-analyze (form-nth form init-idx) scope ns
                                (vs-child-opts def-opts init-idx))
@@ -1948,8 +1960,11 @@
             ;; def that loads now, its name with no earlier def or declare in this unit — so a watch added to a
             ;; declared var still sees the def (UP1 D1) — takes no second statement. Its metadata rides the def node as
             ;; one printed text ("vsMeta"), which the def's own module answers from `$meta` (runtime_abi.vs
-            ;; def-module-for) and core.vs prog-h-var-meta reads when asked. "" is a lazy def with none; nil an eager one
-            lazy (if (and root? (not earlier?) (not declared?) (not _ld) (user-def-meta? ns))
+            ;; def-module-for) and core.vs prog-h-var-meta reads when asked. "" is a lazy def with none; nil an eager one.
+            ;; The fifth condition (the coordinator's yes, 2026-12-14 11:38 AM ET): a def that claims a cost (U7 §2.2,
+            ;; cost-wants-cert?) stays eager, because unit 7's certificate is computed from the def node below and merged
+            ;; into the metadata statement. Pinned by test/xfail/type-system/un/un_lazy_cost_test.vs
+            lazy (if (and root? (not earlier?) (not declared?) (not _ld) (user-def-meta? ns) (not (cost-wants-cert? name-sym dmeta ns)))
                    (lazy-meta-text (vs.analyzer/reader-symbol-meta-form name-sym) docstring dmeta)
                    nil)
             smeta (vs.analyzer/reader-symbol-meta name-sym)
@@ -1958,7 +1973,11 @@
                                  (if (nil? smeta) (js-obj "vsMeta" lazy) (object-assign smeta "vsMeta" lazy)))
                                docstring)
             dnode (make-def-node qualified name-id init meta)
-            vm (if (user-def-meta? ns) (def-var-meta-form name-sym docstring ns dmeta declared?) nil)]
+            ;; U7 §2.2: a claimed definition's certificate (nil where no claim can be), on its var as :vs.cost/cert
+            cert (if (user-def-meta? ns) (cost-def-cert qualified name-sym dmeta ns dnode init) nil)
+            _sg (if (user-def-meta? ns) (cost-sigma-note! qualified cert) nil)   ;; U7 §7 Q1: a σ bound meters the module
+            vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)
+            _rc (cost-record-note! qualified dnode init ns cert)]   ;; U7 §3 step 6: a minting session's record certificate, every namespace
         (if (or (not (user-def-meta? ns)) (not (nil? lazy)))
           dnode
           ;; (do <def> (vs.core/prog-h-def-meta! (var name) <meta>)), or (do <def> (vs.core/prog-h-def-var! (var name)))
@@ -3729,6 +3748,98 @@
 ;; In a user namespace only (java-lowering?). `(T. …)` and `(new T …)` of a type of this namespace, one argument a field.
 ;; MEASURED before (shipped pair fa6ad04c, one thread, by hand — bench/perfc/view-type): `(:a r)` of a record built in
 ;; the frame, summed, 1,075 ns and 0.87 allocations a read -> 1.4 and none; `(:b (R. i 2))` 12,615 ns and 21 -> 1.2 and none.
+;; ── THE STRUCT ROW'S INLINE IMPLS (type-system U2 §2.2 (d), over U1's struct row 0x108: ty-entry-get's "impls" field) ──
+;; Each deftype / defrecord notes its inline protocol methods here, keyed by "ns/Name", the newest definition last:
+;; the text of an EDN vector of [proto method arity] triples in source order — proto as written ("P" or "ns/P"),
+;; method the method's name, arity its param vector's count (this included) — "[]" when it has none
+(declare ty-esc)
+(def ty-struct-impls (atom nil))
+(defn ty-impl-triples [form]
+  (let [n (form-count form)]
+    (loop [i 3 proto nil s ""]
+      (if (< i n)
+        (let [x (form-nth form i)]
+          (cond
+            (reader-symbol? x)
+            (recur (+ i 1) (if (nil? (reader-symbol-ns x)) (reader-symbol-name x) (str (reader-symbol-ns x) "/" (reader-symbol-name x))) s)
+            (if (form-list? x)
+              (if (nil? proto) false (if (> (form-count x) 1) (if (reader-symbol? (form-nth x 0)) (form-vector? (form-nth x 1)) false) false))
+              false)
+            (recur (+ i 1) proto (str s (if (= s "") "" " ") "[" (ty-esc proto) " " (ty-esc (reader-symbol-name (form-nth x 0))) " "
+                                      (form-count (form-nth x 1)) "]"))
+            :else (recur (+ i 1) proto s)))
+        (str "[" s "]")))))
+(defn ty-struct-impls-note! [qn form]
+  (let [cur (deref ty-struct-impls)
+        a0 (if (nil? cur) (vs.analyzer/reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
+    (reset! ty-struct-impls (vs.analyzer/make-list (vs.analyzer/reader-accum-push a0 (vs.analyzer/make-list (accumulator-2 qn (ty-impl-triples form))))))
+    nil))
+(defn ty-struct-impls-get [qn]                 ;; the newest definition's triples text, or nil when no deftype / defrecord named qn
+  (let [cur (deref ty-struct-impls)]
+    (if (nil? cur)
+      nil
+      (loop [i (- (form-count cur) 1)]
+        (if (< i 0)
+          nil
+          (let [e (form-nth cur i)] (if (= (form-nth e 0) qn) (form-nth e 1) (recur (- i 1)))))))))
+;; THE ^:unboxed CLAIM (type-system U2 step 6, §2.2 (e)): the qualified names whose defn carries :unboxed in its var meta
+;; (on the name symbol or the defn's attr map), noted by vs-def-core and read by the emitter through its hook (vs.jit-wasm
+;; w5-unboxed-install!; this namespace requires vs.jit-wasm, so the read is installed, as THE SLOT FACTS' is). A def of the
+;; name without the meta clears it.
+;; builder code keeps no set: conj or disj on a set, as a value or direct, reaches the pair's ground row accconj (a vector
+;; conj) and traps unreachable (boot.vs:13318; ts/mailbox in/u1.md 2026-12-14 9:37 and 10:20 AM ET, pairs 7 and 8). A name
+;; collection is a MAP atom, name -> true. (They were vectors, read by a scan at every def and every typed-signature
+;; question: with a file's definitions in them the scans were 2,299 of 168,872 samples of a whole analyzer.vs session,
+;; pair a00639307465ef2a, inference on or off.)
+(defn ty-name-in? [m x] (some? (get m x)))
+(defn ty-name-add [m x] (assoc m x true))
+(defn ty-name-drop [m x] (dissoc m x))
+(def ty-unboxed-names (atom {}))
+(defn ty-meta-unboxed? [mf]
+  (cond
+    (nil? mf) false
+    (form-map? mf)
+      (loop [i 0]
+        (if (< (+ i 1) (form-count mf))
+          (let [k (form-nth mf i)]
+            (if (if (reader-keyword? k) (= (.-name k) "unboxed") false)
+              (let [v (form-nth mf (+ i 1))] (if (nil? v) (recur (+ i 2)) (if (= v false) (recur (+ i 2)) true)))
+              (recur (+ i 2))))
+          false))
+    (form-list? mf)
+      (loop [i 0]
+        (if (< i (form-count mf))
+          (if (ty-meta-unboxed? (form-nth mf i)) true (recur (+ i 1)))
+          false))
+    :else false))
+;; THE TYPED ENTRY (U2 step 4, §2.2 (c)): a definition gets typed entries only when it is defined once in its unit and its
+;; var is not ^:dynamic / ^:redef — counted and marked here, as vs-def-core notes each def
+(def ty-def-seen (atom {}))    ;; names defined at least once in the unit
+(def ty-def-multi (atom {}))   ;; names defined more than once
+(def ty-rebind-names (atom {}))
+;; and only when its init is a `(fn …)` form, the fact its frames are chosen by: a fn def's init analyzes to an 'NFN ' node,
+;; which def-module-for frames with its instances and boot.vs's arm (1b) frames as the uni frame over the fn (def_fn_name),
+;; while a def of any other init gets no instance. ty-typed-sigs reads this set, so a callee's instances and a caller's
+;; typed-calls come from one fact (C, ts/mailbox out/u2.md 2026-12-12 5:35 AM ET); a def whose init is not a fn literal and
+;; that has signatures anyway is a defect, trapped by name (vs.jit-wasm/w5-typed-def-set!)
+(def ty-fn-init-names (atom {}))
+(defn ty-fn-init-note! [qn fn?]
+  (reset! ty-fn-init-names (if fn? (ty-name-add (deref ty-fn-init-names) qn) (ty-name-drop (deref ty-fn-init-names) qn)))
+  nil)
+(declare f1-meta-rebind?)
+(defn ty-unboxed-note! [qn smf dmeta]
+  (if (ty-name-in? (deref ty-def-seen) qn)
+    (reset! ty-def-multi (ty-name-add (deref ty-def-multi) qn))
+    (reset! ty-def-seen (ty-name-add (deref ty-def-seen) qn)))
+  (if (or (f1-meta-rebind? smf) (f1-meta-rebind? dmeta))
+    (reset! ty-rebind-names (ty-name-add (deref ty-rebind-names) qn))
+    nil)
+  (if (or (ty-meta-unboxed? smf) (ty-meta-unboxed? dmeta))
+    (reset! ty-unboxed-names (ty-name-add (deref ty-unboxed-names) qn))
+    (reset! ty-unboxed-names (ty-name-drop (deref ty-unboxed-names) qn)))
+  nil)
+(defn ty-unboxed? [qn] (ty-name-in? (deref ty-unboxed-names) qn))
+;; the emitter's read of this is installed by vs.jit-wasm (w5-unboxed-hook: corpus order runs this file BEFORE vs.jit-wasm's forms, so an install form here reset! an atom not yet defined: RUN-TRIP form 227)
 (declare lu-macro?)
 (def view-types (atom nil))
 (defn view-type-add! [nsn tname names]
@@ -4541,6 +4652,7 @@
                   (vs.analyzer-scope/nsc-add-def! ns (str "--vs-nativemut/" (form-nth mut j)))
                   (recur (+ j 1))))
               ;; THE VIEW: the type's fields, for a value of it built in the frame (rv-form); none when the view does not serve it
+              (ty-struct-impls-note! (str (vs.analyzer-scope/nsc-name ns) "/" type-name) form)   ;; the struct row's "impls" (U2)
               (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name
                               (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
               (let [node
@@ -6515,7 +6627,7 @@
 ;;   callee that does not qualify leaves F shared, and the let is analyzed as written. Calls link directly
 ;;   (lu-fresh's note: a with-redefs does not reach a compiled caller), so the copy holds at run time as ZH's NAME__zh does.
 (declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts esc-syms-in ua-let-form1 zh-half
-         zh-on? zh-loop-site zh-helpers zh-caps-emitted zh-n zh-site-vars zh-hoist-lets)
+         zh-on? zh-loop-site zh-helpers zh-caps-emitted zh-n zh-site-vars zh-hoist-lets zh-var-check)
 (defn esc-l [acc] (vs.analyzer/make-list acc))
 (defn esc-sym-is? [x nm] (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) nm) false) false))
 ;; every symbol name in a binding position of x (let / loop / fn params / doseq … vectors, destructuring included), onto acc
@@ -6558,11 +6670,22 @@
     :else x))
 (def esc-n (atom 0))
 (defn esc-fresh [stem] (do (reset! esc-n (+ (deref esc-n) 1)) (ua-sym (str stem "--vs-esc" (deref esc-n)))))
+;; U3 step 9 · THE SEEN CALLEE GUARDED (C's ruling (a), 2026-12-13, out/u3.md). An inlined helper is a copy of its body,
+;; so the site is guarded on the helper's var as ZH's copies are (zh-guard): a redefined helper runs the let as written.
+;; The caps are made before the root form's splice (esc-cap-top, below auto-walk's walks); a callee with no cap is
+;; not inlined. esc-inl-heads: the callees one candidate's rewrite inlined (bare names)
+(def esc-inl-heads (atom []))
+(defn esc-name-in? [v s] (loop [i 0] (if (< i (count v)) (if (= (nth v i) s) true (recur (+ i 1))) false)))
+(defn esc-capped? [hn ns]   ;; zh-cap!'s name for the bare h of this namespace, made
+  (let [seen (deref zh-caps-emitted)
+        cn (str (vs.analyzer-scope/nsc-name ns) "/" hn "__zhcap")]
+    (if (nil? seen) false (loop [i 0] (if (< i (form-count seen)) (if (= (form-nth seen i) cn) true (recur (+ i 1))) false)))))
 ;; THE SEEN CALLEE: the call x = (h a…) inlined, or nil. lets: the enclosing let form (its binders the call site's locals)
 (defn esc-inline-call [x hn c lets scope ns]
   (let [d (deref agg-defs)
         e (if (or (nil? d) (local-head? hn scope) (ua-names-has? (esc-binders lets (vs.analyzer/reader-accum-new)) hn)
-                  (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn)))
+                  (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn))
+                  (not (esc-capped? hn ns)))   ;; U3 step 9: no cap, no guard, no copy
             nil
             (f6-direct-def-ent d (str (vs.analyzer-scope/nsc-name ns) "/" hn)))
         parts (if (nil? e)
@@ -6575,7 +6698,7 @@
         body (if (nil? parts) nil (form-nth parts 1))
         np (if (nil? ps) -1 (form-count ps))
         _ (if (esc-trace?)
-            (esc-trace! (str "inline " hn ": defs " (if (nil? d) "none" "kept") ", entry " (if (nil? e) "none" "found")
+            (esc-trace! (str "inline " hn ": cap " (if (esc-capped? hn ns) "made" "none") ", defs " (if (nil? d) "none" "kept") ", entry " (if (nil? e) "none" "found")
                              ", parts " (if (nil? parts) "none" "read") ", params " np " for " (- (form-count x) 1)))
             nil)]
     (if (if (= np (- (form-count x) 1))
@@ -6604,8 +6727,11 @@
                                (if (if (local-head? f scope) true (ua-names-has? site f)) false (recur (+ j 1)))))
                            true))))]
         (if hyg
-          ;; every param renamed to a fresh name first, so a substituted argument (c) never meets a later param's name
-          (loop [j 0 b body gs (vs.analyzer/reader-accum-new)]
+          ;; every param renamed to a fresh name first, so a substituted argument (c) never meets a later param's name;
+          ;; hn joins the candidate's inlined callees (esc-sra-let guards the let on their vars)
+          (do
+           (reset! esc-inl-heads (let [v (deref esc-inl-heads)] (if (esc-name-in? v hn) v (conj v hn))))
+           (loop [j 0 b body gs (vs.analyzer/reader-accum-new)]
             (if (< j np)
               (let [g (esc-fresh (js-nth pnames j))]
                 (recur (+ j 1) (esc-subst b (js-nth pnames j) g) (vs.analyzer/reader-accum-push gs g)))
@@ -6615,7 +6741,7 @@
                     (if (esc-sym-is? a c)
                       (recur (+ j 1) (esc-subst b (reader-symbol-name g) a) binds)
                       (recur (+ j 1) b (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push binds g) a))))
-                  (if (= (js-length binds) 0) b (esc-l (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector binds) b)))))))
+                  (if (= (js-length binds) 0) b (esc-l (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector binds) b))))))))
           (do (if (esc-trace?) (esc-trace! (str "inline " hn ": not hygienic")) nil) nil)))
       nil)))
 ;; x with every seen-callee call that receives the candidate c bare inlined (depth-bounded); quoted forms left alone
@@ -6682,6 +6808,42 @@
     (form-vector? x) (let [n (form-count x)] (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-sra-rw (form-nth x j) c m locs))) a))))
     (or (form-map? x) (form-set? x)) (do (if (form-mentions? x c) (ua-refuse! "r12") nil) x)
     :else x))
+;; the let's guard: the callees every accepted candidate's rewrite inlined, and those candidates' binding indexes
+(def esc-guard-heads (atom []))
+(def esc-guard-ixs (atom []))
+(defn esc-guard-note! [i]   ;; the candidate at binding index i is taken: its inlined callees join the let's guard
+  (let [hs (deref esc-inl-heads)]
+    (if (< 0 (count hs))
+      (do (reset! esc-guard-ixs (conj (deref esc-guard-ixs) i))
+          (reset! esc-guard-heads
+                  (loop [k 0 g (deref esc-guard-heads)]
+                    (if (< k (count hs)) (recur (+ k 1) (if (esc-name-in? g (nth hs k)) g (conj g (nth hs k)))) g))))
+      nil)))
+;; the let as written, each guarded candidate's init as (do init): not a map literal, so ESC never takes it again
+(defn esc-fallback [form ixs]
+  (let [bv (form-nth form 1)
+        nb (form-count bv)
+        bv2 (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)]
+                           (if (< j nb)
+                             (recur (+ j 1) (vs.analyzer/reader-accum-push a (if (if (= 1 (bit-and j 1)) (esc-name-in? ixs (- j 1)) false)
+                                                                   (esc-l (accumulator-2 (vs.analyzer/reader-symbol "do") (form-nth bv j)))
+                                                                   (form-nth bv j))))
+                             a)))]
+    (esc-l (mx-acc-onto (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth form 0)) bv2) form 2 (form-count form)))))
+;; zh-guard's shape over caps esc-cap-top made: (if (and <each callee's var holds its cap>) rewritten as-written)
+(defn esc-guard [heads fast slow]
+  (let [n (count heads)
+        tst (loop [i (- n 2) t (zh-var-check (vs.reader-host/sym (nth heads (- n 1)) nil))]
+              (if (>= i 0)
+                (recur (- i 1) (esc-l (accumulator-4 (vs.analyzer/reader-symbol "if") (zh-var-check (vs.reader-host/sym (nth heads i) nil)) t false)))
+                t))]
+    (esc-l (accumulator-4 (vs.analyzer/reader-symbol "if") tst fast slow))))
+(defn esc-guarded [form cur]   ;; the rewritten let cur, under the guard when a taken candidate inlined a callee
+  (let [hs (deref esc-guard-heads)]
+    (if (< 0 (count hs))
+      (do (if (esc-trace?) (esc-trace! (str "inline guarded on " (count hs) " var(s)")) nil)
+          (esc-guard hs cur (esc-fallback form (deref esc-guard-ixs))))
+      cur)))
 ;; THE CELL MAP over the let `form`: the rewritten let, or nil when no binding qualifies
 (defn esc-sra-let [form uname scope ns]
   (if (if (= uname "let") (if (java-lowering? ns) (ls-core-name? "get" scope ns) false) false)
@@ -6689,8 +6851,8 @@
           bv (if (> n 2) (form-nth form 1) nil)
           nb (if (if (nil? bv) false (form-vector? bv)) (form-count bv) 0)]
       (if (if (> nb 0) (esc-even? nb) false)
-        ;; st: [bindings-accum body-accum], one candidate at a time
-        (loop [i 0 off 0 cur form hit false]
+        ;; st: [bindings-accum body-accum], one candidate at a time; the let's guard starts empty (U3 step 9)
+        (loop [i 0 off 0 cur form hit (do (reset! esc-guard-heads []) (reset! esc-guard-ixs []) false)]
           (if (< i nb)
             (let [cbv (form-nth cur 1)
                   cnb (form-count cbv)
@@ -6711,6 +6873,7 @@
                   later (if (>= ci 0) (loop [j (+ ci 2)] (if (< j cnb) (if (esc-sym-is? (form-nth cbv j) c) true (recur (+ j 2))) false)) true)]
               (if (if (>= ci 0) (not later) false)
                 (let [_ (reset! ua-bad false)
+                      _h (reset! esc-inl-heads [])
                       m v
                       ne (zh-half (form-count m))
                       locs (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j ne) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-fresh c))) a)))
@@ -6727,9 +6890,10 @@
                              (if (< j cn) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-sra-rw (esc-inline (form-nth cur j) c cur scope ns 0) c m locs))) a))]
                   (if (deref ua-bad)
                     (recur (+ i 2) off cur hit)
-                    (recur (+ i 2) (+ off (- (+ ne ne) 2)) (esc-l body) true)))
+                    (do (esc-guard-note! i)
+                        (recur (+ i 2) (+ off (- (+ ne ne) 2)) (esc-l body) true))))
                 (recur (+ i 2) off cur hit)))
-            (do (reset! ua-bad false) (if hit cur nil))))
+            (do (reset! ua-bad false) (if hit (esc-guarded form cur) nil))))
         nil))
     nil))
 ;; the let's value form: a loop carries the cells, anything else is a READ
@@ -6913,6 +7077,42 @@
       (and (or (= t "clojure.test") (= t "cljs.test"))
            (or (= nm "deftest") (= nm "is") (= nm "testing") (= nm "are"))))
     false))
+;; ══ THE PASS-FIRING TRACE (type-system U1 §2.8; phase-0 README §2) ══
+;; (pass-fire! pass) records "<pass> <ns/def>", the def being the root's f1-top-name as
+;; auto-walk-analyze computes it (the f1-walk-q atom), when armed by (pass-trace-arm! true) or by
+;; VS_PASS_TRACE=1, which also prints "VS_PASS_TRACE <pass> <ns/def>" per fire. (pass-trace-take!)
+;; answers the recorded vector and empties it (the rung's entries, recorded in vs.jit-wasm's own
+;; atom — that namespace cannot call this one — are drained and appended). The trace reads only
+;; and changes no answer. Numbers here are small ints only (U1 §2.9's build constraint).
+(def pass-trace-armed (atom false))
+(def pass-trace-env-seen (atom 0))
+(def pass-trace-rec (atom []))
+(defn pass-trace-env? []
+  (let [m (deref pass-trace-env-seen)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_PASS_TRACE") "1")]
+        (reset! pass-trace-env-seen (if b 2 1))
+        b)
+      (= m 2))))
+(defn pass-trace-on? [] (or (deref pass-trace-armed) (pass-trace-env?)))
+(defn pass-trace-arm! [on]
+  (reset! pass-trace-armed (if on true false))
+  (vs.jit-wasm/rung-trace-arm! on)
+  on)
+(defn pass-fire! [pass]
+  (if (pass-trace-on?)
+    (let [q (deref f1-walk-q)
+          s (if (nil? q) pass (str pass " " q))]
+      (reset! pass-trace-rec (conj (deref pass-trace-rec) s))
+      (if (pass-trace-env?) (println (str "VS_PASS_TRACE " s)) nil)
+      nil)
+    nil))
+(defn pass-trace-take! []
+  (let [r (deref pass-trace-rec)
+        jr (vs.jit-wasm/rung-trace-take!)]
+    (reset! pass-trace-rec [])
+    (into r jr)))
+
 (defn vs-analyze-list [form scope ns opts]
   (do
     (if (= (form-count form) 0)
@@ -6943,13 +7143,13 @@
             rv (if (if (nil? ls) (nil? ua) false) (rv-form form head scope ns) nil)   ;; THE VIEW, IN FLIGHT: a value built in the frame is its fields
             rd (if (if (nil? ls) (if (nil? ua) (nil? rv) false) false) (rng-doseq-form form uname scope ns) nil)]   ;; THE COUNTED RANGE: a doseq over (range N)
         (cond
-          ls (vs-analyze ls scope ns opts)
-          ua (vs-analyze ua scope ns opts)
-          rv (vs-analyze rv scope ns opts)
-          rd (vs-analyze rd scope ns opts)
+          ls (do (pass-fire! "line-source") (vs-analyze ls scope ns opts))
+          ua (do (pass-fire! "esc") (vs-analyze ua scope ns opts))
+          rv (do (pass-fire! "view-in-flight") (vs-analyze rv scope ns opts))
+          rd (do (pass-fire! "counted-range") (vs-analyze rd scope ns opts))
           (nil? head) (vs-compile-error! "Can't call nil")  ;; Clojure's compiler refuses a nil head: `(nil 1)` (L12 C3, JIT-04)
-          iife (vs-analyze iife scope ns opts)
-          sr (vs-analyze sr scope ns opts)
+          iife (do (pass-fire! "iife") (vs-analyze iife scope ns opts))
+          sr (do (pass-fire! "sbv") (vs-analyze sr scope ns opts))
           (dialect-directive? head) (dialect-directive! form)  ;; (--vs-dialect "cljs"): CLJS INTEROP's dialect (end of file)
           (ovf-directive? head) (ovf-refuse!)  ;; (--vs-long-overflow …): refused — the mode is the command line's (ovf-throw?)
           (sq-nested? form) (vs-syntax-quote form scope ns opts)  ;; `x — the reader's (clojure.core/syntax-quote x) (UP1 D3)
@@ -7257,7 +7457,9 @@
     (= q "vs.core/rt-struct-get") "pure"
     (string-starts-with? q "clojure.core/") (f1-core-verdict (substring-from q 13))
     (string-starts-with? q "clojure.string/") (if (f1-string-pure? (substring-from q 15)) "pure" "unknown")
-    :else (f1-verdict-of q)))
+    ;; F1's own note decides; a name it never noted (a corpus namespace's def, where auto-walk-eligible? does not run)
+    ;; reads unit 3's projection of the summary this compile noted (U3 §2.4, step 4)
+    :else (let [v (f1-verdict-find q)] (if (nil? v) (eo-qverdict q) v))))
 ;; the heads read structurally (their meaning is their children's), each spelled as clojure.core's
 (defn f1-struct-name? [nm]
   (or (= nm "quote") (= nm "comment") (= nm "if") (= nm "do") (= nm "when") (= nm "when-not") (= nm "if-not")
@@ -7666,6 +7868,2824 @@
         nil)
       nil)
     nil))
+;; ══ EFFECTS AND OWNERSHIP (U3) ═════════════════════════════════════════════════════════════════════════════════════
+;; docs/type-system/U3-effects-ownership.md §2. Every definition gets, per arity, an EFFECT ROW — its labels over
+;; alloc / read-cell / write-cell / throw / io / spawn / any, the cells it reaches through a parameter or a var, the
+;; parameters it calls — and an OWNERSHIP SUMMARY — each fixed parameter borrowed, consumed or shared, the result
+;; fresh, a reuse or an alias of a parameter, a scalar or shared. Both are inferred from the source form, callee
+;; summaries read from this compile's table (eo-table), and written as the two record lines of §2.5.
+;;
+;; WHAT THIS IS AND IS NOT (CLAUDE.md, the memory model): a summary is a static account of what THE TALLY's writer
+;; rules already do at run time — which holds a call takes, which it lets go, which block it answers. It frees
+;; nothing, counts nothing and scans nothing; a client (L21, ZH, ESC) reads it where it read a shape before, and each
+;; client's own rule still decides what is rewritten.
+;;
+;; THE MODEL. A frame is one arity's body. Every value in it is described by where it comes from: a ROOT (a
+;; parameter, a block the frame built — a literal, a constructor's result, a cell — a var, or an unknown) and the
+;; PATH from that root (keyword steps, "@" a cell's content, "*" an element). A use of a value is a read, a hold (it
+;; is stored in another root's value), a flow into the frame's result, or an escape. Holds are edges between roots;
+;; when the body is read, results and escapes follow the edges to a fixed point, and each root's two levels — the
+;; whole value's and its parts' — are the answer: a parameter's mode, a let binding's class, whether a cell the
+;; frame built ever left it (if not, its reads and writes are masked: PLAN §6, "the unshared atom is a cell whose
+;; effect row stays in its frame").
+;;
+;; The analyzer is single-threaded at compile time (f1-mode's note), so the frame's state is plain atoms, reset per
+;; frame. Internal values are ints, strings and vectors of them; keywords, sets and maps appear only in what the
+;; public functions answer (eo-summary's shape, §2.1 / §2.2).
+;; lu-mentions? is L21's (defined below, with the last-use pass)
+(declare eo-walk eo-body eo-call eo-core-call eo-class-call eo-closure! eo-inline-fn eo-struct eo-hof-call lu-mentions?)
+
+;; VS_OWN=0 turns every U3 rewrite off (the passes run as before); read once a process, as zh-on?
+;; BEGIN CAPS-LABELS
+;; generated by bin/vs run toolchain/caps-table.vs write from vs.toolchain.caps; do not edit by hand
+(def caps-label-rows
+  [["\n*command-line-args*" "wasi:cli/environment"]
+   ["\nSystem/currentTimeMillis" "wasi:clocks/wall-clock"]
+   ["\nSystem/exit" "wasi:cli/exit"]
+   ["\nSystem/getenv" "wasi:cli/environment"]
+   ["\nSystem/nanoTime" "wasi:clocks/monotonic-clock"]
+   ["\nThread/sleep" "wasi:clocks/monotonic-clock,wasi:io/poll"]
+   ["\njs/process.exit" "wasi:cli/exit"]
+   ["\nmmap/add-i32!" ":vs/raw-memory"]
+   ["\nmmap/bytes" ":vs/raw-memory"]
+   ["\nmmap/bytes!" ":vs/raw-memory"]
+   ["\nmmap/cas-i32!" ":vs/raw-memory"]
+   ["\nmmap/cas-i64!" ":vs/raw-memory"]
+   ["\nmmap/copy!" ":vs/raw-memory"]
+   ["\nmmap/f32" ":vs/raw-memory"]
+   ["\nmmap/f32!" ":vs/raw-memory"]
+   ["\nmmap/f64" ":vs/raw-memory"]
+   ["\nmmap/f64!" ":vs/raw-memory"]
+   ["\nmmap/i32" ":vs/raw-memory"]
+   ["\nmmap/i32!" ":vs/raw-memory"]
+   ["\nmmap/i64" ":vs/raw-memory"]
+   ["\nmmap/i64!" ":vs/raw-memory"]
+   ["\nmmap/load-i32" ":vs/raw-memory"]
+   ["\nmmap/load-i64" ":vs/raw-memory"]
+   ["\nmmap/notify!" ":vs/raw-memory"]
+   ["\nmmap/reserve!" ":vs/raw-memory"]
+   ["\nmmap/store-i32!" ":vs/raw-memory"]
+   ["\nmmap/store-i64!" ":vs/raw-memory"]
+   ["\nmmap/u16" ":vs/raw-memory"]
+   ["\nmmap/u16!" ":vs/raw-memory"]
+   ["\nmmap/u8" ":vs/raw-memory"]
+   ["\nmmap/u8!" ":vs/raw-memory"]
+   ["\nmmap/wait-i32" ":vs/raw-memory"]
+   ["\nsleep" "wasi:clocks/monotonic-clock,wasi:io/poll"]
+   ["\nslurp" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nspit" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nvs.analyzer/rt-slurp" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nvs.cap/block-pollable" "wasi:io/poll"]
+   ["\nvs.cap/blocking-flush" "wasi:io/streams"]
+   ["\nvs.cap/blocking-read" "wasi:io/streams"]
+   ["\nvs.cap/blocking-skip" "wasi:io/streams"]
+   ["\nvs.cap/blocking-splice" "wasi:io/streams"]
+   ["\nvs.cap/blocking-write-and-flush" "wasi:io/streams"]
+   ["\nvs.cap/blocking-write-zeroes-and-flush" "wasi:io/streams"]
+   ["\nvs.cap/check-write" "wasi:io/streams"]
+   ["\nvs.cap/create-dir-at" "wasi:filesystem/types"]
+   ["\nvs.cap/descriptor-streams" "wasi:filesystem/types"]
+   ["\nvs.cap/exit" "wasi:cli/exit"]
+   ["\nvs.cap/fields-entries" "wasi:http/types"]
+   ["\nvs.cap/fields-get" "wasi:http/types"]
+   ["\nvs.cap/fields-set" "wasi:http/types"]
+   ["\nvs.cap/flush" "wasi:io/streams"]
+   ["\nvs.cap/get-arguments" "wasi:cli/environment"]
+   ["\nvs.cap/get-directories" "wasi:filesystem/preopens"]
+   ["\nvs.cap/get-environment" "wasi:cli/environment"]
+   ["\nvs.cap/get-insecure-random-bytes" "wasi:random/insecure"]
+   ["\nvs.cap/get-insecure-random-u64" "wasi:random/insecure"]
+   ["\nvs.cap/get-random-bytes" "wasi:random/random"]
+   ["\nvs.cap/get-random-u64" "wasi:random/random"]
+   ["\nvs.cap/get-terminal" "wasi:cli/terminal-stdin"]
+   ["\nvs.cap/handle" "wasi:http/incoming-handler"]
+   ["\nvs.cap/initial-cwd" "wasi:cli/environment"]
+   ["\nvs.cap/insecure-seed" "wasi:random/insecure-seed"]
+   ["\nvs.cap/instance-network" "wasi:sockets/instance-network"]
+   ["\nvs.cap/kv-delete" "wasi:keyvalue/store"]
+   ["\nvs.cap/kv-exists" "wasi:keyvalue/store"]
+   ["\nvs.cap/kv-get" "wasi:keyvalue/store"]
+   ["\nvs.cap/kv-set" "wasi:keyvalue/store"]
+   ["\nvs.cap/monotonic-now" "wasi:clocks/monotonic-clock"]
+   ["\nvs.cap/monotonic-resolution" "wasi:clocks/monotonic-clock"]
+   ["\nvs.cap/name-lookup" "wasi:sockets/ip-name-lookup"]
+   ["\nvs.cap/now" "wasi:clocks/wall-clock"]
+   ["\nvs.cap/open-at" "wasi:filesystem/types"]
+   ["\nvs.cap/read" "wasi:io/streams"]
+   ["\nvs.cap/read-bytes" "wasi:io/streams"]
+   ["\nvs.cap/read-dir" "wasi:filesystem/types"]
+   ["\nvs.cap/read-via-stream" "wasi:filesystem/types"]
+   ["\nvs.cap/readable-descriptor" "wasi:filesystem/types"]
+   ["\nvs.cap/readlink-at" "wasi:filesystem/types"]
+   ["\nvs.cap/ready" "wasi:io/poll"]
+   ["\nvs.cap/rename-at" "wasi:filesystem/types"]
+   ["\nvs.cap/request-body" "wasi:http/types"]
+   ["\nvs.cap/request-headers" "wasi:http/types"]
+   ["\nvs.cap/request-method" "wasi:http/types"]
+   ["\nvs.cap/request-path" "wasi:http/types"]
+   ["\nvs.cap/resolution" "wasi:clocks/wall-clock"]
+   ["\nvs.cap/resolve" "wasi:sockets/ip-name-lookup,wasi:sockets/network"]
+   ["\nvs.cap/response-body" "wasi:http/types"]
+   ["\nvs.cap/response-headers" "wasi:http/types"]
+   ["\nvs.cap/response-status" "wasi:http/types"]
+   ["\nvs.cap/send-request" "wasi:http/outgoing-handler"]
+   ["\nvs.cap/set-size-at" "wasi:filesystem/types"]
+   ["\nvs.cap/set-times-at" "wasi:filesystem/types"]
+   ["\nvs.cap/skip" "wasi:io/streams"]
+   ["\nvs.cap/splice" "wasi:io/streams"]
+   ["\nvs.cap/stat-at" "wasi:filesystem/types"]
+   ["\nvs.cap/sync" "wasi:filesystem/types"]
+   ["\nvs.cap/tcp-accept" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-create" "wasi:sockets/network"]
+   ["\nvs.cap/tcp-finish-bind" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-finish-connect" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-finish-listen" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-listener" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-local-address" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-remote-address" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-shutdown" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-start-bind" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-start-connect" "wasi:sockets/tcp"]
+   ["\nvs.cap/tcp-start-listen" "wasi:sockets/tcp"]
+   ["\nvs.cap/terminal-kind" "wasi:cli/terminal-stdin"]
+   ["\nvs.cap/udp-create" "wasi:sockets/network"]
+   ["\nvs.cap/udp-finish-bind" "wasi:sockets/udp"]
+   ["\nvs.cap/udp-local-address" "wasi:sockets/udp"]
+   ["\nvs.cap/udp-receive" "wasi:sockets/udp"]
+   ["\nvs.cap/udp-remote-address" "wasi:sockets/udp"]
+   ["\nvs.cap/udp-send" "wasi:sockets/udp"]
+   ["\nvs.cap/udp-start-bind" "wasi:sockets/udp"]
+   ["\nvs.cap/unlink-at" "wasi:filesystem/types"]
+   ["\nvs.cap/writable-descriptor" "wasi:filesystem/types"]
+   ["\nvs.cap/write" "wasi:io/streams"]
+   ["\nvs.cap/write-via-stream" "wasi:filesystem/types"]
+   ["\nvs.cap/write-zeroes" "wasi:io/streams"]
+   ["\nvs.core/num-rand" "wasi:clocks/monotonic-clock"]
+   ["\nvs.core/println-cap" "wasi:cli/stderr,wasi:cli/stdout,wasi:io/streams"]
+   ["\nvs.core/rt-nano-time" "wasi:clocks/monotonic-clock"]
+   ["\nvs.core/rt-write" "wasi:cli/stderr,wasi:cli/stdout,wasi:io/streams"]
+   ["\nvs.core/rt-write-line" "wasi:cli/stderr,wasi:cli/stdout,wasi:io/streams"]
+   ["\nwasi/fd-filestat" "wasi:filesystem/types"]
+   ["\nwasi/fd-filetype" "wasi:filesystem/types"]
+   ["\nwasi/fd-read" "wasi:cli/stdin,wasi:filesystem/types,wasi:io/streams"]
+   ["\nwasi/fd-ready?" "wasi:clocks/monotonic-clock,wasi:clocks/wall-clock,wasi:io/poll"]
+   ["\nwasi/file-size" "wasi:filesystem/types"]
+   ["\nwasi/open" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nwasi/path-create-directory" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nwasi/path-filestat" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nwasi/path-read" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nwasi/path-readdir" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nwasi/path-remove-directory" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nwasi/path-rename" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nwasi/path-unlink-file" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nwasi/path-write" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nwasi/pread!" "wasi:filesystem/types"]])
+(def caps-label-prefixes
+  [["\njs/process.env." "wasi:cli/environment"]
+   ["\njs/Date" "wasi:clocks/wall-clock"]
+   ["\njs/performance" "wasi:clocks/monotonic-clock"]
+   ["\njs/setTimeout" "wasi:clocks/monotonic-clock"]
+   ["\njs/setInterval" "wasi:clocks/monotonic-clock"]
+   ["\njs/clearTimeout" "wasi:clocks/monotonic-clock"]
+   ["\njs/clearInterval" "wasi:clocks/monotonic-clock"]
+   ["\njs/queueMicrotask" "wasi:io/poll"]
+   ["\njs/process.exit" "wasi:cli/exit"]
+   ["\njs/process.env" "wasi:cli/environment"]
+   ["\njs/Math.random" "wasi:random/random"]
+   ["\njs/crypto" "wasi:random/random"]
+   ["\njs/console" "wasi:cli/stderr,wasi:cli/stdout"]
+   ["\njs/fetch" "wasi:http/outgoing-handler,wasi:http/types"]])
+(def caps-frame-rows
+  [["\neval" "vsx:eval"]
+   ["\nfetch" "wasi:http/outgoing-handler,wasi:http/types"]
+   ["\nfs" "wasi:filesystem/preopens,wasi:filesystem/types"]
+   ["\nhttp" "wasi:http/incoming-handler,wasi:http/types"]
+   ["\nidb" "wasi:filesystem/types"]
+   ["\nkv" "wasi:keyvalue/store"]
+   ["\nnet" "wasi:sockets/ip-name-lookup,wasi:sockets/network,wasi:sockets/tcp,wasi:sockets/tcp-create-socket,wasi:sockets/udp,wasi:sockets/udp-create-socket"]
+   ["\nopfs" "wasi:filesystem/types"]
+   ["\nprove" "vsx:host"]
+   ["\nrandom" "wasi:random/random"]
+   ["\nsql" "vsx:host"]
+   ["\nthreads" "vsx:threads"]
+   ["\ntimer" "wasi:clocks/monotonic-clock,wasi:clocks/wall-clock"]
+   ["\nworker" "vsx:host"]])
+;; END CAPS-LABELS
+
+(def eo-mode (atom 0))
+(defn eo-on? []
+  (let [m (deref eo-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_OWN") "0"))]
+        (reset! eo-mode (if b 2 1))
+        b)
+      (= m 2))))
+;; VS_OWN_TRACE=1: each summary noted, as its two record lines
+(def eo-trace-on (atom 0))
+(defn eo-trace? []
+  (let [m (deref eo-trace-on)]
+    (if (= m 0) (let [b (= (System/getenv "VS_OWN_TRACE") "1")] (reset! eo-trace-on (if b 2 1)) b) (= m 2))))
+(defn eo-trace! [what] (if (eo-trace?) (println (str "VS_OWN_TRACE " what)) nil))
+
+;; ── small helpers over vectors and strings (no host method: THE LINK's DROP_HC rule) ──
+(defn eo-has? [bits b] (not (= (bit-and bits b) 0)))
+(defn eo-vhas? [v x]
+  (let [n (count v)] (loop [i 0] (if (< i n) (if (= (nth v i) x) true (recur (+ i 1))) false))))
+(defn eo-vadd [v x] (if (eo-vhas? v x) v (conj v x)))
+;; (assoc v i x) for a vector v and an index it has, built by conj. In the builder this section runs as compiler member
+;; code (unit 5's planner asks it there), and a member's assoc onto a vector trips: core.vs's -c2-assoc3 evaluates
+;; (js/Array.) for any collection but an array map, the unarmed host.construct-0. MEASURED 2026-12-12 on unit 5's
+;; probe-only variant pair f7bd4353f8022b45, a program calling the pair's members: (eo-frame-reset!) (eo-root-make! 0 0)
+;; then (eo-m! 0 1) walls `host.construct-0`; the same frame without eo-m! passes (U5 §8)
+(defn eo-vset [v i x]
+  (let [n (count v)]
+    (loop [k 0 out []] (if (< k n) (recur (+ k 1) (conj out (if (= k i) x (nth v k)))) out))))
+(defn eo-split [s sep]   ;; s cut at each one-character sep (cljs-dots' loop)
+  (let [n (string-length s)]
+    (loop [i 0 from 0 out []]
+      (cond (= i n) (conj out (subs s from n))
+            (= (subs s i (+ i 1)) sep) (recur (+ i 1) (+ i 1) (conj out (subs s from i)))
+            :else (recur (+ i 1) from out)))))
+(defn eo-digit [c]
+  (cond (= c "0") 0 (= c "1") 1 (= c "2") 2 (= c "3") 3 (= c "4") 4 (= c "5") 5 (= c "6") 6 (= c "7") 7 (= c "8") 8
+        (= c "9") 9 :else -1))
+(defn eo-int [s]   ;; a decimal string's value, -1 when s is not one
+  (let [n (string-length s)]
+    (if (= n 0)
+      -1
+      (loop [i 0 v 0]
+        (if (< i n)
+          (let [d (eo-digit (subs s i (+ i 1)))] (if (< d 0) -1 (recur (+ i 1) (+ (* v 10) d))))
+          v)))))
+;; a before b by bytes. The bytes are read through a reader cursor that never moves, as wm-cursor reads a module's
+;; (the analyzer's string vocabulary carries no char-code reader): -1 past the end.
+(defn eo-bytes [s] (vs.reader/make-reader s nil))
+(defn eo-byte [rd i] (vs.reader/cursor-peek-byte rd i))
+(defn eo-str<? [a b]
+  (let [ra (eo-bytes a)
+        rb (eo-bytes b)]
+    (loop [i 0]
+      (let [x (eo-byte ra i)
+            y (eo-byte rb i)]
+        (cond (< x 0) (not (< y 0))
+              (< y 0) false
+              (< (- x y) 0) true
+              (< (- y x) 0) false
+              :else (recur (+ i 1)))))))
+(defn eo-sorted-add [v s]   ;; v sorted by bytes; s put in once
+  (if (eo-vhas? v s)
+    v
+    (let [n (count v)]
+      (loop [i 0 out [] put false]
+        (if (< i n)
+          (let [x (nth v i)]
+            (if (if put false (eo-str<? s x))
+              (recur (+ i 1) (conj (conj out s) x) true)
+              (recur (+ i 1) (conj out x) put)))
+          (if put out (conj out s)))))))
+
+;; ── the labels: a bit each, written in §2.5's canonical order ──
+;; 1 alloc · 2 read-cell · 4 write-cell · 8 throw · 16 io · 32 spawn · 64 any. Inside a frame two more bits say that a
+;; cell label has an effect whose target the row cannot name: 128 a read, 256 a write. A row that carries a cell label
+;; and no entry of that kind is read back as such (eo-unt?), so the bits are never written.
+(defn eo-label-name [i]
+  (cond (= i 0) "alloc" (= i 1) "read-cell" (= i 2) "write-cell" (= i 3) "throw" (= i 4) "io" (= i 5) "spawn"
+        :else "any"))
+(defn eo-label-bit [i] (cond (= i 0) 1 (= i 1) 2 (= i 2) 4 (= i 3) 8 (= i 4) 16 (= i 5) 32 :else 64))
+(defn eo-labels-text [bits]
+  (loop [i 0 s ""]
+    (if (< i 7)
+      (recur (+ i 1)
+             (if (eo-has? bits (eo-label-bit i)) (if (= s "") (eo-label-name i) (str s "," (eo-label-name i))) s))
+      (if (= s "") "-" s))))
+(defn eo-labels-bits [s]   ;; "-" | "alloc,io" → bits; a name this unit does not know (a unit-4 capability) is io
+  (if (= s "-")
+    0
+    (let [v (eo-split s ",")]
+      (loop [i 0 b 0]
+        (if (< i (count v))
+          (let [x (nth v i)]
+            (recur (+ i 1)
+                   (bit-or b (loop [k 0] (if (< k 7) (if (= x (eo-label-name k)) (eo-label-bit k) (recur (+ k 1))) 16)))))
+          b)))))
+
+;; ── this compile's table ──
+;; 64 buckets by the qualified name's length, each a vector of entries, newest last (f1-verdicts' rule: the newest note
+;; decides). A definition's note is: a boundary [q -1], a mark [q -2 "pure"|"impure"] when it has one, then either a
+;; kind [q -2 "dyn"|"cell"|"val"] or one entry an
+;; arity [q n rest? labels cells latent modes result] — labels the bits, cells the sorted §2.5 strings, latent a bit a
+;; parameter index, modes a vector of 0 borrowed / 1 consumed / 2 shared, result §2.5's text. A lookup walks back from
+;; the newest and stops at q's boundary, so a redefinition never answers an older definition's arity.
+(def eo-table (atom nil))
+(defn eo-bucket [q] (let [n (string-length q)] (if (< n 63) n 63)))
+(defn eo-table-push! [e]
+  (let [t (deref eo-table)
+        t (if (nil? t) (loop [i 0 v []] (if (< i 64) (recur (+ i 1) (conj v [])) v)) t)
+        b (eo-bucket (nth e 0))]
+    (reset! eo-table (eo-vset t b (conj (nth t b) e)))
+    nil))
+(defn eo-sum-find [q argc]   ;; the entry of q's newest definition serving argc arguments, nil when none
+  (let [t (deref eo-table)]
+    (if (nil? t)
+      nil
+      (let [b (nth t (eo-bucket q))]
+        (loop [i (- (count b) 1)]
+          (if (< i 0)
+            nil
+            (let [e (nth b i)]
+              (if (= (nth e 0) q)
+                (let [n (nth e 1)]
+                  (cond (= n -1) nil
+                        (= n -2) (recur (- i 1))
+                        (if (nth e 2) (not (< argc n)) (= argc n)) e
+                        :else (recur (- i 1))))
+                (recur (- i 1))))))))))
+(defn eo-kind-find [q]   ;; "dyn" | "cell" | "val" of q's newest definition, nil when it has none (a fn, or unknown)
+  (let [t (deref eo-table)]
+    (if (nil? t)
+      nil
+      (let [b (nth t (eo-bucket q))]
+        (loop [i (- (count b) 1)]
+          (if (< i 0)
+            nil
+            (let [e (nth b i)]
+              (if (= (nth e 0) q)
+                (cond (= (nth e 1) -1) nil
+                      (= (nth e 1) -2) (let [k (nth e 2)] (if (or (= k "pure") (= k "impure")) (recur (- i 1)) k))
+                      :else (recur (- i 1)))
+                (recur (- i 1))))))))))
+;; the ^:pure / ^:impure mark of q's newest definition (eo-note-flags!), nil when it has none
+(defn eo-mark-find [q]
+  (let [t (deref eo-table)]
+    (if (nil? t)
+      nil
+      (let [b (nth t (eo-bucket q))]
+        (loop [i (- (count b) 1)]
+          (if (< i 0)
+            nil
+            (let [e (nth b i)]
+              (if (= (nth e 0) q)
+                (cond (= (nth e 1) -1) nil
+                      (if (= (nth e 1) -2) (or (= (nth e 2) "pure") (= (nth e 2) "impure")) false) (nth e 2)
+                      :else (recur (- i 1)))
+                (recur (- i 1))))))))))
+(defn eo-entries-of [q]   ;; the arity entries of q's newest definition, oldest first
+  (let [t (deref eo-table)]
+    (if (nil? t)
+      []
+      (let [b (nth t (eo-bucket q))
+            from (loop [i (- (count b) 1)]
+                   (if (< i 0) 0 (let [e (nth b i)] (if (if (= (nth e 0) q) (= (nth e 1) -1) false) i (recur (- i 1))))))]
+        (loop [i from out []]
+          (if (< i (count b))
+            (let [e (nth b i)]
+              (recur (+ i 1) (if (if (= (nth e 0) q) (not (< (nth e 1) 0)) false) (conj out e) out)))
+            out))))))
+(defn eo-unt? [e bit]   ;; does entry e carry the cell label `bit` (2 a read, 4 a write) with no target the row names
+  (if (eo-has? (nth e 3) bit)
+    (let [cs (nth e 4)
+          pre (if (= bit 2) "r:" "w:")]
+      (loop [i 0] (if (< i (count cs)) (if (string-starts-with? (nth cs i) pre) false (recur (+ i 1))) true)))
+    false))
+
+;; ── the frame ──
+;; Roots, by index: eo-rk the kind (0 a parameter, 1 a block the frame built, 2 a var, 3 unknown: a free symbol or a
+;; value some callee answered), eo-rn its name (a parameter's index, a var's qualified name, a free symbol's), eo-rm
+;; the WHOLE value's level and eo-rp its PARTS' (0 stays in the frame, 1 flows into the result, 2 escapes), eo-rf
+;; flags (1 a cell the frame made · 2 updated · 4 its children are no longer its literal's · 8 a cell reached through
+;; it was written · 32 read as a cell · 64 written as a cell), eo-rh the roots that hold it whole and eo-rph those that hold a part of it, eo-rch a map
+;; literal's cells [key child …].
+;; A root the frame builds is the root of its SITE: eo-site counts the sites in walk order and eo-sites maps each to
+;; its root, so a loop body walked again (its variables' values joined) meets the roots it made the first time.
+(def eo-ns (atom nil))
+(def eo-rk (atom nil))
+(def eo-rn (atom nil))
+(def eo-rm (atom nil))
+(def eo-rp (atom nil))
+(def eo-rf (atom nil))
+(def eo-rh (atom nil))
+(def eo-rph (atom nil))
+(def eo-rch (atom nil))
+(def eo-site (atom 0))
+(def eo-sites (atom nil))
+(def eo-lab (atom 0))
+(def eo-capv (atom nil))   ;; [[cap path] ...]: unit 4's capability set for this frame (U4 3.2)
+(def eo-cells (atom nil))
+(def eo-lat (atom 0))
+(def eo-fuel (atom 0))          ;; walk steps left for this definition; at 0 the definition gets no summary
+(def eo-binds (atom nil))       ;; [name value …] of every let / loop binding walked, for the classes
+(def eo-self (atom nil))        ;; the qualified name being inferred, and its current entries (the fixed point's iterate)
+(def eo-self-ents (atom nil))
+(def eo-self-used (atom false))
+(def eo-loops (atom nil))       ;; what a recur reaches, innermost last: [kind args] — 0 the definition's own arity (a self
+                                ;; tail call), 1 a loop (its recur arguments, joined a position), 2 a fn literal's body
+(def eo-free (atom false))      ;; eo-effect-of-form: a free symbol's cell is an entry ([:free "name"], §2.1)
+(def eo-watch (atom nil))       ;; eo-binding-classes: the definition whose bindings are read, and their [name class …]
+(def eo-watch-out (atom nil))
+(def eo-depth (atom 0))         ;; macro expansions and fn values entered, bounded
+
+(defn eo-frame-reset! []
+  (reset! eo-rk []) (reset! eo-rn []) (reset! eo-rm []) (reset! eo-rp []) (reset! eo-rf [])
+  (reset! eo-rh []) (reset! eo-rph []) (reset! eo-rch [])
+  (reset! eo-site 0) (reset! eo-sites [])
+  (reset! eo-lab 0) (reset! eo-capv []) (reset! eo-cells []) (reset! eo-lat 0)
+  (reset! eo-binds []) (reset! eo-loops []) (reset! eo-depth 0)
+  nil)
+(defn eo-root-make! [kind name]
+  (let [id (count (deref eo-rk))]
+    (reset! eo-rk (conj (deref eo-rk) kind))
+    (reset! eo-rn (conj (deref eo-rn) name))
+    (reset! eo-rm (conj (deref eo-rm) 0))
+    (reset! eo-rp (conj (deref eo-rp) 0))
+    (reset! eo-rf (conj (deref eo-rf) 0))
+    (reset! eo-rh (conj (deref eo-rh) []))
+    (reset! eo-rph (conj (deref eo-rph) []))
+    (reset! eo-rch (conj (deref eo-rch) []))
+    id))
+(defn eo-site-root! [kind]   ;; the root of the next site
+  (let [k (deref eo-site)
+        ss (deref eo-sites)]
+    (reset! eo-site (+ k 1))
+    (if (< k (count ss))
+      (nth ss k)
+      (let [id (eo-root-make! kind nil)]
+        (reset! eo-sites (conj ss id))
+        id))))
+(defn eo-named-root! [kind name]   ;; a var's or a free symbol's root: one a name
+  (let [ks (deref eo-rk)
+        ns (deref eo-rn)
+        n (count ks)
+        hit (loop [i 0] (if (< i n) (if (if (= (nth ks i) kind) (= (nth ns i) name) false) i (recur (+ i 1))) -1))]
+    (if (< hit 0) (eo-root-make! kind name) hit)))
+(defn eo-m! [r v] (if (< (nth (deref eo-rm) r) v) (reset! eo-rm (eo-vset (deref eo-rm) r v)) nil))
+(defn eo-p! [r v] (if (< (nth (deref eo-rp) r) v) (reset! eo-rp (eo-vset (deref eo-rp) r v)) nil))
+(defn eo-flag! [r b]
+  (let [f (nth (deref eo-rf) r)] (if (eo-has? f b) nil (reset! eo-rf (eo-vset (deref eo-rf) r (bit-or f b))))))
+(defn eo-flag? [r b] (eo-has? (nth (deref eo-rf) r) b))
+(defn eo-label! [b] (reset! eo-lab (bit-or (deref eo-lab) b)) nil)
+;; ── unit 4 (U4-capabilities.md 3.2): the capability names a frame reaches, beside eo-lab's bits ──
+;; The CAPS-LABELS rows key each name with a leading newline (vs.toolchain.caps/compile-key) and so does every lookup
+;; here (caps-key): a constant spelling a host name or eval bare would be a leaf the record proof reads as this
+;; analyzer's own reach (tier 1, 2026-12-14: 735 findings through the rows and caps-call-charge!'s comparisons).
+(defn caps-key [nm] (str "\n" nm))
+(defn caps-label-of [nm]   ;; the labels (comma-separated) of a called spelling: caps-label-rows, then the prefixes; nil
+  (let [k (caps-key nm) rows caps-label-rows n (count rows)]
+    (loop [i 0]
+      (if (< i n)
+        (let [r (nth rows i)] (if (= (nth r 0) k) (nth r 1) (recur (+ i 1))))
+        (let [ps caps-label-prefixes m (count ps)]
+          (loop [j 0]
+            (if (< j m)
+              (let [r (nth ps j)] (if (string-starts-with? k (nth r 0)) (nth r 1) (recur (+ j 1))))
+              nil)))))))
+(defn caps-has? [v c] (loop [k 0] (if (< k (count v)) (if (= (nth (nth v k) 0) c) true (recur (+ k 1))) false)))
+(defn caps-csv-add! [csv path]   ;; each label of csv with path; a label already held keeps its first path
+  (if (nil? csv)
+    nil
+    (let [parts (eo-split csv ",")]
+      (reset! eo-capv
+              (loop [i 0 v (deref eo-capv)]
+                (if (< i (count parts))
+                  (let [c (nth parts i)] (recur (+ i 1) (if (if (= c "") true (caps-has? v c)) v (conj v [c path]))))
+                  v)))
+      nil)))
+(defn caps-path-to [via] (let [self (deref eo-self)] (if (nil? self) [via] [self via])))
+(defn caps-frame-csv [family]   ;; a frame family's labels; nil family: every family's
+  (let [k (if (nil? family) nil (caps-key family)) rows caps-frame-rows n (count rows)]
+    (loop [i 0 s ""]
+      (if (< i n)
+        (let [r (nth rows i)]
+          (cond (nil? k) (recur (+ i 1) (if (= s "") (nth r 1) (str s "," (nth r 1))))
+                (= (nth r 0) k) (nth r 1)
+                :else (recur (+ i 1) s)))
+        (if (= s "") nil s)))))
+(defn caps-frame-family [f]   ;; (op! [:family …]): the literal family's name, or nil
+  (let [arg (if (> (form-count f) 1) (form-nth f 1) nil)]
+    (if (if (nil? arg) false (form-vector? arg))
+      (if (> (form-count arg) 0) (if (reader-keyword? (form-nth arg 0)) (.-name (form-nth arg 0)) nil) nil)
+      nil)))
+(defn caps-call-charge! [f]   ;; eo-call's label hook: a host name, a vs.cap protocol method, a vs.host frame op, eval
+  (let [h (form-nth f 0)
+        nm (reader-symbol-name h)
+        sn (reader-symbol-ns h)
+        q (f1-qname h (deref eo-ns))
+        spell (cond (nil? q) (if (nil? sn) nm (str sn "/" nm))
+                    (string-starts-with? q "clojure.core/") (substring-from q 13)
+                    :else q)]
+    (cond (if (= spell "vs.host/op!") true (= spell "vs.host/value!"))
+            (caps-csv-add! (caps-frame-csv (caps-frame-family f)) (caps-path-to spell))
+          (let [k (caps-key spell)] (if (= k "\neval") true (if (= k "\nload-string") true (= k "\nload-file"))))
+            (caps-csv-add! "vsx:eval" (caps-path-to spell))
+          :else (caps-csv-add! (caps-label-of spell) (caps-path-to spell)))))
+
+;; ── values ──
+;; A value is a vector of alternatives (an `if`'s two arms, a loop variable's turns); an alternative is [tag root
+;; path]: 1 a scalar or a constant; 3 the root's value, or the part of it at `path`; 4 the root's value updated (conj,
+;; assoc: unique exactly when the root's was); 5 unknown. A path is its steps joined by "." — "" the whole value, "?" a
+;; part the row cannot name. The empty vector is no value: the form never answers (a throw, a recur).
+(def eo-none [])
+(def eo-scalar [[1 -1 ""]])
+(def eo-unknown [[5 -1 ""]])
+(defn eo-of [r] [[3 r ""]])
+(defn eo-alt-in? [v t r p]
+  (let [n (count v)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)]
+          (if (if (= (nth a 0) t) (if (= (nth a 1) r) (= (nth a 2) p) false) false) true (recur (+ i 1))))
+        false))))
+(defn eo-alt-add [v t r p] (if (eo-alt-in? v t r p) v (conj v [t r p])))
+(defn eo-join [a b]
+  (let [n (count b)]
+    (loop [i 0 v a]
+      (if (< i n) (let [x (nth b i)] (recur (+ i 1) (eo-alt-add v (nth x 0) (nth x 1) (nth x 2)))) v))))
+(defn eo-covers? [a b]   ;; does a hold every alternative of b
+  (let [n (count b)]
+    (loop [i 0]
+      (if (< i n)
+        (let [x (nth b i)] (if (eo-alt-in? a (nth x 0) (nth x 1) (nth x 2)) (recur (+ i 1)) false))
+        true))))
+(defn eo-path-steps [p] (if (= p "") [] (eo-split p ".")))
+(defn eo-path-add [p s]
+  (cond (= p "?") "?"
+        (= s "?") "?"
+        (= p "") s
+        (< 5 (count (eo-path-steps p))) "?"
+        :else (str p "." s)))
+(defn eo-whole? [a] (if (= (nth a 0) 4) true (if (= (nth a 0) 3) (= (nth a 2) "") false)))
+(defn eo-rooted? [a] (or (= (nth a 0) 3) (= (nth a 0) 4)))
+;; a use: the value flows into the frame's result (1) or escapes (2)
+(defn eo-fate! [v lvl]
+  (let [n (count v)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)]
+          (if (eo-rooted? a) (if (eo-whole? a) (eo-m! (nth a 1) lvl) (eo-p! (nth a 1) lvl)) nil)
+          (recur (+ i 1)))
+        nil))))
+(defn eo-escape! [v] (eo-fate! v 2))
+;; a use: the value is stored in root b's value
+(defn eo-hold! [v b]
+  (let [n (count v)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)
+              r (nth a 1)]
+          (if (if (eo-rooted? a) (not (= r b)) false)
+            (if (eo-whole? a)
+              (if (eo-vhas? (nth (deref eo-rh) r) b) nil (reset! eo-rh (eo-vset (deref eo-rh) r (conj (nth (deref eo-rh) r) b))))
+              (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (eo-vset (deref eo-rph) r (conj (nth (deref eo-rph) r) b)))))
+            nil)
+          (recur (+ i 1)))
+        nil))))
+(defn eo-hold-parts! [v b]   ;; a part of the value (an element, a view's content) is stored in root b's value
+  (let [n (count v)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)
+              r (nth a 1)]
+          (if (if (eo-rooted? a) (not (= r b)) false)
+            (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (eo-vset (deref eo-rph) r (conj (nth (deref eo-rph) r) b))))
+            nil)
+          (recur (+ i 1)))
+        nil))))
+(defn eo-rh-add! [r b]    ;; root b's value holds root r's, whole
+  (if (= r b) nil (if (eo-vhas? (nth (deref eo-rh) r) b) nil (reset! eo-rh (eo-vset (deref eo-rh) r (conj (nth (deref eo-rh) r) b))))))
+(defn eo-rph-add! [r b]   ;; root b's value holds a part of root r's
+  (if (= r b) nil (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (eo-vset (deref eo-rph) r (conj (nth (deref eo-rph) r) b))))))
+(defn eo-child-add! [r k c]
+  (if (= k "?")
+    nil
+    (let [ch (nth (deref eo-rch) r)
+          n (count ch)
+          hit (loop [i 0] (if (< (+ i 1) n) (if (= (nth ch i) k) true (recur (+ i 2))) false))]
+      (if hit nil (reset! eo-rch (eo-vset (deref eo-rch) r (conj (conj ch k) c)))))))
+(defn eo-child [r k]   ;; the cell a map literal's root keeps at key k, -1 when none (or the map was updated since)
+  (if (eo-flag? r 4)
+    -1
+    (let [ch (nth (deref eo-rch) r)
+          n (count ch)]
+      (loop [i 0] (if (< (+ i 1) n) (if (= (nth ch i) k) (nth ch (+ i 1)) (recur (+ i 2))) -1)))))
+(defn eo-ext [v step]   ;; the part of v one step in: a keyword's name, "@", "*", or "?"
+  (let [n (count v)]
+    (loop [i 0 out []]
+      (if (< i n)
+        (let [a (nth v i)
+              t (nth a 0)
+              r (nth a 1)
+              p (nth a 2)]
+          (recur (+ i 1)
+                 (cond
+                   (= t 1) (eo-alt-add out 1 -1 "")
+                   (= t 5) (eo-alt-add out 5 -1 "")
+                   :else
+                     (let [c (if (if (= t 3) (= p "") false) (eo-child r step) -1)]
+                       (if (< c 0)
+                         (eo-alt-add out 3 r (if (= t 4) "?" (eo-path-add p step)))
+                         (eo-alt-add out 3 c ""))))))
+        out))))
+(defn eo-all-scalar? [v]
+  (let [n (count v)]
+    (if (= n 0) false (loop [i 0] (if (< i n) (if (= (nth (nth v i) 0) 1) (recur (+ i 1)) false) true)))))
+
+;; ── a cell read or written ──
+;; kind "r" | "w". A parameter's cell reached by keyword steps, a var's cell and a free symbol's are ENTRIES; a cell
+;; the frame built is noted on its root and decided when the frame is read (masked unless it escaped); any other
+;; target is the label alone, marked as having no entry.
+(defn eo-key-path? [p]   ;; is p keyword steps only (§2.5 target)
+  (if (= p "?")
+    false
+    (let [s (eo-path-steps p)]
+      (loop [i 0] (if (< i (count s)) (if (or (= (nth s i) "@") (= (nth s i) "*")) false (recur (+ i 1))) true)))))
+(defn eo-cell-entry! [kind text] (reset! eo-cells (eo-sorted-add (deref eo-cells) (str kind ":" text))) nil)
+(defn eo-cell-unt! [kind] (eo-label! (if (= kind "r") 130 260)))
+(defn eo-cell! [v kind]
+  (let [n (count v)
+        bit (if (= kind "r") 2 4)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)
+              t (nth a 0)
+              r (nth a 1)
+              p (nth a 2)]
+          (cond
+            (= t 1) nil
+            (= t 3)
+              (let [k (nth (deref eo-rk) r)]
+                (cond
+                  (= k 0) (if (eo-key-path? p)
+                            (do (eo-label! bit) (eo-cell-entry! kind (str "p" (nth (deref eo-rn) r) (if (= p "") "" (str "." p)))))
+                            (eo-cell-unt! kind))
+                  (= k 2) (if (= p "")
+                            (do (eo-label! bit) (eo-cell-entry! kind (str "g:" (nth (deref eo-rn) r))))
+                            (eo-cell-unt! kind))
+                  (= k 1) (if (= p "")
+                            (eo-flag! r (if (= kind "r") 32 64))
+                            (do (if (= kind "w") (eo-flag! r 8) nil) (eo-cell-unt! kind)))
+                  :else (if (if (deref eo-free) (if (= p "") (not (nil? (nth (deref eo-rn) r))) false) false)
+                          (do (eo-label! bit) (eo-cell-entry! kind (str "f:" (nth (deref eo-rn) r))))
+                          (eo-cell-unt! kind))))
+            :else (eo-cell-unt! kind))
+          (recur (+ i 1)))
+        nil))))
+
+;; ── reading the frame: results and escapes follow the holds to a fixed point ──
+(defn eo-reach [r]
+  (let [m (nth (deref eo-rm) r)
+        p (nth (deref eo-rp) r)]
+    (if (< m p) p m)))
+(defn eo-settle-round! [n]   ;; one pass over the roots; true when a level rose
+  (loop [a 0 ch false]
+    (if (< a n)
+      (let [hs (nth (deref eo-rh) a)
+            ps (nth (deref eo-rph) a)
+            m0 (nth (deref eo-rm) a)
+            p0 (nth (deref eo-rp) a)
+            m1 (loop [i 0 m m0] (if (< i (count hs)) (let [x (eo-reach (nth hs i))] (recur (+ i 1) (if (< m x) x m))) m))
+            p1 (loop [i 0 p p0] (if (< i (count ps)) (let [x (eo-reach (nth ps i))] (recur (+ i 1) (if (< p x) x p))) p))
+            ;; a parameter whose PART escaped is shared: what a cell, a closure or an unknown callee keeps of it is
+            ;; no longer the caller's alone. A part that only flows into the result leaves it borrowed (§2.2).
+            m2 (if (if (= (nth (deref eo-rk) a) 0) (= p1 2) false) 2 m1)]
+        (if (< m0 m2) (eo-m! a m2) nil)
+        (if (< p0 p1) (eo-p! a p1) nil)
+        (recur (+ a 1) (if ch true (if (< m0 m2) true (< p0 p1)))))
+      ch)))
+(defn eo-settle! []
+  (let [n (count (deref eo-rk))]
+    (loop [round 0] (if (if (eo-settle-round! n) (< round 64) false) (recur (+ round 1)) nil))
+    ;; a cell the frame built that escaped — or the cell of a map literal that was updated after it was built, whose
+    ;; key may name another cell by then — is no masked cell: its reads and writes are effects with no entry
+    (loop [a 0]
+      (if (< a n)
+        (do (if (if (= (nth (deref eo-rk) a) 1) (= (nth (deref eo-rm) a) 2) false)
+              (do (if (eo-flag? a 32) (eo-cell-unt! "r") nil)
+                  (if (eo-flag? a 64) (eo-cell-unt! "w") nil))
+              nil)
+            (if (eo-flag? a 4)
+              (let [ch (nth (deref eo-rch) a)]
+                (loop [i 1]
+                  (if (< i (count ch))
+                    (let [c (nth ch i)]
+                      (if (eo-flag? c 32) (eo-cell-unt! "r") nil)
+                      (if (eo-flag? c 64) (eo-cell-unt! "w") nil)
+                      (recur (+ i 2)))
+                    nil)))
+              nil)
+            (recur (+ a 1)))
+        nil))))
+;; §2.2's result of one alternative, and the join of two ("" is no result yet, the join's identity)
+(defn eo-alt-text [a]
+  (let [t (nth a 0)
+        r (nth a 1)
+        p (nth a 2)]
+    (cond
+      (= t 1) "scalar"
+      (= t 5) "shared"
+      :else
+        (let [k (nth (deref eo-rk) r)]
+          (cond
+            (= k 0) (cond (= t 4) (str "reuse:" (nth (deref eo-rn) r))
+                          (= p "?") "shared"
+                          :else (str "alias:" (nth (deref eo-rn) r) (if (= p "") "" (str "." p))))
+            ;; a block the frame built is fresh when it is answered whole and nothing else took it
+            (= k 1) (if (if (if (= t 4) true (= p "")) (< (nth (deref eo-rm) r) 2) false) "fresh" "shared")
+            :else "shared")))))
+(defn eo-text-join [a b]
+  (cond (= a "") b
+        (= b "") a
+        (= a b) a
+        (if (string-starts-with? a "alias:") (= b (str "reuse:" (substring-from a 6))) false) b
+        (if (string-starts-with? b "alias:") (= a (str "reuse:" (substring-from b 6))) false) a
+        :else "shared"))
+(defn eo-result-text [v]
+  (let [n (count v)]
+    (loop [i 0 s ""] (if (< i n) (recur (+ i 1) (eo-text-join s (eo-alt-text (nth v i)))) s))))
+;; a let / loop binding's class (§2.3), read after the frame settled
+(defn eo-child-flag? [r b]   ;; does a cell of the map literal r carry flag b
+  (let [ch (nth (deref eo-rch) r)]
+    (loop [i 1] (if (< i (count ch)) (if (eo-flag? (nth ch i) b) true (recur (+ i 2))) false))))
+(defn eo-class-of [v]
+  (cond
+    (eo-all-scalar? v) "scalar"
+    (= (count v) 1)
+      (let [a (nth v 0)
+            r (nth a 1)]
+        (if (if (eo-whole? a) (= (nth (deref eo-rk) r) 1) false)
+          (cond (< 0 (nth (deref eo-rm) r)) "shared"
+                (eo-has? (nth (deref eo-rf) r) 75) "local"      ;; a cell, an update, a cell write on or through it
+                (eo-child-flag? r 66) "local"                   ;; a map of cells one of which is written
+                :else "read-sink")
+          "shared"))
+    :else "shared"))
+
+;; ── names ──
+(defn eo-env-get [env nm]   ;; env is [name value …], the newest binding last
+  (loop [i (- (count env) 2)] (if (< i 0) nil (if (= (nth env i) nm) (nth env (+ i 1)) (recur (- i 2))))))
+(defn eo-core? [h nm env]   ;; is the head h clojure.core's nm here (F1's SYMBOL CHECK), and no local of the frame
+  (if (reader-symbol? h)
+    (if (if (nil? (reader-symbol-ns h)) (nil? (eo-env-get env (reader-symbol-name h))) true)
+      (f1-core-head? h nm (f1-locals0) (deref eo-ns))
+      false)
+    false))
+(declare eo-core-class)
+(defn eo-sym [s env]
+  (let [nm (reader-symbol-name s)
+        sn (reader-symbol-ns s)
+        v (if (nil? sn) (eo-env-get env nm) nil)]
+    (if (nil? v)
+      (let [q (f1-qname s (deref eo-ns))]
+        (cond
+          (nil? q) (eo-of (eo-named-root! 3 (if (nil? sn) nm (str sn "/" nm))))
+          ;; a core fn read as a value is a constant; any other bare name is a free symbol
+          (string-starts-with? q "clojure.core/")
+            (let [cn (substring-from q 13)]
+              (if (if (< 0 (eo-core-class cn)) true (not (= (f1-core-verdict cn) "unknown")))
+                eo-scalar
+                (eo-of (eo-named-root! 3 cn))))
+          :else (eo-of (eo-named-root! 2 q))))
+      v)))
+(defn eo-key-step [k]   ;; a keyword's step: its name, or "?" for one the line grammar cannot carry
+  (if (reader-keyword? k)
+    (let [nm (.-name k)]
+      (if (or (= nm "") (= nm "@") (= nm "*") (= nm "?") (< 1 (count (eo-split nm "."))) (< 1 (count (eo-split nm "/")))
+              (< 1 (count (eo-split nm " "))))
+        "?"
+        nm))
+    "?"))
+;; env with the names of the binding pattern pat bound to v; rec?: a let / loop binding, noted for its class
+;; the name a destructuring pattern's own `:as` binds — the value itself — nil when it has none. A vector pattern's
+;; elements are read in order; a map pattern's as its key / value pairs, so a symbol key is never taken for one
+(defn eo-pat-as [pat]
+  (let [n (form-count pat)
+        step (if (form-map? pat) 2 1)]
+    (loop [i 0]
+      (if (< (+ i 1) n)
+        (let [k (form-nth pat i)
+              x (form-nth pat (+ i 1))]
+          (if (if (reader-keyword? k) (if (= (.-name k) "as") (reader-symbol? x) false) false)
+            (reader-symbol-name x)
+            (recur (+ i step))))
+        nil))))
+;; the name a vector pattern's `& name` binds — the rest, a view that holds the value (as `nthnext`'s, class 3) — nil
+;; when it has none
+(defn eo-pat-rest [pat]
+  (if (form-vector? pat)
+    (let [n (form-count pat)]
+      (loop [i 0]
+        (if (< (+ i 1) n)
+          (let [a (form-nth pat i)
+                x (form-nth pat (+ i 1))]
+            (if (if (reader-symbol? a) (if (= (reader-symbol-name a) "&") (reader-symbol? x) false) false)
+              (reader-symbol-name x)
+              (recur (+ i 1))))
+          nil)))
+    nil))
+(defn eo-bind [env pat v rec?]
+  (cond
+    (reader-symbol? pat)
+      (do (if rec? (reset! eo-binds (conj (conj (deref eo-binds) (reader-symbol-name pat)) v)) nil)
+          (conj (conj env (reader-symbol-name pat)) v))
+    (or (form-vector? pat) (form-map? pat))
+      ;; a destructured name is a part of the value (§2.2); the pattern's own `:as` name is the value itself, and a
+      ;; vector pattern's `& name` a view that holds it, so either may reach the root whole. (Until u5's report every
+      ;; name was both, so `(fn [[k x]] x)` read its parameter as returned whole: consumed, not borrowed.)
+      (let [names (vs.macros/add-binding-locals pat (f1-locals0))
+            as (eo-pat-as pat)
+            rst (eo-pat-rest pat)
+            part (eo-ext v "?")
+            both (eo-join v part)
+            n (form-count names)]
+        (loop [i 0 e env]
+          (if (< i n)
+            (let [nm (form-nth names i)]
+              (recur (+ i 1) (conj (conj e nm) (cond (= nm as) v (= nm rst) both :else part))))
+            e)))
+    :else env))
+(defn eo-step! []   ;; one walk step; false when the definition's budget is spent
+  (let [k (deref eo-fuel)]
+    (reset! eo-fuel (- k 1))
+    (< 0 k)))
+
+;; ── the callee rosters ──
+;; clojure.core by class: 1 scalars in, a scalar out · 2 a part read · 3 a view or a copy (it holds its arguments) · 4 an
+;; update of argument 1 (the others are stored in it) · 5 a builder that stores its arguments · 6 a builder that only
+;; reads them · 7 I/O, a scalar out · 8 another thread · 9 calls its fn arguments (eo-hof-call) · 11 builds a fn from
+;; them · 12 deref · 13 reset! · 14 swap! · 15 identity · 16 a cell · 17 apply · 18 compare-and-set! · 20 I/O, a value
+;; out · 21 reduce · 22 an update through a fn · 0 not in the roster (vs.macros' purity roster decides, eo-core-call).
+(defn eo-core-class [nm]
+  (cond
+    (or (= nm "+") (= nm "-") (= nm "*") (= nm "/") (= nm "inc") (= nm "dec") (= nm "=") (= nm "==") (= nm "not=")
+        (= nm "<") (= nm ">") (= nm "<=") (= nm ">=") (= nm "zero?") (= nm "pos?") (= nm "neg?") (= nm "even?")
+        (= nm "odd?") (= nm "not") (= nm "nil?") (= nm "some?") (= nm "true?") (= nm "false?") (= nm "count")
+        (= nm "mod") (= nm "rem") (= nm "quot") (= nm "max") (= nm "min") (= nm "abs") (= nm "empty?")
+        (= nm "contains?") (= nm "identical?") (= nm "compare") (= nm "hash")) 1
+    (or (= nm "number?") (= nm "integer?") (= nm "int?") (= nm "pos-int?") (= nm "neg-int?") (= nm "nat-int?")
+        (= nm "float?") (= nm "double?") (= nm "string?") (= nm "keyword?") (= nm "symbol?") (= nm "boolean?")
+        (= nm "char?") (= nm "map?") (= nm "vector?") (= nm "set?") (= nm "seq?") (= nm "list?") (= nm "coll?")
+        (= nm "sequential?") (= nm "associative?") (= nm "counted?") (= nm "fn?") (= nm "ifn?") (= nm "volatile?")
+        (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor") (= nm "bit-not") (= nm "bit-shift-left")
+        (= nm "bit-shift-right") (= nm "unsigned-bit-shift-right") (= nm "bit-test") (= nm "int") (= nm "long")
+        (= nm "double") (= nm "num") (= nm "char") (= nm "boolean") (= nm "keyword") (= nm "unchecked-add")
+        (= nm "unchecked-subtract") (= nm "unchecked-multiply") (= nm "unchecked-inc") (= nm "unchecked-dec")
+        (= nm "unchecked-negate") (= nm "parse-long") (= nm "parse-double") (= nm "parse-boolean")) 1
+    (or (= nm "first") (= nm "second") (= nm "last") (= nm "peek") (= nm "nth") (= nm "get") (= nm "ffirst")
+        (= nm "fnext") (= nm "key") (= nm "val") (= nm "get-in") (= nm "find") (= nm "ex-data") (= nm "ex-message")) 2
+    (or (= nm "seq") (= nm "rest") (= nm "next") (= nm "rseq") (= nm "butlast") (= nm "reverse") (= nm "vals")
+        (= nm "keys") (= nm "subvec") (= nm "take") (= nm "drop") (= nm "take-last") (= nm "drop-last")
+        (= nm "nthrest") (= nm "nthnext") (= nm "take-nth") (= nm "distinct") (= nm "dedupe") (= nm "flatten")
+        (= nm "interpose") (= nm "interleave") (= nm "concat") (= nm "partition") (= nm "partition-all")
+        (= nm "split-at") (= nm "zipmap") (= nm "frequencies") (= nm "select-keys") (= nm "set") (= nm "vec")
+        (= nm "cycle") (= nm "nnext")) 3
+    (or (= nm "conj") (= nm "assoc") (= nm "dissoc") (= nm "disj") (= nm "pop") (= nm "conj!") (= nm "assoc!")
+        (= nm "dissoc!") (= nm "disj!") (= nm "pop!") (= nm "merge") (= nm "persistent!") (= nm "transient")
+        (= nm "assoc-in")) 4
+    (or (= nm "vector") (= nm "list") (= nm "hash-map") (= nm "array-map") (= nm "hash-set") (= nm "sorted-map")
+        (= nm "sorted-set") (= nm "cons") (= nm "repeat") (= nm "list*") (= nm "ex-info")) 5
+    (or (= nm "str") (= nm "subs") (= nm "format") (= nm "pr-str") (= nm "prn-str") (= nm "print-str") (= nm "range")
+        (= nm "name") (= nm "namespace") (= nm "symbol") (= nm "re-find") (= nm "re-matches") (= nm "re-seq")
+        (= nm "re-pattern") (= nm "gensym") (= nm "empty")) 6
+    (or (= nm "println") (= nm "prn") (= nm "print") (= nm "pr") (= nm "printf") (= nm "newline") (= nm "flush")
+        (= nm "spit") (= nm "rand") (= nm "rand-int")) 7
+    (or (= nm "slurp") (= nm "read-line") (= nm "read-string") (= nm "rand-nth") (= nm "shuffle")
+        (= nm "random-sample")) 20
+    (or (= nm "pmap") (= nm "send") (= nm "send-off") (= nm "agent") (= nm "future-call") (= nm "pcalls")) 8
+    (or (= nm "reduce") (= nm "reduce-kv")) 21
+    (or (= nm "update") (= nm "update-in") (= nm "into") (= nm "merge-with")) 22
+    (or (= nm "mapv") (= nm "filterv") (= nm "run!") (= nm "some") (= nm "every?") (= nm "not-any?")
+        (= nm "not-every?") (= nm "group-by") (= nm "sort-by") (= nm "sort") (= nm "max-key") (= nm "min-key")
+        (= nm "transduce") (= nm "map") (= nm "filter") (= nm "remove") (= nm "keep") (= nm "keep-indexed")
+        (= nm "map-indexed") (= nm "mapcat") (= nm "take-while") (= nm "drop-while") (= nm "partition-by")
+        (= nm "iterate") (= nm "repeatedly") (= nm "reductions") (= nm "sequence") (= nm "eduction")
+        (= nm "split-with")) 9
+    (or (= nm "comp") (= nm "partial") (= nm "complement") (= nm "juxt") (= nm "fnil") (= nm "every-pred")
+        (= nm "some-fn") (= nm "constantly") (= nm "memoize") (= nm "completing")) 11
+    (= nm "deref") 12
+    (or (= nm "reset!") (= nm "vreset!") (= nm "reset-vals!")) 13
+    (or (= nm "swap!") (= nm "vswap!") (= nm "swap-vals!")) 14
+    (or (= nm "identity") (= nm "not-empty")) 15
+    (or (= nm "atom") (= nm "volatile!")) 16
+    (or (= nm "apply") (= nm "trampoline")) 17
+    (= nm "compare-and-set!") 18
+    :else 0))
+;; the structural heads: each read by its own rule in eo-struct, never expanded
+(defn eo-struct? [nm]
+  (or (= nm "quote") (= nm "comment") (= nm "var") (= nm "if") (= nm "if-not") (= nm "do") (= nm "when")
+      (= nm "when-not") (= nm "cond") (= nm "and") (= nm "or") (= nm "case") (= nm "let") (= nm "let*") (= nm "loop")
+      (= nm "loop*") (= nm "recur") (= nm "fn") (= nm "fn*") (= nm "throw") (= nm "try") (= nm "if-let")
+      (= nm "when-let") (= nm "if-some") (= nm "when-some") (= nm "when-first") (= nm "dotimes") (= nm "doseq")
+      (= nm "while") (= nm "future") (= nm "lazy-seq") (= nm "delay") (= nm "for") (= nm "def") (= nm "set!")
+      (= nm "->") (= nm "->>") (= nm "assert")))
+;; the intrinsic roster (§3 step 2): kernel leaves a corpus definition calls by a bare name no core fn has (it reads
+;; as clojure.core's, F1's SYMBOL CHECK) or by a qualified spelling no definition has, declared by hand with the
+;; class each carries (eo-core-class's numbers). A row's basis is the leaf's own row in intern.vs, whose comment
+;; states what the leaf reads and answers, and for a qualified spelling the ground row of program_runtime.vs that
+;; binds it to the same body (or, for the builder pair, the kernel's `prog:` export of that spelling). A bare row
+;; is an intern.vs leaf, the same body in every namespace; a qualified row holds for that spelling alone, so a bare
+;; call is read through its own namespace's spelling (eo-bare-class).
+;; 1 — reads its arguments, answers a scalar: a type-key test, a count, a length ($fc, $isls, $isvc, $isst).
+;; 2 — answers a part of its first argument: a form's or a builder's element ($fnth, $jn).
+;; 4 — an update of its first argument that stores the others in it: $accpush writes the builder handle in place and
+;;     answers it (a sealed form or a kernel vector gets a new block); $ml / $mv seal a builder into its own data
+;;     block, answer a form of the same type key as it is, and copy any other operand's slots into a new block.
+;; 6 — a new block built from reads of its arguments: $accnew's empty builder, $sym1 / $sym2's marker string,
+;;     runtime_sym_name / runtime_sym_ns / runtime_subs's string_create leaf.
+;; core.vs calls its kernel rows by bare name: each `vs.core/` row is the body of the kernel's `prog:vs.core/` export of
+;; that spelling (program_runtime.vs), the same body a qualified call reaches.
+;; 1 — rt-nil (0) · rt-nil? / rt-map? / rt-truthy? / rt-str-byte? (box_bool) · rt-strlen / rt-vcount / rt-kstat-at
+;;     (cbox_i32) · num-add / num-long ($n_arith / $n_icast: a number in every arm; core.vs's other arities fold the
+;;     same rows over their arguments).
+;; 2 — rt-seqat / rt-hof-at ($seqat: an item of the sequential, or a field's number) · rt-struct-get ($sst_at: a
+;;     field, or a number boxed from it).
+;; 4 — rt-accpush ($accpush, answers the builder) · rt-vconj ($vj!: $vec_conj) · rt-passoc ($passoc: assoc on a map).
+;; 6 — rt-accnew ($accnew) · rt-map0 ($khm0) · rt-vec0 ($vec_create) · rt-scat ($scat) · rt-ssub ($ssub): a new block.
+;; 17 — rt-call0 … rt-call3 ($pcall<k>): a call of the fn argument with the others, read as `apply`, whose
+;;     reading (each argument or a part of it) holds the call's arguments.
+;; The second batch: 1 — num-sub / num-mul ($n_arith), num-lt ($pcmpf, box_bool), num-band ($n_bitop, mk_lng),
+;;     rt-floor-div (cpnum), rt-num (the number, or one made from it), rt-num? / rt-str? / rt-text? / rt-lazy?
+;;     (box_bool), rt-seqkind / rt-seqn / rt-hof-len (cbox_i32), rt-str-find ($rt_str_find: an index or nil) ·
+;;     3 — rt-accvec ($accvec: a new kernel vector of the builder's items) · 6 — rt-mksym2 ($mksym2: a marker
+;;     string) · 17 — rt-call0 ($pcall0).
+;; The third batch: 1 — rt-sym? / rt-set? / rt-kw? (box_bool), num-ge ($pcmpf), rt-char-of-code ($ch_of_cp: a char,
+;;     read as `char` is) · 3 — rt-seq-from ($seq_from: a view of the collection, or a copy of its items) · 6 —
+;;     __vs-strConcat (its ground row binds $scat, rt-scat's body), rt-list0 ($pg_list_create) · 16 — rt-atom-new
+;;     ($katom: a new atom holding its argument, as `atom`).
+;; The fourth batch: 1 — rt-var? (box_bool of $varp), num-addp ($n_arith, as num-add) · 2 — rt-cell-first /
+;;     rt-cell-rest (a CONS cell's slot @+24 / @+28) · 3 — rt-lix ($lix: its argument itself, or a new builder holding
+;;     a list's items) · 6 — js-typeof (its ground row binds $jstype: a new string, lit6 / mklit) · 12 — rt-atom-peek
+;;     (the atom's current value, handed out under a read epoch, as `deref`). Not a row: rt-epoch-unpin leaves the
+;;     thread's reader pin, a cell this vocabulary has no name for.
+;; The fifth batch: 1 — num-subp / num-mulp ($n_arith), num-min / num-max ($n_maxmin: one of the two numbers), num-div
+;;     ($n_div: a by-zero refusal is partiality, as `/`'s), num-shr ($n_bitop); the box_bool tests rt-sorted?,
+;;     rt-ident?, rt-thrown?, rt-raw?, rt-char?, rt-rec-struct?, rt-klist?, rt-vec?, rt-strlen-gt?, rt-nan?,
+;;     rt-transient?, rt-fn?, rt-cell?, rt-kvec?, rt-kroot?, rt-bigint?, rt-acc?; the cbox_i32 / number readers
+;;     rt-count (kernel cnt), rt-trunc, rt-idx, rt-nkind, rt-typed-kind, rt-arr-kind, rt-str-byte-at, rt-text-count,
+;;     rt-char-code (a refused cast is partiality) · 3 — rt-acclist ($plist_acc: a new list holding the builder's
+;;     items, as rt-accvec) · 6 — rt-ssub-r ($ssub, as rt-ssub), rt-jstype ($jstype, as js-typeof). Not a row:
+;;     rt-atom-meta-get reads an atom's metadata map, a part of the atom no class reads (class 12's `@` is its value).
+;; The sixth batch: 1 — rt-struct-shape (cbox_i32 of the shape) · 6 — rt-struct-alloc / rt-struct-alloc-t ($sst_alloc /
+;;     $sst_alloc_t: a new struct, its header written) · 28 — rt-struct-set-mut ($sst_put: field i of s written in
+;;     place, v stored there, s answered) · 29 — rt-acc-set (a builder's slot written in place, x stored there, x
+;;     answered; an index past the length is refused: partiality). A generated constructor (alloc, then a set per
+;;     field, then the struct) reads as F1's gate reads it (f1-qverdict): the frame's own block, written and answered.
+;; The seventh batch: 1 — the box_bool tests rt-vec-in? (an index below vec_count), rt-finite? ($isfin_raw), rt-bool?,
+;;     rt-float?, rt-int32?, rt-mfn?, rt-xf? (a tag word), rt-regex? ($rgxp), rt-ns? ($nspp), rt-seqview? ($seqp),
+;;     rt-map-entry? ($mentp), rt-bin? ($binp), rt-long? ($lngp), rt-cons? ($cons_listp), rt-vfn? ($vfnp), rt-tuple?
+;;     ($tupp), rt-array-map? ($aord_live), rt-same? (identity); the readers rt-ch-code, rt-bin-len, rt-xf-kind (a
+;;     word read; a refused cast is partiality), rt-trunc-div ($cpnum of the quotient), rt-str-find-last
+;;     ($cs_find_last), rt-isint? ($isint), rt-fc ($fc, scope-form-count's body); type-byte (an intern-table leaf: its
+;;     ground row binds $k7tb, a type byte read) and vs.core's bare alength (its ground row binds $alen: $len_any, a
+;;     count; a value with none is refused, as `count`'s) · 2 — vs.core's bare aget (its ground row binds $aget1: an
+;;     element of a builder, a form or a vector, nil past the end), rt-fnth ($fnth, form-nth's body), rt-xf-arg (the
+;;     descriptor's argument slot), rt-ns-name (the namespace's name slot) · 3 — rt-map-entry ($ment: a new entry
+;;     holding k and v) · 6 — rt-sorted-map0 / rt-sorted-set0 ($khm0, its flag byte set) · 16 — rt-volatile-new (a new
+;;     volatile whose slot holds its argument, as rt-atom-new). aget and alength are keyed vs.core/: a program's aget is
+;;     core.vs's prog--aget--2, not the ground row.
+;; The eighth batch, the slab frame family: compiler intrinsics the emitter lowers in place in every namespace
+;;     (backend.vs's frame arms; jit_wasm.vs w5-intrinsic-callee?), so keyed bare. A frame's slots are written after it
+;;     is built (core.vs's lazy seqs overwrite their thunk slots), so a slot is a cell: 12 — frame-slot-offset,
+;;     frame-slot-string (an i32-load of the slot: the cell read, its content out) · 23 — frame-slot-int (the same, a
+;;     raw number out) · 28 — frame-set-slot-int / -offset / -string (an i32-store into the slot, the value held by the
+;;     frame-store rule, the frame answered) · 6 — frame-create ($fcre: a new block, its header written, every slot nil)
+;;     · 1 — frame-count (the header's count @+16).
+;; The ninth batch: names the corpus calls bare and no corpus file defines, intern-table leaves (intern.vs) and the
+;;     emitter's heap-class tests (jit_wasm.vs w5-intrinsic-callee?), so keyed bare, each declared from its lowering
+;;     in backend.vs: 1 — polymorphic-count (the form's count, the form-count arm), js-string? / quote-not-object? /
+;;     js-array? / quote-array? / reader-array? (type-key tests), object-or-form? (w6k is-object), ref-instance? (w6k
+;;     is-ref, the memory.size guard), cons-instance? / lazy-seq-instance? / eof-sentinel? / skip-sentinel? /
+;;     splice-marker? (heap-class tests), string-ends-with? (runtime_ends_with_p, a boolean), js-nan? (f64.ne of the
+;;     value with itself) · 6 — string-concat-3 (a right fold of runtime_str_flat: each step a fresh leaf of its
+;;     operands' bytes, a rope flattened into it).
+;; The tenth batch, vs.core's leaves ranked 31-130 among core.vs's unknown callees, each classed as the core fn of the
+;;     same shape: 1 — num-gt, num-le ($pcmpf), num-bor, num-shl ($n_bitop), rt-addr, rt-int, rt-state-fcount ($fc),
+;;     rt-map-has? (as contains?), rt-blob-off, vector-count (ground row k7cnt) · 2 — vector-nth-arm (k7vnth2 /
+;;     k7vnth3), rt-hm-get3 and hash-map-get-arm (k7_hmget), rt-clo-name (the name slot), rt-aget1; the three
+;;     3-operand ones answer their not-found argument on a miss, so class 2 joins it as get's default · 3 — rt-xf-new
+;;     (a new block holding its argument), rt-vfn (a new fn object holding its fn), rt-setof (as set), rt-vslice (as
+;;     subvec) · 4 — rt-map-assoc, rt-map-dissoc, rt-set-assoc, rt-vconj-lin, rt-lconj, rt-transient (as assoc,
+;;     dissoc, conj, transient) · 6 — rt-xf-new-n, rt-cs-split, rt-byte, rt-acc-sized · 13 — rt-atom-write! ($kwrite:
+;;     the cell written, the new value held; the displaced value it answers is read through the cell) · 29 —
+;;     rt-stream-set! (a slot written under the store rule, the value answered).
+;;     Not rows: js/kr.runtime_deref (interop), cons-cell (a host stub of .unresolved-callees), the tally's own
+;;     rt-atom-mark!, rt-atom-retire!, rt-kstat-free and rt-epoch-pin, the var table's rt-var-named, rt-var-get,
+;;     rt-var-root, rt-dyn and rt-var-flags, rt-bytes (an argument or a new string), rt-root-with-meta (no core class
+;;     to match), rt-try0 (a caught call).
+;; The eleventh batch: a js/ head whose spelling a ground row binds (program_runtime.vs) reads its row here, as a
+;;     vs.core/ ground row does (eo-call; every other js/ head stays `any`): 12 — js/kr.runtime_deref (kderef: the
+;;     atom's version read, the open scope keeping it) · 1 — js/kr.runtime_atom_p, js/kr.runtime_volatile_p (a tag
+;;     test), js/kr.runtime_box_i32 (a number); and the rest of r18's ranks 31-130 read: 30 — rt-rethrow (it throws
+;;     its argument, as `throw`) · 24 — rt-strput (c's bytes copied into r's buffer, a count out) · 28 —
+;;     rt-arr-kind!, rt-cons-mark! (a word of the first argument written in place, the argument answered) · 2 —
+;;     list-peek-arm (lpeek, as peek), __vs-amGetArm (k7amget) · 3 — __vs-hmKeysArm, __vs-amKeysArm (k7keys, as
+;;     keys), __vs-setSeqArm, __vs-listSeqArm (a new vector of the items, as seq) · 1 — __vs-amContains (k7kp).
+;;     Not rows: js/kr.runtime_cas_BANG (a cell written, its third argument held, a boolean out: no class has that
+;;     shape), rt-lzv and rt-afn (they realize a lazy seq: program code), rt-ns-of (the intern table),
+;;     rt-str-char-at (a scalar or its third argument).
+;; The twelfth batch: the corpus's other js/ heads a ground row binds — 1 — js/Array.isArray (isarr: a tag test),
+;;     js/Number.isFinite, js/Number.isNaN, js/Object.is (a BOOL box), js/Math.trunc, js/Math.abs (a number: the
+;;     argument or a new one, as rt-int) — and macros.vs's: 1 — vs.form-runtime/isNumberForm (isnumf: a tag test) ·
+;;     2 — aget, bare (an intern.vs leaf whose ground row binds the bare spelling, aget1: an element or nil; the
+;;     vs.core/aget row holds in vs.core alone) · 6 — vs.reader-host/keyword (kw2: a new keyword block of its
+;;     arguments' bytes, nothing interned).
+;;     Not rows: vs.core/rt-reader-meta-form (rdmf reads the reader's meta table, slot 460, a cell this vocabulary
+;;     cannot name), vs.reader/keyword-ns (a reader.vs defn: step 5's transport).
+;; The thirteenth batch, r22's ranks 31-130: 1 — num-cast (its argument), num-bxor, num-bandn (as num-band),
+;;     rt-extcid-core (a constant), rt-persisted? (a flag bit), char-code-at-0 (cc0), rt-coll-map-has? (as contains?)
+;;     · 3 — rt-map-keys (as keys), rt-array-zipmap, rt-hash-zipmap (as zipmap), rt-fobj-jxt (a new block holding
+;;     its argument) · 4 — rt-coll-map-dissoc (as dissoc) · 6 — rt-scatn (a new string; coerce_str traps on what it
+;;     cannot render, so no program code) · 7 — rt-nano-time (a clock read, as rand) · 17 — rt-calln (as apply).
+;;     A comparison is a read: a sorted root's comparator, which scanon and skey's index descent call (ucmp ->
+;;     pcall2), is read as `compare` is — as contains?, get, assoc and dissoc read it, and as rt-map-has?,
+;;     __vs-amContains, rt-hm-get3, hash-map-get-arm, rt-passoc, rt-set-assoc, rt-map-assoc and rt-map-dissoc's rows
+;;     already did. The program-code rule below is about a value's own code a leaf runs (printing, realizing, a hook).
+;;     Not rows: rt-trap (it never returns), rt-txn and rt-txn! (the thread's transaction cell), rt-win-fresh? (the
+;;     store window's clock stamp), rt-u1-lazy-off (a global word), rt-var-name (a var's own word), rt-bin-of (its
+;;     argument or a new block, as rt-bytes), rt-first-char (a scalar after a rope's copy), rt-sorted-by (it calls
+;;     its comparator argument now), js/Error. and js/TypeError. (no ground row; the emitter's rewrite is unread).
+;; The fourteenth batch, the rest of r23's ranks 31-130: 1 — rt-str-hash32 (a string's hash, as hash) · 2 —
+;;     rt-thrown-value (a caught marker's payload slot) · 3 — rt-map-vals (as vals) · 4 — rt-transient-assoc (the
+;;     transient written in place, as assoc!; its key lookup a comparison) · 12 — rt-stream-ref (a stream's slot,
+;;     which rt-stream-set! writes in place, read as a cell, as frame-slot-offset).
+;;     Not rows: rt-store! (the store window's global counter), rt-acc-cat (pcat walks through pitems, which can
+;;     realize a lazy seq), rt-try2 (a caught call, as rt-try0), rt-atom-cas-id! (a CAS, as js/kr.runtime_cas_BANG),
+;;     rt-atom-meta-set! (the atom's metadata), rt-typed (a root copied with new metadata, as rt-root-with-meta).
+;; The fifteenth batch, from r24's ranks 130-179: 1 — list-count (ground row k7cnt, as count), rt-form-tag?,
+;;     rt-form-in? (a form's tag byte and count read) · 2 — vector-nth2 (ground row k7nthv, as nth) · 3 —
+;;     __vs-hmValsArm (ground row k7vals: a fresh vector of the values, as vals), rt-seq-from-raw (as rt-seq-from) ·
+;;     5 — rt-mfn-new (a new 'mfn ' block holding its arguments) · 6 — rt-kw-str (a fresh string of the keyword's
+;;     text, as name), rt-text-subs2 (as subs), rt-strleaf (a fresh leaf) · 7 — rt-thread-id (the host's thread id).
+;;     Not rows: rt-read-mark (the thread's read mark), rt-var-root!, rt-var-flags-swap! (the var table),
+;;     rt-thread-base! (the thread's base), rt-sort (its fns are arguments 2 and 3, and eo-hof-fn-at? reads a core
+;;     fn's fn positions by its name), am-dissoc-arm (no body), mmap/ spellings (as i32).
+;;     A comparator, a key's -equiv and its -hash are assumed pure (Clojure's contract; the type system does not check
+;;     it): a lookup that calls one is a read, and unit 4 charges a comparator where it is handed to the root.
+;; The sixteenth batch, from r25's ranks 150-299: 1 — hash-map-count, __vs-amCount (ground row k7cnt, as count),
+;;     hash-map-has-arm, set-has-arm (ground row k7kp, as contains?), num-int, num-double, num-zero?, num-neg?,
+;;     num-quot (their prog:vs.core/num-…/n exports, as int, double, zero?, neg?, quot), rt-class-block-size,
+;;     rt-xnum?, rt-ratio?, rt-bigdec?, rt-vecform?, rt-state-acc-has?, rt-xf-argn, rt-kw-of, rt-kw-find (as
+;;     keyword) · 6 — rt-text-subs3 (as subs) · 7 — num-rand (as rand) · 12 — rt-stream-kind (the stream's slot 0).
+;;     Not rows: rt-get-door (its third argument can be the answer, and class 2 joins a default only by name),
+;;     rt-seal-eq and rt-str-all (not read through), rt-meta-carry, rt-untyped, rt-atom-meta, rt-thread-base,
+;;     the allocator's state, the var table, the binding stack, rt-try3, rt-reduce-str/-list, rt-map-reduce-kv.
+;; The seventeenth batch, from r26's ranks 270-419: 1 — num-equiv, num-ushr, num-rem (as ==,
+;;     unsigned-bit-shift-right, rem), set-count (k7cnt), vector-has-index-arm (k7vhi), rt-struct-index,
+;;     rt-type-word, the five rt-extcid constants, rt-mnum?, rt-bin-ubyte (no row writes a binary in place) · 2 —
+;;     rt-root-meta (a root's metadata), rt-get-door (a get whose third argument is the answer on a miss: class 2
+;;     joins it, as for get) · 3 — __vs-amValsArm (k7vals, as vals), rt-zipmap (as zipmap) · 4 —
+;;     rt-transient-dissoc (as dissoc!) · 6 — rt-xnum-pr, rt-mnum-pr, rt-ch-pr (fresh text), rt-re-pattern.
+;;     Not rows: rt-map-find (a fresh entry that can hold its key; core find reads class 2 with step ? by name),
+;;     rt-stored-key, rt-acc-pop! (writes the builder, answers a slot), rt-hash-unordered (pitems), println-cap.
+;; The eighteenth batch, from r27's ranks 395-544 (each called once): 1 — host-type-of (k7typeof), rt-int-key?,
+;;     rt-ktag, num-pos? (as pos?), num-float, rt-range-n, rt-compare (as compare), rt-acc-empty?, rt-parse-dbl (as
+;;     parse-double) · 2 — __vs-setGetArm (k7hmget at three operands, its third argument joined, as
+;;     hash-map-get-arm), rt-sorted-cmp (the sorted root's comparator) · 11 — rt-fobj-cst (as constantly).
+;;     Not rows: rt-set-flag, rt-aset-door, rt-seq-mark (each writes its argument in place), rt-apply, rt-vfn-call,
+;;     rt-xf-callable, the math context, the allocator's and the tally's own.
+;; The nineteenth batch, the roster's last, from r28's ranks 520-752 (each called once): 1 — num-bigint (as bigint),
+;;     num-byte, num-ubyte, num-ushort, num-uint, num-ulong, num-numerator, num-denominator, num-mod (as mod),
+;;     rt-litkind, rt-f32, rt-kwblk?, rt-form?, rt-stream?, rt-mix-coll-hash, rt-hash-combine, rt-sorted-compare and
+;;     rt-sorted-seek (the root's comparator: a comparison is a read), rt-kw-text (as keyword), rt-extcid-sha-off,
+;;     rt-xlit, rt-pint (as parse-long) · 2 — rt-bigf-bign (a load from its argument) · 6 — rt-bin-str, rt-rgxl.
+;;     Not rows: the var and namespace tables, rt-try1, the swap helpers and rt-atom-cas-meta!, rt-clo-mk0..4 and
+;;     rt-bfn-new, rt-defer-seal! and rt-strleaf-done (they seal their argument in place), rt-hash-ordered (pitems),
+;;     the regex matcher, the interop, host and mmap spellings, the allocator's and the tally's own.
+;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
+;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
+;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
+;; reader.vs calls its cursor leaves by bare name; each `vs.reader/` row is the leaf its ground row binds
+;; (program_runtime.vs's cursor ops over runtime.vs's runtime_cursor_*). The cursor's position, line and column are
+;; written in place ("MUTATES pos/line/col IN PLACE", runtime_cursor_advance), so the cursor is read as a cell:
+;; 16 — make-reader ($mkr → runtime_make_reader: a new cursor that holds its input).
+;; 23 — cursor-pos ($cpos), cursor-peek-byte ($cpb1 / $cpb2), cursor-at-end? ($cae): the cell read, a scalar out.
+;; 24 — cursor-advance-byte ($cab): the cell moved, the byte (a scalar) out.
+;; 25 — cursor-peek ($cpk), cursor-loc ($cloc): the cell read, a new string / [line col] out.
+;; 26 — cursor-advance ($cadv): the cell moved, a new 1-char string out.
+;; 27 — reader-error! ($rerr), eof-error! ($reof), eof-error-after-hash! ($reofh): $rdr_throw builds an ex-info from
+;;      the message and the reader's line and column, and throws it.
+;; 6 — cursor-slice ($csl): a new string of the input's bytes (the input field is set when the cursor is made and
+;;     no cursor op stores it).
+;; Not rows: rt-var-find (the var table, a cell this vocabulary cannot name), num-equals (its date arm calls the
+;; " vs-jequiv" hook, a callee this walk cannot read), prog-h-throwable (a core.vs defn after its first use: a forward
+;; reference, `any` by §2.1), make-reader-all ($mkra also empties the reader's symbol-meta table, slot 456: a cell
+;; this vocabulary cannot name).
+;; A leaf with no row is unknown (`any`).
+(defn eo-intrinsic-class [nm]
+  (cond
+    (or (= nm "form-count") (= nm "scope-form-count") (= nm "js-length") (= nm "vs.form-runtime/formCount")
+        (= nm "form-list?") (= nm "form-vector?") (= nm "form-map?") (= nm "reader-symbol?")
+        (= nm "reader-keyword?") (= nm "analyzer-string?") (= nm "string-length") (= nm "string-starts-with?")
+        (= nm "vs.reader-host/isList") (= nm "vs.form-runtime/isList") (= nm "vs.reader-host/isVector")
+        (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")
+        (= nm "type-byte") (= nm "frame-count")) 1
+    (or (= nm "polymorphic-count") (= nm "js-string?") (= nm "quote-not-object?") (= nm "js-array?")
+        (= nm "quote-array?") (= nm "reader-array?") (= nm "object-or-form?") (= nm "ref-instance?")
+        (= nm "cons-instance?") (= nm "lazy-seq-instance?") (= nm "eof-sentinel?") (= nm "skip-sentinel?")
+        (= nm "splice-marker?") (= nm "string-ends-with?") (= nm "js-nan?")) 1
+    (or (= nm "vs.core/rt-nil") (= nm "vs.core/rt-nil?") (= nm "vs.core/rt-map?") (= nm "vs.core/rt-truthy?")
+        (= nm "vs.core/rt-str-byte?") (= nm "vs.core/rt-strlen") (= nm "vs.core/rt-vcount")
+        (= nm "vs.core/rt-kstat-at") (= nm "vs.core/num-add") (= nm "vs.core/num-long")) 1
+    (or (= nm "vs.core/num-sub") (= nm "vs.core/num-mul") (= nm "vs.core/num-lt") (= nm "vs.core/num-band")
+        (= nm "vs.core/rt-floor-div") (= nm "vs.core/rt-num") (= nm "vs.core/rt-num?") (= nm "vs.core/rt-str?")
+        (= nm "vs.core/rt-text?") (= nm "vs.core/rt-lazy?") (= nm "vs.core/rt-seqkind") (= nm "vs.core/rt-seqn")
+        (= nm "vs.core/rt-hof-len") (= nm "vs.core/rt-str-find") (= nm "vs.core/rt-sym?") (= nm "vs.core/rt-set?")
+        (= nm "vs.core/rt-kw?") (= nm "vs.core/num-ge") (= nm "vs.core/rt-char-of-code") (= nm "vs.core/rt-var?")
+        (= nm "vs.core/num-addp")) 1
+    (or (= nm "vs.core/num-subp") (= nm "vs.core/num-mulp") (= nm "vs.core/num-min") (= nm "vs.core/num-max")
+        (= nm "vs.core/num-div") (= nm "vs.core/num-shr") (= nm "vs.core/rt-sorted?") (= nm "vs.core/rt-ident?")
+        (= nm "vs.core/rt-thrown?") (= nm "vs.core/rt-count") (= nm "vs.core/rt-raw?") (= nm "vs.core/rt-char?")
+        (= nm "vs.core/rt-trunc") (= nm "vs.core/rt-rec-struct?") (= nm "vs.core/rt-klist?")
+        (= nm "vs.core/rt-char-code") (= nm "vs.core/rt-vec?") (= nm "vs.core/rt-nkind") (= nm "vs.core/rt-idx")
+        (= nm "vs.core/rt-typed-kind") (= nm "vs.core/rt-strlen-gt?") (= nm "vs.core/rt-nan?")
+        (= nm "vs.core/rt-transient?") (= nm "vs.core/rt-str-byte-at") (= nm "vs.core/rt-fn?") (= nm "vs.core/rt-cell?")
+        (= nm "vs.core/rt-kvec?") (= nm "vs.core/rt-kroot?") (= nm "vs.core/rt-bigint?") (= nm "vs.core/rt-arr-kind")
+        (= nm "vs.core/rt-text-count") (= nm "vs.core/rt-acc?") (= nm "vs.core/rt-struct-shape")) 1
+    (or (= nm "vs.core/rt-vec-in?") (= nm "vs.core/rt-finite?") (= nm "vs.core/rt-bool?") (= nm "vs.core/rt-float?")
+        (= nm "vs.core/rt-int32?") (= nm "vs.core/rt-mfn?") (= nm "vs.core/rt-regex?") (= nm "vs.core/rt-ns?")
+        (= nm "vs.core/rt-xf?") (= nm "vs.core/rt-seqview?") (= nm "vs.core/rt-map-entry?") (= nm "vs.core/rt-bin?")
+        (= nm "vs.core/rt-long?") (= nm "vs.core/rt-cons?") (= nm "vs.core/rt-vfn?") (= nm "vs.core/rt-tuple?")
+        (= nm "vs.core/rt-array-map?") (= nm "vs.core/rt-same?") (= nm "vs.core/rt-ch-code") (= nm "vs.core/rt-trunc-div")
+        (= nm "vs.core/rt-bin-len") (= nm "vs.core/rt-xf-kind") (= nm "vs.core/rt-str-find-last")
+        (= nm "vs.core/rt-isint?") (= nm "vs.core/rt-fc") (= nm "vs.core/alength")) 1
+    (or (= nm "vs.core/num-gt") (= nm "vs.core/num-le") (= nm "vs.core/num-bor") (= nm "vs.core/num-shl")
+        (= nm "vs.core/rt-addr") (= nm "vs.core/rt-int") (= nm "vs.core/rt-state-fcount") (= nm "vs.core/rt-map-has?")
+        (= nm "vs.core/rt-blob-off") (= nm "vs.core/vector-count")) 1
+    (or (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3") (= nm "vs.core/hash-map-get-arm")
+        (= nm "vs.core/rt-clo-name") (= nm "vs.core/rt-aget1")) 2
+    (or (= nm (subs "vs.core/rt-xf-new " 0 17)) (= nm (subs "vs.core/rt-vfn " 0 14)) (= nm "vs.core/rt-setof") (= nm "vs.core/rt-vslice")) 3
+    (or (= nm "vs.core/rt-map-assoc") (= nm "vs.core/rt-map-dissoc") (= nm "vs.core/rt-set-assoc")
+        (= nm "vs.core/rt-vconj-lin") (= nm "vs.core/rt-lconj") (= nm "vs.core/rt-transient")) 4
+    (or (= nm (subs "vs.core/rt-xf-new-n " 0 19)) (= nm "vs.core/rt-cs-split") (= nm "vs.core/rt-byte")
+        (= nm "vs.core/rt-acc-sized")) 6
+    (= nm "vs.core/rt-atom-write!") 13
+    (= nm "vs.core/rt-stream-set!") 29
+    (or (= nm "js/kr.runtime_atom_p") (= nm "js/kr.runtime_volatile_p") (= nm "js/kr.runtime_box_i32")
+        (= nm "vs.core/__vs-amContains")) 1
+    (or (= nm "vs.core/list-peek-arm") (= nm "vs.core/__vs-amGetArm")) 2
+    (or (= nm "vs.core/__vs-hmKeysArm") (= nm "vs.core/__vs-amKeysArm") (= nm "vs.core/__vs-setSeqArm")
+        (= nm "vs.core/__vs-listSeqArm")) 3
+    (= nm "js/kr.runtime_deref") 12
+    (= nm "vs.core/rt-strput") 24
+    (or (= nm "vs.core/rt-arr-kind!") (= nm "vs.core/rt-cons-mark!")) 28
+    (= nm "vs.core/rt-rethrow") 30
+    (or (= nm "js/Array.isArray") (= nm "js/Number.isFinite") (= nm "js/Number.isNaN") (= nm "js/Object.is")
+        (= nm "js/Math.trunc") (= nm "js/Math.abs") (= nm "vs.form-runtime/isNumberForm")) 1
+    (= nm "aget") 2
+    (= nm "vs.reader-host/keyword") 6
+    (or (= nm "vs.core/num-cast") (= nm "vs.core/num-bxor") (= nm "vs.core/num-bandn")
+        (= nm "vs.core/rt-extcid-core") (= nm "vs.core/rt-persisted?") (= nm "vs.core/char-code-at-0")
+        (= nm "vs.core/rt-coll-map-has?")) 1
+    (or (= nm "vs.core/rt-map-keys") (= nm "vs.core/rt-array-zipmap") (= nm "vs.core/rt-hash-zipmap")
+        (= nm "vs.core/rt-fobj-jxt")) 3
+    (= nm "vs.core/rt-coll-map-dissoc") 4
+    (= nm "vs.core/rt-scatn") 6
+    (= nm "vs.core/rt-nano-time") 7
+    (= nm "vs.core/rt-calln") 17
+    (= nm "vs.core/rt-str-hash32") 1
+    (= nm "vs.core/rt-thrown-value") 2
+    (= nm "vs.core/rt-map-vals") 3
+    (= nm "vs.core/rt-transient-assoc") 4
+    (= nm "vs.core/rt-stream-ref") 12
+    (or (= nm "vs.core/list-count") (= nm "vs.core/rt-form-tag?") (= nm "vs.core/rt-form-in?")) 1
+    (= nm "vs.core/vector-nth2") 2
+    (or (= nm "vs.core/__vs-hmValsArm") (= nm "vs.core/rt-seq-from-raw")) 3
+    (= nm (subs "vs.core/rt-mfn-new " 0 18)) 5
+    (or (= nm "vs.core/rt-kw-str") (= nm "vs.core/rt-text-subs2") (= nm "vs.core/rt-strleaf")) 6
+    (= nm "vs.core/rt-thread-id") 7
+    (or (= nm "vs.core/hash-map-count") (= nm "vs.core/__vs-amCount") (= nm "vs.core/hash-map-has-arm")
+        (= nm "vs.core/set-has-arm") (= nm "vs.core/num-int") (= nm "vs.core/num-double") (= nm "vs.core/num-zero?")
+        (= nm "vs.core/num-neg?") (= nm "vs.core/num-quot") (= nm "vs.core/rt-class-block-size")
+        (= nm "vs.core/rt-xnum?") (= nm "vs.core/rt-ratio?") (= nm "vs.core/rt-bigdec?") (= nm "vs.core/rt-vecform?")
+        (= nm "vs.core/rt-state-acc-has?") (= nm "vs.core/rt-xf-argn") (= nm "vs.core/rt-kw-of")
+        (= nm "vs.core/rt-kw-find")) 1
+    (= nm "vs.core/rt-text-subs3") 6
+    (= nm "vs.core/num-rand") 7
+    (= nm "vs.core/rt-stream-kind") 12
+    (or (= nm "vs.core/num-equiv") (= nm "vs.core/num-ushr") (= nm "vs.core/num-rem") (= nm "vs.core/set-count")
+        (= nm "vs.core/vector-has-index-arm") (= nm "vs.core/rt-struct-index") (= nm "vs.core/rt-type-word")
+        (= nm "vs.core/rt-extcid-version") (= nm "vs.core/rt-extcid-inner-off")
+        (= nm "vs.core/rt-extcid-version-off") (= nm "vs.core/rt-extcid-flags-off")
+        (= nm "vs.core/rt-extcid-f-active") (= nm "vs.core/rt-mnum?") (= nm "vs.core/rt-bin-ubyte")) 1
+    (or (= nm "vs.core/rt-root-meta") (= nm "vs.core/rt-get-door")) 2
+    (or (= nm "vs.core/__vs-amValsArm") (= nm "vs.core/rt-zipmap")) 3
+    (= nm "vs.core/rt-transient-dissoc") 4
+    (or (= nm "vs.core/rt-xnum-pr") (= nm "vs.core/rt-mnum-pr") (= nm "vs.core/rt-ch-pr")
+        (= nm "vs.core/rt-re-pattern")) 6
+    (or (= nm "vs.core/host-type-of") (= nm "vs.core/rt-int-key?") (= nm "vs.core/rt-ktag") (= nm "vs.core/num-pos?")
+        (= nm "vs.core/num-float") (= nm "vs.core/rt-range-n") (= nm "vs.core/rt-compare")
+        (= nm "vs.core/rt-acc-empty?") (= nm "vs.core/rt-parse-dbl")) 1
+    (or (= nm "vs.core/__vs-setGetArm") (= nm "vs.core/rt-sorted-cmp")) 2
+    (= nm "vs.core/rt-fobj-cst") 11
+    (or (= nm "vs.core/num-bigint") (= nm "vs.core/num-byte") (= nm "vs.core/num-ubyte") (= nm "vs.core/num-ushort")
+        (= nm "vs.core/num-uint") (= nm "vs.core/num-ulong") (= nm "vs.core/num-numerator")
+        (= nm "vs.core/num-denominator") (= nm "vs.core/num-mod") (= nm "vs.core/rt-litkind") (= nm "vs.core/rt-f32")
+        (= nm "vs.core/rt-kwblk?") (= nm "vs.core/rt-form?") (= nm "vs.core/rt-stream?")
+        (= nm "vs.core/rt-mix-coll-hash") (= nm "vs.core/rt-hash-combine") (= nm "vs.core/rt-sorted-compare")
+        (= nm "vs.core/rt-sorted-seek") (= nm "vs.core/rt-kw-text") (= nm "vs.core/rt-extcid-sha-off")
+        (= nm "vs.core/rt-xlit") (= nm "vs.core/rt-pint")) 1
+    (= nm "vs.core/rt-bigf-bign") 2
+    (or (= nm "vs.core/rt-bin-str") (= nm "vs.core/rt-rgxl")) 6
+    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
+        (= nm "vs.core/rt-map-entry")) 3
+    (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
+        (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
+        (= nm "vs.core/rt-struct-get") (= nm "vs.core/rt-cell-first") (= nm "vs.core/rt-cell-rest") (= nm "vs.core/aget")
+        (= nm "vs.core/rt-fnth") (= nm "vs.core/rt-xf-arg") (= nm "vs.core/rt-ns-name")) 2
+    (or (= nm "vs.analyzer/reader-accum-push") (= nm "vs.reader/reader-accum-push")
+        (= nm "vs.ir/reader-accum-push") (= nm "vs.kernel-collections/reader_accum_push")
+        (= nm "vs.analyzer/make-list") (= nm "vs.reader/make-list") (= nm "vs.form-runtime/makeList")
+        (= nm "vs.analyzer/make-vector") (= nm "vs.reader/make-vector") (= nm "vs.form-runtime/makeVector")
+        (= nm "vs.core/rt-accpush") (= nm "vs.core/rt-vconj") (= nm "vs.core/rt-passoc")) 4
+    (or (= nm "vs.analyzer/reader-accum-new") (= nm "vs.reader/reader-accum-new") (= nm "vs.ir/reader-accum-new")
+        (= nm "vs.kernel-collections/reader_accum_new") (= nm "vs.analyzer/reader-symbol")
+        (= nm "vs.reader/reader-symbol") (= nm "vs.reader-host/sym") (= nm "reader-symbol-name")
+        (= nm "reader-symbol-ns") (= nm "substring-from") (= nm "vs.core/rt-accnew") (= nm "vs.core/rt-map0")
+        (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
+        (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")
+        (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype") (= nm "vs.core/rt-struct-alloc")
+        (= nm "vs.core/rt-struct-alloc-t") (= nm "vs.core/rt-sorted-map0") (= nm "vs.core/rt-sorted-set0")
+        (= nm "frame-create") (= nm "string-concat-3")) 6
+    (or (= nm "vs.core/rt-atom-peek") (= nm "frame-slot-offset") (= nm "frame-slot-string")) 12
+    (or (= nm "vs.core/rt-atom-new") (= nm "vs.core/rt-volatile-new")) 16
+    (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
+    (= nm "vs.reader/make-reader") 16
+    (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")
+        (= nm "frame-slot-int")) 23
+    (= nm "vs.reader/cursor-advance-byte") 24
+    (or (= nm "vs.reader/cursor-peek") (= nm "vs.reader/cursor-loc")) 25
+    (= nm "vs.reader/cursor-advance") 26
+    (or (= nm "vs.reader/reader-error!") (= nm "vs.reader/eof-error!") (= nm "vs.reader/eof-error-after-hash!")) 27
+    (or (= nm "vs.core/rt-struct-set-mut") (= nm "frame-set-slot-int") (= nm "frame-set-slot-offset")
+        (= nm "frame-set-slot-string")) 28
+    (= nm "vs.core/rt-acc-set") 29
+    :else 0))
+;; the spelling a bare call head no core fn has is read by: the leaf's own, when it has a row (or nothing has one),
+;; else this namespace's spelling of it, when that one has a row. eo-class-call's name tests (eo-hof-fn-at?, class
+;; 2's join of a default) name that spelling, so it is the one handed on (receipt §37).
+(defn eo-bare-name [nm]
+  (let [ns (deref eo-ns)]
+    (if (= (eo-intrinsic-class nm) 0)
+      (if (nil? ns)
+        nm
+        (let [q (str (vs.analyzer-scope/nsc-name ns) "/" nm)]
+          (if (= (eo-intrinsic-class q) 0) nm q)))
+      nm)))
+;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
+(defn eo-bare-class [nm]
+  (eo-intrinsic-class (eo-bare-name nm)))
+
+;; ── values of arguments ──
+(defn eo-fn-lit? [x env]
+  (if (form-list? x)
+    (if (> (form-count x) 1)
+      (or (eo-core? (form-nth x 0) "fn" env) (eo-core? (form-nth x 0) "fn*" env))
+      false)
+    false))
+;; the arities of a fn's or a defn's tail — x's elements from i are [params] body…, or ([params] body…) … — each
+;; [params f k]: the body is f's elements from k
+(defn eo-arities-at [x i]
+  (let [n (form-count x)]
+    (cond
+      (not (< i n)) []
+      (form-vector? (form-nth x i)) [[(form-nth x i) x (+ i 1)]]
+      :else
+        (loop [k i out []]
+          (if (< k n)
+            (let [a (form-nth x k)]
+              (recur (+ k 1)
+                     (if (if (form-list? a) (if (> (form-count a) 0) (form-vector? (form-nth a 0)) false) false)
+                       (conj out [(form-nth a 0) a 1])
+                       out)))
+            out)))))
+(defn eo-arities [x]   ;; of (fn name? …)
+  (eo-arities-at x (if (if (> (form-count x) 1) (reader-symbol? (form-nth x 1)) false) 2 1)))
+(defn eo-amp [params]   ;; the index of & in a params vector, -1 when it has none
+  (let [n (form-count params)]
+    (loop [i 0]
+      (if (< i n)
+        (let [p (form-nth params i)]
+          (if (if (reader-symbol? p) (= (reader-symbol-name p) "&") false) i (recur (+ i 1))))
+        -1))))
+(defn eo-body [f from env]   ;; f's elements from `from`, in order: the last one's value
+  (let [n (form-count f)]
+    (loop [i from v eo-scalar] (if (< i n) (recur (+ i 1) (eo-walk (form-nth f i) env)) v))))
+(defn eo-args-read [f from env]
+  (let [n (form-count f)] (loop [i from] (if (< i n) (do (eo-walk (form-nth f i) env) (recur (+ i 1))) nil))))
+(defn eo-args-escape [f from env]
+  (let [n (form-count f)]
+    (loop [i from] (if (< i n) (do (eo-escape! (eo-walk (form-nth f i) env)) (recur (+ i 1))) nil))))
+(defn eo-vals [f from env]
+  (let [n (form-count f)] (loop [i from out []] (if (< i n) (recur (+ i 1) (conj out (eo-walk (form-nth f i) env))) out))))
+(defn eo-escape-vals! [vs] (loop [i 0] (if (< i (count vs)) (do (eo-escape! (nth vs i)) (recur (+ i 1))) nil)))
+(defn eo-all-of [vs]   ;; what a fn handed these values may be given: each, or a part of each
+  (loop [i 0 out eo-none]
+    (if (< i (count vs)) (recur (+ i 1) (eo-join (eo-join out (nth vs i)) (eo-ext (nth vs i) "?"))) out)))
+(defn eo-parts-of [vs]   ;; an element of each
+  (loop [i 0 out eo-none] (if (< i (count vs)) (recur (+ i 1) (eo-join out (eo-ext (nth vs i) "*"))) out)))
+(defn eo-unknown-call [f env]   ;; a callee this compile cannot read: `any`; every argument may reach anything
+  (eo-label! 64)
+  (eo-args-escape f 1 env)
+  eo-unknown)
+;; every name of the frame the form x mentions may reach anything: a closure's or a lazy body's captures (§2.2), a
+;; form this walk has no reading of
+(defn eo-captures! [x env]
+  (let [n (count env)]
+    (loop [i 0]
+      (if (< i n)
+        (do (if (lu-mentions? x (nth env i)) (eo-escape! (nth env (+ i 1))) nil)
+            (recur (+ i 2)))
+        nil))))
+(defn eo-opaque [f env]
+  (eo-label! 64)
+  (eo-captures! f env)
+  eo-unknown)
+;; the body of the fn literal x run in this frame. args: its arguments' values, or nil when they are not known —
+;; then every parameter is `all` (nil: unknown) and every arity is read. Answers what the call answers.
+(defn eo-inline-fn [x args all env]
+  (if (< (deref eo-depth) 24)
+    (let [ars (eo-arities x)
+          nm (if (if (> (form-count x) 1) (reader-symbol? (form-nth x 1)) false) (reader-symbol-name (form-nth x 1)) nil)
+          env0 (if (nil? nm) env (conj (conj env nm) eo-unknown))
+          dflt (if (nil? all) eo-unknown all)
+          saved (deref eo-loops)]
+      (reset! eo-depth (+ (deref eo-depth) 1))
+      (reset! eo-loops (conj saved [2 []]))
+      (let [r (loop [k 0 out eo-none]
+                (if (< k (count ars))
+                  (let [ar (nth ars k)
+                        ps (nth ar 0)
+                        amp (eo-amp ps)
+                        nfix (if (< amp 0) (form-count ps) amp)
+                        fits (if (nil? args) true (if (< amp 0) (= (count args) nfix) (not (< (count args) nfix))))]
+                    (if fits
+                      (let [e (loop [i 0 e env0]
+                                (if (< i (form-count ps))
+                                  (let [p (form-nth ps i)]
+                                    (recur (+ i 1)
+                                           (cond (= i amp) e
+                                                 (not (< i nfix)) (eo-bind e p eo-unknown false)
+                                                 (nil? args) (eo-bind e p dflt false)
+                                                 :else (eo-bind e p (nth args i) false))))
+                                  e))]
+                        ;; what a rest parameter takes is stored in its list: unknown from here on
+                        (if (< amp 0)
+                          nil
+                          (if (nil? args)
+                            (eo-escape! dflt)
+                            (loop [i nfix] (if (< i (count args)) (do (eo-escape! (nth args i)) (recur (+ i 1))) nil))))
+                        (recur (+ k 1) (eo-join out (eo-body (nth ar 1) (nth ar 2) e))))
+                      (recur (+ k 1) out)))
+                  out))]
+        (reset! eo-loops saved)
+        (reset! eo-depth (- (deref eo-depth) 1))
+        r))
+    (do (eo-label! 64) (if (nil? all) nil (eo-escape! all)) eo-unknown)))
+;; a fn literal in value position: it may run later and anywhere, so every name of the frame it mentions escapes
+;; (§2.2: captured by a closure is shared), its body's effects are charged where it is built (§2.1's rule for a lazy
+;; body) and what it answers may reach anything. The closure is a block the frame built.
+(defn eo-closure! [x env]
+  (eo-label! 1)
+  (eo-captures! x env)
+  (let [t (eo-site-root! 1)]
+    (eo-escape! (eo-inline-fn x nil nil env))
+    (eo-of t)))
+;; a call of a local's value: a parameter's is LATENT (the caller's argument decides, §2.1); any other is unknown.
+;; direct?: the local is the call's head — `any` either way (F1's own note: a local head may hold any fn)
+(defn eo-local-call! [lv direct?]
+  (if direct? (eo-label! 64) nil)
+  (let [n (count lv)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth lv i)]
+          (if (if (= (nth a 0) 3) (if (= (nth a 2) "") (= (nth (deref eo-rk) (nth a 1)) 0) false) false)
+            (let [ix (nth (deref eo-rn) (nth a 1))]
+              (if (< ix 30) (reset! eo-lat (bit-or (deref eo-lat) (bit-shift-left 1 ix))) (eo-label! 64)))
+            (eo-label! 64))
+          (recur (+ i 1)))
+        nil))))
+(defn eo-all-params? [lv]   ;; is every alternative a parameter, whole
+  (let [n (count lv)]
+    (if (= n 0)
+      false
+      (loop [i 0]
+        (if (< i n)
+          (let [a (nth lv i)]
+            (if (if (= (nth a 0) 3) (if (= (nth a 2) "") (= (nth (deref eo-rk) (nth a 1)) 0) false) false) (recur (+ i 1)) false))
+          true)))))
+(declare eo-call-unk)
+(defn eo-builder-call? [x env]   ;; a call of a core fn that answers a fn made of its arguments: (comp f g), (map f)
+  (if (form-list? x)
+    (if (> (form-count x) 0)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (let [c (eo-core-class (reader-symbol-name h))]
+            (if (if (= c 11) true (if (= c 9) (= (form-count x) 2) false)) (eo-core? h (reader-symbol-name h) env) false))
+          false))
+      false)
+    false))
+;; the effects of CALLING the fn value the form x evaluated to (v), with arguments drawn from `all` (nil: unknown).
+;; Answers what the call answers.
+(defn eo-fncall! [x v all env]
+  (cond
+    (reader-keyword? x) (if (nil? all) eo-unknown (eo-ext all "?"))
+    (reader-symbol? x)
+      (let [lv (if (nil? (reader-symbol-ns x)) (eo-env-get env (reader-symbol-name x)) nil)]
+        (if (nil? lv)
+          (eo-call-unk x all env)
+          (do (eo-local-call! lv false)
+              ;; a parameter's fn: the caller's argument decides what becomes of what it is given
+              (if (if (nil? all) true (eo-all-params? lv)) nil (eo-escape! all))
+              eo-unknown)))
+    (or (form-vector? x) (form-map? x) (form-set? x)) (eo-ext v "?")   ;; called, a lookup: a part of the literal
+    :else
+      ;; a call that answered a fn: a core fn builder charged its arguments' calls where it built it; anything else
+      ;; is a fn this walk cannot name. Either may keep what it is given.
+      (do (if (eo-builder-call? x env) nil (eo-label! 64))
+          (if (nil? all) nil (eo-escape! all))
+          eo-unknown)))
+;; an argument a callee CALLS: x's row joins here. hold: the root that keeps the fn (a lazy seq, a built fn), or -1
+;; when it is called now and let go. Answers what the calls answer.
+(defn eo-fnarg! [x all env hold]
+  (if (eo-fn-lit? x env)
+    (do (eo-label! 1)
+        (if (< hold 0) nil (eo-captures! x env))
+        (eo-inline-fn x nil all env))
+    (let [v (eo-walk x env)]
+      (if (< hold 0) nil (eo-hold! v hold))
+      (eo-fncall! x v all env))))
+
+;; ── applying a summary at a call ──
+(defn eo-cell-target [cs]   ;; "p0.code" | "g:ns/x" → [kind index-or-name steps]
+  (cond
+    (string-starts-with? cs "g:") [2 (substring-from cs 2) []]
+    (string-starts-with? cs "f:") [3 (substring-from cs 2) []]
+    :else (let [s (eo-split (substring-from cs 1) ".")]
+            [0 (eo-int (nth s 0)) (loop [i 1 o []] (if (< i (count s)) (recur (+ i 1) (conj o (nth s i))) o))])))
+(defn eo-ext-steps [v steps] (loop [i 0 v v] (if (< i (count steps)) (recur (+ i 1) (eo-ext v (nth steps i))) v)))
+(defn eo-arg [args j] (if (< j (count args)) (nth args j) eo-unknown))
+(defn eo-lat? [lat j] (if (< j 30) (eo-has? lat (bit-shift-left 1 j)) false))
+;; v updated (conj, assoc, a reuse result): a block the frame built stays that block; a parameter's, a var's or an
+;; unknown's value is that root updated; an update of a part, or of nothing, is the new block x, which holds the part
+(defn eo-updated [v x]
+  (let [n (count v)]
+    (loop [i 0 o []]
+      (if (< i n)
+        (let [a (nth v i)
+              t (nth a 0)
+              r (nth a 1)]
+          (recur (+ i 1)
+                 (cond
+                   (= t 5) (eo-alt-add o 5 -1 "")
+                   (= t 1) (eo-alt-add o 3 x "")
+                   (eo-whole? a) (do (eo-flag! r 6)
+                                     (if (= (nth (deref eo-rk) r) 1) (eo-alt-add o 3 r "") (eo-alt-add o 4 r "")))
+                   :else (do (eo-rph-add! r x) (eo-alt-add o 3 x "")))))
+        o))))
+(defn eo-hold-in! [v res]   ;; v is stored in the value res
+  (let [n (count res)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth res i)]
+          (cond (eo-rooted? a) (eo-hold! v (nth a 1))
+                (= (nth a 0) 5) (eo-escape! v)
+                :else nil)
+          (recur (+ i 1)))
+        nil))))
+;; the callee's entry e applied to the arguments' values. Answers the call's value.
+(defn eo-apply-vals [e args]
+  (let [nfix (nth e 1)
+        lab (nth e 3)
+        cells (nth e 4)
+        modes (nth e 6)
+        res (nth e 7)
+        x (eo-site-root! 1)]
+    ;; the labels: the cell labels come with the cells below, unless the callee's own row has no entry for them
+    (eo-label! (bit-and lab 121))
+    (if (eo-unt? e 2) (eo-cell-unt! "r") nil)
+    (if (eo-unt? e 4) (eo-cell-unt! "w") nil)
+    (loop [i 0]
+      (if (< i (count cells))
+        (let [c (nth cells i)
+              t (eo-cell-target (substring-from c 2))
+              k (nth t 0)]
+          (eo-cell! (cond (= k 0) (eo-ext-steps (eo-arg args (nth t 1)) (nth t 2))
+                          (= k 2) (eo-of (eo-named-root! 2 (nth t 1)))
+                          :else (eo-of (eo-named-root! 3 (nth t 1))))
+                    (subs c 0 1))
+          (recur (+ i 1)))
+        nil))
+    ;; the modes: a shared parameter's argument may reach anything; a rest parameter's too
+    (loop [j 0]
+      (if (< j (count args))
+        (do (if (if (< j nfix) (= (nth modes j) 2) true) (eo-escape! (nth args j)) nil)
+            (recur (+ j 1)))
+        nil))
+    ;; the result, and what it holds: a consumed argument whole (§2.2: it may flow into the result and nowhere else)
+    (let [alias? (string-starts-with? res "alias:")
+          reuse? (string-starts-with? res "reuse:")
+          rj (cond alias? (eo-int (nth (eo-split (substring-from res 6) ".") 0))
+                   reuse? (eo-int (substring-from res 6))
+                   :else -1)
+          out (cond
+                (= res "") eo-none
+                (= res "scalar") eo-scalar
+                (= res "fresh") (eo-of x)
+                alias? (let [s (eo-split (substring-from res 6) ".")]
+                         (eo-ext-steps (eo-arg args rj) (loop [i 1 o []] (if (< i (count s)) (recur (+ i 1) (conj o (nth s i))) o))))
+                reuse? (eo-updated (eo-arg args rj) x)
+                :else eo-unknown)]
+      (loop [j 0]
+        (if (< j (count args))
+          (do (if (if (= j rj) false (if (< j nfix) (= (nth modes j) 1) false))
+                (if (= (count out) 0) (eo-escape! (nth args j)) (eo-hold-in! (nth args j) out))
+                nil)
+              (recur (+ j 1)))
+          nil))
+      out)))
+;; the call form f — a callee with the entry e. An argument the callee CALLS (a latent index) is instantiated here
+;; (§2.1): a fn literal's body runs on what the callee may hand it — the other arguments, or parts of them; what it
+;; answers may reach anything (the callee's row does not say where a called parameter's answers go).
+(defn caps-entry-add! [e]   ;; U4 3.2 items 4, 5: a callee entry's capabilities (its ninth field), the caller's name in front of each path
+  (let [cals (if (< (count e) 9) [] (nth e 8))
+        self (deref eo-self)]
+    (reset! eo-capv
+            (loop [i 0 v (deref eo-capv)]
+              (if (< i (count cals))
+                (let [c (nth cals i)
+                      path (nth c 1)
+                      p2 (if (nil? self) path (loop [j 0 o [self]] (if (< j (count path)) (recur (+ j 1) (conj o (nth path j))) o)))]
+                  (recur (+ i 1) (if (caps-has? v (nth c 0)) v (conj v [(nth c 0) p2]))))
+                v)))
+    nil))
+;; U4 3.2 item 5: a comparator handed to a sorted root is charged where it is handed over, not at the later lookup (the
+;; root calls it then). A fn literal's body is charged by its walk (eo-closure!); a var's entry is charged here, as a
+;; call of it would be. A local, an unknown callee, a rebindable var and the definition's own name add nothing (item 4).
+(defn caps-cmp-charge! [f env]
+  (let [q (f1-qname (form-nth f 0) (deref eo-ns))
+        k (if (nil? q) "" (caps-key q))
+        at (cond (= k "\nclojure.core/sorted-map-by") 1
+                 (= k "\nclojure.core/sorted-set-by") 1
+                 (= k "\nvs.core/rt-sorted-by") 2
+                 :else 0)
+        x (if (if (> at 0) (> (form-count f) at) false) (form-nth f at) nil)]
+    (if (if (nil? x) false (reader-symbol? x))
+      (let [lv (if (nil? (reader-symbol-ns x)) (eo-env-get env (reader-symbol-name x)) nil)
+            cq (if (nil? lv) (f1-qname x (deref eo-ns)) nil)
+            e (cond (nil? cq) nil
+                    (= cq (deref eo-self)) nil
+                    (not (nil? (eo-kind-find cq))) nil
+                    :else (eo-sum-find cq 2))]
+        (if (nil? e) nil (caps-entry-add! e)))
+      nil)))
+(defn eo-apply-sum [e f env]
+  (let [nfix (nth e 1)
+        lat (nth e 5)
+        modes (nth e 6)
+        n (form-count f)
+        args (loop [i 1 out []]
+               (if (< i n)
+                 (let [x (form-nth f i)]
+                   (recur (+ i 1) (conj out (if (if (eo-lat? lat (- i 1)) (eo-fn-lit? x env) false) eo-none (eo-walk x env)))))
+                 out))
+        all (eo-all-of args)]
+    ;; unit 4 (U4 3.2): the callee's capabilities, the caller's name in front of each path
+    (caps-entry-add! e)
+    (loop [i 1]
+      (if (< i n)
+        (let [x (form-nth f i)
+              j (- i 1)]
+          (if (eo-lat? lat j)
+            (if (eo-fn-lit? x env)
+              (do (eo-label! 1)
+                  ;; borrowed by the callee: called and let go; otherwise it is kept — a closure
+                  (if (if (< j nfix) (= (nth modes j) 0) false) nil (eo-captures! x env))
+                  (eo-escape! (eo-inline-fn x nil all env)))
+              (eo-escape! (eo-fncall! x (nth args j) all env)))
+            nil)
+          (recur (+ i 1)))
+        nil))
+    (eo-apply-vals e args)))
+(defn eo-self-find [argc]   ;; the definition being inferred: its current entry serving argc arguments
+  (let [es (deref eo-self-ents)]
+    (loop [i 0]
+      (if (< i (count es))
+        (let [e (nth es i)]
+          (if (if (nth e 2) (not (< argc (nth e 1))) (= argc (nth e 1))) e (recur (+ i 1))))
+        nil))))
+(defn eo-repeat [v n] (loop [i 0 out []] (if (< i n) (recur (+ i 1) (conj out v)) out)))
+(defn eo-apply-all [es all]   ;; every arity of a callee called with arguments drawn from `all`
+  (loop [i 0 out eo-none]
+    (if (< i (count es))
+      (let [e (nth es i)]
+        ;; a callee that calls its own arguments, handed values this walk cannot name
+        (if (= (nth e 5) 0) nil (eo-label! 64))
+        (recur (+ i 1) (eo-join out (eo-apply-vals e (eo-repeat all (nth e 1))))))
+      out)))
+(defn eo-var-verdict [q]   ;; a callee with no summary in this compile: F1's rosters outside clojure.core
+  (if (or (string-starts-with? q "clojure.string/") (string-starts-with? q "vs.core/")) (f1-qverdict q) "unknown"))
+;; the global fn named by the symbol h, called with arguments drawn from `all` (a fn-calling fn's step)
+(defn eo-call-unk [h all env]
+  (let [nm (reader-symbol-name h)
+        sn (reader-symbol-ns h)
+        ns (deref eo-ns)
+        a (if (nil? all) eo-unknown all)
+        q (if (if (nil? sn) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)) false)
+            nil
+            (if (nil? (mx-macro-for-head h ns)) (f1-qname h ns) nil))]
+    (cond
+      (nil? q) (do (eo-label! 64) (eo-escape! a) eo-unknown)
+      (string-starts-with? q "clojure.core/")
+        ;; a core fn: its class's rule on two arguments, each drawn from `all`
+        (let [s (vs.reader-host/sym "eo--all" nil)]
+          (eo-core-call (vs.analyzer/make-list (vs.analyzer/reader-accum-push (accumulator-2 h s) s)) (substring-from q 13)
+                        (conj (conj env "eo--all") a)))
+      (= q (deref eo-self))
+        (do (reset! eo-self-used true) (eo-apply-all (deref eo-self-ents) a))
+      (not (nil? (eo-kind-find q))) (do (eo-label! 64) (eo-escape! a) eo-unknown)
+      :else
+        (let [es (eo-entries-of q)]
+          (if (= (count es) 0)
+            (cond
+              ;; a qualified spelling of a kernel leaf: its class's rule, as a core fn's above
+              (not (= (eo-intrinsic-class q) 0))
+                (let [s (vs.reader-host/sym "eo--all" nil)]
+                  (eo-class-call (vs.analyzer/make-list (vs.analyzer/reader-accum-push (accumulator-2 h s) s)) q (eo-intrinsic-class q)
+                                 (conj (conj env "eo--all") a)))
+              (= (eo-var-verdict q) "pure")
+                (let [s (eo-site-root! 3)] (eo-label! 1) (eo-hold! a s) (eo-of s))
+              :else (do (eo-label! 64) (eo-escape! a) eo-unknown))
+            (eo-apply-all es a))))))
+(defn eo-user-call [f q env]
+  (let [argc (- (form-count f) 1)]
+    (cond
+      (= q (deref eo-self))
+        (let [e (eo-self-find argc)]
+          (reset! eo-self-used true)
+          (if (nil? e) (eo-unknown-call f env) (eo-apply-sum e f env)))
+      ;; a ^:dynamic or ^:redef var may be rebound; a var that holds a value is called as whatever the value is
+      (not (nil? (eo-kind-find q))) (eo-unknown-call f env)
+      :else
+        (let [e (eo-sum-find q argc)]
+          (if (nil? e)
+            (cond
+              ;; a qualified spelling of a kernel leaf, by the intrinsic roster
+              (not (= (eo-intrinsic-class q) 0)) (eo-class-call f q (eo-intrinsic-class q) env)
+              (= (eo-var-verdict q) "pure")
+                (let [s (eo-site-root! 3)
+                      vs (eo-vals f 1 env)]
+                  (eo-label! 1)
+                  (loop [i 0] (if (< i (count vs)) (do (eo-hold! (nth vs i) s) (recur (+ i 1))) nil))
+                  (eo-of s))
+              :else (eo-unknown-call f env))
+            (eo-apply-sum e f env))))))
+
+;; ── cells ──
+(defn eo-frame-cell? [a]   ;; is the alternative a cell (or any block) the frame built, whole
+  (if (= (nth a 0) 3) (if (= (nth a 2) "") (= (nth (deref eo-rk) (nth a 1)) 1) false) false))
+(defn eo-minus-root [v p]   ;; v without the alternatives rooted at p
+  (let [n (count v)]
+    (loop [i 0 out []]
+      (if (< i n)
+        (let [a (nth v i)] (recur (+ i 1) (if (if (eo-rooted? a) (= (nth a 1) p) false) out (conj out a))))
+        out))))
+;; what the content p (a swap!'s proxy) took in goes where the cell is: into a cell the frame built, or anywhere.
+;; The cell's own root is not re-homed: its edge to p says only that its content leaves if p does.
+(defn eo-cv-root? [cv q]
+  (let [m (count cv)]
+    (loop [i 0] (if (< i m) (if (if (eo-rooted? (nth cv i)) (= (nth (nth cv i) 1) q) false) true (recur (+ i 1))) false))))
+(defn eo-rehome! [p cv]
+  (let [n (count (deref eo-rk))
+        m (count cv)]
+    (loop [q 0]
+      (if (< q n)
+        (let [hw (eo-vhas? (nth (deref eo-rh) q) p)
+              hp (eo-vhas? (nth (deref eo-rph) q) p)]
+          (if (if (or hw hp) (not (eo-cv-root? cv q)) false)
+            (loop [i 0]
+              (if (< i m)
+                (let [a (nth cv i)]
+                  (if (eo-frame-cell? a)
+                    (do (if hw (eo-rh-add! q (nth a 1)) nil) (if hp (eo-rph-add! q (nth a 1)) nil))
+                    (if (= (nth a 0) 1) nil (do (if hw (eo-m! q 2) nil) (if hp (eo-p! q 2) nil))))
+                  (recur (+ i 1)))
+                nil))
+            nil)
+          (recur (+ q 1)))
+        nil))))
+;; r becomes the content of the cell(s) cv. p: the old content's proxy (a swap!), -1 for none — the content put back,
+;; updated or not, went nowhere. A value written into a cell the frame did not build is shared (§2.2).
+(defn eo-store! [cv r p]
+  (let [r1 (if (< p 0) r (eo-minus-root r p))
+        m (count cv)]
+    (loop [i 0]
+      (if (< i m)
+        (let [a (nth cv i)]
+          (if (eo-frame-cell? a) (eo-hold! r1 (nth a 1)) (if (= (nth a 0) 1) nil (eo-escape! r1)))
+          (recur (+ i 1)))
+        nil))
+    (if (< p 0) nil (eo-rehome! p cv))))
+;; (swap! cell f a…): the cell is written; f runs on its content and the arguments, and what it answers is the
+;; content from then on. The swap answers the cell's content.
+(defn eo-swap [f env]
+  (let [n (form-count f)]
+    (if (< n 3)
+      (eo-unknown-call f env)
+      (let [cv (eo-walk (form-nth f 1) env)
+            p (eo-site-root! 1)
+            s (vs.reader-host/sym "eo--content" nil)
+            call (vs.analyzer/make-list (loop [i 3 a (accumulator-2 (form-nth f 2) s)]
+                              (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth f i))) a)))]
+        (eo-cell! cv "w")
+        ;; the content leaves its cell only if f lets it: the cell's part is held by whatever holds the proxy
+        (loop [i 0]
+          (if (< i (count cv))
+            (let [a (nth cv i)] (if (eo-rooted? a) (eo-rph-add! (nth a 1) p) nil) (recur (+ i 1)))
+            nil))
+        (eo-store! cv (eo-walk call (conj (conj env "eo--content") (eo-of p))) p)
+        (eo-ext cv "@")))))
+
+;; ── clojure.core ──
+(defn eo-hof-fn-at? [nm i n]   ;; is argument i of the fn-calling core fn nm (a call of n elements) a fn it calls
+  (cond
+    (or (= nm "update") (= nm "update-in")) (= i 3)
+    (= nm "repeatedly") (= i (- n 1))
+    (= nm "into") (if (= n 4) (= i 2) false)
+    (= nm "sort") (if (= n 3) (= i 1) false)
+    (or (= nm "sequence") (= nm "eduction")) (< i (- n 1))
+    (= nm "transduce") (< i 3)
+    (or (= nm "partial") (= nm "fnil") (= nm "memoize")) (= i 1)
+    (or (= nm "constantly") (= nm "vs.core/rt-fobj-cst")) false   ;; a built fn: it holds its argument
+    (or (= nm "comp") (= nm "complement") (= nm "juxt") (= nm "every-pred") (= nm "some-fn") (= nm "completing")) true
+    :else (= i 1)))
+;; what a fn-calling core fn answers: 0 a new collection, built now · 1 a lazy seq or a fn: it keeps its fns and its
+;; data · 2 a scalar · 3 what its fn answers, or a part of its data
+(defn eo-hof-kind [nm]
+  (cond (or (= nm "mapv") (= nm "filterv") (= nm "group-by") (= nm "sort-by") (= nm "sort")) 0
+        (or (= nm "every?") (= nm "not-any?") (= nm "not-every?") (= nm "run!")) 2
+        (or (= nm "some") (= nm "max-key") (= nm "min-key") (= nm "transduce")) 3
+        :else 1))
+(defn eo-hof-call [f nm c env]
+  (let [n (form-count f)
+        k (if (= c 11) 1 (eo-hof-kind nm))
+        r (eo-site-root! (if (= k 3) 3 1))
+        ;; the data first: what the fns are given
+        data (loop [i 1 out []]
+               (if (< i n) (recur (+ i 1) (if (eo-hof-fn-at? nm i n) out (conj out (eo-walk (form-nth f i) env)))) out))
+        all (cond (= c 11) (eo-all-of data)
+                  (or (= k 3) (= nm "iterate") (= nm "reductions")) (eo-join (eo-all-of data) (eo-of r))
+                  :else (eo-parts-of data))]
+    (if (= k 2) nil (eo-label! 1))
+    (loop [i 0]
+      (if (< i (count data))
+        (let [d (nth data i)]
+          (cond (= c 11) (eo-escape! d)     ;; a built fn hands its data to its fns whenever it is called
+                (= k 0) (eo-hold-parts! d r)
+                (= k 1) (eo-hold! d r)
+                (= k 3) (do (eo-hold! d r) (eo-hold-parts! d r))
+                :else nil)
+          (recur (+ i 1)))
+        nil))
+    (loop [i 1]
+      (if (< i n)
+        (do (if (eo-hof-fn-at? nm i n)
+              (let [a (eo-fnarg! (form-nth f i) all env (if (= k 1) r -1))]
+                (if (= k 2) nil (eo-hold! a r)))
+              nil)
+            (recur (+ i 1)))
+        nil))
+    (if (= k 2) eo-scalar (eo-of r))))
+;; (reduce f coll) / (reduce f init coll), reduce-kv: f runs on the init, the elements and what it answered before
+(defn eo-reduce-call [f env]
+  (let [n (form-count f)]
+    (if (or (< n 3) (< 4 n))
+      (eo-unknown-call f env)
+      (let [init (if (= n 4) (eo-walk (form-nth f 2) env) eo-none)
+            parts (eo-ext (eo-walk (form-nth f (- n 1)) env) "*")
+            a0 (eo-join init parts)
+            a1 (eo-fnarg! (form-nth f 1) a0 env -1)
+            a2 (eo-fnarg! (form-nth f 1) (eo-join a0 a1) env -1)]
+        (eo-join (eo-join (if (= n 4) init parts) a1) a2)))))
+;; update / update-in / into / merge-with: an update of one argument, through a fn where it takes one
+(defn eo-update-call [f nm env]
+  (let [n (form-count f)
+        ti (if (= nm "merge-with") 2 1)
+        x (eo-site-root! 1)
+        tv (if (< ti n) (eo-walk (form-nth f ti) env) eo-scalar)
+        res (eo-updated tv x)
+        data (loop [i 1 out []]
+               (if (< i n)
+                 (recur (+ i 1) (if (if (= i ti) true (eo-hof-fn-at? nm i n)) out (conj out (eo-walk (form-nth f i) env))))
+                 out))
+        all (eo-join (eo-ext tv "?") (eo-all-of data))]
+    (eo-label! 1)
+    (loop [i 0] (if (< i (count data)) (do (eo-hold-in! (nth data i) res) (recur (+ i 1))) nil))
+    (loop [i 1]
+      (if (< i n)
+        (do (if (if (= i ti) false (eo-hof-fn-at? nm i n)) (eo-hold-in! (eo-fnarg! (form-nth f i) all env -1) res) nil)
+            (recur (+ i 1)))
+        nil))
+    res))
+;; a call by class (eo-core-class's numbers): nm a core fn's name, or a kernel leaf's with its roster class
+(defn eo-class-call [f nm c env]
+  (let [n (form-count f)]
+    (cond
+      (= c 1) (do (eo-args-read f 1 env) eo-scalar)
+      (= c 2)
+        (if (< n 2)
+          eo-scalar
+          (let [v0 (eo-walk (form-nth f 1) env)
+                step (cond (= nm "get") (if (if (> n 2) (reader-keyword? (form-nth f 2)) false) (eo-key-step (form-nth f 2)) "*")
+                           (or (= nm "get-in") (= nm "find") (= nm "ex-data") (= nm "ex-message")) "?"
+                           :else "*")
+                ;; (get m k default) / (nth v i default), and the roster's five 3-operand leaves that answer their
+                ;; not-found argument on a miss: the default may be the answer
+                dflt (loop [i 2 d eo-none]
+                       (if (< i n)
+                         (let [v (eo-walk (form-nth f i) env)]
+                           (recur (+ i 1) (if (if (= i 3)
+                                                  (or (= nm "get") (= nm "nth") (= nm "get-in")
+                                                      (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3")
+                                                      (= nm "vs.core/hash-map-get-arm") (= nm "vs.core/rt-get-door")
+                                                      (= nm "vs.core/__vs-setGetArm"))
+                                                  false)
+                                            (eo-join d v) d)))
+                         d))]
+            (eo-join (eo-ext v0 step) dflt)))
+      (or (= c 3) (= c 5))
+        (let [r (eo-site-root! 1)]
+          (eo-label! 1)
+          (loop [i 1] (if (< i n) (do (eo-hold! (eo-walk (form-nth f i) env) r) (recur (+ i 1))) nil))
+          (eo-of r))
+      (= c 4)
+        (let [x (eo-site-root! 1)
+              res (eo-updated (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar) x)]
+          (eo-label! 1)
+          (loop [i 2] (if (< i n) (do (eo-hold-in! (eo-walk (form-nth f i) env) res) (recur (+ i 1))) nil))
+          res)
+      (= c 6) (let [r (eo-site-root! 1)] (eo-label! 1) (eo-args-read f 1 env) (eo-of r))
+      (= c 7) (do (eo-label! 16) (eo-args-read f 1 env) eo-scalar)
+      (= c 20)
+        (let [s (eo-site-root! 3)]
+          (eo-label! 17)
+          (loop [i 1] (if (< i n) (do (eo-hold-parts! (eo-walk (form-nth f i) env) s) (recur (+ i 1))) nil))
+          (eo-of s))
+      ;; another thread runs what it is handed: unknown from here
+      (= c 8) (do (eo-label! 97) (eo-args-escape f 1 env) eo-unknown)
+      (or (= c 9) (= c 11)) (eo-hof-call f nm c env)
+      (= c 21) (eo-reduce-call f env)
+      (= c 22) (eo-update-call f nm env)
+      (= c 12)
+        (if (< n 2)
+          eo-unknown
+          (let [v (eo-walk (form-nth f 1) env)]
+            (eo-args-read f 2 env)
+            (eo-cell! v "r")
+            (eo-ext v "@")))
+      (= c 13)
+        (if (< n 3)
+          (eo-unknown-call f env)
+          (let [cv (eo-walk (form-nth f 1) env)
+                nv (eo-walk (form-nth f 2) env)]
+            (eo-cell! cv "w")
+            (eo-store! cv nv -1)
+            (eo-ext cv "@")))
+      (= c 14) (eo-swap f env)
+      (= c 15) (if (< n 2) eo-scalar (do (eo-args-read f 2 env) (eo-walk (form-nth f 1) env)))
+      (= c 16)
+        (let [r (eo-site-root! 1)]
+          (eo-label! 1)
+          (eo-flag! r 1)
+          (if (< 1 n) (eo-hold! (eo-walk (form-nth f 1) env) r) nil)
+          (eo-args-escape f 2 env)
+          (eo-of r))
+      (= c 17)
+        (if (< n 2)
+          eo-unknown
+          (let [data (eo-vals f 2 env)]
+            (if (= nm "trampoline") (eo-label! 64) nil)   ;; it calls what its fn answers, again and again
+            (eo-fnarg! (form-nth f 1) (eo-all-of data) env -1)))
+      ;; the reader's cursor (intrinsic rows only): its position, line and column are fields a leaf reads (23, 25) or
+      ;; moves in place (24, 26; read and written, as swap! is read) — a `^:mutable` field's read or set! of the cell
+      ;; its first argument is. 23 / 24 answer a scalar, 25 / 26 a new block; the other arguments are read.
+      (or (= c 23) (= c 24) (= c 25) (= c 26))
+        (let [r (if (< c 25) -1 (eo-site-root! 1))
+              v (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar)]
+          (eo-args-read f 2 env)
+          (eo-cell! v (if (or (= c 24) (= c 26)) "w" "r"))
+          (if (< r 0) eo-scalar (do (eo-label! 1) (eo-of r))))
+      ;; 27: an error the leaf builds and throws — the reader (its first argument) read for its line and column, the
+      ;; others kept by the thrown value; it answers nothing, as `throw` does
+      (= c 27)
+        (let [v (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar)]
+          (eo-cell! v "r")
+          (eo-label! 1)
+          (eo-label! 8)
+          (eo-args-escape f 2 env)
+          eo-none)
+      ;; 30: a leaf that throws its argument — `throw`'s own reading (eo-call's special forms)
+      (= c 30) (do (eo-label! 8) (eo-args-escape f 1 env) eo-none)
+      ;; 28 / 29: a slot of the first argument written in place, the third stored there (§2.2: a slot written on an
+      ;; argument the callee does not return is a cell reached from it; a value stored in it is the block's when the
+      ;; frame built the block, else shared, as `reset!` stores) — 28 answers the first argument, 29 the stored value
+      (or (= c 28) (= c 29))
+        (let [cv (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar)
+              iv (if (< 2 n) (eo-walk (form-nth f 2) env) eo-scalar)
+              nv (if (< 3 n) (eo-walk (form-nth f 3) env) eo-scalar)]
+          (eo-args-escape f 4 env)
+          (eo-cell! cv "w")
+          (eo-store! cv nv -1)
+          (if (= c 28) cv nv))
+      (= c 18)
+        (if (< n 4)
+          (eo-unknown-call f env)
+          (let [cv (eo-walk (form-nth f 1) env)]
+            (eo-walk (form-nth f 2) env)
+            (eo-cell! cv "w")
+            (eo-store! cv (eo-walk (form-nth f 3) env) -1)
+            eo-scalar))
+      ;; a core macro this walk has no reading of
+      (if (nil? (lookup-macro nm)) false (vs.macros/builtin-macro-form? nm f)) (eo-opaque f env)
+      :else
+        (let [vd (f1-core-verdict nm)]
+          (cond
+            ;; pure by vs.macros' roster: it builds a value from its arguments and touches nothing else
+            (= vd "pure")
+              (let [s (eo-site-root! 3)]
+                (eo-label! 1)
+                (loop [i 1] (if (< i n) (do (eo-hold! (eo-walk (form-nth f i) env) s) (recur (+ i 1))) nil))
+                (eo-of s))
+            (= vd "impure") (do (eo-label! 16) (eo-args-escape f 1 env) eo-unknown)
+            :else (eo-unknown-call f env))))))
+;; a bare name of no core fn is a kernel leaf, by the intrinsic roster
+(defn eo-core-call [f nm env]
+  (let [c (eo-core-class nm)]
+    (if (= c 0)
+      (let [q (eo-bare-name nm)] (eo-class-call f q (eo-intrinsic-class q) env))
+      (eo-class-call f nm c env))))
+
+;; ── the structural heads ──
+(defn eo-let-binds [b env]   ;; each init sees the names bound before it
+  (let [nb (form-count b)]
+    (loop [i 0 e env]
+      (if (< (+ i 1) nb)
+        (recur (+ i 2) (eo-bind e (form-nth b i) (eo-walk (form-nth b (+ i 1)) e) true))
+        e))))
+(defn eo-seq-binds [b env]   ;; a doseq's / for's bindings: each name an element of its collection
+  (let [nb (form-count b)]
+    (loop [i 0 e env]
+      (if (< (+ i 1) nb)
+        (let [k (form-nth b i)
+              x (form-nth b (+ i 1))]
+          (if (reader-keyword? k)
+            (if (if (= (.-name k) "let") (form-vector? x) false)
+              (recur (+ i 2) (eo-let-binds x e))
+              (do (eo-walk x e) (recur (+ i 2) e)))
+            (recur (+ i 2) (eo-bind e k (eo-ext (eo-walk x e) "*") true))))
+        e))))
+(defn eo-join-each [a b]   ;; position by position
+  (loop [i 0 out []]
+    (if (< i (count a))
+      (recur (+ i 1) (conj out (if (< i (count b)) (eo-join (nth a i) (nth b i)) (nth a i))))
+      out)))
+(defn eo-covers-each? [a b]
+  (loop [i 0] (if (< i (count a)) (if (eo-covers? (nth a i) (nth b i)) (recur (+ i 1)) false) true)))
+;; (loop [b init …] body…): the body is read with each variable's inits, then again with what a recur passed joined
+;; in, until nothing is added. The roots a turn builds are its sites', so every turn meets the same roots.
+(defn eo-loop [f env]
+  (let [b (if (> (form-count f) 1) (form-nth f 1) nil)]
+    (if (if (nil? b) false (form-vector? b))
+      (let [nb (form-count b)
+            inits (loop [i 0 e env out []]
+                    (if (< (+ i 1) nb)
+                      (let [v (eo-walk (form-nth b (+ i 1)) e)]
+                        (recur (+ i 2) (eo-bind e (form-nth b i) v false) (conj out v)))
+                      out))
+            s0 (deref eo-site)
+            saved (deref eo-loops)]
+        (loop [vals inits round 0]
+          (reset! eo-site s0)
+          (reset! eo-loops (conj saved [1 []]))
+          (let [env2 (loop [i 0 k 0 e env]
+                       (if (< (+ i 1) nb) (recur (+ i 2) (+ k 1) (eo-bind e (form-nth b i) (nth vals k) true)) e))
+                r (eo-body f 2 env2)
+                nv (eo-join-each vals (nth (nth (deref eo-loops) (count saved)) 1))]
+            (reset! eo-loops saved)
+            (cond
+              (eo-covers-each? vals nv) r
+              (< round 4) (recur nv (+ round 1))
+              ;; no fixed point in five turns: every variable may be anything
+              :else (do (eo-label! 64) (eo-escape-vals! nv) r)))))
+      (eo-opaque f env))))
+(defn eo-recur [f env]
+  (let [args (eo-vals f 1 env)
+        ls (deref eo-loops)
+        k (count ls)
+        top (if (= k 0) nil (nth ls (- k 1)))
+        kind (if (nil? top) 2 (nth top 0))]
+    (cond
+      (= kind 1) (do (reset! eo-loops (eo-vset ls (- k 1) [1 (if (= (count (nth top 1)) 0) args (eo-join-each (nth top 1) args))]))
+                     eo-none)
+      ;; the definition's own arity: a self tail call, and what it answers is the frame's answer
+      (if (= kind 0) (not (nil? (deref eo-self))) false)
+        (let [e (eo-self-find (count args))]
+          (reset! eo-self-used true)
+          (if (nil? e) (do (eo-escape-vals! args) eo-none) (eo-apply-vals e args)))
+      :else (do (eo-escape-vals! args) eo-none))))
+(defn eo-thread [f last?]   ;; (-> x s…) / (->> x s…) as the nested calls it writes
+  (let [n (form-count f)]
+    (if (< n 2)
+      nil
+      (loop [i 2 x (form-nth f 1)]
+        (if (< i n)
+          (let [s (form-nth f i)]
+            (recur (+ i 1)
+                   (if (if (form-list? s) (> (form-count s) 0) false)
+                     (if last?
+                       (vs.analyzer/make-list (vs.analyzer/reader-accum-push (f1-acc-from s 0 (form-count s)) x))
+                       (vs.analyzer/make-list (loop [k 1 a (accumulator-2 (form-nth s 0) x)]
+                                    (if (< k (form-count s)) (recur (+ k 1) (vs.analyzer/reader-accum-push a (form-nth s k))) a))))
+                     (vs.analyzer/make-list (accumulator-2 s x)))))
+          x)))))
+(defn eo-lazy-body [f from env spawn?]   ;; future / lazy-seq / delay: a body that runs later, or elsewhere
+  (eo-label! (if spawn? 33 1))
+  (eo-captures! f env)
+  (let [r (eo-site-root! 1)
+        saved (deref eo-loops)]
+    (reset! eo-loops (conj saved [2 []]))
+    (eo-escape! (eo-body f from env))
+    (reset! eo-loops saved)
+    (eo-of r)))
+(defn eo-head-name [x]   ;; the bare name at the head of the list x, "" when none
+  (if (if (form-list? x) (> (form-count x) 0) false)
+    (let [h (form-nth x 0)] (if (reader-symbol? h) (reader-symbol-name h) ""))
+    ""))
+(defn eo-struct [f nm env]
+  (let [n (form-count f)]
+    (cond
+      (or (= nm "quote") (= nm "var")) eo-unknown      ;; a constant: a block no frame owns
+      (= nm "comment") eo-scalar
+      (= nm "do") (eo-body f 1 env)
+      (or (= nm "if") (= nm "if-not"))
+        (if (< n 3)
+          (eo-opaque f env)
+          (do (eo-walk (form-nth f 1) env)
+              (eo-join (eo-walk (form-nth f 2) env) (if (> n 3) (eo-walk (form-nth f 3) env) eo-scalar))))
+      (or (= nm "when") (= nm "when-not"))
+        (if (< n 2) eo-scalar (do (eo-walk (form-nth f 1) env) (eo-join (eo-body f 2 env) eo-scalar)))
+      (= nm "cond")
+        (loop [i 1 out eo-none last-kw false]
+          (if (< (+ i 1) n)
+            (let [t (form-nth f i)]
+              (eo-walk t env)
+              (recur (+ i 2) (eo-join out (eo-walk (form-nth f (+ i 1)) env)) (if (reader-keyword? t) true (= t true))))
+            (if last-kw out (eo-join out eo-scalar))))
+      (= nm "and")
+        (loop [i 1 v eo-scalar] (if (< i n) (recur (+ i 1) (eo-walk (form-nth f i) env)) (eo-join v eo-scalar)))
+      (= nm "or")
+        (loop [i 1 out eo-none] (if (< i n) (recur (+ i 1) (eo-join out (eo-walk (form-nth f i) env))) (if (= n 1) eo-scalar out)))
+      (= nm "case")
+        (if (< n 2)
+          eo-scalar
+          (do (eo-walk (form-nth f 1) env)
+              (loop [i 2 out eo-none]
+                (cond (< (+ i 1) n) (recur (+ i 2) (eo-join out (eo-walk (form-nth f (+ i 1)) env)))
+                      (< i n) (eo-join out (eo-walk (form-nth f i) env))
+                      :else out))))
+      (or (= nm "let") (= nm "let*"))
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (form-vector? b)) (eo-body f 2 (eo-let-binds b env)) (eo-opaque f env)))
+      (or (= nm "loop") (= nm "loop*")) (eo-loop f env)
+      (= nm "recur") (eo-recur f env)
+      (or (= nm "fn") (= nm "fn*")) (eo-closure! f env)
+      (= nm "throw") (do (eo-label! 8) (eo-args-escape f 1 env) eo-none)
+      (= nm "assert") (do (eo-label! 8) (eo-args-read f 1 env) eo-scalar)
+      (= nm "try")
+        (loop [i 1 bv eo-scalar cv eo-none]
+          (if (< i n)
+            (let [x (form-nth f i)
+                  hn (eo-head-name x)]
+              (cond
+                (= hn "catch")
+                  (recur (+ i 1) bv
+                         (eo-join cv (eo-body x 3 (if (> (form-count x) 2) (eo-bind env (form-nth x 2) eo-unknown false) env))))
+                (= hn "finally") (do (eo-body x 1 env) (recur (+ i 1) bv cv))
+                :else (recur (+ i 1) (eo-walk x env) cv)))
+            (eo-join bv cv)))
+      (or (= nm "if-let") (= nm "if-some") (= nm "when-let") (= nm "when-some") (= nm "when-first"))
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (if (form-vector? b) (= (form-count b) 2) false))
+            (let [tv (eo-walk (form-nth b 1) env)
+                  e2 (eo-bind env (form-nth b 0) (if (= nm "when-first") (eo-ext tv "*") tv) true)]
+              (if (or (= nm "if-let") (= nm "if-some"))
+                (eo-join (if (> n 2) (eo-walk (form-nth f 2) e2) eo-scalar) (if (> n 3) (eo-walk (form-nth f 3) env) eo-scalar))
+                (eo-join (eo-body f 2 e2) eo-scalar)))
+            (eo-opaque f env)))
+      (= nm "dotimes")
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (if (form-vector? b) (= (form-count b) 2) false))
+            (do (eo-walk (form-nth b 1) env)
+                (eo-body f 2 (eo-bind env (form-nth b 0) eo-scalar true))
+                eo-scalar)
+            (eo-opaque f env)))
+      (= nm "doseq")
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (form-vector? b))
+            (do (eo-body f 2 (eo-seq-binds b env)) eo-scalar)
+            (eo-opaque f env)))
+      (= nm "for")
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (form-vector? b))
+            (do (eo-label! 1)
+                (eo-captures! f env)
+                (let [r (eo-site-root! 1)
+                      saved (deref eo-loops)]
+                  (reset! eo-loops (conj saved [2 []]))
+                  (eo-hold! (eo-body f 2 (eo-seq-binds b env)) r)
+                  (reset! eo-loops saved)
+                  (eo-of r)))
+            (eo-opaque f env)))
+      (= nm "while") (do (eo-args-read f 1 env) eo-scalar)
+      (= nm "future") (eo-lazy-body f 1 env true)
+      (or (= nm "lazy-seq") (= nm "delay")) (eo-lazy-body f 1 env false)
+      (or (= nm "->") (= nm "->>")) (eo-walk (eo-thread f (= nm "->>")) env)
+      :else (eo-opaque f env))))      ;; def, set!
+
+;; ── a form ──
+(defn eo-kw-call [f h env]   ;; (:k x) / (:k x default)
+  (let [n (form-count f)
+        v (if (> n 1) (eo-walk (form-nth f 1) env) eo-scalar)
+        d (if (> n 2) (eo-walk (form-nth f 2) env) eo-none)]
+    (eo-join (eo-ext v (eo-key-step h)) d)))
+(defn eo-call [f env]   ;; a call whose head is the symbol h
+  (caps-call-charge! f)
+  (caps-cmp-charge! f env)
+  (let [h (form-nth f 0)
+        nm (reader-symbol-name h)
+        sn (reader-symbol-ns h)
+        ns (deref eo-ns)
+        lv (if (nil? sn) (eo-env-get env nm) nil)]
+    (cond
+      ;; a local call head may hold any fn (§2.1)
+      (not (nil? lv)) (do (eo-local-call! lv true) (eo-args-escape f 1 env) eo-unknown)
+      (if (eo-struct? nm) (f1-core-head? h nm (f1-locals0) ns) false) (eo-struct f nm env)
+      ;; a name a with-redefs of this namespace marked: its summary at analysis is none at run time (F1's rule)
+      (if (nil? sn) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)) false) (eo-unknown-call f env)
+      ;; a user macro: this walk expands nothing (an expansion's gensyms are the compile's own)
+      (not (nil? (mx-macro-for-head h ns))) (eo-opaque f env)
+      :else
+        (let [q (f1-qname h ns)]
+          (cond
+            ;; interop — unless a ground row binds the js/ spelling to a kernel leaf: then the roster's row for it
+            (nil? q)
+              (let [jq (if (= sn "js") (str "js/" nm) nil)
+                    jc (if (nil? jq) 0 (eo-intrinsic-class jq))]
+                (if (= jc 0) (eo-unknown-call f env) (eo-class-call f jq jc env)))
+            (string-starts-with? q "clojure.core/") (eo-core-call f (substring-from q 13) env)
+            :else (eo-user-call f q env))))))
+(defn eo-list [f env]
+  (let [h (form-nth f 0)]
+    (cond
+      (reader-keyword? h) (eo-kw-call f h env)
+      (reader-symbol? h) (eo-call f env)
+      (eo-fn-lit? h env) (do (eo-label! 1) (eo-inline-fn h (eo-vals f 1 env) nil env))   ;; ((fn [x] …) a)
+      (form-list? h)                                                                     ;; ((comp f g) a)
+        (let [v (eo-walk h env)
+              args (eo-vals f 1 env)]
+          (eo-fncall! h v (eo-all-of args) env))
+      (or (form-vector? h) (form-map? h) (form-set? h))                                  ;; ({:a 1} k): a lookup
+        (let [v (eo-walk h env)] (eo-args-read f 1 env) (eo-ext v "?"))
+      :else (eo-unknown-call f env))))
+(defn eo-coll-lit [f env]   ;; a vector, map or set literal: a block the frame builds, holding its items
+  (let [n (form-count f)
+        r (eo-site-root! 1)
+        m? (form-map? f)]
+    (if (< 0 n) (eo-label! 1) nil)
+    (loop [i 0]
+      (if (< i n)
+        (let [v (eo-walk (form-nth f i) env)]
+          (eo-hold! v r)
+          ;; a map literal's value at a keyword key: the block the frame built there is the map's child, so a read of
+          ;; the key is that block — a map of cells is its cells (ESC's THE CELL MAP, from the roots)
+          (if (if m? (if (= (bit-and i 1) 1) (reader-keyword? (form-nth f (- i 1))) false) false)
+            (if (if (= (count v) 1) (eo-frame-cell? (nth v 0)) false)
+              (eo-child-add! r (eo-key-step (form-nth f (- i 1))) (nth (nth v 0) 1))
+              nil)
+            nil)
+          (recur (+ i 1)))
+        nil))
+    (eo-of r)))
+(defn eo-walk [f env]
+  (cond
+    (not (eo-step!)) eo-unknown
+    (nil? f) eo-scalar
+    (reader-symbol? f) (eo-sym f env)
+    (reader-keyword? f) eo-scalar
+    (js-string? f) eo-unknown        ;; a string constant: a block no frame owns
+    (or (form-vector? f) (form-map? f) (form-set? f)) (eo-coll-lit f env)
+    (form-list? f) (if (= (form-count f) 0) eo-unknown (eo-list f env))
+    :else eo-scalar))                ;; a number, a boolean, a char
+
+;; ── one arity, and a definition's fixed point ──
+(defn eo-top-entry [q nfix rest?]   ;; no summary could be read: the unknown callee's (§2.2)
+  [q nfix rest? 64 [] 0 (loop [i 0 m []] (if (< i nfix) (recur (+ i 1) (conj m 2)) m)) "shared" []])
+(defn eo-classes-note! []   ;; the watched definition's let / loop bindings, classed; two classes for a name are shared
+  (let [bs (deref eo-binds)]
+    (loop [i 0 out (deref eo-watch-out)]
+      (if (< (+ i 1) (count bs))
+        (let [nm (nth bs i)
+              c (eo-class-of (nth bs (+ i 1)))
+              hit (loop [k 0] (if (< (+ k 1) (count out)) (if (= (nth out k) nm) k (recur (+ k 2))) -1))]
+          (recur (+ i 2)
+                 (if (< hit 0)
+                   (conj (conj out nm) c)
+                   (if (= (nth out (+ hit 1)) c) out (eo-vset out (+ hit 1) "shared")))))
+        (reset! eo-watch-out out)))))
+;; the arity [ps] of q, its body f's elements from i: read, settled, and written as its entry
+;; [q n rest? labels cells latent modes result]
+(defn eo-frame-run [q ps f i]
+  (eo-frame-reset!)
+  (reset! eo-fuel 40000)
+  (let [amp (eo-amp ps)
+        np (form-count ps)
+        nfix (if (< amp 0) np amp)]
+    (loop [k 0] (if (< k nfix) (do (eo-root-make! 0 k) (recur (+ k 1))) nil))   ;; root k is parameter k
+    (reset! eo-loops [[0 []]])
+    (let [env (loop [k 0 e []]
+                (if (< k np)
+                  (recur (+ k 1)
+                         (cond (= k amp) e
+                               (< k nfix) (eo-bind e (form-nth ps k) (eo-of k) false)
+                               :else (eo-bind e (form-nth ps k) eo-unknown false)))      ;; a rest parameter is shared
+                  e))
+          res (eo-body f i env)]
+      (eo-fate! res 1)
+      (eo-settle!)
+      (if (if (nil? q) false (= q (deref eo-watch))) (eo-classes-note!) nil)
+      (if (< (deref eo-fuel) 1)
+        (eo-top-entry q nfix (not (< amp 0)))
+        (let [lab (deref eo-lab)
+              cs (deref eo-cells)
+              ;; a kind with an effect the row cannot name carries the label alone (eo-unt?)
+              cells (loop [k 0 out []]
+                      (if (< k (count cs))
+                        (let [c (nth cs k)]
+                          (recur (+ k 1)
+                                 (if (if (string-starts-with? c "r:") (eo-has? lab 128) (eo-has? lab 256)) out (conj out c))))
+                        out))
+              modes (loop [k 0 m []] (if (< k nfix) (recur (+ k 1) (conj m (nth (deref eo-rm) k))) m))]
+          [q nfix (not (< amp 0)) (bit-and lab 127) cells (deref eo-lat) modes (eo-result-text res) (deref eo-capv)])))))
+(defn eo-vec=? [a b]
+  (if (= (count a) (count b))
+    (loop [i 0] (if (< i (count a)) (if (= (nth a i) (nth b i)) (recur (+ i 1)) false) true))
+    false))
+(defn eo-ent=? [a b]
+  (if (= (nth a 3) (nth b 3))
+    (if (= (nth a 5) (nth b 5))
+      (if (= (nth a 7) (nth b 7))
+        (if (eo-vec=? (nth a 4) (nth b 4)) (if (eo-vec=? (nth a 6) (nth b 6)) (eo-vec=? (if (< (count a) 9) [] (nth a 8)) (if (< (count b) 9) [] (nth b 8))) false) false)
+        false)
+      false)
+    false))
+(defn eo-ents=? [a b]
+  (if (= (count a) (count b))
+    (loop [i 0] (if (< i (count a)) (if (eo-ent=? (nth a i) (nth b i)) (recur (+ i 1)) false) true))
+    false))
+(defn eo-ars-entries [q ars bottom?]   ;; each arity's bottom (borrowed, no result yet, the empty row) or top
+  (loop [k 0 out []]
+    (if (< k (count ars))
+      (let [ps (nth (nth ars k) 0)
+            amp (eo-amp ps)
+            nfix (if (< amp 0) (form-count ps) amp)]
+        (recur (+ k 1)
+               (conj out (if bottom?
+                           [q nfix (not (< amp 0)) 0 [] 0 (loop [i 0 m []] (if (< i nfix) (recur (+ i 1) (conj m 0)) m)) ""]
+                           (eo-top-entry q nfix (not (< amp 0)))))))
+      out)))
+;; the entries of q's arities. A definition that calls itself is solved from the bottom upward (§2.2): each round
+;; reads its bodies against the round before, until a round changes nothing.
+(defn eo-infer-arities [q ars]
+  (let [out (loop [ents (eo-ars-entries q ars true) round 0]
+              (reset! eo-self q)
+              (reset! eo-self-ents ents)
+              (reset! eo-self-used false)
+              (if (if (nil? q) false (= q (deref eo-watch))) (reset! eo-watch-out []) nil)
+              (let [new (loop [k 0 o []]
+                          (if (< k (count ars))
+                            (let [ar (nth ars k)] (recur (+ k 1) (conj o (eo-frame-run q (nth ar 0) (nth ar 1) (nth ar 2)))))
+                            o))]
+                (cond (not (deref eo-self-used)) new
+                      (eo-ents=? ents new) new
+                      (< round 8) (recur new (+ round 1))
+                      :else (eo-ars-entries q ars false))))]
+    (reset! eo-self nil)
+    (reset! eo-self-ents nil)
+    out))
+
+;; ── the record lines (§2.5) ──
+(defn eo-arity-text [e] (str (nth e 1) (if (nth e 2) "+" "")))
+(defn eo-effect-line [e]
+  (let [cs (nth e 4)
+        lat (nth e 5)
+        s (loop [i 0 s (str "effect " (eo-arity-text e) " " (eo-labels-text (nth e 3)))]
+            (if (< i (count cs)) (recur (+ i 1) (str s " " (nth cs i))) s))]
+    (if (= lat 0)
+      s
+      (str s " latent="
+           (loop [i 0 t ""] (if (< i 30) (recur (+ i 1) (if (eo-lat? lat i) (if (= t "") (str i) (str t "," i)) t)) t))))))
+(defn eo-own-line [e]
+  (let [ms (nth e 6)]
+    (str "own " (eo-arity-text e) " "
+         (if (= (count ms) 0)
+           "-"
+           (loop [i 0 t ""]
+             (if (< i (count ms))
+               (recur (+ i 1) (str t (if (= i 0) "" ",") (let [m (nth ms i)] (cond (= m 0) "b" (= m 1) "c" :else "s"))))
+               t)))
+         " -> " (if (= (nth e 7) "") "shared" (nth e 7)))))
+(defn eo-parse-entry [lines]   ;; one arity's two lines → its entry (no name)
+  (let [et (eo-split (nth lines 0) " ")
+        ot (eo-split (nth lines 1) " ")
+        at (nth et 1)
+        rest? (string-ends-with? at "+")
+        nfix (eo-int (if rest? (subs at 0 (- (string-length at) 1)) at))
+        cells (loop [i 3 out []]
+                (if (< i (count et))
+                  (let [t (nth et i)]
+                    (recur (+ i 1) (if (or (string-starts-with? t "r:") (string-starts-with? t "w:")) (eo-sorted-add out t) out)))
+                  out))
+        lat (loop [i 3 b 0]
+              (if (< i (count et))
+                (let [t (nth et i)]
+                  (recur (+ i 1)
+                         (if (string-starts-with? t "latent=")
+                           (let [xs (eo-split (substring-from t 7) ",")]
+                             (loop [k 0 b b]
+                               (if (< k (count xs))
+                                 (let [x (eo-int (nth xs k))]
+                                   (recur (+ k 1) (if (if (< x 0) false (< x 30)) (bit-or b (bit-shift-left 1 x)) b)))
+                                 b)))
+                           b)))
+                b))
+        mt (nth ot 2)
+        modes (if (= mt "-")
+                []
+                (let [xs (eo-split mt ",")]
+                  (loop [k 0 m []]
+                    (if (< k (count xs))
+                      (recur (+ k 1) (conj m (let [x (nth xs k)] (cond (= x "b") 0 (= x "c") 1 :else 2))))
+                      m))))]
+    [nil nfix rest? (eo-labels-bits (nth et 2)) cells lat modes (if (< 4 (count ot)) (nth ot 4) "shared")]))
+
+;; ── the summary as data (§2.1, §2.2): what the test surface and the other units read ──
+(defn eo-labels-set [bits]
+  (loop [i 0 s #{}]
+    (if (< i 7) (recur (+ i 1) (if (eo-has? bits (eo-label-bit i)) (vs.core/rt-set-assoc s (keyword (eo-label-name i))) s)) s)))
+(defn eo-target-data [t]   ;; "p0.code" → [:p 0 :code] · "g:ns/x" → [:g "ns/x"] · "f:a" → [:free "a"]
+  (cond
+    (string-starts-with? t "g:") (vector :g (substring-from t 2))
+    (string-starts-with? t "f:") (vector :free (substring-from t 2))
+    :else (let [s (eo-split (substring-from t 1) ".")]
+            (loop [i 1 out (vector :p (eo-int (nth s 0)))]
+              (if (< i (count s)) (recur (+ i 1) (conj out (keyword (nth s i)))) out)))))
+(defn eo-cells-set [cells]
+  (loop [i 0 s #{}]
+    (if (< i (count cells))
+      (let [c (nth cells i)]
+        (recur (+ i 1) (vs.core/rt-set-assoc s (vector (if (string-starts-with? c "r:") :r :w) (eo-target-data (substring-from c 2))))))
+      s)))
+(defn eo-latent-set [bits]
+  (loop [i 0 s #{}] (if (< i 30) (recur (+ i 1) (if (eo-lat? bits i) (vs.core/rt-set-assoc s i) s)) s)))
+(defn eo-result-data [r]
+  (cond
+    (= r "fresh") :fresh
+    (= r "scalar") :scalar
+    (string-starts-with? r "reuse:") (vector :reuse (eo-int (substring-from r 6)))
+    (string-starts-with? r "alias:")
+      (let [s (eo-split (substring-from r 6) ".")]
+        (vector :alias (eo-int (nth s 0))
+                (loop [i 1 out []]
+                  (if (< i (count s))
+                    (let [x (nth s i)] (recur (+ i 1) (conj out (if (or (= x "@") (= x "*")) x (keyword x)))))
+                    out))))
+    :else :shared))
+(defn eo-ent-summary [e]
+  (let [ms (nth e 6)]
+    {:arity (nth e 1)
+              :rest (nth e 2)
+              :effect {:labels (eo-labels-set (nth e 3)) :cells (eo-cells-set (nth e 4)) :latent (eo-latent-set (nth e 5))}
+              :own {:params (loop [i 0 v []]
+                                       (if (< i (count ms))
+                                         (recur (+ i 1) (conj v (let [m (nth ms i)] (cond (= m 0) :borrowed (= m 1) :consumed :else :shared))))
+                                         v))
+                             :result (eo-result-data (nth e 7))}}))
+(defn eo-target-text [t]   ;; [:p 0 :code] → "p0.code"
+  (let [k (name (nth t 0))]
+    (cond (= k "g") (str "g:" (nth t 1))
+          (= k "free") (str "f:" (nth t 1))
+          :else (loop [i 2 s (str "p" (nth t 1))] (if (< i (count t)) (recur (+ i 1) (str s "." (name (nth t i)))) s)))))
+(defn eo-result-text-of [r]   ;; §2.2's result as data → §2.5's text
+  (if (vector? r)
+    (let [k (name (nth r 0))]
+      (if (= k "reuse")
+        (str "reuse:" (nth r 1))
+        (let [p (nth r 2)]
+          (loop [i 0 s (str "alias:" (nth r 1))]
+            (if (< i (count p)) (recur (+ i 1) (str s "." (let [x (nth p i)] (name x)))) s)))))
+    (name r)))
+(defn eo-set-items [st]   ;; a set's elements as a vector, by the kernel's item rows (a member cannot seq or vec a set)
+  (let [it (vs.core/rt-items st)
+        k (vs.core/rt-seqkind it)
+        n (vs.core/rt-seqn it k)]
+    (loop [i 0 v []] (if (< i n) (recur (+ i 1) (conj v (vs.core/rt-seqat it k i))) v))))
+(defn eo-summary-entry [s]   ;; the summary as data → its entry (no name)
+  (let [eff (get s :effect)
+        own (get s :own)
+        ls (get eff :labels)
+        cv (eo-set-items (get eff :cells))
+        lv (get eff :latent)
+        ps (get own :params)]
+    [nil
+     (get s :arity)
+     (if (get s :rest) true false)
+     (loop [i 0 b 0] (if (< i 7) (recur (+ i 1) (if (contains? ls (keyword (eo-label-name i))) (bit-or b (eo-label-bit i)) b)) b))
+     (loop [i 0 out []]
+       (if (< i (count cv))
+         (let [c (nth cv i)] (recur (+ i 1) (eo-sorted-add out (str (name (nth c 0)) ":" (eo-target-text (nth c 1))))))
+         out))
+     (loop [i 0 b 0] (if (< i 30) (recur (+ i 1) (if (contains? lv i) (bit-or b (bit-shift-left 1 i)) b)) b))
+     (loop [i 0 m []]
+       (if (< i (count ps))
+         (recur (+ i 1) (conj m (let [x (name (nth ps i))] (cond (= x "borrowed") 0 (= x "consumed") 1 :else 2))))
+         m))
+     (eo-result-text-of (get own :result))]))
+(defn eo-lines [summary]   ;; one arity's summary → its two record lines
+  (let [e (eo-summary-entry summary)] (vector (eo-effect-line e) (eo-own-line e))))
+(defn eo-parse-lines [lines]   ;; and back: {:effect … :own …}
+  (let [s (eo-ent-summary (eo-parse-entry lines))] {:effect (get s :effect) :own (get s :own)}))
+;; the purity projection (§2.1): what F1's gate asks of a row
+(defn eo-purity [effect]
+  (let [ls (if (nil? effect) nil (get effect :labels))
+        known (loop [i 0 k 0] (if (< i 7) (recur (+ i 1) (if (contains? ls (keyword (eo-label-name i))) (+ k 1) k)) k))]
+    (cond
+      (nil? effect) "unknown"
+      (< known (count ls)) "impure"       ;; a unit-4 capability label
+      (or (contains? ls :write-cell) (contains? ls :throw) (contains? ls :io) (contains? ls :spawn)) "impure"
+      (or (contains? ls :any) (contains? ls :read-cell)) "unknown"
+      (< 0 (count (get effect :latent))) "unknown"
+      :else "pure")))
+
+;; ── noting a definition ──
+(defn eo-note-arities! [q ars]
+  (let [ents (eo-infer-arities q ars)]
+    (loop [i 0]
+      (if (< i (count ents))
+        (let [e (nth ents i)
+              e2 (if (= (nth e 7) "") (eo-vset e 7 "shared") e)]     ;; never returns: written shared (§2.2)
+          (eo-table-push! e2)
+          (if (eo-trace?) (eo-trace! (str q " | " (eo-effect-line e2) " | " (eo-own-line e2))) nil)
+          (recur (+ i 1)))
+        nil))))
+;; a ^:pure / ^:impure mark in the metadata FORM mf (a map form, or a (merge …) of them, as f1-meta-rebind? reads):
+;; "pure" | "impure", nil for none. Trusted, as today (§7 Q4); an explicit :impure wins
+(defn eo-meta-mark [mf]
+  (cond
+    (nil? mf) nil
+    (form-map? mf)
+      (loop [i 0 out nil]
+        (if (< (+ i 1) (form-count mf))
+          (let [k (form-nth mf i)
+                v (form-nth mf (+ i 1))
+                on (if (nil? v) false (not (= v false)))
+                kn (if (reader-keyword? k) (.-name k) "")]
+            (recur (+ i 2) (cond (if on (= kn "impure") false) "impure"
+                                 (if on (if (= kn "pure") (nil? out) false) false) "pure"
+                                 :else out)))
+          out))
+    (form-list? mf)
+      (loop [i 0 out nil]
+        (if (< i (form-count mf))
+          (let [m (eo-meta-mark (form-nth mf i))] (recur (+ i 1) (if (= out "impure") out (if (nil? m) out m))))
+          out))
+    :else nil))
+(defn eo-note-flags! [q name-sym dmeta]   ;; the boundary of q's note, its ^:pure / ^:impure mark, and whether a binding may rebind it
+  (eo-table-push! [q -1])
+  (let [mk (eo-meta-mark (vs.analyzer/reader-symbol-meta-form name-sym))
+        mk (if (nil? mk) (eo-meta-mark dmeta) mk)]
+    (if (nil? mk) nil (eo-table-push! [q -2 mk])))
+  (if (or (f1-meta-rebind? (vs.analyzer/reader-symbol-meta-form name-sym)) (f1-meta-rebind? dmeta)) (eo-table-push! [q -2 "dyn"]) nil))
+;; (def name init), as vs-def-core reaches it: a fn's arities are inferred; any other init names a cell or a value
+(defn eo-note-def! [qualified name-sym dmeta init ns]
+  (reset! eo-ns ns)
+  (eo-note-flags! qualified name-sym dmeta)
+  (if (if (form-list? init) (fn-form? init) false)
+    (eo-note-arities! qualified (eo-arities init))
+    (let [hn (eo-head-name init)]
+      (eo-table-push! [qualified -2 (if (or (= hn "atom") (= hn "volatile!")) "cell" "val")])))
+  nil)
+;; a root form a walk may rewrite, noted from its SOURCE before any walk (auto-walk-analyze): vs-def-core then sees only the
+;; rewritten def, which eo-note-def-site! skips (f1-walk-q), so a def a walk rewrites (a helper holding a loop, a one-line
+;; reader) had no summary and every caller of it read "unknown". Reads the (defn name doc? attrs? [params] body) or
+;; (defn name ([params] body) …) or (def name init) form as F1's f1-note-def! does
+(defn eo-note-source-def! [form ns]
+  (if (eo-on?)
+    (if (if (form-list? form) (> (form-count form) 2) false)
+      (let [h (form-nth form 0)
+            nmf (form-nth form 1)]
+        (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (reader-symbol? nmf) false) false)
+          (let [hn (reader-symbol-name h)
+                q (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nmf))
+                n (form-count form)
+                a2 (form-nth form 2)
+                i1 (if (if (js-string? a2) (not (reader-symbol? a2)) false) 3 2)
+                attr (if (< i1 n) (if (form-map? (form-nth form i1)) (form-nth form i1) nil) nil)
+                i (if (nil? attr) i1 (+ i1 1))]
+            (cond
+              (or (= hn "defn") (= hn "defn-"))
+                (do (reset! eo-ns ns)
+                    (eo-note-flags! q nmf attr)
+                    (eo-note-arities! q (eo-arities-at form i))
+                    nil)
+              (= hn "def") (eo-note-def! q nmf nil (form-nth form (- n 1)) ns)
+              :else nil))
+          nil))
+      nil)
+    nil))
+;; vs-def-core's call (step 4): every def with an init is noted, unless VS_OWN=0, or it is a walk's rewrite of the def
+;; being walked (F1's f1-walk-q rule: its new body calls the generated helper)
+(defn eo-note-def-site! [qualified name-sym dmeta init ns]
+  (if (eo-on?)
+    (if (if (deref auto-walk-busy) (= (deref f1-walk-q) qualified) false)
+      nil
+      (eo-note-def! qualified name-sym dmeta init ns))
+    nil))
+(defn eo-summary-of [qname argc]   ;; this compile's table (unit 1's record reader and corpus table join here)
+  (let [e (eo-sum-find qname argc)] (if (nil? e) nil (eo-ent-summary e))))
+;; F1's verdict for calling q from the summary this compile noted (§2.4, step 4): a mark decides; "dyn", "cell" or
+;; "val", or no summary, is "unknown"; else the arities' projections joined (one impure arity: "impure"; all pure:
+;; "pure"; else "unknown"). VS_OWN=0: "unknown", F1's answer before this unit
+;; L21 as a client (step 6). Does q's summary for argc arguments borrow parameter i (neither kept nor answered): an
+;; argument there is a READ (lu-use-call). A rest arity's pack is never read here
+(defn eo-borrowed-at? [q argc i]
+  (if (eo-on?)
+    (if (nil? (eo-kind-find q))
+      (let [e (eo-sum-find q argc)]
+        (if (nil? e)
+          false
+          (let [ms (nth e 6)]
+            (if (< i (if (nth e 2) (nth e 1) (count ms))) (if (< i (count ms)) (= (nth ms i) 0) false) false))))
+      false)
+    false))
+;; does every arity of q's newest definition answer a fresh value (lu-fresh-callee?)
+(defn eo-fresh-result? [q]
+  (if (eo-on?)
+    (if (nil? (eo-kind-find q))
+      (let [es (eo-entries-of q)]
+        (if (= (count es) 0)
+          false
+          (loop [i 0] (if (< i (count es)) (if (= (nth (nth es i) 7) "fresh") (recur (+ i 1)) false) true))))
+      false)
+    false))
+;; ZH as a client (step 7): does q's summary for argc arguments answer [:reuse i] (parameter i updated into the result)
+(defn eo-reuse-at? [q argc i]
+  (if (eo-on?)
+    (if (nil? (eo-kind-find q))
+      (let [e (eo-sum-find q argc)] (if (nil? e) false (= (nth e 7) (str "reuse:" i))))
+      false)
+    false))
+(defn eo-qverdict [q]
+  (if (eo-on?)
+    (let [k (eo-kind-find q)
+          mk (eo-mark-find q)]
+      (cond
+        (not (nil? k)) "unknown"
+        (not (nil? mk)) mk
+        :else
+          (let [es (eo-entries-of q)]
+            (if (= (count es) 0)
+              "unknown"
+              (loop [i 0 v nil]
+                (if (< i (count es))
+                  (let [p (eo-purity (get (eo-ent-summary (nth es i)) :effect))]
+                    (recur (+ i 1) (cond (nil? v) p
+                                         (= v p) v
+                                         (or (= v "impure") (= p "impure")) "impure"
+                                         :else "unknown")))
+                  v))))))
+    "unknown"))
+
+;; ── the test surface ──
+;; the top-level form `form`, already analyzed in ns: a (defn name …) / (defn- name …) / (def name init) is noted from
+;; its source. Its qualified name, or nil.
+(defn eo-note-top! [form ns]
+  (if (if (form-list? form) (if (> (form-count form) 2) (reader-symbol? (form-nth form 1)) false) false)
+    (let [h (form-nth form 0)
+          hn (if (reader-symbol? h) (reader-symbol-name h) "")
+          name-sym (form-nth form 1)
+          n (form-count form)
+          q (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name name-sym))]
+      (cond
+        (or (= hn "defn") (= hn "defn-"))
+          (let [i1 (if (js-string? (form-nth form 2)) 3 2)
+                dmeta (if (if (< i1 n) (form-map? (form-nth form i1)) false) (form-nth form i1) nil)]
+            (reset! eo-ns ns)
+            (eo-note-flags! q name-sym dmeta)
+            (eo-note-arities! q (eo-arities-at form (if (nil? dmeta) i1 (+ i1 1))))
+            q)
+        (= hn "def")
+          (do (eo-note-def! q name-sym nil (form-nth form (if (if (= n 4) (js-string? (form-nth form 2)) false) 3 2)) ns)
+              q)
+        :else nil))
+    nil))
+(defn eo-ns-form-name [form]   ;; (ns name …): its name; nil for any other form
+  (if (if (form-list? form)
+        (if (> (form-count form) 1)
+          (if (reader-symbol? (form-nth form 0)) (reader-symbol? (form-nth form 1)) false)
+          false)
+        false)
+    (if (= (reader-symbol-name (form-nth form 0)) "ns") (reader-symbol-name (form-nth form 1)) nil)
+    nil))
+(defn eo-source-run! [src]   ;; read, analyze and note every form of src in a fresh compile; the names noted, in order
+  (let [acc (vs.reader/read-string-all src nil)
+        n (js-length acc)]
+    (loop [i 0 ns (vs.analyzer-scope/nsc-new nil) out []]
+      (if (< i n)
+        (let [form (js-nth acc i)
+              nn (eo-ns-form-name form)
+              ns2 (if (nil? nn) ns (parse-ns-form form))]     ;; an ns form opens its namespace, its :require aliases with it
+          (vs-analyze form (vs.analyzer-scope/sc-new) ns2 nil)
+          (let [q (eo-note-top! form ns2)]
+            (recur (+ i 1) ns2 (if (nil? q) out (eo-vadd out q)))))
+        out))))
+;; ── unit 4's compile-side surface (U4 3.2): a definition's row from its arities' ninth field ──
+(defn caps-row-of [es]   ;; {:caps #{} :direct {cap host} :path {cap [q … host]} :cons #{}} over entries es
+  (loop [k 0 caps #{} path {} direct {} cons #{}]
+    (if (< k (count es))
+      (let [e (nth es k)
+            cs (if (< (count e) 9) [] (nth e 8))
+            r (loop [i 0 caps caps path path direct direct cons cons]
+                (if (< i (count cs))
+                  (let [c (nth cs i) cap (nth c 0) p (nth c 1)]
+                    (if (string-starts-with? cap ":")
+                      (recur (+ i 1) caps path direct (vs.core/rt-set-assoc cons (keyword (substring-from cap 1))))
+                      (recur (+ i 1) (vs.core/rt-set-assoc caps cap)
+                             (if (contains? path cap) path (vs.core/rt-passoc path cap p))
+                             (if (if (= (count p) 2) (not (contains? direct cap)) false) (vs.core/rt-passoc direct cap (nth p 1)) direct)
+                             cons)))
+                  [caps path direct (if (eo-has? (nth e 3) 1) (vs.core/rt-set-assoc cons (keyword "alloc")) cons)]))]
+        (recur (+ k 1) (nth r 0) (nth r 1) (nth r 2) (nth r 3)))
+      {:caps caps :direct direct :path path :cons cons})))
+(defn caps-row [nsc qname] (caps-row-of (eo-entries-of qname)))   ;; this compile's row of qname (nsc: unit 1's, unread)
+(defn caps-compile-check [src opts]   ;; {:rows {qname row}} of every definition of src, in a fresh compile
+  (let [saved (deref eo-table)]
+    (reset! eo-table nil)
+    (let [qs (eo-source-run! src)
+          rows (loop [i 0 m {}]
+                 (if (< i (count qs))
+                   (let [q (nth qs i)] (recur (+ i 1) (vs.core/rt-passoc m q (caps-row-of (eo-entries-of q)))))
+                   m))]
+      (reset! eo-table saved)
+      {:rows rows})))
+(defn eo-infer-source [src]   ;; {qname [summary …]}, a summary an arity. A fresh compile: its table is its own
+  (let [saved (deref eo-table)]
+    (reset! eo-table nil)
+    ;; the map is written by the kernel's map assoc: as compiler member code an assoc onto a hash map (past eight
+    ;; entries) traps in core.vs's -c2-assoc3, which arms only an array map (the coordinator, 2026-12-12 6:39 AM ET)
+    (let [qs (eo-source-run! src)
+          out (loop [i 0 m {}]
+                (if (< i (count qs))
+                  (let [q (nth qs i)
+                        es (eo-entries-of q)]
+                    (recur (+ i 1)
+                           (vs.core/rt-passoc m q
+                             (loop [k 0 v []] (if (< k (count es)) (recur (+ k 1) (conj v (eo-ent-summary (nth es k)))) v)))))
+                  m))]
+      (reset! eo-table saved)
+      out)))
+(defn eo-summary [sums qname]   ;; the first arity's summary, nil when qname has none
+  (let [v (get sums qname)] (if (nil? v) nil (if (= (count v) 0) nil (nth v 0)))))
+(defn eo-summary-arity [sums qname n]
+  (let [v (get sums qname)]
+    (if (nil? v)
+      nil
+      (loop [i 0] (if (< i (count v)) (if (= (get (nth v i) :arity) n) (nth v i) (recur (+ i 1))) nil)))))
+(defn eo-binding-classes [src qname]   ;; {"name" class} for every let / loop binding of qname's body (§2.3)
+  (let [saved (deref eo-table)]
+    (reset! eo-table nil)
+    (reset! eo-watch qname)
+    (reset! eo-watch-out [])
+    (eo-source-run! src)
+    (let [out (deref eo-watch-out)]
+      (reset! eo-watch nil)
+      (reset! eo-watch-out nil)
+      (reset! eo-table saved)
+      (loop [i 0 m {}]   ;; the kernel's map assoc, as eo-infer-source's: a body can bind more than eight names
+        (if (< (+ i 1) (count out)) (recur (+ i 2) (vs.core/rt-passoc m (nth out i) (keyword (nth out (+ i 1))))) m)))))
+;; one form read in a frame of its own. kind: 0 evaluating it (a fn literal: calling it, inferPurity's convention);
+;; locals: [name value …]. Answers the entry (no name, no parameters).
+(defn eo-form-entry [form ns env free?]
+  (eo-frame-reset!)
+  (reset! eo-fuel 40000)
+  (reset! eo-ns (if (nil? ns) (vs.analyzer-scope/nsc-new nil) ns))
+  (reset! eo-self nil)
+  (reset! eo-free free?)
+  (let [res (if (eo-fn-lit? form env) (do (eo-label! 1) (eo-inline-fn form nil nil env)) (eo-walk form env))]
+    (eo-fate! res 1)
+    (eo-settle!)
+    (reset! eo-free false)
+    (if (< (deref eo-fuel) 1)
+      (eo-top-entry nil 0 false)
+      (let [lab (deref eo-lab)
+            cs (deref eo-cells)
+            cells (loop [k 0 out []]
+                    (if (< k (count cs))
+                      (let [c (nth cs k)]
+                        (recur (+ k 1) (if (if (string-starts-with? c "r:") (eo-has? lab 128) (eo-has? lab 256)) out (conj out c))))
+                      out))]
+        [nil 0 false (bit-and lab 127) cells (deref eo-lat) [] (eo-result-text res) (deref eo-capv)]))))
+(defn eo-effect-of-form [form]   ;; the row of evaluating one form in namespace user, free symbols unknown
+  (get (eo-ent-summary (eo-form-entry form nil [] true)) :effect))
+(defn eo-purity-of-form [form] (eo-purity (eo-effect-of-form form)))
+
+;; ── the queries the other units read (§2.3; unit 5's contracts, U5 §2.1) ──
+;; env: {:locals <names: F1's locals vector, or a vector> :ns <nsc> :classes {name class}}
+(defn eo-env-names [env]   ;; the locals as [name …]
+  (let [l (get env :locals)]
+    (cond (nil? l) []
+          (vector? l) l
+          :else (loop [i 0 out []] (if (< i (form-count l)) (recur (+ i 1) (conj out (form-nth l i))) out)))))
+;; the frame's locals from env: a :shared (or unclassed) binding is unknown, a :scalar one a scalar, a :local /
+;; :read-sink one a root of its own that another holder keeps (kind 0: a borrowed value)
+(defn eo-env-frame! [env]
+  (let [names (eo-env-names env)
+        cls (get env :classes)]
+    (eo-frame-reset!)
+    (loop [i 0 e []]
+      (if (< i (count names))
+        (let [nm (nth names i)
+              c (if (nil? cls) nil (get cls nm))
+              cn (if (nil? c) "shared" (name c))]
+          (recur (+ i 1)
+                 (conj (conj e nm)
+                       (cond (= cn "scalar") eo-scalar
+                             (or (= cn "local") (= cn "read-sink")) (eo-of (eo-root-make! 0 i))
+                             :else eo-unknown))))
+        e))))
+(defn eo-form-in-env [form env]   ;; form walked in env's frame: its value (the frame left settled)
+  (let [e (eo-env-frame! env)
+        ns (get env :ns)]
+    (reset! eo-fuel 40000)
+    (reset! eo-ns (if (nil? ns) (vs.analyzer-scope/nsc-new nil) ns))
+    (reset! eo-self nil)
+    (let [res (if (eo-fn-lit? form e) (do (eo-label! 1) (eo-inline-fn form nil nil e)) (eo-walk form e))]
+      (eo-settle!)
+      res)))
+(defn row-of [form env]   ;; the label set of form (a fn literal: of calling it), a called parameter folded to :any
+  (let [res (eo-form-in-env form env)
+        lab (bit-and (deref eo-lab) 127)]
+    (eo-labels-set (if (if (= (deref eo-lat) 0) (< 0 (deref eo-fuel)) false) lab (bit-or lab 64)))))
+;; :owned — a fresh value, this use its only one · :borrowed — a binding another holder keeps · :shared — anything
+;; else. (A :local / :read-sink binding's LAST use is :owned by §2.3; this reads no liveness, so it answers :borrowed.)
+(defn own-of [form env]
+  (let [res (eo-form-in-env form env)
+        n (count res)]
+    (cond
+      (< (deref eo-fuel) 1) :shared
+      (= n 0) :shared
+      (eo-all-scalar? res) :owned
+      (if (= n 1) (if (eo-whole? (nth res 0)) (= (eo-alt-text (nth res 0)) "fresh") false) false) :owned
+      (loop [i 0]
+        (if (< i n)
+          (let [a (nth res i)]
+            (if (if (= (nth a 0) 1) true (if (eo-rooted? a) (= (nth (deref eo-rk) (nth a 1)) 0) false)) (recur (+ i 1)) false))
+          true)) :borrowed
+      :else :shared)))
+;; :borrowed-read when the fn literal's own summary has parameter i borrowed and no cell effect through it (or one
+;; the row cannot place); else :escapes
+(defn param-use [fn-form i]
+  (if (if (form-list? fn-form) (fn-form? fn-form) false)
+    (let [ars (eo-arities fn-form)
+          ar (loop [k 0]
+               (if (< k (count ars))
+                 (let [ps (nth (nth ars k) 0)
+                       amp (eo-amp ps)]
+                   (if (< i (if (< amp 0) (form-count ps) amp)) (nth ars k) (recur (+ k 1))))
+                 nil))]
+      (if (nil? ar)
+        :escapes
+        (do (reset! eo-ns (vs.analyzer-scope/nsc-new nil))
+            (reset! eo-self nil)
+            (let [e (eo-frame-run nil (nth ar 0) (nth ar 1) (nth ar 2))
+                  cs (nth e 4)
+                  pre (str "p" i)
+                  through (loop [k 0]
+                            (if (< k (count cs))
+                              (let [t (substring-from (nth cs k) 2)]
+                                (if (or (= t pre) (string-starts-with? t (str pre "."))) true (recur (+ k 1))))
+                              false))]
+              (if (if (= (nth (nth e 6) i) 0)
+                    (if through false (if (eo-unt? e 2) false (not (eo-unt? e 4))))
+                    false)
+                :borrowed-read
+                :escapes)))))
+    :escapes))
 ;; the threaded shape (U2.2 HOOK): clojure.core/->> read as its expansion — a list step takes the
 ;; accumulated value as its LAST element, any other step wraps it as a call, exactly as the ->> macro
 ;; expands. Purely syntactic: the result is the form the author would have written unthreaded, and F1's
@@ -8806,7 +11826,7 @@
 (defn par-ordered-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")))
 (defn par-kinds-split? [ks]
   (loop [i 0] (if (< i (form-count ks)) (if (par-ordered-kind? (form-nth ks i)) false (recur (+ i 1))) true)))
-(defn par-site? [site locals ns]
+(defn par-site?-judge [site locals ns]
   (if (if (if (par-on?) (not (deref par-inner)) false) (par-kinds-split? (form-nth site 3)) false)
     (let [fns (form-nth site 4)
           m (form-count fns)]
@@ -8819,6 +11839,11 @@
             (reset! par-wide old)
             r))))
     false))
+;; U1 §2.8: PAR fires when its site judgment approves a split (the F1 walk splits only approved sites)
+(defn par-site? [site locals ns]
+  (let [r (par-site?-judge site locals ns)]
+    (if r (pass-fire! "par") nil)
+    r))
 ;; the engine's go test: not on a worker, more than one processor, a counted seed of more than mn elements
 (defn par-go [ps mn]
   (par-l4 (par-s "if") (vs.analyzer/make-list (accumulator-1 (par-v "prog-h-worker?")))
@@ -9163,6 +12188,25 @@
     (if (< i (form-count form))
       (recur (+ i 1) (str acc " " (str (form-nth form i))))
       acc)))
+;; One arity: expand-defn writes a body of other than one form as one (do …) — `(defn f [a] x y)` → `(def f (fn f [a]
+;; (do x y)))`, `(defn f [a])` → `(fn f [a] (do))`; a multi-arity defn's bodies are left as written (MEASURED 2026-12-14
+;; on pair 539ea10656b49b46 and the shipped pair, vs.macros/expand-by-name over defn and defn-). The plain tail missed
+;; it, so every one-arity defn of two or more body forms, or none, was noted :twice-defined in every compile and its
+;; form dropped: modi's push* had no entry, and THE OWNED CELL, ESC and F5 refused it. This is that tail, or nil when
+;; the defn has more than one arity or its body is one form (the plain tail is then the expansion's). The do is built
+;; as a list and printed whole, as the expansion's is: agg-tail-str prints a root-level bare symbol with its reader
+;; tag and a list's kids without it (MEASURED on the same pair: " (do" + the body's tail + ")" missed
+;; `(defn f [a] (inc a) a)` at its last `a`).
+(defn agg-defn-do-tail [oldf from]
+  (let [n (form-count oldf)]
+    (if (if (< from n) (form-vector? (form-nth oldf from)) false)
+      (if (= (- n from) 2)
+        nil
+        (str " " (str (form-nth oldf from)) " "
+             (str (vs.analyzer/make-list (loop [i (+ from 1)
+                                    a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.reader-host/sym "do" nil))]
+                               (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth oldf i))) a))))))
+      nil)))
 (defn agg-defn-expansion? [oldf form]
   (if (if (form-list? oldf) (form-list? form) false)
     (let [oh (form-nth oldf 0)
@@ -9178,7 +12222,11 @@
                   fnm (form-nth fx 1)]
               (if (if (reader-symbol? fh) (= (reader-symbol-name fh) "fn") false)
                 (if (if (reader-symbol? fnm) (= (reader-symbol-name fnm) (reader-symbol-name (form-nth oldf 1))) false)
-                  (= (agg-tail-str fx 2) (agg-tail-str oldf (agg-defn-tail-from oldf)))
+                  (let [ft (agg-tail-str fx 2)
+                        from (agg-defn-tail-from oldf)]
+                    (if (= ft (agg-tail-str oldf from))
+                      true
+                      (let [dt (agg-defn-do-tail oldf from)] (if (nil? dt) false (= ft dt)))))
                   false)
                 false))
             false))
@@ -12479,6 +15527,32 @@
 (def zh-top (atom nil))
 (def zh-caps-emitted (atom nil))
 (def zh-site-vars (atom nil))
+;; U3 step 7 (amended 2026-12-16): the in-place updates the rewrites made, counted. zh-loop-site-at takes an accumulator
+;; only where its rewrite raised the count; zh-upd-helpers holds the names of the h__zhr<i> copies whose body made one,
+;; emptied wherever zh-helpers is
+(def zh-upd (atom 0))
+(def zh-upd-helpers (atom nil))
+(defn zh-upd! [] (reset! zh-upd (+ (deref zh-upd) 1)))
+(defn zh-upd-helper? [nm]
+  (let [hs (deref zh-upd-helpers)]
+    (if (nil? hs)
+      false
+      (loop [i 0] (if (< i (form-count hs)) (if (= (form-nth hs i) nm) true (recur (+ i 1))) false)))))
+(defn zh-push-upd-helper! [nm]
+  (let [cur (deref zh-upd-helpers)]
+    (reset! zh-upd-helpers (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? cur) (vs.analyzer/reader-accum-new) (f1-acc-from cur 0 (form-count cur))) nm)))))
+;; the seed symbols zh-loop-site hoisted in front of a loop it took (U3 step 7, amended 2026-12-16): A2 (lu-loop-form)
+;; reads a loop binding whose init is one of them — the same object, never the name — as fresh, as it read the call
+;; there before the hoist. Emptied where a root form's walk starts; A2 runs in that form's analysis, after the walk
+(def zh-seed-syms (atom nil))
+(defn zh-push-seed! [s]
+  (let [cur (deref zh-seed-syms)]
+    (reset! zh-seed-syms (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? cur) (vs.analyzer/reader-accum-new) (f1-acc-from cur 0 (form-count cur))) s)))))
+(defn zh-seed-init? [x]
+  (let [hs (deref zh-seed-syms)]
+    (if (if (nil? hs) true (not (reader-symbol? x)))
+      false
+      (loop [i 0] (if (< i (form-count hs)) (if (identical? (form-nth hs i) x) true (recur (+ i 1))) false)))))
 (defn zh-sym [nm] (vs.reader-host/sym nm "clojure.core"))
 (defn zh-l [acc] (vs.analyzer/make-list acc))
 (defn zh-onto [a f from]   ;; elements [from, end) of form f pushed onto the accumulator a
@@ -12530,7 +15604,7 @@
       (zh-kids-read-ok? x 2 a locals ns)
     (zh-capture-head? x ns) false
     :else (zh-kids-read-ok? x 0 a locals ns)))
-(declare zh-lin zh-step)
+(declare zh-lin zh-step zh-lin-user zh-fresh-call?)
 (defn zh-push-helper! [h]
   (let [cur (deref zh-helpers)]
     (reset! zh-helpers (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? cur) (vs.analyzer/reader-accum-new) (f1-acc-from cur 0 (form-count cur))) h)))))
@@ -12668,7 +15742,7 @@
       (if (if (zh-is? t a) (zh-kids-read-ok? x 2 a locals ns) (not (zh-kids-mention? x 2 a))) t2 nil))))
 (defn zh-lin-mut [x m a locals ns]
   (let [t2 (zh-target x a locals ns)]
-    (if (nil? t2) nil (zh-l (zh-onto (accumulator-2 (zh-sym m) t2) x 2)))))
+    (if (nil? t2) nil (do (zh-upd!) (zh-l (zh-onto (accumulator-2 (zh-sym m) t2) x 2))))))
 ;; (update T k f args…) → (let [t T! k' k] (assoc! t k' (f (get t k') args…))) — update's own order of evaluation
 (defn zh-lin-update [x a locals ns]
   (let [t2 (zh-target x a locals ns)]
@@ -12676,6 +15750,7 @@
       nil
       (let [k (+ (deref zh-n) 1)
             _ (reset! zh-n k)
+            _ (zh-upd!)
             ts (vs.reader-host/sym (str "zh__t" k) nil)
             ks (vs.reader-host/sym (str "zh__k" k) nil)
             call (zh-l (zh-onto (accumulator-2 (zh-hoist (form-nth x 3) locals ns) (zh-l (accumulator-3 (zh-sym "get") ts ks))) x 4))]
@@ -12692,6 +15767,7 @@
           nil
           (let [k (+ (deref zh-n) 1)
                 _ (reset! zh-n k)
+                _ (zh-upd!)
                 ts (vs.reader-host/sym (str "zh__t" k) nil)
                 ks (vs.reader-host/sym (str "zh__k" k) nil)
                 cur (zh-l (accumulator-3 (zh-sym "get") ts ks))
@@ -12791,7 +15867,7 @@
           (zh-core? x "cond" locals ns) (zh-lin-cond x a locals ns)
           (zh-core? x "reduce" locals ns) (zh-lin-reduce x a false locals ns)
           (zh-core? x "reduce-kv" locals ns) (zh-lin-reduce x a true locals ns)
-          :else nil))))
+          :else (zh-lin-user x a locals ns)))))
 ;; params p of arity n whose first is a plain name no other param binds: that name, else nil
 (defn zh-acc-param [ps n]
   (if (if (form-vector? ps) (= (form-count ps) n) false)
@@ -12851,6 +15927,105 @@
                 (f1-note-def! hdef ns)
                 hs)))))
     :else nil))
+;; ── U3 step 7, ZH as a client. (h … a …) is a linear update when h is a bare unit defn of this namespace (agg-defs,
+;; defined once, not dynamic / macro / --vs-redef) whose summary answers [:reuse i] with the accumulator a at its
+;; parameter i, and the other arguments only read a: the call becomes one of h's copy NAME__zhr<i>, whose parameter i
+;; is updated in place (zh-lin over h's body, as zh-step copies a step as NAME__zh), emitted once per namespace and
+;; guarded on h's var (zh-push-var!). A copy's own callees get theirs the same way, four deep at most; a recursive h is
+;; refused there, and the site stays as written.
+(def zh-user-depth (atom 0))
+(defn zh-param-at [ps n i]   ;; parameter i of the fixed params ps (n of them, no &), a plain name no other binds; else nil
+  (if (if (form-vector? ps) (= (form-count ps) n) false)
+    (let [p (form-nth ps i)]
+      (if (if (reader-symbol? p) (nil? (reader-symbol-ns p)) false)
+        (let [nm (reader-symbol-name p)]
+          (if (= nm "&")
+            nil
+            (if (loop [k 0]
+                  (if (< k n)
+                    (if (= k i)
+                      (recur (+ k 1))
+                      (if (or (zh-is? (form-nth ps k) "&") (zh-binds? (form-nth ps k) nm)) false (recur (+ k 1))))
+                    true))
+              nm
+              nil)))
+        nil))
+    nil))
+(defn zh-lin-user [x a locals ns]
+  (let [g (form-nth x 0)
+        n (- (form-count x) 1)]
+    (if (if (reader-symbol? g) (if (nil? (reader-symbol-ns g)) (< (deref zh-user-depth) 4) false) false)
+      (let [nm (reader-symbol-name g)
+            q (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+            i (loop [k 1] (if (< n k) -1 (if (zh-is? (form-nth x k) a) (- k 1) (recur (+ k 1)))))
+            ok (cond
+                 (< i 0) false
+                 (f1-local? locals nm) false
+                 (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)) false
+                 (loop [k 1]
+                   (if (< n k)
+                     true
+                     (if (= k (+ i 1)) (recur (+ k 1)) (if (zh-read-ok? (form-nth x k) a locals ns) (recur (+ k 1)) false))))
+                   (eo-reuse-at? q n i)
+                 :else false)
+            d (deref agg-defs)
+            e (if (if ok (not (nil? d)) false) (f6-direct-def-ent d q) nil)
+            parts (if (nil? e)
+                    nil
+                    (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+                            (f6-direct-flag? (form-nth e 2) :twice-defined))
+                      nil
+                      (f6-row-defn-parts (form-nth e 1))))
+            ps (if (nil? parts) nil (form-nth parts 0))
+            pa (if (nil? ps) nil (zh-param-at ps n i))
+            hn (str nm "__zhr" i)
+            had (if (nil? pa) false (zh-helper-has? hn))
+            c0 (deref zh-upd)
+            body (cond
+                   (nil? pa) nil
+                   had nil
+                   :else (do (reset! zh-user-depth (+ (deref zh-user-depth) 1))
+                             (let [b (zh-lin (form-nth parts 1) pa (vs.macros/add-binding-locals ps (f1-locals0)) ns)]
+                               (reset! zh-user-depth (- (deref zh-user-depth) 1))
+                               b)))]
+        (if (if had true (not (nil? body)))
+          (let [hs (vs.reader-host/sym hn nil)]
+            (zh-push-var! g)
+            ;; the copy's in-place updates count for the site that calls it: counted as its body is built, else read
+            ;; from the record of the copies that update
+            (if had
+              (if (zh-upd-helper? hn) (zh-upd!) nil)
+              (if (< c0 (deref zh-upd)) (zh-push-upd-helper! hn) nil))
+            (if had
+              nil
+              (let [hdef (zh-l (accumulator-4 (vs.reader-host/sym "defn" nil) hs ps body))]
+                (zh-push-helper! hdef)
+                (agg-note-def! hdef ns)
+                (f1-note-def! hdef ns)))
+            (zh-l (zh-onto (accumulator-1 hs) x 1)))
+          nil))
+      nil)))
+;; a seed that is a call whose summary answers a fresh value (U3 step 7): THE OWNED LOOP ACCUMULATOR's and the reduce
+;; seed's. The seed is bound once, in front of the site, and the site reads it as P9 reads a local seed: in place only
+;; when it holds a vector or a plain map at run time ((transient v) copies v's items either way), else as written
+(defn zh-fresh-call? [x locals ns]
+  (if (eo-on?)
+    (if (form-list? x)
+      (if (< 0 (form-count x))
+        (let [h (form-nth x 0)]
+          (if (reader-symbol? h)
+            (if (if (nil? (reader-symbol-ns h))
+                  (or (f1-local? locals (reader-symbol-name h))
+                      (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name h))))
+                  false)
+              false
+              (let [q (f1-qname h ns)] (if (nil? q) false (eo-fresh-result? q))))
+            false))
+        false)
+      false)
+    false))
+(defn zh-seed-sym []
+  (let [k (+ (deref zh-n) 1)] (reset! zh-n k) (vs.reader-host/sym (str "zh__seed" k) nil)))
 ;; half of an even n, counted (compiler code calls no core quot)
 (defn zh-half [n] (loop [i 0 h 0] (if (< i n) (recur (+ i 2) (+ h 1)) h)))
 ;; ── THE OWNED LOOP ACCUMULATOR: (loop [… a INIT …] body), INIT an empty collection literal, is the same ownership as
@@ -12946,7 +16121,42 @@
     (zh-core? x "cond" locals ns) (zh-tail-cond x a j nb locals ns)
     :else (zh-exit x a)))
 ;; the loop f with its first owned accumulator in place, nil when it has none that qualifies
+(declare zh-loop-site-at)
+(defn zh-seed-pos [bv locals ns]   ;; the index of the first binding whose init is a fresh call hoistable in front of the loop, else -1
+  (let [nv (form-count bv)]
+    (loop [p 0]
+      (if (< (+ p 1) nv)
+        (let [b (form-nth bv p)
+              init (form-nth bv (+ p 1))]
+          (cond
+            (not (reader-symbol? b)) -1
+            (zh-fresh-call? init locals ns)
+              ;; hoisted, the call no longer sees the loop's earlier names; an earlier init is an atom, so nothing it does moves
+              (if (loop [q 0] (if (< q p) (if (zh-mentions? init (reader-symbol-name (form-nth bv q))) false (recur (+ q 2))) true))
+                p
+                -1)
+            (or (form-list? init) (form-vector? init) (form-map? init) (form-set? init)) -1
+            :else (recur (+ p 2))))
+        -1))))
 (defn zh-loop-site [f locals ns]
+  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)
+        p (if (nil? bv) -1 (if (form-vector? bv) (if (= 0 (bit-and (form-count bv) 1)) (zh-seed-pos bv locals ns) -1) -1))]
+    ;; U3 step 7: a binding's seed a fresh call (any position) — bound once in front of the loop, the loop read with that
+    ;; local as its seed; else the loop as it stands
+    (if (< -1 p)
+      (let [ss (zh-seed-sym)
+            bv2 (vs.analyzer/make-vector (loop [q 0 acc (vs.analyzer/reader-accum-new)]
+                               (if (< q (form-count bv))
+                                 (recur (+ q 1) (vs.analyzer/reader-accum-push acc (if (= q (+ p 1)) ss (form-nth bv q))))
+                                 acc)))
+            f2 (zh-l (zh-onto (accumulator-2 (form-nth f 0) bv2) f 2))
+            r (zh-loop-site-at f2 (vs.macros/add-binding-locals ss locals) ns)]
+        (if (nil? r)
+          (zh-loop-site-at f locals ns)
+          (do (zh-push-seed! ss)   ;; the loop as written, where the seed test sends it, still owns the seed: A2 reads it fresh
+              (zh-l (accumulator-3 (vs.reader-host/sym "let" nil) (vs.analyzer/make-vector (accumulator-2 ss (form-nth bv (+ p 1)))) r)))))
+      (zh-loop-site-at f locals ns))))
+(defn zh-loop-site-at [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
     (if (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
       (let [nv (form-count bv)
@@ -12968,10 +16178,13 @@
                          false))
                   prev-vars (deref zh-site-vars)
                   _ (if ok (reset! zh-site-vars nil) nil)
+                  c0 (deref zh-upd)
                   body (if ok (zh-tail-body (vs.analyzer/reader-accum-new) f 2 a (zh-half p) nb l2 ns) nil)
                   svars (if ok (deref zh-site-vars) nil)
                   _ (if ok (reset! zh-site-vars prev-vars) nil)]
-              (if (nil? body)
+              ;; U3 step 7 (amended 2026-12-16): an accumulator the loop only carries — every tail linear, none an update
+              ;; (zh-upd unmoved) — gets no builder: it would open one and write nothing into it
+              (if (if (nil? body) true (not (< c0 (deref zh-upd))))
                 (recur (+ p 2))
                 (let [nbv (loop [q 0 acc (vs.analyzer/reader-accum-new)]
                             (if (< q nv)
@@ -13004,8 +16217,14 @@
   (if (= (form-count f) 4)
     (let [h (form-nth f 0)
           kv (f1-core-head? h "reduce-kv" locals ns)]
-      (if (if (or kv (f1-core-head? h "reduce" locals ns)) (zh-empty-lit? (form-nth f 2)) false)
-        (let [prev-vars (deref zh-site-vars)
+      (if (if (or kv (f1-core-head? h "reduce" locals ns))
+            (if (zh-empty-lit? (form-nth f 2)) true (zh-fresh-call? (form-nth f 2) locals ns))
+            false)
+        (let [seed (form-nth f 2)
+              call? (not (zh-empty-lit? seed))
+              ss (if call? (zh-seed-sym) seed)
+              f (if call? (zh-l (accumulator-4 h (form-nth f 1) ss (form-nth f 3))) f)
+              prev-vars (deref zh-site-vars)
               _ (reset! zh-site-vars nil)
               g (zh-step (form-nth f 1) (if kv 3 2) locals ns)
               svars (deref zh-site-vars)
@@ -13017,10 +16236,14 @@
                   c2 (if (nil? cw) c cw)
                   fast (zh-l (accumulator-2 (zh-sym "persistent!")
                                             (zh-l (accumulator-4 h g (zh-l (accumulator-2 (zh-sym "transient") (form-nth f 2)))
-                                                                 c2))))]
-              (if (nil? svars)
-                fast
-                (zh-guard svars fast (zh-fallback-reduce f c2) ns)))))
+                                                                 c2))))
+                  site (if (nil? svars) fast (zh-guard svars fast (zh-fallback-reduce f c2) ns))]
+              ;; a fresh-call seed (U3 step 7): bound once, in place only when it holds a vector or a plain map
+              (if call?
+                (zh-l (accumulator-3 (vs.reader-host/sym "let" nil) (vs.analyzer/make-vector (accumulator-2 ss seed))
+                                     (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-seed-test ss) site
+                                                          (zh-l (accumulator-4 h (form-nth f 1) ss c2))))))
+                site))))
         nil))
     nil))
 ;; ── THE LAZY SPINE (zh-sp): the linearity treatment on a singly-consumed lazy pipeline. Where a terminal walk
@@ -16361,6 +19584,7 @@
   (reset! ksr-temps 0)
   (ksr-walk form ns (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
 
+(declare esc-cap-wants?)
 (defn auto-walk-eligible? [form scope ns opts]
   (if (if (form-list? form) true (form-vector? form))
     (if (nil? (vs.analyzer-scope/sc-parent scope))
@@ -16384,7 +19608,9 @@
               false
               (if (or (auto-walk-has? form) (if (f1-on?) (f1-has? form) false) (if (zh-on?) (zh-has? form) false)
                       (if (f5-on?) (or (agg-has? form) (f6-c9-has? form)) false)
-                      (if (ksr-on?) (ksr-has? form) false))
+                      (if (ksr-on?) (ksr-has? form) false)
+                      ;; U3 step 9: a callee esc-cap-top would cap (its guard needs the cap; amended 2026-12-15)
+                      (if (java-lowering? ns) (esc-cap-wants? form ns) false))
                 (not (auto-walk-off? ns))
                 false))))
         false)
@@ -16440,8 +19666,644 @@
     (if (or (form-vector? x) (form-map? x) (form-set? x))
       (let [n (form-count x)] (loop [i 0] (if (< i n) (do (f1-premark-redefs! (form-nth x i) ns) (recur (+ i 1))) nil)))
       nil)))
+;; ── U3 step 8, THE CONSTRUCTOR SEEN (docs/type-system/U3-effects-ownership.md §3 step 8). In a let of the root form, a
+;; binding F (h a…) or F (assoc (h a…) :k e …) — h a unit defn of this namespace (agg-defs: one arity, one body form,
+;; defined once, not dynamic / macro / --vs-redef), its params plain names, its body a map literal with keyword keys,
+;; its summary result :fresh — becomes the literal: h's params bound to the arguments by fresh names in front of F in
+;; the same let, the assoc's keyword pairs merged in. Clojure's order is kept: the arguments, then the literal's
+;; values, then the assoc's (a literal of at most eight entries evaluates in its written order; a longer merge, or an
+;; assoc of a key the literal has, is refused). Refused too: a literal value that rebinds a param, or names a symbol
+;; the root form binds anywhere (it would be captured where the literal now stands), an assoc value that names a param,
+;; a map or set inside a value that names a param. The let is guarded on each h's var (zh-guard, its caps on
+;; zh-helpers): a redefined h runs the let as written. ESC, ZH and F1 then read the rewritten let as any other.
+(def eo-walk-n (atom 0))
+(defn eo-walk-sym [] (let [k (+ (deref eo-walk-n) 1)] (reset! eo-walk-n k) (vs.reader-host/sym (str "eo__p" k) nil)))
+(defn eo-bare-sym-name [x] (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (reader-symbol-name x) nil) nil))
+(defn eo-pattern-names [x out]   ;; the bare symbols of a binding pattern (vectors and maps, nested): a superset of its names
+  (cond
+    (reader-symbol? x) (let [nm (eo-bare-sym-name x)] (if (nil? nm) out (conj out nm)))
+    (or (form-vector? x) (form-map? x))
+      (loop [i 0 o out] (if (< i (form-count x)) (recur (+ i 1) (eo-pattern-names (form-nth x i) o)) o))
+    :else out))
+;; every name the form x may bind anywhere: each vector's patterns (let, loop, fn params, doseq, … and any macro's
+;; vector), a catch's name, an as->'s name, a named fn's name, letfn's fn names. A superset, by construction
+(defn eo-bound-names [x out]
+  (cond
+    (form-vector? x)
+      (loop [i 0 o (eo-pattern-names x out)]
+        (if (< i (form-count x)) (recur (+ i 1) (let [y (form-nth x i)] (if (form-list? y) (eo-bound-names y o) o))) o))
+    (form-list? x)
+      (let [n (form-count x)
+            hn (if (< 0 n) (eo-bare-sym-name (form-nth x 0)) nil)
+            o (cond
+                (nil? hn) out
+                (if (= hn "catch") (< 2 n) false) (eo-pattern-names (form-nth x 2) out)
+                (if (= hn "as->") (< 2 n) false) (eo-pattern-names (form-nth x 2) out)
+                (if (or (= hn "fn") (= hn "fn*")) (< 1 n) false) (eo-pattern-names (form-nth x 1) out)
+                (if (= hn "letfn") (if (< 1 n) (form-vector? (form-nth x 1)) false) false)
+                  (let [v (form-nth x 1)]
+                    (loop [i 0 o out]
+                      (if (< i (form-count v))
+                        (recur (+ i 1) (let [y (form-nth v i)] (if (if (form-list? y) (< 0 (form-count y)) false) (eo-pattern-names (form-nth y 0) o) o)))
+                        o)))
+                :else out)]
+        (if (= hn "quote")
+          o
+          (loop [i 0 o o] (if (< i n) (recur (+ i 1) (let [y (form-nth x i)] (if (or (form-list? y) (form-vector? y) (form-map? y)) (eo-bound-names y o) o))) o))))
+    (form-map? x)
+      (loop [i 0 o out]
+        (if (< i (form-count x)) (recur (+ i 1) (let [y (form-nth x i)] (if (or (form-list? y) (form-vector? y) (form-map? y)) (eo-bound-names y o) o))) o))
+    :else out))
+(defn eo-sym-names [x out]   ;; every bare symbol x names (quote's contents skipped)
+  (cond
+    (reader-symbol? x) (let [nm (eo-bare-sym-name x)] (if (nil? nm) out (conj out nm)))
+    (form-list? x)
+      (if (if (< 0 (form-count x)) (= (eo-bare-sym-name (form-nth x 0)) "quote") false)
+        out
+        (loop [i 0 o out] (if (< i (form-count x)) (recur (+ i 1) (eo-sym-names (form-nth x i) o)) o)))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0 o out] (if (< i (form-count x)) (recur (+ i 1) (eo-sym-names (form-nth x i) o)) o))
+    :else out))
+(defn eo-any-in? [names set-v] (loop [i 0] (if (< i (count names)) (if (eo-vhas? set-v (nth names i)) true (recur (+ i 1))) false)))
+;; x with each bare param name ps[i] read as fs[i]; :refuse where a map or set names a param (not rebuilt)
+(defn eo-subst [x ps fs]
+  (cond
+    (reader-symbol? x)
+      (let [nm (eo-bare-sym-name x)
+            i (if (nil? nm) -1 (loop [k 0] (if (< k (count ps)) (if (= (nth ps k) nm) k (recur (+ k 1))) -1)))]
+        (if (< i 0) x (nth fs i)))
+    (form-list? x)
+      (if (if (< 0 (form-count x)) (= (eo-bare-sym-name (form-nth x 0)) "quote") false)
+        x
+        (loop [i 0 a (vs.analyzer/reader-accum-new)]
+          (if (< i (form-count x))
+            (let [y (eo-subst (form-nth x i) ps fs)] (if (= y :refuse) :refuse (recur (+ i 1) (vs.analyzer/reader-accum-push a y))))
+            (vs.analyzer/make-list a))))
+    (form-vector? x)
+      (loop [i 0 a (vs.analyzer/reader-accum-new)]
+        (if (< i (form-count x))
+          (let [y (eo-subst (form-nth x i) ps fs)] (if (= y :refuse) :refuse (recur (+ i 1) (vs.analyzer/reader-accum-push a y))))
+          (vs.analyzer/make-vector a)))
+    (or (form-map? x) (form-set? x)) (if (eo-any-in? (eo-sym-names x []) ps) :refuse x)
+    :else x))
+;; the constructor call c (a list): [h-symbol fresh-pairs literal], nil when it does not qualify. kvs: the assoc's
+;; keyword pairs (a vector of forms, k v …), bound: the root form's names
+(defn eo-ctor-seen [c kvs bound ns]
+  (if (if (form-list? c) (< 0 (form-count c)) false)
+    (let [g (form-nth c 0)
+          nm (eo-bare-sym-name g)
+          q (if (nil? nm) nil (str (vs.analyzer-scope/nsc-name ns) "/" nm))
+          d (deref agg-defs)
+          e (if (nil? q)
+              nil
+              (if (or (nil? d) (eo-vhas? bound nm) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)))
+                nil
+                (if (eo-fresh-result? q) (f6-direct-def-ent d q) nil)))
+          parts (if (nil? e)
+                  nil
+                  (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+                          (f6-direct-flag? (form-nth e 2) :twice-defined))
+                    nil
+                    (f6-row-defn-parts (form-nth e 1))))
+          pv (if (nil? parts) nil (form-nth parts 0))
+          lit (if (nil? parts) nil (form-nth parts 1))
+          na (- (form-count c) 1)
+          ps (if (if (nil? pv) false (if (form-map? lit) (= (form-count pv) na) false))
+               (loop [i 0 out []]
+                 (if (< i na)
+                   (let [pn (eo-bare-sym-name (form-nth pv i))] (if (if (nil? pn) true (= pn "&")) nil (recur (+ i 1) (conj out pn))))
+                   out))
+               nil)
+          keys-ok (if (nil? ps)
+                    false
+                    (if (< 16 (+ (form-count lit) (count kvs)))
+                      false
+                      (loop [i 0]
+                        (if (< i (form-count lit))
+                          (if (reader-keyword? (form-nth lit i)) (recur (+ i 2)) false)
+                          (loop [j 0]
+                            (if (< j (count kvs))
+                              (let [k (nth kvs j)]
+                                (if (if (reader-keyword? k)
+                                      (not (loop [i 0] (if (< i (form-count lit)) (if (= (.-name (form-nth lit i)) (.-name k)) true (recur (+ i 2))) false)))
+                                      false)
+                                  (recur (+ j 2))
+                                  false))
+                              true))))))
+          vals (if keys-ok (loop [i 1 out []] (if (< i (form-count lit)) (recur (+ i 2) (conj out (form-nth lit i))) out)) nil)
+          safe (if (nil? vals)
+                 false
+                 (let [free (loop [i 0 out []] (if (< i (count vals)) (recur (+ i 1) (eo-sym-names (nth vals i) out)) out))
+                       free2 (loop [i 0 out []] (if (< i (count free)) (recur (+ i 1) (if (eo-vhas? ps (nth free i)) out (conj out (nth free i)))) out))
+                       rebound (loop [i 0 out []] (if (< i (count vals)) (recur (+ i 1) (eo-bound-names (nth vals i) out)) out))
+                       avals (loop [j 1 out []] (if (< j (count kvs)) (recur (+ j 2) (eo-sym-names (nth kvs j) out)) out))]
+                   (not (or (eo-any-in? free2 bound) (eo-any-in? rebound ps) (eo-any-in? avals ps)))))
+          fs (if safe (loop [i 0 out []] (if (< i na) (recur (+ i 1) (conj out (eo-walk-sym))) out)) nil)
+          lit2 (if safe
+                 (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                   (if (< i (form-count lit))
+                     (let [v (eo-subst (form-nth lit (+ i 1)) ps fs)]
+                       (if (= v :refuse) nil (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth lit i)) v))))
+                     (reader-map (loop [j 0 a a] (if (< j (count kvs)) (recur (+ j 1) (vs.analyzer/reader-accum-push a (nth kvs j))) a)))))
+                 nil)]
+      (if (nil? lit2)
+        nil
+        [g (loop [i 0 out []] (if (< i na) (recur (+ i 1) (conj (conj out (nth fs i)) (form-nth c (+ i 1)))) out)) lit2]))
+    nil))
+;; a let's init: (h a…) or (assoc (h a…) :k e …) → eo-ctor-seen's triple, else nil
+(defn eo-ctor-init [init bound ns]
+  (if (if (form-list? init) (< 1 (form-count init)) false)
+    (if (if (= (eo-bare-sym-name (form-nth init 0)) "assoc") (if (eo-vhas? bound "assoc") false (= 0 (bit-and (form-count init) 1))) false)
+      (eo-ctor-seen (form-nth init 1) (loop [i 2 out []] (if (< i (form-count init)) (recur (+ i 1) (conj out (form-nth init i))) out)) bound ns)
+      (eo-ctor-seen init [] bound ns))
+    (if (form-list? init) (eo-ctor-seen init [] bound ns) nil)))
+;; ── U3 step 8, THE OWNED CELL (§3 step 8). In a let whose binding F (a plain name) is a map literal, a key k whose value
+;; is (volatile! X), X an empty collection literal or a call whose summary result is :fresh, is OWNED when every use of
+;; (:k F) — in the let's later inits and body, and in every unit defn F is handed to at a :borrowed position (its own
+;; param, recursively; agg-defs, one arity, defined once, not dynamic / macro / --vs-redef) — is one of:
+;;   (a) a linear update in statement position, (vswap! (:k F) op a…), op one of conj pop assoc dissoc disj and the a…
+;;       naming no F;
+;;   (b) a borrow read, (count | nth | get | peek @(:k F) …).
+;; and F itself is used only as (:key F), or handed to such a defn. Anything else refuses the key — or, for F escaping
+;; (a bare use, a closure, a macro this walk does not read, a callee with no source or no :borrowed summary), every
+;; key; the let stays as written for a refused key. Then k's cell holds a transient: X becomes (transient X), each (a)
+;; (vreset! (:k F) (op! @(:k F) a…)), (b) stays (peek: the last item by nth and count). Each defn F reaches gets an
+;; instance NAME__own<i>_<keys> with the same params and statements, emitted once per namespace (zh-helpers), the
+;; calls naming the instances; the site is guarded on each such defn's var (zh-guard): a redefined helper runs the let
+;; as written. A transient never leaves the frame and its instances: an update's value is never used, and the let's
+;; own final read of k (c) is not taken yet — a key read whole is refused, so its cell keeps its collection.
+(def eo-oc-bad (atom []))
+(def eo-oc-memo (atom []))
+(defn eo-oc-bad! [k] (reset! eo-oc-bad (eo-vadd (deref eo-oc-bad) k)) nil)
+(defn eo-core-hn [h]   ;; a head's name when it is bare or clojure.core's, else nil
+  (if (reader-symbol? h)
+    (let [sn (reader-symbol-ns h)] (if (if (nil? sn) true (= sn "clojure.core")) (reader-symbol-name h) nil))
+    nil))
+(defn eo-oc-key-of [x P]   ;; (:k P) → "k", else nil
+  (if (if (form-list? x) (= (form-count x) 2) false)
+    (if (reader-keyword? (form-nth x 0)) (if (= (eo-bare-sym-name (form-nth x 1)) P) (.-name (form-nth x 0)) nil) nil)
+    nil))
+(defn eo-oc-deref-of [x P]   ;; (deref (:k P)) → "k", else nil
+  (if (if (form-list? x) (= (form-count x) 2) false)
+    (if (= (eo-core-hn (form-nth x 0)) "deref") (eo-oc-key-of (form-nth x 1) P) nil)
+    nil))
+(defn eo-oc-lin-op [x]   ;; the transient twin of a linear update op, nil for any other
+  (let [nm (eo-core-hn x)]
+    (cond (= nm "conj") "conj!" (= nm "pop") "pop!" (= nm "assoc") "assoc!" (= nm "dissoc") "dissoc!" (= nm "disj") "disj!"
+          :else nil)))
+(defn eo-oc-read-hn? [nm] (or (= nm "count") (= nm "nth") (= nm "get") (= nm "peek")))
+;; a defn's [params body]: f6-row-defn-parts's, else, for a body of more than one form, [params (do body…)] (a defn's body is
+;; an implicit do). f6-row-defn-parts answers nil there and stays as F1, ZH and ESC read it; THE OWNED CELL reads helpers
+;; such as modi's push*, `(vswap! (:sk F) conj k) (grew F)`, whose nil parts refused the whole state
+(defn eo-defn-parts [form]
+  (let [p (f6-row-defn-parts form)]
+    (if (not (nil? p))
+      p
+      (if (if (form-list? form) (let [hn (f6-row-hn form)] (or (= hn "defn") (= hn "defn-"))) false)
+        (let [n (form-count form)
+              i (loop [k 2]
+                  (if (< k n)
+                    (let [a (form-nth form k)]
+                      (if (or (form-map? a) (if (js-string? a) (not (reader-symbol? a)) false)) (recur (+ k 1)) k))
+                    k))]
+          (if (if (< (+ i 2) n) (form-vector? (form-nth form i)) false)
+            (vs.analyzer/make-vector (accumulator-2 (form-nth form i)
+                                        (zh-l (zh-onto (accumulator-1 (vs.reader-host/sym "do" nil)) form (+ i 1)))))
+            nil))
+        nil))))
+;; the defn h's [params body] when F may be handed to it at position i of argc arguments; nil when not
+(defn eo-oc-parts [h i argc ns]
+  (let [nm (eo-bare-sym-name h)
+        q (if (nil? nm) nil (str (vs.analyzer-scope/nsc-name ns) "/" nm))
+        d (deref agg-defs)
+        e (if (if (nil? q) true (or (nil? d) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm))))
+            nil
+            (if (eo-borrowed-at? q argc i) (f6-direct-def-ent d q) nil))
+        parts (if (nil? e)
+                nil
+                (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+                        (f6-direct-flag? (form-nth e 2) :twice-defined))
+                  nil
+                  (eo-defn-parts (form-nth e 1))))
+        pa (if (nil? parts) nil (zh-param-at (form-nth parts 0) argc i))]
+    (if (nil? pa) nil [(form-nth parts 0) (form-nth parts 1) pa])))
+(defn eo-oc-p-at [x P]   ;; the one argument position of the call x that is P bare, -1 for none, -2 for two
+  (let [n (form-count x)]
+    (loop [k 1 at -1]
+      (if (< k n)
+        (if (= (eo-bare-sym-name (form-nth x k)) P) (if (< at 0) (recur (+ k 1) (- k 1)) -2) (recur (+ k 1) at))
+        at))))
+(declare eo-oc-check)
+(defn eo-oc-others [x at P K ns depth]   ;; the call's other arguments checked, as values
+  (loop [k 1] (if (< k (form-count x)) (do (if (= k (+ at 1)) nil (eo-oc-check (form-nth x k) P false K ns depth)) (recur (+ k 1))) nil)))
+(defn eo-oc-kids [x from to P stmt K ns depth]   ;; x's forms [from, to) checked
+  (loop [i from] (if (< i to) (do (eo-oc-check (form-nth x i) P stmt K ns depth) (recur (+ i 1))) nil)))
+(defn eo-oc-body [x from P stmt K ns depth]   ;; a body: every form but the last a statement, the last as stmt
+  (let [n (form-count x)]
+    (if (< from n) (do (eo-oc-kids x from (- n 1) P true K ns depth) (eo-oc-check (form-nth x (- n 1)) P stmt K ns depth)) nil)))
+(defn eo-oc-binds-p? [bv P] (loop [i 0] (if (< i (form-count bv)) (if (zh-binds? (form-nth bv i) P) true (recur (+ i 2))) false)))
+(defn eo-oc-helper [x at P stmt K ns depth]
+  (let [h (form-nth x 0)
+        q (str (eo-bare-sym-name h) "/" at "/" (if stmt "s" "v"))
+        argc (- (form-count x) 1)]
+    (cond
+      (< 8 depth) (eo-oc-bad! "*")
+      (eo-vhas? (deref eo-oc-memo) q) nil
+      :else
+        (let [pp (eo-oc-parts h at argc ns)]
+          (reset! eo-oc-memo (conj (deref eo-oc-memo) q))
+          (if (nil? pp) (eo-oc-bad! "*") (eo-oc-check (nth pp 1) (nth pp 2) stmt K ns (+ depth 1)))))))
+(defn eo-oc-check [x P stmt K ns depth]
+  (cond
+    (not (zh-mentions? x P)) nil
+    (reader-symbol? x) (eo-oc-bad! "*")
+    (or (form-vector? x) (form-map? x)) (eo-oc-kids x 0 (form-count x) P false K ns depth)
+    (not (form-list? x)) (eo-oc-bad! "*")
+    :else
+      (let [n (form-count x)
+            h (form-nth x 0)
+            hn (eo-core-hn h)
+            kx (eo-oc-key-of x P)]
+        (cond
+          (not (nil? kx)) (if (eo-vhas? K kx) (eo-oc-bad! kx) nil)
+          (= hn "quote") nil
+          (if (= hn "vswap!") (< 2 n) false)
+            (let [k (eo-oc-key-of (form-nth x 1) P)]
+              (cond
+                (nil? k) (eo-oc-kids x 1 n P false K ns depth)
+                (not (eo-vhas? K k)) (eo-oc-kids x 2 n P false K ns depth)
+                (if stmt (if (nil? (eo-oc-lin-op (form-nth x 2))) false (not (zh-kids-mention? x 3 P))) false) nil
+                :else (do (eo-oc-bad! k) (eo-oc-kids x 2 n P false K ns depth))))
+          ;; (vreset! (:k F) v): k not a candidate is F read by key and v a value; a candidate's cell replaced whole is
+          ;; no rule here, so that key alone is refused (vreset! is a builtin macro: the macro rule below refused every key)
+          (if (= hn "vreset!") (< 2 n) false)
+            (let [k (eo-oc-key-of (form-nth x 1) P)]
+              (cond
+                (nil? k) (eo-oc-kids x 1 n P false K ns depth)
+                (not (eo-vhas? K k)) (eo-oc-kids x 2 n P false K ns depth)
+                :else (do (eo-oc-bad! k) (eo-oc-kids x 2 n P false K ns depth))))
+          (if (if (nil? hn) false (eo-oc-read-hn? hn)) (if (< 1 n) (not (nil? (eo-oc-deref-of (form-nth x 1) P))) false) false)
+            (eo-oc-kids x 2 n P false K ns depth)
+          (if (= hn "deref") (if (= n 2) (not (nil? (eo-oc-key-of (form-nth x 1) P))) false) false)
+            (let [k (eo-oc-key-of (form-nth x 1) P)] (if (eo-vhas? K k) (eo-oc-bad! k) nil))
+          (= hn "do") (eo-oc-body x 1 P stmt K ns depth)
+          (if (or (= hn "when") (= hn "when-not")) (< 1 n) false)
+            (do (eo-oc-check (form-nth x 1) P false K ns depth) (eo-oc-body x 2 P stmt K ns depth))
+          (or (= hn "if") (= hn "if-not"))
+            (do (if (< 1 n) (eo-oc-check (form-nth x 1) P false K ns depth) nil) (eo-oc-kids x 2 n P stmt K ns depth))
+          (= hn "cond")
+            (loop [i 1] (if (< i n) (do (eo-oc-check (form-nth x i) P false K ns depth)
+                                        (if (< (+ i 1) n) (eo-oc-check (form-nth x (+ i 1)) P stmt K ns depth) nil)
+                                        (recur (+ i 2)))
+                            nil))
+          (if (or (= hn "let") (= hn "let*") (= hn "loop") (= hn "loop*") (= hn "dotimes"))
+            (if (< 1 n) (form-vector? (form-nth x 1)) false)
+            false)
+            (let [bv (form-nth x 1)]
+              (if (eo-oc-binds-p? bv P)
+                (eo-oc-bad! "*")
+                (do (loop [i 1] (if (< i (form-count bv)) (do (eo-oc-check (form-nth bv i) P false K ns depth) (recur (+ i 2))) nil))
+                    (eo-oc-body x 2 P (if (= hn "dotimes") true stmt) K ns depth))))
+          (or (= hn "recur") (= hn "and") (= hn "or")) (eo-oc-kids x 1 n P false K ns depth)
+          ;; a builtin macro head refuses only a form that expands: a two-operand compare, grew's (> (ssize F) @(:depth F)),
+          ;; is the legs' own call (vs.macros builtin-macro-form?) and is read by the call clause below
+          (if (reader-symbol? h)
+            (or (if (vs.macros/builtin-macro-name? (reader-symbol-name h)) (vs.macros/builtin-macro-form? (reader-symbol-name h) x) false)
+                (not (nil? (mx-macro-for-head h ns))) (special-form-name? (reader-symbol-name h)))
+            true)
+            (eo-oc-bad! "*")
+          :else
+            (let [at (eo-oc-p-at x P)]
+              (cond
+                (= at -2) (eo-oc-bad! "*")
+                (< at 0) (eo-oc-kids x 1 n P false K ns depth)
+                (nil? (eo-bare-sym-name h)) (eo-oc-bad! "*")
+                :else (do (eo-oc-others x at P K ns depth) (eo-oc-helper x at P stmt K ns depth))))))))
+;; ── the rewrite, once the owned keys O are known
+(def eo-oc-made (atom []))   ;; instance names made or in progress at this site
+(def eo-oc-vars (atom []))   ;; the defn symbols an instance was made of (the guard's vars)
+(defn eo-oc-name [h at O] (loop [i 0 s (str (eo-bare-sym-name h) "__own" at)] (if (< i (count O)) (recur (+ i 1) (str s "_" (nth O i))) s)))
+(declare eo-oc-rw)
+(defn eo-oc-rw-from [x from a P O ns]
+  (loop [i from a a] (if (< i (form-count x)) (recur (+ i 1) (vs.analyzer/reader-accum-push a (eo-oc-rw (form-nth x i) P O ns))) a)))
+(defn eo-oc-instance [x at P O ns]   ;; the call x of a defn, F at position at: the call of its instance, its args rewritten
+  (let [h (form-nth x 0)
+        nm (eo-oc-name h at O)
+        hs (vs.reader-host/sym nm nil)]
+    (if (eo-vhas? (deref eo-oc-made) nm)
+      nil
+      (let [pp (eo-oc-parts h at (- (form-count x) 1) ns)]
+        (reset! eo-oc-made (conj (deref eo-oc-made) nm))
+        (reset! eo-oc-vars (conj (deref eo-oc-vars) h))
+        (if (zh-helper-has? nm)
+          nil
+          (do (zh-push-helper! (zh-l (accumulator-2 (vs.reader-host/sym "declare" nil) hs)))
+              (let [hdef (zh-l (accumulator-4 (vs.reader-host/sym "defn" nil) hs (nth pp 0) (eo-oc-rw (nth pp 1) (nth pp 2) O ns)))]
+                (zh-push-helper! hdef)
+                (agg-note-def! hdef ns))))))
+    (zh-l (eo-oc-rw-from x 1 (accumulator-1 hs) P O ns))))
+(defn eo-oc-rw-kids [x P O ns] (eo-oc-rw-from x 0 (vs.analyzer/reader-accum-new) P O ns))
+(defn eo-oc-rw [x P O ns]
+  (cond
+    (not (zh-mentions? x P)) x
+    (form-vector? x) (vs.analyzer/make-vector (eo-oc-rw-kids x P O ns))
+    (form-map? x) (reader-map (eo-oc-rw-kids x P O ns))
+    (not (form-list? x)) x
+    :else
+      (let [n (form-count x)
+            h (form-nth x 0)
+            hn (eo-core-hn h)]
+        (cond
+          (= hn "quote") x
+          (if (= hn "vswap!") (if (< 2 n) (eo-vhas? O (eo-oc-key-of (form-nth x 1) P)) false) false)
+            (let [c (form-nth x 1)]
+              (zh-l (accumulator-3 (zh-sym "vreset!") c
+                                   (zh-l (zh-onto (accumulator-2 (zh-sym (eo-oc-lin-op (form-nth x 2))) (zh-l (accumulator-2 (zh-sym "deref") c))) x 3)))))
+          (if (= hn "peek") (if (= n 2) (eo-vhas? O (eo-oc-deref-of (form-nth x 1) P)) false) false)
+            (let [t (vs.reader-host/sym "eo__t" nil)
+                  m (vs.reader-host/sym "eo__n" nil)]
+              (zh-l (accumulator-3 (zh-sym "let") (vs.analyzer/make-vector (accumulator-4 t (form-nth x 1) m (zh-l (accumulator-2 (zh-sym "count") t))))
+                                   (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-l (accumulator-3 (zh-sym "=") m 0)) nil
+                                                        (zh-l (accumulator-3 (zh-sym "nth") t (zh-l (accumulator-3 (zh-sym "-") m 1)))))))))
+          (if (reader-symbol? h)
+            (if (nil? hn) false (or (vs.macros/builtin-macro-name? (reader-symbol-name h)) (not (nil? (mx-macro-for-head h ns))) (special-form-name? (reader-symbol-name h))))
+            true)
+            (vs.analyzer/make-list (eo-oc-rw-kids x P O ns))
+          (eo-oc-read-hn? (if (nil? hn) "" hn)) (vs.analyzer/make-list (eo-oc-rw-kids x P O ns))
+          :else
+            (let [at (eo-oc-p-at x P)]
+              (if (if (< at 0) true (nil? (eo-bare-sym-name h)))
+                (vs.analyzer/make-list (eo-oc-rw-kids x P O ns))
+                (eo-oc-instance x at P O ns)))))))
+(defn eo-oc-cand? [v ns]   ;; (volatile! X), X an empty collection literal or a fresh call
+  (if (if (form-list? v) (= (form-count v) 2) false)
+    (if (= (eo-core-hn (form-nth v 0)) "volatile!")
+      (let [x (form-nth v 1)] (if (zh-empty-lit? x) true (zh-fresh-call? x (f1-locals0) ns)))
+      false)
+    false))
+;; the let x (a let form, its bindings plain or not) with its owned cells: [let vars] or nil when no key is owned
+(defn eo-oc-let [x ns]
+  (let [bv (form-nth x 1)
+        nb (form-count bv)]
+    (loop [p 0]
+      (if (< (+ p 1) nb)
+        (let [b (form-nth bv p)
+              P (eo-bare-sym-name b)
+              lit (form-nth bv (+ p 1))
+              K (if (if (nil? P) false (form-map? lit))
+                  (loop [i 0 out []]
+                    (if (< (+ i 1) (form-count lit))
+                      (recur (+ i 2) (let [k (form-nth lit i)] (if (if (reader-keyword? k) (eo-oc-cand? (form-nth lit (+ i 1)) ns) false) (conj out (.-name k)) out)))
+                      out))
+                  [])
+              O (if (= (count K) 0)
+                  []
+                  (do (reset! eo-oc-bad [])
+                      (reset! eo-oc-memo [])
+                      (loop [q (+ p 2)]
+                        (if (< q nb)
+                          (if (zh-binds? (form-nth bv q) P)
+                            (eo-oc-bad! "*")
+                            (do (eo-oc-check (form-nth bv (+ q 1)) P false K ns 0) (recur (+ q 2))))
+                          nil))
+                      (eo-oc-body x 2 P false K ns 0)
+                      (let [bad (deref eo-oc-bad)]
+                        (if (eo-vhas? bad "*") [] (loop [i 0 out []] (if (< i (count K)) (recur (+ i 1) (if (eo-vhas? bad (nth K i)) out (conj out (nth K i)))) out))))))]
+          (if (= (count O) 0)
+            (recur (+ p 2))
+            (let [lit2 (reader-map (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                                     (if (< (+ i 1) (form-count lit))
+                                       (let [k (form-nth lit i)
+                                             v (form-nth lit (+ i 1))
+                                             v2 (if (if (reader-keyword? k) (eo-vhas? O (.-name k)) false)
+                                                  (zh-l (accumulator-2 (form-nth v 0) (zh-l (accumulator-2 (zh-sym "transient") (form-nth v 1)))))
+                                                  v)]
+                                         (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a k) v2)))
+                                       a)))
+                  _ (reset! eo-oc-made [])
+                  _ (reset! eo-oc-vars [])
+                  bv2 (vs.analyzer/make-vector (loop [q 0 a (vs.analyzer/reader-accum-new)]
+                                     (if (< q nb)
+                                       (recur (+ q 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv q))
+                                                                         (cond (= q p) lit2
+                                                                               (< p q) (eo-oc-rw (form-nth bv (+ q 1)) P O ns)
+                                                                               :else (form-nth bv (+ q 1)))))
+                                       a)))
+                  body (loop [i 2 a (accumulator-2 (form-nth x 0) bv2)]
+                         (if (< i (form-count x)) (recur (+ i 1) (vs.analyzer/reader-accum-push a (eo-oc-rw (form-nth x i) P O ns))) a))]
+              (if (eo-trace?) (eo-trace! (str "owned cell " P " " O)) nil)
+              [(vs.analyzer/make-list body) (deref eo-oc-vars)])))
+        nil))))
+(declare eo-walk-form)
+(defn eo-walk-kids [x from a bound ns]   ;; x's forms [from, end) walked onto a: [accumulator changed?]
+  (loop [i from a a ch false]
+    (if (< i (form-count x))
+      (let [w (eo-walk-form (form-nth x i) bound ns)] (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (nil? w) (form-nth x i) w)) (if (nil? w) ch true)))
+      [a ch])))
+(defn eo-walk-let [x bound ns]   ;; a let with its constructors seen (its inits and body walked), nil when nothing changed
+  (let [bv (form-nth x 1)
+        nb (form-count bv)
+        r (loop [i 0 a (vs.analyzer/reader-accum-new) vars [] ch false]
+            (if (< (+ i 1) nb)
+              (let [b (form-nth bv i)
+                    init (form-nth bv (+ i 1))
+                    t (if (nil? (eo-bare-sym-name b)) nil (eo-ctor-init init bound ns))
+                    w (if (nil? t) (eo-walk-form init bound ns) nil)]
+                (if (nil? t)
+                  (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a b) (if (nil? w) init w)) vars (if (nil? w) ch true))
+                  (let [pr (nth t 1)
+                        a2 (loop [k 0 a a] (if (< k (count pr)) (recur (+ k 1) (vs.analyzer/reader-accum-push a (nth pr k))) a))]
+                    (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a2 b) (nth t 2)) (conj vars (nth t 0)) true))))
+              (if (< i nb) nil [(vs.analyzer/make-vector a) vars ch])))]
+    (if (nil? r)
+      nil
+      (let [kb (eo-walk-kids x 2 (accumulator-2 (form-nth x 0) (nth r 0)) bound ns)
+            base (vs.analyzer/make-list (nth kb 0))
+            oc (eo-oc-let base ns)   ;; THE OWNED CELL over the let as THE CONSTRUCTOR SEEN left it
+            fast (if (nil? oc) base (nth oc 0))
+            vars (if (nil? oc) (nth r 1) (loop [k 0 v (nth r 1)] (if (< k (count (nth oc 1))) (recur (+ k 1) (conj v (nth (nth oc 1) k))) v)))]
+        (cond
+          (if (nil? oc) (if (nth r 2) false (not (nth kb 1))) false) nil
+          (= (count vars) 0) fast
+          :else (zh-guard (vs.analyzer/make-vector (loop [k 0 a (vs.analyzer/reader-accum-new)] (if (< k (count vars)) (recur (+ k 1) (vs.analyzer/reader-accum-push a (nth vars k))) a)))
+                          fast x ns))))))
+;; x walked: each let's constructors seen; nil when nothing changed
+(defn eo-walk-form [x bound ns]
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            hn (if (< 0 n) (eo-bare-sym-name (form-nth x 0)) nil)]
+        (cond
+          (= hn "quote") nil
+          (if (or (= hn "let") (= hn "let*")) (if (< 1 n) (if (form-vector? (form-nth x 1)) (not (eo-vhas? bound hn)) false) false) false)
+            (eo-walk-let x bound ns)
+          :else (let [kb (eo-walk-kids x 0 (vs.analyzer/reader-accum-new) bound ns)] (if (nth kb 1) (vs.analyzer/make-list (nth kb 0)) nil))))
+    (form-vector? x)
+      (let [kb (eo-walk-kids x 0 (vs.analyzer/reader-accum-new) bound ns)] (if (nth kb 1) (vs.analyzer/make-vector (nth kb 0)) nil))
+    :else nil))
+;; does x hold a let one of whose inits a step 8 rewrite could take: a map literal holding a (volatile! …), or a call
+;; (bare head, or under an assoc) of a name whose summary answers :fresh. A cheap screen: a compile frees nothing, and
+;; the walk builds vectors (docs/compiler-members.md, "Cost")
+(defn eo-cand-init? [init ns]
+  (cond
+    (form-map? init)
+      (loop [i 1] (if (< i (form-count init)) (if (eo-oc-cand? (form-nth init i) ns) true (recur (+ i 2))) false))
+    (if (form-list? init) (< 0 (form-count init)) false)
+      (let [hn (eo-bare-sym-name (form-nth init 0))]
+        (cond (nil? hn) false
+              (if (= hn "assoc") (< 1 (form-count init)) false) (eo-cand-init? (form-nth init 1) ns)
+              :else (eo-fresh-result? (str (vs.analyzer-scope/nsc-name ns) "/" hn))))
+    :else false))
+(defn eo-cand-let? [x ns]
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            hn (if (< 0 n) (eo-bare-sym-name (form-nth x 0)) nil)]
+        (cond
+          (= hn "quote") false
+          (if (or (= hn "let") (= hn "let*")) (if (< 1 n) (form-vector? (form-nth x 1)) false) false)
+            (let [bv (form-nth x 1)]
+              (if (loop [i 1] (if (< i (form-count bv)) (if (eo-cand-init? (form-nth bv i) ns) true (recur (+ i 2))) false))
+                true
+                (loop [i 1] (if (< i n) (if (eo-cand-let? (form-nth x i) ns) true (recur (+ i 1))) false))))
+          :else (loop [i 0] (if (< i n) (if (eo-cand-let? (form-nth x i) ns) true (recur (+ i 1))) false))))
+    (form-vector? x) (loop [i 0] (if (< i (form-count x)) (if (eo-cand-let? (form-nth x i) ns) true (recur (+ i 1))) false))
+    :else false))
+;; the root form with U3's rewrites (step 8), or the form itself
+(defn eo-walk-top [form ns]
+  (if (if (form-list? form) (if (< 2 (form-count form)) (eo-cand-let? form ns) false) false)
+    (let [w (eo-walk-form form (eo-bound-names form []) ns)]
+      (if (nil? w)
+        form
+        (do (if (eo-trace?) (eo-trace! (str "constructor seen in " (f1-top-name form))) nil) w)))
+    form))
+;; U3 step 9 · THE SEEN CALLEE's caps (C's ruling (a), 2026-12-13). ESC inlines a unit defn's body where it analyzes the
+;; let, after this root form's helpers are spliced, so the guard's caps are made here, before the splice: every call
+;; (h … c …) of the root form whose argument c is a bare name one of its lets binds to a keyword-keyed map literal, h a
+;; unit defn of this namespace esc-inline-call could take (agg-defs; not dynamic / macro / twice defined / --vs-redef;
+;; not the root form's own def, whose var the cap would read before it is defined), gets h's cap (zh-cap!), and so do
+;; the calls in h's body that hand on one of h's params, four deep (esc-inline's depth). esc-inline-call inlines only a
+;; callee whose cap is made; a cap ESC does not use is one def of the var's value, read by nothing.
+(def esc-cap-seen (atom []))
+(defn esc-bare-name [x] (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (reader-symbol-name x) nil) nil))
+(defn esc-kw-map? [v]   ;; a map literal with at least one key, every key a keyword
+  (if (form-map? v)
+    (if (< 0 (form-count v))
+      (loop [j 0] (if (< j (form-count v)) (if (reader-keyword? (form-nth v j)) (recur (+ j 2)) false) true))
+      false)
+    false))
+(defn esc-map-names [x acc]   ;; every name a let in x binds to such a literal, onto the vector acc
+  (if (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+    (let [n (form-count x)
+          acc (if (if (= (ua-hn x) "let") (if (< 2 n) (form-vector? (form-nth x 1)) false) false)
+                (let [bv (form-nth x 1)]
+                  (loop [j 0 a acc]
+                    (if (< (+ j 1) (form-count bv))
+                      (recur (+ j 2) (let [s (esc-bare-name (form-nth bv j))]
+                                       (if (if (nil? s) false (esc-kw-map? (form-nth bv (+ j 1)))) (conj a s) a)))
+                      a)))
+                acc)]
+      (loop [j 0 a acc] (if (< j n) (recur (+ j 1) (esc-map-names (form-nth x j) a)) a)))
+    acc))
+(declare esc-cap-calls)
+(defn esc-cap-callee! [hn ns depth]   ;; hn's cap, then the calls in its body that hand on one of its params
+  (let [d (deref agg-defs)
+        q (str (vs.analyzer-scope/nsc-name ns) "/" hn)
+        mk (str q "@" depth)
+        e (if (or (nil? d) (= q (deref f1-walk-q)) (esc-name-in? (deref esc-cap-seen) mk)
+                  (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn)))
+            nil
+            (f6-direct-def-ent d q))
+        parts (if (nil? e)
+                nil
+                (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+                        (f6-direct-flag? (form-nth e 2) :twice-defined))
+                  nil
+                  (f6-row-defn-parts (form-nth e 1))))]
+    (if (nil? parts)
+      nil
+      (let [ps (form-nth parts 0)
+            pn (loop [j 0 a []]
+                 (if (< j (form-count ps))
+                   (recur (+ j 1) (let [p (esc-bare-name (form-nth ps j))] (if (if (nil? p) true (= p "&")) a (conj a p))))
+                   a))]
+        (reset! esc-cap-seen (conj (deref esc-cap-seen) mk))
+        (zh-cap! (vs.reader-host/sym hn nil) ns)
+        (if (if (< (+ depth 1) 4) (< 0 (count pn)) false) (esc-cap-calls (form-nth parts 1) pn ns (+ depth 1)) nil)))))
+(defn esc-cap-calls [x cs ns depth]   ;; each call in x that hands a name of cs on bare (quoted forms left alone)
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            hs (if (< 0 n) (form-nth x 0) nil)
+            hn (if (reader-symbol? hs)
+                 (if (nil? (reader-symbol-ns hs))
+                   (reader-symbol-name hs)
+                   (if (= (reader-symbol-ns hs) (vs.analyzer-scope/nsc-name ns)) (reader-symbol-name hs) nil))
+                 nil)]
+        (if (if (= hn "quote") true (= hn "syntax-quote"))
+          nil
+          (do (if (if (nil? hn)
+                    false
+                    (loop [j 1]
+                      (if (< j n)
+                        (let [a (esc-bare-name (form-nth x j))] (if (if (nil? a) false (esc-name-in? cs a)) true (recur (+ j 1))))
+                        false)))
+                (esc-cap-callee! hn ns depth)
+                nil)
+              (loop [j 0] (if (< j n) (do (esc-cap-calls (form-nth x j) cs ns depth) (recur (+ j 1))) nil)))))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)] (loop [j 0] (if (< j n) (do (esc-cap-calls (form-nth x j) cs ns depth) (recur (+ j 1))) nil)))
+    :else nil))
+(defn esc-cap-top [form ns]
+  (let [cs (esc-map-names form [])]
+    (if (< 0 (count cs)) (do (reset! esc-cap-seen []) (esc-cap-calls form cs ns 0)) nil)))
+;; U3 step 9 (amended 2026-12-15 10:47 PM ET): would esc-cap-top cap a callee of this root form, at depth 0? A call
+;; (h … c …) that hands on bare a name c one of the form's lets binds to a keyword-keyed map literal, h a unit defn of
+;; this namespace esc-cap-callee! would cap (agg-defs, not dynamic / macro / twice defined / --vs-redef, not the form's
+;; own def: own is f1-top-name, which auto-walk-analyze puts in f1-walk-q). Read only: it makes no cap and sets nothing.
+;; auto-walk-eligible? walks such a form, so esc-cap-top runs on it and ESC's inline of h is guarded, not refused.
+(defn esc-cap-ok? [hn ns own]
+  (let [d (deref agg-defs)
+        e (if (or (nil? d) (= hn own) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn)))
+            nil
+            (f6-direct-def-ent d (str (vs.analyzer-scope/nsc-name ns) "/" hn)))]
+    (if (nil? e)
+      false
+      (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+              (f6-direct-flag? (form-nth e 2) :twice-defined))
+        false
+        (not (nil? (f6-row-defn-parts (form-nth e 1))))))))
+(defn esc-cap-site? [x cs ns own]   ;; esc-cap-calls' walk, answering at the first call it would cap
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            hs (if (< 0 n) (form-nth x 0) nil)
+            hn (if (reader-symbol? hs)
+                 (if (nil? (reader-symbol-ns hs))
+                   (reader-symbol-name hs)
+                   (if (= (reader-symbol-ns hs) (vs.analyzer-scope/nsc-name ns)) (reader-symbol-name hs) nil))
+                 nil)]
+        (if (if (= hn "quote") true (= hn "syntax-quote"))
+          false
+          (if (if (nil? hn)
+                false
+                (if (loop [j 1]
+                      (if (< j n)
+                        (let [a (esc-bare-name (form-nth x j))] (if (if (nil? a) false (esc-name-in? cs a)) true (recur (+ j 1))))
+                        false))
+                  (esc-cap-ok? hn ns own)
+                  false))
+            true
+            (loop [j 0] (if (< j n) (if (esc-cap-site? (form-nth x j) cs ns own) true (recur (+ j 1))) false)))))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)] (loop [j 0] (if (< j n) (if (esc-cap-site? (form-nth x j) cs ns own) true (recur (+ j 1))) false)))
+    :else false))
+(defn esc-cap-wants? [form ns]
+  (let [cs (esc-map-names form [])]
+    (if (< 0 (count cs)) (esc-cap-site? form cs ns (f1-top-name form)) false)))
 (defn auto-walk-analyze [form scope ns opts]
-  (let [_ (reset! auto-walk-busy true)
+  (let [_eo (eo-note-source-def! form ns)
+        _ (reset! auto-walk-busy true)
         _ (reset! rd-walk-held nil)
         k0 (if (if (ksr-on?) (ksr-has? form) false) (ksr-walk-top form ns) form)
         f5w (if (f5-on?) (agg-has? k0) false)
@@ -16457,16 +20319,27 @@
         ;; zh-helpers collects the root form's helper defs from C9's guard (f6-c9-site) as well as ZH's, so it is emptied
         ;; here, before F5 / C9, and no longer by zh-walk-top
         _ (reset! zh-helpers nil)
+        _ (reset! zh-upd-helpers nil)
+        _ (reset! zh-seed-syms nil)
         f5 (if f5w
              (agg-walk-top k0 ns)
              (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top k0 ns) k0) k0))
+        ;; U3 step 8 (THE CONSTRUCTOR SEEN): between F5 and ZH; its guards' caps go on zh-helpers
+        ow (if (eo-on?) (eo-walk-top f5 ns) f5)
         ;; ZH (zero-heap): an owned accumulator updated in place, after F5, before F1; its NAME__zh copies and hoisted
         ;; fns go before what F1 makes of the form
-        zh (if (zh-on?) (zh-walk-top f5 ns) f5)
+        zh (if (zh-on?) (zh-walk-top ow ns) ow)
+        ;; U3 step 9: THE SEEN CALLEE's caps, before the splice (ESC inlines at analysis, after it; java-lowering? is ESC's gate)
+        _esc (if (java-lowering? ns) (esc-cap-top zh ns) nil)
         zhh (deref zh-helpers)
         _ (reset! zh-helpers nil)
+        _ (reset! zh-upd-helpers nil)
         f1z (if (if (f1-on?) (f1-has? zh) false) (f1-walk-top zh ns) zh)
         f1 (zh-splice zhh f1z)
+        _ (if (not (identical? k0 form)) (pass-fire! "ksr") nil)   ;; U1 §2.8: a whole-form pass fires when its answer is not its input
+        _ (if (not (identical? f5 k0)) (pass-fire! (if f5w "f5" "c9")) nil)
+        _ (if (not (identical? zh f5)) (pass-fire! "zh") nil)
+        _ (if (not (identical? f1z zh)) (pass-fire! "f1") nil)
         w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]
     (reset! auto-walk-busy false)
@@ -16479,14 +20352,14 @@
 ;; tag-prefixed strings) → symbol → list / vector / map / set, each
 ;; wrapped in vs-with-loc. A nil from vs-analyze-symbol (unresolved + not
 ;; allowed) and any non-collection fall-through become vs-unported-throw.
-(defn vs-analyze [form scope ns opts]
+(defn vs-analyze-root [form scope ns opts]
   (let [wm (lit-meta-wrap form ns)
         lit (if wm nil (vs-analyze-literal form scope ns opts))]
     (cond
       wm (vs-analyze wm scope ns opts)
       ;; THE WHOLE-PROGRAM HOOK (above): a top-level form of a program unit, walked once before it is analyzed
       ;; DEFER: a root form that defines, names as its aware reader, or may read a deferred file var
-      (rd-hook? form scope ns opts) (rd-analyze scope ns opts)
+      (rd-hook? form scope ns opts) (do (pass-fire! "defer") (rd-analyze scope ns opts))
       (auto-walk-eligible? form scope ns opts) (auto-walk-analyze form scope ns opts)
       ;; the literal ctor takes no opts, so wrap in vs-with-loc (loc=nil,
       ;; as the symbol arm below) so the def-context structPath/defName ride
@@ -16510,6 +20383,25 @@
         (vs-with-loc (vs-analyze-set form scope ns opts) (__vs-extractLoc form) opts)
       :else
         (vs-unported-throw form))))
+
+;; U1 §2.8: the pass trace names the root being analyzed. auto-walk-analyze sets f1-walk-q for the
+;; roots it walks; a root the walk does not take (a plain analysis, a test's own driver) names
+;; itself here — the same computation (f1-top-name over the root, qualified by the ns's name),
+;; held for the root's analysis only, and never over a name the walk already set. Every other
+;; reader of f1-walk-q is guarded by auto-walk-busy or is itself a trace, so no answer changes.
+(defn vs-analyze [form scope ns opts]
+  (if (if (nil? (deref f1-walk-q))
+        (if (form-list? form) (nil? (vs.analyzer-scope/sc-parent scope)) false)
+        false)
+    (let [tn (f1-top-name form)]
+      (if (nil? tn)
+        (vs-analyze-root form scope ns opts)
+        (do
+          (reset! f1-walk-q (str (vs.analyzer-scope/nsc-name ns) "/" tn))
+          (let [r (vs-analyze-root form scope ns opts)]
+            (reset! f1-walk-q nil)
+            r))))
+    (vs-analyze-root form scope ns opts)))
 
 ;; ── vs-analyze-children / vs-analyze-child / vs-analyze-all ───────────
 ;; The recursion keystone: native .vs fns, so that when they co-reside in
@@ -20478,13 +24370,22 @@
   (and (reader-symbol? head) (nil? (reader-symbol-ns head)) (= (reader-symbol-name head) "--vs-long-overflow")))
 (defn ovf-refuse! []
   (vs-compile-error! "--vs-long-overflow is not a form of the language: the overflow mode is the command line's option --long-overflow wrap|throw (of vs run, eval, -e, compile, test and bench), never a program's text"))
+;; THE CUT NAMES: the texts vs.core/num-incx and vs.core/num-decx key closure rows of the core, so a bare constant with that
+;; text links as the row's closure cid (THE LINK's rule (3), boot.vs lk_dsite) where the name was meant. MEASURED
+;; 2026-12-14 on L1's pair 98ba674453d81b6e: num-ovf-name,
+;; num-core-name and num-full-name here, and jit_wasm.vs's w5-ovf-checked-name?, w5-ovf-checked?, w5-range-safe-env? and
+;; w5-rung-opname, read num-incx's and num-decx's closure-row globals (globals 5286 and 5287, invoke/d1's arms for them;
+;; the clean pair 427bca2a7acd79af has neither arm). Each name is cut once, here, from a constant that names no row (a
+;; trailing space; a space never occurs in a name), as ty-prelude's keys are; jit_wasm.vs reads these two.
+(def num-incx-name (subs "vs.core/num-incx " 0 16))
+(def num-decx-name (subs "vs.core/num-decx " 0 16))
 (defn num-ovf-name [ns t]
   (if (if t (ovf-throw? ns) false)
     (cond (= t "vs.core/num-add") "vs.core/num-addx"
           (= t "vs.core/num-sub") "vs.core/num-subx"
           (= t "vs.core/num-mul") "vs.core/num-mulx"
-          (= t "vs.core/num-inc") "vs.core/num-incx"
-          (= t "vs.core/num-dec") "vs.core/num-decx"
+          (= t "vs.core/num-inc") num-incx-name
+          (= t "vs.core/num-dec") num-decx-name
           :else t)
     t))
 (defn num-core-name [ns nm]
@@ -23394,6 +27295,10 @@
                 (= e q) true
                 (= e nq) false
                 :else (recur (- i 1))))))))))
+;; a callee whose call answers a fresh value: L21's own bit (lu-fresh-name?), or unit 3's summary result :fresh (U3
+;; step 6) — a corpus callee's only (vs.*), as C4 reads: a session redefines user defs and never re-frames an installed
+;; dependent (U3 §7 Q2). lu-note-def! reads the bit alone
+(defn lu-fresh-callee? [q] (or (lu-fresh-name? q) (if (starts-with q "vs.") (eo-fresh-result? q) false)))
 (defn lu-add-fresh! [s]
   (if (nil? @lu-fresh) (reset! lu-fresh (vs.analyzer/reader-accum-new)) nil)
   (vs.analyzer/reader-accum-push @lu-fresh s)
@@ -23467,7 +27372,7 @@
   (cond
     (lu-coll? f) (lu-live-lit? f)
     (and (form-list? f) (> (form-count f) 0) (reader-symbol? (form-nth f 0)))
-      (let [q (lu-qname (form-nth f 0) ns scope)] (if (nil? q) false (lu-fresh-name? q)))
+      (let [q (lu-qname (form-nth f 0) ns scope)] (if (nil? q) false (lu-fresh-callee? q)))
     :else false))
 
 ;; ── A3: the fresh bit ──
@@ -23482,7 +27387,7 @@
     :else
     (let [hn (lu-hn t) n (form-count t)]
       (cond
-        (nil? hn) (let [q (lu-qname (form-nth t 0) ns scope)] (if (nil? q) false (or (= q self) (lu-fresh-name? q))))
+        (nil? hn) (let [q (lu-qname (form-nth t 0) ns scope)] (if (nil? q) false (or (= q self) (lu-fresh-callee? q))))
         (= hn "do") (lu-last-fresh? t 1 self ns scope)
         (or (= hn "let") (= hn "let*") (= hn "loop") (= hn "loop*") (= hn "when") (= hn "when-not") (= hn "when-let")
             (= hn "when-some")) (lu-last-fresh? t 2 self ns scope)
@@ -23501,7 +27406,7 @@
               :else (if (lu-tail-fresh? (form-nth t (+ i 1)) self ns scope) (recur (+ i 2)) false)))
         (= hn "recur") true
         (local-head? hn scope) false
-        :else (let [q (lu-qname (form-nth t 0) ns scope)] (if (nil? q) false (or (= q self) (lu-fresh-name? q))))))))
+        :else (let [q (lu-qname (form-nth t 0) ns scope)] (if (nil? q) false (or (= q self) (lu-fresh-callee? q))))))))
 ;; (fn name? [params] body…) or (fn name? ([params] body…) …): every arity's last body form a fresh tail
 (defn lu-fn-fresh? [f self ns scope]
   (let [n (form-count f)
@@ -23714,7 +27619,7 @@
           (let [a (form-nth f j)]
             (recur (+ j 1)
                    (lu-max u
-                           (if (and (lu-x? a x) (lu-noret? q (- n 1) (- j 1)))
+                           (if (and (lu-x? a x) (or (lu-noret? q (- n 1) (- j 1)) (eo-borrowed-at? q (- n 1) (- j 1))))
                              1
                              (lu-use a x ns scope false lp)))))
           u)))))
@@ -23974,7 +27879,8 @@
       (let [r (loop [i 0 p 0 ps (vs.analyzer/reader-accum-new) xs (vs.analyzer/reader-accum-new)]   ;; p: the pair's position (i / 2, counted: the corpus has no quot)
                 (if (< (+ i 1) bn)
                   (let [t (form-nth bv i) v (form-nth bv (+ i 1))]
-                    (if (and (reader-symbol? t) (lu-fresh-at? bv i ns scope))
+                    ;; a seed ZH hoisted in front of this loop is the fresh call's value, owned here (U3 step 7)
+                    (if (and (reader-symbol? t) (or (lu-fresh-at? bv i ns scope) (zh-seed-init? v)))
                       (let [x (reader-symbol-name t)
                             later (loop [j (+ i 2) u 0]
                                     (if (< (+ j 1) bn)
@@ -24006,3 +27912,4655 @@
       (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym (if set? "rt-setof-own" "rt-kvmap-own") "vs.core")
                                 (if (= n 0) nil (vs.analyzer/make-vector (mx-acc-onto (vs.analyzer/reader-accum-new) form 0 n))))))
     nil))
+
+;; ══ THE TYPE FACTS (type-system U1) ═════════════════════════════════════════════════════════════
+;; Every name in this section is prefixed ty- (U1 §2). Step 1 lands ty-anode-shape here, ahead of
+;; the table and inference (steps 2–4), because u1_pass_trace_test's no-change case calls it.
+;; Build constraint (U1 §2.9): this code is compiled inside a marked namespace — small ints only,
+;; no /, no bit operation past 32 bits, text compared bytewise, public answers are text or
+;; small integers.
+
+(declare ty-anode-shape)
+
+(defn ty-lit-kind [v]
+  ;; a literal node's value as a kind word, with the analyzer's own classifiers (vs.core/rt-litkind
+  ;; for numbers, as num-literal-node reads it: 1 double, 2 long, 3 bigint)
+  (cond
+    (nil? v) "nil"
+    (= v true) "true"
+    (= v false) "false"
+    (number? v) (let [k (vs.core/rt-litkind v)]
+                  (cond (= k 1) "double" (= k 2) "long" (= k 3) "bigint" :else "number"))
+    (string? v) "string"
+    (keyword? v) "keyword"
+    (symbol? v) "symbol"
+    :else "other"))
+
+(defn ty-shape-kids [arr]
+  ;; the shapes of a node-list field (args / items / forms …), space-separated; "" for none
+  (if (nil? arr)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count arr))
+        (recur (+ i 1) (str acc " " (ty-anode-shape (form-nth arr i))))
+        acc))))
+
+(defn ty-shape-bindings [bs]
+  ;; "[<slot> <init shape>]…" for a let / loop / letfn binding list
+  (if (nil? bs)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count bs))
+        (let [b0 (form-nth bs i)
+              b (if (vs.analyzer/js-number? b0) (__vs-anodeViewOf b0) b0)]
+          (recur (+ i 1) (str acc " [" (.-slot b) " " (ty-anode-shape (.-init b)) "]")))
+        acc))))
+
+(defn ty-shape-catches [cs]
+  (if (nil? cs)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count cs))
+        (let [c0 (form-nth cs i)
+              c (if (vs.analyzer/js-number? c0) (__vs-anodeViewOf c0) c0)]
+          (recur (+ i 1) (str acc " " (ty-anode-shape (.-body c)))))
+        acc))))
+
+(defn ty-shape-arities [ars]
+  ;; one "arity[<body shape>]" per arity record of a fn node (an arity is a record, not an op node)
+  (if (nil? ars)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count ars))
+        (let [a0 (form-nth ars i)
+              a (if (vs.analyzer/js-number? a0) (__vs-anodeViewOf a0) a0)]
+          (recur (+ i 1) (str acc " arity[" (ty-shape-bindings (.-params a)) (if (.-variadic a) " &" "") " => "
+                              (ty-anode-shape (.-body a)) "]")))
+        acc))))
+
+(defn ty-anode-shape [node]
+  ;; an analyzed node as text: the op tree, with names, slots and literal kinds (U1 §2.3).
+  ;; A raw anode offset is read through its view, as vs.ir does. The text is a function of the
+  ;; node's content only — no offsets, no intern ids — so two analyses of one form shape alike.
+  (let [n (if (vs.analyzer/js-number? node) (__vs-anodeViewOf node) node)]
+    (if (nil? n)
+      "nil"
+      (let [op (.-op n)]
+        (cond
+          (= op "literal") (str "literal:" (ty-lit-kind (.-value n)))
+          (= op "var") (str "var:" (.-name n))
+          (= op "local") (str "local:" (.-slot n))
+          (= op "var-ref") (str "var-ref:" (.-id n))
+          (= op "if") (str "if[" (ty-anode-shape (.-test n)) " " (ty-anode-shape (.-then n)) " " (ty-anode-shape (.-else n)) "]")
+          (= op "throw") (str "throw[" (ty-anode-shape (.-expr n)) "]")
+          (= op "set!") (str "set![" (ty-anode-shape (.-target n)) " " (ty-anode-shape (.-val n)) "]")
+          (= op "js-await") (str "js-await[" (ty-anode-shape (.-expr n)) "]")
+          (= op "do") (str "do[" (ty-shape-kids (.-forms n)) "]")
+          (= op "recur") (str "recur[" (ty-shape-kids (.-args n)) "]")
+          (= op "vector") (str "vector[" (ty-shape-kids (.-items n)) "]")
+          (= op "set") (str "set[" (ty-shape-kids (.-items n)) "]")
+          (= op "call") (str "call[" (ty-anode-shape (.-fn n)) (ty-shape-kids (.-args n)) "]")
+          (= op "map") (str "map[" (ty-shape-kids (.-keys n)) " |" (ty-shape-kids (.-vals n)) "]")
+          (= op "ns") (str "ns:" (.-name n))
+          (= op "js-var") (str "js-var:" (.-name n))
+          (= op "new") (str "new:" (.-class n) "[" (ty-shape-kids (.-args n)) "]")
+          (= op "interop-prop") (str "interop-prop:" (.-prop n) "[" (ty-anode-shape (.-target n)) "]")
+          (= op "interop") (str "interop:" (.-method n) "[" (ty-anode-shape (.-target n)) (ty-shape-kids (.-args n)) "]")
+          (= op "js*") (str "js*[" (ty-shape-kids (.-args n)) "]")
+          (= op "def") (str "def:" (.-name n) "[" (ty-anode-shape (.-init n)) "]")
+          (= op "let") (str "let[" (ty-shape-bindings (.-bindings n)) " => " (ty-anode-shape (.-body n)) "]")
+          (= op "letfn") (str "letfn[" (ty-shape-bindings (.-bindings n)) " => " (ty-anode-shape (.-body n)) "]")
+          (= op "loop") (str "loop[" (ty-shape-bindings (.-bindings n)) " => " (ty-anode-shape (.-body n)) "]")
+          (= op "try") (str "try[" (ty-anode-shape (.-body n)) " catches[" (ty-shape-catches (.-catches n)) "] finally[" (if (.-finally n) (ty-anode-shape (.-finally n)) "") "]")
+          (= op "quote") "quote"
+          ;; a multi-arity fn carries its arities; a single-arity fn node IS its arity (params, body)
+          (= op "fn") (str "fn[" (if (.-multi n)
+                                   (ty-shape-arities (.-arities n))
+                                   (str " arity[" (ty-shape-bindings (.-params n)) (if (.-variadic n) " &" "") " => "
+                                        (ty-anode-shape (.-body n)) "]")) "]")
+          :else (str "op:" op))))))
+
+;; ── Step 2: the type syntax and THE TYPE TABLE (U1 §2.1, §2.2) ──
+;; Term representation (analyzer-internal; only text/numbers cross the public boundary):
+;;   ground types and vars are strings (":long", ":none", "t3"); compounds are vectors whose
+;;   head is a string: [":vec" T], [":map" K V], [":tuple" T ...], [":named" [[":a" T] ...]]
+;;   (pairs sorted by key), [":struct" "ns/Name"], [":fn" [params rest-or-nil ret] ...],
+;;   [":or" T ...] (flattened, deduplicated), [":any" why] with why a string (":eval") or a
+;;   vector ([":with-redefs" "ns/v"], [":arity" "ns/f" n], [":no-instance" ":Class" "T"]),
+;;   [":all" [var ...] [pred ...] body]; a pred is a vector with a string head, its Key
+;;   argument either a term or [":key" ":k"].
+
+(defn ty-str-lt [a b]   ;; bytewise <: canonical text order (§2.1) is bytewise
+  (let [na (count a) nb (count b) n (if (< na nb) na nb)]
+    (loop [i 0]
+      (if (< i n)
+        (let [ca (.charCodeAt a i) cb (.charCodeAt b i)]
+          (cond (< ca cb) true
+                (> ca cb) false
+                :else (recur (+ i 1))))
+        (< na nb)))))
+
+(defn ty-drop [v n] (loop [i n acc []] (if (< i (count v)) (recur (+ i 1) (conj acc (nth v i))) acc)))
+(defn ty-take [v n] (loop [i 0 acc []] (if (< i n) (recur (+ i 1) (conj acc (nth v i))) acc)))
+
+;; A stable merge sort by plain calls (no division: runs merged pairwise, bottom up). lt is a member fn of two
+;; elements; the left run's element stays first on a tie, so the answer is the insertion sort's (the one this replaced:
+;; MEASURED 2026-12-15, jit_wasm.vs w5-rung-let-mt, 392 predicates: 23 s in the printer's two insertion sorts).
+(defn ty-merge-runs [a b lt]
+  (let [na (count a) nb (count b)]
+    (loop [i 0 j 0 out []]
+      (cond (= i na) (if (< j nb) (recur i (+ j 1) (conj out (nth b j))) out)
+            (= j nb) (recur (+ i 1) j (conj out (nth a i)))
+            (lt (nth b j) (nth a i)) (recur i (+ j 1) (conj out (nth b j)))
+            :else (recur (+ i 1) j (conj out (nth a i)))))))
+(defn ty-merge-pass [runs lt]
+  (loop [i 0 out []]
+    (if (< i (count runs))
+      (if (< (+ i 1) (count runs))
+        (recur (+ i 2) (conj out (ty-merge-runs (nth runs i) (nth runs (+ i 1)) lt)))
+        (conj out (nth runs i)))
+      out)))
+(defn ty-msort [v lt]
+  (if (< (count v) 2)
+    v
+    (loop [runs (loop [i 0 r []]
+                  (if (< i (count v))
+                    (if (< (+ i 1) (count v))
+                      (recur (+ i 2) (conj r (if (lt (nth v (+ i 1)) (nth v i)) [(nth v (+ i 1)) (nth v i)] [(nth v i) (nth v (+ i 1))])))
+                      (conj r [(nth v i)]))
+                    r))]
+      (if (< 1 (count runs)) (recur (ty-merge-pass runs lt)) (nth runs 0)))))
+(defn ty-sort-texts [v]   ;; a vector of strings sorted bytewise
+  (ty-msort v ty-str-lt))
+(defn ty-cat [v lo hi]   ;; the strings v[lo, hi) joined, by halves (no quadratic copy of a growing prefix)
+  (let [n (- hi lo)]
+    (cond (<= n 0) ""
+          (= n 1) (nth v lo)
+          (= n 2) (str (nth v lo) (nth v (+ lo 1)))
+          (= n 3) (str (nth v lo) (nth v (+ lo 1)) (nth v (+ lo 2)))
+          :else (let [h (loop [h 1] (if (< (+ h h) n) (recur (+ h h)) h))]
+                  (str (ty-cat v lo (+ lo h)) (ty-cat v (+ lo h) hi))))))
+
+;; ── the reader: text -> raw tree -> term (nil when outside the grammar; never throws)
+(defn ty-tok [s]   ;; tokens: "[", "]", "{", "}", string literals as ["$str" text], atoms as strings
+  (let [n (count s)]
+    (loop [i 0 acc []]
+      (if (< i n)
+        (let [c (.charCodeAt s i)]
+          (cond
+            (or (= c 32) (= c 9) (= c 10) (= c 13) (= c 44)) (recur (+ i 1) acc)
+            (= c 91) (recur (+ i 1) (conj acc "["))
+            (= c 93) (recur (+ i 1) (conj acc "]"))
+            (= c 123) (recur (+ i 1) (conj acc "{"))
+            (= c 125) (recur (+ i 1) (conj acc "}"))
+            (= c 34)
+            (let [r (loop [j (+ i 1) buf ""]
+                      (if (< j n)
+                        (let [d (.charCodeAt s j)]
+                          (cond
+                            (= d 92) (if (< (+ j 1) n)
+                                       (let [e (.charCodeAt s (+ j 1))]
+                                         (cond (= e 34) (recur (+ j 2) (str buf "\""))
+                                               (= e 92) (recur (+ j 2) (str buf "\\"))
+                                               :else nil))
+                                       nil)
+                            (= d 34) [(+ j 1) buf]
+                            :else (recur (+ j 1) (str buf (subs s j (+ j 1))))))
+                        nil))]
+              (if (nil? r) :bad (recur (nth r 0) (conj acc ["$str" (nth r 1)]))))
+            :else
+            (let [j (loop [j i]
+                      (if (< j n)
+                        (let [d (.charCodeAt s j)]
+                          (if (or (= d 32) (= d 9) (= d 10) (= d 13) (= d 44)
+                                  (= d 91) (= d 93) (= d 123) (= d 125) (= d 34))
+                            j
+                            (recur (+ j 1))))
+                        j))]
+              (recur j (conj acc (subs s i j))))))
+        acc))))
+
+(defn ty-parse [toks]   ;; [tree next-index] or nil; tree: string | ["$str" s] | vector | ["$map" pairs]
+  (let [n (count toks)]
+    (letfn [(p [i]
+              (if (< i n)
+                (let [t (nth toks i)]
+                  (cond
+                    (= t "[")
+                    (loop [j (+ i 1) acc []]
+                      (if (< j n)
+                        (if (= (nth toks j) "]")
+                          [acc (+ j 1)]
+                          (let [r (p j)]
+                            (if (nil? r) nil (recur (nth r 1) (conj acc (nth r 0))))))
+                        nil))
+                    (= t "{")
+                    (loop [j (+ i 1) acc []]
+                      (if (< j n)
+                        (if (= (nth toks j) "}")
+                          [["$map" acc] (+ j 1)]
+                          (let [r (p j)]
+                            (if (nil? r)
+                              nil
+                              (let [r2 (p (nth r 1))]
+                                (if (nil? r2) nil (recur (nth r2 1) (conj acc [(nth r 0) (nth r2 0)])))))))
+                        nil))
+                    (or (= t "]") (= t "}")) nil
+                    :else [t (+ i 1)]))
+                nil))]
+      (let [r (p 0)]
+        (if (if (nil? r) false (= (nth r 1) n)) (nth r 0) nil)))))
+
+(def ty-ground
+  [":nil" ":boolean" ":long" ":double" ":ratio" ":bigint" ":bigdec" ":char" ":string"
+   ":keyword" ":symbol" ":regex" ":var" ":uuid" ":inst" ":none"])
+
+(def ty-why-words
+  [":eval" ":apply-unknown" ":multimethod" ":macro" ":set!" ":call-any" ":union-width"
+   ":loop-widen" ":recursive-type" ":ambiguous"])
+
+(def ty-ops [":add" ":sub" ":mul" ":div" ":quot" ":rem" ":mod" ":max" ":min" ":inc" ":dec" ":neg"])
+
+(defn ty-in? [v x]
+  (loop [i 0]
+    (if (< i (count v)) (if (= (nth v i) x) true (recur (+ i 1))) false)))
+
+(defn ty-var? [x]
+  (if (string? x)
+    (if (< 1 (count x))
+      (if (= (.charCodeAt x 0) 116)   ;; "t": read as a code, not as a substring (MEASURED 2026-12-15, dev-image session: 98 µs a call with `(subs x 0 1)`)
+        (let [n (count x)]   ;; read once: a variable is seven characters, and each read is a call in the linked builder
+          (loop [i 1]
+            (if (< i n)
+              (let [c (.charCodeAt x i)]
+                (if (if (<= 48 c) (<= c 57) false) (recur (+ i 1)) false))
+              true)))
+        false)
+      false)
+    false))
+
+(defn ty-int-atom? [x]   ;; an atom of digits only -> its value, else nil (small values only, §2.9)
+  (if (string? x)
+    (if (< 0 (count x))
+      (loop [i 0 v 0]
+        (if (< i (count x))
+          (let [c (.charCodeAt x i)]
+            (if (if (<= 48 c) (<= c 57) false) (recur (+ i 1) (+ (* v 10) (- c 48))) nil))
+          v))
+      nil)
+    nil))
+
+(defn ty-keyword? [x]
+  (if (string? x)
+    (if (< 1 (count x)) (= (subs x 0 1) ":") false)
+    false))
+
+;; raw -> term conversion; every failure answers the sentinel vector ["$bad"].
+(declare ty-term-of ty-pred-of ty-key-of)
+
+(defn ty-bad [] ["$bad"])
+(defn ty-bad? [t] (if (vector? t) (if (< 0 (count t)) (= (nth t 0) "$bad") false) false))
+
+(defn ty-terms-of [raws]   ;; a vector of raw trees -> vector of terms, or $bad
+  (loop [i 0 acc []]
+    (if (< i (count raws))
+      (let [t (ty-term-of (nth raws i))]
+        (if (ty-bad? t) (ty-bad) (recur (+ i 1) (conj acc t))))
+      acc)))
+
+(defn ty-why-of [raw]
+  (cond
+    (string? raw) (if (ty-in? ty-why-words raw) raw (ty-bad))
+    (vector? raw)
+    (if (< 0 (count raw))
+      (let [h (nth raw 0)]
+        (cond
+          (or (= h ":with-redefs") (= h ":dynamic") (= h ":no-summary") (= h ":interop")
+              (= h ":open-protocol") (= h ":refused"))
+          (if (if (= (count raw) 2) (vector? (nth raw 1)) false)
+            (if (= (nth (nth raw 1) 0) "$str") [h (nth (nth raw 1) 1)] (ty-bad))
+            (ty-bad))
+          (= h ":arity")
+          (if (= (count raw) 3)
+            (let [s (nth raw 1) nv (ty-int-atom? (nth raw 2))]
+              (if (if (vector? s) (= (nth s 0) "$str") false)
+                (if (nil? nv) (ty-bad) [h (nth s 1) nv])
+                (ty-bad)))
+            (ty-bad))
+          (= h ":no-instance")
+          (if (= (count raw) 3)
+            (let [c (nth raw 1) s (nth raw 2)]
+              (if (if (ty-keyword? c) (vector? s) false)
+                (if (= (nth s 0) "$str") [h c (nth s 1)] (ty-bad))
+                (ty-bad)))
+            (ty-bad))
+          :else (ty-bad)))
+      (ty-bad))
+    :else (ty-bad)))
+
+(defn ty-key-of [raw]   ;; Key ::= [:key :k] | T
+  (if (vector? raw)
+    (if (if (= (count raw) 2) (= (nth raw 0) ":key") false)
+      (if (ty-keyword? (nth raw 1)) [":key" (nth raw 1)] (ty-bad))
+      (ty-term-of raw))
+    (ty-term-of raw)))
+
+(defn ty-pred-of [raw]
+  (if (vector? raw)
+    (if (< 0 (count raw))
+      (let [h (nth raw 0) n (count raw)]
+        (cond
+          (or (= h ":Num") (= h ":Counted"))
+          (if (= n 2) (let [t (ty-term-of (nth raw 1))] (if (ty-bad? t) (ty-bad) [h t])) (ty-bad))
+          (or (= h ":Seqable") (= h ":Reducible"))
+          (if (= n 3) (let [ts (ty-terms-of (ty-drop raw 1))] (if (ty-bad? ts) (ty-bad) (into [h] ts))) (ty-bad))
+          (or (= h ":Associative") (= h ":Join") (= h ":Conj"))
+          (if (= n 4) (let [ts (ty-terms-of (ty-drop raw 1))] (if (ty-bad? ts) (ty-bad) (into [h] ts))) (ty-bad))
+          (= h ":Arith")
+          (if (= n 5)
+            (if (ty-in? ty-ops (nth raw 1))
+              (let [ts (ty-terms-of (ty-drop raw 2))] (if (ty-bad? ts) (ty-bad) (into [h (nth raw 1)] ts)))
+              (ty-bad))
+            (ty-bad))
+          (or (= h ":Get") (= h ":Dissoc"))
+          (if (= n 4)
+            (let [a (ty-term-of (nth raw 1)) k (ty-key-of (nth raw 2)) b (ty-term-of (nth raw 3))]
+              (if (or (ty-bad? a) (or (ty-bad? k) (ty-bad? b))) (ty-bad) [h a k b]))
+            (ty-bad))
+          (= h ":Assoc")
+          (if (= n 5)
+            (let [a (ty-term-of (nth raw 1)) k (ty-key-of (nth raw 2))
+                  b (ty-term-of (nth raw 3)) c (ty-term-of (nth raw 4))]
+              (if (or (ty-bad? a) (or (ty-bad? k) (or (ty-bad? b) (ty-bad? c)))) (ty-bad) [h a k b c]))
+            (ty-bad))
+          (= h ":Call")
+          (if (= n 4)
+            (let [s (nth raw 1) ps (nth raw 2) r (ty-term-of (nth raw 3))]
+              (if (if (vector? s) (= (nth s 0) "$str") false)
+                (if (vector? ps)
+                  (let [ts (ty-terms-of ps)]
+                    (if (or (ty-bad? ts) (ty-bad? r)) (ty-bad) [h (nth s 1) ts r]))
+                  (ty-bad))
+                (ty-bad)))
+            (ty-bad))
+          :else (ty-bad)))
+      (ty-bad))
+    (ty-bad)))
+
+(defn ty-arity-of [raw]   ;; [[T...] T] | [[T... & T] T] -> [params rest-or-nil ret]
+  (if (vector? raw)
+    (if (= (count raw) 2)
+      (let [ps (nth raw 0) r (ty-term-of (nth raw 1))]
+        (if (vector? ps)
+          (let [n (count ps)
+                amp (loop [i 0]
+                      (if (< i n) (if (= (nth ps i) "&") i (recur (+ i 1))) -1))]
+            (cond
+              (ty-bad? r) (ty-bad)
+              (= amp -1)
+              (let [ts (ty-terms-of ps)] (if (ty-bad? ts) (ty-bad) [ts nil r]))
+              (= amp (- n 2))
+              (let [ts (ty-terms-of (ty-take ps amp)) rt (ty-term-of (nth ps (+ amp 1)))]
+                (if (or (ty-bad? ts) (ty-bad? rt)) (ty-bad) [ts rt r]))
+              :else (ty-bad)))
+          (ty-bad)))
+      (ty-bad))
+    (ty-bad)))
+
+(defn ty-flatten-or [ms]   ;; members -> flattened, deduplicated (term equality), or $bad
+  (loop [i 0 acc []]
+    (if (< i (count ms))
+      (let [m (nth ms i)]
+        (cond
+          (ty-bad? m) (ty-bad)
+          (if (vector? m) (= (nth m 0) ":or") false) (recur (+ i 1) (into acc (ty-drop m 1)))
+          (ty-in? acc m) (recur (+ i 1) acc)
+          :else (recur (+ i 1) (conj acc m))))
+      (if (< 1 (count acc))
+        (if (< (count acc) 5)
+          (if (loop [j 0]
+                (if (< j (count acc))
+                  (let [m (nth acc j)]
+                    (if (or (= m ":none") (if (vector? m) (= (nth m 0) ":any") false))
+                      false
+                      (recur (+ j 1))))
+                  true))
+            acc
+            (ty-bad))
+          (ty-bad))
+        (ty-bad)))))
+
+(defn ty-term-of [raw]
+  (cond
+    (string? raw)
+    (cond (ty-in? ty-ground raw) raw
+          (ty-var? raw) raw
+          :else (ty-bad))
+    (vector? raw)
+    (if (< 0 (count raw))
+      (let [h (nth raw 0) n (count raw)]
+        (cond
+          (= h "$str") (ty-bad)
+          (= h "$map") (ty-bad)
+          (or (= h ":vec") (= h ":list") (= h ":seq") (= h ":lazy") (= h ":range")
+              (= h ":set") (= h ":sorted-set") (= h ":atom") (= h ":volatile") (= h ":array"))
+          (if (= n 2) (let [t (ty-term-of (nth raw 1))] (if (ty-bad? t) (ty-bad) [h t])) (ty-bad))
+          (or (= h ":map") (= h ":sorted-map"))
+          (if (= n 3) (let [ts (ty-terms-of (ty-drop raw 1))] (if (ty-bad? ts) (ty-bad) (into [h] ts))) (ty-bad))
+          (= h ":tuple")
+          (let [ts (ty-terms-of (ty-drop raw 1))] (if (ty-bad? ts) (ty-bad) (into [h] ts)))
+          (= h ":named")
+          (if (= n 2)
+            (let [m (nth raw 1)]
+              (if (if (vector? m) (< 0 (count m)) false)
+                (if (= (nth m 0) "$map")
+                  (let [pairs (nth m 1)]
+                    (loop [i 0 acc []]
+                      (if (< i (count pairs))
+                        (let [k (nth (nth pairs i) 0) t (ty-term-of (nth (nth pairs i) 1))]
+                          (if (if (ty-keyword? k) (not (ty-bad? t)) false)
+                            (recur (+ i 1) (conj acc [k t]))
+                            (ty-bad)))
+                        ;; a repeated key is outside the grammar; pairs are sorted by key, bytewise
+                        (let [dup (loop [i 0 seen []]
+                                    (if (< i (count acc))
+                                      (if (ty-in? seen (nth (nth acc i) 0))
+                                        true
+                                        (recur (+ i 1) (conj seen (nth (nth acc i) 0))))
+                                      false))]
+                          (if dup
+                            (ty-bad)
+                            [":named" (reduce (fn [srt p]
+                                                (loop [j 0 out []]
+                                                  (if (< j (count srt))
+                                                    (if (ty-str-lt (nth p 0) (nth (nth srt j) 0))
+                                                      (into (conj out p) (ty-drop srt j))
+                                                      (recur (+ j 1) (conj out (nth srt j))))
+                                                    (conj out p))))
+                                              [] acc)])))))
+                  (ty-bad))
+                (ty-bad)))
+            (ty-bad))
+          (= h ":struct")
+          (if (if (= n 2) (vector? (nth raw 1)) false)
+            (if (= (nth (nth raw 1) 0) "$str") [":struct" (nth (nth raw 1) 1)] (ty-bad))
+            (ty-bad))
+          (= h ":fn")
+          (if (< 1 n)
+            (loop [i 1 acc [":fn"]]
+              (if (< i n)
+                (let [a (ty-arity-of (nth raw i))]
+                  (if (ty-bad? a) (ty-bad) (recur (+ i 1) (conj acc a))))
+                acc))
+            (ty-bad))
+          (= h ":or")
+          (let [ts (ty-terms-of (ty-drop raw 1))]
+            (if (ty-bad? ts)
+              (ty-bad)
+              (let [ms (ty-flatten-or ts)] (if (ty-bad? ms) (ty-bad) (into [":or"] ms)))))
+          (= h ":any")
+          (if (= n 2) (let [w (ty-why-of (nth raw 1))] (if (ty-bad? w) (ty-bad) [":any" w])) (ty-bad))
+          (= h ":all")
+          (if (= n 4)
+            (let [vs (nth raw 1) qs (nth raw 2) b (ty-term-of (nth raw 3))]
+              (if (if (vector? vs) (vector? qs) false)
+                (if (loop [i 0]
+                      (if (< i (count vs)) (if (ty-var? (nth vs i)) (recur (+ i 1)) false) true))
+                  (let [ps (loop [i 0 acc []]
+                             (if (< i (count qs))
+                               (let [p (ty-pred-of (nth qs i))]
+                                 (if (ty-bad? p) (ty-bad) (recur (+ i 1) (conj acc p))))
+                               acc))]
+                    (if (or (ty-bad? ps) (ty-bad? b)) (ty-bad) [":all" vs ps b]))
+                  (ty-bad))
+                (ty-bad)))
+            (ty-bad))
+          :else (ty-bad)))
+      (ty-bad))
+    :else (ty-bad)))
+
+(defn ty-read [s]
+  (try
+    (if (string? s)
+      (let [toks (ty-tok s)]
+        (if (= toks :bad)
+          nil
+          (let [raw (ty-parse toks)]
+            (if (nil? raw)
+              nil
+              (let [t (ty-term-of raw)] (if (ty-bad? t) nil t))))))
+      nil)
+    (catch Throwable e nil)))
+
+;; ── the printer: term -> canonical text (§2.1). ren is a vector of [old new] pairs or nil;
+;;    an unmapped var prints as "?" when qmark is true (the predicate-ordering pass), else as-is.
+(declare ty-print ty-print-scheme)
+
+(defn ty-esc [s]   ;; EDN string with only \" and \\ escaped
+  (if (loop [i 0] (if (< i (count s)) (let [c (.charCodeAt s i)] (if (= c 34) false (if (= c 92) false (recur (+ i 1))))) true))
+    (str "\"" s "\"")   ;; nothing to escape: the string between quotes, not one str a character
+    (loop [i 0 out "\""]
+      (if (< i (count s))
+        (let [c (.charCodeAt s i)]
+          (cond (= c 34) (recur (+ i 1) (str out "\\\""))
+                (= c 92) (recur (+ i 1) (str out "\\\\"))
+                :else (recur (+ i 1) (str out (subs s i (+ i 1))))))
+        (str out "\"")))))
+
+(defn ty-ren-of [ren v] (if (nil? ren) nil (get ren v)))   ;; ren: a map var -> name, or nil
+
+(defn ty-print-strs [ts from ren qmark]   ;; the printed terms of ts[from ..], each after a space
+  (loop [i from s ""]
+    (if (< i (count ts)) (recur (+ i 1) (str s " " (ty-print (nth ts i) ren qmark))) s)))
+
+(defn ty-print [t ren qmark]
+  (cond
+    (string? t)
+    (if (ty-var? t)
+      (let [r (ty-ren-of ren t)] (if (nil? r) (if qmark "?" t) r))
+      t)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")
+        (let [texts (ty-sort-texts (loop [i 1 acc []]
+                                     (if (< i (count t)) (recur (+ i 1) (conj acc (ty-print (nth t i) ren qmark))) acc)))]
+          (str "[:or" (reduce (fn [s x] (str s " " x)) "" texts) "]"))
+        (= h ":named")
+        (str "[:named {" (reduce (fn [s p] (str s (if (= s "") "" " ") (nth p 0) " " (ty-print (nth p 1) ren qmark)))
+                                 "" (nth t 1)) "}]")
+        (= h ":struct") (str "[:struct " (ty-esc (nth t 1)) "]")
+        (= h ":fn")
+        (str "[:fn" (loop [i 1 s ""]
+                      (if (< i (count t))
+                        (let [a (nth t i) ps (nth a 0) rst (nth a 1) r (nth a 2)]
+                          (recur (+ i 1)
+                                 (str s " [[" (reduce (fn [x pt] (str x (if (= x "") "" " ") (ty-print pt ren qmark))) "" ps)
+                                      (if (nil? rst) "" (str (if (= (count ps) 0) "&" " &") " " (ty-print rst ren qmark)))
+                                      "] " (ty-print r ren qmark) "]")))
+                        s)) "]")
+        (= h ":any")
+        (let [w (nth t 1)]
+          (if (string? w)
+            (str "[:any " w "]")
+            (str "[:any [" (nth w 0)
+                 (loop [i 1 s ""]
+                   (if (< i (count w))
+                     (let [x (nth w i)]
+                       (recur (+ i 1) (str s " " (cond (if (= i 1) (= (nth w 0) ":no-instance") false) x
+                                                       (string? x) (ty-esc x)
+                                                       :else (str x)))))
+                     s))
+                 "]]")))
+        (= h ":key") (str "[:key " (nth t 1) "]")
+        (= h ":all") (ty-print-scheme t)
+        (or (= h ":Num") (= h ":Counted") (= h ":Seqable") (= h ":Reducible") (= h ":Associative")
+            (= h ":Join") (= h ":Conj") (= h ":Get") (= h ":Assoc") (= h ":Dissoc"))
+        (str "[" h (ty-print-strs t 1 ren qmark) "]")
+        (= h ":Arith")
+        (str "[:Arith " (nth t 1) (ty-print-strs t 2 ren qmark) "]")
+        (= h ":Call")
+        (str "[:Call " (ty-esc (nth t 1)) " [" (reduce (fn [s x] (str s (if (= s "") "" " ") (ty-print x ren qmark))) "" (nth t 2)) "] "
+             (ty-print (nth t 3) ren qmark) "]")
+        :else
+        (str "[" h (ty-print-strs t 1 ren qmark) "]")))
+    :else (str t)))
+
+;; whether ty-vars-walk would find a variable under t: its traversal, stopped at the first one
+(declare ty-has-var?)
+(defn ty-any-has-var? [v from]
+  (loop [i from] (if (< i (count v)) (if (ty-has-var? (nth v i)) true (recur (+ i 1))) false)))
+(defn ty-has-var? [t]
+  (cond
+    (string? t) (ty-var? t)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0] (if (< i (count ps)) (if (ty-has-var? (nth (nth ps i) 1)) true (recur (+ i 1))) false)))
+        (= h ":fn")
+        (loop [i 1]
+          (if (< i (count t))
+            (let [ar (nth t i)]
+              (cond (ty-any-has-var? (nth ar 0) 0) true
+                    (if (nil? (nth ar 1)) false (ty-has-var? (nth ar 1))) true
+                    (ty-has-var? (nth ar 2)) true
+                    :else (recur (+ i 1))))
+            false))
+        (= h ":any") false
+        (= h ":struct") false
+        (= h ":key") false
+        (= h ":Call") (if (if (nil? (nth t 2)) false (ty-any-has-var? (nth t 2) 0)) true (ty-has-var? (nth t 3)))
+        (= h ":Arith") (ty-any-has-var? t 2)
+        :else (ty-any-has-var? t 1)))
+    :else false))
+
+(defn ty-vars-walk [t acc]   ;; var strings in first-occurrence order, body traversal (§2.1)
+  (cond
+    (string? t) (if (ty-var? t) (if (ty-in? acc t) acc (conj acc t)) acc)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")   ;; members visited in their own text's order: alpha-stable (a member with no variable adds nothing, so only the others are printed and ordered)
+        (let [ms (loop [i 1 a []] (if (< i (count t)) (recur (+ i 1) (if (ty-has-var? (nth t i)) (conj a (nth t i)) a)) a))]
+          (cond
+            (= 0 (count ms)) acc
+            (= 1 (count ms)) (ty-vars-walk (nth ms 0) acc)
+            :else
+            (reduce (fn [a m] (ty-vars-walk m a)) acc
+                    (reduce (fn [srt m]
+                              (loop [j 0 out []]
+                                (if (< j (count srt))
+                                  (if (ty-str-lt (ty-print m nil false) (ty-print (nth srt j) nil false))
+                                    (into (conj out m) (ty-drop srt j))
+                                    (recur (+ j 1) (conj out (nth srt j))))
+                                  (conj out m))))
+                            [] ms))))
+        (= h ":named")
+        (reduce (fn [a p] (ty-vars-walk (nth p 1) a)) acc (nth t 1))
+        (= h ":fn")
+        (loop [i 1 a acc]
+          (if (< i (count t))
+            (let [ar (nth t i)
+                  a2 (reduce (fn [x pt] (ty-vars-walk pt x)) a (nth ar 0))
+                  a3 (if (nil? (nth ar 1)) a2 (ty-vars-walk (nth ar 1) a2))]
+              (recur (+ i 1) (ty-vars-walk (nth ar 2) a3)))
+            a))
+        (= h ":any") acc
+        (= h ":struct") acc
+        (= h ":key") acc
+        (= h ":Call")
+        (let [a2 (reduce (fn [x pt] (ty-vars-walk pt x)) acc (nth t 2))]
+          (ty-vars-walk (nth t 3) a2))
+        (= h ":Arith")
+        (loop [i 2 a acc] (if (< i (count t)) (recur (+ i 1) (ty-vars-walk (nth t i) a)) a))
+        :else
+        (loop [i 1 a acc] (if (< i (count t)) (recur (+ i 1) (ty-vars-walk (nth t i) a)) a))))
+    :else acc))
+
+;; ── a scheme's text and its term as the reader would read that text back (§2.1). One sort key a predicate:
+;; [text pieces], pieces its head and printed arguments, so two predicates are ordered by their first differing argument
+;; and not by a walk of a long shared prefix (MEASURED 2026-12-15: the 392 predicates of w5-rung-let-mt share
+;; `[:Join [:any [:no-summary "vs.jit-wasm/emit-gap"]] t`, 50 characters, in half their rows).
+(defn ty-pred-head? [h]
+  (or (= h ":Num") (= h ":Counted") (= h ":Seqable") (= h ":Reducible") (= h ":Associative")
+      (= h ":Join") (= h ":Conj") (= h ":Get") (= h ":Assoc") (= h ":Dissoc") (= h ":Arith")))
+(defn ty-pred-key [p ren qmark]   ;; -> [text pieces]; pieces nil for a shape ty-pk-lt orders by its text
+  (let [h (nth p 0)]
+    (if (ty-pred-head? h)
+      (let [arith (= h ":Arith")
+            pieces (loop [i 1 acc [h]]
+                     (if (< i (count p))
+                       (recur (+ i 1) (conj acc (if (if arith (= i 1) false) (nth p 1) (ty-print (nth p i) ren qmark))))
+                       acc))]
+        [(loop [i 1 s (str "[" h)] (if (< i (count pieces)) (recur (+ i 1) (str s " " (nth pieces i))) (str s "]"))) pieces])
+      [(ty-print p ren qmark) nil])))
+(defn ty-pk-lt [x y]   ;; ty-str-lt on the two texts, read piece by piece
+  (let [px (nth x 1) py (nth y 1)]
+    (if (if (nil? px) false (if (nil? py) false (if (= (count px) (count py)) (= (nth px 0) (nth py 0)) false)))
+      (let [n (count px)
+            k (loop [k 1] (if (< k n) (if (= (nth px k) (nth py k)) (recur (+ k 1)) k) n))]
+        (if (= k n)
+          false
+          (let [a (nth px k) b (nth py k) na (count a) nb (count b) m (if (< na nb) na nb)
+                d (if (< (+ k 1) n) 32 93)   ;; what follows the piece in the text: a space, or the closing bracket
+                j (loop [j 0] (if (< j m) (if (= (.charCodeAt a j) (.charCodeAt b j)) (recur (+ j 1)) j) m))]
+            (cond (< j m) (< (.charCodeAt a j) (.charCodeAt b j))
+                  (< na nb) (let [c (.charCodeAt b na)] (if (= c d) (ty-str-lt (nth x 0) (nth y 0)) (< d c)))
+                  (< nb na) (let [c (.charCodeAt a nb)] (if (= c d) (ty-str-lt (nth x 0) (nth y 0)) (< c d)))
+                  :else (ty-str-lt (nth x 0) (nth y 0))))))
+      (ty-str-lt (nth x 0) (nth y 0)))))
+(defn ty-first-lt [x y] (ty-str-lt (nth x 0) (nth y 0)))
+
+(defn ty-ren-add [st vs]   ;; st: [map names]; every variable of vs not yet named takes the next name t<n>
+  (loop [j 0 m (nth st 0) o (nth st 1)]
+    (if (< j (count vs))
+      (let [v (nth vs j)]
+        (if (nil? (get m v))
+          (let [nm (str "t" (count o))] (recur (+ j 1) (assoc m v nm) (conj o nm)))
+          (recur (+ j 1) m o)))
+      [m o])))
+
+(declare ty-rn)
+(defn ty-rn-all [v from ren acc]
+  (loop [i from a acc] (if (< i (count v)) (recur (+ i 1) (conj a (ty-rn (nth v i) ren))) a)))
+(defn ty-rn [t ren]   ;; a term with its variables renamed, in the shape ty-read gives its text: [:or] members in text order
+  (cond
+    (string? t) (if (ty-var? t) (let [r (get ren t)] (if (nil? r) t r)) t)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)]
+          [":named" (loop [i 0 acc []]
+                      (if (< i (count ps)) (recur (+ i 1) (conj acc [(nth (nth ps i) 0) (ty-rn (nth (nth ps i) 1) ren)])) acc))])
+        (= h ":fn")
+        (loop [i 1 acc [":fn"]]
+          (if (< i (count t))
+            (let [a (nth t i)]
+              (recur (+ i 1) (conj acc [(ty-rn-all (nth a 0) 0 ren []) (if (nil? (nth a 1)) nil (ty-rn (nth a 1) ren)) (ty-rn (nth a 2) ren)])))
+            acc))
+        (or (= h ":any") (= h ":struct") (= h ":key") (= h ":Call")) t
+        (= h ":Arith") (ty-rn-all t 2 ren [":Arith" (nth t 1)])
+        (= h ":or")
+        (let [ms (ty-rn-all t 1 ren [])
+              srt (ty-msort (loop [i 0 acc []] (if (< i (count ms)) (recur (+ i 1) (conj acc [(ty-print (nth ms i) nil false) (nth ms i)])) acc))
+                            ty-first-lt)]
+          (loop [i 0 acc [":or"]] (if (< i (count srt)) (recur (+ i 1) (conj acc (nth (nth srt i) 1))) acc)))
+        :else (ty-rn-all t 1 ren [h])))
+    :else t))
+
+(defn ty-scheme-out [t]   ;; a zonked scheme or term -> [text term]: the canonical text, and the term ty-read gives for it
+  ;; (nil where a predicate is outside the reader's list: a caller reads the text then, as before)
+  (if (if (vector? t) (if (= (nth t 0) ":all") (< 0 (count (nth t 1))) false) false)
+    (let [qvars (nth t 1) preds (nth t 2) body (nth t 3) np (count preds)
+          st0 (ty-ren-add [{} []] (ty-vars-walk body []))
+          ;; predicate-only vars: order the predicates by their text with unnumbered vars as "?"
+          order (ty-msort (loop [i 0 acc []]
+                            (if (< i np) (recur (+ i 1) (conj acc (conj (ty-pred-key (nth preds i) (nth st0 0) true) i))) acc))
+                          ty-pk-lt)
+          st1 (loop [oi 0 st st0]
+                (if (< oi np) (recur (+ oi 1) (ty-ren-add st (ty-vars-walk (nth preds (nth (nth order oi) 2)) []))) st))
+          st2 (ty-ren-add st1 qvars)   ;; declared but never occurring: numbered last, in declared order
+          ren (nth st2 0) names (nth st2 1)
+          rps (loop [i 0 acc []] (if (< i np) (recur (+ i 1) (conj acc (ty-rn (nth preds i) ren))) acc))
+          keys (ty-msort (loop [i 0 acc []] (if (< i np) (recur (+ i 1) (conj acc (conj (ty-pred-key (nth rps i) nil false) i))) acc))
+                         ty-pk-lt)
+          rbody (ty-rn body ren)
+          ok (loop [i 0] (if (< i np) (if (ty-pred-head? (nth (nth preds i) 0)) (recur (+ i 1)) false) true))
+          ;; the sorted texts, an equal neighbour dropped; the same rows of the term
+          parts (loop [i 0 last nil acc ["[:all ["] ps []]
+                  (if (< i np)
+                    (let [k (nth keys i) tx (nth k 0)]
+                      (if (if (nil? last) false (= tx last))
+                        (recur (+ i 1) last acc ps)
+                        (recur (+ i 1) tx (if (nil? last) (conj acc tx) (conj (conj acc " ") tx)) (conj ps (nth rps (nth k 2))))))
+                    [acc ps]))
+          head (loop [i 0 acc ["[:all ["]]
+                 (if (< i (count names)) (recur (+ i 1) (if (= i 0) (conj acc (nth names i)) (conj (conj acc " ") (nth names i)))) (conj acc "] [")))
+          ptx (nth parts 0)]
+      [(str (ty-cat head 0 (count head)) (ty-cat ptx 1 (count ptx)) "] " (ty-print rbody nil false) "]")
+       (if ok [":all" names (nth parts 1) rbody] nil)])
+    (if (if (vector? t) (= (nth t 0) ":all") false)
+      [(ty-print (nth t 3) nil false) nil]
+      [(ty-print t nil false) nil])))
+
+(defn ty-print-scheme [t]
+  (if (= (count (nth t 1)) 0) (ty-print (nth t 3) nil false) (nth (ty-scheme-out t) 0)))
+
+(defn ty-text [t] (ty-print t nil false))
+(defn ty-canon [s] (let [t (ty-read s)] (if (nil? t) nil (ty-text t))))
+
+;; ── THE TYPE TABLE (§2.2): id, in-flight, flat, and the entry fields
+(declare ty-in-flight-t ty-flat-t)
+
+(defn ty-id-t [t]
+  (cond
+    (= t ":long") 0xF2
+    (= t ":double") 0xF3
+    (= t ":boolean") 0x101
+    (= t ":char") 0x102
+    (= t ":keyword") 0x103
+    (= t ":string") 0x109
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")
+        (if (if (= (count t) 3)
+              (or (= (nth t 1) ":nil") (= (nth t 2) ":nil"))
+              false)
+          0x104
+          0x105)
+        (= h ":tuple") 0x106
+        (= h ":named") 0x107
+        (= h ":struct") 0x108
+        :else 0x100))
+    :else 0x100))
+
+(defn ty-in-flight-t [t]
+  (cond
+    (= t ":long") [0x7e]
+    (= t ":double") [0x7c]
+    (= t ":string") [0x7f 0x7f]
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")
+        (let [ms (loop [i 1 acc []]   ;; members in canonical (text) order
+                   (if (< i (count t)) (recur (+ i 1) (conj acc (nth t i))) acc))
+              ms (loop [a ms]   ;; insertion sort by canonical text
+                   (reduce (fn [acc m]
+                             (loop [j 0 out []]
+                               (if (< j (count acc))
+                                 (if (ty-str-lt (ty-text m) (ty-text (nth acc j)))
+                                   (into (conj out m) (ty-drop acc j))
+                                   (recur (+ j 1) (conj out (nth acc j))))
+                                 (conj out m))))
+                           [] a))
+              slots (loop [i 0 slots []]
+                      (if (< i (count ms))
+                        (let [m (nth ms i)]
+                          (if (= m ":nil")
+                            (recur (+ i 1) slots)   ;; nil is the tag's 0 case: no payload slot
+                            (let [vts (ty-in-flight-t m)]
+                              (recur (+ i 1)
+                                     (loop [k 0 s2 slots used []]
+                                       (if (< k (count vts))
+                                         (let [v (nth vts k)
+                                               hit (loop [j 0]
+                                                     (if (< j (count s2))
+                                                       (if (if (= (nth s2 j) v) (not (ty-in? used j)) false)
+                                                         j
+                                                         (recur (+ j 1)))
+                                                       -1))]
+                                           (if (= hit -1)
+                                             (recur (+ k 1) (conj s2 v) (conj used (count s2)))
+                                             (recur (+ k 1) s2 (conj used hit))))
+                                         s2))))))
+                        slots))]
+          (into [0x7f] slots))
+        (= h ":tuple")
+        (loop [i 1 acc []] (if (< i (count t)) (recur (+ i 1) (into acc (ty-in-flight-t (nth t i)))) acc))
+        (= h ":named")
+        (loop [i 0 acc []]
+          (if (< i (count (nth t 1))) (recur (+ i 1) (into acc (ty-in-flight-t (nth (nth (nth t 1) i) 1)))) acc))
+        :else [0x7f]))
+    :else [0x7f]))
+
+(defn ty-flat-span [fl]
+  (loop [i 0 m 0]
+    (if (< i (count fl))
+      (let [e (nth fl i) s (+ (nth e 0) (nth e 1))]
+        (recur (+ i 1) (if (> s m) s m)))
+      m)))
+
+(defn ty-flat-t [t]
+  (cond
+    (= t ":long") [[0 8 ":long"]]
+    (= t ":double") [[0 8 ":double"]]
+    (= t ":boolean") [[0 1 ":boolean"]]
+    (= t ":char") [[0 4 ":char"]]
+    (= t ":keyword") [[0 4 ":keyword"]]
+    (= t ":string") [[0 4 "addr"] [4 4 "len"]]
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")
+        (if (if (= (count t) 3) (or (= (nth t 1) ":nil") (= (nth t 2) ":nil")) false)
+          (let [other (if (= (nth t 1) ":nil") (nth t 2) (nth t 1))
+                fl (ty-flat-t other)]
+            (into [[0 1 "tag"]] (loop [i 0 acc []]
+                                  (if (< i (count fl))
+                                    (let [e (nth fl i)] (recur (+ i 1) (conj acc [(+ (nth e 0) 1) (nth e 1) (nth e 2)])))
+                                    acc))))
+          (let [w (loop [i 1 m 0]
+                    (if (< i (count t))
+                      (let [s (ty-flat-span (ty-flat-t (nth t i)))] (recur (+ i 1) (if (> s m) s m)))
+                      m))]
+            [[0 1 "tag"] [1 w (ty-text t)]]))
+        (= h ":tuple")
+        (loop [i 1 off 0 acc []]
+          (if (< i (count t))
+            (let [fl (ty-flat-t (nth t i))]
+              (recur (+ i 1) (+ off (ty-flat-span fl))
+                     (into acc (loop [j 0 a2 []]
+                                 (if (< j (count fl))
+                                   (let [e (nth fl j)] (recur (+ j 1) (conj a2 [(+ (nth e 0) off) (nth e 1) (nth e 2)])))
+                                   a2)))))
+            acc))
+        (= h ":named")
+        (let [pairs (nth t 1)]
+          (loop [i 0 off 0 acc []]
+            (if (< i (count pairs))
+              (let [fl (ty-flat-t (nth (nth pairs i) 1))]
+                (recur (+ i 1) (+ off (ty-flat-span fl))
+                       (into acc (loop [j 0 a2 []]
+                                   (if (< j (count fl))
+                                     (let [e (nth fl j)] (recur (+ j 1) (conj a2 [(+ (nth e 0) off) (nth e 1) (nth e 2)])))
+                                     a2)))))
+              acc)))
+        :else [[0 4 "handle"]]))
+    :else [[0 4 "handle"]]))
+
+(defn ty-id [s] (let [t (ty-read s)] (if (nil? t) nil (ty-id-t t))))
+(defn ty-long? [id] (= id 0xF2))
+(defn ty-double? [id] (= id 0xF3))
+(defn ty-scalar? [id] (or (= id 0xF2) (= id 0xF3)))
+(defn ty-in-flight [s] (let [t (ty-read s)] (if (nil? t) nil (ty-in-flight-t t))))
+
+(defn ty-entry-get [s field]
+  (let [t (ty-read s)]
+    (if (nil? t)
+      nil
+      (cond
+        (= field "id") (ty-id-t t)
+        (= field "name") (ty-text t)
+        (= field "in-flight") (ty-in-flight-t t)
+        (= field "flat") (ty-flat-t t)
+        (= field "persistent") (cond (= t ":long") "raw below 65,536 / INT32 / LONG" :else nil)
+        (= field "tag") (if (if (vector? t) (= (nth t 0) ":or") false) 0 nil)
+        (= field "box") (cond (= t ":long") "r.bi, else vs.core/rt-lng-bits"
+                              (= t ":double") "r.bf then vs.core/num-double"
+                              :else nil)
+        (= field "unbox") (cond (= t ":long") "$i32p"
+                                (= t ":double") "FLOAT64 type key"
+                                :else nil)
+        (= field "view") nil
+        (= field "eq") nil
+        (= field "impls") (if (if (vector? t) (= (nth t 0) ":struct") false) (ty-struct-impls-get (nth t 1)) nil)   ;; U2: row 0x108's inline impls
+        :else nil))))
+
+;; ── join (§2.2, P3 §5.2's joins as types)
+(declare ty-join-t)
+
+(defn ty-join-all [ts]   ;; fold ty-join-t over a vector of terms
+  (loop [i 1 acc (nth ts 0)]
+    (if (< i (count ts)) (recur (+ i 1) (ty-join-t acc (nth ts i))) acc)))
+
+(defn ty-union-of [a b]
+  (let [ms (loop [xs [a b] acc []]
+             (if (< 0 (count xs))
+               (let [x (nth xs 0)]
+                 (recur (ty-drop xs 1)
+                        (cond
+                          (if (vector? x) (= (nth x 0) ":or") false)
+                          (loop [j 1 a2 acc]
+                            (if (< j (count x))
+                              (recur (+ j 1) (if (ty-in? a2 (nth x j)) a2 (conj a2 (nth x j))))
+                              a2))
+                          (ty-in? acc x) acc
+                          :else (conj acc x))))
+               acc))]
+    (cond
+      (= (count ms) 1) (nth ms 0)
+      (< 4 (count ms)) [":any" ":union-width"]
+      :else (into [":or"] ms))))
+
+(defn ty-join-t [a b]
+  (cond
+    (= a b) a
+    (= a ":none") b
+    (= b ":none") a
+    (if (vector? a) (= (nth a 0) ":any") false) a
+    (if (vector? b) (= (nth b 0) ":any") false) b
+    (if (vector? a) (vector? b) false)
+    (let [ha (nth a 0) hb (nth b 0)]
+      (cond
+        (or (if (= ha ":tuple") (= hb ":vec") false) (if (= ha ":vec") (= hb ":tuple") false))
+        [":vec" (ty-join-all (into (if (= ha ":tuple") (ty-drop a 1) [(nth a 1)])
+                                   (if (= hb ":tuple") (ty-drop b 1) [(nth b 1)])))]
+        (not (= ha hb)) (ty-union-of a b)
+        (or (= ha ":vec") (= ha ":list") (= ha ":seq") (= ha ":lazy") (= ha ":range")
+            (= ha ":set") (= ha ":sorted-set") (= ha ":atom") (= ha ":volatile") (= ha ":array"))
+        [ha (ty-join-t (nth a 1) (nth b 1))]
+        (or (= ha ":map") (= ha ":sorted-map"))
+        [ha (ty-join-t (nth a 1) (nth b 1)) (ty-join-t (nth a 2) (nth b 2))]
+        (= ha ":tuple")
+        (if (= (count a) (count b))
+          (loop [i 1 acc [":tuple"]]
+            (if (< i (count a)) (recur (+ i 1) (conj acc (ty-join-t (nth a i) (nth b i)))) acc))
+          [":vec" (ty-join-all (into (ty-drop a 1) (ty-drop b 1)))])
+        (= ha ":named")
+        (let [pa (nth a 1) pb (nth b 1)
+              same (if (= (count pa) (count pb))
+                     (loop [i 0]
+                       (if (< i (count pa)) (if (= (nth (nth pa i) 0) (nth (nth pb i) 0)) (recur (+ i 1)) false) true))
+                     false)]
+          (if same
+            [":named" (loop [i 0 acc []]
+                        (if (< i (count pa))
+                          (recur (+ i 1) (conj acc [(nth (nth pa i) 0)
+                                                    (ty-join-t (nth (nth pa i) 1) (nth (nth pb i) 1))]))
+                          acc))]
+            [":map" ":keyword" (ty-join-all (into (loop [i 0 acc []] (if (< i (count pa)) (recur (+ i 1) (conj acc (nth (nth pa i) 1))) acc))
+                                                  (loop [i 0 acc []] (if (< i (count pb)) (recur (+ i 1) (conj acc (nth (nth pb i) 1))) acc))))]))
+        :else (ty-union-of a b)))
+    :else (ty-union-of a b)))
+
+(defn ty-join [a b]
+  (let [ta (ty-read a) tb (ty-read b)]
+    (if (or (nil? ta) (nil? tb)) nil (ty-text (ty-join-t ta tb)))))
+
+;; ── §2.4: the prelude and the instance tables. Entries are DECLARED, not inferred (unit 6 checks them).
+;; ty-prelude types the names that have no record and no analyzable source: the tower names a user
+;; namespace's number operations reach (num-core-name's targets), the literal constructors, the kernel
+;; ports' leaves the corpus's calls reach, the runtime leaves of phase 0's bare-leaf census
+;; (census-bare-leaves-top400.txt — the callable leaves; class names, special-form heads and other
+;; non-callable leaves of that census are not callees and carry no entry), and the special callees.
+;; A scheme declares the principal arities where a leaf has several. The grammar's one cell
+;; constructor is [:atom T]: atom, ref and agent values ride it. Leaves are typed under Clojure's
+;; numbers only (§2.9).
+(def ty-prelude
+  ;; Two keys are cut from a constant that names no row (a trailing space; a space never occurs in a name): a bare
+  ;; "make-fn-value" constant keys make-fn-value/1's closure row (THE LINK's rule (3)), the core's walk takes it for a
+  ;; cid a closure can carry, and every value a closure is invoked with becomes a name fnval mints. MEASURED 2026-12-14,
+  ;; the landing of 9fdefce30cc (the first pair to carry this table, U1 step 3 143853eb217): `FATAL the core verb's walk
+  ;; took a coarse fallback: E 2017 44866 33661825 0` (reason 2, origin zipmap_o's ks), path zip_side -> items_vec ->
+  ;; pitems -> pcall1 -> apply-value-1 -> clo-invoke1 -> invoke/d1 -> make-fn-value/1 -> fnval -> clo0 -> clo-new.
+  ;; "lookup-value" names the name-to-value row and is cut the same way. "make-variadic-fn" was in the last clean pair.
+  [;; the tower: vs.core/num-* (num-arith-name, num-cmpbit-name, num-unchecked-name, num-name)
+   ["vs.core/num-add" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-sub" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-mul" "[:all [t0 t1 t2] [[:Arith :mul t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-div" "[:all [t0 t1 t2] [[:Arith :div t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-quot" "[:all [t0 t1 t2] [[:Arith :quot t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-rem" "[:all [t0 t1 t2] [[:Arith :rem t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-mod" "[:all [t0 t1 t2] [[:Arith :mod t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-max" "[:all [t0 t1 t2] [[:Arith :max t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-min" "[:all [t0 t1 t2] [[:Arith :min t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-inc" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-dec" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-addp" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-subp" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-mulp" "[:all [t0 t1 t2] [[:Arith :mul t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-incp" "[:fn [[:long] [:or :bigint :long]] [[:double] :double] [[:bigint] :bigint] [[:bigdec] :bigdec] [[:ratio] :ratio]]"]
+    ["vs.core/num-decp" "[:fn [[:long] [:or :bigint :long]] [[:double] :double] [[:bigint] :bigint] [[:bigdec] :bigdec] [[:ratio] :ratio]]"]
+    ["vs.core/num-uadd" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-usub" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-umul" "[:all [t0 t1 t2] [[:Arith :mul t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-uinc" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-udec" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-uneg" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-uadd-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-usub-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-umul-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-udiv-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-urem-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-uinc-int" "[:fn [[:long] :long]]"]
+    ["vs.core/num-udec-int" "[:fn [[:long] :long]]"]
+    ["vs.core/num-abs" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["vs.core/num-long" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-int" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-short" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-byte" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-bigint" "[:all [t0] [] [:fn [[t0] :bigint]]]"]
+    ["vs.core/num-bigdec" "[:all [t0] [] [:fn [[t0] :bigdec]]]"]
+    ["vs.core/num-numerator" "[:fn [[:ratio] :long]]"]
+    ["vs.core/num-denominator" "[:fn [[:ratio] :long]]"]
+    ["vs.core/num-rationalize" "[:all [t0] [] [:fn [[t0] [:or :bigint :ratio]]]]"]
+    ["vs.core/num-lt" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-gt" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-le" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-ge" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-equals" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-not-equals" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-band" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bor" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bxor" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bandn" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bnot" "[:fn [[:long] :long]]"]
+    ["vs.core/num-shl" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-shr" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-ushr" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bset" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bclr" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bflip" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-btest" "[:fn [[:long :long] :boolean]]"]
+    ["vs.core/num-float?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-integer?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-rational?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-pos-int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-neg-int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-nat-int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-zero?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-pos?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-neg?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-even?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-odd?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-read-string" "[:fn [[:string] [:any :eval]]]"]
+    ["vs.core/num-parse-double" "[:fn [[:string] [:or :double :nil]]]"]
+    ;; the literal constructors and kernel-port leaves
+    ["vs.core/rt-lng-bits" "[:fn [[:long] :long]]"]
+    ["vs.core/rt-dbl-bits" "[:fn [[:long] :double]]"]
+    ["vs.core/rt-vcount" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]
+    ;; the special callees
+    ["eval" "[:any :eval]"]
+    ["load-string" "[:any :eval]"]
+    ["apply" "[:any :apply-unknown]"]
+    ["with-redefs-fn" "[:all [t0 t1] [] [:fn [[[:map :keyword t0] [:fn [[] t1]]] t1]]]"]
+    ;; the runtime leaves (program_runtime / core), as the corpus's calls reach them
+    ["values-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["values-not-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    [(subs "lookup-value " 0 12) "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
+    ["throw-error" "[:all [t0] [] [:fn [[t0] :none]]]"]
+    ["prog-h-throwable" "[:all [t0] [] [:fn [[t0] :none]]]"]
+    ["js-nth" "[:all [t0 t1] [] [:fn [[t0 :long] t1]]]"]
+    ["js-length" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["scope-form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["seq-to-map-for-destructuring" "[:all [t0 t1] [[:Seqable t0 [:tuple :keyword t1]]] [:fn [[t0] [:map :keyword t1]]]]"]
+    [(subs "make-fn-value " 0 13) "[:all [t0] [] [:fn [[t0] t0]]]"]   ;; never the bare text: backend.vs d-emit-spread's docstring
+    ["make-variadic-fn" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["try-runtime" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["seq-rest" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["binary-ubyte" "[:all [t0] [] [:fn [[t0 :long] :long]]]"]
+    ["binary?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["number-negative?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["strict-equal?" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["reader-array?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["js-array?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["less-than" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["less-or-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["greater-than" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["greater-or-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["wasm-call" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["wasm-memory-of" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["wasm-memory-read-s32" "[:fn [[:long] :long]]"]
+    ;; core leaves: collections and sequences
+    ["str" "[:all [t0] [] [:fn [[& t0] :string]]]"]
+    ["nth" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[t0 :long] t1] [[t0 :long t2] t2]]]"]
+    ["get" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
+    ["first" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil t1]]]]"]
+    ["rest" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["next" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil [:seq t1]]]]]"]
+    ["seq" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil [:seq t1]]]]]"]
+    ["count" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]
+    ["vs.core/char-count" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]   ;; (count x) in a user namespace compiles to this name
+    ["vs.core/rt-supersede" "[:all [t0 t1] [] [:fn [[t0 t1] t1]]]"]   ;; the analyzer's last-use free around a recur argument: answers new
+    [(subs "vs.core/rt-drop-own " 0 19) "[:all [t0] [] [:fn [[t0] :nil]]]"]   ;; the analyzer's last-use free of a collection local: answers nil
+    ["cons" "[:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:seq [:or t0 t2]]]]]"]
+    ["conj" "[:all [t0 t1 t2] [[:Conj t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["assoc" "[:all [t0 t1 t2 t3] [[:Assoc t0 t1 t2 t3]] [:fn [[t0 t1 t2] t3]]]"]
+    ["dissoc" "[:all [t0 t1 t2] [[:Dissoc t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["disj" "[:all [t0 t1] [] [:fn [[[:set t0] t0] [:set t0]]]]"]
+    ["contains?" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["keys" "[:all [t0 t1 t2] [[:Seqable t0 [:tuple t1 t2]]] [:fn [[t0] [:seq t1]]]]"]
+    ["vals" "[:all [t0 t1 t2] [[:Seqable t0 [:tuple t1 t2]]] [:fn [[t0] [:seq t2]]]]"]
+    ["key" "[:all [t0 t1] [] [:fn [[[:tuple t0 t1]] t0]]]"]
+    ["val" "[:all [t0 t1] [] [:fn [[[:tuple t0 t1]] t1]]]"]
+    ["find" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] [:or :nil [:tuple t1 t2]]]]]"]
+    ["select-keys" "[:all [t0 t1 t2] [] [:fn [[[:map t0 t1] [:vec t0]] [:map t0 t1]]]]"]
+    ["get-in" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 [:vec t1]] t2] [[t0 [:vec t1] t2] t2]]]"]
+    ["assoc-in" "[:all [t0 t1] [] [:fn [[t0 [:vec :keyword] t1] t0]]]"]
+    ["update" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1 [:fn [[t2] t2]] & t2] t0]]]"]
+    ["update-in" "[:all [t0 t1] [] [:fn [[t0 [:vec :keyword] [:fn [[t1] t1]] & t1] t0]]]"]
+    ["map" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:seq t2]]]]"]
+    ["mapv" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:vec t2]]]]"]
+    ["map-indexed" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[:long t1] t2]] t0] [:seq t2]]]]"]
+    ["filter" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:seq t1]]]]"]
+    ["filterv" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:vec t1]]]]"]
+    ["remove" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:seq t1]]]]"]
+    ["keep" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] [:or :nil t2]]] t0] [:seq t2]]]]"]
+    ["keep-indexed" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[:long t1] [:or :nil t2]]] t0] [:seq t2]]]]"]
+    ["mapcat" "[:all [t0 t1 t2 t3] [[:Seqable t0 t1] [:Seqable t2 t3]] [:fn [[[:fn [[t1] t2]] t0] [:seq t3]]]]"]
+    ["reduce" "[:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[[:fn [[t0 t2] t0]] t0 t1] t0] [[[:fn [[t0 t2] t0]] t1] t0]]]"]
+    ["reduce-kv" "[:all [t0 t1 t2 t3] [[:Seqable t1 [:tuple t2 t3]]] [:fn [[[:fn [[t0 t2 t3] t0]] t0 t1] t0]]]"]
+    ["into" "[:all [t0 t1 t2 t3] [[:Conj t0 t2 t3] [:Seqable t1 t2]] [:fn [[t0 t1] t3]]]"]
+    ["vec" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:vec t1]]]]"]
+    ["vector" "[:all [t0] [] [:fn [[& t0] [:vec t0]]]]"]
+    ["list" "[:all [t0] [] [:fn [[& t0] [:list t0]]]]"]
+    ["set" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:set t1]]]]"]
+    ["hash-map" "[:all [t0 t1] [] [:fn [[& [:or t0 t1]] [:map t0 t1]]]]"]
+    ["array-map" "[:all [t0 t1] [] [:fn [[& [:or t0 t1]] [:map t0 t1]]]]"]
+    ["sorted-map" "[:all [t0 t1] [] [:fn [[& [:or t0 t1]] [:sorted-map t0 t1]]]]"]
+    ["zipmap" "[:all [t0 t1 t2 t3] [[:Seqable t0 t1] [:Seqable t2 t3]] [:fn [[t0 t2] [:map t1 t3]]]]"]
+    ["merge" "[:all [t0 t1] [] [:fn [[[:map t0 t1] & [:map t0 t1]] [:map t0 t1]]]]"]
+    ["peek" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil t1]]]]"]
+    ["pop" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["empty" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["reverse" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["sort" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["sort-by" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:seq t1]]]]"]
+    ["concat" "[:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t2 t1]] [:fn [[t0 & t2] [:lazy t1]]]]"]
+    ["take" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:long t0] [:seq t1]]]]"]
+    ["drop" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:long t0] [:seq t1]]]]"]
+    ["take-while" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:seq t1]]]]"]
+    ["drop-while" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:seq t1]]]]"]
+    ["take-nth" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:long t0] [:seq t1]]]]"]
+    ["partition-all" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:long t0] [:seq [:vec t1]]]]]"]
+    ["dedupe" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["distinct" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["interleave" "[:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t2 t1]] [:fn [[t0 & t2] [:seq t1]]]]"]
+    ["group-by" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:map t2 [:vec t1]]]]]"]
+    ["some" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:or :nil t2]]]]"]
+    ["every?" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] :boolean]]]"]
+    ["not-any?" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] :boolean]]]"]
+    ["empty?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["not-empty" "[:all [t0] [] [:fn [[t0] [:or :nil t0]]]]"]
+    ["range" "[:fn [[] [:range :long]] [[:long] [:range :long]] [[:long :long] [:range :long]] [[:long :long :long] [:range :long]]]"]
+    ["repeat" "[:all [t0] [] [:fn [[t0] [:lazy t0]] [[:long t0] [:seq t0]]]]"]
+    ["repeatedly" "[:all [t0] [] [:fn [[[:fn [[] t0]]] [:lazy t0]] [[:long [:fn [[] t0]]] [:seq t0]]]]"]
+    ["iterate" "[:all [t0] [] [:fn [[[:fn [[t0] t0]] t0] [:lazy t0]]]]"]
+    ["lazy-seq" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:lazy t1]]]]"]
+    ["sequence" "[:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:seq t2]]]]"]
+    ["transduce" "[:all [t0 t1 t2 t3] [[:Seqable t1 t2]] [:fn [[t0 [:fn [[t3 t2] t3]] t3 t1] t3]]]"]
+    ["comp" "[:all [t0 t1 t2] [] [:fn [[[:fn [[t0] t1]] [:fn [[t2] t0]]] [:fn [[t2] t1]]]]]"]
+    ["identity" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["constantly" "[:all [t0 t1] [] [:fn [[t0] [:fn [[& t1] t0]]]]]"]
+    ;; core leaves: predicates and tests
+    ["nil?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["some?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["boolean?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["string?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["keyword?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["symbol?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["number?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["integer?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["float?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["double?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["char?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vector?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["list?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["seq?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["map?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["set?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["fn?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["coll?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["sequential?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["associative?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["counted?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["indexed?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["true?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["false?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["NaN?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["satisfies?" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["identical?" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["not" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["=" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["not=" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["<" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    [">" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["<=" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    [">=" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["==" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["compare" "[:all [t0 t1] [] [:fn [[t0 t1] :long]]]"]
+    ;; core leaves: numbers as bare names (a marked namespace's own arithmetic is the tower's;
+    ;; these declare the same :Arith schemes for the bare names the corpus's walk meets)
+    ["+" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["-" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["*" "[:all [t0 t1 t2] [[:Arith :mul t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["/" "[:all [t0 t1 t2] [[:Arith :div t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["inc" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["dec" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["quot" "[:all [t0 t1 t2] [[:Arith :quot t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["rem" "[:all [t0 t1 t2] [[:Arith :rem t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["mod" "[:all [t0 t1 t2] [[:Arith :mod t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["max" "[:all [t0 t1 t2] [[:Arith :max t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["min" "[:all [t0 t1 t2] [[:Arith :min t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["abs" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["zero?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["pos?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["neg?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["even?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["odd?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["long" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["int" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["byte" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["char" "[:all [t0] [] [:fn [[t0] :char]]]"]
+    ["double" "[:all [t0] [] [:fn [[t0] :double]]]"]
+    ["bigint" "[:all [t0] [] [:fn [[t0] :bigint]]]"]
+    ["bigdec" "[:all [t0] [] [:fn [[t0] :bigdec]]]"]
+    ["bit-and" "[:fn [[:long :long] :long]]"]
+    ["bit-or" "[:fn [[:long :long] :long]]"]
+    ["bit-xor" "[:fn [[:long :long] :long]]"]
+    ["bit-not" "[:fn [[:long] :long]]"]
+    ["bit-shift-left" "[:fn [[:long :long] :long]]"]
+    ["bit-shift-right" "[:fn [[:long :long] :long]]"]
+    ["unsigned-bit-shift-right" "[:fn [[:long :long] :long]]"]
+    ;; core leaves: strings, names, misc
+    ["subs" "[:fn [[:string :long] :string] [[:string :long :long] :string]]"]
+    ["subvec" "[:all [t0] [] [:fn [[[:vec t0] :long] [:vec t0]] [[[:vec t0] :long :long] [:vec t0]]]]"]
+    ["keyword" "[:fn [[:string] :keyword] [[:symbol] :keyword] [[:string :string] :keyword]]"]
+    ["symbol" "[:fn [[:string] :symbol] [[:string :string] :symbol]]"]
+    ["name" "[:all [t0] [] [:fn [[t0] :string]]]"]
+    ["namespace" "[:all [t0] [] [:fn [[t0] [:or :nil :string]]]]"]
+    ["meta" "[:all [t0 t1] [] [:fn [[t0] [:or :nil [:map :keyword t1]]]]]"]
+    ["with-meta" "[:all [t0 t1] [] [:fn [[t0 [:map :keyword t1]] t0]]]"]
+    ["vary-meta" "[:all [t0 t1] [] [:fn [[t0 [:fn [[t1] t1]] & t1] t0]]]"]
+    ["type" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["class" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["resolve" "[:all [t0] [] [:fn [[t0] :var]]]"]
+    ["ns-name" "[:all [t0] [] [:fn [[t0] :symbol]]]"]
+    ["require" "[:all [t0] [] [:fn [[& t0] :nil]]]"]
+    ["ex-info" "[:all [t0 t1] [] [:fn [[:string [:map :keyword t0]] t1]]]"]
+    ["throw" "[:all [t0] [] [:fn [[t0] :none]]]"]
+    ["pr-str" "[:all [t0] [] [:fn [[& t0] :string]]]"]
+    ["print-str" "[:all [t0] [] [:fn [[& t0] :string]]]"]
+    ["println" "[:all [t0] [] [:fn [[& t0] :nil]]]"]
+    ["parse-long" "[:fn [[:string] [:or :long :nil]]]"]
+    ["parse-double" "[:fn [[:string] [:or :double :nil]]]"]
+    ["split-lines" "[:fn [[:string] [:vec :string]]]"]
+    ["kind" "[:all [t0] [] [:fn [[t0] :keyword]]]"]
+    ["hash" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ;; core leaves: cells (the grammar's one cell constructor is [:atom T])
+    ["atom" "[:all [t0] [] [:fn [[t0] [:atom t0]]]]"]
+    ["deref" "[:all [t0] [] [:fn [[[:atom t0]] t0]]]"]
+    ["reset!" "[:all [t0] [] [:fn [[[:atom t0] t0] t0]]]"]
+    ["swap!" "[:all [t0 t1] [] [:fn [[[:atom t0] [:fn [[t0 & t1] t0]] & t1] t0]]]"]
+    ["compare-and-set!" "[:all [t0] [] [:fn [[[:atom t0] t0 t0] :boolean]]]"]
+    ["volatile!" "[:all [t0] [] [:fn [[t0] [:volatile t0]]]]"]
+    ["vreset!" "[:all [t0] [] [:fn [[[:volatile t0] t0] t0]]]"]
+    ["ref" "[:all [t0] [] [:fn [[t0] [:atom t0]]]]"]
+    ["agent" "[:all [t0] [] [:fn [[t0] [:atom t0]]]]"]
+    ["future" "[:all [t0 t1] [] [:fn [[[:fn [[] t0]]] t1]]]"]
+    ["promise" "[:all [t0] [] [:fn [[] t0]]]"]
+    ["delay" "[:all [t0 t1] [] [:fn [[[:fn [[] t0]]] t1]]]"]
+    ;; core leaves: transients and arrays ride Any (no transient or array type in the grammar's
+    ;; table rows beyond [:array T], whose values the corpus builds only through aget/aset)
+    ["transient" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["persistent!" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["conj!" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["assoc!" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["dissoc!" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["alength" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["aget" "[:all [t0 t1] [] [:fn [[t0 :long] t1]]]"]
+    ["aset" "[:all [t0 t1] [] [:fn [[t0 :long t1] t1]]]"]
+    ["byte-array" "[:all [t0] [] [:fn [[t0] [:array :long]]]]"]
+    ["object-array" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array t1]]]]"]
+    ["toArray" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array t1]]]]"]
+    ["length" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["charCodeAt" "[:fn [[:string :long] :long]]"]
+    ["substring-from" "[:fn [[:string :long] :string]]"]
+    ["startsWith" "[:fn [[:string :string] :boolean]]"]
+    ["indexOf" "[:fn [[:string :string] :long]]"]
+    ["lastIndexOf" "[:fn [[:string :string] :long]]"]
+    ["toString" "[:all [t0] [] [:fn [[t0] :string]]]"]
+    ["getName" "[:all [t0] [] [:fn [[t0] :string]]]"]
+    ["reduced" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["reduced?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["unreduced" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["ensure-reduced" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["validator" "[:all [t0 t1] [] [:fn [[t0] [:or :nil [:fn [[t1] :boolean]]]]]]"]])
+
+(def ty-prelude-parsed (atom nil))
+
+(defn ty-prelude-scheme [name]   ;; §2.4: the prelude, parsed once on first use; answers the scheme text or nil
+  (let [m (deref ty-prelude-parsed)]
+    (if m
+      (get m name)
+      (let [built (loop [i 0 acc {}]
+                    (if (< i (count ty-prelude))
+                      (let [row (nth ty-prelude i)] (recur (+ i 1) (assoc acc (nth row 0) (nth row 1))))
+                      acc))]
+        (reset! ty-prelude-parsed built)
+        (get built name)))))
+
+;; ty-instances: one table per predicate, as text rows. A row is a vector of canonical texts whose
+;; first text is the predicate's name; the rest are the predicate's arguments in order, inputs as
+;; patterns (a var in a pattern binds), the last text the output where the predicate has one.
+;; :Arith rows are [":Arith" op in in out]. The unary ops (inc dec neg) carry no :Arith rows:
+;; their schemes ride [:Num t] with the identity fn type, which is exact on every number ground.
+;; unions distribute over them at solve time (§2.4), and a ground input with no row gives
+;; [:any [:no-instance :Num "<T>"]]. :Counted rows are the member shapes (a pattern var over a
+;; variadic constructor — [:tuple t], [:named t] — means any tuple / any named, the var binding the
+;; join of its elements / field types, the same convention :Seqable's named row uses). :Get on a
+;; :named with a literal key, and :Assoc / :Dissoc with a literal key on a :named, are structural
+;; (the solver reads the fields); their non-named rows are here. :Join has no rows: its output is
+;; ty-join itself (§2.4).
+(def ty-instances
+  [;; :Arith — Clojure's numbers only (§2.4, P3 §5.1). add / sub / mul:
+   [":Arith" ":add" ":long" ":long" ":long"]
+   [":Arith" ":add" ":double" ":double" ":double"]
+   [":Arith" ":add" ":long" ":double" ":double"]
+   [":Arith" ":add" ":double" ":long" ":double"]
+   [":Arith" ":add" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":add" ":bigint" ":long" ":bigint"]
+   [":Arith" ":add" ":long" ":bigint" ":bigint"]
+   [":Arith" ":add" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":add" ":bigdec" ":long" ":bigdec"]
+   [":Arith" ":add" ":long" ":bigdec" ":bigdec"]
+   [":Arith" ":add" ":bigdec" ":double" ":bigdec"]
+   [":Arith" ":add" ":double" ":bigdec" ":bigdec"]
+   [":Arith" ":add" ":bigdec" ":bigint" ":bigdec"]
+   [":Arith" ":add" ":bigint" ":bigdec" ":bigdec"]
+   [":Arith" ":add" ":ratio" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":ratio" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":long" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":ratio" ":double" ":double"]
+   [":Arith" ":add" ":double" ":ratio" ":double"]
+   [":Arith" ":add" ":bigint" ":double" ":double"]
+   [":Arith" ":add" ":double" ":bigint" ":double"]
+   [":Arith" ":sub" ":long" ":long" ":long"]
+   [":Arith" ":sub" ":double" ":double" ":double"]
+   [":Arith" ":sub" ":long" ":double" ":double"]
+   [":Arith" ":sub" ":double" ":long" ":double"]
+   [":Arith" ":sub" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":sub" ":bigint" ":long" ":bigint"]
+   [":Arith" ":sub" ":long" ":bigint" ":bigint"]
+   [":Arith" ":sub" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":sub" ":bigdec" ":long" ":bigdec"]
+   [":Arith" ":sub" ":long" ":bigdec" ":bigdec"]
+   [":Arith" ":sub" ":bigdec" ":double" ":bigdec"]
+   [":Arith" ":sub" ":double" ":bigdec" ":bigdec"]
+   [":Arith" ":sub" ":bigdec" ":bigint" ":bigdec"]
+   [":Arith" ":sub" ":bigint" ":bigdec" ":bigdec"]
+   [":Arith" ":sub" ":ratio" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":ratio" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":long" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":ratio" ":double" ":double"]
+   [":Arith" ":sub" ":double" ":ratio" ":double"]
+   [":Arith" ":sub" ":bigint" ":double" ":double"]
+   [":Arith" ":sub" ":double" ":bigint" ":double"]
+   [":Arith" ":mul" ":long" ":long" ":long"]
+   [":Arith" ":mul" ":double" ":double" ":double"]
+   [":Arith" ":mul" ":long" ":double" ":double"]
+   [":Arith" ":mul" ":double" ":long" ":double"]
+   [":Arith" ":mul" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":mul" ":bigint" ":long" ":bigint"]
+   [":Arith" ":mul" ":long" ":bigint" ":bigint"]
+   [":Arith" ":mul" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":mul" ":bigdec" ":long" ":bigdec"]
+   [":Arith" ":mul" ":long" ":bigdec" ":bigdec"]
+   [":Arith" ":mul" ":bigdec" ":double" ":bigdec"]
+   [":Arith" ":mul" ":double" ":bigdec" ":bigdec"]
+   [":Arith" ":mul" ":bigdec" ":bigint" ":bigdec"]
+   [":Arith" ":mul" ":bigint" ":bigdec" ":bigdec"]
+   [":Arith" ":mul" ":ratio" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":ratio" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":long" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":ratio" ":double" ":double"]
+   [":Arith" ":mul" ":double" ":ratio" ":double"]
+   [":Arith" ":mul" ":bigint" ":double" ":double"]
+   [":Arith" ":mul" ":double" ":bigint" ":double"]
+   ;; div: of longs, the one value-dependent result (§3a)
+   [":Arith" ":div" ":long" ":long" "[:or :long :ratio]"]
+   [":Arith" ":div" ":double" ":double" ":double"]
+   [":Arith" ":div" ":long" ":double" ":double"]
+   [":Arith" ":div" ":double" ":long" ":double"]
+   [":Arith" ":div" ":bigint" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":bigint" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":long" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":div" ":bigdec" ":long" ":bigdec"]
+   [":Arith" ":div" ":long" ":bigdec" ":bigdec"]
+   [":Arith" ":div" ":ratio" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":ratio" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":long" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":ratio" ":double" ":double"]
+   [":Arith" ":div" ":double" ":ratio" ":double"]
+   ;; quot / rem / mod: :long of longs, :double if either operand is a double (§2.4)
+   [":Arith" ":quot" ":long" ":long" ":long"]
+   [":Arith" ":quot" ":double" ":double" ":double"]
+   [":Arith" ":quot" ":long" ":double" ":double"]
+   [":Arith" ":quot" ":double" ":long" ":double"]
+   [":Arith" ":quot" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":quot" ":bigint" ":long" ":bigint"]
+   [":Arith" ":quot" ":long" ":bigint" ":bigint"]
+   [":Arith" ":rem" ":long" ":long" ":long"]
+   [":Arith" ":rem" ":double" ":double" ":double"]
+   [":Arith" ":rem" ":long" ":double" ":double"]
+   [":Arith" ":rem" ":double" ":long" ":double"]
+   [":Arith" ":rem" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":rem" ":bigint" ":long" ":bigint"]
+   [":Arith" ":rem" ":long" ":bigint" ":bigint"]
+   [":Arith" ":mod" ":long" ":long" ":long"]
+   [":Arith" ":mod" ":double" ":double" ":double"]
+   [":Arith" ":mod" ":long" ":double" ":double"]
+   [":Arith" ":mod" ":double" ":long" ":double"]
+   [":Arith" ":mod" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":mod" ":bigint" ":long" ":bigint"]
+   [":Arith" ":mod" ":long" ":bigint" ":bigint"]
+   ;; max / min: the answer is one of the operands — same types give that type,
+   ;; different ground types give their union (the :long / :double row is §2.4's)
+   [":Arith" ":max" ":long" ":long" ":long"]
+   [":Arith" ":max" ":double" ":double" ":double"]
+   [":Arith" ":max" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":max" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":max" ":ratio" ":ratio" ":ratio"]
+   [":Arith" ":max" ":long" ":double" "[:or :double :long]"]
+   [":Arith" ":max" ":double" ":long" "[:or :double :long]"]
+   [":Arith" ":max" ":long" ":bigint" "[:or :bigint :long]"]
+   [":Arith" ":max" ":bigint" ":long" "[:or :bigint :long]"]
+   [":Arith" ":max" ":long" ":bigdec" "[:or :bigdec :long]"]
+   [":Arith" ":max" ":bigdec" ":long" "[:or :bigdec :long]"]
+   [":Arith" ":max" ":long" ":ratio" "[:or :long :ratio]"]
+   [":Arith" ":max" ":ratio" ":long" "[:or :long :ratio]"]
+   [":Arith" ":max" ":double" ":bigint" "[:or :bigint :double]"]
+   [":Arith" ":max" ":bigint" ":double" "[:or :bigint :double]"]
+   [":Arith" ":max" ":double" ":bigdec" "[:or :bigdec :double]"]
+   [":Arith" ":max" ":bigdec" ":double" "[:or :bigdec :double]"]
+   [":Arith" ":max" ":double" ":ratio" "[:or :double :ratio]"]
+   [":Arith" ":max" ":ratio" ":double" "[:or :double :ratio]"]
+   [":Arith" ":max" ":bigint" ":bigdec" "[:or :bigdec :bigint]"]
+   [":Arith" ":max" ":bigdec" ":bigint" "[:or :bigdec :bigint]"]
+   [":Arith" ":max" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":max" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":max" ":bigdec" ":ratio" "[:or :bigdec :ratio]"]
+   [":Arith" ":max" ":ratio" ":bigdec" "[:or :bigdec :ratio]"]
+   [":Arith" ":min" ":long" ":long" ":long"]
+   [":Arith" ":min" ":double" ":double" ":double"]
+   [":Arith" ":min" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":min" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":min" ":ratio" ":ratio" ":ratio"]
+   [":Arith" ":min" ":long" ":double" "[:or :double :long]"]
+   [":Arith" ":min" ":double" ":long" "[:or :double :long]"]
+   [":Arith" ":min" ":long" ":bigint" "[:or :bigint :long]"]
+   [":Arith" ":min" ":bigint" ":long" "[:or :bigint :long]"]
+   [":Arith" ":min" ":long" ":bigdec" "[:or :bigdec :long]"]
+   [":Arith" ":min" ":bigdec" ":long" "[:or :bigdec :long]"]
+   [":Arith" ":min" ":long" ":ratio" "[:or :long :ratio]"]
+   [":Arith" ":min" ":ratio" ":long" "[:or :long :ratio]"]
+   [":Arith" ":min" ":double" ":bigint" "[:or :bigint :double]"]
+   [":Arith" ":min" ":bigint" ":double" "[:or :bigint :double]"]
+   [":Arith" ":min" ":double" ":bigdec" "[:or :bigdec :double]"]
+   [":Arith" ":min" ":bigdec" ":double" "[:or :bigdec :double]"]
+   [":Arith" ":min" ":double" ":ratio" "[:or :double :ratio]"]
+   [":Arith" ":min" ":ratio" ":double" "[:or :double :ratio]"]
+   [":Arith" ":min" ":bigint" ":bigdec" "[:or :bigdec :bigint]"]
+   [":Arith" ":min" ":bigdec" ":bigint" "[:or :bigdec :bigint]"]
+   [":Arith" ":min" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":min" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":min" ":bigdec" ":ratio" "[:or :bigdec :ratio]"]
+   [":Arith" ":min" ":ratio" ":bigdec" "[:or :bigdec :ratio]"]
+   ;; inc / dec / neg (unary)
+   ;; :Num
+   [":Num" ":long"]
+   [":Num" ":double"]
+   [":Num" ":bigint"]
+   [":Num" ":bigdec"]
+   [":Num" ":ratio"]
+   ;; :Counted — :nil, every collection constructor, :string, :tuple, :named (§2.4)
+   [":Counted" ":nil"]
+   [":Counted" ":string"]
+   [":Counted" "[:vec t0]"]
+   [":Counted" "[:list t0]"]
+   [":Counted" "[:seq t0]"]
+   [":Counted" "[:lazy t0]"]
+   [":Counted" "[:range t0]"]
+   [":Counted" "[:set t0]"]
+   [":Counted" "[:sorted-set t0]"]
+   [":Counted" "[:map t0 t1]"]
+   [":Counted" "[:sorted-map t0 t1]"]
+   [":Counted" "[:tuple t0]"]
+   [":Counted" "[:named t0]"]
+   [":Counted" "[:array t0]"]
+   ;; :Seqable — [pred in-pattern element]
+   [":Seqable" "[:vec t0]" "t0"]
+   [":Seqable" "[:list t0]" "t0"]
+   [":Seqable" "[:seq t0]" "t0"]
+   [":Seqable" "[:lazy t0]" "t0"]
+   [":Seqable" "[:set t0]" "t0"]
+   [":Seqable" "[:sorted-set t0]" "t0"]
+   [":Seqable" "[:range t0]" "t0"]
+   [":Seqable" "[:array t0]" "t0"]
+   [":Seqable" "[:map t0 t1]" "[:tuple t0 t1]"]
+   [":Seqable" "[:sorted-map t0 t1]" "[:tuple t0 t1]"]
+   [":Seqable" "[:named t0]" "[:tuple :keyword t0]"]
+   [":Seqable" ":string" ":char"]
+   [":Seqable" ":nil" ":none"]
+   ;; :Reducible — the fold's element, as :Seqable's rows
+   [":Reducible" "[:vec t0]" "t0"]
+   [":Reducible" "[:list t0]" "t0"]
+   [":Reducible" "[:seq t0]" "t0"]
+   [":Reducible" "[:lazy t0]" "t0"]
+   [":Reducible" "[:set t0]" "t0"]
+   [":Reducible" "[:sorted-set t0]" "t0"]
+   [":Reducible" "[:range t0]" "t0"]
+   [":Reducible" "[:array t0]" "t0"]
+   [":Reducible" "[:map t0 t1]" "[:tuple t0 t1]"]
+   [":Reducible" "[:sorted-map t0 t1]" "[:tuple t0 t1]"]
+   [":Reducible" "[:named t0]" "[:tuple :keyword t0]"]
+   [":Reducible" ":string" ":char"]
+   [":Reducible" ":nil" ":none"]
+   ;; :Associative — [pred coll key val]
+   [":Associative" "[:map t0 t1]" "t0" "t1"]
+   [":Associative" "[:sorted-map t0 t1]" "t0" "t1"]
+   [":Associative" "[:named t0]" ":keyword" "t0"]
+   [":Associative" "[:vec t0]" ":long" "t0"]
+   [":Associative" ":nil" "t0" "t1"]
+   ;; :Conj — [pred coll-pattern x-pattern out]; an :or over substituted patterns in the
+   ;; output is finished by ty-join at solve time (§2.4's e⊔x)
+   [":Conj" "[:vec t0]" "t1" "[:vec [:or t0 t1]]"]
+   [":Conj" "[:list t0]" "t1" "[:list [:or t0 t1]]"]
+   [":Conj" "[:set t0]" "t1" "[:set [:or t0 t1]]"]
+   [":Conj" "[:sorted-set t0]" "t1" "[:sorted-set [:or t0 t1]]"]
+   [":Conj" "[:tuple t0]" "t1" "[:vec [:or t0 t1]]"]
+   [":Conj" ":nil" "t0" "[:list t0]"]
+   [":Conj" "[:map t0 t1]" "[:tuple t2 t3]" "[:map [:or t0 t2] [:or t1 t3]]"]
+   [":Conj" "[:seq t0]" "t1" "[:list [:or t0 t1]]"]
+   [":Conj" "[:lazy t0]" "t1" "[:list [:or t0 t1]]"]
+   ;; :Get — [pred coll-pattern key-pattern out]; the :named literal-key cases are structural
+   [":Get" "[:map t0 t1]" "t2" "[:or :nil t1]"]
+   [":Get" "[:sorted-map t0 t1]" "t2" "[:or :nil t1]"]
+   [":Get" "[:vec t0]" ":long" "[:or :nil t0]"]
+   [":Get" "[:tuple t0]" ":long" "[:or :nil t0]"]
+   [":Get" "[:array t0]" ":long" "[:or :nil t0]"]
+   [":Get" "[:set t0]" "t1" "[:or :nil t0]"]
+   [":Get" "[:sorted-set t0]" "t1" "[:or :nil t0]"]
+   [":Get" ":nil" "t0" ":nil"]
+   [":Get" ":string" ":long" "[:or :char :nil]"]
+   ;; :Assoc — [pred coll-pattern key-pattern val-pattern out]; :named literal-key is structural
+   [":Assoc" "[:map t0 t1]" "t2" "t3" "[:map [:or t0 t2] [:or t1 t3]]"]
+   [":Assoc" "[:sorted-map t0 t1]" "t2" "t3" "[:sorted-map [:or t0 t2] [:or t1 t3]]"]
+   [":Assoc" "[:vec t0]" ":long" "t1" "[:vec [:or t0 t1]]"]
+   [":Assoc" "[:tuple t0]" ":long" "t1" "[:vec [:or t0 t1]]"]
+   [":Assoc" ":nil" "t0" "t1" "[:map t0 t1]"]
+   ;; :Dissoc — [pred coll-pattern key-pattern out]
+   [":Dissoc" "[:map t0 t1]" "t2" "[:map t0 t1]"]
+   [":Dissoc" "[:sorted-map t0 t1]" "t2" "[:sorted-map t0 t1]"]
+   [":Dissoc" ":nil" "t0" ":nil"]])
+
+;; ── §2.3: the session environment — the contracts first (the coordinator's
+;; order, 2026-12-11 11:05 PM ET): units 2, 4 and 5 build against ty-summary
+;; and ty-slot-types now, so their §6 signatures land before step 4's
+;; inference fills them. The env holds no summary and no root has been
+;; inferred, so both answer nil for every name — nil reads as Any (§2),
+;; which is a correct answer. Steps 4–5 fill them in place.
+(def ty-env (atom {}))   ;; §2.3: name → {:text <solution> :cs <constraint set> :src :session|:installed}
+;; (unit 1's speed pass also keeps on a session entry: :term, the summary as ty-read would give it, so a caller reads no
+;; text; :v, the entry's version (ty-ver at its write); :deps, name → the version each callee's entry had when this text
+;; was solved (0: no entry), and :nf, the fresh variables that solve took — what ty-close! needs to leave the text alone)
+(def ty-ver (atom 0))   ;; bumped by every write of ty-env; an entry carries the value at its write
+(def ty-frames (atom {}))   ;; name → {arity → [one text per slot]}: the frame facts of the last root inferred
+(defn ty-summary [name]   ;; §2.3/§6: the env's current text for a qualified name, or nil (units 2 and 4 read this)
+  (:text (get @ty-env name)))
+;; ── U2 step 4 (THE TYPED ENTRY, §2.2 (c)): the signatures of a definition's typed instances, from its summary. One fixed
+;; arm of at most 8 params; a param or result :long / :double keeps its scalar, a Num class variable (under :Num or :Arith)
+;; is long in one instance and double in the other, anything else is "any"; an instance with no scalar at all is dropped.
+;; [] when the summary is nil, the scheme is not one fixed arm, or the name is defined twice / rebindable.
+(defn ty-typed-scalar-name [t] (cond (= t ":long") "long" (= t ":double") "double" :else nil))
+(defn ty-typed-num-vars [preds]
+  (reduce (fn [acc p]
+            (if (if (vector? p) (or (= (nth p 0) ":Num") (= (nth p 0) ":Arith")) false)
+              (reduce (fn [a x] (if (if (string? x) (ty-var? x) false) (conj a x) a)) acc (ty-drop p 1))
+              acc))
+          #{} preds))
+(defn ty-typed-any-scalar? [sig]
+  (if (not= (nth sig 1) "any")
+    true
+    (loop [i 0] (if (< i (count (nth sig 0))) (if (not= (nth (nth sig 0) i) "any") true (recur (+ i 1))) false))))
+(declare ty-entry-term)
+(defn ty-typed-sigs [qn]
+  (let [t (let [e (get (deref ty-env) qn)] (if (nil? e) nil (if (nil? (:text e)) nil (ty-entry-term e))))
+        sch (if (vector? t) (= (nth t 0) ":all") false)
+        body (if sch (nth t 3) t)
+        nv (if sch (ty-typed-num-vars (nth t 2)) #{})
+        ;; "not compiled in THE SESSION" (U2 §2.2 (c); C, out/u2.md 2026-12-12 1:57 AM ET): the session under exec, ses_open's
+        ;; 01 "ils" Var (boot.vs ses_open), the condition THE INLINER refuses on — not the minting session, not ses_flavor
+        out-of-session (not (vs.wasm.backend/__vs-session-exec?))]
+    (if (or (not out-of-session)
+            (not (ty-name-in? (deref ty-fn-init-names) qn))   ;; the init a `(fn …)` form (ty-fn-init-note!)
+            (not (vector? body)) (not= (nth body 0) ":fn") (not= (count body) 2)
+            (ty-name-in? (deref ty-def-multi) qn) (ty-name-in? (deref ty-rebind-names) qn))
+      []
+      (let [arm (nth body 1) ps (nth arm 0) rst (nth arm 1) r (nth arm 2)]
+        (if (or (some? rst) (> (count ps) 8))
+          []
+          (let [inst (fn [v] (let [nm (fn [x] (if (contains? nv x) v (let [s (ty-typed-scalar-name x)] (if (nil? s) "any" s))))]
+                               [(mapv nm ps) (nm r)]))
+                uses (or (contains? nv r) (loop [i 0] (if (< i (count ps)) (if (contains? nv (nth ps i)) true (recur (+ i 1))) false)))
+                sigs (if uses [(inst "long") (inst "double")] [(inst nil)])]
+            (reduce (fn [acc s] (if (ty-typed-any-scalar? s) (conj acc s) acc)) [] sigs)))))))
+;; installed by vs.jit-wasm (w5-typed-sigs-hook), for the same reason as ty-unboxed?
+;; THE TYPED ROWS for THE LINK's driver (boot.vs: armed before a form's stage 2, taken after its emit, the X rows)
+(defn ty-typed-rows-arm! [] (vs.jit-wasm/w5-typed-rows-arm!))
+(defn ty-typed-rows-take [] (vs.jit-wasm/w5-typed-rows-take))
+(defn ty-slot-types [name arity]   ;; §2.3/§6: one text per slot of that arity's frame, or nil; arity is the param count, -1 for the variadic arm (units 2 and 5 read this)
+  (get (get @ty-frames name) arity))
+
+;; ── U2 step 2 (tt/slot-type, U1 §6): the emitter's read of a frame's slot facts, installed into vs.jit-wasm (which cannot
+;; require this namespace). Bit p is set when slot p of (ty-slot-types name arity) is a long (ty-long? of its ty-id); 0 when
+;; the frame has no facts (nil reads as Any). Only the first 8 slots: THE PARAMETER EDGE's mask width
+(defn ty-long-slot-mask [name arity]   ;; params only: a frame's slots are its params, then its locals (a loop's, a let's)
+  (let [ts (ty-slot-types name arity)]
+    (if (nil? ts)
+      0
+      (let [k (if (< arity 0) 0 (if (< arity (count ts)) arity (count ts)))]
+        (loop [p 0 m 0 b 1]
+          (if (if (< p k) (< p 8) false)
+            (recur (inc p) (let [t (nth ts p)] (if (if (nil? t) false (ty-long? (ty-id t))) (+ m b) m)) (* b 2))
+            m))))))
+;; installed by vs.jit-wasm (w5-ty-slot-hook), for the same reason as ty-unboxed?
+;; ── Step 4: the inference (U1 §2.3, §2.7) ──
+;; HM over the analyzed node, with qualified types (the predicates of §2.1 solved from ty-instances),
+;; occurrence typing for nil tests, keyword-map rows through :Get/:Assoc/:Dissoc, small unions and
+;; Any with a reason. Inference reads the node and writes nothing into it (u1_facts_only_test).
+;; State of one solve: ty-sub (var -> term) and ty-preds (pending predicates). Fresh variables are
+;; t100001, t100002, … (ty-var? names, renamed t0, t1, … when a summary is printed).
+;; A definition's constraint set (:cs in ty-env) is {:ty <its type> :preds <its pending preds>}, with
+;; every call to a session definition kept symbolic as [":Call" name args ret] (args nil: the name in
+;; value position). ty-infer-root! solves it against the env at once; ty-close! re-solves every
+;; session definition in SCC order with the final callee summaries (§2.7).
+
+(declare ty-gen ty-gen-call ty-solve! ty-zonk ty-tmap ty-apply-fn! ty-final-text ty-self-call form-count-or-0 ty-in-str? ty-sccs ty-gz-unmade?)
+
+(def ty-armed (atom false))
+(def cost-cert-mint (atom false))   ;; U7 §3 step 6: a `certs` session (boot.vs, eve-mint's) — ty-arm! 2
+(def ty-mode (atom 0))        ;; VS_TYPES read once: 0 unread · 1 off ("0") · 2 on
+(def ty-trace-mode (atom 0))  ;; VS_TYPES_TRACE read once: 0 unread · 1 off · 2 on ("1")
+(defn ty-arm! [on]   ;; THE SESSION arms inference (§2.5); a test passes true / false, the session 1, a `certs` session 2
+  (let [b (if (nil? on) false (if (= on false) false (if (= on 0) false true)))]
+    (reset! ty-armed b)
+    (reset! cost-cert-mint (= on 2))
+    (if b 1 0)))
+;; ON by default; VS_TYPES=0 turns it off. It shipped off from 29185682d88 (John 2026-12-15, "Ship it off": jit_wasm.vs's
+;; first 500 forms took 881 s on against 47 s off on pair f4844467aedb4fbc, vs.jit-wasm/w5-rung-test? 558 s of it) until
+;; the solver's slow loops were fixed. MEASURED 2026-12-15 on pair 6bd617d7716f9322: the same 500 forms 56.8 s on
+;; against 53.7 s off (+5.8%), w5-rung-test? 14.7 ms of inference; the whole-corpus re-stamp 1,263.1 s on against
+;; 1,198.4 s off (+5.4%, the two started at the same moment). docs/receipts/2026-12-15-u1-fast.md holds the five bars.
+(defn ty-env-on? []
+  (let [m (deref ty-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_TYPES") "0"))]
+        (reset! ty-mode (if b 2 1))
+        b)
+      (= m 2))))
+(defn ty-on? [] (if (deref ty-armed) (ty-env-on?) false))
+(defn ty-trace? []
+  (let [m (deref ty-trace-mode)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_TYPES_TRACE") "1")]
+        (reset! ty-trace-mode (if b 2 1))
+        b)
+      (= m 2))))
+
+
+;; VS_TYPES_EXACT=1 keeps every summary text as the first engine wrote it: the join waits for both sides, the cycle rule
+;; runs over all pending predicates at once, the ambiguity rule is the lone-variable one, and no outputs are merged.
+;; It is the instrument that shows the solver's rewrite changed no answer; the default is the four rules below.
+(def ty-exact-mode (atom 0))  ;; VS_TYPES_EXACT read once: 0 unread · 1 off · 2 on ("1")
+(defn ty-exact? []
+  (let [m (deref ty-exact-mode)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_TYPES_EXACT") "1")]
+        (reset! ty-exact-mode (if b 2 1))
+        b)
+      (= m 2))))
+;; THE LIVE PREDICATES (VS_TYPES_LIVE=1; off by default, and with it off no text moves). A summary keeps only the
+;; predicates that can change what an instantiation's body is (ty-gz-live-ix); the others are solved in every caller for
+;; an output nothing reads, and equal copies of one loop are one (THE TWINS, below). MEASURED 2026-12-15, dev-image
+;; session, this rule alone: analyzer.vs's first 744 definitions, the summaries' pending predicates 2,345 -> 926 at first
+;; inference and 600 -> 303 closed, 0 of 744 bodies changed; the engine's own first 240 definitions 12,054 -> 3,909,
+;; 0 bodies changed, inference 100.4 s -> 43.2 s, and a one-line caller of ty-ready-in? (186 -> 59 predicates)
+;; 1,260 ms -> 386 ms. With the twins: 2,345 -> 478, 600 -> 301, 12,054 -> 927, ty-ready-in? 11 predicates and its
+;; caller 97 ms, 0 of 984 bodies changed.
+;; THE COUNTS (VS_TYPES_STAT=1; off by default). One line a definition as its inference ends:
+;;   VS_TYPES_STAT <name> fresh <variables made> inst <predicates copied from callees' summaries> gz <generalizations>
+;;   pend <pending predicates the largest one read> kept <of those, kept by the live cut> cyc <closed-set reads>
+;;   cycn <pending predicates those read> solve <solves of an unsettled state> imp <improvement passes>
+;;   impn <pending predicates those read> out <the summary's predicates>
+;; The session's T row has the definition's time; these say what the time was spent over.
+(def ty-stat-mode (atom 0))   ;; VS_TYPES_STAT read once: 0 unread · 1 off · 2 on
+(def ty-stat (atom nil))      ;; [inst gz pend kept cyc cycn solve imp impn] of the definition being inferred, nil when off
+(defn ty-stat? []
+  (let [m (deref ty-stat-mode)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_TYPES_STAT") "1")]
+        (reset! ty-stat-mode (if b 2 1))
+        b)
+      (= m 2))))
+(defn ty-stat-add! [i n]
+  (let [s (deref ty-stat)] (when (some? s) (reset! ty-stat (assoc s i (+ (nth s i) n))))))
+(defn ty-stat-gz! [pend kept]
+  (let [s (deref ty-stat)]
+    (when (some? s)
+      (reset! ty-stat (if (< (nth s 2) pend)
+                        (assoc (assoc (assoc s 1 (+ (nth s 1) 1)) 2 pend) 3 kept)
+                        (assoc s 1 (+ (nth s 1) 1)))))))
+(defn ty-stat-line! [name nf term]   ;; term: the summary's term (ty-scheme-out's second), nil where it has no predicates or none the reader lists
+  (let [s (deref ty-stat)]
+    (when (some? s)
+      (let [out (if (vector? term) (if (= (nth term 0) ":all") (count (nth term 2)) 0) 0)]
+        (println (str "VS_TYPES_STAT " name " fresh " nf " inst " (nth s 0) " gz " (nth s 1) " pend " (nth s 2) " kept " (nth s 3)
+                      " cyc " (nth s 4) " cycn " (nth s 5) " solve " (nth s 6) " imp " (nth s 7) " impn " (nth s 8) " out " out))))))
+(def ty-live-mode (atom 0))   ;; VS_TYPES_LIVE read once: 0 unread · 1 off · 2 on
+(defn ty-live? []
+  (let [m (deref ty-live-mode)]
+    (if (= m 0)
+      (let [b (if (ty-exact?) false (= (System/getenv "VS_TYPES_LIVE") "1"))]   ;; the first engine's rules keep every predicate
+        (reset! ty-live-mode (if b 2 1))
+        b)
+      (= m 2))))
+
+(def ty-ctr (atom 100000))
+(def ty-sub (atom {}))
+(def ty-preds (atom []))
+(def ty-order (atom []))      ;; session definition names, in first-definition order (ty-infer-src, ty-dump-rows)
+(def ty-order-in (atom [0 nil {}]))   ;; [count last-name names] of the ty-order vector the names map was read from
+(defn ty-order-names []   ;; ty-order's names as a map (ty-put! asked the vector itself: a scan a put). ty-order is a
+  ;; plain vector any writer may reset (test/vs/u1_ty_order_test.vs and unit 7's tests do, to [] and back), so the map
+  ;; is trusted only while the vector has the length and the last name it was read at, and is read again otherwise.
+  (let [o (deref ty-order) m (deref ty-order-in) n (count o)]
+    (if (if (= n (nth m 0)) (if (= n 0) true (= (nth o (- n 1)) (nth m 1))) false)
+      (nth m 2)
+      (let [mp (loop [i 0 a {}] (if (< i n) (recur (+ i 1) (assoc a (nth o i) true)) a))]
+        (reset! ty-order-in [n (if (= n 0) nil (nth o (- n 1))) mp])
+        mp))))
+(def ty-deps (atom nil))      ;; the callee versions the running ty-solve-entry read (ty-resolve-calls!)
+(def ty-memo (atom nil))      ;; cost-typed-core's inference of one def node, for the root's own inference to take (ty-infer-def!)
+(def ty-memo-on (atom false))
+(def ty-def-last (atom false))   ;; the def ty-infer-root-now! is inferring is its root's last, and the root is whole (ty-infer-def!'s memo key)
+(def ty-def-seq (atom 0))     ;; the defs analyzed since a root was last inferred (cost-def-cert, cost-record-note!; ty-infer-root-now!)
+(defn ty-fresh [] (let [n (+ (deref ty-ctr) 1)] (reset! ty-ctr n) (str "t" n)))   ;; read and written, no fn handed to swap!
+
+(defn ty-node [x] (if (vs.analyzer/js-number? x) (__vs-anodeViewOf x) x))
+(defn ty-kids [arr]   ;; a node-list field -> a vector of node views
+  (if (nil? arr)
+    []
+    (loop [i 0 acc []]
+      (if (< i (form-count arr)) (recur (+ i 1) (conj acc (ty-node (form-nth arr i)))) acc))))
+(defn ty-vmap [f v] (loop [i 0 acc []] (if (< i (count v)) (recur (+ i 1) (conj acc (f (nth v i)))) acc)))
+(defn ty-starts? [s p] (if (string? s) (if (<= (count p) (count s)) (= (subs s 0 (count p)) p) false) false))
+(defn ty-ends? [s p]
+  (if (string? s) (if (<= (count p) (count s)) (= (subs s (- (count s) (count p))) p) false) false))
+(defn ty-any? [t] (if (vector? t) (= (nth t 0) ":any") false))
+(defn ty-any [why] [":any" why])
+
+;; ── terms: structural map (unions rebuilt through ty-mk-or), walk, zonk
+(defn ty-ms-plain? [ms]   ;; 2..4 members, none a union, Any or :none, no two equal: the union is its members as they stand
+  (let [n (count ms)]
+    (if (if (< 1 n) (< n 5) false)
+      (loop [i 0]
+        (if (< i n)
+          (let [m (nth ms i)]
+            (if (if (vector? m) (or (= (nth m 0) ":or") (= (nth m 0) ":any")) (= m ":none"))
+              false
+              (if (loop [j (+ i 1)] (if (< j n) (if (= (nth ms j) m) true (recur (+ j 1))) false))
+                false
+                (recur (+ i 1)))))
+          true))
+      false)))
+(defn ty-mk-or-all [ms]
+  (let [flat (reduce (fn [acc m]
+                       (if (if (vector? m) (= (nth m 0) ":or") false)
+                         (into acc (ty-drop m 1))
+                         (conj acc m)))
+                     [] ms)
+        anyt (reduce (fn [a m] (if (nil? a) (if (ty-any? m) m nil) a)) nil flat)]
+    (if (some? anyt)
+      anyt
+      (let [ds (reduce (fn [acc m] (if (= m ":none") acc (if (ty-in? acc m) acc (conj acc m)))) [] flat)]
+        (cond (= (count ds) 0) ":none"
+              (= (count ds) 1) (nth ds 0)
+              (< 4 (count ds)) (ty-any ":union-width")
+              :else (into [":or"] ds))))))
+(defn ty-mk-or [ms]   ;; flattened, :none dropped, deduplicated; Any absorbs; 1 member is itself; > 4 is :union-width
+  (if (ty-ms-plain? ms) (loop [i 0 a [":or"]] (if (< i (count ms)) (recur (+ i 1) (conj a (nth ms i))) a)) (ty-mk-or-all ms)))
+
+(defn ty-tmap [f t]   ;; f on every leaf string; compound structure kept; :or re-normalized
+  (cond
+    (string? t) (f t)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named") [":named" (ty-vmap (fn [p] [(nth p 0) (ty-tmap f (nth p 1))]) (nth t 1))]
+        (= h ":fn") (into [":fn"] (ty-vmap (fn [a] [(ty-vmap (fn [x] (ty-tmap f x)) (nth a 0))
+                                                    (if (nil? (nth a 1)) nil (ty-tmap f (nth a 1)))
+                                                    (ty-tmap f (nth a 2))])
+                                           (ty-drop t 1)))
+        (or (= h ":any") (= h ":struct") (= h ":key")) t
+        (= h ":Arith") (into [":Arith" (nth t 1)] (ty-vmap (fn [x] (ty-tmap f x)) (ty-drop t 2)))
+        (= h ":Call") [":Call" (nth t 1) (if (nil? (nth t 2)) nil (ty-vmap (fn [x] (ty-tmap f x)) (nth t 2)))
+                       (ty-tmap f (nth t 3))]
+        (= h ":or") (ty-mk-or (ty-vmap (fn [x] (ty-tmap f x)) (ty-drop t 1)))
+        :else (into [h] (ty-vmap (fn [x] (ty-tmap f x)) (ty-drop t 1)))))
+    :else t))
+
+(defn ty-tv? [x]   ;; a variable among a solver term's leaves: there a string is a type name (":long") or a variable ("t100001")
+  (if (string? x) (if (= (.charCodeAt x 0) 116) (ty-var? x) false) false))
+(defn ty-walk-in [sub t]
+  (if (ty-tv? t)
+    (let [b (get sub t)] (if (nil? b) t (ty-walk-in sub b)))
+    t))
+(defn ty-walk [t] (ty-walk-in (deref ty-sub) t))
+
+;; zonk without rebuilding: ty-zk answers nil where the zonked term is t itself (nothing under it is bound and every
+;; union under it is already in ty-mk-or's form), else the new term. MEASURED before (2026-12-15, dev-image session):
+;; one ty-zonk of a 4-leaf term 5.3 ms — ty-tmap rebuilt every vector under it, bound or not.
+(declare ty-zk)
+(defn ty-zk-from [sub t from]   ;; t's elements from index `from` zonked -> the new vector, or nil when none changed
+  (let [n (count t)]
+    (loop [i from out nil]
+      (if (< i n)
+        (let [c (nth t i) z (ty-zk sub c)]
+          (if (nil? z)
+            (recur (+ i 1) (if (nil? out) nil (conj out c)))
+            (recur (+ i 1) (conj (if (nil? out) (ty-take t i) out) z))))
+        out))))
+(defn ty-or-plain? [t]   ;; a union ty-mk-or would give back as it is: 2..4 members, none a union, Any or :none, no two equal
+  (let [n (count t)]
+    (if (if (< 2 n) (< n 6) false)
+      (loop [i 1]
+        (if (< i n)
+          (let [m (nth t i)]
+            (if (if (vector? m) (or (= (nth m 0) ":or") (= (nth m 0) ":any")) (= m ":none"))
+              false
+              (if (loop [j (+ i 1)] (if (< j n) (if (= (nth t j) m) true (recur (+ j 1))) false))
+                false
+                (recur (+ i 1)))))
+          true))
+      false)))
+(defn ty-zk [sub t]
+  (cond
+    (string? t)
+    (if (= (.charCodeAt t 0) 116)
+      (let [b (get sub t)]
+        (if (nil? b) nil (let [z (ty-zk sub b)] (if (nil? z) b z))))
+      nil)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1) n (count ps)
+              out (loop [i 0 out nil]
+                    (if (< i n)
+                      (let [p (nth ps i) z (ty-zk sub (nth p 1))]
+                        (if (nil? z)
+                          (recur (+ i 1) (if (nil? out) nil (conj out p)))
+                          (recur (+ i 1) (conj (if (nil? out) (ty-take ps i) out) [(nth p 0) z]))))
+                      out))]
+          (if (nil? out) nil [":named" out]))
+        (= h ":fn")
+        (let [n (count t)]
+          (loop [i 1 out nil]
+            (if (< i n)
+              (let [a (nth t i)
+                    zp (ty-zk-from sub (nth a 0) 0)
+                    zr (if (nil? (nth a 1)) nil (ty-zk sub (nth a 1)))
+                    zt (ty-zk sub (nth a 2))]
+                (if (if (nil? zp) (if (nil? zr) (nil? zt) false) false)
+                  (recur (+ i 1) (if (nil? out) nil (conj out a)))
+                  (recur (+ i 1) (conj (if (nil? out) (ty-take t i) out)
+                                       [(if (nil? zp) (nth a 0) zp) (if (nil? zr) (nth a 1) zr) (if (nil? zt) (nth a 2) zt)]))))
+              out)))
+        (or (= h ":any") (= h ":struct") (= h ":key")) nil
+        (= h ":Arith") (ty-zk-from sub t 2)
+        (= h ":Call")
+        (let [za (if (nil? (nth t 2)) nil (ty-zk-from sub (nth t 2) 0))
+              zr (ty-zk sub (nth t 3))]
+          (if (if (nil? za) (nil? zr) false)
+            nil
+            [":Call" (nth t 1) (if (nil? za) (nth t 2) za) (if (nil? zr) (nth t 3) zr)]))
+        (= h ":or")
+        (let [z (ty-zk-from sub t 1)]
+          (if (nil? z)
+            (if (ty-or-plain? t) nil (ty-mk-or (ty-drop t 1)))
+            (ty-mk-or (ty-drop z 1))))
+        :else (ty-zk-from sub t 1)))
+    :else nil))
+(defn ty-zonk-in [sub t] (let [z (ty-zk sub t)] (if (nil? z) t z)))
+(defn ty-zonk [t] (ty-zonk-in (deref ty-sub) t))
+(declare ty-subst)
+(defn ty-subst-from [t m from acc]
+  (loop [i from a acc] (if (< i (count t)) (recur (+ i 1) (conj a (ty-subst (nth t i) m))) a)))
+(defn ty-subst [t m]   ;; m: var -> term; ty-tmap's structure by plain calls (unions rebuilt through ty-mk-or)
+  (cond
+    (string? t) (if (ty-var? t) (let [r (get m t)] (if (nil? r) t r)) t)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)]
+          [":named" (loop [i 0 acc []]
+                      (if (< i (count ps)) (recur (+ i 1) (conj acc [(nth (nth ps i) 0) (ty-subst (nth (nth ps i) 1) m)])) acc))])
+        (= h ":fn")
+        (loop [i 1 acc [":fn"]]
+          (if (< i (count t))
+            (let [a (nth t i)]
+              (recur (+ i 1) (conj acc [(ty-subst-from (nth a 0) m 0 []) (if (nil? (nth a 1)) nil (ty-subst (nth a 1) m)) (ty-subst (nth a 2) m)])))
+            acc))
+        (or (= h ":any") (= h ":struct") (= h ":key")) t
+        (= h ":Arith") (ty-subst-from t m 2 [":Arith" (nth t 1)])
+        (= h ":Call") [":Call" (nth t 1) (if (nil? (nth t 2)) nil (ty-subst-from (nth t 2) m 0 [])) (ty-subst (nth t 3) m)]
+        (= h ":or") (ty-mk-or (ty-subst-from t m 1 []))
+        :else (ty-subst-from t m 1 [h])))
+    :else t))
+(defn ty-vars [t] (ty-vars-walk (ty-zonk t) []))
+
+;; ground / known / occurs read the zonked term without building it. A union is the one place where a member's
+;; binding can remove another member's variable (Any absorbs, five members widen), so a union is zonked for real.
+(declare ty-gr?)
+(defn ty-gr-from? [sub v from]
+  (loop [i from] (if (< i (count v)) (if (ty-gr? sub (nth v i)) (recur (+ i 1)) false) true)))
+(defn ty-gr? [sub t]
+  (cond
+    (string? t)
+    (if (= (.charCodeAt t 0) 116)
+      (let [b (get sub t)] (if (nil? b) (not (ty-var? t)) (ty-gr? sub b)))
+      true)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0] (if (< i (count ps)) (if (ty-gr? sub (nth (nth ps i) 1)) (recur (+ i 1)) false) true)))
+        (= h ":fn")
+        (loop [i 1]
+          (if (< i (count t))
+            (let [a (nth t i)]
+              (if (if (ty-gr-from? sub (nth a 0) 0) (if (if (nil? (nth a 1)) true (ty-gr? sub (nth a 1))) (ty-gr? sub (nth a 2)) false) false)
+                (recur (+ i 1))
+                false))
+            true))
+        (or (= h ":any") (= h ":struct") (= h ":key")) true
+        (= h ":Arith") (ty-gr-from? sub t 2)
+        (= h ":Call") (if (if (nil? (nth t 2)) true (ty-gr-from? sub (nth t 2) 0)) (ty-gr? sub (nth t 3)) false)
+        (= h ":or") (not (ty-has-var? (ty-zonk-in sub t)))
+        :else (ty-gr-from? sub t 1)))
+    :else true))
+(defn ty-ground? [t] (ty-gr? (deref ty-sub) t))
+(defn ty-kn? [sub t]   ;; the constructor is known: not a bare variable (each union member likewise)
+  (cond
+    (string? t)
+    (if (= (.charCodeAt t 0) 116)
+      (let [b (get sub t)] (if (nil? b) (not (ty-var? t)) (ty-kn? sub b)))
+      true)
+    (if (vector? t) (= (nth t 0) ":or") false)
+    (let [w (ty-zonk-in sub t)]
+      (cond (ty-tv? w) false
+            (if (vector? w) (= (nth w 0) ":or") false)
+            (loop [i 1] (if (< i (count w)) (if (ty-tv? (nth w i)) false (recur (+ i 1))) true))
+            :else true))
+    :else true))
+(defn ty-known? [t] (ty-kn? (deref ty-sub) t))
+(declare ty-occ?)
+(defn ty-occ-from? [sub v x from]
+  (loop [i from] (if (< i (count x)) (if (ty-occ? sub v (nth x i)) true (recur (+ i 1))) false)))
+(defn ty-in-term? [v t]   ;; v among the variables ty-vars-walk reads under a zonked t
+  (cond
+    (string? t) (= t v)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0] (if (< i (count ps)) (if (ty-in-term? v (nth (nth ps i) 1)) true (recur (+ i 1))) false)))
+        (= h ":fn")
+        (loop [i 1]
+          (if (< i (count t))
+            (let [a (nth t i)]
+              (cond (loop [j 0 ps (nth a 0)] (if (< j (count ps)) (if (ty-in-term? v (nth ps j)) true (recur (+ j 1) ps)) false)) true
+                    (if (nil? (nth a 1)) false (ty-in-term? v (nth a 1))) true
+                    (ty-in-term? v (nth a 2)) true
+                    :else (recur (+ i 1))))
+            false))
+        (or (= h ":any") (= h ":struct") (= h ":key")) false
+        (= h ":Call") (if (if (nil? (nth t 2)) false (loop [j 0 ps (nth t 2)] (if (< j (count ps)) (if (ty-in-term? v (nth ps j)) true (recur (+ j 1) ps)) false)))
+                        true (ty-in-term? v (nth t 3)))
+        :else (loop [i (if (= h ":Arith") 2 1)] (if (< i (count t)) (if (ty-in-term? v (nth t i)) true (recur (+ i 1))) false))))
+    :else false))
+(defn ty-occ? [sub v t]   ;; v among the variables of zonked t (ty-bind!'s occurs check)
+  (cond
+    (string? t)
+    (if (= (.charCodeAt t 0) 116)
+      (let [b (get sub t)] (if (nil? b) (= t v) (ty-occ? sub v b)))
+      false)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0] (if (< i (count ps)) (if (ty-occ? sub v (nth (nth ps i) 1)) true (recur (+ i 1))) false)))
+        (= h ":fn")
+        (loop [i 1]
+          (if (< i (count t))
+            (let [a (nth t i)]
+              (cond (ty-occ-from? sub v (nth a 0) 0) true
+                    (if (nil? (nth a 1)) false (ty-occ? sub v (nth a 1))) true
+                    (ty-occ? sub v (nth a 2)) true
+                    :else (recur (+ i 1))))
+            false))
+        (or (= h ":any") (= h ":struct") (= h ":key")) false
+        (= h ":Arith") (ty-occ-from? sub v t 2)
+        (= h ":Call") (if (if (nil? (nth t 2)) false (ty-occ-from? sub v (nth t 2) 0)) true (ty-occ? sub v (nth t 3)))
+        (= h ":or") (ty-in-term? v (ty-zonk-in sub t))
+        :else (ty-occ-from? sub v t 1)))
+    :else false))
+
+;; ── the solve loop's memory (ty-ss), valid for one line of ty-sub and one growing ty-preds: nil after any reset of
+;; either. ty-preds is append-only while it holds: a fired predicate stays in the vector, marked in :dead, until
+;; ty-pend compacts. Every predicate at a position below :n has been read: not ready then, and watching (:w, var ->
+;; positions) the variables whose binding can make it ready; ty-bind! moves a bound variable's watchers to :lo, the
+;; positions to read again, kept ascending from index :lh. So the next predicate to fire is the lowest position that is
+;; ready — the one the full rescan from 0 found (MEASURED before, 2026-12-15: w5-valsym-scan, 47 solve calls made 6,876
+;; readiness reads for 222 firings, each firing a rebuilt ty-preds).
+;; The memory is one vector [n w lo lh dead nd] (nd: how many are dead). It was a map of the six: a keyword assoc on it
+;; for every predicate read, where a slot write or a fresh vector is a third of that (MEASURED 2026-12-15, pair
+;; 75641fffa16ce557, 20,000 of each: a six-key map literal 13.1 us, an assoc on one 5.4, a six-vector literal 3.6).
+(def ty-ss (atom nil))
+(defn ty-ss-new [] [0 {} [] 0 {} 0])
+;; ty-seen: the pending predicates ty-solve-plain! has read, by first input -> [[the predicate with 0 for its output, its
+;; output, its position] …]. It is valid for the same line as ty-ss and is dropped wherever that line is (a compaction,
+;; a new state, a state put back). An entry is the predicate zonked when it was read: a later predicate zonks equal to
+;; it only while none of its variables is bound, so an equal entry is an equal predicate now.
+(def ty-seen (atom nil))
+;; THE WOKEN POSITIONS, OUT OF ORDER. lo is ascending and the solver reads it from lh. A woken position past lo's end is
+;; appended; one that belongs earlier was put in its place by rebuilding lo, once a watcher (MEASURED 2026-12-15, pair
+;; 6907cddd019b30a8, whole jit_wasm.vs: 606 of the close's 2,905 samples in that rebuild, most of them while a group's
+;; calls are resolved: hundreds of predicates wait there and nothing reads lo until the calls are done). Such a position
+;; now goes into ty-lo2, a vector in arrival order, and ty-lo-flush! sorts it and merges it into lo once, before the
+;; solver next reads lo (ty-solve-plain!: on entry and after every firing). So lo is the same list wherever it is read.
+;; ty-lo2 is nil wherever ty-ss is replaced.
+(def ty-lo2 (atom nil))
+(defn ty-int-lt [a b] (< a b))
+(defn ty-lo2-add! [pos] (let [b (deref ty-lo2)] (reset! ty-lo2 (if (nil? b) [pos] (conj b pos)))))
+(defn ty-lo-merge [lo lh add]   ;; lo read from lh and add, both ascending -> one ascending vector, an equal position once
+  (let [n (count lo) m (count add)]
+    (loop [i lh j 0 out [] last -1]
+      (if (< i n)
+        (if (< j m)
+          (let [x (nth lo i) y (nth add j)]
+            (cond (= x y) (recur (+ i 1) (+ j 1) (conj out x) x)
+                  (< x y) (recur (+ i 1) j (conj out x) x)
+                  (= y last) (recur i (+ j 1) out last)
+                  :else (recur i (+ j 1) (conj out y) y)))
+          (recur (+ i 1) j (conj out (nth lo i)) last))
+        (if (< j m)
+          (let [y (nth add j)] (if (= y last) (recur i (+ j 1) out last) (recur i (+ j 1) (conj out y) y)))
+          out)))))
+(defn ty-lo-flush! []
+  (let [bag (deref ty-lo2)]
+    (when (some? bag)
+      (reset! ty-lo2 nil)
+      (let [st (deref ty-ss)]
+        (when (some? st)
+          (reset! ty-ss [(nth st 0) (nth st 1) (ty-lo-merge (nth st 2) (nth st 3) (ty-msort bag ty-int-lt)) 0 (nth st 4) (nth st 5)]))))))
+(defn ty-woke! [v]   ;; v was bound: the predicates watching it are read again
+  (let [st (deref ty-ss)]
+    (when (some? st)
+      (let [ws (get (nth st 1) v)]
+        (when (some? ws)
+          ;; v's watch entry stays: a variable is bound once in one line of ty-sub, so nothing reads it again (the
+          ;; dissoc and the map it made were 35 of 2,639 inference samples, pair 75641fffa16ce557).
+          ;; lo and lh are the loop's own and the state is written once, and only when a watcher joined lo: the
+          ;; first form built a state for every watcher (MEASURED 2026-12-15, pair f63a97a84f497974, w5-call-mt-uni
+          ;; alone: 28 of 310 inference samples here, 22 of them building those states).
+          (let [dead (nth st 4) nw (count ws)]
+            (loop [i 0 lo (nth st 2) lh (nth st 3) ch false]
+              (if (< i nw)
+                (let [pos (nth ws i)]
+                  (if (some? (get dead pos))
+                    (recur (+ i 1) lo lh ch)
+                    (let [n (count lo)]
+                      (cond (= lh n) (recur (+ i 1) [pos] 0 true)
+                            (< (nth lo (- n 1)) pos) (recur (+ i 1) (conj lo pos) lh true)
+                            (= (nth lo (- n 1)) pos) (recur (+ i 1) lo lh ch)
+                            :else (do (ty-lo2-add! pos) (recur (+ i 1) lo lh ch))))))
+                (when ch (reset! ty-ss [(nth st 0) (nth st 1) lo lh dead (nth st 5)]))))))))))
+(defn ty-reset-solve! [] (reset! ty-ss nil) (reset! ty-lo2 nil) (reset! ty-seen nil))
+;; The state at rest. ty-solve! leaves [bindings predicates fired] in ty-quiet when it stops with nothing left to fire
+;; or iterate; a binding, an appended predicate and a firing each move one of the three, so an equal triple is the same
+;; state and a second ty-solve! has nothing to do (MEASURED 2026-12-15, dev-image session, jit_wasm.vs forms 0-416:
+;; 1,210 ty-solve! calls for 388 definitions, 20 s of 57 s, most on a state already solved). ty-settled is the same mark
+;; for ty-generalize's solve-and-merge step. Both are dropped where the state is replaced (ty-set-state!, ty-set-preds!).
+(def ty-quiet (atom nil))
+(def ty-settled (atom nil))
+(defn ty-state-sig [] (let [st (deref ty-ss)] [(count (deref ty-sub)) (count (deref ty-preds)) (if (nil? st) 0 (nth st 5))]))
+(defn ty-quiet? [] (let [q (deref ty-quiet)] (if (nil? q) false (= q (ty-state-sig)))))
+(defn ty-settled? [] (let [q (deref ty-settled)] (if (nil? q) false (= q (ty-state-sig)))))
+(defn ty-pend []   ;; the pending predicates: ty-preds with the fired ones dropped
+  (let [st (deref ty-ss)]
+    (if (if (nil? st) false (< 0 (nth st 5)))
+      (let [ps (deref ty-preds) dead (nth st 4)
+            quiet (ty-quiet?) settled (ty-settled?)
+            out (loop [i 0 acc []] (if (< i (count ps)) (recur (+ i 1) (if (nil? (get dead i)) (conj acc (nth ps i)) acc)) acc))]
+        (reset! ty-preds out)
+        (reset! ty-ss nil)
+        (reset! ty-lo2 nil)
+        (reset! ty-seen nil)
+        (when quiet (reset! ty-quiet (ty-state-sig)))        ;; the same state, compacted
+        (when settled (reset! ty-settled (ty-state-sig)))
+        out)
+      (deref ty-preds))))
+(defn ty-pend-view []   ;; the pending predicates, the solver's memory left as it is (ty-pend compacts and drops it)
+  (let [st (deref ty-ss) ps (deref ty-preds)]
+    (if (if (nil? st) false (< 0 (nth st 5)))
+      (let [dead (nth st 4)]
+        (loop [i 0 acc []] (if (< i (count ps)) (recur (+ i 1) (if (nil? (get dead i)) (conj acc (nth ps i)) acc)) acc)))
+      ps)))
+
+;; ── unification (§2.7): occurs check -> :recursive-type; distinct grounds do not fail; Any absorbs
+(defn ty-bind! [v t]
+  (let [sub (deref ty-sub)]
+    (if (ty-occ? sub v t)
+      (if (= (ty-walk-in sub t) v) nil (do (reset! ty-sub (assoc sub v (ty-any ":recursive-type"))) (ty-woke! v)))
+      (do (reset! ty-sub (assoc sub v t)) (ty-woke! v)))))
+(defn ty-nil-or? [t]
+  (if (vector? t) (if (= (nth t 0) ":or") (if (= (count t) 3) (or (= (nth t 1) ":nil") (= (nth t 2) ":nil")) false) false) false))
+(defn ty-nil-or-other [t] (if (= (nth t 1) ":nil") (nth t 2) (nth t 1)))
+(declare ty-unify! ty-unify-any-fn!)
+(defn ty-unify-all! [as bs] (loop [i 0] (when (< i (count as)) (when (< i (count bs)) (ty-unify! (nth as i) (nth bs i))) (recur (+ i 1)))))
+(defn ty-unify-any-fn! [an f]   ;; a fn type met with Any: its calls answer Any (§2.7 calls, rule 4)
+  (let [res (if (= (nth an 1) ":multimethod") an (ty-any ":call-any"))]
+    (loop [i 1] (when (< i (count f)) (ty-unify! (nth (nth f i) 2) res) (recur (+ i 1))))))
+(defn ty-unify! [a0 b0]
+  (let [a (ty-walk a0) b (ty-walk b0)]
+    (cond
+      (= a b) nil
+      (ty-var? a) (ty-bind! a b)
+      (ty-var? b) (ty-bind! b a)
+      (if (ty-any? a) (if (vector? b) (= (nth b 0) ":fn") false) false) (ty-unify-any-fn! a b)
+      (if (ty-any? b) (if (vector? a) (= (nth a 0) ":fn") false) false) (ty-unify-any-fn! b a)
+      (ty-any? a) nil
+      (ty-any? b) nil
+      (if (ty-nil-or? a) (ty-var? (ty-walk (ty-nil-or-other a))) false)
+      (cond (= b ":nil") nil
+            (ty-nil-or? b) (ty-unify! (ty-nil-or-other a) (ty-nil-or-other b))
+            :else (ty-unify! (ty-nil-or-other a) b))
+      (if (ty-nil-or? b) (ty-var? (ty-walk (ty-nil-or-other b))) false) (ty-unify! b a)
+      (if (vector? a) (if (vector? b) (= (nth a 0) (nth b 0)) false) false)
+      (let [h (nth a 0)]
+        (cond
+          (= h ":fn")
+          (when (= (count a) (count b))
+            (loop [i 1]
+              (when (< i (count a))
+                (let [x (nth a i) y (nth b i)]
+                  (when (= (count (nth x 0)) (count (nth y 0)))
+                    (ty-unify-all! (nth x 0) (nth y 0))
+                    (when (some? (nth x 1)) (when (some? (nth y 1)) (ty-unify! (nth x 1) (nth y 1))))
+                    (ty-unify! (nth x 2) (nth y 2))))
+                (recur (+ i 1)))))
+          (= h ":named")
+          (let [fa (nth a 1) fb (nth b 1)]
+            (when (= (count fa) (count fb))
+              (when (every? (fn [i] (= (nth (nth fa i) 0) (nth (nth fb i) 0))) (range (count fa)))
+                (ty-unify-all! (ty-vmap (fn [p] (nth p 1)) fa) (ty-vmap (fn [p] (nth p 1)) fb)))))
+          (or (= h ":any") (= h ":struct") (= h ":key")) nil
+          :else (when (= (count a) (count b)) (ty-unify-all! (ty-drop a 1) (ty-drop b 1)))))
+      :else nil)))
+
+;; ── schemes: read once, instantiated fresh
+(def ty-term-cache (atom {}))
+(defn ty-term [s]   ;; text -> term, cached; nil outside the grammar
+  (let [c (get (deref ty-term-cache) s)]
+    (if (some? c)
+      c
+      (let [t (ty-read s)]
+        (when (some? t) (swap! ty-term-cache assoc s t))
+        t))))
+(defn ty-inst [t]   ;; -> [body fresh-vars preds]; the preds join ty-preds
+  (if (if (vector? t) (= (nth t 0) ":all") false)
+    (let [qv (nth t 1) src (nth t 2)
+          c0 (deref ty-ctr) nq (count qv)
+          _ (when (< 0 nq) (reset! ty-ctr (+ c0 nq)))   ;; the names ty-fresh would give, the counter written once
+          m (loop [i 0 m {}] (if (< i nq) (recur (+ i 1) (assoc m (nth qv i) (str "t" (+ c0 i 1)))) m))
+          ps (loop [i 0 acc []] (if (< i (count src)) (recur (+ i 1) (conj acc (ty-subst (nth src i) m))) acc))]
+      ;; appended by plain conj: the linked builder serves no `into` value (TRIP!-into; MEASURED 2026-12-15, every session
+      ;; form whose inference reached a `(swap! ty-preds into …)` here was an `E … 2 … into` row), and an append keeps ty-ss
+      (when (< 0 (count ps))
+        (ty-stat-add! 0 (count ps))
+        (reset! ty-preds (loop [i 0 acc (deref ty-preds)] (if (< i (count ps)) (recur (+ i 1) (conj acc (nth ps i))) acc))))
+      [(ty-subst (nth t 3) m) (loop [i 0 acc []] (if (< i (count qv)) (recur (+ i 1) (conj acc (get m (nth qv i)))) acc)) ps])
+    [t [] []]))
+
+(def ty-prelude-terms (atom {}))   ;; name -> [the prelude scheme's term, or nil]: the table is fixed, so a name is looked up once
+(defn ty-prelude-term [name]   ;; (MEASURED 2026-12-15, dev-image session: 330 us a call node here, the scheme's whole text hashed as ty-term's key)
+  (let [hit (get (deref ty-prelude-terms) name)]
+    (if (nil? hit)
+      (let [s (ty-prelude-scheme name)
+            t (cond (some? s) (ty-term s)
+                    (ty-starts? name "clojure.core/") (let [s2 (ty-prelude-scheme (subs name 13))] (if (some? s2) (ty-term s2) nil))
+                    :else nil)]
+        (reset! ty-prelude-terms (assoc (deref ty-prelude-terms) name [t]))
+        t)
+      (nth hit 0))))
+(defn ty-bare [name]   ;; a core name without its clojure.core/ prefix
+  (if (ty-starts? name "clojure.core/") (subs name 13) name))
+
+;; ── the predicates (§2.1, §2.4): positions, readiness, instance rows
+(defn ty-out-ix [h]
+  (cond (= h ":Arith") 4 (= h ":Join") 3 (= h ":Get") 3 (= h ":Assoc") 4 (= h ":Dissoc") 3 (= h ":Conj") 3
+        (= h ":Seqable") 2 (= h ":Reducible") 2 (= h ":Associative") 3 (= h ":Call") 3 :else nil))
+(defn ty-in-ixs [h]
+  (cond (= h ":Arith") [2 3] (= h ":Join") [1 2] (= h ":Get") [1] (= h ":Assoc") [1] (= h ":Dissoc") [1]
+        (= h ":Conj") [1] (= h ":Seqable") [1] (= h ":Reducible") [1] (= h ":Associative") [1]
+        (= h ":Num") [1] (= h ":Counted") [1] :else []))
+(defn ty-pred-out-vars [p]
+  (let [ix (ty-out-ix (nth p 0))]
+    (if (nil? ix) [] (ty-vars (nth p ix)))))
+(defn ty-pred-in-vars [p]
+  (let [h (nth p 0)]
+    (cond (= h ":Call") (reduce (fn [a x] (into a (ty-vars x))) [] (if (nil? (nth p 2)) [] (nth p 2)))
+          :else (let [ix (ty-out-ix h)]
+                  (reduce (fn [a i] (if (if (nil? ix) true (not (= i ix))) (into a (ty-vars (nth p i))) a))
+                          [] (range (if (= h ":Arith") 2 1) (count p)))))))
+
+(def ty-rows-cache (atom nil))
+(defn ty-rows [h]   ;; the instance rows of one predicate, parsed once: vectors of terms (the name dropped)
+  (when (nil? (deref ty-rows-cache))
+    (reset! ty-rows-cache
+            (reduce (fn [acc row]
+                      (let [k (nth row 0)
+                            terms (ty-vmap (fn [s] (if (ty-in? ty-ops s) s (ty-term s))) (ty-drop row 1))]
+                        (assoc acc k (conj (if (nil? (get acc k)) [] (get acc k)) terms))))
+                    {} ty-instances)))
+  (let [r (get (deref ty-rows-cache) h)] (if (nil? r) [] r)))
+
+(defn ty-join-terms [ts]   ;; the join of a vector of terms (ground: §2.2's join; else their union)
+  (if (= 0 (count ts))
+    ":none"
+    (if (every? ty-ground? ts) (ty-join-all ts) (ty-mk-or ts))))
+(defn ty-match [pat t bs]   ;; a row pattern against a term -> bindings or nil
+  (cond
+    (nil? bs) nil
+    (ty-var? pat) (let [b (get bs pat)] (if (nil? b) (assoc bs pat t) (if (= b t) bs nil)))
+    (string? pat) (if (= pat t) bs nil)
+    (vector? pat)
+    (if (vector? t)
+      (let [h (nth pat 0)]
+        (cond
+          (if (= h ":tuple") (if (= (count pat) 2) (ty-var? (nth pat 1)) false) false)
+          (if (= (nth t 0) ":tuple") (ty-match (nth pat 1) (ty-join-terms (ty-drop t 1)) bs) nil)
+          (if (= h ":named") (ty-var? (nth pat 1)) false)
+          (if (= (nth t 0) ":named") (ty-match (nth pat 1) (ty-join-terms (ty-vmap (fn [p] (nth p 1)) (nth t 1))) bs) nil)
+          (if (= h (nth t 0)) (= (count pat) (count t)) false)
+          (loop [i 1 b bs] (if (< i (count pat)) (recur (+ i 1) (ty-match (nth pat i) (nth t i) b)) b))
+          :else nil))
+      nil)
+    :else nil))
+(defn ty-row-out [rows ins]   ;; first row whose input patterns match ins -> its instantiated output, or nil
+  (loop [i 0]
+    (if (< i (count rows))
+      (let [row (nth rows i)
+            bs (loop [j 0 b {}] (if (< j (count ins)) (recur (+ j 1) (ty-match (nth row j) (nth ins j) b)) b))]
+        (if (some? bs)
+          (if (< (count ins) (count row)) (ty-subst (nth row (count ins)) bs) ":boolean")
+          (recur (+ i 1))))
+      nil)))
+(defn ty-members [t] (if (if (vector? t) (= (nth t 0) ":or") false) (ty-drop t 1) [t]))
+(defn ty-num-ground? [t] (ty-in? [":long" ":double" ":ratio" ":bigint" ":bigdec"] t))
+
+(defn ty-named-get [fields k]
+  (loop [i 0] (if (< i (count fields)) (if (= (nth (nth fields i) 0) k) (nth (nth fields i) 1) (recur (+ i 1))) ":nil")))
+(defn ty-named-put [fields k v]
+  (let [without (reduce (fn [a p] (if (= (nth p 0) k) a (conj a p))) [] fields)]
+    (loop [i 0 out []]
+      (if (< i (count without))
+        (if (ty-str-lt k (nth (nth without i) 0))
+          (into (conj out [k v]) (ty-drop without i))
+          (recur (+ i 1) (conj out (nth without i))))
+        (conj out [k v])))))
+(defn ty-key-lit [k] (if (vector? k) (if (= (nth k 0) ":key") (nth k 1) nil) nil))
+
+(defn ty-pred-member-out [h p m]   ;; the output of predicate p (head h) with its collection input taken as member m
+  (cond
+    (= m ":none") ":none"
+    (ty-any? m) m
+    :else
+    (let [k (if (if (= h ":Get") true (if (= h ":Assoc") true (= h ":Dissoc"))) (nth p 2) nil)
+          kl (ty-key-lit k)
+          kt (if (some? kl) ":keyword" k)
+          named? (if (vector? m) (= (nth m 0) ":named") false)]
+      (cond
+        (if (= h ":Get") named? false)
+        (if (some? kl) (ty-named-get (nth m 1) kl)
+            (ty-mk-or [":nil" (ty-join-terms (ty-vmap (fn [x] (nth x 1)) (nth m 1)))]))
+        (if (= h ":Assoc") (if named? (some? kl) false) false) [":named" (ty-named-put (nth m 1) kl (nth p 3))]
+        (if (= h ":Dissoc") (if named? (some? kl) false) false)
+        [":named" (reduce (fn [a x] (if (= (nth x 0) kl) a (conj a x))) [] (nth m 1))]
+        (if (= h ":Assoc") (if named? true false) false)
+        (ty-row-out (ty-rows ":Assoc") [[":map" ":keyword" (ty-join-terms (ty-vmap (fn [x] (nth x 1)) (nth m 1)))] kt (nth p 3)])
+        (= h ":Get") (ty-row-out (ty-rows h) [m kt])
+        (= h ":Assoc") (ty-row-out (ty-rows h) [m kt (nth p 3)])
+        (= h ":Dissoc") (ty-row-out (ty-rows h) [m kt])
+        (= h ":Conj") (ty-row-out (ty-rows h) [m (nth p 2)])
+        :else (ty-row-out (ty-rows h) [m])))))
+
+;; The member that has no row, as text, its variables named by position (t0, t1 …). A solver name is a counter's value, and
+;; it reached the summary and the record's type line (MEASURED 2026-12-15, pair f6a16424fb6281cb, wasm/encode.vs ks-walk!:
+;; "[:tuple t122191 t122193 :boolean]" in one inference of the root and "[:tuple t122284 t122286 :boolean]" in the next).
+(defn ty-no-instance [cls t]
+  (let [vs (ty-vars-walk t [])
+        m (loop [i 0 m {} n 0]
+            (if (< i (count vs))
+              (if (nil? (get m (nth vs i))) (recur (+ i 1) (assoc m (nth vs i) (str "t" n)) (+ n 1)) (recur (+ i 1) m n))
+              m))]
+    (ty-any [":no-instance" cls (ty-text (if (= 0 (count vs)) t (ty-subst t m)))])))
+(defn ty-arith-out [op a b]
+  (let [outs (reduce (fn [acc ma]
+                       (reduce (fn [acc2 mb]
+                                 (conj acc2
+                                       (cond (= ma ":none") ":none" (= mb ":none") ":none"
+                                             (ty-any? ma) ma (ty-any? mb) mb
+                                             (not (ty-num-ground? ma)) (ty-no-instance ":Num" ma)
+                                             (not (ty-num-ground? mb)) (ty-no-instance ":Num" mb)
+                                             :else (let [r (ty-row-out (ty-rows ":Arith") [op ma mb])]
+                                                     (if (nil? r) (ty-no-instance ":Num" ma) r)))))
+                               acc (ty-members b)))
+                     [] (ty-members a))]
+    (ty-join-terms outs)))
+
+(defn ty-pred-in1? [h]   ;; the heads whose one input is position 1 (ty-in-ixs)
+  (or (= h ":Get") (= h ":Assoc") (= h ":Dissoc") (= h ":Conj") (= h ":Seqable") (= h ":Reducible") (= h ":Associative")
+      (= h ":Num") (= h ":Counted")))
+(defn ty-ready-in? [sub p]
+  (let [h (nth p 0)]
+    (cond
+      (= h ":Call") false
+      (= h ":Arith") (if (ty-gr? sub (nth p 2)) (ty-gr? sub (nth p 3)) false)
+      (= h ":Join") (if (if (ty-gr? sub (nth p 1)) (ty-gr? sub (nth p 2)) false)
+                      true
+                      (let [a (ty-zonk-in sub (nth p 1)) b (ty-zonk-in sub (nth p 2))]
+                        ;; an Any on either side is the join's answer whatever the other side becomes (ty-join-t)
+                        (or (= a ":none") (= b ":none") (= a b)
+                            (if (ty-exact?) false (or (ty-any? a) (ty-any? b))))))
+      (ty-pred-in1? h) (ty-kn? sub (nth p 1))
+      :else true)))
+(defn ty-ready? [p] (ty-ready-in? (deref ty-sub) p))
+
+;; what a predicate read not ready waits on. A variable outside every union stays in the zonked term until it is bound
+;; itself, so one such variable is watch enough where every input must be ground; under a union, and for a join (ready
+;; also when its two sides become equal), every free variable under the inputs is watched.
+(declare ty-blocker ty-free-into)
+(defn ty-blocker-from [sub v from]
+  (loop [i from] (if (< i (count v)) (let [b (ty-blocker sub (nth v i))] (if (nil? b) (recur (+ i 1)) b)) nil)))
+(defn ty-blocker [sub t]   ;; a free variable of zonked t under no union, or nil
+  (cond
+    (string? t)
+    (if (= (.charCodeAt t 0) 116)
+      (let [b (get sub t)] (if (nil? b) t (ty-blocker sub b)))
+      nil)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0] (if (< i (count ps)) (let [b (ty-blocker sub (nth (nth ps i) 1))] (if (nil? b) (recur (+ i 1)) b)) nil)))
+        (= h ":fn")
+        (loop [i 1]
+          (if (< i (count t))
+            (let [a (nth t i)
+                  b (let [b1 (ty-blocker-from sub (nth a 0) 0)]
+                      (if (nil? b1)
+                        (let [b2 (if (nil? (nth a 1)) nil (ty-blocker sub (nth a 1)))] (if (nil? b2) (ty-blocker sub (nth a 2)) b2))
+                        b1))]
+              (if (nil? b) (recur (+ i 1)) b))
+            nil))
+        (or (= h ":any") (= h ":struct") (= h ":key") (= h ":or")) nil
+        (= h ":Arith") (ty-blocker-from sub t 2)
+        (= h ":Call") (let [b (if (nil? (nth t 2)) nil (ty-blocker-from sub (nth t 2) 0))] (if (nil? b) (ty-blocker sub (nth t 3)) b))
+        :else (ty-blocker-from sub t 1)))
+    :else nil))
+(defn ty-free-from [sub v from acc]
+  (loop [i from a acc] (if (< i (count v)) (recur (+ i 1) (ty-free-into sub (nth v i) a)) a)))
+(defn ty-free-into [sub t acc]   ;; every free variable a binding under t can reach, onto acc (a variable may repeat)
+  (cond
+    (string? t)
+    (if (= (.charCodeAt t 0) 116)
+      (let [b (get sub t)] (if (nil? b) (conj acc t) (ty-free-into sub b acc)))
+      acc)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0 a acc] (if (< i (count ps)) (recur (+ i 1) (ty-free-into sub (nth (nth ps i) 1) a)) a)))
+        (= h ":fn")
+        (loop [i 1 a acc]
+          (if (< i (count t))
+            (let [ar (nth t i)
+                  a2 (ty-free-from sub (nth ar 0) 0 a)
+                  a3 (if (nil? (nth ar 1)) a2 (ty-free-into sub (nth ar 1) a2))]
+              (recur (+ i 1) (ty-free-into sub (nth ar 2) a3)))
+            a))
+        (or (= h ":any") (= h ":struct") (= h ":key")) acc
+        (= h ":Arith") (ty-free-from sub t 2 acc)
+        (= h ":Call") (ty-free-into sub (nth t 3) (if (nil? (nth t 2)) acc (ty-free-from sub (nth t 2) 0 acc)))
+        :else (ty-free-from sub t 1 acc)))
+    :else acc))
+(defn ty-watch [sub p]   ;; p read not ready -> the variables to watch
+  (let [h (nth p 0)]
+    (cond
+      (= h ":Call") []
+      (= h ":Arith") (let [t (if (ty-gr? sub (nth p 2)) (nth p 3) (nth p 2)) b (ty-blocker sub t)]
+                       (if (nil? b) (ty-free-into sub t []) [b]))
+      (= h ":Join") (ty-free-into sub (nth p 2) (ty-free-into sub (nth p 1) []))
+      :else (let [w (ty-walk-in sub (nth p 1))] (if (ty-tv? w) [w] (ty-free-into sub (nth p 1) []))))))
+(defn ty-watch-into [w0 vs pos]   ;; the watch map with pos watching each variable of vs
+  (loop [i 0 w w0]
+    (if (< i (count vs))
+      (let [v (nth vs i) cur (get w v)]
+        (recur (+ i 1) (assoc w v (if (nil? cur) [pos] (conj cur pos)))))
+      w)))
+
+(defn ty-fire-out [p]   ;; a ready zonked predicate with an output -> that output, from the tables
+  (let [h (nth p 0)]
+    (cond
+      (= h ":Arith") (ty-arith-out (nth p 1) (nth p 2) (nth p 3))
+      (= h ":Join") (let [a (nth p 1) b (nth p 2)] (cond (= a ":none") b (= b ":none") a (= a b) a :else (ty-join-t a b)))
+      :else
+      (ty-join-terms (ty-vmap (fn [m]
+                                (let [o (ty-pred-member-out h p m)]
+                                  (if (nil? o) (ty-no-instance h m) o)))
+                              (ty-members (nth p 1)))))))
+(defn ty-fire! [p0]   ;; a ready predicate: compute its output from the tables and unify it
+  (let [p (ty-zonk p0) h (nth p 0)]
+    (if (or (= h ":Num") (= h ":Counted")) nil (ty-unify! (nth p (ty-out-ix h)) (ty-fire-out p)))))
+
+;; THE MERGE AT FIRST READ (default rules). Two pending predicates equal but for their outputs have one output (the
+;; improvement rule, ty-improve-once!). Read at rest, that rule met every copy after it had been watched, woken and
+;; read again, and its merges cost a second solve (MEASURED 2026-12-15, dev-image session, jit_wasm.vs
+;; w5-call-mt-uni: 102 predicates, 30 pending at rest, 28 of them copies; two improvement passes, two solves). Here a
+;; predicate read not ready for the first time is looked up among the pending ones read before it: an equal one takes
+;; its output (the new one's variable bound to the older, so what was read of the older stays true) and the copy is
+;; marked fired, never watched. The pass at rest still runs and finds what became equal later.
+(defn ty-seen-hit [cur m dead]   ;; the entry of cur equal to m whose predicate is still pending, or nil
+  (loop [j 0]
+    (if (< j (count cur))
+      (let [e (nth cur j)]
+        (if (if (= (nth e 0) m) (nil? (get dead (nth e 2))) false) e (recur (+ j 1))))
+      nil)))
+(defn ty-seen-put! [sn k cur e] (reset! ty-seen (assoc (if (nil? sn) {} sn) k (if (nil? cur) [e] (conj cur e)))))
+(defn ty-solve-plain! []   ;; fire ready predicates, the lowest position first, until none is ready; answers whether anything fired
+  ;; n, lh and the watch map are the loop's own between two firings (st holds lo, the dead set and its count); they are
+  ;; written to ty-ss before a firing, whose bindings read and move it (ty-woke!), and where the loop stops.
+  (let [_ (ty-lo-flush!) s0 (deref ty-ss) s1 (if (nil? s0) (ty-ss-new) s0) ex (ty-exact?)]
+    (loop [fired false st s1 n (nth s1 0) w (nth s1 1) lh (nth s1 3) moved (nil? s0)]   ;; moved: ty-ss does not hold this state
+      (let [ps (deref ty-preds) lo (nth st 2)
+            from-lo (< lh (count lo))
+            pos (if from-lo (nth lo lh) n)]
+        (if (if from-lo false (<= (count ps) pos))
+          (do (when moved (reset! ty-ss [n w lo lh (nth st 4) (nth st 5)])) fired)
+          (let [n1 (if from-lo n (+ pos 1)) lh1 (if from-lo (+ lh 1) lh)]
+            (if (if from-lo (some? (get (nth st 4) pos)) false)
+              (recur fired st n1 w lh1 true)
+              (let [p (nth ps pos) sub (deref ty-sub)]
+                (if (ty-ready-in? sub p)
+                  (do (reset! ty-ss [n1 w lo lh1 (assoc (nth st 4) pos true) (+ (nth st 5) 1)])
+                      (ty-fire! p)   ;; its bindings wake their watchers through ty-bind!
+                      (ty-lo-flush!)
+                      (let [s2 (deref ty-ss)] (recur true s2 (nth s2 0) (nth s2 1) (nth s2 3) false)))
+                  (let [h (nth p 0)
+                        ix (if from-lo nil (if ex nil (if (= h ":Call") nil (ty-out-ix h))))]
+                    (if (nil? ix)
+                      (recur fired st n1 (ty-watch-into w (ty-watch sub p) pos) lh1 true)
+                      (let [z (ty-zonk-in sub p)
+                            a (nth z (if (= h ":Arith") 2 1))
+                            k (cond (ty-tv? a) a
+                                    (= h ":Arith") (let [b (nth z 3)] (if (string? b) b "#"))   ;; a ground left operand: the right one tells them apart
+                                    (string? a) a
+                                    :else "#")
+                            m (assoc z ix 0) o2 (nth z ix)
+                            sn (deref ty-seen)
+                            cur (if (nil? sn) nil (get sn k))
+                            e (if (nil? cur) nil (ty-seen-hit cur m (nth st 4)))
+                            o1 (if (nil? e) nil (ty-zonk-in sub (nth e 1)))]
+                        (cond
+                          (nil? e)
+                          (do (ty-seen-put! sn k cur [m o2 pos])
+                              (recur fired st n1 (ty-watch-into w (ty-watch sub p) pos) lh1 true))
+                          (= o1 o2)   ;; the same predicate twice: one is enough
+                          (recur fired [(nth st 0) (nth st 1) lo (nth st 3) (assoc (nth st 4) pos true) (+ (nth st 5) 1)] n1 w lh1 true)
+                          (if (ty-tv? o1) true (ty-tv? o2))
+                          (do (reset! ty-ss [n1 w lo lh1 (assoc (nth st 4) pos true) (+ (nth st 5) 1)])
+                              (ty-unify! o2 o1)
+                              (ty-lo-flush!)
+                              (let [s2 (deref ty-ss)] (recur true s2 (nth s2 0) (nth s2 1) (nth s2 3) false)))
+                          :else (recur fired st n1 (ty-watch-into w (ty-watch sub p) pos) lh1 true))))))))))))))
+
+(declare ty-vset-into)
+(defn ty-vset-from [v from m]
+  (loop [i from a m] (if (< i (count v)) (recur (+ i 1) (ty-vset-into (nth v i) a)) a)))
+(defn ty-vset-into [t m]   ;; the variables ty-vars-walk reads under a zonked t, into the map m (var -> true)
+  (cond
+    (string? t) (if (= (.charCodeAt t 0) 116) (if (nil? (get m t)) (assoc m t true) m) m)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0 a m] (if (< i (count ps)) (recur (+ i 1) (ty-vset-into (nth (nth ps i) 1) a)) a)))
+        (= h ":fn")
+        (loop [i 1 a m]
+          (if (< i (count t))
+            (let [ar (nth t i)
+                  a2 (ty-vset-from (nth ar 0) 0 a)
+                  a3 (if (nil? (nth ar 1)) a2 (ty-vset-into (nth ar 1) a2))]
+              (recur (+ i 1) (ty-vset-into (nth ar 2) a3)))
+            a))
+        (or (= h ":any") (= h ":struct") (= h ":key")) m
+        (= h ":Arith") (ty-vset-from t 2 m)
+        (= h ":Call") (ty-vset-into (nth t 3) (if (nil? (nth t 2)) m (ty-vset-from (nth t 2) 0 m)))
+        :else (ty-vset-from t 1 m)))
+    :else m))
+(defn ty-pred-ins-into [p m]   ;; the variables at a zonked predicate's input positions (ty-pred-in-vars), into the map m
+  (let [h (nth p 0)]
+    (if (= h ":Call")
+      (if (nil? (nth p 2)) m (ty-vset-from (nth p 2) 0 m))
+      (let [ix (ty-out-ix h)]
+        (loop [i (if (= h ":Arith") 2 1) a m]
+          (if (< i (count p))
+            (recur (+ i 1) (if (if (nil? ix) true (not (= i ix))) (ty-vset-into (nth p i) a) a))
+            a))))))
+
+(defn ty-cycle-vars []   ;; outputs of pending predicates that are also inputs of pending predicates
+  (let [sub (deref ty-sub) pend (ty-pend)
+        ps (loop [i 0 acc []] (if (< i (count pend)) (recur (+ i 1) (conj acc (ty-zonk-in sub (nth pend i)))) acc))
+        ins (loop [i 0 m {}] (if (< i (count ps)) (recur (+ i 1) (ty-pred-ins-into (nth ps i) m)) m))]
+    (loop [i 0 seen {} out []]
+      (if (< i (count ps))
+        (let [p (nth ps i) h (nth p 0) ix (ty-out-ix h)
+              v (if (if (nil? ix) false (not (= h ":Call"))) (nth p ix) nil)]
+          (if (if (ty-tv? v) (if (some? (get ins v)) (nil? (get seen v)) false) false)
+            (recur (+ i 1) (assoc seen v true) (conj out v))
+            (recur (+ i 1) seen out)))
+        out))))
+
+;; ty-gz-pre: ty-gz-dedupe's answer for the state the solver holds, left by a caller that generalizes several bodies from
+;; one settled state (ty-close-now!'s groups); nil otherwise. Every replacement of the state drops it, and
+;; ty-generalize takes it once.
+(def ty-gz-pre (atom nil))
+(defn ty-set-state! [sub preds] (reset! ty-sub sub) (reset! ty-preds preds) (reset! ty-ss nil) (reset! ty-lo2 nil) (reset! ty-seen nil) (reset! ty-quiet nil) (reset! ty-settled nil) (reset! ty-gz-pre nil))
+(defn ty-set-preds! [preds] (reset! ty-preds preds) (reset! ty-ss nil) (reset! ty-lo2 nil) (reset! ty-seen nil) (reset! ty-quiet nil) (reset! ty-settled nil) (reset! ty-gz-pre nil))
+
+(defn ty-iterate! [cv]   ;; §2.7: a cycle iterates from :none until stable, at most 4 rounds, else :loop-widen
+  (let [s0 (deref ty-sub) p0 (ty-pend)
+        cvs (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) true)) m))]
+    (loop [round 0 g (reduce (fn [a v] (assoc a v ":none")) {} cv)]
+      (if (< 4 round)
+        (do (ty-set-state! s0 p0)
+            (doseq [v cv] (ty-bind! v (ty-any ":loop-widen")))
+            true)
+        (let [renamed (ty-vmap (fn [p]
+                                 (let [z (ty-zonk p) ix (ty-out-ix (nth z 0))
+                                       o (if (nil? ix) nil (nth z ix))]
+                                   (if (if (string? o) (some? (get cvs o)) false)
+                                     [(assoc z ix (ty-fresh)) o]
+                                     [z nil])))
+                               p0)]
+          (ty-set-preds! (ty-vmap (fn [x] (nth x 0)) renamed))
+          (doseq [v cv] (ty-bind! v (get g v)))
+          (ty-solve-plain!)
+          (let [comp (reduce (fn [acc x]
+                               (if (nil? (nth x 1))
+                                 acc
+                                 (let [ix (ty-out-ix (nth (nth x 0) 0))
+                                       o (ty-zonk (nth (nth x 0) ix))]
+                                   (if (nil? acc) nil
+                                       (if (ty-ground? o)
+                                         (assoc acc (nth x 1) (ty-join-terms [(get acc (nth x 1)) o]))
+                                         nil)))))
+                             g renamed)]
+            (ty-set-state! s0 p0)
+            (cond
+              (nil? comp) false                     ;; not a closed cycle: an input is still free
+              (= comp g) (do (doseq [v cv] (ty-bind! v (get g v))) true)
+              :else (recur (+ round 1) comp))))))))
+
+(defn ty-solve-all! []   ;; the first engine's cycle rule: every cycle variable of the pending set at once; true when at rest
+  (loop [n 0]
+    (ty-solve-plain!)
+    (if (< n 8)
+      (let [cv (ty-cycle-vars)]
+        (if (< 0 (count cv))
+          (if (ty-iterate! cv) (recur (+ n 1)) true)
+          true))
+      false)))
+
+;; ── the cycle rule, one component at a time. ty-iterate! binds every cycle variable of the pending set at once and
+;; gives up when any output stays unground, so one chain that waits on a parameter kept every closed loop of the
+;; definition pending; each caller then copied those predicates (MEASURED 2026-12-15, jit_wasm.vs forms 0-416 after the
+;; dump's close: w5-let-env's summary held 616 predicates over 606 variables for a body with one variable; 410 of them
+;; joins). Here the pending predicates' dependency graph is cut into strongly connected components, makers first; a
+;; component that reads no variable made outside itself is a closed system, so its least fixpoint is its own.
+(defn ty-cyc-vec [m] (reduce (fn [a kv] (conj a (nth kv 0))) [] m))
+;; The same variables as a vector, in the order they are met, each once: what ty-cyc-vec gives for a map of up to eight
+;; (a small map reads back in the order it was written). Past eight the callers take the map's own order through
+;; ty-cyc-vec. MEASURED 2026-12-15, pair f63a97a84f497974, w5-collect-pairs alone: ty-cyc-closed-set 58 of 461
+;; inference samples, 16 of them the map-to-vector reduce and 13 the two maps.
+(declare ty-vvec-into)
+(defn ty-vvec-from [v from acc]
+  (loop [i from a acc] (if (< i (count v)) (recur (+ i 1) (ty-vvec-into (nth v i) a)) a)))
+(defn ty-vvec-into [t acc]   ;; ty-vset-into's walk, onto a vector
+  (cond
+    (string? t) (if (= (.charCodeAt t 0) 116) (if (ty-in? acc t) acc (conj acc t)) acc)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0 a acc] (if (< i (count ps)) (recur (+ i 1) (ty-vvec-into (nth (nth ps i) 1) a)) a)))
+        (= h ":fn")
+        (loop [i 1 a acc]
+          (if (< i (count t))
+            (let [ar (nth t i)
+                  a2 (ty-vvec-from (nth ar 0) 0 a)
+                  a3 (if (nil? (nth ar 1)) a2 (ty-vvec-into (nth ar 1) a2))]
+              (recur (+ i 1) (ty-vvec-into (nth ar 2) a3)))
+            a))
+        (or (= h ":any") (= h ":struct") (= h ":key")) acc
+        (= h ":Arith") (ty-vvec-from t 2 acc)
+        (= h ":Call") (ty-vvec-into (nth t 3) (if (nil? (nth t 2)) acc (ty-vvec-from (nth t 2) 0 acc)))
+        :else (ty-vvec-from t 1 acc)))
+    :else acc))
+(defn ty-pred-ins-vec [p]   ;; ty-pred-ins-into's variables as a vector, in ty-cyc-vec's order
+  (let [h (nth p 0)
+        v (if (= h ":Call")
+            (if (nil? (nth p 2)) [] (ty-vvec-from (nth p 2) 0 []))
+            (let [ix (ty-out-ix h)]
+              (loop [i (if (= h ":Arith") 2 1) a []]
+                (if (< i (count p))
+                  (recur (+ i 1) (if (if (nil? ix) true (not (= i ix))) (ty-vvec-into (nth p i) a) a))
+                  a))))]
+    (if (< 8 (count v)) (ty-cyc-vec (ty-pred-ins-into p {})) v)))
+(defn ty-term-vvec [t]   ;; ty-vset-into's variables of one term as a vector, in ty-cyc-vec's order
+  (if (string? t)
+    (if (= (.charCodeAt t 0) 116) [t] [])
+    (let [v (ty-vvec-into t [])] (if (< 8 (count v)) (ty-cyc-vec (ty-vset-into t {})) v))))
+(defn ty-cyc-makers [iv prod]   ;; the predicates that output the variables iv, each once
+  (loop [j 0 seen {} out []]
+    (if (< j (count iv))
+      (let [ms (get prod (nth iv j))]
+        (if (nil? ms)
+          (recur (+ j 1) seen out)
+          (let [st (loop [k 0 s seen o out]
+                     (if (< k (count ms))
+                       (if (nil? (get s (nth ms k))) (recur (+ k 1) (assoc s (nth ms k) true) (conj o (nth ms k))) (recur (+ k 1) s o))
+                       [s o]))]
+            (recur (+ j 1) (nth st 0) (nth st 1)))))
+      out)))
+(defn ty-cyc-inside? [iv in-grp prod]   ;; every variable of iv is made, and only by members
+  (loop [j 0]
+    (if (< j (count iv))
+      (let [mk (get prod (nth iv j))]
+        (if (nil? mk)
+          false
+          (if (loop [k 0] (if (< k (count mk)) (if (nil? (get in-grp (nth mk k))) false (recur (+ k 1))) true))
+            (recur (+ j 1))
+            false)))
+      true)))
+(defn ty-cyc-closed? [ms in-grp prod]
+  (loop [i 0]
+    (if (< i (count ms))
+      (if (ty-cyc-inside? (ty-pred-ins-vec (nth ms i)) in-grp prod) (recur (+ i 1)) false)
+      true)))
+(defn ty-cyc-back! [s0 p0 ss0] (reset! ty-sub s0) (reset! ty-preds p0) (reset! ty-ss ss0) (reset! ty-lo2 nil) (reset! ty-seen nil))
+(defn ty-cyc-bind! [cv g]   ;; g nil: the widening
+  (loop [i 0]
+    (when (< i (count cv))
+      (ty-bind! (nth cv i) (if (nil? g) (ty-any ":loop-widen") (get g (nth cv i))))
+      (recur (+ i 1)))))
+(defn ty-cyc-rename [ms cvs]   ;; each member, its cycle-variable output replaced by a fresh one -> [predicate the-variable]
+  (loop [i 0 a []]
+    (if (< i (count ms))
+      (let [z (nth ms i) ix (ty-out-ix (nth z 0)) o (if (nil? ix) nil (nth z ix))]
+        (recur (+ i 1) (conj a (if (if (string? o) (some? (get cvs o)) false) [(assoc z ix (ty-fresh)) o] [z nil]))))
+      a)))
+(defn ty-cyc-comp [renamed g]   ;; the round's answer: each cycle variable joined with what its makers output; nil when one is unground
+  (loop [i 0 acc g]
+    (if (< i (count renamed))
+      (let [x (nth renamed i)]
+        (if (nil? (nth x 1))
+          (recur (+ i 1) acc)
+          (let [o (ty-zonk (nth (nth x 0) (ty-out-ix (nth (nth x 0) 0))))]
+            (if (ty-ground? o)
+              (recur (+ i 1) (assoc acc (nth x 1) (ty-join-terms [(get acc (nth x 1)) o])))
+              nil))))
+      acc)))
+;; A round, read off the members. Where every member's output is one of the component's own variables, a round binds
+;; those variables to the guess and every member fires once from it (its output a fresh variable no member reads), so
+;; the round's answer is each member's table output on the guess: no state is swapped in and no predicate re-read
+;; (MEASURED 2026-12-15, dev-image session, jit_wasm.vs w5-valsym-scan: 11 components, 25 rounds, 709 ms of 1.59 s).
+(defn ty-cyc-plain? [ms cvs]   ;; every member's output is a cycle variable
+  (loop [i 0]
+    (if (< i (count ms))
+      (let [z (nth ms i) ix (ty-out-ix (nth z 0)) o (if (nil? ix) nil (nth z ix))]
+        (if (if (string? o) (some? (get cvs o)) false) (recur (+ i 1)) false))
+      true)))
+(defn ty-cyc-round [ms g]   ;; -> the next guess, or nil where a member is not ready on g or answers unground
+  (loop [i 0 acc g]
+    (if (< i (count ms))
+      (let [z (nth ms i) ix (ty-out-ix (nth z 0)) v (nth z ix)
+            p (assoc (ty-subst z g) ix v)]
+        (if (ty-ready-in? {} p)
+          (let [o (ty-zonk-in {} (ty-fire-out p))]
+            (if (ty-gr? {} o) (recur (+ i 1) (assoc acc v (ty-join-terms [(get acc v) o]))) nil))
+          nil))
+      acc)))
+(defn ty-cyc-rounds! [ms cv]   ;; from :none until stable, at most 4 rounds, else :loop-widen; false where a round has no answer
+  (loop [round 0 g (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) ":none")) m))]
+    (if (< 4 round)
+      (do (ty-cyc-bind! cv nil) true)
+      (let [comp (ty-cyc-round ms g)]
+        (cond (nil? comp) false
+              (= comp g) (do (ty-cyc-bind! cv g) true)
+              :else (recur (+ round 1) comp))))))
+;; THE SWEEP (default rules). A round of the first rule reads only the round before it, so a chain of n joins needs n rounds
+;; and a long cond widened at the fifth (MEASURED 2026-12-15, dev-image session, jit_wasm.vs w5-valsym-scan: a chain of nine
+;; joins, five solver rounds, 318 ms of the definition's 618, then :loop-widen and three unsolved joins in the summary). A
+;; sweep fires the members in predicate order, each reading what the sweep has already answered: the same least fixpoint
+;; (chaotic iteration, Kildall 1973), so a chain settles in one sweep and the next confirms it. A sweep answers at least
+;; what a round does, so nothing the rounds solved widens. A member whose output is [:or :nil t] (a nil-split variable,
+;; made by that member alone) answers t as ty-unify! would: [:or :nil B] gives B, Any and :nil leave t unmade.
+(defn ty-cyc-kinds [ms cvs]   ;; -> per member 0 (its output is a cycle variable) or 1 (its output is [:or :nil t]); nil where a
+  ;; member is neither, or a split variable is a cycle variable too or has two makers (the solver's rounds take those)
+  (loop [i 0 ks [] sv {}]
+    (if (< i (count ms))
+      (let [z (nth ms i) ix (ty-out-ix (nth z 0)) o (if (nil? ix) nil (nth z ix))]
+        (cond
+          (if (string? o) (some? (get cvs o)) false) (recur (+ i 1) (conj ks 0) sv)
+          (if (ty-nil-or? o) (ty-tv? (ty-nil-or-other o)) false)
+          (let [t (ty-nil-or-other o)]
+            (if (if (nil? (get cvs t)) (nil? (get sv t)) false)
+              (recur (+ i 1) (conj ks 1) (assoc sv t true))
+              nil))
+          :else nil))
+      ks)))
+(defn ty-cyc-split-env [env v o]   ;; the split member's answer o met with its output v = [:or :nil t]
+  (cond (ty-any? o) env
+        (= o ":nil") env
+        (ty-nil-or? o) (assoc env (ty-nil-or-other v) (ty-nil-or-other o))
+        :else (assoc env (ty-nil-or-other v) o)))
+(defn ty-cyc-sweep [ms ks g memo]   ;; -> [answers memo]: the variables' answers after one sweep (the split ones beside them), or nil
+  ;; where a member never gets ready or never answers ground. A member waiting on a split variable is tried again once
+  ;; the others have fired. memo: member -> [its inputs as last fired, its answer]; a member whose inputs read the same
+  ;; answers the same without firing (the sweep that confirms a fixpoint fires nothing).
+  (let [n (count ms)]
+    (loop [i 0 env g left 0 moved false done {} mm memo]
+      (if (< i n)
+        (if (some? (get done i))
+          (recur (+ i 1) env left moved done mm)
+          (let [z (nth ms i) ix (ty-out-ix (nth z 0)) v (nth z ix)
+                p (assoc (ty-subst z env) ix v)
+                hit (get mm i)
+                o (if (if (some? hit) (= (nth hit 0) p) false)
+                    (nth hit 1)
+                    (if (ty-ready-in? {} p)
+                      (let [o1 (ty-zonk-in {} (ty-fire-out p))]
+                        (if (ty-gr? {} o1) o1 nil))   ;; a join with :none answers its other side: wait for that side
+                      nil))]
+            (if (nil? o)
+              (recur (+ i 1) env (+ left 1) moved done mm)
+              (recur (+ i 1)
+                     (if (= 0 (nth ks i))
+                       (let [cur (get env v)] (if (= cur o) env (assoc env v (ty-join-terms [cur o]))))
+                       (ty-cyc-split-env env v o))
+                     left true (assoc done i true) (assoc mm i [p o])))))
+        (cond (= 0 left) [env mm]
+              moved (recur 0 env 0 false done mm)
+              :else nil)))))
+(defn ty-cyc-sweeps! [ms ks cv]   ;; from :none until a sweep changes nothing, at most 4 sweeps, else :loop-widen; false where a sweep has no answer
+  (loop [round 0 g (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) ":none")) m)) memo {}]
+    (if (< 4 round)
+      (do (ty-cyc-bind! cv nil) true)
+      (let [r (ty-cyc-sweep ms ks g memo)]
+        (if (nil? r)
+          false
+          (let [env (nth r 0)
+                comp (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) (get env (nth cv i)))) m))]
+            (if (= comp g)
+              (do (ty-cyc-bind! cv g) true)
+              (recur (+ round 1) comp (nth r 1)))))))))
+(defn ty-iterate-in! [ms]   ;; §2.7's cycle rule over one closed component (its zonked predicates): from :none until stable,
+  ;; at most 4 rounds, else :loop-widen. The rounds run on the members alone; the solver's state is put back after each.
+  (let [_ (ty-lo-flush!) s0 (deref ty-sub) p0 (deref ty-preds) ss0 (deref ty-ss)
+        ins (loop [i 0 m {}] (if (< i (count ms)) (recur (+ i 1) (ty-pred-ins-into (nth ms i) m)) m))
+        cv (loop [i 0 seen {} out []]
+             (if (< i (count ms))
+               (let [p (nth ms i) ix (ty-out-ix (nth p 0)) v (if (nil? ix) nil (nth p ix))]
+                 (if (if (ty-tv? v) (if (some? (get ins v)) (nil? (get seen v)) false) false)
+                   (recur (+ i 1) (assoc seen v true) (conj out v))
+                   (recur (+ i 1) seen out)))
+               out))
+        cvs (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) true)) m))]
+    (if (= 0 (count cv))
+      false
+      (let [ks (if (ty-exact?) nil (ty-cyc-kinds ms cvs))]
+      (if (some? ks)
+        (ty-cyc-sweeps! ms ks cv)
+      (if (ty-cyc-plain? ms cvs)
+        (ty-cyc-rounds! ms cv)
+      (loop [round 0 g (loop [i 0 m {}] (if (< i (count cv)) (recur (+ i 1) (assoc m (nth cv i) ":none")) m))]
+        (if (< 4 round)
+          (do (ty-cyc-back! s0 p0 ss0) (ty-cyc-bind! cv nil) true)
+          (let [renamed (ty-cyc-rename ms cvs)]
+            (ty-set-state! s0 (loop [i 0 a []] (if (< i (count renamed)) (recur (+ i 1) (conj a (nth (nth renamed i) 0))) a)))
+            (ty-cyc-bind! cv g)
+            (ty-solve-plain!)
+            (let [comp (ty-cyc-comp renamed g)]
+              (ty-cyc-back! s0 p0 ss0)
+              (cond (nil? comp) false
+                    (= comp g) (do (ty-cyc-bind! cv g) true)
+                    :else (recur (+ round 1) comp))))))))))))
+(defn ty-cyc-try! [ps grp prod]   ;; one component at its turn: no member fired since the graph was read, none a call, closed -> iterate
+  (let [st (deref ty-ss) dead (if (nil? st) {} (nth st 4)) sub (deref ty-sub)
+        in-grp (loop [i 0 m {}] (if (< i (count grp)) (recur (+ i 1) (assoc m (nth grp i) true)) m))
+        ms (loop [i 0 a []]
+             (if (< i (count grp))
+               (let [k (nth grp i)]
+                 (if (some? (get dead k))
+                   nil
+                   (let [z (ty-zonk-in sub (nth ps k))]
+                     (if (= (nth z 0) ":Call") nil (recur (+ i 1) (conj a z))))))
+               a))]
+    (if (nil? ms)
+      false
+      (if (ty-cyc-closed? ms in-grp prod) (ty-iterate-in! ms) false))))
+(defn ty-cyc-fed? [ps]   ;; the cheap test: some pending predicate's output is a variable another one waits on.
+  ;; Every member of a closed system waits on a variable a member outputs, so where this is false there is none.
+  (let [st (deref ty-ss) sub (deref ty-sub)]
+    (if (nil? st)
+      true
+      (let [w (nth st 1) dead (nth st 4)]
+        (loop [i 0]
+          (if (< i (count ps))
+            (if (some? (get dead i))
+              (recur (+ i 1))
+              (let [p (nth ps i) ix (ty-out-ix (nth p 0))]
+                (if (if (nil? ix) true (= (nth p 0) ":Call"))
+                  (recur (+ i 1))
+                  (let [o (ty-walk-in sub (nth p ix))]
+                    (if (string? o)
+                      (if (some? (get w o)) true (recur (+ i 1)))
+                      true)))))
+            false))))))
+(defn ty-cyc-unmake [st ov wat mk]   ;; st [open queue left]: an open predicate's outputs lose a maker; one left with none opens its readers
+  (loop [j 0 dead (nth st 0) q (nth st 1) left (nth st 2)]
+    (if (< j (count ov))
+      (let [v (nth ov j) m (get mk v)]
+        (if (nil? m)
+          (recur (+ j 1) dead q left)
+          (let [l0 (get left v) c (- (if (nil? l0) (count m) l0) 1)]
+            (if (< 0 c)
+              (recur (+ j 1) dead q (assoc left v c))
+              (let [ws (get wat v)
+                    dq (if (nil? ws)
+                         [dead q]
+                         (loop [i 0 d dead qq q]
+                           (if (< i (count ws))
+                             (let [k2 (nth ws i)]
+                               (if (nil? (get d k2)) (recur (+ i 1) (assoc d k2 true) (conj qq k2)) (recur (+ i 1) d qq)))
+                             [d qq])))]
+                (recur (+ j 1) (nth dq 0) (nth dq 1) (assoc left v 0)))))))
+      [dead q left])))
+(defn ty-cyc-closed-set [ps]   ;; -> [closed-indices ins mk]: the pending predicates every input variable of which is made by one of them
+  ;; ps: ty-preds as it stands; a fired predicate (the solver's :dead) is in no set and makes nothing, so only the
+  ;; pending positions (pd) are read. ins: position -> its input variables, for those. (The first form built a row for
+  ;; every position, fired or not: 114 of 2,639 inference samples, pair 75641fffa16ce557.)
+  (let [sub (deref ty-sub) n (count ps)
+        fired (let [st (deref ty-ss)] (if (nil? st) {} (nth st 4)))
+        pd (loop [i 0 a []] (if (< i n) (recur (+ i 1) (if (nil? (get fired i)) (conj a i) a)) a))
+        m (count pd)
+        _ (ty-stat-add! 4 1)
+        _ (ty-stat-add! 5 m)
+        g (loop [k 0 ins {} outs {} mk {} wat {} cl {}]
+            (if (< k m)
+              (let [i (nth pd k)
+                    z (ty-zonk-in sub (nth ps i)) h (nth z 0) ix (ty-out-ix h) call (= h ":Call")
+                    iv (ty-pred-ins-vec z)
+                    ov (if (if (nil? ix) true call) [] (ty-term-vvec (nth z ix)))]   ;; a call makes nothing: it never fires
+                (recur (+ k 1) (assoc ins i iv) (if (= 0 (count ov)) outs (assoc outs i ov))
+                       (loop [j 0 m2 mk] (if (< j (count ov)) (recur (+ j 1) (let [c (get m2 (nth ov j))] (assoc m2 (nth ov j) (if (nil? c) [i] (conj c i))))) m2))
+                       (loop [j 0 m2 wat] (if (< j (count iv)) (recur (+ j 1) (let [c (get m2 (nth iv j))] (assoc m2 (nth iv j) (if (nil? c) [i] (conj c i))))) m2))
+                       (if call (assoc cl i true) cl)))
+              [ins outs mk wat cl]))
+        ins (nth g 0) outs (nth g 1) mk (nth g 2) wat (nth g 3) cl (nth g 4)
+        d0 (loop [k 0 dead {} q []]
+             (if (< k m)
+               (let [i (nth pd k)]
+                 (if (if (some? (get cl i)) true (ty-gz-unmade? (get ins i) mk))
+                   (recur (+ k 1) (assoc dead i true) (conj q i))
+                   (recur (+ k 1) dead q)))
+               [dead q {}]))
+        dead (loop [qh 0 st d0]
+               (if (< qh (count (nth st 1)))
+                 (recur (+ qh 1) (let [ov (get outs (nth (nth st 1) qh))] (if (nil? ov) st (ty-cyc-unmake st ov wat mk))))
+                 (nth st 0)))]
+    [(loop [k 0 a []] (if (< k m) (recur (+ k 1) (if (nil? (get dead (nth pd k))) (conj a (nth pd k)) a)) a)) ins mk]))
+;; each component's members in predicate order (closed is ascending), so a sweep follows the flow the walk laid down
+(defn ty-cyc-ordered [closed groups]
+  (let [gm (loop [gi 0 m {}]
+             (if (< gi (count groups))
+               (recur (+ gi 1) (let [grp (nth groups gi)] (loop [j 0 m2 m] (if (< j (count grp)) (recur (+ j 1) (assoc m2 (nth grp j) gi)) m2))))
+               m))]
+    (loop [i 0 acc (loop [gi 0 a []] (if (< gi (count groups)) (recur (+ gi 1) (conj a [])) a))]
+      (if (< i (count closed))
+        (let [k (nth closed i) gi (get gm k)]
+          (recur (+ i 1) (if (nil? gi) acc (assoc acc gi (conj (nth acc gi) k)))))
+        acc))))
+(defn ty-cycles! []   ;; the closed components, makers first, each iterated; answers whether one was solved
+  ;; read over ty-preds as it stands, the fired ones skipped: a compaction here (ty-pend) dropped the solver's memory,
+  ;; and every pending predicate was read and watched again before each pass
+  (when (nil? (deref ty-ss)) (ty-solve-plain!))
+  (let [ps (deref ty-preds) n (- (count ps) (nth (deref ty-ss) 5))]
+    (if (= 0 n)
+      false
+      (do
+        (if (ty-cyc-fed? ps)
+          (let [cl (ty-cyc-closed-set ps) closed (nth cl 0)]
+            (if (= 0 (count closed))
+              false
+              (let [ins (nth cl 1) mk (nth cl 2)
+                    in-cl (loop [i 0 m {}] (if (< i (count closed)) (recur (+ i 1) (assoc m (nth closed i) true)) m))
+                    edges (loop [i 0 e {}]
+                            (if (< i (count closed))
+                              (let [k (nth closed i) ms (ty-cyc-makers (get ins k) mk)]
+                                (recur (+ i 1) (assoc e k (loop [j 0 a []] (if (< j (count ms)) (recur (+ j 1) (if (nil? (get in-cl (nth ms j))) a (conj a (nth ms j)))) a)))))
+                              e))
+                    groups0 (ty-sccs closed edges)
+                    groups (if (ty-exact?) groups0 (ty-cyc-ordered closed groups0))]
+                (loop [gi 0 any false]
+                  (if (< gi (count groups))
+                    (let [grp (nth groups gi)]
+                      (if (if (= 1 (count grp)) (not (ty-in? (get edges (nth grp 0)) (nth grp 0))) false)
+                        (recur (+ gi 1) any)
+                        (if (ty-cyc-try! ps grp mk)
+                          (do (ty-solve-plain!) (recur (+ gi 1) true))
+                          (recur (+ gi 1) any))))
+                    any)))))
+          false)))))
+
+(defn ty-solve! []
+  (when (not (ty-quiet?))
+    (ty-stat-add! 6 1)
+    (when (if (ty-exact?)
+            (ty-solve-all!)
+            (loop [n 0]
+              (ty-solve-plain!)
+              (if (< n 8)
+                (if (ty-cycles!) (recur (+ n 1)) true)
+                false)))
+      (reset! ty-quiet (ty-state-sig)))))
+
+;; ── generalization (§2.7)
+;; One pass each, where every step used to scan a vector (MEASURED 2026-12-15, dev-image session, jit_wasm.vs
+;; w5-rung-let-mt: 394 pending predicates, 152 s here): the predicates' variables are read once (vss), an equal
+;; predicate is found through its last variable's bucket, the kept set is a breadth-first walk from the body's
+;; variables (a predicate's round is its level), and "occurs in no other predicate" is a count.
+(defn ty-gz-dedupe [sub pend]   ;; -> [ps vss]: zonked, no variable-free predicate, an equal one once; each one's variables
+  (loop [i 0 bk {} ps [] vss []]
+    (if (< i (count pend))
+      (let [z (ty-zonk-in sub (nth pend i)) vs (ty-vars-walk z [])]
+        (if (= 0 (count vs))
+          (recur (+ i 1) bk ps vss)
+          (let [k (nth vs (- (count vs) 1)) cur (get bk k)
+                dup (if (nil? cur) false (loop [j 0] (if (< j (count cur)) (if (= (nth ps (nth cur j)) z) true (recur (+ j 1))) false)))]
+            (if dup
+              (recur (+ i 1) bk ps vss)
+              (recur (+ i 1) (assoc bk k (if (nil? cur) [(count ps)] (conj cur (count ps)))) (conj ps z) (conj vss vs))))))
+      [ps vss])))
+(defn ty-gz-occ [vss]   ;; var -> the indices of the predicates it occurs in
+  (loop [i 0 occ {}]
+    (if (< i (count vss))
+      (recur (+ i 1) (let [vs (nth vss i)]
+                       (loop [j 0 o occ]
+                         (if (< j (count vs))
+                           (let [v (nth vs j) cur (get o v)] (recur (+ j 1) (assoc o v (if (nil? cur) [i] (conj cur i)))))
+                           o))))
+      occ)))
+(defn ty-gz-reach [st vs lvl]   ;; st [queue var-levels pred-levels]: the variables of one newly reached predicate
+  (loop [j 0 q (nth st 0) vl (nth st 1)]
+    (if (< j (count vs))
+      (let [v (nth vs j)]
+        (if (nil? (get vl v)) (recur (+ j 1) (conj q v) (assoc vl v lvl)) (recur (+ j 1) q vl)))
+      [q vl (nth st 2)])))
+(defn ty-gz-levels [bvars vss occ]   ;; -> [var-levels pred-levels]: a body variable is level 0, a predicate one past its lowest variable
+  (loop [qh 0 st [bvars (loop [i 0 m {}] (if (< i (count bvars)) (recur (+ i 1) (assoc m (nth bvars i) 0)) m)) {}]]
+    (if (< qh (count (nth st 0)))
+      (let [v (nth (nth st 0) qh) lvl (+ (get (nth st 1) v) 1) is (get occ v)]
+        (recur (+ qh 1)
+               (if (nil? is)
+                 st
+                 (loop [k 0 s st]
+                   (if (< k (count is))
+                     (let [i (nth is k)]
+                       (recur (+ k 1) (if (nil? (get (nth s 2) i))
+                                        (ty-gz-reach [(nth s 0) (nth s 1) (assoc (nth s 2) i lvl)] (nth vss i) lvl)
+                                        s)))
+                     s)))))
+      [(nth st 1) (nth st 2)])))
+(defn ty-gz-kept [n pl]   ;; the reached predicates' indices: by level, then in their own order
+  (let [st (loop [i 0 b {} mx 0]
+             (if (< i n)
+               (let [l (get pl i)]
+                 (if (nil? l) (recur (+ i 1) b mx) (recur (+ i 1) (assoc b l (let [c (get b l)] (if (nil? c) [i] (conj c i)))) (if (< mx l) l mx))))
+               [b mx]))
+        b (nth st 0) mx (nth st 1)]
+    (loop [l 1 out []]
+      (if (<= l mx)
+        (recur (+ l 1) (let [c (get b l)] (if (nil? c) out (loop [j 0 o out] (if (< j (count c)) (recur (+ j 1) (conj o (nth c j))) o)))))
+        out))))
+(declare ty-gz-lone?)
+(defn ty-gz-lone-from? [v from vl occ]
+  (loop [i from] (if (< i (count v)) (if (ty-gz-lone? (nth v i) vl occ) true (recur (+ i 1))) false)))
+(defn ty-gz-lone? [t vl occ]   ;; some variable under t that the body lacks and one predicate only holds
+  (cond
+    (string? t) (if (= (.charCodeAt t 0) 116) (if (= 0 (get vl t)) false (= 1 (count (get occ t)))) false)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0] (if (< i (count ps)) (if (ty-gz-lone? (nth (nth ps i) 1) vl occ) true (recur (+ i 1))) false)))
+        (= h ":fn")
+        (loop [i 1]
+          (if (< i (count t))
+            (let [a (nth t i)]
+              (cond (ty-gz-lone-from? (nth a 0) 0 vl occ) true
+                    (if (nil? (nth a 1)) false (ty-gz-lone? (nth a 1) vl occ)) true
+                    (ty-gz-lone? (nth a 2) vl occ) true
+                    :else (recur (+ i 1))))
+            false))
+        (or (= h ":any") (= h ":struct") (= h ":key")) false
+        (= h ":Arith") (ty-gz-lone-from? t 2 vl occ)
+        (= h ":Call") (if (if (nil? (nth t 2)) false (ty-gz-lone-from? (nth t 2) 0 vl occ)) true (ty-gz-lone? (nth t 3) vl occ))
+        :else (ty-gz-lone-from? t 1 vl occ)))
+    :else false))
+(defn ty-gz-amb? [p vl occ]   ;; §2.7 gen-ambiguous: an output, and an input variable that occurs nowhere else
+  (let [h (nth p 0) ix (ty-out-ix h)]
+    (if (if (nil? ix) true (= h ":Call"))
+      false
+      (loop [i (if (= h ":Arith") 2 1)]
+        (if (< i (count p))
+          (if (if (= i ix) false (ty-gz-lone? (nth p i) vl occ)) true (recur (+ i 1)))
+          false)))))
+
+;; ── the ambiguity rule, whole. The lone-variable rule above names a predicate whose input variable occurs nowhere
+;; else. The same holds for any input variable that the body lacks and that no surviving predicate outputs: no caller
+;; can bind it, so the predicate never fires in any instantiation, and the predicates reading ITS output follow. This
+;; is the ambiguity test of qualified types with functional dependencies (Jones, ESOP 2000: a scheme's predicate is
+;; ambiguous unless the type's variables determine its variables through the dependencies), with each predicate's
+;; inputs -> output as its dependency. A cycle keeps itself alive here; the cycle rule closes those.
+(defn ty-gz-free-vars [m vl]   ;; the variables of m outside the body
+  (reduce (fn [a kv] (if (= 0 (get vl (nth kv 0))) a (conj a (nth kv 0)))) [] m))
+(defn ty-gz-unmade? [iv prod]
+  (loop [j 0] (if (< j (count iv)) (if (nil? (get prod (nth iv j))) true (recur (+ j 1))) false)))
+(defn ty-gz-unmake [st ov wat]   ;; st [dead queue makers]: a dead predicate's outputs lose a maker; one left with none takes its readers
+  (loop [j 0 dead (nth st 0) q (nth st 1) prod (nth st 2)]
+    (if (< j (count ov))
+      (let [v (nth ov j) c0 (get prod v)]
+        (if (nil? c0)
+          (recur (+ j 1) dead q prod)
+          (if (< 1 c0)
+            (recur (+ j 1) dead q (assoc prod v (- c0 1)))
+            (let [ws (get wat v)
+                  dq (if (nil? ws)
+                       [dead q]
+                       (loop [i 0 d dead qq q]
+                         (if (< i (count ws))
+                           (let [k2 (nth ws i)]
+                             (if (nil? (get d k2)) (recur (+ i 1) (assoc d k2 true) (conj qq k2)) (recur (+ i 1) d qq)))
+                           [d qq])))]
+              (recur (+ j 1) (nth dq 0) (nth dq 1) (dissoc prod v))))))
+      [dead q prod])))
+(defn ty-gz-stuck [ps0 kept vl]   ;; the kept predicates (indices into ps0) that no instantiation can fire
+  (let [n (count kept)
+        io (loop [k 0 ins [] outs [] prod {} wat {}]
+             (if (< k n)
+               (let [p (nth ps0 (nth kept k)) h (nth p 0) ix (ty-out-ix h)
+                     iv (if (= h ":Call") [] (ty-gz-free-vars (ty-pred-ins-into p {}) vl))   ;; a pending call is resolved, never fired
+                     ov (if (nil? ix) [] (ty-gz-free-vars (ty-vset-into (nth p ix) {}) vl))]
+                 (recur (+ k 1) (conj ins iv) (conj outs ov)
+                        (loop [j 0 m prod] (if (< j (count ov)) (recur (+ j 1) (let [c (get m (nth ov j))] (assoc m (nth ov j) (if (nil? c) 1 (+ c 1))))) m))
+                        (loop [j 0 m wat] (if (< j (count iv)) (recur (+ j 1) (let [c (get m (nth iv j))] (assoc m (nth iv j) (if (nil? c) [k] (conj c k))))) m))))
+               [ins outs prod wat]))
+        ins (nth io 0) outs (nth io 1) wat (nth io 3)
+        d0 (loop [k 0 dead {} q []]
+             (if (< k n)
+               (if (ty-gz-unmade? (nth ins k) (nth io 2))
+                 (recur (+ k 1) (assoc dead k true) (conj q k))
+                 (recur (+ k 1) dead q))
+               [dead q (nth io 2)]))
+        dead (loop [qh 0 st d0]
+               (if (< qh (count (nth st 1)))
+                 (recur (+ qh 1) (ty-gz-unmake st (nth outs (nth (nth st 1) qh)) wat))
+                 (nth st 0)))]
+    (loop [k 0 a []] (if (< k n) (recur (+ k 1) (if (nil? (get dead k)) a (conj a (nth kept k)))) a))))
+
+;; ── improvement: a predicate's output is a function of its other positions, so two pending predicates equal but for
+;; their outputs have one output (the functional-dependency improvement rule); the copy is then dropped as a repeat.
+(defn ty-improve-once! []   ;; -> how many pairs were merged
+  (let [sub (deref ty-sub) pend (ty-pend-view)
+        _ (ty-stat-add! 7 1)
+        _ (ty-stat-add! 8 (count pend))]
+    (if (< (count pend) 2)
+      0
+      (loop [i 0 seen {} n 0]   ;; seen: head and first input (when a leaf) -> [[the predicate without its output, the output] …]
+        (if (< i (count pend))
+          (let [p (nth pend i) h (nth p 0) ix (ty-out-ix h)]
+            (if (if (nil? ix) true (= h ":Call"))
+              (recur (+ i 1) seen n)
+              (let [z (ty-zonk-in sub p)
+                    a (nth z (if (= h ":Arith") 2 1))
+                    k (str h (if (string? a) a "#"))
+                    m (assoc z ix 0) o2 (nth z ix)
+                    cur (get seen k)
+                    o (if (nil? cur) nil (loop [j 0] (if (< j (count cur)) (if (= (nth (nth cur j) 0) m) (nth (nth cur j) 1) (recur (+ j 1))) nil)))]
+                (cond (nil? o) (recur (+ i 1) (assoc seen k (if (nil? cur) [[m o2]] (conj cur [m o2]))) n)
+                      (= o o2) (recur (+ i 1) seen n)
+                      (if (ty-tv? (ty-walk o)) true (ty-tv? (ty-walk o2))) (do (ty-unify! o o2) (recur (+ i 1) seen (+ n 1)))
+                      :else (recur (+ i 1) seen n)))))
+          n)))))
+(defn ty-improve! []
+  (loop [round 0]
+    (when (< 0 (ty-improve-once!))
+      (ty-solve!)
+      (when (< round 8) (recur (+ round 1))))))
+
+(defn ty-settle! []   ;; solve, give equal predicates one output, and mark the state so the next reader does neither again
+  (when (not (ty-settled?))
+    (ty-solve!)
+    (when (not (ty-exact?)) (ty-improve!))
+    (when (ty-quiet?) (reset! ty-settled (ty-state-sig)))))
+(defn ty-back-settled! [s0 p0 st]   ;; back to a state taken after ty-settle! (st: it was settled then)
+  (ty-set-state! s0 p0)
+  (when st (let [g (ty-state-sig)] (reset! ty-quiet g) (reset! ty-settled g))))
+;; ── THE GROUP'S WALKS (default rules). ty-close-now! generalizes every member of a mutually recursive group from one
+;; settled state. A member's walk from there is: the predicates its body reaches (kept), those no instantiation can fire
+;; (amb), their outputs bound, the rest solved again, and the same from the state that leaves. The state a step leaves
+;; is a function of the state it starts from and of (kept, amb) alone, and the members of a group mostly take the same
+;; steps (MEASURED 2026-12-15, dev-image session, analyzer.vs's first 744 definitions: the 29 eo- walkers hold 725 pending
+;; predicates; each member kept 526-528 of 529 and bound 20, then kept 421-423 of 427 and bound 4, and was left with 0-2:
+;; 83.5 s of the close's 104 s, 3.5 s a member, the same two solves 29 times). So the states are kept as they are
+;; reached: ty-gz-trie is a vector of nodes [sub preds dedupe occ kids], node 0 the group's settled state; kids holds
+;; [body-variables kept amb child fresh kept-set amb-set], child the node that step leads to (-1: no step, the member's
+;; scheme is read here) and fresh the variables the step took, so the counter moves for a member that reuses it as its
+;; own walk would move it. A member whose body has the variables of an earlier one takes that one's kept and amb unread;
+;; one that keeps and binds the same predicates takes its state.
+;; The same predicates, not the same vectors: kept is in the order of the member's own levels (the scheme's order), and
+;; the 19 different bodies of that group gave 18 orders of 2 sets and ONE set of 20 to bind. So on a group's walk the
+;; predicates a step leaves pending stay in the node's own order (kept-set, amb-set: the indices ascending), which makes
+;; the state a step leaves a function of the node and the two sets. The scheme still reads kept by the member's levels.
+;; Both atoms are nil outside ty-close-now!'s loop over a group's members.
+(def ty-gz-trie (atom nil))
+(def ty-gz-at (atom nil))     ;; the node the solver's state is, where ty-generalize is entered on one; else nil
+(defn ty-gz-kid-bv [kids bvars]   ;; the entry of a member whose body had these variables
+  (loop [i 0] (if (< i (count kids)) (if (= (nth (nth kids i) 0) bvars) (nth kids i) (recur (+ i 1))) nil)))
+(defn ty-gz-kid-ka [kids ks as]   ;; an entry that leads to a node by this kept-set and amb-set
+  (loop [i 0]
+    (if (< i (count kids))
+      (let [k (nth kids i)]
+        (if (if (< -1 (nth k 3)) (if (= (nth k 6) as) (= (nth k 5) ks) false) false) k (recur (+ i 1))))
+      nil)))
+(defn ty-gz-asc [n pl]   ;; the reached predicates' indices, ascending
+  (loop [i 0 a []] (if (< i n) (recur (+ i 1) (if (nil? (get pl i)) a (conj a i))) a)))
+(defn ty-gz-asc-of [ks amb]   ;; those of ks (ascending) that amb names
+  (let [m (loop [k 0 m {}] (if (< k (count amb)) (recur (+ k 1) (assoc m (nth amb k) true)) m))]
+    (loop [k 0 a []] (if (< k (count ks)) (recur (+ k 1) (if (nil? (get m (nth ks k))) a (conj a (nth ks k)))) a))))
+(defn ty-gz-kid-put! [at e]   ;; one more entry on node at
+  (let [tr (deref ty-gz-trie) nd (nth tr at)]
+    (reset! ty-gz-trie (assoc tr at (assoc nd 4 (conj (nth nd 4) e))))))
+(defn ty-gz-body-levels [bvars]   ;; the body's variables at level 0: what the ambiguity rule and the quantifier order read of the levels
+  (loop [i 0 m {}] (if (< i (count bvars)) (recur (+ i 1) (assoc m (nth bvars i) 0)) m)))
+(defn ty-gz-amb-bind! [ps0 kept amb]   ;; §2.7: each ambiguous predicate's output is [:any :ambiguous]; the kept ones that are left become the pending set
+  (let [ambs (loop [k 0 m {}] (if (< k (count amb)) (recur (+ k 1) (assoc m (nth amb k) true)) m))]
+    (loop [k 0]
+      (when (< k (count amb))
+        (let [p (nth ps0 (nth amb k)) ix (ty-out-ix (nth p 0))]
+          (when (some? ix)
+            (let [o (ty-walk (nth p ix))] (when (ty-var? o) (ty-bind! o (ty-any ":ambiguous"))))))
+        (recur (+ k 1))))
+    (ty-set-preds! (loop [k 0 a []] (if (< k (count kept)) (recur (+ k 1) (if (nil? (get ambs (nth kept k))) (conj a (nth ps0 (nth kept k))) a)) a)))))
+(defn ty-gz-amb [ps0 kept vl occ]   ;; the kept predicates the ambiguity rule names (§2.7), by the rules in force
+  (if (ty-exact?)
+    (loop [k 0 a []] (if (< k (count kept)) (recur (+ k 1) (if (ty-gz-amb? (nth ps0 (nth kept k)) vl occ) (conj a (nth kept k)) a)) a))
+    (ty-gz-stuck ps0 kept vl)))
+(defn ty-gz-scheme [ps0 vss kept vl bvars body]   ;; the scheme term: the body's variables, then each kept predicate's new ones, in order
+  (let [keep (loop [k 0 a []] (if (< k (count kept)) (recur (+ k 1) (conj a (nth ps0 (nth kept k)))) a))
+        qv (loop [k 0 seen vl q bvars]
+             (if (< k (count kept))
+               (let [vs (nth vss (nth kept k))
+                     st (loop [j 0 sn seen qq q]
+                          (if (< j (count vs))
+                            (let [v (nth vs j)]
+                              (if (= -1 (get sn v)) (recur (+ j 1) sn qq) (if (= 0 (get sn v)) (recur (+ j 1) sn qq) (recur (+ j 1) (assoc sn v -1) (conj qq v)))))
+                            [sn qq]))]
+                 (recur (+ k 1) (nth st 0) (nth st 1)))
+               q))]
+    (if (= 0 (count qv)) body [":all" qv keep body])))
+(defn ty-gz-live-step [st ms ps]   ;; st [queue seen live]: each maker of one reached variable is live; what it reads is reached
+  (loop [k 0 q (nth st 0) seen (nth st 1) live (nth st 2)]
+    (if (< k (count ms))
+      (let [i (nth ms k)]
+        (if (some? (get live i))
+          (recur (+ k 1) q seen live)
+          (let [iv (ty-pred-ins-vec (nth ps i))
+                r (loop [j 0 q2 q s2 seen]
+                    (if (< j (count iv))
+                      (let [v (nth iv j)] (if (nil? (get s2 v)) (recur (+ j 1) (conj q2 v) (assoc s2 v true)) (recur (+ j 1) q2 s2)))
+                      [q2 s2]))]
+            (recur (+ k 1) (nth r 0) (nth r 1) (assoc live i true)))))
+      [q seen live])))
+(defn ty-gz-live-ix [dd bvars]   ;; [ps vss] -> the indices (ascending) of the live predicates. One is dropped only where
+  ;; firing it could bind nothing but its own output: that output is a bare variable it alone makes, which the
+  ;; body lacks and no kept predicate reads. Kept from the start: one whose output is not a bare variable (fired, it is
+  ;; met with the answer and can bind what the inputs hold; and one of ground output, which fired binds nothing, still
+  ;; gives its output to a caller's predicate of equal inputs through the improvement rule) or is a variable
+  ;; with a second maker (the two answers meet), and every pending call (the close resolves it against its callee,
+  ;; which binds its arguments too).
+  (let [ps (nth dd 0) n (count ps)
+        mk (loop [i 0 m {}]
+             (if (< i n)
+               (let [p (nth ps i) ix (ty-out-ix (nth p 0))
+                     ov (if (nil? ix) [] (ty-term-vvec (nth p ix)))]
+                 (recur (+ i 1) (loop [j 0 m2 m] (if (< j (count ov)) (recur (+ j 1) (let [c (get m2 (nth ov j))] (assoc m2 (nth ov j) (if (nil? c) [i] (conj c i))))) m2))))
+               m))
+        seeds (loop [i 0 a []]
+                (if (< i n)
+                  (let [p (nth ps i) h (nth p 0) ix (ty-out-ix h)]
+                    (recur (+ i 1)
+                           (cond (= h ":Call") (conj a i)
+                                 (nil? ix) a
+                                 (ty-tv? (nth p ix)) (if (< 1 (count (get mk (nth p ix)))) (conj a i) a)
+                                 :else (conj a i))))
+                  a))
+        st0 (ty-gz-live-step [bvars (loop [i 0 m {}] (if (< i (count bvars)) (recur (+ i 1) (assoc m (nth bvars i) true)) m)) {}] seeds ps)
+        live (loop [qh 0 st st0]
+               (if (< qh (count (nth st 0)))
+                 (let [ms (get mk (nth (nth st 0) qh))]
+                   (recur (+ qh 1) (if (nil? ms) st (ty-gz-live-step st ms ps))))
+                 (nth st 2)))]
+    (loop [i 0 a []] (if (< i n) (recur (+ i 1) (if (nil? (get live i)) a (conj a i))) a))))
+(defn ty-gz-pick [v ix]   ;; v's elements at the indices ix
+  (loop [i 0 a []] (if (< i (count ix)) (recur (+ i 1) (conj a (nth v (nth ix i)))) a)))
+(defn ty-gz-live [dd bvars]   ;; [ps vss] -> the same of the live predicates
+  (let [lx (ty-gz-live-ix dd bvars)]
+    (if (= (count lx) (count (nth dd 0))) dd [(ty-gz-pick (nth dd 0) lx) (ty-gz-pick (nth dd 1) lx)])))
+;; ── THE TWINS (VS_TYPES_LIVE). The improvement rule gives two pending predicates one output when their other positions
+;; are equal. Around a cycle they never are: two copies of one loop ([:Conj a x b] [:Join [:tuple] b a], and the same over
+;; a' b') read each other's outputs, so each copy stays (MEASURED 2026-12-15, dev-image session, ty-ready-in?: its 59 live
+;; predicates are seven copies of two such loops, one a call of ty-gr?, ty-kn? or ty-zonk-in). The copies are equal as
+;; equations, and a variable that only its own predicate makes (its output is that variable, or one term over it such
+;; as a nil split's [:or :nil t]), that the body lacks and no pending call holds, is in
+;; every instantiation the least answer of its equations (the cycle rule iterates from :none), so two such variables
+;; with equal equations are one variable. The classes are the coarsest partition of those variables under which each
+;; class's makers are equal position for position (Moore's refinement of an automaton's states: start from the heads,
+;; split a class whose members' makers differ once every variable is read as its class, stop when nothing splits).
+(defn ty-gz-twin-sig [t cls]   ;; t with each classed variable read as its class number
+  (cond
+    (string? t) (if (= (.charCodeAt t 0) 116) (let [c (get cls t)] (if (nil? c) t c)) t)
+    (vector? t)
+    (if (= 0 (count t))
+      t
+      (let [h (nth t 0)]
+        (if (or (= h ":any") (= h ":struct") (= h ":key"))
+          t
+          (loop [i 0 out []] (if (< i (count t)) (recur (+ i 1) (conj out (ty-gz-twin-sig (nth t i) cls))) out)))))
+    :else t))
+(defn ty-gz-twin-round [ps cand cls]   ;; one split -> [classes how-many]
+  (loop [i 0 groups {} cls2 {} k 0]
+    (if (< i (count cand))
+      (let [c (nth cand i) v (nth c 1) p (nth ps (nth c 0))
+            ix (ty-out-ix (nth p 0))
+            sg (assoc (ty-gz-twin-sig p cls) ix (ty-gz-twin-sig (nth p ix) (assoc cls v ":self")))
+            old (get cls v)
+            cur (get groups old)
+            hit (if (nil? cur) nil (loop [j 0] (if (< j (count cur)) (if (= (nth (nth cur j) 0) sg) (nth (nth cur j) 1) (recur (+ j 1))) nil)))]
+        (if (nil? hit)
+          (recur (+ i 1) (assoc groups old (if (nil? cur) [[sg k]] (conj cur [sg k]))) (assoc cls2 v k) (+ k 1))
+          (recur (+ i 1) groups (assoc cls2 v hit) k)))
+      [cls2 k])))
+(defn ty-gz-twin-bar [ps vss bvars]   ;; the variables that something besides one maker can bind: the body's, and a pending call's
+  (loop [i 0 m (loop [j 0 m0 {}] (if (< j (count bvars)) (recur (+ j 1) (assoc m0 (nth bvars j) true)) m0))]
+    (if (< i (count ps))
+      (recur (+ i 1) (if (= (nth (nth ps i) 0) ":Call")
+                       (let [vs (nth vss i)] (loop [j 0 m2 m] (if (< j (count vs)) (recur (+ j 1) (assoc m2 (nth vs j) true)) m2)))
+                       m))
+      m)))
+(defn ty-gz-twins [dd bvars]   ;; [ps vss] and the body's variables -> [[variable its-class's-first] …]
+  (let [ps (nth dd 0) n (count ps)
+        mk (loop [i 0 m {}]   ;; variable -> how many predicates' outputs hold it
+             (if (< i n)
+               (let [p (nth ps i) ix (ty-out-ix (nth p 0))
+                     ov (if (nil? ix) [] (ty-term-vvec (nth p ix)))]
+                 (recur (+ i 1) (loop [j 0 m2 m] (if (< j (count ov)) (recur (+ j 1) (let [c (get m2 (nth ov j))] (assoc m2 (nth ov j) (if (nil? c) 1 (+ c 1))))) m2))))
+               m))
+        bar (ty-gz-twin-bar ps (nth dd 1) bvars)
+        st (loop [i 0 cand [] heads {} cls {} k 0]
+             (if (< i n)
+               (let [p (nth ps i) h (nth p 0) ix (ty-out-ix h)
+                     o0 (if (if (nil? ix) true (= h ":Call")) nil (nth p ix))
+                     ov (if (nil? o0) [] (if (ty-tv? o0) [o0] (ty-term-vvec o0)))   ;; an output of one variable: t, [:or :nil t]
+                     o (if (= 1 (count ov)) (nth ov 0) nil)]
+                 (if (if (nil? o) false (if (= 1 (get mk o)) (nil? (get bar o)) false))
+                   (let [hk (if (= h ":Arith") (str h (nth p 1)) h) c (get heads hk)]
+                     (if (nil? c)
+                       (recur (+ i 1) (conj cand [i o]) (assoc heads hk k) (assoc cls o k) (+ k 1))
+                       (recur (+ i 1) (conj cand [i o]) heads (assoc cls o c) k)))
+                   (recur (+ i 1) cand heads cls k)))
+               [cand cls k]))
+        cand (nth st 0)]
+    (if (< (nth st 2) (count cand))   ;; else every candidate has a head of its own: nothing to merge
+      (let [cls (loop [c (nth st 1) k (nth st 2) round 0]
+                  (let [r (ty-gz-twin-round ps cand c)]
+                    (cond (= (nth r 1) k) (nth r 0)
+                          (< round 64) (recur (nth r 0) (nth r 1) (+ round 1))
+                          :else nil)))]
+        (if (nil? cls)
+          []
+          (loop [i 0 reps {} out []]
+            (if (< i (count cand))
+              (let [v (nth (nth cand i) 1) c (get cls v) r (get reps c)]
+                (if (nil? r) (recur (+ i 1) (assoc reps c v) out) (recur (+ i 1) reps (conj out [v r]))))
+              out))))
+      [])))
+(defn ty-gz-twins! [tw]   ;; each variable is its class's first
+  (loop [i 0] (when (< i (count tw)) (ty-unify! (nth (nth tw i) 0) (nth (nth tw i) 1)) (recur (+ i 1)))))
+(declare ty-generalize)
+(defn ty-generalize-at [at body final]   ;; ty-generalize where the solver's state is node at of ty-gz-trie (settled, final rules)
+  (let [nd (nth (deref ty-gz-trie) at)
+        bvars (ty-vars-walk body [])
+        hit (ty-gz-kid-bv (nth nd 4) bvars)]
+    (if (some? hit)
+      (let [dd (nth nd 2) kept (nth hit 1) amb (nth hit 2) child (nth hit 3)]
+        (if (< -1 child)
+          (let [c (nth (deref ty-gz-trie) child)]
+            (ty-back-settled! (nth c 0) (nth c 1) true)
+            (reset! ty-ctr (+ (deref ty-ctr) (nth hit 4)))
+            (ty-generalize-at child (ty-zonk-in (nth c 0) body) final))
+          (if (< 0 (count amb))
+            (do (ty-gz-amb-bind! (nth dd 0) (nth hit 5) (nth hit 6))   ;; a step that left no settled state: walked again, off the trie
+                (ty-generalize body final))
+            (ty-gz-scheme (nth dd 0) (nth dd 1) kept (ty-gz-body-levels bvars) bvars body))))
+      (let [dd (if (nil? (nth nd 2)) (ty-gz-dedupe (nth nd 0) (nth nd 1)) (nth nd 2))
+            ps0 (nth dd 0) vss (nth dd 1)
+            occ (if (nil? (nth nd 3)) (ty-gz-occ vss) (nth nd 3))
+            _ (when (nil? (nth nd 3)) (reset! ty-gz-trie (assoc (deref ty-gz-trie) at [(nth nd 0) (nth nd 1) dd occ (nth nd 4)])))
+            lx0 (if (ty-live?) (ty-gz-live-ix dd bvars) nil)   ;; the member's own live predicates, by the node's indices
+            lx (if (nil? lx0) nil (if (= (count lx0) (count ps0)) nil lx0))
+            vss1 (if (nil? lx) vss (ty-gz-pick vss lx))
+            lv (ty-gz-levels bvars vss1 (if (nil? lx) occ (ty-gz-occ vss1)))
+            vl (nth lv 0)
+            kept1 (ty-gz-kept (count vss1) (nth lv 1))
+            kept (if (nil? lx) kept1 (ty-gz-pick lx kept1))
+            amb (if final (ty-gz-amb ps0 kept vl occ) [])]
+        (if (< 0 (count amb))
+          (let [ks1 (ty-gz-asc (count vss1) (nth lv 1))
+                ks (if (nil? lx) ks1 (ty-gz-pick lx ks1))
+                as (ty-gz-asc-of ks amb)
+                e (ty-gz-kid-ka (nth (nth (deref ty-gz-trie) at) 4) ks as)]
+            (if (some? e)
+              (let [child (nth e 3) c (nth (deref ty-gz-trie) child)]
+                (ty-gz-kid-put! at [bvars kept amb child (nth e 4) ks as])
+                (ty-back-settled! (nth c 0) (nth c 1) true)
+                (reset! ty-ctr (+ (deref ty-ctr) (nth e 4)))
+                (ty-generalize-at child (ty-zonk-in (nth c 0) body) final))
+              (let [c0 (deref ty-ctr)]
+                (ty-gz-amb-bind! ps0 ks as)
+                (ty-settle!)
+                (if (ty-settled?)
+                  (let [s1 (deref ty-sub) p1 (ty-pend) child (count (deref ty-gz-trie))]
+                    (reset! ty-gz-trie (conj (deref ty-gz-trie) [s1 p1 nil nil []]))
+                    (ty-gz-kid-put! at [bvars kept amb child (- (deref ty-ctr) c0) ks as])
+                    (ty-generalize-at child (ty-zonk-in s1 body) final))
+                  (do (ty-gz-kid-put! at [bvars kept amb -1 0 ks as])
+                      (ty-generalize body final))))))
+          (do (ty-gz-kid-put! at [bvars kept amb -1 0 nil nil])
+              (ty-gz-scheme ps0 vss kept vl bvars body)))))))
+(defn ty-generalize [body0 final]   ;; the pending predicates and a body -> the scheme term; final: the ambiguity rule applies (§2.7)
+  (ty-settle!)
+  (let [at (deref ty-gz-at)]
+    (if (some? at)
+      (do (reset! ty-gz-at nil)   ;; the walk holds its own place; anything else that generalizes meanwhile is off the trie
+          (ty-generalize-at at (ty-zonk-in (deref ty-sub) body0) final))
+      (let [sub (deref ty-sub)
+            body (ty-zonk-in sub body0)
+            pre (deref ty-gz-pre)
+            dd0 (if (nil? pre) (ty-gz-dedupe sub (ty-pend)) (do (reset! ty-gz-pre nil) pre))
+            bvars (ty-vars-walk body [])
+            ;; the live cut first, the twins among what it keeps: a live predicate reads only live makers' outputs, so the
+            ;; classes of the kept variables are the same with the dropped predicates there or not, and the refinement
+            ;; reads the survivors alone (MEASURED 2026-12-16, pair 648309cec2926fa5, toolchain/meter.vs with the switch
+            ;; on: 95 of 532 inference samples in ty-gz-twins over every pending predicate)
+            dd (if (ty-live?) (ty-gz-live dd0 bvars) dd0)
+            _ (ty-stat-gz! (count (nth dd0 0)) (count (nth dd 0)))
+            tw (if (ty-live?) (ty-gz-twins dd bvars) [])]
+        (if (< 0 (count tw))
+          (do (ty-gz-twins! tw)
+              (ty-generalize body final))
+          (let [ps0 (nth dd 0) vss (nth dd 1)
+                occ (ty-gz-occ vss)
+                lv (ty-gz-levels bvars vss occ)
+                vl (nth lv 0)
+                kept (ty-gz-kept (count ps0) (nth lv 1))
+                amb (if final (ty-gz-amb ps0 kept vl occ) [])]
+            (if (< 0 (count amb))
+              (do (ty-gz-amb-bind! ps0 kept amb)
+                  (ty-generalize body final))
+              (ty-gz-scheme ps0 vss kept vl bvars body))))))))
+
+;; ── constraint generation over the analyzed node (§2.7's table)
+(defn ty-ground-call! [inst]   ;; §2.7 ground-call: a scheme variable no argument determined and no predicate outputs is :none
+  (let [sub (deref ty-sub) ps (nth inst 2) vs (nth inst 1)
+        outs (loop [i 0 m {}]
+               (if (< i (count ps))
+                 (let [p (nth ps i) ix (ty-out-ix (nth p 0))]
+                   (recur (+ i 1) (if (nil? ix) m (ty-vset-into (ty-zonk-in sub (nth p ix)) m))))
+                 m))]
+    (loop [i 0]
+      (when (< i (count vs))
+        (let [w (ty-walk (nth vs i))]
+          (when (ty-var? w) (when (nil? (get outs w)) (ty-bind! w ":none"))))
+        (recur (+ i 1))))))
+(defn ty-lit-type [v]
+  (let [k (vs.ir/__vs-litKind v)]
+    (cond (= k "null") ":nil" (= k "true") ":boolean" (= k "false") ":boolean"
+          (= k "int") ":long" (= k "wide-int") ":long" (= k "bigint") ":bigint" (= k "float") ":double"
+          (= k "string") ":string" (= k "kw") ":keyword" (= k "char") ":char" (= k "regex") ":regex"
+          :else (ty-any [":refused" "literal"]))))
+(defn ty-kw-text [n]   ;; a keyword literal node -> ":k" / ":ns/k", else nil
+  (if (= (.-op n) "literal")
+    (let [v (.-value n)]
+      (if (= (vs.ir/__vs-litKind v) "kw")
+        (let [ns (vs.reader/keyword-ns v)] (str ":" (if (nil? ns) "" (str ns "/")) (.-name v)))
+        nil))
+    nil))
+(defn ty-str-lit [n] (if (= (.-op n) "literal") (let [v (.-value n)] (if (= (vs.ir/__vs-litKind v) "string") v nil)) nil))
+(defn ty-nil-lit? [n] (if (= (.-op n) "literal") (= (vs.ir/__vs-litKind (.-value n)) "null") false))
+(defn ty-var-name [n] (if (= (.-op n) "var") (.-name n) nil))
+
+(defn ty-slot! [cx slot t]
+  (let [s (:slots cx)] (when (some? s) (reset! s (assoc (deref s) slot t))))
+  (assoc cx :g (assoc (:g cx) slot t)))
+
+(defn ty-split-nil [t]   ;; a variable tested for nil is split once: t := [:or :nil t']
+  (let [w (ty-walk t)]
+    (if (ty-var? w)
+      (let [t2 (ty-fresh)] (ty-bind! w [":or" ":nil" t2]) [":or" ":nil" t2])
+      (ty-zonk w))))
+(defn ty-minus-nil [t falsy]
+  (let [w (ty-split-nil t)]
+    (cond (= w ":nil") ":none"
+          (if (vector? w) (= (nth w 0) ":or") false) (ty-mk-or (reduce (fn [a m] (if (= m ":nil") a (conj a m))) [] (ty-drop w 1)))
+          :else w)))
+(defn ty-meet-nil [t falsy]   ;; x met with :nil (and :boolean for a truthiness test)
+  (let [w (ty-split-nil t)]
+    (cond (= w ":nil") ":nil"
+          (ty-any? w) w
+          (if falsy (= w ":boolean") false) ":boolean"
+          (if (vector? w) (= (nth w 0) ":or") false)
+          (ty-mk-or (reduce (fn [a m] (if (if (= m ":nil") true (if falsy (= m ":boolean") false)) (conj a m) a)) [] (ty-drop w 1)))
+          :else ":none")))
+(defn ty-narrow [cx test]   ;; occurrence typing -> [then-cx else-cx]; the facts solved so far first
+  (ty-solve-plain!)
+  (let [op (.-op test)]
+    (cond
+      (= op "local")
+      (let [s (.-slot test) t (get (:g cx) s)]
+        (if (nil? t) [cx cx] [(ty-slot! cx s (ty-minus-nil t true)) (ty-slot! cx s (ty-meet-nil t true))]))
+      (= op "call")
+      (let [hn (ty-var-name (ty-node (.-fn test))) args (ty-kids (.-args test))
+            b (if (nil? hn) nil (ty-bare hn))]
+        (if (if (some? b) (= (count args) 1) false)
+          (let [a (nth args 0)]
+            (cond
+              (= b "not") (let [r (ty-narrow cx a)] [(nth r 1) (nth r 0)])
+              (= (.-op a) "local")
+              (let [s (.-slot a) t (get (:g cx) s)]
+                (cond (nil? t) [cx cx]
+                      (= b "nil?") [(ty-slot! cx s (ty-meet-nil t false)) (ty-slot! cx s (ty-minus-nil t false))]
+                      (= b "some?") [(ty-slot! cx s (ty-minus-nil t false)) (ty-slot! cx s (ty-meet-nil t false))]
+                      (= b "seq") [(ty-slot! cx s (ty-minus-nil t false)) cx]
+                      :else [cx cx]))
+              :else [cx cx]))
+          [cx cx]))
+      :else [cx cx])))
+
+(defn ty-join-out [a b]   ;; a fresh r with [:Join a b r]
+  (let [za (ty-zonk a) zb (ty-zonk b)]
+    (cond (= za zb) za (= za ":none") zb (= zb ":none") za
+          :else (let [r (ty-fresh)] (reset! ty-preds (conj (deref ty-preds) [":Join" za zb r])) r))))
+
+(defn ty-gen-kids [cx nodes] (loop [i 0 acc []] (if (< i (count nodes)) (recur (+ i 1) (conj acc (ty-gen cx (nth nodes i)))) acc)))
+
+(defn ty-gen-fn-arity [cx a]   ;; one arity -> [params rest ret] (monomorphic)
+  (let [ps (ty-kids (.-params a))
+        va (if (.-variadic a) true false)
+        nfix (if va (- (count ps) 1) (count ps))
+        rest-e (if va (ty-fresh) nil)
+        cx2 (loop [i 0 c (assoc cx :loop nil)]
+              (if (< i (count ps))
+                (let [b (nth ps i)]
+                  (recur (+ i 1) (ty-slot! c (.-slot b) (if (if va (= i nfix) false) [":or" ":nil" [":seq" rest-e]] (ty-fresh)))))
+                c))
+        ptys (loop [i 0 acc []] (if (< i nfix) (recur (+ i 1) (conj acc (get (:g cx2) (.-slot (nth ps i))))) acc))
+        ret (ty-gen cx2 (ty-node (.-body a)))]
+    [ptys rest-e ret]))
+(defn ty-fn-arities [n] (if (.-multi n) (ty-kids (.-arities n)) [n]))
+(defn ty-arity-pick [ars n]   ;; [[params rest ret] …] -> the index for n arguments, or -1
+  (let [exact (loop [i 0] (if (< i (count ars)) (if (if (nil? (nth (nth ars i) 1)) (= (count (nth (nth ars i) 0)) n) false) i (recur (+ i 1))) -1))]
+    (if (<= 0 exact)
+      exact
+      (loop [i 0] (if (< i (count ars)) (if (if (some? (nth (nth ars i) 1)) (<= (count (nth (nth ars i) 0)) n) false) i (recur (+ i 1))) -1)))))
+
+(defn ty-gen-lambda [cx n]   ;; a nested fn literal: monomorphic, its self name its own type
+  (let [self (ty-fresh)
+        cx2 (if (nil? (.-selfSlot n)) cx (assoc-in cx [:g (.-selfSlot n)] self))
+        ars (ty-vmap (fn [a] (ty-gen-fn-arity cx2 a)) (ty-fn-arities n))
+        t (into [":fn"] ars)]
+    (ty-unify! self t)
+    t))
+
+(defn ty-gen [cx n0]
+  (let [n (ty-node n0)]
+    (if (nil? n)
+      ":nil"
+      (let [op (.-op n)]
+        (cond
+          (= op "literal") (ty-lit-type (.-value n))
+          (= op "local") (let [t (get (:g cx) (.-slot n))] (if (nil? t) (let [f (ty-fresh)] f) t))
+          (= op "var") (ty-gen-call cx n nil)
+          (= op "var-ref") ":var"
+          (= op "do") (let [fs (ty-kids (.-forms n))] (if (= 0 (count fs)) ":nil" (nth (ty-gen-kids cx fs) (- (count fs) 1))))
+          (= op "if")
+          (let [test (ty-node (.-test n))
+                door (if (= (.-op test) "call")
+                       (let [hn (ty-var-name (ty-node (.-fn test))) as (ty-kids (.-args test))]
+                         (if (if (= hn "vs.core/rt-same?") (= (.-op (nth as 0)) "local") false)
+                           (get (:doors cx) (.-slot (nth as 0))) nil))
+                       nil)]
+            (if (some? door)
+              door
+              (let [_ (ty-gen cx test)
+                    nc (ty-narrow cx test)
+                    th (ty-gen (nth nc 0) (.-then n))
+                    el (ty-gen (nth nc 1) (.-else n))]
+                (ty-join-out th el))))
+          (= op "let")
+          (let [bs (ty-kids (.-bindings n))
+                cx2 (loop [i 0 c cx]
+                      (if (< i (count bs))
+                        (let [b (nth bs i)
+                              init (ty-node (.-init b))
+                              t (ty-gen c init)
+                              c2 (ty-slot! c (.-slot b) t)]
+                          (recur (+ i 1)
+                                 (if (if (= (.-op init) "call") (= (ty-var-name (ty-node (.-fn init))) "vs.core/rt-get-door") false)
+                                   (assoc-in c2 [:doors (.-slot b)] t)
+                                   c2)))
+                        c))]
+            (ty-gen cx2 (.-body n)))
+          (= op "loop")
+          (let [bs (ty-kids (.-bindings n))
+                feeds (atom [])
+                inits (ty-vmap (fn [b] (ty-gen cx (.-init b))) bs)
+                vs (ty-vmap (fn [b] (ty-fresh)) bs)
+                cx2 (loop [i 0 c (assoc cx :loop feeds)]
+                      (if (< i (count bs)) (recur (+ i 1) (ty-slot! c (.-slot (nth bs i)) (nth vs i))) c))
+                body (ty-gen cx2 (.-body n))]
+            (loop [i 0]
+              (when (< i (count bs))
+                (let [acc (reduce (fn [a f] (if (< i (count f)) (ty-join-out a (nth f i)) a)) (nth inits i) (deref feeds))]
+                  (ty-unify! (nth vs i) acc))
+                (recur (+ i 1))))
+            body)
+          (= op "recur")
+          (let [ts (ty-gen-kids cx (ty-kids (.-args n)))]
+            (when (some? (:loop cx)) (swap! (:loop cx) conj ts))
+            ":none")
+          (= op "throw") (do (ty-gen cx (.-expr n)) ":none")
+          (= op "fn") (ty-gen-lambda cx n)
+          (= op "call") (ty-gen-call cx (ty-node (.-fn n)) (ty-kids (.-args n)))
+          (= op "vector") (into [":tuple"] (ty-gen-kids cx (ty-kids (.-items n))))
+          (= op "set") [":set" (ty-mk-or (ty-gen-kids cx (ty-kids (.-items n))))]
+          (= op "map")
+          (let [ks (ty-kids (.-keys n)) vs (ty-gen-kids cx (ty-kids (.-vals n)))
+                kws (ty-vmap ty-kw-text ks)]
+            (if (every? some? kws)
+              [":named" (loop [i 0 fs []] (if (< i (count kws)) (recur (+ i 1) (ty-named-put fs (nth kws i) (nth vs i))) fs))]
+              [":map" (ty-mk-or (ty-gen-kids cx ks)) (ty-mk-or vs)]))
+          (= op "try")
+          (let [b (ty-gen cx (.-body n))
+                cs (ty-vmap (fn [c] (ty-gen cx (.-body c))) (ty-kids (.-catches n)))]
+            (when (some? (.-finally n)) (ty-gen cx (.-finally n)))
+            (reduce (fn [a c] (ty-join-out a c)) b cs))
+          (= op "letfn")
+          (let [bs (ty-kids (.-bindings n))
+                cx2 (reduce (fn [c b] (ty-slot! c (.-slot b) (ty-fresh))) cx bs)]
+            (doseq [b bs] (ty-unify! (get (:g cx2) (.-slot b)) (ty-gen cx2 (.-init b))))
+            (ty-gen cx2 (.-body n)))
+          (= op "def") (do (ty-gen cx (.-init n)) ":var")
+          (= op "ns") ":nil"
+          (= op "quote") (let [k (vs.ir/__vs-litKind (.-form n))]
+                           (cond (= k "kw") ":keyword" (= k "string") ":string" (= k "int") ":long"
+                                 (reader-symbol? (.-form n)) ":symbol"
+                                 :else (ty-any [":refused" "quote"])))
+          (= op "set!") (ty-any ":set!")
+          (= op "interop") (ty-any [":interop" (str (.-method n))])
+          (= op "interop-prop") (ty-any [":interop" (str (.-prop n))])
+          (= op "new") (ty-any [":interop" (str (.-class n))])
+          (= op "js-var") (ty-any [":interop" (str (.-name n))])
+          :else (ty-any [":interop" (str op)]))))))
+
+(defn ty-redef-name [n]   ;; with-redefs-fn's map: the first var name it rebinds
+  (let [found (atom nil)]
+    (letfn [(walk [x] (let [m (ty-node x)]
+                        (when (if (nil? (deref found)) (some? m) false)
+                          (cond (= (.-op m) "call")
+                                (let [hn (ty-var-name (ty-node (.-fn m))) as (ty-kids (.-args m))]
+                                  ;; never the bare text (ty-prelude's note): a bare "vs.core/rt-var-of-fn" here keyed
+                                  ;; rt-var-of-fn's closure row, made it an invoke.d1 arm, and the core's walk took the
+                                  ;; coarse fallback (the landing of 4a1a7c12c1e, 2026-12-14: E 2017 44866 33661825 0,
+                                  ;; path … invoke/d1 -> rt-var-of-fn -> var_fn -> fnval -> clo0 -> clo-new; global 6122,
+                                  ;; read by this closure and invoke/d1 only)
+                                  (if (if (= hn (subs "vs.core/rt-var-of-fn " 0 20)) (< 0 (count as)) false)
+                                    (reset! found (ty-str-lit (nth as 0)))
+                                    (doseq [a as] (walk a))))
+                                (= (.-op m) "map") (doseq [k (ty-kids (.-keys m))] (walk k))))))]
+      (walk n))
+    (deref found)))
+
+(defn ty-mono-apply! [mono args]   ;; a call to a monomorphic member (an SCC peer, an arity of this defn)
+  (ty-apply-fn! mono args "self"))
+
+
+;; A scheme with no predicates whose picked arity has distinct variables for parameters, takes exactly that many
+;; arguments and returns a ground type: instantiating it and unifying the fresh parameters with the arguments binds
+;; nothing an answer reads, so the call's type is that return ((= a b), (nil? x), a callee summarized
+;; [:all [t0 t1] [] [:fn [[t0 t1] R]]]). MEASURED 2026-12-15, dev-image session: ty-inst and ty-apply-fn! together about
+;; 1.5 ms a call node, 3,002 call nodes in jit_wasm.vs forms 0-416.
+(defn ty-distinct-vars? [ps]
+  (loop [i 0 seen {}]
+    (if (< i (count ps))
+      (let [p (nth ps i)]
+        (if (if (ty-tv? p) (nil? (get seen p)) false) (recur (+ i 1) (assoc seen p true)) false))
+      true)))
+(defn ty-const-ret [t n]   ;; a scheme term and an argument count -> the return no argument changes, or nil
+  (if (if (vector? t) (if (= (nth t 0) ":all") (= 0 (count (nth t 2))) false) false)
+    (let [f (nth t 3)]
+      (if (if (vector? f) (= (nth f 0) ":fn") false)
+        (let [k (loop [i 1] (if (< i (count f)) (if (if (nil? (nth (nth f i) 1)) (= (count (nth (nth f i) 0)) n) false) i (recur (+ i 1))) -1))
+              k2 (if (<= 0 k) k (loop [i 1] (if (< i (count f)) (if (if (some? (nth (nth f i) 1)) (<= (count (nth (nth f i) 0)) n) false) i (recur (+ i 1))) -1)))]
+          (if (< k2 0)
+            nil
+            (let [a (nth f k2)]
+              (if (if (= (count (nth a 0)) n) (ty-distinct-vars? (nth a 0)) false)
+                (if (ty-gr? {} (nth a 2)) (nth a 2) nil)
+                nil))))
+        nil))
+    nil))
+(def ty-const-rets (atom {}))   ;; prelude name -> {argument count -> [the return or nil]}
+(defn ty-prelude-const-ret [nm t n]
+  (let [by (get (deref ty-const-rets) nm) hit (if (nil? by) nil (get by n))]
+    (if (nil? hit)
+      (let [r (ty-const-ret t n)]
+        (reset! ty-const-rets (assoc (deref ty-const-rets) nm (assoc (if (nil? by) {} by) n [r])))
+        r)
+      (nth hit 0))))
+
+(def ty-call-kinds (atom {}))   ;; callee name -> which arm of ty-gen-call takes it (0: none of the named ones), read once a name
+(defn ty-call-kind-of [nm]
+  (let [b (ty-bare nm)]
+    (cond (or (= b "eval") (= b "load-string")) 1
+          (= b "apply") 2
+          (= b "with-redefs-fn") 3
+          (or (= nm "vs.core/rt-get-door") (ty-starts? nm "vs.core/prog--get--")) 4
+          (= nm "vs.core/rt-same?") 5
+          (= nm "vs.core/rt-lng-bits") 6
+          (= nm "vs.core/rt-dbl-bits") 7
+          (ty-starts? nm "vs.core/rt-ptc-call") 8
+          (ty-starts? nm "vs.core/prog-h-defmulti") 9
+          (or (= b "get") (= b "assoc") (= b "dissoc") (= b "contains?")) 10   ;; a literal keyword key is read as [:key k]
+          :else 0)))
+(defn ty-call-kind [nm]
+  (let [k (get (deref ty-call-kinds) nm)]
+    (if (nil? k)
+      (let [k2 (ty-call-kind-of nm)] (reset! ty-call-kinds (assoc (deref ty-call-kinds) nm k2)) k2)
+      k)))
+
+(defn ty-gen-call [cx head args]   ;; args nil: the head in value position
+  (let [op (.-op head)]
+    (cond
+      (= op "var")
+      (let [nm (.-name head)
+            k (if (nil? args) 0 (ty-call-kind nm))
+            ats (if (nil? args) nil (ty-gen-kids cx args))]
+        (cond
+          (nil? args)
+          (let [t (ty-prelude-term nm)]
+            (if (some? t)
+              (nth (ty-inst t) 0)
+              (let [r (ty-fresh)] (reset! ty-preds (conj (deref ty-preds) [":Call" nm nil r])) r)))
+          (= k 1) (ty-any ":eval")
+          (= k 2)
+          (let [lst (if (< 1 (count args)) (nth args (- (count args) 1)) nil)]
+            (if (if (some? lst) (= (.-op lst) "vector") false)
+              (let [f (nth ats 0)]
+                (ty-apply-fn! f (into (ty-take (ty-drop ats 1) (- (count ats) 2)) (ty-drop (nth ats (- (count ats) 1)) 1)) "apply"))
+              (ty-any ":apply-unknown")))
+          (= k 3)
+          (let [v (if (< 0 (count args)) (ty-redef-name (nth args 0)) nil)]
+            (ty-any [":with-redefs" (if (nil? v) "?" v)]))
+          (= k 4)
+          (let [r (ty-fresh)
+                kt (let [kw (if (< 1 (count args)) (ty-kw-text (nth args 1)) nil)]
+                     (if (some? kw) [":key" kw] (if (< 1 (count ats)) (nth ats 1) ":nil")))]
+            (reset! ty-preds (conj (deref ty-preds) [":Get" (nth ats 0) kt r]))
+            (if (if (< 2 (count args)) (not (ty-nil-lit? (nth args 2))) false)
+              (ty-join-out r (nth ats 2))
+              r))
+          (= k 5) ":boolean"
+          (= k 6) ":long"
+          (= k 7) ":double"
+          (= k 8)
+          (ty-any [":open-protocol" (if (some? (:proto cx)) (:proto cx) (let [s (ty-str-lit (nth args 0))] (if (nil? s) "?" s)))])
+          (= k 9) (ty-any ":multimethod")
+          (= nm (:self-name cx)) (ty-self-call cx ats)
+          :else
+          (let [t (ty-prelude-term nm)
+                ats (if (if (= k 10) (< 1 (count args)) false)
+                      (let [kw (ty-kw-text (nth args 1))] (if (some? kw) (assoc ats 1 [":key" kw]) ats))
+                      ats)]
+            (if (some? t)
+              (let [c (ty-prelude-const-ret nm t (count ats))]
+                (if (some? c)
+                  c
+                  (let [inst (ty-inst t)
+                        r (ty-apply-fn! (nth inst 0) ats nm)]
+                    (when (every? ty-ground? ats) (ty-ground-call! inst))
+                    r)))
+              (let [r (ty-fresh)] (reset! ty-preds (conj (deref ty-preds) [":Call" nm ats r])) r)))))
+      (if (= op "local") (if (some? (:self-slot cx)) (= (.-slot head) (:self-slot cx)) false) false)
+      (if (nil? args) (:self-ty cx) (ty-self-call cx (ty-gen-kids cx args)))
+      :else
+      (let [f (ty-gen cx head)]
+        (if (nil? args) f (ty-apply-fn! f (ty-gen-kids cx args) "local"))))))
+
+(defn ty-self-call [cx ats]   ;; a call of the defn being inferred: its arity by count, generalized or monomorphic
+  (let [ars (:arities cx)
+        k (if (nil? ars) -1 (ty-arity-pick (:arity-shapes cx) (count ats)))]
+    (if (< k 0)
+      (if (some? (:self-ty cx)) (ty-apply-fn! (:self-ty cx) ats "self") (ty-any [":arity" (str (:self-name cx)) (count ats)]))
+      (let [sch (get (deref (:schemes cx)) k)]
+        (if (some? sch)
+          (let [inst (ty-inst sch) r (ty-apply-fn! (nth inst 0) ats "self")]
+            (when (every? ty-ground? ats) (ty-ground-call! inst))
+            r)
+          (ty-apply-fn! [":fn" (get (deref (:monos cx)) k)] ats "self"))))))
+
+(defn ty-apply-fn! [f0 ats nm]   ;; §2.7 calls, rules 1, 3 and 4
+  (let [f (ty-walk f0)]
+    (cond
+      (ty-var? f) (let [r (ty-fresh)] (ty-unify! f [":fn" [ats nil r]]) r)
+      (= f ":none") ":none"
+      (ty-any? f) (if (= (nth f 1) ":multimethod") f (ty-any ":call-any"))
+      (if (vector? f) (= (nth f 0) ":fn") false)
+      (let [ars (ty-drop f 1) k (ty-arity-pick ars (count ats))]
+        (if (< k 0)
+          (ty-any [":arity" nm (count ats)])
+          (let [a (nth ars k) ps (nth a 0)]
+            (ty-unify-all! ps ats)
+            (loop [i (count ps)] (when (< i (count ats)) (ty-unify! (nth a 1) (nth ats i)) (recur (+ i 1))))
+            (nth a 2))))
+      :else (ty-any ":call-any"))))
+
+;; ── definitions: the arities as call-graph nodes, the constraint set, the env (§2.3, §2.7)
+(defn ty-children [n0]   ;; every child node of an analyzed node (for the walks below)
+  (let [n (ty-node n0)]
+    (if (nil? n)
+      []
+      (let [op (.-op n)]
+        (cond
+          (or (= op "if")) [(ty-node (.-test n)) (ty-node (.-then n)) (ty-node (.-else n))]
+          (or (= op "throw") (= op "js-await")) [(ty-node (.-expr n))]
+          (= op "set!") [(ty-node (.-target n)) (ty-node (.-val n))]
+          (= op "do") (ty-kids (.-forms n))
+          (or (= op "recur") (= op "js*") (= op "new")) (ty-kids (.-args n))
+          (or (= op "vector") (= op "set")) (ty-kids (.-items n))
+          (= op "call") (into [(ty-node (.-fn n))] (ty-kids (.-args n)))
+          (= op "map") (into (ty-kids (.-keys n)) (ty-kids (.-vals n)))
+          (= op "interop") (into [(ty-node (.-target n))] (ty-kids (.-args n)))
+          (= op "interop-prop") [(ty-node (.-target n))]
+          (= op "def") [(ty-node (.-init n))]
+          (or (= op "let") (= op "loop") (= op "letfn"))
+          (conj (ty-vmap (fn [b] (ty-node (.-init b))) (ty-kids (.-bindings n))) (ty-node (.-body n)))
+          (= op "try") (let [cs (ty-vmap (fn [c] (ty-node (.-body c))) (ty-kids (.-catches n)))
+                             b (into [(ty-node (.-body n))] cs)]
+                         (if (some? (.-finally n)) (conj b (ty-node (.-finally n))) b))
+          (= op "fn") (ty-vmap (fn [a] (ty-node (.-body a))) (ty-fn-arities n))
+          :else [])))))
+
+(defn ty-self-counts [n self-slot self-name acc]   ;; the argument counts of every self call under n
+  (let [m (ty-node n)]
+    (if (nil? m)
+      acc
+      (let [acc2 (if (= (.-op m) "call")
+                   (let [h (ty-node (.-fn m))]
+                     (if (or (if (= (.-op h) "local") (if (some? self-slot) (= (.-slot h) self-slot) false) false)
+                             (if (= (.-op h) "var") (= (.-name h) self-name) false))
+                       (conj acc (form-count-or-0 (.-args m)))
+                       acc))
+                   acc)]
+        (reduce (fn [a c] (ty-self-counts c self-slot self-name a)) acc2 (ty-children m))))))
+(defn form-count-or-0 [arr] (if (nil? arr) 0 (form-count arr)))
+
+;; Tarjan's SCCs over four state atoms handed down as one vector, by plain calls: no closure. MEASURED before
+;; (pair 9a1914f9a95d4dc5, 2026-12-15 ~12:10 AM ET): every `vs run` stopped `RUN-TRIP form 0 vs.core/conj-slab-arm` at the
+;; session's dump (ty-close! -> ty-sccs). The letfn's visit closed over six atoms; in the linked builder a closure past four
+;; captures is packed through vs-vector (the adapter DIRECT/shape-6), whose host leg is the INTRINSIC stub — the trip
+;; backend.vs d-sc-wrap records for its own nine-capture closure. Pair 427bca2a7acd79af framed no fn through arm (1b) and
+;; never linked that call; 9a1914f9 (51157c1b803, arm (1b) framing again) does. ty-sccs and cost.infer/pass, the only callers of
+;; DIRECT/shape-6 -> vs-vector in that pair, by its call graph.
+(defn ty-scc-visit! [st edges v]   ;; st: the atoms [index stack out ctr] -> v's lowlink
+  ;; index: node -> its number while it is on the stack, -1 once its component is out; the stack is [node below]. The
+  ;; lowlink is the answer of the visit, so no map holds it. The first version kept one map of six in one atom and
+  ;; wrote it for every step (MEASURED 2026-12-15, pair 75641fffa16ce557, jit_wasm.vs's first 500 forms: 141 of 3,316
+  ;; inference and close samples under ty-sccs).
+  (let [ia (nth st 0) sa (nth st 1) ca (nth st 3)
+        c (deref ca)]
+    (reset! ia (assoc (deref ia) v c))
+    (reset! ca (+ c 1))
+    (reset! sa [v (deref sa)])
+    (let [ws (get edges v)
+          lo (if (nil? ws)
+               c
+               (loop [i 0 lo c]
+                 (if (< i (count ws))
+                   (let [w (nth ws i) x (get (deref ia) w)]
+                     (recur (+ i 1)
+                            (if (nil? x)
+                              (let [l (ty-scc-visit! st edges w)] (if (< l lo) l lo))
+                              (if (< x 0) lo (if (< x lo) x lo)))))
+                   lo)))]
+      (when (= lo c)
+        (loop [grp []]
+          (let [stk (deref sa) w (nth stk 0)]
+            (reset! sa (nth stk 1))
+            (reset! ia (assoc (deref ia) w -1))
+            (if (= w v)
+              (reset! (nth st 2) (conj (deref (nth st 2)) (conj grp w)))
+              (recur (conj grp w))))))
+      lo)))
+(defn ty-sccs [nodes edges]   ;; Tarjan: nodes a vector, edges node -> vector of nodes; answers the SCCs callees first
+  (let [st [(atom {}) (atom nil) (atom []) (atom 0)]]
+    (loop [i 0]
+      (when (< i (count nodes))
+        (let [v (nth nodes i)] (when (nil? (get (deref (nth st 0)) v)) (ty-scc-visit! st edges v)))
+        (recur (+ i 1))))
+    (deref (nth st 2))))
+
+(defn ty-gen-arity-mono [cx a mono]   ;; an arity against its monomorphic [params rest ret]
+  (let [ps (ty-kids (.-params a))
+        va (if (.-variadic a) true false)
+        nfix (if va (- (count ps) 1) (count ps))
+        slots (atom {})
+        cx2 (loop [i 0 c (assoc cx :loop nil :slots slots)]
+              (if (< i (count ps))
+                (let [b (nth ps i)]
+                  (recur (+ i 1) (ty-slot! c (.-slot b) (if (< i nfix) (nth (nth mono 0) i) [":or" ":nil" [":seq" (nth mono 1)]]))))
+                c))]
+    (ty-unify! (nth mono 2) (ty-gen cx2 (ty-node (.-body a))))
+    (deref slots)))
+
+;; One arity under the default rules: one walk, one solve. The first engine generalized the arity here and again in
+;; ty-solve-entry, the second time from a reloaded state (MEASURED 2026-12-15, dev-image session, jit_wasm.vs
+;; w5-rung-call-mt: 1.17 s, of it the walk 286 ms and each of the two generalizations about 275 ms). The constraint
+;; set kept for ty-close! is the walk's state as it stands, zonked: every pending predicate, calls unresolved. The
+;; solver is left holding that state (ty-live) and ty-solve-live goes on from it.
+(def ty-live (atom nil))   ;; [fn-type slots] while the solver holds the walk of the definition being inferred
+(defn ty-fn-cs-one [name n proto ars]
+  (let [a (nth ars 0)
+        ps (ty-kids (.-params a))
+        va (if (.-variadic a) true false)
+        nfix (if va (- (count ps) 1) (count ps))
+        mono [(loop [i 0 v []] (if (< i nfix) (recur (+ i 1) (conj v (ty-fresh))) v)) (if va (ty-fresh) nil) (ty-fresh)]
+        fty [":fn" mono]
+        cx {:g {} :proto proto :self-name name :self-slot (.-selfSlot n) :arities ars
+            :arity-shapes [[(ty-take ps nfix) (if va "r" nil) nil]]
+            :schemes (atom {}) :monos (atom (assoc {} 0 mono)) :doors {} :self-ty fty}
+        ak (if va -1 nfix)]
+    (ty-set-preds! [])
+    (let [sl (ty-gen-arity-mono cx a mono)]
+      (ty-solve-plain!)
+      (let [st (deref ty-ss)]
+        (reset! ty-live [fty (assoc {} ak sl)])
+        ;; THE CONSTRAINT SET, UNREAD: the substitution, the predicates and the fired set are values, so ty-cs-force
+        ;; reads from them later exactly what a zonk here gave. Only ty-close! reads a constraint set, and only of a
+        ;; definition it solves again (a callee's summary moved, or a group). MEASURED 2026-12-15, pair
+        ;; 75641fffa16ce557, 2,639 stack samples inside inference over jit_wasm.vs's first 500 forms: 248 were this
+        ;; zonk (every pending predicate and every slot of every definition, read by nothing for most).
+        {:lz [(deref ty-sub) (deref ty-preds) (if (nil? st) nil (nth st 4)) fty]}))))
+(defn ty-cs-force [cs]   ;; a constraint set as ty-fn-cs-one left it -> {:ty :preds :slots}; any other is itself
+  (let [lz (:lz cs)]
+    (if (nil? lz)
+      cs
+      (let [sub (nth lz 0) ps (nth lz 1) dead (nth lz 2)]
+        {:ty (ty-zonk-in sub (nth lz 3))
+         :preds (loop [i 0 acc []]
+                  (if (< i (count ps))
+                    (recur (+ i 1) (if (if (nil? dead) true (nil? (get dead i))) (conj acc (ty-zonk-in sub (nth ps i))) acc))
+                    acc))
+         :slots {}}))))
+(defn ty-cs-calls [cs]   ;; the names a constraint set calls, in predicate order (a name may repeat); nothing is zonked: a
+  ;; [:Call name args r]'s name is no variable
+  (let [lz (:lz cs)
+        ps (if (nil? lz) (:preds cs) (nth lz 1))
+        dead (if (nil? lz) nil (nth lz 2))]
+    (loop [i 0 a []]
+      (if (< i (count ps))
+        (let [p (nth ps i)]
+          (recur (+ i 1) (if (if (= (nth p 0) ":Call") (if (nil? dead) true (nil? (get dead i))) false) (conj a (nth p 1)) a)))
+        a))))
+
+(defn ty-fn-cs-all [name n proto ars]   ;; the arities as call-graph nodes, each group generalized (§2.7)
+  (let [shapes (ty-vmap (fn [a] (let [ps (ty-kids (.-params a)) va (if (.-variadic a) true false)]
+                                  [(ty-take ps (if va (- (count ps) 1) (count ps))) (if va "r" nil) nil]))
+                        ars)
+        monos (atom (loop [i 0 m {}]
+                      (if (< i (count ars))
+                        (let [s (nth shapes i)]
+                          (recur (+ i 1) (assoc m i [(ty-vmap (fn [x] (ty-fresh)) (nth s 0)) (if (nil? (nth s 1)) nil (ty-fresh)) (ty-fresh)])))
+                        m)))
+        schemes (atom {})
+        self-slot (.-selfSlot n)
+        ;; one arity is one group: its self calls need no walk to order
+        edges (if (= 1 (count ars))
+                {}
+                (loop [i 0 e {}]
+                  (if (< i (count ars))
+                    (recur (+ i 1) (assoc e i (reduce (fn [a c] (let [k (ty-arity-pick shapes c)] (if (if (<= 0 k) (not (ty-in? a k)) false) (conj a k) a)))
+                                                      [] (ty-self-counts (.-body (nth ars i)) self-slot name []))))
+                    e)))
+        groups (if (= 1 (count ars)) [[0]] (ty-sccs (loop [i 0 v []] (if (< i (count ars)) (recur (+ i 1) (conj v i)) v)) edges))
+        slots-by (atom {})]
+    (doseq [grp groups]
+      (ty-set-preds! [])
+      (let [cx {:g {} :proto proto :self-name name :self-slot self-slot :arities ars :arity-shapes shapes
+                :schemes schemes :monos monos :doors {}
+                :self-ty (into [":fn"] (ty-vmap (fn [i] (get (deref monos) i)) (loop [i 0 v []] (if (< i (count ars)) (recur (+ i 1) (conj v i)) v))))}]
+        (doseq [k grp]
+          (let [sl (ty-gen-arity-mono cx (nth ars k) (get (deref monos) k))]
+            (swap! slots-by assoc k sl)))
+        (ty-settle!)
+        (let [s0 (deref ty-sub) p0 (ty-pend) st (ty-settled?)]
+          (doseq [k grp]
+            (ty-back-settled! s0 p0 st)
+            (swap! schemes assoc k (ty-generalize [":fn" (get (deref monos) k)] false)))
+          (ty-set-state! s0 []))))
+    (let [sch (deref schemes)
+          parts (ty-vmap (fn [i] (let [s (get sch i)] (if (if (vector? s) (= (nth s 0) ":all") false) [(nth (nth s 3) 1) (nth s 2)] [(nth s 1) []])))
+                         (loop [i 0 v []] (if (< i (count ars)) (recur (+ i 1) (conj v i)) v)))]
+      {:ty (into [":fn"] (ty-vmap (fn [p] (nth p 0)) parts))
+       :preds (reduce (fn [a p] (into a (nth p 1))) [] parts)
+       :slots (loop [i 0 m {}]
+                (if (< i (count ars))
+                  (recur (+ i 1) (assoc m (if (nil? (nth (nth shapes i) 1)) (count (nth (nth shapes i) 0)) -1)
+                                        (reduce (fn [acc kv] (assoc acc (nth kv 0) (ty-zonk (nth kv 1)))) {} (get (deref slots-by) i))))
+                  m))})))
+(defn ty-fn-cs [name n proto]   ;; a defn's fn node -> its constraint set
+  (let [ars (ty-fn-arities n)]
+    (if (if (= 1 (count ars)) (not (ty-exact?)) false) (ty-fn-cs-one name n proto ars) (ty-fn-cs-all name n proto ars))))
+
+(defn ty-expr-cs [n proto]   ;; a non-fn def's init -> its constraint set
+  (ty-set-preds! [])
+  (let [t (ty-gen {:g {} :proto proto :doors {}} n)]
+    (ty-solve!)
+    {:ty (ty-zonk t) :preds (ty-vmap ty-zonk (ty-pend)) :slots {}}))
+
+(defn ty-cs-ren [m vs]   ;; each variable of vs not yet in m takes a fresh one
+  (loop [i 0 a m] (if (< i (count vs)) (recur (+ i 1) (if (nil? (get a (nth vs i))) (assoc a (nth vs i) (ty-fresh)) a)) a)))
+(defn ty-cs-inst [cs]   ;; every variable of a constraint set renamed fresh -> [ty preds slots]; fresh in first-occurrence order: the type, the predicates, the slots
+  (let [ps (:preds cs)
+        m0 (ty-cs-ren {} (ty-vars-walk (:ty cs) []))
+        m1 (loop [i 0 m m0] (if (< i (count ps)) (recur (+ i 1) (ty-cs-ren m (ty-vars-walk (nth ps i) []))) m))
+        m (reduce (fn [x kv] (reduce (fn [y kv2] (ty-cs-ren y (ty-vars-walk (nth kv2 1) []))) x (nth kv 1))) m1 (:slots cs))]
+    [(ty-subst (:ty cs) m)
+     (loop [i 0 acc []] (if (< i (count ps)) (recur (+ i 1) (conj acc (ty-subst (nth ps i) m))) acc))
+     (reduce (fn [a kv] (assoc a (nth kv 0) (reduce (fn [b kv2] (assoc b (nth kv2 0) (ty-subst (nth kv2 1) m))) {} (nth kv 1)))) {} (:slots cs))]))
+
+(defn ty-cs-take [cs]   ;; a constraint set ready to solve -> [ty preds slots]. Its variables are fresh already and a solve starts
+  ;; from an empty substitution, so the default takes it as it stands; the first engine renamed every variable first
+  ;; (MEASURED 2026-12-15, dev-image session: ty-cs-inst 5.8 ms a definition, most of it the slots).
+  (let [c (ty-cs-force cs)] (if (ty-exact?) (ty-cs-inst c) [(:ty c) (:preds c) (:slots c)])))
+(defn ty-entry-term [e]   ;; an env entry's summary as a term: kept beside its text where ty-solve-entry built it, else read (cached)
+  (let [t (:term e)] (if (nil? t) (ty-term (:text e)) t)))
+(defn ty-resolve-call! [mono c]   ;; one [:Call name args r] against the SCC peers (mono), then the env, else :no-summary
+  (let [nm (nth c 1) args (nth c 2) r (nth c 3)
+        peer (get mono nm)
+        e (get (deref ty-env) nm)]
+    (let [ds (deref ty-deps)]   ;; written when it changes: a callee called twenty times is one row
+      (when (some? ds)
+        (let [dv (if (nil? e) 0 (let [v (:v e)] (if (nil? v) -1 v)))]
+          (when (not (= (get ds nm) dv)) (reset! ty-deps (assoc ds nm dv))))))
+    (cond
+      (some? peer) (ty-unify! r (if (nil? args) peer (ty-apply-fn! peer args nm)))
+      (if (some? e) (:dyn e) false) (ty-unify! r (ty-any [":dynamic" nm]))
+      (if (some? e) (some? (:text e)) false)
+      (let [t (ty-entry-term e)
+            k (if (nil? t) nil (if (nil? args) nil (ty-const-ret t (count args))))]
+        (if (nil? t)
+          (ty-unify! r (ty-any [":no-summary" nm]))
+          (if (some? k)
+            (ty-unify! r k)
+            (let [inst (ty-inst t)]
+              (if (nil? args)
+                (ty-unify! r (nth inst 0))
+                (do (ty-unify! r (ty-apply-fn! (nth inst 0) args nm))
+                    (when (every? ty-ground? args) (ty-ground-call! inst))))))))
+      :else (ty-unify! r (ty-any [":no-summary" nm])))))
+(defn ty-resolve-calls-all! [mono]   ;; the first engine's loop: the calls taken out of the predicates, then resolved
+  (loop [guard 0]
+    (let [ps (ty-pend)
+          calls (reduce (fn [a p] (if (= (nth p 0) ":Call") (conj a p) a)) [] ps)]
+      (when (if (< 0 (count calls)) (< guard 64) false)
+        (ty-set-preds! (reduce (fn [a p] (if (= (nth p 0) ":Call") a (conj a p))) [] ps))
+        (doseq [c calls] (ty-resolve-call! mono c))
+        (recur (+ guard 1))))))
+;; The same calls in the same order, in place: each is marked fired where it stands, so the solver keeps what it has
+;; read of the other predicates (ty-set-preds! above drops that, and every predicate is read and watched again). No
+;; predicate fires between two calls here either; a call a resolution appends is resolved when the loop reaches it.
+(defn ty-resolve-calls-live! [mono]
+  (ty-solve-plain!)
+  (loop [i 0]
+    (let [ps (deref ty-preds)]
+      (when (< i (count ps))
+        (let [p (nth ps i)]
+          (when (= (nth p 0) ":Call")   ;; the solver's memory is read for a call only
+            (let [st (deref ty-ss)]
+              (when (nil? (get (nth st 4) i))
+                (reset! ty-ss [(nth st 0) (nth st 1) (nth st 2) (nth st 3) (assoc (nth st 4) i true) (+ (nth st 5) 1)])
+                (ty-resolve-call! mono p)))))
+        (recur (+ i 1))))))
+(defn ty-resolve-calls! [mono]   ;; every [:Call …] against the SCC peers (mono), then the env, else :no-summary
+  (if (ty-exact?) (ty-resolve-calls-all! mono) (ty-resolve-calls-live! mono)))
+
+(defn ty-final-text [t]   ;; a closed summary: no [:Call …] may survive (§2.6)
+  (let [s (ty-text t)] s))
+
+(defn ty-solve-entry [cs]   ;; one definition alone against the env -> [text slots term deps nf]; term: what ty-read gives
+  ;; for the text, or nil; deps: name -> the entry version each call read; nf: the fresh variables taken
+  (ty-set-state! {} [])
+  (reset! ty-deps {})
+  (let [c0 (deref ty-ctr)
+        inst (ty-cs-take cs)]
+    (ty-set-preds! (nth inst 1))
+    (ty-resolve-calls! {})
+    (let [out (ty-scheme-out (ty-generalize (nth inst 0) true))
+          deps (deref ty-deps)]
+      (reset! ty-deps nil)
+      [(nth out 0) (nth inst 2) (nth out 1) deps (- (deref ty-ctr) c0)])))
+
+(defn ty-solve-live [live]   ;; ty-solve-entry for the walk ty-fn-cs-one left in the solver (live: [fn-type slots]) -> the same answer
+  (reset! ty-deps {})
+  (let [c0 (deref ty-ctr)]
+    (ty-resolve-calls! {})
+    (let [out (ty-scheme-out (ty-generalize (nth live 0) true))
+          deps (deref ty-deps)]
+      (reset! ty-deps nil)
+      [(nth out 0) (nth live 1) (nth out 1) deps (- (deref ty-ctr) c0)])))
+
+(defn ty-slot-texts [slots]   ;; {slot term} -> one text per slot 0..max, "[:any [:refused \"slot\"]]" where none
+  (let [mx (reduce (fn [a kv] (if (< a (nth kv 0)) (nth kv 0) a)) -1 slots)]
+    (loop [i 0 v []]
+      (if (<= i mx)
+        (let [t (get slots i)] (recur (+ i 1) (conj v (if (nil? t) "[:any [:refused \"slot\"]]" (ty-text (ty-zonk t))))))
+        v))))
+
+(defn ty-put! [name e]
+  (let [v (+ (deref ty-ver) 1)]
+    (reset! ty-ver v)
+    (reset! ty-env (assoc (deref ty-env) name (assoc e :v v)))
+    (let [mp (ty-order-names)]
+      (when (nil? (get mp name))
+        (let [o (conj (deref ty-order) name)]
+          (reset! ty-order o)
+          (reset! ty-order-in [(count o) name (assoc mp name true)]))))))
+
+(defn ty-refusal [e] (ty-text (ty-any [":refused" (let [m (str e)] (if (< 200 (count m)) (subs m 0 200) m))])))
+
+(defn ty-meta-flags [n acc]   ;; the keyword names a metadata node sets to true (map nodes, deep)
+  (let [m (ty-node n)]
+    (if (nil? m)
+      acc
+      (let [acc2 (if (= (.-op m) "map")
+                   (let [ks (ty-kids (.-keys m)) vs (ty-kids (.-vals m))]
+                     (loop [i 0 a acc]
+                       (if (< i (count ks))
+                         (let [k (ty-kw-text (nth ks i)) v (nth vs i)]
+                           (recur (+ i 1) (if (if (some? k) (if (= (.-op v) "literal") (= (vs.ir/__vs-litKind (.-value v)) "true") false) false) (conj a k) a)))
+                         a)))
+                   acc)]
+        (reduce (fn [a c] (ty-meta-flags c a)) acc2 (ty-children m))))))
+(defn ty-root-flags [n0 acc]   ;; name -> flags, from the root's prog-h-def-meta! calls
+  (let [n (ty-node n0)]
+    (if (nil? n)
+      acc
+      (cond
+        (= (.-op n) "do") (reduce (fn [a f] (ty-root-flags f a)) acc (ty-kids (.-forms n)))
+        (= (.-op n) "call")
+        (let [hn (ty-var-name (ty-node (.-fn n))) as (ty-kids (.-args n))]
+          (if (if (= hn "vs.core/prog-h-def-meta!") (= 2 (count as)) false)
+            (let [vc (nth as 0)
+                  nm (if (= (.-op vc) "call") (let [xs (ty-kids (.-args vc))] (if (< 0 (count xs)) (ty-str-lit (nth xs 0)) nil)) nil)]
+              (if (nil? nm) acc (assoc acc nm (ty-meta-flags (nth as 1) []))))
+            acc))
+        :else acc))))
+(defn ty-root-defs [n0 acc]   ;; the root's def nodes, in order (unit 7's cost-root-names and its tests read them too)
+  (let [n (ty-node n0)]
+    (cond (nil? n) acc
+          (= (.-op n) "def") (conj acc n)
+          (= (.-op n) "do") (let [arr (.-forms n)]
+                              (if (nil? arr) acc (loop [i 0 a acc] (if (< i (form-count arr)) (recur (+ i 1) (ty-root-defs (form-nth arr i) a)) a))))
+          :else acc)))
+(defn ty-qualify [nm nsc]
+  (if (ty-in-str? nm "/") nm (str (vs.analyzer-scope/nsc-name nsc) "/" nm)))
+(defn ty-in-str? [s c] (loop [i 0] (if (< i (count s)) (if (= (subs s i (+ i 1)) c) true (recur (+ i 1))) false)))
+(defn ty-short [nm] (loop [i 0] (if (< i (count nm)) (if (= (subs nm i (+ i 1)) "/") (subs nm (+ i 1)) (recur (+ i 1))) nm)))
+
+(defn ty-infer-def! [d nsc flags proto]   ;; one def node -> its env entry; answers 1 when summarized, 0 for a declare
+  ;; lastd (the atom ty-def-last, set by ty-infer-root-now! for each def): d is its root's last def, and every def
+  ;; analyzed since the last root is one of this root's (ty-def-seq:
+  ;; no def nested in a body or made by an expansion). THE MEMO'S KEY is that, the name, the env's version and the
+  ;; protocol name: the memo is of the def analyzed last (cost-def-cert and cost-record-note! drop it as each def's
+  ;; analysis begins), so it is this root's last def; an earlier def of the root writes the env, and the version then
+  ;; no longer matches.
+  ;; The first key was the node's handle, a number: true in the dev-image session, where it was written, and false in
+  ;; a linked pair, where a node is its block. MEASURED 2026-12-15, pair 75641fffa16ce557, jit_wasm.vs's first 500
+  ;; forms: 1,347 stack samples in cost-typed-core's inference and 1,291 in the root's, every definition inferred twice.
+  (let [name (ty-qualify (.-name d) nsc)
+        init (ty-node (.-init d))
+        fl (let [f (get flags name)] (if (nil? f) (let [f2 (get flags (ty-short name))] (if (nil? f2) [] f2)) f))
+        hn (if (if (some? init) (= (.-op init) "call") false) (ty-var-name (ty-node (.-fn init))) nil)]
+    (cond
+      (= hn (subs "vs.core/rt-var-root " 0 19)) 0     ;; a declare: the defn that follows defines the name
+      (ty-in? fl ":macro") (do (ty-put! name {:text (ty-text (ty-any ":macro")) :cs nil :src :session}) 1)
+      (if (some? hn) (ty-starts? hn "vs.core/prog-h-defmulti") false)
+      (do (ty-put! name {:text (ty-text (ty-any ":multimethod")) :cs nil :src :session}) 1)
+      :else
+      (let [m (deref ty-memo)
+            hit (if (nil? m) false
+                    (if (deref ty-def-last)
+                      (if (= (:name m) name) (if (= (:ver m) (deref ty-ver)) (= (:proto m) proto) false) false)
+                      false))]
+        (if hit
+          ;; this node was inferred a moment ago for its cost core, against this same env (ty-ver): the same entry, the same
+          ;; frame facts, the same trace line, the fresh-variable counter moved as that inference moved it
+          (do (reset! ty-memo nil)
+              (reset! ty-ctr (+ (deref ty-ctr) (:nf m)))
+              (ty-put! name (assoc (:entry m) :dyn (ty-in? fl ":dynamic")))   ;; the flags are the root's: cost-typed-core's root is the def alone
+              (reset! ty-frames (assoc (deref ty-frames) name (:frames m)))
+              (when (ty-trace?) (println (:line m)))
+              1)
+          (let [c0 (deref ty-ctr) v0 (deref ty-ver)
+                cs (do (ty-set-state! {} [])
+                       (reset! ty-live nil)
+                       (reset! ty-stat (if (ty-stat?) [0 0 0 0 0 0 0 0 0] nil))
+                       (if (if (some? init) (= (.-op init) "fn") false) (ty-fn-cs name init proto) (ty-expr-cs init proto)))
+                live (deref ty-live)
+                res (if (nil? live) (ty-solve-entry cs) (do (reset! ty-live nil) (ty-solve-live live)))
+                dyn (ty-in? fl ":dynamic")
+                entry {:text (nth res 0) :cs cs :src :session :dyn dyn :term (nth res 2) :deps (nth res 3) :nf (nth res 4)}
+                frames (reduce (fn [a kv] (assoc a (nth kv 0) (ty-slot-texts (nth kv 1)))) {} (nth res 1))
+                line (if (ty-trace?) (str "VS_TYPES_TRACE " name " " (nth res 0) " 0") nil)]
+            (ty-put! name entry)
+            (reset! ty-frames (assoc (deref ty-frames) name frames))
+            (when (ty-trace?) (println line))
+            (ty-stat-line! name (- (deref ty-ctr) c0) (nth res 2))
+            (when (deref ty-memo-on)
+              (reset! ty-memo {:name name :ver v0 :proto proto :entry entry :frames frames :line line :nf (- (deref ty-ctr) c0)}))
+            1))))))
+
+(defn ty-infer-root-now! [node nsc]
+  (let [defs (ty-root-defs node [])
+        flags (ty-root-flags node {})
+        pn (reduce (fn [a dr] (if (nil? a) (let [nm (ty-qualify (.-name dr) nsc)] (if (ty-ends? nm "--vs-fn") (subs nm 0 (- (count nm) 7)) nil)) a)) nil defs)
+        whole (= (deref ty-def-seq) (count defs))]
+    (reset! ty-frames {})
+    (let [n (loop [i 0 cnt 0]
+              (if (< i (count defs))
+                (let [d (nth defs i)
+                      _ (reset! ty-def-last (if whole (= i (- (count defs) 1)) false))
+                      ;; the try's body closes over d, nsc, flags and pn, and no more. MEASURED 2026-12-15, pair
+                      ;; db7ccd480a52cfd7: with `whole`, `i` and `defs` in it too (seven), the linked builder packed
+                      ;; the closure through DIRECT/shape-6 -> vs-vector and every definition stopped
+                      ;; `vs.core/conj-slab-arm` (467 E rows of 467). The note above ty-scc-visit! is the same trip.
+                      k (try (ty-infer-def! d nsc flags pn)
+                             (catch Throwable e
+                               (ty-put! (ty-qualify (.-name d) nsc) {:text (ty-refusal e) :cs nil :src :session})
+                               1))]
+                  (recur (+ i 1) (+ cnt k)))
+                cnt))]
+      (when (not (deref ty-memo-on)) (reset! ty-def-seq 0))   ;; cost-typed-core's own call is not the root's
+      n)))
+
+(declare cost-pending-flush!)
+(defn ty-infer-root! [node nsc]   ;; §2.3: infer one analyzed root into the session env -> the count summarized (0 when off)
+  (if (ty-on?)
+    (let [c (try (ty-infer-root-now! node nsc) (catch Throwable e 0))]
+      (cost-pending-flush! node nsc)   ;; U7 §3 step 6: the root's definitions' record certificates, from this inference's frames
+      c)
+    0))
+
+(defn ty-install! [name text]   ;; §2.3: a summary read from the bundle, not re-inferred
+  (let [v (+ (deref ty-ver) 1)]
+    (reset! ty-ver v)
+    (reset! ty-env (assoc (deref ty-env) name {:text text :cs nil :src :installed :v v})))
+  1)
+
+(defn ty-env-text! [nm text term deps nf]   ;; ty-close!'s write of one text: a new version only where the text changed;
+  ;; deps / nf: what this solve read and took (nil from a group's solve, which is never left alone)
+  (let [e (get (deref ty-env) nm)]
+    (if (= (:text e) text)
+      (reset! ty-env (assoc (deref ty-env) nm (assoc e :deps deps :nf nf)))
+      (let [v (+ (deref ty-ver) 1)]
+        (reset! ty-ver v)
+        (reset! ty-env (assoc (deref ty-env) nm (assoc e :text text :term term :v v :deps deps :nf nf)))))))
+(defn ty-deps-same? [e]   ;; every callee entry this text was solved against is still the one in the env
+  (let [deps (:deps e)]
+    (if (nil? deps)
+      false
+      (let [env (deref ty-env)]
+        (reduce (fn [a kv] (if a (let [c (get env (nth kv 0))] (= (nth kv 1) (if (nil? c) 0 (let [v (:v c)] (if (nil? v) -1 v))))) false))
+                true deps)))))
+;; a group's twins, once, before its members' walks: no member's type may hold a merged variable
+(defn ty-gz-twins-group! [mono grp]
+  (loop [round 0]
+    (let [sub (deref ty-sub)
+          bv (loop [i 0 a []] (if (< i (count grp)) (recur (+ i 1) (ty-vars-walk (ty-zonk-in sub (get mono (nth grp i))) a)) a))
+          tw (ty-gz-twins (ty-gz-dedupe sub (ty-pend)) bv)]
+      (when (< 0 (count tw))
+        (ty-gz-twins! tw)
+        (ty-settle!)
+        (when (< round 8) (recur (+ round 1)))))))
+(defn ty-close-now! []
+  (let [env (deref ty-env)
+        names (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (if (= (:src e) :session) (some? (:cs e)) false) false) (conj a nm) a)))
+                      [] (deref ty-order))
+        in-names (loop [i 0 m {}] (if (< i (count names)) (recur (+ i 1) (assoc m (nth names i) true)) m))
+        edges (reduce (fn [a nm]
+                        (assoc a nm (let [cs (ty-cs-calls (:cs (get env nm)))]
+                                      (loop [i 0 out [] seen {}]
+                                        (if (< i (count cs))
+                                          (let [c (nth cs i)]
+                                            (if (if (some? (get in-names c)) (nil? (get seen c)) false)
+                                              (recur (+ i 1) (conj out c) (assoc seen c true))
+                                              (recur (+ i 1) out seen)))
+                                          out)))))
+                      {} names)
+        groups (ty-sccs names edges)]
+    (doseq [grp groups]
+      (try
+        (if (if (= 1 (count grp)) (not (ty-in? (get edges (nth grp 0)) (nth grp 0))) false)
+          (let [nm (nth grp 0) e (get (deref ty-env) nm)]
+            (if (ty-deps-same? e)
+              ;; solved once already against these same callee entries: the same solve gives the same text, so only the
+              ;; fresh-variable counter moves, as that solve would move it
+              (reset! ty-ctr (+ (deref ty-ctr) (:nf e)))
+              (let [res (ty-solve-entry (:cs e))]
+                (ty-env-text! nm (nth res 0) (nth res 2) (nth res 3) (nth res 4)))))
+          (do
+            (ty-set-state! {} [])
+            (reset! ty-deps nil)
+            (let [insts (reduce (fn [a nm] (assoc a nm (ty-cs-take (:cs (get (deref ty-env) nm))))) {} grp)
+                  mono (reduce (fn [a nm] (assoc a nm (nth (get insts nm) 0))) {} grp)]
+              (doseq [nm grp] (reset! ty-preds (into (deref ty-preds) (nth (get insts nm) 1))))
+              (ty-resolve-calls! mono)
+              (ty-settle!)
+              (when (if (ty-live?) (< 1 (count grp)) false) (ty-gz-twins-group! mono grp))
+              (let [s0 (deref ty-sub) p0 (ty-pend) st (ty-settled?)
+                    ;; every member is generalized from this one state, so its predicates are zonked and deduped once
+                    ;; (MEASURED 2026-12-15, pair 75641fffa16ce557, jit_wasm.vs's first 500 forms: 131 of the close's
+                    ;; 677 samples were ty-gz-dedupe here, once a member). Only from a settled state: ty-generalize's
+                    ;; own ty-settle! then moves nothing.
+                    dd0 (if st (if (< 1 (count grp)) (ty-gz-dedupe s0 p0) nil) nil)
+                    ;; THE GROUP'S WALKS: from a settled state, by the default rules, the members share the steps they
+                    ;; have in common (ty-generalize-at); node 0 is this state
+                    walks (if (nil? dd0) false (not (ty-exact?)))
+                    _ (when walks (reset! ty-gz-trie [[s0 p0 dd0 nil []]]))
+                    outs (loop [i 0 a {}]
+                           (if (< i (count grp))
+                             (let [nm (nth grp i)]
+                               (ty-back-settled! s0 p0 st)
+                               (if walks (reset! ty-gz-at 0) (reset! ty-gz-pre dd0))
+                               (recur (+ i 1) (assoc a nm (ty-scheme-out (ty-generalize (get mono nm) true)))))
+                             a))]
+                (reset! ty-gz-at nil)
+                (reset! ty-gz-trie nil)
+                (doseq [nm grp] (ty-env-text! nm (nth (get outs nm) 0) (nth (get outs nm) 1) nil nil))))))
+        (catch Throwable e
+          (reset! ty-gz-pre nil)
+          (reset! ty-gz-at nil)
+          (reset! ty-gz-trie nil)
+          (doseq [nm grp] (ty-env-text! nm (ty-refusal e) nil nil nil)))))
+    (count names)))
+
+(defn ty-close! []   ;; §2.7: re-solve every session definition in SCC order with the final callee summaries; never throws (dump calls it)
+  (try (ty-close-now!) (catch Throwable e 0)))
+
+(defn ty-dump-rows []   ;; after ty-close!: "<name> <text>" for every definition inferred in this session, sorted by name
+  ;; then each record certificate's rows, unsorted (U7 §3 step 6, cost-dump-onto)
+  (let [env (deref ty-env)]
+    (cost-dump-onto (ty-sort-texts (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (= (:src e) :session) false) (conj a (str nm " " (:text e))) a)))
+                           [] (deref ty-order))))))
+
+(defn ty-form-name [f ns-name i]   ;; a form's definition name for a refusal entry
+  (let [x (if (form-list? f) (if (< 1 (form-count f)) (form-nth f 1) nil) nil)]
+    (if (if (some? x) (reader-symbol? x) false) (str ns-name "/" (reader-symbol-name x)) (str ns-name "/form-" i))))
+(defn ty-ns-form? [f]
+  (if (form-list? f)
+    (let [h (form-nth f 0)] (if (reader-symbol? h) (or (= (reader-symbol-name h) "ns") (= (reader-symbol-name h) "in-ns")) false))
+    false))
+
+(defn ty-infer-src [src]   ;; §2.3: a whole source -> [[name text] …] in definition order, closed; a fresh env; never throws
+  (let [env0 (deref ty-env) ord0 (deref ty-order) fr0 (deref ty-frames) in0 (deref ty-order-in)]
+    (reset! ty-env {}) (reset! ty-order []) (reset! ty-order-in [0 nil {}]) (reset! ty-ver (+ (deref ty-ver) 1))
+    (let [fv (try (form-vec (vs.reader/read-string-all src nil)) (catch Throwable e nil))]
+      (when (some? fv)
+        (loop [i 0 nsc (vs.analyzer-scope/nsc-new nil)]
+          (when (< i (form-count fv))
+            (let [f (form-nth fv i)
+                  nsc2 (if (ty-ns-form? f) (try (vs.analyzer-scope/parse-ns-form f) (catch Throwable e nsc)) nsc)
+                  node (try (vs-analyze f (vs.analyzer-scope/sc-new) nsc2 nil)
+                            (catch Throwable e
+                              (ty-put! (ty-form-name f (vs.analyzer-scope/nsc-name nsc2) i) {:text (ty-refusal e) :cs nil :src :session})
+                              nil))]
+              (when (some? node) (try (ty-infer-root-now! node nsc2) (catch Throwable e nil)))
+              (recur (+ i 1) nsc2)))))
+      (try (ty-close!) (catch Throwable e nil))
+      (let [env (deref ty-env)
+            out (reduce (fn [a nm] (conj a [nm (:text (get env nm))])) [] (deref ty-order))]
+        (reset! ty-env env0) (reset! ty-order ord0) (reset! ty-frames fr0) (reset! ty-order-in in0) (reset! ty-ver (+ (deref ty-ver) 1))
+        out))))
+
+(defn ty-of-src [src name]   ;; the text for one name of (ty-infer-src src), or nil
+  (reduce (fn [a p] (if (nil? a) (if (= (nth p 0) name) (nth p 1) nil) a)) nil (ty-infer-src src)))
+
+(def ty-rule-table   ;; §2.7 as data for unit 6: [rule-id premises conclusion], each a text
+  [["lit" "v is a literal of kind k" "v : the ground type of k (null :nil, true/false :boolean, int :long, float :double, string :string, kw :keyword, char :char, regex :regex)"]
+   ["var-mono" "x is a member of the current SCC" "x : its monomorphic variable"]
+   ["var-inst" "x has a scheme S (session, installed or prelude)" "x : a fresh instance of S, its predicates added"]
+   ["var-dynamic" "x is ^:dynamic" "x : [:any [:dynamic x]]"]
+   ["var-unknown" "x has no summary anywhere" "x : [:any [:no-summary x]]"]
+   ["if" "test t; then a under the narrowed env; else b under the narrowed env" "[:Join a b r] ; (if t a b) : r"]
+   ["do" "forms f1 … fn" "(do …) : the type of fn"]
+   ["let" "each init bound to its slot, in order" "(let … body) : the type of body"]
+   ["loop" "binding v fresh; init i; recur feeds f…" "[:Join i f… v] ; each closed component of predicates that feed themselves is solved alone, makers first, by sweeps from :none (each member reads what the sweep has answered), 4 sweeps, else [:any :loop-widen]"]
+   ["recur-throw" "recur / throw" ":none"]
+   ["fn" "params fresh; rest [:or :nil [:seq s]]; body r" "[:fn [[P…] r]] or [:fn [[P… & s] r]]"]
+   ["call-arity" "callee [:fn Ar…]; n arguments" "the exact fixed arity, else the variadic arity with fixed count <= n (extras unified with its rest element), else [:any [:arity f n]]"]
+   ["call-var-head" "head type t a variable" "t := [:fn [[A…] r]]"]
+   ["call-any-head" "head type [:any r]" "[:any :call-any] ([:any :multimethod] for a multimethod)"]
+   ["get" "(:k m) / (get m :k d)" "[:Get m [:key :k] r], joined with d when d is given"]
+   ["eval" "(eval x) / (load-string s)" "[:any :eval]"]
+   ["apply" "(apply f a… [x…])" "f applied to a… x…; otherwise [:any :apply-unknown]"]
+   ["with-redefs" "(with-redefs-fn {#'v …} thunk)" "[:any [:with-redefs v]]"]
+   ["protocol" "a protocol method call" "[:any [:open-protocol P]]"]
+   ["multimethod" "a multimethod call" "[:any :multimethod]"]
+   ["macro" "a defmacro definition" "[:any :macro]"]
+   ["occ-nil" "(nil? x) / (some? x) / x / (seq x) / (not t), x a local" "then and else narrow x: minus :nil, or met with :nil (and :boolean for x itself)"]
+   ["occ-split" "a variable t tested for nil" "t := [:or :nil t'], t' fresh"]
+   ["unify-any" "a variable unified with [:any r]" "the variable is [:any r]"]
+   ["unify-occurs" "an occurs-check failure" "[:any :recursive-type]"]
+   ["unify-nil-or" "[:or :nil t'] against A" "A :nil leaves t' free; A [:or :nil B] gives t' = B; any other A gives t' = A"]
+   ["pred-fire" "a predicate whose inputs are ground (constructor known), or a join with [:any r] on a side" "its output from the instance tables; no instance: [:any [:no-instance :C T]]"]
+   ["none-in" ":none as a predicate input" ":none out"]
+   ["pred-improve" "two pending predicates equal but for their outputs" "the two outputs are unified: a predicate's output is a function of its other positions"]
+   ["ground-call" "every argument of a call ground; a scheme variable no argument determined and no predicate outputs" "that variable is :none (a soundness obligation, unit 6)"]
+   ["gen-quantify" "end of an SCC" "every free variable is quantified; a predicate none of whose variables occurs in the body is dropped"]
+   ["gen-ambiguous" "a predicate with an output, one of whose input variables the body lacks and no remaining predicate outputs (the predicates left reading only such outputs follow)" "its output is [:any :ambiguous] (an obligation, unit 6)"]])
+(defn ty-rules [] ty-rule-table)
+
+;; ── unit 7 step 5: THE TYPED CORE for vs.cost.infer/cir-of (U7 §2.2, §2.3, §6: unit 1 records no typed core, so the
+;; analyzer renders one) — one analyzed single-arity definition with unit 1's slot facts, as plain data
+(defn cost-anode [x] (if (vs.analyzer/js-number? x) (__vs-anodeViewOf x) x))
+(defn cost-list [arr f]
+  (if (nil? arr) [] (loop [i 0 acc []] (if (< i (form-count arr)) (recur (+ i 1) (conj acc (f (cost-anode (form-nth arr i))))) acc))))
+(defn cost-ty [ts slot] (if (if (some? ts) (if (<= 0 slot) (< slot (count ts)) false) false) (nth ts slot) nil))
+(declare cost-core)
+(defn cost-binds [ts arr] (cost-list arr (fn [b] [(.-slot b) (.-name b) (cost-ty ts (.-slot b)) (cost-core ts (cost-anode (.-init b)))])))
+(defn cost-core [ts n]
+  (if (nil? n)
+    [:lit "null" nil]
+    (let [op (.-op n) c (fn [x] (cost-core ts (cost-anode x)))]
+      (cond
+        (= op "local") [:local (.-slot n) (.-name n) (cost-ty ts (.-slot n))]
+        (= op "literal") (let [k (vs.ir/__vs-litKind (.-value n))] [:lit k (if (= k "int") (.-value n) nil)])
+        (= op "let") [:let (cost-binds ts (.-bindings n)) (c (.-body n))]
+        (= op "loop") [:loop (cost-binds ts (.-bindings n)) (c (.-body n))]
+        (= op "if") [:if (c (.-test n)) (c (.-then n)) (c (.-else n))]
+        (= op "recur") [:recur (cost-list (.-args n) (fn [x] (cost-core ts x)))]
+        (= op "vector") [:vector (cost-list (.-items n) (fn [x] (cost-core ts x)))]
+        (= op "fn") [:fn []]
+        (= op "do") (let [fs (cost-list (.-forms n) (fn [x] (cost-core ts x)))] (if (= 1 (count fs)) (nth fs 0) [:other "do"]))
+        (= op "call")
+        (let [f (cost-anode (.-fn n)) as (cost-list (.-args n) (fn [x] (cost-core ts x)))]
+          (cond (= (.-op f) "var") [:call (.-name f) as]
+                (if (= (.-op f) "local") (< (.-slot f) 0) false) [:self as]
+                :else [:other "call"]))
+        :else [:other op]))))
+(defn cost-core-of [qn fnnode]   ;; nil for a multi-arity or variadic fn (one CIR an arity is a later unit)
+  (let [n (cost-anode fnnode)]
+    (if (if (= (.-op n) "fn") (if (.-multi n) false (not (.-variadic n))) false)
+      (let [ps0 (cost-list (.-params n) (fn [b] b))
+            ts (ty-slot-types qn (count ps0))]
+        [:defn qn (cost-list (.-params n) (fn [b] [(.-slot b) (.-name b) (cost-ty ts (.-slot b))])) (cost-core ts (cost-anode (.-body n)))])
+      nil)))
+
+;; ── unit 7 step 5: THE CLAIM HOOK (U7 §2.2, §2.6) — vs-def-core asks for a certificate only where a claim can be:
+;; a cost claim key on the name's metadata form, on the defn's meta form, or :vs.cost/certs / :vs.cost/claims on the
+;; ns attr map (a form walk, no evaluation). Everything else compiles exactly as before: no inference, no call out.
+(defn cost-claim-key? [k]
+  (if (reader-keyword? k)
+    (let [nm (.-name k) kn (vs.reader/keyword-ns k)]
+      (if (nil? kn)
+        (or (= nm "no-alloc") (= nm "alloc") (= nm "sink-only") (= nm "unboxed") (= nm "balanced") (= nm "sigma"))
+        (if (= kn "vs.cost") (or (= nm "certs") (= nm "claims")) false)))
+    false))
+(defn cost-form-claims? [mf]
+  (cond
+    (nil? mf) false
+    (form-map? mf) (loop [i 0] (if (< i (form-count mf)) (if (cost-claim-key? (form-nth mf i)) true (recur (+ i 2))) false))
+    (form-list? mf) (loop [i 0] (if (< i (form-count mf)) (if (cost-form-claims? (form-nth mf i)) true (recur (+ i 1))) false))
+    :else false))
+(defn cost-wants-cert? [name-sym dmeta ns]
+  (or (cost-form-claims? (vs.analyzer/reader-symbol-meta-form name-sym)) (cost-form-claims? dmeta)
+      (cost-form-claims? (vs.analyzer-scope/nsc-meta ns))))
+(defn cost-typed-core [qualified dnode init ns]
+  ;; unit 1's facts for this one definition: inferred here, read, and the session env put back as it was (the root's
+  ;; own inference after stage 2 writes the summary, once)
+  ;; INFERRED ONCE (2026-12-15; unit 7's second finding: a minting session inferred every corpus def here and again at
+  ;; stage 2): the inference is kept in ty-memo for this def and this env (ty-ver, put back with the env), and
+  ;; ty-infer-def! takes it when the root's inference reaches that def (its key is there)
+  (let [env0 (deref ty-env) ord0 (deref ty-order) fr0 (deref ty-frames) in0 (deref ty-order-in) v0 (deref ty-ver)
+        _ (reset! ty-memo nil)
+        _ (reset! ty-memo-on true)
+        core (try (do (ty-infer-root-now! dnode ns) (cost-core-of qualified init)) (catch Throwable e nil))]
+    (reset! ty-memo-on false)
+    (reset! ty-env env0) (reset! ty-order ord0) (reset! ty-frames fr0) (reset! ty-order-in in0) (reset! ty-ver v0)
+    core))
+;; cost-form-text: a metadata form's text for vs.cost.infer/analyzer-certificate, which reads it back (read-string):
+;; vs-form-to-string's text with each keyword's namespace kept. vs-form-to-string keeps none (its own note), so an ns
+;; attr map {:vs.cost/certs true} reached analyzer-certificate as "{:certs true}", which asks for nothing, and the
+;; namespace's definitions got no certificate (:vs.cost/claims, the other ns-level key, was lost the same way). An
+;; auto-resolved keyword's namespace (`::k`, read with a leading ":") prints as before. vs-form-to-string stays as it
+;; is: its other readers (a destructuring key's name, the anonymous fn name's hash) take its text. MEASURED before
+;; (2026-12-16, probe pair 3de2203944d8f779 of ts/unit-7 3c10513e215, at macro time in its session): the nsc-meta of
+;; `(ns … {:vs.cost/certs true})` printed "{:certs true}" and cost-form-claims? read it true; analyzer-certificate given
+;; "{:vs.cost/certs true}" answered a `cost v1` certificate; a defn of that namespace had var meta (:arglists :name
+;; :ns), cert-of nil, and its compiled module no `cost` text (test/vs/u7_ns_certs_test.vs; u7_sigma_test)
+(declare cost-forms-text)
+(defn cost-form-text [f]
+  (cond
+    (reader-keyword? f)
+      (let [kn (vs.reader/keyword-ns f)]
+        (if (if (nil? kn) true (string-starts-with? kn ":")) (vs-form-to-string f) (str ":" kn "/" (.-name f))))
+    (form-list? f) (str "(" (cost-forms-text f) ")")
+    (form-vector? f) (str "[" (cost-forms-text f) "]")
+    (form-map? f) (str "{" (cost-forms-text f) "}")
+    (form-set? f) (str "#{" (cost-forms-text f) "}")
+    :else (vs-form-to-string f)))
+(defn cost-forms-text [f]
+  (let [n (form-count f)]
+    (loop [i 0 s ""]
+      (if (< i n)
+        (recur (+ i 1) (if (= i 0) (cost-form-text (form-nth f 0)) (str s " " (cost-form-text (form-nth f i)))))
+        s))))
+(defn cost-def-cert [qualified name-sym dmeta ns dnode init]   ;; -> certificate text or nil; throws the refusal (§2.2)
+  (reset! ty-memo nil)   ;; a user namespace's def passes here first, any other through cost-record-note!: a memo is only ever the def now being analyzed
+  (reset! ty-def-seq (+ (deref ty-def-seq) 1))
+  (if (cost-wants-cert? name-sym dmeta ns)
+    (let [mf (vs.analyzer/reader-symbol-meta-form name-sym) nm (vs.analyzer-scope/nsc-meta ns)]
+      (vs.cost.infer/analyzer-certificate qualified (cost-typed-core qualified dnode init ns)
+                                          (if (nil? mf) nil (cost-form-text mf))
+                                          (if (nil? dmeta) nil (cost-form-text dmeta))
+                                          (if (nil? nm) nil (cost-form-text nm))))
+    nil))
+;; ── unit 7 step 9: THE METERED DEFINITIONS (U7 §7 Q1) — a definition whose certificate bounds σ (a `cost bound sigma`
+;; line) has its module metered where it is emitted (vs.jit-wasm/def-meter!, boot.vs $e4_emit, vs.toolchain.meter): the
+;; qualified names, a map atom (builder code: ty-name-add). A definition defined again without such a certificate leaves it
+(def cost-sigma-names (atom {}))
+(defn cost-sigma-note! [qualified cert]
+  (reset! cost-sigma-names (if (and (string? cert) (vs.cost.infer/sigma-bound? cert))
+                             (ty-name-add (deref cost-sigma-names) qualified)
+                             (ty-name-drop (deref cost-sigma-names) qualified)))
+  nil)
+(defn cost-metering? [] (> (count (deref cost-sigma-names)) 0))
+(defn cost-metered? [qn] (ty-name-in? (deref cost-sigma-names) qn))
+(defn cost-meta-with-cert [vm cert name-sym]   ;; the var's metadata form with :vs.cost/cert (§2.6) merged last
+  (if (nil? cert)
+    vm
+    (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "merge" "clojure.core")
+                              (if (nil? vm)
+                                (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "meta" "clojure.core")
+                                                          (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym))))
+                                vm)
+                              (reader-map (accumulator-2 (reader-keyword "cert" "vs.cost") cert))))))
+
+;; ── unit 7 step 6: THE RECORD CERTIFICATE (U7 §2.6, §3 step 6) — every definition a minting session compiles writes
+;; its certificate into its record. Minting: THE SESSION armed (ty-armed, boot.vs ses_open) and not the session under exec
+;; (__vs-session-exec?, the dev image's compile and `vs run`, the pair ty-typed-sigs reads); a program compile asks for
+;; nothing new. The rows ride the `F` dump after the type rows (ty-dump-rows); records.vs tells a certificate line from a
+;; type text by its `cost ` prefix. Builder code keeps the rows in a vector atom (out/u1.md 10:20 AM ET 2026-12-14: conj
+;; and disj on a set, as a value or direct, reached the ground row accconj in builder code).
+;; Minting reads ty-armed, not ty-on? (2026-12-15): inference is opt-in since 29185682d88 (VS_TYPES=1; John, "Ship it
+;; off"), and a minting session that read ty-on? wrote no `cost v1` line into any record, which gate 22 refuses (C
+;; confirmed against 29185682d88, 9:36 AM ET). With inference on, the record's core carries unit 1's facts
+;; (cost-typed-core); with it off, the core carries none and no solver runs: every receiver reads :any (§2.10 row 5)
+;; and a bound that needs a typed receiver is absent, never wrong.
+;; Every namespace (2026-12-15): the note ran only for a lang namespace's definition, so eve's closure (user namespaces,
+;; minted by vs build eve-mint) wrote no `cost v1` line into any of its records — MEASURED on the base 40a0bda9b5e: eve.*
+;; 5,613 records, none with one. A claimed definition's record carries the certificate its claim was proved by
+;; (cost-def-cert's, claim lines included), so gate 22 re-checks the claim from the record (§2.9); an unclaimed one's
+;; carries record-certificate's. No definition is inferred twice for its certificate.
+;; Only where the repository's records are written (C, 2:25 PM ET 2026-12-15: "a user namespace's unclaimed definition
+;; gets record-certificate only in a session that writes records (the mint / eve-mint sessions), never in vs run / vs
+;; -e; a claimed definition keeps its proof everywhere"): a user namespace's unclaimed definition is inferred only in a
+;; `certs` session (boot.vs's word; vs build eve-mint passes it, toolchain/vs-build.vs), which arms ty-arm! with 2 —
+;; cost-cert-mint. `library` alone is no such signal: vs run's harvest (src/vs/main/run.vs inc-harvest!) is a
+;; `macros library` session too, writing the run cache's records, and vs run's whole-file compile (`lazy macros`,
+;; src/vs/main/build.vs) is a minting session that writes none; neither pays an inference per definition. vs -e runs
+;; in no session (ty-armed false). A lang namespace's definition is noted in every minting session, as before.
+(def cost-cert-rows (atom []))
+(defn cost-minting? [] (if (deref ty-armed) (not (true? (vs.wasm.backend/__vs-session-exec?))) false))
+(def cost-pending (atom []))   ;; [qualified init] per unclaimed definition whose record certificate waits for its root's inference
+(defn cost-note-cert! [qualified t]   ;; a certificate text's dump rows onto cost-cert-rows; nil t notes nothing
+  (when (some? t)
+    (let [rs (vs.cost.infer/cert-rows qualified t)]
+      (loop [i 0 a (deref cost-cert-rows)]
+        (if (< i (count rs)) (recur (+ i 1) (conj a (nth rs i))) (reset! cost-cert-rows a)))))
+  nil)
+(defn cost-root-names [node nsc]   ;; the qualified names the root defines (ty-root-defs, as ty-infer-root-now! names them)
+  (let [ds (ty-root-defs node [])]
+    (loop [i 0 a []] (if (< i (count ds)) (recur (+ i 1) (conj a (ty-qualify (.-name (nth ds i)) nsc))) a))))
+(defn cost-pending-flush! [node nsc]   ;; after the root's own inference: each pending definition of this root, its core typed
+  (let [ps (deref cost-pending) nm (cost-root-names node nsc)]   ;; by the frames that inference left; a pending name the root
+    (reset! cost-pending [])                                       ;; does not define (its form failed in stage 2) is dropped
+    (loop [i 0]
+      (when (< i (count ps))
+        (let [q (nth (nth ps i) 0)]
+          (when (ty-in? nm q)
+            (cost-note-cert! q (vs.cost.infer/record-certificate q (try (cost-core-of q (nth (nth ps i) 1)) (catch Throwable e nil))))))
+        (recur (+ i 1))))
+    nil))
+(defn cost-record-wanted? [user? cert]   ;; -> does a minting session note this definition's record certificate? (§3 step 6)
+  (if (string? cert) true (if user? (true? (deref cost-cert-mint)) true)))   ;; claimed: its proof, no inference · lang: always
+(defn cost-record-note! [qualified dnode init ns cert]   ;; -> nil; never throws (record-certificate catches, cost-core-of's try)
+  ;; THE MEMO (ty-memo, ty-def-seq): every def's analysis begins by dropping the memo and counting itself, once. A user
+  ;; namespace's def did both in cost-def-cert, which runs before this and may have left this def's memo; any other does
+  ;; them here.
+  (when (not (user-def-meta? ns))
+    (reset! ty-memo nil)
+    (reset! ty-def-seq (+ (deref ty-def-seq) 1)))
+  (when (if (cost-minting?) (cost-record-wanted? (user-def-meta? ns) cert) false)   ;; cert: a claimed definition's (cost-def-cert), else nil
+    (cond (string? cert) (cost-note-cert! qualified cert)
+          ;; inference on: the definition is inferred once, by its root's own inference after stage 2 (ty-infer-root!),
+          ;; and its certificate is taken there (cost-pending-flush!) — not inferred here as well (fix 2)
+          (ty-on?) (reset! cost-pending (conj (deref cost-pending) [qualified init]))
+          :else (cost-note-cert! qualified (vs.cost.infer/record-certificate qualified (try (cost-core-of qualified init) (catch Throwable e nil))))))
+  nil)
+(defn cost-dump-onto [rows]   ;; ty-dump-rows' rows, then every record certificate's, in the order they were noted
+  (let [cr (deref cost-cert-rows)]
+    (loop [i 0 a rows] (if (< i (count cr)) (recur (+ i 1) (conj a (nth cr i))) a))))

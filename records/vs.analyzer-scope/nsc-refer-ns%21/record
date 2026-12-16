@@ -21,5 +21,9 @@ leaf fn 14 "str"
 leaf fn 15 "vs.analyzer-scope/nsc-add-refer!"
 inline vs.analyzer-scope/-strlist-has?
 inline vs.analyzer-scope/nsc-registered
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/nsc-refer-ns!" ["ctx" "nm" "only" "exclude"] [1 :let "cp" [2 :call "vs.analyzer-scope/carried-publics" [3 :var "nm"]] [4 :let "src" [5 :if [6 :any "no-axiom nil?"] [7 :call "vs.analyzer-scope/nsc-registered" [8 :var "nm"]] [9 :const nil]] [10 :let "ds" [11 :if [12 :any "no-axiom nil?"] [13 :const 0] [14 :call "vs.analyzer-scope/frame-slot-offset" [15 :call "vs.analyzer-scope/-nx" [16 :var "src"]] [17 :const 2]]] [18 :let "n" [19 :if [20 :any "no-axiom not"] [21 :any "no-axiom count"] [22 :if [23 :any "no-axiom ="] [24 :const 0] [25 :call "vs.analyzer-scope/frame-count" [26 :var "ds"]]]] [27 :loop [["i" [28 :const 0]]] [29 :if [30 :any "no-axiom <"] [31 :any "op do"] [32 :const nil]]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

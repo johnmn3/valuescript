@@ -1,0 +1,17 @@
++
+aset
+clojure.core/+
+clojure.core/<
+clojure.core/count
+clojure.core/first
+clojure.core/next
+clojure.core/nth
+clojure.core/seq
+first
+map-indexed
+second
+vector
+vs.core/rt-kvec?
+vs.macros/defn-core
+vs.macros/doseq-core
+vs.macros/when-core

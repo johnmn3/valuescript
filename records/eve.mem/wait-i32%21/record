@@ -2,8 +2,8 @@ vs-record 1
 name eve.mem/wait-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:e966d4fefc2f3590d71da621dfb77785bc1aaec8f393ad84e90cd3d4e7e96249 79
-module meta meta.wasm sha256:4c7e979fb05856029c18706bd9481885c9bdbbdd04a6aefac929380331dc5338 766 kind=0
-module fn fn.wasm sha256:7fa9ba8c5835853c1745da3cc0e6e6ce8a0da57a45f8e893c57536e014bfb368 658 kind=1 arity=68
+module meta meta.wasm sha256:cf409c3879b8f2f771aaaa37c9c9c77bcd5aca27f8a94454e114e9c70246a772 772 kind=0
+module fn fn.wasm sha256:bba9047f027649271458283ad45ab54d8e18bf59356401780b1df5a2cefd02d7 676 kind=1 arity=68
 leaf meta 0 "eve.mem/wait-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,12 +17,18 @@ leaf meta 9 "\x01r"
 leaf meta 10 "\x01byte-off"
 leaf meta 11 "\x01exp"
 leaf meta 12 "\x01t"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--wait-i32!"
 leaf fn 1 "vs.core/rt-ptc-fn"
-leaf fn 2 "apply"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "apply"
 inline eve.mem/-wait-i32!
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.mem/wait-i32!" ["r" "byte-off" "exp" "t"] [1 :call "eve.mem/-wait-i32!" [2 :var "r"] [3 :var "byte-off"] [4 :var "exp"] [5 :var "t"]]]
+cost none :callee 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

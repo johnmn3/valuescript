@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/make-collision-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:93f7b31888efc91da8033970b8f775dbcc8cd3677c8174c540263a7411cd9971 576
-module meta meta.wasm sha256:6d0491d8559495a03302041925fdf3bf2821269d33cc97a2b47db567886b5f8e 832 kind=0
-module fn fn.wasm sha256:c3afd3cc4303144f064990d63fd40e80e9f1bf1e56e4b37f656544fa94803615 15847 kind=1 arity=67
+module meta meta.wasm sha256:cb98be766edefe736d3848abb65a584a0182c5f261d216cf3f431128250a93d9 841 kind=0
+module fn fn.wasm sha256:694620645b21a551c00f959aa05e8ddac3ec7f462ad4d30faae11e2643f35b93 11729 kind=1 arity=67
 leaf meta 0 "eve.set/make-collision-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,41 +16,47 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01sio"
 leaf meta 10 "\x01vh"
 leaf meta 11 "\x01entries"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "clo-9ae8445132168524"
-leaf fn 2 "reduce"
-leaf fn 3 "eve.set/COLLISION_HEADER_SIZE"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "number?"
-leaf fn 7 "eve.slab-io/domains"
-leaf fn 8 "deref"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "nth"
-leaf fn 12 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 13 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 14 "identity"
-leaf fn 15 "eve.set/NODE_TYPE_COLLISION"
-leaf fn 16 "vs.core/num-bnot"
-leaf fn 17 "vs.core/num-mul"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "clo-9ae8445132168524"
+leaf fn 3 "reduce"
+leaf fn 4 "eve.set/COLLISION_HEADER_SIZE"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "number?"
+leaf fn 8 "eve.slab-io/domains"
+leaf fn 9 "deref"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 15 "identity"
+leaf fn 16 "eve.set/NODE_TYPE_COLLISION"
+leaf fn 17 "vs.core/num-bnot"
 leaf fn 18 "eve.deftype-proto.alloc/-sio-write-u8!"
 leaf fn 19 "eve.deftype-proto.alloc/-sio-write-u16!"
 leaf fn 20 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf fn 21 "clo-6f67e109c27cd7f7"
-leaf fn 22 "mmap/u8!"
-leaf fn 23 "mmap/u16!"
-leaf fn 24 "vs.core/num-uint"
-leaf fn 25 "mmap/store-i32!"
-leaf fn 26 "mmap/i32!"
+leaf fn 22 "mmap/i32"
+leaf fn 23 "mmap/u8!"
+leaf fn 24 "mmap/u16!"
+leaf fn 25 "vs.core/num-uint"
+leaf fn 26 "mmap/store-i32!"
+leaf fn 27 "mmap/i32!"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Counted t2] [:Seqable t2 t5] [:Seqable t5 t6]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/make-collision-node!" ["sio" "vh" "entries"] [1 :let "cnt" [2 :any "count-receiver"] [3 :let "vals-size" [4 :any "no-axiom reduce"] [5 :let "node-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :op "+" ["box" "box"] [9 :any "op var"] [10 :var "vals-size"]]] [11 :any "op do"]]]]]
+cost none :any 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

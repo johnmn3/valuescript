@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/-write-list-coll!
 source vendor/eve/src/eve/list.cljc
 span sha256:3db75624c4f0326b1e311c465f23f07a63b54f0612b479afa779207bcef4094c 792
-module meta meta.wasm sha256:2a9b482463de90f54b3a73a99329a07144ecada0377cb2043112ae307b5308b6 999 kind=0
-module fn fn.wasm sha256:4c394e45b2fbb08ce7352ab32fc1b33a4a8bdd66d9e0475dc6ceca2cc2f170ec 22374 kind=1 arity=67
+module meta meta.wasm sha256:fa10aedf1840ec0a39f27f40d8326688261934ce6120cb56d8b5fcb1d20f9aa0 1005 kind=0
+module fn fn.wasm sha256:29457d0a78a8826b7a540108c8652b1517c6bd4268865e2edb96f3d18705b468 1209 kind=1 arity=67
 leaf meta 0 "eve.list/-write-list-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,40 +18,27 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01_serialize-elem"
 leaf meta 13 "\x01coll"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 3 "lookup-value"
-leaf fn 4 "eve.list/LIST_HEADER_SIZE"
-leaf fn 5 "number?"
-leaf fn 6 "eve.slab-io/domains"
-leaf fn 7 "deref"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "nth"
-leaf fn 12 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 13 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 14 "eve.list/SabList-type-id"
-leaf fn 15 "vs.core/num-bnot"
-leaf fn 16 "vs.core/num-mul"
-leaf fn 17 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 18 "eve.list/LIST_CNT_OFFSET"
-leaf fn 19 "mmap/store-i32!"
-leaf fn 20 "mmap/i32!"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 22 "eve.list/LIST_HEAD_OFFSET"
-leaf fn 23 "vs.core/num-uint"
-leaf fn 24 "vs.core/num-dec"
-leaf fn 25 "eve.codec/value+sio->eve-bytes"
-leaf fn 26 "eve.list/alloc-list-node!"
-leaf fn 27 "mmap/u8!"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 4 "lookup-value"
+leaf fn 5 "eve.list/write-list-header!"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "eve.codec/value+sio->eve-bytes"
+leaf fn 10 "eve.list/alloc-list-node!"
 inline eve.codec/encode-value
-inline eve.list/write-list-header!
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add [:or :nil t0] :long t3] [:Arith :add t3 :long t4] [:Seqable t2 t5]] [:fn [[[:or :nil t0] t1 t2] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/-write-list-coll!" ["sio" "_serialize-elem" "coll"] [1 :let "elems" [2 :any "no-axiom vec"] [3 :let "cnt" [4 :op "count" ["any"] [5 :var "elems"]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :call "eve.list/write-list-header!" [9 :var "sio"] [10 :const 0] [11 :any "op var"]] [12 :let "head-off" [13 :loop [["i" [14 :op "dec" ["raw"] [15 :var "cnt"]]] ["next-off" [16 :any "op var"]]] [17 :if [18 :any "no-axiom vs.core/num-neg?"] [19 :var "next-off"] [20 :recur [21 :op "dec" ["raw"] [22 :var "i"]] [23 :call "eve.list/alloc-list-node!" [24 :var "sio"] [25 :var "next-off"] [26 :call "eve.codec/encode-value" [27 :var "sio"] [28 :let "r__gdf1386978532_0" [29 :any "no-axiom vs.core/rt-nth-door"] [30 :if [31 :any "no-axiom vs.core/rt-same?"] [32 :any "no-axiom vs.core/prog--nth--2"] [33 :var "r__gdf1386978532_0"]]]]]]]] [34 :call "eve.list/write-list-header!" [35 :var "sio"] [36 :var "cnt"] [37 :var "head-off"]]]]]]]
+cost none :any 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

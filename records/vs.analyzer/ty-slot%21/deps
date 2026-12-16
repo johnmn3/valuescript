@@ -1,0 +1,7 @@
+assoc
+deref
+get
+reset!
+some?
+vs.macros/defn-core
+vs.macros/when-core

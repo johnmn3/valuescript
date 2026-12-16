@@ -3,5 +3,9 @@ name vs.macros/-agg-sym?
 source src/vs/macros.vs
 span sha256:0964d1a8ec286b8833587924ecfa4bf4b019b2154422db690f7e21412e460490 81
 module fn fn.wasm sha256:9845c4f116caabdaa0343d1be930d8adb4b1463d7b7913bac9ee10ce4042c051 580 kind=1
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-sym?" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom nil?"] [4 :const :other]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

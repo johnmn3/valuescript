@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/bitmap-free!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:fe9223637fa9d853282be21dbfd8700cc3ce64ce258b9a48dbccfa7ea908a2f3 481
-module meta meta.wasm sha256:9b93c958557b1b0b39fc710c5bf69d092583157f84a952b1e63c6f99aeddecb7 877 kind=0
-module fn fn.wasm sha256:269b9cf06d98c8019448a58cfd83b94563e9d2573c23db76ab3f41b306b640be 2614 kind=1 arity=67
+module meta meta.wasm sha256:f55dc01c8aa2d661205f8bbc1a6218322d2815537e8a73d2898b8af121f274f7 882 kind=0
+module fn fn.wasm sha256:e20e1d05db02017d9c9370ea505025d95598579e17b4af7768a17a2e5be1f6bd 2117 kind=1 arity=67
 leaf meta 0 "eve.slab-io/bitmap-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,17 +18,21 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01r"
 leaf meta 12 "\x01bm-off"
 leaf meta 13 "\x01bit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "eve.mem/imr-bitmap-free!"
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "mmap/load-i32"
-leaf fn 7 "mmap/cas-i32!"
+leaf fn 1 "eve.mem/imr-bitmap-free!"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/cas-i32!"
+type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :long] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/bitmap-free!" ["r" "bm-off" "bit"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :op "+" ["raw" "raw" "raw"] [5 :var "r"] [6 :var "bm-off"] [7 :op "*" ["raw" "raw"] [8 :const 4] [9 :any "no-axiom vs.core/num-ushr"]]] [10 :let "mask" [11 :any "no-axiom vs.core/num-shl"] [12 :loop [] [13 :let "old" [14 :call "mmap/load-i32" [15 :var "a"]] [16 :if [17 :any "no-axiom vs.core/num-equals"] [18 :any "no-axiom not"] [19 :recur]]]]]] [20 :call "eve.mem/imr-bitmap-free!" [21 :var "r"] [22 :var "bm-off"] [23 :var "bit"]]]]
+cost none :any 2
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

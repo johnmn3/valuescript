@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/shutdown-now!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:0e2872731c96634673437163622bd31ea018226b586f9d1d42cb0fac651a980b 117
-module meta meta.wasm sha256:7c08279bb022e8f8a1b6a6d9dae034362e144df37d636484b74b82d10f966f29 857 kind=0
+module meta meta.wasm sha256:4ef84fe132186a8c4ed77f10b5f1e48872161e5de4820ad31bea48dc01145027 871 kind=0
 module fn fn.wasm sha256:a1c6f94ce7f0dfdbf9398e026e0eb7db0d0a3a4ffe231c467332758d821ef6ff 503 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/shutdown-now!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,12 +16,17 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "no new submissions; queued work cancelled (its descriptor ids answered)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/IExecutor--vs-t--shutdown-now!"
 leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.thread.pool/-shutdown-now!
+type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.thread.pool/IExecutor"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/shutdown-now!" ["p"] [1 :call "eve.thread.pool/-shutdown-now!" [2 :var "p"]]]
+cost none :callee 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

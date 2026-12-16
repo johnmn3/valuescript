@@ -2,7 +2,6 @@ vs-record 1
 name vs.interop/-jequals
 source src/vs/interop.vs
 span sha256:77d7a3810a300fda1c65d3c3327363718c3519faa0ee9684d4548c8b6117ba97 197
-order 1000000
 module fn fn.wasm sha256:7083e8c7721168b2282516e04126b33c8aa46b345b4480ddc378af737633bfc7 1454 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.IPersistentCollection"
@@ -15,5 +14,9 @@ leaf fn 7 "equiv"
 leaf fn 8 "vs.interop/-own-method"
 leaf fn 9 "equals"
 leaf fn 10 "boolean"
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "boolean"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.interop/-jequals" ["x" "o"] [1 :let "cn" [2 :call "vs.interop/class-name-of" [3 :var "x"]] [4 :let "e" [5 :let "or__0" [6 :call "vs.interop/-iface-method" [7 :var "x"] [8 :const :other] [9 :const :other]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :call "vs.interop/-own-method" [14 :var "cn"] [15 :const :other]]]] [16 :if [17 :any "no-axiom nil?"] [18 :const nil] [19 :any "no-axiom boolean"]]]]]
+cost none :callee 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

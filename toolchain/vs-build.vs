@@ -151,7 +151,8 @@
 (def corpus
   (mapv (fn [f] (str "src/vs/" f))
         ["reader.vs" "ir.vs" "analyzer_scope.vs" "macros.vs" "analyzer.vs" "core.vs" "jit/wasm_numtype.vs"
-         "jit/wasm_builder.vs" "jit_wasm.vs" "jit/runtime_abi.vs" "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"]))
+         "jit/wasm_builder.vs" "jit_wasm.vs" "jit/runtime_abi.vs" "compiler_utils.vs" "wasm/backend.vs" "wasm/encode.vs"
+         "toolchain/sha256.vs" "meter/schedule.vs" "cost/axioms.vs" "cost/infer.vs" "toolchain/meter.vs"]))
 
 (defn- lines-of
   "the lines of t, each stripped of spaces, tabs and line ends at both ends, the empty ones dropped (Python's
@@ -230,7 +231,9 @@
 (def universe
   ["src/vs/reader.vs" "src/vs/ir.vs" "src/vs/analyzer_scope.vs" "src/vs/macros.vs" "src/vs/analyzer.vs" "src/vs/core.vs"
    "src/vs/jit/wasm_numtype.vs" "src/vs/jit/wasm_builder.vs" "src/vs/jit_wasm.vs" "src/vs/jit/runtime_abi.vs"
-   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"])
+   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"
+   "src/vs/toolchain/sha256.vs" "src/vs/meter/schedule.vs" "src/vs/cost/axioms.vs" "src/vs/cost/infer.vs"
+   "src/vs/toolchain/meter.vs"])   ;; U7 step 5: the analyzer's claim hook calls vs.cost.infer; step 9: vs.jit-wasm/def-meter! calls vs.toolchain.meter
 
 (defn normpath
   "Python's os.path.abspath: a relative path taken against cwd, then `.`, `..` and repeated slashes resolved"
@@ -293,13 +296,13 @@
 
 (defn resolve-files
   "[[abs path, logical, base] …] for set names (core, universe) or <path>=<logical> specs (mint-records resolve_files),
-   with its two refusals"
-  [repo cwd specs]
+   with its two refusals. root: the language's checkout (src/vs/core.vs under it)"
+  [root cwd specs]
   (let [files (reduce (fn [acc s]
                         (let [eq (mp/index-of s "=" 0)]
                           (cond (>= eq 0) (let [path (.slice s 0 eq)] (conj acc [(normpath cwd path) (.slice s (inc eq)) (basename path)]))
-                                (= s "core") (conj acc [(str repo "/vs/src/vs/core.vs") "src/vs/core.vs" "core.vs"])
-                                (= s "universe") (into acc (map (fn [l] [(str repo "/vs/" l) l (basename l)]) universe))
+                                (= s "core") (conj acc [(str root "/src/vs/core.vs") "src/vs/core.vs" "core.vs"])
+                                (= s "universe") (into acc (map (fn [l] [(str root "/" l) l (basename l)]) universe))
                                 :else (fail (str "mint-records: unknown set or spec " (text/quote-str s)
                                                  " (sets: core, universe; or <path>=<logical>)")))))
                       [] specs)]
@@ -556,9 +559,13 @@
   [tree cwd args]
   (let [t-all (System/currentTimeMillis)
         repo (let [i (last-byte-of tree "/")] (if (<= i 0) "/" (.slice tree 0 i)))
+        ;; the checkout: tree itself when it holds the language (this repository's layout since 2026-11-17), else REPO/vs (the
+        ;; atom.broker nesting). MEASURED before (2026-12-15, the re-stamp of pair 9a1914f9 from a worktree named pin-wt):
+        ;; `no builder at …/scratchpad/vs/src/vs/kernel/wasm/valuescript.wasm` — the mint worked only from a tree named vs
+        root (if (exists? (str tree "/src/vs/core.vs")) tree (str repo "/vs"))
         work (normpath cwd (nth args 0)) out-root (normpath cwd (nth args 1))
         [builder jobs serial fresh into partition specs]
-        (loop [i 2 builder (str repo "/vs/src/vs/kernel/wasm/valuescript.wasm") jobs 4 serial (= (System/getenv "VS_MINT") "serial")
+        (loop [i 2 builder (str root "/src/vs/kernel/wasm/valuescript.wasm") jobs 4 serial (= (System/getenv "VS_MINT") "serial")
                fresh false into false partition false specs []]
           (if (< i (count args))
             (let [x (nth args i)]
@@ -588,7 +595,7 @@
       (fail (str "mint-records: " out-root " is not empty — refusing (a mint tree is a whole product; pass "
                  "--into-existing for per-def replacement)")))
     (mp/mkdir! work)
-    (let [files (resolve-files repo cwd specs)
+    (let [files (resolve-files root cwd specs)
           bsha (sha-file builder)
           vsdir (if (exists? (str repo "/vs/toolchain/records.py")) (str repo "/vs") tree)
           rs (str work "/root-serial")
@@ -1296,7 +1303,8 @@
               :else [0 (text)])))))))
 
 (def corpus-order ["reader" "ir" "analyzer_scope" "macros" "analyzer" "core" "jit/wasm_numtype" "jit/wasm_builder" "jit_wasm"
-                   "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode"])
+                   "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode" "toolchain/sha256" "meter/schedule" "cost/axioms"
+                   "cost/infer" "toolchain/meter"])   ;; U7 step 5 (and step 9's toolchain/meter) added the last four to the corpus (the other lists, corpus_lists_agree); this one drives the harvest: without them no record of vs.cost.* was ever minted and the pair held no vs.cost.infer (UNRESOLVED vs.cost.infer/analyzer-certificate)
 
 
 (defn- split-tab "the tab-separated fields of l" [l]
@@ -1510,7 +1518,76 @@
       (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest")])
           (into (if (> (mp/file-size (str w "/restamp")) 0) ["--restamp" (str w "/restamp")] []))
           (into (if (wasmtime?) [] ["--aot" (str tree "/src/engine/aot/out/vs-aot")]))
-          (into ["harvest"]) (into specs)))))
+          (into ["--split" "harvest"]) (into specs)))))
+
+(defn- restamp-run!
+  "THE RE-STAMP (docs/procedure.md §1 step 5): after a landing installs its pair, the pair re-mints every record it can
+   — the universe (vs build mint … --into-existing universe) and eve's closure (vs build eve-mint, on the dev image the
+   landing just linked) — into the tree's records, so a byte-equal record gains cutoff=<pair>, a record the pair emits
+   differently is re-minted as the pair's own (diverged=), and the pair is the tree's builder of record.
+   -> true when the records check then reads stale 0 · doubled 0 with the installed pair as its builder of record.
+   MEASURED before (2026-12-12 11:24 PM ET, origin/main after the landing of pair 3d8cfced6b2864da): the step was a
+   manual one (a landing whose pair changes how code is emitted re-mints …) and that landing skipped it. Its harvest
+   had stamped records with the builder it ran on (95a011ef, the pair before), no record named 3d8cfced, the builder of
+   record stayed fcd4192b, and 3d8cfced emits the literals differently (THE LITERAL WITHOUT A LEAF), so every later
+   harvest by the installed pair read its own output diverged from the tree's builder of record: ts-numbers' L1 probe
+   link read stale 212 (vs.jit-wasm 82, vs.wasm.backend 70, vs.core 33, vs.analyzer 16, vs.macros 11), and no landing
+   could pass its records check."
+  [tree w jobs]
+  (let [pair (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
+        vs (str tree "/bin/vs")
+        recs (str tree "/records")
+        t0 (System/currentTimeMillis)
+        rc1 (run-log! [vs "build" "mint" tree tree (str w "/restamp-mint") recs "--into-existing" "--jobs" (str jobs) "universe"]
+                      {:cwd tree} (str w "/restamp-mint.log"))]
+    (say "re-stamp: the universe minted by the installed pair " (.slice pair 0 16) " (rc " rc1 ", "
+         (quot (- (System/currentTimeMillis) t0) 1000) " s)")
+    (if (not= rc1 0)
+      (do (say "re-stamp FAILED: the universe mint (" w "/restamp-mint.log)") false)
+      (let [t1 (System/currentTimeMillis)
+            rc2 (run-log! [vs "build" "eve-mint" tree (str tree "/toolchain/eve-closure.txt") recs (str w "/restamp-eve")]
+                          {:cwd tree} (str w "/restamp-eve.log"))
+            _ (say "re-stamp: eve's closure minted by " (.slice pair 0 16) " (rc " rc2 ", "
+                   (quot (- (System/currentTimeMillis) t1) 1000) " s)")
+            chk (with-out-str (records/check tree recs nil))
+            _ (file/write-file (str w "/restamp-check.log") chk)
+            cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")
+            ok (and (contains-text? chk "stale 0 · doubled 0") (contains-text? cl (str " · minter " (.slice pair 0 16) " ")))]
+        (say "re-stamp: " (.slice cl 0 (min 160 (.-length cl))))
+        (when (not ok)
+          (say "re-stamp FAILED: the records check after the re-stamp is not stale 0 · doubled 0 with builder of record "
+               (.slice pair 0 16) " (" w "/restamp-check.log)"))
+        ok))))
+
+(defn- restamp!
+  "THE RE-STAMP, once (mp/restamp-skip?): when the records check already reads stale 0 · doubled 0 with the installed
+   pair as the builder of record, there is nothing to re-mint and the step is skipped; else restamp-run!.
+   MEASURED before (2026-12-13): the landing of pair 427bca2a7acd79af re-stamped by hand (universe 733 s, eve's closure
+   2.5 h), and the --land that proves it would have re-minted the same records again, unconditionally."
+  [tree w jobs]
+  (let [pair (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
+        chk (with-out-str (records/check tree (str tree "/records") nil))]
+    (file/write-file (str w "/restamp-precheck.log") chk)
+    (if (mp/restamp-skip? chk (.slice pair 0 16))
+      (do (say "re-stamp: SKIPPED — the records already read stale 0 · doubled 0 with builder of record " (.slice pair 0 16)) true)
+      (restamp-run! tree w jobs))))
+
+(defn- land-commit-records!
+  "THE LANDING'S OWN RECORDS (mp/land-records-commit): before the dev image, the records the landing's kernel ports and
+   harvest wrote are committed, so HEAD:records — the dev image's key — names them -> true when the records tree is
+   then clean (git's own log in w/records-commit.log)."
+  [tree w]
+  (let [porc (fn [] (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) ""))
+        plan (mp/land-records-commit tree (porc))]
+    (if (nil? plan)
+      (do (say "records: the landing wrote none (clean)") true)
+      (let [rcs (mapv (fn [[i a]] (run-log! a {:cwd tree} (str w "/records-commit-" i ".log"))) (map-indexed vector (:argvs plan)))
+            left (trimmed (porc))]
+        (if (and (every? zero? rcs) (= left ""))
+          (do (say "records: committed the " (:paths plan) " paths the landing wrote, "
+                   (trimmed (or (:out (host/proc-run ["git" "-C" tree "rev-parse" "--short=11" "HEAD"] {:out :capture :err :null})) "")))
+              true)
+          (do (say "records: commit FAILED (rc " rcs "; " w "/records-commit-*.log)") false))))))
 
 (defn- dev-image!
   "THE MACRO IMAGE beside the installed pair (procedure.md §1 step 1; scripts/vs-wasm-leg macro_image_link, whose key
@@ -1543,6 +1620,73 @@
             (file/write-file (str k "/valuescript-dev.key") (str key "\n"))
             (say "dev image " (.slice (sha-file (str k "/valuescript-dev.wasm")) 0 16) " beside the pair, key " key " (cache " c ")")
             true))))
+
+(defn- dev-image-child!
+  "THE LANDING'S DEV IMAGE, in its own process: `vs build --dev-image <work>` over the committed records (the stream,
+   the :redef link, the copies beside the pair and into the cache) -> true on its exit 0. A compiled program frees only
+   what an atom's write replaces, so the landing process still holds every file it read since it started, and
+   dev-image!'s whole-file copies (byform.wasm and its symtab, each read twice) are more than its slab has left after a
+   link and a speed gate. MEASURED before (2026-12-14 10:14 PM ET, the landing of 9a1914f9a95d4dc5 at 51157c1b803):
+   dev-link.log ended BYFORM-LINK DONE, and the landing died in the copy, `out of memory: no memory left in the slab,
+   building a runtime block`, rc 134, before its re-stamp and its tests. A fresh process holds only its own reads."
+  [tree w link]
+  (let [rc (run-log! [(str tree "/bin/vs") "build" "--dev-image" link] {:cwd tree} (str w "/dev-image.log"))]
+    (say "dev image (its own process, rc " rc "): " (last-line (or (file/read-file (str w "/dev-image.log")) "")))
+    (= rc 0)))
+
+(defn- land-step!
+  "THE LANDING'S LAND, in its own process (`vs build --land-step <work> <source-commit> [--jobs N] [--tests <names>]`):
+   byform-land! over <work>/link (the nine files, the core, the speed gate, the prime), then the install and after in a
+   process of their own (install-tail!) -> the process's exit. A compiled program frees only what an atom's write
+   replaces, and sha-file reads a whole file to hash it. MEASURED (2026-12-15 5:15 and 5:28 PM ET, C, landing #16 at
+   fff727410fc, pair beae6c991ce1ad03): linked, then both speed probes compiled, then `out of memory: no memory left in
+   the slab, building a runtime block`, rc 134, in the landing process, with the kernel leg run (5:15) and without it
+   (5:28): the records check's and the link's reads, then the land's copies and hashes of the 24 MB builder, left the
+   speed gate's two hashes no slab. Landing #15 (88322128e3d77bbe, 11:59 AM ET) passed the same steps in one process.
+   A fresh process holds only its own."
+  [tree link jobs tests src]
+  (let [w (str tree "/.work/vs-build") root (str tree "/.work/layout") link (normpath tree link)
+        host-cmd (let [h (System/getenv "VS_HOST_CMD")] (if (and h (not= h "")) (split-words h) ["vs-aot" "--host" "--inherit-env" "--dir" "/::/"]))]
+    (mkdirs! w)
+    (let [[lrc lt] (try (byform-land! tree root (first host-cmd) (str link "/link") (str link "/stream") src)
+                        (catch Exception e [1 (str "byform-land: " (ex-message e) "\n")]))]
+      (file/write-file (str w "/land.log") lt)
+      (when (not= lrc 0) (say "byform-land FAILED (" w "/land.log): " (last-line lt)) (System/exit 1))
+      (say (apply str (map (fn [l] (str l " ")) (filter (fn [l] (or (contains-text? l "SPEED-GATE") (contains-text? l "BYFORM-LAND DONE"))) (text-lines lt))))))
+    ;; THE INSTALL AND AFTER, in their own process (install-tail!): this one holds the land's reads
+    (let [r (host/proc-run (into [(str tree "/bin/vs") "build" "--install" link "--jobs" jobs] (if tests ["--tests" tests] []))
+                           {:cwd tree :in :null :out :inherit :err :inherit})]
+      (System/exit (:exit r)))))
+
+(defn- install-tail!
+  "THE LANDING'S INSTALL AND AFTER, in its own process (`vs build --install <work> [--jobs N] [--tests <names>]`): the
+   nine landed files of <work>/link/land installed beside the kernel, the callees check, the landing's own records
+   committed, the dev image (dev-image-child!), THE RE-STAMP and the named tests -> the process's exit. A compiled
+   program frees only what an atom's write replaces, so the landing process still holds every file it read since it
+   started. MEASURED (2026-12-15 1:41 AM ET, the collated landing of b4b20c67f23a1b66 at a42ceb841cf with --kernel):
+   SPEED-GATE PASS and BYFORM-LAND DONE, then `out of memory: no memory left in the slab, building a runtime block`,
+   rc 134, in the copies: the kernel leg's reads had taken what the copies needed. A fresh process holds only its own."
+  [tree link jobs tests]
+  (let [w (str tree "/.work/vs-build") k (str tree "/src/vs/kernel/wasm") link (normpath tree link)]
+    (mkdirs! w)
+    (doseq [f ["valuescript.wasm" "valuescript.symtab" "valuescript.names" "valuescript.manifest.json" "valuescript-core.wasm"
+               "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.manifest.json" "valuescript-core.modules"]]
+      (when (not (> (mp/file-size (str link "/link/land/" f)) 0)) (say "landed " f " missing") (System/exit 1))
+      (file/write-file (str k "/" f) (file/read-file (str link "/link/land/" f))))
+    (say "INSTALLED builder " (.slice (sha-file (str k "/valuescript.wasm")) 0 16) " core " (.slice (sha-file (str k "/valuescript-core.wasm")) 0 16)
+         " kernel " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (.slice (sha-file (str k "/runtime.wasm")) 0 16))
+    (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
+    (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
+    ;; THE LANDING'S OWN RECORDS: committed before the dev image, whose key is HEAD:records (land-commit-records!)
+    (when (not (land-commit-records! tree w)) (System/exit 1))
+    (when (not (dev-image-child! tree w link)) (System/exit 1))
+    ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
+    (when (not (restamp! tree w jobs)) (System/exit 1))
+    (when (nil? tests) (System/exit 0))
+    (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
+              {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
+    (say "named tests (--jobs " jobs "): " (or (last (filter (fn [l] (mp/starts-with? l "VS-TEST:")) (text-lines (file/read-file (str w "/tests.log"))))) ""))
+    (System/exit 0)))
 
 (defn build
   "toolchain/vs-build's run: [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel]
@@ -1612,7 +1756,18 @@
           [rc cout] (if (nil? hid)
                       [0 ""]
                       (let [r (host/proc-wait hid)
-                            log (str (file/read-file (str w "/harvest.log")) (try (file/read-file (str w "/harvest.err")) (catch Exception e "")))
+                            ;; THE SPLIT HARVEST (session-start --split): the harvest stops at its rows, then its write and
+                            ;; its close (stamps, check, the HARVEST line) each run as a fresh process of the same tool, in
+                            ;; turn, each only after the one before it ended 0: one process over every phase ran out of the
+                            ;; slab (MEASURED 2026-12-14, session-start.vs THE SPLIT HARVEST)
+                            part! (fn [mode] (host/proc-run (into host-cmd [ss "--root" root "--work" (str w "/harvest") mode])
+                                                            {:cwd root :in :null :out :file :out-file (str w "/harvest-" mode ".log")
+                                                             :err :file :err-file (str w "/harvest-" mode ".err")}))
+                            logs (fn [stem] (str (file/read-file (str w "/" stem ".log")) (try (file/read-file (str w "/" stem ".err")) (catch Exception e ""))))
+                            log0 (logs "harvest")
+                            wr (when (and (= (:exit r) 0) (contains-text? log0 "HARVEST-ROWS: ")) (part! "write"))
+                            cl (when (and wr (= (:exit wr) 0)) (part! "close"))
+                            log (str log0 (if wr (logs "harvest-write") "") (if cl (logs "harvest-close") ""))
                             hl (last (filter (fn [l] (mp/starts-with? l "HARVEST:")) (text-lines log)))
                             ok (and hl (or (contains-text? hl "stale 0")
                                            (let [i (mp/index-of hl " doubled 0" 0)] (and (>= i 0) (contains-text? (.slice hl 0 i) "stale ")))))]
@@ -1690,24 +1845,12 @@
             (when (not= lrc 0) (say "byform-link FAILED (" w "/link.log): " (last-line lt)) (System/exit 1)))
           (say "linked " link "/link/byform.wasm " (subs (sha-file (str link "/link/byform.wasm")) 0 16))
           (when (not land) (System/exit 0))
-          (let [[lrc lt] (try (byform-land! tree root (first host-cmd) (str link "/link") (str link "/stream") src)
-                              (catch Exception e [1 (str "byform-land: " (ex-message e) "\n")]))]
-            (file/write-file (str w "/land.log") lt)
-            (when (not= lrc 0) (say "byform-land FAILED (" w "/land.log): " (last-line lt)) (System/exit 1)))
-          (say (apply str (map (fn [l] (str l " ")) (filter (fn [l] (or (contains-text? l "SPEED-GATE") (contains-text? l "BYFORM-LAND DONE"))) (text-lines (file/read-file (str w "/land.log")))))))
-          (doseq [f ["valuescript.wasm" "valuescript.symtab" "valuescript.names" "valuescript.manifest.json" "valuescript-core.wasm"
-                     "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.manifest.json" "valuescript-core.modules"]]
-            (when (not (> (mp/file-size (str link "/link/land/" f)) 0)) (say "landed " f " missing") (System/exit 1))
-            (file/write-file (str k "/" f) (file/read-file (str link "/link/land/" f))))
-          (say "INSTALLED builder " (.slice (sha-file (str k "/valuescript.wasm")) 0 16) " core " (.slice (sha-file (str k "/valuescript-core.wasm")) 0 16)
-               " kernel " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (.slice (sha-file (str k "/runtime.wasm")) 0 16))
-          (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
-          (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
-          (when (not (dev-image! tree root w link k)) (System/exit 1))
-          (when (nil? tests) (System/exit 0))
-          (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
-                    {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
-          (say "named tests (--jobs " jobs "): " (or (last (filter (fn [l] (mp/starts-with? l "VS-TEST:")) (text-lines (file/read-file (str w "/tests.log"))))) "")))))))
+          ;; THE LAND, THE SPEED GATE AND THE INSTALL, in their own processes (land-step!, install-tail!): this process
+          ;; holds every file it read since it started — the records check, the link — and the land's own whole-file
+          ;; reads of the builder found no slab left (land-step!'s MEASURED)
+          (let [r (host/proc-run (into [(str tree "/bin/vs") "build" "--land-step" link src "--jobs" jobs] (if tests ["--tests" tests] []))
+                                 {:cwd tree :in :null :out :inherit :err :inherit})]
+            (System/exit (:exit r))))))))
 
 ;; ── the eve family's mint (toolchain/eve-mint) ───────────────────────────────────────────────────────────────────
 
@@ -1802,7 +1945,8 @@
 
 (defn eve-mint
   "toolchain/eve-mint <list> <out-root> [<work>]: eve's closure minted through THE SESSION on the macro image
-   (vs-embed-native --exec-load abi … session lazy macros library; VS_EMBED another embedder), one form a request, the family's records replaced in
+   (vs-embed-native --exec-load abi … session lazy macros library certs; VS_EMBED another embedder; `certs`: the records written
+   here carry every definition's certificate, U7 §3 step 6), one form a request, the family's records replaced in
    out-root, then write --forms, stamps, check (in process) -> exits with the check's code"
   [tree list out w]
   (let [srcs (vec (remove (fn [l] (= l "")) (text-lines (file/read-file list))))
@@ -1860,7 +2004,7 @@
         r (if resume?
             {:exit 0}
             (host/proc-run (-> [embed "--exec-load" "abi"] (into cwa)
-                               (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                               (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "certs" "e000.vs"]))
                            {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]
     (eprint "eve-mint: session rc " (:exit r) " · " (quot (- (System/currentTimeMillis) t0) 1000) " s · V " (count-tag rows "V ") " · E " (count-tag rows "E "))
@@ -2186,7 +2330,7 @@
               (let [staged (into {} (map (fn [g] [g (par-reqs! root L (str work "/g" g) (nth groups g) slices g (get o "--prefix"))]) order))]
                 (run-sessions-with! jobs
                                     (mapv (fn [g] (let [gd (str work "/g" g)]
-                                                    {:g g :argv (-> [embed "--exec-load" "abi"] (into cwa) (into ["--dir" (str gd "/r0::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                                                    {:g g :argv (-> [embed "--exec-load" "abi"] (into cwa) (into ["--dir" (str gd "/r0::/") img "session" "lazy" "macros" "library" "certs" "e000.vs"]))
                                                      :in (str gd "/reqs") :out (str gd "/rows") :err (str gd "/err")}))
                                           order)
                                     (fn [spec rc wall]
@@ -2528,6 +2672,12 @@
       (mp/plan2 (nth args 1) (parse-long (nth args 2)) (nth args 3) (if (nil? rf) 1.0 (mp/parse-float rf)) (wall-of (nth args 1))))
     (and (= verb "eve-mint") (or (= n 4) (= n 5))) (eve-mint (nth args 1) (nth args 2) (nth args 3) (when (= n 5) (nth args 4)))
     (and (= verb "eve-mint-par") (>= n 3)) (eve-mint-par (nth args 1) (nth args 2) (vec (drop 3 args)))
+    (and (= verb "build") (>= n 4) (= (nth args 2) "--install"))
+    (let [a (vec (drop 4 args)) opt (fn [o d] (loop [i 0] (cond (>= (inc i) (count a)) d (= (nth a i) o) (nth a (inc i)) :else (recur (inc i)))))]
+      (install-tail! (nth args 1) (nth args 3) (opt "--jobs" "4") (opt "--tests" nil)))
+    (and (= verb "build") (>= n 5) (= (nth args 2) "--land-step"))
+    (let [a (vec (drop 5 args)) opt (fn [o d] (loop [i 0] (cond (>= (inc i) (count a)) d (= (nth a i) o) (nth a (inc i)) :else (recur (inc i)))))]
+      (land-step! (nth args 1) (nth args 3) (opt "--jobs" "4") (opt "--tests" nil) (nth args 4)))
     (and (= verb "build") (>= n 2)) (build (nth args 1) (vec (drop 2 args)))
     (and (= verb "tasks") (= n 4))
     (doseq [[tag src owned cset sdir stem] (mp/run2-tasks (nth args 1) (nth args 2) (parse-long (nth args 3)))]

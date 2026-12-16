@@ -1,5 +1,6 @@
 +
 <
+count
 not
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vempty
@@ -23,6 +24,10 @@ vs.jit-wasm/w5-loop-open
 vs.jit-wasm/w5-sc-base
 vs.jit-wasm/w5-sc-pure?
 vs.jit-wasm/w5-sc-room?
+vs.jit-wasm/w5-typed-call-sigs
+vs.jit-wasm/w5-typed-caller
+vs.jit-wasm/w5-typed-calls-set!
+vs.jit-wasm/w5-typed-def-sigs
 vs.jit-wasm/w6-mt-host
 vs.jit-wasm/w6-valtype
 vs.jit-wasm/wext-local-bytes
@@ -33,12 +38,17 @@ vs.jit-wasm/wext-sc-k
 vs.jit-wasm/wext-sc-local-bytes
 vs.jit.runtime-abi/body-has-nilbool?
 vs.jit.runtime-abi/frame-hold-legs
+vs.jit.runtime-abi/functypes-size
 vs.jit.runtime-abi/invoke-bodies
 vs.jit.runtime-abi/invoke-entries?
 vs.jit.runtime-abi/ir-body
 vs.jit.runtime-abi/param-count
+vs.jit.runtime-abi/typed-bodies
+vs.jit.runtime-abi/typed-call-fit
+vs.jit.runtime-abi/typed-functypes
 vs.jit.runtime-abi/wext-arity-typeidx
 vs.jit.runtime-abi/wext-frame-open-x
+vs.jit.runtime-abi/wext-functypes
 vs.jit.runtime-abi/wext-hold-fi
 vs.jit.wasm-builder/wasm-buffer-end
 vs.macros/and-core

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/repack
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b7cc266e898365be9bb38c848dda10ff370d75014ca07a241ce7370ce8d2813a 162
-module meta meta.wasm sha256:7c0e6b0abfe5d5eef406f9a6b853e60c9662833e82f8bb39137d0a876a75bf34 936 kind=0
+module meta meta.wasm sha256:35e56abd394dc17c06378ce36559c35264b123c574a10684da2659a0dfcb28da 946 kind=0
 module fn fn.wasm sha256:1db79d54cced77eb82449c09e4b1dbf1ea552401aca498d557d898b25c339d00 696 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/repack"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,11 +17,12 @@ leaf meta 9 "The update path of last resort: apply f to the handle's rep and\x0a
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01h"
 leaf meta 12 "\x01f"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/open"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.flat.chunk/IFlatHandle--vs-t--rep"
@@ -30,5 +31,9 @@ leaf fn 4 "eve.flat.chunk/scan"
 leaf fn 5 "eve.flat.chunk/build-chunk"
 inline eve.flat.chunk/-rep
 inline eve.flat.chunk/pack-rep
+type 1 [:all [t0] [] [:fn [[t0 [:fn [[[:any [:open-protocol "eve.flat.chunk/IFlatHandle"]]] :nil]]] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/repack" ["h" "f"] [1 :call "eve.flat.chunk/open" [2 :call "eve.flat.chunk/pack-rep" [3 :any "op call"]]]]
+cost none :any 3
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

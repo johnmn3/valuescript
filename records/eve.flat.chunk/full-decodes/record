@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/full-decodes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0cba1038957d3d108e3e3c92e336ca980fc7952851ae0d09b6e87118868599ee 207
-module meta meta.wasm sha256:dd8bea219910d0e863c208d6dae368b11cc5e7e9420478d22074d8d53db4d459 997 kind=0
-module fn fn.wasm sha256:88d8dc0a87dd49cd792cf890fd377adbb96f189faa9c27bb6fc35a61627fa684 813 kind=1 arity=65
+module meta meta.wasm sha256:ce0bb5ddcfd9c3341cd7394ad34c5d59afad2c2108c21b744ab5076937870801 1011 kind=0
+module fn fn.wasm sha256:5516a29ff62d3b2daa34c43d579f9e7865c45374dddf02c2d7356e01021691ba 1132 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/full-decodes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,21 +16,27 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "How many whole-chunk materializations handles over this chunk's\x0a   context have run (C1.4's counter: protocol operations never run one)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01h"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01long"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
-leaf fn 1 "vs.core/rt-ptc-call1"
-leaf fn 2 "\x02:vs-lay--1363630886"
-leaf fn 3 "vs.core/rt-slot-ref"
-leaf fn 4 "\x02:decodes"
-leaf fn 5 "vs.core/rt-field"
-leaf fn 6 "deref"
-leaf fn 7 "vs.core/num-ulong"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-ptc-call1"
+leaf fn 3 "\x02:vs-lay--1363630886"
+leaf fn 4 "vs.core/rt-slot-ref"
+leaf fn 5 "\x02:decodes"
+leaf fn 6 "vs.core/rt-field"
+leaf fn 7 "deref"
+leaf fn 8 "vs.core/num-ulong"
 inline eve.flat.chunk/handle-ctx
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/full-decodes" ["h"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

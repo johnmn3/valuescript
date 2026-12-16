@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/close!
 source vendor/eve/src/eve/atom.cljc
 span sha256:01ce36cc8f1de6ef1d0e3be492ce60c0b11565eadf4bb58a8d41b12790ab7698 500
-module meta meta.wasm sha256:1fce0c602f3ddb0fb9c2b1692d4bab36ab851f753c47562d9017380b6ae78197 1083 kind=0
-module fn fn.wasm sha256:75815db64dede313e2debc2ec32e7693776007484fe02ab155aa6bf7810487be 2412 kind=1 arity=65
+module meta meta.wasm sha256:705ab74b52f0e437178c2133f01c4ebc6554ad9fc5d5f1ef2331a519db020db2 1097 kind=0
+module fn fn.wasm sha256:9a2607b8a56e994c9a9dc95e17dd9f8af3b573fe9e768b8a17c4c243cb7a7746 978 kind=1 arity=65
 leaf meta 0 "eve.atom/close!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -16,43 +16,27 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Close the domain this atom belongs to: release the worker slot, stop\x0a   the heartbeat, and \xe2\x80\x94 for a disk domain \xe2\x80\x94 forget the domain, so\x0a   reopening its path opens it fresh from disk (close-atom-domain!'s\x0a   semantics, addressed by atom). Idempotent: a second close is a\x0a   no-op. Atoms of the domain are invalid after this."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "seq?"
 leaf fn 3 "seq-to-map-for-destructuring"
 leaf fn 4 "\x02:base-path"
-leaf fn 5 "get"
-leaf fn 6 "\x02:root-r"
-leaf fn 7 "\x02:slot-idx"
-leaf fn 8 "\x02:heartbeat"
-leaf fn 9 "\x02:closed?"
-leaf fn 10 "deref"
-leaf fn 11 "reset!"
-leaf fn 12 "eve.atom/journal-checkpoint!"
-leaf fn 13 "vs.core/rt-drop-own"
-leaf fn 14 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
-leaf fn 15 "lookup-value"
-leaf fn 16 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf fn 17 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf fn 18 "vs.core/num-mul"
-leaf fn 19 "vs.core/num-add"
-leaf fn 20 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 21 "vs.core/rt-ptc-call3"
-leaf fn 22 "eve.deftype-proto.data/OFFSET_WS_STATUS"
-leaf fn 23 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
-leaf fn 24 "\x02:sio"
-leaf fn 25 "eve.tally/unregister-parker!"
-leaf fn 26 "some?"
-leaf fn 27 "eve.deftype-proto.alloc/host-slab"
-leaf fn 28 "\x02:release-domain-sio!"
-leaf fn 29 "eve.atom/domain-cache"
-leaf fn 30 "dissoc"
-leaf fn 31 "swap!"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "eve.atom/release-domain!"
+leaf fn 8 "eve.atom/domain-cache"
+leaf fn 9 "lookup-value"
+leaf fn 10 "dissoc"
+leaf fn 11 "swap!"
 inline eve.atom/atom-domain-state
-inline eve.atom/release-domain!
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/close!" ["a"] [1 :let "map__0" [2 :call "eve.atom/atom-domain-state" [3 :var "a"]] [4 :let "map__0'1" [5 :if [6 :any "no-axiom clojure.core/seq?"] [7 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [8 :var "map__0"]] [9 :let "base-path" [10 :let "r__gdf978728660_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf978728660_0"]]] [16 :let "ds" [17 :var "map__0'1"] [18 :any "op do"]]]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

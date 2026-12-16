@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/element-region
 source vendor/eve/src/eve/array.cljc
 span sha256:39b09675a1d7682d1454b578a6827104283043f14babb1e33e7bc1e69f4a7171 189
-module meta meta.wasm sha256:d73a05cafb07274f57d794a4772ce4a5da716754971ffacf4081a69264b71429 906 kind=0
-module fn fn.wasm sha256:eae719cace3f219f1e0b6807cbc99fdf355b4105cf80a3f00b3f5c584357956a 1602 kind=1 arity=66
+module meta meta.wasm sha256:3ff2dc993170fbd71dc08e030d621464feb2e3cf3353fdf22b79be3ba6afa8b5 916 kind=0
+module fn fn.wasm sha256:cb3c10145258b0644902a31bad31c2605e41ab0c06ac7cae9e893859c83a031f 2052 kind=1 arity=66
 leaf meta 0 "eve.array/element-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,27 +17,33 @@ leaf meta 9 "[region byte-off] of an :int32 element of a slab-backed array."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01arr"
 leaf meta 12 "\x01idx"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 3 "eve.array/HEADER_SIZE"
 leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "number?"
-leaf fn 9 "eve.slab-io/domains"
-leaf fn 10 "deref"
-leaf fn 11 "mmap/i32"
-leaf fn 12 "nth"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "number?"
+leaf fn 8 "eve.slab-io/domains"
+leaf fn 9 "deref"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
 leaf fn 13 "eve.deftype-proto.alloc/-sio-mem-region"
+leaf fn 14 "vs.core/num-mul"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/mem-region
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul t1 :long t2]] [:fn [[t0 t1] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/element-region" ["arr" "idx"] [1 :call "eve.slab-io/mem-region" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "arr"]] [4 :call "eve.deftype-proto.data/-root-header-off" [5 :var "arr"]] [6 :op "+" ["box" "box"] [7 :any "op var"] [8 :op "*" ["box" "box"] [9 :var "idx"] [10 :const 4]]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

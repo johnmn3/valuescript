@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-struct-impls-get
+source src/vs/analyzer.vs
+span sha256:23ddc8591a764bbe721a6efb54ca20a03619c05c588b67aa40fcdfe806dea7bd 370
+module fn fn.wasm sha256:944c615ae541430d295a8dfe3f8deaded3a67d1d25a62f52e22216ccb6f251b3 983 kind=1
+leaf fn 0 "vs.analyzer/ty-struct-impls"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-struct-impls-get" ["qn"] [1 :let "cur" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :any "no-axiom -"]]] [8 :if [9 :any "no-axiom <"] [10 :const nil] [11 :let "e" [12 :any "no-axiom form-nth"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom form-nth"] [16 :recur [17 :any "no-axiom -"]]]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

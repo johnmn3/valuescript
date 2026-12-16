@@ -2,8 +2,7 @@ vs-record 1
 name vs.interop/-jinvoke
 source src/vs/interop.vs
 span sha256:39eb4dba4db8aa3ee1be136b3a831be93e0fb8fb2192c7759ad09392dc25cd93 246
-order 1000000
-module fn fn.wasm sha256:b86252d6f2eceeea693672816280419d70b38d82e579d17babf469ff05a238db 1523 kind=1 arity=66
+module fn fn.wasm sha256:aec6670e6084fc7baa7d57b8d55a04a6f27fef24d10bfd8a0f2035be56aeb3f0 1509 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.IFn"
 leaf fn 2 "values-equal"
@@ -23,5 +22,9 @@ leaf fn 15 "\x02:cause"
 leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 leaf fn 18 "apply"
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.interop/-jinvoke" ["f" "args"] [1 :let "m" [2 :call "vs.interop/-iface-method" [3 :var "f"] [4 :const :other] [5 :const :other]] [6 :if [7 :any "no-axiom nil?"] [8 :call "vs.interop/throw!" [9 :const :other] [10 :any "no-axiom str"]] [11 :any "no-axiom apply"]]]]
+cost none :callee 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

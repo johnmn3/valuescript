@@ -1,0 +1,11 @@
+vs-record 1
+name clo-d3ccd00e8e297eeb
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:7aa0630a95fd136c462b46f029e4ba4d8cbbc417b4f89450bfa0c4235153568f 1831
+module clo-d3ccd00e8e297eeb clo-d3ccd00e8e297eeb.wasm sha256:4b62f2746bdae3d1483237d5439d79d52c3acb96154e25db6543343659b75fe7 714 kind=1 cid=clo-d3ccd00e8e297eeb capc=1 argc=1 arity=66
+leaf clo-d3ccd00e8e297eeb 0 "\x02:cljs-proto-override"
+leaf clo-d3ccd00e8e297eeb 1 "vs.core/rt-get-door"
+leaf clo-d3ccd00e8e297eeb 2 "vs.core/prog--get--2"
+leaf clo-d3ccd00e8e297eeb 3 "\x02:cljs-proto"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

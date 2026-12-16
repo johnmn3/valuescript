@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/eo-cells-set
+source src/vs/analyzer.vs
+span sha256:04f91ef321a229ff1e1abaece09f2b016d22152b1182fd6b7d2601960c1e24eb 251
+module fn fn.wasm sha256:2eead72fd5c0ad041c6d807eac22fdef04776fdea58c52b51da7ebba98323cd8 851 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "r:"
+leaf fn 4 "\x02:r"
+leaf fn 5 "\x02:w"
+leaf fn 6 "vs.analyzer/eo-target-data"
+leaf fn 7 "vector"
+leaf fn 8 "vs.core/rt-set-assoc"
+type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :string]] [:fn [[t0] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-cells-set" ["cells"] [1 :loop [["i" [2 :const 0]] ["s" [3 :any "no-axiom vs.core/rt-setof-own"]]] [4 :if [5 :any "no-axiom <"] [6 :let "c" [7 :any "no-axiom nth"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom vs.core/rt-set-assoc"]]] [11 :var "s"]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

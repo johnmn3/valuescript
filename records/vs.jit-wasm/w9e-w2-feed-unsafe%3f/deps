@@ -1,6 +1,7 @@
 =
 nil?
 not
+vs.core/rt-drop-own
 vs.jit-wasm/ir-count
 vs.jit-wasm/ir-nth
 vs.jit-wasm/w9e-w2-args-of

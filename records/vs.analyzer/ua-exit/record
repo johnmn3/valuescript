@@ -41,5 +41,9 @@ inline vs.analyzer/esc-trace!
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-refuse!
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2]] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ua-exit" ["x" "names" "scope" "ns"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer/ua-mentions?" [5 :var "x"] [6 :var "names"]] [7 :const :other]] [8 :call "vs.analyzer/ua-carry-loop" [9 :var "x"] [10 :var "names"] [11 :const nil] [12 :var "scope"] [13 :var "ns"]] [14 :if [15 :if [16 :any "no-axiom ="] [17 :call "vs.analyzer/ua-mentions?" [18 :var "x"] [19 :var "names"]] [20 :const :other]] [21 :let "n" [22 :any "no-axiom form-count"] [23 :let "c" [24 :loop [["i" [25 :const 1]]] [26 :if [27 :any "no-axiom <"] [28 :if [29 :call "vs.analyzer/esc-clause?" [30 :any "no-axiom form-nth"]] [31 :var "i"] [32 :recur [33 :any "no-axiom +"]]] [34 :var "n"]]] [35 :let "clean" [36 :loop [["i'1" [37 :var "c"]]] [38 :if [39 :any "no-axiom <"] [40 :if [41 :call "vs.analyzer/ua-mentions?" [42 :any "no-axiom form-nth"] [43 :var "names"]] [44 :const :other] [45 :recur [46 :any "no-axiom +"]]] [47 :const :other]]] [48 :if [49 :if [50 :var "clean"] [51 :any "no-axiom >"] [52 :const :other]] [53 :any "op do"] [54 :any "op do"]]]]] [55 :if [56 :call "vs.analyzer/ua-mentions?" [57 :var "x"] [58 :var "names"]] [59 :call "vs.analyzer/ua-ltail" [60 :var "x"] [61 :var "names"] [62 :call "vs.analyzer/reader-accum-new"] [63 :const nil] [64 :var "scope"] [65 :var "ns"]] [66 :var "x"]]]]]
+cost none :any 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

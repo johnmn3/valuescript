@@ -1,0 +1,4 @@
+bit-xor
+clojure.lang.Murmur3/imul
+unsigned-bit-shift-right
+vs.macros/defn-core

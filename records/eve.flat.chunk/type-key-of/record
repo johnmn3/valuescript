@@ -2,25 +2,30 @@ vs-record 1
 name eve.flat.chunk/type-key-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
-order 1000000
-module fn fn.wasm sha256:6da3287a062b00c442c6e68c9105feb747988a7fa4a7b5c84cdf28c4b361c7c6 1230 kind=1 arity=65
+order 1
+module fn fn.wasm sha256:c9659f960e6b79f2eece6f1948250d40068789a1de1de882675564e38597befe 1305 kind=1 arity=65
 leaf fn 0 "getName"
 leaf fn 1 "vs.interop/invoke"
 leaf fn 2 "vs.core/rt-map?"
 leaf fn 3 "\x02:vs-type"
-leaf fn 4 "get"
-leaf fn 5 "lastIndexOf"
-leaf fn 6 "."
-leaf fn 7 "vs.core/prog--string?--1"
-leaf fn 8 "vs.core/prog-h-jlast-index-of"
-leaf fn 9 "vs.core/num-neg?"
-leaf fn 10 "vs.core/rt-text-subs3"
-leaf fn 11 "/"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "vs.core/rt-text-subs2"
-leaf fn 14 "cons"
-leaf fn 15 "seq-rest"
-leaf fn 16 "vs.interop/java-str"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "lastIndexOf"
+leaf fn 7 "."
+leaf fn 8 "vs.core/prog--string?--1"
+leaf fn 9 "vs.core/prog-h-jlast-index-of"
+leaf fn 10 "vs.core/num-neg?"
+leaf fn 11 "vs.core/rt-text-subs3"
+leaf fn 12 "/"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "vs.core/rt-text-subs2"
+leaf fn 15 "cons"
+leaf fn 16 "seq-rest"
+leaf fn 17 "vs.interop/java-str"
+type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/type-key-of" ["c"] [1 :let "n" [2 :call "vs.interop/invoke" [3 :var "c"] [4 :const :other]] [5 :let "i" [6 :if [7 :if [8 :any "no-axiom vs.core/rt-map?"] [9 :let "r__gdf1570656824_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1570656824_0"]]] [15 :const :other]] [16 :call "vs.interop/invoke" [17 :var "n"] [18 :const :other] [19 :const :other]] [20 :if [21 :any "no-axiom vs.core/prog--string?--1"] [22 :any "no-axiom vs.core/prog-h-jlast-index-of"] [23 :any "op interop"]]] [24 :if [25 :any "no-axiom vs.core/num-neg?"] [26 :var "n"] [27 :call "vs.interop/java-str" [28 :any "no-axiom vs.core/rt-text-subs3"] [29 :const :other] [30 :any "no-axiom vs.core/rt-text-subs2"]]]]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

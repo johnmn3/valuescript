@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/eo-env-names
+source src/vs/analyzer.vs
+span sha256:004c693893bae07456896669f620fa815b2458d3207562841a2597a9f8593304 240
+module fn fn.wasm sha256:c124811cde72980cbd453323f4ee3493f045da3f5ef1c768f76c56dd0c595cc6 965 kind=1
+leaf fn 0 "\x02:locals"
+leaf fn 1 "get"
+leaf fn 2 "vector?"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :locals] [:or :nil t2]] [:Join [:tuple] t3 t1] [:Join t2 [:vec [:any [:no-summary "form-nth"]]] t3]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-env-names" ["env"] [1 :let "l" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :op "vector" []] [6 :if [7 :any "no-axiom vector?"] [8 :var "l"] [9 :loop [["i" [10 :const 0]] ["out" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom +"] [16 :op "conj" ["any" "any"] [17 :var "out"] [18 :any "no-axiom form-nth"]]] [19 :var "out"]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

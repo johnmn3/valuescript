@@ -4,8 +4,8 @@ source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1fef8481871623f941a73134e2e4542e19a173a347cf2f1c1b4cd7c5ecf6cab1 223
 module value value.wasm sha256:a20f8d62da5e43a17f136685e266b7d05f6a7208b34cb73165e45b3bb614c357 496 kind=2
 module meta meta.wasm sha256:b0949cf9a6f6d22ead023d91ad730f46b6dabc15b3f92c5d4683dd734d28e1e8 495 kind=0
-module meta.1 meta.1.wasm sha256:55ee2a8cfa0655f9f31f94f1fa03c2e7f83cd1d5c3cbc351d0873c8a048fefcd 770 kind=0
-module meta.2 meta.2.wasm sha256:343585c1305842531bd773209a01d1a1bda524a6722b313d76828732dc5105aa 756 kind=0
+module meta.1 meta.1.wasm sha256:6b16b5e7acc485516fa0777342ff62baba1329d03b0dcea503715227895f9244 784 kind=0
+module meta.2 meta.2.wasm sha256:88ca81a1748263e3e8cf7c625defe9a0fa5e99f3ac8a49ea86ef462f1c9496be 773 kind=0
 leaf value 0 "eve.deftype-proto.data/IEveSio"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -24,9 +24,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01m__"
 leaf meta.1 10 "\x01this"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.deftype-proto.data/IEveSio--vs-sat?"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -37,9 +38,13 @@ leaf meta.2 6 "\x01IEveSio--vs-sat?"
 leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01this"
-leaf meta.2 10 "list"
-leaf meta.2 11 "merge"
-leaf meta.2 12 "vs.core/prog-h-def-meta!"
-inline eve.deftype-proto.data/IEveSio--vs-fn
+leaf meta.2 10 "vs.core/rt-vec-lit"
+leaf meta.2 11 "list"
+leaf meta.2 12 "merge"
+leaf meta.2 13 "vs.core/prog-h-def-meta!"
+type 1 [:atom [:map :none :none]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/IEveSio" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

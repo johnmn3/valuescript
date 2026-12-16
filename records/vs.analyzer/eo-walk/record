@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/eo-walk
+source src/vs/analyzer.vs
+span sha256:670db3e2d72ca69386aaba19c6fee727f45905ebc36b7da9501d018dfb67712b 405
+module fn fn.wasm sha256:b3491ef8b93c26598bc4d21ad563bcf7f20e114bcadbbe9f9bbbb0e220bae52d 2142 kind=1
+leaf fn 0 "vs.analyzer/eo-fuel"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.analyzer/eo-unknown"
+leaf fn 6 "vs.analyzer/eo-scalar"
+leaf fn 7 "vs.analyzer/eo-sym"
+leaf fn 8 "vs.analyzer/form-set?"
+leaf fn 9 "vs.analyzer/eo-coll-lit"
+leaf fn 10 "form-count"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.analyzer/eo-list"
+inline vs.analyzer/eo-step!
+type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-walk" ["f" "env"] [1 :if [2 :any "no-axiom not"] [3 :any "op var"] [4 :if [5 :any "no-axiom nil?"] [6 :any "op var"] [7 :if [8 :any "no-axiom reader-symbol?"] [9 :call "vs.analyzer/eo-sym" [10 :var "f"] [11 :var "env"]] [12 :if [13 :any "no-axiom reader-keyword?"] [14 :any "op var"] [15 :if [16 :any "no-axiom js-string?"] [17 :any "op var"] [18 :if [19 :let "or__0" [20 :any "no-axiom form-vector?"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "or__1" [25 :any "no-axiom form-map?"] [26 :if [27 :var "or__1"] [28 :var "or__1"] [29 :call "vs.analyzer/form-set?" [30 :var "f"]]]]]] [31 :call "vs.analyzer/eo-coll-lit" [32 :var "f"] [33 :var "env"]] [34 :if [35 :any "no-axiom form-list?"] [36 :if [37 :any "no-axiom ="] [38 :any "op var"] [39 :call "vs.analyzer/eo-list" [40 :var "f"] [41 :var "env"]]] [42 :any "op var"]]]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

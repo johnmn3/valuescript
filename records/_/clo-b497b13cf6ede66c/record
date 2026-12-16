@@ -1,0 +1,21 @@
+vs-record 1
+name clo-b497b13cf6ede66c
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d83f7cca2a90804cdd66dbc87d10662bd702170a4f40df93ffbc507d01b30857 404
+module clo-b497b13cf6ede66c clo-b497b13cf6ede66c.wasm sha256:e9397a1e4b45eb21fef1edcee0ecfbf0a5d19cf3d139e3e93a3306b9457cd786 1008 kind=1 cid=clo-b497b13cf6ede66c capc=1 argc=0 arity=65
+leaf clo-b497b13cf6ede66c 0 "nth"
+leaf clo-b497b13cf6ede66c 1 "\x02:vs-lay--1363630886"
+leaf clo-b497b13cf6ede66c 2 "vs.core/rt-slot-ref"
+leaf clo-b497b13cf6ede66c 3 "\x02:shapes"
+leaf clo-b497b13cf6ede66c 4 "vs.core/rt-field"
+leaf clo-b497b13cf6ede66c 5 "vs.core/rt-nth-door"
+leaf clo-b497b13cf6ede66c 6 "vs.core/prog--nth--2"
+leaf clo-b497b13cf6ede66c 7 "clo-351fbadd0bdf1e57"
+leaf clo-b497b13cf6ede66c 8 "\x02:ks"
+leaf clo-b497b13cf6ede66c 9 "vs.core/rt-get-door"
+leaf clo-b497b13cf6ede66c 10 "vs.core/prog--get--2"
+leaf clo-b497b13cf6ede66c 11 "vs.core/char-count"
+leaf clo-b497b13cf6ede66c 12 "range"
+leaf clo-b497b13cf6ede66c 13 "mapv"
+layout value collection
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,9 @@
+<
+>=
+count
+java.util.AbstractList/-oob
+not
+vs.core/num-integer?
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

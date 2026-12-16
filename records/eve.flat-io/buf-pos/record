@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/buf-pos
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:da10980096c34207f9dd330ce994df62e6b58742cbca2238437709a811e1801e 48
-module meta meta.wasm sha256:5c52215d5a00f91e95664f7365fc0042a309881f3c1321536b76779037d77676 785 kind=0
-module fn fn.wasm sha256:1b6db07bd7d5e22cba0bdd249a3d5b5d516a559063f45e4de807b2a0eaf946f3 458 kind=1 arity=65
+module meta meta.wasm sha256:db368d7c99158e44a49b8b746d59941b1e0fa90b5971fd2b0731b2483c4dac2c 799 kind=0
+module fn fn.wasm sha256:b46309169680a9f03afab5e70441ffed69b9aad5467afa62574905eaeab969b4 541 kind=1 arity=65
 leaf meta 0 "eve.flat-io/buf-pos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,12 +16,18 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The write position."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01w"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:p"
-leaf fn 1 "get"
-leaf fn 2 "deref"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+type 1 [:all [t0 t1] [[:Get t0 [:key :p] [:atom t1]]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/buf-pos" ["w"] [1 :any "no-axiom deref"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

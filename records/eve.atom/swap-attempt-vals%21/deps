@@ -39,7 +39,6 @@ eve.tally/drop-root!
 eve.tally/free-unheld!
 eve.tally/free-unreached!
 eve.tally/hold-root!
-get
 into
 list
 map?
@@ -52,10 +51,13 @@ vs.core/num-inc
 vs.core/num-max
 vs.core/num-min
 vs.core/num-sub
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-setof-own
 vs.core/rt-var-of
 vs.core/rt-var-of-fn

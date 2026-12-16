@@ -2,7 +2,7 @@ vs-record 1
 name clo-b133f50fdf04949d
 source vendor/eve/src/eve/map.cljc
 span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
-module clo-b133f50fdf04949d clo-b133f50fdf04949d.wasm sha256:9f725199ddf79dd2a16f42fc7015a044e1e30f7630b825cc5e1c26de03f67214 6128 kind=1 cid=clo-b133f50fdf04949d capc=0 argc=3 arity=67
+module clo-b133f50fdf04949d clo-b133f50fdf04949d.wasm sha256:173a52de3513092cd86d3cd183b9cd56f5e142c8cb27244471940d597bab06ec 6283 kind=1 cid=clo-b133f50fdf04949d capc=0 argc=3 arity=67
 leaf clo-b133f50fdf04949d 0 "\x02:sio__"
 leaf clo-b133f50fdf04949d 1 "vs.core/prog-h-raw-get"
 leaf clo-b133f50fdf04949d 2 "\x02:offset__"
@@ -13,17 +13,17 @@ leaf clo-b133f50fdf04949d 6 "keyword?"
 leaf clo-b133f50fdf04949d 7 "eve.map/key-memo"
 leaf clo-b133f50fdf04949d 8 "lookup-value"
 leaf clo-b133f50fdf04949d 9 "deref"
-leaf clo-b133f50fdf04949d 10 "get"
-leaf clo-b133f50fdf04949d 11 "eve.codec/value->eve-bytes"
-leaf clo-b133f50fdf04949d 12 "eve.hamt-util/portable-hash-bytes"
-leaf clo-b133f50fdf04949d 13 "eve.map/KEY-MEMO-MAX"
-leaf clo-b133f50fdf04949d 14 "eve.encoding/cache-put!"
-leaf clo-b133f50fdf04949d 15 "vs.core/num-integer?"
-leaf clo-b133f50fdf04949d 16 "number?"
-leaf clo-b133f50fdf04949d 17 "eve.map/INT-KEY-MEMO-N"
-leaf clo-b133f50fdf04949d 18 "vs.core/num-lt"
-leaf clo-b133f50fdf04949d 19 "eve.map/int-key-memo"
-leaf clo-b133f50fdf04949d 20 "vs.core/num-int"
+leaf clo-b133f50fdf04949d 10 "vs.core/rt-get-door"
+leaf clo-b133f50fdf04949d 11 "vs.core/prog--get--2"
+leaf clo-b133f50fdf04949d 12 "eve.codec/value->eve-bytes"
+leaf clo-b133f50fdf04949d 13 "eve.hamt-util/portable-hash-bytes"
+leaf clo-b133f50fdf04949d 14 "eve.map/KEY-MEMO-MAX"
+leaf clo-b133f50fdf04949d 15 "eve.encoding/cache-put!"
+leaf clo-b133f50fdf04949d 16 "vs.core/num-integer?"
+leaf clo-b133f50fdf04949d 17 "number?"
+leaf clo-b133f50fdf04949d 18 "eve.map/INT-KEY-MEMO-N"
+leaf clo-b133f50fdf04949d 19 "vs.core/num-lt"
+leaf clo-b133f50fdf04949d 20 "eve.map/int-key-memo"
 leaf clo-b133f50fdf04949d 21 "aget"
 leaf clo-b133f50fdf04949d 22 "aset"
 leaf clo-b133f50fdf04949d 23 "eve.map/NIL_OFFSET"
@@ -41,5 +41,6 @@ leaf clo-b133f50fdf04949d 34 "some?"
 leaf clo-b133f50fdf04949d 35 "eve.map/hamt-get-view"
 leaf clo-b133f50fdf04949d 36 "eve.map/hamt-get-words"
 leaf clo-b133f50fdf04949d 37 "vs.core/num-neg?"
+leaf clo-b133f50fdf04949d 38 "vs.core/num-int"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

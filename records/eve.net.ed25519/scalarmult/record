@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/scalarmult
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:936036f4142be9517f14430cf8874512e3b4a03cd6ac4fd4bfa49d06cb8351b9 465
-module meta meta.wasm sha256:ae0a4d21b8519a59dddb1d06be57586c6579617dba3dc16ab0ac5d5f43176f1c 857 kind=0
-module fn fn.wasm sha256:c3b523f25c64b6d3e4333c79acfc2b939a9d4a6ac8600038f1d2df593058551f 2109 kind=1 arity=66
+module meta meta.wasm sha256:116df142a25b071babf511729c667e5f1d215e309f9af23fc0c488a060c7b2fe 866 kind=0
+module fn fn.wasm sha256:8ce8578e459d22999ab0bdb91cd419a3806bcad0ddef3f0c0aa4bd8fc7da6f2a 2218 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/scalarmult"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,31 +17,38 @@ leaf meta 9 "[s]q: a swap, an add and a double per bit, from bit 255 down"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01q"
 leaf meta 12 "\x01s"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/down"
 leaf fn 1 "eve.net.ed25519/gf0"
 leaf fn 2 "lookup-value"
 leaf fn 3 "eve.net.ed25519/gf1"
 leaf fn 4 "first"
 leaf fn 5 "vs.core/num-quot"
-leaf fn 6 "nth"
-leaf fn 7 "eve.net.u64/POW2"
-leaf fn 8 "vs.core/num-mod"
-leaf fn 9 "identity"
-leaf fn 10 "clo-a3ca0dd325544173"
-leaf fn 11 "mapv"
-leaf fn 12 "clo-cdb90948b5f7f07b"
-leaf fn 13 "vs.core/num-sub"
-leaf fn 14 "eve.net.ed25519/fmul"
-leaf fn 15 "vs.core/num-add"
-leaf fn 16 "eve.net.ed25519/D2"
-leaf fn 17 "rest"
-leaf fn 18 "clo-baea02fc4934edf3"
-leaf fn 19 "clo-5aaa1c1a2e5fe677"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "eve.net.u64/POW2"
+leaf fn 9 "vs.core/num-mod"
+leaf fn 10 "identity"
+leaf fn 11 "clo-a3ca0dd325544173"
+leaf fn 12 "mapv"
+leaf fn 13 "clo-cdb90948b5f7f07b"
+leaf fn 14 "nth"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "eve.net.ed25519/fmul"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "eve.net.ed25519/D2"
+leaf fn 19 "rest"
+leaf fn 20 "clo-baea02fc4934edf3"
+leaf fn 21 "clo-5aaa1c1a2e5fe677"
 inline eve.net.ed25519/bit
 inline eve.net.ed25519/padd
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:arity "mapv" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ed25519/scalarmult" ["q" "s"] [1 :loop [["is" [2 :call "eve.net.ed25519/down" [3 :const 256]]] ["p" [4 :any "vector-items"]] ["q'1" [5 :var "q"]]] [6 :let "if_let__0" [7 :any "no-axiom first"] [8 :if [9 :var "if_let__0"] [10 :let "i" [11 :var "if_let__0"] [12 :let "b" [13 :call "eve.net.ed25519/bit" [14 :var "s"] [15 :var "i"]] [16 :let "p1" [17 :any "no-axiom mapv"] [18 :let "q1" [19 :any "no-axiom mapv"] [20 :let "q2" [21 :call "eve.net.ed25519/padd" [22 :var "q1"] [23 :var "p1"]] [24 :let "p2" [25 :call "eve.net.ed25519/padd" [26 :var "p1"] [27 :var "p1"]] [28 :recur [29 :any "no-axiom rest"] [30 :any "no-axiom mapv"] [31 :any "no-axiom mapv"]]]]]]]] [32 :var "p"]]]]]
+cost none :callee 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,6 @@ vs-record 1
 name java.util.TimeZone/-fields
 source src/java/util/TimeZone.vs
 span sha256:82c504819a53f022cf3db918248614ef1ddf4ccef8b22c1137d95aec4f9a8544 650
-order 1000000
 module fn fn.wasm sha256:7d22dc95e8bff014609b1ee2e03875e4fae5ebee2768e809f5b247eb8e81168f 5019 kind=1 arity=66
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"
@@ -21,5 +20,9 @@ leaf fn 13 "\x02:dow"
 leaf fn 14 "\x02:doy"
 leaf fn 15 "\x02:days"
 leaf fn 16 "vs.core/rt-kvmap-own"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39] [[:Arith :add [:any [:arity "+" 3]] t18 t8] [:Arith :add t0 t1 t19] [:Arith :add t10 :long t11] [:Arith :add t12 :long t13] [:Arith :add t14 :long t15] [:Arith :add t16 :long t17] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :add t8 :long t9] [:Arith :mod t20 :long t21] [:Arith :mod t3 :long t6] [:Arith :mul :long t16 t14] [:Arith :mul :long t22 t12] [:Arith :mul t2 :long t23] [:Arith :mul t24 :long t25] [:Arith :mul t26 :long t18] [:Arith :mul t27 :long t28] [:Arith :quot t13 :long t16] [:Arith :quot t15 :long t33] [:Arith :quot t19 :long t24] [:Arith :quot t20 :long t29] [:Arith :quot t21 :long t30] [:Arith :quot t3 :long t27] [:Arith :quot t31 :long t32] [:Arith :sub t16 :long t36] [:Arith :sub t19 t23 t20] [:Arith :sub t2 [:any [:arity "+" 3]] t4] [:Arith :sub t22 t33 t10] [:Arith :sub t24 :long t34] [:Arith :sub t27 :long t35] [:Arith :sub t3 t18 t31] [:Arith :sub t31 [:any [:arity "+" 3]] t22] [:Arith :sub t31 t32 t37] [:Join t17 t36 t39] [:Join t34 t24 t2] [:Join t35 t27 t26] [:Join t9 t8 t38]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.TimeZone/-fields" ["t" "off"] [1 :let "local" [2 :any "no-axiom +"] [3 :let "days" [4 :call "java.util.TimeZone/-floor-div" [5 :var "local"] [6 :const 86400000]] [7 :let "ms" [8 :any "no-axiom -"] [9 :let "ymd" [10 :call "java.util.TimeZone/-civil-from-days" [11 :var "days"]] [12 :let "y" [13 :any "no-axiom nth"] [14 :let "lu__retf1398760725_0" [15 :any "no-axiom vs.core/rt-kvmap-own"] [16 :any "op do"]]]]]]]]
+cost none :any 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

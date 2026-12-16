@@ -2,11 +2,11 @@ vs-record 1
 name eve.core/subvec
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:f2235a2333bf4848de28623c72cfc3d9387c71149a844f6d25a91fa90d87ca0d 281
-module meta meta.wasm sha256:3c6adb657dc6de736d8b93e3453166f073a22f15b857455173384e947a4c0808 763 kind=0
+module meta meta.wasm sha256:d34e270ba166d68d99af1549144c09a3b586905a46309fc146bf03afb2c2b962 766 kind=0
 module value value.wasm sha256:7bb8db37cba90f4dc34b227026dec45a35cb64d4ab4dacbfb921cd1090295c8a 507 kind=2
 module meta.1 meta.1.wasm sha256:4563dc2f4df5e6338cc0d165c835bb656395f874910c7df896eb5e6cea9181be 679 kind=0
 module fn fn.wasm sha256:17a8de92c8c8e00b1bc10b6892ba3597dd9a08bcc46d514d934ef5f9a4a2d3bd 543 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:4b65715871a4bd26cb2a0b11d27c6575e4855d6afd02782f307312fcc7ecedd6 1358 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:cb0acab51a4f7d48d6e5086963b544c36e30d496063d847fb43572326d752f82 1366 kind=1 arity=67
 leaf meta 0 "eve.core/subvec"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -18,10 +18,11 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01v"
 leaf meta 10 "\x01start"
-leaf meta 11 "\x01end"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01end"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/subvec"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "vs.core/rt-var-root"
@@ -58,5 +59,9 @@ leaf fn.1 13 "vs.core/rt-struct-alloc-t"
 leaf fn.1 14 "vs.core/rt-struct-set-mut"
 inline eve.core/Subvec--vs-new
 inline eve.core/count
+type 1 [:all [t0 t1] [] [:fn [[[:vec t0] :long] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[[:vec t1] :long :long] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.core/subvec" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -4,5 +4,9 @@ source src/vs/core.vs
 span sha256:45a1cbc3fa5916685414090b5e4a968a2f2ad1ef641b788b8d72195fb0a8d4cf 42
 module fn fn.wasm sha256:35bc3c04ea81dec5d7b2bc8f1d7f2537b4095e9a4aa832333dd9981977f7c8df 349 kind=1
 leaf fn 0 "vs.core/rt-truthy?"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--boolean--1" ["x"] [1 :any "no-axiom vs.core/rt-truthy?"]]
+cost none :any 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -12,6 +12,8 @@ vs.jit-wasm/w5-guard-on
 vs.jit-wasm/w5-guard-remap-off
 vs.jit-wasm/w5-guard-remap-on
 vs.jit-wasm/w5-guard-smask
+vs.jit-wasm/w5-typed-raw-noted?
+vs.jit-wasm/w5-typed-raw-watch!
 vs.jit-wasm/w6-mt-host
 vs.jit.wasm-builder/if-result-i32
 vs.jit.wasm-builder/wasm-buffer-else

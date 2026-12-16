@@ -4,5 +4,15 @@ source src/vs/core.vs
 span sha256:2e912eb9e9ec95acda8b8847058784d47b6ddfc63b518703dda6ff6e12d1d4ad 42
 module fn fn.wasm sha256:468aa96d84c3ae4a5ab3dd396d5de8f5b25df65dd50b2439b0d92a2bf5260ba9 334 kind=1
 leaf fn 0 "vs.core/FlatMap"
+type 1 [:fn [[] :string]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/flat-map-qname" [] [1 :const :other]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/bytes-i32
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:c8f5785d6b53099f9b229a894dab34bdf70af9237b6de5029811d4d3e259bf79 531
-module meta meta.wasm sha256:e6e3165c50e8c58acc948455dae2c16b5814d0f1daa2c8b088744fb2b71a21f2 1042 kind=0
-module fn fn.wasm sha256:f4f6659d135e3e9b34518246732ae145f0951aacfbed0d4ca36b5f5dd25603b7 5136 kind=1 arity=66
+module meta meta.wasm sha256:c428b8abe9277b2274f47c429209b286e164904251b98d96712923fa1bf26626 1032 kind=0
+module fn fn.wasm sha256:4ebe24f363e932f3ca04547cf7caa440ec453a8ae509d2dcb08bbfb6d660bd15 4863 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/bytes-i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,14 +25,15 @@ leaf meta 17 "\x01long"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-int"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-long"
 leaf fn 4 "vs.core/num-uadd-int"
-leaf fn 5 "vs.core/num-bor"
-leaf fn 6 "vs.core/num-uint"
-leaf fn 7 "vs.core/num-ulong"
-leaf fn 8 "vs.core/num-double"
+leaf fn 5 "vs.core/num-double"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/bytes-i32" ["a" "i"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

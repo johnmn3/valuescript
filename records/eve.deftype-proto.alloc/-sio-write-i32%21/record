@@ -3,9 +3,14 @@ name eve.deftype-proto.alloc/-sio-write-i32!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:fb6161750d20842963c3436559cb9c6b5ccd8ffa87d94cb844b665b9982c34e3 1886
 order 1000000
-module fn fn.wasm sha256:2dd390aacc2525f88c9c798f8da4b29e3e18daa12ea2f39ae660a74b4e94a154 676 kind=1 arity=68
+module fn fn.wasm sha256:117f58cc78caba209e2b9d28ce2eb1433aa507450fab9ba9f02c0318ef505d52 694 kind=1 arity=68
 leaf fn 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-write-i32!"
 leaf fn 1 "vs.core/rt-ptc-fn"
-leaf fn 2 "apply"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "apply"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/-sio-write-i32!" ["this" "a1__" "a2__" "a3__"] [1 :any "op call"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -28,5 +28,9 @@ leaf fn 21 "vs.core/flat-map-row-g"
 inline vs.core/flat-map-key
 inline vs.core/flat-map?
 inline vs.core/prog-h-kv-map?
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] [:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/flat-map-equiv" ["fm" "x" "strict"] [1 :if [2 :if [3 :any "no-axiom vs.core/flat-map?"] [4 :const :other] [5 :any "no-axiom vs.core/prog-h-kv-map?"]] [6 :let "g" [7 :any "no-axiom vs.core/flat-map-geom"] [8 :let "n" [9 :any "no-axiom vs.core/rt-seqat"] [10 :if [11 :any "no-axiom ="] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :let "v" [17 :any "no-axiom vs.core/-c2-get3"] [18 :if [19 :any "no-axiom vs.core/rt-ident?"] [20 :const :other] [21 :if [22 :any "no-axiom vs.core/rt-truthy?"] [23 :recur [24 :any "no-axiom +"]] [25 :const :other]]]] [26 :const :other]]] [27 :const :other]]]] [28 :const :other]]]
+cost none :any 3
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

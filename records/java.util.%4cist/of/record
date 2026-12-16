@@ -2,9 +2,8 @@ vs-record 1
 name java.util.List/of
 source src/java/util/List.vs
 span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
-order 1000000
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:58cef65dab938c8e4a2fd06cd8668d4e549e7b81e704cf6b655ee933a29a1e49 2818 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:9a33c41f04d011c5ebd980bf2ed7b10e4d318e005a2b716c53bbc35966f219a8 2814 kind=1 arity=65
 leaf fn.1 0 "map?"
 leaf fn.1 1 "vector?"
 leaf fn.1 2 "seq?"
@@ -23,5 +22,10 @@ leaf fn.1 14 "vs.core/rt-kvmap-own"
 leaf fn.1 15 "throw-error"
 leaf fn.1 16 "next"
 leaf fn.1 17 "vec"
+leaf fn.1 18 "vs.core/rt-vec-lit"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Counted t0] [:Join [:or :nil [:seq t15]] t5 t9] [:Join [:or :nil [:seq t17]] t7 t11] [:Join [:or :nil t15] t15 [:or :nil t16]] [:Join [:or :nil t17] t17 [:or :nil t18]] [:Join [:tuple t0] :nil t14] [:Join [:vec t13] [:vec [:any [:no-instance :Seqable "[:tuple t0]"]]] t1] [:Join t0 :nil t12] [:Join t10 t11 [:or :nil t6]] [:Join t12 [:or :nil [:seq t13]] t8] [:Join t14 [:or :nil [:seq [:any [:no-instance :Seqable "[:tuple t0]"]]]] t10] [:Join t4 :nil t5] [:Join t6 :nil t7] [:Join t8 t9 [:or :nil t4]] [:Seqable t0 t13] [:Seqable t4 t15] [:Seqable t6 t17]] [:fn [[] [:tuple]] [[t0] t1] [[t2 t3 & [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.List/of" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/eo-closure!
+source src/vs/analyzer.vs
+span sha256:00c3218d737cfffae012ed40fc3fcfd7b22330f47a046dfd72c2d0f45aa298a5 155
+module fn fn.wasm sha256:8ec98c822ffc6b28c5d73bc7b4eaa33564197d102b127ece217ee244e6a385e8 1341 kind=1
+leaf fn 0 "vs.analyzer/eo-lab"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/lu-mentions?"
+leaf fn 8 "vs.analyzer/eo-fate!"
+leaf fn 9 "vs.analyzer/eo-site"
+leaf fn 10 "vs.analyzer/eo-sites"
+leaf fn 11 "vs.analyzer/eo-root-make!"
+leaf fn 12 "conj"
+leaf fn 13 "vs.analyzer/eo-inline-fn"
+leaf fn 14 ""
+leaf fn 15 "vs.core/rt-vec-lit"
+inline vs.analyzer/eo-captures!
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-of
+inline vs.analyzer/eo-site-root!
+type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous]] [:tuple [:tuple :long :long :string]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-closure!" ["x" "env"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

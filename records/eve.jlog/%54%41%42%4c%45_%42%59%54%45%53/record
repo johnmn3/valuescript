@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/TABLE_BYTES
 source vendor/eve/src/eve/jlog.cljc
 span sha256:33be9e2f2fab0531fd682da3c6db3e7c8b4860f739e0b0cffff4d72cd8afbe5b 63
-module value value.wasm sha256:334e8d851b464828ed539a7ab4e8e064e3b2294b184c7aea772ce8095e047d9a 603 kind=2
+module value value.wasm sha256:4db06b001d5aaa75f76676fc23420df7143e738c57b15dabb01516ade4c3aeab 611 kind=2
 module meta meta.wasm sha256:25d3bab98c3c3f53166e85b5a1b825b9b614a32e22be2d977f4a9c20d2d21f2e 686 kind=0
 leaf value 0 "eve.jlog/TABLE_BYTES"
 leaf value 1 "eve.deftype-proto.data/MAX_ATOM_SLOTS"
@@ -22,5 +22,9 @@ leaf meta 8 "\x02:const"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :long
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/TABLE_BYTES" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

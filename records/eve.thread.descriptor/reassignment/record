@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.descriptor/reassignment
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:da4859e15c0b92f3eaabd62c35d46b3b5a306dc6ee0b438ede02696eafcfba6a 337
-module meta meta.wasm sha256:4c4cd7051fb274542d4b8d6d218fef3262c9a6553d1897c55d3e51fe3e62838b 1025 kind=0
-module fn fn.wasm sha256:ee5d0bb207d41da61e615a459bb66b8a8408402a86e139b347cdde2813583c57 1101 kind=1 arity=65
+module meta meta.wasm sha256:3fe367cd2e187afb9d2716f212d656df10b58731d6c5359bba50c2cde11f54f8 1039 kind=0
+module fn fn.wasm sha256:72e75ccdde1959ec9a56ee0d3805093c4946d0183398328a44ccf7e459228cb2 1176 kind=1 arity=65
 leaf meta 0 "eve.thread.descriptor/reassignment"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,17 +16,23 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Where the descriptor's work may go from the state it is in: :free (queued: any thread may claim it), :restart (running\x0a   or blocked: only by adoption once its owner is dead, the work run again from the start), or nil (settled)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01d"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "\x02:queued"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "\x02:free"
-leaf fn 5 "\x02:running"
-leaf fn 6 "\x02:blocked"
-leaf fn 7 "\x02:restart"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:queued"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:free"
+leaf fn 6 "\x02:running"
+leaf fn 7 "\x02:blocked"
+leaf fn 8 "\x02:restart"
+type 1 [:all [t0 t1] [[:Get t0 [:key :state] t1]] [:fn [[t0] [:or :keyword :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.descriptor/reassignment" ["d"] [1 :let "case__0" [2 :let "r__gdf897376932_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf897376932_0"]]] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :const :other] [11 :if [12 :let "or__0" [13 :any "no-axiom vs.core/num-equals"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom vs.core/num-equals"]]] [18 :const :other] [19 :const nil]]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

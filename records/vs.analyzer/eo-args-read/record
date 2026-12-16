@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/eo-args-read
+source src/vs/analyzer.vs
+span sha256:52fce3e5f3ed552564e8120685f0aa8b75a5820280cd59960a11b233c9ad4e26 142
+module fn fn.wasm sha256:ce0965bee131ae77ebc19946f04663baf0b5154a2275d2fe05db422463cfb37f 681 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/eo-walk"
+type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long [:any :ambiguous]] :nil]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-args-read" ["f" "from" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]]] [5 :if [6 :any "no-axiom <"] [7 :any "op do"] [8 :const nil]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

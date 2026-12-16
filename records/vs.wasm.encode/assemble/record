@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/assemble
 source src/vs/wasm/encode.vs
 span sha256:031ea33888696d60ff6f0205dddd91e0a2125e1787ec4aca6e81e673d788944a 788
-module fn fn.wasm sha256:e9af5367156f6d4a22242511fadfa19991c0bcdf491b386ea1955bd60b21093c 3759 kind=1
+module fn fn.wasm sha256:577b81518b7207d3665de62f32b84d97be39e70b1a609ca9061ed2bfa54ed103 3783 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.wasm.encode/od-byte-state"
 leaf fn 2 "lookup-value"
@@ -22,9 +22,14 @@ leaf fn 15 "values-equal"
 leaf fn 16 "vs.wasm.encode/od-uleb"
 leaf fn 17 "name"
 leaf fn 18 "vs.wasm.encode/name-bytes"
+leaf fn 19 "vs.core/rt-vec-lit"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/column
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vidx
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj t1 t2 t3] [:Conj t4 [:or :nil t5] t6] [:Counted [:or :nil t5]] [:Counted t1] [:Counted t4] [:Counted t7] [:Counted t8] [:Join [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]] t3 t1] [:Join [:tuple] t6 t4] [:Join t7 :long :long] [:Seqable [:or :nil t5] t10] [:Seqable t0 t7] [:Seqable t1 t8] [:Seqable t4 t2] [:Seqable t7 t9] [:Seqable t9 [:or :nil t5]]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/assemble" ["spec"] [1 :let "types" [2 :any "no-axiom nth"] [3 :let "dsig" [4 :any "no-axiom nth"] [5 :let "body" [6 :any "no-axiom nth"] [7 :call "vs.wasm.encode/bcat" [8 :any "vector-items"]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

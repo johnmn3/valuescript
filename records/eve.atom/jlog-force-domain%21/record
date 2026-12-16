@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/jlog-force-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c63a94f4091a0126d31276e8646b304ffa734d87604a809dff902d9fa552a71c 199
-module meta meta.wasm sha256:80d84baf8a1f1f39a8e2038964b6a91be3f601b18361559eb78d2dc648d80a8f 940 kind=0
-module fn fn.wasm sha256:e3bfc909f0b8eb90ea2f28affa658e7de8cd8fc1f787d30615b3b8f6b6cc0315 1252 kind=1 arity=65
+module meta meta.wasm sha256:80b8399036cdecb7649af7f63039ad73a8daaf57b93d56edd86fce956b5d7e5c 954 kind=0
+module fn fn.wasm sha256:4e5ac5f8f87eee9f10f71b71bdec84b1a533893e45dc277ff67ee5d49cd254ee 1377 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-force-domain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,26 +16,32 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The whole domain forced: every slab region (data, bitmap, the three descriptor columns, the coalesced class)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ds"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:unforced"
-leaf fn 3 "get"
-leaf fn 4 "deref"
-leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "compare-and-set!"
-leaf fn 7 "vals"
-leaf fn 8 "\x02:sio"
-leaf fn 9 "eve.deftype-proto.alloc/host-slab"
-leaf fn 10 "lookup-value"
-leaf fn 11 "\x02:sync-domain-sio!"
-leaf fn 12 "eve.deftype-proto.alloc/sio-root"
-leaf fn 13 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "deref"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "compare-and-set!"
+leaf fn 8 "vals"
+leaf fn 9 "\x02:sio"
+leaf fn 10 "eve.deftype-proto.alloc/host-slab"
+leaf fn 11 "lookup-value"
+leaf fn 12 "\x02:sync-domain-sio!"
+leaf fn 13 "eve.deftype-proto.alloc/sio-root"
+leaf fn 14 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
 inline eve.atom/take-unforced!
 inline eve.deftype-proto.alloc/sync-sio!
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t2] [:Get t0 [:key :sio] t1] [:Get t3 [:key :unforced] [:or :nil [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]]] [:Join [:map :keyword t4] t0 t3] [:Seqable t0 [:tuple :keyword t4]]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/jlog-force-domain!" ["ds"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

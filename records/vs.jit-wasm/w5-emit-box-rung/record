@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-box-rung
 source src/vs/jit_wasm.vs
 span sha256:a631b6ed3ba2478170e3284d2fc1b024839842f405fac62ad7ac124799f60625 379
-module fn fn.wasm sha256:0d87447971e65458d910174d5e1e6394ad345cbc05fc7a02732726e1a97fb335 1038 kind=1
+module fn fn.wasm sha256:fec63604f421b0cc4724da42d7ec15f28b29ad4730f13a814240b6dc2d252f40 1554 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-double"
 leaf fn 2 "vs.jit-wasm/wasm-intern-str"
@@ -13,7 +13,26 @@ leaf fn 6 "vs.jit-wasm/wu-fi-d1"
 leaf fn 7 "vs.jit-wasm/w5-emit-dcall"
 leaf fn 8 "vs.jit-wasm/numbox-scratch"
 leaf fn 9 "vs.jit.wasm-builder/local-set"
-leaf fn 10 "vs.jit-wasm/w5-emit-box-local"
+leaf fn 10 "w5-emit-box-local (double)"
+leaf fn 11 "w5-emit-box-local (long)"
+leaf fn 12 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "some?"
+leaf fn 16 "^:unboxed "
+leaf fn 17 ": a scalar is boxed at "
+leaf fn 18 "str"
+leaf fn 19 "\x02:def"
+leaf fn 20 "\x02:at"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "ex-info"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.jit-wasm/w5-emit-box-local-raw"
+inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-rung-s
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-box-rung" ["mb" "et"] [1 :if [2 :any "no-axiom ="] [3 :let "noff" [4 :call "vs.jit-wasm/wasm-intern-str" [5 :const :other]] [6 :if [7 :any "no-axiom <"] [8 :call "vs.jit-wasm/emit-gap"] [9 :any "op do"]]] [10 :any "op do"]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

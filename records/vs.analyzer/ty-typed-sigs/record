@@ -1,0 +1,62 @@
+vs-record 1
+name vs.analyzer/ty-typed-sigs
+source src/vs/analyzer.vs
+span sha256:c1c956c0640c053feb742ce5e3c1784503b6cc12b238eb9c0dceb58ba6af7cde 1546
+module fn fn.wasm sha256:0de6995cbb75b82127389f976c36872a2c44990d708780eac284311d62a5e213 3388 kind=1
+module clo-975e9d879e94b05b clo-975e9d879e94b05b.wasm sha256:bfe9c5bc53c1e5cbe05427a66d5c0561ac00397f1205a8475ea4507e8223ee69 741 kind=1 cid=clo-975e9d879e94b05b capc=3 argc=1
+module clo-4f716f9430745ca8 clo-4f716f9430745ca8.wasm sha256:d78783582b0a79af01aad4cead372a9b7675f7bd198d5ade81b62fd252252d85 858 kind=1 cid=clo-4f716f9430745ca8 capc=2 argc=1
+module clo-b74b8c169e30da87 clo-b74b8c169e30da87.wasm sha256:65a7456fc9284625f55e58f5e060f2ef48145bcdf7809dac0453d2a7fcd4c912 845 kind=1 cid=clo-b74b8c169e30da87 capc=0 argc=2
+leaf fn 0 "vs.analyzer/ty-env"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "\x02:text"
+leaf fn 5 "vs.analyzer/ty-entry-term"
+leaf fn 6 "vector?"
+leaf fn 7 "nth"
+leaf fn 8 ":all"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer/ty-typed-num-vars"
+leaf fn 11 "vs.core/rt-setof-own"
+leaf fn 12 "identity"
+leaf fn 13 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 14 "vs.analyzer/ty-fn-init-names"
+leaf fn 15 "some?"
+leaf fn 16 ":fn"
+leaf fn 17 "values-not-equal"
+leaf fn 18 "count"
+leaf fn 19 "vs.analyzer/ty-def-multi"
+leaf fn 20 "vs.analyzer/ty-rebind-names"
+leaf fn 21 "greater-than"
+leaf fn 22 "clo-975e9d879e94b05b"
+leaf fn 23 "contains?"
+leaf fn 24 "long"
+leaf fn 25 "double"
+leaf fn 26 "clo-b74b8c169e30da87"
+leaf fn 27 "reduce"
+leaf clo-975e9d879e94b05b 0 "clo-4f716f9430745ca8"
+leaf clo-975e9d879e94b05b 1 "mapv"
+leaf clo-975e9d879e94b05b 2 "contains?"
+leaf clo-975e9d879e94b05b 3 "vs.analyzer/ty-typed-scalar-name"
+leaf clo-975e9d879e94b05b 4 "any"
+leaf clo-4f716f9430745ca8 0 "contains?"
+leaf clo-4f716f9430745ca8 1 ":long"
+leaf clo-4f716f9430745ca8 2 "values-equal"
+leaf clo-4f716f9430745ca8 3 "long"
+leaf clo-4f716f9430745ca8 4 ":double"
+leaf clo-4f716f9430745ca8 5 "double"
+leaf clo-4f716f9430745ca8 6 "any"
+leaf clo-b74b8c169e30da87 0 "nth"
+leaf clo-b74b8c169e30da87 1 "any"
+leaf clo-b74b8c169e30da87 2 "values-not-equal"
+leaf clo-b74b8c169e30da87 3 "count"
+leaf clo-b74b8c169e30da87 4 "conj"
+inline vs.analyzer/ty-name-in?
+inline vs.analyzer/ty-typed-any-scalar?
+inline vs.analyzer/ty-typed-scalar-name
+type 1 [:all [t0] [] [:fn [[t0] [:tuple]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-typed-sigs" ["qn"] [1 :let "t" [2 :let "e" [3 :any "no-axiom get"] [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :if [8 :any "no-axiom nil?"] [9 :const nil] [10 :call "vs.analyzer/ty-entry-term" [11 :var "e"]]]]] [12 :let "sch" [13 :if [14 :any "no-axiom vector?"] [15 :any "no-axiom ="] [16 :const :other]] [17 :let "body" [18 :if [19 :var "sch"] [20 :any "no-axiom nth"] [21 :var "t"]] [22 :let "nv" [23 :if [24 :var "sch"] [25 :call "vs.analyzer/ty-typed-num-vars" [26 :any "no-axiom nth"]] [27 :any "no-axiom vs.core/rt-setof-own"]] [28 :let "out-of-session" [29 :any "no-axiom not"] [30 :if [31 :let "or__0" [32 :any "no-axiom not"] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :let "or__1" [37 :any "no-axiom not"] [38 :if [39 :var "or__1"] [40 :var "or__1"] [41 :let "or__2" [42 :any "no-axiom not"] [43 :if [44 :var "or__2"] [45 :var "or__2"] [46 :let "or__3" [47 :any "no-axiom not="] [48 :if [49 :var "or__3"] [50 :var "or__3"] [51 :let "or__4" [52 :any "no-axiom not="] [53 :if [54 :var "or__4"] [55 :var "or__4"] [56 :let "or__5" [57 :call "vs.analyzer/ty-name-in?" [58 :any "no-axiom deref"] [59 :var "qn"]] [60 :if [61 :var "or__5"] [62 :var "or__5"] [63 :call "vs.analyzer/ty-name-in?" [64 :any "no-axiom deref"] [65 :var "qn"]]]]]]]]]]]]]] [66 :op "vector" []] [67 :let "arm" [68 :any "no-axiom nth"] [69 :let "ps" [70 :any "no-axiom nth"] [71 :let "rst" [72 :any "no-axiom nth"] [73 :let "r" [74 :any "no-axiom nth"] [75 :if [76 :let "or__0'1" [77 :any "no-axiom some?"] [78 :if [79 :var "or__0'1"] [80 :var "or__0'1"] [81 :any "no-axiom >"]]] [82 :op "vector" []] [83 :let "inst" [84 :fn []] [85 :let "uses" [86 :let "or__0'2" [87 :any "no-axiom contains?"] [88 :if [89 :var "or__0'2"] [90 :var "or__0'2"] [91 :loop [["i" [92 :const 0]]] [93 :if [94 :any "no-axiom <"] [95 :if [96 :any "no-axiom contains?"] [97 :const :other] [98 :recur [99 :any "no-axiom +"]]] [100 :const :other]]]]] [101 :let "sigs" [102 :if [103 :var "uses"] [104 :any "vector-items"] [105 :any "vector-items"]] [106 :any "no-axiom reduce"]]]]]]]]]]]]]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,14 @@
++
+<
+js-length
+js-nth
+nil?
+vs.analyzer-scope/nsc-new
+vs.analyzer-scope/sc-new
+vs.analyzer/eo-note-top!
+vs.analyzer/eo-ns-form-name
+vs.analyzer/eo-vadd
+vs.analyzer/parse-ns-form
+vs.analyzer/vs-analyze
+vs.macros/defn-core
+vs.reader/read-string-all

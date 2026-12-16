@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/fe->be
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:854a09f1c0ca40607115a03ffb4a8ea3687c703fb3c209fa39d42f619683adf3 110
-module meta meta.wasm sha256:3afec38f88f12386c6a777c96ad0d308394d5a647004d1add7415fc69814c291 826 kind=0
+module meta meta.wasm sha256:bb3383b2ebd1f3f754c88b26181351172b1c885ed4c3e8afe754d73b9432d104 840 kind=0
 module fn fn.wasm sha256:6ff671e493e22a338f0da6e4801f18cdee9089b0545eb4a760e3150a7437d799 481 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/fe->be"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,12 +16,17 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "the 32 big-endian bytes of a field element's canonical value"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/pack25519"
 leaf fn 1 "rseq"
 leaf fn 2 "vec"
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "rseq"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/fe->be" ["a"] [1 :any "no-axiom vec"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,16 +2,22 @@ vs-record 1
 name java.lang.Double/digit-inc
 source src/java/lang/Double.vs
 span sha256:49fddb98f040c99f5099b43ae17dee3b4f9a39187bcf836afb1b1d013025f38c 294
-order 1000000
-module fn fn.wasm sha256:5b6b23b93c828a6c20a4e1765914274458fadaecd1b8a7c14aa227a6b65bff7f 1700 kind=1 arity=65
+module fn fn.wasm sha256:42978423a594f5501bc3cc2e03d03e0fafebb2e77bf60f1794e712c229855211 2070 kind=1 arity=65
 leaf fn 0 "vector?"
-leaf fn 1 "count"
-leaf fn 2 "transient"
-leaf fn 3 "persistent!"
-leaf fn 4 "cons"
-leaf fn 5 "vec"
-leaf fn 6 "nth"
-leaf fn 7 "assoc"
-leaf fn 8 "assoc!"
+leaf fn 1 "map?"
+leaf fn 2 "record?"
+leaf fn 3 "meta"
+leaf fn 4 "count"
+leaf fn 5 "transient"
+leaf fn 6 "persistent!"
+leaf fn 7 "cons"
+leaf fn 8 "vec"
+leaf fn 9 "nth"
+leaf fn 10 "assoc"
+leaf fn 11 "assoc!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t1 :long t2] [:Assoc t3 :long :long t4] [:Assoc t3 :long t2 t5] [:Counted t0] [:Join [:tuple [:vec [:or :long t1]] :boolean] [:tuple t5 :boolean] t6] [:Join t0 t4 t3] [:Seqable t3 t1]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Double/digit-inc" ["ds"] [1 :if [2 :if [3 :any "no-axiom clojure.core/vector?"] [4 :const :other] [5 :if [6 :any "no-axiom clojure.core/map?"] [7 :if [8 :any "no-axiom clojure.core/record?"] [9 :const :other] [10 :any "no-axiom clojure.core/nil?"]] [11 :const :other]]] [12 :loop [["i" [13 :any "no-axiom -"]] ["ds'1" [14 :any "no-axiom clojure.core/transient"]]] [15 :if [16 :any "no-axiom <"] [17 :let "ds'2" [18 :any "no-axiom clojure.core/persistent!"] [19 :any "vector-items"]] [20 :if [21 :any "no-axiom <"] [22 :let "ds'3" [23 :any "no-axiom clojure.core/persistent!"] [24 :any "vector-items"]] [25 :recur [26 :any "no-axiom -"] [27 :any "no-axiom clojure.core/assoc!"]]]]] [28 :loop [["i'1" [29 :any "no-axiom -"]] ["ds'4" [30 :var "ds"]]] [31 :if [32 :any "no-axiom <"] [33 :any "vector-items"] [34 :if [35 :any "no-axiom <"] [36 :any "vector-items"] [37 :recur [38 :any "no-axiom -"] [39 :any "no-axiom assoc"]]]]]]]
+cost none :any 3
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

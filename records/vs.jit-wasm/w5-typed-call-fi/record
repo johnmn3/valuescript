@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-call-fi
+source src/vs/jit_wasm.vs
+span sha256:df397202ef0045febfe87d45fe6613f70ded53aa540a37d8684add62176de194 316
+module fn fn.wasm sha256:73c9af43ca52b0f30942c4f0af3d9311afd28fa83d9aa99408fe60f955991bdb 1218 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-calls"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+leaf fn 4 "nth"
+leaf fn 5 "identical?"
+leaf fn 6 "vs.jit-wasm/w5-typed-sig-text"
+leaf fn 7 "count"
+leaf fn 8 "values-equal"
+inline vs.jit-wasm/w5-typed-calls-of
+type 1 [:all [t0 t1] [[:Seqable t1 :string]] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-typed-call-fi" ["mb" "sig"] [1 :let "t" [2 :call "vs.jit-wasm/w5-typed-calls-of" [3 :var "mb"]] [4 :if [5 :any "no-axiom nil?"] [6 :const -1] [7 :let "v" [8 :any "no-axiom nth"] [9 :let "s" [10 :call "vs.jit-wasm/w5-typed-sig-text" [11 :var "sig"]] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom +"] [19 :recur [20 :any "no-axiom +"]]] [21 :const -1]]]]]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

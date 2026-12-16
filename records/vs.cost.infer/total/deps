@@ -1,0 +1,5 @@
+reduce
+vs.cost.infer/lf+
+vs.cost.infer/value
+vs.cost.infer/zero
+vs.macros/defn-core

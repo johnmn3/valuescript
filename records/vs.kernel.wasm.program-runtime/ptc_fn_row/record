@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ptc_fn_row
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f571918b854b8e49f4a82dd409878fad19412a4ed21802b99c593965a26b988e 82
-module kbody k1.body sha256:f67d619f2088cb6d7e3011d73fb6b66e6886c5fde4e00ec16a86f231d61a3281 9 mode=k1
+module kbody k1.body sha256:46fa60b92586120ddaf08977e735d16dd5fa7732df4c32fc807fd92a9d12c952 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ptc-fn"
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

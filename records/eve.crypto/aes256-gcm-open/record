@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/aes256-gcm-open
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:3e8ed95b9e42abdd23f7291aeaebf9b4e7e25d10190053fdc2d26b09687a9c35 434
-module meta meta.wasm sha256:9c978e9312d340d8bbfe81d64a07aca01764c29ed3b6ffb2d20993039ac26948 963 kind=0
-module fn fn.wasm sha256:9c43e158c4f4ce050efd76e435c69cec828a4788dd1afd2594a64e3fe145b814 2051 kind=1 arity=68
+module meta meta.wasm sha256:03fc1f6d547e34790941881fa791febb5152191ee247130939399b9410326a71 965 kind=0
+module fn fn.wasm sha256:774963a01d903aab9b0f71a769578094a342a67921b00dbff9a80fd5145b85f9 2218 kind=1 arity=68
 leaf meta 0 "eve.crypto/aes256-gcm-open"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,38 +19,45 @@ leaf meta 11 "\x01key"
 leaf meta 12 "\x01iv"
 leaf meta 13 "\x01aad"
 leaf meta 14 "\x01sealed"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "aes256-gcm-open"
 leaf fn 1 "eve.crypto/b1"
-leaf fn 2 "vs.core/char-count"
-leaf fn 3 "eve.crypto: "
-leaf fn 4 "an AES-256 key"
-leaf fn 5 " is "
-leaf fn 6 " bytes, not "
-leaf fn 7 "str"
-leaf fn 8 "\x02:what"
-leaf fn 9 "\x02:count"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "a GCM iv"
-leaf fn 14 "binary"
-leaf fn 15 "vs.core/rt-crypto-aead-open"
-leaf fn 16 "some?"
-leaf fn 17 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 18 "lookup-value"
-leaf fn 19 "deref"
-leaf fn 20 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn 21 "\x02:type"
-leaf fn 22 "\x02:eve/no-bin"
-leaf fn 23 "zipmap"
-leaf fn 24 "\x02:view-bytes"
-leaf fn 25 "get"
-leaf fn 26 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "eve.crypto: "
+leaf fn 5 "an AES-256 key"
+leaf fn 6 " is "
+leaf fn 7 " bytes, not "
+leaf fn 8 "str"
+leaf fn 9 "\x02:what"
+leaf fn 10 "\x02:count"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "a GCM iv"
+leaf fn 15 "binary"
+leaf fn 16 "vs.core/rt-crypto-aead-open"
+leaf fn 17 "some?"
+leaf fn 18 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 19 "lookup-value"
+leaf fn 20 "deref"
+leaf fn 21 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 22 "\x02:type"
+leaf fn 23 "\x02:eve/no-bin"
+leaf fn 24 "zipmap"
+leaf fn 25 "\x02:view-bytes"
+leaf fn 26 "vs.core/rt-get-door"
+leaf fn 27 "vs.core/prog--get--2"
+leaf fn 28 "vs.core/rt-lng-bits"
 inline eve.crypto/out
 inline eve.crypto/sized!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Get [:or :nil t0] [:key :c] t4] [:Get [:or :nil t0] [:key :n] t5] [:Get [:or :nil t0] [:key :off] t6] [:Get [:or :nil t1] [:key :c] t7] [:Get [:or :nil t1] [:key :n] t8] [:Get [:or :nil t1] [:key :off] t9] [:Get [:or :nil t2] [:key :c] t10] [:Get [:or :nil t2] [:key :n] t11] [:Get [:or :nil t2] [:key :off] t12] [:Get [:or :nil t3] [:key :c] t13] [:Get [:or :nil t3] [:key :n] t14] [:Get [:or :nil t3] [:key :off] t15]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.crypto/aes256-gcm-open" ["key" "iv" "aad" "sealed"] [1 :call "eve.crypto/out" [2 :any "no-axiom vs.core/rt-crypto-aead-open"]]]
+cost none :any 2
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/varint-len
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:55931037195dd705859ec018c8292222b27ebe508a9e85c0ec70b86646e801ca 102
-module meta meta.wasm sha256:eab6c4b67128f86c92db9db23567003d1786099485fa5e77e9380af279274f0b 719 kind=0
-module fn fn.wasm sha256:5afe5378c0d57dafe03cf3864a7efadeff328a59cd5d3c295368ba65cf848732 1262 kind=1 arity=65
+module meta meta.wasm sha256:b85833b431125d39da6202123c5a15925bbbf17a6e4439a51052c8eb109b6784 736 kind=0
+module fn fn.wasm sha256:a16827f76d675410c20a1470c79a4a2d33acf231852f752fba025fe2b9f84836 1111 kind=1 arity=65
 leaf meta 0 "eve.flat-io/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,12 +14,16 @@ leaf meta 6 "\x01varint-len"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01v"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-bnot"
+type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/varint-len" ["v"] [1 :loop [["v'1" [2 :var "v"]] ["n" [3 :const 1]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "v'1"] [7 :const 128]] [8 :var "n"] [9 :recur [10 :any "no-axiom vs.core/num-ushr"] [11 :op "inc" ["raw"] [12 :var "n"]]]]]]
+cost none :any 10
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

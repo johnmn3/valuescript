@@ -5,7 +5,7 @@ form-nth
 nil?
 reader-symbol?
 vs.analyzer/lu-coll?
-vs.analyzer/lu-fresh-name?
+vs.analyzer/lu-fresh-callee?
 vs.analyzer/lu-live-lit?
 vs.analyzer/lu-qname
 vs.macros/and-core

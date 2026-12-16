@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/node-get
 source vendor/eve/src/eve/vec.cljc
 span sha256:53291bb973e34bd799ea50470de35775bad50b14cb71d061497aaebecbf7f7fc 88
-module meta meta.wasm sha256:3e363d39c744033f1074577729d6fd919a96cf5c72f6ed4211df1f2ba7b694ba 748 kind=0
-module fn fn.wasm sha256:f184508360c5de38a1cc546dca2f977c3a1e56a750c4a364e5f88f0d4586851a 956 kind=1 arity=67
+module meta meta.wasm sha256:86b2a007231fa683306080c8aa2285dd9fe20769c2b1d876db70bc92097d0f86 758 kind=0
+module fn fn.wasm sha256:d9d158f7c88a32d46d1ca22f701be90b268270574b5dd2b2145abac3879de88d 803 kind=1 arity=67
 leaf meta 0 "eve.vec/node-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,12 +16,16 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01sio"
 leaf meta 10 "\x01node-off"
 leaf meta 11 "\x01i"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "eve.deftype-proto.alloc/node-i32"
+leaf fn 2 "eve.deftype-proto.alloc/node-i32"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/node-get" ["sio" "node-off" "i"] [1 :call "eve.deftype-proto.alloc/node-i32" [2 :var "sio"] [3 :var "node-off"] [4 :op "*" ["box" "box"] [5 :any "no-axiom vs.core/num-long"] [6 :const 4]]]]
+cost none :any 5
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

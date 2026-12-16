@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ea-skipped+!
 source src/vs/core.vs
 span sha256:e4b36ca99aa4236edcc20d7907e1a48bb65a58eaefd23990da7bb44c480c83d5 322
-module fn fn.wasm sha256:48e0135eae1e8c387ecda1460f54d57bf3276b655a63f3249a93a3bc668b010a 1302 kind=1
+module fn fn.wasm sha256:ac4c1497d1d4523a4269bc7dcf4ef2af28ce1ccc33ee884e09e54227437c86a3 1436 kind=1
 leaf fn 0 " vs-arr-skip-lo"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -12,7 +12,15 @@ leaf fn 5 "js/kr.runtime_deref"
 leaf fn 6 " vs-arr-skip-hi"
 leaf fn 7 "vs.core/rt-atom-write!"
 leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-double"
 inline vs.core/prog-h-ea-skip-hi
 inline vs.core/prog-h-ea-skip-lo
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:any :call-any] t0 t1] [:Arith :sub t2 :long t3] [:Join t1 t3 t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
+typed 0 long>any fn$t0
+typed 1 double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-ea-skipped+!" ["d"] [1 :loop [["lo" [2 :any "no-axiom +"]] ["hi" [3 :any "op call"]]] [4 :if [5 :any "no-axiom <"] [6 :any "op do"] [7 :recur [8 :any "no-axiom -"] [9 :any "no-axiom +"]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

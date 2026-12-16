@@ -1,0 +1,113 @@
+vs-record 1
+name vs.analyzer/ty-infer-src
+source src/vs/analyzer.vs
+span sha256:6cd07dfad949d94579da2bf49587fd518dc7979a1a2e4fc4ad9a01dfb17f1dd2 1455
+module fn fn.wasm sha256:b672416efb4ddd47981f0a65507a6128b170500269e83e1648d704eb4bf330ea 2612 kind=1
+module clo-121f0cb60310efef clo-121f0cb60310efef.wasm sha256:a9284f04c60844556f6dd9d25bc14de12b52a3a0af53a855d91904a270b66fd2 425 kind=1 cid=clo-121f0cb60310efef capc=1 argc=0
+module clo-08ddaa6fcba25d63 clo-08ddaa6fcba25d63.wasm sha256:fdc4042c057ebf974204b5b004da1a63138debef8d66b69c3d8ed951c6ff4fd8 510 kind=1 cid=clo-08ddaa6fcba25d63 capc=0 argc=1
+module clo-7c55f89950efbce5 clo-7c55f89950efbce5.wasm sha256:10a75e95d3c7cff9cc9263fc78d5e17dd28222aed81f259fe24229292ce0ba17 362 kind=1 cid=clo-7c55f89950efbce5 capc=1 argc=0
+module clo-6f40ff9f952c2a63 clo-6f40ff9f952c2a63.wasm sha256:86b80274583c5aa1ecd05194832bcb7c0e2465e7f88339a3f84b3526f43bebfa 494 kind=1 cid=clo-6f40ff9f952c2a63 capc=1 argc=1
+module clo-821b05114f52562c clo-821b05114f52562c.wasm sha256:6d090c95f4ab00cade6681cb1b9ab3b378efe86f7e2f612a621c977aef58f5dc 1238 kind=1 cid=clo-821b05114f52562c capc=2 argc=0
+module clo-d913396d0048b39b clo-d913396d0048b39b.wasm sha256:d1ed914b3e538f5ff7f2a47679c7ff78ede5701373e19a57b6fff111d6e1826c 1524 kind=1 cid=clo-d913396d0048b39b capc=3 argc=1
+module clo-fbe23e0e6bc7e7da clo-fbe23e0e6bc7e7da.wasm sha256:202574ac34f48fb8a0161b866ff543623e82d47c0e152ebd3fb0cd879389a993 487 kind=1 cid=clo-fbe23e0e6bc7e7da capc=2 argc=0
+module clo-d3e796fd69cab7e5 clo-d3e796fd69cab7e5.wasm sha256:47dfe9e71a26ae9a60fb789a7f773583f4425ad0666ae5bab85dc88810f231e5 510 kind=1 cid=clo-d3e796fd69cab7e5 capc=0 argc=1
+module clo-6c804835c7a91023 clo-6c804835c7a91023.wasm sha256:e30832dddb9dc921f252f9bf3dbcf1123ba0835d76688c4a3444cb19c23bb394 470 kind=1 cid=clo-6c804835c7a91023 capc=0 argc=0
+module clo-1208777c4c5b6f62 clo-1208777c4c5b6f62.wasm sha256:d9641aae128a4c60114a403e5cfea74dc21ff690ccaef9938d6d1fb46de97eea 510 kind=1 cid=clo-1208777c4c5b6f62 capc=0 argc=1
+module clo-1ae15d73fd2c265e clo-1ae15d73fd2c265e.wasm sha256:4dbe1f5824e07313857eac0a97d7c79a4326445ac03a108bbd26b571ec6202ba 378 kind=1 cid=clo-1ae15d73fd2c265e capc=1 argc=2
+leaf fn 0 "vs.analyzer/ty-env"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-order"
+leaf fn 4 "vs.analyzer/ty-frames"
+leaf fn 5 "vs.analyzer/ty-order-in"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/ty-ver"
+leaf fn 9 "clo-121f0cb60310efef"
+leaf fn 10 "clo-08ddaa6fcba25d63"
+leaf fn 11 "try-runtime"
+leaf fn 12 "some?"
+leaf fn 13 "identity"
+leaf fn 14 "vs.analyzer-scope/nsc-new"
+leaf fn 15 "form-count"
+leaf fn 16 "js-nth"
+leaf fn 17 "ns"
+leaf fn 18 "values-equal"
+leaf fn 19 "in-ns"
+leaf fn 20 "clo-7c55f89950efbce5"
+leaf fn 21 "clo-6f40ff9f952c2a63"
+leaf fn 22 "clo-821b05114f52562c"
+leaf fn 23 "clo-d913396d0048b39b"
+leaf fn 24 "clo-fbe23e0e6bc7e7da"
+leaf fn 25 "clo-d3e796fd69cab7e5"
+leaf fn 26 "clo-6c804835c7a91023"
+leaf fn 27 "clo-1208777c4c5b6f62"
+leaf fn 28 "clo-1ae15d73fd2c265e"
+leaf fn 29 "reduce"
+leaf clo-121f0cb60310efef 0 "vs.reader/read-string-all"
+leaf clo-121f0cb60310efef 1 "vs.analyzer-scope/form-vec-from-acc"
+leaf clo-08ddaa6fcba25d63 0 "java.lang.Throwable"
+leaf clo-08ddaa6fcba25d63 1 "vs.core/prog-h-catch?"
+leaf clo-08ddaa6fcba25d63 2 "throw-error"
+leaf clo-7c55f89950efbce5 0 "vs.analyzer-scope/parse-ns-form"
+leaf clo-6f40ff9f952c2a63 0 "java.lang.Throwable"
+leaf clo-6f40ff9f952c2a63 1 "vs.core/prog-h-catch?"
+leaf clo-6f40ff9f952c2a63 2 "throw-error"
+leaf clo-821b05114f52562c 0 "vs.analyzer-scope/sc-new"
+leaf clo-821b05114f52562c 1 "vs.analyzer/f1-walk-q"
+leaf clo-821b05114f52562c 2 "lookup-value"
+leaf clo-821b05114f52562c 3 "deref"
+leaf clo-821b05114f52562c 4 "vs.analyzer-scope/sc-parent"
+leaf clo-821b05114f52562c 5 "vs.analyzer/f1-top-name"
+leaf clo-821b05114f52562c 6 "vs.analyzer/vs-analyze-root"
+leaf clo-821b05114f52562c 7 "vs.analyzer-scope/nsc-name"
+leaf clo-821b05114f52562c 8 "/"
+leaf clo-821b05114f52562c 9 "str"
+leaf clo-821b05114f52562c 10 "reset!"
+leaf clo-d913396d0048b39b 0 "java.lang.Throwable"
+leaf clo-d913396d0048b39b 1 "vs.core/prog-h-catch?"
+leaf clo-d913396d0048b39b 2 "vs.analyzer-scope/nsc-name"
+leaf clo-d913396d0048b39b 3 "form-count"
+leaf clo-d913396d0048b39b 4 "js-nth"
+leaf clo-d913396d0048b39b 5 "some?"
+leaf clo-d913396d0048b39b 6 "/"
+leaf clo-d913396d0048b39b 7 "str"
+leaf clo-d913396d0048b39b 8 "/form-"
+leaf clo-d913396d0048b39b 9 "count"
+leaf clo-d913396d0048b39b 10 "subs"
+leaf clo-d913396d0048b39b 11 "identity"
+leaf clo-d913396d0048b39b 12 ":refused"
+leaf clo-d913396d0048b39b 13 "vs.core/rt-vec-lit"
+leaf clo-d913396d0048b39b 14 ":any"
+leaf clo-d913396d0048b39b 15 "vs.analyzer/ty-print"
+leaf clo-d913396d0048b39b 16 "\x02:text"
+leaf clo-d913396d0048b39b 17 "\x02:cs"
+leaf clo-d913396d0048b39b 18 "\x02:src"
+leaf clo-d913396d0048b39b 19 "\x02:session"
+leaf clo-d913396d0048b39b 20 "vs.core/rt-kvmap-own"
+leaf clo-d913396d0048b39b 21 "vs.analyzer/ty-put!"
+leaf clo-d913396d0048b39b 22 "throw-error"
+leaf clo-fbe23e0e6bc7e7da 0 "vs.analyzer/ty-infer-root-now!"
+leaf clo-fbe23e0e6bc7e7da 1 "vs.core/rt-lng-bits"
+leaf clo-d3e796fd69cab7e5 0 "java.lang.Throwable"
+leaf clo-d3e796fd69cab7e5 1 "vs.core/prog-h-catch?"
+leaf clo-d3e796fd69cab7e5 2 "throw-error"
+leaf clo-6c804835c7a91023 0 "vs.analyzer/ty-close!"
+leaf clo-6c804835c7a91023 1 "vs.core/rt-lng-bits"
+leaf clo-1208777c4c5b6f62 0 "java.lang.Throwable"
+leaf clo-1208777c4c5b6f62 1 "vs.core/prog-h-catch?"
+leaf clo-1208777c4c5b6f62 2 "throw-error"
+leaf clo-1ae15d73fd2c265e 0 "get"
+leaf clo-1ae15d73fd2c265e 1 "\x02:text"
+leaf clo-1ae15d73fd2c265e 2 "conj"
+inline vs.analyzer/form-vec
+inline vs.analyzer/ty-form-name
+inline vs.analyzer/ty-ns-form?
+inline vs.analyzer/ty-refusal
+inline vs.analyzer/vs-analyze
+type 1 [:all [t0] [] [:fn [[t0] [:tuple]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-infer-src" ["src"] [1 :let "env0" [2 :any "no-axiom deref"] [3 :let "ord0" [4 :any "no-axiom deref"] [5 :let "fr0" [6 :any "no-axiom deref"] [7 :let "in0" [8 :any "no-axiom deref"] [9 :any "op do"]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

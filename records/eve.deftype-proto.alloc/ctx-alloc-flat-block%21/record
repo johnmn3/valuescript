@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/ctx-alloc-flat-block!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:929e25485dbea256c9ec59523307f331fb69cfd705fa30541b226027f02b8a04 1150
-module meta meta.wasm sha256:e03cf6193ad95887f55bf551824239604d4eb463ca43ea942f1f63b62c497712 1378 kind=0
-module fn fn.wasm sha256:6916639da5b6e1c11dfc7e6633594d6c247b642c7656561c3d999e178597ea96 3568 kind=1 arity=66
+module meta meta.wasm sha256:04e4cd038e56a8361bea2fd56bceba7128cd385b106650f924ae6d28e0758374 1392 kind=0
+module fn fn.wasm sha256:3ed5620ae7b02f762de018db594f763a7767eb9fc17d7cae17ec593159d65eda 3154 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc-flat-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +21,10 @@ leaf meta 13 "\x01JvmSlabCtx"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01size-bytes"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.coalesc/RUNG_CHUNK"
@@ -31,21 +32,22 @@ leaf fn 3 "vs.core/num-long"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-mod"
 leaf fn 6 "vs.core/num-quot"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "=="
-leaf fn 10 "alloc-flat-block!: flat block of "
-leaf fn 11 " bytes is not chunk-aligned \xe2\x80\x94 refused "
-leaf fn 12 "(decompose it: whole chunks on rungs, tail in the variable class)"
-leaf fn 13 "str"
-leaf fn 14 "\x02:size"
-leaf fn 15 "\x02:refusal"
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "ex-info"
-leaf fn 18 "throw-error"
-leaf fn 19 "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!"
-leaf fn 20 "vs.core/num-le"
-leaf fn 21 "vs.core/num-ge"
+leaf fn 7 "alloc-flat-block!: flat block of "
+leaf fn 8 " bytes is not chunk-aligned \xe2\x80\x94 refused "
+leaf fn 9 "(decompose it: whole chunks on rungs, tail in the variable class)"
+leaf fn 10 "str"
+leaf fn 11 "\x02:size"
+leaf fn 12 "\x02:refusal"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "vs.core/num-ge"
 inline eve.deftype-proto.coalesc/rung-idx-for-size
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :block-sizes] t1] [:Get t0 [:key :data-offsets] t2] [:Get t0 [:key :regions] t3]] [:fn [[t0 :string] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/ctx-alloc-flat-block!" ["ctx" "size-bytes"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :call "eve.deftype-proto.alloc/ctx-alloc!" [4 :var "ctx"] [5 :var "size-bytes"]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :call "eve.deftype-proto.alloc/ctx-alloc!" [9 :var "ctx"] [10 :var "size-bytes"]] [11 :let "rung-idx" [12 :call "eve.deftype-proto.coalesc/rung-idx-for-size" [13 :var "size-bytes"]] [14 :if [15 :any "no-axiom =="] [16 :any "op throw"] [17 :call "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!" [18 :var "ctx"] [19 :var "rung-idx"]]]]]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

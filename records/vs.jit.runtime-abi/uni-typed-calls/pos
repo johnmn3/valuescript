@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+b0+19 2 6 19 6 56
+b0+25 2 6 3 6 97 vs.jit.runtime-abi/typed-call-fit
+b0+27 2 6 60 6 76
+b0+119 2 6 57 6 96
+b0+120 2 6 77 6 95 vs.jit.runtime-abi/typed-ft-size
+b0+322 2 6 57 6 96
+b0+323 2 6 3 6 97 vs.jit.runtime-abi/typed-call-fit
+b0+700 0 0 0 0 0

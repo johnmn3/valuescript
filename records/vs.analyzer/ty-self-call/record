@@ -1,0 +1,37 @@
+vs-record 1
+name vs.analyzer/ty-self-call
+source src/vs/analyzer.vs
+span sha256:2ea2580cbc50151cbed4323f7e3ec928536dedd9348dbad2f81926df059f888d 666
+module fn fn.wasm sha256:321cbc69b5f4bfda880fb15ac7d671a5abfed666d18a672af6d432ba599f8ffa 1411 kind=1
+leaf fn 0 "\x02:arities"
+leaf fn 1 "get"
+leaf fn 2 "\x02:arity-shapes"
+leaf fn 3 "count"
+leaf fn 4 "vs.analyzer/ty-arity-pick"
+leaf fn 5 "\x02:self-ty"
+leaf fn 6 "some?"
+leaf fn 7 "self"
+leaf fn 8 "vs.analyzer/ty-apply-fn!"
+leaf fn 9 ":arity"
+leaf fn 10 "\x02:self-name"
+leaf fn 11 "str"
+leaf fn 12 ":any"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "\x02:schemes"
+leaf fn 15 "deref"
+leaf fn 16 "vs.analyzer/ty-inst"
+leaf fn 17 "nth"
+leaf fn 18 "vs.analyzer/ty-ground?"
+leaf fn 19 "make-fn-value"
+leaf fn 20 "every?"
+leaf fn 21 "vs.analyzer/ty-ground-call!"
+leaf fn 22 "vs.core/rt-drop-own"
+leaf fn 23 ":fn"
+leaf fn 24 "\x02:monos"
+inline vs.analyzer/ty-any
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t1] [:Counted t2] [:Get t0 [:key :arities] [:or :nil t7]] [:Get t0 [:key :arity-shapes] t1] [:Get t0 [:key :monos] [:atom t3]] [:Get t0 [:key :schemes] [:atom t5]] [:Get t0 [:key :self-name] t8] [:Get t0 [:key :self-ty] :none] [:Get t3 :long t4] [:Get t5 :long [:or :nil t6]] [:Join [:tuple [:any [:no-instance :Seqable "[:tuple]"]] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]] [:tuple t6 [:tuple] [:tuple]] t9] [:Seqable t1 t10] [:Seqable t10 t2] [:Seqable t6 :none] [:Seqable t9 :none]] [:fn [[t0 :none] [:or :string [:tuple :string [:or :string [:tuple :string :string :long]]] [:tuple :string [:tuple :string :string :long]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-self-call" ["cx" "ats"] [1 :let "ars" [2 :any "no-axiom get"] [3 :let "k" [4 :if [5 :any "no-axiom nil?"] [6 :const -1] [7 :call "vs.analyzer/ty-arity-pick" [8 :any "no-axiom get"] [9 :any "no-axiom count"]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :any "no-axiom some?"] [14 :call "vs.analyzer/ty-apply-fn!" [15 :any "no-axiom get"] [16 :var "ats"] [17 :const :other]] [18 :call "vs.analyzer/ty-any" [19 :any "vector-items"]]] [20 :let "sch" [21 :any "no-axiom get"] [22 :if [23 :any "no-axiom some?"] [24 :let "inst" [25 :call "vs.analyzer/ty-inst" [26 :var "sch"]] [27 :let "r" [28 :call "vs.analyzer/ty-apply-fn!" [29 :any "no-axiom nth"] [30 :var "ats"] [31 :const :other]] [32 :let "lu__retf132423328_0" [33 :any "op do"] [34 :any "op do"]]]] [35 :call "vs.analyzer/ty-apply-fn!" [36 :any "vector-items"] [37 :var "ats"] [38 :const :other]]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

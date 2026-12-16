@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Double/longBitsToDouble
 source src/java/lang/Double.vs
 span sha256:fb46e1afc9d68a2c05963df8be949e98adccf2f19b44eaac77816b49425204e4 648
-order 1000000
-module fn fn.wasm sha256:38b236230648a1065914a423126e09de997e6e7c722a3493a58970ec231fb9ad 4702 kind=1 arity=65
+module fn fn.wasm sha256:f28223e47da4f4f20e44a7a76bf1013cfec4b0bd4316e0c4fcdac72dfdf030cf 4688 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -31,5 +30,9 @@ leaf fn 23 "identity"
 leaf fn 24 "NaN?"
 leaf fn 25 "vs--neg-zero"
 leaf fn 26 "vs.core/rt-dbl"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div [:or :nil t0] :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub [:or :nil t0] t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Double/longBitsToDouble" ["n"] [1 :let "vec__0" [2 :call "java.lang.Number/split64" [3 :call "java.lang.Number/number-arg!" [4 :var "n"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :let "neg" [10 :any "no-axiom <"] [11 :let "hu" [12 :if [13 :var "neg"] [14 :any "no-axiom +"] [15 :var "hi"]] [16 :let "be" [17 :call "java.lang.Number/floor-num" [18 :call "/" [19 :var "hu"] [20 :const 1048576]]] [21 :let "mh" [22 :any "no-axiom -"] [23 :let "mant" [24 :any "no-axiom +"] [25 :let "mag" [26 :if [27 :any "no-axiom ="] [28 :if [29 :any "no-axiom ="] [30 :const :other] [31 :const :other]] [32 :if [33 :any "no-axiom ="] [34 :call "java.lang.Double/scale2" [35 :call "java.lang.Double/scale2" [36 :var "mant"] [37 :const -52]] [38 :const -1022]] [39 :call "java.lang.Double/scale2" [40 :any "no-axiom +"] [41 :any "no-axiom -"]]]] [42 :if [43 :any "no-axiom NaN?"] [44 :var "mag"] [45 :if [46 :let "and__0" [47 :var "neg"] [48 :if [49 :var "and__0"] [50 :any "no-axiom ="] [51 :var "and__0"]]] [52 :const :other] [53 :if [54 :var "neg"] [55 :call "java.lang.Number/->double" [56 :any "no-axiom -"]] [57 :call "java.lang.Number/->double" [58 :var "mag"]]]]]]]]]]]]]]]
+cost none :callee 3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

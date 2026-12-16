@@ -12,5 +12,9 @@ leaf fn 5 " arguments in a standalone program"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
 inline vs.core/-host-method-miss
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] :none]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/-host-method-call-4" ["target" "method" "a0" "a1" "a2" "a3"] [1 :any "no-axiom vs.core/-host-method-miss"]]
+cost none :any 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

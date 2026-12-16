@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/ty-match
+source src/vs/analyzer.vs
+span sha256:befe6f22dab5585a52af83a1eacc96d495883d9f23dd8b125caf5ff98bb0c1a6 897
+module fn fn.wasm sha256:2be6cffe8a1fc23783e9337cd7013ff949c56b34bfd979764196345f00258f34 3166 kind=1
+module clo-72b28cfe58e58413 clo-72b28cfe58e58413.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1 cid=clo-72b28cfe58e58413 capc=0 argc=1
+leaf fn 0 "vs.analyzer/ty-var?"
+leaf fn 1 "get"
+leaf fn 2 "assoc"
+leaf fn 3 "values-equal"
+leaf fn 4 "string?"
+leaf fn 5 "vector?"
+leaf fn 6 "nth"
+leaf fn 7 ":tuple"
+leaf fn 8 "count"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "vs.analyzer/ty-join-terms"
+leaf fn 12 "vs.analyzer/ty-match"
+leaf fn 13 ":named"
+leaf fn 14 "clo-72b28cfe58e58413"
+leaf clo-72b28cfe58e58413 0 "nth"
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-vmap
+type 1 [:fn [[:none [:any [:no-instance :Seqable "[:tuple]"]] [:any :recursive-type]] [:any :recursive-type]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-match" ["pat" "t" "bs"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :call "vs.analyzer/ty-var?" [6 :var "pat"]] [7 :let "b" [8 :any "no-axiom get"] [9 :if [10 :any "no-axiom nil?"] [11 :any "no-axiom assoc"] [12 :if [13 :any "no-axiom ="] [14 :var "bs"] [15 :const nil]]]] [16 :if [17 :any "no-axiom string?"] [18 :if [19 :any "no-axiom ="] [20 :var "bs"] [21 :const nil]] [22 :if [23 :any "no-axiom vector?"] [24 :if [25 :any "no-axiom vector?"] [26 :let "h" [27 :any "no-axiom nth"] [28 :if [29 :if [30 :any "no-axiom ="] [31 :if [32 :any "no-axiom ="] [33 :call "vs.analyzer/ty-var?" [34 :any "no-axiom nth"]] [35 :const :other]] [36 :const :other]] [37 :if [38 :any "no-axiom ="] [39 :call "vs.analyzer/ty-match" [40 :any "no-axiom nth"] [41 :call "vs.analyzer/ty-join-terms" [42 :call "vs.analyzer/ty-drop" [43 :var "t"] [44 :const 1]]] [45 :var "bs"]] [46 :const nil]] [47 :if [48 :if [49 :any "no-axiom ="] [50 :call "vs.analyzer/ty-var?" [51 :any "no-axiom nth"]] [52 :const :other]] [53 :if [54 :any "no-axiom ="] [55 :call "vs.analyzer/ty-match" [56 :any "no-axiom nth"] [57 :call "vs.analyzer/ty-join-terms" [58 :call "vs.analyzer/ty-vmap" [59 :fn []] [60 :any "no-axiom nth"]]] [61 :var "bs"]] [62 :const nil]] [63 :if [64 :if [65 :any "no-axiom ="] [66 :any "no-axiom ="] [67 :const :other]] [68 :loop [["i" [69 :const 1]] ["b'1" [70 :var "bs"]]] [71 :if [72 :any "no-axiom <"] [73 :recur [74 :any "no-axiom +"] [75 :call "vs.analyzer/ty-match" [76 :any "no-axiom nth"] [77 :any "no-axiom nth"] [78 :var "b'1"]]] [79 :var "b'1"]]] [80 :const nil]]]]] [81 :const nil]] [82 :const nil]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

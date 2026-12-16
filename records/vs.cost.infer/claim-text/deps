@@ -1,0 +1,8 @@
+=
+clojure.core/nth
+name
+str
+vs.cost.infer/lf-text
+vs.macros/case-core
+vs.macros/defn-core
+vs.macros/or-core

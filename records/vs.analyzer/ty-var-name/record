@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/ty-var-name
+source src/vs/analyzer.vs
+span sha256:ab13318e8061c51ed1b4df6bdd7eee44066cb61865f9335f2bf83f45d02d47da 61
+module fn fn.wasm sha256:dfeffe0124b87a7fc8aab21d2e3d3b149b4f34f36bcc438944366f57b94c8ca6 518 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "op"
+leaf fn 2 "var"
+leaf fn 3 "values-equal"
+leaf fn 4 "name"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "name"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-var-name" ["n"] [1 :if [2 :any "no-axiom ="] [3 :any "op interop-prop"] [4 :const nil]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

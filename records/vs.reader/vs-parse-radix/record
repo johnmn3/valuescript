@@ -2,13 +2,21 @@ vs-record 1
 name vs.reader/vs-parse-radix
 source src/vs/reader.vs
 span sha256:7d73db7c7efc4635f7585ce071cf9a3e39aba3a73a770dd3be2e96195bdc6f2a 478
-module fn fn.wasm sha256:6a6a6bed8c04306ae94b8c1783189b94c2b2af90beeb0c6425c44ad7529a9792 1226 kind=1
+module fn fn.wasm sha256:46e007410b34d21eeb81b4f9c0a7f195ba37456dda7f8a71edcc34280700a73c 1369 kind=1
 leaf fn 0 "toLowerCase"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "length"
 leaf fn 3 "charCodeAt"
 leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 [:any [:interop "charCodeAt"]] t4] [:Arith :mul t2 t1 t3] [:Join :double t4 t2]] [:fn [[t0 t1] t2]]]
+typed 0 any,long>long fn$t0
+typed 1 any,double>double fn$t1
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/vs-parse-radix" ["s" "radix"] [1 :let "ls" [2 :any "op interop"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :const :other]]] [6 :if [7 :any "no-axiom <"] [8 :let "c" [9 :any "op interop"] [10 :let "d" [11 :if [12 :let "and__0" [13 :any "no-axiom >="] [14 :if [15 :var "and__0"] [16 :any "no-axiom <="] [17 :var "and__0"]]] [18 :any "no-axiom -"] [19 :if [20 :let "and__0'1" [21 :any "no-axiom >="] [22 :if [23 :var "and__0'1"] [24 :any "no-axiom <="] [25 :var "and__0'1"]]] [26 :any "no-axiom +"] [27 :const 999]]] [28 :if [29 :any "no-axiom <"] [30 :recur [31 :any "no-axiom +"] [32 :any "no-axiom +"]] [33 :var "acc"]]]] [34 :var "acc"]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

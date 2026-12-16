@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/shutdown?
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:be764cce4ad4deb834b9d644dcea835bcbc55a753f382ea8d385e226f9e52acd 35
-module meta meta.wasm sha256:5e28ae2c062939f544164cf197a545407186f854730aef1a364b4e70d8bac3fa 725 kind=0
+module meta meta.wasm sha256:433a9bc04985cfe03e1cb4d2d20aaba3778fe394744bdca4810933c5b1ffce9b 742 kind=0
 module fn fn.wasm sha256:cd51e956032c812a4d628afa8ce95e0216104dd8efd6f701ce9155cecaebf1bb 499 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/shutdown?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,11 +14,16 @@ leaf meta 6 "\x01shutdown?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01p"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/IExecutor--vs-t--shutdown?"
 leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.thread.pool/-shutdown?
+type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.thread.pool/IExecutor"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/shutdown?" ["p"] [1 :call "eve.thread.pool/-shutdown?" [2 :var "p"]]]
+cost none :callee 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

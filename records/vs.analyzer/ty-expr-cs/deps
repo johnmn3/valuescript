@@ -1,0 +1,8 @@
+vs.analyzer/ty-gen
+vs.analyzer/ty-pend
+vs.analyzer/ty-set-preds!
+vs.analyzer/ty-solve!
+vs.analyzer/ty-vmap
+vs.analyzer/ty-zonk
+vs.core/rt-kvmap-own
+vs.macros/defn-core

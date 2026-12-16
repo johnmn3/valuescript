@@ -3,9 +3,14 @@ name eve.thread.pool/-schedule
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:6c3da6d957bce9a298acc7e735afbcbfdffb5629c9581f84d8830b8600e3ccf5 138
 order 1000000
-module fn fn.wasm sha256:ff33b56920c86a99fdbc1bcf80a254f070bdc43c94e62e9b0d70c2f8c4c322d2 723 kind=1 arity=70
+module fn fn.wasm sha256:530b0c0fd7d57abba7d089d3b301d7b109db46fc39811b3c7e73d35c9e915089 737 kind=1 arity=70
 leaf fn 0 "eve.thread.pool/IScheduled--vs-t--schedule"
 leaf fn 1 "vs.core/rt-ptc-fn"
-leaf fn 2 "apply"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/-schedule" ["this" "a1__" "a2__" "a3__" "a4__" "a5__"] [1 :any "op call"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

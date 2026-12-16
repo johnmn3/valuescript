@@ -1,0 +1,6 @@
+not
+string?
+vs.cost.infer/num-type?
+vs.cost.infer/s-starts?
+vs.macros/and-core
+vs.macros/defn-core

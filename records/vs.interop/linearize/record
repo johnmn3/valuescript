@@ -2,26 +2,30 @@ vs-record 1
 name vs.interop/linearize
 source src/vs/interop.vs
 span sha256:6f07c626afff88caec6d47a6f2b06f8581947021b21d251f159efb51c2dffc85 243
-order 1000000
-module fn fn.wasm sha256:2191743dcff7a4b66973f0cd67088a9c64c1681cb9a8294b6bc8509afc66b6f7 1478 kind=1 arity=65
+module fn fn.wasm sha256:7ff02969e348a3a787fccc1b45ab299649670275a63f018d23fff96f2b79cfef 1502 kind=1 arity=65
 leaf fn 0 "vs.interop/-chains"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "get"
-leaf fn 4 "vs.core/rt-setof-own"
-leaf fn 5 "empty?"
-leaf fn 6 "first"
-leaf fn 7 "contains?"
-leaf fn 8 "rest"
-leaf fn 9 "vec"
-leaf fn 10 "vs.interop/direct-supers"
-leaf fn 11 "concat"
-leaf fn 12 "conj"
-leaf fn 13 "vs.core/rt-supersede"
-leaf fn 14 "vs.core/rt-win-open"
-leaf fn 15 "vs.core/rt-win-q1"
-leaf fn 16 "vs.core/rt-win-q2"
-leaf fn 17 "assoc"
-leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.core/rt-setof-own"
+leaf fn 6 "empty?"
+leaf fn 7 "first"
+leaf fn 8 "contains?"
+leaf fn 9 "rest"
+leaf fn 10 "vec"
+leaf fn 11 "vs.interop/direct-supers"
+leaf fn 12 "concat"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/rt-supersede"
+leaf fn 15 "vs.core/rt-win-open"
+leaf fn 16 "vs.core/rt-win-q1"
+leaf fn 17 "vs.core/rt-win-q2"
+leaf fn 18 "assoc"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+type 1 [:all [t0 t1 t2] [[:Join [:tuple t0] [:vec [:any :ambiguous]] t1] [:Join t1 [:vec [:any :ambiguous]] t2] [:Seqable t2 [:any :ambiguous]]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.interop/linearize" ["fqcn"] [1 :let "hit" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :let "lin" [6 :call "vs.interop/linearize*" [7 :var "fqcn"]] [8 :any "op do"]] [9 :var "hit"]]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

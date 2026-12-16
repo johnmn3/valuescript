@@ -1,0 +1,22 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-sig-text
+source src/vs/jit_wasm.vs
+span sha256:5547b4b5662fffd69d3b0b7a29ce2a3986c55ddb90377afc1330ff3f0062cd96 169
+module fn fn.wasm sha256:4f4af302627e93c463ddc8845b0fffa01449e02d5be5553c5f9601c06ae7be54 459 kind=1
+module clo-e881556edf7ccaf0 clo-e881556edf7ccaf0.wasm sha256:304628279714c5d196af4999ec69d640e702660e8518d1da6940f1ae818a2fd9 463 kind=1 cid=clo-e881556edf7ccaf0 capc=0 argc=2
+leaf fn 0 "clo-e881556edf7ccaf0"
+leaf fn 1 ""
+leaf fn 2 "nth"
+leaf fn 3 "reduce"
+leaf fn 4 ">"
+leaf fn 5 "str"
+leaf clo-e881556edf7ccaf0 0 ""
+leaf clo-e881556edf7ccaf0 1 "values-equal"
+leaf clo-e881556edf7ccaf0 2 ","
+leaf clo-e881556edf7ccaf0 3 "str"
+type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-typed-sig-text" ["sig"] [1 :any "no-axiom str"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

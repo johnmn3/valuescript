@@ -2,13 +2,21 @@ vs-record 1
 name vs.jit-wasm/w5-demote-type
 source src/vs/jit_wasm.vs
 span sha256:926c4ab0558b80a7b123020606be968ee843ab1f644b1c33c7ec6bf6d2e7407f 272
-module fn fn.wasm sha256:3ec7a2c5e1f519a680a323b5a64a3f9a98aa4c73edcf361f27f47b931dade726 1340 kind=1
+module fn fn.wasm sha256:b9f2b9d9f2bd221d5f9959cddd580583600c086960e6dd873d7304e867581ee7 1486 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "vs.jit-wasm/w6-mt-host-f64"
 leaf fn 3 "vs.jit-wasm/w5-rung-type?"
 leaf fn 4 "vs.jit-wasm/w6-mt-host"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
 inline vs.jit-wasm/w5-demote?
 inline vs.jit-wasm/w5-rung-undemote?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t1 t4] [:Counted [:or :nil t0]] [:Join :long t2 t5] [:Join :long t5 t3] [:Seqable [:or :nil t0] t6]] [:fn [[[:or :nil t0] t1 t2] t3]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-demote-type" ["env" "slot" "t"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :call "vs.jit-wasm/w5-demote?" [7 :var "env"] [8 :var "slot"]] [9 :var "and__0"]]] [10 :call "vs.jit-wasm/w6-mt-host-f64"] [11 :if [12 :let "and__0'1" [13 :call "vs.jit-wasm/w5-rung-type?" [14 :var "t"]] [15 :if [16 :var "and__0'1"] [17 :let "and__1" [18 :call "vs.jit-wasm/w5-demote?" [19 :var "env"] [20 :var "slot"]] [21 :if [22 :var "and__1"] [23 :any "no-axiom not"] [24 :var "and__1"]]] [25 :var "and__0'1"]]] [26 :call "vs.jit-wasm/w6-mt-host"] [27 :var "t"]]]]
+cost none :any 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

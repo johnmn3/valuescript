@@ -2,10 +2,13 @@ vs-record 1
 name java.util.TimeZone/-days-from-civil
 source src/java/util/TimeZone.vs
 span sha256:56593b8222a11bc2bb23a01c2070dc4d14d4558bc9890b7d541ca47a3fd231a2 390
-order 1000000
 module fn fn.wasm sha256:4f34b2e29a19aa35499d1388caad56a5433432978c17a8a6521dbf07385a69ba 1805 kind=1 arity=67
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"
 leaf fn 2 "number-negative?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add t1 :long t8] [:Arith :add t3 :long t4] [:Arith :add t5 t6 t7] [:Arith :mul :long t9 t3] [:Arith :mul t10 :long t11] [:Arith :mul t12 :long t13] [:Arith :mul t14 :long t15] [:Arith :quot t12 :long t17] [:Arith :quot t16 :long t14] [:Arith :quot t4 :long t5] [:Arith :sub t0 :long t19] [:Arith :sub t1 :long t20] [:Arith :sub t14 :long t18] [:Arith :sub t16 t11 t12] [:Arith :sub t2 :long t6] [:Join t18 t14 t10] [:Join t19 t0 t16] [:Join t20 t8 t9]] [:fn [[t0 t1 t2] [:any [:arity "+" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.TimeZone/-days-from-civil" ["y" "m" "d"] [1 :let "y'1" [2 :if [3 :any "no-axiom <="] [4 :any "no-axiom -"] [5 :var "y"]] [6 :let "era" [7 :call "java.util.TimeZone/-floor-div" [8 :var "y'1"] [9 :const 400]] [10 :let "yoe" [11 :any "no-axiom -"] [12 :let "mp" [13 :if [14 :any "no-axiom >"] [15 :any "no-axiom -"] [16 :any "no-axiom +"]] [17 :let "doy" [18 :any "no-axiom +"] [19 :let "doe" [20 :any "no-axiom +"] [21 :any "no-axiom +"]]]]]]]]
+cost none :any 3
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/pointer-tag?
 source vendor/eve/src/eve/retire.cljc
 span sha256:258334ac87acb59436c27ae50304a37286c9a8b8a9c845408af5c74c94bfc83c 281
-module meta meta.wasm sha256:12e66f497fe0096fc0f8e48bb77c580773bfe9c617495d5a8777037409059477 1009 kind=0
-module fn fn.wasm sha256:5d3a3da8f5f4b0a802966ef0840e53f908a3afffb7b2ab15ccf65c9d24fd33b3 975 kind=1 arity=65
+module meta meta.wasm sha256:d189a42f73fe555bde2cead4f6bb15dc4e237d820c012ebca0e062672cd694cb 1023 kind=0
+module fn fn.wasm sha256:6eb8618a1d6e1e1e0225c3b61fc6e3d780530291b9e4841124f8c578117355b8 983 kind=1 arity=65
 leaf meta 0 "eve.retire/pointer-tag?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,16 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A tag whose EVE bytes are a pointer to a value of its own: a collection (0x10-0x13), an eve array (0x1C, 0x1D),\x0a   an obj (0x1E), an eve value array (0x1F), an eve-deftype (0x40-0xEC)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01tag"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-le"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.retire/pointer-tag?" ["tag"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom vs.core/num-le"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-le"] [7 :var "and__0"]]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :let "and__0'1" [13 :any "no-axiom vs.core/num-le"] [14 :if [15 :var "and__0'1"] [16 :any "no-axiom vs.core/num-le"] [17 :var "and__0'1"]]] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "and__0'2" [22 :any "no-axiom vs.core/num-le"] [23 :if [24 :var "and__0'2"] [25 :any "no-axiom vs.core/num-le"] [26 :var "and__0'2"]]]]]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

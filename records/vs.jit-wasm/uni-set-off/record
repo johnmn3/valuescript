@@ -5,5 +5,9 @@ span sha256:1795c925640e3a2166f03c647003166471ce0d23cd2a5af950e7e5f04617a891 45
 module fn fn.wasm sha256:e091fdee27e2dfb8ed6a3facdd725974f699825322664c27a941881b376a1965 367 kind=1
 leaf fn 0 "set"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
+type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/uni-set-off" [] [1 :call "vs.jit-wasm/wasm-intern-str" [2 :const :other]]]
+cost none :callee 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

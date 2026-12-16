@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/eo-class-of
+source src/vs/analyzer.vs
+span sha256:e0f53646a97e42458547b09134582ac70b8465d697c86ebaa63f023ba4c36232 547
+module fn fn.wasm sha256:6e98127bce5b45cb3cba857464331e353119b27aa3a4933b557ce0016ac7486d 2379 kind=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "nth"
+leaf fn 3 "scalar"
+leaf fn 4 ""
+leaf fn 5 "vs.analyzer/eo-rk"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer/eo-rm"
+leaf fn 9 "shared"
+leaf fn 10 "vs.analyzer/eo-rf"
+leaf fn 11 "local"
+leaf fn 12 "vs.analyzer/eo-rch"
+leaf fn 13 "read-sink"
+inline vs.analyzer/eo-all-scalar?
+inline vs.analyzer/eo-child-flag?
+inline vs.analyzer/eo-has?
+inline vs.analyzer/eo-whole?
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :long]] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-class-of" ["v"] [1 :if [2 :call "vs.analyzer/eo-all-scalar?" [3 :var "v"]] [4 :const :other] [5 :if [6 :any "no-axiom ="] [7 :let "a" [8 :any "no-axiom nth"] [9 :let "r" [10 :any "no-axiom nth"] [11 :if [12 :if [13 :call "vs.analyzer/eo-whole?" [14 :var "a"]] [15 :any "no-axiom ="] [16 :const :other]] [17 :if [18 :any "no-axiom <"] [19 :const :other] [20 :if [21 :call "vs.analyzer/eo-has?" [22 :any "no-axiom nth"] [23 :const 75]] [24 :const :other] [25 :if [26 :call "vs.analyzer/eo-child-flag?" [27 :var "r"] [28 :const 66]] [29 :const :other] [30 :const :other]]]] [31 :const :other]]]] [32 :const :other]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/tag-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:71f2495d89ec83c05302439833fec93b6e582a86a42e6a046125e45fe8716c3f 64
-module meta meta.wasm sha256:d9b03960ec5d07ecb3e29340c023387f5b4477aad12e1ca2698321acfedbea7d 964 kind=0
-module fn fn.wasm sha256:af59adf2f95f558c80735ad772a6fb6300f3e3dc75bd472a08b7029033147e33 1537 kind=1 arity=66
+module meta meta.wasm sha256:6eab0788fd00e07c1e49ffae34dd79ed058a5959ef4b7c4445482bc86462231d 958 kind=0
+module fn fn.wasm sha256:16e46ae7bd0d507eaf782de104a71774bbc7447ce6f3c6cd642414c03986d892 1545 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/tag-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,5 +33,9 @@ leaf fn 5 "binary-ubyte"
 leaf fn 6 "vs.core/num-ulong"
 leaf fn 7 "vs.core/num-long"
 inline eve.flat-io/u8
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/tag-at" ["ctx" "off"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

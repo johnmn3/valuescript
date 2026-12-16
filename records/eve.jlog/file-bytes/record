@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/file-bytes
 source vendor/eve/src/eve/jlog.cljc
 span sha256:cf0d02bb1703566e0a66a2757bfd65569e84a4ff3c4663d67e63f7bb5aa039da 132
-module meta meta.wasm sha256:9c055bba60fe0331cc44a4da0b13cb77554a61b8d610492ca5eeff8afdbd41d8 839 kind=0
-module fn fn.wasm sha256:d05d5c36f5b4efc83080310e56c516fd4f46b92cdeb5e4b624ff2bf24ebcf43f 1317 kind=1 arity=66
+module meta meta.wasm sha256:d8a541b908aaa6c52febce6c562ca981b62bc231fd777a76fb04cc80434966e2 848 kind=0
+module fn fn.wasm sha256:1d7c6a3b124a5e918ba1365c023b054881cac7cf7fb92b55a9b837fc2d100e30 1036 kind=1 arity=66
 leaf meta 0 "eve.jlog/file-bytes"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -17,17 +17,22 @@ leaf meta 9 "The .jlog file's size for N slots per stripe and S stripes."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01n"
 leaf meta 12 "\x01s"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/STATE_BASE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/num-mul"
 leaf fn 6 "eve.jlog/SLOT_BYTES"
 inline eve.jlog/data-offset
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:arity "vs.core/num-mul" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/file-bytes" ["n" "s"] [1 :op "+" ["raw" "raw"] [2 :call "eve.jlog/data-offset" [3 :var "n"] [4 :var "s"]] [5 :op "*" ["raw" "raw" "raw"] [6 :var "s"] [7 :var "n"] [8 :any "op var"]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

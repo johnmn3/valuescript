@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/values-view?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:336ff7752eef6398c08d1067117ff99c8c4a727605eebafb90704cfe76abbcdf 240
-module meta meta.wasm sha256:bd5434f8feb5bb45d112f78e029ba256c68c2b0b0a8da46711474e68d1d6d2be 985 kind=0
+module meta meta.wasm sha256:9423ca8b3904977e61cb4cb7652b2de9c9454044bb64b9a5989bac9a8c7e54dd 999 kind=0
 module fn fn.wasm sha256:5dcd2c1071af5d2dafda2348e7ea867c01124fd5849690c1818fff67763b36a3 533 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/values-view?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,12 +16,17 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "x is a built-in collection's view over the values given. A store writes\x0a   one as the persistent kind of those values; it is never embedded as flat\x0a   bytes (it carries none of its own)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/values-view-pred"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
+type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/values-view?" ["x"] [1 :any "op call"]]
+cost none :any 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

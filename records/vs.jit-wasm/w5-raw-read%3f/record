@@ -34,5 +34,9 @@ inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-arr-local?
 inline vs.jit-wasm/w5-f3j?
 inline vs.jit-wasm/w5-rung-frame?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-raw-read?" ["mb" "node" "env"] [1 :if [2 :any "no-axiom <"] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :let "and__0" [7 :call "vs.jit-wasm/w5-f3j?"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :call "vs.jit-wasm/uni-flag" [12 :var "mb"]] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :any "no-axiom not"] [17 :if [18 :var "and__2"] [19 :let "and__3" [20 :any "no-axiom ="] [21 :if [22 :var "and__3"] [23 :let "and__4" [24 :call "vs.jit-wasm/w5-aget-name?" [25 :call "vs.jit-wasm/uni-callee-name" [26 :var "node"]]] [27 :if [28 :var "and__4"] [29 :let "and__5" [30 :any "no-axiom >="] [31 :if [32 :var "and__5"] [33 :let "and__6" [34 :call "vs.jit-wasm/w5-arr-local?" [35 :var "mb"] [36 :call "vs.jit-wasm/call-arg" [37 :var "node"] [38 :const 0]] [39 :var "env"]] [40 :if [41 :var "and__6"] [42 :any "no-axiom ="] [43 :var "and__6"]]] [44 :var "and__5"]]] [45 :var "and__4"]]] [46 :var "and__3"]]] [47 :var "and__2"]]] [48 :var "and__1"]]] [49 :var "and__0"]]] [50 :const :other]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

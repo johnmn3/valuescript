@@ -2,7 +2,6 @@ vs-record 1
 name vs.base.bin/unhex
 source src/vs/base/bin.vs
 span sha256:9b0af82dae690a133736d1ec4d394adc908b5b9ac742269370548c8c8f111976 306
-order 1000000
 module fn fn.wasm sha256:3a779441ad94d6868394e93e94b5009d333ff286005c357c77e7aeac4e91629f 2380 kind=1 arity=65
 leaf fn 0 "length"
 leaf fn 1 "quot"
@@ -16,6 +15,10 @@ leaf fn 8 "binary"
 leaf fn 9 "lookup-value"
 leaf fn 10 "persistent!"
 leaf fn 11 "apply"
+type 1 [:all [t0] [] [:fn [[t0] [:any :apply-unknown]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.base.bin/unhex" ["h"] [1 :let "n" [2 :any "no-axiom quot"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :any "no-axiom transient"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom inc"] [10 :any "no-axiom conj!"]] [11 :any "no-axiom apply"]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

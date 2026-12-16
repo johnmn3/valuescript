@@ -2,9 +2,9 @@ vs-record 1
 name eve.thread.pool/schedule!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:28445d5e5f19c4aecda1e911f672dfe6ffcf17e7e25047d8b05928647258996b 220
-module meta meta.wasm sha256:d34d68edcc52f061775b92acf8121958b89e918e3900bf20274365356fe84989 943 kind=0
+module meta meta.wasm sha256:b1cb2906f8e652bf05c14f48c87eb784127e5eb8e2569c9b1d1b02ac2cffaf8e 935 kind=0
 module fn fn.wasm sha256:d123feac319c237ba20e17d62536b9bd4e0b03e0a6b0764c9795ea4f71776282 522 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:11b29b1de811a30d237c78270545f0fea77385e9575e3bac149979a3746363fd 912 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:e96795c2e644600506dfa21e636cb3cb2aef88666725c12c84f320fdcb72cf22 924 kind=1 arity=68
 leaf meta 0 "eve.thread.pool/schedule!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,19 +19,25 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
 leaf meta 12 "\x01f"
 leaf meta 13 "\x01delay-ms"
-leaf meta 14 "\x01args"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x01args"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/schedule!"
 leaf fn.1 0 "System/currentTimeMillis"
 leaf fn.1 1 "vs.core/num-add"
 leaf fn.1 2 "eve.thread.pool/IScheduled--vs-t--schedule"
 leaf fn.1 3 "vs.core/rt-ptc-fn"
 leaf fn.1 4 "\x02:once"
-leaf fn.1 5 "apply"
+leaf fn.1 5 "vs.core/rt-vec-lit"
+leaf fn.1 6 "apply"
 inline eve.thread.cell/now
 inline eve.thread.pool/-schedule
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t2 t7] [:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t6 t8]] [:fn [[t0 t1 t2] [:any :call-any]] [[t3 t4 t5 t6] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/schedule!" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

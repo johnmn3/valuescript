@@ -7,7 +7,7 @@ module value value.wasm sha256:79245d6c1606cf8dc2cfbf4d5814b0a99bd61ccfa479d11c0
 module meta meta.wasm sha256:44cf380cd678f757268d48fde0867ece2f07a54833a67954818e6cc4ab3cee73 513 kind=0
 module meta.1 meta.1.wasm sha256:45298fe41a4ef3944d6f40409f06530e950f95285d00915af845130f862dc2e2 610 kind=0
 module meta.2 meta.2.wasm sha256:d049da7de71b888acdf0059a1c58e932daf55c5eec36a875d7f68d9a541e032c 570 kind=0
-module meta.3 meta.3.wasm sha256:c9cd4a17f7b1a541d1129369132a83fcb0b920ba14e13356057a8b4c6ca6242f 736 kind=0
+module meta.3 meta.3.wasm sha256:c2930599c771e3ad447de371d6f9d02754baae084564dbb5e5cd06532e5940c9 753 kind=0
 leaf value 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -33,8 +33,13 @@ leaf meta.3 6 "\x01-obj-array-parts"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

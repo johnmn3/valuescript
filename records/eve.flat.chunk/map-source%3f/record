@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/map-source?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
-order 1000000
-module fn fn.wasm sha256:20881cf5d7b56745189fd6dff3d41a454064fd53dfe4ae736993cc4ed8befb41 5597 kind=1 arity=65
+order 1
+module fn fn.wasm sha256:815cb0b729cdd2d5bf81ea7c083a0e047e9b85709da9c58f6cc8649032036287 5732 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IMapSource"
 leaf fn 1 "vs.core/prog-h-type-object"
 leaf fn 2 "map?"
@@ -35,21 +35,29 @@ leaf fn 27 "vs.core/rt-kvmap-own"
 leaf fn 28 "getName"
 leaf fn 29 "vs.interop/invoke"
 leaf fn 30 "vs.core/rt-map?"
-leaf fn 31 "startsWith"
-leaf fn 32 "clojure.lang."
-leaf fn 33 "lookup-value"
-leaf fn 34 "\x02:map-source"
-leaf fn 35 "eve.flat.chunk/class-answers"
-leaf fn 36 "deref"
-leaf fn 37 "\x02:eve.flat.chunk/none"
-leaf fn 38 "identical?"
-leaf fn 39 "satisfies?"
-leaf fn 40 "boolean"
-leaf fn 41 "vs.core/rt-win-open"
-leaf fn 42 "vs.core/rt-win-q1"
-leaf fn 43 "vs.core/rt-win-q2"
-leaf fn 44 "assoc"
-leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 31 "vs.core/rt-get-door"
+leaf fn 32 "vs.core/prog--get--2"
+leaf fn 33 "startsWith"
+leaf fn 34 "clojure.lang."
+leaf fn 35 "lookup-value"
+leaf fn 36 "\x02:map-source"
+leaf fn 37 "vs.core/rt-vec-lit"
+leaf fn 38 "eve.flat.chunk/class-answers"
+leaf fn 39 "deref"
+leaf fn 40 "\x02:eve.flat.chunk/none"
+leaf fn 41 "vs.core/prog--get--3"
+leaf fn 42 "identical?"
+leaf fn 43 "satisfies?"
+leaf fn 44 "boolean"
+leaf fn 45 "vs.core/rt-win-open"
+leaf fn 46 "vs.core/rt-win-q1"
+leaf fn 47 "vs.core/rt-win-q2"
+leaf fn 48 "assoc"
+leaf fn 49 "vs.core/prog-h-state-swap-stmt4"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/map-source?" ["x"] [1 :let "or__0" [2 :call "vs.interop/instance-of?" [3 :any "no-axiom vs.core/prog-h-type-object"] [4 :var "x"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "and__0" [9 :any "no-axiom not"] [10 :if [11 :var "and__0"] [12 :call "eve.flat.chunk/class-satisfies?" [13 :const :other] [14 :any "op var"] [15 :var "x"]] [16 :var "and__0"]]]]]]
+cost none :any 3
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

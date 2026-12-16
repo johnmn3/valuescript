@@ -2,24 +2,9 @@ vs-record 1
 name eve.flat.chunk/__form19
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c999931ea46e15291c981de89969129911e7b0851f5b56ea80bec657fec333fa 267
-module meta meta.wasm sha256:33fbc5e97395b995f7ccf4524cc9dbc63f8e7dc6d0fc8b02d28e91fa7168a472 884 kind=0
+module meta meta.wasm sha256:51a4af892cd7fa8989b68d89ae070eee6314793ef9ce49beb23acbdebc2f2d58 483 kind=0
 leaf meta 0 "eve.flat.chunk/i64-delta"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01i64-delta"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A narrowed cell's stored delta, v - base."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "\x01base"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

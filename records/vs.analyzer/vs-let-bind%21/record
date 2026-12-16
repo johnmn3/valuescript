@@ -8,5 +8,9 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
 leaf fn 4 "vs.analyzer/vs-let-bind0!"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/sc-loop-child"]] [:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.analyzer/reader-accum-new"]] :string] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-let-bind!" ["bindings" "scope" "nsc" "opts" "acc" "btype"] [1 :let "t" [2 :any "no-axiom deref"] [3 :let "_" [4 :any "no-axiom reset!"] [5 :let "r" [6 :call "vs.analyzer/vs-let-bind0!" [7 :var "bindings"] [8 :var "scope"] [9 :var "nsc"] [10 :var "opts"] [11 :var "acc"] [12 :var "btype"]] [13 :any "op do"]]]]]
+cost none :any 2
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

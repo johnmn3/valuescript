@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/bin-at
 source vendor/eve/src/eve/map.cljc
 span sha256:3abd5ba1a0d799e634dd6671e672464e79e76a31814149cda4cdec60cd1058f0 496
-module meta meta.wasm sha256:f1b00fb848e99e87f1b21ccb2ef666a70028a5f6ea7256df7d51185bad9bad3a 824 kind=0
-module fn fn.wasm sha256:394cc8d1de58fe3eaf3a727cb8ffd67122508e8aff0d6b23ba287282cac29025 3701 kind=1 arity=68
+module meta meta.wasm sha256:9b1d3c8f701a8ed54f0c7297cf1eec7ba65c7f06375fa805b3b2695f46358acf 829 kind=0
+module fn fn.wasm sha256:15eb975a488e4a2ce3623ceaae4778fdf63adce64eccf6bfeaa8869cc0284832 3061 kind=1 arity=68
 leaf meta 0 "eve.map/bin-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,24 +17,29 @@ leaf meta 9 "\x01sio"
 leaf meta 10 "\x01off"
 leaf meta 11 "\x01field-off"
 leaf meta 12 "\x01vl"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-ge"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "eve.deftype-proto.alloc/node-u8"
-leaf fn 4 "=="
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "eve.bin/Bin--vs-shape"
-leaf fn 9 "lookup-value"
-leaf fn 10 "\x02:vs-lay-1414753326"
-leaf fn 11 "vs.core/rt-struct-alloc-t"
-leaf fn 12 "vs.core/rt-struct-set-mut"
+leaf fn 2 "eve.deftype-proto.alloc/node-u8"
+leaf fn 3 "=="
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "eve.bin/Bin--vs-shape"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:vs-lay-1414753326"
+leaf fn 9 "vs.core/rt-struct-alloc-t"
+leaf fn 10 "vs.core/rt-struct-set-mut"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-inc"
 inline eve.bin/slab-view
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 :long t4] [:Join t4 t5 t5] [:Num t5]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/bin-at" ["sio" "off" "field-off" "vl"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-ge"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom =="] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom =="] [12 :if [13 :var "and__2"] [14 :any "no-axiom =="] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :loop [["i" [19 :op "+" ["raw" "raw"] [20 :var "field-off"] [21 :const 3]]] ["v" [22 :const 0]] ["sh" [23 :const 0]]] [24 :let "x" [25 :call "eve.deftype-proto.alloc/node-u8" [26 :var "sio"] [27 :var "off"] [28 :var "i"]] [29 :let "v'1" [30 :op "bit-or" ["raw" "raw"] [31 :var "v"] [32 :any "no-axiom vs.core/num-shl"]] [33 :if [34 :op "<" ["raw" "raw"] [35 :var "x"] [36 :const 128]] [37 :call "eve.bin/slab-view" [38 :var "sio"] [39 :var "off"] [40 :op "inc" ["box"] [41 :var "i"]] [42 :var "v'1"]] [43 :recur [44 :op "inc" ["raw"] [45 :var "i"]] [46 :var "v'1"] [47 :op "+" ["raw" "raw"] [48 :var "sh"] [49 :const 7]]]]]]] [50 :const nil]]]
+cost none :any 3
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

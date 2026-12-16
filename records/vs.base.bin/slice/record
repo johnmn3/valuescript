@@ -2,12 +2,15 @@ vs-record 1
 name vs.base.bin/slice
 source src/vs/base/bin.vs
 span sha256:85214d530350b1243b83de8de36621c8c59399517f4d10a4d97d757ab0e03969 317
-order 1000000
 module fn fn.wasm sha256:c37a69f0648afe1f4e9b0c1dd4b94d83ebfab6ca2dc0950031c96f1e6fa21b20 673 kind=1 arity=67
 leaf fn 0 "vs.base.bin/bin"
 leaf fn 1 "count"
 leaf fn 2 "min"
 leaf fn 3 "binary"
 leaf fn 4 "vs.core/rt-bin-sub"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :min t2 :long t3] [:Seqable t0 :long]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "binary"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.base.bin/slice" ["b" "from" "to"] [1 :let "b'1" [2 :call "vs.base.bin/bin" [3 :var "b"]] [4 :let "to'1" [5 :any "no-axiom min"] [6 :if [7 :any "no-axiom <="] [8 :any "no-axiom binary"] [9 :any "no-axiom vs.core/rt-bin-sub"]]]]]
+cost none :callee 2
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

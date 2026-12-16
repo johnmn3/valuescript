@@ -2,8 +2,8 @@ vs-record 1
 name eve.type-readers/register!
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:6a230f074a333ecb3cc893216e0e09f55ad2b8eabc41f1ccb7f7cbe953d6fe33 2182
-module meta meta.wasm sha256:9b54380d0147d1e6bdc1446bd0f13e8d41f1dff7c9a1d089f75067b8bc2e7b22 1071 kind=0
-module fn fn.wasm sha256:740b40f34aaae56ce19a8a9c2123bbfec921fc86c506a2c4dbe0fe3e110e8cc2 1056 kind=1 arity=68
+module meta meta.wasm sha256:4bb62af093ee8726c2f732897dd8d2b78d361810804810d0b89e59522bbbe304 1073 kind=0
+module fn fn.wasm sha256:9d8280ac3dbe0019a402effdb78cfe5e1d3dc3475ad48bfe047d8c89807d0e91 1042 kind=1 arity=68
 leaf meta 0 "eve.type-readers/register!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,10 +19,11 @@ leaf meta 11 "\x01type-key"
 leaf meta 12 "\x01tag"
 leaf meta 13 "\x01read-fn"
 leaf meta 14 "\x01print-info"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:type-key"
 leaf fn 1 "\x02:type-io"
 leaf fn 2 "\x02:tag"
@@ -38,5 +39,9 @@ leaf fn 11 "lookup-value"
 leaf fn 12 "alter-var-root"
 leaf fn 13 "\x01default-data-readers"
 leaf fn 14 "resolve"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.type-readers/register!" ["type-key" "tag" "read-fn" "print-info"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

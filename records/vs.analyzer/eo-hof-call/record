@@ -1,0 +1,48 @@
+vs-record 1
+name vs.analyzer/eo-hof-call
+source src/vs/analyzer.vs
+span sha256:51aeff4294ca5f0eed23a0258aca0194c0bccd97b06a940d4e00a1cb5fd6da6f 1270
+module fn fn.wasm sha256:9511d598f994e7c6d9e03de3461722edb0a3ebd32c02b84cddb7d357817dd064 4324 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/eo-hof-kind"
+leaf fn 3 "vs.analyzer/eo-site"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.analyzer/eo-sites"
+leaf fn 7 "reset!"
+leaf fn 8 "count"
+leaf fn 9 "nth"
+leaf fn 10 "vs.analyzer/eo-root-make!"
+leaf fn 11 "conj"
+leaf fn 12 "vs.analyzer/eo-hof-fn-at?"
+leaf fn 13 "js-nth"
+leaf fn 14 "vs.analyzer/eo-walk"
+leaf fn 15 "vs.analyzer/eo-none"
+leaf fn 16 "vs.analyzer/eo-join"
+leaf fn 17 "?"
+leaf fn 18 "vs.analyzer/eo-ext"
+leaf fn 19 "identity"
+leaf fn 20 "iterate"
+leaf fn 21 "reductions"
+leaf fn 22 ""
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 "*"
+leaf fn 25 "vs.analyzer/eo-lab"
+leaf fn 26 "vs.analyzer/eo-fate!"
+leaf fn 27 "vs.analyzer/eo-hold-parts!"
+leaf fn 28 "vs.analyzer/eo-hold!"
+leaf fn 29 "vs.analyzer/eo-fnarg!"
+leaf fn 30 "vs.analyzer/eo-scalar"
+inline vs.analyzer/eo-all-of
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-of
+inline vs.analyzer/eo-parts-of
+inline vs.analyzer/eo-site-root!
+type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:or :nil :string] :long [:any :ambiguous]] [:tuple [:tuple :long :long :string]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-hof-call" ["f" "nm" "c" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "k" [4 :if [5 :any "no-axiom ="] [6 :const 1] [7 :call "vs.analyzer/eo-hof-kind" [8 :var "nm"]]] [9 :let "r" [10 :call "vs.analyzer/eo-site-root!" [11 :if [12 :any "no-axiom ="] [13 :const 3] [14 :const 1]]] [15 :let "data" [16 :loop [["i" [17 :const 1]] ["out" [18 :op "vector" []]]] [19 :if [20 :any "no-axiom <"] [21 :recur [22 :any "no-axiom +"] [23 :if [24 :call "vs.analyzer/eo-hof-fn-at?" [25 :var "nm"] [26 :var "i"] [27 :var "n"]] [28 :var "out"] [29 :any "conj-receiver"]]] [30 :var "out"]]] [31 :let "all" [32 :if [33 :any "no-axiom ="] [34 :call "vs.analyzer/eo-all-of" [35 :var "data"]] [36 :if [37 :let "or__0" [38 :any "no-axiom ="] [39 :if [40 :var "or__0"] [41 :var "or__0"] [42 :let "or__1" [43 :any "no-axiom ="] [44 :if [45 :var "or__1"] [46 :var "or__1"] [47 :any "no-axiom ="]]]]] [48 :call "vs.analyzer/eo-join" [49 :call "vs.analyzer/eo-all-of" [50 :var "data"]] [51 :call "vs.analyzer/eo-of" [52 :var "r"]]] [53 :call "vs.analyzer/eo-parts-of" [54 :var "data"]]]] [55 :any "op do"]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

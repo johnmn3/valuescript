@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/ty-dump-rows
+source src/vs/analyzer.vs
+span sha256:5c8b776d97d53168f00727ec5140ce9627086d588603812bcaad170c5256f58f 444
+module fn fn.wasm sha256:e2cb7c62832d81c3f4948e613e14da1feb667706fe422088161dfd85e11c481a 661 kind=1
+module clo-79beadb176a055d7 clo-79beadb176a055d7.wasm sha256:dc0ab8e299bb5e8d8eb6c178aeb285f49f6e2993c080df47df0f99d8aff4c806 665 kind=1 cid=clo-79beadb176a055d7 capc=1 argc=2
+leaf fn 0 "vs.analyzer/ty-env"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "identity"
+leaf fn 4 "clo-79beadb176a055d7"
+leaf fn 5 "vs.analyzer/ty-order"
+leaf fn 6 "reduce"
+leaf fn 7 "vs.analyzer/ty-str-lt"
+leaf fn 8 "make-fn-value"
+leaf fn 9 "vs.analyzer/ty-msort"
+leaf fn 10 "vs.analyzer/cost-dump-onto"
+leaf clo-79beadb176a055d7 0 "get"
+leaf clo-79beadb176a055d7 1 "some?"
+leaf clo-79beadb176a055d7 2 "\x02:src"
+leaf clo-79beadb176a055d7 3 "\x02:session"
+leaf clo-79beadb176a055d7 4 "values-equal"
+leaf clo-79beadb176a055d7 5 " "
+leaf clo-79beadb176a055d7 6 "\x02:text"
+leaf clo-79beadb176a055d7 7 "str"
+leaf clo-79beadb176a055d7 8 "conj"
+inline vs.analyzer/ty-sort-texts
+type 1 [:fn [[] [:or [:tuple [:any [:no-instance :Seqable "[:tuple]"]] [:any [:no-instance :Seqable "[:tuple]"]]] [:tuple [:any [:no-instance :Seqable "[:tuple]"]]] [:tuple] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-dump-rows" [] [1 :let "env" [2 :any "no-axiom deref"] [3 :call "vs.analyzer/cost-dump-onto" [4 :call "vs.analyzer/ty-sort-texts" [5 :any "no-axiom reduce"]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

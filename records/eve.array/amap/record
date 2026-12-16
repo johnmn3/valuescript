@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/amap
 source vendor/eve/src/eve/array.cljc
 span sha256:ebca56a5250bd232825c39b6d1201635b152499f7f072cca35be66629bece316 371
-module meta meta.wasm sha256:da4c17d6ca9036756b4ed881f4479a28084ce70183e2789932b119d2b9567fec 1000 kind=0
-module fn fn.wasm sha256:57ddbac89aea0bb33e52ed5c7f97c83d9ce61c76a6630c3ed26d01b6379b0e0f 4397 kind=1 arity=66
+module meta meta.wasm sha256:e776e325b3703b4a86653c8b8959712aaa5c6a629b2689aea5fb80a84c0ff791 1014 kind=0
+module fn fn.wasm sha256:cb0c256d2474e4ad1a68bfd0057474faf8e6653cb1cd6488b8f6756d24d2c6a1 6239 kind=1 arity=66
 leaf meta 0 "eve.array/amap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,31 +21,32 @@ leaf meta 13 "\x01EveArray"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01f"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 3 "vs.core/num-int"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "\x02:uint8"
-leaf fn 6 "\x02:int8"
-leaf fn 7 "\x02:uint8-clamped"
-leaf fn 8 "\x02:int16"
-leaf fn 9 "\x02:uint16"
-leaf fn 10 "\x02:int32"
-leaf fn 11 "\x02:uint32"
-leaf fn 12 "\x02:float32"
-leaf fn 13 "\x02:float64"
-leaf fn 14 "java.lang.IllegalArgumentException"
-leaf fn 15 "No matching clause: "
-leaf fn 16 "str"
-leaf fn 17 "vs.core/prog-h-throwable"
-leaf fn 18 "throw-error"
-leaf fn 19 "eve.array/eve-array"
-leaf fn 20 "vs.core/rt-lng-bits"
-leaf fn 21 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:uint8"
+leaf fn 7 "\x02:int8"
+leaf fn 8 "\x02:uint8-clamped"
+leaf fn 9 "\x02:int16"
+leaf fn 10 "\x02:uint16"
+leaf fn 11 "\x02:int32"
+leaf fn 12 "\x02:uint32"
+leaf fn 13 "\x02:float32"
+leaf fn 14 "\x02:float64"
+leaf fn 15 "java.lang.IllegalArgumentException"
+leaf fn 16 "No matching clause: "
+leaf fn 17 "vs.core/rt-str2-door"
+leaf fn 18 "vs.core/prog--str--2"
+leaf fn 19 "vs.core/prog-h-throwable"
+leaf fn 20 "throw-error"
+leaf fn 21 "eve.array/eve-array"
 leaf fn 22 "vs.core/num-ge"
 leaf fn 23 "Index out of bounds: "
 leaf fn 24 "cons"
@@ -58,11 +59,15 @@ leaf fn 30 "eve.array/IEveArray--vs-t--aget"
 leaf fn 31 "vs.core/rt-ptc-call2"
 leaf fn 32 "eve.array/IEveArray--vs-t--aset!"
 leaf fn 33 "vs.core/rt-ptc-call3"
-leaf fn 34 "vs.core/num-inc"
+leaf fn 34 "vs.core/num-lt"
 inline eve.array/-subtype
 inline eve.array/aget
 inline eve.array/aset!
 inline eve.array/subtype->type-kw
 inline eve.core/count
+type 1 [:all [t0 t1] [] [:fn [[t0 [:fn [[[:or :nil :string] [:any [:open-protocol "eve.array/IEveArray"]]] t1]]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/amap" ["arr" "f"] [1 :let "len" [2 :call "eve.core/count" [3 :var "arr"]] [4 :let "type-kw" [5 :call "eve.array/subtype->type-kw" [6 :call "eve.array/-subtype" [7 :var "arr"]]] [8 :let "result" [9 :call "eve.array/eve-array" [10 :var "type-kw"] [11 :var "len"]] [12 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

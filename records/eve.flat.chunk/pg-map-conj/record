@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/pg-map-conj
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:968a838bc46e23ea6cf6671b2fb06b97f3e4f8ea6e88e045699bcad65c530fbd 358
-module meta meta.wasm sha256:bb91db0b7942d4b16d8cd1b88c4a430ebb41226fe42ebbff219f8982e56e3ee7 954 kind=0
-module fn fn.wasm sha256:384135cf0b63a5fb76ffe5c12c789a6786193aed238fad59c7c00f909166ab32 1082 kind=1 arity=66
+module meta meta.wasm sha256:a00a516b5f909351a9c2c3dba6487268da3b0c92039f30d1c17c991985575370 964 kind=0
+module fn fn.wasm sha256:91d28fb406c311b39c2858996b0a0070d78434fe7b1f6c2820c86af90c2984e6 1186 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/pg-map-conj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,20 +17,26 @@ leaf meta 9 "conj onto a map handle, the proxy's cons shape: an entry or\x0a   t
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01h"
 leaf meta 12 "\x01o"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vector?"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "=="
 leaf fn 3 "eve.flat.chunk/assoc-flat"
 leaf fn 4 "lookup-value"
-leaf fn 5 "nth"
-leaf fn 6 "map?"
-leaf fn 7 "clo-449ade7a79ba7c72"
-leaf fn 8 "reduce"
-leaf fn 9 "clo-892e85367653250b"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "map?"
+leaf fn 8 "clo-449ade7a79ba7c72"
+leaf fn 9 "reduce"
+leaf fn 10 "clo-d0ae977998c3ea1d"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/pg-map-conj" ["h" "o"] [1 :if [2 :let "and__0" [3 :any "no-axiom vector?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom =="] [7 :var "and__0"]]] [8 :call "eve.flat.chunk/assoc-flat" [9 :var "h"] [10 :let "v__gdf314166100_0" [11 :var "o"] [12 :let "i__gdf314166100_0" [13 :const 0] [14 :let "r__gdf314166100_0" [15 :any "no-axiom vs.core/rt-nth-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--nth--2"] [19 :var "r__gdf314166100_0"]]]]] [20 :let "v__gdf314166100_1" [21 :var "o"] [22 :let "i__gdf314166100_1" [23 :const 1] [24 :let "r__gdf314166100_1" [25 :any "no-axiom vs.core/rt-nth-door"] [26 :if [27 :any "no-axiom vs.core/rt-same?"] [28 :any "no-axiom vs.core/prog--nth--2"] [29 :var "r__gdf314166100_1"]]]]]] [30 :if [31 :any "no-axiom map?"] [32 :any "no-axiom reduce"] [33 :any "no-axiom reduce"]]]]
+cost none :any 3
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -7,12 +7,12 @@ module value value.wasm sha256:df3626864fd437b9a74622cb28660efa888e3a321b1ef12b4
 module meta meta.wasm sha256:2e7e15e771ab4e4bb5e417c8618ec6f64757cc601341f0ebe25c2dc69665a150 507 kind=0
 module meta.1 meta.1.wasm sha256:45ecbccb94a85ba207dace56d3b120ec2fde5f86cb4b7c7cfc0e304dfdc307c0 604 kind=0
 module meta.2 meta.2.wasm sha256:a31c85186eab3d361f5fa71b858a5400f373137d9a074736ae17aa58305759cb 558 kind=0
-module meta.3 meta.3.wasm sha256:fe3dfa6ad6b94f3c957fd47c7451819681ec9b1c7fc37e46985167a91281cb87 743 kind=0
+module meta.3 meta.3.wasm sha256:3805907cc95de34485ddddfbc2f207a6e21d3397574c8cdee794580c28d6f8d1 757 kind=0
 module value.1 value.1.wasm sha256:b0211a93082875c0a91af162e7bedd6d2b06e44ddce977744c75b2ab1a6ae6c3 495 kind=2 fname=eve.core%2f%49%41ssociative--vs-t--assoc
 module meta.4 meta.4.wasm sha256:6595d1ff312f4ea52795fc14e0ea8863294357975ddb7a8f7fdde8759fa8b8e2 499 kind=0
 module meta.5 meta.5.wasm sha256:a2713362d3a82525be6db43111320bdfbf9d5052ff855e1333476096e0e63a6d 596 kind=0
 module meta.6 meta.6.wasm sha256:ed3db6c88a4178b19b33e11a1d5f787f764772744035bf17c714535e3cac45fb 542 kind=0
-module meta.7 meta.7.wasm sha256:be6daf1f232dfa8666f09314b3e19167fd49079be8230f7c70e8d0ce86459153 746 kind=0
+module meta.7 meta.7.wasm sha256:b6bef2fae2c5ed1b7dc004c6298fb29b0bd9cd7b820b07de9dac41862197eb21 756 kind=0
 leaf value 0 "eve.core/IAssociative--vs-t--contains-key?"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -39,9 +39,10 @@ leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
-leaf meta.3 11 "list"
-leaf meta.3 12 "merge"
-leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf meta.3 11 "vs.core/rt-vec-lit"
+leaf meta.3 12 "list"
+leaf meta.3 13 "merge"
+leaf meta.3 14 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.core/IAssociative--vs-t--assoc"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -69,8 +70,13 @@ leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
 leaf meta.7 10 "\x01a1__"
 leaf meta.7 11 "\x01a2__"
-leaf meta.7 12 "list"
-leaf meta.7 13 "merge"
-leaf meta.7 14 "vs.core/prog-h-def-meta!"
+leaf meta.7 12 "vs.core/rt-vec-lit"
+leaf meta.7 13 "list"
+leaf meta.7 14 "merge"
+leaf meta.7 15 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.core/IAssociative--vs-t--contains-key?" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

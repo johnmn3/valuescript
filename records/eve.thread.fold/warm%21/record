@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/warm!
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:98d553fa27edaf5a943d90a650529b23f82bcfab2b50bd0f69ea3ce548a9b574 534
-module meta meta.wasm sha256:1d7c030059597f901e28d5be3f5e8d96dda932adde57f7549c665f2b009772b7 1211 kind=0
-module fn fn.wasm sha256:f8846fc2ca42afdb59a2845bdfb86022ca45a78e9418101d02d9e7c6f9c86f17 1759 kind=1 arity=65
+module meta meta.wasm sha256:8b8c6e05291ffa31d87638ea7eea374cc45e88df487cf6f3ed87ebad74097e3e 1225 kind=0
+module fn fn.wasm sha256:4fe298927c7077baaf30afe3aa7a6080a9fcac5b796ad5a6e0f7dae4476f2c08 1773 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/warm!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,25 +16,32 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Each of p's threads reached once, untimed \xe2\x80\x94 trivial descriptors as many as its size, at once (a routed pool deals\x0a   them a member each): a pool whose threads are still starting would otherwise have its threads' start timed as its\x0a   swaps (measured: compiled ClojureScript's isolates load the program for seconds, and a first fold on a fresh pool\x0a   sized chunks of five million elements)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-11135ff273290505"
 leaf fn 1 "\x02:size"
-leaf fn 2 "get"
-leaf fn 3 "vs.core/num-max"
-leaf fn 4 "range"
-leaf fn 5 "mapv"
-leaf fn 6 "vs.core/rt-kvec?"
-leaf fn 7 "vs.core/char-count"
-leaf fn 8 "seq"
-leaf fn 9 "first"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "nth"
-leaf fn 12 "deref"
-leaf fn 13 "next"
-leaf fn 14 "vs.core/num-add"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/num-max"
+leaf fn 5 "range"
+leaf fn 6 "mapv"
+leaf fn 7 "vs.core/rt-kvec?"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "seq"
+leaf fn 11 "first"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 14 "vs.core/prog--nth--2"
+leaf fn 15 "deref"
+leaf fn 16 "next"
+type 1 [:all [t0 t1 t2] [[:Arith :max :long t1 :long] [:Get t0 [:key :size] [:or :nil t2]] [:Join t2 :long t1]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/warm!" ["p"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

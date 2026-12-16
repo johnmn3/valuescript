@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/call-imps
 source src/vs/wasm/encode.vs
 span sha256:86762d9d3832165b1166c259287f2780f28c7d478aee7d9b432a0824a171336b 563
-module fn fn.wasm sha256:629ea30bf4457e3a017507862e7781bc460c74b43ddace1b62477b84fe115dd9 1915 kind=1
+module fn fn.wasm sha256:d01d246ce3db1916f5d64a5ff6ce89194131bedfddb991d02b8c0bf37c1254f6 1931 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
 leaf fn 2 "values-equal"
@@ -12,16 +12,21 @@ leaf fn 5 "vs.wasm.encode/fimp"
 leaf fn 6 "identity"
 leaf fn 7 "I func "
 leaf fn 8 " "
-leaf fn 9 ""
-leaf fn 10 "str"
-leaf fn 11 "conj"
-leaf fn 12 "k"
-leaf fn 13 "/"
-leaf fn 14 "name"
-leaf fn 15 "I func k "
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 ""
+leaf fn 11 "str"
+leaf fn 12 "conj"
+leaf fn 13 "k"
+leaf fn 14 "/"
+leaf fn 15 "name"
+leaf fn 16 "I func k "
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/qual
 inline vs.wasm.encode/strv
 inline vs.wasm.encode/vidx
+type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] [:vec [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]] :string]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/call-imps" ["P"] [1 :let "pns" [2 :any "no-axiom nth"] [3 :let "ci" [4 :any "no-axiom nth"] [5 :let "calls" [6 :any "no-axiom nth"] [7 :let "types" [8 :any "no-axiom nth"] [9 :loop [["i" [10 :const 0]] ["v" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom inc"] [16 :let "s" [17 :any "no-axiom nth"] [18 :let "j" [19 :call "vs.wasm.encode/vidx" [20 :any "no-axiom nth"] [21 :var "s"]] [22 :let "ti" [23 :call "vs.wasm.encode/vidx" [24 :var "types"] [25 :call "vs.wasm.encode/csig" [26 :var "ci"] [27 :var "s"]]] [28 :if [29 :any "no-axiom >="] [30 :let "q" [31 :call "vs.wasm.encode/fnth" [32 :any "no-axiom nth"] [33 :const 1]] [34 :let "m" [35 :any "no-axiom reader-symbol-ns"] [36 :let "f" [37 :any "no-axiom reader-symbol-name"] [38 :op "conj" ["any" "any"] [39 :var "v"] [40 :any "vector-items"]]]]] [41 :op "conj" ["any" "any"] [42 :var "v"] [43 :any "vector-items"]]]]]]] [44 :var "v"]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

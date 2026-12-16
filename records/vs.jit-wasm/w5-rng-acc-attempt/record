@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rng-acc-attempt
 source src/vs/jit_wasm.vs
 span sha256:68cf760ce00fcc4442009aff5cb06225cf7e0bd120b2367c129ca978f9ba994d 1096
-module fn fn.wasm sha256:7007f42a7ab0de9115d5907deed6690f1be90c66931a42898c590b940f8fd5e2 5081 kind=1
+module fn fn.wasm sha256:e41fd0eaa4125d48d39d2ecc06233327aa74e66c45f83f168d0063ded3e4eb33 5194 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rng-loop-trips"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -15,10 +15,12 @@ leaf fn 8 "less-than"
 leaf fn 9 "greater-than"
 leaf fn 10 "identity"
 leaf fn 11 "greater-or-equal"
-leaf fn 12 "vs.jit-wasm/w5-rng-add-feeds"
-leaf fn 13 "nth"
-leaf fn 14 "vs.jit-wasm/w5-rng-add"
-leaf fn 15 "vs.core/rt-drop-own"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.jit-wasm/w5-rng-add-feeds"
+leaf fn 14 "nth"
+leaf fn 15 "vs.jit-wasm/w5-rng-add"
+leaf fn 16 "vs.core/rt-drop-own"
+leaf fn 17 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-rng-max
@@ -26,5 +28,10 @@ inline vs.jit-wasm/w5-rng-min
 inline vs.jit-wasm/w5-rng-mk
 inline vs.jit-wasm/w5-rng-pow10
 inline vs.jit-wasm/w5-rng-within?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted [:or :nil t1]] [:Counted [:or :nil t3]] [:Counted [:or :nil t4]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6] [:Seqable [:or :nil t3] t7] [:Seqable [:or :nil t4] t8]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3] :long [:or :nil t4]] [:any :ambiguous]]]]
+typed 0 any,any,any,any,long,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rng-acc-attempt" ["node" "env" "slots" "cur" "j" "ec"] [1 :let "T" [2 :call "vs.jit-wasm/w5-rng-loop-trips" [3 :var "node"] [4 :var "env"] [5 :var "slots"] [6 :var "cur"] [7 :var "j"] [8 :var "ec"]] [9 :let "seed" [10 :call "vs.jit-wasm/w5-rng-env" [11 :call "vs.jit-wasm/bind-init" [12 :var "node"] [13 :var "j"]] [14 :var "env"]] [15 :if [16 :let "or__0" [17 :any "no-axiom nil?"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :any "no-axiom nil?"]]] [22 :const nil] [23 :if [24 :let "and__0" [25 :any "no-axiom <="] [26 :if [27 :var "and__0"] [28 :any "no-axiom ="] [29 :var "and__0"]]] [30 :let "p" [31 :call "vs.jit-wasm/w5-rng-pow10" [32 :var "T"]] [33 :call "vs.jit-wasm/w5-rng-mk" [34 :any "no-axiom -"] [35 :any "no-axiom dec"]]] [36 :let "S" [37 :call "vs.jit-wasm/w5-rng-add-feeds" [38 :call "vs.jit-wasm/ir-body" [39 :var "node"]] [40 :var "slots"] [41 :var "j"] [42 :var "ec"]] [43 :if [44 :let "or__0'1" [45 :any "no-axiom ="] [46 :if [47 :var "or__0'1"] [48 :var "or__0'1"] [49 :let "or__1" [50 :any "no-axiom ="] [51 :if [52 :var "or__1"] [53 :var "or__1"] [54 :let "or__2" [55 :any "no-axiom nil?"] [56 :if [57 :var "or__2"] [58 :var "or__2"] [59 :let "or__3" [60 :any "no-axiom not"] [61 :if [62 :var "or__3"] [63 :var "or__3"] [64 :any "no-axiom >"]]]]]]]]] [65 :const nil] [66 :let "plo" [67 :call "vs.jit-wasm/w5-rng-min" [68 :const 0] [69 :call "vs.jit-wasm/w5-rng-min" [70 :any "no-axiom *"] [71 :any "no-axiom *"]]] [72 :let "phi" [73 :call "vs.jit-wasm/w5-rng-max" [74 :const 0] [75 :call "vs.jit-wasm/w5-rng-max" [76 :any "no-axiom *"] [77 :any "no-axiom *"]]] [78 :let "sum" [79 :call "vs.jit-wasm/w5-rng-add" [80 :var "seed"] [81 :any "vector-items"]] [82 :let "carried" [83 :if [84 :any "no-axiom nil?"] [85 :const nil] [86 :call "vs.jit-wasm/w5-rng-mk" [87 :call "vs.jit-wasm/w5-rng-min" [88 :any "no-axiom nth"] [89 :any "no-axiom nth"]] [90 :call "vs.jit-wasm/w5-rng-max" [91 :any "no-axiom nth"] [92 :any "no-axiom nth"]]]] [93 :let "lu__retf448734210_0" [94 :if [95 :let "or__0'2" [96 :any "no-axiom nil?"] [97 :if [98 :var "or__0'2"] [99 :var "or__0'2"] [100 :any "no-axiom nil?"]]] [101 :const nil] [102 :var "carried"]] [103 :any "op do"]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

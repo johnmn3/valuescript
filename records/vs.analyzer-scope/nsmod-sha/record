@@ -3,5 +3,9 @@ name vs.analyzer-scope/nsmod-sha
 source src/vs/analyzer_scope.vs
 span sha256:c4d592d3bc44a2563465b8f11b84928c81989766207d4aa596bc348b4a419d79 44
 module fn fn.wasm sha256:2823e0b43d23b1201b90db1259eac7829acc0ee1272ea2c17ad11afb306e5933 391 kind=1
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/nsmod-sha" ["m"] [1 :call "vs.analyzer-scope/frame-slot-string" [2 :var "m"] [3 :const 5]]]
+cost none :callee 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

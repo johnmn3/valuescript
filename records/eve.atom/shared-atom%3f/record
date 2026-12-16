@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/shared-atom?
 source vendor/eve/src/eve/atom.cljc
 span sha256:1f60e8a307125f9eaf6c6ef11fdabf8bd5f065d7616e0c5b647344631ed65b39 145
-module meta meta.wasm sha256:e217056402efca218cdf9573fa0438bcde9466aa8dd92f58e5b8848668700a95 822 kind=0
-module fn fn.wasm sha256:9bd3672a58f8407816fc579e96ea0795853c1a521226a293cbaf92ed8d08717f 724 kind=1 arity=65
+module meta meta.wasm sha256:0c36068266efe4c24f253c0ca7c7e987b4a1556060b5db1adeaa8aef38d27430 836 kind=0
+module fn fn.wasm sha256:350bafadd726e899b3b3a93b0ca8bb8342bec56af12007ce2efd94f4f696d2ce 732 kind=1 arity=65
 leaf meta 0 "eve.atom/shared-atom?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,15 +16,20 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "True for an Eve atom (MmapAtom or MmapAtomDomain)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01obj"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.atom/MmapAtom"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "eve.atom/MmapAtomDomain"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/shared-atom?" ["obj"] [1 :let "or__0" [2 :any "no-axiom vs.core/num-equals"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom vs.core/num-equals"]]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

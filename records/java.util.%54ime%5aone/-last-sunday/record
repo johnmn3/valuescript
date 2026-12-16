@@ -2,11 +2,14 @@ vs-record 1
 name java.util.TimeZone/-last-sunday
 source src/java/util/TimeZone.vs
 span sha256:2e4a46afa11d29b72ae1d790f368fdb0c1a46f98b125585c934ca1cfcc360d3e 183
-order 1000000
 module fn fn.wasm sha256:a119cef2e94a2c525620d3e5ab6fadafc7212ad968f9cb54dd570956503a88db 2758 kind=1 arity=66
 leaf fn 0 "values-equal"
 leaf fn 1 "mod"
 leaf fn 2 "quot"
 leaf fn 3 "number-negative?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Arith :add t1 :long t6] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :mod t0 :long t7] [:Arith :mul :long t8 t2] [:Arith :mul t11 :long t12] [:Arith :mul t13 :long t14] [:Arith :mul t9 :long t10] [:Arith :quot t11 :long t16] [:Arith :quot t15 :long t13] [:Arith :quot t3 :long t4] [:Arith :sub t0 :long t18] [:Arith :sub t1 :long t19] [:Arith :sub t13 :long t17] [:Arith :sub t15 t10 t11] [:Join t17 t13 t9] [:Join t18 t0 t15] [:Join t19 t6 t8]] [:fn [[t0 t1] [:any [:arity "+" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.TimeZone/-last-sunday" ["y" "m"] [1 :let "dl" [2 :call "java.util.TimeZone/-days-from-civil" [3 :var "y"] [4 :var "m"] [5 :call "java.util.TimeZone/-month-length" [6 :var "y"] [7 :var "m"]]] [8 :any "no-axiom -"]]]
+cost none :callee 5
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

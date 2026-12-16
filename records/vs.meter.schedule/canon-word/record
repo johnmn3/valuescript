@@ -1,0 +1,23 @@
+vs-record 1
+name vs.meter.schedule/canon-word
+source src/vs/meter/schedule.vs
+span sha256:5a305f41338b1e1c0f39003ed97316c69d771b0782538fc6f396f08d10786dd5 249
+module fn fn.wasm sha256:7f8cd84a76a1b8e564ee0eae780ec0e30f477b6672a82f1818e46a9e1c2e66ed 922 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "count"
+leaf fn 2 "charCodeAt"
+leaf fn 3 "vs.meter.schedule/canon-byte?"
+leaf fn 4 "vs.meter.schedule: a character outside \xcf\x83's alphabet in "
+leaf fn 5 "pr-str"
+leaf fn 6 "str"
+leaf fn 7 "\x02:in"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] t0]]]
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/canon-word" ["s"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

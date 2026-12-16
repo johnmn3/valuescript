@@ -2,7 +2,12 @@ vs-record 1
 name vs.jit.wasm-builder/uleb-size
 source src/vs/jit/wasm_builder.vs
 span sha256:c337faaf90877721367cf7bba75edbbf1ee9dd250e477f36b9c51179606bdbae 146
-module fn fn.wasm sha256:0e779d0be637f1d32cbfbc2998edb633fca7aabd58290a5161637e30d9879f9c 733 kind=1
+module fn fn.wasm sha256:5dc75abc15beb8da6ea41edbb2b52d58b38159f6c782d2d323a14fd02c176b95 758 kind=1
 leaf fn 0 "values-equal"
+type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/uleb-size" ["n"] [1 :loop [["n'1" [2 :var "n"]] ["c" [3 :const 1]]] [4 :if [5 :any "no-axiom ="] [6 :var "c"] [7 :recur [8 :any "no-axiom unsigned-bit-shift-right"] [9 :any "no-axiom inc"]]]]]
+cost none :any 5
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,14 @@
+=
+count
+get
+nth
+seq?
+vs.core/rt-kvmap-own
+vs.cost.infer/bad-claim
+vs.cost.infer/claim-lf
+vs.cost.infer/claim-unq
+vs.cost.infer/m-has?
+vs.cost.infer/v-of
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

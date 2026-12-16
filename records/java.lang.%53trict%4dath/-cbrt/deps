@@ -1,0 +1,16 @@
+*
++
+-
+/
+<
+=
+NaN?
+java.lang.StrictMath/-fabs
+java.lang.StrictMath/-from-words
+java.lang.StrictMath/-hi
+java.lang.StrictMath/-words
+java.lang.StrictMath/-zlo
+nth
+quot
+vs.macros/defn-core
+vs.macros/or-core

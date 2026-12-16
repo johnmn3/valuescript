@@ -13,5 +13,9 @@ leaf fn 6 "cat"
 leaf fn 7 "random-sample"
 leaf fn 8 "replace"
 inline vs.macros/-val-eq
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-par-safe-head?" ["nm"] [1 :if [2 :call "vs.macros/-val-eq" [3 :var "nm"] [4 :const :other]] [5 :const :other] [6 :if [7 :call "vs.macros/-val-eq" [8 :var "nm"] [9 :const :other]] [10 :const :other] [11 :if [12 :call "vs.macros/-val-eq" [13 :var "nm"] [14 :const :other]] [15 :const :other] [16 :if [17 :call "vs.macros/-val-eq" [18 :var "nm"] [19 :const :other]] [20 :const :other] [21 :if [22 :call "vs.macros/-val-eq" [23 :var "nm"] [24 :const :other]] [25 :const :other] [26 :if [27 :call "vs.macros/-val-eq" [28 :var "nm"] [29 :const :other]] [30 :const :other] [31 :if [32 :call "vs.macros/-val-eq" [33 :var "nm"] [34 :const :other]] [35 :const :other] [36 :if [37 :call "vs.macros/-val-eq" [38 :var "nm"] [39 :const :other]] [40 :const :other] [41 :const :other]]]]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

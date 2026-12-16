@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/neg64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:ff96c5a4115a8ffd68c38827a38657e44727f32226c2753ee61a0317a15a651a 179
-module meta meta.wasm sha256:9ee050d43c8d24542fc97133f027e6c8fa74e24e9cce6c29e0777cdb25b9a11a 888 kind=0
-module fn fn.wasm sha256:171ca31f105f28716fc7140ef2b6fdf45d01b9a838362e8aeb0b318a33327f25 756 kind=1 arity=65
+module meta meta.wasm sha256:361ecb1876cc6047c9f023bc21b725fd6cdaaf4c9ebf4d9161774e321c9b458c 898 kind=0
+module fn fn.wasm sha256:de3c25634b70bc09330bb3ce3c2239d969f2921b01de2ec1f51dc70b0e00d897 764 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/neg64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,16 +17,21 @@ leaf meta 9 "Two's complement negation of a u64 [hi lo] pair."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01hi"
 leaf meta 12 "\x01lo"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-zero?"
 leaf fn 2 "eve.hamt-util/u32-range"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-mod"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:any [:no-instance :Num ":nil"]] [:any [:no-instance :Num ":nil"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/neg64" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "hi" [4 :any "no-axiom clojure.core/nth"] [5 :let "lo" [6 :any "no-axiom clojure.core/nth"] [7 :if [8 :any "no-axiom vs.core/num-zero?"] [9 :any "vector-items"] [10 :any "vector-items"]]]]]]
+cost none :any 4
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

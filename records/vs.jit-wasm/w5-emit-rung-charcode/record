@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-charcode
 source src/vs/jit_wasm.vs
 span sha256:4ac39c7c44f8a412ed04804438e02a237966e4dd8e1da508315b9d8ee8e0c13a 3790
-module fn fn.wasm sha256:c379bc5f9fa841d4e7755bdf96835543fe4c5c0c68c1aa28f8977e66ac0aec6a 4290 kind=1
+module fn fn.wasm sha256:7eada06274856d2e2164a8cad9c77894b92a6412092efed6fe8f67bfc9a26cf0 4798 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/-w6noff"
 leaf fn 2 "vs.jit-wasm/-ir-node-block?"
@@ -38,14 +38,33 @@ leaf fn 31 "vs.jit.wasm-builder/i32-ge-u"
 leaf fn 32 "vs.jit.wasm-builder/i32-eq"
 leaf fn 33 "vs.jit.wasm-builder/i32-add"
 leaf fn 34 "vs.jit.wasm-builder/i32-load8-u"
-leaf fn 35 "vs.jit-wasm/w5-emit-box-local"
-leaf fn 36 "vs.jit-wasm/wh-fi-ic1"
-leaf fn 37 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 35 "w5-emit-box-local (double)"
+leaf fn 36 "w5-emit-box-local (long)"
+leaf fn 37 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 38 "lookup-value"
+leaf fn 39 "deref"
+leaf fn 40 "some?"
+leaf fn 41 "^:unboxed "
+leaf fn 42 ": a scalar is boxed at "
+leaf fn 43 "str"
+leaf fn 44 "\x02:def"
+leaf fn 45 "\x02:at"
+leaf fn 46 "vs.core/rt-kvmap-own"
+leaf fn 47 "ex-info"
+leaf fn 48 "throw-error"
+leaf fn 49 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 50 "vs.jit-wasm/wh-fi-ic1"
+leaf fn 51 "vs.jit.wasm-builder/wasm-buffer-call"
 inline vs.jit-wasm/interop-arg
 inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-emit-unbox-q
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-charcode" ["mb" "node" "env"] [1 :let "s0" [2 :call "vs.jit-wasm/w5-rung-s" [3 :var "mb"] [4 :const 0]] [5 :let "s1" [6 :call "vs.jit-wasm/w5-rung-s" [7 :var "mb"] [8 :const 1]] [9 :let "s2" [10 :call "vs.jit-wasm/w5-rung-s" [11 :var "mb"] [12 :const 2]] [13 :let "noff" [14 :call "vs.jit-wasm/-w6noff" [15 :var "node"]] [16 :let "ix" [17 :call "vs.jit-wasm/interop-arg" [18 :var "node"] [19 :const 0]] [20 :let "q" [21 :call "vs.jit-wasm/w5-i32-scratch" [22 :var "mb"] [23 :var "env"]] [24 :let "rung-ix" [25 :any "no-axiom ="] [26 :if [27 :let "or__0" [28 :any "no-axiom not"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :let "or__1" [33 :any "no-axiom <"] [34 :if [35 :var "or__1"] [36 :var "or__1"] [37 :any "no-axiom <"]]]]] [38 :call "vs.jit-wasm/emit-gap"] [39 :any "op do"]]]]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

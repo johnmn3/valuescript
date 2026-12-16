@@ -16,5 +16,9 @@ leaf fn 9 "Invalid number: "
 leaf fn 10 "str"
 leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.reader/bigint-literal"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/vs-number-whole" ["reader" "start" "n"] [1 :if [2 :call "vs.reader/vs-number-end?" [3 :call "vs.reader/cursor-peek-byte" [4 :var "reader"]]] [5 :var "n"] [6 :if [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :call "vs.reader/vs-number-end?" [13 :call "vs.reader/cursor-peek-byte" [14 :var "reader"] [15 :const 1]]] [16 :if [17 :var "and__1"] [18 :call "vs.reader/vs-hex-token?" [19 :call "vs.reader/cursor-slice" [20 :var "reader"] [21 :var "start"] [22 :call "vs.reader/cursor-pos" [23 :var "reader"]]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :let "tok" [27 :call "vs.reader/cursor-slice" [28 :var "reader"] [29 :var "start"] [30 :call "vs.reader/cursor-pos" [31 :var "reader"]]] [32 :any "op do"]] [33 :any "op do"]]]]
+cost none :callee 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

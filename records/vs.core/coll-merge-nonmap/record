@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-merge-nonmap
 source src/vs/core.vs
 span sha256:388e9bfd43cd1353cc232855b9b5d815aadba96ce6f640a3e853b51861c4717b 3251
-module fn fn.wasm sha256:dc1eb0cc12d53978f462fd17ce447a77f4643794f7aae77796ff2082df4fe8d7 8568 kind=1
+module fn fn.wasm sha256:894e917c03fa417b3692d0ddfc58f40cc37bda6f8281354cf49756d1e6a0313d 8596 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "values-equal"
@@ -19,7 +19,7 @@ leaf fn 12 "throw-error"
 leaf fn 13 "js/Array.isArray"
 leaf fn 14 "_type"
 leaf fn 15 "map-entry"
-leaf fn 16 "vs.core/-c2-assoc3"
+leaf fn 16 "vs.core/prog--assoc--3"
 leaf fn 17 "Don't know how to conj object onto a map"
 leaf fn 18 "vector"
 leaf fn 19 "Can't conj vector with <2 elements onto map"
@@ -37,7 +37,12 @@ leaf fn 30 " onto a map"
 leaf fn 31 "java.lang.ClassCastException"
 leaf fn 32 "Don't know how to merge onto seq"
 leaf fn 33 "Don't know how to merge onto "
+inline vs.core/-c2-assoc3
 inline vs.core/consish?
 inline vs.core/map-arg?
+type 1 [:all [t0] [] [:fn [[t0] [:any :recursive-type]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/coll-merge-nonmap" ["maps"] [1 :let "n" [2 :any "no-axiom alength"] [3 :let "fi" [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom ="] [8 :var "n"] [9 :if [10 :any "no-axiom nil?"] [11 :recur [12 :any "no-axiom +"]] [13 :var "i"]]]] [14 :if [15 :any "no-axiom ="] [16 :const nil] [17 :let "m0" [18 :any "no-axiom aget"] [19 :if [20 :any "no-axiom vs.core/map-arg?"] [21 :loop [["i'1" [22 :var "fi"]] ["acc" [23 :any "no-axiom vs.core/rt-kvmap-own"]]] [24 :if [25 :any "no-axiom ="] [26 :var "acc"] [27 :let "m" [28 :any "no-axiom aget"] [29 :if [30 :any "no-axiom nil?"] [31 :recur [32 :any "no-axiom +"] [33 :var "acc"]] [34 :if [35 :any "no-axiom vs.core/map-arg?"] [36 :recur [37 :any "no-axiom +"] [38 :any "no-axiom vs.core/map-entries-into"]] [39 :if [40 :any "no-axiom vs.core/consish?"] [41 :any "op throw"] [42 :if [43 :any "op call"] [44 :let "tg" [45 :any "no-axiom aget"] [46 :if [47 :any "no-axiom ="] [48 :if [49 :any "no-axiom ="] [50 :recur [51 :any "no-axiom +"] [52 :any "no-axiom vs.core/-c2-assoc3"]] [53 :any "op throw"]] [54 :if [55 :any "no-axiom ="] [56 :if [57 :any "no-axiom <"] [58 :any "op throw"] [59 :recur [60 :any "no-axiom +"] [61 :any "no-axiom vs.core/-c2-assoc3"]]] [62 :any "op throw"]]]] [63 :if [64 :any "no-axiom ="] [65 :if [66 :any "no-axiom <"] [67 :any "op throw"] [68 :recur [69 :any "no-axiom +"] [70 :any "no-axiom vs.core/-c2-assoc3"]]] [71 :if [72 :any "no-axiom ref-instance?"] [73 :any "op throw"] [74 :any "op throw"]]]]]]]]]] [75 :if [76 :any "no-axiom vs.core/consish?"] [77 :any "op throw"] [78 :if [79 :if [80 :any "no-axiom ref-instance?"] [81 :const :other] [82 :any "op call"]] [83 :var "m0"] [84 :if [85 :any "no-axiom ="] [86 :var "m0"] [87 :any "op throw"]]]]]]]]]]
+cost none :any 2
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

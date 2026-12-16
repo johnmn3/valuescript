@@ -1,0 +1,14 @@
+<
+=
+assoc
+count
+nil?
+nth
+reduce
+vs.analyzer/ty-kids
+vs.analyzer/ty-meta-flags
+vs.analyzer/ty-node
+vs.analyzer/ty-str-lit
+vs.analyzer/ty-var-name
+vs.macros/cond-core
+vs.macros/defn-core

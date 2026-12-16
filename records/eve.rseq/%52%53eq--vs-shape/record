@@ -3,42 +3,43 @@ name eve.rseq/RSeq--vs-shape
 source vendor/eve/src/eve/rseq.cljc
 span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
 order 1
-module value value.wasm sha256:fbef08e9e960df2f0a2ae137a8dcb48f16e270cb3fced5a063e523f9c945ca23 572 kind=2
+module value value.wasm sha256:06fc2b109828ced71ad6b9ab45a5f7c682844a154218c317b2ddf719e066d1a8 588 kind=2
 module meta meta.wasm sha256:b9c70f4b1edf4384178799e697b090e0e7c5935d21cc2ed13422386e553e8d8d 488 kind=0
-module meta.1 meta.1.wasm sha256:59fa54da4605e37acc5703e487ad520c0ff27b0e661f9058a4365f1cdc4e9c8d 752 kind=0
-module meta.2 meta.2.wasm sha256:f0fdd9bb7c102346beda65ec7a733e96c39cad8846ca1387d93bbce5b1c29187 740 kind=0
+module meta.1 meta.1.wasm sha256:201f25fdcec0caf1cb9841c01beeabb300d3013435abccad39b3b55af09cc2ef 762 kind=0
+module meta.2 meta.2.wasm sha256:849d4f66f8483e36ad3bbd6e56fc302e7710bdaa5d6f607580dbaa7486d53b9e 750 kind=0
 module meta.3 meta.3.wasm sha256:b2055212486d6f0ed60a9c00d09b14312ad914e7498c1eda436eb3c14c060ecb 556 kind=0
-module meta.4 meta.4.wasm sha256:8e81730220117e549c6d4102751fcc0333862c93f8212d4b5c736df1831e83e2 855 kind=0
+module meta.4 meta.4.wasm sha256:3717dfaee0d08ef869bcaeb3e248f431e440685cdd9a81de7cf9ab9fc93f81c5 869 kind=0
 module meta.5 meta.5.wasm sha256:5d9ed206bb3f0511bbf6df2183189b4638afdaee904ae3f1b767f51cb081d28e 564 kind=0
-module meta.6 meta.6.wasm sha256:4f78715316105e5a3bcecf20719b9e053c89c1166bed6658147bc74bd6dbe743 906 kind=0
+module meta.6 meta.6.wasm sha256:a39e0b01652bf024c3a0f25770bc9a70e381ea7c1d98c4f037d86a8312bdcf8b 920 kind=0
 module meta.7 meta.7.wasm sha256:de5295f36be31d5ba9f40f804fd74e97ea1214567ca2960f750e89bd714db7e3 553 kind=0
-module meta.8 meta.8.wasm sha256:16aa2c1a6644210ff691930a1dce05d89d279cdbef0c315fb5520c48a7f8f111 865 kind=0
+module meta.8 meta.8.wasm sha256:e9976624d776952998e9721be3846eb5a1f1cb28cc0901ad16ba60345070d403 865 kind=0
 module meta.9 meta.9.wasm sha256:00028ee5a758f6c33d7bc28cb5871f9308d6d25fdd46fb93e89d41a527a06792 559 kind=0
 module meta.10 meta.10.wasm sha256:be4149493e64da9843dcde9c7fc075fc001ced249b86b16b4fea5a216c2cfb53 553 kind=0
-module meta.11 meta.11.wasm sha256:6294729844fd9d9fd96e4682669f3278ba3f65d5c944d37e549c9ab11eeda956 851 kind=0
+module meta.11 meta.11.wasm sha256:b3ffed7c7cd40707beb0c63286d7bbc5ecb9477ac6a786f2197738a16d96556b 865 kind=0
 module meta.12 meta.12.wasm sha256:ead450e20d97bcd57eac09917fc3294c9cd77c9b1b23e613d875b7b96ea35809 552 kind=0
-module meta.13 meta.13.wasm sha256:4ddf3448722e1454c9d72192d1e5dc351b0c9c8d34926ebcb32b28689144b9c6 851 kind=0
-module meta.14 meta.14.wasm sha256:8ba9faf932779d3fb6df6344439927d6140da1fe10d11aac001a36edef298939 864 kind=0
+module meta.13 meta.13.wasm sha256:2a0b7879a1f30476710909d367f37cbc2450c4b60c89774d6f11f39f111bd619 865 kind=0
+module meta.14 meta.14.wasm sha256:4f08b46524fed1be6bf5860d5e56f3d5b155c463249b1c70a0275bb586d9c502 864 kind=0
 module meta.15 meta.15.wasm sha256:c808ab7bfb43ef2276cfd001c4ddc6615668321c29c3dba9508a1b1a6b92850f 557 kind=0
-module meta.16 meta.16.wasm sha256:5ef33460bcb6cb9fa0ba062724a73149cf0881aac03c9d94decb7b07ed41d060 860 kind=0
+module meta.16 meta.16.wasm sha256:51abf9e659c5a0e05bf34a67d5d532693ad923c877e651a39c53e018a56d531e 874 kind=0
 module meta.17 meta.17.wasm sha256:c037f29f079f9e73911bbc1a7806129843eb6ec79b3042c5b0f75a8a543884a5 554 kind=0
-module meta.18 meta.18.wasm sha256:31b9c4d4ea551baefc8e7260e8d969be99759d2452a49542310030103420fd3f 853 kind=0
+module meta.18 meta.18.wasm sha256:d6b674a65a3c0e537afe22b5ae2dc38aad572bed2fd7f6f957fcfe1eefa92c5e 867 kind=0
 module meta.19 meta.19.wasm sha256:479245964ec157dff73b61dc909c171e40f86489e253e55787c4c75514302e45 553 kind=0
-module meta.20 meta.20.wasm sha256:c1a5694f71a1f8737d8472b2307fcdb8ce6eb00237c18f386b195cc00ceecf90 851 kind=0
+module meta.20 meta.20.wasm sha256:fc2f0a0bbd7309219ae92ebf687cdeb0be77e993f6bd500cd8babd4bf553bf9b 865 kind=0
 module meta.21 meta.21.wasm sha256:3617dc7d644ec5f8c08281f147688262f119e05b0f8ef64c6cd89c69ff92e011 559 kind=0
-module meta.22 meta.22.wasm sha256:fc80dc4868795c9492dc1245056ea1118013dcd258bdf4576f8474febf77b89f 857 kind=0
+module meta.22 meta.22.wasm sha256:d3fbf9a364614d3462fffccf6b9eed092a65ff3bc617183677b0d103063cf217 871 kind=0
 module meta.23 meta.23.wasm sha256:679526c221c847ca701455630edda067d5489d1f2b036c18327ec214f79978f0 556 kind=0
-module meta.24 meta.24.wasm sha256:52c8dc7b6086a235a28707f977c0014da647c175f6f52ed0f2e7b343e5c52e07 853 kind=0
+module meta.24 meta.24.wasm sha256:10ceadd03bf2632c9648b819cfee17286a0c250d665d9e68c61be082c5c90d4f 867 kind=0
 module meta.25 meta.25.wasm sha256:f374c8b7a45ade36f01131e09e7b581bca43839d6b5b10943aa873b97c9d0cf8 568 kind=0
-module meta.26 meta.26.wasm sha256:5aabc96db9e881e10e906fe0eac1f8297808f26c305416ce05435d248ec7390f 867 kind=0
+module meta.26 meta.26.wasm sha256:76d547a10302ae5cc17c32ceb08c848d04f6d2dd0b86af94fde582056770a111 881 kind=0
 module meta.27 meta.27.wasm sha256:dc1f69ed1896c2a4e906634d2d032520ab710b43b4efd595f335d709010353dd 1661 kind=0
 leaf value 0 "eve.rseq/RSeq--vs-shape"
 leaf value 1 "eve.rseq/RSeq"
 leaf value 2 "ci"
 leaf value 3 "i"
 leaf value 4 "mta"
-leaf value 5 "vs.core/prog-h-type-shape!"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 5 "vs.core/rt-vec-lit"
+leaf value 6 "vs.core/prog-h-type-shape!"
+leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "eve.rseq/RSeq--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -54,9 +55,10 @@ leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01ci"
 leaf meta.1 10 "\x01i"
 leaf meta.1 11 "\x01mta"
-leaf meta.1 12 "list"
-leaf meta.1 13 "merge"
-leaf meta.1 14 "vs.core/prog-h-def-meta!"
+leaf meta.1 12 "vs.core/rt-vec-lit"
+leaf meta.1 13 "list"
+leaf meta.1 14 "merge"
+leaf meta.1 15 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.rseq/->RSeq"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -69,9 +71,10 @@ leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01ci"
 leaf meta.2 10 "\x01i"
 leaf meta.2 11 "\x01mta"
-leaf meta.2 12 "list"
-leaf meta.2 13 "merge"
-leaf meta.2 14 "vs.core/prog-h-def-meta!"
+leaf meta.2 12 "vs.core/rt-vec-lit"
+leaf meta.2 13 "list"
+leaf meta.2 14 "merge"
+leaf meta.2 15 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.core/ICounted"
 leaf meta.3 1 "lookup-value"
 leaf meta.3 2 "eve.rseq/RSeq"
@@ -86,7 +89,7 @@ leaf meta.4 5 "vs.core/rt-win-open"
 leaf meta.4 6 "vs.core/rt-win-q1"
 leaf meta.4 7 "vs.core/rt-win-q2"
 leaf meta.4 8 "eve.core/ICounted"
-leaf meta.4 9 "clo-a997368bb6b92f01"
+leaf meta.4 9 "clo-05b2e8b3797deb36"
 leaf meta.4 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.4 11 "-count"
 leaf meta.4 12 "vs.core/prog-h-ptab-put!"
@@ -104,7 +107,7 @@ leaf meta.6 5 "vs.core/rt-win-open"
 leaf meta.6 6 "vs.core/rt-win-q1"
 leaf meta.6 7 "vs.core/rt-win-q2"
 leaf meta.6 8 "eve.core/IPrintWithWriter"
-leaf meta.6 9 "clo-b91b9fd87e6da225"
+leaf meta.6 9 "clo-19612b4c5e566f94"
 leaf meta.6 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.6 11 "-pr-writer"
 leaf meta.6 12 "vs.core/prog-h-ptab-put!"
@@ -122,7 +125,7 @@ leaf meta.8 5 "vs.core/rt-win-open"
 leaf meta.8 6 "vs.core/rt-win-q1"
 leaf meta.8 7 "vs.core/rt-win-q2"
 leaf meta.8 8 "eve.core/INext"
-leaf meta.8 9 "clo-3154ab361f5e4557"
+leaf meta.8 9 "clo-9ac5acc4de93ba6c"
 leaf meta.8 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.8 11 "-next"
 leaf meta.8 12 "vs.core/prog-h-ptab-put!"
@@ -145,7 +148,7 @@ leaf meta.11 5 "vs.core/rt-win-open"
 leaf meta.11 6 "vs.core/rt-win-q1"
 leaf meta.11 7 "vs.core/rt-win-q2"
 leaf meta.11 8 "eve.core/IHash"
-leaf meta.11 9 "clo-5716ace35292ad1d"
+leaf meta.11 9 "clo-0b22cb51cc49408c"
 leaf meta.11 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.11 11 "-hash"
 leaf meta.11 12 "vs.core/prog-h-ptab-put!"
@@ -163,7 +166,7 @@ leaf meta.13 5 "vs.core/rt-win-open"
 leaf meta.13 6 "vs.core/rt-win-q1"
 leaf meta.13 7 "vs.core/rt-win-q2"
 leaf meta.13 8 "eve.core/ISeq"
-leaf meta.13 9 "clo-5b50d40674d011a9"
+leaf meta.13 9 "clo-01a2daafe5278bc4"
 leaf meta.13 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.13 11 "-first"
 leaf meta.13 12 "vs.core/prog-h-ptab-put!"
@@ -176,7 +179,7 @@ leaf meta.14 5 "vs.core/rt-win-open"
 leaf meta.14 6 "vs.core/rt-win-q1"
 leaf meta.14 7 "vs.core/rt-win-q2"
 leaf meta.14 8 "eve.core/ISeq"
-leaf meta.14 9 "clo-c75aafd9cca3f571"
+leaf meta.14 9 "clo-90dceffae46b199c"
 leaf meta.14 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.14 11 "-rest"
 leaf meta.14 12 "vs.core/prog-h-ptab-put!"
@@ -194,7 +197,7 @@ leaf meta.16 5 "vs.core/rt-win-open"
 leaf meta.16 6 "vs.core/rt-win-q1"
 leaf meta.16 7 "vs.core/rt-win-q2"
 leaf meta.16 8 "eve.core/IWithMeta"
-leaf meta.16 9 "clo-dd5870af6113d39d"
+leaf meta.16 9 "clo-b034a17c328eb4fc"
 leaf meta.16 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.16 11 "-with-meta"
 leaf meta.16 12 "vs.core/prog-h-ptab-put!"
@@ -212,7 +215,7 @@ leaf meta.18 5 "vs.core/rt-win-open"
 leaf meta.18 6 "vs.core/rt-win-q1"
 leaf meta.18 7 "vs.core/rt-win-q2"
 leaf meta.18 8 "eve.core/IEquiv"
-leaf meta.18 9 "clo-e5dea8ad6bab65c5"
+leaf meta.18 9 "clo-34bb2edfac21f86c"
 leaf meta.18 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.18 11 "-equiv"
 leaf meta.18 12 "vs.core/prog-h-ptab-put!"
@@ -230,7 +233,7 @@ leaf meta.20 5 "vs.core/rt-win-open"
 leaf meta.20 6 "vs.core/rt-win-q1"
 leaf meta.20 7 "vs.core/rt-win-q2"
 leaf meta.20 8 "eve.core/IMeta"
-leaf meta.20 9 "clo-0a62dd7c668f8d6b"
+leaf meta.20 9 "clo-8019715482075058"
 leaf meta.20 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.20 11 "-meta"
 leaf meta.20 12 "vs.core/prog-h-ptab-put!"
@@ -248,7 +251,7 @@ leaf meta.22 5 "vs.core/rt-win-open"
 leaf meta.22 6 "vs.core/rt-win-q1"
 leaf meta.22 7 "vs.core/rt-win-q2"
 leaf meta.22 8 "eve.core/ICollection"
-leaf meta.22 9 "clo-cd7a8e80d67c6b81"
+leaf meta.22 9 "clo-5e1ec070e8da0394"
 leaf meta.22 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.22 11 "-conj"
 leaf meta.22 12 "vs.core/prog-h-ptab-put!"
@@ -266,7 +269,7 @@ leaf meta.24 5 "vs.core/rt-win-open"
 leaf meta.24 6 "vs.core/rt-win-q1"
 leaf meta.24 7 "vs.core/rt-win-q2"
 leaf meta.24 8 "eve.core/ISeqable"
-leaf meta.24 9 "clo-3cd53b8d71488ec1"
+leaf meta.24 9 "clo-395646f3651dc9ee"
 leaf meta.24 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.24 11 "-seq"
 leaf meta.24 12 "vs.core/prog-h-ptab-put!"
@@ -284,7 +287,7 @@ leaf meta.26 5 "vs.core/rt-win-open"
 leaf meta.26 6 "vs.core/rt-win-q1"
 leaf meta.26 7 "vs.core/rt-win-q2"
 leaf meta.26 8 "eve.core/IEmptyableCollection"
-leaf meta.26 9 "clo-b930f21dde3238b9"
+leaf meta.26 9 "clo-5863496aa8b9074a"
 leaf meta.26 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.26 11 "-empty"
 leaf meta.26 12 "vs.core/prog-h-ptab-put!"
@@ -325,5 +328,9 @@ leaf meta.27 33 "equals"
 leaf meta.27 34 "vs.core/rt-kvmap-own"
 leaf meta.27 35 "zipmap"
 leaf meta.27 36 "vs.interop/register-class!"
+type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.rseq/RSeq--vs-shape" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

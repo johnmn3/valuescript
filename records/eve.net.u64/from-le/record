@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/from-le
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:92caa402d175b83e7982ae8ce1254a93c72403c3ed5267e46ebf2df4b4b2332b 129
-module meta meta.wasm sha256:015c112548358157d45fcaad0372e9ff39fe19203e3e387eb0a86d2ff7f53a89 847 kind=0
-module fn fn.wasm sha256:d86586a0230991de0f060c57d4269721e62ffd625d0bf0d7c2c13cd2beef1295 2974 kind=1 arity=66
+module meta meta.wasm sha256:9ffb1cf5435d68a96d9b69eb18ef13abd05f1856c486d4d5d081924cb3db76eb 856 kind=0
+module fn fn.wasm sha256:e9d3da253406c8e9d92b0b1a096e1b0a3a7ba77860e1ca46bb9d7e98595cbf63 2512 kind=1 arity=66
 leaf meta 0 "eve.net.u64/from-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,26 +17,33 @@ leaf meta 9 "[hi lo] of the 8 little-endian bytes of binary `bs` at offset i"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "\x01i"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "eve: binaries are eve.bin's values: require eve.bin"
-leaf fn 6 "\x02:type"
-leaf fn 7 "\x02:eve/no-bin"
-leaf fn 8 "zipmap"
-leaf fn 9 "ex-info"
-leaf fn 10 "throw-error"
-leaf fn 11 "\x02:ubyte"
-leaf fn 12 "get"
-leaf fn 13 "vs.core/num-inc"
-leaf fn 14 "vs.core/num-mul"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve: binaries are eve.bin's values: require eve.bin"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:eve/no-bin"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:ubyte"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "vs.core/prog--get--2"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/num-add"
 leaf fn 15 "identity"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.core/num-inc"
 inline eve.net.u64/u32-le
+type 1 [:all [t0] [] [:fn [[t0 :none] [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/from-le" ["bs" "i"] [1 :any "vector-items"]]
+cost none :any 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -15,5 +15,9 @@ leaf fn 8 "clojure.core/"
 leaf fn 9 "cljs.core/"
 inline vs.macros/-core-head-name
 inline vs.macros/-val-eq
+type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-step-head-name" ["form"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-symbol?"] [4 :if [5 :var "and__0"] [6 :call "vs.macros/-val-eq" [7 :any "no-axiom reader-symbol-name"] [8 :const :other]] [9 :var "and__0"]]] [10 :const :other] [11 :if [12 :let "and__0'1" [13 :call "vs.form-runtime/isList" [14 :var "form"]] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom reader-symbol?"] [18 :var "and__0'1"]]] [19 :let "h" [20 :call "vs.macros/-fnth" [21 :var "form"] [22 :const 0]] [23 :let "hns" [24 :any "no-axiom reader-symbol-ns"] [25 :call "vs.macros/-core-head-name" [26 :if [27 :any "no-axiom nil?"] [28 :any "no-axiom reader-symbol-name"] [29 :any "no-axiom str"]]]]] [30 :const nil]]]]
+cost none :any 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

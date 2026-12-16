@@ -3,23 +3,24 @@ name eve.guard/LazyColl--vs-shape
 source vendor/eve/src/eve/guard.clj
 span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
 order 1
-module value value.wasm sha256:7a8a4bde18b95bea87edf75e1ff358cf61d82a378be1d0f4b9ee57c2361146f8 565 kind=2
+module value value.wasm sha256:1c3cdafd83e5fb43e6dce71e250abbe661d60836efce1027b41f916b787a54fa 585 kind=2
 module meta meta.wasm sha256:0e22618a247683194573e6bf9e62ea49b349640cace29bb11f3799e15c1a369d 493 kind=0
-module meta.1 meta.1.wasm sha256:eb0020935cf47690268c4f767377bf7deaae652658599cf127502a4359d55c65 746 kind=0
-module meta.2 meta.2.wasm sha256:3c38dc3c5ac0e309d681b9584a3c6926fbea2b302aacddccee1bcc2c2089f1ef 734 kind=0
+module meta.1 meta.1.wasm sha256:7f183d0ba38df67bf4b52173e9227a2a34ac25001acf926a56cb71bf2e385cac 760 kind=0
+module meta.2 meta.2.wasm sha256:e3477eaf9ebefcda95552a7a7b5c359f81b63751da12d9c3996ee1c09131b5f8 748 kind=0
 module meta.3 meta.3.wasm sha256:2de561903b30388d8d4db282b92258713274c971a7f26014be432f8cc839e1b1 562 kind=0
-module meta.4 meta.4.wasm sha256:0c8a85063835218148cb1eb2247562e8fc4c09e9a2fcc446c4d8b5f9a8577229 862 kind=0
+module meta.4 meta.4.wasm sha256:336ee49c3b80556cb459b983c6adee9221bfbf95a2099028c92e08f3edc9b6d3 876 kind=0
 module meta.5 meta.5.wasm sha256:0b2afc121172541cd00e56f29efe28cdd6d2076b00cd903f5d2cf2de90d074de 575 kind=0
-module meta.6 meta.6.wasm sha256:217a509aa7b967bfc5e2db6f90359190f2c563aad5124447ae832cb2dde14b65 884 kind=0
+module meta.6 meta.6.wasm sha256:bd6819e886fc58a178d31f16b9a54f872eb1748f2a991621c18475db28225307 898 kind=0
 module meta.7 meta.7.wasm sha256:c44ef84042398dd75a6d7d9c9210b29f3863fb311f1b184c2d2c73735f45862e 574 kind=0
-module meta.8 meta.8.wasm sha256:6c929be6d264c9e68366b1b7ce17b55d7e8cebb8c2c7df617e968e67fb27b2b3 875 kind=0
-module meta.9 meta.9.wasm sha256:e3539d0ce5c025419e5b5e9157a321e529cc30a3f712d2f26a02ca2977749c75 2208 kind=0
+module meta.8 meta.8.wasm sha256:4796ea3d2d6c2b34f149ef0503613e07e184368d97d05a47e714387dade96a9b 889 kind=0
+module meta.9 meta.9.wasm sha256:f4de6bb90502a51d6d6fbf8cdcc0e795c9f3b5df2248c8a615469b41acac09c0 2208 kind=0
 leaf value 0 "eve.guard/LazyColl--vs-shape"
 leaf value 1 "eve.guard/LazyColl"
 leaf value 2 "v"
 leaf value 3 "cell"
-leaf value 4 "vs.core/prog-h-type-shape!"
-leaf value 5 "vs.core/rt-def-set!"
+leaf value 4 "vs.core/rt-vec-lit"
+leaf value 5 "vs.core/prog-h-type-shape!"
+leaf value 6 "vs.core/rt-def-set!"
 leaf meta 0 "eve.guard/LazyColl--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -34,9 +35,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01v"
 leaf meta.1 10 "\x01cell"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.guard/->LazyColl"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -48,9 +50,10 @@ leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01v"
 leaf meta.2 10 "\x01cell"
-leaf meta.2 11 "list"
-leaf meta.2 12 "merge"
-leaf meta.2 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 11 "vs.core/rt-vec-lit"
+leaf meta.2 12 "list"
+leaf meta.2 13 "merge"
+leaf meta.2 14 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.guard/IGuarded"
 leaf meta.3 1 "lookup-value"
 leaf meta.3 2 "eve.guard/LazyColl"
@@ -65,7 +68,7 @@ leaf meta.4 5 "vs.core/rt-win-open"
 leaf meta.4 6 "vs.core/rt-win-q1"
 leaf meta.4 7 "vs.core/rt-win-q2"
 leaf meta.4 8 "eve.guard/IGuarded"
-leaf meta.4 9 "clo-6b33364cd64376c7"
+leaf meta.4 9 "clo-a906db1c947779f8"
 leaf meta.4 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.4 11 "-unwrap"
 leaf meta.4 12 "vs.core/prog-h-ptab-put!"
@@ -83,7 +86,7 @@ leaf meta.6 5 "vs.core/rt-win-open"
 leaf meta.6 6 "vs.core/rt-win-q1"
 leaf meta.6 7 "vs.core/rt-win-q2"
 leaf meta.6 8 "eve.deftype-proto.data/IEveRoot"
-leaf meta.6 9 "clo-770404b213624465"
+leaf meta.6 9 "clo-9104f2a78074d008"
 leaf meta.6 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.6 11 "-root-header-off"
 leaf meta.6 12 "vs.core/prog-h-ptab-put!"
@@ -101,7 +104,7 @@ leaf meta.8 5 "vs.core/rt-win-open"
 leaf meta.8 6 "vs.core/rt-win-q1"
 leaf meta.8 7 "vs.core/rt-win-q2"
 leaf meta.8 8 "eve.deftype-proto.data/IEveSio"
-leaf meta.8 9 "clo-adaa98e8663d0b59"
+leaf meta.8 9 "clo-9c9b4fa4e0f27600"
 leaf meta.8 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.8 11 "-eve-sio"
 leaf meta.8 12 "vs.core/prog-h-ptab-put!"
@@ -122,14 +125,14 @@ leaf meta.9 13 "clojure.lang.IHashEq"
 leaf meta.9 14 "-unwrap"
 leaf meta.9 15 "clo-c5ba98079cfd93ea"
 leaf meta.9 16 "valAt"
-leaf meta.9 17 "clo-de54261394b0bfd1"
-leaf meta.9 18 "clo-6babf290ec4bd518"
+leaf meta.9 17 "clo-6ffadd7903381dba"
+leaf meta.9 18 "clo-eebecdd68a5fa9ca"
 leaf meta.9 19 "cons"
 leaf meta.9 20 "make-arity-fn"
 leaf meta.9 21 "invoke"
 leaf meta.9 22 "clo-5498b2d39802db4e"
 leaf meta.9 23 "nth"
-leaf meta.9 24 "clo-1e0365ca8ea81477"
+leaf meta.9 24 "clo-23f64901181c64e7"
 leaf meta.9 25 "clo-b1701a8490c9e2be"
 leaf meta.9 26 "count"
 leaf meta.9 27 "clo-97e0e2809753594f"
@@ -157,5 +160,9 @@ leaf meta.9 48 "clo-cab1b1951b792165"
 leaf meta.9 49 "vs.core/rt-kvmap-own"
 leaf meta.9 50 "zipmap"
 leaf meta.9 51 "vs.interop/register-class!"
+type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.guard/LazyColl--vs-shape" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

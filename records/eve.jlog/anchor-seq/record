@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/anchor-seq
 source vendor/eve/src/eve/jlog.cljc
 span sha256:5eed23b8fc376427b925272315e3672d2d65e38c24276f9b20d75be983a63523 118
-module meta meta.wasm sha256:8792eaa178c79f0c94158639386352be5ce1dbe2c074c32df6c8e36701bb122f 820 kind=0
-module fn fn.wasm sha256:913da1f4bfeac5865419c243bf59b74fcaad4dff30ab4ba5fae80cbbe670df43 572 kind=1 arity=65
+module meta meta.wasm sha256:c42995a65d4a72ed33603f5efc62cc4ea274f7bdfa708d5e3a15d0c70cb6af96 834 kind=0
+module fn fn.wasm sha256:fcb0cf2c505c10142c37d037dc311aa252440eb9cd2a9b805059d6666fa9548c 653 kind=1 arity=65
 leaf meta 0 "eve.jlog/anchor-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,16 +16,22 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The seq of the newest durable ANCHOR (-1: none yet)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01log"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
-leaf fn 1 "get"
-leaf fn 2 "eve.jlog/H_ANCHOR"
-leaf fn 3 "lookup-value"
-leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 5 "vs.core/rt-ptc-call2"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "eve.jlog/H_ANCHOR"
+leaf fn 4 "lookup-value"
+leaf fn 5 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 6 "vs.core/rt-ptc-call2"
 inline eve.mem/-load-i32
+type 1 [:all [t0 t1] [[:Get t0 [:key :r] t1]] [:fn [[t0] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/anchor-seq" ["log"] [1 :call "eve.mem/-load-i32" [2 :let "r__gdf695688306_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf695688306_0"]]] [8 :any "op var"]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

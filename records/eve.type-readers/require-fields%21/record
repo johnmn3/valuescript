@@ -2,8 +2,8 @@ vs-record 1
 name eve.type-readers/require-fields!
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:4930c461145ec9a87b9eaa838fa9a51fe64eec121e67583e29361127d789e6b5 148
-module meta meta.wasm sha256:b26e4918db09455f043fbec79b5dfc733156e764bb9baf6aa781cd51d09ea425 760 kind=0
-module fn fn.wasm sha256:7e17731cf88d2497f00d27c48924a218bcf2109ab71e99eade481b5342be4dca 797 kind=1 arity=66
+module meta meta.wasm sha256:5b201f77e3e94f1449fad7ea5985df05e87411e5ac7c8629b3f574b9886e445c 774 kind=0
+module fn fn.wasm sha256:6ea42e0ea5ac1ee65c60e1f213c0cffbca2fc452bda78d3a9c85208214f1bfc8 787 kind=1 arity=66
 leaf meta 0 "eve.type-readers/require-fields!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,9 +15,10 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01tag"
 leaf meta 10 "\x01data"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "map?"
 leaf fn 1 "Eve tagged type expects a field map"
 leaf fn 2 "\x02:tag"
@@ -25,5 +26,9 @@ leaf fn 3 "\x02:value"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "ex-info"
 leaf fn 6 "throw-error"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.type-readers/require-fields!" ["tag" "data"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

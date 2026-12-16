@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/merge-accs
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:77bb713193528b514cf71a4a311e1c2fc9286f676ffed7198e660153c7dec6fc 717
-module meta meta.wasm sha256:01c62dd9ad02269383e4862d0a91e23f2f13e9919712ed863253bbd0faf3c05e 827 kind=0
-module fn fn.wasm sha256:de8151435661366555139ce8e0dd73c7d1919a4bb47c37799084ad35a2a75e03 37002 kind=1 arity=67
+module meta meta.wasm sha256:63eaf8271cc51eae4c076bb3222808bdd7820c45a9a82c42ac6393689470d413 836 kind=0
+module fn fn.wasm sha256:a8df1869e4d987e944a2f4b87127fd59d7848220136865e9de2d2841e613fef8 31843 kind=1 arity=67
 leaf meta 0 "eve.hamt-util/merge-accs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,31 +16,39 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01acc"
 leaf meta 10 "\x01sec-off"
 leaf meta 11 "\x01start"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "nth"
-leaf fn 2 "vs.core/num-add"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
 leaf fn 3 "eve.hamt-util/xxh3-secret"
 leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/rt-scope-open-mark"
 leaf fn 6 "vs.core/num-double"
 leaf fn 7 "aget"
 leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "vs.core/num-mul"
+leaf fn 9 "nth"
 leaf fn 10 "identity"
-leaf fn 11 "eve.hamt-util/mul128"
-leaf fn 12 "eve.hamt-util/u32-range"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "vs.core/num-sub"
-leaf fn 15 "eve.hamt-util/xxh3-avalanche"
-leaf fn 16 "vs.core/num-long"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "eve.hamt-util/mul128"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "eve.hamt-util/u32-range"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "eve.hamt-util/xxh3-avalanche"
+leaf fn 18 "vs.core/num-long"
+leaf fn 19 "vs.core/num-mul"
 inline eve.hamt-util/add64
 inline eve.hamt-util/mul128-fold64
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t1 :long t3] [:Arith :add t3 :long t4] [:Arith :add t4 :long t5] [:Join t2 [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t6] [:Seqable t6 t7]] [:fn [[t0 t1 t2] [:tuple :long :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/merge-accs" ["acc" "sec-off" "start"] [1 :call "eve.hamt-util/xxh3-avalanche" [2 :loop [["i" [3 :const 0]] ["result" [4 :var "start"]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :const 4]] [9 :recur [10 :op "inc" ["raw"] [11 :var "i"]] [12 :call "eve.hamt-util/add64" [13 :var "result"] [14 :call "eve.hamt-util/mul128-fold64" [15 :call "eve.hamt-util/xor64" [16 :let "v__gdf1581649888_0" [17 :var "acc"] [18 :let "i__gdf1581649888_0" [19 :op "*" ["raw" "raw"] [20 :var "i"] [21 :const 2]] [22 :let "r__gdf1581649888_0" [23 :any "no-axiom vs.core/rt-nth-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--nth--2"] [27 :var "r__gdf1581649888_0"]]]]] [28 :call "eve.hamt-util/s64" [29 :op "+" ["box" "box"] [30 :var "sec-off"] [31 :op "*" ["box" "box"] [32 :var "i"] [33 :const 16]]]]] [34 :call "eve.hamt-util/xor64" [35 :let "v__gdf1581649888_1" [36 :var "acc"] [37 :let "i__gdf1581649888_1" [38 :op "inc" ["raw"] [39 :op "*" ["raw" "raw"] [40 :var "i"] [41 :const 2]]] [42 :let "r__gdf1581649888_1" [43 :any "no-axiom vs.core/rt-nth-door"] [44 :if [45 :any "no-axiom vs.core/rt-same?"] [46 :any "no-axiom vs.core/prog--nth--2"] [47 :var "r__gdf1581649888_1"]]]]] [48 :call "eve.hamt-util/s64" [49 :op "+" ["box" "box" "box"] [50 :var "sec-off"] [51 :op "*" ["box" "box"] [52 :var "i"] [53 :const 16]] [54 :const 8]]]]]]] [55 :var "result"]]]]]
+cost none :any 23
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

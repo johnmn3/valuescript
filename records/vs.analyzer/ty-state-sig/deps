@@ -1,0 +1,8 @@
+count
+deref
+nil?
+nth
+vs.analyzer/ty-preds
+vs.analyzer/ty-ss
+vs.analyzer/ty-sub
+vs.macros/defn-core

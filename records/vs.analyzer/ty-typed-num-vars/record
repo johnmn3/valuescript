@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/ty-typed-num-vars
+source src/vs/analyzer.vs
+span sha256:2cb4585e17234eaf0a4d4c4002a385636c7d9e62e9b62b25c09e7e74c851ca62 288
+module fn fn.wasm sha256:21505ea9db84fcc2bf8081e645579867c4053e7b37098b469262c7f5be17ec28 450 kind=1
+module clo-e2909ff4b6574b22 clo-e2909ff4b6574b22.wasm sha256:2a7292a3d9e053a4e5cedddca3c4c104c46ebd659a0b385b1ea984f4bc6533a7 1036 kind=1 cid=clo-e2909ff4b6574b22 capc=0 argc=2
+module clo-f583f10103768107 clo-f583f10103768107.wasm sha256:6c9fc3915fab05c8ae33c3c2cd6f7cf29cb5812c6489052ac1edbdb5f3320cb1 577 kind=1 cid=clo-f583f10103768107 capc=0 argc=2
+leaf fn 0 "clo-e2909ff4b6574b22"
+leaf fn 1 "vs.core/rt-setof-own"
+leaf fn 2 "reduce"
+leaf clo-e2909ff4b6574b22 0 "vector?"
+leaf clo-e2909ff4b6574b22 1 "nth"
+leaf clo-e2909ff4b6574b22 2 ":Num"
+leaf clo-e2909ff4b6574b22 3 "values-equal"
+leaf clo-e2909ff4b6574b22 4 ":Arith"
+leaf clo-e2909ff4b6574b22 5 "clo-f583f10103768107"
+leaf clo-e2909ff4b6574b22 6 "count"
+leaf clo-e2909ff4b6574b22 7 "conj"
+leaf clo-e2909ff4b6574b22 8 "vs.core/rt-supersede"
+leaf clo-e2909ff4b6574b22 9 "reduce"
+leaf clo-f583f10103768107 0 "string?"
+leaf clo-f583f10103768107 1 "vs.analyzer/ty-var?"
+leaf clo-f583f10103768107 2 "conj"
+inline vs.analyzer/ty-drop
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj t1 t2 t3] [:Counted t4] [:Counted t5] [:Join [:tuple] t3 t1] [:Seqable t0 t4] [:Seqable t1 t5] [:Seqable t4 t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-typed-num-vars" ["preds"] [1 :any "no-axiom reduce"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/ty-apply-fn!
+source src/vs/analyzer.vs
+span sha256:d5125d240a32be9746e40c0c78db26e9a15615f1eadf983b11437fd61457c66c 705
+module fn fn.wasm sha256:b8ee11c53d6240959aff838a981a15edea7844b9442c37ee613c56d7ab654fcb 2448 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-walk-in"
+leaf fn 4 "vs.analyzer/ty-var?"
+leaf fn 5 "vs.analyzer/ty-ctr"
+leaf fn 6 "reset!"
+leaf fn 7 "t"
+leaf fn 8 "str"
+leaf fn 9 ":fn"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.analyzer/ty-unify!"
+leaf fn 12 ":none"
+leaf fn 13 "values-equal"
+leaf fn 14 "vector?"
+leaf fn 15 "nth"
+leaf fn 16 ":any"
+leaf fn 17 ":multimethod"
+leaf fn 18 ":call-any"
+leaf fn 19 "count"
+leaf fn 20 "conj"
+leaf fn 21 "vs.core/rt-supersede"
+leaf fn 22 "vs.analyzer/ty-arity-pick"
+leaf fn 23 ":arity"
+leaf fn 24 "vs.core/rt-drop-own"
+inline vs.analyzer/ty-any
+inline vs.analyzer/ty-any?
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-fresh
+inline vs.analyzer/ty-unify-all!
+inline vs.analyzer/ty-walk
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join :string t2 t3] [:Join :string t3 t1] [:Join [:tuple :string :string] t4 t2] [:Join [:tuple :string [:tuple :string t0 :long]] [:tuple :string :string] t4]] [:fn [[:none :none t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-apply-fn!" ["f0" "ats" "nm"] [1 :let "f" [2 :call "vs.analyzer/ty-walk" [3 :var "f0"]] [4 :if [5 :call "vs.analyzer/ty-var?" [6 :var "f"]] [7 :let "r" [8 :call "vs.analyzer/ty-fresh"] [9 :any "op do"]] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :call "vs.analyzer/ty-any?" [15 :var "f"]] [16 :if [17 :any "no-axiom ="] [18 :var "f"] [19 :call "vs.analyzer/ty-any" [20 :const :other]]] [21 :if [22 :if [23 :any "no-axiom vector?"] [24 :any "no-axiom ="] [25 :const :other]] [26 :let "ars" [27 :call "vs.analyzer/ty-drop" [28 :var "f"] [29 :const 1]] [30 :let "k" [31 :call "vs.analyzer/ty-arity-pick" [32 :var "ars"] [33 :any "no-axiom count"]] [34 :if [35 :any "no-axiom <"] [36 :call "vs.analyzer/ty-any" [37 :any "vector-items"]] [38 :let "a" [39 :any "no-axiom nth"] [40 :let "ps" [41 :any "no-axiom nth"] [42 :any "op do"]]]]]] [43 :call "vs.analyzer/ty-any" [44 :const :other]]]]]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

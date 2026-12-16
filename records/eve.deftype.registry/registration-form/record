@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/registration-form
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:8147f8befb387a66a12b1f5738851ad7ec02b9fe986aad505f7d3612593acdc0 319
-module meta meta.wasm sha256:c30958e447896431b8cdbbfbc912eb53b58e66e0df2ba78c8966e9ec2bf6e275 995 kind=0
-module fn fn.wasm sha256:b849219f52f938ed197ccfc6da8feac1af1363710e8c54e2a550181166729a0f 821 kind=1 arity=67
+module meta meta.wasm sha256:f0ddcd945536366407324611e46a44db2f6b62f7a49585feb247cd45ff0768c3 1000 kind=0
+module fn fn.wasm sha256:4b3a9fecf730a16d597e0545ee69e45887a64776df9e96306e55e0c5c4ffd571 843 kind=1 arity=67
 leaf meta 0 "eve.deftype.registry/registration-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,22 +18,28 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01env"
 leaf meta 12 "\x01type-name"
 leaf meta 13 "\x01spec"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01eve.deftype.registry\x00register-host-type!"
 leaf fn 1 "\x02:ns"
 leaf fn 2 "\x02:name"
-leaf fn 3 "get-in"
-leaf fn 4 "vs.core/prog-h-load-ns"
-leaf fn 5 "vs.core/rt-ns-cur"
-leaf fn 6 "ns-name"
-leaf fn 7 "/"
-leaf fn 8 "name"
-leaf fn 9 "str"
-leaf fn 10 "\x01quote"
-leaf fn 11 "list"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "get-in"
+leaf fn 5 "vs.core/prog-h-load-ns"
+leaf fn 6 "vs.core/rt-ns-cur"
+leaf fn 7 "ns-name"
+leaf fn 8 "/"
+leaf fn 9 "name"
+leaf fn 10 "str"
+leaf fn 11 "\x01quote"
+leaf fn 12 "list"
 inline eve.deftype.registry/qualified-type-key
+type 1 [:all [t0] [] [:fn [[t0 :string :string] [:list :string]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype.registry/registration-form" ["env" "type-name" "spec"] [1 :any "no-axiom list"]]
+cost none :any 1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

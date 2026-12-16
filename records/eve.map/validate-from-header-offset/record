@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/validate-from-header-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:148dfeb56a2b23436d98c60f3c9a8ec0358ae8d6b68badc8a3310a9662615c9c 492
-module meta meta.wasm sha256:8c2c5ccfe32694b4743d284a7a32b13c8fe29af8a0bd83477b089ee6a358b417 1097 kind=0
-module fn fn.wasm sha256:441da188604e8c2cc32b676fb78acebe89ae564c61007cf98a25f5ee44599507 3365 kind=1 arity=66
+module meta meta.wasm sha256:3ef14edd3635731c21db46706a0e54f90aab5a018b3eb98340e013f507db1d24 1106 kind=0
+module fn fn.wasm sha256:866c1f2c5d409d6de3521ac6caadf28ed88b88a232c97c7530f47b7940445ede 2868 kind=1 arity=66
 leaf meta 0 "eve.map/validate-from-header-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,23 +17,27 @@ leaf meta 9 "Validate HAMT tree given an EveHashMap header slab-qualified offset
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01header-off"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-mul"
+leaf fn 4 "mmap/i32"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "eve.map/validate-hamt-tree"
-leaf fn 11 "\x02:root-off"
-leaf fn 12 "assoc"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "eve.map/validate-hamt-tree"
+leaf fn 10 "\x02:root-off"
+leaf fn 11 "assoc"
 inline eve.slab-io/read-i32
+type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/validate-from-header-offset" ["sio" "header-off"] [1 :let "root-off" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "header-off"] [5 :any "op var"]] [6 :let "result" [7 :call "eve.map/validate-hamt-tree" [8 :var "sio"] [9 :var "root-off"]] [10 :any "no-axiom assoc"]]]]
+cost none :any 5
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

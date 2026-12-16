@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-calls-set!
+source src/vs/jit_wasm.vs
+span sha256:653a6b50f18075927a67f43f417145708a5e490f8d1db2417cdc0459f5359029 189
+module fn fn.wasm sha256:b3153269cf920c2b1b5a8553cb3331774284f17f6f7e20b46db8cb30e21caa7b 830 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-calls"
+leaf fn 1 "lookup-value"
+leaf fn 2 "some?"
+leaf fn 3 "count"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.jit-wasm/w5-door-typed"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t2] [:Join [:tuple t0 t1 t2 t3] :nil :nil]] [:fn [[t0 t1 t2 t3] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-typed-calls-set!" ["mb" "fi0" "sigs" "caller"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

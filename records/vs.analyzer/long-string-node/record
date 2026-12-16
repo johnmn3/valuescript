@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/long-string-node
 source src/vs/analyzer.vs
 span sha256:5d54760a69448e9317ac72a2bbb75c31ae9393055c3b0b1eb3f4e76059bbfcee 605
-module fn fn.wasm sha256:6b2364a6ba43ebbdfcc4ef1c612d0cab6605a6472bcd7fa5d79ec42d26f89763 1023 kind=1
+module fn fn.wasm sha256:86bcbae610804add803b6421e4128113c146eb934f72f864216c0574b7c41eef 1140 kind=1
 leaf fn 0 "subs"
 leaf fn 1 "vs.core/rt-scat"
 leaf fn 2 "vs.analyzer/__vs-internId"
@@ -10,6 +10,12 @@ leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "vs.analyzer/long-string-node"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/form-vec"
+leaf fn 7 "vs.core/rt-lng-bits"
 inline vs.analyzer/long-str-chunk
+type 1 [:fn [[:string :long :long] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]
+typed 0 any,long,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/long-string-node" ["s" "a" "b"] [1 :let "n" [2 :any "no-axiom -"] [3 :let "c" [4 :call "vs.analyzer/long-str-chunk"] [5 :if [6 :any "no-axiom <="] [7 :call "vs.analyzer/make-literal-node" [8 :any "no-axiom subs"]] [9 :let "pieces" [10 :any "no-axiom bit-or"] [11 :let "m" [12 :any "no-axiom +"] [13 :call "vs.analyzer/make-call-node" [14 :call "vs.analyzer/make-var-node" [15 :call "vs.analyzer/__vs-internId" [16 :const :other]] [17 :const :other]] [18 :call "vs.analyzer/form-vec" [19 :call "vs.analyzer/reader-accum-push" [20 :call "vs.analyzer/reader-accum-push" [21 :call "vs.analyzer/reader-accum-new"] [22 :call "vs.analyzer/long-string-node" [23 :var "s"] [24 :var "a"] [25 :var "m"]]] [26 :call "vs.analyzer/long-string-node" [27 :var "s"] [28 :var "m"] [29 :var "b"]]]]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

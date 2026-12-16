@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/ty-struct-impls-note!
+source src/vs/analyzer.vs
+span sha256:8a95c7a23f3e0ea8e83c580996fdfd1ff55a55c9cde06baf2800952f5fdf0fe8 285
+module fn fn.wasm sha256:8a469b8f6770f83de4def17b8273fa5efaa45682de0ed4890d822c2ffd9dfed7 918 kind=1
+leaf fn 0 "vs.analyzer/ty-struct-impls"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.analyzer/mx-acc-from"
+leaf fn 6 "vs.analyzer/ty-impl-triples"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "reset!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-struct-impls-note!" ["qn" "form"] [1 :let "cur" [2 :any "no-axiom deref"] [3 :let "a0" [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/reader-accum-new"] [7 :call "vs.analyzer/mx-acc-from" [8 :var "cur"] [9 :const 0] [10 :any "no-axiom form-count"]]] [11 :any "op do"]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

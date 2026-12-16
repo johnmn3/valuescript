@@ -6,5 +6,9 @@ module fn fn.wasm sha256:776b702c2d563fedc2cfdc6026bf303444e0dc1d36047c3356d9610
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "0"
 leaf fn 2 "vs.core/rt-accpush"
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-accnew"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-fmt-zero-dig" [] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :any "op do"]]]
+cost none :any 2
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

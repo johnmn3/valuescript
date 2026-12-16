@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/affine->point
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:32f982a16175c49bfc3d1f037f8f8d8f3670f8b8372b8f061973e3132eb7bee7 179
-module meta meta.wasm sha256:3fe8c889099a8eee6a25d223ebb5c41b0627e864398d249a111328696ded8f76 936 kind=0
+module meta meta.wasm sha256:784f77a381996b010dec7989a40d6098227c2d05da6ec22339a8eb5fad34c9cc 934 kind=0
 module fn fn.wasm sha256:7fdb3559da1c286fc85e07af33cb096579e6d74fa0bd8044b6b006a4ce27107e 919 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/affine->point"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,11 +20,12 @@ leaf meta 12 "\x01xn"
 leaf meta 13 "\x01xd"
 leaf meta 14 "\x01yn"
 leaf meta 15 "\x01yd"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.net.ell2/P-2-BE"
 leaf fn 2 "lookup-value"
@@ -36,5 +37,9 @@ leaf fn 7 "eve.net.ed25519/unpack25519"
 leaf fn 8 "eve.net.ed25519/fmul"
 leaf fn 9 "eve.net.ed25519/gf1"
 inline eve.net.ell2/finv
+type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any :ambiguous] [:any :ambiguous] [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long] [:any :ambiguous]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/affine->point" ["modpow" "p__1"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "xn" [4 :any "no-axiom clojure.core/nth"] [5 :let "xd" [6 :any "no-axiom clojure.core/nth"] [7 :let "yn" [8 :any "no-axiom clojure.core/nth"] [9 :let "yd" [10 :any "no-axiom clojure.core/nth"] [11 :let "x" [12 :call "eve.net.ed25519/fmul" [13 :var "xn"] [14 :call "eve.net.ell2/finv" [15 :var "modpow"] [16 :var "xd"]]] [17 :let "y" [18 :call "eve.net.ed25519/fmul" [19 :var "yn"] [20 :call "eve.net.ell2/finv" [21 :var "modpow"] [22 :var "yd"]]] [23 :any "vector-items"]]]]]]]]]
+cost none :any 4
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

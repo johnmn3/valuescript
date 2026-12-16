@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/swap-cost
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:435a0d021723e418cd2f142ce6c863a4addc6c84c21ada8a4677e59044213720 283
-module meta meta.wasm sha256:da78d6c2ee0d952ceddd672abc26e8571d6d97d586d66f9fbaddb6351330f6f6 935 kind=0
-module fn fn.wasm sha256:3aa163e1f6a2b2b4ada40d70b0f539cdf11cd41a75ca12794f94323142968387 2549 kind=1 arity=65
+module meta meta.wasm sha256:99e004e6b6da996b45d6681ad5cdb3f8285caf3e545cd5d4f8a570a548dd28b4 949 kind=0
+module fn fn.wasm sha256:8230d5fe2e30e62396f4ff3d6bb23d480c25952c83aaba37d0230e384abede59 2581 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/swap-cost"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,27 +16,28 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "{:swap-us :swaps :carry-ns} of pool p, measured: \xc2\xb5s per swap of its cell, the swaps one descriptor makes there, and\x0a   ns per element a descriptor carries."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.fold/swap-costs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
 leaf fn 4 "vs.core/rt-ptc-call1"
 leaf fn 5 "\x02:form"
-leaf fn 6 "get"
-leaf fn 7 "\x02:state"
-leaf fn 8 "\x02:eve.thread.fold/swap-cost"
-leaf fn 9 "eve.thread.fold/warm!"
-leaf fn 10 "System/currentTimeMillis"
-leaf fn 11 "vs.core/num-sub"
-leaf fn 12 "vs.core/num-ge"
-leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "\x01eve.thread.fold\x00noop"
-leaf fn 15 "eve.thread.pool/submit"
-leaf fn 16 "vs.core/num-inc"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "\x02:state"
+leaf fn 9 "\x02:eve.thread.fold/swap-cost"
+leaf fn 10 "eve.thread.fold/warm!"
+leaf fn 11 "System/currentTimeMillis"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "\x01eve.thread.fold\x00noop"
+leaf fn 16 "eve.thread.pool/submit"
 leaf fn 17 "nth"
 leaf fn 18 "eve.thread.fold/carry-probe"
 leaf fn 19 "range"
@@ -56,5 +57,9 @@ leaf fn 32 "assoc"
 leaf fn 33 "vs.core/prog-h-state-swap-stmt4"
 inline eve.thread.fold/round-trip-cost
 inline eve.thread.pool/pool-descriptor
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :max :long t1 :long] [:Get t0 [:key :size] [:or :nil t4]] [:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :eve.thread.fold/swap-cost] [:or :nil t3]] [:Join t4 :long t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/swap-cost" ["p"] [1 :let "if_let__0" [2 :let "c__gdf2016234004_0" [3 :any "no-axiom deref"] [4 :let "k__gdf2016234004_0" [5 :let "c__gdf2016234004_1" [6 :call "eve.thread.pool/pool-descriptor" [7 :var "p"]] [8 :let "r__gdf2016234004_1" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf2016234004_1"]]]] [14 :let "r__gdf2016234004_0" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf2016234004_0"]]]]] [20 :if [21 :var "if_let__0"] [22 :let "f" [23 :var "if_let__0"] [24 :any "op call"]] [25 :call "eve.thread.fold/round-trip-cost" [26 :var "p"]]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

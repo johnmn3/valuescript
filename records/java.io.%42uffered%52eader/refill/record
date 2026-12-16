@@ -2,7 +2,6 @@ vs-record 1
 name java.io.BufferedReader/refill
 source src/java/io/BufferedReader.vs
 span sha256:c5ea696f8c10255beea28cfa533201bc92e833f3af61b12dda6b9d2207756b48 391
-order 1000000
 module fn fn.wasm sha256:483c5536372b4d5c80cb8307236bc03f0d321b079971c750b79281cb65ea9609 1070 kind=1 arity=66
 leaf fn 0 "\x02:rt"
 leaf fn 1 "get"
@@ -17,5 +16,9 @@ leaf fn 9 "\x02:lcr"
 leaf fn 10 "reset!"
 leaf fn 11 "count"
 leaf fn 12 "values-equal"
+type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get t0 [:key :in] t2] [:Get t0 [:key :rt] [:fn [[t2 :long] [:or :nil t1]]]]] [:fn [[[:atom [:any [:arity "assoc" 5]]] t0] [:any [:arity "assoc" 5]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.io.BufferedReader/refill" ["st" "s"] [1 :loop [["k" [2 :const 0]]] [3 :let "t" [4 :any "op call"] [5 :if [6 :any "no-axiom nil?"] [7 :any "op do"] [8 :if [9 :any "no-axiom ="] [10 :recur [11 :any "no-axiom inc"]] [12 :let "s2" [13 :any "no-axiom assoc"] [14 :any "op do"]]]]]]]
+cost none :any 4
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

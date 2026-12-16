@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/retire-replaced-path!
 source vendor/eve/src/eve/set.cljc
 span sha256:beaadda73d5d81c6a8f6f8a44482d2ef132816fc751377bf7a8498b481f4d727 1621
-module meta meta.wasm sha256:e32da80644da730e1e435d0f75962ea3919be26936fae4ccc17d32a225296131 1030 kind=0
-module fn fn.wasm sha256:583eeb250020f6ea72701d384481459ee97039d367ff06f6158b6b1ae9ccacbf 28557 kind=1 arity=68
+module meta meta.wasm sha256:96339e11c4792100227bd2e6f1e45659c9716a774ef542961d9342562f2b11d0 1032 kind=0
+module fn fn.wasm sha256:9452aa8c7e0201b981f550abd7238fbe261006fcfe54655f1876db9e84c2a4b4 21588 kind=1 arity=68
 leaf meta 0 "eve.set/retire-replaced-path!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,39 +19,41 @@ leaf meta 11 "\x01sio"
 leaf meta 12 "\x01old-root"
 leaf meta 13 "\x01new-root"
 leaf meta 14 "\x01vh"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "number?"
-leaf fn 4 "eve.slab-io/domains"
-leaf fn 5 "deref"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "mmap/i32"
-leaf fn 9 "nth"
-leaf fn 10 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 12 "vs.core/num-bnot"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "mmap/u8"
-leaf fn 15 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 16 "eve.set/NODE_TYPE_BITMAP"
-leaf fn 17 "=="
-leaf fn 18 "eve.set/MASK"
-leaf fn 19 "mmap/load-i32"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 21 "vs.core/num-dec"
-leaf fn 22 "vs.core/num-sub"
-leaf fn 23 "vs.core/num-ulong"
-leaf fn 24 "eve.set/NODE_HEADER_SIZE"
-leaf fn 25 "eve.set/SHIFT_STEP"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-not-equals"
+leaf fn 4 "number?"
+leaf fn 5 "eve.slab-io/domains"
+leaf fn 6 "deref"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "mmap/u8"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 14 "eve.set/NODE_TYPE_BITMAP"
+leaf fn 15 "=="
+leaf fn 16 "eve.set/MASK"
+leaf fn 17 "mmap/load-i32"
+leaf fn 18 "mmap/i32"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 20 "eve.set/NODE_HEADER_SIZE"
+leaf fn 21 "vs.core/num-add"
+leaf fn 22 "eve.set/SHIFT_STEP"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2 :long] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/retire-replaced-path!" ["sio" "old-root" "new-root" "vh"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :loop [["old-off" [9 :var "old-root"]] ["new-off" [10 :var "new-root"]] ["sh" [11 :const 0]]] [12 :if [13 :let "and__0'1" [14 :any "no-axiom vs.core/num-not-equals"] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom vs.core/num-not-equals"] [18 :var "and__0'1"]]] [19 :any "op do"] [20 :const nil]]] [21 :const nil]]]
+cost none :any 3
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

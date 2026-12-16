@@ -2,6 +2,11 @@ vs-record 1
 name vs.jit-wasm/anode-tk-interopprp
 source src/vs/jit_wasm.vs
 span sha256:a42851bc3e971f052f9a956ba9fb205f66f3a1950d1605a30cf61afaffe68358 72
-module fn fn.wasm sha256:c3400786040fb70d824ce83df303155c8de2d72de633ef66af3d218b22ef31fe 333 kind=1
+module fn fn.wasm sha256:5c98614d6cbd133529bd7c789d588c719b05d095389255527f4bbb55fcb47a98 355 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/anode-tk-interopprp" [] [1 :any "no-axiom bit-or"]]
+cost none :any 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

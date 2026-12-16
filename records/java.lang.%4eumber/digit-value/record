@@ -2,7 +2,6 @@ vs-record 1
 name java.lang.Number/digit-value
 source src/java/lang/Number.vs
 span sha256:47934cc31c1d01518c01da62d8d6eb69aef3d91704aa71e6ac4ee7b5dd6af4a4 54
-order 1000000
 module fn fn.wasm sha256:7aca760b4aa7864f94337b670a7c3b33f26f04d9acd7cb6570fa79a4e6952d05 2911 kind=1 arity=66
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
@@ -13,5 +12,9 @@ leaf fn 5 "values-equal"
 leaf fn 6 "nth"
 leaf fn 7 "identity"
 leaf fn 8 "less-than"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :sub t0 :long t3] [:Arith :sub t0 [:any [:no-instance :Seqable "[:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]"]] t4] [:Join :long t4 t5] [:Join :long t5 t6] [:Join t3 :long t7] [:Join t3 t11 t10] [:Join t3 t12 t11] [:Join t3 t6 t9] [:Join t3 t7 t12] [:Join t8 :long t2] [:Join t9 t10 t8]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Number/digit-value" ["cp" "radix"] [1 :call "java.lang.Character/digit-value" [2 :var "cp"] [3 :var "radix"]]]
+cost none :callee 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

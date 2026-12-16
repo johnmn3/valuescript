@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/next-id
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:a62bb9bcd6e42519f4758fe8f5335fa864c491fda8420f002e54b862a515550c 183
-module meta meta.wasm sha256:b95122b6555a38e484bbc6c76d667f7a45ff8474d86aa091ac31a4a85e46acd9 887 kind=0
-module fn fn.wasm sha256:258c5c5282b4f4664c005efc27501ff4f69422a42877dbdb50279f8318f2b0fb 1697 kind=1 arity=65
+module meta meta.wasm sha256:33666734b20bcd555f0387813d3f14804c9b79ac0384b21042d32ceee4b26719 901 kind=0
+module fn fn.wasm sha256:e5143e41ab56e07282c14f3aca459bfa7c59066c39f163d24dca040789a4b415 1725 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/next-id"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,25 +16,26 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A process-unique id: this thread's address and a counter (each isolate counts on its own; its address differs)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01tag"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread-host/*self*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.base.thread/worker-id*"
 leaf fn 3 "eve.thread-host/selves"
 leaf fn 4 "deref"
-leaf fn 5 "get"
-leaf fn 6 "eve.thread-host/window"
-leaf fn 7 "mmap/add-i32!"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "vs.core/rt-win-open"
-leaf fn 11 "vs.core/rt-win-q1"
-leaf fn 12 "vs.core/rt-win-q2"
-leaf fn 13 "eve.thread-host/registry"
-leaf fn 14 "assoc"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "eve.thread-host/window"
+leaf fn 8 "mmap/add-i32!"
+leaf fn 9 "vs.core/rt-win-open"
+leaf fn 10 "vs.core/rt-win-q1"
+leaf fn 11 "vs.core/rt-win-q2"
+leaf fn 12 "eve.thread-host/registry"
+leaf fn 13 "assoc"
+leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "\x02:queue"
 leaf fn 16 "atom"
 leaf fn 17 "\x02:starter"
@@ -42,8 +43,13 @@ leaf fn 18 "vs.core/rt-kvmap-own"
 leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 20 "/"
 leaf fn 21 "eve.thread.cell/counter"
-leaf fn 22 "swap!"
-leaf fn 23 "str"
+leaf fn 22 "vs.core/num-inc"
+leaf fn 23 "swap!"
+leaf fn 24 "str"
 inline eve.thread-host/self
+type 1 [:fn [[:string] :string]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/next-id" ["tag"] [1 :any "no-axiom str"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

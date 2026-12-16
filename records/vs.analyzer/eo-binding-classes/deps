@@ -1,0 +1,15 @@
++
+<
+count
+deref
+keyword
+nth
+reset!
+vs.analyzer/eo-source-run!
+vs.analyzer/eo-table
+vs.analyzer/eo-watch
+vs.analyzer/eo-watch-out
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-passoc
+vs.macros/defn-core

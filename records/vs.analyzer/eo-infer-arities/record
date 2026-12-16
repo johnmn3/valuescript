@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/eo-infer-arities
+source src/vs/analyzer.vs
+span sha256:bf22f15870d052e3dc23765cd7f23af0b6a81a97a9b42bb1b7a4190c30e4aad4 830
+module fn fn.wasm sha256:fa7cd5d5cb774a343862ab96ef12824594f7cf728e7fddd4c38aafad667997fd 2055 kind=1
+leaf fn 0 "vs.analyzer/eo-ars-entries"
+leaf fn 1 "vs.analyzer/eo-self"
+leaf fn 2 "lookup-value"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/eo-self-ents"
+leaf fn 5 "vs.analyzer/eo-self-used"
+leaf fn 6 "vs.analyzer/eo-watch"
+leaf fn 7 "deref"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/eo-watch-out"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "vs.analyzer/eo-frame-run"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/rt-supersede"
+leaf fn 15 "vs.analyzer/eo-ent=?"
+inline vs.analyzer/eo-ents=?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t3 t4 t5] [:Conj t6 t7 t8] [:Conj t9 t7 t10] [:Counted t11] [:Counted t12] [:Counted t13] [:Counted t1] [:Counted t3] [:Join [:tuple [:or :nil t0] :long :boolean :long [:tuple] :long [:vec :long] :string [:tuple]] [:tuple [:or :nil t0] :long :boolean :long [:vec :none] :long [:vec :none] :string :nil] t4] [:Join [:tuple [:or :nil t0] :long :boolean :long [:tuple] :long [:vec :long] :string] [:tuple [:or :nil t0] :long :boolean :long [:tuple] :long [:vec :long] :string [:tuple]] t7] [:Join [:tuple] t10 t9] [:Join [:tuple] t12 t13] [:Join [:tuple] t5 t3] [:Join [:tuple] t8 t6] [:Join t3 t14 t2] [:Join t3 t9 t14] [:Join t6 t3 :nil] [:Seqable t1 t17] [:Seqable t11 t12] [:Seqable t12 t15] [:Seqable t13 t16] [:Seqable t17 [:any [:no-summary "form-nth"]]] [:Seqable t3 t11]] [:fn [[[:or :nil t0] t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-infer-arities" ["q" "ars"] [1 :let "out" [2 :loop [["ents" [3 :call "vs.analyzer/eo-ars-entries" [4 :var "q"] [5 :var "ars"] [6 :const :other]]] ["round" [7 :const 0]]] [8 :any "op do"]] [9 :any "op do"]]]
+cost none :callee 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

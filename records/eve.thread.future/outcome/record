@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.future/outcome
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:5aed8969a4b77d719a09ac3288f97bc47878e2455c6888b7c84a5f64c1a67c40 545
-module meta meta.wasm sha256:e1f635590886ce5bebb1c0469c34ff0569668089158e5ead9ac9c9516d0f2276 983 kind=0
-module fn fn.wasm sha256:aaadf73be274c00c0852e17e48e98c87e4a3306ae744ba0760293d31d1f4cfd6 1171 kind=1 arity=65
+module meta meta.wasm sha256:696b9405b760db896d099f0cd54f9128924de211aa84f7eebe65a73f5c56fab2 997 kind=0
+module fn fn.wasm sha256:70662c44c160332cb86986f4cafad3210e081370b1d5ae88e100da080d32e9d6 1587 kind=1 arity=65
 leaf meta 0 "eve.thread.future/outcome"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,30 +16,39 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A done descriptor's answer: its value, or a throw \xe2\x80\x94 cancelled (ex-data :eve.thread/cancelled), or the task's error\x0a   out of band (ex-data the error's {:class :message :data}, :eve.thread/failed true)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01dd"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cancelled"
 leaf fn 1 "\x02:state"
-leaf fn 2 "get"
-leaf fn 3 "identical?"
-leaf fn 4 "\x02:cancel-requested"
-leaf fn 5 "true?"
-leaf fn 6 "eve.thread: cancelled: "
-leaf fn 7 "\x02:id"
-leaf fn 8 "str"
-leaf fn 9 "\x02:eve.thread/cancelled"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "\x02:done"
-leaf fn 14 "\x02:value"
-leaf fn 15 "eve.thread: task failed: "
-leaf fn 16 "\x02:error"
-leaf fn 17 "\x02:message"
-leaf fn 18 "\x02:eve.thread/failed"
-leaf fn 19 "assoc"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "identical?"
+leaf fn 5 "\x02:cancel-requested"
+leaf fn 6 "true?"
+leaf fn 7 "eve.thread: cancelled: "
+leaf fn 8 "\x02:id"
+leaf fn 9 "vs.core/rt-str2-door"
+leaf fn 10 "vs.core/prog--str--2"
+leaf fn 11 "identity"
+leaf fn 12 "\x02:eve.thread/cancelled"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "\x02:done"
+leaf fn 18 "\x02:value"
+leaf fn 19 "eve.thread: task failed: "
+leaf fn 20 "\x02:error"
+leaf fn 21 "\x02:message"
+leaf fn 22 "\x02:eve.thread/failed"
+leaf fn 23 "assoc"
 inline eve.thread.descriptor/cancelled?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Assoc t2 [:key :eve.thread/failed] :boolean [:map :keyword t3]] [:Get t0 [:key :cancel-requested] t5] [:Get t0 [:key :error] t2] [:Get t0 [:key :id] t6] [:Get t0 [:key :state] t7] [:Get t0 [:key :value] t1] [:Get t2 [:key :message] t4]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.future/outcome" ["dd"] [1 :if [2 :call "eve.thread.descriptor/cancelled?" [3 :var "dd"]] [4 :any "op throw"] [5 :if [6 :any "no-axiom clojure.core/identical?"] [7 :let "r__gdf51059051_4" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf51059051_4"]]] [13 :any "op throw"]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

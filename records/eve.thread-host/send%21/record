@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/send!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:ae79b1170d9828f204ff5c54f12a520550c2127946dfe7fb769c5af95e978712 179
-module meta meta.wasm sha256:2e7bae9d7c6f48888f51364cb985dd96fef4c2c5b1ae386e8f6b1248db60a849 738 kind=0
-module fn fn.wasm sha256:4997440a8222a699037c5d0c2b10c83b0ea4fd85abed201347911efabc705481 1443 kind=1 arity=66
+module meta meta.wasm sha256:3ee881e6a2cbf72adb845b8c5011ee5724da383d17a5aa081dd7721f763a9239 752 kind=0
+module fn fn.wasm sha256:52086519ef6d668c031ea79950fb3ac9128cd3c7fc3a59f22a9bb89832eab88e 1535 kind=1 arity=66
 leaf meta 0 "eve.thread-host/send!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,26 +15,32 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01addr"
 leaf meta 10 "\x01msg"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread-host/registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "get"
-leaf fn 4 "vs.core/rt-win-open"
-leaf fn 5 "vs.core/rt-win-q1"
-leaf fn 6 "vs.core/rt-win-q2"
-leaf fn 7 "\x02:queue"
-leaf fn 8 "conj"
-leaf fn 9 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 10 "eve.thread-host/window"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-mul"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/rt-win-open"
+leaf fn 7 "vs.core/rt-win-q1"
+leaf fn 8 "vs.core/rt-win-q2"
+leaf fn 9 "\x02:queue"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 12 "eve.thread-host/window"
 leaf fn 13 "vs.core/num-add"
 leaf fn 14 "mmap/add-i32!"
 leaf fn 15 "mmap/notify!"
+leaf fn 16 "vs.core/num-mul"
 inline eve.thread-host/futex-of
 inline eve.thread-host/mailbox-of
+type 1 [:all [t0 t1 t2] [[:Arith :mul :long t0 t2]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread-host/send!" ["addr" "msg"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

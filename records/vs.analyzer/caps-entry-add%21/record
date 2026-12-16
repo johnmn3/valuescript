@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/caps-entry-add!
+source src/vs/analyzer.vs
+span sha256:518951c9f67ad4559d787b15c22b2479caf08c5c16d9de747b721866e668ec46 643
+module fn fn.wasm sha256:3dcc7d524dc16852b3df6ad9c73fc8cd99e0d1aa5070e935bb389fed19233b27 1565 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.analyzer/eo-self"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.analyzer/eo-capv"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "identity"
+leaf fn 10 "values-equal"
+leaf fn 11 "reset!"
+inline vs.analyzer/caps-has?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Counted t1] [:Counted t2] [:Join [:tuple] t3 t1] [:Seqable t0 t3] [:Seqable t1 t4] [:Seqable t2 t5] [:Seqable t4 t2]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/caps-entry-add!" ["e"] [1 :let "cals" [2 :if [3 :any "no-axiom <"] [4 :op "vector" []] [5 :any "no-axiom nth"]] [6 :let "self" [7 :any "no-axiom deref"] [8 :any "op do"]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

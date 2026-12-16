@@ -1,0 +1,14 @@
++
+<
+=
+bit-or
+bit-shift-left
+count
+deref
+nth
+reset!
+vs.analyzer/eo-label!
+vs.analyzer/eo-lat
+vs.analyzer/eo-rk
+vs.analyzer/eo-rn
+vs.macros/defn-core

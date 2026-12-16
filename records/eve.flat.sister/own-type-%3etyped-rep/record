@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/own-type->typed-rep
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:1b1508593509c29baf4c45d5ecb496fd25aef9beed551f583c6ae1e4961aa0f6 481
-module meta meta.wasm sha256:32ca1e2946b20d9d926fc64e6f6865140af12ba47c1895b1ebd6f77646eef1cc 993 kind=0
-module fn fn.wasm sha256:b9a52970a3552f3741f055aed98e0d80e7c95e2fc082a7f9e35162444f06766c 1021 kind=1 arity=65
+module meta meta.wasm sha256:9e2412390e328cce00b473f0800961d523c4b805fd4619e0e5cc73530cd0c55b 1007 kind=0
+module fn fn.wasm sha256:6157bfed9c83fed0bcb973055d1291ebb34ff22e595baceb2599a9dad4f5973f 1121 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/own-type->typed-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A slab own-type instance (own-type-instance?) as the chunk\x0a      writer's typed rep, claimed through the NOMINAL converter so a\x0a      collection-shaped deftype keeps its type key. Nil otherwise."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01v"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.sister/own-type-instance?"
 leaf fn 1 "eve.flat.sister/*own-type-seen*"
 leaf fn 2 "lookup-value"
@@ -28,11 +29,16 @@ leaf fn 4 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 5 "vs.core/rt-ptc-call1"
 leaf fn 6 "eve.flat.sister/descriptors"
 leaf fn 7 "deref"
-leaf fn 8 "get"
-leaf fn 9 "\x02:fingerprint"
-leaf fn 10 "eve.flat.sister/field-values"
-leaf fn 11 "eve.flat.sister/typed-rep-of"
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--2"
+leaf fn 10 "\x02:fingerprint"
+leaf fn 11 "eve.flat.sister/field-values"
+leaf fn 12 "eve.flat.sister/typed-rep-of"
 inline eve.deftype-proto.data/-sabp-type-key
 inline eve.flat.sister/descriptor
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.sister/own-type->typed-rep" ["v"] [1 :if [2 :call "eve.flat.sister/own-type-instance?" [3 :var "v"]] [4 :any "op do"] [5 :const nil]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/hmac-sha256
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:913068137cb8bc7e27dc973cd9c9ac5d6dc3d1251499b25136d64dc6c7eff412 298
-module meta meta.wasm sha256:8509b0c42235399d079225000ac394dc5f6bbedf6b846916c089ca7e496df0c0 840 kind=0
-module fn fn.wasm sha256:2a128402b3665c62d6f360a1d7858e8d75adc375c1e0df568921da2855c68c0a 1168 kind=1 arity=66
+module meta meta.wasm sha256:24fd6ab31a6851e25c185a106dd274b420ce88bd37cec5188c81fec392c11910 849 kind=0
+module fn fn.wasm sha256:f15ab17b8ddffe30fe177b2bcc23b8abdd7520c60f2042d016d23a2a7cbd2a99 1123 kind=1 arity=66
 leaf meta 0 "eve.net.portable-crypto/hmac-sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,20 +17,25 @@ leaf meta 9 "RFC 2104 over SHA-256"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01key"
 leaf meta 12 "\x01msg"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "eve.net.sha256/sha256"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-sub"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "eve.net.sha256/sha256"
+leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "repeat"
 leaf fn 6 "into"
 leaf fn 7 "clo-2678fb1a5476c2aa"
 leaf fn 8 "mapv"
 leaf fn 9 "clo-5ebd9c4f828f43f0"
 inline eve.net.portable-crypto/sha256
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj t2 :long t3] [:Counted t2] [:Join [:vec [:any [:no-instance :Seqable "[:tuple t0 t1 t1 t2]"]]] [:vec t4] t2] [:Seqable t0 t4] [:Seqable t1 t5] [:Seqable t3 :long]] [:fn [[t0 t1] [:vec [:any [:no-instance :Seqable "[:tuple t0 t1 t1 t2]"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.portable-crypto/hmac-sha256" ["key" "msg"] [1 :let "k" [2 :any "no-axiom vec"] [3 :let "k'1" [4 :if [5 :op ">" ["raw" "raw"] [6 :op "count" ["any"] [7 :var "k"]] [8 :const 64]] [9 :call "eve.net.portable-crypto/sha256" [10 :var "k"]] [11 :var "k"]] [12 :let "k'2" [13 :any "no-axiom into"] [14 :call "eve.net.portable-crypto/sha256" [15 :any "no-axiom into"]]]]]]
+cost none :any 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

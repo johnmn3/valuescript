@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.aes/aes256-encrypt-block
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:9620feb2cba89de112a18d99ae306e04943af08a4871782934e3a65a7327fb6b 117
-module meta meta.wasm sha256:0b39c3488a2122f19a5d3489411860cd3bb75773dff6114410169fd877c2b1ba 852 kind=0
-module fn fn.wasm sha256:9473b93a40a1fc613380314372ecce4b6d757656f64759330963f41e7bcdf307 976 kind=1 arity=66
+module meta meta.wasm sha256:4e5e796a999364f73f443cac8bb71fddf7d446d1b8d89d29abfad211a13eb37b 861 kind=0
+module fn fn.wasm sha256:9c28ac4a306229a0742ea9bc109b31fbfebd5c4b577be367306267efa0cfbdfe 1176 kind=1 arity=66
 leaf meta 0 "eve.net.aes/aes256-encrypt-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,20 +17,25 @@ leaf meta 9 "one 16-byte block under a 32-byte key"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01key"
 leaf meta 12 "\x01block"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.aes/expand-key"
 leaf fn 1 "vec"
-leaf fn 2 "nth"
-leaf fn 3 "vs.core/num-bxor"
-leaf fn 4 "lookup-value"
-leaf fn 5 "mapv"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-inc"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-bxor"
+leaf fn 6 "lookup-value"
+leaf fn 7 "mapv"
 leaf fn 8 "eve.net.aes/sub-shift"
 leaf fn 9 "eve.net.aes/mix"
 inline eve.net.aes/encrypt-with
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:vec [:vec t2]] [:vec [:any [:arity "mapv" 3]]] [:vec t3]] [:Seqable t0 t2] [:Seqable t1 t5] [:Seqable t3 t4]] [:fn [[t0 t1] [:any [:arity "mapv" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.aes/aes256-encrypt-block" ["key" "block"] [1 :call "eve.net.aes/encrypt-with" [2 :call "eve.net.aes/expand-key" [3 :var "key"]] [4 :var "block"]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

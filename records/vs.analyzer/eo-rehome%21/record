@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/eo-rehome!
+source src/vs/analyzer.vs
+span sha256:fc3ce823415f0f1c2500e5f976dbfa51a25d2761496ed12aae96016250e20a3b 721
+module fn fn.wasm sha256:49feae1fe1f150ed977eb326e1643ebdc34ad741636389451ae5ea342e8ca8e8 4331 kind=1
+leaf fn 0 "vs.analyzer/eo-rk"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "vs.analyzer/eo-rh"
+leaf fn 5 "nth"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/eo-rph"
+leaf fn 8 ""
+leaf fn 9 "vs.analyzer/eo-rh-add!"
+leaf fn 10 "vs.analyzer/eo-rph-add!"
+leaf fn 11 "vs.analyzer/eo-rm"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/eo-rp"
+inline vs.analyzer/eo-cv-root?
+inline vs.analyzer/eo-frame-cell?
+inline vs.analyzer/eo-m!
+inline vs.analyzer/eo-p!
+inline vs.analyzer/eo-vhas?
+type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2] [:Seqable t2 :long]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-rehome!" ["p" "cv"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "m" [4 :any "no-axiom count"] [5 :loop [["q" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "hw" [10 :call "vs.analyzer/eo-vhas?" [11 :any "no-axiom nth"] [12 :var "p"]] [13 :let "hp" [14 :call "vs.analyzer/eo-vhas?" [15 :any "no-axiom nth"] [16 :var "p"]] [17 :any "op do"]]] [18 :const nil]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

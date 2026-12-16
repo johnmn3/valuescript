@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/readable?
 source vendor/eve/src/eve/tally.cljc
 span sha256:a90fdcf87df6335cd6aac72288cbec949c1096028ac0bd5e8d8fe8d049fe9f16 253
-module meta meta.wasm sha256:ba27c5b3c7ca41996f17e2b16cd2fd163710ff3397e6fa988ef0161ec232689f 984 kind=0
-module fn fn.wasm sha256:291af7b5676870cabc9c49e6dba14023909d7ec10b9c9f0493b630dd2a471a08 12388 kind=1 arity=67
+module meta meta.wasm sha256:02d5a54d94ac225bfb2438a0eac0e018e5682b211978c8668a0eb415c9a42f00 990 kind=0
+module fn fn.wasm sha256:2d8ac3f64ee1f17fa782b8e678d19c3701e0fab20667d07012c169ca2d451549 9302 kind=1 arity=67
 leaf meta 0 "eve.tally/readable?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,29 +18,33 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
 leaf meta 13 "\x01kind"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:opaque"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "\x02:deftype"
 leaf fn 3 "number?"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "mmap/u8"
-leaf fn 8 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "vs.core/num-bor"
-leaf fn 11 "eve.deftype-proto.serialize/type-refs-registry"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "vs.core/num-int"
-leaf fn 15 "get"
-leaf fn 16 "some?"
-leaf fn 17 "mmap/i32"
+leaf fn 5 "mmap/u8"
+leaf fn 6 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "eve.deftype-proto.serialize/type-refs-registry"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.core/num-int"
+leaf fn 12 "vs.core/rt-get-door"
+leaf fn 13 "vs.core/prog--get--2"
+leaf fn 14 "some?"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/i32"
 inline eve.tally/type-layout
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/readable?" ["sio" "off" "kind"] [1 :let "case__0" [2 :var "kind"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :const :other] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :any "no-axiom some?"] [9 :const :other]]]]]
+cost none :any 4
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

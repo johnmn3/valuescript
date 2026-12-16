@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/transform-method-body
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:386dccb008f67c1b0d5fa6cd7f6aa346780041eed291b36b209b755696c02be4 824
-module meta meta.wasm sha256:8dd879d2415f6091f08812e9a2709c7a635c109b625b4f8b08ab75324e429420 1198 kind=0
+module meta meta.wasm sha256:d8e8cf09b4ac2ede933473686ebf4f599c3d753525466b3f2f35822156ce0f89 1203 kind=0
 module fn fn.wasm sha256:f9641ced7873c6674aa0cc289107398b18277d7f557f2193b77ea98c709584af 828 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.vocab/transform-method-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01body"
 leaf meta 12 "\x01fields"
 leaf meta 13 "\x01field-map"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-a692a362aa09c837"
 leaf fn 1 "map"
 leaf fn 2 "eve.deftype-proto.vocab/field-bindings"
@@ -31,5 +32,9 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "\x01let"
 leaf fn 7 "vec"
 leaf fn 8 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t11 [:key :type-class] t12] [:Get t11 [:key :type-hint] t14] [:Get t2 :string t3] [:Get t3 [:key :cached?] t4] [:Get t3 [:key :mutability] t7] [:Get t3 [:key :name] t10] [:Get t3 [:key :offset] :string] [:Get t5 [:key :cached?] t6] [:Get t5 [:key :name] :string] [:Get t5 [:key :offset] :string] [:Get t8 [:key :mutability] t9] [:Get t8 [:key :type-class] t13] [:Get t8 [:key :type-hint] t15] [:Join [:map :keyword t16] t3 t11] [:Join [:map :keyword t17] t5 t8] [:Seqable t0 :nil] [:Seqable t1 t5] [:Seqable t3 [:tuple :keyword t16]] [:Seqable t5 [:tuple :keyword t17]]] [:fn [[t0 t1 t2] [:or [:list [:any :apply-unknown]] [:seq [:any :apply-unknown]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/transform-method-body" ["body" "fields" "field-map"] [1 :let "rewritten" [2 :any "no-axiom map"] [3 :let "field-read-bindings" [4 :call "eve.deftype-proto.vocab/field-bindings" [5 :var "fields"]] [6 :if [7 :any "no-axiom empty?"] [8 :var "rewritten"] [9 :any "no-axiom list"]]]]]
+cost none :any 2
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

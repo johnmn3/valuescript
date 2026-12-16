@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.serialize/convert-to-eve
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:ad0146c15afa49bc2484d738e5083c1c1b8e2435f2fbfef10db40cc61ee4ebf1 430
-module meta meta.wasm sha256:88ff22799c9eb8ef970b801d977042292340d36f18e05aea787606e9e70d9333 1003 kind=0
-module fn fn.wasm sha256:fa2cb232710f50104960895d77e50bcf3c31656619a23ceb9b027145664b070e 1291 kind=1 arity=66
+module meta meta.wasm sha256:d641a1ecef0465220931c4a17dbadcf81d700fdc4822a2d286fe677e52f4c03c 1012 kind=0
+module fn fn.wasm sha256:3842879fa534f1e325033db0694fe5f4b874dac2db6f9d2c05a63857493aab7d 1360 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.serialize/convert-to-eve"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,18 +17,25 @@ leaf meta 9 "Convert a plain value to its slab-backed Eve type through the regis
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01v"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/builders"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.core/char-count"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "nth"
-leaf fn 6 "eve.deftype-proto.serialize/default-sio-fn"
-leaf fn 7 "vs.core/num-inc"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "nth"
+leaf fn 9 "eve.deftype-proto.serialize/default-sio-fn"
 inline eve.deftype-proto.serialize/default-sio
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.serialize/convert-to-eve" ["sio" "v"] [1 :let "bs" [2 :any "no-axiom deref"] [3 :let "n" [4 :any "count-receiver"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "vec__0" [12 :let "r__gdf1574351105_1" [13 :any "no-axiom vs.core/rt-nth-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--nth--2"] [17 :var "r__gdf1574351105_1"]]] [18 :let "pred" [19 :any "no-axiom clojure.core/nth"] [20 :let "builder" [21 :any "no-axiom clojure.core/nth"] [22 :if [23 :any "op call"] [24 :any "op call"] [25 :recur [26 :op "inc" ["raw"] [27 :var "i"]]]]]]] [28 :const nil]]]]]]
+cost none :any 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sc-ok?
 source src/vs/analyzer.vs
 span sha256:b5d2407fe183801078ebfc8d4fa701f807009b69b2072a2c9af99fffec088fb9 1327
-module fn fn.wasm sha256:1e2f5c4911c876188edcf62e553e9511f9bff704297512975b57637583570194 8196 kind=1
+module fn fn.wasm sha256:21ad7772abfcf834d8dffc379ba35874ccada35eeda9cb4a1ef1a7ea5ac6e34f 8397 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
@@ -24,10 +24,18 @@ leaf fn 17 "fn"
 leaf fn 18 "fn*"
 leaf fn 19 "letfn"
 leaf fn 20 "quote"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-double"
 inline vs.analyzer/sc-first?
 inline vs.analyzer/sc-kids-ok?
 inline vs.analyzer/sc-next?
 inline vs.analyzer/sc-recur?
 inline vs.analyzer/zh-is?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t1 :long t5] [:Arith :add t2 :long t6]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 t2 t3 [:or :nil t4]] :boolean]]]
+typed 0 any,any,long,long,any,any>any fn$t0
+typed 1 any,any,double,double,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/sc-ok?" ["x" "a" "j" "nb" "locals" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom not"] [4 :if [5 :any "no-axiom form-vector?"] [6 :call "vs.analyzer/sc-kids-ok?" [7 :var "x"] [8 :const 0] [9 :var "a"] [10 :var "j"] [11 :var "nb"] [12 :var "locals"] [13 :var "ns"]] [14 :if [15 :let "or__0" [16 :any "no-axiom form-map?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :call "vs.analyzer/form-set?" [21 :var "x"]]]] [22 :any "no-axiom not"] [23 :if [24 :any "no-axiom not"] [25 :const :other] [26 :if [27 :any "no-axiom ="] [28 :const :other] [29 :if [30 :call "vs.analyzer/sc-recur?" [31 :var "x"]] [32 :if [33 :any "no-axiom ="] [34 :let "n" [35 :any "no-axiom form-count"] [36 :loop [["i" [37 :const 1]]] [38 :if [39 :any "no-axiom <"] [40 :if [41 :if [42 :any "no-axiom ="] [43 :call "vs.analyzer/sc-next?" [44 :any "no-axiom form-nth"] [45 :var "a"] [46 :var "locals"] [47 :var "ns"]] [48 :call "vs.analyzer/sc-ok?" [49 :any "no-axiom form-nth"] [50 :var "a"] [51 :var "j"] [52 :var "nb"] [53 :var "locals"] [54 :var "ns"]]] [55 :recur [56 :any "no-axiom +"]] [57 :const :other]] [58 :const :other]]]] [59 :const :other]] [60 :if [61 :call "vs.analyzer/sc-first?" [62 :var "x"] [63 :var "a"] [64 :var "locals"] [65 :var "ns"]] [66 :const :other] [67 :if [68 :call "vs.analyzer/sc-test?" [69 :var "x"] [70 :var "a"] [71 :var "locals"] [72 :var "ns"]] [73 :call "vs.analyzer/sc-kids-ok?" [74 :var "x"] [75 :const 2] [76 :var "a"] [77 :var "j"] [78 :var "nb"] [79 :var "locals"] [80 :var "ns"]] [81 :if [82 :call "vs.analyzer/sc-plain-head?" [83 :var "x"] [84 :var "locals"] [85 :var "ns"]] [86 :if [87 :call "vs.analyzer/sc-binds-core?" [88 :var "x"] [89 :var "locals"] [90 :var "ns"]] [91 :const :other] [92 :call "vs.analyzer/sc-kids-ok?" [93 :var "x"] [94 :const 1] [95 :var "a"] [96 :var "j"] [97 :var "nb"] [98 :var "locals"] [99 :var "ns"]]] [100 :if [101 :call "vs.analyzer/zh-capture-head?" [102 :var "x"] [103 :var "ns"]] [104 :if [105 :call "vs.analyzer/zh-mentions?" [106 :var "x"] [107 :var "a"]] [108 :const :other] [109 :let "h0" [110 :any "no-axiom form-nth"] [111 :let "h" [112 :if [113 :any "no-axiom reader-symbol?"] [114 :any "no-axiom reader-symbol-name"] [115 :const :other]] [116 :let "or__0'1" [117 :any "no-axiom ="] [118 :if [119 :var "or__0'1"] [120 :var "or__0'1"] [121 :let "or__1" [122 :any "no-axiom ="] [123 :if [124 :var "or__1"] [125 :var "or__1"] [126 :let "or__2" [127 :any "no-axiom ="] [128 :if [129 :var "or__2"] [130 :var "or__2"] [131 :let "or__3" [132 :any "no-axiom ="] [133 :if [134 :var "or__3"] [135 :var "or__3"] [136 :let "or__4" [137 :any "no-axiom ="] [138 :if [139 :var "or__4"] [140 :var "or__4"] [141 :let "or__5" [142 :any "no-axiom ="] [143 :if [144 :var "or__5"] [145 :var "or__5"] [146 :any "no-axiom not"]]]]]]]]]]]]]]]] [147 :call "vs.analyzer/sc-kids-ok?" [148 :var "x"] [149 :const 0] [150 :var "a"] [151 :var "j"] [152 :var "nb"] [153 :var "locals"] [154 :var "ns"]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

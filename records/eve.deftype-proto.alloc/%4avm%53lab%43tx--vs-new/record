@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/JvmSlabCtx--vs-new
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
 order 1000000
-module fn fn.wasm sha256:669ac255e658a85d0ef30d1b8561b3a60b8642ac316e53938b71f756b1e73c4e 1164 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:9b05a5c6955d526a71c47d1edfe8d3591cbfc211c3d384da7b8891c307bd476f 1172 kind=1 arity=71 rest=1
 leaf fn 0 "nth"
 leaf fn 1 "eve.deftype-proto.alloc/JvmSlabCtx--vs-shape"
 leaf fn 2 "lookup-value"
@@ -11,5 +11,9 @@ leaf fn 3 "\x02:vs-lay--1267614709"
 leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
 leaf fn 6 "vs.core/num-long"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/JvmSlabCtx--vs-new" ["regions" "bitmap-regions" "data-offsets" "bitmap-offsets" "total-blocks" "block-sizes" "file-paths" "bitmap-paths" "max-blocks" "desc-regions" "desc-flags-regions" "desc-pointer-regions" "desc-offsets" "mem-budget" "segment-bytes"] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :any "op do"]]]
+cost none :any 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

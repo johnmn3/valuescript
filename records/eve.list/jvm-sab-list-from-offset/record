@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/jvm-sab-list-from-offset
 source vendor/eve/src/eve/list.cljc
 span sha256:de730dc5088c873ca46c7d2b5c0739f011ccd8f2bb515ebb068c51dc7249e48d 576
-order 1000000
+order 1
 module fn fn.wasm sha256:644cbe35bf67002582e6aed46fb4e9aab0e53520608e132be19aed2317c3d428 636 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:23a8b709c6ece8301caa13890ad99f4aa190f90e4516bd78fa15902b81fc7590 670 kind=1 arity=67
 leaf fn 0 "eve.list/EveList--vs-shape"
@@ -15,5 +15,9 @@ leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "\x02:vs-lay-466857137"
 leaf fn.1 3 "vs.core/rt-struct-alloc-t"
 leaf fn.1 4 "vs.core/rt-struct-set-mut"
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t2 t3 t4] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/jvm-sab-list-from-offset" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

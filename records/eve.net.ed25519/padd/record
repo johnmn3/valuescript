@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/padd
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:50a332fc3b9696236b03b530c07bef2c5cf7277fdee0e92b3000905f853e5b71 399
-module meta meta.wasm sha256:a05b6e91fd2df6b2f3ddd7e0b29baebab10e29619879a2981d0c6fa7eb506973 981 kind=0
+module meta meta.wasm sha256:b777906cc84b536c27031a68327f4cbc5ca2f9d72c52f07fd0780d9f18cbf8f5 967 kind=0
 module fn fn.wasm sha256:cc74d4835e7b786ae571508bee767864d4b94d9a90624e4dbd80e7b6d693dfda 947 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/padd"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,14 +19,15 @@ leaf meta 11 "\x01p0"
 leaf meta 12 "\x01p1"
 leaf meta 13 "\x01p2"
 leaf meta 14 "\x01p3"
-leaf meta 15 "\x01q0"
-leaf meta 16 "\x01q1"
-leaf meta 17 "\x01q2"
-leaf meta 18 "\x01q3"
-leaf meta 19 "list"
-leaf meta 20 "zipmap"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x01q0"
+leaf meta 17 "\x01q1"
+leaf meta 18 "\x01q2"
+leaf meta 19 "\x01q3"
+leaf meta 20 "list"
+leaf meta 21 "zipmap"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "lookup-value"
@@ -36,5 +37,9 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "eve.net.ed25519/D2"
 inline eve.net.ed25519/fadd
 inline eve.net.ed25519/fsub
+type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:tuple [:any :ambiguous] [:any :ambiguous] [:any :ambiguous] [:any :ambiguous]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ed25519/padd" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "p0" [4 :any "no-axiom clojure.core/nth"] [5 :let "p1" [6 :any "no-axiom clojure.core/nth"] [7 :let "p2" [8 :any "no-axiom clojure.core/nth"] [9 :let "p3" [10 :any "no-axiom clojure.core/nth"] [11 :let "vec__0'1" [12 :var "p__1"] [13 :let "q0" [14 :any "no-axiom clojure.core/nth"] [15 :let "q1" [16 :any "no-axiom clojure.core/nth"] [17 :let "q2" [18 :any "no-axiom clojure.core/nth"] [19 :let "q3" [20 :any "no-axiom clojure.core/nth"] [21 :let "a" [22 :call "eve.net.ed25519/fmul" [23 :call "eve.net.ed25519/fsub" [24 :var "p1"] [25 :var "p0"]] [26 :call "eve.net.ed25519/fsub" [27 :var "q1"] [28 :var "q0"]]] [29 :let "b" [30 :call "eve.net.ed25519/fmul" [31 :call "eve.net.ed25519/fadd" [32 :var "p0"] [33 :var "p1"]] [34 :call "eve.net.ed25519/fadd" [35 :var "q0"] [36 :var "q1"]]] [37 :let "c" [38 :call "eve.net.ed25519/fmul" [39 :call "eve.net.ed25519/fmul" [40 :var "p3"] [41 :var "q3"]] [42 :any "op var"]] [43 :let "d" [44 :let "d'1" [45 :call "eve.net.ed25519/fmul" [46 :var "p2"] [47 :var "q2"]] [48 :call "eve.net.ed25519/fadd" [49 :var "d'1"] [50 :var "d'1"]]] [51 :let "e" [52 :call "eve.net.ed25519/fsub" [53 :var "b"] [54 :var "a"]] [55 :let "f" [56 :call "eve.net.ed25519/fsub" [57 :var "d"] [58 :var "c"]] [59 :let "g" [60 :call "eve.net.ed25519/fadd" [61 :var "d"] [62 :var "c"]] [63 :let "h" [64 :call "eve.net.ed25519/fadd" [65 :var "b"] [66 :var "a"]] [67 :any "vector-items"]]]]]]]]]]]]]]]]]]]]
+cost none :any 4
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

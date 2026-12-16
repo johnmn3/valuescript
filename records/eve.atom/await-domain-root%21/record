@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/await-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5b125cc23b8ca03e210d6113a5cc2f1dcb655f67cba95a1c1e4c361f763795bc 874
-module meta meta.wasm sha256:7b462dd29c83cd9d9ced0a879ccdff0d4a9c427ff7e400750f7b534ff3cf7ee8 1066 kind=0
-module fn fn.wasm sha256:3bfc7aa6341e59c7036775f792b5a6417ed6c3a1fe0ae45ffa64d720bfdf27fe 1679 kind=1 arity=66
+module meta meta.wasm sha256:8d42a6e0e6790de9c4b2a5568e64c287ff6cd6e0282e1c4cf426fb72f14bafac 1076 kind=0
+module fn fn.wasm sha256:bc6e3a1e0a1b6993376f736992b7ff868e13d212be6658f24fd319cf147a9c53 1566 kind=1 arity=66
 leaf meta 0 "eve.atom/await-domain-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "A joiner's wait for the domain's creator: the root's magic, written
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
 leaf meta 12 "\x01base-path"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "eve.deftype-proto.data/ROOT_MAGIC_OFFSET"
 leaf fn 2 "lookup-value"
@@ -42,10 +43,12 @@ leaf fn 16 "vs.core/num-gt"
 leaf fn 17 "mmap-atom: the domain's creator never finished writing its root"
 leaf fn 18 "\x02:base-path"
 leaf fn 19 "Thread/sleep"
-leaf fn 20 "vs.core/rt-lng-bits"
-leaf fn 21 "vs.core/num-inc"
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/await-domain-root!" ["root-r" "base-path"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "magic" [6 :call "eve.mem/-load-i32" [7 :var "root-r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom =="] [11 :const nil] [12 :if [13 :any "no-axiom not"] [14 :any "op throw"] [15 :if [16 :op ">" ["raw" "raw"] [17 :op "-" ["raw" "raw"] [18 :call "eve.process/now-ms"] [19 :var "t0"]] [20 :any "op var"]] [21 :any "op throw"] [22 :any "op do"]]]]]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

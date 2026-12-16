@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/eo-cell-entry!
+source src/vs/analyzer.vs
+span sha256:770a2f8d331631e389ef658bd30f611c2615801896defcf17f5b44ba60b27837 108
+module fn fn.wasm sha256:3d8b8b9ca7e99bbf04356eeef3245313905568208626db3bc714c7f432edf77b 486 kind=1
+leaf fn 0 "vs.analyzer/eo-cells"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 ":"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/eo-sorted-add"
+leaf fn 6 "reset!"
+type 1 [:fn [[:string :string] :nil]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-cell-entry!" ["kind" "text"] [1 :any "op do"]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

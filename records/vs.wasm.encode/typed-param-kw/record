@@ -1,0 +1,17 @@
+vs-record 1
+name vs.wasm.encode/typed-param-kw
+source src/vs/wasm/encode.vs
+span sha256:52e1abce1afee4b8f3368f4b07b171fb64e35791c309dc570fb8cd70dbe99826 82
+module fn fn.wasm sha256:282465cae396d814523ccac11e176b77bccc1f98a1c7ecec2cd30be285009f58 584 kind=1
+leaf fn 0 "long"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x02:i64"
+leaf fn 3 "double"
+leaf fn 4 "\x02:f64"
+leaf fn 5 "\x02:i32"
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/typed-param-kw" ["p"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :const :other]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

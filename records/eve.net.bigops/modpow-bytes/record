@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bigops/modpow-bytes
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:38ed30f55159e6ba751f446460d2288cca8b0748779f0fb551f0db65b0a34253 159
-module meta meta.wasm sha256:ff9e00546c179a2e439c24876979aea17b20aef317e26fd332bc218f4dc3f654 784 kind=0
-module fn fn.wasm sha256:e2ac5e59474161ee91f1af3cbdcbc7dc05f9d1e287f678a8c17276b6498fb895 873 kind=1 arity=68
+module meta meta.wasm sha256:aedc053121d9a7c65137182badd7af59fb0a7434e7f708520a9fddaf67603fc1 790 kind=0
+module fn fn.wasm sha256:d3103a8dcf4d4466b7270f93bebe5b1e2d99feed02b723c9ff222e9830cbfa50 1004 kind=1 arity=68
 leaf meta 0 "eve.net.bigops/modpow-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,15 +17,21 @@ leaf meta 9 "\x01ops"
 leaf meta 10 "\x01base"
 leaf meta 11 "\x01exp"
 leaf meta 12 "\x01n"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:from-be"
-leaf fn 3 "get"
-leaf fn 4 "\x02:to-be"
-leaf fn 5 "\x02:modpow"
-leaf fn 6 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "\x02:to-be"
+leaf fn 6 "\x02:modpow"
+leaf fn 7 "vs.core/char-count"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t1] [:Get t3 [:key :from-be] [:fn [[t1] t4]]] [:Get t3 [:key :modpow] [:fn [[t4 t4 t4] t5]]] [:Get t3 [:key :to-be] [:fn [[t5 :long] t2]]] [:Join [:map :keyword t6] t0 t3] [:Seqable t0 [:tuple :keyword t6]]] [:fn [[t0 t1 t1 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bigops/modpow-bytes" ["ops" "base" "exp" "n"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "from-be" [9 :let "r__gdf983367943_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf983367943_0"]]] [15 :let "to-be" [16 :let "r__gdf983367943_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf983367943_1"]]] [22 :let "modpow" [23 :let "r__gdf983367943_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf983367943_2"]]] [29 :let "n'" [30 :any "op call"] [31 :any "op call"]]]]]]]]
+cost none :any 5
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,12 @@
+-
+>
+count
+java.util.AbstractCollection/-items
+java.util.Collections/-write-all!
+map
+mod
+nth
+range
+vec
+vs.macros/defn-core
+vs.macros/when-core

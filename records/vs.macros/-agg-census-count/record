@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-census-count
 source src/vs/macros.vs
 span sha256:c28bd9605691cc8e9fb0f6b274d356c1cbfcca0a56cb0054c733c8cc8222956e 291
-module fn fn.wasm sha256:b0e2a59dbe1209c5cbea241fd0c6348ca089f0c9d5fb41861d4a238b59257265 1572 kind=1
+module fn fn.wasm sha256:4cdee1f8cdcf43723159940661e5b7b860e537f5a784a3c317c1b564203900cc 1603 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -11,5 +11,10 @@ leaf fn 4 "str"
 leaf fn 5 ":"
 inline vs.macros/-agg-kind-is?
 inline vs.macros/-val-eq
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] :long]]]
+typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-census-count" ["entries" "q" "kind"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "entries"]] [4 :loop [["i" [5 :const 0]] ["c" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "e" [10 :call "vs.macros/-fnth" [11 :var "entries"] [12 :var "i"]] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :let "and__0" [17 :call "vs.macros/-val-eq" [18 :call "vs.macros/-fnth" [19 :var "e"] [20 :const 0]] [21 :var "q"]] [22 :if [23 :var "and__0"] [24 :call "vs.macros/-agg-kind-is?" [25 :call "vs.macros/-fnth" [26 :var "e"] [27 :const 4]] [28 :var "kind"]] [29 :var "and__0"]]] [30 :any "no-axiom +"] [31 :var "c"]]]] [32 :var "c"]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

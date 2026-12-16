@@ -2,12 +2,17 @@ vs-record 1
 name vs.analyzer/rd-binds
 source src/vs/analyzer.vs
 span sha256:ddde9f22c7bea75851d50f89c3958e5ec55c1331bd2ef7100d4f7c2ecd61d417 426
-module fn fn.wasm sha256:6b198ac28ed10d5e2c466d523b8499204204e17642afa42c9fd50af31c5356a8 1658 kind=1
+module fn fn.wasm sha256:00e78bea5edd7d1fc501cfcfe0292ae0f9717d19ed9f7c2c688d88d073952c90 1686 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/rd-binds"
 leaf fn 4 "vs.analyzer/rd-binds-map"
 leaf fn 5 "vs.analyzer/rd-count"
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "polymorphic-nth"]] t0] :long]]]
+typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/rd-binds" ["p" "nm"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom nil?"] [7 :const 1] [8 :const 2]] [9 :const 0]] [10 :if [11 :any "no-axiom form-vector?"] [12 :let "n" [13 :any "no-axiom form-count"] [14 :loop [["i" [15 :const 0]] ["r" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "b" [20 :call "vs.analyzer/rd-binds" [21 :any "no-axiom form-nth"] [22 :var "nm"]] [23 :if [24 :any "no-axiom ="] [25 :const 2] [26 :recur [27 :any "no-axiom +"] [28 :if [29 :any "no-axiom ="] [30 :const 1] [31 :var "r"]]]]] [32 :var "r"]]]] [33 :if [34 :any "no-axiom form-map?"] [35 :call "vs.analyzer/rd-binds-map" [36 :var "p"] [37 :var "nm"]] [38 :if [39 :any "no-axiom <"] [40 :const 2] [41 :const 0]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_ep_cur
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4412c93e7aa0f7220a42f656ea8e8c6ee30537aec3c828c67666e13f4bf915d6 107
-module kbody k1.body sha256:7fe2a8073898071f7e77ccd3b25ff04df5118e7efaccb05a3786cfec635095ef 8 mode=k1
+module kbody k1.body sha256:3a6482f72e38d4163d35a2ff9502872d6c615c36f8584151d3d8da78a6c20fe3 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-epoch-current"
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

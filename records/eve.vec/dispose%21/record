@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/dispose!
 source vendor/eve/src/eve/vec.cljc
 span sha256:e05c7dba7a602a0c7a89f1c7a36209dca76abf7ac5a9039efde0e158e0266efb 372
-module meta meta.wasm sha256:56b67cc8a8724136a0a2a2b394a2ab61ae8fa3174aebd0737353553fb427330d 979 kind=0
-module fn fn.wasm sha256:05412f9a50ce09f8571e32f32e797af96f98c37a03852af3b0fe71c7770fe661 3235 kind=1 arity=65
+module meta meta.wasm sha256:d250fd672180ec600825877dc8f99de0b1ccc9059195728d436d4fb1dea38b52 993 kind=0
+module fn fn.wasm sha256:2e33f552c39b12f54d67296023ec4aa858a5219c015a2d978880724e8e3507d7 3731 kind=1 arity=65
 leaf meta 0 "eve.vec/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,45 +16,52 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Dispose an EveVector, freeing every block its header says it owns (live-offsets).\x0a   Call this when the vector is no longer needed to reclaim slab memory.\x0a\x0a   WARNING: After disposal, the vector must not be used."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01eve-vec"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 3 "eve.vec/vec-shape"
 leaf fn 4 "nth"
-leaf fn 5 "transient"
-leaf fn 6 "volatile!"
-leaf fn 7 "vs.core/num-pos?"
-leaf fn 8 "eve.vec/collect-trie-live!"
-leaf fn 9 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 10 "lookup-value"
-leaf fn 11 "vs.core/num-not-equals"
-leaf fn 12 "deref"
-leaf fn 13 "conj!"
-leaf fn 14 "vreset!"
-leaf fn 15 "vs.core/rt-lng-bits"
-leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.core/num-mul"
-leaf fn 18 "eve.deftype-proto.alloc/node-i32"
-leaf fn 19 "vs.core/num-inc"
-leaf fn 20 "persistent!"
-leaf fn 21 "vs.core/rt-kvec?"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "transient"
+leaf fn 7 "volatile!"
+leaf fn 8 "vs.core/num-pos?"
+leaf fn 9 "eve.vec/collect-trie-live!"
+leaf fn 10 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.core/num-not-equals"
+leaf fn 13 "deref"
+leaf fn 14 "conj!"
+leaf fn 15 "vreset!"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "eve.deftype-proto.alloc/node-i32"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "persistent!"
+leaf fn 20 "vs.core/rt-kvec?"
+leaf fn 21 "vs.core/rt-count-raw"
 leaf fn 22 "vs.core/char-count"
 leaf fn 23 "seq"
 leaf fn 24 "first"
-leaf fn 25 "number?"
-leaf fn 26 "eve.slab-io/domains"
-leaf fn 27 "vs.core/num-add"
-leaf fn 28 "mmap/i32"
-leaf fn 29 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 30 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 31 "next"
+leaf fn 25 "vs.core/rt-nth-door"
+leaf fn 26 "vs.core/prog--nth--2"
+leaf fn 27 "number?"
+leaf fn 28 "eve.slab-io/domains"
+leaf fn 29 "vs.core/num-add"
+leaf fn 30 "mmap/i32"
+leaf fn 31 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 32 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 33 "next"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.vec/live-offsets
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/dispose!" ["eve-vec"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "eve-vec"]] [4 :any "op do"]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

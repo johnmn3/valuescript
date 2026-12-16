@@ -1,0 +1,10 @@
+vs-record 1
+name eve.net.edwards/__form9
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:90f12e5890cebd8138039f0c4855472aad6e26a2c964ce9e3e09e752787f67b8 1576
+module meta meta.wasm sha256:3a9b28eccbc54ecc9cea77d71ddf56c27c510e0b9c7a9d6f3e7b8321dffbf3b8 487 kind=0
+leaf meta 0 "eve.net.edwards/ed25519-rows"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

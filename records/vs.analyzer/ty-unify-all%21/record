@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ty-unify-all!
+source src/vs/analyzer.vs
+span sha256:cf56e012a805e74687f997f7583ea58528c5bf0b7eacfe158453a6c1b604d92a 139
+module fn fn.wasm sha256:773062e06a636f551378286f5a850edb15d9daf61fbb7d8ae8717acf7bc704fa 620 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.analyzer/ty-unify!"
+type 1 [:fn [[:none :none] :nil]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-unify-all!" ["as" "bs"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :any "op do"] [6 :const nil]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

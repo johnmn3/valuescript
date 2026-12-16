@@ -1,0 +1,42 @@
+vs-record 1
+name clo-11b82d591a441af1
+source vendor/eve/src/eve/map.cljc
+span sha256:e392a4396295f13a9f91fb80cbe027640e46c1f6bbcda6605499db5ac55d2cec 2271
+module clo-11b82d591a441af1 clo-11b82d591a441af1.wasm sha256:fd9128e0d73b4eca73a200b6947b96d2c39318684f0fc0acc7b7b1998cb71f6c 19329 kind=1 cid=clo-11b82d591a441af1 capc=1 argc=2 arity=67
+leaf clo-11b82d591a441af1 0 "eve.map/NIL_OFFSET"
+leaf clo-11b82d591a441af1 1 "lookup-value"
+leaf clo-11b82d591a441af1 2 "vs.core/rt-lng-bits"
+leaf clo-11b82d591a441af1 3 "vs.core/num-not-equals"
+leaf clo-11b82d591a441af1 4 "number?"
+leaf clo-11b82d591a441af1 5 "mmap/u8"
+leaf clo-11b82d591a441af1 6 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-11b82d591a441af1 7 "eve.map/NODE_TYPE_BITMAP"
+leaf clo-11b82d591a441af1 8 "=="
+leaf clo-11b82d591a441af1 9 "mmap/load-i32"
+leaf clo-11b82d591a441af1 10 "mmap/i32"
+leaf clo-11b82d591a441af1 11 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-11b82d591a441af1 12 "vs.core/num-bnot"
+leaf clo-11b82d591a441af1 13 "transient"
+leaf clo-11b82d591a441af1 14 "persistent!"
+leaf clo-11b82d591a441af1 15 "eve.map/NODE_HEADER_SIZE"
+leaf clo-11b82d591a441af1 16 "vs.core/num-add"
+leaf clo-11b82d591a441af1 17 "vs.core/num-long"
+leaf clo-11b82d591a441af1 18 "vs.core/rt-vec-lit"
+leaf clo-11b82d591a441af1 19 "conj!"
+leaf clo-11b82d591a441af1 20 "identity"
+leaf clo-11b82d591a441af1 21 "eve.slab-io/domains"
+leaf clo-11b82d591a441af1 22 "deref"
+leaf clo-11b82d591a441af1 23 "vs.core/rt-nth-door"
+leaf clo-11b82d591a441af1 24 "vs.core/prog--nth--2"
+leaf clo-11b82d591a441af1 25 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-11b82d591a441af1 26 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-11b82d591a441af1 27 "vs.core/rt-kvec?"
+leaf clo-11b82d591a441af1 28 "vs.core/rt-count-raw"
+leaf clo-11b82d591a441af1 29 "vs.core/char-count"
+leaf clo-11b82d591a441af1 30 "seq"
+leaf clo-11b82d591a441af1 31 "first"
+leaf clo-11b82d591a441af1 32 "nth"
+leaf clo-11b82d591a441af1 33 "clo-11b82d591a441af1"
+leaf clo-11b82d591a441af1 34 "next"
+layout value collection
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

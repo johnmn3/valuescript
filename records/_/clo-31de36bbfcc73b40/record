@@ -1,0 +1,24 @@
+vs-record 1
+name clo-31de36bbfcc73b40
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
+module clo-31de36bbfcc73b40 clo-31de36bbfcc73b40.wasm sha256:55905c6a3a401e355a1ebb0d054723461d39962cd18582c5f90e46954d11b2d4 3498 kind=1 cid=clo-31de36bbfcc73b40 capc=0 argc=1 arity=65
+leaf clo-31de36bbfcc73b40 0 "transient"
+leaf clo-31de36bbfcc73b40 1 "vs.core/rt-indexed?"
+leaf clo-31de36bbfcc73b40 2 "vs.core/rt-count-raw"
+leaf clo-31de36bbfcc73b40 3 "vs.core/char-count"
+leaf clo-31de36bbfcc73b40 4 "vs.core/rt-lng-bits"
+leaf clo-31de36bbfcc73b40 5 "vs.core/rt-nth-door"
+leaf clo-31de36bbfcc73b40 6 "vs.core/prog--nth--2"
+leaf clo-31de36bbfcc73b40 7 "vs.core/num-long"
+leaf clo-31de36bbfcc73b40 8 "vs.core/rt-conj-door"
+leaf clo-31de36bbfcc73b40 9 "vs.core/prog--conj!--2"
+leaf clo-31de36bbfcc73b40 10 "reduced?"
+leaf clo-31de36bbfcc73b40 11 "unreduced"
+leaf clo-31de36bbfcc73b40 12 "vs.core/rt-range-parts"
+leaf clo-31de36bbfcc73b40 13 "seq"
+leaf clo-31de36bbfcc73b40 14 "first"
+leaf clo-31de36bbfcc73b40 15 "next"
+leaf clo-31de36bbfcc73b40 16 "persistent!"
+layout value
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

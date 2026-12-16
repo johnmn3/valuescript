@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/select
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:be9b39dbb763b4c6d323a1d3ffce536aa3fcd64ffc56779961a72cf1bd72d8ab 136
-module meta meta.wasm sha256:ce2b98f3318fc460d7b1185e36ff33a2e29ba1e46858a42ff8b026804f1c1226 864 kind=0
+module meta meta.wasm sha256:b901fc776ae28ab62a0c56aba29118b238fc9a1d4be3911e8ae0673ce0f31034 869 kind=0
 module fn fn.wasm sha256:620b2ccbf377dbc1dcbe69690f20b9d0f01a158ed1472899ab890cecb85ce778 588 kind=1 arity=67
 leaf meta 0 "eve.net.ed25519/select"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,11 +18,16 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
 leaf meta 12 "\x01y"
 leaf meta 13 "\x01b"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-aaca977e81f01512"
 leaf fn 1 "mapv"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:arity "mapv" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ed25519/select" ["x" "y" "b"] [1 :any "no-axiom mapv"]]
+cost none :any 1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

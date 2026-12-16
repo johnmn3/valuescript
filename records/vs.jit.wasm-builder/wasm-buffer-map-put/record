@@ -2,14 +2,22 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-map-put
 source src/vs/jit/wasm_builder.vs
 span sha256:208424e83aa962846c860cf951a87c8e2caf9b5216d0f4d2cbccf652d848da2e 1079
-module fn fn.wasm sha256:b43c7e9400b09cfbab83f0cb6f8e0e2b8a9688207fc3d3c6fba1d2840556106d 4077 kind=1
+module fn fn.wasm sha256:93e6ac95b7130498ec61c2cb6f794621b1f6dc9363319632a2add2dc9089db2a 4229 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit.wasm-builder/-WBMP-TK"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.jit.wasm-builder/frame-create"
 leaf fn 4 "identity"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
 inline vs.jit.wasm-builder/-wasm-buffer-absent?
 inline vs.jit.wasm-builder/-wasm-buffer-map-new
 inline vs.jit.wasm-builder/wasm-buffer-map-find
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :double :long]] [:fn [[t0 t1 t2 t3] :nil]]]
+typed 0 any,long,any,any>any fn$t0
+typed 1 any,double,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-map-put" ["mb" "si" "k" "v"] [1 :let "m0" [2 :call "vs.jit.wasm-builder/frame-slot-offset" [3 :var "mb"] [4 :any "no-axiom bit-or"]] [5 :let "m" [6 :if [7 :call "vs.jit.wasm-builder/-wasm-buffer-absent?" [8 :var "m0"]] [9 :let "m'1" [10 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [11 :const 4]] [12 :any "op do"]] [13 :var "m0"]] [14 :let "j" [15 :call "vs.jit.wasm-builder/wasm-buffer-map-find" [16 :var "m"] [17 :var "k"]] [18 :any "op do"]]]]]
+cost none :any 4
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

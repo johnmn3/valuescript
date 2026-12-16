@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/scan-node-value-sab-ptrs
 source vendor/eve/src/eve/map.cljc
 span sha256:f4cc4ae0d09b1db9908a6746eb8b1d339b06503eb453c58a38ebb98b1af30928 2131
-module meta meta.wasm sha256:e27894367130083f49c683de5e9656baa8425e730833e5ce4ddcf1f4ab0521d7 1101 kind=0
-module fn fn.wasm sha256:044fde5cbcc778152406fe8f1df3570c5c7d1322f4312be57b39fa128d2c587e 32518 kind=1 arity=66
+module meta meta.wasm sha256:d5365e36b73f24be042c445df7b7b9df83037a08180e2b3e77af7bbbabdb6725 1115 kind=0
+module fn fn.wasm sha256:aead185844a95cc285fc8963a2fde741e32cb67d78246ad6b4c300e4a9badb13 23877 kind=1 arity=66
 leaf meta 0 "eve.map/scan-node-value-sab-ptrs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,44 +21,47 @@ leaf meta 13 "\x02:tag"
 leaf meta 14 "\x01long"
 leaf meta 15 "zipmap"
 leaf meta 16 "with-meta"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "number?"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/u8"
-leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 6 "eve.map/NODE_TYPE_BITMAP"
-leaf fn 7 "lookup-value"
-leaf fn 8 "=="
-leaf fn 9 "mmap/load-i32"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 12 "vs.core/num-long"
-leaf fn 13 "vs.core/num-sub"
-leaf fn 14 "vs.core/num-ulong"
-leaf fn 15 "eve.map/NODE_HEADER_SIZE"
-leaf fn 16 "transient"
+leaf fn 2 "mmap/u8"
+leaf fn 3 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 4 "eve.map/NODE_TYPE_BITMAP"
+leaf fn 5 "lookup-value"
+leaf fn 6 "=="
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 10 "vs.core/num-long"
+leaf fn 11 "eve.map/NODE_HEADER_SIZE"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-ulong"
+leaf fn 14 "transient"
+leaf fn 15 "persistent!"
+leaf fn 16 "vs.core/num-bnot"
 leaf fn 17 "vs.core/num-ge"
-leaf fn 18 "persistent!"
-leaf fn 19 "vs.core/num-bnot"
-leaf fn 20 "vs.core/num-le"
-leaf fn 21 "byte-array"
-leaf fn 22 "vs.core/num-lt"
-leaf fn 23 "vs.core/num-ubyte"
-leaf fn 24 "vs.core/rt-store!"
-leaf fn 25 "vs.core/rt-acc-set"
-leaf fn 26 "aset"
-leaf fn 27 "vs.core/num-inc"
-leaf fn 28 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 29 "identity"
-leaf fn 30 "conj!"
+leaf fn 18 "vs.core/num-le"
+leaf fn 19 "byte-array"
+leaf fn 20 "vs.core/num-ubyte"
+leaf fn 21 "vs.core/rt-store!"
+leaf fn 22 "vs.core/rt-acc-set"
+leaf fn 23 "aset"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 26 "identity"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "conj!"
 inline eve.hamt-util/popcount32
 inline eve.map/kv-data-start-off
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/scan-node-value-sab-ptrs" ["sio" "node-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "node-type" [5 :call "eve.slab-io/read-u8" [6 :var "sio'1"] [7 :var "node-off'1"] [8 :const 0]] [9 :if [10 :any "no-axiom =="] [11 :let "data-bm" [12 :call "eve.slab-io/read-i32" [13 :var "sio'1"] [14 :var "node-off'1"] [15 :const 4]] [16 :let "node-bm" [17 :call "eve.slab-io/read-i32" [18 :var "sio'1"] [19 :var "node-off'1"] [20 :const 8]] [21 :let "dc" [22 :call "eve.hamt-util/popcount32" [23 :var "data-bm"]] [24 :let "kv-off" [25 :call "eve.map/kv-data-start-off" [26 :var "data-bm"] [27 :var "node-bm"]] [28 :loop [["i" [29 :const 0]] ["pos" [30 :var "kv-off"]] ["result" [31 :any "no-axiom clojure.core/transient"]]] [32 :if [33 :any "no-axiom vs.core/num-ge"] [34 :any "no-axiom clojure.core/persistent!"] [35 :let "klen" [36 :call "eve.slab-io/read-i32" [37 :var "sio'1"] [38 :var "node-off'1"] [39 :var "pos"]] [40 :let "val-pos" [41 :op "+" ["raw" "raw" "raw"] [42 :var "pos"] [43 :const 4] [44 :var "klen"]] [45 :let "vlen" [46 :call "eve.slab-io/read-i32" [47 :var "sio'1"] [48 :var "node-off'1"] [49 :var "val-pos"]] [50 :let "val-data-pos" [51 :op "+" ["raw" "raw"] [52 :var "val-pos"] [53 :const 4]] [54 :let "next-pos" [55 :op "+" ["raw" "raw"] [56 :var "val-data-pos"] [57 :var "vlen"]] [58 :let "result'1" [59 :if [60 :any "no-axiom vs.core/num-ge"] [61 :let "m0" [62 :call "eve.slab-io/read-u8" [63 :var "sio'1"] [64 :var "node-off'1"] [65 :var "val-data-pos"]] [66 :let "m1" [67 :call "eve.slab-io/read-u8" [68 :var "sio'1"] [69 :var "node-off'1"] [70 :op "+" ["box" "box"] [71 :var "val-data-pos"] [72 :const 1]]] [73 :if [74 :let "and__0" [75 :any "no-axiom =="] [76 :if [77 :var "and__0"] [78 :any "no-axiom =="] [79 :var "and__0"]]] [80 :let "tag" [81 :call "eve.slab-io/read-u8" [82 :var "sio'1"] [83 :var "node-off'1"] [84 :op "+" ["box" "box"] [85 :var "val-data-pos"] [86 :const 2]]] [87 :if [88 :let "or__0" [89 :let "and__0'1" [90 :any "no-axiom vs.core/num-ge"] [91 :if [92 :var "and__0'1"] [93 :any "no-axiom vs.core/num-le"] [94 :var "and__0'1"]]] [95 :if [96 :var "or__0"] [97 :var "or__0"] [98 :let "or__1" [99 :any "no-axiom =="] [100 :if [101 :var "or__1"] [102 :var "or__1"] [103 :let "and__0'2" [104 :any "no-axiom vs.core/num-ge"] [105 :if [106 :var "and__0'2"] [107 :any "no-axiom vs.core/num-le"] [108 :var "and__0'2"]]]]]]] [109 :let "nested-off" [110 :call "eve.slab-io/read-i32" [111 :var "sio'1"] [112 :var "node-off'1"] [113 :op "+" ["box" "box"] [114 :var "val-data-pos"] [115 :const 3]]] [116 :any "no-axiom clojure.core/conj!"]] [117 :var "result"]]] [118 :var "result"]]]] [119 :var "result"]] [120 :recur [121 :op "inc" ["raw"] [122 :var "i"]] [123 :var "next-pos"] [124 :var "result'1"]]]]]]]]]]]]]] [125 :const nil]]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

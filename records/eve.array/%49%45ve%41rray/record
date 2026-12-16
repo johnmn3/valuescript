@@ -4,8 +4,8 @@ source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
 module value value.wasm sha256:0ae2f015aebfe078e11f5c496a19e9290fedc39b6fc0f8bf21f258d7f3c5ca3a 485 kind=2
 module meta meta.wasm sha256:4fc0d0b50ffb27ee846faf81b50a4b2293ce6e7973f66ff3f464263b8d6956ec 484 kind=0
-module meta.1 meta.1.wasm sha256:56bae79e821a5fa03fc0d7bdda557abf78daf078028a684f463f0eb588b95100 748 kind=0
-module meta.2 meta.2.wasm sha256:49fa78c515c228f47325085d79fa1edfce802bc20950ecf8ff17981a43be73f4 734 kind=0
+module meta.1 meta.1.wasm sha256:af86101b189c5674d60188347ec567c1f6597626a46260fba8e28ae3d540e4ac 762 kind=0
+module meta.2 meta.2.wasm sha256:64659e45e19b581cd405ef1ca0e9c6739aefee164ec494c70b3ed10d3f9d3d15 751 kind=0
 leaf value 0 "eve.array/IEveArray"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -24,9 +24,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01m__"
 leaf meta.1 10 "\x01this"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.array/IEveArray--vs-sat?"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -37,9 +38,13 @@ leaf meta.2 6 "\x01IEveArray--vs-sat?"
 leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01this"
-leaf meta.2 10 "list"
-leaf meta.2 11 "merge"
-leaf meta.2 12 "vs.core/prog-h-def-meta!"
-inline eve.array/IEveArray--vs-fn
+leaf meta.2 10 "vs.core/rt-vec-lit"
+leaf meta.2 11 "list"
+leaf meta.2 12 "merge"
+leaf meta.2 13 "vs.core/prog-h-def-meta!"
+type 1 [:atom [:map :none :none]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/IEveArray" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

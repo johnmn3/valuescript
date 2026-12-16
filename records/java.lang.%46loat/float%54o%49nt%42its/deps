@@ -1,0 +1,4 @@
+java.lang.Float/float-bits
+java.lang.Float/float-cast!
+java.lang.Float/round-float
+vs.macros/defn-core

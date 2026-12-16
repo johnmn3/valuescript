@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/local-pool-descriptor
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:08eb3d7783698d622b98c07bbbc440b49527c9b6284da74a0695a81eef357030 388
-module meta meta.wasm sha256:7b2fa0e2407d44d35f0ba110ac9588999dddaa2d8e0146c63478c78bb1959d55 808 kind=0
-module fn fn.wasm sha256:eadf7a031265f3c5dcadb6ae61300b48803227c848b4c6f45a4d951668f0cc28 1117 kind=1 arity=65
+module meta meta.wasm sha256:68bcae1f0ed5fbfd381902dd4d8d714cf70a70e3f8d219680e2baec584c0606c 826 kind=0
+module fn fn.wasm sha256:58432fdd4b751a9f0869e63c265c9387cdbd06054691b221f3a10b8bfbff4d7b 1667 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/local-pool-descriptor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,32 +14,38 @@ leaf meta 6 "\x01local-pool-descriptor"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01p"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "\x02:name"
-leaf fn 4 "identity"
-leaf fn 5 "\x02:kind"
-leaf fn 6 "\x02:mode"
-leaf fn 7 "\x02:size"
-leaf fn 8 "\x02:threads"
-leaf fn 9 "vec"
-leaf fn 10 "\x02:members"
-leaf fn 11 "\x02:opts"
-leaf fn 12 "\x02:forms"
-leaf fn 13 "boolean"
-leaf fn 14 "\x02:retry"
-leaf fn 15 "\x02:never"
-leaf fn 16 "\x02:rung"
-leaf fn 17 "\x02:form"
-leaf fn 18 "\x02:core"
-leaf fn 19 "\x02:max"
-leaf fn 20 "\x02:keep-alive-ms"
-leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:name"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:kind"
+leaf fn 7 "\x02:mode"
+leaf fn 8 "\x02:size"
+leaf fn 9 "\x02:threads"
+leaf fn 10 "vec"
+leaf fn 11 "\x02:members"
+leaf fn 12 "\x02:opts"
+leaf fn 13 "\x02:forms"
+leaf fn 14 "boolean"
+leaf fn 15 "\x02:retry"
+leaf fn 16 "\x02:never"
+leaf fn 17 "\x02:core"
+leaf fn 18 "\x02:max"
+leaf fn 19 "\x02:keep-alive-ms"
+leaf fn 20 "\x02:rung"
+leaf fn 21 "\x02:form"
+leaf fn 22 "vs.core/rt-kvmap-own"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t0 [:key :kind] t11] [:Get t0 [:key :mode] t12] [:Get t0 [:key :name] t13] [:Get t0 [:key :opts] t1] [:Get t0 [:key :size] t14] [:Get t0 [:key :state] [:atom t6]] [:Get t1 [:key :core] t2] [:Get t1 [:key :forms] t3] [:Get t1 [:key :keep-alive-ms] t4] [:Get t1 [:key :max] t5] [:Get t1 [:key :retry] [:or :nil t8]] [:Get t6 [:key :members] t7] [:Get t6 [:key :state] t9] [:Get t6 [:key :threads] t10] [:Join t8 :keyword t15] [:Seqable t10 t16] [:Seqable t7 t17]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/local-pool-descriptor" ["p"] [1 :let "s" [2 :any "no-axiom deref"] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

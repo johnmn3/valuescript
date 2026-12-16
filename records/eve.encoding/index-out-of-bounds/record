@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/index-out-of-bounds
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:af8d23494a8f3a414300761fa0906773255cf038bb0548f5680bdf72c5c0dee7 78
-module meta meta.wasm sha256:9df22b799aec29c77316a99cbbdd9a950d03e37e71454735a01e05d360831643 741 kind=0
+module meta meta.wasm sha256:3cf913777640ee6c62fe2ada1b0ccdc50af9c584ded9c593e8affd0d2fe1dd3b 758 kind=0
 module fn fn.wasm sha256:67f46006a5b88c3fd0b0fd9e07772f7961a0a21a0b421ad896b4c75fddf13111 511 kind=1 arity=65
 leaf meta 0 "eve.encoding/index-out-of-bounds"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,11 +14,16 @@ leaf meta 6 "\x01index-out-of-bounds"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01msg"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:eve/index-out-of-bounds"
 leaf fn 1 "zipmap"
 leaf fn 2 "ex-info"
+type 1 [:fn [[:string] :none]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/index-out-of-bounds" ["msg"] [1 :any "no-axiom ex-info"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,6 +2,14 @@ vs-record 1
 name vs.ir/-ir-pad-len
 source src/vs/ir.vs
 span sha256:fa22cb211a4c4ac68e2e1c7ce11d520e623e64519407aa6ebf91a4f252641c99 154
-module fn fn.wasm sha256:e0720604b8312dd3826d21b3e5a7760593d57bbf38b8ffa5248f43f19e5a5418 365 kind=1
+module fn fn.wasm sha256:80a6320289190c84e3dcb338fa37f2dcfed77a12616fb0d51faa639637e8f0af 501 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-double"
+type 1 [:all [t0] [[:Arith :add t0 :long :long]] [:fn [[t0] :long]]]
+typed 0 long>long fn$t0
+typed 1 double>long fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/-ir-pad-len" ["n"] [1 :any "no-axiom bit-shift-left"]]
+cost none :any 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=f4717ea8c7e38ecb7bb31e70822ab8ac706ca26cfbd14d0884bb96c8c6995429
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

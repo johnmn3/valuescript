@@ -1,0 +1,6 @@
+=
+vs.analyzer/num-decx-name
+vs.analyzer/num-incx-name
+vs.analyzer/ovf-throw?
+vs.macros/cond-core
+vs.macros/defn-core

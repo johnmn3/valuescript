@@ -5,5 +5,9 @@ span sha256:b3b856a636abf7ead460bc96f0ce802bd72696b418d3c041504f23822affbba5 70
 module fn fn.wasm sha256:2db29b4f73d36cb5d3b490631faa6c22d7fe6f66ab4620f53060573b3eaa1e56 478 kind=1
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/line-view?"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-fold-counted?" ["s"] [1 :if [2 :any "no-axiom vs.core/rt-vec?"] [3 :const :other] [4 :any "no-axiom vs.core/line-view?"]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

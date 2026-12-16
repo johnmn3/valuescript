@@ -1,0 +1,4 @@
+inc
+subs
+vs.core/char-code-at-0
+vs.macros/defn-core

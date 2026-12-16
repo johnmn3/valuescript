@@ -4,8 +4,8 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:42309dc9797afe7896337bb7557cf73ee57af40be242e78131f7da2fcb4e084b 144
 module value value.wasm sha256:eab9db3263b597bb822f4fd0de4200a1e42fc348c06173f92bd6a1c9ba384859 483 kind=2
 module meta meta.wasm sha256:85d644738912d619f3dc7fe5f8d15a9a9c3dc7f842a92dc714c6fcadaf65b885 482 kind=0
-module meta.1 meta.1.wasm sha256:7e03a5dcc421cc25ad0c552c46f786601b56feb204bb39698915f419fa86d266 744 kind=0
-module meta.2 meta.2.wasm sha256:c6f6b817faa99d76d3aba8b19b88a0e9f75bacd3fbc05150f3ec2826bde205ce 730 kind=0
+module meta.1 meta.1.wasm sha256:ee45d61e38c26ab375bfbf3f815ca21ffa95232f7956ba320e1d40f6e2be650b 758 kind=0
+module meta.2 meta.2.wasm sha256:274b436d03429677746abbb5d449d026256268eb82fd19305fd4b6f110149d2c 747 kind=0
 leaf value 0 "eve.atom/IEveAtom"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -24,9 +24,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01m__"
 leaf meta.1 10 "\x01this"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.atom/IEveAtom--vs-sat?"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -37,9 +38,13 @@ leaf meta.2 6 "\x01IEveAtom--vs-sat?"
 leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01this"
-leaf meta.2 10 "list"
-leaf meta.2 11 "merge"
-leaf meta.2 12 "vs.core/prog-h-def-meta!"
-inline eve.atom/IEveAtom--vs-fn
+leaf meta.2 10 "vs.core/rt-vec-lit"
+leaf meta.2 11 "list"
+leaf meta.2 12 "merge"
+leaf meta.2 13 "vs.core/prog-h-def-meta!"
+type 1 [:atom [:map :none :none]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/IEveAtom" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

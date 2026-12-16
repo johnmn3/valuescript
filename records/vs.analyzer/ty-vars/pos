@@ -1,0 +1,6 @@
+== fn
+vs-pos 1 relative
+b0+11 2 1 33 1 44 vs.analyzer/ty-zonk
+b0+178 2 1 45 1 47
+b0+180 2 1 19 1 48
+b0+184 0 0 0 0 0

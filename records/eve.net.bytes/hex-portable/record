@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/hex-portable
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:fce49e642e85ce7d85024c1eceb460b414ef74d3ba68a33e7106f6d79cd8ff90 301
-module meta meta.wasm sha256:6df79a05e23adc5c8361fa839325e1f78dd77676f7ac6d27e5576396fb080095 875 kind=0
-module fn fn.wasm sha256:f9e26f6e0d730c7d58f82060837ac56edbda56b5d233dcf115372249903f5f14 2061 kind=1 arity=65
+module meta meta.wasm sha256:fd8760298a4d4d3934c1aa42edb38bfb4152018bd30a7570db5d44d8be19a6f9 889 kind=0
+module fn fn.wasm sha256:48ed1039551d89fb6b7bb8bae4fb2f0c6f31383d626eb220b40fc3a8b742d2f0 2623 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/hex-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "lower-case hex of binary b \xe2\x80\x94 the portable reference eve.encoding's bytes->hex plug is held to"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -30,30 +31,35 @@ leaf fn 6 "zipmap"
 leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
 leaf fn 9 "\x02:length"
-leaf fn 10 "get"
-leaf fn 11 "some?"
-leaf fn 12 "\x02:bin?"
-leaf fn 13 "boolean"
-leaf fn 14 "eve.net.bytes/"
-leaf fn 15 "bcount"
-leaf fn 16 ": not an eve.bin binary (a "
-leaf fn 17 "vs.interop/type-of"
-leaf fn 18 ")"
-leaf fn 19 "str"
-leaf fn 20 "\x02:not-binary"
-leaf fn 21 "\x02:where"
-leaf fn 22 "vs.core/rt-kvmap-own"
-leaf fn 23 "\x02:ubyte"
-leaf fn 24 "transient"
-leaf fn 25 "vs.core/rt-lng-bits"
-leaf fn 26 "vs.core/num-lt"
-leaf fn 27 "vs.core/num-inc"
-leaf fn 28 "eve.net.bytes/HEX2"
-leaf fn 29 "nth"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "vs.core/prog--get--2"
+leaf fn 12 "some?"
+leaf fn 13 "\x02:bin?"
+leaf fn 14 "boolean"
+leaf fn 15 "eve.net.bytes/"
+leaf fn 16 "bcount"
+leaf fn 17 ": not an eve.bin binary (a "
+leaf fn 18 "vs.interop/type-of"
+leaf fn 19 ")"
+leaf fn 20 "str"
+leaf fn 21 "\x02:not-binary"
+leaf fn 22 "\x02:where"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "\x02:ubyte"
+leaf fn 25 "transient"
+leaf fn 26 "eve.net.bytes/HEX2"
+leaf fn 27 "vs.core/rt-lng-bits"
+leaf fn 28 "vs.core/rt-nth-door"
+leaf fn 29 "vs.core/prog--nth--2"
 leaf fn 30 "conj!"
 leaf fn 31 "persistent!"
 leaf fn 32 "apply"
+leaf fn 33 "vs.core/num-lt"
 inline eve.net.bytes/bcount
 inline eve.net.bytes/ub
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/hex-portable" ["b"] [1 :let "n" [2 :call "eve.net.bytes/bcount" [3 :var "b"]] [4 :let "ub" [5 :call "eve.net.bytes/ub"] [6 :let "str__h8" [7 :any "op var"] [8 :loop [["i" [9 :const 0]] ["out" [10 :any "no-axiom clojure.core/transient"]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :var "n"]] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :any "no-axiom clojure.core/conj!"]] [19 :any "no-axiom apply"]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

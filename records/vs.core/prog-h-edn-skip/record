@@ -2,11 +2,17 @@ vs-record 1
 name vs.core/prog-h-edn-skip
 source src/vs/core.vs
 span sha256:c3324860aca8f8f47cfbbef8cf3a0f05e0cf325427e9380441fd90784f778013 147
-module fn fn.wasm sha256:b49cdc99f6b62878d0785b4fb3934118aba067394a43215cf3dff8c21cacd266 868 kind=1
+module fn fn.wasm sha256:338233a5e372d6e29e5eda1733b93a2aabc889906ee5a93b681757c08e1893f0 925 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.core/prog-h-edn-is?"
 inline vs.core/prog-h-edn-at
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3] [:Join t1 t3 t2]] [:fn [[t0 t1] t2]]]
+typed 0 any,any>long fn$t0
+typed 1 any,any>double fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-edn-skip" ["v" "i"] [1 :loop [["j" [2 :var "i"]]] [3 :let "p" [4 :any "no-axiom vs.core/prog-h-edn-at"] [5 :if [6 :if [7 :any "no-axiom ="] [8 :const :other] [9 :any "no-axiom vs.core/prog-h-edn-is?"]] [10 :recur [11 :any "no-axiom +"]] [12 :var "j"]]]]]
+cost none :any 4
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

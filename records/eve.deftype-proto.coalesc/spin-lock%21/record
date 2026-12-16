@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/spin-lock!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:15c24b88247ab7d67613c0660758c0dea31ec63a7b0d55966fc6b2d4fd451f4a 270
-module meta meta.wasm sha256:a74bc26a31e887bfdc4e0cd3c25301c9686b10121469d2cdc345e43c27949a84 1010 kind=0
-module fn fn.wasm sha256:3043e64be276f9d7b7f7a06ec35fa38104734ac0047b02453babc62f6fcd7d5d 9741 kind=1 arity=69
+module meta meta.wasm sha256:af1f949e15e1081dd4f32cfa6c7c487584216d41f9b9c2908793b5f91d259c8b 1008 kind=0
+module fn fn.wasm sha256:5a8f00e315e8f72af626841744359d7dee5cc4c0633f7cf7911fbdee1ca27b00 11643 kind=1 arity=69
 leaf meta 0 "eve.deftype-proto.coalesc/spin-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,11 +20,12 @@ leaf meta 12 "\x01dt-off"
 leaf meta 13 "\x01max-desc"
 leaf meta 14 "\x01idx"
 leaf meta 15 "\x01max-retries"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.coalesc/DESC_STATUS"
@@ -32,22 +33,25 @@ leaf fn 3 "=="
 leaf fn 4 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
 leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
 leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
-leaf fn 11 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
-leaf fn 12 "number?"
-leaf fn 13 "mmap/load-i32"
-leaf fn 14 "mmap/i32"
-leaf fn 15 "eve.mem/-load-i32"
-leaf fn 16 "vs.core/num-bnot"
-leaf fn 17 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
-leaf fn 18 "vs.core/num-uint"
-leaf fn 19 "mmap/cas-i32!"
-leaf fn 20 "eve.mem/-cas-i32!"
-leaf fn 21 "vs.core/num-inc"
-leaf fn 22 "vs.core/num-ge"
+leaf fn 7 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 8 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 9 "number?"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "eve.mem/-load-i32"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf fn 16 "vs.core/num-uint"
+leaf fn 17 "mmap/cas-i32!"
+leaf fn 18 "eve.mem/-cas-i32!"
+leaf fn 19 "vs.core/num-mul"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.core/num-ge"
 inline eve.deftype-proto.coalesc/try-lock!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mul t2 :long t5] [:Arith :mul t3 :long t6]] [:fn [[t0 t1 t2 t3 t4] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/spin-lock!" ["region" "dt-off" "max-desc" "idx" "max-retries"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :call "eve.deftype-proto.coalesc/try-lock!" [5 :var "region"] [6 :var "dt-off"] [7 :var "max-desc"] [8 :var "idx"]] [9 :const :other] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :const :other] [13 :recur [14 :op "inc" ["raw"] [15 :var "i"]]]]]]]
+cost none :callee 4
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-lo-eq
 source src/vs/wasm/backend.vs
 span sha256:2dc84d89bc77b9f961c10afaac8909c35438c2e6d9f927a0e6f8fb9dc441090c 113
-module fn fn.wasm sha256:324247891a9555e87f46fc30cb848fa6637ea72fe84bbd8eec383604bfd43588 1169 kind=1
+module fn fn.wasm sha256:417d29a717db20286c084ddaa8dc782c30863951443c873566c1bbc6947d31a8 1252 kind=1
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "\x01wasm\x00i32-load"
 leaf fn 2 "vs.compiler-utils/form-nth"
@@ -16,7 +16,13 @@ leaf fn 9 "less-than"
 leaf fn 10 "values-equal"
 leaf fn 11 "\x01wasm\x00bit-xor"
 leaf fn 12 "vs.compiler-utils/dsl-list3"
+leaf fn 13 "vs.core/rt-lng-bits"
 inline vs.wasm.backend/d-w6k-emit-lo
 inline vs.wasm.backend/int-form
+type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+typed 0 any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-w6k-emit-lo-eq" ["cx" "k"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.wasm.backend/d-w6k-emit-lo" [4 :var "cx"]] [5 :call "vs.wasm.backend/int-form" [6 :var "k"]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

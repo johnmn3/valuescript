@@ -2,7 +2,7 @@ vs-record 1
 name clo-6dbdb120dac3ecb6
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:411dc360aeb3236799b1622e423acef2ce478bf7da6e9ca73b51367df31824a8 2483
-module clo-6dbdb120dac3ecb6 clo-6dbdb120dac3ecb6.wasm sha256:38daf58caee00b2a263ed2a5ed3bff9ea675b6f2f5bf07bf1d59aa347b74f80f 1085 kind=1 cid=clo-6dbdb120dac3ecb6 capc=0 argc=3 arity=67
+module clo-6dbdb120dac3ecb6 clo-6dbdb120dac3ecb6.wasm sha256:0d6fab2a37f84695883409a11e1333d4f411d7b4652aa51768818081bcd11bf5 1430 kind=1 cid=clo-6dbdb120dac3ecb6 capc=0 argc=3 arity=67
 leaf clo-6dbdb120dac3ecb6 0 "\x02:vs-lay--1679067756"
 leaf clo-6dbdb120dac3ecb6 1 "vs.core/rt-slot-ref"
 leaf clo-6dbdb120dac3ecb6 2 "\x02:inner"
@@ -13,7 +13,9 @@ leaf clo-6dbdb120dac3ecb6 6 "lookup-value"
 leaf clo-6dbdb120dac3ecb6 7 "deref"
 leaf clo-6dbdb120dac3ecb6 8 "vs.core/num-add"
 leaf clo-6dbdb120dac3ecb6 9 "mmap/i32"
-leaf clo-6dbdb120dac3ecb6 10 "nth"
-leaf clo-6dbdb120dac3ecb6 11 "eve.deftype-proto.alloc/-sio-mem-region"
+leaf clo-6dbdb120dac3ecb6 10 "vs.core/rt-lng-bits"
+leaf clo-6dbdb120dac3ecb6 11 "vs.core/rt-nth-door"
+leaf clo-6dbdb120dac3ecb6 12 "vs.core/prog--nth--2"
+leaf clo-6dbdb120dac3ecb6 13 "eve.deftype-proto.alloc/-sio-mem-region"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

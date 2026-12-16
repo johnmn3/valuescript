@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/row-value
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:387d00b08a890a9bc9588df66444bd6b39aad55195a95b043e416fb3bb753a1d 240
-module meta meta.wasm sha256:f50074b90c4186751511274fbebaea0eff000b19e4ee5850f07879ebb4a37397 885 kind=0
-module fn fn.wasm sha256:4bd5df99dcb049094521c2b1c023d04d5b72e9ef1b32d5b3c379df82efa75f12 1555 kind=1 arity=68
+module meta meta.wasm sha256:7b44788dbd41f992abe21517f53fbda27ac5ae9591c796f9a433b1e4e4ebe52d 887 kind=0
+module fn fn.wasm sha256:8c1f06fef8aa43f4351a70c6fe637900e96fdeaf3ea3d46ff861e0f409353192 1893 kind=1 arity=68
 leaf meta 0 "eve.obj.impl/row-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,29 +19,37 @@ leaf meta 11 "\x01arr"
 leaf meta 12 "\x01idx"
 leaf meta 13 "\x01k"
 leaf meta 14 "\x01not-found"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf fn 1 "vs.core/rt-ptc-call1"
-leaf fn 2 "nth"
-leaf fn 3 "get"
-leaf fn 4 "vs.core/num-ge"
-leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "eve.core/ICounted--vs-t--count"
-leaf fn 7 "Index out of bounds: "
-leaf fn 8 "cons"
-leaf fn 9 "seq-rest"
-leaf fn 10 "vs.interop/java-str"
-leaf fn 11 "\x02:eve/index-out-of-bounds"
-leaf fn 12 "zipmap"
-leaf fn 13 "ex-info"
-leaf fn 14 "throw-error"
-leaf fn 15 "eve.array/IEveArray--vs-t--aget"
-leaf fn 16 "vs.core/rt-ptc-call2"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "eve.core/ICounted--vs-t--count"
+leaf fn 10 "Index out of bounds: "
+leaf fn 11 "cons"
+leaf fn 12 "seq-rest"
+leaf fn 13 "vs.interop/java-str"
+leaf fn 14 "\x02:eve/index-out-of-bounds"
+leaf fn 15 "zipmap"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "eve.array/IEveArray--vs-t--aget"
+leaf fn 19 "vs.core/rt-ptc-call2"
 inline eve.array/aget
 inline eve.obj.impl/-obj-array-parts
 inline eve.obj.impl/column-of
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil :string] t1 t2] [:any [:open-protocol "eve.array/IEveArray"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj.impl/row-value" ["arr" "idx" "k" "not-found"] [1 :let "if_let__0" [2 :call "eve.obj.impl/column-of" [3 :var "arr"] [4 :var "k"]] [5 :if [6 :var "if_let__0"] [7 :let "col" [8 :var "if_let__0"] [9 :if [10 :let "and__0" [11 :any "no-axiom vs.core/num-ge"] [12 :if [13 :var "and__0"] [14 :any "op < on a non-number"] [15 :var "and__0"]]] [16 :call "eve.array/aget" [17 :var "col"] [18 :var "idx"]] [19 :var "not-found"]]] [20 :var "not-found"]]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

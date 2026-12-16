@@ -7,7 +7,7 @@ module value value.wasm sha256:eb9010e9834086e82f84f6d62a9fd4eda4904f7aeca31b364
 module meta meta.wasm sha256:9e6c49e7191d49e8bb1f052a60dbbd37bcfa531d4685aea2a365d88d46d2cef3 518 kind=0
 module meta.1 meta.1.wasm sha256:cc91fd424a5ce0f8104d137d81819784b3a8d9176fe7c4e172774c0aa1ea11a2 615 kind=0
 module meta.2 meta.2.wasm sha256:db03b311470ce46d7fb61f1028bb1ebab6c3c623f574dd72df4c7de706554aee 580 kind=0
-module meta.3 meta.3.wasm sha256:880500d70ae7096608a7838804ba0fe8e2afeae8e32aa82a97063480c02929c8 767 kind=0
+module meta.3 meta.3.wasm sha256:5acd0bd160b955ee9186adf903b6868b1613f9a46f85ef3c229b8ae1a452b149 781 kind=0
 leaf value 0 "eve.deftype-proto.data/IRetireDiff--vs-t--retire-diff"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -34,8 +34,13 @@ leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
-leaf meta.3 11 "list"
-leaf meta.3 12 "merge"
-leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf meta.3 11 "vs.core/rt-vec-lit"
+leaf meta.3 12 "list"
+leaf meta.3 13 "merge"
+leaf meta.3 14 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/IRetireDiff--vs-t--retire-diff" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

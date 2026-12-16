@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.sio/jvm-transform-method-body
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:a86d551e750262890eb2976de731c2b07c278a50f2b19afc5024ad35de07ea40 407
-module meta meta.wasm sha256:1c031ca3cf667281636d05c7117b197176098e6ebf91a26d109b1537042bc87c 956 kind=0
+module meta meta.wasm sha256:12d47935766060332dc9a67cac16d348c7463f8c536f007e320ed2835943b9b9 962 kind=0
 module fn fn.wasm sha256:3a935370d2119b5b02ef8f5f89f6776ee5260d1a2abe627018fcf677f73c40b6 873 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.sio/jvm-transform-method-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01body"
 leaf meta 12 "\x01fields"
 leaf meta 13 "\x01field-map"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01slab-off__"
 leaf fn 1 "identity"
 leaf fn 2 "eve.deftype-proto.sio/jvm-field-bindings"
@@ -34,5 +35,9 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "\x01let"
 leaf fn 9 "vec"
 leaf fn 10 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Assoc t3 [:key :mutability] :keyword t4] [:Get t13 [:key :type-class] t14] [:Get t13 [:key :type-hint] t23] [:Get t15 [:key :type-class] t16] [:Get t15 [:key :type-hint] t24] [:Get t17 [:key :type-class] t18] [:Get t17 [:key :type-hint] t25] [:Get t19 [:key :type-class] t20] [:Get t19 [:key :type-hint] t26] [:Get t2 :string t3] [:Get t3 [:key :mutability] t5] [:Get t3 [:key :name] t7] [:Get t3 [:key :offset] :string] [:Get t3 [:key :pointer?] t8] [:Get t3 [:key :ref?] [:or :nil t10]] [:Get t3 [:key :ref?] [:or :nil t9]] [:Get t3 [:key :type-class] t12] [:Get t3 [:key :type-hint] t22] [:Get t6 [:key :name] :string] [:Get t6 [:key :offset] :string] [:Get t6 [:key :type-class] t11] [:Get t6 [:key :type-hint] t21] [:Join [:map :keyword t29] t6 t15] [:Join [:map :keyword t30] t6 t13] [:Join [:map :keyword t31] t4 t19] [:Join [:map :keyword t32] t4 t17] [:Join t10 t8 t28] [:Join t9 t8 t27] [:Seqable t0 :nil] [:Seqable t1 t6] [:Seqable t4 [:tuple :keyword t31]] [:Seqable t4 [:tuple :keyword t32]] [:Seqable t6 [:tuple :keyword t29]] [:Seqable t6 [:tuple :keyword t30]]] [:fn [[t0 t1 t2] [:or [:list [:any :apply-unknown]] [:seq :string]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.sio/jvm-transform-method-body" ["body" "fields" "field-map"] [1 :let "slab-off-sym" [2 :any "op quote"] [3 :let "field-read-bindings" [4 :call "eve.deftype-proto.sio/jvm-field-bindings" [5 :var "fields"] [6 :var "slab-off-sym"]] [7 :let "rewritten" [8 :any "no-axiom map"] [9 :if [10 :any "no-axiom empty?"] [11 :var "rewritten"] [12 :any "no-axiom list"]]]]]]
+cost none :any 2
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -7,12 +7,12 @@ module value value.wasm sha256:70e6df048d363593c447225dc3ed736a32e4aeb3aa9661ade
 module meta meta.wasm sha256:0e06bf511ce05a4157ecec0147e0f69642ff610f64c2dba4108e20eec5c37ed4 505 kind=0
 module meta.1 meta.1.wasm sha256:7e02e6be99b6c0a84158c8fcfb055060be8aa07e5b5baad39767b922545ac624 602 kind=0
 module meta.2 meta.2.wasm sha256:5204036a557fee3201c209aa51a22b7c72b7b93e93b0743c46b10de5438f6215 554 kind=0
-module meta.3 meta.3.wasm sha256:d8b90fb90428da839911ed4955b8c3ee7f1bc6dbe60d448027a57e24ac39901c 743 kind=0
+module meta.3 meta.3.wasm sha256:521c1d9e6083583941b98028fb3c67da58cf4c03d0c5d88155cf18104c2f069f 757 kind=0
 module value.1 value.1.wasm sha256:3e8b70d657da1a240a398fa15a2d19c06cb84a958b531e0b455c17becaf979e1 500 kind=2 fname=eve.mem%2f%49%50lain%4coad--vs-t--plain-load-u8
 module meta.4 meta.4.wasm sha256:29c136ce0bfc8fad65e49f93e41f09dac48f2be0860e000ccee4ee38b57bead6 504 kind=0
 module meta.5 meta.5.wasm sha256:587af02bd8fb49a6f71b112b39efb74137d3d2cd28d1e04856cf0158d79b6c3f 601 kind=0
 module meta.6 meta.6.wasm sha256:59444d13560b6f275f0f3ce3a638eb59aa02bc25de555442520eddfe72315fa2 552 kind=0
-module meta.7 meta.7.wasm sha256:0be696efcdaa8031b1d8eb5e6b0319782936b7c7861de2a211378dbdd5de63d5 741 kind=0
+module meta.7 meta.7.wasm sha256:0072bf02e709d26709753726ed2b1078717c711f325aaf157595e509080f9b06 755 kind=0
 leaf value 0 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -39,9 +39,10 @@ leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
-leaf meta.3 11 "list"
-leaf meta.3 12 "merge"
-leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf meta.3 11 "vs.core/rt-vec-lit"
+leaf meta.3 12 "list"
+leaf meta.3 13 "merge"
+leaf meta.3 14 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -68,8 +69,13 @@ leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
 leaf meta.7 10 "\x01a1__"
-leaf meta.7 11 "list"
-leaf meta.7 12 "merge"
-leaf meta.7 13 "vs.core/prog-h-def-meta!"
+leaf meta.7 11 "vs.core/rt-vec-lit"
+leaf meta.7 12 "list"
+leaf meta.7 13 "merge"
+leaf meta.7 14 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.mem/IPlainLoad--vs-t--plain-load-i32" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

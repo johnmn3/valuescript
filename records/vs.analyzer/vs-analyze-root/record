@@ -1,0 +1,45 @@
+vs-record 1
+name vs.analyzer/vs-analyze-root
+source src/vs/analyzer.vs
+span sha256:008147151a2df1878c76db4710ff713a63a7da70754bfb71824243b134275dfc 1666
+module fn fn.wasm sha256:72e81970160a643352b0b1214d65d3143f7319bb15e154e2768dff9d3fe7c6e0 7326 kind=1
+leaf fn 0 "vs.analyzer/lit-meta-wrap"
+leaf fn 1 "vs.analyzer/vs-analyze-literal"
+leaf fn 2 "vs.analyzer/vs-analyze"
+leaf fn 3 "vs.analyzer/rd-hook?"
+leaf fn 4 "defer"
+leaf fn 5 "vs.analyzer/pass-fire!"
+leaf fn 6 "vs.analyzer/rd-analyze"
+leaf fn 7 "vs.analyzer/auto-walk-eligible?"
+leaf fn 8 "vs.analyzer/auto-walk-analyze"
+leaf fn 9 "vs.analyzer/rt-loc-link"
+leaf fn 10 "vs.analyzer/opt-struct-path"
+leaf fn 11 "structPath"
+leaf fn 12 "vs.analyzer/set-property"
+leaf fn 13 "vs.analyzer/opt-def-name"
+leaf fn 14 "defName"
+leaf fn 15 "vs.analyzer/vs-analyze-symbol"
+leaf fn 16 "vs-analyze: unsupported form "
+leaf fn 17 "js-nth"
+leaf fn 18 "?"
+leaf fn 19 " (the analyzer has no rule for this form yet)"
+leaf fn 20 "str"
+leaf fn 21 "vs.analyzer/host-throw-error"
+leaf fn 22 "vs.analyzer/vs-analyze-list"
+leaf fn 23 "vs.analyzer/__vs-extractLoc"
+leaf fn 24 "vs.analyzer/vs-analyze-vector"
+leaf fn 25 "vs.analyzer/literal-dup-node"
+leaf fn 26 "vs.analyzer/lu-literal-form"
+leaf fn 27 "vs.analyzer/vs-analyze-map0"
+leaf fn 28 "vs.analyzer/form-set?"
+leaf fn 29 "vs.analyzer/vs-analyze-set0"
+inline vs.analyzer/vs-analyze-map
+inline vs.analyzer/vs-analyze-set
+inline vs.analyzer/vs-unported-throw
+inline vs.analyzer/vs-with-loc
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:string [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-analyze-root" ["form" "scope" "ns" "opts"] [1 :let "wm" [2 :call "vs.analyzer/lit-meta-wrap" [3 :var "form"] [4 :var "ns"]] [5 :let "lit" [6 :if [7 :var "wm"] [8 :const nil] [9 :call "vs.analyzer/vs-analyze-literal" [10 :var "form"] [11 :var "scope"] [12 :var "ns"] [13 :var "opts"]]] [14 :if [15 :var "wm"] [16 :call "vs.analyzer/vs-analyze" [17 :var "wm"] [18 :var "scope"] [19 :var "ns"] [20 :var "opts"]] [21 :if [22 :call "vs.analyzer/rd-hook?" [23 :var "form"] [24 :var "scope"] [25 :var "ns"] [26 :var "opts"]] [27 :any "op do"] [28 :if [29 :call "vs.analyzer/auto-walk-eligible?" [30 :var "form"] [31 :var "scope"] [32 :var "ns"] [33 :var "opts"]] [34 :call "vs.analyzer/auto-walk-analyze" [35 :var "form"] [36 :var "scope"] [37 :var "ns"] [38 :var "opts"]] [39 :if [40 :var "lit"] [41 :call "vs.analyzer/vs-with-loc" [42 :var "lit"] [43 :const nil] [44 :var "opts"]] [45 :if [46 :any "no-axiom reader-symbol?"] [47 :let "sn" [48 :call "vs.analyzer/vs-analyze-symbol" [49 :var "form"] [50 :var "scope"] [51 :var "ns"] [52 :var "opts"]] [53 :if [54 :var "sn"] [55 :call "vs.analyzer/vs-with-loc" [56 :var "sn"] [57 :const nil] [58 :var "opts"]] [59 :call "vs.analyzer/vs-unported-throw" [60 :var "form"]]]] [61 :if [62 :any "no-axiom form-list?"] [63 :call "vs.analyzer/vs-with-loc" [64 :call "vs.analyzer/vs-analyze-list" [65 :var "form"] [66 :var "scope"] [67 :var "ns"] [68 :var "opts"]] [69 :call "vs.analyzer/__vs-extractLoc" [70 :var "form"]] [71 :var "opts"]] [72 :if [73 :any "no-axiom form-vector?"] [74 :call "vs.analyzer/vs-with-loc" [75 :call "vs.analyzer/vs-analyze-vector" [76 :var "form"] [77 :var "scope"] [78 :var "ns"] [79 :var "opts"]] [80 :call "vs.analyzer/__vs-extractLoc" [81 :var "form"]] [82 :var "opts"]] [83 :if [84 :any "no-axiom form-map?"] [85 :call "vs.analyzer/vs-with-loc" [86 :call "vs.analyzer/vs-analyze-map" [87 :var "form"] [88 :var "scope"] [89 :var "ns"] [90 :var "opts"]] [91 :call "vs.analyzer/__vs-extractLoc" [92 :var "form"]] [93 :var "opts"]] [94 :if [95 :call "vs.analyzer/form-set?" [96 :var "form"]] [97 :call "vs.analyzer/vs-with-loc" [98 :call "vs.analyzer/vs-analyze-set" [99 :var "form"] [100 :var "scope"] [101 :var "ns"] [102 :var "opts"]] [103 :call "vs.analyzer/__vs-extractLoc" [104 :var "form"]] [105 :var "opts"]] [106 :call "vs.analyzer/vs-unported-throw" [107 :var "form"]]]]]]]]]]]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

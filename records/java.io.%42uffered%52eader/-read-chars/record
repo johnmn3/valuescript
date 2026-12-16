@@ -2,8 +2,7 @@ vs-record 1
 name java.io.BufferedReader/-read-chars
 source src/java/io/BufferedReader.vs
 span sha256:ef68ece12cbf09e4fa14bbe80a230d7c05fa9be0dfa73449a8fe6616e013f55c 450
-order 1000000
-module fn fn.wasm sha256:8e8f02f27ab9db7e65cfb29d1d7f3c36e32fb0af17d484549eae5e9807cd432c 5869 kind=1 arity=66
+module fn fn.wasm sha256:c2bb7af7fa9439ffad6d1edb3af0fafc38760440045b5a96053803a60dd4a659 5871 kind=1 arity=66
 leaf fn 0 "\x02:st"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -40,11 +39,16 @@ leaf fn 32 "\x02:slf"
 leaf fn 33 "\x02:in"
 leaf fn 34 "-readChars"
 leaf fn 35 "vs.interop/invoke"
-leaf fn 36 "\x02:lim"
-leaf fn 37 "subvec"
-leaf fn 38 "nth"
-leaf fn 39 "into"
-leaf fn 40 "java.io.BufferedReader/read1-buffered"
-leaf fn 41 "ready"
+leaf fn 36 "vs.core/rt-vec-lit"
+leaf fn 37 "\x02:lim"
+leaf fn 38 "subvec"
+leaf fn 39 "nth"
+leaf fn 40 "into"
+leaf fn 41 "java.io.BufferedReader/read1-buffered"
+leaf fn 42 "ready"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t2 :long] [:Arith :add :long t3 :long] [:Arith :min t1 [:any [:arity "assoc" 5]] t2] [:Arith :min t4 [:any [:arity "assoc" 5]] t3] [:Arith :sub t1 :long t4] [:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]]] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.io.BufferedReader/-read-chars" ["this" "len"] [1 :let "st" [2 :call "java.io.Reader/-st" [3 :var "this"]] [4 :any "op do"]]]
+cost none :callee 2
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/retire-replaced-path!
 source vendor/eve/src/eve/map.cljc
 span sha256:f2c1490ee0fd80b57085f1bd2d274bca232a74df857c9d871a39cfef224f7638 1927
-module meta meta.wasm sha256:1baedd4cbf2cbf00d164b5f473de58379aafa2abb7a0a587e4fbb38a2642adce 1049 kind=0
-module fn fn.wasm sha256:9f64cd86c9c34d98f1658005d6d5d5ae5bb16750bbf637885091c970b00b1b5c 46539 kind=1 arity=68
+module meta meta.wasm sha256:9bcd891045b006e75560d2f872bab1fcab858c534dedc4bf5ded4b141bb9ef71 1051 kind=0
+module fn fn.wasm sha256:4f23add42b963c30b1440b60a10db063418a3b2ba53a8f333f7b533da823e404 33001 kind=1 arity=68
 leaf meta 0 "eve.map/retire-replaced-path!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,42 +19,45 @@ leaf meta 11 "\x01sio"
 leaf meta 12 "\x01old-root"
 leaf meta 13 "\x01new-root"
 leaf meta 14 "\x01kh"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "number?"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "mmap/u8"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 10 "eve.map/NODE_TYPE_BITMAP"
-leaf fn 11 "=="
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "mmap/i32"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 15 "vs.core/num-long"
-leaf fn 16 "vs.core/num-ulong"
-leaf fn 17 "vs.core/num-dec"
-leaf fn 18 "vs.core/num-sub"
-leaf fn 19 "eve.map/NODE_HEADER_SIZE"
-leaf fn 20 "identity"
-leaf fn 21 "eve.map/SHIFT_STEP"
-leaf fn 22 "nth"
-leaf fn 23 "eve.slab-io/domains"
-leaf fn 24 "deref"
-leaf fn 25 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 26 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-not-equals"
+leaf fn 4 "number?"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "mmap/u8"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 8 "eve.map/NODE_TYPE_BITMAP"
+leaf fn 9 "=="
+leaf fn 10 "mmap/load-i32"
+leaf fn 11 "mmap/i32"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "eve.map/NODE_HEADER_SIZE"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "identity"
+leaf fn 17 "eve.map/SHIFT_STEP"
+leaf fn 18 "nth"
+leaf fn 19 "eve.slab-io/domains"
+leaf fn 20 "deref"
+leaf fn 21 "vs.core/rt-nth-door"
+leaf fn 22 "vs.core/prog--nth--2"
+leaf fn 23 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
 inline eve.hamt-util/node-bit
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Join t1 :nil :long]] [:fn [[t0 :long t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/retire-replaced-path!" ["sio" "old-root" "new-root" "kh"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :loop [["old-off" [9 :var "old-root"]] ["new-off" [10 :var "new-root"]] ["sh" [11 :const 0]]] [12 :if [13 :let "and__0'1" [14 :any "no-axiom vs.core/num-not-equals"] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom vs.core/num-not-equals"] [18 :var "and__0'1"]]] [19 :let "old-type" [20 :call "eve.slab-io/read-u8" [21 :var "sio"] [22 :var "old-off"] [23 :const 0]] [24 :let "vec__0" [25 :if [26 :any "no-axiom =="] [27 :let "old-node-bm" [28 :call "eve.slab-io/read-i32" [29 :var "sio"] [30 :var "old-off"] [31 :const 8]] [32 :let "old-bit" [33 :call "eve.hamt-util/node-bit" [34 :call "eve.slab-io/read-i32" [35 :var "sio"] [36 :var "old-off"] [37 :const 4]] [38 :var "old-node-bm"] [39 :var "kh"] [40 :var "sh"]] [41 :let "new-type" [42 :if [43 :any "no-axiom vs.core/num-not-equals"] [44 :call "eve.slab-io/read-u8" [45 :var "sio"] [46 :var "new-off"] [47 :const 0]] [48 :const nil]] [49 :let "new-node-bm" [50 :if [51 :let "and__0'2" [52 :var "new-type"] [53 :if [54 :var "and__0'2"] [55 :any "no-axiom =="] [56 :var "and__0'2"]]] [57 :call "eve.slab-io/read-i32" [58 :var "sio"] [59 :var "new-off"] [60 :const 8]] [61 :const nil]] [62 :let "new-bit" [63 :if [64 :var "new-node-bm"] [65 :call "eve.hamt-util/node-bit" [66 :call "eve.slab-io/read-i32" [67 :var "sio"] [68 :var "new-off"] [69 :const 4]] [70 :var "new-node-bm"] [71 :var "kh"] [72 :var "sh"]] [73 :const nil]] [74 :if [75 :let "and__0'3" [76 :call "eve.hamt-util/has-bit?" [77 :var "old-node-bm"] [78 :var "old-bit"]] [79 :if [80 :var "and__0'3"] [81 :let "and__1" [82 :var "new-node-bm"] [83 :if [84 :var "and__1"] [85 :call "eve.hamt-util/has-bit?" [86 :var "new-node-bm"] [87 :var "new-bit"]] [88 :var "and__1"]]] [89 :var "and__0'3"]]] [90 :let "old-child-idx" [91 :call "eve.hamt-util/get-index" [92 :var "old-node-bm"] [93 :var "old-bit"]] [94 :let "new-child-idx" [95 :call "eve.hamt-util/get-index" [96 :var "new-node-bm"] [97 :var "new-bit"]] [98 :any "vector-items"]]] [99 :const nil]]]]]]] [100 :const nil]] [101 :let "old-child" [102 :any "no-axiom clojure.core/nth"] [103 :let "new-child" [104 :any "no-axiom clojure.core/nth"] [105 :let "next-sh" [106 :any "no-axiom clojure.core/nth"] [107 :any "op do"]]]]]] [108 :const nil]]] [109 :const nil]]]
+cost none :any 3
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

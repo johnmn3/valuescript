@@ -3,16 +3,21 @@ name eve.thread.cell/map->LocalCell
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:746bd9df3dda9639cfd5a3251d0bdb52a6c483e3ec3868c79a5b625a62176713 34
 order 1000000
-module fn fn.wasm sha256:a19066640614f4a41fdcdcfb3011e56d8655d396616ac6b38e40669971265021 710 kind=1 arity=65
+module fn fn.wasm sha256:11da375ec4114d69f5433a3653ec803c7923d1b2fd877b5bbbe998020b030610 817 kind=1 arity=65
 leaf fn 0 "\x02:queue"
-leaf fn 1 "get"
-leaf fn 2 "\x02:idle"
-leaf fn 3 "eve.thread.cell/LocalCell--vs-shape"
-leaf fn 4 "lookup-value"
-leaf fn 5 "\x02:vs-lay-873057009"
-leaf fn 6 "vs.core/rt-struct-alloc-t"
-leaf fn 7 "vs.core/rt-struct-set-mut"
-leaf fn 8 "dissoc"
-leaf fn 9 "merge"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:idle"
+leaf fn 4 "eve.thread.cell/LocalCell--vs-shape"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:vs-lay-873057009"
+leaf fn 7 "vs.core/rt-struct-alloc-t"
+leaf fn 8 "vs.core/rt-struct-set-mut"
+leaf fn 9 "dissoc"
+leaf fn 10 "merge"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :idle] t3] [:Get t0 [:key :queue] t4]] [:fn [[t0] [:map t1 t2]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/map->LocalCell" ["m__0"] [1 :any "no-axiom clojure.core/merge"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

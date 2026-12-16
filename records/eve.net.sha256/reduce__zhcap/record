@@ -4,7 +4,7 @@ source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
 module value value.wasm sha256:49fd83e3ca1946fd3d69041a1daf3aa71c0f4009192dac8660cd1ae7be237d19 518 kind=2
 module meta meta.wasm sha256:c78a23b312929eb2d676382c3a44f45df158b359a24286d8d0d6ae8c290fbf3f 493 kind=0
-module meta.1 meta.1.wasm sha256:12a41d4e0dd9614d58c3b59a7c2ec7c393e9e1ed27347c1e5a0e8a7c4e0a91ad 788 kind=0
+module meta.1 meta.1.wasm sha256:e14006de5f8bdaed32272a02d194c96805df78fbd490ab9d6099171ea82ee161 801 kind=0
 leaf value 0 "eve.net.sha256/reduce__zhcap"
 leaf value 1 "reduce"
 leaf value 2 "vs.core/rt-var-of"
@@ -24,11 +24,16 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01&"
 leaf meta.1 10 "\x01xs"
-leaf meta.1 11 "\x02:private"
-leaf meta.1 12 "zipmap"
-leaf meta.1 13 "list"
-leaf meta.1 14 "merge"
-leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "\x02:private"
+leaf meta.1 13 "zipmap"
+leaf meta.1 14 "list"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "vs.core/prog-h-def-meta!"
 inline eve.net.u64/u32
+type 1 [:all [t0] [] t0]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.sha256/reduce__zhcap" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

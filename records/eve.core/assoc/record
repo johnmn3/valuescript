@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/assoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:b009917661f56a2399300c880262b973aa975ebbaa297e6c958346d4e91e5c64 642
-module meta meta.wasm sha256:b15a73c23cfc37b12b36d85b149250ea9e5dd412a62010b5c593840138f55737 1130 kind=0
+module meta meta.wasm sha256:ac26538d3ffe3dc70ec03dc98ebb8e7c0d645b3b66ce900c3718e1abf77d3619 1118 kind=0
 module value value.wasm sha256:6df5535b62893925aab510640bd03a41f4543d4e41631838f70ff9d43ae6b3c4 506 kind=2
 module meta.1 meta.1.wasm sha256:7e5219b766b0c3ed91b9e07ff03bc8b90352919a13a077bcba388b558d06b184 677 kind=0
 module fn fn.wasm sha256:be7340a270d9ac2bb6d7e749b58e6a1de33a16f8122c6c3f9c866411cc8fa741 557 kind=1 arity=67
@@ -20,12 +20,13 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01coll"
 leaf meta 12 "\x01k"
 leaf meta 13 "\x01v"
-leaf meta 14 "\x01&"
-leaf meta 15 "\x01kvs"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x01&"
+leaf meta 16 "\x01kvs"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/assoc"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "vs.core/rt-var-root"
@@ -47,5 +48,9 @@ leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.core/-assoc
 inline eve.core/first
 inline eve.core/next
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.core/IAssociative"]]] [[t3 t4 t5 & t6] [:any [:open-protocol "eve.core/IAssociative"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.core/assoc" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

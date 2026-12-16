@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/write-bytes!
 source vendor/eve/src/eve/mem.cljc
 span sha256:62cf4fa0dd2ae8b86f19f07390504474d93ebbac6f834d3834ac0748dbfbda8f 77
-module meta meta.wasm sha256:a1104a4ba8a45a7be79fcc7b25bc7ae6181fd870622f9ec9d29d48898485af99 756 kind=0
+module meta meta.wasm sha256:4b9266ac8295c98f52bfbbce46ee4dbff212df7289f11b416da7bb666219648b 766 kind=0
 module fn fn.wasm sha256:e13dec348be3c888b8264bf4cc29ea2af0ec6fd64ed24792a121e26426579196 561 kind=1 arity=67
 leaf meta 0 "eve.mem/write-bytes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,16 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01r"
 leaf meta 10 "\x01byte-off"
 leaf meta 11 "\x01src"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--write-bytes!"
 leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.mem/-write-bytes!
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.mem/write-bytes!" ["r" "byte-off" "src"] [1 :call "eve.mem/-write-bytes!" [2 :var "r"] [3 :var "byte-off"] [4 :var "src"]]]
+cost none :callee 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

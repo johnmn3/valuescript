@@ -2,16 +2,26 @@ vs-record 1
 name eve.list/EveList-type-id--build
 source vendor/eve/src/eve/list.cljc
 span sha256:3f4c7cd7fd50a713902e5db96b88b9bb17a7d41fe2330fc858a248a6d5e6bab2 376
-order 1000000
-module fn fn.wasm sha256:15eb635eca31789428b239fa3d6c9be35834a5fb2a3f442551e76760ff8080c1 724 kind=1 arity=66
+order 1
+module fn fn.wasm sha256:f3bccf240a60f3b260110d925a63d63fd5bd9d16566da030c5eb193f0635114b 980 kind=1 arity=66
 leaf fn 0 "eve.core/conj"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "\x01vaeve.core/conj"
 leaf fn 3 "make-variadic-fn"
 leaf fn 4 "cons"
 leaf fn 5 "make-arity-fn"
-leaf fn 6 "eve.list/empty-list"
-leaf fn 7 "reverse"
-leaf fn 8 "reduce"
+leaf fn 6 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 7 "lookup-value"
+leaf fn 8 "eve.list/write-list-header!"
+leaf fn 9 "eve.list/EveList--vs-shape"
+leaf fn 10 "\x02:vs-lay-466857137"
+leaf fn 11 "vs.core/rt-struct-alloc-t"
+leaf fn 12 "vs.core/rt-struct-set-mut"
+leaf fn 13 "reverse"
+leaf fn 14 "reduce"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Seqable t1 t4]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/EveList-type-id--build" ["sio__f338752446_15__auto__" "v__f338752446_16__auto__"] [1 :call "eve.list/eve-list" [2 :var "sio__f338752446_15__auto__"] [3 :var "v__f338752446_16__auto__"]]]
+cost none :callee 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

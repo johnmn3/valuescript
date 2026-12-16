@@ -1,0 +1,15 @@
+vs-record 1
+name vs.cost.infer/lf-zero?
+source src/vs/cost/infer.vs
+span sha256:51e6f9d047b5513a6ebb70abb13897626cbdb05af751b9549f51d0ca5d4a474b 50
+module fn fn.wasm sha256:c3dc2ee2e94d4c42922a3088e4bd5746f197d663c56c579fa3d99e5e79e034e4 506 kind=1
+leaf fn 0 "some?"
+leaf fn 1 "vs.cost.infer/zero"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.cost.infer/lf<="
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :coef] t1] [:Get t0 [:key :const] t2] [:Seqable t1 t3] [:Seqable t2 t4] [:Seqable t3 t5]] [:fn [[t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/lf-zero?" ["x"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :call "vs.cost.infer/lf<=" [6 :var "x"] [7 :any "op var"]] [8 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

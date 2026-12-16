@@ -1,0 +1,7 @@
+vs.core/num-gt
+vs.core/num-quot
+vs.cost.infer/cap
+vs.cost.infer/gcd
+vs.cost.infer/none!
+vs.macros/defn-core
+vs.macros/or-core

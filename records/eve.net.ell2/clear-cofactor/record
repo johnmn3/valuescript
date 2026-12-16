@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/clear-cofactor
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:9e2c20ba8bfd57a3b40c9328c643334d41aa8653b444039ccc54e0293fd8da9e 109
-module meta meta.wasm sha256:23d3de4aaae9ad6f2612ae58f8ecadd1d2d479b7dc87b46f10926dac056b8566 803 kind=0
+module meta meta.wasm sha256:0fba922f4690a1ae4f475c0987d83e23b66d0266d58d36a90ca5ed4b270e264d 817 kind=0
 module fn fn.wasm sha256:8ab5e3a9d6bc386eb5138af0a941ad933694da7a45dc30316c1d1aa5b0ee2e92 1444 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/clear-cofactor"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "8\xc2\xb7P: three doublings"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "lookup-value"
@@ -28,5 +29,9 @@ leaf fn 4 "eve.net.ed25519/fmul"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "eve.net.ed25519/D2"
 inline eve.net.ed25519/padd
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:any :ambiguous] [:any :ambiguous] [:any :ambiguous] [:any :ambiguous]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/clear-cofactor" ["p"] [1 :let "p2" [2 :call "eve.net.ed25519/padd" [3 :var "p"] [4 :var "p"]] [5 :let "p4" [6 :call "eve.net.ed25519/padd" [7 :var "p2"] [8 :var "p2"]] [9 :call "eve.net.ed25519/padd" [10 :var "p4"] [11 :var "p4"]]]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/cljs-object-impls
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:d24d19debc9f04f57318aa7a2ae083a0ede64ff7e7f6b4313e1ba093b3308fd5 1320
-module meta meta.wasm sha256:93fc2341325326e1bc56487ed8929d873746c9f031e6619a37f42efb471de049 1081 kind=0
-module fn fn.wasm sha256:46b328b16f08d91ac552bae905e9688ca0fc6daffeb34e8747e5fc7d63269ebd 1346 kind=1 arity=65
+module meta meta.wasm sha256:cd7f4659408cc1f9d3a56081ce03f73a7e3a521f217908d0d2086a661f458531 1095 kind=0
+module fn fn.wasm sha256:9413bf51664e417e4423948ff5af2283e337a1a3b26beed03646969e74d0d849 1346 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/cljs-object-impls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,18 +16,19 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "java.lang.Object's methods on CLJS, for the user-facing layer: toString\x0a   stays on Object, equals is IEquiv's -equiv unless the type answers equiv\x0a   another way (IPersistentCollection's equiv, its own IEquiv), and hashCode\x0a   goes (IHashEq is IHash there)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01parsed-protos"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-16389b569f804e06"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-9b6efeeac2bb97eb"
 leaf fn 1 "\x02:methods"
 leaf fn 2 "filter"
 leaf fn 3 "mapcat"
-leaf fn 4 "clo-fca25883d55c0a32"
+leaf fn 4 "clo-7de31b5b7bd46bfc"
 leaf fn 5 "some"
-leaf fn 6 "clo-e8fa5c78f07c8fd5"
-leaf fn 7 "clo-55583ca4022ad56a"
+leaf fn 6 "clo-6cc67ee76c64a14c"
+leaf fn 7 "clo-2f5f43e48cd78900"
 leaf fn 8 "seq"
 leaf fn 9 "\x02:protocol"
 leaf fn 10 "\x01Object"
@@ -37,5 +38,9 @@ leaf fn 13 "\x01IEquiv"
 leaf fn 14 "clo-0e3fceefca4d080a"
 leaf fn 15 "mapv"
 leaf fn 16 "concat"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t1 [:key :methods] t2] [:Get t1 [:key :protocol] t7] [:Get t3 [:key :name] t4] [:Get t5 [:key :protocol] t6] [:Join [:map :keyword t8] t5 t1] [:Seqable t0 t5] [:Seqable t2 t3] [:Seqable t5 [:tuple :keyword t8]]] [:fn [[t0] [:lazy [:any [:no-instance :Seqable "[:tuple [:any [:no-summary \"vs.core/rt-kvmap-own\"]]]"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/cljs-object-impls" ["parsed-protos"] [1 :let "object?" [2 :fn []] [3 :let "ms" [4 :any "no-axiom mapcat"] [5 :let "equiv?" [6 :any "no-axiom some"] [7 :let "to-string" [8 :any "no-axiom filter"] [9 :let "equals" [10 :if [11 :any "no-axiom not"] [12 :any "no-axiom filter"] [13 :const nil]] [14 :any "no-axiom concat"]]]]]]]
+cost none :any 4
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

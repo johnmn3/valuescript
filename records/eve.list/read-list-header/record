@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/read-list-header
 source vendor/eve/src/eve/list.cljc
 span sha256:a1df1f3ab2a185cd2bd4f69fe15a0aabcf6b19b281f0b594b171a026cb30d550 198
-module meta meta.wasm sha256:9cc74c1a032ef02953fc02581d212f1a4ed40a7faa03df1d38f9f0fe08b1478c 861 kind=0
-module fn fn.wasm sha256:ccfcea3bfa22b490cdb3dccf4a1355271b521b3a7b9bf757eb5e1f87faa91fa1 5734 kind=1 arity=66
+module meta meta.wasm sha256:cca79db5a399a94e622a9dfa6cc6d77f64458bae9d2173e0856b14a86a1e687c 870 kind=0
+module fn fn.wasm sha256:bc1baedfb7cdcd4a70c7875366910ae65e928c052fd0b368452398a4a16d56a6 4773 kind=1 arity=66
 leaf meta 0 "eve.list/read-list-header"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,22 +17,27 @@ leaf meta 9 "Read cnt and head-off from header. Returns [cnt head-off]."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01hdr-off"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.list/LIST_CNT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-mul"
+leaf fn 4 "mmap/i32"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "identity"
-leaf fn 11 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "identity"
+leaf fn 10 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 11 "vs.core/rt-vec-lit"
 inline eve.slab-io/read-i32
+type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:tuple [:any [:no-summary "mmap/load-i32"]] [:any [:no-summary "mmap/load-i32"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/read-list-header" ["sio" "hdr-off"] [1 :any "vector-items"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

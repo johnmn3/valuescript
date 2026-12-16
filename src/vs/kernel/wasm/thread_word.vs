@@ -234,6 +234,13 @@
 ;; own block, as before). Its global and its maker are appended after THE KEYWORD'S KEY MEMO's word, in this splice,
 ;; LAST in kernel.vs, so every existing function and global keeps its index; rule 12's four clauses are held where the
 ;; block is used (hamt.vs hm_build_entries).
+;; THE METER'S WORD (type-system unit 7 step 9, 2026-12-14; docs/metering.md, vs.toolchain.meter): the σ this thread has
+;; spent, an i64. meter_left is i64 max − this word, so a thread no host has set a budget for has meter_left = i64 max
+;; and no run exhausts. program_runtime.vs THE METER reads and writes it: `leg:k.mc` (the charge a metered block makes)
+;; and the host words vs.core/rt-meter-left and rt-meter-set!. Appended after THE BUILD'S WORK RECORDS, in this splice,
+;; LAST in kernel.vs, so every existing function and global keeps its index. Rule 12's four clauses: (a) a ThreadUnsafe_
+;; global of this instance, one instance a thread; (b) a number, never a value or an address; (c) 0 with the instance;
+;; (d) nothing outside this thread reads it, and the tally, the epoch and the free lists never learn of it.
 (def kkl-body
   '[(wasm/global ThreadUnsafe_THW_MEMO_KKL {:mut :i32} 0)
     (wasm/global ThreadUnsafe_THW_HB_WORK {:mut :i32} 0)
@@ -246,4 +253,9 @@
           (wasm/drop (tally_quiet_end))
           (wasm/when (wasm/< b 0) (wasm/return -1))
           (wasm/global-set ThreadUnsafe_THW_HB_WORK b))
-        b))])
+        b))
+    (wasm/global ThreadUnsafe_THW_METER {:mut :i64} :- :i64 0)
+    (wasm/defn thw_meter {:export true :return :i64} []
+      (wasm/global-get ThreadUnsafe_THW_METER))
+    (wasm/defn thw_meter_set {:export true :return :none} [v :- :i64]
+      (wasm/global-set ThreadUnsafe_THW_METER v))])

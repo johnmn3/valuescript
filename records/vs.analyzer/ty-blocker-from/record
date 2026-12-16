@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ty-blocker-from
+source src/vs/analyzer.vs
+span sha256:f98a340b56ba090d47202ba3a9be431721146eccac664d75f44e6bb5f84430e8 147
+module fn fn.wasm sha256:fed529a000a15c07ef49a8bdce4ce4dc6cff2fb6d6664c611957d2dd80dd1953 740 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.analyzer/ty-blocker"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Counted t1] [:Get t0 t1 [:or :nil t1]] [:Join :nil [:or :nil t2] [:or :nil t7]] [:Join :nil [:or :nil t5] [:or :nil t6]] [:Join :nil t3 t4] [:Join [:or :nil t2] t14 t12] [:Join [:or :nil t2] t16 t3] [:Join [:or :nil t5] t6 t17] [:Join [:or :nil t5] t7 t15] [:Join t1 [:or :nil t5] t8] [:Join t10 :nil t11] [:Join t11 t4 t14] [:Join t12 :nil t13] [:Join t15 [:or :nil t2] t16] [:Join t17 t2 [:or :nil t10]] [:Join t5 :nil [:or :nil t2]] [:Join t8 :nil t9] [:Join t9 t13 [:or :nil t5]] [:Seqable t1 t1]] [:fn [[t0 t1 :long] [:or :nil t2]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-blocker-from" ["sub" "v" "from"] [1 :loop [["i" [2 :var "from"]]] [3 :if [4 :any "no-axiom <"] [5 :let "b" [6 :call "vs.analyzer/ty-blocker" [7 :var "sub"] [8 :any "no-axiom nth"]] [9 :if [10 :any "no-axiom nil?"] [11 :recur [12 :any "no-axiom +"]] [13 :var "b"]]] [14 :const nil]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

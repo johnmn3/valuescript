@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.macros/sister-eligible?
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:2237efabfa882e2c4bcad95f8eda3f999c32b6541748d3769525b12403f31d2e 1319
-module meta meta.wasm sha256:8550f7527ec465812fefdb0069472b0c25614dce9a195f28daa42973ab2507ae 1547 kind=0
-module fn fn.wasm sha256:8fe818e7486c2fcc9e20509c772427c27ce97fa2323256cfac53eb53db758838 870 kind=1 arity=66
+module meta meta.wasm sha256:9cdb7eb93b76b76fde7e25e424797452b658a09dc840fb9f5de0796559cfcba7 1557 kind=0
+module fn fn.wasm sha256:6465f938e06b591278baacf2e8895a2b5af294e613bd5c3441b852baf98f4ba6 898 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.macros/sister-eligible?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,25 +17,31 @@ leaf meta 9 "Whether a proto type's body (residence groups already set aside)\x0
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01parsed-protos"
 leaf meta 12 "\x01written-fields"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01sio__"
 leaf fn 1 "\x01offset__"
 leaf fn 2 "\x01src__"
 leaf fn 3 "\x01sister-hash__"
 leaf fn 4 "\x01.-sio__"
 leaf fn 5 "\x01.-offset__"
-leaf fn 6 "vs.core/rt-setof-own"
-leaf fn 7 "clo-4669d33c2ee162b2"
-leaf fn 8 "map"
-leaf fn 9 "into"
-leaf fn 10 "clo-83bbc05e3fb2b93d"
-leaf fn 11 "identity"
-leaf fn 12 "clo-b717b17a4e215aa5"
-leaf fn 13 "mapcat"
-leaf fn 14 "not-any?"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.core/rt-setof-own"
+leaf fn 8 "clo-4e2e62b162ca589f"
+leaf fn 9 "map"
+leaf fn 10 "into"
+leaf fn 11 "clo-1a92fcba1a8d0b60"
+leaf fn 12 "identity"
+leaf fn 13 "clo-c67ff25c63834c68"
+leaf fn 14 "mapcat"
+leaf fn 15 "not-any?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Get t2 [:key :body] t3] [:Get t4 [:key :methods] t5] [:Get t6 [:key :name] t7] [:Join [:map :keyword t10] t11 t2] [:Join [:map :keyword t8] t9 t4] [:Join [:seq t12] [:tuple] t13] [:Join [:seq t12] t13 t14] [:Join [:tuple [:tuple [:any :recursive-type] t15]] t14 t16] [:Seqable t0 t9] [:Seqable t1 t6] [:Seqable t11 [:tuple :keyword t10]] [:Seqable t16 t12] [:Seqable t3 [:tuple [:any :recursive-type] t15]] [:Seqable t5 t11] [:Seqable t9 [:tuple :keyword t8]]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.macros/sister-eligible?" ["parsed-protos" "written-fields"] [1 :let "bad" [2 :any "no-axiom into"] [3 :let "syms" [4 :fn []] [5 :any "no-axiom not-any?"]]]]
+cost none :any 2
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

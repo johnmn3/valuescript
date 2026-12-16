@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/array-type
 source vendor/eve/src/eve/array.cljc
 span sha256:cde9f945e541848700879c367e4fd6d9b7f58fc6d1053cc4ab652546b9ab04f0 127
-module meta meta.wasm sha256:d0a58acc7dbd17d60c18c303b9cfe2356f19d09df63acbf2ac7e64f221a69da5 831 kind=0
-module fn fn.wasm sha256:37ee3366123e179c835c1182ceb7cb2a14be4b4bbefdf61629ce67a2e50d7e4b 3074 kind=1 arity=65
+module meta meta.wasm sha256:052a8fed93277282c28d3e8a0ed5846c41ffa90bc309a5938bc72553c846ac0d 845 kind=0
+module fn fn.wasm sha256:53640fe27eeca16055d7fbe0c6778827deae8549f911215126e09037bd55169e 4124 kind=1 arity=65
 leaf meta 0 "eve.array/array-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,29 +16,36 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Get the type keyword for this array (:int32, :float64, etc.)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01arr"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-int"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "\x02:uint8"
-leaf fn 5 "\x02:int8"
-leaf fn 6 "\x02:uint8-clamped"
-leaf fn 7 "\x02:int16"
-leaf fn 8 "\x02:uint16"
-leaf fn 9 "\x02:int32"
-leaf fn 10 "\x02:uint32"
-leaf fn 11 "\x02:float32"
-leaf fn 12 "\x02:float64"
-leaf fn 13 "java.lang.IllegalArgumentException"
-leaf fn 14 "No matching clause: "
-leaf fn 15 "str"
-leaf fn 16 "vs.core/prog-h-throwable"
-leaf fn 17 "throw-error"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:uint8"
+leaf fn 6 "\x02:int8"
+leaf fn 7 "\x02:uint8-clamped"
+leaf fn 8 "\x02:int16"
+leaf fn 9 "\x02:uint16"
+leaf fn 10 "\x02:int32"
+leaf fn 11 "\x02:uint32"
+leaf fn 12 "\x02:float32"
+leaf fn 13 "\x02:float64"
+leaf fn 14 "java.lang.IllegalArgumentException"
+leaf fn 15 "No matching clause: "
+leaf fn 16 "vs.core/rt-str2-door"
+leaf fn 17 "vs.core/prog--str--2"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
 inline eve.array/-subtype
 inline eve.array/subtype->type-kw
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/array-type" ["arr"] [1 :call "eve.array/subtype->type-kw" [2 :call "eve.array/-subtype" [3 :var "arr"]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

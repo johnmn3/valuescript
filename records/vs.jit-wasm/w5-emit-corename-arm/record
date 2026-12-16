@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-corename-arm
 source src/vs/jit_wasm.vs
 span sha256:a5247d426fcd18e237b45cdebc64538bf0ff247e6998db5924940b8ee8a4f2ea 351
-module fn fn.wasm sha256:652f1716d86f78d44b400bfe398a21ee2934b27bee7346430c54699cb371716a 850 kind=1
+module fn fn.wasm sha256:d2066a6a730161b6948bde8ec32e38ddde066358fa6091cd891211b3bf548629 1010 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
@@ -10,8 +10,16 @@ leaf fn 3 "core-id?"
 leaf fn 4 "values-equal"
 leaf fn 5 "jit-core-id?"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :string [:any [:interop "_coreNameFi"]]] :long]]]
+typed 0 any,any,any,any,long>long fn$t0
+typed 1 any,any,any,any,double>long fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-corename-arm" ["mb" "node" "env" "name" "cnbase"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

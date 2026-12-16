@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/read-anchor
 source vendor/eve/src/eve/jlog.cljc
 span sha256:24ca1caf98b77829697c092a889b3af4c53b31d848b15116b21f19fec83745e7 1120
-module meta meta.wasm sha256:51affcbb7a9d8aa1fb702920ae42bff03eb04fc4705a8221aa14b307bc76dca4 1003 kind=0
-module fn fn.wasm sha256:5fd45263bfcd9808f42f78d83b6b9a7132bc02c6922c8c4df01a1b34c68e0f8b 2686 kind=1 arity=66
+module meta meta.wasm sha256:a7ccafe79a20f2b90630cdb23dcbd8b118674535e5c170077c9721047f19e9ac 1012 kind=0
+module fn fn.wasm sha256:61f11c24dacd3ec1ab132012928573f85e5d74f31f5b96adb3c900ceb61c1a7b 2811 kind=1 arity=66
 leaf meta 0 "eve.jlog/read-anchor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,35 +17,41 @@ leaf meta 9 "The ANCHOR whose first slot is SEQ, its parts' bodies joined (an an
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01log"
 leaf meta 12 "\x01seq"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "\x02:mask"
-leaf fn 2 "get"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "eve.jlog/decode-at"
-leaf fn 5 "identity"
-leaf fn 6 "eve.jlog/K_ANCHOR"
-leaf fn 7 "lookup-value"
-leaf fn 8 "\x02:kind"
-leaf fn 9 "=="
-leaf fn 10 "\x02:part"
-leaf fn 11 "vs.core/num-zero?"
-leaf fn 12 "\x02:cnt"
-leaf fn 13 "assoc"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "vs.core/num-le"
-leaf fn 16 "clo-42a7d51376817d93"
-leaf fn 17 "range"
-leaf fn 18 "mapv"
-leaf fn 19 "clo-acd0c37f8bf33be6"
-leaf fn 20 "every?"
-leaf fn 21 "\x02:body"
-leaf fn 22 "eve.jlog/concat-bodies"
-leaf fn 23 "map"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "eve.jlog/decode-at"
+leaf fn 6 "identity"
+leaf fn 7 "eve.jlog/K_ANCHOR"
+leaf fn 8 "lookup-value"
+leaf fn 9 "\x02:kind"
+leaf fn 10 "=="
+leaf fn 11 "\x02:part"
+leaf fn 12 "vs.core/num-zero?"
+leaf fn 13 "\x02:cnt"
+leaf fn 14 "assoc"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-le"
+leaf fn 17 "clo-42a7d51376817d93"
+leaf fn 18 "range"
+leaf fn 19 "mapv"
+leaf fn 20 "clo-e1f53dc6dc7d0bf3"
+leaf fn 21 "every?"
+leaf fn 22 "\x02:body"
+leaf fn 23 "eve.jlog/concat-bodies"
+leaf fn 24 "map"
 inline eve.jlog/part-word
 inline eve.jlog/read-record
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Arith :add t1 :long t2] [:Arith :add t3 :long t4] [:Arith :add t5 t6 t7] [:Arith :add t8 t9 t10] [:Arith :mul :long t11 t1] [:Arith :mul :long t12 t3] [:Arith :mul :long t2 t6] [:Arith :mul :long t4 t9] [:Get t0 [:key :mask] :long] [:Get t0 [:key :nonce] t15] [:Get t0 [:key :r] t16] [:Get t13 [:key :data-off] t5] [:Get t13 [:key :n] t11] [:Get t14 [:key :data-off] t8] [:Get t14 [:key :n] t12] [:Join [:map :keyword t17] t0 t13] [:Join [:map :keyword t18] t0 t14] [:Seqable t0 [:tuple :keyword t17]] [:Seqable t0 [:tuple :keyword t18]]] [:fn [[t0 :long] [:any [:arity "assoc" 5]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/read-anchor" ["log" "seq"] [1 :let "when_let__0" [2 :call "eve.jlog/read-record" [3 :var "log"] [4 :var "seq"]] [5 :if [6 :var "when_let__0"] [7 :let "rec" [8 :var "when_let__0"] [9 :if [10 :any "no-axiom =="] [11 :let "part" [12 :let "r__gdf466058455_1" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf466058455_1"]]] [18 :let "cnt" [19 :op "bit-and" ["raw" "raw"] [20 :var "part"] [21 :const 65535]] [22 :if [23 :any "no-axiom vs.core/num-zero?"] [24 :any "no-axiom assoc"] [25 :if [26 :let "or__0" [27 :op "<" ["raw" "raw"] [28 :var "cnt"] [29 :const 2]] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :any "no-axiom not"]]] [34 :const nil] [35 :let "run" [36 :any "no-axiom mapv"] [37 :if [38 :any "no-axiom every?"] [39 :any "no-axiom assoc"] [40 :const nil]]]]]]] [41 :const nil]]] [42 :const nil]]]]
+cost none :callee 2
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

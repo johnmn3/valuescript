@@ -1,0 +1,8 @@
+=
+count
+not
+vs.analyzer/ty-exact?
+vs.analyzer/ty-fn-arities
+vs.analyzer/ty-fn-cs-all
+vs.analyzer/ty-fn-cs-one
+vs.macros/defn-core

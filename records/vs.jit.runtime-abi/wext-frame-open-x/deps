@@ -1,8 +1,13 @@
 +
+<
+count
+inc
+nth
 vs.jit-wasm/mark-boolbox
 vs.jit-wasm/mark-host-abi
 vs.jit-wasm/mark-host-call-abi
 vs.jit-wasm/mark-self-funcidx
+vs.jit-wasm/w5-typed-call-field
 vs.jit.runtime-abi/def-name-bytes
 vs.jit.runtime-abi/def-store-bytes
 vs.jit.runtime-abi/frame-hold-legs
@@ -22,6 +27,8 @@ vs.jit.runtime-abi/ra-h
 vs.jit.runtime-abi/ra-memory
 vs.jit.runtime-abi/ra-r
 vs.jit.runtime-abi/ra-u
+vs.jit.runtime-abi/typed-call-functypes
+vs.jit.runtime-abi/typed-functypes
 vs.jit.runtime-abi/wext-functypes
 vs.jit.runtime-abi/wh-c0
 vs.jit.runtime-abi/wh-c1

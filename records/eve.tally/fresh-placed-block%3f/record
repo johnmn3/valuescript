@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/fresh-placed-block?
 source vendor/eve/src/eve/tally.cljc
 span sha256:12af7e93752c82b71680102cc767fcf2c80660ce35cf8e1f4f3582eb9927f923 548
-module meta meta.wasm sha256:99015f55afdb6f62786f03e625d5e996453bbec2d10fd70b3d5cc4cc8d98b30c 1153 kind=0
-module fn fn.wasm sha256:f9fed7876b92ee139938369c7d9847ff9ed4fed35fca33ac378731def0552ab1 5093 kind=1 arity=66
+module meta meta.wasm sha256:693e1b343a2d529b5fab8b6ab3ab6d742b199efb3adef32da97c3bfb4495db50 1163 kind=0
+module fn fn.wasm sha256:6b06d2686157ba8d8c10de61dfd2e7c7fd37b24b7d84b6b0ca7e8a16c15bcb45 5881 kind=1 arity=66
 leaf meta 0 "eve.tally/fresh-placed-block?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,21 +17,22 @@ leaf meta 9 "The block at off is as a placement leaves it: allocated, rowed, and
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-ulong"
-leaf fn 5 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "eve.deftype-proto.alloc/allocated?"
-leaf fn 8 "eve.deftype-proto.alloc/desc-row"
-leaf fn 9 "nth"
+leaf fn 4 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "eve.deftype-proto.alloc/allocated?"
+leaf fn 7 "eve.deftype-proto.alloc/desc-row"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
 leaf fn 10 "number?"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "mmap/load-i32"
@@ -44,5 +45,9 @@ leaf fn 18 "vs.core/num-long"
 inline eve.tally/cnt
 inline eve.tally/flags
 inline eve.tally/live?
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "boolean"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/fresh-placed-block?" ["sio" "off"] [1 :let "and__0" [2 :call "eve.tally/live?" [3 :var "off"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :call "eve.deftype-proto.alloc/allocated?" [8 :var "sio"] [9 :var "off"]] [10 :if [11 :var "and__1"] [12 :any "no-axiom boolean"] [13 :var "and__1"]]] [14 :var "and__0"]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

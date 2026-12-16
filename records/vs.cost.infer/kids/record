@@ -1,0 +1,28 @@
+vs-record 1
+name vs.cost.infer/kids
+source src/vs/cost/infer.vs
+span sha256:943dcd91e4bc693707eed0f5f8916500a9271f460189820f0afe4eb46619de7e 199
+module fn fn.wasm sha256:a6e007385dfc4a8a7d7a9acdf61134806184bfa27dc31813b15bd3da4bf0921d 1906 kind=1
+module clo-e0ac031dae86657b clo-e0ac031dae86657b.wasm sha256:8ad3fcca31410234b839cb9c774c15e7df68b33596ea3bf621ead74436bd325e 337 kind=1 cid=clo-e0ac031dae86657b capc=0 argc=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:let"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "\x02:if"
+leaf fn 5 "\x02:op"
+leaf fn 6 "count"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "\x02:call"
+leaf fn 10 "\x02:recur"
+leaf fn 11 "\x02:loop"
+leaf fn 12 "clo-e0ac031dae86657b"
+leaf fn 13 "vs.cost.infer/v-map"
+leaf clo-e0ac031dae86657b 0 "second"
+inline vs.cost.infer/v-from
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t2 t3 t4] [:Conj t5 t3 t6] [:Conj t7 t3 t8] [:Counted t0] [:Join [:tuple :nil :nil :nil] t11 t12] [:Join [:tuple :nil :nil] t12 t1] [:Join [:tuple] t4 t2] [:Join [:tuple] t6 t5] [:Join [:tuple] t8 t7] [:Join t2 t10 t11] [:Join t5 t9 t10] [:Join t7 [:or :nil [:vec :nil]] t9] [:Seqable t0 t3]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/kids" ["n"] [1 :let "vec__0" [2 :var "n"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "c" [12 :any "no-axiom clojure.core/nth"] [13 :let "case__0" [14 :var "k"] [15 :if [16 :any "no-axiom ="] [17 :any "vector-items"] [18 :if [19 :any "no-axiom ="] [20 :any "vector-items"] [21 :if [22 :any "no-axiom ="] [23 :call "vs.cost.infer/v-from" [24 :var "n"] [25 :const 4]] [26 :if [27 :any "no-axiom ="] [28 :call "vs.cost.infer/v-from" [29 :var "n"] [30 :const 3]] [31 :if [32 :any "no-axiom ="] [33 :call "vs.cost.infer/v-from" [34 :var "n"] [35 :const 2]] [36 :if [37 :any "no-axiom ="] [38 :any "conj-receiver"] [39 :const nil]]]]]]]]]]]]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

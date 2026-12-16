@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/cell->bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:a59cdd1ca1c1618675703b09517ec425add9da16297e8dea8d2235c2f3bac80c 165
-module meta meta.wasm sha256:2850c16b5ec9c828cf9bbbd9f4a112757e6f977edc1b7c61b8403561611fe1eb 782 kind=0
-module fn fn.wasm sha256:b0cba8bf12239512afc109cf74531a7bb4df41f875a40eeab5f9492ffc7d3f74 2035 kind=1 arity=65
+module meta meta.wasm sha256:fea41866def9e8eecf6899544b7cd0c0c9b1e880b3ff54e82ef1f072ed135217 800 kind=0
+module fn fn.wasm sha256:0f0f5799cf9ed4d1a513e58a495b3764883ee56b62388d70edeb759fe6febbc6 2583 kind=1 arity=65
 leaf meta 0 "eve.encoding/cell->bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,27 +14,32 @@ leaf meta 6 "\x01cell->bytes"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01n"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "eve.encoding/CELL_BYTES"
 leaf fn 4 "mmap/reserve!"
-leaf fn 5 "reset!"
-leaf fn 6 "byte-array"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "mmap/u8"
-leaf fn 10 "vs.core/num-ubyte"
-leaf fn 11 "vs.core/rt-store!"
-leaf fn 12 "vs.core/rt-acc-set"
-leaf fn 13 "aset"
-leaf fn 14 "vs.core/num-inc"
+leaf fn 5 "vs.core/rt-reset-door"
+leaf fn 6 "vs.core/prog--reset!--2"
+leaf fn 7 "byte-array"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "mmap/u8"
+leaf fn 11 "vs.core/num-ubyte"
+leaf fn 12 "vs.core/rt-store!"
+leaf fn 13 "vs.core/rt-acc-set"
+leaf fn 14 "aset"
 leaf fn 15 "vs.core/num-lt"
 inline eve.encoding/cell
+type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/cell->bytes" ["n"] [1 :let "c" [2 :call "eve.encoding/cell"] [3 :let "out" [4 :any "no-axiom clojure.core/byte-array"] [5 :any "op do"]]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

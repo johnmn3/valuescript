@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/eo-cell-unt!
+source src/vs/analyzer.vs
+span sha256:5cd3c0c3a2e1164d4196a749f71e5fd15fa2f36a68896074d928346afd66f8e6 64
+module fn fn.wasm sha256:18f5a7b2c5e7d3611032a6b9444e2f87f5f0ab811becc93efb24ee58bd5059f6 623 kind=1
+leaf fn 0 "r"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/eo-lab"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "reset!"
+inline vs.analyzer/eo-label!
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-cell-unt!" ["kind"] [1 :call "vs.analyzer/eo-label!" [2 :if [3 :any "no-axiom ="] [4 :const 130] [5 :const 260]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

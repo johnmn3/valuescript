@@ -567,9 +567,7 @@
          libs (tr "alias + default" (dedupe-into libs (c/memo ctx [:default-libs file ek] (fn [] (c/default-libs ctx file)))))
          libs (tr "stream filter" (if (env ctx "VS_EVE_STREAM_USE") (vec (remove (fn [l] (c/eve-stream-has-file? ctx l)) libs)) libs))
          data (c/carried-data ctx file)
-         carried (vec (keep (fn [ns] (let [p (str v "/src/" (c/ns-rel ns) ".vs")]
-                                        (when (and (c/file? ctx p) (c/art-has-ns? ctx ns)) p)))
-                            (c/requires-of ctx file)))
+         carried (mapv (fn [e] (nth e 1)) (c/carried-chain ctx file))
          ;; a host-root source (VS_HOST_ROOTS, or cohost's vendored roots: compose read-dialect) reads as "vs"
          host-dial (and (cljs-supported? ctx)
                         (some (fn [l] (and (c/file? ctx l) (= "vs" (c/read-dialect ctx l)))) (conj libs file)))
@@ -974,7 +972,18 @@
     (let [cache (str (cache-home ctx) "/vs-tools")
           files (concat [src (artifact ctx) (core ctx)] (c/lib-chain ctx src))
           key (.slice (sha256-hex (str "vs-main-tool-key-v1 " name "\n" (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
-          out (str cache "/" name "-" key ".wasm")]
+          out (str cache "/" name "-" key ".wasm")
+          ;; THE PACK'S TOOL: the engine pack carries the tools it built under the same key in
+          ;; src/engine/aot/prebuilt/vs-tools (build-and-pack.sh harvest_dir vs-tools, with their AOT objects). Before a
+          ;; compile, that module and its names are copied into the cache. MEASURED before (John's Mac, 0f57675ede0, the
+          ;; first bin/vs bench): "vs-aot: building module scoreboard-0001a028df2e3eff.building.wasm … 167 to compile", 49 s
+          pre (str (:vsroot ctx) "/src/engine/aot/prebuilt/vs-tools/" name "-" key)]
+      (when (and (not (and (fs/size out) (pos? (fs/size out))))
+                 (fs/size (str pre ".wasm")) (pos? (fs/size (str pre ".wasm"))) (fs/file? (str pre ".names")))
+        (fs/mkdirs cache)
+        (let [tw (str cache "/" name "-" key ".seed.wasm") tn (str cache "/" name "-" key ".names")]
+          (when (and (fs/copy-file (str pre ".names") tn) (fs/copy-file (str pre ".wasm") tw))
+            (fs/rename tw out))))
       (if (and (fs/size out) (pos? (fs/size out)))
         out
         (do (fs/mkdirs cache)

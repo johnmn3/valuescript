@@ -1,0 +1,9 @@
+java.util.AbstractCollection/-items
+java.util.AbstractCollection/-shim?
+nil?
+set?
+vec
+vs.interop/instance-of?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

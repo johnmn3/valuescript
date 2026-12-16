@@ -2,7 +2,12 @@ vs-record 1
 name vs.core/line-view-first-past
 source src/vs/core.vs
 span sha256:6756fffbf32c47942c0e48a3ab6ad3047d914582377d8d3e18486b27b39805de 110
-module fn fn.wasm sha256:84c6f8d8c145e5a9715acf4e409de8c1cf26d409e9cd1bd33fcf4b9cbb34cbb5 570 kind=1
+module fn fn.wasm sha256:91ccad6c9bf8d47a6754022c59f728b21f3e3a0c3c9409079aa6f6776f180f79 598 kind=1
 leaf fn 0 "vs.core/rt-seqat"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/line-view-first-past" ["offs" "vlim"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :recur [6 :any "no-axiom +"]] [7 :var "i"]]]]
+cost none :any 4
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

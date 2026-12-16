@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/eo-latent-set
+source src/vs/analyzer.vs
+span sha256:310aaa5fdd6fd845de2102849b6bb418b455d4bcf61b403d7b9ddd235d915307 131
+module fn fn.wasm sha256:28eba9582c57569c9c59a33d83fbcb454db2b1e0b171f2c7f5ed11bf0b7195b4 923 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/rt-set-assoc"
+leaf fn 3 "vs.core/rt-lng-bits"
+inline vs.analyzer/eo-lat?
+type 1 [:fn [[:long] [:any [:no-summary "vs.core/rt-setof-own"]]]]
+typed 0 long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-latent-set" ["bits"] [1 :loop [["i" [2 :const 0]] ["s" [3 :any "no-axiom vs.core/rt-setof-own"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :if [9 :call "vs.analyzer/eo-lat?" [10 :var "bits"] [11 :var "i"]] [12 :any "no-axiom vs.core/rt-set-assoc"] [13 :var "s"]]] [14 :var "s"]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

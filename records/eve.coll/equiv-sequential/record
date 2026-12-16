@@ -2,8 +2,8 @@ vs-record 1
 name eve.coll/equiv-sequential
 source vendor/eve/src/eve/coll.cljc
 span sha256:7a89442c16789127105c5018b7d2fe274307642130aaed1665e45f6cbb105e6a 444
-module meta meta.wasm sha256:675bf80371eea9cef3ffa3e65b71125fe3a81758623da5fc9342e2e8b1ac7ea2 864 kind=0
-module fn fn.wasm sha256:b0c37052c1ce8329a2c0e0f26b7c9359c738e22fe073ba819c9cba75fe1db493 9886 kind=1 arity=66
+module meta meta.wasm sha256:6f0316e681d3c2ff941d44a1ec2ecd2378cc0349d36c4cfbe188aab5af5e9fb3 873 kind=0
+module fn fn.wasm sha256:362096a3bb3e2d74bde7d23489ab9aa03ec5d888231170a36c54d1121bf711a2 9894 kind=1 arity=66
 leaf meta 0 "eve.coll/equiv-sequential"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "Assumes x is sequential. Returns true if x equals y, otherwise fals
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
 leaf meta 12 "\x01y"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "sequential?"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "map?"
@@ -75,5 +76,9 @@ inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 inline eve.core/sequential?
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "boolean"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.coll/equiv-sequential" ["x" "y"] [1 :any "no-axiom boolean"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

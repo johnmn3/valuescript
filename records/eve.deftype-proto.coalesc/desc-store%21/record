@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/desc-store!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:50d087dd00a50cbf3cb88cbde64c36f0631d7d9541e5dce96ce283e454f93c82 182
-module meta meta.wasm sha256:3b4b9a7a16dcc878c1a7e792992d477cdb2723d0c591eaea59788aa3b432712c 992 kind=0
-module fn fn.wasm sha256:5acd3921cb1e5721d45ee4bccebfbc12d751eddf90845bf2c97189fd2006e8fb 4438 kind=1 arity=70
+module meta meta.wasm sha256:7b1f378c3337c11f654970440adeeb93f0a7e38b01363d5ed98e61157f2d9477 986 kind=0
+module fn fn.wasm sha256:6ccf78aed24084bb794582e6c56d91580bf0e41e6f0d14234a209dcc62150daf 3740 kind=1 arity=70
 leaf meta 0 "eve.deftype-proto.coalesc/desc-store!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +21,12 @@ leaf meta 13 "\x01max-desc"
 leaf meta 14 "\x01idx"
 leaf meta 15 "\x01field"
 leaf meta 16 "\x01val"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x02:private"
+leaf meta 19 "zipmap"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.coalesc/DESC_STATUS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "=="
@@ -33,18 +34,22 @@ leaf fn 3 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
 leaf fn 4 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
 leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
 leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
-leaf fn 11 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
-leaf fn 12 "number?"
-leaf fn 13 "eve.mem/-store-i32!"
+leaf fn 7 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 8 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 9 "number?"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "eve.mem/-store-i32!"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-add"
 leaf fn 14 "vs.core/num-bnot"
 leaf fn 15 "vs.core/num-uint"
 leaf fn 16 "mmap/store-i32!"
 leaf fn 17 "mmap/i32!"
 inline eve.deftype-proto.coalesc/desc-byte-off
 inline eve.slab-io/region-store-i32!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mul t2 :long t6] [:Arith :mul t3 :long t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/desc-store!" ["region" "dt-off" "max-desc" "idx" "field" "val"] [1 :call "eve.slab-io/region-store-i32!" [2 :var "region"] [3 :call "eve.deftype-proto.coalesc/desc-byte-off" [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "idx"] [7 :var "field"]] [8 :var "val"]]]
+cost none :callee 3
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

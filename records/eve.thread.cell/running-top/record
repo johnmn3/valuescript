@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/running-top
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:e7eaeacb84f5bb1dbbdc52a99732c3111cb97f7f824b53b2b4e5a9bdf37c3847 60
-module meta meta.wasm sha256:a0ab4f214f5a5033a10c9644d31c74f2d8bb493c403ab8ac996560d2d12bff4a 772 kind=0
-module fn fn.wasm sha256:b1e71c12c6f965a0dc6bedc434b29e55564532dc39fe4590079c4b5b7e518c9c 634 kind=1 arity=64
+module meta meta.wasm sha256:91edfb1780086f3241fccf86426db474e56cd27df43e5c38d7f6e0f60bd2371e 790 kind=0
+module fn fn.wasm sha256:b254ed349e4f6e984c70e8fc747a35a8efb84ed8865398713ecffe29193bf647 845 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/running-top"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,18 +13,25 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01running-top"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x02:private"
-leaf meta 10 "zipmap"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/*loop*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:st"
-leaf fn 3 "get"
-leaf fn 4 "deref"
-leaf fn 5 "\x02:running"
-leaf fn 6 "peek"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/rt-same?"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "deref"
+leaf fn 7 "\x02:running"
+leaf fn 8 "peek"
 inline eve.thread.cell/st
+type 1 [:fn [[] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/running-top" [] [1 :if [2 :any "op var"] [3 :any "no-axiom peek"] [4 :const nil]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

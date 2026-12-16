@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/kv-total-cache
 source vendor/eve/src/eve/map.cljc
 span sha256:5111460dd8a2272a329ad26293c253e3ea896371e48135f8348d73cca48d5717 47
-module meta meta.wasm sha256:d469cea9e47890ba8e1ea9066183c25de36de2b8190e16330ea209ea3756beb9 778 kind=0
-module fn fn.wasm sha256:63401716bcdefd6261649d38dc64f4165891582cd821d5505ae1ddb347c6c427 672 kind=1 arity=65
+module meta meta.wasm sha256:468f3fe7f8a1b7b42dd8b39257b5574c48cdae6e028b7c8095ba84a9d7d2d732 796 kind=0
+module fn fn.wasm sha256:b3fda09b5c6083014088c25c0cc6b4189dfe6415d7c00bd402c5b58dc1837df1 680 kind=1 arity=65
 leaf meta 0 "eve.map/kv-total-cache"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,11 +14,37 @@ leaf meta 6 "\x01kv-total-cache"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01n"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-lt"
+type 1 [:all [t0 t1] [[:Join t0 :long t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/kv-total-cache" ["n"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "n"] [4 :const 65536]] [5 :var "n"] [6 :const 0]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp s.1 168
+cost lp s.2 24
+cost lp s.3 8
+cost lp s.4 8
+cost lp s.5 8
+cost lp s.6 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 168
+cost kept blocks 0
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

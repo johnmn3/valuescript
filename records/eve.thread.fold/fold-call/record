@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/fold-call
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:5e3493586fbcb34a07c7c16d79ab1a4c0b1befaae67fbe73452a22a804bbf03d 638
-module meta meta.wasm sha256:567e71f62690b13c4cbf4c13c1593b456b5a4e7a4bd095c7a69df2a3d40920fb 1148 kind=0
-module fn fn.wasm sha256:5fa3c1024d6762e06b67f17c4fd055c4c9c054e6eedc473537069be328abd86f 2361 kind=1 arity=68
+module meta meta.wasm sha256:e554144fd1ca5b7275a88d789755e703160a33feee5ce03ac05dec9037ff6b65 1150 kind=0
+module fn fn.wasm sha256:78db949e8f232c9f1b7bcefe6c760b9c5d744b88b80ea82eb53aa77fbc15908d 2646 kind=1 arity=68
 leaf meta 0 "eve.thread.fold/fold-call"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,30 +19,37 @@ leaf meta 11 "\x01p"
 leaf meta 12 "\x01kv?"
 leaf meta 13 "\x01combinef"
 leaf meta 14 "\x01reducef"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:local"
 leaf fn 1 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
 leaf fn 2 "vs.core/rt-ptc-call1"
 leaf fn 3 "\x02:form"
-leaf fn 4 "get"
-leaf fn 5 "identical?"
-leaf fn 6 "symbol?"
-leaf fn 7 "eve.thread.task/task-names"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "eve.thread.task/tasks"
-leaf fn 11 "\x02:eve.thread.fold/task"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "identical?"
+leaf fn 7 "symbol?"
+leaf fn 8 "eve.thread.task/task-names"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "eve.thread.task/tasks"
 leaf fn 12 "\x02:hash"
 leaf fn 13 "identity"
-leaf fn 14 "eve.thread.task/task-fn"
-leaf fn 15 "clo-b5580742ff259173"
-leaf fn 16 "clo-a6ad75cd74302a3b"
+leaf fn 14 "\x02:eve.thread.fold/task"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "eve.thread.task/task-fn"
+leaf fn 17 "clo-b5580742ff259173"
+leaf fn 18 "clo-a6ad75cd74302a3b"
 inline eve.thread.fold/a-fn
 inline eve.thread.fold/fn-ref
 inline eve.thread.fold/shares-heap?
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] :string :string] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/fold-call" ["p" "kv?" "combinef" "reducef"] [1 :let "local?" [2 :call "eve.thread.fold/shares-heap?" [3 :var "p"]] [4 :let "cref" [5 :call "eve.thread.fold/fn-ref" [6 :var "combinef"]] [7 :let "rref" [8 :call "eve.thread.fold/fn-ref" [9 :var "reducef"]] [10 :let "cf" [11 :call "eve.thread.fold/a-fn" [12 :var "combinef"]] [13 :let "rf" [14 :call "eve.thread.fold/a-fn" [15 :var "reducef"]] [16 :if [17 :let "or__0" [18 :var "local?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "or__1" [23 :any "no-axiom nil?"] [24 :if [25 :var "or__1"] [26 :var "or__1"] [27 :any "no-axiom nil?"]]]]] [28 :fn []] [29 :fn []]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-arr-aset-stmt
 source src/vs/jit_wasm.vs
 span sha256:74c7f9f39b05ec1b005624486d0f09f9523c65ec5ca85e3ce6bc1ced7b92d63e 3114
-module fn fn.wasm sha256:d9858763341331721f8f36568ab8230f300266223da8c627add49d47157942cb 5437 kind=1
+module fn fn.wasm sha256:de4978c3b77e07d3d3fb52d0407fc7c6bab6c6900013fc9129feab31685c9a6c 6183 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/local-windex"
@@ -29,24 +29,43 @@ leaf fn 22 "vs.jit-wasm/w5-sc-room?"
 leaf fn 23 "vs.jit-wasm/w5-sc-base"
 leaf fn 24 "vs.jit-wasm/w5-sc-depth"
 leaf fn 25 "vs.jit-wasm/w5-emit-sc-open"
-leaf fn 26 "vs.jit-wasm/w5-emit-box-local"
-leaf fn 27 "vs.jit-wasm/w6-mt-host"
-leaf fn 28 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 29 "vs.jit-wasm/-wcoff"
-leaf fn 30 "vs.jit-wasm/wu-fi-d3"
-leaf fn 31 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 32 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 33 "vs.jit-wasm/w5-emit-sc-close-neutral"
+leaf fn 26 "w5-emit-box-local (double)"
+leaf fn 27 "w5-emit-box-local (long)"
+leaf fn 28 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 29 "lookup-value"
+leaf fn 30 "deref"
+leaf fn 31 "some?"
+leaf fn 32 "^:unboxed "
+leaf fn 33 ": a scalar is boxed at "
+leaf fn 34 "str"
+leaf fn 35 "\x02:def"
+leaf fn 36 "\x02:at"
+leaf fn 37 "vs.core/rt-kvmap-own"
+leaf fn 38 "ex-info"
+leaf fn 39 "throw-error"
+leaf fn 40 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 41 "vs.jit-wasm/w6-mt-host"
+leaf fn 42 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 43 "vs.jit-wasm/-wcoff"
+leaf fn 44 "vs.jit-wasm/wu-fi-d3"
+leaf fn 45 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 46 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 47 "vs.jit-wasm/w5-emit-sc-close-neutral"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-arr-param-mt
 inline vs.jit-wasm/w5-arr-vheld?
 inline vs.jit-wasm/w5-arr-vs
 inline vs.jit-wasm/w5-emit-arr-ix
 inline vs.jit-wasm/w5-emit-arr-v
+inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-raw-mem
 inline vs.jit-wasm/w5-rung-s
 inline vs.jit-wasm/w5-rung-simple?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-arr-aset-stmt" ["mb" "node" "env"] [1 :let "lw" [2 :call "vs.jit-wasm/local-windex" [3 :var "mb"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]]] [7 :let "ix" [8 :call "vs.jit-wasm/call-arg" [9 :var "node"] [10 :const 1]] [11 :let "v" [12 :call "vs.jit-wasm/call-arg" [13 :var "node"] [14 :const 2]] [15 :let "et" [16 :call "vs.jit-wasm/w5-arr-param-mt" [17 :call "vs.jit-wasm/call-arg" [18 :var "node"] [19 :const 0]] [20 :var "env"]] [21 :let "dbl" [22 :any "no-axiom ="] [23 :let "t" [24 :call "vs.jit-wasm/w5-mmap-scratch" [25 :var "mb"]] [26 :let "six" [27 :call "vs.jit-wasm/w5-rung-simple?" [28 :var "ix"] [29 :var "env"]] [30 :let "s0" [31 :call "vs.jit-wasm/w5-rung-s" [32 :var "mb"] [33 :const 0]] [34 :let "vsc" [35 :call "vs.jit-wasm/w5-arr-vs" [36 :var "mb"] [37 :var "et"]] [38 :any "op do"]]]]]]]]]]]
+cost none :callee 4
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

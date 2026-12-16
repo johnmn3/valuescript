@@ -1,0 +1,50 @@
+vs-record 1
+name vs.analyzer/ty-generalize
+source src/vs/analyzer.vs
+span sha256:7c90865676fd400a21e93afbac8455e719ab55a01a7e76ab3796928386dc334b 1846
+module fn fn.wasm sha256:c53d287b0eaea0a299d2b5c5960ca30ac27d63fb296edac6af2d27832083d898 4102 kind=1
+leaf fn 0 "vs.analyzer/ty-settle!"
+leaf fn 1 "vs.analyzer/ty-gz-at"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "some?"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.analyzer/ty-sub"
+leaf fn 7 "vs.analyzer/ty-zk"
+leaf fn 8 "vs.analyzer/ty-generalize-at"
+leaf fn 9 "vs.analyzer/ty-gz-pre"
+leaf fn 10 "vs.analyzer/ty-pend"
+leaf fn 11 "vs.analyzer/ty-gz-dedupe"
+leaf fn 12 "vs.analyzer/ty-vars-walk"
+leaf fn 13 "vs.analyzer/ty-live-mode"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.analyzer/ty-exact-mode"
+leaf fn 16 "VS_TYPES_EXACT"
+leaf fn 17 "System/getenv"
+leaf fn 18 "1"
+leaf fn 19 "VS_TYPES_LIVE"
+leaf fn 20 "vs.analyzer/ty-gz-live"
+leaf fn 21 "nth"
+leaf fn 22 "count"
+leaf fn 23 "vs.analyzer/ty-stat"
+leaf fn 24 "assoc"
+leaf fn 25 "vs.analyzer/ty-gz-twins"
+leaf fn 26 "vs.analyzer/ty-unify!"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "vs.analyzer/ty-generalize"
+leaf fn 29 "vs.analyzer/ty-gz-occ"
+leaf fn 30 "vs.analyzer/ty-gz-levels"
+leaf fn 31 "vs.analyzer/ty-gz-kept"
+leaf fn 32 "vs.analyzer/ty-gz-amb"
+leaf fn 33 "vs.analyzer/ty-gz-amb-bind!"
+leaf fn 34 "vs.analyzer/ty-gz-scheme"
+inline vs.analyzer/ty-gz-twins!
+inline vs.analyzer/ty-live?
+inline vs.analyzer/ty-stat-gz!
+inline vs.analyzer/ty-zonk-in
+type 1 [:all [t0] [] [:fn [[[:any [:no-instance :Seqable "[:tuple]"]] [:or :nil t0]] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-generalize" ["body0" "final"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

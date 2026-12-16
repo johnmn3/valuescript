@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/sub-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:3825d4a51b6edc8dac15cabac1eab16ce636b4c1fa511f33105f21d4e44622c4 79
-module meta meta.wasm sha256:396079ef515ae28b93ec1c77654a951119f3483c78324ec13c068e3f5418c445 750 kind=0
+module meta meta.wasm sha256:fe3d9371c8f29f57454944b57a666aa3af4789b364b971cf7f65d2b46418932e 760 kind=0
 module fn fn.wasm sha256:444ad09ae7787d5c1c1958e8f77d6402d42899c130268f83ce2f6d475398daf1 557 kind=1 arity=67
 leaf meta 0 "eve.mem/sub-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,16 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01r"
 leaf meta 10 "\x01byte-off"
 leaf meta 11 "\x01delta"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--sub-i32!"
 leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.mem/-sub-i32!
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.mem/sub-i32!" ["r" "byte-off" "delta"] [1 :call "eve.mem/-sub-i32!" [2 :var "r"] [3 :var "byte-off"] [4 :var "delta"]]]
+cost none :callee 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

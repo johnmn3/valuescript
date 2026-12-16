@@ -5,7 +5,7 @@ span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 200
 order 1000000
 module value value.wasm sha256:7cd469ad852175889013ba7b36513c1b721405f555cc9962ba237f8a85bd8bf6 518 kind=2
 module meta meta.wasm sha256:a6b1e363e5747e6788da08c9fe71916314fd33b125d5cca76c59b2921ff65c3a 698 kind=0
-module fn fn.wasm sha256:f4fd8a8b455a940402281b4524ab819b4b7475c7d8856482b5cdfd614dad42a4 2237 kind=1 arity=65
+module fn fn.wasm sha256:9ee1a4c1010a1674bce5ab6b1337ceed4e158897e885272c9cb1e5895efab3bf 2293 kind=1 arity=65
 leaf value 0 "eve.map/->transient-map"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -44,15 +44,20 @@ leaf fn 18 "vs.core/num-long"
 leaf fn 19 "eve.map/EveHashMap--vs-shape"
 leaf fn 20 "\x02:vs-lay-184380227"
 leaf fn 21 "vs.core/rt-lng-bits"
-leaf fn 22 "vs.core/char-count"
-leaf fn 23 "transient"
-leaf fn 24 "\x02:vs-type"
-leaf fn 25 "eve.map/TransientEveHashMap"
-leaf fn 26 "\x02:m"
-leaf fn 27 "vs.core/prog-h-field-cell"
-leaf fn 28 "\x02:sio"
-leaf fn 29 "\x02:pending"
-leaf fn 30 "vs.core/rt-kvmap-own"
-leaf fn 31 "vs.core/rt-typed-t"
+leaf fn 22 "vs.core/rt-count-raw"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "transient"
+leaf fn 25 "\x02:vs-type"
+leaf fn 26 "eve.map/TransientEveHashMap"
+leaf fn 27 "\x02:m"
+leaf fn 28 "vs.core/prog-h-field-cell"
+leaf fn 29 "\x02:sio"
+leaf fn 30 "\x02:pending"
+leaf fn 31 "vs.core/rt-kvmap-own"
+leaf fn 32 "vs.core/rt-typed-t"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/->transient-map" ["m"] [1 :let "sio" [2 :call "eve.deftype-proto.alloc/transient-scope" [3 :call "eve.deftype-proto.data/-eve-sio" [4 :var "m"]]] [5 :call "eve.map/->TransientEveHashMap" [6 :call "eve.map/hash-map-from-header" [7 :var "sio"] [8 :call "eve.deftype-proto.data/-root-header-off" [9 :var "m"]]] [10 :var "sio"] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :any "no-axiom clojure.core/transient"] [14 :const nil]]]]]
+cost none :callee 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

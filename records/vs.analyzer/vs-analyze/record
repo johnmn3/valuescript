@@ -1,39 +1,21 @@
 vs-record 1
 name vs.analyzer/vs-analyze
 source src/vs/analyzer.vs
-span sha256:4cdbff5ee6e07499f8b5faf949699248b1639178042d67c605276a68ffcca4bb 1635
-module fn fn.wasm sha256:656633b14c9ecc983ee2e543187c60e191be344f91dee65e615fd11cfe45f9d3 7280 kind=1
-leaf fn 0 "vs.analyzer/lit-meta-wrap"
-leaf fn 1 "vs.analyzer/vs-analyze-literal"
-leaf fn 2 "vs.analyzer/vs-analyze"
-leaf fn 3 "vs.analyzer/rd-hook?"
-leaf fn 4 "vs.analyzer/rd-analyze"
-leaf fn 5 "vs.analyzer/auto-walk-eligible?"
-leaf fn 6 "vs.analyzer/auto-walk-analyze"
-leaf fn 7 "vs.analyzer/rt-loc-link"
-leaf fn 8 "vs.analyzer/opt-struct-path"
-leaf fn 9 "structPath"
-leaf fn 10 "vs.analyzer/set-property"
-leaf fn 11 "vs.analyzer/opt-def-name"
-leaf fn 12 "defName"
-leaf fn 13 "vs.analyzer/vs-analyze-symbol"
-leaf fn 14 "vs-analyze: unsupported form "
-leaf fn 15 "js-nth"
-leaf fn 16 "?"
-leaf fn 17 " (the analyzer has no rule for this form yet)"
-leaf fn 18 "str"
-leaf fn 19 "vs.analyzer/host-throw-error"
-leaf fn 20 "vs.analyzer/vs-analyze-list"
-leaf fn 21 "vs.analyzer/__vs-extractLoc"
-leaf fn 22 "vs.analyzer/vs-analyze-vector"
-leaf fn 23 "vs.analyzer/literal-dup-node"
-leaf fn 24 "vs.analyzer/lu-literal-form"
-leaf fn 25 "vs.analyzer/vs-analyze-map0"
-leaf fn 26 "vs.analyzer/form-set?"
-leaf fn 27 "vs.analyzer/vs-analyze-set0"
-inline vs.analyzer/vs-analyze-map
-inline vs.analyzer/vs-analyze-set
-inline vs.analyzer/vs-unported-throw
-inline vs.analyzer/vs-with-loc
+span sha256:e877cd8f7ff806cf8dd940893c59245c6594dd6539d261e1b7a478864b04e754 503
+module fn fn.wasm sha256:488ca655ba0082fbac011840a747c7d52c4762ba181c4d9237f6961359b771e6 1196 kind=1
+leaf fn 0 "vs.analyzer/f1-walk-q"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer-scope/sc-parent"
+leaf fn 4 "vs.analyzer/f1-top-name"
+leaf fn 5 "vs.analyzer/vs-analyze-root"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "/"
+leaf fn 8 "str"
+leaf fn 9 "reset!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-analyze" ["form" "scope" "ns" "opts"] [1 :if [2 :if [3 :any "no-axiom nil?"] [4 :if [5 :any "no-axiom form-list?"] [6 :any "no-axiom nil?"] [7 :const :other]] [8 :const :other]] [9 :let "tn" [10 :call "vs.analyzer/f1-top-name" [11 :var "form"]] [12 :if [13 :any "no-axiom nil?"] [14 :call "vs.analyzer/vs-analyze-root" [15 :var "form"] [16 :var "scope"] [17 :var "ns"] [18 :var "opts"]] [19 :any "op do"]]] [20 :call "vs.analyzer/vs-analyze-root" [21 :var "form"] [22 :var "scope"] [23 :var "ns"] [24 :var "opts"]]]]
+cost none :any 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

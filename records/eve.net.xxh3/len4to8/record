@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/len4to8
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:afd63e79b67e139bae2738d67d94efff516ea7c51fb17fc70f0a7d7489afbd39 409
-module meta meta.wasm sha256:3a727ce886fc3b1a43295ce88743f69d8acf53b73e7457bd7e5809b8cfe0611f 792 kind=0
-module fn fn.wasm sha256:d8a305f1987774adf2654c8609238fe6b6b32705a5dbb3c96273a9e41a0eed2f 20659 kind=1 arity=66
+module meta meta.wasm sha256:4c65940f25f2ded6f0aeeab27a8efe3bb70eb8ee0cdc64648b0e1a86ef2b0164 805 kind=0
+module fn fn.wasm sha256:c1ff6d4f0481b34e90d527fe0cae3ff5715b923636c4df1b4702bb0f6f7bb79c 25342 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/len4to8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,31 +15,36 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01bs"
 leaf meta 10 "\x01n"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "nth"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "vs.core/num-inc"
-leaf fn 6 "eve.net.xxh3/SECRET"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "eve.net.u64/TWO32"
-leaf fn 10 "vs.core/num-mod"
-leaf fn 11 "identity"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-nth-door"
+leaf fn 1 "vs.core/prog--nth--2"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "eve.net.xxh3/SECRET"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "eve.net.u64/TWO32"
+leaf fn 9 "vs.core/num-mod"
+leaf fn 10 "identity"
+leaf fn 11 "vs.core/rt-vec-lit"
 leaf fn 12 "eve.net.xxh3/P64-1"
 leaf fn 13 "vs.core/num-quot"
-leaf fn 14 "vs.core/num-ge"
-leaf fn 15 "eve.net.u64/mul128"
-leaf fn 16 "eve.net.u64/POW2"
-leaf fn 17 "eve.net.xxh3/PMX2"
-leaf fn 18 "eve.net.u64/mul"
-leaf fn 19 "eve.net.xxh3/avalanche"
+leaf fn 14 "nth"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "eve.net.u64/mul128"
+leaf fn 17 "eve.net.u64/POW2"
+leaf fn 18 "vs.core/rt-same?"
+leaf fn 19 "eve.net.xxh3/PMX2"
+leaf fn 20 "eve.net.u64/mul"
+leaf fn 21 "eve.net.xxh3/avalanche"
+leaf fn 22 "vs.core/num-sub"
+leaf fn 23 "vs.core/num-inc"
 inline eve.net.u64/add
 inline eve.net.u64/from-int
 inline eve.net.u64/shl
@@ -47,5 +52,9 @@ inline eve.net.u64/shr
 inline eve.net.u64/xor
 inline eve.net.xxh3/s64
 inline eve.net.xxh3/u32-le
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t2 :long t3] [:Arith :mod t4 :long t5] [:Arith :mul t1 :long t4] [:Arith :quot t4 :long t6] [:Arith :sub t1 :long t2] [:Num t2]] [:fn [[t0 t1] [:tuple [:tuple :long :long] [:tuple :long :long]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.xxh3/len4to8" ["bs" "n"] [1 :let "in-lo" [2 :call "eve.net.xxh3/u32-le" [3 :var "bs"] [4 :const 0]] [5 :let "in-hi" [6 :call "eve.net.xxh3/u32-le" [7 :var "bs"] [8 :op "-" ["box" "box"] [9 :var "n"] [10 :const 4]]] [11 :let "keyed" [12 :call "eve.net.u64/xor" [13 :any "vector-items"] [14 :call "eve.net.u64/xor" [15 :call "eve.net.xxh3/s64" [16 :const 16]] [17 :call "eve.net.xxh3/s64" [18 :const 24]]]] [19 :let "vec__0" [20 :call "eve.net.u64/mul128" [21 :var "keyed"] [22 :call "eve.net.u64/add" [23 :any "op var"] [24 :call "eve.net.u64/from-int" [25 :op "*" ["box" "box"] [26 :var "n"] [27 :const 4]]]]] [28 :let "mh" [29 :any "no-axiom clojure.core/nth"] [30 :let "ml" [31 :any "no-axiom clojure.core/nth"] [32 :let "mh'1" [33 :call "eve.net.u64/add" [34 :var "mh"] [35 :call "eve.net.u64/shl" [36 :var "ml"] [37 :const 1]]] [38 :let "ml'1" [39 :call "eve.net.u64/xor" [40 :var "ml"] [41 :call "eve.net.u64/shr" [42 :var "mh'1"] [43 :const 3]]] [44 :let "ml'2" [45 :call "eve.net.u64/xor" [46 :var "ml'1"] [47 :call "eve.net.u64/shr" [48 :var "ml'1"] [49 :const 35]]] [50 :let "ml'3" [51 :call "eve.net.u64/mul" [52 :var "ml'2"] [53 :any "op var"]] [54 :let "ml'4" [55 :call "eve.net.u64/xor" [56 :var "ml'3"] [57 :call "eve.net.u64/shr" [58 :var "ml'3"] [59 :const 28]]] [60 :any "vector-items"]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

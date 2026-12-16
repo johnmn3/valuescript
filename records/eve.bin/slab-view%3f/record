@@ -2,8 +2,8 @@ vs-record 1
 name eve.bin/slab-view?
 source vendor/eve/src/eve/bin.cljc
 span sha256:27d55157311c3d72c9d03ec29970fb175bd9b71751ef70d85088da0c403c746d 122
-module meta meta.wasm sha256:82c30c2a59a769b4ac777b44e46447825d7c4572c9c795c3fef3e9f6d52cfc77 817 kind=0
-module fn fn.wasm sha256:2d33cdff32f4ec3e1e77eea8ca04bd5f8ab44a8b3b7e3ecde35867d038c1517e 936 kind=1 arity=65
+module meta meta.wasm sha256:e9ec8e6f73dd11cde9f9a3daf4d76875818662c3f9c053aed69d85ed5476927f 831 kind=0
+module fn fn.wasm sha256:96a2edf60801a0a0480ecc55d94d22f8b738fe58255bb333ba005ecdf45d5fa0 944 kind=1 arity=65
 leaf meta 0 "eve.bin/slab-view?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "b is a binary viewing a domain's block (not a chunk)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.bin/Bin"
 leaf fn 2 "lookup-value"
@@ -30,5 +31,9 @@ leaf fn 6 "vs.core/rt-slot-ref"
 leaf fn 7 "\x02:c"
 leaf fn 8 "vs.core/rt-field"
 inline eve.bin/bin?
+type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/slab-view?" ["b"] [1 :let "and__0" [2 :call "eve.bin/bin?" [3 :var "b"]] [4 :if [5 :var "and__0"] [6 :any "no-axiom nil?"] [7 :var "and__0"]]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

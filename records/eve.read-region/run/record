@@ -2,8 +2,8 @@ vs-record 1
 name eve.read-region/run
 source vendor/eve/src/eve/read_region.cljc
 span sha256:d2065445efeb4d69736bfe269e685c3861f24ee3dd3a004d5ed42a6b53949a54 493
-module meta meta.wasm sha256:7f549176b558aa9d5090d1a2bb052ec5fd04ecd980d0a0f2cce16095bb240f72 1022 kind=0
-module fn fn.wasm sha256:840e367e837149b0f6d5cdae7be6e55b9fd4d27c2b62f19769f43e12402c7b23 888 kind=1 arity=66
+module meta meta.wasm sha256:d7883ca40254363bdd817de0f42558773752c59a8f6ea70f1adb3ed5cefb4a78 1031 kind=0
+module fn fn.wasm sha256:ce18ca4331a9f87f6d9cb44658933cab77a3596334e9d5b8d2df3d65c367296d 888 kind=1 arity=66
 leaf meta 0 "eve.read-region/run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "(f) as a read region: its result passed through materialize while e
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01f"
 leaf meta 12 "\x01materialize"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.read-region/*region*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:held"
@@ -28,7 +29,11 @@ leaf fn 3 "atom"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "identity"
 leaf fn 6 "clo-5c7290c135eea576"
-leaf fn 7 "clo-a3b207be2d515b33"
+leaf fn 7 "clo-0a151a6ec6152559"
 leaf fn 8 "try-runtime"
+type 1 [:all [t0 t1 t2] [[:Join t0 t1 t2]] [:fn [[[:fn [[] t0]] [:fn [[t0] t1]]] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.read-region/run" ["f" "materialize"] [1 :if [2 :any "op var"] [3 :any "op call"] [4 :let "region" [5 :any "no-axiom vs.core/rt-kvmap-own"] [6 :any "op try"]]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

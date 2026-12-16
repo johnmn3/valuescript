@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--all-ns--0
 source src/vs/core.vs
 span sha256:525218bc7c21ac28841c5b0993447dc2db2f0c3863a5f4dd13015b90c1c717d3 608
-module fn fn.wasm sha256:575180c9cc98a57e816b2609dbe8129073a27778163f39e252fdb8d11c971ccb 2398 kind=1
+module fn fn.wasm sha256:bf3e05eabd119b921fc1636c8b439a82207543bd70e4a8e53080fe5a1cbd565c 2400 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog-h-ns-db"
 leaf fn 2 "order"
@@ -12,12 +12,12 @@ leaf fn 5 "vs.core/rt-vcount"
 leaf fn 6 "clojure.core"
 leaf fn 7 "vs.core/rt-ns-of"
 leaf fn 8 "vs.core/rt-accpush"
-leaf fn 9 "vs.core/prog-h-ns-gone"
-leaf fn 10 "user"
-leaf fn 11 "vs.core/prog--contains?--2"
-leaf fn 12 "values-equal"
-leaf fn 13 "nss"
-leaf fn 14 "vs.core/rt-map0"
+leaf fn 9 "gone"
+leaf fn 10 "vs.core/rt-map0"
+leaf fn 11 "user"
+leaf fn 12 "vs.core/prog--contains?--2"
+leaf fn 13 "values-equal"
+leaf fn 14 "nss"
 leaf fn 15 "vs.core/rt-nil"
 leaf fn 16 "vs.core/rt-nil?"
 leaf fn 17 "vs.core/rt-ns-find"
@@ -27,5 +27,9 @@ leaf fn 20 "vs.core/rt-accvec"
 leaf fn 21 "vs.core/prog--seq"
 inline vs.core/prog-h-ns-known?
 inline vs.core/prog-h-ns-names
+type 1 [:fn [[] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--all-ns--0" [] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "v" [4 :any "no-axiom vs.core/prog-h-ns-names"] [5 :let "n" [6 :any "no-axiom vs.core/rt-vcount"] [7 :any "op do"]]]]]
+cost none :any 2
 layout value
-minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf cutoff=fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,44fbedba30a0569990a3aadc537e78980443887a400a4e5e9c749e6a62b46537,220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/inv16
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:15e1f8a30e19d75429c65a5d2bb1676ba377128a43f7a3291657cb1d29fda25d 180
-module meta meta.wasm sha256:b61f78751cb31f8c12f1df1d11a2b59dc4eb033030e81b76d386acee5070334d 861 kind=0
-module fn fn.wasm sha256:d9fcf3852704c617985915145650833c56b7c45ca7adaded781c56d71693201a 1128 kind=1 arity=65
+module meta meta.wasm sha256:9a76838c9cd456a2b910c97a67a4796a07377ecdbeacef417f661a111f8ade71 875 kind=0
+module fn fn.wasm sha256:b6aca2435080a0ca38a8db37ddc4844fbcc8442a525043d1c4182c074e35e215 952 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/inv16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,17 +16,20 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "x^-1 mod 2^16 for odd x (Newton over 2-adics)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-mul"
 leaf fn 1 "eve.net.bignum/BASE"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-mod"
 leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-inc"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :mod t2 :long t3] [:Arith :mod t4 :long t5] [:Arith :mod t6 :long t7] [:Arith :mul t0 t1 t2] [:Arith :mul t1 t5 t6] [:Arith :sub :long t3 t4] [:Join t0 t7 t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/inv16" ["x"] [1 :loop [["y" [2 :var "x"]] ["i" [3 :const 0]]] [4 :if [5 :any "no-axiom vs.core/num-equals"] [6 :var "y"] [7 :recur [8 :any "no-axiom vs.core/num-mod"] [9 :op "inc" ["raw"] [10 :var "i"]]]]]]
+cost none :any 5
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

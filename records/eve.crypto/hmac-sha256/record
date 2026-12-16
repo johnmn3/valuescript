@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/hmac-sha256
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:7b661aa9e33aac397ea788bae5bb0a186de71b9319f6688638b9dbaefcadbd5c 640
-module meta meta.wasm sha256:ef1d56b07869a9180f88ace01d0ad3afa7717d3833b51c0c6738d6d1dc0adaaa 989 kind=0
-module fn fn.wasm sha256:a31852bb1aba9947613d87f7ef82f058d1e8ea8f2a8ca25e873f5cad91dd5ebb 2383 kind=1 arity=66
+module meta meta.wasm sha256:1f687f607d89b5f855424825c15a16d6ff0225b312104f3e1350d6122057013f 998 kind=0
+module fn fn.wasm sha256:687652a54247493c6fa2b827602642db4065ec6dc29456eaa59ae8ffadd94245 2019 kind=1 arity=66
 leaf meta 0 "eve.crypto/hmac-sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,18 +17,19 @@ leaf meta 9 "RFC 2104 over the kernel's SHA-256 row: a key past the 64-byte bloc
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01key"
 leaf meta 12 "\x01msg"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "hmac-sha256"
 leaf fn 1 "eve.crypto/b1"
 leaf fn 2 "vs.core/char-count"
-leaf fn 3 "vs.core/rt-crypto-sha256"
-leaf fn 4 "vs.base.bin/bin"
-leaf fn 5 "transient"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-inc"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/rt-crypto-sha256"
+leaf fn 5 "vs.base.bin/bin"
+leaf fn 6 "count"
+leaf fn 7 "transient"
 leaf fn 8 "binary-ubyte"
 leaf fn 9 "conj!"
 leaf fn 10 "persistent!"
@@ -39,20 +40,26 @@ leaf fn 14 "clo-03f57579aee06bb0"
 leaf fn 15 "mapv"
 leaf fn 16 "vs.base.bin/of-ints"
 leaf fn 17 "clo-f205d0a102d799aa"
-leaf fn 18 "vs.base.bin/join"
-leaf fn 19 "some?"
-leaf fn 20 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 21 "lookup-value"
-leaf fn 22 "deref"
-leaf fn 23 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn 24 "\x02:type"
-leaf fn 25 "\x02:eve/no-bin"
-leaf fn 26 "zipmap"
-leaf fn 27 "ex-info"
-leaf fn 28 "throw-error"
-leaf fn 29 "\x02:view-bytes"
-leaf fn 30 "get"
+leaf fn 18 "vs.core/rt-vec-lit"
+leaf fn 19 "vs.base.bin/join"
+leaf fn 20 "some?"
+leaf fn 21 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 22 "lookup-value"
+leaf fn 23 "deref"
+leaf fn 24 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 25 "\x02:type"
+leaf fn 26 "\x02:eve/no-bin"
+leaf fn 27 "zipmap"
+leaf fn 28 "ex-info"
+leaf fn 29 "throw-error"
+leaf fn 30 "\x02:view-bytes"
+leaf fn 31 "vs.core/rt-get-door"
+leaf fn 32 "vs.core/prog--get--2"
 inline eve.crypto/out
 inline vs.base.bin/ints
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] [:key :c] t2] [:Get [:or :nil t0] [:key :n] t3] [:Get [:or :nil t0] [:key :off] t4] [:Get [:or :nil t1] [:key :c] t5] [:Get [:or :nil t1] [:key :n] t6] [:Get [:or :nil t1] [:key :off] t7]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.crypto/hmac-sha256" ["key" "msg"] [1 :let "k" [2 :call "eve.crypto/b1" [3 :var "key"] [4 :const :other]] [5 :let "m" [6 :call "eve.crypto/b1" [7 :var "msg"] [8 :const :other]] [9 :let "k'1" [10 :call "vs.base.bin/ints" [11 :if [12 :op ">" ["raw" "raw"] [13 :any "count-receiver"] [14 :const 64]] [15 :any "no-axiom vs.core/rt-crypto-sha256"] [16 :var "k"]]] [17 :let "k'2" [18 :any "no-axiom into"] [19 :let "ipad" [20 :call "vs.base.bin/of-ints" [21 :any "no-axiom mapv"]] [22 :let "opad" [23 :call "vs.base.bin/of-ints" [24 :any "no-axiom mapv"]] [25 :call "eve.crypto/out" [26 :any "no-axiom vs.core/rt-crypto-sha256"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

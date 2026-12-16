@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/cmp
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:0a6167e6ac511f1688f884ef220742997d61c647d023c820fdc22bda5079cf8d 301
-module meta meta.wasm sha256:00dda3d9b0af73698b4035bd60dc338a15fda6ec1fe2e4f7d0d0fab3e908bef3 793 kind=0
-module fn fn.wasm sha256:85b56ad27ce18b2b58f6914bc68fc3d51329cdb7a44b1821838fb92ffd0d27be 1277 kind=1 arity=66
+module meta meta.wasm sha256:3e8011082015b710da6e963c8ad078276eda727abbc3af4a93dbad5b18888275 802 kind=0
+module fn fn.wasm sha256:b943fb370d475b19f07aac6dcd46844c91808850b34ae019c5f5fb818ad2b7d2 1342 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,15 +17,21 @@ leaf meta 9 "\xe2\x88\x921, 0 or 1"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01b"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-dec"
-leaf fn 3 "nth"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-gt"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-gt"
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/cmp" ["a" "b"] [1 :let "la" [2 :any "count-receiver"] [3 :let "lb" [4 :any "count-receiver"] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "la"] [8 :var "lb"]] [9 :const -1] [10 :if [11 :op ">" ["raw" "raw"] [12 :var "la"] [13 :var "lb"]] [14 :const 1] [15 :loop [["i" [16 :op "dec" ["raw"] [17 :var "la"]]]] [18 :if [19 :any "no-axiom vs.core/num-neg?"] [20 :const 0] [21 :let "x" [22 :let "r__gdf702600393_0" [23 :any "no-axiom vs.core/rt-nth-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--nth--2"] [27 :var "r__gdf702600393_0"]]] [28 :let "y" [29 :let "r__gdf702600393_1" [30 :any "no-axiom vs.core/rt-nth-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--nth--2"] [34 :var "r__gdf702600393_1"]]] [35 :if [36 :op "<" ["raw" "raw"] [37 :var "x"] [38 :var "y"]] [39 :const -1] [40 :if [41 :op ">" ["raw" "raw"] [42 :var "x"] [43 :var "y"]] [44 :const 1] [45 :recur [46 :op "dec" ["raw"] [47 :var "i"]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

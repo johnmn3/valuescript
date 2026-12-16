@@ -1,0 +1,25 @@
+vs-record 1
+name vs.meter.schedule/instructions
+source src/vs/meter/schedule.vs
+span sha256:7b8f17e906d4ac41526cedb504b8031148a1bd8aeff7f008a75449167980e7fb 850
+module value value.wasm sha256:3a8c602ed152604674bbe463afe8292aa4833946d200c78d858b9a21c22c3358 1782 kind=2
+leaf value 0 "vs.meter.schedule/control"
+leaf value 1 "lookup-value"
+leaf value 2 "vs.meter.schedule/parametric-variable-table"
+leaf value 3 "vs.meter.schedule/memory"
+leaf value 4 "vs.meter.schedule/numeric"
+leaf value 5 "vs.meter.schedule/reference"
+leaf value 6 "vs.meter.schedule/prefix-fc"
+leaf value 7 "vs.meter.schedule/prefix-fe-plain"
+leaf value 8 "vs.meter.schedule/prefix-fe-rmw"
+leaf value 9 "vs.core/rt-vec-lit"
+leaf value 10 "count"
+leaf value 11 "nth"
+leaf value 12 "conj"
+leaf value 13 "vs.core/rt-supersede"
+type 1 [:vec [:any [:no-instance :Seqable "[:tuple t0 t1 t2 t3 t4]"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/instructions" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

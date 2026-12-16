@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/ty-bad?
+source src/vs/analyzer.vs
+span sha256:0ee5d2af4f4ae74cc843a93701e53781220a44f6456181a23168527733530eb5 89
+module fn fn.wasm sha256:16bdb0b813240e9c97827ffc8df877649c2e078a919c61b8bf3501adf1659c38 554 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "$bad"
+leaf fn 4 "values-equal"
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-bad?" ["t"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom ="] [6 :const :other]] [7 :const :other]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

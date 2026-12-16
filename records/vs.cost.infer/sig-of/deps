@@ -1,0 +1,3 @@
+vs.cost.infer/parse-certificate
+vs.cost.infer/sig-of-cert
+vs.macros/defn-core

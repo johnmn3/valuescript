@@ -1,0 +1,62 @@
+vs-record 1
+name vs.cost.infer/unproved
+source src/vs/cost/infer.vs
+span sha256:d406f0bc65b870b4e320b46ae41c13d53ae96c81c858b204f78e120f0bfb44c0 837
+module fn fn.wasm sha256:1c1fb8aef3145eed8815b743cba8e57c60bfc6ada13c8527ff02d27c04a7ae74 4853 kind=1
+module clo-fd6555753e5c8770 clo-fd6555753e5c8770.wasm sha256:cca9be87c91a5d28dd2399583c9455c0e0e8e5b12640c9b657f533d84738abee 673 kind=1 cid=clo-fd6555753e5c8770 capc=1 argc=0
+module clo-7a4b6c4061f86e58 clo-7a4b6c4061f86e58.wasm sha256:b44df1cbb730d7bb5fdb054666ed31e060a482e07ad9b0ec224e30fc09c11b44 664 kind=1 cid=clo-7a4b6c4061f86e58 capc=0 argc=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:bound"
+leaf fn 2 "get"
+leaf fn 3 "clo-fd6555753e5c8770"
+leaf fn 4 "\x02:sigma"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x02:none"
+leaf fn 7 "\x02:recursion"
+leaf fn 8 "\x02:any"
+leaf fn 9 "\x02:no-bound"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.cost.infer/lf<="
+leaf fn 12 "\x02:exceeds"
+leaf fn 13 "\x02:unboxed"
+leaf fn 14 "clo-7a4b6c4061f86e58"
+leaf fn 15 "\x02:cir"
+leaf fn 16 "vs.cost.infer/nodes-into"
+leaf fn 17 "vs.cost.infer/v-some"
+leaf fn 18 "\x02:balanced"
+leaf fn 19 "\x02:kept"
+leaf fn 20 "\x02:sink-only"
+leaf fn 21 "\x02:no-alloc"
+leaf fn 22 "some?"
+leaf fn 23 "vs.cost.infer/zero"
+leaf fn 24 "lookup-value"
+leaf fn 25 "\x02:c15"
+leaf fn 26 "\x02:alloc"
+leaf fn 27 "java.lang.IllegalArgumentException"
+leaf fn 28 "No matching clause: "
+leaf fn 29 "str"
+leaf fn 30 "vs.core/prog-h-throwable"
+leaf fn 31 "throw-error"
+leaf clo-fd6555753e5c8770 0 "\x02:none"
+leaf clo-fd6555753e5c8770 1 "get"
+leaf clo-fd6555753e5c8770 2 "nth"
+leaf clo-fd6555753e5c8770 3 "\x02:recursion"
+leaf clo-fd6555753e5c8770 4 "values-equal"
+leaf clo-fd6555753e5c8770 5 "\x02:any"
+leaf clo-fd6555753e5c8770 6 "\x02:no-bound"
+leaf clo-7a4b6c4061f86e58 0 "\x02:op"
+leaf clo-7a4b6c4061f86e58 1 "second"
+leaf clo-7a4b6c4061f86e58 2 "values-equal"
+leaf clo-7a4b6c4061f86e58 3 "nth"
+leaf clo-7a4b6c4061f86e58 4 "box"
+leaf clo-7a4b6c4061f86e58 5 "vs.cost.infer/in?"
+leaf clo-7a4b6c4061f86e58 6 "\x02:exceeds"
+leaf clo-7a4b6c4061f86e58 7 "first"
+inline vs.cost.infer/all-nodes
+inline vs.cost.infer/lf-zero?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Get t0 [:key :bound] [:or :nil t5]] [:Get t0 [:key :c15] t7] [:Get t0 [:key :cir] t12] [:Get t0 [:key :kept] t13] [:Get t0 [:key :none] t14] [:Get t0 [:key :sigma] t3] [:Get t3 [:key :coef] t4] [:Get t3 [:key :const] t9] [:Get t5 [:key :coef] t6] [:Get t5 [:key :const] t10] [:Get t7 [:key :coef] t8] [:Get t7 [:key :const] t11] [:Join [:or :nil [:tuple :keyword :long] [:tuple [:or :keyword :nil] :nil]] t16 t2] [:Join [:or :nil t15] [:or :nil [:tuple :keyword :long] [:tuple [:or :keyword :nil] :nil] [:tuple [:or :keyword :nil] [:or :long :nil]]] t16] [:Join t15 [:or :nil [:tuple :keyword :nil]] [:or :nil t15]] [:Seqable t1 t27] [:Seqable t10 t21] [:Seqable t11 t23] [:Seqable t12 [:any :loop-widen]] [:Seqable t14 t17] [:Seqable t18 t24] [:Seqable t20 t25] [:Seqable t22 t26] [:Seqable t4 t18] [:Seqable t6 t20] [:Seqable t8 t22] [:Seqable t9 t19]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/unproved" ["c" "p__1"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "k" [4 :any "no-axiom clojure.core/nth"] [5 :let "x" [6 :any "no-axiom clojure.core/nth"] [7 :let "b" [8 :any "no-axiom get"] [9 :let "lost" [10 :fn []] [11 :let "case__0" [12 :var "k"] [13 :if [14 :any "no-axiom ="] [15 :if [16 :any "no-axiom nil?"] [17 :any "op call"] [18 :if [19 :any "no-axiom nil?"] [20 :any "vector-items"] [21 :if [22 :any "no-axiom not"] [23 :any "vector-items"] [24 :const nil]]]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.cost.infer/v-some" [28 :fn []] [29 :call "vs.cost.infer/all-nodes" [30 :any "no-axiom nth"]]] [31 :if [32 :any "no-axiom ="] [33 :if [34 :any "no-axiom not"] [35 :if [36 :var "b"] [37 :any "vector-items"] [38 :any "op call"]] [39 :const nil]] [40 :if [41 :any "no-axiom ="] [42 :if [43 :any "no-axiom nil?"] [44 :any "vector-items"] [45 :if [46 :any "no-axiom nil?"] [47 :any "op call"] [48 :const nil]]] [49 :if [50 :any "no-axiom ="] [51 :if [52 :any "no-axiom nil?"] [53 :any "op call"] [54 :if [55 :any "no-axiom not"] [56 :any "vector-items"] [57 :const nil]]] [58 :if [59 :any "no-axiom ="] [60 :if [61 :any "no-axiom nil?"] [62 :any "op call"] [63 :if [64 :any "no-axiom not"] [65 :any "vector-items"] [66 :const nil]]] [67 :any "op throw"]]]]]]]]]]]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

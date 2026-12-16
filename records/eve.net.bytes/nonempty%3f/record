@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/nonempty?
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:83de253e9002f14dd8e9abc6b8b686c3bb31b8674c00b7f760e25a316d8fc3d9 101
-module meta meta.wasm sha256:651199cf74085f5369c0463d601b221697ed8c8761fd714aff1846db739410e1 818 kind=0
-module fn fn.wasm sha256:66f9495f8a9a8654cbbebf3824de985c30fcba9f76be8f84a523bd275dd4994e 1462 kind=1 arity=65
+module meta meta.wasm sha256:8786c09d661e601d6869e13ac13df79179b349600daedbfa34b6adf1cd7e0d9f 832 kind=0
+module fn fn.wasm sha256:1e734b3357dcda9e88653fdab40840ed18f882e4648f2da732ca1e2a623b94b7 1556 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/nonempty?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "is x a binary of at least one byte (nil: no)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "some?"
 leaf fn 1 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 2 "lookup-value"
@@ -31,19 +32,24 @@ leaf fn 7 "zipmap"
 leaf fn 8 "ex-info"
 leaf fn 9 "throw-error"
 leaf fn 10 "\x02:length"
-leaf fn 11 "get"
-leaf fn 12 "\x02:bin?"
-leaf fn 13 "boolean"
-leaf fn 14 "eve.net.bytes/"
-leaf fn 15 "bcount"
-leaf fn 16 ": not an eve.bin binary (a "
-leaf fn 17 "vs.interop/type-of"
-leaf fn 18 ")"
-leaf fn 19 "str"
-leaf fn 20 "\x02:not-binary"
-leaf fn 21 "\x02:where"
-leaf fn 22 "vs.core/rt-kvmap-own"
-leaf fn 23 "vs.core/num-pos?"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "\x02:bin?"
+leaf fn 14 "boolean"
+leaf fn 15 "eve.net.bytes/"
+leaf fn 16 "bcount"
+leaf fn 17 ": not an eve.bin binary (a "
+leaf fn 18 "vs.interop/type-of"
+leaf fn 19 ")"
+leaf fn 20 "str"
+leaf fn 21 "\x02:not-binary"
+leaf fn 22 "\x02:where"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "vs.core/num-pos?"
 inline eve.net.bytes/bcount
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/nonempty?" ["x"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-pos?"] [6 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

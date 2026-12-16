@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/child-offsets-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b150851fc4552188b0a9cd34a918982652051f598302438f83227a981901d1fc 223
-module meta meta.wasm sha256:648ccafbdf29e1f513b8ecc162d1b3a90bc522eabd94a161dc5a0f1d7826a6a7 1026 kind=0
-module fn fn.wasm sha256:f83b59338b7fe841ed6f76342b9b7f083df63a38f0e855492f71770308d7e1f2 4428 kind=1 arity=66
+module meta meta.wasm sha256:c5c94b88765736cf2da2274db962948c657d03b2b63dcec15a9e96e04b0071d4 1040 kind=0
+module fn fn.wasm sha256:5f8d415ed37a2fa07a6fb9d82f8d473c60bd799402e6ca2775fa23fda677b559 3835 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/child-offsets-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,29 +22,32 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01off"
 leaf meta 17 "\x01long"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "identity"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
 leaf fn 3 "\x02:b"
 leaf fn 4 "vs.core/rt-field"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "binary-ubyte"
-leaf fn 8 "vs.core/num-lt"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "nth"
-leaf fn 12 "\x02:wide?"
-leaf fn 13 "vs.core/num-ulong"
-leaf fn 14 "clo-8e5ba6df17dac64a"
-leaf fn 15 "range"
-leaf fn 16 "mapv"
-leaf fn 17 "vs.core/num-long"
+leaf fn 6 "binary-ubyte"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "nth"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "\x02:wide?"
+leaf fn 12 "clo-8e5ba6df17dac64a"
+leaf fn 13 "range"
+leaf fn 14 "mapv"
+leaf fn 15 "vs.core/num-long"
 inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/width-of
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:vec [:any [:no-summary "vs.core/num-ulong"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/child-offsets-of" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "vec__0" [5 :call "eve.flat.chunk/seq-parts" [6 :var "ctx'1"] [7 :var "off'1"]] [8 :let "n" [9 :any "no-axiom clojure.core/nth"] [10 :let "p" [11 :any "no-axiom clojure.core/nth"] [12 :let "w" [13 :call "eve.flat.chunk/width-of" [14 :var "ctx'1"]] [15 :any "no-axiom mapv"]]]]]]]
+cost none :any 3
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

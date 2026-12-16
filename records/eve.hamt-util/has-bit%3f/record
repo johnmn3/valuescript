@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/has-bit?
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:7f9c46ae6b041ff0740ccc69138c6a2c9ba442be55b4310df576495ac2205f1e 131
-module meta meta.wasm sha256:8d1e254de2f3e553f020b2e76b1f2ee390b3bab14b95d81a784d7ac2a6cedff8 960 kind=0
-module fn fn.wasm sha256:52dbb34f2f8bfdcba101ecce3128ca538f70357a0f93fed04298320e8a62891c 1075 kind=1 arity=66
+module meta meta.wasm sha256:40ec51d7a283052f16c7da276b82a365c1b8bb6840fe26b9349e97384e8e2a2b 974 kind=0
+module fn fn.wasm sha256:54d1b3c276aacb99116880018457cd2383b6e405e014b7e9fb3213a337500a4c 1083 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/has-bit?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +21,14 @@ leaf meta 13 "\x01long"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01bit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-long"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/has-bit?" ["bitmap" "bit"] [1 :loop [["bitmap'1" [2 :any "no-axiom vs.core/num-long"]] ["bit'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :any "no-axiom not"]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

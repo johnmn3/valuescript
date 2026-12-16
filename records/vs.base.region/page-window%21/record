@@ -2,9 +2,8 @@ vs-record 1
 name vs.base.region/page-window!
 source src/vs/base/region.vs
 span sha256:d6e625847d4bf4d7836604737b656eeb199c191fd6b3f522241d0a8d2bcd2cfa 461
-order 1000000
 module fn fn.wasm sha256:35dced2975c9ad04b76d000f1b4f3e8a28818b44c1aa866b274a56109c3564b0 763 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:2df071d75cdf432f0ad24e6f4abda61b692f7090eaca608b7ac484662c113f2c 1423 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:5b68150a2572e697336f6e89e4ee986a8c057de425b27606cf73fef91ca8af68 1417 kind=1 arity=65
 leaf fn 0 "VS_EVE_WINDOW_MB"
 leaf fn 1 "System/getenv"
 leaf fn 2 "parse-long"
@@ -23,5 +22,9 @@ leaf fn.1 10 "identity"
 leaf fn.1 11 "clo-1f8448d621690260"
 leaf fn.1 12 "range"
 leaf fn.1 13 "mapv"
+type 1 [:fn [[] [:vec [:any :ambiguous]]] [[:long] [:vec [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.base.region/page-window!" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

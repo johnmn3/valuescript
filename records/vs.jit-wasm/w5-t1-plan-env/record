@@ -1,0 +1,31 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-plan-env
+source src/vs/jit_wasm.vs
+span sha256:9624e73c6effb2dba21b4e3916639b20ff3a4841c864b2e468eec8456af94d71 758
+module fn fn.wasm sha256:bda58a47b27ed6699d1b3881071e703a428d2898bfe3244aa2fa8fefdaf61466 7752 kind=1
+leaf fn 0 "bindings"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.jit-wasm/w5-loop-mts"
+leaf fn 4 "vs.jit-wasm/w5-loop-slots"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/-ACCB-TK"
+leaf fn 7 "lookup-value"
+leaf fn 8 "count"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "nth"
+leaf fn 12 "vs.jit-wasm/w5-env-put"
+leaf fn 13 "vs.jit-wasm/w5-t1-acc-j"
+leaf fn 14 "vs.jit-wasm/w5-env-get"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/w5-t1-carry-mt-j
+inline vs.jit-wasm/w5-t1-env-j
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-t1-plan-env" ["node" "env" "as"] [1 :let "nb" [2 :call "vs.jit-wasm/nbinds" [3 :var "node"]] [4 :let "mts" [5 :call "vs.jit-wasm/w5-loop-mts" [6 :var "node"] [7 :var "env"]] [8 :let "slots" [9 :call "vs.jit-wasm/w5-loop-slots" [10 :var "node"]] [11 :let "k" [12 :call "vs.jit-wasm/-vcount" [13 :var "as"]] [14 :loop [["c" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :let "e1" [19 :loop [["j" [20 :const 0]] ["e" [21 :var "env"]]] [22 :if [23 :any "no-axiom <"] [24 :recur [25 :any "no-axiom inc"] [26 :call "vs.jit-wasm/w5-t1-env-j" [27 :var "e"] [28 :var "j"] [29 :call "vs.jit-wasm/-vnth" [30 :var "slots"] [31 :call "vs.jit-wasm/-vnth" [32 :var "as"] [33 :var "j"]]] [34 :if [35 :any "no-axiom ="] [36 :let "or__0" [37 :any "no-axiom ="] [38 :if [39 :var "or__0"] [40 :var "or__0"] [41 :any "no-axiom ="]]] [42 :any "no-axiom >="]]]] [43 :var "e"]]] [44 :let "mt1" [45 :call "vs.jit-wasm/w5-loop-mts" [46 :var "node"] [47 :var "e1"]] [48 :if [49 :loop [["i" [50 :const 0]]] [51 :if [52 :any "no-axiom <"] [53 :let "j'1" [54 :call "vs.jit-wasm/w5-t1-acc-j" [55 :var "as"] [56 :var "i"]] [57 :if [58 :if [59 :any "no-axiom >="] [60 :any "no-axiom ="] [61 :any "no-axiom ="]] [62 :recur [63 :any "no-axiom inc"]] [64 :const :other]]] [65 :const :other]]] [66 :var "e1"] [67 :recur [68 :any "no-axiom inc"]]]]] [69 :const nil]]]]]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

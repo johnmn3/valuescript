@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/-c2-get3
 source src/vs/core.vs
 span sha256:3399bdf10b01caade9651f889eddcdd8ed48a04076d78d193f16e0428a3e382d 4505
-module fn fn.wasm sha256:f25752c427df3c8112c71cffeb062008fb35a52b13309847ff31a57566d82417 4287 kind=1
+module fn fn.wasm sha256:99ef5c9fed1daeb50f289292f8ddd8ab62f4b1b688f6ab4c1d8d217edcd52258 4691 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-set?"
 leaf fn 2 "vs.core/rt-kw?"
@@ -16,19 +16,29 @@ leaf fn 9 "vs.core/rt-rec-kw-get"
 leaf fn 10 "vs.core/rt-nil?"
 leaf fn 11 "vs.core/line-view?"
 leaf fn 12 "vs.core/line-view-get"
-leaf fn 13 "vs.core/tuple-get"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.core/rt-float?"
-leaf fn 16 "vs.core/vector-get-arm"
-leaf fn 17 "vs.core/__vs-setGetArm"
-leaf fn 18 "vs.core/rt-rec-struct?"
-leaf fn 19 "vs.core/struct-get-arm"
-leaf fn 20 "vs.core/flat-map?"
-leaf fn 21 "vs.core/flat-map-get"
-leaf fn 22 "clojure.lang.ILookup"
-leaf fn 23 "valAt"
-leaf fn 24 "vs.core/prog-h-iface-method"
-leaf fn 25 "vs.core/rt-call3"
-leaf fn 26 "vs.core/coll-get-rest"
+leaf fn 13 "vs.core/rt-num?"
+leaf fn 14 "vs.core/rt-trunc"
+leaf fn 15 "greater-or-equal"
+leaf fn 16 "vs.core/rt-seqn"
+leaf fn 17 "less-than"
+leaf fn 18 "vs.core/rt-seqat"
+leaf fn 19 "values-equal"
+leaf fn 20 "vs.core/rt-float?"
+leaf fn 21 "vs.core/vector-get-arm"
+leaf fn 22 "vs.core/__vs-setGetArm"
+leaf fn 23 "vs.core/rt-rec-struct?"
+leaf fn 24 "vs.core/struct-get-arm"
+leaf fn 25 "vs.core/flat-map?"
+leaf fn 26 "vs.core/flat-map-get"
+leaf fn 27 "clojure.lang.ILookup"
+leaf fn 28 "valAt"
+leaf fn 29 "vs.core/prog-h-iface-method"
+leaf fn 30 "vs.core/rt-call3"
+leaf fn 31 "vs.core/coll-get-rest"
+inline vs.core/tuple-get
+type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/-c2-get3" ["coll" "k" "not-found"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-map?"] [4 :if [5 :any "no-axiom vs.core/rt-set?"] [6 :const :other] [7 :const :other]] [8 :const :other]] [9 :if [10 :if [11 :any "no-axiom vs.core/rt-kw?"] [12 :const :other] [13 :if [14 :any "no-axiom vs.core/rt-int-key?"] [15 :const :other] [16 :if [17 :any "no-axiom vs.core/prog-h-tuple?"] [18 :const :other] [19 :any "no-axiom vs.core/prog-h-ident-key?"]]]] [20 :if [21 :any "no-axiom vs.core/__vs-amContains"] [22 :any "no-axiom vs.core/__vs-amGetArm"] [23 :var "not-found"]] [24 :any "no-axiom vs.core/rt-hm-get3"]] [25 :let "rv" [26 :any "no-axiom vs.core/rt-rec-kw-get"] [27 :if [28 :any "no-axiom not"] [29 :var "rv"] [30 :if [31 :any "no-axiom vs.core/line-view?"] [32 :any "no-axiom vs.core/line-view-get"] [33 :if [34 :any "no-axiom vs.core/prog-h-tuple?"] [35 :any "no-axiom vs.core/tuple-get"] [36 :let "tb" [37 :any "no-axiom type-byte"] [38 :if [39 :any "no-axiom ="] [40 :if [41 :if [42 :any "no-axiom vs.core/prog-h-tuple?"] [43 :const :other] [44 :any "no-axiom vs.core/prog-h-ident-key?"]] [45 :if [46 :any "no-axiom vs.core/__vs-amContains"] [47 :any "no-axiom vs.core/__vs-amGetArm"] [48 :var "not-found"]] [49 :any "no-axiom vs.core/rt-hm-get3"]] [50 :if [51 :any "no-axiom ="] [52 :if [53 :any "no-axiom vs.core/__vs-amContains"] [54 :any "no-axiom vs.core/__vs-amGetArm"] [55 :var "not-found"]] [56 :if [57 :any "no-axiom ="] [58 :if [59 :any "no-axiom vs.core/rt-float?"] [60 :var "not-found"] [61 :any "no-axiom vs.core/vector-get-arm"]] [62 :if [63 :any "no-axiom ="] [64 :any "no-axiom vs.core/__vs-setGetArm"] [65 :if [66 :any "no-axiom ="] [67 :if [68 :any "no-axiom vs.core/rt-rec-struct?"] [69 :any "no-axiom vs.core/struct-get-arm"] [70 :if [71 :any "no-axiom vs.core/flat-map?"] [72 :any "no-axiom vs.core/flat-map-get"] [73 :let "f" [74 :any "no-axiom vs.core/prog-h-iface-method"] [75 :if [76 :any "no-axiom vs.core/rt-nil?"] [77 :any "no-axiom vs.core/struct-get-arm"] [78 :any "no-axiom vs.core/rt-call3"]]]]] [79 :any "no-axiom vs.core/coll-get-rest"]]]]]]]]]]]]]
+cost none :any 3
 layout value collection
-minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734 cutoff=3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

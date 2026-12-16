@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/write-collection!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:a3d385e5d0a5c48bda1ccbbf2d0e323b458b56b718fc0dba62ad445ee1c6732a 397
-module meta meta.wasm sha256:87391f78f93b5055ad7c211eb6dd1b0980ba5379ead95c91e3528d6ff91f0ede 972 kind=0
-module fn fn.wasm sha256:f66d731436bba390d71b0f2d11da5a2b37afda59f471ccfaf73f0ccb9e916d16 942 kind=1 arity=67
+module meta meta.wasm sha256:3c226a792d07a7556cdfa8a9e7f9588c49c2a9d3bbaa5fde1087deace2834ed1 977 kind=0
+module fn fn.wasm sha256:2e4d3d7fed36c4d4e1f25b5e0a95e6e71fa9db668fa40015b6dfa1afb0830bf4 1097 kind=1 arity=67
 leaf meta 0 "eve.codec/write-collection!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,21 +18,28 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01tag"
 leaf meta 12 "\x01sio"
 leaf meta 13 "\x01coll"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/coll-writers"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "get"
-leaf fn 4 "clo-cec1342039cd7850"
-leaf fn 5 "write-collection!: no writer for "
-leaf fn 6 "str"
-leaf fn 7 "\x02:tag"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "ex-info"
-leaf fn 10 "throw-error"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "clo-cec1342039cd7850"
+leaf fn 6 "write-collection!: no writer for "
+leaf fn 7 "vs.core/rt-str2-door"
+leaf fn 8 "vs.core/prog--str--2"
+leaf fn 9 "\x02:tag"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
 inline eve.deftype-proto.serialize/get-coll-writer
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2] t3]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/write-collection!" ["tag" "sio" "coll"] [1 :let "writer" [2 :call "eve.deftype-proto.serialize/get-coll-writer" [3 :var "tag"]] [4 :if [5 :var "writer"] [6 :any "op call"] [7 :any "op throw"]]]]
+cost none :callee 2
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

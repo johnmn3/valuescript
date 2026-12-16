@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/mmap-release-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5080d74e2a1b13d344d7a2769ed30960aec4a245c2ad0091e1cd3376b88fce7f 309
-module meta meta.wasm sha256:2efe6a7f8415a5c4e85f3d6b4c6884b0be60ae50f798c6ea801b9565948293c7 911 kind=0
-module fn fn.wasm sha256:2d50ad4eff6c9500d3965c23131f5d7f14321614c7b43b2c344ac78f9fd07d8b 1123 kind=1 arity=66
+module meta meta.wasm sha256:90906410d633dd1ab01650c3bb3818a8c417492161182686f01c7501720d40fa 921 kind=0
+module fn fn.wasm sha256:10110138bc411cf8e5fcefdcc3ea46cf2dc8d4af63a8f5f0ce6d750920ce7825 1131 kind=1 arity=66
 leaf meta 0 "eve.atom/mmap-release-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "Clear CURRENT_EPOCH then set STATUS back to INACTIVE."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
 leaf meta 12 "\x01slot-idx"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
@@ -34,5 +35,9 @@ leaf fn 8 "eve.deftype-proto.data/OFFSET_WS_STATUS"
 leaf fn 9 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 inline eve.atom/worker-slot-offset
 inline eve.mem/-store-i32!
+type 1 [:all [t0 t1 t2] [[:Arith :mul t1 :long t2]] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/mmap-release-slot!" ["root-r" "slot-idx"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

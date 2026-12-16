@@ -5,5 +5,9 @@ span sha256:9f7d61c9820aa912d9802c3f31de180c9ff51bbf4c0583236ef0bc3ec7a00c89 113
 module fn fn.wasm sha256:c03825f8e4611a8a019cd7d68ec28d76c1d7c4fa2848e42ae1736549afa646c9 593 kind=1
 leaf fn 0 "vs.ir/host-type-of"
 leaf fn 1 "vs.ir/__vs-irTypeNameByType"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/__vs-irTypeNameByType"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/vs-ir-type-name" ["node"] [1 :if [2 :any "no-axiom ref-instance?"] [3 :call "vs.ir/__vs-irTypeNameByType" [4 :call "vs.ir/host-type-of" [5 :var "node"]]] [6 :const nil]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=f4717ea8c7e38ecb7bb31e70822ab8ac706ca26cfbd14d0884bb96c8c6995429
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

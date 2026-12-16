@@ -1,11 +1,13 @@
 assoc
 clojure.core/merge
-get
 list
 seq
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/cond-thread-chain
 vs.macros/defn-core

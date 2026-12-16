@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ty-num-ground?
+source src/vs/analyzer.vs
+span sha256:108234df832c9fc1b233f86ee9d66b916ee341797c24a1f05d878fa09b14a490 85
+module fn fn.wasm sha256:b2cd88503df24d4d5a5ae10b2277e8db0002a09e1189440a1a9f2acfa6890cc2 710 kind=1
+leaf fn 0 ":long"
+leaf fn 1 ":double"
+leaf fn 2 ":ratio"
+leaf fn 3 ":bigint"
+leaf fn 4 ":bigdec"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "count"
+leaf fn 7 "nth"
+leaf fn 8 "values-equal"
+inline vs.analyzer/ty-in?
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-num-ground?" ["t"] [1 :call "vs.analyzer/ty-in?" [2 :any "vector-items"] [3 :var "t"]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-ed9d11bbb837ce57
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:efe784de9a57b823ea27447fb12769f3b2deacb2df5b15983b80bd4a488565f1 797
+module clo-ed9d11bbb837ce57 clo-ed9d11bbb837ce57.wasm sha256:45d299173d85a23822ab303c0c6ff55c4c46f2765303acbbd86a897134fd585a 1022 kind=1 cid=clo-ed9d11bbb837ce57 capc=3 argc=0 arity=67
+leaf clo-ed9d11bbb837ce57 0 "eve.thread.cell/call-thunk"
+leaf clo-ed9d11bbb837ce57 1 "make-fn-value"
+leaf clo-ed9d11bbb837ce57 2 "clo-75e809061c7d8758"
+leaf clo-ed9d11bbb837ce57 3 "eve.thread.task/run-work"
+leaf clo-ed9d11bbb837ce57 4 "vs.core/num-equals"
+layout value collection
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

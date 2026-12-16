@@ -2,8 +2,7 @@ vs-record 1
 name java.util.TimeZone/-offset-at
 source src/java/util/TimeZone.vs
 span sha256:223fce0e8a1ecb0452ad9c26d6601a77040439c7be36f1e2505f54c9d1bd2cb1 198
-order 1000000
-module fn fn.wasm sha256:c40c05b76c21867ca8971e23a60e3abdae9d90255634719c2fc7fb9d3d494ceb 1479 kind=1 arity=66
+module fn fn.wasm sha256:ab2260df9b738894c1a279e2d05d7111c1b8bb91036a6f7c437ba04ba7b8cdcd 1497 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:id"
 leaf fn 2 "get"
@@ -16,7 +15,12 @@ leaf fn 8 "\x02:raw"
 leaf fn 9 "\x02:dst"
 leaf fn 10 "\x02:rule"
 leaf fn 11 "\x02:names"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "java.util.TimeZone/-in-dst?"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "java.util.TimeZone/-in-dst?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Arith :add [:any [:arity "+" 3]] t14 t4] [:Arith :add t1 [:any :union-width] t15] [:Arith :add t10 :long t11] [:Arith :add t12 :long t13] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :add t8 :long t9] [:Arith :mul :long t12 t10] [:Arith :mul :long t16 t8] [:Arith :mul t17 :long t18] [:Arith :mul t19 :long t14] [:Arith :mul t20 :long t21] [:Arith :quot t11 :long t24] [:Arith :quot t15 :long t17] [:Arith :quot t22 :long t23] [:Arith :quot t3 :long t20] [:Arith :quot t9 :long t12] [:Arith :sub t12 :long t27] [:Arith :sub t16 t24 t6] [:Arith :sub t17 :long t25] [:Arith :sub t20 :long t26] [:Arith :sub t22 [:any [:arity "+" 3]] t16] [:Arith :sub t22 t23 t28] [:Arith :sub t3 t14 t22] [:Get t0 [:key :id] t29] [:Join t0 t29 :string] [:Join t13 t27 t31] [:Join t25 t17 t2] [:Join t26 t20 t19] [:Join t5 t4 t30]] [:fn [[t0 t1] [:any :union-width]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.TimeZone/-offset-at" ["z" "t"] [1 :let "info" [2 :call "java.util.TimeZone/-info" [3 :var "z"]] [4 :if [5 :call "java.util.TimeZone/-in-dst?" [6 :var "info"] [7 :var "t"]] [8 :any "no-axiom +"] [9 :any "no-axiom get"]]]]
+cost none :callee 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

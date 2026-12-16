@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map-plain
 source src/vs/jit_wasm.vs
 span sha256:b37cc2fe4c21fc0249f8c852605e5e9b7e59870ba2d3093c3acb83ad898ff7a9 1085
-module fn fn.wasm sha256:1b9c364cc11c2338ae888e00759596a15a39cfd27efa9613f99c96bd421d266a 5273 kind=1
+module fn fn.wasm sha256:d9e55a43fdc3fca4e76154d1285f2cf8265124bcbd0788ce4a070d6792595028 5281 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -14,14 +14,15 @@ leaf fn 7 "args"
 leaf fn 8 ""
 leaf fn 9 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 10 "slot"
-leaf fn 11 "kind"
-leaf fn 12 "target"
-leaf fn 13 "nameId"
-leaf fn 14 "vs.ir/vs-lookup-string"
-leaf fn 15 "subs"
-leaf fn 16 ".-"
-leaf fn 17 "."
-leaf fn 18 "vs.jit-wasm/wasm-intern-str"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "kind"
+leaf fn 13 "target"
+leaf fn 14 "nameId"
+leaf fn 15 "vs.ir/vs-lookup-string"
+leaf fn 16 "subs"
+leaf fn 17 ".-"
+leaf fn 18 "."
+leaf fn 19 "vs.jit-wasm/wasm-intern-str"
 inline vs.jit-wasm/-w6noff
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-count
@@ -30,5 +31,9 @@ inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w7i-is-el?
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-wu-map-obj
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:or :nil [:tuple :long [:any :ambiguous] :nil :nil :nil] [:tuple :long [:any :ambiguous] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] :nil :nil]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w9e-wu-map-plain" ["fn-" "pslot"] [1 :let "body" [2 :call "vs.jit-wasm/ir-get" [3 :var "fn-"] [4 :const :other]] [5 :if [6 :any "no-axiom not"] [7 :const nil] [8 :let "gfn" [9 :call "vs.jit-wasm/ir-get" [10 :var "body"] [11 :const :other]] [12 :if [13 :any "no-axiom not"] [14 :const nil] [15 :let "gname" [16 :call "vs.jit-wasm/-wsrn" [17 :var "gfn"]] [18 :let "bargs" [19 :call "vs.jit-wasm/ir-get" [20 :var "body"] [21 :const :other]] [22 :if [23 :any "no-axiom ="] [24 :const nil] [25 :if [26 :any "no-axiom not"] [27 :const nil] [28 :let "barg" [29 :call "vs.jit-wasm/ir-nth" [30 :var "bargs"] [31 :const 0]] [32 :let "btk" [33 :call "vs.jit-wasm/ir-type-key" [34 :var "barg"]] [35 :if [36 :call "vs.jit-wasm/w7i-is-el?" [37 :var "barg"] [38 :var "pslot"]] [39 :call "vs.jit-wasm/w9e-wu-map-obj" [40 :const 1] [41 :var "gname"] [42 :const nil] [43 :const nil] [44 :const nil]] [45 :if [46 :if [47 :any "no-axiom ="] [48 :any "no-axiom ="] [49 :const :other]] [50 :if [51 :any "no-axiom not"] [52 :const nil] [53 :let "foff" [54 :call "vs.jit-wasm/-w6noff" [55 :var "barg"]] [56 :if [57 :any "no-axiom <"] [58 :const nil] [59 :call "vs.jit-wasm/w9e-wu-map-obj" [60 :const 2] [61 :var "gname"] [62 :var "foff"] [63 :const nil] [64 :const nil]]]]] [65 :const nil]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/hole-dead?
 source vendor/eve/src/eve/jlog.cljc
 span sha256:e985d66a57b6d9ff1922af1e3097bc3ad993b9bf8a22ad97d82b06a0949c346b 563
-module meta meta.wasm sha256:3fad51dd1ef8fafae21bc11e442c8fbf13bd6a82bfd50e5848320c6941228607 1106 kind=0
-module fn fn.wasm sha256:8f1bb8ae13cccf109661c45c634ef0fcf10808e826949c2e1d3f9797a02a65a9 3509 kind=1 arity=69
+module meta meta.wasm sha256:67b6a5ec4a32fafc7ab5bb19b7b2227d7ccbf2d47c035d57f5b63cb0ed80977c 1104 kind=0
+module fn fn.wasm sha256:85091124fc9e0b8676dcdf3be3ea7d069f07519e97c0ec06611b8d2a0a7a219c 3445 kind=1 arity=69
 leaf meta 0 "eve.jlog/hole-dead?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,32 +20,37 @@ leaf meta 12 "\x01h"
 leaf meta 13 "\x01stale?"
 leaf meta 14 "\x01stale-ms"
 leaf meta 15 "\x01waited-since"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
-leaf fn 1 "get"
-leaf fn 2 "\x02:mask"
-leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "seq?"
-leaf fn 5 "seq-to-map-for-destructuring"
-leaf fn 6 "\x02:n"
-leaf fn 7 "\x02:s"
-leaf fn 8 "eve.jlog/STATE_BASE"
-leaf fn 9 "lookup-value"
-leaf fn 10 "vs.core/num-mul"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 14 "vs.core/rt-ptc-call2"
-leaf fn 15 "=="
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:mask"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "seq?"
+leaf fn 6 "seq-to-map-for-destructuring"
+leaf fn 7 "\x02:n"
+leaf fn 8 "\x02:s"
+leaf fn 9 "eve.jlog/STATE_BASE"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 15 "vs.core/rt-ptc-call2"
 leaf fn 16 "System/currentTimeMillis"
 leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "vs.core/num-gt"
 inline eve.jlog/sowner-off
 inline eve.mem/-load-i32
 inline eve.process/now-ms
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add t5 :long t6] [:Arith :mul :long t6 t8] [:Arith :mul :long t7 t5] [:Arith :sub [:any [:no-summary "System/currentTimeMillis"]] t3 t9] [:Get t0 [:key :mask] :long] [:Get t0 [:key :r] t12] [:Get t10 [:key :n] t7] [:Get t10 [:key :s] t11] [:Join [:map :keyword t14] t0 t10] [:Join t1 :boolean t13] [:Join t13 :boolean t4] [:Seqable t0 [:tuple :keyword t14]]] [:fn [[t0 :long [:fn [[:long] t1]] t2 t3] t4]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/hole-dead?" ["log" "h" "stale?" "stale-ms" "waited-since"] [1 :let "w" [2 :call "eve.mem/-load-i32" [3 :let "r__gdf1588920970_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1588920970_0"]]] [9 :call "eve.jlog/sowner-off" [10 :var "log"] [11 :const 0] [12 :op "bit-and" ["box" "box"] [13 :var "h"] [14 :let "r__gdf1588920970_1" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf1588920970_1"]]]]]] [20 :if [21 :any "no-axiom =="] [22 :let "owner" [23 :op "dec" ["raw"] [24 :op "bit-and" ["raw" "raw"] [25 :var "w"] [26 :const 16383]]] [27 :let "and__0" [28 :any "no-axiom vs.core/num-ge"] [29 :if [30 :var "and__0"] [31 :any "op call"] [32 :var "and__0"]]]] [33 :op ">" ["raw" "raw"] [34 :op "-" ["raw" "raw"] [35 :call "eve.process/now-ms"] [36 :var "waited-since"]] [37 :var "stale-ms"]]]]]
+cost none :any 4
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

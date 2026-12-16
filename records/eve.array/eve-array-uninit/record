@@ -2,9 +2,9 @@ vs-record 1
 name eve.array/eve-array-uninit
 source vendor/eve/src/eve/array.cljc
 span sha256:0c999535aa95cc60ca50cc65ab75973a14273987309e47cb1fb37810b80d6d72 526
-module meta meta.wasm sha256:70d23b0e0d037c24839dba4f0f7c94b39cf8f6deae01e93d826a6b9920971b50 1119 kind=0
+module meta meta.wasm sha256:dc14f18ba33d085b44950dddedc8638333867fec948a02a4abbad31dc269e055 1119 kind=0
 module fn fn.wasm sha256:707de915c978dd344637d5553216ac3290b6e67e47b4afee82c9f8233b294909 844 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:65515907d3290b89a3cd975c62080f41f06592ce3b6211121b64f1fbd2c2a370 13341 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:b5cf5a12a068f6b3adf0a2776687f8e18cf6eca91982bfea366f817f6ae22911 17546 kind=1 arity=67
 leaf meta 0 "eve.array/eve-array-uninit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 9 "Allocate a typed array without zero-filling the data region.\x0a   
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01type-kw"
 leaf meta 12 "\x01n"
-leaf meta 13 "\x01sio"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01sio"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -63,13 +64,13 @@ leaf fn.1 27 "eve.array/alloc-eve-region"
 leaf fn.1 28 "number?"
 leaf fn.1 29 "vs.core/num-bnot"
 leaf fn.1 30 "vs.core/rt-lng-bits"
-leaf fn.1 31 "vs.core/num-mul"
-leaf fn.1 32 "vs.core/num-add"
-leaf fn.1 33 "mmap/u8"
-leaf fn.1 34 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn.1 35 "vs.core/num-int"
-leaf fn.1 36 "java.lang.IllegalArgumentException"
-leaf fn.1 37 "No matching clause: "
+leaf fn.1 31 "mmap/u8"
+leaf fn.1 32 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn.1 33 "vs.core/num-int"
+leaf fn.1 34 "java.lang.IllegalArgumentException"
+leaf fn.1 35 "No matching clause: "
+leaf fn.1 36 "vs.core/rt-str2-door"
+leaf fn.1 37 "vs.core/prog--str--2"
 leaf fn.1 38 "vs.core/prog-h-throwable"
 leaf fn.1 39 "vs.core/num-le"
 leaf fn.1 40 "vs.core/num-not-equals"
@@ -84,9 +85,14 @@ leaf fn.1 48 "\x02:hash-cache__"
 leaf fn.1 49 "vs.core/prog-h-field-cell"
 leaf fn.1 50 "vs.core/rt-kvmap-own"
 leaf fn.1 51 "vs.core/rt-typed-t"
-leaf fn.1 52 "mmap/i32"
+leaf fn.1 52 "vs.core/num-add"
+leaf fn.1 53 "mmap/i32"
 inline eve.array/default-sio
 inline eve.array/make-eve-array-instance
 inline eve.array/type-kw->subtype
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add :long t3 t4] [:Arith :add :long t5 t6] [:Arith :add t1 :long t7] [:Arith :add t7 :long t8] [:Arith :mul t0 :long t3] [:Arith :mul t2 :long t5]] [:fn [[:string t0] [:any [:no-summary "vs.core/rt-typed-t"]]] [[t1 :string t2] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/eve-array-uninit" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

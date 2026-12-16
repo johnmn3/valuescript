@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-print-strs
+source src/vs/analyzer.vs
+span sha256:ad2c1dfe9ade44cfa972beffb91ce26d140e4d18854493086a9d6db1ed7b2858 209
+module fn fn.wasm sha256:ed7cc710c5fe5f40a353e082fee7fdb8ce46a572ea3b67983422ea9752abb1de 652 kind=1
+leaf fn 0 ""
+leaf fn 1 "count"
+leaf fn 2 " "
+leaf fn 3 "nth"
+leaf fn 4 "vs.analyzer/ty-print"
+leaf fn 5 "str"
+type 1 [:fn [[:string :long :nil [:or :boolean :nil]] :string]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-print-strs" ["ts" "from" "ren" "qmark"] [1 :loop [["i" [2 :var "from"]] ["s" [3 :const :other]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom str"]] [9 :var "s"]]]]
+cost none :any 5
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

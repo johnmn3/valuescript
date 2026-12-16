@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/rid-at
 source vendor/eve/src/eve/jlog.cljc
 span sha256:b4c44bf27897cd480e2038c963c7188d934a9b201bc7d51a2b981f2d22b5f6b2 211
-module meta meta.wasm sha256:7d67cc123c7c674ff1a5957e8eca71327d653e9143594e1930b328108eba43d8 946 kind=0
-module fn fn.wasm sha256:0651e10dd0b19d6a98807ca5bbd2ea79cf4cdaf747fcadd73f2c583a7aaa33d9 13723 kind=1 arity=66
+module meta meta.wasm sha256:26baf25dc28c9ae1ce1931847207f4c7c8340682dbebd0c8d2819cf1f36199c3 960 kind=0
+module fn fn.wasm sha256:a9f2ce3ea94d7a790afc6354686e830d95dfee33b50a8bfd3146bef125962fc2 11952 kind=1 arity=66
 leaf meta 0 "eve.jlog/rid-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,11 @@ leaf meta 13 "\x01bytes"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01p"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "eve.jlog/RID_BYTES"
 leaf fn 2 "lookup-value"
@@ -34,14 +35,18 @@ leaf fn 5 "=="
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "aget"
 leaf fn 8 "vs.core/rt-long-of"
-leaf fn 9 "vs.core/num-bor"
+leaf fn 9 "eve.jlog/RID_TAG"
 leaf fn 10 "vs.core/num-uint"
 leaf fn 11 "vs.core/num-long"
-leaf fn 12 "eve.jlog/RID_TAG"
-leaf fn 13 "identity"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/rt-vec-lit"
 leaf fn 14 "vs.core/num-double"
 leaf fn 15 "vs.core/num-bnot"
 inline eve.int32/i32
 inline eve.jlog/get-i32
+type 1 [:all [t0] [] [:fn [[t0 :long] [:or :nil [:tuple :long :long]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/rid-at" ["b" "p"] [1 :if [2 :let "and__0" [3 :any "no-axiom =="] [4 :if [5 :var "and__0"] [6 :any "no-axiom =="] [7 :var "and__0"]]] [8 :any "vector-items"] [9 :const nil]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

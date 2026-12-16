@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/sync-record!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:8535f8a35134459f058e94468d08ced2ee0da0c64ae9fcf844a81c696d447de0 391
-module meta meta.wasm sha256:a26399b71c94e8c6866a58ab6a714c01c66b90c0faec994f49236e30a90df32d 903 kind=0
-module fn fn.wasm sha256:aff942551e695cbfcfe232183b36c0848d77f3af527257e3126c7244ad054593 5128 kind=1 arity=66
+module meta meta.wasm sha256:9e49dd531a35747eb91bab7e37f6238ee0e623f1ca2d669b34742558685cb629 913 kind=0
+module fn fn.wasm sha256:058bd725bc526dd6a9d987aa3dd28042918e9cb733bff984c6aef9eb7774da29 6868 kind=1 arity=66
 leaf meta 0 "eve.slab-io/sync-record!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "the record h from ctx's regions, data offsets and block sizes"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
 leaf meta 12 "\x01h"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "regions"
 leaf fn 2 "vs.core/prog-h-var-field-miss!"
@@ -34,13 +35,15 @@ leaf fn 8 "\x02:block-sizes"
 leaf fn 9 "alength"
 leaf fn 10 "vs.core/num-min"
 leaf fn 11 "vs.core/rt-scope-open-mark"
-leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "vs.core/num-double"
-leaf fn 15 "aget"
-leaf fn 16 "vs.core/num-mul"
-leaf fn 17 "vs.core/num-add"
-leaf fn 18 "mmap/i32!"
-leaf fn 19 "vs.core/num-inc"
+leaf fn 12 "vs.core/num-double"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "aget"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/i32!"
+leaf fn 17 "vs.core/num-lt"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t2] [:Get t0 [:key :block-sizes] t3] [:Get t0 [:key :data-offsets] t4] [:Get t0 [:key :regions] t5]] [:fn [[t0 t1] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/sync-record!" ["ctx" "h"] [1 :let "regions" [2 :if [3 :any "no-axiom vs.core/rt-var?"] [4 :any "no-axiom vs.core/prog-h-var-field-miss!"] [5 :any "no-axiom get"]] [6 :let "data" [7 :if [8 :any "no-axiom vs.core/rt-var?"] [9 :any "no-axiom vs.core/prog-h-var-field-miss!"] [10 :any "no-axiom get"]] [11 :let "sizes" [12 :if [13 :any "no-axiom vs.core/rt-var?"] [14 :any "no-axiom vs.core/prog-h-var-field-miss!"] [15 :any "no-axiom get"]] [16 :any "op do"]]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

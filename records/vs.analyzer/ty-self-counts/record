@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/ty-self-counts
+source src/vs/analyzer.vs
+span sha256:0b614b40d92cba40f0b38db9bf0e6da6c4c8ee4d5927bba00ba0a445bb5e4bfe 649
+module fn fn.wasm sha256:258b8d73b23418052bff68ca2610f26cf4b0481a85a361b33fb536fe650a69e6 1630 kind=1
+module clo-fc4f77981957cbbf clo-fc4f77981957cbbf.wasm sha256:08eaeb7a70de8ef5cedc889cc7ac567493a9e0bddefc16095c496af4bcb2de8d 363 kind=1 cid=clo-fc4f77981957cbbf capc=2 argc=2
+leaf fn 0 "vs.analyzer/js-number?"
+leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 2 "op"
+leaf fn 3 "call"
+leaf fn 4 "values-equal"
+leaf fn 5 "fn"
+leaf fn 6 "local"
+leaf fn 7 "some?"
+leaf fn 8 "slot"
+leaf fn 9 "var"
+leaf fn 10 "name"
+leaf fn 11 "args"
+leaf fn 12 "vs.analyzer/form-count-or-0"
+leaf fn 13 "conj"
+leaf fn 14 "clo-fc4f77981957cbbf"
+leaf fn 15 "vs.analyzer/ty-children"
+leaf fn 16 "reduce"
+leaf clo-fc4f77981957cbbf 0 "vs.analyzer/ty-self-counts"
+inline vs.analyzer/ty-node
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]] [:or :nil t0] t1 :none] :none]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-self-counts" ["n" "self-slot" "self-name" "acc"] [1 :let "m" [2 :call "vs.analyzer/ty-node" [3 :var "n"]] [4 :if [5 :any "no-axiom nil?"] [6 :var "acc"] [7 :let "acc2" [8 :if [9 :any "no-axiom ="] [10 :let "h" [11 :call "vs.analyzer/ty-node" [12 :any "op interop-prop"]] [13 :if [14 :let "or__0" [15 :if [16 :any "no-axiom ="] [17 :if [18 :any "no-axiom some?"] [19 :any "no-axiom ="] [20 :const :other]] [21 :const :other]] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :if [26 :any "no-axiom ="] [27 :any "no-axiom ="] [28 :const :other]]]] [29 :any "conj-receiver"] [30 :var "acc"]]] [31 :var "acc"]] [32 :any "no-axiom reduce"]]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

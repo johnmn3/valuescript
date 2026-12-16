@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/EveHashSet-type-id--dispose
 source vendor/eve/src/eve/set.cljc
 span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
-order 1000000
-module fn fn.wasm sha256:d5796cf9c90641617a25d3bcb9b50417185fcd21b57b68a32aced09c8ddadde6 3047 kind=1 arity=66
+order 1
+module fn fn.wasm sha256:aac2262e98682441d0940a554484731d9ec6516123283409276717a137f89736 3206 kind=1 arity=66
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1936406032"
@@ -16,18 +16,22 @@ leaf fn 8 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
 leaf fn 9 "number?"
 leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "mmap/i32"
-leaf fn 15 "mmap/load-i32"
-leaf fn 16 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 17 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 18 "vs.core/num-not-equals"
-leaf fn 19 "eve.set/free-hamt-node!"
-leaf fn 20 "eve.slab-io/domains"
-leaf fn 21 "deref"
-leaf fn 22 "nth"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "mmap/i32"
+leaf fn 14 "mmap/load-i32"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 16 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 17 "vs.core/num-not-equals"
+leaf fn 18 "eve.set/free-hamt-node!"
+leaf fn 19 "eve.slab-io/domains"
+leaf fn 20 "deref"
+leaf fn 21 "vs.core/rt-nth-door"
+leaf fn 22 "vs.core/prog--nth--2"
 leaf fn 23 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 24 "eve.deftype-proto.alloc/-sio-free!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/EveHashSet-type-id--dispose" ["sio__f338752446_13__auto__" "header-off__f338752446_14__auto__"] [1 :call "eve.set/dispose!" [2 :call "eve.set/hash-set-from-header" [3 :var "sio__f338752446_13__auto__"] [4 :var "header-off__f338752446_14__auto__"]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

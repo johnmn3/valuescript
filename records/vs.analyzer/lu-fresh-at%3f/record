@@ -2,13 +2,21 @@ vs-record 1
 name vs.analyzer/lu-fresh-at?
 source src/vs/analyzer.vs
 span sha256:90d11ef746bcc9acdae106a3625a96e0de8400404164b23cca22e599d7c129a6 175
-module fn fn.wasm sha256:91e43381500cd92d097358633e7fc322f0cb9612f5dd2279ab359537d36c1baf 1957 kind=1
+module fn fn.wasm sha256:a674c9129133952dcc803362f29e27338968f5a819d77aa2df58bd60f4ab9098 2109 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "greater-than"
 leaf fn 3 "vs.analyzer/lu-fresh-form?"
 leaf fn 4 "vs.analyzer/lu-mentions?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
 inline vs.analyzer/lu-bound-before?
 inline vs.analyzer/lu-hn
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t4]] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :boolean :nil]]]]
+typed 0 any,long,any,any>any fn$t0
+typed 1 any,double,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/lu-fresh-at?" ["bv" "i" "ns" "scope"] [1 :let "v" [2 :any "no-axiom form-nth"] [3 :let "hn" [4 :call "vs.analyzer/lu-hn" [5 :var "v"]] [6 :let "and__0" [7 :call "vs.analyzer/lu-fresh-form?" [8 :var "v"] [9 :var "ns"] [10 :var "scope"]] [11 :if [12 :var "and__0"] [13 :any "no-axiom not"] [14 :var "and__0"]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/write-value!
 source vendor/eve/src/eve/set.cljc
 span sha256:e21eb3b97b37cacc07666e05495adf142f1557a6535cb85715f165b835f590fd 288
-module meta meta.wasm sha256:3a99f60652f08210caa50eafd4c4f9fee3da1226534b3483bb1e7aa8c708781c 944 kind=0
-module fn fn.wasm sha256:691301a7f2ad5fca964348e85ff5326e6c3f61001fbf87a9fd474063fc88b810 7318 kind=1 arity=68
+module meta meta.wasm sha256:5c7b4c84a147ae3f10810c339d45dfa33316ea81b6a8210f2325a5fe96f0767f 946 kind=0
+module fn fn.wasm sha256:d1dac86241f8e8bc68b63110d41bcf4918968c673e4a6ad39a39098dc91ce2a4 7469 kind=1 arity=68
 leaf meta 0 "eve.set/write-value!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,33 +19,36 @@ leaf meta 11 "\x01sio"
 leaf meta 12 "\x01node-off"
 leaf meta 13 "\x01pos"
 leaf meta 14 "\x01vb"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "number?"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-uint"
-leaf fn 6 "mmap/store-i32!"
-leaf fn 7 "mmap/i32!"
-leaf fn 8 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 9 "vs.core/num-pos?"
+leaf fn 3 "vs.core/num-uint"
+leaf fn 4 "mmap/store-i32!"
+leaf fn 5 "mmap/i32!"
+leaf fn 6 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 7 "vs.core/num-pos?"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/rt-long-of"
 leaf fn 10 "vs.core/rt-scope-open-mark"
 leaf fn 11 "vs.core/num-lt"
-leaf fn 12 "aget"
-leaf fn 13 "vs.core/rt-long-of"
-leaf fn 14 "vs.core/num-inc"
-leaf fn 15 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 16 "vs.core/num-bnot"
-leaf fn 17 "mmap/i32"
-leaf fn 18 "vs.core/num-double"
-leaf fn 19 "mmap/u8!"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "mmap/i32"
+leaf fn 16 "vs.core/num-double"
+leaf fn 17 "mmap/u8!"
 inline eve.set/bytes-length
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t3] [:Arith :add t1 :long t5] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] [:any [:arity "vs.core/num-add" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/write-value!" ["sio" "node-off" "pos" "vb"] [1 :let "vlen" [2 :call "eve.set/bytes-length" [3 :var "vb"]] [4 :any "op do"]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

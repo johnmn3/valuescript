@@ -2,8 +2,7 @@ vs-record 1
 name java.io.BufferedReader/-state
 source src/java/io/BufferedReader.vs
 span sha256:5fe547103bc9c3c9c09ddaae43a3d6f5ddd02f3101e15fc60c19eff7c30c15db 376
-order 1000000
-module fn fn.wasm sha256:c896ccd8f631d53b6e598b03feab6242490a26a3a8996ae0e8f793f1da043d20 1574 kind=1 arity=66
+module fn fn.wasm sha256:ff1902197bb2abf8216fda8d8df61e7c972f8a96b5ca2a9599d86af80a9dfce4 1560 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "\x02:message"
@@ -35,5 +34,9 @@ leaf fn 27 "\x02:tb"
 leaf fn 28 "\x02:tp"
 leaf fn 29 "\x02:cr"
 leaf fn 30 "\x02:lcr"
+type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] [:key :vs-type] t2]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.io.BufferedReader/-state" ["in" "sz"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

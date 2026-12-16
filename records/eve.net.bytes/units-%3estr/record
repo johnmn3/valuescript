@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/units->str
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:903ebe330df2f0c3b02c107e7e9a4ce0d5e64e4acd2810c92a66a95b616e3864 436
-module meta meta.wasm sha256:8ff37b945e2209b9974f0c385b61083b006b5ce8de27cb46e7d4c36d6848dd86 875 kind=0
-module fn fn.wasm sha256:5800132b4f5718bce3ceca0c6c9841260fb662a734c8f1761ba41cff5e25c2d1 2115 kind=1 arity=65
+module meta meta.wasm sha256:45859642cf467c750033d66444bd7f6478646169a94d24fabcd76a1458102ef7 889 kind=0
+module fn fn.wasm sha256:8b798722dc5c03784d3f36664661d34b89b39768d6438d938b5ff82bc32388ab 1995 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/units->str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,26 +16,32 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "the string of UTF-16 units (eve.encoding/code-points->string: a host's characters differ in width)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01us"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-caf35881ca1965f1"
 leaf fn 1 "some"
 leaf fn 2 "vec"
-leaf fn 3 "vs.core/char-count"
-leaf fn 4 "transient"
-leaf fn 5 "persistent!"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "nth"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "vs.core/num-ge"
-leaf fn 10 "vs.core/num-le"
-leaf fn 11 "vs.core/num-add"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "transient"
+leaf fn 6 "persistent!"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.core/num-le"
 leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "conj!"
-leaf fn 15 "eve.encoding/code-points->string"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "conj!"
+leaf fn 16 "eve.encoding/code-points->string"
 inline eve.net.bytes/code-points
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/units->str" ["us"] [1 :call "eve.encoding/code-points->string" [2 :if [3 :any "no-axiom some"] [4 :call "eve.net.bytes/code-points" [5 :var "us"]] [6 :var "us"]]]]
+cost none :any 3
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

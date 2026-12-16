@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/fe=
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:e7c9b24a3e372df5d7cbcd247e0071397e63474b23d382aff50ca4d9d3539287 54
-module meta meta.wasm sha256:e3d00539933f62e9b38eaa4d30a8f725dc8e831593c1f4763919ce79a0fcc145 723 kind=0
-module fn fn.wasm sha256:64c622acac5fc156bac51aeede88d4cf3831c90158515d251dd75d2b3ac326b3 537 kind=1 arity=66
+module meta meta.wasm sha256:64230daa2be328b20d4c109f4287fbd77a0564af4df050192b80f02790285b82 737 kind=0
+module fn fn.wasm sha256:01f0ea343d99fa3fc8f4d46d6152b2f7abbae057fffe8b999669d67b6167831c 545 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/fe="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,10 +15,15 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01a"
 leaf meta 10 "\x01b"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/pack25519"
 leaf fn 1 "vs.core/num-equals"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/fe=" ["a" "b"] [1 :any "no-axiom vs.core/num-equals"]]
+cost none :any 1
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

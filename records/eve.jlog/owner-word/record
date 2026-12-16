@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/owner-word
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9d70beb4b165ecd642b6478258ecc1a0caa062afc7e7d163dd0b6aa158fddb89 284
-module meta meta.wasm sha256:ee9ea64c7a03bf23b6ee81491d4fb5ae9ed33548f54ffcce6939c999a7aca3fa 996 kind=0
-module fn fn.wasm sha256:ba6ef098bee531e6ec6b9f077a40220e32513e36fe82a4a7b49b069b12bec630 1243 kind=1 arity=66
+module meta meta.wasm sha256:ce86e38c940ff9276046e0c39049ff95486c121c2022fbaf5b58893b5ac72912 1006 kind=0
+module fn fn.wasm sha256:0087065aa73b4c1362941b4d6670986c3fa75777f983bc7e7a83092edae87b94 1182 kind=1 arity=66
 leaf meta 0 "eve.jlog/owner-word"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,14 +17,19 @@ leaf meta 9 "sowner's value for SEQ held by worker ME: the seq's low 16 bits and
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01seq"
 leaf meta 12 "\x01me"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/num-inc"
 inline eve.int32/i32
+type 1 [:fn [[:long :long] :long]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/owner-word" ["seq" "me"] [1 :call "eve.int32/i32" [2 :op "bit-or" ["box" "box"] [3 :any "no-axiom vs.core/num-shl"] [4 :op "bit-and" ["box" "box"] [5 :op "inc" ["box"] [6 :var "me"]] [7 :const 65535]]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

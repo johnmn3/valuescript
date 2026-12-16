@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/data-region-offset
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:9cbc01e79d16ea18d2a343cedbefa2b6c5585909b138f55d4cf05b2762cbab4e 154
-module meta meta.wasm sha256:1ccfe62c494791091d9ebc6a128fdcd52f7b6fd1a6fd32389e0e47f19b4dc37b 925 kind=0
-module fn fn.wasm sha256:ef63d2568479cd22c3e639a7cece27e37e63811b6d6c067c689f732f24d63760 1675 kind=1 arity=65
+module meta meta.wasm sha256:4167f2f888ec7bda4f61ee04d43163e48232228aadd71a47a3412337054ddcdb 939 kind=0
+module fn fn.wasm sha256:79a830e57adb0d8a21e46d8dbce171600dc9bea3b90a9dd61f41879891588b4d 1683 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.coalesc/data-region-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Read the data region byte offset from the .slab6 header."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01region"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
@@ -30,5 +31,9 @@ leaf fn 5 "mmap/load-i32"
 leaf fn 6 "mmap/i32"
 leaf fn 7 "eve.mem/-load-i32"
 inline eve.slab-io/region-load-i32
+type 1 [:all [t0] [[:Arith :add t0 :long :long]] [:fn [[t0] [:any [:no-summary "mmap/load-i32"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/data-region-offset" ["region"] [1 :call "eve.slab-io/region-load-i32" [2 :var "region"] [3 :any "op var"]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

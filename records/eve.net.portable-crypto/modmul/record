@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/modmul
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:ae0abc94421eb96358c632a7bf4f2a84b5c7fd3896dba4e7357c2d4ddf66ddef 120
-module meta meta.wasm sha256:1490ea0e148ce292abdb2fe42aee3331522d5be9fc067689100858d525673ebd 881 kind=0
-module fn fn.wasm sha256:6ebe9660a67b0a55a97c784f9f77f068c3d13b41ac1c63e005b809da0eb5042e 2329 kind=1 arity=67
+module meta meta.wasm sha256:ba00470e85984a04b19746c12018e9bb04e077f4b7d9fbd0177627e65a385e78 886 kind=0
+module fn fn.wasm sha256:64c10c05720f50c4e1b91c17a3ac7e74524bec9c2649b26475f7823b721b543d 2496 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/modmul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,25 +18,32 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01b"
 leaf meta 13 "\x01n"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "eve.net.bignum/mont-ctx"
 leaf fn 2 "eve.net.bignum/from-bytes-be"
 leaf fn 3 "\x02:n"
-leaf fn 4 "get"
-leaf fn 5 "vs.core/char-count"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-dec"
-leaf fn 8 "nth"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/num-gt"
-leaf fn 11 "eve.net.bignum/divmod"
-leaf fn 12 "second"
-leaf fn 13 "eve.net.bignum/modmul-limbs"
-leaf fn 14 "eve.net.bignum/to-bytes-be"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-gt"
+leaf fn 13 "eve.net.bignum/divmod"
+leaf fn 14 "second"
+leaf fn 15 "eve.net.bignum/modmul-limbs"
+leaf fn 16 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/modmul
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :max :long t3 :long] [:Arith :max t4 [:or :nil t5] t6] [:Counted t7] [:Join :long t6 t4] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t5]] [:or :nil t8]] [:Join [:vec t3] [:vec [:any [:no-summary "lazy-seq*"]]] t7] [:Seqable t0 t10] [:Seqable t1 t11] [:Seqable t2 t3] [:Seqable t7 t9] [:Seqable t8 t5]] [:fn [[t0 t1 t2] [:vec [:any [:no-summary "lazy-seq*"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.portable-crypto/modmul" ["a" "b" "n"] [1 :call "eve.net.bignum/modmul" [2 :any "no-axiom vec"] [3 :any "no-axiom vec"] [4 :any "no-axiom vec"]]]
+cost none :any 2
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

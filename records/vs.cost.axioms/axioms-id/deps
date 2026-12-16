@@ -1,0 +1,7 @@
+deref
+reset!
+vs.cost.axioms/id
+vs.cost.axioms/id-of
+vs.cost.axioms/rows
+vs.macros/defn-core
+vs.macros/or-core

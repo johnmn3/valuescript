@@ -1,0 +1,14 @@
++
+<
+=
+count
+nil?
+not
+nth
+vs.analyzer/ty-cyc-vec
+vs.analyzer/ty-out-ix
+vs.analyzer/ty-pred-ins-into
+vs.analyzer/ty-vvec-from
+vs.analyzer/ty-vvec-into
+vs.core/rt-kvmap-own
+vs.macros/defn-core

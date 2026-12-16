@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/task-namespaces
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:1fc06f2c2772c6d65a888136b7e38295284f2da9f565d1bdb9dffd26559f4e8b 294
-module meta meta.wasm sha256:afcca018e510163ab3b21873f50d5540140cba9ae02c2af76f6f517fd0ece3b9 936 kind=0
+module meta meta.wasm sha256:c5e2ab9a40452d21556c69e1b2c7b7ef6ba5689cb2aef2e6b1764a8e6dfce01a 949 kind=0
 module fn fn.wasm sha256:db321eb31dc3c0070dbce0a1513617629c9093ec3661290d0fde897d660fe4ac 688 kind=1 arity=64
 leaf meta 0 "eve.thread.pool/task-namespaces"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,11 +15,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
 leaf meta 9 "The namespaces that registered a task or a conveyed var here: what an isolate must load to run what crosses to it."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-b492bc5cc1e12bb2"
 leaf fn 1 "eve.thread.task/tasks"
 leaf fn 2 "lookup-value"
@@ -29,5 +30,9 @@ leaf fn 5 "eve.thread.task/conveyed"
 leaf fn 6 "concat"
 leaf fn 7 "keep"
 leaf fn 8 "distinct"
+type 1 [:fn [[] [:seq :symbol]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/task-namespaces" [] [1 :any "no-axiom distinct"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

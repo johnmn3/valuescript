@@ -4,7 +4,7 @@ source vendor/eve/src/eve/thread/task.cljc
 span sha256:6fb3a602103e8d9bb1522a21ea84753aebd8e1a4d6785b4f5456a1f687334794 29
 module value value.wasm sha256:8e10c6a9dcf5efc3becd641f9ec04d2de99bc3d2817af5851a51fed69f13809d 489 kind=2
 module meta meta.wasm sha256:3880a32cd6e81b374dc608b763137c06960566b963668f0cf144506a02840661 484 kind=0
-module meta.1 meta.1.wasm sha256:7a41936d4309bbec4d07c57cc8b1e8da690108bc23f24573bc62bf29a7c681d9 736 kind=0
+module meta.1 meta.1.wasm sha256:8467ce79cd63f6a2b841e3a5dfb90c2a2aa155576fb74299400753d88bce9ac4 753 kind=0
 leaf value 0 "eve.thread.task/Tfn"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -21,9 +21,14 @@ leaf meta.1 6 "\x01Tfn--vs-mat"
 leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01s__vsrec"
-leaf meta.1 10 "list"
-leaf meta.1 11 "merge"
-leaf meta.1 12 "vs.core/prog-h-def-meta!"
+leaf meta.1 10 "vs.core/rt-vec-lit"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
 inline eve.thread.task/Tfn--vs-new
+type 1 [:any [:no-summary "vs.core/prog-h-type-def!"]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.task/Tfn" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

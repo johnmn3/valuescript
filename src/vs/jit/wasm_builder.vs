@@ -363,6 +363,13 @@
   nil)
 
 (defn wasm-buffer-length [mb] (-wasm-buffer-slab-len mb))
+;; the bytes from n on dropped (n at most the length): the length (slot 1, program_runtime.vs's `_wbLen` too) set back to n
+;; and the bytes left as they are — every byte is written before it is read, the copy-out reads to the length, and the chunks
+;; below the old length stay minted for the writes that follow. THE RAW INSTANCE's walk the watch noted (jit_wasm.vs
+;; w5-emit-raw-body), whose forms the backend drops
+(defn wasm-buffer-rewind [mb n]
+  (when (.-_wbSlab mb) (frame-set-slot-int mb 1 (bit-or n 0)))
+  nil)
 
 (defn wasm-buffer-patch-byte [mb i b]
   (when (.-_wbSlab mb) (-wasm-buffer-slab-patch mb i b))

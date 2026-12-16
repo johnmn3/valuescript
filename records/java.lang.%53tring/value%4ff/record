@@ -2,7 +2,6 @@ vs-record 1
 name java.lang.String/valueOf
 source src/java/lang/String.vs
 span sha256:929f1c0935a60d42b8dcc0dd1cc71be5665344fceb23d346fac4f0b5d4e9ec83 291
-order 1000000
 module fn fn.wasm sha256:89ad65a015213762a6fadaad320dcc24e4fb2bc992726d3ba70dcaf3f94c0b69 2811 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:19da4ade6e95d102be32443c8c9bd99ed851605e5d2148796ea986af583e181a 1977 kind=1 arity=67
 leaf fn 0 "vector?"
@@ -51,5 +50,9 @@ leaf fn.1 13 "less-than"
 leaf fn.1 14 "conj!"
 leaf fn.1 15 "map"
 leaf fn.1 16 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add :long t2 :long] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t3] [:Join :string t4 t5] [:Join [:or :nil t0] :string t4] [:Seqable [:or :nil t0] t6] [:Seqable t1 t7]] [:fn [[[:or :nil t0]] [:any :apply-unknown]] [[t1 :long t2] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.String/valueOf" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/watches-for
 source vendor/eve/src/eve/atom.cljc
 span sha256:a1519bd7b84751ebfc2ddd75ff5bf83ff938a6a04ae5c5f42f72bec8225f8c84 98
-module meta meta.wasm sha256:a7c40a74f6cb22221de01327424a7b86a6d6ce46e27454217afdcdf1c96b5fea 804 kind=0
-module fn fn.wasm sha256:d9a69cef5d7b91a29337c0ac40bac4a2f437db6f6ed6617d6d44777bc315cae7 613 kind=1 arity=66
+module meta meta.wasm sha256:123a721f45a0847494f03fbbd1c53249996422a196b0fcd6ee1042de257e53b6 817 kind=0
+module fn fn.wasm sha256:0e3f674572e9e1ee3635e8bc09c4caff2159b33666bbc9e4e19cc4a581d66965 713 kind=1 arity=66
 leaf meta 0 "eve.atom/watches-for"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,13 +15,19 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ds"
 leaf meta 10 "\x01atom-slot-idx"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:watches"
-leaf fn 1 "get"
-leaf fn 2 "deref"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :watches] [:or :nil [:atom t3]]] [:Get t3 t1 t4] [:Join t4 :nil t2]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/watches-for" ["ds" "atom-slot-idx"] [1 :let "when_let__0" [2 :let "r__gdf972787243_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf972787243_0"]]] [8 :if [9 :var "when_let__0"] [10 :let "w" [11 :var "when_let__0"] [12 :let "c__gdf972787243_1" [13 :any "no-axiom deref"] [14 :let "k__gdf972787243_1" [15 :var "atom-slot-idx"] [16 :let "r__gdf972787243_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf972787243_1"]]]]]] [22 :const nil]]]]
+cost none :any 3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

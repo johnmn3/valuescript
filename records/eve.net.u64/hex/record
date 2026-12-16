@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/hex
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:923d60202927cf92b3167c0905ca92fe6382ed2a0e67ac54e11b86247b5d4ae2 82
-module meta meta.wasm sha256:4512813291bebc475ab7c2aaf205c826c39bdc3473768dad7f56ce3a43c0e78c 818 kind=0
-module fn fn.wasm sha256:dd6ec8db01d824309c1ba591dfe3bdec9774538b5ed144eb6b41b582efd302f4 526 kind=1 arity=65
+module meta meta.wasm sha256:94708ac6fc44dcf842473df94a201c8e384c249cbebdfb3c31dd945ead9d3be5 828 kind=0
+module fn fn.wasm sha256:1cd331b76ada97aef31e9d38c4233e0f05faa739484131ff02d7ce79a9be2d0a 599 kind=1 arity=65
 leaf meta 0 "eve.net.u64/hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,12 +17,18 @@ leaf meta 9 "16 lower-case hex digits of [hi lo]"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01h"
 leaf meta 12 "\x01l"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.net.u64/hex32"
-leaf fn 2 "str"
+leaf fn 2 "vs.core/rt-str2-door"
+leaf fn 3 "vs.core/prog--str--2"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/prog--str--2"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/hex" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "h" [4 :any "no-axiom clojure.core/nth"] [5 :let "l" [6 :any "no-axiom clojure.core/nth"] [7 :let "a__sdf1469614144_0" [8 :call "eve.net.u64/hex32" [9 :var "h"]] [10 :let "b__sdf1469614144_0" [11 :call "eve.net.u64/hex32" [12 :var "l"]] [13 :let "r__sdf1469614144_0" [14 :any "no-axiom vs.core/rt-str2-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--str--2"] [18 :var "r__sdf1469614144_0"]]]]]]]]]
+cost none :any 4
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

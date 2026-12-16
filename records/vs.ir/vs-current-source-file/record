@@ -4,5 +4,9 @@ source src/vs/ir.vs
 span sha256:1bc74f754920166fe5360f7d33b1f7a5f538b9716efc0fec7966268b6af98b03 57
 module fn fn.wasm sha256:31bb8b2d72d2793a2a7d18a002fde38be5844a5474b650420160a0c868d4a157 357 kind=1
 leaf fn 0 "vs.ir/__vs-currentSourceFile"
+type 1 [:fn [[] [:any [:no-summary "vs.ir/__vs-currentSourceFile"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/vs-current-source-file" [] [1 :call "vs.ir/__vs-currentSourceFile"]]
+cost none :callee 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=f4717ea8c7e38ecb7bb31e70822ab8ac706ca26cfbd14d0884bb96c8c6995429
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

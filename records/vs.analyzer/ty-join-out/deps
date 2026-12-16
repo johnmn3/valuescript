@@ -1,0 +1,9 @@
+=
+conj
+deref
+reset!
+vs.analyzer/ty-fresh
+vs.analyzer/ty-preds
+vs.analyzer/ty-zonk
+vs.macros/cond-core
+vs.macros/defn-core

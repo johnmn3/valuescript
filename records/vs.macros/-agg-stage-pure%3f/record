@@ -17,5 +17,9 @@ inline vs.macros/-agg-defs-find
 inline vs.macros/-agg-in-strs?
 inline vs.macros/-agg-local?
 inline vs.macros/-val-eq
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-stage-pure?" ["g" "locals" "defs" "qprefix"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :let "ns" [6 :any "no-axiom reader-symbol-ns"] [7 :if [8 :call "vs.macros/-agg-local?" [9 :var "locals"] [10 :var "nm"]] [11 :const :other] [12 :let "ent" [13 :if [14 :any "no-axiom nil?"] [15 :call "vs.macros/-agg-defs-find" [16 :var "defs"] [17 :any "no-axiom str"]] [18 :if [19 :let "or__0" [20 :call "vs.macros/-val-eq" [21 :var "ns"] [22 :const :other]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :call "vs.macros/-val-eq" [27 :var "ns"] [28 :const :other]]]] [29 :const nil] [30 :call "vs.macros/-agg-defs-find" [31 :var "defs"] [32 :any "no-axiom str"]]]] [33 :if [34 :any "no-axiom nil?"] [35 :if [36 :let "or__0'1" [37 :any "no-axiom nil?"] [38 :if [39 :var "or__0'1"] [40 :var "or__0'1"] [41 :let "or__1" [42 :call "vs.macros/-val-eq" [43 :var "ns"] [44 :const :other]] [45 :if [46 :var "or__1"] [47 :var "or__1"] [48 :call "vs.macros/-val-eq" [49 :var "ns"] [50 :const :other]]]]]] [51 :call "vs.macros/-agg-in-strs?" [52 :call "vs.macros/-agg-pure-roster"] [53 :var "nm"]] [54 :const :other]] [55 :call "vs.macros/-val-eq" [56 :call "vs.macros/-fnth" [57 :var "ent"] [58 :const 3]] [59 :const :other]]]]]]] [60 :const :other]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

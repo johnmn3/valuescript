@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/seq-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c26a613831766313d25629eaadbb729f56293878de3bbf369b1cf5ee60f4b196 162
-module meta meta.wasm sha256:36c19c60fc2271b168abaea22a69d9c68b4df5bc00309c5dd4ac4f49e1363000 1033 kind=0
-module fn fn.wasm sha256:39b5a0ef5b39ae5e923ab1ae2d6d5c6d711a21441dbf34f442765d7920a84477 3444 kind=1 arity=66
+module meta meta.wasm sha256:2777bd77f4ee75980d9c30a7f090cd0967058eed9bea1d23f1f99f481453f5fa 1047 kind=0
+module fn fn.wasm sha256:7c7d7db0b4fc537c606e953903c015afc26fbd5fb2294cf2aa81156d81e500cb 2812 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/seq-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,22 +22,26 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01off"
 leaf meta 17 "\x01long"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
 leaf fn 3 "\x02:b"
 leaf fn 4 "vs.core/rt-field"
-leaf fn 5 "vs.core/num-inc"
-leaf fn 6 "binary-ubyte"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "nth"
-leaf fn 11 "vs.core/num-long"
+leaf fn 5 "binary-ubyte"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/num-long"
 inline eve.flat-io/varint
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple :nil :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/seq-parts" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "vec__0" [5 :call "eve.flat-io/varint" [6 :any "no-axiom vs.core/rt-field"] [7 :op "inc" ["box"] [8 :var "off'1"]]] [9 :let "n" [10 :any "no-axiom clojure.core/nth"] [11 :let "p" [12 :any "no-axiom clojure.core/nth"] [13 :any "vector-items"]]]]]]
+cost none :any 3
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

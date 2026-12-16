@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/encode-val-out-of-line
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:41a541aab31dd3dd3aed3647e88fd5ffc1ae657b5dc437f9c364496ea99e11d1 618
-module meta meta.wasm sha256:f38633f90dd8fd929220a39c8e41aa636934c4a2bb2b7d450b6f08f559b4746c 1101 kind=0
-module fn fn.wasm sha256:05b431c66dde3173f292f6f380ee64efa38640200b6712453bc88aea8db7e70b 3622 kind=1 arity=66
+module meta meta.wasm sha256:53e4ddc2461ea5d61eb175bbbb75563a707d3c01fed3463a2f2d011515c655e1 1110 kind=0
+module fn fn.wasm sha256:bdc86c71b2eda9554a2062cb70efb80ee9cbba66af0d312699b9fd9fd68c622f 3068 kind=1 arity=66
 leaf meta 0 "eve.codec/encode-val-out-of-line"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "encode-val, a value whose bytes pass VALUE_INLINE_MAX written to a 
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01v"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"
 leaf fn 2 "eve.deftype-proto.serialize/VALUE_INLINE_MAX"
@@ -37,12 +38,16 @@ leaf fn 12 "eve.codec/MAGIC-1"
 leaf fn 13 "eve.deftype-proto.serialize/value-block-io"
 leaf fn 14 "deref"
 leaf fn 15 "\x02:write"
-leaf fn 16 "get"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "vs.core/num-add"
+leaf fn 16 "vs.core/rt-get-door"
+leaf fn 17 "vs.core/prog--get--2"
+leaf fn 18 "vs.core/num-long"
+leaf fn 19 "vs.core/rt-lng-bits"
 inline eve.codec/put-i32-le!
 inline eve.codec/tagged
 inline eve.deftype-proto.serialize/write-value-block!
+type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:or :nil :ratio]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/encode-val-out-of-line" ["sio" "v"] [1 :let "bs" [2 :call "eve.codec/value+sio->eve-bytes" [3 :var "sio"] [4 :var "v"]] [5 :let "n" [6 :any "no-axiom clojure.core/alength"] [7 :if [8 :any "no-axiom vs.core/num-le"] [9 :var "bs"] [10 :let "b" [11 :call "eve.codec/tagged" [12 :any "no-axiom vs.core/num-ubyte"] [13 :const 11]] [14 :any "op do"]]]]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

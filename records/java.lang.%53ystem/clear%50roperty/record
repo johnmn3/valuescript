@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.System/clearProperty
 source src/java/lang/System.vs
 span sha256:7a02dd30f3909c213b400f4640f2e400573b6a925409dbc0a67cd2d3fc01d62f 102
-order 1000000
-module fn fn.wasm sha256:259818b794040e2cabb472d477afab828af8bdb854d024121fb60f2b2d2f1e4d 2248 kind=1 arity=65
+module fn fn.wasm sha256:5c1b61f65449dc18179892d88177599a8149a9885259757787297f730c1e0397 2206 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -38,5 +37,9 @@ leaf fn 30 "vs.core/rt-win-q1"
 leaf fn 31 "vs.core/rt-win-q2"
 leaf fn 32 "assoc"
 leaf fn 33 "vs.core/prog-h-state-swap-stmt4"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.System/clearProperty" ["k"] [1 :let "old" [2 :call "java.lang.System/property" [3 :call "java.lang.System/key!" [4 :var "k"]]] [5 :any "op do"]]]
+cost none :callee 3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

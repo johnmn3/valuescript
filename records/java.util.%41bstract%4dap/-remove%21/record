@@ -2,8 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-remove!
 source src/java/util/AbstractMap.vs
 span sha256:06e89210ba112a1be6c0d85a88f9e886e6eaf330338341cf26801b2886a6cf01 118
-order 1000000
-module fn fn.wasm sha256:23f88bc7f0b951a799bbc3b6837d2347738f4e9056da240f5b35da59df5e409b 2739 kind=1 arity=66
+module fn fn.wasm sha256:10dda20324f6e0144124ba4aab3d24fffe7d6aee6ef52bfb9e43631c0d4d173d 2745 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -18,21 +17,26 @@ leaf fn 10 "\x02:cause"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "throw-error"
 leaf fn 13 "count"
-leaf fn 14 "quot"
-leaf fn 15 "nth"
-leaf fn 16 "first"
-leaf fn 17 "compare"
-leaf fn 18 "fn?"
-leaf fn 19 "false?"
-leaf fn 20 "vs.interop/invoke"
-leaf fn 21 "second"
-leaf fn 22 "\x02:m"
-leaf fn 23 "contains?"
-leaf fn 24 "clo-f590da07b1352e9f"
-leaf fn 25 "vs.core/rt-win-open"
-leaf fn 26 "vs.core/rt-win-q1"
-leaf fn 27 "vs.core/rt-win-q2"
-leaf fn 28 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 29 "vs.core/rt-drop-own"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "quot"
+leaf fn 16 "nth"
+leaf fn 17 "first"
+leaf fn 18 "compare"
+leaf fn 19 "fn?"
+leaf fn 20 "false?"
+leaf fn 21 "vs.interop/invoke"
+leaf fn 22 "second"
+leaf fn 23 "\x02:m"
+leaf fn 24 "contains?"
+leaf fn 25 "clo-f590da07b1352e9f"
+leaf fn 26 "vs.core/rt-win-open"
+leaf fn 27 "vs.core/rt-win-q1"
+leaf fn 28 "vs.core/rt-win-q2"
+leaf fn 29 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 30 "vs.core/rt-drop-own"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted t1] [:Get t0 [:key :state] [:atom t4]] [:Get t2 [:any :ambiguous] t3] [:Get t4 [:key :cmp] [:or :nil [:fn [[[:any :ambiguous] [:any :ambiguous]] t5]]]] [:Get t4 [:key :es] t1] [:Get t4 [:key :m] t2] [:Get t4 [:key :sorted] t6] [:Join :long t5 t7] [:Join :long t7 t8] [:Join [:tuple [:any :ambiguous] t3] :nil t11] [:Join t10 t11 t12] [:Join t9 :nil t10] [:Seqable t1 t9] [:Seqable t9 [:any :ambiguous]]] [:fn [[t0 [:any :ambiguous]] [:any [:no-summary "second"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.AbstractMap/-remove!" ["this" "k"] [1 :let "old" [2 :call "java.util.AbstractMap/-find" [3 :call "java.util.AbstractMap/-st" [4 :var "this"]] [5 :var "k"]] [6 :any "op do"]]]
+cost none :callee 3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

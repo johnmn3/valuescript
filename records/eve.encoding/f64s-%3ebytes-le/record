@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/f64s->bytes-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:af3308cd18e245e5cf458fd128b67fbc621c3548e756158f416172025db80563 153
-module meta meta.wasm sha256:76d2b2a403cceb9dc6a3865bd3a32b996eb63770cde74d41c2c219f861eb61ae 730 kind=0
-module fn fn.wasm sha256:97c3a4b0f0b9d86824aa1efee9034b356fc982e8f37634ee6c33e4074d25e142 2952 kind=1 arity=65
+module meta meta.wasm sha256:2a23b8ba2ee41379e388f669234718d25526ab62984c388bd7d9c7e4380f8a29 747 kind=0
+module fn fn.wasm sha256:9869e8c616dc1fd6be42c4f87baee9e121d152277a920c955dd086ed3869cd8d 4159 kind=1 arity=65
 leaf meta 0 "eve.encoding/f64s->bytes-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,23 +14,24 @@ leaf meta 6 "\x01f64s->bytes-le"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01da"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "byte-array"
 leaf fn 3 "vs.core/rt-scope-open-mark"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "vs.core/num-double"
-leaf fn 7 "aget"
-leaf fn 8 "eve.encoding/-cell"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "eve.encoding/CELL_BYTES"
-leaf fn 12 "mmap/reserve!"
-leaf fn 13 "reset!"
+leaf fn 4 "vs.core/num-double"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "aget"
+leaf fn 7 "eve.encoding/-cell"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "eve.encoding/CELL_BYTES"
+leaf fn 11 "mmap/reserve!"
+leaf fn 12 "vs.core/rt-reset-door"
+leaf fn 13 "vs.core/prog--reset!--2"
 leaf fn 14 "mmap/f64!"
 leaf fn 15 "vs.core/num-add"
 leaf fn 16 "mmap/u8"
@@ -38,9 +39,13 @@ leaf fn 17 "vs.core/num-ubyte"
 leaf fn 18 "vs.core/rt-store!"
 leaf fn 19 "vs.core/rt-acc-set"
 leaf fn 20 "aset"
-leaf fn 21 "vs.core/num-inc"
-leaf fn 22 "vs.core/rt-drop-own"
+leaf fn 21 "vs.core/rt-drop-own"
+leaf fn 22 "vs.core/num-lt"
 inline eve.encoding/arraycopy
 inline eve.encoding/f64-le-bytes
+type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/f64s->bytes-le" ["da"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "b" [4 :any "no-axiom clojure.core/byte-array"] [5 :any "op do"]]]]
+cost none :any 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

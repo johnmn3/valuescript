@@ -2,7 +2,7 @@ vs-record 1
 name clo-c3c111b38ae2660e
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-module clo-c3c111b38ae2660e clo-c3c111b38ae2660e.wasm sha256:8bf4cdfa1916ac79cb0d24f3a38f1fedcc1aff74c42d9501c1716b2fc360b85c 4560 kind=1 cid=clo-c3c111b38ae2660e capc=0 argc=1 arity=65
+module clo-c3c111b38ae2660e clo-c3c111b38ae2660e.wasm sha256:8da71361fdaa1ca18137bf497bcf6a4f34952c579bf272e4800f9c298eacdfe0 3898 kind=1 cid=clo-c3c111b38ae2660e capc=0 argc=1 arity=65
 leaf clo-c3c111b38ae2660e 0 "\x02:ctx"
 leaf clo-c3c111b38ae2660e 1 "vs.core/prog-h-raw-get"
 leaf clo-c3c111b38ae2660e 2 "\x02:off"
@@ -12,16 +12,14 @@ leaf clo-c3c111b38ae2660e 5 "vs.core/rt-slot-ref"
 leaf clo-c3c111b38ae2660e 6 "\x02:b"
 leaf clo-c3c111b38ae2660e 7 "vs.core/rt-field"
 leaf clo-c3c111b38ae2660e 8 "vs.core/rt-lng-bits"
-leaf clo-c3c111b38ae2660e 9 "vs.core/num-inc"
-leaf clo-c3c111b38ae2660e 10 "binary-ubyte"
-leaf clo-c3c111b38ae2660e 11 "vs.core/num-lt"
-leaf clo-c3c111b38ae2660e 12 "vs.core/num-bnot"
-leaf clo-c3c111b38ae2660e 13 "vs.core/num-add"
-leaf clo-c3c111b38ae2660e 14 "nth"
-leaf clo-c3c111b38ae2660e 15 "\x02:wide?"
-leaf clo-c3c111b38ae2660e 16 "vs.core/num-ulong"
-leaf clo-c3c111b38ae2660e 17 "identity"
-leaf clo-c3c111b38ae2660e 18 "first"
-leaf clo-c3c111b38ae2660e 19 "vs.core/num-int"
+leaf clo-c3c111b38ae2660e 9 "binary-ubyte"
+leaf clo-c3c111b38ae2660e 10 "vs.core/num-lt"
+leaf clo-c3c111b38ae2660e 11 "vs.core/num-bnot"
+leaf clo-c3c111b38ae2660e 12 "nth"
+leaf clo-c3c111b38ae2660e 13 "\x02:wide?"
+leaf clo-c3c111b38ae2660e 14 "identity"
+leaf clo-c3c111b38ae2660e 15 "vs.core/rt-vec-lit"
+leaf clo-c3c111b38ae2660e 16 "first"
+leaf clo-c3c111b38ae2660e 17 "vs.core/num-int"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

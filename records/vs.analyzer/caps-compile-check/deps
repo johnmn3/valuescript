@@ -1,0 +1,13 @@
++
+<
+count
+deref
+nth
+reset!
+vs.analyzer/caps-row-of
+vs.analyzer/eo-entries-of
+vs.analyzer/eo-source-run!
+vs.analyzer/eo-table
+vs.core/rt-kvmap-own
+vs.core/rt-passoc
+vs.macros/defn-core

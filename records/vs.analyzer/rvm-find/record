@@ -7,5 +7,9 @@ leaf fn 0 "deref"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
 leaf fn 3 "values-equal"
+type 1 [:all [t0 t1 t2] [] [:fn [[[:atom [:or :nil t0]] t1 t2] [:any [:no-summary "form-nth"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/rvm-find" ["reg" "nm" "nsn"] [1 :let "cur" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :any "no-axiom -"]]] [8 :if [9 :any "no-axiom <"] [10 :const nil] [11 :let "e" [12 :any "no-axiom form-nth"] [13 :if [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom ="] [17 :const :other]] [18 :any "no-axiom form-nth"] [19 :recur [20 :any "no-axiom -"]]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

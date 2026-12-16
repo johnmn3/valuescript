@@ -5,50 +5,22 @@
    the capability plan's attenuation wrappers, docs/bazel-plan/cap-p1/PHASE1-STATUS.md:87, made types).
    TS-U4.9: a filesystem ceiling narrowed to a path prefix. A literal path outside it is a compile error. A computed
    path outside it is refused at the call, before any read; `..` and a sibling that only shares the string prefix
-   are outside. A path inside passes the guard. The ceiling algebra only narrows, and a grant's ceiling equals what
-   its minted Roots grant.
+   are outside. A path inside passes the guard.
    TS-U4.10: ^:no-alloc flows through eval. An eval inside a ^:no-alloc definition runs a form that does not
    allocate, and refuses, by name, one that does.
-   Red today: vs.cap has no ceiling, narrow or grant->ceiling (it holds the registry and protocols only,
-   cap.vs:1-7), nothing checks a path against a prefix, and ^:no-alloc does not exist (no hit in src/vs)."
+   The ceiling algebra's own deftests (narrow-only-narrows, grant-ceiling-matches-the-minted-roots) moved to
+   test/vs/u4_constraints_test.vs at step 2, with the guard's pure half (vs.cap/admit-path!).
+   Red today: no definition reads a :vs/caps ceiling, so no call compiles to the guard and no literal path is
+   checked (steps 4 and 8; vs.analyzer/caps-compile-check is step 4's, U4-capabilities.md §2.1), and ^:no-alloc does
+   not exist (no hit in src/vs)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.cap :as cap]
-            [vs.types.caps :as caps]
-            [vs.host.roots :as roots]))
+            [vs.analyzer :as an]))
 
 (defn- thrown [f] (try (f) nil (catch Exception e e)))
 (defn- refusal [f] (let [e (thrown f)] (when e (ex-message e))))
 (defn- has-sub [s sub] (let [i (str/index-of (str s) sub)] (and (not (nil? i)) (>= i 0))))
-
-;; ── the algebra ──────────────────────────────────────────────────────────────────────────────────────────────────────
-
-(deftest narrow-only-narrows
-  (let [a (cap/ceiling {"wasi:filesystem/types" {:under ["/tmp"]} "wasi:cli/stdout" true})
-        b (cap/ceiling {"wasi:filesystem/types" {:under ["/tmp/u4" "/home"]} "wasi:cli/environment" true})]
-    (testing "the meet keeps the keys in both, and the prefixes of one that lie under a prefix of the other"
-      (is (= {"wasi:filesystem/types" {:under ["/tmp/u4"]}} (cap/narrow a b)))
-      (is (= (cap/narrow a b) (cap/narrow b a))))
-    (testing "top is the identity, and narrowing twice is narrowing once"
-      (is (= a (cap/narrow a cap/top)))
-      (is (= (cap/narrow a b) (cap/narrow (cap/narrow a b) b))))
-    (testing "a constraint survives every meet"
-      (is (true? (:vs/no-alloc (cap/narrow (cap/ceiling {:vs/no-alloc true "wasi:cli/stdout" true}) cap/top)))))
-    (testing "within?: a row's labels against a ceiling"
-      (is (cap/within? {:caps #{"wasi:cli/stdout"} :cons #{}} a))
-      (is (not (cap/within? {:caps #{"wasi:cli/environment"} :cons #{}} a)))
-      (is (not (cap/within? {:caps #{} :cons #{:alloc}} (cap/ceiling {:vs/no-alloc true}))))))
-  (testing "a set is shorthand; an unknown name is refused, never ignored"
-    (is (= {"wasi:cli/stdout" true} (cap/ceiling #{"wasi:cli/stdout"})))
-    (is (has-sub (refusal #(cap/ceiling #{"wasi:nope/nope"})) "wasi:nope/nope"))))
-
-(deftest grant-ceiling-matches-the-minted-roots
-  (doseq [g [{:clock :system :random :system :stdio true}
-             {:env :inherit}
-             {:clock :system}]]
-    (is (= (roots/granted-caps (roots/roots-from-grant g :wasi)) (set (keys (cap/grant->ceiling g)))) (pr-str g)))
-  (testing "a grant's :dirs become the filesystem's :under, at the guest paths the program sees (roots.vs dirs-from-grant)"
-    (is (= {:under ["/data"]} (get (cap/grant->ceiling {:dirs {"/srv/x" {:guest "/data"}}}) "wasi:filesystem/types")))))
 
 ;; ── TS-U4.9: a path-prefix attenuation ───────────────────────────────────────────────────────────────────────────────
 
@@ -56,11 +28,11 @@
 
 (deftest a-literal-path-outside-is-a-compile-error
   (let [src (fn [p] (str "(ns u4c.lit)\n(defn ^{:vs/caps " (pr-str fs-u4) "} rd [] (slurp " (pr-str p) "))\n"))]
-    (let [m (refusal #(caps/compile-check (src "/etc/hosts") {}))]
+    (let [m (refusal #(an/caps-compile-check (src "/etc/hosts") {}))]
       (is (has-sub m "CONSTRAINT REFUSED"))
       (is (has-sub m "\"/etc/hosts\""))
       (is (has-sub m ":under [\"/tmp/u4\"]")))
-    (is (map? (caps/compile-check (src "/tmp/u4/a.txt") {})))))
+    (is (map? (an/caps-compile-check (src "/tmp/u4/a.txt") {})))))
 
 (defn ^{:vs/caps {"wasi:filesystem/types" {:under ["/tmp/u4"]} "wasi:filesystem/preopens" true}} rd [p] (slurp p))
 

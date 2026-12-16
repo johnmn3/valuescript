@@ -2,19 +2,19 @@ vs-record 1
 name eve.net.aes/SBOX
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:493512ee42a473094482a19b7a311f023059ce9ab855547efbe4fd17baf55a23 557
-module value value.wasm sha256:ee8c45c8654ac9f3487b5e2f98b780f6ba5fc19b26aadc98aac5aa3bae0d003c 3781 kind=2
+module value value.wasm sha256:7ee0d966ab3427e5797e835bc3f71a7ca2de4f663e8776a343ae2ec410a44cad 3824 kind=2
 module meta meta.wasm sha256:815ec5728a1ed254e352a8915db8f5322d7058f9e8d1794da079d165c5c5cace 680 kind=0
 leaf value 0 "eve.net.aes/SBOX"
 leaf value 1 "repeat"
 leaf value 2 "vec"
 leaf value 3 "assoc"
 leaf value 4 "vs.core/rt-lng-bits"
-leaf value 5 "vs.core/num-mul"
-leaf value 6 "vs.core/num-mod"
-leaf value 7 "nth"
-leaf value 8 "vs.core/num-quot"
-leaf value 9 "vs.core/num-add"
-leaf value 10 "vs.core/num-bxor"
+leaf value 5 "vs.core/num-mod"
+leaf value 6 "vs.core/rt-nth-door"
+leaf value 7 "vs.core/prog--nth--2"
+leaf value 8 "vs.core/num-mul"
+leaf value 9 "vs.core/num-quot"
+leaf value 10 "vs.core/num-add"
 leaf value 11 "vs.core/num-bnot"
 leaf value 12 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.aes/SBOX"
@@ -30,5 +30,9 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 inline eve.net.aes/rotl8
+type 1 [:vec :long]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.aes/SBOX" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

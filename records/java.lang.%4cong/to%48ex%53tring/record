@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Long/toHexString
 source src/java/lang/Long.vs
 span sha256:f85088c433a18734b500b7feedb4d0c8a59e4b64b59254978287c8924d88677c 67
-order 1000000
-module fn fn.wasm sha256:df96020ef23ad22e7a555d762c495abea3377f7b955792a9b508aed28d3ed4fa 3792 kind=1 arity=65
+module fn fn.wasm sha256:d70adbe7e6cbfdf0dcad2a4b302a2cbf0037d29624525bd93b1a6e363631fe93 3778 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -31,5 +30,9 @@ leaf fn 23 "java.lang.Number/digit-chars"
 leaf fn 24 "subs"
 leaf fn 25 "cons"
 leaf fn 26 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div [:or :nil t0] :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub [:or :nil t0] t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Long/toHexString" ["x"] [1 :call "java.lang.Number/unsigned->string" [2 :call "java.lang.Number/number-arg!" [3 :var "x"]] [4 :const 64] [5 :const 16]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

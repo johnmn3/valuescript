@@ -7,8 +7,12 @@
    :vs/caps). A store whose value has an unknown row counts as the whole registry. A redefinition within the row is
    accepted and needs no re-check of callers. At a release cut, a delta within the published row checks only the
    records it touches, and a widening delta is refused without a :cap-change row.
-   Red today: callers go through the Var (procedure §1 step 1), and nothing compares a new root with the old one's
-   reach. release.vs cut-delta (:508) re-checks the whole reverse closure, by name, against the library alone."
+   Red today: nothing compares a new root with the old one's reach. release.vs cut-delta (:508) re-checks the whole
+   reverse closure, by name, against the library alone.
+   a-redefinition-within-the-row-is-accepted moved to test/vs/u4_redef_test.vs. It turned green with the eval-store
+   fix (20414fa9d, U4 §3.1: an alter-var-root inside eval now stores into the Var the file defined). The checks here
+   read through the Var, because a call compiled before the store keeps its old body. That is the direct link
+   (docs/receipts/2026-12-12-eval-alter-var-root), unit 7's to fix."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.toolchain.release :as rel]
@@ -21,7 +25,6 @@
 
 (defn env-f [] (System/getenv "U4_REDEF_UNSET"))
 (defn pure-a [] 1)
-(defn pure-b [] 1)
 (defn pure-c [] 1)
 (defn pure-d [] 1)
 (defn caller-a [] (pure-a))
@@ -46,15 +49,10 @@
       (is (has-sub m "published row #{}"))))
   (testing "a store of an unknown row is refused at the store, at run time"
     (is (has-sub (refusal #(swap-root! #'pure-a env-f)) "u4-redef-test/pure-a")))
-  (testing "nothing was stored: the caller still answers the published body"
-    (is (= 1 (pure-a)))
+  (testing "nothing was stored: the Var's root is still the published body (read through the Var: a call compiled
+            before the store keeps its body either way, docs/receipts/2026-12-12-eval-alter-var-root)"
+    (is (= 1 ((deref #'pure-a))))
     (is (= 1 (caller-a)))))
-
-(deftest a-redefinition-within-the-row-is-accepted
-  (is (some? (eval '(alter-var-root #'u4-redef-test/pure-b (constantly (fn [] 2))))))
-  (is (= 2 (pure-b)))
-  (testing "the published row did not move"
-    (is (nil? (:vs/caps (meta #'pure-b))))))
 
 (deftest intern-cannot-widen
   (testing "intern over an existing Var is a redefinition"

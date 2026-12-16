@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.future/future?
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:22c84e252d9c5f4507cf3daa82dccbe8b953c9301c967da53c5518cada74eab6 41
-module meta meta.wasm sha256:3f170f3a07e46ef1a81892c1f406c0891fcd5ff5077b881a70439a0d10ac6fa4 722 kind=0
+module meta meta.wasm sha256:3ae8091c7a1615f5a8b964be6c5de90adbc274162a7cf2aeb11ba54b73a40399 739 kind=0
 module fn fn.wasm sha256:11885a5a47880fe2ce164f5792fd077ad71c5bcc9d0031cb5c362bcd7d649ef6 2878 kind=1 arity=65
 leaf meta 0 "eve.thread.future/future?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -14,9 +14,10 @@ leaf meta 6 "\x01future?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -55,5 +56,9 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 inline eve.thread.future/IFuture--vs-sat?
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.future/future?" ["x"] [1 :call "eve.thread.future/IFuture--vs-sat?" [2 :var "x"]]]
+cost none :callee 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

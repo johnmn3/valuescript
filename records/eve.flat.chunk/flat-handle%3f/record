@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/flat-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4d5b4f159f0dd242dc97dc7e0dec18500070c0ef51303bb4f2222a4687082c75 529
-module meta meta.wasm sha256:80669561cb92bf9481f678003fbc4eb98d79749bb720d28071b45aa67eb91036 989 kind=0
-module fn fn.wasm sha256:7041b8fed42988808bebf6256ca4817383813aa14196310409c84010a1804386 5599 kind=1 arity=65
+module meta meta.wasm sha256:f1b113eb453984f85bb40a19191f8f0830449abec248fab862731c91c6228ca8 1003 kind=0
+module fn fn.wasm sha256:7b62a30d9c8250b644e5e4190cb0a58da4f771272ec52f984cfcf9568c16b2d8 5734 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/flat-handle?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "THE FAST HANDLE TEST: x implements IFlatHandle. On the JVM one instanceof for every eve handle type, a per-class\x0a   remembered answer for anything else; satisfies? where protocols generate no JVM interface."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/IFlatHandle"
 leaf fn 1 "vs.core/prog-h-type-object"
 leaf fn 2 "map?"
@@ -51,24 +52,32 @@ leaf fn 27 "vs.core/rt-kvmap-own"
 leaf fn 28 "getName"
 leaf fn 29 "vs.interop/invoke"
 leaf fn 30 "vs.core/rt-map?"
-leaf fn 31 "startsWith"
-leaf fn 32 "clojure.lang."
-leaf fn 33 "lookup-value"
-leaf fn 34 "\x02:flat-handle"
-leaf fn 35 "eve.flat.chunk/class-answers"
-leaf fn 36 "deref"
-leaf fn 37 "\x02:eve.flat.chunk/none"
-leaf fn 38 "identical?"
-leaf fn 39 "satisfies?"
-leaf fn 40 "boolean"
-leaf fn 41 "vs.core/rt-win-open"
-leaf fn 42 "vs.core/rt-win-q1"
-leaf fn 43 "vs.core/rt-win-q2"
-leaf fn 44 "assoc"
-leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 31 "vs.core/rt-get-door"
+leaf fn 32 "vs.core/prog--get--2"
+leaf fn 33 "startsWith"
+leaf fn 34 "clojure.lang."
+leaf fn 35 "lookup-value"
+leaf fn 36 "\x02:flat-handle"
+leaf fn 37 "vs.core/rt-vec-lit"
+leaf fn 38 "eve.flat.chunk/class-answers"
+leaf fn 39 "deref"
+leaf fn 40 "\x02:eve.flat.chunk/none"
+leaf fn 41 "vs.core/prog--get--3"
+leaf fn 42 "identical?"
+leaf fn 43 "satisfies?"
+leaf fn 44 "boolean"
+leaf fn 45 "vs.core/rt-win-open"
+leaf fn 46 "vs.core/rt-win-q1"
+leaf fn 47 "vs.core/rt-win-q2"
+leaf fn 48 "assoc"
+leaf fn 49 "vs.core/prog-h-state-swap-stmt4"
 inline eve.flat.chunk/class-satisfies?
 inline eve.flat.chunk/plain-non-handle?
 inline vs.interop/instance-of?
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/flat-handle?" ["x"] [1 :let "or__0" [2 :call "vs.interop/instance-of?" [3 :any "no-axiom vs.core/prog-h-type-object"] [4 :var "x"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "and__0" [9 :any "no-axiom not"] [10 :if [11 :var "and__0"] [12 :call "eve.flat.chunk/class-satisfies?" [13 :const :other] [14 :any "op var"] [15 :var "x"]] [16 :var "and__0"]]]]]]
+cost none :any 3
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

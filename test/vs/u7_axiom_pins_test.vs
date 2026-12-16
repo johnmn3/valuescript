@@ -1,0 +1,318 @@
+;; vs-test-timeout: 300
+(ns u7-axiom-pins-test
+  "Unit 7 (docs/type-system/U7-cost-certificates.md §2.5, §3 step 1): every row of vs.cost.axioms/rows is MEASURED
+   here, by the deftest its :pin names. A row is read from the code its :why cites; this file is where that reading
+   meets the running kernel. A pin that measures more than its row is a wrong row: the row is corrected, never the
+   pin.
+
+   Every pin is a DIFFERENCE, because a window also holds what the runtime allocates once for it (vs.cost.pin: the
+   scope's log chunk and keep block). A collection row is measured as one more call (pin/marginal: three calls less
+   two), over the sizes where the kernel's path changes (a tail with room, a full tail, the trie's first, second and
+   third level). A raw row is measured as a loop of the op that answers a boolean, at n and 2n trips: n more ops
+   allocate what the row says, none — from 1,000 trips and from 70,000, past 65,535, where a long in a handle would
+   be a block a trip. A scope row (S1-S6: what the runtime allocates FOR a call) is measured as the construct
+   compiled: a call's window less what its other parts cost, read the same way or from their rows.
+
+   A row's :kept is read from the code and NOT measured here: the live census cannot tell one call's blocks from
+   none (vs.cost.pin/resolution)."
+  (:require [vs.cost.axioms :as axioms]
+            [vs.cost.pin :as pin]
+            [clojure.string :as str]
+            [clojure.test :refer [deftest is]]))
+
+(defn mk [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) v)))
+(defn conj1 [v x] (conj v x))
+(defn conj-sum [v a b] (conj v (+ a b)))        ;; the element is a number made here: boxed to be stored
+(defn count1 [v] (count v))
+
+;; a tail with room (1, 33, 1057, 32801), a full tail (32), a full tail under one, two and three trie levels (1056,
+;; 32800), the last room in a leaf (31, 1055, 32799), and the empty vector
+(def sizes [0 1 31 32 33 1055 1056 1057 32799 32800 32801])
+(def vectors (mapv mk sizes))
+
+(defn- under?
+  "one more call is within the row: its blocks, and its class-15 bytes where the row bounds them"
+  [row m]
+  (and (<= (:blocks m) (:blocks row))
+       (or (nil? (:c15 row)) (<= (:c15-grown m) (:c15 row)))))
+
+(deftest vector-empty
+  (let [row (axioms/row "vector" [])
+        m (pin/marginal (fn [] []))]
+    (is (under? row m) (pr-str m))
+    (is (= 1 (:blocks m)) "the root: the measurement sees it")))
+
+(deftest conj-any-raw
+  (let [row (axioms/row "conj" ["any" "raw"])
+        ms (mapv (fn [v] (pin/marginal (fn [] (conj-sum v 100000 (count v))))) vectors)]
+    (doseq [m ms] (is (under? row m) (pr-str m)))
+    (is (every? (fn [m] (pos? (:blocks m))) ms) "a conj allocates: the measurement sees it")
+    (is (= (mapv inc sizes) (mapv (fn [v] (count (conj-sum v 100000 (count v)))) vectors)))))
+
+(deftest conj-any-box
+  (let [row (axioms/row "conj" ["any" "box"])
+        x (nth [123456789] 0)]                    ;; a number already in a handle
+    (doseq [v vectors]
+      (let [m (pin/marginal (fn [] (conj1 v x)))]
+        (is (under? row m) (pr-str m))
+        (is (pos? (:blocks m)))))))
+
+(deftest conj-any-any
+  (let [row (axioms/row "conj" ["any" "any"])]
+    (doseq [v vectors x [:k "a string" [1 2 3] nil]]
+      (let [m (pin/marginal (fn [] (conj1 v x)))]
+        (is (under? row m) (pr-str m))))))
+
+(deftest count-any
+  (let [row (axioms/row "count" ["any"])]
+    (doseq [v vectors]
+      (let [m (pin/marginal (fn [] (count1 v)))]
+        (is (under? row m) (pr-str m))
+        (is (= 0 (:blocks m)))))))
+
+(deftest fn-closure
+  (let [row (axioms/row "fn" [])
+        k 70000]
+    (doseq [m [(pin/marginal (fn [] (fn [x] x)))
+               (pin/marginal (fn [] (fn [x] (+ x k))))
+               (pin/marginal (fn [] (fn [x y] [x y k sizes vectors])))]]
+      (is (under? row m) (pr-str m)))))
+
+;; ── the raw rows: a loop of the op, n trips ──────────────────────────────────────────────────────────────────────
+;; Each loop answers a boolean, so its result is no block at any n: a long past 65,535 or under -1,024 returned
+;; through a fn value is boxed, one block that is the call boundary's and not the op's (MEASURED 2026-12-11: the same
+;; dec loop answering its long read 0 blocks at 1,000 trips and 1 at 2,000).
+(defn lt-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (< a i) (inc a) a)) (< a 0))))
+(defn gt-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (> i a) (inc a) a)) (< a 0))))
+(defn le-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (<= a i) (inc a) a)) (< a 0))))
+(defn ge-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (>= i a) (inc a) a)) (< a 0))))
+(defn add-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (+ a i)) (< a 0))))
+(defn sub-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (- a i)) (< a 0))))
+(defn mul-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (* i 3)) (< a 0))))
+(defn inc-loop [n] (loop [i 0] (if (< i n) (recur (inc i)) (< i 0))))
+(defn dec-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (dec a)) (< a 0))))
+(defn quot-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (quot i 3)) (< a 0))))
+(defn rem-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (rem i 7)) (< a 0))))
+(defn bit-and-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (bit-and i 255)) (< a 0))))
+(defn bit-or-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (bit-or a i)) (< a 0))))
+(defn bit-xor-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (bit-xor a i)) (< a 0))))
+
+(defn- more
+  "what n more trips of the loop allocate: the measurement at 2n trips less the one at n, {:blocks :c15}. Both trip
+   counts are in their handles before any window. What a call of the loop pays once is in both and cancels (MEASURED
+   2026-12-11: called this way, `(f n)` from a closure, the `+` loop read 0 blocks at 140,000 trips; through
+   `apply` it read 4, which are apply's)"
+  [f n]
+  (let [n2 (nth [(* 2 n)] 0)
+        a (pin/measure (fn [] (f n)))
+        b (pin/measure (fn [] (f n2)))]
+    {:blocks (- (:blocks b) (:blocks a)) :c15 (+ (:c15-grown a) (:c15-grown b))}))
+
+(defn- raw-pin
+  "n more trips of the loop allocate what n calls of the row may (nothing): from 1,000 to 2,000 trips, and from
+   70,000 to 140,000, past 65,535, where a long in a handle would be a block a trip"
+  [row f]
+  (doseq [n [1000 70000]]
+    (let [d (more f n)]
+      (is (<= (:blocks d) (* n (:blocks row))) (str n " more trips: " (pr-str d)))
+      (is (<= (:c15 d) (:c15 row)) (str n " trips: " (pr-str d))))))
+
+(deftest lt-raw (raw-pin (axioms/row "<" ["raw" "raw"]) lt-loop))
+(deftest gt-raw (raw-pin (axioms/row ">" ["raw" "raw"]) gt-loop))
+(deftest le-raw (raw-pin (axioms/row "<=" ["raw" "raw"]) le-loop))
+(deftest ge-raw (raw-pin (axioms/row ">=" ["raw" "raw"]) ge-loop))
+(deftest add-raw (raw-pin (axioms/row "+" ["raw" "raw"]) add-loop))
+(deftest sub-raw (raw-pin (axioms/row "-" ["raw" "raw"]) sub-loop))
+(deftest mul-raw (raw-pin (axioms/row "*" ["raw" "raw"]) mul-loop))
+(deftest inc-raw (raw-pin (axioms/row "inc" ["raw"]) inc-loop))
+(deftest dec-raw (raw-pin (axioms/row "dec" ["raw"]) dec-loop))
+(deftest quot-raw (raw-pin (axioms/row "quot" ["raw" "raw"]) quot-loop))
+(deftest rem-raw (raw-pin (axioms/row "rem" ["raw" "raw"]) rem-loop))
+(deftest bit-and-raw (raw-pin (axioms/row "bit-and" ["raw" "raw"]) bit-and-loop))
+(deftest bit-or-raw (raw-pin (axioms/row "bit-or" ["raw" "raw"]) bit-or-loop))
+(deftest bit-xor-raw (raw-pin (axioms/row "bit-xor" ["raw" "raw"]) bit-xor-loop))
+
+;; ── what the runtime allocates FOR a call (S1-S6, U7 §2.4b) ─────────────────────────────────────────────────────
+;; A scope row is measured as the construct compiled: a call's whole window (pin/measure, the value dropped) less
+;; what its other parts cost, each part read the same way or from its own row. The calls go through a fn value, as
+;; pin! makes them (probe 10, 2026-12-11 ET: every reading the same on every repeat).
+(defn- call-of [f a] (fn [] (f a)))
+(defn- blocks-of [f a] (:blocks (pin/measure (call-of f a))))
+(defn- class-of [m c] (or (some (fn [[k x]] (when (= c k) x)) (:classes m)) 0))
+(defn- within? [row x s]           ;; x blocks within the row's :blocks + its size coefficient times s
+  (let [[bn bd] (if (vector? (:blocks row)) (:blocks row) [(:blocks row) 1])
+        [[sn sd]] (or (:size row) [[0 1]])]
+    (<= (* x bd sd) (+ (* bn sd) (* sn bd s)))))
+
+(defn kv [x] (conj [] x))                         ;; a vector the caller's scope keeps
+(defn keeps1 [a] (count (kv a)))
+(defn keeps2 [a] (+ (count (kv a)) (count (kv a))))
+(defn keeps3 [a] (+ (count (kv a)) (+ (count (kv a)) (count (kv a)))))
+(defn keeps26 [a]   ;; 26 calls in one scope, nested as keeps3
+  (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (count (kv a)) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))))
+(defn keeps27 [a]   ;; 27 calls in one scope, nested as keeps3
+  (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (count (kv a)) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))))
+(defn keeps28 [a]   ;; 28 calls in one scope, nested as keeps3
+  (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (count (kv a)) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))))
+
+(deftest scope-keep
+  (let [row (axioms/row "scope/keep" [])
+        a (nth [3] 0)
+        one (blocks-of kv a)
+        over (fn [f k] (- (blocks-of f a) (* k one)))]
+    (is (= 4 one) "kv: the [] root and the staging slot (both freed), the tail leaf and the root")
+    (doseq [[f k] [[keeps1 1] [keeps2 2] [keeps3 3] [keeps26 26] [keeps27 27] [keeps28 28]]]
+      (let [x (over f k)]
+        (is (<= 0 x) (str k " kept: " x))
+        (is (<= (* x (second (:blocks row))) (* k (first (:blocks row))))
+            (str k " values kept into one scope: " x " blocks, over k times the row"))))
+    (is (= 0 (over keeps1 1)) "the first value kept is the frame's own word")
+    (is (= 1 (over keeps2 2)) "the second makes the keep block")
+    (is (= 1 (over keeps3 3)) "the third goes in it")))
+
+(defn carry [n a] (loop [i 0 s (kv a)] (if (< i n) (recur (inc i) s) (count s))))
+
+(deftest scope-carry
+  (let [row (axioms/row "scope/carry" [])
+        a (nth [3] 0)
+        one (blocks-of kv a)]
+    (doseq [n [0 1 1000]]
+      (let [x (- (:blocks (pin/measure (fn [] (carry n a)))) one)]
+        (is (within? row x 0) (str n " trips: " x " blocks for the carry"))
+        (is (pos? x) (str n " trips: the carry scope's keep block is read"))))))
+
+;; U3 step 7's fresh seed (docs/type-system/U3-effects-ownership.md, amended 2026-12-16): THE OWNED LOOP ACCUMULATOR is
+;; one the loop updates. carry only carries the vector its seed call answers, so it opens no builder for it; grows conjs
+;; onto it and opens one, the builder's handle in class 3 as scope-builder-seeded reads it. On landing #18, scope-carry
+;; read x 5 where its row is 1: the 4 blocks of a builder carry never writes, the handle among them.
+(defn grows [n a] (loop [i 0 s (kv a)] (if (< i n) (recur (inc i) (conj s i)) (count s))))
+
+(deftest scope-carry-opens-no-builder
+  (let [a (nth [3] 0)
+        k3 (class-of (pin/measure (call-of kv a)) 3)]
+    (doseq [n [0 1 1000]]
+      (is (= k3 (class-of (pin/measure (fn [] (carry n a))) 3)) (str n " trips: the carried vector gets no builder handle")))
+    (is (= (+ k3 1) (class-of (pin/measure (fn [] (grows (nth [1] 0) a))) 3)) "a loop that conjs onto it gets one")))
+
+(deftest scope-builder-empty
+  (let [row (axioms/row "scope/builder" [])
+        m (pin/measure (call-of mk (nth [0] 0)))
+        x (- (:blocks m) (:blocks (axioms/row "vector" [])) (:blocks (axioms/row "scope/carry" [])))]
+    (is (within? row x 0) (pr-str m))
+    (is (= 5 (:blocks m)) (pr-str m))
+    (is (= 1 (class-of m 3)) "the builder's handle, class 3")))
+
+(defn grow-from [v n] (loop [i 0 w v] (if (< i n) (recur (inc i) (conj w i)) w)))
+
+(deftest scope-builder-seeded
+  (let [row (axioms/row "scope/builder" ["any"])
+        zero (nth [0] 0)]
+    (doseq [v (map mk [0 5 33 1100 3000])]
+      (let [m (pin/measure (fn [] (grow-from v zero)))
+            x (- (:blocks m) (:blocks (axioms/row "scope/carry" [])))]
+        (is (within? row x (count v)) (str (count v) " items seeded: " (pr-str (dissoc m :value))))
+        (is (= 1 (class-of m 3)) (str (count v) " items seeded: the builder's handle, class 3"))))))
+
+(defn let-unused [] (let [a []] 5))
+
+(deftest scope-drop
+  (let [row (axioms/row "scope/drop" [])
+        m (pin/measure (fn [] (let-unused)))
+        x (- (:blocks m) (:blocks (axioms/row "vector" [])))]
+    (is (within? row x 0) (pr-str m))
+    (is (= [[4 1 1] [7 1 1]] (:classes m)) "the root, and the sink its drop runs in (class 4): both freed")))
+
+;; The loop local's init is a literal holding a non-constant, fresh by A1's reading, so A2 rewrites the conj to
+;; rt-supersede. It was a call, `(fresh0)` of a defn answering []: since unit 3's step 7 (24b5a286db1, ad755feecb2) a
+;; :fresh call seed is bound in front of the loop, so A2 sees a local and writes no supersede, and a vector seed is
+;; taken as ZH's builder. MEASURED (2026-12-16, main 0f57675ede0 and #18's probe pair e0f73ed7c8570cb0, the same on
+;; both): this loop 2,000 class-4 blocks a 1,000 trips, its twin seeded through a fn value (no A2) 1,000 — one sink a
+;; trip over the conj's staging slot; `(fresh0)` read 2,000 on main and 1 on #18.
+(defn supersedes [n] (loop [i 0 v [n]] (if (< i n) (recur (inc i) (conj v :k)) (count v))))
+
+(deftest scope-supersede
+  (let [row (axioms/row "scope/supersede" [])
+        n 1000
+        c4 (fn [k] (class-of (pin/measure (call-of supersedes k)) 4))
+        sinks (- (c4 (nth [n] 0)) (c4 (nth [0] 0)) n)]  ;; class 4 a trip, less the conj's staging slot
+    (is (<= sinks (* n (:blocks row))) (str sinks " sinks over " n " trips"))
+    (is (pos? sinks) "the supersession's sink is read")))
+
+;; U3 step 7 binds a fresh seed call once, in front of the loop (docs/type-system/U3-effects-ownership.md, amended
+;; 2026-12-16); where ZH's run-time test sends the seed down the loop as written (a set: no builder), A2 still reads the
+;; binding as fresh and supersedes, as on main. The reference is the same loop over a set it does not own (a
+;; parameter), which A2 never supersedes; the difference, each at 1,000 trips less 0, is the supersession's sink, one
+;; class-4 block a trip (u7 read 2,000 class-4 blocks per 1,000 trips on #18's probe pair against main's 3,000)
+(defn set0 [] #{})
+(defn set-owned [n] (loop [i 0 v (set0)] (if (< i n) (recur (inc i) (conj v i)) (count v))))
+(defn set-lent [s n] (loop [i 0 v s] (if (< i n) (recur (inc i) (conj v i)) (count v))))
+
+(deftest scope-supersede-set-seed
+  (let [n 1000
+        c4 (fn [f] (class-of (pin/measure f) 4))
+        owned (- (c4 (fn [] (set-owned (nth [n] 0)))) (c4 (fn [] (set-owned (nth [0] 0)))))
+        lent (- (c4 (fn [] (set-lent #{} (nth [n] 0)))) (c4 (fn [] (set-lent #{} (nth [0] 0)))))
+        x (- owned lent)]
+    (is (<= (- n 1) x) (str x " sinks over " n " trips: the seed's supersession is read"))
+    (is (<= x n) (str x " sinks over " n " trips: one a trip at most"))))
+
+;; S6's box is the body's: a long on one branch meets a heap value on the other, so the definition answers in a handle
+;; and boxes the long where the branches meet, called by name as through a fn value. A definition that answers raw
+;; everywhere has no such box; the one its caller makes through a fn value is the call shape's, vs.cost.pin/call-shape
+;; (U7 §7 Q10, ruling (ii)), pinned in u7_pin_test.vs.
+(defn either [n v] (if (< n 5) (+ n 70000) v))   ;; a long, or the vector it was given
+(defn either-nil? [n v] (nil? (either n v)))      ;; either by name, answering a boolean: no call shape's box
+(defn- call2 [f a b] (fn [] (f a b)))
+
+(deftest scope-box
+  (let [row (axioms/row "scope/box" [])
+        v (nth [[1 2 3]] 0)
+        long-branch (pin/measure (call2 either-nil? (nth [1] 0) v))     ;; 70,001: past the permanent boxes
+        heap-branch (pin/measure (call2 either-nil? (nth [9] 0) v))]
+    (is (within? row (:blocks long-branch) 0) (pr-str long-branch))
+    (is (= 1 (:blocks long-branch)) (pr-str long-branch))
+    (is (= [3] (mapv first (:classes long-branch))) "a box, class 3")
+    (is (= 0 (:blocks heap-branch)) (pr-str heap-branch))))
+
+;; σ (§3 step 9, §7 Q1): what a definition's own module runs, read from the meter (vs.cost.pin/spent). A definition is
+;; metered when its certificate bounds σ; these two have one because each declares a σ claim (generous: what is pinned
+;; here is the ROW, against the measurement). Each is called through a fn value read at run time, so no caller inlines it.
+(defn ^{:sigma '(<= (+ 1000 (* 100 n)))} trips [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))
+(defn ^{:sigma '(<= 1000)} one-node [x] x)
+
+(deftest sigma-node
+  ;; a trip of `trips` is 10 charges of the row: its test (3 nodes), its recur and the recur's arguments (6), and the
+  ;; trip's own; 1,000 more trips spend at most 10,000 of them
+  (let [w (:sigma (axioms/row "sigma/node" []))
+        f (nth [trips] 0)
+        s (fn [n] (pin/spent (fn [] (f n))))
+        d (- (s 2000) (s 1000))]
+    (is (<= d (* 1000 10 w)) (str d " over 1,000 trips"))
+    (is (pos? d) "a trip spends σ: the measurement sees it")
+    (is (= (s 1000) (s 1000)) "a call's σ is the same every time")))
+
+(deftest sigma-entry
+  ;; one call of a definition of one node: the entry's row and that node's
+  (let [e (:sigma (axioms/row "sigma/entry" []))
+        w (:sigma (axioms/row "sigma/node" []))
+        f (nth [one-node] 0)
+        m (pin/spent (fn [] (f 5)))]
+    (is (<= m (+ e w)) (str m))
+    (is (pos? m) "a call spends σ: the measurement sees it")))
+
+;; ── the table and this file name each other ─────────────────────────────────────────────────────────────────────
+(def pinned
+  ["vector-empty" "conj-any-raw" "conj-any-box" "conj-any-any" "count-any" "fn-closure"
+   "lt-raw" "gt-raw" "le-raw" "ge-raw" "add-raw" "sub-raw" "mul-raw" "inc-raw" "dec-raw" "quot-raw" "rem-raw"
+   "bit-and-raw" "bit-or-raw" "bit-xor-raw"
+   "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"
+   "sigma-node" "sigma-entry"])
+
+(deftest every-row-is-pinned-here
+  (is (= (set (map (fn [[_ row]] (:pin row)) axioms/rows))
+         (set (map (fn [nm] (str "u7_axiom_pins_test/" nm)) pinned))))
+  (is (= (count axioms/rows) (count pinned)) "one pin a row")
+  ;; and each name is a deftest of this file, as its source reads
+  (let [me (slurp "test/vs/u7_axiom_pins_test.vs")]
+    (doseq [nm pinned]
+      (is (or (str/includes? me (str "\n(deftest " nm " ")) (str/includes? me (str "\n(deftest " nm "\n"))) nm))))

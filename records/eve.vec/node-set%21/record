@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/node-set!
 source vendor/eve/src/eve/vec.cljc
 span sha256:3db24d2037a9a7d9ef71f5582aeda5e5e73efbf735a13123f874c39fb0e25248 94
-module meta meta.wasm sha256:42b723e1925c6e5bada30ee13618156108955f98079b564afbacab84e85c9bc6 828 kind=0
-module fn fn.wasm sha256:cdaab95e2a6945a203d79260c401b2e672bdf21ebed3cbcab7befcc64c2d2d43 3280 kind=1 arity=68
+module meta meta.wasm sha256:24f98fdd60751ece4581a86454fac0f3f9758a102b215b16156b0c26cb708da1 833 kind=0
+module fn fn.wasm sha256:d436f2c94946163495b09a5490c0fba63c1c846bca6e30bce7f31873fa60b3f0 2460 kind=1 arity=68
 leaf meta 0 "eve.vec/node-set!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,21 +17,26 @@ leaf meta 9 "\x01sio"
 leaf meta 10 "\x01node-off"
 leaf meta 11 "\x01i"
 leaf meta 12 "\x01val"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "number?"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 5 "vs.core/num-bnot"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-add"
 leaf fn 6 "mmap/i32"
 leaf fn 7 "vs.core/num-uint"
 leaf fn 8 "mmap/store-i32!"
 leaf fn 9 "mmap/i32!"
 inline eve.slab-io/write-i32!
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Arith :mul t1 :long t5]] [:fn [[t0 :long t1 t2] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/node-set!" ["sio" "node-off" "i" "val"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

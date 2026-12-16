@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/bswap64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:b24f79971c22ea1c88b80b5c4ef9790a85b7556f4cce71a511c458225559ca48 55
-module meta meta.wasm sha256:db867490d2945e54ee34e79010c98237436437c51e3ea8632ed11c676c1af9e6 803 kind=0
-module fn fn.wasm sha256:53bf5d99929b2d6f4b93d568ec3e77de09e31c2133b0bef52e6320b1a7e64c81 801 kind=1 arity=65
+module meta meta.wasm sha256:0aa519115d22f174091a0af77a581f5e3fb1912904ad8e5713d8fa465787d2ae 816 kind=0
+module fn fn.wasm sha256:81f85b46a923c556a8b01ce70eb9c9e9da5dd4c8d2c92eb77a3fc25d9ae591af 809 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/bswap64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,16 +15,21 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01hi"
 leaf meta 10 "\x01lo"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-mod"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-quot"
 leaf fn 4 "vs.core/num-add"
 inline eve.hamt-util/bswap32
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/bswap64" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "hi" [4 :any "no-axiom clojure.core/nth"] [5 :let "lo" [6 :any "no-axiom clojure.core/nth"] [7 :any "vector-items"]]]]]
+cost none :any 4
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

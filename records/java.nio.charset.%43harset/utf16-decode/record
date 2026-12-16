@@ -2,23 +2,27 @@ vs-record 1
 name java.nio.charset.Charset/utf16-decode
 source src/java/nio/charset/Charset.vs
 span sha256:b0b7e68b3adbde22f0999c7eb8719bf461197aa69cd18219fe4740122c18b0f7 1364
-order 1000000
-module fn fn.wasm sha256:fe002b36ff9dd59e70ae4c09b7f77387df15e25708a313edb7e18e7aea5d2711 4535 kind=1 arity=67
+module fn fn.wasm sha256:eb5951177c5d8f42391303f39312250eeb8b126193b9140c191785b03aaf3b70 4555 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "clo-5ef66ced1357cae0"
 leaf fn 2 "identity"
 leaf fn 3 "\x02:bom"
 leaf fn 4 "values-equal"
 leaf fn 5 "greater-or-equal"
-leaf fn 6 "\x02:le"
-leaf fn 7 "values-not-equal"
-leaf fn 8 "nth"
-leaf fn 9 "clo-96dac6198f128c89"
-leaf fn 10 "transient"
-leaf fn 11 "persistent!"
-leaf fn 12 "java.nio.charset.Charset/-from-code-points"
-leaf fn 13 "conj"
-leaf fn 14 "less-or-equal"
-leaf fn 15 "conj!"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "\x02:le"
+leaf fn 8 "values-not-equal"
+leaf fn 9 "nth"
+leaf fn 10 "clo-96dac6198f128c89"
+leaf fn 11 "transient"
+leaf fn 12 "persistent!"
+leaf fn 13 "java.nio.charset.Charset/-from-code-points"
+leaf fn 14 "conj"
+leaf fn 15 "less-or-equal"
+leaf fn 16 "conj!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t3] [:Join t3 :boolean t4]] [:fn [[[:or :nil t0] t1 [:or :nil t2]] [:tuple [:any :apply-unknown] :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.nio.charset.Charset/utf16-decode" ["bs" "mode" "eof?"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "b" [4 :fn []] [5 :let "vec__0" [6 :if [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom >="] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :any "no-axiom ="] [17 :if [18 :var "and__2"] [19 :any "no-axiom ="] [20 :var "and__2"]]] [21 :var "and__1"]]] [22 :var "and__0"]]] [23 :any "vector-items"] [24 :if [25 :let "and__0'1" [26 :any "no-axiom ="] [27 :if [28 :var "and__0'1"] [29 :let "and__1'1" [30 :any "no-axiom >="] [31 :if [32 :var "and__1'1"] [33 :let "and__2'1" [34 :any "no-axiom ="] [35 :if [36 :var "and__2'1"] [37 :any "no-axiom ="] [38 :var "and__2'1"]]] [39 :var "and__1'1"]]] [40 :var "and__0'1"]]] [41 :any "vector-items"] [42 :any "vector-items"]]] [43 :let "be?" [44 :any "no-axiom clojure.core/nth"] [45 :let "k0" [46 :any "no-axiom clojure.core/nth"] [47 :let "unit" [48 :fn []] [49 :loop [["k" [50 :var "k0"]] ["out" [51 :any "no-axiom clojure.core/transient"]]] [52 :if [53 :any "no-axiom >="] [54 :let "out'1" [55 :any "no-axiom clojure.core/persistent!"] [56 :any "vector-items"]] [57 :if [58 :any "no-axiom <"] [59 :if [60 :var "eof?"] [61 :let "out'2" [62 :any "no-axiom clojure.core/persistent!"] [63 :any "vector-items"]] [64 :let "out'3" [65 :any "no-axiom clojure.core/persistent!"] [66 :any "vector-items"]]] [67 :let "u" [68 :any "op call"] [69 :if [70 :let "and__0'2" [71 :any "no-axiom >="] [72 :if [73 :var "and__0'2"] [74 :any "no-axiom <="] [75 :var "and__0'2"]]] [76 :if [77 :any "no-axiom <"] [78 :if [79 :var "eof?"] [80 :recur [81 :var "n"] [82 :any "no-axiom clojure.core/conj!"]] [83 :let "out'4" [84 :any "no-axiom clojure.core/persistent!"] [85 :any "vector-items"]]] [86 :let "v" [87 :any "op call"] [88 :if [89 :let "and__0'3" [90 :any "no-axiom >="] [91 :if [92 :var "and__0'3"] [93 :any "no-axiom <="] [94 :var "and__0'3"]]] [95 :recur [96 :any "no-axiom +"] [97 :any "no-axiom clojure.core/conj!"]] [98 :recur [99 :any "no-axiom +"] [100 :any "no-axiom clojure.core/conj!"]]]]] [101 :if [102 :let "and__0'4" [103 :any "no-axiom >="] [104 :if [105 :var "and__0'4"] [106 :any "no-axiom <="] [107 :var "and__0'4"]]] [108 :recur [109 :any "no-axiom +"] [110 :any "no-axiom clojure.core/conj!"]] [111 :recur [112 :any "no-axiom +"] [113 :any "no-axiom clojure.core/conj!"]]]]]]]]]]]]]]]
+cost none :any 2
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

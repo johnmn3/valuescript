@@ -7,87 +7,87 @@ module value value.wasm sha256:661d66cc68f55134451f86bf41d935e7daae2946682fc2d71
 module meta meta.wasm sha256:ed3137fc2be1a2f5fea5d1e54744d4c3437b4b91eb2ea5193d42a510f0f3c224 502 kind=0
 module meta.1 meta.1.wasm sha256:b3770a108aa3d90d78ef0486cf087c5f14bd4c807a39c6501023a30589955138 599 kind=0
 module meta.2 meta.2.wasm sha256:d57e3d6d5f3b3687b573024286cb8e0bd390b16cfeb7fe4af530f0fc1b5b2eeb 548 kind=0
-module meta.3 meta.3.wasm sha256:d682ead326f67fd8aaf8e8014646884a8ddb8fffd24d69f22a76d4245b94fb5b 718 kind=0
+module meta.3 meta.3.wasm sha256:6e361330c66e10b7d98099a8d14195f88162cdc75d6897a6b259c3536f312e92 735 kind=0
 module value.1 value.1.wasm sha256:5c96b836d95c6c97a0c1596a40f0145331316660c98aaebfd4f88e9ddc38dd49 495 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--load-i32
 module meta.4 meta.4.wasm sha256:5d82bfa4df671d87db56878f3ae6af6fc70630038698ab3ae502d4122cf8436b 499 kind=0
 module meta.5 meta.5.wasm sha256:1d2677f68095d6e46bd7bb221d3857cd93a31fc8896249a435d3882928e6bf1e 596 kind=0
 module meta.6 meta.6.wasm sha256:412f3e7c1cc931e1d2c8e2ef8af1ed36a2f49ab3062c4540ab6f06c48948e423 542 kind=0
-module meta.7 meta.7.wasm sha256:30aa446483d83e57d2ebd1cfab50de124e02a655844a8b5b437f08e9370c0196 731 kind=0
+module meta.7 meta.7.wasm sha256:5df364a997cd8afb9f28fd65fc9cecd7076d6e2ac7078a37d19474fd19dc0796 745 kind=0
 module value.2 value.2.wasm sha256:d8be9fc9a074fc86161983bbf4b17f54df9b8fc32d26b2da44179085f4d8657f 497 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--store-i32%21
 module meta.8 meta.8.wasm sha256:a6259d77c3366dff19879de9ed8426bf12b62d5c15e1efba5817589eb7c1da65 501 kind=0
 module meta.9 meta.9.wasm sha256:e23c379505b876413a8bbefb9a1c3e6d7303e84765b37ce3335bcec37c3eb636 598 kind=0
 module meta.10 meta.10.wasm sha256:360109ec593035b63796b0d0f07a30a969b006e165ce77714b46153a7060a3ed 546 kind=0
-module meta.11 meta.11.wasm sha256:aee56cb3b3b6908be2b392736f4705ae287d51f560ca005bc2b3fbfcdea0acfb 754 kind=0
+module meta.11 meta.11.wasm sha256:2b342dc48484c22ddaffe3b23fee3b95d2c57a27f84238d59fcafe2ee5474bf8 764 kind=0
 module value.3 value.3.wasm sha256:6605b7cff800edd3229d6d52e33b943127b97b83a2a905faf92ec31b578a0a21 495 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--cas-i32%21
 module meta.12 meta.12.wasm sha256:b028dd53519f6da688b22825363ef320370bcd5a78c6b061d16ecf3a903f66d0 499 kind=0
 module meta.13 meta.13.wasm sha256:05eeaa88cdff775ec912d99cec04a34050ae1ef9ac318c11b4dd974757c7d2d6 568 kind=0
 module meta.14 meta.14.wasm sha256:c28bca2292d64107ee435b91682793b78a697cb097428663301f4ef898692804 542 kind=0
-module meta.15 meta.15.wasm sha256:26c21514b24dd2a503f8dc1ae7384bcbdd021d1383fabb10e6b6aceff6bbd737 769 kind=0
+module meta.15 meta.15.wasm sha256:1128bdd8e019b76771815d5cf1c3d8eb6e11ffc43c6c1b50b6a8f0ba5f2ce59c 775 kind=0
 module value.4 value.4.wasm sha256:0764069b412556c080a0f4a6977efa2e86f3c55b5c295ef95530bb73f58a37c8 495 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--add-i32%21
 module meta.16 meta.16.wasm sha256:733b2645e8a33e37a3aadc232c0d61e486db9e21582f44e2010c7fd432f30a8e 499 kind=0
 module meta.17 meta.17.wasm sha256:66b89be79579a4ecdc619957645487e85eb3566df9e08094fd233e59cb6f2eeb 596 kind=0
 module meta.18 meta.18.wasm sha256:1d4ace80448821cdf601237ff343cc463d7d9f1940ae130687182b4b3f0f2e5f 542 kind=0
-module meta.19 meta.19.wasm sha256:b52fcd2d7c1d0f5050079e80d92c5f199a80eb9a6b1d6ce08eabd76eaa32048f 750 kind=0
+module meta.19 meta.19.wasm sha256:e13acba61241ca5e7ef7d735cdcfde739ecf9311ded62157c552d440b672a6f2 760 kind=0
 module value.5 value.5.wasm sha256:5b7369099778d29e7ec1d482c3c67f7a66c837b513861a2d10e0e79e0b6fabf6 495 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--sub-i32%21
 module meta.20 meta.20.wasm sha256:78cf05dd9dfd3cd6f24d2dca8e0c5bad1bc32b26e65592c3cb9f7f1363cef3b3 499 kind=0
 module meta.21 meta.21.wasm sha256:40cc06a9fe8bbcb9bc97593861d39d2b15bf7f5d92ec70bf518359c1acb9a78d 596 kind=0
 module meta.22 meta.22.wasm sha256:be282e58806d4d8ec60b3da20f6859b6ba4701fcb4450fbef79ab35fdea41191 542 kind=0
-module meta.23 meta.23.wasm sha256:6be265d6a04704ac6adc15d4e0ce9555349682a2d276819663ca91357b3df336 750 kind=0
+module meta.23 meta.23.wasm sha256:0b57cd0d1860d4ee1fc24ffce3b63212bcd83336de949b6cf7e95a3d1891c134 760 kind=0
 module value.6 value.6.wasm sha256:dbf2c93afb7e8c3f34d85e3e760075f4f6f5b192979161eeefb44bc9d5e90323 500 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--exchange-i32%21
 module meta.24 meta.24.wasm sha256:410ad43c5ef3428bfa333e38d616f5096b2549243c490bbc2405fb36548dac43 504 kind=0
 module meta.25 meta.25.wasm sha256:ed15356474b8d593e1b2a5e8f0f43627fd0042018775c371ceced96d058b828f 601 kind=0
 module meta.26 meta.26.wasm sha256:960f0a3717427cee72ac08c9cbd7fd2e1b3e33d7900feaced49159a5e55c2126 552 kind=0
-module meta.27 meta.27.wasm sha256:bee5ceef9fcf8437a2c9cc83b1b4c143ed78c2f0eca6063ead7c135a4d7e64fa 760 kind=0
+module meta.27 meta.27.wasm sha256:9e603ceabc13d35af4e9b80e83f816a0a234e917742295d82b082caf3d4d65bc 770 kind=0
 module value.7 value.7.wasm sha256:3f0e1be469feb5331270c76ca7177ff9b9f74c89309f1daf94d2a9d0a39d3c1b 495 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--load-i64
 module meta.28 meta.28.wasm sha256:e60f05551d7a99df3e571e1d85347129f76ee815b7c51bd6d2ab3e4e4c649db5 499 kind=0
 module meta.29 meta.29.wasm sha256:3732fb40eab2dd669f248a0eec361155b1039074def116fbb08d7e68b626785c 596 kind=0
 module meta.30 meta.30.wasm sha256:57a52c1d1a013564fa6c56723b2b9ee56a6a57cf45a7bb0efb240a5f5662e207 542 kind=0
-module meta.31 meta.31.wasm sha256:15b8222f99da649014aaf3e78479096956866ffde45a338bbb423c91082168ef 731 kind=0
+module meta.31 meta.31.wasm sha256:f2303091b9c2b56a73ece2470beced95fa534fcec43821a9afc0635399c1339e 745 kind=0
 module value.8 value.8.wasm sha256:2476a3b331eb1f78b25c7b17f7bb3980bed46b73a28d324293a8af551c7e670d 497 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--store-i64%21
 module meta.32 meta.32.wasm sha256:3b2202291d049f2503b7ee1da50c921b1a309dbca6594d0e63cd27c1cbb5b702 501 kind=0
 module meta.33 meta.33.wasm sha256:ab4e9d9ec341535454164e72a0faaf52cac26568df3c626732e3f7b0364eee29 598 kind=0
 module meta.34 meta.34.wasm sha256:fc2b4e080b46ee8073ad2e1a63af5cd9955be75ea3095244beaf82e757add7d8 546 kind=0
-module meta.35 meta.35.wasm sha256:12869e96b115e914539b3aad1362a57d2f7d4ac6433a7cf8c8199920c9c723c2 754 kind=0
+module meta.35 meta.35.wasm sha256:7c985d48ea29fb3d36a8cd9a96305d2eb143ef938492bdf3f83f839441c7bd68 764 kind=0
 module value.9 value.9.wasm sha256:cd6f80ef17850a862577cffb76798b36ca4feffb34bb5840095bcd9013b5fced 495 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--cas-i64%21
 module meta.36 meta.36.wasm sha256:b955a33371448badd657870270fd35a6f059ef0021cc691eb9be6eee52f534f4 499 kind=0
 module meta.37 meta.37.wasm sha256:74d4db8e4312575e1ace636b388e8a4123eb779100218d2e037f7051556a8211 568 kind=0
 module meta.38 meta.38.wasm sha256:c9f5371673c8f2baa48e95deae4a089fae5f22a8ae65b2fcb31d664ada977f00 542 kind=0
-module meta.39 meta.39.wasm sha256:a033dcb5ca9e79ff4aaa0d774f3ea4c9ce73485a2f8bbdf9291445c1313dde4a 769 kind=0
+module meta.39 meta.39.wasm sha256:daf2271257d490b56d993a53cfa3280ce033f1ff5ee2fb1cdb6d2f7394b8e12d 775 kind=0
 module value.10 value.10.wasm sha256:0ae00a43a2aba5fcc22f19c61f327d99fb051ed48be0f573042486ffce87d5f1 495 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--add-i64%21
 module meta.40 meta.40.wasm sha256:9d12ea0fdcf2e079f9c2883f9815479662f577d2cde2baec40355e966c785091 499 kind=0
 module meta.41 meta.41.wasm sha256:c2dd06402f288dbafefb4806f371e41e41932e81e5ffd142e6257527c2d9573d 596 kind=0
 module meta.42 meta.42.wasm sha256:9077d2e67ef5f77738a098cc6d66242a33dfe594bdc4da5505d1a3ea722d4e25 542 kind=0
-module meta.43 meta.43.wasm sha256:abd9f1cc159dbac9757477235f557b3196fdabd8d95e82b497568c745e803a92 750 kind=0
+module meta.43 meta.43.wasm sha256:5e01e0638cc35ab9ef0e5127659887c3ad5d865eecbecd909299a9fa5d00d979 760 kind=0
 module value.11 value.11.wasm sha256:2d0d2bcb0e2d2f7d7a3187069eea70193c36dba7edd8bf83e6d813d3562f8633 495 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--sub-i64%21
 module meta.44 meta.44.wasm sha256:eab2b282bc1860a2d3f9991f0fd31f4878a8aef819d6981bb8306227ae146a97 499 kind=0
 module meta.45 meta.45.wasm sha256:b890750e7b9ac603eaccdf696301355f5907035e0e6d342ee88cabd1ee0e9f5b 596 kind=0
 module meta.46 meta.46.wasm sha256:f79403b4f167276d034b16b56bc38989ed84590eeb318bb79f918e0df7ee50e4 542 kind=0
-module meta.47 meta.47.wasm sha256:7f417300ccfe37a834ceb76c94a509d19958a63f3d4a547eebf585d8af7160cc 750 kind=0
+module meta.47 meta.47.wasm sha256:85a51809803b98abfd2084fd8eb26aa93c04732c8146315eabdedb267da2ce23 760 kind=0
 module value.12 value.12.wasm sha256:ab6573316325de5fa78aae8782a5f4b4442da3dfe62e0bc90206c263a78baffa 496 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--wait-i32%21
 module meta.48 meta.48.wasm sha256:e29eed01caeea11ca17625454302d14677884c65f78b20018f004994e51bb366 500 kind=0
 module meta.49 meta.49.wasm sha256:ba5da8240d239db32ecd4786577da0eb89e8730bec2dd4c183a9b9272dd62c7d 569 kind=0
 module meta.50 meta.50.wasm sha256:4bb6e7d9bb1df1b3533732a5c52c0c19c18c06e885e0863dac1e559b04809d40 544 kind=0
-module meta.51 meta.51.wasm sha256:d747a1df467713207f2360b3f7e2579b3c4653db9670394f5d8bd3fbcbd2082b 771 kind=0
+module meta.51 meta.51.wasm sha256:8821ae15a51e5ae42b2693f403e60cffd19c583b54609eb7d322c3d303b814d8 777 kind=0
 module value.13 value.13.wasm sha256:54420f6418c8c768a9b3d038a68520a7f76f2df773df8b662f602a0869f8e9b9 498 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--notify-i32%21
 module meta.52 meta.52.wasm sha256:dc93c26984be84221c0ea794ba2042a05db8c2a1de597b66fd5f0b34f9b3be75 502 kind=0
 module meta.53 meta.53.wasm sha256:6d5bd4f635c5aa4b9f8e20287a43fe5f1ebb740f027aa35acc979106ad020b0e 599 kind=0
 module meta.54 meta.54.wasm sha256:64214d80e456c09f4de3605c266003b765840176487f61558f5fc5eae96a6127 548 kind=0
-module meta.55 meta.55.wasm sha256:fb072df8d77939ca87b431cfe10a58beb1781e1eccac975da33404719a1aee3d 756 kind=0
+module meta.55 meta.55.wasm sha256:234a38c32f6dce95f3503d78dce24b4074b0dab31a4ef4f9e47bd8726dab5440 766 kind=0
 module value.14 value.14.wasm sha256:bd30a4a24e302077b86e81b9dafeed7376ea57fdd955344e8a84a763cf587da5 502 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--supports-watch%3f
 module meta.56 meta.56.wasm sha256:6373100d9ada83ebd4ff3aca39a86e4ed0c79e524f86ad2e72d781a59fa6419d 506 kind=0
 module meta.57 meta.57.wasm sha256:fa3a0234de6dc693eae185d9d227fe79c3fc6e3e5996aa6acffb27728ef642e2 603 kind=0
 module meta.58 meta.58.wasm sha256:a7cd320f97e4ac77323951e4f4ed823f5ef1b29c38a58fb1f2baa96bbde85f3a 556 kind=0
-module meta.59 meta.59.wasm sha256:374025fc3fbb535244a1a4057bd277af0ca5e4ebf1f86e2a602f2d98920ac2ec 726 kind=0
+module meta.59 meta.59.wasm sha256:3eadb8c0eb359c8abf58caf8f4956bd8a294e5b90b0c44500bc7b2f048fcdd31 743 kind=0
 module value.15 value.15.wasm sha256:a5c0be6785093bc4076484efa9b7c0be76f6f0872cdaa15b448068a4463e74e9 497 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--read-bytes
 module meta.60 meta.60.wasm sha256:150fa1956f603fc2f576d91b203bfdc8009f341701af5ce6508d70bb86cc67c5 501 kind=0
 module meta.61 meta.61.wasm sha256:ea90562b62f14749ec11d07c3ebce8622d35902a5cebf773152fe5a506ca06f2 598 kind=0
 module meta.62 meta.62.wasm sha256:0744da1e255f048684afd4d5d464c0b98875e758f530d4ccac3c80593c57808f 546 kind=0
-module meta.63 meta.63.wasm sha256:572c1746efa08a74bd228e60032f3e284b37820f3a5e7151c69f3817c20e95a8 754 kind=0
+module meta.63 meta.63.wasm sha256:d29ff956b269ce02aa5e8aa34d0bf80343f4264a2ffc11efa7efa85e1f2c5005 764 kind=0
 module value.16 value.16.wasm sha256:bee9b673894658e162fec210053e9606fbb2fa90158ea0de8f5c0fa46475f2cd 499 kind=2 fname=eve.mem%2f%49%4dem%52egion--vs-t--write-bytes%21
 module meta.64 meta.64.wasm sha256:8124d7947b7704a50627fe3c7d718c57de3cd1dd0376cce074e981c2fb1870b5 503 kind=0
 module meta.65 meta.65.wasm sha256:14e069d84e48b0667d43dd4aaae7732621c95c5b62cca07fe18dd4696942a1d0 600 kind=0
 module meta.66 meta.66.wasm sha256:442045cbe3de5b0afe7ec25ff1849f3cab40b62451e42fb404e31cbbaf62b457 550 kind=0
-module meta.67 meta.67.wasm sha256:edadc54ab158025683b8e839ff05108a9e295e6420521df1f05e0fec6e8efeb1 758 kind=0
+module meta.67 meta.67.wasm sha256:7fff06b12dda21fcfbad1b23c938f56dc721f5aa3f62512ac11e3b6b50adbe5b 768 kind=0
 leaf value 0 "eve.mem/IMemRegion--vs-t--byte-length"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -113,9 +113,10 @@ leaf meta.3 6 "\x01-byte-length"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -142,9 +143,10 @@ leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
 leaf meta.7 10 "\x01a1__"
-leaf meta.7 11 "list"
-leaf meta.7 12 "merge"
-leaf meta.7 13 "vs.core/prog-h-def-meta!"
+leaf meta.7 11 "vs.core/rt-vec-lit"
+leaf meta.7 12 "list"
+leaf meta.7 13 "merge"
+leaf meta.7 14 "vs.core/prog-h-def-meta!"
 leaf value.2 0 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf value.2 1 "object-array"
 leaf value.2 2 "vs.core/rt-def-set!"
@@ -172,9 +174,10 @@ leaf meta.11 8 "\x02:arglists"
 leaf meta.11 9 "\x01this"
 leaf meta.11 10 "\x01a1__"
 leaf meta.11 11 "\x01a2__"
-leaf meta.11 12 "list"
-leaf meta.11 13 "merge"
-leaf meta.11 14 "vs.core/prog-h-def-meta!"
+leaf meta.11 12 "vs.core/rt-vec-lit"
+leaf meta.11 13 "list"
+leaf meta.11 14 "merge"
+leaf meta.11 15 "vs.core/prog-h-def-meta!"
 leaf value.3 0 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf value.3 1 "object-array"
 leaf value.3 2 "vs.core/rt-def-set!"
@@ -203,9 +206,10 @@ leaf meta.15 9 "\x01this"
 leaf meta.15 10 "\x01a1__"
 leaf meta.15 11 "\x01a2__"
 leaf meta.15 12 "\x01a3__"
-leaf meta.15 13 "list"
-leaf meta.15 14 "merge"
-leaf meta.15 15 "vs.core/prog-h-def-meta!"
+leaf meta.15 13 "vs.core/rt-vec-lit"
+leaf meta.15 14 "list"
+leaf meta.15 15 "merge"
+leaf meta.15 16 "vs.core/prog-h-def-meta!"
 leaf value.4 0 "eve.mem/IMemRegion--vs-t--add-i32!"
 leaf value.4 1 "object-array"
 leaf value.4 2 "vs.core/rt-def-set!"
@@ -233,9 +237,10 @@ leaf meta.19 8 "\x02:arglists"
 leaf meta.19 9 "\x01this"
 leaf meta.19 10 "\x01a1__"
 leaf meta.19 11 "\x01a2__"
-leaf meta.19 12 "list"
-leaf meta.19 13 "merge"
-leaf meta.19 14 "vs.core/prog-h-def-meta!"
+leaf meta.19 12 "vs.core/rt-vec-lit"
+leaf meta.19 13 "list"
+leaf meta.19 14 "merge"
+leaf meta.19 15 "vs.core/prog-h-def-meta!"
 leaf value.5 0 "eve.mem/IMemRegion--vs-t--sub-i32!"
 leaf value.5 1 "object-array"
 leaf value.5 2 "vs.core/rt-def-set!"
@@ -263,9 +268,10 @@ leaf meta.23 8 "\x02:arglists"
 leaf meta.23 9 "\x01this"
 leaf meta.23 10 "\x01a1__"
 leaf meta.23 11 "\x01a2__"
-leaf meta.23 12 "list"
-leaf meta.23 13 "merge"
-leaf meta.23 14 "vs.core/prog-h-def-meta!"
+leaf meta.23 12 "vs.core/rt-vec-lit"
+leaf meta.23 13 "list"
+leaf meta.23 14 "merge"
+leaf meta.23 15 "vs.core/prog-h-def-meta!"
 leaf value.6 0 "eve.mem/IMemRegion--vs-t--exchange-i32!"
 leaf value.6 1 "object-array"
 leaf value.6 2 "vs.core/rt-def-set!"
@@ -293,9 +299,10 @@ leaf meta.27 8 "\x02:arglists"
 leaf meta.27 9 "\x01this"
 leaf meta.27 10 "\x01a1__"
 leaf meta.27 11 "\x01a2__"
-leaf meta.27 12 "list"
-leaf meta.27 13 "merge"
-leaf meta.27 14 "vs.core/prog-h-def-meta!"
+leaf meta.27 12 "vs.core/rt-vec-lit"
+leaf meta.27 13 "list"
+leaf meta.27 14 "merge"
+leaf meta.27 15 "vs.core/prog-h-def-meta!"
 leaf value.7 0 "eve.mem/IMemRegion--vs-t--load-i64"
 leaf value.7 1 "object-array"
 leaf value.7 2 "vs.core/rt-def-set!"
@@ -322,9 +329,10 @@ leaf meta.31 7 "vs.core/rt-kvmap-own"
 leaf meta.31 8 "\x02:arglists"
 leaf meta.31 9 "\x01this"
 leaf meta.31 10 "\x01a1__"
-leaf meta.31 11 "list"
-leaf meta.31 12 "merge"
-leaf meta.31 13 "vs.core/prog-h-def-meta!"
+leaf meta.31 11 "vs.core/rt-vec-lit"
+leaf meta.31 12 "list"
+leaf meta.31 13 "merge"
+leaf meta.31 14 "vs.core/prog-h-def-meta!"
 leaf value.8 0 "eve.mem/IMemRegion--vs-t--store-i64!"
 leaf value.8 1 "object-array"
 leaf value.8 2 "vs.core/rt-def-set!"
@@ -352,9 +360,10 @@ leaf meta.35 8 "\x02:arglists"
 leaf meta.35 9 "\x01this"
 leaf meta.35 10 "\x01a1__"
 leaf meta.35 11 "\x01a2__"
-leaf meta.35 12 "list"
-leaf meta.35 13 "merge"
-leaf meta.35 14 "vs.core/prog-h-def-meta!"
+leaf meta.35 12 "vs.core/rt-vec-lit"
+leaf meta.35 13 "list"
+leaf meta.35 14 "merge"
+leaf meta.35 15 "vs.core/prog-h-def-meta!"
 leaf value.9 0 "eve.mem/IMemRegion--vs-t--cas-i64!"
 leaf value.9 1 "object-array"
 leaf value.9 2 "vs.core/rt-def-set!"
@@ -383,9 +392,10 @@ leaf meta.39 9 "\x01this"
 leaf meta.39 10 "\x01a1__"
 leaf meta.39 11 "\x01a2__"
 leaf meta.39 12 "\x01a3__"
-leaf meta.39 13 "list"
-leaf meta.39 14 "merge"
-leaf meta.39 15 "vs.core/prog-h-def-meta!"
+leaf meta.39 13 "vs.core/rt-vec-lit"
+leaf meta.39 14 "list"
+leaf meta.39 15 "merge"
+leaf meta.39 16 "vs.core/prog-h-def-meta!"
 leaf value.10 0 "eve.mem/IMemRegion--vs-t--add-i64!"
 leaf value.10 1 "object-array"
 leaf value.10 2 "vs.core/rt-def-set!"
@@ -413,9 +423,10 @@ leaf meta.43 8 "\x02:arglists"
 leaf meta.43 9 "\x01this"
 leaf meta.43 10 "\x01a1__"
 leaf meta.43 11 "\x01a2__"
-leaf meta.43 12 "list"
-leaf meta.43 13 "merge"
-leaf meta.43 14 "vs.core/prog-h-def-meta!"
+leaf meta.43 12 "vs.core/rt-vec-lit"
+leaf meta.43 13 "list"
+leaf meta.43 14 "merge"
+leaf meta.43 15 "vs.core/prog-h-def-meta!"
 leaf value.11 0 "eve.mem/IMemRegion--vs-t--sub-i64!"
 leaf value.11 1 "object-array"
 leaf value.11 2 "vs.core/rt-def-set!"
@@ -443,9 +454,10 @@ leaf meta.47 8 "\x02:arglists"
 leaf meta.47 9 "\x01this"
 leaf meta.47 10 "\x01a1__"
 leaf meta.47 11 "\x01a2__"
-leaf meta.47 12 "list"
-leaf meta.47 13 "merge"
-leaf meta.47 14 "vs.core/prog-h-def-meta!"
+leaf meta.47 12 "vs.core/rt-vec-lit"
+leaf meta.47 13 "list"
+leaf meta.47 14 "merge"
+leaf meta.47 15 "vs.core/prog-h-def-meta!"
 leaf value.12 0 "eve.mem/IMemRegion--vs-t--wait-i32!"
 leaf value.12 1 "object-array"
 leaf value.12 2 "vs.core/rt-def-set!"
@@ -474,9 +486,10 @@ leaf meta.51 9 "\x01this"
 leaf meta.51 10 "\x01a1__"
 leaf meta.51 11 "\x01a2__"
 leaf meta.51 12 "\x01a3__"
-leaf meta.51 13 "list"
-leaf meta.51 14 "merge"
-leaf meta.51 15 "vs.core/prog-h-def-meta!"
+leaf meta.51 13 "vs.core/rt-vec-lit"
+leaf meta.51 14 "list"
+leaf meta.51 15 "merge"
+leaf meta.51 16 "vs.core/prog-h-def-meta!"
 leaf value.13 0 "eve.mem/IMemRegion--vs-t--notify-i32!"
 leaf value.13 1 "object-array"
 leaf value.13 2 "vs.core/rt-def-set!"
@@ -504,9 +517,10 @@ leaf meta.55 8 "\x02:arglists"
 leaf meta.55 9 "\x01this"
 leaf meta.55 10 "\x01a1__"
 leaf meta.55 11 "\x01a2__"
-leaf meta.55 12 "list"
-leaf meta.55 13 "merge"
-leaf meta.55 14 "vs.core/prog-h-def-meta!"
+leaf meta.55 12 "vs.core/rt-vec-lit"
+leaf meta.55 13 "list"
+leaf meta.55 14 "merge"
+leaf meta.55 15 "vs.core/prog-h-def-meta!"
 leaf value.14 0 "eve.mem/IMemRegion--vs-t--supports-watch?"
 leaf value.14 1 "object-array"
 leaf value.14 2 "vs.core/rt-def-set!"
@@ -532,9 +546,10 @@ leaf meta.59 6 "\x01-supports-watch?"
 leaf meta.59 7 "vs.core/rt-kvmap-own"
 leaf meta.59 8 "\x02:arglists"
 leaf meta.59 9 "\x01this"
-leaf meta.59 10 "list"
-leaf meta.59 11 "merge"
-leaf meta.59 12 "vs.core/prog-h-def-meta!"
+leaf meta.59 10 "vs.core/rt-vec-lit"
+leaf meta.59 11 "list"
+leaf meta.59 12 "merge"
+leaf meta.59 13 "vs.core/prog-h-def-meta!"
 leaf value.15 0 "eve.mem/IMemRegion--vs-t--read-bytes"
 leaf value.15 1 "object-array"
 leaf value.15 2 "vs.core/rt-def-set!"
@@ -562,9 +577,10 @@ leaf meta.63 8 "\x02:arglists"
 leaf meta.63 9 "\x01this"
 leaf meta.63 10 "\x01a1__"
 leaf meta.63 11 "\x01a2__"
-leaf meta.63 12 "list"
-leaf meta.63 13 "merge"
-leaf meta.63 14 "vs.core/prog-h-def-meta!"
+leaf meta.63 12 "vs.core/rt-vec-lit"
+leaf meta.63 13 "list"
+leaf meta.63 14 "merge"
+leaf meta.63 15 "vs.core/prog-h-def-meta!"
 leaf value.16 0 "eve.mem/IMemRegion--vs-t--write-bytes!"
 leaf value.16 1 "object-array"
 leaf value.16 2 "vs.core/rt-def-set!"
@@ -592,8 +608,13 @@ leaf meta.67 8 "\x02:arglists"
 leaf meta.67 9 "\x01this"
 leaf meta.67 10 "\x01a1__"
 leaf meta.67 11 "\x01a2__"
-leaf meta.67 12 "list"
-leaf meta.67 13 "merge"
-leaf meta.67 14 "vs.core/prog-h-def-meta!"
+leaf meta.67 12 "vs.core/rt-vec-lit"
+leaf meta.67 13 "list"
+leaf meta.67 14 "merge"
+leaf meta.67 15 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.mem/IMemRegion--vs-t--byte-length" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

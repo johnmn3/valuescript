@@ -7,12 +7,12 @@ module value value.wasm sha256:d5d504509db2d118e9871582361317795df39f16815267c2c
 module meta meta.wasm sha256:f553503b4b9898f12976a59f2a159622d38c48ff99e2a85ab6d3a238f24578b2 502 kind=0
 module meta.1 meta.1.wasm sha256:7135cf611ce5ca7527d68729abd0e317fa7a1beddee5eeb96c81602371a5a1a7 599 kind=0
 module meta.2 meta.2.wasm sha256:17d99a2c4879e6e2d8203ff74a7dab88898a8bd680ebce8ea44bf1e906998724 548 kind=0
-module meta.3 meta.3.wasm sha256:2ca8abe577fb21785369c80ea5202a12915ea1a7c5453df842aaf53f3af6db86 718 kind=0
+module meta.3 meta.3.wasm sha256:41f9330f3877975a255ed243a7ed8cb24f196fdf6bc1f8ed74896c06f32cdd15 735 kind=0
 module value.1 value.1.wasm sha256:cb63057de61ae98da8cf79635905bba12d50c410fc1700dc6a8a816710f2c589 498 kind=2 fname=eve.flat.chunk%2f%49%48andle%50os--vs-t--hoff
 module meta.4 meta.4.wasm sha256:789ee5d7aac9c077265cc035be6faa86f97ff6dcb0e71a201b92d27ded62cd7f 502 kind=0
 module meta.5 meta.5.wasm sha256:1746a20b556c3a653a8425a96558887cf14f84e66cb993c37c06506dbbbd6ac0 599 kind=0
 module meta.6 meta.6.wasm sha256:46c11724032d997ebcfb30cd5787160bf9156fea8383fa2027e9e6b6a831ae47 548 kind=0
-module meta.7 meta.7.wasm sha256:f60d3079ca269fb55766caf5eb99e2821a37d50e22fac7d7c72461a6bac2ff87 718 kind=0
+module meta.7 meta.7.wasm sha256:de0bbbf6666ac4259176b5604cfbe281b46a100efc76d86b0afa450154b709b4 735 kind=0
 leaf value 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -38,9 +38,10 @@ leaf meta.3 6 "\x01-hctx"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.flat.chunk/IHandlePos--vs-t--hoff"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -66,8 +67,13 @@ leaf meta.7 6 "\x01-hoff"
 leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
-leaf meta.7 10 "list"
-leaf meta.7 11 "merge"
-leaf meta.7 12 "vs.core/prog-h-def-meta!"
+leaf meta.7 10 "vs.core/rt-vec-lit"
+leaf meta.7 11 "list"
+leaf meta.7 12 "merge"
+leaf meta.7 13 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/IHandlePos--vs-t--hctx" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,12 @@ vs-record 1
 name vs.core/prog-h-fmt-flag-bit
 source src/vs/core.vs
 span sha256:40d7098b0273d3a849595082953fb2098c375d30afc6c4ed35df0c78d3e8e943 140
-module fn fn.wasm sha256:a1176312feca779478ea799f15bf4ead94c18d134deec60121975b46cc1a83fc 1113 kind=1
+module fn fn.wasm sha256:b6bdff4822163fd341cedce2c71dccff15e32d67216f9a1351fddefc5f268591 1138 kind=1
 leaf fn 0 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-fmt-flag-bit" ["c"] [1 :if [2 :any "no-axiom ="] [3 :const 1] [4 :if [5 :any "no-axiom ="] [6 :const 2] [7 :if [8 :any "no-axiom ="] [9 :const 4] [10 :if [11 :any "no-axiom ="] [12 :const 8] [13 :if [14 :any "no-axiom ="] [15 :const 16] [16 :if [17 :any "no-axiom ="] [18 :const 32] [19 :if [20 :any "no-axiom ="] [21 :const 64] [22 :if [23 :any "no-axiom ="] [24 :const 128] [25 :const 0]]]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

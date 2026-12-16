@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/deftype-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:9f3d297b47f74851f5bd0f5ec42c367e561015a1fc6ff6d51653c9fa14f95f54 453
-module meta meta.wasm sha256:93fe567939118de467299c068e9f062f0488b68fc04cecceab4ea402ef9a4c76 978 kind=0
-module fn fn.wasm sha256:cea6d167f7ad6449ce2b4fd779a4fd365f981f3f71ff87b6579fe23a554db5a0 1251 kind=1 arity=67
+module meta meta.wasm sha256:03be0329b6e3bf92cd7ab38c34d740c2babebbdf6aa80216442c2e397c64316f 984 kind=0
+module fn fn.wasm sha256:d01fca481be432b7657edccdd4f0e2c9d4b919615a852c3e0b530899f278df07 2059 kind=1 arity=67
 leaf meta 0 "eve.retire/deftype-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,26 +18,33 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
 leaf meta 13 "\x01t"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/deftype-layouts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.core/num-int"
-leaf fn 4 "get"
-leaf fn 5 "vs.core/char-count"
-leaf fn 6 "=="
-leaf fn 7 "first"
-leaf fn 8 "val"
-leaf fn 9 "eve.deftype-proto.serialize/header-name-hash-reader"
-leaf fn 10 "vector?"
-leaf fn 11 "clo-12a65afac7d28720"
-leaf fn 12 "transient"
-leaf fn 13 "reduce"
-leaf fn 14 "persistent!"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "first"
+leaf fn 9 "val"
+leaf fn 10 "eve.deftype-proto.serialize/header-name-hash-reader"
+leaf fn 11 "vs.core/num-int"
+leaf fn 12 "vector?"
+leaf fn 13 "clo-b1bca201d7db6b81"
+leaf fn 14 "transient"
+leaf fn 15 "reduce"
+leaf fn 16 "persistent!"
 inline eve.deftype-proto.serialize/deftype-layout
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long t1] [:tuple]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.retire/deftype-children" ["sio" "off" "t"] [1 :let "layout" [2 :call "eve.deftype-proto.serialize/deftype-layout" [3 :var "sio"] [4 :var "off"] [5 :var "t"]] [6 :if [7 :any "no-axiom vector?"] [8 :any "no-axiom clojure.core/persistent!"] [9 :op "vector" []]]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

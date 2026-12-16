@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/defn-meta-entries
 source src/vs/macros.vs
 span sha256:45ed4162d28582b6806b348bd1d5212349d1e2f433f2f04293b878033015ac0b 1186
-module fn fn.wasm sha256:293bf3145f9601f0ba76edbeb6896b3c8dd4ac6fbf313d90a4aada952c21f63e 3872 kind=1
+module fn fn.wasm sha256:2dfc08d8e4052d243bc3168b2a43b9f0fccc8e224cc5d39ffeb12023e1af5f71 3588 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
@@ -13,11 +13,13 @@ leaf fn 6 "vs.form-runtime/makeVector"
 leaf fn 7 "vs.core/rt-scope-open-mark"
 leaf fn 8 "name"
 leaf fn 9 "values-equal"
-leaf fn 10 "vs.core/rt-kw-text"
-leaf fn 11 "vs.core/prog--namespace--1"
-leaf fn 12 "vs.macros/-form-into"
+leaf fn 10 "vs.reader/keyword-ns"
+leaf fn 11 "vs.macros/-form-into"
 inline vs.macros/-vec0
 inline vs.macros/-vec2
-inline vs.reader/keyword-ns
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/defn-meta-entries" ["pieces"] [1 :loop [["pi" [2 :const 0]] ["acc" [3 :call "vs.macros/-vec0"]]] [4 :if [5 :any "no-axiom <"] [6 :let "m" [7 :call "vs.macros/-fnth" [8 :var "pieces"] [9 :var "pi"]] [10 :let "n" [11 :call "vs.form-runtime/formCount" [12 :var "m"]] [13 :recur [14 :any "no-axiom +"] [15 :loop [["ci" [16 :const 0]] ["a" [17 :var "acc"]]] [18 :if [19 :any "no-axiom <"] [20 :let "k" [21 :call "vs.macros/-fnth" [22 :var "m"] [23 :var "ci"]] [24 :recur [25 :any "no-axiom +"] [26 :call "vs.macros/-form-into" [27 :loop [["j" [28 :const 0]] ["kept" [29 :call "vs.macros/-vec0"]]] [30 :if [31 :any "no-axiom <"] [32 :recur [33 :any "no-axiom +"] [34 :if [35 :let "and__0" [36 :any "no-axiom reader-keyword?"] [37 :if [38 :var "and__0"] [39 :let "and__1" [40 :any "no-axiom ="] [41 :if [42 :var "and__1"] [43 :any "no-axiom ="] [44 :var "and__1"]]] [45 :var "and__0"]]] [46 :var "kept"] [47 :call "vs.macros/-form-into" [48 :var "kept"] [49 :call "vs.macros/-vec2" [50 :call "vs.macros/-fnth" [51 :var "a"] [52 :var "j"]] [53 :call "vs.macros/-fnth" [54 :var "a"] [55 :any "no-axiom +"]]]]]] [56 :var "kept"]]] [57 :call "vs.macros/-vec2" [58 :var "k"] [59 :call "vs.macros/-fnth" [60 :var "m"] [61 :any "no-axiom +"]]]]]] [62 :var "a"]]]]]] [63 :var "acc"]]]]
+cost none :callee 3
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

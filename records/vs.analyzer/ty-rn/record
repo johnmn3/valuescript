@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/ty-rn
+source src/vs/analyzer.vs
+span sha256:a3834d59994cee1ff15e70ca86dc56b53fe6c9a9fb8a7c6c8ebc5be9b8f1a24c 1301
+module fn fn.wasm sha256:ac0645707a140b559eb7a027e1ac83dd47180154006fdf5514107ec234532f2c 4006 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "vs.analyzer/ty-var?"
+leaf fn 2 "get"
+leaf fn 3 "vector?"
+leaf fn 4 "nth"
+leaf fn 5 ":named"
+leaf fn 6 "values-equal"
+leaf fn 7 "count"
+leaf fn 8 "vs.analyzer/ty-rn"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "identity"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 ":fn"
+leaf fn 14 ":any"
+leaf fn 15 ":struct"
+leaf fn 16 ":key"
+leaf fn 17 ":Call"
+leaf fn 18 ":Arith"
+leaf fn 19 ":or"
+leaf fn 20 "vs.analyzer/ty-print"
+leaf fn 21 "vs.analyzer/ty-first-lt"
+leaf fn 22 "make-fn-value"
+leaf fn 23 "vs.analyzer/ty-msort"
+inline vs.analyzer/ty-rn-all
+type 1 [:fn [[:string [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] :string]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-rn" ["t" "ren"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :call "vs.analyzer/ty-var?" [5 :var "t"]] [6 :let "r" [7 :any "no-axiom get"] [8 :if [9 :any "no-axiom nil?"] [10 :var "t"] [11 :var "r"]]] [12 :var "t"]] [13 :if [14 :any "no-axiom vector?"] [15 :let "h" [16 :any "no-axiom nth"] [17 :if [18 :any "no-axiom ="] [19 :let "ps" [20 :any "no-axiom nth"] [21 :any "vector-items"]] [22 :if [23 :any "no-axiom ="] [24 :loop [["i" [25 :const 1]] ["acc" [26 :any "vector-items"]]] [27 :if [28 :any "no-axiom <"] [29 :let "a" [30 :any "no-axiom nth"] [31 :recur [32 :any "no-axiom +"] [33 :any "conj-receiver"]]] [34 :var "acc"]]] [35 :if [36 :let "or__0" [37 :any "no-axiom ="] [38 :if [39 :var "or__0"] [40 :var "or__0"] [41 :let "or__1" [42 :any "no-axiom ="] [43 :if [44 :var "or__1"] [45 :var "or__1"] [46 :let "or__2" [47 :any "no-axiom ="] [48 :if [49 :var "or__2"] [50 :var "or__2"] [51 :any "no-axiom ="]]]]]]] [52 :var "t"] [53 :if [54 :any "no-axiom ="] [55 :call "vs.analyzer/ty-rn-all" [56 :var "t"] [57 :const 2] [58 :var "ren"] [59 :any "vector-items"]] [60 :if [61 :any "no-axiom ="] [62 :let "ms" [63 :call "vs.analyzer/ty-rn-all" [64 :var "t"] [65 :const 1] [66 :var "ren"] [67 :op "vector" []]] [68 :let "srt" [69 :call "vs.analyzer/ty-msort" [70 :loop [["i'1" [71 :const 0]] ["acc'1" [72 :op "vector" []]]] [73 :if [74 :any "no-axiom <"] [75 :recur [76 :any "no-axiom +"] [77 :any "conj-receiver"]] [78 :var "acc'1"]]] [79 :any "op var"]] [80 :loop [["i'2" [81 :const 0]] ["acc'2" [82 :any "vector-items"]]] [83 :if [84 :any "no-axiom <"] [85 :recur [86 :any "no-axiom +"] [87 :op "conj" ["any" "any"] [88 :var "acc'2"] [89 :any "no-axiom nth"]]] [90 :var "acc'2"]]]]] [91 :call "vs.analyzer/ty-rn-all" [92 :var "t"] [93 :const 1] [94 :var "ren"] [95 :any "vector-items"]]]]]]]] [96 :var "t"]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,9 +2,8 @@ vs-record 1
 name java.nio.charset.Charset/forName
 source src/java/nio/charset/Charset.vs
 span sha256:74fdc475f2f8a0b2a934045a0b7112613e3aec952dfcfaee6527a27d105355ba 354
-order 1000000
-module fn fn.wasm sha256:23e1eb12c171350a7954c442976831558e412e713942b0f0f0fb235094c3dc2d 640 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e97687bee3f3ce4ee1b403b2500776365eb9c546299bf059c5b004b9b69a9b8f 891 kind=1 arity=66
+module fn fn.wasm sha256:be11a5e33cf28914b0b00ad9738146456b0c09b043faf0299032bf40331c3ff1 634 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:bf3450b835a7b298f2ff51a829b628c2b958a4b17ff0aa6348773c3aac28e417 885 kind=1 arity=66
 leaf fn 0 "java.nio.charset.UnsupportedCharsetException"
 leaf fn 1 "java.nio.charset.Charset/-canonical"
 leaf fn 2 "\x02:name"
@@ -20,5 +19,9 @@ leaf fn.1 4 "vs.core/rt-kvmap-own"
 leaf fn.1 5 "\x02:vs-type"
 leaf fn.1 6 "java.nio.charset.Charset"
 leaf fn.1 7 "assoc"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t0]] [:Counted [:or :nil t1]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :name] t3] [:Get [:or :nil t0] [:key :vs-type] t4] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t5] [:Join t4 :boolean t6] [:Join t5 :boolean t7]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[[:or :nil t1] t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.nio.charset.Charset/forName" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

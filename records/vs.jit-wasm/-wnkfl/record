@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-wnkfl
 source src/vs/jit_wasm.vs
 span sha256:82b9f4a0c9eca45478529a41defca410652ab50731e72918d75f1375dd8d8e32 338
-module fn fn.wasm sha256:c52f04b98d6c676d110798b4e55e6a4bcccb146d4d68691dd5e8ea265493aec8 1639 kind=1
+module fn fn.wasm sha256:8d374ad7c2430878c1a8f664de3dbd1cb1dee969b56d8d2515b18a8e6cb73963 1664 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
@@ -14,5 +14,10 @@ leaf fn 7 "vs.jit-wasm/-u5-node-key-for-name"
 inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u5-strget
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/-wnkfl" ["node"] [1 :if [2 :call "vs.jit-wasm/-ir-node-block?" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :let "k" [7 :call "vs.jit-wasm/ir-get" [8 :var "node"] [9 :const :other]] [10 :if [11 :let "or__0" [12 :any "no-axiom ="] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :any "no-axiom ="]]] [17 :let "s" [18 :call "vs.jit-wasm/-u5-strget" [19 :call "vs.jit-wasm/ir-get" [20 :var "node"] [21 :const :other]]] [22 :if [23 :any "no-axiom nil?"] [24 :const 0] [25 :call "vs.jit-wasm/-u5-node-key-for-name" [26 :var "s"]]]] [27 :const 0]]] [28 :const 0]] [29 :const 0]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

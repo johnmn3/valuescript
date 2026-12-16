@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/invoke
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ffc883364ec742186cb536598dcf7710c4303565be4221a91edded48a6e7231f 113
-module meta meta.wasm sha256:24514ed15aafe2654dbae913dcf1eba2668a855e96529ef369db8f6125c0eda3 820 kind=0
+module meta meta.wasm sha256:3186807a9affd6b23efb2577772ce3477c5d50c0a69d8a535c94d57cfe019660 808 kind=0
 module fn fn.wasm sha256:5d3c6204cf9ca3e5ee042670e3187c9ff8854f51cccdfb6d1de992721d2cc4d3 512 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:027460bafc58005c66e927bdea6983d3d5e376530b4aa8f1a6bcae58af113e51 474 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:9611a5050dabeb1b35a48c71e45f46569302f362f50a507f846d8a57d337c59e 511 kind=1 arity=67
@@ -17,17 +17,22 @@ leaf meta 6 "\x01invoke"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01f"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01c"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x01c"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/IFn--vs-t--invoke"
 leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn.1 0 "eve.core/-invoke"
 leaf fn.2 0 "eve.core/-invoke"
 leaf fn.3 0 "eve.core/-invoke"
 inline eve.core/-invoke
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [] [:fn [[t0] [:any :call-any]] [[t1 t2] [:any :call-any]] [[t3 t4 t5] [:any :call-any]] [[t6 t7 t8 t9] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.core/invoke" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

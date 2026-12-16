@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/array-chunk
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:a8d51e2d058d425fae3368d6c476b7a2fb95679e0ab400caab6d55a1a6849226 114
-module meta meta.wasm sha256:998a51f22c7200790845742380498bd4a088b32ceca90bb53d27ae9cbc9d4c7e 856 kind=0
+module meta meta.wasm sha256:a31bad11ff6a690abffd0e8804cf796cb960d1a28b42060af86cf37e4b633eec 865 kind=0
 module fn fn.wasm sha256:c7b5e966273c1703f1e92a7e17bc587d46f83ff1efeb5d71b5261f446c02f89a 459 kind=1 arity=66
 leaf meta 0 "eve.core/array-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,10 +17,15 @@ leaf meta 9 "A chunk of host array arr's n values: a vector (what bb's seqs read
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01arr"
 leaf meta 12 "\x01n"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0 t1] [:vec t2]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.core/array-chunk" ["arr" "n"] [1 :any "no-axiom vec"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

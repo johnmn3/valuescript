@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.data/desc-table-byte-size
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:9ba65c3172961c7eee1bdf141d71c1d3b3068a00e0e4798ab97f10d68bfb443e 403
-module meta meta.wasm sha256:81ae9068c2bc39b050e1cd87ca521bc84e151416753077e92721d7997721900e 1066 kind=0
-module fn fn.wasm sha256:6206472173c1c8536ae8aca981cbe41901d84744482423e5d7d9e1cda8c92dd9 952 kind=1 arity=65
+module meta meta.wasm sha256:70f8c5a67a82a9c7fb03c73440125781a7c7e6038f300f63993f3ed049fa8601 1080 kind=0
+module fn fn.wasm sha256:b3c50a18f0f53dfed3ffd331384fd66bee773ea1665b0da6d6ca943b942ba6fa 820 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/desc-table-byte-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,16 +16,21 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The descriptor columns' bytes for n blocks in ONE buffer (a heap/SAB slab carries the COUNT, FLAGS\x0a   and POINTER columns between its bitmap and its data): 12 bytes a block, padded to 16 bytes (the\x0a   data region after it stays 16-aligned)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01total-blocks"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/num-dec"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "vs.core/num-quot"
+leaf fn 1 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-dec"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-mul"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t3] [:Arith :mul t0 :long t2] [:Arith :mul t4 :long t1] [:Arith :quot t3 :long t4]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/desc-table-byte-size" ["total-blocks"] [1 :let "raw" [2 :op "*" ["raw" "raw"] [3 :var "total-blocks"] [4 :const 12]] [5 :op "*" ["raw" "raw"] [6 :op "quot" ["raw" "raw"] [7 :op "+" ["raw" "raw"] [8 :var "raw"] [9 :op "dec" ["raw"] [10 :any "op var"]]] [11 :any "op var"]] [12 :any "op var"]]]]
+cost none :any 10
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

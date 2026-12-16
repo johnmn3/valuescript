@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-door-site!
+source src/vs/jit_wasm.vs
+span sha256:f2d22abe56328d88a98f98bcff2ff1d815f5caa77136fd3699885db033eb5f4b 73
+module fn fn.wasm sha256:2e6460027f6c9cd5000c895504a93bd4c8bcbe8ebc06ebad25f5d5f5fa09bff5 443 kind=1
+leaf fn 0 "vs.jit-wasm/w5-door-typed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "reset!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-door-site!" ["node" "vt" "tp"] [1 :any "op do"]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

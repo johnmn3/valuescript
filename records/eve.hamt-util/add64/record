@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/add64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:0cf510d4c3d60d38fee4140d4bad2c6f04d85edc8ef8da9aea571338e548fc80 199
-module meta meta.wasm sha256:ca904113f69d3154bcb9d334053ff1634c3680e9c5cbb065f2027a6bd4b39112 841 kind=0
-module fn fn.wasm sha256:af184194acfc9fe21b10bbb46f56829c69985c77defcbaef484577d4edd7b7b3 1008 kind=1 arity=66
+module meta meta.wasm sha256:be7ab3206d4e638e333462e0f22404b6737fd6ceb39309a10b6881710d0e6be4 847 kind=0
+module fn fn.wasm sha256:164ed994d1aed006860baa6c8c1c9cfe2667b03a26749eadd1dc47320d513cc7 1016 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/add64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,18 +15,23 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01ah"
 leaf meta 10 "\x01al"
-leaf meta 11 "\x01bh"
-leaf meta 12 "\x01bl"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01bh"
+leaf meta 13 "\x01bl"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "eve.hamt-util/u32-range"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-ge"
 leaf fn 5 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/add64" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "ah" [4 :any "no-axiom clojure.core/nth"] [5 :let "al" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "bh" [10 :any "no-axiom clojure.core/nth"] [11 :let "bl" [12 :any "no-axiom clojure.core/nth"] [13 :let "lo" [14 :any "op + on a non-number"] [15 :let "hi" [16 :any "op + on a non-number"] [17 :any "vector-items"]]]]]]]]]]
+cost none :any 4
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

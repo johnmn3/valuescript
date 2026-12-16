@@ -2,10 +2,10 @@ vs-record 1
 name eve.atom/jlog?
 source vendor/eve/src/eve/atom.cljc
 span sha256:eacd37791d59a667e4756d51287a4c1968569103735dbebed4bdbe3a7033e6da 103
-module meta meta.wasm sha256:d2a9ef66dfa4055e63ff4879a3a582e6c20bd07263ae4a315b2343d5e3a43383 859 kind=0
+module meta meta.wasm sha256:8287081b125d1f24f43a11fd0ea5416e19877cc78e8a2509f030be1e05a188e3 873 kind=0
 module value value.wasm sha256:8fd6914a014d7827e999b56dac9c914b0979d66b2506044c472b0ec33d9150cb 509 kind=2
 module meta.1 meta.1.wasm sha256:809c480ad9221aebc93dc25a50fd073b520875afe0214df060375d2ca4a9617a 680 kind=0
-module fn fn.wasm sha256:a7ebe1fa7e10a804826171a28565be9d326e5b29198e1abfec965efa19b36ded 464 kind=1 arity=65
+module fn fn.wasm sha256:201c97fe7e475f83d753b74fd8afd2c8e977a5911cc2d5629dbbdb452dc6e3ed 547 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The domain is journaled (its commit log, <base>.jlog)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ds"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.atom/jlog?"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -40,7 +41,12 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:journal"
-leaf fn 1 "get"
-leaf fn 2 "some?"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "some?"
+type 1 [:all [t0 t1] [[:Get t0 [:key :journal] t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/jlog?" ["ds"] [1 :any "no-axiom some?"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

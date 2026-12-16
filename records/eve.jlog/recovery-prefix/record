@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/recovery-prefix
 source vendor/eve/src/eve/jlog.cljc
 span sha256:b69d3de53fadaa7dfc039801ea620ad5d5a6be8b1ee6a8c94532f30a88e02c96 1036
-module meta meta.wasm sha256:793930c95c28fc025b391ae76b63a414cd13993b6d0524623dff82deaacd7b84 989 kind=0
-module fn fn.wasm sha256:4c7879b2b4c88a0c1494ec0e0bc225a1e61751fcd803aa08c47fa79ac0ad6be0 1734 kind=1 arity=65
+module meta meta.wasm sha256:f7803bebf9bc7e1b24a922588262dfb3f74bb4bce22663eeb75cc1b904cd9719 1003 kind=0
+module fn fn.wasm sha256:85d8a2283324504d14bed33d8d9c3e60cf59cbd79fc4e4da99eb834b885c8f49 1977 kind=1 arity=65
 leaf meta 0 "eve.jlog/recovery-prefix"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,35 +16,42 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "[anchor & records] \xe2\x80\x94 the newest valid ANCHOR in the ring (read-anchor: a whole run) and the records of the\x0a   consecutive seqs after it (the first missing or invalid seq ends it); nil when no ANCHOR survives."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01log"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-3de36d0c07632f0c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-999dba48757585e7"
 leaf fn 1 "\x02:n"
-leaf fn 2 "get"
-leaf fn 3 "range"
-leaf fn 4 "keep"
-leaf fn 5 "seq"
-leaf fn 6 "first"
-leaf fn 7 "\x02:seq"
-leaf fn 8 "identity"
-leaf fn 9 "clo-87cb70bbf2f8a237"
-leaf fn 10 "reduce"
-leaf fn 11 "\x02:cnt"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "vs.core/num-uint"
-leaf fn 14 "vs.core/num-long"
-leaf fn 15 "transient"
-leaf fn 16 "vs.core/num-bnot"
-leaf fn 17 "\x02:mask"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "eve.jlog/decode-at"
-leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "conj!"
-leaf fn 22 "persistent!"
-leaf fn 23 "cons"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "range"
+leaf fn 5 "keep"
+leaf fn 6 "seq"
+leaf fn 7 "first"
+leaf fn 8 "\x02:seq"
+leaf fn 9 "identity"
+leaf fn 10 "clo-212cdbc9db85ce7e"
+leaf fn 11 "reduce"
+leaf fn 12 "\x02:cnt"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-uint"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "transient"
+leaf fn 17 "vs.core/num-bnot"
+leaf fn 18 "\x02:mask"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "eve.jlog/decode-at"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "vs.core/rt-conj-door"
+leaf fn 23 "vs.core/prog--conj!--2"
+leaf fn 24 "persistent!"
+leaf fn 25 "cons"
 inline eve.int32/i32
 inline eve.jlog/read-record
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34] [[:Arith :add t1 :long t2] [:Arith :add t12 t13 t14] [:Arith :add t15 t16 t17] [:Arith :add t18 t19 t20] [:Arith :add t3 :long t4] [:Arith :add t5 :long t6] [:Arith :add t7 :long t8] [:Arith :add t9 t10 t11] [:Arith :mul :long t2 t10] [:Arith :mul :long t21 t1] [:Arith :mul :long t22 t3] [:Arith :mul :long t23 t5] [:Arith :mul :long t24 t7] [:Arith :mul :long t4 t13] [:Arith :mul :long t6 t16] [:Arith :mul :long t8 t19] [:Get t0 [:key :mask] :long] [:Get t0 [:key :n] :long] [:Get t0 [:key :nonce] t29] [:Get t0 [:key :r] t30] [:Get t25 [:key :data-off] t9] [:Get t25 [:key :n] t21] [:Get t26 [:key :data-off] t12] [:Get t26 [:key :n] t22] [:Get t27 [:key :data-off] t15] [:Get t27 [:key :n] t23] [:Get t28 [:key :data-off] t18] [:Get t28 [:key :n] t24] [:Join [:map :keyword t31] t0 t25] [:Join [:map :keyword t32] t0 t26] [:Join [:map :keyword t33] t0 t27] [:Join [:map :keyword t34] t0 t28] [:Seqable t0 [:tuple :keyword t31]] [:Seqable t0 [:tuple :keyword t32]] [:Seqable t0 [:tuple :keyword t33]] [:Seqable t0 [:tuple :keyword t34]]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/recovery-prefix" ["log"] [1 :let "anchors" [2 :any "no-axiom keep"] [3 :if [4 :any "no-axiom seq"] [5 :let "ref" [6 :let "c__gdf1674827025_4" [7 :any "no-axiom first"] [8 :let "r__gdf1674827025_4" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf1674827025_4"]]]] [14 :let "a" [15 :any "no-axiom reduce"] [16 :any "no-axiom cons"]]] [17 :const nil]]]]
+cost none :any 2
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

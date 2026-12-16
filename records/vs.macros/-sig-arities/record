@@ -17,5 +17,9 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-sig-arities" ["sig"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "sig"]] [4 :let "ars" [5 :call "vs.macros/-make-vector" [6 :loop [["j" [7 :const 1]] ["a" [8 :call "vs.macros/-acc0"]]] [9 :if [10 :any "no-axiom <"] [11 :let "p" [12 :call "vs.macros/-fnth" [13 :var "sig"] [14 :var "j"]] [15 :recur [16 :any "no-axiom +"] [17 :if [18 :call "vs.form-runtime/isVector" [19 :var "p"]] [20 :call "vs.macros/-acc-push" [21 :var "a"] [22 :var "p"]] [23 :var "a"]]]] [24 :var "a"]]]] [25 :let "k" [26 :call "vs.form-runtime/formCount" [27 :var "ars"]] [28 :let "bad" [29 :loop [["i" [30 :const 0]]] [31 :if [32 :any "no-axiom <"] [33 :let "p'1" [34 :call "vs.macros/-fnth" [35 :var "ars"] [36 :var "i"]] [37 :let "m" [38 :call "vs.form-runtime/formCount" [39 :var "p'1"]] [40 :if [41 :let "or__0" [42 :loop [["e" [43 :const 0]]] [44 :if [45 :any "no-axiom <"] [46 :let "x" [47 :call "vs.macros/-fnth" [48 :var "p'1"] [49 :var "e"]] [50 :if [51 :let "and__0" [52 :any "no-axiom reader-symbol?"] [53 :if [54 :var "and__0"] [55 :call "vs.macros/-val-eq" [56 :any "no-axiom reader-symbol-name"] [57 :const :other]] [58 :var "and__0"]]] [59 :const :other] [60 :recur [61 :any "no-axiom +"]]]] [62 :const :other]]] [63 :if [64 :var "or__0"] [65 :var "or__0"] [66 :loop [["q" [67 :const 0]]] [68 :if [69 :any "no-axiom <"] [70 :if [71 :any "no-axiom ="] [72 :const :other] [73 :recur [74 :any "no-axiom +"]]] [75 :const :other]]]]] [76 :const :other] [77 :recur [78 :any "no-axiom +"]]]]] [79 :const :other]]] [80 :if [81 :var "bad"] [82 :const nil] [83 :var "ars"]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

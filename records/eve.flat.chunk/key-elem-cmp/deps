@@ -20,7 +20,6 @@ eve.flat.chunk/seq-parts
 eve.flat.chunk/sym-cmp
 eve.flat.chunk/tag-at
 eve.flat.chunk/width-of
-get
 not
 string?
 vs.core/num-add
@@ -34,10 +33,13 @@ vs.core/num-mul
 vs.core/num-neg?
 vs.core/num-pos?
 vs.core/num-sub
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
 vs.core/rt-field
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/case-core
 vs.macros/cond-core

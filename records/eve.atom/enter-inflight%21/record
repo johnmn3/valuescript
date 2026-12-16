@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/enter-inflight!
 source vendor/eve/src/eve/atom.cljc
 span sha256:d83b99fc14752a211a0a0df5acfdb1214e1e763bbfd8502268c45d93fadf122a 515
-module meta meta.wasm sha256:66efb1b2a9d4bbda2bdc7214d3a278021bd8bbe5321045164841094ee4a1a62b 1003 kind=0
-module fn fn.wasm sha256:41ce893b98f487b447ef596f29c4be354b095ca77c80a019e326e5f1d809bd22 2916 kind=1 arity=65
+module meta meta.wasm sha256:e9abc4caa4edb407b7e986c11e96fc3b45647816b04916632cbf038a677957a7 1017 kind=0
+module fn fn.wasm sha256:45d786393188ca68947335ddc460f3c1c15d208b9587ea81ea87156fe0e09cbd 2842 kind=1 arity=65
 leaf meta 0 "eve.atom/enter-inflight!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,11 +16,12 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Lock-free host: count this write in, yielding to a held domain. The\x0a   count never goes negative; a negative old value is a corrupt domain and\x0a   is reported, never spun on."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.mem/IMemRegion--vs-t--add-i32!"
@@ -35,35 +36,39 @@ leaf fn 10 "\x02:op"
 leaf fn 11 "\x02:enter"
 leaf fn 12 "\x02:inflight-before"
 leaf fn 13 "\x02:hold"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "ex-info"
-leaf fn 16 "throw-error"
-leaf fn 17 "vs.core/num-zero?"
-leaf fn 18 "eve.mem/IMemRegion--vs-t--sub-i32!"
-leaf fn 19 "System/currentTimeMillis"
-leaf fn 20 "vs.core/num-sub"
-leaf fn 21 "eve.atom/HOLD_JOINING"
-leaf fn 22 "=="
-leaf fn 23 "eve.atom/HOLD_RECOVERING"
-leaf fn 24 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
-leaf fn 25 "vs.core/num-gt"
-leaf fn 26 "vs.core/num-dec"
-leaf fn 27 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
-leaf fn 28 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf fn 29 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf fn 30 "vs.core/num-mul"
-leaf fn 31 "vs.core/num-add"
-leaf fn 32 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
-leaf fn 33 "vs.core/rt-lng-bits"
-leaf fn 34 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 35 "vs.core/rt-ptc-fn"
-leaf fn 36 "apply"
-leaf fn 37 "Thread/sleep"
-leaf fn 38 "vs.core/num-inc"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/num-zero?"
+leaf fn 19 "eve.mem/IMemRegion--vs-t--sub-i32!"
+leaf fn 20 "System/currentTimeMillis"
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "eve.atom/HOLD_JOINING"
+leaf fn 23 "=="
+leaf fn 24 "eve.atom/HOLD_RECOVERING"
+leaf fn 25 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 26 "vs.core/num-gt"
+leaf fn 27 "vs.core/num-dec"
+leaf fn 28 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 29 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 30 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 31 "vs.core/num-mul"
+leaf fn 32 "vs.core/num-add"
+leaf fn 33 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 34 "vs.core/rt-lng-bits"
+leaf fn 35 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 36 "vs.core/rt-ptc-fn"
+leaf fn 37 "apply"
+leaf fn 38 "Thread/sleep"
 inline eve.atom/inflight-corrupt!
 inline eve.atom/wait-hold-clear!
 inline eve.mem/-add-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-sub-i32!
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/enter-inflight!" ["root-r"] [1 :loop [] [2 :any "op do"]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

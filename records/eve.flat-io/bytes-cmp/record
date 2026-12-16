@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/bytes-cmp
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:cb2a6998e1246c9e9ced37723e4a7ccaaa91dac571aef6cbd843eabca7f93b6d 416
-module meta meta.wasm sha256:66012c5f11537fa1b978fa8e011330902d88198814db1c185045d3200730d6dc 1002 kind=0
-module fn fn.wasm sha256:193fd996587bb87d1def8003f23a3db3341545e3476c2bac58f800beee5b1c65 3918 kind=1 arity=70
+module meta meta.wasm sha256:bac6ede227e241aa12b7f189f305b4e8adb0322400cce5c2c79dd300de662c6b 996 kind=0
+module fn fn.wasm sha256:a83abc77c72b733bcd3b3321e65100a19ca699ac3598b72619d58614e9f25499 5181 kind=1 arity=70
 leaf meta 0 "eve.flat-io/bytes-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,23 +21,27 @@ leaf meta 13 "\x01n"
 leaf meta 14 "\x01bs"
 leaf meta 15 "\x01boff"
 leaf meta 16 "\x01bn"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "binary-ubyte"
-leaf fn 4 "binary?"
-leaf fn 5 "aget"
-leaf fn 6 "vs.core/rt-long-of"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/num-gt"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "vs.core/num-double"
-leaf fn 11 "vs.core/num-bnot"
+leaf fn 2 "binary-ubyte"
+leaf fn 3 "binary?"
+leaf fn 4 "aget"
+leaf fn 5 "vs.core/rt-long-of"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "vs.core/num-bnot"
 inline eve.flat-io/hb
 inline eve.flat-io/u8
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t1 :long :long] [:Arith :add t4 :long :long] [:Join t2 t5 t6]] [:fn [[t0 t1 t2 t3 t4 t5] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/bytes-cmp" ["c" "off" "n" "bs" "boff" "bn"] [1 :let "m" [2 :if [3 :op "<" ["raw" "raw"] [4 :var "n"] [5 :var "bn"]] [6 :var "n"] [7 :var "bn"]] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :var "m"]] [14 :let "x" [15 :call "eve.flat-io/u8" [16 :var "c"] [17 :op "+" ["box" "box"] [18 :var "off"] [19 :var "i"]]] [20 :let "y" [21 :call "eve.flat-io/hb" [22 :var "bs"] [23 :op "+" ["box" "box"] [24 :var "boff"] [25 :var "i"]]] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "x"] [29 :var "y"]] [30 :const -1] [31 :if [32 :op ">" ["raw" "raw"] [33 :var "x"] [34 :var "y"]] [35 :const 1] [36 :recur [37 :op "inc" ["raw"] [38 :var "i"]]]]]]] [39 :if [40 :op "<" ["raw" "raw"] [41 :var "n"] [42 :var "bn"]] [43 :const -1] [44 :if [45 :op ">" ["raw" "raw"] [46 :var "n"] [47 :var "bn"]] [48 :const 1] [49 :const 0]]]]]]]
+cost none :no-axiom 17
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,37 +2,34 @@ vs-record 1
 name vs.core/prog-h-ea-aget
 source src/vs/core.vs
 span sha256:73ed6a8c989fb480615031b114f31999420658ee8f60dd0aecddd37251fdcdb0 451
-module fn fn.wasm sha256:0a3df733b923687c5c7e5e176d4d92da43ef1d11d99b6cd17b3cd1242422a03f 1858 kind=1
-leaf fn 0 "vs.core/rt-int32?"
-leaf fn 1 "vs.core/rt-num?"
-leaf fn 2 "vs.core/num-long"
-leaf fn 3 "greater-than"
-leaf fn 4 "java.lang.ArithmeticException"
-leaf fn 5 "integer overflow"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/prog-h-cast-error"
-leaf fn 9 "vs.core/rt-epoch-pin"
-leaf fn 10 "vs.core/rt-atom-peek"
-leaf fn 11 "n"
-leaf fn 12 "vs.core/rt-atom-meta-get"
-leaf fn 13 "greater-or-equal"
-leaf fn 14 "vs.core/rt-epoch-unpin"
-leaf fn 15 "java.lang.ArrayIndexOutOfBoundsException"
-leaf fn 16 "Index "
-leaf fn 17 "vs.core/rt-str1"
-leaf fn 18 "vs.core/rt-scat"
-leaf fn 19 " out of bounds for length "
-leaf fn 20 "vs.core/rt-map?"
-leaf fn 21 "vs.core/rt-coll-map-has?"
-leaf fn 22 "vs.core/rt-nil"
-leaf fn 23 "vs.core/-c2-get3"
-leaf fn 24 "\x02:vs--ea-b"
-leaf fn 25 "vs.core/rt-aget1"
-leaf fn 26 "vs.core/prog-h-ea-held"
+module fn fn.wasm sha256:24f220d246e3e004e1063c0084e79d4dae5f1e310023db67ea2a8758efea1e32 1367 kind=1
+leaf fn 0 "vs.core/prog-h-int-cast"
+leaf fn 1 "vs.core/rt-epoch-pin"
+leaf fn 2 "vs.core/rt-atom-peek"
+leaf fn 3 "n"
+leaf fn 4 "vs.core/rt-atom-meta-get"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "vs.core/rt-epoch-unpin"
+leaf fn 7 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 8 "Index "
+leaf fn 9 "vs.core/rt-str1"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 " out of bounds for length "
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/rt-map?"
+leaf fn 15 "vs.core/rt-coll-map-has?"
+leaf fn 16 "vs.core/rt-nil"
+leaf fn 17 "vs.core/-c2-get3"
+leaf fn 18 "\x02:vs--ea-b"
+leaf fn 19 "vs.core/rt-aget1"
+leaf fn 20 "vs.core/prog-h-ea-held"
 inline vs.core/prog-h-aioobe
 inline vs.core/prog-h-ea-at
 inline vs.core/prog-h-ea-n
-inline vs.core/prog-h-int-cast
+type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t1 t2] [:Join t1 :long [:any [:no-summary "vs.core/rt-struct-shape"]]] [:Join t2 t1 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-ea-aget" ["h" "k"] [1 :let "i" [2 :any "no-axiom vs.core/prog-h-int-cast"] [3 :let "e" [4 :any "no-axiom vs.core/rt-epoch-pin"] [5 :let "root" [6 :any "no-axiom vs.core/rt-atom-peek"] [7 :let "n" [8 :any "no-axiom vs.core/prog-h-ea-n"] [9 :if [10 :if [11 :any "no-axiom <"] [12 :const :other] [13 :any "no-axiom >="]] [14 :any "op do"] [15 :let "v" [16 :any "no-axiom vs.core/prog-h-ea-at"] [17 :any "op do"]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

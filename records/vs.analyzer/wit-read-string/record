@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-read-string
 source src/vs/analyzer.vs
 span sha256:52ec7611ed93f682dbf341e54137caec69b7f1cc2d680b6f7f4ddc5ed7f39882 780
-module fn fn.wasm sha256:310cf91ea13dc71439ddf968655347c2836c57604a655c59f2fb262cf2d19cf3 2374 kind=1
+module fn fn.wasm sha256:b27492feca2bac9941f51275e02203f2f5f422498c329b93dfe5dc77dade60ac 2563 kind=1
 leaf fn 0 "length"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 ""
@@ -15,7 +15,15 @@ leaf fn 8 "slice"
 leaf fn 9 "str"
 leaf fn 10 "vs.analyzer/reader-accum-new"
 leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-double"
 inline vs.analyzer/accumulator-4
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t4] [:Arith :add t3 :long t5]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+typed 0 any,long,any,long>any fn$t0
+typed 1 any,double,any,double>any fn$t1
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/wit-read-string" ["src" "i" "line" "col"] [1 :let "n" [2 :any "op interop-prop"] [3 :loop [["i'1" [4 :any "no-axiom +"]] ["line'1" [5 :var "line"]] ["col'1" [6 :any "no-axiom +"]] ["s" [7 :const :other]]] [8 :if [9 :let "and__0" [10 :any "no-axiom <"] [11 :if [12 :var "and__0"] [13 :any "no-axiom not"] [14 :var "and__0"]]] [15 :if [16 :let "and__0'1" [17 :any "no-axiom ="] [18 :if [19 :var "and__0'1"] [20 :any "no-axiom <"] [21 :var "and__0'1"]]] [22 :let "s1" [23 :call "vs.analyzer/wit-step-char" [24 :var "src"] [25 :var "i'1"] [26 :var "line'1"] [27 :var "col'1"]] [28 :let "s2" [29 :call "vs.analyzer/wit-step-char" [30 :var "src"] [31 :any "no-axiom form-nth"] [32 :any "no-axiom form-nth"] [33 :any "no-axiom form-nth"]] [34 :recur [35 :any "no-axiom form-nth"] [36 :any "no-axiom form-nth"] [37 :any "no-axiom form-nth"] [38 :any "no-axiom str"]]]] [39 :let "s1'1" [40 :call "vs.analyzer/wit-step-char" [41 :var "src"] [42 :var "i'1"] [43 :var "line'1"] [44 :var "col'1"]] [45 :recur [46 :any "no-axiom form-nth"] [47 :any "no-axiom form-nth"] [48 :any "no-axiom form-nth"] [49 :any "no-axiom str"]]]] [50 :if [51 :any "no-axiom <"] [52 :call "vs.analyzer/accumulator-4" [53 :any "no-axiom +"] [54 :var "line'1"] [55 :any "no-axiom +"] [56 :var "s"]] [57 :call "vs.analyzer/accumulator-4" [58 :var "i'1"] [59 :var "line'1"] [60 :var "col'1"] [61 :var "s"]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,31 @@
+vs-record 1
+name vs.cost.infer/row-at
+source src/vs/cost/infer.vs
+span sha256:99590d6e73242d3453b7a526800aa78c4d555cc1770c06cf4f654916c2f98334 130
+module fn fn.wasm sha256:042fdeab12671c1fc64ee3a1e180bb6c7327ccd244b214faac55ff344b39f65c 869 kind=1
+leaf fn 0 "first"
+leaf fn 1 "\x02:res"
+leaf fn 2 "get"
+leaf fn 3 "\x02:c"
+leaf fn 4 "str"
+leaf fn 5 "vs.cost.infer/scope-terms"
+leaf fn 6 "vs.cost.infer/v-cat"
+leaf fn 7 "\x02:rows"
+leaf fn 8 "\x02:rule"
+leaf fn 9 "\x02:node"
+leaf fn 10 "\x02:lhs"
+leaf fn 11 "\x02:rhs"
+leaf fn 12 "vs.cost.infer/v-of"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "conj"
+leaf fn 15 "\x02:sol"
+leaf fn 16 "vs.cost.infer/total"
+leaf fn 17 "vs.cost.infer/lf-max"
+leaf fn 18 "assoc"
+inline vs.cost.infer/add
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59] [[:Arith :quot :long t6 t7] [:Arith :quot :long t8 t9] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t12] t13] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t14] t15] [:Arith :quot [:or :nil t12] [:or :nil t12] t16] [:Arith :quot [:or :nil t14] [:or :nil t14] t17] [:Arith :quot t6 t6 t10] [:Arith :quot t8 t8 t11] [:Arith :rem [:or :nil t12] [:any [:no-summary "second"]] t20] [:Arith :rem [:or :nil t14] [:any [:no-summary "second"]] t21] [:Arith :rem t6 :long t18] [:Arith :rem t8 :long t19] [:Assoc t22 :string [:any [:no-summary "vs.core/rt-kvmap-own"]] t23] [:Conj t24 t25 t26] [:Conj t27 [:any [:no-summary "vs.core/rt-kvmap-own"]] t28] [:Counted t2] [:Get t0 [:key :axioms] t42] [:Get t0 [:key :boxed] t44] [:Get t0 [:key :heap] t45] [:Get t0 [:key :params] t46] [:Get t0 [:key :raws] t47] [:Get t0 [:key :res] t34] [:Get t0 [:key :self] t48] [:Get t22 :nil [:named {:coef [:any [:no-summary "vs.core/rt-kvmap-own"]] :const [:tuple :long :long]}]] [:Get t22 :string [:or :nil t29]] [:Get t29 [:key :coef] [:or :nil t37]] [:Get t29 [:key :const] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:Get t3 [:key :rows] t27] [:Get t3 [:key :sol] t22] [:Get t30 t31 t32] [:Get t30 t33 [:or :nil t6]] [:Get t34 [:key :A] t33] [:Get t34 [:key :B] t31] [:Get t34 [:key :c] [:or :nil t25]] [:Get t35 [:key :answers] t36] [:Get t35 [:key :holds] t40] [:Get t38 [:key :fresh] t39] [:Get t38 [:key :holds] t41] [:Get t42 [:tuple :nil :nil] t35] [:Get t42 [:tuple :none :none] t43] [:Get t42 [:tuple :string [:tuple]] t30] [:Join :boolean t39 t50] [:Join :boolean t45 t49] [:Join [:tuple :long :long] t51 t52] [:Join [:tuple :long :long] t53 t54] [:Join [:tuple t10 t7] [:tuple t16 t13] t51] [:Join [:tuple t11 t9] [:tuple t17 t15] t53] [:Join [:tuple] t26 t24] [:Join t43 :nil t38] [:Seqable t1 t58] [:Seqable t2 t25] [:Seqable t24 :nil] [:Seqable t32 [:or :nil t8]] [:Seqable t44 t55] [:Seqable t46 t56] [:Seqable t47 t57] [:Seqable t5 t59] [:Seqable t6 t12] [:Seqable t8 t14]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:arity "assoc" 5]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/row-at" ["ctx" "sh" "n" "st" "rule" "rhs"] [1 :call "vs.cost.infer/add" [2 :var "st"] [3 :var "rule"] [4 :any "no-axiom first"] [5 :any "no-axiom str"] [6 :call "vs.cost.infer/v-cat" [7 :var "rhs"] [8 :call "vs.cost.infer/scope-terms" [9 :var "ctx"] [10 :var "sh"] [11 :var "n"]]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

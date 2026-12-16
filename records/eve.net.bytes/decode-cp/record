@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/decode-cp
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:b40b17a61ed2abffbd0cff9c45cba017037a41ff6ac41025e5daf216d3403ad2 430
-module meta meta.wasm sha256:039e92b589c1ed860f1da38e0893ac261750fce81dda7e8eafb15dc7e753e17b 854 kind=0
-module fn fn.wasm sha256:c435b5b0f0470a21e7a3f4eb5079bdf595b6da97c00b8aec981550251e22dd7d 1703 kind=1 arity=66
+module meta meta.wasm sha256:62f90d193f5993b26b84407957aa1ea37d65f6e6ef6031d2c3621ce6bca99439 863 kind=0
+module fn fn.wasm sha256:518ecbf53a6ef84a1f6b25f75fbd1f27fe1650646d556bbfcb58bdf272c6388c 1804 kind=1 arity=66
 leaf meta 0 "eve.net.bytes/decode-cp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "[code point, byte count] of the UTF-8 sequence at i of binary b"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
 leaf meta 12 "\x01i"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -31,13 +32,19 @@ leaf fn 6 "zipmap"
 leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
 leaf fn 9 "\x02:ubyte"
-leaf fn 10 "get"
-leaf fn 11 "identity"
-leaf fn 12 "clo-961950b053c028d1"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "vs.core/num-mod"
-leaf fn 16 "vs.core/num-mul"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "vs.core/prog--get--2"
+leaf fn 12 "identity"
+leaf fn 13 "clo-961950b053c028d1"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.core/num-mod"
+leaf fn 18 "vs.core/num-mul"
 inline eve.net.bytes/ub
+type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/decode-cp" ["b" "i"] [1 :let "ub" [2 :call "eve.net.bytes/ub"] [3 :let "u" [4 :fn []] [5 :let "c" [6 :any "op call"] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "c"] [10 :const 128]] [11 :any "vector-items"] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "c"] [15 :const 224]] [16 :any "vector-items"] [17 :if [18 :op "<" ["raw" "raw"] [19 :var "c"] [20 :const 240]] [21 :any "vector-items"] [22 :any "vector-items"]]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

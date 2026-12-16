@@ -2,7 +2,7 @@ vs-record 1
 name clo-c68de349df5dc7b5
 source vendor/eve/src/eve/atom.cljc
 span sha256:f4af8535cd599d3f491bd7ca4eebee18e827d3ba8f23962fc58adee400473717 1069
-module clo-c68de349df5dc7b5 clo-c68de349df5dc7b5.wasm sha256:674db3141159aab8f366ad5e722a18f70549f6b965e2eb35c7ecdea066e26742 1361 kind=1 cid=clo-c68de349df5dc7b5 capc=2 argc=0 arity=66
+module clo-c68de349df5dc7b5 clo-c68de349df5dc7b5.wasm sha256:439270a6060876647109b529e54ad5013ca87048e03a2c185dddcd2a1a0897cd 1268 kind=1 cid=clo-c68de349df5dc7b5 capc=2 argc=0 arity=66
 leaf clo-c68de349df5dc7b5 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf clo-c68de349df5dc7b5 1 "lookup-value"
 leaf clo-c68de349df5dc7b5 2 "eve.mem/IMemRegion--vs-t--load-i32"
@@ -14,12 +14,11 @@ leaf clo-c68de349df5dc7b5 7 "identity"
 leaf clo-c68de349df5dc7b5 8 "\x02:op"
 leaf clo-c68de349df5dc7b5 9 "\x02:hold"
 leaf clo-c68de349df5dc7b5 10 "\x02:inflight-before"
-leaf clo-c68de349df5dc7b5 11 "vs.core/rt-kvmap-own"
-leaf clo-c68de349df5dc7b5 12 "ex-info"
-leaf clo-c68de349df5dc7b5 13 "throw-error"
-leaf clo-c68de349df5dc7b5 14 "vs.core/num-gt"
-leaf clo-c68de349df5dc7b5 15 "Thread/sleep"
-leaf clo-c68de349df5dc7b5 16 "vs.core/rt-lng-bits"
-leaf clo-c68de349df5dc7b5 17 "vs.core/num-inc"
+leaf clo-c68de349df5dc7b5 11 "vs.core/rt-vec-lit"
+leaf clo-c68de349df5dc7b5 12 "vs.core/rt-kvmap-own"
+leaf clo-c68de349df5dc7b5 13 "ex-info"
+leaf clo-c68de349df5dc7b5 14 "throw-error"
+leaf clo-c68de349df5dc7b5 15 "vs.core/num-gt"
+leaf clo-c68de349df5dc7b5 16 "Thread/sleep"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

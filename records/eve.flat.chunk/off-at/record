@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/off-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5007e88a0f32f4e3a52d961158e488ce251f5acbb250ab7e6cfbced21bcf2b65 79
-module meta meta.wasm sha256:bbf4203e7bb104d34745908de57b30d8599d008f348509e96a45c7a46ff3a297 930 kind=0
-module fn fn.wasm sha256:c03a7273f41a60f642e00eb2b4b2d238dc4eca88bbea70dfa079813f073eeb06 5183 kind=1 arity=67
+module meta meta.wasm sha256:1b61b382ab188a70e83ef6973c256616d0da5f6ef21e67bb562af2716a10198c 924 kind=0
+module fn fn.wasm sha256:35f8c4c0136dd6292fa1a1a4b39d91ccc4d3596af25cc8f5f2714c96f4780569 4481 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/off-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,11 +27,12 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-bnot"
-leaf fn 3 "vs.core/num-inc"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-ulong"
-leaf fn 6 "vs.core/num-long"
+leaf fn 3 "vs.core/num-long"
 inline eve.flat-io/u16
 inline eve.flat-io/u32
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/off-at" ["b" "i" "wide?"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

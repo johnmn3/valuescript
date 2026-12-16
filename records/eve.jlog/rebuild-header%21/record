@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/rebuild-header!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:df8c9de30503478d9b22f2552258ef12a1f0f981ef9fa2482a279e7fd7ab559f 694
-module meta meta.wasm sha256:28549556d89ffc68a954734228cb945be0d832f56a38e112924af833d2058349 1087 kind=0
-module fn fn.wasm sha256:9a8f535b296431ae238f1761f3f6d1cca329a19287b7558f91a59dc1faf17b2d 3988 kind=1 arity=66
+module meta meta.wasm sha256:9c2a7d3a3fba474c9025da5082d515ff0ea45da6878da2b324643a06b05ed7ef 1096 kind=0
+module fn fn.wasm sha256:95f8dbf0b97c00bfd0c3a0079a8a5f9e3281a355da4f8c4a8b7e7a00a1c41bc7 6288 kind=1 arity=66
 leaf meta 0 "eve.jlog/rebuild-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,33 +17,34 @@ leaf meta 9 "Lay the reservation state down at NEXT (the seq after the recovered
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01log"
 leaf meta 12 "\x01next"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
-leaf fn 1 "get"
-leaf fn 2 "\x02:mask"
-leaf fn 3 "\x02:n"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "seq?"
-leaf fn 7 "seq-to-map-for-destructuring"
-leaf fn 8 "eve.jlog/STATE_BASE"
-leaf fn 9 "lookup-value"
-leaf fn 10 "vs.core/num-mul"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:mask"
+leaf fn 4 "\x02:n"
+leaf fn 5 "seq?"
+leaf fn 6 "seq-to-map-for-destructuring"
+leaf fn 7 "eve.jlog/STATE_BASE"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "vs.core/num-bnot"
-leaf fn 14 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 15 "vs.core/rt-ptc-call3"
-leaf fn 16 "\x02:s"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "eve.jlog/STRIPE_BASE"
-leaf fn 19 "eve.jlog/STRIPE_STRIDE"
-leaf fn 20 "eve.jlog/H_DURABLE"
-leaf fn 21 "\x02:data-off"
-leaf fn 22 "eve.mem/sync-region!"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 14 "vs.core/rt-ptc-call3"
+leaf fn 15 "\x02:s"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "eve.jlog/STRIPE_BASE"
+leaf fn 18 "eve.jlog/STRIPE_STRIDE"
+leaf fn 19 "eve.jlog/H_DURABLE"
+leaf fn 20 "\x02:data-off"
+leaf fn 21 "eve.mem/sync-region!"
+leaf fn 22 "vs.core/num-sub"
 leaf fn 23 "vs.core/num-uint"
 leaf fn 24 "vs.core/num-long"
 inline eve.int32/i32
@@ -51,5 +52,9 @@ inline eve.jlog/sowner-off
 inline eve.jlog/sstate-off
 inline eve.jlog/tail-off
 inline eve.mem/-store-i32!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Arith :add :long t2 t3] [:Arith :add t1 :long t8] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :mul :long t10 t6] [:Arith :mul :long t5 t2] [:Arith :mul :long t7 t11] [:Arith :mul :long t9 t4] [:Arith :sub :long t1 :long] [:Get t0 [:key :data-off] t15] [:Get t0 [:key :mask] :long] [:Get t0 [:key :n] t16] [:Get t0 [:key :r] [:or :nil t17]] [:Get t12 [:key :n] t9] [:Get t13 [:key :n] t10] [:Get t13 [:key :s] t14] [:Join [:map :keyword t18] t0 t12] [:Join [:map :keyword t19] t0 t13] [:Seqable t0 [:tuple :keyword t18]] [:Seqable t0 [:tuple :keyword t19]]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/rebuild-header!" ["log" "next"] [1 :let "r" [2 :let "r__gdf1014594874_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1014594874_0"]]] [8 :let "mask" [9 :let "r__gdf1014594874_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1014594874_1"]]] [15 :any "op do"]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

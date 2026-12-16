@@ -2,8 +2,8 @@ vs-record 1
 name eve.bin/line-at
 source vendor/eve/src/eve/bin.cljc
 span sha256:22b5a8b5cbc3ff36b4412f4330fad47ae189ade5a167574c73f46405676cb98a 210
-module meta meta.wasm sha256:a6b54980188f75f905c47b5a75e1d6ebca2bd6d3999a2aa36d5f8fbef05444f0 996 kind=0
-module fn fn.wasm sha256:f3e4a42238627e16ff32a6eb27beee6527f3914759b69052471fbf4734b43ef2 2354 kind=1 arity=67
+module meta meta.wasm sha256:7fda917ab63969edec862fa011549a3ab8bd7c1b59ad716304f12b6951f3fee7 1010 kind=0
+module fn fn.wasm sha256:2603ae6a24180032720652a54b117ca44c9c088d6cc0eb88823b72d935857c15 2260 kind=1 arity=67
 leaf meta 0 "eve.bin/line-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,23 +22,28 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01s"
 leaf meta 17 "\x01e"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:c"
 leaf fn 3 "vs.core/rt-field"
 leaf fn 4 "\x02:sio"
 leaf fn 5 "\x02:blk"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "\x02:pin"
-leaf fn 9 "eve.bin/Bin--vs-shape"
-leaf fn 10 "lookup-value"
-leaf fn 11 "vs.core/rt-struct-alloc-t"
-leaf fn 12 "vs.core/rt-struct-set-mut"
+leaf fn 6 "\x02:pin"
+leaf fn 7 "eve.bin/Bin--vs-shape"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/rt-struct-alloc-t"
+leaf fn 10 "vs.core/rt-struct-set-mut"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-sub"
 inline eve.bin/Bin--vs-new
+type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t2 t1 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/line-at" ["b" "s" "e"] [1 :call "eve.bin/Bin--vs-new" [2 :any "no-axiom vs.core/rt-field"] [3 :any "no-axiom vs.core/rt-field"] [4 :any "no-axiom vs.core/rt-field"] [5 :var "s"] [6 :op "-" ["box" "box"] [7 :var "e"] [8 :var "s"]] [9 :any "no-axiom vs.core/rt-field"]]]
+cost none :any 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ptc_fill
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c017f60b3e9f555545bf1489277ecb2a6c7be291fcf00f5f905dbd4d744cf539 1747
-module kbody k1.body sha256:7abf9eb682b091803f5ec657644e7d0220de45dd50e8eda3f0e127602da5a15e 347 mode=k1
+module kbody k1.body sha256:7ecb716bd593c7bf243b23cd84f033d4b3b2c7b5ea4063776eb87f35c138de56 347 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

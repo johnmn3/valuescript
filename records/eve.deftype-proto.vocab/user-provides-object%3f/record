@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/user-provides-object?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:9a0043289a2be34bdb3203e0fbd97bc4290e84f30221904f304727007c0b7831 123
-module meta meta.wasm sha256:699c61bac9e0aa2ef2ac238ef343f39d65236c3be3d3f6030e4a2ef4a9b72bff 777 kind=0
-module fn fn.wasm sha256:64b7c4574898f27a1cbe699728201c7a97771c5219ff742756cfd60c805c43e1 522 kind=1 arity=65
+module meta meta.wasm sha256:a462db17eaa041c8751e9463eb586bf6cfcfe4dfc19a90a6462c56f7209f49ec 794 kind=0
+module fn fn.wasm sha256:fcf41e7db83820cebe118ffeaca5eca34ea914125bc2d22d31b7879c585bc2c7 536 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/user-provides-object?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,10 +14,15 @@ leaf meta 6 "\x01user-provides-object?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01parsed-protos"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-58f7e6e0d609e67d"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e69e5fb9df7c7ce2"
 leaf fn 1 "some"
+type 1 [:all [t0 t1 t2] [[:Get t1 [:key :protocol] t2] [:Seqable t0 t1]] [:fn [[t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/user-provides-object?" ["parsed-protos"] [1 :any "no-axiom some"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

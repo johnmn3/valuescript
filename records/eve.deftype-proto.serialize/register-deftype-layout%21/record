@@ -2,9 +2,9 @@ vs-record 1
 name eve.deftype-proto.serialize/register-deftype-layout!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:0ff6287c82d8766b8f0b41c0712c400e263b60193886c38999e35139d0c51388 649
-module meta meta.wasm sha256:167a5e3d05a8322b52ec5db14459f32f4122051e7fed4d515768e92cc478c4d2 1104 kind=0
-module fn fn.wasm sha256:7c53db8d7629f4deef9729067a4ed8e91ed1bb493adb8ceb75791c2c1e96d3c3 628 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:8ab52d9f0cfa09fcf2d493f770a9bc52a2550137ba0a142f7c5ab41ca5464b43 979 kind=1 arity=68
+module meta meta.wasm sha256:71f317c078b1d2215ce9c31faecd1d76a50efae4a99f27080c5b439eec3aa7d3 1096 kind=0
+module fn fn.wasm sha256:d75af1d704fbd72a80810fe5fb1f70b4c5c0d4556985b3dbc79fccc3798e446b 644 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:70d65713e702555be06b1967b3bff2e5d8242da00bb04b446e6b38dc40926576 987 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.serialize/register-deftype-layout!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,11 +19,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01type-id"
 leaf meta 12 "\x01name-hash"
 leaf meta 13 "\x01fields"
-leaf meta 14 "\x01total-size"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x01total-size"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/deftype-layouts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "assoc-in"
@@ -40,5 +41,9 @@ leaf fn.1 7 "vs.core/prog-h-state-swap-stmt4"
 leaf fn.1 8 "eve.deftype-proto.serialize/deftype-sizes"
 leaf fn.1 9 "vs.core/num-long"
 leaf fn.1 10 "swap!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 [:tuple :long :long]] t2] [[t3 t4 t5 t6] t7]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.serialize/register-deftype-layout!" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

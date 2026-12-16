@@ -2,10 +2,10 @@ vs-record 1
 name eve.map/eve-hash-map?
 source vendor/eve/src/eve/map.cljc
 span sha256:94ba74beb312490f1f79ceb93b3a31109019db1e9a66b1f72361ea8cf84e41b6 402
-module meta meta.wasm sha256:7bae99b7d4aaea550120b5c4d995cf2f25831a579080fd24554ea1f316ed521c 915 kind=0
+module meta meta.wasm sha256:52b7d48367799a3a029d0b7747bf528d092e2ff1bb4b5822c0d96bbdc6bcaef6 929 kind=0
 module value value.wasm sha256:b52c8e78facaff9bb0b4b40b61bb41c61dbfe41dc4acb12a24770ed6cbe1c97c 516 kind=2
 module meta.1 meta.1.wasm sha256:e918b245f64aa069cb9adc01e1ea7381894048124bc2444024d18ff2993c5cf5 694 kind=0
-module fn fn.wasm sha256:94f37132965448604964029318b05f0481370c7ede1fe8a43e19531759144523 777 kind=1 arity=65
+module fn fn.wasm sha256:aef8aad7468472edf7c572cefea71b03804df91ece5aa7a2520dc66d1fae3255 785 kind=1 arity=65
 leaf meta 0 "eve.map/eve-hash-map?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,10 +18,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "True for a slab-backed Eve hash map of this host (SCI does not resolve a\x0a   deftype through a namespace alias, so callers test through this fn)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.map/eve-hash-map?"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -46,5 +47,9 @@ leaf fn 4 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 5 "vs.core/rt-ptc-call1"
 leaf fn 6 "vs.core/num-equals"
 inline eve.deftype-proto.data/-sabp-type-key
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/eve-hash-map?" ["x"] [1 :let "and__0" [2 :any "no-axiom satisfies?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-equals"] [6 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

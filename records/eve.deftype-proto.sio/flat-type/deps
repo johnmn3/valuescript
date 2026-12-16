@@ -1,6 +1,5 @@
 clojure.core/apply
 clojure.core/concat
-clojure.core/get
 clojure.core/list
 clojure.core/merge
 clojure.core/seq
@@ -17,7 +16,6 @@ eve.deftype-proto.vocab/flat-method-body
 eve.deftype-proto.vocab/instance-field-sym
 eve.deftype-proto/parse-protocol-impls
 filter
-get
 into
 keyword
 list
@@ -31,9 +29,12 @@ remove
 update
 vec
 vs.core/num-equals
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-setof-own
 vs.core/rt-var-of-fn
 vs.macros/and-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-mapn
 source src/vs/core.vs
 span sha256:e3e5f3aad325250b33744a3f619c7e7b62fcaf01d054b05fecf8efbc48aab785 906
-module fn fn.wasm sha256:014049f83f7aff682f54441f805c7f9a56fe23217367c9cb105df11cd75f9add 1810 kind=1
+module fn fn.wasm sha256:cdcfe0b243416d950a32c1740c3c349e319865004e4c10e1d4217adbea1f347f 1962 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-hof-at"
 leaf fn 2 "vs.core/rt-items"
@@ -15,7 +15,15 @@ leaf fn 8 "vs.core/prog-h-hof-apply"
 leaf fn 9 "vs.core/rt-nil?"
 leaf fn 10 "values-equal"
 leaf fn 11 "vs.core/rt-accvec"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-double"
 inline vs.core/prog-h-hof-cat
 inline vs.core/prog-h-hof-nth
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-accpush"]] [:any [:no-summary "vs.core/rt-hof-len"]] :long] [:any [:no-summary "vs.core/rt-accvec"]]]]
+typed 0 any,any,long,any>any fn$t0
+typed 1 any,any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-hof-mapn" ["f" "o" "n" "mode"] [1 :let "vs" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "m" [4 :loop [["j" [5 :const 1]] ["m'1" [6 :const -1]]] [7 :if [8 :any "no-axiom <"] [9 :let "it" [10 :any "no-axiom vs.core/rt-lix"] [11 :let "c" [12 :any "no-axiom vs.core/rt-hof-len"] [13 :any "op do"]]] [14 :var "m'1"]]] [15 :let "out" [16 :any "no-axiom vs.core/rt-accnew"] [17 :loop [["hi" [18 :const 0]] ["lo" [19 :const 0]]] [20 :if [21 :any "no-axiom <"] [22 :let "a" [23 :any "no-axiom vs.core/rt-accnew"] [24 :any "op do"]] [25 :if [26 :any "no-axiom ="] [27 :any "no-axiom vs.core/rt-accvec"] [28 :any "no-axiom vs.core/rt-seq-from"]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

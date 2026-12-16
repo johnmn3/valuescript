@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/root-kind
 source vendor/eve/src/eve/tally.cljc
 span sha256:ada5b10740404b7aae299e875e616b1cfd99a24d90092e8ebf6c073190baa274 659
-module meta meta.wasm sha256:b687541b467a6b31f5bc559f32e03219655d7148f49a34739c0bba379a255044 882 kind=0
-module fn fn.wasm sha256:9cfbf36138a9c42bbcafea5a1ed54b47b229d2df2c6c9c81f17e4d4f7d4b2a20 10793 kind=1 arity=66
+module meta meta.wasm sha256:7950a9d9ac045073b5b92b89fcc7a410b0e111fe7a23cb4fec7e68bea4ac7c14 891 kind=0
+module fn fn.wasm sha256:33ab29a82175e989948b264371c6a3600a07ceea3b8e2112f316d478d2e39d77 11084 kind=1 arity=66
 leaf meta 0 "eve.tally/root-kind"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,32 +17,36 @@ leaf meta 9 "The kind of the root value block at off (an atom slot's value), fro
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/u8"
-leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 6 "vs.core/num-int"
-leaf fn 7 "vs.core/num-equals"
-leaf fn 8 "\x02:map"
-leaf fn 9 "\x02:set"
-leaf fn 10 "\x02:vec"
-leaf fn 11 "\x02:list"
-leaf fn 12 "\x02:leaf"
-leaf fn 13 "\x02:varray"
-leaf fn 14 "\x02:frozen"
-leaf fn 15 "\x02:atom"
-leaf fn 16 "vs.core/num-ge"
-leaf fn 17 "vs.core/num-le"
-leaf fn 18 "\x02:deftype"
-leaf fn 19 "\x02:opaque"
-leaf fn 20 "vs.core/num-bnot"
-leaf fn 21 "mmap/i32"
+leaf fn 2 "mmap/u8"
+leaf fn 3 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 4 "vs.core/num-int"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:map"
+leaf fn 7 "\x02:set"
+leaf fn 8 "\x02:vec"
+leaf fn 9 "\x02:list"
+leaf fn 10 "\x02:leaf"
+leaf fn 11 "\x02:varray"
+leaf fn 12 "\x02:frozen"
+leaf fn 13 "\x02:atom"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "\x02:deftype"
+leaf fn 17 "\x02:opaque"
+leaf fn 18 "vs.core/num-bnot"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "mmap/i32"
 inline eve.slab-io/read-u8
+type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] :keyword]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/root-kind" ["sio" "off"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :const :other] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :const :other] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :const :other] [12 :if [13 :any "no-axiom vs.core/num-equals"] [14 :const :other] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :const :other] [18 :if [19 :any "no-axiom vs.core/num-equals"] [20 :const :other] [21 :if [22 :any "no-axiom vs.core/num-equals"] [23 :const :other] [24 :if [25 :any "no-axiom vs.core/num-equals"] [26 :const :other] [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :const :other] [30 :if [31 :any "no-axiom vs.core/num-equals"] [32 :const :other] [33 :let "t" [34 :any "no-axiom vs.core/num-int"] [35 :if [36 :let "and__0" [37 :any "no-axiom vs.core/num-ge"] [38 :if [39 :var "and__0"] [40 :any "no-axiom vs.core/num-le"] [41 :var "and__0"]]] [42 :const :other] [43 :const :other]]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

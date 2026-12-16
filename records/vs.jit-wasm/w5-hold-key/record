@@ -2,6 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-hold-key
 source src/vs/jit_wasm.vs
 span sha256:12344103a4f25701e1bd1a4d53483dc2beaca7e881be8fa22e5f83cdd1b3fed7 27
-module fn fn.wasm sha256:4cdf0df800555267fa0d8bd13dfd1cd62989a4b653e08bc0c3815d33e0db4de8 316 kind=1
+module fn fn.wasm sha256:ba3afc26b3b778f9c663b3c4e058df984e695433f95b3e4f859f3e87431a8ae5 338 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-hold-key" [] [1 :const -7030]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

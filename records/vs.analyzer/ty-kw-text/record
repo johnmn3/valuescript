@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/ty-kw-text
+source src/vs/analyzer.vs
+span sha256:bcf3596100042b4ca9442743ab88d387e3158e746256a78d2e03007bb63c756b 292
+module fn fn.wasm sha256:35e295e3a4f38e2f37f24b28e69a216ba18d2a4a181a7c5abdbc3f8b82253657 897 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "op"
+leaf fn 2 "literal"
+leaf fn 3 "values-equal"
+leaf fn 4 "value"
+leaf fn 5 "vs.ir/__vs-litKind"
+leaf fn 6 "kw"
+leaf fn 7 "vs.reader/keyword-ns"
+leaf fn 8 ":"
+leaf fn 9 ""
+leaf fn 10 "/"
+leaf fn 11 "str"
+leaf fn 12 "name"
+type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-kw-text" ["n"] [1 :if [2 :any "no-axiom ="] [3 :let "v" [4 :any "op interop-prop"] [5 :if [6 :any "no-axiom ="] [7 :let "ns" [8 :call "vs.reader/keyword-ns" [9 :var "v"]] [10 :any "no-axiom str"]] [11 :const nil]]] [12 :const nil]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

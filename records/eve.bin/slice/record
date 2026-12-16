@@ -2,9 +2,9 @@ vs-record 1
 name eve.bin/slice
 source vendor/eve/src/eve/bin.cljc
 span sha256:5a4f26fd3fe225fbb6cdf053cf88d66742342125780a1163838407e4ceb6cff8 449
-module meta meta.wasm sha256:e17c6632cb3de73fd6d7d30b64a5e6c8060647ecf33353bf33c344428a1f34af 1009 kind=0
+module meta meta.wasm sha256:36bbb4325903574341c43413225e37582b863959f3c93c33f54bdfee4df3e11c 1021 kind=0
 module fn fn.wasm sha256:c8ea75c87a93efc49c84acc95eb58573960243cde22b7bb19fe06708f444a411 685 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:14f59b4212bf9f55d4dfbba2a6847564f48abfee41c1f629d706df56381b237f 4165 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:0584c510f129e2774f3e000659ba7493231a956626367dcfe928cefb03370d39 4071 kind=1 arity=67
 leaf meta 0 "eve.bin/slice"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,10 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01from"
 leaf meta 17 "\x01to"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:n"
@@ -52,14 +53,18 @@ leaf fn.1 17 "\x02:sio"
 leaf fn.1 18 "\x02:blk"
 leaf fn.1 19 "\x02:off"
 leaf fn.1 20 "vs.core/num-add"
-leaf fn.1 21 "vs.core/rt-lng-bits"
-leaf fn.1 22 "vs.core/num-sub"
-leaf fn.1 23 "\x02:pin"
-leaf fn.1 24 "eve.bin/Bin--vs-shape"
-leaf fn.1 25 "lookup-value"
-leaf fn.1 26 "vs.core/rt-struct-alloc-t"
-leaf fn.1 27 "vs.core/rt-struct-set-mut"
+leaf fn.1 21 "\x02:pin"
+leaf fn.1 22 "eve.bin/Bin--vs-shape"
+leaf fn.1 23 "lookup-value"
+leaf fn.1 24 "vs.core/rt-struct-alloc-t"
+leaf fn.1 25 "vs.core/rt-struct-set-mut"
+leaf fn.1 26 "vs.core/rt-lng-bits"
+leaf fn.1 27 "vs.core/num-sub"
 inline eve.bin/Bin--vs-new
 inline eve.encoding/throw-index-out-of-bounds
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil :string]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t1 [:or :nil :string] [:or :nil :string]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/slice" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

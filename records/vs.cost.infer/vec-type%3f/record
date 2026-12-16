@@ -1,0 +1,19 @@
+vs-record 1
+name vs.cost.infer/vec-type?
+source src/vs/cost/infer.vs
+span sha256:34ae2bb9ddfd86d292f867c1bb0018ff4a8e1445c9122f6dad46c9fc11518767 91
+module fn fn.wasm sha256:bec0ca63ee89124589834a39b6c05d4a0e065711d6ed210d35a28e68c5e99a63 861 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "[:vec "
+leaf fn 2 "count"
+leaf fn 3 "less-or-equal"
+leaf fn 4 "subs"
+leaf fn 5 "values-equal"
+leaf fn 6 "[:tuple"
+inline vs.cost.infer/s-starts?
+type 1 [:fn [[:string] :boolean]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/vec-type?" ["t"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :let "or__0" [6 :call "vs.cost.infer/s-starts?" [7 :var "t"] [8 :const :other]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "vs.cost.infer/s-starts?" [13 :var "t"] [14 :const :other]]]] [15 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

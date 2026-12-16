@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/eo-int
+source src/vs/analyzer.vs
+span sha256:2c6d7c2eb09a368a95a351b740b7d1991638f0448d11386af2d206cb852403e8 278
+module fn fn.wasm sha256:a04dba51050fbe3c06fd1cd89eba1eb7e53007e02fc5538a41fd203f26f46424 1790 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "subs"
+leaf fn 2 "0"
+leaf fn 3 "1"
+leaf fn 4 "2"
+leaf fn 5 "3"
+leaf fn 6 "4"
+leaf fn 7 "5"
+leaf fn 8 "6"
+leaf fn 9 "7"
+leaf fn 10 "8"
+leaf fn 11 "9"
+inline vs.analyzer/eo-digit
+type 1 [:fn [[:string] :long]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-int" ["s"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :if [4 :any "no-axiom ="] [5 :const -1] [6 :loop [["i" [7 :const 0]] ["v" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "d" [12 :call "vs.analyzer/eo-digit" [13 :any "no-axiom subs"]] [14 :if [15 :any "no-axiom <"] [16 :const -1] [17 :recur [18 :any "no-axiom +"] [19 :any "no-axiom +"]]]] [20 :var "v"]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

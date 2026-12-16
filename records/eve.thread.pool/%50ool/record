@@ -4,7 +4,7 @@ source vendor/eve/src/eve/thread/pool.cljc
 span sha256:4ad6b2c611cb25e399a41a96ed3618c436ef99ee86afb6b8f242a5cbd4778771 54
 module value value.wasm sha256:29b8b235162cd511acb69a4d4beed6ad5f46e898b64906344addb21424d5f3cb 490 kind=2
 module meta meta.wasm sha256:49b4bceb10aba84ddbd3255bdc39ae34dd319a1c2057200640629824611e02af 485 kind=0
-module meta.1 meta.1.wasm sha256:4647a70f460dd068231ee7015a2acb25aa02d67b7484bb748438e47147f6a6a2 738 kind=0
+module meta.1 meta.1.wasm sha256:0da46875385ee0cdf812d79c8487c1a25b41185fd2d291a46358da58c10a7238 755 kind=0
 leaf value 0 "eve.thread.pool/Pool"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -21,9 +21,14 @@ leaf meta.1 6 "\x01Pool--vs-mat"
 leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01s__vsrec"
-leaf meta.1 10 "list"
-leaf meta.1 11 "merge"
-leaf meta.1 12 "vs.core/prog-h-def-meta!"
+leaf meta.1 10 "vs.core/rt-vec-lit"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
 inline eve.thread.pool/Pool--vs-new
+type 1 [:any [:no-summary "vs.core/prog-h-type-def!"]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/Pool" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

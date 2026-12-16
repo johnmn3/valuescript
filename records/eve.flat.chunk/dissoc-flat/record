@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/dissoc-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:097732a3fc7a1ebac47082a2d019eddfde9cafe10a4c7b0269778fb487e028e5 226
-module meta meta.wasm sha256:48be51887f1aafff4d3ff0ea74012d862a799e4ab632855ddb34b4f13743dec6 743 kind=0
+module meta meta.wasm sha256:6d48bf69a2a6a7fa57fab7de8cfc138213ebfc17e838715792c4a45a25f073d6 757 kind=0
 module value value.wasm sha256:ddecf661ab499668778001d906d4c0c618e57b1ed41b846dfaac48a1e17c4442 521 kind=2
 module meta.1 meta.1.wasm sha256:b1cb55c35337de64f62bca37dda116bff057a2610764c594df9c568f5a9a9c33 704 kind=0
 module fn fn.wasm sha256:802a61123c60f460cf91ec3bb745a945dc6e3500c3b61cac9cc395f406edd07e 789 kind=1 arity=66
@@ -17,9 +17,10 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01h"
 leaf meta 10 "\x01k"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/dissoc-flat"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -44,5 +45,9 @@ leaf fn 4 "vs.core/rt-ptc-call1"
 leaf fn 5 "eve.flat.chunk/scan"
 leaf fn 6 "eve.flat.chunk/build-chunk"
 inline eve.flat.chunk/repack
+type 1 [:all [t0] [] [:fn [[t0 :nil] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/dissoc-flat" ["h" "k"] [1 :call "eve.flat.chunk/repack" [2 :var "h"] [3 :fn []]]]
+cost none :callee 1
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/valid-block?
 source vendor/eve/src/eve/digest.cljc
 span sha256:0bfb80ba58aa82285af174767afddd6ed2661d7c91a3f84a1a73fac4f209e1ab 394
-module meta meta.wasm sha256:a1ccd6cc27e0a301bb498d429cdd491357c4474d6c075d874ab72d8df7c66eb1 1008 kind=0
-module fn fn.wasm sha256:5273dca1f5e9120a7ac430bfd71b0cc4b190883b8573c1379eaf872bf841a68f 7000 kind=1 arity=67
+module meta meta.wasm sha256:12392ccdffa34454dabed2558f391d3ce132335928b4b4d651a29d284de87521 1014 kind=0
+module fn fn.wasm sha256:c50ea8764927631a62ee04d6125d3c661778a5317265185a56b7b7cf41581b66 6019 kind=1 arity=67
 leaf meta 0 "eve.digest/valid-block?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01hdr"
 leaf meta 13 "\x01p"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "some?"
 leaf fn 1 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 2 "lookup-value"
@@ -32,14 +33,17 @@ leaf fn 5 "eve.digest/MAGIC"
 leaf fn 6 "eve.digest/F_MAGIC"
 leaf fn 7 "number?"
 leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-mul"
+leaf fn 9 "mmap/i32"
 leaf fn 10 "vs.core/num-add"
-leaf fn 11 "mmap/i32"
-leaf fn 12 "vs.core/num-bnot"
-leaf fn 13 "mmap/load-i32"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 15 "eve.digest/F_BACKPTR"
-leaf fn 16 "vs.core/num-zero?"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "mmap/load-i32"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 14 "eve.digest/F_BACKPTR"
+leaf fn 15 "vs.core/num-zero?"
 inline eve.slab-io/read-i32
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 t1 :long] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.digest/valid-block?" ["sio" "hdr" "p"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom not"] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :call "eve.deftype-proto.alloc/allocated?" [15 :var "sio"] [16 :var "p"]] [17 :if [18 :var "and__3"] [19 :let "and__4" [20 :any "no-axiom =="] [21 :if [22 :var "and__4"] [23 :any "no-axiom =="] [24 :var "and__4"]]] [25 :var "and__3"]]] [26 :var "and__2"]]] [27 :var "and__1"]]] [28 :var "and__0"]]]]
+cost none :any 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

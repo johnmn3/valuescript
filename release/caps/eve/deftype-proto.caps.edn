@@ -1,0 +1,28 @@
+;; release/caps/eve/deftype-proto.caps.edn — library eve/deftype-proto's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): :caps is the union of the records' proven reach in the tree and the
+;; 0.9.5.65 image at ts/release-g1g3 80f692f5fbe (reach stops at function-value dispatch and lazy-text realization),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "eve/deftype-proto"
+ :by "cohost-release (release/g4-caps-collate) for John Newman"
+ :why "G4 on land-next (ts/release-collate dde1d81b339): :caps re-derived from this tree's 22,436 records and the 0.9.5.65 image (release census, tool d279b2033b29); widened by cli/environment. HUB NOTE (2026-12-13, coordinator ruling: kept as flagged static reach): cli/environment through request! (vs.base.region) (open-mmap-region -> map-file! -> request! -> getenv). Hubs: request!. HUB NOTE (2026-12-16, landing #18; the 2026-12-13 coordinator ruling applied: kept as flagged static reach): unit 4's host-name table (vs.toolchain.caps) maps Thread/sleep and sleep, which the hand lists before it did not; task-loop! (vs.core) sleeps on a timer and runs tasks that write, so a record whose reach crosses vs.core/deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop! -> Thread/sleep reaches those capabilities. Hubs: task-loop!, Thread/sleep."
+ :namespaces #{"eve.deftype-proto" "eve.deftype-proto.alloc" "eve.deftype-proto.coalesc" "eve.deftype-proto.data" "eve.deftype-proto.emission" "eve.deftype-proto.macros" "eve.deftype-proto.macros.registry" "eve.deftype-proto.proto-map" "eve.deftype-proto.serialize" "eve.deftype-proto.sio" "eve.deftype-proto.type-io" "eve.deftype-proto.vocab" "vaeve.deftype-proto.macros"}
+ :caps #{"wasi:cli/environment" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
+ :review {"wasi:cli/environment" "eve.deftype-proto.alloc/coalesc-alloc-growing! -> eve.deftype-proto.alloc/grow-coalesc-once! -> … -> vs.base.region/request! -> System/getenv (5 hops)"
+           "wasi:cli/stdin" "eve.deftype-proto.alloc/allocated? -> eve.deftype-proto.alloc/host-op -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:clocks/wall-clock" "eve.deftype-proto.alloc/allocated? -> eve.deftype-proto.alloc/host-op -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
+           "wasi:filesystem/preopens" "eve.deftype-proto.alloc/allocated? -> eve.deftype-proto.alloc/host-op -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:filesystem/types" "eve.deftype-proto.alloc/allocated? -> eve.deftype-proto.alloc/host-op -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:io/streams" "eve.deftype-proto.alloc/allocated? -> eve.deftype-proto.alloc/host-op -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:cli/stderr" "eve.deftype-proto.alloc/owns? -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:cli/stdout" "eve.deftype-proto.alloc/owns? -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:clocks/monotonic-clock" "eve.deftype-proto.alloc/owns? -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"
+           "wasi:io/poll" "eve.deftype-proto.alloc/owns? -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"}
+ :dynamic true
+ :dynamic-why "eve.deftype-proto.macros/register-eve-type! evaluates its options symbol ((eval opts-map), macros.cljc) and vaeve.deftype-proto.macros/deftype resolves a symbol it builds ((resolve (symbol … (str (name t) \"-type-id\")))): Vars by runtime names, at macro time"
+ :dynamic-records {"eve.deftype-proto.data/flat-of-fn" "(requiring-resolve 'eve.flat.freeze/deliver-flat), a constant symbol"
+                   "eve.deftype-proto.emission/flat-forms" "(resolve 'eve.types/flat-type), a constant symbol (macro-time presence check)"
+                   "eve.deftype-proto.macros/register-eve-type!" "(eval opts-map) when opts-map is a symbol — a Var by its runtime name"
+                   "eve.deftype-proto.sio/print-method-form" "(resolve 'print-dup), a constant symbol (macro-time presence check)"
+                   "eve.deftype-proto.sio/slab-type" "print-method-form's (resolve 'print-dup), inlined"
+                   "vaeve.deftype-proto.macros/deftype" "(resolve (symbol … (str (name t) \"-type-id\"))) — a built name"}}

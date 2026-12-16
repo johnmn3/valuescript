@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/eo-builder-call?
+source src/vs/analyzer.vs
+span sha256:d0dc7fe970f69304ccf78a7a22f8617494df73404d27cd2b34ab059e0fe1e8bb 451
+module fn fn.wasm sha256:394536c80a59b167eb53b070574aa0dd15c634c1fb81a0309822951681dd0b8a 1300 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/eo-core-class"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/eo-core?"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Join :nil t2 t3] [:Seqable t1 t2]] [:fn [[t0 t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-builder-call?" ["x" "env"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :if [8 :any "no-axiom reader-symbol?"] [9 :let "c" [10 :call "vs.analyzer/eo-core-class" [11 :any "no-axiom reader-symbol-name"]] [12 :if [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom ="] [19 :const :other]]] [20 :call "vs.analyzer/eo-core?" [21 :var "h"] [22 :any "no-axiom reader-symbol-name"] [23 :var "env"]] [24 :const :other]]] [25 :const :other]]] [26 :const :other]] [27 :const :other]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

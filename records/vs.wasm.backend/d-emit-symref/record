@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-symref
 source src/vs/wasm/backend.vs
 span sha256:cf6f3fe300170abf9fab8f535a14091522a29a4c7be23f8ad08696a0c1ee9b11 961
-module fn fn.wasm sha256:37b4ae7566eb49d3ede14494b9a6c21e0ead7debc16f0a30b4b688c3a1b000e1 2444 kind=1
+module fn fn.wasm sha256:0a9afe51f7b06d16990203b9ae493fc49b9efdb38e89eea7744a4c57d0452e8d 2426 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/symref-const-machine-type"
 leaf fn 2 "values-equal"
@@ -34,5 +34,9 @@ leaf fn 27 "w5-emit-typed: symref without h.V (the current frame gaps)"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-symref" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "cm" [5 :call "vs.jit-wasm/symref-const-machine-type" [6 :var "mb"] [7 :var "node"]] [8 :if [9 :any "no-axiom ="] [10 :call "vs.compiler-utils/pair" [11 :call "vs.jit-wasm/symref-const-i32" [12 :var "mb"] [13 :var "node"]] [14 :const 127]] [15 :let "fx" [16 :call "vs.jit-wasm/symref-fnidx" [17 :var "mb"] [18 :var "node"]] [19 :if [20 :any "no-axiom >="] [21 :call "vs.compiler-utils/pair" [22 :var "fx"] [23 :const 127]] [24 :let "gfi" [25 :call "vs.jit-wasm/w5-getvar-fi" [26 :var "env"]] [27 :if [28 :let "and__0" [29 :call "vs.jit-wasm/uni-flag" [30 :var "mb"]] [31 :if [32 :var "and__0"] [33 :any "no-axiom >="] [34 :var "and__0"]]] [35 :let "voff" [36 :call "vs.jit-wasm/callee-off-sym" [37 :var "node"]] [38 :any "op do"]] [39 :if [40 :call "vs.jit-wasm/host-call-abi" [41 :var "mb"]] [42 :call "vs.wasm.backend/gap!" [43 :const :other]] [44 :call "vs.wasm.backend/gap!" [45 :const :other]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

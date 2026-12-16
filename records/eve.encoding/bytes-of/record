@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/bytes-of
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:c1f17b70c0356dae5d94135e54c6a867dc27f84a55942d328fbd1258232660ea 70
-module meta meta.wasm sha256:937d5d8693c7a92f2e3cae1bb863f8f5d02629848326b2e53572539ae8363f4d 718 kind=0
+module meta meta.wasm sha256:8277f9c910af164fadebca209bb435a6f3311e856c315cc5216ffe1844f6a803 735 kind=0
 module fn fn.wasm sha256:2a517d64a0a7d798200a3bcb73da1f25bcedaa2dadf6e3c52e11e2b91917ad5a 541 kind=1 arity=65
 leaf meta 0 "eve.encoding/bytes-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -14,11 +14,16 @@ leaf meta 6 "\x01bytes-of"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01xs"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-fa7f975568829729"
 leaf fn 1 "map"
 leaf fn 2 "byte-array"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/bytes-of" ["xs"] [1 :any "no-axiom clojure.core/byte-array"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

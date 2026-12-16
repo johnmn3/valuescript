@@ -4,8 +4,8 @@ source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ca2695e72bcadf35e5b6045ad67ecc8bbd0a8b17a0f913bd0b0cb5c687de2019 49
 module value value.wasm sha256:07e92f493442f50472ce9bf1d9fd77c2496bf52b14aa1c3ec91a9fe2bd0d84c8 488 kind=2
 module meta meta.wasm sha256:137c07bf3a6412e07581397a3f9d26b8b9b4960f9bbfc37b08e805ff3ef64e7d 487 kind=0
-module meta.1 meta.1.wasm sha256:3bf56c9e09eb4365278bb4fc84c1c37b8053580f9fb4e48ae172c668d728b60c 754 kind=0
-module meta.2 meta.2.wasm sha256:97adc01493a8fbb6d740c0f8e4973f93501154656dcd42170f23addc53b93153 740 kind=0
+module meta.1 meta.1.wasm sha256:bf8ef05d54a0af0154e468091dbb9b226a1356692c5fb68652dc13ac262cb053 768 kind=0
+module meta.2 meta.2.wasm sha256:aac0679d524f7692e2ffd5dcdbec649dfebf5f4e81fceb7ba0e08e9e53c6a159 757 kind=0
 leaf value 0 "eve.core/ITransientSet"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -24,9 +24,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01m__"
 leaf meta.1 10 "\x01this"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.core/ITransientSet--vs-sat?"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -37,9 +38,14 @@ leaf meta.2 6 "\x01ITransientSet--vs-sat?"
 leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01this"
-leaf meta.2 10 "list"
-leaf meta.2 11 "merge"
-leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf meta.2 10 "vs.core/rt-vec-lit"
+leaf meta.2 11 "list"
+leaf meta.2 12 "merge"
+leaf meta.2 13 "vs.core/prog-h-def-meta!"
 inline eve.core/ITransientSet--vs-fn
+type 1 [:atom [:map :none :none]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.core/ITransientSet" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

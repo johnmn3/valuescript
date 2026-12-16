@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.sio/extend-eve-type
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:22a2dbd79bd7fbdb16d52bf8fc04767eef844730899efe061765ff27957c2aa6 790
-module meta meta.wasm sha256:b682c8bcc3037ae3a8145fefea4da06d8fcf674c9e33c6948527ae9297321a58 1003 kind=0
-module fn fn.wasm sha256:dbb9f36e064690d96ac58f098dd5796eeff0ea7554a5cfa2dd2dd46569c56df4 907 kind=1 arity=65
+module meta meta.wasm sha256:0873621dfd57fde5dd6bb9b6b7eb792abfdc4226158d8c2a69d85456e379cf0e 1005 kind=0
+module fn fn.wasm sha256:9ce0a4375f18a3fb3d38bb06b29b068477a32f8a0ea3cebaf7d87dbd1883741e 1063 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.sio/extend-eve-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,23 +20,29 @@ leaf meta 12 "\x01type-name"
 leaf meta 13 "\x01fields"
 leaf meta 14 "\x01field-map"
 leaf meta 15 "\x01parsed-protos"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:type-name"
-leaf fn 3 "get"
-leaf fn 4 "identity"
-leaf fn 5 "\x02:fields"
-leaf fn 6 "\x02:field-map"
-leaf fn 7 "\x02:parsed-protos"
-leaf fn 8 "clo-36023d4c26a2900d"
-leaf fn 9 "mapcat"
-leaf fn 10 "\x01extend-type"
-leaf fn 11 "list"
-leaf fn 12 "concat"
-leaf fn 13 "seq"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:fields"
+leaf fn 7 "\x02:field-map"
+leaf fn 8 "\x02:parsed-protos"
+leaf fn 9 "clo-a4df9b373c824247"
+leaf fn 10 "mapcat"
+leaf fn 11 "\x01extend-type"
+leaf fn 12 "list"
+leaf fn 13 "concat"
+leaf fn 14 "seq"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Get t1 :string t2] [:Get t10 [:key :name] :string] [:Get t10 [:key :offset] :string] [:Get t15 [:key :type-class] t16] [:Get t15 [:key :type-hint] t19] [:Get t17 [:key :type-class] t18] [:Get t17 [:key :type-hint] t20] [:Get t2 [:key :mutability] t9] [:Get t2 [:key :name] t11] [:Get t2 [:key :offset] :string] [:Get t2 [:key :type-class] t14] [:Get t3 [:key :args] [:seq [:any :apply-unknown]]] [:Get t3 [:key :body] t4] [:Get t3 [:key :name] [:seq [:any :apply-unknown]]] [:Get t5 [:key :field-map] t1] [:Get t5 [:key :fields] t6] [:Get t5 [:key :parsed-protos] t12] [:Get t5 [:key :type-name] :string] [:Get t7 [:key :methods] t8] [:Get t7 [:key :protocol] t13] [:Join [:map :keyword t21] t22 t7] [:Join [:map :keyword t23] t10 t17] [:Join [:map :keyword t24] t2 t15] [:Join [:map :keyword t25] t26 t3] [:Join [:map :keyword t27] t0 t5] [:Seqable t0 [:tuple :keyword t27]] [:Seqable t10 [:tuple :keyword t23]] [:Seqable t12 t22] [:Seqable t2 [:tuple :keyword t24]] [:Seqable t22 [:tuple :keyword t21]] [:Seqable t26 [:tuple :keyword t25]] [:Seqable t4 :nil] [:Seqable t6 t10] [:Seqable t8 t26]] [:fn [[t0] [:or :nil [:seq :string]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.sio/extend-eve-type" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "type-name" [9 :let "r__gdf359469414_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf359469414_0"]]] [15 :let "fields" [16 :let "r__gdf359469414_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf359469414_1"]]] [22 :let "field-map" [23 :let "r__gdf359469414_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf359469414_2"]]] [29 :let "parsed-protos" [30 :let "r__gdf359469414_3" [31 :any "no-axiom vs.core/rt-get-door"] [32 :if [33 :any "no-axiom vs.core/rt-same?"] [34 :any "no-axiom vs.core/prog--get--2"] [35 :var "r__gdf359469414_3"]]] [36 :let "transformed-protos" [37 :any "no-axiom mapcat"] [38 :any "no-axiom clojure.core/seq"]]]]]]]]]
+cost none :any 5
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.core/__form98
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:9f7183862a904953a4668d0b08b5899bdf9e17a7251265dc45cafac7060bf4e3 31
+module meta meta.wasm sha256:ede7df34c4f0cb4d0bf887771238f40b1cfc0e6a5b19ec2bac00dea5b701472e 472 kind=0
+leaf meta 0 "eve.core/peek"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

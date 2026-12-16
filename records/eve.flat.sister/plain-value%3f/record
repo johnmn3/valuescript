@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/plain-value?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:214d10a293f5c18986917f0f9532b66faccf5ac5d13c015ccd2b803058bc2201 370
-module meta meta.wasm sha256:bb516d030a4b99ac4ed69e89a339fb6a8deb92902e2e664ef4734fb1a33ac702 790 kind=0
-module fn fn.wasm sha256:284eb5b8d931188fdeeb882138224223fe15da27e5808e73a5c17c2719d1ea81 3383 kind=1 arity=65
+module meta meta.wasm sha256:276fcfc2466c86a49269502d73e12cb05ae0820aaaed6ae4a29dd8724e80e8f9 808 kind=0
+module fn fn.wasm sha256:48e4d8fcd15d43fd5b58378cd96ea11b1d3ccaed90e47b58c62e03749ef0403c 3449 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/plain-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,11 +14,12 @@ leaf meta 6 "\x01plain-value?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "string?"
 leaf fn 1 "number?"
 leaf fn 2 "keyword?"
@@ -49,10 +50,16 @@ leaf fn 26 "vs.core/rt-kvmap-own"
 leaf fn 27 "getName"
 leaf fn 28 "vs.interop/invoke"
 leaf fn 29 "vs.core/rt-map?"
-leaf fn 30 "startsWith"
-leaf fn 31 "clojure.lang."
+leaf fn 30 "vs.core/rt-get-door"
+leaf fn 31 "vs.core/prog--get--2"
+leaf fn 32 "startsWith"
+leaf fn 33 "clojure.lang."
 inline vs.interop/class-of
 inline vs.interop/instance-of?
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "startsWith"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.sister/plain-value?" ["x"] [1 :let "or__0" [2 :any "no-axiom nil?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom string?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom number?"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom keyword?"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom symbol?"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom boolean?"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "or__6" [32 :any "no-axiom char?"] [33 :if [34 :var "or__6"] [35 :var "or__6"] [36 :let "and__0" [37 :call "vs.interop/instance-of?" [38 :any "no-axiom vs.core/prog-h-type-object"] [39 :var "x"]] [40 :if [41 :var "and__0"] [42 :let "java-o__" [43 :call "vs.interop/invoke" [44 :call "vs.interop/class-of" [45 :var "x"]] [46 :const :other]] [47 :if [48 :if [49 :any "no-axiom vs.core/rt-map?"] [50 :let "r__gdf1339856549_0" [51 :any "no-axiom vs.core/rt-get-door"] [52 :if [53 :any "no-axiom vs.core/rt-same?"] [54 :any "no-axiom vs.core/prog--get--2"] [55 :var "r__gdf1339856549_0"]]] [56 :const :other]] [57 :call "vs.interop/invoke" [58 :var "java-o__"] [59 :const :other] [60 :const :other]] [61 :any "op interop"]]] [62 :var "and__0"]]]]]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

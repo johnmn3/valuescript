@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:cde2dacd2ccda36f5e64c1a626a9c0ff370bfde83576f5d09db7b0843f7d67b5 115
-module meta meta.wasm sha256:11eb96f1f3bd12195d2ab477880ec37e595fae883080af6d7e941bc549b34fb9 839 kind=0
-module fn fn.wasm sha256:43e549f5c80310b205fca7d4a93257500bb0c7941bcb516291c34e12036df968 1870 kind=1 arity=65
+module meta meta.wasm sha256:28523348c70429abdc89ebbbba6747ee7add4a235dab93b86d29b6f20b9d7513 853 kind=0
+module fn fn.wasm sha256:ff15adc6a6cbf125a8bf00908923c58246987354d122a8ddc8f75cd26c66237a 1860 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/bytes"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The chunk bytes of a handle \xe2\x80\x94 the name the eve.flat API\x0a   delegates to."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01h"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/flat-handle?"
 leaf fn 1 "eve.flat.chunk/IFlatHandle--vs-t--chunk-bytes"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -44,5 +45,9 @@ leaf fn 20 "vs.core/rt-kvmap-own"
 leaf fn 21 "ex-info"
 leaf fn 22 "throw-error"
 inline eve.flat.chunk/chunk-bytes
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:open-protocol "eve.flat.chunk/IFlatHandle"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/bytes" ["h"] [1 :call "eve.flat.chunk/chunk-bytes" [2 :var "h"]]]
+cost none :callee 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

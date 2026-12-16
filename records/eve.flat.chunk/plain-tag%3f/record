@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/plain-tag?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f43e0fdde2293050f7db37122b94e7694021987cb0bdc139523fc820d89a6ff3 194
-module meta meta.wasm sha256:dc7d39b5290453605e40f7721414ce8634a911344b8362c7b5613779c8bec27e 1014 kind=0
-module fn fn.wasm sha256:f2b0f91288c749ed713c6548e8b0bc3efb11b98ca21550a3629ca26726a4e5d6 1220 kind=1 arity=65
+module meta meta.wasm sha256:08f45d056ddaca6ca113e0280b4a5323828dcd4d00a237bf95876c1927f4e693 1028 kind=0
+module fn fn.wasm sha256:5380227b7484fef7ce6b62886072806b0e91617d6b1966a4a24b0df3d4d39a6d 855 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/plain-tag?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,12 +20,15 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01long"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "=="
-leaf fn 2 "vs.core/num-long"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-long"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/plain-tag?" ["t"] [1 :loop [["t'1" [2 :any "no-axiom vs.core/num-long"]]] [3 :let "or__0" [4 :let "and__0" [5 :any "no-axiom vs.core/num-le"] [6 :if [7 :var "and__0"] [8 :any "no-axiom vs.core/num-le"] [9 :var "and__0"]]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom =="] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :any "no-axiom =="]]]]]]]
+cost none :any 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

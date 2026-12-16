@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/mul
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:f33c4d331d0707f2a8b4c49d020134c94ee3b82427a7ef6a4d3eb5fcff7a2743 666
-module meta meta.wasm sha256:45aa6b0d2f9ebc3d8bd653963b18f187d56802024956642911994a9c1d2233f9 727 kind=0
-module fn fn.wasm sha256:380cd4a90ac22f2b07006816522d1303515da098f868014182da42c7df2ef0d4 2839 kind=1 arity=66
+module meta meta.wasm sha256:fd79e13ae35556e1705d681aceed201dd7b988cfecf5a041cfc31cdd616d5a8c 741 kind=0
+module fn fn.wasm sha256:933b5431aee9e9fe88a6684078fecccee95f5bb2e547da495d57c690c86925de 2514 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/mul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,31 +15,37 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01a"
 leaf meta 10 "\x01b"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "empty?"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-add"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "repeat"
 leaf fn 5 "vec"
-leaf fn 6 "nth"
-leaf fn 7 "transient"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "eve.net.bignum/BASE"
-leaf fn 11 "lookup-value"
-leaf fn 12 "vs.core/num-quot"
-leaf fn 13 "vs.core/num-mod"
-leaf fn 14 "assoc!"
-leaf fn 15 "persistent!"
-leaf fn 16 "vector?"
-leaf fn 17 "into"
-leaf fn 18 "seq"
-leaf fn 19 "peek"
-leaf fn 20 "vs.core/num-zero?"
-leaf fn 21 "pop"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "transient"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "eve.net.bignum/BASE"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/num-quot"
+leaf fn 14 "vs.core/num-mod"
+leaf fn 15 "assoc!"
+leaf fn 16 "persistent!"
+leaf fn 17 "vector?"
+leaf fn 18 "into"
+leaf fn 19 "seq"
+leaf fn 20 "peek"
+leaf fn 21 "vs.core/num-zero?"
+leaf fn 22 "pop"
 inline eve.net.bignum/norm
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/mul" ["a" "b"] [1 :if [2 :let "or__0" [3 :any "no-axiom empty?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom empty?"]]] [8 :op "vector" []] [9 :let "la" [10 :any "count-receiver"] [11 :let "lb" [12 :any "count-receiver"] [13 :let "r" [14 :loop [["i" [15 :const 0]] ["r'1" [16 :any "no-axiom vec"]]] [17 :if [18 :op "<" ["raw" "raw"] [19 :var "i"] [20 :var "la"]] [21 :let "ai" [22 :let "r__gdf245206485_0" [23 :any "no-axiom vs.core/rt-nth-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--nth--2"] [27 :var "r__gdf245206485_0"]]] [28 :let "r'2" [29 :loop [["j" [30 :const 0]] ["carry" [31 :const 0]] ["r'3" [32 :any "no-axiom clojure.core/transient"]]] [33 :if [34 :op "<" ["raw" "raw"] [35 :var "j"] [36 :var "lb"]] [37 :let "t" [38 :op "+" ["raw" "raw" "raw"] [39 :let "v__gdf245206485_1" [40 :var "r'3"] [41 :let "i__gdf245206485_1" [42 :op "+" ["raw" "raw"] [43 :var "i"] [44 :var "j"]] [45 :let "r__gdf245206485_1" [46 :any "no-axiom vs.core/rt-nth-door"] [47 :if [48 :any "no-axiom vs.core/rt-same?"] [49 :any "no-axiom vs.core/prog--nth--2"] [50 :var "r__gdf245206485_1"]]]]] [51 :op "*" ["raw" "raw"] [52 :var "ai"] [53 :let "r__gdf245206485_2" [54 :any "no-axiom vs.core/rt-nth-door"] [55 :if [56 :any "no-axiom vs.core/rt-same?"] [57 :any "no-axiom vs.core/prog--nth--2"] [58 :var "r__gdf245206485_2"]]]] [59 :var "carry"]] [60 :recur [61 :op "inc" ["raw"] [62 :var "j"]] [63 :op "quot" ["raw" "raw"] [64 :var "t"] [65 :any "op var"]] [66 :any "no-axiom clojure.core/assoc!"]]] [67 :any "no-axiom clojure.core/persistent!"]]] [68 :recur [69 :op "inc" ["raw"] [70 :var "i"]] [71 :var "r'2"]]]] [72 :var "r'1"]]] [73 :call "eve.net.bignum/norm" [74 :var "r"]]]]]]]
+cost none :any 3
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

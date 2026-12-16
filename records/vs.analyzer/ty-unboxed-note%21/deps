@@ -1,0 +1,13 @@
+deref
+reset!
+vs.analyzer/f1-meta-rebind?
+vs.analyzer/ty-def-multi
+vs.analyzer/ty-def-seen
+vs.analyzer/ty-meta-unboxed?
+vs.analyzer/ty-name-add
+vs.analyzer/ty-name-drop
+vs.analyzer/ty-name-in?
+vs.analyzer/ty-rebind-names
+vs.analyzer/ty-unboxed-names
+vs.macros/defn-core
+vs.macros/or-core

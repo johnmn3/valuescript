@@ -2,7 +2,6 @@ vs-record 1
 name java.util.AbstractCollection/-java-str
 source src/java/util/AbstractCollection.vs
 span sha256:fba2be0268e62e4e3b8ea5dfdad2a69c679bd2ee49c36b67b042b547443827c0 166
-order 1000000
 module fn fn.wasm sha256:bf31473a30410c76dc61ba56b515ab7c8e363000f8e4e4e5d8e6b78d2115446f 1523 kind=1 arity=65
 leaf fn 0 "null"
 leaf fn 1 "string?"
@@ -21,5 +20,9 @@ leaf fn 13 "vs.core/rt-win-q1"
 leaf fn 14 "vs.core/rt-win-q2"
 leaf fn 15 "assoc"
 leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.AbstractCollection/-java-str" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom string?"] [6 :var "x"] [7 :let "f" [8 :call "java.util.AbstractCollection/-method" [9 :var "x"] [10 :const :other]] [11 :if [12 :any "no-axiom nil?"] [13 :any "no-axiom str"] [14 :any "op call"]]]]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

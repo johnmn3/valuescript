@@ -2,8 +2,7 @@ vs-record 1
 name java.util.TimeZone/getTimeZone
 source src/java/util/TimeZone.vs
 span sha256:5cfb5a912700a1504c3f526e7f7229895b68ac24fdff3948e90a2b15a0c0ca4f 536
-order 1000000
-module fn fn.wasm sha256:7b84106f042bf193de1ed354b86026f6d712eba749f7fe83e4fc738b8535ec57 3049 kind=1 arity=65
+module fn fn.wasm sha256:cac31c5738a3eb8443c07866a0a8fe5d4cce4e3eddd5646006e77295a1b894a8 3005 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -34,5 +33,9 @@ leaf fn 26 "str"
 leaf fn 27 "count"
 leaf fn 28 "0"
 leaf fn 29 ":"
+type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.TimeZone/getTimeZone" ["id"] [1 :if [2 :let "and__0" [3 :any "no-axiom map?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :var "id"] [9 :if [10 :any "no-axiom not"] [11 :call "vs.interop/throw!" [12 :const :other] [13 :const nil]] [14 :if [15 :any "no-axiom contains?"] [16 :call "java.util.TimeZone/-zone" [17 :var "id"]] [18 :if [19 :any "no-axiom contains?"] [20 :call "java.util.TimeZone/-zone" [21 :var "id"]] [22 :if [23 :any "no-axiom contains?"] [24 :call "java.util.TimeZone/-zone" [25 :var "id"]] [26 :let "off" [27 :call "java.util.TimeZone/-custom-offset" [28 :var "id"]] [29 :if [30 :any "no-axiom nil?"] [31 :call "java.util.TimeZone/-zone" [32 :const :other]] [33 :call "java.util.TimeZone/-zone" [34 :call "java.util.TimeZone/-offset-id" [35 :var "off"]]]]]]]]]]]
+cost none :any 3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

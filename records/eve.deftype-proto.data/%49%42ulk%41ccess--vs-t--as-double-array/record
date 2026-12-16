@@ -7,12 +7,12 @@ module value value.wasm sha256:253ac15028c6388f112df0bf9921d5679cde1eb85cb561965
 module meta meta.wasm sha256:72e10ca53d7ee483b53b449ecd9dd608d90533f8f95b99fc7312ac4c16e8302c 522 kind=0
 module meta.1 meta.1.wasm sha256:2db16b186e8732b7cb86d795a858fdf303c6d18c985c396258c7ec273fe6336d 619 kind=0
 module meta.2 meta.2.wasm sha256:786adaaaeacf4ae61d8c924f64d66ac8222e0759754ba3c31c5b531343fa5ab7 588 kind=0
-module meta.3 meta.3.wasm sha256:448f8211388354405d51e02d7e20729fcb51d145755bc54233e03f8112043da1 756 kind=0
+module meta.3 meta.3.wasm sha256:997fe4163615a9038e12523223fc787849d8945a94d831ac1973ee0e1b5484ea 773 kind=0
 module value.1 value.1.wasm sha256:e9ef28b1e64620b604c9f209a3520270730c041c531fa657c7f2b8e3a9090b44 515 kind=2 fname=eve.deftype-proto.data%2f%49%42ulk%41ccess--vs-t--as-int-array
 module meta.4 meta.4.wasm sha256:2735e253ddd02f555ab02e1a044ae0298fb9e942b2c876b3cbfb56977c7b63c7 519 kind=0
 module meta.5 meta.5.wasm sha256:9a7338e28fc8e0e7283af1700ffb2d07ca8d3786574c58a531efb5f61c00cb0b 616 kind=0
 module meta.6 meta.6.wasm sha256:6d16c14a41304c48fdcf2a128afddc883a11427cedcb221e25dd4b9839aeaf2d 582 kind=0
-module meta.7 meta.7.wasm sha256:d0b0c37a08ca9086cb4be704e301032f2f7b04e444f1b17f3acbbfe327f4b3ca 750 kind=0
+module meta.7 meta.7.wasm sha256:5aa9747f57eca0c8227d6c814adfbcb63b6bc98417680a2ad04f2b60894fd573 767 kind=0
 leaf value 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -38,9 +38,10 @@ leaf meta.3 6 "\x01-as-double-array"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-int-array"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -66,8 +67,13 @@ leaf meta.7 6 "\x01-as-int-array"
 leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
-leaf meta.7 10 "list"
-leaf meta.7 11 "merge"
-leaf meta.7 12 "vs.core/prog-h-def-meta!"
+leaf meta.7 10 "vs.core/rt-vec-lit"
+leaf meta.7 11 "list"
+leaf meta.7 12 "merge"
+leaf meta.7 13 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

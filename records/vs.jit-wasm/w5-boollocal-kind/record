@@ -10,5 +10,9 @@ leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.jit-wasm/w5-env-get"
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-boolmark-kind
+type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-boollocal-kind" ["env" "node"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :any "no-axiom >="] [7 :var "and__0"]]] [8 :let "k" [9 :call "vs.jit-wasm/w5-boolmark-kind" [10 :var "env"] [11 :call "vs.jit-wasm/ir-local-slot" [12 :var "node"]]] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :var "k"] [21 :const 0]]] [22 :const 0]]]
+cost none :any 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

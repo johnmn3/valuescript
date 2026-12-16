@@ -2,13 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-rng-mul
 source src/vs/jit_wasm.vs
 span sha256:9a6d3738d009d6666e4ab08f4b071916f01dbbff605c3d12eb11b14a6b373aac 344
-module fn fn.wasm sha256:1671af1665e907fff0b64cbcf631d9df46de32808a6e0563fee13fe13dbfa71e 2453 kind=1
+module fn fn.wasm sha256:196bc83d259d6ebc722c8612fc4589ae964396047ca65e2a85fe5dc4aa9c17d7 2475 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "less-or-equal"
+leaf fn 3 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/w5-rng-max
 inline vs.jit-wasm/w5-rng-min
 inline vs.jit-wasm/w5-rng-mk
 inline vs.jit-wasm/w5-rng-within?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :mul t3 t4 t5] [:Join [:tuple t5 t5] :nil t6] [:Join t6 :nil t2] [:Seqable [:or :nil t0] t3] [:Seqable [:or :nil t1] t4] [:Seqable t0 t7] [:Seqable t1 t8]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rng-mul" ["a" "b"] [1 :if [2 :let "and__0" [3 :call "vs.jit-wasm/w5-rng-within?" [4 :var "a"] [5 :const :other]] [6 :if [7 :var "and__0"] [8 :call "vs.jit-wasm/w5-rng-within?" [9 :var "b"] [10 :const :other]] [11 :var "and__0"]]] [12 :let "p1" [13 :any "no-axiom *"] [14 :let "p2" [15 :any "no-axiom *"] [16 :let "p3" [17 :any "no-axiom *"] [18 :let "p4" [19 :any "no-axiom *"] [20 :call "vs.jit-wasm/w5-rng-mk" [21 :call "vs.jit-wasm/w5-rng-min" [22 :call "vs.jit-wasm/w5-rng-min" [23 :var "p1"] [24 :var "p2"]] [25 :call "vs.jit-wasm/w5-rng-min" [26 :var "p3"] [27 :var "p4"]]] [28 :call "vs.jit-wasm/w5-rng-max" [29 :call "vs.jit-wasm/w5-rng-max" [30 :var "p1"] [31 :var "p2"]] [32 :call "vs.jit-wasm/w5-rng-max" [33 :var "p3"] [34 :var "p4"]]]]]]]] [35 :const nil]]]
+cost none :callee 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

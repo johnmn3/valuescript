@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-interned
 source src/vs/wasm/backend.vs
 span sha256:369781b75be4f46130a23c36d52ed8bbbfccf91b5fe6eef3470484c3f981f453 561
-module fn fn.wasm sha256:38368a0aed8ef739897cc8459ed869139fd5df025977fa80f45b86864c4450e6 1091 kind=1
+module fn fn.wasm sha256:8772c377e819aca60aec7dd8d6008bb107f4b2df55ba94bc0c595fa1a92551d7 1085 kind=1
 leaf fn 0 "vs.jit-wasm/-w1istr"
 leaf fn 1 "vs.wasm.backend/gap-mode"
 leaf fn 2 "lookup-value"
@@ -20,5 +20,9 @@ leaf fn 13 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 14 "true?"
 leaf fn 15 "vs.wasm.backend/__vs-lit-intern"
 inline vs.wasm.backend/gap!
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-interned" ["node"] [1 :let "off" [2 :call "vs.jit-wasm/-w1istr" [3 :var "node"]] [4 :if [5 :any "no-axiom <"] [6 :call "vs.wasm.backend/gap!" [7 :const :other]] [8 :if [9 :any "no-axiom true?"] [10 :call "vs.wasm.backend/__vs-lit-intern" [11 :var "off"]] [12 :var "off"]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

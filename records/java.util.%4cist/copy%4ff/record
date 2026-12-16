@@ -2,8 +2,7 @@ vs-record 1
 name java.util.List/copyOf
 source src/java/util/List.vs
 span sha256:3c3af01a1c4b12bbbed981d2086353644e3d9b3078f8a06f60aa93ae08b37e55 179
-order 1000000
-module fn fn.wasm sha256:d245fa5cd13b778c4517ca8cd6f867aae2521673df471f1a90e9e58eefe57cfc 3492 kind=1 arity=65
+module fn fn.wasm sha256:29be6ac7fb89d122ebb791ad63c51de0ec423576a4cb7490f2a3edf2a040d835 3464 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -37,5 +36,9 @@ leaf fn 29 "count"
 leaf fn 30 "first"
 leaf fn 31 "nth"
 leaf fn 32 "next"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Counted t2] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t3] [:Join [:or :nil [:seq t9]] t6 t8] [:Join [:or :nil t0] [:vec t11] t12] [:Join [:or :nil t9] t9 [:or :nil t10]] [:Join [:tuple] t13 t2] [:Join [:vec [:any :apply-unknown]] t12 t14] [:Join [:vec [:any :apply-unknown]] t14 t13] [:Join t2 :nil t4] [:Join t4 [:or :nil [:seq t1]] t7] [:Join t5 :nil t6] [:Join t7 t8 [:or :nil t5]] [:Seqable [:or :nil t0] t11] [:Seqable t2 t1] [:Seqable t5 t9]] [:fn [[[:or :nil t0]] [:vec t1]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.List/copyOf" ["c"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/bw-view
 source src/vs/core.vs
 span sha256:4000432b7473243e9f412fd87a57b79f3700fe52e8641e9efb687a81ab33cee7 85
-module fn fn.wasm sha256:0b7ec64415e0a3bc2752410586c9871820ea3845e106d17891725555af7fbebb 1309 kind=1
+module fn fn.wasm sha256:71644a76ae2effc1f063a699f53e43523bfd03707e78e579ed599c5aa0e464a9 1317 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 " vs-line-range?"
@@ -13,5 +13,9 @@ leaf fn 6 "vs.core/rt-truthy?"
 leaf fn 7 "vs.core/rt-struct-get"
 leaf fn 8 "vs.core/rt-ssub"
 inline vs.core/line-range?
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-ssub"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/bw-view" ["s" "lo" "hi"] [1 :any "no-axiom vs.core/rt-ssub"]]
+cost none :any 1
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

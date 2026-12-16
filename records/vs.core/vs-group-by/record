@@ -4,5 +4,9 @@ source src/vs/core.vs
 span sha256:4f74ea6348d5de75628c5ff714ff3ec4c888cc492fb30422474a9b9710ca0fa2 136
 module fn fn.wasm sha256:448fd533b0e28012af797b574f38eda7878a058914064ebd50e6db1f4c782f94 358 kind=1
 leaf fn 0 "vs.core/prog--group-by--2"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/vs-group-by" ["f" "coll"] [1 :any "no-axiom vs.core/prog--group-by--2"]]
+cost none :any 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

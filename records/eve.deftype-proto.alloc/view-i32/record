@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/view-i32
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:48c6012e92c79c4b9b50ead5f5d517cbadc90ffa3d20863ecdd9a94f3e75c6fa 283
-module meta meta.wasm sha256:4b9ad32c3c82c3e356225ce8cb6236aba49655d58a806db54e8bcd50fcb4e1b1 947 kind=0
-module fn fn.wasm sha256:87bf1471ce2f36dfb064ef032f54a2243789724dcf44b55264810cdd18ec071e 8514 kind=1 arity=66
+module meta meta.wasm sha256:a616172d274b5ae8086a7edc1f1e6aea4270adea59f60be1935f1d21fccdf3d6 961 kind=0
+module fn fn.wasm sha256:52bba044b53f3d230d52d48a38d0104ece13a32aaffee2bb473c638007420a0f 8657 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/view-i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,23 +21,26 @@ leaf meta 13 "\x02:tag"
 leaf meta 14 "\x01long"
 leaf meta 15 "zipmap"
 leaf meta 16 "with-meta"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "nth"
-leaf fn 2 "vs.core/num-long"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
-leaf fn 5 "vs.core/rt-ptc-call2"
-leaf fn 6 "vs.core/num-int"
-leaf fn 7 "vs.core/num-double"
-leaf fn 8 "aget"
-leaf fn 9 "vs.core/num-uadd-int"
-leaf fn 10 "vs.core/num-bor"
-leaf fn 11 "vs.core/num-uint"
-leaf fn 12 "vs.core/num-ulong"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/rt-same?"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
+leaf fn 6 "vs.core/rt-ptc-call2"
+leaf fn 7 "vs.core/rt-scope-open-mark"
+leaf fn 8 "vs.core/num-double"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/num-uadd-int"
 inline eve.deftype-proto.alloc/bytes-i32
 inline eve.mem/-plain-load-i32
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/view-i32" ["view" "field-off"] [1 :loop [["view'1" [2 :var "view"]] ["field-off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "arr" [5 :let "v__gdf663327189_0" [6 :var "view'1"] [7 :let "i__gdf663327189_0" [8 :const 0] [9 :let "r__gdf663327189_0" [10 :any "no-axiom vs.core/rt-nth-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--nth--2"] [14 :var "r__gdf663327189_0"]]]]] [15 :let "base" [16 :any "no-axiom vs.core/num-long"] [17 :if [18 :any "no-axiom nil?"] [19 :any "no-axiom vs.core/num-long"] [20 :call "eve.deftype-proto.alloc/bytes-i32" [21 :var "arr"] [22 :op "+" ["box" "box"] [23 :var "base"] [24 :var "field-off'1"]]]]]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

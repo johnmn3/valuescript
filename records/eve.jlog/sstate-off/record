@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/sstate-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:22f91a5b7b96c0434abe3626f5a5a356b1257227b0d56d7c5a676bc44d68f944 71
-module meta meta.wasm sha256:92a4222733bd4648c87fc8190abd1ff5583e74a35391591c40e97a7930d95815 853 kind=0
-module fn fn.wasm sha256:c2704c140111e60f6fc90cd4272ded9d266216c3f7bb3298e151d660f6148e0f 783 kind=1 arity=67
+module meta meta.wasm sha256:fba65ecb5d2a17ef6b85e6bec60a8fcd5c4e6df03666672faf0c9d963955882f 863 kind=0
+module fn fn.wasm sha256:a1f6d0dd640c078c9043e518f5b165497a43493b4af8c000d893d7b3e4ba0f4d 872 kind=1 arity=67
 leaf meta 0 "eve.jlog/sstate-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,20 +15,26 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x02:keys"
 leaf meta 10 "\x01n"
-leaf meta 11 "zipmap"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01i"
-leaf meta 14 "\x02:private"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "zipmap"
+leaf meta 13 "\x01k"
+leaf meta 14 "\x01i"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:n"
-leaf fn 3 "get"
-leaf fn 4 "eve.jlog/STATE_BASE"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-add"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "eve.jlog/STATE_BASE"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add :long t4 t3] [:Arith :add t5 t2 t6] [:Arith :mul :long t6 t4] [:Arith :mul t1 t7 t5] [:Get t8 [:key :n] t7] [:Join [:map :keyword t9] t0 t8] [:Seqable t0 [:tuple :keyword t9]]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/sstate-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :let "r__gdf999880957_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf999880957_0"]]] [15 :op "+" ["raw" "raw"] [16 :any "op var"] [17 :op "*" ["raw" "raw"] [18 :const 4] [19 :op "+" ["raw" "raw"] [20 :op "*" ["raw" "raw"] [21 :var "k"] [22 :var "n"]] [23 :var "i"]]]]]]]]
+cost none :any 5
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

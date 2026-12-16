@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/host-local?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:96e1c639821e8bbdce03460da94b81c1647e16685669c5e28c906f2b2849b222 48
-module meta meta.wasm sha256:5783cfdaf046983e6494810005045e1e69ed04a5f31c204fab57f6b2ad4d16f1 745 kind=0
-module fn fn.wasm sha256:5bebca5b46f8567d7d9d817fb3f8d389c6393eed7fc40c07fbaf69c80c5ab086 486 kind=1 arity=65
+module meta meta.wasm sha256:0291facc63942aad54e0e7cdc77e0c13d24aea26033dfc2d4d02d9c04419ba69 762 kind=0
+module fn fn.wasm sha256:6c988f72e271fc2ad1c47cc6df78165ed37c57330c4505d3c7661a423d9dffa8 569 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/host-local?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,12 +14,18 @@ leaf meta 6 "\x01host-local?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01f"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:host"
 leaf fn 1 "\x02:type-class"
-leaf fn 2 "get"
-leaf fn 3 "identical?"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "identical?"
+type 1 [:all [t0 t1] [[:Get t0 [:key :type-class] t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/host-local?" ["f"] [1 :any "no-axiom clojure.core/identical?"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

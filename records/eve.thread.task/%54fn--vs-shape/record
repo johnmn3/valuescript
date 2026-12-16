@@ -3,23 +3,24 @@ name eve.thread.task/Tfn--vs-shape
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:6fb3a602103e8d9bb1522a21ea84753aebd8e1a4d6785b4f5456a1f687334794 29
 order 1
-module value value.wasm sha256:21ab96d3ccb4dc15c16949ebf500ecd787b7fa38373f3c26414d83e030a650d0 644 kind=2
+module value value.wasm sha256:a71a37da81860d2102ee3cf01e4c59fb1b77fd804aeb8734792ccc66fb77a8a6 660 kind=2
 module meta meta.wasm sha256:a3bb4365cb3489f89cbec6a162c57a1a0d2c8119651f8f0a552c8ac05862072c 494 kind=0
-module meta.1 meta.1.wasm sha256:187b94273b22f979385783234ea088518946de042100f4869c412a0f280af330 767 kind=0
-module meta.2 meta.2.wasm sha256:bb16c189ee4844258ef47d1085687f4aa086c5cd3489af6d4e0b3d5c7c4c2fa4 755 kind=0
-module meta.3 meta.3.wasm sha256:081e24ca5b0e21ece0af4c1a8562afa20cc624f9bb92da5dd212164edb719ff1 822 kind=0
-module meta.4 meta.4.wasm sha256:2de6b88dd5e902f0828ceed04186d8cad32d5e5a23629161aef2a9eae81d11a2 599 kind=0
+module meta.1 meta.1.wasm sha256:14b6977fbf9c8bcce2551a9d12e93d7c2d7e67b0c88e88079f775b959c8e2cdb 777 kind=0
+module meta.2 meta.2.wasm sha256:052f7345be0e00d28d2f8934be428c0e2ce0aa2defd11d0df165a7c28e7c99d3 765 kind=0
+module meta.3 meta.3.wasm sha256:9ffa998dab9637579b33a67aa2a6bc4985908fb577b2051dcd3be8147a82ad02 823 kind=0
+module meta.4 meta.4.wasm sha256:affb743351a1a813c5abf5b1cea89a83723639f0ccfab2b5b2e32b94322ef7e5 619 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:84540a81c38ac4f35c7255ecabe4459578070c8077480d8f7f70bf80b1295cd1 726 kind=0
+module meta.6 meta.6.wasm sha256:37c7f07ebc1b50d4cf224c4368c37f84145fda739ffdb672f00914babbbf8cee 743 kind=0
 leaf value 0 "eve.thread.task/Tfn--vs-shape"
 leaf value 1 "eve.thread.task/Tfn"
 leaf value 2 "f"
 leaf value 3 "form"
 leaf value 4 "args"
-leaf value 5 "eve.thread.task/Tfn--vs-mat"
-leaf value 6 "make-fn-value"
-leaf value 7 "vs.core/prog-h-rec-shape!"
-leaf value 8 "vs.core/rt-def-set!"
+leaf value 5 "vs.core/rt-vec-lit"
+leaf value 6 "eve.thread.task/Tfn--vs-mat"
+leaf value 7 "make-fn-value"
+leaf value 8 "vs.core/prog-h-rec-shape!"
+leaf value 9 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.task/Tfn--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -35,9 +36,10 @@ leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01f"
 leaf meta.1 10 "\x01form"
 leaf meta.1 11 "\x01args"
-leaf meta.1 12 "list"
-leaf meta.1 13 "merge"
-leaf meta.1 14 "vs.core/prog-h-def-meta!"
+leaf meta.1 12 "vs.core/rt-vec-lit"
+leaf meta.1 13 "list"
+leaf meta.1 14 "merge"
+leaf meta.1 15 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.thread.task/->Tfn"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -50,9 +52,10 @@ leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01f"
 leaf meta.2 10 "\x01form"
 leaf meta.2 11 "\x01args"
-leaf meta.2 12 "list"
-leaf meta.2 13 "merge"
-leaf meta.2 14 "vs.core/prog-h-def-meta!"
+leaf meta.2 12 "vs.core/rt-vec-lit"
+leaf meta.2 13 "list"
+leaf meta.2 14 "merge"
+leaf meta.2 15 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.thread.task/Tfn--vs-new-ext"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf meta.3 2 "\x02:ns"
@@ -67,9 +70,10 @@ leaf meta.3 10 "\x01form"
 leaf meta.3 11 "\x01args"
 leaf meta.3 12 "\x01m__vsrec"
 leaf meta.3 13 "\x01e__vsrec"
-leaf meta.3 14 "list"
-leaf meta.3 15 "merge"
-leaf meta.3 16 "vs.core/prog-h-def-meta!"
+leaf meta.3 14 "vs.core/rt-vec-lit"
+leaf meta.3 15 "list"
+leaf meta.3 16 "merge"
+leaf meta.3 17 "vs.core/prog-h-def-meta!"
 leaf meta.4 0 " vs-record "
 leaf meta.4 1 "eve.thread.task/Tfn"
 leaf meta.4 2 "lookup-value"
@@ -78,7 +82,8 @@ leaf meta.4 4 "vs.core/rt-scat"
 leaf meta.4 5 "\x02:f"
 leaf meta.4 6 "\x02:form"
 leaf meta.4 7 "\x02:args"
-leaf meta.4 8 "vs.core/rt-var-set!"
+leaf meta.4 8 "vs.core/rt-vec-lit"
+leaf meta.4 9 "vs.core/rt-var-set!"
 leaf meta.5 0 "vs.core/prog-h-pr-install!"
 leaf meta.6 0 "eve.thread.task/map->Tfn"
 leaf meta.6 1 "vs.core/rt-var-of-fn"
@@ -90,8 +95,13 @@ leaf meta.6 6 "\x01map->Tfn"
 leaf meta.6 7 "vs.core/rt-kvmap-own"
 leaf meta.6 8 "\x02:arglists"
 leaf meta.6 9 "\x01m__0"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
+leaf meta.6 10 "vs.core/rt-vec-lit"
+leaf meta.6 11 "list"
+leaf meta.6 12 "merge"
+leaf meta.6 13 "vs.core/prog-h-def-meta!"
+type 1 [:any [:no-summary "vs.core/prog-h-rec-shape!"]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.task/Tfn--vs-shape" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

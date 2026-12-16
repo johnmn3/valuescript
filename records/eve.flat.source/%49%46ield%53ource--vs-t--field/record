@@ -7,17 +7,17 @@ module value value.wasm sha256:82b807d21c80cf82c46c89fe82053236641aaf2047a9d03d4
 module meta meta.wasm sha256:fbdc6a99fe8d032df85b310db84cb6e4f906977bca18dcc474006452eaf457dd 506 kind=0
 module meta.1 meta.1.wasm sha256:312fa230cd3e123890edd9b8f71fc0da78ba5f8f6069301e2af43bf106b46e76 603 kind=0
 module meta.2 meta.2.wasm sha256:a3c5d431a606de15bd6e1f49dfa32d81d4ddddc0a93e9e61f8bd6f961f197fa6 556 kind=0
-module meta.3 meta.3.wasm sha256:1fc8cc95103ad1e8c112581e8d88e53176e89c125f6512e217a6626baf4d813b 741 kind=0
+module meta.3 meta.3.wasm sha256:fea05962dc63cc8ca5fc23f9c1125b4ebbf3c6fbc6928d94bd8dd0173cf874e9 755 kind=0
 module value.1 value.1.wasm sha256:ff7d6ebe0544d6e6d6eb1fd21ff30cf0f57eec6f032f4cba52500a963b0c6797 506 kind=2 fname=eve.flat.source%2f%49%46ield%53ource--vs-t--field-map
 module meta.4 meta.4.wasm sha256:15edd30db133864834ff76070284428c7c3c85bbe763f641c451a09b1711b712 510 kind=0
 module meta.5 meta.5.wasm sha256:456e5ade7eba11e41c899c693ba90f5a7c9189a38b3af4ec1376fbb5436fb0e0 607 kind=0
 module meta.6 meta.6.wasm sha256:35ca6a509ed5d6fb3d4632b087dc7e8fc727860b97da675b4b379ea799e9847e 564 kind=0
-module meta.7 meta.7.wasm sha256:e6f45d3d2c708e1973efe45729ff09fa312d326990d2d95b219b65d7871a14b8 730 kind=0
+module meta.7 meta.7.wasm sha256:ef6cdd0fa23f832dc0138e311083a333ca83ce5d85a48690be9e4ed8bc6c680d 747 kind=0
 module value.2 value.2.wasm sha256:2a036c2747f95181582b4dce7a0bfefdcdd05fe69aca20437083ee7bc5bb477b 509 kind=2 fname=eve.flat.source%2f%49%46ield%53ource--vs-t--source-bytes
 module meta.8 meta.8.wasm sha256:82864f639a1ac0955f6a98479e26f5ecaa6309c621a580e1735f7ef8d9a4ce7a 513 kind=0
 module meta.9 meta.9.wasm sha256:e1f19a69ba79a6f649e92bbd259f773753aba75039e72982e65ea61f2f654d8b 610 kind=0
 module meta.10 meta.10.wasm sha256:5eca1442812d4f38d9aa094a65aeeb52676902fb3e57b3750076434ee8f4e749 570 kind=0
-module meta.11 meta.11.wasm sha256:0cd714a12dc003d9517c7db1d5ea437674eb63c75ceeb94850b64a529bc0ae2b 736 kind=0
+module meta.11 meta.11.wasm sha256:06e0b9df653ac208eaf46371f5c3418d06f2808c8bc849cceeb923901178f8d6 753 kind=0
 leaf value 0 "eve.flat.source/IFieldSource--vs-t--field"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -44,9 +44,10 @@ leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
-leaf meta.3 11 "list"
-leaf meta.3 12 "merge"
-leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf meta.3 11 "vs.core/rt-vec-lit"
+leaf meta.3 12 "list"
+leaf meta.3 13 "merge"
+leaf meta.3 14 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.flat.source/IFieldSource--vs-t--field-map"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -72,9 +73,10 @@ leaf meta.7 6 "\x01-field-map"
 leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
-leaf meta.7 10 "list"
-leaf meta.7 11 "merge"
-leaf meta.7 12 "vs.core/prog-h-def-meta!"
+leaf meta.7 10 "vs.core/rt-vec-lit"
+leaf meta.7 11 "list"
+leaf meta.7 12 "merge"
+leaf meta.7 13 "vs.core/prog-h-def-meta!"
 leaf value.2 0 "eve.flat.source/IFieldSource--vs-t--source-bytes"
 leaf value.2 1 "object-array"
 leaf value.2 2 "vs.core/rt-def-set!"
@@ -100,8 +102,13 @@ leaf meta.11 6 "\x01-source-bytes"
 leaf meta.11 7 "vs.core/rt-kvmap-own"
 leaf meta.11 8 "\x02:arglists"
 leaf meta.11 9 "\x01this"
-leaf meta.11 10 "list"
-leaf meta.11 11 "merge"
-leaf meta.11 12 "vs.core/prog-h-def-meta!"
+leaf meta.11 10 "vs.core/rt-vec-lit"
+leaf meta.11 11 "list"
+leaf meta.11 12 "merge"
+leaf meta.11 13 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.source/IFieldSource--vs-t--field" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

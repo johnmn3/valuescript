@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/tail
 source vendor/eve/src/eve/jlog.cljc
 span sha256:ab6d678b7da5be1a23097609cab1332fa71ab07352675257d0d7d34f0c78966c 126
-module meta meta.wasm sha256:d86008a68f611a9a6c994929385bd9b19ad43e5e5df1d0dc33ddadcba154e624 833 kind=0
-module fn fn.wasm sha256:d4893add33cc26a2a39371a039f2644894a881e1509253bf313eed02cb6e215e 827 kind=1 arity=66
+module meta meta.wasm sha256:537c80bf5faa32158c2598018b058a48367ef949626f12e238dfeaa3abb40a56 842 kind=0
+module fn fn.wasm sha256:b4345c5e245dd58ac84239a6c19dfd97c2441ccc665b1be5de6d22728564bd20 941 kind=1 arity=66
 leaf meta 0 "eve.jlog/tail"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,20 +17,26 @@ leaf meta 9 "Stripe K's tail word as it stands (the next seq to reserve)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01log"
 leaf meta 12 "\x01k"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
-leaf fn 1 "get"
-leaf fn 2 "eve.jlog/STRIPE_BASE"
-leaf fn 3 "lookup-value"
-leaf fn 4 "eve.jlog/STRIPE_STRIDE"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 8 "vs.core/rt-ptc-call2"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "eve.jlog/STRIPE_BASE"
+leaf fn 4 "lookup-value"
+leaf fn 5 "eve.jlog/STRIPE_STRIDE"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 9 "vs.core/rt-ptc-call2"
 inline eve.jlog/tail-off
 inline eve.mem/-load-i32
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t2 t3] [:Arith :mul :long t1 t2] [:Get t0 [:key :r] t4]] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/tail" ["log" "k"] [1 :call "eve.mem/-load-i32" [2 :let "r__gdf698593001_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf698593001_0"]]] [8 :call "eve.jlog/tail-off" [9 :var "k"]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,7 @@
+clojure.core/nth
+get
+vs.cost.infer/lf
+vs.cost.infer/m-of
+vs.cost.infer/r*
+vs.cost.infer/v-map
+vs.macros/defn-core

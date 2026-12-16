@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.task/form-hash
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:52a6e29c1869e9a2c2d4a969b50f3afbac13d57c21a32ef56c8a5e6cd9f0567e 484
-module meta meta.wasm sha256:b299826a6017c60ace51db118f5ba0f6d8d5bbeeac970def8a1b4e6ff9ee0fed 1087 kind=0
-module fn fn.wasm sha256:a8d957b5de72e915f4b29567c18ed109e2860258d72a8a8324541399649f84f2 1274 kind=1 arity=65
+module meta meta.wasm sha256:561d2264ee0a1532236fe39eef9c936639b58e5e9a698e4d4211b8d1bef4ae48 1101 kind=0
+module fn fn.wasm sha256:1ceb1d8e0d98ec437d5f6c6010e2cde7ae5bc13015b7e445e663d8ba5688992d 1404 kind=1 arity=65
 leaf meta 0 "eve.thread.task/form-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The hash a task's form is registered with (P\xc2\xa75.3 item 1), the same on every host: FNV-1a over its canonical\x0a   printing's UTF-16 units (eve.atom's name hash), so runtimes of different hosts sharing a domain cell compare it (a\x0a   host's own hash of a string, and its print order of a map, differ by host)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01form"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-bfb61efe1d6d6f71"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "eve.thread.task/canonical"
@@ -32,11 +33,16 @@ leaf fn 8 "vs.core/num-gt"
 leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "vs.core/num-quot"
 leaf fn 11 "vs.core/num-add"
-leaf fn 12 "conj!"
-leaf fn 13 "vs.core/num-mod"
-leaf fn 14 "persistent!"
-leaf fn 15 "reduce"
+leaf fn 12 "vs.core/rt-conj-door"
+leaf fn 13 "vs.core/prog--conj!--2"
+leaf fn 14 "vs.core/num-mod"
+leaf fn 15 "persistent!"
+leaf fn 16 "reduce"
 inline eve.encoding/utf16-units
 inline eve.int32/i32
+type 1 [:fn [[:nil] :long]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.task/form-hash" ["form"] [1 :any "no-axiom reduce"]]
+cost none :any 1
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

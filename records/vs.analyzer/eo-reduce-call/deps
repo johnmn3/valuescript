@@ -1,0 +1,13 @@
+-
+<
+=
+form-count
+form-nth
+vs.analyzer/eo-ext
+vs.analyzer/eo-fnarg!
+vs.analyzer/eo-join
+vs.analyzer/eo-none
+vs.analyzer/eo-unknown-call
+vs.analyzer/eo-walk
+vs.macros/defn-core
+vs.macros/or-core

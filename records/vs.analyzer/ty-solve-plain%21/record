@@ -1,0 +1,65 @@
+vs-record 1
+name vs.analyzer/ty-solve-plain!
+source src/vs/analyzer.vs
+span sha256:ebe88d88c85440c60c8bd51558924ed8977fc3eefdf904119f04dc47136d0a8d 3365
+module fn fn.wasm sha256:f74df73fb759430cb7db853fbe2beb3b7360e28663107e385ba280ac11afc5d0 10114 kind=1
+leaf fn 0 "vs.analyzer/ty-lo2"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.analyzer/ty-ss"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/ty-int-lt"
+leaf fn 8 "make-fn-value"
+leaf fn 9 "vs.analyzer/ty-msort"
+leaf fn 10 "vs.analyzer/ty-lo-merge"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "vs.analyzer/ty-exact-mode"
+leaf fn 13 "values-equal"
+leaf fn 14 "VS_TYPES_EXACT"
+leaf fn 15 "System/getenv"
+leaf fn 16 "1"
+leaf fn 17 "vs.analyzer/ty-preds"
+leaf fn 18 "count"
+leaf fn 19 "less-than"
+leaf fn 20 "less-or-equal"
+leaf fn 21 "get"
+leaf fn 22 "vs.analyzer/ty-sub"
+leaf fn 23 "vs.analyzer/ty-ready-in?"
+leaf fn 24 "assoc"
+leaf fn 25 "vs.analyzer/ty-fire!"
+leaf fn 26 ":Call"
+leaf fn 27 ":Arith"
+leaf fn 28 ":Join"
+leaf fn 29 ":Get"
+leaf fn 30 ":Assoc"
+leaf fn 31 ":Dissoc"
+leaf fn 32 ":Conj"
+leaf fn 33 ":Seqable"
+leaf fn 34 ":Reducible"
+leaf fn 35 ":Associative"
+leaf fn 36 "vs.analyzer/ty-watch"
+leaf fn 37 "vs.core/rt-vec-lit"
+leaf fn 38 "conj"
+leaf fn 39 "vs.analyzer/ty-zk"
+leaf fn 40 "vs.analyzer/ty-tv?"
+leaf fn 41 "string?"
+leaf fn 42 "#"
+leaf fn 43 "vs.analyzer/ty-seen"
+leaf fn 44 "identity"
+leaf fn 45 "vs.analyzer/ty-unify!"
+inline vs.analyzer/ty-exact?
+inline vs.analyzer/ty-lo-flush!
+inline vs.analyzer/ty-out-ix
+inline vs.analyzer/ty-seen-hit
+inline vs.analyzer/ty-seen-put!
+inline vs.analyzer/ty-ss-new
+inline vs.analyzer/ty-watch-into
+inline vs.analyzer/ty-zonk-in
+type 1 [:fn [[] :boolean]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-solve-plain!" [] [1 :let "_" [2 :call "vs.analyzer/ty-lo-flush!"] [3 :let "s0" [4 :any "no-axiom deref"] [5 :let "s1" [6 :if [7 :any "no-axiom nil?"] [8 :call "vs.analyzer/ty-ss-new"] [9 :var "s0"]] [10 :let "ex" [11 :call "vs.analyzer/ty-exact?"] [12 :loop [["fired" [13 :const :other]] ["st" [14 :var "s1"]] ["n" [15 :any "no-axiom nth"]] ["w" [16 :any "no-axiom nth"]] ["lh" [17 :any "no-axiom nth"]] ["moved" [18 :any "no-axiom nil?"]]] [19 :let "ps" [20 :any "no-axiom deref"] [21 :let "lo" [22 :any "no-axiom nth"] [23 :let "from-lo" [24 :any "no-axiom <"] [25 :let "pos" [26 :if [27 :var "from-lo"] [28 :any "no-axiom nth"] [29 :var "n"]] [30 :if [31 :if [32 :var "from-lo"] [33 :const :other] [34 :any "no-axiom <="]] [35 :any "op do"] [36 :let "n1" [37 :if [38 :var "from-lo"] [39 :var "n"] [40 :any "no-axiom +"]] [41 :let "lh1" [42 :if [43 :var "from-lo"] [44 :any "no-axiom +"] [45 :var "lh"]] [46 :if [47 :if [48 :var "from-lo"] [49 :any "no-axiom some?"] [50 :const :other]] [51 :recur [52 :var "fired"] [53 :var "st"] [54 :var "n1"] [55 :var "w"] [56 :var "lh1"] [57 :const :other]] [58 :let "p" [59 :any "no-axiom nth"] [60 :let "sub" [61 :any "no-axiom deref"] [62 :if [63 :call "vs.analyzer/ty-ready-in?" [64 :var "sub"] [65 :var "p"]] [66 :any "op do"] [67 :let "h" [68 :any "no-axiom nth"] [69 :let "ix" [70 :if [71 :var "from-lo"] [72 :const nil] [73 :if [74 :var "ex"] [75 :const nil] [76 :if [77 :any "no-axiom ="] [78 :const nil] [79 :call "vs.analyzer/ty-out-ix" [80 :var "h"]]]]] [81 :if [82 :any "no-axiom nil?"] [83 :recur [84 :var "fired"] [85 :var "st"] [86 :var "n1"] [87 :call "vs.analyzer/ty-watch-into" [88 :var "w"] [89 :call "vs.analyzer/ty-watch" [90 :var "sub"] [91 :var "p"]] [92 :var "pos"]] [93 :var "lh1"] [94 :const :other]] [95 :let "z" [96 :call "vs.analyzer/ty-zonk-in" [97 :var "sub"] [98 :var "p"]] [99 :let "a" [100 :any "no-axiom nth"] [101 :let "k" [102 :if [103 :call "vs.analyzer/ty-tv?" [104 :var "a"]] [105 :var "a"] [106 :if [107 :any "no-axiom ="] [108 :let "b" [109 :any "no-axiom nth"] [110 :if [111 :any "no-axiom string?"] [112 :var "b"] [113 :const :other]]] [114 :if [115 :any "no-axiom string?"] [116 :var "a"] [117 :const :other]]]] [118 :let "m" [119 :any "no-axiom assoc"] [120 :let "o2" [121 :any "no-axiom nth"] [122 :let "sn" [123 :any "no-axiom deref"] [124 :let "cur" [125 :if [126 :any "no-axiom nil?"] [127 :const nil] [128 :any "no-axiom get"]] [129 :let "e" [130 :if [131 :any "no-axiom nil?"] [132 :const nil] [133 :call "vs.analyzer/ty-seen-hit" [134 :var "cur"] [135 :var "m"] [136 :any "no-axiom nth"]]] [137 :let "o1" [138 :if [139 :any "no-axiom nil?"] [140 :const nil] [141 :call "vs.analyzer/ty-zonk-in" [142 :var "sub"] [143 :any "no-axiom nth"]]] [144 :if [145 :any "no-axiom nil?"] [146 :any "op do"] [147 :if [148 :any "no-axiom ="] [149 :recur [150 :var "fired"] [151 :any "vector-items"] [152 :var "n1"] [153 :var "w"] [154 :var "lh1"] [155 :const :other]] [156 :if [157 :if [158 :call "vs.analyzer/ty-tv?" [159 :var "o1"]] [160 :const :other] [161 :call "vs.analyzer/ty-tv?" [162 :var "o2"]]] [163 :any "op do"] [164 :recur [165 :var "fired"] [166 :var "st"] [167 :var "n1"] [168 :call "vs.analyzer/ty-watch-into" [169 :var "w"] [170 :call "vs.analyzer/ty-watch" [171 :var "sub"] [172 :var "p"]] [173 :var "pos"]] [174 :var "lh1"] [175 :const :other]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

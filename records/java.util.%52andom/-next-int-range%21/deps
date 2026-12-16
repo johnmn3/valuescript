@@ -1,0 +1,17 @@
++
+-
+<
+=
+>=
+bit-and
+java.util.Random/-next!
+java.util.Random/-p32
+mod
+neg?
+quot
+vs.interop/throw!
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

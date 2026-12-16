@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-sp-fresh-defn?
 source src/vs/analyzer.vs
 span sha256:10c03874047382b35d62257a7138ec9f2781268a662d078e7974384409484fc7 926
-module fn fn.wasm sha256:23d7ab4b73f98b91bb02b5bec896e950f4e140a3c5592aabc04b7e3d5077eb72 4355 kind=1
+module fn fn.wasm sha256:8b2c99e4bac17aae0724187a50292d4441ba3bff5d157e82a56655a18144a820 4513 kind=1
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -23,9 +23,17 @@ leaf fn 16 "vs.analyzer/reader-accum-new"
 leaf fn 17 "vs.analyzer/make-vector"
 leaf fn 18 "vs.macros/add-binding-locals"
 leaf fn 19 "vs.analyzer/zh-sp-fresh?"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-double"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f6-direct-def-ent
 inline vs.analyzer/f6-direct-flag?
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0] :none] [:or :boolean :nil]]]]
+typed 0 any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-sp-fresh-defn?" ["h" "x" "locals" "ns" "depth"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "qn" [4 :any "no-axiom reader-symbol-ns"] [5 :let "d" [6 :any "no-axiom deref"] [7 :let "e" [8 :if [9 :let "or__0" [10 :any "no-axiom nil?"] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :call "vs.analyzer/f1-local?" [16 :var "locals"] [17 :var "nm"]] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :call "vs.analyzer-scope/nsc-defs-has?" [22 :var "ns"] [23 :any "no-axiom str"]]]]]] [24 :const nil] [25 :call "vs.analyzer/f6-direct-def-ent" [26 :var "d"] [27 :if [28 :any "no-axiom nil?"] [29 :any "no-axiom str"] [30 :any "no-axiom str"]]]] [31 :let "parts" [32 :if [33 :any "no-axiom nil?"] [34 :const nil] [35 :if [36 :let "or__0'1" [37 :call "vs.analyzer/f6-direct-flag?" [38 :any "no-axiom form-nth"] [39 :const :other]] [40 :if [41 :var "or__0'1"] [42 :var "or__0'1"] [43 :let "or__1'1" [44 :call "vs.analyzer/f6-direct-flag?" [45 :any "no-axiom form-nth"] [46 :const :other]] [47 :if [48 :var "or__1'1"] [49 :var "or__1'1"] [50 :call "vs.analyzer/f6-direct-flag?" [51 :any "no-axiom form-nth"] [52 :const :other]]]]]] [53 :const nil] [54 :call "vs.analyzer/f6-row-defn-parts" [55 :any "no-axiom form-nth"]]]] [56 :let "ps" [57 :if [58 :any "no-axiom nil?"] [59 :const nil] [60 :any "no-axiom form-nth"]] [61 :if [62 :if [63 :any "no-axiom nil?"] [64 :const :other] [65 :any "no-axiom not"]] [66 :const :other] [67 :call "vs.analyzer/zh-sp-fresh?" [68 :any "no-axiom form-nth"] [69 :call "vs.macros/add-binding-locals" [70 :var "ps"] [71 :call "vs.analyzer/f1-locals0"]] [72 :var "ns"] [73 :any "no-axiom +"] [74 :var "nm"]]]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

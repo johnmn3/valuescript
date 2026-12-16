@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/logging-sio?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:9928f69657fac0eb0c132c6bbcaa375b08716060d5d9bfc338071788a0a5337f 102
-module meta meta.wasm sha256:d02ab23ba57e65526ea1fc5b65b2fef15522d17e596c5289580964a10e610253 749 kind=0
-module fn fn.wasm sha256:17d039515da270a80861a3a969f3faf75a8893990f4b6876be6a95ce6c3d935e 601 kind=1 arity=65
+module meta meta.wasm sha256:8161b25f4067fd2d8f46ea86116c1bd6416099f5c11e5527c0a8d2a974056947 766 kind=0
+module fn fn.wasm sha256:7db1b44956a37f8f0c1d9dcfc3248be0f134f824c6f053e3d572d955dc0d1d2e 609 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/logging-sio?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,13 +14,18 @@ leaf meta 6 "\x01logging-sio?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01sio"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.deftype-proto.alloc/LoggingSlabIO"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/logging-sio?" ["sio"] [1 :any "no-axiom vs.core/num-equals"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

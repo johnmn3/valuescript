@@ -2,8 +2,7 @@ vs-record 1
 name vs.base.region/scratch!
 source src/vs/base/region.vs
 span sha256:a786d7d46765e1ae8a70994fbcc2fd3d4298818e9917652650346be63a30c545 58
-order 1000000
-module fn fn.wasm sha256:00cdc10002fc925ad118a6c7f706dc2da565840165d40b9b127dcea075be4a8a 1349 kind=1 arity=65
+module fn fn.wasm sha256:9fecdcd27f77eaefa9d5d1e3c5dd7249d469ce8f7e4adedb001e689280bc093f 1343 kind=1 arity=65
 leaf fn 0 "vs.base.region/WASM_PAGE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "quot"
@@ -16,5 +15,9 @@ leaf fn 8 "throw-error"
 leaf fn 9 "identity"
 leaf fn 10 "\x02:addr"
 leaf fn 11 "\x02:len"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t1] [:Arith :mul :long t2 t3] [:Arith :quot t1 :long t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.base.region/scratch!" ["n"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

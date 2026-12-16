@@ -1,0 +1,6 @@
+vector
+vs.analyzer/eo-effect-line
+vs.analyzer/eo-own-line
+vs.analyzer/eo-summary-entry
+vs.core/rt-drop-own
+vs.macros/defn-core

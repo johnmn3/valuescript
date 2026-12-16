@@ -2,12 +2,11 @@ vs-record 1
 name vs.interop/invoke
 source src/vs/interop.vs
 span sha256:61a8eeaed6810ade8953e77de21ddaaddef82a5dd8463d5f06f339291ab1d49b 660
-order 1000000
 module fn fn.wasm sha256:684ac2a0477d6905e1491f1247aab420ef29ee765a9387871d9f2c75e37364bb 943 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:f78cdf1ab4f34fbee0f1af9332a407c2962f1a3390b9a6827c523d1317691b0f 983 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:6d8d34029cdc40fd8a198adcefae6267990e53c6a6dad71d15050e3c6d61e466 1063 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:965015a532e591459aef9eb14aec6012681bbfb60e82a856560b5a2ab445a97b 1089 kind=1 arity=69
-module fn.4 fn.4.wasm sha256:a508ce8b4aa81f195677f7edcd602ab11529b1fd98e32b39ef3743dc21faaf7e 653 kind=1 arity=70
+module fn.1 fn.1.wasm sha256:0e540ea6f94b7bbc809eaff20929c35f8c5861973abf03d5950112b9d1aa51a3 1007 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:455bab69990af0f3d097b48d28c8c3b403a33573b3c15fcd28166ec4d1df44d4 1085 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:480854d9841b2ed63894a23fb477a358f5569593163cbbdd4505746b3e70befc 1103 kind=1 arity=69
+module fn.4 fn.4.wasm sha256:38e13b24a0ee3a21786216f31f8caad9356332acc51905a58a4533b97fc89012 671 kind=1 arity=70
 leaf fn 0 "vs.interop/-calls"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -19,20 +18,28 @@ leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "deref"
 leaf fn.1 3 "vs.interop/class-name-of"
 leaf fn.1 4 "get"
-leaf fn.1 5 "vs.interop/invoke*"
+leaf fn.1 5 "vs.core/rt-vec-lit"
+leaf fn.1 6 "vs.interop/invoke*"
 leaf fn.2 0 "vs.interop/-calls"
 leaf fn.2 1 "lookup-value"
 leaf fn.2 2 "deref"
 leaf fn.2 3 "vs.interop/class-name-of"
 leaf fn.2 4 "get"
-leaf fn.2 5 "vs.interop/invoke*"
+leaf fn.2 5 "vs.core/rt-vec-lit"
+leaf fn.2 6 "vs.interop/invoke*"
 leaf fn.3 0 "vs.interop/-calls"
 leaf fn.3 1 "lookup-value"
 leaf fn.3 2 "deref"
 leaf fn.3 3 "vs.interop/class-name-of"
 leaf fn.3 4 "get"
-leaf fn.3 5 "vs.interop/invoke*"
-leaf fn.3 6 "apply"
-leaf fn.4 0 "vs.interop/invoke*"
+leaf fn.3 5 "vs.core/rt-vec-lit"
+leaf fn.3 6 "vs.interop/invoke*"
+leaf fn.3 7 "apply"
+leaf fn.4 0 "vs.core/rt-vec-lit"
+leaf fn.4 1 "vs.interop/invoke*"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t22] [:Get [:or :nil t10] :keyword :keyword] [:Get [:or :nil t10] [:key :vs-type] t23] [:Get [:or :nil t15] :keyword :keyword] [:Get [:or :nil t15] [:key :vs-type] t24] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t25] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t26] [:Get [:or :nil t6] :keyword :keyword] [:Get [:or :nil t6] [:key :vs-type] t27]] [:fn [[[:or :nil t0] :string] [:any :apply-unknown]] [[[:or :nil t1] :string t2] [:any :apply-unknown]] [[[:or :nil t3] :string t4 t5] [:any :apply-unknown]] [[[:or :nil t6] :string t7 t8 t9] [:any :apply-unknown]] [[[:or :nil t10] :string t11 t12 t13 t14] [:any :apply-unknown]] [[[:or :nil t15] :string t16 t17 t18 t19 t20 & t21] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.interop/invoke" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name eve.guard/unwrap
 source vendor/eve/src/eve/guard.clj
 span sha256:ce051b3a4b2695c6e5bf7a5bbd539387ce131f45a97023947db53e11f51f8bde 145
-module meta meta.wasm sha256:4db65fd4140ad6dcbf509ccdd616347a496df6cc05e6fd4b101573abf2660236 827 kind=0
+module meta meta.wasm sha256:e4883fefe131e131e6bfc4017b6311a7093097ad409a0b7b4972bda9e9d5de13 841 kind=0
 module fn fn.wasm sha256:ea615d11221fc95eb6465f8d3c13eb2196535a97014af77d2e0a42027c846fca 1574 kind=1 arity=65
 leaf meta 0 "eve.guard/unwrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The slab-backed value under a proxy (checked); anything else as is."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.guard/IGuarded"
 leaf fn 1 "vs.core/prog-h-type-object"
 leaf fn 2 "map?"
@@ -37,5 +38,9 @@ leaf fn 13 "eve.guard/IGuarded--vs-t--unwrap"
 leaf fn 14 "vs.core/rt-ptc-call1"
 inline eve.guard/-unwrap
 inline vs.interop/instance-of?
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:open-protocol "eve.guard/IGuarded"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.guard/unwrap" ["x"] [1 :if [2 :call "vs.interop/instance-of?" [3 :any "no-axiom vs.core/prog-h-type-object"] [4 :var "x"]] [5 :call "eve.guard/-unwrap" [6 :var "x"]] [7 :var "x"]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

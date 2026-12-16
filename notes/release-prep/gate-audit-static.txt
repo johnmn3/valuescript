@@ -1,0 +1,120 @@
+tree 3298335813ad3d8ceb6524cd839b9f01b18a0003  at 2026-12-13 08:24 EST  load1 69.55
+
+### G1a  $ grep -n 'skip-dirs' toolchain/check-caps-drift.vs toolchain/check-build-lock.vs
+toolchain/check-caps-drift.vs:59:(def ^:private skip-dirs #{"records" ".git" "node_modules"})
+toolchain/check-caps-drift.vs:71:                  (if (contains? skip-dirs nm)
+toolchain/check-build-lock.vs:49:(def ^:private skip-dirs #{"records" ".git" "node_modules"})
+toolchain/check-build-lock.vs:60:                  (if (contains? skip-dirs nm)
+--> exit 0  wall 9579 ms
+
+### G1b  $ grep -nE 'release|caps' scripts/check-tier1
+--> exit 1  wall 12 ms
+
+### G1c  $ grep -nE 'records mode|record-caps|release/verdict|tc-release' toolchain/check-caps-drift.vs
+--> exit 1  wall 22 ms
+
+### G2  $ grep -nE '^\(def (host-names|host-prefixes|leaf-modules|dynamic-names)|^\(defn-? (module-caps|direct-caps|reach|verdict)' src/vs/toolchain/release.vs
+226:(def host-names
+242:(def host-prefixes ["System/" "wasi/"])
+264:(def dynamic-names
+270:(def leaf-modules #{"l" "u" "r" "h" "k" "env"})
+272:(defn- module-caps
+290:(defn direct-caps
+358:(defn reach
+402:(defn verdict
+--> exit 0  wall 29 ms
+
+### G3a  $ grep -nE '"l"' src/vs/toolchain/build_proof.vs
+--> exit 1  wall 12 ms
+
+### G3b  $ grep -nE 'classify-import|leaf-modules' src/vs/toolchain/release.vs
+270:(def leaf-modules #{"l" "u" "r" "h" "k" "env"})
+274:   any other import goes through build-proof's classify-import (a wasi or vs.host import is proven, an unknown refused)"
+281:                (if (contains? leaf-modules module)
+283:                  (let [c (proof/classify-import module name (:kind imp))]
+--> exit 0  wall 9 ms
+
+### G4a  $ sed -n '81,84p' toolchain/vs-lib.vs
+(def ^:private vs-baseline
+  #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+    "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"
+    "wasi:io/poll" "wasi:io/streams" "wasi:random/random"})
+--> exit 0  wall 7 ms
+
+### G4b  $ ls release/caps/*.caps.edn | wc -l; grep -L ':caps #{}' release/caps/*.caps.edn | wc -l; grep -l 'grandfather' release/caps/*.caps.edn | wc -l
+175
+100
+175
+--> exit 0  wall 39 ms
+
+### G5  $ grep -l ':dynamic true' release/caps/*.caps.edn | wc -l; grep -n 'is not :dynamic' src/vs/toolchain/release.vs
+18
+416:                                          ", a dynamic Var reach, and " lib " is not :dynamic") {:record n :library lib}))
+--> exit 0  wall 29 ms
+
+### G6a  $ grep -nE '^\(defn-? (reverse-closure|delta-touches)|owner-grant' src/vs/toolchain/release.vs | head -6
+19:     delta caps.edn    :image {:delta true :base <sha> :parent <sha> :library <lib> :owner-grants #{lib…}
+392:(defn reverse-closure
+481:(defn- delta-touches
+484:  [library owner-grants bundle rows]
+488:        grants (set owner-grants)]
+500:  [{:keys [base parent library owner-grants ents touches mtext v bundle]}]
+--> exit 0  wall 47 ms
+
+### G6b  $ ls test/fixtures/release/caps/; grep -nE 'redef|foreign|owner' test/vs/release_test.vs | head -8
+README.md
+bundle.edn
+delta-unauth-cap
+35:  (rel/cut-delta {:base base-sha :parent parent :library library :owner-grants (or grants #{}) :base-ents base-ents
+93:  (testing "a redef of g that names wasi/path-read widens its caller f: refused, naming the caller's path"
+98:  (testing "a delta redefining another library's Var with no owner grant is refused"
+100:                 "with no owner grant")))
+101:  (testing "with the owner grant, and within caps, it is accepted"
+128:                                    :image {:delta true :base base-sha :parent base-sha :library "fixture/pure" :owner-grants #{}
+--> exit 0  wall 27 ms
+
+### G7a  $ grep -n 'caps-manifest' docs/image-runner/image_jar.vs
+7:     META-INF/vs/caps.edn        the existing metadata file (caps-manifest shape) + :image {:manifest :symtab :records :modules}
+63:   (assoc (jar/caps-manifest "image:core" "vs.image" {:vs #{}})   ;; :caps unproven here: no build-proof run (a java -jar run is refused until it is)
+254:        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:records" "vs.image" {:vs #{}})
+292:        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs #{}})
+336:        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs #{}})
+397:        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:core" "vs.image" {:vs #{}})
+--> exit 0  wall 19 ms
+
+### G7b  $ grep -o ':cap-verdict {[^}]*}' release/RELEASE.edn
+:cap-verdict {:checked 19088 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 1495 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 5419 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 6231 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 486 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 3179 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 1 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 70 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 5 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 120 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 1 :ok true}
+:cap-verdict {:against "7e6f048234e56d360198dfd25149bfce991d93ecbbaacf9a80b7f006d2aa7c6a" :checked 1 :ok true}
+--> exit 141  wall 16 ms
+
+### G8a  $ grep -n 'leaf facts\|LEAF' test/vs/jar_consumer_caps_test.vs | head -3
+4:   META-INF/vs/caps.edn enters a consumer project's world as LEAF FACTS, without re-analysis; a dep
+--> exit 0  wall 29 ms
+
+### G8b  $ echo hits=$(grep -rlE 'vs.toolchain.release' src/vs/toolchain/build_model.vs toolchain/build-lock.vs src/vs/toolchain/vs_install.vs toolchain/vs-install.vs 2>/dev/null | wc -l)
+hits=0
+--> exit 0  wall 36 ms
+
+### G9a  $ grep -cE 'grant|caps|capabilit' src/term/hosts/c/vs-embed.c src/engine/aot/vs-boot.c src/term/hosts/node/vs-load-node.mjs
+src/term/hosts/c/vs-embed.c:0
+src/engine/aot/vs-boot.c:0
+src/term/hosts/node/vs-load-node.mjs:0
+--> exit 1  wall 14 ms
+
+### G9b  $ grep -n 'check-world!' src/vs/host.vs src/vs/host/roots.vs | head -4
+src/vs/host.vs:39:   manifest once at startup (check-world!, startup!) — require-family! stays the per-op backstop.
+src/vs/host.vs:109:;; launch (grant-ops / launch-env), and a program checks its required families once at startup (check-world!) instead
+src/vs/host.vs:197:(defn check-world!
+src/vs/host.vs:205:     (check-world! required grant) — served-ops defaults to (served)
+--> exit 0  wall 38 ms
+

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-wide-method-call
 source src/vs/jit_wasm.vs
 span sha256:472da1268bd74c7657f0210b355f1695069da18aeed8d4fb647639d621ba138e 1231
-module fn fn.wasm sha256:b0dc06b589574209d7ae451df2ba47dd7ffa493af7392c0a74040ac87a75a5e1 3981 kind=1
+module fn fn.wasm sha256:59b6b78bab8379ec662d6aabc911bb6e783cfcda5d8fb2b0016174f5a062c649 4139 kind=1
 leaf fn 0 "vs.jit-wasm/uni-flag"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/wu-fi-d5"
@@ -25,11 +25,19 @@ leaf fn 18 "vs.core/-host-method-call-5"
 leaf fn 19 "vs.core/-host-method-call-6"
 leaf fn 20 "vs.jit-wasm/wasm-intern-str"
 leaf fn 21 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-double"
 inline vs.jit-wasm/interop-arg
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w5-wide-fi-d
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wext-d-funcidx
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:any [:no-summary "vs.jit-wasm/frame-count"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w6-emit-wide-method-call" ["mb" "node" "env" "noff" "argc"] [1 :let "n" [2 :any "no-axiom +"] [3 :let "fi" [4 :if [5 :call "vs.jit-wasm/uni-flag" [6 :var "mb"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit-wasm/wu-fi-d5"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/wu-fi-d6"] [13 :if [14 :let "and__0" [15 :any "no-axiom <="] [16 :if [17 :var "and__0"] [18 :any "no-axiom >="] [19 :var "and__0"]]] [20 :any "no-axiom +"] [21 :const -1]]]] [22 :if [23 :call "vs.jit-wasm/host-call-abi" [24 :var "mb"]] [25 :call "vs.jit-wasm/wext-d-funcidx" [26 :var "n"]] [27 :const -1]]] [28 :if [29 :any "no-axiom <"] [30 :call "vs.jit-wasm/emit-gap"] [31 :any "op do"]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

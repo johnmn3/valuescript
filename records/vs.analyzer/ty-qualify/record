@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ty-qualify
+source src/vs/analyzer.vs
+span sha256:502338558c142fdbf6819f96a1cd96f15bdc5eb20e3ec609c12c624e40faffc1 102
+module fn fn.wasm sha256:00ddefc7f16718b5ec63c8f78e0319de284af0bf49f04f210fd18668b51b29e8 503 kind=1
+leaf fn 0 "/"
+leaf fn 1 "vs.analyzer/ty-in-str?"
+leaf fn 2 "vs.analyzer-scope/nsc-name"
+leaf fn 3 "str"
+type 1 [:all [t0] [] [:fn [[:string t0] :string]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-qualify" ["nm" "nsc"] [1 :if [2 :call "vs.analyzer/ty-in-str?" [3 :var "nm"] [4 :const :other]] [5 :var "nm"] [6 :any "no-axiom str"]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

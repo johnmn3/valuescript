@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/s64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:46ac10e91ab281fd1c4b9ef058c6ea753a8fb449fb4cae8545225b4edbbaac75 48
-module meta meta.wasm sha256:002d2bdcfdd851acdf736a030048b375a92042fc3d593c7f154e56992e5b6e7f 770 kind=0
-module fn fn.wasm sha256:5e2e9d47bfc15aa345c053c5ce3ce91162999987b49839bb560c7fc850e134b7 13768 kind=1 arity=65
+module meta meta.wasm sha256:9462c2c3a2a0af5845ffe4000e1d5be4fae8ba3651144f52363422546c06ebcc 788 kind=0
+module fn fn.wasm sha256:8ec0bd342c2752120cd7842f622711aaee79fc28b672d316d73ea6daa04e1cda 11610 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/s64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,22 +14,27 @@ leaf meta 6 "\x01s64"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01off"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.hamt-util/xxh3-secret"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/rt-scope-open-mark"
-leaf fn 5 "vs.core/num-double"
-leaf fn 6 "aget"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "identity"
-leaf fn 10 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "aget"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-long"
+leaf fn 10 "vs.core/num-mul"
 inline eve.hamt-util/read-u64le
+type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0] [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/s64" ["off"] [1 :call "eve.hamt-util/read-u64le" [2 :any "op var"] [3 :var "off"]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

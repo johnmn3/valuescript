@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-boxed-long
 source src/vs/wasm/backend.vs
 span sha256:3ee66fce9322af92e154a9f770b12a0aee78a95a66277b49ced3098dbadc4894 718
-module fn fn.wasm sha256:bd5f53f02bd3c16afd5f4f194451b6824d0c26c4550ba1a25149949ca81e200e 1518 kind=1
+module fn fn.wasm sha256:9231d1b6cd851820d4867ae1ef30bc8fccd9f9143bdfbdd277db46b09c6eafad 1512 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
 leaf fn 2 "l"
@@ -38,5 +38,9 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-rung-boxed-long" ["cx" "node" "env"] [1 :let "t" [2 :call "vs.wasm.backend/lsym" [3 :call "vs.jit-wasm/w5-mmap-scratch" [4 :call "vs.wasm.backend/cx-mb" [5 :var "cx"]]]] [6 :let "noff" [7 :call "vs.jit-wasm/wasm-intern-str" [8 :const :other]] [9 :if [10 :any "no-axiom <"] [11 :call "vs.wasm.backend/gap!" [12 :const :other]] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.compiler-utils/dsl-list3" [16 :any "op quote"] [17 :var "t"] [18 :call "vs.wasm.backend/dcall-form" [19 :var "cx"] [20 :call "vs.compiler-utils/dsl-list1" [21 :call "vs.compiler-utils/pair-form" [22 :call "vs.wasm.backend/d-emit-as-boxed" [23 :var "cx"] [24 :var "node"] [25 :var "env"] [26 :any "op var"]]]] [27 :var "noff"] [28 :call "vs.jit-wasm/wu-fi-d1"]]] [29 :call "vs.wasm.backend/d-lng-of" [30 :var "t"]]]]]]]
+cost none :callee 4
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

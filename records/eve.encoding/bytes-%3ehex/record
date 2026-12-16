@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/bytes->hex
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:44df5ecd4431a668acb2f1e61a73dfd5b0170855f3aa984e1f75bbc2970a479d 195
-module meta meta.wasm sha256:3ab6e08009bd2649488e33f33a3269f5f530f43ecfcf49709e01899fc15c03e2 721 kind=0
-module fn fn.wasm sha256:5c4630a3be379811dbdeec0580890611663f59710127216b0a590e09b1078db9 2205 kind=1 arity=65
+module meta meta.wasm sha256:c698a0ff5327ab7b2b6bf021b35f22af93088c2d509d596cfa38f8775ed8b33a 738 kind=0
+module fn fn.wasm sha256:e1fe8675bb63825d2249b0e90a8818811ba1991e3c124769d48fac14ebfa719f 3996 kind=1 arity=65
 leaf meta 0 "eve.encoding/bytes->hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,25 +14,31 @@ leaf meta 6 "\x01bytes->hex"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01b"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "str"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/rt-scope-open-mark"
 leaf fn 4 "transient"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "eve.encoding/HEX2"
-leaf fn 9 "aget"
-leaf fn 10 "vs.core/rt-long-of"
-leaf fn 11 "nth"
-leaf fn 12 "conj!"
+leaf fn 5 "eve.encoding/HEX2"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/rt-long-of"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "vs.core/rt-conj-door"
+leaf fn 12 "vs.core/prog--conj!--2"
 leaf fn 13 "persistent!"
 leaf fn 14 "apply"
-leaf fn 15 "vs.core/num-double"
-leaf fn 16 "vs.core/num-bnot"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-double"
+leaf fn 17 "vs.core/num-bnot"
+type 1 [:all [t0] [] [:fn [[t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/bytes->hex" ["b"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "str__h8" [4 :any "op var"] [5 :loop [["i" [6 :const 0]] ["acc" [7 :any "no-axiom transient"]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "n"]] [12 :recur [13 :op "inc" ["raw"] [14 :var "i"]] [15 :let "t__tdf103431462_0" [16 :var "acc"] [17 :let "x__tdf103431462_0" [18 :let "v__gdf103431462_1" [19 :any "op var"] [20 :let "i__gdf103431462_1" [21 :op "bit-and" ["raw" "raw"] [22 :any "no-axiom clojure.core/aget"] [23 :const 255]] [24 :let "r__gdf103431462_1" [25 :any "no-axiom vs.core/rt-nth-door"] [26 :if [27 :any "no-axiom vs.core/rt-same?"] [28 :any "no-axiom vs.core/prog--nth--2"] [29 :var "r__gdf103431462_1"]]]]] [30 :let "r__tdf103431462_0" [31 :any "no-axiom vs.core/rt-conj-door"] [32 :if [33 :any "no-axiom vs.core/rt-same?"] [34 :var "r__tdf103431462_0"] [35 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [36 :any "no-axiom apply"]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

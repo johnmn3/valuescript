@@ -2,9 +2,8 @@ vs-record 1
 name java.util.Arrays/fill
 source src/java/util/Arrays.vs
 span sha256:0b873ba29ef18d60eb5e29461b87a361ad64c340d2688f27a66e28cee3264343 251
-order 1000000
-module fn fn.wasm sha256:aaf327cea21410578bb23e6570ca6d8be50c78decc6d2b3ef3579313d2a31ef6 2075 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:cec748b0c794f77ed447a9094edaa2e5d060ad5be62ea1ac68b436986f3e1fd8 2803 kind=1 arity=68
+module fn fn.wasm sha256:8f69194b8bd2453c0d980ed39ca722335ab0a3761a4569467ffa728780dc3670 2047 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:7910234224d0e18eadff2f60aadbe4c2bccb234a7a2e955a199e3eddf6885203 2733 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -56,5 +55,9 @@ leaf fn.1 25 "nth"
 leaf fn.1 26 "second"
 leaf fn.1 27 "aset"
 leaf fn.1 28 "next"
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Counted [:or :nil t2]]] [:fn [[[:or :nil t0] t1] :nil] [[[:or :nil t2] :string :string t3] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.Arrays/fill" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/node-values-size
 source vendor/eve/src/eve/set.cljc
 span sha256:e54736af44f0f567a27e8302171df28e2dd9154592e1d6d6894316841d9ecb77 257
-module meta meta.wasm sha256:59f752cb4632ff944ab09441b1d8d5c5a0dbd9294292da9bbc78eba9007fb861 852 kind=0
-module fn fn.wasm sha256:63572c5f20ec311ec16b124bc26d64742c020fe4fe6d743f8bd02d2a8bad9a29 6641 kind=1 arity=68
+module meta meta.wasm sha256:ab822070f471d98f3b10375055612501d8d4f9f7148211c20aed3a9c4139e97a 857 kind=0
+module fn fn.wasm sha256:f458974d8889672031598a78581a621f648850003b15d1179be536052fc1df29 4264 kind=1 arity=68
 leaf meta 0 "eve.set/node-values-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,28 +17,29 @@ leaf meta 9 "\x01sio"
 leaf meta 10 "\x01node-off"
 leaf meta 11 "\x01data-bm"
 leaf meta 12 "\x01node-bm"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-ulong"
-leaf fn 5 "eve.set/NODE_HEADER_SIZE"
-leaf fn 6 "lookup-value"
-leaf fn 7 "vs.core/num-ge"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "number?"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 14 "vs.core/num-long"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.set/NODE_HEADER_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "number?"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "mmap/load-i32"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 10 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 inline eve.set/skip-value-at
 inline eve.set/values-start-off
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/node-values-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :let "dc" [2 :call "eve.hamt-util/popcount32" [3 :var "data-bm"]] [4 :let "v-off" [5 :call "eve.set/values-start-off" [6 :var "node-bm"]] [7 :loop [["i" [8 :const 0]] ["pos" [9 :var "v-off"]]] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :op "-" ["raw" "raw"] [13 :var "pos"] [14 :var "v-off"]] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :call "eve.set/skip-value-at" [19 :var "sio"] [20 :var "node-off"] [21 :var "pos"]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

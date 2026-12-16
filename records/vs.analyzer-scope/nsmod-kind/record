@@ -3,5 +3,9 @@ name vs.analyzer-scope/nsmod-kind
 source src/vs/analyzer_scope.vs
 span sha256:90fe0ef8c70b771f66ec984045e2b1fc9407b7c6398edc3f6dcf5ad8584c0630 42
 module fn fn.wasm sha256:9d9c3bcbb416c1b4b96fc7d40a37c99b2da7f5fa937938ab6c68fff7cad0de0d 393 kind=1
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/nsmod-kind" ["m"] [1 :call "vs.analyzer-scope/frame-slot-int" [2 :var "m"] [3 :const 0]]]
+cost none :callee 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

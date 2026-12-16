@@ -1,0 +1,9 @@
+=
+count
+first
+java.io.Reader/-check-range
+java.io.Reader/-fill-array!
+java.io.Reader/-read-chars
+nil?
+vs.interop/invoke
+vs.macros/defn-core

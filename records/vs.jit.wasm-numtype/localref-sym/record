@@ -4,5 +4,9 @@ source src/vs/jit/wasm_numtype.vs
 span sha256:b68a29badd33ee9e1fe78803ee318c5f7cb1379d5cbaeefbf8b5466c80b57d14 53
 module fn fn.wasm sha256:aaab808a7be993417163295640d685ec0230c3c598aa4932f7e4b5fa8abbdbff 352 kind=1
 leaf fn 0 "vs.jit-wasm/-vnth"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/-vnth"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-numtype/localref-sym" ["node"] [1 :call "vs.jit-wasm/-vnth" [2 :var "node"] [3 :const 1]]]
+cost none :callee 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

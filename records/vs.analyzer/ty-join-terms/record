@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/ty-join-terms
+source src/vs/analyzer.vs
+span sha256:9611bf513bcb85fceef13aaf24ab01a8ef9081757fe10ef24f8045569e48c2f2 200
+module fn fn.wasm sha256:450bba8afcc8673f69adfd15fef39d1fda1f7f055d69a6698558079acd04b80b 1277 kind=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 ":none"
+leaf fn 3 "vs.analyzer/ty-ground?"
+leaf fn 4 "make-fn-value"
+leaf fn 5 "every?"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/ty-join-t"
+leaf fn 8 "vs.analyzer/ty-ms-plain?"
+leaf fn 9 ":or"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "conj"
+leaf fn 12 "vs.analyzer/ty-mk-or-all"
+inline vs.analyzer/ty-join-all
+inline vs.analyzer/ty-mk-or
+type 1 [:fn [[[:vec [:any [:no-instance :Seqable "[:tuple :none]"]]]] [:any [:no-instance :Seqable "[:tuple]"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-join-terms" ["ts"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom every?"] [6 :call "vs.analyzer/ty-join-all" [7 :var "ts"]] [8 :call "vs.analyzer/ty-mk-or" [9 :var "ts"]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

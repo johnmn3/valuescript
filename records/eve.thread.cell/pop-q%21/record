@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/pop-q!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:64b6c29e1d906e75249e7342120f16b2910654cae3907262efcbeca0abbdf72a 275
-module meta meta.wasm sha256:de082123e45eebbe696c1cca00b5a74703f15a98359d7442dad1ae4e87bec8a4 881 kind=0
-module fn fn.wasm sha256:020478e43f9f53d193eb2b667a5ef66dbd3e62a2653827978bb5d1d0c15ed518 1006 kind=1 arity=65
+module meta meta.wasm sha256:9d33e33e34aced269658e7d107482623ef83f398650f7ac6793c7e82dedc6fdd 895 kind=0
+module fn fn.wasm sha256:03505cc4a63469ecd949364ec36479b74e27abccf905871d93d74e23a3716b84 1160 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/pop-q!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,22 +16,28 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The first entry of queue atom qa, taken out; nil when empty."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01qa"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "deref"
 leaf fn 1 "seq?"
 leaf fn 2 "seq-to-map-for-destructuring"
 leaf fn 3 "\x02:h"
-leaf fn 4 "get"
-leaf fn 5 "\x02:t"
-leaf fn 6 "\x02:q"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "dissoc"
-leaf fn 10 "assoc"
-leaf fn 11 "compare-and-set!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "\x02:t"
+leaf fn 7 "\x02:q"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "dissoc"
+leaf fn 11 "assoc"
+leaf fn 12 "compare-and-set!"
+type 1 [:fn [[[:atom [:any [:arity "assoc" 5]]]] [:any [:arity "assoc" 5]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/pop-q!" ["qa"] [1 :loop [] [2 :let "map__0" [3 :any "no-axiom deref"] [4 :let "map__0'1" [5 :if [6 :any "no-axiom clojure.core/seq?"] [7 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [8 :var "map__0"]] [9 :let "h" [10 :let "r__gdf255402752_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf255402752_0"]]] [16 :let "t" [17 :let "r__gdf255402752_1" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf255402752_1"]]] [23 :let "q" [24 :let "r__gdf255402752_2" [25 :any "no-axiom vs.core/rt-get-door"] [26 :if [27 :any "no-axiom vs.core/rt-same?"] [28 :any "no-axiom vs.core/prog--get--2"] [29 :var "r__gdf255402752_2"]]] [30 :let "old" [31 :var "map__0'1"] [32 :if [33 :op "<" ["raw" "raw"] [34 :var "h"] [35 :var "t"]] [36 :if [37 :any "no-axiom compare-and-set!"] [38 :let "r__gdf255402752_3" [39 :any "no-axiom vs.core/rt-get-door"] [40 :if [41 :any "no-axiom vs.core/rt-same?"] [42 :any "no-axiom vs.core/prog--get--2"] [43 :var "r__gdf255402752_3"]]] [44 :recur]] [45 :const nil]]]]]]]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

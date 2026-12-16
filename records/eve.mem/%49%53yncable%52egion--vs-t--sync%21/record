@@ -7,12 +7,12 @@ module value value.wasm sha256:81e4fe55440477ccee8ae32996dcf2702a4feccb0c4090196
 module meta meta.wasm sha256:b2613d3c6a8d08a2d893aea8320d97cf814c131c43ef2809ec236ecd5aeed3d1 501 kind=0
 module meta.1 meta.1.wasm sha256:d9f3823ec79e16aa73c3ea5dcb18afe94262959a34094ed46123cd3ec3616091 598 kind=0
 module meta.2 meta.2.wasm sha256:3c208e23ebb46339580cca31db98a463c35a69cce605f77cc24d23bf4aab18b3 546 kind=0
-module meta.3 meta.3.wasm sha256:afabe90d42a9bfa5c6937bcec3f18542fb21bffbb58d6fb03eb87b2c370355ff 706 kind=0
+module meta.3 meta.3.wasm sha256:aa3dca8128af8064c09268a5d3e6e31e5d7ce717b3eef90976e011b6e784e13c 723 kind=0
 module value.1 value.1.wasm sha256:384e947fd2454e3137e553bfc798ca5fc07b0960446b47e7103ec3bd9e9ad0ae 503 kind=2 fname=eve.mem%2f%49%53yncable%52egion--vs-t--sync-range%21
 module meta.4 meta.4.wasm sha256:4199fcdce79719c70f051a16cf6ca29a5b8318652ea10d83993183189d84737b 507 kind=0
 module meta.5 meta.5.wasm sha256:b4435f2a07d71d706f4edc805f56275462131cec2f76a072e87f3b622ad0a6bd 604 kind=0
 module meta.6 meta.6.wasm sha256:347938ec5afe61744620b65734fef1d614e91aabfe905524b8ee30c773e449f8 558 kind=0
-module meta.7 meta.7.wasm sha256:fa711e59740e0b6c03643dae7eab0ab37bfd071fc183700653cd2b9fd421cc39 756 kind=0
+module meta.7 meta.7.wasm sha256:a4b890d3d220f8708837896864da4d625516e90b46479794e285466be6f2470e 766 kind=0
 leaf value 0 "eve.mem/ISyncableRegion--vs-t--sync!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -38,9 +38,10 @@ leaf meta.3 6 "\x01-sync!"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.mem/ISyncableRegion--vs-t--sync-range!"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -68,8 +69,13 @@ leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
 leaf meta.7 10 "\x01a1__"
 leaf meta.7 11 "\x01a2__"
-leaf meta.7 12 "list"
-leaf meta.7 13 "merge"
-leaf meta.7 14 "vs.core/prog-h-def-meta!"
+leaf meta.7 12 "vs.core/rt-vec-lit"
+leaf meta.7 13 "list"
+leaf meta.7 14 "merge"
+leaf meta.7 15 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.mem/ISyncableRegion--vs-t--sync!" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

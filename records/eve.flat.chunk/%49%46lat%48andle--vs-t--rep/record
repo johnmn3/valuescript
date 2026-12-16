@@ -7,12 +7,12 @@ module value value.wasm sha256:526e66026c23fdddefbdeaeebda7a73e07c6fb9d731491063
 module meta meta.wasm sha256:2493801771044219e837f83be671f621c8c9e07f42930302d8834fd93718f7b4 502 kind=0
 module meta.1 meta.1.wasm sha256:045b13a77929a0a90ee6722fc2dc45af4cd003906efd438fa2cd96f4a6a76bb8 599 kind=0
 module meta.2 meta.2.wasm sha256:35960d97dcec0e08c37abbdfe221d88c6ec0e2b671b09f6e2e6bec39fe5c03cc 548 kind=0
-module meta.3 meta.3.wasm sha256:9c7e848e422cf5aaf1113d13a169b04a60dcc603f3300d1fc89daac2258826e0 716 kind=0
+module meta.3 meta.3.wasm sha256:0bfdca9f2540378630a265d152d68289bbb1b6587514cbbba0b20bc5dacde26a 733 kind=0
 module value.1 value.1.wasm sha256:5efabdf3d259fd0e1d0557d00cc63d8babe10fb2245c950ff0d20c39529034e5 506 kind=2 fname=eve.flat.chunk%2f%49%46lat%48andle--vs-t--chunk-bytes
 module meta.4 meta.4.wasm sha256:3422ed2c5a5437411a64a72967f2db5bcdf8f170780af9061a116aa6bdcabea4 510 kind=0
 module meta.5 meta.5.wasm sha256:b4e61b359d3eea1dbebff387dc362d797100e78d22bc9e02b15eb2085dbd2434 607 kind=0
 module meta.6 meta.6.wasm sha256:e40fdafd2d370e8601c97c610a2c75c350394a22f9ed049b0fc598beb4c6eaa9 564 kind=0
-module meta.7 meta.7.wasm sha256:6529517634ad77225ab2be2fec022bd4430e197fb09cf9643a325692dbec850d 732 kind=0
+module meta.7 meta.7.wasm sha256:9d09c8d6715073c86a41ff39cf73c147ca9a5279e415f45a2b781c2057d92a1a 749 kind=0
 leaf value 0 "eve.flat.chunk/IFlatHandle--vs-t--rep"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -38,9 +38,10 @@ leaf meta.3 6 "\x01-rep"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.flat.chunk/IFlatHandle--vs-t--chunk-bytes"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -66,8 +67,13 @@ leaf meta.7 6 "\x01-chunk-bytes"
 leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
-leaf meta.7 10 "list"
-leaf meta.7 11 "merge"
-leaf meta.7 12 "vs.core/prog-h-def-meta!"
+leaf meta.7 10 "vs.core/rt-vec-lit"
+leaf meta.7 11 "list"
+leaf meta.7 12 "merge"
+leaf meta.7 13 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/IFlatHandle--vs-t--rep" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

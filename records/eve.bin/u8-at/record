@@ -2,8 +2,8 @@ vs-record 1
 name eve.bin/u8-at
 source vendor/eve/src/eve/bin.cljc
 span sha256:5cd7ec04ec75cc6a3427034855f810366b9c110c4db36bc738877f7d17b8eb60 120
-module meta meta.wasm sha256:dc0b800a7a2d914e320b24691fcd780271c6b0b7b6a40e3ef8c746485e6f5502 999 kind=0
-module fn fn.wasm sha256:ab921ce767693cd825f99f952e852d3a36bd1bcdf8ee59a70fe0c39387c55a90 1814 kind=1 arity=66
+module meta meta.wasm sha256:23f3361db0391718c2192dfc3a9513baf7a5df1744a6c13226ee22d45c1ef179 1013 kind=0
+module fn fn.wasm sha256:b4693d2a380dfbdeae750dd3ffe88a55912c187fd5b1d2583a5dc2cdc86c37c2 1822 kind=1 arity=66
 leaf meta 0 "eve.bin/u8-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,15 +22,20 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01i"
 leaf meta 17 "\x01long"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/num-long"
 leaf fn 5 "vs.core/num-double"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/u8-at" ["hb" "i"] [1 :loop [["hb'1" [2 :var "hb"]] ["i'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :op "bit-and" ["raw" "raw"] [5 :any "no-axiom clojure.core/aget"] [6 :const 255]]]]
+cost none :any 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

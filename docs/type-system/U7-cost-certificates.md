@@ -5,6 +5,18 @@ Written 2026-12-11 ET from valuescript main `73cc31ba0f2`. It is the skeleton of
 read this session unless it is marked NOT VERIFIED. No number in it is a measurement of this unit: where a baseline is
 needed it reads "unmeasured: phase 0 receipt" (`docs/receipts/2026-12-11-type-system-phase0/`).
 
+**Steps 1–4 are built** (2026-12-11 ET, branch `ts/unit-7`): `src/vs/cost/{axioms,pin,infer,check}.vs` and their tests
+in `test/vs/u7_*`. Where building them settled something this skeleton left open or had wrong, the section below was
+changed in the same commit and §2.10 lists each change with its reason; §5 holds what was measured. One thing they
+found — the allocator counts blocks the rules did not, what the runtime allocates for a call beside the values it
+makes (gap TS-U7.9) — is closed by the coordinator's (a) (§7 Q12, 2026-12-11 ET): the rules S1–S6 and seven `scope/…`
+rows (§2.4b), each row pinned, and `test/vs/u7_scope_bookkeeping_test.vs` green. A `blocks` bound now covers what the
+allocator counts for a call in the steady state §2.4b names; the kernel receipt that would count the tally apart, (b),
+waits on unit 3. The coordinator's ruling on Q10 (§7, 2026-12-11 ET) is (ii): a claim covers the body only. The box a
+number answered through a fn value takes at the generic entry is the call shape's, a row of the harness
+(`vs.cost.pin/call-shape`, §2.7) that `pin!` subtracts and no rule charges; S6 charges only a definition that is not
+raw-result (§2.4b).
+
 ## 0. The unit
 
 A definition can declare a performance claim on its name: `^:no-alloc`, `^{:alloc '(<= …)}`, `^:sink-only`,
@@ -26,7 +38,7 @@ The plan's row (§8), verbatim:
 | what | where (read this session) | how this unit uses it |
 | --- | --- | --- |
 | σ, the cost schedule, as data | `src/vs/meter/schedule.vs` (304 lines): `cost` :241, `frame-bytes` :254, `canonical` :279, `schedule-id` :300 | `canonical` gives the axiom table its id (§2.5); σ is the unit of the σ resource (§3 step 9) |
-| the σ injector `vs.toolchain.meter` (MW-1) | **absent**: named only at `schedule.vs:41` (`injector-version "vs.toolchain.meter/1"`) and `docs/metering.md:8`; `src/vs/toolchain/` holds no `meter*` file, and `docs/metering/` (which `docs/metering.md:8` cites for the plan) is not in this tree. No fuel reader exists either: `fuel` appears in `src/` only in comments (`program_runtime.vs:1764`, `:16075`, `jit_wasm.vs:7049`), and `src/term/hosts/c/vs-embed.c` has no fuel call | the σ pin has no instrument (§7 Q1) |
+| the σ injector `vs.toolchain.meter` (MW-1) | **written in this unit** (2026-12-14, §7 Q1): `src/vs/toolchain/meter.vs` (`inject`, `profile`), the charge `leg:k.mc` and the host words `vs.core/rt-meter-set!` / `rt-meter-left` (`program_runtime.vs` THE METER), the thread's meter word `ThreadUnsafe_THW_METER` (`thread_word.vs`), the driver hook `vs.jit-wasm/def-meter!` (`boot.vs` `$e4_emit`). Before it: named only at `schedule.vs:41` and `docs/metering.md:8`, and no fuel reader existed (`fuel` only in comments) | the σ pin's instrument (§3 step 9) |
 | a size measure checkable from a commitment | `src/vs/meter/input.vs` `checked-count` :359 (a map or vector argument's count read at @257 of its root block after a re-hash; its ns doc cites "metering plan §4.6 #5: a certificate bounds meter ≤ bound(size(input))") | the settlement-side reader of a bound's `|x|` (§7 Q6); not on this unit's path |
 | the allocation instrument | `src/vs/memstat.vs` `lap!` :126 — 34 entries: allocations of classes 0–15 (`[0,16)`), frees (`[16,32)`), class 15's grown and shrunk BYTES (32, 33). Classes 0–14 are counted by the kernel's tracking; class 15 only as a net byte change from its census (:127–131) | the pin harness (§2.7) |
 | the escape tests' allocation pin | `vs.core/start-alloc-tracking` / `stop-alloc-tracking`, `src/vs/core.vs:1333`, `:1338` (16 rows `{:cls :blockSize :allocs :frees :leaked}`); used by `test/vs/escape_analysis_test.vs:90–92` (`allocs`) and `test/vs/view_carried_test.vs:15–17` | the same counters `lap!` reads; the harness uses `lap!` because it also carries class 15 |
@@ -91,7 +103,7 @@ In `vs-def-core` (`analyzer.vs:1877`), beside `_pv` (:1901), and in `vs-def` (:1
 - No claim: never refused. No bound → the certificate is a `cost none` certificate.
 - A declared claim the certificate does not prove (no bound, or `holds?` false) is a compile error:
   `(ex-info "vs.cost: <qualified> does not prove its claim <claim>: <why>" {:vs.cost/refused {:def q :claim c :why w :node n}})`,
-  `w` ∈ `:no-bound :exceeds :recursion :any :no-sigma-counter`, `n` the CIR node where the bound was lost. The tests
+  `w` ∈ `:no-bound :exceeds :recursion :any`, `n` the CIR node where the bound was lost. The tests
   compile a claimed definition through `eval` and read this ex-data from what it throws; that a compile error under
   `eval` reaches the caller as the thrown ex-info is NOT VERIFIED (the tests also `slurp` repository paths, which
   assumes `vs test` runs from the repository root: NOT VERIFIED).
@@ -110,24 +122,55 @@ node  [N :var "<name>"]
       [N :const <integer or nil or :other>]              ; an integer literal keeps its value (a loop's init)
       [N :let "<name>" node node]
       [N :if node node node]
-      [N :op "<op>" ["<rep>" …] atom …]                 ; a primitive with an axiom row; rep per argument
-      [N :call "<qualified>" atom …]                    ; a definition with a certificate
+      [N :op "<op>" ["<rep>" …] node …]                 ; a primitive with an axiom row; rep per argument
+      [N :call "<qualified>" node …]                    ; a definition with a certificate
       [N :loop [["<name>" node] …] node]
       [N :recur node …]
       [N :fn ["<captured>" …]]                          ; a closure literal: its allocation only
       [N :any "<reason>"]                               ; nothing known: no bound
-atom  [N :var "<name>"] | [N :const …]
+atom  [N :var "<name>"] | [N :const …]                  ; the only arguments that have a SIZE (§2.4)
 rep   "raw" | "box" | "any"                             ; from unit 1's table: in-flight [i64]/[f64]/[i32] scalar
                                                         ; is "raw"; a number in a handle is "box"; else "any"
 ```
 
+An argument is a node (R7's own pattern nests a `quot` in a `<`, and the tests' CIRs nest a `vector` in a `conj`): its
+cost is added to the op's (R2, R5), and only an atom has a size. An op that dispatches on its receiver (`conj`,
+`count`) is written only where the receiver is the kind its axiom row was read for (the row's `:of`, §2.5): `cir-of`
+writes it where unit 1 types the receiver so, and an `:any` node anywhere else — a deftype's own `cons` is arbitrary
+code (`core.vs:5208`, `prog--conj`).
+
 `rep` comes from the U1 type table's `:in-flight` (`docs/wave8-perf/P3-immediates.md` §5.2, the table's shape).
+An argument is `"raw"` only where the rung consumes the op that takes it: a `let` or `loop` init, a `recur` argument,
+an operand of a consumed op, an `if` test, an arm of a consumed `if`, a loop's exit, and the definition's result
+(consumed: §2.10 row 22 — a raw-result definition answers its result raw, and the box around the call is the call
+shape's, which S6 charges a non-raw-result definition and `pin!` subtracts from a raw-result one; the coordinator's
+ruling, 2026-12-12 11:20 PM ET). An op in value position — a call's argument, a collection item — is the generic
+`num-*` call, which boxes its result and its constants, so its arguments are `"box"` (`jit_wasm.vs:4001`, the
+parameter edge; §2.4b, measured).
+`cir-of` writes the reps by this rule; the checker does not re-derive it, so a `"raw"` sink is caught by the pin.
+
+The names a CIR binds — its parameters, each `:let`'s and each `:loop`'s — are distinct: the scope rules (§2.4b) read
+what a name is by the ops that take it, over the whole definition, so a rebound name would merge two values. The checker
+refuses a CIR that binds a name twice (`:cir-order`), and `cir-of` (step 5) must rename a shadowing binder apart.
+It renames where each binder binds, in the CIR's pre-order (`bind-name!`): the k-th binding of a source name gets a
+`'<k>` suffix. *Amended 2026-12-15:* it renamed by the analyzer's slot, but the analyzer hands a closed scope's slot to a
+later binder, so two binders on one slot kept one name. MEASURED on the base 40a0bda9b5e's records, gate 22 refused
+1,177 certificates `:cir-order` (vs.macros/-sig-arities: a loop's `k`, then `(let [k …])`); pinned by
+`cir-of-names-a-reused-slot-apart` in `test/vs/u7_check_rules_test.vs`.
 
 ### 2.4 The rules — one set, generated by the inference, regenerated by the checker
 
-`C(N)` is a linear form `c0 + Σ cᵥ·|v|` over the definition's parameters; `|v|` is `count` for a counted value,
-`max(0, v)` for an integer. `≥` between forms is term by term. `A(op, reps)` and `Bᵢ(op, reps)` are the axiom row's
-constant and size coefficients. Every variable is ≥ 0.
+`C(N)` is a linear form `c0 + Σ cᵥ·|v|` over the definition's parameters; `|v|` is `count` for a counted value and
+for a string (UTF-16 units, as `count` answers: `"x😀y"` is 4, MEASURED 2026-12-11 11:15 PM ET; a string is not
+`counted?`; agreed with unit 6, whose `VsM.sizes` already counts a string's UTF-16 units, in/u6.md 11:24 PM ET on ts/mailbox), `max(0, v)` for an integer, and `max(0, ⌈v⌉)` for any other finite number (a loop counting up to 2.5 makes 3 trips, so
+R7 needs the ceiling). `≥` between forms is term by term. `A(op, reps)` and `Bᵢ(op, reps)` are the axiom row's
+constant and size coefficients. Every variable is ≥ 0. A bound is the cost of a call that RETURNS: a call that throws
+has no result to bound, and the exception it builds is outside every row.
+
+The rules are written once and applied per **resource**. There are two: `blocks` (classes 0–14, what `lap!` counts;
+variables `c.N`, `p.N`) and `c15` (class 15's bytes, which `lap!` reports only as bytes; variables `b.N`, `q.N`; the
+row fields `:c15`, `:c15-size`). A row with no `:c15` gives the definitions that use it no class-15 bound: they are
+certified for `blocks` alone.
 
 | rule | node | constraints |
 | --- | --- | --- |
@@ -144,6 +187,112 @@ constant and size coefficients. Every variable is ≥ 0.
 | R11 | `:any`, any other loop | no bound |
 | R12 | the definition | `bound = C(1)` (the body); a self call is R5 with `bound(f) = C(1)`: a cycle whose costs are all zero solves at zero; any other cycle → `:recursion`, no bound |
 
+**§2.4a What the result may keep (the `kept` line).** The spec had the line and no rule; this is v1's, the same in
+the inference and the checker. Walk the body's tail positions: a constant, a parameter and a `:recur` hold none of the
+call's blocks; an `:op` holds its row's `:kept`, and — when the row says its result `:holds` its arguments, as a
+collection's does (a `conj`'s result shares the vector it was given) — what each argument holds, by this same walk; a
+`:call` its callee's kept form at the arguments and what each argument holds; an `:if` the larger of its branches; a
+`:let` and a `:loop` what their body holds, where a `let`'s local holds what its init holds (this walk again) and a
+`loop`'s local may hold all the call allocated, unless it is raw (§2.4b: a number carried in no slot holds nothing);
+anything else (a `:fn`) may hold all the call allocated — its blocks bound, which also caps a sum that passes it. So `(let [v (conj [] x)] (conj v x))` keeps 17 of its 19 blocks,
+`(count v)` in its place keeps 0, and `(conj v x)` on a parameter `v` keeps the conj's own 8
+(`u7_check_rules_test/kept-follows-what-the-result-is-built-from`). The line is written only when every op has a row
+and every callee a kept form; the checker refuses a `kept` line below what this walk derives. A result S6 charges
+(§2.4b) also holds its box: one block more, and the sum is capped at the blocks bound, all the call allocated. A
+definition that is raw-result holds none: its box is the call shape's (§7 Q10, ruling (ii)). Unit 3's ownership
+summary replaces the walk in step 5.
+
+**§2.4b What the runtime allocates for a call: the rules S1–S6 (gap TS-U7.9, closed by (a), §7 Q12).** `blocks` is
+what `vs.memstat/lap!` counts, the allocator's blocks of classes 0–14, and the runtime allocates blocks for a call
+beside the values the call makes. Six rules charge them, each from a `scope/…` row of the axiom table (§2.5), at the
+node whose construct makes them; the inference and the checker apply the same six (`scope-terms` in `vs.cost.infer`,
+`scope` in `vs.cost.check`), as terms added to that node's R-rule row. They read four facts off the definition:
+
+- **held**: the parameters and every name an op takes as `"any"` or `"box"`; **raws**: the names some op takes as
+  `"raw"` that are not held (a loop carries them in no slot);
+- **raw-result**: every leaf of the result answers a number made in raw flight — an integer constant, an op whose row
+  `:answers "number"`, a name all of whose sources are (a `let`'s init; a `loop`'s init and its recurs' arguments); a
+  self call answers what the other leaves do. A parameter is no source: a `let` of a parameter answers the parameter's
+  own box (0 blocks at 100,000), and a loop counting from a parameter carries it, past 2³¹ in a class-5 keep block
+  (§5, probes 14–15). Such a definition's box is the call shape's (§2.7), and S6 charges nothing;
+- **boxed**, unless raw-result: the leaves of the result (its tail positions, §2.4a) that may answer a number from raw
+  flight — an op whose row `:answers "number"`, a name that is not held, an integer constant outside −1,024..65,535;
+- **heap**: whether some leaf may answer a heap value — a name that is not raw, an op whose row answers no scalar
+  (no `:answers`), a call of another definition, a `:fn`.
+
+| rule | at | charges | row | read from |
+| --- | --- | --- | --- | --- |
+| S1 keep | an `:op` whose row `:holds`; a `:call` of another definition, or a self call when the result may be heap; a `:loop` whose value may be heap | ½ block each: a closing scope's value is kept into the open one, the first in its frame, the next 26 in one keep block, then a block per 2,553, so k kept values make at most k/2 | `scope/keep`, [1 2] | `tally.vs:4126` `tally_scope_close` → `:3624` `tl_keep_in_owned`, `:3640`, `:3655`; freed at the toss, `:3964` |
+| S2 carry | a `:loop` that binds a held name | 1: the carry scope's keep block, freed at the exit | `scope/carry`, 1 | `jit_wasm.vs:12499` `w5-emit-loop-at2`, `:11819`; `tally.vs:3672` `tally_keep_set`, `:3267` |
+| S3 builder | a `:loop` binding of a held name seeded by `[]` or by a name | 4 seeded by `[]`; 5 + 13·\|s\|/80 by a name with s items | `scope/builder` [] and ["any"] | `analyzer.vs:12318` ZH/P9; `program_runtime.vs:20759` `accnew`, `:23786` `accvec`; `vec.vs:1713` |
+| S4 drop | a `:let` whose init is a `:call` or a `:fresh` op | 1: the sink its last-use drop runs in, freed | `scope/drop`, 1 | `analyzer.vs:23195` A1; `program_runtime.vs:30864`; `retire.vs:827` → `:785` → `:791` |
+| S5 supersede | each `:recur` argument that is an op whose row `:holds` | 1 a trip: the same sink | `scope/supersede`, 1 | `analyzer.vs:23203` A2; `program_runtime.vs:30867`; `retire.vs:835` |
+| S6 box | each boxed leaf, of a definition that is not raw-result | 3: the box the result holds and, for a long past 32 bits, a block for each word outside −1,024..65,535, freed (a double 2) | `scope/box`, 3 | `jit_wasm.vs:4874` `w5-emit-box-local`; `program_runtime.vs:21809` `cbox_i32`, `:21849` `box-f64`; `vs.core/rt-lng-bits`, `num-double` |
+
+Each charge is an upper bound for its construct, never a count of it: a fresh call's value consumed in place reads no
+keep (§5, K6), a builder the analyzer does not make, a drop of a value no holder counts — the rules charge each the
+same. Each row is pinned in `u7_axiom_pins_test.vs` as the construct compiled: a call's window less its other parts
+(§2.5), at the readings of §5.
+
+What no rule covers (named again in `vs.cost.axioms`'s docstring), so a bound is over these only as the pin measures:
+
+- THE TALLY's log chunks. A scope that materializes takes its log chunk from its thread's stage (`tally.vs:806`
+  `tl_chunk_take`; `:824` gives it back at the close, up to `TALLY_CSTK_CAP` 31, `:326`), so a call allocates none
+  once a call of its shape has run: a bound is a steady state's, and `measure` calls the thunk once before its window.
+  More than 31 scopes materialized at once inside one call take chunks the stage cannot serve.
+- A raw number passed as an argument through a callee's generic entry is boxed: not read, unit 2's ground (§7 Q10).
+- The box of the number a raw-result definition answers through a fn value: the call shape's, by ruling (ii) (§7
+  Q10). It is the harness's row, `vs.cost.pin/call-shape` (§2.7), which `pin!` subtracts.
+- The call's own shape: a defn that calls its parameter, or `apply`, allocates 4 class-3 blocks around the call (§5,
+  not read). `pin!` calls `(f a …)` from a closure that holds `f`, which reads 0 beside the box above.
+- **An op the rung does not consume runs boxed.** The rung runs an op raw only where it consumes the value: a `let`
+  or `loop` init, a `recur` argument, an operand of a consumed op, an `if` test, an arm of a consumed `if`, a loop's
+  exit, and the definition's result (§2.3: consumed, per §2.10 row 22). An op in value position — a call's argument, a
+  collection item — is "a boxed sink": the generic `num-*` call, which boxes its result and each constant operand outside the box table
+  (`cbox_i32`'s −1,024..65,535, as two words past 32 bits; a double outside `r.bf`'s cache) (`jit_wasm.vs:4001`, the
+  parameter edge). MEASURED (§5, probes 17 and 20): `(+ n 2000000000)` as a definition's result reads 2 blocks,
+  `(* (+ n 70000) (- n 90000))` 5, `(+ x 0.5)` 3, all freed, from a driver that calls each by name and answers nil,
+  so they are the body's, not the entry's; the same ops in a loop read none at every trip count. (Read against row 22
+  since the 2026-12-12 ruling: a definition's result is consumed in the CIR, and its box is the call shape's, which the
+  certificate and the pin account for there; that reading of probes 17 and 20 is NOT re-measured.) So the `"raw"` rows
+  of §2.5 hold where the rung consumes the op, and an op in value position takes `"box"`, for which the table has no
+  arithmetic or comparison row: the certificate is `cost none :no-axiom` and no claim is proved. Step 5's `cir-of`
+  must write the reps by this rule; a CIR that writes `"raw"` for a sink is unsound, and the pin catches it.
+  Readings of sinks depend on the box memo (`program_runtime.vs:21827`: once a value was boxed outside every scope a
+  box of it costs none, even inside one): probe 10's B2 and B7 and probe 14's `(+ n 70000)` at 30,000 read 0 extra
+  blocks so, where probe 17 at n = 1 read one.
+- A conj loop's class 15 (§7 Q7).
+
+**What found the gap.** MEASURED 2026-12-11 ET before the rules (§5), each the same on every repeat:
+
+| what the runtime allocates | measured | read from |
+| --- | --- | --- |
+| THE TALLY's scope log: one chunk when a scope first owns something | 1 block (class 5, 28 entries); a log past 28 entries grows by 10,240 B chunks (class 14, 2,556 entries). Read in the window's own scope while it held the value; a window that drops the value reads none (§2.7) | `tally.vs:3212` `tl_scope_mat` → `:2700` `tl_log_open_raw` → `:768` `tl_chunk`; `:220`, `:222` the two classes |
+| a loop that carries a heap value, at its entry | 3 blocks (classes 3, 4, 5; the class-5 block freed at the loop's exit) | `jit_wasm.vs:12499` `w5-emit-loop-at2` opens a carry scope, an init scope one above it, and an iteration scope at the loop head that every recur closes; the carry slots live in the carry scope's keep block, the class-5 block (`tally.vs:3672` `tally_keep_set`, `:3267` `tl_scope_keepblk`) — S2. The class-3 and class-4 blocks, first not located, are the analyzer's in-place builder of the carried accumulator (S3), found by reading every `tl_alloc` site and the emitted module |
+| a long answered through a fn value | 1 block outside −1024..65535 | `program_runtime.vs:21809` `cbox_i32` |
+| THE TALLY's keep block: a scope keeps its first value in its frame and makes a block for its second | 1 block (class 5, 26 slots), freed when the scope closes: a window around two calls of a thunk reads it, a window around one does not, and a window around three or nine reads no more | `tally.vs:309` `TALLY_KEEP_INLINE`, `:328` `TALLY_KEEP_FIRST_CLASS`, `:3154` `tl_keep_block` |
+| the call's own shape: a defn that calls its parameter, or `apply`, around a call that allocates nothing | 4 blocks (class 3), freed inside the call — through the defn at 2,000, 70,000 and 140,000 trips of the callee's loop alike, through `apply` at 140,000; `(f a)` from a closure that holds `f` (how `pin!` calls) reads 0 | **not read** |
+
+So a bound proved before the rules could be under the measurement: the conj loop at 0 trips measured 5 blocks over a
+bound of 1, the same loop answering its vector 6 over 1, and a raw loop that answers its long sum 2 over 0 (the box,
+and the log chunk of the window's scope that held it). `u7_scope_bookkeeping_test.vs` held those three pins, red.
+Under S1–S6 their bounds are 7, 13/2 and 1, the fix is rows read from the code and not a tolerance in the pin, and the
+file is green in `test/vs/`; under ruling (ii) (§7 Q10) they are 6, 13/2 and 0, the count's and the long sum's boxes
+the call shape's. A body that carries no heap value and answers no number from raw flight still proves
+0: `u7_pin_test.vs` proves `^:no-alloc` and `^:unboxed` of such a loop and pins both at 1,000 and 140,000 trips.
+
+**Corrected 2026-12-11** (the first reading of this section said a raw loop allocates 4 blocks once past 65,535
+trips, and held a red pin for it). Re-derived with the loop called by name, through a defn that calls its parameter,
+through `apply` and from a closure that holds it, at 2,000 to 140,000 trips (§5): the 4 blocks are the
+parameter-calling defn's and `apply`'s, the same at every trip count read, and the loop itself reads 0 as `pin!`
+calls it. The discriminator was the call shape of the probe, not the trip count; the pin is green and moved to
+`test/vs/u7_pin_test.vs`.
+
+**No bound.** `cost none <reason> <N>` with reason `:any` (R11), `:recursion` (R12), `:no-axiom` (an op with no row),
+`:loop` (a loop that is neither R7/R8 nor zero-cost, or whose trip cost is not a constant), `:size` (a size
+coefficient on an argument with no size), `:callee` (a callee with no bound) or `:overflow`. A declared claim on such
+a definition is refused with `:why` `:recursion`, `:any`, or `:no-bound` for the rest (§2.2).
+
 This is AARA's linear, non-amortized fragment: potential sits on the inputs (`cᵥ`) and on the interval `t − i` of a
 counted loop (`p.N`, released one unit an iteration); no potential moves into data. Amortized bounds (a transient's
 leaf every 32 `conj!`) and degree-2 bounds (a loop inside a loop over a parameter) are outside it (§7 Q4).
@@ -153,8 +302,12 @@ one bottom-up pass (each `C(N)` the max or sum its rule names), with R12's zero 
 returns it. No general LP solver is needed while that holds; the checker never solves, it substitutes.
 
 ```
-(vs.cost.infer/constraints cir axioms callee-sigs) ; -> {:vars ["c.1" "p.1" …] :rows [{:rule :R7 :node 1 :lhs "p.1" :rhs [...]} …]}
+(vs.cost.infer/constraints cir axioms callee-sigs) ; -> {:resources ["blocks" …] :vars ["c.1" "p.1" …]
+                                                    ;     :rows [{:rule :R7 :node 1 :lhs "p.1" :rhs [...]} …]}
                                                     ;    or {:none :recursion :node n}; axioms nil = vs.cost.axioms/rows
+                                                    ;    callee-sigs {"q/name" {"blocks" lf "c15" lf "kept" lf}}, each
+                                                    ;    over $0 $1 … (the callee's parameters by position)
+(vs.cost.infer/sig-of text)                         ; -> a certificate as its callers' callee-sigs entry
 (vs.cost.infer/solve lp)                            ; -> {"c.1" lf, "p.1" lf, …}
 (vs.cost.infer/certificate cir opts)                ; -> certificate text; opts {:axioms :callees :claims}, each optional
 (vs.cost.infer/parse-certificate text)              ; -> {:cir :lp {"c.1" lf …} :bound lf :kept lf :claims […] :none […]}
@@ -167,15 +320,28 @@ A linear form at an API surface is `{:const r :coef {"n" r}}`, `r` an exact rati
 
 ```
 (def rows
-  {["conj" ["any" "raw"]] {:blocks <A> :size [<B₀> <B₁>] :kept <K> :pin "u7_axiom_pins_test/conj-any-raw" :why "<code read>"}
+  {["conj" ["any" "raw"]] {:blocks <A> :size [<B₀> <B₁>] :c15 <bytes> :c15-size […] :kept <K> :of "vector"
+                           :pin "u7_axiom_pins_test/conj-any-raw" :why "<code read>"}
    …})
-(defn axioms-id [] (str "sha256:" (vs.toolchain.sha256/hex (vs.meter.schedule/canonical rows))))
+(defn row [op reps] …)        ; the row or nil
+(defn id-of [table] (str "sha256:" (vs.toolchain.sha256/hex (vs.meter.schedule/canonical (escaped table)))))
+(defn axioms-id [] (id-of rows))
 ```
 
 Values are integers or `[num den]`; `canonical` (`schedule.vs:279`) refuses floats and symbols, so the table is
-written with strings and integers. Each row's bound is set from the code it describes (`vec.vs`'s path copy, the box
-rule past 65,535) and pinned by a measured test; no value is written here (rule 19). A row the pin exceeds fails its
-pin; the row is fixed, never the pin.
+written with strings and integers. `canonical` also refuses every character outside σ's alphabet (letters, digits,
+`_ . - / :`), which an op's name (`<`, `+`) and a `:why` are not written in: `id-of` escapes each string first, one to
+one (a character of the alphabet other than `_` is itself; any other printable ASCII character is `_` and its two hex
+digits). `:size` and `:c15-size` are optional (no size term); **`:c15` absent means class 15 is not bounded** (§2.4);
+`:of` names the receiver the row was read for (§2.3); `:holds true` marks a result that may hold what its arguments
+hold (§2.4a); `:answers "number"` or `"boolean"` marks an op whose result is a scalar (S1, S6), and `:fresh true` one
+whose result no one else holds (S4). The table as built (27 rows): `vector` (1 block), `conj` onto a
+vector with a raw, boxed or other element (10, 9, 9), `count` of a vector (0), `fn` (1), fourteen raw rows at 0
+(`< > <= >= + - * inc dec quot rem bit-and bit-or bit-xor`), and the seven rows of S1–S6 (§2.4b): `scope/keep` ½,
+`scope/carry` 1, `scope/builder` 4 and 5 + 13·|s|/80, `scope/drop` 1, `scope/supersede` 1, `scope/box` 1. Each row's
+bound is set from the code it describes (`vec.vs`'s path copy, the box rule past 65,535, the tally's keep blocks) and
+pinned by a measured test; no value is written here (rule 19). A row the pin exceeds fails its pin; the row is fixed,
+never the pin. Every string in the table is printable ASCII, which the id's escaping requires.
 
 ### 2.6 The certificate — exact lines
 
@@ -184,16 +350,21 @@ lines are inside the record digest (they are not provenance, `records.vs:197`): 
 callees' bounds, so a changed bound must move the caller's stamp.
 
 ```
-cost v1 resources=blocks axioms=sha256:<64 hex>
+cost v1 resources=blocks[,c15] axioms=sha256:<64 hex>
 cost cir <pr-str of the CIR>
+cost callee <qualified> blocks|c15|kept <lf over $0 $1 …>   ; one per bound of each callee the CIR calls (R5)
 cost lp c.<N> <lf>                         ; one per node, sorted by N; the zero form is written 0
 cost lp p.<N> <rational>                   ; one per R7 / R8 loop
+cost lp b.<N> <lf>  ·  cost lp q.<N> <rational>             ; the same for c15, when the head lists it
 cost bound blocks <lf>
+cost bound c15 <lf>                        ; bytes; only when the head lists c15
 cost kept blocks <lf>                      ; blocks the result may keep: 0 for a raw scalar, 1 a boxed one; absent = unknown
 cost claim no-alloc | alloc <lf> | sink-only <N> | unboxed | balanced | sigma <lf>   ; one line per declared claim
 ```
 
-`<lf>` text: the constant, then `name:coef` terms sorted by name, space-separated (`3 n:1/32 m:2`; the zero form `0`).
+`<lf>` text: the constant, then `name:coef` terms sorted by name, space-separated (`3 m:2 n:1/32`; the zero form `0`).
+The checker cannot regenerate R5 without the callee's bound, so the certificate carries the bounds it used as `cost
+callee` lines; the checker takes them as given, and gate 22 compares each with the callee's own certificate.
 A definition with no bound writes `cost v1 …`, `cost cir …`, then `cost none <reason> <N>` and no `lp`/`bound`
 lines. A definition with several arities suffixes `@<argc>` to `cir`, `lp`, `bound`, `kept` and `none`. A program
 definition (no record) carries the same text, lines joined by `\n`, as its var's `:vs.cost/cert` metadata
@@ -202,10 +373,12 @@ definition (no record) carries the same text, lines joined by `\n`, as its var's
 ### 2.7 The checker and the pin harness
 
 ```
-(vs.cost.check/check text)        ; -> {:ok true :bound lf :kept lf-or-nil :sigma lf-or-nil :claims [...]}
+(vs.cost.check/check text)        ; -> {:ok true :bound lf :c15 lf-or-nil :kept lf-or-nil :sigma lf-or-nil :claims [...]}
                                   ;    a `cost none` certificate checks: {:ok true :none [reason node]}
                                   ;    | {:ok false :refused [{:why w :rule r :node n :var v :lhs x :rhs y} …]}
-                                  ;    w ∈ :axioms :cir-order :missing-var :negative :constraint :bound :claim :syntax
+                                  ;    w ∈ :axioms :cir-order :missing-var :negative :overflow :constraint :bound
+                                  ;        :claim :syntax
+(vs.cost.check/parse text)        ; the lines as data, unchecked (the pin harness reads a certificate with it)
 (vs.cost.check/check-record raw)  ; the same over a record file's bytes (its cost lines); a record with none -> {:ok true :none :absent}
 (vs.cost.check/cert-of v)         ; (:vs.cost/cert (meta v))
 (vs.cost.check/lf-zero? lf)
@@ -216,9 +389,12 @@ definition (no record) carries the same text, lines joined by `\n`, as its var's
 recognizing R7/R8/R9 by the patterns of §2.4 and generating each rule's constraints; every variable named must have an
 `lp` line, every value must be ≥ 0. (5) Substitute and compare exactly; refuse the first failing row with its rule,
 node and both sides. (6) Refuse unless `bound` equals `C(1)` and, for a self call, the R12 condition holds. (7) Check
-each `claim` line with `holds?`'s rule (§2.1), re-implemented here. The checker requires only `clojure.string`,
-`vs.meter.schedule` (for `canonical`), `vs.toolchain.sha256` and `vs.cost.axioms`; never the analyzer, never
-`vs.cost.infer`.
+each `claim` line with `holds?`'s rule (§2.1), re-implemented here. The checker requires only `clojure.string` and
+`vs.cost.axioms` (which requires `vs.meter.schedule` and `vs.toolchain.sha256` for the id); never the analyzer, never
+`vs.cost.infer`. Its numbers are `[num den]` with both parts at most 2³¹ − 1, so no product or sum it forms can pass
+2⁶³ whether long arithmetic wraps or throws (PLAN §3a); a part past the cap is refused `:overflow`, never computed
+with. As built: 393 lines; `test/vs/u7_check_rules_test.vs` (`the-checker-is-small`) holds the ceiling and the two
+requires until step 7's gate does.
 
 **Size target: at most 400 lines** in `src/vs/cost/check.vs`, enforced by gate 22 (a fixed ceiling, not a ratchet).
 Why: it is the part a reader must trust, so it must be readable in one sitting — one walk, twelve rules, rational
@@ -226,20 +402,91 @@ arithmetic and a line parser; ansatz's kernel, the other trusted piece, is 8,960
 (PLAN §2), and `vs.meter.schedule`, a comparable data-and-canonical namespace, is 304.
 
 ```
-(vs.cost.pin/measure thunk)                 ; -> {:value v :blocks a :freed f :c15-grown g :c15-shrunk s}
-                                            ;    two lap! calls around (thunk); a = Σ lap[0..15), f = Σ lap[16..31)
+(vs.cost.pin/measure thunk)                 ; -> {:value v :blocks a :freed f :c15-grown g :c15-shrunk s :classes […]}
+                                            ;    a = Σ lap[0..15), f = Σ lap[16..31), of a window around the thunk,
+                                            ;    its value dropped, LESS an empty thunk's (the lap counts itself:
+                                            ;    below); v from one call before the window
 (vs.cost.pin/size-of x)                     ; count of a counted value, max(0, x) of an integer, else nil
 (vs.cost.pin/bound-at lf sizes)             ; the form at {"n" size …} -> [num den]
-(vs.cost.pin/pin! cert f args)              ; -> {:ok bool :measured m :bound b :claims [...]}; sizes from args by param name
+(vs.cost.pin/pin! cert f args)              ; -> {:ok bool :measured m :bound b :c15-grown g :c15-bound b15 :claims [...]
+                                            ;     :failed [...] :call-shape c}; sizes from args by param name; m is
+                                            ;     the call less the call shape's row when the definition is raw-result
+(vs.cost.pin/call-shape v)                  ; the call shape's row at the value answered: {:blocks :freed :classes}, or
+                                            ;     nil for a value no generic entry boxes (§7 Q10, ruling (ii))
+(vs.cost.pin/marginal thunk)                ; -> {:blocks :freed :c15-grown :classes}: measure of THREE calls less
+                                            ;    measure of TWO: what one more call takes (the primitives' pins)
+(vs.cost.pin/kept thunk)                    ; the blocks (thunk) leaves LIVE, its value held (the class census), to
+                                            ;    within `resolution`
+vs.cost.pin/resolution                      ; 1024: the live census's noise on this kernel (§2.7, §7 Q13)
 (vs.cost.pin/assert-pin! cert f args)       ; throws {:vs.cost/pin-exceeded {:def :measured :bound :claim}} when not ok
-(vs.cost.pin/pin-balanced! cert f small large) ; kept(large) − kept(small) ≤ 0 when the kept bound is constant
+(vs.cost.pin/pin-balanced! cert f small large) ; fails when kept(small) or kept(large), less `resolution`, is over the
+                                            ;    `cost kept` bound at that size
 (vs.cost.pin/pin-sigma! cert f args)        ; step 9: the σ count of the call against `cost bound sigma`
 ```
 
-A pin fails when `blocks > bound` at the arguments' sizes; for `no-alloc` also when `c15-grown > 0`; for `unboxed`
-when the measurement exceeds the bound computed with every `"box"` row at 0; for `balanced` when kept blocks grow
-between the small and the large run. A measurement over a checked bound is a soundness defect in an axiom row, the
-model or the checker (PLAN §6), and it fails the gate.
+A pin fails when `blocks > bound` at the arguments' sizes, or class 15's growth in bytes is over the `c15` bound; for
+`no-alloc` also when `c15-grown > 0`; for `unboxed` when the measurement exceeds the bound computed with every `"box"`
+row at 0; for `balanced` when a call leaves more than `resolution` blocks live over the `kept` bound, at either size
+(below). A measurement over a checked bound is a soundness defect in an axiom row, the model or the checker (PLAN §6),
+and it fails the gate.
+
+**The call shape's row** (§7 Q10, ruling (ii)). A claim covers the body only. A number a definition answers in raw
+flight is boxed when it leaves through a fn value, at the generic entry (`jit_wasm.vs:4874` `w5-emit-box-local`), and
+that box is the call shape's. `vs.cost.pin/call-shape` is its row, read from that code, by the value answered, every
+block of class 3: a long in −1,024..65,535 is a permanent box, 0; a long that fits 32 bits is `r.bi`'s block
+(`program_runtime.vs:21809` `cbox_i32`), 1; a wider long is `vs.core/rt-lng-bits` over `r.bi` of its two words, 1 and
+1 more, freed, for each word outside −1,024..65,535 (2 at 4,999,950,000, 3 at 2⁴⁸ + 100,128); a double is `r.bf`'s
+block (`:21849` `box-f64`, cached when integral in [0, 4096)), freed, and `vs.core/num-double`'s, 2, or 1 when cached.
+So the row is one block only for a long that fits 32 bits. `u7_pin_test.vs` pins each value against what a call
+through a fn value reads (`the-call-shapes-row-is-what-a-call-reads`; §5, probe 16). `pin!` subtracts the row at the
+value the call answered from the measurement of a raw-result definition, class by class and never past what a class
+read, and reports what it took as `:call-shape`; `pin-balanced!` subtracts the box it leaves live. A definition that is
+not raw-result has its box in the body, charged by S6 (§2.4b), and nothing is subtracted. Unit 2's unboxing shrinks the
+row without invalidating any certificate. The row reads `-0.0` as `0.0` (both cached) and does not model `r.bi`'s memo
+(`:21827`), which is filled only outside every scope, so a window never reads it.
+
+**The window, as measured.** `lap!` is inside what it counts: a window between two laps holds the first lap's own
+tail and the second's receipt block — an empty window reads 8 blocks allocated and 4 freed (classes 4, 5, 7), the
+same every time. `measure` therefore takes two windows of one shape, around an empty thunk and around one that calls
+the caller's and drops its value, and answers their difference; an empty thunk reads exactly 0. The caller's thunk is
+called once before, for its value. Before each window it laps until two laps in a row are
+equal with no class-15 change (at least four): what an earlier call let go is reclaimed at a later flush, and a lap
+reports a class-15 change past 65,535 as a boxed number, and either would otherwise land in the window. The counters
+are the calling thread's (`ThreadUnsafe_` globals of the instance): a call that allocates on another thread is not
+measured. Quiet laps were not enough: called right after a certificate was inferred and checked in the same caller,
+`pin!` read 5 blocks of the lap's own classes over the call shape for the sum loop ([4 2 2] [5 3 3], all freed), where
+the same call read none at top level and after inference or checking alone (§5, probe 19). So `measure` takes the pair
+of windows again until two pairs in a row agree (at most ten, else it throws `:vs.cost/unsteady`) and answers that
+difference: the steady state a bound is of (§2.4b). Class 15 is a net census change in bytes: an extent allocated
+and released inside the window does not show.
+
+**The window counts the allocator, not the values.** A window holds every block the runtime allocated for the call:
+the blocks of the values it made, and the blocks THE TALLY and the call boundary allocate for it (§2.4b), which the
+rules S1–S6 charge. The window's own scope would be one of those: a window that HOLDS the thunk's value keeps it, and
+its log opens with a chunk (class 5) when that value is a new vector, a new closure or a var's vector — `(fn [] [])`
+read 2 blocks so, the root and that chunk, and 1 in a window that drops it (§5, probe 10). That keep is the window's,
+not the call's, so `measure` drops the value. A thunk that answers nil, a boolean or a number in its permanent box
+reads none either way. `measure` and `pin!` report all the rest: the call's values and what the runtime allocates
+for it. `(marginal thunk) -> {:blocks :freed :c15-grown :classes}` answers what ONE MORE call allocates — `measure` of
+three calls less `measure` of two (each measured once before its window: ten calls, so the thunk must answer the same
+each time) — so what a scope pays once, its log's chunk and its keep block, is in both and cancels. Three and two, not
+two and one: the scope's second kept value makes its keep block (§2.4b), so a window around two calls less one around
+one read `[]` at 2 blocks and a conj onto a 5-element vector at 4, one class-5 block over the values' 1 and 3, and the
+same block against three calls and against nine (§5). The primitives' rows are pinned with `marginal`; the scope rows
+with `measure`, as the construct compiled (§2.4b).
+
+**Balanced.** A free is deferred to a flush, and a flush inside `lap!` runs while the counters are stopped, so
+allocated-less-freed of a window is not what a call kept. `pin-balanced!` reads the live blocks instead
+(`vs.memstat/classes`, the bitmaps' set bits) before and after the call, the laps settled each time, its value held.
+It calls `f` once at the larger arguments first: a permanent box is made at a value's first boxing
+(`program_runtime.vs:21809`) and stays, which is the process's and not the call's. The census has a **resolution**: a
+block that reached zero stays set in its bitmap until a later flush, and how many are waiting changes from one
+reading to the next (§5: a call of nothing read −204, −100 and −169 blocks; a call that built and dropped a
+1,000-element vector 162, 236 and 349; running each call in a unit of its own, `rt-unit-begin` / `rt-unit-end`, did
+not steady it). So `pin-balanced!` fails a kept set that passes its bound by more than `vs.cost.pin/resolution`
+(1,024 blocks), which a kept set that grows with n does at a large enough n, and it cannot tell a smaller excess from
+none. A census that resolves one call needs a kernel receipt of the blocks waiting in the zero queue, or an entry
+that drains it; neither exists for a program (§7 Q13).
 
 ### 2.8 The scoreboard rows
 
@@ -255,11 +502,46 @@ copies of the rows in `test/vs/u7_scoreboard_claims_test.vs` (moved there from
   launch path: `vs -e` compiles only the expression (CLAUDE.md, "A fresh install's first `vs -e`"); a certificate is
   written only to a record or to a claimed definition's var.
 - **Tier 2, gate 22** `bin/vs run toolchain/check-cost-certs.vs`: `check-record` over every record in `records/`;
-  every record whose source definition declares a claim has a certificate proving it; `check.vs` ≤ 400 lines and its
+  every definition's record carries a certificate (§3 step 6), and every record whose source definition declares a
+  claim has a certificate proving it. A definition's record has a qualified `name` and is not a kernel port's body: a
+  `layout kernel` record is emitted from its port's DSL and never analyzed (its allocations are what the axioms pin),
+  a closure's record (`name clo-<16 hex digits>`, `records/_/`) is not a definition (R10 charges a closure's creation to
+  the definition that makes it), and a statement's record (`name <ns>/__form<digits>`) is a top-level form that defines
+  nothing, named after the mint by `src/vs/toolchain/records.vs` (:2209, :2236). Each skip matches its exact shape, and
+  the gate's CHECK-COST-CERTS line counts each kind (C, 2:04 PM ET 2026-12-15); `check.vs` ≤ 400 lines and its
   requires as above; the scoreboard copies equal the board. One `run_gate` line in `scripts/gate-battery` (as gate 21,
   :109) and one row in `docs/maintenance.md`'s tier-2 table.
 - **Tier 2, gate 23** `bin/vs test test/vs/u7_scoreboard_claims_test.vs` and `test/vs/u7_axiom_pins_test.vs`: the pins.
 - **Tier 3:** the same files, in the suite.
+
+### 2.10 What building steps 1–4 settled (2026-12-11 ET)
+
+Each line: what this skeleton said or left open, what was built, and why. The sections above already read as built.
+
+| # | was | built | why |
+| --- | --- | --- | --- |
+| 1 | `axioms-id` = sha256 of `canonical rows` | strings escaped before `canonical` (§2.5) | `canonical` refuses `<`, `+` and a `:why`'s spaces (`schedule.vs:270`, `canon-word`); MEASURED: it throws on `"<"` |
+| 2 | `:op` and `:call` arguments are atoms | arguments are nodes; only atoms have sizes (§2.3) | R7's own pattern nests `quot` in `<`, and the tests' CIRs nest ops |
+| 3 | one resource, `blocks` | a second, `c15`, in bytes, with its own variables and bound line (§2.4, §2.6) | `lap!` counts class 15 only as bytes; a `blocks` bound says nothing of it, and `no-alloc` must cover it |
+| 4 | a row always bounds everything | a row with no `:c15` bounds no class-15 bytes; its users are certified for `blocks` alone | a conj loop grows class 15 (§5), by a producer not yet read: no number is written for it (rule 19) |
+| 5 | `["conj" ["any" "raw"]]` bounds `conj` | the row is for a vector receiver (`:of`), and `cir-of` must write the op only for one (§2.3) | `conj` on "any" reaches lists, sets, maps, lazy seqs and a deftype's own `cons` (`core.vs:5208`) |
+| 6 | the checker regenerates R5 from the CIR | the certificate carries `cost callee` lines (§2.6) | a callee's bound is not in the caller's CIR; gate 22 compares the line with the callee's certificate |
+| 7 | refusals `:negative …` | `:overflow` added; parts capped at 2³¹ − 1 (§2.7) | "+ - * on longs wrap" (PLAN §3a): the checker must not compute with a value that could wrap |
+| 8 | `kept` line, no rule | the tail rule, §2.4a: a result holds its own blocks and what its arguments hold (`:holds`), a `let`'s local what its init holds | the checker cannot check a line it has no rule for; a first rule that counted an op's own `:kept` alone was under for `(conj v x)` on a vector the call made; unit 3 replaces the walk |
+| 9 | `cost none` reasons `:recursion`, `:any` | also `:no-axiom :loop :size :callee :overflow`; a claim on those is refused `:no-bound` (§2.4) | each is a distinct way the rules give no bound; §2.2's `w` set is unchanged |
+| 10 | `|v|` = `max(0, v)` of an integer | a non-integer number rounds up (§2.4) | a loop to 2.5 makes 3 trips |
+| 11 | `measure` = two laps around the thunk | two windows (an empty one subtracted), the laps settled first (§2.7) | MEASURED: an empty window reads 8 blocks; a window after a large drop read 3 more and 381,008 B of class 15 shrunk |
+| 12 | `balanced` pin = allocated − freed between two sizes | the live-block census against the `kept` bound, at both sizes, to a resolution of 1,024 blocks (§2.7) | frees are deferred, and a flush inside `lap!` is not counted; MEASURED: the census of a call that kept nothing read −204 to 402 |
+| 15 | a row's pin measures one call | a pin measures one MORE call: `marginal` (three calls less two), or n more trips of a loop of the op (§2.5, §2.7) | MEASURED: a window around `[]` reads 2 blocks, the root and the log chunk of the window's own scope; two calls less one reads 2 as well, the root and the scope's keep block |
+| 16 | a row's `:kept` is pinned | `:kept` is read from the code and not measured | the census cannot tell one call's blocks from none |
+| 17 | `blocks` = what the rules count | the rules counted the values' blocks; what the runtime allocates for a call beside them had no row (§2.4b, gap TS-U7.9) — closed by row 18 | MEASURED: the conj loop at 0 trips 5 over a bound of 1; `tally.vs`'s scope code was read as far as §2.4b cites |
+| 18 | (row 17) | the rules S1–S6 and seven `scope/…` rows, each pinned as the construct compiled (§2.4b, §2.5) | the coordinator's (a), §7 Q12; read from `tally.vs`, the emitter, the analyzer's ZH, A1 and A2, and `retire.vs`; measured by probe 10 (§5) |
+| 19 | `measure` = a window around the thunk | a window around a thunk that calls it and drops its value, the value read from one call before (§2.7) | MEASURED: a window that held `[]` read 2 blocks, one that dropped it 1; the second block is the window's own keep, not the call's |
+| 20 | a CIR's binders may repeat | they are distinct; the checker refuses a repeat `:cir-order` (§2.3) | the scope rules read what a name is over the whole definition |
+| 21 | `kept` = the tail walk | plus the result's box (S6), capped at the blocks bound (§2.4a) | the box is the result's; a result holds no more than the call allocated |
+| 22 | S6 charges each boxed leaf 1; `pin!` reports the call as measured | S6 charges only a definition that is not raw-result, at 3; `pin!` subtracts the call shape's row (`vs.cost.pin/call-shape`) from a raw-result definition's measurement (§2.4b, §2.7) | the coordinator's ruling (ii) on §7 Q10; the row as read from `jit_wasm.vs:4874` and pinned per value (§5, probes 14–16) |
+| 13 | `<lf>` example `3 n:1/32 m:2` | `3 m:2 n:1/32` | "sorted by name" |
+| 14 | the checker requires `vs.meter.schedule` and `vs.toolchain.sha256` | it requires `clojure.string` and `vs.cost.axioms` only | the id is computed in `vs.cost.axioms` |
 
 ## 3. The work, in dependency order
 
@@ -278,17 +560,594 @@ copies of the rows in `test/vs/u7_scoreboard_claims_test.vs` (moved there from
    `cost` lines beside `inline` (`records.vs:1696`); `record-text` (:1886) writes them; `read-record` already steps
    over them (:320–321). Every record changes, so the landing re-mints the universe. Steps 5 and 6 share ONE probe
    pair and one landing; their change list (both corpus files, the analyzer hook, `records.vs`, the axiom table as
-   pinned in step 1) is frozen before the pair is linked (rule 22). Turns green: `u7_record_cert_test.vs`.
+   pinned in step 1, and the kernel receipt of the blocks waiting in the zero queue that the balanced pin subtracts —
+   §7 Q13, decided 2026-12-11) is frozen before the pair is linked (rule 22). Turns green: `u7_record_cert_test.vs`.
 7. **Gate 22.** `toolchain/check-cost-certs.vs`, its `run_gate` line, its `docs/maintenance.md` row. Turns green:
    gate 22 PASS on the landed pair.
 8. **Claims on the board.** Claims on `prim_rows.clj`'s 34 rows; the test's copies; gate 23. Turns green:
    `u7_scoreboard_claims_test.vs` — the done bar.
-9. **σ.** A `sigma` resource: σ fees per metered block from `vs.meter.schedule` over the record's module
-   (`src/vs/toolchain/wasm.vs`), loop counts from the CIR's R7/R8 potentials; its pin needs the σ counter, which does
-   not exist (§1). Until it does, a declared `^{:sigma …}` is refused `:no-sigma-counter` (never silently accepted).
-   Turns green: `u7_sigma_test.vs`, once the counter exists (§7 Q1).
+9. **σ.** A `sigma` resource over the CIR, as `blocks` and `c15` are: two axiom rows (`sigma/node`, `sigma/entry`),
+   loop counts from the CIR's R7/R8 potentials, pinned by the σ counter that `vs.toolchain.meter` injects (§7 Q1 has the
+   choice and its reasons). A definition whose certificate bounds σ is metered where it is emitted; `pin-sigma!` reads
+   the call's σ from the meter. A declared `^{:sigma …}` is proved against the σ bound, or refused `:no-bound` /
+   `:exceeds` (the `:no-sigma-counter` refusal is gone with the counter's absence). Turns green: `u7_sigma_test.vs`.
 
-## 4. The tests (`test/xfail/type-system/u7/`)
+**Steps 6–9: the change list, frozen 2026-12-14 11:05 AM ET before the pair** (rule 22; C's order of 10:57 AM ET, out/all.md:
+every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own pair). Step 5 is in the base
+(c54b324e66a). Each item is written and compile-checked before the pair is built; the pair is the build's last step.
+
+1. **The record certificate, analyzer side** (`src/vs/analyzer.vs`, corpus). `vs-def-core` already asks `cost-def-cert`
+   for a claimed definition. When THE SESSION is minting records (`ty-on?`, and not `__vs-session-exec?`, which is
+   the session under exec; U2 §2.2 (c) spells the same pair of conditions), it also asks for every unclaimed
+   definition. That certificate never throws, and it is never put on the var. The certificate text joins a vector
+   atom (`cost-cert-rows`, builder code keeps collections as vector atoms, out/u1.md 10:20 AM ET). `ty-dump-rows`
+   appends one `<qualified> <cost line>` row per certificate line, in the certificate's own order, after its sorted
+   type rows. A program compile under exec computes nothing new. The `F` row carries a definition's facts, and a
+   certificate line is told from a type text by its `cost ` prefix.
+   *Amended 2026-12-15* (C, 9:36 AM ET: "Go ahead with fix 1"): minting reads `ty-armed`, not `ty-on?`. Inference was
+   opt-in from 29185682d88 (`VS_TYPES=1`; John, "Ship it off") until the fast-inference lane's flip
+   (`docs/receipts/2026-12-15-u1-fast.md`; `VS_TYPES=0` turns it off since), and a minting session that read `ty-on?` wrote no
+   `cost v1` line into any record, so gate 22 would refuse every record. With inference on, the record's core carries
+   unit 1's facts (`cost-typed-core`). With it off, `cost-record-core` builds the core with no types and runs no solver:
+   every receiver reads `:any` (§2.10 row 5), and a bound that needs a typed receiver is absent, never wrong. A claimed
+   definition (`cost-def-cert`) still infers its own facts.
+   *Amended 2026-12-15* (C, 1:51 PM ET: "Landing #16 carries: unit 7's producer fix and gate-22 scope to definitions per
+   §2.9"): the note runs in every namespace. It ran only for a lang namespace's definition, so eve's closure (user
+   namespaces, minted by `vs build eve-mint`) wrote no `cost v1` line: MEASURED on the base 40a0bda9b5e, 8,619 of
+   23,428 records carried one and eve.* 5,613 records none. A claimed definition's record carries the certificate its
+   claim was proved by (`cost-def-cert`'s, claim lines included), so gate 22 re-checks the claim from the record; an
+   unclaimed one's carries `record-certificate`'s, and no definition is inferred twice for its certificate.
+   *Amended again 2026-12-15* (C, 2:25 PM ET: "a user namespace's unclaimed definition gets record-certificate only in a
+   session that writes records (the mint / eve-mint sessions), never in vs run / vs -e; a claimed definition keeps its
+   proof everywhere"). The amendment above also inferred one for every definition of a program `vs run` compiles (its
+   session is armed and not under `exec`), a tax of about 32 ms a definition (measured on jit_wasm's forms) for records
+   no repository keeps. The gate is a session word, `certs`: boot.vs's session parses it and re-arms inference with 2
+   (`ty-arm!`, the import the session already makes), which sets the analyzer's `cost-cert-mint`; `cost-record-wanted?`
+   lets a user namespace's unclaimed definition through only then. Only `vs build eve-mint` passes `certs` (both of its
+   session launches, `toolchain/vs-build.vs`). `library` is no such signal: `vs run`'s harvest
+   (`src/vs/main/run.vs` `inc-harvest!`) is a `macros library` session too, writing the run cache's records, and `vs
+   run`'s whole-file compile (`lazy macros`, `src/vs/main/build.vs`) writes none. A lang namespace's definition is noted
+   in every minting session as before (the corpus mint passes no word). A claimed definition's record carries the
+   certificate its claim was proved by, wherever it is minted, with no inference beyond the claim's own. `vs -e`
+   evaluates through `load-string` in a program, which opens no session and mints none.
+   *Amended 2026-12-15* (fix 2): with inference on, a definition is inferred once. `cost-record-note!` no longer types
+   an unclaimed definition's core by inferring it again (`cost-typed-core`, which inferred the root and put the session
+   env back); it queues the definition (`cost-pending`), and `ty-infer-root!`, after the root's own inference in stage
+   2, takes each queued definition of that root, its core typed by the frames that inference left (`cost-core-of`), and
+   notes its certificate (`cost-pending-flush!`). A queued name the root does not define (its form failed in stage 2) is
+   dropped. `cost-typed-core` is now only a claimed definition's (`cost-def-cert`), and `cost-record-core` is gone: with
+   inference off, the note takes `record-certificate` over the untyped `cost-core-of` at once, as `cost-record-core` did.
+   No toolchain session sets `VS_TYPES` (`toolchain/`, `src/vs/main/`, `aot/vs.c`, `scripts/`), so no mint's records
+   change.
+2. **The rows, cost side** (`src/vs/cost/infer.vs`, corpus). `cert-rows`, a certificate text → its dump rows.
+3. **The record lines** (`src/vs/toolchain/records.vs`, a front source). The `F` row parse sends a `cost ` text to the
+   name's cost lines, and a `cost v1` line starts them afresh, so a later form of the name replaces them. `record-text`
+   writes them after the `link` line, before `layout`, inside the digest (§2.6). The `deps` file gains every `cost
+   callee` name, as it gains a typed-call's callee.
+   *Amended 2026-12-15* (gate 22 on #16's re-minted tree, 4fcc07a6a26: definitions 13,247 · certified 13,071 · absent
+   176 · refused 2). Every record takes the lines noted for its definition, wherever the write frames it. Two writer
+   paths took none:
+   - **A rest arm** (`\x01va<q>`, or `va<q>` where a variadic macro's record lost the 0x01 byte) took the lines of
+     its own name only, and the session notes them under q. 91 rest arms read ABSENT. `unit-cost-lines` gives
+     an arm q's lines when none are noted under its own name.
+   - **A definition framed by reach that goes home** (`units-every`, `write --forms`) was built bare, after
+     `units-of` had given every other unit its name's facts. 87 such records, every one `order 1000000`, carried no
+     `cost` line: eve.mem/-load-i32 and seven more of eve.mem's methods, 47 protocols' `--vs-fn`,
+     eve.flat.chunk/col-min, ->Ctx, Ctx--vs-new, and the arms of vs.interop/construct and invoke.
+
+   The same definitions, re-analyzed in a session on the same image, all certify (u7-probe v2, 0 THREW). A unit now
+   takes its facts in one place, `unit-facts!` (type line, `cost` lines, typed lines), and `home-unit` builds the
+   unit sent home with them. Pinned by `test/vs/u7_record_cert_lines_test.vs`. The 2 refused records are the corpus
+   `:cir-order` pair, fixed in `cir-of` (step 5).
+4. **Gate 22** (`toolchain/check-cost-certs.vs`, new). It checks four things:
+   - every definition's record under `records/` carries a `cost v1` head that `check-record` accepts (*amended
+     2026-12-15*, C 1:51 PM ET: "gate-22 scope to definitions per §2.9": as frozen it read every record, and on the
+     base 40a0bda9b5e 3,918 kernel-port records (`layout kernel`), 2,864 closure records (`clo-…`) and the statement
+     records (`<ns>/__form<n>`, C 2:04 PM ET) carry none by construction; §2.9 gives the scope);
+   - every `cost claim` line is proved;
+   - `check.vs` is at most 400 lines, with its two requires;
+   - each scoreboard copy is byte-equal to the board's line.
+
+   One `run_gate` line in `scripts/gate-battery` (as gate 21) and one row in `docs/maintenance.md`.
+5. **Claims on the board** (`test/perf/scoreboard/prim_rows.clj`). `^:balanced` on all 34 rows, as the test's copies
+   already carry it (§2.8's floor). A row is strengthened only to what its checked certificate proves, measured on the
+   pair, in the board and the copy in one commit. Gate 23 is a `run_gate` line running
+   `bin/vs test test/vs/u7_scoreboard_claims_test.vs test/vs/u7_axiom_pins_test.vs`.
+6. **σ** (step 9). As frozen at 11:05 AM ET this item kept the refusal and wrote no counter. C reversed that at
+   11:38 AM ET (out/u7.md: "σ does not stay at the refusal … Write the injector (vs.toolchain.meter, U7 §7 Q1) here …
+   and make u7_sigma_test green"), so the item is, and the pair P2 carries it (§7 Q1 for the choices):
+   - `src/vs/toolchain/meter.vs` (new, corpus): the injector, `inject` and `profile`;
+   - the counter: `thread_word.vs` `ThreadUnsafe_THW_METER` with `thw_meter` / `thw_meter_set` (kernel.wasm, so the
+     pair is built `--kernel`), `program_runtime.vs` THE METER (`leg:k.mc`, `vs.core/rt-meter-left`,
+     `rt-meter-set!`), `core.vs`'s declare of the two;
+   - the hook: `analyzer.vs` `cost-sigma-note!` (a certificate with a `cost bound sigma` line names its definition),
+     `jit_wasm.vs` `def-meter!`, `boot.vs` `$e4_emit`'s call of it once the module is whole;
+   - the resource: `axioms.vs` (`:sigma` on every row, `sigma/node` 8, `sigma/entry` 128), `infer.vs` and `check.vs`
+     (the third pass, the `cost bound sigma` line, `sig-of`, the claim), `pin.vs` (`spent`, `pin-sigma!`);
+   - the tests: two pins in `u7_axiom_pins_test.vs` (`sigma-node`, `sigma-entry`), the σ asserts of
+     `u7_check_rules_test.vs` and `u7_pin_test.vs` re-stated, `u7_sigma_test.vs`.
+7. **cost/infer.vs in builder code.** Only what the pair shows trapping is rewritten (C, 10:57 AM ET). The accconj fix
+   in the base serves `conj` on a set. Nothing is rewritten before a measurement names it.
+8. **The build.** It has three legs:
+   - `vs build --link <work>` over this tree (procedure.md §1: harvest, check, linkstream, one link), the pair P1;
+   - then P1 re-mints the universe, so its records carry the `cost` lines (§3 step 6: every record changes);
+   - then the u7 files (`test/xfail/type-system/u7/u7_*`, `test/vs/u7_*`) and gate 22 on P1 and those records.
+
+   The landing's own re-mint is C's. The base's two changed kernel ports (boot.vs, program_runtime.vs) ride P1 unless
+   main has moved with them first.
+9. **P2, frozen 2026-12-14 1:10 PM ET** (rule 22: P1 measured, so the second build carries every change P1 named, and
+   nothing is added after it starts). Over ts/unit-7 merged with the base 4a1a7c12c1e (C, out/all.md 12:34, 12:48 and
+   12:50 PM ET: the vs/cost caps row, ty-prelude's cut key, unit 3's bound edge). `timeout 7200000 bin/vs build --link
+   <work>/p2 --kernel --jobs 4` (`--kernel`: thread_word.vs is kernel.wasm's). It carries:
+   - item 6's σ, whole;
+   - what P1 MEASURED (xfails on P1, 12:34 PM ET: `VS-TEST: files=6 pass=0 fail=0 walled=6`):
+     - a program that requires a corpus namespace reads that namespace's value defs ALONE in front of itself
+       (vs.main.compose/carried-data), so no value def of a non-language corpus namespace calls its own file's fns:
+       `infer.vs` `zero` is a literal (walled `Unable to resolve symbol: lf`), `axioms.vs` `rows` names `pin` and
+       `raw` by their qualified names or as literals (walled `pin`), `schedule.vs`'s value defs call `op-key`,
+       `wasi` and `host` qualified;
+     - `boot.vs` `$pl_progns`: the records of vs.cost.* and vs.toolchain.meter, the corpus's non-language namespaces,
+       bind core names as a program's, as vs.interop's do (walled `vs.core/conj-slab-arm`: vs.cost.infer/bad-claim's
+       bare `pr-str` reached the compiler's own through DIRECT/dispatch-1);
+   - `toolchain/meter.vs` in the eleven corpus lists, and `vs.toolchain.meter` in library vs/cost's caps
+     (`release/caps/vs/cost.caps.edn`, RELEASE.edn re-stamped by `bin/vs release caps-change`);
+   - `test/vs/meter_inject_test.vs`, the injector's own test.
+   Watched on P2, not explained on P1 and so not changed: a bare compile of `{:vs.cost/certs true} (def x 1)` died
+   `page 0000000a… is not resident and no tier serves it`, and `vs run` of a plain program (no requires) died `out of
+   memory: no memory left in the slab, building a vector`. Each is re-derived on P2 before anything is made of it.
+
+   **Restarted 2026-12-14 1:44 PM ET** (rule 22: a change that arrives mid-build stops the build and restarts it
+   carrying the change). The first P2, started 1:16 PM ET on e6c8380ca, was stopped in its harvest, 28 min lost. The
+   cause: C's correction at 1:13 PM ET and then base 697bfb3208f. Every program link on a pair without that base takes
+   the core walk's coarse fallback, so no size, speed or σ-charge number taken on P1, or on that P2, counts. The
+   restart is over the base merged and carries, beyond the list above:
+   - infer.vs: the keyword `::q` becomes `::self-name`. Its text `vs.cost.infer/q` was the key of the fn `q`'s member
+     row in P1's symtab.
+   - infer.vs: `vs.core/rt-supersede` is never bare text (two sites). It is an override row (kind 3), the same kind as
+     `make-fn-value/1`, `lookup-value` and the three names the base cut. It is cut from a longer constant, as backend.vs
+     does it.
+
+   The first check on the pair: a 3-line program's E row reads 0 in fields 3 and 4 (C, 1:13 PM ET). σ's two weights
+   are re-taken from the pair's own profile of long-add's module.
+
+   **Attempt 2 failed, 1:49:53 to 2:13:50 PM ET, 24 min, at a named producer defect.** The run was on bb902842d. The
+   corpus harvest passed (rc 0) and the boot port passed (507/507 equal). The program_runtime port's WAT failed wabt:
+   `port.wat:1:7828813: error: type mismatch at end of function, expected [] but got [i32]`, at the end of THE METER's
+   `meter_charge`. `exit_unwind` is typed `(result i32)` though it always throws, and its call in a void `when` was not
+   dropped. Fixed: `(wasm/drop (exit_unwind 96))`.
+
+   Two fast checks preceded attempt 3:
+   - the same drop applied to a copy of the emitted port.wat: wat2wasm 1.0.39, rc 0, 1,427,418 B;
+   - `scripts/kernel-rebuild` over the tree with wat2wasm, because P1 used main's kernel.wasm and thread_word.vs's meter
+     word had never been assembled.
+
+   Attempt 3 keeps attempt 2's harvested records (the provenance rule holds them valid), so its stale set is the
+   changed kernel port. The kernel-rebuild check passed: `scripts/kernel-rebuild` rc 0 (1,895 bodies, 48 windows), then
+   wat2wasm 1.0.39 with `--enable-threads --enable-exceptions --enable-multi-memory` rc 0, kernel.wasm 425,709 B,
+   exporting `thw_meter` and `thw_meter_set`.
+
+   **Attempt 3 stopped, 2:23:28 to 2:34 PM ET, 11 min lost** (rule 22: two changes arrived while it ran, so it was
+   restarted carrying them, one build instead of two). C, out/all.md 2:30 and 2:33 PM ET:
+   - base 908b1c030de. Its 0e4bd3b0c5e names the corpus's four new files in core-modules' `compiler-namespaces`. A pair
+     without it keeps every function of the four in its core, which C measured on landing 4: a 3-line program grew
+     2,075,888 to 2,821,940 B. So no size or speed number on attempt 3 would have counted. The base's other commit calls
+     jit_wasm's three hook installs qualified.
+   - unit 7's own init forms. An init form is a root of the core, so a function it calls stays in every program:
+     `instructions` and `s1-v1` called `op-key`, `wasi-v1` called `wasi`, `host-v1` called `host`, and axioms' `rows`
+     called `raw`, which calls `pin`. (`infer.vs`'s `zero` was already a literal.)
+
+   Attempt 4 runs over ts/unit-7 merged with 908b1c030de. On top of the list above it carries:
+   - schedule.vs: `instructions` and `s1-v1` write `op-key` out as its own definition, `(+ (* prefix 65536) sub)`, or
+     the bare opcode. `wasi-v1` and `host-v1` write each row out as the map `wasi` or `host` returns. Both fns stay for
+     their callers.
+   - axioms.vs: `rows` writes each `raw` row out, with its `:pin` the text `pin` makes. That supersedes the qualified
+     calls of the P2 list above.
+   - `vs.toolchain.meter`, unit 7's σ injector, as the fifth new name in both copies of `compiler-namespaces`
+     (toolchain/core-modules.vs and toolchain/core-minimal.vs).
+   Checked before it, statically:
+   - each written-out row is its function's body over the call's own arguments (read row by row in the diff);
+   - no value def of schedule.vs, axioms.vs, infer.vs, meter.vs or sha256.vs calls a function of a unit 7 namespace,
+     bare or qualified (a scan of every `(def …)` body);
+   - the change's only new string constants are the 14 `:pin` texts, and none of them is a row of P1's symtab.
+   The run check failed on P1 itself: a program printing schedule-id and axioms-id from either source died
+   `out of memory: no memory left in the slab, building a vector`, at P1's coarse fallback (`E 992 15509 33687841 0`).
+   On the pair, the tables are held by `meter_schedule_test`, `u7_axiom_pins_test` and `u7_check_rules_test`.
+
+   **Attempt 4 linked, 2:39:01 to 3:25:05 PM ET, 46 min, rc 0, on 95c58ebd6**: `byform.wasm` 95a57129a8f748ba,
+   23,001,469 B. The stale set was 12 records in 4 files. The records check read `definitions 22998 · stale 0 ·
+   doubled 0`. ARM-CHECK was clean, with arms 562, the two `vs.analyzer/host-js-obj` arms unserved as on P1. Kernel K1
+   was 425,709 B, the size of the kernel-rebuild check's.
+   - **A named gap, not a red (C, 3:16 PM ET):** `VS-BUILD KERNEL-PARITY NOT RUN: the WAT-free leg did not build`. The
+     census session ran this tree's encoder over the installed pair (source commit 4be8653ef7c). encode.vs:1316 calls
+     `ra/wuni-type-section-t`, which unit 2's commits added after that pair was built, so the emit tripped:
+     `X 4 0 1569 vs.jit.runtime-abi/wuni-type-section-t`, census `failed 1894`. The gap clears at its producer once the
+     base carries a landed pair built after unit 2's commits. P3, on the landed base, runs the parity check.
+   - The 3-line program (`(ns three) (defn f [x] (+ x 1)) (println (f 2))`), bare-compiled on attempt 4, reads
+     `E 9756 384119 0 0`, so fields 3 and 4 are 0 (C, 1:13 PM ET). Its sizes do not count: THE CORE's walk still rooted
+     the cost code. Its `vs run` died in the source map's tool, `out of memory: no memory left in the slab, building a
+     vector`. C measured the same on landing 4: the tool built over that core runs out of slab, and main's tool
+     attaches with rc 0. On attempt 4, with the attach off (`VS_SOURCEMAP=0`, build.vs:870), the same program prints
+     `3` (1 min 3 s): only the tool failed, the program did not. So stage 2's tests run on attempt 4 with
+     `VS_SOURCEMAP=0`, and P3 runs them without it.
+   - long-add's module m2.wasm is byte-equal to P1's, so σ's profile and its two weights stand.
+
+   **The real root (C, 3:05 and 3:10 PM ET):** boot.vs `lk_compiler_key`. THE CORE's walk roots the member, override
+   and ground rows of every namespace but the compiler's twelve. Base cb8901739ac adds vs.cost.*, vs.meter.* and
+   vs.toolchain.sha256 to it. P3 is over that base, and its change list is:
+   - `lk_compiler_key` also answers `vs.toolchain.meter` (18 bytes, the words at 0, 8 and 10). It sits above the m=5
+     case with the prefix checks, because the m=18 case (`vs.jit.runtime-abi`) returns early.
+   - what attempt 4's stage 2 names, below.
+
+   **Stage 2 on attempt 4, 3:34 to 3:47 PM ET, with `VS_SOURCEMAP=0`.** Attempt 4 predates d7e82a1d8, so these are
+   probe readings, not clean numbers.
+   - The u7 xfails read `VS-TEST: files=6 pass=0 fail=1 walled=5`. Five walled `X 2 0 <pages> vs.core/conj-slab-arm`:
+     conj_loop_bound, no_alloc, no_claim_never_refused, scoreboard_claims and sigma. u7_record_cert failed 4 of 5,
+     because it reads records the new pair has not minted yet (stage 3's re-mint mints them).
+   - `test/vs` `u7_*` read `VS-TEST: files=8 pass=2 fail=1 walled=5`.
+     - u7_pin_exceeded passed 96/0 and fin_u7_cljs_arrays passed 8/0.
+     - u7_axiom_pins walled `X 2 0 1409 vs.core/conj-slab-arm`.
+     - u7_check_rules, u7_pin, u7_scope_bookkeeping and u7_tampered_cert walled `RUN-TRIP form <k> vs.cost.infer/certificate`.
+     - fin_u7_arrays (another plan's series) timed out at 60 s.
+   - corpus_lists_agree passed 24/0. meter_inject walled `RUN-TRIP … vs.toolchain.meter: an operator outside σ v1
+     {:op 65 …}`, and meter_schedule walled `RUN-TRIP form 43 vs.meter.schedule/op-key`.
+
+   There are two causes. Both were read from attempt 4's names, symtab and code, and a probe run confirmed the second.
+   - **Sets in builder code.** A set literal of items, `#{a b}`, is `(hash-set a b)` (analyzer.vs:2943).
+     vs.core/vs-hash-set calls conj-slab-arm, and the pair has no row for it, so the call trips by name. A set called
+     as a function takes `__vs-setGetArm`, which is also a trap stub in the pair. The compiler's own corpus makes no
+     such set; it seeds only with `#{}`. infer.vs made these sets in with-facts, heap-value?, unproved and the
+     certificate's resource tests, which the analyzer's certificate hook runs. schedule.vs made one in zero-weight.
+   - **Functions of two arities.** A program reaches these five namespaces through the pair's rows: vs.main.compose
+     `lib-chain` does not compile from source a namespace that the artifact's symtab carries.
+     - A function of one arity binds its row and runs. On attempt 4, lu_noret_test (vs.analyzer-scope, vs.reader)
+       passed 16/0. So did the single-arity calls of these files: u7_pin_exceeded's `axioms-id` and `rows`.
+       meter_inject's `inject` also bound and ran until its own refusal.
+     - A function of two arities binds a trap. A probe on attempt 4 read `s/instructions` (278), `s/s0-v1` (278) and
+       `s/sigma-v1` from a program, then stopped at `(s/op-key 0xfc 2)` with `RUN-TRIP form 32
+       vs.meter.schedule/op-key`.
+     - There are seven such functions: infer's certificate and constraints, and schedule's op-key, cost,
+       variable-charge, frame-bytes and schedule-id. Five of them are rows of the template (indexes 203 and 284-287),
+       each with a trap stub (`TRIP!vs.cost.infer/certificate` is 6132).
+     - meter_inject's `{:op 65}` is not yet explained. σ v1 has a row for 0x41, since the probe read s0-v1's 278 rows.
+       So the lookup inside the injector failed: its call of `s/cost`, a function of two arities, or the value defs
+       after zero-weight's set, made at init inside the pair. Both are changed below, and P3 says which one held.
+
+   A CORRECTION of P1's reading (the `boot.vs` `$pl_progns` bullet above): the conj-slab-arm walls came from the sets,
+   not from bad-claim's `pr-str`. The `$pl_progns` exception did not stop them on attempt 4, and d7e82a1d8 removed its
+   premise, since the cost files are language namespaces now. It is taken out.
+
+   **P3's change list**, frozen 2026-12-14 at 3:58 PM ET:
+   - base d7e82a1d8 merged ({:vs/lang true} on infer and axioms), and the same marker on vs.toolchain.meter's ns (C,
+     3:38 PM ET).
+   - boot.vs `$pl_progns`: the exception for vs.cost.* and vs.toolchain.meter/ is removed.
+   - no set made in infer.vs, axioms.vs or schedule.vs:
+     - names are vectors, read through infer's `in?` or `some`;
+     - `(map vector …)` becomes `(map (fn [a b] [a b]) …)`;
+     - axioms' `plain` is a string searched;
+     - schedule's alphabet is a byte test;
+     - the unused `compare-ops` is deleted.
+   - one arity for each of the seven:
+     - certificate takes `[cir opts]` and constraints `[cir table callees]`; every caller already passed both.
+     - op-key takes `[prefix sub]`; nothing called its one-argument identity.
+     - schedule's other four become pairs: `<f>-under` names σ, and `<f>` reads σ v1. meter_schedule_test calls the
+       `-under` form where it named σ, and its assertions are unchanged.
+   - before the build, records/vs.cost.infer, records/vs.cost.axioms and records/vs.toolchain.meter are moved to
+     scratch. Then the stale set harvests all three files (C, 3:43 PM ET: a marker changes no form's span, so it stales
+     nothing).
+
+   **P3, stopped once and relaunched (C, 4:00 PM ET).** P3 started at 3:57:29 PM ET over 6c5c58d33 and was stopped at
+   about 3:59 PM ET, still in its stale-set phase. Under `{:vs/lang true}`, `*`, `+` and `<=` are the core's raw
+   arithmetic and `numerator` does not resolve, so the base's 620b5f09a51 had to be merged first or the harvest would
+   refuse on infer.vs. C charges the restart to that defect. The relaunch carries P3's list above and:
+   - 620b5f09a51 merged (infer.vs lines 25-30 and 64-68, clean over this unit's edits). gcd, rat, r+, r*, r<= and
+     claim-lf's `num` call vs.core/num-* by name. Reviewed: those are the sites whose rationals form products up to
+     2^62. Every other arithmetic site in infer counts small values.
+   - The same audit of this unit's other marked files (C, 3:56 and 4:00 PM ET). Every sum or product that can pass 2^53
+     names vs.core/num-*.
+     - vs.meter.schedule. op-key's `(+ (* prefix 65536) sub)` stays below 2^33: the prefix is a byte and the
+       sub-opcode a u32. σ v1's table keys are below 2^24. variable-charge-under's `(* rate n)` multiplies a count the
+       caller gives (memory.fill's bytes reach 2^32) by any σ's rate, so it now calls vs.core/num-mul and num-add.
+       frame-bytes-under sums byte counts that wasm bounds, so it stays raw.
+     - vs.toolchain.meter. Every value is a byte, an offset into the module, a u32 or i32 LEB's value, or a block's
+       fee, all below 2^36. No site is routed. MEASURED, 4:01 PM ET on the installed pair: in a namespace marked
+       `{:vs/lang true}`, copies of uleb, enc-u and enc-s gave exact answers, and so did mod, quot and rem, at the u32
+       and i32 bounds and on negatives: `(enc-s -2147483648)` is `[128 128 128 128 120]`, `(mod -129 128)` is 127,
+       `(quot -133 128)` is -1. A control in the same namespace read `(* 2147483647 2147483647)` as the raw
+       4611686014132420600 and answered a false `<=` true, so the raw arithmetic was the one measured. `(reduce + 0
+       …)` there answered 20.
+     - vs.cost.axioms. It has three sites, all a hex digit's index, so none is routed.
+
+   **A producer defect, named (C, 4:00 PM ET): a program binds a trap for a function of two arities in a namespace the
+   pair's symtab carries.** vs.main.compose `lib-chain` (`art-has-ns?`) does not compile that namespace from source, so
+   the program binds the pair's rows. A function of one arity binds its row and runs. A function of two arities is a
+   template name with a trap stub, so its call trips by name.
+   - The failing command, on attempt 4 (P2): `VALUESCRIPT_PATH=<attempt 4>/link/byform.wasm VS_SOURCEMAP=0 bin/vs run
+     sched_probe.vs`. sched_probe.vs is `(ns sched-probe (:require [vs.meter.schedule :as s]))`, then one println
+     each of `(count s/instructions)`, `(count s/mnemonics)`, `(count s/s0-v1)`, `(count s/s1-v1)`, `s/sigma-v1`,
+     `(s/canonical [1 :a "b"])` and `(s/op-key 0xfc 2)`. It printed 278, 278, 278, 8, `true 278` and `[1 :a "b"]`,
+     then stopped at `RUN-TRIP form 32 vs.meter.schedule/op-key` (rc 1, 45 s).
+   - Unit 7's workaround is P3's one arity per function. C accepts it (4:00 PM ET). With op-key single, this probe
+     no longer trips on P3. The defect stays for every other function of two arities in a carried namespace.
+   - The fix belongs at the producer: compose.vs `lib-chain`, or the rows THE LINK writes for such a function. Who
+     takes it is open. C takes it after the landing unless unit 7 does first.
+
+   **P3, measured (b4c8f46b6; byform.wasm ea0091253572c53d, linked at 4:35:34 PM ET).**
+   - The build: stale set 159 records in 7 files; harvest stale 0; records check 23002 definitions, stale 0, doubled 0;
+     kernel boot 507/507 equal. Every function of the seven has one arity in the symtab, with no trap stub.
+   - Stage 1: E row `E 9713 377617 0 0`. KERNEL-PARITY NOT RUN, as on P2: the census session exits 75 at
+     `vs.jit.runtime-abi/wuni-type-section-t`, since the installed pair has no row for unit 2's form. C (4:59 PM ET):
+     noted, not a blocker; it clears once a landing installs that form.
+   - The source map does not attach on P3: `vs run three.vs` gives rc 1, "out of memory … building a vector". **The
+     base's defect, not this unit's (C, 4:53 and 4:59 PM ET).** The new base compiles vs.toolchain.wasm/uleb so that it
+     misreads a float-boxed position, and the parse loop never ends. C owns the fix. Stages 2 and 3 run with
+     `VS_SOURCEMAP=0`.
+   - Stage 2 (VS_SOURCEMAP=0, 4:39–4:50 PM ET):
+     - the u7 xfails: `files=6 pass=0 fail=1 walled=5`;
+     - test/vs u7_*: `files=8 pass=2 fail=1 walled=5`;
+     - corpus_lists_agree: 24/0;
+     - meter_inject and meter_schedule: walled.
+     - fin_u7_arrays (timeout 60 s) matched the glob but is UP1's unit 7, not this unit's.
+
+   A CORRECTION of the CORRECTION above: the sets were not the whole cause. P3 makes no set, and its walls remain:
+   `X 2 0 <n> vs.core/conj-slab-arm` in five xfail compiles and u7_axiom_pins, and RUN-TRIP conj-slab-arm in u7_check_rules,
+   u7_pin, u7_scope_bookkeeping and u7_tampered_cert. What P3's walls are, measured by single calls from a program
+   (`VALUESCRIPT_PATH=<P3>/link/byform.wasm VS_SOURCEMAP=0 bin/vs run <probe>`, 5:00–5:15 PM ET):
+   - **conj-slab-arm, in vs.cost.infer's member code.**
+     - `(i/constraints <cir> nil nil)` and `(i/solve …)` over a CIR of one var, and constraints over one op, each give
+       `RUN-TRIP form 32 vs.core/conj-slab-arm`.
+     - A trip names no caller, so the site is read from the source, not measured. conj-slab-arm is served natively only
+       for a vector onto a vector (jit_wasm.vs w5-emit-conjslab-arm). Every other shape takes the host leg u.d2, which
+       the pair has no row for.
+     - Reaching it: conj passed as a value (infer's `(update … conj …)` and `(reductions conj …)`), which hands it a
+       host array (core.vs -c2-conj2); and `(into v xs)` with a lazy xs. The one-var CIR's only such site is
+       constraints' `(into ["blocks"] (map …))`.
+     - A direct `(conj v x)` is the u.f2 GROUND row accconj: a vector or a set, a trap on nil.
+     - In program code the same shapes run. `(reduce conj [] …)`, `(update {} :a conj 1)`, `(reductions conj [] …)`,
+       `[c & ts]`, `(apply distinct? …)` and `(reduce disj #{…} …)` all answered as Clojure does. So vs.cost.check and
+       vs.cost.pin, which a program compiles, are not changed.
+     - **A base defect, owned by C (C's ruling, 5:21 PM ET): NOT FIXED.** P4's direct calls in infer's member code
+       (below) step around it; the base still has no row for conj-slab-arm's host leg u.d2. The failing command, on
+       P3 (b4c8f46b6): `VALUESCRIPT_PATH=<P3>/link/byform.wasm VS_SOURCEMAP=0 bin/vs run q01.vs`, where q01.vs is
+       `(ns q01 (:require [vs.cost.infer :as i] [vs.meter.schedule :as s]))` and
+       `(println (pr-str (i/constraints [0 :defn "t/f" ["a"] [1 :var "a"]] nil nil)))`. It gives
+       `RUN-TRIP form 32 vs.core/conj-slab-arm`.
+   - **cons-cell, in member code.** `(i/lf-of "3")` gives `RUN-TRIP vs.core/cons-cell`. lf-of's `[c & ts]` is the
+     only rest destructure on that path.
+     - **A base defect, owned by C (C's ruling, 5:21 PM ET): NOT FIXED.** P4's lf-of reads by first and rest and steps
+       around it. The failing command, on P3 (b4c8f46b6): `VALUESCRIPT_PATH=<P3>/link/byform.wasm VS_SOURCEMAP=0 bin/vs
+       run attr.vs`, where attr.vs requires vs.cost.axioms and vs.cost.infer and calls `(i/lf-of "3")` after two
+       ax/row calls. It gives `RUN-TRIP form 23 vs.core/cons-cell`. A rest destructure in a language namespace's member
+       code, alone, is not yet measured.
+   - **A wrong read in infer's `claims`.**
+     - `(i/claims {:no-alloc true} nil)` gives `[]`.
+     - `(i/claims :no-alloc nil)` gave `[]` once, and once threw "page … is not resident and no tier serves it".
+     - `(i/claims nil {:no-alloc true})` threw that every time.
+     - Program keywords cross correctly: `(i/holds? [:sink-only] 1)` is true, and `(s/canonical {:a 1})` is `"{:a 1}"`.
+       So does a get on a parameter: `(i/lf-text <program map>)` is right.
+     - The cause is not measured. It is the class C suspects for the base's uleb (4:53 PM ET): long-slot facts in a
+       language namespace. claims' one-let form has local closures over a map that a `cond` chose.
+   - **meter_inject's `{:op 65}`: a front defect, vs.main.compose `carried-data`.**
+     - Explained by measurement. carried-data compiles the value defs of only the namespaces a file requires
+       directly. So a program that requires vs.toolchain.meter alone runs the injector with vs.meter.schedule/sigma-v1
+       unset.
+     - The repro is `(ns r04 (:require [vs.toolchain.meter :as m]))` + `(m/inject add3)`: `RUN-TRIP form 6 throw … "an
+       operator outside σ v1" {:op 65 :at 24}`. The same program, also requiring vs.meter.schedule, answers 50 bytes.
+     - The same defect waits behind conj-slab-arm in u7_scope_bookkeeping and u7_tampered_cert: they require infer
+       and check, not axioms or schedule.
+     - Reported to C at about 5:08 PM ET. C ruled at 5:21 PM ET: fix it at the producer, with the tests unchanged.
+       So the fix is in vs.main.compose, in its own commit on ts/unit-7:
+       - `carried-chain` walks the requires transitively over carried namespaces, dependencies first and each once,
+         as lib-chain does.
+       - `carried-data` and build.vs's `carried` list (the :sources print-sources gives) both read it.
+       - The commit also fixes the multi-arity trap below. C carries compose.vs into the landing, with a re-minted front
+         seed and packs.
+       - It is pinned by test/vs/carried_chain_test.vs, which is r04's shape: it requires vs.toolchain.meter and not
+         vs.meter.schedule.
+     - **A multi-arity defn of a carried namespace binds its trap stub.**
+       - Measured on P3: a program requiring vs.macros, calling `(m/expand-if-not 'a 'b)`, gives
+         `RUN-TRIP form 17 vs.macros/expand-if-not`.
+       - P3's symtab has that name as a template row, with a TRIP twin and the two bodies as rows of their own. A variadic
+         member answers: `(m/expand-thread-first 'x '(f a))` reached its body.
+       - The fix: `multi-arity-carry` puts a copy of each multi-arity defn of a carried language namespace in the
+         program, after `(declare …)` of the namespace's other defns that its bodies name.
+       - Measured on P3 (probe12): the copy with `(declare -if-not2 -if-not3)` answers `[(if (not a) b) (if (not a) b c)]`.
+         Without the declare, the program's compile refuses `Unable to resolve symbol: -if-not2`.
+       - The corpus's carried multi-arity defns, by source scan: vs.macros' expand-if-not, expand-if-let and
+         expand-if-some, and vs.core's fold-cache-arm!. No program requires vs.core.
+   - **meter_schedule's `+`.** schedule's own `(reduce + 0 …)` runs in member code: `(s/frame-bytes [:i32] 0)` is 68.
+     The trip is P3 stage 2's `WALLED(run: form 46 +)`. The prelude has 31 forms, so form 46 is about the test's form
+     15, `s1-the-variable-operators`.
+     - A CORRECTION of what this bullet said before: it named the test's five-argument `(+ 64 4 8 8 16)` as the trip,
+       citing probe w08. The measure says the opposite. w08 runs that `+` from a program, and it answers 100 on P3 and
+       on the shipped pair.
+     - Each of the test's schedule calls also answers alone on P3 (probe11, 5:17–5:21 PM ET):
+       - `(s/variable-charge-under …)` with a `:per-unit 2` row gives 2049;
+       - the variable-charge values give `[1 1 1]`;
+       - the s1 rows' check gives `[8 true]`;
+       - num-mul and num-add, called directly, give `[2048 2049]`.
+     - So the site is not found. It is measured again on P4 before anything is changed.
+   - Working, measured: s/cost, s/cost-under, op-key, block-at, profile, frame-bytes, variable-charge (S1 key and not),
+     lf-text, canonical, holds?. `m/inject add3` answers 50 bytes when schedule's defs are set.
+
+   **P4's change list**, frozen 2026-12-14 at 5:15 PM ET, in vs.cost.infer only, the member code that P3 measured
+   wrong:
+   - no core fn as a value. `(update m k conj x)` becomes `conj-at` (assoc of a direct conj onto `(get m k [])`), at
+     raw-result?'s add, walk's :self and :rows, and parse-certificate's :claims. `(reductions conj sh names)` becomes
+     `scopes`, a loop of direct conjes. `(apply distinct? …)` becomes `all-distinct?`, a loop of `=`. `second`,
+     `vector?` and `keyword?` as values become closures that call them by name. `(swap! a assoc k v)` becomes
+     `(swap! a (fn [m] (assoc m k v)))`.
+   - no conj onto nil: every conj-at seeds `[]`.
+   - every `(into <vector> <lazy>)` puts the lazy source through `vec` (the u.f1 GROUND row vecof). These are
+     counted's inner, walk's loop scope, scope-terms' loop terms, kept's loop scope, and constraints' :resources, :vars
+     and :rows.
+   - lf-of reads its words by first and rest, with no `[c & ts]`.
+   - claims becomes top-level parts that take the claim map as an argument: claim-map, claim-flag, claim-bound and
+     claims-of. Nothing is a local closure over a map that a `cond` chose.
+   - not changed: axioms, schedule, vs.toolchain.meter, check and pin. Each of their measured paths runs.
+   - the records: none is moved aside. Every edit is inside a form, so the stale set reads it.
+
+   **P4, measured.** The pair was linked from 56870ce02. Stage 2 ran with VS_SOURCEMAP=0 on 2026-12-14, evening ET.
+   - The u7 xfails: `files=6 pass=0 fail=1 walled=5`.
+     - Five compiles walled `X 2 0 <n> vs.core/conj-slab-arm`: conj_loop_bound 1249, no_alloc 1201,
+       no_claim_never_refused 1105, scoreboard_claims 1313, sigma 1201.
+     - record_cert: 1 passed, 4 failed.
+   - test/vs u7_*: `files=8 pass=2 fail=1 walled=5`.
+     - pin_exceeded passed, 96/0.
+     - axiom_pins walled at compile, `X 2 0 1441 vs.core/conj-slab-arm`.
+     - check_rules, pin, scope_bookkeeping and tampered_cert stopped at run, `vs.core/conj-slab-arm` at forms 112, 164,
+       158 and 105.
+     - UP1's fin_u7_cljs_arrays (8/0) and fin_u7_arrays (a 60 s timeout) match the glob. They are not this unit's.
+   - The meter group passed carried_chain 4/0, carried_ns_value_defs 2/0, corpus_lists_agree 24/0, meter_inject 11/0 and
+     backend_uni_module 32/0.
+     - meter_schedule walled `WALLED(run: form 49 +)`. The cause is schedule's own `(reduce + …)` in frame-bytes-under:
+       member code that passes `+` as a value.
+   - So P4's direct calls stepped around the sites P3 measured, and the walls moved into core's own bodies. Member code
+     that calls a core fn whose VSv1 body (vs.core/vs-*) reaches a host stub with no row in the pair trips there.
+
+   **Base defects owned by C: NOT FIXED.** Each was measured on P4 by one call from a program:
+   `VALUESCRIPT_PATH=<P4>/link/byform.wasm VS_SOURCEMAP=0 bin/vs run rN.vs`, where rN.vs is `(ns rN)` followed by
+   `(println "ok" (pr-str <expr>))`.
+   - `RUN-TRIP form 1 vs.core/cons-cell`:
+     - `(vs.core/vs-rest [1 2 3])`, `(vs.core/vs-seq [1 2])`, `(vs.core/vs-next [1 2])` and `(vs.core/vs-cons 1 [2])`;
+     - `(vs.core/vs-every? (fn [x] (= x 1)) [1 1])` and `(vs.core/vs-some (fn [x] (= x 2)) [1 2])`.
+   - `RUN-TRIP form 1 vs.core/seq-chain`: `(vs.core/vs-seq (map (fn [x] x) [1 2]))`, and vs-rest of the same lazy seq.
+   - `RUN-TRIP form 1 vs.core/is-empty`: `(vs.core/vs-empty? [1 2])` and `(vs.core/vs-empty? [])`.
+   - `RUN-TRIP form 1 vs.core/conj-slab-arm`: `(vs.core/vs-conj [] 2)`, `(vs.core/vs-conj nil 1)` and
+     `(vs.core/vs-conj #{1} 2)`.
+   - Not in the pair: `(vs.core/vs-get {:a 1} :a)` and `(vs.core/vs-nth [1 2] 1)` each stop `RUN-TRIP form 1` on their
+     own name.
+   - A wrong answer: `(vs.core/vs-merge {:a 1} {:b 2})` answers `{}`.
+   - These answer right: vs-first, vs-count (of a vector and of a list), vs-str, vs-pr-str, vs-keys, vs-merge-with,
+     vs-apply, vs-contains?, vs-pop, vs-assoc-in, `(vs.core/vs-cons 1 (map (fn [x] x) [2]))` and
+     `(vs.core/vs-conj {} [:a 1])`.
+   - From a program requiring infer and schedule:
+     - `(vs.cost.infer/cir-walk (atom {}) {} [:lit "int" 0] 1 true)` answers `[[1 :const 0] 2]`.
+     - `(vs.cost.infer/in? ["a"] "a")` answers true.
+     - `(vs.cost.infer/lf-text (vs.cost.infer/lf-of "3"))` stops `RUN-TRIP form 47 vs.core/cons-cell` (lf-of's `rest`).
+
+   **Re-derived 2026-12-16** on #18's probe pair e0f73ed7c8570cb0, its dev image, at macro time. Macro time reads the
+   image's own members. Each read is one program, run as `VS_CLI_SESSION_IMAGE=<image> VALUESCRIPT_PATH=<pair> bin/vs
+   run`, because a trip fails the whole compile.
+   - On a kernel LIST built the way the ground row `range` builds one, `(conj (conj (conj () 2) 1) 0)`:
+     - vs-first answers 0;
+     - vs-rest trips `RUN-TRIP vs.core/cons-cell`, and so does vs-seq;
+     - vs-seq of `(list 0 1 2)` trips the same way;
+     - vs-seq of the session's `(range 3)` trips `RUN-TRIP vs.core/seq-chain`, the same on #17's pair.
+   - **A ground row, fixed in this unit.** In the pair, member code's bare `vec` is served by program/vecof, through
+     call-by-name: a ground row wins over a member of the same name. vecof counted any rep other than a builder, a FORM
+     or a kernel vector as a kernel vector. Two results:
+     - `instructions`, which is `(vec (concat …))`, read [] at 0 rows, where 278 are due;
+     - the builder's `(vs.meter.schedule/frame-bytes x 0)` threw "page … is not resident and no tier serves it" for a
+       lazy map, a lazy concat, a `for` or a list of `[:i32 :i64 :f64]`, where the vector answers 84.
+
+     vecof now reads every such rep through `$items_vec`, as setof does; call packs keep the direct read
+     (`test/vs/builder_vec_items_test.vs`, red on that image). This does not admit the pipeline into builder code: a
+     realized `for` reaches vs-seq by name, and vs-seq trips as above.
+   - **The ns-level request for certificates was lost in the analyzer, fixed in σ's last commit.** Read on the vecof
+     unit's probe pair 3de2203944d8f779 (ts/unit-7 3c10513e215):
+     - vecof: every rep answers 84 at macro time (vector, lazy map, lazy concat, `for`, list).
+     - σ's two axiom pins pass. u7_axiom_pins_test's three failures are scope-carry's, unit 3's.
+     - u7_sigma_test stayed red: `cert-of #'long-add` was nil.
+     The analyzer hands the ns attr map to `analyzer-certificate` as text, and vs-form-to-string keeps no keyword
+     namespace, so `{:vs.cost/certs true}` arrived as `{:certs true}` (`:vs.cost/claims` the same).
+     `cost-form-text` keeps the namespace for those three texts only (`test/vs/u7_ns_certs_test.vs`).
+     With a certificate on long-add and the test marked `^{:vs/repl true}`, every other read of u7_sigma_test was green on
+     that pair (`vs test`, 8 passed, a name-level σ claim standing in): check :ok, the σ line, pin-sigma! ok and metered
+     at 1000 and 100000, the claim's eval. Without the REPL that eval answers "eval needs the REPL".
+
+   **P5's change list**, frozen 2026-12-14 at 6:41 PM ET. Member code in builder style, so that it reaches none of those
+   bodies:
+   - vs.cost.infer: every walk goes through the builder kit at the top of the file:
+     - a reduce into a vector with a direct conj (the GROUND row accconj);
+     - count and nth over a vector, assoc and get on a map, and loop/recur;
+     - a string read by subs and count (an index, a split, a prefix test), and its codes by vs.core/char-code-at-0 (the
+       GROUND row cc0);
+     - a stable insertion sort of strings in compare's order;
+     - parse-long's digits through vs.core/num-* by name.
+     - No lazy seq, no regex, no clojure.string, no sort (the pair's is prog--sort, a lazy seq), and no core fn passed
+       as a value.
+     - parse-certificate's `cir` line is read back only from a program: def-certificate!, analyzer-certificate and
+       record-certificate pass the CIR they wrote (parse-cert, def-cert, sig-of-cert).
+     - The public fns and their arities are unchanged.
+   - vs.cost.axioms: esc becomes a loop over the string's indices, and escaped becomes a reduce into the map or the
+     vector.
+   - vs.meter.schedule:
+     - canonical sorts by an insertion and joins by a loop: no sort-by, interpose or apply;
+     - frame-bytes-under's sum becomes a loop through vs.core/num-add, as variable-charge-under's is (the `+` of P4's
+       wall).
+   - vs.toolchain.sha256/hex joins its 32 digit pairs by a loop, not `(apply str …)`.
+   - vs.toolchain.sha256 is a front source (src/vs/main/front.sources), as compose.vs is: the landing re-mints the
+     front seed for both.
+   - Equivalence, MEASURED on THE SESSION (2026-12-14, 6:37–6:41 PM ET). The run used vs-embed, `session exec lazy`, on
+     the landing's dev image src/vs/kernel/wasm/valuescript-dev.wasm, with each file sent as one eval.
+     - HEAD's sha256, schedule, axioms and infer were loaded, then the new four renamed eqv.*, side by side.
+     - Then one program compared old and new with `=` on the u7 tests' 25 CIRs and 10 typed cores:
+       - certificate (bare, with claims, with callees, with a table);
+       - constraints, solve, parse-certificate, sig-of, def-certificate! (each claim), cert-rows and sigma-bound?
+         (with \r\n and blank lines);
+       - cir-of, analyzer-certificate (8 metadata shapes), record-certificate, claims (10 maps), holds?, lf-of and
+         lf-text;
+       - axioms-id, id-of (and its refusal), canonical, schedule-id-under, frame-bytes and hex.
+     - It answered `[:compared 664 :differ 0 :canary [[:canary] 1 2] :out []]`. The canary is a planted difference,
+       reported. The program ran 162 s. The receipt, with its program, is
+       `docs/receipts/2026-12-14-u7-builder-equivalence/`.
+     - The session says nothing about traps on a pair: the dev image serves every core body (§ above), so P5 is the
+       measure of that.
+   - Added 2026-12-14 at 11:20 PM ET, before P5 was built, at C's request (ts/mailbox out/all.md, 11:10 PM ET): no
+     closure in vs.cost.infer over more than four values (50a8ddbf17c).
+     - In the linked builder, a closure over more than four values is packed through vs-vector, whose host leg is the
+       INTRINSIC stub. Pair 9a1914f9, the base's first landing build, stopped every `vs run` at
+       `RUN-TRIP form 0 vs.core/conj-slab-arm`. Its call graph had pass → DIRECT/shape-6 and counted, walk →
+       DIRECT/shape-5 → vs-vector.
+     - pass's try body became pass-solved, walk's row body became row-at, and counted's op? and me? became op-n? and
+       var-is?.
+     - A scratch capture count over the five corpus members found exactly these three over four, and none after the
+       edit. No arity in them has more than six params, the rest ABI's limit (backend.vs d-sc-wrap's note).
+     - Equivalence, MEASURED the same way as the 6:37 PM run above, 11:14–11:19 PM ET. The old side was 50a8ddbf17c's
+       parent. The new side was its infer, renamed eqv.infer, beside the same axioms, schedule and sha256.
+       It answered `[:compared 664 :differ 0 :canary [[:canary] 1 2] :out []]`, and the program ran 232 s.
+       Receipt: `docs/receipts/2026-12-14-u7-closure-captures/`.
+   - The base: C's landing from e66432d30d2, merged rather than rebased once C posts that it landed. e66432d30d2 is
+     after c57b3a62ceb, C's float-box fix, and carries 51157c1b803's uni-frame fix and ty-sccs's own fix of this
+     shape. P5 is linked from that merge, and VS_SOURCEMAP=0 is dropped there.
+   - The records: none is moved aside. Every edit is a form, or a new form the stale set reads as new. The ns forms of
+     infer and axioms lose their unused clojure.string require.
+   - Expected on P5: the walls above leave conj-slab-arm, cons-cell, seq-chain and is-empty, and meter_schedule passes.
+     Each red left is named here with its failing command.
+
+## 4. The tests (`test/xfail/type-system/u7/`, and `test/vs/` once green)
+
+Moved to `test/vs/` with steps 1–4 (2026-12-11): `u7_pin_exceeded_test.vs` and `u7_tampered_cert_test.vs`, unchanged.
+Added there with the same steps: `u7_axiom_pins_test.vs` (one deftest a row of the axiom table, named by the row's
+`:pin`, each a measurement of one more call, and one holding the table and the file to each other), `u7_pin_test.vs`
+(the harness: an empty window reads 0, also after a large drop; what one call and one more call of a known allocation
+read; sizes and bounds; an inferred conj-loop bound pinned at n = 1,000 and 100,000; a raw loop's `^:no-alloc` and
+`^:unboxed` proved and pinned at 1,000 and 140,000 trips; `balanced` both ways, to its resolution) and
+`u7_check_rules_test.vs` (R2–R12 one by one over hand-written CIRs, each certificate then tampered with and refused;
+the `cost none` reasons; claims read from metadata; `def-certificate!`'s refusals; the numbers the checker will not
+compute with; the checker's 400-line ceiling and its two requires). `an-empty-lap-reads-zero` of `u7_no_alloc_test.vs` is green
+as `u7_pin_test/an-empty-window-reads-zero`; the file itself stays red until step 5.
+
+Added RED with the same steps, then moved to `test/vs/` with S1–S6 (2026-12-11 ET): `u7_scope_bookkeeping_test.vs`
+(gap TS-U7.9, §2.4b) — three pins of certificates that check: the conj loop at 0 trips, a loop that answers its
+vector, a raw loop that answers its long, each measuring within its bound (7, 13/2, 1) as the rules give it. With it
+`u7_axiom_pins_test.vs` gained a pin per `scope/…` row, `u7_pin_test.vs` pins the conj loop at n = 0 as well, and
+`u7_check_rules_test.vs` re-derives each rule's numbers with S1–S6 (its `down` loop answers a boolean, and the same
+loop answering its long proves its one box). The n = 0 pin of `u7_conj_loop_bound_test.vs` (step 5) now has a bound
+over what it measures, 7 against 5 (6 against 5 under ruling (ii), §7 Q10).
+
+MEASURED 2026-12-11 ET at `b02fb7d33`: `bin/vs test -v vs/u7_` (9:07–9:15 PM) passed five files — check_rules 124
+assertions, pin_exceeded 90, pin_test 66, scope_bookkeeping 9, tampered_cert 8, none failed — and walled
+`u7_axiom_pins_test.vs` at `report-pass!` with 200 callees unresolved. That run read the file while it still defined
+a macro to write out keeps26–28. Written out by hand, `bin/vs test -v vs/u7_axiom_pins_test.vs` (9:15–9:16 PM) passed
+238 assertions, none failed. Before `b02fb7d33` every u7 file walled: `522a7eadf` named its kept cap `cap`, which
+replaced both namespaces' rational ceiling of that name.
+
+MEASURED 2026-12-11 ET with ruling (ii) built (§7 Q10): `bin/vs test -v vs/u7_` (10:35–10:40 PM) passed all six
+files — axiom_pins 234 assertions, check_rules 139, pin_exceeded 90, pin_test 104, scope_bookkeeping 9, tampered_cert
+8 — VS-TEST files=6 pass=6 fail=0 walled=0. The run before it (10:21–10:26 PM) failed two, each fixed at its producer:
+check_rules' kept walk let a raw loop local hold all the call allocated (§2.4a), and scope_bookkeeping's sum read 5
+blocks of the lap's own classes in a caller that had just inferred and checked (§2.7, §5 probe 19).
 
 Gap ids (each file's `;; gaps:` line):
 
@@ -300,8 +1159,9 @@ Gap ids (each file's `;; gaps:` line):
 | TS-U7.4 | the pin harness measures each claim, and a measurement over the bound fails |
 | TS-U7.5 | an undeclared definition with no bound compiles, with a `cost none` certificate |
 | TS-U7.6 | every scoreboard row carries a checked claim and its pin agrees (the done bar) |
-| TS-U7.7 | records carry certificates in their digest; gate 22 re-checks every record |
-| TS-U7.8 | the σ resource: a bound and its pin (no counter exists) |
+| TS-U7.7 | records carry certificates in their digest; gate 22 re-checks every record, and holds every definition's to carry one |
+| TS-U7.8 | the σ resource: a bound and its pin (the counter: `vs.toolchain.meter`, §7 Q1) |
+| TS-U7.9 | a bound covers every block the allocator counts for the call: the values' blocks and what the runtime allocates for them (THE TALLY's scope log and keep block, a carrying loop's entry, a long result's box). Found by the pins of steps 1–4, 2026-12-11 (§2.4b); closed by (a), S1–S6, the same day. (b), the kernel receipt, waits on unit 3 (§7 Q12) |
 
 | file | deftest | asserts | green at |
 | --- | --- | --- | --- |
@@ -343,6 +1203,110 @@ Gap ids (each file's `;; gaps:` line):
 
 The unit moves no row by design: PLAN §8 states its rows as "the claims make the board's numbers guarantees".
 
+**Measured with steps 1–4** (2026-12-11 ET; the shipped pair of main `118cc688a50`, records release 0.9.5.65, this
+session's 4-core Linux box; `bin/vs run` of a probe calling `vs.memstat/lap!` as §2.7's window does; blocks are of
+classes 0–14, by class in brackets as `class×count`):
+
+| what | read | from the code |
+| --- | --- | --- |
+| an empty window, raw | 8 allocated, 4 freed [4×2, 5×2, 7×4], six of six | the lap's own tail and receipt (§2.7) |
+| an empty window, as `measure` answers it | 0, four of four | — |
+| `[]` | 1 [7×1] | `vec_create`, the root |
+| boxing 65,535 · 65,536 · −1,024 · −1,025 | 0 · 1 · 0 · 1 [3×1] | `cbox_i32`'s permanent range, `program_runtime.vs:21809` |
+| one `conj` of a small number onto a vector of 0 · 31 · 32 · 1,056 · 32,800 | 3 · 3 · 3 · 5 · 6 (1 freed each: the staging slot) | `vec_conj_off`; the row's 9 is the same path at the deepest trie |
+| the same with 70,000 (boxed afresh) | one more [3×1] | the row's tenth block |
+| `count` of a vector, any size | 0 | — |
+| `(fn [x] x)` · `(fn [x] (+ x k))` | 1 · 1 [4×1] | `clo_new` |
+| `seq` of a vector of 1 · of 32 or more; `next` on it | 14 · 76 (39 freed); 0, or 6 at a 1-element vector | not read: **no `seq` / `next` row**, so R8 certifies nothing yet |
+| a conj loop (§4's `conj-loop`) at n = 1,000 · 10,000 · 100,000 | 45 · 335 · 37,704 blocks (the last: 3,229 leaves and 34,463 boxes of i ≥ 65,536) | under the bound `1 + 10·n` |
+| the same loop's class 15 | 0 B · 86,064 B · 1,560,688 B grown, released at a later flush; one persistent `conj` alone grows 0 | **producer not read**: the conj rows carry no `:c15` (§2.10 row 4) |
+| the first boxing of each value 40,000–65,535, in a loop | 25,529 blocks [class 3] once, 1 the next time the same loop ran | `cbox_i32`'s wide table is filled at first use |
+| `long-add` (§4), which answers its long sum: by name at the literal 1,000 · as `pin!` calls it at 1,000 · through a defn that calls its parameter at 70,000 · 140,000 | 1 [3×1] · 2 [3×1, 5×1] · 7 [3×6 (5 freed), 5×1] · 7, 0 class-15 bytes | the result's box (499,500 is past 65,535), and the log chunk of the scope that owns it; 4 of the 7 are that call shape's (below): **what step 5's `^:no-alloc` pin on it reads until unit 2 and TS-U7.9** |
+| the same loop answering a boolean, as `pin!` calls it (`(f a)` from a closure that holds `f`), at 1,000 · 140,000 trips | 0 · 0 | pinned green with `^:no-alloc` and `^:unboxed` proved (`u7_pin_test.vs`) |
+| the same, through a defn that calls its parameter at 2,000 · 70,000 · 140,000 trips; through `apply` at 140,000 | 4 · 4 · 4 [3×4, all freed]; 4 | the call shape's, at every trip count; not read (§2.4b) |
+| the same, called by name on a var's value, at 2,000 · 70,000 · 140,000 trips | 0 · 65,904 [class 3, 4,465 freed] · 74,465 [class 3, all freed] (`long-add` the same way: 4,468 · 74,468 at 70,000 · 140,000) | a box a trip: under 65,536 the boxes are the permanent ones, made at first use and kept; past it one block a trip. The call by name is compiled differently from the call through a fn value; **not read — unit 2's ground** |
+
+**Measured after the first test run of steps 1–4** (the same pair and box; `bin/vs run` of probes 5, 6 and 7 and of
+the test files; a reading is the window of §2.7, an empty window subtracted, the same on every repeat unless said):
+
+| what | read | from the code |
+| --- | --- | --- |
+| a thunk that answers `[]` · a new closure · a var's vector · `(conj v5 :x)`, one call in a window | 2 [5×1, 7×1] · 2 [4×1, 5×1] · 1 [5×1] · 4 [4×1, 5×1, 7×1, 8×1] | the value's blocks and one class-5 block: the log chunk of the window's own scope (`tally.vs:3212`, `:768`) |
+| two calls of a thunk in a window less one: `(vector)` · `(conj v5 :x)` · a conj onto 32 · onto 33 elements · a var's vector · nil | 2 [5×1 freed, 7×1] · 4 [4×1 freed, 5×1 freed, 7×1, 8×1] · 4 [4×1, 5×1, both freed, 7×2] · 4 · 0 · 0 | the value's blocks and one class-5 block, allocated and freed: the scope's keep block, made at its second kept value (`tally.vs:309`, `:328`) |
+| three calls less one · nine less one, of `(vector)`; three less one of the conj | 3 [5×1, 7×2] · 9 [5×1, 7×8]; 7 [4×2, 5×1, 7×2, 8×2] | the same one class-5 block at any count: it is the scope's, not the call's |
+| so one MORE call, three less two (`marginal`) | `(vector)` 1 [7×1], the conj onto 5 elements 3 [4×1 freed, 7×1, 8×1] | the value's blocks alone: the tests' pins |
+| the same copies written in one body, `(let [a (vector) b (vector)] nil)` less `(let [a (vector)] nil)` · of two closures less one · of two `count`s less one | 2 [5×1, 7×1], as through a thunk · 1 [4×1 freed] · 0 | — |
+| a thunk that answers nil · a boolean · a number in its permanent box | 0 | no scope owns anything |
+| a `let` that binds a new vector and answers its count | 4 [4×1 freed, 7×3]: the vector's root and the conj's three | no scope block |
+| a loop that carries a parameter's vector and allocates nothing, 3 trips | 3 [3×1, 4×1, 5×1 freed] | the carry scope (§2.4b); classes 3 and 4 not located |
+| the conj loop at n = 0 · 1 · 32 · 33 · 64 · 1,000 · 10,000 | 5 · 6 · 8 · 9 · 10 · 45 · 336 (and 341 once) | under `1 + 10·n` from n = 1; over it at n = 0 |
+| the same loop answering its vector, at n = 0 · 1 · 33 · 1,000 | 6 · 7 · 10 · 46 | one more class-5 block than the loop that answers a count |
+| the live census around a call of nothing, three times | −204 · −100 · −169 blocks (of about 93,800 live) | blocks at zero wait in the queue for a later flush (`tally.vs:1355` `tl_zq_put_d`); 107 to 360 entries were queued |
+| the census around a build-and-drop of 1,000 elements · of 10,000 | 162, 236, 349 · 31, −126, −92 | the same; a unit around the call (`rt-unit-begin` / `rt-unit-end`) read 401, −118, −147 |
+
+**Measured for S1–S6, probe 10** (2026-12-11 ET, 8:12–8:13 PM; the same pair and box; `bin/vs run` of a probe whose
+window drops the value, `(fn [] (f a) nil)` against `(fn [] nil)`, or holds it where marked; every reading the same on
+both repeats). `a` is a var's number; `v5` a 5-element vector, `v70k` a 70,000-element one:
+
+| id | what | read | the rule it pins |
+| --- | --- | --- | --- |
+| H1 · H2 | `(defn id [v] v)` on `v5` · `(defn vec0 [] [])` | 0 · 1 [7×1] | the window's own keep is gone when it drops the value |
+| H3 | `(defn kv [x] (conj [] x))` | 4 [4×1 freed, 7×3, 1 freed] | the values alone |
+| H4 | a sum loop answering its long, 1,000 trips | 1 [3×1] | S6 |
+| H5 · H6 | the conj loop answering its vector at n = 0 · 3; at 0 with the value held | 5 [3×1, 4×1, 5×1 freed, 7×2, 1 freed] · 6; 6 [5×2, 1 freed] | S2, S3 (`[]`); the held window's own chunk |
+| K1 · K2 | two · three generic `conj`s in one body, each counted | 7 [4×2 freed, 5×1 freed, 7×2, 8×2] · 10 [5×1 freed] | S1: one keep block from the second kept value on |
+| K3 · K4 | two `(count (let [a []] (conj a 1)))` · three `(count (kv a))` | 9 · 13, each [5×1 freed] | S1 |
+| K5 | a loop calling `kv` twice a trip, 0 · 1 · 3 trips | 0 · 9 · 27 [5×3 freed at 3] | S1: the keep block is the trip's scope's |
+| K6 | two `(count (vec0))` | 2 [7×2 freed] | S1 charges a keep the analyzer drops here (a fresh call consumed in place): an upper bound |
+| B1 · B2 | `(count v)` answered, on `v70k` · on `v5`; `(< 5 (count v70k))` | 1 [3×1] · 0; 0 | S6 by the value; a boolean answers no box |
+| B3 | a loop answering its parameter, 3 or n trips, at 70,000 | 0 · 0 | a held name is no box |
+| B4 · B5 · B6 | `(defn big [] 100000)` · `(let [x (+ n 70000)] x)` · `(if (< n 5) (+ n 70000) 0)` | 1 [3×1 freed] · 1 [3×1] · 1 [3×1] | S6: a constant, a let's local, a branch |
+| B7 | B5 called by name from a defn answering a boolean | 0 | the typed entry takes the long raw |
+| C1–C4 | loops carrying a number or nil (a counter, a parameter's number, `nil`) | 0 each | S2 charges only a held name |
+| L1 · L2 | `(let [a []] 5)` · `(let [a []] (count (id a)))` | 2 [4×1 freed, 7×1 freed] · 1 [7×1 freed] | S4: the drop's sink; L2 passes its value on and runs none, which S4 charges anyway |
+| L3 · L4 | `(let [w (conj v :x)] (count w))` on `v5` · `(let [g (fn …)] (g 1))` | 3 [4×1 freed, 7×1, 8×1] · 1 [4×1] | no drop of a conj's value (not `:fresh`) |
+
+**Measured for ruling (ii), probes 14–16** (2026-12-11 ET, 10:07–10:13 PM; the same pair and box; `bin/vs run` of a
+probe calling each definition through a fn value, `(fn [] (f a))`, as `pin!` does, unless marked by name; the readings
+`[class count freed]`):
+
+| what | read | what it settles |
+| --- | --- | --- |
+| `long-add` (§4) at n = 1,000 · 65,537 · 92,683 · 100,000 (answering 499,500 · 2,147,516,416 · 4,295,022,903 · 4,999,950,000) | [3 1 0] · [3 2 1] · [3 1 0] · [3 2 1] | the call shape's row by value (§2.7): a long that fits 32 bits 1; past 32 bits 1 and a freed block for each word outside −1,024..65,535 |
+| a loop from 2⁴⁸ answering 2⁴⁸ + 3; one from 4,999,950,000 at 0 and 10 trips | [3 2 1]; [3 2 1] · [3 2 1] | the same row; a wide constant a loop starts from reads none |
+| `(let [x (+ n 70000)] x)` at 30,000 · at 4,999,950,000 | [3 1 0] · [3 2 1] | a let's local made raw is raw-result |
+| a double loop answering 0.5 · 3.0 · 500.0; the same answering a boolean | [3 2 1] · [3 1 0] · [3 1 0]; 0 | `r.bf`'s block (cached when integral in [0, 4096)) and `num-double`'s |
+| `(let [y x] …)` answering `y` at 100,000 | 0 | a let of a parameter answers the parameter's own box: not raw-result |
+| a loop from a parameter answering its local at 100,000 · 2,000,000,000 · 3,000,000,000 · 4,999,950,000 | [3 1 0] · [3 1 0] · [5 1 1] · [5 1 1] | a local from a parameter carries the parameter's box past 2³¹, in a keep block: not raw-result, S6 charges it |
+| `(if (< n 5) (+ n 70000) v)`, a vector parameter `v`, by name at n = 1 · 9 | [3 1 1] · 0 | a raw number meeting a heap value is boxed in the body: S6 |
+| `(+ n 2000000000)` · `(+ n 3000000000)` · `(+ n 4999950000)` at n = 1 | [3 2 1] · [3 3 2] · [3 3 2] | one freed block beyond the call shape's row of each value: the constant's box: the op is a boxed sink (probes 17, 20; §2.4b, what no rule covers) |
+
+**Probe 19, the window's context** (2026-12-11 ET, 10:32–10:33 PM; the same pair and box): the sum loop of
+`u7_scope_bookkeeping_test.vs` at n = 1,000, its certificate inferred and checked, read by `pin!` (the call shape's
+row subtracted) or by `measure`:
+
+| what | read | what it settles |
+| --- | --- | --- |
+| `pin!` with a certificate made at load, at top level, before and after the rest | 0 · 0 | the body allocates none |
+| `pin!` inside a defn that first infers and checks the certificate (the test's `pinned`), three times | 5 [4 2 2] [5 3 3] each | the lap's own classes, all freed: the context's, not the call's |
+| `measure` after inferring alone · after checking alone, in a `let` | [3 1 1] · [3 1 1] | the call shape's box only |
+| the conj loop and the loop answering its vector, the same way | 5 · 5, as before | unchanged |
+
+So `measure` repeats its pair of windows until two pairs agree (§2.7).
+
+**Probes 17 and 20, ops in value position** (2026-12-11 ET, 10:41–10:45 PM; the same pair and box). Probe 17 reads each
+definition through a fn value with the call shape's row beside it; probe 20 reads each from a driver that calls it
+by name and answers nil, so no call shape is in the window:
+
+| what | read | what it settles |
+| --- | --- | --- |
+| `(+ n K)` at n = 1, K = 65,535 · 65,536 · 70,000 · 10⁶ · 2³⁰ · 2×10⁹ · −2×10⁹, through a fn value | the row · then the row and [3 1 1] for every K past 65,535 | the constant is boxed per call (`cbox_i32`; −2×10⁹ the same) |
+| `(< n 2000000000)` · `(< n 70000)` · `(< n 3000000000)`, answering a boolean | [3 1 1] · [3 1 1] · [3 2 2] | a comparison boxes its constant too; a wide one as two words |
+| `(< (+ n 2000000000) 0)` · the same with 70,000 · with a `let` of the constant; `(< (inc (+ n 0)) 0)` | [3 2 2] each; 0 | the constant and the sum, each boxed; values in the table cost none |
+| loops adding 2×10⁹ or 70,000 a trip, or comparing with 2×10⁹, at 0 · 1 · 10 · 100 trips | 0 each | in a loop, raw: the rung |
+| by name from a nil driver: `(+ n 2000000000)` · `(+ n 2147483648)` · `(+ n 70000)` · `(< n 3000000000)` · `(< (+ n 2000000000) 0)` | [3 2 2] · [3 3 3] · [3 2 2] · [3 2 2] · [3 2 2] | the same boxes by name: they are the body's, not the entry's |
+| by name: `(* (+ n 70000) (- n 90000))` at 5 · `(+ x 0.5)` at 1.25 | [3 5 5] · [3 3 3] | two constants and three results; a double constant and result |
+
 ## 6. Dependencies
 
 | unit | what crosses |
@@ -351,15 +1315,43 @@ The unit moves no row by design: PLAN §8 states its rows as "the claims make th
 | 2 | the raw/boxed representation unit 2 makes the rung follow: `rep` `"raw"` must mean the emitted code holds no box, or `^:unboxed` and `^:no-alloc` pins fail |
 | 3 | the ownership summary per definition (owned/borrowed/shared per value; what escapes through the result): the static half of `balanced` and the `kept` bound |
 | 5 | the fusion certificate's sink node (a CIR node index): `sink-only` |
-| 6 | theorem 4, cost soundness, over these rules R1–R12 and the axiom table's meaning; the differential check, which is what ties a CIR to its module (§7 Q3) |
+| 6 | theorem 4, cost soundness, over these rules R1–R12 and the axiom table's meaning; the differential check, which is what ties a CIR to its module (§7 Q3). **`VsM.Bound`'s form**, which unit 7 fixes (U6 table row 7). A bound is per definition and arity. Each component is a `VsM.Lin`: `c0 + Σᵢ coefs[i]·sizes[i]` over the parameters in order, with exact non-negative rationals `VsM.Q` (num, den), and `Lin.at` is its floor, which is exact for an integer count. Components: `blocks` (Σ of `Cost.allocs` over classes 0–14, allocated, not net), `kept` (`Cost.live`, if live is net of the run), `c15` (class 15's bytes, no `Cost` field today) and `sigma` (Σ `Sched.weights`·`Cost.ops`, step 9). Sizes are §2.4's. The form excludes the call shape's box (§7 Q10), THE TALLY's log chunks (§2.4b) and a call that throws (§2.4). Where it does not fit U6's `cost_sound` as written (posted to unit 6 through the coordinator, 10:53 PM ET 2026-12-11; unit 6's to settle):<br>(1) `blocks` and `sigma` bound sums, so a componentwise `CostLe` cannot state them; recommend a `VsM.Within` over the sums.<br>(2) The premise admits a thrown result; recommend requiring `Out.r o = ok v`.<br>(3) U6 charges a box for every long result outside [-1024, 65535], while the machine and these rules charge none for an op the rung consumes (§2.4b). Under that charge `long-add`, whose `^:no-alloc` is proved and whose body measures 0, would be charged 638 boxes at n = 1,000. Recommend charging the box only at an op that is not consumed. |
 | 4 | none directly; a σ budget or allocation ceiling as a §4.1 constraint reuses `holds?` |
 
 ## 7. Open questions, each with a recommendation
 
-1. **The σ pin has no counter** (§1: the injector and any fuel reader are absent). Recommend: the σ resource and its
-   pin are step 9, built on the injector of `docs/metering.md` (`vs.toolchain.meter`, the name `schedule.vs:41`
-   reserves) once it exists; until then a declared `^{:sigma …}` is refused by name, and the done bar is met with the
-   allocation claims, which PLAN §6's claim table is made of.
+1. **The σ pin's counter — DECIDED 2026-12-14** (C, 11:38 AM ET: write the injector here; "if the spec leaves a design
+   choice open, pick the simplest one that makes the test's assertions hold, and write the choice into U7 §7"). The
+   choices, each the simplest that holds `u7_sigma_test.vs`'s assertions:
+   - **Where σ is counted: the definition's own module.** σ v1 is over a module (`docs/metering.md`); a definition's
+     σ bound covers what its emitted module runs. An op's work in the kernel or in a core fn reached by name is not
+     metered, so every op row's `:sigma` is 0, and a call costs its callee's certificate's `sigma` bound (no bound, no
+     σ bound for the caller).
+   - **What is metered: a definition whose certificate bounds σ** (a `cost bound sigma` line): `vs.analyzer/
+     cost-sigma-note!` names it, `boot.vs` `$e4_emit` calls `vs.jit-wasm/def-meter!` on its module once it is whole,
+     which runs `vs.toolchain.meter/inject`. A module the injector refuses fails the compile, naming the definition
+     and the injector's refusal: a σ-certified definition never runs unmetered (C, 3:30 AM ET 2026-12-16: "a refused
+     inject must not run silently"; before, `def-meter!` caught the refusal and answered 0, and every σ-certified def
+     ran unmetered because the builder's `vs.meter.schedule/s0-v1` read {} — schedule.vs THE TABLES ARE BUILT AS
+     BUILDER CODE IS). Certificates are asked for only by a claim or a `{:vs.cost/certs true}`
+     namespace (§2.2), so no other program is metered; builder code never is (its records' certificates are made by
+     `record-certificate`, which names nothing).
+   - **Where meter_left lives: one word a thread.** `ThreadUnsafe_THW_METER` in kernel.wasm (rule 12's per-thread
+     word: never shared, holds no value), holding what is spent below 2^63−1, so its zero start is an unlimited meter.
+     A linked image gives a host no handle on one module's own global, which metering.md's per-module global would
+     need; `vs.core/rt-meter-set!` and `rt-meter-left` are the host's reads.
+   - **The rows: two, `sigma/node` and `sigma/entry`.** Every CIR node is charged `sigma/node` (8), and a counted
+     loop's trip one more (its test and branch back); the body's root `sigma/entry` (128) once a call. One weight a
+     node, not one a kind, because one pin measures it: MEASURED on pair P1 (2026-12-14, `vs.toolchain.meter/profile`
+     of the counted long loop `long-add`'s module) a trip is 29 over its 10 charges, the entry's blocks 36 and the
+     exit's 15 — so `long-add`'s bound, 184 + 80·n, is over its σ, 51 + 29·n, by the margins the rows' :why name. A
+     `:fn` node (one block a capture) and a `:call` node's own instructions are not measured alone; a pin that shows one
+     over 8 corrects the row (§2.5), or splits it by kind.
+   - **What gets no σ bound:** a loop the rules do not count (R9: a trip costs σ, so its repeating part is no longer 0)
+     and self-recursion (R12 solved at 0 only while the bound is 0), as for allocation with a positive trip.
+   - **Claims.** `^{:sigma '(<= …)}` is proved against the σ bound like `:alloc` against blocks (`unproved`,
+     `claim-fails`); `holds?` reads the blocks bound and so holds no σ claim. `:sink-only` is about allocation, and
+     σ terms do not count against it.
 2. **Unquoted bounds.** PLAN §6 writes `^{:alloc (<= (* 2 n))}`. Name metadata is evaluated (`analyzer.vs:1965`; the
    same in Clojure's `def`, NOT VERIFIED here on a JVM), so that form throws at load on both sides of `prim_rows.clj`.
    Recommend the quoted form `^{:alloc '(<= (* 2 n))}` (§2.1), not a special case in the evaluator.
@@ -377,3 +1369,72 @@ The unit moves no row by design: PLAN §8 states its rows as "the claims make th
 6. **Settlement.** `vs.meter.input/checked-count` reads a committed argument's count; a certificate's bound at that
    count is what a verifier compares a metered run to. Recommend: no work here; the bound's `|x|` is defined as that
    count so the two agree.
+
+Raised by steps 1–4 (2026-12-11), each measured in §5:
+
+7. **What grows class 15 in a conj loop?** 1,560,688 B at n = 100,000, none for one persistent `conj`. The producer
+   has not been read (candidates seen, not confirmed: the linear accumulator of `vec_conj_lin`, `vec.vs:875`, or the
+   tally's log). Until it is, the conj rows bound no class-15 bytes. Recommend: read it in step 5, then either give the
+   rows a `:c15` or add a loop rule; no row gets a number before that (rule 19).
+8. **Receiver kinds.** `conj` and `count` dispatch on their receiver, up to a deftype's own method. The rows are for a
+   vector (`:of`). Recommend: `cir-of` writes the op only where unit 1's type says vector, and rows for lists, sets and
+   maps are added one by one, each from its kernel path with its pin.
+9. **`seq` and `next` have no row**, so R8 certifies nothing yet: `seq` of a vector measured 76 blocks, and its code
+   (`core.vs`) has not been read for a bound. Recommend: rows in step 8, when a scoreboard row first needs them.
+10. **A raw loop that answers a long is not at zero today.** `long-add` reads 2 blocks as `pin!` calls it at
+    n = 1,000 — its result's box and the log chunk of the scope that owns it — and called by name on a var's value
+    it boxes once a trip (§5). The same loop answering a boolean reads 0 at 140,000 trips and is pinned green with
+    `^:no-alloc` proved. The rows are right (n more trips allocate nothing: the raw pins); the result's box is not
+    in the model. Recommend: unit 2 removes the boxes (its done bar); the rest is Q12.
+    **With S1–S6 (2026-12-11 ET):** the result's box is in the model (S6) and the log chunk was the window's (§2.7),
+    so `long-add` proves a bound of 1 and measures 1 (H4, §5). That makes `^:no-alloc` on it refused at compile time,
+    while `u7_no_alloc_test/a-no-alloc-loop-is-measured-at-zero` (step 5) expects the claim proved and pinned at 0 —
+    and most of step 8's rows answer a long or a double (`prim_rows.clj:20–40`). The box is the generic entry's: a
+    caller through a fn value reads it (H4, B4–B6), a compiled caller by name takes the long raw (B7). **Open, for the
+    coordinator**, two readings: (i) a claim is of the call as callers make it through the generic entry, which is
+    what `pin!` measures and `lap!` counts — such rows claim `^{:alloc '(<= 1)}` (and `^:unboxed`, which S6 does not
+    break: its row takes no `"box"`), and that test's expectation changes; (ii) a claim is of the body at its typed
+    entry — S6 is reported on its own line and `pin!` calls through a compiled caller. Recommend (i): it needs no new
+    machinery and keeps `blocks` = what the allocator counts; (ii) needs a typed-entry caller in the harness, which
+    exists today only as compiled code.
+    **DECIDED (ii), the coordinator, 2026-12-11 ET, verbatim:** "Ruling on Q10: (ii), the claim covers the body only.
+    The single block boxed when a long or double comes back through a fn value is the call shape's own cost. It gets
+    its own pinned row in the harness, measured once and subtracted, and it is never charged to the callee's claim. So
+    step 5's ^:no-alloc test stays at 0 allocations for the body. Unit 2's unboxing work later shrinks the call-shape
+    row without invalidating any certificate. Write that row's pin and its subtraction into the harness as part of your
+    current step, then carry on with TS-U7.9's next step."
+    **Built:** `vs.cost.pin/call-shape`, subtracted by `pin!` and `pin-balanced!` from a raw-result definition (§2.7);
+    S6 narrowed to definitions that are not raw-result, in `vs.cost.check` and `vs.cost.infer` alike (§2.4b). No typed
+    caller was needed: the row is subtracted from the call through a fn value. Measured (§5, probes 14–16): the row is
+    a single block only for a long that fits 32 bits. A long past 32 bits is boxed over its two words (1 and a freed
+    block for each word outside −1,024..65,535, so 1 to 3), a double through `r.bf` and `num-double` (1 or 2). The row
+    is written as read and each value is pinned against a call (`u7_pin_test.vs`). S6's own row went to 3 to match, since
+    the body boxes a number the same way where a raw branch meets a heap one. `long-add` proves `^:no-alloc` and its
+    pin reads 0 for the body at n = 0, 1,000 and 100,000 (`u7_pin_test/a-claim-covers-the-body-only`), which is step
+    5's expectation.
+11. **Permanent boxes.** A value in −1,024..−1 or 4,096..65,535 is boxed once per process, at first use. `blocks`
+    counts that (the raw conj row's tenth block covers it); the `balanced` pin runs the call once first so that it is
+    not read as kept. Recommend: keep both; state it in theorem 4's reading of "allocates" (unit 6).
+12. **The runtime's own blocks have no rows** (§2.4b, gap TS-U7.9, `u7_scope_bookkeeping_test.vs` red). The window
+    counts the allocator; the rules count the values. Two ways to close it, and they are not exclusive. (a) Rows and
+    rules: a constant for each construct that opens a tally scope (its log's chunk, and its keep block when it keeps
+    a second value), a coefficient for the log's growth, the boundary's box by the definition's result — read from
+    `tally.vs` (its scope section is about 1,000 lines, `:3154`–`:4138`) and the emitter's scope rules
+    (`jit_wasm.vs:11800`–`:12560`). (b) A second receipt: the kernel's alloc tracking
+    counts the tally's own allocations (`tl_alloc`) apart from the rest, so a lap answers values and bookkeeping
+    separately and each is bounded as its own resource. (b) is a kernel port edit, so it lands with a probe pair.
+    Recommend (a) for the claims the board needs first (`no-alloc`, `unboxed`, `sink-only`: bodies whose scopes own
+    nothing), and decide (b) with unit 3, whose ownership summary changes which scopes materialize.
+    **DECIDED 2026-12-11 ET**, the coordinator, verbatim: "TS-U7.9: take (a), rows and rules for each construct that
+    opens a scope. (b), the kernel receipt, waits until unit 3's ownership work shows which scopes still exist."
+    **(a) built the same day:** S1–S6 and seven rows (§2.4b), each pinned; the scope bookkeeping pins green in
+    `test/vs/`. Reading the code found what the skeleton guessed wrong: no rule needs the log's growth as a
+    coefficient — a steady-state call takes its chunks from the thread's stage (§2.4b) — and the carrying loop's
+    classes 3 and 4 are the analyzer's in-place builder, not the tally. (b) is not built.
+13. **The balanced pin cannot resolve one call** (§2.7: the census moves by hundreds of blocks with the zero queue).
+    Recommend: a kernel receipt of the blocks waiting in the zero queue (a row of `rt-kstat-tally`), subtracted from
+    the census; with (b) of Q12 it is one kernel edit and one landing. Until then `balanced` is proved by the checker
+    and pinned only against growth.
+    **DECIDED 2026-12-11 ET**, the coordinator, verbatim: "Balanced pin: stays at its stated 1,024-block resolution
+    for now. Its kernel receipt rides the same probe pair as steps 5–6, not a separate build." The receipt is on that
+    pair's change list (§3 step 6).

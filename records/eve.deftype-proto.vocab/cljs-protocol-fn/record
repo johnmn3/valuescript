@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/cljs-protocol-fn
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:cbe68292d6d52b1449166ce44f9c8a230d51bb1a72a123a14c0c1c67d817e6bf 270
-module meta meta.wasm sha256:e994082527cf6a5914f2443250ce9790b5a8201604e987a8f04ce3dfb99d09f8 1005 kind=0
-module fn fn.wasm sha256:3d892079c30849fa4cbb4bac86cb64a471158e17183aa82c8e34634c70cfd74b 739 kind=1 arity=66
+module meta meta.wasm sha256:2d949c6e28d91db7ef6b2d327cae5ddee731f560bec7e54979564fb61a497c1b 1015 kind=0
+module fn fn.wasm sha256:0432f63505645bbfb4341ce03a2278c81822556bc20e28c700d7270ae37596a6 1010 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.vocab/cljs-protocol-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,19 +17,26 @@ leaf meta 9 "The ClojureScript protocol fn JVM interface iface's method m become
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01iface"
 leaf meta 12 "\x01m"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.proto-map/jvm->cljs"
 leaf fn 1 "lookup-value"
-leaf fn 2 "get"
-leaf fn 3 "\x02:methods"
-leaf fn 4 "\x02:cljs-name"
-leaf fn 5 "cljs.core"
-leaf fn 6 "name"
-leaf fn 7 "symbol"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/rt-same?"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "\x02:methods"
+leaf fn 6 "\x02:cljs-name"
+leaf fn 7 "cljs.core"
+leaf fn 8 "name"
+leaf fn 9 "symbol"
 inline eve.deftype-proto.proto-map/lookup
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :nil :symbol]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/cljs-protocol-fn" ["iface" "m"] [1 :let "when_let__0" [2 :let "c__gdf1054995036_0" [3 :let "c__gdf1054995036_1" [4 :let "c__gdf1054995036_2" [5 :call "eve.deftype-proto.proto-map/lookup" [6 :var "iface"]] [7 :let "r__gdf1054995036_2" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf1054995036_2"]]]] [13 :let "k__gdf1054995036_1" [14 :var "m"] [15 :let "r__gdf1054995036_1" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf1054995036_1"]]]]] [21 :let "r__gdf1054995036_0" [22 :any "no-axiom vs.core/rt-get-door"] [23 :if [24 :any "no-axiom vs.core/rt-same?"] [25 :any "no-axiom vs.core/prog--get--2"] [26 :var "r__gdf1054995036_0"]]]] [27 :if [28 :var "when_let__0"] [29 :let "n" [30 :var "when_let__0"] [31 :any "no-axiom symbol"]] [32 :const nil]]]]
+cost none :callee 5
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

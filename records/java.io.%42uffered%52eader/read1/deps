@@ -1,0 +1,11 @@
+<
+>=
+deref
+get
+java.io.BufferedReader/fill
+java.io.BufferedReader/read1-buffered
+java.io.Reader/-read-chars
+not
+reset!
+vs.macros/and-core
+vs.macros/defn-core

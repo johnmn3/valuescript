@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-conjslab-arm
 source src/vs/wasm/backend.vs
 span sha256:edd2649d49b9de0f0c3da094f12399106ca59a2e6ed974ab5c039ecb3122e7ed 2548
-module fn fn.wasm sha256:e40492c553b7f2b9bce00d3f5de2ad12c48f5b8dddaec8064b147475ec9dc305 3871 kind=1
+module fn fn.wasm sha256:66889493db0393e6477cecf47e02e5a0584788556e520f8b9b0e2f3684cfce7a 4014 kind=1
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -14,39 +14,44 @@ leaf fn 7 "vs.wasm.backend/callee"
 leaf fn 8 "vs.compiler-utils/dsl-list*"
 leaf fn 9 "\x01wasm\x00do"
 leaf fn 10 "\x01wasm\x00set!"
-leaf fn 11 "args"
-leaf fn 12 "vs.jit-wasm/ir-get"
-leaf fn 13 "vs.wasm.backend/d-host-operand-c"
-leaf fn 14 "vs.compiler-utils/dsl-list3"
-leaf fn 15 "vs.compiler-utils/form-nth"
-leaf fn 16 "vs.jit-wasm/w6k-scratch"
-leaf fn 17 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
-leaf fn 18 "\x01wasm\x00if"
-leaf fn 19 "\x02:-"
-leaf fn 20 "\x02:i32"
-leaf fn 21 "\x01wasm\x00bit-and"
-leaf fn 22 "\x01wasm\x00>="
-leaf fn 23 "\x01wasm\x00="
-leaf fn 24 "\x01wasm\x00i32-load8-u"
-leaf fn 25 "vs.compiler-utils/dsl-list1"
-leaf fn 26 "vs.wasm.backend/unbox-int-form"
-leaf fn 27 "\x01wasm\x00block"
-leaf fn 28 "\x01conj-exit"
-leaf fn 29 "\x01wasm\x00loop"
-leaf fn 30 "\x01conj-next"
-leaf fn 31 "\x01wasm\x00br-if"
-leaf fn 32 "vs.jit-wasm/wu-fi-vj"
-leaf fn 33 "\x01wasm\x00+"
-leaf fn 34 "\x01wasm\x00br"
-leaf fn 35 "vs.compiler-utils/dsl-list6"
-leaf fn 36 "vs.wasm.backend/host-type"
-leaf fn 37 "lookup-value"
-leaf fn 38 "vs.compiler-utils/pair"
-inline vs.jit-wasm/call-arg
+leaf fn 11 "vs.wasm.backend/d-host-operand-c"
+leaf fn 12 "vs.compiler-utils/dsl-list3"
+leaf fn 13 "vs.compiler-utils/form-nth"
+leaf fn 14 "vs.jit-wasm/w6k-scratch"
+leaf fn 15 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
+leaf fn 16 "\x01wasm\x00if"
+leaf fn 17 "\x02:-"
+leaf fn 18 "\x02:i32"
+leaf fn 19 "\x01wasm\x00bit-and"
+leaf fn 20 "\x01wasm\x00>="
+leaf fn 21 "\x01wasm\x00="
+leaf fn 22 "\x01wasm\x00i32-load8-u"
+leaf fn 23 "vs.compiler-utils/dsl-list1"
+leaf fn 24 "vs.wasm.backend/unbox-int-form"
+leaf fn 25 "\x01wasm\x00block"
+leaf fn 26 "\x01conj-exit"
+leaf fn 27 "\x01wasm\x00loop"
+leaf fn 28 "\x01conj-next"
+leaf fn 29 "\x01wasm\x00br-if"
+leaf fn 30 "vs.jit-wasm/wu-fi-vj"
+leaf fn 31 "\x01wasm\x00+"
+leaf fn 32 "\x01wasm\x00br"
+leaf fn 33 "vs.compiler-utils/dsl-list6"
+leaf fn 34 "vs.wasm.backend/host-type"
+leaf fn 35 "lookup-value"
+leaf fn 36 "vs.compiler-utils/pair"
+leaf fn 37 "vs.core/rt-lng-bits"
+leaf fn 38 "vs.core/num-double"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-emit-conjslab-hostleg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/d-w6k-emit-coll-abs-of-local
 inline vs.wasm.backend/lsym
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :string [:any [:no-summary "vs.jit-wasm/scan-base"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+typed 0 any,any,any,long,long>any fn$t0
+typed 1 any,any,any,double,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-conjslab-arm" ["cx" "node" "env" "ombase" "base"] [1 :let "scoll" [2 :any "no-axiom +"] [3 :let "svals" [4 :any "no-axiom +"] [5 :let "scollabs" [6 :any "no-axiom +"] [7 :let "svalsabs" [8 :any "no-axiom +"] [9 :let "sn" [10 :any "no-axiom +"] [11 :let "si" [12 :any "no-axiom +"] [13 :let "sroot" [14 :any "no-axiom +"] [15 :let "host" [16 :call "vs.wasm.backend/d-emit-conjslab-hostleg" [17 :var "cx"] [18 :var "node"] [19 :var "scoll"] [20 :var "svals"]] [21 :call "vs.compiler-utils/pair" [22 :call "vs.compiler-utils/dsl-list6" [23 :any "op quote"] [24 :call "vs.compiler-utils/dsl-list3" [25 :any "op quote"] [26 :call "vs.wasm.backend/lsym" [27 :var "scoll"]] [28 :call "vs.wasm.backend/d-host-operand" [29 :var "cx"] [30 :call "vs.jit-wasm/call-arg" [31 :var "node"] [32 :const 0]] [33 :var "env"]]] [34 :call "vs.compiler-utils/dsl-list3" [35 :any "op quote"] [36 :call "vs.wasm.backend/lsym" [37 :var "svals"]] [38 :call "vs.wasm.backend/d-host-operand" [39 :var "cx"] [40 :call "vs.jit-wasm/call-arg" [41 :var "node"] [42 :const 1]] [43 :var "env"]]] [44 :call "vs.compiler-utils/dsl-list3" [45 :any "op quote"] [46 :call "vs.wasm.backend/lsym" [47 :var "scollabs"]] [48 :call "vs.wasm.backend/d-w6k-emit-coll-abs-of-local" [49 :var "cx"] [50 :var "scoll"]]] [51 :call "vs.compiler-utils/dsl-list3" [52 :any "op quote"] [53 :call "vs.wasm.backend/lsym" [54 :var "svalsabs"]] [55 :call "vs.wasm.backend/d-w6k-emit-coll-abs-of-local" [56 :var "cx"] [57 :var "svals"]]] [58 :call "vs.compiler-utils/dsl-list6" [59 :any "op quote"] [60 :const :other] [61 :const :other] [62 :call "vs.compiler-utils/dsl-list3" [63 :any "op quote"] [64 :call "vs.compiler-utils/dsl-list3" [65 :any "op quote"] [66 :call "vs.wasm.backend/lsym" [67 :var "scollabs"]] [68 :const 0]] [69 :call "vs.compiler-utils/dsl-list3" [70 :any "op quote"] [71 :call "vs.wasm.backend/lsym" [72 :var "svalsabs"]] [73 :const 0]]] [74 :call "vs.compiler-utils/dsl-list6" [75 :any "op quote"] [76 :const :other] [77 :const :other] [78 :call "vs.compiler-utils/dsl-list3" [79 :any "op quote"] [80 :call "vs.compiler-utils/dsl-list3" [81 :any "op quote"] [82 :call "vs.compiler-utils/dsl-list2" [83 :any "op quote"] [84 :call "vs.wasm.backend/lsym" [85 :var "scollabs"]]] [86 :const 18]] [87 :call "vs.compiler-utils/dsl-list3" [88 :any "op quote"] [89 :call "vs.compiler-utils/dsl-list2" [90 :any "op quote"] [91 :call "vs.wasm.backend/lsym" [92 :var "svalsabs"]]] [93 :const 18]]] [94 :call "vs.compiler-utils/dsl-list6" [95 :any "op quote"] [96 :call "vs.compiler-utils/dsl-list3" [97 :any "op quote"] [98 :call "vs.wasm.backend/lsym" [99 :var "sn"]] [100 :call "vs.wasm.backend/unbox-int-form" [101 :var "cx"] [102 :call "vs.wasm.backend/call-fi" [103 :var "cx"] [104 :any "no-axiom +"] [105 :call "vs.compiler-utils/dsl-list1" [106 :call "vs.wasm.backend/lsym" [107 :var "svalsabs"]]]] [108 :const :other]]] [109 :call "vs.compiler-utils/dsl-list3" [110 :any "op quote"] [111 :call "vs.wasm.backend/lsym" [112 :var "sroot"]] [113 :call "vs.wasm.backend/lsym" [114 :var "scollabs"]]] [115 :call "vs.compiler-utils/dsl-list3" [116 :any "op quote"] [117 :call "vs.wasm.backend/lsym" [118 :var "si"]] [119 :const 0]] [120 :call "vs.compiler-utils/dsl-list3" [121 :any "op quote"] [122 :any "op quote"] [123 :call "vs.compiler-utils/dsl-list6" [124 :any "op quote"] [125 :any "op quote"] [126 :call "vs.compiler-utils/dsl-list3" [127 :any "op quote"] [128 :any "op quote"] [129 :call "vs.compiler-utils/dsl-list3" [130 :any "op quote"] [131 :call "vs.wasm.backend/lsym" [132 :var "si"]] [133 :call "vs.wasm.backend/lsym" [134 :var "sn"]]]] [135 :call "vs.compiler-utils/dsl-list3" [136 :any "op quote"] [137 :call "vs.wasm.backend/lsym" [138 :var "sroot"]] [139 :call "vs.wasm.backend/call-fi" [140 :var "cx"] [141 :call "vs.jit-wasm/wu-fi-vj"] [142 :call "vs.compiler-utils/dsl-list2" [143 :call "vs.wasm.backend/lsym" [144 :var "sroot"]] [145 :call "vs.wasm.backend/call-fi" [146 :var "cx"] [147 :any "no-axiom +"] [148 :call "vs.compiler-utils/dsl-list2" [149 :call "vs.wasm.backend/lsym" [150 :var "svalsabs"]] [151 :call "vs.wasm.backend/call-fi" [152 :var "cx"] [153 :const 0] [154 :call "vs.compiler-utils/dsl-list1" [155 :call "vs.wasm.backend/lsym" [156 :var "si"]]]]]]]]] [157 :call "vs.compiler-utils/dsl-list3" [158 :any "op quote"] [159 :call "vs.wasm.backend/lsym" [160 :var "si"]] [161 :call "vs.compiler-utils/dsl-list3" [162 :any "op quote"] [163 :call "vs.wasm.backend/lsym" [164 :var "si"]] [165 :const 1]]] [166 :call "vs.compiler-utils/dsl-list2" [167 :any "op quote"] [168 :any "op quote"]]]] [169 :call "vs.wasm.backend/lsym" [170 :var "sroot"]]] [171 :var "host"]] [172 :var "host"]]] [173 :any "op var"]]]]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

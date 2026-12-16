@@ -2,8 +2,8 @@ vs-record 1
 name eve.process/create-exclusive!
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:83c8beeadf405f124fd4a214799749baba44b70875151fc4d9143598113557bf 542
-module meta meta.wasm sha256:69d536d7a6bf09704a7bb5a8fd7934795533662f4a12c88ae26c49d9dfd367d5 1007 kind=0
-module fn fn.wasm sha256:680d1d9022d25e01d2261afa16855dd02b2060b7187803eb4a17a11d8813f562 1071 kind=1 arity=65
+module meta meta.wasm sha256:3b1d8ff794d36c0c90c0baa9902fea53c737b87501ff4cca7739cdaacf56551f 1021 kind=0
+module fn fn.wasm sha256:1e410efdecaa9628a6f50f4001d275cf09d88f5be8e39020a9b76e5b7b1b570f 1199 kind=1 arity=65
 leaf meta 0 "eve.process/create-exclusive!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,21 +16,27 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Create the file at path, empty, if no file is there \xe2\x80\x94 one atomic step\x0a   against every other process (wasi/path-write's create-exclusive mode):\x0a   true for the process that created it, false when it already existed."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01path"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 ""
 leaf fn 1 "wasi/path-write"
 leaf fn 2 "vs.core/num-zero?"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "eve.process/create-exclusive!: WASI errno "
-leaf fn 5 " creating "
-leaf fn 6 "str"
-leaf fn 7 "\x02:path"
-leaf fn 8 "\x02:errno"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "eve.process/create-exclusive!: WASI errno "
+leaf fn 6 " creating "
+leaf fn 7 "str"
+leaf fn 8 "\x02:path"
+leaf fn 9 "\x02:errno"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+type 1 [:fn [[:string] :boolean]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.process/create-exclusive!" ["path"] [1 :let "r" [2 :call "wasi/path-write" [3 :var "path"] [4 :const :other] [5 :const 2]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :const :other] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :const :other] [12 :any "op throw"]]]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

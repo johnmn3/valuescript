@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/decode-block-idx
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:4e431e35752604cf59cae7304b1f7f4f782a49f5b099809621fe472e8c8c5466 309
-module meta meta.wasm sha256:4cc033c5913eee7649918cafa52c27b2a33e85dd799f5759424cb5accbb83280 1089 kind=0
-module fn fn.wasm sha256:d0b0682cf494f6a9d232b4acb40d41b3875eea84708427a257927d92f673b37b 1384 kind=1 arity=65
+module meta meta.wasm sha256:a125ed4d795eac134732d36184b250a484d4e1e646f70b11958d51d1356677c3 1103 kind=0
+module fn fn.wasm sha256:f906a56f31a6592612428206412ae36ffb80271ae7c11f4c2ba863d93d21eb87 1378 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/decode-block-idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,18 +16,22 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Extract the block index from a slab-qualified offset.\x0a   Treats the offset as an unsigned 32-bit integer (handles sign-extended i32 reads).\x0a   A primitive long on the JVM, as decode-class-idx."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01slab-offset"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01long"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-ulong"
-leaf fn 5 "vs.core/num-long"
+leaf fn 4 "vs.core/num-long"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/decode-block-idx" ["slab-offset"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

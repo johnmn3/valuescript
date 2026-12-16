@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/await-magic
 source vendor/eve/src/eve/jlog.cljc
 span sha256:af183fb094bb478f6adf91d91f53a29b42f1b2545b0ad40992ce2e05dd1147d5 673
-module meta meta.wasm sha256:264c1143ffcdc3b720a4bb2356a41b381562007580dfca427735fded9cb2ee01 1014 kind=0
-module fn fn.wasm sha256:bc400aa8294234a848743b28a2e105a000afd1f27babe1a78c8f3dd551c0cafe 2306 kind=1 arity=67
+module meta meta.wasm sha256:7fa6d5e768a4c61f4efabbf7e29cd3e7420509d512a15033e7d14055d2148574 1020 kind=0
+module fn fn.wasm sha256:35c32601cad7c1d7ef3310db6a328edc1fcd6779cf45b94b7c925f5e9da0ad75 2098 kind=1 arity=67
 leaf meta 0 "eve.jlog/await-magic"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01r"
 leaf meta 12 "\x01path"
 leaf meta 13 "\x01timeout-ms"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "eve.jlog/H_MAGIC"
 leaf fn 2 "lookup-value"
@@ -43,11 +44,13 @@ leaf fn 16 "vs.core/num-sub"
 leaf fn 17 "vs.core/num-gt"
 leaf fn 18 "eve.jlog: the log's creator never finished writing it"
 leaf fn 19 "Thread/sleep"
-leaf fn 20 "vs.core/rt-lng-bits"
-leaf fn 21 "vs.core/num-inc"
 inline eve.int32/i32
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/await-magic" ["r" "path" "timeout-ms"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "m" [6 :call "eve.mem/-load-i32" [7 :var "r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom =="] [11 :var "m"] [12 :if [13 :any "no-axiom not"] [14 :any "op throw"] [15 :if [16 :op ">" ["raw" "raw"] [17 :op "-" ["raw" "raw"] [18 :call "eve.process/now-ms"] [19 :var "t0"]] [20 :var "timeout-ms"]] [21 :any "op throw"] [22 :any "op do"]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,6 +2,11 @@ vs-record 1
 name vs.analyzer-scope/-git-pin
 source src/vs/analyzer_scope.vs
 span sha256:da86709c0a6e5ca95ede3e05748859efeac9785e94bc2c43d68df79f7fa3d5c0 105
-module fn fn.wasm sha256:5a35b895f33343f6aae128c724fe2390c8b1d6addd0d90ac7a567b3847537ee1 822 kind=1
+module fn fn.wasm sha256:e7cd99cfb68c9b3bf3786e89d4a63238b719f44fbedb729d328517d2499e16d1 853 kind=1
+type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/-git-pin" ["sha" "tag" "branch"] [1 :any "no-axiom +"]]
+cost none :any 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/with-call-bindings
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:af8b42918e1ba25ddbe76fdcf3a06ab21d30753190770cbba722b78316fb0858 319
-module meta meta.wasm sha256:0a21019e41ff0796e5b20b0579618a3b04a0a61b029caa2504004c47b996492c 1120 kind=0
-module fn fn.wasm sha256:08cbd068503d8437c8951867677981ac6e8fd8a7f64f1a2bbc249b84e7f25dd4 795 kind=1 arity=66
+module meta meta.wasm sha256:f63927f3f1938a4527e42b959cf1e65912f3bdb87b53a8311461460b652152c8 1126 kind=0
+module fn fn.wasm sha256:adf3b12eff2fc64bc7ed4516c6e1423a813ed43238c28e05dd6d948c849def89 901 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/with-call-bindings"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,20 +18,26 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x02:keys"
 leaf meta 12 "\x01frame"
 leaf meta 13 "\x01conveyed"
-leaf meta 14 "zipmap"
-leaf meta 15 "\x01f"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "zipmap"
+leaf meta 16 "\x01f"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:frame"
-leaf fn 3 "get"
-leaf fn 4 "\x02:conveyed"
-leaf fn 5 "identity"
-leaf fn 6 "clo-784beeee462d256a"
-leaf fn 7 "with-bindings*"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "\x02:conveyed"
+leaf fn 6 "identity"
+leaf fn 7 "clo-475890b746cb9466"
+leaf fn 8 "with-bindings*"
 inline eve.thread-host/call-with-frame
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t2 [:key :conveyed] t3] [:Get t2 [:key :frame] t4] [:Join [:map :keyword t5] t0 t2] [:Seqable t0 [:tuple :keyword t5]] [:Seqable t3 t6] [:Seqable t6 t7]] [:fn [[t0 [:fn [[] t1]]] [:any [:no-summary "with-bindings*"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/with-call-bindings" ["p__0" "f"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "frame" [9 :let "r__gdf1545106837_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1545106837_0"]]] [15 :let "conveyed" [16 :let "r__gdf1545106837_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1545106837_1"]]] [22 :call "eve.thread-host/call-with-frame" [23 :var "frame"] [24 :fn []]]]]]]]
+cost none :any 5
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

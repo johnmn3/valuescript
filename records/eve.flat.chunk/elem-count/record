@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/elem-count
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1d60f08caa5b0bb85e558688e1e0fbe28ed2e652e7549b0bdc46d1647dd8ff44 344
-module meta meta.wasm sha256:5b95a57565806918331ccb2d102464f0723e5af1bf13f766f716b26088c2f964 972 kind=0
-module fn fn.wasm sha256:01efd0119934510fe673f3041dfe76c5a932c4d34f6df56df8f676f4b195bfb6 9505 kind=1 arity=66
+module meta meta.wasm sha256:566439e00e4d6c03218dab09f0f4827c1742e0b78e46e38acf115bf6440ed631 966 kind=0
+module fn fn.wasm sha256:508115937b064dc0dc1354a4e5ed21b498720ef240e458875e067c521e3dcc7c 9415 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/elem-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,36 +31,39 @@ leaf fn 3 "\x02:b"
 leaf fn 4 "vs.core/rt-field"
 leaf fn 5 "binary-ubyte"
 leaf fn 6 "vs.core/num-ulong"
-leaf fn 7 "=="
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "nth"
-leaf fn 13 "\x02:wide?"
-leaf fn 14 "eve.flat.chunk/parse-column"
-leaf fn 15 "\x02:n"
-leaf fn 16 "get"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "first"
-leaf fn 19 "\x02:plans"
-leaf fn 20 "deref"
-leaf fn 21 "eve.flat.chunk/batch-parts*"
-leaf fn 22 "vs.core/rt-win-open"
-leaf fn 23 "vs.core/rt-win-q1"
-leaf fn 24 "vs.core/rt-win-q2"
-leaf fn 25 "assoc"
-leaf fn 26 "lookup-value"
-leaf fn 27 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 28 "flat chunk: not a sequential node"
-leaf fn 29 "\x02:tag"
-leaf fn 30 "\x02:offset"
-leaf fn 31 "vs.core/rt-kvmap-own"
-leaf fn 32 "ex-info"
-leaf fn 33 "throw-error"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "nth"
+leaf fn 10 "\x02:wide?"
+leaf fn 11 "eve.flat.chunk/parse-column"
+leaf fn 12 "\x02:n"
+leaf fn 13 "vs.core/rt-get-door"
+leaf fn 14 "vs.core/prog--get--2"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "first"
+leaf fn 18 "\x02:plans"
+leaf fn 19 "deref"
+leaf fn 20 "eve.flat.chunk/batch-parts*"
+leaf fn 21 "vs.core/rt-win-open"
+leaf fn 22 "vs.core/rt-win-q1"
+leaf fn 23 "vs.core/rt-win-q2"
+leaf fn 24 "assoc"
+leaf fn 25 "lookup-value"
+leaf fn 26 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 27 "flat chunk: not a sequential node"
+leaf fn 28 "\x02:tag"
+leaf fn 29 "\x02:offset"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "ex-info"
+leaf fn 32 "throw-error"
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/col-parts
 inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/tag-at
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/elem-count" ["ctx" "off"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

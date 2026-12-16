@@ -1,12 +1,11 @@
 ;; vs-test-timeout: 300
 ;; gaps: TS-U7.8
-(ns u7-sigma-test
-  "Unit 7 (docs/type-system/U7-cost-certificates.md step 9): the σ resource. A counted loop's certificate carries a σ
-   bound (σ v1 of docs/metering.md: S0 operator weights plus the S2 entry fee, over the definition's module) that the
-   checker accepts, and the metered σ count of a call is at most the bound at two sizes. Red today: there is no σ
-   counter in the tree — the injector vs.toolchain.meter is named (src/vs/meter/schedule.vs:41) but not written, and
-   no host reads wasmtime's fuel — and vs.cost does not exist. Until the counter exists a declared ^{:sigma …} is
-   refused by name (:no-sigma-counter), which the last deftest pins the other way round: once it exists, it is not."
+(ns ^{:vs/repl true} u7-sigma-test
+  "Unit 7 (docs/type-system/U7-cost-certificates.md §3 step 9, §7 Q1): the σ resource. A counted loop's certificate
+   carries a σ bound (σ v1 of docs/metering.md: S0 operator weights plus the S2 entry fee, over the definition's module)
+   that the checker accepts, and the metered σ count of a call is at most the bound at two sizes. The namespace asks for
+   certificates, so long-add's bounds σ and its module is metered (vs.toolchain.meter, the counter written in unit 7);
+   a declared ^{:sigma …} at its own bound compiles."
   {:vs.cost/certs true}
   (:require [vs.cost.check :as check]
             [vs.cost.pin :as pin]

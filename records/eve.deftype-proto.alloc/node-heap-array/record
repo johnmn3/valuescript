@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/node-heap-array
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:5bdb559f6564b36684d14b0d596ef4dc8d6c5428d887e9fd5baa8fc85aed11c8 258
-module meta meta.wasm sha256:24d7a8ececa62dae916da822d361a15e01edb1ed3e78470bd1e767a6ae0c0e1c 1005 kind=0
-module fn fn.wasm sha256:6fe52e816584319ccad388eb698d112cab8c4ad8d22b58180465422e27083784 3687 kind=1 arity=66
+module meta meta.wasm sha256:76c235ddeba8386e8426d27fd51932a0ba51a992d24dbeab7e1b6a0ed80f98aa 1019 kind=0
+module fn fn.wasm sha256:8287460cfe781d0f0df321a4a1e4b8eb2c723ea4e4fd613c64cd11efc1b95e78 3678 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/node-heap-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +21,10 @@ leaf meta 13 "\x02:tag"
 leaf meta 14 "\x01long"
 leaf meta 15 "zipmap"
 leaf meta 16 "with-meta"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -40,12 +41,15 @@ leaf fn 12 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "\x02:vs-lay--1267614709"
 leaf fn 15 "\x02:regions"
-leaf fn 16 "vs.core/num-int"
-leaf fn 17 "aget"
-leaf fn 18 "eve.mem/IHeapBytes--vs-t--heap-bytes"
-leaf fn 19 "vs.core/rt-ptc-call1"
-leaf fn 20 "vs.core/num-long"
+leaf fn 16 "aget"
+leaf fn 17 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf fn 18 "vs.core/rt-ptc-call1"
+leaf fn 19 "vs.core/num-long"
 inline eve.deftype-proto.alloc/node-ctx*
 inline eve.deftype-proto.alloc/node-heap-bytes
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IHeapBytes"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/node-heap-array" ["sio" "slab-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["slab-off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "ctx" [5 :if [6 :any "no-axiom vs.core/num-equals"] [7 :var "sio'1"] [8 :call "eve.deftype-proto.alloc/node-ctx*" [9 :var "sio'1"]]] [10 :if [11 :var "ctx"] [12 :call "eve.deftype-proto.alloc/node-heap-bytes" [13 :var "ctx"] [14 :var "slab-off'1"]] [15 :const nil]]]]]
+cost none :any 3
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

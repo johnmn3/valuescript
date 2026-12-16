@@ -7,12 +7,12 @@ module value value.wasm sha256:cfc717461009d620ca7438d818175f55d686b4682a717ec5a
 module meta meta.wasm sha256:9326cf0fb4b25dca4194a2d53e00bd4c45af44b7919289070c046f41d50c0b71 507 kind=0
 module meta.1 meta.1.wasm sha256:bd5eaa0931b178ff9d6f17c4f30608b4590fe02a61d44bd797c694cee51bd147 604 kind=0
 module meta.2 meta.2.wasm sha256:999141dfc154248c6caf5d2ea233cc8e223c8540d1bf3322e4500b02ee5d571a 558 kind=0
-module meta.3 meta.3.wasm sha256:7f1d0e801f7997a2eb5729784d9c402307766d83c9a96c191ad3f47b8351ec54 727 kind=0
+module meta.3 meta.3.wasm sha256:530a48e9f193f2b19ef21ac7bdf897d4c5aa373ebbf01a3997fed42e2ee816ca 741 kind=0
 module value.1 value.1.wasm sha256:5fe1e4a3f89bdab66d2ea2b81dfaff87e023ac1459f52c60c2c038c4fea7d4d9 509 kind=2 fname=eve.core%2f%49%54ransient%43ollection--vs-t--persistent%21
 module meta.4 meta.4.wasm sha256:b0216cbc3ca3637e1bab6758bdffaa1d8959bc208f82d0f443fbba61e7daf78e 513 kind=0
 module meta.5 meta.5.wasm sha256:2ce2ebd4240aa504a403b0836521775fe958e402f1f6bf6d2c9b9b4f1a5d73bf 610 kind=0
 module meta.6 meta.6.wasm sha256:4ed870b37e8f7ace7ead823eebb15820fff258de406c1755c919451b7d0d7f36 570 kind=0
-module meta.7 meta.7.wasm sha256:e31599eed12d9d336860c1b177ef53b219ebaeb162e36dd4d2bfb020985b7572 720 kind=0
+module meta.7 meta.7.wasm sha256:19e2459596437e05b80314ff48706d12dabf26783ffac4adf54dc879252f3326 737 kind=0
 leaf value 0 "eve.core/ITransientCollection--vs-t--conj!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -39,9 +39,10 @@ leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
 leaf meta.3 10 "\x01a1__"
-leaf meta.3 11 "list"
-leaf meta.3 12 "merge"
-leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf meta.3 11 "vs.core/rt-vec-lit"
+leaf meta.3 12 "list"
+leaf meta.3 13 "merge"
+leaf meta.3 14 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.core/ITransientCollection--vs-t--persistent!"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -67,8 +68,13 @@ leaf meta.7 6 "\x01-persistent!"
 leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
-leaf meta.7 10 "list"
-leaf meta.7 11 "merge"
-leaf meta.7 12 "vs.core/prog-h-def-meta!"
+leaf meta.7 10 "vs.core/rt-vec-lit"
+leaf meta.7 11 "list"
+leaf meta.7 12 "merge"
+leaf meta.7 13 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.core/ITransientCollection--vs-t--conj!" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

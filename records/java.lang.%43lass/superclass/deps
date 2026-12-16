@@ -1,0 +1,8 @@
+=
+get
+java.lang.Class/interface?
+nil?
+vs.interop/class-for
+vs.interop/class-info
+vs.macros/cond-core
+vs.macros/defn-core

@@ -10,5 +10,9 @@ leaf fn 3 "vs.jit-wasm/w5-emit-raw-read-var"
 leaf fn 4 "vs.jit-wasm/w5-charcode-operand?"
 leaf fn 5 "vs.jit-wasm/w5-emit-charcode-operand"
 leaf fn 6 "vs.jit-wasm/w5-emit-num-f64-host"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-num-f64" ["mb" "a" "env"] [1 :if [2 :call "vs.jit-wasm/w5-raw-read?" [3 :var "mb"] [4 :var "a"] [5 :var "env"]] [6 :call "vs.jit-wasm/w5-emit-raw-read" [7 :var "mb"] [8 :var "a"] [9 :var "env"] [10 :const 1]] [11 :if [12 :call "vs.jit-wasm/w5-raw-read-var?" [13 :var "mb"] [14 :var "a"] [15 :var "env"]] [16 :call "vs.jit-wasm/w5-emit-raw-read-var" [17 :var "mb"] [18 :var "a"] [19 :var "env"] [20 :const 1]] [21 :if [22 :call "vs.jit-wasm/w5-charcode-operand?" [23 :var "mb"] [24 :var "a"] [25 :var "env"]] [26 :call "vs.jit-wasm/w5-emit-charcode-operand" [27 :var "mb"] [28 :var "a"] [29 :var "env"] [30 :const 1]] [31 :call "vs.jit-wasm/w5-emit-num-f64-host" [32 :var "mb"] [33 :var "a"] [34 :var "env"]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

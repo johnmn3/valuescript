@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/grow!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:82474213e8738896967077255a02f37c243c85ba69b2ecfd03b9b898371c2d37 446
-module meta meta.wasm sha256:df1d9763aef8f61d290d2a28cd958c0b1c13dd1b379f35e2cfe73d114c730205 904 kind=0
-module fn fn.wasm sha256:e90f7b91cc6c3e215777fc160dfa4247380269889ff9732e4c43c61ccd661906 1641 kind=1 arity=65
+module meta meta.wasm sha256:16d87f2508a3c1cd650bc40f8cbc2016cf3f9d2267f8314921a3fbe6caa9c0cf 918 kind=0
+module fn fn.wasm sha256:dedfa740f1ceb075e4e29888ad61aa29378844f8a43163ff311233948eeaf504 1904 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/grow!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,37 +16,44 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A submission no idle thread took: one more thread, through the door, while under :max."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:opts"
-leaf fn 1 "get"
-leaf fn 2 "\x02:max"
-leaf fn 3 "identity"
-leaf fn 4 "\x02:state"
-leaf fn 5 "clo-1aa9b48398cfd172"
-leaf fn 6 "deref"
-leaf fn 7 "compare-and-set!"
-leaf fn 8 "\x02:door"
-leaf fn 9 "\x02:eve.thread/op"
-leaf fn 10 "\x02:grow"
-leaf fn 11 "zipmap"
-leaf fn 12 "eve.thread-host/registry"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.core/rt-win-open"
-leaf fn 15 "vs.core/rt-win-q1"
-leaf fn 16 "vs.core/rt-win-q2"
-leaf fn 17 "\x02:queue"
-leaf fn 18 "conj"
-leaf fn 19 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 20 "eve.thread-host/window"
-leaf fn 21 "vs.core/num-mul"
-leaf fn 22 "vs.core/num-add"
-leaf fn 23 "mmap/add-i32!"
-leaf fn 24 "mmap/notify!"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:max"
+leaf fn 4 "identity"
+leaf fn 5 "\x02:state"
+leaf fn 6 "clo-9968bc82da2b77d1"
+leaf fn 7 "deref"
+leaf fn 8 "compare-and-set!"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "\x02:door"
+leaf fn 11 "\x02:eve.thread/op"
+leaf fn 12 "\x02:grow"
+leaf fn 13 "zipmap"
+leaf fn 14 "eve.thread-host/registry"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "\x02:queue"
+leaf fn 20 "conj"
+leaf fn 21 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 22 "eve.thread-host/window"
+leaf fn 23 "vs.core/num-mul"
+leaf fn 24 "vs.core/num-add"
+leaf fn 25 "mmap/add-i32!"
+leaf fn 26 "mmap/notify!"
 inline eve.thread-host/send!
 inline eve.thread.cell/cas!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add t1 t2 t3] [:Arith :mul :long t4 t5] [:Get t0 [:key :opts] t8] [:Get t0 [:key :state] [:atom t6]] [:Get t6 :keyword t7] [:Get t6 [:key :door] t4] [:Get t6 [:key :live] t1] [:Get t6 [:key :pending-grow] t2] [:Get t6 [:key :state] t10] [:Get t8 [:key :max] t9] [:Join :nil [:tuple t6 t6] t11] [:Join t6 :nil [:or :nil t6]] [:Num t7]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/grow!" ["p"] [1 :let "mx" [2 :let "c__gdf85541671_0" [3 :let "r__gdf85541671_1" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf85541671_1"]]] [9 :let "r__gdf85541671_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf85541671_0"]]]] [15 :if [16 :call "eve.thread.cell/cas!" [17 :let "r__gdf85541671_2" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf85541671_2"]]] [23 :fn []]] [24 :call "eve.thread-host/send!" [25 :let "c__gdf85541671_6" [26 :any "no-axiom deref"] [27 :let "r__gdf85541671_6" [28 :any "no-axiom vs.core/rt-get-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :any "no-axiom vs.core/prog--get--2"] [32 :var "r__gdf85541671_6"]]]] [33 :any "op map"]] [34 :const nil]]]]
+cost none :any 4
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

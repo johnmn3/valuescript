@@ -2,7 +2,7 @@ vs-record 1
 name clo-4aa453107442d029
 source vendor/eve/src/eve/vec.cljc
 span sha256:48f92387f85aca2b74da58b7ad4e583d72faf9d4151949f1b4f148353de27848 317
-module clo-4aa453107442d029 clo-4aa453107442d029.wasm sha256:ad6e6317ecfc2dd2129f258f1f9e4849f2a9691c7aa60d3cb3f31d03d21175f5 9173 kind=1 cid=clo-4aa453107442d029 capc=1 argc=1 arity=66
+module clo-4aa453107442d029 clo-4aa453107442d029.wasm sha256:959f7246d62e17d41053e319e56b22d6083a64e994486e580f6f3da11ae86031 9617 kind=1 cid=clo-4aa453107442d029 capc=1 argc=1 arity=66
 leaf clo-4aa453107442d029 0 "eve.codec/value+sio->eve-bytes"
 leaf clo-4aa453107442d029 1 "alength"
 leaf clo-4aa453107442d029 2 "vs.core/num-add"
@@ -11,23 +11,22 @@ leaf clo-4aa453107442d029 4 "eve.slab-io/domains"
 leaf clo-4aa453107442d029 5 "lookup-value"
 leaf clo-4aa453107442d029 6 "deref"
 leaf clo-4aa453107442d029 7 "vs.core/rt-lng-bits"
-leaf clo-4aa453107442d029 8 "mmap/i32"
-leaf clo-4aa453107442d029 9 "nth"
+leaf clo-4aa453107442d029 8 "vs.core/rt-nth-door"
+leaf clo-4aa453107442d029 9 "vs.core/prog--nth--2"
 leaf clo-4aa453107442d029 10 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf clo-4aa453107442d029 11 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf clo-4aa453107442d029 12 "vs.core/num-bnot"
-leaf clo-4aa453107442d029 13 "vs.core/num-mul"
-leaf clo-4aa453107442d029 14 "vs.core/num-uint"
-leaf clo-4aa453107442d029 15 "mmap/store-i32!"
-leaf clo-4aa453107442d029 16 "mmap/i32!"
-leaf clo-4aa453107442d029 17 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf clo-4aa453107442d029 18 "vs.core/num-pos?"
-leaf clo-4aa453107442d029 19 "vs.core/rt-scope-open-mark"
-leaf clo-4aa453107442d029 20 "vs.core/num-lt"
-leaf clo-4aa453107442d029 21 "vs.core/num-double"
-leaf clo-4aa453107442d029 22 "aget"
-leaf clo-4aa453107442d029 23 "vs.core/num-inc"
-leaf clo-4aa453107442d029 24 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf clo-4aa453107442d029 25 "mmap/u8!"
+leaf clo-4aa453107442d029 13 "vs.core/num-uint"
+leaf clo-4aa453107442d029 14 "mmap/store-i32!"
+leaf clo-4aa453107442d029 15 "mmap/i32!"
+leaf clo-4aa453107442d029 16 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-4aa453107442d029 17 "vs.core/num-pos?"
+leaf clo-4aa453107442d029 18 "vs.core/rt-scope-open-mark"
+leaf clo-4aa453107442d029 19 "vs.core/num-double"
+leaf clo-4aa453107442d029 20 "aget"
+leaf clo-4aa453107442d029 21 "vs.core/num-lt"
+leaf clo-4aa453107442d029 22 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-4aa453107442d029 23 "mmap/i32"
+leaf clo-4aa453107442d029 24 "mmap/u8!"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

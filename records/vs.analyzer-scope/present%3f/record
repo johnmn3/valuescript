@@ -3,5 +3,9 @@ name vs.analyzer-scope/present?
 source src/vs/analyzer_scope.vs
 span sha256:39456e2ee0f5c92db857326ecdc4a25f790ebc08ef99dd0215baf7d66d52d627 34
 module fn fn.wasm sha256:1306a4f4c65242dfed3a1821c13b95e83b0a5c30766579097d39fb09a6554ea4 473 kind=1
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/present?" ["x"] [1 :any "no-axiom not"]]
+cost none :any 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

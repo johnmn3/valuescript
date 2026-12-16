@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/cljs-translate-method
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:e5515c01df78e928ebe0be7d77bb4a381c01cb4aa870ca3dbf4296eef5c0d882 746
-module meta meta.wasm sha256:93a18a92b2c002ef2cf99eac37bf425070794857bde5a9507cce0e89c3f977c5 915 kind=0
-module fn fn.wasm sha256:2d694c91eb24ebc69555801e213867cfae8b55867ee0fe5d5ebc1de33dfb4716 1305 kind=1 arity=66
+module meta meta.wasm sha256:f85d16f073121e338edaaa256000ae690a5a931b8bca6f7c3e070c538355055e 924 kind=0
+module fn fn.wasm sha256:315438e525729cd99235b0f44fb0bf4ee9b508fe2cc209a6449a7210967e30c3 1635 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.vocab/cljs-translate-method"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,21 +17,28 @@ leaf meta 9 "Translate a CLJ method to its CLJS equivalent using proto-map."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01method-spec"
 leaf meta 12 "\x01iface-sym"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:name"
-leaf fn 3 "get"
-leaf fn 4 "eve.deftype-proto.proto-map/jvm->cljs"
-leaf fn 5 "lookup-value"
-leaf fn 6 "\x02:methods"
-leaf fn 7 "\x02:cljs-name"
-leaf fn 8 "\x02:cljs-proto-override"
-leaf fn 9 "\x02:cljs-proto"
-leaf fn 10 "assoc"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "eve.deftype-proto.proto-map/jvm->cljs"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/rt-same?"
+leaf fn 8 "\x02:methods"
+leaf fn 9 "\x02:cljs-name"
+leaf fn 10 "\x02:cljs-proto-override"
+leaf fn 11 "\x02:cljs-proto"
+leaf fn 12 "assoc"
 inline eve.deftype-proto.proto-map/lookup
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t2 [:key :name] t3] [:Join [:map :keyword t4] t0 t2] [:Seqable t0 [:tuple :keyword t4]]] [:fn [[t0 t1] [:any [:arity "assoc" 5]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/cljs-translate-method" ["method-spec" "iface-sym"] [1 :let "map__0" [2 :var "method-spec"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "name" [9 :let "r__gdf476830269_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf476830269_0"]]] [15 :let "mapping" [16 :call "eve.deftype-proto.proto-map/lookup" [17 :var "iface-sym"]] [18 :if [19 :any "no-axiom not"] [20 :var "method-spec"] [21 :let "methods-map" [22 :let "r__gdf476830269_1" [23 :any "no-axiom vs.core/rt-get-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--get--2"] [27 :var "r__gdf476830269_1"]]] [28 :let "method-info" [29 :let "r__gdf476830269_2" [30 :any "no-axiom vs.core/rt-get-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--get--2"] [34 :var "r__gdf476830269_2"]]] [35 :if [36 :var "method-info"] [37 :let "if_let__0" [38 :let "r__gdf476830269_3" [39 :any "no-axiom vs.core/rt-get-door"] [40 :if [41 :any "no-axiom vs.core/rt-same?"] [42 :any "no-axiom vs.core/prog--get--2"] [43 :var "r__gdf476830269_3"]]] [44 :if [45 :var "if_let__0"] [46 :let "cljs-name" [47 :var "if_let__0"] [48 :any "no-axiom assoc"]] [49 :const nil]]] [50 :const nil]]]]]]]]]]
+cost none :any 5
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

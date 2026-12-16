@@ -26,5 +26,9 @@ inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/compare-chain" ["op" "xs"] [1 :let "x0" [2 :call "vs.macros/-fnth" [3 :var "xs"] [4 :const 0]] [5 :if [6 :call "vs.macros/-cmp-inline?" [7 :var "x0"]] [8 :call "vs.macros/-cmp-and" [9 :call "vs.macros/compare-clauses" [10 :var "op"] [11 :var "xs"] [12 :const 1] [13 :var "x0"] [14 :const 0]]] [15 :let "t" [16 :call "vs.macros/tmp-sym" [17 :const :other] [18 :const 0]] [19 :call "vs.macros/-list3" [20 :call "vs.macros/-sym" [21 :const :other]] [22 :call "vs.macros/-vec2" [23 :var "t"] [24 :var "x0"]] [25 :call "vs.macros/-cmp-and" [26 :call "vs.macros/compare-clauses" [27 :var "op"] [28 :var "xs"] [29 :const 1] [30 :var "t"] [31 :const 1]]]]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

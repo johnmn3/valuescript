@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/node-at
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:48ddcb91e751eca23fe0ed19bedb3e2e9d99883a7a0c02277d7f50ff049cfccc 408
-module meta meta.wasm sha256:7b5cad3a81c2b893a7404d50ea50f7369cfa70a994d5059834f9acd95a913fb5 1169 kind=0
-module fn fn.wasm sha256:b5115344b512eebe3738ac37977cba86e11507abd48a749c435e6ca8f8f78bd5 3318 kind=1 arity=67
+module meta meta.wasm sha256:dc9c03f424ba38a14fed2627dad435ca9f1d5e4eb5f2549b66bc7f063110b5e2 1159 kind=0
+module fn fn.wasm sha256:2865f13a62c1fb00663298229c4034b5cba9791d24be43ab912483f13a9a78f4 3347 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/node-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,18 +30,21 @@ leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-int"
-leaf fn 5 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 6 "\x02:vs-lay--1267614709"
-leaf fn 7 "vs.core/rt-slot-ref"
-leaf fn 8 "\x02:data-offsets"
-leaf fn 9 "vs.core/rt-field"
-leaf fn 10 "aget"
-leaf fn 11 "\x02:block-sizes"
-leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "vs.core/num-ulong"
-leaf fn 15 "vs.core/num-long"
+leaf fn 3 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "\x02:vs-lay--1267614709"
+leaf fn 6 "vs.core/rt-slot-ref"
+leaf fn 7 "\x02:data-offsets"
+leaf fn 8 "vs.core/rt-field"
+leaf fn 9 "aget"
+leaf fn 10 "\x02:block-sizes"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-ulong"
+leaf fn 14 "vs.core/num-long"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/node-at" ["ctx" "slab-off" "field-off"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

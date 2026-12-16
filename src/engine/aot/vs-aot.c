@@ -182,6 +182,24 @@ static void rm_rf(const char *path) { /* the tmp dirs this program made: files a
   closedir(d);
   rmdir(path);
 }
+/* THE CLASSES' PUBLISH: tmp, a directory of freshly compiled classes, becomes dir unless dir already holds marker (the
+ * class file a reader checks for). The test is the marker, never the directory: an empty or partial dir (a cleaned
+ * cache, an interrupted run) left the old `if (!exists(dir)) rename` skipping the publish forever, so every build
+ * compiled the classes and dropped them (2026-12-12, emit-c-031264b9c7208870 empty from 7:23 to 11:18 PM ET: "Could
+ * not find or load main class spike.modc.ModC" on every module). rename() takes an empty dir's place at once; a dir
+ * with entries but no marker is moved aside and removed first. A publisher that won meanwhile is kept. Answers 1 when
+ * marker exists afterwards. Test: aot/test/emit-cls.c. */
+static int publish_dir(const char *tmp, const char *dir, const char *marker) {
+  char aside[4600];
+  if (exists(marker)) { rm_rf(tmp); return 1; }
+  if (rename(tmp, dir) == 0) return 1;
+  if (exists(marker)) { rm_rf(tmp); return 1; }
+  snprintf(aside, sizeof aside, "%s.stale.%ld", dir, (long) getpid());
+  if (rename(dir, aside) == 0) rm_rf(aside);
+  if (rename(tmp, dir) == 0) return 1;
+  rm_rf(tmp);
+  return exists(marker);
+}
 static int copy_file(const char *from, const char *to) {
   char buf[65536];
   size_t n;
@@ -641,11 +659,8 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
                       "-d", clstmp, modc, enc, 0};
       if (!run_kill_retry(argv, log, &killed)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
-      else {
-        if (!exists(cls)) rename(clstmp, cls);
-        rm_rf(clstmp);
-        logf_(log, "vs-aot: the emitter's classes compiled (%s), %.0f ms\n", cls, now_ms() - t);
-      }
+      else if (!publish_dir(clstmp, cls, clsclass)) { ok = 0; logf_(log, "vs-aot: cannot publish the emitter's classes at %s%.0f\n", cls, 0); }
+      else logf_(log, "vs-aot: the emitter's classes compiled (%s), %.0f ms\n", cls, now_ms() - t);
     }
   }
   /* emit */
@@ -847,8 +862,7 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
     argv[a] = 0;
     if (!run(argv, log, 1)) { rm_rf(clstmp); unlock(lock); die(72, "translator: javac (log)", log); }
     free(argv);
-    if (!exists(cls)) rename(clstmp, cls);
-    rm_rf(clstmp);
+    if (!publish_dir(clstmp, cls, clsclass)) { unlock(lock); die(72, "translator: publish the classes", cls); }
   }
   snprintf(tmp, sizeof tmp, "%s.tmp.%ld", out, (long) getpid());
   {
@@ -1546,21 +1560,51 @@ static void plan_print(const char *cdir, const char *objcache, int shared) {
 /* build: 0 the object only when it is there, 1 built (or fetched) when it is not, 2 the plan (plan_print: the module's
  * C emitted as --build emits it, then counted against the object cache; nothing compiled) — 2 returns 2 once it has
  * printed the plan, 1 when the object is there already */
-static int native_object(const char *wasm, char *obj, size_t objn, int build) {
-  char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512],
-       names[4200], nhex[65], objcache[4300];
+/* THE MODULE'S KEY, one definition (native_object, keep_c): the module's content and the toolchain id, and the link's
+ * names file beside the module when there is one (names[] holds its path then). Its result: 1 named, 0 not. */
+static int module_key(const char *wasm, char names[4200], char mhex[65], char tid[65], char key[65]) {
+  char line[512], nhex[65];
   size_t wl = strlen(wasm);
   int named = 0;
   if (!sha_kept(wasm, mhex)) die(66, "module", wasm);
   { const char *b = strrchr(wasm, '/'); snprintf(CUR_MODULE, sizeof CUR_MODULE, "%s", b ? b + 1 : wasm); }
-  if (wl > 5 && wl < sizeof names && !strcmp(wasm + wl - 5, ".wasm")) { /* the link's names file beside the module */
-    snprintf(names, sizeof names, "%.*s.names", (int) (wl - 5), wasm);
+  if (wl > 5 && wl < 4200 && !strcmp(wasm + wl - 5, ".wasm")) { /* the link's names file beside the module */
+    snprintf(names, 4200, "%.*s.names", (int) (wl - 5), wasm);
     named = exists(names) && sha_kept(names, nhex);
   }
   toolchain_id(tid);
   if (named) snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\nnames:%s\n", tid, mhex, nhex);
   else snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\n", tid, mhex);
   sha_str(line, key);
+  return named;
+}
+/* THE PACK KEEPS EVERY MODULE'S C (VS_AOT_KEEP_C=1 on `--build`: toolchain/engine-prebuilt/build-and-pack.sh install_obj).
+ * The cross build (--cross-pack) compiles each module of a pack from the universal C under <cache>/<key>/c,
+ * and emits nothing itself. A --build that answers with an object it did not compile — an in-place prebuilt, the
+ * cache's own object, an older pack's through the store — left no C there: MEASURED 2026-12-13, the darwin-aarch64
+ * cross-pack of main 3298335813's Linux pack died "cross-pack: no cached C for the pack's module <key>" on 15 of 36
+ * modules (test/cross-pack-c.c). With VS_AOT_KEEP_C=1, --build emits the C of a module whose key lacks it (the emit a
+ * new module's build runs, under its lock; nothing is compiled). A run, and a --build without it (vs-install, the
+ * gate), emits nothing: a reused object stays free. */
+static int keep_c_asked(void) {
+  const char *v = getenv("VS_AOT_KEEP_C");
+  return v && *v && strcmp(v, "0") != 0;
+}
+static void keep_c(const char *wasm) {
+  char names[4200], mhex[65], tid[65], key[65], cache[4096], keydir[4200], built[4400];
+  int named = module_key(wasm, names, mhex, tid, key);
+  cache_dir(cache, sizeof cache);
+  snprintf(keydir, sizeof keydir, "%s/%s", cache, key);
+  snprintf(built, sizeof built, "%s/c/BUILD", keydir);
+  if (exists(built)) return;
+  note("vs-aot: emitting module %s %.12s (key %.12s): its object was reused, and the pack keeps its C (VS_AOT_KEEP_C)\n",
+       CUR_MODULE, mhex, key);
+  emit_c(wasm, named ? names : 0, cache, keydir, tid);
+}
+static int native_object(const char *wasm, char *obj, size_t objn, int build) {
+  char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65],
+       names[4200], objcache[4300];
+  int named = module_key(wasm, names, mhex, tid, key);
   /* THE OFFICIAL PREBUILT, WHERE IT LIES: <aot>/prebuilt/<key>/<HOST>/module.so (toolchain/engine-prebuilt) is keyed
    * by the module's content and the host alone, so it answers before the recipe is asked for — no `cc --version`
    * (cc-wasm-boot: a clang.wasm fetch, then wasmtime) and no copy into the cache. MEASURED 2026-12-01, a fresh
@@ -1706,6 +1750,7 @@ int main(int argc, char **argv) {
   if (!strcmp(argv[1], "--build")) {
     if (argc != 3) die(64, "usage", "vs-aot --build <module.wasm>");
     native_object(argv[2], obj, sizeof obj, 1);
+    if (keep_c_asked()) keep_c(argv[2]);   /* the pack's build: the module's C for the cross build (keep_c) */
     printf("%s\n", obj);
     return 0;
   }
@@ -1749,7 +1794,9 @@ int main(int argc, char **argv) {
                                             compiled and linked for HOST from the C the cache keeps under <key>/c, into
                                             <out>/<key>/HOST/module.so; every packed object (<pack>/objects/<its host>/
                                             <pack key>.o) is compiled for HOST from the cached file of that pack key, into
-                                            <out>/objects/HOST/. Nothing is emitted: C the cache lacks fails the pass. */
+                                            <out>/objects/HOST/. Nothing is emitted: C the cache lacks fails the pass;
+                                            the Linux pack's --build keeps every module's C, a reused one's too
+                                            (VS_AOT_KEEP_C, keep_c). */
     char cache[4096], rhex[65], prhex[65], pline[300], odir[4400];
     char **want = 0;
     int nwant = 0, cwant = 0, mods = 0, made = 0;

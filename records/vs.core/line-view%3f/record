@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view?
 source src/vs/core.vs
 span sha256:9d671eb82bd6537c930345c99bcbcae29dc14791f5cff1b6082b504a3f79d229 159
-module fn fn.wasm sha256:c111a011d30dd4b531a99030ff07fef97d72e28459b17a032ee27831e338db6f 1156 kind=1
+module fn fn.wasm sha256:81136359fd93632f7226bc54d0707f33e34d07fcb0620e1cb6f274745cd9e55c 1164 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 " vs-line-view?"
@@ -11,5 +11,9 @@ leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/rt-call1"
 leaf fn 6 "vs.core/rt-truthy?"
 inline vs.core/prog-h-struct?
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/line-view?" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-struct?"] [3 :let "h" [4 :any "no-axiom vs.core/rt-var-find"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :const :other] [8 :any "no-axiom vs.core/rt-truthy?"]]] [9 :const :other]]]
+cost none :any 2
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

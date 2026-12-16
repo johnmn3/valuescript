@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/results
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
-module meta meta.wasm sha256:dde98d12c9b5e93291f43ca7be6e598841754b0b0faca8ceabfb006dffe98601 1157 kind=0
-module fn fn.wasm sha256:71d46dd426b3051224f0d6d67c6d6ca6022a50d726fe31b9031eab0276e9b44e 1326 kind=1 arity=67
+module meta meta.wasm sha256:cac465619e04d3e15af49f8b2074ba9f7a3c6c7825dc2590f27c5d2abc6fb5eb 1163 kind=0
+module fn fn.wasm sha256:14a49cdea79acac9ec5e7cd628f1c8e2db4b76a2a8ec3e0660e1f62af7b3c29b 1416 kind=1 arity=67
 leaf meta 0 "eve.thread.fold/results"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,29 +18,35 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
 leaf meta 12 "\x01b"
 leaf meta 13 "\x01calls"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cached"
 leaf fn 1 "\x02:per-task"
 leaf fn 2 "set"
 leaf fn 3 "\x02:kind"
-leaf fn 4 "get"
-leaf fn 5 "contains?"
-leaf fn 6 "vs.base.thread/mesh-active?*"
-leaf fn 7 "vs.base.thread/mesh-pool-size*"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "\x02:size"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "identity"
-leaf fn 12 "\x02:futs"
-leaf fn 13 "\x02:more"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "atom"
-leaf fn 16 "clo-7a780435062e3a1c"
-leaf fn 17 "clo-626db45c71ab1041"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "contains?"
+leaf fn 7 "vs.base.thread/mesh-active?*"
+leaf fn 8 "vs.base.thread/mesh-pool-size*"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "\x02:size"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "identity"
+leaf fn 13 "\x02:futs"
+leaf fn 14 "\x02:more"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "atom"
+leaf fn 17 "clo-bc148e538512465e"
+leaf fn 18 "clo-54242db6c326bcca"
 inline eve.thread.pool/lookahead
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add :long t3 t4] [:Arith :add :long t4 t5] [:Get t0 [:key :kind] t9] [:Get t0 [:key :size] t10] [:Get t6 [:key :conveyed] t7] [:Get t6 [:key :frame] t8] [:Join :long t10 t3] [:Join [:map :keyword t11] t1 t6] [:Seqable t1 [:tuple :keyword t11]] [:Seqable t12 t13] [:Seqable t7 t12]] [:fn [[t0 t1 t2] [:any [:no-summary "lazy-seq*"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/results" ["p" "b" "calls"] [1 :let "n" [2 :call "eve.thread.pool/lookahead" [3 :var "p"]] [4 :let "st" [5 :any "no-axiom atom"] [6 :let "submit-through!" [7 :fn []] [8 :let "step" [9 :fn []] [10 :any "op call"]]]]]]
+cost none :callee 2
 layout value collection
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

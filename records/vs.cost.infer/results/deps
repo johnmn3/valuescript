@@ -1,0 +1,5 @@
+=
+clojure.core/nth
+vs.cost.infer/v-cat
+vs.macros/case-core
+vs.macros/defn-core

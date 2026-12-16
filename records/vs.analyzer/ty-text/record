@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ty-text
+source src/vs/analyzer.vs
+span sha256:d2c8fb2516c2b1edcb7762fe7f8679b87bf58a0a2e2f7c724ef3e197bfd8d86b 41
+module fn fn.wasm sha256:6bbfa8ec62d1049bd52129f13f85f47fafe52661722803e4b1fffa549f1bd498 373 kind=1
+leaf fn 0 "vs.analyzer/ty-print"
+type 1 [:fn [[:string] :string]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-text" ["t"] [1 :call "vs.analyzer/ty-print" [2 :var "t"] [3 :const nil] [4 :const :other]]]
+cost none :callee 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

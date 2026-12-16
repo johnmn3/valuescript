@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/round-trips
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:4546dfae905c2dc84d775116e51a9d07a7684974f632aae4583d7a325aacd81f 333
-module meta meta.wasm sha256:cbc6d4420fe53be239d0ff53671298e574ab1299dfe83b6d80d930752acde3c4 958 kind=0
-module fn fn.wasm sha256:7826bee25e7596612547fde9fa5286d3f15e4f972cabb912df742234a5e0b847 1029 kind=1 arity=66
+module meta meta.wasm sha256:653abdf9d23b51e2ec381c20950c8af5e8a0ff172f0feaf55ac20b442e5da483 968 kind=0
+module fn fn.wasm sha256:f5e575acfdfd1158fc5058d8a12900f6925ecc09b0bb1150c797df84611f4b5b 947 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/round-trips"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "[descriptors ms]: trivial descriptors with args submitted on p one 
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01p"
 leaf meta 12 "\x01args"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-ge"
@@ -29,7 +30,10 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "\x01eve.thread.fold\x00noop"
 leaf fn 5 "eve.thread.pool/submit"
 leaf fn 6 "deref"
-leaf fn 7 "vs.core/num-inc"
 inline eve.thread.fold/now
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple :long [:any [:no-summary "System/currentTimeMillis"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/round-trips" ["p" "args"] [1 :let "t0" [2 :call "eve.thread.fold/now"] [3 :loop [["k" [4 :const 0]]] [5 :if [6 :let "or__0" [7 :any "no-axiom vs.core/num-ge"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom vs.core/num-ge"]]] [12 :any "vector-items"] [13 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

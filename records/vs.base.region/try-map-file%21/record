@@ -2,8 +2,7 @@ vs-record 1
 name vs.base.region/try-map-file!
 source src/vs/base/region.vs
 span sha256:4762cbd591a8efdd6182cc3b243450a6ffd8106cd80448594861ef1911546203 421
-order 1000000
-module fn fn.wasm sha256:44494f4ba3bcae4b45e93bc87e9d85d897bd6cf2383876e16f39443908ebe2db 2809 kind=1 arity=67
+module fn fn.wasm sha256:8743e298c4ac17287bbd3edc34656a6a2138db818c93a1a6e58c206eaa78c1b7 2803 kind=1 arity=67
 leaf fn 0 "vs.base.region/WASM_PAGE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "quot"
@@ -31,5 +30,9 @@ leaf fn 23 "cannot map "
 leaf fn 24 ": errno "
 leaf fn 25 "str"
 leaf fn 26 "\x02:errno"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t0 :long t4] [:Arith :add t2 :long t3] [:Arith :mul :long t5 t2] [:Arith :mul :long t6 t7] [:Arith :quot t3 :long t6] [:Arith :quot t4 :long t5] [:Get t1 [:key :create?] t8] [:Get t1 [:key :min] [:or :nil t9]] [:Join t9 :long t10]] [:fn [[[:or :nil :string] t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.base.region/try-map-file!" ["path" "window-bytes" "opts"] [1 :let "len" [2 :call "vs.base.region/round-up" [3 :var "window-bytes"]] [4 :let "a" [5 :call "vs.base.region/reserve!" [6 :var "len"]] [7 :let "s" [8 :call "vs.base.region/request!" [9 :any "op var"] [10 :var "a"] [11 :if [12 :any "no-axiom get"] [13 :const 1] [14 :const 0]] [15 :var "len"] [16 :let "or__0" [17 :any "no-axiom get"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :const 0]]] [22 :var "path"]] [23 :if [24 :any "no-axiom not"] [25 :any "no-axiom vs.core/rt-kvmap-own"] [26 :if [27 :any "no-axiom ="] [28 :const nil] [29 :call "vs.base.region/check!" [30 :const :other] [31 :var "path"] [32 :var "s"]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

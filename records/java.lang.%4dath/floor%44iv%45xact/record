@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Math/floorDivExact
 source src/java/lang/Math.vs
 span sha256:e36d4e2c420d687e11f9df4c2cac03d45322dd955d5ff9068d033334c9d93125 49
-order 1000000
-module fn fn.wasm sha256:d889a25208c3accfa440ac776a4e7dc49576dd3ad79e09e537784f6fbb0c749c 1947 kind=1 arity=66
+module fn fn.wasm sha256:dc6c78399cbd65ad2386f24eccb4b2868e240fce49d8346615fb12a87f4d3556 1919 kind=1 arity=66
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-integer?"
 leaf fn 2 "less-or-equal"
@@ -20,5 +19,9 @@ leaf fn 12 "/ by zero"
 leaf fn 13 "quot"
 leaf fn 14 "less-than"
 leaf fn 15 "values-not-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul t3 t1 t4] [:Arith :quot t0 t1 t3] [:Arith :sub t3 :long t5] [:Join t0 t6 t2] [:Join t5 t3 t6]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Math/floorDivExact" ["x" "y"] [1 :call "java.lang.StrictMath/floorDivExact" [2 :var "x"] [3 :var "y"]]]
+cost none :callee 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

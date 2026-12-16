@@ -1,0 +1,13 @@
+=
+clojure.core/nth
+first
+nil?
+reduce
+vs.cost.infer/lf*
+vs.cost.infer/lf+
+vs.cost.infer/none!
+vs.cost.infer/v-map2
+vs.cost.infer/v-of
+vs.cost.infer/zero
+vs.macros/cond-core
+vs.macros/defn-core

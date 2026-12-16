@@ -2,9 +2,9 @@ vs-record 1
 name eve.obj.impl/obj-array
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:9ef01ae109f872f472a6a2b3be227f80051719442a947f45e28c4b15d1a14b86 418
-module meta meta.wasm sha256:670ff16314abb21c466a0ea0d81197c48361071aa99cb425bd469499fc4d86b5 799 kind=0
+module meta meta.wasm sha256:f7ae6ebe3e85c9ee2f2c7e63eaac10cd3fe7f2a3d0e3a8fb60310a9e7d7412ba 802 kind=0
 module fn fn.wasm sha256:140bf0a346e5beec2381445331e0cec6815c164cdc2a5ac119a3ffb68a5b00ae 498 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:5093836e72c168231916517b5dd8583e56da7446d0c945a20b94d9d141d9f6ab 1388 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:22f9a1ae6a1f5522f18200024e75983326523a657125f2c9a3402d89d475475a 1585 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/obj-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,31 +16,38 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01n"
 leaf meta 10 "\x01schema-or-field-map"
-leaf meta 11 "\x01init-val"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01init-val"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/obj-array"
 leaf fn.1 0 "map?"
 leaf fn.1 1 "\x02:layout"
-leaf fn.1 2 "get"
-leaf fn.1 3 "eve.obj.impl/compute-layout"
-leaf fn.1 4 "\x02:field-map"
+leaf fn.1 2 "vs.core/rt-get-door"
+leaf fn.1 3 "vs.core/prog--get--2"
+leaf fn.1 4 "eve.obj.impl/compute-layout"
 leaf fn.1 5 "\x02:fields"
-leaf fn.1 6 "\x02:size"
+leaf fn.1 6 "identity"
 leaf fn.1 7 "\x02:total-size"
-leaf fn.1 8 "\x02:field-keys"
-leaf fn.1 9 "\x02:order"
-leaf fn.1 10 "vs.core/rt-kvmap-own"
-leaf fn.1 11 "clo-862b3a618e08d010"
-leaf fn.1 12 "map"
-leaf fn.1 13 "into"
-leaf fn.1 14 "eve.obj.impl/ObjArray--vs-shape"
-leaf fn.1 15 "lookup-value"
-leaf fn.1 16 "\x02:vs-lay--1756735819"
-leaf fn.1 17 "vs.core/rt-struct-alloc-t"
-leaf fn.1 18 "vs.core/rt-struct-set-mut"
+leaf fn.1 8 "\x02:order"
+leaf fn.1 9 "\x02:field-map"
+leaf fn.1 10 "\x02:size"
+leaf fn.1 11 "\x02:field-keys"
+leaf fn.1 12 "vs.core/rt-kvmap-own"
+leaf fn.1 13 "clo-862b3a618e08d010"
+leaf fn.1 14 "map"
+leaf fn.1 15 "into"
+leaf fn.1 16 "eve.obj.impl/ObjArray--vs-shape"
+leaf fn.1 17 "lookup-value"
+leaf fn.1 18 "\x02:vs-lay--1756735819"
+leaf fn.1 19 "vs.core/rt-struct-alloc-t"
+leaf fn.1 20 "vs.core/rt-struct-set-mut"
 inline eve.obj.impl/->ObjArray
 inline eve.obj.impl/->schema
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t0 [:key :layout] t3] [:Get t1 [:key :layout] t4] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t6]] t7] [:Join [:or :nil [:seq t8]] [:or :nil [:seq t9]] t10] [:Join [:vec t11] [:vec :char] t12] [:Join t2 :long t13] [:Join t2 [:or :double :long] t11] [:Seqable t0 t5] [:Seqable t1 t8] [:Seqable t10 t9] [:Seqable t5 t14] [:Seqable t6 t16] [:Seqable t7 t6] [:Seqable t8 t15] [:Seqable t9 t17]] [:fn [[:string t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[:string t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj.impl/obj-array" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/scalar-len
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2b95cd0c0c023b7399ba2fa24c9df9cfe81a69ede1082d8106d6b596b9490dfc 878
-module meta meta.wasm sha256:1482ca03961d6eed7ffa88251ad009444c215b207f7e070e5fa759f2d187f677 1026 kind=0
-module fn fn.wasm sha256:2a5df4306600cdaf60824d1707eaf6fca5bfbf0f07bcece21102bc7a285763c2 39366 kind=1 arity=66
+module meta meta.wasm sha256:a63b545039b959f4d18f35e2e18fac3b2d52997669a11385f3b4bd4649ba65fe 1016 kind=0
+module fn fn.wasm sha256:9a453ed6b3527523b6f845c11f703888ef288eb5ba782fc4412f0b79aa4333f3 39101 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/scalar-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,24 +29,27 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-int"
 leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "nth"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "flat chunk: a scalar tag this reader does not size"
-leaf fn 11 "\x02:type"
-leaf fn 12 "\x02:eve.flat.chunk/bad-tag"
-leaf fn 13 "\x02:tag"
-leaf fn 14 "\x02:offset"
-leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "ex-info"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.core/num-ulong"
-leaf fn 19 "vs.core/num-long"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "flat chunk: a scalar tag this reader does not size"
+leaf fn 10 "\x02:type"
+leaf fn 11 "\x02:eve.flat.chunk/bad-tag"
+leaf fn 12 "\x02:tag"
+leaf fn 13 "\x02:offset"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "vs.core/num-ulong"
+leaf fn 18 "vs.core/num-long"
 inline eve.flat-io/u32
 inline eve.flat-io/u8
 inline eve.flat-io/varint
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/scalar-len" ["b" "i"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/modinv
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:64d894178b0d7e98d7f2d14558981d41700f4072554f82086da32e3985c507e7 193
-module meta meta.wasm sha256:447ebd8285195af619a4638a1c363baef630e29e2ec4b6e9f1d8e9388ae468e0 840 kind=0
-module fn fn.wasm sha256:64a7adc531cca227d28901a3f374a2642aaacadf260b445694a35fb14d15173c 2575 kind=1 arity=66
+module meta meta.wasm sha256:d2a2cfc317e7b26bdfb9816192ceb1f023e2a4dc0fdc11077624c9d984c19428 849 kind=0
+module fn fn.wasm sha256:c42503f582a1b3133f6459a88197456ffb3bfa469a504a58e347b5faf8c8c3e9 2357 kind=1 arity=66
 leaf meta 0 "eve.crypto/modinv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,28 +17,29 @@ leaf meta 9 "a^-1 mod n over big-endian bytes, or nil when gcd(a, n) \xe2\x89\xa
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01n"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.crypto/OPS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "modinv"
 leaf fn 3 "eve.crypto/b1"
 leaf fn 4 "vs.base.bin/bin"
-leaf fn 5 "vs.core/char-count"
+leaf fn 5 "count"
 leaf fn 6 "transient"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "binary-ubyte"
-leaf fn 10 "conj!"
-leaf fn 11 "persistent!"
-leaf fn 12 "seq?"
-leaf fn 13 "seq-to-map-for-destructuring"
-leaf fn 14 "\x02:from-be"
-leaf fn 15 "get"
-leaf fn 16 "\x02:to-be"
-leaf fn 17 "\x02:modinv"
+leaf fn 7 "binary-ubyte"
+leaf fn 8 "conj!"
+leaf fn 9 "persistent!"
+leaf fn 10 "seq?"
+leaf fn 11 "seq-to-map-for-destructuring"
+leaf fn 12 "\x02:from-be"
+leaf fn 13 "vs.core/rt-get-door"
+leaf fn 14 "vs.core/prog--get--2"
+leaf fn 15 "\x02:to-be"
+leaf fn 16 "\x02:modinv"
+leaf fn 17 "vs.core/char-count"
 leaf fn 18 "some?"
 leaf fn 19 "vs.base.bin/of-ints"
 leaf fn 20 "eve.deftype-proto.serialize/bin-impl"
@@ -53,5 +54,9 @@ leaf fn 28 "\x02:view-bytes"
 inline eve.crypto/out
 inline eve.crypto/vints
 inline eve.net.bigops/modinv-bytes
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] [:key :c] t2] [:Get [:or :nil t0] [:key :n] t3] [:Get [:or :nil t0] [:key :off] t4] [:Get [:or :nil t1] [:key :c] t5] [:Get [:or :nil t1] [:key :n] t6] [:Get [:or :nil t1] [:key :off] t7]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.crypto/modinv" ["a" "n"] [1 :let "r" [2 :call "eve.net.bigops/modinv-bytes" [3 :any "op var"] [4 :call "eve.crypto/vints" [5 :var "a"] [6 :const :other]] [7 :call "eve.crypto/vints" [8 :var "n"] [9 :const :other]]] [10 :if [11 :any "no-axiom some?"] [12 :call "eve.crypto/out" [13 :call "vs.base.bin/of-ints" [14 :var "r"]]] [15 :const nil]]]]
+cost none :any 3
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

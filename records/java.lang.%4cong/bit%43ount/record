@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Long/bitCount
 source src/java/lang/Long.vs
 span sha256:750a630236a6529aac63de4540b1ed5507398348d29c93bef53a2dd9e494d892 366
-order 1000000
-module fn fn.wasm sha256:c52a305ee38fd4e2b732ab6c54027734a1efd9376a4991773fe2e7becb024064 2853 kind=1 arity=65
+module fn fn.wasm sha256:74875f0b326236a0e22aef7455fd7340c4746a3d142c36e335f871bb96d95d17 2839 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -26,5 +25,9 @@ leaf fn 18 "quot"
 leaf fn 19 "less-than"
 leaf fn 20 "values-not-equal"
 leaf fn 21 "nth"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div [:or :nil t0] :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub [:or :nil t0] t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[[:or :nil t0]] [:any [:no-instance :Num ":nil"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Long/bitCount" ["x"] [1 :let "vec__0" [2 :call "java.lang.Number/split64" [3 :call "java.lang.Number/number-arg!" [4 :var "x"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :loop [["k" [10 :const 0]] ["u" [11 :call "java.lang.Long/-unsigned32" [12 :var "hi"]]] ["v" [13 :var "lo"]]] [14 :if [15 :any "no-axiom not"] [16 :recur [17 :any "no-axiom +"] [18 :any "no-axiom quot"] [19 :var "v"]] [20 :if [21 :any "no-axiom not"] [22 :recur [23 :any "no-axiom +"] [24 :const 0] [25 :any "no-axiom quot"]] [26 :var "k"]]]]]]]]
+cost none :callee 3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

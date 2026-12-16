@@ -3,17 +3,18 @@ name eve.flat.chunk/MetaVal--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b49046a2d28a1b9e2269106b41697f0aa004dfae233c655c25d886468eb1e0f3 1308
 order 1
-module value value.wasm sha256:9d27d513002055000d5637f42b4def632ab2e6c0808fd3eb298e7eabeb01665d 581 kind=2
+module value value.wasm sha256:d15e1a9afb4ef78fa6994e773f275d9617ed5a4c5be842687b199c6835295c25 601 kind=2
 module meta meta.wasm sha256:8a904e5f0c018746b19cdd1dd87e86f799c0a26ffb6bfa5d2e63c16f5b7db500 497 kind=0
-module meta.1 meta.1.wasm sha256:c27f2a4a26aa6af90104526d542d4ccf54422d98b4aca35cdd9432f8a96e659f 762 kind=0
-module meta.2 meta.2.wasm sha256:65e4a5b64cfea1476acdafc30886f7181e6ed22d3290f144c05c29d54c723b2a 750 kind=0
-module meta.3 meta.3.wasm sha256:fee22825c85e09198b884044c1f7e7cfd52a3ee667b74e3b7ac551683fc2a4db 714 kind=0
+module meta.1 meta.1.wasm sha256:2a758d6760b957253e9d7cfb12b7eaa461b9f473253d337955feddd6d5b96daa 776 kind=0
+module meta.2 meta.2.wasm sha256:ef5592d981b29eed585546d5f3e256af5ca348273a751d576671019245744dbf 764 kind=0
+module meta.3 meta.3.wasm sha256:c392d7d2326fed91b4b03e11ba5691ecaa1f13c0f9c97b93f0df77192317e478 708 kind=0
 leaf value 0 "eve.flat.chunk/MetaVal--vs-shape"
 leaf value 1 "eve.flat.chunk/MetaVal"
 leaf value 2 "inner"
 leaf value 3 "meta-rep"
-leaf value 4 "vs.core/prog-h-type-shape!"
-leaf value 5 "vs.core/rt-def-set!"
+leaf value 4 "vs.core/rt-vec-lit"
+leaf value 5 "vs.core/prog-h-type-shape!"
+leaf value 6 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/MetaVal--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -28,9 +29,10 @@ leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01inner"
 leaf meta.1 10 "\x01meta-rep"
-leaf meta.1 11 "list"
-leaf meta.1 12 "merge"
-leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.flat.chunk/->MetaVal"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -42,9 +44,10 @@ leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01inner"
 leaf meta.2 10 "\x01meta-rep"
-leaf meta.2 11 "list"
-leaf meta.2 12 "merge"
-leaf meta.2 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 11 "vs.core/rt-vec-lit"
+leaf meta.2 12 "list"
+leaf meta.2 13 "merge"
+leaf meta.2 14 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.flat.chunk.MetaVal"
 leaf meta.3 1 "\x02:super"
 leaf meta.3 2 "\x02:interfaces"
@@ -55,5 +58,9 @@ leaf meta.3 6 "clo-ed8cf09e379d0702"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "zipmap"
 leaf meta.3 9 "vs.interop/register-class!"
+type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/MetaVal--vs-shape" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

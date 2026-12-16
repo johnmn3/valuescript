@@ -2,8 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-get
 source src/java/util/AbstractMap.vs
 span sha256:6411194e34b0b0d26df6e74b6edea6f27504527abf13fc6cf8d5cc6a0ba5857b 50
-order 1000000
-module fn fn.wasm sha256:fbfed1b2ee818cc271e636908b0b2d043c426ce3ea0637f564e328af60ba3d3b 2473 kind=1 arity=66
+module fn fn.wasm sha256:2bc057e85cff3f04e01015a991ceee8d1f528bd83144e0a5338f602ea770a6ef 2479 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -18,15 +17,20 @@ leaf fn 10 "\x02:cause"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "throw-error"
 leaf fn 13 "count"
-leaf fn 14 "quot"
-leaf fn 15 "nth"
-leaf fn 16 "first"
-leaf fn 17 "compare"
-leaf fn 18 "fn?"
-leaf fn 19 "false?"
-leaf fn 20 "vs.interop/invoke"
-leaf fn 21 "second"
-leaf fn 22 "\x02:m"
-leaf fn 23 "contains?"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "quot"
+leaf fn 16 "nth"
+leaf fn 17 "first"
+leaf fn 18 "compare"
+leaf fn 19 "fn?"
+leaf fn 20 "false?"
+leaf fn 21 "vs.interop/invoke"
+leaf fn 22 "second"
+leaf fn 23 "\x02:m"
+leaf fn 24 "contains?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t2] [:Get t0 [:key :state] [:atom t3]] [:Get t3 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t4]]]] [:Get t3 [:key :es] t2] [:Get t3 [:key :m] t5] [:Get t3 [:key :sorted] t6] [:Get t5 [:or :nil t1] t7] [:Join :long t4 t8] [:Join :long t8 t9] [:Join [:tuple [:or :nil t1] t7] :nil t12] [:Join t10 :nil t11] [:Join t11 t12 t13] [:Seqable t10 t1] [:Seqable t2 t10]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "second"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.AbstractMap/-get" ["this" "k"] [1 :any "no-axiom second"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

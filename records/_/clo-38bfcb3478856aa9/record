@@ -1,0 +1,20 @@
+vs-record 1
+name clo-38bfcb3478856aa9
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:c125a78c0e6887d2caf2d0c2834b5d0c824440045024cadf90b1f7926defba55 293
+module clo-38bfcb3478856aa9 clo-38bfcb3478856aa9.wasm sha256:25c2aca45751b5253c1522a1d36eba4394fbc5485c57890087479f567c55131c 1204 kind=1 cid=clo-38bfcb3478856aa9 capc=0 argc=1 arity=65
+leaf clo-38bfcb3478856aa9 0 "nth"
+leaf clo-38bfcb3478856aa9 1 "seq?"
+leaf clo-38bfcb3478856aa9 2 "seq-to-map-for-destructuring"
+leaf clo-38bfcb3478856aa9 3 "\x02:type-key"
+leaf clo-38bfcb3478856aa9 4 "vs.core/rt-get-door"
+leaf clo-38bfcb3478856aa9 5 "vs.core/prog--get--2"
+leaf clo-38bfcb3478856aa9 6 "\x02:type-io"
+leaf clo-38bfcb3478856aa9 7 "vs.core/num-equals"
+leaf clo-38bfcb3478856aa9 8 "\x02:reader-active?"
+leaf clo-38bfcb3478856aa9 9 "\x02:tag"
+leaf clo-38bfcb3478856aa9 10 "identity"
+leaf clo-38bfcb3478856aa9 11 "\x02:read"
+leaf clo-38bfcb3478856aa9 12 "vs.core/rt-vec-lit"
+layout value
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

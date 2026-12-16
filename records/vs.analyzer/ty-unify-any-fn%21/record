@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-unify-any-fn!
+source src/vs/analyzer.vs
+span sha256:542729402793805aa10ebddd2bb59f023be4ed3b61dcae019723a90beeb475d0 265
+module fn fn.wasm sha256:e0553fd5c4d0b083186ac655ac0740b220f80e37a5c93eef5827e7a33c813dc0 731 kind=1
+leaf fn 0 "nth"
+leaf fn 1 ":multimethod"
+leaf fn 2 "values-equal"
+leaf fn 3 ":any"
+leaf fn 4 ":call-any"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "count"
+leaf fn 7 "vs.analyzer/ty-unify!"
+inline vs.analyzer/ty-any
+type 1 [:fn [[:none :none] :nil]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-unify-any-fn!" ["an" "f"] [1 :let "res" [2 :if [3 :any "no-axiom ="] [4 :var "an"] [5 :call "vs.analyzer/ty-any" [6 :const :other]]] [7 :loop [["i" [8 :const 1]]] [9 :if [10 :any "no-axiom <"] [11 :any "op do"] [12 :const nil]]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.meter.schedule/rmw-shapes
+source src/vs/meter/schedule.vs
+span sha256:54017ce4cd659daeea00ac3160a5abcff80d1973c25bac15358a3c0b9ecf399f 212
+module value value.wasm sha256:076b908841dddab91e706c3e7177c83633640495f886c4a6ff6d91546662a13b 584 kind=2
+leaf value 0 "i32.atomic.rmw."
+leaf value 1 ""
+leaf value 2 "vs.core/rt-vec-lit"
+leaf value 3 "i64.atomic.rmw."
+leaf value 4 "i32.atomic.rmw8."
+leaf value 5 "_u"
+leaf value 6 "i32.atomic.rmw16."
+leaf value 7 "i64.atomic.rmw8."
+leaf value 8 "i64.atomic.rmw16."
+leaf value 9 "i64.atomic.rmw32."
+type 1 [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/rmw-shapes" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

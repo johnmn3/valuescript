@@ -9,5 +9,9 @@ leaf fn 2 "vs.analyzer/letfn-specs-named"
 leaf fn 3 "vs.analyzer/cljs-letfn-form"
 leaf fn 4 "vs.analyzer/vs-analyze"
 leaf fn 5 "vs.analyzer/vs-letfn-core-1"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-letfn-node"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-letfn-core" ["form" "scope" "nsc" "opts"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :call "vs.analyzer/letfn-specs-named" [7 :any "no-axiom polymorphic-nth"]] [8 :var "and__0"]]] [9 :call "vs.analyzer/vs-analyze" [10 :call "vs.analyzer/cljs-letfn-form" [11 :var "form"]] [12 :var "scope"] [13 :var "nsc"] [14 :var "opts"]] [15 :call "vs.analyzer/vs-letfn-core-1" [16 :var "form"] [17 :var "scope"] [18 :var "nsc"] [19 :var "opts"]]]]
+cost none :any 3
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

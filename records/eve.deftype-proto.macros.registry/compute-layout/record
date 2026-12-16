@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.macros.registry/compute-layout
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:9e3c7692795b96ec80b84132524c00399381ab9efcea302512e29dff7817eaff 939
-module meta meta.wasm sha256:7dc4264fc7b61e942205c2160d78f4ebd6695b950542baaf1d3f18b6fb9a952d 783 kind=0
-module fn fn.wasm sha256:9ffa390a7c1b5db0ad22a79ff4ff5bc57b89d7a2a87ec66eab357111a3195b6f 8639 kind=1 arity=65
+module meta meta.wasm sha256:d209fa8d0a4e104acd020f456281f8b581a5df85b7e376afb6088e2202c638e6 800 kind=0
+module fn fn.wasm sha256:bc68a7d4b30af4cb6c8d7bf34ad574a738d0697b6b4ecefa3fcc944eec9b0555 9110 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,9 +14,10 @@ leaf meta 6 "\x01compute-layout"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01parsed-fields"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "transient"
 leaf fn 1 "empty?"
 leaf fn 2 "persistent!"
@@ -27,31 +28,38 @@ leaf fn 6 "vs.core/num-add"
 leaf fn 7 "identity"
 leaf fn 8 "\x02:fields"
 leaf fn 9 "\x02:total-size"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "first"
-leaf fn 12 "\x02:cached?"
-leaf fn 13 "get"
-leaf fn 14 "rest"
-leaf fn 15 "\x02:offset"
-leaf fn 16 "\x02:size"
-leaf fn 17 "assoc"
-leaf fn 18 "conj!"
-leaf fn 19 "\x02:eve-type"
-leaf fn 20 "\x02:type-class"
-leaf fn 21 "identical?"
-leaf fn 22 "\x02:type-hint"
-leaf fn 23 "\x02:int8"
-leaf fn 24 "vs.core/num-equals"
-leaf fn 25 "\x02:uint8"
-leaf fn 26 "\x02:int16"
-leaf fn 27 "\x02:uint16"
-leaf fn 28 "\x02:int32"
-leaf fn 29 "\x02:uint32"
-leaf fn 30 "\x02:float32"
-leaf fn 31 "\x02:float64"
-leaf fn 32 "\x02:serialized"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "first"
+leaf fn 13 "\x02:cached?"
+leaf fn 14 "vs.core/rt-get-door"
+leaf fn 15 "vs.core/prog--get--2"
+leaf fn 16 "rest"
+leaf fn 17 "\x02:offset"
+leaf fn 18 "\x02:size"
+leaf fn 19 "assoc"
+leaf fn 20 "vs.core/rt-conj-door"
+leaf fn 21 "vs.core/prog--conj!--2"
+leaf fn 22 "\x02:eve-type"
+leaf fn 23 "\x02:type-class"
+leaf fn 24 "identical?"
+leaf fn 25 "\x02:type-hint"
+leaf fn 26 "\x02:int8"
+leaf fn 27 "vs.core/num-equals"
+leaf fn 28 "\x02:uint8"
+leaf fn 29 "\x02:int16"
+leaf fn 30 "\x02:uint16"
+leaf fn 31 "\x02:int32"
+leaf fn 32 "\x02:uint32"
+leaf fn 33 "\x02:float32"
+leaf fn 34 "\x02:float64"
+leaf fn 35 "\x02:serialized"
 inline eve.deftype-proto.macros.registry/align-offset
 inline eve.deftype-proto.macros.registry/field-alignment
 inline eve.deftype-proto.macros.registry/field-size
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get [:or :nil t1] [:key :cached?] t2] [:Get [:or :nil t1] [:key :type-class] t3] [:Get [:or :nil t1] [:key :type-hint] t4] [:Join t0 [:seq t1] t5] [:Join t5 [:seq t1] t6] [:Seqable t6 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.macros.registry/compute-layout" ["parsed-fields"] [1 :loop [["fields" [2 :var "parsed-fields"]] ["offset" [3 :const 4]] ["result" [4 :any "no-axiom clojure.core/transient"]]] [5 :if [6 :any "no-axiom empty?"] [7 :let "result'1" [8 :any "no-axiom clojure.core/persistent!"] [9 :any "no-axiom vs.core/rt-kvmap-own"]] [10 :let "f" [11 :any "no-axiom first"] [12 :if [13 :let "r__gdf704466052_0" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf704466052_0"]]] [19 :recur [20 :any "no-axiom rest"] [21 :var "offset"] [22 :let "t__tdf704466052_1" [23 :var "result"] [24 :let "x__tdf704466052_1" [25 :any "no-axiom assoc"] [26 :let "r__tdf704466052_1" [27 :any "no-axiom vs.core/rt-conj-door"] [28 :if [29 :any "no-axiom vs.core/rt-same?"] [30 :var "r__tdf704466052_1"] [31 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [32 :let "sz" [33 :if [34 :any "no-axiom clojure.core/identical?"] [35 :const 4] [36 :call "eve.deftype-proto.macros.registry/field-size" [37 :let "r__gdf704466052_3" [38 :any "no-axiom vs.core/rt-get-door"] [39 :if [40 :any "no-axiom vs.core/rt-same?"] [41 :any "no-axiom vs.core/prog--get--2"] [42 :var "r__gdf704466052_3"]]]]] [43 :let "alignment" [44 :if [45 :any "no-axiom clojure.core/identical?"] [46 :const 4] [47 :call "eve.deftype-proto.macros.registry/field-alignment" [48 :let "r__gdf704466052_5" [49 :any "no-axiom vs.core/rt-get-door"] [50 :if [51 :any "no-axiom vs.core/rt-same?"] [52 :any "no-axiom vs.core/prog--get--2"] [53 :var "r__gdf704466052_5"]]]]] [54 :let "aligned-offset" [55 :call "eve.deftype-proto.macros.registry/align-offset" [56 :var "offset"] [57 :var "alignment"]] [58 :recur [59 :any "no-axiom rest"] [60 :op "+" ["raw" "raw"] [61 :var "aligned-offset"] [62 :var "sz"]] [63 :let "t__tdf704466052_6" [64 :var "result"] [65 :let "x__tdf704466052_6" [66 :any "no-axiom assoc"] [67 :let "r__tdf704466052_6" [68 :any "no-axiom vs.core/rt-conj-door"] [69 :if [70 :any "no-axiom vs.core/rt-same?"] [71 :var "r__tdf704466052_6"] [72 :any "no-axiom vs.core/prog--conj!--2"]]]]]]]]]]]]]]
+cost none :any 4
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-boxed-read
 source src/vs/jit_wasm.vs
 span sha256:7e28d9c0a6dff3b93f6218946339dca2b4019a12355cacbcca5ddd0b6f307577 1384
-module fn fn.wasm sha256:e4132302c9615d69645218c04a50ddac20a0ea524642b8b44e479a99ac6e885d 2014 kind=1
+module fn fn.wasm sha256:6a169d7a67768502611011172a24b1ecaac5b939db9945c96db6fb2647c718c8 2775 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"
@@ -24,16 +24,35 @@ leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 18 "vs.jit-wasm/wh-fi-box-i32"
 leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 20 "vs.jit.wasm-builder/local-set"
-leaf fn 21 "vs.jit-wasm/w5-emit-box-local"
-leaf fn 22 "values-equal"
-leaf fn 23 "vs.jit-wasm/-wcoff"
-leaf fn 24 "vs.jit-wasm/wu-fi-d2"
-leaf fn 25 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 21 "values-equal"
+leaf fn 22 "w5-emit-box-local (double)"
+leaf fn 23 "w5-emit-box-local (long)"
+leaf fn 24 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 25 "lookup-value"
+leaf fn 26 "deref"
+leaf fn 27 "some?"
+leaf fn 28 "^:unboxed "
+leaf fn 29 ": a scalar is boxed at "
+leaf fn 30 "str"
+leaf fn 31 "\x02:def"
+leaf fn 32 "\x02:at"
+leaf fn 33 "vs.core/rt-kvmap-own"
+leaf fn 34 "ex-info"
+leaf fn 35 "throw-error"
+leaf fn 36 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 37 "vs.jit-wasm/-wcoff"
+leaf fn 38 "vs.jit-wasm/wu-fi-d2"
+leaf fn 39 "vs.jit-wasm/w5-emit-dcall"
 inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-emit-raw-addr
 inline vs.jit-wasm/w5-emit-raw-kind2
 inline vs.jit-wasm/w5-emit-raw-test
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-raw-mem
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]] :long :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-raw-boxed-read" ["mb" "node" "env" "lw" "ik" "li"] [1 :let "ix" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 1]] [5 :let "nb" [6 :call "vs.jit-wasm/numbox-scratch" [7 :var "mb"]] [8 :any "op do"]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

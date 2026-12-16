@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/dispose!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-order 1000000
-module fn fn.wasm sha256:3753a7c2f2444c55e1090a460939a60adce0e97a903ac5ab8e8090e1b661cf63 5283 kind=1 arity=65
+order 1
+module fn fn.wasm sha256:85333a70320cfebe56c1327ac72429f17ba6bd6ddd82f7ec5a5a1ea849471a61 5572 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.list/EveList"
 leaf fn 2 "lookup-value"
@@ -18,18 +18,22 @@ leaf fn 10 "eve.list/LIST_HEAD_OFFSET"
 leaf fn 11 "number?"
 leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "vs.core/num-mul"
-leaf fn 15 "vs.core/num-add"
-leaf fn 16 "mmap/i32"
-leaf fn 17 "mmap/load-i32"
-leaf fn 18 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 19 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 20 "vs.core/num-not-equals"
-leaf fn 21 "eve.list/NODE_NEXT_OFFSET"
-leaf fn 22 "eve.slab-io/domains"
-leaf fn 23 "deref"
-leaf fn 24 "nth"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "mmap/i32"
+leaf fn 16 "mmap/load-i32"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 18 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 19 "vs.core/num-not-equals"
+leaf fn 20 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 21 "eve.slab-io/domains"
+leaf fn 22 "deref"
+leaf fn 23 "vs.core/rt-nth-door"
+leaf fn 24 "vs.core/prog--nth--2"
 leaf fn 25 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 26 "eve.deftype-proto.alloc/-sio-free!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/dispose!" ["eve-list"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :let "sio" [4 :any "no-axiom vs.core/rt-field"] [5 :let "hdr" [6 :any "no-axiom vs.core/rt-field"] [7 :let "hd" [8 :if [9 :var "hdr"] [10 :call "eve.slab-io/read-i32" [11 :var "sio"] [12 :var "hdr"] [13 :any "op var"]] [14 :const nil]] [15 :any "op do"]]]] [16 :const nil]]]
+cost none :any 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

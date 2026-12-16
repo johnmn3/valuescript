@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/shl32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:0b78139ee587f22bbeb7d2ae92c5da62756a6f7615ac9bda8bb7c28d16fff647 111
-module meta meta.wasm sha256:e8197b9b04c668d946b0119ef2ff3a39b65106477d2d741b8adcf1842cf4ff09 870 kind=0
-module fn fn.wasm sha256:ead8520f523b6b814f4a29d52f61a2a0157816e6b9d0b20f3916e186a693724d 607 kind=1 arity=66
+module meta meta.wasm sha256:ebba90429f6eacda69c6d627860586f8a872875f6c2192e8c837d51739e68912 880 kind=0
+module fn fn.wasm sha256:a4ec6b6f75a126f3e13a2af27a2a595bd357f13f6191cb1b1047206e04f22fe7 1178 kind=1 arity=66
 leaf meta 0 "eve.net.u64/shl32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,16 +17,24 @@ leaf meta 9 "x \xc2\xb7 2^n mod 2^32 for x < 2^32, 0 \xe2\x89\xa4 n < 32"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
 leaf meta 12 "\x01n"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.u64/POW2"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/num-sub"
-leaf fn 3 "nth"
-leaf fn 4 "vs.core/num-mod"
-leaf fn 5 "vs.core/num-mul"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mod t0 [:any [:no-summary "vs.core/prog--nth--2"]] t3] [:Arith :mul t3 [:any [:no-summary "vs.core/prog--nth--2"]] t2] [:Arith :sub :long t1 t4]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/shl32" ["x" "n"] [1 :op "*" ["raw" "raw"] [2 :any "no-axiom vs.core/num-mod"] [3 :let "r__gdf1724998842_1" [4 :any "no-axiom vs.core/rt-nth-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--nth--2"] [8 :var "r__gdf1724998842_1"]]]]]
+cost none :any 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

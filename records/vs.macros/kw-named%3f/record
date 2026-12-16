@@ -2,12 +2,14 @@ vs-record 1
 name vs.macros/kw-named?
 source src/vs/macros.vs
 span sha256:baf881f8c158a5a53a95d00f0961e3551421f55f9ea1d9e05768ac400bc86974 107
-module fn fn.wasm sha256:dabce4db041857c743d95eb34658173d7d66823244055c53fc9362aef53f9801 1134 kind=1
+module fn fn.wasm sha256:f77bb6806a752d9537fac54cfab0ba97057bd6cf7103323802148aa7c206880a 979 kind=1
 leaf fn 0 "name"
 leaf fn 1 "vs.macros/-strict-eq"
-leaf fn 2 "vs.core/rt-kw-text"
-leaf fn 3 "vs.core/prog--namespace--1"
+leaf fn 2 "vs.reader/keyword-ns"
 inline vs.macros/-val-eq
-inline vs.reader/keyword-ns
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/kw-named?" ["k" "nm"] [1 :let "and__0" [2 :any "no-axiom reader-keyword?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :call "vs.macros/-val-eq" [7 :any "op interop-prop"] [8 :var "nm"]] [9 :if [10 :var "and__1"] [11 :any "no-axiom nil?"] [12 :var "and__1"]]] [13 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

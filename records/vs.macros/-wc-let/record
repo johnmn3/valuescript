@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-wc-let
 source src/vs/macros.vs
 span sha256:fe1e5da09250632e9acbb494ea41d2173a3acf9306d2ebffe66a44c1a949ab52 592
-module fn fn.wasm sha256:4a0984800e4e80c3a95c1cd2583b0b5c0f24b745bf0f5d14e375ca28095d6833 3326 kind=1
+module fn fn.wasm sha256:83b763f355e7c16ece9e795641bdb064cc1cf5b240e1ffdd2f9d1a3c846f3f65 3421 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "less-than"
@@ -21,6 +21,7 @@ leaf fn 14 "vs.macros/-agg-subst"
 leaf fn 15 "vs.macros/-wc-let"
 leaf fn 16 "vs.reader-host/keyword"
 leaf fn 17 "vs.macros/-wc-norm"
+leaf fn 18 "vs.core/rt-lng-bits"
 inline vs.macros/-acc-from
 inline vs.macros/-agg-sym?
 inline vs.macros/-kw
@@ -29,5 +30,10 @@ inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec3
 inline vs.macros/-wc-sym
+type 1 [:all [t0 t1 t2] [[:Join [:or :nil t0] :nil t1] [:Join t1 :nil t2]] [:fn [[[:any [:interop "undefined"]] :long [:any [:interop "undefined"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] :string] [:or :nil t0]]]]
+typed 0 any,long,any,any,any,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-wc-let" ["bs" "i" "body" "C" "cx" "c"] [1 :if [2 :any "no-axiom <"] [3 :let "nm" [4 :call "vs.macros/-fnth" [5 :var "bs"] [6 :var "i"]] [7 :let "init" [8 :call "vs.macros/-fnth" [9 :var "bs"] [10 :any "no-axiom +"]] [11 :if [12 :if [13 :call "vs.macros/-agg-sym?" [14 :var "nm"]] [15 :any "no-axiom <"] [16 :const :other]] [17 :let "y" [18 :call "vs.macros/-wc-sym" [19 :call "vs.macros/-fnth" [20 :var "cx"] [21 :const 0]] [22 :var "c"]] [23 :let "more" [24 :call "vs.macros/-make-vector" [25 :call "vs.macros/-acc-from" [26 :var "bs"] [27 :any "no-axiom +"]]] [28 :let "rest" [29 :call "vs.macros/-agg-subst" [30 :call "vs.macros/-list3" [31 :call "vs.macros/-sym" [32 :const :other]] [33 :var "more"] [34 :var "body"]] [35 :var "nm"] [36 :var "y"]] [37 :let "r" [38 :call "vs.macros/-wc-let" [39 :call "vs.macros/-fnth" [40 :var "rest"] [41 :const 1]] [42 :const 0] [43 :call "vs.macros/-fnth" [44 :var "rest"] [45 :const 2]] [46 :var "C"] [47 :var "cx"] [48 :any "no-axiom +"]] [49 :if [50 :any "no-axiom nil?"] [51 :const nil] [52 :call "vs.macros/-wc-norm" [53 :var "init"] [54 :call "vs.macros/-vec3" [55 :call "vs.macros/-kw" [56 :const :other]] [57 :var "y"] [58 :call "vs.macros/-fnth" [59 :var "r"] [60 :const 0]]] [61 :var "cx"] [62 :call "vs.macros/-fnth" [63 :var "r"] [64 :const 1]]]]]]]] [65 :const nil]]]] [66 :call "vs.macros/-wc-norm" [67 :var "body"] [68 :var "C"] [69 :var "cx"] [70 :var "c"]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

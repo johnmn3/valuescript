@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/fold-rids
 source vendor/eve/src/eve/jlog.cljc
 span sha256:a93213a3dff13ef92d3b0948a46da1e1b39bea140e17a3f06ff790c7f241f518 443
-module meta meta.wasm sha256:5d0432fbcc034c80a26c74dc96b58b5d3b781ed1913fd404921ae8ad19fb6469 948 kind=0
-module fn fn.wasm sha256:353fca0285130cf01cf41bed5da2aff89d389f057deedb1564fed8ea69fb6ca7 820 kind=1 arity=66
+module meta meta.wasm sha256:9615772e352e5045d68642f6b05f56950712df74f3e5727f5d816185797be117 957 kind=0
+module fn fn.wasm sha256:7b44fbed8505aafc1fdc15beced6d47de25e3116276319dd4c1fc76a2e326102 820 kind=1 arity=66
 leaf meta 0 "eve.jlog/fold-rids"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,15 +17,20 @@ leaf meta 9 "{client seq}: ANCHOR's request-id table with the request ids of REC
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01anchor"
 leaf meta 12 "\x01recs"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/anchor-rids"
 leaf fn 1 "vs.core/prog-h-lin-asis?"
-leaf fn 2 "clo-90d576f656f39e8e"
+leaf fn 2 "clo-9fa93a143a1d27ed"
 leaf fn 3 "reduce"
-leaf fn 4 "clo-6bb55dbca1ad31df"
+leaf fn 4 "clo-cd7a5331b199f2cf"
 leaf fn 5 "vs.core/prog-h-lin-seal"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :body] [:or :nil t5]] [:Get t2 [:key :body] t3] [:Get t2 [:key :kind] t4] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:arity "into" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/fold-rids" ["anchor" "recs"] [1 :let "i--vs-lin" [2 :call "eve.jlog/anchor-rids" [3 :var "anchor"]] [4 :let "c--vs-lin" [5 :var "recs"] [6 :if [7 :any "no-axiom vs.core/prog-h-lin-asis?"] [8 :any "no-axiom reduce"] [9 :any "no-axiom vs.core/prog-h-lin-seal"]]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

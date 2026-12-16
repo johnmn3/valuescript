@@ -2,9 +2,12 @@ vs-record 1
 name java.lang.Character/upper-case-cp?
 source src/java/lang/Character.vs
 span sha256:2fb86603817a3bae3798e604565c84ed30d94eb04711deb1c3ca8c48ad3709ea 47
-order 1000000
 module fn fn.wasm sha256:98459ebbef32188bd3b3edddd824d0699a41374b5e93f3e7b70752a4c9bb2837 485 kind=1 arity=65
 leaf fn 0 "java.lang.Character/lower-cp"
 leaf fn 1 "values-not-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51] [[:Arith :add t0 :long t1] [:Arith :rem t2 :long t3] [:Arith :sub t0 :long t2] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t14 t15] [:Join :long t16 t10] [:Join :long t17 t18] [:Join :long t19 t20] [:Join :long t20 t21] [:Join :long t22 t6] [:Join :long t4 t5] [:Join :long t6 t7] [:Join :long t8 t9] [:Join t0 t11 t31] [:Join t0 t32 t23] [:Join t0 t5 t33] [:Join t0 t7 t8] [:Join t1 t0 t26] [:Join t1 t13 t14] [:Join t1 t15 t25] [:Join t1 t23 t24] [:Join t1 t26 t27] [:Join t1 t28 t29] [:Join t1 t29 t30] [:Join t1 t30 t12] [:Join t1 t31 t32] [:Join t2 t0 t37] [:Join t2 t18 t19] [:Join t2 t21 t36] [:Join t2 t33 t34] [:Join t2 t33 t35] [:Join t2 t37 t38] [:Join t2 t39 t40] [:Join t2 t40 t41] [:Join t2 t41 t17] [:Join t2 t9 t4] [:Join t26 t25 t44] [:Join t26 t27 t42] [:Join t26 t42 t43] [:Join t26 t43 t28] [:Join t26 t44 t45] [:Join t26 t45 t46] [:Join t26 t46 t16] [:Join t37 t36 t49] [:Join t37 t38 t50] [:Join t37 t47 t48] [:Join t37 t48 t22] [:Join t37 t49 t47] [:Join t37 t50 t51] [:Join t37 t51 t39]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Character/upper-case-cp?" ["p"] [1 :any "no-axiom not="]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

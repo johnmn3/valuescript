@@ -1,0 +1,14 @@
++
+<
+conj!
+inc
+mmap/i64
+mmap/u8
+persistent!
+quot
+transient
+vs.base.region/OP_RESIDENT
+vs.base.region/check!
+vs.base.region/request!
+vs.core/rt-kvmap-own
+vs.macros/defn-core

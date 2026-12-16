@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/subtype->type-kw
 source vendor/eve/src/eve/array.cljc
 span sha256:3fd20fc5b1386ffa15d90a56cb546d7423b4b93e7195d277c4245cfc4eadfdac 232
-module meta meta.wasm sha256:f1991c632ac02b028227d7434af24d4c8feef2324beb2b5d5d324ce50d993dea 828 kind=0
-module fn fn.wasm sha256:793d9fa72c223f0e1f3a5a2193f794ffa5db6e34fdffac76245c724d1d15421b 2998 kind=1 arity=65
+module meta meta.wasm sha256:32f9e249eadc7d99792843e29895a982216c762455df7bab73aca08d76b4f3ed 842 kind=0
+module fn fn.wasm sha256:c1e201ffdefc8acafa379742a57920ce766e2d17cf63707bf8df704f2b725249 4372 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->type-kw"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,25 +16,33 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Subtype code \xe2\x86\x92 type keyword (for printing)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01code"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-int"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "\x02:uint8"
-leaf fn 3 "\x02:int8"
-leaf fn 4 "\x02:uint8-clamped"
-leaf fn 5 "\x02:int16"
-leaf fn 6 "\x02:uint16"
-leaf fn 7 "\x02:int32"
-leaf fn 8 "\x02:uint32"
-leaf fn 9 "\x02:float32"
-leaf fn 10 "\x02:float64"
-leaf fn 11 "java.lang.IllegalArgumentException"
-leaf fn 12 "No matching clause: "
-leaf fn 13 "str"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:uint8"
+leaf fn 1 "\x02:int8"
+leaf fn 2 "\x02:uint8-clamped"
+leaf fn 3 "\x02:int16"
+leaf fn 4 "\x02:uint16"
+leaf fn 5 "\x02:int32"
+leaf fn 6 "\x02:uint32"
+leaf fn 7 "\x02:float32"
+leaf fn 8 "\x02:float64"
+leaf fn 9 "java.lang.IllegalArgumentException"
+leaf fn 10 "No matching clause: "
+leaf fn 11 "vs.core/rt-str2-door-l"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/prog--str--2"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/num-int"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/rt-str2-door"
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/subtype->type-kw" ["code"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :const :other] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :const :other] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :const :other] [12 :if [13 :any "no-axiom vs.core/num-equals"] [14 :const :other] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :const :other] [18 :if [19 :any "no-axiom vs.core/num-equals"] [20 :const :other] [21 :if [22 :any "no-axiom vs.core/num-equals"] [23 :const :other] [24 :if [25 :any "no-axiom vs.core/num-equals"] [26 :const :other] [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :const :other] [30 :any "op throw"]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

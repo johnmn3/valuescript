@@ -12,5 +12,9 @@ leaf fn 5 "vs.analyzer/zh-step"
 leaf fn 6 "vs.analyzer/accumulator-4"
 leaf fn 7 "vs.analyzer/make-list"
 inline vs.analyzer/zh-l
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :boolean :nil] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-lin-reduce" ["x" "a" "kv" "locals" "ns"] [1 :if [2 :any "no-axiom ="] [3 :let "g" [4 :any "no-axiom form-nth"] [5 :let "c" [6 :any "no-axiom form-nth"] [7 :let "t2" [8 :if [9 :let "or__0" [10 :call "vs.analyzer/zh-mentions?" [11 :var "g"] [12 :var "a"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.analyzer/zh-mentions?" [17 :var "c"] [18 :var "a"]]]] [19 :const nil] [20 :call "vs.analyzer/zh-lin" [21 :any "no-axiom form-nth"] [22 :var "a"] [23 :var "locals"] [24 :var "ns"]]] [25 :if [26 :any "no-axiom nil?"] [27 :const nil] [28 :let "g2" [29 :call "vs.analyzer/zh-step" [30 :var "g"] [31 :if [32 :var "kv"] [33 :const 3] [34 :const 2]] [35 :var "locals"] [36 :var "ns"]] [37 :if [38 :any "no-axiom nil?"] [39 :const nil] [40 :call "vs.analyzer/zh-l" [41 :call "vs.analyzer/accumulator-4" [42 :any "no-axiom form-nth"] [43 :var "g2"] [44 :var "t2"] [45 :var "c"]]]]]]]]] [46 :const nil]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

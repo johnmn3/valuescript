@@ -1,0 +1,39 @@
+vs-record 1
+name clo-278ef5357706f7e2
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
+module clo-278ef5357706f7e2 clo-278ef5357706f7e2.wasm sha256:17aa2208fe3446b3d0d64c8cab166f9134833f9a8e616b895698a0121b0457ed 2688 kind=1 cid=clo-278ef5357706f7e2 capc=0 argc=1 arity=65
+leaf clo-278ef5357706f7e2 0 "\x02:name"
+leaf clo-278ef5357706f7e2 1 "vs.core/rt-get-door"
+leaf clo-278ef5357706f7e2 2 "vs.core/prog--get--2"
+leaf clo-278ef5357706f7e2 3 "symbol"
+leaf clo-278ef5357706f7e2 4 "\x02:type-class"
+leaf clo-278ef5357706f7e2 5 "\x02:primitive"
+leaf clo-278ef5357706f7e2 6 "vs.core/num-equals"
+leaf clo-278ef5357706f7e2 7 "\x02:mutability"
+leaf clo-278ef5357706f7e2 8 "\x02:volatile-mutable"
+leaf clo-278ef5357706f7e2 9 "identical?"
+leaf clo-278ef5357706f7e2 10 "\x02:mutable"
+leaf clo-278ef5357706f7e2 11 "assoc"
+leaf clo-278ef5357706f7e2 12 "\x01slab-off__"
+leaf clo-278ef5357706f7e2 13 "\x02:offset"
+leaf clo-278ef5357706f7e2 14 "eve.deftype-proto/jvm-write-fn-for-type"
+leaf clo-278ef5357706f7e2 15 "\x02:eve-type"
+leaf clo-278ef5357706f7e2 16 "\x01let"
+leaf clo-278ef5357706f7e2 17 "\x01v__eve"
+leaf clo-278ef5357706f7e2 18 "vs.core/rt-vec-lit"
+leaf clo-278ef5357706f7e2 19 "\x01if"
+leaf clo-278ef5357706f7e2 20 "\x01nil?"
+leaf clo-278ef5357706f7e2 21 "list"
+leaf clo-278ef5357706f7e2 22 "\x01eve.deftype-proto.data\x00-root-header-off"
+leaf clo-278ef5357706f7e2 23 "\x02:serialized"
+leaf clo-278ef5357706f7e2 24 "\x01eve.deftype.slab-runtime\x00slab-write-serialized!"
+leaf clo-278ef5357706f7e2 25 "\x01sio__"
+leaf clo-278ef5357706f7e2 26 "java.lang.IllegalArgumentException"
+leaf clo-278ef5357706f7e2 27 "No matching clause: "
+leaf clo-278ef5357706f7e2 28 "vs.core/rt-str2-door"
+leaf clo-278ef5357706f7e2 29 "vs.core/prog--str--2"
+leaf clo-278ef5357706f7e2 30 "vs.core/prog-h-throwable"
+leaf clo-278ef5357706f7e2 31 "throw-error"
+layout value
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

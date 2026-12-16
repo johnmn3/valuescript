@@ -1,0 +1,6 @@
+contains?
+get
+java.util.AbstractCollection/-shim?
+true?
+vs.interop/invoke
+vs.macros/defn-core

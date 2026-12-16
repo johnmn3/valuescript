@@ -1,0 +1,8 @@
+=
+nth
+vs.analyzer/ty-fire-out
+vs.analyzer/ty-out-ix
+vs.analyzer/ty-unify!
+vs.analyzer/ty-zonk
+vs.macros/defn-core
+vs.macros/or-core

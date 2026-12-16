@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/sync-jvm-slab-regions!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:8534d9694da09ec2397a3e4448f41410b02a1e57978486abe14a0aefcb42c835 1365
-module meta meta.wasm sha256:33f188e8d30c7899fc32776e9075a52d96edc9150e445435c94cd02a14b7a307 1504 kind=0
-module fn fn.wasm sha256:5bc7929f0cd7690e37f77d5d75385ed03ae7ec4a5c1cd3dbd3903c096093b001 12430 kind=1 arity=65
+module meta meta.wasm sha256:7253bd1a154fc0c435d14fde28f126af950b13a899e453560a9683052e89e3f1 1518 kind=0
+module fn fn.wasm sha256:129ee38acbd32c06e7b51dfbf7b9894f3e66870c311985e8d6887f234b430054 12313 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,32 +16,33 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Force every region the JVM slab ctx holds \xe2\x80\x94 the slab data regions,\x0a        the allocator bitmap regions and the three descriptor-column regions\x0a        (the table, the flags and the pointer columns: on an mmap domain the\x0a        last two are files of their own) \xe2\x80\x94 to durable storage\x0a        (eve.mem/sync-region!: a region that cannot force, a heap region,\x0a        answers nil). The whole-domain force: a batch journal flush,\x0a        eve.atom/sync! and every checkpoint. (H3, eve-mmap-journal-plan\x0a        \xc2\xa71.4: the flags and pointer columns were missing here, so a whole-\x0a        domain force left them in the page cache while sync-jvm-touched-\x0a        classes! forced them.)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "eve.slab-io/domains"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "nth"
-leaf fn 8 "\x02:vs-lay--1267614709"
-leaf fn 9 "vs.core/rt-slot-ref"
-leaf fn 10 "\x02:regions"
-leaf fn 11 "vs.core/rt-field"
-leaf fn 12 "alength"
-leaf fn 13 "range"
-leaf fn 14 "eve.deftype-proto.alloc/ctx-file-paths"
-leaf fn 15 "seq"
-leaf fn 16 "eve.fsync/sync-files!"
-leaf fn 17 "\x02:bitmap-regions"
-leaf fn 18 "\x02:desc-regions"
-leaf fn 19 "\x02:desc-flags-regions"
-leaf fn 20 "\x02:desc-pointer-regions"
-leaf fn 21 "vs.core/rt-kvec?"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "\x02:vs-lay--1267614709"
+leaf fn 8 "vs.core/rt-slot-ref"
+leaf fn 9 "\x02:regions"
+leaf fn 10 "vs.core/rt-field"
+leaf fn 11 "alength"
+leaf fn 12 "range"
+leaf fn 13 "eve.deftype-proto.alloc/ctx-file-paths"
+leaf fn 14 "seq"
+leaf fn 15 "eve.fsync/sync-files!"
+leaf fn 16 "\x02:bitmap-regions"
+leaf fn 17 "\x02:desc-regions"
+leaf fn 18 "\x02:desc-flags-regions"
+leaf fn 19 "\x02:desc-pointer-regions"
+leaf fn 20 "vs.core/rt-kvec?"
+leaf fn 21 "vs.core/rt-count-raw"
 leaf fn 22 "vs.core/char-count"
 leaf fn 23 "first"
 leaf fn 24 "vs.core/prog-h-vs-type"
@@ -79,7 +80,13 @@ leaf fn 55 "rest"
 leaf fn 56 "eve.mem/ISyncableRegion--vs-t--sync!"
 leaf fn 57 "vs.core/rt-ptc-call1"
 leaf fn 58 "next"
+leaf fn 59 "vs.core/num-add"
+leaf fn 60 "mmap/i32"
 inline eve.mem/sync-region!
 inline eve.slab-io/domain-ctx
+type 1 [:all [t0 t1] [[:Arith :add t0 :long t1]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/sync-jvm-slab-regions!" ["sio"] [1 :let "ctx" [2 :call "eve.slab-io/domain-ctx" [3 :var "sio"]] [4 :let "paths" [5 :call "eve.deftype-proto.alloc/ctx-file-paths" [6 :var "ctx"] [7 :any "no-axiom range"]] [8 :if [9 :any "no-axiom not"] [10 :any "op do"] [11 :const nil]]]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

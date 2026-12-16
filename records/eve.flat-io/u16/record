@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/u16
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:7cb72ef5cbdf211cf2c9d5bbd7e547ae6959c4d4da15f083a4fd2ed2a55ba0a6 68
-module meta meta.wasm sha256:ba72c4b68acebfcc8bcd9c0e77f6730af10a9db47b63ae64e64f11b40c6a9e8a 721 kind=0
-module fn fn.wasm sha256:5fef32cc3dd7434e5dd1e62cf5990357cd5cb47e04d64934d08862631ecdb05f 1560 kind=1 arity=66
+module meta meta.wasm sha256:e674a87f30271ae2b2a3ab526fb645d528d3f18466df474cedbff58b085d30ef 735 kind=0
+module fn fn.wasm sha256:4b7351a6e3d508c6b5884548b03d48637c739016ab414d76475ee3dbcb199511 1499 kind=1 arity=66
 leaf meta 0 "eve.flat-io/u16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,13 +15,18 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01c"
 leaf meta 10 "\x01i"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "binary-ubyte"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-inc"
 inline eve.flat-io/u8
+type 1 [:all [t0] [] [:fn [[t0 :long] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/u16" ["c" "i"] [1 :op "bit-or" ["raw" "raw"] [2 :call "eve.flat-io/u8" [3 :var "c"] [4 :var "i"]] [5 :any "no-axiom vs.core/num-shl"]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

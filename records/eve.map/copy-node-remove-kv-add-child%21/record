@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/copy-node-remove-kv-add-child!
 source vendor/eve/src/eve/map.cljc
 span sha256:36cf530203d642368c73e87dcce0b5f88ce49ad83597fdd25c218ce0bf615413 2502
-module meta meta.wasm sha256:cfbc6af18642146b9bb32cd84278bc746a9a52c0ee44d7c629c50f762f30dba5 1131 kind=0
-module fn fn.wasm sha256:3094cc146590ae79d967b129afa87436f54342d884123aa91bbedf3d82d89613 64801 kind=1 arity=71 rest=1
+module meta meta.wasm sha256:8a02da61d8f88ca4430a35c6b1f88c22c3910f543cdfabed4305af98556df511 1145 kind=0
+module fn fn.wasm sha256:b8ed23c9f59688ec975cc5ccb652e6a6ff806c91809f340ed967d3c8002b1176 43445 kind=1 arity=71 rest=1
 leaf meta 0 "eve.map/copy-node-remove-kv-add-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,36 +24,37 @@ leaf meta 16 "\x01new-node-bm"
 leaf meta 17 "\x01remove-idx"
 leaf meta 18 "\x01new-child-idx"
 leaf meta 19 "\x01new-child-off"
-leaf meta 20 "\x02:private"
-leaf meta 21 "zipmap"
-leaf meta 22 "list"
-leaf meta 23 "merge"
-leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf meta 20 "vs.core/rt-vec-lit"
+leaf meta 21 "\x02:private"
+leaf meta 22 "zipmap"
+leaf meta 23 "list"
+leaf meta 24 "merge"
+leaf meta 25 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.map/node-kv-total-size"
 leaf fn 2 "eve.map/NODE_HEADER_SIZE"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-sub"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "vs.core/num-mul"
-leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "=="
-leaf fn 10 "vs.core/num-long"
-leaf fn 11 "eve.deftype-proto.alloc/node-i32"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "number?"
-leaf fn 14 "eve.slab-io/domains"
-leaf fn 15 "deref"
-leaf fn 16 "mmap/i32"
-leaf fn 17 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 18 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 19 "eve.map/NODE_TYPE_BITMAP"
-leaf fn 20 "vs.core/num-bnot"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 22 "vs.core/num-lt"
-leaf fn 23 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 24 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-ulong"
+leaf fn 7 "=="
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "eve.deftype-proto.alloc/node-i32"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "number?"
+leaf fn 12 "eve.slab-io/domains"
+leaf fn 13 "deref"
+leaf fn 14 "vs.core/rt-nth-door"
+leaf fn 15 "vs.core/prog--nth--2"
+leaf fn 16 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 18 "eve.map/NODE_TYPE_BITMAP"
+leaf fn 19 "vs.core/num-bnot"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 23 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 24 "mmap/i32"
 leaf fn 25 "vs.core/num-uint"
 leaf fn 26 "mmap/store-i32!"
 leaf fn 27 "mmap/i32!"
@@ -75,5 +76,9 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t0 :long t8] [:Arith :add t8 :long t9]] [:fn [[t0 :long t1 t2 t3 t4 t5 t6 t7] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/copy-node-remove-kv-add-child!" ["sio" "src-off" "src-data-bm" "src-node-bm" "new-data-bm" "new-node-bm" "remove-idx" "new-child-idx" "new-child-off"] [1 :let "old-kv-total" [2 :call "eve.map/node-kv-total-size" [3 :var "sio"] [4 :var "src-off"] [5 :var "src-data-bm"] [6 :var "src-node-bm"]] [7 :let "vec__0" [8 :call "eve.map/kv-pos-and-size" [9 :var "sio"] [10 :var "src-off"] [11 :var "src-data-bm"] [12 :var "src-node-bm"] [13 :var "remove-idx"]] [14 :let "_" [15 :any "no-axiom clojure.core/nth"] [16 :let "removed-size" [17 :any "no-axiom clojure.core/nth"] [18 :let "new-kv-total" [19 :any "op - on a non-number"] [20 :let "new-cc" [21 :call "eve.hamt-util/popcount32" [22 :var "new-node-bm"]] [23 :let "new-dc" [24 :call "eve.hamt-util/popcount32" [25 :var "new-data-bm"]] [26 :let "old-cc" [27 :call "eve.hamt-util/popcount32" [28 :var "src-node-bm"]] [29 :let "old-dc" [30 :call "eve.hamt-util/popcount32" [31 :var "src-data-bm"]] [32 :let "nsize" [33 :op "+" ["raw" "raw" "raw" "raw"] [34 :any "op var"] [35 :op "*" ["raw" "raw"] [36 :const 4] [37 :var "new-cc"]] [38 :op "*" ["raw" "raw"] [39 :const 4] [40 :var "new-dc"]] [41 :var "new-kv-total"]] [42 :let "dst-off" [43 :call "eve.slab-io/alloc!" [44 :var "sio"] [45 :var "nsize"]] [46 :any "op do"]]]]]]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

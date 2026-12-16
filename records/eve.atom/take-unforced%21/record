@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/take-unforced!
 source vendor/eve/src/eve/atom.cljc
 span sha256:50f2e36fb2637a655c212a2ecb8c4c56db6a6add286fa25fb5445421da2b94f5 385
-module meta meta.wasm sha256:718b3bca0420e43e4b20b488a08fcefcf660c6dc2d036ff6a89869fa7d9cc2ca 1086 kind=0
-module fn fn.wasm sha256:c97fb3f438f527064e83087695a0284a10f17a4ce6e178baa5c4d57d6b8167c4 911 kind=1 arity=65
+module meta meta.wasm sha256:754a3dc9fc1356cdee762f698639f613ec3f65881bac3d9e66d00ef61d486658 1100 kind=0
+module fn fn.wasm sha256:c0799e43dbb31afcf4993ba92b00fceef594f77fe1b826444850af17db43f6a5 978 kind=1 arity=65
 leaf meta 0 "eve.atom/take-unforced!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,18 +17,24 @@ leaf meta 9 "One offset in each slab class the zero-queue flush wrote that no fo
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x02:keys"
 leaf meta 12 "\x01unforced"
-leaf meta 13 "zipmap"
-leaf meta 14 "\x02:private"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "zipmap"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:unforced"
-leaf fn 3 "get"
-leaf fn 4 "deref"
-leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "compare-and-set!"
-leaf fn 7 "vals"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "deref"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "compare-and-set!"
+leaf fn 8 "vals"
+type 1 [:all [t0 t1 t2] [[:Get t1 [:key :unforced] [:or :nil [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]]] [:Join [:map :keyword t2] t0 t1] [:Seqable t0 [:tuple :keyword t2]]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/take-unforced!" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "unforced" [9 :let "r__gdf1205080083_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1205080083_0"]]] [15 :if [16 :var "unforced"] [17 :loop [] [18 :let "u" [19 :any "no-axiom deref"] [20 :if [21 :any "no-axiom compare-and-set!"] [22 :any "no-axiom vals"] [23 :recur]]]] [24 :const nil]]]]]]
+cost none :any 5
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,10 +2,10 @@ vs-record 1
 name eve.atom/deref-deliver
 source vendor/eve/src/eve/atom.cljc
 span sha256:182e05e01f469b945c2eb50d4c283616fa58c8ad473a122eb15c7eee9d403500 902
-module meta meta.wasm sha256:3577b8458909298bf8a973b31fcac91d6ebf0fef955a16687d371cab731cb62c 1085 kind=0
+module meta meta.wasm sha256:587ad5d71c7eba8ae51595de3d6fa2218496b1e6cb7b590434e126884974c28c 1098 kind=0
 module value value.wasm sha256:66186d1e8c77a2113a667961f98b6b52e2a8e8c64ba3a575f365c5a132e3326a 517 kind=2
 module meta.1 meta.1.wasm sha256:b5834643c612f369d8839c7e36fe696c5226243003e3578b49e96ab6c8493670 696 kind=0
-module fn fn.wasm sha256:a1b0befabff6c80e18bf7fd3ed219d3620d9cc09375c6b7fea471dc511acf347 1266 kind=1 arity=64
+module fn fn.wasm sha256:b0c037257776f28087ed7bec2582e4f1629b04b4b7c256e3b6c11fdcdbf69225 1370 kind=1 arity=64
 leaf meta 0 "eve.atom/deref-deliver"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
 leaf meta 9 "The delivery fn for flat-deref, or nil when eve.flat.freeze is not\x0a   on the classpath (deref then falls back to plain-deref \xe2\x80\x94 Eve\x0a   without flat behaves exactly as before). Reached the way\x0a   transfer-fn reaches eve.flat.transfer: requiring-resolve, never a\x0a   static require."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.atom/deref-deliver"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -47,6 +48,11 @@ leaf fn 5 "identical?"
 leaf fn 6 "clo-15423b4d9df7b6b7"
 leaf fn 7 "clo-e05a8dec63968c1f"
 leaf fn 8 "try-runtime"
-leaf fn 9 "reset!"
+leaf fn 9 "vs.core/rt-reset-door"
+leaf fn 10 "vs.core/prog--reset!--2"
+type 1 [:fn [[] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/deref-deliver" [] [1 :let "h" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom fn?"] [5 :var "h"] [6 :if [7 :any "no-axiom clojure.core/identical?"] [8 :const nil] [9 :let "v" [10 :any "op try"] [11 :if [12 :var "v"] [13 :any "op do"] [14 :any "op do"]]]]]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

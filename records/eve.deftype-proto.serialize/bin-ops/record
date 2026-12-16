@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.serialize/bin-ops
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:27f8759578ada96816471da95c309fc4f7d8bcd704ec6bf404c081bd07cf650c 331
-module meta meta.wasm sha256:79087971fec20d1c3ca690f3edcebfa2522f6de4e14187670cf55593e8ef4943 944 kind=0
+module meta meta.wasm sha256:68b1b4d9a63dbba798f53ef3bc435a2e9bb59da7898f90a93cc9ee4f10043053 958 kind=0
 module fn fn.wasm sha256:6829baca8858503030e14d9a7b2aa2d64d34550c07d342a5fa7ca65a90e981ef 797 kind=1 arity=64
 leaf meta 0 "eve.deftype-proto.serialize/bin-ops"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,10 +15,11 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
 leaf meta 9 "The slot's functions (the map above) \xe2\x80\x94 what a reader below eve.bin calls in a loop, fetched once; a thrown ex-info\x0a   {:type :eve/no-bin} before eve.bin loads."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "list"
-leaf meta 12 "zipmap"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -28,5 +29,9 @@ leaf fn 5 "\x02:eve/no-bin"
 leaf fn 6 "zipmap"
 leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
+type 1 [:all [t0] [] [:fn [[] [:or :nil t0]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.serialize/bin-ops" [] [1 :let "m" [2 :any "no-axiom deref"] [3 :any "op do"]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

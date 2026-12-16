@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/fpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:e128c4c11d870a3906e5aa8324c3d9a4c8d7617ef9f24800500bd3096713aab0 108
-module meta meta.wasm sha256:3f2abfce456a6abc971c58c67dd91be7626675df2c97f85538b33f8aa5b1b9bd 845 kind=0
+module meta meta.wasm sha256:4b31434d1e5eac649ebb940dc55237edccc4b3cd659a56792c50c29847138c32 850 kind=0
 module fn fn.wasm sha256:83dbf4edd59db9a6d6034eed95bdaa398c23cacb04ff0228e3594c21108a646a 679 kind=1 arity=67
 leaf meta 0 "eve.net.ell2/fpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01modpow"
 leaf meta 12 "\x01a"
 leaf meta 13 "\x01e"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/pack25519"
 leaf fn 1 "rseq"
 leaf fn 2 "vec"
@@ -30,5 +31,9 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "eve.net.ed25519/unpack25519"
 inline eve.net.ell2/be->fe
 inline eve.net.ell2/fe->be
+type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 t3]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] t0 [:vec :long]] t1]] t2 t0] [:vec [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/fpow" ["modpow" "a" "e"] [1 :call "eve.net.ell2/be->fe" [2 :any "op call"]]]
+cost none :any 2
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

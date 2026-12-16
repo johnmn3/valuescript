@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/get-min-active-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:8765b7bd37382c64b37657e2c58738b0c8a4ee857cf78be36720784492bf1f04 71
-module meta meta.wasm sha256:d8510dd27184d02e4165f6cd1d50678efc91d1be3850105e574a4fdc8a5b6cf2 735 kind=0
-module fn fn.wasm sha256:0885a8391336ce66e9512d910c0cd3d6c8c4558d2ce36b1401ad42b82bc0654d 2701 kind=1 arity=65
+module meta meta.wasm sha256:4ca04b6df028ab62d3e09e5060544944a262b57f694093fb4a30332c25d09c50 752 kind=0
+module fn fn.wasm sha256:ca8bdeba69be89b22e756a529b672bacfb9bda16a7d73483ee4a0f37ae994802 2617 kind=1 arity=65
 leaf meta 0 "eve.atom/get-min-active-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,35 +14,40 @@ leaf meta 6 "\x01get-min-active-epoch"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01env"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
-leaf fn 1 "get"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "eve.deftype-proto.data/MAX_WORKERS"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.core/num-ge"
-leaf fn 6 "eve.deftype-proto.data/OFFSET_WS_STATUS"
-leaf fn 7 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf fn 8 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 12 "vs.core/rt-ptc-call2"
-leaf fn 13 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
-leaf fn 14 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
-leaf fn 15 "=="
-leaf fn 16 "vs.core/num-zero?"
-leaf fn 17 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
-leaf fn 18 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
-leaf fn 19 "vs.core/num-neg?"
-leaf fn 20 "System/currentTimeMillis"
-leaf fn 21 "vs.core/num-sub"
-leaf fn 22 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
-leaf fn 23 "vs.core/num-gt"
-leaf fn 24 "vs.core/num-inc"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "eve.deftype-proto.data/MAX_WORKERS"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf fn 8 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 9 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 13 "vs.core/rt-ptc-call2"
+leaf fn 14 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 15 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
+leaf fn 16 "=="
+leaf fn 17 "vs.core/num-zero?"
+leaf fn 18 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 19 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 20 "vs.core/num-neg?"
+leaf fn 21 "System/currentTimeMillis"
+leaf fn 22 "vs.core/num-sub"
+leaf fn 23 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 24 "vs.core/num-gt"
 leaf fn 25 "vs.core/num-min"
 inline eve.atom/mmap-min-safe-epoch
+type 1 [:all [t0 t1 t2 t3] [[:Arith :min t1 [:any [:open-protocol "eve.mem/IMemRegion"]] t2] [:Get t0 [:key :root-r] t3]] [:fn [[t0] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/get-min-active-epoch" ["env"] [1 :call "eve.atom/mmap-min-safe-epoch" [2 :let "r__gdf1363835541_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1363835541_0"]]]]]
+cost none :any 3
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

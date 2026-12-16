@@ -1,5 +1,4 @@
 assoc
-clojure.core/get
 clojure.core/merge
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -21,7 +20,6 @@ eve.thread.fold/swap-cost
 eve.thread.pool/pool-for
 eve.thread.pool/pool-name-of
 first
-get
 lazy-seq*
 list
 map
@@ -32,9 +30,12 @@ select-keys
 seq
 some?
 vector?
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/cond-thread-chain
 vs.macros/defn-core

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/free-owned!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:0175f15d4511fe94267d213940b38dd31f5cb91e0185809b1e2519322f9b32f4 600
-module meta meta.wasm sha256:bcefe52b3e10224ca11718b4b950fc30bbf4111720615bef7978e72ac0c2d548 1134 kind=0
-module fn fn.wasm sha256:62c560aff6b34f412d714f87bb2c4bd0fa5f7dd60b3c3cbec57d2d58b93a5f6d 5206 kind=1 arity=66
+module meta meta.wasm sha256:81fec9c8aacf72b4443438722a61cec941dac23cd5adc448d5441d58bdfb8537 1143 kind=0
+module fn fn.wasm sha256:424e4329eea8f8fdbfbacc528a9a9dc3580f48765503ba79998f6d8e1f3dec60 5305 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/free-owned!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "Free each of offs a logging sio allocated and has not freed, throug
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01offs"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.deftype-proto.alloc/LoggingSlabIO"
 leaf fn 2 "lookup-value"
@@ -33,20 +34,26 @@ leaf fn 8 "vs.core/rt-field"
 leaf fn 9 "deref"
 leaf fn 10 "\x02:log"
 leaf fn 11 "vs.core/rt-kvec?"
-leaf fn 12 "vs.core/char-count"
-leaf fn 13 "seq"
-leaf fn 14 "first"
-leaf fn 15 "vs.core/rt-lng-bits"
-leaf fn 16 "nth"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "contains?"
-leaf fn 19 "number?"
-leaf fn 20 "eve.slab-io/domains"
-leaf fn 21 "vs.core/num-add"
-leaf fn 22 "mmap/i32"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "seq"
+leaf fn 15 "first"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 18 "vs.core/prog--nth--2"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "contains?"
+leaf fn 21 "number?"
+leaf fn 22 "eve.slab-io/domains"
 leaf fn 23 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 24 "eve.deftype-proto.alloc/-sio-free!"
 leaf fn 25 "next"
+leaf fn 26 "vs.core/num-add"
+leaf fn 27 "mmap/i32"
 inline eve.slab-io/free!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t0 :long t2] [:Counted t1] [:Join [:or :nil [:seq t9]] t4 t6] [:Join t1 :nil t7] [:Join t3 :nil t4] [:Join t5 t6 [:or :nil t3]] [:Join t7 [:or :nil [:seq t8]] t5] [:Seqable t1 t8] [:Seqable t3 t9]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/free-owned!" ["sio" "offs"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :let "log" [9 :any "no-axiom vs.core/rt-field"] [10 :any "op do"]] [11 :const nil]]]
+cost none :any 3
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

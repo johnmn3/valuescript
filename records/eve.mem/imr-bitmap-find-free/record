@@ -2,8 +2,8 @@ vs-record 1
 name eve.mem/imr-bitmap-find-free
 source vendor/eve/src/eve/mem.cljc
 span sha256:d565630fb862155dece3d3b21d58e4425fab85502e48784b1cf917ef77e1c50e 761
-module meta meta.wasm sha256:58bb23298ab7af43ffd9a7634ca38d2a3154116c2cc5fc21b3a9639c0caea107 1383 kind=0
-module fn fn.wasm sha256:3823ae7cae62ee3d837c16f96800bb851564f0749712cbe2d903d31947488347 3759 kind=1 arity=68
+module meta meta.wasm sha256:3c6dc52ab947aa49d8e95d1e98c05c9bdb8523431a9d9221e6b13622f916bc27 1385 kind=0
+module fn fn.wasm sha256:f07c16cd9cbad28625b6036655e6457b0673232709b09d159d5f4799377261b7 3404 kind=1 arity=68
 leaf meta 0 "eve.mem/imr-bitmap-find-free"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,10 +19,11 @@ leaf meta 11 "\x01region"
 leaf meta 12 "\x01bm-byte-offset"
 leaf meta 13 "\x01total-bits"
 leaf meta 14 "\x01start-bit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-fc1b15b4dba1c89a"
 leaf fn 1 "eve.mem/IMemRegion--vs-t--byte-length"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -35,8 +36,11 @@ leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.core/num-bnot"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-lt"
-leaf fn 12 "vs.core/num-inc"
 inline eve.mem/bitmap-bits-in-region
 inline eve.mem/scan-free
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t1 :long t4] [:Arith :add t3 :long :long] [:Arith :min t2 t5 t3] [:Arith :mul :long t6 t7] [:Arith :quot t8 :long t6] [:Arith :sub [:any [:open-protocol "eve.mem/IMemRegion"]] t1 t8] [:Join t7 :long t5]] [:fn [[t0 t1 t2 :long] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.mem/imr-bitmap-find-free" ["region" "bm-byte-offset" "total-bits" "start-bit"] [1 :call "eve.mem/scan-free" [2 :fn []] [3 :any "no-axiom vs.core/num-min"] [4 :var "start-bit"]]]
+cost none :any 3
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

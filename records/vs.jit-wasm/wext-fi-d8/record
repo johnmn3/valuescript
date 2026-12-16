@@ -2,6 +2,17 @@ vs-record 1
 name vs.jit-wasm/wext-fi-d8
 source src/vs/jit_wasm.vs
 span sha256:3836ac761192d29a18478024e36e8b443ba1052f48a653d972aee6bc87f568b0 23
-module fn fn.wasm sha256:e4f9668a65fa1316613f85bb1e1817f7f5bac17cec69de380e4a4e81eafeb6fc 315 kind=1
+module fn fn.wasm sha256:d2c9a5081e76d2849e48d7adaba6825b792591f32b08c63818ea7a802cf4d735 337 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/wext-fi-d8" [] [1 :const 20]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,11 +2,10 @@ vs-record 1
 name java.util.Arrays/binarySearch
 source src/java/util/Arrays.vs
 span sha256:5da395e84d1573f9f14a70fda7657af31af54c0983c132a1d87588987fe54899 593
-order 1000000
 module fn fn.wasm sha256:580b13f035939f72af489de83c821731884544071abd80fbe52be396f877f5e9 526 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:591466c64ffa9d9b9f663fb1b44f66e9cddcacada6178b71a6ac6716c020aafa 545 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:ed937b54389ecead87bfbd7cfcf5ed2c2f5676037a629d861ca7fb1f57b116fc 618 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:0d80faf5967d82fbb72dcc3f8a6234cd76dee0f7ab111aa442c9dc45e55ceb5d 2364 kind=1 arity=69
+module fn.3 fn.3.wasm sha256:1e4f6717451232bd283da2daa5978d005675c6fde645d2e1b10a59e5f3f1dbbd 2322 kind=1 arity=69
 leaf fn 0 "count"
 leaf fn 1 "java.util.Arrays/binarySearch"
 leaf fn.1 0 "count"
@@ -33,5 +32,9 @@ leaf fn.3 17 "fn?"
 leaf fn.3 18 "true?"
 leaf fn.3 19 "false?"
 leaf fn.3 20 "vs.interop/invoke"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t0] [:Counted t2] [:Counted t5] [:Counted t7] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t4 t10] [:Join :long t9 t12] [:Seqable t0 t1] [:Seqable t2 t3] [:Seqable t5 t6] [:Seqable t7 t8]] [:fn [[t0 t1] [:any [:arity "-" 1]]] [[t2 t3 [:or :nil [:fn [[t3 t3] t4]]]] [:any [:arity "-" 1]]] [[t5 :string :string t6] [:any [:arity "-" 1]]] [[t7 :string :string t8 [:or :nil [:fn [[t8 t8] t9]]]] [:any [:arity "-" 1]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.Arrays/binarySearch" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

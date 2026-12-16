@@ -1,4 +1,5 @@
 <=
+=
 vs.jit-wasm/call-arg
 vs.jit-wasm/w5-emit-rung
 vs.jit-wasm/w5-emit-rung-cmp
@@ -10,3 +11,4 @@ vs.jit-wasm/w5-rung-op
 vs.jit.wasm-builder/i32-const
 vs.jit.wasm-builder/wasm-buffer-drop
 vs.macros/defn-core
+vs.macros/or-core

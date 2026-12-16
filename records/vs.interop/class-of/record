@@ -2,8 +2,7 @@ vs-record 1
 name vs.interop/class-of
 source src/vs/interop.vs
 span sha256:876144ab610828328b77e1a361f2bdfcdbda0a4e22a2b237cf6dd101e9f82794 658
-order 1000000
-module fn fn.wasm sha256:b5aa6c33cd1598ec087e448948d2a11c015ff5b73ccdb7d488beda39462dc37e 1296 kind=1 arity=65
+module fn fn.wasm sha256:de62de6228a14bd2de4e4ca638b95c9653f2abc9f75dea42090fbb19dc7bf383 1286 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "string?"
 leaf fn 2 "/"
@@ -17,5 +16,9 @@ leaf fn 9 "\x02:vs-type"
 leaf fn 10 "java.lang.Class"
 leaf fn 11 "\x02:name"
 leaf fn 12 "vs.core/rt-kvmap-own"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/prog-h-type-object"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.interop/class-of" ["x"] [1 :let "q" [2 :any "no-axiom vs.core/prog-h-vs-type"] [3 :if [4 :let "and__0" [5 :any "no-axiom string?"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :call "clojure.string/includes?" [10 :var "q"] [11 :const :other]] [12 :if [13 :var "and__1"] [14 :let "or__0" [15 :any "no-axiom <"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom vs.core/prog-h-struct?"]]] [20 :var "and__1"]]] [21 :var "and__0"]]] [22 :any "no-axiom vs.core/prog-h-type-object"] [23 :let "n" [24 :call "vs.interop/class-name-of" [25 :var "x"]] [26 :if [27 :any "no-axiom nil?"] [28 :const nil] [29 :call "vs.interop/class-for" [30 :var "n"]]]]]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

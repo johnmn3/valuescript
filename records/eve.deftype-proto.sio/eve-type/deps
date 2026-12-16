@@ -1,6 +1,5 @@
 clojure.core/apply
 clojure.core/concat
-clojure.core/get
 clojure.core/list
 clojure.core/merge
 clojure.core/seq
@@ -15,7 +14,6 @@ eve.deftype-proto.sio/jvm-transform-method-body
 eve.deftype-proto.vocab/cached?
 eve.deftype-proto.vocab/instance-field-sym
 eve.deftype-proto/parse-protocol-impls
-get
 into
 list
 map
@@ -28,9 +26,14 @@ str
 symbol
 vec
 vs.core/num-inc
+vs.core/prog--get--2
+vs.core/prog--str--2
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

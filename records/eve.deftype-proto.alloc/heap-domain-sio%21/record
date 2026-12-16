@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/heap-domain-sio!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:034949c375f6fc190bae17b173b91aacf33e9bdc49e9660a8b7ac0775757ccd8 815
-module meta meta.wasm sha256:8ec9c42f375edfdfa8f956de0a028f783643deb60e0f30bef8f262189d1354c8 1381 kind=0
-module fn fn.wasm sha256:40991a5f9b743b8c9558481f89d762b05d6ff4d77d86a4bbec15931330cfd728 1238 kind=1 arity=65
+module meta meta.wasm sha256:e68b92bf86c81707f69066eecaaa005521dca874764b23c7fe1c5ce10e0de2e1 1387 kind=0
+module fn fn.wasm sha256:2599ceeb89f58690e913203d52dc8d5e88de88911eba9756d7705a2f71d2868e 1414 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/heap-domain-sio!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,24 +21,31 @@ leaf meta 13 "\x02:as"
 leaf meta 14 "\x01capacities"
 leaf meta 15 "\x01coalesc-descriptors"
 leaf meta 16 "\x01mem-budget"
-leaf meta 17 "zipmap"
-leaf meta 18 "\x01opts"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "zipmap"
+leaf meta 19 "\x01opts"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
-leaf fn 2 "\x02:capacities"
-leaf fn 3 "vs.core/rt-kvmap-own"
-leaf fn 4 "get"
-leaf fn 5 "\x02:coalesc-descriptors"
-leaf fn 6 "\x02:mem-budget"
-leaf fn 7 "eve.deftype-proto.alloc/host-slab"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "\x02:heap-domain-sio!"
-leaf fn 11 "assoc"
-leaf fn 12 "eve.deftype-proto.alloc/make-jvm-heap-slab-ctx"
+leaf fn 2 "vs.core/rt-kvmap-own"
+leaf fn 3 "\x02:capacities"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--3"
+leaf fn 6 "\x02:coalesc-descriptors"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "\x02:mem-budget"
+leaf fn 9 "eve.deftype-proto.alloc/host-slab"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "\x02:heap-domain-sio!"
+leaf fn 13 "assoc"
+leaf fn 14 "eve.deftype-proto.alloc/make-jvm-heap-slab-ctx"
 inline eve.deftype-proto.alloc/host-op
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t1 [:key :capacities] t2] [:Get t1 [:key :coalesc-descriptors] [:or :nil t3]] [:Get t1 [:key :mem-budget] [:or :nil t4]] [:Join [:map :keyword t5] t0 t1] [:Seqable t0 [:tuple :keyword t5]]] [:fn [[t0] [:any [:arity "vs.core/num-add" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/heap-domain-sio!" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "capacities" [9 :let "c__gdf16433384_0" [10 :var "map__0'1"] [11 :let "d__gdf16433384_0" [12 :any "no-axiom vs.core/rt-kvmap-own"] [13 :let "r__gdf16433384_0" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--3"] [18 :var "r__gdf16433384_0"]]]]] [19 :let "coalesc-descriptors" [20 :let "r__gdf16433384_2" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf16433384_2"]]] [26 :let "mem-budget" [27 :let "r__gdf16433384_3" [28 :any "no-axiom vs.core/rt-get-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :any "no-axiom vs.core/prog--get--2"] [32 :var "r__gdf16433384_3"]]] [33 :let "opts" [34 :var "map__0'1"] [35 :let "if_let__0" [36 :call "eve.deftype-proto.alloc/host-op" [37 :const :other]] [38 :if [39 :var "if_let__0"] [40 :let "f" [41 :var "if_let__0"] [42 :any "op call"]] [43 :call "eve.deftype-proto.alloc/make-jvm-heap-slab-ctx" [44 :let "G__0" [45 :any "no-axiom vs.core/rt-kvmap-own"] [46 :let "G__0'1" [47 :if [48 :var "coalesc-descriptors"] [49 :any "no-axiom assoc"] [50 :var "G__0"]] [51 :if [52 :var "mem-budget"] [53 :any "no-axiom assoc"] [54 :var "G__0'1"]]]]]]]]]]]]]]
+cost none :any 5
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

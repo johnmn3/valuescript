@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/claim-next-held!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:8f7ad6df1c2b84b41676f268e15ecb8239d74be24e32ee4351e8a4572a842731 383
-module meta meta.wasm sha256:cb6e379bdf5ed52b3200b79428b4757f73eb0e16e3e466d33a7114103d15fad9 1002 kind=0
-module fn fn.wasm sha256:b62c8b30eedf6050afbda7268328da89d76c9ff9cfe5ca37ccde3dfe40475190 1512 kind=1 arity=65
+module meta meta.wasm sha256:ede0fb1e92730c87811d4042bc3084b28b98b91b194c1da91f624fb7c88c0acd 1016 kind=0
+module fn fn.wasm sha256:b928c0294c81e022243fb719e77acd29604b2554f8b74bc792e9dcce340f47c8 1851 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/claim-next-held!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,32 +16,40 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Claim the next queued entry of local cell c for this thread and hold it (on this thread's running stack) without\x0a   running it: the entry, or nil. What a thread that is about to die holds (the adoption tests)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01c"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:queue"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "seq?"
-leaf fn 4 "seq-to-map-for-destructuring"
-leaf fn 5 "\x02:h"
-leaf fn 6 "\x02:t"
-leaf fn 7 "\x02:q"
-leaf fn 8 "vs.core/num-lt"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "dissoc"
-leaf fn 11 "assoc"
-leaf fn 12 "compare-and-set!"
-leaf fn 13 "eve.thread.cell/claim!"
-leaf fn 14 "eve.thread.cell/*loop*"
-leaf fn 15 "lookup-value"
-leaf fn 16 "\x02:st"
-leaf fn 17 "update"
-leaf fn 18 "\x02:running"
-leaf fn 19 "conj"
-leaf fn 20 "swap!"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:h"
+leaf fn 7 "\x02:t"
+leaf fn 8 "\x02:q"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "dissoc"
+leaf fn 12 "assoc"
+leaf fn 13 "compare-and-set!"
+leaf fn 14 "eve.thread.cell/claim!"
+leaf fn 15 "eve.thread.cell/*loop*"
+leaf fn 16 "lookup-value"
+leaf fn 17 "\x02:st"
+leaf fn 18 "vs.core/rt-same?"
+leaf fn 19 "update"
+leaf fn 20 "\x02:running"
+leaf fn 21 "conj"
+leaf fn 22 "vs.core/rt-vec-lit"
+leaf fn 23 "swap!"
 inline eve.thread.cell/pop-q!
 inline eve.thread.cell/running-push!
+type 1 [:all [t0] [[:Get t0 [:key :queue] [:atom [:any [:arity "assoc" 5]]]]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/claim-next-held!" ["c"] [1 :loop [] [2 :let "when_let__0" [3 :call "eve.thread.cell/pop-q!" [4 :let "r__gdf569879251_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf569879251_0"]]]] [10 :if [11 :var "when_let__0"] [12 :let "e" [13 :var "when_let__0"] [14 :let "if_let__0" [15 :call "eve.thread.cell/claim!" [16 :var "e"]] [17 :if [18 :var "if_let__0"] [19 :let "token" [20 :var "if_let__0"] [21 :any "op do"]] [22 :recur]]]] [23 :const nil]]]]]
+cost none :any 5
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

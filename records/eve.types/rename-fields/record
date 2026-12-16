@@ -2,7 +2,7 @@ vs-record 1
 name eve.types/rename-fields
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:a6db289e393c21963628249c39efb41f1ce720805a13cfe8a03d89fadc353f1f 212
-module meta meta.wasm sha256:ca5484e04d72879fa315f150fb338c2d5b46c14e3e69aeab146a03ca0e40383f 953 kind=0
+module meta meta.wasm sha256:6c7e5811098afba1675092cb0dc03532276c40f4fbca34c4bb761d021245ccdc 958 kind=0
 module fn fn.wasm sha256:e45c02c9e1f99d4e604506f57a4f551aed4dbdb867949c768e0636fdb2b0c54b 526 kind=1 arity=67
 leaf meta 0 "eve.types/rename-fields"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,10 +18,15 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01_env"
 leaf meta 12 "\x01fields"
 leaf meta 13 "\x01body"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.sio/eve-renames"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:vec t1] :nil] [:tuple [:vec [:any :ambiguous]] [:any :apply-unknown]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.types/rename-fields" ["_env" "fields" "body"] [1 :call "eve.deftype-proto.sio/eve-renames" [2 :var "fields"] [3 :var "body"]]]
+cost none :callee 1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

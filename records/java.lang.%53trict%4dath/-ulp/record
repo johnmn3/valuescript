@@ -2,12 +2,15 @@ vs-record 1
 name java.lang.StrictMath/-ulp
 source src/java/lang/StrictMath.vs
 span sha256:eeb4726a69ffd7dfdc88e894bf9183733afcadaf90dfbf1999571be017bf1b4a 288
-order 1000000
 module fn fn.wasm sha256:9aeaebce3f8b740bd4eb1c679f401d78cfb53b4804a04e94fe0cf01ee7eb827e 1304 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "values-equal"
 leaf fn 2 "java.lang.StrictMath/-bexp"
 leaf fn 3 "nth"
 leaf fn 4 "java.lang.StrictMath/-pow2"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Arith :mul t10 :double t11] [:Arith :mul t12 :double t13] [:Arith :mul t14 :double t15] [:Arith :mul t16 :double t17] [:Arith :mul t18 :double t19] [:Arith :mul t2 :double t3] [:Arith :mul t20 :double t21] [:Arith :mul t22 :double t23] [:Arith :mul t24 :double t25] [:Arith :mul t24 :long t32] [:Arith :mul t26 :double t27] [:Arith :mul t28 :double t29] [:Arith :mul t30 :double t31] [:Arith :mul t4 :double t5] [:Arith :mul t6 :double t7] [:Arith :mul t8 :double t9] [:Arith :sub :long t0 t33] [:Arith :sub t34 :long :none] [:Join [:tuple :long t2] [:tuple :long t35] t37] [:Join [:tuple :long t36] t37 t38] [:Join t0 :double t1] [:Join t11 t10 t18] [:Join t13 t12 t8] [:Join t15 t14 t36] [:Join t17 t16 t14] [:Join t19 t18 t24] [:Join t21 t20 t12] [:Join t23 t22 t16] [:Join t25 t24 t28] [:Join t27 t26 t20] [:Join t29 t28 t22] [:Join t3 t2 t4] [:Join t31 t30 t26] [:Join t32 t24 t30] [:Join t33 t0 t2] [:Join t5 t4 t6] [:Join t7 t6 t10] [:Join t9 t8 t35] [:Seqable t38 t34]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.StrictMath/-ulp" ["d"] [1 :if [2 :any "no-axiom NaN?"] [3 :var "d"] [4 :if [5 :let "or__0" [6 :any "no-axiom ="] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom ="]]] [11 :const :other] [12 :let "a" [13 :call "java.lang.StrictMath/-fabs" [14 :var "d"]] [15 :if [16 :any "no-axiom <"] [17 :const :other] [18 :call "java.lang.StrictMath/-pow2" [19 :any "no-axiom -"]]]]]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

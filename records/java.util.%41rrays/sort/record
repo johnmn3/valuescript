@@ -2,9 +2,8 @@ vs-record 1
 name java.util.Arrays/sort
 source src/java/util/Arrays.vs
 span sha256:68b4d8360e010719fbe1106451b4c5849eb01c18e762b1651fdcdf364871f366 268
-order 1000000
-module fn fn.wasm sha256:93bd36da320a1dd9972ebfef096a4e6ba854efd56fe12c6f811e90e8c23956f7 2091 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:892b8de1da47dd66e16807225fd58032074c801b09a6fbe33f106b8d5b15566f 2116 kind=1 arity=66
+module fn fn.wasm sha256:4dfe2239fe1c22b807a6cfbb30b4e43d5d53856777e199ae71dcb83901d41fa3 2063 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:fe506eed84971595c46f50fee53c62b82d8bc8d5028adcfde89dbaeb66316f5d 2088 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:494b1b02bd9561e1efeb172fa1f9650ffa12edb4a20464e22a794b74a85541f4 541 kind=1 arity=67
 module fn.3 fn.3.wasm sha256:a31b2e521699d3100942058d89946e8bb01803552ac93d6578858ef6c85dbbc8 599 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
@@ -57,5 +56,9 @@ leaf fn.1 22 "aset"
 leaf fn.1 23 "next"
 leaf fn.2 0 "java.util.Arrays/-sort-array"
 leaf fn.3 0 "java.util.Arrays/-sort-array"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted [:or :nil t4]] [:Counted [:or :nil t5]] [:Join :long t10 t11] [:Join :long t3 t8] [:Join :long t7 t10] [:Join :long t8 t9] [:Seqable [:or :nil t0] t12] [:Seqable [:or :nil t1] t13] [:Seqable [:or :nil t4] t14] [:Seqable [:or :nil t5] t15]] [:fn [[[:or :nil t0]] :nil] [[[:or :nil t1] [:or :nil [:fn [[t2 t2] t3]]]] :nil] [[[:or :nil t4] :long :long] :nil] [[[:or :nil t5] :long :long [:or :nil [:fn [[t6 t6] t7]]]] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.Arrays/sort" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

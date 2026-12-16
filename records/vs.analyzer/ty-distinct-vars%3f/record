@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ty-distinct-vars?
+source src/vs/analyzer.vs
+span sha256:d53e7f8a31215e94f0aea6cd91138472bf226ba2a8315b26f585009a0acbe715 213
+module fn fn.wasm sha256:179206362ba50ec0c3ce5871132431b6d2d630926d405080004d1c63ac725a56 925 kind=1
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "vs.analyzer/ty-tv?"
+leaf fn 4 "get"
+leaf fn 5 "assoc"
+leaf fn 6 "vs.core/rt-supersede"
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1] [:Seqable t0 t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-distinct-vars?" ["ps"] [1 :loop [["i" [2 :const 0]] ["seen" [3 :any "no-axiom vs.core/rt-kvmap-own"]]] [4 :if [5 :any "no-axiom <"] [6 :let "p" [7 :any "no-axiom nth"] [8 :if [9 :if [10 :call "vs.analyzer/ty-tv?" [11 :var "p"]] [12 :any "no-axiom nil?"] [13 :const :other]] [14 :recur [15 :any "no-axiom +"] [16 :any "no-axiom assoc"]] [17 :const :other]]] [18 :const :other]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

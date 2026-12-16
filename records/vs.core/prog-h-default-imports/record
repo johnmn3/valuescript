@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-default-imports
 source src/vs/core.vs
 span sha256:41923c0f2b93cf157c1bf763a72da68d2a31ea743602682c6bc25381c5f070c1 2256
-module fn fn.wasm sha256:404d8c1cdde667bb14282582e60f9ba0c39af11352ade09def58cfad9bfe76cc 3033 kind=1
+module fn fn.wasm sha256:94d1b86f0ac0ff121b146ddd68f50df33cbe00b454b0b6523351e8fed2baa3a3 3023 kind=1
 leaf fn 0 " vs-default-imports"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -26,5 +26,9 @@ leaf fn 19 "\x02:name"
 leaf fn 20 "vs.core/rt-kvmap-own"
 leaf fn 21 "vs.core/rt-passoc"
 leaf fn 22 "vs.core/rt-var-set!"
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-map0"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-default-imports" [] [1 :let "c" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "v" [6 :any "no-axiom vs.core/rt-cs-split"] [7 :let "n" [8 :any "no-axiom vs.core/rt-vcount"] [9 :let "m" [10 :loop [["i" [11 :const 0]] ["m'1" [12 :any "no-axiom vs.core/rt-map0"]]] [13 :if [14 :any "no-axiom <"] [15 :let "s" [16 :any "no-axiom vs.core/rt-seqat"] [17 :let "k" [18 :any "no-axiom vs.core/rt-str-find-last"] [19 :let "short" [20 :if [21 :any "no-axiom vs.core/rt-nil?"] [22 :var "s"] [23 :any "no-axiom vs.core/rt-ssub"]] [24 :let "fq" [25 :if [26 :any "no-axiom vs.core/rt-nil?"] [27 :any "no-axiom vs.core/rt-scat"] [28 :var "s"]] [29 :recur [30 :any "no-axiom +"] [31 :any "no-axiom vs.core/rt-passoc"]]]]]] [32 :var "m'1"]]] [33 :any "op do"]]]] [34 :var "c"]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

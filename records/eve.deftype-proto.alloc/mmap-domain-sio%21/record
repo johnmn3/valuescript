@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/mmap-domain-sio!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:36f70d5cee41f7b70a2160c3778f3a808c25f893b3f9c669254d96ef8caf6ded 518
-module meta meta.wasm sha256:419480e9053a10569ec076144d118708620676af01a2057aaf6112a0f9175db9 1200 kind=0
-module fn fn.wasm sha256:e18ce1f4323b5eda1f73a25b8d6d6b31703803c1b70bb6ba80d362717f85a6ea 751 kind=1 arity=66
+module meta meta.wasm sha256:2a6874f31beb9dd8ef4c65ef5ff9e38e7295490406ec4a7760f92ae1fff33314 1209 kind=0
+module fn fn.wasm sha256:f84838c048350aa803d376d8d8c261d2e8108a9a54a33f1aac16b5599bc1bb19 840 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/mmap-domain-sio!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,16 +17,22 @@ leaf meta 9 "The slab I/O of the mmap domain at base-path: {base}.slab0\xe2\x80\
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01base-path"
 leaf meta 12 "\x01opts"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/host-slab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:mmap-domain-sio!"
-leaf fn 4 "get"
-leaf fn 5 "eve.deftype-proto.alloc/jvm-mmap-domain-sio!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "eve.deftype-proto.alloc/jvm-mmap-domain-sio!"
 inline eve.deftype-proto.alloc/host-op
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :add :long t1 t2] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :mul t6 :long t1] [:Arith :mul t7 :long t4] [:Arith :quot t3 :long t7] [:Get t8 [:key :capacities] t9] [:Get t8 [:key :coalesc-descriptors] t10] [:Get t8 [:key :create?] [:or :nil t11]] [:Get t8 [:key :lustre?] [:or :nil t12]] [:Get t8 [:key :mem-budget] [:or :nil t13]] [:Get t8 [:key :segment-bytes] [:or :nil t14]] [:Join [:map :keyword t17] t0 t8] [:Join t10 :long t6] [:Join t13 :long t15] [:Join t14 :long t16] [:Num t6] [:Seqable t0 [:tuple :keyword t17]]] [:fn [[:string t0] [:any [:arity "vs.core/num-add" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/mmap-domain-sio!" ["base-path" "opts"] [1 :let "if_let__0" [2 :call "eve.deftype-proto.alloc/host-op" [3 :const :other]] [4 :if [5 :var "if_let__0"] [6 :let "f" [7 :var "if_let__0"] [8 :any "op call"]] [9 :call "eve.deftype-proto.alloc/jvm-mmap-domain-sio!" [10 :var "base-path"] [11 :var "opts"]]]]]
+cost none :callee 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

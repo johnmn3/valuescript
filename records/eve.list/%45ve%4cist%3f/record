@@ -2,46 +2,18 @@ vs-record 1
 name eve.list/EveList?
 source vendor/eve/src/eve/list.cljc
 span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
-order 1000000
-module fn fn.wasm sha256:d65c604be5224544d401659f636078f97bdeb5e552b359d123e73198b64a7c34 4143 kind=1 arity=65
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "eve.list/EveList"
-leaf fn 2 "eve.deftype-proto.data/ISabpType"
-leaf fn 3 "lookup-value"
-leaf fn 4 "\x02:on-interface"
-leaf fn 5 "get"
-leaf fn 6 "isInstance"
-leaf fn 7 "vs.interop/invoke"
-leaf fn 8 "satisfies?"
-leaf fn 9 "boolean"
-leaf fn 10 "\x02:impls"
-leaf fn 11 "eve.fast-proto/answers"
-leaf fn 12 "vs.core/rt-map?"
-leaf fn 13 "\x02:vs-type"
-leaf fn 14 "vs.core/rt-var?"
-leaf fn 15 "coll?"
-leaf fn 16 "vs.core/num-double"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "aget"
-leaf fn 19 "identical?"
-leaf fn 20 "java.util.concurrent.ConcurrentHashMap"
-leaf fn 21 "vs.interop/construct"
-leaf fn 22 "put"
-leaf fn 23 "object-array"
-leaf fn 24 "vs.core/prog-h-vs-type"
-leaf fn 25 "string?"
-leaf fn 26 "/"
-leaf fn 27 "clojure.string/includes?"
-leaf fn 28 "vs.core/rt-typed-kind"
-leaf fn 29 "less-than"
-leaf fn 30 "vs.core/prog-h-struct?"
-leaf fn 31 "vs.core/prog-h-type-object"
-leaf fn 32 "vs.interop/class-name-of"
-leaf fn 33 "java.lang.Class"
-leaf fn 34 "\x02:name"
-leaf fn 35 "vs.core/rt-kvmap-own"
-leaf fn 36 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
-leaf fn 37 "vs.core/rt-ptc-call1"
-leaf fn 38 "vs.core/num-equals"
+order 1
+module fn fn.wasm sha256:359aed900071e7946b3a15838ad27f85080f61303b30a48d5c8177eb8bca9400 791 kind=1 arity=65
+leaf fn 0 "eve.list/EveList"
+leaf fn 1 "eve.deftype-proto.data/ISabpType"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.fast-proto/fast-satisfies?-impl"
+leaf fn 4 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf fn 5 "vs.core/rt-ptc-call1"
+leaf fn 6 "vs.core/num-equals"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/EveList?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

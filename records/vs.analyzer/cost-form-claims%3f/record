@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/cost-form-claims?
+source src/vs/analyzer.vs
+span sha256:5793ab086240a2e177dc78d4cb1d3bb5b46c413f4b0055b8ed8a52d3c4fbd857 327
+module fn fn.wasm sha256:78d306a3fb767953bdecabb4a0b06b844567b5fdf8a01fda7789b27e7d7594c5 1428 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/cost-claim-key?"
+leaf fn 3 "vs.analyzer/cost-form-claims?"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/cost-form-claims?" ["mf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom form-map?"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :call "vs.analyzer/cost-claim-key?" [12 :any "no-axiom form-nth"]] [13 :const :other] [14 :recur [15 :any "no-axiom +"]]] [16 :const :other]]] [17 :if [18 :any "no-axiom form-list?"] [19 :loop [["i'1" [20 :const 0]]] [21 :if [22 :any "no-axiom <"] [23 :if [24 :call "vs.analyzer/cost-form-claims?" [25 :any "no-axiom form-nth"]] [26 :const :other] [27 :recur [28 :any "no-axiom +"]]] [29 :const :other]]] [30 :const :other]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

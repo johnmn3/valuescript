@@ -3,27 +3,28 @@ name eve.thread.future/Future--vs-shape
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
 order 1
-module value value.wasm sha256:fdf29f6ee63f009814c8e207480ea03e2387eb66d56f5ace4d72888ba7f61483 557 kind=2
+module value value.wasm sha256:dfd66fb3f1a7cdb065320824c1932da07ddb18e65ed2cb2b899e03b4e54362b8 581 kind=2
 module meta meta.wasm sha256:f595c6bb6a03a4d116178502ddaed85886b05c4724068d3e06c4d0be56652c06 499 kind=0
-module meta.1 meta.1.wasm sha256:3579447ccb5c74cf6fb01d45006a13abd47a618fea0d1f5b30e3c3718e66c8d9 739 kind=0
-module meta.2 meta.2.wasm sha256:1fe2b0c163446c233e48ffb7f8343f9d15e3d5d5875c3dd70de904a16e674771 727 kind=0
+module meta.1 meta.1.wasm sha256:2a1d49391d9fd40cce8ef1a0126fd7c5e2531f488a00e9cc7d29710c5b775f04 756 kind=0
+module meta.2 meta.2.wasm sha256:154a7e7e4b49f8ad1f44c19356f202d25f36b6992578ad1c627ce45bc6889668 744 kind=0
 module meta.3 meta.3.wasm sha256:a835d852887c327563b56952080b0ed75f336c648727bf8643842f84777d21fe 565 kind=0
-module meta.4 meta.4.wasm sha256:c21c157930acbd72bcc08b9d46bf0414a7bab874dd4940d99ba2092eeaf6ecdf 864 kind=0
+module meta.4 meta.4.wasm sha256:7ff65aa011cdc7bb07f7d77145bbc91570d8e6862fdd0ea6c4a6011a08b47c94 878 kind=0
 module meta.5 meta.5.wasm sha256:eabb4fe074471ebd00b96442267d9cf49ca05b9735be736b1a92ee1f35e03f07 575 kind=0
-module meta.6 meta.6.wasm sha256:13c8c467efa9700d5b3a3a31cbc53d26b1f6ebb53d25f2c469258212228e6033 874 kind=0
-module meta.7 meta.7.wasm sha256:23501019afdc041dca84966fd9bd25b136e62d6956998484e3c0c74ec500196f 881 kind=0
-module meta.8 meta.8.wasm sha256:35606e296f472099848f00f660df24bc038ad3763da176b49d5d97c26d5300a0 876 kind=0
-module meta.9 meta.9.wasm sha256:5ae6f0cb533d5995bc2c9f1b83c102c49d1f12c3063ab593b7de8dea951f08fd 891 kind=0
+module meta.6 meta.6.wasm sha256:65ebce3588d06af009307388a0a1824fb0ec6debaa747fbfc9dce8672d5a22dd 888 kind=0
+module meta.7 meta.7.wasm sha256:ef0ae09ca2a7c187503bdcd2b72e10cd38e57c6428668b65b087381a07ead3d0 895 kind=0
+module meta.8 meta.8.wasm sha256:f5488dd1a0c4d4c32aa9cc7cd186b089cc060aa251e5c00e4bb6ce37fc378d3c 890 kind=0
+module meta.9 meta.9.wasm sha256:687cee3324f49649c60d7e2228bc24955f8ffe0afe0f8962766d843ad6cf84dd 891 kind=0
 module meta.10 meta.10.wasm sha256:0863b7e4ba5e251d3e0a1fd7c93d0e303bd41ca58d70719af35f9862a6d4defa 578 kind=0
-module meta.11 meta.11.wasm sha256:7ed9af964f0945b9c5b1575e9f3bf4853ea8d40f2f266218df8aa504d1dfcb4d 883 kind=0
+module meta.11 meta.11.wasm sha256:eb18d34429aa6d1c5c34bb26fd58676fdc23cc7ca20ff46726530826e54b8427 897 kind=0
 module meta.12 meta.12.wasm sha256:705b5f2632ef2664d8440adc965effb847172c06744963fa4d60836bfaaabcac 575 kind=0
-module meta.13 meta.13.wasm sha256:dc1ad7baf04e706bfce9dcf65e69a435279a46094a51d5bc6b4df782ad48e7bc 906 kind=0
-module meta.14 meta.14.wasm sha256:6d4098351de69347ea0792d26ca0564b628b7e261939d57948ea33c4d36068fa 1413 kind=0
+module meta.13 meta.13.wasm sha256:a84735ddaf1de1e29abf2565038a3b096f9e9c2f41e88737fa69d125e1a453e1 920 kind=0
+module meta.14 meta.14.wasm sha256:b0b1d1811ba21c0ea6214fe6c70be91c768c78185aa072eb8ad8cf5ec5c2b1c0 1435 kind=0
 leaf value 0 "eve.thread.future/Future--vs-shape"
 leaf value 1 "eve.thread.future/Future"
 leaf value 2 "e"
-leaf value 3 "vs.core/prog-h-type-shape!"
-leaf value 4 "vs.core/rt-def-set!"
+leaf value 3 "vs.core/rt-vec-lit"
+leaf value 4 "vs.core/prog-h-type-shape!"
+leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.future/Future--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -37,9 +38,10 @@ leaf meta.1 6 "\x01Future--vs-new"
 leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
 leaf meta.1 9 "\x01e"
-leaf meta.1 10 "list"
-leaf meta.1 11 "merge"
-leaf meta.1 12 "vs.core/prog-h-def-meta!"
+leaf meta.1 10 "vs.core/rt-vec-lit"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.thread.future/->Future"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -50,9 +52,10 @@ leaf meta.2 6 "\x01->Future"
 leaf meta.2 7 "vs.core/rt-kvmap-own"
 leaf meta.2 8 "\x02:arglists"
 leaf meta.2 9 "\x01e"
-leaf meta.2 10 "list"
-leaf meta.2 11 "merge"
-leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf meta.2 10 "vs.core/rt-vec-lit"
+leaf meta.2 11 "list"
+leaf meta.2 12 "merge"
+leaf meta.2 13 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.core/IDeref"
 leaf meta.3 1 "lookup-value"
 leaf meta.3 2 "eve.thread.future/Future"
@@ -67,7 +70,7 @@ leaf meta.4 5 "vs.core/rt-win-open"
 leaf meta.4 6 "vs.core/rt-win-q1"
 leaf meta.4 7 "vs.core/rt-win-q2"
 leaf meta.4 8 "eve.core/IDeref"
-leaf meta.4 9 "clo-9b7fb59806f33fd1"
+leaf meta.4 9 "clo-e6b755be82b18eb8"
 leaf meta.4 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.4 11 "-deref"
 leaf meta.4 12 "vs.core/prog-h-ptab-put!"
@@ -85,7 +88,7 @@ leaf meta.6 5 "vs.core/rt-win-open"
 leaf meta.6 6 "vs.core/rt-win-q1"
 leaf meta.6 7 "vs.core/rt-win-q2"
 leaf meta.6 8 "eve.thread.future/IFuture"
-leaf meta.6 9 "clo-f91f5b2f6cb83801"
+leaf meta.6 9 "clo-67089af9c35aee48"
 leaf meta.6 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.6 11 "-entry"
 leaf meta.6 12 "vs.core/prog-h-ptab-put!"
@@ -98,7 +101,7 @@ leaf meta.7 5 "vs.core/rt-win-open"
 leaf meta.7 6 "vs.core/rt-win-q1"
 leaf meta.7 7 "vs.core/rt-win-q2"
 leaf meta.7 8 "eve.thread.future/IFuture"
-leaf meta.7 9 "clo-35ea546a6d2df4b1"
+leaf meta.7 9 "clo-13e768c531eaf810"
 leaf meta.7 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.7 11 "-deref-within"
 leaf meta.7 12 "vs.core/prog-h-ptab-put!"
@@ -111,7 +114,7 @@ leaf meta.8 5 "vs.core/rt-win-open"
 leaf meta.8 6 "vs.core/rt-win-q1"
 leaf meta.8 7 "vs.core/rt-win-q2"
 leaf meta.8 8 "eve.thread.future/IFuture"
-leaf meta.8 9 "clo-c7e78fcd993fe139"
+leaf meta.8 9 "clo-3cff7410479f5a82"
 leaf meta.8 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.8 11 "-cancel!"
 leaf meta.8 12 "vs.core/prog-h-ptab-put!"
@@ -124,7 +127,7 @@ leaf meta.9 5 "vs.core/rt-win-open"
 leaf meta.9 6 "vs.core/rt-win-q1"
 leaf meta.9 7 "vs.core/rt-win-q2"
 leaf meta.9 8 "eve.thread.future/IFuture"
-leaf meta.9 9 "clo-7eedd3332be3a9b9"
+leaf meta.9 9 "clo-1e9bea8e013ea02c"
 leaf meta.9 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.9 11 "-deliver!"
 leaf meta.9 12 "vs.core/prog-h-ptab-put!"
@@ -142,7 +145,7 @@ leaf meta.11 5 "vs.core/rt-win-open"
 leaf meta.11 6 "vs.core/rt-win-q1"
 leaf meta.11 7 "vs.core/rt-win-q2"
 leaf meta.11 8 "eve.type-readers/ITypeFields"
-leaf meta.11 9 "clo-254e671d7efb00c5"
+leaf meta.11 9 "clo-8dddad37f6bdf7cc"
 leaf meta.11 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.11 11 "-type-fields"
 leaf meta.11 12 "vs.core/prog-h-ptab-put!"
@@ -160,7 +163,7 @@ leaf meta.13 5 "vs.core/rt-win-open"
 leaf meta.13 6 "vs.core/rt-win-q1"
 leaf meta.13 7 "vs.core/rt-win-q2"
 leaf meta.13 8 "eve.core/IPrintWithWriter"
-leaf meta.13 9 "clo-b91b9fd87e6da225"
+leaf meta.13 9 "clo-19612b4c5e566f94"
 leaf meta.13 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.13 11 "-pr-writer"
 leaf meta.13 12 "vs.core/prog-h-ptab-put!"
@@ -171,27 +174,32 @@ leaf meta.14 3 "\x02:methods"
 leaf meta.14 4 "java.lang.Object"
 leaf meta.14 5 "clojure.lang.IDeref"
 leaf meta.14 6 "clojure.lang.IPending"
-leaf meta.14 7 "-deref"
-leaf meta.14 8 "clo-771058484b5605ec"
-leaf meta.14 9 "deref"
-leaf meta.14 10 "isRealized"
-leaf meta.14 11 "clo-c6de6d2d40d4d494"
-leaf meta.14 12 "-entry"
-leaf meta.14 13 "clo-d00cbf5ba22f2b93"
-leaf meta.14 14 "-deref-within"
-leaf meta.14 15 "clo-3dbd35ef50c97492"
-leaf meta.14 16 "-cancel!"
-leaf meta.14 17 "clo-94d2c39a70f4e25e"
-leaf meta.14 18 "-deliver!"
-leaf meta.14 19 "clo-5952e070bb6a6e0d"
-leaf meta.14 20 "-type-fields"
-leaf meta.14 21 "clo-c8c1c905421b680e"
-leaf meta.14 22 "-pr-writer"
-leaf meta.14 23 "clo-b5aba4a579fe235b"
-leaf meta.14 24 "toString"
-leaf meta.14 25 "clo-b3edb6f75a7f645b"
-leaf meta.14 26 "vs.core/rt-kvmap-own"
-leaf meta.14 27 "zipmap"
-leaf meta.14 28 "vs.interop/register-class!"
+leaf meta.14 7 "vs.core/rt-vec-lit"
+leaf meta.14 8 "-deref"
+leaf meta.14 9 "clo-771058484b5605ec"
+leaf meta.14 10 "deref"
+leaf meta.14 11 "isRealized"
+leaf meta.14 12 "clo-c6de6d2d40d4d494"
+leaf meta.14 13 "-entry"
+leaf meta.14 14 "clo-d00cbf5ba22f2b93"
+leaf meta.14 15 "-deref-within"
+leaf meta.14 16 "clo-3dbd35ef50c97492"
+leaf meta.14 17 "-cancel!"
+leaf meta.14 18 "clo-94d2c39a70f4e25e"
+leaf meta.14 19 "-deliver!"
+leaf meta.14 20 "clo-5952e070bb6a6e0d"
+leaf meta.14 21 "-type-fields"
+leaf meta.14 22 "clo-c8c1c905421b680e"
+leaf meta.14 23 "-pr-writer"
+leaf meta.14 24 "clo-b5aba4a579fe235b"
+leaf meta.14 25 "toString"
+leaf meta.14 26 "clo-b3edb6f75a7f645b"
+leaf meta.14 27 "vs.core/rt-kvmap-own"
+leaf meta.14 28 "zipmap"
+leaf meta.14 29 "vs.interop/register-class!"
+type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.future/Future--vs-shape" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

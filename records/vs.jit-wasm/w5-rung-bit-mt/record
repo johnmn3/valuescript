@@ -1,20 +1,27 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-bit-mt
 source src/vs/jit_wasm.vs
-span sha256:0312e5b41fb1b94835dbce9cc063d2ba5b1a70ac2f28a3cc86cb5eaa6eac8121 149
-module fn fn.wasm sha256:c1d30c3f70ed6a91ccfd739f4ba81ae9db7feef07bc3a2c43fe8fe70c7a1fd67 1539 kind=1
+span sha256:880b3cda91d45acb07d5623fbf5d813ddfbaa82de48c9ad3dd180c3d96acfcec 172
+module fn fn.wasm sha256:8d804a3efd48d8fcd6b7ea469e97a64b49e56c54adcd739431313de5078b1869 1788 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
 leaf fn 3 "values-equal"
 leaf fn 4 "less-than"
-leaf fn 5 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 9 "reset!"
+leaf fn 5 "vs.jit-wasm/w5-env-get"
+leaf fn 6 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 10 "reset!"
 inline vs.jit-wasm/w5-f3i?
 inline vs.jit-wasm/w5-rung-bit-door-ok-n
 inline vs.jit-wasm/w5-rung-long-n
+inline vs.jit-wasm/w5-static?
+type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] :long [:or :nil t1]] :long]]]
+typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rung-bit-mt" ["node" "n" "env"] [1 :let "r" [2 :call "vs.jit-wasm/w5-rung-long-n" [3 :var "node"] [4 :var "n"] [5 :var "env"]] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.jit-wasm/w5-f3i?"] [17 :if [18 :var "and__2"] [19 :call "vs.jit-wasm/w5-rung-bit-door-ok-n" [20 :var "node"] [21 :var "n"] [22 :var "env"]] [23 :var "and__2"]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :const 242] [27 :var "r"]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

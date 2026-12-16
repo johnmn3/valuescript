@@ -1,0 +1,11 @@
+=
+clojure.core/nth
+get
+nil?
+not
+not=
+vs.cost.infer/in?
+vs.cost.infer/scalar
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

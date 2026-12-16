@@ -2,9 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-rng-mk
 source src/vs/jit_wasm.vs
 span sha256:375d524353b8771c7c51be9115807abf8a3284111d483dc93765e75d0ae1ed14 108
-module fn fn.wasm sha256:9eacb20e20fae6557d7531154a70c5d881dac1002be82ac2253dc1fd2e3438c5 792 kind=1
+module fn fn.wasm sha256:c906c17a7d5327f0adbc2f51999117fe2e2a1bc5f9b6b89ef115000fa09a278c 814 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "greater-or-equal"
+leaf fn 2 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/w5-rng-cap
+type 1 [:all [t0 t1 t2] [[:Join [:tuple t0 t1] :nil t2]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rng-mk" ["lo" "hi"] [1 :if [2 :let "and__0" [3 :any "no-axiom <="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom >="] [8 :if [9 :var "and__1"] [10 :any "no-axiom <="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :any "vector-items"] [14 :const nil]]]
+cost none :any 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

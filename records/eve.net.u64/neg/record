@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/neg
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:c7eafc44d161d202a73d14deed2aea0dff3c6ee79028bd511ef2736de9d2fde0 51
-module meta meta.wasm sha256:e2dec47bb61e0cd041967354e50f5ea27db94d850bf0c982f346fc54cf08f6fa 771 kind=0
-module fn fn.wasm sha256:77911b6a49d61790676543bf3c2d31447ede7f24263b54e7da05793ae5552c9d 976 kind=1 arity=65
+module meta meta.wasm sha256:989edef13bc77422d480d4adec52351fe8a29d55a9acc4c56ee40d0b0d665f7e 785 kind=0
+module fn fn.wasm sha256:09f3f26b87d0796a41b61122b3a0597489c7d3c661460b64503dbab3171a2390 984 kind=1 arity=65
 leaf meta 0 "eve.net.u64/neg"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "\xe2\x88\x92a mod 2^64"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.net.u64/TWO32"
 leaf fn 2 "lookup-value"
@@ -32,5 +33,9 @@ leaf fn 8 "vs.core/num-mod"
 leaf fn 9 "identity"
 inline eve.net.u64/add
 inline eve.net.u64/not*
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/neg" ["a"] [1 :call "eve.net.u64/add" [2 :call "eve.net.u64/not*" [3 :var "a"]] [4 :any "vector-items"]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

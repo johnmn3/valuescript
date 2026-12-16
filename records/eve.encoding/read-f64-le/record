@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/read-f64-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2ed4929ca536371a3f788979c37a8046fecb7fdd13e0d7abaad821f0cc4e9aac 59
-module meta meta.wasm sha256:7ef0a2eb5401e978e42be7d00dd7c085055be14bd74072765dfe0a9edbb8a43f 741 kind=0
-module fn fn.wasm sha256:a34daf04a4af7f9cb88970db89e6fa58538b838151e89d96c40abf8861e7a617 4441 kind=1 arity=66
+module meta meta.wasm sha256:fde54ccb0c184fa4faa7910f62c2a5345f4a3d0de923ffe63241feed55a093cc 755 kind=0
+module fn fn.wasm sha256:6c3ec2ce48fb1ba9b79f9763d09caf5d1c971864b53ed6cb95532d15ffbdfdfa 4392 kind=1 arity=66
 leaf meta 0 "eve.encoding/read-f64-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,24 +15,29 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01b"
 leaf meta 10 "\x01off"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "eve.encoding/CELL_BYTES"
 leaf fn 4 "mmap/reserve!"
-leaf fn 5 "reset!"
-leaf fn 6 "vs.core/rt-scope-open-mark"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "vs.core/num-double"
-leaf fn 10 "aget"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/u8!"
-leaf fn 13 "vs.core/num-inc"
+leaf fn 5 "vs.core/rt-reset-door"
+leaf fn 6 "vs.core/prog--reset!--2"
+leaf fn 7 "vs.core/rt-scope-open-mark"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-double"
+leaf fn 11 "aget"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "mmap/u8!"
 leaf fn 14 "mmap/f64"
 inline eve.encoding/bytes->cell
+type 1 [:all [t0 t1] [[:Arith :add t1 :long :long]] [:fn [[t0 t1] [:any [:no-summary "mmap/f64"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/read-f64-le" ["b" "off"] [1 :call "mmap/f64" [2 :call "eve.encoding/bytes->cell" [3 :var "b"] [4 :var "off"] [5 :const 8]]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

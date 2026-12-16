@@ -1,0 +1,23 @@
+vs-record 1
+name vs.cost.infer/lf-max
+source src/vs/cost/infer.vs
+span sha256:4fe16b9514c4478f42bf93c0d5b8663d86f9a89918249283c0b427807a381574 133
+module fn fn.wasm sha256:3a34ebcbaa58d36b2cfd4d58fd5dfb0c3c3132eda3b9c8b5adebbcf7e667b956 643 kind=1
+module clo-7cf6cab90933455d clo-7cf6cab90933455d.wasm sha256:805594b80a779348b25bd66be9bc1f77275b6a424c86d865c36eff2694d4206d 583 kind=1 cid=clo-7cf6cab90933455d capc=0 argc=2
+leaf fn 0 "clo-7cf6cab90933455d"
+leaf fn 1 "\x02:const"
+leaf fn 2 "get"
+leaf fn 3 "vs.cost.infer/r<="
+leaf fn 4 "\x02:coef"
+leaf fn 5 "vs.cost.infer/m-merge-with"
+leaf fn 6 "vs.cost.infer/lf"
+leaf clo-7cf6cab90933455d 0 "nth"
+leaf clo-7cf6cab90933455d 1 "vs.core/num-mul"
+leaf clo-7cf6cab90933455d 2 "vs.core/num-le"
+inline vs.cost.infer/r<=
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :coef] [:or :nil t2]] [:Get t0 [:key :const] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:Get t1 [:key :coef] t3] [:Get t1 [:key :const] :nil] [:Seqable t3 t4] [:Seqable t4 t5]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/lf-max" ["x" "y"] [1 :let "mx" [2 :fn []] [3 :call "vs.cost.infer/lf" [4 :any "op call"] [5 :call "vs.cost.infer/m-merge-with" [6 :var "mx"] [7 :any "no-axiom get"] [8 :any "no-axiom get"]]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

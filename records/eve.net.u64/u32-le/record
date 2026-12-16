@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/u32-le
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:158f28c5aceaeaaf7145e00016e11d7e3914694148a982baa5ef1e3ff55dab9d 104
-module meta meta.wasm sha256:9c920c8e9e06c9f9e9222bde9afc79e26fec4cadc3f17a997d31d1c85dc952ef 843 kind=0
-module fn fn.wasm sha256:b7279cb9f327911b8439d02d08d58c68497892546138d0ae8d1a859f08cacd87 1065 kind=1 arity=66
+module meta meta.wasm sha256:54b9306f49178bace51235553fb0d1d3aa232180d83ce75e47e1bab52a112a02 852 kind=0
+module fn fn.wasm sha256:1349d217cdcf47008d76f28c2daeac55da70387964d8128a552370539ac32dba 1144 kind=1 arity=66
 leaf meta 0 "eve.net.u64/u32-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,10 +17,11 @@ leaf meta 9 "the u32 of the 4 little-endian bytes at offset i of binary bs"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "\x01i"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -31,10 +32,15 @@ leaf fn 6 "zipmap"
 leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
 leaf fn 9 "\x02:ubyte"
-leaf fn 10 "get"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "vs.core/num-add"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "vs.core/prog--get--2"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/num-add"
 inline eve.net.bytes/read-u32le
+type 1 [:all [t0] [] [:fn [[t0 :none] [:any [:arity "vs.core/num-add" 4]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/u32-le" ["bs" "i"] [1 :call "eve.net.bytes/read-u32le" [2 :var "bs"] [3 :var "i"]]]
+cost none :callee 1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

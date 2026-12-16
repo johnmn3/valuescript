@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/ty-resolve-calls!
+source src/vs/analyzer.vs
+span sha256:eb519fa1957ca0304fff7a28157d8d30ff1639858956818fe7c3df18dde69b1e 193
+module fn fn.wasm sha256:8a645f392c451be579af85e9498542e22b770af4275fd628c86c9fda0a6105cc 869 kind=1
+leaf fn 0 "vs.analyzer/ty-exact-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_TYPES_EXACT"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/ty-resolve-calls-all!"
+leaf fn 9 "vs.analyzer/ty-resolve-calls-live!"
+inline vs.analyzer/ty-exact?
+type 1 [:all [t0] [[:Get t0 :nil :nil]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-resolve-calls!" ["mono"] [1 :if [2 :call "vs.analyzer/ty-exact?"] [3 :call "vs.analyzer/ty-resolve-calls-all!" [4 :var "mono"]] [5 :call "vs.analyzer/ty-resolve-calls-live!" [6 :var "mono"]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

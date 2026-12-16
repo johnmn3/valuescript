@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/ty-impl-triples
+source src/vs/analyzer.vs
+span sha256:8b386e7518b5bc2fdb04bf515969092fd2decd9c816ab0e86d8b299a4491ee29 800
+module fn fn.wasm sha256:51bebae0747a68222b70daf9601718cfb56cc514ef4fb3bd4b88643b6be2f2d0 2466 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 ""
+leaf fn 2 "js-nth"
+leaf fn 3 "/"
+leaf fn 4 "str"
+leaf fn 5 "values-equal"
+leaf fn 6 " "
+leaf fn 7 "["
+leaf fn 8 "vs.analyzer/ty-esc"
+leaf fn 9 "]"
+leaf fn 10 "vs.core/rt-scat"
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-impl-triples" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 3]] ["proto" [5 :const nil]] ["s" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom reader-symbol?"] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :any "no-axiom nil?"] [17 :any "no-axiom reader-symbol-name"] [18 :any "no-axiom str"]] [19 :var "s"]] [20 :if [21 :if [22 :any "no-axiom form-list?"] [23 :if [24 :any "no-axiom nil?"] [25 :const :other] [26 :if [27 :any "no-axiom >"] [28 :if [29 :any "no-axiom reader-symbol?"] [30 :any "no-axiom form-vector?"] [31 :const :other]] [32 :const :other]]] [33 :const :other]] [34 :recur [35 :any "no-axiom +"] [36 :var "proto"] [37 :any "no-axiom str"]] [38 :recur [39 :any "no-axiom +"] [40 :var "proto"] [41 :var "s"]]]]] [42 :any "no-axiom str"]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

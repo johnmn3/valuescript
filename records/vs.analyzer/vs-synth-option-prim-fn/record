@@ -32,5 +32,9 @@ leaf fn 25 "+"
 leaf fn 26 "vs.analyzer/accumulator-4"
 leaf fn 27 "let"
 leaf fn 28 "defn"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]]] t1]] [:fn [[:string] t2]] t3 t4 t5] t0]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-synth-option-prim-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter" "shape"] [1 :let "nparams" [2 :any "no-axiom form-count"] [3 :let "params" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "_" [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :any "op do"] [11 :const nil]]] [12 :let "inst" [13 :any "op call"] [14 :let "mem" [15 :any "op call"] [16 :let "out-ptr" [17 :any "op call"] [18 :let "u" [19 :any "op call"] [20 :let "disc" [21 :any "op call"] [22 :let "read-fn" [23 :call "vs.analyzer/vs-prim-read-fn" [24 :call "vs.analyzer/wit-inner-type" [25 :var "shape"]]] [26 :let "call-form" [27 :any "op call"] [28 :let "binds" [29 :any "op call"] [30 :let "if-form" [31 :any "op call"] [32 :let "body" [33 :any "op call"] [34 :any "op call"]]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

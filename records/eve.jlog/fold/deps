@@ -13,7 +13,6 @@ eve.jlog/get-i32
 eve.jlog/put-u32!
 eve.jlog/serial-
 first
-get
 list
 next
 vs.core/char-count
@@ -23,13 +22,16 @@ vs.core/num-le
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-pos?
+vs.core/prog--get--2
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-get-door
 vs.core/rt-klist?
 vs.core/rt-kroot?
 vs.core/rt-kvmap-own
 vs.core/rt-lix
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-seqat
 vs.core/rt-seqkind
 vs.core/rt-var-of

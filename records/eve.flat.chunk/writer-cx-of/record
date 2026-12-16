@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/writer-cx-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b1bc184e8287e8dd605587cf9b2b91770d3c4507c9617ebacc25fb843b9e05e2 454
-module meta meta.wasm sha256:636a2f43a936490c3f4ef489180b0eff422d708581b9cc3e3afbc6738f923fc4 1059 kind=0
-module fn fn.wasm sha256:ef39651fb6c7bfa40af130b4a4d4cb6fba97361fc03e6b5b90efcbd40035bd10 1648 kind=1 arity=65
+module meta meta.wasm sha256:434213354cd3c7324875ea316d685def0a793e7399effdaf13a0b5ef5050de0a 1073 kind=0
+module fn fn.wasm sha256:ed6d74f6388dba911f976f6b1ed3dcdb6c3af3b9a8315345e9be722aa6f57822 1662 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/writer-cx-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,10 +20,11 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01Ctx"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:sym"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -32,12 +33,16 @@ leaf fn 4 "vs.core/rt-field"
 leaf fn 5 "range"
 leaf fn 6 "zipmap"
 leaf fn 7 "\x02:shapes"
-leaf fn 8 "clo-adfe6f7e320e8599"
+leaf fn 8 "clo-1114848871e7d089"
 leaf fn 9 "map"
 leaf fn 10 "\x02:shape-list"
 leaf fn 11 "\x02:types"
-leaf fn 12 "clo-0f79ba4d9d8b689c"
+leaf fn 12 "clo-edc0906a8568aa5e"
 leaf fn 13 "\x02:type-list"
 leaf fn 14 "vs.core/rt-kvmap-own"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/writer-cx-of" ["ctx"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
+cost none :any 1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

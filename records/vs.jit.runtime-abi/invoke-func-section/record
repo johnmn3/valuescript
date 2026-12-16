@@ -1,8 +1,18 @@
 vs-record 1
 name vs.jit.runtime-abi/invoke-func-section
 source src/vs/jit/runtime_abi.vs
-span sha256:ba103bfefe91639331cad0e776a7eb3b058b5919c32f697bb776645f71838d05 117
-module fn fn.wasm sha256:d930377a1505194cdcf33c39cf421b943b2e0081720cc665c258f14ec4f05325 492 kind=1
-leaf fn 0 "vs.jit.wasm-builder/func-section-many"
+span sha256:03370fca0f55f37cdb9c11ab5fe3e06d75d1246c7ea41075e050e0d81a53e5ef 139
+module fn fn.wasm sha256:468eac37c27d1a5a4c7615d733e67dc59a333449eaf5b14eb9c06c4a00dd2e2b 994 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "conj"
+leaf fn 4 "vs.core/rt-supersede"
+leaf fn 5 "vs.jit.wasm-builder/func-section-many"
+inline vs.jit.runtime-abi/typed-fidx
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj t4 :long t5] [:Conj t6 t7 t8] [:Counted t3] [:Counted t9] [:Join [:tuple t1 :long :long :long :long] [:tuple t1] t9] [:Join [:tuple] t8 t6] [:Join t6 t5 t4] [:Seqable t9 t7]] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.jit.wasm-builder/func-section-many"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.runtime-abi/invoke-func-section" ["mb" "tidx" "inv" "ts"] [1 :call "vs.jit.wasm-builder/func-section-many" [2 :var "mb"] [3 :call "vs.jit.runtime-abi/typed-fidx" [4 :if [5 :var "inv"] [6 :any "vector-items"] [7 :any "vector-items"]] [8 :const 11] [9 :var "ts"]]]]
+cost none :any 6
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

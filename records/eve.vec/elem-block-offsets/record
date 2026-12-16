@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/elem-block-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
-module meta meta.wasm sha256:7ddbb5d4053028e88dda08f0fc95ebf012e02e057ddc735e7af2edd8e25064fb 891 kind=0
-module fn fn.wasm sha256:deccc9fe3d57d4b6e1a85d217004b91d92fa061ef57b1dcee7f6de96fd7b1d35 2795 kind=1 arity=65
+module meta meta.wasm sha256:8ae449535bd1038bcf76ef2aafe649f624453a0a6974f3b4df646b1deb132dc8 905 kind=0
+module fn fn.wasm sha256:441a2c87210356ac8c9ca41ac18eeeb9ba5dfa031bdd7228568e1bcd21de9f2f 1936 kind=1 arity=65
 leaf meta 0 "eve.vec/elem-block-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,10 +16,11 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The element value-block offsets of EveVector v, in order (a heap\x0a   vector of i32s): the block-level view of v."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01v"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -32,22 +33,19 @@ leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-dec"
 leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "eve.vec/SHIFT_STEP"
-leaf fn 12 "clo-936cf9db72c0ea84"
+leaf fn 12 "clo-914f3ffb5e5202b7"
 leaf fn 13 "vs.core/rt-lng-bits"
 leaf fn 14 "vector"
-leaf fn 15 "clo-fbb45a599da9dcdf"
+leaf fn 15 "clo-235544c70b52910b"
 leaf fn 16 "range"
 leaf fn 17 "reduce"
 leaf fn 18 "vs.core/num-sub"
-leaf fn 19 "vector?"
-leaf fn 20 "transient"
-leaf fn 21 "eve.vec/node-get"
-leaf fn 22 "conj!"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "persistent!"
-leaf fn 25 "conj"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.vec/tail-offset-calc
+type 1 [:all [t0] [] [:fn [[t0] [:tuple]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/elem-block-offsets" ["v"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "v"]] [4 :let "vec__0" [5 :call "eve.vec/read-vec-header" [6 :var "sio"] [7 :call "eve.deftype-proto.data/-root-header-off" [8 :var "v"]]] [9 :let "cnt" [10 :any "no-axiom clojure.core/nth"] [11 :let "shift" [12 :any "no-axiom clojure.core/nth"] [13 :let "root" [14 :any "no-axiom clojure.core/nth"] [15 :let "tail" [16 :any "no-axiom clojure.core/nth"] [17 :let "_tail-len" [18 :any "no-axiom clojure.core/nth"] [19 :let "toff" [20 :call "eve.vec/tail-offset-calc" [21 :var "cnt"]] [22 :let "words" [23 :fn []] [24 :let "trie" [25 :any "no-axiom reduce"] [26 :any "op call"]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

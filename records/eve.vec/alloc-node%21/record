@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/alloc-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:a66f851e138bcd51e9e41fe619f55dd4d5960cbeadcddd06ddca8653bc77c939 175
-module meta meta.wasm sha256:f29ee05ea13c0e24ceee38e62726082cec0777172ea451c1edf1030eb88f629b 774 kind=0
-module fn fn.wasm sha256:3aa884c50f40826c0188b55aed9e8342b47abd48803fe1722dfe614d66d536aa 5127 kind=1 arity=65
+module meta meta.wasm sha256:e464a310182be49dc5af16d24024a790caf6a247409ff09d1fcbd4da365a0dfa 792 kind=0
+module fn fn.wasm sha256:b823bef9d4e3f7bedb6e5a4ee8470f7f854553ef0165bd8e5478f308d59861cf 6542 kind=1 arity=65
 leaf meta 0 "eve.vec/alloc-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,11 +14,12 @@ leaf meta 6 "\x01alloc-node!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01sio"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/NODE_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-mul"
@@ -26,20 +27,24 @@ leaf fn 3 "number?"
 leaf fn 4 "eve.slab-io/domains"
 leaf fn 5 "deref"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "mmap/i32"
-leaf fn 9 "nth"
-leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 12 "vs.core/num-lt"
-leaf fn 13 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 14 "vs.core/num-bnot"
-leaf fn 15 "vs.core/num-uint"
-leaf fn 16 "mmap/store-i32!"
-leaf fn 17 "mmap/i32!"
-leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 19 "vs.core/num-inc"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 11 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "vs.core/num-uint"
+leaf fn 14 "mmap/store-i32!"
+leaf fn 15 "mmap/i32!"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "mmap/i32"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
+type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/alloc-node!" ["sio"] [1 :let "node-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :op "*" ["box" "box"] [5 :any "op var"] [6 :const 4]]] [7 :any "op do"]]]
+cost none :any 5
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

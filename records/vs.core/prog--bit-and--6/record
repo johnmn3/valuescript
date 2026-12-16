@@ -2,7 +2,13 @@ vs-record 1
 name vs.core/prog--bit-and--6
 source src/vs/core.vs
 span sha256:434250f0608cb0db8211b6604a22b9e75012252e7de6934201578a02f686064d 144
-module fn fn.wasm sha256:b286ae45a4bd37aecbc568f5eeaa612315ef7d791b43c42c68dc5d9b813642a1 381 kind=1
+module fn fn.wasm sha256:ee92011098083b1e5b0bedfcca2a7746a16184ad73bd2fa6ed6fa8125f04e42d 653 kind=1
 leaf fn 0 "vs.core/prog--bit-and--2"
+leaf fn 1 "vs.core/rt-lng-bits"
+type 1 [:fn [[:long :long :long :long :long :long] :long]]
+typed 0 long,long,long,long,long,long>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--bit-and--6" ["a" "b" "c" "d" "e" "f"] [1 :any "no-axiom vs.core/prog--bit-and--2"]]
+cost none :any 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

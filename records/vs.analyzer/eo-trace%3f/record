@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/eo-trace?
+source src/vs/analyzer.vs
+span sha256:ee00395258bfb9ef68918993fbc14c7470e746ec708c862f73cfc593443cabf7 159
+module fn fn.wasm sha256:b381309aa3d20b1c026a702f99ba40b24c94c70b6927a0c84f4c38713583ae4e 690 kind=1
+leaf fn 0 "vs.analyzer/eo-trace-on"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN_TRACE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+type 1 [:fn [[] :boolean]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-trace?" [] [1 :let "m" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :any "no-axiom ="] [7 :any "op do"]] [8 :any "no-axiom ="]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

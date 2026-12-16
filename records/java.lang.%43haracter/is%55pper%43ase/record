@@ -2,8 +2,7 @@ vs-record 1
 name java.lang.Character/isUpperCase
 source src/java/lang/Character.vs
 span sha256:bc99bdfcf0172977a36d82bd5b716419ce76562295f11b41fdf1ad71fcf1cd45 46
-order 1000000
-module fn fn.wasm sha256:685c1491b797ccf019b0f19a1ee94e6ee3d329ee1d01239051c8a4a802bd9583 1323 kind=1 arity=65
+module fn fn.wasm sha256:62d9d3f6bac1d4481962d22cb9fab143be3a38e76c634501cc437367c65d444e 1295 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -21,5 +20,9 @@ leaf fn 13 "str"
 leaf fn 14 "java.lang.ClassCastException"
 leaf fn 15 "java.lang.Character/lower-cp"
 leaf fn 16 "values-not-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52] [[:Arith :add t1 :long t2] [:Arith :rem t3 :long t4] [:Arith :sub t1 :long t3] [:Join :long [:or :nil t0] t5] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t14 t15] [:Join :long t16 t17] [:Join :long t18 t6] [:Join :long t19 t20] [:Join :long t21 t22] [:Join :long t22 t23] [:Join :long t24 t10] [:Join :long t5 t1] [:Join :long t6 t7] [:Join :long t8 t9] [:Join t1 t11 t12] [:Join t1 t26 t27] [:Join t1 t7 t25] [:Join t1 t9 t28] [:Join t2 t1 t29] [:Join t2 t15 t16] [:Join t2 t17 t31] [:Join t2 t25 t26] [:Join t2 t27 t32] [:Join t2 t29 t33] [:Join t2 t34 t35] [:Join t2 t35 t36] [:Join t2 t36 t14] [:Join t29 t31 t43] [:Join t29 t33 t44] [:Join t29 t43 t46] [:Join t29 t44 t45] [:Join t29 t45 t34] [:Join t29 t46 t47] [:Join t29 t47 t18] [:Join t3 t1 t30] [:Join t3 t13 t8] [:Join t3 t20 t21] [:Join t3 t23 t37] [:Join t3 t28 t38] [:Join t3 t30 t39] [:Join t3 t40 t41] [:Join t3 t41 t42] [:Join t3 t42 t19] [:Join t30 t37 t48] [:Join t30 t39 t49] [:Join t30 t48 t50] [:Join t30 t49 t52] [:Join t30 t50 t51] [:Join t30 t51 t24] [:Join t30 t52 t40]] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Character/isUpperCase" ["c"] [1 :call "java.lang.Character/upper-case-cp?" [2 :call "java.lang.Character/cp" [3 :var "c"]]]]
+cost none :callee 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

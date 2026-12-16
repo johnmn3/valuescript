@@ -12,5 +12,9 @@ leaf fn 5 "vs.jit-wasm/w5-charcode-operand?"
 leaf fn 6 "vs.wasm.backend/d-emit-charcode-operand"
 leaf fn 7 "vs.wasm.backend/d-emit-num-f64-host"
 inline vs.wasm.backend/cx-mb
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-num-f64" ["cx" "a" "env"] [1 :if [2 :call "vs.jit-wasm/w5-raw-read?" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]] [5 :var "a"] [6 :var "env"]] [7 :call "vs.wasm.backend/d-emit-raw-read" [8 :var "cx"] [9 :var "a"] [10 :var "env"] [11 :const 1]] [12 :if [13 :call "vs.jit-wasm/w5-raw-read-var?" [14 :call "vs.wasm.backend/cx-mb" [15 :var "cx"]] [16 :var "a"] [17 :var "env"]] [18 :call "vs.wasm.backend/d-emit-raw-read-var" [19 :var "cx"] [20 :var "a"] [21 :var "env"] [22 :const 1]] [23 :if [24 :call "vs.jit-wasm/w5-charcode-operand?" [25 :call "vs.wasm.backend/cx-mb" [26 :var "cx"]] [27 :var "a"] [28 :var "env"]] [29 :call "vs.wasm.backend/d-emit-charcode-operand" [30 :var "cx"] [31 :var "a"] [32 :var "env"] [33 :const 1]] [34 :call "vs.wasm.backend/d-emit-num-f64-host" [35 :var "cx"] [36 :var "a"] [37 :var "env"]]]]]]
+cost none :callee 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

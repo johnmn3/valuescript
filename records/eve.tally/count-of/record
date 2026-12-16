@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/count-of
 source vendor/eve/src/eve/tally.cljc
 span sha256:d100aa37f22bb0bb2d58dd041af80825af3b54235baa951b1b5667e583935ff7 361
-module meta meta.wasm sha256:9777eb747b9fdf68f8db1b3c1b42416e50b98c9a9954064036bc7b14271a0c0f 928 kind=0
-module fn fn.wasm sha256:c23890fd80fd74fd5dbb48fff04c1a388b18263c8797e08258e52d4552c138b5 2393 kind=1 arity=66
+module meta meta.wasm sha256:de65c5506669afde14a3aa0ae9ae909f11e49d762491ba16fa25c166c7c9758a 937 kind=0
+module fn fn.wasm sha256:a9c3d55b7458b42a58330f1f9e266e0a07fa59cdf7724afa6f8253eed5e48b19 2844 kind=1 arity=66
 leaf meta 0 "eve.tally/count-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,24 +17,31 @@ leaf meta 9 "How many hold the block at off: -1 uncounted, 0 parked (or claimed 
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01off"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/desc-row"
-leaf fn 1 "nth"
-leaf fn 2 "number?"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "mmap/load-i32"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "eve.mem/-load-i32"
-leaf fn 8 "eve.tally/F_PUB"
-leaf fn 9 "lookup-value"
-leaf fn 10 "eve.tally/CDEAD"
-leaf fn 11 "=="
-leaf fn 12 "vs.core/num-neg?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "number?"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "eve.mem/-load-i32"
+leaf fn 10 "eve.tally/F_PUB"
+leaf fn 11 "lookup-value"
+leaf fn 12 "eve.tally/CDEAD"
+leaf fn 13 "=="
+leaf fn 14 "vs.core/num-neg?"
 inline eve.tally/cnt
 inline eve.tally/flags
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "mmap/load-i32"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/count-of" ["sio" "off"] [1 :let "if_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "off"]] [5 :if [6 :var "if_let__0"] [7 :let "row" [8 :var "if_let__0"] [9 :if [10 :any "no-axiom vs.core/num-zero?"] [11 :const -1] [12 :let "c" [13 :call "eve.tally/cnt" [14 :var "row"]] [15 :if [16 :any "no-axiom =="] [17 :const 0] [18 :if [19 :any "no-axiom vs.core/num-neg?"] [20 :const 2147483647] [21 :var "c"]]]]]] [22 :const -1]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

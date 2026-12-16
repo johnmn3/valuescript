@@ -3,8 +3,8 @@ name java.lang.Class/forName
 source src/java/lang/Class.vs
 span sha256:17fc5705b994fc7134cb90574d78506e688ec74368b30e4b05275ea77e2fff96 398
 order 1000000
-module fn fn.wasm sha256:d97f979a5e6404f30361925025b2e020ae829bf6dced51e50dfb490c50a9223d 2067 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:8be5d5894cb9257432c4a58a1aea2f651f9c52a00b22711bc6f7579c3231770f 2128 kind=1 arity=67
+module fn fn.wasm sha256:5ac65894f3b59f8556b5351e96c93a29ebab04e70b32926fcde83a91fdc1e809 2029 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:949183e136bea7b8fe7fdd8abcfb92091624d05dcc4fe708224495fdd9026691 2090 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -53,5 +53,9 @@ leaf fn.1 20 "java.lang.Class"
 leaf fn.1 21 "\x02:name"
 leaf fn.1 22 "str"
 leaf fn.1 23 "java.lang.ClassNotFoundException"
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[[:or :nil :string] t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Class/forName" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

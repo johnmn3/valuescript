@@ -36,5 +36,9 @@ leaf fn 29 "throw-error"
 inline vs.core/inst-protocol
 inline vs.core/prog--keyword--1
 inline vs.core/prog-h-inst-proto?
+type 1 [:all [t0 t1] [] [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/core-proto-extend!" ["p" "tk" "mname" "f"] [1 :if [2 :any "no-axiom vs.core/prog-h-inst-proto?"] [3 :let "q" [4 :any "no-axiom vs.core/inst-protocol"] [5 :let "is" [6 :any "no-axiom vs.core/-c2-get3"] [7 :let "m" [8 :any "no-axiom vs.core/-c2-get3"] [9 :any "op do"]]]] [10 :any "op throw"]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

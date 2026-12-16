@@ -1,0 +1,13 @@
+*
++
+-
+/
+<
+=
+>=
+bit-and
+java.lang.StrictMath/-hi
+java.lang.StrictMath/-ktan-recip
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

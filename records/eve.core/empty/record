@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/empty
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:a3f5e0ec42457305919e6cd0ce683e88dec1c9fe69f35414cab1ef51d05ec480 33
-module meta meta.wasm sha256:695c29594970baba6dc3476d12e2679811eef9a01b26e6170ed20abf473fead4 703 kind=0
+module meta meta.wasm sha256:40d1e230c37e43d7571b3eddcd0a833c7e394efd6e6cb469006fc3ce6f08ef3b 720 kind=0
 module value value.wasm sha256:b18dc2c0ec0fb7eaf1977700631fbda3e91a3d0f2c1f495fc53a88758f8e40d8 506 kind=2
 module meta.1 meta.1.wasm sha256:3595554e9c4e17104cfe8011b4253c64a1989b81ce3473f1d776a2702cde6241 677 kind=0
 module fn fn.wasm sha256:e6eaa3994d85242a2abb349066e649effc013b472877bb901578f77e3905e9ba 499 kind=1 arity=65
@@ -16,9 +16,10 @@ leaf meta 6 "\x01empty"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01coll"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/empty"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "vs.core/rt-var-root"
@@ -38,5 +39,9 @@ leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/IEmptyableCollection--vs-t--empty"
 leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.core/-empty
+type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.core/IEmptyableCollection"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.core/empty" ["coll"] [1 :call "eve.core/-empty" [2 :var "coll"]]]
+cost none :callee 1
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

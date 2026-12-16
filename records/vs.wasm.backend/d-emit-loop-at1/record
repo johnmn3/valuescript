@@ -4,5 +4,9 @@ source src/vs/wasm/backend.vs
 span sha256:f96a0d65e649ae3d40e9ba1326d56abc24b5a3f3f253f60bd1cfb25e0d74889f 139
 module fn fn.wasm sha256:128e4a4d3563e00a2495d97309d048bd933043e164977b03e9fd88ec295f3a13 376 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-loop-at2"
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] [:any [:no-summary "vs.jit-wasm/w5-lb-rmt"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-loop-at1" ["cx" "node" "env" "rt"] [1 :call "vs.wasm.backend/d-emit-loop-at2" [2 :var "cx"] [3 :var "node"] [4 :var "env"] [5 :var "rt"] [6 :const -1] [7 :const -1]]]
+cost none :callee 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.toolchain.meter/remap
+source src/vs/toolchain/meter.vs
+span sha256:893c847242ebb8e1f84acc23c575bfbc4b91de722ac77211000f68029bb2485e 489
+module fn fn.wasm sha256:5521b5c2f68b7b5cf13ca97fc3db95030f81f5cdc859198d3a66244e6dd50531 1550 kind=1
+leaf fn 0 "count"
+leaf fn 1 "quot"
+leaf fn 2 "values-equal"
+leaf fn 3 "nth"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 t4 t5] [:Arith :sub t1 t3 t4] [:Counted t0] [:Join t1 t5 t2] [:Seqable t0 t3]] [:fn [[t0 t1] t2]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/remap" ["bps" "o"] [1 :let "n" [2 :any "no-axiom quot"] [3 :if [4 :let "or__0" [5 :any "no-axiom ="] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom <"]]] [10 :var "o"] [11 :loop [["lo" [12 :const 0]] ["hi" [13 :any "no-axiom -"]]] [14 :if [15 :any "no-axiom >="] [16 :any "no-axiom +"] [17 :let "mid" [18 :any "no-axiom quot"] [19 :if [20 :any "no-axiom <="] [21 :recur [22 :var "mid"] [23 :var "hi"]] [24 :recur [25 :var "lo"] [26 :any "no-axiom -"]]]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

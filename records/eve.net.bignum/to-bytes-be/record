@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/to-bytes-be
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:e76833f3561cf55fc8b586c1d976fde3b35d34e0270b55b61bb569536e81c659 496
-module meta meta.wasm sha256:dbc1ee830f3ffd3cf6f71742365825232d4ed65ba85797249e18f7d3f8060046 852 kind=0
-module fn fn.wasm sha256:f4a14ba89cd31078060988d171b71f51408b3e639bbd6b0912777428eb514b09 992 kind=1 arity=66
+module meta meta.wasm sha256:ea0c8cb0ee0de959175a0abfebddbd7cd47ce70493646df3b4559a381eed6f36 861 kind=0
+module fn fn.wasm sha256:bd3a1cddc2c5045629b04f1fdd4c266190530eb53c94fc90dae32c817b09fd30 1000 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/to-bytes-be"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,11 +17,12 @@ leaf meta 9 "the number as len big-endian bytes (len must hold it)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01v"
 leaf meta 12 "\x01len"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-6774e8255edd55ee"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-9cf309ab03412150"
 leaf fn 1 "range"
 leaf fn 2 "vec"
 leaf fn 3 "vs.core/char-count"
@@ -34,5 +35,9 @@ leaf fn 9 "\x02:len"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "ex-info"
 leaf fn 12 "throw-error"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0 :long] [:vec [:any [:no-summary "lazy-seq*"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/to-bytes-be" ["v" "len"] [1 :let "bs" [2 :any "no-axiom vec"] [3 :any "op do"]]]
+cost none :any 2
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

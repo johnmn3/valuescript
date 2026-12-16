@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/grown-buf
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3ab644d8e080abbc98bcf171d4370cd368e0703c34c34c7c4ec2c82047b0fc59 258
-module meta meta.wasm sha256:a809dd55142c6d13cf42b68a865a7b8b0411ab9f4b8f0041a7427b3a022f0e73 1016 kind=0
-module fn fn.wasm sha256:73801fec59512c1f63417ff3f8cc5c92d45bac7a80e76d7933306d69e7964b3d 3655 kind=1 arity=65
+module meta meta.wasm sha256:06b093c4c0589fcc8090bd7b2ab20875cba4397fba248b671ad76337de466080 1030 kind=0
+module fn fn.wasm sha256:7c2ca14cbc478fe8c1009ee4eff980204d11c29b723cdca4b3e83582d1d10461 4246 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/grown-buf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,10 +20,11 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01Ctx"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay--1363630886"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:vs-lay-910311519"
@@ -40,26 +41,31 @@ leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "alength"
 leaf fn 15 "vs.core/num-ulong"
-leaf fn 16 "get"
-leaf fn 17 "deref"
-leaf fn 18 "vs.core/num-add"
-leaf fn 19 "vs.core/num-gt"
-leaf fn 20 "vs.core/num-mul"
-leaf fn 21 "vs.core/num-max"
-leaf fn 22 "vs.core/rt-scope-open-mark"
-leaf fn 23 "vs.core/num-lt"
+leaf fn 16 "vs.core/rt-get-door"
+leaf fn 17 "vs.core/prog--get--2"
+leaf fn 18 "deref"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "vs.core/num-gt"
+leaf fn 21 "vs.core/num-mul"
+leaf fn 22 "vs.core/num-max"
+leaf fn 23 "vs.core/rt-scope-open-mark"
 leaf fn 24 "vs.core/num-double"
 leaf fn 25 "aget"
 leaf fn 26 "aset"
-leaf fn 27 "vs.core/num-inc"
+leaf fn 27 "vs.core/num-lt"
 leaf fn 28 "vs.core/rt-drop-own"
-leaf fn 29 "reset!"
-leaf fn 30 "binary?"
-leaf fn 31 "binary-ubyte"
-leaf fn 32 "vs.core/num-bnot"
-leaf fn 33 "vs.core/num-ubyte"
+leaf fn 29 "vs.core/rt-reset-door"
+leaf fn 30 "vs.core/prog--reset!--2"
+leaf fn 31 "binary?"
+leaf fn 32 "binary-ubyte"
+leaf fn 33 "vs.core/num-bnot"
+leaf fn 34 "vs.core/num-ubyte"
 inline eve.flat-io/buf
 inline eve.flat-io/buf-bytes
 inline eve.flat.chunk/byte-len
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/grown-buf" ["ctx"] [1 :let "old" [2 :any "no-axiom vs.core/rt-field2"] [3 :let "w" [4 :call "eve.flat-io/buf" [5 :if [6 :any "no-axiom vs.core/rt-field"] [7 :const 4] [8 :const 2]]] [9 :any "op do"]]]]
+cost none :any 2
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

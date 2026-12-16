@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/xxh3-128-words
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:eb232dc5ffb96c7e1c59d3e83eef56ad2758168642ab7646942945e605e06032 339
-module meta meta.wasm sha256:ff8c51b7237e773f3adc41f39860aedcb4da6ddbbcb3e1f617027986118b346e 822 kind=0
-module fn fn.wasm sha256:2d3ecfdb96a217ce9b35eb6ecc406cb3aa1b2c1f1631bcdc28759d6852b62541 1068 kind=1 arity=65
+module meta meta.wasm sha256:544f95fba093b499b0085370bd5f82f0daa425cfcefdf91c8e7051f382eac3ad 836 kind=0
+module fn fn.wasm sha256:d317051af10efeb335f49dd99e0f12f2becf456baf55a08a2c7b53564ae1bb81 1124 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/xxh3-128-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,18 +16,24 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "[hi lo] (each [hi32 lo32]) of the bytes"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "eve.net.xxh3/len0"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "eve.net.xxh3/len1to3"
-leaf fn 4 "eve.net.xxh3/len4to8"
-leaf fn 5 "eve.net.xxh3/len9to16"
-leaf fn 6 "eve.net.xxh3/len17to128"
-leaf fn 7 "eve.net.xxh3/len129to240"
-leaf fn 8 "eve.net.xxh3/hash-long"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "eve.net.xxh3/len0"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "eve.net.xxh3/len1to3"
+leaf fn 5 "eve.net.xxh3/len4to8"
+leaf fn 6 "eve.net.xxh3/len9to16"
+leaf fn 7 "eve.net.xxh3/len17to128"
+leaf fn 8 "eve.net.xxh3/len129to240"
+leaf fn 9 "eve.net.xxh3/hash-long"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:tuple [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] [:tuple :long :long]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.xxh3/xxh3-128-words" ["bs"] [1 :let "n" [2 :any "count-receiver"] [3 :if [4 :any "no-axiom vs.core/num-zero?"] [5 :call "eve.net.xxh3/len0"] [6 :if [7 :any "no-axiom vs.core/num-le"] [8 :call "eve.net.xxh3/len1to3" [9 :var "bs"] [10 :var "n"]] [11 :if [12 :any "no-axiom vs.core/num-le"] [13 :call "eve.net.xxh3/len4to8" [14 :var "bs"] [15 :var "n"]] [16 :if [17 :any "no-axiom vs.core/num-le"] [18 :call "eve.net.xxh3/len9to16" [19 :var "bs"] [20 :var "n"]] [21 :if [22 :any "no-axiom vs.core/num-le"] [23 :call "eve.net.xxh3/len17to128" [24 :var "bs"] [25 :var "n"]] [26 :if [27 :any "no-axiom vs.core/num-le"] [28 :call "eve.net.xxh3/len129to240" [29 :var "bs"] [30 :var "n"]] [31 :call "eve.net.xxh3/hash-long" [32 :var "bs"] [33 :var "n"]]]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

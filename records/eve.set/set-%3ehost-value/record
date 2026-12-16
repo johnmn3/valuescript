@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/set->host-value
 source vendor/eve/src/eve/set.cljc
 span sha256:498976f1a13f9164a5486ea501653dcc397a2952f9f09b8842cdfe625b50e95c 301
-module meta meta.wasm sha256:6d5bd0b4fb8f46a3d0916ceced5ec830e9b1638c69122962d8995d4c596e5319 984 kind=0
-module fn fn.wasm sha256:226dc9c2732aac3a9498c3837a46d50ddeac7aaf3c8897b8486078d48ee261b8 5912 kind=1 arity=66
+module meta meta.wasm sha256:9883d4f0aad0fa20dd9b2078e60c1e68b6cab3b52f096acd78e9acb55f1f007b 994 kind=0
+module fn fn.wasm sha256:ff4627f54070290d746592545107f76bf05799edd1a6495b8756205c4719bc26 4931 kind=1 arity=66
 leaf meta 0 "eve.set/set->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,25 +17,29 @@ leaf meta 9 "A set in eve memory as the host's own set: what a host whose types\
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01sio"
 leaf meta 12 "\x01header-off"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.set/SABSETROOT_CNT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-mul"
+leaf fn 4 "mmap/i32"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
-leaf fn 11 "clo-0ce7ec467726fef7"
-leaf fn 12 "vs.core/rt-setof-own"
-leaf fn 13 "eve.set/hamt-val-reduce"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf fn 10 "clo-0ce7ec467726fef7"
+leaf fn 11 "vs.core/rt-setof-own"
+leaf fn 12 "eve.set/hamt-val-reduce"
 inline eve.set/read-set-header
+type 1 [:fn [[:nil :long] [:any [:no-summary "vs.core/rt-setof-own"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/set->host-value" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.set/read-set-header" [3 :var "sio"] [4 :var "header-off"]] [5 :let "_cnt" [6 :any "no-axiom clojure.core/nth"] [7 :let "root-off" [8 :any "no-axiom clojure.core/nth"] [9 :call "eve.set/hamt-val-reduce" [10 :var "sio"] [11 :var "root-off"] [12 :fn []] [13 :any "no-axiom vs.core/rt-setof-own"]]]]]]
+cost none :callee 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

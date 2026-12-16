@@ -2,8 +2,7 @@ vs-record 1
 name java.io.BufferedReader/read1-buffered
 source src/java/io/BufferedReader.vs
 span sha256:8988fc4660884f565f873b3fc956fef143bdf671ee951b4dbc0e6ea7a47fad87 626
-order 1000000
-module fn fn.wasm sha256:ab9bc79aa459a06f2d1b0daa5279f36b9ea344049de952f9df9e9b3beb5697b1 2703 kind=1 arity=66
+module fn fn.wasm sha256:dada3e7ac535eb4a66dcf599794f293153f8ea12d4f6e53df259ccd4126975e2 2723 kind=1 arity=66
 leaf fn 0 "deref"
 leaf fn 1 "\x02:nx"
 leaf fn 2 "get"
@@ -14,15 +13,20 @@ leaf fn 6 "\x02:cb"
 leaf fn 7 "nth"
 leaf fn 8 "values-equal"
 leaf fn 9 "\x02:mk"
-leaf fn 10 "\x02:lim"
-leaf fn 11 "subvec"
-leaf fn 12 "\x02:cap"
-leaf fn 13 "\x02:in"
-leaf fn 14 "-readChars"
-leaf fn 15 "vs.interop/invoke"
-leaf fn 16 "into"
-leaf fn 17 "count"
-leaf fn 18 "reset!"
-leaf fn 19 "min"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "\x02:lim"
+leaf fn 12 "subvec"
+leaf fn 13 "\x02:cap"
+leaf fn 14 "\x02:in"
+leaf fn 15 "-readChars"
+leaf fn 16 "vs.interop/invoke"
+leaf fn 17 "into"
+leaf fn 18 "count"
+leaf fn 19 "reset!"
+leaf fn 20 "min"
+type 1 [:all [t0 t1] [[:Arith :add :long t1 :long] [:Arith :min t0 [:any [:arity "assoc" 5]] t1]] [:fn [[[:atom [:any [:arity "assoc" 5]]] t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.io.BufferedReader/read1-buffered" ["st" "len"] [1 :let "s" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom >="] [5 :const nil] [6 :let "s'1" [7 :if [8 :any "no-axiom get"] [9 :let "s'2" [10 :any "no-axiom assoc"] [11 :if [12 :any "no-axiom ="] [13 :let "s'3" [14 :any "no-axiom assoc"] [15 :if [16 :any "no-axiom >="] [17 :call "java.io.BufferedReader/fill" [18 :var "s'3"]] [19 :var "s'3"]]] [20 :var "s'2"]]] [21 :var "s"]] [22 :if [23 :any "no-axiom >="] [24 :any "op do"] [25 :let "n" [26 :any "no-axiom min"] [27 :any "op do"]]]]]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

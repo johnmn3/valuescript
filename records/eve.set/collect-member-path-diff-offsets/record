@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/collect-member-path-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:0be367365d735298b83790b3660f1fd3530fe388a7abf6e6af68360d25066ec5 1487
-module meta meta.wasm sha256:340225fb603e03986cd5f55ee9b44c08ffb5fa153c8ac49983600b85c89d2ee3 1304 kind=0
-module fn fn.wasm sha256:db3d0e920b13b9989dc7c7694b909d9d39a3157c78f27b125f69d31828bb35c9 2609 kind=1 arity=67
+module meta meta.wasm sha256:3ac3006ebaa71f65d6f7281cef2cd3affee46599832bc40148d8712b4d441ce9 1309 kind=0
+module fn fn.wasm sha256:7a530a7ed09bf296dff4ca3f9dd87b3e13a6dac460372dc994e68a4bb3210c29 2617 kind=1 arity=67
 leaf meta 0 "eve.set/collect-member-path-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,10 +18,11 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01old-set"
 leaf meta 12 "\x01new-set"
 leaf meta 13 "\x01v"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -51,5 +52,9 @@ leaf fn 25 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.set/serialize-val-bytes
+type 1 [:all [t0] [] [:fn [[t0 t0 [:or :nil :ratio]] [:vec [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/collect-member-path-diff-offsets" ["old-set" "new-set" "v"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-set"]] [4 :let "vh" [5 :call "eve.hamt-util/portable-hash-bytes" [6 :call "eve.set/serialize-val-bytes" [7 :var "sio"] [8 :var "v"]]] [9 :let "root-of" [10 :fn []] [11 :let "down" [12 :fn []] [13 :loop [["o" [14 :any "op call"]] ["n" [15 :any "op call"]] ["shift" [16 :const 0]] ["out" [17 :any "vector-items"]]] [18 :if [19 :let "or__0" [20 :any "no-axiom =="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom =="]]] [25 :var "out"] [26 :recur [27 :any "op call"] [28 :any "op call"] [29 :op "+" ["raw" "raw"] [30 :var "shift"] [31 :any "op var"]] [32 :op "conj" ["any" "box"] [33 :var "out"] [34 :var "o"]]]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

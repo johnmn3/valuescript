@@ -2,25 +2,27 @@ vs-record 1
 name clo-888bfaa98720a55d
 source vendor/eve/src/eve/thread.cljc
 span sha256:4b34afd54d1d82791ca30f2f3088b7f6966b2f085fb0f9371cdd57361e97255f 832
-module clo-888bfaa98720a55d clo-888bfaa98720a55d.wasm sha256:c1f1130a48474973450d5d5c39a546b6826696c6515bd375defd560edccec392 2194 kind=1 cid=clo-888bfaa98720a55d capc=1 argc=1 arity=66
+module clo-888bfaa98720a55d clo-888bfaa98720a55d.wasm sha256:8fd25a6eff3624b5906b83763cbddd7f876262a4846e2a4d5171cb34f3042f22 2358 kind=1 cid=clo-888bfaa98720a55d capc=1 argc=1 arity=66
 leaf clo-888bfaa98720a55d 0 "symbol?"
 leaf clo-888bfaa98720a55d 1 "seq?"
 leaf clo-888bfaa98720a55d 2 "first"
 leaf clo-888bfaa98720a55d 3 "map?"
 leaf clo-888bfaa98720a55d 4 "contains?"
 leaf clo-888bfaa98720a55d 5 "\x02:locals"
-leaf clo-888bfaa98720a55d 6 "get"
-leaf clo-888bfaa98720a55d 7 "resolve"
-leaf clo-888bfaa98720a55d 8 "var?"
-leaf clo-888bfaa98720a55d 9 "meta"
-leaf clo-888bfaa98720a55d 10 "\x02:ns"
-leaf clo-888bfaa98720a55d 11 "ns-name"
-leaf clo-888bfaa98720a55d 12 "str"
-leaf clo-888bfaa98720a55d 13 "\x02:name"
-leaf clo-888bfaa98720a55d 14 "symbol"
-leaf clo-888bfaa98720a55d 15 "namespace"
-leaf clo-888bfaa98720a55d 16 "clojure.core"
-leaf clo-888bfaa98720a55d 17 "name"
-leaf clo-888bfaa98720a55d 18 "identity"
+leaf clo-888bfaa98720a55d 6 "vs.core/rt-get-door"
+leaf clo-888bfaa98720a55d 7 "vs.core/prog--get--2"
+leaf clo-888bfaa98720a55d 8 "resolve"
+leaf clo-888bfaa98720a55d 9 "var?"
+leaf clo-888bfaa98720a55d 10 "meta"
+leaf clo-888bfaa98720a55d 11 "\x02:ns"
+leaf clo-888bfaa98720a55d 12 "ns-name"
+leaf clo-888bfaa98720a55d 13 "str"
+leaf clo-888bfaa98720a55d 14 "\x02:name"
+leaf clo-888bfaa98720a55d 15 "symbol"
+leaf clo-888bfaa98720a55d 16 "namespace"
+leaf clo-888bfaa98720a55d 17 "clojure.core"
+leaf clo-888bfaa98720a55d 18 "name"
+leaf clo-888bfaa98720a55d 19 "identity"
+leaf clo-888bfaa98720a55d 20 "vs.core/rt-vec-lit"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

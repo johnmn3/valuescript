@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/sub!
 source vendor/eve/src/eve/array.cljc
 span sha256:17d8a3b81af1bd6f9c680b3a91ad7370ad2335bef31fb9959b9ae1312561951f 237
-module meta meta.wasm sha256:b21d3c026db248f93884552b94c47a7f22071e2bdb5b460aa6a6948577d0b359 885 kind=0
-module fn fn.wasm sha256:3e59c3949a26aa1f30cda9f86d6bcd675f6d010599e39ae8fa7007cd86358a72 1789 kind=1 arity=67
+module meta meta.wasm sha256:0373f1824f35f664bec0b5e925027716312a6e75000bc0f39323078ac26cd323 890 kind=0
+module fn fn.wasm sha256:2beea5640501e44fb7b8af8a57b4377547e459799ebb9262561d2e911987698f 2233 kind=1 arity=67
 leaf meta 0 "eve.array/sub!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,36 +18,43 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01arr"
 leaf meta 12 "\x01idx"
 leaf meta 13 "\x01delta"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-int"
 leaf fn 3 "vs.core/num-le"
-leaf fn 4 "vs.core/num-not-equals"
-leaf fn 5 "sub!"
-leaf fn 6 " requires an integer-typed array (not supported on :float32/:float64)"
-leaf fn 7 "str"
-leaf fn 8 "\x02:eve/illegal-argument"
-leaf fn 9 "zipmap"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
-leaf fn 12 "eve.core/ICounted--vs-t--count"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "vs.core/num-ge"
-leaf fn 15 ": index out of bounds: "
-leaf fn 16 " for length "
-leaf fn 17 "cons"
-leaf fn 18 "seq-rest"
-leaf fn 19 "vs.interop/java-str"
-leaf fn 20 "\x02:eve/index-out-of-bounds"
-leaf fn 21 "clo-f6b4558377d36a0e"
-leaf fn 22 "eve.array/IEveArray--vs-t--update-elem!"
-leaf fn 23 "vs.core/rt-ptc-call3"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-not-equals"
+leaf fn 6 "sub!"
+leaf fn 7 " requires an integer-typed array (not supported on :float32/:float64)"
+leaf fn 8 "vs.core/rt-str2-door"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "\x02:eve/illegal-argument"
+leaf fn 11 "zipmap"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "eve.core/ICounted--vs-t--count"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 ": index out of bounds: "
+leaf fn 18 " for length "
+leaf fn 19 "cons"
+leaf fn 20 "seq-rest"
+leaf fn 21 "vs.interop/java-str"
+leaf fn 22 "\x02:eve/index-out-of-bounds"
+leaf fn 23 "clo-f6b4558377d36a0e"
+leaf fn 24 "eve.array/IEveArray--vs-t--update-elem!"
+leaf fn 25 "vs.core/rt-ptc-call3"
 inline eve.array/-update-elem!
 inline eve.array/bounds-check!
 inline eve.array/require-atomic!
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil :string] t1] [:any [:open-protocol "eve.array/IEveArray"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/sub!" ["arr" "idx" "delta"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

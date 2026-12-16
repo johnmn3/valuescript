@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/ed25519-scalarmult
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:bc27b07ef85181fed349147356ad2dd1ab6bcb128258a9361ad28c1ffdb9ddbc 323
-module meta meta.wasm sha256:28a0235b5ac34276a2d1558f538a4cbdce0784056a39dfcbdf37dab648ea99a6 914 kind=0
-module fn fn.wasm sha256:a5e7a731f110253c120c6e32c83efa8fe81a541358c4ede167b3e48c723ae161 1536 kind=1 arity=66
+module meta meta.wasm sha256:5558b1d95a3edd14b46e57a81450b7204722c0807a145ed83d39daf35493a15b 923 kind=0
+module fn fn.wasm sha256:de66f6de75584d192c5386c8e3f590eaf8e641f105bcbb54602c6668a1e1ae2d 1703 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-scalarmult"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,27 +17,34 @@ leaf meta 9 "the encoding of [s]P: s 32 little-endian bytes, P a 32-byte encodin
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01s"
 leaf meta 12 "\x01p"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "ed25519-scalarmult"
 leaf fn 1 "eve.crypto/b1"
-leaf fn 2 "vs.core/char-count"
-leaf fn 3 "vs.core/rt-crypto-ed25519-scalarmult"
-leaf fn 4 "some?"
-leaf fn 5 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn 9 "\x02:type"
-leaf fn 10 "\x02:eve/no-bin"
-leaf fn 11 "zipmap"
-leaf fn 12 "ex-info"
-leaf fn 13 "throw-error"
-leaf fn 14 "\x02:view-bytes"
-leaf fn 15 "get"
-leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-crypto-ed25519-scalarmult"
+leaf fn 5 "some?"
+leaf fn 6 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 10 "\x02:type"
+leaf fn 11 "\x02:eve/no-bin"
+leaf fn 12 "zipmap"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "\x02:view-bytes"
+leaf fn 16 "vs.core/rt-get-door"
+leaf fn 17 "vs.core/prog--get--2"
+leaf fn 18 "vs.core/rt-lng-bits"
 inline eve.crypto/out
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] [:key :c] t2] [:Get [:or :nil t0] [:key :n] t3] [:Get [:or :nil t0] [:key :off] t4] [:Get [:or :nil t1] [:key :c] t5] [:Get [:or :nil t1] [:key :n] t6] [:Get [:or :nil t1] [:key :off] t7]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.crypto/ed25519-scalarmult" ["s" "p"] [1 :let "s'1" [2 :call "eve.crypto/b1" [3 :var "s"] [4 :const :other]] [5 :let "p'1" [6 :call "eve.crypto/b1" [7 :var "p"] [8 :const :other]] [9 :if [10 :let "and__0" [11 :any "no-axiom vs.core/num-equals"] [12 :if [13 :var "and__0"] [14 :any "no-axiom vs.core/num-equals"] [15 :var "and__0"]]] [16 :call "eve.crypto/out" [17 :any "no-axiom vs.core/rt-crypto-ed25519-scalarmult"]] [18 :const nil]]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/xf-chunk
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:3a36ada5fa49ec0668e646c39199a5a861aafe73218245237acdf637bf026d0f 258
-module meta meta.wasm sha256:0dea77306dd1d6cef3cc5ad1bd68399160f77dfd01386eaa98e6f974ab0da037 970 kind=0
+module meta meta.wasm sha256:d68e528fbf42bf777210739ddcf29652a82a31534e45d585a68fa03f542aebee 979 kind=0
 module fn fn.wasm sha256:cdc42ff5637623095193436f609b8e2cf6a3e34c8a059d665f9ebdeaffe66f0e 596 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/xf-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -17,10 +17,11 @@ leaf meta 9 "=>>'s chunk where it crosses a heap: the run's transducers written 
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01spec"
 leaf meta 12 "\x01chunk"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "comp"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.thread.fold/build-xf"
@@ -29,5 +30,9 @@ leaf fn 4 "map"
 leaf fn 5 "apply"
 leaf fn 6 "into"
 inline eve.thread.fold/into-chunk
+type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t0 t2] [:Seqable t2 t3] [:Seqable t3 t4]] [:fn [[t0 t1] [:any [:arity "into" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/xf-chunk" ["spec" "chunk"] [1 :call "eve.thread.fold/into-chunk" [2 :any "no-axiom apply"] [3 :var "chunk"]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

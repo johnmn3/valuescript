@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/num-rmode
 source src/vs/core.vs
 span sha256:73c2333f6b7ef302b39643bc602bb27646fc2edd21c0cd856e821874e9a06dfc 282
-module fn fn.wasm sha256:2ef0d0fab718a3952122bb0e14d66b8f8054cad11db44c6e6f394b0d17bc53ed 1310 kind=1
+module fn fn.wasm sha256:81dc7db27ddbe14bfafe558da65b64fb376b0c65de1b91478e933c0ad0a28c68 1335 kind=1
 leaf fn 0 "UP"
 leaf fn 1 "values-equal"
 leaf fn 2 "DOWN"
@@ -15,5 +15,10 @@ leaf fn 8 "UNNECESSARY"
 leaf fn 9 "No enum constant java.math.RoundingMode."
 leaf fn 10 "vs.core/prog--str--2"
 leaf fn 11 "throw-error"
+type 1 [:fn [[[:any :call-any]] :long]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/num-rmode" ["m"] [1 :if [2 :any "no-axiom ="] [3 :const 0] [4 :if [5 :any "no-axiom ="] [6 :const 1] [7 :if [8 :any "no-axiom ="] [9 :const 2] [10 :if [11 :any "no-axiom ="] [12 :const 3] [13 :if [14 :any "no-axiom ="] [15 :const 4] [16 :if [17 :any "no-axiom ="] [18 :const 5] [19 :if [20 :any "no-axiom ="] [21 :const 6] [22 :if [23 :any "no-axiom ="] [24 :const 7] [25 :any "op throw"]]]]]]]]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

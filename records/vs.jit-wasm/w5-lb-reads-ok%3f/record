@@ -1,0 +1,44 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-reads-ok?
+source src/vs/jit_wasm.vs
+span sha256:3d85178a54e4703065ed9d651d0725ddae5268dea58b81bb46ff01bd886e4b78 1478
+module fn fn.wasm sha256:65930fa4446a12ca9125fad105015b0b4bc62aa9e86383088310d3df14093a18 4374 kind=1
+module clo-fb6410602b6673c9 clo-fb6410602b6673c9.wasm sha256:bebfdd8288ce62caa934613e1f3928279edd61a2073554be82b48001e9c422b2 684 kind=1 cid=clo-fb6410602b6673c9 capc=1 argc=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "test"
+leaf fn 4 "args"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.jit-wasm/uni-callee-name"
+leaf fn 7 "vs.jit-wasm/w5-rung-opname"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "less-or-equal"
+leaf fn 10 "clo-fb6410602b6673c9"
+leaf fn 11 "vs.jit-wasm/ir-local-slot"
+leaf fn 12 "vs.jit-wasm/w5-lb-reads-ok?"
+leaf fn 13 "fn"
+leaf fn 14 "then"
+leaf fn 15 "else"
+leaf fn 16 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 17 "vs.jit-wasm/w7i-node-ref"
+leaf fn 18 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 19 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 20 "identity"
+leaf clo-fb6410602b6673c9 0 "values-equal"
+leaf clo-fb6410602b6673c9 1 "slot"
+leaf clo-fb6410602b6673c9 2 "vs.jit-wasm/ir-get"
+leaf clo-fb6410602b6673c9 3 "vs.jit-wasm/w5-lb-reads-ok?"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-fn-node
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-lb-cmp-test?
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-lb-reads-ok?" ["n" "b"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "n"]] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom not"] [13 :if [14 :let "and__0" [15 :any "no-axiom ="] [16 :if [17 :var "and__0"] [18 :call "vs.jit-wasm/w5-lb-cmp-test?" [19 :call "vs.jit-wasm/ir-if-test" [20 :var "n"]]] [21 :var "and__0"]]] [22 :let "t" [23 :call "vs.jit-wasm/ir-if-test" [24 :var "n"]] [25 :let "ok1" [26 :fn []] [27 :let "and__0'1" [28 :any "op call"] [29 :if [30 :var "and__0'1"] [31 :let "and__1" [32 :any "op call"] [33 :if [34 :var "and__1"] [35 :let "and__2" [36 :call "vs.jit-wasm/w5-lb-reads-ok?" [37 :call "vs.jit-wasm/call-fn-node" [38 :var "t"]] [39 :var "b"]] [40 :if [41 :var "and__2"] [42 :let "and__3" [43 :call "vs.jit-wasm/w5-lb-reads-ok?" [44 :call "vs.jit-wasm/ir-if-then" [45 :var "n"]] [46 :var "b"]] [47 :if [48 :var "and__3"] [49 :call "vs.jit-wasm/w5-lb-reads-ok?" [50 :call "vs.jit-wasm/ir-if-else" [51 :var "n"]] [52 :var "b"]] [53 :var "and__3"]]] [54 :var "and__2"]]] [55 :var "and__1"]]] [56 :var "and__0'1"]]]]] [57 :let "nn" [58 :call "vs.jit-wasm/w7i-node-ref-count" [59 :var "tk"]] [60 :let "ok" [61 :loop [["i" [62 :const 0]]] [63 :if [64 :any "no-axiom >="] [65 :const :other] [66 :let "c" [67 :call "vs.jit-wasm/ir-get" [68 :var "n"] [69 :call "vs.jit-wasm/w7i-node-ref" [70 :var "tk"] [71 :var "i"]]] [72 :if [73 :let "or__0" [74 :any "no-axiom nil?"] [75 :if [76 :var "or__0"] [77 :var "or__0"] [78 :call "vs.jit-wasm/w5-lb-reads-ok?" [79 :var "c"] [80 :var "b"]]]] [81 :recur [82 :any "no-axiom inc"]] [83 :const :other]]]]] [84 :if [85 :var "ok"] [86 :let "sn" [87 :call "vs.jit-wasm/w7i-seq-ref-count" [88 :var "tk"]] [89 :loop [["i'1" [90 :const 0]]] [91 :if [92 :any "no-axiom >="] [93 :const :other] [94 :let "c'1" [95 :call "vs.jit-wasm/ir-get" [96 :var "n"] [97 :call "vs.jit-wasm/w7i-seq-ref" [98 :var "tk"] [99 :var "i'1"]]] [100 :let "h" [101 :if [102 :any "no-axiom nil?"] [103 :const :other] [104 :let "k" [105 :call "vs.jit-wasm/ir-count" [106 :var "c'1"]] [107 :loop [["j" [108 :const 0]]] [109 :if [110 :any "no-axiom >="] [111 :const :other] [112 :if [113 :call "vs.jit-wasm/w5-lb-reads-ok?" [114 :call "vs.jit-wasm/ir-nth" [115 :var "c'1"] [116 :var "j"]] [117 :var "b"]] [118 :recur [119 :any "no-axiom inc"]] [120 :const :other]]]]]] [121 :if [122 :var "h"] [123 :recur [124 :any "no-axiom inc"]] [125 :const :other]]]]]]] [126 :const :other]]]]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

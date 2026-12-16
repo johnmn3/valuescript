@@ -1,0 +1,12 @@
+-
+<
+count
+identical?
+java.util.AbstractCollection/-compare-with
+java.util.Arrays/mismatch
+nil?
+nth
+vec
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/eo-unknown-call
+source src/vs/analyzer.vs
+span sha256:687974b16c9d906f5d7da5db2d7fbbd822cd5ef613e175509ddc462dc78e0a22 168
+module fn fn.wasm sha256:35ac055e1713014beb551c612377a11a3acfb8b1ea7702fd834d6e18f83c9f78 887 kind=1
+leaf fn 0 "vs.analyzer/eo-lab"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 5 "form-count"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/eo-walk"
+leaf fn 8 "vs.analyzer/eo-fate!"
+leaf fn 9 "vs.analyzer/eo-unknown"
+inline vs.analyzer/eo-args-escape
+inline vs.analyzer/eo-label!
+type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:tuple [:tuple :long :long :string]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-unknown-call" ["f" "env"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

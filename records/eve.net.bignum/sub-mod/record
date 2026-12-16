@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/sub-mod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:2db5fd3af52915fac3f2ae853c29547698a9ed8df3f71370b7a35bc90e6fd9af 93
-module meta meta.wasm sha256:d65e316996ea27a7f4538402bae79d531b0e52a9845b5093c2330abcf203304a 867 kind=0
-module fn fn.wasm sha256:f0e756a52408d3bc0c3d9fccc3bfa7fc3eb4390867de5a2ec11ff637ff19cc52 5154 kind=1 arity=67
+module meta meta.wasm sha256:10672420e87e529ff3e41c99991ee86f803600c736e1bcd1037643fdedca2374 873 kind=0
+module fn fn.wasm sha256:aef28c7913bb809cca3ab8f4ca976d6a6e3817c40193d94310029bbba8ba114f 5341 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/sub-mod"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,20 +18,21 @@ leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
 leaf meta 12 "\x01y"
 leaf meta 13 "\x01p"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-dec"
-leaf fn 3 "nth"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-gt"
-leaf fn 6 "transient"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/num-inc"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "transient"
+leaf fn 8 "vs.core/num-add"
 leaf fn 9 "eve.net.bignum/BASE"
 leaf fn 10 "lookup-value"
 leaf fn 11 "vs.core/num-quot"
@@ -55,5 +56,9 @@ leaf fn 28 "throw-error"
 inline eve.net.bignum/add
 inline eve.net.bignum/cmp
 inline eve.net.bignum/sub
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Counted t2]] [:fn [[t0 t1 t2] [:vec :none]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/sub-mod" ["x" "y" "p"] [1 :if [2 :any "no-axiom vs.core/num-neg?"] [3 :call "eve.net.bignum/sub" [4 :call "eve.net.bignum/add" [5 :var "x"] [6 :var "p"]] [7 :var "y"]] [8 :call "eve.net.bignum/sub" [9 :var "x"] [10 :var "y"]]]]
+cost none :any 2
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

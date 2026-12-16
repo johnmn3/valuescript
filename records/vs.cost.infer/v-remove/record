@@ -1,0 +1,15 @@
+vs-record 1
+name vs.cost.infer/v-remove
+source src/vs/cost/infer.vs
+span sha256:4a2797c873f50b26709165d13c9f45ed37065715076901eda2027467cb7bd8f6 77
+module fn fn.wasm sha256:f9c5baaf373b4ef114ccf5c11a9bae492b7f5d4e27ab4ad554dfe6b588edd789 434 kind=1
+module clo-2331de0401c4cbff clo-2331de0401c4cbff.wasm sha256:1eb0c38ef221aa97b6f5049c5fda758006bd670dbf915279d8e8072ec84ec246 457 kind=1 cid=clo-2331de0401c4cbff capc=1 argc=2
+leaf fn 0 "clo-2331de0401c4cbff"
+leaf fn 1 "reduce"
+leaf clo-2331de0401c4cbff 0 "conj"
+type 1 [:all [t0 t1 t2] [[:Join [:tuple] [:vec t0] [:tuple]] [:Seqable t2 t0]] [:fn [[[:fn [[t0] t1]] t2] [:tuple]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/v-remove" ["f" "c"] [1 :any "no-axiom reduce"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

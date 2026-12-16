@@ -2,8 +2,16 @@ vs-record 1
 name vs.core/flat-map-row
 source src/vs/core.vs
 span sha256:574b95bdc77608414f94b0b2d3c47e8180873227a42c051ee5d4c20e317e3dfc 64
-module fn fn.wasm sha256:45b5a38305a6fee2173b6b159e011987e3e029c90fc3a431949f5fb9820e35c6 386 kind=1
+module fn fn.wasm sha256:1f6a89eeb463eb00678b64b29e5623130a9cdd5097f191aeaba66041a1097996 564 kind=1
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/flat-map-row-g"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:any [:no-summary "vs.core/rt-seqat"]] t2 t3] [:Arith :mul [:any [:no-summary "vs.core/rt-seqat"]] t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vconj"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/flat-map-row" ["fm" "i"] [1 :any "no-axiom vs.core/flat-map-row-g"]]
+cost none :any 1
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

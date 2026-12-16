@@ -25,5 +25,9 @@ inline vs.jit.wasm-numtype/env-empty
 inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/machine-type
 inline vs.jit.wasm-numtype/numeric-type?
+type 1 [:fn [[:none] :keyword]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-numtype/root-machine-type" ["node"] [1 :let "t" [2 :call "vs.jit.wasm-numtype/infer-type" [3 :var "node"] [4 :call "vs.jit.wasm-numtype/env-empty"]] [5 :if [6 :call "vs.jit.wasm-numtype/numeric-type?" [7 :var "t"]] [8 :call "vs.jit.wasm-numtype/machine-type" [9 :var "t"]] [10 :const :other]]]]
+cost none :callee 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

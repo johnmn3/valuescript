@@ -291,6 +291,18 @@
                 (let [[roles by] (flush roles by role run)] (recur (inc e) roles by ro [lb]))))
             (recur (inc e) roles by role run)))))))
 
+(defn type-line "TYPES AS FACTS (U1 §2.6): a definition's summary as its record line, syntax version 1" [text]
+  (cat* "type 1 " text))
+
+(defn- record-type
+  "the text of a record's `type 1` line at or after byte from, or nil: the line is written after the leaf and inline
+   lines (record-text), so the search starts past the leaves; a later syntax version (`type 2 …`) reads as no line"
+  [raw from]
+  (let [i (find-bytes raw "\ntype 1 " from)]
+    (when (>= i 0)
+      (let [s (+ i 8) e (find-bytes raw "\n" s)]
+        (subs raw s (if (< e 0) (count raw) e))))))
+
 (defn read-record
   "a record file's text -> {:name :source :span :link :layout :order :mods [{…}] :raw} — line by line by position:
    a leaf line (more than half of a record's lines) is only stepped over; the leaves are parsed when first asked for
@@ -300,7 +312,9 @@
   (let [n (count raw) lt (atom nil)]
     (loop [p 0 name nil source nil span nil order nil link nil layout nil mods [] l0 -1 l1 -1]
       (if (>= p n)
-        {:name name :source source :span span :order order :link link :layout layout :mods mods :raw raw :lrange [l0 l1] :lt lt}
+        (let [r {:name name :source source :span span :order order :link link :layout layout :mods mods :raw raw :lrange [l0 l1] :lt lt}
+              ty (record-type raw (if (< l1 0) 0 l1))]
+          (if (some? ty) (assoc r :type ty) r))
         (let [e (line-end raw p n) c (.charCodeAt raw p)]
           (cond
             (and (= c 108) (at? raw p "leaf ")) (recur (inc e) name source span order link layout mods (if (< l0 0) p l0) e)
@@ -1043,11 +1057,19 @@
         [ns _] (split-name (:name r))]
     (if (and h (> (count h) 0) (< (index-of-byte h 47 0) 0) (not= ns "_")) (cat* ns "/" h) (:name r))))
 
+(defn type-table
+  "[[name text] …]: every record of the tree at root with a type line, by name in byte order (all-defs' order)"
+  [root]
+  (into [] (keep (fn [[_ _ raw]] (let [r (read-record raw)] (when (some? (:type r)) [(:name r) (:type r)])))) (all-defs root)))
+
 (defn bundle
   "records.py bundle: THE INSTALL's input (boot.vs ses_install, \"VSRB\" 1) for the named definitions, deps first
    (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines; keep-drophc: a library's
-   drop-hc records too, and a link-flavored fn module refused -> 0"
-  [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc]}]
+   drop-hc records too, and a link-flavored fn module refused -> 0; types: THE TYPE TABLE (U1 §2.6), one tag 11
+   entry per record of the tree with a type line, after the install entries — every record, not only the installed
+   ones, so a summary never depends on which records a session installed; type-limit: only texts of at most that many
+   bytes (ses/type-limit: a builder whose install cannot hold a longer one)"
+  [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc types type-limit]}]
   (reset! vs-dir vsdir)
   (let [tset (if templates (template-names root) #{})
         [parts nrec nleaf nent ntpl lf]
@@ -1101,18 +1123,45 @@
     (when (seq lf)
       (die 1 (cat* "RECORDS-BUNDLE: " (str (count lf)) " link-flavored fn modules (first " (first lf) ") — re-mint their sources with "
                    "toolchain/eve-mint (loader flavor: invoke.d0-d3)")))
-    (let [out (b/join-bytes (conj parts (b/uleb 0)))]
+    (let [tt (if types (filterv (fn [[_ t]] (ses/type-fits? t type-limit)) (type-table root)) [])
+          parts (reduce (fn [parts [nm t]] (into parts [(b/uleb 11) (b/uleb (count nm)) nm (b/uleb (count t)) t])) parts tt)
+          out (b/join-bytes (conj parts (b/uleb 0)))]
       (write-bytes! outp out)
       (println (cat* "RECORDS-BUNDLE: " outp-label " " (str (count out)) " B · records " (str nrec) " · leaves " (str nleaf)
-                     " · entries " (str nent) (if templates (cat* " · templates " (str ntpl)) "")))
+                     " · entries " (str nent) (if templates (cat* " · templates " (str ntpl)) "")
+                     (if types (cat* " · types " (str (count tt))) "")))
       0)))
 
 ;; ── linkstream: THE BUILDER LINK's stream from the tree alone ───────────────────────────────────────────────────
 
+(defn typed-stream-entry
+  "THE LINK's input (vs.toolchain.stream tag 12): definition nm's `typed <k> <sig> <export>` lines, read from its record
+   text raw, as `12 · namelen · name · n · (k · siglen · sig · explen · export)*` after the record's own entries; nil when
+   it has none. THE LINK binds a typed-call by its callee's name and signature to the instance this names (U2 §2.2 (c);
+   C, out/u2.md 2026-12-12 3:45 AM ET). A typed line not of three fields throws"
+  [nm raw]
+  (let [n (count raw)
+        rows (loop [p 0 out []]
+               (if (>= p n)
+                 out
+                 (let [e (line-end raw p n)]
+                   (recur (inc e)
+                          (if (at? raw p "typed ")
+                            (let [l (subs raw (+ p 6) e) i (index-of-byte l 32 0) j (if (< i 0) -1 (index-of-byte l 32 (inc i)))]
+                              (when (or (< i 1) (<= j (inc i)) (>= (index-of-byte l 32 (inc j)) 0) (= (inc j) (count l)))
+                                (die 1 (cat* "records: a typed line not of three fields in " nm ": typed " l)))
+                              (conj out [(subs l 0 i) (subs l (inc i) j) (subs l (inc j) (count l))]))
+                            out)))))]
+    (when (seq rows)
+      (b/join-bytes (concat [(b/uleb 12) (b/uleb (count nm)) nm (b/uleb (count rows))]
+                            (mapcat (fn [[k s x]] [(b/uleb (parse-int k)) (b/uleb (count s)) s (b/uleb (count x)) x]) rows))))))
+
 (def ^:private corpus-order
   ["src/vs/reader.vs" "src/vs/ir.vs" "src/vs/analyzer_scope.vs" "src/vs/macros.vs" "src/vs/analyzer.vs" "src/vs/core.vs"
    "src/vs/jit/wasm_numtype.vs" "src/vs/jit/wasm_builder.vs" "src/vs/jit_wasm.vs" "src/vs/jit/runtime_abi.vs"
-   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"])
+   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"
+   "src/vs/toolchain/sha256.vs" "src/vs/meter/schedule.vs" "src/vs/cost/axioms.vs" "src/vs/cost/infer.vs"
+   "src/vs/toolchain/meter.vs"])   ;; U7 step 5: the analyzer's claim hook calls vs.cost.infer; step 9: vs.jit-wasm/def-meter! calls vs.toolchain.meter
 
 (defn eve-order []
   (name-lines (or (read-bytes (join-path @vs-dir "toolchain/eve-closure.txt")) (die 1 "records: no toolchain/eve-closure.txt"))))
@@ -1130,7 +1179,7 @@
                   (let [r (read-record raw) s (:source r)]
                     (if (contains? kernel-links (:link r))
                       [by so (assoc kern s (inc (get kern s 0)))]
-                      [(update by s (fn [v] (conj (or v []) [d r]))) (if (contains? by s) so (conj so s)) kern])))
+                      [(update by s (fn [v] (conj (or v []) [d (assoc r :raw raw)]))) (if (contains? by s) so (conj so s)) kern])))
                 [{} [] {}] entries)]
     (when (seq kern)
       (println (cat* "RECORDS-LINKSTREAM: " (str (reduce + (vals kern))) " kernel-port records left to the bake ("
@@ -1158,22 +1207,26 @@
                            [rec k clos unmatched]
                            (reduce
                             (fn [[rec k clos unmatched] [form [d r]]]
-                              (let [unmatched (if (contains? order (dig r)) unmatched (conj unmatched (:name r)))]
-                                (reduce
-                                 (fn [[rec k clos unmatched] m]
-                                   (let [canon (or (read-bytes (join-path d (get m "file"))) (die 1 (cat* "records: cannot read " d "/" (get m "file"))))
-                                         mod (first (session-form canon (count (leaves-of r (get m "role")))))
-                                         lv (leaves-of r (get m "role"))
-                                         nm (mod-name m r)]
-                                     (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
-                                     [(conj rec (b/join-bytes
-                                                 (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
-                                                         (mapcat (fn [g leaf] [(b/uleb (+ placeholder (* 8 g))) (b/uleb (count leaf)) leaf]) (range) lv)
-                                                         [(b/uleb (count mod))])))
-                                      (inc k)
-                                      (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
-                                      unmatched]))
-                                 [rec k clos unmatched] (:mods r))))
+                              (let [unmatched (if (contains? order (dig r)) unmatched (conj unmatched (:name r)))
+                                    [rec k clos unmatched]
+                                    (reduce
+                                     (fn [[rec k clos unmatched] m]
+                                       (let [canon (or (read-bytes (join-path d (get m "file"))) (die 1 (cat* "records: cannot read " d "/" (get m "file"))))
+                                             mod (first (session-form canon (count (leaves-of r (get m "role")))))
+                                             lv (leaves-of r (get m "role"))
+                                             nm (mod-name m r)]
+                                         (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
+                                         [(conj rec (b/join-bytes
+                                                     (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
+                                                             (mapcat (fn [g leaf] [(b/uleb (+ placeholder (* 8 g))) (b/uleb (count leaf)) leaf]) (range) lv)
+                                                             [(b/uleb (count mod))])))
+                                          (inc k)
+                                          (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
+                                          unmatched]))
+                                     [rec k clos unmatched] (:mods r))
+                                    ;; THE TYPED ENTRY (U2 §2.2 (c)): the record's typed lines after its modules, a tag-12 entry
+                                    te (typed-stream-entry (:name r) (:raw r))]
+                                [(if (some? te) (conj rec te) rec) k clos unmatched]))
                             [[] k [] unmatched] (map-indexed vector defs))
                            tail (b/join-bytes (concat [(b/uleb 2) (b/uleb (count clos))]
                                                       (mapcat (fn [[cid a c]] [(b/uleb (count cid)) cid (b/uleb a) (b/uleb c)]) clos)
@@ -1290,6 +1343,9 @@
                                    (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
                                    (or mac (some macro-leaf? lv))])
                                 [parts k clos false] (record-modules d r))
+                        ;; THE TYPED ENTRY (U2 §2.2 (c)): the record's typed lines after its modules, as linkstream writes them
+                        te (typed-stream-entry (:name r) (:raw r))
+                        parts (if (some? te) (conj parts te) parts)
                         nm (:name r)
                         macros (if (and mac (not (contains-bytes? nm "/__form")))
                                  (let [v (if (rest-arm? nm) (subs nm 3) nm)
@@ -1319,6 +1375,46 @@
 (defn- va? "a name that begins \\x01va" [nm] (and (>= (count nm) 3) (= (.charCodeAt nm 0) 1) (= (subs nm 1 3) "va")))
 (defn- clo? [nm] (and (some? nm) (starts? nm "clo-")))
 
+(defn unit-cost-lines
+  "U7 §3 step 6: the `cost` lines the record named nm takes from the minting session's rows (costs: a name -> its
+   lines, under the name the analyzer noted the definition by). A rest arm's record takes its definition's: the arm is
+   the definition's code, its span the definition's, its certificate the definition's. The arm is named `\\x01va<q>`, or
+   `va<q>` where the 0x01 byte is lost (a variadic macro's record: records/vaeve.host/locking holds the macro's meta
+   modules and no eve.host/locking record exists); either takes q's lines when none are noted under its own name.
+   MEASURED 2026-12-15 on 4fcc07a6a26 (#16's re-minted tree): gate 22 read 91 rest arms ABSENT (76 `\\x01va`, 15 `va`)
+   and none in the tree carried a certificate, while their definitions' records did (eve.core/assoc): the rows were
+   noted under q and the unit took the rows of its own name only"
+  [costs nm]
+  (when (some? nm)
+    (or (get costs nm)
+        (when (va? nm) (get costs (subs nm 3)))
+        (when (starts? nm "va") (get costs (subs nm 2))))))
+
+(defn unit-facts!
+  "the facts a unit takes from the minting session's rows by its name — its type line (U1 §2.6, tys), its certificate's
+   `cost` lines (U7 §3 step 6, costs: unit-cost-lines) and its typed / typed-call lines (U2, xs) — onto the unit atom u
+   -> u. facts: {:tys :costs :xs} as units-of reads them. EVERY UNIT TAKES THEM, wherever the write frames it: units-of's
+   per-request units and units-every's definitions sent home alike"
+  [u facts]
+  (let [nm (:name @u)]
+    (swap! u assoc :type (get (:tys facts) nm) :cost (unit-cost-lines (:costs facts) nm)
+           :typed (get (get (:xs facts) nm) :lines []))
+    u))
+
+(defn home-unit
+  "A DEFINITION FRAMED BY REACH GOES HOME (units-every): the unit of the definition nm in its home source src, its record
+   indices ix, the request tgt, written after its form's own definitions (`order 1000000`) — and its name's facts, as
+   every unit (unit-facts!). MEASURED before (2026-12-15, gate 22 on 4fcc07a6a26, #16's re-minted tree): the unit was
+   built bare, after units-of had given every other unit its facts, so all 87 definitions eve's mint sent home wrote no
+   `cost` line and read ABSENT — 85 named (eve.mem/-load-i32 and seven more of eve.mem's methods, 47 protocols'
+   `--vs-fn`, eve.flat.chunk/col-min, ->Ctx, Ctx--vs-new …) and 2 rest arms (`\\x01va` vs.interop/construct, invoke),
+   every one `order 1000000`; the same definitions re-analyzed in a session on the same image all certify (u7-probe v2,
+   out/u7-probe2.txt, 0 THREW)"
+  [nm ix src tgt facts]
+  (unit-facts! (atom {:name nm :r0 (reduce min ix) :nr (count ix) :idxs (b/sort-ints (vec (set ix))) :s nil :e nil
+                      :deps nil :source src :req tgt :seq 1000000 :inline []})
+               facts))
+
 (defn to-int "Python's int() of a decimal field (a leading `-` too)" [s]
   (if (and (> (count s) 0) (= (.charCodeAt s 0) 45)) (- (parse-int (subs s 1))) (parse-int s)))
 
@@ -1342,7 +1438,53 @@
       (let [i (if (< k n) (find-bytes s sep st) -1)]
         (if (< i 0) (conj out (subs s st len)) (recur (inc i) (inc k) (conj out (subs s st i))))))))
 
-(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A"})
+
+;; THE TYPED ENTRY (type-system unit 2, step 4; docs/type-system/U2-unboxing.md §2.2 (c)): a definition's typed instances
+;; and the typed calls it makes are record lines `typed <k> <param-ids,…>'>'<result-id> <export>` and `typed-call
+;; <callee ns/name> <sig>`, after the `inline` lines, inside record-digest: a changed signature is a changed record. The
+;; session's `X` row carries each: `X <first record> 0 0 0 0 0 <ns/name> <line>`.
+(defn typed-row-entry
+  "an X row's text <ns/name> <line> -> [name line], or nil"
+  [t]
+  (let [i (index-of-byte t 32 0)] (if (< i 1) nil [(subs t 0 i) (subs t (inc i) (count t))])))
+(defn typed-lines
+  "a record's text -> its typed and typed-call lines, whole, in order (the records check and unit 7 read them)"
+  [raw]
+  (let [n (count raw)]
+    (loop [p 0 out []]
+      (if (>= p n)
+        out
+        (let [e (line-end raw p n)]
+          (recur (inc e) (if (or (at? raw p "typed ") (at? raw p "typed-call ")) (conj out (subs raw p e)) out)))))))
+
+(defn cost-callees
+  "a definition's `cost` lines -> the callees its `cost callee <qualified> <resource> <lf>` lines name, in order (U7
+   §2.6: a caller's bound is computed from these callees' bounds, so each is a dependency, as a typed-call's callee is)"
+  [ls]
+  (reduce (fn [out l]
+            (if (starts? l "cost callee ")
+              (let [i (index-of-byte l 32 12)] (conj out (if (< i 0) (subs l 12 (count l)) (subs l 12 i))))
+              out))
+          [] ls))
+
+(defn typed-call-callees
+  "a definition's typed / typed-call lines -> the callees its typed-call lines name, in order"
+  [ls]
+  (reduce (fn [out l]
+            (if (starts? l "typed-call ")
+              (let [i (index-of-byte l 32 11)] (conj out (if (< i 0) (subs l 11 (count l)) (subs l 11 i))))
+              out))
+          [] ls))
+
+(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "X" "F"})
+
+(defn type-row-entry
+  "an F row's line (THE SESSION's `F <id> 0 0 0 0 0 <name> <text>`) -> [name text], or nil for any other line"
+  [l]
+  (let [f (split-max l 32 7)]
+    (when (and (= (count f) 8) (= (first f) "F"))
+      (let [x (nth f 7) i (index-of-byte x 32 0)]
+        (when (> i 0) [(subs x 0 i) (subs x (inc i))])))))
 
 (defn- parse-rows "records.py parse_rows: a session's rows, each split at its first seven spaces" [t]
   (into [] (keep (fn [l] (let [f (split-max l 32 7)] (when (and (>= (count f) 2) (contains? row-tags (first f))) f))))
@@ -1428,8 +1570,9 @@
 (defn- req-int [u] (let [r (:req @u)] (if (number? r) r big)))
 
 (defn- units-every
-  "units_of's `every` tail (`write --forms`): a definition framed by reach goes home; a closure is its own record"
-  [result recs kinfo reqsrc rows]
+  "units_of's `every` tail (`write --forms`): a definition framed by reach goes home (home-unit, with its name's facts);
+   a closure is its own record"
+  [result recs kinfo reqsrc rows facts]
   (let [rec (fn [i] (nth recs i))
         in-req? (fn [rid] (and (some? rid) (om-has? reqsrc rid)))
         vreqs (reduce (fn [m f] (if (and (= (first f) "V") (starts? (nth f 7) "#'"))
@@ -1513,9 +1656,7 @@
                      ex (some (fn [u] (when (= (:name @u) nm) u)) (om-get result src []))]
                  (if (some? ex)
                    (let [s (b/sort-ints (vec (set (into (idxs-of ex) ix))))] (swap! ex assoc :idxs s :r0 (first s) :nr (count s)) result)
-                   (om-put result src (conj (om-get result src [])
-                                            (atom {:name nm :r0 (reduce min ix) :nr (count ix) :idxs (b/sort-ints (vec (set ix))) :s nil :e nil
-                                                   :deps nil :source src :req tgt :seq 1000000 :inline []}))))))))
+                   (om-put result src (conj (om-get result src []) (home-unit nm ix src tgt facts))))))))
          result (sort-strs (:k @moved-out)))
         ;; A CLOSURE IS ITS OWN RECORD
         where (reduce (fn [o [src u]] (let [rq (req-int u)] (reduce (fn [o i] (om-put o i [rq src])) o (idxs-of u)))) (om) (all-units result))
@@ -1576,14 +1717,34 @@
                        (cond
                          (= tag "Y") (let [r0 (to-int (nth f 1))] (assoc st :ys (assoc (:ys st) r0 (conj (get (:ys st) r0 []) [(nth f 7) (to-int (nth f 2))]))))
                          (= tag "J") (let [r0 (to-int (nth f 1))] (assoc st :js (assoc (:js st) r0 (conj (get (:js st) r0 []) (nth f 7)))))
+                         ;; THE TYPED ENTRY (type-system unit 2): a named def's typed / typed-call lines; a later form of the
+                         ;; same name replaces them
+                         (= tag "X") (let [r0 (to-int (nth f 1)) e (typed-row-entry (nth f 7))]
+                                       (if (nil? e)
+                                         st
+                                         (let [nm (nth e 0) o (get (:xs st) nm)]
+                                           (assoc st :xs (assoc (:xs st) nm (if (and (some? o) (= (:r0 o) r0))
+                                                                              (assoc o :lines (conj (:lines o) (nth e 1)))
+                                                                              {:r0 r0 :lines [(nth e 1)]}))))))
                          (= tag "K") (let [r0 (to-int (nth f 1)) nr (to-int (nth f 2)) s (to-int (nth f 3)) e (to-int (nth f 4))]
                                        (assoc st :kinfo (om-put (:kinfo st) r0 {:name (nth f 7) :r0 r0 :nr nr :s s :e e :deps (get (:ys st) r0 [])})
                                               :ys (dissoc (:ys st) r0)))
                          (= tag "D") (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) (to-int (nth f 6))))
                          (= tag "C") (let [rid (to-int (nth f 1))] (assoc st :cby (assoc (:cby st) rid (conj (get (:cby st) rid []) [(to-int (nth f 4)) (to-int (nth f 3)) (nth f 7)]))))
+                         ;; TYPES AS FACTS (U1 §2.6): F <id> 0 0 0 0 0 <name> <text> — the name is field 7 up to its first space
+                         (and (= tag "F") (= (count f) 8))
+                         ;; and a certificate line (U7 §2.6, §3 step 6): a `cost ` text; a `cost v1 ` head starts the name's lines
+                         ;; afresh, so a later form of the name replaces them
+                         (let [x (nth f 7) i (index-of-byte x 32 0)]
+                           (if (> i 0)
+                             (let [nm (subs x 0 i) t (subs x (inc i))]
+                               (if (starts? t "cost ")
+                                 (assoc st :costs (assoc (:costs st) nm (conj (if (starts? t "cost v1 ") [] (get (:costs st) nm [])) t)))
+                                 (assoc st :tys (assoc (:tys st) nm t))))
+                             st))
                          :else st)))
-                   {:ys {} :js {} :kinfo (om) :req-end {} :cby {}} rows)
-        js (:js p1) cby (:cby p1)
+                   {:ys {} :js {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {}} rows)
+        js (:js p1) cby (:cby p1) facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1)}   ;; each unit's by its name (unit-facts!)
         ;; starts: [[rid lo hi] …] in rid order
         starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
                  (if (empty? ks) out
@@ -1703,6 +1864,7 @@
                      ;; THE ORDER IN ITS FORM
                      grp (reduce (fn [o u]
                                    (swap! u assoc :inline (get js (:r0 @u) []))
+                                   (unit-facts! u facts)
                                    (let [first-i (first (idxs-of u))
                                          key (if (and (<= lo first-i) (< first-i hi)) [:own (:form (rec first-i))] [:late])]
                                      (om-add o key [first-i u])))
@@ -1715,7 +1877,7 @@
                        (swap! u assoc :seq (if (= (first key) :own) rank 1000000)))))
                  (om-put result src (into (om-get result src []) units))))
              (om) targets)]
-        [(if every (units-every result recs kinfo reqsrc rows) result) recs clos]))))
+        [(if every (units-every result recs kinfo reqsrc rows facts) result) recs clos]))))
 
 ;; ── the canonical form, the record text, the marks (records.py canonical / record_text / pos_map / rel_pos) ─────
 
@@ -1896,8 +2058,9 @@
 ;; §2.4a; `write --overflow=throw`). A throw record carries the line `overflow throw` — a line of the record, not a
 ;; provenance line, so its digest differs from the default mode's record of the same source (vs.toolchain.session
 ;; record-digest, partition-set); a default record carries no such line and is byte for byte what it was.
-(defn- record-text [name source span mods drop-hc inline seq overflow]
-  (let [offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
+(defn- record-text [name source span mods drop-hc inline seq tc type overflow]   ;; tc: [typed-lines cost-lines]
+  (let [[typed cost] tc
+        offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
         ls (concat ["vs-record 1" (cat* "name " name) (cat* "source " source)]
                    (when (some? span) [(cat* "span sha256:" (sha span) " " (str (count span)))])
                    (when (and (some? seq) (not= seq 0)) [(cat* "order " (str seq))])
@@ -1909,7 +2072,14 @@
                         mods)
                    (mapcat (fn [m] (map-indexed (fn [k lb] (cat* "leaf " (:role m) " " (str k) " " (qbytes lb))) (:leaves m))) mods)
                    (map (fn [t] (cat* "inline " t)) (sort-strs (vec (set inline))))
+                   (when (some? type) [(type-line type)])   ;; inside record-digest: not a provenance line (U1 §2.6)
+                   ;; THE TYPED ENTRY (U2): typed / typed-call lines, sorted and deduplicated, as the inline lines
+                   (sort-strs (vec (set typed)))
                    (when drop-hc ["link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member"])
+                   ;; THE RECORD CERTIFICATE (U7 §2.6, §3 step 6): the `cost` lines in the certificate's own order, after the
+                   ;; `link` line and before `layout` — inside record-digest (not provenance): a caller's bound is computed from
+                   ;; its callees', so a changed bound moves the caller's stamp
+                   cost
                    (when (= overflow "throw") ["overflow throw"])
                    [(cat* "layout " (layout-family offs))])]
     (b/join-bytes (mapcat (fn [l] [l "\n"]) ls))))
@@ -2014,7 +2184,8 @@
     (let [rp (join-path d "record")
           old (read-bytes rp)
           _ (pm :w-dir)
-          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) (:overflow ctx))
+          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) [(or (:typed m0) []) (or (:cost m0) [])] (:type m0)
+                          (:overflow ctx))
           _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))
           _ (pm :w-with-minter)
@@ -2024,9 +2195,13 @@
         (let [wp (join-path d (cat* (:role m) ".wasm"))]
           (when (not= (read-bytes wp) (:canon m)) (write-bytes! wp (:canon m)))))
       (pm :w-write)
-      (let [dp (join-path d "deps")]
-        (if (some? (:deps m0))
-          (write-bytes! dp (py-text (b/join-bytes (mapcat (fn [n] [n "\n"]) (sort-strs (vec (set (map first (:deps m0)))))))))
+      ;; THE TYPED ENTRY (U2 §2.2 (c)): every callee a typed-call line names is a dependency, so the caller's built/ stamp
+      ;; covers the callee's record — whose typed lines and span (its summary's source) sit inside its digest — and the
+      ;; records check marks the caller stale when the callee changes, as an inline line's template does
+      (let [dp (join-path d "deps")
+            tcs (into (typed-call-callees (or (:typed m0) [])) (cost-callees (or (:cost m0) [])))]
+        (if (or (some? (:deps m0)) (seq tcs))
+          (write-bytes! dp (py-text (b/join-bytes (mapcat (fn [n] [n "\n"]) (sort-strs (vec (into (set (map first (or (:deps m0) []))) tcs)))))))
           (when (exists? dp) (wasi/path-unlink-file dp))))
       (let [pt (if (forms-quiet? ctx)
                  ""
@@ -2832,3 +3007,40 @@
       (println (cat* "KERNEL-RECORDS: " ns " " (str (count spans)) " defns + context · " root-label
                      (if (seq gone) (cat* " · removed " (str (count gone)) ": " (b/join-bytes (interpose " " gone))) "")))
       0)))
+
+;; ── TYPES AS FACTS: the coverage census (U1 §2.6, §5) ─────────────────────────────────────────────────────────────
+
+(defn- type-reason-head
+  "the head of an Any text's reason: [:any :eval] -> :eval, [:any [:no-summary \"x\"]] -> [:no-summary; nil for a typed text"
+  [t]
+  (when (starts? t "[:any ")
+    (let [x (subs t 6)
+          e (loop [i 0] (if (and (< i (count x)) (let [c (.charCodeAt x i)] (and (not= c 32) (not= c 93)))) (recur (inc i)) i))]
+      (subs x 0 e))))
+
+(defn types-census
+  "the records tool's `types` verb: RECORDS-TYPES: definitions <n> · typed <t> · any <a> · missing <m>, then one
+   RECORDS-TYPES-WHY <reason-head> <count> per Any reason (byte order) -> 1 when a record whose source is a corpus file
+   has no type line (closures, rest arms and kernel-port records carry none and are not counted), else 0;
+   corpus-only: count only the corpus files' records"
+  [vsdir root corpus-only]
+  (reset! vs-dir vsdir)
+  (let [corpus (set corpus-order)
+        st (reduce (fn [st [_ _ raw]]
+                     (let [r (read-record raw) nm (or (:name r) "") src (or (:source r) "")
+                           def? (and (not (contains? kernel-links (:link r))) (not (rest-arm? nm))
+                                     (< (find-bytes nm "/clo-" 0) 0) (not (starts? src "src/vs/kernel/")))
+                           in? (contains? corpus src)]
+                       (if (or (not def?) (and corpus-only (not in?)))
+                         st
+                         (let [t (:type r) h (when (some? t) (type-reason-head t))
+                               st (update st :n inc)]
+                           (cond (nil? t) (if in? (update st :missing inc) st)
+                                 (nil? h) (update st :typed inc)
+                                 :else (-> st (update :any inc) (update :why (fn [w] (assoc w h (inc (get w h 0)))))))))))
+                   {:n 0 :typed 0 :any 0 :missing 0 :why {}} (all-defs root))]
+    (println (cat* "RECORDS-TYPES: definitions " (str (:n st)) " · typed " (str (:typed st)) " · any " (str (:any st))
+                   " · missing " (str (:missing st))))
+    (doseq [h (sort-strs (vec (keys (:why st))))]
+      (println (cat* "RECORDS-TYPES-WHY " h " " (str (get (:why st) h)))))
+    (if (> (:missing st) 0) 1 0)))

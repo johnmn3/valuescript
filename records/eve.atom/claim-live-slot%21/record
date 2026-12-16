@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/claim-live-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:a02a8b1d0a2dae731d6dff0a647f796111c927b6de83b3f53bd6d4cdbeb14154 577
-module meta meta.wasm sha256:68959f85d5d4c5aa8b359cd80fa6ae4cb67cbfc53dd53ebc25a10df4f59ec2e9 1144 kind=0
+module meta meta.wasm sha256:5ba4be9bf7783d5108e7cd12d828a98888c90181aa10b6b6e055896f1a658eb6 1152 kind=0
 module fn fn.wasm sha256:cab0b81f2cd8ed71d32530e6b5d2fa02981c66b7f2c3828e2e384664a4017ea9 472 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:d05a203959eaa29b55a9bbaf1904c128ba36c0d023de9e1ce4b127ec88973394 972 kind=1 arity=66
 leaf meta 0 "eve.atom/claim-live-slot!"
@@ -17,12 +17,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Claim a worker slot and write its heartbeat in one step, so no recoverer ever sees the slot ACTIVE with a stale\x0a   heartbeat and judges a live opener dead. Inside a hold this process holds, a direct claim; otherwise a write to\x0a   the root (claim-slot-as-participant!'s bracket)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01held?"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01held?"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/claim-live-slot!"
 leaf fn.1 0 "clo-d6c85583ce5a2c9d"
 leaf fn.1 1 "eve.atom/mmap-claim-slot!"
@@ -33,5 +34,9 @@ leaf fn.1 5 "eve.atom/HOLD_JOINING"
 leaf fn.1 6 "lookup-value"
 leaf fn.1 7 "eve.atom/with-root-write*"
 inline eve.mem/-atomic-rmw?
+type 1 [:all [t0 t1 t2] [] [:fn [[t0] [:any [:open-protocol "eve.mem/IHostAtomics"]]] [[t1 [:or :nil t2]] [:any [:open-protocol "eve.mem/IHostAtomics"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/claim-live-slot!" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

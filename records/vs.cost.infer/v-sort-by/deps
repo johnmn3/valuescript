@@ -1,0 +1,12 @@
+>=
+conj
+count
+inc
+nth
+reduce
+vs.cost.infer/s-before?
+vs.cost.infer/v-cat
+vs.cost.infer/v-from
+vs.cost.infer/v-take
+vs.macros/cond-core
+vs.macros/defn-core

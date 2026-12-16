@@ -1,0 +1,22 @@
+vs-record 1
+name clo-b1a55a72b4666f61
+source src/java/lang/Object.vs
+span sha256:7a9e370aedd3613f3d81fe5cc359dfea3716eeede7ee30b06137434fcf166ca5 419
+module clo-b1a55a72b4666f61 clo-b1a55a72b4666f61.wasm sha256:5bd7b50e6d4bc57459404e5b3df14f21e956c23440fba3076591d651350d1f9a 3140 kind=1 cid=clo-b1a55a72b4666f61 capc=1 argc=0 arity=65
+leaf clo-b1a55a72b4666f61 0 "vs.core/rt-indexed?"
+leaf clo-b1a55a72b4666f61 1 "count"
+leaf clo-b1a55a72b4666f61 2 "nth"
+leaf clo-b1a55a72b4666f61 3 "int"
+leaf clo-b1a55a72b4666f61 4 "quot"
+leaf clo-b1a55a72b4666f61 5 "rem"
+leaf clo-b1a55a72b4666f61 6 "reduced?"
+leaf clo-b1a55a72b4666f61 7 "unreduced"
+leaf clo-b1a55a72b4666f61 8 "vs.core/rt-range-parts"
+leaf clo-b1a55a72b4666f61 9 "long"
+leaf clo-b1a55a72b4666f61 10 "less-than"
+leaf clo-b1a55a72b4666f61 11 "greater-than"
+leaf clo-b1a55a72b4666f61 12 "seq"
+leaf clo-b1a55a72b4666f61 13 "first"
+leaf clo-b1a55a72b4666f61 14 "next"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -7,12 +7,12 @@ module value value.wasm sha256:16de33a1afc6f863a11a7b3db301f622f8b135c5c1e67126b
 module meta meta.wasm sha256:885d1e4394a8226630091dd51b55c6e393948b008c69defce9b5582d5d51c52a 492 kind=0
 module meta.1 meta.1.wasm sha256:fed5d04969ed9d92fe110c67f525a8432a1ab2440924ce287a66ad91455fff64 589 kind=0
 module meta.2 meta.2.wasm sha256:782d483242da5f881e94c439e0ed919ea3ed77e216f37b56e34b3cbba7c93124 528 kind=0
-module meta.3 meta.3.wasm sha256:47aa9ca032f9e10fdb5d7c0618d0a62a330046dced5eaf2fd240eb9dac01b46b 706 kind=0
+module meta.3 meta.3.wasm sha256:0d41ef99fb4d3ea2c615db26e8304f74ece2696633ebc88e138e9b1ec21d39f1 723 kind=0
 module value.1 value.1.wasm sha256:2e8b9a9a5e6b82b1e7e25fb1ae61be5acbe70769df9f5347fd151af2a17c38fa 487 kind=2 fname=eve.core%2f%49%53tack--vs-t--pop
 module meta.4 meta.4.wasm sha256:4243eb9c84b52bb51f3720a2fbc0507e658bfa77e5424e1c31799ec11a1ac66b 491 kind=0
 module meta.5 meta.5.wasm sha256:dc807e9301d45695c9970f3fe88c7645c94b38a15561837e302d749e59bcbc26 588 kind=0
 module meta.6 meta.6.wasm sha256:aa9674c338d30138753c798bc2986b6980575740814cae0c6c94c33a5b4850d2 526 kind=0
-module meta.7 meta.7.wasm sha256:fd1967a58140f5f6842d0d29cd7460a34f2b43abf73e88f57fb34b7f35e9bea5 704 kind=0
+module meta.7 meta.7.wasm sha256:1c9fa76fd06922e052267de19adc5734b33dbf029ee03168292e9a0f3c3c8a80 721 kind=0
 leaf value 0 "eve.core/IStack--vs-t--peek"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -38,9 +38,10 @@ leaf meta.3 6 "\x01-peek"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "\x02:arglists"
 leaf meta.3 9 "\x01this"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 10 "vs.core/rt-vec-lit"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.core/IStack--vs-t--pop"
 leaf value.1 1 "object-array"
 leaf value.1 2 "vs.core/rt-def-set!"
@@ -66,8 +67,13 @@ leaf meta.7 6 "\x01-pop"
 leaf meta.7 7 "vs.core/rt-kvmap-own"
 leaf meta.7 8 "\x02:arglists"
 leaf meta.7 9 "\x01this"
-leaf meta.7 10 "list"
-leaf meta.7 11 "merge"
-leaf meta.7 12 "vs.core/prog-h-def-meta!"
+leaf meta.7 10 "vs.core/rt-vec-lit"
+leaf meta.7 11 "list"
+leaf meta.7 12 "merge"
+leaf meta.7 13 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.core/IStack--vs-t--peek" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

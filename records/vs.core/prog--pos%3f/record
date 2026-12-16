@@ -4,5 +4,9 @@ source src/vs/core.vs
 span sha256:a88f1cfeb7cb323cad26844be95b3e793433d8a3ffe5e68ed20a72263d9fc417 54
 module fn fn.wasm sha256:c7bea098e886d608a67812ff669cd02ad5c0b810a09bb9f12d52f311661d6dd5 405 kind=1
 leaf fn 0 "vs.core/rt-num"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--pos?" ["x"] [1 :if [2 :any "no-axiom >"] [3 :const :other] [4 :const :other]]]
+cost none :any 2
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
