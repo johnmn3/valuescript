@@ -30531,13 +30531,40 @@
         core (try (do (ty-infer-root-now! dnode ns) (cost-core-of qualified init)) (catch Throwable e nil))]
     (reset! ty-env env0) (reset! ty-order ord0) (reset! ty-frames fr0)
     core))
+;; cost-form-text: a metadata form's text for vs.cost.infer/analyzer-certificate, which reads it back (read-string):
+;; vs-form-to-string's text with each keyword's namespace kept. vs-form-to-string keeps none (its own note), so an ns
+;; attr map {:vs.cost/certs true} reached analyzer-certificate as "{:certs true}", which asks for nothing, and the
+;; namespace's definitions got no certificate (:vs.cost/claims, the other ns-level key, was lost the same way). An
+;; auto-resolved keyword's namespace (`::k`, read with a leading ":") prints as before. vs-form-to-string stays as it
+;; is: its other readers (a destructuring key's name, the anonymous fn name's hash) take its text. MEASURED before
+;; (2026-12-16, probe pair 3de2203944d8f779 of ts/unit-7 3c10513e215, at macro time in its session): the nsc-meta of
+;; `(ns … {:vs.cost/certs true})` printed "{:certs true}" and cost-form-claims? read it true; analyzer-certificate given
+;; "{:vs.cost/certs true}" answered a `cost v1` certificate; a defn of that namespace had var meta (:arglists :name
+;; :ns), cert-of nil, and its compiled module no `cost` text (test/vs/u7_ns_certs_test.vs; u7_sigma_test)
+(declare cost-forms-text)
+(defn cost-form-text [f]
+  (cond
+    (reader-keyword? f)
+      (let [kn (vs.reader/keyword-ns f)]
+        (if (if (nil? kn) true (string-starts-with? kn ":")) (vs-form-to-string f) (str ":" kn "/" (.-name f))))
+    (form-list? f) (str "(" (cost-forms-text f) ")")
+    (form-vector? f) (str "[" (cost-forms-text f) "]")
+    (form-map? f) (str "{" (cost-forms-text f) "}")
+    (form-set? f) (str "#{" (cost-forms-text f) "}")
+    :else (vs-form-to-string f)))
+(defn cost-forms-text [f]
+  (let [n (form-count f)]
+    (loop [i 0 s ""]
+      (if (< i n)
+        (recur (+ i 1) (if (= i 0) (cost-form-text (form-nth f 0)) (str s " " (cost-form-text (form-nth f i)))))
+        s))))
 (defn cost-def-cert [qualified name-sym dmeta ns dnode init]   ;; -> certificate text or nil; throws the refusal (§2.2)
   (if (cost-wants-cert? name-sym dmeta ns)
     (let [mf (reader-symbol-meta-form name-sym) nm (vs.analyzer-scope/nsc-meta ns)]
       (vs.cost.infer/analyzer-certificate qualified (cost-typed-core qualified dnode init ns)
-                                          (if (nil? mf) nil (vs-form-to-string mf))
-                                          (if (nil? dmeta) nil (vs-form-to-string dmeta))
-                                          (if (nil? nm) nil (vs-form-to-string nm))))
+                                          (if (nil? mf) nil (cost-form-text mf))
+                                          (if (nil? dmeta) nil (cost-form-text dmeta))
+                                          (if (nil? nm) nil (cost-form-text nm))))
     nil))
 ;; ── unit 7 step 9: THE METERED DEFINITIONS (U7 §7 Q1) — a definition whose certificate bounds σ (a `cost bound sigma`
 ;; line) has its module metered where it is emitted (vs.jit-wasm/def-meter!, boot.vs $e4_emit, vs.toolchain.meter): the

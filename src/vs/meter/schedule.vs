@@ -123,22 +123,50 @@
   [["i32.atomic.rmw." ""] ["i64.atomic.rmw." ""] ["i32.atomic.rmw8." "_u"] ["i32.atomic.rmw16." "_u"]
    ["i64.atomic.rmw8." "_u"] ["i64.atomic.rmw16." "_u"] ["i64.atomic.rmw32." "_u"]])
 
+;; THE TABLES ARE BUILT AS BUILDER CODE IS (vectors, loops, nth, conj, assoc; no sequence pipeline): the builder reads
+;; them (vs.jit-wasm/def-meter! -> vs.toolchain.meter/inject -> cost), and there each value def is its record's value
+;; module, linked into the pair. MEASURED before (2026-12-16, #18's probe pair e0f73ed7c8570cb0, its dev image, read
+;; at macro time): `instructions`, then `(vec (concat control … (map …)))`, read [] while `control` read 22 rows,
+;; `rmw-ops` 7 and `wasi-v1` 20, so `mnemonics` and `s0-v1` read {}, (cost 32) nil, and the injector refused every
+;; σ-certified def's module at its first instruction ("an operator outside σ v1" {:op 32}); vs.jit-wasm/def-meter!
+;; swallowed the refusal and the def ran unmetered. The producer: concat and map bound to prog--concat--5/--4 and
+;; prog--map and answered right at every arity; the bare `vec` was the pair's ground row program/vecof
+;; (call-by-name), which counted a delayed seq as a kernel vector — fixed there (builder_vec_items_test.vs). The
+;; pipeline stays out all the same: realized in member code, a `for` reaches seq, rest and first BY NAME, the VSv1
+;; bodies vs.core/vs-seq, vs-rest and vs-first, and vs-seq and vs-rest of a kernel list (what `range` builds there)
+;; trip RUN-TRIP vs.core/cons-cell (MEASURED the same day, the same image).
+;; A program that requires this namespace built the same tables right (278 rows, (cost 32) 1), on that pair and on main.
 (def ^:private prefix-fe-rmw
-  (vec (for [i (range (count rmw-ops)) j (range (count rmw-shapes))]
-         (let [[pre suf] (nth rmw-shapes j)]
-           [(+ 0x1e (* 7 i) j) (str pre (nth rmw-ops i) suf)]))))
+  (loop [i 0 j 0 out []]
+    (cond (>= i (count rmw-ops)) out
+          (>= j (count rmw-shapes)) (recur (+ i 1) 0 out)
+          :else (let [sh (nth rmw-shapes j)]
+                  (recur i (+ j 1) (conj out [(+ (+ 0x1e (* 7 i)) j) (str (nth sh 0) (nth rmw-ops i) (nth sh 1))]))))))
 
 ;; A value def of this namespace calls no fn of this file: its init form is a root of the core (C, 2:30 PM ET
 ;; 2026-12-14: a callee it names stays in every program), and a program that requires the namespace reads its value
 ;; defs alone (vs.main.compose/carried-data). So `op-key`, `wasi` and `host` are written out where the tables use them.
 (def instructions
   "every operator σ v1 defines, [key mnemonic] (op-key; the text format's name, `select_t` the typed select)"
-  (vec (concat control parametric-variable-table memory numeric reference
-               (map (fn [[s n]] [(+ (* 0xfc 65536) s) n]) prefix-fc)
-               (map (fn [[s n]] [(+ (* 0xfe 65536) s) n]) prefix-fe-plain)
-               (map (fn [[s n]] [(+ (* 0xfe 65536) s) n]) prefix-fe-rmw))))
+  (let [plain [control parametric-variable-table memory numeric reference]
+        prefixed [[0xfc prefix-fc] [0xfe prefix-fe-plain] [0xfe prefix-fe-rmw]]
+        out (loop [t 0 r 0 out []]
+              (cond (>= t (count plain)) out
+                    (>= r (count (nth plain t))) (recur (+ t 1) 0 out)
+                    :else (recur t (+ r 1) (conj out (nth (nth plain t) r)))))]
+    (loop [t 0 r 0 out out]
+      (cond (>= t (count prefixed)) out
+            (>= r (count (nth (nth prefixed t) 1))) (recur (+ t 1) 0 out)
+            :else (let [p (nth prefixed t)
+                        row (nth (nth p 1) r)]
+                    (recur t (+ r 1) (conj out [(+ (* (nth p 0) 65536) (nth row 0)) (nth row 1)])))))))
 
-(def mnemonics "op-key -> mnemonic" (into {} instructions))
+(def mnemonics
+  "op-key -> mnemonic"
+  (loop [i 0 m {}]
+    (if (< i (count instructions))
+      (let [row (nth instructions i)] (recur (+ i 1) (assoc m (nth row 0) (nth row 1))))
+      m)))
 
 ;; ── S0 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -150,7 +178,13 @@
 
 (def s0-v1
   "S0 v1: op-key -> cost — wasmtime 45's default weights"
-  (into {} (map (fn [[k n]] [k (if (some (fn [z] (= z n)) zero-weight) 0 1)]) instructions)))
+  (loop [i 0 m {}]
+    (if (< i (count instructions))
+      (let [row (nth instructions i)
+            n (nth row 1)
+            z (loop [j 0] (cond (>= j (count zero-weight)) false (= (nth zero-weight j) n) true :else (recur (+ j 1))))]
+        (recur (+ i 1) (assoc m (nth row 0) (if z 0 1))))
+      m)))
 
 ;; ── S1 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 

@@ -222,8 +222,13 @@
     (is (within? row x 0) (pr-str m))
     (is (= [[4 1 1] [7 1 1]] (:classes m)) "the root, and the sink its drop runs in (class 4): both freed")))
 
-(defn fresh0 [] [])
-(defn supersedes [n] (loop [i 0 v (fresh0)] (if (< i n) (recur (inc i) (conj v :k)) (count v))))
+;; The loop local's init is a literal holding a non-constant, fresh by A1's reading, so A2 rewrites the conj to
+;; rt-supersede. It was a call, `(fresh0)` of a defn answering []: since unit 3's step 7 (24b5a286db1, ad755feecb2) a
+;; :fresh call seed is bound in front of the loop, so A2 sees a local and writes no supersede, and a vector seed is
+;; taken as ZH's builder. MEASURED (2026-12-16, main 0f57675ede0 and #18's probe pair e0f73ed7c8570cb0, the same on
+;; both): this loop 2,000 class-4 blocks a 1,000 trips, its twin seeded through a fn value (no A2) 1,000 — one sink a
+;; trip over the conj's staging slot; `(fresh0)` read 2,000 on main and 1 on #18.
+(defn supersedes [n] (loop [i 0 v [n]] (if (< i n) (recur (inc i) (conj v :k)) (count v))))
 
 (deftest scope-supersede
   (let [row (axioms/row "scope/supersede" [])

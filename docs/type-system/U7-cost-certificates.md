@@ -1024,6 +1024,36 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
      - `(vs.cost.infer/in? ["a"] "a")` answers true.
      - `(vs.cost.infer/lf-text (vs.cost.infer/lf-of "3"))` stops `RUN-TRIP form 47 vs.core/cons-cell` (lf-of's `rest`).
 
+   **Re-derived 2026-12-16** on #18's probe pair e0f73ed7c8570cb0, its dev image, at macro time. Macro time reads the
+   image's own members. Each read is one program, run as `VS_CLI_SESSION_IMAGE=<image> VALUESCRIPT_PATH=<pair> bin/vs
+   run`, because a trip fails the whole compile.
+   - On a kernel LIST built the way the ground row `range` builds one, `(conj (conj (conj () 2) 1) 0)`:
+     - vs-first answers 0;
+     - vs-rest trips `RUN-TRIP vs.core/cons-cell`, and so does vs-seq;
+     - vs-seq of `(list 0 1 2)` trips the same way;
+     - vs-seq of the session's `(range 3)` trips `RUN-TRIP vs.core/seq-chain`, the same on #17's pair.
+   - **A ground row, fixed in this unit.** In the pair, member code's bare `vec` is served by program/vecof, through
+     call-by-name: a ground row wins over a member of the same name. vecof counted any rep other than a builder, a FORM
+     or a kernel vector as a kernel vector. Two results:
+     - `instructions`, which is `(vec (concat …))`, read [] at 0 rows, where 278 are due;
+     - the builder's `(vs.meter.schedule/frame-bytes x 0)` threw "page … is not resident and no tier serves it" for a
+       lazy map, a lazy concat, a `for` or a list of `[:i32 :i64 :f64]`, where the vector answers 84.
+
+     vecof now reads every such rep through `$items_vec`, as setof does; call packs keep the direct read
+     (`test/vs/builder_vec_items_test.vs`, red on that image). This does not admit the pipeline into builder code: a
+     realized `for` reaches vs-seq by name, and vs-seq trips as above.
+   - **The ns-level request for certificates was lost in the analyzer, fixed in σ's last commit.** Read on the vecof
+     unit's probe pair 3de2203944d8f779 (ts/unit-7 3c10513e215):
+     - vecof: every rep answers 84 at macro time (vector, lazy map, lazy concat, `for`, list).
+     - σ's two axiom pins pass. u7_axiom_pins_test's three failures are scope-carry's, unit 3's.
+     - u7_sigma_test stayed red: `cert-of #'long-add` was nil.
+     The analyzer hands the ns attr map to `analyzer-certificate` as text, and vs-form-to-string keeps no keyword
+     namespace, so `{:vs.cost/certs true}` arrived as `{:certs true}` (`:vs.cost/claims` the same).
+     `cost-form-text` keeps the namespace for those three texts only (`test/vs/u7_ns_certs_test.vs`).
+     With a certificate on long-add and the test marked `^{:vs/repl true}`, every other read of u7_sigma_test was green on
+     that pair (`vs test`, 8 passed, a name-level σ claim standing in): check :ok, the σ line, pin-sigma! ok and metered
+     at 1000 and 100000, the claim's eval. Without the REPL that eval answers "eval needs the REPL".
+
    **P5's change list**, frozen 2026-12-14 at 6:41 PM ET. Member code in builder style, so that it reaches none of those
    bodies:
    - vs.cost.infer: every walk goes through the builder kit at the top of the file:
@@ -1298,7 +1328,11 @@ by name and answers nil, so no call shape is in the window:
      σ bound for the caller).
    - **What is metered: a definition whose certificate bounds σ** (a `cost bound sigma` line): `vs.analyzer/
      cost-sigma-note!` names it, `boot.vs` `$e4_emit` calls `vs.jit-wasm/def-meter!` on its module once it is whole,
-     which runs `vs.toolchain.meter/inject`. Certificates are asked for only by a claim or a `{:vs.cost/certs true}`
+     which runs `vs.toolchain.meter/inject`. A module the injector refuses fails the compile, naming the definition
+     and the injector's refusal: a σ-certified definition never runs unmetered (C, 3:30 AM ET 2026-12-16: "a refused
+     inject must not run silently"; before, `def-meter!` caught the refusal and answered 0, and every σ-certified def
+     ran unmetered because the builder's `vs.meter.schedule/s0-v1` read {} — schedule.vs THE TABLES ARE BUILT AS
+     BUILDER CODE IS). Certificates are asked for only by a claim or a `{:vs.cost/certs true}`
      namespace (§2.2), so no other program is metered; builder code never is (its records' certificates are made by
      `record-certificate`, which names nothing).
    - **Where meter_left lives: one word a thread.** `ThreadUnsafe_THW_METER` in kernel.wasm (rule 12's per-thread
