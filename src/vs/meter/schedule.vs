@@ -125,12 +125,16 @@
 
 ;; THE TABLES ARE BUILT AS BUILDER CODE IS (vectors, loops, nth, conj, assoc; no sequence pipeline): the builder reads
 ;; them (vs.jit-wasm/def-meter! -> vs.toolchain.meter/inject -> cost), and there each value def is its record's value
-;; module, whose core calls the pair link binds by arity. MEASURED before (2026-12-16, #18's probe pair
-;; e0f73ed7c8570cb0, its dev image, read at macro time): `instructions`, then `(vec (concat control … (map …)))`,
-;; read [] while `control` read 22 rows, `rmw-ops` 7 and `wasi-v1` 20, so `mnemonics` and `s0-v1` read {}, (cost 32)
-;; nil, and the injector refused every σ-certified def's module at its first instruction ("an operator outside σ v1"
-;; {:op 32}); vs.jit-wasm/def-meter! swallowed the refusal and the def ran unmetered. Which call misbinds is not
-;; isolated: `concat` there takes 8 arguments, and the core keeps prog--concat--0 … --5 only (toolchain/core-set.tsv).
+;; module, linked into the pair. MEASURED before (2026-12-16, #18's probe pair e0f73ed7c8570cb0, its dev image, read
+;; at macro time): `instructions`, then `(vec (concat control … (map …)))`, read [] while `control` read 22 rows,
+;; `rmw-ops` 7 and `wasi-v1` 20, so `mnemonics` and `s0-v1` read {}, (cost 32) nil, and the injector refused every
+;; σ-certified def's module at its first instruction ("an operator outside σ v1" {:op 32}); vs.jit-wasm/def-meter!
+;; swallowed the refusal and the def ran unmetered. The producer: concat and map bound to prog--concat--5/--4 and
+;; prog--map and answered right at every arity; the bare `vec` was the pair's ground row program/vecof
+;; (call-by-name), which counted a delayed seq as a kernel vector — fixed there (builder_vec_items_test.vs). The
+;; pipeline stays out all the same: realized in member code, a `for` reaches seq, rest and first BY NAME, the VSv1
+;; bodies vs.core/vs-seq, vs-rest and vs-first, and vs-seq and vs-rest of a kernel list (what `range` builds there)
+;; trip RUN-TRIP vs.core/cons-cell (MEASURED the same day, the same image).
 ;; A program that requires this namespace built the same tables right (278 rows, (cost 32) 1), on that pair and on main.
 (def ^:private prefix-fe-rmw
   (loop [i 0 j 0 out []]

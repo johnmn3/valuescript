@@ -1024,6 +1024,25 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
      - `(vs.cost.infer/in? ["a"] "a")` answers true.
      - `(vs.cost.infer/lf-text (vs.cost.infer/lf-of "3"))` stops `RUN-TRIP form 47 vs.core/cons-cell` (lf-of's `rest`).
 
+   **Re-derived 2026-12-16** on #18's probe pair e0f73ed7c8570cb0, its dev image, at macro time. Macro time reads the
+   image's own members. Each read is one program, run as `VS_CLI_SESSION_IMAGE=<image> VALUESCRIPT_PATH=<pair> bin/vs
+   run`, because a trip fails the whole compile.
+   - On a kernel LIST built the way the ground row `range` builds one, `(conj (conj (conj () 2) 1) 0)`:
+     - vs-first answers 0;
+     - vs-rest trips `RUN-TRIP vs.core/cons-cell`, and so does vs-seq;
+     - vs-seq of `(list 0 1 2)` trips the same way;
+     - vs-seq of the session's `(range 3)` trips `RUN-TRIP vs.core/seq-chain`, the same on #17's pair.
+   - **A ground row, fixed in this unit.** In the pair, member code's bare `vec` is served by program/vecof, through
+     call-by-name: a ground row wins over a member of the same name. vecof counted any rep other than a builder, a FORM
+     or a kernel vector as a kernel vector. Two results:
+     - `instructions`, which is `(vec (concat …))`, read [] at 0 rows, where 278 are due;
+     - the builder's `(vs.meter.schedule/frame-bytes x 0)` threw "page … is not resident and no tier serves it" for a
+       lazy map, a lazy concat, a `for` or a list of `[:i32 :i64 :f64]`, where the vector answers 84.
+
+     vecof now reads every such rep through `$items_vec`, as setof does; call packs keep the direct read
+     (`test/vs/builder_vec_items_test.vs`, red on that image). This does not admit the pipeline into builder code: a
+     realized `for` reaches vs-seq by name, and vs-seq trips as above.
+
    **P5's change list**, frozen 2026-12-14 at 6:41 PM ET. Member code in builder style, so that it reaches none of those
    bodies:
    - vs.cost.infer: every walk goes through the builder kit at the top of the file:
