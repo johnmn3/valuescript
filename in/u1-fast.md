@@ -571,3 +571,12 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - next, on that pair, one at a time: the 500-form probe, the one-line-caller probe and the copy probe with inference off / on / on + VS_TYPES_LIVE=1; the five files' traces (switch off must equal pair 6bd617d7's texts; switch on must change no body); u1_live_test, the u1 and u7 xfail directories, vsm_typing_test; then the whole-corpus mints as concurrent pairs.
 - blocked: nothing.
 - needs from C: nothing new. The ruling on bar 3's default texts is still open.
+
+## 2:40 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ 7cc13d77d7 (pushed) — DO NOT LAND e52a7dbd40 OR 7cc13d77d7
+- step: the two merge commits on the branch trap with inference on, and the flip makes that the default. Do not land them. b6f7e6b14d and 9b4cbe0257 (before the merge) are unaffected.
+- measured: pair 709bc08ada5a4993, built from 7cc13d77d7 (records check stale 0, linked 2:34 AM). jit_wasm.vs's first 500 forms with VS_TYPES=1: exit 134 at the eleventh row, wasm unreachable in program/hgnm under host.property-get, from vs.analyzer/cost-root-names <- cost-pending-flush! <- ty-infer-root!. With VS_TYPES=0 the pair runs the probe (57.1 s).
+- cause: this branch had ty-root-defs answer [view raw] pairs; u7's cost-root-names (fix 2) and u7_one_inference_test read its elements as def nodes. No text conflict, so the merge did not show it. My miss: I did not check the base's new callers of functions whose answer this branch changed.
+- fix: ty-root-defs answers the nodes again, as the base's does (the raw half was no longer read). The commit is in tier 1 now; a pair of it is building, started 2:40 AM ET.
+- lost time, mine: the 37-minute build of 709bc08a.
+- blocked: nothing.
+- needs from C: nothing. I post the fixed sha and its pair's numbers when measured.
