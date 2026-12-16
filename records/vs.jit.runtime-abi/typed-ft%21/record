@@ -2,16 +2,18 @@ vs-record 1
 name vs.jit.runtime-abi/typed-ft!
 source src/vs/jit/runtime_abi.vs
 span sha256:374fd11aa96c60f44ffef8fe516aec8ff58e8ee4acb9cc8b86ec509e021447e4 630
-module fn fn.wasm sha256:fefa08789ee71847764d5b8a6283033a14ecf8bf400bf19c7ae20b31cb1f246f 1286 kind=1
+module fn fn.wasm sha256:6de781fc5a6c6af476bca096851c67466d0fdbcc0e048bbf6750c5d33111a5be 1221 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 3 "vs.core/rt-drop-own"
-leaf fn 4 "long"
-leaf fn 5 "values-equal"
-leaf fn 6 "double"
-leaf fn 7 "\x02:ok"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 3 "long"
+leaf fn 4 "values-equal"
+leaf fn 5 "double"
+leaf fn 6 "\x02:ok"
 inline vs.jit.runtime-abi/typed-vt
-inline vs.jit.wasm-builder/wasm-buffer-byte
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Counted t2] [:Seqable t1 t3] [:Seqable t2 t4] [:Seqable t3 t2]] [:fn [[t0 t1] :keyword]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.runtime-abi/typed-ft!" ["mb" "sigs"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

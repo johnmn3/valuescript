@@ -1,0 +1,11 @@
++
+<
+assoc
+conj
+count
+get
+nil?
+nth
+some?
+vs.analyzer/ty-pred-ins-vec
+vs.macros/defn-core

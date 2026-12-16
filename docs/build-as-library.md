@@ -512,7 +512,8 @@ in-process check, the kernel leg (kernel-encode compiled once, then per stale po
 
 `vs-build eve-mint <tree> <list> <out-root> [<work>]` is toolchain/eve-mint: the request stream (records.py
 split_forms, one form a request, `e<i>_f<j>_<base>`, `emit`, `dump`), the session spawned as eve-mint spawns it
-(`vs-embed --exec-load abi [--cwasm] --dir <r0>::/ <image> session lazy macros library e000.vs`), the E-row and dump
+(`vs-embed --exec-load abi [--cwasm] --dir <r0>::/ <image> session lazy macros library certs e000.vs`; `certs` since
+2026-12-15, U7 §3 step 6), the E-row and dump
 refusals, the family's records removed from <out-root>, then write `--forms --minter` (RECORDS_VANAMES), stamps and
 check in process. Identity (`e1.sh`, both over copies whose vs-embed is a stub that answers nothing): the first 10
 eve-closure files — request stream byte-identical (252 requests), 250 form files identical, stderr identical masked;

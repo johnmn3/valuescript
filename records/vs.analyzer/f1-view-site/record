@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-view-site
 source src/vs/analyzer.vs
-span sha256:4a87b53ddb0795ab625f1e6e2093c2d6285f20e5bbd41a46f3b0a3298e09910d 2718
-module fn fn.wasm sha256:9872ac0855d1386a648da02b4852b2b2888e1fabd011568c89db1cc858bfd811 9438 kind=1
+span sha256:5a5c4186eb2329cccd146801ddab309390519ab1516bbd00c3799b95974f4c3e 1685
+module fn fn.wasm sha256:242c51330df39e20f4755b285ecdaa9f9e35850e5a40a51f7340545252bbc632 5133 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "sequence"
@@ -18,47 +18,30 @@ leaf fn 11 "vs.analyzer/f1-core-head?"
 leaf fn 12 "head"
 leaf fn 13 "vs.analyzer/f1-why-off!"
 leaf fn 14 "vs.analyzer/f1-why-step-off!"
-leaf fn 15 "vs.analyzer/pl-explaining"
-leaf fn 16 "lookup-value"
-leaf fn 17 "deref"
-leaf fn 18 "vs.analyzer/pl-rows"
-leaf fn 19 "vs.analyzer/pl-off"
-leaf fn 20 "unknown-step"
-leaf fn 21 "vs.core/rt-vec-lit"
-leaf fn 22 "reset!"
-leaf fn 23 "vs.analyzer/pl-mode"
-leaf fn 24 "VS_PIPE"
-leaf fn 25 "System/getenv"
-leaf fn 26 "0"
-leaf fn 27 "vs.analyzer/pl-legal"
-leaf fn 28 "nth"
-leaf fn 29 "fn"
-leaf fn 30 "fn*"
-leaf fn 31 "vs.analyzer/f1-purity"
-leaf fn 32 "pure"
-leaf fn 33 "vs.analyzer/f1-arg-purity"
-leaf fn 34 "identity"
-leaf fn 35 "take"
-leaf fn 36 "vs.analyzer/__vs-isNumberForm"
-leaf fn 37 "less-than"
-leaf fn 38 "take-count"
-leaf fn 39 "reduce"
-leaf fn 40 "vs.analyzer/f1-nored-f"
-leaf fn 41 "vs.analyzer/accumulator-6"
-leaf fn 42 "vs.analyzer/f1-walk-q"
-leaf fn 43 "F1-OFF"
-leaf fn 44 "?"
-leaf fn 45 "purity"
-leaf fn 46 "println"
-leaf fn 47 "impure-stage"
+leaf fn 15 "fn"
+leaf fn 16 "fn*"
+leaf fn 17 "vs.analyzer/f1-purity"
+leaf fn 18 "pure"
+leaf fn 19 "vs.analyzer/f1-arg-purity"
+leaf fn 20 "identity"
+leaf fn 21 "reduce"
+leaf fn 22 "vs.analyzer/f1-nored-f"
+leaf fn 23 "vs.analyzer/accumulator-6"
+leaf fn 24 "vs.analyzer/f1-walk-q"
+leaf fn 25 "lookup-value"
+leaf fn 26 "deref"
+leaf fn 27 "F1-OFF"
+leaf fn 28 "?"
+leaf fn 29 "purity"
+leaf fn 30 "println"
 inline vs.analyzer/f1-acc-into
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/f1-why-off!
 inline vs.analyzer/f1-why-xs-off!
-inline vs.analyzer/pl-off!
-inline vs.analyzer/pl-off-row!
-inline vs.analyzer/pl-on?
-inline vs.analyzer/pl-take-open
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-view-site" ["f" "locals" "ns"] [1 :let "c" [2 :any "no-axiom form-nth"] [3 :let "nc" [4 :any "no-axiom form-count"] [5 :let "sq" [6 :any "no-axiom ="] [7 :let "parts" [8 :loop [["i" [9 :const 1]] ["ks" [10 :call "vs.analyzer/reader-accum-new"]] ["gs" [11 :call "vs.analyzer/reader-accum-new"]]] [12 :if [13 :any "no-axiom <"] [14 :let "p" [15 :call "vs.analyzer/f1-xf-steps" [16 :any "no-axiom form-nth"] [17 :var "locals"] [18 :var "ns"]] [19 :if [20 :any "no-axiom nil?"] [21 :const nil] [22 :recur [23 :any "no-axiom +"] [24 :call "vs.analyzer/f1-acc-into" [25 :var "ks"] [26 :any "no-axiom form-nth"]] [27 :call "vs.analyzer/f1-acc-into" [28 :var "gs"] [29 :any "no-axiom form-nth"]]]]] [30 :call "vs.analyzer/make-vector" [31 :call "vs.analyzer/accumulator-2" [32 :call "vs.analyzer/make-vector" [33 :var "ks"]] [34 :call "vs.analyzer/make-vector" [35 :var "gs"]]]]]] [36 :if [37 :any "no-axiom nil?"] [38 :any "op do"] [39 :let "gs'1" [40 :any "no-axiom form-nth"] [41 :let "m" [42 :any "no-axiom form-count"] [43 :let "bad" [44 :if [45 :var "sq"] [46 :loop [["i'1" [47 :const 0]]] [48 :if [49 :any "no-axiom <"] [50 :if [51 :call "vs.analyzer/f1-step-pure?" [52 :any "no-axiom form-nth"] [53 :var "locals"] [54 :var "ns"]] [55 :recur [56 :any "no-axiom +"]] [57 :var "i'1"]] [58 :const nil]]] [59 :const nil]] [60 :if [61 :any "no-axiom ="] [62 :const nil] [63 :if [64 :any "no-axiom nil?"] [65 :call "vs.analyzer/make-vector" [66 :call "vs.analyzer/accumulator-6" [67 :const :other] [68 :call "vs.analyzer/f1-nored-f" [69 :any "no-axiom form-nth"] [70 :var "locals"] [71 :var "ns"]] [72 :any "no-axiom form-nth"] [73 :any "no-axiom form-nth"] [74 :var "gs'1"] [75 :any "no-axiom form-nth"]]] [76 :any "op do"]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

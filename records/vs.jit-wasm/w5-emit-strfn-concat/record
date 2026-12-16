@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-strfn-concat
 source src/vs/jit_wasm.vs
 span sha256:b3616792e7b321f63ee192026d6cef233b5a6cf13638ecfd6b7fc236360d5b00 459
-module fn fn.wasm sha256:e1435c63c0826b38e2852bddf7788b4b4d9274158cd23bf907ca6319f93e24ee 1117 kind=1
+module fn fn.wasm sha256:ddd42ba9dc760afa9755772af6fbe4895d6a979828f84d52395cfbf626da7641 1275 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand"
@@ -11,6 +11,14 @@ leaf fn 4 "vs.jit-wasm/w5-emit-strfn-concat"
 leaf fn 5 "vs.jit-wasm/str-fi"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 7 "vs.jit-wasm/w6-mt-host"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:any [:no-summary "vs.jit-wasm/frame-count"]]] :long]]]
+typed 0 any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-strfn-concat" ["mb" "node" "env" "i" "argc"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

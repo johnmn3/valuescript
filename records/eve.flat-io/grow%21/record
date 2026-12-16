@@ -3,7 +3,7 @@ name eve.flat-io/grow!
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:fa17ae5c5a958b2b1dd3d2788ecb5ffd4b578b37dcbecf151abd4b60f6f97966 189
 module meta meta.wasm sha256:2f10343c60d3ef693d5710cbd89bb59a765c98f8476b1566df33eb4dcce99338 801 kind=0
-module fn fn.wasm sha256:1c1cb016ad4cc619c1e895f5e0a0c00a7d8b6932b8e69d0dbae16953487f1461 3005 kind=1 arity=66
+module fn fn.wasm sha256:dba7b5e82488b6f09aae45a078cf83be2112a61ebce127c99d6903a1ebc0ee50 3733 kind=1 arity=66
 leaf meta 0 "eve.flat-io/grow!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,15 +32,17 @@ leaf fn 7 "vs.core/num-max"
 leaf fn 8 "byte-array"
 leaf fn 9 "vs.core/rt-scope-open-mark"
 leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-lt"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "vs.core/num-double"
-leaf fn 14 "aget"
-leaf fn 15 "aset"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "vs.core/rt-drop-own"
-leaf fn 18 "vs.core/rt-reset-door"
-leaf fn 19 "vs.core/prog--reset!--2"
+leaf fn 11 "vs.core/num-double"
+leaf fn 12 "aget"
+leaf fn 13 "aset"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/rt-drop-own"
+leaf fn 16 "vs.core/rt-reset-door"
+leaf fn 17 "vs.core/prog--reset!--2"
 inline eve.encoding/arraycopy
+type 1 [:all [t0 t1 t2 t3] [[:Arith :max t1 :long t2] [:Get t0 [:key :b] [:atom t3]]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/grow!" ["w" "need"] [1 :let "b" [2 :any "no-axiom deref"] [3 :let "n" [4 :any "no-axiom alength"] [5 :if [6 :op ">" ["raw" "raw"] [7 :var "need"] [8 :var "n"]] [9 :let "nb" [10 :any "no-axiom byte-array"] [11 :any "op do"]] [12 :const nil]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

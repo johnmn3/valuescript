@@ -1,3 +1,8 @@
++
+<
+conj
+count
+nth
 vs.analyzer/ty-gen
-vs.analyzer/ty-vmap
+vs.core/rt-supersede
 vs.macros/defn-core

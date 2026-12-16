@@ -5,7 +5,7 @@ span sha256:9889de0b865e99241926c895598462149effc2c2c68d3b1aa00da48e8c6d9e15 206
 module meta meta.wasm sha256:99afae459b5e21c58f14b3b57a28c31c7769ad63791551c2a1fa05072c790be8 951 kind=0
 module value value.wasm sha256:e09237dca76bbe55a2fa758c247d36301d7acf8768a2a97fe70d9c51af334094 520 kind=2
 module meta.1 meta.1.wasm sha256:0eb5c4ac730d6f9b6cb8252e32eb7021c5b1570da765fe307acac26abf0866b2 702 kind=0
-module fn fn.wasm sha256:8dc692e23b78f3671fa5a211360ac96b17db641b7d5f8c194ef3763e646a6973 9534 kind=1 arity=69
+module fn fn.wasm sha256:3d731c64a9265c93ebf923fdff2bd5e64e1a972c3c0b0e566314c99bcdd1edab 8567 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/row-lookup"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,22 +75,21 @@ leaf fn 26 "symbol?"
 leaf fn 27 "vs.core/num-integer?"
 leaf fn 28 "boolean?"
 leaf fn 29 "char?"
-leaf fn 30 "=="
-leaf fn 31 "vs.core/num-equals"
-leaf fn 32 "vs.core/num-inc"
-leaf fn 33 "\x02:codes"
-leaf fn 34 "eve.codec/value->eve-bytes"
-leaf fn 35 "vs.core/num-dec"
-leaf fn 36 "vs.core/num-add"
-leaf fn 37 "vs.core/num-quot"
-leaf fn 38 "eve.flat.chunk/sym-cmp"
-leaf fn 39 "vs.core/num-neg?"
-leaf fn 40 "vs.core/num-pos?"
-leaf fn 41 "vs.core/num-ulong"
-leaf fn 42 "\x02:cols"
-leaf fn 43 "eve.flat.chunk/col-at"
-leaf fn 44 "vs.core/num-long"
+leaf fn 30 "vs.core/num-equals"
+leaf fn 31 "\x02:codes"
+leaf fn 32 "eve.codec/value->eve-bytes"
+leaf fn 33 "vs.core/num-quot"
+leaf fn 34 "eve.flat.chunk/sym-cmp"
+leaf fn 35 "vs.core/num-neg?"
+leaf fn 36 "vs.core/num-pos?"
+leaf fn 37 "\x02:cols"
+leaf fn 38 "eve.flat.chunk/col-at"
+leaf fn 39 "vs.core/num-long"
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/shape-index
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 :long [:or :nil :ratio] t2] [:any [:no-summary "float"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/row-lookup" ["ctx" "boff" "row" "k" "nf"] [1 :let "bp" [2 :call "eve.flat.chunk/batch-parts" [3 :var "ctx"] [4 :var "boff"]] [5 :let "sh" [6 :let "v__gdf1792567579_0" [7 :any "no-axiom vs.core/rt-field"] [8 :let "i__gdf1792567579_0" [9 :let "r__gdf1792567579_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1792567579_1"]]] [15 :let "r__gdf1792567579_0" [16 :any "no-axiom vs.core/rt-nth-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--nth--2"] [20 :var "r__gdf1792567579_0"]]]]] [21 :let "i" [22 :call "eve.flat.chunk/shape-index" [23 :var "ctx"] [24 :var "sh"] [25 :var "k"]] [26 :if [27 :any "no-axiom vs.core/num-neg?"] [28 :var "nf"] [29 :call "eve.flat.chunk/col-at" [30 :var "ctx"] [31 :let "v__gdf1792567579_2" [32 :any "no-axiom deref"] [33 :let "i__gdf1792567579_2" [34 :var "i"] [35 :let "r__gdf1792567579_2" [36 :any "no-axiom vs.core/rt-nth-door"] [37 :if [38 :any "no-axiom vs.core/rt-same?"] [39 :any "no-axiom vs.core/prog--nth--2"] [40 :var "r__gdf1792567579_2"]]]]] [41 :var "row"]]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

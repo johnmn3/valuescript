@@ -6823,16 +6823,49 @@
                                           (if (-finite-num? v) v 0))))
                       a)))))
 
+;; THE TABLE'S `+` FOLLOWS THE SITE'S OVERFLOW MODE (type-system unit N, pair 2; UN-one-number-system.md §2.4a). A
+;; field the recognizer read as `+` / `inc` / `dec` is byte 1, the kernel's CHECKED add: tier 1's row answers deopt on
+;; an overflow (pscr_merge_staged_chk) and the generic step redoes the row, and absorb!'s merge raises "long overflow"
+;; (pscr_combine). That is the throw mode's answer. By default a long `+` WRAPS (vs.core/num-add), so the table opens
+;; with the field as byte 3, the kernel's wrapping add — the answer the generic step's `+` and tier 2's inline combine
+;; (-agg-combine: the site's own `+`, which follows the mode by name) give there. The words are chosen where the table
+;; opens, by (vs.core/long-overflow-mode) — the analyzer answers it for the site's namespace (analyzer.vs
+;; num-full-name), so one expansion serves both modes and nothing here reads the compile's state. A table with no `+`
+;; field has one pair of words and no test. (A namespace still carrying {:vs/lang true} answers :wrap: its table wraps
+;; past the long range where tier 1 deopted to the marked `+`'s double and the merge trapped; the marker leaves in N.6.)
+(defn- -agg-wrap-ops [ops]
+  (let [n (vs.form-runtime/formCount ops)]
+    (-make-vector (loop [i 0
+                         a (-acc0)]
+                    (if (< i n)
+                      (let [o (-fnth ops i)]
+                        (recur (+ i 1)
+                               (-acc-push a (if (-val-eq (-fnth o 0) 1) (-vec2 3 (-fnth o 1)) o))))
+                      a)))))
+
+(defn- -agg-mode-word [detail j]
+  (let [thr (-fnth detail (+ 5 j))
+        wrp (-fnth (-agg-pack (-agg-wrap-ops (-fnth detail 8))) j)]
+    (if (-val-eq thr wrp)
+      thr
+      (-list4 (-sym "if")
+              (-list3 (-core-sym "=")
+                      (-list1 (vs.reader-host/sym "long-overflow-mode" "vs.core"))
+                      (-kw "throw"))
+              thr
+              wrp))))
+
 ;; open! [nf shape flags slo shi] — program_runtime.vs pscr_open's row: nf fields, the uniform long tuple shape, flags 2
-;; (bit1: promotion builds vectors of Longs — the generic step's own values), the packed combiner bytes (-agg-pack)
+;; (bit1: promotion builds vectors of Longs — the generic step's own values), the packed combiner bytes (-agg-pack) by
+;; the site's overflow mode (-agg-mode-word)
 (defn- -agg-open-call [detail tab]
   (-make-list (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc1 (-agg-pscr "open!"))
                                                                      (-fnth detail 7))
                                                           (-list3 (vs.reader-host/sym "prog-h-tuple-shape" "vs.core")
                                                                   (-fnth detail 7) 5))
                                                2)
-                                    (-fnth detail 5))
-                         (-fnth detail 6))))
+                                    (-agg-mode-word detail 0))
+                         (-agg-mode-word detail 1))))
 
 ;; the stage chain re-applied to a remaining source (the deopt continuation)
 ;; the promoted map with the generic step's values: the table opens with flags bit1, so to-persistent! builds each value

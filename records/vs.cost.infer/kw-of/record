@@ -1,0 +1,15 @@
+vs-record 1
+name vs.cost.infer/kw-of
+source src/vs/cost/infer.vs
+span sha256:96783b728a53436007068a94988c54470428c63151ed4e7a3ef93e2713d7e9c7 73
+module fn fn.wasm sha256:73b74002cef3ea5a7307605b6adb3fe5fcfb8072c1de241d99d05950f6144b06 569 kind=1
+leaf fn 0 "vs.cost.infer/claim-kws"
+leaf fn 1 "lookup-value"
+leaf fn 2 "get"
+leaf fn 3 "keyword"
+type 1 [:fn [[:string] :keyword]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/kw-of" ["s"] [1 :let "k" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :any "no-axiom keyword"] [6 :var "k"]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

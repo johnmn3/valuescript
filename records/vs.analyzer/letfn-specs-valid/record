@@ -5,5 +5,9 @@ span sha256:e2121e1447aee547bc26e4c00f6bcdc580d4c6fadf987e7e8f5a039d95566c21 395
 module fn fn.wasm sha256:af20ecb897b19ff930cbbedc5876615097d031271712926cc5d18347261aa434 1277 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/letfn-specs-valid" ["specs"] [1 :if [2 :any "no-axiom form-vector?"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "spec" [8 :any "no-axiom polymorphic-nth"] [9 :if [10 :let "and__0" [11 :any "no-axiom form-list?"] [12 :if [13 :var "and__0"] [14 :let "and__1" [15 :any "no-axiom reader-symbol?"] [16 :if [17 :var "and__1"] [18 :any "no-axiom form-vector?"] [19 :var "and__1"]]] [20 :var "and__0"]]] [21 :recur [22 :any "no-axiom +"]] [23 :const :other]]] [24 :const :other]]] [25 :const :other]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

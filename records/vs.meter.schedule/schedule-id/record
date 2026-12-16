@@ -1,33 +1,21 @@
 vs-record 1
 name vs.meter.schedule/schedule-id
 source src/vs/meter/schedule.vs
-span sha256:e1de8524b408f02d1c5049eedd5044f412d602da955cb5d9a529412cd5f7725a 335
-module fn fn.wasm sha256:ae053b6bd4f80ed0f08dd421ef64e3f6f8435fd667f492c099dd194e03ed075e 460 kind=1
-module fn.1 fn.1.wasm sha256:dbf23f646147b80f5bdb9125243513a780dcf327f5fccb49a723b8e52f019bae 424 kind=1
-module fn.2 fn.2.wasm sha256:b4fea58ee7bac984caf280238dfc3ced4cd38463d51e93b4dd0a03183475e05d 1086 kind=1
+span sha256:1309040a0369ec29f6a375caefe3296731333b6b4f67ad449425442f6ec2bd33 146
+module fn fn.wasm sha256:c5df69b8f6edb7d49f77e8328070510e46cfc65fdf5f09a359d6001e803ac482 580 kind=1
 leaf fn 0 "vs.meter.schedule/sigma-v1"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.meter.schedule/injector-version"
-leaf fn 3 "vs.meter.schedule/schedule-id"
-leaf fn.1 0 "vs.meter.schedule/injector-version"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.meter.schedule/schedule-id"
-leaf fn.2 0 "sha256:"
-leaf fn.2 1 "vs.meter.schedule/canonical"
-leaf fn.2 2 "\x0a"
-leaf fn.2 3 "count"
-leaf fn.2 4 "vs.meter.schedule/canon-chars"
-leaf fn.2 5 "lookup-value"
-leaf fn.2 6 "subs"
-leaf fn.2 7 "contains?"
-leaf fn.2 8 "vs.meter.schedule: a character outside \xcf\x83's alphabet in "
-leaf fn.2 9 "pr-str"
-leaf fn.2 10 "str"
-leaf fn.2 11 "\x02:in"
-leaf fn.2 12 "vs.core/rt-kvmap-own"
-leaf fn.2 13 "ex-info"
-leaf fn.2 14 "throw-error"
-leaf fn.2 15 "vs.toolchain.sha256/hex"
-inline vs.meter.schedule/canon-word
-layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+leaf fn 3 "sha256:"
+leaf fn 4 "vs.meter.schedule/canonical"
+leaf fn 5 "\x0a"
+leaf fn 6 "vs.meter.schedule/canon-word"
+leaf fn 7 "str"
+leaf fn 8 "vs.toolchain.sha256/hex"
+inline vs.meter.schedule/schedule-id-under
+type 1 [:fn [[] :string]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/schedule-id" [] [1 :call "vs.meter.schedule/schedule-id-under" [2 :any "op var"] [3 :any "op var"]]]
+cost none :any 2
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

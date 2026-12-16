@@ -3,7 +3,7 @@ name eve.atom/increment-epoch!
 source vendor/eve/src/eve/atom.cljc
 span sha256:7cea0b997c943187be39bc2efad25de16c35726e1adb0290bf9d1b473d81779a 89
 module meta meta.wasm sha256:49721b27ca67ebd642e788dbaa3d239e7ef5d5f73f188cd292777ba0072739c2 744 kind=0
-module fn fn.wasm sha256:35e87d01137e0913daef38b8a3b81862dacf10faeff9888d81c048ebbcdcc800 719 kind=1 arity=65
+module fn fn.wasm sha256:5fbe823affb5baa7e0c875b83c04e3c0b06dc8938d192f8cb112dd521fb6e3e8 727 kind=1 arity=65
 leaf meta 0 "eve.atom/increment-epoch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,9 @@ leaf fn 5 "eve.mem/IMemRegion--vs-t--add-i32!"
 leaf fn 6 "vs.core/rt-ptc-call3"
 leaf fn 7 "vs.core/num-inc"
 inline eve.mem/-add-i32!
+type 1 [:all [t0 t1] [[:Get t0 [:key :root-r] t1]] [:fn [[t0] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/increment-epoch!" ["env"] [1 :op "inc" ["raw"] [2 :call "eve.mem/-add-i32!" [3 :let "r__gdf1993059721_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1993059721_0"]]] [9 :any "op var"] [10 :const 1]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

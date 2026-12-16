@@ -1,0 +1,10 @@
+assoc
+deref
+get
+nil?
+nth
+reset!
+vs.analyzer/ty-const-ret
+vs.analyzer/ty-const-rets
+vs.core/rt-kvmap-own
+vs.macros/defn-core

@@ -8,5 +8,9 @@ leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 3 "vs.core/rt-drop-own"
 leaf fn 4 "\x02:ok"
+type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :keyword]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-sleb" ["mb" "n"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

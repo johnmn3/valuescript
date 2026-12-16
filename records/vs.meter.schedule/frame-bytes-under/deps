@@ -1,0 +1,8 @@
+<
+count
+get
+inc
+nth
+vec
+vs.core/num-add
+vs.macros/defn-core

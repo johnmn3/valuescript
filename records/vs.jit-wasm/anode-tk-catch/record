@@ -2,6 +2,11 @@ vs-record 1
 name vs.jit-wasm/anode-tk-catch
 source src/vs/jit_wasm.vs
 span sha256:b93baa66128a280817067b1d8c652f2ecaf76889b6db65c2208fe0982402d759 67
-module fn fn.wasm sha256:931e004e460c069318d74602f2669dcd32799019e8507ad0ef0e6ed39d541c93 333 kind=1
+module fn fn.wasm sha256:bdc722395e9786a3cf8d853befeb03a0731acc89222b1d2cc253f2fce83e4ea5 355 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/anode-tk-catch" [] [1 :any "no-axiom bit-or"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

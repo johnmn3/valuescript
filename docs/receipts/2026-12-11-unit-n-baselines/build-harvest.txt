@@ -1,0 +1,12 @@
+START 19:53:17 UTC
+VS-BUILD stale set: 1 records in 1 files (02:54:09 PM ET)
+  corpus src/vs/core.vs 1
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (02:54:10 PM ET)
+HARVEST: src/vs/core.vs · minter 53e611a8919c290b · stale 2840 doubled 0
+VS-BUILD RECORDS-CHECK: definitions 19432 · stale 2840 · doubled 0 · layout value 1361 (03:03:33 PM ET)
+
+real	10m16.200s
+user	15m2.502s
+sys	0m15.811s
+rc=1
+END 20:03:33 UTC

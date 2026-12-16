@@ -2,14 +2,22 @@ vs-record 1
 name vs.core/prog-h-lzrange
 source src/vs/core.vs
 span sha256:535ada2a58e8e7d8ef13354bf8b905682f8c4936d2ede96823d0bc276ad93228 352
-module fn fn.wasm sha256:88342f2e9504342bff4871936f01ad47e332c42bf2dd8dce1034d0c91ac3be6c 1726 kind=1
-module clo-efbafaa6b44cb1df clo-efbafaa6b44cb1df.wasm sha256:ed52e0ce7004148e9d6a7297a91ad36d21bfb293ec4a5e0a55e534a20a2e9f16 359 kind=1 cid=clo-efbafaa6b44cb1df capc=4 argc=0
+module fn fn.wasm sha256:349e8b8e5baedc2e3b1ffbd261364152a0af58ad0cb2fab9c63170701ce81f16 2015 kind=1
+module clo-efbafaa6b44cb1df clo-efbafaa6b44cb1df.wasm sha256:1eef8b487c7e09354028470751d580f277467e855c87412b0adbb8dc23ba492d 405 kind=1 cid=clo-efbafaa6b44cb1df capc=4 argc=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "identity"
 leaf fn 2 "clo-efbafaa6b44cb1df"
 leaf fn 3 "vs.core/prog-h-range-seq"
 leaf fn 4 "vs.core/frame-create"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
 leaf clo-efbafaa6b44cb1df 0 "vs.core/prog-h-lzrange"
 inline vs.core/prog-h-lzc
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t0 t3 :long] [:Arith :add t0 t4 t5] [:Arith :add t1 :long t6] [:Arith :mul t1 :long t3] [:Arith :mul t7 :long t4] [:Arith :sub t1 :long t9] [:Arith :sub t1 t7 t10] [:Arith :sub t2 t1 :long] [:Arith :sub t7 :long t8] [:Join t6 t2 t1] [:Join t9 t8 t7]] [:fn [[t0 :long t1 t2] [:any [:no-summary "vs.core/rt-nil"]]]]]
+typed 0 long,long,long,long>any fn$t0
+typed 1 double,long,double,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-lzrange" ["a" "s" "j" "n"] [1 :if [2 :any "no-axiom >="] [3 :any "no-axiom vs.core/rt-nil"] [4 :let "e" [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom +"] [8 :var "n"]] [9 :let "t" [10 :any "no-axiom vs.core/prog-h-range-seq"] [11 :loop [["q" [12 :any "no-axiom -"]] ["tail" [13 :var "t"]]] [14 :if [15 :any "no-axiom <"] [16 :var "tail"] [17 :recur [18 :any "no-axiom -"] [19 :any "no-axiom vs.core/prog-h-lzc"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

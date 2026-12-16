@@ -37,6 +37,10 @@ leaf fn 30 "boolean"
 leaf fn 31 "object"
 inline vs.core/-hostless-wall
 inline vs.core/tag-list
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "slice"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/coll-pop-rest" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :let "tag" [7 :any "no-axiom aget"] [8 :let "c" [9 :any "no-axiom alength"] [10 :if [11 :any "no-axiom ="] [12 :if [13 :any "no-axiom ="] [14 :any "op throw"] [15 :any "no-axiom vs.core/tag-list"]] [16 :if [17 :if [18 :any "no-axiom ="] [19 :const :other] [20 :any "no-axiom ="]] [21 :if [22 :any "no-axiom ="] [23 :any "op throw"] [24 :any "no-axiom vs.core/-hostless-wall"]] [25 :if [26 :any "no-axiom ="] [27 :any "op throw"] [28 :any "op interop"]]]]]] [29 :if [30 :any "no-axiom ref-instance?"] [31 :any "op throw"] [32 :any "op throw"]]]]]
+cost none :any 2
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

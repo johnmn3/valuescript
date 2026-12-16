@@ -1,13 +1,7 @@
-clojure.core/merge
 get
-list
 reduce
-repeat
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
+vs.cost.infer/m-of
 vs.cost.infer/raise
+vs.cost.infer/v-map
 vs.cost.infer/zero
 vs.macros/defn-core
-zipmap

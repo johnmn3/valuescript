@@ -3,7 +3,7 @@ name eve.vec/nth-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:7bd816d6b318e9663c9c0a28b1a4f15c77eb9f2d9d134b9fd031af67a5120fc4 510
 module meta meta.wasm sha256:00380f94d1c71ab0cfaf03b72a0032215e797dc9517779bb95fc1de1fcca8e63 799 kind=0
-module fn fn.wasm sha256:1a04745e116c65363bcd94ca6604c9d8c6aa3a60111a5511dd29b7b29c99f816 13359 kind=1 arity=70
+module fn fn.wasm sha256:df52624b6f9bdd707d00b5057042c249f0b898884b168582505a7d25c67dda39 12440 kind=1 arity=70
 leaf meta 0 "eve.vec/nth-impl"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,33 +26,35 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/NODE_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-dec"
-leaf fn 5 "eve.vec/SHIFT_STEP"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "eve.deftype-proto.alloc/node-i32"
-leaf fn 10 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 11 "vs.core/num-not-equals"
-leaf fn 12 "number?"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "byte-array"
-leaf fn 15 "mmap/u8"
-leaf fn 16 "vs.core/num-ubyte"
-leaf fn 17 "vs.core/rt-store!"
-leaf fn 18 "vs.core/rt-acc-set"
-leaf fn 19 "aset"
-leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 22 "eve.codec/eve-bytes->value"
-leaf fn 23 "eve.vec/MASK"
-leaf fn 24 "vs.core/num-zero?"
-leaf fn 25 "vs.core/num-ge"
-leaf fn 26 "vs.core/num-long"
-leaf fn 27 "mmap/i32"
+leaf fn 3 "eve.vec/SHIFT_STEP"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "eve.deftype-proto.alloc/node-i32"
+leaf fn 7 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 8 "vs.core/num-not-equals"
+leaf fn 9 "number?"
+leaf fn 10 "byte-array"
+leaf fn 11 "mmap/u8"
+leaf fn 12 "vs.core/num-ubyte"
+leaf fn 13 "vs.core/rt-store!"
+leaf fn 14 "vs.core/rt-acc-set"
+leaf fn 15 "aset"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 17 "eve.codec/eve-bytes->value"
+leaf fn 18 "eve.vec/MASK"
+leaf fn 19 "vs.core/num-zero?"
+leaf fn 20 "vs.core/num-sub"
+leaf fn 21 "vs.core/num-dec"
+leaf fn 22 "vs.core/num-ge"
+leaf fn 23 "vs.core/num-long"
+leaf fn 24 "vs.core/num-add"
+leaf fn 25 "mmap/i32"
 inline eve.vec/node-get
 inline eve.vec/read-value-block
 inline eve.vec/tail-offset-calc
+type 1 [:all [t0 t1 t2] [[:Join t0 :long :long]] [:fn [[:nil :long t0 t1 t2 :long] [:any [:arity "vs.core/num-bor" 4]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/nth-impl" ["sio" "cnt" "shift" "root" "tail" "n"] [1 :let "toff" [2 :call "eve.vec/tail-offset-calc" [3 :var "cnt"]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :call "eve.vec/read-value-block" [7 :var "sio"] [8 :call "eve.vec/node-get" [9 :var "sio"] [10 :var "tail"] [11 :op "-" ["box" "box"] [12 :var "n"] [13 :var "toff"]]]] [14 :let "val-off" [15 :loop [["node-off" [16 :var "root"]] ["sh" [17 :var "shift"]]] [18 :let "idx" [19 :op "bit-and" ["raw" "raw"] [20 :any "no-axiom vs.core/num-ushr"] [21 :any "op var"]] [22 :if [23 :any "no-axiom vs.core/num-zero?"] [24 :call "eve.vec/node-get" [25 :var "sio"] [26 :var "node-off"] [27 :var "idx"]] [28 :recur [29 :call "eve.vec/node-get" [30 :var "sio"] [31 :var "node-off"] [32 :var "idx"]] [33 :op "-" ["raw" "raw"] [34 :var "sh"] [35 :any "op var"]]]]]] [36 :call "eve.vec/read-value-block" [37 :var "sio"] [38 :var "val-off"]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

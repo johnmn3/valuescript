@@ -3,7 +3,7 @@ name eve.flat-io/elem-size
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:65d3f144f55721c4998c244a45028c0a4197995f81676026632a9e4088765fee 167
 module meta meta.wasm sha256:8985baa0197988db53cee32d001370bdaf5adb096017d7bb896ccf2363f3aacf 794 kind=0
-module fn fn.wasm sha256:fcc26b26a3c5d03613f203ab05bf81fd6aa88d5c4fdb630b3b51438925976d5d 1761 kind=1 arity=65
+module fn fn.wasm sha256:b7da3a60a48e0a55ae24be409e6df31c8e8c8d9dbd4232c7d70e64cf9edc07a7 4906 kind=1 arity=65
 leaf meta 0 "eve.flat-io/elem-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,14 +20,19 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-int"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "eve.flat-io: not a dense column kind"
-leaf fn 3 "\x02:type"
-leaf fn 4 "\x02:eve.flat-io/not-dense"
-leaf fn 5 "\x02:kind"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "ex-info"
-leaf fn 8 "throw-error"
+leaf fn 0 "eve.flat-io: not a dense column kind"
+leaf fn 1 "\x02:type"
+leaf fn 2 "\x02:eve.flat-io/not-dense"
+leaf fn 3 "\x02:kind"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/num-int"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/elem-size" ["k"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :let "or__0" [5 :any "no-axiom vs.core/num-equals"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :any "no-axiom vs.core/num-equals"] [11 :if [12 :var "or__1"] [13 :var "or__1"] [14 :any "no-axiom vs.core/num-equals"]]]]] [15 :const 1] [16 :if [17 :let "or__0'1" [18 :any "no-axiom vs.core/num-equals"] [19 :if [20 :var "or__0'1"] [21 :var "or__0'1"] [22 :any "no-axiom vs.core/num-equals"]]] [23 :const 2] [24 :if [25 :let "or__0'2" [26 :any "no-axiom vs.core/num-equals"] [27 :if [28 :var "or__0'2"] [29 :var "or__0'2"] [30 :let "or__1'1" [31 :any "no-axiom vs.core/num-equals"] [32 :if [33 :var "or__1'1"] [34 :var "or__1'1"] [35 :any "no-axiom vs.core/num-equals"]]]]] [36 :const 4] [37 :if [38 :let "or__0'3" [39 :any "no-axiom vs.core/num-equals"] [40 :if [41 :var "or__0'3"] [42 :var "or__0'3"] [43 :let "or__1'2" [44 :any "no-axiom vs.core/num-equals"] [45 :if [46 :var "or__1'2"] [47 :var "or__1'2"] [48 :any "no-axiom vs.core/num-equals"]]]]] [49 :const 8] [50 :any "op throw"]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

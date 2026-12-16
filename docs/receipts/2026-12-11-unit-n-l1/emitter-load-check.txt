@@ -1,0 +1,125 @@
+# the edited emitter forms loaded in dev sessions (they load; a session cannot run them: UN §9 N.2)
+## l1.log
+REQ: (in-ns 'vs.jit-wasm) 
+  R: -
+  (281 ms)
+REQ: (declare -wcnm call-arg call-core-name emit-gap ir-call-argc ir-get ir-lit-kind ir-type-key symref-name w5-ah-
+  (142 ms)
+REQ: (defn w5-rung-opname [nm]   (cond     (= nm "vs.core/rt-dbl-bits") 30     (= nm "vs.core/rt-lng-bits") 31     
+  R: -
+  (2241 ms)
+REQ: (defn w5-rung-call-mt [node env]   (let [op (w5-rung-op node) argc (ir-call-argc node)]     (cond       (= op 
+  R: -
+  (1823 ms)
+REQ: (defn w5-rung-test? [test env]   (if (w5-rung-frame? env)     (let [op (w5-rung-op test) argc (ir-call-argc te
+  R: -
+  (1211 ms)
+REQ: (defn w5-emit-rung-cmp [mb test env op]   (let [a (call-arg test 0) b (call-arg test 1) ca (w5-rung-mt a env) 
+  R: -
+  (1211 ms)
+REQ: (defn w5-emit-rung-test [mb test env]   (if (w5-rung-nilfold? test env)                     ;; F3f: nil? / red
+  R: -
+  (946 ms)
+REQ: (defn w5-emit-rung-int [mb node env op]   (let [c (if (= op 32) (w5-rung-mt (call-arg node 0) env) 0xF2)]     
+  R: -
+  (970 ms)
+REQ: (defn w5-emit-rung-ddiv [mb node env]   (let [a (call-arg node 0) b (call-arg node 1) ca (w5-rung-mt a env) cb
+  R: -
+  (889 ms)
+REQ: (defn w5-emit-rung-todbl [mb node env]   (let [a (call-arg node 0) c (w5-rung-mt a env)]     (w5-emit-rung mb 
+  R: -
+  (845 ms)
+REQ: (defn w5-emit-rung-call [mb node env]   (let [op (w5-rung-op node)]     (cond       (= op 0) (w5-emit-rung-arr
+  R: -
+  (1162 ms)
+REQ: (defn w5-rung-boxed-op? [op]                           ;; unit N: 76, a Double `/` (its class is its operands'
+  R: -
+  (894 ms)
+REQ: (defn w5-rung-boxed? [node env]                       ;; a frame that is no rung frame pays one env read (no c
+  R: -
+  (884 ms)
+REQ: (defn w5-nilbool-node? [node]   (let [tn (ir-type-key node)]     (cond       (= tn 0x4e4c4954)       (let [k (
+  R: -
+  (1256 ms)
+REQ: (defn w6nb-call-hit? [node]   (let [f (ir-get node "fn")]     (if (= (ir-type-key f) 0x4e53594d)              
+  R: -
+  (1015 ms)
+REQ: (defn w5-sc-dbl-edge-call? [node] (let [op (w5-rung-op node)] (and (>= op 76) (<= op 78)))) 
+  (12 ms)
+REQ: (defn w5-sc-div-call? [node]   (let [op (w5-rung-op node)] (and (>= op 62) (<= op 64) (= (ir-call-argc node) 2
+ses/ses-eager.sh: line 12: EMB[1]: unbound variable
+rc=1
+
+## l1b.log
+REQ: (in-ns 'vs.jit-wasm) 
+  R: -
+  (248 ms)
+REQ: (declare ir-call-argc w5-ah-numeric-callee? w5-rung-num-op? w5-rung-op w5-sc-dbl-edge-call? w5-sc-div-call? w5
+  (21 ms)
+REQ: (defn w5-sc-dbl-edge-call? [node] (let [op (w5-rung-op node)] (and (>= op 76) (<= op 78)))) 
+  R: -
+  (781 ms)
+REQ: (defn w5-sc-div-call? [node]   (let [op (w5-rung-op node)] (and (>= op 62) (<= op 64) (= (ir-call-argc node) 2
+  R: -
+  (796 ms)
+REQ: (defn w5-sc-numeric-call? [node]   (or (w5-rung-num-op? (w5-rung-op node)) (w5-ah-numeric-callee? node) (w5-sc
+  R: -
+  (837 ms)
+REQ: (in-ns 'vs.wasm.backend) 
+  R: -
+  (282 ms)
+REQ: (declare d-emit-rung d-rung-addr d-rung-arr-aget d-rung-bit d-rung-call d-rung-cmp d-rung-count d-rung-dbl-lit
+  (60 ms)
+REQ: (defn d-rung-int   "w5-emit-rung-int: (long x) of an operand the rung does not class long is THE LONG BINDING 
+  R: -
+  (961 ms)
+REQ: (defn d-rung-ddiv   "w5-emit-rung-ddiv (unit N, THE DOUBLE EDGE, op 76): (/ a b) with a Double operand — bot
+  R: -
+  (936 ms)
+REQ: (defn d-rung-todbl   "w5-emit-rung-todbl (unit N, THE DOUBLE EDGE, op 77): (double x) — a long converted (f6
+  R: -
+  (868 ms)
+REQ: (defn d-rung-call   "w5-emit-rung-call"   [cx node env]   (let [op (vs.jit-wasm/w5-rung-op node)]     (cond   
+  R: -
+  (1246 ms)
+REQ: (defn d-rung-cmp   "w5-emit-rung-cmp: a fused two-operand test — both long: the i64 compare (11 lt 12 gt 13 
+  R: -
+  (1267 ms)
+REQ: (defn d-rung-test   "w5-emit-rung-test: the fused test's raw 0/1 i32 form — F3f's nil? / reduced? of a rung 
+  R: -
+  (1059 ms)
+REQ: (in-ns 'user) 
+  R: -
+  (304 ms)
+REQ: [(vs.jit-wasm/w5-rung-opname "double") (vs.jit-wasm/w5-rung-opname "==") (vs.jit-wasm/w5-rung-opname "vs.core/
+  R: -
+  (320 ms)
+vs-aot: m.wasm: compiled in 74 ms, linked in 62 ms
+vs-embed-native: record 33 742 B f9999c8ab029 cache-hit emit 0 us cc 0 us dlopen 76 us
+vs-embed-native: records 34: 34 from the cache, 0 built at load, 0 interpreted (0 promoted, 0 functions swapped; tier native, promote at 1000)
+rc=0
+
+## l1c.log
+REQ: (in-ns 'vs.jit-wasm) 
+  R: -
+  (253 ms)
+REQ: (declare w5-f3d? w5-f3h? w5-f5? w5-rung-boxed-op? w5-rung-opname) 
+  (15 ms)
+REQ: (defn w5-rung-opname [nm]   (cond     (= nm "vs.core/rt-dbl-bits") 30     (= nm "vs.core/rt-lng-bits") 31     
+  R: -
+  (2207 ms)
+REQ: (defn w5-rung-boxed-op? [op]                           ;; unit N: 76, a Double `/` (its class is its operands'
+  R: -
+  (409 ms)
+REQ: (in-ns 'user) 
+  R: -
+  (290 ms)
+REQ: (spit "chk4.txt" (pr-str [(vs.jit-wasm/w5-rung-opname "double") (vs.jit-wasm/w5-rung-opname "==") (vs.jit-wasm
+  R: -
+  (339 ms)
+vs-aot: m.wasm: compiled in 71 ms, linked in 58 ms
+vs-embed-native: record 10 922 B 4253cabf10a5 cache-hit emit 0 us cc 0 us dlopen 52 us
+vs-embed-native: records 11: 11 from the cache, 0 built at load, 0 interpreted (0 promoted, 0 functions swapped; tier native, promote at 1000)
+rc=0
+[77 78 76 77 32 32 33 33 1 63 75 true false]
+

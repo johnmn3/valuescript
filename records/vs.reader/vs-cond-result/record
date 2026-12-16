@@ -23,5 +23,9 @@ leaf fn 16 "vs.reader"
 leaf fn 17 "vs.reader/reader-symbol"
 leaf fn 18 "vs.reader/reader-accum-push"
 leaf fn 19 "vs.reader/vs-cond-select"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/vs-cond-result" ["reader" "pairs0" "splicing"] [1 :let "mode" [2 :any "no-axiom deref"] [3 :let "pairs" [4 :call "vs.reader/make-list" [5 :var "pairs0"]] [6 :if [7 :any "no-axiom ="] [8 :call "vs.reader/reader-error!" [9 :var "reader"] [10 :const :other]] [11 :if [12 :any "no-axiom ="] [13 :any "op throw"] [14 :if [15 :any "no-axiom ="] [16 :call "vs.reader/make-list" [17 :call "vs.reader/reader-accum-push" [18 :call "vs.reader/reader-accum-push" [19 :call "vs.reader/reader-accum-push" [20 :call "vs.reader/reader-accum-new"] [21 :call "vs.reader/reader-symbol" [22 :const :other] [23 :const :other]]] [24 :var "pairs"]] [25 :var "splicing"]]] [26 :call "vs.reader/vs-cond-select" [27 :var "reader"] [28 :var "pairs"] [29 :var "splicing"] [30 :const 0]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

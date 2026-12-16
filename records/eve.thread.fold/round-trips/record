@@ -3,7 +3,7 @@ name eve.thread.fold/round-trips
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:4546dfae905c2dc84d775116e51a9d07a7684974f632aae4583d7a325aacd81f 333
 module meta meta.wasm sha256:653abdf9d23b51e2ec381c20950c8af5e8a0ff172f0feaf55ac20b442e5da483 968 kind=0
-module fn fn.wasm sha256:7826bee25e7596612547fde9fa5286d3f15e4f972cabb912df742234a5e0b847 1029 kind=1 arity=66
+module fn fn.wasm sha256:f5e575acfdfd1158fc5058d8a12900f6925ecc09b0bb1150c797df84611f4b5b 947 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/round-trips"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,7 +30,10 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "\x01eve.thread.fold\x00noop"
 leaf fn 5 "eve.thread.pool/submit"
 leaf fn 6 "deref"
-leaf fn 7 "vs.core/num-inc"
 inline eve.thread.fold/now
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple :long [:any [:no-summary "System/currentTimeMillis"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/round-trips" ["p" "args"] [1 :let "t0" [2 :call "eve.thread.fold/now"] [3 :loop [["k" [4 :const 0]]] [5 :if [6 :let "or__0" [7 :any "no-axiom vs.core/num-ge"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom vs.core/num-ge"]]] [12 :any "vector-items"] [13 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

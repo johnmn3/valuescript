@@ -2,31 +2,36 @@ vs-record 1
 name vs.analyzer/eo-note-def!
 source src/vs/analyzer.vs
 span sha256:95ea9ed177555e3bab3357cc0f56e4131277be1be56c3ae2ab75f983704cbbc1 356
-module fn fn.wasm sha256:65b17edebb73f5d3b3c5fc917cdc7dc5b1eef181fb21cbb21d3fa6d7e30442d5 3039 kind=1
+module fn fn.wasm sha256:448ce90f23483700f1d445fce74705e42356e4f3525c9d940ae9852ebc613bc6 3390 kind=1
 leaf fn 0 "vs.analyzer/eo-ns"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.core/rt-vec-lit"
 leaf fn 4 "vs.analyzer/eo-table-push!"
 leaf fn 5 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 6 "vs.analyzer/f1-meta-rebind?"
-leaf fn 7 "dyn"
-leaf fn 8 "form-count"
-leaf fn 9 "greater-than"
-leaf fn 10 "js-nth"
-leaf fn 11 "fn"
-leaf fn 12 "values-equal"
-leaf fn 13 "fn*"
-leaf fn 14 "vs.analyzer/eo-arities-at"
-leaf fn 15 "vs.analyzer/eo-note-arities!"
-leaf fn 16 ""
-leaf fn 17 "atom"
-leaf fn 18 "volatile!"
-leaf fn 19 "cell"
-leaf fn 20 "val"
+leaf fn 6 "vs.analyzer/eo-meta-mark"
+leaf fn 7 "vs.analyzer/f1-meta-rebind?"
+leaf fn 8 "dyn"
+leaf fn 9 "form-count"
+leaf fn 10 "greater-than"
+leaf fn 11 "js-nth"
+leaf fn 12 "fn"
+leaf fn 13 "values-equal"
+leaf fn 14 "fn*"
+leaf fn 15 "vs.analyzer/eo-arities-at"
+leaf fn 16 "vs.analyzer/eo-note-arities!"
+leaf fn 17 ""
+leaf fn 18 "atom"
+leaf fn 19 "volatile!"
+leaf fn 20 "cell"
+leaf fn 21 "val"
 inline vs.analyzer/eo-arities
 inline vs.analyzer/eo-head-name
 inline vs.analyzer/eo-note-flags!
 inline vs.analyzer/fn-form?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t3] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t2 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t4] [:Join [:tuple] t4 t3] [:Seqable t3 t5] [:Seqable t5 [:any [:no-summary "form-nth"]]]] [:fn [[:string t0 [:or :nil t1] t2 :nil] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-note-def!" ["qualified" "name-sym" "dmeta" "init" "ns"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

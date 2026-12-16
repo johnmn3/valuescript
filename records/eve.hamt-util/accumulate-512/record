@@ -3,7 +3,7 @@ name eve.hamt-util/accumulate-512
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:618989b3a9f67fad03b7d5056dbe55ef86f626c8fa88fa36108cb725700cbb32 505
 module meta meta.wasm sha256:ac5f7da19ad08b6ffcf420eacf23c8016fd9c95fc7958584e59e81c596a645e2 856 kind=0
-module fn fn.wasm sha256:e0df2fdc3c06f2ac2e7252c3d6ea07a614f2e092981d7ee9bc3a45e4fa27ff7c 66456 kind=1 arity=68
+module fn fn.wasm sha256:b3edebd8bf4689b690ff13b8692c68d306ebec480e04663cd3d70e0f0acadc3c 54027 kind=1 arity=68
 leaf meta 0 "eve.hamt-util/accumulate-512"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,37 +28,40 @@ leaf fn 1 "map?"
 leaf fn 2 "record?"
 leaf fn 3 "meta"
 leaf fn 4 "transient"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/rt-scope-open-mark"
-leaf fn 9 "aget"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "eve.hamt-util/xxh3-secret"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.core/num-double"
-leaf fn 14 "identity"
-leaf fn 15 "vs.core/rt-vec-lit"
-leaf fn 16 "vs.core/rt-nth-door"
-leaf fn 17 "vs.core/prog--nth--2"
-leaf fn 18 "nth"
-leaf fn 19 "eve.hamt-util/u32-range"
-leaf fn 20 "vs.core/num-ge"
-leaf fn 21 "vs.core/num-sub"
-leaf fn 22 "vs.core/rt-assoc-door"
-leaf fn 23 "vs.core/prog--assoc!--3"
-leaf fn 24 "second"
-leaf fn 25 "first"
-leaf fn 26 "eve.hamt-util/mul128"
-leaf fn 27 "vs.core/rt-drop-own"
-leaf fn 28 "vs.core/num-inc"
-leaf fn 29 "persistent!"
-leaf fn 30 "assoc"
-leaf fn 31 "vs.core/num-long"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "eve.hamt-util/xxh3-secret"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-double"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "vs.core/rt-nth-door"
+leaf fn 15 "vs.core/prog--nth--2"
+leaf fn 16 "nth"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "eve.hamt-util/u32-range"
+leaf fn 19 "vs.core/num-ge"
+leaf fn 20 "vs.core/num-sub"
+leaf fn 21 "vs.core/rt-assoc-door"
+leaf fn 22 "vs.core/prog--assoc!--3"
+leaf fn 23 "second"
+leaf fn 24 "first"
+leaf fn 25 "eve.hamt-util/mul128"
+leaf fn 26 "vs.core/rt-drop-own"
+leaf fn 27 "persistent!"
+leaf fn 28 "assoc"
+leaf fn 29 "vs.core/num-long"
+leaf fn 30 "vs.core/num-mul"
 inline eve.hamt-util/add64
 inline eve.hamt-util/m32to64
 inline eve.hamt-util/read-u64le
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t2 :long t4] [:Arith :add t3 :long t6] [:Arith :add t4 :long t5] [:Arith :add t5 :long t8] [:Arith :add t6 :long t7] [:Arith :add t7 :long t9] [:Assoc t10 :long [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t11] [:Assoc t11 :long [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t12] [:Join t0 t12 t10]] [:fn [[t0 t1 t2 t3] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/accumulate-512" ["acc" "buf" "off" "sec-off"] [1 :if [2 :if [3 :any "no-axiom clojure.core/vector?"] [4 :const :other] [5 :if [6 :any "no-axiom clojure.core/map?"] [7 :if [8 :any "no-axiom clojure.core/record?"] [9 :const :other] [10 :any "no-axiom clojure.core/nil?"]] [11 :const :other]]] [12 :loop [["i" [13 :const 0]] ["acc'1" [14 :any "no-axiom clojure.core/transient"]]] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "i"] [18 :const 8]] [19 :let "data-val" [20 :call "eve.hamt-util/read-u64le" [21 :var "buf"] [22 :op "+" ["box" "box"] [23 :var "off"] [24 :op "*" ["box" "box"] [25 :var "i"] [26 :const 8]]]] [27 :let "data-key" [28 :call "eve.hamt-util/xor64" [29 :var "data-val"] [30 :call "eve.hamt-util/s64" [31 :op "+" ["box" "box"] [32 :var "sec-off"] [33 :op "*" ["box" "box"] [34 :var "i"] [35 :const 8]]]]] [36 :let "acc'2" [37 :let "t__tdf54040626_2" [38 :var "acc'1"] [39 :let "k__tdf54040626_2" [40 :op "bit-xor" ["raw" "raw"] [41 :var "i"] [42 :const 1]] [43 :let "x__tdf54040626_2" [44 :call "eve.hamt-util/add64" [45 :let "v__gdf54040626_4" [46 :var "acc'1"] [47 :let "i__gdf54040626_4" [48 :op "bit-xor" ["raw" "raw"] [49 :var "i"] [50 :const 1]] [51 :let "r__gdf54040626_4" [52 :any "no-axiom vs.core/rt-nth-door"] [53 :if [54 :any "no-axiom vs.core/rt-same?"] [55 :any "no-axiom vs.core/prog--nth--2"] [56 :var "r__gdf54040626_4"]]]]] [57 :var "data-val"]] [58 :let "r__tdf54040626_2" [59 :any "no-axiom vs.core/rt-assoc-door"] [60 :if [61 :any "no-axiom vs.core/rt-same?"] [62 :var "r__tdf54040626_2"] [63 :any "no-axiom vs.core/prog--assoc!--3"]]]]]] [64 :let "acc'3" [65 :let "t__tdf54040626_5" [66 :var "acc'2"] [67 :let "k__tdf54040626_5" [68 :var "i"] [69 :let "x__tdf54040626_5" [70 :call "eve.hamt-util/add64" [71 :let "r__gdf54040626_7" [72 :any "no-axiom vs.core/rt-nth-door"] [73 :if [74 :any "no-axiom vs.core/rt-same?"] [75 :any "no-axiom vs.core/prog--nth--2"] [76 :var "r__gdf54040626_7"]]] [77 :call "eve.hamt-util/m32to64" [78 :any "no-axiom second"] [79 :any "no-axiom first"]]] [80 :let "r__tdf54040626_5" [81 :any "no-axiom vs.core/rt-assoc-door"] [82 :if [83 :any "no-axiom vs.core/rt-same?"] [84 :var "r__tdf54040626_5"] [85 :any "no-axiom vs.core/prog--assoc!--3"]]]]]] [86 :any "op do"]]]]] [87 :any "no-axiom clojure.core/persistent!"]]] [88 :loop [["i'1" [89 :const 0]] ["acc'4" [90 :var "acc"]]] [91 :if [92 :op "<" ["raw" "raw"] [93 :var "i'1"] [94 :const 8]] [95 :let "data-val'1" [96 :call "eve.hamt-util/read-u64le" [97 :var "buf"] [98 :op "+" ["box" "box"] [99 :var "off"] [100 :op "*" ["box" "box"] [101 :var "i'1"] [102 :const 8]]]] [103 :let "data-key'1" [104 :call "eve.hamt-util/xor64" [105 :var "data-val'1"] [106 :call "eve.hamt-util/s64" [107 :op "+" ["box" "box"] [108 :var "sec-off"] [109 :op "*" ["box" "box"] [110 :var "i'1"] [111 :const 8]]]]] [112 :let "acc'5" [113 :any "no-axiom assoc"] [114 :let "acc'6" [115 :any "no-axiom assoc"] [116 :any "op do"]]]]] [117 :var "acc'4"]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

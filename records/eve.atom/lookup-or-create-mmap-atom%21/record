@@ -45,5 +45,9 @@ inline eve.atom/-registry-cache
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
 inline eve.atom/read-registry
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil [:seq t3]] [:or :nil [:seq t4]] [:or :nil t5]] [:Seqable t1 t3] [:Seqable t5 t4]] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/lookup-or-create-mmap-atom!" ["domain" "kw-str" "initial-val"] [1 :let "cache" [2 :call "eve.atom/-registry-cache" [3 :var "domain"]] [4 :let "ds" [5 :call "eve.atom/atom-domain-state" [6 :var "domain"]] [7 :let "if_let__0" [8 :let "c__gdf1227895238_0" [9 :any "no-axiom deref"] [10 :let "k__gdf1227895238_0" [11 :var "kw-str"] [12 :let "r__gdf1227895238_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf1227895238_0"]]]]] [18 :if [19 :var "if_let__0"] [20 :let "cached-idx" [21 :var "if_let__0"] [22 :call "eve.atom/MmapAtom--vs-new" [23 :var "ds"] [24 :var "cached-idx"]]] [25 :let "reg" [26 :call "eve.atom/read-registry" [27 :var "ds"]] [28 :let "if_let__0'1" [29 :let "r__gdf1227895238_1" [30 :any "no-axiom vs.core/rt-get-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--get--2"] [34 :var "r__gdf1227895238_1"]]] [35 :if [36 :var "if_let__0'1"] [37 :let "slot-idx" [38 :var "if_let__0'1"] [39 :any "op do"]] [40 :call "eve.atom/create-mmap-atom!" [41 :var "domain"] [42 :var "kw-str"] [43 :var "initial-val"]]]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

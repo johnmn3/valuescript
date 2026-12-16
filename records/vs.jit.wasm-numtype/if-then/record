@@ -4,5 +4,9 @@ source src/vs/jit/wasm_numtype.vs
 span sha256:4f1d4717fcd36f88d39e6c63cafc8b9eb83918ae07f30338761494b8ff39b35b 38
 module fn fn.wasm sha256:7323e27022c2120c7857416c716b17865a10053498ae0378c9f396348804ee51 338 kind=1
 leaf fn 0 "nth"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-numtype/if-then" ["node"] [1 :any "no-axiom nth"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

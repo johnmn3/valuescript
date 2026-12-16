@@ -5,12 +5,16 @@
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "eve/flat-io"
  :by "cohost-release (release/g4-caps-g1g3) for John Newman"
- :why "G4/G5 review: eve/flat-io regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :why "G4/G5 review: eve/flat-io regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records HUB NOTE (2026-12-16, landing #18; the 2026-12-13 coordinator ruling applied: kept as flagged static reach): unit 4's host-name table (vs.toolchain.caps) maps Thread/sleep and sleep, which the hand lists before it did not; task-loop! (vs.core) sleeps on a timer and runs tasks that write, so a record whose reach crosses vs.core/deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop! -> Thread/sleep reaches those capabilities. Hubs: task-loop!, Thread/sleep."
  :namespaces #{"eve.flat-io"}
- :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/stdin" "eve.flat-io/buf-align -> eve.flat-io/buf-pos -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
            "wasi:clocks/wall-clock" "eve.flat-io/buf-align -> eve.flat-io/buf-pos -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
            "wasi:filesystem/preopens" "eve.flat-io/buf-align -> eve.flat-io/buf-pos -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
            "wasi:filesystem/types" "eve.flat-io/buf-align -> eve.flat-io/buf-pos -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
-           "wasi:io/streams" "eve.flat-io/buf-align -> eve.flat-io/buf-pos -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
+           "wasi:io/streams" "eve.flat-io/buf-align -> eve.flat-io/buf-pos -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:cli/stderr" "eve.flat-io/grow! -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:cli/stdout" "eve.flat-io/grow! -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:clocks/monotonic-clock" "eve.flat-io/grow! -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"
+           "wasi:io/poll" "eve.flat-io/grow! -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"}
  :dynamic false}

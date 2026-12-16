@@ -3,7 +3,7 @@ name eve.codec/encode-fresh-pointer
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:e8b2abc5257380106ac15bc900ea8fc5e8a5e6b1e5388297237929cfabd89561 272
 module meta meta.wasm sha256:9471578f5c055069dec63bd48376271dafd4e0075cf0f6575b9d5edfa5dbcad1 1005 kind=0
-module fn fn.wasm sha256:a468613fb9ea6f359b91e965ad4e88a1d767137c196fe93ee5a1099dc67ed5a6 2612 kind=1 arity=65
+module fn fn.wasm sha256:013eecfcf714cb2b5f2d42441836c70290e66d952a6dc21eb97392ee1124d757 2620 kind=1 arity=65
 leaf meta 0 "eve.codec/encode-fresh-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,5 +42,9 @@ leaf fn 17 "vs.core/rt-acc-set"
 leaf fn 18 "aset"
 leaf fn 19 "vs.core/rt-lng-bits"
 inline eve.codec/encode-eve-pointer
+type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/encode-fresh-pointer" ["eve-inst"] [1 :call "eve.codec/encode-eve-pointer" [2 :var "eve-inst"]]]
+cost none :callee 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.cost.infer/op-n?
+source src/vs/cost/infer.vs
+span sha256:3121fad3375743c1ca35799b4ef9e66c8e8b158fe079975d7df9e72014d7006a 90
+module fn fn.wasm sha256:5f7379fd6404af17e01651d98d1e2af00f76a48aa33de8226fd229f7610b0083 828 kind=1
+leaf fn 0 "\x02:op"
+leaf fn 1 "second"
+leaf fn 2 "values-equal"
+leaf fn 3 "nth"
+leaf fn 4 "count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t2 t3] [:Counted t0] [:Seqable t0 t4]] [:fn [[t0 t1 t2] :boolean]]]
+typed 0 any,any,long>any fn$t0
+typed 1 any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/op-n?" ["n" "o" "argc"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :any "no-axiom ="] [10 :var "and__1"]]] [11 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

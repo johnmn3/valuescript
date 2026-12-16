@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-named-root!
 source src/vs/analyzer.vs
 span sha256:ee67537f9eb6998ed4f92a5580b1be220a99539966b2582367510c7d8eccae33 319
-module fn fn.wasm sha256:2a0702442555622a6c079c912fc1ad963c5831bb149c0bb87dff2dce3e61284c 969 kind=1
+module fn fn.wasm sha256:bcd93d1c2861fd3d6680f55e9f6c4de1f6ccbfe014513e2ca53a17ec35fa7554 997 kind=1
 leaf fn 0 "vs.analyzer/eo-rk"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -11,5 +11,10 @@ leaf fn 4 "count"
 leaf fn 5 "nth"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.analyzer/eo-root-make!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-named-root!" ["kind" "name"] [1 :let "ks" [2 :any "no-axiom deref"] [3 :let "ns" [4 :any "no-axiom deref"] [5 :let "n" [6 :any "no-axiom count"] [7 :let "hit" [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom ="] [16 :const :other]] [17 :var "i"] [18 :recur [19 :any "no-axiom +"]]] [20 :const -1]]] [21 :if [22 :any "no-axiom <"] [23 :call "vs.analyzer/eo-root-make!" [24 :var "kind"] [25 :var "name"]] [26 :var "hit"]]]]]]]
+cost none :any 2
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

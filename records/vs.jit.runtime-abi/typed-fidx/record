@@ -2,10 +2,18 @@ vs-record 1
 name vs.jit.runtime-abi/typed-fidx
 source src/vs/jit/runtime_abi.vs
 span sha256:37260ab2145c540d147524f6641c447768c14cb5024921874aa0d967e235c119 402
-module fn fn.wasm sha256:91e72aea61d404dd0c14664ce2034a4e5b11d0a322f73979540d9730ff655fa5 830 kind=1
+module fn fn.wasm sha256:3327151acb6d39b34d50af04a8b8c3b669127c76c6f814ccd1c10e7a6c60dc34 976 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "conj"
 leaf fn 3 "vs.core/rt-supersede"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t1 :long t4] [:Conj t3 t4 t8] [:Conj t5 t6 t7] [:Counted t0] [:Counted t2] [:Join [:tuple] t7 t5] [:Join t5 t8 t3] [:Seqable t0 t6]] [:fn [[t0 t1 t2] t3]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.runtime-abi/typed-fidx" ["own" "tbase" "sigs"] [1 :let "v" [2 :loop [["i" [3 :const 0]] ["v'1" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom inc"] [9 :any "conj-receiver"]] [10 :var "v'1"]]] [11 :loop [["k" [12 :const 0]] ["v'2" [13 :var "v"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom inc"] [18 :any "conj-receiver"]] [19 :var "v'2"]]]]]
+cost none :any 6
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,7 +3,7 @@ name eve.thread.cell/claim-next-held!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:8f7ad6df1c2b84b41676f268e15ecb8239d74be24e32ee4351e8a4572a842731 383
 module meta meta.wasm sha256:ede0fb1e92730c87811d4042bc3084b28b98b91b194c1da91f624fb7c88c0acd 1016 kind=0
-module fn fn.wasm sha256:8110fa2407653c1faf03eaf3ab0c2a5fb86224c709c9d0739b8a32125cbf34c4 1843 kind=1 arity=65
+module fn fn.wasm sha256:b928c0294c81e022243fb719e77acd29604b2554f8b74bc792e9dcce340f47c8 1851 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/claim-next-held!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,5 +47,9 @@ leaf fn 22 "vs.core/rt-vec-lit"
 leaf fn 23 "swap!"
 inline eve.thread.cell/pop-q!
 inline eve.thread.cell/running-push!
+type 1 [:all [t0] [[:Get t0 [:key :queue] [:atom [:any [:arity "assoc" 5]]]]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/claim-next-held!" ["c"] [1 :loop [] [2 :let "when_let__0" [3 :call "eve.thread.cell/pop-q!" [4 :let "r__gdf569879251_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf569879251_0"]]]] [10 :if [11 :var "when_let__0"] [12 :let "e" [13 :var "when_let__0"] [14 :let "if_let__0" [15 :call "eve.thread.cell/claim!" [16 :var "e"]] [17 :if [18 :var "if_let__0"] [19 :let "token" [20 :var "if_let__0"] [21 :any "op do"]] [22 :recur]]]] [23 :const nil]]]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

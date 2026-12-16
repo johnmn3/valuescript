@@ -11,5 +11,9 @@ leaf fn 4 "vs.analyzer/case-build"
 leaf fn 5 "values-equal"
 leaf fn 6 "vs.analyzer/clause-pair"
 leaf fn 7 "vs.analyzer/reader-accum-push"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-if-node"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-case" ["form" "scope" "ns" "opts"] [1 :let "expr" [2 :call "vs.analyzer/vs-analyze" [3 :any "no-axiom form-nth"] [4 :var "scope"] [5 :var "ns"] [6 :var "opts"]] [7 :let "n" [8 :any "no-axiom form-count"] [9 :let "clauses" [10 :call "vs.analyzer/reader-accum-new"] [11 :loop [["i" [12 :const 2]] ["dflt" [13 :const nil]]] [14 :if [15 :any "no-axiom >="] [16 :call "vs.analyzer/case-build" [17 :var "expr"] [18 :var "clauses"] [19 :if [20 :var "dflt"] [21 :var "dflt"] [22 :call "vs.analyzer/make-literal-node" [23 :const nil]]]] [24 :if [25 :any "no-axiom ="] [26 :recur [27 :var "n"] [28 :call "vs.analyzer/vs-analyze" [29 :any "no-axiom form-nth"] [30 :var "scope"] [31 :var "ns"] [32 :var "opts"]]] [33 :let "testVal" [34 :call "vs.analyzer/vs-analyze" [35 :any "no-axiom form-nth"] [36 :var "scope"] [37 :var "ns"] [38 :var "opts"]] [39 :let "then" [40 :call "vs.analyzer/vs-analyze" [41 :any "no-axiom form-nth"] [42 :var "scope"] [43 :var "ns"] [44 :var "opts"]] [45 :any "op do"]]]]]]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

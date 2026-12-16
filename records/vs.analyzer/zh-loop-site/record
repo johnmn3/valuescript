@@ -1,38 +1,36 @@
 vs-record 1
 name vs.analyzer/zh-loop-site
 source src/vs/analyzer.vs
-span sha256:14557c45dc273d10972c48beecc2cf013ac5314c566c8a8661664162cfe1c2db 2488
-module fn fn.wasm sha256:4290e30af65e45ba3d046a30f65ee925f69261b324e7b9d3dbb80f934433baa3 6116 kind=1
+span sha256:22e601b54b38e7edba6fe27bafcaa9cf6935d7412ced92e41155c1a27ebbd179 1214
+module fn fn.wasm sha256:f06ed4e3970ec856d7074e0832c41516135bd26bd16c33866310e9ebb0812ae2 3259 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.macros/add-binding-locals"
-leaf fn 4 "vs.analyzer/zh-init-ok?"
-leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/zh-read-ok?"
-leaf fn 8 "identity"
-leaf fn 9 "vs.analyzer/zh-site-vars"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "reset!"
-leaf fn 13 "vs.analyzer/zh-tail-body"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "transient"
-leaf fn 16 "clojure.core"
-leaf fn 17 "vs.reader-host/sym"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf fn 19 "vs.analyzer/make-list"
-leaf fn 20 "vs.analyzer/zh-guard"
-leaf fn 21 "vs.analyzer/form-set?"
-leaf fn 22 "if"
-leaf fn 23 "vs.analyzer/zh-seed-test"
-leaf fn 24 "vs.analyzer/accumulator-4"
-inline vs.analyzer/zh-binds?
-inline vs.analyzer/zh-empty-lit?
-inline vs.analyzer/zh-half
+leaf fn 3 "vs.analyzer/zh-seed-pos"
+leaf fn 4 "vs.analyzer/zh-n"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "reset!"
+leaf fn 8 "zh__seed"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "vs.macros/add-binding-locals"
+leaf fn 17 "vs.analyzer/zh-loop-site-at"
+leaf fn 18 "vs.analyzer/zh-seed-syms"
+leaf fn 19 "let"
+leaf fn 20 "vs.analyzer/accumulator-3"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
-inline vs.analyzer/zh-sym
+inline vs.analyzer/zh-push-seed!
+inline vs.analyzer/zh-seed-sym
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-loop-site" ["f" "locals" "ns"] [1 :let "bv" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :let "p" [7 :if [8 :any "no-axiom nil?"] [9 :const -1] [10 :if [11 :any "no-axiom form-vector?"] [12 :if [13 :any "no-axiom ="] [14 :call "vs.analyzer/zh-seed-pos" [15 :var "bv"] [16 :var "locals"] [17 :var "ns"]] [18 :const -1]] [19 :const -1]]] [20 :if [21 :any "no-axiom <"] [22 :let "ss" [23 :call "vs.analyzer/zh-seed-sym"] [24 :let "bv2" [25 :call "vs.analyzer/make-vector" [26 :loop [["q" [27 :const 0]] ["acc" [28 :call "vs.analyzer/reader-accum-new"]]] [29 :if [30 :any "no-axiom <"] [31 :recur [32 :any "no-axiom +"] [33 :call "vs.analyzer/reader-accum-push" [34 :var "acc"] [35 :if [36 :any "no-axiom ="] [37 :var "ss"] [38 :any "no-axiom form-nth"]]]] [39 :var "acc"]]]] [40 :let "f2" [41 :call "vs.analyzer/zh-l" [42 :call "vs.analyzer/zh-onto" [43 :call "vs.analyzer/accumulator-2" [44 :any "no-axiom form-nth"] [45 :var "bv2"]] [46 :var "f"] [47 :const 2]]] [48 :let "r" [49 :call "vs.analyzer/zh-loop-site-at" [50 :var "f2"] [51 :call "vs.macros/add-binding-locals" [52 :var "ss"] [53 :var "locals"]] [54 :var "ns"]] [55 :if [56 :any "no-axiom nil?"] [57 :call "vs.analyzer/zh-loop-site-at" [58 :var "f"] [59 :var "locals"] [60 :var "ns"]] [61 :any "op do"]]]]]] [62 :call "vs.analyzer/zh-loop-site-at" [63 :var "f"] [64 :var "locals"] [65 :var "ns"]]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

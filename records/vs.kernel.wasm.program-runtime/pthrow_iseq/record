@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pthrow_iseq
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2a83b8a8f36c16e14a4a22aea7c3bdfe955640ff63dc23cc1586daabfa83f05f 423
-module kbody k1.body sha256:c5f9dc19e73de6802ba972a0156f650112591c5fcc2108d4e68a6c72d7db3bad 89 mode=k1
+module kbody k1.body sha256:4ff0793eb7e416a7977b6d4c1b2b7d3577b9c48752a40b07732b8d4c41acdc75 89 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

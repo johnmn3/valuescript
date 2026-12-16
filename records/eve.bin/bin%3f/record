@@ -3,7 +3,7 @@ name eve.bin/bin?
 source vendor/eve/src/eve/bin.cljc
 span sha256:ed84601adaba036a12036b394449999ee025115f9c87cabc418045b142eeca60 61
 module meta meta.wasm sha256:73b25e3904531701dc7d8f0a457ac4850ab8a866553317cb820a314f7ad3de40 785 kind=0
-module fn fn.wasm sha256:1c5b99208d75aab498b4f7104b59fb4072eaaf5b09e28b18eae467027e20e72f 575 kind=1 arity=65
+module fn fn.wasm sha256:70be91c4bbaf70bdba449ad16af69e971915921dfce79ddc1bef4ec352595723 583 kind=1 arity=65
 leaf meta 0 "eve.bin/bin?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,9 @@ leaf fn 1 "eve.bin/Bin"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/bin?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

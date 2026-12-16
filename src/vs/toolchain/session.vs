@@ -497,13 +497,18 @@
                         :else 0)]
             (if (= k 0) (recur (inc i) s out) (recur (+ i k) (+ i k) (conj out (subs t s i))))))))))
 
-(def header-keys {"name" :name "source" :source "span" :span "link" :link})
+;; `overflow throw`: THE OVERFLOW MODE a record was compiled under (type-system unit N; UN-one-number-system.md §2.4a) —
+;; written only for a `--long-overflow throw` compile (vs.toolchain.records write, --overflow=throw), absent for the
+;; default. It is a line of the record, not a provenance line, so record-digest and every stamp over it differ by mode.
+(def header-keys {"name" :name "source" :source "span" :span "link" :link "overflow" :overflow})
 
-(def header-lines [["name " "\nname " :name] ["source " "\nsource " :source] ["span " "\nspan " :span] ["link " "\nlink " :link]])
+(def header-lines [["name " "\nname " :name] ["source " "\nsource " :source] ["span " "\nspan " :span] ["link " "\nlink " :link]
+                   ["overflow " "\noverflow " :overflow]])
 
 (defn read-record-header
-  "{name source span link} of a record's text, from its header lines (the last line of a key wins; a value is the
-   line's second space-separated field). A record cut only at newlines is read at the keys' own lines"
+  "{name source span link overflow} of a record's text, from its header lines (the last line of a key wins; a value is
+   the line's second space-separated field; :overflow nil for a record of the default mode). A record cut only at
+   newlines is read at the keys' own lines"
   [raw]
   (if (odd-break? raw)
     (reduce (fn [r line]
@@ -511,14 +516,14 @@
                 r
                 (let [parts (split-on line 32) kw (get header-keys (first parts))]
                   (if (and (>= (count parts) 2) kw) (assoc r kw (second parts)) r))))
-            {:name nil :source nil :span nil :link nil} (line-breaks raw))
+            {:name nil :source nil :span nil :link nil :overflow nil} (line-breaks raw))
     (reduce (fn [r [k nk kw]]
               (let [ss (lines-starting raw k nk)]
                 (if (empty? ss)
                   r
                   (let [p (+ (peek ss) (count k)) e (line-end raw p) sp (find-str raw " " p)]
                     (assoc r kw (subs raw p (if (and (>= sp 0) (< sp e)) sp e)))))))
-            {:name nil :source nil :span nil :link nil} header-lines)))
+            {:name nil :source nil :span nil :link nil :overflow nil} header-lines)))
 
 (defn collect
   "[names-in-order {name {:dir :record :record-sha :stamps}}] for every record under the namespaces (:stamps the
@@ -569,8 +574,11 @@
    older dependency — and with closure? every definition built against a stale one, transitively over the stamps;
    stale-files = the stale definitions' sources, deps first. vsdir: the tree the sources are read from.
    In passes, each a plain map: the records; every distinct stamp name parsed once; every distinct dependency's stamp
-   digest once (the namespaces' own from their record digests, any other by stamp-digest); every source scanned once"
-  [root vsdir namespaces cache closure?]
+   digest once (the namespaces' own from their record digests, any other by stamp-digest); every source scanned once.
+   mode: THE OVERFLOW MODE the set is read for, \"wrap\" (the default, and the five-argument call's) or \"throw\" — a
+   record compiled under the other mode (its `overflow ` line: header-keys) is stale, whatever its span and stamps"
+  ([root vsdir namespaces cache closure?] (partition-set root vsdir namespaces cache closure? "wrap"))
+  ([root vsdir namespaces cache closure? mode]
   (let [[order infos] (collect root namespaces)
         checked (remove (fn [n] (= (:link (:record (get infos n))) "drop-hc")) order)
         builtin (set (filter (fn [n] (= (:link (:record (get infos n))) "drop-hc")) order))
@@ -587,10 +595,13 @@
         why (reduce
              (fn [why name]
                (let [info (get infos name) r (:record info)
-                     bad (when (:span r)
-                           (let [dig (get sources (:source r))]
-                             (cond (nil? dig) "source file gone"
-                                   (not (contains? dig (span-digest (:span r)))) "span not in source (source moved)")))
+                     bad (when (not= (or (:overflow r) "wrap") mode)
+                           (str "overflow " (or (:overflow r) "wrap") ": compiled under the other --long-overflow mode"))
+                     bad (or bad
+                             (when (:span r)
+                               (let [dig (get sources (:source r))]
+                                 (cond (nil? dig) "source file gone"
+                                       (not (contains? dig (span-digest (:span r)))) "span not in source (source moved)"))))
                      bad (or bad
                              (some (fn [f]
                                      (let [[dep d12] (get parts f) c (get cur dep)]
@@ -620,19 +631,50 @@
         stale-files (reduce (fn [acc n] (let [s (:source (:record (get infos n)))] (if (some (fn [x] (= x s)) acc) acc (conj acc s))))
                             [] (order-defs root stale))]
     {:infos infos :order order :fresh fresh :stale stale :builtin (sort-bytes (vec builtin))
-     :stale-files stale-files :why why}))
+     :stale-files stale-files :why why})))
 
 ;; ── the caches ───────────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn type-fits?
+  "does a record's type text t go into the bundle's tag 11 under limit (its byte count at most limit; nil: no limit)?
+   no text never does"
+  [t limit]
+  (and (some? t) (or (nil? limit) (<= (count t) limit))))
+
 (defn bundle-key
   "the install bundle's key: sha256 over `session-start 1`, records.py's sha256 (hex) and, per fresh name,
-   `<name>\\0<record-sha>\\n`; types?: also THE TYPE TABLE (U1 §2.6), `<name>\\0<text>\\n` per typed record by name"
+   `<name>\\0<record-sha>\\n`; types?: also THE TYPE TABLE (U1 §2.6), `<name>\\0<text>\\n` per typed record by name,
+   after `type-limit <n>\\n` when the bundle carries only texts of at most n bytes (type-limit) — the limit is named,
+   not applied, so the key reads the same texts the bundle writer filters"
   ([records-tool-sha infos fresh] (bundle-key records-tool-sha infos fresh false))
-  ([records-tool-sha infos fresh types?]
+  ([records-tool-sha infos fresh types?] (bundle-key records-tool-sha infos fresh types? nil))
+  ([records-tool-sha infos fresh types? limit]
    (sha (b/join-bytes (concat [format-tag records-tool-sha] (mapcat (fn [n] [n (byte1 0) (:record-sha (get infos n)) "\n"]) fresh)
+                              (when (and types? (some? limit)) [(str "type-limit " limit "\n")])
                               (when types?
                                 (mapcat (fn [n] (let [t (:type (:record (get infos n)))] (when (some? t) [n (byte1 0) t "\n"])))
                                         (sort-bytes (vec (keys infos))))))))))
+
+(defn builder-long-texts?
+  "does the builder's install hold a type text past 10,216 B? its .names sidecar lists program/leg!stext, the text
+   boot.vs ses_install's tag 11 makes at any length. A builder without it handed kernel string_intern's -1 for such a
+   text to ty-install! and threw at `inst` (MEASURED 2026-12-16, pair a0388bd6), so its bundle leaves those summaries
+   out (type-limit), and their callers infer [:any [:no-summary <name>]]"
+  [builder]
+  (let [slash (last-index-of builder 47)
+        dot (last-index-of builder 46)
+        stem (if (and (> dot slash) (> dot (inc slash))) (subs builder 0 dot) builder)
+        names (str stem ".names")]
+    (and (exists? names)
+         (let [t (slurp names) k "\tprogram/leg!stext"]
+           (or (>= (find-str t (str k "\n") 0) 0)
+               (and (>= (count t) (count k)) (= (subs t (- (count t) (count k))) k)))))))
+
+(defn type-limit
+  "the longest type text the builder's bundle carries: nil (any) for a builder whose install holds a long text
+   (builder-long-texts?), else 10,216 B, the largest STRING_LEAF kernel string_intern makes (string.vs)"
+  [builder]
+  (if (builder-long-texts? builder) nil 10216))
 
 (defn builder-templates?
   "does the builder's boot read the bundle's tag 9? its .names sidecar (the builder's path with its extension

@@ -3,7 +3,7 @@ name eve.obj.impl/encode-obj-schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:69a43e6c06276280bded5dd019bdab16fabdf5802faacff9291adb7639c49317 757
 order 1
-module fn fn.wasm sha256:81db327eb6d6adc19132f46b28986c0abcf30e3e6ef93ac10e071eead01f4f79 3063 kind=1 arity=65
+module fn fn.wasm sha256:0ae18e1c618ea01360b4a12a6f6fcade344945ee39dbabde4381b278c65a41aa 3552 kind=1 arity=65
 leaf fn 0 "clo-9c85c8f02d28a55c"
 leaf fn 1 "mapv"
 leaf fn 2 "vs.core/num-add"
@@ -33,10 +33,14 @@ leaf fn 25 "nth"
 leaf fn 26 "alength"
 leaf fn 27 "vs.core/num-inc"
 leaf fn 28 "vs.core/rt-scope-open-mark"
-leaf fn 29 "vs.core/num-lt"
-leaf fn 30 "vs.core/num-double"
-leaf fn 31 "aget"
+leaf fn 29 "vs.core/num-double"
+leaf fn 30 "aget"
+leaf fn 31 "vs.core/num-lt"
 leaf fn 32 "vs.core/rt-drop-own"
 leaf fn 33 "next"
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:array :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj.impl/encode-obj-schema" ["field-map"] [1 :let "entries" [2 :any "no-axiom mapv"] [3 :let "len" [4 :op "+" ["raw" "raw"] [5 :const 1] [6 :let "rf__rm" [7 :any "op var"] [8 :let "ri__rm" [9 :const 0] [10 :let "rm__rm" [11 :fn []] [12 :let "rv__rm" [13 :var "entries"] [14 :if [15 :if [16 :any "no-axiom clojure.core/identical?"] [17 :any "no-axiom clojure.core/identical?"] [18 :const :other]] [19 :any "no-axiom vs.core/prog-h-reduce-vmap"] [20 :any "op call"]]]]]]] [21 :let "buf" [22 :call "eve.encoding/make-bytes" [23 :op "-" ["box" "box"] [24 :call "eve.obj.impl/align-offset" [25 :op "+" ["box" "box"] [26 :const 4] [27 :var "len"]] [28 :const 8]] [29 :const 4]]] [30 :any "op do"]]]]]
+cost none :any 2
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

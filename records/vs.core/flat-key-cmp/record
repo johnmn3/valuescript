@@ -2,11 +2,19 @@ vs-record 1
 name vs.core/flat-key-cmp
 source src/vs/core.vs
 span sha256:bf63a461b123db15325f4fdfa758c595c8156789bfa28f22094c96310e66d3bd 260
-module fn fn.wasm sha256:495b39e0907e12c157dfd0aecbff6062dc8d8910dcdbda6886775f953cfcca38 1531 kind=1
+module fn fn.wasm sha256:64f225a06f40bcbbd5411f3a8d591a4d2043acfa082fa4b1eb738fa8e01add23 1809 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "mmap/u8"
 leaf fn 2 "vs.core/rt-str-byte-at"
 leaf fn 3 "less-than"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
 inline vs.core/flat-len-lt?
+type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t2]] [:fn [[t0 :long t1 :long] :long]]]
+typed 0 long,long,any,long>long fn$t0
+typed 1 double,long,any,long>long fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/flat-key-cmp" ["p" "pl" "k" "kl"] [1 :if [2 :any "no-axiom ="] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "x" [8 :call "mmap/u8" [9 :any "no-axiom +"]] [10 :let "y" [11 :any "no-axiom vs.core/rt-str-byte-at"] [12 :if [13 :any "no-axiom ="] [14 :recur [15 :any "no-axiom +"]] [16 :if [17 :any "no-axiom <"] [18 :const -1] [19 :const 1]]]]] [20 :const 0]]] [21 :if [22 :any "no-axiom vs.core/flat-len-lt?"] [23 :const -1] [24 :const 1]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

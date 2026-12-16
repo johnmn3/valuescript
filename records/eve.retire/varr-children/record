@@ -3,7 +3,7 @@ name eve.retire/varr-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:4e0e8f2b947efa6b0121377115a307b5c805d47901b05a86edc9047a548c9582 570
 module meta meta.wasm sha256:94f56036c639d792f19a0515ca73ec359a0ddfb1f1f39af2548f51be8aa19131 938 kind=0
-module fn fn.wasm sha256:745220fe6e080677c951d29d620c0ebfa7e2bc7cb34c3295fc7f2c0169684147 14191 kind=1 arity=66
+module fn fn.wasm sha256:70c3feaea38dd01c055cca5840c6173e87823a1bdd76ab4bdd58b3ae71838872 9300 kind=1 arity=66
 leaf meta 0 "eve.retire/varr-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,25 +25,28 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/load-i32"
-leaf fn 5 "mmap/i32"
-leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 2 "mmap/load-i32"
+leaf fn 3 "mmap/i32"
+leaf fn 4 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "transient"
 leaf fn 9 "=="
 leaf fn 10 "persistent!"
 leaf fn 11 "mmap/u8"
 leaf fn 12 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 13 "vs.core/num-inc"
-leaf fn 14 "identity"
-leaf fn 15 "\x02:val"
-leaf fn 16 "vs.core/rt-vec-lit"
-leaf fn 17 "vs.core/rt-conj-door"
-leaf fn 18 "vs.core/prog--conj!--2"
-leaf fn 19 "\x02:vblock"
+leaf fn 13 "identity"
+leaf fn 14 "\x02:val"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.core/rt-conj-door"
+leaf fn 17 "vs.core/prog--conj!--2"
+leaf fn 18 "\x02:vblock"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.retire/varr-children" ["sio" "off"] [1 :let "n" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :const 4]] [6 :let "pb" [7 :op "bit-and" ["raw" "raw"] [8 :op "+" ["raw" "raw" "raw"] [9 :const 8] [10 :op "*" ["raw" "raw"] [11 :const 2] [12 :var "n"]] [13 :const 3]] [14 :any "no-axiom vs.core/num-bnot"]] [15 :loop [["i" [16 :const 0]] ["acc" [17 :any "no-axiom clojure.core/transient"]]] [18 :if [19 :any "no-axiom =="] [20 :any "no-axiom clojure.core/persistent!"] [21 :let "k" [22 :call "eve.slab-io/read-u8" [23 :var "sio"] [24 :var "off"] [25 :op "+" ["box" "box"] [26 :const 8] [27 :var "i"]]] [28 :recur [29 :op "inc" ["raw"] [30 :var "i"]] [31 :if [32 :any "no-axiom =="] [33 :let "t__tdf136595033_0" [34 :var "acc"] [35 :let "x__tdf136595033_0" [36 :any "vector-items"] [37 :let "r__tdf136595033_0" [38 :any "no-axiom vs.core/rt-conj-door"] [39 :if [40 :any "no-axiom vs.core/rt-same?"] [41 :var "r__tdf136595033_0"] [42 :any "no-axiom vs.core/prog--conj!--2"]]]]] [43 :if [44 :any "no-axiom =="] [45 :let "t__tdf136595033_2" [46 :var "acc"] [47 :let "x__tdf136595033_2" [48 :any "vector-items"] [49 :let "r__tdf136595033_2" [50 :any "no-axiom vs.core/rt-conj-door"] [51 :if [52 :any "no-axiom vs.core/rt-same?"] [53 :var "r__tdf136595033_2"] [54 :any "no-axiom vs.core/prog--conj!--2"]]]]] [55 :var "acc"]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

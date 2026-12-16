@@ -3,7 +3,7 @@ name eve.atom/jlog-abort!
 source vendor/eve/src/eve/atom.cljc
 span sha256:82150e32094843a65862cd0daec022b75343a0a358f15258436128568fcf20de 238
 module meta meta.wasm sha256:025c6f0b4ef839deac6e6285f3132a104e00a55a30c46a884df90a2fb00c3284 972 kind=0
-module fn fn.wasm sha256:bfdca9a9d6fa379ca93fda864a9d820967a2394d86f231e7939eb8dabaa92bc8 1507 kind=1 arity=67
+module fn fn.wasm sha256:048bb32fb88e3a431eb4dbb9abb30402bb9be7bbd136965c0c83f8df2b85adf5 2005 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-abort!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,14 +25,17 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "eve.jlog/K_ABORT"
-leaf fn 4 "lookup-value"
-leaf fn 5 "eve.atom/jlog-write!"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-uint"
-leaf fn 8 "vs.core/num-long"
+leaf fn 1 "eve.jlog/K_ABORT"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.atom/jlog-write!"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-uint"
+leaf fn 7 "vs.core/num-long"
 inline eve.int32/i32
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :add :long t3 t4] [:Arith :add :long t5 t6] [:Arith :add t1 :long t16] [:Arith :add t11 :long t12] [:Arith :add t13 t14 t15] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10] [:Arith :mul :long t10 t14] [:Arith :mul :long t12 t5] [:Arith :mul :long t17 t7] [:Arith :mul :long t18 t9] [:Arith :mul :long t19 t11] [:Arith :mul :long t8 t20] [:Get t21 [:key :data-off] t13] [:Get t21 [:key :n] t18] [:Get t22 [:key :journal] t23] [:Get t22 [:key :slot-idx] :long] [:Get t23 [:key :log] t24] [:Get t24 [:key :mask] :long] [:Get t24 [:key :n] t3] [:Get t24 [:key :nonce] :long] [:Get t24 [:key :r] t27] [:Get t25 [:key :n] t17] [:Get t25 [:key :s] t28] [:Get t26 [:key :n] t19] [:Join [:map :keyword t29] t24 t25] [:Join [:map :keyword t30] t24 t21] [:Join [:map :keyword t31] t24 t26] [:Join [:map :keyword t32] t0 t22] [:Seqable t0 [:tuple :keyword t32]] [:Seqable t24 [:tuple :keyword t29]] [:Seqable t24 [:tuple :keyword t30]] [:Seqable t24 [:tuple :keyword t31]]] [:fn [[t0 t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/jlog-abort!" ["ds" "seq" "cnt"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

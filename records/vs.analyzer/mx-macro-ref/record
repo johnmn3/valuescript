@@ -29,5 +29,9 @@ inline vs.analyzer/mx-lookup
 inline vs.analyzer/mx-var-flag?
 inline vs.analyzer/str-last-slash
 inline vs.analyzer/vs-compile-error!
+type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/mx-macro-ref" ["q" "ns"] [1 :let "v" [2 :call "vs.analyzer/mx-var-of" [3 :var "q"]] [4 :if [5 :any "no-axiom nil?"] [6 :if [7 :any "no-axiom nil?"] [8 :const nil] [9 :call "vs.analyzer/make-list" [10 :call "vs.analyzer/accumulator-2" [11 :var "q"] [12 :var "q"]]]] [13 :if [14 :call "vs.analyzer/mx-var-flag?" [15 :var "v"] [16 :const :other]] [17 :if [18 :let "and__0" [19 :call "vs.analyzer/mx-var-flag?" [20 :var "v"] [21 :const :other]] [22 :if [23 :var "and__0"] [24 :any "no-axiom not"] [25 :var "and__0"]]] [26 :call "vs.analyzer/vs-compile-error!" [27 :any "no-axiom str"]] [28 :call "vs.analyzer/make-list" [29 :call "vs.analyzer/accumulator-2" [30 :var "q"] [31 :var "q"]]]] [32 :if [33 :any "no-axiom not"] [34 :call "vs.analyzer/make-list" [35 :call "vs.analyzer/accumulator-2" [36 :var "q"] [37 :var "q"]]] [38 :const nil]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

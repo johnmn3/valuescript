@@ -20,5 +20,9 @@ inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-el?
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w9-map-capturing?" ["f" "pslot"] [1 :let "body" [2 :call "vs.jit-wasm/ir-get" [3 :var "f"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :let "g" [8 :call "vs.jit-wasm/ir-get" [9 :var "body"] [10 :const :other]] [11 :if [12 :any "no-axiom ="] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :let "ba" [17 :call "vs.jit-wasm/ir-get" [18 :var "body"] [19 :const :other]] [20 :if [21 :any "no-axiom ="] [22 :if [23 :call "vs.jit-wasm/w9-el?" [24 :call "vs.jit-wasm/ir-nth" [25 :var "ba"] [26 :const 0]] [27 :var "pslot"]] [28 :let "cap" [29 :call "vs.jit-wasm/ir-nth" [30 :var "ba"] [31 :const 1]] [32 :if [33 :call "vs.jit-wasm/w7i-refs-slot?" [34 :var "cap"] [35 :var "pslot"]] [36 :const :other] [37 :call "vs.jit-wasm/w9-pure-cap?" [38 :var "cap"]]]] [39 :const :other]] [40 :const :other]]]] [41 :const :other]]] [42 :const :other]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/jvm-read-scalar-block
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:aff6ff626aa7bb18fa94b153d80a1cd19221536a6152666188c398e85e3fc7c4 362
 module meta meta.wasm sha256:a550369f88c31e86bfbc7655938b79232eee96c0dd1e77b190b6e3d27cd0b2b5 941 kind=0
-module fn fn.wasm sha256:008c83107d079ac41905db363c72abd071a78e259d1553c128f12b5e2c047b6f 8562 kind=1 arity=66
+module fn fn.wasm sha256:acc09f46695f4da9bb7464aba87317b2b79b5e85c90b7ca86cca8c6fb0b8ae25 4218 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/jvm-read-scalar-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,35 +25,32 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-ulong"
-leaf fn 5 "vs.core/num-int"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "java.lang.IllegalArgumentException"
-leaf fn 8 "No matching clause: "
-leaf fn 9 "vs.core/rt-str2-door"
-leaf fn 10 "vs.core/prog--str--2"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.core/num-dec"
-leaf fn 14 "number?"
-leaf fn 15 "vs.core/num-mul"
-leaf fn 16 "vs.core/num-add"
-leaf fn 17 "byte-array"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "mmap/u8"
-leaf fn 20 "vs.core/num-ubyte"
-leaf fn 21 "vs.core/rt-store!"
-leaf fn 22 "vs.core/rt-acc-set"
-leaf fn 23 "aset"
-leaf fn 24 "vs.core/num-inc"
-leaf fn 25 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 26 "eve.codec/eve-bytes->value"
-leaf fn 27 "vs.core/num-long"
-leaf fn 28 "mmap/i32"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "No matching clause: "
+leaf fn 5 "vs.core/rt-str2-door-l"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/prog--str--2"
+leaf fn 8 "vs.core/prog-h-throwable"
+leaf fn 9 "throw-error"
+leaf fn 10 "number?"
+leaf fn 11 "byte-array"
+leaf fn 12 "mmap/u8"
+leaf fn 13 "vs.core/num-ubyte"
+leaf fn 14 "vs.core/rt-store!"
+leaf fn 15 "vs.core/rt-acc-set"
+leaf fn 16 "aset"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 18 "eve.codec/eve-bytes->value"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "mmap/i32"
 inline eve.codec/decode
 inline eve.deftype-proto.alloc/decode-class-idx
 inline eve.deftype-proto.data/slab-size
 inline eve.slab-io/read-bytes
+type 1 [:fn [[:nil :long] [:any [:arity "vs.core/num-bor" 4]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/jvm-read-scalar-block" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

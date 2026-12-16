@@ -5,5 +5,9 @@ span sha256:9089b6d023e87c679e55b1c90ada316c0b374ed81ab42602f7858808bee66a06 120
 module fn fn.wasm sha256:35818e1687f17c361f95c77b8810baff4b6b91861d0de88ac90c27dd19b70fb3 469 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-agg-st7"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-st-set6" ["st" "v"] [1 :call "vs.macros/-agg-st7" [2 :call "vs.macros/-fnth" [3 :var "st"] [4 :const 0]] [5 :call "vs.macros/-fnth" [6 :var "st"] [7 :const 1]] [8 :call "vs.macros/-fnth" [9 :var "st"] [10 :const 2]] [11 :call "vs.macros/-fnth" [12 :var "st"] [13 :const 3]] [14 :call "vs.macros/-fnth" [15 :var "st"] [16 :const 4]] [17 :call "vs.macros/-fnth" [18 :var "st"] [19 :const 5]] [20 :var "v"]]]
+cost none :callee 2
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

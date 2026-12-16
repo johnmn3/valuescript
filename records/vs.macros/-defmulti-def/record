@@ -26,5 +26,9 @@ inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-make-list
 inline vs.macros/-sym
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] t3 [:or :nil t4]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-defmulti-def" ["name" "d" "dflt" "hier" "kr"] [1 :call "vs.macros/-list3" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :var "name"] [5 :call "vs.macros/-make-list" [6 :let "a" [7 :call "vs.macros/-acc6" [8 :call "vs.reader-host/sym" [9 :if [10 :any "no-axiom nil?"] [11 :const :other] [12 :const :other]] [13 :const :other]] [14 :call "vs.macros/-list2" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :var "name"]] [18 :if [19 :any "no-axiom reader-symbol?"] [20 :any "no-axiom reader-symbol-name"] [21 :any "no-axiom str"]] [22 :var "d"] [23 :if [24 :any "no-axiom nil?"] [25 :call "vs.macros/-kw" [26 :const :other]] [27 :var "dflt"]] [28 :var "hier"]] [29 :if [30 :any "no-axiom nil?"] [31 :var "a"] [32 :call "vs.macros/-acc-push" [33 :var "a"] [34 :var "kr"]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

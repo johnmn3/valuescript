@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/write-uni-module!
 source src/vs/wasm/encode.vs
 span sha256:d50934bef04c50c315244f2b0cfdd12e3f8c85a6b189c8a66904b22ad74ee82f 6214
-module fn fn.wasm sha256:eccbc8889d76b1507077d4ccd0c1c080eedef8526c79184606d3c43bc873c3b1 10625 kind=1
+module fn fn.wasm sha256:25e038cbe1000bdc6caa330bc94b1eeddf38d08f264c0ad99dc39af184b49e2c 9596 kind=1
 module clo-e4166cff2bc74e3b clo-e4166cff2bc74e3b.wasm sha256:3f199214682e18ed50c4b42d5f40431396806c657137c0ad9975b11be1b8a177 401 kind=1 cid=clo-e4166cff2bc74e3b capc=1 argc=1
 module clo-b48c3a0693af3127 clo-b48c3a0693af3127.wasm sha256:4428b57c9f9995dfdc4dadced059bc5010ecacc836a841f8e6940c57044c046c 449 kind=1 cid=clo-b48c3a0693af3127 capc=1 argc=1
 module clo-325354d870243922 clo-325354d870243922.wasm sha256:1c7656b2aab53309561f0452572c1eadd2cf8b306db4255a518124e368ad2f76 445 kind=1 cid=clo-325354d870243922 capc=1 argc=1
@@ -68,26 +68,27 @@ leaf fn 53 "env"
 leaf fn 54 "vs.wasm.encode/name!"
 leaf fn 55 "vs.core/rt-drop-own"
 leaf fn 56 "memory"
-leaf fn 57 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 58 "vs.wasm.encode/sig-typeidx"
-leaf fn 59 "vs.jit.runtime-abi/typed-call-imports!"
-leaf fn 60 "vs.jit.wasm-builder/wuni-import-section-end"
-leaf fn 61 "vs.compiler-utils/dsl-list1"
-leaf fn 62 "vs.jit.runtime-abi/typed-fidx"
-leaf fn 63 "vs.jit.wasm-builder/func-section-many"
-leaf fn 64 "vs.jit.runtime-abi/typed-export-section"
-leaf fn 65 "vs.wasm.encode/invoke-exports!"
-leaf fn 66 "vs.jit.wasm-builder/export-func-at"
-leaf fn 67 "clo-ac53473c14e4bbfe"
-leaf fn 68 "vs.jit-wasm/wuni-code-begin"
-leaf fn 69 "vs.wasm.encode/do!"
-leaf fn 70 "vs.jit-wasm/rt-pos-enter"
-leaf fn 71 "vs.wasm.encode/enc-form!"
-leaf fn 72 "vs.jit-wasm/rt-pos-leave"
-leaf fn 73 "vs.jit-wasm/wuni-code-end"
-leaf fn 74 "vs.wasm.encode/invoke-bodies!"
-leaf fn 75 "vs.wasm.encode/typed-bodies!"
-leaf fn 76 "\x02:emitted"
+leaf fn 57 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 58 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 59 "vs.wasm.encode/sig-typeidx"
+leaf fn 60 "vs.jit.runtime-abi/typed-call-imports!"
+leaf fn 61 "vs.jit.wasm-builder/wuni-import-section-end"
+leaf fn 62 "vs.compiler-utils/dsl-list1"
+leaf fn 63 "vs.jit.runtime-abi/typed-fidx"
+leaf fn 64 "vs.jit.wasm-builder/func-section-many"
+leaf fn 65 "vs.jit.runtime-abi/typed-export-section"
+leaf fn 66 "vs.wasm.encode/invoke-exports!"
+leaf fn 67 "vs.jit.wasm-builder/export-func-at"
+leaf fn 68 "clo-ac53473c14e4bbfe"
+leaf fn 69 "vs.jit-wasm/wuni-code-begin"
+leaf fn 70 "vs.wasm.encode/do!"
+leaf fn 71 "vs.jit-wasm/rt-pos-enter"
+leaf fn 72 "vs.wasm.encode/enc-form!"
+leaf fn 73 "vs.jit-wasm/rt-pos-leave"
+leaf fn 74 "vs.jit-wasm/wuni-code-end"
+leaf fn 75 "vs.wasm.encode/invoke-bodies!"
+leaf fn 76 "vs.wasm.encode/typed-bodies!"
+leaf fn 77 "\x02:emitted"
 leaf clo-e4166cff2bc74e3b 0 "vs.compiler-utils/form-nth"
 leaf clo-e4166cff2bc74e3b 1 "vs.wasm.encode/import-row"
 leaf clo-b48c3a0693af3127 0 "vs.compiler-utils/form-nth"
@@ -119,11 +120,13 @@ leaf clo-ac53473c14e4bbfe 16 "\x02:encode"
 leaf clo-ac53473c14e4bbfe 17 "vs.wasm.encode: "
 leaf clo-ac53473c14e4bbfe 18 "vs.core/rt-kvmap-own"
 leaf clo-ac53473c14e4bbfe 19 "throw-error"
-inline vs.jit.wasm-builder/wasm-buffer-byte
-inline vs.jit.wasm-builder/wasm-buffer-uleb
 inline vs.wasm.encode/enc!
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/vt-byte
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/write-uni-module!" ["mb" "form"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

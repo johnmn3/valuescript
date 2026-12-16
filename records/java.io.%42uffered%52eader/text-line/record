@@ -29,5 +29,9 @@ leaf fn 22 "\x0d"
 leaf fn 23 "min"
 leaf fn 24 "vs.core/rt-ssub"
 leaf fn 25 "str"
+type 1 [:all [t0 t1 t2] [[:Join t0 :boolean t1] [:Join t1 :boolean [:or :nil t2]]] [:fn [[[:atom [:any [:arity "assoc" 5]]] t0] [:tuple [:any [:no-summary "vs.core/rt-ssub"]] :boolean]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.io.BufferedReader/text-line" ["st" "omit0"] [1 :loop [["acc" [2 :const nil]] ["omit" [3 :var "omit0"]]] [4 :let "s" [5 :any "no-axiom deref"] [6 :let "s'1" [7 :if [8 :let "or__0" [9 :any "no-axiom nil?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom >="]]] [14 :call "java.io.BufferedReader/refill" [15 :var "st"] [16 :var "s"]] [17 :var "s"]] [18 :if [19 :any "no-axiom nil?"] [20 :any "vector-items"] [21 :let "tb" [22 :any "no-axiom get"] [23 :let "n" [24 :any "no-axiom count"] [25 :let "tp" [26 :any "no-axiom get"] [27 :let "p" [28 :if [29 :let "and__0" [30 :var "omit"] [31 :if [32 :var "and__0"] [33 :any "no-axiom ="] [34 :var "and__0"]]] [35 :any "no-axiom inc"] [36 :var "tp"]] [37 :if [38 :any "no-axiom >="] [39 :any "op do"] [40 :let "nl" [41 :any "no-axiom vs.core/rt-str-find"] [42 :let "nl'1" [43 :if [44 :any "no-axiom nil?"] [45 :var "n"] [46 :var "nl"]] [47 :let "cr" [48 :call "java.io.BufferedReader/next-cr" [49 :var "s'1"] [50 :var "p"]] [51 :let "e" [52 :any "no-axiom min"] [53 :if [54 :any "no-axiom <"] [55 :let "line" [56 :any "no-axiom vs.core/rt-ssub"] [57 :any "op do"]] [58 :any "op do"]]]]]]]]]]]]]]]]
+cost none :any 5
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

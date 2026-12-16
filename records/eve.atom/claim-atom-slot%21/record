@@ -3,7 +3,7 @@ name eve.atom/claim-atom-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:1b5e13480d29ee2c9e0cdb980986111ca122793d3465fd77108bfb53ec8d57dd 1757
 module meta meta.wasm sha256:7dbbe0b62dfdf3b9fc62fda756f2ef1a0896b53d49ed637c7fcce266f7ce3381 997 kind=0
-module fn fn.wasm sha256:2562b801aa467ed48df5b0957df476a1d3627b8980f6198ad775879b109b597f 2468 kind=1 arity=66
+module fn fn.wasm sha256:0495e1a9f20f8c865e92cc9c884a9b30d31e9adb1de4bb9e9d498d021e3fedae 2476 kind=1 arity=66
 leaf meta 0 "eve.atom/claim-atom-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,5 +61,9 @@ inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-store-i32!
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/claim-atom-slot!" ["root-r" "name-hash"] [1 :let "cap" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :any "op var"]] [5 :let "cap'1" [6 :if [7 :any "no-axiom vs.core/num-pos?"] [8 :var "cap"] [9 :any "op var"]] [10 :let "reach" [11 :any "no-axiom vs.core/num-min"] [12 :let "hint" [13 :call "eve.mem/-load-i32" [14 :var "root-r"] [15 :any "op var"]] [16 :loop [["i" [17 :any "no-axiom vs.core/num-max"]]] [18 :any "op do"]]]]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

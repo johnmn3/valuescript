@@ -25,5 +25,9 @@ leaf clo-a969717318db9f1f 10 "vs.analyzer/cost-core"
 inline vs.analyzer/cost-anode
 inline vs.analyzer/cost-list
 inline vs.analyzer/cost-ty
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33] [[:Conj t10 t4 t11] [:Conj t12 [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] t13 t4] t14] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t0] [:Counted t15] [:Join [:tuple :keyword :string :nil] t22 t4] [:Join [:tuple :keyword [:any [:interop "name"]] t29] t30 t21] [:Join [:tuple :keyword [:any [:interop "slot"]] [:any [:interop "name"]] t13] t31 t22] [:Join [:tuple :keyword [:any [:no-summary "vs.ir/__vs-litKind"]] [:any [:interop "value"]]] t32 t31] [:Join [:tuple :keyword [:tuple]] t19 t28] [:Join [:tuple :keyword t2 t4] t24 t33] [:Join [:tuple :keyword t2 t4] t33 t32] [:Join [:tuple :keyword t25] t26 t23] [:Join [:tuple :keyword t27] t28 t26] [:Join [:tuple :keyword t29] [:tuple :keyword :string] t30] [:Join [:tuple :keyword t4 t4 t4] t23 t24] [:Join [:tuple] t10 t29] [:Join [:tuple] t11 t10] [:Join [:tuple] t12 t2] [:Join [:tuple] t14 t12] [:Join [:tuple] t3 t25] [:Join [:tuple] t5 t3] [:Join [:tuple] t6 t27] [:Join [:tuple] t7 t6] [:Join [:tuple] t8 t15] [:Join [:tuple] t9 t8] [:Join t16 :nil t13] [:Join t17 t18 t19] [:Join t20 [:tuple :keyword :string] t17] [:Join t21 [:tuple :keyword [:any [:interop "op"]]] t18] [:Seqable [:or :nil t0] t16] [:Seqable t15 t20]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/cost-binds" ["ts" "arr"] [1 :call "vs.analyzer/cost-list" [2 :var "arr"] [3 :fn []]]]
+cost none :callee 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

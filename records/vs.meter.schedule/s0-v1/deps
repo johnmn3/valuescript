@@ -1,7 +1,12 @@
-clojure.core/nth
-contains?
-into
-map
++
+<
+=
+>=
+assoc
+count
+nth
 vs.core/rt-kvmap-own
+vs.core/rt-supersede
+vs.macros/cond-core
 vs.meter.schedule/instructions
 vs.meter.schedule/zero-weight

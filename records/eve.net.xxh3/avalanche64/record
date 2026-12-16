@@ -3,7 +3,7 @@ name eve.net.xxh3/avalanche64
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:30dc9e31858158bfa807a438686e8d3c37a58d9caa8f459b12be49dbf2973677 190
 module meta meta.wasm sha256:20f099b836b9829e7fb742148bbfa5ebeab913bc68015c16909a31dc29d1edc4 855 kind=0
-module fn fn.wasm sha256:217afbdaf14ab59ee5db7ef23f4173f3f1a868d18d2e9f693065296539e79ada 6343 kind=1 arity=65
+module fn fn.wasm sha256:c838c13a84a5845586b93ed1e00ac3adf4d68f007768bee5bcdc9943c176b151 6024 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/avalanche64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,16 +32,19 @@ leaf fn 6 "vs.core/prog--nth--2"
 leaf fn 7 "vs.core/num-quot"
 leaf fn 8 "identity"
 leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-sub"
-leaf fn 11 "vs.core/num-mod"
-leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "eve.net.u64/TWO32"
-leaf fn 15 "vs.core/num-bnot"
-leaf fn 16 "eve.net.xxh3/P64-2"
-leaf fn 17 "eve.net.u64/mul"
-leaf fn 18 "eve.net.xxh3/P64-3"
+leaf fn 10 "vs.core/num-mod"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "eve.net.u64/TWO32"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "eve.net.xxh3/P64-2"
+leaf fn 16 "eve.net.u64/mul"
+leaf fn 17 "eve.net.xxh3/P64-3"
 inline eve.net.u64/shr
 inline eve.net.u64/xor
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple :long :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.xxh3/avalanche64" ["h"] [1 :let "h'1" [2 :call "eve.net.u64/xor" [3 :var "h"] [4 :call "eve.net.u64/shr" [5 :var "h"] [6 :const 33]]] [7 :let "h'2" [8 :call "eve.net.u64/mul" [9 :var "h'1"] [10 :any "op var"]] [11 :let "h'3" [12 :call "eve.net.u64/xor" [13 :var "h'2"] [14 :call "eve.net.u64/shr" [15 :var "h'2"] [16 :const 29]]] [17 :let "h'4" [18 :call "eve.net.u64/mul" [19 :var "h'3"] [20 :any "op var"]] [21 :call "eve.net.u64/xor" [22 :var "h'4"] [23 :call "eve.net.u64/shr" [24 :var "h'4"] [25 :const 32]]]]]]]]
+cost none :callee 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

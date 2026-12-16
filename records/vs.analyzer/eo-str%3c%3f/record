@@ -8,5 +8,9 @@ leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "less-than"
 inline vs.analyzer/eo-byte
 inline vs.analyzer/eo-bytes
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-str<?" ["a" "b"] [1 :let "ra" [2 :call "vs.analyzer/eo-bytes" [3 :var "a"]] [4 :let "rb" [5 :call "vs.analyzer/eo-bytes" [6 :var "b"]] [7 :loop [["i" [8 :const 0]]] [9 :let "x" [10 :call "vs.analyzer/eo-byte" [11 :var "ra"] [12 :var "i"]] [13 :let "y" [14 :call "vs.analyzer/eo-byte" [15 :var "rb"] [16 :var "i"]] [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom not"] [20 :if [21 :any "no-axiom <"] [22 :const :other] [23 :if [24 :any "no-axiom <"] [25 :const :other] [26 :if [27 :any "no-axiom <"] [28 :const :other] [29 :recur [30 :any "no-axiom +"]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,24 +1,27 @@
 vs-record 1
 name vs.analyzer/f1-into-form
 source src/vs/analyzer.vs
-span sha256:18523148e01b3a3bba405f4e3252909bc37a48ace59924541d25f8f732fb28a4 1054
-module fn fn.wasm sha256:1e33ba5618ecc77a17456d873f2630e9851351206adf32863eaaec223c2b7a0d 2126 kind=1
+span sha256:1e8b902da4124fe6b8d4d7bfdca7a7ab01d91b7788ffea05e258f79fc1f8809b 1065
+module fn fn.wasm sha256:3d5aef6b488241f4124a9db8fd1158ee6e6c4151ddea8be1cb5920613d6b724a 2080 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
 leaf fn 3 "into"
-leaf fn 4 "vs.analyzer/form-set?"
-leaf fn 5 "vs.analyzer/pl-empty-target?"
-leaf fn 6 "vs.analyzer/f1-core-head?"
-leaf fn 7 "vs.analyzer/f1-xf-steps"
-leaf fn 8 "persistent!"
-leaf fn 9 "clojure.core"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "transduce"
-leaf fn 12 "conj!"
-leaf fn 13 "transient"
-leaf fn 14 "vs.analyzer/accumulator-2"
-leaf fn 15 "vs.analyzer/make-list"
-leaf fn 16 "vs.analyzer/accumulator-5"
+leaf fn 4 "vs.analyzer/reader-form-meta-form"
+leaf fn 5 "vs.analyzer/f1-core-head?"
+leaf fn 6 "vs.analyzer/f1-xf-steps"
+leaf fn 7 "persistent!"
+leaf fn 8 "clojure.core"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "transduce"
+leaf fn 11 "conj!"
+leaf fn 12 "transient"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "vs.analyzer/accumulator-5"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-into-form" ["f" "locals" "ns"] [1 :if [2 :any "no-axiom ="] [3 :let "h" [4 :any "no-axiom form-nth"] [5 :let "t" [6 :any "no-axiom form-nth"] [7 :if [8 :if [9 :any "no-axiom reader-symbol?"] [10 :any "no-axiom ="] [11 :const :other]] [12 :if [13 :if [14 :any "no-axiom form-vector?"] [15 :if [16 :any "no-axiom ="] [17 :any "no-axiom nil?"] [18 :const :other]] [19 :const :other]] [20 :if [21 :call "vs.analyzer/f1-core-head?" [22 :var "h"] [23 :const :other] [24 :var "locals"] [25 :var "ns"]] [26 :if [27 :any "no-axiom nil?"] [28 :const nil] [29 :call "vs.analyzer/make-list" [30 :call "vs.analyzer/accumulator-2" [31 :call "vs.reader-host/sym" [32 :const :other] [33 :const :other]] [34 :call "vs.analyzer/make-list" [35 :call "vs.analyzer/accumulator-5" [36 :call "vs.reader-host/sym" [37 :const :other] [38 :const :other]] [39 :any "no-axiom form-nth"] [40 :call "vs.reader-host/sym" [41 :const :other] [42 :const :other]] [43 :call "vs.analyzer/make-list" [44 :call "vs.analyzer/accumulator-2" [45 :call "vs.reader-host/sym" [46 :const :other] [47 :const :other]] [48 :var "t"]]] [49 :any "no-axiom form-nth"]]]]]] [50 :const nil]] [51 :const nil]] [52 :const nil]]]] [53 :const nil]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

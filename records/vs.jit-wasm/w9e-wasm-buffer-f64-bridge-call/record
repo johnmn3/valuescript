@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-f64-bridge-call
 source src/vs/jit_wasm.vs
 span sha256:28687aef426cca2274e8aff6e1a0609be3ecc2ddeafe7a865c85afc7dfe81f41 705
-module fn fn.wasm sha256:8a218f17b26bb0f76cba2ee26abf5a73293cbf71fdef6dfe473504c8e50460bc 4237 kind=1
+module fn fn.wasm sha256:cfdc96d89b194f09961905fbdd6073e6597d65e3b271466479c85e6923b137ec 4262 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
@@ -25,5 +25,10 @@ inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-wasm-buffer-bridge?
 inline vs.jit-wasm/w9e-wasm-buffer-callee-bare
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w9e-wasm-buffer-f64-bridge-call" ["n"] [1 :if [2 :any "no-axiom not"] [3 :const -1] [4 :let "bare" [5 :call "vs.jit-wasm/w9e-wasm-buffer-callee-bare" [6 :var "n"]] [7 :let "args" [8 :call "vs.jit-wasm/ir-get" [9 :var "n"] [10 :const :other]] [11 :let "argc" [12 :if [13 :call "vs.jit-wasm/w9e-none?" [14 :var "args"]] [15 :const 0] [16 :call "vs.jit-wasm/ir-count" [17 :var "args"]]] [18 :if [19 :call "vs.jit-wasm/w9e-wasm-buffer-bridge?" [20 :var "bare"]] [21 :if [22 :call "vs.jit-wasm/w9e-wasm-buffer-f64-args-i32-ok?" [23 :var "args"] [24 :const 0] [25 :var "argc"]] [26 :const 0] [27 :const -1]] [28 :if [29 :any "no-axiom ="] [30 :if [31 :any "no-axiom not"] [32 :const -1] [33 :if [34 :any "no-axiom not"] [35 :const -1] [36 :let "a1" [37 :call "vs.jit-wasm/ir-nth" [38 :var "args"] [39 :const 1]] [40 :if [41 :any "no-axiom not"] [42 :const -1] [43 :if [44 :any "no-axiom ="] [45 :const 1] [46 :const -1]]]]]] [47 :const -1]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,32 +1,38 @@
 vs-record 1
 name vs.analyzer/ty-prelude-term
 source src/vs/analyzer.vs
-span sha256:1e959c1db03314f1b4e96f69598e2498d39d1e551712a6b490561693fb5b8cd5 242
-module fn fn.wasm sha256:0868fd84189643e511592c615c45af5d81e9ffd2b7c3ae916287eb2cd0fba12e 2518 kind=1
-leaf fn 0 "vs.analyzer/ty-prelude-parsed"
+span sha256:e2c3d4d3659be8b60bcdf3ce6e1a9d3504fe051c2cd81cf82a68b7ae0666f26f 570
+module fn fn.wasm sha256:19d755b63b1a71e34fb4fe9e7b3eb2305dd3b96ecd4860dec50c267d2c9740a4 2782 kind=1
+leaf fn 0 "vs.analyzer/ty-prelude-terms"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "get"
-leaf fn 4 "vs.core/rt-kvmap-own"
-leaf fn 5 "vs.analyzer/ty-prelude"
-leaf fn 6 "count"
-leaf fn 7 "nth"
-leaf fn 8 "assoc"
-leaf fn 9 "vs.core/rt-supersede"
-leaf fn 10 "reset!"
-leaf fn 11 "some?"
-leaf fn 12 "vs.analyzer/ty-term-cache"
-leaf fn 13 "vs.analyzer/ty-read"
-leaf fn 14 "vs.core/rt-win-open"
-leaf fn 15 "vs.core/rt-win-q1"
-leaf fn 16 "vs.core/rt-win-q2"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 18 "string?"
-leaf fn 19 "clojure.core/"
-leaf fn 20 "subs"
-leaf fn 21 "values-equal"
+leaf fn 4 "vs.analyzer/ty-prelude-parsed"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.analyzer/ty-prelude"
+leaf fn 7 "count"
+leaf fn 8 "nth"
+leaf fn 9 "assoc"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "reset!"
+leaf fn 12 "some?"
+leaf fn 13 "vs.analyzer/ty-term-cache"
+leaf fn 14 "vs.analyzer/ty-read"
+leaf fn 15 "vs.core/rt-win-open"
+leaf fn 16 "vs.core/rt-win-q1"
+leaf fn 17 "vs.core/rt-win-q2"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 19 "string?"
+leaf fn 20 "clojure.core/"
+leaf fn 21 "subs"
+leaf fn 22 "values-equal"
+leaf fn 23 "vs.core/rt-vec-lit"
 inline vs.analyzer/ty-prelude-scheme
 inline vs.analyzer/ty-starts?
 inline vs.analyzer/ty-term
+type 1 [:fn [[:string] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-prelude-term" ["name"] [1 :let "hit" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :let "s" [6 :call "vs.analyzer/ty-prelude-scheme" [7 :var "name"]] [8 :let "t" [9 :if [10 :any "no-axiom some?"] [11 :call "vs.analyzer/ty-term" [12 :var "s"]] [13 :if [14 :call "vs.analyzer/ty-starts?" [15 :var "name"] [16 :const :other]] [17 :let "s2" [18 :call "vs.analyzer/ty-prelude-scheme" [19 :any "no-axiom subs"]] [20 :if [21 :any "no-axiom some?"] [22 :call "vs.analyzer/ty-term" [23 :var "s2"]] [24 :const nil]]] [25 :const nil]]] [26 :any "op do"]]] [27 :any "no-axiom nth"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

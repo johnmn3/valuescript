@@ -1,5 +1,4 @@
-=
-vs.analyzer/ty-tmap
-vs.analyzer/ty-var?
-vs.analyzer/ty-walk
+deref
+vs.analyzer/ty-sub
+vs.analyzer/ty-zonk-in
 vs.macros/defn-core

@@ -1,15 +1,2 @@
-clojure.core/identical?
-clojure.core/merge
-clojure.core/not
-filter
-list
-second
-seq
-tree-seq
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
-vs.cost.infer/kids
-vs.macros/and-core
+vs.cost.infer/recurs-into
 vs.macros/defn-core

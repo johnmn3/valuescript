@@ -2073,3 +2073,440 @@ above, and `eo-call`. The other changed records under `records/vs.analyzer/` are
 edited forms (`eo-call-unk`, `eo-hof-call`, `eo-list`, `eo-update-call`, `eo-user-call`).
 
 **The records to land with unit 3's probe pair** are `6fc9adf12` on ts/unit-3. They replace `e3b8b8b4d`.
+
+## 40. The section as compiler member code: unit 5's eo-vset, and the two maps
+
+**Why.** The coordinator's 6:39 AM ET note (out/u3.md) reports what unit 5's pair found:
+- The section runs as compiler member code in unit 5's pair, the first linked compiler to run it (unit 5's planner
+  calls `eo-form-in-env`, `own-of` and `param-use` inside the builder).
+- There an `assoc` onto a vector or onto a hash map traps. core.vs's `-c2-assoc3` (core.vs:3456) takes its own arm
+  only for an array map (type byte 22). Anything else evaluates `(js/Array.)`, the unarmed `host.construct-0`.
+- Unit 5 measured the vector case on its probe-only pair `f7bd4353f8022b45` (U5 §8). The map case is the note's.
+
+**The changes.** The spec's 6:54 AM ET amendment (`99c7e2ba4`) held the expected delta before the source edit.
+- **`8c3511e49`.** Unit 5's `0aa0a5327`, taken with `cherry-pick -x`. The analyzer.vs change is byte for byte the
+  same (diffed). `eo-vset` rebuilds a vector with `conj`, and the section's thirteen assocs onto vectors call it.
+  - The commit's U5 doc hunk (§8) did not apply, because U5's earlier sections are not on this branch. This branch's
+    copy of the file is kept, so the file comes only from unit 5's branch.
+- **`f76dce1f3`.** `eo-infer-source` (one entry for each definition) and `eo-binding-classes` (one for each binding)
+  build their maps from `{}` with `vs.core/rt-passoc`, not `assoc`.
+  - That is the kernel's map assoc (`$passoc`, program_runtime.vs:25407): an array or hash map, the key minted
+    canonical. core.vs's own map writes use it.
+  - A new pin in `binding-classes`: ten `let` bindings give ten classes, past the eight an array map holds.
+- **Not changed:** the `(hash-set)` of `eo-labels-set`, `eo-cells-set` and `eo-latent-set`. The note fixes
+  `(hash-set)` and `(vector)` at their producer in core.vs, in the re-stamp landing.
+
+**The session check** (`session-member-maps.txt`). It ran in one fresh session, 6:55:31–7:03:33 AM ET, rc 0, 482 s.
+- The tests: **277 passed, 0 failed**, as expected:
+  - effect rows: 232;
+  - ownership: 36, `binding-classes` 10 with the new pin;
+  - the cell map: 9.
+- Every scan reads as r30, as expected:
+  - core.vs 3,108 unknown calls, `any` 2,259, "pure" 542, "top" 301;
+  - macros.vs 135;
+  - analyzer.vs 4,344;
+  - reader.vs 118.
+- The four core.vs summaries R 250 prints are r30's R 249, character for character.
+- The dev image runs the section as session code, where neither assoc traps. So this check shows only that the
+  change changes no answer. Whether the traps are gone as member code is measured only in a linked pair: it is on
+  the probe pair's change list.
+
+## 41. The harvest after the member-code changes
+
+**The change list**, written before the build (rule 22). These are the analyzer.vs forms changed since the records
+of `6fc9adf12`, each checked in r31 (§40):
+- `8c3511e49`: the new `eo-vset` and the thirteen vector assocs that call it;
+- `f76dce1f3`: `eo-infer-source` and `eo-binding-classes`.
+
+Nothing else was pending.
+
+**The build.** `bin/vs build` ran alone, in the background, with a log, 7:04:27–7:19:01 AM ET (14:34 of wall clock),
+rc 0, on tree `ea0c04b67`.
+- `VS-BUILD stale set: 15 records in 1 files` (src/vs/analyzer.vs);
+- `HARVEST: src/vs/analyzer.vs · minter 95a011effe3a3f6b · stale 0`;
+- `VS-BUILD RECORDS-CHECK: definitions 19648 · stale 0 · doubled 0 · layout value 13793 c`.
+
+There is one definition more than at `6fc9adf12` (19,647): `eo-vset`. 23 `fn.wasm` changed: 22 rebuilt and
+`eo-vset`'s new one. The rest of the changed records under `records/vs.analyzer/` are callers' stamps.
+
+**The records to land with unit 3's probe pair** are `20dd5200c` on ts/unit-3. They replace `6fc9adf12`.
+
+## 42. Probe pair 3, over the base: two reds and their producers
+
+**The pair.** `bin/vs build --link /var/tmp/u3/work3` ran alone, in the background, with a log, 11:11:32 AM–12:11:00 PM
+ET 2026-12-14, rc 0, on ts/unit-3 `f8ea299d286`. That tree is the merge of the base `9fdefce30cc` (C, 10:57 AM ET) plus
+the 11:09 AM ET amendment's two fixes (step 8's vreset! clause, step 9's ESC guard).
+- The stale set was 873 records in 12 files. Kernel boot read 507/507 and program_runtime 3257/3257 KERNEL-ENCODE-PARITY
+  equal.
+- `VS-BUILD RECORDS-CHECK: definitions 23222 · stale 0 · doubled 0 · layout value 17231 c` (11:55:00 AM ET).
+- It linked `byform.wasm` `0d074b4530809dab`, 24,155,268 B.
+
+**On the pair** (`VS_TEST_DIR=test/xfail/type-system/u3 VALUESCRIPT_PATH=<pair> bin/vs test -v <file>`):
+u3_effect_rows 244/0 PASS and u3_in_place 14/0 PASS. u3_ownership and u3_cell_map read `FAIL(rc 72)`.
+
+**Red 1, the base's bound edge.** Each of the two test modules is invalid wasm. The engine's ModC log reads `type
+mismatch: instruction requires [i32] but stack has [i64]`. `wasm-validate --enable-all` (wabt 1.0.39) reads `type
+mismatch in call, expected [i32, i32] but got [i32, i64]` at a call to `vs.core/num-lt/2`.
+- The smallest repro is `(defn f [n] (let [g (fn [] 1)] (dotimes [i n] (println i)) (g)))`. Without the fn literal it is
+  valid. With `(long n)` as the bound it is valid.
+- The module is byte-identical (md5 `a33e85a5…`) with `VS_OWN=0`, `VS_OWN=0 VS_ZH=0`, `… VS_F5=0` and `VS_TYPES=0`.
+  `VS_OWN_TRACE` and `VS_ESC_TRACE` show the switches reach the guest.
+- `VS_RUNG=why` reads `LB-ON fn/1 slot=2`, then `SCOPE-OPEN fn/1 loop first-impure=call:vs.core/num-lt` twice.
+- The disassembly of `rep.d/f`: the long copy boxes `i` from its i64 local, then passes `local.get 16`, the T1 carry,
+  raw to `num-lt`.
+- The producer is `w5-lb-env`. It appended b's 0xF2 with `w5-env-put`, but `w5-env-get` answers the first match, and
+  `w5-lb-cmp-local` picks only a b already in the env as host (0xF0). So the long copy never saw b as a long, while
+  `w5-t1-remap-on` read b's local from the carry. It is fixed by `w5-env-set` (amendment 12:30 PM ET; U2 §5.1 notes it).
+
+**Red 2, step 8's own.** With `VS_T1=0` (no T1 carry, so no bound edge) the same pair reads ownership 47/0 and cell_map
+50/6. The cell_map module, compiled by `bin/vs compile` and run by `vs-aot`, names the six:
+- q-vol (9,865 allocations) and q-cellmap (9,651) fail `< 100`. `VS_T1=0` also boxes their accumulator; both passed on
+  `98f2144d`.
+- the-modi-shape-leaves-the-heap: modi-shape 93,515 allocations against captured's 87,608, as on `98f2144d`.
+- The three shared-state-keeps-its-cells assertions compare against that count.
+
+a-redefined-helper-runs-as-written passes, so step 9's guard holds. The modi source under `VS_OWN_TRACE` reads
+"constructor seen in modi-shape" and no owned-cell line. The producer is `eo-oc-parts`, through `f6-row-defn-parts`,
+which takes only a one-form defn body. `push*`'s two forms made its parts nil, and the check refused every key before
+the vreset! clause was reached. It is fixed by `eo-defn-parts` (amendment 12:34 PM ET).
+
+## 43. Probe pair 4: the bound edge green, modi's real refusal, and two base defects
+
+Pair 4 is `c4419bcbe4001629` (23,729,672 B), built 12:49:16 to 1:13:48 PM ET from tree `7be88e29f`: `8fffc788f44` plus
+the base `4a1a7c12c1e`, whose merge left the tree unchanged. VS-BUILD stale set: 5 records in 2 files. RECORDS-CHECK:
+definitions 23224 · stale 0 · doubled 0. Its records are commit `e4a44d79e`.
+
+- **The bound edge.** Every repro validates: c, d, e, f, g, a (`wasm-validate --enable-all`, rc 0). For d, VS_RUNG=why
+  reads LB-ON slot=2, then SCOPE-OPEN println in the bound copy and num-lt in the boxed copy. The pin
+  `u2_bound_edge_fn_frame_test` is 9/0.
+- **Tests on pair 4.**
+
+  | file | result |
+  | --- | --- |
+  | effect_rows | 244/0 |
+  | ownership | 47/0 |
+  | in_place | 14/0 |
+  | cell_map | 50/6 |
+  | escape_analysis_test | 83/8 (it passes on the shipped pair) |
+  | u2_loop_bound_test (xfail) | 5/3 |
+  | u3_rows.vs | slab out of memory |
+
+  cell_map's six are the same numbers as pair 3 under `VS_T1=0`: modi-shape 93,515 against captured 87,608, q-vol
+  9,865, q-cellmap 9,651, and three `(> n n0)`.
+- **The base's coarse fallback.** A 3-line program reads `E 874 13614 33687841 0` at 16,618,095 B. On the shipped pair
+  it reads `E 8486 320707 0 0` at 2,198,489 B. Fields 3 and 4 must read 0: that is the coordinator's check. The walk's path in p.err runs
+  `O 4169 p0 → … apply-value-1 → … clo-invoke1 → invoke/d1 → prog:vs.core/rt-var-of-fn → … → clo0 → clo-new`.
+  That named rt-var-of-fn. U1's ty-redef-name held a bare `"vs.core/rt-var-of-fn"` (e93d6aa92), which the coordinator
+  confirmed at 1:36 PM ET and cut in the base (697bfb3208f).
+- **modi's refusal.** The probe program is `/var/tmp/u3/probe/pr.vs` on pair 4. It runs the modi source through
+  `eo-source-run!` and `agg-note-def!` per defn, then calls `eo-oc-check` on each piece and reads `eo-oc-bad`:
+
+  | piece | refused |
+  | --- | --- |
+  | `(ssize F)` | none |
+  | `(grew F)` | `*` |
+  | `(push* F c)` | `*` |
+  | `(spop F)` | none |
+  | `(emit F c)` | none |
+  | `(step F k)` | `*` |
+  | the loop | `*` |
+  | the final vector | none |
+
+  Every helper is borrowed at 0 and its parts read. The refusal is grew's `(> (ssize F) @(:depth F))`: `>` is a
+  builtin macro name, and a two-operand compare is no expansion (`builtin-macro-form?`). Fixed in `8e0123146`
+  (amendment 1:45 PM ET).
+- **A boxing defect.** It is outside U3's switches. q-plain is `(loop [i 0 v 0] (if (< i n) (recur (inc i) (+ v i)) v))`;
+  the table counts its allocations for n = 10,000:
+
+  | pair and switches | q-plain allocations |
+  | --- | --- |
+  | pair 4 | 9,647 |
+  | pair 4, `VS_OWN=0` | 9,647 |
+  | pair 4, `VS_TYPES=0` | 9,647 |
+  | pair 4, `VS_T1=0` | 9,647 |
+  | pair 4, all of VS_TYPES, VS_OWN, VS_ZH, VS_F5 and VS_T1 off | 9,642 |
+  | pair 3 (before the `w5-env-set` fix), 1:47 PM ET | 9,647, and the same E row `E 874 13614 33687841 0` |
+  | the shipped pair `4be8653ef7c` | 9 |
+
+  Pair 3 rules out the bound-edge fix as the cause: the boxing came in with the fallback, not with `0d0df8a48`.
+
+  Pair 4's q-plain is one function with no i64 op. Each iteration it calls num-lt/2, num-inc/1, num-add/2,
+  runtime.box-i32 and r.so / r.sc / r.cy, and VS_RUNG=why prints no line for it. The shipped pair has two q-plain
+  functions, each an i64 loop. This is re-derived on pair 5, which has no fallback.
+- **A phantom, banked.** The first base pair (1:37 to 1:41 PM ET) ran a symlinked launcher, which set VSROOT to the
+  ts/unit-3 checkout, so it was building that tree. It was stopped, and nothing was written. Its records count matched
+  ts/unit-3's (23224), which gave it away.
+
+## 44. Probe pair 5: the walk precise, modi and the boxing unmoved
+
+2026-12-14, 1:46–2:14 PM ET. Tree `c9c9ddf6c7c`: `8e0123146` (THE OWNED CELL reads a two-operand compare as a call;
+U3's four fn-maker name cuts) and the base `697bfb3208f` (C's cuts of rt-var-of-fn, rt-drop-own and rt-var-root).
+Builder `539ea10656b49b46`, 23,730,143 B, linked 2:04:41 PM ET. Its stale set was 5 records in `analyzer.vs`, and
+RECORDS-CHECK read definitions 23224, stale 0, doubled 0.
+
+- **The 3-line check passes.** `(defn f [x] (+ x 1))` and a main printing `(f 41)` compile to `E 10539 408162 0 0`:
+  fields 3 and 4 read 0, so the core walk is precise. The program is 4,060,518 B. The shipped pair gives
+  `E 8486 320707 0 0` and 2,198,489 B.
+- **The unit's files and the pins** (`VS_TEST_DIR=<dir> VALUESCRIPT_PATH=/var/tmp/u3/work5/link/byform.wasm bin/vs test -v <name>`):
+
+  | file | pair 5 | pair 4 |
+  | --- | --- | --- |
+  | u3_effect_rows_test | 244/0 PASS | 244/0 PASS |
+  | u3_ownership_test | 47/0 PASS | 47/0 PASS |
+  | u3_in_place_test | 14/0 PASS | 14/0 PASS |
+  | u3_cell_map_test | 50/6 FAIL | 50/6 FAIL |
+  | u2_bound_edge_fn_frame_test | 9/0 PASS | 9/0 PASS |
+  | escape_analysis_test | 83/8 FAIL | 83/8 FAIL |
+  | u2_loop_bound_test | 5/3 FAIL | 5/3 FAIL |
+  | u3_rows.vs | slab OOM | slab OOM |
+
+  cell_map's six, run directly, are the same numbers as pair 4: modi-shape 93,515 allocations (87,608 captured), q-vol
+  9,865, q-cellmap 9,651, and three `(> n n0)`.
+- **The boxing is not the fallback.** q-plain still allocates 9,647 per 10,000 iterations (q-vol 15,773) with the
+  walk precise. §43's reading, that it came with the fallback, is withdrawn.
+- **modi: my fix works in the analyzer, but the compile still refuses.** A program that calls the analyzer on pair 5
+  (`/var/tmp/u3/probe5/pr.vs`, with `agg-note-def!` per form) shows every helper's check clean:
+  - grew, push*, step and the loop read `[]`; on pair 4 they read `[*]`.
+  - `eo-oc-let` answers owned.
+  - `eo-walk-top` rewrites modi-shape with `ssize__own0_sk_code` and `step__own0_sk_code`.
+
+  So `8e0123146` fixed a real refusal. But the compile of `m.vs` (`VS_OWN_TRACE=1`) still prints "constructor seen in
+  modi-shape" and no "owned cell": `eo-oc-let` runs there and refuses.
+  - It is not F5 or KSR: `VS_F5=0`, `VS_KSR=0` and both give the same trace.
+  - The probe cannot replay the compile's own entry, because a program cannot build the analyzer's `allowUnresolved`
+    options (`src/vs/repl/session.vs` 662).
+  - The 1:45 PM ET expected delta (an owned cell; cell_map 54/2) missed a second time.
+  - ESC's trace on the same compile reads `inline push*: cap none … entry none`. That is ESC's own cap rule (no cap,
+    no entry), not U3's check.
+- **C's literal check (1:43 PM ET message): no U3 literal names a minting row.** No line `git diff 697bfb3208f HEAD`
+  adds names make-fn-value, rt-clo-mk*, rt-var-of, rt-var-of-as, rt-var-of-fn, prog--vs--closure--* or lookup-value.
+  U3 adds 865 `(= <sym> "<name>")` compares across 46 eo-* defns: 374 in eo-intrinsic-class and 252 in eo-core-class.
+- **No switch makes the shipped pair's i64 loop.** On the shipped pair `4be8653ef7c`, q-plain allocates 9 with
+  `VS_T1=0`, with `VS_TYPES=0` and with `VS_RUNG=0`, and 4 with `VS_F5=0` (2:15 PM ET,
+  `/tmp/claude-0/s/700752574573/scratchpad/qship.sh`). The path that unboxes it is one no switch controls. Pairs 3, 4
+  and 5 lose it under every switch, so the producer lies in the source changes since the shipped pair: the base or
+  unit 3.
+- **The discriminator:** a base pair at `697bfb3208f` (worktree `/var/tmp/u3/basetree`, with its own launcher). The
+  stale set is 556 records in 12 files. At pair 3's rate (873 records in 59:28) that is about 38 minutes of harvest,
+  plus the link. It started at 2:16:21 PM ET; log `/var/tmp/u3/pipeb.log`. It reads q-plain, the 3-line E row,
+  u2_loop_bound_test and escape_analysis_test on the base.
+
+## 45. Probe pair 6: modi's owned cell, cell_map at the boxing, and a wrong size cause corrected
+
+2026-12-14, 2:52–3:21 PM ET. The tree is `2d929505850`, carrying:
+- `373b31d85`: a one-arity defn's expansion is read through its `(do …)` (agg-defn-expansion?);
+- `95661a5e9`: `(hash-set)` → `#{}` in the three set builders;
+- the base `908b1c030de`;
+- `2d9295058`: the class-table literal cut.
+
+Builder `8b55842160b76355`, 23,776,993 B, linked 3:12:27 PM ET. Its stale set was 14 records in 2 files, and
+RECORDS-CHECK read definitions 23227, stale 0, doubled 0. The records of this tree are committed with this section.
+
+- **The 3-line check passes:** `E 10543 418852 0 0`, and the program is 4,064,676 B. No `eo-` record's deps names
+  `hash-set` or `hash-map` (`grep -lE '^(hash-set|hash-map)$' records/vs.analyzer/eo-*/deps`: 0).
+- **modi engages.** The compile of `m.vs` under `VS_OWN_TRACE=1` prints `owned cell F ["sk" "code"]` and then
+  `constructor seen in modi-shape`. The producer was F5's def noting: push*'s entry read
+  `["u3.cm/push*" nil [:twice-defined] "unknown"]` (U3 doc amendment 2:25 PM ET).
+- **The unit's files and the pins** (`VS_TEST_DIR=<dir> VALUESCRIPT_PATH=/var/tmp/u3/work6/link/byform.wasm bin/vs test -v <name>`):
+
+  | file | pair 6 | pair 5 |
+  | --- | --- | --- |
+  | u3_effect_rows_test | 244/0 PASS | 244/0 PASS |
+  | u3_ownership_test | 47/0 PASS | 47/0 PASS |
+  | u3_in_place_test | 14/0 PASS | 14/0 PASS |
+  | u3_cell_map_test | 54/2 FAIL | 50/6 FAIL |
+  | u2_bound_edge_fn_frame_test | 9/0 PASS | 9/0 PASS |
+  | agg_defn_expansion_test | 15/0 PASS | — |
+  | escape_analysis_test | 83/8 FAIL | 83/8 FAIL |
+  | u2_loop_bound_test | 5/3 FAIL | 5/3 FAIL |
+  | u3_rows.vs | slab OOM (the source map's tool) | slab OOM |
+
+  - cell_map's two, run directly: q-vol 10,000 allocations 9,865, and q-cellmap 9,651. Both are `(< n 100)`.
+  - escape_analysis's eight are allocation bounds of the same shape: q-cond 6,257, q-exit-let 9,648,
+    q-param-named-cell 9,656, q-read-thru 9,648, …
+  - u2_loop_bound's three are its own `grown` bounds (TS-U2.8).
+- **The boxing: no switch of this unit's moves it.**
+  - q-plain allocates 9,647 per 10,000 iterations, and q-vol 15,773, on both pairs 5 and 6.
+  - On pair 5: `VS_OWN=0` (every U3 rewrite off) 9,647; `VS_ZH=0` 9,647; `VS_F1=0` 9,650.
+  - On pair 6: `VS_T1=0`, `VS_TYPES=0` and `VS_RUNG=0` each give 9,647.
+  - Under `VS_RUNG=why`, the shipped pair prints `T1-OFF fn/1 no-acc mts=242,242` for q-plain's frame. Pairs 5 and 6
+    print no line for it at all: no RUNG-OFF, no SCOPE-OPEN, no T1-OFF.
+  - U3 changes only `analyzer.vs` over the base. The rung's frame entry (`wuni-param-env`, `w5-body-rung-frame?`,
+    `w5-guard-install` with THE SLOT FACTS' mask) changed in the base since the shipped pair's source `4be8653ef`
+    (unit 2's `1177260e5`, `816e7ec16`, `c57c56acc`, `0d0df8a48`). So the producer points to the base. That is unproven
+    until a base-only pair's q-plain count; the coordinator has it in hand.
+- **CORRECTION: the size.** At 2:50 PM ET (mailbox) and in the U3 doc amendment of 2:55 PM ET, I named the
+  `"vs.core/rt-re-pattern"` literal in `eo-intrinsic-class` as the root of the regex engine every program carried. The
+  engine is 364 unnamed functions, 1,060,550 B, between `program/rx:study` and `program/rx:stepat`. Pair 6 carries the
+  cut and still carries the run (`rx:` rows 18 / 6,857 B).
+  - The call graph of the q program (`wasm-objdump -d`, walked from the rx functions up to the first named callers)
+    reads: rx ← `prog:vs.core/rt-re-matches` and `prog:clojure.string/split`(/3) ← `vs.cost.infer/lf-of` and
+    `vs.cost.infer/claim-of`.
+  - That is the cost code which boot.vs `lk_compiler_key` roots. The coordinator measured this at 3:05 PM ET and
+    fixed it in the base at `cb8901739ac`.
+  - The step I skipped was tracing the callers. I attributed the run to the literal only because the literal is not
+    in the base.
+  - The cut itself is size-neutral on the same program: code section 3,770,472 → 3,770,356 B; invoke 32,053 →
+    31,921 B; ROW 877 functions / 11,199 B on both. By the coordinator's 2:15 PM ET rule, it is reverted (U3 doc
+    amendment 3:25 PM ET).
+- **u3_rows** stops where the coordinator's landing speed gate stopped, at 3:21 PM ET: "the source map was not attached:
+  out of memory: no memory left in the slab, building a vector". The coordinator traced that at 3:05 PM ET to the
+  same `lk_compiler_key` roots (the tool built over the new core runs out of slab), so it waits on `cb8901739ac`.
+- **Next pair's change list:** the cut's revert and the base `cb8901739ac`. Expected:
+  - the rx run and the cost code leave the q program;
+  - u3_rows runs to its rows;
+  - the four files read as on pair 6;
+  - cell_map stays 54/2 until the boxing's producer is fixed.
+
+## 46. Probe pair 7: the cost code and the regex run leave the program; u3_rows' cause corrected
+
+2026-12-14, 4:03–4:38 PM ET. The tree is `0fccbae3e90`. Over pair 6's tree it carries:
+- `a73237027`: the revert of the class-table literal cut (§45);
+- the base `d7e82a1d8f5`, which carries `cb8901739ac` (boot.vs: the cost, meter and sha256 namespaces are no roots of
+  THE CORE) and marks the two cost files `{:vs/lang true}`;
+- the base `620b5f09a51`: vs.cost.infer's exact arithmetic names the numeric tower. Without it, the harvest of a
+  language-namespace infer refuses on `numerator`. Re-derived here: `src/vs/cost/infer.vs:67` called `numerator`,
+  and nothing under src/vs defines it.
+
+Before `bin/vs build`, `records/vs.cost.infer` and `records/vs.cost.axioms` were moved aside, not deleted, to
+`/var/tmp/u3/records-aside-210312/`, per the coordinator's 3:43 PM ET note: the ns marker alone stales no record.
+- The stale set read 96 records in 4 files (4:04:31 PM ET): analyzer.vs 7, cost/axioms.vs 19, cost/infer.vs 68,
+  kernel boot.vs 2.
+- HARVEST over analyzer.vs, cost/axioms.vs and cost/infer.vs: stale 0, no refusal. It wrote 68 infer records and 19
+  axioms records.
+- RECORDS-CHECK: definitions 23225, stale 0, doubled 0 (4:14:48 PM ET).
+- Builder `24a6f9417efb2d0d`, 23,635,495 B, linked 4:25:15 PM ET. The records of this tree are committed with this
+  section.
+
+- **The 3-line check passes:** `E 10582 405634 0 0`. EO-HASH-LEAVES 0.
+- **The size, measured on the same programs as §45** (wasm-objdump's Code entries joined to the names file):
+
+  | | pair 6 | pair 7 |
+  | --- | --- | --- |
+  | the 3-line program | 4,064,676 B | 2,470,895 B |
+  | q's code section | 3,770,356 B | 2,201,485 B |
+  | q's functions | 23,300 | 23,213 |
+  | q's `vs.cost.*` rows | 120 functions, 151,940 B | 122 functions, 427 B |
+  | q's `program/rx:` rows | 18, 6,857 B | 18, 54 B |
+  | q's named functions | 2,406,900 B | 1,936,457 B |
+
+  - The unnamed part of q's code, which holds the regex engine, goes from 1,363,456 B to 265,028 B. §45 traced that
+    engine's callers to `vs.cost.infer/lf-of` and `claim-of`, through `rt-re-matches` and `clojure.string/split`.
+  - So §45's expectation holds: the cost code and the regex run leave the program. The names stay as stubs.
+- **modi engages:** `owned cell F ["sk" "code"]`, then `constructor seen in modi-shape`.
+- **The unit's files and the pins** (`VS_TEST_DIR=<dir> VALUESCRIPT_PATH=/var/tmp/u3/work7/link/byform.wasm bin/vs test -v <name>`):
+
+  | file | pair 7 | pair 6 |
+  | --- | --- | --- |
+  | u3_effect_rows_test | 244/0 PASS (second run) | 244/0 PASS |
+  | u3_ownership_test | 47/0 PASS | 47/0 PASS |
+  | u3_in_place_test | 14/0 PASS | 14/0 PASS |
+  | u3_cell_map_test | 54/2 FAIL | 54/2 FAIL |
+  | u2_bound_edge_fn_frame_test | 9/0 PASS | 9/0 PASS |
+  | agg_defn_expansion_test | 15/0 PASS | 15/0 PASS |
+  | escape_analysis_test | 83/8 FAIL | 83/8 FAIL |
+  | u2_loop_bound_test | 5/3 FAIL | 5/3 FAIL |
+  | u3_rows.vs | slab OOM, no row | slab OOM, no row |
+
+  - effect_rows' first run, the first test after the build (4:26:11–4:30:57 PM ET), read `FAIL(timeout 120s)`.
+    Three runs after it all passed:
+    - its compile alone with `bin/vs compile`: 23 s, `E 11727 474793 0 0`, a 13,456,491 B module;
+    - that module run with vs-aot: 1 s, 244 passed, 0 failed;
+    - `bin/vs test -v u3_effect_rows_test` again: 20 s, PASS 244/0 (4:38:09–4:38:29 PM ET).
+
+    So the bound was paid by a cold first run, not by the test. Which cache was cold is not measured. On pair 6 the
+    same first run took 3:04 and passed.
+  - cell_map's two, run directly: q-vol 10,000 allocations 9,866, and q-cellmap 9,651. Both are `(< n 100)`.
+- **The rung is unchanged.** g1 and g2 (`/var/tmp/u3/qg.vs`) compile to one function each, with 0 i64 ops. The
+  shipped pair gives 2 functions each, with 39 and 71 i64 ops. q-plain still allocates 9,647 per 10,000 iterations.
+  - Read again from pair 6's `VS_UNI_FRAME=why` trace of q-plain (`/var/tmp/u3/qgap-*`): the shipped pair frames 4
+    roots and pair 6 frames 3. The shipped pair's extra frame is the one that prints `T1-OFF fn/1 no-acc`. So on pair
+    6, q-plain's fn reaches no uni frame of its own.
+  - Unit 1's `a8590647873` (the hook defs dropped) is not in this pair. The coordinator measures the rung with the
+    landing that carries it.
+- **CORRECTION: u3_rows' cause.** §45 attributed u3_rows' "the source map was not attached: out of memory: no memory
+  left in the slab, building a vector" to boot.vs `lk_compiler_key`'s roots, and expected it to run once `cb8901739ac`
+  was in. Pair 7 carries `cb8901739ac`, and u3_rows fails exactly as on pairs 4, 5 and 6.
+  - The program compiles (`E 10702 414363 0 0`).
+  - Then `vs: the mesh link's source map was not attached: vs-load: trap: unreachable`, the mesh link, the source
+    map's slab OOM, and `vs-load: trap: unreachable`.
+  - No U3ROW row prints.
+  - The attribution was the coordinator's 3:05 PM ET finding for a different program (the landing's speed gate),
+    carried over without a measurement of u3_rows itself. Next: compile u3_rows.vs on the pair with vs-aot and run it
+    outside `bin/vs run`'s mesh, to see which step traps.
+
+### 46a. u3_rows outside `bin/vs run`'s mesh: every group runs
+
+2026-12-14, 4:43–4:46 PM ET, pair 7 (`24a6f9417efb2d0d`):
+- u3_rows.vs compiled with vs-aot (`compile link byform.wasm r.vs`): `E 10702 414363 0 0`, 2,789,561 B.
+- It ran under vs-aot one group at a time (`vs-aot --names r.names --dir <d>::/ r.wasm <group>`). Every group ran to
+  `U3ROWS done <group>` with rc 0 and no trap: 58 rows, in `rows-p7-direct.txt`.
+- So the program is sound, and the failure of the last four pairs is in `bin/vs run`'s path, at its mesh link's
+  source map. Not measured: why that path runs out of slab. The coordinator's 3:57 PM ET note says a `--link` pair
+  has no core, so a program links over the builder. That fits, but it is not shown.
+
+The allocation rows against step 1's on the shipped pair (`rows-all.txt`; allocations do not depend on load):
+
+| row | shipped pair | pair 7 | the hand gate / floor (pair 7) |
+| --- | --- | --- | --- |
+| modi-shape(constructor) | 88,424 | 19,310 | H6-owned-cell 13,044 · H1-floor 3,023 |
+| modi-literal | 87,646 | 13,104 | H7-owned-cell-literal 13,040 |
+| build3(fbip-helper) | 34,402 | 346 | build3-hand 344 |
+| supersede-user | 77,833 | 10,083 | supersede-core 10,081 |
+| drop-user | 20,007 | 20,009 | drop-core 30,009 |
+| q-vol | 8 | 15,772 | — |
+| q-cellmap | 12 | 9,651 | — |
+| mb7(cell-map,helper) | 345 | 514 | — |
+
+- The first four rows are unit 3's.
+  - modi's constructor shape drops 78% and sits 6,266 blocks above its hand gate.
+  - The literal shape is at its hand gate.
+  - The FBIP helper and the user supersede are at their floors.
+- q-vol, q-cellmap and mb7 regress against the shipped pair. These are the loops that lost the rung (pairs 3–7: no
+  loop frame carries an i64 op), not a U3 row. cell_map's two red assertions are q-vol and q-cellmap.
+
+### 46b. u3_rows through `bin/vs run` with `VS_SOURCEMAP=0`
+
+The coordinator's 4:53 PM ET ruling: the source-map out-of-memory is a base defect, and C owns it. Until it is fixed,
+tests run with `VS_SOURCEMAP=0`.
+- Run: `VS_SOURCEMAP=0 VALUESCRIPT_PATH=/var/tmp/u3/work7/link/byform.wasm bin/vs run …/u3_rows.vs all`, 5:04:39–5:07:49
+  PM ET.
+- Result: rc 0, 52 rows, `U3ROWS done all`, no trap. The rows are in `rows-p7-run-nosm.txt`.
+
+Every allocation row matches §46a's vs-aot compile except these six, where the two compile paths differ:
+
+| row | vs-aot `compile link` (§46a) | `bin/vs run` |
+| --- | --- | --- |
+| modi-shape(constructor) | 19,310 | 13,397 (and 13,054 in the cell group) |
+| floor(transient) | 6,249 | 344 |
+| sb-vec-conj | 6,249 | 344 |
+| modi-literal | 13,104 | 13,092 |
+| modi-captured | 87,608 | 87,607 |
+| sb-map-assoc | 11,344 | 11,358 |
+
+- On the path a user runs, modi's constructor shape reaches its hand gate: H6-owned-cell is 13,044 against the
+  shipped pair's 88,424.
+- Not measured: why the direct `compile link` path allocates more for three rows (modi-shape, floor(transient),
+  sb-vec-conj).
+
+### 46c. CORRECTION to §46a/§46b: the three-row gap is the base's single-thread link, not unit 3
+
+§46a compared rows from two different paths. Its shipped-pair column (`rows-all.txt`) went through `bin/vs run`, which
+builds the mesh link's threads module and runs it on the workers. Pair 7's column (`rows-p7-direct.txt`) went through the
+single-thread `compile link`. Measured on both pairs by one path (`bin/vs compile` with `VS_SOURCEMAP=0`, then
+`vs-aot r.wasm <group>`, tree ed8c6843460, 8:02–8:07 PM ET 2026-12-14; `rows-paths-2x2.txt`):
+
+| row | shipped, single-thread | pair 7, single-thread | shipped, mesh | pair 7, mesh |
+| --- | --- | --- | --- | --- |
+| floor(transient) | 6,249 | 6,249 | 343 | 344 |
+| sb-vec-conj | 6,249 | 6,249 | 343 | 344 |
+| modi-shape(constructor) | 93,865 | 19,310 | 88,424 | 13,397 |
+
+- floor(transient) and sb-vec-conj are equal on both pairs within each path. The 6,249 against about 343 is the shipped
+  base's single-thread link against its mesh link. It is not unit 3's, and §46a's "regression" on those two rows was a
+  phantom from comparing across paths.
+- modi-shape drops on both paths: −74,555 single-thread (−79 %) and −75,027 on the mesh (−85 %). The rest of the
+  single-thread gap, about 5,400–5,900 on both pairs, is the same base cost.
+- Both compiles: E rows `E 844 23426 0 0` (shipped) and `E 10702 414363 0 0` (pair 7), fields 3 and 4 zero.
+- Not measured: why the base's single-thread link allocates about 18 times more for a transient conj. That is a base
+  observation, reported to the coordinator, not a unit-3 defect.

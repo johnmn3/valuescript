@@ -1,17 +1,21 @@
 vs-record 1
 name vs.analyzer/ty-esc
 source src/vs/analyzer.vs
-span sha256:bf977eab7791f7dd5c0a197160f517976bcb0cb6a3b9056d3d20fa2634bdf3a7 343
-module fn fn.wasm sha256:67cfb7f4d779836dd1a995da37033b6e3631252981074af30ad992ab45c5b881 1034 kind=1
+span sha256:ddd50cbfc2b5a4548f1716ce04850515d64366682651191b7f4b7ca39abe293f 584
+module fn fn.wasm sha256:46e086ca467442f8f409bf391c0c1afc15c73174a803a35f8d046f468ebe57ca 1476 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "\""
-leaf fn 2 "count"
-leaf fn 3 "charCodeAt"
-leaf fn 4 "values-equal"
-leaf fn 5 "\\\""
-leaf fn 6 "str"
+leaf fn 1 "count"
+leaf fn 2 "charCodeAt"
+leaf fn 3 "values-equal"
+leaf fn 4 "\""
+leaf fn 5 "str"
+leaf fn 6 "\\\""
 leaf fn 7 "\\\\"
 leaf fn 8 "subs"
+type 1 [:fn [[:string] :string]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-esc" ["s"] [1 :if [2 :loop [["i" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :let "c" [7 :any "op interop"] [8 :if [9 :any "no-axiom ="] [10 :const :other] [11 :if [12 :any "no-axiom ="] [13 :const :other] [14 :recur [15 :any "no-axiom +"]]]]] [16 :const :other]]] [17 :any "no-axiom str"] [18 :loop [["i'1" [19 :const 0]] ["out" [20 :const :other]]] [21 :if [22 :any "no-axiom <"] [23 :let "c'1" [24 :any "op interop"] [25 :if [26 :any "no-axiom ="] [27 :recur [28 :any "no-axiom +"] [29 :any "no-axiom str"]] [30 :if [31 :any "no-axiom ="] [32 :recur [33 :any "no-axiom +"] [34 :any "no-axiom str"]] [35 :recur [36 :any "no-axiom +"] [37 :any "no-axiom str"]]]]] [38 :any "no-axiom str"]]]]]
+cost none :any 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

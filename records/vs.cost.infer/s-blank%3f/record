@@ -1,0 +1,16 @@
+vs-record 1
+name vs.cost.infer/s-blank?
+source src/vs/cost/infer.vs
+span sha256:7ad82935e32d7cff3226e661f1c63d49738fd1abaab96542d5bc9f8ab0417188 145
+module fn fn.wasm sha256:7e9afab314f65ca7c51b41a63593f4e51efffb640881df3c58e763c8f8cd7cf6 1031 kind=1
+leaf fn 0 "count"
+leaf fn 1 "subs"
+leaf fn 2 " \x09\x0d\x0a"
+leaf fn 3 "values-equal"
+inline vs.cost.infer/s-index
+type 1 [:fn [[:string] :boolean]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/s-blank?" ["s"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom >="] [7 :const :other] [8 :if [9 :call "vs.cost.infer/s-index" [10 :const :other] [11 :any "no-axiom subs"] [12 :const 0]] [13 :recur [14 :any "no-axiom inc"]] [15 :const :other]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

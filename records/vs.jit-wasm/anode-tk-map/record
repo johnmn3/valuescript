@@ -2,6 +2,11 @@ vs-record 1
 name vs.jit-wasm/anode-tk-map
 source src/vs/jit_wasm.vs
 span sha256:106a83fac5a30d62113d3a8cf548bbc80dab3445cd2dbe5704ad6989ec7fc197 65
-module fn fn.wasm sha256:8224d3feb8cae61b4fd87ea27f406e00270609a8eabac14c47e30b707d7671bc 333 kind=1
+module fn fn.wasm sha256:9b1877cc60879c492a378f3b0ff8e491b12515a19e3409581925af05f3da5095 355 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/anode-tk-map" [] [1 :any "no-axiom bit-or"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

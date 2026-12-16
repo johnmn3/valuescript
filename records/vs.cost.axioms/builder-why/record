@@ -3,19 +3,10 @@ name vs.cost.axioms/builder-why
 source src/vs/cost/axioms.vs
 span sha256:9fbe67053a04a778c9109268c99b852ce90d5c2f8f9415b4b8784dbf305188b1 746
 module value value.wasm sha256:5e44f0a9462eab34e15476683946e9626f3da6dcc303fe623935302f56167b90 1034 kind=2
-module meta meta.wasm sha256:5c16acd8b26af32c585c107a79e1c904e73530124c010d18d54304a1dfdd095d 625 kind=0
 leaf value 0 "src/vs/analyzer.vs:12318 ZH/P9: a loop accumulator seeded by an empty collection literal, or by a local bound outside the loop, is rewritten to its transient twin behind a (vector? v) test. core.vs:14618 prog--transient--1 -> program_runtime.vs:20759 accnew: a 32-B handle (class 3) and a data block of 10 slots (class 4); each push writes in place, else one doubling copy (program_runtime.vs:20733 acc_append, :20684 acc_cap_for), which the conj row's blocks cover; at the exit core.vs:14633 persistent! -> program_runtime.vs:23786 accvec -> vec.vs:1713 vec_from_offs builds the vector: of an empty builder its root alone. transient and persistent! answer through scopes that keep their values (S1, one half each)"
-leaf meta 0 "vs.cost.axioms/builder-why"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.axioms"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01builder-why"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :string
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.axioms/builder-why" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

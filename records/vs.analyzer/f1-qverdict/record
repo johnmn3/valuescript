@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-qverdict
 source src/vs/analyzer.vs
-span sha256:8f6e14617f6cfa31316fcf921c602cea6dc33211527523a1b0159e74023341a5 1039
-module fn fn.wasm sha256:a591c88e9bf2acb188d6480709110623c685805857e8d3b603d2dfb3f76683ff 2525 kind=1
+span sha256:53cad9d1d790a138f87498acb2455ecb70014135d1e9c13b434270fbe958fa7c 1288
+module fn fn.wasm sha256:0957b0d8e457955c388a80841befbad09eb77f2fe2fd2a1bf93da37561fc20e6 2558 kind=1
 leaf fn 0 "unknown"
 leaf fn 1 "vs.core/rt-typed-t"
 leaf fn 2 "values-equal"
@@ -22,7 +22,12 @@ leaf fn 15 "deref"
 leaf fn 16 "form-count"
 leaf fn 17 "js-nth"
 leaf fn 18 "identity"
+leaf fn 19 "vs.analyzer/eo-qverdict"
 inline vs.analyzer/f1-core-verdict
-inline vs.analyzer/f1-verdict-of
+inline vs.analyzer/f1-verdict-find
+type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.macros/purity-sym"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-qverdict" ["q"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom string-starts-with?"] [18 :call "vs.analyzer/f1-core-verdict" [19 :any "no-axiom substring-from"]] [20 :if [21 :any "no-axiom string-starts-with?"] [22 :if [23 :call "vs.analyzer/f1-string-pure?" [24 :any "no-axiom substring-from"]] [25 :const :other] [26 :const :other]] [27 :let "v" [28 :call "vs.analyzer/f1-verdict-find" [29 :var "q"]] [30 :if [31 :any "no-axiom nil?"] [32 :call "vs.analyzer/eo-qverdict" [33 :var "q"]] [34 :var "v"]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

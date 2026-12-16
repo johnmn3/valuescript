@@ -3,7 +3,7 @@ name eve.deftype-proto.data/mmap-slab-layout
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:4eca7305db417245ef9fc6d9942844da1a701ef7d200e89d4afa36e3d3fc862d 548
 module meta meta.wasm sha256:fbffc6fc97fe3d1a2fd0364bebbd4982967e6929476c0a5923586a77d1556b47 1076 kind=0
-module fn fn.wasm sha256:87288ecfb8ce62ff29b465c209b301f23ecf15af3c3dd32838f0378008151376 918 kind=1 arity=66
+module fn fn.wasm sha256:a1aece9d7cdfd48c508bcd569de8eab7ff3c3ee86ebfed94b31f227cc65b5e14 926 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/mmap-slab-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,9 @@ leaf fn 11 "\x02:total-blocks"
 leaf fn 12 "vs.core/rt-kvmap-own"
 inline eve.deftype-proto.data/bitmap-byte-size
 inline eve.deftype-proto.data/desc-column-byte-size
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add :long t2 t3] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :mul t4 :long t8] [:Arith :mul t4 t0 t2] [:Arith :mul t9 :long t10] [:Arith :quot t1 t0 t4] [:Arith :quot t5 :long t6] [:Arith :quot t7 :long t9]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/mmap-slab-layout" ["block-size" "capacity-bytes"] [1 :let "total-blocks" [2 :op "quot" ["raw" "raw"] [3 :var "capacity-bytes"] [4 :var "block-size"]] [5 :any "no-axiom vs.core/rt-kvmap-own"]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

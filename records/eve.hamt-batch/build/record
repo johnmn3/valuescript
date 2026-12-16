@@ -3,7 +3,7 @@ name eve.hamt-batch/build
 source vendor/eve/src/eve/hamt_batch.cljc
 span sha256:64173f01a8c9b49a78600e5862d08caeddf3e8b09be4e4abfb82d2a2bac529c8 949
 module meta meta.wasm sha256:6ac7a4ed0e4904a8bcb779f8b9f3df164b908fa2f2faeab3a0d9463ad5bc4d62 1113 kind=0
-module fn fn.wasm sha256:24ad4f5e0944048a2a6e518bbc341977d3019a1cf62569ddf528f31d8af2bbbb 6129 kind=1 arity=68
+module fn fn.wasm sha256:8045c1e7a7391804de575452284b7c0561869d82dee416e299be7a99ef09a158 5157 kind=1 arity=68
 leaf meta 0 "eve.hamt-batch/build"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,19 +38,21 @@ leaf fn 10 "vs.core/prog--nth--2"
 leaf fn 11 "nth"
 leaf fn 12 "ffirst"
 leaf fn 13 "vs.core/num-long"
-leaf fn 14 "vs.core/num-ulong"
-leaf fn 15 "vs.core/num-bnot"
-leaf fn 16 "conj"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "vs.core/num-add"
-leaf fn 19 "eve.hamt-batch/build"
-leaf fn 20 "vs.core/rt-vec-lit"
-leaf fn 21 "identity"
-leaf fn 22 "clo-4b0228f9004eee17"
-leaf fn 23 "vector"
-leaf fn 24 "reduce"
-leaf fn 25 "apply"
-leaf fn 26 "vs.core/num-gt"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "conj"
+leaf fn 16 "eve.hamt-batch/build"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "identity"
+leaf fn 19 "clo-4b0228f9004eee17"
+leaf fn 20 "vector"
+leaf fn 21 "reduce"
+leaf fn 22 "apply"
+leaf fn 23 "vs.core/num-gt"
+leaf fn 24 "vs.core/num-add"
 inline eve.hamt-util/bitpos
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj t3 t2 t4] [:Join [:tuple :long :long [:vec :nil] t3] [:vec :long] t6] [:Join [:tuple :long :nil [:list :nil] :nil] [:tuple :nil :long :nil [:list t2]] [:vec :long]] [:Join [:tuple] t3 t5] [:Join t1 t0 t2] [:Join t5 t4 t3] [:Seqable t6 t7]] [:fn [[:nil :none [:fn [[:nil :nil :nil :nil] t0]] [:fn [[:nil] t1]]] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-batch/build" ["entries" "shift" "bitmap!" "collision!"] [1 :if [2 :any "op > on a non-number"] [3 :any "op call"] [4 :let "groups" [5 :any "no-axiom sort-by"] [6 :let "vec__0" [7 :let "sbvr__f1160258683_6_t0" [8 :const 0] [9 :let "sbvr__f1160258683_6_t1" [10 :const 0] [11 :let "sbvr__f1160258683_6_t2" [12 :op "vector" []] [13 :let "sbvr__f1160258683_6_t3" [14 :op "vector" []] [15 :let "sbvr__f1160258683_6_c" [16 :var "groups"] [17 :if [18 :any "no-axiom clojure.core/vector?"] [19 :let "sbvr__f1160258683_6_n" [20 :any "count-receiver"] [21 :let "sbv__f1160258683_8_0_0" [22 :var "sbvr__f1160258683_6_t0"] [23 :let "sbv__f1160258683_8_0_1" [24 :var "sbvr__f1160258683_6_t1"] [25 :let "sbv__f1160258683_8_0_2" [26 :var "sbvr__f1160258683_6_t2"] [27 :let "sbv__f1160258683_8_0_3" [28 :var "sbvr__f1160258683_6_t3"] [29 :let "sbvr__f1160258683_6_g0" [30 :var "sbv__f1160258683_8_0_0"] [31 :let "sbvr__f1160258683_6_g1" [32 :var "sbv__f1160258683_8_0_1"] [33 :let "sbvr__f1160258683_6_g2" [34 :var "sbv__f1160258683_8_0_2"] [35 :let "sbvr__f1160258683_6_g3" [36 :var "sbv__f1160258683_8_0_3"] [37 :let "sbvr__f1160258683_6_k" [38 :const 0] [39 :loop [["sbv__f1160258683_8_0_0'1" [40 :var "sbv__f1160258683_8_0_0"]] ["sbv__f1160258683_8_0_1'1" [41 :var "sbv__f1160258683_8_0_1"]] ["sbv__f1160258683_8_0_2'1" [42 :var "sbv__f1160258683_8_0_2"]] ["sbv__f1160258683_8_0_3'1" [43 :var "sbv__f1160258683_8_0_3"]] ["sbvr__f1160258683_6_k'1" [44 :var "sbvr__f1160258683_6_k"]]] [45 :let "sbvr__f1160258683_6_g0'1" [46 :var "sbv__f1160258683_8_0_0'1"] [47 :let "sbvr__f1160258683_6_g1'1" [48 :var "sbv__f1160258683_8_0_1'1"] [49 :let "sbvr__f1160258683_6_g2'1" [50 :var "sbv__f1160258683_8_0_2'1"] [51 :let "sbvr__f1160258683_6_g3'1" [52 :var "sbv__f1160258683_8_0_3'1"] [53 :let "sbvr__f1160258683_6_k'2" [54 :var "sbvr__f1160258683_6_k'1"] [55 :if [56 :any "op < on a non-number"] [57 :let "sbv__f1160258683_9_0_0" [58 :var "sbvr__f1160258683_6_g0'1"] [59 :let "sbv__f1160258683_9_0_1" [60 :var "sbvr__f1160258683_6_g1'1"] [61 :let "sbv__f1160258683_9_0_2" [62 :var "sbvr__f1160258683_6_g2'1"] [63 :let "sbv__f1160258683_9_0_3" [64 :var "sbvr__f1160258683_6_g3'1"] [65 :let "db" [66 :var "sbv__f1160258683_9_0_0"] [67 :let "nb" [68 :var "sbv__f1160258683_9_0_1"] [69 :let "data" [70 :var "sbv__f1160258683_9_0_2"] [71 :let "children" [72 :var "sbv__f1160258683_9_0_3"] [73 :let "vec__0'1" [74 :let "r__gdf1160258683_11" [75 :any "no-axiom vs.core/rt-nth-door"] [76 :if [77 :any "no-axiom vs.core/rt-same?"] [78 :any "no-axiom vs.core/prog--nth--2"] [79 :var "r__gdf1160258683_11"]]] [80 :let "_" [81 :any "no-axiom clojure.core/nth"] [82 :let "bucket" [83 :any "no-axiom clojure.core/nth"] [84 :let "bit" [85 :call "eve.hamt-util/bitpos" [86 :any "no-axiom ffirst"] [87 :var "shift"]] [88 :if [89 :any "no-axiom vs.core/num-equals"] [90 :recur [91 :op "bit-or" ["raw" "raw"] [92 :var "db"] [93 :var "bit"]] [94 :var "nb"] [95 :op "conj" ["any" "any"] [96 :var "data"] [97 :any "no-axiom first"]] [98 :var "children"] [99 :op "inc" ["raw"] [100 :var "sbvr__f1160258683_6_k'2"]]] [101 :recur [102 :var "db"] [103 :op "bit-or" ["raw" "raw"] [104 :var "nb"] [105 :var "bit"]] [106 :var "data"] [107 :any "conj-receiver"] [108 :op "inc" ["raw"] [109 :var "sbvr__f1160258683_6_k'2"]]]]]]]]]]]]]]]] [110 :any "vector-items"]]]]]]]]]]]]]]]]]] [111 :any "no-axiom clojure.core/reduce"]]]]]]] [112 :let "db'1" [113 :any "no-axiom clojure.core/nth"] [114 :let "nb'1" [115 :any "no-axiom clojure.core/nth"] [116 :let "data'1" [117 :any "no-axiom clojure.core/nth"] [118 :let "children'1" [119 :any "no-axiom clojure.core/nth"] [120 :any "op call"]]]]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

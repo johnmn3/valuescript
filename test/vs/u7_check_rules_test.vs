@@ -263,7 +263,7 @@
     (is (contains? (whys (edit cert (fn [l] (when-not (str/starts-with? l "cost cir ") l)))) :cir-order))
     ;; a class-15 bound the certificate does not list, and one it lists but the conj row does not give
     (is (contains? (whys (str cert "\ncost bound c15 0")) :syntax))
-    (let [both (-> (str/replace cert "resources=blocks " "resources=blocks,c15 ")
+    (let [both (-> (str/replace cert "resources=blocks,sigma " "resources=blocks,c15,sigma ")
                    (str "\n" (str/join "\n" (map (fn [n] (str "cost lp b." n " 0")) (range 1 13))) "\ncost bound c15 0"))
           bad (:refused (check/check both))]
       (is (some (fn [x] (and (= :constraint (:why x)) (= "c15" (:resource x)) (= :no-axiom (:detail x)))) bad)
@@ -279,8 +279,11 @@
     (is (not (:ok (with "cost claim no-alloc"))))
     (is (:ok (with "cost claim unboxed")) "no op of this CIR takes a number in a handle")
     (is (:ok (with "cost claim balanced")) "a kept bound exists")
-    (let [r (with "cost claim sigma 5")]
-      (is (= :no-sigma-counter (:detail (first (:refused r)))) (pr-str r)))
+    ;; σ (§3 step 9): no loop and no callee, so a σ bound; a claim at it holds, one under it does not
+    (let [s (:sigma (check/check cert))]
+      (is (some? s) "every node costs σ: the bound is a sum of rows")
+      (is (:ok (with (str "cost claim sigma " (infer/lf-text s)))))
+      (is (= :exceeds (:detail (first (:refused (with "cost claim sigma 5"))))) "the bound is over 5: the entry's row alone is 128"))
     (is (not (:ok (with "cost claim sink-only 10"))) "the other branch's vector, node 9, is outside node 10"))
   ;; (defn s [a] (let [x (+ a 1)] (conj [] x))): everything outside the conj at node 5 costs nothing
   (let [cert (infer/certificate [0 :defn "t/s" ["a"]
@@ -337,7 +340,10 @@
     (is (= 7 (:node (refusal self-allocating [[:no-alloc]]))) "the node where the bound was lost")
     (is (= :any (:why (refusal [0 :defn "t/dyn" ["f"] [1 :any "dynamic"]] [[:no-alloc]]))))
     (is (= :no-bound (:why (refusal seq-walk [[:no-alloc]]))))
-    (is (= :no-sigma-counter (:why (refusal down [[:sigma (lf [5 1] {})]]))))))
+    ;; σ: a loop the rules do not count (R9) has no σ bound, since a trip costs σ; a counted one has one
+    (is (= :no-bound (:why (refusal down [[:sigma (lf [5 1] {})]]))))
+    (is (= :exceeds (:why (refusal half [[:sigma (lf [5 1] {})]]))))
+    (is (:ok (check/check (infer/def-certificate! "t/half" half [[:sigma (lf [10000 1] {"n" [1000 1]})]] {}))))))
 
 (deftest a-record-with-no-cost-lines
   (is (= {:ok true :none :absent} (check/check-record "vs-record v3\nname prog--identity\nmodule sha256:00\n")))
@@ -359,3 +365,30 @@
     (is (str/includes? src "[vs.cost.axioms :as axioms]"))
     (is (not (str/includes? src "[vs.cost.infer")))
     (is (not (str/includes? src "[vs.cost.pin")))))
+
+;; cir-of renames binders apart where each binds, not by slot: the analyzer hands a closed scope's slot to a later binder
+;; (MEASURED 2026-12-15 on the base 40a0bda9b5e's records: 1,177 certificates bound one name twice, vs.macros/-sig-arities
+;; among them, and vs.cost.check refused them :cir-order). Here a loop's `k` and the let it initializes share slot 1.
+(deftest cir-of-names-a-reused-slot-apart
+  (let [core [:defn "t/slot-reuse" [[0 "n" nil]]
+              [:let [[1 "k" nil [:loop [[1 "k" nil [:lit "int" 0]]] [:local 1 "k" nil]]]]
+               [:local 1 "k" nil]]]
+        cir (infer/cir-of core)
+        r (check/check (infer/certificate cir {}))]
+    (is (= [0 :defn "t/slot-reuse" ["n"] [1 :let "k" [2 :loop [["k'1" [3 :const 0]]] [4 :var "k'1"]] [5 :var "k"]]] cir))
+    (is (not (contains? (set (map :why (:refused r))) :cir-order)) (pr-str (:refused r)))
+    (is (:ok r) (pr-str (:refused r)))))
+
+;; a definition that passes itself as a value is opaque, as a var passed as a value is: the analyzer's core names it a
+;; local of slot -1, which no binder in scope holds (MEASURED 2026-12-15 on #16's corpus records: vs.jit-wasm/w5-ci? and
+;; w5-soft-loop? hand themselves to w5-any-n?, cir-of wrote [n :var nil], and vs.cost.check refused both :cir-order)
+(deftest cir-of-writes-the-definition-as-a-value-opaque
+  (let [core [:defn "t/self-value" [[0 "n" nil]]
+              [:call "t/any-n?" [[:fn []] [:local -1 "t/self-value" nil] [:local 0 "n" nil]]]]
+        cir (infer/cir-of core)
+        cert (infer/certificate cir {})
+        r (check/check cert)]
+    (is (= [0 :defn "t/self-value" ["n"] [1 :call "t/any-n?" [2 :fn []] [3 :any "self as a value"] [4 :var "n"]]] cir))
+    (is (not (contains? (set (map :why (:refused r))) :cir-order)) (pr-str (:refused r)))
+    (is (:ok r) (pr-str (:refused r)))
+    (is (= "cost none :any 3" (line cert "cost none ")))))

@@ -3,7 +3,7 @@ name eve.jlog/pow2?
 source vendor/eve/src/eve/jlog.cljc
 span sha256:b59e102615a2ce5399c286dfa5b02bd5fbbfc19b0ba7a2b3c6b98dbc37f2e3a5 60
 module meta meta.wasm sha256:f9d69a51e6796a2e141d17cee16cfd6467d359ae4fe6c2557e2db5e512d4becd 780 kind=0
-module fn fn.wasm sha256:f1824f4dfc7b964c2597a6e3d6be201a4d43903ffffbb0d116ca7ca843f860b9 968 kind=1 arity=65
+module fn fn.wasm sha256:38ec595139f2c24d794a0b563e25747fd13f6e9a9009300b3be7089d79861362 976 kind=1 arity=65
 leaf meta 0 "eve.jlog/pow2?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,9 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-pos?"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/num-dec"
+type 1 [:fn [[:long] :boolean]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/pow2?" ["n"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-pos?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-zero?"] [6 :var "and__0"]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

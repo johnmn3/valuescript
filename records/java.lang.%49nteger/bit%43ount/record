@@ -22,5 +22,9 @@ leaf fn 15 "apply"
 leaf fn 16 "identity"
 leaf fn 17 "count"
 leaf fn 18 "1"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t0 :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub t0 t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Integer/bitCount" ["x"] [1 :loop [["v" [2 :call "java.lang.Number/unsigned->string" [3 :var "x"] [4 :const 32] [5 :const 2]]] ["k" [6 :const 0]] ["c" [7 :const 0]]] [8 :if [9 :any "no-axiom ="] [10 :var "c"] [11 :recur [12 :var "v"] [13 :any "no-axiom +"] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom +"] [17 :var "c"]]]]]]
+cost none :callee 2
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

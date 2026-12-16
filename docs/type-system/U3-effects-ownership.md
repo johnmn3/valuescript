@@ -620,6 +620,421 @@ reads `effect 1 alloc` · `own 1 s -> fresh`. In the same session, r29's `eo-cor
 again (`latent=0`, "pure" 541), so the change is the fix's. On core.vs it moves "pure" 541 → 542 and nothing else:
 unknown calls 3,108, `any` 2,259, "top" 301. macros.vs, analyzer.vs and reader.vs read as r29 measured them.
 
+**Amended 2026-12-12, 6:54 AM ET, before the source edit** (steps 2 and 3; source; the coordinator's 6:39 AM note,
+out/u3.md). The section runs as compiler member code in unit 5's pair, the first linked compiler to run it. There, the note says, an
+`assoc` onto a vector or onto a hash map traps: core.vs's `-c2-assoc3` takes its own arm only for an array map (type
+byte 22) and otherwise evaluates `(js/Array.)`, an unarmed `host.construct-0` (unit 5 measured the vector case on its
+probe-only pair `f7bd4353f8022b45`, U5 §8). Two changes:
+- Unit 5's `0aa0a5327`, taken byte for byte as `8c3511e49` (its U5 doc hunk is left to unit 5's branch): a new
+  `eo-vset` rebuilds a vector with `conj`, and the section's thirteen assocs onto vectors call it.
+- The two assocs onto maps, in `eo-infer-source` (one entry for each definition of the source) and
+  `eo-binding-classes` (one for each binding), are built from `{}` with the kernel's map assoc,
+  `vs.core/rt-passoc` (program_runtime.vs:30470, `$passoc` :25407: an array or hash map, the key minted canonical;
+  core.vs's own map writes use it). The section already calls 39 `vs.core/rt-*` leaves by that spelling. The result
+  is the same map.
+- Not changed here: the `(hash-set)` of `eo-labels-set`, `eo-cells-set` and `eo-latent-set`. The coordinator fixes
+  `(hash-set)` and `(vector)` at their producer in core.vs, in the re-stamp landing.
+
+Expected before the run, in a session (the dev image runs the section as session code, where neither assoc traps, so
+the change shows as no change): every answer as r30's. 276 passed, 0 failed, and one new assertion in
+`binding-classes`: a body of ten `let` bindings gives a map of ten classes, past the eight an array map holds. **277
+passed, 0 failed.** The scans: core.vs 3,108 (`any` 2,259, "pure" 542, "top" 301), macros.vs 135, analyzer.vs 4,344,
+reader.vs 118, as r30. Whether the trap is gone as member code is measured only in a linked pair: it goes on the probe
+pair's change list. The records of `6fc9adf12` go stale for the forms changed here, so one harvest follows the check.
+
+Measured (r31, 6:55:31–7:03:33 AM ET, 482 s; receipt §40): **277 passed, 0 failed**, `binding-classes` 10 with the
+ten-binding pin. Every scan reads as r30 (core.vs 3,108, `any` 2,259, "pure" 542, "top" 301; macros.vs 135;
+analyzer.vs 4,344; reader.vs 118), and the four core.vs summaries are r30's, character for character.
+
+**Amended 2026-12-12, 8:10–8:45 PM ET** (branch `ts/unit-3`, source only; main `3298335813a` merged as `81e814fb5`):
+steps 4 and 6–9 are written in `analyzer.vs` for the one probe pair (rule 22), none of it run yet — it is the analyzer's
+own member code, measured only on a linked pair. What is in the source, and where it differs from §3:
+- Step 4: `vs-def-core` calls `eo-note-def-site!` beside `lu-note-def!` (not for a walk's rewrite of the def it walks,
+  F1's `f1-walk-q` rule); `f1-qverdict` answers `eo-qverdict` for a name F1 never noted; `^:pure` / `^:impure` marks
+  are noted as `[q -2 "pure"|"impure"]` and trusted (§7 Q4; `eo-mark-find`, and `eo-kind-find` skips them).
+  `f1-core-verdict` is unchanged: the corpus table it would read is unit 1's transport (§6 (c)).
+- Step 6: `lu-use-call` reads `eo-borrowed-at?` beside `lu-noret?` (corpus callees, as C4); `lu-fresh-callee?` reads
+  `eo-fresh-result?` for corpus callees (§7 Q2). **Not done:** A2's supersession of a `[:reuse i]` call — `rt-supersede`
+  frees the old version, and a reuse callee may answer that same block; it waits on reading `rt-supersede`'s identity case.
+- Step 7: `zh-lin` takes `(h … acc …)` at `[:reuse i]` through `h__zhr<i>` (zh-lin over h's body, four deep, guarded on
+  h's var); THE OWNED LOOP ACCUMULATOR (first binding) and the reduce seed admit a `:fresh` call, bound once in front of
+  the site and taken in place only when `zh-seed-test` holds (`(transient v)` copies v either way, so no freshness is
+  trusted for correctness). **Not done:** `zh-read-ok?` admitting the accumulator at a callee's `:borrowed` position —
+  the accumulator is a transient there, and a borrowing callee's reads (`first`, `seq`, `=`) need not accept one.
+- Step 8: THE CONSTRUCTOR SEEN and THE OWNED CELL in `eo-walk-top` (between F5 and ZH). THE OWNED CELL's borrow reads
+  are `count` / `nth` / `get` / `peek` (not `contains?`: not checked on a transient here); a linear update must be in
+  statement position (its value would be the transient); the let's own final read (c) is not taken yet, so a key read
+  whole keeps its cell. THE CONSTRUCTOR SEEN refuses a merge past eight entries and an assoc of a key the literal has.
+- Step 9: every site that copies a body (ZH's copies, THE CONSTRUCTOR SEEN, THE OWNED CELL's instances) is guarded on
+  the copied defn's var by `zh-guard`.
+- Pins added: `f1-reads-the-projection` (u3_effect_rows_test), `l21-reads-the-summaries` (u3_ownership_test).
+
+**Amended 2026-12-14, 11:09 AM ET, before the source edit** (steps 8 and 9; source; `ts/unit-3` after the merge of the base
+`9fdefce30cc`, C's 10:57 AM ET note): two producer fixes for probe pair 3's change list (rule 22), each a red that pair
+2's successor measured (`98f2144d`, in/u3.md 9:15 AM ET 2026-12-13: cell_map 51 passed / 5 failed):
+- Step 8, THE OWNED CELL: `eo-oc-check` reads `(vreset! (:k F) v)`. When k is not a candidate key, the form reads F by
+  key and v is checked as a value. When k is a candidate, its cell is replaced whole, which no rule here takes, so k
+  alone is refused and the other keys stay owned. Before, `vreset!` (a builtin macro) reached the macro rule and refused
+  every key, so modi's `grew`, `(vreset! (:depth F) …)`, kept every cell of the state. This is `3c353acde`, written on
+  the other box on 2026-12-13 and never pushed, re-applied from its description. Expected on the pair: an "owned cell"
+  trace line for the modi shape; `the-modi-shape-leaves-the-heap` green (93,521 allocations against its captured twin's
+  87,606 on `98f2144d`; the pin is under half); and the three `shared-state-keeps-its-cells` assertions, which compare
+  against the modi shape's count, green with it.
+- Step 9, THE SEEN CALLEE guarded (ESC), C's ruling (a) of 2026-12-13 (out/u3.md). ESC inlines a helper where it
+  analyzes the let, which is after the root form's helpers are spliced, so the guard's caps cannot be made there. They
+  are made before the splice: `esc-cap-top` (in `auto-walk-analyze`, after ZH, under `java-lowering?` as ESC is) gives
+  each call `(h … c …)` of the root form its cap (`zh-cap!`), where c is a bare name that one of the form's lets binds
+  to a keyword-keyed map literal and h is a unit defn of this namespace (`agg-defs`, not dynamic / macro / twice defined
+  / `--vs-redef`). It does the same for the calls in h's body that hand on one of h's parameters, four deep.
+  `esc-inline-call` then inlines only a callee whose cap is made. `esc-sra-let` puts a candidate whose rewrite inlined a
+  callee under `zh-guard`'s test, on each inlined callee's var. The fallback is the let as written, with the
+  candidate's init written `(do init)` so that ESC does not read the fallback again. Expected:
+  `a-redefined-helper-runs-as-written` green (`uses-tag-op` answers `[0 10 20]` under the redef, as `r-uses-tag-op`
+  does, and `[0 1 2]` without it). The cell map pins (`the-frame-local-rows-hold`, escape_analysis_test's `< 100`) are
+  unchanged: the guard runs once each time the let is entered, outside its loops. A cap that ESC does not use is one def
+  of the var's value, read by nothing. The root form's own def gets no cap (its var is read before it is defined),
+  and a form auto-walk does not walk (one `opt-allow-unresolved` does not mark, a `vs.` namespace, where ESC is off
+  anyway by `java-lowering?`) gets none, so ESC inlines nothing there: a lost rewrite, never a wrong answer.
+Expected on probe pair 3: cell_map 56 passed / 0 failed; effect_rows, in_place and ownership pass as on `98f2144d`
+(244, 14, 47) plus any pin the merge added. Step 10's `VS_OWN=0` leg cannot run through the front: `guest-env-args`
+(src/vs/main/build.vs) still forwards no `VS_OWN` (in/u3.md 5:58 AM ET 2026-12-13; the base unchanged there), so that
+leg runs the builder under wasmtime with `--env VS_OWN=0`, as the 12-13 repro did.
+
+**Amended 2026-12-14, 12:30 PM ET, before the source edit** (a producer fix in the base, outside U3's own code; C's 10:57
+AM ET order, "fix each red at its producer"). Probe pair 3 (`0d074b4530809dab`, tree `f8ea299d286`): effect_rows 244/0
+and in_place 14/0 pass; ownership and cell_map exit 72 because the test module each compiles is invalid wasm.
+wasm-validate reads `type mismatch in call, expected [i32, i32] but got [i32, i64]` at a call to `vs.core/num-lt/2`.
+The smallest repro is `(defn f [n] (let [g (fn [] 1)] (dotimes [i n] (println i)) (g)))`. The module is byte-identical
+with `VS_OWN=0`, `VS_ZH=0`, `VS_F5=0` and `VS_TYPES=0`; ts/unit-3 differs from the base only in `analyzer.vs`. So the
+defect is not U3's. `VS_RUNG=why` reads `LB-ON fn/1 slot=2`, then `SCOPE-OPEN fn/1 loop first-impure=call:vs.core/num-lt`
+for both copies of the loop.
+- The producer is U2's THE BOUND EDGE (`jit_wasm.vs`, U2 §5.1 above), and both routes are affected: `d-emit-lb-loop`
+  calls the same `w5-lb-env`. `w5-lb-env` gives the bound b its rung long with `w5-env-put`, which appends.
+  `w5-env-get` answers the first match, and `w5-lb-cmp-local` takes only a b already in the env as host (0xF0). So the
+  appended 0xF2 is never read. In the bound copy the compare stays the generic num-lt and b is emitted as a host local,
+  but `w5-t1-remap-on` has moved b's local to the T1 carry. The call is then passed the raw i64. `w5-rng-env-replace`'s
+  note ("narrowing must replace, not append — w5-env-get answers FIRST") is the same rule.
+- The fix: `w5-env-set` (new), which replaces a slot's entry and appends it only when the slot is absent. `w5-lb-env`
+  sets b through it. Nothing else changes. `w5-lb-plan` already compares the loop's joined types under both envs, and
+  now reads b's real type there, so a loop whose types would move under the bound copy goes back to the plain loop.
+- Pin: `test/vs/u2_bound_edge_fn_frame_test.vs`, with the repro's shapes (a let-bound bound and a parameter bound, each
+  in a frame with a fn literal, the bound a Long, a Double and a negative long). The file compiles to a valid module
+  and answers each sum. U2's `u2_loop_bound_test` runs on the same pair.
+- Expected on probe pair 4 (the RECORDS-CHANGED set is `w5-env-set`, `w5-lb-env` and every record whose code an LB-ON
+  loop changes). The repro compiles to a valid module, and `VS_RUNG=why` reads LB-ON with one SCOPE-OPEN at most (the
+  boxed copy), the bound copy's compare being a rung op. ownership and cell_map compile and run. Their counts are what
+  the `VS_T1=0` runs on pair 3 measure (no T1 carry, so no bound edge), and cell_map 56/0 stays the expectation.
+
+**Amended 2026-12-14, 12:34 PM ET, before the source edit** (step 8, THE OWNED CELL; source). The `VS_T1=0` runs on
+pair 3 measured ownership 47/0 and cell_map 50/6. Running the cell_map module directly names the 6. q-vol (9,865
+allocations) and q-cellmap (9,651) fail `< 100` only because `VS_T1=0` also turns off the raw accumulator carry; both
+passed on `98f2144d`. The other four are a U3 red: the-modi-shape-leaves-the-heap (modi-shape 93,515 allocations
+against captured's 87,608, as on `98f2144d`) and the three shared-state-keeps-its-cells assertions that compare
+against that count. a-redefined-helper-runs-as-written is green, so step 9's guard holds.
+- The producer is `eo-oc-parts`. It reads a helper's `[params body]` with `f6-row-defn-parts`, which takes a defn with
+  exactly one body form. modi's `push*`, `(defn- push* [F k] (vswap! (:sk F) conj k) (grew F))`, has two, so its parts
+  are nil and the check refuses the whole state (`eo-oc-bad! "*"`). The vreset! clause in `grew` is never reached.
+  `VS_OWN_TRACE` / `VS_ESC_TRACE` on the modi source (pair 3) read "constructor seen in modi-shape" and no owned-cell
+  line; ESC's trace has "inline push*: cap none … parts none".
+- The fix: `eo-defn-parts` (new) answers `f6-row-defn-parts`'s parts, else, for a defn whose body has more than one
+  form, `[params (do body…)]`, since a defn's body is an implicit do. `eo-oc-parts` reads it. The owned cell's check
+  reads `do` as a body (`eo-oc-body`), and its rewrite walks `do`'s kids, so an instance of `push*`
+  (`eo-oc-instance`) is a defn whose one body form is that `do`, rewritten. `f6-row-defn-parts` stays as F1, ZH and ESC read it. ESC's own inline is
+  single-form by design (THE SEEN CALLEE), so `esc-cap-callee!` is unchanged: a helper ESC cannot inline needs no cap.
+- Expected on probe pair 4: the modi shape's "owned cell" trace line; the-modi-shape-leaves-the-heap green (modi-shape
+  under half of captured's ~87,600 allocations); shared-state-keeps-its-cells green. So cell_map is 56/0, with T1 on and
+  the bound edge fixed. effect_rows 244/0, in_place 14/0 and ownership 47/0 are unchanged (no `eo-oc-*` row is in
+  their summaries).
+
+**Amended 2026-12-14, 1:45 PM ET, before the source edit** (step 8, THE OWNED CELL; source). Pair 4
+(`c4419bcbe4001629`, tree `7be88e29f`, T1 on, the bound edge fixed) measured cell_map 50/6 with the same six numbers as
+pair 3 under `VS_T1=0`, so the 12:34 delta did not happen. `eo-defn-parts` was needed but not enough. Two corrections:
+- The 12:34 note was wrong that q-vol and q-cellmap fail only because of `VS_T1=0`. On pair 4, with T1 on, they read
+  9,865 and 9,651 again. They are a boxing defect in pair 4's builder, outside U3's switches.
+  - A plain `(loop [i 0 v 0] (if (< i n) (recur (inc i) (+ v i)) v))` allocates 9,647 per 10,000 iterations on pair 4.
+    It allocates 9 on the shipped pair (`4be8653ef7c`).
+  - The pair-4 count is about the same under `VS_OWN=0`, `VS_TYPES=0`, `VS_T1=0`, and with all of VS_TYPES, VS_OWN,
+    VS_ZH, VS_F5 and VS_T1 off (9,642).
+  - Its function body has no i64 op. Each iteration it calls num-lt/2, num-inc/1, num-add/2, runtime.box-i32 and
+    r.so / r.sc.
+  - Pair 4 also takes the base's coarse fallback in every program link (`E 874 13614 33687841 0`), which the
+    coordinator traced to a bare `"vs.core/rt-var-of-fn"` in U1's ty-redef-name. This defect is re-derived on a pair
+    without it.
+- modi's producer, measured with a probe program on pair 4. The probe runs the modi source through vs.analyzer
+  (`eo-source-run!`, then `agg-note-def!` per defn), calls `eo-oc-check` on each piece, and reads `eo-oc-bad`.
+  - `(grew F)` refuses `"*"`, and so do `push*` and `step` through it.
+  - `ssize`, `spop`, `emit` and the let's final vector pass, and every helper's parts read (`eo-defn-parts`).
+  - The refusal is grew's test `(> (ssize F) @(:depth F))`. `>` is a builtin macro name (the comparison family,
+    vs.macros `-cmp-name?`), and `eo-oc-check` refuses every key at any builtin macro head. But a two-operand
+    comparison is not an expansion: `vs.macros/builtin-macro-form?` answers false ("the two-operand form is the legs'
+    own and is NOT an expansion"), and the analyzer reads it as a call.
+- The fix: `eo-oc-check`'s macro clause refuses a builtin macro head only when `builtin-macro-form?` says the form
+  expands.
+  - A two-operand comparison falls to the call clause. F bare as an operand refuses every key, since `>` has no parts.
+    Any other operand is checked as a value.
+  - The rewrite is unchanged: `eo-oc-rw` already rewrites a macro-headed form's kids, which is the call clause's
+    rewrite when F is not bare.
+  - step's `(when (> (ssize F) 0) (spop F))` is the same shape.
+- Expected on the next pair, which carries this fix and the base's ty-redef-name cut:
+  - The modi shape's "owned cell F [sk code]" trace line.
+  - the-modi-shape-leaves-the-heap green, with modi-shape under half of captured's ~87,600 allocations, and the three
+    shared-state-keeps-its-cells assertions green.
+  - So cell_map reads 54/2, the two being q-vol and q-cellmap, until the boxing defect above is fixed at its producer.
+  - effect_rows, in_place and ownership are unchanged.
+- The same commit applies the coordinator's 1:36 PM ET rule to U3's own code: in builder code, never write a string
+  literal equal to the name of a row that mints a fn from its argument.
+  - U3's intrinsic table (`eo-intrinsic-class`, analyzer.vs :8660, :8663, :8697) wrote `(= nm "vs.core/rt-xf-new")`,
+    `"vs.core/rt-vfn"`, `"vs.core/rt-xf-new-n"` and `"vs.core/rt-mfn-new"`, the shape ty-redef-name's
+    `"vs.core/rt-var-of-fn"` has.
+  - Each is cut as `(subs "<name> " 0 <length>)`: the same string at run time, and no bare leaf in the record.
+  - Pair 4 cannot show whether these keyed an arm: its walk stops at the first cause, rt-var-of-fn.
+  - Expected on the next pair: a 3-line program reads `E … 0 0`, as the base will once its cut lands.
+
+**Amended 2026-12-14, 2:25 PM ET, before the source edit** (step 8, THE OWNED CELL; a producer in F5's def noting,
+outside U3's own code). Pair 5 (`539ea10656b49b46`, tree `c9c9ddf6c7c`) has a precise walk: the 3-line program reads
+`E 10539 408162 0 0`. It measured cell_map 50/6 with pair 4's six numbers again, so the 1:45 delta missed a second
+time.
+- **Why the 1:45 fix was not enough.** A probe program on pair 5 (`/var/tmp/u3/probe5/pr.vs`) shows the 1:45 fix
+  working:
+  - every helper's check reads `[]` (pair 4 read `[*]`);
+  - `eo-oc-let` answers owned;
+  - `eo-walk-top` writes `ssize__own0_sk_code` and `step__own0_sk_code`.
+
+  But compiling `m.vs` still reads "constructor seen" and no owned cell, with `VS_F5=0`, `VS_KSR=0` or both. The probe
+  noted only each helper's SOURCE form. A compile notes each defn twice, as THE DEFN'S OWN EXPANSION says: once as the
+  defn, then as the `(def name (fn name …))` its expansion analyzes at the root scope. A second probe notes both
+  (`/var/tmp/u3/probe7/p7.vs`, pair 5): push*'s entry reads `["u3.cm/push*" nil [:twice-defined] "unknown"]`, while
+  ssize, grew and step keep their forms. The shipped pair reads the same, so the gap is old.
+- **The producer is `agg-defn-expansion?`.** It wants the fn's tail to equal the defn's arity tail exactly. But
+  expand-defn writes a one-arity body of other than one form as one `(do …)` (`/var/tmp/u3/probe7/p8.vs`, pair 5):
+  - `(defn- f1 [a] (inc a) a)` expands to `(def f1 (fn f1 [a] (do (inc a) a)))`;
+  - `(defn f4 [a])` expands to `(fn f4 [a] (do))`;
+  - a pre/post map's assert joins that do;
+  - multi-arity bodies are left as written.
+
+  So in every compile, every one-arity defn whose body has two or more forms, or none, is marked `:twice-defined` and
+  its form is dropped. The 2026-11-09 measurement behind that comment covered one-form bodies only.
+  - modi's push* is such a defn. eo-oc-parts refuses it, and that refuses the whole state.
+  - ESC's cap rule and inline refuse it too (`inline push*: cap none … entry none`).
+- **The fix.** `agg-defn-expansion?` also accepts the fn tail `" <params> (do<body tail>)"` when the defn is one-arity
+  (its params a vector) and its body is not one form.
+  - The match stays exact: the same name, the same params, the same body forms in order, inside the do the expander
+    writes. A real redefinition is still refused, and so is a pre/post map's assert.
+  - `agg-census-expansion?` reads the same function.
+  - What changes for other readers:
+    - Readers that need a defn's parts read `f6-row-defn-parts`, which stays single-form, so they still refuse such a
+      defn at its parts: F6 direct at :15442, :15507 and :15814, ESC's inline, and the splices.
+    - F1's site check (:10877, `f1-defn-shape-ok?`) and F6U's merge check (:11030) read the form itself. A multi-form
+      one-arity defn can now pass them, which is the 2026-11-09 design: a defn is noted once.
+  - It is not U3's code. It goes as one commit on `ts/unit-3-defn` off the base `697bfb3208f`, merged into ts/unit-3,
+    for the coordinator to take into the base as with the bound edge.
+- **Pin:** `test/vs/agg_defn_expansion_test.vs`.
+  - Accepted: the expansion of a two-form, a zero-form and a one-form body.
+  - Refused: a changed body form, a changed name, changed params, and a do that wraps a different body.
+- **Expected on the next pair:**
+  - modi's trace reads "owned cell F [sk code]", and the-modi-shape-leaves-the-heap and the three
+    shared-state-keeps-its-cells assertions go green. cell_map reads 54/2; the two are q-vol and q-cellmap, the boxing
+    (§44 of the receipts; a base pair discriminates it).
+  - ESC's trace reads `inline push*: cap made … entry found, parts none`.
+  - effect_rows, in_place and ownership are unchanged.
+
+**Amended 2026-12-14, 2:40 PM ET, before the source edit** (the summary as data, §2.1–§2.2; source). The coordinator
+forwarded unit 4's defect (2:36 PM ET). Builder code that calls `(hash-set)` imports the bare leaf "hash-set". That
+reaches `-c2-hash-map4` and `vs.core/__vs-eveHashMapRawArr`, which the builder does not serve, so unit 4's tests wall
+when they read U3's summaries as data (u4_labels `X 2 0 5121`).
+- **Re-derived at ts/unit-3 `ae5d98a11`.** The records of `eo-labels-set`, `eo-cells-set` and `eo-latent-set` each
+  import "hash-set" (deps and fn.wasm). `eo-ent-summary`'s fn.wasm carries it too; it most likely inlined one of the
+  three, which this pair's records confirm. `eo-parse-lines` imports only `vs.core/rt-kvmap-own`.
+  - U3's own files pass on pair 5 because they run these functions in a program, where the host serves the raw-array
+    import.
+  - Unit 4 runs them in the builder.
+- **The fix is the base's own idiom.** Each `(hash-set)` becomes `#{}`, which lowers to `vs.core/rt-setof-own`. Elements
+  are still added with `vs.core/rt-set-assoc`. The map literals already lower to `vs.core/rt-kvmap-own` and stay.
+- **Expected on the next pair:**
+  - No U3 record imports "hash-set" or "hash-map". Measured by grepping `records/vs.analyzer/eo-*/deps` and `fn.wasm`
+    after the harvest.
+  - effect_rows reads 244/0 as before, since its summaries-as-data assertions read the same sets.
+- **The literal cut stays held.** The coordinator's 2:15 PM ET ruling holds it until the base-only pair's 3-line row is
+  posted. If made, it binds `(let [k (str nm " ")] …)` once per call.
+
+> Corrected at 3:25 PM ET (the next amendment): the producer named here is wrong, and the cut it made is reverted.
+
+**Amended 2026-12-14, 2:55 PM ET, before the source edit** (the class tables, §2.1; source). The coordinator's
+2:15 PM ET ruling held the literal cut until a 3-line size showed the arms were the doubling.
+That size is now measured, so the cut is made.
+- **Measured on pair 5 against the shipped pair.** I compiled the q-plain 3-line program on both and summed code
+  bytes per function, using the names file and `wasm-objdump -x -j Code`.
+  - Code section: shipped 1,846,352 B; pair 5 3,648,355 B.
+  - 1,060,550 B is one run of 364 functions between `program/rx:study` and `program/rx:stepat`: the regex engine. On
+    the shipped pair its 18 `rx:` rows are stubs (54 B in all); on pair 5 they are 6,857 B, plus that run.
+  - invoke grew from 11,057 to 29,913 B, and ROW from 4,320 to 10,923 B. U3's eo- functions are stubs (1,332 B).
+- **The producer is U3's.** `(= nm "vs.core/rt-re-pattern")` in `eo-intrinsic-class` has the text of rt-re-pattern's
+  row. THE LINK turns a constant whose text keys a closure row into the row, so every program keeps that row and the
+  regex compiler it reaches. The literal is not in the base (`git grep` at 697bfb3208f: 0).
+  - The same holds, at smaller cost, for every row-named literal U3 added: 332 qualified names. 331 are in
+    `eo-intrinsic-class`, 5 in `eo-class-call` and 1 in `eo-hof-fn-at?` (some texts repeat).
+- **The cut, in the form the coordinator gave (1:36 and 2:15 PM ET).**
+  - `eo-intrinsic-class` and `eo-core-class` become `<name>-sp`, called once a call by a one-line `<name>` with
+    `(str nm " ")`. Every compare in them reads `(= nm "<name> ")`, and the four `(subs "<name> " 0 n)` cuts read the
+    same way.
+  - In `eo-class-call`'s default arm, the key is built once (`(let [k (str nm " ")] …)`) and compared against
+    `"<name> "`.
+  - `eo-hof-fn-at?`'s one compare becomes `(subs "vs.core/rt-fobj-cst " 0 19)`.
+  - The answer is the same for every string nm: `(= (str nm " ") "X ")` holds exactly when nm is "X", and no literal is
+    empty. Every caller passes a string (`reader-symbol-name`, `eo-bare-name`, the q of `eo-qual`).
+- **Expected on pair 6:**
+  - The q-plain 3-line program has no regex engine run, and its code section shrinks by about 1.06 MB.
+  - No analyzer literal of U3's equals a row's name. Measured by grepping the added lines for `(= <sym> "<ns>/<name>")`.
+  - effect_rows reads 244/0, ownership 47/0 and in_place 14/0, unchanged: the classes are the same.
+  - The 3-line E row reads 0 in fields 3 and 4.
+- **The boxing is not changed by this cut.** q-plain on pair 5 allocates 9,647 under VS_OWN=0, VS_ZH=0 and VS_F1=0
+  alike. VS_RUNG=why prints no rung line on pair 5, where the shipped pair prints `T1-OFF fn/1 no-acc`. It waits on the
+  coordinator's base-only count.
+
+**Amended 2026-12-14, 3:25 PM ET, before the source edit: a CORRECTION of the 2:55 PM ET amendment** (the class
+tables, §2.1; source). The 2:55 amendment named the wrong producer for the size, and the cut it made is reverted.
+- **Measured on pair 6** (8b55842160b76355, built from 2d929505850, which carries the cut). The 364-function rx run is
+  still in the q program, and the `rx:` rows are still 18 functions, 6,857 B. Walking the call graph from the rx
+  functions up to the first named callers gives: rx ← `prog:vs.core/rt-re-matches` and `prog:clojure.string/split`
+  (/3) ← `vs.cost.infer/lf-of` and `vs.cost.infer/claim-of`. That is unit 7's cost code. The coordinator measured,
+  at 3:05 PM ET, that boot.vs `lk_compiler_key` roots it (fixed in the base, cb8901739ac). The 2:55 amendment
+  attributed the run to the `"vs.core/rt-re-pattern"` literal because the literal is only on this branch. It did not
+  trace the callers. That step was skipped, and the error is charged to this unit.
+- **The cut is size-neutral** (the same qv program on pairs 5 and 6):
+  - code section: 3,770,472 B → 3,770,356 B;
+  - invoke: 32,053 B → 31,921 B;
+  - ROW: 877 functions / 11,199 B on both.
+  The coordinator's 2:15 PM ET rule makes the cut only if the 3-line size shows the arms are the doubling. It does not.
+- **The edit:** `eo-intrinsic-class`, `eo-core-class`, `eo-class-call`'s default arm and `eo-hof-fn-at?` return to
+  their form at 3a83be17f. Their answers are the same either way.
+- **Expected on the next pair:**
+  - the class answers are unchanged, so effect_rows stays 244/0;
+  - the size is within a few hundred bytes of pair 6's;
+  - the rx run goes only with the base's lk_compiler_key fix, merged from cb8901739ac.
+
+**Amended 2026-12-14, 5:11 PM ET, before the source edit: eo-source-run! opens an ns form with its parsed context** (the
+summaries' source walk, §2.3; source). The coordinator ordered it (5:15 PM ET); the fix is unit 4's `4072c740b93`.
+- **The defect, re-derived here at ts/unit-3 4284c53d7:**
+  - `analyzer.vs:10123` opens each `(ns name …)` with `(vs.analyzer-scope/nsc-new name)`, a bare context.
+  - So a later form that calls through one of the ns form's `:require` aliases refuses at analysis.
+  - Unit 4 measured it on probe pair 5 with `test/xfail/type-system/u4/u4_labels_test.vs` and VS_SOURCEMAP=0: "No
+    such namespace: cap" (analyzer.vs:215-217).
+  - I have not watched it fail at this pin; the reading is from the source.
+  - `eo-infer-source` and `eo-binding-classes` walk a source through it. Unit 4 reads the effect rows through
+    `eo-infer-source`.
+- **The edit** (one line): it threads `(parse-ns-form form)` (analyzer.vs:3394), the analyzer's wrapper over
+  `vs.analyzer-scope/parse-ns-form`. The compile driver and `ty-infer-src` open an ns form with the same call.
+  `eo-ns-form-name` answers a name only for `(ns <symbol> …)`, so the wrapper's throw on a non-ns form cannot
+  fire here.
+- **Expected on the next pair:**
+  - u4_labels_test's source analyzes past its `cap/…` calls (unit 4's measure).
+  - effect_rows stays 244/0, ownership 47/0 and cell_map 54/2. The five sources they walk open with a bare
+    `(ns u3.…)`, with no `:require` (grep of the three test files), so they thread no alias either way.
+
+**Amended 2026-12-15, 10:47 PM ET, before the source edit: a root form ESC would cap is one auto-walk walks** (step 9,
+THE SEEN CALLEE guarded; source). The 12-14 11:09 AM ET amendment said that a form auto-walk does not walk gets no cap
+and so no inline: "a lost rewrite, never a wrong answer". It named only an `opt-allow-unresolved` that does not mark
+and a `vs.` namespace. It missed the main case. `auto-walk-eligible?` (analyzer.vs:19131) walks a root form only when
+it holds an arrow, F1, ZH, F5 / C9 or KSR site. A function whose let hands a map cell to a helper, with none of those,
+never reaches `esc-cap-top`. Its callee gets no cap, so step 9's guard refuses the inline that ESC made before step 9.
+- **Measured on #16's pair `beae6c991ce1ad03`** (the base `4fcc07a6a26`, which holds ts/unit-3 `acc8975f0`; vs-aot
+  direct compile, a fresh directory per run):
+  - escape_analysis_test is 90/1. The one failure is `a-callee-param-named-as-the-cell-inlines`: q-param-named-cell
+    10000 allocates 9,655 against its `< 100`.
+  - Probe `/var/tmp/u3/qpn/t.vs`, shipped pair `427bca2a` (no unit 3): q-param-named-cell 9 allocations, the same with
+    the callee's param named G 9, the vswap! written in place 9.
+  - The same probe on #16's pair: 15,783, 9,655 and 9.
+  - `VS_ESC_TRACE=1` on #16's pair: `inline bump-at: cap none, defs kept, entry none, parts none`.
+  - Probe `/var/tmp/u3/qel2/t.vs` on #16's pair puts the same body behind a `(do (reduce + 0 (range 1)) …)`, which
+    makes the root form eligible. The trace reads `cap made … guarded on 1 var(s)`, and the run allocates 60 (param F)
+    and 59 (param G). The unwalked twin in the same module allocates 15,783. The ~50 above the shipped 9 are the
+    reduce site's own.
+- **The edit:**
+  - `esc-cap-wants?` (new, after `esc-cap-top`) answers whether `esc-cap-top` would make a cap at depth 0: a call
+    `(h … c …)` in the form, where c is a name from `esc-map-names` handed on bare and h is a unit defn of this
+    namespace.
+  - The test on h is the one `esc-cap-callee!` makes: an `agg-defs` entry, not dynamic / macro / twice defined /
+    `--vs-redef`, and not the root form's own def (`f1-top-name`, which `auto-walk-analyze` puts in `f1-walk-q`). It
+    makes no cap and changes no state.
+  - `auto-walk-eligible?` takes `(if (java-lowering? ns) (esc-cap-wants? form ns) false)` as one more site in its
+    `or`, behind the same busy and `auto-walk-off?` tests. `java-lowering?` is ESC's own gate and `esc-cap-top`'s.
+  - No `vs.` namespace is eligible, so no corpus form changes.
+  - A program form that becomes eligible runs the walks `auto-walk-analyze` always runs. Each rewrites only its own
+    sites; the form has no arrow, F1, ZH, F5 or KSR site, or it would have been eligible already. That includes step
+    8's `eo-walk-top`: THE CONSTRUCTOR SEEN and THE OWNED CELL now also see such forms.
+- **Expected on the next pair:**
+  - `VS_ESC_TRACE=1` reads `cap made` for q-param-named-cell's bump-at;
+  - escape_analysis_test is 91/0, with q-param-named-cell near the shipped pair's 9;
+  - a-redefined-helper-runs-as-written stays green (the same guard);
+  - effect_rows 244/0, ownership 47/0, in_place 14/0 and cell_map 56/0 as on #16's pair.
+- **Not in #17** (C's 10:31 PM ET change list is frozen). It rides the build after #17.
+
+**Amended 2026-12-16, 3:34 AM ET (the second part 3:45 AM ET), before the source edit: the owned loop accumulator is
+one the loop updates, and a hoisted seed stays fresh for A2** (step 7, THE OWNED LOOP ACCUMULATOR; source). C's 3:30 AM
+ET report from landing #18: unit 7's pin
+`u7_axiom_pins_test/scope-carry` reads 5 blocks on main and 9 on #18. Its x is 5 where the row is 1: 4 more blocks a
+call, a class-3 handle not freed, a class 4 and two class 7. Its loop is
+`(loop [i 0 s (kv a)] (if (< i n) (recur (inc i) s) (count s)))`. It carries s and never updates it.
+- **Re-derived at the pin** (vs-aot direct compile, a fresh directory, probe `/var/tmp/u3/qcar/t.vs`: kv, carry, and
+  grows, the same loop with `(conj s i)`):
+
+  | probe | shipped pair `427bca2a` (no unit 3) | #16's pair `beae6c99` (unit 3) |
+  | --- | --- | --- |
+  | carry, n 0 / 1 / 1000 | 13 / 13 / 13 allocations | 17 / 17 / 17 |
+  | grows, n 1000 | 3,043 | 56 |
+
+  `VS_ESC_TRACE=1` on #16's pair shows carry's loop as `(let [zh__seed1 (kv a)] (if … (loop [i 0 s (transient
+  zh__seed1)] …`.
+- **The cause.** `zh-lin` answers x itself when x is the bare accumulator. So `zh-recur` takes `(recur (inc i) s)` as
+  linear, `zh-exit` takes `(count s)`, and every tail qualifies with no update in it. Before unit 3 this loop was never
+  a candidate: `zh-init-ok?` takes an empty literal or a local, and `(kv a)` is a call. Step 7 admits the `:fresh`
+  call, so the loop now gets a `(transient …)` it never writes and a `persistent!` at its exit. The same waste already
+  held for an empty literal or a local seed the loop never updates. That shape is rarer, and this fix covers it too.
+- **The edit:**
+  - `zh-upd` (new): a count. Every rewrite into an in-place update adds one: `zh-lin-mut`, `zh-lin-update` and
+    `zh-lin-in`, on success.
+  - `zh-lin-user`: a copy `h__zhr<i>` updates when building its body raised the count (its own sites added to it).
+    `zh-upd-helpers` (new) holds the names of the copies that update. It is emptied wherever `zh-helpers` is, so a
+    call to a copy made earlier in the root form (`had`) adds one only if that copy updates.
+  - `zh-step` needs no record: it builds a bare defn's body on every call, so the body's own sites count.
+  - `zh-loop-site-at` takes binding p only when `zh-tail-body`'s rewrite raised the count. Otherwise it tries the next
+    binding, as for a tail that does not qualify. So when a later binding is the one the loop updates, that binding
+    gets the builder. Before, the first linear binding won.
+  - `zh-site` (the reduce seed) is unchanged. A reduce whose step never updates its accumulator answers its seed. No
+    pin measures that shape, and C's report names the loop.
+  - A seed that is bound once in front of the loop (step 7's hoist) stays bound there when the builder goes to another
+    binding. The binding is one local and allocates nothing.
+- **The deftest**, `scope-carry-opens-no-builder`, beside scope-carry in `test/vs/u7_axiom_pins_test.vs`. carry's class-3
+  count equals kv's alone at n 0, 1 and 1000: no builder handle. grows at n 1 is one more than kv's, the builder its
+  `conj` writes into. That second check pins step 7's win, so a later edit cannot take it back by refusing every fresh
+  seed.
+- **Expected on the next pair:** scope-carry's x is 1 again (5 blocks), carry reads 13 allocations as on the shipped
+  pair, grows 1000 stays near 56, and u3_in_place, zh_local_seed and escape_analysis are unchanged.
+- **The same step's second effect** (C, 3:41 AM ET, from u7's 3:40 AM reading of class-4 blocks per 1,000 trips, main
+  `427bca2a` against #18's probe pair). Step 7 binds a `:fresh` seed once, in front of the site:
+  `(let [zh__seedN (f)] (if (zh-seed-test zh__seedN) FAST AS-WRITTEN))`. In AS-WRITTEN, the loop binding's init is the
+  local `zh__seedN`, not the call. A2 (`lu-loop-form`, THE SUPERSESSION) takes only a fresh init (`lu-fresh-form?`: a
+  literal, or a call of a fn with the fresh bit), so it writes no `rt-supersede` there:
+  - vector seed: 2,000 → 1. The builder takes it.
+  - set seed: 3,000 → 2,000. `zh-seed-test` sends a set down AS-WRITTEN, and the supersession is lost. Frees are equal,
+    so nothing leaks; the supersede path is what is gone.
+- **The edit, second part:**
+  - `zh-seed-syms` (new): the seed symbols `zh-loop-site` hoisted, pushed when it takes the hoisted loop. It is emptied
+    with `zh-helpers` where a root form's walk starts. A2 runs in that root form's analysis, after the walk.
+  - `lu-loop-form` takes a binding whose init is `identical?` to one of those symbols as fresh, beside `lu-fresh-at?`.
+    The test is identity, not the name, so no user local named `zh__seed…` is taken. Where a pass rebuilds the symbol,
+    A2 just stays off.
+  - Why it is sound:
+    - The seed is the value of a call whose summary answers `:fresh`.
+    - Between its let and the loop, only `zh-seed-test` reads it (`vector?`, `map?`, `record?`, `meta`).
+    - In AS-WRITTEN, and in the guard's fallback, which is the same form, the loop binding is its last use.
+    - So the loop local owns it alone, as it owned the call's value on main.
+    - A1 does not drop the let binding: its uses are a bare loop init and `(transient …)`, both escapes.
+- **The deftest**, `scope-supersede-set-seed`, beside scope-supersede. A set seeded from a direct call is measured
+  against the same loop seeded from a parameter, which A2 never supersedes. Each is taken as class-4 blocks at n 1000
+  less n 0. The difference is the supersession's sink, one class-4 block a trip: n, or n − 1 if the first trip's old
+  set is no block.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,

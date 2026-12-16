@@ -5,5 +5,9 @@ span sha256:6a37fb113d166dc477b6a3100c8cdb019d4230521cb56d678c70fbee75e477a0 81
 module fn fn.wasm sha256:11d5305ece70f1fb66666c267a7e9ba693183db191066dcab0dcdd6ac3c66ae8 625 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_pcFi"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "_pcFi"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/uni-predcall-fi" ["mb"] [1 :if [2 :var "mb"] [3 :if [4 :any "no-axiom nil?"] [5 :const -1] [6 :any "op interop-prop"]] [7 :const -1]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

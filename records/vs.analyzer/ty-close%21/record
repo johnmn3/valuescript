@@ -2,15 +2,21 @@ vs-record 1
 name vs.analyzer/ty-close!
 source src/vs/analyzer.vs
 span sha256:7ec8420573467d8e0d6d3aa841295f8c389f054ff331070a46fb6d872b4a6468 186
-module fn fn.wasm sha256:3af33647240e798c0b9346d3fce1f84117a0d02c3e3187b1f1ad18dedaf69375 453 kind=1
-module clo-87a4db54c5b62540 clo-87a4db54c5b62540.wasm sha256:9b3aec3f3b7f3f534903784f2ffa60574a6f508b71a851f233bfe377470b2716 354 kind=1 cid=clo-87a4db54c5b62540 capc=0 argc=0
+module fn fn.wasm sha256:9b3d5bc4ac6455ffcd06ed02cbbc1c37c70611b09a58a8cc5df158a1e86d5a6d 475 kind=1
+module clo-87a4db54c5b62540 clo-87a4db54c5b62540.wasm sha256:b39a2ac32714a3d9bb4e66a0a2f51d5ee7d262aef2e88f44a623be3c0c85a5af 474 kind=1 cid=clo-87a4db54c5b62540 capc=0 argc=0
 module clo-a5a330e5fad54633 clo-a5a330e5fad54633.wasm sha256:ebf38856566d1ab0b6f58ba8e9475901c254299f9555f44a1dae94a40fba3ab5 496 kind=1 cid=clo-a5a330e5fad54633 capc=0 argc=1
 leaf fn 0 "clo-87a4db54c5b62540"
 leaf fn 1 "clo-a5a330e5fad54633"
 leaf fn 2 "try-runtime"
 leaf clo-87a4db54c5b62540 0 "vs.analyzer/ty-close-now!"
+leaf clo-87a4db54c5b62540 1 "vs.core/rt-lng-bits"
 leaf clo-a5a330e5fad54633 0 "java.lang.Throwable"
 leaf clo-a5a330e5fad54633 1 "vs.core/prog-h-catch?"
 leaf clo-a5a330e5fad54633 2 "throw-error"
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-close!" [] [1 :any "op try"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

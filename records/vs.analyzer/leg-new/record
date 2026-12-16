@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/leg-new
 source src/vs/analyzer.vs
 span sha256:7e88e730fcaa4ec5721cacc84c9de3ca50a4651836e3bc3177c6f60627409f91 1342
-module fn fn.wasm sha256:c5d33422aa73a5aedb4a1293efd23bf2393f6b7c3d3fdc250bb70930c83e9301 2683 kind=1
+module fn fn.wasm sha256:73a3c4e064389c16e12faa5c156fc5e1bde1351a38b84a41940ee379556cc44f 2847 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js/Date"
@@ -30,5 +30,13 @@ leaf fn 23 "vs.analyzer/leg-new-suffix"
 leaf fn 24 "str"
 leaf fn 25 "vs.analyzer/form-slice"
 leaf fn 26 "vs.analyzer/__vs-jsConcat"
+leaf fn 27 "vs.core/rt-lng-bits"
+leaf fn 28 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil :string] :long [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+typed 0 any,any,long,any,any,any>any fn$t0
+typed 1 any,any,double,any,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/leg-new" ["cname" "form" "start" "scope" "ns" "opts"] [1 :let "arg?" [2 :any "no-axiom >"] [3 :if [4 :let "and__0" [5 :any "no-axiom ="] [6 :if [7 :var "and__0"] [8 :any "no-axiom >"] [9 :var "and__0"]]] [10 :call "vs.analyzer/vs-compile-error!" [11 :const :other]] [12 :if [13 :let "and__0'1" [14 :any "no-axiom ="] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom not"] [18 :var "and__0'1"]]] [19 :call "vs.analyzer/make-call-node" [20 :call "vs.analyzer/make-var-node" [21 :call "vs.analyzer/__vs-internId" [22 :const :other]] [23 :const :other]] [24 :call "vs.analyzer/form-vec" [25 :call "vs.analyzer/reader-accum-new"]]] [26 :if [27 :any "no-axiom ="] [28 :call "vs.analyzer/vs-analyze" [29 :call "vs.macros/expand-js-date-leg" [30 :any "no-axiom form-nth"]] [31 :var "scope"] [32 :var "ns"] [33 :var "opts"]] [34 :if [35 :any "no-axiom ="] [36 :call "vs.analyzer/vs-analyze" [37 :call "vs.macros/expand-js-url-leg" [38 :any "no-axiom form-nth"]] [39 :var "scope"] [40 :var "ns"] [41 :var "opts"]] [42 :call "vs.analyzer/vs-analyze" [43 :if [44 :any "no-axiom ="] [45 :call "vs.analyzer/make-list" [46 :call "vs.analyzer/accumulator-3" [47 :call "vs.analyzer/reader-symbol" [48 :const :other]] [49 :if [50 :var "arg?"] [51 :any "no-axiom form-nth"] [52 :const :other]] [53 :call "vs.analyzer/make-list" [54 :call "vs.analyzer/accumulator-1" [55 :call "vs.analyzer/reader-symbol" [56 :const :other]]]]]] [57 :call "vs.analyzer/make-list" [58 :call "vs.analyzer/__vs-jsConcat" [59 :call "vs.analyzer/accumulator-1" [60 :call "vs.analyzer/reader-symbol" [61 :any "no-axiom str"]]] [62 :call "vs.analyzer/form-slice" [63 :var "form"] [64 :var "start"]]]]] [65 :var "scope"] [66 :var "ns"] [67 :var "opts"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

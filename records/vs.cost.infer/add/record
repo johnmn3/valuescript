@@ -1,42 +1,25 @@
 vs-record 1
 name vs.cost.infer/add
 source src/vs/cost/infer.vs
-span sha256:9fc30fc194da9a1b6d97a8f2b426c1c805699185f1ce4c532385b2d4ee11c22d 150
-module fn fn.wasm sha256:6c49c99ee7d1a38b5b64ad0e61630712a69a8a62a026b05a3ab9bbcd20216b3a 706 kind=1
-module meta meta.wasm sha256:5b5b71647f4a1a353aaa460be04c1f2e8d54951f15dca45552bede379f7a7bf3 768 kind=0
+span sha256:cb6f23aae4ba2128f6ef0de42c7543bc076aec81c427ee96d085b6f3d86d65a6 151
+module fn fn.wasm sha256:d7df54255c097e4a23420400027b0c92d8c5eb8945731b0e93a513e5a2901369 721 kind=1
 leaf fn 0 "\x02:rows"
 leaf fn 1 "get"
 leaf fn 2 "\x02:rule"
 leaf fn 3 "\x02:node"
 leaf fn 4 "\x02:lhs"
 leaf fn 5 "\x02:rhs"
-leaf fn 6 "vec"
+leaf fn 6 "vs.cost.infer/v-of"
 leaf fn 7 "vs.core/rt-kvmap-own"
 leaf fn 8 "conj"
 leaf fn 9 "\x02:sol"
 leaf fn 10 "vs.cost.infer/total"
 leaf fn 11 "vs.cost.infer/lf-max"
 leaf fn 12 "assoc"
-leaf meta 0 "vs.cost.infer/add"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01add"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01rule"
-leaf meta 11 "\x01node"
-leaf meta 12 "\x01lhs"
-leaf meta 13 "\x01rhs"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/raise
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Assoc t5 t3 [:any [:no-summary "vs.core/rt-kvmap-own"]] t6] [:Conj t7 [:any [:no-summary "vs.core/rt-kvmap-own"]] t8] [:Get t0 [:key :rows] t7] [:Get t0 [:key :sol] t5] [:Get t5 :nil [:named {:coef [:any [:no-summary "vs.core/rt-kvmap-own"]] :const [:tuple :long :long]}]] [:Get t5 t3 [:or :nil t9]] [:Get t9 [:key :coef] [:or :nil t10]] [:Get t9 [:key :const] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:Seqable t11 t12] [:Seqable t4 t11]] [:fn [[t0 t1 t2 t3 t4] [:any [:arity "assoc" 5]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/add" ["st" "rule" "node" "lhs" "rhs"] [1 :any "no-axiom assoc"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name clo-b60c3c21920df17a
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
-module clo-b60c3c21920df17a clo-b60c3c21920df17a.wasm sha256:43ef229c177765e8bcc633c64ca6dce0a0293c04d0615f1fa34c50695cc8be03 4904 kind=1 cid=clo-b60c3c21920df17a capc=2 argc=0 arity=66
+module clo-b60c3c21920df17a clo-b60c3c21920df17a.wasm sha256:03dd6fcaeb02cb843c1dc7f77ec28368bc387f753b0c18214cb9b09cad726f75 4427 kind=1 cid=clo-b60c3c21920df17a capc=2 argc=0 arity=66
 leaf clo-b60c3c21920df17a 0 "vs.core/rt-indexed?"
 leaf clo-b60c3c21920df17a 1 "vs.core/rt-count-raw"
 leaf clo-b60c3c21920df17a 2 "vs.core/char-count"
@@ -15,12 +15,9 @@ leaf clo-b60c3c21920df17a 8 "identical?"
 leaf clo-b60c3c21920df17a 9 "vs.core/num-max"
 leaf clo-b60c3c21920df17a 10 "reduced?"
 leaf clo-b60c3c21920df17a 11 "unreduced"
-leaf clo-b60c3c21920df17a 12 "vs.core/num-inc"
-leaf clo-b60c3c21920df17a 13 "vs.core/rt-range-parts"
-leaf clo-b60c3c21920df17a 14 "vs.core/num-mul"
-leaf clo-b60c3c21920df17a 15 "vs.core/num-add"
-leaf clo-b60c3c21920df17a 16 "seq"
-leaf clo-b60c3c21920df17a 17 "first"
-leaf clo-b60c3c21920df17a 18 "next"
+leaf clo-b60c3c21920df17a 12 "vs.core/rt-range-parts"
+leaf clo-b60c3c21920df17a 13 "seq"
+leaf clo-b60c3c21920df17a 14 "first"
+leaf clo-b60c3c21920df17a 15 "next"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

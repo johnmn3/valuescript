@@ -1,0 +1,14 @@
+vs-record 1
+name vs.toolchain.meter/enc-u
+source src/vs/toolchain/meter.vs
+span sha256:4b11f5e852c74e1ca179f70facf647f40e2067bb7139141852e8dc31c9c4ce00 189
+module fn fn.wasm sha256:2fc617bb77c48d78640d4bf690a3062107cda5abb7da99020d544e312a074d77 641 kind=1
+leaf fn 0 "rem"
+leaf fn 1 "quot"
+leaf fn 2 "conj"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 :long t3] [:Arith :quot t4 :long t5] [:Arith :rem t4 :long t2] [:Conj t6 t2 t1] [:Conj t6 t3 t7] [:Join [:tuple] t7 t6] [:Join t0 t5 t4]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/enc-u" ["v"] [1 :loop [["v'1" [2 :var "v"]] ["out" [3 :op "vector" []]]] [4 :let "c" [5 :any "no-axiom rem"] [6 :let "v'2" [7 :any "no-axiom quot"] [8 :if [9 :any "no-axiom >"] [10 :recur [11 :var "v'2"] [12 :any "conj-receiver"]] [13 :any "conj-receiver"]]]]]]
+cost none :any 5
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

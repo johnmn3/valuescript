@@ -46,5 +46,9 @@ leaf fn 39 "first"
 leaf fn 40 "nth"
 leaf fn 41 "java.util.AbstractSet/-add!"
 leaf fn 42 "next"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Counted t4] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t5] [:Join [:or :nil [:seq t12]] t8 t10] [:Join [:or :nil t12] t12 [:any :ambiguous]] [:Join [:or :nil t3] [:vec t13] t14] [:Join [:tuple] t15 t4] [:Join [:vec [:any :apply-unknown]] t14 t16] [:Join [:vec [:any :apply-unknown]] t16 t15] [:Join t4 :nil t6] [:Join t6 [:or :nil [:seq t11]] t9] [:Join t7 :nil t8] [:Join t9 t10 [:or :nil t7]] [:Seqable [:or :nil t3] t13] [:Seqable t4 t11] [:Seqable t7 t12]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.AbstractSet/-from" ["fqcn" "sorted?" "cmp" "c"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

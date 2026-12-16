@@ -20,5 +20,9 @@ leaf fn 13 "conj"
 leaf fn 14 "vs.core/rt-supersede"
 leaf fn 15 "vs.analyzer/eo-ent=?"
 inline vs.analyzer/eo-ents=?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t3 t4 t5] [:Conj t6 t7 t8] [:Conj t9 t7 t10] [:Counted t11] [:Counted t12] [:Counted t13] [:Counted t1] [:Counted t3] [:Join [:tuple [:or :nil t0] :long :boolean :long [:tuple] :long [:vec :long] :string [:tuple]] [:tuple [:or :nil t0] :long :boolean :long [:vec :none] :long [:vec :none] :string :nil] t4] [:Join [:tuple [:or :nil t0] :long :boolean :long [:tuple] :long [:vec :long] :string] [:tuple [:or :nil t0] :long :boolean :long [:tuple] :long [:vec :long] :string [:tuple]] t7] [:Join [:tuple] t10 t9] [:Join [:tuple] t12 t13] [:Join [:tuple] t5 t3] [:Join [:tuple] t8 t6] [:Join t3 t14 t2] [:Join t3 t9 t14] [:Join t6 t3 :nil] [:Seqable t1 t17] [:Seqable t11 t12] [:Seqable t12 t15] [:Seqable t13 t16] [:Seqable t17 [:any [:no-summary "form-nth"]]] [:Seqable t3 t11]] [:fn [[[:or :nil t0] t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-infer-arities" ["q" "ars"] [1 :let "out" [2 :loop [["ents" [3 :call "vs.analyzer/eo-ars-entries" [4 :var "q"] [5 :var "ars"] [6 :const :other]]] ["round" [7 :const 0]]] [8 :any "op do"]] [9 :any "op do"]]]
+cost none :callee 3
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

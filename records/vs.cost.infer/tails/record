@@ -1,33 +1,19 @@
 vs-record 1
 name vs.cost.infer/tails
 source src/vs/cost/infer.vs
-span sha256:dcd5826e9810911a48329f0c2573cdb870b7bc02e883e5cfa1c04f8d02f638f0 188
-module fn fn.wasm sha256:91de5ad8a3d2851d18d8eac0d3da2f56163b65666ba926fbe33143b8f27da774 2721 kind=1
-module meta meta.wasm sha256:ce695b8b2c0fd450986785829d9a19330789a6ab4e3dd26d6264443497bedfb4 724 kind=0
+span sha256:a22eb83cfbead8701c4c31d73b351f2f0975918d93c6639bec78ba15c982bcb5 187
+module fn fn.wasm sha256:276822a0d9e0d9c7eaeb0b0691af8c1d9143196aedcd806648c230df83006202 1073 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:if"
-leaf fn 2 "vs.core/num-equals"
+leaf fn 2 "values-equal"
 leaf fn 3 "vs.cost.infer/tails"
-leaf fn 4 "concat"
+leaf fn 4 "vs.cost.infer/v-cat"
 leaf fn 5 "\x02:let"
-leaf fn 6 "vs.core/num-not-equals"
+leaf fn 6 "values-not-equal"
 leaf fn 7 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.cost.infer/tails"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tails"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :nil] [:or :nil [:tuple :nil] [:tuple]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/tails" ["nm" "n"] [1 :let "vec__0" [2 :var "n"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "c" [12 :any "no-axiom clojure.core/nth"] [13 :let "case__0" [14 :var "k"] [15 :if [16 :any "no-axiom ="] [17 :let "x" [18 :call "vs.cost.infer/tails" [19 :var "nm"] [20 :var "b"]] [21 :let "y" [22 :call "vs.cost.infer/tails" [23 :var "nm"] [24 :var "c"]] [25 :if [26 :let "and__0" [27 :var "x"] [28 :if [29 :var "and__0"] [30 :var "y"] [31 :var "and__0"]]] [32 :call "vs.cost.infer/v-cat" [33 :var "x"] [34 :var "y"]] [35 :const nil]]]] [36 :if [37 :any "no-axiom ="] [38 :if [39 :any "no-axiom not="] [40 :call "vs.cost.infer/tails" [41 :var "nm"] [42 :var "c"]] [43 :const nil]] [44 :any "vector-items"]]]]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

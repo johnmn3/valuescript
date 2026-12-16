@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-long
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:2aa5d8b16aa6ee471cf1eb3f59b68b62faeb6aa50b014c04cc3580c65abc60c7 862
 module meta meta.wasm sha256:fbe2193b91f4ebc4c43160703199fae7e310e5c90b43eb12236390c8be8db797 814 kind=0
-module fn fn.wasm sha256:c6704aa0413d22593913d4b5b90191a13edd45ba33aecd7b731efd0415ab28c9 3715 kind=1 arity=66
+module fn fn.wasm sha256:8419e61594367ca554a6249cd94c9ec17776ff4dc8aa9da7c5644789f672f25b 3717 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,22 +33,25 @@ leaf fn 8 "eve.hamt-util/prime32-1"
 leaf fn 9 "vs.core/num-dec"
 leaf fn 10 "vs.core/num-quot"
 leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-lt"
-leaf fn 13 "vs.core/num-inc"
-leaf fn 14 "vs.core/num-mul"
-leaf fn 15 "vs.core/num-add"
-leaf fn 16 "eve.hamt-util/accumulate-512"
-leaf fn 17 "eve.hamt-util/scramble-acc"
-leaf fn 18 "vs.core/num-sub"
-leaf fn 19 "vs.core/rt-vec-lit"
-leaf fn 20 "eve.hamt-util/mul128"
-leaf fn 21 "second"
-leaf fn 22 "eve.hamt-util/merge-accs"
-leaf fn 23 "nth"
-leaf fn 24 "vs.core/num-bnot"
-leaf fn 25 "identity"
+leaf fn 12 "eve.hamt-util/accumulate-512"
+leaf fn 13 "eve.hamt-util/scramble-acc"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "vs.core/rt-vec-lit"
+leaf fn 19 "eve.hamt-util/mul128"
+leaf fn 20 "second"
+leaf fn 21 "eve.hamt-util/merge-accs"
+leaf fn 22 "nth"
+leaf fn 23 "vs.core/num-bnot"
+leaf fn 24 "identity"
 inline eve.hamt-util/accumulate-stripes
 inline eve.hamt-util/mul64
 inline eve.hamt-util/xor64
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add t2 :long t3] [:Arith :add t3 :long t6] [:Arith :add t4 :long t5] [:Arith :add t5 :long t7] [:Arith :add t6 :long t8] [:Arith :add t7 :long t9] [:Arith :add t8 :long t10] [:Arith :mul t11 :long t2] [:Arith :quot t1 :long t11] [:Arith :quot t12 :long t13] [:Arith :sub t1 :long t4] [:Arith :sub t1 t2 t12] [:Num t1]] [:fn [[t0 t1] [:tuple [:tuple :long :long] [:tuple :long :long]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/xxh3-long" ["buf" "len"] [1 :let "acc0" [2 :any "vector-items"] [3 :let "nb-blocks" [4 :op "quot" ["raw" "raw"] [5 :op "dec" ["raw"] [6 :var "len"]] [7 :const 1024]] [8 :let "acc" [9 :loop [["n" [10 :const 0]] ["acc'1" [11 :var "acc0"]]] [12 :if [13 :any "op < on a non-number"] [14 :recur [15 :any "op inc on a non-number"] [16 :call "eve.hamt-util/scramble-acc" [17 :call "eve.hamt-util/accumulate-stripes" [18 :var "acc'1"] [19 :var "buf"] [20 :any "op * on a non-number"] [21 :const 16]]]] [22 :var "acc'1"]]] [23 :let "nb-stripes" [24 :op "quot" ["raw" "raw"] [25 :op "-" ["raw" "raw"] [26 :op "dec" ["raw"] [27 :var "len"]] [28 :op "*" ["raw" "raw"] [29 :var "nb-blocks"] [30 :const 1024]]] [31 :const 64]] [32 :let "acc'2" [33 :call "eve.hamt-util/accumulate-stripes" [34 :var "acc"] [35 :var "buf"] [36 :op "*" ["box" "box"] [37 :var "nb-blocks"] [38 :const 1024]] [39 :var "nb-stripes"]] [40 :let "acc'3" [41 :call "eve.hamt-util/accumulate-512" [42 :var "acc'2"] [43 :var "buf"] [44 :op "-" ["box" "box"] [45 :var "len"] [46 :const 64]] [47 :const 121]] [48 :let "lo" [49 :call "eve.hamt-util/merge-accs" [50 :var "acc'3"] [51 :const 11] [52 :call "eve.hamt-util/mul64" [53 :any "vector-items"] [54 :any "op var"]]] [55 :let "hi" [56 :call "eve.hamt-util/merge-accs" [57 :var "acc'3"] [58 :const 117] [59 :call "eve.hamt-util/xor64" [60 :call "eve.hamt-util/mul64" [61 :any "vector-items"] [62 :any "op var"]] [63 :any "vector-items"]]] [64 :any "vector-items"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/cmp-opcode
 source src/vs/wasm/encode.vs
 span sha256:82f8a93028057fe72ea06146653f15d598fcfaadc5db8bc1930c17aa38a8d489 528
-module fn fn.wasm sha256:8d8d906d8938df73d3cba61e81c566931f9127f80e68f9fd924880717e005bda 5260 kind=1
+module fn fn.wasm sha256:214b26277aceaee05199a384a90b3fd59268af8891b57401feee02c1e9be564a 5288 kind=1
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "values-equal"
 leaf fn 2 "\x02:i32"
@@ -19,5 +19,10 @@ leaf fn 12 "\x01wasm\x00>u"
 leaf fn 13 "\x01wasm\x00<=u"
 leaf fn 14 "\x01wasm\x00>=u"
 inline vs.wasm.encode/by-type
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/cmp-opcode" ["h" "t"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.wasm.encode/by-type" [4 :var "t"] [5 :const 70] [6 :const 81] [7 :const 91] [8 :const 97]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.wasm.encode/by-type" [12 :var "t"] [13 :const 71] [14 :const 82] [15 :const 92] [16 :const 98]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.wasm.encode/by-type" [20 :var "t"] [21 :const 72] [22 :const 83] [23 :const 93] [24 :const 99]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.wasm.encode/by-type" [28 :var "t"] [29 :const 74] [30 :const 85] [31 :const 94] [32 :const 100]] [33 :if [34 :any "no-axiom ="] [35 :call "vs.wasm.encode/by-type" [36 :var "t"] [37 :const 76] [38 :const 87] [39 :const 95] [40 :const 101]] [41 :if [42 :any "no-axiom ="] [43 :call "vs.wasm.encode/by-type" [44 :var "t"] [45 :const 78] [46 :const 89] [47 :const 96] [48 :const 102]] [49 :if [50 :any "no-axiom ="] [51 :call "vs.wasm.encode/by-type" [52 :var "t"] [53 :const 73] [54 :const 84] [55 :const 0] [56 :const 0]] [57 :if [58 :any "no-axiom ="] [59 :call "vs.wasm.encode/by-type" [60 :var "t"] [61 :const 75] [62 :const 86] [63 :const 0] [64 :const 0]] [65 :if [66 :any "no-axiom ="] [67 :call "vs.wasm.encode/by-type" [68 :var "t"] [69 :const 77] [70 :const 88] [71 :const 0] [72 :const 0]] [73 :if [74 :any "no-axiom ="] [75 :call "vs.wasm.encode/by-type" [76 :var "t"] [77 :const 79] [78 :const 90] [79 :const 0] [80 :const 0]] [81 :const 0]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

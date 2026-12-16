@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_mintoff
 source src/vs/kernel/wasm/boot.vs
 span sha256:cbd39bb7c5cd6657cb19eace87589bd1e84d6572c1e1a7fb2ebd90158a8cbd46 356
-module kbody k1.body sha256:5cc9c85a97acdac64bd10ca5f0ec4547f18a6ea78f86ce7acb38abf485001439 51 mode=k1
+module kbody k1.body sha256:4a45611600890ffe8493a3bcf6df54bd088bfabed1caabf972d9a7de0ad0b794 51 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

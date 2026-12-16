@@ -3,7 +3,7 @@ name eve.atom/seal
 source vendor/eve/src/eve/atom.cljc
 span sha256:6232fd8c337062582df3a833b07f593266c5d28036d4a0d41ce39e3e967416d3 1568
 module meta meta.wasm sha256:1d22d9b06a42af2cb3abef8929fa4c3de7c3b4f72be4744c6502cff75ff92e89 1208 kind=0
-module fn fn.wasm sha256:1534abdfa737a5d93763f15d384289f237351b233d8cbf5a46fd57acbc52c4d4 4624 kind=1 arity=65
+module fn fn.wasm sha256:fe1dc8af9a8aebb34d3e59e150c3655a9115404e6030e99f55f1da3c22590f97 4632 kind=1 arity=65
 leaf meta 0 "eve.atom/seal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -87,5 +87,9 @@ inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/seal" ["a"] [1 :let "map__0" [2 :call "eve.atom/atom-domain-state" [3 :var "a"]] [4 :let "map__0'1" [5 :if [6 :any "no-axiom clojure.core/seq?"] [7 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [8 :var "map__0"]] [9 :let "root-r" [10 :let "r__gdf40919572_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf40919572_0"]]] [16 :let "sio" [17 :let "r__gdf40919572_1" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf40919572_1"]]] [23 :let "ds" [24 :var "map__0'1"] [25 :let "slot" [26 :call "eve.atom/-atom-slot-idx" [27 :var "a"]] [28 :any "op do"]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

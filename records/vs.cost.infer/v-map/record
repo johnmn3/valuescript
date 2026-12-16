@@ -1,0 +1,15 @@
+vs-record 1
+name vs.cost.infer/v-map
+source src/vs/cost/infer.vs
+span sha256:705e83a9f7ddf63805c4483ff155d93e591f8a6408605a1a1752e2f7445f5229 63
+module fn fn.wasm sha256:7bc5a64ba5b8be4caf6e437b81caaabd0701dee03cf7cf370183f9f76f2c1b87 434 kind=1
+module clo-a5faf1cf3d52595a clo-a5faf1cf3d52595a.wasm sha256:2ba114dfe9caf5626a63fed73d3caf7425e228a30b1b65210692af63ecb79523 369 kind=1 cid=clo-a5faf1cf3d52595a capc=1 argc=2
+leaf fn 0 "clo-a5faf1cf3d52595a"
+leaf fn 1 "reduce"
+leaf clo-a5faf1cf3d52595a 0 "conj"
+type 1 [:all [t0 t1 t2] [[:Seqable t2 t0]] [:fn [[[:fn [[t0] t1]] t2] [:tuple]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/v-map" ["f" "c"] [1 :any "no-axiom reduce"]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

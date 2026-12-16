@@ -2,8 +2,9 @@
 nil?
 string-starts-with?
 substring-from
+vs.analyzer/eo-qverdict
 vs.analyzer/f1-core-verdict
 vs.analyzer/f1-string-pure?
-vs.analyzer/f1-verdict-of
+vs.analyzer/f1-verdict-find
 vs.macros/cond-core
 vs.macros/defn-core

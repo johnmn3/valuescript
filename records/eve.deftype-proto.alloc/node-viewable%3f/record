@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/node-viewable?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:823efe71b3ff7205fde7e83d6e711b2fec706155bb92de1a9707d070057f67f7 221
 module meta meta.wasm sha256:586c7d2d6f11043843675d3a2bc86e56ddc5965cd70bbfe49a8a762be7520eda 950 kind=0
-module fn fn.wasm sha256:6efaa593c4723809f1e6678f569cecf3c6e5a68a65d04988ab5afb739fe34ad7 1893 kind=1 arity=65
+module fn fn.wasm sha256:e603908d0280cb081deb68780f7961d4fa3d63f948b4a1fedc4daf8d4a06904f 1901 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/node-viewable?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,5 +33,9 @@ leaf fn 8 "\x02:inner"
 leaf fn 9 "vs.core/rt-field"
 leaf fn 10 "some?"
 inline eve.deftype-proto.alloc/node-ctx*
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/node-viewable?" ["sio"] [1 :let "or__0" [2 :any "no-axiom vs.core/num-equals"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom some?"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

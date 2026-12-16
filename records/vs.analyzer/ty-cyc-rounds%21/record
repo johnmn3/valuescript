@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ty-cyc-rounds!
+source src/vs/analyzer.vs
+span sha256:da1c2dcf05470ff35cf043b45c081e09ca0a64c8bfa3a64e0d04a50062686547 468
+module fn fn.wasm sha256:9a79168e3d2b413f1246ef63329def80e812eb8e799d68caee95077b853d8597 1143 kind=1
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 ":none"
+leaf fn 4 "assoc"
+leaf fn 5 "vs.core/rt-supersede"
+leaf fn 6 "vs.analyzer/ty-cyc-bind!"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "vs.analyzer/ty-cyc-round"
+leaf fn 9 "values-equal"
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Seqable t0 :none] [:Seqable t1 t2]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cyc-rounds!" ["ms" "cv"] [1 :loop [["round" [2 :const 0]] ["g" [3 :loop [["i" [4 :const 0]] ["m" [5 :any "no-axiom vs.core/rt-kvmap-own"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom assoc"]] [11 :var "m"]]]]] [12 :if [13 :any "no-axiom <"] [14 :any "op do"] [15 :let "comp" [16 :call "vs.analyzer/ty-cyc-round" [17 :var "ms"] [18 :var "g"]] [19 :if [20 :any "no-axiom nil?"] [21 :const :other] [22 :if [23 :any "no-axiom ="] [24 :any "op do"] [25 :recur [26 :any "no-axiom +"] [27 :var "comp"]]]]]]]]
+cost none :any 5
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

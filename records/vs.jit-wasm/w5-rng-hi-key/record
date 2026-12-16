@@ -2,6 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-rng-hi-key
 source src/vs/jit_wasm.vs
 span sha256:c1fae7f37a7f3bb97a36c84fdae9093e3cb775d596c9f42794a15c8a426a4d6f 40
-module fn fn.wasm sha256:2a0f0925eee33d4015716be2f93c426dd8886dc972fb4b20ab9f8708b66d85aa 403 kind=1
+module fn fn.wasm sha256:91f228a3be7a7cc12a388d36787aca642bbce04cb3312ccc9a76529f7132a87f 541 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-double"
+type 1 [:all [t0 t1] [[:Arith :sub :long t0 t1]] [:fn [[t0] t1]]]
+typed 0 long>long fn$t0
+typed 1 double>double fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rng-hi-key" ["s"] [1 :any "no-axiom -"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

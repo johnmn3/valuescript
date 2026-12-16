@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-helper-row
 source src/vs/macros.vs
 span sha256:17d7bc44eb828e66f1cbd6a48ffbb11e15f82b74e109ed54b50b8ef893140928 359
-module fn fn.wasm sha256:6a0002b14f214588df0dc8189c179f339dee8705e701ca23d9b55509d737b038 2343 kind=1
+module fn fn.wasm sha256:9f4257b1396a82100ea493b089d9a89cdc7eee038da3f8b2c6fdf6475b3cc993 2495 kind=1
 leaf fn 0 "add!"
 leaf fn 1 "vs.ThreadUnsafePscr"
 leaf fn 2 "vs.reader-host/sym"
@@ -16,9 +16,17 @@ leaf fn 9 "vs.macros/-fnth"
 leaf fn 10 "vs.form-runtime/makeList"
 leaf fn 11 "do"
 leaf fn 12 "stage!"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-double"
 inline vs.macros/-agg-pscr
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub t1 :long t6] [:Arith :sub t4 :long t5] [:Join t6 t5 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+typed 0 any,long,any,any>any fn$t0
+typed 1 any,double,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-helper-row" ["ops" "n" "tab" "t"] [1 :loop [["i" [2 :any "no-axiom -"]] ["acc" [3 :call "vs.macros/-list3" [4 :call "vs.macros/-agg-pscr" [5 :const :other]] [6 :var "tab"] [7 :call "vs.macros/-sym" [8 :const :other]]]]] [9 :if [10 :any "no-axiom <"] [11 :var "acc"] [12 :let "o" [13 :call "vs.macros/-fnth" [14 :call "vs.macros/-fnth" [15 :var "ops"] [16 :var "i"]] [17 :const 1]] [18 :recur [19 :any "no-axiom -"] [20 :call "vs.macros/-list3" [21 :call "vs.macros/-sym" [22 :const :other]] [23 :call "vs.macros/-list4" [24 :call "vs.macros/-agg-pscr" [25 :const :other]] [26 :var "tab"] [27 :var "i"] [28 :if [29 :any "no-axiom reader-keyword?"] [30 :var "t"] [31 :var "o"]]] [32 :var "acc"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

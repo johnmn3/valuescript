@@ -5,7 +5,7 @@ span sha256:0f7c23310f20423c4f8e6dafd49b18db4ec31fccd51e2adef7d6248f6ebaffbc 328
 module meta meta.wasm sha256:8522a81a2f696392cd0aa61e70c0396773a9b427d55c89a2388564e89503a03b 801 kind=0
 module value value.wasm sha256:0db34addb9470a3c28446511b6cbb9171e26a7fef3d1d458c286fb9713d30584 517 kind=2
 module meta.1 meta.1.wasm sha256:5a7905ac5be7e2613db88631602f3ad15301a066ac9d21f1c3999cb1f9ce3c07 696 kind=0
-module fn fn.wasm sha256:c1cec72bdcdcfd11b53a1ce6fdc38280918b0740bea2dd7639531659b6b8644d 4991 kind=1 arity=65
+module fn fn.wasm sha256:708078bb9d8985985d6a648a8b2b45d78bc6e5c62c6739880e6ebe1f29ab3338 6283 kind=1 arity=65
 leaf meta 0 "eve.jlog/concat-bodies"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,20 +57,23 @@ leaf fn 15 "vs.core/char-count"
 leaf fn 16 "nth"
 leaf fn 17 "alength"
 leaf fn 18 "vs.core/rt-scope-open-mark"
-leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "vs.core/num-double"
-leaf fn 21 "aget"
-leaf fn 22 "aset"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "vs.core/rt-drop-own"
-leaf fn 25 "vs.core/rt-kroot?"
-leaf fn 26 "vs.core/rt-klist?"
-leaf fn 27 "vs.core/rt-lix"
-leaf fn 28 "vs.core/rt-seqkind"
-leaf fn 29 "vs.core/rt-seqat"
-leaf fn 30 "seq"
-leaf fn 31 "first"
-leaf fn 32 "next"
+leaf fn 19 "vs.core/num-double"
+leaf fn 20 "aget"
+leaf fn 21 "aset"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/rt-drop-own"
+leaf fn 24 "vs.core/rt-kroot?"
+leaf fn 25 "vs.core/rt-klist?"
+leaf fn 26 "vs.core/rt-lix"
+leaf fn 27 "vs.core/rt-seqkind"
+leaf fn 28 "vs.core/rt-seqat"
+leaf fn 29 "seq"
+leaf fn 30 "first"
+leaf fn 31 "next"
 inline eve.encoding/arraycopy
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] t3] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[t0] [:array :long]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/concat-bodies" ["bodies"] [1 :let "n" [2 :let "rf__rm" [3 :any "op var"] [4 :let "ri__rm" [5 :const 0] [6 :let "rm__rm" [7 :fn []] [8 :let "rv__rm" [9 :var "bodies"] [10 :if [11 :if [12 :any "no-axiom clojure.core/identical?"] [13 :any "no-axiom clojure.core/identical?"] [14 :const :other]] [15 :any "no-axiom vs.core/prog-h-reduce-vmap"] [16 :any "op call"]]]]]] [17 :let "out" [18 :any "no-axiom clojure.core/byte-array"] [19 :let "bs__scv" [20 :var "bodies"] [21 :if [22 :any "no-axiom clojure.core/vector?"] [23 :let "bs__scn" [24 :any "count-receiver"] [25 :loop [["bs__sci" [26 :const 0]] ["pos" [27 :const 0]]] [28 :let "if_let__0" [29 :any "no-axiom clojure.core/nth"] [30 :if [31 :var "if_let__0"] [32 :let "b" [33 :var "if_let__0"] [34 :any "op do"]] [35 :var "out"]]]]] [36 :if [37 :if [38 :any "no-axiom vs.core/rt-kroot?"] [39 :any "no-axiom vs.core/rt-klist?"] [40 :const :other]] [41 :let "bs__scn'1" [42 :any "count-receiver"] [43 :let "bs__scb" [44 :any "no-axiom vs.core/rt-lix"] [45 :let "bs__sck" [46 :any "no-axiom vs.core/rt-seqkind"] [47 :loop [["bs__sci'1" [48 :const 0]] ["pos'1" [49 :const 0]]] [50 :let "if_let__0'1" [51 :if [52 :op "<" ["raw" "raw"] [53 :var "bs__sci'1"] [54 :var "bs__scn'1"]] [55 :any "no-axiom vs.core/rt-seqat"] [56 :const nil]] [57 :if [58 :var "if_let__0'1"] [59 :let "b'1" [60 :var "if_let__0'1"] [61 :any "op do"]] [62 :var "out"]]]]]]] [63 :loop [["bs" [64 :any "no-axiom clojure.core/seq"]] ["pos'2" [65 :const 0]]] [66 :let "if_let__0'2" [67 :any "no-axiom first"] [68 :if [69 :var "if_let__0'2"] [70 :let "b'2" [71 :var "if_let__0'2"] [72 :any "op do"]] [73 :var "out"]]]]]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-key-off
 source src/vs/jit_wasm.vs
 span sha256:23a3f3b9389a6962046c9cd64bfae28db930a5d193a49a63720bb8320fb31b5d 5657
-module fn fn.wasm sha256:0a52b7545a0d9378c95d97bf90fddee7fb98bd07b4c3f8772766c81607a988a7 5343 kind=1
+module fn fn.wasm sha256:373ea1f8f6260a686374fe276389d4cb821be94ea5401a070adcd211d88ef8c9 5495 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.jit.wasm-builder/local-set"
@@ -25,10 +25,18 @@ leaf fn 18 "vs.jit.wasm-builder/i32-add"
 leaf fn 19 "vs.jit.wasm-builder/i32-or"
 leaf fn 20 "vs.jit-wasm/w6k-emit-coll-root-p"
 leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-double"
 inline vs.jit-wasm/w5-uni-unbox-i32
 inline vs.jit-wasm/w6k-emit-handle-p
 inline vs.jit-wasm/w6k-emit-lo-eq
 inline vs.jit-wasm/w6k-emit-operand-to-scratch
 inline vs.jit-wasm/w6k-scratch
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:any [:interop "_objmodelArmFi"]]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w6k-emit-key-off" ["mb" "operand" "env" "ombase"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

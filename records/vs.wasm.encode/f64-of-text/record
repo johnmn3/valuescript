@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.encode/f64-of-text
 source src/vs/wasm/encode.vs
 span sha256:2b47decefbadf698f388273c35500eed7304435a4c619b95e66aa338affe4de6 677
-module fn fn.wasm sha256:b9a621dc537e700b5456f15702ae099cecac71cb3db5258a0af804f3e03fd404 2056 kind=1
-leaf fn 0 "identity"
+module fn fn.wasm sha256:734c545656daa4fe9e73e3b96463bd2d1f9829f434b2d4c574db7899cd8acbbf 1806 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-pow2"
 leaf fn 1 "nan"
 leaf fn 2 "values-equal"
 leaf fn 3 "inf"
@@ -16,6 +16,9 @@ leaf fn 9 "vs.wasm.encode/f64-of-text"
 leaf fn 10 "vs.core/rt-str-byte-at"
 leaf fn 11 "vs.wasm.encode/hexf-of-text"
 leaf fn 12 "vs.reader/vs-parse-float"
-inline vs.jit.wasm-builder/wasm-buffer-pow2
+type 1 [:fn [[:string] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-pow2"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/f64-of-text" ["v"] [1 :if [2 :any "no-axiom not"] [3 :var "v"] [4 :let "inf" [5 :call "vs.jit.wasm-builder/wasm-buffer-pow2" [6 :const 1024]] [7 :if [8 :any "no-axiom ="] [9 :any "no-axiom -"] [10 :if [11 :any "no-axiom ="] [12 :var "inf"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom *"] [16 :if [17 :let "and__0" [18 :any "no-axiom >"] [19 :if [20 :var "and__0"] [21 :any "no-axiom ="] [22 :var "and__0"]]] [23 :any "no-axiom *"] [24 :if [25 :let "and__0'1" [26 :any "no-axiom >"] [27 :if [28 :var "and__0'1"] [29 :any "no-axiom ="] [30 :var "and__0'1"]]] [31 :call "vs.wasm.encode/hexf-of-text" [32 :var "v"]] [33 :call "vs.reader/vs-parse-float" [34 :var "v"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

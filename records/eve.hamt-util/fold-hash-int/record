@@ -3,7 +3,7 @@ name eve.hamt-util/fold-hash-int
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:0ad4ebff123b543729778035ede21a648dda95b0ffd8b4e8202e8c1b575d6f1e 342
 module meta meta.wasm sha256:f9c8de43f767c8cfd16c7d5a41fa2986df2fd5c8504bcb69e60345c7993d3ef8 981 kind=0
-module fn fn.wasm sha256:c038a9a7375982c2a5a4674fac2c5730e5aa7835e3e3bc491c0fa3c0c454fbe8 22780 kind=1 arity=65
+module fn fn.wasm sha256:0fd13edf330ebfe0ebccfb240a5fd16664118a7246c3ea66d732c4dc11e4af1e 15880 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/fold-hash-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,11 +25,13 @@ leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "vs.core/num-double"
+leaf fn 4 "vs.core/num-double"
 inline eve.hamt-util/read-u32be
 inline eve.hamt-util/xor32
 inline eve.int32/i32
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/fold-hash-int" ["hb"] [1 :call "eve.int32/i32" [2 :call "eve.hamt-util/xor32" [3 :call "eve.hamt-util/xor32" [4 :call "eve.hamt-util/read-u32be" [5 :var "hb"] [6 :const 0]] [7 :call "eve.hamt-util/read-u32be" [8 :var "hb"] [9 :const 4]]] [10 :call "eve.hamt-util/xor32" [11 :call "eve.hamt-util/read-u32be" [12 :var "hb"] [13 :const 8]] [14 :call "eve.hamt-util/read-u32be" [15 :var "hb"] [16 :const 12]]]]]]
+cost none :callee 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

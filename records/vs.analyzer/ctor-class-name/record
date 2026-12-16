@@ -13,6 +13,10 @@ leaf fn 6 "js"
 leaf fn 7 "values-equal"
 leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 9 "vs.analyzer-scope/nsc-name"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "slice"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ctor-class-name" ["head" "nsCtx"] [1 :let "sNs" [2 :any "no-axiom reader-symbol-ns"] [3 :let "nm" [4 :if [5 :any "no-axiom nil?"] [6 :any "no-axiom reader-symbol-name"] [7 :any "no-axiom str"]] [8 :if [9 :any "no-axiom not"] [10 :const nil] [11 :let "className" [12 :any "op interop"] [13 :if [14 :let "and__0" [15 :any "no-axiom not"] [16 :if [17 :var "and__0"] [18 :let "and__1" [19 :any "no-axiom not"] [20 :if [21 :var "and__1"] [22 :call "vs.analyzer-scope/nsc-defs-has?" [23 :var "nsCtx"] [24 :var "className"]] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :any "no-axiom str"] [28 :var "className"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

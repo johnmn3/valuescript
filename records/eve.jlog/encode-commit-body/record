@@ -4,7 +4,7 @@ source vendor/eve/src/eve/jlog.cljc
 span sha256:9cda57518bed123f9277927ed715dd115a8007790e8e91fbf2d491b1334b4a77 1000
 module meta meta.wasm sha256:c7da702d3d5c6ae0db9efdb63dfbe611dc5a6fc3e15182cd72d732ae2a2ae5c9 1243 kind=0
 module fn fn.wasm sha256:ef5cf44cbb2aae20d19743a9f33042b87a6dbde8bf52d3b41eac242a23e9718a 540 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:25700da824862eed6e8ac86c9befec47b50722209602dede8f5467fd46cc2836 4719 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:4153cf85873b98164686b43d96f1879636b9a664e77ede8081c11c8f4b2d132a 4319 kind=1 arity=68
 leaf meta 0 "eve.jlog/encode-commit-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,5 +60,9 @@ leaf fn.1 25 "\x02:bytes"
 leaf fn.1 26 "alength"
 leaf fn.1 27 "next"
 leaf fn.1 28 "eve.jlog/RID_TAG"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48] [[:Counted [:or :nil t1]] [:Counted [:or :nil t4]] [:Counted t2] [:Counted t5] [:Get t7 [:key :hash] t8] [:Get t7 [:key :new] t11] [:Get t7 [:key :old] t13] [:Get t7 [:key :slot] t15] [:Get t9 [:key :hash] t10] [:Get t9 [:key :new] t12] [:Get t9 [:key :old] t14] [:Get t9 [:key :slot] t16] [:Join [:map :keyword t41] t0 t7] [:Join [:map :keyword t42] t3 t9] [:Join [:or :nil [:seq t43]] t18 t26] [:Join [:or :nil [:seq t44]] t20 t28] [:Join [:or :nil [:seq t45]] t22 t30] [:Join [:or :nil [:seq t46]] t24 t32] [:Join [:or :nil t1] :nil t33] [:Join [:or :nil t4] :nil t37] [:Join t1 t2 t47] [:Join t17 :nil t18] [:Join t19 :nil t20] [:Join t2 :nil t35] [:Join t21 :nil t22] [:Join t23 :nil t24] [:Join t25 t26 [:or :nil t17]] [:Join t27 t28 [:or :nil t19]] [:Join t29 t30 [:or :nil t21]] [:Join t31 t32 [:or :nil t23]] [:Join t33 [:or :nil [:seq t34]] t25] [:Join t35 [:or :nil [:seq t36]] t27] [:Join t37 [:or :nil [:seq t38]] t29] [:Join t39 [:or :nil [:seq t40]] t31] [:Join t4 t5 t48] [:Join t5 :nil t39] [:Seqable [:or :nil t1] t34] [:Seqable [:or :nil t4] t38] [:Seqable t0 [:tuple :keyword t41]] [:Seqable t17 t43] [:Seqable t19 t44] [:Seqable t2 t36] [:Seqable t21 t45] [:Seqable t23 t46] [:Seqable t3 [:tuple :keyword t42]] [:Seqable t5 t40]] [:fn [[t0 [:or :nil t1] t2] :nil] [[t3 [:or :nil t4] t5 [:or :nil t6]] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/encode-commit-body" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

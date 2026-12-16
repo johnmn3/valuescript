@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/pl_dedup_setup
 source src/vs/kernel/wasm/boot.vs
 span sha256:9d25e2cd3201fc68e5f2b097604b5b89ec777524b694b3ccc3e41c282ed2e284 1367
-module kbody k1.body sha256:68bf70fad309efc0339aaad6a2e48b9589082f00b174c918204162270a69ca38 292 mode=k1
+module kbody k1.body sha256:321bba75f93937e83ae5ead1aacd858b688e9f9eaa640ef00bd892a4bc9d8263 292 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

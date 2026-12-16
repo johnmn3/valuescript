@@ -3,7 +3,7 @@ name eve.int32/imul
 source vendor/eve/adapters/int32/vs/src/eve/int32.vs
 span sha256:a8b0fc51937e4c75254b586d77dcadddab94145d297e9e259d99bb50a67df622 118
 module meta meta.wasm sha256:71840f16ec5b9b3fa98368808dc5e1cb90e6e8cc4f1cdd36142208877ff68392 806 kind=0
-module fn fn.wasm sha256:2326878dc14c2863ee4dff70eda136eb2ee81951017c0c42bc03532cec4f04ea 542 kind=1 arity=66
+module fn fn.wasm sha256:eddcd9e987cb163affb9fa6663e1cbc3a49b7bc311e9b07b12944984a9366bca 550 kind=1 arity=66
 leaf meta 0 "eve.int32/imul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,9 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-uint"
 leaf fn 1 "vs.core/num-umul-int"
 leaf fn 2 "vs.core/num-long"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.int32/imul" ["a" "b"] [1 :any "no-axiom vs.core/num-long"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

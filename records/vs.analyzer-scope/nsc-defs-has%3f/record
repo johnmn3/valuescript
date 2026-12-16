@@ -11,5 +11,9 @@ leaf fn 4 "values-equal"
 leaf fn 5 "vs.analyzer-scope/-name-hash"
 inline vs.analyzer-scope/-nameset-has?
 inline vs.analyzer-scope/-nx
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/nsc-defs-has?" ["ns" "nm"] [1 :call "vs.analyzer-scope/-nameset-has?" [2 :call "vs.analyzer-scope/frame-slot-offset" [3 :call "vs.analyzer-scope/-nx" [4 :var "ns"]] [5 :const 2]] [6 :var "nm"]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

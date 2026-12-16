@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-hof-fn-at?
 source src/vs/analyzer.vs
 span sha256:7f6e2135bd12a959cbf88c091f094d10cf4248bf1ad7953672ef1c01f1ea99e7 698
-module fn fn.wasm sha256:907774f45a421ced9f028ee87686c60e3d3987dbd1ea2ad68ca2df442e1cd8a5 2880 kind=1
+module fn fn.wasm sha256:01a24e9403e27ad4ec1e3789b6225dd65cad54dfdfa73b943e3955b7d3fceba2 3026 kind=1
 leaf fn 0 "update"
 leaf fn 1 "values-equal"
 leaf fn 2 "update-in"
@@ -24,5 +24,13 @@ leaf fn 17 "juxt"
 leaf fn 18 "every-pred"
 leaf fn 19 "some-fn"
 leaf fn 20 "completing"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t2 :long t3]] [:fn [[t0 t1 t2] :boolean]]]
+typed 0 any,any,long>any fn$t0
+typed 1 any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-hof-fn-at?" ["nm" "i" "n"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :any "no-axiom ="] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom ="] [12 :if [13 :any "no-axiom ="] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom ="] [17 :const :other]] [18 :if [19 :any "no-axiom ="] [20 :if [21 :any "no-axiom ="] [22 :any "no-axiom ="] [23 :const :other]] [24 :if [25 :let "or__0'1" [26 :any "no-axiom ="] [27 :if [28 :var "or__0'1"] [29 :var "or__0'1"] [30 :any "no-axiom ="]]] [31 :any "no-axiom <"] [32 :if [33 :any "no-axiom ="] [34 :any "no-axiom <"] [35 :if [36 :let "or__0'2" [37 :any "no-axiom ="] [38 :if [39 :var "or__0'2"] [40 :var "or__0'2"] [41 :let "or__1" [42 :any "no-axiom ="] [43 :if [44 :var "or__1"] [45 :var "or__1"] [46 :any "no-axiom ="]]]]] [47 :any "no-axiom ="] [48 :if [49 :let "or__0'3" [50 :any "no-axiom ="] [51 :if [52 :var "or__0'3"] [53 :var "or__0'3"] [54 :any "no-axiom ="]]] [55 :const :other] [56 :if [57 :let "or__0'4" [58 :any "no-axiom ="] [59 :if [60 :var "or__0'4"] [61 :var "or__0'4"] [62 :let "or__1'1" [63 :any "no-axiom ="] [64 :if [65 :var "or__1'1"] [66 :var "or__1'1"] [67 :let "or__2" [68 :any "no-axiom ="] [69 :if [70 :var "or__2"] [71 :var "or__2"] [72 :let "or__3" [73 :any "no-axiom ="] [74 :if [75 :var "or__3"] [76 :var "or__3"] [77 :let "or__4" [78 :any "no-axiom ="] [79 :if [80 :var "or__4"] [81 :var "or__4"] [82 :any "no-axiom ="]]]]]]]]]]] [83 :const :other] [84 :any "no-axiom ="]]]]]]]]]]]
+cost none :any 3
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

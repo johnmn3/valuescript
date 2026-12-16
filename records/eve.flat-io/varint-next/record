@@ -3,7 +3,7 @@ name eve.flat-io/varint-next
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:d9dfe2cea4859ab13df2518288bfa0ce9c507951dec8cf477094c0f2181b2f9e 162
 module meta meta.wasm sha256:8ecf87de052d61d4e3b7b6fedeffb51cb3c4e63245172e4814a073e4eb9095e0 870 kind=0
-module fn fn.wasm sha256:90ac3c3100967f44a0b29007c4569b98cd8b5a2b5348a0dd649ce5bacc6a0c33 1171 kind=1 arity=66
+module fn fn.wasm sha256:e5c6404397c8ad8312da5980a5d2c3dc15b414fc4bbf0ad1162c0b5a9733e1cc 1041 kind=1 arity=66
 leaf meta 0 "eve.flat-io/varint-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,9 @@ leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-inc"
 inline eve.flat-io/u8
+type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/varint-next" ["c" "i"] [1 :loop [["i'1" [2 :var "i"]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :call "eve.flat-io/u8" [6 :var "c"] [7 :var "i'1"]] [8 :const 128]] [9 :op "inc" ["raw"] [10 :var "i'1"]] [11 :recur [12 :op "inc" ["raw"] [13 :var "i'1"]]]]]]
+cost none :callee 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

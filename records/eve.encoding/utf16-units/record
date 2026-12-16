@@ -3,7 +3,7 @@ name eve.encoding/utf16-units
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:a06952a7693af3fe4ea763002a7ba56b5f4e79ff987984ac64e01dfda002f934 438
 module meta meta.wasm sha256:784d11a7ef795875344bd77c437e9ee71b6da1d53d5726280f0d0c78cc026a8c 885 kind=0
-module fn fn.wasm sha256:96386e5c92e844517fc0a1c445ab953acf08d38b594e6f735e4a026a5abb9885 1168 kind=1 arity=65
+module fn fn.wasm sha256:a9fb7fb89caab7afa983b5c17da1fcbe31c7dc080d19ce83988e5ad0d34cada4 1176 kind=1 arity=65
 leaf meta 0 "eve.encoding/utf16-units"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,5 +34,9 @@ leaf fn 9 "vs.core/rt-conj-door"
 leaf fn 10 "vs.core/prog--conj!--2"
 leaf fn 11 "vs.core/num-mod"
 leaf fn 12 "persistent!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Seqable t0 t2] [:Seqable t4 t3]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.encoding/utf16-units" ["s"] [1 :loop [["cs" [2 :any "no-axiom seq"]] ["out" [3 :any "no-axiom transient"]]] [4 :if [5 :var "cs"] [6 :let "cp" [7 :any "no-axiom vs.core/num-int"] [8 :recur [9 :any "no-axiom next"] [10 :if [11 :op ">" ["raw" "raw"] [12 :var "cp"] [13 :const 65535]] [14 :let "v" [15 :op "-" ["raw" "raw"] [16 :var "cp"] [17 :const 65536]] [18 :let "t__tdf988566665_0" [19 :let "t__tdf988566665_1" [20 :var "out"] [21 :let "x__tdf988566665_1" [22 :op "+" ["raw" "raw"] [23 :const 55296] [24 :op "quot" ["raw" "raw"] [25 :var "v"] [26 :const 1024]]] [27 :let "r__tdf988566665_1" [28 :any "no-axiom vs.core/rt-conj-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :var "r__tdf988566665_1"] [32 :any "no-axiom vs.core/prog--conj!--2"]]]]] [33 :let "x__tdf988566665_0" [34 :op "+" ["raw" "raw"] [35 :const 56320] [36 :any "no-axiom vs.core/num-mod"]] [37 :let "r__tdf988566665_0" [38 :any "no-axiom vs.core/rt-conj-door"] [39 :if [40 :any "no-axiom vs.core/rt-same?"] [41 :var "r__tdf988566665_0"] [42 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [43 :let "r__tdf988566665_2" [44 :any "no-axiom vs.core/rt-conj-door"] [45 :if [46 :any "no-axiom vs.core/rt-same?"] [47 :var "r__tdf988566665_2"] [48 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [49 :any "no-axiom persistent!"]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

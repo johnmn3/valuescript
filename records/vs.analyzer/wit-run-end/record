@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-run-end
 source src/vs/analyzer.vs
 span sha256:daa2f81846ff74f9bff0c42c478e806be10615bd94cac7080bc9dfd3afd803ac 236
-module fn fn.wasm sha256:e02cc06aa46c9ac3593afc6bc021a49047a10ced5ceca5b561c04a0cb35142a1 1021 kind=1
+module fn fn.wasm sha256:1da8d58a809e7b312e70e12dc646d6db4d0876774aa118b442ba98168f773663 1084 kind=1
 leaf fn 0 "length"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "less-than"
@@ -11,6 +11,12 @@ leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
 leaf fn 6 "vs.analyzer/wit-ident-char?"
 inline vs.analyzer/wit-digit?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 [:or :nil t2]] t3]]]
+typed 0 any,any,any>long fn$t0
+typed 1 any,any,any>double fn$t1
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/wit-run-end" ["src" "i" "digits?"] [1 :let "n" [2 :any "op interop-prop"] [3 :loop [["j" [4 :var "i"]]] [5 :if [6 :let "and__0" [7 :any "no-axiom <"] [8 :if [9 :var "and__0"] [10 :if [11 :var "digits?"] [12 :call "vs.analyzer/wit-digit?" [13 :any "op interop"]] [14 :call "vs.analyzer/wit-ident-char?" [15 :any "op interop"]]] [16 :var "and__0"]]] [17 :recur [18 :any "no-axiom +"]] [19 :var "j"]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

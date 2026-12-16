@@ -1,0 +1,17 @@
+vs-record 1
+name vs.cost.infer/claim-unq
+source src/vs/cost/infer.vs
+span sha256:c074d5a8e3fb62ae30253b1964257ddadba55113e6543f20310313f9f403cc20 111
+module fn fn.wasm sha256:e549573eabcc57e4368f214b66781cb59788f63cf14cba0e0247e5cb0e23aac5 731 kind=1
+leaf fn 0 "seq?"
+leaf fn 1 "vs.cost.infer/v-of"
+leaf fn 2 "count"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x01quote"
+leaf fn 5 "nth"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/claim-unq" ["f"] [1 :if [2 :let "and__0" [3 :any "no-axiom seq?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom ="] [8 :if [9 :var "and__1"] [10 :any "no-axiom ="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :any "no-axiom nth"] [14 :var "f"]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

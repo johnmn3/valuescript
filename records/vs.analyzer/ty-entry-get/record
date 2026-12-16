@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-entry-get
 source src/vs/analyzer.vs
 span sha256:e1769aa39558f710090cb87788d06c444fccd7354dc77c875b5262d5f5cf52f2 1009
-module fn fn.wasm sha256:73dbc906e082b9cdaff73349f9e6409a6e5edfe9c6894996792a48462c5b6b5c 3544 kind=1
+module fn fn.wasm sha256:1e53a5ecbf46d325015929623e961d49ec7f1878091bb1d7ac88c7b1c1cfacd4 3546 kind=1
 leaf fn 0 "vs.analyzer/ty-read"
 leaf fn 1 "id"
 leaf fn 2 "values-equal"
@@ -38,5 +38,9 @@ leaf fn 31 "form-count"
 leaf fn 32 "js-nth"
 inline vs.analyzer/ty-struct-impls-get
 inline vs.analyzer/ty-text
+type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "form-nth"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-entry-get" ["s" "field"] [1 :let "t" [2 :call "vs.analyzer/ty-read" [3 :var "s"]] [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :if [8 :any "no-axiom ="] [9 :call "vs.analyzer/ty-id-t" [10 :var "t"]] [11 :if [12 :any "no-axiom ="] [13 :call "vs.analyzer/ty-text" [14 :var "t"]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.analyzer/ty-in-flight-t" [18 :var "t"]] [19 :if [20 :any "no-axiom ="] [21 :call "vs.analyzer/ty-flat-t" [22 :var "t"]] [23 :if [24 :any "no-axiom ="] [25 :if [26 :any "no-axiom ="] [27 :const :other] [28 :const nil]] [29 :if [30 :any "no-axiom ="] [31 :if [32 :if [33 :any "no-axiom vector?"] [34 :any "no-axiom ="] [35 :const :other]] [36 :const 0] [37 :const nil]] [38 :if [39 :any "no-axiom ="] [40 :if [41 :any "no-axiom ="] [42 :const :other] [43 :if [44 :any "no-axiom ="] [45 :const :other] [46 :const nil]]] [47 :if [48 :any "no-axiom ="] [49 :if [50 :any "no-axiom ="] [51 :const :other] [52 :if [53 :any "no-axiom ="] [54 :const :other] [55 :const nil]]] [56 :if [57 :any "no-axiom ="] [58 :const nil] [59 :if [60 :any "no-axiom ="] [61 :const nil] [62 :if [63 :any "no-axiom ="] [64 :if [65 :if [66 :any "no-axiom vector?"] [67 :any "no-axiom ="] [68 :const :other]] [69 :call "vs.analyzer/ty-struct-impls-get" [70 :any "no-axiom nth"]] [71 :const nil]] [72 :const nil]]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -6,5 +6,9 @@ module fn fn.wasm sha256:b97a1ee66342f43ea7316769a88a7629e834b6584842a13f99f3b20
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/accumulator-2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/wit-parse-result" ["node" "pos"] [1 :call "vs.analyzer/accumulator-2" [2 :var "node"] [3 :var "pos"]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -78,21 +78,26 @@
 
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> true; false when the
-   harvest session refused a form (the run session then compiles the file whole and reports it)"
+   harvest session refused a form (the run session then compiles the file whole and reports it). Under
+   `--long-overflow throw` (the context's :long-overflow) the harvest session is launched in the mode — the word
+   `ovfthrow` among its launch words (build.vs ovf-words) — and each record written says so (`overflow throw`)"
   [ctx img key lay rec logical nsf p]
   (let [w (str (fs/dirname rec) "/work")]
     (fs/rm-rf w)
     (fs/mkdirs w)
     (try
-      (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img) :types (ses/builder-types? img)}))
+      (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
       (fs/copy-file (str lay "/" logical) (str w "/" logical))
-      (let [[stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
-            r (inc-session! ctx img w ["macros" "library"] stream)
+      (let [ovf (b/ovf-words ctx)
+            [stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
+            r (inc-session! ctx img w (into ["macros" "library"] ovf) stream)
             {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)]
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
           false
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
-              (with-out-str (records/write lay w (str w "/harvest.rows") rec (conj mapping (str "--minter=" key)) nil))
+              (with-out-str (records/write lay w (str w "/harvest.rows") rec
+                                           (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
+                                           nil))
               (with-out-str (records/stamps lay rec))
               true)))
       (catch :default _ false)
@@ -120,7 +125,12 @@
             nsf0 (ses/ns-form forms)
             nsn (or (inc-ns-name nsf0) "user")
             nsf (or nsf0 "(ns user)")
-            key (.slice (ses/sha (str img "\n" (fs/stat-sig img))) 0 16)
+            ;; THE OVERFLOW MODE (build.vs ovf-words): a `--long-overflow throw` program's records live in a tree
+            ;; of their own (the mode joins the key's hashed text; nothing for the default, so its key is what it
+            ;; was). A session serves an installed record by its form's span, whatever mode compiled it, so the two
+            ;; modes' records must never share a tree; partition-set also reads each record's own `overflow` line
+            long-overflow (when (= "throw" (:long-overflow ctx)) "throw")
+            key (.slice (ses/sha (str img "\n" (fs/stat-sig img) (if long-overflow "\nlong-overflow throw" ""))) 0 16)
             rd (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))
             lay (str rd "/src")
             rec (str rd "/records")
@@ -128,19 +138,20 @@
             _ (fs/mkdirs lay)
             _ (fs/mkdirs rec)
             _ (when-not (= raw (fs/read-text (str lay "/" logical))) (fs/write-file (str lay "/" logical) raw))
-            part (fn [] (ses/partition-set rec lay [nsn] rd true))
+            part (fn [] (ses/partition-set rec lay [nsn] rd true (or long-overflow "wrap")))
             p0 (part)
             spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
                              (:fresh p0)))
             need? (or (seq (:stale p0)) (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) forms))
             p (if (and need? (inc-harvest! ctx img key lay rec logical nsf p0)) (part) p0)
             defs (inc-defs p)
-            bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs (ses/builder-types? img))
+            bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs (ses/builder-types? img)
+                                          (when (ses/builder-types? img) (ses/type-limit img)))
             bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
             _ (when (and (seq defs) (not (fs/file? bundle)))
                 (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
                 (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
-                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img)}))
+                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
                   (fs/rename tmp bundle)))
             stem (fs/stem logical)]
         (with-scratch ctx "vs-run"
@@ -913,6 +924,25 @@
    the tree, then the words as written. The tool's exit code."
   [ctx args]
   (b/check-env* ctx)
+  ;; THE BENCH TOOL SHIPS WITH DIST (C, 12:37 PM ET 2026-12-14, option b): dist is the verb that makes what ships, and the
+  ;; engine pack already runs `bin/vs dist`, so the board test/perf/scoreboard/scoreboard.vs is built here through
+  ;; vs-tool-src into <cache>/vs-tools, which build-and-pack.sh harvests (harvest_dir vs-tools, with its AOT object); a
+  ;; tree whose pack carries it copies it instead (vs-tool-src). MEASURED before (John's Mac, 0f57675ede0, the first
+  ;; bin/vs bench): "vs-aot: building module scoreboard-0001a028df2e3eff.building.wasm … 167 to compile", 49 s. The
+  ;; board's compile failing does not fail dist (bench reports it).
+  (b/vs-tool-src ctx "scoreboard" (str (:vsroot ctx) "/test/perf/scoreboard/scoreboard.vs"))
+  ;; and THE BOARD'S PROGRAM (C, 1:13 PM ET 2026-12-14): its untimed first run (scoreboard.vs measure: `bin/vs run
+  ;; test/perf/scoreboard/prim_rows.clj <n>` from the tree), once a cache, with VS_RUN_KEEP at <cache>/vs/bench-keep, so
+  ;; mesh-exec keeps the threads module and the module its compile validated, and build-and-pack.sh's vs/ harvest AOTs
+  ;; both whole (install_obj, keyed by the module's bytes). MEASURED (lane box, b9050b44bd6, one AOT cache): a second
+  ;; checkout at another path ran prim_rows with no vs-aot build at all (41 s, against 40 s warm), so its modules are
+  ;; content-keyed across paths. MEASURED before (John's Mac, 0f57675ede0, the first bin/vs bench): prim_rows, 217 C files
+  ;; compiled in 44 s. Its failure does not fail dist either.
+  (let [keep (str (b/cache-home ctx) "/vs/bench-keep")]
+    (when (empty? (or (fs/list-names keep) []))
+      (fs/mkdirs keep)
+      (h/proc-run [(str (:vsroot ctx) "/bin/vs") "run" "test/perf/scoreboard/prim_rows.clj" "1"]
+                  {:cwd (:vsroot ctx) :in :null :out :null :err :null :env {"VS_RUN_KEEP" keep}})))
   (let [tool (or (b/vs-tool ctx "dist") (die "dist: the tool toolchain/dist.vs did not compile" 1))]
     (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool (:vsroot ctx)] args)
                        {:in :inherit :out :inherit :err :inherit}))))
@@ -960,6 +990,12 @@
   "ctx with VS_MAX_THREADS the parsed `--max-threads N` when one was given"
   [ctx m]
   (if m (assoc-in ctx [:env "VS_MAX_THREADS"] m) ctx))
+
+(defn- with-overflow
+  "ctx with THE OVERFLOW MODE of the parsed `--long-overflow MODE` (vs.main overflow-spec): :long-overflow \"throw\" for
+   throw, absent for wrap and for no option — what build.vs's launches, keys and compile read (ovf-words)"
+  [ctx m]
+  (if (= m "throw") (assoc ctx :long-overflow "throw") (dissoc ctx :long-overflow)))
 
 (defn- eval-form-run
   "cli_eval_form's run: `vs -e '<form>'` — the form written to a scratch e.vs and run as run_eval_file_bb runs it
@@ -1231,8 +1267,8 @@
   (try
     (case (:do p)
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
-      :compile (:exit (b/compile-file ctx (:file p) (assoc (:options p) :out (:out (:options p)))))
-      :run (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :run (:args p) false))
+      :compile (:exit (b/compile-file (with-overflow ctx (:long-overflow (:options p))) (:file p) (assoc (:options p) :out (:out (:options p)))))
+      :run (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :run (:args p) false))
       :repl (repl-run ctx)
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
@@ -1243,17 +1279,18 @@
       :recheck (recheck-run ctx (:args p))
       :release (release-run ctx (:args p))
       :hydrate (hydrate-run ctx)
-      :eval (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :eval (:args p) false))
-      :eval-form (eval-form-run ctx p)
+      :eval (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :eval (:args p) false))
+      :eval-form (eval-form-run (with-overflow ctx (:long-overflow p)) p)
       :count (count-forms ctx (:file p))
       :clj (clj-run ctx p)
       :detranspile (detranspile ctx p)
       :dwarf (dwarf ctx p)
       :src (src ctx p)
-      :test (t/test-mode ctx p)
-      :test-one (let [[f res dir tmo core] (:args p)]
-                  (t/test-one-to (b/table-ctx ctx) f res dir (parse-long tmo) (= core "1")))
-      :compile-windowed (let [ctx (b/table-ctx ctx)]
+      :test (t/test-mode (with-overflow ctx (:long-overflow (:options p))) p)
+      ;; a sixth word, `throw`, is the parent run's overflow mode (vs.main: the mode is a word of the command line)
+      :test-one (let [[f res dir tmo core ovf] (:args p)]
+                  (t/test-one-to (with-overflow (b/table-ctx ctx) ovf) f res dir (parse-long tmo) (= core "1")))
+      :compile-windowed (let [ctx (with-overflow (b/table-ctx ctx) (:long-overflow p))]
                           (when (and (:single p) (not (b/core-usable? ctx)))
                             (die (str "compile: no core to link over — " (b/core ctx) " with a manifest naming " (b/artifact ctx)
                                       " (VS_LINK_CORE=0 turns it off)") 3))

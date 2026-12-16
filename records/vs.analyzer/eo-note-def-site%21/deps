@@ -1,0 +1,7 @@
+=
+deref
+vs.analyzer/auto-walk-busy
+vs.analyzer/eo-note-def!
+vs.analyzer/eo-on?
+vs.analyzer/f1-walk-q
+vs.macros/defn-core

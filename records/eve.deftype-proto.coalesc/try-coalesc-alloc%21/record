@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/try-coalesc-alloc!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:4452d3342cd0002b653760bff533912e96d9f8740083871e43ce285c444541dc 5726
 module meta meta.wasm sha256:098b5144abedde51d0733fb05630f202fd539fb39c797483907bef93bde5997b 1593 kind=0
-module fn fn.wasm sha256:b10da7a4733abaa58ec79ababae8f2b1feef8b657b1740d88ca270d5b58d3e7f 117438 kind=1 arity=66
+module fn fn.wasm sha256:09404faebb546c0aa488cd010f3a6e33b1eb4f081951074ace65160820608aca 117090 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.coalesc/try-coalesc-alloc!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,48 +23,46 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/num-quot"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "eve.deftype-proto.data/SLAB_HDR_BITMAP_OFFSET"
-leaf fn 5 "lookup-value"
-leaf fn 6 "number?"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "mmap/i32"
-leaf fn 10 "eve.mem/-load-i32"
-leaf fn 11 "eve.deftype-proto.data/SLAB_HDR_TOTAL_BLOCKS"
-leaf fn 12 "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "eve.deftype-proto.coalesc/DESC_STATUS"
-leaf fn 15 "=="
-leaf fn 16 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
-leaf fn 17 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
-leaf fn 18 "eve.deftype-proto.coalesc/DESC_RESERVED"
-leaf fn 19 "eve.deftype-proto.coalesc/DESC_RESERVED2"
+leaf fn 1 "vs.core/num-quot"
+leaf fn 2 "eve.deftype-proto.data/SLAB_HDR_BITMAP_OFFSET"
+leaf fn 3 "lookup-value"
+leaf fn 4 "number?"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "eve.mem/-load-i32"
+leaf fn 10 "eve.deftype-proto.data/SLAB_HDR_TOTAL_BLOCKS"
+leaf fn 11 "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "eve.deftype-proto.coalesc/DESC_STATUS"
+leaf fn 14 "=="
+leaf fn 15 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
+leaf fn 16 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
+leaf fn 17 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf fn 18 "eve.deftype-proto.coalesc/DESC_RESERVED2"
+leaf fn 19 "vs.core/num-mul"
 leaf fn 20 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
 leaf fn 21 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
 leaf fn 22 "eve.deftype-proto.coalesc/STATUS_FREE"
 leaf fn 23 "eve.deftype-proto.coalesc/RUNG_FIELD_MASK"
 leaf fn 24 "vs.core/num-long"
 leaf fn 25 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
-leaf fn 26 "vs.core/num-ulong"
-leaf fn 27 "vs.core/num-zero?"
-leaf fn 28 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
-leaf fn 29 "vs.core/num-uint"
-leaf fn 30 "mmap/cas-i32!"
-leaf fn 31 "eve.mem/-cas-i32!"
-leaf fn 32 "vs.core/num-sub"
-leaf fn 33 "vs.core/num-inc"
-leaf fn 34 "vs.core/num-mod"
-leaf fn 35 "eve.deftype-proto.coalesc/STATUS_ZEROED_UNUSED"
-leaf fn 36 "vs.core/num-not-equals"
-leaf fn 37 "mmap/store-i32!"
-leaf fn 38 "mmap/i32!"
-leaf fn 39 "eve.mem/-store-i32!"
-leaf fn 40 "eve.deftype-proto.coalesc/LOCK_CLEAR"
-leaf fn 41 "vs.core/rt-drop-own"
-leaf fn 42 "eve.deftype-proto.coalesc/STATUS_ALLOCATED"
+leaf fn 26 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf fn 27 "vs.core/num-uint"
+leaf fn 28 "mmap/cas-i32!"
+leaf fn 29 "eve.mem/-cas-i32!"
+leaf fn 30 "vs.core/num-sub"
+leaf fn 31 "vs.core/num-inc"
+leaf fn 32 "vs.core/num-mod"
+leaf fn 33 "eve.deftype-proto.coalesc/STATUS_ZEROED_UNUSED"
+leaf fn 34 "vs.core/num-not-equals"
+leaf fn 35 "mmap/store-i32!"
+leaf fn 36 "mmap/i32!"
+leaf fn 37 "eve.mem/-store-i32!"
+leaf fn 38 "eve.deftype-proto.coalesc/LOCK_CLEAR"
+leaf fn 39 "vs.core/rt-drop-own"
+leaf fn 40 "eve.deftype-proto.coalesc/STATUS_ALLOCATED"
 inline eve.deftype-proto.coalesc/desc-load
 inline eve.deftype-proto.coalesc/desc-rung-field
 inline eve.deftype-proto.coalesc/desc-store!
@@ -75,5 +73,9 @@ inline eve.deftype-proto.coalesc/try-lock!
 inline eve.deftype-proto.coalesc/unlock!
 inline eve.slab-io/region-load-i32
 inline eve.slab-io/region-store-i32!
+type 1 [:all [t0 t1] [[:Arith :add t0 :long :long] [:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long]] [:fn [[t0 t1] [:any [:no-summary "mmap/load-i32"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/try-coalesc-alloc!" ["region" "size-bytes"] [1 :let "size" [2 :let "raw" [3 :any "no-axiom vs.core/num-long"] [4 :op "*" ["raw" "raw"] [5 :op "quot" ["raw" "raw"] [6 :op "+" ["raw" "raw"] [7 :var "raw"] [8 :const 7]] [9 :const 8]] [10 :const 8]]] [11 :let "dt-off" [12 :call "eve.deftype-proto.coalesc/desc-table-offset" [13 :var "region"]] [14 :let "max-desc" [15 :call "eve.deftype-proto.coalesc/max-descs" [16 :var "region"]] [17 :let "cursor" [18 :call "eve.slab-io/region-load-i32" [19 :var "region"] [20 :any "op var"]] [21 :loop [["i" [22 :var "cursor"]] ["wrapped?" [23 :const :other]]] [24 :if [25 :let "and__0" [26 :var "wrapped?"] [27 :if [28 :var "and__0"] [29 :any "no-axiom vs.core/num-ge"] [30 :var "and__0"]]] [31 :const nil] [32 :if [33 :any "no-axiom vs.core/num-ge"] [34 :if [35 :var "wrapped?"] [36 :const nil] [37 :recur [38 :const 0] [39 :const :other]]] [40 :let "status" [41 :call "eve.deftype-proto.coalesc/desc-load" [42 :var "region"] [43 :var "dt-off"] [44 :var "max-desc"] [45 :var "i"] [46 :any "op var"]] [47 :let "capacity" [48 :if [49 :let "and__0'1" [50 :any "no-axiom =="] [51 :if [52 :var "and__0'1"] [53 :any "no-axiom vs.core/num-zero?"] [54 :var "and__0'1"]]] [55 :call "eve.deftype-proto.coalesc/desc-load" [56 :var "region"] [57 :var "dt-off"] [58 :var "max-desc"] [59 :var "i"] [60 :any "op var"]] [61 :const nil]] [62 :if [63 :let "and__0'2" [64 :any "no-axiom =="] [65 :if [66 :var "and__0'2"] [67 :let "and__1" [68 :any "no-axiom not"] [69 :if [70 :var "and__1"] [71 :any "no-axiom vs.core/num-ge"] [72 :var "and__1"]]] [73 :var "and__0'2"]]] [74 :if [75 :call "eve.deftype-proto.coalesc/try-lock!" [76 :var "region"] [77 :var "dt-off"] [78 :var "max-desc"] [79 :var "i"]] [80 :let "status2" [81 :call "eve.deftype-proto.coalesc/desc-load" [82 :var "region"] [83 :var "dt-off"] [84 :var "max-desc"] [85 :var "i"] [86 :any "op var"]] [87 :let "capacity2" [88 :call "eve.deftype-proto.coalesc/desc-load" [89 :var "region"] [90 :var "dt-off"] [91 :var "max-desc"] [92 :var "i"] [93 :any "op var"]] [94 :if [95 :let "and__0'3" [96 :any "no-axiom =="] [97 :if [98 :var "and__0'3"] [99 :let "and__1'1" [100 :any "no-axiom vs.core/num-zero?"] [101 :if [102 :var "and__1'1"] [103 :any "no-axiom vs.core/num-ge"] [104 :var "and__1'1"]]] [105 :var "and__0'3"]]] [106 :let "data-off" [107 :call "eve.deftype-proto.coalesc/desc-load" [108 :var "region"] [109 :var "dt-off"] [110 :var "max-desc"] [111 :var "i"] [112 :any "op var"]] [113 :let "remainder" [114 :op "-" ["raw" "raw"] [115 :var "capacity2"] [116 :var "size"]] [117 :any "op do"]]] [118 :any "op do"]]]] [119 :recur [120 :op "inc" ["raw"] [121 :var "i"]] [122 :var "wrapped?"]]] [123 :recur [124 :op "inc" ["raw"] [125 :var "i"]] [126 :var "wrapped?"]]]]]]]]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

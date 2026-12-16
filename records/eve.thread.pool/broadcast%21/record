@@ -3,7 +3,7 @@ name eve.thread.pool/broadcast!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:ce7daf7885d2f377a406faf9f7212a90838b6c2f6945d4dc3efd21ee10bbacfb 73
 module meta meta.wasm sha256:cdf611e2ca8776fe9f579419d597d8ac1283f0aadd110a43012bc287938c75ec 816 kind=0
-module fn fn.wasm sha256:5a8684c17397dc4d4008277e37676c0ceaa5f372af0e05a11215180afdbafd3f 2372 kind=1 arity=66
+module fn fn.wasm sha256:e3639e6bbf5baa72e415d48f2fb32871f259ff47c45dd0edd6f9d9ea1ce38b6b 2176 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/broadcast!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,5 +50,9 @@ leaf fn 25 "mmap/notify!"
 leaf fn 26 "vs.core/rt-drop-own"
 leaf fn 27 "next"
 inline eve.thread-host/send!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t2] [:Get t0 [:key :state] [:atom t3]] [:Get t3 [:key :members] t2] [:Join [:or :nil [:seq t10]] t6 t8] [:Join t2 :nil t4] [:Join t4 [:or :nil [:seq t9]] t7] [:Join t5 :nil t6] [:Join t7 t8 [:or :nil t5]] [:Seqable t2 t9] [:Seqable t5 t10]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/broadcast!" ["p" "m"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

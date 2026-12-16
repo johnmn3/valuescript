@@ -5,5 +5,9 @@ span sha256:8dbf612834e5e5082de9fc6531703d5467df4136bea24ba723fbc31de8e494a0 124
 module fn fn.wasm sha256:abdce318a1bbb674ed88698941bf04fb1259e5f90756f46e59df5c84599545ea 498 kind=1
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-set-add"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/mb-set-funcref-param" ["mb" "slot"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

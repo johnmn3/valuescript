@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-site
 source src/vs/analyzer.vs
-span sha256:91c3013671b0b737037bcf446a9900dfa435e3fb2239151184629aed375143a5 1085
-module fn fn.wasm sha256:944bd5be32dda13988a5a3fac9e7e253ccf88ebcb9758da6a2027f74ca8fa355 3647 kind=1
+span sha256:f2316fd7e15be3702c4d3c3768d166aab2d095765076fa8d9ef54bc7bc59828d 742
+module fn fn.wasm sha256:ff8410c7e50c0d5e1c05058afd74cb3d5c8200789ee1ce02e94b33d869e75688 3475 kind=1
 leaf fn 0 "vs.analyzer/f1-site0"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
@@ -17,10 +17,12 @@ leaf fn 10 "mapcat"
 leaf fn 11 "range"
 leaf fn 12 "vs.analyzer/f1-core-head?"
 leaf fn 13 "vec"
-leaf fn 14 "vs.analyzer/pl-cursor"
-leaf fn 15 "gen"
-leaf fn 16 "vs.analyzer/f1-mapcat-ok?"
+leaf fn 14 "vs.analyzer/f1-mapcat-ok?"
 inline vs.analyzer/f1-new-kind?
 inline vs.analyzer/f1-plain-source?
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-site" ["f" "locals" "ns"] [1 :let "site" [2 :call "vs.analyzer/f1-site0" [3 :var "f"] [4 :var "locals"] [5 :var "ns"]] [6 :if [7 :any "no-axiom nil?"] [8 :const nil] [9 :if [10 :if [11 :any "no-axiom form-vector?"] [12 :if [13 :any "no-axiom >="] [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :const :other]] [21 :const :other]] [22 :let "ks" [23 :any "no-axiom form-nth"] [24 :let "nk" [25 :loop [["i" [26 :const 0]]] [27 :if [28 :any "no-axiom <"] [29 :if [30 :call "vs.analyzer/f1-new-kind?" [31 :any "no-axiom form-nth"]] [32 :const :other] [33 :recur [34 :any "no-axiom +"]]] [35 :const :other]]] [36 :if [37 :if [38 :var "nk"] [39 :any "no-axiom not"] [40 :const :other]] [41 :const nil] [42 :if [43 :if [44 :loop [["i'1" [45 :const 0]]] [46 :if [47 :any "no-axiom <"] [48 :if [49 :any "no-axiom ="] [50 :const :other] [51 :recur [52 :any "no-axiom +"]]] [53 :const :other]]] [54 :any "no-axiom not"] [55 :const :other]] [56 :const nil] [57 :var "site"]]]]] [58 :var "site"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

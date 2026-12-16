@@ -9,7 +9,6 @@ reduce
 str
 string?
 vector?
-vs.analyzer/ty-drop
 vs.analyzer/ty-esc
 vs.analyzer/ty-print-scheme
 vs.analyzer/ty-print-strs

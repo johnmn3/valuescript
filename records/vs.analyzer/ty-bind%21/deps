@@ -1,9 +1,10 @@
 =
 assoc
-swap!
+deref
+reset!
 vs.analyzer/ty-any
-vs.analyzer/ty-in?
+vs.analyzer/ty-occ?
 vs.analyzer/ty-sub
-vs.analyzer/ty-vars
-vs.analyzer/ty-walk
+vs.analyzer/ty-walk-in
+vs.analyzer/ty-woke!
 vs.macros/defn-core

@@ -3,7 +3,7 @@ name eve.flat.chunk/entries-of-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:024649270949a9b846b28e0f80528d02f6608d8228194d66490a0d40cae9b366 646
 module meta meta.wasm sha256:7829cc948b4aa0f6f0c36b7ca346573488ddb45f186fe27da5bf1cf46a463bdb 1066 kind=0
-module fn fn.wasm sha256:b7f3ab36bf40b7ab450b1508469558637775fe99f9f48b75947f3a59c473a8f0 6618 kind=1 arity=66
+module fn fn.wasm sha256:3222fd6e68180182116c3509dc272e7eb7186d3d70051366522f27941afa4924 6084 kind=1 arity=66
 module value value.wasm sha256:51ea9fad5e535945a68d7234e7293717fe0e2733d50af2c9896aad04580451ad 525 kind=2
 module meta.1 meta.1.wasm sha256:3ee63dd310dea8e2e666a6c59dd8a14366e890604c3f8104d3fb7dadfbad242a 712 kind=0
 leaf meta 0 "eve.flat.chunk/entries-of-node"
@@ -37,33 +37,30 @@ leaf fn 4 "vs.core/rt-field"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "binary-ubyte"
 leaf fn 7 "vs.core/num-ulong"
-leaf fn 8 "=="
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "vs.core/num-lt"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "nth"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "\x02:shapes"
-leaf fn 16 "vs.core/rt-nth-door"
-leaf fn 17 "vs.core/prog--nth--2"
-leaf fn 18 "\x02:wide?"
-leaf fn 19 "clo-2dbdaf3b6dd24843"
-leaf fn 20 "\x02:ks"
-leaf fn 21 "vs.core/rt-get-door"
-leaf fn 22 "vs.core/prog--get--2"
-leaf fn 23 "vs.core/char-count"
-leaf fn 24 "range"
-leaf fn 25 "mapv"
-leaf fn 26 "eve.flat.chunk/kmap-parts"
-leaf fn 27 "clo-0eb71ca56404e3dd"
-leaf fn 28 "flat chunk: not a map node"
-leaf fn 29 "\x02:tag"
-leaf fn 30 "\x02:offset"
-leaf fn 31 "vs.core/rt-kvmap-own"
-leaf fn 32 "ex-info"
-leaf fn 33 "throw-error"
-leaf fn 34 "vs.core/num-long"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "\x02:shapes"
+leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 14 "vs.core/prog--nth--2"
+leaf fn 15 "\x02:wide?"
+leaf fn 16 "clo-2dbdaf3b6dd24843"
+leaf fn 17 "\x02:ks"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "range"
+leaf fn 22 "mapv"
+leaf fn 23 "eve.flat.chunk/kmap-parts"
+leaf fn 24 "clo-0eb71ca56404e3dd"
+leaf fn 25 "flat chunk: not a map node"
+leaf fn 26 "\x02:tag"
+leaf fn 27 "\x02:offset"
+leaf fn 28 "vs.core/rt-kvmap-own"
+leaf fn 29 "ex-info"
+leaf fn 30 "throw-error"
+leaf fn 31 "vs.core/num-long"
 leaf value 0 "eve.flat.chunk/entries-of-node"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -83,5 +80,9 @@ leaf meta.1 11 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/map-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/entries-of-node" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

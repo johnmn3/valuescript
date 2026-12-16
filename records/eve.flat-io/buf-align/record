@@ -3,7 +3,7 @@ name eve.flat-io/buf-align
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:6580f550905f79c23802d68452b19eb6cc9876404bac0456a1015b4431731942 134
 module meta meta.wasm sha256:759c52b5a14f96e2b3c5139abdb9190d262c849d907c58e1c14be12d96b4d6de 829 kind=0
-module fn fn.wasm sha256:b2059d2f8f02e02eafd79d8d2a53494ee682664fc62360815230c8e71412ff75 2381 kind=1 arity=66
+module fn fn.wasm sha256:b2f3473e5798d868cb111b9ec6fc5358d988c97561cab53fb568aad8dfb558c0 2749 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-align"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,16 +37,19 @@ leaf fn 11 "vs.core/num-max"
 leaf fn 12 "byte-array"
 leaf fn 13 "vs.core/rt-scope-open-mark"
 leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-lt"
-leaf fn 16 "vs.core/num-add"
-leaf fn 17 "vs.core/num-double"
-leaf fn 18 "aget"
-leaf fn 19 "aset"
-leaf fn 20 "vs.core/rt-drop-own"
-leaf fn 21 "vs.core/rt-reset-door"
-leaf fn 22 "vs.core/prog--reset!--2"
-leaf fn 23 "vs.core/num-ubyte"
+leaf fn 15 "vs.core/num-double"
+leaf fn 16 "aget"
+leaf fn 17 "aset"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/rt-drop-own"
+leaf fn 20 "vs.core/rt-reset-door"
+leaf fn 21 "vs.core/prog--reset!--2"
+leaf fn 22 "vs.core/num-ubyte"
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :rem t2 t1 t3] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :p] [:atom :long]] [:Get t0 [:key :p] [:atom t2]]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/buf-align" ["w" "a"] [1 :loop [] [2 :if [3 :any "no-axiom not"] [4 :any "op do"] [5 :const nil]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

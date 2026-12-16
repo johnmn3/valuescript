@@ -3,7 +3,7 @@ name eve.atom/jlog-drop-pending!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8150425ef4359c11443cfe65ef9458fc39aac7423f2a7ad6eb98752c31891d9e 317
 module meta meta.wasm sha256:b31467d8467687254ddd643a529b6c0178d2d78047ed77aa02e3370a606bdb4c 925 kind=0
-module fn fn.wasm sha256:037a119bb4e6b5be69ac928618ceb4840e44aa5ccf65376d2177a2a117137cf1 9229 kind=1 arity=65
+module fn fn.wasm sha256:5783299798c28c3e8e3bd0dd3b7961c6bac37c4f267faa40e789240f6b948869 9357 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-drop-pending!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,32 +42,34 @@ leaf fn 16 "vs.core/num-long"
 leaf fn 17 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 18 "lookup-value"
 leaf fn 19 "vs.core/num-bnot"
-leaf fn 20 "vs.core/num-ulong"
-leaf fn 21 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 22 "vs.core/num-lt"
-leaf fn 23 "eve.tally/forget-placed!"
-leaf fn 24 "number?"
-leaf fn 25 "vs.core/num-mul"
-leaf fn 26 "vs.core/num-add"
-leaf fn 27 "mmap/i32"
-leaf fn 28 "mmap/u8"
-leaf fn 29 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 30 "vs.core/num-int"
-leaf fn 31 "vs.core/num-equals"
-leaf fn 32 "\x02:map"
-leaf fn 33 "\x02:set"
-leaf fn 34 "\x02:vec"
-leaf fn 35 "\x02:list"
-leaf fn 36 "\x02:leaf"
-leaf fn 37 "\x02:varray"
-leaf fn 38 "\x02:frozen"
-leaf fn 39 "\x02:atom"
-leaf fn 40 "vs.core/num-ge"
-leaf fn 41 "vs.core/num-le"
-leaf fn 42 "\x02:deftype"
-leaf fn 43 "\x02:opaque"
-leaf fn 44 "eve.tally/drop-one!"
-leaf fn 45 "next"
+leaf fn 20 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "eve.tally/forget-placed!"
+leaf fn 23 "number?"
+leaf fn 24 "vs.core/num-add"
+leaf fn 25 "mmap/i32"
+leaf fn 26 "mmap/u8"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 28 "vs.core/num-int"
+leaf fn 29 "vs.core/num-equals"
+leaf fn 30 "\x02:map"
+leaf fn 31 "\x02:set"
+leaf fn 32 "\x02:vec"
+leaf fn 33 "\x02:list"
+leaf fn 34 "\x02:leaf"
+leaf fn 35 "\x02:varray"
+leaf fn 36 "\x02:frozen"
+leaf fn 37 "\x02:atom"
+leaf fn 38 "vs.core/num-ge"
+leaf fn 39 "vs.core/num-le"
+leaf fn 40 "\x02:deftype"
+leaf fn 41 "\x02:opaque"
+leaf fn 42 "eve.tally/drop-one!"
+leaf fn 43 "next"
 inline eve.tally/drop-root!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t1 :long t2] [:Arith :add t2 :long t3] [:Get t0 [:key :journal] t4] [:Get t0 [:key :retire-q] [:atom t5]] [:Get t0 [:key :root-r] t6] [:Get t0 [:key :sio] t1] [:Get t4 [:key :pending-drops] [:or :nil [:atom [:tuple]]]] [:Join t5 :nil t7]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/jlog-drop-pending!" ["ds"] [1 :let "when_let__0" [2 :let "c__gdf2124526309_0" [3 :let "r__gdf2124526309_1" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf2124526309_1"]]] [9 :let "r__gdf2124526309_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf2124526309_0"]]]] [15 :if [16 :var "when_let__0"] [17 :let "pd" [18 :var "when_let__0"] [19 :let "ptrs" [20 :loop [] [21 :let "v" [22 :any "no-axiom deref"] [23 :if [24 :any "no-axiom compare-and-set!"] [25 :var "v"] [26 :recur]]]] [27 :any "op do"]]] [28 :const nil]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

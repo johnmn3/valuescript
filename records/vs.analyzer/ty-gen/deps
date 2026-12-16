@@ -42,6 +42,7 @@ vs.analyzer/ty-unify!
 vs.analyzer/ty-var-name
 vs.analyzer/ty-vmap
 vs.core/prog-h-state-swap-stmt3
+vs.core/rt-drop-own
 vs.core/rt-kvec?
 vs.core/rt-win-open
 vs.core/rt-win-q1

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/e4_gapleaf
 source src/vs/kernel/wasm/boot.vs
 span sha256:613b4c060e7877fa68b31b4ea23d747b3c9207054c45f52b6bdfe0820d7b95ac 395
-module kbody k1.body sha256:deb1428fa3c15c827bc40848df2c3085425c2425583c2c15ac0303e3bd8c0ecf 64 mode=k1
+module kbody k1.body sha256:7195f3082d0c6f2318a87c9c17efbb9864f77c079650dcd50ebb7d4321290b5c 64 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

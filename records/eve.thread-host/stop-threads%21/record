@@ -3,7 +3,7 @@ name eve.thread-host/stop-threads!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:1849b468822c68437018d3a869a5e07eddc71c5d71a3be733710d303367db000 81
 module meta meta.wasm sha256:1987b0dc17e930285bcc9886625581ee7b3bad5e4a94d32466e423b111bda3b4 754 kind=0
-module fn fn.wasm sha256:b9e4243b6d3d95ce15726f96d5656e946eb1a22d1a0d1df3f5156e4975aaa5ea 2266 kind=1 arity=65
+module fn fn.wasm sha256:bcfd4d8b4a2833d27bcc14a1833b90fe1fc3b70ac9f89a53897c8cd09e4c7e80 2070 kind=1 arity=65
 leaf meta 0 "eve.thread-host/stop-threads!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,9 @@ leaf fn 24 "mmap/notify!"
 leaf fn 25 "vs.core/rt-drop-own"
 leaf fn 26 "next"
 inline eve.thread-host/send!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Join [:or :nil [:seq t7]] t2 t4] [:Join t0 :nil t5] [:Join t1 :nil t2] [:Join t3 t4 [:or :nil t1]] [:Join t5 [:or :nil [:seq t6]] t3] [:Seqable t0 t6] [:Seqable t1 t7]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread-host/stop-threads!" ["addrs"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,25 @@
+vs-record 1
+name vs.core/num-foldx
+source src/vs/core.vs
+span sha256:8dcc4db08d7b6e7a5d29a67d0b3b9dc39631d02d005c5f3a1632c1813303ebaf 489
+module fn fn.wasm sha256:c8e05634e2664224591a94cdd426b550cb5eddf60c12882925d65f1f51883200 1598 kind=1
+leaf fn 0 "vs.core/rt-vcount"
+leaf fn 1 "values-equal"
+leaf fn 2 "Wrong number of args (0) passed to: "
+leaf fn 3 "-"
+leaf fn 4 "vs.core/prog--str--2"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/rt-seqat"
+leaf fn 7 "vs.core/num-negx"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/num-cast"
+leaf fn 10 "vs.core/num-addx"
+leaf fn 11 "vs.core/num-subx"
+leaf fn 12 "vs.core/num-mulx"
+inline vs.core/prog-h-cast-number
+type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-negx"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/num-foldx" ["v" "k"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :if [8 :any "no-axiom ="] [9 :const 1] [10 :if [11 :any "no-axiom ="] [12 :const 0] [13 :any "op throw"]]] [14 :let "a" [15 :any "no-axiom vs.core/rt-seqat"] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom vs.core/num-negx"] [19 :any "no-axiom vs.core/prog-h-cast-number"]]]] [20 :loop [["i" [21 :const 1]] ["acc" [22 :any "no-axiom vs.core/rt-seqat"]]] [23 :if [24 :any "no-axiom <"] [25 :let "b" [26 :any "no-axiom vs.core/rt-seqat"] [27 :recur [28 :any "no-axiom +"] [29 :if [30 :any "no-axiom ="] [31 :any "no-axiom vs.core/num-addx"] [32 :if [33 :any "no-axiom ="] [34 :any "no-axiom vs.core/num-subx"] [35 :any "no-axiom vs.core/num-mulx"]]]]] [36 :var "acc"]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

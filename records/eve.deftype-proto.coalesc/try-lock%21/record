@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/try-lock!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:0c796ca531ee796be2d358ca77c2f265f737c65df4e9cc58639a54e894b80558 433
 module meta meta.wasm sha256:9d8eeab222046569ea64b3c01349a2b92e902016b05cee3f12b34a15513a991a 1087 kind=0
-module fn fn.wasm sha256:a64f8b34a50c18756183fd6fab9aca915b4324f4a4836e06b6378cabe1d321fd 9061 kind=1 arity=68
+module fn fn.wasm sha256:4f437e342edf0b6d5814319312a4ee743597ae20ea69fa1dbeacac776b99ea8b 7657 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/try-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,21 +32,25 @@ leaf fn 3 "=="
 leaf fn 4 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
 leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
 leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
-leaf fn 11 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
-leaf fn 12 "number?"
-leaf fn 13 "mmap/load-i32"
-leaf fn 14 "mmap/i32"
-leaf fn 15 "eve.mem/-load-i32"
-leaf fn 16 "vs.core/num-bnot"
-leaf fn 17 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
-leaf fn 18 "vs.core/num-uint"
-leaf fn 19 "mmap/cas-i32!"
-leaf fn 20 "eve.mem/-cas-i32!"
+leaf fn 7 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 8 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 9 "number?"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "eve.mem/-load-i32"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf fn 16 "vs.core/num-uint"
+leaf fn 17 "mmap/cas-i32!"
+leaf fn 18 "eve.mem/-cas-i32!"
+leaf fn 19 "vs.core/num-mul"
+leaf fn 20 "vs.core/num-add"
 inline eve.deftype-proto.coalesc/desc-cas!
 inline eve.deftype-proto.coalesc/desc-load
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mul t2 :long t4] [:Arith :mul t3 :long t5]] [:fn [[t0 t1 t2 t3] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/try-lock!" ["region" "dt-off" "max-desc" "idx"] [1 :let "w" [2 :call "eve.deftype-proto.coalesc/desc-load" [3 :var "region"] [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "idx"] [7 :any "op var"]] [8 :let "and__0" [9 :any "no-axiom vs.core/num-zero?"] [10 :if [11 :var "and__0"] [12 :any "no-axiom =="] [13 :var "and__0"]]]]]
+cost none :any 7
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

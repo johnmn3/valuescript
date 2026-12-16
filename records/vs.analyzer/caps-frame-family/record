@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/caps-frame-family
+source src/vs/analyzer.vs
+span sha256:c116a97d81e3830f5e7d4a2c80d8df1a0210d2d1eb7178b671916d5f7d136cd2 315
+module fn fn.wasm sha256:6178df1af677761fa8c3e23882acaa2786543723f3f61bb857acc78db0421525 1090 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "name"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "name"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/caps-frame-family" ["f"] [1 :let "arg" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :const :other] [10 :any "no-axiom form-vector?"]] [11 :if [12 :any "no-axiom >"] [13 :if [14 :any "no-axiom reader-keyword?"] [15 :any "op interop-prop"] [16 :const nil]] [17 :const nil]] [18 :const nil]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

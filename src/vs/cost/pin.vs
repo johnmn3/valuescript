@@ -316,10 +316,33 @@
     {:ok (and (some? kb) (not (over? (- ks resolution) bs)) (not (over? (- kl resolution) bl)))
      :def q :kept-small ks :kept-large kl :bound-small bs :bound-large bl :grew (- kl ks) :resolution resolution}))
 
+(def ^:private unlimited 9223372036854775807)   ;; meter_left with no budget set (program_runtime.vs THE METER)
+(def ^:private budget 4611686018427387904)      ;; 2^62: more than a pin spends, so no pin exhausts it
+
+(defn spent
+  "the σ (thunk) spends in metered modules: σ v1 (docs/metering.md), the S0 weights and S2 entry fees vs.toolchain.meter
+   charges where a definition whose certificate bounds σ is emitted. Read from this thread's meter word: a budget set
+   (vs.core/rt-meter-set!), the call, what is left (vs.core/rt-meter-left); the meter is unlimited again after, also
+   when the thunk throws. A thunk that runs no metered module spends 0"
+  [thunk]
+  (vs.core/rt-meter-set! budget)
+  (let [left (try (thunk) (vs.core/rt-meter-left)
+                  (finally (vs.core/rt-meter-set! unlimited)))]
+    (- budget left)))
+
 (defn pin-sigma!
-  "the σ pin (§3 step 9). It needs a σ counter — vs.toolchain.meter, the injector vs.meter.schedule reserves the name
-   for, or a host that reads the engine's fuel — and neither exists, so this throws {:vs.cost/no-sigma-counter …}
-   rather than answer a pin nothing measured"
+  "the σ pin (§3 step 9): {:ok bool :def q :measured σ :bound [num den]-or-nil :sizes {…} :failed […]}, the σ one call
+   (apply f args) spends (`spent`) against the certificate's `cost bound sigma` at the arguments' sizes. :failed names
+   :no-bound (the certificate bounds no σ), :unmetered (the call spent none: f's module is not metered, so nothing was
+   measured) and :bound (over the bound), and each :sigma claim the measurement is over"
   [cert f args]
-  (throw (ex-info "vs.cost.pin: no σ counter exists: a σ bound cannot be pinned"
-                  {:vs.cost/no-sigma-counter {:def (nth (:cir (check/parse cert)) 2)}})))
+  (let [c (check/parse cert)
+        [_ _ q params] (:cir c)
+        sizes (sizes-of params args)
+        b (when-let [x (get (:bounds c) "sigma")] (bound-at x sizes))
+        m (spent (thunk-of f args))
+        failed (vec (concat (when (nil? b) [:no-bound])
+                            (when (= 0 m) [:unmetered])
+                            (when (over? m b) [:bound])
+                            (keep (fn [[k x]] (when (and (= :sigma k) (over? m (bound-at x sizes))) :sigma)) (:claims c))))]
+    {:ok (empty? failed) :def q :measured m :bound b :sizes sizes :failed failed}))

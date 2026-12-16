@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/store-opcode
 source src/vs/wasm/encode.vs
 span sha256:900b4d90c836e3a12509e2de3ded6f7e4a3e1d6baac4a05baa360b090193c134 483
-module fn fn.wasm sha256:c37f2b7da26e2b1059d89ad50000625d1b116a7a14961b1dc4d0f03e2226f8be 1386 kind=1
+module fn fn.wasm sha256:0a052302c859e53f487ce64b8735b3af0d8b276e0d79fa1fa5bfb80bdb75948d 1411 kind=1
 leaf fn 0 "\x01wasm\x00i32-store"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00f64-store"
@@ -13,5 +13,10 @@ leaf fn 6 "\x01wasm\x00i64-store32"
 leaf fn 7 "\x01wasm\x00f32-store"
 leaf fn 8 "\x01wasm\x00i64-store8"
 leaf fn 9 "\x01wasm\x00i64-store16"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/store-opcode" ["h"] [1 :if [2 :any "no-axiom ="] [3 :const 54] [4 :if [5 :any "no-axiom ="] [6 :const 57] [7 :if [8 :any "no-axiom ="] [9 :const 58] [10 :if [11 :any "no-axiom ="] [12 :const 59] [13 :if [14 :any "no-axiom ="] [15 :const 55] [16 :if [17 :any "no-axiom ="] [18 :const 62] [19 :if [20 :any "no-axiom ="] [21 :const 56] [22 :if [23 :any "no-axiom ="] [24 :const 60] [25 :if [26 :any "no-axiom ="] [27 :const 61] [28 :const 0]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

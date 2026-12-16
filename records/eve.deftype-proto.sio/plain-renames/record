@@ -34,5 +34,9 @@ leaf fn 7 "seq"
 leaf fn 8 "clo-cf371eb61b080a60"
 leaf fn 9 "map"
 leaf fn 10 "vs.core/rt-vec-lit"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t1] :nil t3] [:Join [:or :nil t1] t0 t2]] [:fn [[[:vec t0] :nil [:map t0 t1]] [:tuple [:vec t2] [:any :apply-unknown]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.sio/plain-renames" ["fields" "parsed" "extra"] [1 :let "renames" [2 :any "no-axiom select-keys"] [3 :let "extra'1" [4 :any "no-axiom select-keys"] [5 :let "fields'1" [6 :any "no-axiom mapv"] [7 :let "parsed'1" [8 :call "eve.deftype-proto.vocab/rename-syms" [9 :var "parsed"] [10 :var "renames"]] [11 :let "parsed'2" [12 :if [13 :any "no-axiom seq"] [14 :any "no-axiom map"] [15 :var "parsed'1"]] [16 :any "vector-items"]]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

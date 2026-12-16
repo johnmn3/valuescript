@@ -3,7 +3,7 @@ name eve.net.bytes/generate
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:f1d28a2ab11f142a1ba9d3c6d1ec4977f8cab0184c2c7d9d223fb8a1ed8860d0 279
 module meta meta.wasm sha256:bee6a61f3abc1f98830c7e2e08701d5af49f716767e40db71fefb241059fd98c 916 kind=0
-module fn fn.wasm sha256:c49d23ded3ff085d82e105e40ab9fa8b3e418f5698ae65b2c2982508a5f78ff8 2247 kind=1 arity=66
+module fn fn.wasm sha256:08844e03870a942db431dcc6b0ee3adfc376a2f3f2c133d3a6e4441532277ed8 2603 kind=1 arity=66
 leaf meta 0 "eve.net.bytes/generate"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,21 +28,24 @@ leaf fn 2 "vs.core/num-ubyte"
 leaf fn 3 "vs.core/rt-store!"
 leaf fn 4 "vs.core/rt-acc-set"
 leaf fn 5 "aset"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn 11 "\x02:type"
-leaf fn 12 "\x02:eve/no-bin"
-leaf fn 13 "zipmap"
-leaf fn 14 "ex-info"
-leaf fn 15 "throw-error"
-leaf fn 16 "\x02:view-bytes"
-leaf fn 17 "vs.core/rt-get-door"
-leaf fn 18 "vs.core/prog--get--2"
-leaf fn 19 "vs.core/num-lt"
+leaf fn 6 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 10 "\x02:type"
+leaf fn 11 "\x02:eve/no-bin"
+leaf fn 12 "zipmap"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "\x02:view-bytes"
+leaf fn 16 "vs.core/rt-get-door"
+leaf fn 17 "vs.core/prog--get--2"
+leaf fn 18 "vs.core/num-lt"
 inline eve.encoding/make-bytes
 inline eve.net.bytes/fresh
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:fn [[:long] t1]]] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/generate" ["n" "f"] [1 :let "out" [2 :call "eve.encoding/make-bytes" [3 :var "n"]] [4 :any "op do"]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,18 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 9 2 20 vs.analyzer/ty-any?
+b0+201 2 2 3 5 49 cond
+b0+206 2 3 9 3 21
+b0+294 2 2 3 5 49 cond
+b0+299 2 4 9 4 23 vs.analyzer/ty-nil-or?
+b0+801 2 2 3 5 49 cond
+b0+803 2 4 24 4 75
+b0+805 2 4 35 4 54 vs.analyzer/ty-nil-or-other
+b0+925 2 4 55 4 74 vs.analyzer/ty-nil-or-other
+b0+1045 2 4 24 4 75
+b0+1049 2 2 3 5 49 cond
+b0+1050 2 5 15 5 48
+b0+1052 2 5 26 5 45 vs.analyzer/ty-nil-or-other
+b0+1172 2 5 15 5 48
+b0+1178 2 2 3 5 49 cond
+b0+1181 0 0 0 0 0

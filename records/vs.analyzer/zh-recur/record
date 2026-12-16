@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-recur
 source src/vs/analyzer.vs
 span sha256:49ff5619825c2f9be0b9f2b4102e63a9d2a6c7f54e93c44d1c3b6dd0e96cd126 465
-module fn fn.wasm sha256:f14b50ae52634436a21c4d2a35d7919a95780734c88b69316d983cdc8d7cb362 1631 kind=1
+module fn fn.wasm sha256:e8816c8da615491dddfe531f70c5e11f2ba2e1b490dcc70cdb3746d899dd17a4 1795 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -12,6 +12,14 @@ leaf fn 5 "vs.analyzer/zh-read-ok?"
 leaf fn 6 "vs.analyzer/zh-mentions?"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-double"
 inline vs.analyzer/zh-l
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 :long t5]] [:fn [[t0 [:or :nil t1] t2 t3 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t4]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+typed 0 any,any,any,long,any,any>any fn$t0
+typed 1 any,any,any,double,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-recur" ["x" "a" "j" "nb" "locals" "ns"] [1 :if [2 :any "no-axiom ="] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.analyzer/accumulator-1" [6 :any "no-axiom form-nth"]]]] [7 :if [8 :any "no-axiom <"] [9 :let "y" [10 :any "no-axiom form-nth"] [11 :let "y2" [12 :if [13 :any "no-axiom ="] [14 :call "vs.analyzer/zh-lin" [15 :var "y"] [16 :var "a"] [17 :var "locals"] [18 :var "ns"]] [19 :if [20 :any "no-axiom <"] [21 :if [22 :call "vs.analyzer/zh-read-ok?" [23 :var "y"] [24 :var "a"] [25 :var "locals"] [26 :var "ns"]] [27 :var "y"] [28 :const nil]] [29 :if [30 :call "vs.analyzer/zh-mentions?" [31 :var "y"] [32 :var "a"]] [33 :const nil] [34 :var "y"]]]] [35 :if [36 :any "no-axiom nil?"] [37 :const nil] [38 :recur [39 :any "no-axiom +"] [40 :call "vs.analyzer/reader-accum-push" [41 :var "acc"] [42 :var "y2"]]]]]] [43 :call "vs.analyzer/zh-l" [44 :var "acc"]]]] [45 :const nil]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

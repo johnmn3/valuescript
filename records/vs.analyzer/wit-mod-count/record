@@ -5,5 +5,9 @@ span sha256:ce4623e4f494d125be675c3e230e6bfa4152268c2732c63cbded44b2a5c592ce 98
 module fn fn.wasm sha256:7b56244070dee3c715a2caf7d88b0a1519b1b4b0bf4f4ca9585dc3ca9a21f7a0 403 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-wit-modules"
 leaf fn 1 "vs.analyzer-scope/nsmod-count"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/nsmod-count"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/wit-mod-count" ["ns"] [1 :call "vs.analyzer-scope/nsmod-count" [2 :call "vs.analyzer-scope/nsc-wit-modules" [3 :var "ns"]]]]
+cost none :callee 2
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

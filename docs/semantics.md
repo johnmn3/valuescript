@@ -8,8 +8,9 @@ program. Every rule here holds in every call shape: a direct call, a fn value, `
 Two models share the compiler, and an `ns` form selects between them. A **user namespace** — any namespace whose `ns`
 form carries no marker, whatever its name (`clojure.mylib`, `js.mylib`, `veil.app` included) — gets the Clojure model
 (UP1 A1 and A2, the operator's 2026-10-04 rulings): `count`, `subs`, `clojure.string/index-of` and `last-index-of` read
-chars, numbers are Clojure's tower (a ratio for `(/ 1 3)`, a long that overflows by throwing, `(= 1 1.0)` false,
-`(str 1.0)` "1.0", `(integer? 1.0)` false), the bit operations are 64-bit. A **language namespace** is one whose `ns`
+chars, numbers are Clojure's tower (a ratio for `(/ 1 3)`, `(= 1 1.0)` false, `(str 1.0)` "1.0", `(integer? 1.0)`
+false) with long arithmetic that wraps unless the program is compiled to throw ([Numbers](#numbers-the-wasm-instructions-answer-then-clojures)
+below), the bit operations are 64-bit. A **language namespace** is one whose `ns`
 form carries `{:vs/lang true}` in Clojure's attr-map position, after the name and the optional docstring —
 `(ns vs.core {:vs/lang true})`, `(ns veil.app "doc" {:vs/lang true} (:require …))`. It keeps the model the compiler, the
 toolchain, the editor, the Java and Clojure shims and the CLJS runtime's shims are written against: `count` and `subs`
@@ -75,8 +76,8 @@ lane D4 (2026-11-23, pair 9556c54e, JVM Clojure 1.12.0 beside it); u2_redef_test
 
 A float literal — a decimal point or an exponent — is a Double whatever its integral value: `1e20` and `100000000000000000000.0` read as
 the Double 1.0E20 (`(class 1e20)` is Double, `(println 1e20)` prints `1.0E20`), and an INTEGER literal past the long range is a BigInt
-(`100000000000000000000` is `100000000000000000000N`), the tower's next rung — "a long that overflows by throwing" above is arithmetic, not
-the reader. `vs -e '1e20'` threw IllegalArgumentException "Value out of range for long: 1.0E20" from the PRINTER (`scripts/eval-render.vs`
+(`100000000000000000000` is `100000000000000000000N`), the tower's next rung — what a long does past its range (Numbers, below) is
+arithmetic, not the reader. `vs -e '1e20'` threw IllegalArgumentException "Value out of range for long: 1.0E20" from the PRINTER (`scripts/eval-render.vs`
 called `long` on the double), never from the reader; fixed in round 6 (`test/eval-parity/probe-float-huge.sh`).
 
 A DECIMAL integer token past a long, without an N, was MEASURED (post-dec-bigint, the committed builder, JVM Clojure 1.12.0 the oracle) to read
@@ -182,6 +183,67 @@ A `deftype` field may carry a layout hint, `^:int32`, `^:float64`, `^:boolean` o
   that defines no fixed-layout type links none of it. `(class inst)` is C13's and unchanged.
 
 Pinned by `test/vs/fixed_layout_deftype_test.vs` (C11, C12; C13 is not implemented).
+
+## Numbers: the wasm instruction's answer, then Clojure's
+
+In a user namespace a number operation answers by one rule, in this order (type-system unit N; John, 2026-12-11):
+**where the operation is one WebAssembly instruction, the answer is that instruction's; where wasm has no answer, JVM
+Clojure 1.12's; where neither has one, ClojureScript's.** A wasm trap is not an answer, so where the instruction would
+trap (a division by zero, `quot` of `Long/MIN_VALUE` by -1) the answer is Clojure's. The rule holds in every call
+shape: a direct call, a fn value, `apply`, `reduce`, a typed loop and an untyped one.
+
+What the instruction answers, and where that differs from the JVM:
+
+| | form | answer | the JVM |
+| --- | --- | --- | --- |
+| D1 | `(+ Long/MAX_VALUE 1)` · `(- Long/MIN_VALUE 1)` · `(* 4294967296 4294967296)` · `(inc Long/MAX_VALUE)` · `(dec Long/MIN_VALUE)` · `(- Long/MIN_VALUE)` | `Long/MIN_VALUE` · `Long/MAX_VALUE` · 0 · MIN · MAX · MIN: `i64.add` `i64.sub` `i64.mul` wrap | ArithmeticException "long overflow" |
+| D2 | `(/ 1.0 0.0)` · `(/ 0.0 0.0)`, whatever holds the operands | `##Inf` · `##NaN`: `f64.div` | "Divide by zero" when the operands are boxed |
+| D3 | `(long 1e19)` · `(long ##NaN)` · `(long -1.9)` | `Long/MAX_VALUE` · 0 · -1: `i64.trunc_sat_f64_s` | IllegalArgumentException "Value out of range for long: 1.0E19" for the first |
+| D4 | `(int 2147483648)` · `(int 1e10)` | -2147483648 (`i32.wrap_i64`) · 2147483647 (`i32.trunc_sat_f64_s`) | ArithmeticException "integer overflow" |
+| D5 | `(short 40000)` · `(byte 200)` · `(short 15000000.5)` | -25536 · -56 · -7744: the low 16 or 8 bits, sign-extended; a Double truncates saturating first | IllegalArgumentException "Value out of range for short: 40000" … |
+| | `(min -0.0 0.0)` · `(max -0.0 0.0)` · `(max 1.0 ##NaN)` | -0.0 · 0.0 · `##NaN`: `f64.min` `f64.max` | 0.0 for the first with boxed operands |
+
+D4's cast is also the operand cast of `unchecked-add-int` … `unchecked-remainder-int` (`(unchecked-multiply-int
+0x1ffffffff 2)` is -2) and what `aset-int` stores; D5's is what `aset-short` and `aset-byte` store. An int PARAMETER
+of a library function (`subvec`, `drop` of a vector, `nth`) is no cast the program wrote, and keeps Clojure's refusal
+of a value past the range. `quot`, `rem`, the 64-bit bit operations (below), the compares and Double arithmetic are
+the instructions' answers and the JVM's alike. D6: a checked operation's message is "long overflow", the JVM's; the
+"integer overflow" an overflowing `+` raised before this rule is gone.
+
+Where wasm has no instruction, Clojure's answer: `(quot 1 0)`, `(rem 1 0)` and `(/ 1 0)` throw ArithmeticException
+"Divide by zero"; `(quot Long/MIN_VALUE -1)` is `Long/MIN_VALUE`; `(/ 1 3)` is the ratio 1/3 and `(/ 4 2)` the long 2;
+`+'` `-'` `*'` `inc'` `dec'` promote to a BigInt; `(= 1 1.0)` is false and `(== 1 1.0)` true; a BigInt, a ratio or a
+BigDecimal cast to a type it does not fit throws as Clojure's does. The checked functions throw in every program:
+`clojure.math/add-exact` `subtract-exact` `multiply-exact` `increment-exact` `decrement-exact` `negate-exact` and
+`Math/addExact` … `Math/negateExact` throw ArithmeticException "long overflow", `Math/toIntExact` "integer overflow".
+The `unchecked-*` functions wrap in every program.
+
+**The overflow mode.** D1 is a compile option: `--long-overflow wrap` (the default) or `--long-overflow throw`, on
+`vs run`, `vs eval`, `vs -e`, `vs compile`, `vs test` and `vs bench` (before the file; after the form for `-e`).
+Under `throw`, `+ - * inc dec` and unary minus on longs throw ArithmeticException "long overflow" past the range, as
+JVM Clojure does — in a direct call, through a fn value, `apply`, `reduce` and `swap!` alike. Nothing else in this
+section changes with the mode: the casts wrap and saturate, a division by zero throws, the checked functions throw,
+`unchecked-*` wrap.
+
+- **Its reach.** The mode is the compiled program's: its own namespaces and the libraries composed in front of it.
+  The language's own namespaces (`vs.…`) and the core the program links are compiled once, in the default mode, so
+  arithmetic inside a core function the program calls (`range`'s step, `count`'s sum) wraps in both modes.
+- **It is the command line's, and nothing else's.** Never an environment variable, and never the program's text: no
+  form, no ns metadata and no file can put itself in a mode. The front hands `throw` to the compiler as a word of its
+  command line (`ovfthrow`), read once before the first form, so one compile is in one mode from its first form to its
+  last. The form an early build read for this, `(--vs-long-overflow "throw")`, is a compile error that names the flag.
+- **Code compiled under one mode is never served under the other**: the mode is in the compile cache's key, the
+  library stream's, the records tree `vs run` keeps a program's definitions in, and in each record of a `throw`
+  compile (a line `overflow throw`).
+- **Asking.** `(vs.core/long-overflow-mode)` answers `:wrap` or `:throw`, the mode the calling program was compiled
+  under. A test reads it to pin both answers in one file.
+- **The other answer, by name.** A program compiled to wrap gets the throw from a checked function
+  (`clojure.math/add-exact`); a program compiled to throw gets the wrap from `unchecked-add`.
+
+`un_semantics_test.vs` holds the table under each mode and `un_mode_test.vs` the keys (`test/xfail/type-system/un/`
+until the pair that carries them lands, then `test/vs/`).
+
+A language namespace (marked `{:vs/lang true}`, above) keeps its own number model until the marker is removed.
 
 ## Bit operations
 

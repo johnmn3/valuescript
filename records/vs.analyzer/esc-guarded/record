@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/esc-guarded
+source src/vs/analyzer.vs
+span sha256:4d51075cfb74af026bb44612eec3cac9ee2bd1a9d876007e2c618ad01fb1e1c5 351
+module fn fn.wasm sha256:77a9e7b6a3b06bf4da5e56f86c966768f75819bd1aa375a5beff957934ad0535 1429 kind=1
+leaf fn 0 "vs.analyzer/esc-guard-heads"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "vs.analyzer/esc-trace-on"
+leaf fn 5 "values-equal"
+leaf fn 6 "VS_ESC_TRACE"
+leaf fn 7 "System/getenv"
+leaf fn 8 "1"
+leaf fn 9 "reset!"
+leaf fn 10 "inline guarded on "
+leaf fn 11 " var(s)"
+leaf fn 12 "str"
+leaf fn 13 "VS_ESC_TRACE "
+leaf fn 14 "println"
+leaf fn 15 "vs.analyzer/esc-guard-ixs"
+leaf fn 16 "vs.analyzer/esc-fallback"
+leaf fn 17 "vs.analyzer/esc-guard"
+inline vs.analyzer/esc-trace!
+inline vs.analyzer/esc-trace?
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/esc-guarded" ["form" "cur"] [1 :let "hs" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom <"] [5 :any "op do"] [6 :var "cur"]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

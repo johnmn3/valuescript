@@ -5,7 +5,7 @@ span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 192
 order 1000000
 module value value.wasm sha256:2b02dfd5db8cede7ee632d6cbb2052dc9ae3431a273d3cbdb72011310e95ea91 516 kind=2
 module meta meta.wasm sha256:6a411dbe6da8ea504ee89d124d3a1be70ef175990a9a665b6687a4f5a1871436 694 kind=0
-module fn fn.wasm sha256:acf0576644f3cbe43b90c23ac660ea47c8695297e616fbb1bff5223619cf0b4b 1714 kind=1 arity=67
+module fn fn.wasm sha256:b83a82e149f7a45609909630d2221f5b4c42cd2814b2e564771ca632caeaa5ce 1722 kind=1 arity=67
 leaf value 0 "eve.map/make-hash-map"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -30,5 +30,9 @@ leaf fn 4 "\x02:vs-lay-184380227"
 leaf fn 5 "vs.core/rt-struct-alloc-t"
 leaf fn 6 "vs.core/rt-struct-set-mut"
 leaf fn 7 "vs.core/num-long"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/make-hash-map" ["sio" "cnt" "root-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["cnt'1" [3 :any "no-axiom vs.core/num-long"]] ["root-off'1" [4 :any "no-axiom vs.core/num-long"]]] [5 :let "hdr" [6 :call "eve.map/write-map-header!" [7 :var "sio'1"] [8 :var "cnt'1"] [9 :var "root-off'1"]] [10 :call "eve.map/EveHashMap--vs-new" [11 :var "sio'1"] [12 :var "hdr"]]]]]
+cost none :any 3
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

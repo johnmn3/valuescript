@@ -18,6 +18,11 @@ reader-symbol?
 reset!
 vs.analyzer/esc-even?
 vs.analyzer/esc-fresh
+vs.analyzer/esc-guard-heads
+vs.analyzer/esc-guard-ixs
+vs.analyzer/esc-guard-note!
+vs.analyzer/esc-guarded
+vs.analyzer/esc-inl-heads
 vs.analyzer/esc-inline
 vs.analyzer/esc-l
 vs.analyzer/esc-simple?

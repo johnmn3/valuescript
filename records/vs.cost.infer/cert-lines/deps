@@ -1,0 +1,11 @@
+<
+=
+count
+dec
+subs
+vs.cost.infer/s-blank?
+vs.cost.infer/s-split
+vs.cost.infer/v-map
+vs.cost.infer/v-remove
+vs.macros/and-core
+vs.macros/defn-core

@@ -3,7 +3,7 @@ name eve.deftype.registry/compute-layout
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:ca5606ffedc51c03bf4dcc6e17f7f7bcbbb4cfca1f3847f2ca5acc5ae408da84 1148
 module meta meta.wasm sha256:f4347c9f8bd29545cc3847f00f3f973493296dac2ce1b25170011a5b7bbe6a27 995 kind=0
-module fn fn.wasm sha256:433b3a85206fae218521f786457a5f48030c05cef474f2e293903e7e1f6cec15 6227 kind=1 arity=65
+module fn fn.wasm sha256:7fe45d46389ed8628aec5c1ea5bf48b0f0706c3bfcbdb90af46768c44930a09b 6235 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,5 +56,9 @@ leaf fn 31 "\x02:offset"
 leaf fn 32 "\x02:size"
 leaf fn 33 "assoc"
 inline eve.deftype.registry/field-size
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get [:or :nil t1] [:key :type-class] t2] [:Get [:or :nil t1] [:key :type-hint] t3] [:Join t0 [:seq t1] t4] [:Join t4 [:seq t1] t5] [:Seqable t5 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype.registry/compute-layout" ["parsed-fields"] [1 :loop [["fields" [2 :var "parsed-fields"]] ["offset" [3 :const 4]] ["result" [4 :any "no-axiom clojure.core/transient"]]] [5 :if [6 :any "no-axiom empty?"] [7 :let "result'1" [8 :any "no-axiom clojure.core/persistent!"] [9 :any "no-axiom vs.core/rt-kvmap-own"]] [10 :if [11 :any "no-axiom clojure.core/identical?"] [12 :recur [13 :any "no-axiom rest"] [14 :var "offset"] [15 :let "t__tdf1080195463_1" [16 :var "result"] [17 :let "x__tdf1080195463_1" [18 :any "no-axiom first"] [19 :let "r__tdf1080195463_1" [20 :any "no-axiom vs.core/rt-conj-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :var "r__tdf1080195463_1"] [24 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [25 :let "f" [26 :any "no-axiom first"] [27 :let "sz" [28 :if [29 :any "no-axiom clojure.core/identical?"] [30 :const 4] [31 :call "eve.deftype.registry/field-size" [32 :let "r__gdf1080195463_3" [33 :any "no-axiom vs.core/rt-get-door"] [34 :if [35 :any "no-axiom vs.core/rt-same?"] [36 :any "no-axiom vs.core/prog--get--2"] [37 :var "r__gdf1080195463_3"]]]]] [38 :let "aligned-offset" [39 :if [40 :any "no-axiom clojure.core/identical?"] [41 :let "r" [42 :any "no-axiom vs.core/num-mod"] [43 :if [44 :any "no-axiom vs.core/num-zero?"] [45 :var "offset"] [46 :op "+" ["raw" "raw"] [47 :var "offset"] [48 :op "-" ["raw" "raw"] [49 :const 8] [50 :var "r"]]]]] [51 :var "offset"]] [52 :recur [53 :any "no-axiom rest"] [54 :op "+" ["raw" "raw"] [55 :var "aligned-offset"] [56 :var "sz"]] [57 :let "t__tdf1080195463_5" [58 :var "result"] [59 :let "x__tdf1080195463_5" [60 :any "no-axiom assoc"] [61 :let "r__tdf1080195463_5" [62 :any "no-axiom vs.core/rt-conj-door"] [63 :if [64 :any "no-axiom vs.core/rt-same?"] [65 :var "r__tdf1080195463_5"] [66 :any "no-axiom vs.core/prog--conj!--2"]]]]]]]]]]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

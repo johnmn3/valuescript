@@ -5,7 +5,7 @@ span sha256:007279409f61f31b33f45aee9e8628458244a840d1162c2bedf46e4e14745deb 476
 module meta meta.wasm sha256:8d7f2a8233c0c69b2445749355b73ba0a69f8adc124c69f1f4787dbb1f120cfe 869 kind=0
 module value value.wasm sha256:a97504731a83c42058fa7ae395f7dfc1d98a2be34a63d31345a3b9bb0907c297 507 kind=2
 module meta.1 meta.1.wasm sha256:8ec82fd755597cc80608a60a30ceb75c154b206c7ae4558c9a037e4866c66e61 676 kind=0
-module fn fn.wasm sha256:3e39eed82c05b5f5f37ace24763dbb32c19769006f5677c461378f7be64b8f70 5441 kind=1 arity=66
+module fn fn.wasm sha256:1688ba035660e43a25c20f72ef9efee95e4afe5e113d9ec8b5102461bba12ac5 7030 kind=1 arity=66
 leaf meta 0 "eve.bin/bin="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,15 +66,18 @@ leaf fn 20 "binary-ubyte"
 leaf fn 21 "vs.core/num-double"
 leaf fn 22 "aget"
 leaf fn 23 "vs.core/num-bnot"
-leaf fn 24 "vs.core/num-inc"
-leaf fn 25 "boolean"
-leaf fn 26 "vs.core/num-ge"
-leaf fn 27 "\x02:sio"
-leaf fn 28 "\x02:blk"
-leaf fn 29 "eve.deftype-proto.alloc/node-u8"
+leaf fn 24 "boolean"
+leaf fn 25 "\x02:sio"
+leaf fn 26 "\x02:blk"
+leaf fn 27 "eve.deftype-proto.alloc/node-u8"
+leaf fn 28 "vs.core/num-ge"
 inline eve.bin/bin?
 inline eve.bin/run-u8
 inline eve.flat-io/bytes=
 inline eve.flat-io/chunk-bytes
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "boolean"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/bin=" ["a" "o"] [1 :let "and__0" [2 :call "eve.bin/bin?" [3 :var "o"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom =="] [8 :if [9 :var "and__1"] [10 :let "ca" [11 :any "no-axiom vs.core/rt-field"] [12 :let "co" [13 :any "no-axiom vs.core/rt-field"] [14 :let "n" [15 :any "no-axiom vs.core/rt-field"] [16 :if [17 :let "and__0'1" [18 :any "no-axiom some?"] [19 :if [20 :var "and__0'1"] [21 :any "no-axiom some?"] [22 :var "and__0'1"]]] [23 :any "no-axiom boolean"] [24 :loop [["i" [25 :const 0]]] [26 :if [27 :any "no-axiom vs.core/num-ge"] [28 :const :other] [29 :if [30 :any "no-axiom =="] [31 :recur [32 :op "inc" ["raw"] [33 :var "i"]]] [34 :const :other]]]]]]]] [35 :var "and__1"]]] [36 :var "and__0"]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

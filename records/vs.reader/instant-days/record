@@ -2,7 +2,15 @@ vs-record 1
 name vs.reader/instant-days
 source src/vs/reader.vs
 span sha256:994cb30bae40b4b8655fcdc802f3dfa804f8118454ade778a91531e3fe179fe0 498
-module fn fn.wasm sha256:f64cc99dd2b198c6e7d180e23096b1a4dd705a74321b56caac524533edd37e90 1149 kind=1
+module fn fn.wasm sha256:d5c0aca09a7371efdc2b49c6ba61198f32999d9354b4da2e2fd10720cc394060 1372 kind=1
 leaf fn 0 "vs.reader/instant-divide"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add :long t4 t5] [:Arith :add :long t6 t7] [:Arith :add t1 :long t15] [:Arith :add t10 :long t11] [:Arith :add t12 :long t13] [:Arith :add t14 t5 t6] [:Arith :add t8 :long t9] [:Arith :mul :long t16 t10] [:Arith :mul t17 :long t12] [:Arith :sub :long t11 t20] [:Arith :sub :long t17 t19] [:Arith :sub :long t9 t18] [:Arith :sub t0 :long t23] [:Arith :sub t1 :long t24] [:Arith :sub t11 :long t22] [:Arith :sub t13 :long t14] [:Arith :sub t17 :long t21] [:Arith :sub t2 :long t4] [:Arith :sub t7 :long t3] [:Arith :sub t9 :long t17] [:Join t18 t9 :long] [:Join t19 t17 :long] [:Join t20 t11 :long] [:Join t23 t0 t8] [:Join t24 t15 t16]] [:fn [[t0 t1 t2] t3]]]
+typed 0 long,long,long>long fn$t0
+typed 1 double,double,double>double fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/instant-days" ["year" "month" "day"] [1 :let "y" [2 :any "no-axiom +"] [3 :let "era" [4 :call "vs.reader/instant-divide" [5 :var "y"] [6 :const 400]] [7 :let "yoe" [8 :any "no-axiom -"] [9 :let "mp" [10 :if [11 :any "no-axiom >"] [12 :any "no-axiom -"] [13 :any "no-axiom +"]] [14 :let "doy" [15 :any "no-axiom +"] [16 :let "doe" [17 :any "no-axiom +"] [18 :any "no-axiom -"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

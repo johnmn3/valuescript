@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cvw-recur
 source src/vs/analyzer.vs
 span sha256:73ec217e74e3c7b256109f421423e29a9e206ec41e6b9f80dcec17b9fc58f073 670
-module fn fn.wasm sha256:f0c477eb2679b998c4bac2c7649d23efdbecdd02736b834345e7b060daf334fe 2343 kind=1
+module fn fn.wasm sha256:836214354c9348b92fc4d7dee6a5e4a1506c201b90cf020ec0b3b5a49d3e54ad 2501 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -11,6 +11,14 @@ leaf fn 4 "vs.analyzer/reader-accum-new"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/make-list"
 leaf fn 7 "vs.analyzer/accumulator-1"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-double"
 inline vs.analyzer/cvw-elem
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t5]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+typed 0 any,long,any,any,any>any fn$t0
+typed 1 any,double,any,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/cvw-recur" ["x" "q" "nb" "sh" "ns"] [1 :if [2 :any "no-axiom ="] [3 :let "g" [4 :any "no-axiom form-nth"] [5 :let "s2" [6 :call "vs.analyzer/cvw-same" [7 :var "g"] [8 :var "sh"] [9 :var "ns"]] [10 :if [11 :any "no-axiom nil?"] [12 :const nil] [13 :let "w" [14 :any "no-axiom js-nth"] [15 :let "n" [16 :any "no-axiom form-count"] [17 :call "vs.analyzer/accumulator-1" [18 :call "vs.analyzer/make-list" [19 :loop [["i" [20 :const 0]] ["a" [21 :call "vs.analyzer/reader-accum-new"]]] [22 :if [23 :any "no-axiom <"] [24 :recur [25 :any "no-axiom +"] [26 :if [27 :any "no-axiom ="] [28 :loop [["e" [29 :const 0]] ["a2" [30 :var "a"]]] [31 :if [32 :any "no-axiom <"] [33 :recur [34 :any "no-axiom +"] [35 :call "vs.analyzer/reader-accum-push" [36 :var "a2"] [37 :call "vs.analyzer/cvw-elem" [38 :var "g"] [39 :var "s2"] [40 :var "e"]]]] [41 :var "a2"]]] [42 :call "vs.analyzer/reader-accum-push" [43 :var "a"] [44 :any "no-axiom form-nth"]]]] [45 :var "a"]]]]]]]]]] [46 :const nil]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

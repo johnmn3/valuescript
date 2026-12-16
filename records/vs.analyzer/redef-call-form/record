@@ -13,5 +13,9 @@ leaf fn 6 "vs.analyzer/make-list"
 leaf fn 7 "vs.analyzer/accumulator-1"
 leaf fn 8 "vs.analyzer/form-slice"
 leaf fn 9 "vs.analyzer/__vs-jsConcat"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/redef-call-form" ["head" "form"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/__vs-jsConcat" [3 :call "vs.analyzer/accumulator-1" [4 :call "vs.analyzer/make-list" [5 :call "vs.analyzer/accumulator-2" [6 :call "vs.reader-host/sym" [7 :const :other] [8 :const :other]] [9 :call "vs.analyzer/make-list" [10 :call "vs.analyzer/accumulator-2" [11 :call "vs.analyzer/reader-symbol" [12 :const :other]] [13 :var "head"]]]]]] [14 :call "vs.analyzer/form-slice" [15 :var "form"] [16 :const 1]]]]]
+cost none :callee 6
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

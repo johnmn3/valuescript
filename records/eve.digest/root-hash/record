@@ -3,7 +3,7 @@ name eve.digest/root-hash
 source vendor/eve/src/eve/digest.cljc
 span sha256:57871f2f7b309269e905847f8cfb4dde8d9260c86ae1f62aa9d6fcab730cf30a 683
 module meta meta.wasm sha256:fb066bd13c0a448a60d607ae1555f04a53b89e4dd092305285f319be1485c27c 1144 kind=0
-module fn fn.wasm sha256:73136a11d15ba80254a7b5bcc5ebb05b9af7347b06e9f161bb6ab3af528c13fa 14831 kind=1 arity=67
+module fn fn.wasm sha256:e870b6bc24555ff313a3995fa47f98ce3986416babccbeb4a0e9e6404ee266c5 12882 kind=1 arity=67
 leaf meta 0 "eve.digest/root-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,21 +30,24 @@ leaf fn 3 "eve.digest/F_FLAGS"
 leaf fn 4 "number?"
 leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-mul"
+leaf fn 7 "mmap/i32"
 leaf fn 8 "vs.core/num-add"
-leaf fn 9 "mmap/i32"
-leaf fn 10 "mmap/load-i32"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 12 "eve.digest/F_HASHWORD"
-leaf fn 13 "identity"
-leaf fn 14 "eve.digest/ensure-block!"
-leaf fn 15 "clo-53508fdfe551248f"
-leaf fn 16 "vs.core/num-uint"
-leaf fn 17 "mmap/cas-i32!"
-leaf fn 18 "eve.deftype-proto.alloc/-sio-cas-i32!"
-leaf fn 19 "=="
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "eve.digest/F_HASHWORD"
+leaf fn 12 "identity"
+leaf fn 13 "eve.digest/ensure-block!"
+leaf fn 14 "clo-53508fdfe551248f"
+leaf fn 15 "vs.core/num-uint"
+leaf fn 16 "mmap/cas-i32!"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf fn 18 "=="
 inline eve.digest/latch!
 inline eve.digest/latched?
 inline eve.slab-io/read-i32
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 [:fn [[] t2]]] [:any [:no-summary "mmap/load-i32"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.digest/root-hash" ["sio" "hdr" "compute"] [1 :let "blk" [2 :call "eve.digest/cache-block" [3 :var "sio"] [4 :var "hdr"]] [5 :if [6 :let "and__0" [7 :var "blk"] [8 :if [9 :var "and__0"] [10 :call "eve.digest/latched?" [11 :var "sio"] [12 :var "blk"] [13 :any "op var"]] [14 :var "and__0"]]] [15 :call "eve.slab-io/read-i32" [16 :var "sio"] [17 :var "blk"] [18 :any "op var"]] [19 :let "h" [20 :any "op call"] [21 :any "op do"]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

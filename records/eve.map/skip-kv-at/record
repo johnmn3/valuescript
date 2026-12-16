@@ -3,7 +3,7 @@ name eve.map/skip-kv-at
 source vendor/eve/src/eve/map.cljc
 span sha256:7f53b716d5916f295792c8770a8809681455dc6c9064cf44594a862c28483864 284
 module meta meta.wasm sha256:46aef78e9b5da66332cff66a337432d575837ee3a47e3ccbf3ea0315a21c9c38 1047 kind=0
-module fn fn.wasm sha256:2e48364492a7e0e89dd7eaac08fec153d24341eb49994c723e56f05c08f9f264 1696 kind=1 arity=67
+module fn fn.wasm sha256:7e78a11ba1cfe5e5894ecb7f2742ca027cae941ecf010287411ea76144cda299 1704 kind=1 arity=67
 leaf meta 0 "eve.map/skip-kv-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,5 +31,9 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.deftype-proto.alloc/node-i32"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-long"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:arity "vs.core/num-add" 3]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/skip-kv-at" ["sio" "node-off" "pos"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :any "no-axiom vs.core/num-long"]] ["pos'1" [4 :any "no-axiom vs.core/num-long"]]] [5 :let "key-len" [6 :call "eve.deftype-proto.alloc/node-i32" [7 :var "sio'1"] [8 :var "node-off'1"] [9 :var "pos'1"]] [10 :let "val-off" [11 :op "+" ["raw" "raw" "raw"] [12 :var "pos'1"] [13 :const 4] [14 :var "key-len"]] [15 :let "val-len" [16 :call "eve.deftype-proto.alloc/node-i32" [17 :var "sio'1"] [18 :var "node-off'1"] [19 :var "val-off"]] [20 :op "+" ["raw" "raw" "raw"] [21 :var "val-off"] [22 :const 4] [23 :var "val-len"]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,7 +3,7 @@ name eve.flat.chunk/write-symtab!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ce3234e9d12db84591c08ab67a3e24058c77a1609743b287819e4ed6ac6f4f8d 700
 module meta meta.wasm sha256:e49debeff875c7bbb552df23683346a70bbccabeae135ff6710bf720082ccf2a 837 kind=0
-module fn fn.wasm sha256:4de518419c9d99fe5557655f39467ad6a928e9f698ec24e0dd62a3ec177690c2 11182 kind=1 arity=67
+module fn fn.wasm sha256:20870b86d37b1a5f9b5323cdfefbeb6935358406b6b5b76004f539bfbf246572 10910 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-symtab!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,39 +29,42 @@ leaf fn 3 "vs.core/rt-count-raw"
 leaf fn 4 "vs.core/char-count"
 leaf fn 5 "\x02:p"
 leaf fn 6 "deref"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "\x02:width"
-leaf fn 10 "=="
-leaf fn 11 "eve.flat-io/buf-u16"
-leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "vs.core/rt-reset-door"
-leaf fn 15 "vs.core/prog--reset!--2"
-leaf fn 16 "vs.core/num-sub"
-leaf fn 17 "vs.core/num-bnot"
-leaf fn 18 "vs.core/rt-nth-door"
-leaf fn 19 "vs.core/prog--nth--2"
-leaf fn 20 "eve.flat.chunk/scalar-body"
-leaf fn 21 "alength"
-leaf fn 22 "vs.core/num-ulong"
-leaf fn 23 "\x02:b"
-leaf fn 24 "vs.core/num-gt"
-leaf fn 25 "vs.core/num-max"
-leaf fn 26 "byte-array"
-leaf fn 27 "vs.core/rt-scope-open-mark"
-leaf fn 28 "vs.core/num-lt"
-leaf fn 29 "vs.core/num-double"
-leaf fn 30 "aget"
-leaf fn 31 "aset"
-leaf fn 32 "vs.core/rt-drop-own"
-leaf fn 33 "binary?"
-leaf fn 34 "binary-ubyte"
-leaf fn 35 "vs.core/num-ubyte"
+leaf fn 7 "\x02:width"
+leaf fn 8 "=="
+leaf fn 9 "eve.flat-io/buf-u16"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/rt-reset-door"
+leaf fn 13 "vs.core/prog--reset!--2"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "vs.core/rt-nth-door"
+leaf fn 17 "vs.core/prog--nth--2"
+leaf fn 18 "eve.flat.chunk/scalar-body"
+leaf fn 19 "alength"
+leaf fn 20 "vs.core/num-ulong"
+leaf fn 21 "\x02:b"
+leaf fn 22 "vs.core/num-gt"
+leaf fn 23 "vs.core/num-mul"
+leaf fn 24 "vs.core/num-max"
+leaf fn 25 "byte-array"
+leaf fn 26 "vs.core/rt-scope-open-mark"
+leaf fn 27 "vs.core/num-double"
+leaf fn 28 "aget"
+leaf fn 29 "aset"
+leaf fn 30 "vs.core/num-lt"
+leaf fn 31 "vs.core/rt-drop-own"
+leaf fn 32 "binary?"
+leaf fn 33 "binary-ubyte"
+leaf fn 34 "vs.core/num-ubyte"
 inline eve.flat-io/buf-bytes
 inline eve.flat-io/buf-off
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-seek
 inline eve.flat.chunk/byte-len
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51] [[:Arith :add t3 :long :long] [:Arith :add t3 [:any [:no-summary "vs.core/num-ulong"]] t7] [:Arith :add t4 t5 t6] [:Arith :max t7 :long t8] [:Arith :mul :long t2 t5] [:Arith :sub t11 t10 :long] [:Arith :sub t9 t10 :long] [:Counted t12] [:Get t0 [:key :b] [:atom t13]] [:Get t0 [:key :b] [:atom t14]] [:Get t0 [:key :b] [:atom t15]] [:Get t0 [:key :b] [:atom t16]] [:Get t0 [:key :b] [:atom t17]] [:Get t0 [:key :b] [:atom t18]] [:Get t0 [:key :b] [:atom t19]] [:Get t0 [:key :b] [:atom t20]] [:Get t0 [:key :b] [:atom t21]] [:Get t0 [:key :b] [:atom t22]] [:Get t0 [:key :b] [:atom t23]] [:Get t0 [:key :b] [:atom t24]] [:Get t0 [:key :b] [:atom t25]] [:Get t0 [:key :b] [:atom t26]] [:Get t0 [:key :b] [:atom t27]] [:Get t0 [:key :b] [:atom t28]] [:Get t0 [:key :b] [:atom t29]] [:Get t0 [:key :b] [:atom t30]] [:Get t0 [:key :b] [:atom t31]] [:Get t0 [:key :b] [:atom t32]] [:Get t0 [:key :b] [:atom t33]] [:Get t0 [:key :b] [:atom t34]] [:Get t0 [:key :b] [:atom t35]] [:Get t0 [:key :b] [:atom t36]] [:Get t0 [:key :b] [:atom t37]] [:Get t0 [:key :b] [:atom t38]] [:Get t0 [:key :b] [:atom t39]] [:Get t0 [:key :b] [:atom t40]] [:Get t0 [:key :b] [:atom t41]] [:Get t0 [:key :b] [:atom t42]] [:Get t0 [:key :b] [:atom t43]] [:Get t0 [:key :b] [:atom t44]] [:Get t0 [:key :b] [:atom t45]] [:Get t0 [:key :b] [:atom t46]] [:Get t0 [:key :b] [:atom t47]] [:Get t0 [:key :b] [:atom t48]] [:Get t0 [:key :b] [:atom t49]] [:Get t0 [:key :b] [:atom t50]] [:Get t0 [:key :p] [:atom :long]] [:Get t0 [:key :p] [:atom t10]] [:Get t0 [:key :p] [:atom t11]] [:Get t0 [:key :p] [:atom t3]] [:Get t0 [:key :p] [:atom t4]] [:Get t0 [:key :p] [:atom t9]] [:Get t0 [:key :width] t51] [:Get t1 [:key :syms] t12]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/write-symtab!" ["w" "cx" "width"] [1 :let "syms" [2 :let "r__gdf951178477_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf951178477_0"]]] [8 :let "n" [9 :any "count-receiver"] [10 :let "start" [11 :call "eve.flat-io/buf-pos" [12 :var "w"]] [13 :any "op do"]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

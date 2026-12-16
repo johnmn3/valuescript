@@ -58,7 +58,13 @@ are under `docs/metering/`:
 The module instance is extended with:
 
 - **`meter_left`**, a 64-bit integer: the budget not yet charged.
-  - The injector realizes it as a mutable `i64` global, exported, so a host can set it before a call and read it after.
+  - How it is held is the injector's. `vs.toolchain.meter/1` (`src/vs/toolchain/meter.vs`, 2026-12-14) holds it once a
+    thread, not once a module: a linked image gives a host no handle on one module's global, so the word is kernel.wasm's
+    `ThreadUnsafe_THW_METER`, which holds what is spent below 2^63−1 (meter_left = 2^63−1 − the word, so a thread no
+    host gave a budget never exhausts). A metered block's charge is `i32.const <fee> · call k.mc · drop`; the host sets
+    and reads the budget with `vs.core/rt-meter-set!` and `rt-meter-left` (`program_runtime.vs` THE METER). Every
+    metered module a thread runs charges that one budget, which is what one instance a thread means for a linked image
+    (type-system U7 §7 Q1).
   - Its initial value is the run's budget, a parameter of the run, not of σ.
 - **`stack_height`** and **`stack_limit`**, 32-bit integers: the logical stack in use and its ceiling, in bytes.
   - `stack_height` is 0 before the instance's first entry.

@@ -57,8 +57,11 @@
   (testing "a non-number in the middle is the language's error"
     (is (thrown? Exception (sum (vec (concat (range 5) [:a] (range 5 10))))))
     (is (thrown? Exception (sum-inc (vec (concat (range 5) [nil] (range 5 10)))))))
-  (testing "a sum past Long/MAX_VALUE throws as the serial reduce; a partial past 2^62 answers the serial value"
-    (is (thrown? Exception (sum (assoc (vec (repeat 100 0)) 50 9223372036854775807 51 1))))
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): the sum wraps, the wasm
+  ;; instruction's answer, and throws "long overflow" only under --long-overflow throw. Before: an exception always
+  (testing "a sum past Long/MAX_VALUE answers as the serial reduce (wrapped, or the throw under :throw); a partial past 2^62 answers the serial value"
+    (is (= (if (= :throw (vs.core/long-overflow-mode)) "long overflow" -9223372036854775808)
+           (try (sum (assoc (vec (repeat 100 0)) 50 9223372036854775807 51 1)) (catch ArithmeticException e (ex-message e)))))
     (is (= 9223372036854775800 (sum (assoc (vec (repeat 100 0)) 10 -10 60 9223372036854775800 90 10))))))
 
 ;; ── THE RERUN'S LOOP IS FOR WHAT F1 WALKS BY INDEX (perf-C 2026-12-01; core.vs prog-h-c9-loop-src?) ────────────────────

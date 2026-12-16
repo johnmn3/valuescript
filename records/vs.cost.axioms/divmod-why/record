@@ -3,19 +3,10 @@ name vs.cost.axioms/divmod-why
 source src/vs/cost/axioms.vs
 span sha256:342fb086a20a767cdc014f8142fa777536a2b0908cb3add27b6a5d9e614420a9 141
 module value value.wasm sha256:48f6073480d973f8cbeb357a3e0aedfbab0efca1693807b7b29298bb752e8c5c 429 kind=2
-module meta meta.wasm sha256:ac5a9568e5961fbe15d8f3092f1b2b333c86b035a285e1f78cd5f6243b48960a 623 kind=0
 leaf value 0 "src/vs/wasm/backend.vs:1621 d-rung-divmod: i64 division on two in-flight longs; a zero divisor does not return"
-leaf meta 0 "vs.cost.axioms/divmod-why"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.axioms"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01divmod-why"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :string
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.axioms/divmod-why" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

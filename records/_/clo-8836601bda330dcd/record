@@ -2,7 +2,7 @@ vs-record 1
 name clo-8836601bda330dcd
 source vendor/eve/src/eve/vec.cljc
 span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
-module clo-8836601bda330dcd clo-8836601bda330dcd.wasm sha256:f7b5a3944166f1df1efe31381d89e4c3af6cf729a845e769acb08412220132d4 1887 kind=1 cid=clo-8836601bda330dcd capc=0 argc=3 arity=67
+module clo-8836601bda330dcd clo-8836601bda330dcd.wasm sha256:f82264131363181c1aa3dfb92bb4b332bcfaf92fd9b44f36cde87cafe54ccb29 1736 kind=1 cid=clo-8836601bda330dcd capc=0 argc=3 arity=67
 leaf clo-8836601bda330dcd 0 "\x02:sio__"
 leaf clo-8836601bda330dcd 1 "vs.core/prog-h-raw-get"
 leaf clo-8836601bda330dcd 2 "\x02:offset__"
@@ -11,7 +11,6 @@ leaf clo-8836601bda330dcd 4 "vs.core/rt-lng-bits"
 leaf clo-8836601bda330dcd 5 "vs.core/num-ge"
 leaf clo-8836601bda330dcd 6 "reduced?"
 leaf clo-8836601bda330dcd 7 "unreduced"
-leaf clo-8836601bda330dcd 8 "vs.core/num-inc"
-leaf clo-8836601bda330dcd 9 "eve.vec/nth-impl"
+leaf clo-8836601bda330dcd 8 "eve.vec/nth-impl"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

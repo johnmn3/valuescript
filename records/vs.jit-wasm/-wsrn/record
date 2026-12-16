@@ -4,5 +4,9 @@ source src/vs/jit_wasm.vs
 span sha256:359e941fbce7340a3e5905364b00eac3a8dfe901ea8340da613a41421da2fe63 47
 module fn fn.wasm sha256:544fda9154c4614b87d8ef1ca81f0c81e9b9f0a12f87ee09bdf5ced9c58dd363 363 kind=1
 leaf fn 0 "vs.jit-wasm/-u5-symref-name-slab"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/-wsrn" ["node"] [1 :call "vs.jit-wasm/-u5-symref-name-slab" [2 :var "node"]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

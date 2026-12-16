@@ -16,5 +16,9 @@ inline vs.macros/-agg-defs-index
 inline vs.macros/-agg-in-strs?
 inline vs.macros/-agg-local?
 inline vs.macros/-kw
+type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-agg-splice-free-ok?" ["nm" "sc"] [1 :if [2 :call "vs.macros/-agg-local?" [3 :call "vs.macros/-fnth" [4 :var "sc"] [5 :const 0]] [6 :var "nm"]] [7 :const :other] [8 :if [9 :call "vs.macros/-agg-in-strs?" [10 :call "vs.macros/-fnth" [11 :var "sc"] [12 :const 4]] [13 :var "nm"]] [14 :const :other] [15 :if [16 :call "vs.macros/-agg-shifted?" [17 :call "vs.macros/-fnth" [18 :var "sc"] [19 :const 6]] [20 :call "vs.macros/-fnth" [21 :var "sc"] [22 :const 2]] [23 :var "nm"] [24 :call "vs.macros/-fnth" [25 :var "sc"] [26 :const 3]]] [27 :const :other] [28 :let "defs" [29 :call "vs.macros/-fnth" [30 :var "sc"] [31 :const 1]] [32 :let "j" [33 :call "vs.macros/-agg-defs-index" [34 :var "defs"] [35 :any "no-axiom str"]] [36 :if [37 :any "no-axiom <"] [38 :const :other] [39 :if [40 :any "no-axiom >"] [41 :const :other] [42 :let "fl" [43 :call "vs.macros/-fnth" [44 :call "vs.macros/-fnth" [45 :var "defs"] [46 :var "j"]] [47 :const 2]] [48 :if [49 :call "vs.macros/-agg-flags-has?" [50 :var "fl"] [51 :call "vs.macros/-kw" [52 :const :other]]] [53 :const :other] [54 :any "no-axiom not"]]]]]]]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

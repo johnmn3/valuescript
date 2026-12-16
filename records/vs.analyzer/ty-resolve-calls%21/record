@@ -1,70 +1,22 @@
 vs-record 1
 name vs.analyzer/ty-resolve-calls!
 source src/vs/analyzer.vs
-span sha256:e1b21a0ce27fd3849f250299e154e61b6fc2cb1c3a6a6057c332e6f26a8fe1eb 1553
-module fn fn.wasm sha256:4dea51ab5d2db1f6a0e40bf3fd097a331ee1121ab143796420febe5e861f59c4 5300 kind=1
-module clo-d0c8b5c8ff3b289f clo-d0c8b5c8ff3b289f.wasm sha256:d4b71ba42ab4dbfda985e6906c962d3ce3eec54aa5aa8f523adff8e682e92ec1 477 kind=1 cid=clo-d0c8b5c8ff3b289f capc=0 argc=2
-module clo-efd45f3565a4448b clo-efd45f3565a4448b.wasm sha256:fe28f3327998870149e2c51b43929f34ed0001988ed911c3846c8a9d14178f49 477 kind=1 cid=clo-efd45f3565a4448b capc=0 argc=2
-module clo-ce74bba450c43810 clo-ce74bba450c43810.wasm sha256:674ef97968f125a970f99bbcf6c89c75ef8c39ac20c4b89bcbae83d845e4e13d 375 kind=1 cid=clo-ce74bba450c43810 capc=0 argc=2
-leaf fn 0 "vs.analyzer/ty-preds"
+span sha256:eb519fa1957ca0304fff7a28157d8d30ff1639858956818fe7c3df18dde69b1e 193
+module fn fn.wasm sha256:8a645f392c451be579af85e9498542e22b770af4275fd628c86c9fda0a6105cc 869 kind=1
+leaf fn 0 "vs.analyzer/ty-exact-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "clo-d0c8b5c8ff3b289f"
-leaf fn 4 "reduce"
-leaf fn 5 "count"
-leaf fn 6 "less-than"
-leaf fn 7 "clo-efd45f3565a4448b"
-leaf fn 8 "reset!"
-leaf fn 9 "vs.core/rt-kvec?"
-leaf fn 10 "seq"
-leaf fn 11 "first"
-leaf fn 12 "nth"
-leaf fn 13 "get"
-leaf fn 14 "vs.analyzer/ty-env"
-leaf fn 15 "some?"
-leaf fn 16 "vs.analyzer/ty-apply-fn!"
-leaf fn 17 "vs.analyzer/ty-unify!"
-leaf fn 18 "\x02:dyn"
-leaf fn 19 ":dynamic"
-leaf fn 20 "vs.core/rt-vec-lit"
-leaf fn 21 ":any"
-leaf fn 22 "\x02:text"
-leaf fn 23 "vs.analyzer/ty-term-cache"
-leaf fn 24 "vs.analyzer/ty-read"
-leaf fn 25 "vs.core/rt-win-open"
-leaf fn 26 "vs.core/rt-win-q1"
-leaf fn 27 "vs.core/rt-win-q2"
-leaf fn 28 "assoc"
-leaf fn 29 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 30 ":no-summary"
-leaf fn 31 "vs.analyzer/ty-inst"
-leaf fn 32 "vs.analyzer/ty-ground?"
-leaf fn 33 "make-fn-value"
-leaf fn 34 "every?"
-leaf fn 35 "clo-ce74bba450c43810"
-leaf fn 36 "vs.analyzer/ty-walk"
-leaf fn 37 "vs.analyzer/ty-var?"
-leaf fn 38 "values-equal"
-leaf fn 39 ":none"
-leaf fn 40 "vs.analyzer/ty-zonk"
-leaf fn 41 "vs.analyzer/ty-vars-walk"
-leaf fn 42 "vs.analyzer/ty-sub"
-leaf fn 43 ":recursive-type"
-leaf fn 44 "swap!"
-leaf fn 45 "next"
-leaf clo-d0c8b5c8ff3b289f 0 "nth"
-leaf clo-d0c8b5c8ff3b289f 1 ":Call"
-leaf clo-d0c8b5c8ff3b289f 2 "values-equal"
-leaf clo-d0c8b5c8ff3b289f 3 "conj"
-leaf clo-efd45f3565a4448b 0 "nth"
-leaf clo-efd45f3565a4448b 1 ":Call"
-leaf clo-efd45f3565a4448b 2 "values-equal"
-leaf clo-efd45f3565a4448b 3 "conj"
-leaf clo-ce74bba450c43810 0 "vs.analyzer/ty-pred-out-vars"
-leaf clo-ce74bba450c43810 1 "into"
-inline vs.analyzer/ty-any
-inline vs.analyzer/ty-bind!
-inline vs.analyzer/ty-in?
-inline vs.analyzer/ty-term
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_TYPES_EXACT"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/ty-resolve-calls-all!"
+leaf fn 9 "vs.analyzer/ty-resolve-calls-live!"
+inline vs.analyzer/ty-exact?
+type 1 [:all [t0] [[:Get t0 :nil :nil]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-resolve-calls!" ["mono"] [1 :if [2 :call "vs.analyzer/ty-exact?"] [3 :call "vs.analyzer/ty-resolve-calls-all!" [4 :var "mono"]] [5 :call "vs.analyzer/ty-resolve-calls-live!" [6 :var "mono"]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

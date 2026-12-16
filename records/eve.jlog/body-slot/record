@@ -3,7 +3,7 @@ name eve.jlog/body-slot
 source vendor/eve/src/eve/jlog.cljc
 span sha256:6cfa39bbbca70b32ed7a5769796c4c42f3d914c19e06e90ef5c1921b932f151d 252
 module meta meta.wasm sha256:3da709054c4a43b7a8551932924286f9d2ff097379cf8fc2d7c55e2ab590c414 1060 kind=0
-module fn fn.wasm sha256:50a7a0197444b7ff8d280161cfba974758b89e9df140da2b6283b48790860fad 2574 kind=1 arity=65
+module fn fn.wasm sha256:53d3b3e4240425e4e1d2eeb67b452bf62cd203de149fbe76b150c55ae319260c 2299 kind=1 arity=65
 leaf meta 0 "eve.jlog/body-slot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,10 +27,11 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "aget"
 leaf fn 2 "vs.core/rt-long-of"
-leaf fn 3 "vs.core/num-bor"
-leaf fn 4 "vs.core/num-uint"
-leaf fn 5 "vs.core/num-long"
-leaf fn 6 "vs.core/num-bnot"
+leaf fn 3 "vs.core/num-bnot"
 inline eve.jlog/get-i32
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/body-slot" ["b"] [1 :call "eve.jlog/get-i32" [2 :var "b"] [3 :const 0]]]
+cost none :callee 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

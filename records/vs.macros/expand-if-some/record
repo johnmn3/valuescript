@@ -2,11 +2,15 @@ vs-record 1
 name vs.macros/expand-if-some
 source src/vs/macros.vs
 span sha256:c7440ec3bb1b9954800ba623f28b59d4d5de598978323c9d2af20dc0329d3ae1 165
-module fn fn.wasm sha256:6fe2ed30e6fe2aa728b922ed1da2e7858a37e9d34b0e4ae36e1f40c5aa2cf5d8 393 kind=1
-module fn.1 fn.1.wasm sha256:f5cd227170ec877289041e4dc0a62c0e4708799ef6a1e2299cd335fe9ea63c0d 391 kind=1
+module fn fn.wasm sha256:6d51d22b8087ed8411d40982c5d4b647ab2986255d9d590e4c684ea675f4d192 418 kind=1
+module fn.1 fn.1.wasm sha256:7350cf87acaed3e72b01ee08531941b2f4e60bf94453f420a3a099a9483485b4 416 kind=1
 leaf fn 0 "if_some__"
 leaf fn 1 "vs.macros/if-let-core"
 leaf fn.1 0 "if_some__"
 leaf fn.1 1 "vs.macros/if-let-core"
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]] [[t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/expand-if-some" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

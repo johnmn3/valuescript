@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/mark-allocated!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:b3ce744302749b9c8dbbaefd67ce4d1ff81ab20b54e4e04fb1ad67d98fd1a99a 498
 module meta meta.wasm sha256:d16f14342e85f541b51a4537699ab4deb1b37b34f65bc0edef7901be082d81f5 1094 kind=0
-module fn fn.wasm sha256:77710f1f0b5294c84432af430c1dde6bd857b2396e4b55bcf8ab96459269a2fb 14189 kind=1 arity=66
+module fn fn.wasm sha256:dd978cbe8f52c4361a45df74490ec9f9255bc0d23f07a4c04c62611815012ba8 13454 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/mark-allocated!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,37 +73,38 @@ leaf fn 47 "vs.core/rt-nth-door"
 leaf fn 48 "vs.core/prog--nth--2"
 leaf fn 49 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 50 "vs.core/num-bnot"
-leaf fn 51 "vs.core/num-ulong"
-leaf fn 52 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 53 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
-leaf fn 54 "vs.core/num-lt"
-leaf fn 55 "\x02:vs-lay--1267614709"
-leaf fn 56 "vs.core/rt-slot-ref"
-leaf fn 57 "\x02:total-blocks"
-leaf fn 58 "vs.core/rt-field"
-leaf fn 59 "aget"
-leaf fn 60 "eve: a logged block past its slab class's end"
-leaf fn 61 "\x02:class"
-leaf fn 62 "\x02:block"
-leaf fn 63 "vs.core/rt-kvmap-own"
-leaf fn 64 "ex-info"
-leaf fn 65 "throw-error"
-leaf fn 66 "\x02:bitmap-regions"
-leaf fn 67 "\x02:bitmap-offsets"
-leaf fn 68 "vs.core/num-mul"
-leaf fn 69 "mmap/load-i32"
-leaf fn 70 "mmap/cas-i32!"
-leaf fn 71 "eve.mem/imr-bitmap-alloc-cas!"
-leaf fn 72 "\x02:regions"
-leaf fn 73 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
-leaf fn 74 "vs.core/num-sub"
-leaf fn 75 "mmap/add-i32!"
-leaf fn 76 "eve.mem/-sub-i32!"
-leaf fn 77 "eve.deftype-proto.alloc/host-op"
-leaf fn 78 "\x02:mark-allocated!"
-leaf fn 79 "vs.core/num-long"
+leaf fn 51 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 52 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
+leaf fn 53 "vs.core/num-lt"
+leaf fn 54 "\x02:vs-lay--1267614709"
+leaf fn 55 "vs.core/rt-slot-ref"
+leaf fn 56 "\x02:total-blocks"
+leaf fn 57 "vs.core/rt-field"
+leaf fn 58 "aget"
+leaf fn 59 "eve: a logged block past its slab class's end"
+leaf fn 60 "\x02:class"
+leaf fn 61 "\x02:block"
+leaf fn 62 "vs.core/rt-kvmap-own"
+leaf fn 63 "ex-info"
+leaf fn 64 "throw-error"
+leaf fn 65 "\x02:bitmap-regions"
+leaf fn 66 "\x02:bitmap-offsets"
+leaf fn 67 "mmap/load-i32"
+leaf fn 68 "mmap/cas-i32!"
+leaf fn 69 "eve.mem/imr-bitmap-alloc-cas!"
+leaf fn 70 "\x02:regions"
+leaf fn 71 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
+leaf fn 72 "mmap/add-i32!"
+leaf fn 73 "eve.mem/-sub-i32!"
+leaf fn 74 "eve.deftype-proto.alloc/host-op"
+leaf fn 75 "\x02:mark-allocated!"
+leaf fn 76 "vs.core/num-long"
 inline eve.deftype-proto.alloc/ctx-mark-allocated!
 inline eve.deftype-proto.alloc/domain-root
 inline eve.slab-io/domain-ctx
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/mark-allocated!" ["sio" "slab-offset"] [1 :let "ctx" [2 :call "eve.slab-io/domain-ctx" [3 :call "eve.deftype-proto.alloc/domain-root" [4 :var "sio"]]] [5 :if [6 :any "no-axiom vs.core/num-equals"] [7 :call "eve.deftype-proto.alloc/ctx-mark-allocated!" [8 :var "ctx"] [9 :var "slab-offset"]] [10 :let "if_let__0" [11 :call "eve.deftype-proto.alloc/host-op" [12 :const :other]] [13 :if [14 :var "if_let__0"] [15 :let "f" [16 :var "if_let__0"] [17 :any "op call"]] [18 :const :other]]]]]]
+cost none :callee 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

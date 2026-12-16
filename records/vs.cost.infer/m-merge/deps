@@ -1,0 +1,6 @@
+assoc
+clojure.core/nth
+nil?
+reduce
+vs.core/rt-kvmap-own
+vs.macros/defn-core

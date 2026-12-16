@@ -29,6 +29,8 @@ vs.analyzer/mx-definline
 vs.analyzer/mx-expand
 vs.analyzer/mx-fold-macroexpand
 vs.analyzer/mx-macro-for-head
+vs.analyzer/ovf-directive?
+vs.analyzer/ovf-refuse!
 vs.analyzer/pass-fire!
 vs.analyzer/rng-doseq-form
 vs.analyzer/rt-loc-macro

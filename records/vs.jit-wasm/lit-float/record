@@ -8,5 +8,9 @@ leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "valueHi"
 leaf fn 3 "values-equal"
 inline vs.jit-wasm/w9e-pow2
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/lit-float" ["node"] [1 :let "lo0" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :let "hi0" [6 :call "vs.jit-wasm/ir-get" [7 :var "node"] [8 :const :other]] [9 :let "lo" [10 :if [11 :any "no-axiom nil?"] [12 :const 0] [13 :var "lo0"]] [14 :let "hi" [15 :if [16 :any "no-axiom nil?"] [17 :const 0] [18 :var "hi0"]] [19 :let "sign" [20 :if [21 :any "no-axiom <"] [22 :const :other] [23 :const :other]] [24 :let "exp" [25 :any "no-axiom bit-and"] [26 :let "mhi" [27 :any "no-axiom bit-and"] [28 :let "lou" [29 :if [30 :any "no-axiom <"] [31 :any "no-axiom +"] [32 :var "lo"]] [33 :let "mant" [34 :any "no-axiom +"] [35 :if [36 :any "no-axiom ="] [37 :if [38 :any "no-axiom ="] [39 :any "no-axiom *"] [40 :any "no-axiom -"]] [41 :if [42 :any "no-axiom ="] [43 :any "no-axiom *"] [44 :any "no-axiom *"]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

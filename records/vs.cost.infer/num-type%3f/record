@@ -1,28 +1,14 @@
 vs-record 1
 name vs.cost.infer/num-type?
 source src/vs/cost/infer.vs
-span sha256:486bba219ebd34b90fbbfc1e807c28bc3143dee530f1448e51d41904554ece3c 56
-module fn fn.wasm sha256:a7e54c1814f3900adfd3935207478642cd17c56521c1b834f51ff0f724b0db8c 387 kind=1
-module meta meta.wasm sha256:dc0c49be9ff5f5b78189d76fd1de7f24ad1e6d0262431b710cb4c38315506d69 719 kind=0
+span sha256:ffb323ff1760a52e58e4a39a457e0e9b8e75cb8da4159716e5906374b0d68e7c 56
+module fn fn.wasm sha256:1c4bbd24a4a49a9ddb6ee5f28ce46332b4e7ff7c89d2af912105957f3959c370 469 kind=1
 leaf fn 0 ":long"
-leaf fn 1 ":double"
-leaf fn 2 "set"
-leaf fn 3 "contains?"
-leaf meta 0 "vs.cost.infer/num-type?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01num-type?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+leaf fn 1 "values-equal"
+leaf fn 2 ":double"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/num-type?" ["t"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

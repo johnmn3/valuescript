@@ -2,17 +2,16 @@ vs-record 1
 name clo-1f73c8c849f28448
 source vendor/eve/src/eve/array.cljc
 span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
-module clo-1f73c8c849f28448 clo-1f73c8c849f28448.wasm sha256:4a7afcb696dc4b359888d14f600d43403b6ce621fd83e53405aa125b5adcd242 1830 kind=1 cid=clo-1f73c8c849f28448 capc=0 argc=3 arity=67
+module clo-1f73c8c849f28448 clo-1f73c8c849f28448.wasm sha256:d9f55371de27e122fcfa8020bcc86e4a95c260f0f9344afc73b01c6269166856 2713 kind=1 cid=clo-1f73c8c849f28448 capc=0 argc=3 arity=67
 leaf clo-1f73c8c849f28448 0 "\x02:sio__"
 leaf clo-1f73c8c849f28448 1 "vs.core/prog-h-raw-get"
 leaf clo-1f73c8c849f28448 2 "\x02:offset__"
 leaf clo-1f73c8c849f28448 3 "\x02:subtype__"
 leaf clo-1f73c8c849f28448 4 "eve.deftype-proto.alloc/node-i32"
 leaf clo-1f73c8c849f28448 5 "vs.core/rt-lng-bits"
-leaf clo-1f73c8c849f28448 6 "vs.core/num-lt"
-leaf clo-1f73c8c849f28448 7 "eve.array/read-element"
-leaf clo-1f73c8c849f28448 8 "reduced?"
-leaf clo-1f73c8c849f28448 9 "deref"
-leaf clo-1f73c8c849f28448 10 "vs.core/num-inc"
+leaf clo-1f73c8c849f28448 6 "eve.array/read-element"
+leaf clo-1f73c8c849f28448 7 "reduced?"
+leaf clo-1f73c8c849f28448 8 "deref"
+leaf clo-1f73c8c849f28448 9 "vs.core/num-lt"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

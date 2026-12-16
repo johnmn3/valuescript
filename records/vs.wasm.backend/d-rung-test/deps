@@ -1,4 +1,5 @@
 <=
+=
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
 vs.jit-wasm/call-arg
@@ -7,6 +8,7 @@ vs.jit-wasm/w5-rung-mt
 vs.jit-wasm/w5-rung-nilfold?
 vs.jit-wasm/w5-rung-op
 vs.macros/defn-core
+vs.macros/or-core
 vs.wasm.backend/d-emit-rung
 vs.wasm.backend/d-rung-cmp
 vs.wasm.backend/d-rung-pred

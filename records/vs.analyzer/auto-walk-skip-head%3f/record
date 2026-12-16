@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/auto-walk-skip-head?
 source src/vs/analyzer.vs
-span sha256:a0ae68345285c2da565bc11502bf3e80b4231653f7151ebe89bb515f920994f7 1755
-module fn fn.wasm sha256:358f82dcd3dcf56f986da2d9c01d7ed0f89ad0dffd54a8ed420261f4ec742efc 3003 kind=1
+span sha256:35dae01712a18f86344b560d23d18cd10c3e5519aa07b612e79f4a6319f70335 1504
+module fn fn.wasm sha256:b712e9db27f9d2d2ae63a8619f434d2e384a7519b1a7321f2c0b3d8556a9038f 2883 kind=1
 leaf fn 0 "ns"
 leaf fn 1 "values-equal"
 leaf fn 2 "in-ns"
@@ -17,17 +17,20 @@ leaf fn 10 "quote"
 leaf fn 11 "syntax-quote"
 leaf fn 12 "no-fuse"
 leaf fn 13 "auto-explain"
-leaf fn 14 "pipeline-explain"
-leaf fn 15 "x>>"
-leaf fn 16 "x>"
-leaf fn 17 "=>>"
-leaf fn 18 "=>"
-leaf fn 19 "->"
-leaf fn 20 "some->"
-leaf fn 21 "some->>"
-leaf fn 22 "cond->"
-leaf fn 23 "cond->>"
-leaf fn 24 "as->"
-leaf fn 25 "doto"
+leaf fn 14 "x>>"
+leaf fn 15 "x>"
+leaf fn 16 "=>>"
+leaf fn 17 "=>"
+leaf fn 18 "->"
+leaf fn 19 "some->"
+leaf fn 20 "some->>"
+leaf fn 21 "cond->"
+leaf fn 22 "cond->>"
+leaf fn 23 "as->"
+leaf fn 24 "doto"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/auto-walk-skip-head?" ["nm"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom ="] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom ="] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "or__6" [32 :any "no-axiom ="] [33 :if [34 :var "or__6"] [35 :var "or__6"] [36 :let "or__7" [37 :any "no-axiom ="] [38 :if [39 :var "or__7"] [40 :var "or__7"] [41 :let "or__8" [42 :any "no-axiom ="] [43 :if [44 :var "or__8"] [45 :var "or__8"] [46 :let "or__9" [47 :any "no-axiom ="] [48 :if [49 :var "or__9"] [50 :var "or__9"] [51 :let "or__10" [52 :any "no-axiom ="] [53 :if [54 :var "or__10"] [55 :var "or__10"] [56 :let "or__11" [57 :any "no-axiom ="] [58 :if [59 :var "or__11"] [60 :var "or__11"] [61 :let "or__12" [62 :any "no-axiom ="] [63 :if [64 :var "or__12"] [65 :var "or__12"] [66 :let "or__13" [67 :any "no-axiom ="] [68 :if [69 :var "or__13"] [70 :var "or__13"] [71 :let "or__14" [72 :any "no-axiom ="] [73 :if [74 :var "or__14"] [75 :var "or__14"] [76 :let "or__15" [77 :any "no-axiom ="] [78 :if [79 :var "or__15"] [80 :var "or__15"] [81 :let "or__16" [82 :any "no-axiom ="] [83 :if [84 :var "or__16"] [85 :var "or__16"] [86 :let "or__17" [87 :any "no-axiom ="] [88 :if [89 :var "or__17"] [90 :var "or__17"] [91 :let "or__18" [92 :any "no-axiom ="] [93 :if [94 :var "or__18"] [95 :var "or__18"] [96 :let "or__19" [97 :any "no-axiom ="] [98 :if [99 :var "or__19"] [100 :var "or__19"] [101 :let "or__20" [102 :any "no-axiom ="] [103 :if [104 :var "or__20"] [105 :var "or__20"] [106 :let "or__21" [107 :any "no-axiom ="] [108 :if [109 :var "or__21"] [110 :var "or__21"] [111 :let "or__22" [112 :any "no-axiom ="] [113 :if [114 :var "or__22"] [115 :var "or__22"] [116 :any "no-axiom ="]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

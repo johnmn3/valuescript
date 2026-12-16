@@ -3,7 +3,7 @@ name eve.array/areduce
 source vendor/eve/src/eve/array.cljc
 span sha256:812f440d5637ddaf243d03bac192747840e3d27dffcf8f7e27bece2d72d7383b 386
 module meta meta.wasm sha256:7e98db965483bb3c8da6dee2d01334c690251e0c609b3c9fa2e36da191ca10c0 1005 kind=0
-module fn fn.wasm sha256:1c0b33bd8088922e4fad79beb067d64b9e7ea7a8b61621357efcdabb013e25de 2444 kind=1 arity=67
+module fn fn.wasm sha256:413edf228391b3335b37f65ffae9c38b28b5aaf8792ddc01a757e53bc8098672 3863 kind=1 arity=67
 leaf meta 0 "eve.array/areduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,22 +29,25 @@ leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-lt"
-leaf fn 4 "vs.core/num-ge"
-leaf fn 5 "Index out of bounds: "
-leaf fn 6 "cons"
-leaf fn 7 "seq-rest"
-leaf fn 8 "vs.interop/java-str"
-leaf fn 9 "\x02:eve/index-out-of-bounds"
-leaf fn 10 "zipmap"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "eve.array/IEveArray--vs-t--aget"
-leaf fn 14 "vs.core/rt-ptc-call2"
-leaf fn 15 "reduced?"
-leaf fn 16 "deref"
-leaf fn 17 "vs.core/num-inc"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "Index out of bounds: "
+leaf fn 5 "cons"
+leaf fn 6 "seq-rest"
+leaf fn 7 "vs.interop/java-str"
+leaf fn 8 "\x02:eve/index-out-of-bounds"
+leaf fn 9 "zipmap"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "eve.array/IEveArray--vs-t--aget"
+leaf fn 13 "vs.core/rt-ptc-call2"
+leaf fn 14 "reduced?"
+leaf fn 15 "deref"
+leaf fn 16 "vs.core/num-lt"
 inline eve.array/aget
 inline eve.core/count
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join t1 [:atom t3] t2] [:Join t3 t2 t4]] [:fn [[t0 t1 [:fn [[t2 [:or :nil :string] [:any [:open-protocol "eve.array/IEveArray"]]] [:atom t3]]]] t4]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/areduce" ["arr" "init" "f"] [1 :let "len" [2 :call "eve.core/count" [3 :var "arr"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :var "init"]]] [7 :if [8 :any "op < on a non-number"] [9 :let "result" [10 :any "op call"] [11 :if [12 :any "no-axiom reduced?"] [13 :any "no-axiom deref"] [14 :recur [15 :any "op inc on a non-number"] [16 :var "result"]]]] [17 :var "acc"]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

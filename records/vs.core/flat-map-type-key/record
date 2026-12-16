@@ -2,14 +2,22 @@ vs-record 1
 name vs.core/flat-map-type-key
 source src/vs/core.vs
 span sha256:6c4b9e12b4bd790453039ab3bc26160e73d6f8c23fcc1c658348ff3be0eb1b1e 253
-module fn fn.wasm sha256:9812478728f2aa31b155e5b45ca66ec7ae0a2bce1bf60906565bb37f1f1de54e 2123 kind=1
+module fn fn.wasm sha256:c4605f448cbfd2c44c45dc806c580df9e9c5e07ce36fe14306c361cc6fbbe8e8 2263 kind=1
 leaf fn 0 "mmap/u16"
 leaf fn 1 "values-equal"
 leaf fn 2 "mmap/i32"
 leaf fn 3 "mmap/u8"
 leaf fn 4 "vs.core/rt-ssub"
 leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-double"
 inline vs.core/flat-varint-at
 inline vs.core/flat-varint-len
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t5] [:Arith :add t1 [:any [:no-summary "mmap/i32"]] t2] [:Arith :add t2 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-ssub"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/flat-map-type-key" ["chunk" "b"] [1 :if [2 :any "no-axiom ="] [3 :let "tt" [4 :call "mmap/i32" [5 :any "no-axiom +"]] [6 :let "kl" [7 :any "no-axiom vs.core/flat-varint-at"] [8 :let "k0" [9 :any "no-axiom +"] [10 :any "no-axiom vs.core/rt-ssub"]]]] [11 :any "no-axiom vs.core/rt-nil"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

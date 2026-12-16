@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.boot/e4_frames
 source src/vs/kernel/wasm/boot.vs
-span sha256:196a062f585d3d0f34544e030b49ccafcb634de786705b9d7427296d8e2e428f 7596
-module kbody k1.body sha256:c74351af4a5f804aad1fbb5dbac5a2682b5ee45ca67e11253c15e9219b253849 1071 mode=k1
+span sha256:1de57f0cdf5b937ea28bd183fed435d654a0586db4160466dee91b45a8698a70 7925
+module kbody k1.body sha256:3b60a2cfcc46d81b644722d80feb58b8794d32fba4f92680898f8385c3f697b1 1114 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/eo-set-items
+source src/vs/analyzer.vs
+span sha256:8382192d4cc4ab8bbacf2e999dc24b00be0a6ca7cc80a23c8dfa2ce60f14c4d3 310
+module fn fn.wasm sha256:06e47411a389f0836308a274a560f4895d39fc5a75d846a0b9b8c823f91c7b3a 689 kind=1
+leaf fn 0 "vs.core/rt-items"
+leaf fn 1 "vs.core/rt-seqkind"
+leaf fn 2 "vs.core/rt-seqn"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.core/rt-seqat"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-set-items" ["st"] [1 :let "it" [2 :any "no-axiom vs.core/rt-items"] [3 :let "k" [4 :any "no-axiom vs.core/rt-seqkind"] [5 :let "n" [6 :any "no-axiom vs.core/rt-seqn"] [7 :loop [["i" [8 :const 0]] ["v" [9 :op "vector" []]]] [10 :if [11 :any "no-axiom <"] [12 :recur [13 :any "no-axiom +"] [14 :op "conj" ["any" "any"] [15 :var "v"] [16 :any "no-axiom vs.core/rt-seqat"]]] [17 :var "v"]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -13,5 +13,9 @@ inline vs.jit-wasm/-u41-no-init?
 inline vs.jit-wasm/def-init
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/-u41-declare-root?" ["node"] [1 :if [2 :any "no-axiom ="] [3 :let "n" [4 :call "vs.jit-wasm/forms-count" [5 :var "node"]] [6 :if [7 :any "no-axiom ="] [8 :const :other] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :let "d" [14 :call "vs.jit-wasm/forms-nth" [15 :var "node"] [16 :var "i"]] [17 :if [18 :let "and__0" [19 :any "no-axiom ="] [20 :if [21 :var "and__0"] [22 :call "vs.jit-wasm/-u41-no-init?" [23 :call "vs.jit-wasm/def-init" [24 :var "d"]]] [25 :var "and__0"]]] [26 :recur [27 :any "no-axiom inc"]] [28 :const :other]]] [29 :const :other]]]]] [30 :const :other]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

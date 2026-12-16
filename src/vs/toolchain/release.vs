@@ -28,7 +28,7 @@
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
-            [vs.toolchain.cap-table :as ct]
+            [vs.toolchain.caps :as caps]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.wasm :as wasm]
             [vs.cap :as cap]))
@@ -118,12 +118,9 @@
   (some (fn [l] (when (str/starts-with? l "name ") (subs l 5))) (lines text)))
 
 (defn record-ns
-  "the namespace a record name's caps are judged under. A name written as an encoded symbol (a leading \\x01 — the
-   vendored eve records' `name \\x01vaeve.core/assoc`) is the same namespace as its plain spelling"
+  "the namespace a record name's caps are judged under: vs.toolchain.caps/record-ns, the one rule the records check shares"
   [nm]
-  (let [nm (if (and (seq nm) (= 1 (.charCodeAt nm 0))) (subs nm 1) nm)
-        i (str/index-of nm "/")]
-    (if (and i (> i 0)) (subs nm 0 i) "vs.core")))
+  (caps/record-ns nm))
 
 (defn record-key
   "a record's name as a caps file spells it: an encoded symbol's leading \\x01 dropped (record-ns reads it the same way)"
@@ -254,25 +251,12 @@
     (if (seq rows) (str (str/join "\n" rows) "\n") "")))
 
 ;; ── the capability table for host-bound names (PLAN §11.3)───────────────────────────────────────────────────────────
-
-;; the table itself is vs.toolchain.cap-table (src/vs/toolchain/cap_table.vs): the record proof here and the record
-;; loaders (vs-embed-native.c / vs-boot.c, vs-embed.c, vs-load-node.mjs; gate G9) read the one table.
-(def fs ct/fs)
-
-(def host-names
-  "a host-bound Var name a record may name -> the registry capabilities it reaches (vs.toolchain.cap-table/host-names)"
-  ct/host-names)
-
-(def host-prefixes ct/host-prefixes)
-
-(def js-effects
-  "js/ names (by prefix) that reach a capability (vs.toolchain.cap-table/js-effects)"
-  ct/js-effects)
-
-(defn js-caps
-  "the caps a js/ name reaches (#{} for a pure arm)"
-  [n]
-  (ct/js-caps n))
+;; THE table is vs.toolchain.caps (type-system unit 4, step 1): `caps/label-of` answers a name's labels from the rows
+;; derived from the kernel ports, the js/ arms and the vs.cap protocol methods, and `caps/unknown-host-name?` is true
+;; for a name under a strict host prefix (System/ Thread/ wasi/ mmap/) that no table holds: UNKNOWN, refused, never
+;; passed. The hand lists that stood here (host-names, host-prefixes ["System/" "wasi/"], js-effects) missed slurp,
+;; spit, sleep, Thread/sleep, wasi/pread!, wasi/fd-ready?, every mmap/ name and stdout through vs.core/rt-write, and
+;; named seven the kernel does not export; a record naming one of the missed names passed unchecked.
 
 (def dynamic-names
   "names that reach any Var by a runtime string (G5): a record naming one must belong to a :dynamic library"
@@ -297,28 +281,124 @@
                   (into acc (:caps c)))))
             #{} (:imports m))))
 
+;; ── which leaves a record's code uses as a NAME (2026-12-16) ─────────────────────────────────────────────────────────
+;; A leaf is an interned text the module imports as an i32 global `l.<text>`; a string constant and the name of a call
+;; are the same leaf, on the same `leaf <role> <n> "<text>"` line. What tells them apart is the code: a call-direct
+;; import takes its name LAST, (a0 … an-1, name) (docs/dynamic-link-abi.md §3), so a leaf whose global.get is the
+;; instruction right before a `call` of u.d<n> is a name the record reaches, and a leaf only ever pushed as an argument
+;; is data. MEASURED 2026-12-16: task-loop! pushes its boxed ms, then `global.get 21` (Thread/sleep), then `call u.d1`;
+;; vs.macros/-m08-missing-var? pushes `local.get 0`, `global.get 13` ("sleep"), `global.get 1` (vs.macros/-strict-eq),
+;; then `call u.d2`: "sleep" is the second argument of -strict-eq, a text it compares.
+
+(def call-direct-imports
+  "the function imports whose last operand is the name of the callee: u.d0 … u.d8 (THE LINK's name-last members)"
+  #{"d0" "d1" "d2" "d3" "d4" "d5" "d6" "d7" "d8"})
+
+(def name-free-modules
+  "import modules whose functions read no name: r (boxing) and k (the kernel's collection ops)"
+  #{"r" "k"})
+
+(defn- import-kinds
+  "[func-kinds global-texts] of a parsed module: func-kinds an int array, function import index -> 1 call-direct,
+   0 name-free, 2 any other (a host leg, a trampoline, a method call, an import the reading does not know); global-texts
+   a map global import index -> its text when the global is a leaf (module l)"
+  [m]
+  (let [s (:bytes m) fk (int-array (max 1 (:nimp m)))]
+    (loop [xs (:imports m) f 0 g 0 texts {}]
+      (if (empty? xs)
+        [fk texts]
+        (let [x (first xs) mo (subs s (first (:module x)) (second (:module x))) nm (subs s (first (:name x)) (second (:name x)))]
+          (cond (= 0 (:kind x))
+                (do (aset fk f (cond (and (= mo "u") (contains? call-direct-imports nm)) 1
+                                     (contains? name-free-modules mo) 0
+                                     :else 2))
+                    (recur (rest xs) (+ f 1) g texts))
+                (= 3 (:kind x)) (recur (rest xs) f (+ g 1) (if (= mo "l") (assoc texts g nm) texts))
+                :else (recur (rest xs) f g texts)))))))
+
+(defn- resolves-text?
+  "true for a callee that reads a text argument as a name at run time: a by-name kernel row
+   (vs.toolchain.caps/kernel-by-name-rows) or a dynamic name (G5)"
+  [nm]
+  (or (contains? caps/kernel-by-name-rows nm) (contains? dynamic-names nm)))
+
+(defn leaf-name-uses
+  "the leaf texts module bytes bs use as a NAME: each leaf whose global.get is the last operand of a call of a
+   call-direct import (u.d<n>). nil when the module cannot be read that exactly, so its every leaf stays a name: it does
+   not parse, or a walk meets an opcode the decoder does not carry; it calls (or takes a ref.func of) an import other
+   than r.*, k.* and u.d<n>; a call-direct's last operand is not a leaf's global.get; or a call-direct names a callee
+   that resolves a text argument (`resolves-text?`)"
+  [bs]
+  (let [m (try (wasm/parse bs) (catch Exception e nil))]
+    (when (some? m)
+      (let [s (:bytes m) [fk texts] (import-kinds m) nimp (:nimp m)]
+        (loop [f nimp names #{}]
+          (if (>= f (+ nimp (:ndef m)))
+            names
+            (let [e (wasm/body-end m f)
+                  r (loop [p (wasm/code-start m f) prev -1 names names]
+                      (if (>= p e)
+                        names
+                        (let [op (.charCodeAt s p)]
+                          (cond
+                            (or (= op 0x10) (= op 0x12) (= op 0xd2))
+                            (let [x (wasm/uleb s (+ p 1)) q (wasm/leb-end s (+ p 1))]
+                              (if (>= x nimp)
+                                (recur q -1 names)
+                                (let [k (aget fk x)]
+                                  (cond (= k 0) (if (= op 0xd2) nil (recur q -1 names))
+                                        (and (= k 1) (not= op 0xd2) (contains? texts prev))
+                                        (let [t (get texts prev)]
+                                          (if (resolves-text? t) nil (recur q -1 (conj names t))))
+                                        :else nil))))
+                            (= op 0x23)
+                            (recur (wasm/leb-end s (+ p 1)) (wasm/uleb s (+ p 1)) names)
+                            :else
+                            (let [q (wasm/instr-end s p)] (if (< q 0) nil (recur q -1 names)))))))]
+              (if (nil? r) nil (recur (+ f 1) r)))))))))
+
+(defn- reads-as-name?
+  "true for a leaf text the reading must place: a host-bound name, a dynamic name, or a name under a strict host prefix"
+  [n]
+  (or (caps/unknown-host-name? n) (contains? dynamic-names n) (some? (caps/label-of n))))
+
+(defn record-names
+  "the leaf names record r reaches: its leaves (record-leaves), less a host-bound, dynamic or strict-prefixed text that
+   its modules push only as data (`leaf-name-uses`). Every leaf stays when the record carries no module or any module
+   cannot be read exactly"
+  [r]
+  (let [lv (record-leaves (:record r))]
+    (if (or (empty? (:modules r)) (not (some reads-as-name? lv)))
+      lv
+      (let [uses (map (fn [[_ bs]] (leaf-name-uses bs)) (:modules r))]
+        (if (some nil? uses)
+          lv
+          (let [named (reduce into #{} uses)]
+            (filterv (fn [l] (or (not (reads-as-name? l)) (contains? named l))) lv)))))))
+
 (defn direct-caps
-  "{:caps #{…} :via {cap name} :dynamic? bool :dynamic-name <the first> :dynamic-names #{…}} of one record from its
-   leaves, deps and module imports"
+  "{:caps #{…} :cons #{…} :via {cap name} :dynamic? bool :dynamic-name <the first> :dynamic-names #{…}} of one record
+   from its leaves (those its code uses as names: record-names), deps and module imports. :caps holds the registry
+   capabilities, :cons the constraint labels (vs.toolchain.caps/constraint-labels: a ceiling may exclude them; no
+   library caps file does today, so the verdict does not read them)"
   [rec-name r]
-  (let [names (distinct (concat (record-leaves (:record r)) (:deps r)))
+  (let [names (distinct (concat (record-names r) (:deps r)))
         hit (reduce (fn [acc n]
-                      (cond
-                        (contains? host-names n)
-                        (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
-                                acc (get host-names n))
-                        (str/starts-with? n "js/")
-                        (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
-                                acc (js-caps n))
-                        (some (fn [p] (str/starts-with? n p)) host-prefixes)
+                      (if (caps/unknown-host-name? n)
                         (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " names host-bound " n
                                                         ", which the host-name table does not map (unknown = refused)")
                               {:record rec-name :name n})
-                        (contains? dynamic-names n) (-> acc (assoc :dynamic? true)
-                                                        (update :dynamic-name (fn [d] (or d n)))
-                                                        (update :dynamic-names conj n))
-                        :else acc))
-                    {:caps #{} :via {} :dynamic? false :dynamic-names #{}} names)
+                        (let [acc (reduce (fn [a c]
+                                            (if (string? c)
+                                              (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n)))))
+                                              (update a :cons conj c)))
+                                          acc (caps/label-of n))]
+                          (if (contains? dynamic-names n)
+                            (-> acc (assoc :dynamic? true)
+                                (update :dynamic-name (fn [d] (or d n)))
+                                (update :dynamic-names conj n))
+                            acc))))
+                    {:caps #{} :cons #{} :via {} :dynamic? false :dynamic-names #{}} names)
         mods (reduce (fn [a [f bs]] (into a (module-caps rec-name f bs))) #{} (:modules r))]
     (-> hit
         (update :caps into mods)
@@ -327,12 +407,9 @@
 ;; ── libraries ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn library-of
-  "the library owning namespace ns in bundle (the longest :namespaces entry that equals ns or is a dotted prefix of it)"
+  "the library owning namespace ns in bundle: vs.toolchain.caps/library-of, the one rule the records check shares"
   [bundle ns]
-  (let [hits (for [[lib m] bundle n (:namespaces m)
-                   :when (or (= n ns) (str/starts-with? ns (str n ".")))]
-               [(count n) lib])]
-    (when (seq hits) (second (last (sort hits))))))
+  (caps/library-of bundle ns))
 
 (defn bundle-sha [bundle] (sha/hex (render bundle)))
 
@@ -418,10 +495,40 @@
   [caller callee]
   (not (or (contains? dispatch-callees callee) (contains? dispatch-edges [caller callee]))))
 
+(def expander-namespaces
+  "namespaces of the language's macro expanders -> why. A record's deps are its compile's dependencies (records.vs
+   writes its Y rows there, so an expander edit re-stales the record), not its calls: a dep in one of these namespaces
+   that the record's leaves do not name and its inline rows do not list is an expander the record was COMPILED with. It
+   ran in the compiler; what it expanded to is the record's own code, whose names are the record's leaves and deps. So
+   reach does not follow that edge. A record that calls an expander when it runs (the analyzer's eval) names it in a
+   leaf, and that edge is followed. MEASURED 2026-12-16 on ts/unit-4 5e4fe638d57's 23,438 records: 17,006 deps edges
+   into vs.macros that no leaf or inline row names (vs.macros/defn-core 11,330), and the coordinator's path (b),
+   eve.deftype-proto.alloc/ctx-domain-bytes -> vs.macros/expand-by-name -> vs.macros/when-var-exists-core ->
+   vs.macros/-m08-missing-var? -> sleep, crosses one: -m08-missing-var? compares a symbol's name with the text \"sleep\"
+   at compile time, and ctx-domain-bytes never calls sleep"
+  {"vs.macros" "the expanders analyzer.vs runs on a form: expand-by-name and the *-core fns"})
+
+(defn- expander-dep?
+  "true when the deps line d names a definition in one of `expander-namespaces`"
+  [d]
+  (let [i (str/index-of d "/")]
+    (and (some? i) (contains? expander-namespaces (subs d 0 i)))))
+
+(defn- record-calls
+  "the names record text calls or inlines: its leaves and its `inline <name>` rows"
+  [text]
+  (into (set (record-leaves text))
+        (keep (fn [l] (when (str/starts-with? l "inline ") (subs l 7))) (lines text))))
+
 (defn- callees-of
-  "the resolved callee record names of record n that reach follows"
+  "the resolved callee record names of record n that reach follows: its deps, less an expander it was compiled with
+   (`expander-namespaces`)"
   [recs n]
-  (filter (fn [c] (followed? n c)) (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n)))))
+  (let [r (get recs n)
+        ds (:deps r)
+        calls (when (some expander-dep? ds) (record-calls (:record r)))
+        deps (if (nil? calls) ds (remove (fn [d] (and (expander-dep? d) (not (contains? calls d)))) ds))]
+    (filter (fn [c] (followed? n c)) (keep (fn [c] (resolve-callee recs c)) deps))))
 
 (defn- closure-of
   "every record name reachable from `names` through deps in recs"
@@ -825,6 +932,91 @@
                         (and (seq o) (not (led? lib nil s))))]
             lib)
           (for [[lib s] o :when (and (not (contains? n lib)) (not (led? lib s nil)))] lib)))))
+
+;; ── a caps change: the reviewed edit and its rows (PLAN §11.3; docs/procedure.md "Caps changes") ───────────────────
+;; A library's caps entry moves only by an edit someone reviewed, and the manifest says so: one :cap-changes row per
+;; library moved. Until type-system unit 4 nothing wrote that row (`grep cap-changes` found the check and no writer),
+;; so no caps file could move and still hydrate.
+
+(defn edit-bundle
+  "bundle with `edits` applied: {library {:add {cap reason…} :remove #{cap…} :dynamic bool :namespaces #{ns…}}}, each
+   key optional. An edits map is a reviewed list, so a row that does nothing is a stale row and is refused by name: a
+   capability outside the registry, an :add the entry already has, a :remove it does not have, a :dynamic it already
+   is, or an entry with none of the keys.
+   An :add names each capability with its reason, a non-blank string, and the entry's :review keeps it: check-bundle!
+   holds every entry to a reason for exactly its :caps (G4/G5, 507c07ab831). A :remove drops the capability and its
+   reason. (2026-12-16: :add was a set and wrote no :review, so every widened bundle it made was refused by
+   check-bundle! once G4 landed, and release_test.vs walled at its first with-cap-changes.)
+   A library the bundle does not hold is created by an edit that names its :namespaces: a non-empty set of namespace
+   names that no library lists yet (release.vs refuses a record whose namespace no library owns, so a namespace with
+   no caps file needs one). Its :add is its caps and its :review ({} when absent), its :dynamic false when absent; it
+   takes no :remove. Without :namespaces such a library is refused, and an existing library's :namespaces do not move
+   by an edit."
+  [bundle edits]
+  (let [bad (fn [lib msg] (fail :release/cap-change (str "caps edit " lib ": " msg) {:library lib}))
+        lister (fn [b n] (some (fn [[l x]] (when (contains? (:namespaces x) n) l)) b))
+        reason? (fn [r] (and (string? r) (not (str/blank? r))))]
+    (reduce (fn [b [lib e]]
+              (let [m (get b lib)
+                    add (:add e)]
+                (when-not (and (map? e) (seq e) (every? (fn [k] (contains? #{:add :remove :dynamic :namespaces} k)) (keys e)))
+                  (bad lib (str (pr-str e) " is not a map of :add, :remove, :dynamic, :namespaces")))
+                (when (and (contains? e :add) (not (and (map? add) (seq add) (every? reason? (vals add)))))
+                  (bad lib (str ":add " (pr-str add) " is not a map of capability to its reason")))
+                (doseq [c (concat (keys add) (:remove e))]
+                  (when-not (contains? cap/capabilities c) (bad lib (str c " is not a registry capability (vs.cap/capabilities)"))))
+                (if (nil? m)
+                  (let [nss (:namespaces e)]
+                    (when (nil? nss) (bad lib "no such library in the caps bundle (a new library names its :namespaces)"))
+                    (when-not (and (set? nss) (seq nss) (every? string? nss))
+                      (bad lib (str ":namespaces " (pr-str nss) " is not a non-empty set of namespace names")))
+                    (when (contains? e :remove) (bad lib "a new library has no capability to :remove"))
+                    (doseq [n (sort nss)]
+                      (let [o (lister b n)] (when o (bad lib (str n " is already a namespace of library " o)))))
+                    (assoc b lib {:library lib :namespaces nss :caps (set (keys add)) :review (into {} add)
+                                  :dynamic (if (contains? e :dynamic) (:dynamic e) false)}))
+                  (do
+                    (when (contains? e :namespaces) (bad lib "an existing library's :namespaces do not move by a caps edit"))
+                    (doseq [c (keys add)] (when (contains? (:caps m) c) (bad lib (str "already has " c))))
+                    (doseq [c (:remove e)] (when-not (contains? (:caps m) c) (bad lib (str "does not have " c))))
+                    (when (and (contains? e :dynamic) (= (:dynamic e) (:dynamic m))) (bad lib (str ":dynamic is already " (:dynamic m))))
+                    (let [caps (reduce disj (into (:caps m) (keys add)) (:remove e))
+                          review (reduce dissoc (into (or (:review m) {}) add) (:remove e))
+                          m2 (assoc m :caps caps :review review :dynamic (if (contains? e :dynamic) (:dynamic e) (:dynamic m)))]
+                      (when (= m2 m) (bad lib "the edit changes nothing"))
+                      (assoc b lib m2))))))
+            bundle (sort-by first edits))))
+
+(defn cap-change-rows
+  "the :cap-changes rows that record a move from bundle `old` to bundle `new`: one per library whose entry differs,
+   {:at :library :from <the old entry's sha; nil for a new library> :to <the new entry's sha> :added #{cap…}
+   :removed #{cap…} :by :why}, in library order. Refused: a blank :by or :why (the row says who reviewed the edit and
+   why), and a library `new` no longer holds (the records it owned would be owned by none)."
+  [old new at by why]
+  (when (or (str/blank? (str by)) (str/blank? (str why)))
+    (fail :release/cap-change "a caps change names who reviewed it and why (:by and :why are blank)" {}))
+  (doseq [lib (sort (keys old))]
+    (when-not (contains? new lib) (fail :release/cap-change (str "caps change: library " lib " is gone from the bundle") {:library lib})))
+  (let [o-shas (lib-shas old) n-shas (lib-shas new)]
+    (vec (for [lib (sort (keys new)) :when (not= (get o-shas lib) (get n-shas lib))]
+           (let [oc (or (:caps (get old lib)) #{}) nc (:caps (get new lib))]
+             {:at at :library lib :from (get o-shas lib) :to (get n-shas lib)
+              :added (set (remove (fn [c] (contains? oc c)) nc)) :removed (set (remove (fn [c] (contains? nc c)) oc))
+              :by by :why why})))))
+
+(defn with-cap-changes
+  "manifest m moved from caps bundle `old` to `new`: :caps re-shaed and the move's rows appended to :cap-changes
+   (append-only), :at m's version. `old` must be the bundle m pins, so every row's :from is the sha an installed
+   manifest holds and cap-change-refusals finds its way from it."
+  [m old new by why]
+  (when-not (= (bundle-sha old) (get-in m [:caps :bundle]))
+    (fail :release/cap-change (str "caps change: the bundle being left (" (sha16 (bundle-sha old)) ") is not the one RELEASE.edn pins ("
+                                   (sha16 (str (get-in m [:caps :bundle]))) ")") {}))
+  (check-bundle! new)
+  (let [rows (cap-change-rows old new (:version m) by why)]
+    (when (empty? rows) (fail :release/cap-change "caps change: no library's caps entry moved" {}))
+    (-> m (assoc :caps {:bundle (bundle-sha new) :libs (lib-shas new)})
+        (assoc :cap-changes (into (vec (:cap-changes m)) rows)))))
 
 ;; ── hydrate / upgrade re-verification (PLAN §3 step 3, §4, §11.3) ────────────────────────────────────────────────────
 

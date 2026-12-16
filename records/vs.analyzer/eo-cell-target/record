@@ -16,5 +16,9 @@ leaf fn 9 "count"
 leaf fn 10 "vs.core/rt-supersede"
 leaf fn 11 "vs.core/rt-vec-lit"
 inline vs.analyzer/eo-split
+type 1 [:fn [[:string] [:tuple :long [:or :long :string] [:vec :string]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-cell-target" ["cs"] [1 :if [2 :any "no-axiom string-starts-with?"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom string-starts-with?"] [6 :any "vector-items"] [7 :let "s" [8 :call "vs.analyzer/eo-split" [9 :any "no-axiom substring-from"] [10 :const :other]] [11 :any "vector-items"]]]]]
+cost none :any 2
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

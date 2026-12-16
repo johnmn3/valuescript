@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/MAGIC
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ea69c42d6a9ef76e5a7932b71680ae99f60154dc5db11e59a310a368bc0431f4 449
-module value value.wasm sha256:c0b140ba201c5ff95de425c0bc5578f87e2da12bd132b86b78745f2123c9c8be 3898 kind=2
+module value value.wasm sha256:4ddb6b50d8a9d428b33696addc3e966be7b4894251ec22e285cd50643f990454 4647 kind=2
 module meta meta.wasm sha256:e46bac07eaf0413c88aec242b204d5b1ecd9de0ee32515e9a55855b95fb031da 979 kind=0
 leaf value 0 "eve.flat.chunk/MAGIC"
 leaf value 1 "\x02:b"
@@ -21,18 +21,17 @@ leaf value 13 "vs.core/num-mul"
 leaf value 14 "vs.core/num-max"
 leaf value 15 "vs.core/rt-scope-open-mark"
 leaf value 16 "vs.core/rt-lng-bits"
-leaf value 17 "vs.core/num-lt"
-leaf value 18 "vs.core/num-add"
-leaf value 19 "vs.core/num-double"
-leaf value 20 "aget"
-leaf value 21 "aset"
-leaf value 22 "vs.core/rt-drop-own"
-leaf value 23 "vs.core/rt-reset-door"
-leaf value 24 "vs.core/prog--reset!--2"
-leaf value 25 "vs.core/num-ubyte"
-leaf value 26 "binary"
-leaf value 27 "identity"
-leaf value 28 "vs.core/rt-def-set!"
+leaf value 17 "vs.core/num-double"
+leaf value 18 "aget"
+leaf value 19 "aset"
+leaf value 20 "vs.core/num-lt"
+leaf value 21 "vs.core/rt-drop-own"
+leaf value 22 "vs.core/rt-reset-door"
+leaf value 23 "vs.core/prog--reset!--2"
+leaf value 24 "vs.core/num-ubyte"
+leaf value 25 "binary"
+leaf value 26 "identity"
+leaf value 27 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/MAGIC"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -51,5 +50,9 @@ inline eve.flat-io/buf
 inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-u8
 inline eve.flat-io/chunk-bytes
+type 1 [:any [:no-summary "binary"]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/MAGIC" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -5,7 +5,7 @@ span sha256:faf45bc121f0fa86df8c60986f07a6904810f96074acb98bc24e6844c84fd78d 633
 module meta meta.wasm sha256:43a3358c43b3583de91c8036cd6c7ffd909df9bd568f25c71cca1b675109b1cc 893 kind=0
 module value value.wasm sha256:3cf73756a8db6dc053e36104144999d0b3e3a5065f2446c0cb73979162f5c16c 518 kind=2
 module meta.1 meta.1.wasm sha256:8d6967caa8566bce1fdee3744e276380b0ab774a7dcb253e3455e1468419cb2e 698 kind=0
-module fn fn.wasm sha256:746be50741851ecdb3df58c4385b9b581b85012a43cf82aa9f158c9ed1fa6442 4516 kind=1 arity=65
+module fn fn.wasm sha256:6cf8a355c1bd4a769f4313d747cad79f61ba56e2165a132c744304212a7ae45f 4524 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/handle!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,5 +83,9 @@ inline eve.thread.cell/find-pool
 inline eve.thread.cell/foreign!
 inline eve.thread.cell/member-pool
 inline eve.thread.cell/st
+type 1 [:fn [[:keyword] [:any [:open-protocol "eve.thread.cell/IRemoteEntry"]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/handle!" ["m"] [1 :if [2 :let "and__0" [3 :any "no-axiom map?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom contains?"] [7 :var "and__0"]]] [8 :let "case__0" [9 :let "r__gdf726957997_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf726957997_0"]]] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :any "no-axiom swap!"] [18 :if [19 :let "or__0" [20 :any "no-axiom vs.core/num-equals"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom vs.core/num-equals"]]] [25 :const nil] [26 :if [27 :any "no-axiom vs.core/num-equals"] [28 :call "eve.thread.cell/run-routed-task!" [29 :var "m"]] [30 :if [31 :any "no-axiom vs.core/num-equals"] [32 :call "eve.thread.cell/accept-result!" [33 :var "m"]] [34 :if [35 :let "or__0'1" [36 :any "no-axiom vs.core/num-equals"] [37 :if [38 :var "or__0'1"] [39 :var "or__0'1"] [40 :any "no-axiom vs.core/num-equals"]]] [41 :let "when_let__0" [42 :call "eve.thread.cell/find-pool" [43 :let "r__gdf726957997_2" [44 :any "no-axiom vs.core/rt-get-door"] [45 :if [46 :any "no-axiom vs.core/rt-same?"] [47 :any "no-axiom vs.core/prog--get--2"] [48 :var "r__gdf726957997_2"]]]] [49 :if [50 :var "when_let__0"] [51 :let "p" [52 :var "when_let__0"] [53 :call "eve.thread.cell/-on-member-update!" [54 :var "p"] [55 :var "m"]]] [56 :const nil]]] [57 :call "eve.thread.cell/foreign!" [58 :var "m"]]]]]]]] [59 :if [60 :let "and__0'1" [61 :any "no-axiom map?"] [62 :if [63 :var "and__0'1"] [64 :any "no-axiom contains?"] [65 :var "and__0'1"]]] [66 :call "eve.thread.cell/exit-notice!" [67 :var "m"]] [68 :if [69 :let "and__0'2" [70 :any "no-axiom clojure.core/identical?"] [71 :if [72 :var "and__0'2"] [73 :call "eve.thread.cell/member-pool"] [74 :var "and__0'2"]]] [75 :any "no-axiom swap!"] [76 :call "eve.thread.cell/foreign!" [77 :var "m"]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

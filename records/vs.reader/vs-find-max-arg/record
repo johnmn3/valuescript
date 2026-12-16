@@ -16,6 +16,10 @@ leaf fn 9 "reader-array?"
 leaf fn 10 "form-count"
 leaf fn 11 "js-nth"
 leaf fn 12 "vs.reader/vs-find-max-arg"
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "int-max"]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/vs-find-max-arg" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "xn" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :let "or__0" [7 :any "no-axiom ="] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom ="]]] [12 :const 1] [13 :if [14 :any "no-axiom ="] [15 :const 0] [16 :if [17 :any "op interop"] [18 :let "n" [19 :call "vs.reader/vs-parse-radix" [20 :any "op interop"] [21 :const 10]] [22 :if [23 :any "no-axiom js-nan?"] [24 :const 0] [25 :var "n"]]] [26 :const 0]]]]] [27 :if [28 :call "vs.reader/vs-anon-fn-form?" [29 :var "form"]] [30 :const 0] [31 :if [32 :any "no-axiom reader-array?"] [33 :let "n'1" [34 :any "no-axiom form-count"] [35 :loop [["i" [36 :const 0]] ["m" [37 :const 0]]] [38 :if [39 :any "no-axiom <"] [40 :recur [41 :any "no-axiom inc"] [42 :any "no-axiom int-max"]] [43 :var "m"]]]] [44 :const 0]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

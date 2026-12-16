@@ -1,0 +1,13 @@
++
+<
+=
+conj
+count
+deref
+nil?
+nth
+reset!
+vs.analyzer/caps-has?
+vs.analyzer/eo-capv
+vs.analyzer/eo-split
+vs.macros/defn-core

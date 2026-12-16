@@ -4,6 +4,10 @@ vs.analyzer/cost-core-of
 vs.analyzer/ty-env
 vs.analyzer/ty-frames
 vs.analyzer/ty-infer-root-now!
+vs.analyzer/ty-memo
+vs.analyzer/ty-memo-on
 vs.analyzer/ty-order
+vs.analyzer/ty-order-in
+vs.analyzer/ty-ver
 vs.core/prog-h-catch?
 vs.macros/defn-core

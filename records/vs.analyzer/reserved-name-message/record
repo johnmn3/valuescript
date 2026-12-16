@@ -23,5 +23,9 @@ leaf fn 16 "vs.analyzer/core-var?"
 leaf fn 17 "js-obj"
 leaf fn 18 " is a runtime internal (it implements an emitter intrinsic); choose another name"
 inline vs.analyzer/special-form-name?
+type 1 [:all [t0] [] [:fn [[t0 :string] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/reserved-name-message" ["nsn" "nm"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom string-starts-with?"]]] [8 :const nil] [9 :let "impl" [10 :call "vs.analyzer/reserved-runtime-name" [11 :var "nm"]] [12 :if [13 :let "and__0" [14 :var "impl"] [15 :if [16 :var "and__0"] [17 :call "vs.analyzer/link-word-free-in-ns?" [18 :var "nsn"] [19 :var "nm"]] [20 :var "and__0"]]] [21 :const nil] [22 :if [23 :var "impl"] [24 :any "no-axiom str"] [25 :if [26 :let "and__0'1" [27 :call "vs.analyzer/special-form-name?" [28 :var "nm"]] [29 :if [30 :var "and__0'1"] [31 :let "and__1" [32 :any "no-axiom not"] [33 :if [34 :var "and__1"] [35 :any "no-axiom not"] [36 :var "and__1"]]] [37 :var "and__0'1"]]] [38 :any "no-axiom str"] [39 :if [40 :let "or__0'1" [41 :any "no-axiom string-starts-with?"] [42 :if [43 :var "or__0'1"] [44 :var "or__0'1"] [45 :any "no-axiom string-starts-with?"]]] [46 :any "no-axiom str"] [47 :if [48 :let "and__0'2" [49 :call "vs.jit-wasm/w5-intrinsic-callee?" [50 :var "nm"]] [51 :if [52 :var "and__0'2"] [53 :let "and__1'1" [54 :any "no-axiom not"] [55 :if [56 :var "and__1'1"] [57 :any "no-axiom not"] [58 :var "and__1'1"]]] [59 :var "and__0'2"]]] [60 :any "no-axiom str"] [61 :const nil]]]]]]]]]
+cost none :any 3
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

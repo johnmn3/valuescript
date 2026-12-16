@@ -3,7 +3,7 @@ name eve.slab-io/region-store-i64!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:f873099f59a0fd0dcda6f6f840f852ae0a16b0781e40b8df9c133a69c4459291 180
 module meta meta.wasm sha256:5a602c5587ca98d5b682798cea2cec3373800b599e5e35f6415647739d88c02e 777 kind=0
-module fn fn.wasm sha256:5d3f0e8769fcaaa05c617211e395a7acd22ba64aeffead632b1159cbad5ef585 1463 kind=1 arity=67
+module fn fn.wasm sha256:f7f136246908ff8c9acd4a5321f38e6a093bfb50aa8def987b53d178704ac1cb 1344 kind=1 arity=67
 leaf meta 0 "eve.slab-io/region-store-i64!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +21,14 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
-leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 1 "eve.mem/-store-i64!"
 leaf fn 2 "vs.core/num-add"
-leaf fn 3 "eve.mem/-store-i64!"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "mmap/store-i64!"
-leaf fn 6 "mmap/i64!"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "mmap/store-i64!"
+leaf fn 5 "mmap/i64!"
+type 1 [:all [t0 t1 t2] [[:Arith :add t0 t1 :long]] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/region-store-i64!" ["r" "off" "v"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :op "+" ["raw" "raw"] [5 :var "r"] [6 :var "off"]] [7 :any "op do"]] [8 :call "eve.mem/-store-i64!" [9 :var "r"] [10 :var "off"] [11 :var "v"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

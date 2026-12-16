@@ -1,48 +1,39 @@
 vs-record 1
 name vs.analyzer/ty-cycle-vars
 source src/vs/analyzer.vs
-span sha256:65cf350c2a319124da1ecbfe587a7b20f74cc4e3e30db1f4c5a913eb087677af 530
-module fn fn.wasm sha256:39fbaac0ab80c2f1213fde59fc5174e8a95e577a3d758ebec77e1971b6337472 936 kind=1
-module clo-b5ed715bd794f02e clo-b5ed715bd794f02e.wasm sha256:e737bc3e82395e02382633710773f7b11fcd2282b40d9bdd72a2291e470184d8 1826 kind=1 cid=clo-b5ed715bd794f02e capc=0 argc=2
-module clo-eec0fa7e06c6c3a4 clo-eec0fa7e06c6c3a4.wasm sha256:f8e63f370b1581c07790471959ccd9f00055f4d3e7c7dd20d0711f7f2b47099d 374 kind=1 cid=clo-eec0fa7e06c6c3a4 capc=0 argc=2
-module clo-2b1045e939dd934e clo-2b1045e939dd934e.wasm sha256:ead0ee1fd819eb101488ec067a9accae06def7797ffe02607b264fbc1f262b21 1035 kind=1 cid=clo-2b1045e939dd934e capc=1 argc=2
-leaf fn 0 "vs.analyzer/ty-zonk"
-leaf fn 1 "make-fn-value"
-leaf fn 2 "vs.analyzer/ty-preds"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "count"
-leaf fn 6 "nth"
+span sha256:feb46afc211efab538aa60c12a3e0fb995b38dd803d2ca4d7df1b281c1f319fd 756
+module fn fn.wasm sha256:65e6fc0d86e90543678d893ba2e99d6e7404177e1bc3281382daa718c08ed28a 3304 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-pend"
+leaf fn 4 "count"
+leaf fn 5 "nth"
+leaf fn 6 "vs.analyzer/ty-zk"
 leaf fn 7 "conj"
 leaf fn 8 "vs.core/rt-supersede"
-leaf fn 9 "clo-b5ed715bd794f02e"
-leaf fn 10 "reduce"
-leaf fn 11 "clo-eec0fa7e06c6c3a4"
-leaf fn 12 "identity"
-leaf fn 13 "clo-2b1045e939dd934e"
-leaf clo-b5ed715bd794f02e 0 "nth"
-leaf clo-b5ed715bd794f02e 1 ":Arith"
-leaf clo-b5ed715bd794f02e 2 "values-equal"
-leaf clo-b5ed715bd794f02e 3 ":Join"
-leaf clo-b5ed715bd794f02e 4 ":Get"
-leaf clo-b5ed715bd794f02e 5 ":Assoc"
-leaf clo-b5ed715bd794f02e 6 ":Dissoc"
-leaf clo-b5ed715bd794f02e 7 ":Conj"
-leaf clo-b5ed715bd794f02e 8 ":Seqable"
-leaf clo-b5ed715bd794f02e 9 ":Reducible"
-leaf clo-b5ed715bd794f02e 10 ":Associative"
-leaf clo-b5ed715bd794f02e 11 ":Call"
-leaf clo-b5ed715bd794f02e 12 "some?"
-leaf clo-b5ed715bd794f02e 13 "vs.analyzer/ty-var?"
-leaf clo-b5ed715bd794f02e 14 "conj"
-leaf clo-eec0fa7e06c6c3a4 0 "vs.analyzer/ty-pred-in-vars"
-leaf clo-eec0fa7e06c6c3a4 1 "into"
-leaf clo-2b1045e939dd934e 0 "count"
-leaf clo-2b1045e939dd934e 1 "nth"
-leaf clo-2b1045e939dd934e 2 "values-equal"
-leaf clo-2b1045e939dd934e 3 "conj"
-inline vs.analyzer/ty-in?
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "vs.analyzer/ty-pred-ins-into"
+leaf fn 11 ":Arith"
+leaf fn 12 "values-equal"
+leaf fn 13 ":Join"
+leaf fn 14 ":Get"
+leaf fn 15 ":Assoc"
+leaf fn 16 ":Dissoc"
+leaf fn 17 ":Conj"
+leaf fn 18 ":Seqable"
+leaf fn 19 ":Reducible"
+leaf fn 20 ":Associative"
+leaf fn 21 ":Call"
+leaf fn 22 "vs.analyzer/ty-tv?"
+leaf fn 23 "get"
+leaf fn 24 "some?"
+leaf fn 25 "assoc"
 inline vs.analyzer/ty-out-ix
-inline vs.analyzer/ty-vmap
+inline vs.analyzer/ty-zonk-in
+type 1 [:fn [[] [:vec :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cycle-vars" [] [1 :let "sub" [2 :any "no-axiom deref"] [3 :let "pend" [4 :call "vs.analyzer/ty-pend"] [5 :let "ps" [6 :loop [["i" [7 :const 0]] ["acc" [8 :op "vector" []]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :any "conj-receiver"]] [14 :var "acc"]]] [15 :let "ins" [16 :loop [["i'1" [17 :const 0]] ["m" [18 :any "no-axiom vs.core/rt-kvmap-own"]]] [19 :if [20 :any "no-axiom <"] [21 :recur [22 :any "no-axiom +"] [23 :call "vs.analyzer/ty-pred-ins-into" [24 :any "no-axiom nth"] [25 :var "m"]]] [26 :var "m"]]] [27 :loop [["i'2" [28 :const 0]] ["seen" [29 :any "no-axiom vs.core/rt-kvmap-own"]] ["out" [30 :op "vector" []]]] [31 :if [32 :any "no-axiom <"] [33 :let "p" [34 :any "no-axiom nth"] [35 :let "h" [36 :any "no-axiom nth"] [37 :let "ix" [38 :call "vs.analyzer/ty-out-ix" [39 :var "h"]] [40 :let "v" [41 :if [42 :if [43 :any "no-axiom nil?"] [44 :const :other] [45 :any "no-axiom not"]] [46 :any "no-axiom nth"] [47 :const nil]] [48 :if [49 :if [50 :call "vs.analyzer/ty-tv?" [51 :var "v"]] [52 :if [53 :any "no-axiom some?"] [54 :any "no-axiom nil?"] [55 :const :other]] [56 :const :other]] [57 :recur [58 :any "no-axiom +"] [59 :any "no-axiom assoc"] [60 :op "conj" ["any" "any"] [61 :var "out"] [62 :var "v"]]] [63 :recur [64 :any "no-axiom +"] [65 :var "seen"] [66 :var "out"]]]]]]] [67 :var "out"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

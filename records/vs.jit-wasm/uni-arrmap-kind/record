@@ -2,7 +2,12 @@ vs-record 1
 name vs.jit-wasm/uni-arrmap-kind
 source src/vs/jit_wasm.vs
 span sha256:59f3c318e752fde2d089bd2051c653d469827d3a82a0beed867de430da64abdb 67
-module fn fn.wasm sha256:38e0ba973c61bed091c443d82563b29722076f432a8780bf8f1d600898073a74 517 kind=1
+module fn fn.wasm sha256:86d7e48d4085c4c6e3e1cf8b36db9b13cb23b3a129f2e59a1c2abec782e25332 542 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-wu-arrmap"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/uni-arrmap-kind" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const -1] [4 :const 1]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

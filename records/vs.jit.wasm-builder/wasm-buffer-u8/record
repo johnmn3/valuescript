@@ -4,5 +4,9 @@ source src/vs/jit/wasm_builder.vs
 span sha256:8ab5093db24b7b1e2dfbde390775a5f8fc252ad06bcd4f1643628fd7d8478cd3 52
 module fn fn.wasm sha256:0e25b4d7ae0ca721e959f149e233b201d0995d3ce96eb0f02c95d9112e185f65 371 kind=1
 leaf fn 0 "vs.jit.wasm-builder/-wasm-buffer-slab-u8"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-u8" ["mb"] [1 :call "vs.jit.wasm-builder/-wasm-buffer-slab-u8" [2 :var "mb"]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

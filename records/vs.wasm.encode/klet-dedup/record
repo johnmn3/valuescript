@@ -11,5 +11,9 @@ leaf fn 4 "vs.compiler-utils/form-nth"
 leaf fn 5 "vs.compiler-utils/form-index-of"
 leaf fn 6 "vs.compiler-utils/form-conj"
 leaf fn 7 "vs.compiler-utils/acc+"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/klet-dedup" ["rows"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "rows"]] [4 :loop [["i" [5 :const 0]] ["names" [6 :call "vs.compiler-utils/dsl-list0"]] ["a" [7 :call "vs.compiler-utils/acc"]]] [8 :if [9 :any "no-axiom >="] [10 :call "vs.compiler-utils/acc-list" [11 :var "a"]] [12 :let "r" [13 :call "vs.compiler-utils/form-nth" [14 :var "rows"] [15 :var "i"]] [16 :let "nm" [17 :call "vs.compiler-utils/form-nth" [18 :var "r"] [19 :const 0]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom inc"] [24 :call "vs.compiler-utils/form-conj" [25 :var "names"] [26 :var "nm"]] [27 :call "vs.compiler-utils/acc+" [28 :var "a"] [29 :var "r"]]] [30 :recur [31 :any "no-axiom inc"] [32 :var "names"] [33 :var "a"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

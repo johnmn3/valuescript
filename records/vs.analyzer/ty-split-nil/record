@@ -2,24 +2,33 @@ vs-record 1
 name vs.analyzer/ty-split-nil
 source src/vs/analyzer.vs
 span sha256:2a763956b9e91415dd12aeb16d662d8315f012344ff8f3698d2d07ea2dffb0d1 228
-module fn fn.wasm sha256:a24be00ad409a8c0d8654878570b22114b1b27cd0a755cbd76ec59729972f42e 1251 kind=1
-leaf fn 0 "vs.analyzer/ty-walk"
-leaf fn 1 "vs.analyzer/ty-var?"
-leaf fn 2 "vs.analyzer/ty-fresh"
-leaf fn 3 ":or"
-leaf fn 4 ":nil"
-leaf fn 5 "vs.core/rt-vec-lit"
-leaf fn 6 "vs.analyzer/ty-zonk"
-leaf fn 7 "vs.analyzer/ty-vars-walk"
-leaf fn 8 "count"
-leaf fn 9 "nth"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.analyzer/ty-sub"
-leaf fn 12 "lookup-value"
-leaf fn 13 "assoc"
+module fn fn.wasm sha256:2b8e8bf464281b8960aefa3a2cf7eabd2eeb718a2be3893332485859455a7793 1402 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-walk-in"
+leaf fn 4 "vs.analyzer/ty-var?"
+leaf fn 5 "vs.analyzer/ty-ctr"
+leaf fn 6 "reset!"
+leaf fn 7 "t"
+leaf fn 8 "str"
+leaf fn 9 ":or"
+leaf fn 10 ":nil"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.analyzer/ty-occ?"
+leaf fn 13 "values-equal"
 leaf fn 14 ":any"
 leaf fn 15 ":recursive-type"
-leaf fn 16 "swap!"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.analyzer/ty-woke!"
+leaf fn 18 "vs.analyzer/ty-zk"
 inline vs.analyzer/ty-bind!
+inline vs.analyzer/ty-fresh
+inline vs.analyzer/ty-walk
+inline vs.analyzer/ty-zonk
+type 1 [:fn [[:none] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-split-nil" ["t"] [1 :let "w" [2 :call "vs.analyzer/ty-walk" [3 :var "t"]] [4 :if [5 :call "vs.analyzer/ty-var?" [6 :var "w"]] [7 :let "t2" [8 :call "vs.analyzer/ty-fresh"] [9 :any "op do"]] [10 :call "vs.analyzer/ty-zonk" [11 :var "w"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

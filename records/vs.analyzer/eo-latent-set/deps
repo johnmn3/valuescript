@@ -1,6 +1,6 @@
 +
 <
-conj
-hash-set
 vs.analyzer/eo-lat?
+vs.core/rt-set-assoc
+vs.core/rt-setof-own
 vs.macros/defn-core

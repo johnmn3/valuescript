@@ -8,14 +8,15 @@
    when the form's row exceeds it. Authority narrows through every eval and never widens. The ceiling holds through
    an undeclared (effect-polymorphic) evaluator, a nested eval, a future, and a closure that escapes the narrow frame.
    resolve, ns-resolve, requiring-resolve and find-var answer a Var only when its published row is within the ceiling.
-   TS-U4.11: the runtime compiler's added cost per eval. One admit-form! per eval, and the time it takes, are printed as
-   EVAL-CEILING-COST.
-   Red today: :vs/caps and vs.cap/*ceiling* do not exist. session.vs runtime-compiler (:1148) runs any form, and
+   TS-U4.11: the runtime compiler's added cost per eval. One caps-admit-form! per eval, and the time it takes, are
+   printed as EVAL-CEILING-COST.
+   Red today: :vs/caps and vs.analyzer/caps-admit-form! do not exist, and nothing reads vs.cap/*ceiling* (step 2
+   built the Var). session.vs runtime-compiler (:1148) runs any form, and
    core.vs prog-h-ns-resolve (:13443) answers any Var."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.cap :as cap]
-            [vs.types.caps :as caps]))
+            [vs.analyzer :as an]))
 
 (defn- thrown [f] (try (f) nil (catch Exception e e)))
 (defn- msgs
@@ -123,11 +124,11 @@
 
 (deftest the-check-reads-summaries-once-per-eval
   (let [n 200
-        c0 @caps/checks
+        c0 @an/caps-checks
         t0 (System/nanoTime)
         _ (dotimes [_ n] (eval-none '(u4-eval-test/plain 1)))
         t1 (System/nanoTime)
-        c1 @caps/checks]
+        c1 @an/caps-checks]
     (testing "one admit-form! per eval: callees' rows are read from their published rows, not re-inferred"
       (is (= n (- (:n c1) (:n c0)))))
     (println (str "EVAL-CEILING-COST: n=" n

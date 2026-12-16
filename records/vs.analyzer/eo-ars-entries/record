@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-ars-entries
 source src/vs/analyzer.vs
 span sha256:cf1ed7889b5c7c3059be77f7614e4e6f12bb937315d306debbd8432196bf3771 539
-module fn fn.wasm sha256:bcbd579f5797ee174f18f906a3a4c7020e37868bbbfd4ba139fa1a8a6726eb08 2137 kind=1
+module fn fn.wasm sha256:f54155d5b99e084efe7e44e46151e1d1952829a5b64368f3e449e0bb3a388805 2141 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "form-count"
@@ -17,5 +17,9 @@ leaf fn 10 ""
 leaf fn 11 "shared"
 inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-top-entry
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj t3 t4 t5] [:Counted t1] [:Join [:tuple t0 :long :boolean :long [:tuple] :long [:vec :long] :string] [:tuple t0 :long :boolean :long [:tuple] :long [:vec :long] :string [:tuple]] t4] [:Join [:tuple] t5 t3] [:Seqable t1 t6] [:Seqable t6 t7]] [:fn [[t0 t1 [:or :nil t2]] t3]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-ars-entries" ["q" "ars" "bottom?"] [1 :loop [["k" [2 :const 0]] ["out" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :let "ps" [7 :any "no-axiom nth"] [8 :let "amp" [9 :call "vs.analyzer/eo-amp" [10 :var "ps"]] [11 :let "nfix" [12 :if [13 :any "no-axiom <"] [14 :any "no-axiom form-count"] [15 :var "amp"]] [16 :recur [17 :any "no-axiom +"] [18 :any "conj-receiver"]]]]] [19 :var "out"]]]]
+cost none :any 5
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

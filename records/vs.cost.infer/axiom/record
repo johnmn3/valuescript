@@ -1,9 +1,9 @@
 vs-record 1
 name vs.cost.infer/axiom
 source src/vs/cost/infer.vs
-span sha256:6f645c794e58fc8daca3c8d375ab86cefdfbc35aeb163782e2d727ccd592dae0 256
-module fn fn.wasm sha256:0b17d96a4a06de51350b73f1d5252214f58033ad3ba6d16eecabc307b13ad4c2 1230 kind=1
-module meta meta.wasm sha256:682fdbb5aedbd36779db43d41b20011fca2c2bbd2e780d269cb2809d6143b5d9 774 kind=0
+span sha256:51e9bad6c184e09013461dfb385c2d059241c11d9bae59f161bb6c3acb84cbbd 271
+module fn fn.wasm sha256:3809f51472c66b26ee641c7883f8e2e4066ef28fa5712e00e16b1ffe189acc5e 1188 kind=1
+module clo-43c1987695c5cfa8 clo-43c1987695c5cfa8.wasm sha256:f9677d3009cc5e937a842e4cb3808b1ba1e8ebd97498f6f60a853d088b56a49b 346 kind=1 cid=clo-43c1987695c5cfa8 capc=0 argc=1
 leaf fn 0 "\x02:axioms"
 leaf fn 1 "get"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -20,35 +20,16 @@ leaf fn 12 "throw-error"
 leaf fn 13 "vs.cost.infer/q"
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "vs.cost.infer/lf"
-leaf fn 16 "make-fn-value"
+leaf fn 16 "clo-43c1987695c5cfa8"
 leaf fn 17 "\x02:B"
-leaf fn 18 "map"
+leaf fn 18 "vs.cost.infer/v-map"
 leaf fn 19 "vs.cost.infer/weigh"
-leaf fn 20 "\x02:const"
-leaf fn 21 "vs.cost.infer/r+"
-leaf fn 22 "\x02:coef"
-leaf fn 23 "merge-with"
-leaf meta 0 "vs.cost.infer/axiom"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01axiom"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01op"
-leaf meta 12 "\x01reps"
-leaf meta 13 "\x01sizes"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.cost.infer/lf+
+leaf fn 20 "vs.cost.infer/lf+"
+leaf clo-43c1987695c5cfa8 0 "vs.cost.infer/q"
 inline vs.cost.infer/none!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Arith :quot :long t5 t6] [:Arith :quot :long t7 t8] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t11] t12] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t13] t14] [:Arith :quot [:or :nil t11] [:or :nil t11] t15] [:Arith :quot [:or :nil t13] [:or :nil t13] t16] [:Arith :quot t5 t5 t9] [:Arith :quot t7 t7 t10] [:Arith :rem [:or :nil t11] [:any [:no-summary "second"]] t19] [:Arith :rem [:or :nil t13] [:any [:no-summary "second"]] t20] [:Arith :rem t5 :long t17] [:Arith :rem t7 :long t18] [:Get t0 [:key :axioms] t26] [:Get t0 [:key :res] t25] [:Get t21 t22 t23] [:Get t21 t24 [:or :nil t5]] [:Get t25 [:key :A] t24] [:Get t25 [:key :B] t22] [:Get t26 [:tuple t2 t3] t21] [:Join [:tuple :long :long] t27 t28] [:Join [:tuple :long :long] t29 t30] [:Join [:tuple t10 t8] [:tuple t16 t14] t29] [:Join [:tuple t9 t6] [:tuple t15 t12] t27] [:Seqable t23 [:or :nil t7]] [:Seqable t4 t31] [:Seqable t5 t11] [:Seqable t7 t13]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/axiom" ["ctx" "node" "op" "reps" "sizes"] [1 :let "r" [2 :any "no-axiom get"] [3 :let "res" [4 :any "no-axiom get"] [5 :if [6 :let "or__0" [7 :any "no-axiom nil?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom nil?"]]] [12 :call "vs.cost.infer/none!" [13 :const :other] [14 :var "node"]] [15 :call "vs.cost.infer/lf+" [16 :call "vs.cost.infer/lf" [17 :call "vs.cost.infer/q" [18 :any "no-axiom get"]] [19 :any "no-axiom vs.core/rt-kvmap-own"]] [20 :call "vs.cost.infer/weigh" [21 :var "node"] [22 :call "vs.cost.infer/v-map" [23 :fn []] [24 :any "no-axiom get"]] [25 :var "sizes"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

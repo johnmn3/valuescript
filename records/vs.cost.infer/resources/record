@@ -1,9 +1,8 @@
 vs-record 1
 name vs.cost.infer/resources
 source src/vs/cost/infer.vs
-span sha256:72b1d3b005d755fb2b5e7a70a831623ecc8bc668e3a24b07c449dbbc34b5a7c2 136
-module value value.wasm sha256:3879f820c71d6d106564772dec16b3d7f0a78c43b7aa61cbd19b549b1c97ce68 609 kind=2
-module meta meta.wasm sha256:d8855b5884f1c3ece5fdbbdba0f7b05c1368083c1cdde34edde05b1641068708 619 kind=0
+span sha256:d4962845e37e532295772695d6a16b8b26da2ff0386670353f93a51ebdc7cefd 196
+module value value.wasm sha256:a4ed3a62e656130403923b8faeb85f28457bed0669c0fc465eae1339e1104ea0 717 kind=2
 leaf value 0 "\x02:name"
 leaf value 1 "\x02:c"
 leaf value 2 "\x02:p"
@@ -20,18 +19,15 @@ leaf value 12 "b."
 leaf value 13 "q."
 leaf value 14 "\x02:c15"
 leaf value 15 "\x02:c15-size"
-leaf value 16 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.cost.infer/resources"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01resources"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf value 16 "sigma"
+leaf value 17 "s."
+leaf value 18 "r."
+leaf value 19 "\x02:sigma"
+leaf value 20 "\x02:sigma-size"
+leaf value 21 "vs.core/rt-vec-lit"
+type 1 [:tuple [:named {:A :keyword :B :keyword :c :string :name :string :p :string}] [:named {:A :keyword :B :keyword :c :string :name :string :p :string}] [:named {:A :keyword :B :keyword :c :string :name :string :p :string}]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/resources" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

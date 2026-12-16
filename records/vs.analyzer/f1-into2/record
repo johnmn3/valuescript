@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-into2
 source src/vs/analyzer.vs
-span sha256:5dc27608086242c3c882ea3ddd345ca70c1b0748f19c32699370d5f807d0f36a 2356
-module fn fn.wasm sha256:1f77f2d4cf6a486b794edc7c2f8c145f6c618d55b36a17e28bc442dab10d2b4a 8760 kind=1
+span sha256:c95c0a8b3938e49310a074097f8f82edbd9ceb13624e488f5103c30b07b257a0 1585
+module fn fn.wasm sha256:2c7a1f2a13269000fe3931a677c4543f5e22e9873f50cf3448d8920a87c8c8a3 4777 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -12,44 +12,29 @@ leaf fn 5 "->>"
 leaf fn 6 "vs.analyzer/f1-core-head?"
 leaf fn 7 "vs.analyzer/f1-xthread-form?"
 leaf fn 8 "vs.analyzer/f1-thread-last-expand"
-leaf fn 9 "vs.analyzer/form-set?"
-leaf fn 10 "vs.analyzer/pl-empty-target?"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/f1-step-kind-x"
-leaf fn 13 "vs.analyzer/make-vector"
-leaf fn 14 "vs.analyzer/accumulator-4"
-leaf fn 15 "vs.analyzer/reader-accum-push"
-leaf fn 16 "vs.analyzer/pl-mode"
-leaf fn 17 "lookup-value"
-leaf fn 18 "deref"
-leaf fn 19 "VS_PIPE"
-leaf fn 20 "System/getenv"
-leaf fn 21 "0"
-leaf fn 22 "reset!"
-leaf fn 23 "vs.analyzer/pl-legal"
-leaf fn 24 "nth"
-leaf fn 25 "fn"
-leaf fn 26 "fn*"
-leaf fn 27 "vs.analyzer/f1-purity"
-leaf fn 28 "pure"
-leaf fn 29 "vs.analyzer/f1-arg-purity"
-leaf fn 30 "comp"
-leaf fn 31 "clojure.core"
-leaf fn 32 "vs.reader-host/sym"
-leaf fn 33 "vs.analyzer/accumulator-1"
-leaf fn 34 "vs.analyzer/accumulator-2"
-leaf fn 35 "vs.analyzer/make-list"
-leaf fn 36 "vs.analyzer/f1-into-form"
-leaf fn 37 "vs.analyzer/pl-explaining"
-leaf fn 38 "vs.analyzer/pl-rows"
-leaf fn 39 "vs.analyzer/pl-off"
-leaf fn 40 "impure-stage"
-leaf fn 41 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.analyzer/reader-form-meta-form"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/f1-step-kind-x"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "vs.analyzer/accumulator-4"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "fn"
+leaf fn 16 "fn*"
+leaf fn 17 "vs.analyzer/f1-purity"
+leaf fn 18 "pure"
+leaf fn 19 "vs.analyzer/f1-arg-purity"
+leaf fn 20 "comp"
+leaf fn 21 "clojure.core"
+leaf fn 22 "vs.reader-host/sym"
+leaf fn 23 "vs.analyzer/accumulator-1"
+leaf fn 24 "vs.analyzer/accumulator-2"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "vs.analyzer/f1-into-form"
 inline vs.analyzer/f1-any-thread-form?
-inline vs.analyzer/f1-rev
 inline vs.analyzer/f1-step-pure?
-inline vs.analyzer/pl-off!
-inline vs.analyzer/pl-off-row!
-inline vs.analyzer/pl-on?
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-into2" ["f" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :if [5 :any "no-axiom reader-symbol?"] [6 :any "no-axiom ="] [7 :const :other]] [8 :const :other]] [9 :let "t" [10 :any "no-axiom form-nth"] [11 :let "c0" [12 :any "no-axiom form-nth"] [13 :let "c" [14 :if [15 :call "vs.analyzer/f1-any-thread-form?" [16 :var "c0"] [17 :var "locals"] [18 :var "ns"]] [19 :call "vs.analyzer/f1-thread-last-expand" [20 :var "c0"]] [21 :var "c0"]] [22 :if [23 :if [24 :any "no-axiom form-vector?"] [25 :if [26 :any "no-axiom ="] [27 :any "no-axiom nil?"] [28 :const :other]] [29 :const :other]] [30 :let "ch" [31 :loop [["c'1" [32 :var "c"]] ["ks" [33 :call "vs.analyzer/reader-accum-new"]] ["gs" [34 :call "vs.analyzer/reader-accum-new"]] ["m" [35 :const 0]]] [36 :let "kd" [37 :call "vs.analyzer/f1-step-kind-x" [38 :var "c'1"] [39 :const 3] [40 :var "locals"] [41 :var "ns"]] [42 :if [43 :any "no-axiom nil?"] [44 :call "vs.analyzer/make-vector" [45 :call "vs.analyzer/accumulator-4" [46 :call "vs.analyzer/make-vector" [47 :var "ks"]] [48 :call "vs.analyzer/make-vector" [49 :var "gs"]] [50 :var "c'1"] [51 :var "m"]]] [52 :recur [53 :any "no-axiom form-nth"] [54 :call "vs.analyzer/reader-accum-push" [55 :var "ks"] [56 :any "no-axiom form-nth"]] [57 :call "vs.analyzer/reader-accum-push" [58 :var "gs"] [59 :any "no-axiom form-nth"]] [60 :any "no-axiom +"]]]]] [61 :let "heads" [62 :any "no-axiom form-nth"] [63 :let "gs'1" [64 :any "no-axiom form-nth"] [65 :let "x" [66 :any "no-axiom form-nth"] [67 :let "m'1" [68 :any "no-axiom form-nth"] [69 :if [70 :any "no-axiom ="] [71 :const nil] [72 :if [73 :loop [["i" [74 :const 0]]] [75 :if [76 :any "no-axiom <"] [77 :if [78 :call "vs.analyzer/f1-step-pure?" [79 :any "no-axiom form-nth"] [80 :var "locals"] [81 :var "ns"]] [82 :recur [83 :any "no-axiom +"]] [84 :const :other]] [85 :const :other]]] [86 :let "xf" [87 :call "vs.analyzer/make-list" [88 :loop [["i'1" [89 :any "no-axiom -"]] ["acc" [90 :call "vs.analyzer/accumulator-1" [91 :call "vs.reader-host/sym" [92 :const :other] [93 :const :other]]]]] [94 :if [95 :any "no-axiom >="] [96 :recur [97 :any "no-axiom -"] [98 :call "vs.analyzer/reader-accum-push" [99 :var "acc"] [100 :call "vs.analyzer/make-list" [101 :call "vs.analyzer/accumulator-2" [102 :any "no-axiom form-nth"] [103 :any "no-axiom form-nth"]]]]] [104 :var "acc"]]]] [105 :let "g" [106 :call "vs.analyzer/make-list" [107 :call "vs.analyzer/accumulator-4" [108 :any "no-axiom form-nth"] [109 :var "t"] [110 :var "xf"] [111 :var "x"]]] [112 :if [113 :any "no-axiom nil?"] [114 :const nil] [115 :var "g"]]]] [116 :const nil]]]]]]]] [117 :const nil]]]]] [118 :const nil]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,47 +1,27 @@
 vs-record 1
 name vs.cost.infer/raw-number?
 source src/vs/cost/infer.vs
-span sha256:32a48c7b036bdd60a13866630d1b218a681d09b74390b6cf757618560cf7267e 411
-module fn fn.wasm sha256:9647cfcb454ef62900fcfaf9b1422514a1c1b18131447e0d45ff3265db1add58 2002 kind=1
-module meta meta.wasm sha256:0948417e9c3cbeac42395bd6a962be839bbba47193750fcf210d64639cdb969f 1001 kind=0
+span sha256:be4f2aacc147c1c148ca09774fba7d38db086531ac2008160fd0ae28babbc7e2 405
+module fn fn.wasm sha256:c7e1ab2d8bfffd6c4cf3042be30f94746cd5845dddaa9f1259b33e00a2b47599 1250 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:const"
-leaf fn 2 "identical?"
+leaf fn 2 "values-equal"
 leaf fn 3 "vs.core/num-integer?"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-gt"
+leaf fn 4 "less-than"
+leaf fn 5 "greater-than"
 leaf fn 6 "\x02:var"
 leaf fn 7 "\x02:held"
 leaf fn 8 "get"
-leaf fn 9 "contains?"
+leaf fn 9 "vs.cost.infer/in?"
 leaf fn 10 "\x02:op"
 leaf fn 11 "number"
 leaf fn 12 "\x02:axioms"
 leaf fn 13 "vs.core/rt-vec-lit"
 leaf fn 14 "\x02:answers"
-leaf fn 15 "vs.core/num-equals"
-leaf meta 0 "vs.cost.infer/raw-number?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01raw-number?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "may node n, a result of the definition, answer a number from raw flight (S6): a constant past the permanent boxes,\x0a   a local nothing holds in a handle, an op that answers a number"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01_"
-leaf meta 13 "\x01k"
-leaf meta 14 "\x01a"
-leaf meta 15 "\x01b"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/scalar
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :axioms] t4] [:Get t0 [:key :held] t5] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2] [:Seqable t1 t7] [:Seqable t5 t6]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/raw-number?" ["ctx" "p__1"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :if [12 :any "no-axiom ="] [13 :let "and__0" [14 :any "no-axiom vs.core/num-integer?"] [15 :if [16 :var "and__0"] [17 :let "or__0" [18 :any "no-axiom <"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom >"]]] [23 :var "and__0"]]] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom not"] [27 :if [28 :any "no-axiom ="] [29 :any "no-axiom ="] [30 :const :other]]]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

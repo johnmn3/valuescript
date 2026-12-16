@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/node-u8
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:c3d71cf328d0234d6e208a97f4dddf0404901ed9fe4e0bbfdfb7183b129f45b2 875
 module meta meta.wasm sha256:e3227d5810920fd1a22bde7da54378077e83441ba158a5233dc42f64ec82317e 1049 kind=0
-module fn fn.wasm sha256:b5ff73d8e0fb6aae53131eb4add23d533e31c83f25c6ada99b64c07daaf496ee 11075 kind=1 arity=67
+module fn fn.wasm sha256:fccc6ba26fcc242417a8f4c0bc1d745e0dcfaa004127570d24c2e5e137bc685b 12258 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/node-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,27 +41,30 @@ leaf fn 12 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "\x02:vs-lay--1267614709"
 leaf fn 15 "\x02:regions"
-leaf fn 16 "vs.core/num-int"
-leaf fn 17 "aget"
-leaf fn 18 "eve.mem/IHeapBytes--vs-t--heap-bytes"
-leaf fn 19 "vs.core/rt-ptc-call1"
-leaf fn 20 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 21 "\x02:data-offsets"
-leaf fn 22 "\x02:block-sizes"
-leaf fn 23 "vs.core/num-mul"
-leaf fn 24 "vs.core/num-add"
-leaf fn 25 "vs.core/num-ulong"
-leaf fn 26 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
-leaf fn 27 "vs.core/rt-ptc-call2"
-leaf fn 28 "vs.core/num-long"
-leaf fn 29 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-u8"
-leaf fn 30 "vs.core/rt-ptc-call3"
-leaf fn 31 "vs.core/num-double"
+leaf fn 16 "aget"
+leaf fn 17 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf fn 18 "vs.core/rt-ptc-call1"
+leaf fn 19 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 20 "\x02:data-offsets"
+leaf fn 21 "\x02:block-sizes"
+leaf fn 22 "vs.core/num-mul"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "vs.core/num-ulong"
+leaf fn 25 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
+leaf fn 26 "vs.core/rt-ptc-call2"
+leaf fn 27 "vs.core/num-long"
+leaf fn 28 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-u8"
+leaf fn 29 "vs.core/rt-ptc-call3"
+leaf fn 30 "vs.core/num-double"
 inline eve.deftype-proto.alloc/-sio-read-u8
 inline eve.deftype-proto.alloc/node-at
 inline eve.deftype-proto.alloc/node-ctx*
 inline eve.deftype-proto.alloc/node-heap-bytes
 inline eve.deftype-proto.alloc/node-region
 inline eve.mem/-plain-load-u8
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/node-u8" ["sio" "slab-off" "field-off"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

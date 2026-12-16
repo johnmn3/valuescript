@@ -5,7 +5,7 @@ span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 493
 order 1000000
 module value value.wasm sha256:ab0aaff7603c0fcd74fdcfc006199050388e85e1d7ec94896b37f01e02566eda 515 kind=2
 module meta meta.wasm sha256:06bf53ba9d2f23d9315c47db0fd5dfc575f20a98e1bcb626acd7d788d7867d3c 692 kind=0
-module fn fn.wasm sha256:f87fae307d0a841c060227026228ed6d26262752107f9967b0d0f27e955f54f1 9298 kind=1 arity=69
+module fn fn.wasm sha256:d0473cd39f2f935f718b3f5535432a0f65e124a4d7707d6d2898bfc81d97a074 8673 kind=1 arity=69
 leaf value 0 "eve.flat.chunk/scan!"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -73,12 +73,15 @@ leaf fn 47 "vs.core/rt-nth-door"
 leaf fn 48 "vs.core/prog--nth--2"
 leaf fn 49 "nth"
 leaf fn 50 "next"
-leaf fn 51 "vs.core/num-add"
-leaf fn 52 "keys"
-leaf fn 53 "eve.flat.chunk/sort-by-key-bytes"
-leaf fn 54 "map?"
-leaf fn 55 "eve.flat.chunk/shaped-keys"
-leaf fn 56 "vs.core/rt-vec-lit"
-leaf fn 57 "eve.flat.chunk/BytesVal"
+leaf fn 51 "keys"
+leaf fn 52 "eve.flat.chunk/sort-by-key-bytes"
+leaf fn 53 "map?"
+leaf fn 54 "eve.flat.chunk/shaped-keys"
+leaf fn 55 "vs.core/rt-vec-lit"
+leaf fn 56 "eve.flat.chunk/BytesVal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] :nil t3] [:Get [:or :nil t0] [:key :vs-type] t4] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t5] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t6] [:Get [:or :nil t2] [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] t7]] [:fn [[:nil [:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :boolean :nil]] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/scan!" ["rep" "counts" "shapes" "types" "key?"] [1 :if [2 :let "or__0" [3 :any "no-axiom keyword?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom symbol?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :any "no-axiom string?"]]]]] [13 :let "c" [14 :let "or__0'1" [15 :if [16 :if [17 :any "no-axiom vs.core/rt-map?"] [18 :let "r__gdf280464467_0" [19 :any "no-axiom vs.core/rt-get-door"] [20 :if [21 :any "no-axiom vs.core/rt-same?"] [22 :any "no-axiom vs.core/prog--get--2"] [23 :var "r__gdf280464467_0"]]] [24 :any "no-axiom vs.core/rt-var?"]] [25 :call "vs.interop/invoke" [26 :var "counts"] [27 :const :other] [28 :var "rep"]] [29 :if [30 :any "no-axiom coll?"] [31 :let "r__gdf280464467_1" [32 :any "no-axiom vs.core/rt-get-door"] [33 :if [34 :any "no-axiom vs.core/rt-same?"] [35 :any "no-axiom vs.core/prog--get--2"] [36 :var "r__gdf280464467_1"]]] [37 :call "vs.interop/invoke" [38 :var "counts"] [39 :const :other] [40 :var "rep"]]]] [41 :if [42 :var "or__0'1"] [43 :var "or__0'1"] [44 :let "c'1" [45 :any "no-axiom long-array"] [46 :any "op do"]]]] [47 :any "op do"]] [48 :if [49 :any "no-axiom vs.core/num-equals"] [50 :any "op do"] [51 :if [52 :any "no-axiom vs.core/num-equals"] [53 :let "tv" [54 :var "rep"] [55 :let "tk" [56 :any "vector-items"] [57 :any "op do"]]] [58 :if [59 :any "no-axiom map?"] [60 :call "eve.flat.chunk/scan-map!" [61 :var "rep"] [62 :var "counts"] [63 :var "shapes"] [64 :var "types"]] [65 :if [66 :any "no-axiom vs.core/num-equals"] [67 :const nil] [68 :if [69 :any "no-axiom coll?"] [70 :any "op do"] [71 :const nil]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

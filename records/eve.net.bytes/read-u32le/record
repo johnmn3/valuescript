@@ -3,7 +3,7 @@ name eve.net.bytes/read-u32le
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:d53536f4a75e5cc1a298fe444224fb44614f83501df821b75dae4115f241b788 164
 module meta meta.wasm sha256:b2e7e4721c66fdeab5241bda0e173f246559534ed421a3770f3e0fc9b691fe41 833 kind=0
-module fn fn.wasm sha256:309fa7a2c5e8e3c7d5d9a70ca4101cfc4b27789fcefe2b7857a4ad70ba287fc8 1136 kind=1 arity=66
+module fn fn.wasm sha256:b071f9dd1cca8bc5edcb09dc13e473548fa3d0313eedff9adb3a37afd2d412cf 1144 kind=1 arity=66
 leaf meta 0 "eve.net.bytes/read-u32le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,5 +38,9 @@ leaf fn 12 "vs.core/num-inc"
 leaf fn 13 "vs.core/num-mul"
 leaf fn 14 "vs.core/num-add"
 inline eve.net.bytes/ub
+type 1 [:all [t0] [] [:fn [[t0 :none] [:any [:arity "vs.core/num-add" 4]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/read-u32le" ["b" "i"] [1 :let "ub" [2 :call "eve.net.bytes/ub"] [3 :op "+" ["raw" "raw" "raw" "raw"] [4 :any "op call"] [5 :op "*" ["raw" "raw"] [6 :const 256] [7 :any "op call"]] [8 :op "*" ["raw" "raw"] [9 :const 65536] [10 :any "op call"]] [11 :op "*" ["raw" "raw"] [12 :const 16777216] [13 :any "op call"]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

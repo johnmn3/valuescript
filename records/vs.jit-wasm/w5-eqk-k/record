@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-eqk-k
 source src/vs/jit_wasm.vs
 span sha256:10c398cda38f39b29852ea5c5a98844e8dd98255d1107cd8f2c89dbd67ab8316 259
-module fn fn.wasm sha256:bbf4e32280185ef551600dd17d8e8913943ef5db7c9cc05e03dbba90a36aa18a 1250 kind=1
+module fn fn.wasm sha256:d99398685b6139035a7efe027ed1cced9e971c0e3cbef1753cecf743f825d3a6 1275 kind=1
 module clo-190ca97d46455d0b clo-190ca97d46455d0b.wasm sha256:32b4fd77335d4b75b0fb26a9b52e8681349c38e0ccf11a933b0dc46d386c78a4 1033 kind=1 cid=clo-190ca97d46455d0b capc=0 argc=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -19,5 +19,10 @@ leaf clo-190ca97d46455d0b 5 "less-or-equal"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-eqk-k" ["test"] [1 :let "a0" [2 :call "vs.jit-wasm/call-arg" [3 :var "test"] [4 :const 0]] [5 :let "a1" [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 1]] [9 :let "k?" [10 :fn []] [11 :if [12 :any "op call"] [13 :const 1] [14 :if [15 :any "op call"] [16 :const 0] [17 :const -1]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

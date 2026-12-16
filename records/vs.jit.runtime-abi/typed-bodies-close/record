@@ -2,12 +2,19 @@ vs-record 1
 name vs.jit.runtime-abi/typed-bodies-close
 source src/vs/jit/runtime_abi.vs
 span sha256:4032b6f28aba1371c8d60331e2693f5366c7573c0da38c789043a055506d3aa5 546
-module fn fn.wasm sha256:2056643858dc0831ffeba9388fb32979b8354c3cf78d2f95a0bfbf057fe706d0 773 kind=1
+module fn fn.wasm sha256:88600945f4b86a87cb7a6ca3f53af45028041d1bdda81aed7eeb2cce0b22bcaa 940 kind=1
 leaf fn 0 "vs.jit-wasm/-vnth"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
-leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-length"
 leaf fn 3 "vs.jit.wasm-builder/patch-uleb5"
 leaf fn 4 "\x02:ok"
-inline vs.jit.wasm-builder/wasm-buffer-length
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 t3 t4]] [:fn [[t0 t1 t2 t3] :keyword]]]
+typed 0 any,any,long,long>any fn$t0
+typed 1 any,any,double,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.runtime-abi/typed-bodies-close" ["mb" "positions" "nown" "n"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

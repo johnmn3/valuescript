@@ -5,5 +5,9 @@ span sha256:36323ff37d1b78e4174774424c8aa6a8528e8816f1381665f38c3cbb458f37f8 344
 module fn fn.wasm sha256:43d6ca9a4a65cd33101459852a12cc1d2a3ba9994ba9827d4adc889a9ccc1272 1294 kind=1
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/wm-magic?" ["rd"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom ="] [7 :if [8 :any "no-axiom ="] [9 :if [10 :any "no-axiom <"] [11 :const :other] [12 :const :other]] [13 :const :other]] [14 :const :other]] [15 :const :other]] [16 :const :other]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

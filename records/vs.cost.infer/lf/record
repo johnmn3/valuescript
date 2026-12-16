@@ -1,35 +1,21 @@
 vs-record 1
 name vs.cost.infer/lf
 source src/vs/cost/infer.vs
-span sha256:fced0c8ee553fcf9fbc20b0d620fa37dd3d26be466340013440b6cd285d4fb1a 83
-module fn fn.wasm sha256:4ce0abaf3199ec4c70b00ec0706c1801d6bef3bab246f7895021f7c61d42cdcc 509 kind=1
-module clo-fb726985d540efb5 clo-fb726985d540efb5.wasm sha256:527b9f25322a35f490fd5975528d9f749a8b60782d2a68b6c230ce00a99a2a31 437 kind=1 cid=clo-fb726985d540efb5 capc=0 argc=1
-module meta meta.wasm sha256:0e1d5272ca4594df47a4329f1fca4c8f225a2b722d42c2a73552081594cc2362 717 kind=0
+span sha256:3d7e7c50578b412dc870442d71b16e6602e60663097d6da0cb0235eec5153c18 82
+module fn fn.wasm sha256:e02c34b766deaabc1b26ecc0119011442e00f65f082ccb35ad9922165413564c 531 kind=1
+module clo-093b5e9dd8936e53 clo-093b5e9dd8936e53.wasm sha256:0b336686c277207a0e99db8ec7e850cb9ae63d1e06c1051801225cc8791cdae5 423 kind=1 cid=clo-093b5e9dd8936e53 capc=0 argc=1
 leaf fn 0 "\x02:const"
 leaf fn 1 "\x02:coef"
-leaf fn 2 "vs.core/rt-kvmap-own"
-leaf fn 3 "clo-fb726985d540efb5"
-leaf fn 4 "remove"
-leaf fn 5 "into"
-leaf clo-fb726985d540efb5 0 "nth"
-leaf clo-fb726985d540efb5 1 "first"
-leaf clo-fb726985d540efb5 2 "vs.core/num-equals"
-leaf meta 0 "vs.cost.infer/lf"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lf"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "\x01m"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 2 "clo-093b5e9dd8936e53"
+leaf fn 3 "vs.cost.infer/v-remove"
+leaf fn 4 "vs.cost.infer/m-of"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf clo-093b5e9dd8936e53 0 "nth"
+leaf clo-093b5e9dd8936e53 1 "first"
+leaf clo-093b5e9dd8936e53 2 "values-equal"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:tuple] [:vec t2] [:tuple]] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/lf" ["c" "m"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

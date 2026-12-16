@@ -2,14 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-emit-irget
 source src/vs/wasm/backend.vs
 span sha256:e839731b2cc95fa5c18a0c335154160a926273fe1c941089f63944bd6a207912 363
-module fn fn.wasm sha256:2c287ba6a50635ba6e9d28a145b0f74f1de463458eeb8e35fce96ca388153080 728 kind=1
+module fn fn.wasm sha256:2ba86e654c4fdd59adae003dbc45a58086a167f244fe837f07601be74359d179 676 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
-leaf fn 4 "vs.compiler-utils/pair"
-leaf fn 5 "vs.wasm.backend/host-type"
-leaf fn 6 "lookup-value"
-inline vs.jit-wasm/call-arg
+leaf fn 1 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
+leaf fn 2 "vs.compiler-utils/pair"
+leaf fn 3 "vs.wasm.backend/host-type"
+leaf fn 4 "lookup-value"
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-irget" ["cx" "node" "env" "off"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/pair" [4 :call "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" [5 :var "cx"] [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 0]] [9 :var "env"] [10 :const 24]] [11 :const 127]] [12 :call "vs.compiler-utils/pair" [13 :call "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" [14 :var "cx"] [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :const 0]] [18 :var "env"] [19 :var "off"]] [20 :any "op var"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-len-9to16
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:4da23b0563e28fa854794a8166b42f98fb793dae704aaf3a820cd8586005499f 624
 module meta meta.wasm sha256:df0720fd5a92dd96a6762a3e49681bd26d2a7823255ff3f8bc367b44a6872d73 824 kind=0
-module fn fn.wasm sha256:ecae0a816d9d1c1fb585a428d67bee96802438f94a9e4f536a2effb6b85552f3 91752 kind=1 arity=66
+module fn fn.wasm sha256:21a84e630ef02832fbc7f10384b1c9c06074f0e195296eb9f1c14b3c88e1bb16 68000 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-9to16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,23 +25,23 @@ leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-sub"
-leaf fn 7 "eve.hamt-util/xxh3-secret"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/num-double"
-leaf fn 10 "identity"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "eve.hamt-util/prime64-1"
-leaf fn 13 "eve.hamt-util/mul128"
-leaf fn 14 "nth"
-leaf fn 15 "vs.core/num-dec"
-leaf fn 16 "eve.hamt-util/u32-range"
-leaf fn 17 "vs.core/num-ge"
-leaf fn 18 "second"
-leaf fn 19 "eve.hamt-util/prime32-2"
-leaf fn 20 "vs.core/num-mod"
+leaf fn 4 "eve.hamt-util/xxh3-secret"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "eve.hamt-util/prime64-1"
+leaf fn 10 "eve.hamt-util/mul128"
+leaf fn 11 "nth"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "eve.hamt-util/u32-range"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "second"
+leaf fn 17 "eve.hamt-util/prime32-2"
+leaf fn 18 "vs.core/num-dec"
+leaf fn 19 "vs.core/num-mod"
+leaf fn 20 "vs.core/num-mul"
 leaf fn 21 "vs.core/num-quot"
 leaf fn 22 "eve.hamt-util/prime64-2"
 leaf fn 23 "eve.hamt-util/xxh3-avalanche"
@@ -53,5 +53,9 @@ inline eve.hamt-util/mul64
 inline eve.hamt-util/read-u64le
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 :long t3] [:Arith :add t3 :long t4] [:Arith :mul t1 :long t5] [:Arith :sub t1 :long t2] [:Num t1]] [:fn [[t0 t1] [:tuple [:tuple :long :long] [:tuple :long :long]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/xxh3-len-9to16" ["buf" "len"] [1 :let "in-lo" [2 :call "eve.hamt-util/read-u64le" [3 :var "buf"] [4 :const 0]] [5 :let "in-hi" [6 :call "eve.hamt-util/read-u64le" [7 :var "buf"] [8 :op "-" ["box" "box"] [9 :var "len"] [10 :const 8]]] [11 :let "bitflipl" [12 :call "eve.hamt-util/xor64" [13 :call "eve.hamt-util/s64" [14 :const 32]] [15 :call "eve.hamt-util/s64" [16 :const 40]]] [17 :let "bitfliph" [18 :call "eve.hamt-util/xor64" [19 :call "eve.hamt-util/s64" [20 :const 48]] [21 :call "eve.hamt-util/s64" [22 :const 56]]] [23 :let "vec__0" [24 :call "eve.hamt-util/mul128" [25 :call "eve.hamt-util/xor64" [26 :call "eve.hamt-util/xor64" [27 :var "in-lo"] [28 :var "in-hi"]] [29 :var "bitflipl"]] [30 :any "op var"]] [31 :let "m-hi" [32 :any "no-axiom clojure.core/nth"] [33 :let "m-lo" [34 :any "no-axiom clojure.core/nth"] [35 :let "m-lo'1" [36 :call "eve.hamt-util/add64" [37 :var "m-lo"] [38 :any "vector-items"]] [39 :let "in-hi'1" [40 :call "eve.hamt-util/xor64" [41 :var "in-hi"] [42 :var "bitfliph"]] [43 :let "m-hi'1" [44 :call "eve.hamt-util/add64" [45 :var "m-hi"] [46 :call "eve.hamt-util/add64" [47 :var "in-hi'1"] [48 :call "eve.hamt-util/m32to64" [49 :any "no-axiom second"] [50 :op "dec" ["box"] [51 :any "op var"]]]]] [52 :let "m-lo'2" [53 :call "eve.hamt-util/xor64" [54 :var "m-lo'1"] [55 :call "eve.hamt-util/bswap64" [56 :var "m-hi'1"]]] [57 :let "vec__0'1" [58 :call "eve.hamt-util/mul128" [59 :var "m-lo'2"] [60 :any "op var"]] [61 :let "h-hi" [62 :any "no-axiom clojure.core/nth"] [63 :let "h-lo" [64 :any "no-axiom clojure.core/nth"] [65 :let "h-hi'1" [66 :call "eve.hamt-util/add64" [67 :var "h-hi"] [68 :call "eve.hamt-util/mul64" [69 :var "m-hi'1"] [70 :any "op var"]]] [71 :any "vector-items"]]]]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

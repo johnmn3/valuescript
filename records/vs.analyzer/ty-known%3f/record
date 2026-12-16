@@ -1,21 +1,15 @@
 vs-record 1
 name vs.analyzer/ty-known?
 source src/vs/analyzer.vs
-span sha256:f7033254c57fca61e6ef5817112315a8f33ecd3c54ba82b5b42b30617540899f 277
-module fn fn.wasm sha256:eba8a373a77005cb8b8e8c3e158c42d323550de24276fe2f0f2f684cfa47241b 1069 kind=1
-module clo-b98cb8ae6f564fea clo-b98cb8ae6f564fea.wasm sha256:25f923c3f04f8cb749c45f2cd056b6de9500318fb569186a3c79edeaa7fcba70 445 kind=1 cid=clo-b98cb8ae6f564fea capc=0 argc=1
-leaf fn 0 "vs.analyzer/ty-zonk"
-leaf fn 1 "vs.analyzer/ty-var?"
-leaf fn 2 "vector?"
-leaf fn 3 "nth"
-leaf fn 4 ":or"
-leaf fn 5 "values-equal"
-leaf fn 6 "clo-b98cb8ae6f564fea"
-leaf fn 7 "count"
-leaf fn 8 "conj"
-leaf fn 9 "vs.core/rt-supersede"
-leaf fn 10 "every?"
-leaf clo-b98cb8ae6f564fea 0 "vs.analyzer/ty-var?"
-inline vs.analyzer/ty-drop
-layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+span sha256:94f41d0ddcbead92764ed01c732d8a8a272dd32d3e477f4fcda6fbce3a6518a0 46
+module fn fn.wasm sha256:9691c81dc08c6bb4241f0c8aacb69a294ee705e5632318e2fe9c8fd5280a4abf 412 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-kn?"
+type 1 [:fn [[:none] :boolean]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-known?" ["t"] [1 :call "vs.analyzer/ty-kn?" [2 :any "no-axiom deref"] [3 :var "t"]]]
+cost none :any 2
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

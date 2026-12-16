@@ -3,7 +3,7 @@ name eve.net.bignum/modpow-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:29aa9bfb2719abb123fe99d0b753391453c0aa177652b20dd29836b3cced1e03 466
 module meta meta.wasm sha256:367b64fb70960bbd02b6b266a2b6be53d2264f13fc223f0389ec874520011e0e 873 kind=0
-module fn fn.wasm sha256:4e81026b2812bee857a6e597421268dbb2b82f8ebf3e95add82a14f4eca04eb9 9505 kind=1 arity=67
+module fn fn.wasm sha256:cb7ee9fdaa4ee2b96c6bef6d5426a8d1a26976d907343863ca607af15d9e63b7 7425 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/modpow-limbs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,32 +31,35 @@ leaf fn 4 "empty?"
 leaf fn 5 "vs.core/rt-count-raw"
 leaf fn 6 "vs.core/char-count"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "repeat"
-leaf fn 10 "vec"
-leaf fn 11 "vs.core/rt-nth-door"
-leaf fn 12 "vs.core/prog--nth--2"
-leaf fn 13 "transient"
-leaf fn 14 "vs.core/num-mul"
-leaf fn 15 "vs.core/num-inc"
-leaf fn 16 "eve.net.bignum/BASE"
-leaf fn 17 "lookup-value"
-leaf fn 18 "vs.core/num-quot"
-leaf fn 19 "vs.core/num-mod"
-leaf fn 20 "assoc!"
-leaf fn 21 "persistent!"
-leaf fn 22 "vector?"
-leaf fn 23 "into"
-leaf fn 24 "seq"
-leaf fn 25 "peek"
-leaf fn 26 "vs.core/num-zero?"
-leaf fn 27 "pop"
-leaf fn 28 "vs.core/num-dec"
-leaf fn 29 "vs.core/num-neg?"
-leaf fn 30 "vs.core/num-lt"
-leaf fn 31 "vs.core/num-equals"
+leaf fn 8 "repeat"
+leaf fn 9 "vec"
+leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 11 "vs.core/prog--nth--2"
+leaf fn 12 "transient"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "eve.net.bignum/BASE"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.core/num-quot"
+leaf fn 18 "vs.core/num-mod"
+leaf fn 19 "assoc!"
+leaf fn 20 "persistent!"
+leaf fn 21 "vector?"
+leaf fn 22 "into"
+leaf fn 23 "seq"
+leaf fn 24 "peek"
+leaf fn 25 "vs.core/num-zero?"
+leaf fn 26 "pop"
+leaf fn 27 "vs.core/num-dec"
+leaf fn 28 "vs.core/num-neg?"
+leaf fn 29 "vs.core/num-lt"
+leaf fn 30 "vs.core/num-equals"
 inline eve.net.bignum/bit-at
 inline eve.net.bignum/bit-length
 inline eve.net.bignum/mont-mul
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41] [[:Arith :mod t11 :long t12] [:Arith :mod t3 :long t4] [:Arith :mod t5 :long t6] [:Arith :mod t7 :long t8] [:Arith :mod t9 :long t10] [:Arith :mul [:any [:no-summary "vs.core/prog--nth--2"]] t18 t3] [:Arith :mul [:any [:no-summary "vs.core/prog--nth--2"]] t19 t5] [:Arith :mul [:any [:no-summary "vs.core/prog--nth--2"]] t20 t7] [:Arith :mul [:any [:no-summary "vs.core/prog--nth--2"]] t21 t9] [:Arith :mul [:any [:no-summary "vs.core/prog--nth--2"]] t22 t11] [:Arith :mul t10 [:any [:no-summary "vs.core/prog--nth--2"]] t16] [:Arith :mul t12 [:any [:no-summary "vs.core/prog--nth--2"]] t17] [:Arith :mul t4 [:any [:no-summary "vs.core/prog--nth--2"]] t13] [:Arith :mul t6 [:any [:no-summary "vs.core/prog--nth--2"]] t14] [:Arith :mul t8 [:any [:no-summary "vs.core/prog--nth--2"]] t15] [:Arith :quot t23 :long t24] [:Counted t1] [:Counted t25] [:Counted t26] [:Counted t27] [:Counted t28] [:Counted t29] [:Counted t2] [:Counted t30] [:Get t0 [:key :r2] t25] [:Get t31 [:key :k] :long] [:Get t31 [:key :n0] t18] [:Get t31 [:key :n] t26] [:Get t32 [:key :k] :long] [:Get t32 [:key :n0] t19] [:Get t32 [:key :n] t27] [:Get t33 [:key :k] :long] [:Get t33 [:key :n0] t20] [:Get t33 [:key :n] t28] [:Get t34 [:key :k] :long] [:Get t34 [:key :n0] t21] [:Get t34 [:key :n] t29] [:Get t35 [:key :k] :long] [:Get t35 [:key :n0] t22] [:Get t35 [:key :n] t30] [:Join [:map :keyword t36] t0 t31] [:Join [:map :keyword t37] t0 t32] [:Join [:map :keyword t38] t0 t33] [:Join [:map :keyword t39] t0 t34] [:Join [:map :keyword t40] t0 t35] [:Join [:or :nil t41] t24 t23] [:Seqable t0 [:tuple :keyword t36]] [:Seqable t0 [:tuple :keyword t37]] [:Seqable t0 [:tuple :keyword t38]] [:Seqable t0 [:tuple :keyword t39]] [:Seqable t0 [:tuple :keyword t40]] [:Seqable t2 t41] [:Seqable t25 :long]] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/modpow-limbs" ["ctx" "base" "exp"] [1 :let "one-m" [2 :call "eve.net.bignum/redc" [3 :var "ctx"] [4 :let "r__gdf420227351_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf420227351_0"]]]] [10 :let "base-m" [11 :call "eve.net.bignum/mont-mul" [12 :var "ctx"] [13 :var "base"] [14 :let "r__gdf420227351_1" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf420227351_1"]]]] [20 :let "bits" [21 :call "eve.net.bignum/bit-length" [22 :var "exp"]] [23 :loop [["i" [24 :op "dec" ["raw"] [25 :var "bits"]]] ["acc" [26 :var "one-m"]]] [27 :if [28 :any "no-axiom vs.core/num-neg?"] [29 :call "eve.net.bignum/redc" [30 :var "ctx"] [31 :var "acc"]] [32 :let "acc'1" [33 :call "eve.net.bignum/mont-mul" [34 :var "ctx"] [35 :var "acc"] [36 :var "acc"]] [37 :let "acc'2" [38 :if [39 :any "no-axiom vs.core/num-equals"] [40 :call "eve.net.bignum/mont-mul" [41 :var "ctx"] [42 :var "acc'1"] [43 :var "base-m"]] [44 :var "acc'1"]] [45 :recur [46 :op "dec" ["raw"] [47 :var "i"]] [48 :var "acc'2"]]]]]]]]]]
+cost none :any 5
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,7 +3,7 @@ name eve.crypto/sized!
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:2126359410ceb46b0cc8a921472572d7195fafd159f19e4778107c84758ca6fd 237
 module meta meta.wasm sha256:69faf29586cc8c8842304d68ec4e55a3133b183a216f98c2645d29937e8f5728 915 kind=0
-module fn fn.wasm sha256:f8dbb5d16fcc3865773cd573895b25a0fd0967bc4bbf533a68dd10aaaf750ebe 920 kind=1 arity=67
+module fn fn.wasm sha256:d53da3c92fc5279a7dbf06b18d6bd5556ceabfab15b7c8954517ad01c68b7849 1261 kind=1 arity=67
 leaf meta 0 "eve.crypto/sized!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,16 +24,22 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "eve.crypto: "
-leaf fn 3 " is "
-leaf fn 4 " bytes, not "
-leaf fn 5 "str"
-leaf fn 6 "\x02:what"
-leaf fn 7 "\x02:count"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "ex-info"
-leaf fn 10 "throw-error"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "eve.crypto: "
+leaf fn 5 " is "
+leaf fn 6 " bytes, not "
+leaf fn 7 "str"
+leaf fn 8 "\x02:what"
+leaf fn 9 "\x02:count"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0 :string :string] t0]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.crypto/sized!" ["b" "n" "what"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

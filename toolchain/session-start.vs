@@ -19,7 +19,14 @@
          bundle.vsrb`, per file `eval` of its ns form and `load` of its base name, `dump`) on stdin and its rows into
          <work>/session.out; keep the rows session-start.py keeps (<work>/harvest.rows); refuse on any E row (a mint
          requires 0, the first ten printed); else records write · stamps · check in-process (vs.toolchain.records)
-         and the HARVEST line.
+         and the HARVEST line. --split (with --work): stop after the rows, writing <work>/harvest.write (records
+         write's arguments) and <work>/harvest.specs (the logical names), and print HARVEST-ROWS; `write` and then
+         `close`, each a fresh process with the same --work, finish it (toolchain/vs-build runs them so).
+     write
+         the split harvest's records write, from --work's harvest.rows and harvest.write.
+     close
+         the split harvest's stamps, records check and HARVEST line, from --work's harvest.specs and harvest.write;
+         exit 1 when a record is stale or doubled.
      exec <cmd>…
          THE SESSION started through a pipe (vs.host/proc-open) as start_session starts it — inst, every stale file's
          forms re-presented one at a time, a file whose form answers an E row loaded whole — START on stderr, then the
@@ -38,7 +45,7 @@
    posture word of the session) · --wt <words> (wasmtime flags) · --no-cwasm (the builder's .wasm, no image) ·
    --aot <vs-aot> (THE SESSION on the native launcher instead of wasmtime: `<vs-aot> --dir <work>::/ <builder> session
    [--word…] session.vs`, the builder's native object found or built by vs-aot's cache law; no precompiled image, no
-   --wt; BUILD-CUTOVER §5 C4) · --quiet. <root> is the layout root holding vs/ (session-start.py's REPO). The work dir is removed unless --work or
+   --wt; BUILD-CUTOVER §5 C4) · --quiet · --split (harvest: the write and the close left to `write` and `close`). <root> is the layout root holding vs/ (session-start.py's REPO). The work dir is removed unless --work or
    --keep-work keeps it.
 
    Exit 0 · 1 refused (the reason on stderr), the records check stale or the session's exit not 0 (serve: the session's
@@ -57,11 +64,11 @@
   [code & xs]
   (throw (ex-info (apply str xs) {:exit code})))
 
-(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] [--no-cwasm] [--aot vs-aot] [--restamp names] [--quiet] prepare | harvest <path>=<logical>… | exec <cmd>… | serve"))
+(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] [--no-cwasm] [--aot vs-aot] [--restamp names] [--quiet] [--split] prepare | harvest <path>=<logical>… | write | close | exec <cmd>… | serve"))
 
 (def value-opts #{"root" "builder" "records" "ns" "cache" "work" "word" "wt" "aot" "restamp"})
 
-(def flag-opts #{"no-cwasm" "keep-work" "quiet"})
+(def flag-opts #{"no-cwasm" "keep-work" "quiet" "split"})
 
 (defn- parse-args
   "{:opts {k v | k [v …] for ns} :pos [positional …]}: --k v, --k=v, flags; nil on an unknown option"
@@ -111,7 +118,8 @@
      :no-cwasm (get o "no-cwasm")
      :aot (get o "aot")
      :restamp (get o "restamp")
-     :quiet (get o "quiet")}))
+     :quiet (get o "quiet")
+     :split (get o "split")}))
 
 (def wflags ["-W" "exceptions=y" "-W" "shared-memory=y" "-W" "threads=y" "-W" "max-wasm-stack=67108864"])
 
@@ -136,11 +144,12 @@
   (let [tool-sha (s/sha (slurp (s/join (:vsdir c) "toolchain/records.py")))
         templates? (s/builder-templates? (:builder c))
         types? (s/builder-types? (:builder c))   ;; THE TYPE TABLE (U1 §2.6): tag 11 only for a boot that reads it
-        out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p) types?) templates? types?)]
+        limit (when types? (s/type-limit (:builder c)))   ;; … and only texts its install holds (program/leg!stext)
+        out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p) types? limit) templates? types?)]
     (if (s/exists? out)
       [out false]
       (let [tmp (str out ".tmp-" (now))]
-        (records/bundle (:vsdir c) (:records c) tmp tmp (:fresh p) {:templates templates? :types types?})
+        (records/bundle (:vsdir c) (:records c) tmp tmp (:fresh p) {:templates templates? :types types? :type-limit limit})
         (s/rename! tmp out)
         [out true]))))
 
@@ -242,6 +251,31 @@
         p
         (assoc p :fresh (vec (remove (fn [n] (contains? names n)) (:fresh p))) :stale (into (vec (:stale p)) moved))))))
 
+(defn- write-tail!
+  "the harvest's records write: <work>/harvest.rows into --records, each load's records under its
+   <id>=<logical>:<base> argument and the minter's --minter= (wargs, records write's arguments; RECORDS_VANAMES the
+   rest-arm names file)"
+  [c work wargs]
+  (let [vanames (System/getenv "RECORDS_VANAMES")]
+    (records/write (:vsdir c) work (s/join work "harvest.rows") (:records c) wargs
+                   (when (and vanames (not= vanames "")) vanames))))
+
+(defn- close-tail!
+  "the harvest's close: every definition's stamps, the records check printed, the HARVEST line over the logical names;
+   the work dir removed unless kept -> dies 1 when a record is stale or doubled"
+  [c work logicals minter]
+  (records/stamps (:vsdir c) (:records c))
+  (let [report (with-out-str (records/check (:vsdir c) (:records c) nil))
+        lines (s/text-lines report)
+        st (count (filter (fn [l] (s/starts? l "RECORDS-STALE ")) lines))
+        db (count (filter (fn [l] (s/starts? l "RECORDS-DOUBLED ")) lines))]
+    (print report)
+    (println (str "HARVEST: " (apply str (interpose " " logicals))
+                  " · minter " (subs minter 0 16) " · "
+                  (if (and (= st 0) (= db 0)) "stale 0" (str "stale " st " doubled " db))))
+    (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
+    (when (not (and (= st 0) (= db 0))) (die 1))))
+
 (defn- harvest [c specs]
   (when (empty? specs) (usage))
   (let [eve (set (remove (fn [l] (= l "")) (map strip (s/split-on (slurp (s/join (:vsdir c) "toolchain/eve-closure.txt")) 10))))
@@ -308,20 +342,44 @@
           (println (str "HARVEST: REFUSED · " (count errs) " E rows (a mint requires 0) · rows " out))
           (die 1))
       (let [minter (s/sha (slurp (:builder c)))
-            vanames (System/getenv "RECORDS_VANAMES")
-            _ (records/write (:vsdir c) work out (:records c) (conj mapping (str "--minter=" minter))
-                             (when (and vanames (not= vanames "")) vanames))
-            _ (records/stamps (:vsdir c) (:records c))
-            report (with-out-str (records/check (:vsdir c) (:records c) nil))
-            lines (s/text-lines report)
-            st (count (filter (fn [l] (s/starts? l "RECORDS-STALE ")) lines))
-            db (count (filter (fn [l] (s/starts? l "RECORDS-DOUBLED ")) lines))]
-        (print report)
-        (println (str "HARVEST: " (apply str (interpose " " (map (fn [sp] (second (spec-parts sp))) specs)))
-                      " · minter " (subs minter 0 16) " · "
-                      (if (and (= st 0) (= db 0)) "stale 0" (str "stale " st " doubled " db))))
-        (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
-        (when (not (and (= st 0) (= db 0))) (die 1))))))
+            logicals (mapv (fn [sp] (second (spec-parts sp))) specs)
+            wargs (conj mapping (str "--minter=" minter))]
+        (if (:split c)
+          ;; THE SPLIT HARVEST: what the tail reads is on disk (the rows, the work dir), so the write and the close each
+          ;; run in a fresh process of this tool (`write`, `close`): a compiled program frees only what an atom's write
+          ;; replaces, and one process over every phase ran out of the slab. MEASURED 2026-12-14 (unit N's L1 pair,
+          ;; 22,987 definitions): the harvest died `out of memory: no memory left in the slab` in its check, after
+          ;; RECORDS-WRITE (5,923 units) and RECORDS-STAMPS; the same stamps and check alone took 51 → 178 → 586 of the
+          ;; slab's 2,046 1 MB regions and read stale 0 · doubled 0
+          (do (spit (s/join work "harvest.write") (str (apply str (interpose "\n" wargs)) "\n"))
+              (spit (s/join work "harvest.specs") (str (apply str (interpose "\n" logicals)) "\n"))
+              (println (str "HARVEST-ROWS: " (count kept) " rows · " out " · then `write` and `close` with this --work")))
+          (do (write-tail! c work wargs)
+              (close-tail! c work logicals minter)))))))
+
+(defn- split-lines
+  "the non-empty lines of <work>/<name>, written by harvest --split -> dies 2 without --work, 1 when the file is absent"
+  [c mode name]
+  (let [w (:work c)]
+    (when (nil? w) (die 2 "session-start " mode ": --work <dir> is required (the work dir of harvest --split)"))
+    (let [f (s/join w name)]
+      (when (not (s/exists? f)) (die 1 "session-start " mode ": no " f " (run harvest --split with this --work first)"))
+      (vec (remove (fn [l] (= l "")) (s/split-on (slurp f) 10))))))
+
+(defn- split-minter [wargs]
+  (let [m (first (filter (fn [a] (s/starts? a "--minter=")) wargs))]
+    (if m (subs m 9) (die 1 "session-start: harvest.write names no --minter="))))
+
+(defn- write-mode
+  "write: the split harvest's records write, from <work>/harvest.rows and <work>/harvest.write"
+  [c]
+  (write-tail! c (:work c) (split-lines c "write" "harvest.write")))
+
+(defn- close-mode
+  "close: the split harvest's stamps, records check and HARVEST line (<work>/harvest.specs, the minter of
+   <work>/harvest.write) -> dies 1 when a record is stale or doubled"
+  [c]
+  (close-tail! c (:work c) (split-lines c "close" "harvest.specs") (split-minter (split-lines c "close" "harvest.write"))))
 
 (defn- exec-requests
   "the user's commands as [op payload] requests (session-start.py mode_exec's verbs): eval <form> · evalfile <path> ·
@@ -598,6 +656,8 @@
     (cond
       (= mode "prepare") (if (= (count pos) 1) (prepare (config opts)) (usage))
       (= mode "harvest") (harvest (config opts) (vec (rest pos)))
+      (and (= mode "write") (= (count pos) 1)) (write-mode (config opts))
+      (and (= mode "close") (= (count pos) 1)) (close-mode (config opts))
       (= mode "exec") (exec-mode (config opts) (vec (rest pos)))
       (and (= mode "serve") (= (count pos) 1)) (serve-mode (config opts))
       :else (usage))))

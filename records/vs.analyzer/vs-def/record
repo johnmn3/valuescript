@@ -27,5 +27,9 @@ leaf fn 20 "vs.analyzer/def-local-form"
 leaf fn 21 "vs.analyzer/vs-analyze"
 leaf fn 22 "vs.analyzer/vs-def-core"
 inline vs.analyzer/def-reads-local?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-def-node"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-def" ["form" "scope" "ns" "opts"] [1 :if [2 :call "vs.analyzer/def-reads-local?" [3 :var "form"] [4 :var "scope"]] [5 :let "nsym" [6 :any "no-axiom form-nth"] [7 :let "name" [8 :call "vs.analyzer/cljs-spelled" [9 :var "ns"] [10 :any "no-axiom reader-symbol-name"]] [11 :let "pk" [12 :any "no-axiom deref"] [13 :let "dmeta" [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom deref"] [17 :const nil]] [18 :let "_p" [19 :if [20 :any "no-axiom ="] [21 :any "op do"] [22 :const nil]] [23 :let "_pv" [24 :if [25 :let "or__0" [26 :call "vs.analyzer/meta-form-private?" [27 :call "vs.analyzer/reader-symbol-meta-form" [28 :var "nsym"]]] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :call "vs.analyzer/meta-form-private?" [33 :var "dmeta"]]]] [34 :call "vs.analyzer-scope/nsc-mark-private!" [35 :var "ns"] [36 :var "name"]] [37 :const nil]] [38 :any "op do"]]]]]]] [39 :call "vs.analyzer/vs-def-core" [40 :var "form"] [41 :var "scope"] [42 :var "ns"] [43 :var "opts"]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

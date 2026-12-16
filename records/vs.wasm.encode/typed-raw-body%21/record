@@ -2,13 +2,13 @@ vs-record 1
 name vs.wasm.encode/typed-raw-body!
 source src/vs/wasm/encode.vs
 span sha256:c9b96fbdc1948f8204b33d049bd07d8a64a1e97b2f3dcddd53c2b5d79bcee90c 1299
-module fn fn.wasm sha256:826daba4bee057f6d46d0b0401a61b8da19b1e37ffcf6f093686ad17664cd9cd 2198 kind=1
+module fn fn.wasm sha256:85f0c7766feb6e1718997f3033987c90ee0173894311a83f8bc671236c4c7b1f 2049 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "nth"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-uleb5-ph"
 leaf fn 4 "vs.jit-wasm/w5-emit-local-decls"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 5 "vs.jit.wasm-builder/i32-const"
 leaf fn 6 "vs.compiler-utils/dsl-form?"
 leaf fn 7 "vs.compiler-utils/form-count"
 leaf fn 8 "greater-than"
@@ -20,15 +20,16 @@ leaf fn 13 "vs.jit-wasm/rt-pos-enter"
 leaf fn 14 "vs.wasm.encode/enc-form!"
 leaf fn 15 "vs.jit-wasm/rt-pos-leave"
 leaf fn 16 "any"
-leaf fn 17 "double"
-leaf fn 18 "vs.jit.wasm-builder/patch-uleb5"
-leaf fn 19 "\x02:ok"
-inline vs.jit.wasm-builder/i32-const
-inline vs.jit.wasm-builder/wasm-buffer-byte
-inline vs.jit.wasm-builder/wasm-buffer-end
-inline vs.jit.wasm-builder/wasm-buffer-length
-inline vs.jit.wasm-builder/wasm-buffer-uleb5-ph
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 18 "double"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 20 "vs.jit.wasm-builder/patch-uleb5"
+leaf fn 21 "\x02:ok"
 inline vs.wasm.encode/enc!
 inline vs.wasm.encode/head?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t2 [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Seqable t3 t4]] [:fn [[t0 t1 t2 t3] :keyword]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/typed-raw-body!" ["st" "lbytes" "raw" "sig"] [1 :let "mb" [2 :call "vs.compiler-utils/form-nth" [3 :var "st"] [4 :const 0]] [5 :let "b" [6 :any "no-axiom nth"] [7 :let "tag" [8 :any "no-axiom nth"] [9 :let "r" [10 :any "no-axiom nth"] [11 :let "sp" [12 :call "vs.jit.wasm-builder/wasm-buffer-length" [13 :var "mb"]] [14 :any "op do"]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

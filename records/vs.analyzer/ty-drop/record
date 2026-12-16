@@ -7,5 +7,9 @@ leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "conj"
 leaf fn 3 "vs.core/rt-supersede"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj t2 t3 t4] [:Counted t0] [:Join [:tuple] t4 t2] [:Join t1 :long :long] [:Seqable t0 t3]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-drop" ["v" "n"] [1 :loop [["i" [2 :var "n"]] ["acc" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "conj-receiver"]] [9 :var "acc"]]]]
+cost none :any 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

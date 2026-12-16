@@ -10,5 +10,4 @@ vs.analyzer/par-inner
 vs.analyzer/par-kinds-split?
 vs.analyzer/par-on?
 vs.analyzer/par-wide
-vs.analyzer/pl-par-refuses?
 vs.macros/defn-core

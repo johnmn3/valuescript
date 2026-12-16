@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/zh-push-upd-helper!
+source src/vs/analyzer.vs
+span sha256:17db2b02ab45360e7d3c73a80748a29f238ae77ad5cd7e570e5ad618003c8350 205
+module fn fn.wasm sha256:b956c1b41fe281edf2ef14ca6cb9f24ceed560f7c02eb91ba3849c59c736e7c1 996 kind=1
+leaf fn 0 "vs.analyzer/zh-upd-helpers"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "form-count"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "reset!"
+inline vs.analyzer/f1-acc-from
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-push-upd-helper!" ["nm"] [1 :let "cur" [2 :any "no-axiom deref"] [3 :any "no-axiom reset!"]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

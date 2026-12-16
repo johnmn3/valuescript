@@ -1,5 +1,6 @@
 reset!
 vs.analyzer/eo-binds
+vs.analyzer/eo-capv
 vs.analyzer/eo-cells
 vs.analyzer/eo-depth
 vs.analyzer/eo-lab

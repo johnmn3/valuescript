@@ -3,7 +3,7 @@ name eve.hamt-util/read-u64le
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:6e368faaeaed99c27bf379fe6f8c81a7478b667e19afee5d2bbec2f1e00a77b8 80
 module meta meta.wasm sha256:0207fef22ef65057b85eb0d1b43ef85e805df2b8c886d7f3a993d2d55f327da8 816 kind=0
-module fn fn.wasm sha256:1cd09559f20f51ce28b23b54f63d62b5dd84a34233e9d9886b2bb08e93d4e857 11628 kind=1 arity=66
+module fn fn.wasm sha256:05c9fdbb5d71c6a934432af9546f1a985e352160afea78efdf14b3de35d93366 9470 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/read-u64le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,15 +21,19 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/rt-scope-open-mark"
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "identity"
-leaf fn 7 "vs.core/num-long"
-leaf fn 8 "vs.core/num-double"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "identity"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "vs.core/num-double"
+leaf fn 8 "vs.core/num-mul"
 inline eve.hamt-util/read-u32le
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 t1] [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/read-u64le" ["buf" "off"] [1 :any "vector-items"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

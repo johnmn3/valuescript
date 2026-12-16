@@ -3,7 +3,7 @@ name eve.atom/hold-holder-stale?
 source vendor/eve/src/eve/atom.cljc
 span sha256:3941bf6ddba30d284da59c034ad3d673b04f69f757e94e00ea43a5f678609894 350
 module meta meta.wasm sha256:13746b0ebf372d7d1c826de0eff2281a07fa887d67f408175f3709a5a2203a03 1035 kind=0
-module fn fn.wasm sha256:e7edec21d88e20664102a17e3e3198b045d1498538530a9f7905b4d87991b2a1 2240 kind=1 arity=67
+module fn fn.wasm sha256:f9a22e1a87a0dfb2d869a2f4121c15216cf5487e651694378579dc2b5e53f798 2179 kind=1 arity=67
 leaf meta 0 "eve.atom/hold-holder-stale?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,19 +30,23 @@ leaf fn 2 "=="
 leaf fn 3 "eve.atom/HOLD_RECOVERING"
 leaf fn 4 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 5 "vs.core/num-gt"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-dec"
-leaf fn 8 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
-leaf fn 9 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf fn 10 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf fn 11 "vs.core/num-mul"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 14 "vs.core/rt-ptc-call2"
-leaf fn 15 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
-leaf fn 16 "vs.core/num-neg?"
-leaf fn 17 "System/currentTimeMillis"
-leaf fn 18 "vs.core/num-sub"
+leaf fn 6 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 7 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 13 "vs.core/rt-ptc-call2"
+leaf fn 14 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 15 "vs.core/num-neg?"
+leaf fn 16 "System/currentTimeMillis"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/num-dec"
 inline eve.atom/heartbeat-stale?
+type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t1 :long t3] [:Num t1]] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/hold-holder-stale?" ["root-r" "hold" "waited-ms"] [1 :if [2 :let "or__0" [3 :any "no-axiom =="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom =="]]] [8 :op ">" ["raw" "raw"] [9 :var "waited-ms"] [10 :any "op var"]] [11 :call "eve.atom/heartbeat-stale?" [12 :var "root-r"] [13 :op "dec" ["box"] [14 :var "hold"]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

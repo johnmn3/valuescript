@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/meter_left
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:da9505fb606d4610e1389ea0eca8945f9ca71c99de7d17245196ec777e373a64 146
+module kbody k1.body sha256:a25e85809817b6c0b28a8dc91b5d174b7d0b6d5462df341498ea135917a11eaa 20 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-meter-left"
+layout kernel
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-lay-size
 source src/vs/analyzer.vs
 span sha256:23a2d811b3e8f9f1e2c1aa4ba67c378dc68a0367a5111591b76f9bfa1802249c 213
-module fn fn.wasm sha256:b4ac763bf9edf4ab8b7c3eec75a895f7a809c0ef73c71a763fec257438dd9cc0 1505 kind=1
+module fn fn.wasm sha256:cbb499c7e668396c35e8f2e48013e76b7f969eb8248a9455408b08d1e1316fc1 1530 kind=1
 leaf fn 0 "u8"
 leaf fn 1 "values-equal"
 leaf fn 2 "s8"
@@ -15,5 +15,10 @@ leaf fn 8 "i32"
 leaf fn 9 "f32"
 leaf fn 10 "ptr"
 leaf fn 11 "f64"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-lay-size" ["t"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom ="] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :any "no-axiom ="]]]]] [13 :const 1] [14 :if [15 :let "or__0'1" [16 :any "no-axiom ="] [17 :if [18 :var "or__0'1"] [19 :var "or__0'1"] [20 :any "no-axiom ="]]] [21 :const 2] [22 :if [23 :let "or__0'2" [24 :any "no-axiom ="] [25 :if [26 :var "or__0'2"] [27 :var "or__0'2"] [28 :let "or__1'1" [29 :any "no-axiom ="] [30 :if [31 :var "or__1'1"] [32 :var "or__1'1"] [33 :let "or__2" [34 :any "no-axiom ="] [35 :if [36 :var "or__2"] [37 :var "or__2"] [38 :let "or__3" [39 :any "no-axiom ="] [40 :if [41 :var "or__3"] [42 :var "or__3"] [43 :any "no-axiom ="]]]]]]]]] [44 :const 4] [45 :if [46 :any "no-axiom ="] [47 :const 8] [48 :const 0]]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

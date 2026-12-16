@@ -1,13 +1,12 @@
 vs-record 1
 name vs.cost.infer/sized
 source src/vs/cost/infer.vs
-span sha256:a5b9014ebc55c9c14a8b4ad8ec6586c53c45274908cfc4dc54542efe95750a03 355
-module fn fn.wasm sha256:f8fad1db7e8759d4fb16e39a41d0d52154b2ddf450d1058496701f7e1d861d05 1631 kind=1
-module meta meta.wasm sha256:a69641aa4ae34f6956eb573e07f56936d080a3d99ceb9340839aee93ebb87f2c 914 kind=0
+span sha256:0e661ef888a9648c0f15d50b885d1535be045a4b299edfd2fe79b6184d24cf78 343
+module fn fn.wasm sha256:05b01fd576019c4ca548abbc3eec5b96e6fa5379bd0e88d2a861cb400016b53d 1512 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:var"
-leaf fn 2 "identical?"
-leaf fn 3 "contains?"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.cost.infer/in?"
 leaf fn 4 "vs.core/rt-vec-lit"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "vs.cost.infer/lf"
@@ -15,38 +14,18 @@ leaf fn 7 "\x02:const"
 leaf fn 8 "vs.core/num-integer?"
 leaf fn 9 "vs.cost.infer/cap"
 leaf fn 10 "lookup-value"
-leaf fn 11 "vs.core/num-gt"
-leaf fn 12 "vs.cost.infer: no bound: "
-leaf fn 13 "\x02:overflow"
-leaf fn 14 "name"
-leaf fn 15 "str"
-leaf fn 16 "\x02:vs.cost.infer/none"
-leaf fn 17 "zipmap"
-leaf fn 18 "ex-info"
-leaf fn 19 "throw-error"
-leaf fn 20 "vs.core/num-lt"
-leaf meta 0 "vs.cost.infer/sized"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sized"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "|x| of an argument: a parameter's size, a non-negative integer constant's value; nil for anything else"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01params"
-leaf meta 12 "\x01sh"
-leaf meta 13 "\x01_"
-leaf meta 14 "\x01k"
-leaf meta 15 "\x01a"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 11 "vs.cost.infer: no bound: "
+leaf fn 12 "\x02:overflow"
+leaf fn 13 "name"
+leaf fn 14 "str"
+leaf fn 15 "\x02:vs.cost.infer/none"
+leaf fn 16 "zipmap"
+leaf fn 17 "ex-info"
+leaf fn 18 "throw-error"
 inline vs.cost.infer/none!
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Seqable t0 t3] [:Seqable t1 t4] [:Seqable t2 t5]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/sized" ["params" "sh" "p__2"] [1 :let "vec__0" [2 :var "p__2"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :if [10 :let "and__0" [11 :any "no-axiom ="] [12 :if [13 :var "and__0"] [14 :let "and__1" [15 :call "vs.cost.infer/in?" [16 :var "params"] [17 :var "a"]] [18 :if [19 :var "and__1"] [20 :any "no-axiom not"] [21 :var "and__1"]]] [22 :var "and__0"]]] [23 :call "vs.cost.infer/lf" [24 :any "vector-items"] [25 :any "no-axiom vs.core/rt-kvmap-own"]] [26 :if [27 :let "and__0'1" [28 :any "no-axiom ="] [29 :if [30 :var "and__0'1"] [31 :any "no-axiom vs.core/num-integer?"] [32 :var "and__0'1"]]] [33 :if [34 :any "no-axiom >"] [35 :call "vs.cost.infer/none!" [36 :const :other] [37 :const 1]] [38 :call "vs.cost.infer/lf" [39 :any "vector-items"] [40 :any "no-axiom vs.core/rt-kvmap-own"]]] [41 :const nil]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name clo-2f7456722bb9ecae
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
-module clo-2f7456722bb9ecae clo-2f7456722bb9ecae.wasm sha256:80148970e9d84b4434bf322a3c9f8e038f8fe8a409abfdfa5867e40879f29dd5 4467 kind=1 cid=clo-2f7456722bb9ecae capc=1 argc=0 arity=65
+module clo-2f7456722bb9ecae clo-2f7456722bb9ecae.wasm sha256:cd8a33ca0a2c4caab7d2001a18e168b82fd3c3ac2eb94d7b6cacde21d6089db5 3681 kind=1 cid=clo-2f7456722bb9ecae capc=1 argc=0 arity=65
 leaf clo-2f7456722bb9ecae 0 "vs.core/rt-indexed?"
 leaf clo-2f7456722bb9ecae 1 "vs.core/rt-count-raw"
 leaf clo-2f7456722bb9ecae 2 "vs.core/char-count"
@@ -11,13 +11,10 @@ leaf clo-2f7456722bb9ecae 4 "vs.core/rt-nth-door"
 leaf clo-2f7456722bb9ecae 5 "vs.core/prog--nth--2"
 leaf clo-2f7456722bb9ecae 6 "vs.core/num-int?"
 leaf clo-2f7456722bb9ecae 7 "vs.core/num-long"
-leaf clo-2f7456722bb9ecae 8 "vs.core/num-inc"
-leaf clo-2f7456722bb9ecae 9 "vs.core/num-min"
-leaf clo-2f7456722bb9ecae 10 "vs.core/rt-range-parts"
-leaf clo-2f7456722bb9ecae 11 "vs.core/num-mul"
-leaf clo-2f7456722bb9ecae 12 "vs.core/num-add"
-leaf clo-2f7456722bb9ecae 13 "seq"
-leaf clo-2f7456722bb9ecae 14 "first"
-leaf clo-2f7456722bb9ecae 15 "next"
+leaf clo-2f7456722bb9ecae 8 "vs.core/num-min"
+leaf clo-2f7456722bb9ecae 9 "vs.core/rt-range-parts"
+leaf clo-2f7456722bb9ecae 10 "seq"
+leaf clo-2f7456722bb9ecae 11 "first"
+leaf clo-2f7456722bb9ecae 12 "next"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

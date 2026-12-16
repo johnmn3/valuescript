@@ -27,5 +27,9 @@ inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/spawn-core" ["args"] [1 :if [2 :call "vs.macros/-val-eq" [3 :call "vs.form-runtime/formCount" [4 :var "args"]] [5 :const 0]] [6 :call "vs.macros/-throw-err" [7 :const :other]] [8 :let "first" [9 :call "vs.macros/-fnth" [10 :var "args"] [11 :const 0]] [12 :if [13 :any "no-axiom form-map?"] [14 :call "vs.macros/-list2" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :var "first"]] [18 :if [19 :call "vs.form-runtime/isVector" [20 :var "first"]] [21 :call "vs.macros/-list2" [22 :call "vs.macros/-sym" [23 :const :other]] [24 :call "vs.macros/-list3" [25 :call "vs.macros/-sym" [26 :const :other]] [27 :call "vs.macros/-vec0"] [28 :call "vs.macros/one-or-do" [29 :call "vs.macros/-tail-of" [30 :var "args"] [31 :const 1]]]]] [32 :call "vs.macros/-list2" [33 :call "vs.macros/-sym" [34 :const :other]] [35 :call "vs.macros/-list3" [36 :call "vs.macros/-sym" [37 :const :other]] [38 :call "vs.macros/-vec0"] [39 :call "vs.macros/one-or-do" [40 :var "args"]]]]]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

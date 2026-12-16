@@ -3,7 +3,7 @@ name eve.deftype-proto.data/slab-layout
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:6810ab8a120f899a5e853ad50ecbf29e8782c8880b2c422809373d47a6aad60d 878
 module meta meta.wasm sha256:1bd61582143f158b5995793a47714448187983e46cd5723e0f0c8f648b899723 1140 kind=0
-module fn fn.wasm sha256:bc2a695db53c2f9dafc4fb6b7463407fe5253e75b9db9af6410c78ab1dce7320 1309 kind=1 arity=66
+module fn fn.wasm sha256:3dc8ac534cb6240fe9be1da4e35b80c0b2dff06e1b19ffa805e14aac0e9e4aa7 1317 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,5 +38,9 @@ leaf fn 12 "\x02:total-blocks"
 leaf fn 13 "vs.core/rt-kvmap-own"
 inline eve.deftype-proto.data/bitmap-byte-size
 inline eve.deftype-proto.data/desc-table-byte-size
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add :long t2 t3] [:Arith :add t10 t11 t12] [:Arith :add t3 t13 t10] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :add t8 :long t9] [:Arith :mul t14 :long t13] [:Arith :mul t15 :long t2] [:Arith :mul t4 :long t6] [:Arith :mul t4 t0 t11] [:Arith :quot t1 t0 t4] [:Arith :quot t5 :long t8] [:Arith :quot t7 :long t14] [:Arith :quot t9 :long t15]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/slab-layout" ["block-size" "capacity-bytes"] [1 :let "total-blocks" [2 :op "quot" ["raw" "raw"] [3 :var "capacity-bytes"] [4 :var "block-size"]] [5 :let "bitmap-offset" [6 :any "op var"] [7 :let "bm-size" [8 :call "eve.deftype-proto.data/bitmap-byte-size" [9 :var "total-blocks"]] [10 :let "desc-offset" [11 :op "+" ["raw" "raw"] [12 :var "bitmap-offset"] [13 :var "bm-size"]] [14 :let "data-offset" [15 :op "+" ["raw" "raw"] [16 :var "desc-offset"] [17 :call "eve.deftype-proto.data/desc-table-byte-size" [18 :var "total-blocks"]]] [19 :let "total-bytes" [20 :op "+" ["raw" "raw"] [21 :var "data-offset"] [22 :op "*" ["raw" "raw"] [23 :var "total-blocks"] [24 :var "block-size"]]] [25 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]
+cost none :any 6
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

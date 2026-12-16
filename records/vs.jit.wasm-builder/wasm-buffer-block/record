@@ -2,9 +2,15 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-block
 source src/vs/jit/wasm_builder.vs
 span sha256:ee80507ebf230060179b963803a7c10562be446793be3fda279d1012c09660f8 111
-module fn fn.wasm sha256:e92fb501d8c383f29fc6fdb8186b9a3b1d6a321dcf0cedff73efdccd6192b00b 430 kind=1
+module fn fn.wasm sha256:a87af1643ca5557e2a969a150e1a368a5ec18fcfdf907055a6eb11a7a6ebdf1b 513 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
+leaf fn 3 "vs.core/rt-lng-bits"
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-block" ["mb" "blocktype"] [1 :any "op do"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

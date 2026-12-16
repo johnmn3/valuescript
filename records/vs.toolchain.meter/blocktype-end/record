@@ -1,0 +1,18 @@
+vs-record 1
+name vs.toolchain.meter/blocktype-end
+source src/vs/toolchain/meter.vs
+span sha256:513675a7918d9f22465e88cec35e068544e81c883937223759a5be182e998e2a 125
+module fn fn.wasm sha256:b5dd8b66d2f7f82e90352c0eb7adeefb6384cfb002057ffd36250fadd1e9cc79 903 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-or-equal"
+leaf fn 4 "vs.toolchain.meter/leb-end"
+leaf fn 5 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0 :long] :long]]]
+typed 0 any,long>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/blocktype-end" ["bs" "p"] [1 :let "x" [2 :any "no-axiom nth"] [3 :if [4 :let "or__0" [5 :any "no-axiom ="] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "and__0" [10 :any "no-axiom >="] [11 :if [12 :var "and__0"] [13 :any "no-axiom <="] [14 :var "and__0"]]]]] [15 :any "no-axiom +"] [16 :call "vs.toolchain.meter/leb-end" [17 :var "bs"] [18 :var "p"]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

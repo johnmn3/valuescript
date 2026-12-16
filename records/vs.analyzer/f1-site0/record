@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-site0
 source src/vs/analyzer.vs
-span sha256:d3132e61569eae5c361e0e414fbf9e9999ed4edbd8bdac073789a0026a4fca2f 6622
-module fn fn.wasm sha256:0a14343619471da62b7790206c21fd012a3438ae2d6a084ad66b6d3f03619c9c 17047 kind=1
+span sha256:79774ef89d1f690761f35c8cf4cc438d810c4d64982d9a869aeae2b053703b95 4896
+module fn fn.wasm sha256:001bab2d210c0c40267132405c3ed46af557698c4be5c7704b52382ee4f40b08 10341 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 ""
@@ -36,41 +36,21 @@ leaf fn 29 "vs.analyzer/accumulator-4"
 leaf fn 30 "vs.analyzer/reader-accum-push"
 leaf fn 31 "vs.analyzer/f1-nored-f"
 leaf fn 32 "vs.analyzer/f1-c9-stepless-f?"
-leaf fn 33 "vs.analyzer/pl-mode"
-leaf fn 34 "VS_PIPE"
-leaf fn 35 "0"
-leaf fn 36 "vs.analyzer/pl-nored?"
-leaf fn 37 "vs.analyzer/pl-range-parts"
-leaf fn 38 "vs.analyzer/f1-fn-lit-form?"
-leaf fn 39 "vs.macros/f1-beta?"
-leaf fn 40 "vs.analyzer/pl-kv-reads-core?"
-leaf fn 41 "vs.analyzer/pl-kv-reader?"
-leaf fn 42 "vs.analyzer/accumulator-6"
-leaf fn 43 "vs.analyzer/pl-legal"
-leaf fn 44 "nth"
-leaf fn 45 "take"
-leaf fn 46 "take-nth"
-leaf fn 47 "fn"
-leaf fn 48 "fn*"
-leaf fn 49 "vs.analyzer/f1-purity"
-leaf fn 50 "pure"
-leaf fn 51 "vs.analyzer/f1-arg-purity"
-leaf fn 52 "identity"
-leaf fn 53 "purity"
-leaf fn 54 "vs.analyzer/pl-explaining"
-leaf fn 55 "vs.analyzer/pl-rows"
-leaf fn 56 "vs.analyzer/pl-off"
-leaf fn 57 "impure-stage"
-leaf fn 58 "vs.core/rt-vec-lit"
-leaf fn 59 "comp"
-leaf fn 60 "vs.analyzer/f1-why-step-off!"
-leaf fn 61 "vs.analyzer/accumulator-2"
-leaf fn 62 "vs.analyzer/accumulator-1"
-leaf fn 63 "vs.analyzer/f1-why-off!"
-leaf fn 64 "unknown-step"
-leaf fn 65 "vs.analyzer/__vs-isNumberForm"
-leaf fn 66 "less-than"
-leaf fn 67 "take-not-positive"
+leaf fn 33 "vs.analyzer/accumulator-6"
+leaf fn 34 "take"
+leaf fn 35 "take-nth"
+leaf fn 36 "fn"
+leaf fn 37 "fn*"
+leaf fn 38 "vs.analyzer/f1-purity"
+leaf fn 39 "pure"
+leaf fn 40 "vs.analyzer/f1-arg-purity"
+leaf fn 41 "purity"
+leaf fn 42 "comp"
+leaf fn 43 "vs.analyzer/f1-why-step-off!"
+leaf fn 44 "vs.analyzer/accumulator-2"
+leaf fn 45 "identity"
+leaf fn 46 "vs.analyzer/accumulator-1"
+leaf fn 47 "vs.analyzer/f1-why-off!"
 inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-rev
@@ -78,11 +58,9 @@ inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/f1-why-off!
 inline vs.analyzer/f1-why-xs-off!
 inline vs.analyzer/f1-why?
-inline vs.analyzer/pl-off!
-inline vs.analyzer/pl-off-row!
-inline vs.analyzer/pl-on?
-inline vs.analyzer/pl-stepless-kv?
-inline vs.analyzer/pl-stepless?
-inline vs.analyzer/pl-take-never
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-site0" ["f" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "h" [4 :any "no-axiom form-nth"] [5 :let "hn" [6 :if [7 :any "no-axiom reader-symbol?"] [8 :any "no-axiom reader-symbol-name"] [9 :const :other]] [10 :any "op do"]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

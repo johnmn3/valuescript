@@ -5,7 +5,7 @@ span sha256:35d09f1ca8509b1da0ea2f4aebdbd781d2c7b498216794915e8a87940ee2a2b5 181
 module meta meta.wasm sha256:c99bd3d416c77e9952da5717b1343005aa037b8b345f4704412432540194a046 1023 kind=0
 module value value.wasm sha256:127963a4b29fb4ea4c43b8181564a3ea51b7d36b210d22d81d4dcce73c750675 530 kind=2
 module meta.1 meta.1.wasm sha256:41b9e003982c3f8e284c36fa09b6b73920eb492e8a5b3021fd57fad713e569b8 722 kind=0
-module fn fn.wasm sha256:b44086af7b455c48f42e054837363145382349931301e28dc84567c74e9a921d 4616 kind=1 arity=66
+module fn fn.wasm sha256:4ac2054e29a07277cafc3ec42c2dd5c265a51392a8204457b2ed762b68cf2fdd 4323 kind=1 arity=66
 leaf meta 0 "eve.map/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,28 +49,31 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "number?"
 leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "mmap/i32"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 14 "eve.deftype-proto.data/ISabpType"
-leaf fn 15 "satisfies?"
-leaf fn 16 "eve.map/EveHashMap-type-key"
-leaf fn 17 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
-leaf fn 18 "vs.core/num-equals"
-leaf fn 19 "eve.map/collect-tree-diff-offsets"
-leaf fn 20 "eve.map/NIL_OFFSET"
-leaf fn 21 "vs.core/num-not-equals"
-leaf fn 22 "conj"
-leaf fn 23 "transient"
-leaf fn 24 "volatile!"
-leaf fn 25 "clo-7d3b3936480bd19e"
-leaf fn 26 "deref"
-leaf fn 27 "persistent!"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 13 "eve.deftype-proto.data/ISabpType"
+leaf fn 14 "satisfies?"
+leaf fn 15 "eve.map/EveHashMap-type-key"
+leaf fn 16 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "eve.map/collect-tree-diff-offsets"
+leaf fn 19 "eve.map/NIL_OFFSET"
+leaf fn 20 "vs.core/num-not-equals"
+leaf fn 21 "conj"
+leaf fn 22 "transient"
+leaf fn 23 "volatile!"
+leaf fn 24 "clo-7d3b3936480bd19e"
+leaf fn 25 "deref"
+leaf fn 26 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.map/eve-hash-map?
 inline eve.slab-io/read-i32
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:vec [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/collect-retire-diff-offsets" ["old-map" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-map"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :any "op var"]] [12 :if [13 :call "eve.map/eve-hash-map?" [14 :var "new-value"]] [15 :let "new-header" [16 :call "eve.deftype-proto.data/-root-header-off" [17 :var "new-value"]] [18 :let "other-root" [19 :call "eve.slab-io/read-i32" [20 :var "sio"] [21 :var "new-header"] [22 :any "op var"]] [23 :let "node-offsets" [24 :call "eve.map/collect-tree-diff-offsets" [25 :var "sio"] [26 :var "root-off"] [27 :var "other-root"]] [28 :if [29 :any "no-axiom vs.core/num-not-equals"] [30 :any "conj-receiver"] [31 :var "node-offsets"]]]]] [32 :let "tree-offsets" [33 :any "no-axiom clojure.core/volatile!"] [34 :any "op do"]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

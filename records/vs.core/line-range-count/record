@@ -2,11 +2,16 @@ vs-record 1
 name vs.core/line-range-count
 source src/vs/core.vs
 span sha256:8ff676aa6a0a2f80b6665cedfc84c784c3e17d409bc2e5db6851ef46f9af5220 241
-module fn fn.wasm sha256:8535905f64bca98c3c128be4e968376d65e8c5c3561887372e32148346597f2a 910 kind=1
+module fn fn.wasm sha256:ea148eeeaa35383db3510db7bdbebc700fc134bc5b9f2a7cc5d5b0494ca624aa 935 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "\x0a"
 leaf fn 2 "vs.core/rt-str-find"
 leaf fn 3 "vs.core/rt-nil?"
 inline vs.core/line-range-eol
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/line-range-count" ["lr"] [1 :let "leaf" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "hi" [4 :any "no-axiom vs.core/rt-struct-get"] [5 :let "lim" [6 :any "no-axiom vs.core/rt-struct-get"] [7 :loop [["p" [8 :any "no-axiom vs.core/rt-struct-get"]] ["n" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :recur [13 :any "no-axiom +"] [14 :any "no-axiom +"]] [15 :var "n"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

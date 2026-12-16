@@ -3,7 +3,7 @@ name eve.vec/pop-tail
 source vendor/eve/src/eve/vec.cljc
 span sha256:87ae657c1b0b60aaa8bbdf290d6afb20103c36c50fb773e3f6a1f440b7e83f6f 1132
 module meta meta.wasm sha256:5f8b4da0d713f74c4240f9123fdb261344d1e45c3aebf308d065a52ad7e54cd2 1332 kind=0
-module fn fn.wasm sha256:878fef8c2bb547442c569db8d16fa8b0ad33eab0091e30a4f4c2e30725a42fef 22190 kind=1 arity=68
+module fn fn.wasm sha256:ebde03e4f2362498fb5921337e8d426d94f4fd4bc4e650a7a3b5d6bf2b827ea3 14486 kind=1 arity=68
 leaf meta 0 "eve.vec/pop-tail"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,36 +25,40 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "eve.vec/MASK"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "eve.vec/SHIFT_STEP"
-leaf fn 6 "vs.core/num-gt"
-leaf fn 7 "vs.core/num-mul"
-leaf fn 8 "eve.deftype-proto.alloc/node-i32"
-leaf fn 9 "eve.vec/pop-tail"
-leaf fn 10 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 11 "=="
-leaf fn 12 "eve.vec/NODE_SIZE"
+leaf fn 0 "eve.vec/MASK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "eve.vec/SHIFT_STEP"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "eve.deftype-proto.alloc/node-i32"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "eve.vec/pop-tail"
+leaf fn 9 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 10 "=="
+leaf fn 11 "eve.vec/NODE_SIZE"
+leaf fn 12 "vs.core/num-mul"
 leaf fn 13 "number?"
 leaf fn 14 "eve.slab-io/domains"
 leaf fn 15 "deref"
-leaf fn 16 "vs.core/num-add"
-leaf fn 17 "vs.core/rt-nth-door"
-leaf fn 18 "vs.core/prog--nth--2"
-leaf fn 19 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 21 "mmap/copy!"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-copy-block!"
-leaf fn 23 "vs.core/num-uint"
-leaf fn 24 "mmap/store-i32!"
-leaf fn 25 "mmap/i32!"
-leaf fn 26 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 16 "vs.core/rt-nth-door"
+leaf fn 17 "vs.core/prog--nth--2"
+leaf fn 18 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 20 "mmap/copy!"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 22 "vs.core/num-uint"
+leaf fn 23 "mmap/store-i32!"
+leaf fn 24 "mmap/i32!"
+leaf fn 25 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 26 "vs.core/num-add"
 leaf fn 27 "mmap/i32"
 inline eve.vec/clone-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Arith :sub t1 :long :long]] [:fn [[t0 :long [:any [:no-summary "vs.core/num-ulong"]] t1] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/pop-tail" ["sio" "shift" "node-off" "cnt"] [1 :let "idx" [2 :op "bit-and" ["raw" "raw"] [3 :any "no-axiom vs.core/num-ushr"] [4 :any "op var"]] [5 :if [6 :op ">" ["raw" "raw"] [7 :var "shift"] [8 :any "op var"]] [9 :let "child-off" [10 :call "eve.vec/node-get" [11 :var "sio"] [12 :var "node-off"] [13 :var "idx"]] [14 :let "new-child" [15 :call "eve.vec/pop-tail" [16 :var "sio"] [17 :op "-" ["box" "box"] [18 :var "shift"] [19 :any "op var"]] [20 :var "child-off"] [21 :var "cnt"]] [22 :if [23 :let "and__0" [24 :any "no-axiom =="] [25 :if [26 :var "and__0"] [27 :any "no-axiom vs.core/num-zero?"] [28 :var "and__0"]]] [29 :any "op var"] [30 :let "new-node-off" [31 :call "eve.vec/clone-node!" [32 :var "sio"] [33 :var "node-off"]] [34 :any "op do"]]]]] [35 :if [36 :any "no-axiom vs.core/num-zero?"] [37 :any "op var"] [38 :let "new-node-off'1" [39 :call "eve.vec/clone-node!" [40 :var "sio"] [41 :var "node-off"]] [42 :any "op do"]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

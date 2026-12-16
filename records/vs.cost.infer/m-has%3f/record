@@ -1,0 +1,14 @@
+vs-record 1
+name vs.cost.infer/m-has?
+source src/vs/cost/infer.vs
+span sha256:c0a1d280e30f9dedd0df1eee0b941983523a6d74cdee25941b92540471e97f0d 55
+module fn fn.wasm sha256:24229d7cabc311577dc2d7c7371df5b3f3acfb89ffa2579a7b94eab06def53ae 394 kind=1
+leaf fn 0 "\x02:vs.cost.infer/absent"
+leaf fn 1 "get"
+leaf fn 2 "values-not-equal"
+type 1 [:all [t0 t1] [[:Get t0 t1 :keyword]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/m-has?" ["m" "k"] [1 :any "no-axiom not="]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

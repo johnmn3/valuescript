@@ -3,7 +3,7 @@ name eve.tally/varray-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:981404c898bcf5d88ff8c58a5c4312e4b2905ce11a25565196d2c8e37e846fdc 763
 module meta meta.wasm sha256:b732b9518797afed8c43257dec56bf943482d904a258da1893f5be597e8871eb 1080 kind=0
-module fn fn.wasm sha256:93971cb836da8331e26bcc46638b013ceef14ce0aae27768f6aa52ea87805f31 16633 kind=1 arity=66
+module fn fn.wasm sha256:b341186c110780e9a7818a58d9e861f2c33e3742d97778f47694df259fad3dac 12623 kind=1 arity=66
 leaf meta 0 "eve.tally/varray-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,11 +25,11 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/load-i32"
-leaf fn 5 "mmap/i32"
-leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 2 "mmap/load-i32"
+leaf fn 3 "mmap/i32"
+leaf fn 4 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "transient"
 leaf fn 9 "vs.core/num-ge"
@@ -49,18 +49,20 @@ leaf fn 22 "\x02:atom"
 leaf fn 23 "\x02:deftype"
 leaf fn 24 "vs.core/rt-vec-lit"
 leaf fn 25 "\x02:vval"
-leaf fn 26 "vs.core/num-inc"
-leaf fn 27 "vs.core/num-long"
-leaf fn 28 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 29 "lookup-value"
-leaf fn 30 "vs.core/num-ulong"
-leaf fn 31 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 32 "vs.core/num-lt"
-leaf fn 33 "vs.core/rt-conj-door"
-leaf fn 34 "vs.core/prog--conj!--2"
+leaf fn 26 "vs.core/num-long"
+leaf fn 27 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 28 "lookup-value"
+leaf fn 29 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 30 "vs.core/num-lt"
+leaf fn 31 "vs.core/rt-conj-door"
+leaf fn 32 "vs.core/prog--conj!--2"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/live?
 inline eve.tally/tag-kind
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long] t1]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/varray-refs" ["sio" "off"] [1 :let "n" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :const 4]] [6 :let "base" [7 :op "bit-and" ["raw" "raw"] [8 :op "+" ["raw" "raw" "raw"] [9 :const 8] [10 :op "*" ["raw" "raw"] [11 :const 2] [12 :var "n"]] [13 :const 3]] [14 :any "no-axiom vs.core/num-bnot"]] [15 :loop [["i" [16 :const 0]] ["acc" [17 :any "no-axiom clojure.core/transient"]]] [18 :if [19 :any "no-axiom vs.core/num-ge"] [20 :any "no-axiom clojure.core/persistent!"] [21 :let "kind" [22 :call "eve.slab-io/read-u8" [23 :var "sio"] [24 :var "off"] [25 :op "+" ["box" "box"] [26 :const 8] [27 :var "i"]]] [28 :let "p" [29 :call "eve.slab-io/read-i32" [30 :var "sio"] [31 :var "off"] [32 :op "+" ["box" "box"] [33 :var "base"] [34 :op "*" ["box" "box"] [35 :const 4] [36 :var "i"]]]] [37 :let "r" [38 :if [39 :any "no-axiom =="] [40 :let "when_let__0" [41 :call "eve.tally/tag-kind" [42 :call "eve.slab-io/read-u8" [43 :var "sio"] [44 :var "off"] [45 :op "+" ["box" "box" "box"] [46 :const 8] [47 :var "n"] [48 :var "i"]]]] [49 :if [50 :var "when_let__0"] [51 :let "k" [52 :var "when_let__0"] [53 :any "vector-items"]] [54 :const nil]]] [55 :if [56 :any "no-axiom =="] [57 :any "vector-items"] [58 :const nil]]] [59 :recur [60 :op "inc" ["raw"] [61 :var "i"]] [62 :if [63 :let "and__0" [64 :var "r"] [65 :if [66 :var "and__0"] [67 :call "eve.tally/live?" [68 :var "p"]] [69 :var "and__0"]]] [70 :let "r__tdf534460153_0" [71 :any "no-axiom vs.core/rt-conj-door"] [72 :if [73 :any "no-axiom vs.core/rt-same?"] [74 :var "r__tdf534460153_0"] [75 :any "no-axiom vs.core/prog--conj!--2"]]] [76 :var "acc"]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

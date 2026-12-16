@@ -3,7 +3,7 @@ name eve.bin/varint-len
 source vendor/eve/src/eve/bin.cljc
 span sha256:f54224f0f14d19021f15b570ba5f2a715b21829c3dcef1ea48cef5fce27632cb 95
 module meta meta.wasm sha256:9d3f591256cb530c5f31e35b68a3bb33b195da4986a6f88d35799d4ef9a31d9e 788 kind=0
-module fn fn.wasm sha256:e73b107b58d5a2903c9b214d561f50c4166f059aa5ccf3124bfb78b9703ad93c 1262 kind=1 arity=65
+module fn fn.wasm sha256:ad2a118a8d80b30f0f1a697fc53fbd1984bacb6db83580989acfc8c359286e96 1111 kind=1 arity=65
 leaf meta 0 "eve.bin/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +21,11 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-bnot"
+type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/varint-len" ["n"] [1 :loop [["n'1" [2 :var "n"]] ["k" [3 :const 1]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "n'1"] [7 :const 128]] [8 :var "k"] [9 :recur [10 :any "no-axiom vs.core/num-shr"] [11 :op "inc" ["raw"] [12 :var "k"]]]]]]
+cost none :any 10
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

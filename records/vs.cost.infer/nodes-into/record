@@ -1,0 +1,17 @@
+vs-record 1
+name vs.cost.infer/nodes-into
+source src/vs/cost/infer.vs
+span sha256:618c46e5069d1942ac6e405f2a9ef6c8e2c95995378d2cb8d1a63781e93efd3b 85
+module fn fn.wasm sha256:351adbc70aa0604cbe38844ad66f959163fefe0e8344cdc7db4f11637abba116 448 kind=1
+module clo-bf1586c42787ce2a clo-bf1586c42787ce2a.wasm sha256:aac78c5329958fd3270cdea08d28f1adbd4b3185a4149ade88b2c8e99e9740ec 357 kind=1 cid=clo-bf1586c42787ce2a capc=0 argc=2
+leaf fn 0 "clo-bf1586c42787ce2a"
+leaf fn 1 "conj"
+leaf fn 2 "vs.cost.infer/kids"
+leaf fn 3 "reduce"
+leaf clo-bf1586c42787ce2a 0 "vs.cost.infer/nodes-into"
+type 1 [:fn [[:none [:any :loop-widen]] :none]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/nodes-into" ["acc" "n"] [1 :any "no-axiom reduce"]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

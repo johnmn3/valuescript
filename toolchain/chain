@@ -435,7 +435,7 @@ stage_cut() {
 
 # a shallow clone cannot fetch a short sha: name the full one (`git fetch` takes only a full sha or a ref)
 rev() { git -C "$GITR" cat-file -e "$1^{commit}" 2>/dev/null || fatal "$1 is not in this clone (fetch it by its FULL sha: git fetch --depth=1 origin <40-hex sha>)"; git -C "$GITR" rev-parse "$1^{commit}"; }
-CORPUS="vs/src/vs/reader.vs vs/src/vs/ir.vs vs/src/vs/analyzer_scope.vs vs/src/vs/macros.vs vs/src/vs/analyzer.vs vs/src/vs/core.vs vs/src/vs/jit/wasm_numtype.vs vs/src/vs/jit/wasm_builder.vs vs/src/vs/jit_wasm.vs vs/src/vs/jit/runtime_abi.vs vs/src/vs/compiler_utils.vs vs/src/vs/wasm/backend.vs vs/src/vs/wasm/encode.vs vs/src/vs/toolchain/sha256.vs vs/src/vs/meter/schedule.vs vs/src/vs/cost/axioms.vs vs/src/vs/cost/infer.vs"
+CORPUS="vs/src/vs/reader.vs vs/src/vs/ir.vs vs/src/vs/analyzer_scope.vs vs/src/vs/macros.vs vs/src/vs/analyzer.vs vs/src/vs/core.vs vs/src/vs/jit/wasm_numtype.vs vs/src/vs/jit/wasm_builder.vs vs/src/vs/jit_wasm.vs vs/src/vs/jit/runtime_abi.vs vs/src/vs/compiler_utils.vs vs/src/vs/wasm/backend.vs vs/src/vs/wasm/encode.vs vs/src/vs/toolchain/sha256.vs vs/src/vs/meter/schedule.vs vs/src/vs/cost/axioms.vs vs/src/vs/cost/infer.vs vs/src/vs/toolchain/meter.vs"
 
 tree_at() {   # commit dir: the corpus at the commit, and each file's member digests beside it
   local commit=$1 tree=$2; rm -rf $tree

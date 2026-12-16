@@ -4,8 +4,9 @@
 >
 bit-and
 deref
-nil?
 reset!
+some?
+vs.analyzer/ty-long-slot-mask
 vs.jit-wasm/-u5-strget
 vs.jit-wasm/contains-recur
 vs.jit-wasm/ir-variadic?

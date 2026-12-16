@@ -3,7 +3,7 @@ name eve.thread.cell/cancel-local!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:6f620a3942e5b54eb878e49f6fdb07607e501eee048f242980801ab87e201cb7 437
 module meta meta.wasm sha256:676cd87ea64d153a604110f7a266dacf06f7083aae5c9561c4cd08083e3af85e 810 kind=0
-module fn fn.wasm sha256:16badc2a263ac6b4353edf0184983372bf9a09a6b7ebab6b6d82557ce1064bcb 2276 kind=1 arity=65
+module fn fn.wasm sha256:47d0e3581f6598eec9a31c72cea6cd9db30bbe288da0ea79b423da1fecf3e2e4 2284 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/cancel-local!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,5 +53,9 @@ leaf fn 29 "mmap/add-i32!"
 leaf fn 30 "mmap/notify!"
 inline eve.thread-host/send!
 inline eve.thread.cell/cas!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Assoc t0 [:key :cancel-requested] :boolean t3] [:Assoc t0 [:key :state] :string [:map t4 t5]] [:Assoc t1 [:key :waiters] [:any [:no-summary "vs.core/rt-setof-own"]] t2] [:Get t0 [:key :cancel-requested] t6] [:Get t0 [:key :id] :string] [:Get t0 [:key :state] :string] [:Join :nil [:tuple t0 t0] [:or :nil t7]] [:Join [:map t4 t5] t8 t1] [:Join t2 :nil [:or :nil t0]] [:Join t3 t0 t8] [:Seqable t7 t9]] [:fn [[[:atom t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/cancel-local!" ["e"] [1 :let "if_let__0" [2 :call "eve.thread.cell/cas!" [3 :var "e"] [4 :fn []]] [5 :if [6 :var "if_let__0"] [7 :let "vec__0" [8 :var "if_let__0"] [9 :let "old" [10 :any "no-axiom clojure.core/nth"] [11 :let "_" [12 :any "no-axiom clojure.core/nth"] [13 :any "op do"]]]] [14 :const :other]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,13 +1,7 @@
-clojure.core/merge
 clojure.core/nth
 get
-into
-list
-map
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.cost.infer/lf
+vs.cost.infer/m-of
 vs.cost.infer/r*
+vs.cost.infer/v-map
 vs.macros/defn-core

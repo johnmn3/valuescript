@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-reader-ctor
 source src/vs/jit_wasm.vs
 span sha256:3ddd41c41ca8dc93949ef2d8b956bd713534ab8448c79502a88031df66160985 1024
-module fn fn.wasm sha256:015efc907106994df242efc7f3e6d02ab3ad4ce9047ab974353f56d34dd8d6e2 1456 kind=1
+module fn fn.wasm sha256:8762c7ddefd611eed96fbbfbd377b09c02a0a2d76dee0dc62a1f274e05e2affc 1616 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -12,9 +12,17 @@ leaf fn 5 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 6 "vs.jit.wasm-builder/i32-const"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 8 "reader-wrap-symbol"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :string [:any [:interop "_readerCtorFi"]]] :long]]]
+typed 0 any,any,any,any,long>long fn$t0
+typed 1 any,any,any,any,double>long fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-reader-ctor" ["mb" "node" "env" "name" "rdcbase"] [1 :let "kwfi" [2 :var "rdcbase"] [3 :let "wsfi" [4 :any "no-axiom +"] [5 :let "wdfi" [6 :any "no-axiom +"] [7 :let "argc" [8 :call "vs.jit-wasm/ir-call-argc" [9 :var "node"]] [10 :let "a0" [11 :call "vs.jit-wasm/call-arg" [12 :var "node"] [13 :const 0]] [14 :if [15 :any "no-axiom ="] [16 :any "op do"] [17 :if [18 :any "no-axiom ="] [19 :any "op do"] [20 :any "op do"]]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

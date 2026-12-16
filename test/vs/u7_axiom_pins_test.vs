@@ -181,6 +181,19 @@
         (is (within? row x 0) (str n " trips: " x " blocks for the carry"))
         (is (pos? x) (str n " trips: the carry scope's keep block is read"))))))
 
+;; U3 step 7's fresh seed (docs/type-system/U3-effects-ownership.md, amended 2026-12-16): THE OWNED LOOP ACCUMULATOR is
+;; one the loop updates. carry only carries the vector its seed call answers, so it opens no builder for it; grows conjs
+;; onto it and opens one, the builder's handle in class 3 as scope-builder-seeded reads it. On landing #18, scope-carry
+;; read x 5 where its row is 1: the 4 blocks of a builder carry never writes, the handle among them.
+(defn grows [n a] (loop [i 0 s (kv a)] (if (< i n) (recur (inc i) (conj s i)) (count s))))
+
+(deftest scope-carry-opens-no-builder
+  (let [a (nth [3] 0)
+        k3 (class-of (pin/measure (call-of kv a)) 3)]
+    (doseq [n [0 1 1000]]
+      (is (= k3 (class-of (pin/measure (fn [] (carry n a))) 3)) (str n " trips: the carried vector gets no builder handle")))
+    (is (= (+ k3 1) (class-of (pin/measure (fn [] (grows (nth [1] 0) a))) 3)) "a loop that conjs onto it gets one")))
+
 (deftest scope-builder-empty
   (let [row (axioms/row "scope/builder" [])
         m (pin/measure (call-of mk (nth [0] 0)))
@@ -209,8 +222,13 @@
     (is (within? row x 0) (pr-str m))
     (is (= [[4 1 1] [7 1 1]] (:classes m)) "the root, and the sink its drop runs in (class 4): both freed")))
 
-(defn fresh0 [] [])
-(defn supersedes [n] (loop [i 0 v (fresh0)] (if (< i n) (recur (inc i) (conj v :k)) (count v))))
+;; The loop local's init is a literal holding a non-constant, fresh by A1's reading, so A2 rewrites the conj to
+;; rt-supersede. It was a call, `(fresh0)` of a defn answering []: since unit 3's step 7 (24b5a286db1, ad755feecb2) a
+;; :fresh call seed is bound in front of the loop, so A2 sees a local and writes no supersede, and a vector seed is
+;; taken as ZH's builder. MEASURED (2026-12-16, main 0f57675ede0 and #18's probe pair e0f73ed7c8570cb0, the same on
+;; both): this loop 2,000 class-4 blocks a 1,000 trips, its twin seeded through a fn value (no A2) 1,000 — one sink a
+;; trip over the conj's staging slot; `(fresh0)` read 2,000 on main and 1 on #18.
+(defn supersedes [n] (loop [i 0 v [n]] (if (< i n) (recur (inc i) (conj v :k)) (count v))))
 
 (deftest scope-supersede
   (let [row (axioms/row "scope/supersede" [])
@@ -219,6 +237,24 @@
         sinks (- (c4 (nth [n] 0)) (c4 (nth [0] 0)) n)]  ;; class 4 a trip, less the conj's staging slot
     (is (<= sinks (* n (:blocks row))) (str sinks " sinks over " n " trips"))
     (is (pos? sinks) "the supersession's sink is read")))
+
+;; U3 step 7 binds a fresh seed call once, in front of the loop (docs/type-system/U3-effects-ownership.md, amended
+;; 2026-12-16); where ZH's run-time test sends the seed down the loop as written (a set: no builder), A2 still reads the
+;; binding as fresh and supersedes, as on main. The reference is the same loop over a set it does not own (a
+;; parameter), which A2 never supersedes; the difference, each at 1,000 trips less 0, is the supersession's sink, one
+;; class-4 block a trip (u7 read 2,000 class-4 blocks per 1,000 trips on #18's probe pair against main's 3,000)
+(defn set0 [] #{})
+(defn set-owned [n] (loop [i 0 v (set0)] (if (< i n) (recur (inc i) (conj v i)) (count v))))
+(defn set-lent [s n] (loop [i 0 v s] (if (< i n) (recur (inc i) (conj v i)) (count v))))
+
+(deftest scope-supersede-set-seed
+  (let [n 1000
+        c4 (fn [f] (class-of (pin/measure f) 4))
+        owned (- (c4 (fn [] (set-owned (nth [n] 0)))) (c4 (fn [] (set-owned (nth [0] 0)))))
+        lent (- (c4 (fn [] (set-lent #{} (nth [n] 0)))) (c4 (fn [] (set-lent #{} (nth [0] 0)))))
+        x (- owned lent)]
+    (is (<= (- n 1) x) (str x " sinks over " n " trips: the seed's supersession is read"))
+    (is (<= x n) (str x " sinks over " n " trips: one a trip at most"))))
 
 ;; S6's box is the body's: a long on one branch meets a heap value on the other, so the definition answers in a handle
 ;; and boxes the long where the branches meet, called by name as through a fn value. A definition that answers raw
@@ -238,12 +274,39 @@
     (is (= [3] (mapv first (:classes long-branch))) "a box, class 3")
     (is (= 0 (:blocks heap-branch)) (pr-str heap-branch))))
 
+;; σ (§3 step 9, §7 Q1): what a definition's own module runs, read from the meter (vs.cost.pin/spent). A definition is
+;; metered when its certificate bounds σ; these two have one because each declares a σ claim (generous: what is pinned
+;; here is the ROW, against the measurement). Each is called through a fn value read at run time, so no caller inlines it.
+(defn ^{:sigma '(<= (+ 1000 (* 100 n)))} trips [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))
+(defn ^{:sigma '(<= 1000)} one-node [x] x)
+
+(deftest sigma-node
+  ;; a trip of `trips` is 10 charges of the row: its test (3 nodes), its recur and the recur's arguments (6), and the
+  ;; trip's own; 1,000 more trips spend at most 10,000 of them
+  (let [w (:sigma (axioms/row "sigma/node" []))
+        f (nth [trips] 0)
+        s (fn [n] (pin/spent (fn [] (f n))))
+        d (- (s 2000) (s 1000))]
+    (is (<= d (* 1000 10 w)) (str d " over 1,000 trips"))
+    (is (pos? d) "a trip spends σ: the measurement sees it")
+    (is (= (s 1000) (s 1000)) "a call's σ is the same every time")))
+
+(deftest sigma-entry
+  ;; one call of a definition of one node: the entry's row and that node's
+  (let [e (:sigma (axioms/row "sigma/entry" []))
+        w (:sigma (axioms/row "sigma/node" []))
+        f (nth [one-node] 0)
+        m (pin/spent (fn [] (f 5)))]
+    (is (<= m (+ e w)) (str m))
+    (is (pos? m) "a call spends σ: the measurement sees it")))
+
 ;; ── the table and this file name each other ─────────────────────────────────────────────────────────────────────
 (def pinned
   ["vector-empty" "conj-any-raw" "conj-any-box" "conj-any-any" "count-any" "fn-closure"
    "lt-raw" "gt-raw" "le-raw" "ge-raw" "add-raw" "sub-raw" "mul-raw" "inc-raw" "dec-raw" "quot-raw" "rem-raw"
    "bit-and-raw" "bit-or-raw" "bit-xor-raw"
-   "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"])
+   "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"
+   "sigma-node" "sigma-entry"])
 
 (deftest every-row-is-pinned-here
   (is (= (set (map (fn [[_ row]] (:pin row)) axioms/rows))

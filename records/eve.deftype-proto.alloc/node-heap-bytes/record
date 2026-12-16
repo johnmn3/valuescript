@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/node-heap-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:dbfb34214a45426ac8542517830431ddc48a0d8ff9f130838014f529a713a3f0 289
 module meta meta.wasm sha256:2414b8efc77cadb60b0be95d85234f242e758876fb46172fbe06afbf13f0df80 1101 kind=0
-module fn fn.wasm sha256:db7db10557b8a1fc6fd86b3d79a981e373f4bab66a3f03759aa3690d78d1b553 1992 kind=1 arity=66
+module fn fn.wasm sha256:5f66fe8cb3c0326143a16190d0ddc3d430f63237554b36b7c4ab522d327bdce7 1983 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/node-heap-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,11 +35,14 @@ leaf fn 4 "\x02:vs-lay--1267614709"
 leaf fn 5 "vs.core/rt-slot-ref"
 leaf fn 6 "\x02:regions"
 leaf fn 7 "vs.core/rt-field"
-leaf fn 8 "vs.core/num-int"
-leaf fn 9 "aget"
-leaf fn 10 "eve.mem/IHeapBytes--vs-t--heap-bytes"
-leaf fn 11 "vs.core/rt-ptc-call1"
-leaf fn 12 "vs.core/num-long"
+leaf fn 8 "aget"
+leaf fn 9 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf fn 10 "vs.core/rt-ptc-call1"
+leaf fn 11 "vs.core/num-long"
 inline eve.mem/-heap-bytes
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IHeapBytes"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/node-heap-bytes" ["ctx" "slab-off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["slab-off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "ci" [5 :any "no-axiom vs.core/num-ushr"] [6 :call "eve.mem/-heap-bytes" [7 :any "no-axiom clojure.core/aget"]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

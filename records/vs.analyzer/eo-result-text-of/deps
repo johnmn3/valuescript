@@ -5,6 +5,5 @@ count
 name
 nth
 str
-string?
 vector?
 vs.macros/defn-core

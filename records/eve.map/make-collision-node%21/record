@@ -3,7 +3,7 @@ name eve.map/make-collision-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:8e11a2cb8e9903bd49e31127ff5bb07c1f971c79ebe139fbb35a6f8160080238 608
 module meta meta.wasm sha256:7f24fc5687ad2ae03e42e25a0d2b6d1567008a467b8166a16cc5c078d85785b0 1017 kind=0
-module fn fn.wasm sha256:d1a58a593428f988d3638e3e418f077fa7dc33c1f22d8f25c2101be94794fe6d 16009 kind=1 arity=67
+module fn fn.wasm sha256:72306df3a228f26aa734b0aae6bace8b0419c2ea426f67f35570a168d955e6b0 13244 kind=1 arity=67
 leaf meta 0 "eve.map/make-collision-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,19 +46,22 @@ leaf fn 15 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 16 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 17 "eve.map/NODE_TYPE_COLLISION"
 leaf fn 18 "vs.core/num-bnot"
-leaf fn 19 "vs.core/num-mul"
-leaf fn 20 "mmap/u8!"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 22 "mmap/u16!"
-leaf fn 23 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 24 "mmap/store-i32!"
-leaf fn 25 "mmap/i32!"
-leaf fn 26 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 27 "clo-6c8958af04c63109"
-leaf fn 28 "vs.core/num-long"
+leaf fn 19 "mmap/u8!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 21 "mmap/u16!"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 23 "mmap/store-i32!"
+leaf fn 24 "mmap/i32!"
+leaf fn 25 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 26 "clo-6c8958af04c63109"
+leaf fn 27 "vs.core/num-long"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Counted t2] [:Seqable t2 t5] [:Seqable t5 t6]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/make-collision-node!" ["sio" "kh" "entries"] [1 :loop [["sio'1" [2 :var "sio"]] ["kh'1" [3 :any "no-axiom vs.core/num-long"]] ["entries'1" [4 :var "entries"]]] [5 :let "cnt" [6 :any "count-receiver"] [7 :let "kv-size" [8 :any "no-axiom reduce"] [9 :let "node-off" [10 :call "eve.slab-io/alloc!" [11 :var "sio'1"] [12 :op "+" ["box" "box"] [13 :any "op var"] [14 :var "kv-size"]]] [15 :any "op do"]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,13 +1,7 @@
-clojure.core/merge
+=
 clojure.core/nth
-concat
-list
-vs.core/num-equals
-vs.core/num-not-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
+not=
+vs.cost.infer/v-cat
 vs.macros/and-core
 vs.macros/case-core
 vs.macros/defn-core

@@ -1,38 +1,29 @@
 vs-record 1
 name vs.cost.infer/claim-of
 source src/vs/cost/infer.vs
-span sha256:acb6cf22cf0af95da138d3537492470c45454789a7f54527535ef86db83d1722 211
-module fn fn.wasm sha256:c52e3369900eca973927a0f1d23aff440fded993dcafe66300e8968b18821730 846 kind=1
-module meta meta.wasm sha256:25ffe745323f4b53136ca1742b648830b16f8b720bc073c1066b58bd09c280be 717 kind=0
+span sha256:89d8787839de1787b0ef3b6c1ea5f3e787fabcadb3178e32549b8e0b49b43977 249
+module fn fn.wasm sha256:d58173b5b6aa84a68d9b13be13407a0a433125813e59059f2bf56abe24127920 1361 kind=1
 leaf fn 0 " "
-leaf fn 1 "vs--regex"
-leaf fn 2 "clojure.string/split"
-leaf fn 3 "nth"
+leaf fn 1 "vs.cost.infer/s-split"
+leaf fn 2 "nth"
+leaf fn 3 "count"
 leaf fn 4 "alloc"
-leaf fn 5 "sigma"
-leaf fn 6 "set"
-leaf fn 7 "contains?"
-leaf fn 8 "keyword"
-leaf fn 9 "vs.cost.infer/lf-of"
-leaf fn 10 "sink-only"
-leaf fn 11 "vs.core/num-equals"
-leaf fn 12 "\x02:sink-only"
-leaf fn 13 "parse-long"
-leaf meta 0 "vs.cost.infer/claim-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01claim-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 5 "values-equal"
+leaf fn 6 "sigma"
+leaf fn 7 "vs.cost.infer/claim-kws"
+leaf fn 8 "lookup-value"
+leaf fn 9 "get"
+leaf fn 10 "keyword"
+leaf fn 11 "identity"
+leaf fn 12 "vs.cost.infer/lf-of"
+leaf fn 13 "sink-only"
+leaf fn 14 "\x02:sink-only"
+leaf fn 15 "vs.cost.infer/s-long"
+leaf fn 16 "vs.core/rt-vec-lit"
+inline vs.cost.infer/kw-of
+type 1 [:fn [[:string] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/claim-of" ["s"] [1 :let "ws" [2 :call "vs.cost.infer/s-split" [3 :var "s"] [4 :const :other] [5 :const 2]] [6 :let "k" [7 :any "no-axiom nth"] [8 :let "r" [9 :if [10 :any "no-axiom <"] [11 :any "no-axiom nth"] [12 :const nil]] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :any "vector-items"] [21 :if [22 :any "no-axiom ="] [23 :any "vector-items"] [24 :any "vector-items"]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -13,5 +13,9 @@ leaf fn 6 "vs.macros/purity-sym-meta"
 leaf fn 7 "vs.macros/purity-infer2"
 inline vs.macros/-js-get
 inline vs.macros/-truthy?
+type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :string t2]] [:fn [[[:any [:interop "undefined"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/purity-infer" ["form" "locals" "cache"] [1 :let "flags" [2 :call "vs.macros/readFusionFlags" [3 :var "form"]] [4 :if [5 :call "vs.macros/-truthy?" [6 :call "vs.macros/-js-get" [7 :var "flags"] [8 :const :other]]] [9 :const :other] [10 :if [11 :call "vs.macros/-truthy?" [12 :call "vs.macros/-js-get" [13 :var "flags"] [14 :const :other]]] [15 :const :other] [16 :let "sm" [17 :call "vs.macros/purity-sym-meta" [18 :var "form"]] [19 :if [20 :call "vs.macros/-truthy?" [21 :var "sm"]] [22 :var "sm"] [23 :call "vs.macros/purity-infer2" [24 :var "form"] [25 :var "locals"] [26 :var "cache"]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

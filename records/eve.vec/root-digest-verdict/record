@@ -3,7 +3,7 @@ name eve.vec/root-digest-verdict
 source vendor/eve/src/eve/vec.cljc
 span sha256:1e054bd39f3582d637f254e8999b5e1b039f9fa0145ba73e61478746bf6667fd 794
 module meta meta.wasm sha256:cf9a231d4cdd40879da3108e844aeb898b4728f638db61aa3b2ab01c841bb470 1451 kind=0
-module fn fn.wasm sha256:02c76ee48754ff25bb4dc6f5e400f0cfa2996be799dc0fffd50c307db438005b 1316 kind=1 arity=66
+module fn fn.wasm sha256:1a21b545a3c57bb6e53058db02a89f8e9b2c665b04217430ec7c4551f816736f 1324 kind=1 arity=66
 leaf meta 0 "eve.vec/root-digest-verdict"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,5 +36,9 @@ leaf fn 9 "\x02:unequal"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.digest/digest-verdict
+type 1 [:fn [[[:or :nil :ratio] [:or :nil :ratio]] :keyword]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/root-digest-verdict" ["a" "b"] [1 :if [2 :call "eve.vec/eve-vector?" [3 :var "b"]] [4 :call "eve.digest/digest-verdict" [5 :call "eve.deftype-proto.data/-eve-sio" [6 :var "a"]] [7 :call "eve.deftype-proto.data/-root-header-off" [8 :var "a"]] [9 :var "a"] [10 :call "eve.deftype-proto.data/-eve-sio" [11 :var "b"]] [12 :call "eve.deftype-proto.data/-root-header-off" [13 :var "b"]] [14 :var "b"]] [15 :const :other]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

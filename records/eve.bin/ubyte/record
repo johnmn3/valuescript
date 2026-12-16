@@ -5,7 +5,7 @@ span sha256:29ab047d5662a655a74038d96cd9866fd17c04f99856cc7eb9ae4b34a1a8eaa9 299
 module meta meta.wasm sha256:b48f89f6df2463e7461e3704c7ab65d0a3d1ba8caa4aa57d5fd0f0ddf98783f1 934 kind=0
 module value value.wasm sha256:67be967e4129abe7d3bdd4339f7e8262cd0508c63d9354ed336839883d068e60 508 kind=2
 module meta.1 meta.1.wasm sha256:4a5d37bb4a720b148e278bdf820b0b0772ecd6c4aeda83af246f0ebfe4b03f65 678 kind=0
-module fn fn.wasm sha256:28f99292ffdb03536ea5a2a63bf816f424140a379892333fac88b57b03165c48 3444 kind=1 arity=66
+module fn fn.wasm sha256:0c160b1381d9368285b7d8dbb729b66ac726b93c26a24cdb2bc27494e142f5bb 3452 kind=1 arity=66
 leaf meta 0 "eve.bin/ubyte"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,5 +70,9 @@ leaf fn 23 "throw-error"
 leaf fn 24 "vs.core/num-le"
 inline eve.bin/run-u8
 inline eve.encoding/throw-index-out-of-bounds
+type 1 [:all [t0] [] [:fn [[t0 [:or :nil :string]] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.bin/ubyte" ["b" "i"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-integer?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom vs.core/num-le"] [8 :if [9 :var "and__1"] [10 :any "op < on a non-number"] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :call "eve.bin/run-u8" [14 :var "b"] [15 :any "op + on a non-number"]] [16 :call "eve.encoding/throw-index-out-of-bounds" [17 :call "vs.interop/java-str" [18 :const :other] [19 :var "i"] [20 :const :other] [21 :any "no-axiom vs.core/rt-field"] [22 :const :other]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

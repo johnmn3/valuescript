@@ -3,7 +3,7 @@ name eve.deftype-proto.macros.registry/field-size
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:e13fdbff2c706559ddb89e12e3583d04b003844e1a96ac8afa792d4d5ce76b24 200
 module meta meta.wasm sha256:1179ba79b6f002daaf1b3f4d617f985465640727309af8bc562de49d4dc5f268 786 kind=0
-module fn fn.wasm sha256:48fe838deb7b6b76ec8bfcd132198606f4826a4390d2ee5c1d8f636ae2db043a 2183 kind=1 arity=65
+module fn fn.wasm sha256:3cfa217d2dd4ae1fb8754a560851cbf39c9c07f6dc89564bb4e51b6f63f92dca 2191 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/field-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,9 @@ leaf fn 6 "\x02:uint32"
 leaf fn 7 "\x02:float32"
 leaf fn 8 "\x02:float64"
 leaf fn 9 "\x02:serialized"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.macros.registry/field-size" ["type-kw"] [1 :let "case__0" [2 :var "type-kw"] [3 :if [4 :let "or__0" [5 :any "no-axiom vs.core/num-equals"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom vs.core/num-equals"]]] [10 :const 1] [11 :if [12 :let "or__0'1" [13 :any "no-axiom vs.core/num-equals"] [14 :if [15 :var "or__0'1"] [16 :var "or__0'1"] [17 :any "no-axiom vs.core/num-equals"]]] [18 :const 2] [19 :if [20 :let "or__0'2" [21 :any "no-axiom vs.core/num-equals"] [22 :if [23 :var "or__0'2"] [24 :var "or__0'2"] [25 :any "no-axiom vs.core/num-equals"]]] [26 :const 4] [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :const 4] [30 :if [31 :any "no-axiom vs.core/num-equals"] [32 :const 8] [33 :if [34 :any "no-axiom vs.core/num-equals"] [35 :const 4] [36 :const 4]]]]]]]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

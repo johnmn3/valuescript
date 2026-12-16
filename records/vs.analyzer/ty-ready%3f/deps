@@ -1,10 +1,4 @@
-=
-every?
-nth
-vs.analyzer/ty-ground?
-vs.analyzer/ty-in-ixs
-vs.analyzer/ty-known?
-vs.analyzer/ty-zonk
-vs.macros/cond-core
+deref
+vs.analyzer/ty-ready-in?
+vs.analyzer/ty-sub
 vs.macros/defn-core
-vs.macros/or-core

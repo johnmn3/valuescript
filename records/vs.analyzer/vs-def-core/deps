@@ -20,10 +20,13 @@ vs.analyzer/accumulator-3
 vs.analyzer/cljs-spelled
 vs.analyzer/cost-def-cert
 vs.analyzer/cost-meta-with-cert
+vs.analyzer/cost-record-note!
+vs.analyzer/cost-sigma-note!
 vs.analyzer/def-init-fn
 vs.analyzer/def-meta-form
 vs.analyzer/def-meta-kind
 vs.analyzer/def-var-meta-form
+vs.analyzer/eo-note-def-site!
 vs.analyzer/fn-form?
 vs.analyzer/form-vec
 vs.analyzer/lu-note-def!

@@ -1,49 +1,55 @@
 vs-record 1
 name vs.analyzer/eo-call
 source src/vs/analyzer.vs
-span sha256:e2838543bd4e70100d93afc2e3ff9857168b0f82d24527dfc75a6015a16f3592 1395
-module fn fn.wasm sha256:95eb0d666978422f7be20cab3668d7819e1f03e05c70496b7d592f1399805750 5175 kind=1
-leaf fn 0 "js-nth"
-leaf fn 1 "vs.analyzer/eo-ns"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "count"
-leaf fn 5 "nth"
-leaf fn 6 "values-equal"
-leaf fn 7 "identity"
-leaf fn 8 "vs.analyzer/eo-local-call!"
-leaf fn 9 "form-count"
-leaf fn 10 "vs.analyzer/eo-walk"
-leaf fn 11 "vs.analyzer/eo-fate!"
-leaf fn 12 "vs.core/rt-drop-own"
-leaf fn 13 "vs.analyzer/eo-unknown"
-leaf fn 14 "vs.analyzer/eo-struct?"
-leaf fn 15 "vs.analyzer/reader-accum-new"
-leaf fn 16 "vs.analyzer/make-vector"
-leaf fn 17 "vs.analyzer/f1-core-head?"
-leaf fn 18 "vs.analyzer/eo-struct"
-leaf fn 19 "--vs-redef/"
-leaf fn 20 "str"
-leaf fn 21 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 22 "vs.analyzer/eo-lab"
-leaf fn 23 "reset!"
-leaf fn 24 "vs.analyzer/mx-macro-for-head"
-leaf fn 25 "vs.analyzer/lu-mentions?"
-leaf fn 26 "vs.analyzer/f1-qname"
-leaf fn 27 "js"
-leaf fn 28 "js/"
-leaf fn 29 "vs.analyzer/eo-intrinsic-class"
-leaf fn 30 "vs.analyzer/eo-class-call"
-leaf fn 31 "clojure.core/"
-leaf fn 32 "vs.analyzer/eo-core-class"
-leaf fn 33 "vs.analyzer-scope/nsc-name"
-leaf fn 34 "/"
-leaf fn 35 "vs.analyzer/eo-user-call"
+span sha256:7ea607b0f8dd79255880a334b68b7dfe4fe41ec4a1fcf4e55dd7f9dbce7c8c4f 1446
+module fn fn.wasm sha256:9e88ebe84a6276e65173d93e5cdbf9dcb8332efb62e0ccaa6397a0c72635588a 5264 kind=1
+leaf fn 0 "vs.analyzer/caps-call-charge!"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.analyzer/caps-cmp-charge!"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/eo-ns"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "count"
+leaf fn 8 "nth"
+leaf fn 9 "values-equal"
+leaf fn 10 "identity"
+leaf fn 11 "vs.analyzer/eo-local-call!"
+leaf fn 12 "form-count"
+leaf fn 13 "vs.analyzer/eo-walk"
+leaf fn 14 "vs.analyzer/eo-fate!"
+leaf fn 15 "vs.analyzer/eo-unknown"
+leaf fn 16 "vs.analyzer/eo-struct?"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "vs.analyzer/make-vector"
+leaf fn 19 "vs.analyzer/f1-core-head?"
+leaf fn 20 "vs.analyzer/eo-struct"
+leaf fn 21 "--vs-redef/"
+leaf fn 22 "str"
+leaf fn 23 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 24 "vs.analyzer/eo-lab"
+leaf fn 25 "reset!"
+leaf fn 26 "vs.analyzer/mx-macro-for-head"
+leaf fn 27 "vs.analyzer/lu-mentions?"
+leaf fn 28 "vs.analyzer/f1-qname"
+leaf fn 29 "js"
+leaf fn 30 "js/"
+leaf fn 31 "vs.analyzer/eo-intrinsic-class"
+leaf fn 32 "vs.analyzer/eo-class-call"
+leaf fn 33 "clojure.core/"
+leaf fn 34 "vs.analyzer/eo-core-class"
+leaf fn 35 "vs.analyzer-scope/nsc-name"
+leaf fn 36 "/"
+leaf fn 37 "vs.analyzer/eo-user-call"
 inline vs.analyzer/eo-args-escape
 inline vs.analyzer/eo-core-call
 inline vs.analyzer/eo-env-get
 inline vs.analyzer/eo-opaque
 inline vs.analyzer/eo-unknown-call
 inline vs.analyzer/f1-locals0
+type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-call" ["f" "env"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

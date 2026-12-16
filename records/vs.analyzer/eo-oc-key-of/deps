@@ -1,0 +1,7 @@
+=
+form-count
+form-list?
+form-nth
+reader-keyword?
+vs.analyzer/eo-bare-sym-name
+vs.macros/defn-core
