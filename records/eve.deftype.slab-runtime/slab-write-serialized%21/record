@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.deftype.slab-runtime/slab-write-serialized!" ["sio" "slab-off" "field-offset" "val"] [1 :if [2 :any "no-axiom nil?"] [3 :any "op do"] [4 :let "encoded" [5 :call "eve.codec/encode-value" [6 :var "sio"] [7 :var "val"]] [8 :let "byte-len" [9 :any "no-axiom clojure.core/alength"] [10 :let "ser-off" [11 :call "eve.slab-io/alloc!" [12 :var "sio"] [13 :op "+" ["box" "box"] [14 :const 4] [15 :var "byte-len"]]] [16 :any "op do"]]]]]]
 cost none :any 2
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

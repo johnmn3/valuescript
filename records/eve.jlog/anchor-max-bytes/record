@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.jlog/anchor-max-bytes" ["n-blocks"] [1 :op "+" ["raw" "raw" "raw" "raw" "raw"] [2 :any "op var"] [3 :const 8] [4 :op "*" ["raw" "raw"] [5 :const 8] [6 :any "op var"]] [7 :const 8] [8 :op "*" ["raw" "raw"] [9 :const 12] [10 :var "n-blocks"]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

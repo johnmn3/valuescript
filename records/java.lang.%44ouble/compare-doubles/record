@@ -9,4 +9,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "java.lang.Double/compare-doubles" ["a" "b"] [1 :if [2 :any "no-axiom <"] [3 :const -1] [4 :if [5 :any "no-axiom >"] [6 :const 1] [7 :let "vec__0" [8 :call "java.lang.Double/double-limbs" [9 :var "a"]] [10 :let "ah" [11 :any "no-axiom clojure.core/nth"] [12 :let "al" [13 :any "no-axiom clojure.core/nth"] [14 :let "vec__0'1" [15 :call "java.lang.Double/double-limbs" [16 :var "b"]] [17 :let "bh" [18 :any "no-axiom clojure.core/nth"] [19 :let "bl" [20 :any "no-axiom clojure.core/nth"] [21 :if [22 :any "no-axiom <"] [23 :const -1] [24 :if [25 :any "no-axiom >"] [26 :const 1] [27 :if [28 :any "no-axiom <"] [29 :const -1] [30 :if [31 :any "no-axiom >"] [32 :const 1] [33 :const 0]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

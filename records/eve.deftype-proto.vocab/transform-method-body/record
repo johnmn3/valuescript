@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.deftype-proto.vocab/transform-method-body" ["body" "fields" "field-map"] [1 :let "rewritten" [2 :any "no-axiom map"] [3 :let "field-read-bindings" [4 :call "eve.deftype-proto.vocab/field-bindings" [5 :var "fields"]] [6 :if [7 :any "no-axiom empty?"] [8 :var "rewritten"] [9 :any "no-axiom list"]]]]]
 cost none :any 2
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
