@@ -502,3 +502,23 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the exact-rule traces and u1 tests on pair-c6; a dev-session read of the one-line-caller case under step 2.
 - blocked: nothing
 - needs from C: nothing
+
+## 12:01 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ 30294b48c5, pushed
+- step: the last of bar 3 on pair-c6 (the u1 tests still running), then the flip commit; step 2 in the dev session beside it.
+- moved:
+  - bar 3, first engine's rules, pair-c6 against the base pair: 1,346 of 1,347 texts byte-equal over the five files; the
+    one is vs.wasm.encode/ks-walk!, as on pair-c4 (a no-instance reason that printed a variable's counter value).
+  - u1 tests on pair-c6 so far: u1_any_reasons 36/0, u1_env_contract 5/0, u1_facts_only 14/0, u1_infer 40/0 pass;
+    u1_corpus_census (3995 passed, 17060 failed) and u1_pass_trace (3/1) fail as they do on the base pair.
+  - the whole corpus on pair-c6, rows whose analyze grows by more than 50 ms with inference on: 223 of 17,831, holding
+    25.3 s of the 66.4 s inference adds (one run an arm). Bar 2's probe (jit_wasm.vs's first 500 forms) has none; these
+    are callers of large summaries elsewhere. It goes in the receipt as not done.
+  - step 2, dev session, uncommitted: (a) live predicates inside the group walk, texts equal to the rule without it;
+    (b) equal copies of one loop in a summary become one (partition refinement over the pending predicates; a variable
+    is merged only if one predicate alone makes it, no member's body holds it and no pending call holds it).
+    ty-ready-in?'s summary 186 predicates -> 59 with (a) -> 11 with (b); a one-line caller of it 1,260 ms -> 386 -> 87 ms
+    (dev image); the engine's first 240 definitions 100.4 s of inference -> 43.2 -> 27.7 s; 0 of 984 bodies changed.
+    A function that calls a loop-carrying helper four times now has the helper's 3-predicate summary (it had 21).
+- running: the u1 tests and the copy probes on pair-c6; a dev-session re-check of (b)'s last extension.
+- blocked: nothing
+- needs from C: nothing
