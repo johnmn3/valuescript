@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/auto-walk-eligible?
 source src/vs/analyzer.vs
-span sha256:757363503ad2bc873b4b59800adee98456e3dbf8a2626a085fccc2704aaaca45 1580
-module fn fn.wasm sha256:fc399f20b58df225549e9f9a2f074a54d961ff78998557ef5373fe14432814a7 4052 kind=1
+span sha256:0ce46ed918ad610569cf25927a342e2a5e4910947fd0e3b3037a33cc0fb7782c 1771
+module fn fn.wasm sha256:93776a57b07a64bff0dfdb69163bfcb9d2e55c52f567db1d4640e89d78635cf2 4308 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "vs.analyzer/opt-allow-unresolved"
 leaf fn 2 "vs.analyzer-scope/nsc-name"
@@ -35,7 +35,9 @@ leaf fn 28 "vs.analyzer/f6-c9-has?"
 leaf fn 29 "vs.analyzer/ksr-mode"
 leaf fn 30 "VS_KSR"
 leaf fn 31 "vs.analyzer/ksr-has?"
-leaf fn 32 "vs.analyzer/auto-walk-off?"
+leaf fn 32 "vs.analyzer/java-lowering?"
+leaf fn 33 "vs.analyzer/esc-cap-wants?"
+leaf fn 34 "vs.analyzer/auto-walk-off?"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 inline vs.analyzer/ksr-on?
