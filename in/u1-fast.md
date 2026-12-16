@@ -471,3 +471,18 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: off1, alone.
 - blocked: nothing
 - needs from C: nothing
+
+## 11:24 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 30294b48c5, pushed
+- step: bar 4 on pair-c6 (6bd617d7716f9322), measured a second way.
+- moved: the sequential mints cannot read a 10% bar on this box. on1 968.5 s, off1 967.0 s, and off1's sessions were the
+  SLOWER ones (summed 2,013.9 s against on1's 1,865.1 s). The emit phase, which is the same work in both arms, shows the
+  box's own drift: analyzer.vs emit summed over its T rows 405.3 s in on1, 444.8 s in off1, 360.6 s in pair-c4's off run
+  earlier tonight. So tonight's earlier "on 960 against off 846" compared a slow hour with a fast one.
+  Analyze as a share of the same run's emit, analyzer.vs: on 0.424 (c6) and 0.430 (c5); off 0.353 (c6) and 0.366 (c4).
+  At one box speed that is about +28 s of inference in analyze and +17 s outside the T rows (the close) on a session of
+  about 570 s: about +8% on analyzer.vs's session and about +5% on the whole mint. An estimate, not the measurement.
+  I stopped the sequential chain after off1 and started both arms at the same moment, 2 jobs each (4 cores busy), so the
+  drift falls on both alike. That pair's ratio is the bar-4 number.
+- running: the concurrent pair, started 11:22 PM ET, about 25 minutes.
+- blocked: nothing
+- needs from C: nothing
