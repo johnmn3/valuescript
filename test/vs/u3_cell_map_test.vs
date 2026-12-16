@@ -11,7 +11,7 @@
    helper. The frame-local rows ESC already holds (q-vol, the cell map: escape_analysis_test's own pins) must keep.
    NEGATIVE: state captured by a closure, stored in an atom, passed to an unseen callee, or read by a catch keeps its
    cells, and every shape answers Clojure's. A with-redefs of a helper reaches the site (zh-guard's fallback). Red
-   today: ESC's THE CELL MAP takes only a map literal (analyzer.vs:6583) and THE SEEN CALLEE inlines only recur-free
+   until landing #19 (pair a0388bd686e1352b; moved here from test/xfail 2026-12-16): ESC's THE CELL MAP takes only a map literal (analyzer.vs:6583) and THE SEEN CALLEE inlines only recur-free
    unit defns to depth 4 (:6464, :6520); eo-binding-classes is in analyzer.vs's U3 section, which the shipped pair does
    not carry (the-modi-state-is-local passes with the section loaded into the dev-image session, receipt §10)."
   (:require [vs.analyzer :as an]

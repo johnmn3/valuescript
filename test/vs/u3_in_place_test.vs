@@ -9,7 +9,7 @@
    dropped at its last use, and a loop local superseded through a user helper keeps one version (L21's C4 and A2
    read only corpus callees' notes today, analyzer.vs lu-use-call :23542). The bound on kept bytes is lu_frees_test's
    (test/xfail/vs-temporaries/lu_frees_test.vs): a box or two an iteration. NEGATIVE: a seed the caller still reads
-   after the loop stays persistent and unchanged. Red today: the analyzer reads no summary."
+   after the loop stays persistent and unchanged. Red until landing #19 (pair a0388bd686e1352b; moved here from test/xfail 2026-12-16): the analyzer read no summary."
   (:require [vs.memstat :as m]
             [clojure.test :refer [deftest is]]))
 

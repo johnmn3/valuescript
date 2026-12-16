@@ -1713,7 +1713,20 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
 11. **Landing.** The by-form build over the merged tree (CLAUDE.md, "The corpus is pinned to the landing"). Each u3
     test moves to `test/vs/` in the commit that turns it green (`test/xfail/type-system/README.md`).
 
-## 4. The tests (`test/xfail/type-system/u3/`)
+## 4. The tests (`test/vs/`; in `test/xfail/type-system/u3/` until 2026-12-16)
+
+**Moved, 2026-12-16 (C's order; ts/unit-3, rides #20).** All four files pass on landing #19's pair a0388bd686e1352b
+(base 8a26d0e5f3d), so each moved to `test/vs/` under the same file name, in one commit, per step 11 and
+`test/xfail/type-system/README.md`. Their `;; gaps:` and `;; vs-test-timeout:` lines are kept, as the moved u4 and u7
+files keep theirs. Measured on that pair, passed/failed:
+- `u3_effect_rows_test` 244/0;
+- `u3_ownership_test` 47/0;
+- `u3_in_place_test` 14/0;
+- `u3_cell_map_test` 56/0.
+
+`u3_effect_rows_test`'s first run on the pair read `FAIL(timeout 120s)`, 188 s start to end, and its rerun passed in
+63 s. The cold-against-warm split is measured separately. Each docstring's "Red today" now reads "Red until landing #19".
+The text below is the plan as written while the files were red.
 
 | file | gaps | deftests (what each asserts) | green at |
 | --- | --- | --- | --- |
