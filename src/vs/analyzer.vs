@@ -29428,14 +29428,15 @@
   (let [b (if (nil? on) false (if (= on false) false (if (= on 0) false true)))]
     (reset! ty-armed b)
     (if b 1 0)))
-;; OPT-IN (VS_TYPES=1), off by default (John 2026-12-15, "Ship it off"): MEASURED 2026-12-15 on pair f4844467aedb4fbc,
-;; jit_wasm.vs's first 500 forms in one session took 881 s with inference on and 47 s with VS_TYPES=0; one form,
-;; vs.jit-wasm/w5-rung-test?, took 558 s in the analyze stage against 72 ms off, so the landing's re-stamp would run for
-;; hours, as would a user's `vs run` of such a form. The solver's slow loops are unit 1's to fix; then the default returns.
+;; ON by default; VS_TYPES=0 turns it off. It shipped off from 29185682d88 (John 2026-12-15, "Ship it off": jit_wasm.vs's
+;; first 500 forms took 881 s on against 47 s off on pair f4844467aedb4fbc, vs.jit-wasm/w5-rung-test? 558 s of it) until
+;; the solver's slow loops were fixed. MEASURED 2026-12-15 on pair 6bd617d7716f9322: the same 500 forms 56.8 s on
+;; against 53.7 s off (+5.8%), w5-rung-test? 14.7 ms of inference; the whole-corpus re-stamp 1,263.1 s on against
+;; 1,198.4 s off (+5.4%, the two started at the same moment). docs/receipts/2026-12-15-u1-fast.md holds the five bars.
 (defn ty-env-on? []
   (let [m (deref ty-mode)]
     (if (= m 0)
-      (let [b (= (System/getenv "VS_TYPES") "1")]
+      (let [b (not (= (System/getenv "VS_TYPES") "0"))]
         (reset! ty-mode (if b 2 1))
         b)
       (= m 2))))

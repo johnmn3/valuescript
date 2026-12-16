@@ -260,7 +260,7 @@ Functions (all in `vs.analyzer`):
                             ;; named in a [name "[:any [:refused \"…\"]]"] entry
 (ty-of-src src name)        ;; the text for one name of (ty-infer-src src), or nil
 (ty-arm! on)                ;; THE SESSION arms inference (§2.5). Default disarmed: no compile outside a session pays
-(ty-on?)                    ;; armed, and VS_TYPES is "1" (read once, the zh-on? pattern; opt-in since 2026-12-15)
+(ty-on?)                    ;; armed, and VS_TYPES is not "0" (read once, the zh-on? pattern; on by default)
 (ty-infer-root! node nsc)   ;; infer one analyzed root and store its definitions' entries in the session env -> the
                             ;; count of definitions summarized (0 when off). Catches everything: a throw inside it
                             ;; records [:any [:refused "<message>"]] for the root's definitions and answers their count
@@ -286,10 +286,11 @@ a single-threaded compile. NOT VERIFIED by a run: that the atom's value survives
 as `ns-registry`'s does. The probe pair checks it (§3 step 7).
 
 **Flags:**
-- `VS_TYPES=1` turns inference on; it is off by default since 2026-12-15 (John: "Ship it off"). MEASURED that day on
-  pair f4844467aedb4fbc: jit_wasm.vs's first 500 forms took 881 s on and 47 s off in one session, and
-  vs.jit-wasm/w5-rung-test? alone took 558 s in the analyze stage against 72 ms off. The default returns to on once the
-  solver's slow loops are fixed (unit 1). `VS_TYPES=0` or unset is the A/B arm of the done bar.
+- Inference is on by default; `VS_TYPES=0` turns it off (the A/B arm of the done bar). It shipped off from
+  29185682d88 (John 2026-12-15: "Ship it off") while the solver's loops were slow: on pair f4844467aedb4fbc
+  jit_wasm.vs's first 500 forms took 881 s on and 47 s off in one session, vs.jit-wasm/w5-rung-test? alone 558 s in the
+  analyze stage. MEASURED 2026-12-15 on pair 6bd617d7716f9322: 56.8 s on, 53.7 s off (+5.8%), and w5-rung-test?
+  14.7 ms of inference; the receipt is `docs/receipts/2026-12-15-u1-fast.md`.
 - `VS_TYPES_TRACE=1` prints `VS_TYPES_TRACE <name> <text> <us>` per definition, on stdout as the other traces do.
 - `VS_PASS_TRACE=1` (§2.8).
 
