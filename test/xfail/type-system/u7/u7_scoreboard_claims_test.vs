@@ -9,8 +9,10 @@
    strengthened to ^:no-alloc or ^{:alloc '(<= …)} with the form its certificate proves, in the board and here in one
    commit. Until then a row carries a claim only once it proves (U7 §2.8, amended 2026-12-16): all 34 carried
    ^:balanced from ae06058d92d, and the board stopped compiling at the first that did not prove. MEASURED on unit 7's
-   probe pair pmt5 (ts/unit-7 8b9dca7a614), 2026-12-16: 109 passed, 78 failed. The 78 are the 26 rows that carry no
-   claim yet, three assertions each. The 8 claimed rows pass every assertion, their pins included."
+   probe pair pmt6 (ts/unit-7 fcad9e7ad27 with this file's claims), 2026-12-16 6:36 PM ET: 129 passed, 66 failed. The
+   66 are the 22 rows that carry no claim yet, three assertions each. The 12 claimed rows pass every assertion, their
+   pins included; f1 and fd carry ^:balanced so that defn-call-long and defn-call-double have their callees' bounds
+   (pmt5, eight claimed rows: 109 passed, 78 failed)."
   (:require [vs.cost.check :as check]
             [vs.cost.infer :as infer]
             [vs.cost.pin :as pin]
@@ -21,8 +23,8 @@
 (def self "test/xfail/type-system/u7/u7_scoreboard_claims_test.vs")   ;; test/vs/u7_scoreboard_claims_test.vs once green
 
 ;; ── the board's support definitions, as written there
-(defn f1 [x] (+ x 3))
-(defn fd [x y] (+ (* x y) 0.5))
+(defn ^:balanced f1 [x] (+ x 3))
+(defn ^:balanced fd [x y] (+ (* x y) 0.5))
 (defn apply-f [g n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g i))) acc)))
 (defprotocol P (pm [this x]))
 (deftype T1 [k] P (pm [_ x] (+ x k)))
@@ -37,11 +39,11 @@
 (defn ^:balanced double-add [n] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x 1.5)) x)))
 (defn ^:balanced double-mul-add [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (+ (* x 0.999) 0.5)) x)))
 (defn ^:balanced double-cmp [n] (loop [i 0 x 0.25 c 0] (if (< i n) (recur (inc i) (+ (* x 0.5) 0.75) (if (> x 1.0) (inc c) c)) c)))
-(defn defn-call-long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (f1 i))) acc)))
-(defn defn-call-double [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (fd x 0.999)) x)))
+(defn ^:balanced defn-call-long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (f1 i))) acc)))
+(defn ^:balanced defn-call-double [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (fd x 0.999)) x)))
 (defn closure-call [n k] (let [g (fn [x] (+ x k))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g i))) acc))))
 (defn hof-call [n] (apply-f f1 n))
-(defn protocol-mono [n] (let [t (T1. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t i))) acc))))
+(defn ^:balanced protocol-mono [n] (let [t (T1. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t i))) acc))))
 (defn protocol-bi [n] (let [a (T1. 3) b (T2. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm (if (even? i) a b) i))) acc))))
 (defn multimethod-call [n] (let [a {:kind :a} b {:kind :b}] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (mm (if (even? i) a b)))) acc))))
 (defn kw-lookup [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))
@@ -51,7 +53,7 @@
 (defn ^:balanced vec-conj [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (count v))))
 (defn vec-assoc [n v] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) i)) (count v))))
 (defn record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
-(defn record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
+(defn ^:balanced record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
 (defn str-concat [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
 (defn char-scan [n s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
 (defn aget-long [n ^longs a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (aget a (rem i 1000)))) acc)))

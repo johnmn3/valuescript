@@ -573,6 +573,32 @@ vec-conj, atom-swap, alloc-vec2, alloc-map2. Each of the eight passes `pin-balan
   namespace asks for no certificates, so they have no bound in the session (R5 `:callee`, §2.2);
 - protocol-mono and protocol-bi threw other than a refusal under `eval`.
 
+*Read again 2026-12-16 on the probe pair pmt6 (`0de2ab7cfb2f7f65`, ts/unit-7 `fcad9e7ad27`):* each row's certificate
+with `cost claim balanced` appended and checked (`.work` probe, the rows as the test copies them, in a namespace with
+`{:vs.cost/certs true}`). Twelve prove: the eight above and defn-call-long, defn-call-double, protocol-mono and
+record-new. f1 and fd prove `^:balanced` at bound 0, and with that claim on them the four prove in a namespace that asks
+for no certificates, as the board's does; the board and the test carry those six claims (the test: 129 passed, 66
+failed; the board: rc 0, 31 `ROW`, 3 `SROW`). The other 22 are refused `:no-kept`, each at a `cost none :any` node —
+the first place its bound is lost, so a fix can expose the next:
+
+| node | rows |
+| --- | --- |
+| `no-axiom vs.core/rt-get-door` (then `rt-same?`, `prog--get--2`) | kw-lookup, map-get-int, record-field |
+| `no-axiom vs.core/rt-nth-door` (then `rt-same?`, `prog--nth--2`) | vec-nth |
+| `op do` (then `deref`, the get or nth door) | stored-record, stored-map2, stored-vec2 |
+| `op do` (then `aget`) | aset-long |
+| `no-axiom aget` | aget-long |
+| `no-axiom clojure.core/identical?` | kw-eq, lazy-map-reduce (then `range`) |
+| `no-axiom vs.core/prog-h-c9-vsum` (then `identical?`, `vector?`, a `count` receiver) | list-walk, vec-seq-walk |
+| `count-receiver` (a string's count) | str-concat |
+| `no-axiom vs.core/num-even?` | protocol-bi |
+| `no-axiom vs.core/num-long` | char-scan |
+| `op call` (a local fn) | closure-call |
+| `op var` (a fn as a value) | hof-call, vec-reduce |
+| `op map` (a let-bound map literal) | multimethod-call |
+| `no-axiom clojure.core/transient` | map-assoc |
+| `no-axiom clojure.core/vector?` (then `map?`, `record?`, `nil?`) | vec-assoc |
+
 ### 2.9 Where it runs
 
 - **Every compile:** claims are read and certificates inferred where compiling already runs (§2.2). Nothing reaches the
