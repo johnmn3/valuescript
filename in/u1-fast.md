@@ -327,3 +327,12 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: sampled sessions of the whole analyzer.vs and of copies of its slow small definitions (eo-form-in-env, row-of, own-of), to find the close pass's cost and theirs.
 - blocked: nothing.
 - needs from C: nothing. Holding the base merge until "landed".
+
+## 7:52 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 46caf362f2 (pushed)
+- step: the close pass's group path (bar 4), measured before it is changed.
+- moved: sampled session of the whole analyzer.vs on pair a00639307465ef2a (168,872 samples): first inference 3.96% of the run, the dump's close 4.06%; 75% of the close is the mutually recursive groups, 21% the single re-solves.
+- moved: dev-image session, analyzer.vs's first 744 definitions: one group of 29 (the eo- walkers) holds 725 pending predicates and every member walks the same two ambiguity steps over them (529 kept, 20 ambiguous; then 427, 4): 83.5 s of the close's 104 s there.
+- moved: the mint's per-row on-minus-off is not a per-definition measure (the on mint's emit read +6.4% on rows with no typed copy); ua-block's "+372 ms" is 34 ms of inference in a sampled run of 16 copies.
+- running: the fix (a group's members share the ambiguity steps they have in common), checked in the dev session against the closed texts above before any build.
+- blocked: nothing.
+- needs from C: nothing. Holding the base merge until "landed".
