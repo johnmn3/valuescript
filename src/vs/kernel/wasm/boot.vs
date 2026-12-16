@@ -3644,10 +3644,12 @@
      ;; in the rest slot unpacked. MEASURED before (#16's pair beae6c99, 2026-12-15 10:40 PM ET): vs.analyzer/ty-put!'s
      ;; value-position `(swap! ty-order conj name)` -> u.d3 -> vs.core/swap! -> prog-h-state-swapn n=3 ->
      ;; (prog-h-hof-apply conj old name true) conj'd the name's characters: ty-order [\t \/ \a …], and the VS_TYPES=1 dump
-     ;; wrote no type row. The sites it can rebind, from a scan of 6d99523c3bd's records (each u.d<n> site's leaf, before
-     ;; the dispatcher), in the dev image's defs: at most 838 `reset!` 2, 82 `atom` 1 and 6 `swap!` 3 — vs.core/reset! and
-     ;; vs.core/atom call the same prog-- body for an atom; no corpus site of `vswap!` 3, `array` 1 or `thread-pcalls` 1
-     ;; is a direct call. A def never yields
+     ;; wrote no type row. MEASURED after (the probe pair fbc3d26672df999c against 6d99523c3bd's committed pair, the
+     ;; same minter, direct calls by name; docs/receipts/2026-12-16-u7-pair-yield): the yield rebinds 196 call
+     ;; instructions in 173 functions from vs.core/atom to prog--atom--1 (atom's one arity is that call) and the six
+     ;; `swap!` 3 sites (ty-put!, ty-infer-def! ×3, their two closures) to prog--swap!--3, and no other callee: the
+     ;; `reset!` 2 sites are dispatcher-served ($lk_disp_name keeps step (1) from them); no corpus site of `vswap!` 3,
+     ;; `array` 1 or `thread-pcalls` 1 is a direct call. A def never yields
      ;; to itself ($lk_self_def, L+956): core.vs's `(defn prog--undefined?--1 [x] (undefined? x))` keeps its by-tail
      ;; callee. A program link never reaches here (its by-tail half already yielded). -> the def's entry index, or -1
      (wasm/defn- lk_pyield {:raw-memory true} [L k n]
