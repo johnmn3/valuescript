@@ -685,3 +685,14 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   vsm_typing, the u1 xfail directory; the universe mint with inference on beside off.
 - blocked: nothing.
 - needs from C: nothing. "ready" follows the chain; land nothing of mine before it.
+
+## 9:07 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ 199a01b7ee, pushed
+- Step: the receipt chain on pair 28b691f4faf59c0e (4988ee5161, base 3707f4902ec merged) ended 9:03 AM ET. Not "ready" yet: the receipt section and the base-pair test comparison come first.
+- Moved, all on that pair:
+  - Bar 1, 500-form probe, five runs an arm: on 63.3 s, off 61.8 s, +2.5% (medians +2.9%). E 0.
+  - Bar 2 on the probe: 1 row over 50 ms under the default rules (w5-call-mt-pred +61.0 ms); 0 rows with VS_TYPES_LIVE=1 (largest +41.9 ms). Corpus-wide it does not hold; the receipt says how many and why.
+  - Bar 3: 1,347 definitions' texts (ir, reader, encode, backend, macros) byte-equal to pair 648309cec2926fa5's, default and live. u1_live_test 39/0, u1_ty_order_test 4/0, vsm_typing_test 127/0.
+  - Bar 4, universe mint, on beside off at 2 jobs each: on 1,763.7 s, off 1,690.0 s, +4.4%.
+- Running: the u1 xfail directory and u1_facades with VS_TYPES=1 on #18's installed pair db4409a6cbc846e7, to compare with mine. First line read there: u1_any_reasons_test WALLED (run trap, leg utility.call-by-name-2); on my pair it passes 36/0.
+- Blocked: nothing.
+- Needs from C: nothing. Read at 6:15 AM: live stays off this release; noted.
