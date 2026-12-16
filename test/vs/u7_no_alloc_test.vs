@@ -1,5 +1,4 @@
 ;; vs-test-timeout: 300
-;; gaps: TS-U7.1 TS-U7.2 TS-U7.4
 (ns ^{:vs/repl true} u7-no-alloc-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md): a ^:no-alloc definition is CHECKED — its certificate's bound is
    the zero form and the checker accepts it — and MEASURED at zero blocks by the pin harness (vs.memstat laps, class 15
@@ -7,7 +6,10 @@
    allocates is refused at compile time by name, its data the compile failure's cause's. The namespace carries
    :vs/repl because the refusal is an eval. MEASURED 2026-12-16 on the probe pair pmt4 (ts/unit-7 cc6e40182ee): with
    no REPL the eval refused for want of it; with it, the refusal's data was in the message alone, (ex-data (ex-cause
-   e)) nil (vs.repl.session/compiler-exception)."
+   e)) nil (vs.repl.session/compiler-exception).
+
+   Green 2026-12-16 on the probe pair pmt5 (ts/unit-7 8b9dca7a614), 18 passed: the compile failure's cause is the
+   thrown value when it carries the analyzer's ex-data."
   {:vs.cost/certs true}
   (:require [vs.cost.check :as check]
             [vs.cost.pin :as pin]

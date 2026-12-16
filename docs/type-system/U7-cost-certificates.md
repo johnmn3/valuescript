@@ -1171,12 +1171,12 @@ Gap ids (each file's `;; gaps:` line):
 | id | gap |
 | --- | --- |
 | TS-U7.1 | claims are read from a definition's name; a declared claim the certificate does not prove is refused by name |
-| TS-U7.2 | linear AARA inference writes a certificate (CIR, LP solution, bound) per definition |
-| TS-U7.3 | the checker re-derives the LP and refuses a tampered certificate |
-| TS-U7.4 | the pin harness measures each claim, and a measurement over the bound fails |
+| TS-U7.2 | linear AARA inference writes a certificate (CIR, LP solution, bound) per definition. Closed 2026-12-16: `u7_conj_loop_bound_test.vs` 17 passed and `u7_no_alloc_test.vs` 18 passed on the probe pair pmt5 (8b9dca7a614); both moved to `test/vs` |
+| TS-U7.3 | the checker re-derives the LP and refuses a tampered certificate. Closed 2026-12-16 with TS-U7.2: `u7_conj_loop_bound_test.vs` moved to `test/vs` |
+| TS-U7.4 | the pin harness measures each claim, and a measurement over the bound fails. Closed 2026-12-16 with TS-U7.2: both files moved to `test/vs` |
 | TS-U7.5 | an undeclared definition with no bound compiles, with a `cost none` certificate |
 | TS-U7.6 | every scoreboard row carries a checked claim and its pin agrees (the done bar) |
-| TS-U7.7 | records carry certificates in their digest; gate 22 re-checks every record, and holds every definition's to carry one |
+| TS-U7.7 | records carry certificates in their digest; gate 22 re-checks every record, and holds every definition's to carry one. Closed 2026-12-16: `u7_cert_gate_test.vs` 9, `u7_one_inference_test.vs` 10 and `u7_record_cert_test.vs` 5 passed on pmt5 (8b9dca7a614) and moved to `test/vs`; gate 22 there: certified 13,261, absent 0, refused 0 |
 | TS-U7.8 | the σ resource: a bound and its pin (the counter: `vs.toolchain.meter`, §7 Q1). Closed 2026-12-16: `u7_sigma_test.vs` 8 passed on the probe pair pmt4 (cc6e40182ee) and moved to `test/vs` |
 | TS-U7.9 | a bound covers every block the allocator counts for the call: the values' blocks and what the runtime allocates for them (THE TALLY's scope log and keep block, a carrying loop's entry, a long result's box). Found by the pins of steps 1–4, 2026-12-11 (§2.4b); closed by (a), S1–S6, the same day. (b), the kernel receipt, waits on unit 3 (§7 Q12) |
 
