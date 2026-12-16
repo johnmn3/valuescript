@@ -4722,7 +4722,7 @@
                    (cu/form-conj (cu/form-range argc (fn [i] (d-host-operand cx (jw/call-arg node i) env))) noff)) host-type)))))
 
 ;; jw/w5-emit-test-node — a test's raw 0/1 i32 (the fused arms, else the generic decode)
-(declare d-int-edge-test d-eqk-box-test d-ident-test d-same-test)
+(declare d-int-edge-test d-eqk-box-test d-ordk-box-test d-ident-test d-same-test)
 (defn d-emit-test-node
   [cx test env]
   (let [mb (cx-mb cx)]
@@ -4744,6 +4744,8 @@
         (d-int-edge-test cx test env)
       (jw/w5-eqk-box-test? mb test env)
         (d-eqk-box-test cx test env)
+      (jw/w5-ordk-box-test? mb test env)
+        (d-ordk-box-test cx test env)
       (jw/w5-ident-test? mb test env)
         (d-ident-test cx test env)
       (jw/w5-same-test? mb test env)
@@ -4784,6 +4786,29 @@
                                               (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load ts) -791621423)
                                               (cu/dsl-list3 (if (= (jw/w5-eqk-neg test) 1) 'wasm/not= 'wasm/=)
                                                             (cu/dsl-list4 'wasm/i32-load ts :offset 16) (int-form k))
+                                              (d-emit-test-generic cx test env))))))
+
+(defn d-ordk-box-test
+  "jw/w5-emit-ordk-box-test (unit 5): (< x K) / (> x K) / (<= x K) / (>= x K), or K first, of a boxed local and an i32 literal
+   K — a word in [1, 65535] compared raw and signed with K, an INT32 box inside the slab its @+16 payload, nil or any other
+   word the test as written"
+  [cx test env]
+  (let [mb (cx-mb cx) ts (lsym (+ (jw/numbox-scratch mb) 1))
+        ki (jw/w5-ordk-k test)
+        op (jw/w5-ordk-op test)
+        cmp (cond (= op 0) 'wasm/< (= op 1) 'wasm/> (= op 2) 'wasm/<= :else 'wasm/>=)
+        k (jw/ir-lit-int (jw/call-arg test ki))
+        a (cu/pair-form (d-emit-typed cx (jw/call-arg test (- 1 ki)) env))]
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/- (cu/dsl-list3 'wasm/local-tee ts a) 1)
+                                                (int-form 65535))
+                  (cu/dsl-list3 cmp ts (int-form k))
+                  ;; nil or past the slab the test as written; an INT32 box its @+16 payload compared with K; else as written
+                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/bit-or (cu/dsl-list2 'wasm/zero? ts)
+                                                              (cu/dsl-list3 'wasm/>=u ts (slab-end)))
+                                (d-emit-test-generic cx test env)
+                                (cu/dsl-list6 'wasm/if :- :i32
+                                              (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load ts) -791621423)
+                                              (cu/dsl-list3 cmp (cu/dsl-list4 'wasm/i32-load ts :offset 16) (int-form k))
                                               (d-emit-test-generic cx test env))))))
 
 (defn d-ident-test

@@ -11625,7 +11625,7 @@
 ;; int test treated 0 as false (and an f64 one 0.0), diverging from Clojure.
 ;; the test's position marks around its code (THE POSITION MARKS, above w5-emit-typed)
 (declare w5-int-edge-test? w5-emit-int-edge-test w5-emit-test-generic w5-eqk-box-test? w5-emit-eqk-box-test
-         w5-ident-test? w5-emit-ident-test w5-same-test? w5-emit-same-test)
+         w5-ordk-box-test? w5-emit-ordk-box-test w5-ident-test? w5-emit-ident-test w5-same-test? w5-emit-same-test)
 (defn w5-emit-test [mb test env]
   (let [pm (rt-pos-enter mb test)
         r (w5-emit-test-node mb test env)]
@@ -11677,6 +11677,9 @@
     ;; T5 (3): `=` / `not=` of a boxed local and a small integer literal (THE SMALL-INTEGER TEST, below)
     (w5-eqk-box-test? mb test env)
     (do (w5-emit-eqk-box-test mb test env) :ok)
+    ;; unit 5: `<` `>` `<=` `>=` of a boxed local and an i32 literal (THE INTEGER-LITERAL ORDER TEST, below)
+    (w5-ordk-box-test? mb test env)
+    (do (w5-emit-ordk-box-test mb test env) :ok)
     ;; P10: (identical? a b) / (= x :kw) of two pure operands — the same word answers inline (THE SAME-WORD TEST, below)
     (w5-ident-test? mb test env)
     (do (w5-emit-ident-test mb test env) :ok)
@@ -11782,6 +11785,73 @@
     (vs.jit.wasm-builder/if-result-i32 mb)
     (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-const-int mb k)
     (if (= (w5-eqk-neg test) 1) (vs.jit.wasm-builder/i32-ne mb) (vs.jit.wasm-builder/i32-eq mb))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-test-generic mb test env)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; THE INTEGER-LITERAL ORDER TEST (unit 5, 2026-12-14): (< x K) / (> x K) / (<= x K) / (>= x K), or K first, in test position, K
+;; an i32 literal and x a boxed local, reads x once as THE SMALL-INTEGER TEST does: a word in [1, 65535] is the raw integer it
+;; names, compared signed with K; an INT32 box inside the slab its @+16 payload (signed: every integer in i32 range is one,
+;; mk_lng's cbox_i32); nil (word 0), a word past the slab and any other block take the test as written — the call, with K
+;; boxed on that path only. Before, every such test called num-gt & co. over r.bi of K, which builds a box at each
+;; evaluation for a K past the raw range (K > 65535 or K < 1). MEASURED (2026-12-14, pair 5a89a0fd, scratchpad sk8):
+;; (reduce (fn [a x] (if (> x 100000) (reduced x) nil)) nil (map inc v)) read class 3 = 2002 at 2,000 elements and 4002 at
+;; 4,000; the same with 60000, 2 and 2 — one box of K per element, in unit 5's sink-only row "some, not found".
+;; vs.wasm.backend's d-ordk-box-test is the DSL twin
+(defn w5-ordk-k [test]   ;; the i32 literal operand's index (1 before 0), or -1
+  (if (w5-lit-i32? (call-arg test 1)) 1 (if (w5-lit-i32? (call-arg test 0)) 0 -1)))
+(defn w5-ordk-op [test]   ;; with x first: 0 <, 1 >, 2 <=, 3 >=; -1 when the callee is no order compare or no operand is K
+  (let [cn (call-core-name test) fnm (uni-callee-name test)
+        op (cond (or (= cn "<") (= fnm "vs.core/num-lt")) 0
+                 (or (= cn ">") (= fnm "vs.core/num-gt")) 1
+                 (or (= cn "<=") (= fnm "vs.core/num-le")) 2
+                 (or (= cn ">=") (= fnm "vs.core/num-ge")) 3
+                 :else -1)
+        ki (w5-ordk-k test)]
+    (cond (< op 0) -1
+          (< ki 0) -1
+          (= ki 1) op
+          :else (cond (= op 0) 1 (= op 1) 0 (= op 2) 3 :else 2))))   ;; (< K x) is (> x K)
+(defn w5-ordk-box-test? [mb test env]
+  (and (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 2)
+       (w5-uni-env? env) (>= (numbox-scratch mb) 0)
+       (>= (w5-ordk-op test) 0)
+       (let [x (call-arg test (- 1 (w5-ordk-k test)))]
+         (and (= (ir-type-key x) 0x4e4c4f43)
+              (< (w5-rung-mt x env) 0)
+              (= (w5-value-mt x env) (w6-mt-host))))))
+(defn w5-emit-ordk-cmp [mb op]   ;; the signed i32 compare of [x K] on the stack
+  (cond (= op 0) (vs.jit.wasm-builder/i32-lt-s mb)
+        (= op 1) (vs.jit.wasm-builder/i32-gt-s mb)
+        (= op 2) (vs.jit.wasm-builder/i32-le-s mb)
+        :else (vs.jit.wasm-builder/i32-ge-s mb)))
+(defn w5-emit-ordk-box-test [mb test env]
+  (let [ts (+ (numbox-scratch mb) 1)
+        ki (w5-ordk-k test)
+        op (w5-ordk-op test)
+        k (ir-lit-int (call-arg test ki))]
+    (w5-emit-typed mb (call-arg test (- 1 ki)) env)
+    ;; a word in [1, 65535] (word - 1 below 65535, unsigned): the raw integer, compared with K
+    (vs.jit.wasm-builder/local-tee mb ts) (vs.jit.wasm-builder/i32-const mb 1) (vs.jit.wasm-builder/i32-sub mb)
+    (vs.jit.wasm-builder/i32-const-int mb 65535) (vs.jit.wasm-builder/i32-lt-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-const-int mb k) (w5-emit-ordk-cmp mb op)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; nil or past the slab: the test as written; an INT32 box its @+16 payload compared with K; any other block as written
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-eqz mb)
+    (vs.jit.wasm-builder/local-get mb ts)
+    (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+    (vs.jit.wasm-builder/i32-ge-u mb)
+    (vs.jit.wasm-builder/i32-or mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-test-generic mb test env)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-load mb 2 0)
+    (vs.jit.wasm-builder/i32-const mb -791621423) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-const-int mb k)
+    (w5-emit-ordk-cmp mb op)
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-emit-test-generic mb test env)
     (vs.jit.wasm-builder/wasm-buffer-end mb)
