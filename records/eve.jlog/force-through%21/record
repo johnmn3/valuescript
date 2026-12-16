@@ -60,8 +60,9 @@ inline eve.jlog/sync-seqs!
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-notify-i32!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Arith :add :long t1 t2] [:Arith :add t10 t11 t12] [:Arith :add t3 :long t4] [:Arith :add t5 :long t6] [:Arith :add t7 t8 t9] [:Arith :min :long t13 t1] [:Arith :mul :long t14 t3] [:Arith :mul :long t15 t5] [:Arith :mul :long t4 t8] [:Arith :mul :long t6 t11] [:Arith :mul t1 :long t16] [:Arith :sub t17 :long t13] [:Get t0 [:key :mask] :long] [:Get t0 [:key :n] t17] [:Get t0 [:key :nonce] t20] [:Get t0 [:key :r] [:or :nil t21]] [:Get t18 [:key :data-off] t7] [:Get t18 [:key :n] t14] [:Get t19 [:key :data-off] t10] [:Get t19 [:key :n] t15] [:Join [:map :keyword t22] t0 t18] [:Join [:map :keyword t23] t0 t19] [:Seqable t0 [:tuple :keyword t22]] [:Seqable t0 [:tuple :keyword t23]]] [:fn [[t0] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.jlog/force-through!" ["log"] [1 :let "r" [2 :let "r__gdf804978037_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf804978037_0"]]] [8 :loop [] [9 :let "d" [10 :call "eve.mem/-load-i32" [11 :var "r"] [12 :any "op var"]] [13 :let "e" [14 :loop [["e'1" [15 :var "d"]]] [16 :if [17 :call "eve.jlog/read-record" [18 :var "log"] [19 :var "e'1"]] [20 :recur [21 :call "eve.int32/i32" [22 :op "inc" ["box"] [23 :var "e'1"]]]] [24 :var "e'1"]]] [25 :if [26 :any "no-axiom =="] [27 :var "d"] [28 :any "op do"]]]]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -4,8 +4,9 @@ source src/java/math/BigDecimal.vs
 span sha256:198b79f8d27b1b879cbf4b3a7c98ea3e66daa5b544f6ce6805d6ede63d5fbb53 56
 module fn fn.wasm sha256:30080a237fa79c37c803db50934d7c36b67a24407cce6441655c320dffbf4301 522 kind=1 arity=66
 leaf fn 0 "compare"
+type 1 [:all [t0 t1 t2] [[:Join t0 t1 t2]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.math.BigDecimal/min*" ["this" "o"] [1 :if [2 :any "no-axiom <="] [3 :var "this"] [4 :var "o"]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

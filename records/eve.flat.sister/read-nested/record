@@ -50,8 +50,9 @@ leaf fn 22 "ex-info"
 leaf fn 23 "throw-error"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Get t1 [:key :offset] t4]] [:fn [[t0 :long t1] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.flat.sister/read-nested" ["sio" "off" "f"] [1 :let "target" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :let "r__gdf1766022326_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1766022326_0"]]]] [11 :if [12 :any "no-axiom vs.core/num-not-equals"] [13 :let "type-id" [14 :call "eve.slab-io/read-u8" [15 :var "sio"] [16 :var "target"] [17 :const 0]] [18 :let "name-hash" [19 :op "bit-or" ["raw" "raw" "raw"] [20 :call "eve.slab-io/read-u8" [21 :var "sio"] [22 :var "target"] [23 :const 1]] [24 :any "no-axiom vs.core/num-shl"] [25 :any "no-axiom vs.core/num-shl"]] [26 :let "ctor" [27 :any "no-axiom get-in"] [28 :any "op do"]]]] [29 :const nil]]]]
 cost none :any 6
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

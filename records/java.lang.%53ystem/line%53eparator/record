@@ -4,6 +4,7 @@ source src/java/lang/System.vs
 span sha256:d9c073e0d4f449472de5bb07bd3e06ed67ad85a4434a00acdb6b8a9504a9bcf6 28
 module fn fn.wasm sha256:9e1ce70549a64066cc35ef5821f501a7ffcc9c53f8b52547b03a448b9f69002e 398 kind=1 arity=64
 leaf fn 0 "\x0a"
+type 1 [:fn [[] :string]]
 cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.lang.System/lineSeparator" [] [1 :const :other]]
 cost lp c.1 0
@@ -14,4 +15,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
