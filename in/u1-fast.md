@@ -607,3 +607,18 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: nothing heavy. Next build's change list is being frozen (a tighter liveness seed; the U1 doc's step-2 lines with pair numbers).
 - blocked: nothing.
 - needs from C: "landed" for #18, to merge and re-measure once.
+
+## 5:47 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ e32ca0fdb4 (pushed; unchanged)
+- step: build of pair c8 from e32ca0fdb4 + three uncommitted edits to analyzer.vs (12 stale records), started 5:42 AM ET.
+- moved: change list frozen before the build: (1) the liveness cut no longer seeds an :Arith, or a :Join with a
+  variable-free side, whose output holds no variable (it can bind nothing when it fires); (2) the cut runs before the
+  twin merge, so the merge reads survivors only (the merge was 95 of 532 inference samples on meter.vs); (3)
+  VS_TYPES_STAT=1 prints one counts line per definition (fresh variables, instantiated predicates, generalize passes,
+  pending before and after the cut, cycle sweeps, summary size). All three act under VS_TYPES_LIVE=1 only, or print
+  only; default-rule texts must come out byte-equal to pair 648309cec2926fa5's and the chain checks that first.
+- moved: 1BRC baseline for units 3 and 5, pair 648309cec2926fa5, wasmtime leg, VS_TYPES=0, museum brc_plain.vs,
+  20,000 lines: 287,089 allocations (14.35 a line), 256.0 ms run (12,801 ns a line), one thread (the thread transform
+  refused: no wasm2wat on this box); the program's compile was 370 of the 375 s wall.
+- running: the c8 build; then the measurement chain (meter.vs, the engine prefix, the 500-form probe; three arms).
+- blocked: nothing.
+- needs from C: "landed" for #18, to merge and take the final receipt on its pair.
