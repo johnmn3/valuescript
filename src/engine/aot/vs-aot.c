@@ -301,7 +301,15 @@ static int sha_kept(const char *path, char out[65]) {
 /* ---- processes, by argv (no shell) ---- */
 /* spawn argv[0] (found on PATH), its stdout and stderr appended to `log` (0: inherited); without_java_opts drops
  * JAVA_TOOL_OPTIONS and _JAVA_OPTIONS from its environment (the JVM prints them, and they are no input of the C) */
+static pid_t spawn_ex(char *const argv[], const char *log, int without_java_opts, int own_group);
 static pid_t spawn(char *const argv[], const char *log, int without_java_opts) {
+  return spawn_ex(argv, log, without_java_opts, 0);
+}
+/* own_group: the child leads a process group of its own, so a signal to -pid reaches everything it started (a C
+ * compile: cc's driver and its cc1/as, or cc-wasm-boot's wasmtime). MEASURED before (K6, 2026-12-15): the stall stop
+ * (VS_AOT_STALL_S) sent SIGTERM to the driver alone, the driver exited and its cc1 ran on as an orphan holding a core
+ * and ~1 GB, alongside the next build. */
+static pid_t spawn_ex(char *const argv[], const char *log, int without_java_opts, int own_group) {
   posix_spawn_file_actions_t fa;
   pid_t pid;
   char **env = environ;
@@ -321,7 +329,19 @@ static pid_t spawn(char *const argv[], const char *log, int without_java_opts) {
   }
   fflush(stdout);
   fflush(stderr);
+#ifndef _WIN32
+  posix_spawnattr_t at;
+  posix_spawnattr_init(&at);
+  if (own_group) {
+    posix_spawnattr_setflags(&at, POSIX_SPAWN_SETPGROUP);
+    posix_spawnattr_setpgroup(&at, 0);
+  }
+  rc = posix_spawnp(&pid, argv[0], &fa, &at, argv, env);
+  posix_spawnattr_destroy(&at);
+#else
+  (void) own_group;
   rc = posix_spawnp(&pid, argv[0], &fa, 0, argv, env);
+#endif
   posix_spawn_file_actions_destroy(&fa);
   if (env != environ) free(env);
   return rc == 0 ? pid : -1;
@@ -937,7 +957,14 @@ static const char *file_opt(const char *src) {
   const char *b = strrchr(src, '/'), *g;
   size_t n;
   b = b ? b + 1 : src;
-  if (getenv("VS_AOT_OPT") || !(g = strstr(b, ".big")) || !(n = strspn(g + 4, "0123456789")) || strcmp(g + 4 + n, ".c"))
+  if (getenv("VS_AOT_OPT")) return aot_opt();
+  /* K6: the MAIN file, <base>.c (one dot: no .p<k>, .big<k> or .n.<name> part), holds no function the program runs but
+   * vsmod_init — one straight-line function that sets every global, table slot and data segment once, at instantiate —
+   * and the module's tables. MEASURED before (this box, 2026-12-16 ET, the dev image's AOT, VS_HOST_CC): module.c,
+   * 19.8 MB / 408,432 lines, vsmod_init 140,000 of them, was the last compile of every dev-image build at -O2 — 16 min
+   * (03:27-03:43) and 31 min (04:22-04:53), cc1 alone — while the 20 parts were cached. So it is a giant too: -O0 */
+  if (strchr(b, '.') == strrchr(b, '.')) return "-O0";
+  if (!(g = strstr(b, ".big")) || !(n = strspn(g + 4, "0123456789")) || strcmp(g + 4 + n, ".c"))
     return aot_opt();
   return "-O0";
 }
@@ -1016,6 +1043,28 @@ static void stall_arm(void) {
 static int stall_limit_s(void) {
   const char *e = getenv("VS_AOT_STALL_S");
   return e && *e ? atoi(e) : 900;
+}
+/* the compiles running, each its own process group (spawn_ex own_group): a SIGINT, SIGTERM or SIGHUP to vs-aot while
+ * they run is passed to every group before vs-aot ends by it, so Ctrl-C still stops the compiles it started */
+static pid_t *volatile grp_pid;
+static volatile int grp_n;
+static void on_fatal(int sig) {
+  pid_t *g = grp_pid;
+  for (int k = 0; g && k < grp_n; k++)
+    if (g[k] > 0) kill(-g[k], SIGTERM);
+  signal(sig, SIG_DFL);
+  raise(sig);
+}
+static void grp_watch(pid_t *pids, int n) {
+  struct sigaction sa;
+  memset(&sa, 0, sizeof sa);
+  sigemptyset(&sa.sa_mask);
+  grp_n = pids ? n : 0;
+  grp_pid = pids;
+  sa.sa_handler = pids ? on_fatal : SIG_DFL;
+  sigaction(SIGINT, &sa, 0);
+  sigaction(SIGTERM, &sa, 0);
+  sigaction(SIGHUP, &sa, 0);
 }
 #endif
 
@@ -1366,6 +1415,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   }
   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
    * first so the longest compile is not the last to begin */
+#ifndef _WIN32
+  grp_watch(pid, n);
+#endif
   for (;;) {
     if (again > 0 && running == 0 && bad < 0) { /* a compile the kernel killed: alone, once */
       char src[4600], inc[4500];
@@ -1380,7 +1432,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
 #ifndef _WIN32
       slot[k] = slot_take(1);
 #endif
-      pid[k] = spawn(argv, log, 0);
+      pid[k] = spawn_ex(argv, log, 0, 1);
       tstart[k] = now_ms();
       if (pid[k] < 0) { bad = k; break; }
       running++;
@@ -1405,7 +1457,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
       char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[next], 0};
-      pid[next] = spawn(argv, log, 0);
+      pid[next] = spawn_ex(argv, log, 0, 1);
       tstart[next] = now_ms();
       if (pid[next] < 0) { bad = next; break; }
       next++;
@@ -1429,7 +1481,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
             if (lim > 0 && s >= lim) {
               note("vs-aot: %s: %s has been compiling for %.0f s (limit VS_AOT_STALL_S=%d); stopping it: this module build "
                    "fails, see %s\n", CUR_MODULE, srcs[k], s, lim, log);
-              kill(pid[k], SIGTERM); /* cc-wasm-boot passes it to wasmtime */
+              kill(-pid[k], SIGTERM); /* its whole group: the driver and what it started (cc1, or cc-wasm-boot's wasmtime) */
               if (bad < 0) bad = k;
             } else
               note("vs-aot: %s: still compiling %s (%.0f s; %d/%d done)\n", CUR_MODULE, srcs[k], s, ndone, n - hits);
@@ -1460,6 +1512,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
         break;
       }
   }
+#ifndef _WIN32
+  grp_watch(0, 0);
+#endif
   t1 = now_ms();
   if (bad < 0) {
     char **argv = calloc((size_t) n + 8, sizeof *argv);
