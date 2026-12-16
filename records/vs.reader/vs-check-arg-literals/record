@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.reader/vs-check-arg-literals" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "n" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :let "and__0" [7 :any "no-axiom nil?"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom >"] [12 :if [13 :var "and__1"] [14 :let "and__2" [15 :any "no-axiom ="] [16 :if [17 :var "and__2"] [18 :any "no-axiom not"] [19 :var "and__2"]]] [20 :var "and__1"]]] [21 :var "and__0"]]] [22 :any "op throw"] [23 :const nil]]] [24 :if [25 :call "vs.reader/vs-anon-fn-form?" [26 :var "form"]] [27 :const nil] [28 :if [29 :any "no-axiom reader-array?"] [30 :let "n'1" [31 :any "no-axiom form-count"] [32 :loop [["i" [33 :const 0]]] [34 :if [35 :any "no-axiom <"] [36 :any "op do"] [37 :const nil]]]] [38 :const nil]]]]]
 cost none :any 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

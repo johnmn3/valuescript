@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.jit-wasm/w5-emit-tail" ["mb" "node" "env" "rmt" "depth" "slots"] [1 :let "pm" [2 :call "vs.jit-wasm/rt-pos-enter" [3 :var "mb"] [4 :var "node"]] [5 :let "r" [6 :call "vs.jit-wasm/w5-emit-tail-node" [7 :var "mb"] [8 :var "node"] [9 :var "env"] [10 :var "rmt"] [11 :var "depth"] [12 :var "slots"]] [13 :any "op do"]]]]
 cost none :callee 2
 layout none
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

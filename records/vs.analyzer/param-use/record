@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/param-use" ["fn-form" "i"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :call "vs.analyzer/fn-form?" [5 :var "fn-form"]] [6 :const :other]] [7 :let "ars" [8 :call "vs.analyzer/eo-arities" [9 :var "fn-form"]] [10 :let "ar" [11 :loop [["k" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "ps" [16 :any "no-axiom nth"] [17 :let "amp" [18 :call "vs.analyzer/eo-amp" [19 :var "ps"]] [20 :if [21 :any "no-axiom <"] [22 :any "no-axiom nth"] [23 :recur [24 :any "no-axiom +"]]]]] [25 :const nil]]] [26 :if [27 :any "no-axiom nil?"] [28 :const :other] [29 :any "op do"]]]] [30 :const :other]]]
 cost none :any 3
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
