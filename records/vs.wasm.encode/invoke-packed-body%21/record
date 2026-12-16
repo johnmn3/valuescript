@@ -1,13 +1,29 @@
 vs-record 1
 name vs.wasm.encode/invoke-packed-body!
 source src/vs/wasm/encode.vs
-span sha256:b3a3ea219eaba5b5fb5a55a9d0b4ab6311d0c73bd6aef73d50e47e54edf2f56f 3363
-module fn fn.wasm sha256:f1f7a2763247b96d3e8bd72185cc5f607893f055773a06b01e0a0f01007fddda 1430 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
+span sha256:82e619f230685b3112f022b31b6c8facc7bbc36181b290f4ccc38d717f94c0b3 5361
+module fn fn.wasm sha256:20e219996195fca9079d48243c2aebf3a15911100e479850fb5b42b83413761c 2807 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-length"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-bytes"
 leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "\x02:ok"
-inline vs.jit.wasm-builder/wasm-buffer-byte
+leaf fn 4 "values-equal"
+leaf fn 5 "invoke.d1's packed body wrote "
+leaf fn 6 "pr-str"
+leaf fn 7 " bytes, not "
+leaf fn 8 "str"
+leaf fn 9 "vs.wasm.backend/gap-mode"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.wasm.backend/gap-why?"
+leaf fn 13 "UNI-GAP vs.wasm.encode:"
+leaf fn 14 "println"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "\x02:encode"
+leaf fn 17 "vs.wasm.encode: "
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "throw-error"
+leaf fn 20 "\x02:ok"
+inline vs.wasm.encode/refuse!
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c

@@ -2,26 +2,21 @@ vs-record 1
 name vs.wasm.backend/d-rung-fold
 source src/vs/wasm/backend.vs
 span sha256:1df8a8af4e3e4df6074ea6823cb8027a7f78509bda0343c7a9f6aea1daca1343 1847
-module fn fn.wasm sha256:655568410e5ab3d73b2c87aa4f2a06a6512ff97fcb85ffcaf03300dfea7694f1 3339 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.wasm.backend/d-rung-dbl-door"
-leaf fn 5 "vs.wasm.backend/d-emit-rung"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x01wasm\x00+"
-leaf fn 8 "\x01wasm\x00-"
-leaf fn 9 "\x01wasm\x00*"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "vs.jit-wasm/w5-mul-k-side"
-leaf fn 12 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 13 "vs.jit-wasm/w5-mul-k"
-leaf fn 14 "vs.wasm.backend/d-long-checked"
-leaf fn 15 "\x01wasm\x00f64-convert-i64"
-leaf fn 16 "vs.compiler-utils/dsl-list2"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+module fn fn.wasm sha256:948b7bcb477a0bb49eef7e54e1d6b06b358e242f4a8560885d63148c290f8bf2 3100 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "vs.wasm.backend/d-rung-dbl-door"
+leaf fn 2 "vs.wasm.backend/d-emit-rung"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x01wasm\x00+"
+leaf fn 5 "\x01wasm\x00-"
+leaf fn 6 "\x01wasm\x00*"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "vs.jit-wasm/w5-mul-k-side"
+leaf fn 9 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 10 "vs.jit-wasm/w5-mul-k"
+leaf fn 11 "vs.wasm.backend/d-long-checked"
+leaf fn 12 "\x01wasm\x00f64-convert-i64"
+leaf fn 13 "vs.compiler-utils/dsl-list2"
 inline vs.wasm.backend/d-dbl-op
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c

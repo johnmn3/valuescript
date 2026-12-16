@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/packed-body
 source src/vs/wasm/backend.vs
-span sha256:38d5f0d45d478b30875860af7591aa71ae02fa3683e517e323190d7093b56802 1758
-module fn fn.wasm sha256:d4b781237a682b076f983326b67e9f40132a21f1389d5164989001300d18db0d 1549 kind=1
+span sha256:5a062c89a2746c0dcbfb719b74fcac297b978ff589049c96da5550c395d53296 3021
+module fn fn.wasm sha256:f57e011a713d7b58baf3bcb5d7b21a3ad115e576a9d9037dc50408353a6783fe 1942 kind=1
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "\x01wasm\x00i32-load"
 leaf fn 2 "l"
@@ -11,18 +11,27 @@ leaf fn 4 "vs.reader-host/sym"
 leaf fn 5 "vs.compiler-utils/dsl-list2"
 leaf fn 6 "vs.wasm.backend/int-form"
 leaf fn 7 "vs.compiler-utils/dsl-list3"
-leaf fn 8 "vs.compiler-utils/acc"
-leaf fn 9 "vs.compiler-utils/acc+"
-leaf fn 10 "\x02:offset"
-leaf fn 11 "vs.compiler-utils/acc-list"
-leaf fn 12 "\x01entry"
-leaf fn 13 "\x01wasm\x00if"
-leaf fn 14 "\x01wasm\x00bit-and"
-leaf fn 15 "\x01wasm\x00unreachable"
-leaf fn 16 "vs.compiler-utils/dsl-list1"
+leaf fn 8 "\x01wasm\x00+"
+leaf fn 9 "vs.compiler-utils/acc"
+leaf fn 10 "vs.compiler-utils/acc+"
+leaf fn 11 "\x02:offset"
+leaf fn 12 "vs.compiler-utils/acc-list"
+leaf fn 13 "\x01nc"
+leaf fn 14 "\x01entry"
+leaf fn 15 "\x01wasm\x00if"
+leaf fn 16 "\x01wasm\x00<u"
 leaf fn 17 "\x01b"
 leaf fn 18 "vs.compiler-utils/dsl-list4"
+leaf fn 19 "\x01base"
+leaf fn 20 "\x01wasm\x00bit-and"
+leaf fn 21 "\x01wasm\x00do"
+leaf fn 22 "\x01wasm\x00set!"
+leaf fn 23 "\x01wasm\x00-"
+leaf fn 24 "\x01wasm\x00shl"
+leaf fn 25 "\x01wasm\x00unreachable"
+leaf fn 26 "vs.compiler-utils/dsl-list1"
+leaf fn 27 "\x01wasm\x00let"
+leaf fn 28 "vs.compiler-utils/acc-vec"
 inline vs.wasm.backend/lsym
-inline vs.wasm.backend/packed-arg
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c

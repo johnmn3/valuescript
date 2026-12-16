@@ -2,14 +2,11 @@ vs-record 1
 name vs.wasm.backend/d-rung-todbl
 source src/vs/wasm/backend.vs
 span sha256:24eed4b0c6da92042f9c0c93d627167322a2a783b4e6fdbce8c17fdd3629534d 306
-module fn fn.wasm sha256:4fa87d0f1367cb45ee22f24fc4e60f2bbf4a1a59f2115fc392ce903e7503fa2f 672 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w5-rung-mt"
-leaf fn 3 "vs.wasm.backend/d-emit-rung"
-leaf fn 4 "values-equal"
-leaf fn 5 "\x01wasm\x00f64-convert-i64"
-leaf fn 6 "vs.compiler-utils/dsl-list2"
-inline vs.jit-wasm/call-arg
+module fn fn.wasm sha256:a66301f121fa56c01d9e7f903755164a1dbbb1c7eb01add37af8aa50a0209922 629 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "vs.wasm.backend/d-emit-rung"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x01wasm\x00f64-convert-i64"
+leaf fn 4 "vs.compiler-utils/dsl-list2"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c

@@ -2,12 +2,9 @@ vs-record 1
 name vs.wasm.encode/b!
 source src/vs/wasm/encode.vs
 span sha256:71657ddaef96fb2aba638d054e574463e4a9fc5ca3171e7bc663d091c5f52104 52
-module fn fn.wasm sha256:c0ebe92d9fecfcd4a3e57e14cc7a104eb7220f80096555b3ab76da182cc86e50 468 kind=1
+module fn fn.wasm sha256:cd1abdfd31fd0696200fc0c9c1e78fd55a2746bd1f5b587f51eb779e5a80de9b 416 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 2 "vs.core/rt-drop-own"
-leaf fn 3 "\x02:ok"
-inline vs.jit.wasm-builder/wasm-buffer-byte
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/st-mb
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c

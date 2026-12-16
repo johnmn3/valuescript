@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-lb-loop
 source src/vs/wasm/backend.vs
 span sha256:1c97e4158b364f11eaf8b681e595f9060e4cc43f2266035c32d45f5d72adc1ac 1402
-module fn fn.wasm sha256:250c58a8e93b408599965c57b1e7dd1868eccaf4b302e919a0fc8cda2881d4f3 2409 kind=1
+module fn fn.wasm sha256:b2bf42417917ead387a7fc9afde650ad69ae569b3eb09491503b0046694e3ce0 2373 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-lb-rmt"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"
@@ -48,10 +48,9 @@ leaf fn 41 "vs.wasm.backend/d-lng-of"
 leaf fn 42 "\x01wasm\x00br"
 leaf fn 43 "vs.compiler-utils/dsl-list6"
 leaf fn 44 "vs.compiler-utils/pair"
-leaf fn 45 "vs.core/rt-drop-own"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-loop-at1
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/vt-kw
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c

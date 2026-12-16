@@ -2,43 +2,40 @@ vs-record 1
 name vs.wasm.backend/d-int-edge-test
 source src/vs/wasm/backend.vs
 span sha256:871b666bff876bc9cfc042ae4c31e9993aec6f7c4acaf9f156c140f4a0d79e9d 1095
-module fn fn.wasm sha256:2b3c4673d8113824838d79c6ff9d1a0119b2d43e856e786d4b2f8e32f22caf19 2198 kind=1
+module fn fn.wasm sha256:461c17e5268001c11c9b997073db621c0b452d490a843aed6f5b1f5b1bcc8234 2155 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "l"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "args"
-leaf fn 6 "vs.jit-wasm/ir-get"
-leaf fn 7 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 8 "vs.wasm.backend/d-ah-hook"
-leaf fn 9 "vs.compiler-utils/pair-form"
-leaf fn 10 "vs.wasm.backend/rt-pos-link"
-leaf fn 11 "\x01wasm\x00if"
-leaf fn 12 "\x02:-"
-leaf fn 13 "\x02:i32"
-leaf fn 14 "\x01wasm\x00zero?"
-leaf fn 15 "\x01wasm\x00local-tee"
-leaf fn 16 "vs.compiler-utils/dsl-list3"
-leaf fn 17 "vs.compiler-utils/dsl-list2"
-leaf fn 18 "\x01wasm\x00<u"
-leaf fn 19 "greater-or-equal"
-leaf fn 20 "less-than"
-leaf fn 21 "values-equal"
-leaf fn 22 "\x01wasm\x00bit-xor"
-leaf fn 23 "\x01wasm\x00>=u"
-leaf fn 24 "\x01wasm\x00*"
-leaf fn 25 "\x01wasm\x00memory-size"
-leaf fn 26 "vs.compiler-utils/dsl-list1"
-leaf fn 27 "vs.wasm.backend/d-emit-test-generic"
-leaf fn 28 "\x01wasm\x00="
-leaf fn 29 "\x01wasm\x00i32-load"
-leaf fn 30 "vs.compiler-utils/dsl-list6"
-inline vs.jit-wasm/call-arg
+leaf fn 5 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 6 "vs.wasm.backend/d-ah-hook"
+leaf fn 7 "vs.compiler-utils/pair-form"
+leaf fn 8 "vs.wasm.backend/rt-pos-link"
+leaf fn 9 "\x01wasm\x00if"
+leaf fn 10 "\x02:-"
+leaf fn 11 "\x02:i32"
+leaf fn 12 "\x01wasm\x00zero?"
+leaf fn 13 "\x01wasm\x00local-tee"
+leaf fn 14 "vs.compiler-utils/dsl-list3"
+leaf fn 15 "vs.compiler-utils/dsl-list2"
+leaf fn 16 "\x01wasm\x00<u"
+leaf fn 17 "greater-or-equal"
+leaf fn 18 "less-than"
+leaf fn 19 "values-equal"
+leaf fn 20 "\x01wasm\x00bit-xor"
+leaf fn 21 "\x01wasm\x00>=u"
+leaf fn 22 "\x01wasm\x00*"
+leaf fn 23 "\x01wasm\x00memory-size"
+leaf fn 24 "vs.compiler-utils/dsl-list1"
+leaf fn 25 "vs.wasm.backend/d-emit-test-generic"
+leaf fn 26 "\x01wasm\x00="
+leaf fn 27 "\x01wasm\x00i32-load"
+leaf fn 28 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-typed
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c

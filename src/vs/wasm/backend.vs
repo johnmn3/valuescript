@@ -174,24 +174,38 @@
   (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/i32-load) (lsym 0)) :offset) (+ 24 (* 4 j)))))
 (defn- packed-body
   "invoke.d1's body for a fn of four to eight params (vs.wasm.encode/invoke-packed-body! writes these bytes, and says who
-   calls it): the CLO block b's capture count (+16) arity - 1 — THE SESSION'S CLOSURE called with one argument
-   (EVE-IN-LANDING-PLAN D6) — calls $entry with its captures (+24 + 4i), then a0; else a0 a pack of exactly arity args
-   (model-migration D0-32: program-runtime $calln's 'pak ' block, typekey @+0, count @+16, applied through clo-invoke1 —
-   boot.vs $lk_rowfill's packed entry, register #59) calls $entry with them; anything else is an arity the fn has not
-   (`unreachable`, as the other entries)"
+   calls it and what it MEASURED): the CLO block b's capture count (+16) arity - 1 — THE SESSION'S CLOSURE called with
+   one argument (EVE-IN-LANDING-PLAN D6) — calls $entry with its captures (+24 + 4i), then a0; else a0 a 'pak ' block
+   (model-migration D0-32: program-runtime $calln's and $vfn_acc's pack, typekey @+0, count n @+16, the args RAW from
+   +24, applied through clo-invoke1) whose n args and b's c captures fill the arity calls $entry with param i the
+   capture i while i < c (local nc), else pack arg i - c, read at +24 + 4i from base = a0 - 4c — the convention THE LINK's own
+   closure rows keep (boot.vs $lk_rowfill's packed entry: captures through clo-cap-at, then the call's args from the
+   pack); anything else is an arity the fn has not (`unreachable`, as the other entries)"
   [arity]
   (let [stamp (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load (lsym 0)) (int-form 543908208))   ;; 'pak ', spelled as int-form spells an aligned constant
-        cnt (cu/dsl-list3 'wasm/= (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/i32-load) (lsym 0)) :offset) 16))
+        cnt (cu/dsl-list3 'wasm/= (cu/dsl-list3 'wasm/+ (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/i32-load) (lsym 0)) :offset) 16)) 'nc)
                           arity)
-        call (loop [j 0 a (cu/acc+ (cu/acc) 'entry)] (if (< j arity) (recur (inc j) (cu/acc+ a (packed-arg j))) a))
-        packed (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) (cu/dsl-list3 'wasm/bit-and stamp cnt)) (cu/acc-list call))
+        call (loop [i 0 a (cu/acc+ (cu/acc) 'entry)]
+               (if (< i arity)
+                 (recur (inc i) (cu/acc+ a (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) (cu/dsl-list3 'wasm/<u i 'nc))
+                                                                          (cu/dsl-list4 'wasm/i32-load 'b :offset (+ 24 (* 4 i))))
+                                                                 (cu/dsl-list4 'wasm/i32-load 'base :offset (+ 24 (* 4 i)))))))
+                 a))
+        packed (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) (cu/dsl-list3 'wasm/bit-and stamp cnt))
+                                              (cu/dsl-list3 'wasm/do
+                                                (cu/dsl-list3 'wasm/set! 'base (cu/dsl-list3 'wasm/- (lsym 0) (cu/dsl-list3 'wasm/shl 'nc 2)))
+                                                (cu/acc-list call)))
                                      (cu/dsl-list1 'wasm/unreachable)))
         caps (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load 'b :offset 16) (- arity 1))
         ccall (loop [i 0 a (cu/acc+ (cu/acc) 'entry)]
                 (if (< i (- arity 1))
                   (recur (inc i) (cu/acc+ a (cu/dsl-list4 'wasm/i32-load 'b :offset (+ 24 (* 4 i)))))
                   (cu/acc+ a (lsym 0))))]
-    (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) caps) (cu/acc-list ccall)) packed))))
+    (cu/dsl-list3 'wasm/let (cu/acc-vec (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'nc) 0) 'base) 0))
+      (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) caps) (cu/acc-list ccall))
+                            (cu/dsl-list3 'wasm/do
+                              (cu/dsl-list3 'wasm/set! 'nc (cu/dsl-list4 'wasm/i32-load 'b :offset 16))
+                              packed))))))
 (defn invoke-defns
   "THE ROW'S ENTRIES (model-migration U2.3 (2); dynamic-link-abi.md §4.1, §10a): under THE SESSION's exec
    (`__vs-session-exec?`, program-runtime: ses_open's flag, the dev image's compile) a fn def's module of arity <= 8 also

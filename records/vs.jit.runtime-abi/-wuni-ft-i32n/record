@@ -2,10 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/-wuni-ft-i32n
 source src/vs/jit/runtime_abi.vs
 span sha256:3c577a31592e97d991538aa0af2345347f0bf59ea5ec909b879bd9f6bb2ec0b0 388
-module fn fn.wasm sha256:f58234939ee73a688604f95a21bbb71e87c522c6f49dc542c8432421271b3d95 575 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "\x02:ok"
-inline vs.jit.wasm-builder/wasm-buffer-byte
+module fn fn.wasm sha256:7043fa4c60a7df0a87a4018efd529bbc612b920a23b591c4958bfac734a67f07 513 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
