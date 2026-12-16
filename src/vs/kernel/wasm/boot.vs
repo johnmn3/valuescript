@@ -3336,7 +3336,9 @@
      ;; printed :captured, and the same def in `user` captured another namespace's `get`; a REPL-mode program requiring
      ;; vs.fetch (whose `get` is VSv1's GET) tripped at load, `RUN-TRIP form 152 … ClassCastException "java.io.IOException"`
      ;; — vs.interop's `(get reg fqcn)` in register-class! ran vs.fetch/get, whose (assoc fqcn :method "GET") threw. A pair
-     ;; link (the chain's corpus link) is unchanged: the corpus's own vs.core defs serve its bare leaves by tail.
+     ;; link (the chain's corpus link) keeps the by-tail half here: the corpus's own vs.core defs serve its bare leaves by
+     ;; tail, except where the stream has the leaf's exact-arity core def — $lk_dres's step (1) takes that def instead
+     ;; (THE PAIR LINK'S YIELD, $lk_pyield).
      (wasm/defn- lk_core_serves {:raw-memory true} [L sp sl]
        (wasm/let [a 0 e 0 m 0]
          (wasm/when (wasm/>=u sl 1000) (wasm/return 0))
@@ -3633,6 +3635,49 @@
            (wasm/i32-store L 1 :offset 376)   ;; every arg in it
            (wasm/return r))
          -1))
+     ;; THE PAIR LINK'S YIELD (unit 7, 2026-12-15): a bare leaf S at n that $lk_dres's step (1) binds to a stream def —
+     ;; by tail ($lk_nameeq: `vs.core/swap!` for `swap!`) or as a prepass name — binds the stream's EXACT-ARITY core def
+     ;; `vs.core/prog--<S'>--<n>` (or `vs.core/prog--<S'>` of n params) when the stream has one: the body a program link
+     ;; binds that site to ($lk_core_serves yields the by-tail half; $st_resolve's step (0b) takes the exact row). A
+     ;; single-arity variadic defn's entry takes fixed + 1 params, its last the packed rest (`vs.core/swap!` [atm f & args]:
+     ;; 3), and its record is kind 1, with no rest mark, so a direct call with fixed + 1 arguments put its last argument
+     ;; in the rest slot unpacked. MEASURED before (#16's pair beae6c99, 2026-12-15 10:40 PM ET): vs.analyzer/ty-put!'s
+     ;; value-position `(swap! ty-order conj name)` -> u.d3 -> vs.core/swap! -> prog-h-state-swapn n=3 ->
+     ;; (prog-h-hof-apply conj old name true) conj'd the name's characters: ty-order [\t \/ \a …], and the VS_TYPES=1 dump
+     ;; wrote no type row. The sites it can rebind, from a scan of 6d99523c3bd's records (each u.d<n> site's leaf, before
+     ;; the dispatcher), in the dev image's defs: at most 838 `reset!` 2, 82 `atom` 1 and 6 `swap!` 3 — vs.core/reset! and
+     ;; vs.core/atom call the same prog-- body for an atom; no corpus site of `vswap!` 3, `array` 1 or `thread-pcalls` 1
+     ;; is a direct call. A def never yields
+     ;; to itself ($lk_self_def, L+956): core.vs's `(defn prog--undefined?--1 [x] (undefined? x))` keeps its by-tail
+     ;; callee. A program link never reaches here (its by-tail half already yielded). -> the def's entry index, or -1
+     (wasm/defn- lk_pyield {:raw-memory true} [L k n]
+       (wasm/let [i 0 a 0 d 0 sl 0 sp 0]
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 676)) (wasm/return -1))
+         (wasm/set! sl (wasm/i32-load k :offset 16))
+         (wasm/set! sp (wasm/+ k 24))
+         (wasm/when (wasm/bit-or (wasm/zero? sl) (wasm/>=u sl 1000)) (wasm/return -1))
+         (wasm/when (lk_has_slash sp sl) (wasm/return -1))
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>=u i (wasm/i32-load L :offset 352)))
+             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
+             (wasm/when (wasm/= (wasm/i32-load a :offset 8) n)
+               (wasm/set! d (wasm/i32-load a))
+               (wasm/when (lk_pmangle_eq sp sl (wasm/+ d 24) (wasm/i32-load d :offset 16) n)
+                 (wasm/return (wasm/if (lk_self_def L a) -1 i))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br fl)))
+         -1))
+     ;; the def a step-(1) match of leaf $k at def index $i binds, in the three places step (1) binds one ($lk_dres's direct
+     ;; site, $lk_trampfill's dispatcher arm, $lk_dspread's spread adapter): $lk_pyield's def when it has one that no
+     ;; override row keeps ($st_override_n, the test step (1) applies to its own match), else $i -> a def index
+     (wasm/defn- lk_pyield_ix {:raw-memory true} [L k n i]
+       (wasm/let [y 0 b 0]
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 676)) (wasm/return i))
+         (wasm/set! y (lk_pyield L k n))
+         (wasm/when (wasm/< y 0) (wasm/return i))
+         (wasm/set! b (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 348) (wasm/* y 12))))
+         (wasm/if (wasm/< (st_override_n L (wasm/+ b 24) (wasm/i32-load b :offset 16) n) 0) y i)))
      ;; K6: a program-run site's VALUE READ in a `:redef` link — `lookup-value` [name], the call-by-name a minted program's
      ;; value-position symref becomes ($sv_walk) — binds the override row's LOADED TWIN `S/L` (program-runtime
      ;; `prog:lookup-value/L`, $ld_value): the name's fn value by THE LINK's order for a program, which THE CHAIN'S SERVICE
@@ -4509,7 +4554,10 @@
                              (wasm/i32-store L 0 :offset 372)   ;; a program fn: plain
                              (wasm/i32-store L n :offset 376)
                              (wasm/set! s d)
-                             (wasm/set! d (lk_arm L d k n (wasm/i32-load a :offset 4)))
+                             ;; THE PAIR LINK'S YIELD ($lk_pyield_ix): the arm calls the exact-arity core def
+                             (wasm/set! d (lk_arm L d k n
+                                            (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 348)
+                                                             (wasm/* (lk_pyield_ix L k n i) 12)) :offset 4)))
                              (wasm/set! na (lk_bkrec at na s d k))))
                          (wasm/set! j (wasm/+ j 1))
                          (wasm/br kl))))
@@ -5296,6 +5344,10 @@
                (wasm/when (wasm/= (wasm/i32-load a :offset 8) n)
                  (wasm/when (wasm/cond (lk_nameeq L k (wasm/i32-load a)) 1 (lk_pdef_p L (wasm/i32-load a))
                               (lk_pdef_match L k (wasm/i32-load a) n) :else 0)
+                   ;; THE PAIR LINK'S YIELD ($lk_pyield_ix): a bare leaf takes the stream's exact-arity core def, through
+                   ;; the steps below (the `:redef` / var opt-out route included)
+                   (wasm/set! i (lk_pyield_ix L k n i))
+                   (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
                    (wasm/when (wasm/<
                                 (st_override_n L (wasm/+ (wasm/i32-load a) 24)
                                   (wasm/i32-load (wasm/i32-load a) :offset 16) n) 0)
@@ -7167,8 +7219,8 @@
                      (wasm/when (wasm/<
                                   (st_override_n L (wasm/+ (wasm/i32-load a) 24)
                                     (wasm/i32-load (wasm/i32-load a) :offset 16) N) 0)
-                       (wasm/set! F (wasm/i32-load a :offset 4))
-                       (wasm/set! di i)   ;; D9-16: the def, for its Var route
+                       (wasm/set! di (lk_pyield_ix L s N i))   ;; D9-16: the def, for its Var route (THE PAIR LINK'S YIELD)
+                       (wasm/set! F (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 348) (wasm/* di 12)) :offset 4))
                        (wasm/br dd))))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br dl)))
