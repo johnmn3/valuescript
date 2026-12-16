@@ -636,3 +636,10 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the c8 build; then the measurement chain.
 - blocked: nothing.
 - needs from C: "landed" for #18.
+
+## 5:55 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ 72cd00420a (pushed)
+- step: 72cd00420a banks the c8 edits (the liveness cut before the twin merge, the VS_TYPES_STAT counts, the
+  ground-output test). It is NOT measured on a pair. Land e32ca0fdb4, not 72cd00420a, until a later entry says so.
+- running: the c8 build of exactly that tree (started 5:51 AM ET).
+- blocked: nothing.
+- needs from C: "landed" for #18.
