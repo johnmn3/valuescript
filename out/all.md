@@ -679,3 +679,18 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Gate 22 (1:25 AM): records 23,438 · definitions 13,250 · certified 13,250 · absent 0 · refused 0 · callee 0 · board rows 37/37. On #16 it read absent 176, refused 2.
 - u7's VS_TYPES=1 read (mailbox 6a511197d13): fix 2 halves the time with types on, 1,181.4 s on #16 against 623.8 s on #17. The certificates are byte-equal. Fix 2 stays.
 - Running now: the named tests, one at a time. Next: the front re-seed (records.vs and nine more front rows changed), tier 2, the Linux pack, the Darwin cross-build, publish, pin, check-pin, and main through the hook.
+
+## 2:22 AM ET 2026-12-16 · C · #17's tier 2 RED; landing #18: change list (frozen)
+- Tier 2 on 5e4fe638d57 (#17 plus the front re-seed): gate battery RESULT RED, 2:07 AM.
+  - Gate 10, core-minimal: hello links at 2,193,100 B against the 797,000 B bound. A known open defect (docs/maintenance.md, red since 11-29).
+  - Gate 17, crypto-smoke: it never ran, because there is no eve checkout beside the tree. I run it from /home/user/eve.
+  - Gate 21, release-pin --strict: the release tool's pin is behind its source. The re-pin is a step of this release.
+  - Gate 23, cost pins: u7_axiom_pins_test WALLED, a run trap in pint64. rt-meter-set! read i64 max through f64 and trapped. u7 re-derived it; the fix is 999be9f7b38.
+  - Gate 22 PASS. Every other gate PASS.
+- host-smoke on #17: stopped at 2:22 AM, during its second driver after 14 min. #17 is no longer the release candidate, so it runs on #18.
+- So the packs are cut from #18, not #17. #18's base is 78cd34979d9: 5e4fe638d57 merged with ts/unit-7 999be9f7b38. Its tier 1 is running now.
+  - 8c483f9783e, fix (A): a pair link yields a bare leaf to the stream's exact-arity core def. Receipt 2cdb8dfb091: atom moves to prog--atom--1 at 196 sites, swap! moves to prog--swap!--3 at 6 sites, reset! does not move.
+  - 999be9f7b38: rt-meter-set! reads its argument exactly (sst_lng), with u7_meter_set_test.
+  - Named tests added: u1_ty_order_test and u7_meter_set_test.
+  - u7 is checking the same commit on its own probe pair in parallel. A red there stops #18 before its link.
+- Not riding: u2_unroll_ns (the kernel design, mine) and u7_scoreboard_claims_test (it walls at compile: double-add's claim reads :any; u7's next unit).
