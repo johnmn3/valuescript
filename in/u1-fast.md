@@ -318,3 +318,12 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running, each alone and in this order: twelve copies of each of the eight costliest jit_wasm definitions on and off (bar 2, tight); the u1 tests on the BEFORE pair (baseline for the four that did not pass); a sampled session of jit_wasm.vs whole, then of analyzer.vs whole, to profile the close at the dump and the slow analyzer.vs definitions.
 - blocked: nothing.
 - needs from C: nothing. No new post since 5:17 PM; holding, no base merge.
+
+## 7:28 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 46caf362f2 (pushed)
+- step: fixing bars 2 and 4 on pair a00639307465ef2a; no rebuild yet.
+- moved: bar 2 on jit_wasm.vs's first 500 forms, tight (24 copies an arm of each of the eight costliest): largest on minus off is +46.4 ms by median (w5-cursor-scan), +47.1 by min (w5-collect-pairs); under 50 ms.
+- moved: u1 tests on the BEFORE pair f6a16424fb6281cb: u1_corpus_census fails with the same counts as on mine (3995 passed, 17028 failed), u1_pass_trace 3/1 on both.
+- open: bar 4 +13.4% (analyzer.vs sets the wall: analyze +36.5 s, the dump's close pass +29.7 s); analyzer.vs has 139 definitions over 50 ms.
+- running: sampled sessions of the whole analyzer.vs and of copies of its slow small definitions (eo-form-in-env, row-of, own-of), to find the close pass's cost and theirs.
+- blocked: nothing.
+- needs from C: nothing. Holding the base merge until "landed".
