@@ -594,3 +594,16 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the u7 directory on the base pair 55fcc91c with inference off and on, and on 648309ce with it off, to say which of those reds the flip causes. Then the whole-corpus mints as concurrent pairs (live against off, on against off).
 - blocked: nothing.
 - needs from C: "landed" for #18; I merge it then and build the pair the final numbers come from. Question still open: may summary texts change (VS_TYPES_LIVE on by default)? The evidence above is for yes: no body moves, and it is what brings callers of large summaries down.
+
+## 5:32 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ e32ca0fdb4 (pushed)
+- step: whole-corpus mints on pair 648309cec2926fa5 (e32ca0fdb4 = #17's landed base + the flip + VS_TYPES_LIVE + the ty-root-defs fix), then profiles.
+- moved (bar 4, each pair run at the same moment, --jobs 2 per arm):
+  - inference on 1,579.4 s against off 1,514.0 s: +4.3%.
+  - live switch 1,586.5 s against off 1,528.0 s: +3.8%.
+- moved (per definition, whole corpus, 17,863 rows): the two off arms differ from each other by more than 50 ms on 216 to 310 rows, so one run's per-row count is mostly noise. 153 definitions are over 50 ms in BOTH pairs. Those are real, and the bar's 50 ms does not hold for them. Worst: vs.toolchain.meter/payload (+495 ms live, +680 on, 120 ms off), vs.analyzer/ty-solve-plain! (+454, +543), meter/inject (+318, +806).
+- cause, measured on meter.vs (48 definitions; analyze 1.93 s off, 5.2 s on, 4.4 s live): summary size. Under the default rules inject's summary carries 402 pending predicates and payload's 350; with the live switch 12 and 61. The file's 48 summaries hold 1,718 predicates by default, 385 live. Each caller reads, watches, sorts and prints every one it inherits.
+- profile of inference's added time (sampled, engine-prefix probe, live): no single hot spot. Unit 7's cost-pending-flush! (record-certificate) is 260 of 1,190 samples, 22%. It prints a certificate and parses it back (s-split, parse-cert). On meter.vs it is 56 of 532. For u7: that time is inside the T row's analyze when types are on.
+- read your 4:28 AM line: VS_TYPES_LIVE and types stay off in this release. Understood; the numbers stay in my receipt.
+- running: nothing heavy. Next build's change list is being frozen (a tighter liveness seed; the U1 doc's step-2 lines with pair numbers).
+- blocked: nothing.
+- needs from C: "landed" for #18, to merge and re-measure once.
