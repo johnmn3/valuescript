@@ -45,3 +45,10 @@
   (doseq [l (lines (str w "/err"))] (println "err:" l))
   (doseq [l (take 20 (filter (fn [l] (str/starts-with? l "E ")) (str/split-lines (file/read-file (str w "/rows")))))]
     (println "E-row:" l)))
+;; v2: the probe also writes its lines to the session's root (<work>/r0/u7probe.out)
+(let [[_ _ _ w] (vec *command-line-args*)
+      p (str w "/r0/u7probe.out")
+      t (try (file/read-file p) (catch Throwable e nil))]
+  (if (nil? t)
+    (println "u7-probe: no" p)
+    (doseq [l (str/split-lines t)] (println "out:" l))))
