@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/dec'
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a9ffcaa647a72134053f5605237767e7ccd8165d94d96cba5482ac60dde994dc 323
-module meta meta.wasm sha256:cd9a63e7da8b136759626ce98867416478ef366fa590b5a7a98d400ee3e2f6a6 947 kind=0
+module meta meta.wasm sha256:0d4420d9361bcc65e611f4a66d189a588e2587edd339d3e7ac59a6dbabef5b51 947 kind=0
 module fn fn.wasm sha256:9d88e2393cd7f90770763f7dc32d6df83237429e5f08bc82346ee570ecb1f0c6 445 kind=1 arity=65
 leaf meta 0 "cohost.core/dec'"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a number one less than num. Supports arbitrary precision.\x0a  See also: dec"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-03235309f1dde894"
+leaf meta 15 "clo-8d73cc21ee140533"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

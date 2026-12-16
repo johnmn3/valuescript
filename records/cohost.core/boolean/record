@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/boolean
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7245a64d357b5bc99bc208fc8cfebe486d703169f885f6c8c761f8ac0d315331 254
-module meta meta.wasm sha256:7d760c77b4d2ce7d69d54b7584690e4d8e44453b2b36fb67bc7f164d3f323c05 889 kind=0
+module meta meta.wasm sha256:20a7083366935c03a90232a26bc02e207b686c9e5e760d41c861f07d5da30df9 889 kind=0
 module fn fn.wasm sha256:539d99e32a837b228e951b893df362fe70c7e845c4619fa981d58aa2539ef7f5 505 kind=1 arity=65
 leaf meta 0 "cohost.core/boolean"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to boolean"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-182db93268c7bbdf"
+leaf meta 15 "clo-de654824a21fd88c"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

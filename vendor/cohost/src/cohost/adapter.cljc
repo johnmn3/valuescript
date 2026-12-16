@@ -136,6 +136,7 @@
    :expand-macro    [['var 'form 'locals] "nil (the default), or a fn: the expansion of a call (form) of the cohost macro var holds, as the macro wrote it, with an &env of the locals; form itself when var holds none (let-go, whose compiler hands a macro no &env: the codemod expands it in place)"]
    :expand-spec-heads? [[] "true when a spec head (deftype / defrecord / reify / extend-type / extend-protocol / extend / definterface / defprotocol) that resolves to a cohost macro must go through the codemod's macro-expansion path like a call, because the head is the adapter's own macro rather than the host compiler's (jank, whose deftype is a :cohost-types adapter macro); nil (the default): the spec form passes through to the host compiler as today"]
    :host-type       [['token] "the host type (form) an extend / extend-type / extend-protocol position names for a JVM class token, a vector of them, or nil to keep the class symbol"]
+   :shim-members!   [['m] "takes the shim's instance methods, {method name -> fn of (obj & args)}, for a host whose own reflector answers (.m x) on an object the shim made (optional; default: ignored)"]
    :user-type?      [['x] "is x an instance of a type user code defined -- deftype, defrecord, reify, proxy -- rather than the host's own data? (.m x args) in source then reaches x's own member before the shim's method; default false"]
    :new-instance    [['desc 'fields] "a new instance of the user type desc (a descriptor map) with these field values, on a :cohost-types host; the shim's type dispatch keys off :instance-desc, not this"]
    :instance-desc   [['x] "the descriptor (a map) of the cohost type x is an instance of, on a :cohost-types host, or nil; the descriptor carries the type's own fns for the operations the host's fns cannot do on it (:count :assoc :dissoc :conj :nth :empty :seq :get :deref :compare :reduce)"]
@@ -475,6 +476,7 @@ namespace cohost_err {
     :java-statics {}
     :host-class (fn [_] nil)
     :host-instance? nil
+    :shim-members! nil
     :math {}
     :upper-case (unsupported :upper-case)
     :lower-case (unsupported :lower-case)
@@ -690,6 +692,10 @@ namespace cohost_err {
 (defn host-class [token] ((cap :host-class) token))
 (def ^:private host-classes (atom {}))
 (defn class-instance? [c x] ((cap :class-instance?) c x))
+(defn shim-members!
+  "Hands the host the shim's instance methods by name (optional :shim-members!)."
+  [m]
+  (when-let [f (get @installed :shim-members!)] (f m)))
 (defn host-instance?
   "The host's own instance? answer for a JVM class token, or nil."
   [token x]

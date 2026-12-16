@@ -1,0 +1,11 @@
+vs-record 1
+name clo-45ad3fb37135acb1
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+module clo-45ad3fb37135acb1 clo-45ad3fb37135acb1.wasm sha256:44f381068861543fc64335ebf81384ca3787338241fb45d365450a69668d8999 500 kind=1 cid=clo-45ad3fb37135acb1 capc=0 argc=1 arity=65
+leaf clo-45ad3fb37135acb1 0 "\x01Double\x00isInfinite"
+leaf clo-45ad3fb37135acb1 1 "list"
+leaf clo-45ad3fb37135acb1 2 "concat"
+leaf clo-45ad3fb37135acb1 3 "seq"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

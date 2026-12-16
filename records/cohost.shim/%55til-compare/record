@@ -3,33 +3,12 @@ name cohost.shim/Util-compare
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e3fbfe4ef8d69ae1786f41db7eb73f32d695789305a1d4cc87863b5518fdd805 185
 module meta meta.wasm sha256:5b6cbfba2fedf225db86c9b2ff18db74a9a1dee6218d9252333007764183d406 492 kind=0
-module fn fn.wasm sha256:0083d70106172ebc9bb28b34e9f2616a10b28af632c75819fc59139339e54899 2609 kind=1 arity=66
+module fn fn.wasm sha256:6d6a41ade6e5ff366e086641d5ceb6bf2bccb66a27cb2528a1fc8dda32d66106 728 kind=1 arity=66
 leaf meta 0 "cohost.shim/Util-compare"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.memory/hosting"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "\x02:value?"
-leaf fn 4 "vs.core/rt-get-door"
-leaf fn 5 "vs.core/prog--get--2"
-leaf fn 6 "boolean"
-leaf fn 7 "map?"
-leaf fn 8 "\x02:cohost.memory/root"
-leaf fn 9 "\x02:cohost/kind"
-leaf fn 10 "identical?"
-leaf fn 11 "\x02:memory/form"
-leaf fn 12 "some?"
-leaf fn 13 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
-leaf fn 14 "\x02:type"
-leaf fn 15 "\x02:cohost.memory/no-hosting"
-leaf fn 16 "\x02:op"
-leaf fn 17 "\x02:canonical-form"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "ex-info"
-leaf fn 20 "throw-error"
-leaf fn 21 "compare"
-inline cohost.memory/compare-values
-inline cohost.memory/eve-backed?
+leaf fn 0 "cohost.memory/eve-backed?"
+leaf fn 1 "cohost.memory/compare-values"
+leaf fn 2 "compare"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

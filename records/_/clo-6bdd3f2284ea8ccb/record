@@ -1,0 +1,30 @@
+vs-record 1
+name clo-6bdd3f2284ea8ccb
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:71525c4addc0a68c2559b6bd3e7b03f6c32caccbd51cfb590c6e4a57a5e2f075 1143
+module clo-6bdd3f2284ea8ccb clo-6bdd3f2284ea8ccb.wasm sha256:a17ca99f5766fe38b9f8203c54324d47119a01354ae90ce11b09438821796c5e 2114 kind=1 cid=clo-6bdd3f2284ea8ccb capc=1 argc=1 arity=66
+leaf clo-6bdd3f2284ea8ccb 0 "cohost.shim/h-sorted?"
+leaf clo-6bdd3f2284ea8ccb 1 "lookup-value"
+leaf clo-6bdd3f2284ea8ccb 2 "cohost.memory/transient-value?"
+leaf clo-6bdd3f2284ea8ccb 3 "\x01java.lang.UnsupportedOperationException"
+leaf clo-6bdd3f2284ea8ccb 4 "Can't create empty: "
+leaf clo-6bdd3f2284ea8ccb 5 "cohost.memory/transient-class-token"
+leaf clo-6bdd3f2284ea8ccb 6 "vs.core/rt-str2-door"
+leaf clo-6bdd3f2284ea8ccb 7 "vs.core/prog--str--2"
+leaf clo-6bdd3f2284ea8ccb 8 "cohost.adapter/ex*"
+leaf clo-6bdd3f2284ea8ccb 9 "throw-error"
+leaf clo-6bdd3f2284ea8ccb 10 "cohost.memory/eve-backed?"
+leaf clo-6bdd3f2284ea8ccb 11 "cohost.memory/empty-of"
+leaf clo-6bdd3f2284ea8ccb 12 "cohost.shim/host-record?"
+leaf clo-6bdd3f2284ea8ccb 13 "vs.interop/type-of"
+leaf clo-6bdd3f2284ea8ccb 14 "pr-str"
+leaf clo-6bdd3f2284ea8ccb 15 "vs.core/rt-count-raw"
+leaf clo-6bdd3f2284ea8ccb 16 "vs.core/char-count"
+leaf clo-6bdd3f2284ea8ccb 17 "<class '"
+leaf clo-6bdd3f2284ea8ccb 18 "vs.core/rt-text-subs3"
+leaf clo-6bdd3f2284ea8ccb 19 "vs.core/num-equals"
+leaf clo-6bdd3f2284ea8ccb 20 "'>"
+leaf clo-6bdd3f2284ea8ccb 21 "vs.core/rt-lng-bits"
+leaf clo-6bdd3f2284ea8ccb 22 "vs.core/rt-text-subs2"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

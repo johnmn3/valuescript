@@ -2,17 +2,9 @@ vs-record 1
 name clo-fa40b04010465ce3
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:792cd3b8cdc25e54a6566c8478fe8ef5c7f4fdec5b09db24385b7e3787cd1f40 162
-module clo-fa40b04010465ce3 clo-fa40b04010465ce3.wasm sha256:cb6a967ac8c6dac3d2c3942cc1f216846c79324f7b6330adadce507e417ace9d 810 kind=1 cid=clo-fa40b04010465ce3 capc=0 argc=2 arity=66
-leaf clo-fa40b04010465ce3 0 "boolean"
-leaf clo-fa40b04010465ce3 1 "vs.core/rt-win-open"
-leaf clo-fa40b04010465ce3 2 "vs.core/rt-win-q1"
-leaf clo-fa40b04010465ce3 3 "vs.core/rt-win-q2"
-leaf clo-fa40b04010465ce3 4 "\x02:state"
-leaf clo-fa40b04010465ce3 5 "vs.core/rt-get-door"
-leaf clo-fa40b04010465ce3 6 "vs.core/prog--get--2"
-leaf clo-fa40b04010465ce3 7 "assoc"
-leaf clo-fa40b04010465ce3 8 "lookup-value"
-leaf clo-fa40b04010465ce3 9 "\x02:follow-redirects"
-leaf clo-fa40b04010465ce3 10 "vs.core/prog-h-state-swap-stmt4"
+module clo-fa40b04010465ce3 clo-fa40b04010465ce3.wasm sha256:cc2a1b503b80acb3c9acc7d48d9304e91320ba4db06f6b6beb648f8c3c56a9d1 522 kind=1 cid=clo-fa40b04010465ce3 capc=0 argc=2 arity=66
+leaf clo-fa40b04010465ce3 0 "\x02:follow-redirects"
+leaf clo-fa40b04010465ce3 1 "boolean"
+leaf clo-fa40b04010465ce3 2 "cohost.http/conn-set!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -2,20 +2,7 @@ vs-record 1
 name clo-a4d33e0a67d3cb72
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:70a334b43a14ccb9e228e1fb0135244c76259ed59fd6039bdbd2851b59518785 207
-module clo-a4d33e0a67d3cb72 clo-a4d33e0a67d3cb72.wasm sha256:e580abde79969f0bede9ba1c111b2733719378b23b292791922cbca96e0a5244 1069 kind=1 cid=clo-a4d33e0a67d3cb72 capc=0 argc=1 arity=65
-leaf clo-a4d33e0a67d3cb72 0 "\x02:state"
-leaf clo-a4d33e0a67d3cb72 1 "vs.core/rt-get-door"
-leaf clo-a4d33e0a67d3cb72 2 "vs.core/prog--get--2"
-leaf clo-a4d33e0a67d3cb72 3 "deref"
-leaf clo-a4d33e0a67d3cb72 4 "\x02:out"
-leaf clo-a4d33e0a67d3cb72 5 "\x02:cohost.io/socket-output"
-leaf clo-a4d33e0a67d3cb72 6 "\x02:out-pipe"
-leaf clo-a4d33e0a67d3cb72 7 "cohost.io/value"
-leaf clo-a4d33e0a67d3cb72 8 "vs.core/rt-win-open"
-leaf clo-a4d33e0a67d3cb72 9 "vs.core/rt-win-q1"
-leaf clo-a4d33e0a67d3cb72 10 "vs.core/rt-win-q2"
-leaf clo-a4d33e0a67d3cb72 11 "assoc"
-leaf clo-a4d33e0a67d3cb72 12 "lookup-value"
-leaf clo-a4d33e0a67d3cb72 13 "vs.core/prog-h-state-swap-stmt4"
+module clo-a4d33e0a67d3cb72 clo-a4d33e0a67d3cb72.wasm sha256:b5e6e71cdb571a76b52f75a6dcd3abbf425ab62d11f3576e24b7a3c36d46a330 452 kind=1 cid=clo-a4d33e0a67d3cb72 capc=0 argc=1 arity=65
+leaf clo-a4d33e0a67d3cb72 0 "cohost.io/socket-output"
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

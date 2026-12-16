@@ -2,33 +2,17 @@ vs-record 1
 name cohost.shim/TaggedLiteral-create
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d0bcc1609154ad36bd400ba5ef35217d31397159bf6091f2d003fcc3877f3823 90
-module value value.wasm sha256:50678449f56bd0018ef3f4186915e57ca3c7093f7f07d0917b4f035d7f7a0108 2574 kind=2
+module value value.wasm sha256:1b66a707080dc367941b97fdcc4bc7c958ba9418025c34e71b8ea30bd0ce29ff 750 kind=2
 module meta meta.wasm sha256:f2e6cd0d0cdcf3b3918a1153647a8887297d69b9c680ecd3fb98cae74ef832d6 497 kind=0
 leaf value 0 "cohost.shim/TaggedLiteral-create"
 leaf value 1 "clo-a975fab4af0b8d32"
-leaf value 2 "cohost.adapter/installed"
-leaf value 3 "lookup-value"
-leaf value 4 "deref"
-leaf value 5 "\x02:resolve-core"
-leaf value 6 "\x02:cohost.adapter/absent"
-leaf value 7 "vs.core/rt-get-door"
-leaf value 8 "vs.core/prog--get--3"
-leaf value 9 "identical?"
-leaf value 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf value 11 "vs.core/rt-kvmap-own"
-leaf value 12 "ex-info"
-leaf value 13 "throw-error"
-leaf value 14 "contains?"
-leaf value 15 "cohost: adapter provides no "
-leaf value 16 "vs.core/rt-str2-door"
-leaf value 17 "vs.core/prog--str--2"
-leaf value 18 "\x02:capability"
-leaf value 19 "\x01tagged-literal"
-leaf value 20 "\x02:var-get"
-leaf value 21 "vs.core/rt-def-set!"
+leaf value 2 "\x01tagged-literal"
+leaf value 3 "cohost.adapter/resolve-core"
+leaf value 4 "cohost.adapter/var-root"
+leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/TaggedLiteral-create"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline cohost.shim/host-fn
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

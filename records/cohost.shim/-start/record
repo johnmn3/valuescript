@@ -3,29 +3,25 @@ name cohost.shim/-start
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4448ce4c2497c673ab0e008fa383475aa88000de6742c895da7ae57874dc50c6 137
 module meta meta.wasm sha256:0429e220603730539c6070371629bef8ee217f9bd471b223f75924756ad9870d 486 kind=0
-module fn fn.wasm sha256:9fc6f11bf7a75f556225ef37ae44860fe7f1b8263672dca8569ae9e1163868f3 1213 kind=1 arity=65
+module fn fn.wasm sha256:542c3cc4ab79beba9877871e70e46a0f4d5eb274f2c689113e8c8adacb09e76f 1044 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:55fd240c040f8745931a93e52947e7bff7ca2005cc45eb87e16e5347e767d3ba 480 kind=1 arity=66
 leaf meta 0 "cohost.shim/-start"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.thread/thread"
-leaf fn 2 "\x02:cohost/kind"
+leaf fn 0 "cohost.thread/thread-value?"
+leaf fn 1 "cohost.thread/start-thread!"
+leaf fn 2 "\x02:state"
 leaf fn 3 "vs.core/rt-get-door"
 leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "identical?"
-leaf fn 6 "cohost.thread/start-thread!"
-leaf fn 7 "\x02:state"
-leaf fn 8 "deref"
-leaf fn 9 "\x02:m"
-leaf fn 10 "\x01java.lang.IllegalStateException"
-leaf fn 11 "No match found"
-leaf fn 12 "cohost.adapter/ex*"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.core/rt-nth-door"
-leaf fn 15 "vs.core/prog--nth--2"
+leaf fn 5 "deref"
+leaf fn 6 "\x02:m"
+leaf fn 7 "\x01java.lang.IllegalStateException"
+leaf fn 8 "No match found"
+leaf fn 9 "cohost.adapter/ex*"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
 leaf fn.1 0 "cohost.shim/m-span"
 inline cohost.shim/m-match
-inline cohost.thread/thread-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

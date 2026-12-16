@@ -1,10 +1,10 @@
 vs-record 1
 name cohost.adapter/__form231
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:3237d658b483d417c5f0beb09791c4322427c71f454c5459c7770720b3d9e121 40
-module meta meta.wasm sha256:dd8a5000cca9260d66d5f5c4f045a04ec58cc6de2f0dfec64a30db0408e70527 483 kind=0
-leaf meta 0 "cohost.adapter/decimal?*"
+span sha256:e8e94370273f2c2456bebdb7374e255ac596a06557842ea37f262d70c825229e 36
+module meta meta.wasm sha256:7ea3af97bf4fa3b433f9cb581460183c30a03f2d924f65e639263576f0d64af7 481 kind=0
+leaf meta 0 "cohost.adapter/ratio?*"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

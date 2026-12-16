@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-negate
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6643859817edbbd25409cb70a3e3867c467ee8cfc25fa4ff6da6592d26b9e474 364
-module meta meta.wasm sha256:f7204167efa3f5438e673d800975426cd09a9302d5b6f08d5091aed7345530b2 983 kind=0
+module meta meta.wasm sha256:c3ffa6c9e0723f97eec06a6ace5aa3b6bc7c6bbc93c7930d432c913355eb994a 983 kind=0
 module fn fn.wasm sha256:abbe69fc70830850c00ffacb45d275cc5cb43e337d0b2749c9633b441392a4ba 514 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-negate"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns the negation of x, a long.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-ec086a79b3a57ea9"
+leaf meta 15 "clo-80100ef752122714"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

@@ -2,11 +2,8 @@ vs-record 1
 name clo-575cd1bd632eb4f7
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:397bb31149decc657bf1ca2abeb65d6ff61834c07220c2b0484774c05b1215d3 143
-module clo-575cd1bd632eb4f7 clo-575cd1bd632eb4f7.wasm sha256:c3371dff4d8f22bec303033775cc5cc533a2906c8c409dfe1773e0e4a5b159cd 506 kind=1 cid=clo-575cd1bd632eb4f7 capc=0 argc=0 arity=64
-leaf clo-575cd1bd632eb4f7 0 "\x02:cohost/kind"
-leaf clo-575cd1bd632eb4f7 1 "\x02:cohost.http/handler"
-leaf clo-575cd1bd632eb4f7 2 "\x02:as"
-leaf clo-575cd1bd632eb4f7 3 "\x02:discard"
-leaf clo-575cd1bd632eb4f7 4 "vs.core/rt-kvmap-own"
+module clo-575cd1bd632eb4f7 clo-575cd1bd632eb4f7.wasm sha256:3eb9962157b487fb792d6fbbc4415f0831a51d94068b95b70cd5609853cb74cc 446 kind=1 cid=clo-575cd1bd632eb4f7 capc=0 argc=0 arity=64
+leaf clo-575cd1bd632eb4f7 0 "\x02:discard"
+leaf clo-575cd1bd632eb4f7 1 "cohost.http/handler-of"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

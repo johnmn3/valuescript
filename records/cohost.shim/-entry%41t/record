@@ -3,48 +3,17 @@ name cohost.shim/-entryAt
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1019bccbe11455266efebc68d94b7155974e5bddd8d29a968e4fd6938b9bfac9 198
 module meta meta.wasm sha256:56e3d425a92bde167f0178eef124861e5369e881b04c4ad29ae33ddc723d6213 488 kind=0
-module fn fn.wasm sha256:fb4395faaec4c8e5408848e986c367935f9740aaa6bb13dce34a3b8e4e234083 3475 kind=1 arity=66
+module fn fn.wasm sha256:d21c53451e06d72e7fff6f8942887f0192038361b9de7b2edfba4a5d46ecd82e 1058 kind=1 arity=66
 leaf meta 0 "cohost.shim/-entryAt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
-leaf fn 2 "map?"
-leaf fn 3 "\x02:cohost.memory/transient"
-leaf fn 4 "\x02:cohost/kind"
-leaf fn 5 "vs.core/rt-get-door"
-leaf fn 6 "vs.core/prog--get--2"
-leaf fn 7 "identical?"
-leaf fn 8 "\x02:memory/state"
-leaf fn 9 "deref"
-leaf fn 10 "\x02:sealed"
-leaf fn 11 "Transient used after persistent! call"
-leaf fn 12 "\x02:type"
-leaf fn 13 "\x02:cohost.memory/transient-sealed"
-leaf fn 14 "zipmap"
-leaf fn 15 "ex-info"
-leaf fn 16 "throw-error"
-leaf fn 17 "\x02:memory/scope"
-leaf fn 18 "\x02:closed"
-leaf fn 19 "Transient used outside its scope"
-leaf fn 20 "\x02:cohost.memory/transient-scope-closed"
-leaf fn 21 "cohost.memory/hosting"
-leaf fn 22 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
-leaf fn 23 "\x02:cohost.memory/no-hosting"
-leaf fn 24 "\x02:op"
-leaf fn 25 "\x02:ops"
-leaf fn 26 "vs.core/rt-kvmap-own"
-leaf fn 27 "\x02:find"
-leaf fn 28 "\x02:root"
-leaf fn 29 "\x02:value?"
-leaf fn 30 "boolean"
-leaf fn 31 "\x02:vector"
-leaf fn 32 "\x02:kind"
-leaf fn 33 "vs.core/num-integer?"
-leaf fn 34 "find"
-inline cohost.memory/eve-backed?
-inline cohost.memory/lookup-find
-inline cohost.memory/t-find
+leaf fn 2 "cohost.memory/transient-value?"
+leaf fn 3 "cohost.memory/t-find"
+leaf fn 4 "cohost.memory/eve-backed?"
+leaf fn 5 "cohost.memory/lookup-find"
+leaf fn 6 "find"
 inline cohost.shim/transient-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

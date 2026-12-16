@@ -1,0 +1,16 @@
+vs-record 1
+name clo-38d2313395b346bb
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ccb7f893082e56382a3c117029634c6bd5c913769370063d532128d268cf4d03 140
+module clo-38d2313395b346bb clo-38d2313395b346bb.wasm sha256:3e32317b9c3c31c08bd85d04e60bba63a2dba2fdb4f5f6dc1ea4cd103ab210f5 1035 kind=1 cid=clo-38d2313395b346bb capc=0 argc=1 arity=65
+leaf clo-38d2313395b346bb 0 "cohost.adapter/upper-case"
+leaf clo-38d2313395b346bb 1 "lookup-value"
+leaf clo-38d2313395b346bb 2 "number?"
+leaf clo-38d2313395b346bb 3 "cohost.shim/RT-charCast"
+leaf clo-38d2313395b346bb 4 "str"
+leaf clo-38d2313395b346bb 5 "vs.core/rt-count-raw"
+leaf clo-38d2313395b346bb 6 "vs.core/char-count"
+leaf clo-38d2313395b346bb 7 "first"
+leaf clo-38d2313395b346bb 8 "cohost.shim/h-char-code"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

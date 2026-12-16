@@ -1,0 +1,14 @@
+vs-record 1
+name clo-960490008b15a0e8
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c0e54de4efe08bd918919ee1173eccb5d6ee6eda2a45ae3d74c251661af87def 663
+module clo-960490008b15a0e8 clo-960490008b15a0e8.wasm sha256:6a717af158f6ceacc5de8b411ca01c0cbe9d72371539c965e880a48574162959 798 kind=1 cid=clo-960490008b15a0e8 capc=3 argc=0 arity=67
+leaf clo-960490008b15a0e8 0 "cohost.core/cons"
+leaf clo-960490008b15a0e8 1 "lookup-value"
+leaf clo-960490008b15a0e8 2 "clo-5f03c24a6acc8734"
+leaf clo-960490008b15a0e8 3 "vs--closure"
+leaf clo-960490008b15a0e8 4 "cons"
+leaf clo-960490008b15a0e8 5 "seq-rest"
+leaf clo-960490008b15a0e8 6 "\x01vacohost.core/mapcat"
+layout value collection
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

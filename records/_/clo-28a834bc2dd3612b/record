@@ -1,0 +1,18 @@
+vs-record 1
+name clo-28a834bc2dd3612b
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2d08ae3145e22acfdc491454b99514cb3324529cfce101e7272db09373a36d70 587
+module clo-28a834bc2dd3612b clo-28a834bc2dd3612b.wasm sha256:e8d8578b4660dee57f550a50a027b70a5648ddb3b5c8402311864ec3c5080f31 1681 kind=1 cid=clo-28a834bc2dd3612b capc=2 argc=3 arity=69
+leaf clo-28a834bc2dd3612b 0 "vs.core/num-ge"
+leaf clo-28a834bc2dd3612b 1 "lookup-value"
+leaf clo-28a834bc2dd3612b 2 "vs.core/num-le"
+leaf clo-28a834bc2dd3612b 3 "cohost.adapter/sorted-comparator"
+leaf clo-28a834bc2dd3612b 4 "identity"
+leaf clo-28a834bc2dd3612b 5 "clo-7ac13e9c65cfccf4"
+leaf clo-28a834bc2dd3612b 6 "clo-c3e35e765d1b7ea1"
+leaf clo-28a834bc2dd3612b 7 "seq"
+leaf clo-28a834bc2dd3612b 8 "drop-while"
+leaf clo-28a834bc2dd3612b 9 "clo-609936fa8aa22e45"
+leaf clo-28a834bc2dd3612b 10 "rseq"
+layout value collection
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

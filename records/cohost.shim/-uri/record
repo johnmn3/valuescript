@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-uri
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f6097f3c9eff2e4472a05e05f68a6c4e9221a0165cc53ffe5f1b7589790a6b7c 212
-module value value.wasm sha256:70621264158abf245baae4d87c20d8c7cf33d0e0c68ec8d5113e5ff4650a9d68 809 kind=2
+module value value.wasm sha256:1c2b7fb7bd4b65cc76344d612c6f099e481d6d95464bc9136a4d39bfb603a47c 808 kind=2
 module meta meta.wasm sha256:514241db696c3d4bfc4933fe94334ccb9be710f0474f39191592aaf76a5b079c 481 kind=0
 leaf value 0 "cohost.shim/-uri"
 leaf value 1 "uri"
 leaf value 2 "\x02:cohost.http/request-builder"
 leaf value 3 "cohost.http/rb-uri"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "\x02:cohost.http/request"
 leaf value 6 "clo-70bc92858c0cdf1b"
 leaf value 7 "\x02:cohost.http/response"
@@ -19,4 +19,4 @@ leaf meta 0 "cohost.shim/-uri"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

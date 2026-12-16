@@ -2,15 +2,10 @@ vs-record 1
 name clo-bb5760d339b3a03f
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
-module clo-bb5760d339b3a03f clo-bb5760d339b3a03f.wasm sha256:d70fb6defcaecbf15ef89c9560172c7465ffac3b799672b5fabc7600b9eab63f 1128 kind=1 cid=clo-bb5760d339b3a03f capc=0 argc=1 arity=65
+module clo-bb5760d339b3a03f clo-bb5760d339b3a03f.wasm sha256:d400c333f6ea74330e2fbd30be37dc75bc266f332a66562207cc5d49633e4683 770 kind=1 cid=clo-bb5760d339b3a03f capc=0 argc=1 arity=65
 leaf clo-bb5760d339b3a03f 0 "cohost.shim/h-deref?"
 leaf clo-bb5760d339b3a03f 1 "lookup-value"
-leaf clo-bb5760d339b3a03f 2 "map?"
-leaf clo-bb5760d339b3a03f 3 "\x02:cohost.thread/future"
-leaf clo-bb5760d339b3a03f 4 "\x02:cohost/kind"
-leaf clo-bb5760d339b3a03f 5 "vs.core/rt-get-door"
-leaf clo-bb5760d339b3a03f 6 "vs.core/prog--get--2"
-leaf clo-bb5760d339b3a03f 7 "identical?"
-leaf clo-bb5760d339b3a03f 8 "\x02:cohost.thread/promise"
+leaf clo-bb5760d339b3a03f 2 "cohost.thread/future-value?"
+leaf clo-bb5760d339b3a03f 3 "cohost.thread/promise-value?"
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

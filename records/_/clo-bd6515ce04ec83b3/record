@@ -2,12 +2,7 @@ vs-record 1
 name clo-bd6515ce04ec83b3
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b364312aae1cd5be8c79bade7264b45e3a129bdaae9f01d64eac21acc8e4b8aa 435
-module clo-bd6515ce04ec83b3 clo-bd6515ce04ec83b3.wasm sha256:fe7c2105c29c0666c6eef59c14507019831772a3d36d8ce14518f4fb96a971a1 613 kind=1 cid=clo-bd6515ce04ec83b3 capc=0 argc=1 arity=65
-leaf clo-bd6515ce04ec83b3 0 "\x02:state"
-leaf clo-bd6515ce04ec83b3 1 "vs.core/rt-get-door"
-leaf clo-bd6515ce04ec83b3 2 "vs.core/prog--get--2"
-leaf clo-bd6515ce04ec83b3 3 "deref"
-leaf clo-bd6515ce04ec83b3 4 "\x02:closed?"
-leaf clo-bd6515ce04ec83b3 5 "boolean"
+module clo-bd6515ce04ec83b3 clo-bd6515ce04ec83b3.wasm sha256:55e95adae1b854de4d85120313d251bf4a5faac482d42b0f2434615082098cbd 453 kind=1 cid=clo-bd6515ce04ec83b3 capc=0 argc=1 arity=65
+leaf clo-bd6515ce04ec83b3 0 "cohost.io/socket-closed?"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

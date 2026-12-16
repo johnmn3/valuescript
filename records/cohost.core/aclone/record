@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/aclone
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:19717e7a183f64b76f32fd09394c2e1f5a3c5aed3e4d028f9061e11f1c8ce4cf 306
-module meta meta.wasm sha256:ff772e1f9f297e82cf02b28a0abf11fa68fa2666b31e16568ef1341a9dd69488 942 kind=0
+module meta meta.wasm sha256:435824f18c5524e7cb808eb0097740d11a16e6f89c3a1d21db69f165f8796f3b 942 kind=0
 module fn fn.wasm sha256:35de1e719c13bbc0ab62ee824834414442dedef315eab4334b0f151c4432c9a2 500 kind=1 arity=65
 leaf meta 0 "cohost.core/aclone"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a clone of the Java array. Works on arrays of known\x0a  types."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-5a04e3f84fc9a2bd"
+leaf meta 15 "clo-1dfcbf73abcb7672"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

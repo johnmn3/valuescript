@@ -3,7 +3,7 @@ name cohost.shim/layer-stream?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:91af735a07390940a4cf375015e378be56c7ea59b95153dbe76e7746eb693374 78
 module meta meta.wasm sha256:0490ba34c2f050dc55b0ab6daa461a8761f320fb5a11512ac3d5956a32210e13 802 kind=0
-module fn fn.wasm sha256:0b7c091a1819182aef6f886c9675ffac77539af41d2894ff66f7ed9eaf8ebd74 4136 kind=1 arity=65
+module fn fn.wasm sha256:1cdc091298f599fc4b5ac61a1f6c9109045e2572de9809bd3409906f3082a713 586 kind=1 arity=65
 leaf meta 0 "cohost.shim/layer-stream?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,30 +20,7 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.io/reader-kinds"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/prog-h-vs-type"
-leaf fn 3 "cohost.io/FileValue"
-leaf fn 4 "vs.core/prog-h-type-key"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "\x02:cohost.io/file"
-leaf fn 7 "cohost.io/InputStreamValue"
-leaf fn 8 "cohost.io/BufferedInputStreamValue"
-leaf fn 9 "cohost.io/OutputStreamValue"
-leaf fn 10 "cohost.io/BufferedOutputStreamValue"
-leaf fn 11 "cohost.io/ReaderValue"
-leaf fn 12 "cohost.io/BufferedReaderValue"
-leaf fn 13 "cohost.io/WriterValue"
-leaf fn 14 "cohost.io/BufferedWriterValue"
-leaf fn 15 "cohost.io/ServerSocketValue"
-leaf fn 16 "cohost.io/SocketValue"
-leaf fn 17 "\x02:cohost/kind"
-leaf fn 18 "vs.core/rt-get-door"
-leaf fn 19 "vs.core/prog--get--2"
-leaf fn 20 "\x02:kind"
-leaf fn 21 "contains?"
-leaf fn 22 "cohost.io/input-stream-kinds"
-inline cohost.io/input-stream-value?
-inline cohost.io/reader-value?
+leaf fn 0 "cohost.io/reader-value?"
+leaf fn 1 "cohost.io/input-stream-value?"
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

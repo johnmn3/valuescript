@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.hosts.vs/shim-member
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:dfe47bdd9f0a9eec1a2c48bab5efef7ad85530624ce265bf75fd25df4b8a70d8 689
+span sha256:386c8469578dd76265c77d8d18ac0a7605e1c89a07703d0f88b110f2fd044b8c 595
 module meta meta.wasm sha256:7779f462b56ec1e419a4ee34d079a98d94f08f0b0543d0680d7047b8135ef0d4 836 kind=0
-module fn fn.wasm sha256:e0b05fcbba0bfab00f78daa23df172ae77b9eed99b2efee215ae3b9bdea9d24c 1708 kind=1 arity=67
+module fn fn.wasm sha256:219e85db952530097149a624a96d0f370602ae96e47e457b7aab2b5385ebc50d 1209 kind=1 arity=67
 leaf meta 0 "cohost.hosts.vs/shim-member"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,22 +31,12 @@ leaf fn 5 "vs.core/char-starts-with?"
 leaf fn 6 "cohost.hosts.vs/shim-members"
 leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
-leaf fn 9 "contains?"
-leaf fn 10 "\x01cohost.shim"
-leaf fn 11 "-"
-leaf fn 12 "vs.core/rt-str2-door"
-leaf fn 13 "vs.core/prog--str--2"
-leaf fn 14 "symbol"
-leaf fn 15 "cohost.adapter/interned-var"
-leaf fn 16 "some?"
-leaf fn 17 "cohost.adapter/var-root"
-leaf fn 18 "vs.core/rt-win-open"
-leaf fn 19 "vs.core/rt-win-q1"
-leaf fn 20 "vs.core/rt-win-q2"
-leaf fn 21 "assoc"
-leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 23 "fn?"
-leaf fn 24 "apply"
-leaf fn 25 "\x02:vs-no-field"
+leaf fn 9 "-"
+leaf fn 10 "vs.core/rt-str2-door"
+leaf fn 11 "vs.core/prog--str--2"
+leaf fn 12 "symbol"
+leaf fn 13 "fn?"
+leaf fn 14 "apply"
+leaf fn 15 "\x02:vs-no-field"
 layout value collection
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

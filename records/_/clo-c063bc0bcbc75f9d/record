@@ -2,8 +2,16 @@ vs-record 1
 name clo-c063bc0bcbc75f9d
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:07baee1783fca584d4c5633d4d9085c211f8828ff7e3e9535d4db3c1fffc26b6 351
-module clo-c063bc0bcbc75f9d clo-c063bc0bcbc75f9d.wasm sha256:5ffc7c51b96f90fb31e4ac942f7e85fe8f813697d5a89404ad6b8436a91deabb 508 kind=1 cid=clo-c063bc0bcbc75f9d capc=1 argc=0 arity=65
+module clo-c063bc0bcbc75f9d clo-c063bc0bcbc75f9d.wasm sha256:2a6efab22aeeaca2fbc2080277cbd1cc3b81285ec673bd38ae1dd0398e79b872 1053 kind=1 cid=clo-c063bc0bcbc75f9d capc=1 argc=0 arity=65
 leaf clo-c063bc0bcbc75f9d 0 "\x01*in*"
-leaf clo-c063bc0bcbc75f9d 1 "cohost.shim/core-var-value"
+leaf clo-c063bc0bcbc75f9d 1 "\x01*out*"
+leaf clo-c063bc0bcbc75f9d 2 "\x01*err*"
+leaf clo-c063bc0bcbc75f9d 3 "vs.core/rt-vec-lit"
+leaf clo-c063bc0bcbc75f9d 4 "vs.core/rt-setof-own"
+leaf clo-c063bc0bcbc75f9d 5 "contains?"
+leaf clo-c063bc0bcbc75f9d 6 "\x01cohost.core"
+leaf clo-c063bc0bcbc75f9d 7 "cohost.adapter/interned-var"
+leaf clo-c063bc0bcbc75f9d 8 "cohost.adapter/resolve-core"
+leaf clo-c063bc0bcbc75f9d 9 "cohost.adapter/var-root"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.shim/sql-setter
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:383f0572694f8e82c012692bfd66b37ff9234e078a9a69ace26ac584afa353bc 77
 module meta meta.wasm sha256:faf7e770e6713b3bad14f33de4ba7ec273cd1b39fb3cc81e215953bc06775790 796 kind=0
-module fn fn.wasm sha256:5eda0185fa6e47dd052fbd827c6a0bd4cf70326b74704b0d4779a4c0f0a9dcff 570 kind=1 arity=65
+module fn fn.wasm sha256:49761c65fcc7129611ac0e290d999742593757d224f037e2e98c6c2167224e97 569 kind=1 arity=65
 leaf meta 0 "cohost.shim/sql-setter"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,8 +22,8 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cohost.sql/statement"
 leaf fn 1 "cohost.sql/set-param!"
-leaf fn 2 "make-fn-value"
+leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/rt-kvmap-own"
 leaf fn 4 "cohost.shim/http-member"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

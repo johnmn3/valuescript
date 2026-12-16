@@ -3,7 +3,7 @@ name cohost.shim/String-format
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c2975446ed7b0a9e4577cd0e5f055e00834375beffa068506dc2fe978cea557f 236
 module meta meta.wasm sha256:3a7bb1537eb6dfc1a3e20e529c284fbbca9b14698a1976a359248b49ee249c7f 493 kind=0
-module fn fn.wasm sha256:4b2f1fba4bb218ce8e0931aac1109ca45339a476aeeeb7691845666eb366fcf9 1159 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:13521854a1ca08e61293e53b48880e351a741f4545125f92b545e1b60eaa2502 1042 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.shim/String-format"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -13,13 +13,8 @@ leaf fn 2 "cohost.shim/arr?"
 leaf fn 3 "lookup-value"
 leaf fn 4 "first"
 leaf fn 5 "seq"
-leaf fn 6 "cohost.adapter/installed"
-leaf fn 7 "deref"
-leaf fn 8 "\x02:format"
-leaf fn 9 "vs.core/rt-get-door"
-leaf fn 10 "vs.core/prog--get--2"
-leaf fn 11 "apply"
-leaf fn 12 "cohost.shim/jformat"
-inline cohost.adapter/format-fn
+leaf fn 6 "cohost.adapter/format-fn"
+leaf fn 7 "apply"
+leaf fn 8 "cohost.shim/jformat"
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

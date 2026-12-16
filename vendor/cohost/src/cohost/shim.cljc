@@ -5144,3 +5144,96 @@
   "The unqualified names of every public var in this namespace."
   #?(:cljs (cohost.shim-names/public-names)
      :default (set (keys (ns-publics 'cohost.shim)))))
+
+;; every instance method -m above, by its symbol (a key that names no Var reach, as a string "resolve" read to
+;; release-check-caps), handed to the host (host/shim-members!): a host whose loader links a
+;; namespace's definitions by what names them (ValueScript's session) has linked only the methods some linked code
+;; names, so a method a program reaches by its name at run time -- (.m x) through the host's reflector, on an object the
+;; shim made -- is reached here, where this table names every one. MEASURED before (K6, scratchpad rec29):
+;; (.lookingAt (re-matcher #"ab" seg)) in a program that does not require cohost.shim threw the name
+;; cohost.shim/-lookingAt, whose Var was found by name but whose definition no linked code named
+(def members
+  {'-getScheme -getScheme '-getProtocol -getProtocol '-getHost -getHost '-getDefaultPort -getDefaultPort
+   '-getPath -getPath '-getRawPath -getRawPath '-getQuery -getQuery '-getRawQuery -getRawQuery
+   '-getFragment -getFragment '-getRef -getRef '-getFile -getFile '-getAuthority -getAuthority
+   '-getUserInfo -getUserInfo '-isAbsolute -isAbsolute '-toURL -toURL '-toURI -toURI '-toExternalForm -toExternalForm
+   '-resolve -resolve '-openConnection -openConnection '-openStream -openStream '-send -send '-sendAsync -sendAsync
+   '-thenApply -thenApply '-thenAccept -thenAccept '-build -build '-followRedirects -followRedirects
+   '-connectTimeout -connectTimeout '-uri -uri '-GET -GET '-DELETE -DELETE '-POST -POST '-PUT -PUT '-method -method
+   '-header -header '-setHeader -setHeader '-timeout -timeout '-statusCode -statusCode '-body -body '-request -request
+   '-headers -headers '-firstValue -firstValue '-allValues -allValues '-map -map '-isPresent -isPresent
+   '-orElse -orElse '-exists -exists '-isFile -isFile '-isDirectory -isDirectory '-getParent -getParent
+   '-getParentFile -getParentFile '-getAbsolutePath -getAbsolutePath '-getCanonicalPath -getCanonicalPath
+   '-delete -delete '-mkdirs -mkdirs '-mkdir -mkdir '-createNewFile -createNewFile '-renameTo -renameTo
+   '-lastModified -lastModified '-list -list '-listFiles -listFiles '-unread -unread '-available -available
+   '-getResource -getResource '-getResourceAsStream -getResourceAsStream '-toByteArray -toByteArray '-skip -skip
+   '-readLine -readLine '-read -read '-write -write '-setRequestMethod -setRequestMethod
+   '-getRequestMethod -getRequestMethod '-setRequestProperty -setRequestProperty
+   '-addRequestProperty -addRequestProperty '-getRequestProperty -getRequestProperty '-setDoOutput -setDoOutput
+   '-setConnectTimeout -setConnectTimeout '-setReadTimeout -setReadTimeout
+   '-setInstanceFollowRedirects -setInstanceFollowRedirects '-setUseCaches -setUseCaches '-connect -connect
+   '-disconnect -disconnect '-getResponseCode -getResponseCode '-getResponseMessage -getResponseMessage
+   '-getInputStream -getInputStream '-getOutputStream -getOutputStream '-accept -accept '-getLocalPort -getLocalPort
+   '-getPort -getPort '-isClosed -isClosed '-getErrorStream -getErrorStream '-getHeaderField -getHeaderField
+   '-getHeaderFields -getHeaderFields '-getContentType -getContentType '-getContentLength -getContentLength
+   '-getURL -getURL '-prepareStatement -prepareStatement '-createStatement -createStatement
+   '-setAutoCommit -setAutoCommit '-getAutoCommit -getAutoCommit '-commit -commit '-rollback -rollback
+   '-setReadOnly -setReadOnly '-isReadOnly -isReadOnly '-getMetaData -getMetaData
+   '-getDatabaseProductName -getDatabaseProductName '-getConnection -getConnection '-setObject -setObject
+   '-setString -setString '-setLong -setLong '-setInt -setInt '-setShort -setShort '-setDouble -setDouble
+   '-setFloat -setFloat '-setBoolean -setBoolean '-setBigDecimal -setBigDecimal '-setBytes -setBytes
+   '-setNull -setNull '-clearParameters -clearParameters '-executeQuery -executeQuery '-executeUpdate -executeUpdate
+   '-executeLargeUpdate -executeLargeUpdate '-getResultSet -getResultSet '-getUpdateCount -getUpdateCount
+   '-getLargeUpdateCount -getLargeUpdateCount '-getMoreResults -getMoreResults '-getGeneratedKeys -getGeneratedKeys
+   '-addBatch -addBatch '-executeBatch -executeBatch '-executeLargeBatch -executeLargeBatch '-getObject -getObject
+   '-getLong -getLong '-getInt -getInt '-getDouble -getDouble '-getBoolean -getBoolean '-wasNull -wasNull
+   '-findColumn -findColumn '-getRow -getRow '-getStatement -getStatement '-getColumnCount -getColumnCount
+   '-getColumnLabel -getColumnLabel '-getColumnName -getColumnName '-getTableName -getTableName
+   '-getColumnType -getColumnType '-getColumnTypeName -getColumnTypeName '-isNaN -isNaN '-getTime -getTime
+   '-getTimeInMillis -getTimeInMillis '-setTimeZone -setTimeZone '-setNanos -setNanos '-getNanos -getNanos
+   '-format -format '-first -first '-next -next '-hasNext -hasNext '-more -more '-seq -seq '-cons -cons '-count -count
+   '-length -length '-getBytes -getBytes '-reverse -reverse '-toUpperCase -toUpperCase '-toLowerCase -toLowerCase
+   '-charValue -charValue '-matcher -matcher '-pattern -pattern '-find -find '-group -group '-groupCount -groupCount
+   '-start -start '-end -end '-lookingAt -lookingAt '-matches -matches '-appendReplacement -appendReplacement
+   '-appendTail -appendTail '-replaceAll -replaceAll '-replaceFirst -replaceFirst '-split -split '-replace -replace
+   '-size -size '-clear -clear '-toArray -toArray '-compare -compare '-comparator -comparator '-entryKey -entryKey
+   '-seqFrom -seqFrom '-concat -concat '-nth -nth '-get -get '-set -set '-alter -alter '-commute -commute
+   '-touch -touch '-setMaxHistory -setMaxHistory '-setMinHistory -setMinHistory '-getHistoryCount -getHistoryCount
+   '-getMinHistory -getMinHistory '-getMaxHistory -getMaxHistory '-assoc -assoc '-assocN -assocN '-without -without
+   '-disjoin -disjoin '-valAt -valAt '-entryAt -entryAt '-containsKey -containsKey '-peek -peek '-pop -pop
+   '-meta -meta '-withMeta -withMeta '-alterMeta -alterMeta '-resetMeta -resetMeta '-setMeta -setMeta '-deref -deref
+   '-join -join '-isAlive -isAlive '-interrupt -interrupt '-setDaemon -setDaemon
+   '-getContextClassLoader -getContextClassLoader '-setContextClassLoader -setContextClassLoader
+   '-atLineStart -atLineStart '-lock -lock '-unlock -unlock '-tryLock -tryLock '-isLocked -isLocked
+   '-isHeldByCurrentThread -isHeldByCurrentThread '-cancel -cancel '-countDown -countDown '-await -await
+   '-getCount -getCount '-submit -submit '-execute -execute '-shutdown -shutdown '-invoke -invoke '-applyTo -applyTo
+   '-reduce -reduce '-kvreduce -kvreduce '-equiv -equiv '-equals -equals '-hashCode -hashCode '-hasheq -hasheq
+   '-toString -toString '-compareTo -compareTo '-isEmpty -isEmpty '-empty -empty '-rseq -rseq '-iterator -iterator
+   '-drop -drop '-persistent -persistent '-asTransient -asTransient '-conj -conj '-add -add '-chunk -chunk
+   '-chunkedFirst -chunkedFirst '-chunkedMore -chunkedMore '-chunkedNext -chunkedNext '-getName -getName
+   '-getNamespace -getNamespace '-getSimpleName -getSimpleName '-sym -sym '-ns -ns '-name -name
+   '-getMappings -getMappings '-getAliases -getAliases '-addAlias -addAlias '-removeAlias -removeAlias
+   '-intern -intern '-unmap -unmap '-refer -refer '-importClass -importClass '-findInternedVar -findInternedVar
+   '-getMapping -getMapping '-isMacro -isMacro '-isPublic -isPublic '-getTag -getTag '-fn -fn '-setMacro -setMacro
+   '-isDynamic -isDynamic '-setDynamic -setDynamic '-isBound -isBound '-hasRoot -hasRoot '-getRawRoot -getRawRoot
+   '-getThreadBinding -getThreadBinding '-bindRoot -bindRoot '-alterRoot -alterRoot '-toSymbol -toSymbol '-swap -swap
+   '-reset -reset '-swapVals -swapVals '-resetVals -resetVals '-compareAndSet -compareAndSet '-addWatch -addWatch
+   '-removeWatch -removeWatch '-getWatches -getWatches '-setValidator -setValidator '-getValidator -getValidator
+   '-isRealized -isRealized '-getMessage -getMessage '-getCause -getCause '-getData -getData
+   '-getStackTrace -getStackTrace '-setStackTrace -setStackTrace '-getClassName -getClassName
+   '-getMethodName -getMethodName '-getFileName -getFileName '-getLineNumber -getLineNumber
+   '-setLineNumber -setLineNumber '-captureString -captureString '-getString -getString
+   '-fillInStackTrace -fillInStackTrace '-printStackTrace -printStackTrace '-getClass -getClass
+   '-isInstance -isInstance '-cast -cast '-isAssignableFrom -isAssignableFrom '-isArray -isArray
+   '-isInterface -isInterface '-getComponentType -getComponentType '-getSuperclass -getSuperclass
+   '-getInterfaces -getInterfaces '-getKey -getKey '-getValue -getValue '-substring -substring
+   '-subSequence -subSequence '-charAt -charAt '-indexOf -indexOf '-lastIndexOf -lastIndexOf '-startsWith -startsWith
+   '-endsWith -endsWith '-contains -contains '-trim -trim '-strip -strip '-stripLeading -stripLeading
+   '-stripTrailing -stripTrailing '-isBlank -isBlank '-equalsIgnoreCase -equalsIgnoreCase
+   '-compareToIgnoreCase -compareToIgnoreCase '-repeat -repeat '-codePointAt -codePointAt '-toCharArray -toCharArray
+   '-append -append '-close -close '-flush -flush '-numerator -numerator '-denominator -denominator
+   '-bigIntegerValue -bigIntegerValue '-toBigInteger -toBigInteger '-doubleValue -doubleValue '-longValue -longValue
+   '-intValue -intValue '-floatValue -floatValue '-getMethodTable -getMethodTable '-getPreferTable -getPreferTable
+   '-addMethod -addMethod '-removeMethod -removeMethod '-preferMethod -preferMethod '-getMethod -getMethod
+   '-isDone -isDone '-isCancelled -isCancelled})
+(host/shim-members! members)

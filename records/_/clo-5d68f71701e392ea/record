@@ -1,11 +1,11 @@
 vs-record 1
 name clo-5d68f71701e392ea
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+span sha256:4ab2179a038c735eefda15f49d0682925a6a170d81effe469327a3f492890ea8 12059
 module clo-5d68f71701e392ea clo-5d68f71701e392ea.wasm sha256:68c52af7a22564c61112d4dbb908dea9b1d7e7290b327024b375dc61605301f8 739 kind=1 cid=clo-5d68f71701e392ea capc=0 argc=3 arity=67
 leaf clo-5d68f71701e392ea 0 "ex-info"
 leaf clo-5d68f71701e392ea 1 "lookup-value"
 leaf clo-5d68f71701e392ea 2 "vs.core/rt-vec-lit"
 leaf clo-5d68f71701e392ea 3 "apply"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

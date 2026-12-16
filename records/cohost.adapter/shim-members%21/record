@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.adapter/shim-members!
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:c06e7774f748423e1ee0f25eb2d21b750cc14f77104b55aceb4817dc5b764503 163
+module meta meta.wasm sha256:31a7bdc4543d9aa13c02dae44c0d6bdf842ab339f3d325af614273a41138ea52 875 kind=0
+module fn fn.wasm sha256:c22de0a04fafffb6ca73b34c3c4e05efef52f0d05b16c327010b1a447cdc7857 741 kind=1 arity=65
+leaf meta 0 "cohost.adapter/shim-members!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shim-members!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Hands the host the shim's instance methods by name (optional :shim-members!)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:shim-members!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

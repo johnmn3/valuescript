@@ -3,7 +3,7 @@ name cohost.shim/jstatic
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fe869c529574dcd65aa3739382b0b1f24907a7056772f1ee98a05e7cdf903ffa 59
 module meta meta.wasm sha256:853b8957e44527653172f5179219a409ba67aa13abf3971950f5f625059efeb7 806 kind=0
-module fn fn.wasm sha256:a79ca1b72a5efff216f43cd330ae9b523b9645b737a1f4306dd8c964725b3e28 715 kind=1 arity=66
+module fn fn.wasm sha256:2486a88217b8bdfa391c9316703115a0a3681e722e6d31dce5a358a65325094c 578 kind=1 arity=66
 leaf meta 0 "cohost.shim/jstatic"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,13 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.adapter/installed"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "vs.core/rt-kvmap-own"
-leaf fn 4 "\x02:java-statics"
-leaf fn 5 "vs.core/rt-get-door"
-leaf fn 6 "vs.core/prog--get--3"
-inline cohost.adapter/java-statics
+leaf fn 0 "cohost.adapter/java-statics"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--3"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

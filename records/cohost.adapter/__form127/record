@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form127
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:b0b7debdd4b1e18e00b5fec2d7a3a5f788f45a1c9b5b06c9681cf0ea4a69297e 46
+module meta meta.wasm sha256:e3e207fcfb5946bcc046a74ec7571277e740c4f17476a844735c4f3025a43d3a 483 kind=0
+leaf meta 0 "cohost.adapter/spit-file"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

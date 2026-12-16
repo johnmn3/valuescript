@@ -2,11 +2,8 @@ vs-record 1
 name clo-96cecf4cffd94b1c
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3c054bf5272ada184e85b4eebddeeb641941cb7d7c49e8e85c0161e2c092e653 143
-module clo-96cecf4cffd94b1c clo-96cecf4cffd94b1c.wasm sha256:3787077e9ac843deed7db9e6e86eb5c178a69f2caa267f7f1d8581dfc70789d8 504 kind=1 cid=clo-96cecf4cffd94b1c capc=0 argc=0 arity=64
-leaf clo-96cecf4cffd94b1c 0 "\x02:cohost/kind"
-leaf clo-96cecf4cffd94b1c 1 "\x02:cohost.http/handler"
-leaf clo-96cecf4cffd94b1c 2 "\x02:as"
-leaf clo-96cecf4cffd94b1c 3 "\x02:bytes"
-leaf clo-96cecf4cffd94b1c 4 "vs.core/rt-kvmap-own"
+module clo-96cecf4cffd94b1c clo-96cecf4cffd94b1c.wasm sha256:01f2a0c64c13370bb07ca50828cd2ec49b170ad88faf8461a667553d2ca8cae8 444 kind=1 cid=clo-96cecf4cffd94b1c capc=0 argc=0 arity=64
+leaf clo-96cecf4cffd94b1c 0 "\x02:bytes"
+leaf clo-96cecf4cffd94b1c 1 "cohost.http/handler-of"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a1f37ca9908381b2
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+span sha256:4ab2179a038c735eefda15f49d0682925a6a170d81effe469327a3f492890ea8 12059
 module clo-a1f37ca9908381b2 clo-a1f37ca9908381b2.wasm sha256:981ac48e077acdc9671e2271bd9e91f838edcd7d6aa734634302a66844ff8166 596 kind=1 cid=clo-a1f37ca9908381b2 capc=0 argc=1 arity=65
 leaf clo-a1f37ca9908381b2 0 "number?"
 leaf clo-a1f37ca9908381b2 1 "vs.core/num-not-equals"

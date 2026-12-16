@@ -3,29 +3,12 @@ name cohost.shim/PersistentVector-create
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b3f40b9452aa1165b96ec7e7ab9185f986778eac2660881d5ac37b3f00fc6a3e 101
 module meta meta.wasm sha256:3ef57afcbdaa038c2c58f830eead400103459b2486a4f620bf83e844ca50f2be 503 kind=0
-module fn fn.wasm sha256:8eb770382226cfa0a3064d72e90aacd1b78553ba5a7ffc93f560f27fc7e3ea37 1228 kind=1 arity=65
+module fn fn.wasm sha256:9af8bd618ca08f6e9d0c8c37d50d09d6a9ccd0e3f44d87ae86991dc965bc9d1a 586 kind=1 arity=65
 leaf meta 0 "cohost.shim/PersistentVector-create"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "\x02:on"
-leaf fn 1 "cohost.memory/fill-state"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "identical?"
-leaf fn 5 "cohost.memory/hosting"
-leaf fn 6 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
-leaf fn 7 "\x02:type"
-leaf fn 8 "\x02:cohost.memory/no-hosting"
-leaf fn 9 "\x02:op"
-leaf fn 10 "\x02:constructors"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "ex-info"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.core/rt-get-door"
-leaf fn 15 "vs.core/prog--get--2"
-leaf fn 16 "\x02:vector"
-leaf fn 17 "vec"
-inline cohost.memory/fill-on?
-inline cohost.memory/make-vector
+leaf fn 0 "cohost.memory/fill-on?"
+leaf fn 1 "cohost.memory/make-vector"
+leaf fn 2 "vec"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

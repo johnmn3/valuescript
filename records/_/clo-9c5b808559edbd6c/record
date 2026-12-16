@@ -1,0 +1,19 @@
+vs-record 1
+name clo-9c5b808559edbd6c
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b341f99d0268b0030124cb2880502c15ea238335f1efbb95b86fcc2e779bd244 477
+module clo-9c5b808559edbd6c clo-9c5b808559edbd6c.wasm sha256:2a463d46e90887cc849a7dd1c39648f7c92837234bbdeeaa38dcd3258476f556 1157 kind=1 cid=clo-9c5b808559edbd6c capc=1 argc=0 arity=65
+leaf clo-9c5b808559edbd6c 0 "cohost.shim/live-locals"
+leaf clo-9c5b808559edbd6c 1 "lookup-value"
+leaf clo-9c5b808559edbd6c 2 "deref"
+leaf clo-9c5b808559edbd6c 3 "vs.core/num-pos?"
+leaf clo-9c5b808559edbd6c 4 "clo-f897a862da5a0a4d"
+leaf clo-9c5b808559edbd6c 5 "cohost.shim/locals-ns"
+leaf clo-9c5b808559edbd6c 6 "cohost.adapter/ns-interns-map"
+leaf clo-9c5b808559edbd6c 7 "seq"
+leaf clo-9c5b808559edbd6c 8 "reduce"
+leaf clo-9c5b808559edbd6c 9 "vs.core/rt-reset-door"
+leaf clo-9c5b808559edbd6c 10 "vs.core/rt-same?"
+leaf clo-9c5b808559edbd6c 11 "vs.core/prog--reset!--2"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

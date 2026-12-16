@@ -3,7 +3,7 @@ name cohost.shim/atom-fill?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9f2f6b649986e6b9cb8bf6ecce087377fdb1f01f81b2b749bc3e3bce35e06a12 210
 module meta meta.wasm sha256:4a4ff4e53a6070d0500ea9b7e43de28e8872257520080f521be357c60a19a1e2 941 kind=0
-module fn fn.wasm sha256:74809fbd7aee91dfe0f9de9131de5ed4d135b32bce8014eae88b9dc25592a71b 624 kind=1 arity=64
+module fn fn.wasm sha256:07a59b7d737b7cbe6e78852e2a7c75fee7ffa6b77ccd3fe1f0da173659de3e43 556 kind=1 arity=64
 leaf meta 0 "cohost.shim/atom-fill?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,13 +21,7 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.atom/fill-flag"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "boolean"
-leaf fn 4 "cohost.atom/factory"
-leaf fn 5 "some?"
-inline cohost.atom/available?
-inline cohost.atom/fill-active?
+leaf fn 0 "cohost.atom/fill-active?"
+leaf fn 1 "cohost.atom/available?"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

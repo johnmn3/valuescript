@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/num
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7f32628ee1cb8d8f3522fc2d97201f47234473df2889c29a700e2f3d98894046 239
-module meta meta.wasm sha256:1cda1ddac5cfa9c9d96911ded3a2bc1ffcdf6a66a6c2b355ccfac5f5d9017f87 880 kind=0
+module meta meta.wasm sha256:fef131a965d7d7089c343c970ff652644cc3fc7a171ed821ef846513af9923f1 880 kind=0
 module fn fn.wasm sha256:0bd5a9beff076b4a227c2aeda16cf742919bf14d9be7723513d459199c8e1e99 2702 kind=1 arity=65
 leaf meta 0 "cohost.core/num"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to Number"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-5e4a91218cbdde00"
+leaf meta 15 "clo-2809419e8d25fb95"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

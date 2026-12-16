@@ -2,16 +2,16 @@ vs-record 1
 name cohost.shim/-thenApply
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5ace5019983e02a5c43c47137bee7f33f01da07a06a290059131b36b74da6af1 59
-module value value.wasm sha256:4e2109eb355157d637bab152e00eee4ab83aede66edab20f037456e4e1a3d369 560 kind=2
+module value value.wasm sha256:1672e4a545272f313fa20e7035c61d1fc499ded9ba8701c81c595a95fe2b16c6 559 kind=2
 module meta meta.wasm sha256:96bc406e8602095423a703671ed9fb04cda474cb58a93fd3155bd1223a536871 487 kind=0
 leaf value 0 "cohost.shim/-thenApply"
 leaf value 1 "thenApply"
 leaf value 2 "cohost.http/then-apply"
-leaf value 3 "make-fn-value"
+leaf value 3 "lookup-value"
 leaf value 4 "cohost.shim/async-member"
 leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-thenApply"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

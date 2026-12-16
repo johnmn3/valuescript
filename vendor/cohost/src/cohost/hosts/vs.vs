@@ -33,21 +33,16 @@
 (defn- user-member? [x nm]
   (some? (interop/-own-method (interop/class-name-of x) nm)))
 ;; K6: vs.interop's reflector, for an object the shim made (a :vs-type in cohost's own namespaces: its Matcher, SB,
-;; Iter …) and a member its class does not register: the shim's -<member>, resolved once a name. Code outside
+;; Iter …) and a member its class does not register: the shim's -<member>, from the shim's own table. Code outside
 ;; cohost.core calls (.lookingAt m) through that reflector, not through the shim's dot$ dispatchers.
 (def ^:private shim-members (atom {}))
 (defn- shim-member [obj nm args]
   (let [t (get obj :vs-type)]
     (if (and (string? t) (string/starts-with? t "cohost."))
-      (let [c @shim-members
-            f (if (contains? c nm)
-                (get c nm)
-                ;; through the adapter's own interned-var capability: this record names no dynamic Var reach
-                ;; (release-check-caps refused one that named ns-resolve)
-                (let [v (adapter/interned-var 'cohost.shim (symbol (str "-" nm)))
-                      f (when (some? v) (adapter/var-root v))]
-                  (swap! shim-members assoc nm f)
-                  f))]
+      ;; the shim's own table of its methods, by -<nm> (cohost.shim/members, handed over as the shim loads). A
+      ;; lookup of -<nm> by name found its Var but not always its definition: VS's session links what linked code
+      ;; names, and only the reflector named it (MEASURED before, K6 rec29: cohost.shim/-lookingAt thrown by name)
+      (let [f (get @shim-members (symbol (str "-" nm)))]
         (if (fn? f) (apply f obj args) :vs-no-field))
       :vs-no-field)))
 (vs.core/rt-var-set! " vs-shim-member" shim-member)
@@ -388,6 +383,7 @@
    :user-type? user-inst?
    :invoke-member (fn [x nm args absent]
                     (if (user-member? x nm) (interop/invoke* x nm (vec args)) absent))
+   :shim-members! (fn [m] (reset! shim-members m))
    :host-instance? (fn [token x] (and (user-inst? x) (interop/instance-of? (str token) x)))
    ;; a VS class value — `(resolve 'Byte)`, `Long` — is the host's java.lang.Class: the shim's class? (class-token?) knows
    ;; only the tokens, so its instance? asks the host here (adapter host-instance?). MEASURED before (usermanager's

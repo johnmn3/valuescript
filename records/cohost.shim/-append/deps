@@ -11,7 +11,6 @@ nil?
 str
 vs.core/prog--get--2
 vs.core/prog-h-def-var!
-vs.core/rt-drop-own
 vs.core/rt-get-door
 vs.core/rt-same?
 vs.core/rt-text-subs3

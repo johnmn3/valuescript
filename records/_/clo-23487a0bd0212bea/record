@@ -1,0 +1,20 @@
+vs-record 1
+name clo-23487a0bd0212bea
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8d22e9487b207c4f6bea7cd5a885eb604914a86c8baf3c3ea4229c74c93c31f9 2909
+module clo-23487a0bd0212bea clo-23487a0bd0212bea.wasm sha256:d0a96509894bb384774bc7ced6f75d9d9c8e20fba9197684439a5a0c80c33697 1116 kind=1 cid=clo-23487a0bd0212bea capc=1 argc=1 arity=66
+leaf clo-23487a0bd0212bea 0 "str"
+leaf clo-23487a0bd0212bea 1 "symbol"
+leaf clo-23487a0bd0212bea 2 "vs.core/rt-get-door"
+leaf clo-23487a0bd0212bea 3 "vs.core/prog--get--2"
+leaf clo-23487a0bd0212bea 4 "cohost.adapter/var-root"
+leaf clo-23487a0bd0212bea 5 "fn?"
+leaf clo-23487a0bd0212bea 6 "dot$"
+leaf clo-23487a0bd0212bea 7 "vs.core/rt-text-subs2"
+leaf clo-23487a0bd0212bea 8 "vs.core/rt-str2-door"
+leaf clo-23487a0bd0212bea 9 "vs.core/prog--str--2"
+leaf clo-23487a0bd0212bea 10 "cohost.shim/dot"
+leaf clo-23487a0bd0212bea 11 "\x01cohost.shim"
+leaf clo-23487a0bd0212bea 12 "cohost.adapter/intern!"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

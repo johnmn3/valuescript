@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/>=
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:dc611ee3cfe1a47a31b582cc77818047af021fced24074751019f5eba9348cd5 475
-module meta meta.wasm sha256:50432569bb98ea009c138d9cbdeed7dd699879b6ea5335e428fa1796dde5cbd3 995 kind=0
+module meta meta.wasm sha256:47aa9197da5883d11d46027a752a294e6ed11fe999ef68712b6ed1b0a07f62cd 995 kind=0
 module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:93d93f86e9a461378087ecb36f369e94c60683c12822f0b4cc8e62806d570e26 531 kind=1 arity=66
 leaf meta 0 "cohost.core/>="
@@ -23,7 +23,7 @@ leaf meta 14 "list"
 leaf meta 15 "\x02:doc"
 leaf meta 16 "Returns non-nil if nums are in monotonically non-increasing order,\x0a  otherwise false."
 leaf meta 17 "\x02:inline"
-leaf meta 18 "clo-d73f9afdbb857a0e"
+leaf meta 18 "clo-ca5d041a7cd44e7b"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
 leaf meta 21 "merge"

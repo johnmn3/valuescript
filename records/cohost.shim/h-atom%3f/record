@@ -3,7 +3,7 @@ name cohost.shim/h-atom?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f94bc62dd9f991f0bc43eee906658192a9a8ada9aa7f8ce937404a7c99f20afa 210
 module meta meta.wasm sha256:752f2bbe9f707d79a9a19b441805c1b7c9c32b8c2c064f75785fd68ed2846d7b 689 kind=0
-module fn fn.wasm sha256:953e62d858c3c36b7aa1d51bbc886284bacc3e60e81f3db3f484dad713039ff4 868 kind=1 arity=65
+module fn fn.wasm sha256:780a77121c72fc48120a88cc868f0702dbb9715e135de6e08e9bb977be704549 633 kind=1 arity=65
 leaf meta 0 "cohost.shim/h-atom?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,14 +16,8 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.atom/atom"
-leaf fn 2 "\x02:cohost/kind"
-leaf fn 3 "vs.core/rt-get-door"
-leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "identical?"
-leaf fn 6 "cohost.shim/host-atom?"
-leaf fn 7 "lookup-value"
-inline cohost.atom/atom-value?
+leaf fn 0 "cohost.atom/atom-value?"
+leaf fn 1 "cohost.shim/host-atom?"
+leaf fn 2 "lookup-value"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

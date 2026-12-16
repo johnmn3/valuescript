@@ -1,10 +1,10 @@
 vs-record 1
 name cohost.adapter/__form224
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:c6d4b0f9ac77a869345fcafc268ad1bbf45914e29512979b15c6408db227d7dd 35
-module meta meta.wasm sha256:eb1d26b93f3e7a8e11f3a36cf842fb5f30e69a1715cd3fc0c4d838f898969f06 480 kind=0
-leaf meta 0 "cohost.adapter/deref?"
+span sha256:26d2e3dce483ffe5a04111b6ebed7a1f8adfd00605ecbc491610d80a3453e79d 40
+module meta meta.wasm sha256:d2f94b0d3c1ad1912872b61d3aa5537a0ef2f0cb99c5587ec14642f5d71517f2 483 kind=0
+leaf meta 0 "cohost.adapter/reduced?*"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,36 +3,17 @@ name cohost.shim/-disjoin
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:07b6a2ace4d2da026c9448b7718797283c5c941d4acc2448a00797c9d52bb8b6 181
 module meta meta.wasm sha256:a6c9352aafe3e217801871b0eb269b642e4e4e44339367f335257efcfe57799b 488 kind=0
-module fn fn.wasm sha256:e617497ab5d1b77787602be9e5c7dd85ddbc811e664bf3b14bc32c4c34170665 1839 kind=1 arity=66
+module fn fn.wasm sha256:d45a52e734a31981ad07ef8ca6ff5abc9dc219e00ae2701510b83118c0d10a81 1067 kind=1 arity=66
 leaf meta 0 "cohost.shim/-disjoin"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
-leaf fn 2 "map?"
-leaf fn 3 "\x02:cohost.memory/transient"
-leaf fn 4 "\x02:cohost/kind"
-leaf fn 5 "vs.core/rt-get-door"
-leaf fn 6 "vs.core/prog--get--2"
-leaf fn 7 "identical?"
-leaf fn 8 "cohost.memory/hosting"
-leaf fn 9 "deref"
-leaf fn 10 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
-leaf fn 11 "\x02:type"
-leaf fn 12 "\x02:cohost.memory/no-hosting"
-leaf fn 13 "\x02:op"
-leaf fn 14 "\x02:ops"
-leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "ex-info"
-leaf fn 17 "throw-error"
-leaf fn 18 "\x02:disj"
-leaf fn 19 "cons"
-leaf fn 20 "seq-rest"
-leaf fn 21 "cohost.memory/t-swap-root!"
-leaf fn 22 "cohost.shim/h-transient?"
-leaf fn 23 "cohost.shim/h-disj!"
-leaf fn 24 "disj"
-inline cohost.memory/t-disj
+leaf fn 2 "cohost.memory/transient-value?"
+leaf fn 3 "cohost.memory/t-disj"
+leaf fn 4 "cohost.shim/h-transient?"
+leaf fn 5 "cohost.shim/h-disj!"
+leaf fn 6 "disj"
 inline cohost.shim/transient-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.shim/bindings-map
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:97babbadffa8cd9c24875db5e09589375629d9bf886b77538ea423b227e90bc5 204
 module meta meta.wasm sha256:034949fbf17c4bf7f3f5960f2fd4689f51748ab2a9fcb69e9c042eae1ee8debd 800 kind=0
-module fn fn.wasm sha256:f4ce87de021bf78701608cc23bd66e60e60a763c6235302f05c8a45ceca58d59 999 kind=1 arity=65
+module fn fn.wasm sha256:7886fd5b4c5a197675d5c698750ded25c61b2a55e7332c212ac059bde9b083b3 721 kind=1 arity=65
 leaf meta 0 "cohost.shim/bindings-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,18 +20,11 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.memory/hosting"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "\x02:value?"
-leaf fn 4 "vs.core/rt-get-door"
-leaf fn 5 "vs.core/prog--get--2"
-leaf fn 6 "boolean"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "clo-1cb0f7b4c6d36ffa"
-leaf fn 9 "map"
-leaf fn 10 "seq"
-leaf fn 11 "into"
-inline cohost.memory/eve-backed?
+leaf fn 0 "cohost.memory/eve-backed?"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "clo-1cb0f7b4c6d36ffa"
+leaf fn 3 "map"
+leaf fn 4 "seq"
+leaf fn 5 "into"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

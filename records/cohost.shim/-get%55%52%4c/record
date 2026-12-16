@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-getURL
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:de483c4086d8f48ed785acef70064dc057040b3ab9f9fb205764c06f4f49d15b 147
-module value value.wasm sha256:225404d8e6b87e59d14db341c4e8770be54b57a1366628944e2932e85e139057 751 kind=2
+module value value.wasm sha256:4d53bd13fa9f669fee0f32b5e349951701ec71c025bc2033ebaf88f9541559c3 750 kind=2
 module meta meta.wasm sha256:9a332f0213dcd52b1b7033db0b6c83d5ecf7aba44c78e7d501f06459c3aa263a 484 kind=0
 leaf value 0 "cohost.shim/-getURL"
 leaf value 1 "getURL"
@@ -10,7 +10,7 @@ leaf value 2 "\x02:cohost.http/connection"
 leaf value 3 "clo-78015f643fb33eab"
 leaf value 4 "\x02:cohost.sql/db-meta"
 leaf value 5 "cohost.sql/db-url"
-leaf value 6 "make-fn-value"
+leaf value 6 "lookup-value"
 leaf value 7 "vs.core/rt-kvmap-own"
 leaf value 8 "cohost.shim/http-member"
 leaf value 9 "vs.core/rt-def-set!"
@@ -18,4 +18,4 @@ leaf meta 0 "cohost.shim/-getURL"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

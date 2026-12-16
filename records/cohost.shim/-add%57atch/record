@@ -3,39 +3,14 @@ name cohost.shim/-addWatch
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e7d5800b7e059560d16cbd1bc13658b77c0865fbdb93f79d78093ea41ea289d7 202
 module meta meta.wasm sha256:7753e03fcf309bb884f878b82cb3ee791e951927d780b0709604a4ff4fa72269 489 kind=0
-module fn fn.wasm sha256:de4bf0d68e58b1b4273046c7dae1e34f4d20d7c03d398293e2f085b2e027723d 1792 kind=1 arity=67
+module fn fn.wasm sha256:801c3f6f22a068f8e00090937f83c8c5f6da68e4d2986747128ba9679409ec0f 780 kind=1 arity=67
 leaf meta 0 "cohost.shim/-addWatch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.atom/atom"
-leaf fn 2 "\x02:cohost/kind"
-leaf fn 3 "vs.core/rt-get-door"
-leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "identical?"
-leaf fn 6 "vs.core/rt-win-open"
-leaf fn 7 "vs.core/rt-win-q1"
-leaf fn 8 "vs.core/rt-win-q2"
-leaf fn 9 "\x02:state"
-leaf fn 10 "assoc-in"
-leaf fn 11 "lookup-value"
-leaf fn 12 "\x02:watches"
-leaf fn 13 "vs.core/rt-vec-lit"
-leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 15 "cohost.shim/host-add-watch"
-leaf fn 16 "cohost.memory/hosting"
-leaf fn 17 "deref"
-leaf fn 18 "some?"
-leaf fn 19 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
-leaf fn 20 "\x02:type"
-leaf fn 21 "\x02:cohost.memory/no-hosting"
-leaf fn 22 "\x02:op"
-leaf fn 23 "\x02:resolve"
-leaf fn 24 "vs.core/rt-kvmap-own"
-leaf fn 25 "ex-info"
-leaf fn 26 "throw-error"
-inline cohost.atom/add-watch-atom!
-inline cohost.atom/atom-value?
-inline cohost.memory/resolve-resident
+leaf fn 0 "cohost.atom/atom-value?"
+leaf fn 1 "cohost.atom/add-watch-atom!"
+leaf fn 2 "cohost.shim/host-add-watch"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.memory/resolve-resident"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

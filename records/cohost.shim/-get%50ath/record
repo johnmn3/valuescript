@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-getPath
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7a20a162fd54d61b02d6b78e304f24ed40e09288535ebd0fab7ffc465c53c757 155
-module value value.wasm sha256:8654dd2829cd6fc3ada0283eccf6bfbe19430110c35f9254d84d179c74bcf14f 792 kind=2
+module value value.wasm sha256:ad28ac01fbbe71f4a064a7dc81ab290dee66318de3b8da2deae82deaecbd7d10 791 kind=2
 module meta meta.wasm sha256:dde72a53c02109d20eebf66eea859d565511ad1180ec451c66ad3b95402746ca 485 kind=0
 leaf value 0 "cohost.shim/-getPath"
 leaf value 1 "getPath"
@@ -12,7 +12,7 @@ leaf value 4 "\x02:cohost.http/url"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "\x02:cohost.io/file"
 leaf value 7 "cohost.io/file-path"
-leaf value 8 "make-fn-value"
+leaf value 8 "lookup-value"
 leaf value 9 "merge"
 leaf value 10 "cohost.shim/http-member"
 leaf value 11 "vs.core/rt-def-set!"
@@ -21,4 +21,4 @@ leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline cohost.shim/http-locator
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

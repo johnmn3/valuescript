@@ -2,10 +2,8 @@ vs-record 1
 name clo-c74a3ac04889416c
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:071d166df1936d922cdefe1747c743aae38908621546c2fda58ffd178f583b93 107
-module clo-c74a3ac04889416c clo-c74a3ac04889416c.wasm sha256:353742982601ef400684639a667e890a91f833cb6f8a8aa1e84ce0a4bb512828 525 kind=1 cid=clo-c74a3ac04889416c capc=0 argc=2 arity=66
-leaf clo-c74a3ac04889416c 0 "\x02:opts"
-leaf clo-c74a3ac04889416c 1 "\x02:timeout"
-leaf clo-c74a3ac04889416c 2 "vs.core/rt-vec-lit"
-leaf clo-c74a3ac04889416c 3 "assoc-in"
+module clo-c74a3ac04889416c clo-c74a3ac04889416c.wasm sha256:d1cfd44f2b20a2f358e152e94e74b365eebe29541d7463ffe070a9d4bc7d1754 493 kind=1 cid=clo-c74a3ac04889416c capc=0 argc=2 arity=66
+leaf clo-c74a3ac04889416c 0 "\x02:timeout"
+leaf clo-c74a3ac04889416c 1 "cohost.http/rb-opt"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

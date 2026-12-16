@@ -3,7 +3,7 @@ name cohost.shim/non-record-object?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b1e785a2815f9d7972ac22ee50127d28dbf54ac713e404825e79542a9963ee22 76
 module meta meta.wasm sha256:448f5f9c4583f1d1912e0ae12b155e39233870580d9524adaa565fdfe0560d34 812 kind=0
-module fn fn.wasm sha256:c3a84407e8b690cac1b4213f0e10743f3142d207e7e7d1285972fc0de1a867b0 732 kind=1 arity=65
+module fn fn.wasm sha256:3ba8c8cc3877ed8e7ff07a9ba3e65ab19662e70e630758c9fea66d64c8e4a282 2248 kind=1 arity=65
 leaf meta 0 "cohost.shim/non-record-object?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,8 +20,29 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/host-object?"
-leaf fn 1 "cohost.shim/host-record?"
+leaf fn 0 "some?"
+leaf fn 1 "cohost.shim/h-host-data?"
 leaf fn 2 "lookup-value"
+leaf fn 3 "vs.interop/class-of"
+leaf fn 4 "cohost.shim/host-object-types"
+leaf fn 5 "deref"
+leaf fn 6 "cohost.shim/absent"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--3"
+leaf fn 9 "identical?"
+leaf fn 10 "cohost.adapter/user-type?"
+leaf fn 11 "cohost.shim/shim-types"
+leaf fn 12 "vs.interop/type-of"
+leaf fn 13 "contains?"
+leaf fn 14 "cohost.http/value?"
+leaf fn 15 "cohost.io/value?"
+leaf fn 16 "boolean"
+leaf fn 17 "vs.core/rt-win-open"
+leaf fn 18 "vs.core/rt-win-q1"
+leaf fn 19 "vs.core/rt-win-q2"
+leaf fn 20 "assoc"
+leaf fn 21 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 22 "cohost.shim/host-record?"
+inline cohost.shim/host-object?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

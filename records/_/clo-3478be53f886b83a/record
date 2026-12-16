@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3478be53f886b83a
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+span sha256:4ab2179a038c735eefda15f49d0682925a6a170d81effe469327a3f492890ea8 12059
 module clo-3478be53f886b83a clo-3478be53f886b83a.wasm sha256:ca768f59fbbed82d82312b70d27ff50c08cd04a8dc2343bfc8e17b06c1cd20bf 766 kind=1 cid=clo-3478be53f886b83a capc=0 argc=1 arity=65
 leaf clo-3478be53f886b83a 0 "number?"
 leaf clo-3478be53f886b83a 1 "cohost.adapter/+inf"

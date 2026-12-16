@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f17918c46dd5fe82
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:f1f487aa2869f84ace49fba21290935e9c7409a2a2ec1471cb6c5209c54bba7d 6640
+span sha256:c289f2d8ef4c28b4c88ba93d9e0d1f228bd4128fb3e0cadb14df034b355ec2cc 6691
 module clo-f17918c46dd5fe82 clo-f17918c46dd5fe82.wasm sha256:fda9383f42687e72c4270979a8d625ff0047b0087bb86b8cbbc5226c601448a3 518 kind=1 cid=clo-f17918c46dd5fe82 capc=0 argc=1 arity=65
 leaf clo-f17918c46dd5fe82 0 "clojure.lang/Namespace"
 leaf clo-f17918c46dd5fe82 1 "vs.core/prog-h-type-object"

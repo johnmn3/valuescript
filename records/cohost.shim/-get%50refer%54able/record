@@ -3,37 +3,23 @@ name cohost.shim/-getPreferTable
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:af94a443feee88931433adde16fa28e67b570ce4c8493ef733f703477b392b23 109
 module meta meta.wasm sha256:8670507c3c3817070e58bb8d72be584b4a061621b8113e9a0f00e554be8de59c 495 kind=0
-module fn fn.wasm sha256:9ab9f92684dc53ab57f69e9f7933abebb45c3025ee7691c8d2a373a10e9fe5b5 2218 kind=1 arity=65
+module fn fn.wasm sha256:56d21cef00e0e485014449cfc4befd91637bc26e4725da4493780e67a56de4ff 1160 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getPreferTable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/h-multifn-op"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.shim/h-multifn?"
-leaf fn 3 "cohost.adapter/installed"
-leaf fn 4 "deref"
-leaf fn 5 "\x02:multifn-op"
-leaf fn 6 "\x02:cohost.adapter/absent"
-leaf fn 7 "vs.core/rt-get-door"
-leaf fn 8 "vs.core/prog--get--3"
-leaf fn 9 "identical?"
-leaf fn 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "ex-info"
-leaf fn 13 "throw-error"
-leaf fn 14 "contains?"
-leaf fn 15 "cohost: adapter provides no "
-leaf fn 16 "vs.core/rt-str2-door"
-leaf fn 17 "vs.core/prog--str--2"
-leaf fn 18 "\x02:capability"
-leaf fn 19 "\x02:prefers"
-leaf fn 20 "cohost.shim/fn-meta?"
-leaf fn 21 "meta"
-leaf fn 22 "\x02:cohost.shim/multifn"
-leaf fn 23 "vs.core/prog--get--2"
-leaf fn 24 "cohost.shim/mf-states"
-inline cohost.adapter/multifn-op
+leaf fn 3 "\x02:prefers"
+leaf fn 4 "cohost.adapter/multifn-op"
+leaf fn 5 "cohost.shim/fn-meta?"
+leaf fn 6 "meta"
+leaf fn 7 "\x02:cohost.shim/multifn"
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--2"
+leaf fn 10 "cohost.shim/mf-states"
+leaf fn 11 "deref"
 inline cohost.shim/host-mf?
 inline cohost.shim/mf-state
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

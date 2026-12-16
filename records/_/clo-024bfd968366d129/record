@@ -2,11 +2,10 @@ vs-record 1
 name clo-024bfd968366d129
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b7236a1c652d5e41189e557ed3cb00dbbbedec8a61f5c67dcbbef500e66ea3c8 121
-module clo-024bfd968366d129 clo-024bfd968366d129.wasm sha256:f454a9e7bf89ee072c21de80c5892551a06ea043d1795340e906ece6cc01c30e 595 kind=1 cid=clo-024bfd968366d129 capc=0 argc=1 arity=65
-leaf clo-024bfd968366d129 0 "\x02:state"
-leaf clo-024bfd968366d129 1 "vs.core/rt-get-door"
-leaf clo-024bfd968366d129 2 "vs.core/prog--get--2"
-leaf clo-024bfd968366d129 3 "deref"
-leaf clo-024bfd968366d129 4 "\x02:method"
+module clo-024bfd968366d129 clo-024bfd968366d129.wasm sha256:d5186bd049770da7ba70ac2f5856e8c662d3428e199532a8c08eb39474f086b4 567 kind=1 cid=clo-024bfd968366d129 capc=0 argc=1 arity=65
+leaf clo-024bfd968366d129 0 "cohost.http/conn-state"
+leaf clo-024bfd968366d129 1 "\x02:method"
+leaf clo-024bfd968366d129 2 "vs.core/rt-get-door"
+leaf clo-024bfd968366d129 3 "vs.core/prog--get--2"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

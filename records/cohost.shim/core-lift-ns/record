@@ -3,7 +3,7 @@ name cohost.shim/core-lift-ns
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7c3afcc942b8253820c2d1f173f9131c97fa4e8c61828ce6d70c0b59c1a28731 658
 module meta meta.wasm sha256:abd0f44356bace00037da530c1b487e5cd045f323a659c1fd15f580804f1e709 833 kind=0
-module fn fn.wasm sha256:cf01c9ff6e456fdef0e46f0bf0efae0995f3080ab896cb223ad740e84f13df2a 2023 kind=1 arity=65
+module fn fn.wasm sha256:ea6cd8abe3ba73a323b41e4fbee5a88fe10f399c5f50a1a51f56f3c7a79c6f8c 2539 kind=1 arity=65
 leaf meta 0 "cohost.shim/core-lift-ns"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,22 +17,31 @@ leaf meta 9 "core_print.clj's lift-ns, a companion form the boot's extraction\x0
 leaf meta 10 "zipmap"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01*print-namespace-maps*"
-leaf fn 1 "cohost.shim/core-var-value"
-leaf fn 2 "seq"
-leaf fn 3 "first"
-leaf fn 4 "next"
-leaf fn 5 "nth"
-leaf fn 6 "ident?"
-leaf fn 7 "namespace"
-leaf fn 8 "some?"
-leaf fn 9 "vs.core/num-equals"
-leaf fn 10 "symbol?"
-leaf fn 11 "name"
-leaf fn 12 "symbol"
-leaf fn 13 "keyword"
-leaf fn 14 "conj"
-leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 0 "\x01*in*"
+leaf fn 1 "\x01*out*"
+leaf fn 2 "\x01*err*"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/rt-setof-own"
+leaf fn 5 "\x01*print-namespace-maps*"
+leaf fn 6 "contains?"
+leaf fn 7 "\x01cohost.core"
+leaf fn 8 "cohost.adapter/interned-var"
+leaf fn 9 "cohost.adapter/resolve-core"
+leaf fn 10 "cohost.adapter/var-root"
+leaf fn 11 "seq"
+leaf fn 12 "first"
+leaf fn 13 "next"
+leaf fn 14 "nth"
+leaf fn 15 "ident?"
+leaf fn 16 "namespace"
+leaf fn 17 "some?"
+leaf fn 18 "vs.core/num-equals"
+leaf fn 19 "symbol?"
+leaf fn 20 "name"
+leaf fn 21 "symbol"
+leaf fn 22 "keyword"
+leaf fn 23 "conj"
+inline cohost.shim/core-var-value
 inline cohost.shim/strip-ns
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

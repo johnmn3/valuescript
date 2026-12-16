@@ -1,7 +1,7 @@
 vs-record 1
 name clo-08fe2c5eeee83601
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+span sha256:4ab2179a038c735eefda15f49d0682925a6a170d81effe469327a3f492890ea8 12059
 module clo-08fe2c5eeee83601 clo-08fe2c5eeee83601.wasm sha256:9e38f10cffa92251b9bb20dab5b7edbb79b4e15621f0f4f73b2c2c6c4c92dcdf 460 kind=1 cid=clo-08fe2c5eeee83601 capc=0 argc=1 arity=65
 leaf clo-08fe2c5eeee83601 0 "vs.core/num-int"
 layout value

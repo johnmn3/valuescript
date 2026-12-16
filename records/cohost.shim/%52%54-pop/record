@@ -3,35 +3,21 @@ name cohost.shim/RT-pop
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e94ead4ccba0b59415eb85ef1a7e2e0d6e96e73ac681ab8ab25e421e9d06750b 474
 module meta meta.wasm sha256:67b450e64f6f24daaaf48d79a6d2b34314d546774ee1bda73fb95e6d9dc42fc1 486 kind=0
-module fn fn.wasm sha256:24a931554fde62358eeb7a0b59792728e3eadad078bb32c92ed24871c76a4ecc 2571 kind=1 arity=65
+module fn fn.wasm sha256:625afcfbc48dbb462bce4ef479e23cf99bb8787ede030e529a61ca2fc566099f 1061 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-pop"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
-leaf fn 2 "map?"
-leaf fn 3 "\x02:cohost.memory/transient"
-leaf fn 4 "\x02:cohost/kind"
-leaf fn 5 "vs.core/rt-get-door"
-leaf fn 6 "vs.core/prog--get--2"
-leaf fn 7 "identical?"
-leaf fn 8 "\x01java.lang.ClassCastException"
-leaf fn 9 "class "
-leaf fn 10 "\x02:memory/kind"
-leaf fn 11 "\x02:vector"
-leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "\x01clojure.lang.PersistentVector$TransientVector"
-leaf fn 14 "\x02:map"
-leaf fn 15 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
-leaf fn 16 "\x02:set"
-leaf fn 17 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
-leaf fn 18 "\x01clojure.lang.ITransientCollection"
-leaf fn 19 " cannot be cast to class clojure.lang.IPersistentCollection"
-leaf fn 20 "str"
-leaf fn 21 "cohost.adapter/ex*"
-leaf fn 22 "throw-error"
-leaf fn 23 "pop"
-inline cohost.memory/transient-class-token
+leaf fn 2 "cohost.memory/transient-value?"
+leaf fn 3 "\x01java.lang.ClassCastException"
+leaf fn 4 "class "
+leaf fn 5 "cohost.memory/transient-class-token"
+leaf fn 6 " cannot be cast to class clojure.lang.IPersistentCollection"
+leaf fn 7 "str"
+leaf fn 8 "cohost.adapter/ex*"
+leaf fn 9 "throw-error"
+leaf fn 10 "pop"
 inline cohost.shim/transient-value?
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-ceeca30598b873cd
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:eaaead99d45ad3a1d2b87c92f6c673c0f3f17ac621aa2158de586567a6aee2a3 252
+module clo-ceeca30598b873cd clo-ceeca30598b873cd.wasm sha256:de892a755c664e83eb210728577d5e15f843be608b1f0ba3995f5f5d318d807e 555 kind=1 cid=clo-ceeca30598b873cd capc=0 argc=1 arity=65
+leaf clo-ceeca30598b873cd 0 "cohost.core/list"
+leaf clo-ceeca30598b873cd 1 "lookup-value"
+leaf clo-ceeca30598b873cd 2 "\x01clojure.lang.Util\x00identical"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

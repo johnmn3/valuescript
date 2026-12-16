@@ -3,26 +3,18 @@ name cohost.shim/-getCount
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:124dcbe7d9281643c132e738ed2c504f88575b1927f4488d2bf9cdd3f5c57155 266
 module meta meta.wasm sha256:da87d10a621be5b194c3a3a6b8a55a149a0c539488c07caa5514605064077573 489 kind=0
-module fn fn.wasm sha256:6d2d8f51f5909232a1c3cfaa3f68fa1b52a2ea440c4a864538031b5f00ba5ea9 1051 kind=1 arity=65
+module fn fn.wasm sha256:4bcc8793dc76d17fc7c0e0e740f4148262ed6ed1464533ebaa754da91af6cc4e 791 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getCount"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.thread/latch"
-leaf fn 2 "\x02:cohost/kind"
-leaf fn 3 "vs.core/rt-get-door"
-leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "identical?"
-leaf fn 6 "\x02:count"
-leaf fn 7 "deref"
-leaf fn 8 "\x01java.lang.ClassCastException"
-leaf fn 9 "class "
-leaf fn 10 "cohost.shim/class-of"
-leaf fn 11 " cannot be cast to class java.util.concurrent.CountDownLatch"
-leaf fn 12 "str"
-leaf fn 13 "cohost.adapter/ex*"
-leaf fn 14 "throw-error"
-inline cohost.thread/latch-count
-inline cohost.thread/latch-value?
+leaf fn 0 "cohost.thread/latch-value?"
+leaf fn 1 "cohost.thread/latch-count"
+leaf fn 2 "\x01java.lang.ClassCastException"
+leaf fn 3 "class "
+leaf fn 4 "cohost.shim/class-of"
+leaf fn 5 " cannot be cast to class java.util.concurrent.CountDownLatch"
+leaf fn 6 "str"
+leaf fn 7 "cohost.adapter/ex*"
+leaf fn 8 "throw-error"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

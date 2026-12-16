@@ -2,15 +2,10 @@ vs-record 1
 name clo-946c80ee429d75ff
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f3cf06bdcde6ecc1eb5e5c67c61be923c013222ef6bbcfa6ca36ae8121db54f3 163
-module clo-946c80ee429d75ff clo-946c80ee429d75ff.wasm sha256:fa4c6f0d401bfa2215444ba324a4119c1ef29958bf3c9a171a29bf953293e788 1111 kind=1 cid=clo-946c80ee429d75ff capc=1 argc=1 arity=66
+module clo-946c80ee429d75ff clo-946c80ee429d75ff.wasm sha256:010ebaf4859c01ccd51b46cc43590d5f34b279fc68bb2d4beb2547cee6e34c1e 891 kind=1 cid=clo-946c80ee429d75ff capc=1 argc=1 arity=66
 leaf clo-946c80ee429d75ff 0 "cohost.shim/h-sorted?"
 leaf clo-946c80ee429d75ff 1 "lookup-value"
-leaf clo-946c80ee429d75ff 2 "map?"
-leaf clo-946c80ee429d75ff 3 "\x02:cohost.memory/transient"
-leaf clo-946c80ee429d75ff 4 "\x02:cohost/kind"
-leaf clo-946c80ee429d75ff 5 "vs.core/rt-get-door"
-leaf clo-946c80ee429d75ff 6 "vs.core/prog--get--2"
-leaf clo-946c80ee429d75ff 7 "identical?"
-leaf clo-946c80ee429d75ff 8 "cohost.memory/t-persistent!"
+leaf clo-946c80ee429d75ff 2 "cohost.memory/transient-value?"
+leaf clo-946c80ee429d75ff 3 "cohost.memory/t-persistent!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

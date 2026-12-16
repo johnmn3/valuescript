@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:7913c6939b12057d09bbc6cf3b0ffe24f061540272bf7b81660ebc15cb8542db 360
 module meta meta.wasm sha256:d5789438d1caedbe63112992f55ab16b322de245170ed3a2cd747d1bf2176c3e 486 kind=0
 module fn fn.wasm sha256:c203ea82db6439c19c3f78904989db26db8bbea2fe061737798c2138af4a4d10 1273 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:c9aa42f4fb7d31508727c963381df0095f9693ae7b4a22ea793f6e5c672a3b39 1398 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:02ec8ce860f8a016a020da1a27d4c08c853d1df090a2a5712ea9c2210d345822 1178 kind=1 arity=66
 leaf meta 0 "cohost.shim/-reset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -29,24 +29,18 @@ leaf fn 17 "deref"
 leaf fn 18 "\x02:methods"
 leaf fn 19 "vs.core/rt-kvmap-own"
 leaf fn 20 "\x02:prefers"
-leaf fn.1 0 "map?"
-leaf fn.1 1 "\x02:cohost.atom/atom"
-leaf fn.1 2 "\x02:cohost/kind"
-leaf fn.1 3 "vs.core/rt-get-door"
-leaf fn.1 4 "vs.core/prog--get--2"
-leaf fn.1 5 "identical?"
-leaf fn.1 6 "cohost.atom/reset-atom!"
-leaf fn.1 7 "vs.core/prog-h-vs-type"
-leaf fn.1 8 "cohost.shim/Matcher"
-leaf fn.1 9 "lookup-value"
-leaf fn.1 10 "vs.core/prog-h-type-key"
-leaf fn.1 11 "vs.core/num-equals"
-leaf fn.1 12 "cohost.shim/m-reset"
-leaf fn.1 13 "cohost.shim/h-volatile?"
-leaf fn.1 14 "cohost.shim/h-vreset!"
-leaf fn.1 15 "vs.core/rt-reset-door"
-leaf fn.1 16 "vs.core/prog--reset!--2"
-inline cohost.atom/atom-value?
+leaf fn.1 0 "cohost.atom/atom-value?"
+leaf fn.1 1 "cohost.atom/reset-atom!"
+leaf fn.1 2 "vs.core/prog-h-vs-type"
+leaf fn.1 3 "cohost.shim/Matcher"
+leaf fn.1 4 "lookup-value"
+leaf fn.1 5 "vs.core/prog-h-type-key"
+leaf fn.1 6 "vs.core/num-equals"
+leaf fn.1 7 "cohost.shim/m-reset"
+leaf fn.1 8 "cohost.shim/h-volatile?"
+leaf fn.1 9 "cohost.shim/h-vreset!"
+leaf fn.1 10 "vs.core/rt-reset-door"
+leaf fn.1 11 "vs.core/prog--reset!--2"
 inline cohost.shim/m-reset
 inline cohost.shim/matcher?
 inline cohost.shim/mf-state

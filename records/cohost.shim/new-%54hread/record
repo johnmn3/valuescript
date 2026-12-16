@@ -3,34 +3,20 @@ name cohost.shim/new-Thread
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:45aa3db81310cc257bda1fedadc04f02c7126c17b38045b2ae693eeefc317f74 103
 module meta meta.wasm sha256:6fef7fdc5032fe4e57c2479797d0b3f067da0524afa6fea268aacd692c78d96d 490 kind=0
-module fn fn.wasm sha256:5cfe4771a709c4a4a47acbca8b10bc5aff08d7c654dcf823db40384a910b3520 1942 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:18cfaacdf65c0485b230ea25ef7203bcef63045b03b86dea8a00b64fa40373a8 858 kind=1 arity=65 rest=1
 leaf meta 0 "cohost.shim/new-Thread"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "clo-e896ea480b0016c6"
-leaf fn 1 "cohost.adapter/installed"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "\x02:thread-spawn"
-leaf fn 5 "\x02:cohost.adapter/absent"
-leaf fn 6 "vs.core/rt-get-door"
-leaf fn 7 "vs.core/prog--get--3"
-leaf fn 8 "identical?"
-leaf fn 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "contains?"
-leaf fn 14 "cohost: adapter provides no "
-leaf fn 15 "vs.core/rt-str2-door"
-leaf fn 16 "vs.core/prog--str--2"
-leaf fn 17 "\x02:capability"
-leaf fn 18 "boolean"
-leaf fn 19 "cohost.shim: "
-leaf fn 20 "java.lang.Thread"
-leaf fn 21 " is not available on this host"
-leaf fn 22 "str"
-leaf fn 23 "\x02:cohost/unsupported"
+leaf fn 0 "clo-c1f47a2d1eb63bf8"
+leaf fn 1 "cohost.thread/available?"
+leaf fn 2 "cohost.shim: "
+leaf fn 3 "java.lang.Thread"
+leaf fn 4 " is not available on this host"
+leaf fn 5 "str"
+leaf fn 6 "\x02:cohost/unsupported"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
 inline cohost.shim/thread-layer
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

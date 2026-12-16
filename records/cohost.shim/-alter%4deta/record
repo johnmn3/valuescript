@@ -3,26 +3,16 @@ name cohost.shim/-alterMeta
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8edd69de6a7bc4d4417e5c50340c9cc11161866107e20fcff0abe0e4ae87b53d 256
 module meta meta.wasm sha256:7ce51f35e81e682b2ec1dc31539a3d621446ac06d6a8e4a21ca2ebecf03a066d 490 kind=0
-module fn fn.wasm sha256:058d6bf6389285ecd81ef426e4941d16c922203ce112b57f2cc31e1a5d0c2aab 1184 kind=1 arity=67
+module fn fn.wasm sha256:7da9a9900a3889702d3e3969c84dc9ffe5b771e1fb3b123e9f9f06999f2d008e 840 kind=1 arity=67
 leaf meta 0 "cohost.shim/-alterMeta"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.atom/atom"
-leaf fn 2 "\x02:cohost/kind"
-leaf fn 3 "vs.core/rt-get-door"
-leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "identical?"
-leaf fn 6 "\x02:state"
-leaf fn 7 "deref"
-leaf fn 8 "\x02:meta"
-leaf fn 9 "apply"
-leaf fn 10 "cohost.atom/apply-meta!"
-leaf fn 11 "cohost.shim/host-alter-meta!"
-leaf fn 12 "lookup-value"
-leaf fn 13 "clo-fd1b41060297966a"
-leaf fn 14 "make-variadic-fn"
-inline cohost.atom/alter-meta-atom
-inline cohost.atom/atom-value?
+leaf fn 0 "cohost.atom/atom-value?"
+leaf fn 1 "cohost.atom/alter-meta-atom"
+leaf fn 2 "cohost.shim/host-alter-meta!"
+leaf fn 3 "lookup-value"
+leaf fn 4 "clo-fd1b41060297966a"
+leaf fn 5 "make-variadic-fn"
+leaf fn 6 "apply"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

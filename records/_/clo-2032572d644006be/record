@@ -1,0 +1,15 @@
+vs-record 1
+name clo-2032572d644006be
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
+module clo-2032572d644006be clo-2032572d644006be.wasm sha256:8cbf8dac1f46ced79910f488fdb77f6423d35be4af8aaaddf2a3bc9dcae7f46d 957 kind=1 cid=clo-2032572d644006be capc=1 argc=1 arity=66
+leaf clo-2032572d644006be 0 "seq"
+leaf clo-2032572d644006be 1 "first"
+leaf clo-2032572d644006be 2 "next"
+leaf clo-2032572d644006be 3 "identity"
+leaf clo-2032572d644006be 4 "clo-c6b33e08a951cf7f"
+leaf clo-2032572d644006be 5 "repeatedly"
+leaf clo-2032572d644006be 6 "repeat"
+leaf clo-2032572d644006be 7 "cohost.adapter/host-array"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

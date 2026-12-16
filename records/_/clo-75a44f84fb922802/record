@@ -1,0 +1,41 @@
+vs-record 1
+name clo-75a44f84fb922802
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
+module clo-75a44f84fb922802 clo-75a44f84fb922802.wasm sha256:86fe067616e1399b20ed668f422dd3a86b08a3fdd2f37ab641ef33a357d919ca 2694 kind=1 cid=clo-75a44f84fb922802 capc=0 argc=3 arity=67
+leaf clo-75a44f84fb922802 0 "cohost.core/str"
+leaf clo-75a44f84fb922802 1 "lookup-value"
+leaf clo-75a44f84fb922802 2 "vec__"
+leaf clo-75a44f84fb922802 3 "cohost.shim/id-counter"
+leaf clo-75a44f84fb922802 4 "vs.core/num-inc"
+leaf clo-75a44f84fb922802 5 "swap!"
+leaf clo-75a44f84fb922802 6 "symbol"
+leaf clo-75a44f84fb922802 7 "seq__"
+leaf clo-75a44f84fb922802 8 "first__"
+leaf clo-75a44f84fb922802 9 "\x01&"
+leaf clo-75a44f84fb922802 10 "vs.core/rt-vec-lit"
+leaf clo-75a44f84fb922802 11 "vs.core/rt-setof-own"
+leaf clo-75a44f84fb922802 12 "cohost.core/some"
+leaf clo-75a44f84fb922802 13 "cohost.core/conj"
+leaf clo-75a44f84fb922802 14 "cohost.core/list"
+leaf clo-75a44f84fb922802 15 "\x01cohost.core\x00seq"
+leaf clo-75a44f84fb922802 16 "cohost.core/seq"
+leaf clo-75a44f84fb922802 17 "cohost.core/first"
+leaf clo-75a44f84fb922802 18 "cohost.core/="
+leaf clo-75a44f84fb922802 19 "cohost.core/next"
+leaf clo-75a44f84fb922802 20 "clo-ed3cd8add8d05aa1"
+leaf clo-75a44f84fb922802 21 "\x02:as"
+leaf clo-75a44f84fb922802 22 "\x02:else"
+leaf clo-75a44f84fb922802 23 "cohost.shim/new-Exception"
+leaf clo-75a44f84fb922802 24 "Unsupported binding form, only :as can follow & parameter"
+leaf clo-75a44f84fb922802 25 "throw-error"
+leaf clo-75a44f84fb922802 26 "\x01cohost.core\x00first"
+leaf clo-75a44f84fb922802 27 "list"
+leaf clo-75a44f84fb922802 28 "concat"
+leaf clo-75a44f84fb922802 29 "seq"
+leaf clo-75a44f84fb922802 30 "\x01cohost.core\x00next"
+leaf clo-75a44f84fb922802 31 "apply"
+leaf clo-75a44f84fb922802 32 "\x01cohost.core\x00nth"
+leaf clo-75a44f84fb922802 33 "cohost.shim/Numbers-inc"
+layout value collection
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

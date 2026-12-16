@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/inc'
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f802207700e82ee0fad2d8df87b854aa6a477b6383b77997212598195e05e61f 326
-module meta meta.wasm sha256:6bb97a262de03f52d0651bbfa18d4597fe55fea4e5b7dbace14bb2a7db9b71a5 950 kind=0
+module meta meta.wasm sha256:28cf50275e8834254d96637722960a67fc0c652e7701d5eb207e892bce7c7adc 950 kind=0
 module fn fn.wasm sha256:877a99c045f273fd288b42fad72506bb9883809f2b21b9c3de6f24ed072cd68e 445 kind=1 arity=65
 leaf meta 0 "cohost.core/inc'"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a number one greater than num. Supports arbitrary precision.\x0a  See also: inc"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-6cb9b60bea16c1bf"
+leaf meta 15 "clo-fd57ad4d65ddaf02"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

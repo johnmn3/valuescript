@@ -2,27 +2,12 @@ vs-record 1
 name cohost.shim/h-uuid?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:008db38aa2aadcd001f5126919cc385d3487863e05cace937efc8b9c97ecca6c 48
-module value value.wasm sha256:8eefb851dab3dc0c685360fecd1d1e29a0eb908782c372f1287f3fbf94a34f7e 1607 kind=2
+module value value.wasm sha256:382f94c393cb94e227bc7601211e803a3eeb5803a3a513d1b478fc46e0632eda 503 kind=2
 module meta meta.wasm sha256:aae25914c56e15747712aa445a716831fdcf33cb1a1c2ce0cbcdd91f175f2de6 686 kind=0
 leaf value 0 "cohost.shim/h-uuid?"
-leaf value 1 "cohost.adapter/installed"
-leaf value 2 "lookup-value"
-leaf value 3 "deref"
-leaf value 4 "\x02:uuid?"
-leaf value 5 "\x02:cohost.adapter/absent"
-leaf value 6 "vs.core/rt-get-door"
-leaf value 7 "vs.core/prog--get--3"
-leaf value 8 "identical?"
-leaf value 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf value 10 "vs.core/rt-kvmap-own"
-leaf value 11 "ex-info"
-leaf value 12 "throw-error"
-leaf value 13 "contains?"
-leaf value 14 "cohost: adapter provides no "
-leaf value 15 "vs.core/rt-str2-door"
-leaf value 16 "vs.core/prog--str--2"
-leaf value 17 "\x02:capability"
-leaf value 18 "vs.core/rt-def-set!"
+leaf value 1 "\x02:uuid?"
+leaf value 2 "cohost.adapter/capability"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/h-uuid?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -35,6 +20,5 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-inline cohost.adapter/capability
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

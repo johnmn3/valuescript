@@ -2,27 +2,12 @@ vs-record 1
 name cohost.shim/h-volatile?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e61b887fdf4031c8b65a10abb37bb26362291d3004f17f85e408a20885790091 56
-module value value.wasm sha256:62c070a0910a0a866f01db5658249bea6c41a90430891b2b5260709b076e0356 1615 kind=2
+module value value.wasm sha256:5d095adb4d8334e11b97a5258bcc67f91390b486459dd544577cfec06663f6b0 511 kind=2
 module meta meta.wasm sha256:bb9bb43e268d22c1fdcfe0118eaea2e87a2f01bc6eb726a388acdb560b6df353 694 kind=0
 leaf value 0 "cohost.shim/h-volatile?"
-leaf value 1 "cohost.adapter/installed"
-leaf value 2 "lookup-value"
-leaf value 3 "deref"
-leaf value 4 "\x02:volatile?"
-leaf value 5 "\x02:cohost.adapter/absent"
-leaf value 6 "vs.core/rt-get-door"
-leaf value 7 "vs.core/prog--get--3"
-leaf value 8 "identical?"
-leaf value 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf value 10 "vs.core/rt-kvmap-own"
-leaf value 11 "ex-info"
-leaf value 12 "throw-error"
-leaf value 13 "contains?"
-leaf value 14 "cohost: adapter provides no "
-leaf value 15 "vs.core/rt-str2-door"
-leaf value 16 "vs.core/prog--str--2"
-leaf value 17 "\x02:capability"
-leaf value 18 "vs.core/rt-def-set!"
+leaf value 1 "\x02:volatile?"
+leaf value 2 "cohost.adapter/capability"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/h-volatile?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -35,6 +20,5 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-inline cohost.adapter/capability
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

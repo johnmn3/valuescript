@@ -1,0 +1,8 @@
+vs-record 1
+name clo-c3e35e765d1b7ea1
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2d08ae3145e22acfdc491454b99514cb3324529cfce101e7272db09373a36d70 587
+module clo-c3e35e765d1b7ea1 clo-c3e35e765d1b7ea1.wasm sha256:3bc2e97652ef7f3bc1e17b447baf556a1c618de6caa2d47fa6a1e8ede19b4451 734 kind=1 cid=clo-c3e35e765d1b7ea1 capc=3 argc=1 arity=68
+leaf clo-c3e35e765d1b7ea1 0 "vs.core/num-neg?"
+layout value collection
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

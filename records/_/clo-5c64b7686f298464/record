@@ -1,0 +1,12 @@
+vs-record 1
+name clo-5c64b7686f298464
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:c289f2d8ef4c28b4c88ba93d9e0d1f228bd4128fb3e0cadb14df034b355ec2cc 6691
+module clo-5c64b7686f298464 clo-5c64b7686f298464.wasm sha256:28d4941c30cde75a5c9a58b9907ad322217e6b63fa3698ddc154cba1adacb317 675 kind=1 cid=clo-5c64b7686f298464 capc=0 argc=1 arity=65
+leaf clo-5c64b7686f298464 0 "cohost.hosts.vs/shim-members"
+leaf clo-5c64b7686f298464 1 "lookup-value"
+leaf clo-5c64b7686f298464 2 "vs.core/rt-reset-door"
+leaf clo-5c64b7686f298464 3 "vs.core/rt-same?"
+leaf clo-5c64b7686f298464 4 "vs.core/prog--reset!--2"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

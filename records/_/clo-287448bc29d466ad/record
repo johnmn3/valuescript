@@ -1,7 +1,7 @@
 vs-record 1
 name clo-287448bc29d466ad
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+span sha256:4ab2179a038c735eefda15f49d0682925a6a170d81effe469327a3f492890ea8 12059
 module clo-287448bc29d466ad clo-287448bc29d466ad.wasm sha256:7f3c5337676cc36f896576efba8fd0241c82e12c4c2485f125a1cc27d459313d 1220 kind=1 cid=clo-287448bc29d466ad capc=0 argc=1 arity=65
 leaf clo-287448bc29d466ad 0 "cohost.adapter/cap"
 leaf clo-287448bc29d466ad 1 "lookup-value"
@@ -22,4 +22,4 @@ leaf clo-287448bc29d466ad 15 "ex-info"
 leaf clo-287448bc29d466ad 16 "throw-error"
 leaf clo-287448bc29d466ad 17 "boolean"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

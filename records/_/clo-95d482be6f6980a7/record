@@ -2,15 +2,7 @@ vs-record 1
 name clo-95d482be6f6980a7
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:823a1cc5f2f9b71223b60a835462e3f53aae4700d5f019772f4f4f0c74b7751e 102
-module clo-95d482be6f6980a7 clo-95d482be6f6980a7.wasm sha256:e43f1649958f0fa454eba3698aa9b06a78132186e5caa9dc4692335a77e28073 729 kind=1 cid=clo-95d482be6f6980a7 capc=0 argc=3 arity=67
-leaf clo-95d482be6f6980a7 0 "\x02:state"
-leaf clo-95d482be6f6980a7 1 "vs.core/rt-get-door"
-leaf clo-95d482be6f6980a7 2 "vs.core/prog--get--2"
-leaf clo-95d482be6f6980a7 3 "update"
-leaf clo-95d482be6f6980a7 4 "lookup-value"
-leaf clo-95d482be6f6980a7 5 "\x02:params"
-leaf clo-95d482be6f6980a7 6 "assoc"
-leaf clo-95d482be6f6980a7 7 "vs.core/num-long"
-leaf clo-95d482be6f6980a7 8 "swap!"
+module clo-95d482be6f6980a7 clo-95d482be6f6980a7.wasm sha256:3d0d46c76f2ba6800ab9cd6ebeaee80d930c598130b3eb57b1307d207244ca13 532 kind=1 cid=clo-95d482be6f6980a7 capc=0 argc=3 arity=67
+leaf clo-95d482be6f6980a7 0 "cohost.sql/set-param!"
 layout value collection
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

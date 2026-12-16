@@ -3,7 +3,7 @@ name cohost.shim/parse-double-strict
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:57fefbceeb31587132753636a4e55ce8117d1c4aad19cf9352d89ee6c64039ba 518
 module meta meta.wasm sha256:b84c604cd8603c42718690964dccce00bd09d7a2b9920e6a6d5661e6d59df856 814 kind=0
-module fn fn.wasm sha256:acefa126cc81f5e19c2d9b64f60e061b1fa0843caf4c02443ca8bf9ac8caaaa2 2586 kind=1 arity=65
+module fn fn.wasm sha256:36e1716ca332832b89761edb3776352231474be99331cdf41566460eecac31d6 1464 kind=1 arity=65
 leaf meta 0 "cohost.shim/parse-double-strict"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,26 +27,10 @@ leaf fn 3 "\\s*([+-]?(NaN|Infinity|(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?))[fFdD
 leaf fn 4 "vs--regex"
 leaf fn 5 "re-matches"
 leaf fn 6 "second"
-leaf fn 7 "cohost.adapter/installed"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "\x02:parse-double"
-leaf fn 11 "\x02:cohost.adapter/absent"
-leaf fn 12 "vs.core/rt-get-door"
-leaf fn 13 "vs.core/prog--get--3"
-leaf fn 14 "identical?"
-leaf fn 15 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "ex-info"
-leaf fn 18 "contains?"
-leaf fn 19 "cohost: adapter provides no "
-leaf fn 20 "vs.core/rt-str2-door"
-leaf fn 21 "vs.core/prog--str--2"
-leaf fn 22 "\x02:capability"
-leaf fn 23 "\\s*([+-]?)0[xX]([0-9a-fA-F]*)\\.?([0-9a-fA-F]*)[pP]([+-]?\\d+)[fFdD]?\\s*"
-leaf fn 24 "nth"
-leaf fn 25 "empty?"
-leaf fn 26 "cohost.shim/parse-hex-double"
-inline cohost.adapter/parse-double*
+leaf fn 7 "cohost.adapter/parse-double*"
+leaf fn 8 "\\s*([+-]?)0[xX]([0-9a-fA-F]*)\\.?([0-9a-fA-F]*)[pP]([+-]?\\d+)[fFdD]?\\s*"
+leaf fn 9 "nth"
+leaf fn 10 "empty?"
+leaf fn 11 "cohost.shim/parse-hex-double"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
