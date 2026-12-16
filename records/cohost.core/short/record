@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/short
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4cc22984f368c19666e45890965c628660d23a969cb5a4a4a0927619405b143f 339
-module meta meta.wasm sha256:7c7e5437e65be89defe58d339908c9664ead7beaf85f650411e18c6fa36e7f23 883 kind=0
+module meta meta.wasm sha256:3a25f30833fbfcadf9a35e22d2f2d59905653b4710976c79947a2aa4bfa9be07 883 kind=0
 module fn fn.wasm sha256:f43fd763ac2b359e207385c653600f12e646353a34b730e995fe585fb9ac7ec8 446 kind=1 arity=65
 leaf meta 0 "cohost.core/short"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to short"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-47c6a350474895cb"
+leaf meta 15 "clo-524786a26a14a67f"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

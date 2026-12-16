@@ -3,7 +3,7 @@ name cohost.shim/xform-seq
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6c4f71479545246f7f9a9263c2c4b79b15abd90344a54607e04aa263a39f581b 861
 module meta meta.wasm sha256:cb9654554aa5c091172840fe70218b26894d7e1c917bbc3a4243b940177d0c95 812 kind=0
-module fn fn.wasm sha256:f3cf4609b26a3d3a377f56d85b959207a7cff41c187a736e890c90884f0d7b55 1010 kind=1 arity=66
+module fn fn.wasm sha256:cab82a5565551caa884d0066b52864c04a7e7791712a01dede79cfd5eb8af8ff 1010 kind=1 arity=66
 leaf meta 0 "cohost.shim/xform-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,6 +31,6 @@ leaf fn 6 "make-arity-fn"
 leaf fn 7 "clo-0c46ea0143b37eba"
 leaf fn 8 "vector"
 leaf fn 9 "clo-7e019c88e8e4799d"
-leaf fn 10 "clo-e3428e7791f1706d"
+leaf fn 10 "clo-7f03a1cab5c0028d"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

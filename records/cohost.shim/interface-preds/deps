@@ -14,6 +14,7 @@ cohost.memory/transient-kind
 cohost.shim/chunked-cons?
 cohost.shim/class-token?
 cohost.shim/cohost-inst?
+cohost.shim/cs-object?
 cohost.shim/h-atom?
 cohost.shim/h-bigint?
 cohost.shim/h-char?

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-96026a9f197fbd8f
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
 module clo-96026a9f197fbd8f clo-96026a9f197fbd8f.wasm sha256:edec3c45a89acf5c861ddabb992ccd65d4f8deb6f42d7b4dfece663ebb510b5a 2061 kind=1 cid=clo-96026a9f197fbd8f capc=0 argc=1 arity=65
 leaf clo-96026a9f197fbd8f 0 "cohost.shim/h-deref?"
 leaf clo-96026a9f197fbd8f 1 "lookup-value"

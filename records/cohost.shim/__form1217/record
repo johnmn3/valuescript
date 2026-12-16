@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.shim/__form1217
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:81594759587268c799d651972f68c5070c44c8de21f0f9fd482a1fa37048fdf0 236
-module meta meta.wasm sha256:e6c2ccc392a5e36f13c66a80f0ee8951e930ed68e62536f7f7ba1ce9d3b985a1 481 kind=0
-leaf meta 0 "cohost.shim/inc-digits"
+span sha256:de65125f2ee515e1135a2a725285a835e415d23fa76185a66cd6cf519e07d4f5 44
+module meta meta.wasm sha256:90b5e54163a2e41e0ba96c2e6f23d0f043f89e9c2ce8b2444e7abc9849e06084 480 kind=0
+leaf meta 0 "cohost.shim/digit-val"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value

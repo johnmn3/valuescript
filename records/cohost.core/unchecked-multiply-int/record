@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-multiply-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:73c9e1d789954797cdba071d4722129197bfdbe20d4dd9d9cee0298aea2e957a 430
-module meta meta.wasm sha256:e59dfefd85117320a1c037c094fc0fecd1e1b16eeaf102efa8e1432339be2af3 1012 kind=0
+module meta meta.wasm sha256:cf2d105c45d45cc3c8a45ba920295002c16be566904995eed47c316d38be7b0c 1012 kind=0
 module fn fn.wasm sha256:bc12e1eb1910fc38c4611ee02d29e25d83b4fd070d773a9c10dc4ddafa37d450 1494 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-multiply-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the product of x and y, both int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-f7dbc12fbcd82898"
+leaf meta 16 "clo-fbafd9575549cdac"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"

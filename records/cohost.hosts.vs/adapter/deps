@@ -21,6 +21,8 @@ cohost.hosts.vs/refer-all!
 cohost.hosts.vs/refer-from-core!
 cohost.hosts.vs/require-host!
 cohost.hosts.vs/resolve-core
+cohost.hosts.vs/user-inst?
+cohost.hosts.vs/user-member?
 cohost.hosts.vs/with-ns
 delay*
 delay?
@@ -78,6 +80,7 @@ vs.core/rt-var-of
 vs.interop/-slurp
 vs.interop/-spit
 vs.interop/instance-of?
+vs.interop/invoke*
 vs.macros/and-core
 vs.macros/when-core
 vs.macros/when-not-core

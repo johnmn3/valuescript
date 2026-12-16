@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b99ec8a4df643c3a
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:622cabebfeffe07ead26ad133ad21b0c0a4f7673da76a72f289624ff0c80b811 1974
+module clo-b99ec8a4df643c3a clo-b99ec8a4df643c3a.wasm sha256:9697b53d696030155d32b2b4063505a5b7b061f8a2cc0012fee950059b0048ee 634 kind=1 cid=clo-b99ec8a4df643c3a capc=1 argc=1 arity=66
+leaf clo-b99ec8a4df643c3a 0 "cohost.shim/new-LazySeq"
+leaf clo-b99ec8a4df643c3a 1 "lookup-value"
+leaf clo-b99ec8a4df643c3a 2 "clo-cb60f0999abf1e88"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

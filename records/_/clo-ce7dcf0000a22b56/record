@@ -1,9 +1,0 @@
-vs-record 1
-name clo-ce7dcf0000a22b56
-source vendor/cohost/src/cohost/thread.cljc
-span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
-module clo-ce7dcf0000a22b56 clo-ce7dcf0000a22b56.wasm sha256:4bbfd245730326ad2fac9c0cbb4cf6be1e9fc35ad0e7c75038f806fc81c344b5 556 kind=1 cid=clo-ce7dcf0000a22b56 capc=0 argc=2 arity=66
-leaf clo-ce7dcf0000a22b56 0 "clo-3cadbf17b354b304"
-leaf clo-ce7dcf0000a22b56 1 "lazy-seq*"
-layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

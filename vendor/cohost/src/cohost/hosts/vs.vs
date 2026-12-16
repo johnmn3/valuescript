@@ -15,7 +15,19 @@
             [cohost.hosts.vs-core-fns :as core-fns]
             [clojure.string :as string]
             [clojure.edn]
+            [vs.interop :as interop]
             [vs.reader :as rdr]))
+
+;; ---------------------------------------------------------------------------
+;; K6: a program's own object — a deftype's or a reify's instance (typed kind 2 and up: a record is 1, plain data 0),
+;; not a throwable (whose members the shim answers as before)
+(defn- user-inst? [x]
+  (and (< 1 (vs.core/rt-typed-kind x)) (not (interop/instance-of? "java.lang.Throwable" x))))
+;; does that object's class (or a protocol it extends, vs.interop invoke*'s " vs-dot-method" hook) define member nm?
+(defn- user-member? [x nm]
+  (or (some? (interop/find-method (interop/class-name-of x) nm))
+      (let [h (vs.core/rt-var-find " vs-dot-method")]
+        (if (nil? h) false (some? (h x nm))))))
 
 ;; ---------------------------------------------------------------------------
 ;; the core's vars, rooted: VS resolves a core var by name at run time (ns-resolve, resolve) to a var with no root —
@@ -343,7 +355,17 @@
    ;; default, false), so the shim's dot$m dispatcher may skip its type lookup — MEASURED before (atom.broker
    ;; docs/vs-cohost/STATUS.md 2026-11-07 5:35 PM ET, WORKPROBE): `dot$nth` 34.9 µs a call where the stock `nth` it
    ;; wraps is 1.2 — host-object? took x's class and a map lookup at every call
-   :host-data? (fn [_] true)
+   :host-data? (fn [x] (not (user-inst? x)))
+   ;; K6: a deftype or reify instance a program defines is the program's own object: (.m x …) reaches its class's
+   ;; member first (Clojure's reflector), the shim's method only when it has none — and instance? of an interface it
+   ;; names is the class's. MEASURED before (`vs run`, scratchpad rec26): instaparse.gll's Segment, a deftype over
+   ;; CharSequence, answered `.charAt` through the shim's String method ("nth: can't apply to object"), `(str seg)`
+   ;; as its fields' map, and `re-matcher` over it "class class instaparse.gll.Segment cannot be cast to class
+   ;; java.lang.CharSequence", so `instaparse.core/parser` threw it for every grammar
+   :user-type? user-inst?
+   :invoke-member (fn [x nm args absent]
+                    (if (user-member? x nm) (interop/invoke* x nm (vec args)) absent))
+   :host-instance? (fn [token x] (and (user-inst? x) (interop/instance-of? (str token) x)))
    ;; a VS class value — `(resolve 'Byte)`, `Long` — is the host's java.lang.Class: the shim's class? (class-token?) knows
    ;; only the tokens, so its instance? asks the host here (adapter host-instance?). MEASURED before (usermanager's
    ;; `vs run` on the cohost default core, form 2605): clojure.java.data's defnumbers stopped `Assert failed: (class?

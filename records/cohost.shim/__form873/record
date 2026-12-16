@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.shim/__form873
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:dcac28af3a33b36401ee5da86d487995cd467c84c1e72928453fa8e230b81861 409
-module meta meta.wasm sha256:72e78e5006ee99c7a4a9816f6e8845da3ca498fcee0b56f15394739754b302cd 484 kind=0
-leaf meta 0 "cohost.shim/stock-compare"
+span sha256:fa0f89cdb17d169e6248753f7be7b9ec1710b6d7be8719d087536ec9202a80b5 480
+module meta meta.wasm sha256:81c911f9fa4dbfd22ae2049ba3476a486d74584c410f547ec99785c2937daeae 483 kind=0
+leaf meta 0 "cohost.shim/compare-with"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value

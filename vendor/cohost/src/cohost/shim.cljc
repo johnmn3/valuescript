@@ -600,6 +600,7 @@
 
 (declare class-token?)
 (declare chunked-cons?)
+(declare cs-object?)
 
 ;; the bare C++ tag test for a cohost type instance, its capability fn
 ;; read once at load (as h-host-data? reads its capability below): the
@@ -712,7 +713,7 @@
    ;; one-character strings, "a" is both a String and a Character
    'java.lang.String string?
    'java.lang.Character h-char?
-   'java.lang.CharSequence #(or (string? %) (h-sb? %))
+   'java.lang.CharSequence #(or (string? %) (h-sb? %) (cs-object? %))
    'java.lang.Number number?
    'java.lang.Integer integer?
    'java.lang.Short integer?
@@ -919,7 +920,9 @@
                                  ;; count; stock counts characters (jank's seq
                                  ;; walks them), so a string counts by its seq
                                  (if (string? x) (count (seq x)) (count x))))
-                 :default (fn [x] (if (transient-value? x) (memory/t-count x) (count x)))))
+                 :default (fn [x] (cond (transient-value? x) (memory/t-count x)
+                                        (cs-object? x) (host/invoke-member x "length" [] 0)
+                                        :else (count x)))))
 (def RT-nth #?(:jank (fn ([x i] (if-let [d (and (h-cohost-inst? x) (h-instance-desc x))]
                                   (if-let [f (:nth d)] (f x i)
                                     (throw (host/ex* 'java.lang.UnsupportedOperationException (str "nth not supported on this type: " (:name d)))))
@@ -1304,6 +1307,12 @@
 ;; symbol (host/plain-symbol). let-go compares and hashes an instance of a type
 ;; user code defined by identity: its own equals and hashCode answer here.
 (declare host-object?)
+;; K6: a CharSequence a program defines (a deftype over it, instaparse.gll's Segment): the shim reads it by its own
+;; toString and length, as the JVM's CharSequence consumers read it by its methods
+(defn- cs-object? [x]
+  (and (host-object? x) (boolean (host/host-instance? 'java.lang.CharSequence x))))
+(defn- cs-object-str [x]
+  (let [r (host/invoke-member x "toString" [] absent)] (if (identical? r absent) (str x) r)))
 #?(:lg (defn- lg-own [x m args]
          (if (and (some? x) (not (coll? x)) (not (number? x)) (not (string? x)) (not (keyword? x))
                   (not (host-record? x)) (host-object? x))
@@ -3648,9 +3657,9 @@
    zero-width match at 0; limit 0 drops trailing empty strings."
   [re s limit]
   (when (nil? s) (throw (host/ex* 'java.lang.NullPointerException "")))
-  (when-not (or (string? s) (h-sb? s))
+  (when-not (or (string? s) (h-sb? s) (cs-object? s))
     (throw (host/ex* 'java.lang.ClassCastException (cast-message 'java.lang.CharSequence s))))
-  (let [s (str s) limited? (pos? limit) mt (new-matcher re s)]
+  (let [s (if (cs-object? s) (cs-object-str s) (str s)) limited? (pos? limit) mt (new-matcher re s)]
     (loop [index 0 out []]
       (if (m-find mt)
         (let [[b e] (m-match mt)]
@@ -3970,6 +3979,7 @@
 (def -matcher (fn [re s] (cond (nil? s) (nn s)
                                (h-sb? s) (new-matcher re (h-sb-str s))
                                (string? s) (new-matcher re s)
+                               (cs-object? s) (new-matcher re (cs-object-str s))
                                :else (throw (host/ex* 'java.lang.ClassCastException (cast-message 'java.lang.CharSequence s))))))
 (def -pattern (fn [x] (if (matcher? x) (:re x) (host/re-source x))))
 (def -find (fn ([mt] (m-find mt)) ([mt from] (m-find mt from))))

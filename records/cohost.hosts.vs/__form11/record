@@ -1,10 +1,10 @@
 vs-record 1
 name cohost.hosts.vs/__form11
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:2b646ee23a235815180fff1a02cce3d87c3bb7516d06149e6600427ea69ac44f 1045
-module meta meta.wasm sha256:0834b53cc66e27b57b8b3d695ec7fd4b4d653c3c06b22357372492ca21aa5cdf 489 kind=0
-leaf meta 0 "cohost.hosts.vs/strip-discards"
+span sha256:7faeec44d3fea860c7ad0375d7c18b69128b635be7f1e2e32a17affbfd5bfac7 474
+module meta meta.wasm sha256:c20579221e6a68743c13ce6e20115bdfb968b18ad421a681ce6342e5a604b66e 485 kind=0
+leaf meta 0 "cohost.hosts.vs/vskip-coll"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

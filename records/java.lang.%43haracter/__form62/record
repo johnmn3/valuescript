@@ -1,10 +1,10 @@
 vs-record 1
 name java.lang.Character/__form62
 source src/java/lang/Character.vs
-span sha256:3ae8d223372ce2c4d9f662a02837230e497e3ee74c024c0c7528fbbc9f009e18 173
+span sha256:c5062be7b5a340840edabb84bd30fd4f2014d6793a89e3fae9d9c3c72eb8ddf2 582
 module meta meta.wasm sha256:504de4eb7527e3a0ff2a2e646e3fa87b39a3112554a7f305e7e225500bbe7735 490 kind=0
 leaf meta 0 "java.lang.Character/codePointAt"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

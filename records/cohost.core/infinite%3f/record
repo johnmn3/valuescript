@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/infinite?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
-module meta meta.wasm sha256:195a0019176d7c3a45713b3f103269b84c9973ea65a68ad30d30d1836e598c73 943 kind=0
+module meta meta.wasm sha256:33eb1442205df03664c6f6cbd16fc6f37ded85a1e5f07a114565b98db241d4d7 943 kind=0
 module fn fn.wasm sha256:384b0eb5ad1637adec2c7db57307c79ba50648e341b01259eb3153bea8739ba7 532 kind=1 arity=65
 leaf meta 0 "cohost.core/infinite?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns true if num is negative or positive infinity, else false"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-a3f94c66138253cb"
+leaf meta 15 "clo-b5b700443775726f"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.11"
 leaf meta 18 "merge"

@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.shim/__form884
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:533a7fb86524b007dba1fd8e8efd0ba54d2d0d77c52b097beee0f57b921b60b9 1700
-module meta meta.wasm sha256:e8bd5350dc4217602a524c5e0c219d0c82b42c5a61fcaa1bfeeba5b8435c6abd 482 kind=0
-leaf meta 0 "cohost.shim/group-names"
+span sha256:08d29c7a7b1d91e9d8df51c8d978b76c9411e5d5fddfd0c1486d106d72dd83b3 592
+module meta meta.wasm sha256:d99282ea11a266a6eba613d1d1de70606423b0417774abb2b993fa72c5de56e9 477 kind=0
+leaf meta 0 "cohost.shim/m-find"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value

@@ -1,8 +1,8 @@
 vs-record 1
 name cohost.shim/interface-preds
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
-module value value.wasm sha256:92a71a46fec4f2da1951211b3226d2d4193f42205de885715144c5cdc5b8e959 5584 kind=2
+span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
+module value value.wasm sha256:4a580e176e5ea040a28ff5df32437842f4f04fdee859a22c7a8e0290f8e5bba5 5584 kind=2
 module meta meta.wasm sha256:5d9b04b37a4ded3e365615f9d49ac745e23dfc02256f2f7e80c8f30772880d8e 702 kind=0
 leaf value 0 "cohost.shim/interface-preds"
 leaf value 1 "\x01clojure.lang.IPersistentVector"
@@ -104,7 +104,7 @@ leaf value 96 "string?"
 leaf value 97 "\x01java.lang.Character"
 leaf value 98 "cohost.shim/h-char?"
 leaf value 99 "\x01java.lang.CharSequence"
-leaf value 100 "clo-10a778c9d3d8b01a"
+leaf value 100 "clo-d83d6b0d7aec477b"
 leaf value 101 "\x01java.lang.Number"
 leaf value 102 "number?"
 leaf value 103 "\x01java.lang.Integer"
@@ -116,7 +116,7 @@ leaf value 108 "clo-2f64c28021716a65"
 leaf value 109 "\x01java.math.BigInteger"
 leaf value 110 "cohost.shim/h-bigint?"
 leaf value 111 "\x01java.lang.Iterable"
-leaf value 112 "clo-5d549a4850be1d82"
+leaf value 112 "clo-e341d42ee89bca6b"
 leaf value 113 "\x01java.util.Collection"
 leaf value 114 "clo-db13cc2981aad6cb"
 leaf value 115 "\x01java.util.List"
@@ -167,4 +167,4 @@ inline cohost.thread/agent-value?
 inline cohost.thread/future-value?
 inline cohost.thread/promise-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

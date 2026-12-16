@@ -225,7 +225,12 @@
 (defn codePointAt
   "Character.codePointAt(seq, index): the code point at a UTF-16 index of a string"
   [s k]
-  (let [units (i/invoke s "toCharArray")] (int (nth units k))))
+  ;; K6: a CharSequence a program defines (instaparse.gll's Segment, a deftype over CharSequence) answers through its
+  ;; own toString, as the JDK's codePointAt reads any CharSequence by charAt; MEASURED before: "No matching field found:
+  ;; toCharArray for class instaparse.gll.Segment"
+  (let [s (if (and (not (string? s)) (i/instance-of? "java.lang.CharSequence" s)) (str (i/invoke s "toString")) s)
+        units (i/invoke s "toCharArray")]
+    (int (nth units k))))
 (defn getType
   "Character.getType: the general category's JDK constant, for the classes the tables know"
   [c]

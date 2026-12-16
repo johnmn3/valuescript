@@ -1,0 +1,30 @@
+vs-record 1
+name clo-01a1fa34fb48f024
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-01a1fa34fb48f024 clo-01a1fa34fb48f024.wasm sha256:c52792b0f3326c5e384568c7870482e8968b99dee48022dcb95c2f073aa286b5 1863 kind=1 cid=clo-01a1fa34fb48f024 capc=0 argc=3 arity=67
+leaf clo-01a1fa34fb48f024 0 "\x02:>>"
+leaf clo-01a1fa34fb48f024 1 "cohost.core/first"
+leaf clo-01a1fa34fb48f024 2 "lookup-value"
+leaf clo-01a1fa34fb48f024 3 "cohost.core/next"
+leaf clo-01a1fa34fb48f024 4 "cohost.core/="
+leaf clo-01a1fa34fb48f024 5 "cohost.core/take"
+leaf clo-01a1fa34fb48f024 6 "cohost.core/drop"
+leaf clo-01a1fa34fb48f024 7 "nth"
+leaf clo-01a1fa34fb48f024 8 "cohost.core/count"
+leaf clo-01a1fa34fb48f024 9 "\x01throw"
+leaf clo-01a1fa34fb48f024 10 "list"
+leaf clo-01a1fa34fb48f024 11 "\x01java.lang.IllegalArgumentException."
+leaf clo-01a1fa34fb48f024 12 "\x01cohost.core\x00str"
+leaf clo-01a1fa34fb48f024 13 "No matching clause: "
+leaf clo-01a1fa34fb48f024 14 "concat"
+leaf clo-01a1fa34fb48f024 15 "seq"
+leaf clo-01a1fa34fb48f024 16 "\x01if"
+leaf clo-01a1fa34fb48f024 17 "clo-01a1fa34fb48f024"
+leaf clo-01a1fa34fb48f024 18 "\x02:else"
+leaf clo-01a1fa34fb48f024 19 "\x01cohost.core\x00if-let"
+leaf clo-01a1fa34fb48f024 20 "vector"
+leaf clo-01a1fa34fb48f024 21 "\x01p__f2134699482_1__auto__"
+leaf clo-01a1fa34fb48f024 22 "apply"
+layout value collection
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

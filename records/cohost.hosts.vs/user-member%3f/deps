@@ -1,0 +1,13 @@
+clojure.core/merge
+list
+nil?
+some?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-find
+vs.core/rt-var-of-fn
+vs.interop/class-name-of
+vs.interop/find-method
+vs.macros/defn-core
+vs.macros/or-core

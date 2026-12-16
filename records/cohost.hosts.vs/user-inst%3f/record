@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.hosts.vs/user-inst?
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:4ea1824ca4bc7d3f9ceef3d7c89873b8b12ad2cde761afa8e778aa1b2258acf7 115
+module meta meta.wasm sha256:da326cb941376f61aa161eb3edfc81dc8dc1c69141e950fa9678a78602cf287b 804 kind=0
+module fn fn.wasm sha256:64004ca6cb845102767e02e9bf10031a7f075f98dc48904f8352de395416b814 1625 kind=1 arity=65
+leaf meta 0 "cohost.hosts.vs/user-inst?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01user-inst?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-typed-kind"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "java.lang.Throwable"
+leaf fn 3 "map?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "get"
+leaf fn 6 "java.lang.Class"
+leaf fn 7 "values-equal"
+leaf fn 8 "\x02:name"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "vs.interop/linearize"
+leaf fn 11 "empty?"
+leaf fn 12 "first"
+leaf fn 13 "rest"
+inline vs.interop/instance-of?
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-06fceeac4a7ea8c5
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
+span sha256:f1f487aa2869f84ace49fba21290935e9c7409a2a2ec1471cb6c5209c54bba7d 6640
 module clo-06fceeac4a7ea8c5 clo-06fceeac4a7ea8c5.wasm sha256:e33f24a0cbfbdc3d35132a4894b7dc39a26c22faf04d3bb66c4ef745d6121aae 3063 kind=1 cid=clo-06fceeac4a7ea8c5 capc=0 argc=1 arity=65
 leaf clo-06fceeac4a7ea8c5 0 "\x02:vs-type"
 leaf clo-06fceeac4a7ea8c5 1 "java.lang.NullPointerException"

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-bf7b101fc3bd3572
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
 module clo-bf7b101fc3bd3572 clo-bf7b101fc3bd3572.wasm sha256:027c5d7fdab58dd7550fde9acc27148fb32c6bdbaa6b8c8fc7cffc217de813c2 1493 kind=1 cid=clo-bf7b101fc3bd3572 capc=0 argc=1 arity=65
 leaf clo-bf7b101fc3bd3572 0 "ifn?"
 leaf clo-bf7b101fc3bd3572 1 "cohost.memory/hosting"
@@ -22,4 +22,4 @@ leaf clo-bf7b101fc3bd3572 15 "ex-info"
 leaf clo-bf7b101fc3bd3572 16 "throw-error"
 leaf clo-bf7b101fc3bd3572 17 "identical?"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

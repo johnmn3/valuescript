@@ -1,0 +1,15 @@
+vs-record 1
+name clo-24591ba1ff4da360
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
+module clo-24591ba1ff4da360 clo-24591ba1ff4da360.wasm sha256:e5a83f0f7ccaa963b8ca8a04ef7f6ae62fa8b3c4b736af7e6204c5c5fec9b94e 1013 kind=1 cid=clo-24591ba1ff4da360 capc=0 argc=2 arity=66
+leaf clo-24591ba1ff4da360 0 "nth"
+leaf clo-24591ba1ff4da360 1 "cohost.core/seq"
+leaf clo-24591ba1ff4da360 2 "lookup-value"
+leaf clo-24591ba1ff4da360 3 "cohost.shim/RT-contains"
+leaf clo-24591ba1ff4da360 4 "cohost.core/rest"
+leaf clo-24591ba1ff4da360 5 "cohost.core/cons"
+leaf clo-24591ba1ff4da360 6 "cohost.core/conj"
+leaf clo-24591ba1ff4da360 7 "clo-754083cc8a04b9f4"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

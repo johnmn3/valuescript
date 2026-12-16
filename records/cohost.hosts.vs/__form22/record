@@ -1,10 +1,10 @@
 vs-record 1
 name cohost.hosts.vs/__form22
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:7626e962fd6ae72db2b77fecb9d2b48c6c2268bccf79cb4f4482d1ae11d51515 58
-module meta meta.wasm sha256:74ee4987e1e69757853d02c13e51c2893ea64e888cd553b9cee8d5efcd672ff1 488 kind=0
-leaf meta 0 "cohost.hosts.vs/require-host!"
+span sha256:e5af6b028c739f47c9311cdce1e636060a7946363f87d8922f44b2a17e53d842 325
+module meta meta.wasm sha256:86d77282a29f4ebcacdbd6231edb9ae27300f0cfef01162dd11db279cc232c89 481 kind=0
+leaf meta 0 "cohost.hosts.vs/refer!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

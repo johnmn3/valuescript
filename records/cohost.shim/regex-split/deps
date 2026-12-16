@@ -2,6 +2,8 @@ clojure.core/merge
 clojure.core/nth
 cohost.adapter/ex*
 cohost.shim/cast-message
+cohost.shim/cs-object-str
+cohost.shim/cs-object?
 cohost.shim/h-sb?
 cohost.shim/m-find
 cohost.shim/m-match

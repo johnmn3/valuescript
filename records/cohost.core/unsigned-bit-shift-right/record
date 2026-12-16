@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unsigned-bit-shift-right
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a0afced9876c811a70112b7e7149eb713a2c6e9cfba321ad7f2854177d41f44c 392
-module meta meta.wasm sha256:dbf1068309c1520de2679b8c59df1b9847b9a24a2abebbe23c055463864cd258 960 kind=0
+module meta meta.wasm sha256:6595581e39a643697c9c2c76a733273e7479ecf013ac3b5a7bec0ec9e027bcb1 960 kind=0
 module fn fn.wasm sha256:515d5b95ace8fa3015e1b6aa3ec7acafe4fb6c3e002405dcade4f9ad11177c24 893 kind=1 arity=66
 leaf meta 0 "cohost.core/unsigned-bit-shift-right"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Bitwise shift right, without sign-extension."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-df7e30d384c55d2f"
+leaf meta 16 "clo-cdc07cf560d23e8b"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.6"
 leaf meta 19 "merge"

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-add-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7c38effdf583cba978eee11376944bbc8eb75da31abb90719890cac1fc2aa089 406
-module meta meta.wasm sha256:6b3070f1f0cb515e38cf70d7f182f02334a75852cdb82a21817874d9518de6c6 998 kind=0
+module meta meta.wasm sha256:790ad2f1776e676fa97c97f46141ea340225e0276a382b6831df3859cdfd4863 998 kind=0
 module fn fn.wasm sha256:2f28d2d50c66a659b01c611e962b890e351fa8a1d2636f119203ffd9c25dcdfb 1494 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-add-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the sum of x and y, both int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-f974f01dd5b822e6"
+leaf meta 16 "clo-e7b73c3fb1c50442"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"

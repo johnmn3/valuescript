@@ -1,5 +1,7 @@
 cohost.adapter/ex*
 cohost.shim/cast-message
+cohost.shim/cs-object-str
+cohost.shim/cs-object?
 cohost.shim/h-sb-str
 cohost.shim/h-sb?
 cohost.shim/new-matcher

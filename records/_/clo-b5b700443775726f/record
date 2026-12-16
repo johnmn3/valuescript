@@ -1,0 +1,11 @@
+vs-record 1
+name clo-b5b700443775726f
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+module clo-b5b700443775726f clo-b5b700443775726f.wasm sha256:44f381068861543fc64335ebf81384ca3787338241fb45d365450a69668d8999 500 kind=1 cid=clo-b5b700443775726f capc=0 argc=1 arity=65
+leaf clo-b5b700443775726f 0 "\x01Double\x00isInfinite"
+leaf clo-b5b700443775726f 1 "list"
+leaf clo-b5b700443775726f 2 "concat"
+leaf clo-b5b700443775726f 3 "seq"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

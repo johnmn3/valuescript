@@ -1,0 +1,22 @@
+vs-record 1
+name clo-072e0fda3ed8ed56
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:f1f487aa2869f84ace49fba21290935e9c7409a2a2ec1471cb6c5209c54bba7d 6640
+module clo-072e0fda3ed8ed56 clo-072e0fda3ed8ed56.wasm sha256:4ec3327f87110170da9d018849a7fd5029816534a71829869662ff891e146c56 2502 kind=1 cid=clo-072e0fda3ed8ed56 capc=0 argc=2 arity=66
+leaf clo-072e0fda3ed8ed56 0 "vs.core/rt-typed-kind"
+leaf clo-072e0fda3ed8ed56 1 "vs.core/num-lt"
+leaf clo-072e0fda3ed8ed56 2 "java.lang.Throwable"
+leaf clo-072e0fda3ed8ed56 3 "map?"
+leaf clo-072e0fda3ed8ed56 4 "\x02:vs-type"
+leaf clo-072e0fda3ed8ed56 5 "get"
+leaf clo-072e0fda3ed8ed56 6 "java.lang.Class"
+leaf clo-072e0fda3ed8ed56 7 "values-equal"
+leaf clo-072e0fda3ed8ed56 8 "\x02:name"
+leaf clo-072e0fda3ed8ed56 9 "vs.interop/class-name-of"
+leaf clo-072e0fda3ed8ed56 10 "vs.interop/linearize"
+leaf clo-072e0fda3ed8ed56 11 "empty?"
+leaf clo-072e0fda3ed8ed56 12 "first"
+leaf clo-072e0fda3ed8ed56 13 "rest"
+leaf clo-072e0fda3ed8ed56 14 "str"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

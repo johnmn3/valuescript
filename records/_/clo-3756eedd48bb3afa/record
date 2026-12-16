@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3756eedd48bb3afa
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
+span sha256:f1f487aa2869f84ace49fba21290935e9c7409a2a2ec1471cb6c5209c54bba7d 6640
 module clo-3756eedd48bb3afa clo-3756eedd48bb3afa.wasm sha256:a737251064d0079843004c7712ba65cd95ba79daa3dc33240306edbe57304bbb 1414 kind=1 cid=clo-3756eedd48bb3afa capc=0 argc=1 arity=65
 leaf clo-3756eedd48bb3afa 0 "clojure.lang/Var"
 leaf clo-3756eedd48bb3afa 1 "vs.core/prog-h-type-object"

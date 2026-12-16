@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-dec
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3865483ff1e2a940e2e6df6d6e5d5d96cc5e385d19265deda51097083b3f71f3 361
-module meta meta.wasm sha256:f2a46333da7e4c22d2ce2eb3a7efbc1e8ce308e29e11e59b8009e08acb740f58 984 kind=0
+module meta meta.wasm sha256:914b7c4ce68a875b79292007fca26ed7ea57f1e88bee4796361cbb7fe92bdf9b 984 kind=0
 module fn fn.wasm sha256:2e4a3a0e4ba8ac5fe312e90eae96760831d4a4b27dd0df26cb6cfb9bce871b95 512 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-dec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a number one less than x, a long.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-02d0a524aab9c93a"
+leaf meta 15 "clo-16ce0c79ac0330d6"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

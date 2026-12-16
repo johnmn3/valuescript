@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f8ce5254291d4a0d
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
+span sha256:f1f487aa2869f84ace49fba21290935e9c7409a2a2ec1471cb6c5209c54bba7d 6640
 module clo-f8ce5254291d4a0d clo-f8ce5254291d4a0d.wasm sha256:8cacdbff6e5dc75d3c26bb0e0512b86145a15b94e6333d6bc2f20331d652aa88 1417 kind=1 cid=clo-f8ce5254291d4a0d capc=0 argc=1 arity=65
 leaf clo-f8ce5254291d4a0d 0 "clojure.lang/IDeref"
 leaf clo-f8ce5254291d4a0d 1 "vs.core/prog-h-type-object"

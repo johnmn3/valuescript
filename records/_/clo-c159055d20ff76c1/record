@@ -1,0 +1,18 @@
+vs-record 1
+name clo-c159055d20ff76c1
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6c4f71479545246f7f9a9263c2c4b79b15abd90344a54607e04aa263a39f581b 861
+module clo-c159055d20ff76c1 clo-c159055d20ff76c1.wasm sha256:4f0f80f01c2140a40afc76ae45b26dc5db0f4a5fb815fc33a914e2285d33536e 853 kind=1 cid=clo-c159055d20ff76c1 capc=2 argc=0 arity=66
+leaf clo-c159055d20ff76c1 0 "deref"
+leaf clo-c159055d20ff76c1 1 "seq"
+leaf clo-c159055d20ff76c1 2 "first"
+leaf clo-c159055d20ff76c1 3 "vs.core/rt-win-open"
+leaf clo-c159055d20ff76c1 4 "vs.core/rt-win-q1"
+leaf clo-c159055d20ff76c1 5 "vs.core/rt-win-q2"
+leaf clo-c159055d20ff76c1 6 "subvec"
+leaf clo-c159055d20ff76c1 7 "lookup-value"
+leaf clo-c159055d20ff76c1 8 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-c159055d20ff76c1 9 "clo-7f03a1cab5c0028d"
+leaf clo-c159055d20ff76c1 10 "cons"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

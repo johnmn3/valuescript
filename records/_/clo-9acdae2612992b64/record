@@ -1,0 +1,13 @@
+vs-record 1
+name clo-9acdae2612992b64
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8c98ce65f27b2f510cf5b1134bf5acfb1f6a33e6e49bc606fb592295adfacd3b 560
+module clo-9acdae2612992b64 clo-9acdae2612992b64.wasm sha256:6f645d3e06dc5c62a2701051a684adb354330ece656306d7debb75599fa7e236 580 kind=1 cid=clo-9acdae2612992b64 capc=0 argc=2 arity=66
+leaf clo-9acdae2612992b64 0 "\x01."
+leaf clo-9acdae2612992b64 1 "list"
+leaf clo-9acdae2612992b64 2 "\x01clojure.lang.Util"
+leaf clo-9acdae2612992b64 3 "\x01cohost.core\x00compare"
+leaf clo-9acdae2612992b64 4 "concat"
+leaf clo-9acdae2612992b64 5 "seq"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

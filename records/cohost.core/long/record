@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/long
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:1b22cfec01fe0edfcd261ebdebbcf070f442cfb4f8ac37c3d2bcbfe3c859d243 239
-module meta meta.wasm sha256:615450c49770141d7b4ebc620aedc17845f24ad068c8ef4e33095d8bcb31f33d 880 kind=0
+module meta meta.wasm sha256:2f5b4e2b6db2dfc0231d566e99788770775919de9efe7d72e6568318f8b9a817 880 kind=0
 module fn fn.wasm sha256:c08e6c8ebeebfb1fa0847d1db7c508f8f439fb9947763b9b7ddfea1bf40ec1c8 502 kind=1 arity=65
 leaf meta 0 "cohost.core/long"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to long"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-110b853f5b835ded"
+leaf meta 15 "clo-4854ce6d61dbe0a1"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.shim/__form919
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:1e4f27a82a25102d7987f071d8fccdd001b52081ed0d8f2f0f49e1c89051db2d 152
-module meta meta.wasm sha256:6ae841695368b9e432a790a8cedf19aaea2d46c24b23ea748cb3d70e3eac36ef 479 kind=0
-leaf meta 0 "cohost.shim/cal-set!"
+span sha256:db6d80fe85a10974001aae855bd12809a8b8ee6c6cdf9b740388fdad9e4e54d1 530
+module meta meta.wasm sha256:9a486351dcabd6fe39af45a7c8d31bbfc54e12fe7a7e1b1dfc2dc4386069f9ef 490 kind=0
+leaf meta 0 "cohost.shim/cal-civil-from-days"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
