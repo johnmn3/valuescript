@@ -16,17 +16,56 @@
 
 ;; ── java_scan ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
+;; The token shapes below are byte loops over exactly the regexes they replaced (named in each docstring): java-scan asks
+;; them of every token of every file it reads, and a regex there led compose's frames for minutes (K6 run 15,
+;; 2026-12-16, gdb: java-scan -> flush-tok -> flush-rest -> re-matches).
+(defn- upper? [c] (and (>= c 65) (<= c 90)))
+(defn- lower? [c] (and (>= c 97) (<= c 122)))
+(defn- letter? [c] (or (upper? c) (lower? c)))
+(defn- digit? [c] (and (>= c 48) (<= c 57)))
+
+(defn- run-of?
+  "Do the bytes of `t` in [i, j) all answer (ok? c)?"
+  [t i j ok?]
+  (loop [k i] (cond (>= k j) true (ok? (.charCodeAt t k)) (recur (inc k)) :else false)))
+
+(defn- simple-at?
+  "[A-Z][A-Za-z0-9_$]* over the bytes of `t` in [i, j)."
+  [t i j]
+  (and (< i j) (upper? (.charCodeAt t i))
+       (run-of? t (inc i) j (fn [c] (or (letter? c) (digit? c) (= c 95) (= c 36))))))
+
 (defn- fqcn?
-  "awk fqcn: a.b.C — lowercase-led dotted segments, then a capitalized last one."
+  "awk fqcn: a.b.C — lowercase-led dotted segments, then a capitalized last one:
+   [a-z_][a-zA-Z0-9_]*(\\.[a-z_][a-zA-Z0-9_]*)*\\.[A-Z][A-Za-z0-9_$]* (no segment holds a dot, so the split at the
+   dots is the regex's only one)."
   [t]
-  (boolean (re-matches #"[a-z_][a-zA-Z0-9_]*(\.[a-z_][a-zA-Z0-9_]*)*\.[A-Z][A-Za-z0-9_$]*" t)))
+  (let [n (.-length t)
+        l (loop [k (dec n)] (cond (< k 0) -1 (= 46 (.charCodeAt t k)) k :else (recur (dec k))))]
+    (and (> l 0)
+         (simple-at? t (inc l) n)
+         (loop [i 0]
+           (let [e (loop [k i] (if (and (< k l) (not= 46 (.charCodeAt t k))) (recur (inc k)) k))]
+             (if (and (< i e)
+                      (let [c (.charCodeAt t i)] (or (lower? c) (= c 95)))
+                      (run-of? t (inc i) e (fn [c] (or (letter? c) (digit? c) (= c 95)))))
+               (if (= e l) true (recur (inc e)))
+               false))))))
 
 (defn- simple?
-  "awk simple: a capitalized simple name."
+  "awk simple: a capitalized simple name, [A-Z][A-Za-z0-9_$]*."
   [t]
-  (boolean (re-matches #"[A-Z][A-Za-z0-9_$]*" t)))
+  (simple-at? t 0 (.-length t)))
 
-(defn- ident? [t] (boolean (re-matches #"[A-Za-z_$][A-Za-z0-9_$]*" t)))
+(defn- ident-at?
+  "[A-Za-z_$][A-Za-z0-9_$]* over the bytes of `t` from i."
+  [t i]
+  (let [n (.-length t)]
+    (and (< i n)
+         (let [c (.charCodeAt t i)] (or (letter? c) (= c 95) (= c 36)))
+         (run-of? t (inc i) n (fn [c] (or (letter? c) (digit? c) (= c 95) (= c 36)))))))
+
+(defn- ident? [t] (ident-at? t 0))
 
 (def ^:private str-class-re #"[a-z_][a-zA-Z0-9_]*(\.[a-z_][a-zA-Z0-9_]*)*\.[A-Z][A-Za-z0-9_$]*")
 
@@ -140,7 +179,7 @@
           (let [st (if (and (= t "#inst") (not= (:pre st) "^")) (out st (str (if quoted "Q " "F ") "java.util.Date")) st)]
             (if (or (str/starts-with? t ":") (str/starts-with? t "#") (= (:pre st) "^"))
               (reset-hp st)
-              (if (and head (not quoted) (re-matches #"\.[A-Za-z_$][A-Za-z0-9_$]*" t))
+              (if (and head (not quoted) (and (> (.-length t) 1) (= 46 (.charCodeAt t 0)) (ident-at? t 1)))
                 (-> st (out (str "M " (.slice t 1 (.-length t)))) reset-hp)
                 (let [st (if (and (not quoted) (contains? interop-words t)) (out st (str "K " t)) st)
                       n (.-length t)
@@ -293,16 +332,41 @@
                                          (conj out (.slice t (inc i) j))
                                          out)))))))))
 
+(defn- ident-name?
+  "Is `m` an identifier of [A-Za-z0-9_$]+ (the names quoted-idents holds)? A byte loop, not a regex: the callers ask it
+   of every wanted name."
+  [m]
+  (let [n (.-length m)]
+    (and (> n 0) (loop [i 0] (cond (>= i n) true (ident-char? (.charCodeAt m i)) (recur (inc i)) :else false)))))
+
+(defn- split-names
+  "The names `ms` as [identifiers others], each in `ms`'s order: the split quotes-any? reads, made once per question."
+  [ms]
+  [(vec (filter ident-name? ms)) (vec (remove ident-name? ms))])
+
+(defn- quotes-others?
+  "Does the file `p` spell any of the non-identifier names `others` as \"m\"? Searched in its text."
+  [ctx p others]
+  (boolean (some (fn [m] (not (neg? (.indexOf (text ctx p) (str "\"" m "\""))))) others)))
+
 (defn- quotes-any?
-  "Does the file `p` spell any of the names `ms` as \"m\"? The memoized set answers an identifier; any other name is
-   searched in the text. MEASURED before (K6 run 10, usermanager, 2026-12-15): compose's java-libs searched every
-   shim file's text once per method name per library — 46 s and 24 s of compose's two passes (VS_COMPOSE_TRACE)."
-  [ctx p ms]
-  (let [qs (quoted-idents ctx p)]
-    (boolean (some (fn [m] (if (re-matches #"[A-Za-z0-9_$]+" m)
-                             (contains? qs m)
-                             (not (neg? (.indexOf (text ctx p) (str "\"" m "\""))))))
-                   ms))))
+  "Does the file `p` spell any of the names as \"m\"? `sp` is the names split once (split-names): the memoized set
+   answers an identifier; any other name is searched in the text. MEASURED before (K6 run 10, usermanager,
+   2026-12-15): compose's java-libs searched every shim file's text once per method name per library — 46 s and 24 s
+   of compose's two passes (VS_COMPOSE_TRACE); and (run 15, 2026-12-16, gdb) the identifier test was a regex per
+   name per file per library, java-libs' leading frame for minutes."
+  [ctx p sp]
+  (let [[ids others] sp]
+    (or (and (seq ids) (let [qs (quoted-idents ctx p)] (boolean (some (fn [m] (contains? qs m)) ids))))
+        (quotes-others? ctx p others))))
+
+(defn- quote-index
+  "Each identifier the files quote -> the files quoting it, in `files`' order: built once per context and key (the
+   shim trees), so a library's candidates are a lookup per wanted name, not a test per file."
+  [ctx k files]
+  (c/memo ctx [:quote-index k]
+          (fn [] (reduce (fn [m f] (reduce (fn [m id] (assoc m id (conj (get m id []) f))) m (quoted-idents ctx f)))
+                         {} files))))
 
 ;; ── java_tables, java_builtin ────────────────────────────────────────────────────────────────────────────────────────
 
@@ -530,10 +594,11 @@
   ;; scanned the candidate class files again here (gdb, two samples: java-libs -> java-regs -> regs-of)
   ;; K6: the scan is kept per FILE, every name it registers, and the wanted set filters it: each library asks a different
   ;; set, so a key of (file, wanted names) missed once per library (run 11: 52 s, 24 s and 7 s of compose in this scan)
-  (let [want (set names)]
+  (let [want (set names)
+        sp (split-names (vec want))]
     (vec (mapcat (fn [f]
                    (let [t (text ctx f)]
-                     (if (not (quotes-any? ctx f want))
+                     (if (not (quotes-any? ctx f sp))
                        []
                        (map (fn [m] [m f])
                             (filter (fn [m] (contains? want m))
@@ -666,7 +731,9 @@
                     (vswap! state update :out conj p)))))
         add (fn [f]
               (when-not (seen? f)
-                (let [n (ns-name-line (text ctx f))]
+                ;; kept per file: compose asks it of each candidate once per library (K6 run 15, 2026-12-16, gdb:
+                ;; java-libs -> ns-name-line -> source-lines, the line split byte by byte, per library)
+                (let [n (c/memo ctx [:ns-name-line f] (fn [] (ns-name-line (text ctx f))))]
                   (when-not (and n (not= n "") (carried? n))
                     (req f)
                     (when-not (seen? f) (add-out f))))))
@@ -689,13 +756,20 @@
                                      (shim-trees ctx root))
                              ;; a file naming one of `ms` as a string literal: the regex "(m1|m2|…)" was this, a
                              ;; substring test per name (the names are Java identifiers), which needs no regex walk of
-                             ;; every class file at every library's java-libs
-                             cands (sort (filter (fn [f] (and (not (seen? f)) (quotes-any? ctx f ms)))
-                                                 (mapcat (fn [d] (vs-files-under ctx d)) trees)))
+                             ;; every class file at every library's java-libs; the identifiers through the trees'
+                             ;; quote index (a lookup per name), any other name in each file's text
+                             files (vec (mapcat (fn [d] (vs-files-under ctx d)) trees))
+                             [ids others] (split-names ms)
+                             idx (quote-index ctx trees files)
+                             hit (into (set (mapcat (fn [m] (get idx m)) ids))
+                                       (when (seq others) (filter (fn [f] (quotes-others? ctx f others)) files)))
+                             cands (sort (filter (fn [f] (and (not (seen? f)) (contains? hit f))) files))
                              regf (vec (sort (distinct (map second (java-regs ctx ms cands)))))]
                          (when (seq regf)
-                           (let [fcls (into {} (map (fn [f] [f (vec (map (fn [m] (nth m 1))
-                                                                         (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f)))))])
+                           ;; each file's registered classes kept per file, as its ns name (one scan per context)
+                           (let [fcls (into {} (map (fn [f] [f (c/memo ctx [:reg-classes f]
+                                                                        (fn [] (vec (map (fn [m] (nth m 1))
+                                                                                         (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f)))))))])
                                                     regf))
                                  live (atom (set (concat (java-builtin ctx) @named (java-classes ctx (into [file] (:out @state))))))]
                              (loop []
