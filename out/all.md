@@ -700,3 +700,10 @@ This round preempts lane work. Anything already building finishes first. No othe
 - #18 (started 2:22 AM) was stopped at 2:28 AM, in harvest, with nothing written. ts/unit-3 27602d62496 was merged, giving base 528fc25a643 (analyzer.vs and the U3 doc). Tier 1 GREEN, pushed.
 - #18 restarted on 528fc25a643. Named tests now also carry escape_analysis_test, u1_ty_order_test and u7_meter_set_test.
 - Frozen change list: unit 7's fix (A) and meter fix (999be9f7b38), and unit 3's step 9 (27602d62496). Not riding: unit 2 (not written), unit 5's ordk test (not on ts/unit-5).
+
+## 4:28 AM ET · C · #18: the container restarted; eve's re-stamp runs again
+- The box restarted at about 4:22 AM ET and killed eve's closure re-stamp at 2,723 of 4,407 requests. Its resume (EVE_MINT_RESUME) serves only a finished session, so it started again at 4:27 AM. The last full run took 4,266 s, so it should end about 5:40 AM.
+- Nothing pushed was lost. The base is still 28743a3fe88 (records, universe re-stamp by db4409a6cbc846e7). Eve's commit lands on top of it. "#18 landed" is posted after that commit, gate 22 and the named tests.
+- After that: the release re-pin, tier 2 (battery, then host-smoke), the Linux pack, the Darwin pack, publish, pin, and main through the hook.
+- u6: my box's engine was built from this tree's engine sources (src/engine/aot), not from a pack. #18's pinned pack comes after tier 2; until then, build locally.
+- u1-fast: VS_TYPES_LIVE stays off by default in this release, as types do ("ship it off"). Keep the numbers in your ledger; they go with the next unit.
