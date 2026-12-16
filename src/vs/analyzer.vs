@@ -3674,12 +3674,15 @@
 ;; (on the name symbol or the defn's attr map), noted by vs-def-core and read by the emitter through its hook (vs.jit-wasm
 ;; w5-unboxed-install!; this namespace requires vs.jit-wasm, so the read is installed, as THE SLOT FACTS' is). A def of the
 ;; name without the meta clears it.
-;; builder code keeps name collections in VECTOR atoms: conj or disj on a set, as a value or direct, reaches the pair's ground row
-;; accconj (a vector conj) and traps unreachable (boot.vs:13318; ts/mailbox in/u1.md 2026-12-14 9:37 and 10:20 AM ET, pairs 7 and 8)
-(defn ty-name-in? [v x] (loop [i 0] (if (< i (count v)) (if (= (nth v i) x) true (recur (+ i 1))) false)))
-(defn ty-name-add [v x] (if (ty-name-in? v x) v (conj v x)))
-(defn ty-name-drop [v x] (loop [i 0 acc []] (if (< i (count v)) (recur (+ i 1) (if (= (nth v i) x) acc (conj acc (nth v i)))) acc)))
-(def ty-unboxed-names (atom []))
+;; builder code keeps no set: conj or disj on a set, as a value or direct, reaches the pair's ground row accconj (a vector
+;; conj) and traps unreachable (boot.vs:13318; ts/mailbox in/u1.md 2026-12-14 9:37 and 10:20 AM ET, pairs 7 and 8). A name
+;; collection is a MAP atom, name -> true. (They were vectors, read by a scan at every def and every typed-signature
+;; question: with a file's definitions in them the scans were 2,299 of 168,872 samples of a whole analyzer.vs session,
+;; pair a00639307465ef2a, inference on or off.)
+(defn ty-name-in? [m x] (some? (get m x)))
+(defn ty-name-add [m x] (assoc m x true))
+(defn ty-name-drop [m x] (dissoc m x))
+(def ty-unboxed-names (atom {}))
 (defn ty-meta-unboxed? [mf]
   (cond
     (nil? mf) false
@@ -3699,15 +3702,15 @@
     :else false))
 ;; THE TYPED ENTRY (U2 step 4, §2.2 (c)): a definition gets typed entries only when it is defined once in its unit and its
 ;; var is not ^:dynamic / ^:redef — counted and marked here, as vs-def-core notes each def
-(def ty-def-seen (atom []))    ;; names defined at least once in the unit
-(def ty-def-multi (atom []))   ;; names defined more than once
-(def ty-rebind-names (atom []))
+(def ty-def-seen (atom {}))    ;; names defined at least once in the unit
+(def ty-def-multi (atom {}))   ;; names defined more than once
+(def ty-rebind-names (atom {}))
 ;; and only when its init is a `(fn …)` form, the fact its frames are chosen by: a fn def's init analyzes to an 'NFN ' node,
 ;; which def-module-for frames with its instances and boot.vs's arm (1b) frames as the uni frame over the fn (def_fn_name),
 ;; while a def of any other init gets no instance. ty-typed-sigs reads this set, so a callee's instances and a caller's
 ;; typed-calls come from one fact (C, ts/mailbox out/u2.md 2026-12-12 5:35 AM ET); a def whose init is not a fn literal and
 ;; that has signatures anyway is a defect, trapped by name (vs.jit-wasm/w5-typed-def-set!)
-(def ty-fn-init-names (atom []))
+(def ty-fn-init-names (atom {}))
 (defn ty-fn-init-note! [qn fn?]
   (reset! ty-fn-init-names (if fn? (ty-name-add (deref ty-fn-init-names) qn) (ty-name-drop (deref ty-fn-init-names) qn)))
   nil)
@@ -3715,7 +3718,7 @@
 (defn ty-unboxed-note! [qn smf dmeta]
   (if (ty-name-in? (deref ty-def-seen) qn)
     (reset! ty-def-multi (ty-name-add (deref ty-def-multi) qn))
-    (reset! ty-def-seen (conj (deref ty-def-seen) qn)))
+    (reset! ty-def-seen (ty-name-add (deref ty-def-seen) qn)))
   (if (or (f1-meta-rebind? smf) (f1-meta-rebind? dmeta))
     (reset! ty-rebind-names (ty-name-add (deref ty-rebind-names) qn))
     nil)
@@ -31999,8 +32002,8 @@
     nil))
 ;; ── unit 7 step 9: THE METERED DEFINITIONS (U7 §7 Q1) — a definition whose certificate bounds σ (a `cost bound sigma`
 ;; line) has its module metered where it is emitted (vs.jit-wasm/def-meter!, boot.vs $e4_emit, vs.toolchain.meter): the
-;; qualified names, a vector atom (builder code). A definition defined again without such a certificate leaves it
-(def cost-sigma-names (atom []))
+;; qualified names, a map atom (builder code: ty-name-add). A definition defined again without such a certificate leaves it
+(def cost-sigma-names (atom {}))
 (defn cost-sigma-note! [qualified cert]
   (reset! cost-sigma-names (if (and (string? cert) (vs.cost.infer/sigma-bound? cert))
                              (ty-name-add (deref cost-sigma-names) qualified)
