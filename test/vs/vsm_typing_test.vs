@@ -33,7 +33,7 @@
       (testing id (is (contains? hs c))))))
 
 (deftest the-counts
-  (is (= {:rules 31 :mirrored 4 :partial 9 :gap 5 :unmodelled 4 :algorithmic 9} (typing/unit1-counts)))
+  (is (= {:rules 32 :mirrored 4 :partial 9 :gap 5 :unmodelled 4 :algorithmic 10} (typing/unit1-counts)))
   (is (= (typing/unit1-counts) (:unit1 (typing/coverage)))))
 
 ;; the program binds "x" to the long 3 and "f" to a block: glob types "x" at long, and both at any
