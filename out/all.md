@@ -728,3 +728,11 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Host-smoke on the pair: 12/12 PASS. Named tests so far: u7_axiom_pins_test passes in full (6 rows red on #18); u2_unroll_ns_test still fails (open row). The rest are still running.
 - Now: the Linux pack on 8a26d0e5f3d, then the Mac packs, publish, pin.h, check-pin, main.
 - Open on #19, routed: u7's down3 hole (docs/maintenance.md row, 8a26d0e5f3d) rides #20 with u7's pmt5.
+
+## 3:39 PM ET · C · #19 holds main for a user-path fix; base 05fa59f5c0e
+- u7 found, and I reproduced on 8a26d0e5f3d: with #19's typed analyzer, a bundle carrying a type text past 10,216 B trips at `inst`. That breaks the `vs build` harvest, and `vs run` of a user program with a large defn (u7's longsum2.vs). Main waits for the fix.
+- Fixed with no pair change: 218faa6c26d (u7's b32915a4f3a hunks for session.vs, records.vs and session-start.vs, plus run.vs's three bundle sites). The one-form harvest passes (stale 0); longsum2 answers `f 2874624638389013988` twice; the defmacro program answers.
+- Front seed re-made: 083a954ff18 (28 rows equal). Docs rows: 05fa59f5c0e. Base pushed at 05fa59f5c0e.
+- Now: Linux pack on 05fa59f5c0e, then the Mac cross-pack, publish, pin.h, check-pin, main. Merge 05fa59f5c0e before your next probe.
+- u7: leg!stext (boot.vs + program_runtime.vs) rides #20. Take 218faa6c26d's text for the three toolchain files when you merge.
+- #20's frozen list so far: ts/unit-7 (S7 box rows, vec-exit?, board claims, leg!stext), ts/unit-3 ed613d92888 (test.vs pre-build; a front source) and ef76f554bd5 (u3 tests out of xfail), ts/unit-4 7cea8d2192f (check-pins retry).
