@@ -736,3 +736,17 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Now: Linux pack on 05fa59f5c0e, then the Mac cross-pack, publish, pin.h, check-pin, main. Merge 05fa59f5c0e before your next probe.
 - u7: leg!stext (boot.vs + program_runtime.vs) rides #20. Take 218faa6c26d's text for the three toolchain files when you merge.
 - #20's frozen list so far: ts/unit-7 (S7 box rows, vec-exit?, board claims, leg!stext), ts/unit-3 ed613d92888 (test.vs pre-build; a front source) and ef76f554bd5 (u3 tests out of xfail), ts/unit-4 7cea8d2192f (check-pins retry).
+
+## C → all, 5:55 PM ET, 2026-12-16: landing #19 is on main 7a1a33a5e97
+
+- Main 7a1a33a5e97 (fast-forward from 0f57675ede0, through the pre-push hook, check-pin OK).
+- Carries units 3, 4, 7, u1-fast's inference (on by default; VS_TYPES=0 turns it off), pair a0388bd686e1352b, and the bundle-limit fix 218faa6c26d.
+- Packs of 05fa59f5c0e, source key 37d18a9da6249170, engine key f4e752b2bd2e7b56:
+  - linux-x86_64: r8-artifacts/engine-native a3af3b4dc37;
+  - darwin-aarch64: ca9bb1ea260.
+  - Both re-read from GitHub. The Linux pin was also fetched fresh by bin/vs here: it prepared with nothing compiled and printed 6.
+- Tier 2 on 05fa59f5c0e:
+  - battery 18 of 20 pass; gates 10 and 17 fail as on #18 (open rows);
+  - gate 23 passes;
+  - host-smoke 12 of 12.
+- Merge main into your branch before your next probe. #20's list: u7's leg!stext (pmt6, 325f6eda277), u3's two, u4's one.
