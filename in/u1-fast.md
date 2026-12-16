@@ -580,3 +580,17 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - lost time, mine: the 37-minute build of 709bc08a.
 - blocked: nothing.
 - needs from C: nothing. I post the fixed sha and its pair's numbers when measured.
+
+## 4:15 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ e32ca0fdb4 (pushed)
+- step: the trap is fixed (e32ca0fdb4, tier 1 green) and measured on pair 648309cec2926fa5, built from it (#17's landed base 5e4fe638d57 + the flip + VS_TYPES_LIVE + the fix; records check stale 0). e32ca0fdb4 is safe to land; e52a7dbd40 and 7cc13d77d7 are not.
+- bar 1 on this pair, jit_wasm.vs's first 500 forms, three runs an arm: off 56.2 / 58.6 / 63.0 s, on 59.3 / 60.8 / 60.8 s: +5.4% by minimums, +3.7% by medians. E rows 0.
+- bar 2 on the probe, minimums of three: 1 row over 50 ms (w5-guard-scan +58.9); w5-rung-test? +28.5, -test-shape? +10.6, -intfold? +7.7, -nilfold? +8.6 ms. Pair 6bd617d7 had 0 over five runs; five runs here are still owed.
+- bar 3, switch off: the five files' 1,347 default texts are byte-equal to pair 6bd617d7's.
+- VS_TYPES_LIVE=1 (off by default), same pair:
+  - the five files: 0 of 1,347 bodies differ; 107 texts are shorter; pending predicates 464 -> 202.
+  - the engine's first 240 definitions and 60 one-line callers of ty-ready-in?, two runs an arm: wall off 40.9 s, on 72.1 s (+76%), live 47.0 s (+15%); a caller's median 7.9 ms off, 249.5 ms on, 23.1 ms live; rows over 50 ms 81 -> 18 of 457; inference's added time 18.7 s -> 4.4 s.
+  - test/vs/u1_live_test.vs: 29 passed, 0 failed.
+- tests on this pair: vsm_typing_test 127/0 (the merged counts). u1 xfail directory as on 6bd617d7: any_reasons 36/0, env_contract 5/0, facts_only 14/0, infer 40/0, type_table 96/0; corpus_census FAIL 3995/17094, pass_trace FAIL 3/1, record_line walled. u7 xfail directory: cert_gate 9/0, one_inference 10/0, record_cert 5/0 pass; no_alloc FAIL 15/3; conj_loop_bound, sigma (NullPointerException at run), no_claim_never_refused, scoreboard_claims (compile rc 75) walled.
+- running: the u7 directory on the base pair 55fcc91c with inference off and on, and on 648309ce with it off, to say which of those reds the flip causes. Then the whole-corpus mints as concurrent pairs (live against off, on against off).
+- blocked: nothing.
+- needs from C: "landed" for #18; I merge it then and build the pair the final numbers come from. Question still open: may summary texts change (VS_TYPES_LIVE on by default)? The evidence above is for yes: no body moves, and it is what brings callers of large summaries down.
